@@ -1,0 +1,50 @@
+import os, json, yaml, hashlib
+
+from pathlib import Path
+import yaml
+
+BASE_DIR = Path(__file__).resolve().parent.parent
+
+def load_yaml(path):
+    full_path = BASE_DIR / path
+    with open(full_path, "r") as f:
+        return yaml.safe_load(f)
+
+def ensure_dirs(cfg:dict):
+    for k in ["artifacts","logs","secrets","data"]:
+        os.makedirs(cfg["paths"][k], exist_ok=True)
+
+def config_hash(config_dir):
+    config_path = BASE_DIR / config_dir
+
+    h = hashlib.sha256()
+    for p in config_path.glob("*.yaml"):
+        with open(p, "rb") as f:
+            h.update(f.read())
+
+    return h.hexdigest()
+
+def write_lock(cfg:dict, config_dir:str):
+    digest=config_hash(config_dir)
+    lock_path=os.path.join(cfg["paths"]["artifacts"],"config.lock.json")
+    with open(lock_path,"w") as f:
+        json.dump({"config_hash":digest}, f, indent=2)
+    return digest
+
+def get_economics_config(cfg: dict) -> dict:
+    gates = cfg.get("gates", {})
+    economics = gates.get("economics", {})
+
+    return {
+        "enabled": bool(economics.get("enabled", True)),
+        "min_net_edge_bps": float(economics.get("min_net_edge_bps", 25.0)),
+        "min_edge_to_cost": float(economics.get("min_edge_to_cost", 3.5)),
+        "min_confidence": float(economics.get("min_confidence", 0.55)),
+        "require_long_direction": bool(economics.get("require_long_direction", True)),
+        "edge_realization_haircut": float(
+            economics.get("edge_realization_haircut", 0.25)
+        ),
+        "use_realistic_edge_gate": bool(
+            economics.get("use_realistic_edge_gate", True)
+        ),
+    }

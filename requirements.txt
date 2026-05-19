@@ -1,0 +1,6 @@
+pyyaml
+streamlit
+pandas
+numpy
+requests
+reportlab

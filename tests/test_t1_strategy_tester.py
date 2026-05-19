@@ -1,0 +1,71 @@
+from __future__ import annotations
+
+from dataclasses import dataclass
+from types import SimpleNamespace
+
+from adaptive_apex.strategy_testing.t1_strategy_tester import StrategyTester
+import pytest
+
+
+@dataclass
+class FakeEvent:
+    symbol: str
+    venue: str
+    ts: float
+    open: float
+    high: float
+    low: float
+    close: float
+    volume: float
+    price: float
+
+
+class FakeAdapter:
+    def iter_market_events(self):
+        yield FakeEvent("BTC-USD", "replay", 0.0, 100.0, 101.0, 99.0, 100.0, 10.0, 100.0)
+        yield FakeEvent("BTC-USD", "replay", 60.0, 100.0, 106.0, 100.5, 105.0, 10.0, 105.0)
+
+class FakePipeline:
+    def process_market_event(self, instrument, market_event):
+        alpha = SimpleNamespace(
+            direction="long",
+            gross_edge_bps=120.0,
+            confidence=0.9,
+            horizon_days=1,
+            stop_bps=100.0,
+            target_bps=400.0,
+            regime_alignment=1.0,
+            model_name="fake_alpha",
+        )
+        cost = SimpleNamespace(entry_cost_bps=10.0, exit_cost_bps=10.0, round_trip_cost_bps=20.0)
+        economics = SimpleNamespace(
+            expected_net_edge_bps=100.0,
+            realistic_net_edge_bps=90.0,
+            edge_to_cost=5.0,
+            realistic_edge_to_cost=4.5,
+        )
+        return SimpleNamespace(
+            symbol="BTC-USD",
+            venue="replay",
+            alpha=alpha,
+            cost=cost,
+            economics=economics,
+            decision={"action": "TRADE"},
+        )
+
+
+def test_gated_strategy_tester_closes_take_profit_after_costs():
+    tester = StrategyTester(
+        replay_adapter=FakeAdapter(),
+        pipeline=FakePipeline(),
+        mode="gated",
+        quantity=1.0,
+    )
+    report = tester.run()
+    summary = report.summary()
+
+    assert summary["closed_trades"] == 1
+    assert summary["exit_reason_counts"] == {"TAKE_PROFIT": 1}
+    assert summary["total_gross_pnl_bps"] == pytest.approx(400.0)
+    assert summary["total_net_pnl_bps"] < 400.0
+    assert summary["avg_round_trip_cost_bps"] == 20.0

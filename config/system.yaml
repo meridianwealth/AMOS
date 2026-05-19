@@ -1,0 +1,53 @@
+gates:
+  data_integrity:
+    stale_bar_multiplier: 2.0
+    outlier_sigma: 6.0
+    required_fields:
+    - ts
+    - symbol
+    - price
+    - spread_bps
+    - volume
+    - ohlcv
+    - regime
+
+  execution_quality:
+    eqs_trade_min: 65
+    eqs_market_min: 80
+    spread_bps_hard_block: 18
+    spread_bps_soft: 10
+    spread_bps_soft2: 14
+
+  economics:
+    enabled: true
+    min_net_edge_bps: 25.0
+    min_edge_to_cost: 3.5
+    min_confidence: 0.55
+    require_long_direction: true
+    edge_realization_haircut: 0.25
+    use_realistic_edge_gate: true
+
+live:
+  enabled: false
+  quantity: 0.001
+
+risk:
+  max_position_size: 0.001
+  max_open_orders: 1
+  max_daily_loss_quote: 25.0
+  kill_switch: false
+
+broker:
+  name: kraken
+
+coinbase:
+  api_base_url: https://api.exchange.coinbase.com
+  api_key: 
+  api_secret: 
+  api_passphrase: YOUR_API_PASSPHRASE
+  auth_mode: disabled
+
+kraken:
+  api_base_url: https://api.kraken.com
+  api_key_env_var: KRAKEN_API_KEY
+  api_secret_env_var: KRAKEN_API_SECRET

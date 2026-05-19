@@ -1,0 +1,11 @@
+required_for_go_live:
+- IBKR Client Portal API or TWS API
+optional_week1_crypto:
+- Kraken
+- Coinbase Advanced Trade
+optional_context:
+- ECB SDMX
+- FRED
+optional_backfill:
+- Twelve Data
+- Alpha Vantage
