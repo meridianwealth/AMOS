@@ -80,6 +80,12 @@ class HistoricalFeatureBuilder:
 
     This is the bridge from real historical market data to your
     calibration dataset.
+
+    NOTE: this mirrors logic from adaptive_apex/features/h4.py and
+    adaptive_apex/features/daily.py. The two implementations have drifted
+    before — when adding fields to H4Features or DailyFeatures, both
+    builders must be updated in lockstep. See audit Issue #22 for the
+    proper fix (unify into a single feature computation).
     """
 
     def build(
@@ -119,15 +125,42 @@ class HistoricalFeatureBuilder:
         )
 
         close_4h = h4_bars[-1].close
-        highest_high_20_4h = _highest_high(h4_bars[:-1], 20) if len(h4_bars) > 20 else _highest_high(h4_bars, len(h4_bars))
+        highest_high_20_4h = (
+            _highest_high(h4_bars[:-1], 20)
+            if len(h4_bars) > 20
+            else _highest_high(h4_bars, len(h4_bars))
+        )
         atr_20_4h = _atr(h4_bars, period=20)
         true_range_4h = _true_range(h4_bars[-1], h4_bars[-2].close)
         volume_4h = h4_bars[-1].volume
-        volume_sma_20_4h = mean([b.volume for b in h4_bars[-20:]]) if len(h4_bars) >= 20 else mean([b.volume for b in h4_bars])
+        volume_sma_20_4h = (
+            mean([b.volume for b in h4_bars[-20:]])
+            if len(h4_bars) >= 20
+            else mean([b.volume for b in h4_bars])
+        )
 
-        breakout_up = close_4h > highest_high_20_4h
-        range_expansion = true_range_4h >= (1.3 * atr_20_4h) if atr_20_4h > 0 else False
-        volume_confirmed = volume_4h >= (1.5 * volume_sma_20_4h) if volume_sma_20_4h > 0 else False
+        # ── Fields added to H4Features but missing here until now ──────────
+        # Mirror logic from adaptive_apex/features/h4.py:H4FeatureBuilder.build
+        prev_high_available = highest_high_20_4h > 0.0
+        breakout_distance_bps = (
+            ((close_4h - highest_high_20_4h) / highest_high_20_4h) * 10000.0
+            if highest_high_20_4h > 0.0
+            else 0.0
+        )
+
+        # Production breakout_up requires prev_high_available; the old
+        # historical-builder definition omitted that guard.
+        breakout_up = prev_high_available and close_4h > highest_high_20_4h
+        range_expansion = (
+            true_range_4h >= (1.3 * atr_20_4h)
+            if atr_20_4h > 0
+            else False
+        )
+        volume_confirmed = (
+            volume_4h >= (1.5 * volume_sma_20_4h)
+            if volume_sma_20_4h > 0
+            else False
+        )
 
         h4 = H4Features(
             close=close_4h,
@@ -139,6 +172,8 @@ class HistoricalFeatureBuilder:
             breakout_up=breakout_up,
             range_expansion=range_expansion,
             volume_confirmed=volume_confirmed,
+            prev_high_available=prev_high_available,
+            breakout_distance_bps=breakout_distance_bps,
         )
 
         eqs = max(0.0, min(100.0, 100.0 - (spread_bps * 2.2)))

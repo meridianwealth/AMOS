@@ -1,4 +1,6 @@
 import time
+from datetime import datetime, timezone
+
 import requests
 
 from adaptive_apex.connectors.base import BaseConnector
@@ -7,6 +9,7 @@ from adaptive_apex.connectors.base import BaseConnector
 class BinanceAdapter(BaseConnector):
     name = "binance"
     BASE_URL = "https://api.binance.com/api/v3/ticker/bookTicker"
+    KLINES_URL = "https://api.binance.com/api/v3/klines"
 
     def get_capabilities(self):
         return {
@@ -45,4 +48,64 @@ class BinanceAdapter(BaseConnector):
             },
             "venue_symbol": venue_symbol,
         }
-    
+
+    def fetch_klines(
+        self,
+        symbol: str,
+        interval: str,
+        start_time_ms: int | None = None,
+        end_time_ms: int | None = None,
+        limit: int = 1000,
+    ) -> list[dict]:
+        """
+        Fetch OHLCV klines from Binance's public klines endpoint.
+
+        Single call. Returns at most `limit` candles (Binance hard cap = 1000).
+        For ranges that need more, the caller paginates by advancing
+        start_time_ms past the last returned candle's open_time.
+
+        Args:
+            symbol: internal symbol (e.g. "BTC-USD"); translated to Binance pair.
+            interval: Binance interval string ("1m","5m","15m","30m","1h",
+                "2h","4h","6h","8h","12h","1d","3d","1w","1M").
+            start_time_ms: optional UTC Unix epoch milliseconds.
+            end_time_ms:   optional UTC Unix epoch milliseconds.
+            limit:         number of candles, max 1000.
+
+        Returns list of OHLCV dicts:
+            {"ts": datetime (UTC), "open": float, "high": float,
+             "low": float, "close": float, "volume": float}
+        """
+        params: dict = {
+            "symbol": self._to_binance_symbol(symbol),
+            "interval": interval,
+            "limit": min(limit, 1000),
+        }
+        if start_time_ms is not None:
+            params["startTime"] = int(start_time_ms)
+        if end_time_ms is not None:
+            params["endTime"] = int(end_time_ms)
+
+        r = requests.get(
+            self.KLINES_URL,
+            params=params,
+            timeout=15,
+            headers={"User-Agent": "AdaptiveApex/1.0"},
+        )
+        r.raise_for_status()
+        data = r.json()
+
+        bars = []
+        for row in data:
+            # Binance kline row:
+            # [open_time_ms, open, high, low, close, volume, close_time_ms,
+            #  quote_asset_volume, num_trades, taker_buy_base, taker_buy_quote, ignore]
+            bars.append({
+                "ts": datetime.fromtimestamp(int(row[0]) / 1000.0, tz=timezone.utc),
+                "open": float(row[1]),
+                "high": float(row[2]),
+                "low": float(row[3]),
+                "close": float(row[4]),
+                "volume": float(row[5]),
+            })
+        return bars
