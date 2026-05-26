@@ -129,8 +129,9 @@ def compute_bucket_statistics(rows: list[CalibrationRow], round_trip_cost_bps: f
         return {}
 
     n = len(rows)
+    returns = [r.forward_return_bps for r in rows]
 
-    avg_return = sum(r.forward_return_bps for r in rows) / n
+    avg_return = sum(returns) / n
     avg_mfe = sum(r.max_favorable_bps for r in rows) / n
     avg_mae = sum(r.max_adverse_bps for r in rows) / n
 
@@ -139,6 +140,19 @@ def compute_bucket_statistics(rows: list[CalibrationRow], round_trip_cost_bps: f
 
     avg_net_return = avg_return - round_trip_cost_bps
     edge_to_cost = avg_return / round_trip_cost_bps if round_trip_cost_bps > 0 else 0.0
+
+    # Standard error of the mean and t-statistic against null edge = 0.
+    # SEM = sample_stddev / sqrt(N). Requires N >= 2.
+    # |t| > 2 conventionally signals significance at ~5%; |t| > 2.5
+    # is the bar this project uses for "act on it."
+    if n >= 2:
+        var = sum((r - avg_return) ** 2 for r in returns) / (n - 1)
+        std = var ** 0.5
+        sem = std / (n ** 0.5)
+        t_stat = avg_return / sem if sem > 0.0 else 0.0
+    else:
+        sem = 0.0
+        t_stat = 0.0
 
     return {
         "count": n,
@@ -149,6 +163,8 @@ def compute_bucket_statistics(rows: list[CalibrationRow], round_trip_cost_bps: f
         "avg_mae_bps": avg_mae,
         "hit_target_rate": hit_target_rate,
         "hit_stop_rate": hit_stop_rate,
+        "sem_bps": sem,
+        "t_stat": t_stat,
     }
 
 # =========================

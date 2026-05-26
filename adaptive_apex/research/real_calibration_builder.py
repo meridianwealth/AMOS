@@ -1,5 +1,6 @@
 from __future__ import annotations
 
+from adaptive_apex.alpha.base import BaseAlphaModel
 from adaptive_apex.research.bar_data import Bar
 from adaptive_apex.research.forward_outcomes import compute_forward_outcome
 from adaptive_apex.research.calibration_dataset import (
@@ -11,26 +12,38 @@ from adaptive_apex.research.historical_features import HistoricalFeatureBuilder
 
 class RealCalibrationBuilder:
     """
-    Builds a real calibration dataset from historical daily and 4H bars.
+    Builds a calibration dataset from historical bars by asking a
+    strategy "would you fire here?" at each candidate bar.
+
+    The strategy is the single source of truth for entry conditions,
+    stop, target, and direction. Calibration measures the realized
+    outcomes of entries the strategy would actually fire.
+
+    Per the Phase 1 architectural decision: a ForecastModel is a
+    self-contained unit. Calibration calls forecast() and treats
+    direction == "long" with gross_edge_bps > 0 as an entry.
     """
 
     def __init__(
         self,
-        stop_bps: float = 113.2075471698113,
-        target_bps: float = 150.0,
-        forward_horizon_bars: int = 8,
+        alpha_model: BaseAlphaModel,
+        forward_horizon_bars: int,
         spread_bps: float = 8.0,
         slippage_bps: float = 4.0,
         fees_bps: float = 10.0,
     ):
-        self.stop_bps = float(stop_bps)
-        self.target_bps = float(target_bps)
+        self.alpha_model = alpha_model
         self.forward_horizon_bars = int(forward_horizon_bars)
         self.spread_bps = float(spread_bps)
         self.slippage_bps = float(slippage_bps)
         self.fees_bps = float(fees_bps)
 
         self.feature_builder = HistoricalFeatureBuilder()
+
+        # Generic counters populated during build_dataset().
+        # Used by run_calibration.py for the candidates/entries summary.
+        self.candidates_after_warmup: int = 0
+        self.entries_fired: int = 0
 
     def build_dataset(
         self,
@@ -39,10 +52,10 @@ class RealCalibrationBuilder:
     ) -> CalibrationDataset:
         dataset = CalibrationDataset()
 
-        # We step through 4H bars as candidate entry points.
-        # For each candidate time:
-        # - build features using history up to that bar
-        # - compute forward outcome using future bars after that bar
+        # Reset counters in case the builder is reused.
+        self.candidates_after_warmup = 0
+        self.entries_fired = 0
+
         start_idx = 25
         end_idx = len(h4_bars) - self.forward_horizon_bars
 
@@ -52,12 +65,13 @@ class RealCalibrationBuilder:
         for i in range(start_idx, end_idx):
             current_h4_bar = h4_bars[i]
 
-            # Select daily bars up to current timestamp
             daily_slice = [b for b in daily_bars if b.ts <= current_h4_bar.ts]
             h4_slice = h4_bars[: i + 1]
 
             if len(daily_slice) < 20 or len(h4_slice) < 20:
                 continue
+
+            self.candidates_after_warmup += 1
 
             features = self.feature_builder.build(
                 daily_bars=daily_slice,
@@ -67,27 +81,31 @@ class RealCalibrationBuilder:
                 fees_bps=self.fees_bps,
             )
 
-            # Optional: only keep candidate entries that resemble your strategy regime
-            if not features.daily.trend_up:
-                continue
-            if not features.h4.breakout_up:
+            # Ask the strategy: would you fire here?
+            forecast = self.alpha_model.forecast(features)
+            if forecast.direction != "long" or forecast.gross_edge_bps <= 0.0:
                 continue
 
+            self.entries_fired += 1
+
             entry_price = current_h4_bar.close
-            future_prices = [bar.close for bar in h4_bars[i + 1 : i + 1 + self.forward_horizon_bars]]
+            future_prices = [
+                bar.close
+                for bar in h4_bars[i + 1 : i + 1 + self.forward_horizon_bars]
+            ]
 
             outcome = compute_forward_outcome(
                 entry_price=entry_price,
                 future_prices=future_prices,
-                stop_bps=self.stop_bps,
-                target_bps=self.target_bps,
+                stop_bps=forecast.stop_bps,
+                target_bps=forecast.target_bps,
             )
 
             row = build_calibration_row(
                 features=features,
                 outcome=outcome,
-                stop_bps=self.stop_bps,
-                target_bps=self.target_bps,
+                stop_bps=forecast.stop_bps,
+                target_bps=forecast.target_bps,
             )
             dataset.add_row(row)
 

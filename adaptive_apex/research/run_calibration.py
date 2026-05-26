@@ -1,7 +1,12 @@
 """
 adaptive_apex/research/run_calibration.py
 
-Edge-calibration harness for trend_breakout_v1.
+Edge-calibration harness. Measures realized forward outcomes for entries
+a given strategy would actually fire over a historical bar history.
+
+Strategy selection via --strategy flag, resolved through the registry
+introduced in Phase 4. Calibration calls strategy.forecast() at each
+candidate bar; entries = direction=="long" AND gross_edge_bps > 0.
 
 Fetches BTC OHLCV from Binance (BTC/USDT) — Kraken's public OHLC only
 serves a rolling 720-bar window per interval and was insufficient for
@@ -12,10 +17,13 @@ Tradeoff: BTC/USDT is a proxy for BTC/USD. Acceptable for research;
 for production cost modeling against a real venue we'd want venue-native data.
 
 Usage:
-    # Cached (no fetch):
+    # Default strategy (trend_breakout_v1), cached bars:
     python -m adaptive_apex.research.run_calibration
 
-    # Refresh, default 2 years back:
+    # Measure v2:
+    python -m adaptive_apex.research.run_calibration --strategy mean_reversion_v2
+
+    # Refresh data, default 2 years back:
     python -m adaptive_apex.research.run_calibration --refresh
 
     # Refresh, explicit date:
@@ -30,16 +38,11 @@ import time
 from collections import Counter
 from datetime import datetime, timedelta, timezone
 from pathlib import Path
-from statistics import mean
 
-# from adaptive_apex.connectors.binance_adapter import BinanceAdapter
-# from adaptive_apex.research.bar_data import Bar
-# from adaptive_apex.research.real_calibration_builder import RealCalibrationBuilder
-# from adaptive_apex.research.calibration_dataset import compute_all_bucket_stats
-
+from adaptive_apex.alpha.registry import get_strategy_class, list_available_strategies
 from adaptive_apex.connectors.binance_adapter import BinanceAdapter
 from adaptive_apex.research.bar_data import Bar
-from adaptive_apex.research.bar_io import load_bars, save_bars
+from adaptive_apex.research.bar_io import load_bars as _bar_io_load_bars, save_bars as _bar_io_save_bars
 from adaptive_apex.research.real_calibration_builder import RealCalibrationBuilder
 from adaptive_apex.research.calibration_dataset import compute_all_bucket_stats
 
@@ -54,6 +57,9 @@ DAILY_PATH = DATA_DIR / "BTCUSDT_BINANCE_1d.jsonl"
 H4_PATH = DATA_DIR / "BTCUSDT_BINANCE_4h.jsonl"
 
 ROUND_TRIP_COST_BPS = 32.0
+
+# H4 bars per day, used to translate strategy.horizon_days to bar count.
+H4_BARS_PER_DAY = 6
 
 # Binance interval string -> interval length in milliseconds
 INTERVAL_MS = {
@@ -142,7 +148,6 @@ def fetch_binance_history(
     else:
         print(f"  hit max_pages={max_pages}; stopping.")
 
-    # Dedupe by ts
     seen: set[datetime] = set()
     deduped: list[Bar] = []
     for bar in all_bars:
@@ -155,7 +160,7 @@ def fetch_binance_history(
 
 
 # ─────────────────────────────────────────────────────────────────────────────
-# Persistence
+# Persistence (local versions — see audit Issue #23, also lives in bar_io.py)
 # ─────────────────────────────────────────────────────────────────────────────
 
 def save_bars(bars: list[Bar], path: Path) -> None:
@@ -208,124 +213,33 @@ def get_bars(
 
 
 # ─────────────────────────────────────────────────────────────────────────────
-# Filter diagnostic
+# Reporting
 # ─────────────────────────────────────────────────────────────────────────────
 
-def diagnose_filter(
-    daily_bars: list[Bar],
-    h4_bars: list[Bar],
+def report_strategy_summary(
+    strategy_name: str,
     builder: RealCalibrationBuilder,
-) -> dict:
-    start_idx = 25
-    end_idx = len(h4_bars) - builder.forward_horizon_bars
-    if end_idx <= start_idx:
-        return {"error": "Not enough 4H bars for any iterations."}
+) -> None:
+    """
+    Generic per-run sanity check. Replaces the v1-specific filter
+    breakdown — diagnostics about WHY a strategy didn't fire belong
+    in that strategy's own diagnose() method, not the shared calibration.
+    """
+    cand = builder.candidates_after_warmup
+    fired = builder.entries_fired
+    fire_rate = (fired / cand) if cand > 0 else 0.0
 
-    total = 0
-    rejected_warmup = 0
-    rejected_trend_down = 0
-    trend_up_count = 0
-    rejected_no_breakout_after_trend = 0
-    passed_both = 0
-    ema_gap_when_trend_failed: list[float] = []
-    breakout_dist_when_breakout_failed: list[float] = []
-
-    for i in range(start_idx, end_idx):
-        total += 1
-        current_h4_bar = h4_bars[i]
-        daily_slice = [b for b in daily_bars if b.ts <= current_h4_bar.ts]
-        h4_slice = h4_bars[: i + 1]
-
-        if len(daily_slice) < 20 or len(h4_slice) < 20:
-            rejected_warmup += 1
-            continue
-
-        features = builder.feature_builder.build(
-            daily_bars=daily_slice,
-            h4_bars=h4_slice,
-            spread_bps=builder.spread_bps,
-            slippage_bps=builder.slippage_bps,
-            fees_bps=builder.fees_bps,
-        )
-
-        if not features.daily.trend_up:
-            rejected_trend_down += 1
-            ema_gap_when_trend_failed.append(features.daily.ema_50 - features.daily.ema_200)
-            continue
-
-        trend_up_count += 1
-        if not features.h4.breakout_up:
-            rejected_no_breakout_after_trend += 1
-            breakout_dist_when_breakout_failed.append(features.h4.breakout_distance_bps)
-            continue
-
-        passed_both += 1
-
-    def stats(xs):
-        if not xs:
-            return {"count": 0}
-        return {"count": len(xs), "min": min(xs), "avg": mean(xs), "max": max(xs)}
-
-    return {
-        "total_iterations": total,
-        "rejected_warmup": rejected_warmup,
-        "rejected_trend_down": rejected_trend_down,
-        "trend_up_count": trend_up_count,
-        "rejected_no_breakout_after_trend": rejected_no_breakout_after_trend,
-        "passed_both": passed_both,
-        "trend_up_rate": trend_up_count / total if total else 0.0,
-        "ema_gap_when_trend_failed": stats(ema_gap_when_trend_failed),
-        "breakout_dist_when_breakout_failed_bps": stats(breakout_dist_when_breakout_failed),
-    }
-
-
-def report_diagnostic(diag: dict) -> None:
     print("\n" + "=" * 80)
-    print("FILTER DIAGNOSTIC")
+    print("STRATEGY SUMMARY")
     print("=" * 80)
-    if "error" in diag:
-        print(diag["error"])
-        return
+    print(f"Strategy:                          {strategy_name}")
+    print(f"Forward horizon:                   {builder.forward_horizon_bars} 4H bars "
+          f"({builder.forward_horizon_bars // H4_BARS_PER_DAY} days)")
+    print(f"Candidate bars (after warmup):     {cand}")
+    print(f"Entries fired by strategy:         {fired}  ({fire_rate:.2%})")
 
-    total = diag["total_iterations"]
-    print(f"Total candidate iterations:        {total}")
-    print(f"Rejected (warmup, slice<20):       {diag['rejected_warmup']}")
-    print(f"Rejected (daily.trend_up=False):   {diag['rejected_trend_down']}  "
-          f"({diag['rejected_trend_down']/total:.1%} of total)")
-    print(f"Daily trend_up=True:               {diag['trend_up_count']}  "
-          f"({diag['trend_up_rate']:.1%} of total)")
-    if diag["trend_up_count"]:
-        rate = diag["rejected_no_breakout_after_trend"] / diag["trend_up_count"]
-        print(f"  Of those, breakout_up=False:     "
-              f"{diag['rejected_no_breakout_after_trend']}  ({rate:.1%})")
-    else:
-        print(f"  Of those, breakout_up=False:     "
-              f"{diag['rejected_no_breakout_after_trend']}")
-    print(f"Passed both filters:               {diag['passed_both']}")
-
-    gap = diag["ema_gap_when_trend_failed"]
-    if gap["count"]:
-        print(f"\nWhen daily trend failed: (ema_50 - ema_200)")
-        print(f"  count={gap['count']}  min={gap['min']:+.2f}  "
-              f"avg={gap['avg']:+.2f}  max={gap['max']:+.2f}")
-
-    dist = diag["breakout_dist_when_breakout_failed_bps"]
-    if dist["count"]:
-        print(f"\nWhen 4H breakout failed: breakout_distance_bps")
-        print(f"  count={dist['count']}  min={dist['min']:+.2f}  "
-              f"avg={dist['avg']:+.2f}  max={dist['max']:+.2f}")
-
-
-# ─────────────────────────────────────────────────────────────────────────────
-# Exit reason breakdown
-# ─────────────────────────────────────────────────────────────────────────────
 
 def report_exit_reasons(dataset) -> None:
-    """
-    Print the exit-reason distribution from the raw calibration rows.
-    High EXIT_TIME rate means the forward window is too short — trades
-    are being cut off before they resolve into target/stop.
-    """
     reasons: Counter = Counter(row.exit_reason for row in dataset.rows)
     total = sum(reasons.values())
     if total == 0:
@@ -339,48 +253,77 @@ def report_exit_reasons(dataset) -> None:
     print(f"  {'TOTAL':<20} {total:>5d}")
 
 
-# ─────────────────────────────────────────────────────────────────────────────
-# Reporting (calibration output)
-# ─────────────────────────────────────────────────────────────────────────────
+def _overall_t_statistic(dataset) -> tuple[float, float, float]:
+    """
+    Compute mean, SEM, and t-stat across ALL entries (not weighted-average
+    across buckets). This is the single significance test for the overall
+    strategy. Returns (mean, sem, t).
+    """
+    returns = [r.forward_return_bps for r in dataset.rows]
+    n = len(returns)
+    if n < 2:
+        return (0.0 if n == 0 else returns[0], 0.0, 0.0)
+    mean_r = sum(returns) / n
+    var = sum((r - mean_r) ** 2 for r in returns) / (n - 1)
+    std = var ** 0.5
+    sem = std / (n ** 0.5)
+    t = mean_r / sem if sem > 0.0 else 0.0
+    return (mean_r, sem, t)
 
-def report_buckets(stats: dict) -> None:
-    print("\n" + "=" * 110)
+
+def report_buckets(stats: dict, dataset) -> None:
+    print("\n" + "=" * 120)
     print(f"PER-BUCKET REALIZED EDGE  (round_trip_cost = {ROUND_TRIP_COST_BPS:.0f} bps)")
-    print("=" * 110)
+    print("=" * 120)
     if not stats:
         print("NO BUCKETS PRODUCED.")
         return
 
     sorted_buckets = sorted(stats.items(), key=lambda kv: kv[1]["count"], reverse=True)
-    header = f"{'Bucket':<55} {'N':>5} {'avg_ret':>9} {'net':>9} {'e/c':>6} {'hit_T':>7} {'hit_S':>7}"
+    header = (
+        f"{'Bucket':<55} {'N':>5} {'avg_ret':>9} {'SEM':>7} {'t':>6} "
+        f"{'net':>9} {'e/c':>6} {'hit_T':>7} {'hit_S':>7}"
+    )
     print(header)
-    print("-" * 110)
+    print("-" * 120)
     for key, s in sorted_buckets:
         print(
             f"{key:<55} {s['count']:>5d} "
-            f"{s['avg_return_bps']:>9.2f} {s['avg_net_return_bps']:>9.2f} "
+            f"{s['avg_return_bps']:>9.2f} {s['sem_bps']:>7.2f} {s['t_stat']:>6.2f} "
+            f"{s['avg_net_return_bps']:>9.2f} "
             f"{s['edge_to_cost']:>6.2f} {s['hit_target_rate']:>7.2%} {s['hit_stop_rate']:>7.2%}"
         )
 
-    print("\n" + "=" * 110)
+    print("\n" + "=" * 120)
     print("HEADLINE")
-    print("=" * 110)
+    print("=" * 120)
     n_total = sum(s["count"] for s in stats.values())
     pos_buckets = [(k, s) for k, s in stats.items() if s["avg_net_return_bps"] > 0]
     pos_count = sum(s["count"] for _, s in pos_buckets)
 
-    print(f"Total candidate rows:           {n_total}")
+    overall_mean, overall_sem, overall_t = _overall_t_statistic(dataset)
+    overall_net = overall_mean - ROUND_TRIP_COST_BPS
+
+    print(f"Total entries:                  {n_total}")
     print(f"Buckets with positive net edge: {len(pos_buckets)} / {len(stats)}")
     print(f"Rows in positive-edge buckets:  {pos_count}  ({pos_count / n_total:.1%} of total)")
-    overall_avg_ret = sum(s["avg_return_bps"] * s["count"] for s in stats.values()) / n_total
-    overall_avg_net = overall_avg_ret - ROUND_TRIP_COST_BPS
-    print(f"Weighted-avg realized return:   {overall_avg_ret:+.2f} bps gross / {overall_avg_net:+.2f} bps net")
+    print(f"Overall realized return:        {overall_mean:+.2f} bps gross / {overall_net:+.2f} bps net")
+    print(f"Overall SEM / t-statistic:      SEM = {overall_sem:.2f} bps    t = {overall_t:+.2f}")
+    print()
+    print("Significance heuristic:")
+    print("  |t| < 2.0  -> not statistically distinguishable from zero edge")
+    print("  |t| >= 2.0 -> conventionally significant at ~5%")
+    print("  |t| >= 2.5 -> bar this project uses for 'act on it'")
 
     if pos_buckets:
         print("\nPositive-edge buckets (sorted by net edge):")
         for k, s in sorted(pos_buckets, key=lambda kv: kv[1]["avg_net_return_bps"], reverse=True):
-            print(f"  {k}  n={s['count']:<3d}  net={s['avg_net_return_bps']:+.2f} bps  "
-                  f"hit_T={s['hit_target_rate']:.0%}")
+            print(
+                f"  {k}  n={s['count']:<3d}  "
+                f"net={s['avg_net_return_bps']:+.2f} bps  "
+                f"t={s['t_stat']:+.2f}  "
+                f"hit_T={s['hit_target_rate']:.0%}"
+            )
 
 
 # ─────────────────────────────────────────────────────────────────────────────
@@ -389,11 +332,20 @@ def report_buckets(stats: dict) -> None:
 
 def main() -> None:
     parser = argparse.ArgumentParser()
+    parser.add_argument(
+        "--strategy", type=str, default="trend_breakout_v1",
+        help=f"Strategy to measure. Available: {list_available_strategies()}",
+    )
     parser.add_argument("--refresh", action="store_true",
                         help="Force re-fetch from Binance even if cached files exist.")
     parser.add_argument("--since", type=str, default=None,
                         help="ISO date (YYYY-MM-DD) to fetch from. Default: 2 years ago.")
     args = parser.parse_args()
+
+    # Resolve and instantiate the strategy.
+    StrategyClass = get_strategy_class(args.strategy)
+    strategy = StrategyClass()
+    forward_horizon_bars = int(strategy.horizon_days) * H4_BARS_PER_DAY
 
     if args.since:
         since_dt = datetime.strptime(args.since, "%Y-%m-%d").replace(tzinfo=timezone.utc)
@@ -409,29 +361,26 @@ def main() -> None:
           f"(range: {h4_bars[0].ts} -> {h4_bars[-1].ts})")
 
     builder = RealCalibrationBuilder(
-        stop_bps=113.2075471698113,
-        target_bps=150.0,
-        forward_horizon_bars=90,   # 15 days × 6 bars/day = alpha's claimed horizon (was 8 = 32h)
+        alpha_model=strategy,
+        forward_horizon_bars=forward_horizon_bars,
         spread_bps=8.0,
         slippage_bps=4.0,
         fees_bps=10.0,
     )
 
-    diag = diagnose_filter(daily_bars, h4_bars, builder)
-    report_diagnostic(diag)
-
-    print("\nBuilding calibration dataset...")
+    print(f"\nBuilding calibration dataset for strategy: {args.strategy}...")
     dataset = builder.build_dataset(daily_bars=daily_bars, h4_bars=h4_bars)
-    print(f"  Candidate entries after trend_up + breakout_up filter: {len(dataset)}")
+
+    report_strategy_summary(args.strategy, builder)
 
     if len(dataset) == 0:
-        print("\nDataset empty. Diagnostic above shows which filter is binding.")
+        print("\nDataset empty. The strategy fired zero entries over this window.")
         return
 
     report_exit_reasons(dataset)
 
     stats = compute_all_bucket_stats(dataset, round_trip_cost_bps=ROUND_TRIP_COST_BPS)
-    report_buckets(stats)
+    report_buckets(stats, dataset)
 
 
 if __name__ == "__main__":
