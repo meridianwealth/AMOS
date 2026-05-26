@@ -16,12 +16,24 @@ class H4Features:
     volume_confirmed: bool
     prev_high_available: bool
     breakout_distance_bps: float
+    # Rolling z-score of close vs the prior M-bar close distribution.
+    # Used by mean_reversion_v2 to detect extreme drawdowns.
+    # Lookback M = H4FeatureBuilder.ZSCORE_LOOKBACK (= 12 bars = 48h).
+    zscore: float
 
 
 class H4FeatureBuilder:
     """
     Builds 4H timing features for breakout/continuation logic.
+
+    ARCHITECTURAL NOTE: feature math here must stay in lockstep with
+    adaptive_apex/research/historical_features.py:HistoricalFeatureBuilder
+    and adaptive_apex/indicators/indicator_engine.py:_H4State. Any new
+    field added to H4Features must be computed in all three places in
+    the same commit. See audit Issue #22.
     """
+
+    ZSCORE_LOOKBACK: int = 12  # 4H bars (= 48 hours)
 
     def build(self, market_event: dict) -> H4Features:
         close = float(market_event["close_4h"])
@@ -30,7 +42,9 @@ class H4FeatureBuilder:
         true_range = float(market_event["true_range_4h"])
         volume = float(market_event.get("volume_4h", 0.0))
         volume_sma_20 = float(market_event.get("volume_sma_20_4h", 0.0))
-        prev_high_available = bool(market_event.get("prev_high_available_4h", highest_high_20 > 0.0))
+        prev_high_available = bool(
+            market_event.get("prev_high_available_4h", highest_high_20 > 0.0)
+        )
         breakout_distance_bps = float(
             market_event.get(
                 "breakout_distance_bps_4h",
@@ -39,6 +53,11 @@ class H4FeatureBuilder:
                 else 0.0,
             )
         )
+
+        # zscore is pre-computed by IndicatorEngine._H4State (which holds
+        # the rolling close window). Default 0.0 is a defensive fallback;
+        # in production the dict always carries zscore_4h.
+        zscore = float(market_event.get("zscore_4h", 0.0))
 
         breakout_up = prev_high_available and close > highest_high_20
         range_expansion = true_range >= (1.3 * atr_20) if atr_20 > 0 else False
@@ -56,4 +75,5 @@ class H4FeatureBuilder:
             volume_confirmed=volume_confirmed,
             prev_high_available=prev_high_available,
             breakout_distance_bps=breakout_distance_bps,
+            zscore=zscore,
         )

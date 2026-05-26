@@ -9,6 +9,12 @@ from adaptive_apex.features.execution import ExecutionFeatures
 from adaptive_apex.research.bar_data import Bar
 
 
+# Must match H4FeatureBuilder.ZSCORE_LOOKBACK in adaptive_apex/features/h4.py
+# AND _H4State.ZSCORE_LOOKBACK in adaptive_apex/indicators/indicator_engine.py.
+# See audit Issue #22.
+ZSCORE_LOOKBACK_M = 12
+
+
 def _ema(values: list[float], period: int) -> float:
     if not values:
         raise ValueError("values must not be empty")
@@ -56,8 +62,8 @@ def _highest_high(bars: list[Bar], lookback: int) -> float:
 
 def _adx_proxy(bars: list[Bar], period: int = 14) -> float:
     """
-    Simple proxy for ADX for Phase 10.
-    Not production-grade ADX. Good enough to build the real dataset pipeline.
+    Simple proxy for ADX.
+    Not production-grade ADX. Good enough to build the calibration pipeline.
     """
     if len(bars) < period + 1:
         return 10.0
@@ -74,15 +80,32 @@ def _adx_proxy(bars: list[Bar], period: int = 14) -> float:
     return max(5.0, min(50.0, normalized))
 
 
+def _zscore(current_close: float, prior_closes: list[float]) -> float:
+    """
+    Z-score of current_close vs the population mean/stddev of prior_closes.
+
+    Returns 0.0 if the window has insufficient data or zero variance.
+    Stays in lockstep with the production path in
+    adaptive_apex/indicators/indicator_engine.py:_H4State.snapshot.
+    """
+    if len(prior_closes) < 2:
+        return 0.0
+    window_mean = sum(prior_closes) / len(prior_closes)
+    var = sum((c - window_mean) ** 2 for c in prior_closes) / len(prior_closes)
+    std = var ** 0.5
+    if std <= 0.0:
+        return 0.0
+    return (current_close - window_mean) / std
+
+
 class HistoricalFeatureBuilder:
     """
     Builds a FeatureBundle from historical daily and 4H bars.
 
-    This is the bridge from real historical market data to your
-    calibration dataset.
+    Bridge from real historical market data to the calibration dataset.
 
     NOTE: this mirrors logic from adaptive_apex/features/h4.py and
-    adaptive_apex/features/daily.py. The two implementations have drifted
+    adaptive_apex/features/daily.py. Those implementations have drifted
     before — when adding fields to H4Features or DailyFeatures, both
     builders must be updated in lockstep. See audit Issue #22 for the
     proper fix (unify into a single feature computation).
@@ -102,7 +125,6 @@ class HistoricalFeatureBuilder:
             raise ValueError("Need at least 20 4H bars")
 
         daily_closes = [b.close for b in daily_bars]
-        h4_closes = [b.close for b in h4_bars]
 
         close_d = daily_bars[-1].close
         ema_50_d = _ema(daily_closes[-50:] if len(daily_closes) >= 50 else daily_closes, 50)
@@ -139,17 +161,12 @@ class HistoricalFeatureBuilder:
             else mean([b.volume for b in h4_bars])
         )
 
-        # ── Fields added to H4Features but missing here until now ──────────
-        # Mirror logic from adaptive_apex/features/h4.py:H4FeatureBuilder.build
         prev_high_available = highest_high_20_4h > 0.0
         breakout_distance_bps = (
             ((close_4h - highest_high_20_4h) / highest_high_20_4h) * 10000.0
             if highest_high_20_4h > 0.0
             else 0.0
         )
-
-        # Production breakout_up requires prev_high_available; the old
-        # historical-builder definition omitted that guard.
         breakout_up = prev_high_available and close_4h > highest_high_20_4h
         range_expansion = (
             true_range_4h >= (1.3 * atr_20_4h)
@@ -161,6 +178,15 @@ class HistoricalFeatureBuilder:
             if volume_sma_20_4h > 0
             else False
         )
+
+        # Z-score of current close vs the M bars BEFORE it.
+        # Excludes the current bar from the window so we're comparing
+        # "present" against "history", not against itself.
+        if len(h4_bars) > ZSCORE_LOOKBACK_M:
+            prior_closes_4h = [b.close for b in h4_bars[-(ZSCORE_LOOKBACK_M + 1):-1]]
+        else:
+            prior_closes_4h = [b.close for b in h4_bars[:-1]]
+        zscore_4h = _zscore(close_4h, prior_closes_4h)
 
         h4 = H4Features(
             close=close_4h,
@@ -174,6 +200,7 @@ class HistoricalFeatureBuilder:
             volume_confirmed=volume_confirmed,
             prev_high_available=prev_high_available,
             breakout_distance_bps=breakout_distance_bps,
+            zscore=zscore_4h,
         )
 
         eqs = max(0.0, min(100.0, 100.0 - (spread_bps * 2.2)))

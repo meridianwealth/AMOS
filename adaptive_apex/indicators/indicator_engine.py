@@ -188,17 +188,24 @@ class _DailyState:
 class _H4State:
     """
     Manages 4H indicators: close_4h, highest_high_20_4h, atr_20_4h,
-    true_range_4h, volume_4h, volume_sma_20_4h.
+    true_range_4h, volume_4h, volume_sma_20_4h, zscore_4h.
+
+    ARCHITECTURAL NOTE: ZSCORE_LOOKBACK must stay in lockstep with
+    H4FeatureBuilder.ZSCORE_LOOKBACK and the constant in
+    adaptive_apex/research/historical_features.py. See audit Issue #22.
     """
 
     ATR_PERIOD: int = 20
     HIGH_PERIOD: int = 20
     VOL_PERIOD: int = 20
+    ZSCORE_LOOKBACK: int = 12
 
     def __init__(self) -> None:
         self._atr = _WilderState(self.ATR_PERIOD)
         self._high_window: deque[float] = deque(maxlen=self.HIGH_PERIOD)
         self._volume_window: deque[float] = deque(maxlen=self.VOL_PERIOD)
+        # +1 so we can exclude the current bar when computing z-score
+        self._close_window: deque[float] = deque(maxlen=self.ZSCORE_LOOKBACK + 1)
 
         self._prev_bar: Optional[Bar] = None
         self._last_close: Optional[float] = None
@@ -211,11 +218,13 @@ class _H4State:
             self._atr.is_ready
             and len(self._high_window) >= self.HIGH_PERIOD
             and len(self._volume_window) >= self.VOL_PERIOD
+            and len(self._close_window) >= self.ZSCORE_LOOKBACK + 1
         )
 
     def push(self, bar: Bar) -> None:
         self._high_window.append(bar.high)
         self._volume_window.append(bar.volume)
+        self._close_window.append(bar.close)
         self._last_close = bar.close
         self._last_volume = bar.volume
 
@@ -236,8 +245,23 @@ class _H4State:
         if not self.is_ready:
             raise RuntimeError(
                 "4H indicators not warmed up. "
-                "Need 20+ 4H bars for ATR_20, highest_high_20, volume_sma_20."
+                f"Need 20+ 4H bars for ATR_20/highest_high_20/volume_sma_20, "
+                f"and {self.ZSCORE_LOOKBACK + 1}+ for zscore."
             )
+
+        # Compute z-score of current close vs the M bars BEFORE it.
+        # _close_window holds M+1 closes; the last is the current bar.
+        prior_closes = list(self._close_window)[:-1]   # the M bars before current
+        current_close = self._last_close
+        mean_close = sum(prior_closes) / len(prior_closes)
+        var = sum((c - mean_close) ** 2 for c in prior_closes) / len(prior_closes)
+        std_close = var ** 0.5
+        zscore_4h = (
+            (current_close - mean_close) / std_close
+            if std_close > 0.0
+            else 0.0
+        )
+
         return {
             "close_4h": self._last_close,
             "highest_high_20_4h": max(self._high_window),
@@ -245,15 +269,8 @@ class _H4State:
             "true_range_4h": self._last_true_range,
             "volume_4h": self._last_volume,
             "volume_sma_20_4h": sum(self._volume_window) / len(self._volume_window),
+            "zscore_4h": zscore_4h,
         }
-
-
-# ─────────────────────────────────────────────────────────────────────────────
-# Public interface
-# ─────────────────────────────────────────────────────────────────────────────
-
-_VALID_LIQUIDITY_ROLES = frozenset({"maker", "taker", "maker_like", "taker_like"})
-
 
 class IndicatorEngine:
     """
