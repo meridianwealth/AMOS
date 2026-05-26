@@ -48,3 +48,10 @@ def get_economics_config(cfg: dict) -> dict:
             economics.get("use_realistic_edge_gate", True)
         ),
     }
+
+def get_strategy_config(cfg: dict) -> dict:
+    strategy = cfg.get("strategy", {})
+    return {
+        "active": str(strategy.get("active", "trend_breakout_v1")),
+        "available": list(strategy.get("available", ["trend_breakout_v1"])),
+    }

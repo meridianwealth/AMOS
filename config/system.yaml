@@ -1,3 +1,9 @@
+
+strategy:
+  active: trend_breakout_v1
+  available:
+    - trend_breakout_v1
+    - mean_reversion_v2
 gates:
   data_integrity:
     stale_bar_multiplier: 2.0

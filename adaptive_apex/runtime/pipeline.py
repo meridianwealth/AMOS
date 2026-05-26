@@ -3,14 +3,14 @@ from __future__ import annotations
 from adaptive_apex.compliance.universe import InstrumentSpec
 from adaptive_apex.compliance.sharia import ShariaComplianceGate
 from adaptive_apex.features.engine import FeatureEngine
-from adaptive_apex.alpha.trend_breakout_v1 import TrendBreakoutForecastModel
+from adaptive_apex.alpha.base import BaseAlphaModel
+from adaptive_apex.alpha.registry import get_strategy_class
 from adaptive_apex.execution.cost_model import CostModel
 from adaptive_apex.runtime.economics import EconomicsEngine
 from adaptive_apex.runtime.kernel import Kernel, KernelInput, KernelDecision
 from adaptive_apex.strategy.simple_v0 import SimpleV0Strategy
 from adaptive_apex.runtime.types import PipelineResult
-from adaptive_apex.config import load_yaml, get_economics_config
-
+from adaptive_apex.config import load_yaml, get_economics_config, get_strategy_config
 
 class RuntimePipeline:
     """
@@ -37,7 +37,7 @@ class RuntimePipeline:
         self,
         compliance_gate: ShariaComplianceGate | None = None,
         feature_engine: FeatureEngine | None = None,
-        alpha_model: TrendBreakoutForecastModel | None = None,
+        alpha_model: BaseAlphaModel | None = None,
         cost_model: CostModel | None = None,
         economics_engine: EconomicsEngine | None = None,
         kernel: Kernel | None = None,
@@ -49,7 +49,14 @@ class RuntimePipeline:
 
         self.compliance_gate = compliance_gate or ShariaComplianceGate()
         self.feature_engine = feature_engine or FeatureEngine()
-        self.alpha_model = alpha_model or TrendBreakoutForecastModel()
+
+        if alpha_model is not None:
+            self.alpha_model = alpha_model
+        else:
+            strat_cfg = get_strategy_config(cfg)
+            StrategyClass = get_strategy_class(strat_cfg["active"])
+            self.alpha_model = StrategyClass()
+
         self.cost_model = cost_model or CostModel()
         self.economics_engine = economics_engine or EconomicsEngine(
             min_net_edge_bps=econ_cfg["min_net_edge_bps"],
