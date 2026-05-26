@@ -1,5 +1,5 @@
 from adaptive_apex.features.engine import FeatureEngine
-from adaptive_apex.alpha.forecast import TrendBreakoutForecastModel
+from adaptive_apex.alpha.trend_breakout_v1 import TrendBreakoutForecastModel
 from adaptive_apex.execution.cost_model import CostModel
 from adaptive_apex.runtime.economics import EconomicsEngine
 

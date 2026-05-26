@@ -1,6 +1,6 @@
 from dataclasses import asdict
 
-from adaptive_apex.alpha.forecast import TrendBreakoutForecastModel
+from adaptive_apex.alpha.trend_breakout_v1 import TrendBreakoutForecastModel
 from adaptive_apex.features.combine import FeatureBundle
 from adaptive_apex.features.daily import DailyFeatures
 from adaptive_apex.features.execution import ExecutionFeatures

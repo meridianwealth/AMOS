@@ -4,7 +4,7 @@ import argparse
 import json
 from pathlib import Path
 
-from adaptive_apex.alpha.forecast import TrendBreakoutForecastModel
+from adaptive_apex.alpha.trend_breakout_v1 import TrendBreakoutForecastModel
 from adaptive_apex.replay.csv_replay_adapter import CSVReplayAdapter
 from adaptive_apex.runtime.pipeline import RuntimePipeline
 from adaptive_apex.strategy_testing.t1_strategy_tester import StrategyTester

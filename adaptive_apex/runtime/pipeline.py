@@ -3,7 +3,7 @@ from __future__ import annotations
 from adaptive_apex.compliance.universe import InstrumentSpec
 from adaptive_apex.compliance.sharia import ShariaComplianceGate
 from adaptive_apex.features.engine import FeatureEngine
-from adaptive_apex.alpha.forecast import TrendBreakoutForecastModel
+from adaptive_apex.alpha.trend_breakout_v1 import TrendBreakoutForecastModel
 from adaptive_apex.execution.cost_model import CostModel
 from adaptive_apex.runtime.economics import EconomicsEngine
 from adaptive_apex.runtime.kernel import Kernel, KernelInput, KernelDecision

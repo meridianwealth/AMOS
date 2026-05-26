@@ -1,17 +1,31 @@
-from adaptive_apex.alpha.types import AlphaForecast
+"""
+adaptive_apex/alpha/
+
+Each strategy is a single file implementing BaseAlphaModel:
+  - trend_breakout_v1.py — v1, measured null result, baseline
+  - mean_reversion_v2.py — v2, in development (Phase 3)
+"""
+
 from adaptive_apex.alpha.base import BaseAlphaModel
-from adaptive_apex.alpha.trend_regime import TrendRegimeAssessment, TrendRegimeModel
-from adaptive_apex.alpha.breakout_entry import BreakoutEntryAssessment, BreakoutEntryModel
-from adaptive_apex.alpha.forecast import TrendBreakoutForecastModel
+from adaptive_apex.alpha.types import AlphaForecast
+from adaptive_apex.alpha.diagnostics import AlphaDiagnostics
+from adaptive_apex.alpha.trend_breakout_v1 import (
+    TrendBreakoutForecastModel,
+    TrendRegimeAssessment,
+    TrendRegimeModel,
+    BreakoutEntryAssessment,
+    BreakoutEntryModel,
+)
 from adaptive_apex.alpha.empirical_bucket_forecast import EmpiricalBucketForecastModel
 
 __all__ = [
-    "AlphaForecast",
     "BaseAlphaModel",
+    "AlphaForecast",
+    "AlphaDiagnostics",
+    "TrendBreakoutForecastModel",
     "TrendRegimeAssessment",
     "TrendRegimeModel",
     "BreakoutEntryAssessment",
     "BreakoutEntryModel",
-    "TrendBreakoutForecastModel",
     "EmpiricalBucketForecastModel",
 ]
