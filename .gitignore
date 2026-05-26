@@ -57,3 +57,6 @@ logs/
 
 # Obsidian per-machine state
 .obsidian/workspace.json
+
+# Generated plots / artifacts at project root
+Figure_*.png
