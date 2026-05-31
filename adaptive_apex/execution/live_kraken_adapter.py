@@ -144,10 +144,31 @@ class LiveKrakenAdapter:
     # =========================
     # SYMBOL / TYPE MAPPING
     # =========================
+    # Allowlist of symbols this adapter is permitted to trade.
+    # Only BTC-USD has been validated. Any other symbol is a bug.
+    _ALLOWED_SYMBOLS = {"BTC-USD"}
+
     def _to_kraken_pair(self, symbol: str) -> str:
+        if symbol not in self._ALLOWED_SYMBOLS:
+            raise ValueError(
+                f"Symbol {symbol!r} is not in the allowlist {self._ALLOWED_SYMBOLS}. "
+                f"This adapter has not been validated for other symbols. "
+                f"To trade a new symbol, add it to _ALLOWED_SYMBOLS deliberately."
+            )
         if symbol == "BTC-USD":
             return "XBTUSD"
         return symbol.replace("-", "")
+    
+    def verify_credentials(self) -> dict:
+        """
+        Verifies that the configured API key/secret can actually authenticate
+        against Kraken. Hits the Balance endpoint, which requires valid auth.
+        Returns the balance dict on success; raises on failure.
+
+        Use this for Gate 2 verification — connect() only checks public
+        endpoints and gives false confidence about credential validity.
+        """
+        return self._private_request("Balance")
 
     def _to_kraken_order_type(self, order_type: str) -> str:
         return {
@@ -174,6 +195,18 @@ class LiveKrakenAdapter:
         quantity = float(order_request["quantity"])
         if quantity <= 0:
             raise ValueError("Quantity must be positive")
+
+        # Defensive cap to prevent runaway orders. The cap is intentionally
+        # tiny because this codebase has never sent a real order before; we
+        # are validating execution paths, not running production volume.
+        # Raise this cap deliberately once execution is validated.
+        MAX_QUANTITY_BTC = 0.001
+        if quantity > MAX_QUANTITY_BTC:
+            raise ValueError(
+                f"Quantity {quantity} exceeds defensive cap {MAX_QUANTITY_BTC}. "
+                f"If you are deliberately running larger size, raise this "
+                f"constant in live_kraken_adapter.py."
+            )
 
         validate_only = bool(order_request.get("validate", False))
 

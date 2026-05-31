@@ -27,7 +27,7 @@ class LiveBot:
         recorder: TradeRecorder | None = None,
         event_enricher: LiveEventEnricher | None = None,
         lifecycle: LiveLifecycleManager | None = None,   # ✅ ADD THIS
-        quantity: float = 1.0,
+        quantity: float = 0.0001,
         validate_only: bool = True,                      # ✅ ADD THIS
     ):
         self.adapter = adapter
