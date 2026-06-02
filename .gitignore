@@ -60,3 +60,7 @@ logs/
 
 # Generated plots / artifacts at project root
 Figure_*.png
+
+# Console credential store (never commit)
+secrets/
+secrets/connections.json
