@@ -32,7 +32,7 @@ class BucketModel:
 
     def __init__(
         self,
-        round_trip_cost_bps: float = 32.0,
+        round_trip_cost_bps: float = 80.0,
         min_samples_per_bucket: int = 5,
         min_edge_to_cost: float = 1.5,
     ):

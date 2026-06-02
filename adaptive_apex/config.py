@@ -55,3 +55,9 @@ def get_strategy_config(cfg: dict) -> dict:
         "active": str(strategy.get("active", "trend_breakout_v1")),
         "available": list(strategy.get("available", ["trend_breakout_v1"])),
     }
+
+def get_cost_config(cfg: dict) -> dict:
+    costs = cfg.get("costs", {})
+    return {
+        "round_trip_cost_bps": float(costs.get("round_trip_cost_bps", 80.0)),
+    }

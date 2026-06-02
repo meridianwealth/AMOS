@@ -11,7 +11,11 @@ class FeeSchedule:
 DEFAULT_FEE_SCHEDULES = {
     "coinbase": FeeSchedule(venue="coinbase", maker_bps=10.0, taker_bps=20.0),
     "binance": FeeSchedule(venue="binance", maker_bps=10.0, taker_bps=10.0),
-    "kraken": FeeSchedule(venue="kraken", maker_bps=16.0, taker_bps=26.0),
+# Measured 2026-05-31 against real Kraken spot fills (lowest volume tier):
+    # taker fee = 40 bps/side. Maker = 25 bps/side per Kraken's published
+    # lowest-tier schedule (not yet independently measured). Previous values
+    # (16/26) understated taker by 14 bps/side and were never validated.
+    "kraken": FeeSchedule(venue="kraken", maker_bps=25.0, taker_bps=40.0),
     "ibkr": FeeSchedule(venue="ibkr", maker_bps=5.0, taker_bps=5.0),
     "paper_default": FeeSchedule(venue="paper_default", maker_bps=10.0, taker_bps=10.0),
 }

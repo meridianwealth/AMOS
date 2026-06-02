@@ -124,7 +124,7 @@ class CalibrationDataset:
 # Aggregation Utilities (Phase 9 core)
 # =========================
 
-def compute_bucket_statistics(rows: list[CalibrationRow], round_trip_cost_bps: float = 32.0) -> dict:
+def compute_bucket_statistics(rows: list[CalibrationRow], round_trip_cost_bps: float = 80.0) -> dict:
     if not rows:
         return {}
 
@@ -205,7 +205,7 @@ def group_by_bucket(rows: List[CalibrationRow]) -> dict[str, List[CalibrationRow
     return buckets
 
 
-def compute_all_bucket_stats(dataset: CalibrationDataset, round_trip_cost_bps: float = 32.0) -> dict:
+def compute_all_bucket_stats(dataset: CalibrationDataset, round_trip_cost_bps: float = 80.0) -> dict:
     grouped = group_by_bucket(dataset.rows)
 
     results = {}

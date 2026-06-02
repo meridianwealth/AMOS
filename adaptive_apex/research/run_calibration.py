@@ -40,6 +40,7 @@ from datetime import datetime, timedelta, timezone
 from pathlib import Path
 
 from adaptive_apex.alpha.registry import get_strategy_class, list_available_strategies
+from adaptive_apex.config import load_yaml, get_cost_config
 from adaptive_apex.connectors.binance_adapter import BinanceAdapter
 from adaptive_apex.research.bar_data import Bar
 from adaptive_apex.research.bar_io import load_bars as _bar_io_load_bars, save_bars as _bar_io_save_bars
@@ -56,7 +57,7 @@ DATA_DIR = PROJECT_ROOT / "data" / "markets" / "real"
 DAILY_PATH = DATA_DIR / "BTCUSDT_BINANCE_1d.jsonl"
 H4_PATH = DATA_DIR / "BTCUSDT_BINANCE_4h.jsonl"
 
-ROUND_TRIP_COST_BPS = 32.0
+ROUND_TRIP_COST_BPS = 80
 
 # H4 bars per day, used to translate strategy.horizon_days to bar count.
 H4_BARS_PER_DAY = 6

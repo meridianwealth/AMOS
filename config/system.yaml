@@ -24,6 +24,23 @@ gates:
     spread_bps_soft: 10
     spread_bps_soft2: 14
 
+  costs:
+    # Round-trip transaction cost assumption for research/calibration.
+    #
+    # MEASURED 2026-05-31 against real Kraken spot fills: two 0.0001 BTC market
+    # orders, lowest volume tier. Taker fee = 40 bps per side = 80 bps round
+    # trip in fees alone. Spread crossed twice on market orders adds more on top
+    # (not cleanly isolated; all-in estimate ~85-95 bps).
+    #
+    # This is the MARKET-ORDER (taker) cost. It is the number we have hard data
+    # for. If limit-order (maker) execution is later validated AND its real cost
+    # is measured, this may be lowered to the measured maker figure (~50 bps).
+    #
+    # DO NOT lower this without measured data. The previous value (32 bps) was an
+    # unvalidated optimistic assumption that made unprofitable strategies (v1, v2)
+    # appear closer to viable than they were.
+    round_trip_cost_bps: 80.0
+
   economics:
     enabled: true
     min_net_edge_bps: 25.0
