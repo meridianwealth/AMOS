@@ -4,6 +4,7 @@ strategy:
   available:
     - trend_breakout_v1
     - mean_reversion_v2
+    - ema_regime_v3
 gates:
   data_integrity:
     stale_bar_multiplier: 2.0
@@ -62,6 +63,13 @@ risk:
 
 broker:
   name: kraken
+
+paper:
+  # Paper-on-live-data mode. Driven by run_paper_live_loop.py.
+  # No real orders are ever submitted.
+  poll_interval_seconds: 60
+  warmup_bars: 0  # 0 = disabled; Kraken returns 720 daily bars so ema_200 is valid from day 1
+  output_dir: artifacts/paper_live  # separate from artifacts/paper which is used by tests
 
 coinbase:
   api_base_url: https://api.exchange.coinbase.com

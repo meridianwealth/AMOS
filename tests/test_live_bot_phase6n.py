@@ -1,5 +1,6 @@
 from types import SimpleNamespace
 
+from adaptive_apex.runtime.kernel import KernelDecision
 from adaptive_apex.runtime.live_bot import LiveBot
 from adaptive_apex.runtime.live_risk import LiveRiskManager
 from adaptive_apex.runtime.live_position_state import LivePositionState
@@ -31,6 +32,9 @@ class FakeAdapter:
             "raw": {"descr": {"order": "buy 0.001 XBTUSD @ market"}},
         }
 
+    def get_ohlc_bars(self, symbol, interval_minutes):
+        return []
+
     def get_open_positions(self):
         return []
 
@@ -45,7 +49,7 @@ class FakePipeline:
             venue=market_event["venue"],
             status="PASS",
             stage="kernel",
-            decision={"action": "TRADE"},
+            decision=KernelDecision(action="TRADE", reasons=("PASS",)),
             intent={"direction": "LONG", "source": "test"},
             economics=SimpleNamespace(
                 expected_net_edge_bps=150.0,

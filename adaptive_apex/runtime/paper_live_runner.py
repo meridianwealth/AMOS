@@ -1,0 +1,101 @@
+from __future__ import annotations
+
+from datetime import datetime, timezone
+from typing import Callable
+
+from adaptive_apex.compliance.universe import InstrumentSpec
+from adaptive_apex.runtime.live_event_enricher import LiveEventEnricher
+from adaptive_apex.runtime.paper_bot import PaperBot
+
+
+def _utc_date_str() -> str:
+    return datetime.now(timezone.utc).strftime("%Y-%m-%d")
+
+
+class PaperLiveRunner:
+    """
+    Orchestrates one paper-trading evaluation per UTC calendar day.
+
+    Wires: live Kraken adapter → LiveEventEnricher → PaperBot.
+    Injects Kraken taker costs (measured 2026-05-31) so simulated fills are
+    honest — without this, PaperBrokerSimulator defaults to 10 bps fees which
+    flatters results vs the real ~85 bps round-trip taker cost.
+
+    Bar dedup: strategies are daily-bar gated. Calling tick() more often than
+    once per UTC day is safe — the second call is a no-op until the date rolls.
+
+    Warmup gate: if warmup_bars > 0, the first N evaluations do not dispatch to
+    PaperBot. The live Kraken adapter returns 720 daily bars by default, so
+    indicators (ema_200_d) are fully warmed from day 1; warmup_bars=0 is the
+    correct default for live operation. Set a non-zero value only if you need
+    to observe a settling period before the first entry.
+    """
+
+    # Measured Kraken taker fee per side (2026-05-31). DO NOT lower without
+    # fresh measured data — see Instructions.md and config/system.yaml.
+    KRAKEN_TAKER_FEES_BPS: float = 40.0
+    SLIPPAGE_BPS: float = 5.0
+
+    def __init__(
+        self,
+        bot: PaperBot,
+        enricher: LiveEventEnricher,
+        instrument: InstrumentSpec,
+        warmup_bars: int = 0,
+        _clock: Callable[[], str] | None = None,
+    ):
+        self.bot = bot
+        self.enricher = enricher
+        self.instrument = instrument
+        self.warmup_bars = int(warmup_bars)
+        self._clock = _clock or _utc_date_str
+        self._last_bar_date: str | None = None
+        self._bars_evaluated: int = 0
+
+    def tick(self, adapter) -> dict:
+        """
+        Process one poll cycle. Returns immediately with ALREADY_EVALUATED_TODAY
+        if the current UTC date's bar was already processed. Otherwise:
+          1. Fetches and enriches the latest market event
+          2. Overrides fees/slippage with Kraken taker values
+          3. Dispatches to PaperBot (or returns WARMUP if still in warmup)
+
+        The caller is responsible for catching exceptions from the adapter/enricher
+        and deciding whether to retry or fail-closed.
+        """
+        today = self._clock()
+
+        if self._last_bar_date == today:
+            return {"status": "ALREADY_EVALUATED_TODAY", "date": today}
+
+        raw_event = adapter.get_latest_market_event(self.instrument.symbol)
+        enriched = dict(self.enricher.enrich(adapter=adapter, market_event=raw_event))
+
+        # Inject Kraken-taker cost. spread_bps stays as delivered by the
+        # adapter (real bid/ask spread from live order book). Fees and slippage
+        # are pinned to measured taker values regardless of what the event carries.
+        enriched["fees_bps"] = self.KRAKEN_TAKER_FEES_BPS
+        enriched["slippage_bps"] = self.SLIPPAGE_BPS
+
+        self._bars_evaluated += 1
+        self._last_bar_date = today
+
+        if self._bars_evaluated <= self.warmup_bars:
+            return {
+                "status": "WARMUP",
+                "bars_evaluated": self._bars_evaluated,
+                "warmup_bars": self.warmup_bars,
+                "date": today,
+            }
+
+        outcome = dict(self.bot.on_market_event(self.instrument, enriched))
+        outcome["date"] = today
+        return outcome
+
+    @property
+    def bars_evaluated(self) -> int:
+        return self._bars_evaluated
+
+    @property
+    def last_bar_date(self) -> str | None:
+        return self._last_bar_date

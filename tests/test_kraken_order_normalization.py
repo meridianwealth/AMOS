@@ -1,8 +1,8 @@
-from adaptive_apex.execution.live_kraken_adapter import KrakenLiveAdapter
+from adaptive_apex.execution.live_kraken_adapter import LiveKrakenAdapter
 from adaptive_apex.runtime.live_order_state import LiveOrderBook
 
 
-class FakeKrakenAdapter(KrakenLiveAdapter):
+class FakeKrakenAdapter(LiveKrakenAdapter):
     def __init__(self, raw_response):
         self.raw_response = raw_response
 

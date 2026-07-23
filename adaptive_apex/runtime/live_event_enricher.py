@@ -19,6 +19,11 @@ class LiveEventEnricher:
     It only supplies dynamic feature inputs.
     """
 
+    # Rolling z-score lookback in 4H bars. Must match
+    # adaptive_apex/features/h4.py:H4FeatureBuilder.ZSCORE_LOOKBACK and
+    # adaptive_apex/indicators/indicator_engine.py:_H4State.ZSCORE_LOOKBACK.
+    ZSCORE_LOOKBACK: int = 12
+
     def __init__(
         self,
         daily_interval_minutes: int = 1440,
@@ -46,6 +51,7 @@ class LiveEventEnricher:
         close_d = closes_d[-1]
 
         close_4h = h4_bars[-1].close
+        closes_4h = [b.close for b in h4_bars]
         volumes_4h = [b.volume for b in h4_bars]
 
         enriched = dict(market_event)
@@ -62,10 +68,29 @@ class LiveEventEnricher:
                 "true_range_4h": self._last_true_range(h4_bars),
                 "volume_4h": h4_bars[-1].volume,
                 "volume_sma_20_4h": sma(volumes_4h, 20),
+                # Required by mean_reversion_v2; without it the strategy can never
+                # trigger on live data (the h4 builder defaults a missing zscore to 0).
+                "zscore_4h": self._zscore(closes_4h, self.ZSCORE_LOOKBACK),
             }
         )
 
         return enriched
+
+    @staticmethod
+    def _zscore(closes: list[float], lookback: int) -> float:
+        """Z-score of the current close vs the population mean/std of the prior
+        `lookback` closes (current bar excluded). 0.0 if insufficient data or zero
+        variance. Matches indicator_engine._H4State.snapshot exactly.
+        """
+        prior = closes[-(lookback + 1):-1]
+        if len(prior) < 2:
+            return 0.0
+        mean = sum(prior) / len(prior)
+        var = sum((c - mean) ** 2 for c in prior) / len(prior)
+        std = var ** 0.5
+        if std <= 0.0:
+            return 0.0
+        return (closes[-1] - mean) / std
 
     @staticmethod
     def _validate_bars(bars: list[OHLCBar], min_count: int, name: str) -> None:

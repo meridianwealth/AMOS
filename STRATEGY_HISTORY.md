@@ -1,249 +1,194 @@
-# Adaptive Apex — Strategy History
+# Phase 0 Pre-Registration — v4 Crash-Protection (SMA-50 Long/Cash Regime Allocation)
 
-A running record of strategies tested, what was learned, and what informs the
-next strategy. Each entry is written **after** measurement, not before.
+**Status:** DRAFT — not frozen.
+**Date drafted:** 2026-06-09.
+**Authorship:** Claude drafted the scaffold and the mechanical sections (rule mechanics,
+benchmark, kill criteria, multiple-comparisons bar, data plan). **Meridian owns Section 4
+(Mechanism & Counterparty) and ratifies the kill thresholds in Section 6.** The document is
+not frozen — and v4 is not eligible to test — until both are done (see freeze block, §12).
 
-The purpose of this document is to make cross-strategy learning possible.
-Without it, every new strategy gets designed from scratch and we forget why
-the previous ones failed.
-
-**Writing rules:**
-
-- Each entry must include: (1) the hypothesis tested, (2) the measured outcome,
-  (3) the verdict, (4) what was learned that informs future work.
-- Every claim must be falsifiable or attributable. No vague language
-  ("didn't work very well"); state the numbers ("+9.44 bps gross, t=0.69,
-  killed per criteria 2/3/4").
-- No "if we had tuned X it would have worked." That is in-sample optimization,
-  not learning. Record what was tested and what happened.
-- Parameters are committed **before** measurement and judged against
-  pre-committed kill criteria. They are not chosen by the measurement.
+The purpose of this document is to commit *what* will be tested, *how*, and *what result
+kills it* — **before any clean validation data is touched.** Anything decided after looking
+at the validation data is in-sample optimisation, not a test.
 
 ---
 
-## Project scope
+## 1. Purpose
 
-All strategies tested have used **BTC-USD spot only**. This is a deliberate
-scoping decision: keeping the asset universe to one during infrastructure
-development means we measure strategy effects rather than cross-asset
-interaction effects. The measurement framework is designed to generalize to
-other assets later, but none have been tested.
+Test whether a long/cash regime allocation that exits to cash below a 50-day moving average
+delivers better risk-adjusted return than simply holding — i.e. whether the "crash-protection"
+property observed on BTC is a real, repeatable edge or was path-luck.
 
-Sharia-compliance constraints (spot-only, no leverage, no shorting, no
-interest-bearing instruments) further narrow the eventual asset universe.
-Scope will broaden later.
-
-**Data:** BTC/USDT from Binance, 2023-01-01 to 2026-05-22 (1238 daily bars,
-7427 4H bars). BTC/USDT is used as a proxy for BTC/USD; acceptable for
-research, but venue-native data would be preferred for production cost
-modeling.
+This is the first candidate after three kills (v1, v2, v3) and one diagnostic illustration
+(SMA-50 on BTC). It is **attempt #4+** at finding edge — see §7.
 
 ---
 
-## Transaction cost (the number every verdict depends on)
+## 2. The Frozen Rule (exact specification)
 
-**Round-trip cost: ~80 bps (measured).** Not the 32 bps originally assumed.
-
-Measured 2026-05-31 against real Kraken spot fills: two 0.0001 BTC market
-orders at the lowest volume tier. Taker fee = 40 bps per side = **80 bps
-round-trip in fees alone**. Spread crossed twice on market orders adds more
-on top (not cleanly isolated; all-in estimate ~85-95 bps).
-
-This correction reframes every strategy verdict below. The original 32 bps
-was an unvalidated assumption that made unprofitable strategies appear closer
-to viable than they were. The honest bar for a viable strategy is now roughly
-**130-160 bps gross** (to clear ~80-90 bps cost with a safety margin) — a
-brutal target for retail price-action signals.
-
-**Cost lever identified:** maker (limit) orders cost ~62 bps round-trip in the
-corrected cost model vs ~92 bps for taker (market) orders. Switching execution
-style could nearly halve cost. This has not yet been validated with a real
-limit-order fill — do not assume the lower number until measured.
-
----
-
-## v1 — trend_breakout_v1
-
-**Purpose:** Test the end-to-end gate pipeline on real data with a simple
-trend-following strategy. Edge measurement was secondary to infrastructure
-validation — this was a vehicle to exercise the whole system (compliance,
-features, alpha, cost, economics, kernel, lifecycle) on real data, not a
-serious bid for edge.
-
-**Hypothesis:** BTC trends continue once they start, especially when confirmed
-by a 4H breakout above the 20-bar high, with at least one of (range expansion,
-volume confirmation), during a strong daily uptrend.
-
-**Specification:**
-- Long-only
-- Daily regime: `trend_up` (close > ema_200 AND ema_50 > ema_200) AND adx_14 ≥ 22
-- 4H trigger: `breakout_up` AND (range_expansion OR volume_confirmed)
-- Stop 113 bps, Target 150 bps (R/R = 1.33)
-- Horizon 15 days (90 4H bars)
-
-**Measurement (honest, post-Phase-5, at corrected 80 bps cost):**
-- 47 entries fired out of 7223 candidate bars (0.65% fire rate)
-- 28 take-profit / 19 stop-loss
-- Overall realized: **+62.56 bps gross / −17.44 bps net**
-- Overall SEM 39.59 bps; **t-statistic +1.58**
-- Hit-target rate 60% (above the R/R breakeven of ~43%)
-
-**Verdict: KILLED.**
-- t = 1.58 < 2.5 → not statistically significant
-- Net −17.44 bps at real cost → unprofitable
-- Direction was positive (gross > 0) but neither statistically nor
-  economically sufficient.
-
-**What we learned:**
-1. The infrastructure works end-to-end.
-2. The earlier v1 measurement (255 entries, +37 gross / +5 net) was **wrong** —
-   the calibration filter (trend_up + breakout_up only) didn't match v1's
-   actual entry logic (which also requires ADX ≥ 22 and a confirmation). Fixed
-   in Phase 5 by having calibration call `forecast()` directly. Lesson:
-   measurement code that duplicates strategy logic will eventually disagree
-   with it.
-3. At the corrected 80 bps cost, v1 was always a loser. The wrong 32 bps
-   assumption made it look marginal (+30 net) when it was actually −17 net.
-4. v1's R/R (1.33) was too tight to carry enough cushion against real cost.
-
-**Status:** Retired. Not deployed. Baseline future strategies must beat.
+- **Instrument basis:** daily spot bars. One decision per daily close. Spot-only, long-only,
+  no leverage, no shorting (Sharia).
+- **Indicator:** `SMA_50(t)` = simple mean of the 50 most recent daily closes, through and
+  including close of day *t*.
+- **Target state for day *t+1*:** `LONG` if `close(t) > SMA_50(t)`; otherwise `FLAT` (cash).
+- **Comparison is strict** (`>`). On exact equality → `FLAT`.
+- **Execution / lookahead safety:** the decision at `close(t)` uses only data up to `close(t)`.
+  The chosen state is held over day *t+1*, and day *t+1*'s close-to-close return is attributed
+  to it. No intrabar logic.
+- **Cash leg:** quote currency, **0% return** (no interest — Sharia, and conservative).
+- **Position size:** binary — 100% allocated in `LONG`, 0% in `FLAT`. No sizing,
+  no conviction-weighting. (Sizing is a later layer and is explicitly **out of scope** for v4
+  validation; v4 tests the raw allocation rule only.)
+- **Transaction cost:** charged on every state change. One change = one market order =
+  **40 bps** (measured per-side taker, Kraken). A full `FLAT→LONG→FLAT` cycle = **80 bps**
+  round-trip. The figure is the centralised measured cost in config — not re-typed here.
+- **Filters:** none. Exactly one parameter (the 50-day lookback), committed at **50**. Frozen.
 
 ---
 
-## v2 — mean_reversion_v2
+## 3. Why 50 — and why BTC cannot validate this
 
-**Purpose:** First attempt at a strategy that might actually have edge. Tested
-a fundamentally different hypothesis from v1 (reversion, not momentum) to
-expand the evidence base.
+The 50-day lookback was chosen by **eyeballing BTC daily candles over roughly 2023–2026**.
+It was not derived from data and not swept. That is acceptable as a *hypothesis source* — but
+it means **BTC over any window overlapping the eyeball period is in-sample and contaminated.**
 
-**Hypothesis:** BTC mean-reverts after sharp drops within larger uptrends.
-When the daily trend is up but the 4H close has dropped ≥2 standard deviations
-below its recent 12-bar mean, the drop is more likely to reverse than continue.
-
-**Hypothesis origin:** Proposed by Claude after v1's null result. The operator
-did not have a strong independent view and accepted it as "reasonable enough
-to test." Recorded honestly because it matters: the hypothesis was not
-independently owned, and it turned out to be wrong. Claude does not have
-reliable market-behavior insight — pattern-matching against plausible-sounding
-strategies is not the same as predicting what works. Future strategies need a
-genuine hypothesis commitment from the operator, not deference to whatever
-Claude proposes.
-
-**Specification:**
-- Long-only
-- Daily regime: `trend_up` = True
-- 4H trigger: `zscore` of close ≤ −2.0 (12-bar lookback, excluding current bar)
-- Stop 113 bps, Target 250 bps (R/R = 2.21)
-- Horizon 15 days (90 4H bars)
-
-**Measurement (BTC 2023-2026):**
-- 411 entries fired out of 7223 candidate bars (5.69% fire rate)
-- 254 stop-loss / 156 take-profit / 1 time-exit
-- Overall realized: **+9.44 bps gross** (= −70.56 bps net at 80 bps cost)
-- Overall SEM 13.58 bps; **t-statistic +0.69**
-- Hit-target rate 38%; hit-stop rate 62% (stops out 1.6× more than it hits target)
-- Largest bucket (n=129): −10.36 bps gross, t = −0.45 (negative, statistically zero)
-
-**Verdict: KILLED** (three of four pre-committed kill criteria triggered):
-1. Fewer than 100 entries → PASSED (411)
-2. Realized gross < 60 bps in largest bucket → FAILED (−10.36)
-3. Hit-target rate < 45% in largest bucket → FAILED (35.66%)
-4. Realization ratio < 0.20 → FAILED (~0.10)
-
-Four-way matrix: t = 0.69 < 2.5 AND gross << 80 bps → **kill fast.**
-
-**What we learned:**
-1. The "drops within uptrends mean-revert quickly" hypothesis is **wrong** on
-   BTC 2023-2026 at the 4H timescale. Drops continue more often than they
-   reverse (62% hit-stop vs 38% hit-target).
-2. This is structural, not parameter sensitivity. The two largest buckets
-   (n=129, n=99) had clearly negative gross edge. No threshold change that
-   keeps the strategy recognizable would rescue it.
-3. The few high-edge buckets (n=1 each, +200 to +345 bps) are single
-   observations with effectively infinite uncertainty. Meaningless. Resist
-   reading narrative into them.
-4. Predicted edge was overstated ~10× (forecast ~80-150 bps; realized +9). The
-   forecast magnitude was anchored to v1's ceiling for symmetry, not derived
-   from data.
-
-**Status:** Retired. Hypothesis falsified on this dataset. Not deployed.
+**Consequence (hard rule):** BTC is the hypothesis generator only. It **cannot** serve as a
+validation asset for v4. Validation must run on assets/periods the eye never trained on —
+ETH in Phase 1, the remaining qualifying coins in Phase 2.
 
 ---
 
-## Cross-cutting learnings (after v1 + v2)
+## 4. Mechanism & Counterparty — *[ TO BE COMMITTED BY MERIDIAN ]*
 
-Two strategies measured, both killed. Each null result narrowed the problem
-space. What follows is what we now know, separated from what we still don't.
+> Per the v2 lesson, this section is not Claude's to fill. A Claude-proposed hypothesis was
+> the documented mistake in v2. A blank or a hand-wave here means **v4 is not ready to test.**
 
-### What we know
+**Q1 — Mechanism.** Why should "exit to cash when price is below its 50-day average" produce
+better return-per-drawdown than holding? State the behavioural or structural reason.
 
-1. **The cost barrier is brutal and was underestimated.** Real round-trip cost
-   is ~80 bps (measured), not 32 (assumed). The viable-strategy bar is
-   ~130-160 bps gross with safety margin. Both strategies tested were far below
-   this once measured honestly.
+> _[ answer ]_
 
-2. **Predicted edge has been systematically overstated.** v1's forecasts were
-   ~0.5× realized; v2's were ~0.1×. Both forecast formulas extrapolated a
-   "reasonable-looking ceiling" rather than calibrating to historical outcomes.
-   Future forecasts should be data-calibrated or stated as direction-only.
+**Q2 — Counterparty.** When the rule sells on the cross-down and rebuys on the cross-up, who
+is on the other side of those trades, and why do they persistently take the losing side?
 
-3. **The drift problem is real and was active.** The pre-Phase-5 calibration
-   filter didn't match v1's actual entry logic, inflating its measured edge.
-   Now prevented: calibration calls `forecast()` directly (single source of
-   truth).
+> _[ answer ]_
 
-4. **Hit-target rate above breakeven is necessary but not sufficient.** Both
-   strategies beat their R/R breakeven hit rates and still failed, because cost
-   wiped out the cushion.
+**Q3 — Crowding.** Trend-following / crisis alpha is a known, published phenomenon already
+harvested by managed-futures funds. Given that, why is any edge left for a retail spot-only
+long/cash version, and why isn't it arbed away?
 
-5. **Sample-size-1 buckets are seductive and meaningless.** Resist interpreting
-   them.
+> _[ answer ]_
 
-### What we don't know
+**Q4 — Mechanism-level falsification.** State the observation that would convince you the
+mechanism is *absent* — independent of the statistical kill criteria in §6.
 
-1. Whether BTC has *any* exploitable edge at the 4H timescale for retail-cost
-   participants. Two failures isn't proof of none — but it's evidence worth
-   taking seriously.
-2. Whether the failures were timescale-specific or strategy-specific. Both v1
-   and v2 ran at 4H. Untested: daily or weekly.
-3. Whether 2023-2026 is representative of BTC's future (no multi-year bear or
-   sideways regime in the sample).
-4. Whether the hypotheses tried are crowded. We have priors, not direct evidence.
-5. Whether the failures are BTC-specific. Only BTC has been tested.
-
-### Execution validation (separate from strategy edge)
-
-The full live execution path was validated end-to-end against Kraken
-(2026-05-31): real buy and sell orders filled and reconciled against the
-broker's view, at trivial size (0.0001 BTC). The muscle works. This is also
-where the 80 bps cost reality was measured. Cost: $0.057 — cheap tuition for
-correcting an assumption that underpinned every strategy decision.
+> _[ answer ]_
 
 ---
 
-## What this points toward for v3 (not yet chosen)
+## 5. Benchmark
 
-v3 should be designed from principle, **not** as a reflexive correction of
-v2's specific failure. The cost reality forces the design: v3 needs either
-enough edge to clear ~130-160 bps gross, OR a structure that reduces cost.
+- **Comparator:** buy-and-hold of the same asset over the same window. B&H pays one entry
+  cost (negligible amortised) and is otherwise cost-free; v4 pays cost on every switch. This
+  is the honest, hard comparison — the passive option is nearly free.
+- **Primary metric:** return-per-max-drawdown = `total_return / |max_drawdown|`, computed on
+  the **equity curve**, net of cost.
+- **Secondary metric:** total net return.
 
-Three dimensions to change (pick deliberately, document the choice):
-
-- **Timescale.** 4H may be too noisy for retail cost. Daily/weekly has more
-  signal per trade and fewer trades, so cost matters less in aggregate.
-- **Signal source.** v1 and v2 were both price-action only. A different,
-  potentially less-crowded source (on-chain, funding, vol structure) is an
-  option — at the cost of data-engineering complexity.
-- **Structure.** Trade-by-trade timing vs regime allocation ("be in BTC during
-  clean uptrends, in cash otherwise"). Lower frequency, higher conviction per
-  decision.
-
-The unpopular option that stays on the table: two null results is enough to
-ask whether retail BTC at this timescale has available edge at all, before
-committing more time. Revisiting the framing is not giving up; it is checking
-the work points at the right problem.
+Note: a result *within noise* of buy-and-hold is a **fail**, not a pass. In the SMA-50 split
+test, the eyeballed 2023–2026 window produced a tie (3.44 vs 3.43) — that outcome would fail.
 
 ---
 
-*Last updated: 2026-05-31. Strategies measured: 2 (v1, v2). Working strategies
-found: 0.*
+## 6. Pre-Committed Kill Criteria — *[ PROPOSED: ratify or adjust before freeze ]*
+
+Any single criterion failing kills v4. Thresholds are proposed defaults; Meridian ratifies.
+
+- **KC1 (primary, Phase 1 / ETH):** net of cost, v4 return-per-maxDD must be **≥ 1.25 ×**
+  buy-and-hold's. Within ±25% or below = **FAIL** (a tie is a fail).
+- **KC2 (raw-return floor):** v4 net total return must be **≥ 50%** of B&H net total return.
+  Guards against a flattering ratio built on a trivial absolute return.
+- **KC3 (single-episode robustness):** remove the single largest drawdown-avoidance episode;
+  if v4's return-per-maxDD then falls below B&H's, **FAIL** — the result was path-luck, not a
+  repeatable property.
+- **KC4 (multiple-comparisons haircut):** v4 is attempt #4+. The KC1 margin must survive a
+  deflation adjustment for the number of rules tried (deflated-Sharpe-style). If it only
+  clears the naive bar, **FAIL**. See §7.
+- **KC5 (cross-asset, Phase 2):** v4 must clear KC1 on a **majority** of qualifying
+  crash-inclusive coins, with correlated coins down-weighted as fewer than one independent
+  vote each. Failure to replicate = **FAIL**.
+
+---
+
+## 7. Multiple-Comparisons Ledger
+
+Rules tested in the edge search so far:
+
+1. v1 — trend_breakout (killed)
+2. v2 — mean_reversion (killed)
+3. v3 — SMA-200 regime allocation (killed)
+4. SMA-50 on BTC (diagnostic illustration; in-sample)
+5. **v4 — this candidate**
+
+Commitment: this count is **never reset**. Every additional rule tried raises the bar the
+next winner must clear. The KC1 margin is read against this count, not against a single
+isolated test.
+
+---
+
+## 8. Data Plan
+
+- **Phase 1 validator:** ETH — the cleanest long, crash-inclusive second asset, and **not**
+  the eyeball source.
+- **Phase 2 universe:** qualifying top-10 coins by history length. Flag SOL / AVAX / and other
+  late listings as **too young for the 2018 and 2022 crashes** → weak tests, recorded as such.
+- **Source:** Binance daily **spot** OHLCV, full history (BTC/ETH from 2017; alts from listing).
+- **Granularity:** daily. Justified — the signal is a 50-*day* average; finer data adds noise
+  and overfitting surface, not signal.
+- **Integrity gate (every series, before any committed run):** re-pull the missing **Nov-2025**
+  month in the BTC archive; verify no missing days, monotonic timestamps, no zero or duplicate
+  bars. A series that fails integrity is not used.
+- **Sharia screen:** Meridian screens the nine alts (business activity + financial ratios;
+  exclude interest-/staking-yield-bearing or non-compliant tokens) **before** they enter the
+  universe.
+
+---
+
+## 9. Falsification & Kill Handling
+
+Any KC failure → v4 is **killed**, logged in `STRATEGY_HISTORY.md` with the measured numbers
+(no vague language), and the project returns to the B-vs-C fork (new owned hypothesis, or stop).
+
+**Banned:** "if we had used 45 / 55 it would have worked." That is in-sample optimisation, not
+learning. Record what was committed and what happened.
+
+---
+
+## 10. Standing Discipline (restated)
+
+- Parameters committed before measurement; no in-sample optimisation.
+- Validation only on clean, held-out assets; **BTC is contaminated** and is generator-only.
+- Costs measured, not assumed (80 bps round-trip, centralised in config).
+- Full file contents when sharing code, not diffs. One thing at a time; one commit per phase.
+
+---
+
+## 11. Implementation Note (built only *after* this doc is frozen)
+
+v4 becomes a **registered strategy** defined once against the system's strategy interface; the
+new allocation-eval path in `strategy_testing/` consumes that one definition plus the
+centralised cost model. **No re-implementation in throwaway scripts** — that is the drift bug
+this is designed to remove. Backtests run through Apex, reproducibly. Walk-forward and the
+parameter sweeper stay out until Phase 3.
+
+---
+
+## 12. Freeze Block
+
+v4 is eligible to test only when all three are signed and dated:
+
+- [ ] **Rule frozen** (§2) — date: ____________
+- [ ] **Mechanism & counterparty committed by Meridian** (§4) — date: ____________
+- [ ] **Kill thresholds ratified** (§6) — date: ____________
+
+Until all three are checked, status remains **DRAFT** and no clean validation data is touched.

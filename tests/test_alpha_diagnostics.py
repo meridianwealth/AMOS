@@ -30,6 +30,9 @@ def _features(*, trend_up=True, adx_14=0.0, breakout_up=False):
             breakout_up=breakout_up,
             range_expansion=False,
             volume_confirmed=False,
+            prev_high_available=True,
+            breakout_distance_bps=((100.0 - (99.0 if breakout_up else 101.0)) / (99.0 if breakout_up else 101.0)) * 10000.0,
+            zscore=0.0,
         ),
         execution=ExecutionFeatures(
             spread_bps=5.0,

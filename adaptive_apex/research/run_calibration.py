@@ -342,6 +342,11 @@ def main() -> None:
     parser.add_argument("--since", type=str, default=None,
                         help="ISO date (YYYY-MM-DD) to fetch from. Default: 2 years ago.")
     args = parser.parse_args()
+# Load the canonical cost assumption from config.
+    global ROUND_TRIP_COST_BPS
+    cost_cfg = get_cost_config(load_yaml("config/system.yaml"))
+    ROUND_TRIP_COST_BPS = cost_cfg["round_trip_cost_bps"]
+    print(f"Round-trip cost assumption: {ROUND_TRIP_COST_BPS:.1f} bps (from config)")
 
     # Resolve and instantiate the strategy.
     StrategyClass = get_strategy_class(args.strategy)

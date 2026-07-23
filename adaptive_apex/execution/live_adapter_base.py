@@ -35,3 +35,7 @@ class LiveAdapterBase(ABC):
     @abstractmethod
     def list_open_orders(self, symbol: str | None = None) -> list[dict]:
         raise NotImplementedError
+
+    @abstractmethod
+    def get_ohlc_bars(self, symbol: str, interval_minutes: int) -> list:
+        raise NotImplementedError

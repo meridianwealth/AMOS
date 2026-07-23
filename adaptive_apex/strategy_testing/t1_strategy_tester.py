@@ -168,6 +168,7 @@ class StrategyTester:
         quantity: float = 1.0,
         execution_model: BarExecutionModel | None = None,
         evidence_recorder: Any | None = None,
+        liquidity_role: str = "taker",
     ):
         if mode not in {"gated", "shadow_alpha"}:
             raise ValueError("mode must be 'gated' or 'shadow_alpha'")
@@ -183,6 +184,7 @@ class StrategyTester:
         )
         self.mode = mode
         self.quantity = float(quantity)
+        self.liquidity_role = str(liquidity_role)
         self.execution_model = execution_model or BarExecutionModel()
         self.evidence_recorder = evidence_recorder
         self.position: BacktestPosition | None = None
@@ -211,7 +213,11 @@ class StrategyTester:
 
     def _entry_allowed(self, result: Any) -> bool:
         if self.mode == "gated":
-            return bool((result.decision or {}).get("action") == "TRADE" and result.alpha is not None)
+            decision = result.decision
+            # Real pipeline returns a KernelDecision dataclass; some callers/tests
+            # pass a plain dict. Support both shapes.
+            action = decision.get("action") if isinstance(decision, dict) else getattr(decision, "action", None)
+            return bool(action == "TRADE" and result.alpha is not None)
         alpha = result.alpha
         return bool(alpha is not None and alpha.direction == "long" and alpha.gross_edge_bps > 0.0)
 
@@ -262,13 +268,14 @@ class StrategyTester:
         if self.evidence_recorder is None:
             return
 
-        decision = result.decision or {}
+        decision = result.decision
         alpha = result.alpha
         strategy = getattr(alpha, "model_name", "unknown_alpha") if alpha is not None else "unknown_alpha"
 
-        alpha_diagnostics = {}
-        if isinstance(decision, dict):
-            alpha_diagnostics = decision.get("alpha_diagnostics", {}) or {}
+        # decision is a KernelDecision dataclass (action, reasons, alpha_diagnostics),
+        # not a dict. Read the diagnostics off the attribute and hand the recorder a
+        # JSON-serializable dict form.
+        alpha_diagnostics = getattr(decision, "alpha_diagnostics", None) or {}
 
         self.evidence_recorder.record_candidate_decision(
             ts=str(market_event.get("ts")),
@@ -276,7 +283,7 @@ class StrategyTester:
             venue=str(result.venue),
             mode=self.mode,
             strategy=strategy,
-            decision=decision,
+            decision=_decision_to_dict(decision),
             alpha=alpha,
             cost=result.cost,
             economics=result.economics,
@@ -371,6 +378,10 @@ class StrategyTester:
             "symbol": event.symbol,
             "venue": event.venue,
             "ts": event.ts,
+            # Drives the CostModel's fee tier. Backtests default to taker (market
+            # orders) to match the measured Kraken live execution path; maker is
+            # an unvalidated lower-cost lever per Instructions.md.
+            "liquidity_role": self.liquidity_role,
             "open": event.open,
             "high": event.high,
             "low": event.low,
@@ -397,6 +408,18 @@ def _price(market_event: dict, field: str) -> float:
     if value is None:
         raise KeyError(f"market_event missing price field: {field}")
     return float(value)
+
+
+def _decision_to_dict(decision: Any) -> dict:
+    """Flatten a KernelDecision (or dict) to a JSON-serializable dict for evidence."""
+    if decision is None:
+        return {}
+    if isinstance(decision, dict):
+        return decision
+    return {
+        "action": getattr(decision, "action", None),
+        "reasons": list(getattr(decision, "reasons", ()) or ()),
+    }
 
 
 def _field(obj: Any, name: str, default: float) -> float:

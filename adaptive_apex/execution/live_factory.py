@@ -1,5 +1,7 @@
 from __future__ import annotations
 
+import os
+
 # from adaptive_apex.connectors.coinbase_adapter import CoinbaseAdapter
 from adaptive_apex.connectors.binance_adapter import BinanceAdapter
 from adaptive_apex.connectors.kraken_adapter import KrakenAdapter
@@ -50,8 +52,14 @@ def build_live_adapter(name: str, config: dict | None = None):
         )
 
     if name == "kraken":
-        api_key = str(config.get("api_key", "")).strip()
-        api_secret = str(config.get("api_secret", "")).strip()
+        # Resolve from env var if the config names one; fall back to direct value.
+        api_key_env = config.get("api_key_env_var", "")
+        api_key = os.environ.get(api_key_env, "") if api_key_env else ""
+        api_key = api_key or str(config.get("api_key", "")).strip()
+
+        api_secret_env = config.get("api_secret_env_var", "")
+        api_secret = os.environ.get(api_secret_env, "") if api_secret_env else ""
+        api_secret = api_secret or str(config.get("api_secret", "")).strip()
 
         if not api_key or not api_secret:
             raise ValueError("Kraken live adapter requires api_key and api_secret")

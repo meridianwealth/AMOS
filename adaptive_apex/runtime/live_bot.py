@@ -131,7 +131,7 @@ class LiveBot:
             }
         )
 
-        if result.decision["action"] != "TRADE" or result.intent is None:
+        if result.decision.action != "TRADE" or result.intent is None:
             return {
                 "status": "NO_TRADE",
                 "symbol": symbol,

@@ -2,6 +2,11 @@ from __future__ import annotations
 
 
 class ReplayFeatureEnricher:
+    # Rolling z-score lookback, in bars. Must match
+    # adaptive_apex/features/h4.py:H4FeatureBuilder.ZSCORE_LOOKBACK and
+    # adaptive_apex/indicators/indicator_engine.py:_H4State.ZSCORE_LOOKBACK.
+    ZSCORE_LOOKBACK: int = 12
+
     def __init__(self):
         self.closes: list[float] = []
         self.highs: list[float] = []
@@ -52,6 +57,10 @@ class ReplayFeatureEnricher:
         enriched["prev_high_available_4h"] = prev_high_available
         enriched["breakout_distance_bps_4h"] = breakout_distance_bps
         enriched["volume_sma_20_4h"] = self._sma(self.volumes, 20)
+        # Rolling z-score of the current close vs the prior M closes. Required by
+        # mean_reversion_v2; without it the strategy can never trigger in replay.
+        # Definition kept in lockstep with H4FeatureBuilder / IndicatorEngine.
+        enriched["zscore_4h"] = self._zscore(self.ZSCORE_LOOKBACK)
 
         # =========================
         # EXECUTION FEATURES
@@ -69,6 +78,21 @@ class ReplayFeatureEnricher:
     def _sma(self, values: list[float], window: int) -> float:
         sample = values[-window:]
         return sum(sample) / len(sample) if sample else 0.0
+
+    def _zscore(self, lookback: int) -> float:
+        """Z-score of the current close vs the population mean/std of the prior
+        `lookback` closes (current bar excluded). 0.0 if insufficient data or
+        zero variance. Matches indicator_engine._H4State.snapshot exactly.
+        """
+        prior = self.closes[-(lookback + 1):-1]  # the `lookback` closes before current
+        if len(prior) < 2:
+            return 0.0
+        mean = sum(prior) / len(prior)
+        var = sum((c - mean) ** 2 for c in prior) / len(prior)
+        std = var ** 0.5
+        if std <= 0.0:
+            return 0.0
+        return (self.closes[-1] - mean) / std
 
     def _ema(self, values: list[float], window: int) -> float:
         if not values:

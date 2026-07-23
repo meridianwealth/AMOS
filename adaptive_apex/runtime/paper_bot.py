@@ -8,7 +8,7 @@ from adaptive_apex.runtime.pipeline import RuntimePipeline
 from adaptive_apex.runtime.trade_recorder import TradeRecorder
 from adaptive_apex.runtime.trade_lifecycle import TradeLifecycleManager
 from adaptive_apex.runtime.paper_simulator import PaperBrokerSimulator
-from adaptive_apex.runtime.paper_portfolio import PaperPortfolio
+from adaptive_apex.runtime.paper_portfolio import PaperPortfolio, Lot
 
 
 class PaperBot:
@@ -307,3 +307,93 @@ class PaperBot:
 
     def portfolio_snapshot(self) -> dict:
         return self.portfolio.snapshot()
+
+    def snapshot_state(self) -> dict:
+        positions = {}
+        for pos in self.position_book.all_positions():
+            positions[pos.symbol] = {
+                "symbol": pos.symbol,
+                "venue": pos.venue,
+                "quantity": pos.quantity,
+                "entry_price": pos.entry_price,
+                "entry_ts": pos.entry_ts,
+                "stop_bps": pos.stop_bps,
+                "target_bps": pos.target_bps,
+                "horizon_days": pos.horizon_days,
+                "model_name": pos.model_name,
+                "expected_gross_edge_bps": pos.expected_gross_edge_bps,
+                "expected_cost_bps": pos.expected_cost_bps,
+                "expected_net_edge_bps": pos.expected_net_edge_bps,
+                "expected_edge_to_cost": pos.expected_edge_to_cost,
+                "realistic_net_edge_bps": pos.realistic_net_edge_bps,
+                "realistic_edge_to_cost": pos.realistic_edge_to_cost,
+            }
+
+        portfolio_lots = {}
+        for symbol, lots in self.portfolio._lots.items():
+            portfolio_lots[symbol] = [
+                {"quantity": lot.quantity, "price": lot.price, "ts": lot.ts}
+                for lot in lots
+            ]
+
+        return {
+            "positions": positions,
+            "portfolio_lots": portfolio_lots,
+            "portfolio_realized_pnl": self.portfolio._realized_pnl,
+            "portfolio_realized_trades": list(self.portfolio._realized_trades),
+        }
+
+    def restore_state(self, state: dict) -> dict:
+        if not state:
+            return {"status": "RESTORE_BLOCKED", "reason": "empty_state"}
+
+        self.position_book._positions.clear()
+        self.portfolio._lots.clear()
+        self.portfolio._realized_pnl = 0.0
+        self.portfolio._realized_trades = []
+
+        for symbol, p in state.get("positions", {}).items():
+            required = {"symbol", "venue", "quantity", "entry_price", "entry_ts"}
+            missing = required - set(p.keys())
+            if missing:
+                return {
+                    "status": "RESTORE_BLOCKED",
+                    "reason": f"position {symbol} missing_fields={sorted(missing)}",
+                }
+            position = OpenPaperPosition(
+                symbol=str(p["symbol"]),
+                venue=str(p["venue"]),
+                quantity=float(p["quantity"]),
+                entry_price=float(p["entry_price"]),
+                entry_ts=str(p["entry_ts"]),
+                stop_bps=float(p.get("stop_bps", 0.0)),
+                target_bps=float(p.get("target_bps", 0.0)),
+                horizon_days=int(p.get("horizon_days", 30)),
+                model_name=str(p.get("model_name", "unknown")),
+                expected_gross_edge_bps=float(p.get("expected_gross_edge_bps", 0.0)),
+                expected_cost_bps=float(p.get("expected_cost_bps", 0.0)),
+                expected_net_edge_bps=float(p.get("expected_net_edge_bps", 0.0)),
+                expected_edge_to_cost=float(p.get("expected_edge_to_cost", 0.0)),
+                realistic_net_edge_bps=float(p.get("realistic_net_edge_bps", 0.0)),
+                realistic_edge_to_cost=float(p.get("realistic_edge_to_cost", 0.0)),
+            )
+            self.position_book.open(position)
+
+        for symbol, lots_data in state.get("portfolio_lots", {}).items():
+            self.portfolio._lots[symbol] = [
+                Lot(
+                    quantity=float(lot["quantity"]),
+                    price=float(lot["price"]),
+                    ts=str(lot["ts"]),
+                )
+                for lot in lots_data
+            ]
+
+        self.portfolio._realized_pnl = float(state.get("portfolio_realized_pnl", 0.0))
+        self.portfolio._realized_trades = list(state.get("portfolio_realized_trades", []))
+
+        return {
+            "status": "RESTORED",
+            "open_positions": list(state.get("positions", {}).keys()),
+            "portfolio_realized_pnl": self.portfolio._realized_pnl,
+        }

@@ -2,8 +2,12 @@ from __future__ import annotations
 
 from dataclasses import dataclass
 
+import pytest
+
 from adaptive_apex.compliance.universe import InstrumentSpec
+from adaptive_apex.runtime.kernel import KernelDecision
 from adaptive_apex.runtime.paper_bot import PaperBot
+from adaptive_apex.runtime.trade_recorder import TradeRecorder
 
 
 @dataclass(frozen=True)
@@ -64,13 +68,16 @@ class StubTradePipeline:
                 "alpha": StubAlpha(),
                 "cost": StubCost(),
                 "economics": StubEconomics(),
-                "decision": {
-                    "action": "TRADE",
-                    "reasons": ["PASS"],
-                    "alpha": StubAlpha(),
-                    "cost": StubCost(),
-                    "economics": StubEconomics(),
-                },
+                # The real RuntimePipeline returns a KernelDecision dataclass, not a
+                # dict. Consumers read decision.action (attribute access), so the
+                # stub must match that contract.
+                "decision": KernelDecision(
+                    action="TRADE",
+                    reasons=("PASS",),
+                    alpha=StubAlpha(),
+                    cost=StubCost(),
+                    economics=StubEconomics(),
+                ),
                 "intent": {
                     "action": "BUY",
                     "symbol": symbol,
@@ -93,20 +100,21 @@ def build_instrument() -> InstrumentSpec:
     )
 
 
-def build_bot_with_stub_pipeline() -> PaperBot:
+def build_bot_with_stub_pipeline(tmp_path) -> PaperBot:
     return PaperBot(
         pipeline=StubTradePipeline(),
         quantity=1.0,
+        recorder=TradeRecorder(output_dir=str(tmp_path)),
     )
 
 
-def build_bot_with_real_pipeline() -> PaperBot:
-    return PaperBot(quantity=1.0)
+def build_bot_with_real_pipeline(tmp_path) -> PaperBot:
+    return PaperBot(quantity=1.0, recorder=TradeRecorder(output_dir=str(tmp_path)))
 
 
-def test_entry_then_take_profit():
+def test_entry_then_take_profit(tmp_path):
     instrument = build_instrument()
-    bot = build_bot_with_stub_pipeline()
+    bot = build_bot_with_stub_pipeline(tmp_path)
 
     events = [
         {
@@ -148,9 +156,9 @@ def test_entry_then_take_profit():
     assert out2["exit_reason"] == "TAKE_PROFIT"
 
 
-def test_entry_then_stop_loss():
+def test_entry_then_stop_loss(tmp_path):
     instrument = build_instrument()
-    bot = build_bot_with_stub_pipeline()
+    bot = build_bot_with_stub_pipeline(tmp_path)
 
     events = [
         {
@@ -192,9 +200,9 @@ def test_entry_then_stop_loss():
     assert out2["exit_reason"] == "STOP_LOSS"
 
 
-def test_blocked_trade_due_to_cost():
+def test_blocked_trade_due_to_cost(tmp_path):
     instrument = build_instrument()
-    bot = build_bot_with_real_pipeline()
+    bot = build_bot_with_real_pipeline(tmp_path)
 
     event = {
         "ts": "2026-04-19T08:00:00Z",
@@ -222,9 +230,9 @@ def test_blocked_trade_due_to_cost():
     assert bot.open_positions_snapshot() == []
 
 
-def test_no_duplicate_entry_while_open():
+def test_no_duplicate_entry_while_open(tmp_path):
     instrument = build_instrument()
-    bot = build_bot_with_stub_pipeline()
+    bot = build_bot_with_stub_pipeline(tmp_path)
 
     entry_event = {
         "ts": "2026-04-19T08:00:00Z",
@@ -267,9 +275,9 @@ def test_no_duplicate_entry_while_open():
     assert snapshot["open_positions"]["BTC-USD"]["quantity"] == 1.0
 
 
-def test_time_exit():
+def test_time_exit(tmp_path):
     instrument = build_instrument()
-    bot = build_bot_with_stub_pipeline()
+    bot = build_bot_with_stub_pipeline(tmp_path)
 
     entry_event = {
         "ts": "2026-04-19T08:00:00Z",

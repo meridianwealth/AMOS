@@ -17,11 +17,13 @@ from __future__ import annotations
 from adaptive_apex.alpha.base import BaseAlphaModel
 from adaptive_apex.alpha.trend_breakout_v1 import TrendBreakoutForecastModel
 from adaptive_apex.alpha.mean_reversion_v2 import MeanReversionForecastModel
+from adaptive_apex.alpha.ema_regime_v3 import EmaRegimeV3
 
 
 _STRATEGY_REGISTRY: dict[str, type[BaseAlphaModel]] = {
     "trend_breakout_v1": TrendBreakoutForecastModel,
     "mean_reversion_v2": MeanReversionForecastModel,
+    "ema_regime_v3": EmaRegimeV3,
 }
 
 
