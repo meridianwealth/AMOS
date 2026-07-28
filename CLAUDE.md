@@ -1,79 +1,100 @@
-# CLAUDE.md
+# Adaptive Apex → AMOS — Claude Code orientation
 
-This file provides guidance to Claude Code (claude.ai/code) when working with code in this repository.
+Sharia-constrained crypto trading system being brought up to the ARCH-06 v1.6
+architecture. **82 tests currently pass** (`python -m pytest tests/ -q`) — that
+number is the baseline for every change.
 
-## What this project is
+---
 
-Adaptive Apex is a modular, event-driven crypto trading system. The single objective is **profitability after measured transaction cost, on a risk-adjusted basis, versus buy-and-hold of the same asset.** Net-positive-after-cost is necessary but *not* sufficient — a strategy that makes money but loses to simply holding the asset (on return-per-max-drawdown) is a failure. Spot-only, long-only, no leverage, no shorting (Sharia constraint).
+## Reference vault
 
-`Instructions.md` is the operating brief and the source of truth for strategy/economics judgment. Read it before evaluating, approving, or implementing any trading logic. `STRATEGY_HISTORY.md` is the running ledger of strategies tried and killed (v1, v2, v3 all killed) — it must be updated with measured numbers whenever a strategy is killed.
+Governing architecture, scenarios, decisions and the milestone plan live in a
+separate Obsidian vault, granted to this session via `--add-dir`:
 
-## Commands
-
-There is no build step. Python package, run as modules from the repo root.
-
-```bash
-pip install -r requirements.txt          # pyyaml, streamlit, pandas, numpy, requests, reportlab
-
-# Strategy backtest / measurement (the primary research tool):
-python -m adaptive_apex.run_strategy_tester --csv data/April_kraken.csv --mode both
-python -m adaptive_apex.run_replay --csv data/btc_1m_march.csv
-python -m adaptive_apex.run_parameter_sweep            # T2 sweeper
-python -m adaptive_apex.run_oneclick_program --days 30 # synthetic end-to-end proof bundle
-
-# Live / paper bots (live disabled by default in config/system.yaml):
-python -m adaptive_apex.run_paper_bot
-python -m adaptive_apex.run_live_bot
-python -m adaptive_apex.run_live_guard
-
-# Streamlit console:
-python apex_up.py    # launches adaptive_apex/console/app.py
-
-# Tests (pytest, no config file — discovery from repo root):
-python -m pytest
-python -m pytest tests/test_t1_strategy_tester.py            # single file
-python -m pytest tests/test_t1_strategy_tester.py::test_name # single test
+```
+~/Documents/AMOS-vault/
 ```
 
-Note: tests live in **two** locations — `tests/` and `adaptive_apex/tests/` (partially overlapping). Run `python -m pytest` from the repo root to pick up both.
+| Need | Path in vault |
+|---|---|
+| Milestone plan (what to build, in order) | `05-build/milestone-plan.md` |
+| What's blocking / not my call to decide | `05-build/open-items.md` |
+| Governing architecture, by section | `01-architecture/S{NN}-*.md` |
+| The 176 scenarios by domain | `02-scenarios/` |
+| Why a rule exists (DR/FIX records) | `03-decisions/` |
+| Known defects | `04-findings/00-findings-register.md` |
+| Terminology | `06-reference/glossary.md` |
 
-## Architecture — Brain vs Muscle
+**The vault is reference. This repo is code and evidence.** Never write the
+ledger, strategy history or artifacts into the vault — duplicating a source of
+truth is the exact defect (R-002) this programme exists to fix.
 
-The hard architectural boundary is between **Brain** (decides *what* the edge is) and **Muscle** (the deterministic runtime that *executes*). Keep strategy logic out of Muscle.
+---
 
-- **Muscle owns:** execution, pricing, slippage, spread, fees, risk gates, compliance, lifecycle, evidence recording. Lives in `runtime/`, `execution/`, `connectors/`, `compliance/`.
-- **Brain owns:** signal quality, edge calibration, regime analysis, strategy evaluation, attribution. Lives in `alpha/`, `research/`, `strategy_testing/`. (A larger `brain/` tree in `File Architecture.txt` is *planned, not built* — don't assume it exists.)
+## How work proceeds
 
-### The pre-trade pipeline
+**One milestone at a time. Stop and report after each.** Full protocol and the
+verification report template are in `05-build/milestone-plan.md` under "How
+this plan is executed". Summary:
 
-`runtime/pipeline.py` (`RuntimePipeline`) is the authoritative pre-trade orchestrator. Every market event flows through, in order:
+1. Re-read the milestone's spec from the plan — don't work from memory.
+2. Run `python -m pytest tests/ -q` and record the baseline count.
+3. Work the build steps in order, running the **full suite after each file
+   changed** — not batched.
+4. Write the tests named in that milestone's Definition of Done.
+5. Final full-suite run; the only delta should be the new passing tests.
+6. Fill the verification report and append it to `MILESTONE_LEDGER.md`.
+7. **Stop.** Wait for confirmation before the next milestone.
 
-**compliance (Sharia) → features → alpha forecast → cost model → economics gate → kernel approval → intent**
+Resuming a session: run the suite, report the count, then read
+`MILESTONE_LEDGER.md` bottom-up for the last `READY FOR NEXT MILESTONE` entry.
+If the last entry is `BLOCKED`, resolve it with me before writing code.
 
-The same pipeline backs replay, the strategy tester, and the live/paper bots — this is what keeps measurement and live trading consistent. The pipeline does *not* own execution, portfolio, lifecycle, or attribution.
+---
 
-### Strategies (alpha models)
+## Standing rules
 
-A strategy is a `BaseAlphaModel` subclass (`alpha/base.py`) implementing `forecast(features) -> AlphaForecast`. Register it by adding one line to `alpha/registry.py`; select the active one via `strategy.active` in `config/system.yaml`. Existing: `trend_breakout_v1`, `mean_reversion_v2` (both killed as strategies, kept as code).
+- **Never regress a passing test.** Breaking one stops the milestone — fix or
+  revert before continuing. Never ship a known regression "to fix later."
+- **Never touch `legend/`.** Archived, verified dead, not a reference.
+- **`artifacts/`, `MILESTONE_LEDGER.md` and `STRATEGY_HISTORY.md` are
+  append-only.** Correct in place if wrong; never rewrite wholesale.
+- **Determinism:** never read the wall clock inside a decision path — thread it
+  as a parameter. Never introduce unseeded randomness.
+- **No strategy work before Milestone 13.** `alpha/`, `strategy/` and
+  `strategy_testing/`'s active-strategy path stay closed until then, even where
+  it would make an earlier test easier to write.
+- **Governance decisions aren't yours.** Where the plan flags something as an
+  operator or governance call, implement the stated default, mark it provisional
+  in the report, and surface it — don't resolve it and move on.
+- **Never log credentials.** Related: `execution/live_factory.py` currently
+  prints API key/secret length and prefix; Milestone 1 removes it.
 
-**A strategy is defined once and consumed by the tester and the live pipeline — never re-implement strategy logic in a throwaway script or inside the tester.** Doing so is the "calibration drift bug" that the registry exists to prevent. (The `throwaway_*.py` files in the repo root are exactly the anti-pattern; treat them as scratch, not as the source of truth.)
+---
 
-### Economics gate — the cost discipline
+## Known live defect — read before touching cost
 
-`runtime/economics.py` + `execution/cost_model.py` enforce that no trade is valid unless it clears the gates in `config/system.yaml` under `gates.economics`:
-- `round_trip_cost_bps: 80.0` — **measured** (40 bps/side Kraken taker, 2026-05-31), not assumed. **Do not lower this without a real measured fill.** The earlier 32 bps was a wrong assumption that flattered dead strategies.
-- `min_edge_to_cost: 3.5` (after a `0.25` realization haircut), `min_net_edge_bps: 25.0`, `require_long_direction: true`.
+`execution/cost_model.py` and `execution/fees.py` default
+`liquidity_role="maker_like"`, resolving Kraken to 25bps/side — **50bps round
+trip against a measured 80bps taker.** Call sites in `runtime/pipeline.py`,
+`features/execution.py`, `run_paper_bot.py` and the Binance/IBKR live adapters
+hardcode or default the same value; the Kraken connector never sets it at all.
 
-## Working rules specific to this repo
+Meanwhile `config/system.yaml`'s canonical `round_trip_cost_bps: 80.0` is
+consumed only by the research/backtest path. **Two disconnected cost sources
+exist right now** — this is R-002, and it is what Milestone 1 closes.
 
-- **Measure the right thing.** Entry/exit strategies are judged trade-by-trade (expectancy, win rate, profit factor). Allocation strategies (long/cash regime rules) are judged on the **equity curve** (return-per-max-drawdown) vs buy-and-hold. Use the matching tool.
-- **Pre-registration discipline.** Strategy parameters and kill criteria are committed *before* touching clean validation data (see the Phase-0 doc format in `STRATEGY_HISTORY.md`). No in-sample optimisation; any asset used to form a hypothesis is contaminated and is generator-only (e.g. BTC is generator-only for the SMA-50 work — validate on ETH/others).
-- **Version strategy files, don't overwrite.** `forecast_v2.py`, not editing `forecast.py` in place.
-- **Replay and paper must stay deterministic.**
-- **Roles:** judgment work (strategy logic, the tester's measurement definitions, kill criteria) is human-reviewed (owner: Meridian). Specified, verifiable plumbing can be implemented autonomously. Mechanism/counterparty claims for a strategy are *not* Claude's to originate — that was the documented v2 mistake.
+Until it is closed, any decision the system produces is plumbing proof, not
+edge evidence.
 
-## Config & secrets
+---
 
-- `config/system.yaml` — all gates, thresholds, active strategy, broker, risk limits. Loaded via `config/config_loader.py` (`load_config`) or `adaptive_apex/config.py` (`load_yaml`).
-- Secrets come from `.env` / env vars (`KRAKEN_API_KEY`, `KRAKEN_API_SECRET`). `.env`, `secrets/`, and `*credentials*` are gitignored.
-- Market data: `data/markets/*.jsonl` and CSVs in `data/`. Run artifacts (trades, decisions, evidence, pnl reports) are written under `artifacts/`.
+## Architecture-first
+
+**ARCH-06 v1.6 governs. Where the code and the architecture disagree, the code
+changes.** Where the architecture is silent, existing behaviour stands.
+
+Caveat that has already bitten once: several pack documents describe a *target*
+state, not the current one. Before treating a document claim as fact about the
+code, check the code. The gap analysis in the vault's `06-reference/` exists
+because the packs and the code disagreed in several places.

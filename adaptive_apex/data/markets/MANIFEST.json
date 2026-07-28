@@ -1,0 +1,55 @@
+{
+  "generated": 8,
+  "bar_interval": "5m",
+  "days": 90,
+  "items": [
+    {
+      "asset_class": "CRYPTO",
+      "symbol": "BTC-USD",
+      "path": "data\\markets\\CRYPTO_BTC-USD.jsonl",
+      "rows": 25920
+    },
+    {
+      "asset_class": "CRYPTO",
+      "symbol": "ETH-USD",
+      "path": "data\\markets\\CRYPTO_ETH-USD.jsonl",
+      "rows": 25920
+    },
+    {
+      "asset_class": "EQUITY",
+      "symbol": "AAPL",
+      "path": "data\\markets\\EQUITY_AAPL.jsonl",
+      "rows": 25920
+    },
+    {
+      "asset_class": "EQUITY",
+      "symbol": "MSFT",
+      "path": "data\\markets\\EQUITY_MSFT.jsonl",
+      "rows": 25920
+    },
+    {
+      "asset_class": "FX",
+      "symbol": "EURUSD",
+      "path": "data\\markets\\FX_EURUSD.jsonl",
+      "rows": 25920
+    },
+    {
+      "asset_class": "FX",
+      "symbol": "GBPUSD",
+      "path": "data\\markets\\FX_GBPUSD.jsonl",
+      "rows": 25920
+    },
+    {
+      "asset_class": "COMMODITY",
+      "symbol": "XAUUSD",
+      "path": "data\\markets\\COMMODITY_XAUUSD.jsonl",
+      "rows": 25920
+    },
+    {
+      "asset_class": "COMMODITY",
+      "symbol": "WTI",
+      "path": "data\\markets\\COMMODITY_WTI.jsonl",
+      "rows": 25920
+    }
+  ]
+}
