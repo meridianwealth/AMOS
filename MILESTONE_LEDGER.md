@@ -1278,3 +1278,112 @@ Open questions raised for the person:
   - None new.
 
 Status: READY FOR NEXT MILESTONE
+
+## Milestone 8 — Universe viability and effective-exposure measures
+Date: 2026-07-28
+
+Baseline suite (before this milestone): 220/220 passed
+Final suite (after this milestone):     235/235 passed
+
+**Open item #11 (FIX3 §6.2 axis-undercount audit), raised before this
+milestone started.** Offered a choice between folding the audit into this
+milestone's own build steps or running it as a standalone step at the M8/M9
+boundary; the standalone route was chosen. This milestone therefore ships
+exactly its own original build steps (vol-ratio measure + applicability
+register) and nothing else. The axis audit runs next, as its own vault-only
+step, before Milestone 9 starts — see `[[M08-axis-audit]]` once written.
+
+Files touched:
+  - adaptive_apex/runtime/universe.py (new) — `vol_ratio(returns, weights)`,
+    ported from the Meridian reference `stage0/universe_measurement.py`
+    (only the volatility-ratio part, per this milestone's own scope — the
+    rest of that module, effective breadth and years-to-evidence, belongs to
+    the research-side correlation-breadth question Milestone 0 already
+    answered, open-items #4). Portfolio vol / sum of individual vols, floor
+    1/sqrt(n). Raises on non-2D input, mismatched weights length, or an
+    all-constant-returns input that would silently divide by zero, matching
+    the codebase's existing registries' posture (raise rather than default
+    or silently emit NaN).
+  - adaptive_apex/runtime/universe_applicability.py (new) — the written
+    applicability register the plan's build step 2 asks for.
+    `ApplicabilityEntry` dataclass, `Applicability` enum
+    (`APPLICABLE_AT_CURRENT_SCOPE` / `NOT_APPLICABLE_AT_CURRENT_SCOPE`, no
+    PASS/FAIL of any kind — this register cannot score a scenario, only say
+    whether Apex's current n=1 scope can run it at all), `status_for()`
+    (raises `KeyError` on a scenario id it never assessed, rather than
+    defaulting), `not_applicable_at_current_scope()` for a future harness to
+    read. 22 scenarios recorded: all 16 of Domain B (data availability), plus
+    the concentration-dependent scenarios of Domain C (family C2) and Domain
+    G4 (G4-3, G4-4) — the only members of those two domains that inherently
+    assume more than one instrument. Every entry carries a one-line reason;
+    none is silently dropped and none is scored a pass.
+  - tests/test_universe.py (new) — 6 tests.
+  - tests/test_universe_applicability.py (new) — 9 tests.
+
+New tests added:
+  - test_vol_ratio_at_n1_is_1_0 — **the milestone's own named Definition of
+    Done**: at n=1, vol_ratio sits exactly on the 1/sqrt(1) floor.
+  - test_vol_ratio_below_1_for_uncorrelated_instruments — sanity/negative
+    control: 10 uncorrelated instruments land near the 1/sqrt(10) floor, not
+    at 1.0.
+  - test_vol_ratio_at_1_0_when_instruments_move_in_lockstep — 5 instruments
+    that are the same series repeated (rho=1) also land at 1.0 — the ratio
+    reads correlation, not just instrument count.
+  - test_vol_ratio_rejects_non_2d_input,
+    test_vol_ratio_rejects_mismatched_weights,
+    test_vol_ratio_rejects_all_constant_returns — guard-clause coverage for
+    the three ways this function's assumptions could be violated by a caller.
+  - test_register_covers_all_16_domain_b_scenarios — every Domain B
+    scenario id is present, none missing, none extra.
+  - test_every_entry_has_a_reason — no entry in the register carries an
+    empty reason string.
+  - test_b2_family_is_not_applicable_at_current_scope /
+    test_b1_b3_b4_families_are_applicable_at_current_scope — the precise
+    split within Domain B: only B2 ("part of the universe" — subset,
+    liquid/thin, correlated cluster) assumes n>1; B1 (source dark), B3
+    (flapping) and B4 (backfill) are single-source-outage concerns fully
+    meaningful at n=1 and are **not** blanket-marked not-applicable just for
+    sharing a domain letter with B2.
+  - test_c2_family_is_not_applicable_at_current_scope — Domain C's family
+    C2 (cross-name correlation, blocs, hedges, decoupling).
+  - test_g4_concentration_and_viability_are_not_applicable_at_current_scope
+    — G4-3 (effective-vs-nominal concentration is undistinguishable at n=1)
+    and G4-4 (a cross-sectional strategy's universe-viability floor; Apex
+    runs no cross-sectional strategy).
+  - test_unassessed_scenario_raises_rather_than_defaulting — C1-1
+    (volatility jumps, single-instrument-applicable and therefore outside
+    this register's concentration-only scope for Domain C) raises `KeyError`
+    rather than resolving to either status — the register only speaks to
+    what it was asked to assess.
+  - test_not_applicable_at_current_scope_matches_register — the helper's
+    output matches a plain re-derivation from `REGISTER`, and the count is
+    exactly 10 (4×B2 + 4×C2 + G4-3 + G4-4).
+  - test_no_scenario_is_marked_a_pass — structural proof the register has no
+    PASS/FAIL vocabulary at all, only applicability; it cannot be
+    misread as scoring a scenario.
+  All 15 verified standalone (`pytest path::test_name`) as well as in the
+  full suite.
+
+Scenario codes named in this milestone's Definition of Done:
+  - No scenario is *closed* by this milestone, per its own stated Definition
+    of Done — a single-instrument book cannot pass a universe-breadth test,
+    only correctly decline to be scored on one. B2-1 through B2-4, C2-1
+    through C2-4, G4-3 and G4-4 (10 scenarios) are recorded
+    NOT_APPLICABLE_AT_CURRENT_SCOPE, not PASS. The remaining 12 Domain B
+    scenarios (B1, B3, B4) are recorded APPLICABLE_AT_CURRENT_SCOPE but are
+    not run here — running them is Milestone 9/11's scenario-harness wiring,
+    not this milestone's own scope.
+
+Deviations from the plan:
+  - None against this milestone's own build steps. Open item #11 (raised in
+    `M08-notes.md` before the build started, not part of the plan's written
+    build steps for M8) was explicitly kept out of this milestone's scope by
+    decision — see the note above — rather than folded in or silently
+    dropped.
+
+Open questions raised for the person:
+  - None new against this milestone. Open item #11's axis audit is now
+    scheduled as its own standalone step before Milestone 9; its findings
+    will surface their own questions when it runs.
+
+Status: READY FOR NEXT MILESTONE
