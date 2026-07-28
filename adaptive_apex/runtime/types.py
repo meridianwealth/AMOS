@@ -44,7 +44,12 @@ class PipelineResult:
 
     # Cost-provenance fields Milestone 4's cost registry needs somewhere to
     # write (bitemporal schedule identity, not just the resolved figure).
-    cost_source_values: dict[str, Any] | None = None
+    # Renamed from `cost_source_values` at Milestone 11 (open item #17).
+    # The run-record schema owns that name for COMPETING SOURCES of one
+    # quantity; this is a per-side COMPONENT DECOMPOSITION and collided
+    # with it. The run-record side is a hash-pinned verbatim port and
+    # cannot move, so the rename is on Apex's side.
+    cost_components: dict[str, Any] | None = None
     cost_resolved_bps: float | None = None
     schedule_effective_from: str | None = None
     schedule_recorded_at: str | None = None

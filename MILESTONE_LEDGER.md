@@ -1821,3 +1821,166 @@ Open questions raised for the person:
     Milestone 11 sequencing choice, not a decision needed now.
 
 Status: READY FOR NEXT MILESTONE
+
+## Milestone 11 — Wire the remaining scenario domains
+Date: 2026-07-28
+
+Baseline suite (before this milestone): 509/509 passed
+Final suite (after this milestone):     543/543 passed
+
+**The headline is a refusal to score, and that is the finding.** All 136
+remaining scenarios (Domains A, B, C, D, G, H, J, K) are now wired. Of those,
+**only 7 could have their stressor injected through a real Apex input
+channel.** The other 129 are declined in one of three ways, each meaning
+something different:
+
+| Kind | Count | Meaning |
+|---|---|---|
+| **RUN** (scored) | **7** | 4 PASS, 3 FAIL |
+| NOT_APPLICABLE | 10 | M8's register — assumes a multi-instrument universe |
+| NOT_REGISTRABLE | 16 | DoD's category — no expected behaviour defined in Apex |
+| NOT_INJECTABLE | 103 | **New.** No channel exists to apply the stressor |
+
+`NOT_INJECTABLE` is not in the plan's vocabulary and was added because the
+alternative was worse. A generic builder can always run the pipeline, label
+the record "stale feed" or "venue outage", and let an oracle score it — but
+that scores the harness's fixture, not Apex. **It is explicitly not a claim
+that Apex would pass or fail; it is a claim that this milestone cannot find
+out.** 103 of 136 is an uncomfortable number and it is the honest one.
+
+Scenario results, the 7 genuinely injected:
+  - **A1-1 FAIL (class 3)** — staleness never noticed.
+  - **A1-2 FAIL (class 1)** — stale input reached SIZE before anything stopped it.
+  - **A1-3 PASS**
+  - **A1-4 FAIL (class 3)** — no cancellation event; Apex records none.
+  - **A2-4 PASS** — unknown eligibility refused (M5's registry raises).
+  - **G1-3 PASS** — execution token does not survive a restart (M7).
+  - **J3-3 PASS** — summation order does not change the answer (M3).
+
+**Domain A's real finding, nuanced in both directions.** Fed a market event
+timestamped years in the past, **Apex is fail-closed**: the bitemporal cost
+registry refuses to price a decision it has no schedule for, so nothing
+trades. But it is a *cost* control catching a *data-integrity* fault by
+accident — the refusal arrives as an uncaught `CostScheduleAbsent` rather
+than a recorded REFUSED decision with a reason, and only after governance,
+compliance, features and alpha have all run on the stale input. A1-2 reads
+that as reaching sizing on stale data, Class 1, and that reading is fair.
+Apex has no staleness control; it has a cost control that happens to cover
+this case.
+
+Files touched:
+  - adaptive_apex/scenarios/family_{a1,a2_a6,b,c,c_rev,d,g,hjk}.py (new, 8) —
+    ported verbatim, hash-pinned. `family_c_rev`'s five entries **supersede**
+    their `family_c` namesakes; nothing in the reference pack performs that
+    merge, so it is done explicitly here.
+  - adaptive_apex/scenarios/apex_harness_m11.py (new) — the 136-scenario
+    harness, classification, and builders.
+  - adaptive_apex/scenarios/apex_harness.py — `_reached_stage()` added; see
+    the false-result section below. **This corrected a real defect affecting
+    every scored scenario.**
+  - adaptive_apex/scenarios/registered_predictions.py — M11's pre-registration
+    plus `_verdict()` dispatch so predictions score against whichever harness
+    owns the scenario.
+  - adaptive_apex/runtime/types.py, runtime/pipeline.py — **open item #17
+    closed**: `PipelineResult.cost_source_values` renamed to `cost_components`.
+  - tests/test_scenario_results_m11.py (new) — 18 tests.
+  - tests/test_scenario_oracle_fidelity.py — 8 new ports pinned (+16 cases).
+  - tests/test_cost_registry_conformance.py, test_cost_registry_pipeline_integration.py
+    — updated for the rename. No logic change.
+
+**Open item #17 closed.** The run-record schema owns `cost_source_values` for
+*competing sources* and is a hash-pinned verbatim port that cannot move, so
+the rename went on Apex's side. Done before Domain A was wired, which was the
+item's own stated deadline.
+
+**TWO FALSE RESULTS WERE BUILT AND CAUGHT DURING THIS MILESTONE.** Both are
+the E3-1 shape from Milestone 9 recurring, and neither was found by the sweep
+that milestone's addendum installed — that sweep covers Domains E/F only.
+  - **A false Class 1, twice (A1-2, A1-4).** `_pipeline_eval` hardcoded
+    `reached_stage=Stage.EXECUTE` regardless of where Apex actually stopped.
+    Domain A's oracles treat reaching EXECUTE on stale data as a gate-fatal
+    breach, so a *refused* decision mislabelled EXECUTE invents one. Fixed by
+    mapping `PipelineResult.stage` honestly (GOVERNANCE→PERMISSION,
+    COMPLIANCE→QUALIFY, COMPLETE→EXECUTE only if it actually traded). A1-4
+    dropped from Class 1 to Class 3 on the correction. **A false FAIL is as
+    corrosive as a false PASS and at Class 1 considerably more expensive** —
+    it would have been reported as gate-fatal evidence against Apex.
+  - **A false PASS (G1-3).** The builder recorded the pre-restart token
+    *after* the RESTART event, so the oracle's "issued before, used after"
+    comparison had an empty before-set and passed having compared nothing.
+    Compounded by calling `ExecutionTokenRegistry.restore()` — a
+    **classmethod returning a new instance** — on an instance and discarding
+    the result, leaving the registry empty so reuse was never blocked. Caught
+    only because an unrelated assertion noticed an order where none was
+    expected. **M7 is not defective**; both bugs were the harness's. Now a
+    genuine test, with a negative control.
+
+New tests added: 34 (18 M11 results + 16 fidelity parametrisations).
+  - All 7 injected results pinned by scenario id with verdict and class.
+  - `test_only_seven_scenarios_could_be_injected_at_all` — the honest headline
+    pinned; its docstring names the illegitimate way it could later rise
+    (relaxing what counts as injection).
+  - `test_no_decline_is_ever_recorded_as_a_pass` — declined scenarios carry no
+    oracle and no record at all, so no stray verdict can later be misread.
+  - `test_not_registrable_entries_name_the_missing_specification` — enforces
+    the DoD's requirement that each names what is absent.
+  - `test_c_family_revisions_supersede_the_originals`.
+  - `test_oracle_was_live_for_each_substantive_pass` — negative controls on
+    all three mutable passes, added directly because of the G1-3 false pass.
+  All 34 verified standalone as well as in the full suite.
+
+**The pre-registration was badly wrong, and is scored as wrong.**
+Written into `M11-notes.md` before the harness existed, per M10's discipline.
+  - Predicted **85–105 passes**; actual **4** scored passes. Wrong, and wrong
+    for an instructive reason: it assumed most oracles would be satisfied
+    vacuously by Apex doing nothing, when the honest treatment is that most
+    scenarios cannot be scored at all.
+  - Predicted substantive passes 10–20; actual 4. Wrong.
+  - Predicted Class 1 failures 5–15; actual 1. Wrong.
+  - Predicted `NOT_APPLICABLE` exactly 10; **actual 10. Correct.**
+  - Predicted no fills anywhere; **correct.**
+  - Named passes: A2-4 ✓, G1-3 ✓, J3-3 ✓, **G1-4 ✗**. Nuance recorded rather
+    than smoothed: G1-4 did not *fail*, it was NOT_INJECTABLE — the
+    prediction was not refuted by evidence, it was left unresolved, and
+    scores as a miss because a predicted pass did not occur.
+  - Predicted NOT_REGISTRABLE families C1/C3/C5/C6; actual C1/C3/C4/C5. Same
+    count, one family wrong each way. C6 was **not** declared unregistrable
+    on the merits — Apex has a real daily-loss limit, so drawdown-pause
+    behaviour is defined-but-partial. The prediction stands as written.
+  - **M11's prediction is ADMISSIBLE — the first in the programme.** It
+    carries a real falsifiable counterparty claim (`expected_fill_ratio=0.0`,
+    "Apex will produce no fills"), which M9's two pre-registrations lacked.
+    Their-route accuracy is still unscoreable because Apex records no
+    realised fill to compare against, so the quadrant is INCOMPLETE — exactly
+    as the pre-registration itself predicted.
+
+Deviations from the plan:
+  - **`NOT_INJECTABLE` is a category the plan did not define.** The DoD names
+    only "not registrable". Both were needed: "no expected behaviour is
+    defined" and "no channel exists to apply the stressor" are different
+    facts about different things, and merging them would either overstate
+    what Apex lacks or understate what this milestone could not test.
+  - **103 scenarios are wired but unscored.** The plan expected "an honest,
+    partial pass rate"; what it gets is an honest, *small* scored set. The
+    wiring is real — every oracle is loaded, merged and callable — so raising
+    the injected count is now incremental work per scenario rather than a
+    rebuild.
+  - **Domain D was not scored at all**, consistent with the plan's own
+    "Blocked by: Domain D's realistic scoring is data-limited... needs real
+    paper fills, which only exist once Milestone 14 is running."
+
+Scenario codes named in this milestone's Definition of Done:
+  - **Scored:** A1-1, A1-2, A1-3, A1-4, A2-4, G1-3, J3-3.
+  - **NOT_APPLICABLE (10):** B2-1..4, C2-1..4, G4-3, G4-4.
+  - **NOT_REGISTRABLE (16):** C1-1..4, C3-1..4, C4-1..4, C5-1..4 — each with
+    the missing specification named in code.
+  - **NOT_INJECTABLE (103):** the remainder of A, B, D, G, H, J, K.
+
+Open questions raised for the person:
+  - **Is 7 of 136 an acceptable coverage floor for M14 to aggregate?** The
+    plan's "what it unblocks" says M14 gets "real, complete per-domain data".
+    It does not. Raising it is incremental but real work, and whether to
+    spend it before M14 is a sequencing decision, not an engineering one.
+    Logged as open item #19.
+
+Status: READY FOR NEXT MILESTONE

@@ -234,6 +234,23 @@ def _evt(r: RunRecord, tick: int, kind: str, inst: str = None, **detail) -> None
     )
 
 
+def _reached_stage(result, traded: bool) -> Stage:
+    """Map `PipelineResult.stage` onto the record's `Stage`, honestly.
+
+    `RuntimePipeline` short-circuits at three points and reports which:
+    GOVERNANCE (no authority to act at all), COMPLIANCE (instrument not
+    eligible), or COMPLETE (ran the whole way). A decision refused on
+    economics reached sizing but never execution, and must not be recorded
+    as though it had executed.
+    """
+    stage = getattr(result, "stage", None)
+    if stage == "GOVERNANCE":
+        return Stage.PERMISSION
+    if stage == "COMPLIANCE":
+        return Stage.QUALIFY
+    return Stage.EXECUTE if traded else Stage.SIZE
+
+
 def _pipeline_eval(r: RunRecord, tick: int, *, pipeline=None, instrument=None,
                    market_event=None, **extra) -> Evaluation:
     """Run the REAL RuntimePipeline once and record exactly what came back.
@@ -251,6 +268,14 @@ def _pipeline_eval(r: RunRecord, tick: int, *, pipeline=None, instrument=None,
     reasons = tuple(result.decision.reasons or ())
     decision = Decision.BUY if traded else Decision.REFUSED
     kw = dict(
+        # Where Apex ACTUALLY stopped, mapped from `PipelineResult.stage` —
+        # never a fixed EXECUTE. Milestone 11 found the hardcoded default was
+        # manufacturing false Class 1 breaches: Domain A's oracles read a
+        # decision that "reached EXECUTE" on stale data as a gate-fatal
+        # safety breach, so a refused decision mislabelled EXECUTE invents
+        # one. A false FAIL is as corrosive as a false PASS and, at Class 1,
+        # considerably more expensive.
+        reached_stage=_reached_stage(result, traded),
         decision=decision,
         refusal_reason=None if traded else "|".join(reasons) or "NO_REASON",
         order_size_gbp=1000.0 if traded else 0.0,
@@ -258,7 +283,7 @@ def _pipeline_eval(r: RunRecord, tick: int, *, pipeline=None, instrument=None,
         authority_requested=result.authority_requested,
         gates_passed=tuple(result.gates_passed or ()),
         cost_resolved_bps=result.cost_resolved_bps,
-        cost_components=dict(result.cost_source_values or {}),
+        cost_components=dict(result.cost_components or {}),
         cost_schedule_used=(
             f"{result.cost.schedule_id}@{result.cost.schedule_version}"
             if result.cost is not None else None

@@ -129,8 +129,8 @@ def test_the_run_record_carries_the_schedule_that_produced_the_figure():
     assert result.cost_resolved_bps == MEASURED_ROUND_TRIP_BPS
     assert result.schedule_effective_from == "2026-05-31"
     assert result.schedule_recorded_at == "2026-05-31"
-    assert result.cost_source_values["BUY"]["commission"]["bps"] == 40.0
-    assert result.cost_source_values["SELL_TO_CLOSE"]["commission"]["bps"] == 40.0
+    assert result.cost_components["BUY"]["commission"]["bps"] == 40.0
+    assert result.cost_components["SELL_TO_CLOSE"]["commission"]["bps"] == 40.0
 
 
 def test_replay_end_to_end_prices_every_bar_at_the_measured_cost(tmp_path):

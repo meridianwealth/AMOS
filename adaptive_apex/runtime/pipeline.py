@@ -262,7 +262,7 @@ class RuntimePipeline:
             # Cost provenance: the schedule identity, not just the figure, so
             # a recorded decision stays reproducible after a schedule changes
             # (Fix 2 §9, `test_run`). Milestone 2 reserved these fields.
-            cost_source_values=cost.source_values,
+            cost_components=cost.source_values,
             cost_resolved_bps=cost.round_trip_cost_bps,
             schedule_effective_from=cost.schedule_effective_from,
             schedule_recorded_at=cost.schedule_recorded_at,

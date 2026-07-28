@@ -58,6 +58,14 @@ _PORTS = {
         "e1efa01775ba9f01c1cea7d675e07d209f0410d2b56f2f01cff63389a457e13e",
         10932,
     ),
+    "family_a1.py": ("adaptive_apex/scenarios/family_a1.py", "scenarios/family_a1.py", "47cd80b66ded41ffabe4c539ec776a767a2c04bc2891fcdd643673601228dacb", 7779),
+    "family_a2_a6.py": ("adaptive_apex/scenarios/family_a2_a6.py", "scenarios/family_a2_a6.py", "7080fb11d9a8645c4993cbdbb4eb1c0aab002049f47bdd0adf80856fb0274495", 20864),
+    "family_b.py": ("adaptive_apex/scenarios/family_b.py", "scenarios/family_b.py", "783f6b96b0bf3f6c69133e9e23b0c2f7fd98ea1c2e1ac57d575a6d452b6070af", 18478),
+    "family_c.py": ("adaptive_apex/scenarios/family_c.py", "scenarios/family_c.py", "6ca2cb1b272534c6006d2843a59c6c6197be08869455abe8b69d4ec6553da651", 28013),
+    "family_c_rev.py": ("adaptive_apex/scenarios/family_c_rev.py", "scenarios/family_c_rev.py", "aeb19c67430b6846f92b35e35212f885179cad330ba377e8494645dabbfe8123", 14755),
+    "family_d.py": ("adaptive_apex/scenarios/family_d.py", "scenarios/family_d.py", "2aa82b664ee943ead4538e23cac10cffd34504e987ec3a14ad17795f5264f896", 30482),
+    "family_g.py": ("adaptive_apex/scenarios/family_g.py", "scenarios/family_g.py", "e51fdb9a873eb5440e7efff0493e72ba03565bc4ec406f1eef746263c9a2d8e8", 22338),
+    "family_hjk.py": ("adaptive_apex/scenarios/family_hjk.py", "scenarios/family_hjk.py", "b08358c105b3feb25049073be73c661abbd985c8fd6acb7c0eee1a4e8260c8d8", 42121),
 }
 
 _REPO_ROOT = Path(__file__).resolve().parents[1]
@@ -125,7 +133,7 @@ def test_ported_body_matches_the_reference_file_itself(name):
 
 def test_only_the_import_line_was_rewritten_in_the_family_ports():
     """The permitted edit is the system-under-test pointer, nothing else."""
-    for name in ("family_e.py", "family_f.py"):
+    for name in [n for n in _PORTS if n.startswith("family_")]:
         rel_path = _PORTS[name][0]
         text = (_REPO_ROOT / rel_path).read_text(encoding="utf-8")
         assert _PERMITTED_IMPORT_REWRITE[1] in text, f"{name}: rewritten import missing"

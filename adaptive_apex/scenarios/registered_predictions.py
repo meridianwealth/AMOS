@@ -184,6 +184,21 @@ REGISTRATIONS = (PLAN_M9_DOD, M09_NOTES_F3_4)
 
 # ------------------------------------------------------------ actuals from M9
 
+def _verdict(sid: str) -> bool:
+    """Live verdict from whichever harness owns this scenario.
+
+    Milestone 9's harness covers Domains E and F; Milestone 11's covers the
+    rest. Dispatching here keeps every prediction scored against a real run
+    rather than a transcription.
+    """
+    try:
+        return run_scenario(sid).passed
+    except KeyError:
+        from adaptive_apex.scenarios.apex_harness_m11 import (
+            run_scenario as run_m11)
+        return run_m11(sid).passed
+
+
 def actual_for(registration: RegisteredPrediction) -> Actual:
     """Derive the Actual from the real Milestone 9 harness.
 
@@ -193,7 +208,7 @@ def actual_for(registration: RegisteredPrediction) -> Actual:
     """
     verdicts = []
     for sid in registration.covers:
-        verdicts.append("PASS" if run_scenario(sid).passed else "FAIL")
+        verdicts.append("PASS" if _verdict(sid) else "FAIL")
     counts = {
         "PASS": sum(1 for v in verdicts if v == "PASS"),
         "FAIL": sum(1 for v in verdicts if v == "FAIL"),
@@ -385,3 +400,36 @@ def report() -> str:
 
 def _pct(v: Optional[float]) -> str:
     return "n/a" if v is None else f"{v:.0%}"
+
+
+# ------------------------------------------------- Milestone 11 pre-registration
+
+M11_PRE_REGISTRATION = RegisteredPrediction(
+    name="M11_NOTES_PRE_REGISTRATION",
+    source_document="AMOS-vault/05-build/milestone-notes/M11-notes.md, "
+                    "'PRE-REGISTRATION'",
+    source_quote=(
+        "Total scenarios: 136 ... PASS: 85-105 ... Substantive passes: 10-20 "
+        "only ... NOT_APPLICABLE_AT_CURRENT_SCOPE: exactly 10 ... Class 1 "
+        "(gate-fatal) failures: 5-15 ... Predicted PASS, substantively: A2-4, "
+        "G1-3, G1-4, J3-3 ... expected_fill_ratio = 0.0 — Apex will produce no "
+        "fills in any of the 136 runs."
+    ),
+    written_at="2026-07-28, before the M11 harness existed",
+    predates="the first execution of any Domain A/B/C/D/G/H/J/K scenario",
+    covers=("A2-4", "G1-3", "G1-4", "J3-3"),
+    prediction=Prediction(
+        run_id="M11-CAMPAIGN",
+        fixture_id="domains-A-B-C-D-G-H-J-K",
+        made_by="M11-notes.md (pre-registration)",
+        made_at_seq=0,
+        expected_decisions=["PASS", "PASS", "PASS", "PASS"],
+        expected_counts={"PASS": 4, "FAIL": 0},
+        rationale=(
+            "A2-4 closes with M5's eligibility registry, G1-3/G1-4 with M7's "
+            "restart discipline, J3-3 with M3's determinism work."
+        ),
+        # A real falsifiable counterparty claim: Apex will produce no fills.
+        expected_fill_ratio=0.0,
+    ),
+)

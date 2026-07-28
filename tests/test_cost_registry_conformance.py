@@ -291,7 +291,7 @@ def test_t2_every_cost_figure_reaching_economics_came_from_resolve():
     # Provenance, not just the value (Fix 2 §9).
     assert result.schedule_effective_from == "2026-05-31"
     assert result.schedule_recorded_at == "2026-05-31"
-    assert set(result.cost_source_values) == {"BUY", "SELL_TO_CLOSE"}
+    assert set(result.cost_components) == {"BUY", "SELL_TO_CLOSE"}
 
     # And the trail the registry keeps agrees with what came out.
     assert len(registry.lookup_trail) == 2
