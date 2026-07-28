@@ -219,6 +219,36 @@ def test_oracle_was_live_against_apex_output(sid):
     )
 
 
+@pytest.mark.parametrize("sid", scenario_ids())
+def test_cost_source_values_holds_competing_sources_not_a_decomposition(sid):
+    """Open item #17, enforced rather than merely documented.
+
+    `cost_source_values` means COMPETING SOURCES for one quantity to the
+    oracle that reads it (`e3_1_oracle` does `max(vals) - min(vals)` over the
+    values). Apex's `RegistryCostEstimate.source_values` — which Milestone 4
+    wired into `PipelineResult.cost_source_values` under that same name — is
+    an itemised COMPONENT DECOMPOSITION whose values are dicts.
+
+    Mapping a `PipelineResult` wholesale into a run record therefore puts the
+    wrong shape in this field. Under the current oracle that raises
+    TypeError, which is loud; but a future oracle that guards with a
+    `len(...) < 2: continue` (Domain A3's `source_values` oracles are written
+    exactly that way) would silently skip instead — the E3-1 false-pass shape
+    again, through a different door.
+
+    This asserts the schema invariant directly, so the mis-mapping is caught
+    here rather than in whichever domain first reads the field.
+    """
+    for e in run_scenario(sid).record.evaluations:
+        for source, value in (e.cost_source_values or {}).items():
+            assert isinstance(value, (int, float)), (
+                f"{sid}: cost_source_values[{source!r}] is {type(value).__name__}, "
+                "expected a number. This field means competing sources for one "
+                "quantity; a component decomposition belongs in cost_components. "
+                "See open item #17."
+            )
+
+
 def test_mutations_are_not_silently_no_ops():
     """A mutation that changed nothing would make the test above vacuous —
     the same trap one level up. Every mutation must alter the record."""
