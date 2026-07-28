@@ -1675,3 +1675,149 @@ Open questions raised for the person:
     independently verified rather than asserted.
 
 Status: READY FOR NEXT MILESTONE
+
+## Milestone 10 — Prediction-scoring discipline for test runs
+Date: 2026-07-28
+
+Baseline suite (before this milestone): 484/484 passed
+Final suite (after this milestone):     509/509 passed
+
+**The headline, and it is not a comfortable one. Milestone 9's entire
+40-scenario campaign is INADMISSIBLE as evidence under §25's contract.** Not
+because the work was wrong — the results stand unchanged — but because the
+discipline this milestone installs was not in force when they were produced.
+Two distinct reasons, and all 40 runs fall under one or the other:
+  - **24 scenarios: `PREDICTION_TOO_VAGUE`.** A pre-registered prediction
+    exists but covers only *our route*. Neither pre-registration states a
+    counterparty expectation, so `is_falsifiable()` rules them "their route
+    is untested".
+  - **16 scenarios: `NO_PREDICTION`.** E1, E2, F5 and F6 — four of the ten
+    families — were never predicted at all, because the plan explicitly
+    declined to. Under the tool's own words those runs "tested nothing,
+    because nothing was at risk before [they] started".
+
+Files touched:
+  - adaptive_apex/scenarios/prediction_scoring.py (new) — the §25 tool,
+    **ported unchanged**, byte-identical to the reference below the sentinel.
+  - adaptive_apex/scenarios/registered_predictions.py (new) — the two genuine
+    pre-registrations with checkable provenance, the actuals-from-harness
+    bridge, and the scoring report.
+  - tests/test_prediction_scoring.py (new) — 23 tests.
+  - tests/test_scenario_oracle_fidelity.py — `prediction_scoring.py` added to
+    the hash-pinned port list (2 further parametrised cases). No logic change.
+
+**No prediction was authored for this milestone, and that is the point.**
+Milestone 9's outcomes are already known and pinned. Any prediction written
+now would be `PREDICTION_AFTER_RUN` — precisely the dishonesty §25 exists to
+prevent — so none was invented. Only predictions that genuinely pre-date the
+run are scored, and both are transcribed with their source text so
+admissibility is checkable against the vault rather than asserted:
+  - **`PLAN_M9_DOD`** — the milestone plan's own Definition of Done for M9,
+    naming 24 scenarios expected to turn to PASS. Written when the plan was.
+  - **`M09_NOTES_F3_4`** — the F3-4 FAIL prediction in M09-notes, written at
+    Milestone 6's close and recorded there, in its own words, "so it cannot
+    be quietly revised after seeing results".
+
+**The most useful thing this milestone measured: the two pre-registrations
+contradicted each other, and the specific one won.** The plan lists F3-4
+among its expected passes; M09-notes predicts F3-4 will fail and names the
+mechanism (`AuthorityModel.resolve` trusts `gates_passed` as given input).
+Exactly one could be right. **The reasoned one was.** A prediction that says
+*why* it will fail outperformed one that says only *what* is expected — which
+is the entire argument for §25 in a single data point.
+
+Scores (our route only — see the admissibility verdict above):
+  - `PLAN_M9_DOD`: sequence **79%** (19 of 24), aggregate **40%**.
+    Mispredicted exactly five: **F2-1, F2-4** (no exposure ladder exists),
+    **F3-4** (no evidence package), **F4-1, F4-2** (no kill-switch firing).
+  - `M09_NOTES_F3_4`: sequence **100%**, aggregate **100%**.
+  - Both quadrants: **INCOMPLETE**. Not `OURS_YES_THEIRS_NO` — that would
+    claim we mispredicted the market. We did not predict it at all, which is
+    a weaker position and is reported as such.
+
+**Build step 2's two named traps, both exercised.**
+  - *Aggregate-right-sequence-wrong*: the mechanism is demonstrated firing on
+    a constructed case (totals identical, every individual decision wrong),
+    because a trap's silence on real data means nothing until the trap is
+    shown to work. **On the real campaign it does not fire — and the inverse
+    is true, which is worth recording.** Sequence (79%) sits far *above*
+    aggregate (40%): the plan predicted zero failures and got five, and the
+    aggregate metric scores that key at 0. The plan was markedly better at
+    naming which scenarios would pass than at admitting any might not.
+  - *Optimistic counterparty model*: demonstrated firing on a constructed
+    case (realised impact 18bp against a predicted 5bp). It cannot fire on
+    real data because Apex produces no realised impact at all.
+
+**Their route is absent, not mispredicted — measured, not assumed.**
+Across all 40 scenarios: **0 fills recorded, 0 realised impact or effective
+spread recorded, 1 order placed** (F3-4's Class 1 breach, which produces no
+fill either). So all three diagnostic quadrants — `BOTH_UNDERSTOOD`,
+`OURS_YES_THEIRS_NO`, `THEIRS_YES_OURS_NO` — are unreachable on every run,
+including the ones our route predicted perfectly. Domain D (execution and
+microstructure) is where the counterparty half becomes measurable, and that
+is Milestone 11.
+
+New tests added: 25 (23 prediction-scoring + 2 port-fidelity parametrisations).
+  - Provenance is checkable: every registration carries a source document, a
+    quote long enough to verify against the vault, a date, and what it
+    pre-dates.
+  - `test_a_prediction_authored_after_the_run_is_rejected` — a negative
+    control on the rule itself, since a discipline that cannot refuse a
+    post-hoc prediction is decorative.
+  - `test_campaign_is_inadmissible_for_want_of_a_counterparty_prediction` —
+    **the headline, pinned.** Its docstring names the illegitimate way it
+    could later pass: loosening `is_falsifiable()`.
+  - `test_the_specific_pre_registration_beat_the_plan_where_they_disagreed`.
+  - `test_no_prediction_is_imputed_to_the_plan_that_it_did_not_make` — the
+    16 declined scenarios must not be silently attributed to the plan.
+  - `test_actuals_are_read_live_from_the_harness_not_transcribed` — a
+    hand-copied actual could be adjusted to match a prediction, the same
+    defect class as an oracle edited to suit its subject.
+  - `test_report_leads_with_the_verdict_not_the_accuracy_figure` — ordering
+    is a correctness property: a reader who sees "79%" before "INADMISSIBLE"
+    has been told the opposite of the finding.
+  All 25 verified standalone as well as in the full suite.
+
+Deviations from the plan:
+  - **The Definition of Done is not fully met, and is reported as unmet
+    rather than reinterpreted.** It asks that "every Milestone 9 scenario
+    family re-run under this discipline has a registered prediction
+    pre-dating its run". **Six of ten families do; four do not** — E1, E2,
+    F5 and F6 were never predicted, because the plan itself declined to
+    predict them. That gap cannot be closed retroactively without authoring
+    predictions for known results, which the discipline forbids. It is
+    surfaced in the report as `NO_PREDICTION` and pinned by test.
+  - **The DoD's four-quadrant distinction is delivered, but only one
+    quadrant is reachable.** The report enumerates all four plus INCOMPLETE
+    and states why the three diagnostic ones cannot be reached at Apex's
+    current state, rather than presenting INCOMPLETE alone as if the others
+    had been considered and excluded.
+  - **`is_falsifiable()` was not relaxed**, though relaxing it would have
+    made the campaign admissible and the milestone look better. It is a
+    verbatim port and is hash-pinned precisely so that a later edit cannot
+    quietly upgrade a recorded honest failure into a pass.
+
+Surprises worth recording:
+  - **F3-4 is the only scenario carrying two pre-registrations, and they
+    disagree.** Found while asserting the coverage arithmetic: the sum of
+    coverage counts is 25 while the union is 24. The double-count *is* the
+    disagreement, and is now pinned by test rather than normalised away.
+  - **Milestone 9's E3-1 false PASS is the worked example this milestone
+    exists for.** That scenario passed while testing nothing, and was caught
+    only by an unrelated guard. The plan's own justification for M10 —
+    "without this, a passing scenario and a scenario that never really tested
+    anything look identical" — was demonstrated one milestone before the
+    discipline arrived to name it.
+
+Scenario codes named in this milestone's Definition of Done:
+  - None. The DoD states plainly that "no scenario code numbers this
+    directly — it's a testing-process discipline". The substitute criterion
+    is addressed above, including where it is unmet.
+
+Open questions raised for the person:
+  - None new. The four unpredicted families (E1, E2, F5, F6) cannot be given
+    retroactive predictions; if they are to become admissible evidence they
+    must be **re-run** under a prediction registered beforehand. That is a
+    Milestone 11 sequencing choice, not a decision needed now.
+
+Status: READY FOR NEXT MILESTONE

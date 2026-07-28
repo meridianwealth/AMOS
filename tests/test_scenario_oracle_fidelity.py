@@ -48,6 +48,16 @@ _PORTS = {
         "5f258a0ba5c1fb74063bd41f74a83472e73665f1fc10f5e9e1cf87259f97e4a2",
         8575,
     ),
+    # Milestone 10. Pinned for a reason beyond tidiness: this module's
+    # is_falsifiable() is what rules Milestone 9's campaign inadmissible.
+    # A future edit loosening it would silently upgrade a recorded honest
+    # failure into a pass, which is precisely the move it exists to prevent.
+    "prediction_scoring.py": (
+        "adaptive_apex/scenarios/prediction_scoring.py",
+        "stage0/prediction_scoring.py",
+        "e1efa01775ba9f01c1cea7d675e07d209f0410d2b56f2f01cff63389a457e13e",
+        10932,
+    ),
 }
 
 _REPO_ROOT = Path(__file__).resolve().parents[1]
