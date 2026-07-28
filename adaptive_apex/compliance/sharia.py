@@ -10,6 +10,10 @@ class ComplianceDecision:
     allowed: bool
     reason: str
     purification_required: bool = False
+    # Tri-state eligibility (True/False/None-for-unknown) opened alongside
+    # `allowed` for Milestone 5's AMOS eligibility-registry rewiring; not
+    # populated yet.
+    eligible: bool | None = None
 
 
 class ShariaComplianceGate:

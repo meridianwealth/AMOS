@@ -50,6 +50,17 @@ class KernelDecision:
     economics: TradeEconomics | None = None
     alpha_diagnostics: dict[str, Any] | None = None
 
+    def __post_init__(self) -> None:
+        if self.action == "NO_TRADE" and not self.reasons:
+            raise ValueError(
+                "KernelDecision(action='NO_TRADE') requires a non-empty reasons tuple"
+            )
+        if self.action == "TRADE" and self.reasons != ("PASS",):
+            raise ValueError(
+                "KernelDecision(action='TRADE') requires reasons == ('PASS',), "
+                f"got {self.reasons!r}"
+            )
+
 
 # ─────────────────────────────────────────────────────────────────────────────
 # Kernel

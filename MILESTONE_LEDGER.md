@@ -196,3 +196,65 @@ Open questions raised for the person:
   - none — no governance/operator judgment call in this milestone.
 
 Status: READY FOR NEXT MILESTONE
+
+## Milestone 2 — Freeze the canonical run/evidence record contract
+Date: 2026-07-28
+
+Baseline suite (before this milestone): 84/84 passed
+Final suite (after this milestone):     86/86 passed
+New tests added:
+  - tests/test_kernel_decision.py::test_no_trade_with_empty_reasons_raises
+    — KernelDecision(action="NO_TRADE", reasons=()) raises ValueError at
+    construction (the __post_init__ invariant from build step 1).
+  - tests/test_kernel_decision.py::test_trade_with_pass_reason_constructs
+    — KernelDecision(action="TRADE", reasons=("PASS",)) still constructs
+    successfully, matching the two real call sites in kernel.py exactly.
+  Both pass standalone and in the full suite.
+
+Files touched:
+  - adaptive_apex/runtime/kernel.py — KernelDecision: added __post_init__
+    validation. action=="NO_TRADE" requires a non-empty reasons tuple;
+    action=="TRADE" requires reasons == ("PASS",) exactly. Closes the
+    previously-unenforced invariant (build step 1); no refusal_reason field
+    added, since reasons already serves that purpose.
+  - adaptive_apex/compliance/sharia.py — ComplianceDecision: added
+    eligible: bool | None = None, additive, alongside the existing boolean
+    allowed field (build step 2). Not populated by ShariaComplianceGate.evaluate()
+    yet — Milestone 5 does the real tri-state rewiring.
+  - adaptive_apex/runtime/types.py — PipelineResult: added, one field group
+    at a time with a full-suite run after each —
+    authority_held (default "A1"), authority_requested (default None),
+    gates_passed (default ()), program_stage (default 0), environment
+    (default "LOCAL") [build step 3]; cost_source_values, cost_resolved_bps,
+    schedule_effective_from, schedule_recorded_at, all default None [build
+    step 4]; vol_ratio, signal_correlation, universe_size, concentration,
+    all default None [build step 5]. Also corrected decision: dict to
+    decision: KernelDecision [build step 6] — confirmed no circular import
+    (kernel.py and economics.py do not import runtime.types).
+  - tests/test_kernel_decision.py — new file, the two regression tests above.
+
+Evidence layer (build step 7): no code change made. EvidenceRow's payload
+is already a free-form dict; new governance/cost/eligibility context is
+added as new keys inside that dict at whichever runtime module's
+record_candidate_decision() call site needs it, once Milestones 4/5/6
+have real values to put there. Nothing to retrofit now — recorded per the
+plan's own instruction not to over-engineer this into dataclass surgery
+that isn't needed yet.
+
+Scenario codes named in this milestone's Definition of Done:
+  - No scenario turns from failing to passing here — this milestone is the
+    plan's own explicit "run record is infrastructure for tests, not
+    itself a tested behaviour" case. Substitute criterion met: all 84
+    pre-existing tests' assertions on PipelineResult/EvidenceRow/KernelDecision
+    still pass unmodified; the two new __post_init__ tests pass.
+
+Deviations from the plan:
+  - None. All corrections the plan's own "Correction from source
+    verification" section called for (no refusal_reason field, no second
+    stage field, __post_init__ instead of a new field, EvidenceRow payload
+    left alone) were followed exactly as written.
+
+Open questions raised for the person:
+  - none — no governance/operator judgment call in this milestone.
+
+Status: READY FOR NEXT MILESTONE

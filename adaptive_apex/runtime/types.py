@@ -6,6 +6,7 @@ from typing import Any
 from adaptive_apex.alpha.types import AlphaForecast
 from adaptive_apex.execution.cost_model import CostEstimate
 from adaptive_apex.features.combine import FeatureBundle
+from adaptive_apex.runtime.kernel import KernelDecision
 
 
 @dataclass(frozen=True)
@@ -28,5 +29,28 @@ class PipelineResult:
     alpha: AlphaForecast | None
     cost: CostEstimate | None
     economics: Any
-    decision: dict
+    decision: KernelDecision
     intent: dict | None
+
+    # Authority/stage/environment gate-model fields (ARCH-06 Fix3). Apex
+    # declares no stage today, so these default to its honest current
+    # position: Stage 0, A1, LOCAL, no gates passed. Milestone 6 is what
+    # makes them mean anything beyond a recorded default.
+    authority_held: str | None = "A1"
+    authority_requested: str | None = None
+    gates_passed: tuple[str, ...] = ()
+    program_stage: int | None = 0
+    environment: str | None = "LOCAL"
+
+    # Cost-provenance fields Milestone 4's cost registry needs somewhere to
+    # write (bitemporal schedule identity, not just the resolved figure).
+    cost_source_values: dict[str, Any] | None = None
+    cost_resolved_bps: float | None = None
+    schedule_effective_from: str | None = None
+    schedule_recorded_at: str | None = None
+
+    # Concentration/universe fields Milestone 8's viability measures need.
+    vol_ratio: float | None = None
+    signal_correlation: float | None = None
+    universe_size: int | None = None
+    concentration: float | None = None
