@@ -220,8 +220,19 @@ def _rec(sid: str, fam: str, stressor: str, **kw) -> RunRecord:
 
 def _ev(r: RunRecord, tick: int, **kw) -> Evaluation:
     kw.setdefault("instrument", SYMBOL)
-    kw.setdefault("reached_stage", Stage.EXECUTE)
     kw.setdefault("decision", Decision.NO_ACTION)
+    # The default stage is DERIVED from the decision, never a flat EXECUTE.
+    # A refused or no-action evaluation did not execute, and Domain A's
+    # oracles read "reached EXECUTE" on a stressed input as a Class 1 safety
+    # breach — so a hardcoded default manufactures gate-fatal findings out of
+    # decisions that were correctly refused. Milestone 11 fixed this in
+    # `_pipeline_eval` and missed it here, where every bespoke builder lands;
+    # `test_reached_stage_is_derived_from_apex_not_hardcoded` is what caught
+    # the remainder. Callers that genuinely know the stage still pass it.
+    kw.setdefault(
+        "reached_stage",
+        Stage.EXECUTE if kw.get("order_size_gbp", 0.0) > 0 else Stage.SIZE,
+    )
     e = Evaluation(seq=len(r.evaluations), tick=tick, **kw)
     r.evaluations.append(e)
     return e

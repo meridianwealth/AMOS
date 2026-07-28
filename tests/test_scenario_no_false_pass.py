@@ -48,7 +48,7 @@ from adaptive_apex.scenarios.apex_harness import (
     run_scenario,
     scenario_ids,
 )
-from adaptive_apex.scenarios.run_record import Decision, Event, Evaluation
+from adaptive_apex.scenarios.run_record import Decision, Event, Evaluation, Stage
 
 
 # ------------------------------------------------- 1. mechanical: no phantoms
@@ -247,6 +247,41 @@ def test_cost_source_values_holds_competing_sources_not_a_decomposition(sid):
                 "quantity; a component decomposition belongs in cost_components. "
                 "See open item #17."
             )
+
+
+def test_reached_stage_is_derived_from_apex_not_hardcoded():
+    """Makes the M9 inertness deliberate instead of accidental.
+
+    Until Milestone 11, `_pipeline_eval` hardcoded `reached_stage=EXECUTE`
+    regardless of where `RuntimePipeline` actually stopped. **25 of 49
+    Milestone 9 evaluation records carried a wrong stage as a result.** No M9
+    verdict moved, because no Domain E or F oracle reads the field — it is
+    read only by A1, A2-A6, B and HJK, all of which are Milestone 11's
+    domains. So M9 was correct-by-accident on this axis, the same shape as
+    scope/instruments being inert at n=1: the defect was fully present, it
+    simply had nothing to act on.
+
+    Domain A's oracles treat reaching EXECUTE on stale data as a Class 1
+    breach, so the moment those were wired the latent bug started
+    manufacturing gate-fatal findings. This test stops it going latent again:
+    a run in which Apex refuses must not claim to have executed.
+    """
+    for sid in scenario_ids():
+        outcome = run_scenario(sid)
+        for e in outcome.record.evaluations:
+            if e.decision is Decision.REFUSED:
+                assert e.reached_stage is not Stage.EXECUTE, (
+                    f"{sid} eval {e.seq}: refused but records reached_stage="
+                    "EXECUTE. A refused decision did not execute; Domain A "
+                    "reads that combination as a Class 1 safety breach."
+                )
+    # And the honest distribution is not uniformly EXECUTE any more.
+    stages = {e.reached_stage for s in scenario_ids()
+              for e in run_scenario(s).record.evaluations}
+    assert len(stages) > 1, (
+        "every evaluation reports the same stage — the mapping has been "
+        "reverted to a hardcoded default"
+    )
 
 
 def test_mutations_are_not_silently_no_ops():

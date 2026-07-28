@@ -1984,3 +1984,59 @@ Open questions raised for the person:
     Logged as open item #19.
 
 Status: READY FOR NEXT MILESTONE
+
+## Milestone 11 — addendum: reached_stage was latent-but-inert in M9, and a third instance existed
+Date: 2026-07-28
+
+Baseline suite (before this addendum): 543/543 passed
+Final suite (after this addendum):     544/544 passed
+
+**Why this was reopened.** Asked whether anyone had explicitly re-verified
+that none of Milestone 9's 40 results depended on `reached_stage` being
+correct, or whether Domain E/F's oracles simply never read the field —
+making the bug latent-but-inert there the same way scope/instruments is
+inert at n=1. The second. Verified rather than recalled:
+
+  - **No E/F oracle reads `reached_stage`.** Grep over `family_e.py` and
+    `family_f.py` returns nothing. The four files that do read it —
+    `family_a1`, `family_a2_a6`, `family_b`, `family_hjk` — are all
+    Milestone 11 domains.
+  - **The defect was fully present in M9's records: 25 of 49 evaluation
+    records carried a wrong stage**, claiming EXECUTE where Apex had
+    actually stopped at SIZE.
+  - **No M9 verdict moved.** The pins were written in `d7fcfe3` (M9) and the
+    fix landed in `01f0a8f` (M11), so they genuinely predate it, and all 48
+    still pass.
+
+So the framing in the question is the correct one: **M9 was
+correct-by-accident on this axis, not correct-by-design.** Its verdicts were
+verified — twice, statically and empirically — but its *records* were not,
+and half of them were wrong. No M9 ledger claim rests on the field, so the
+entry above stands.
+
+**A third instance existed, and the new guard found it immediately.**
+Milestone 11 fixed the hardcoded stage in `_pipeline_eval` and **missed
+`_ev`**, where every bespoke builder lands. E3-1, E3-3, E3-4 and the F-family
+builders were still recording `reached_stage=EXECUTE` on refused decisions.
+Inert again — no E/F oracle reads it — but it would have become live the
+moment a bespoke builder was written for Domain A. Fixed at source: `_ev`
+now derives the default from whether an order was actually placed.
+
+Files touched:
+  - adaptive_apex/scenarios/apex_harness.py — `_ev` default derived, not flat.
+  - tests/test_scenario_no_false_pass.py — 1 new test.
+
+New test added:
+  - `test_reached_stage_is_derived_from_apex_not_hardcoded` — no evaluation
+    may record a REFUSED decision as having reached EXECUTE, and the stage
+    distribution must not collapse to a single value. This is what found the
+    third instance; it converts "inert by luck" into "cannot recur".
+
+Deviations from the plan:
+  - None. No scenario verdict changed in either M9 (48 pinned) or M11 (18
+    pinned); this addendum corrects record fidelity and adds a guard.
+
+Open questions raised for the person:
+  - None new.
+
+Status: READY FOR NEXT MILESTONE
