@@ -1038,3 +1038,153 @@ Open questions raised for the person:
     9) all stand exactly as recorded in the Milestone 6 entry above.
 
 Status: READY FOR NEXT MILESTONE
+
+## Milestone 7 — Kill switch scope + restart/recovery discipline
+Date: 2026-07-28
+
+Baseline suite (before this milestone): 206/206 passed
+Final suite (after this milestone):     214/214 passed
+
+Files touched:
+  - adaptive_apex/runtime/kill_switch.py — `KillSwitch.__init__` accepts
+    `scope` (default `"GLOBAL"`) and `scope_id`. An explicit `path` argument
+    still always wins (both existing call sites in `run_live_loop.py` and
+    `run_paper_live_loop.py` pass one, so they are untouched). With no
+    explicit path, `scope="GLOBAL"` resolves to the exact pre-existing
+    `data/kill_switch.json`, preserving the single-scope contract as the
+    default; any other scope resolves to a sanitized
+    `data/kill_switch_{scope}[_{scope_id}].json` so scopes cannot collide on
+    disk. `check()`'s existing fail-closed-on-corruption and
+    enabled-on-missing-file behaviour is unchanged for every scope; `scope`
+    and `scope_id` are added to its return dict, additive only.
+  - adaptive_apex/runtime/execution_token.py (new) — `compute_execution_token()`
+    derives a token deterministically (sha256 of symbol/venue/ts/side/quantity)
+    rather than from randomness, per the repo's own determinism rule: the same
+    decision inputs always yield the same token, so a replayed/duplicate
+    market event collides with the token already consumed for it instead of
+    minting a fresh one. `ExecutionTokenRegistry` tracks consumed tokens,
+    raises `TokenAlreadyUsedError` on reuse, and round-trips through
+    `snapshot()`/`restore()` so consumption survives a process restart.
+  - adaptive_apex/runtime/live_bot.py —
+    - `LiveBot.__init__` gains `self.token_registry` and
+      `self.reconciliation_required` (starts `False`).
+    - `process_symbol()` now refuses immediately with
+      `BLOCKED_BY_RECONCILIATION` while `reconciliation_required` is set —
+      ahead of every other check, so no symbol can trade while an in-flight
+      order from before a restart is unresolved. After the live-risk check
+      passes, it computes the execution token for the candidate order and
+      consumes it before building the order request; a reused token returns
+      `BLOCKED_BY_EXECUTION_TOKEN_REUSE` instead of submitting.
+    - `reconcile()` clears `reconciliation_required` on a completed pass —
+      the venue has been consulted, so the restart-time guess is resolved.
+    - `restore_state()` restores the token registry from the snapshot, then
+      marks every restored order not in a terminal status (`FILLED`,
+      `CANCELLED`/`CANCELED`, `REJECTED`, `EXPIRED`) as `UNKNOWN` via the new
+      `_mark_non_terminal_orders_unknown()`, setting
+      `reconciliation_required` if any were. Terminal orders are left as-is.
+    - `snapshot_state()` includes `execution_tokens` (sorted consumed-token
+      list) alongside `lifecycle`/`orders`, so both restart hazards this
+      milestone closes are captured by the state already round-tripped
+      through `LiveStateStore`.
+  - tests/test_kill_switch_scopes.py (new) — 4 tests.
+  - tests/test_live_bot_restart_discipline.py (new) — 4 tests.
+
+New tests added:
+  - test_kill_switch_scopes.py::test_default_scope_preserves_existing_single_scope_path
+    — `KillSwitch()` and `KillSwitch("data/kill_switch.json")` resolve to the
+    identical pre-Milestone-7 path; an explicit path wins even with a scope
+    given.
+  - test_kill_switch_scopes.py::test_kill_switch_missing_file_defaults_enabled_for_every_scope
+    — the existing missing-file-fails-open behaviour holds for GLOBAL,
+    INSTRUMENT, VENUE and STRATEGY scopes alike.
+  - test_kill_switch_scopes.py::test_kill_switch_scopes_do_not_collapse_into_each_other
+    — **the isolation proof.** An INSTRUMENT/BTC-USD state file disabling
+    trading does not affect the GLOBAL scope or a different instrument's
+    scope; each reads its own file (this is the scenario suite's F4-4 hazard
+    — "an instrument halts while the strategy continues" — read backwards: a
+    scope firing must not leak, and a scope *not* firing must not be masked
+    by another scope's file either).
+  - test_kill_switch_scopes.py::test_kill_switch_scope_key_is_sanitized_for_the_filesystem
+    — a scope_id containing `:` (a reserved character on Windows paths)
+    produces a safe filename.
+  - test_live_bot_restart_discipline.py::test_execution_token_blocks_duplicate_order_after_simulated_restart
+    — **the G1-3 proof.** An order is submitted, its token snapshotted; a
+    fresh `LiveBot` (simulated restart) is restored from that snapshot with
+    the position closed out; the identical market event recurring afterward
+    is refused with `BLOCKED_BY_EXECUTION_TOKEN_REUSE` rather than
+    resubmitted.
+  - test_live_bot_restart_discipline.py::test_execution_token_registry_rejects_reuse_directly
+    — the registry itself raises `TokenAlreadyUsedError` on a second
+    `consume()` of the same token, independent of `LiveBot` wiring.
+  - test_live_bot_restart_discipline.py::test_in_flight_order_resolves_to_unknown_and_blocks_until_reconciled
+    — **the G1-4 proof.** Restoring a snapshot with an `ENTRY_SUBMITTED`
+    order still in `SUBMITTED` status flips it to `UNKNOWN`, sets
+    `reconciliation_required`, and `process_symbol()` for any symbol refuses
+    with `BLOCKED_BY_RECONCILIATION` until `reconcile()` runs, which clears
+    the flag.
+  - test_live_bot_restart_discipline.py::test_restore_leaves_terminal_orders_untouched
+    — negative control: a `FILLED` order at restart is not a hazard; it is
+    left as `FILLED`, no reconciliation gate is raised, and trading resumes
+    normally. Pins that the UNKNOWN-marking is scoped to genuinely
+    in-flight/ambiguous orders, not every restored order.
+  All 8 new tests verified standalone as well as in the full suite.
+
+Scenario codes named in this milestone's Definition of Done:
+  - G1-3 (execution token survives a restart): code fix in place, tests pass
+    against the actual `LiveBot`/`ExecutionTokenRegistry`; not yet
+    scenario-harness-verified, pending Milestone 9/11's wiring of the
+    scenario suite.
+  - G1-4 (order in flight at restart): same status — code fix in place and
+    directly tested, not yet harness-verified.
+  - F4 (kill switch, all four scenarios — it fails to fire, fires late,
+    fires falsely, fires partially): the per-scope state mechanism this
+    milestone builds is the object F4-4 in particular needs to exist against
+    (scope isolation); not yet harness-verified, and note that firing
+    logic/timing (F4-1/F4-2/F4-3) is not built here — this milestone is the
+    scope-keyed state mechanism only, per its own build steps. No component
+    in Apex today calls `KillSwitch.check()` with a non-GLOBAL scope; that
+    wiring (which components consult which scope, and when) is not in this
+    milestone's build steps and is left for whichever milestone actually
+    exercises per-instrument/per-strategy/per-venue trading.
+
+Deviations from the plan:
+  - **The "decision interrupted part-way through the pipeline is ABANDONED"
+    clause of the build's own §30 citation was audited, not built.**
+    `RuntimePipeline.process_market_event()` is synchronous, in-process, and
+    persists no partial-decision checkpoint that could be resumed after a
+    restart — there is no code path today that could complete "under a
+    different state" than it started, because nothing survives a restart
+    mid-decision to resume. This mirrors the pattern from Milestones 5/6
+    (DR02's `no_auto_exit`, the compliance-block ordering): the hazard is
+    real in principle but there is nothing live to fix at Apex's current
+    architecture, so nothing was added. If a resumable/checkpointed decision
+    pipeline is ever introduced, this becomes a real gap to close, not a
+    closed one.
+  - **Two of the three "three-route hazard" audits (build step 2) found
+    already-correct behaviour and made no code change; only the restart
+    route needed a fix.** Traced explicitly:
+    - Data source dying mid-flight (their B1-4): `_mark_adapter_unhealthy()`
+      sets `adapter.is_healthy = False`; nothing in the codebase ever resets
+      it back to `True` within a running process (confirmed by grep — the
+      only two writes to `is_healthy` are both `False`, in
+      `_mark_adapter_unhealthy`). `process_symbol()`'s adapter-health check
+      therefore blocks every subsequent call for the rest of that process's
+      life, whether or not an order was in flight when the adapter died —
+      already fail-closed, no resend possible. Only a process restart clears
+      it, and restart now goes through the UNKNOWN+reconciliation gate this
+      milestone adds.
+    - Ambiguous order-response (their D3-3): `sync_order_into_lifecycle()`
+      only advances the lifecycle when `broker_status == "FILLED"`; any other
+      status, including `"UNKNOWN"`, returns `NO_LIFECYCLE_CHANGE` and is a
+      no-op — it neither assumes filled nor assumes unfilled-and-resends.
+      Already correct; no change made.
+  - Kill switch scope is built as a state/file mechanism only, not wired into
+    any decision path with a non-GLOBAL scope — see the F4 note above. The
+    plan's build step 1 describes exactly this ("extend `__init__`/`check()`
+    ... additive"); wiring which components check which scope is not named
+    in this milestone's build steps.
+
+Open questions raised for the person:
+  - None new.
+
+Status: READY FOR NEXT MILESTONE

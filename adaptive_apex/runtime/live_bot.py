@@ -3,6 +3,11 @@ from __future__ import annotations
 from adaptive_apex.compliance.universe import InstrumentSpec
 from adaptive_apex.execution.live_adapter_base import LiveAdapterBase
 from adaptive_apex.execution.live_order_router import LiveOrderRouter
+from adaptive_apex.runtime.execution_token import (
+    ExecutionTokenRegistry,
+    TokenAlreadyUsedError,
+    compute_execution_token,
+)
 from adaptive_apex.runtime.live_event_enricher import LiveEventEnricher
 from adaptive_apex.runtime.live_order_state import LiveOrder, LiveOrderBook
 from adaptive_apex.runtime.live_position_state import LivePositionState
@@ -48,12 +53,18 @@ class LiveBot:
 
         if self.quantity <= 0.0:
             raise ValueError("LiveBot quantity must be positive.")
-        
+
         self.validate_only = bool(validate_only)
 
         self.lifecycle = lifecycle or LiveLifecycleManager(
             LivePositionState(symbol="UNKNOWN")
         )
+
+        self.token_registry = ExecutionTokenRegistry()
+        # §30: an order in-flight at restart is UNKNOWN until reconciled —
+        # never assumed unfilled and resent. Set by restore_state() when a
+        # restored order isn't in a terminal state; cleared by reconcile().
+        self.reconciliation_required = False
 
     def connect(self) -> dict:
         try:
@@ -68,6 +79,13 @@ class LiveBot:
         return {"status": "CONNECTED"}
 
     def process_symbol(self, instrument: InstrumentSpec) -> dict:
+        if self.reconciliation_required:
+            return {
+                "status": "BLOCKED_BY_RECONCILIATION",
+                "reason": "in_flight_order_marked_unknown_at_restart_pending_reconciliation",
+                "symbol": instrument.symbol,
+            }
+
         if self._adapter_is_unhealthy():
             return {
                 "status": "BLOCKED_BY_ADAPTER",
@@ -164,6 +182,25 @@ class LiveBot:
                 "lifecycle_state": self.lifecycle.position.state,
             }
 
+        execution_token = compute_execution_token(
+            symbol=symbol,
+            venue=venue,
+            ts=str(market_event.get("ts", "")),
+            side="BUY",
+            quantity=self.quantity,
+        )
+        try:
+            self.token_registry.consume(execution_token)
+        except TokenAlreadyUsedError as exc:
+            # §30 restart discipline: a token issued before a restart (or a
+            # duplicate/replayed market event) is void, never reused.
+            return {
+                "status": "BLOCKED_BY_EXECUTION_TOKEN_REUSE",
+                "symbol": symbol,
+                "venue": venue,
+                "reason": str(exc),
+            }
+
         order_request = self.order_router.build_entry_order(
             symbol=symbol,
             venue=venue,
@@ -237,7 +274,7 @@ class LiveBot:
             self._mark_adapter_unhealthy(str(exc))
             return {"status": "RECONCILE_FAILED", "reason": str(exc)}
 
-        return self.reconciler.reconcile(
+        result = self.reconciler.reconcile(
             venue_positions=venue_positions,
             venue_orders=venue_orders,
             local_open_positions=[vars(p) for p in self.position_book.all_positions()],
@@ -246,6 +283,13 @@ class LiveBot:
                 for o in self.order_book.all_orders()
             ],
         )
+
+        # A completed reconciliation pass is what clears the restart-time
+        # UNKNOWN gate — the venue has now been consulted, so it's no longer
+        # a guess.
+        self.reconciliation_required = False
+
+        return result
 
     def _adapter_is_unhealthy(self) -> bool:
         if hasattr(self.adapter, "is_healthy"):
@@ -366,6 +410,7 @@ class LiveBot:
                 "metadata": position.metadata,
             },
             "orders": self._snapshot_orders(),
+            "execution_tokens": sorted(self.token_registry.consumed),
         }
 
 
@@ -407,12 +452,23 @@ class LiveBot:
         position.metadata = lifecycle_state.get("metadata", {}) or {}
 
         self._restore_orders(state.get("orders", {}))
+        self.token_registry = ExecutionTokenRegistry.restore(
+            {"consumed_tokens": state.get("execution_tokens", [])}
+        )
+
+        # §30 restart discipline: an order in flight at restart is UNKNOWN,
+        # never assumed unfilled and resent. Reconciliation against the venue
+        # is required before any further order is sent, for any symbol.
+        marked_unknown = self._mark_non_terminal_orders_unknown()
+        if marked_unknown:
+            self.reconciliation_required = True
 
         return {
             "status": "RESTORED",
             "lifecycle_state": position.state,
             "symbol": position.symbol,
             "order_count": len(self.order_book.all_orders()),
+            "reconciliation_required": self.reconciliation_required,
         }
 
 
@@ -447,3 +503,23 @@ class LiveBot:
 
         for order_id, order in orders.items():
             self.order_book.orders[order_id] = order
+
+    _TERMINAL_ORDER_STATUSES = {"FILLED", "CANCELLED", "CANCELED", "REJECTED", "EXPIRED"}
+
+    def _mark_non_terminal_orders_unknown(self) -> bool:
+        marked_any = False
+
+        for order in self.order_book.orders.values():
+            status = order["status"] if isinstance(order, dict) else order.status
+
+            if status in self._TERMINAL_ORDER_STATUSES or status == "UNKNOWN":
+                continue
+
+            if isinstance(order, dict):
+                order["status"] = "UNKNOWN"
+            else:
+                order.status = "UNKNOWN"
+
+            marked_any = True
+
+        return marked_any
