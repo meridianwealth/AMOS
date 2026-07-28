@@ -1,0 +1,621 @@
+"""T1-T8 — the cost-source-consistency conformance suite from ARCH-06 Fix 2 §8,
+adapted to Apex.
+
+Fix 2's own framing: "T1 and T2 are the tests that actually close R-002. The
+rest prevent it reappearing in a different form."
+
+Adaptation notes, stated here rather than buried in the assertions:
+
+  * **T1** is scoped in two tiers. Fix 2's literal wording — "no numeric cost
+    constant exists outside the registry" — is not true of Apex today and
+    cannot be made true inside this milestone: the research/calibration path
+    (`research/`, `strategy_testing/`) carries its own cost constants and is
+    a separate consumer of `config/system.yaml`'s canonical 80bps, and
+    `strategy_testing/`'s active-strategy path is closed until Milestone 13.
+    So T1a asserts the strong claim over the **decision path** — where a
+    second cost source is what R-002 actually was — and T1b freezes the
+    remaining inventory so the set can shrink but never grow.
+  * **T6** cannot be exercised against the production registry, which has
+    exactly one schedule by design. It is written against a two-schedule
+    fixture so the no-blending property is genuinely tested now, plus a guard
+    that fails the day a second production schedule is registered, which is
+    when T6 needs re-pointing at production.
+"""
+
+from __future__ import annotations
+
+import collections
+import json
+import re
+import subprocess
+import sys
+from dataclasses import replace
+from datetime import date
+from pathlib import Path
+
+import pytest
+
+from adaptive_apex.compliance.universe import InstrumentSpec
+from adaptive_apex.execution.cost_model import CostModel
+from adaptive_apex.execution.cost_registry import (
+    Amount,
+    CostRegistry,
+    CostRegistryMisuse,
+    CostSchedule,
+    CostScheduleAbsent,
+    RegistryCostEstimate,
+    UnresolvedComponent,
+    as_of_date,
+    build_default_registry,
+    kraken_btc_usd_spot_taker,
+)
+from adaptive_apex.runtime.economics import EconomicsEngine, TradeEconomics
+from adaptive_apex.runtime.pipeline import RuntimePipeline
+
+REPO_ROOT = Path(__file__).resolve().parents[1]
+
+AS_OF = date(2026, 6, 15)
+LOOKUP = dict(
+    instrument_id="BTC-USD",
+    venue_id="kraken",
+    account_class="retail_spot",
+    side="BUY",
+    size_usd=1000.0,
+    as_of_timestamp=AS_OF,
+)
+
+
+# --------------------------------------------------------------- T1 fixtures
+
+_COST_STEM = (
+    r"(?:commission|fees?|slippage|spread|taker|maker|transaction_tax"
+    r"|round_trip_cost|entry_cost|exit_cost)"
+)
+_COST_NAME = r"\w*" + _COST_STEM + r"\w*"
+
+# A cost *rate* being declared: `fees_bps = 40.0`, `spread_bps: float = 8.0`,
+# `commission_bps=40.0,`. Deliberately not matched: reading a field off an
+# event with a fallback (`market_event.get("fees_bps", 0.0)`) declares no rate,
+# and neither does an edge/target/stop figure that merely ends in `_bps`.
+_COST_RATE_DECL = re.compile(
+    r"(?i)(?<![\w.])" + _COST_NAME + r"\s*(?::\s*[\w\[\], .|]+?\s*)?"
+    r"=\s*[-+]?\d+(?:\.\d+)?\s*(?:[,)\]]|$)"
+)
+# A cost rate supplied as a positional fallback: `_field(cost, "entry_cost_bps", 12.5)`.
+# Zero fallbacks are excluded for the same reason as above — zero fabricates nothing.
+_COST_RATE_FALLBACK = re.compile(
+    r"(?i)[\"']" + _COST_NAME + r"[\"']\s*,\s*[-+]?(?!0+(?:\.0*)?\s*\))\d+(?:\.\d+)?\s*\)"
+)
+
+# The registry is the one place a cost rate may be written down.
+_REGISTRY_MODULE = "adaptive_apex/execution/cost_registry.py"
+
+# Every module the pipeline touches between a market event arriving and a
+# decision leaving. Mirrors test_determinism_harness._REPLAY_PATH_MODULES,
+# plus the registry itself.
+_DECISION_PATH_MODULES = [
+    "adaptive_apex/replay/csv_replay_adapter.py",
+    "adaptive_apex/replay/replay_runner.py",
+    "adaptive_apex/replay/replay_feature_enricher.py",
+    "adaptive_apex/runtime/pipeline.py",
+    "adaptive_apex/features/engine.py",
+    "adaptive_apex/features/daily.py",
+    "adaptive_apex/features/h4.py",
+    "adaptive_apex/features/execution.py",
+    "adaptive_apex/execution/cost_model.py",
+    "adaptive_apex/execution/cost_registry.py",
+    "adaptive_apex/runtime/economics.py",
+    "adaptive_apex/runtime/kernel.py",
+    "adaptive_apex/compliance/sharia.py",
+    "adaptive_apex/alpha/trend_breakout_v1.py",
+    "adaptive_apex/alpha/mean_reversion_v2.py",
+    "adaptive_apex/alpha/ema_regime_v3.py",
+]
+
+# Cost rates that still live outside the registry, with the reason each one is
+# not closable inside Milestone 4. Frozen as counts: the set may shrink, and
+# any growth — a new file, or a new literal in a listed file — fails T1b.
+_KNOWN_COST_RATES_OUTSIDE_REGISTRY = {
+    # The venue schedule table the registry was built from. Fix 2 permits the
+    # source table to exist; nothing on the decision path calls it any more.
+    "adaptive_apex/execution/fees.py": 5,
+    # A market-data field initialised to zero, not a cost rate. Kept in the
+    # inventory rather than special-cased so the scan stays mechanical.
+    "adaptive_apex/execution/live_binance_adapter.py": 1,
+    # Research/calibration path: a separate consumer of config's canonical
+    # 80bps, out of this milestone's scope. Milestone 11 reads modelled
+    # slippage against the registry and is where these converge.
+    "adaptive_apex/research/bucket_model.py": 1,
+    "adaptive_apex/research/calibration_dataset.py": 2,
+    "adaptive_apex/research/historical_features.py": 3,
+    "adaptive_apex/research/real_calibration_builder.py": 3,
+    "adaptive_apex/research/run_calibration.py": 4,
+    # Paper-fill simulation, not pre-trade decisioning. paper_live_runner's
+    # KRAKEN_TAKER_FEES_BPS = 40.0 duplicates the registry's measured figure
+    # and should read from it — flagged, not fixed here.
+    "adaptive_apex/runtime/paper_live_runner.py": 2,
+    "adaptive_apex/runtime/paper_simulator.py": 5,
+    # strategy_testing/ is closed until Milestone 13 per the standing rules.
+    # t1_strategy_tester's `_field(cost, "entry_cost_bps", 12.5)` fallbacks are
+    # R-002-shaped and are called out in the Milestone 4 report.
+    "adaptive_apex/strategy_testing/equity_curve_tester.py": 3,
+    "adaptive_apex/strategy_testing/t1_strategy_tester.py": 3,
+}
+
+
+def _scan_cost_rates(paths) -> dict:
+    found = collections.Counter()
+    for rel in paths:
+        p = REPO_ROOT / rel
+        if not p.exists():
+            continue
+        for line in p.read_text(encoding="utf-8").splitlines():
+            stripped = line.strip()
+            if stripped.startswith("#"):
+                continue
+            if _COST_RATE_DECL.search(line) or (
+                ".get(" not in line and _COST_RATE_FALLBACK.search(line)
+            ):
+                found[rel] += 1
+    return dict(found)
+
+
+# ------------------------------------------------------------ T1: no literals
+
+
+def test_t1a_no_cost_rate_is_written_anywhere_on_the_decision_path():
+    """The strong claim, on the path that matters: between a market event and
+    a decision, the registry is the only place a cost rate exists."""
+    scanned = [m for m in _DECISION_PATH_MODULES if m != _REGISTRY_MODULE]
+    offenders = _scan_cost_rates(scanned)
+
+    assert offenders == {}, (
+        "cost rate declared outside the registry on the decision path — this "
+        f"is a second cost source, which is R-002: {offenders}"
+    )
+
+
+def test_t1b_cost_rates_outside_the_registry_match_the_frozen_inventory():
+    """Everything off the decision path that still writes a cost rate down.
+    The inventory may shrink; it must never grow."""
+    all_py = sorted(
+        p.relative_to(REPO_ROOT).as_posix()
+        for p in (REPO_ROOT / "adaptive_apex").rglob("*.py")
+    )
+    found = _scan_cost_rates([p for p in all_py if p != _REGISTRY_MODULE])
+
+    new_files = set(found) - set(_KNOWN_COST_RATES_OUTSIDE_REGISTRY)
+    assert not new_files, f"cost rate appeared in a new file: {sorted(new_files)}"
+
+    grown = {
+        f: (n, _KNOWN_COST_RATES_OUTSIDE_REGISTRY[f])
+        for f, n in found.items()
+        if n > _KNOWN_COST_RATES_OUTSIDE_REGISTRY[f]
+    }
+    assert not grown, f"cost rates added to {grown} (found, allowed)"
+
+
+# ------------------------------------------------- T2: one resolver, one path
+
+
+class _RecordingRegistry(CostRegistry):
+    """Wraps the production registry and records every resolve() that happens."""
+
+    def __init__(self):
+        super().__init__()
+        for s in build_default_registry().schedules:
+            self.register(s)
+        self.calls = []
+
+    def resolve(self, **kwargs):
+        est = super().resolve(**kwargs)
+        self.calls.append((kwargs, est))
+        return est
+
+
+def _instrument(purification_required: bool = False) -> InstrumentSpec:
+    return InstrumentSpec(
+        symbol="BTC-USD",
+        asset_class="crypto",
+        instrument_type="spot",
+        venue="kraken",
+        sharia_approved=True,
+        purification_required=purification_required,
+    )
+
+
+def _market_event(ts: str = "2026-06-15T08:00:00Z") -> dict:
+    return {
+        "ts": ts,
+        "symbol": "BTC-USD",
+        "venue": "kraken",
+        "liquidity_role": "taker",
+        "fees_bps": 10.0,
+        "close_d": 105.0,
+        "ema_50_d": 100.0,
+        "ema_200_d": 92.0,
+        "adx_14_d": 38.0,
+        "atr_20_d": 2.5,
+        "close_4h": 111.0,
+        "highest_high_20_4h": 100.0,
+        "atr_20_4h": 1.2,
+        "true_range_4h": 1.8,
+        "volume_4h": 1800.0,
+        "volume_sma_20_4h": 900.0,
+        "spread_bps": 6.0,
+        "slippage_bps": 3.0,
+    }
+
+
+def _pipeline_with(registry) -> RuntimePipeline:
+    return RuntimePipeline(cost_model=CostModel(registry=registry))
+
+
+def test_t2_every_cost_figure_reaching_economics_came_from_resolve():
+    registry = _RecordingRegistry()
+    result = _pipeline_with(registry).process_market_event(
+        instrument=_instrument(), market_event=_market_event()
+    )
+
+    # Two legs resolved, and nothing else produced a cost number.
+    assert len(registry.calls) == 2
+    sides = [kwargs["side"] for kwargs, _ in registry.calls]
+    assert sides == ["BUY", "SELL_TO_CLOSE"]
+
+    resolved_total = sum(est.total_bps for _, est in registry.calls)
+    assert result.cost.round_trip_cost_bps == resolved_total
+
+    # The figure economics gated on is that same number, not a recomputation.
+    econ = result.economics
+    assert econ.expected_net_edge_bps == pytest.approx(
+        result.alpha.gross_edge_bps - resolved_total
+    )
+    assert result.cost_resolved_bps == resolved_total
+
+    # Provenance, not just the value (Fix 2 §9).
+    assert result.schedule_effective_from == "2026-05-31"
+    assert result.schedule_recorded_at == "2026-05-31"
+    assert set(result.cost_source_values) == {"BUY", "SELL_TO_CLOSE"}
+
+    # And the trail the registry keeps agrees with what came out.
+    assert len(registry.lookup_trail) == 2
+
+
+def test_t2_cost_model_no_longer_reaches_the_fee_engine():
+    source = (REPO_ROOT / "adaptive_apex/execution/cost_model.py").read_text(
+        encoding="utf-8"
+    )
+    code = "\n".join(
+        line for line in source.splitlines() if not line.strip().startswith("#")
+    )
+    # The module docstring still explains what FeeEngine was and why it is no
+    # longer called, so this checks for the import and the call, not the word.
+    assert "from adaptive_apex.execution.fees" not in code
+    assert "import fees" not in code
+    assert "FeeEngine(" not in code
+
+
+# ---------------------------------------------------------- T3: determinism
+
+
+def test_t3_identical_arguments_return_identical_results():
+    reg = build_default_registry()
+    a = reg.resolve(**LOOKUP)
+    b = reg.resolve(**LOOKUP)
+
+    assert a == b
+    assert a.total_bps == b.total_bps == 40.0
+
+
+_T3_SCRIPT = """
+import json, sys
+from datetime import date
+from adaptive_apex.execution.cost_registry import build_default_registry
+
+est = build_default_registry().resolve(
+    instrument_id="BTC-USD", venue_id="kraken", account_class="retail_spot",
+    side="BUY", size_usd=1000.0, as_of_timestamp=date(2026, 6, 15),
+)
+print(json.dumps({"total": est.total_bps, "src": est.source_values}, sort_keys=True))
+"""
+
+
+def test_t3_determinism_holds_across_processes(tmp_path):
+    script = tmp_path / "resolve_once.py"
+    script.write_text(_T3_SCRIPT, encoding="utf-8")
+
+    def run():
+        import os
+
+        env = dict(os.environ)
+        env["PYTHONPATH"] = str(REPO_ROOT)
+        proc = subprocess.run(
+            [sys.executable, str(script)],
+            cwd=str(REPO_ROOT),
+            capture_output=True,
+            text=True,
+            check=True,
+            env=env,
+        )
+        return proc.stdout.strip()
+
+    first, second = run(), run()
+    assert first == second
+
+    in_process = build_default_registry().resolve(**LOOKUP)
+    assert json.loads(first)["total"] == in_process.total_bps
+
+
+# ------------------------------------------------------ T4/T6: bitemporality
+
+
+def _two_schedule_registry() -> CostRegistry:
+    """A fee change, so bitemporal behaviour is actually exercisable.
+
+    Illustrative figures. The production registry has one schedule by design;
+    these exist so T4 and T6 are real tests today rather than dormant ones.
+    """
+    base = kraken_btc_usd_spot_taker()
+    old = replace(
+        base,
+        version="1",
+        effective_from=date(2026, 1, 1),
+        effective_to=date(2026, 5, 31),
+        recorded_at=date(2026, 1, 1),
+        commission_bps=26.0,
+    )
+    new = replace(
+        base,
+        version="2",
+        effective_from=date(2026, 5, 31),
+        effective_to=None,
+        recorded_at=date(2026, 5, 31),
+        commission_bps=40.0,
+    )
+    reg = CostRegistry()
+    reg.register(old)
+    reg.register(new)
+    return reg
+
+
+def test_t4_a_decision_gets_the_schedule_that_applied_then():
+    reg = _two_schedule_registry()
+
+    old = reg.resolve(**{**LOOKUP, "as_of_timestamp": date(2026, 3, 1)})
+    new = reg.resolve(**{**LOOKUP, "as_of_timestamp": date(2026, 6, 1)})
+
+    assert old.schedule_version == "1" and old.total_bps == 26.0
+    assert new.schedule_version == "2" and new.total_bps == 40.0
+
+
+def test_t4_a_schedule_recorded_after_the_decision_is_never_selected():
+    """E3-4: costing a 2026-03 decision with a schedule Apex only learned of
+    in 2026-05 is a look-ahead error, whatever its effective window says."""
+    reg = _two_schedule_registry()
+
+    # Resolving a 2026-03 decision from today still returns the 2026-03
+    # schedule. Knowing about v2 now does not make it available then.
+    hindsight = reg.resolve(
+        **{**LOOKUP, "as_of_timestamp": date(2026, 3, 1), "known_by": date(2026, 12, 1)}
+    )
+    assert hindsight.schedule_version == "1"
+    assert hindsight.recorded_at <= date(2026, 3, 1)
+
+    # And a decision made before v2 was recorded cannot be priced by v2 —
+    # v1's window has closed by then, so the honest answer is that Apex has
+    # no cost for that moment, not that it borrows the newer schedule.
+    with pytest.raises(CostScheduleAbsent):
+        reg.resolve(
+            **{
+                **LOOKUP,
+                "as_of_timestamp": date(2026, 6, 1),
+                "known_by": date(2026, 2, 1),
+            }
+        )
+
+
+def test_t4_the_production_registry_refuses_dates_before_it_was_measured():
+    """Fix 2 §5.3: absence of a schedule over a historical window is a stated
+    gap, not something to fill. Apex has no pre-2026-05-31 cost data, so no
+    backtest before that date can be priced — and it says so rather than
+    quietly applying today's fees to 2017."""
+    with pytest.raises(CostScheduleAbsent):
+        build_default_registry().resolve(
+            **{**LOOKUP, "as_of_timestamp": date(2017, 8, 1)}
+        )
+
+
+def test_t6_a_span_crossing_a_fee_change_uses_each_schedule_over_its_window():
+    reg = _two_schedule_registry()
+
+    span = [date(2026, 3, 1), date(2026, 4, 1), date(2026, 6, 1), date(2026, 7, 1)]
+    resolved = [reg.resolve(**{**LOOKUP, "as_of_timestamp": d}) for d in span]
+
+    assert [e.schedule_version for e in resolved] == ["1", "1", "2", "2"]
+    assert [e.total_bps for e in resolved] == [26.0, 26.0, 40.0, 40.0]
+
+    # No blended figure: every result is one of the two schedules, exactly.
+    assert set(e.total_bps for e in resolved) == {26.0, 40.0}
+
+
+def test_t6_production_registry_still_has_exactly_one_schedule():
+    """Guard, not a claim of correctness. The day a second measured schedule
+    is registered, T6 should be re-pointed at the production registry — this
+    is what makes that day visible."""
+    assert len(build_default_registry().schedules) == 1
+
+
+# ------------------------------------------------------------- T5: it raises
+
+
+@pytest.mark.parametrize(
+    "override",
+    [
+        {"venue_id": "coinbase"},
+        {"venue_id": "binance"},
+        {"instrument_id": "ETH-USD"},
+        {"account_class": "institutional"},
+    ],
+)
+def test_t5_an_unlisted_tuple_raises_and_substitutes_nothing(override):
+    with pytest.raises(CostScheduleAbsent):
+        build_default_registry().resolve(**{**LOOKUP, **override})
+
+
+def test_t5_the_raise_propagates_out_of_the_pipeline_uncaught():
+    """E3-3: a silent fallback would be the contradiction relocated one level
+    down, where it is harder to find. The pipeline does not catch this."""
+    event = _market_event()
+    event["venue"] = "coinbase"
+
+    with pytest.raises(CostScheduleAbsent):
+        RuntimePipeline().process_market_event(
+            instrument=_instrument(), market_event=event
+        )
+
+
+def test_t5_a_missing_timestamp_raises_rather_than_defaulting_to_today():
+    with pytest.raises(CostRegistryMisuse):
+        as_of_date(None)
+
+    event = _market_event()
+    del event["ts"]
+    with pytest.raises(CostRegistryMisuse):
+        RuntimePipeline().process_market_event(
+            instrument=_instrument(), market_event=event
+        )
+
+
+def test_t5_overlapping_schedules_are_a_defect_not_a_tie_to_break():
+    reg = CostRegistry()
+    reg.register(kraken_btc_usd_spot_taker())
+    reg.register(replace(kraken_btc_usd_spot_taker(), version="1a"))
+
+    with pytest.raises(CostRegistryMisuse):
+        reg.resolve(**LOOKUP)
+
+
+def test_t5_the_short_side_is_rejected_outright():
+    with pytest.raises(CostRegistryMisuse):
+        build_default_registry().resolve(**{**LOOKUP, "side": "SELL_SHORT"})
+
+
+# ---------------------------------------------------- T7: absent, not zeroed
+
+
+def test_t7_no_borrow_or_financing_field_exists_on_the_estimate():
+    fields = set(RegistryCostEstimate.__dataclass_fields__)
+
+    assert not any("borrow" in f or "financ" in f or "margin" in f for f in fields), (
+        "a zero-valued borrow/financing field lets a later leverage path "
+        "populate it without a gate; absence forces a schema change and a review"
+    )
+
+
+def test_t7_no_borrow_or_financing_field_exists_on_the_schedule():
+    fields = set(CostSchedule.__dataclass_fields__)
+    assert not any("borrow" in f or "financ" in f or "margin" in f for f in fields)
+
+
+def test_t7_purification_is_unresolved_not_zero_when_the_instrument_needs_it():
+    """Fix 2 §7: 'a gap disclosure, not a zero'. Apex knows whether the
+    component applies (`InstrumentSpec.purification_required`) and does not
+    know the rate, and those are different states."""
+    reg = build_default_registry()
+
+    not_applicable = reg.resolve(**LOOKUP, purification_required=False)
+    applies = reg.resolve(**LOOKUP, purification_required=True)
+
+    assert not_applicable.purification is None
+    assert isinstance(applies.purification, UnresolvedComponent)
+    assert not isinstance(applies.purification, Amount)
+
+    # Unresolved contributes no number, and is declared rather than absorbed.
+    assert applies.total_bps == not_applicable.total_bps
+    assert any("purification" in e for e in applies.exclusions)
+    assert applies.source_values["purification"]["status"] == "unresolved"
+    assert not_applicable.source_values["purification"]["status"] == "not_applicable"
+
+
+def test_t7_unmeasured_components_are_declared_as_stated_gaps():
+    """The 40bps/side figure prices commission only. Spread, slippage and
+    impact are zero in the schedule because they were not measured, and Fix 2
+    §5.3 requires that be reported rather than read as a measurement of zero."""
+    est = build_default_registry().resolve(**LOOKUP)
+
+    assert est.spread_cost.bps == 0.0
+    assert est.slippage.bps == 0.0
+    assert est.market_impact.bps == 0.0
+    assert any("not separately measured" in e for e in est.exclusions)
+
+
+def test_t7_purification_flows_from_the_instrument_spec_through_the_pipeline():
+    registry = _RecordingRegistry()
+    _pipeline_with(registry).process_market_event(
+        instrument=_instrument(purification_required=True),
+        market_event=_market_event(),
+    )
+
+    assert all(kwargs["purification_required"] for kwargs, _ in registry.calls)
+
+
+# ------------------------------------------------------- T8: amplification
+
+
+def test_t8_every_economics_result_carries_a_cost_amplification_factor():
+    assert "cost_amplification" in TradeEconomics.__dataclass_fields__
+
+
+def test_t8_amplification_is_cost_over_net_edge():
+    cost = CostModel().estimate(
+        instrument_id="BTC-USD",
+        venue="kraken",
+        account_class="retail_spot",
+        size_usd=1000.0,
+        as_of=AS_OF,
+    )
+
+    class _Alpha:
+        direction = "long"
+        gross_edge_bps = 240.0
+        confidence = 0.9
+
+    econ = EconomicsEngine().evaluate(_Alpha(), cost)
+
+    # 80bps cost, 240 gross -> 160 net -> 0.5 bps of cost per bp of net edge.
+    assert econ.expected_net_edge_bps == 160.0
+    assert econ.cost_amplification == pytest.approx(80.0 / 160.0)
+
+
+def test_t8_amplification_is_reported_on_rejections_too():
+    cost = CostModel().estimate(
+        instrument_id="BTC-USD",
+        venue="kraken",
+        account_class="retail_spot",
+        size_usd=1000.0,
+        as_of=AS_OF,
+    )
+
+    class _Marginal:
+        direction = "long"
+        gross_edge_bps = 100.0
+        confidence = 0.9
+
+    econ = EconomicsEngine().evaluate(_Marginal(), cost)
+
+    assert econ.pass_trade is False
+    # 80bps of cost for 20bps of net edge — cost-dominated by Fix 2 §6.3's 5x
+    # threshold, and visible on the rejection rather than only on a pass.
+    assert econ.cost_amplification == pytest.approx(4.0)
+
+
+def test_t8_amplification_survives_the_real_pipeline():
+    result = RuntimePipeline().process_market_event(
+        instrument=_instrument(), market_event=_market_event()
+    )
+
+    assert hasattr(result.economics, "cost_amplification")
+    if result.economics.expected_net_edge_bps != 0.0:
+        assert result.economics.cost_amplification == pytest.approx(
+            result.cost.round_trip_cost_bps / result.economics.expected_net_edge_bps
+        )

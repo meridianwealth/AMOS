@@ -16,6 +16,25 @@ class TradeEconomics:
     pass_trade: bool
     reason: str
 
+    # Fix 2 §6.3 / conformance test T8: every economics-gate result carries
+    # its cost/net amplification factor — how many bps of cost are being paid
+    # per bp of net edge retained. Reported on rejections too: an amplification
+    # figure on a rejected trade is what tells you whether the strategy was
+    # marginal or was never near viable.
+    cost_amplification: float = 0.0
+
+
+def _amplification(round_trip_cost_bps: float, expected_net_edge_bps: float) -> float:
+    """cost / net edge, defined as 0.0 when net edge is zero.
+
+    A zero net edge makes the ratio undefined rather than infinite; it is
+    reported as 0.0 and paired with a `reason` that already says the trade
+    never got as far as having an edge.
+    """
+    if expected_net_edge_bps == 0.0:
+        return 0.0
+    return round_trip_cost_bps / expected_net_edge_bps
+
 
 class EconomicsEngine:
     """
@@ -107,6 +126,10 @@ class EconomicsEngine:
         realistic_net_edge_bps = expected_net_edge_bps * self.edge_realization_haircut
         realistic_edge_to_cost = edge_to_cost * self.edge_realization_haircut
 
+        cost_amplification = _amplification(
+            round_trip_cost_bps, expected_net_edge_bps
+        )
+
         net_component = min(1.0, max(0.0, realistic_net_edge_bps / 200.0))
         ratio_component = min(1.0, max(0.0, realistic_edge_to_cost / 3.5))
         confidence_component = min(1.0, max(0.0, float(alpha.confidence)))
@@ -125,6 +148,7 @@ class EconomicsEngine:
                 realistic_edge_to_cost=realistic_edge_to_cost,
                 trade_score=trade_score,
                 pass_trade=False,
+                cost_amplification=cost_amplification,
                 reason="CONFIDENCE_TOO_LOW",
             )
 
@@ -137,6 +161,7 @@ class EconomicsEngine:
                     realistic_edge_to_cost=realistic_edge_to_cost,
                     trade_score=trade_score,
                     pass_trade=False,
+                    cost_amplification=cost_amplification,
                     reason="REALISTIC_EDGE_TO_COST_TOO_LOW",
                 )
 
@@ -148,6 +173,7 @@ class EconomicsEngine:
                     realistic_edge_to_cost=realistic_edge_to_cost,
                     trade_score=trade_score,
                     pass_trade=False,
+                    cost_amplification=cost_amplification,
                     reason="REALISTIC_NET_EDGE_TOO_LOW",
                 )
         else:
@@ -159,6 +185,7 @@ class EconomicsEngine:
                     realistic_edge_to_cost=realistic_edge_to_cost,
                     trade_score=trade_score,
                     pass_trade=False,
+                    cost_amplification=cost_amplification,
                     reason="EDGE_TO_COST_TOO_LOW",
                 )
 
@@ -170,6 +197,7 @@ class EconomicsEngine:
                     realistic_edge_to_cost=realistic_edge_to_cost,
                     trade_score=trade_score,
                     pass_trade=False,
+                    cost_amplification=cost_amplification,
                     reason="NET_EDGE_TOO_LOW",
                 )
 
@@ -180,5 +208,6 @@ class EconomicsEngine:
             realistic_edge_to_cost=realistic_edge_to_cost,
             trade_score=trade_score,
             pass_trade=True,
+            cost_amplification=cost_amplification,
             reason="OK",
         )

@@ -204,10 +204,18 @@ def test_blocked_trade_due_to_cost(tmp_path):
     instrument = build_instrument()
     bot = build_bot_with_real_pipeline(tmp_path)
 
+    # The only test in this file that runs the real RuntimePipeline, and so
+    # the only one that reaches the cost registry. Venue and date name a tuple
+    # the registry actually has a measured schedule for: "coinbase" has none,
+    # and 2026-04-19 predates the Kraken schedule's effective date, so both
+    # would now (correctly) raise CostScheduleAbsent rather than being priced
+    # off a default. The assertion under test — cost blocks the trade — is
+    # unchanged, and is now made against the measured 80bps rather than
+    # FeeEngine's 20bps maker fallback.
     event = {
-        "ts": "2026-04-19T08:00:00Z",
+        "ts": "2026-06-01T08:00:00Z",
         "symbol": "BTC-USD",
-        "venue": "coinbase",
+        "venue": "kraken",
         "liquidity_role": "maker_like",
         "fees_bps": 10.0,
         "close_d": 105.0,

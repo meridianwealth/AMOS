@@ -21,7 +21,9 @@ class ReplayRunner:
 
         self.instrument = instrument or InstrumentSpec(
             symbol="BTC-USD",
-            venue="replay",
+            # Matches CSVReplayAdapter's default: the replay is priced against
+            # a real venue's registered cost schedule, not a placeholder.
+            venue="kraken",
             asset_class="crypto",
             instrument_type="spot",
             sharia_approved=True,

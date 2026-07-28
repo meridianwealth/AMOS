@@ -27,13 +27,20 @@ class CSVReplayAdapter:
 
     Optional columns:
     symbol, venue
+
+    `venue` is the venue whose measured cost schedule the replay is priced
+    against, and it must be one the cost registry has a schedule for. It
+    defaulted to "replay" — not a venue, and so it fell through FeeEngine to
+    the `paper_default` 10bps maker row, pricing every replayed decision at
+    20bps round trip against a measured 80. That was R-002 living in the
+    backtest path; the default is now Apex's one validated venue.
     """
 
     def __init__(
         self,
         csv_path: str,
         symbol: str = "BTC-USD",
-        venue: str = "replay",
+        venue: str = "kraken",
     ):
         self.csv_path = Path(csv_path)
         self.symbol = symbol

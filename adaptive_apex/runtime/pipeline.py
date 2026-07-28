@@ -6,11 +6,22 @@ from adaptive_apex.features.engine import FeatureEngine
 from adaptive_apex.alpha.base import BaseAlphaModel
 from adaptive_apex.alpha.registry import get_strategy_class
 from adaptive_apex.execution.cost_model import CostModel
+from adaptive_apex.execution.cost_registry import as_of_date
 from adaptive_apex.runtime.economics import EconomicsEngine
 from adaptive_apex.runtime.kernel import Kernel, KernelInput, KernelDecision
 from adaptive_apex.strategy.simple_v0 import SimpleV0Strategy
 from adaptive_apex.runtime.types import PipelineResult
-from adaptive_apex.config import load_yaml, get_economics_config, get_strategy_config
+from adaptive_apex.config import (
+    load_yaml,
+    get_cost_config,
+    get_economics_config,
+    get_strategy_config,
+)
+
+# Apex is long-only per the compliance gate — there is no SELL_TO_CLOSE entry
+# path to thread through, so the entry leg is always a BUY. Revisit if
+# Milestone 13's strategy ever opens a short side.
+ENTRY_SIDE = "BUY"
 
 class RuntimePipeline:
     """
@@ -46,6 +57,13 @@ class RuntimePipeline:
     ):
         cfg = load_yaml(config_path)
         econ_cfg = get_economics_config(cfg)
+        cost_cfg = get_cost_config(cfg)
+
+        self.account_class = cost_cfg["account_class"]
+        # See config/system.yaml: sizing happens after this point, so there is
+        # no real notional to price against yet. Size-invariant under the only
+        # registered schedule; load-bearing as soon as that stops being true.
+        self.placeholder_notional_usd = cost_cfg["placeholder_notional_usd"]
 
         self.compliance_gate = compliance_gate or ShariaComplianceGate()
         self.feature_engine = feature_engine or FeatureEngine()
@@ -113,11 +131,22 @@ class RuntimePipeline:
             else None
         )
 
+        # Every cost figure below originates here and nowhere else. The
+        # registry raises if this tuple has no measured schedule; that is the
+        # intended failure, not something to catch and default around.
+        #
+        # `as_of` is threaded from the event, never read off a clock — a
+        # decision made in 2024 must resolve against the schedule that was
+        # known in 2024 (Fix 2 §5.2). `liquidity_role` is deliberately no
+        # longer passed: it is a property of the resolved schedule, and a
+        # caller-supplied one was R-002's transmission mechanism.
         cost = self.cost_model.estimate(
+            instrument_id=instrument.symbol,
             venue=venue,
-            spread_bps=features.execution.spread_bps,
-            slippage_bps=features.execution.slippage_bps,
-            liquidity_role=market_event["liquidity_role"],
+            account_class=self.account_class,
+            size_usd=self.placeholder_notional_usd,
+            as_of=as_of_date(market_event.get("ts")),
+            purification_required=instrument.purification_required,
         )
 
         economics = self.economics_engine.evaluate(alpha, cost)
@@ -150,4 +179,11 @@ class RuntimePipeline:
             economics=economics,
             decision=decision,
             intent=intent,
+            # Cost provenance: the schedule identity, not just the figure, so
+            # a recorded decision stays reproducible after a schedule changes
+            # (Fix 2 §9, `test_run`). Milestone 2 reserved these fields.
+            cost_source_values=cost.source_values,
+            cost_resolved_bps=cost.round_trip_cost_bps,
+            schedule_effective_from=cost.schedule_effective_from,
+            schedule_recorded_at=cost.schedule_recorded_at,
         )

@@ -34,6 +34,16 @@ REPO_ROOT = Path(__file__).resolve().parents[1]
 # --------------------------------------------------------------------- setup
 
 
+# Bars are dated from the day the Kraken BTC-USD schedule became effective.
+# They used to start at epoch 0 (1970), which the Milestone 4 cost registry
+# correctly refuses to price — Apex has no point-in-time cost data for 1970,
+# and substituting today's fees for a 1970 decision is the look-ahead error
+# the registry exists to prevent (Fix 2 §5.2). Nothing about R1-R7 depends on
+# the bars' absolute dates; dating them inside the schedule's window is what
+# lets the harness exercise the real cost path instead of a stubbed one.
+_SCHEDULE_EFFECTIVE_EPOCH = 1_780_185_600.0  # 2026-05-31T00:00:00Z
+
+
 def _build_bars(n: int, seed_offset: float = 0.0) -> list[dict]:
     """Procedurally generated OHLCV series. Deterministic (pure function of
     index), not randomly sampled — a fixed csv fixture would be equally
@@ -43,7 +53,7 @@ def _build_bars(n: int, seed_offset: float = 0.0) -> list[dict]:
         price = 30_000.0 + 4_000.0 * math.sin((i + seed_offset) / 15.0) + i * 8.0
         bars.append(
             {
-                "ts": float(i * 86_400),
+                "ts": _SCHEDULE_EFFECTIVE_EPOCH + float(i * 86_400),
                 "open": round(price * 0.995, 2),
                 "high": round(price * 1.01, 2),
                 "low": round(price * 0.99, 2),
@@ -158,6 +168,10 @@ _REPLAY_PATH_MODULES = [
     "adaptive_apex/features/h4.py",
     "adaptive_apex/features/execution.py",
     "adaptive_apex/execution/cost_model.py",
+    # Milestone 4: the cost registry resolves point-in-time against a
+    # threaded `as_of`, so a wall-clock read here would silently price every
+    # historical decision at today's schedule.
+    "adaptive_apex/execution/cost_registry.py",
     "adaptive_apex/runtime/economics.py",
     "adaptive_apex/runtime/kernel.py",
     "adaptive_apex/compliance/sharia.py",

@@ -376,3 +376,211 @@ Open questions raised for the person:
   - none — no governance/operator judgment call in this milestone.
 
 Status: READY FOR NEXT MILESTONE
+
+---
+
+## Milestone 4 — Canonical cost registry (the durable §29 fix)
+Date: 2026-07-28
+
+Baseline suite (before this milestone): 102/102 passed
+Final suite (after this milestone):     139/139 passed
+
+New tests added:
+  - tests/test_cost_registry_conformance.py — 28 tests, the T1–T8 suite from
+    ARCH-06 Fix 2 §8. Highlights:
+    - test_t1a_no_cost_rate_is_written_anywhere_on_the_decision_path — static
+      scan of the 16 modules between a market event and a decision; zero cost
+      rates declared outside the registry.
+    - test_t1b_cost_rates_outside_the_registry_match_the_frozen_inventory —
+      pins the 32 remaining cost literals across 11 non-decision-path files;
+      the set may shrink, never grow.
+    - test_t2_every_cost_figure_reaching_economics_came_from_resolve —
+      instruments the registry, runs the real pipeline, asserts exactly two
+      resolves (BUY + SELL_TO_CLOSE) and that economics gated on that sum.
+    - test_t2_cost_model_no_longer_reaches_the_fee_engine — no FeeEngine
+      import or call survives in cost_model.py.
+    - test_t3_identical_arguments_return_identical_results and
+      test_t3_determinism_holds_across_processes — same answer in-process and
+      across separate interpreters.
+    - test_t4_a_decision_gets_the_schedule_that_applied_then,
+      test_t4_a_schedule_recorded_after_the_decision_is_never_selected,
+      test_t4_the_production_registry_refuses_dates_before_it_was_measured.
+    - test_t5_* (7) — unlisted venue/instrument/account raises; the raise
+      propagates out of RuntimePipeline uncaught; a missing ts raises rather
+      than defaulting to today; overlapping schedules are a defect; the short
+      side is rejected.
+    - test_t6_a_span_crossing_a_fee_change_uses_each_schedule_over_its_window
+      plus test_t6_production_registry_still_has_exactly_one_schedule.
+    - test_t7_* (5) — no borrow/financing/margin field on either the estimate
+      or the schedule; purification is unresolved-not-zero and flows from
+      InstrumentSpec; unmeasured components are declared as stated gaps.
+    - test_t8_* (4) — cost_amplification exists, equals cost/net edge, is
+      reported on rejections, and survives the real pipeline.
+  - tests/test_cost_registry_pipeline_integration.py — 7 tests, the
+    Definition-of-Done criterion:
+    - test_real_pipeline_resolves_exactly_the_measured_round_trip — 80.0 bps
+      end-to-end through the real RuntimePipeline.
+    - test_the_live_path_and_the_research_path_now_read_the_same_number —
+      config/system.yaml's canonical 80.0 == the registry-resolved figure.
+      This single assertion is what R-002 was.
+    - test_a_market_event_claiming_maker_cannot_lower_the_resolved_cost —
+      the exact mechanism R-002 travelled by, now inert.
+    - test_a_wider_spread_on_the_event_does_not_change_the_resolved_cost.
+    - test_the_run_record_carries_the_schedule_that_produced_the_figure.
+    - test_replay_end_to_end_prices_every_bar_at_the_measured_cost — CSV
+      replay to ReplayRunner to RuntimePipeline, no stubs, 60 bars all at 80.0.
+    - test_economics_gates_against_the_resolved_cost_not_a_default.
+  - tests/test_cost_model.py — rewritten for the new contract (2 tests to 4).
+    Both original claims survive: Kraken taker is 40bps/side / 80 round trip,
+    and the call fails loudly rather than defaulting.
+
+Files touched:
+  - adaptive_apex/execution/cost_registry.py — NEW. CostRegistry,
+    CostSchedule, Amount, RegistryCostEstimate, UnresolvedComponent,
+    as_of_date(), and the one measured schedule
+    (KRAKEN_BTC_USD_SPOT_TAKER, commission 40bps/side, effective_from and
+    recorded_at both 2026-05-31).
+  - adaptive_apex/execution/cost_model.py — CostModel is now a thin adapter
+    over the registry; it resolves both legs and adds them, and computes
+    nothing else. Its own formula and the FeeEngine call are gone.
+    CostEstimate keeps its field names and gains registry provenance.
+  - adaptive_apex/runtime/pipeline.py — the one real call site, bridged to
+    the five-parameter contract; populates the run record's four
+    cost-provenance fields.
+  - adaptive_apex/runtime/economics.py — TradeEconomics gains
+    cost_amplification (T8); reported on every return path.
+  - adaptive_apex/config.py — get_cost_config reads gates.costs (it read the
+    top level, found nothing, and returned its hardcoded default every time);
+    exposes account_class and placeholder_notional_usd.
+  - config/system.yaml — adds gates.costs.account_class and
+    gates.costs.placeholder_notional_usd, both commented with why.
+  - adaptive_apex/replay/csv_replay_adapter.py — default venue "replay" to
+    "kraken" (see deviations: this closed a live second cost source).
+  - adaptive_apex/replay/replay_runner.py — default InstrumentSpec venue
+    likewise.
+  - tests/test_determinism_harness.py — replay bars re-dated into the
+    schedule's effective window; cost_registry.py added to the wall-clock
+    scan list.
+  - tests/test_paper_bot_scenarios.py — the one real-pipeline fixture
+    re-venued and re-dated onto a tuple the registry has a schedule for.
+
+Scenario codes named in this milestone's Definition of Done:
+  - E3-1 (two sources disagree, one silently chosen): code fix in place but
+    not yet scenario-harness-verified, pending M9. The two sources are now
+    one; test_the_live_path_and_the_research_path_now_read_the_same_number
+    is the evidence.
+  - E3-2 (a cost value with no schedule behind it): code fix in place,
+    pending M9. Every figure carries schedule_id/version/effective_from/
+    recorded_at through to the run record.
+  - E3-3 (no schedule covers the request and something is substituted): code
+    fix in place, pending M9. CostScheduleAbsent propagates out of
+    RuntimePipeline uncaught — test_t5_the_raise_propagates_out_of_the_
+    pipeline_uncaught.
+  - E3-4 (a schedule recorded today used to cost a decision from last year):
+    code fix in place, pending M9. Bitemporal resolution is enforced and
+    tested; the production registry refuses any date before 2026-05-31
+    rather than back-applying today's fees.
+
+Deviations from the plan:
+  - **T1 is scoped in two tiers, not one.** Fix 2's literal wording ("no
+    numeric cost constant exists outside the registry") is not achievable
+    inside this milestone: research/ and strategy_testing/ carry their own
+    cost constants, and strategy_testing/ is closed until M13 by the standing
+    rules. T1a asserts the strong claim over the decision path (zero
+    offenders). T1b freezes the remaining 32 across 11 files so the set can
+    only shrink. Both are real tests; neither is the unqualified claim Fix 2
+    states, and that gap is deliberate and visible here rather than papered
+    over by a weaker regex.
+  - **The plan's step 4 wording implied CostModel keeps its signature; it
+    cannot.** `estimate()` previously took (venue, spread_bps, slippage_bps,
+    liquidity_role). Threading the registry's five parameters through it and
+    keeping the old four would leave the market event's spread and the
+    caller's liquidity_role still contributing to the cost figure — which
+    fails T2 by construction, since those numbers do not originate from
+    resolve_cost. The signature changed and tests/test_cost_model.py was
+    rewritten to match. Not a regression: both original assertions are
+    preserved and the file went from 2 tests to 4.
+  - **`liquidity_role` was removed from the call site rather than
+    hardcoded.** The plan hardcodes side and account_class but is silent on
+    the role. It is a property of the measured schedule, and a
+    caller-supplied one is exactly how R-002 travelled, so CostSchedule owns
+    it and CostEstimate reports it. `market_event["liquidity_role"]` still
+    exists for other consumers; nothing on the cost path reads it.
+  - **Found and closed a live second cost source the plan did not name.**
+    `CSVReplayAdapter`'s default venue was "replay" — not a venue, so
+    FeeEngine fell through to the `paper_default` 10bps maker row and priced
+    every replayed decision at 20bps round trip against a measured 80. Same
+    defect as R-002, living in the backtest path. Default changed to
+    "kraken" (Apex's only validated venue); `tests/test_csv_replay_adapter.py`
+    passes venue explicitly and is unaffected.
+  - **Two existing test fixtures were re-dated/re-venued, not weakened.**
+    M3's determinism bars started at epoch 0 (1970) and
+    `test_blocked_trade_due_to_cost` used venue "coinbase" at 2026-04-19.
+    Both are tuples the registry correctly refuses. Every assertion in those
+    tests is unchanged; only the fixture dates and venue moved onto a tuple
+    that has a measured schedule. The M3 harness now exercises the real cost
+    path rather than a venue with no schedule, which is strictly stronger.
+  - **Both legs are resolved, rather than doubling one.** The plan hardcodes
+    `side="BUY"`. That is the entry side; the round trip also has a
+    SELL_TO_CLOSE leg, and the registry zeroes transaction_tax on it. Two
+    resolves per decision, added.
+  - **`purification` is tri-state, not present/absent.** The plan asks for
+    "present-but-unresolved". `Amount(0.0)` would be a measurement of zero,
+    which Fix 2 §7 explicitly forbids ("a gap disclosure, not a zero"), so a
+    distinct `UnresolvedComponent` sentinel carries the reason, contributes
+    nothing to the total, and always appears in `exclusions`.
+  - **`CostSchedule` gained two fields beyond the reference's structure:**
+    `liquidity_role` (above) and `stated_gaps` (Fix 2 §5.3 — the Kraken
+    schedule prices commission only, and that limitation rides on every
+    estimate rather than being a comment in a file).
+  - **`adaptive_apex/config.py::get_cost_config` was reading the wrong yaml
+    level** (`costs` at the top; it lives under `gates`). It returned its
+    hardcoded 80.0 default on every call, which happened to match the yaml
+    value, so it never surfaced. Fixed while adding the two new keys.
+  - **`throwaway_phase_{one,four,five,six}.py` and
+    `throwaway_kernel_economics.py` call the old `CostModel.estimate()`
+    signature and will now raise TypeError if run.** Left unported: they are
+    root-level scratch scripts, not part of the package, not imported by the
+    suite, and the plan names `runtime/pipeline.py` as the one real call
+    site. Flagged rather than silently fixed.
+  - **`cost_registry.py` was added to M3's replay-path wall-clock scan.**
+    A clock read there would silently price every historical decision at
+    today's schedule, which is the failure T4 exists to prevent.
+
+Open questions raised for the person:
+  - **Sharia purification rate — escalated, not resolvable here.** Fix 2 §7's
+    question stands verbatim: does the approved methodology require
+    purification of incidental impermissible income on screened long-only
+    spot positions, and if so on what basis and at what frequency? Until
+    answered, every estimate for a `purification_required` instrument carries
+    the exclusion line and contributes no number. §14 places this outside AI
+    authority.
+  - **The resolved 80.0 is a floor, not a central estimate.** The schedule
+    prices exchange commission only; spread, slippage and market impact are
+    0.0 because they were not measured, and are declared in `stated_gaps`.
+    config/system.yaml's own measurement note estimates all-in market-order
+    cost at ~85-95bps. Whether to run gates against a known floor, or to
+    measure the remaining components first, is an operator call.
+  - **Sizing-before-cost is a real architectural gap this milestone surfaces
+    and does not solve.** The pipeline computes cost before anything sizes
+    the position, so `size_usd` is a placeholder from config (1000.0). It
+    cannot change the answer today — the only schedule has zero flat
+    commission and zero impact coefficient, so the figure is size-invariant —
+    but it becomes load-bearing the moment a schedule with either is
+    registered. Marked provisional.
+  - **Fix 2 §6.3's cost-dominated flag is not implemented.** The plan's T8
+    asks only for the `cost_amplification` field, which is in. §6.3
+    additionally requires that amplification above 5x flags the hypothesis
+    cost-dominated and carries that flag through every downstream report.
+    That changes gate semantics, so it was not freelanced.
+  - **Two duplicate cost figures remain outside the registry, both flagged
+    by T1b, neither closable here.** `runtime/paper_live_runner.py:36`
+    declares `KRAKEN_TAKER_FEES_BPS = 40.0`, duplicating the registry's
+    measured figure — it should read from the registry.
+    `strategy_testing/t1_strategy_tester.py:229-230` defaults missing cost to
+    12.5bps via `_field(cost, "entry_cost_bps", 12.5)`, which is R-002-shaped
+    (a silent substitute for an absent cost). strategy_testing/ is closed
+    until M13 per the standing rules, so both are reported rather than
+    touched.
+
+Status: READY FOR NEXT MILESTONE

@@ -42,6 +42,23 @@ gates:
     # appear closer to viable than they were.
     round_trip_cost_bps: 80.0
 
+    # Account tier the cost registry resolves against. Apex has exactly one
+    # today; a second tier means a second registered CostSchedule, not a
+    # branch in code.
+    account_class: retail_spot
+
+    # PLACEHOLDER, and knowingly so. The registry prices size-dependent cost
+    # components (flat commission amortised over notional, market impact),
+    # but Apex's pipeline computes cost *before* anything sizes the position,
+    # so there is no real notional to hand it at that point. Sizing-before-cost
+    # is a genuine architectural gap Milestone 4 surfaces and does not solve.
+    #
+    # With the only registered schedule (Kraken BTC-USD spot taker) this value
+    # cannot change the answer: commission_flat_usd and impact_coefficient are
+    # both 0.0, so the resolved figure is size-invariant. It becomes load-bearing
+    # the moment a schedule with a flat fee or an impact term is registered.
+    placeholder_notional_usd: 1000.0
+
   economics:
     enabled: true
     min_net_edge_bps: 25.0

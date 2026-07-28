@@ -57,7 +57,16 @@ def get_strategy_config(cfg: dict) -> dict:
     }
 
 def get_cost_config(cfg: dict) -> dict:
-    costs = cfg.get("costs", {})
+    # `costs` lives under `gates:` in config/system.yaml. This previously read
+    # the top level, found nothing, and returned the hardcoded default on every
+    # call — the yaml value happened to match, so it never surfaced.
+    gates = cfg.get("gates", {})
+    costs = gates.get("costs", cfg.get("costs", {}))
+
     return {
         "round_trip_cost_bps": float(costs.get("round_trip_cost_bps", 80.0)),
+        "account_class": str(costs.get("account_class", "retail_spot")),
+        "placeholder_notional_usd": float(
+            costs.get("placeholder_notional_usd", 1000.0)
+        ),
     }
