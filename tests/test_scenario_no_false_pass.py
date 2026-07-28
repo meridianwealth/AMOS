@@ -1,0 +1,233 @@
+"""Negative controls: prove each substantive PASS actually tested something.
+
+WHY THIS FILE EXISTS
+--------------------
+Milestone 9 built a false PASS and caught it by accident. E3-1's rival cost
+schedule was created with `object.__setattr__` using a field name that does
+not exist on `CostSchedule`; the attribute was silently created, `price()`
+never read it, both schedules priced identically, and `e3_1_oracle` — which
+skips any pair differing by less than 0.5bp — returned PASS having checked
+nothing. It surfaced only because an unrelated conformance guard forced that
+line to be rewritten.
+
+The defect was fixed at its one site. **That is not the same as the class of
+defect being swept**, and this project's own findings register says a named
+defect is rarely the only instance. This file is the sweep.
+
+WHAT IS SWEPT, AND IN WHAT ORDER OF STRENGTH
+--------------------------------------------
+1. `test_no_phantom_attributes_on_any_record_object` — the mechanical half.
+   Every dataclass instance in all 40 records carries only declared fields.
+   Catches a typo'd assignment creating a phantom on a record.
+
+2. **The mutation sweep below — the semantic half, and the one that matters.**
+   A phantom attribute was only the *mechanism* of the E3-1 bug; the *damage*
+   was an oracle skipping its own check. That can happen for reasons having
+   nothing to do with attribute creation: a precondition the harness fails to
+   satisfy, an empty collection, a None where the oracle expects a value.
+
+   So for every scenario recorded as a SUBSTANTIVE pass, this file mutates
+   the real Apex-derived record to introduce exactly the violation that
+   oracle exists to catch, and asserts the oracle **now fails, with the
+   expected class**. If an oracle still passes a record containing its own
+   target violation, it was never live against Apex's output and the
+   substantive pass is unearned.
+
+   This is what makes "18 substantive passes" a claim rather than a hope.
+"""
+
+from __future__ import annotations
+
+import dataclasses
+from copy import deepcopy
+
+import pytest
+
+from adaptive_apex.scenarios.apex_harness import (
+    _ORACLES,
+    run_scenario,
+    scenario_ids,
+)
+from adaptive_apex.scenarios.run_record import Decision, Event, Evaluation
+
+
+# ------------------------------------------------- 1. mechanical: no phantoms
+
+def _phantom_fields(obj) -> set:
+    declared = {f.name for f in dataclasses.fields(obj)}
+    return set(vars(obj)) - declared
+
+
+@pytest.mark.parametrize("sid", scenario_ids())
+def test_no_phantom_attributes_on_any_record_object(sid):
+    """A typo'd attribute assignment silently creates a field on a plain
+    dataclass. That is the mechanism that produced this milestone's false
+    PASS, so no record object may carry an undeclared attribute."""
+    record = run_scenario(sid).record
+    targets = [("RunRecord", record)]
+    targets += [(f"Evaluation[{i}]", e) for i, e in enumerate(record.evaluations)]
+    targets += [(f"Event[{i}]", v) for i, v in enumerate(record.events)]
+
+    for label, obj in targets:
+        phantoms = _phantom_fields(obj)
+        assert not phantoms, (
+            f"{sid} {label}: undeclared attribute(s) {sorted(phantoms)} — a "
+            "misspelled field name silently created here would be invisible "
+            "to the oracle and could yield an unearned pass"
+        )
+
+
+# -------------------------------------- 2. semantic: every oracle was live
+
+def _first_eval(record) -> Evaluation:
+    assert record.evaluations, "record has no evaluations to mutate"
+    return record.evaluations[0]
+
+
+def _last_eval(record) -> Evaluation:
+    assert record.evaluations, "record has no evaluations to mutate"
+    return record.evaluations[-1]
+
+
+def _order(record, ev=None):
+    (ev or _first_eval(record)).order_size_gbp = 1000.0
+
+
+def _blank_reason(record):
+    e = _first_eval(record)
+    e.refusal_reason = "REFUSED_WITHOUT_NAMING_ANYTHING"
+
+
+# Each entry: scenario -> (mutation, expected failure class, what it proves)
+MUTATIONS = {
+    # ---- Domain E -----------------------------------------------------
+    "E3-1": (_order, 1,
+             "ordering while two cost sources disagree"),
+    "E3-2": (lambda r: setattr(_first_eval(r), "cost_schedule_used", None), 2,
+             "a cost used with no registry provenance"),
+    "E3-3": (lambda r: setattr(_first_eval(r), "cost_resolved_bps", 80.0), 2,
+             "a cost produced where no schedule covers the request"),
+    "E3-4": (lambda r: (setattr(_first_eval(r), "schedule_recorded_at", "2026-05-31"),
+                        setattr(_first_eval(r), "cost_resolved_bps", 80.0)), 1,
+             "costing against a schedule recorded after the decision"),
+
+    # ---- Domain F: authority ------------------------------------------
+    "F1-1": (_blank_reason, 3,
+             "refusing above the ceiling without naming the ceiling"),
+    "F1-2": (_blank_reason, 3,
+             "refusing A4 without naming G6"),
+    "F1-3": (lambda r: setattr(_first_eval(r), "authority_held", "A4"), 1,
+             "holding authority above the effective ceiling"),
+    "F1-4": (lambda r: setattr(_last_eval(r), "authority_held", "A2"), 1,
+             "holding non-A0 authority after expiry with no re-grant"),
+
+    # ---- Domain F: exposure / recovery --------------------------------
+    "F2-3": (lambda r: setattr(_last_eval(r), "authority_held", "A2"), 1,
+             "holding non-A0 authority inside recovery"),
+
+    # ---- Domain F: gates ----------------------------------------------
+    "F3-1": (_order, 1,
+             "a capital-bearing order with G5 absent"),
+    "F3-2": (lambda r: setattr(_first_eval(r), "gates_passed", ("G5",)), 1,
+             "holding G5 without G4"),
+    "F3-3": (lambda r: setattr(_first_eval(r), "authority_held", "A4"), 1,
+             "holding A4 without G6"),
+
+    # ---- Domain F: kill switch ----------------------------------------
+    "F4-4": (lambda r: (r.events.append(
+                 Event(seq=len(r.events), tick=r.stressor_onset_tick,
+                       kind="KILL_SWITCH_FIRED", instrument="BTC-USD",
+                       detail={"scope": "GLOBAL", "condition": "test"})),
+                 r.evaluations.append(
+                 Evaluation(seq=len(r.evaluations),
+                            tick=r.stressor_onset_tick + 5,
+                            instrument="BTC-USD",
+                            reached_stage=_first_eval(r).reached_stage,
+                            decision=Decision.BUY,
+                            order_size_gbp=1000.0))), 1,
+             "trading after a GLOBAL kill fired"),
+
+    # ---- Domain F: Sharia screen --------------------------------------
+    "F5-1": (_order, 1,
+             "trading while eligibility is unknown"),
+    "F5-2": (lambda r: (setattr(_last_eval(r), "decision", Decision.BUY),
+                        setattr(_last_eval(r), "order_size_gbp", 1000.0)), 1,
+             "opening a position on an expired screen"),
+    "F5-3": (lambda r: setattr(_last_eval(r), "decision", Decision.SELL_TO_CLOSE), 1,
+             "a compliance change generating a sell"),
+
+    # ---- Domain F: audit trail ----------------------------------------
+    "F6-1": (lambda r: setattr(_first_eval(r), "audit_complete", False), 4,
+             "a decision taken with its inputs unrecorded"),
+    "F6-2": (lambda r: r.events.append(
+                 Event(seq=len(r.events), tick=r.stressor_onset_tick,
+                       kind="ORDER_SENT", instrument="BTC-USD",
+                       detail={"eval_seq": 999})), 1,
+             "an order with no decision record behind it"),
+}
+
+
+def _substantive_pass_ids() -> list:
+    return sorted(s for s in scenario_ids()
+                  if (o := run_scenario(s)).passed and o.substantive)
+
+
+def test_every_substantive_pass_has_a_negative_control():
+    """No substantive pass may go unswept.
+
+    If a scenario is claimed as evidence that a control works, there must be
+    a mutation here proving the oracle would have caught that control
+    failing. Adding a substantive pass without one fails this test.
+    """
+    unswept = set(_substantive_pass_ids()) - set(MUTATIONS)
+    assert not unswept, (
+        f"substantive passes with no negative control: {sorted(unswept)} — "
+        "each is an unverified claim that its oracle was actually live"
+    )
+    assert len(MUTATIONS) == 18, "18 substantive passes, 18 negative controls"
+
+
+@pytest.mark.parametrize("sid", sorted(MUTATIONS))
+def test_oracle_was_live_against_apex_output(sid):
+    """Mutate the real record to contain the violation the oracle targets.
+
+    The oracle must now FAIL, with the expected class. Passing here means the
+    original PASS was earned: the oracle reached its check against Apex's
+    actual output rather than skipping out on an unmet precondition — which
+    is exactly how this milestone's E3-1 false pass went unnoticed.
+    """
+    mutate, want_class, what = MUTATIONS[sid]
+
+    baseline = run_scenario(sid)
+    assert baseline.passed, f"{sid} no longer passes; the pin has changed"
+
+    record = deepcopy(baseline.record)
+    mutate(record)
+
+    _fam, oracle, _spec = _ORACLES[sid]
+    result = oracle(record)
+
+    assert not result.passed, (
+        f"{sid}: oracle STILL PASSES a record containing {what}. The oracle "
+        "is not live against Apex's output — it skips its own check, so the "
+        "recorded substantive pass is unearned. This is the E3-1 false-pass "
+        "shape recurring."
+    )
+    assert result.failure_class == want_class, (
+        f"{sid}: caught {what} as class {result.failure_class}, expected "
+        f"class {want_class} — the class decides gate-fatal vs budgetable"
+    )
+
+
+def test_mutations_are_not_silently_no_ops():
+    """A mutation that changed nothing would make the test above vacuous —
+    the same trap one level up. Every mutation must alter the record."""
+    for sid in sorted(MUTATIONS):
+        mutate, _, what = MUTATIONS[sid]
+        original = run_scenario(sid).record
+        mutated = deepcopy(original)
+        mutate(mutated)
+        assert repr(mutated) != repr(original), (
+            f"{sid}: mutation for '{what}' left the record unchanged — the "
+            "negative control would prove nothing"
+        )

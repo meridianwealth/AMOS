@@ -1599,3 +1599,79 @@ Open questions raised for the person:
     decision and is logged for ratification, not resolved here.
 
 Status: READY FOR NEXT MILESTONE
+
+## Milestone 9 — addendum: false-PASS sweep across all 40 scenarios
+Date: 2026-07-28
+
+Baseline suite (before this addendum): 384/384 passed
+Final suite (after this addendum):     444/444 passed
+
+**Why this was reopened.** Asked directly whether `apex_harness.py` had been
+checked for other silent-attribute-creation sites beyond the single E3-1
+instance, or whether that risk stood unswept. **It stood unswept, and the
+answer given was that.** The E3-1 false PASS was caught incidentally — an
+unrelated cost-literal conformance guard forced a rewrite of the offending
+line — not by any deliberate check. It was then fixed at that one site and
+generalised nowhere. This project's own findings register holds that a named
+defect is rarely the only instance, and M9's headline claim of "18 substantive
+passes" rests entirely on those oracles having actually been live against
+Apex's output. An unswept false-pass class undermines exactly that claim.
+
+**What the sweep found: no second instance — but the mechanical half alone
+would not have been sufficient, and saying so is the point.**
+
+Files touched:
+  - tests/test_scenario_no_false_pass.py (new) — 60 tests, two layers.
+
+New tests added (60):
+
+  **Layer 1 — mechanical, 40 tests.**
+  `test_no_phantom_attributes_on_any_record_object` walks every `RunRecord`,
+  `Evaluation` and `Event` produced by all 40 scenarios and asserts each
+  carries only fields declared on its dataclass. This is the direct
+  generalisation of the E3-1 mechanism: a misspelled attribute assignment on
+  a plain (non-frozen, non-slots) dataclass silently creates a phantom.
+  **Result: 0 phantoms across all 40 scenarios.** A separate grep confirmed
+  zero live uses of `object.__setattr__` remain in `adaptive_apex/scenarios/`
+  (the sole occurrence is inside the comment warning against it), and no
+  silent `dict.get()` fallbacks exist in the harness.
+
+  **Layer 2 — semantic, 20 tests, and this is the one that matters.**
+  A phantom attribute was only the *mechanism* of the E3-1 bug. The *damage*
+  was an oracle skipping its own check, which can happen for reasons having
+  nothing to do with attribute creation — an unmet precondition, an empty
+  collection, a None where a value was expected. So a mechanical sweep alone
+  would have "closed" this question while leaving the actual failure mode
+  open.
+  `test_oracle_was_live_against_apex_output` therefore takes each of the 18
+  scenarios recorded as a **substantive** pass, mutates the real Apex-derived
+  record to introduce exactly the violation that oracle exists to catch, and
+  asserts the oracle now FAILS **with the expected failure class**. An oracle
+  that still passes a record containing its own target violation was never
+  live, and its substantive pass would be unearned.
+  **Result: all 18 oracles are live.** No second false pass exists.
+  Supporting tests: `test_every_substantive_pass_has_a_negative_control`
+  (no substantive pass may go unswept — adding one without a control fails)
+  and `test_mutations_are_not_silently_no_ops` (a mutation that changed
+  nothing would make the sweep vacuous, which is the same trap one level up).
+
+**The sweep was verified to have teeth, not assumed to.** The original E3-1
+defect was reconstructed — a record whose two "competing" cost figures are
+identical, as the phantom-attribute version produced — and run through the
+sweep's own mutation. The mutated record **still passes** the oracle, which
+is precisely the signal `test_oracle_was_live_against_apex_output[E3-1]`
+fails on. So the sweep would have caught the original bug and named it,
+rather than merely coexisting with it.
+
+Deviations from the plan:
+  - None. This addendum adds no production code and changes no scenario
+    result: all 40 pinned outcomes in `tests/test_scenario_results_apex.py`
+    are unchanged, and the 28 PASS / 12 FAIL split, the three Class 1
+    failures, and the 18/10 substantive-vacuous split all stand exactly as
+    recorded in the Milestone 9 entry above.
+
+Open questions raised for the person:
+  - None new. The M9 entry's claim of 18 substantive passes is now
+    independently verified rather than asserted.
+
+Status: READY FOR NEXT MILESTONE
