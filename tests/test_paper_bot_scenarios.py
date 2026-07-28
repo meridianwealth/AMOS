@@ -91,7 +91,15 @@ def build_instrument() -> InstrumentSpec:
         symbol="BTC-USD",
         asset_class="crypto",
         instrument_type="spot",
-        venue="coinbase",
+        # Milestone 5: the eligibility registry resolves (asset, venue) pairs
+        # and has one interim record, BTC-USD/kraken (DR02). "coinbase" was
+        # inert before this milestone (ShariaComplianceGate only read the
+        # boolean `sharia_approved`); now it would raise EligibilityAbsent in
+        # test_blocked_trade_due_to_cost, the one test in this file that runs
+        # the real RuntimePipeline. Re-venued to match the market event's
+        # actual venue ("kraken") and every other fixture in the suite —
+        # the assertion under test (cost blocks the trade) is unchanged.
+        venue="kraken",
         sharia_approved=True,
         spot_only=True,
         uses_leverage=False,

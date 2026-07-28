@@ -94,7 +94,14 @@ class RuntimePipeline:
         symbol = market_event["symbol"]
         venue = market_event["venue"]
 
-        compliance = self.compliance_gate.evaluate(instrument)
+        # Threaded from the event, never read off a clock (Milestone 3) — a
+        # decision made in 2024 must resolve eligibility, like cost, against
+        # what was known in 2024. Shared with the cost lookup below so a
+        # missing `ts` fails once, at the point closest to the market event,
+        # rather than differently depending on which gate runs first.
+        as_of = as_of_date(market_event.get("ts"))
+
+        compliance = self.compliance_gate.evaluate(instrument, as_of=as_of)
         if not compliance.allowed:
             # Compliance short-circuit: produce a typed KernelDecision so
             # downstream consumers see a consistent shape regardless of which
@@ -145,7 +152,7 @@ class RuntimePipeline:
             venue=venue,
             account_class=self.account_class,
             size_usd=self.placeholder_notional_usd,
-            as_of=as_of_date(market_event.get("ts")),
+            as_of=as_of,
             purification_required=instrument.purification_required,
         )
 

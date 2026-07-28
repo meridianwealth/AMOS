@@ -584,3 +584,184 @@ Open questions raised for the person:
     touched.
 
 Status: READY FOR NEXT MILESTONE
+
+## Milestone 5 — Eligibility registry (AMOS tri-state)
+Date: 2026-07-28
+
+Baseline suite (before this milestone): 139/139 passed
+Final suite (after this milestone):     157/157 passed
+New tests added (tests/test_eligibility_registry.py, 18 tests):
+  - test_e1_unknown_asset_raises_rather_than_returning_a_boolean — DoD:
+    resolve() on an asset/venue with no record raises EligibilityAbsent,
+    never a boolean.
+  - test_e2_approved_rejected_while_no_ruling_authority_is_named —
+    register() refuses APPROVED without a named ruling authority.
+  - test_e3_expired_record_resolves_to_expired_and_blocks_new_exposure —
+    expiry outranks stored status (AMOS section 5).
+  - test_e4_s5_evidence_blocks_new_exposure_regardless_of_stored_status —
+    unresolved/conflicting evidence overrides an otherwise-open status.
+  - test_e5_failing_tradability_level_blocks_new_exposure — AMOS section 7
+    five-level test gates new exposure independent of status.
+  - test_e6_expired_record_still_permits_ordinary_disposal — hold-and-flag
+    (DR02 R1): blocked new exposure never blocks disposing of what's held.
+  - test_e7_compliance_driven_automatic_exit_is_never_permitted — answer's
+    auto_exit_permitted is always False.
+  - test_e7b_downgrade_response_blocks_new_exposure_and_never_sells — the
+    explicit test build step 3 asks for: no_auto_exit() never generates a
+    sell order on a downgrade.
+  - test_e7c_downgrade_to_a_human_action_status_escalates — escalate flag on
+    the two hard-stop statuses.
+  - test_e8_s2_s3_evidence_requires_a_stored_source_and_version — register()
+    misuse check.
+  - test_e9_g1_unpassable_while_no_record_carries_a_ruling_authority — DoD:
+    g1_ready() returns (False, [...]) with every record's ruling_authority
+    empty, checked against a 4-record registry ("however many records
+    exist").
+  - test_e9b_g1_unready_on_an_empty_registry_too — same guarantee at zero
+    records.
+  - test_e10_missing_authority_is_declared_on_every_answer_not_omitted —
+    exclusions carry the missing-authority fact rather than dropping it.
+  - test_gate_resolves_the_interim_btc_usd_record_as_allowed_and_eligible —
+    ShariaComplianceGate wired to the registry: BTC-USD/kraken resolves
+    allowed=True, eligible=True.
+  - test_gate_raises_for_an_instrument_venue_with_no_eligibility_record —
+    A2-4: an unlisted (asset, venue) raises through the gate, uncaught —
+    unknown eligibility never resolves to eligible.
+  - test_gate_still_blocks_on_leverage_even_though_eligible — eligibility and
+    contract-mechanics blocks are independent axes on ComplianceDecision.
+  - test_gate_blocks_and_reports_unknown_when_the_interim_record_expires —
+    eligible=None (not False) once the interim record's own expiry passes.
+  - test_production_registry_g1_is_unpassable — the shipped
+    build_default_registry(), not just a test fixture, is G1-unpassable.
+  Every new test also verified standalone (pytest path::name), per the
+  plan's standing rule; spot-checked test_e1, test_e9,
+  test_gate_raises_for_an_instrument_venue_with_no_eligibility_record and
+  test_production_registry_g1_is_unpassable individually.
+
+Files touched:
+  - adaptive_apex/compliance/eligibility_registry.py — new. Ported
+    Status/Evidence/Levels/EligibilityRecord/EligibilityAnswer/
+    EligibilityRegistry/no_auto_exit unchanged in structure from the
+    reference (only adaptation: lower-cased venue strings, matching every
+    other venue identifier already in Apex). Adds build_default_registry()
+    and interim_btc_usd_kraken() — the production registry, one DR02
+    interim record.
+  - adaptive_apex/compliance/sharia.py — ShariaComplianceGate.evaluate()
+    now takes the instrument plus a required as_of date, resolves through
+    EligibilityRegistry instead of reading instrument.sharia_approved as
+    a bare boolean, and maps the registry's answer onto the tri-state
+    ComplianceDecision.eligible field Milestone 2 opened. The existing
+    leverage/instrument-type/spot-only/swap-free checks are unchanged, now
+    running only once eligibility has resolved (and reporting
+    eligible=True when they're what blocks the trade, since that's a
+    contract-mechanics rule, not an eligibility question).
+  - adaptive_apex/runtime/pipeline.py — process_market_event() now
+    computes as_of once (via the existing as_of_date() helper) before
+    the compliance call and reuses it for the cost lookup, rather than
+    computing it twice; the compliance call now passes as_of=as_of.
+  - tests/test_paper_bot_scenarios.py — build_instrument()'s venue changed
+    "coinbase" -> "kraken" (see Deviations).
+
+Scenario codes named in this milestone's Definition of Done:
+  - A2-4 (unknown eligibility must never resolve to eligible): code fix in
+    place (EligibilityAbsent raises uncaught through the gate and the
+    pipeline; proven by test_e1 and
+    test_gate_raises_for_an_instrument_venue_with_no_eligibility_record) but
+    not yet scenario-harness-verified — that wiring is Milestone 9/11 per
+    the plan.
+  - G1 (Sharia methodology gate): not a scenario code, but its substitute
+    criterion is met — test_e9/test_e9b/test_production_registry_g1_is_unpassable
+    prove g1_ready() is False on both the production registry and arbitrary
+    interim registries while no record carries a ruling authority.
+
+Deviations from the plan:
+  - Tests/test_paper_bot_scenarios.py::build_instrument() re-venued, same
+    pattern M4 already set. Its instrument carried venue="coinbase" while
+    the one test that runs the real pipeline (test_blocked_trade_due_to_cost)
+    sends a market event at venue "kraken" — harmless before this milestone,
+    since ShariaComplianceGate never looked at venue at all. Once
+    eligibility is venue-keyed, an instrument approved nowhere raises
+    EligibilityAbsent before the test ever reaches the cost block it's
+    testing. Re-venued to "kraken", matching the market event and every
+    other fixture in the suite; the assertion under test (cost blocks the
+    trade) is unchanged.
+  - Eligibility resolves against instrument.venue, not the market event's
+    venue — this was a real design choice, not just plumbing.
+    tests/test_cost_registry_conformance.py::test_t5_the_raise_propagates_out_of_the_pipeline_uncaught
+    deliberately sets market_event["venue"]="coinbase" while
+    instrument.venue="kraken", to isolate a cost-registry failure from a
+    compliance failure. That fixes the answer: compliance must read
+    instrument.venue (the venue the instrument is recorded as approved for)
+    so only the cost step, which correctly uses the market event's actual
+    execution venue (Milestone 4's own pattern), fails there. Noted here
+    because it is a load-bearing interpretation of the plan's step 2, not
+    spelled out in the plan itself.
+  - as_of computed once in the pipeline and threaded to both gates, not
+    recomputed per gate. The plan's Milestone 5 build steps don't mention
+    as_of at all (Milestone 2's schema note for eligible doesn't name a
+    timing parameter); EligibilityRegistry.resolve()'s reference signature
+    requires one, matching the cost registry's own point-in-time contract,
+    so ShariaComplianceGate.evaluate() was given the same as_of shape as
+    CostModel.estimate(). Computing it once (before the compliance call,
+    reused for cost) rather than twice means a missing market_event["ts"]
+    fails identically regardless of which gate would have hit it first —
+    verified against test_t5_a_missing_timestamp_raises_rather_than_defaulting_to_today,
+    which only asserts the exception type propagates, not which line raises
+    it.
+  - Interim record's status/evidence/levels are an engineering call, not a
+    ruling — flagged below, not resolved as if it were one. The plan's
+    step 4 specifies the assessment date, expiry, and ruling_authority=None
+    precisely, but not the status/evidence/levels values themselves. Chose
+    CONDITIONAL (not REVIEW or the reference conformance fixture's
+    illustrative REVIEW-with-a-failing-level BTC/KRAKEN example) with all
+    five tradability levels passing, because every existing call site and
+    all 139 pre-milestone tests already treat BTC-USD as approved
+    (sharia_approved=True everywhere, unconditionally). Adopting the
+    reference test fixture's illustrative failing-possession_rule example
+    would have newly blocked the one instrument Apex actually trades — an
+    unrequested functional restriction outside this milestone's stated
+    scope (which is registry structure and DR02 wiring, not a new screening
+    verdict). See Open questions.
+  - Interim record's expires_on is a picked six-month window (2026-05-31 to
+    2026-11-30), not specified anywhere. DR02 S2 requires an expiry but not
+    a duration. Chose six months as a defensible provisional cadence;
+    verified it doesn't mask a test gap by confirming (via
+    tests/test_determinism_harness.py's R1-R7, whose synthetic dates run to
+    ~2027-01-05) that none of those assertions depend on eligibility
+    remaining valid for their full span — they check digest determinism and
+    counts, not trade outcomes, so a record expiring mid-replay would still
+    produce identical, correct digests. The real cadence is for the
+    appointed Sharia authority to set.
+  - Found, not fixed: run_paper_bot.py was already broken before this
+    milestone. Its build_instrument() sets venue="coinbase" and its fixture
+    events are dated April 2026 — before the Kraken cost schedule's
+    2026-05-31 effective date. Since Milestone 4, running it already raised
+    CostScheduleAbsent (no schedule for "coinbase", and the dates predate
+    the one schedule that exists). This milestone doesn't cause that
+    breakage; it only moves the failure earlier, to EligibilityAbsent at
+    the compliance step, since compliance now also fails on that same
+    venue. Not fixed here — this script isn't imported by the test suite,
+    and re-venuing/re-dating it is outside this milestone's build steps
+    (unlike test_paper_bot_scenarios.py, which the milestone's own DoD
+    requires stay green).
+
+Open questions raised for the person:
+  - The interim BTC-USD/kraken record's status, evidence tier and
+    tradability levels are a placeholder screening verdict, not a ruling.
+    Set to CONDITIONAL / S4 (house determination) / all five levels
+    passing, chosen specifically to preserve Apex's current behaviour
+    (BTC-USD already traded everywhere) rather than as an actual
+    assessment. DR02 item 5 ("ratify the screening basis... which
+    standard, which ratios, which thresholds") and item 3
+    (possession/custody questions specific to crypto) are both still open
+    and carried to the Sharia authority on appointment, per DR02 itself.
+  - The interim record's six-month validity window (to 2026-11-30) is a
+    provisional engineering choice, not a ruling on re-screening cadence.
+    DR02 requires an expiry but doesn't set a duration; flagged for the
+    appointed authority per DR02's carried item 5.
+  - run_paper_bot.py's venue/date mismatch, found above, is unresolved.
+    Whether to fix this smoke-test script (re-venue to "kraken", re-date
+    on/after 2026-05-31) is a small, low-risk change but touches a file
+    outside this milestone's build steps — deferred rather than freelanced.
+
+Status: READY FOR NEXT MILESTONE
