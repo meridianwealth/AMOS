@@ -77,15 +77,19 @@ Scenario codes named in this milestone's Definition of Done:
     reported for both the full sample and the worst stress window, for
     both the ring-fence and placeholder-universe runs. See M00-notes.md
     for full figures; headline: ring-fence (BTC-USD alone, real daily
-    history, 2017-08-17→2026-05-31, 12.6y) has effective breadth
-    structurally forced to 1.00 (n=1), years-to-evidence 67.7/30.1/10.8/4.2
-    at single-stream Sharpe 0.2/0.3/0.5/0.8. Full-prequalified-universe
-    placeholder (8-instrument synthetic set in
-    `adaptive_apex/data/markets/`) measures ρ̄=0.002, effective breadth
-    7.89/8, years-to-evidence 8.6/3.8/1.4/0.5 at the same Sharpe
-    assumptions — but is synthetic, independently-generated data, not
-    evidence about Apex's real universe. By-asset-class: not applicable at
-    current scope (n=1 per class), recorded as such.
+    history, 2017-08-17→2026-05-31, ≈8.8y — corrected from an earlier
+    ≈12.6y, which divided by 252 trading days/year instead of crypto's
+    365) has effective breadth structurally forced to 1.00 (n=1),
+    years-to-evidence 67.7/30.1/10.8/4.2 at single-stream Sharpe
+    0.2/0.3/0.5/0.8 (unaffected by the years-of-history correction — that
+    formula doesn't depend on it). Existing history is sufficient only at
+    single-stream Sharpe ≥ 0.55. Full-prequalified-universe placeholder
+    (8-instrument synthetic set in `adaptive_apex/data/markets/`) measures
+    ρ̄=0.002, effective breadth 7.89/8, years-to-evidence 8.6/3.8/1.4/0.5
+    at the same Sharpe assumptions — but is synthetic, independently-
+    generated data, not evidence about Apex's real universe.
+    By-asset-class: not applicable at current scope (n=1 per class),
+    recorded as such.
 
 Deviations from the plan:
   - The plan describes three runs against what reads as one shared
