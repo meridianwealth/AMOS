@@ -25,6 +25,25 @@ separate Obsidian vault, granted to this session via `--add-dir`:
 | Known defects | `04-findings/00-findings-register.md` |
 | Terminology | `06-reference/glossary.md` |
 
+
+## Reference implementations
+
+Working code the milestones port *from*, granted via `--add-dir`:
+
+C:\dev\AdaptiveApex\meridian-reference\
+
+See its `README.md` for which milestone ports which file. **Read-only — never
+edited in place, never imported by Apex.** Porting adapts it into
+`adaptive_apex/`; importing it directly would create a second implementation of
+things Apex is meant to own.
+
+Not ported: `pipeline/pipeline.py` (walking skeleton, superseded by Apex's
+working pipeline — ignore it entirely).
+
+**The vault is reference. This repo is code and evidence.** Never write the
+ledger, strategy history or artifacts into the vault — duplicating a source of
+truth is the exact defect (R-002) this programme exists to fix.
+
 **The vault is reference. This repo is code and evidence.** Never write the
 ledger, strategy history or artifacts into the vault — duplicating a source of
 truth is the exact defect (R-002) this programme exists to fix.
@@ -98,3 +117,9 @@ Caveat that has already bitten once: several pack documents describe a *target*
 state, not the current one. Before treating a document claim as fact about the
 code, check the code. The gap analysis in the vault's `06-reference/` exists
 because the packs and the code disagreed in several places.
+
+## Model selection
+Sonnet 5: M0, M1, M2, M3, M5, M7, M8, M10, M12 — mechanical, fully specified.
+Opus 5: M4, M6, M9, M11, M13, M14 — architectural judgment or gate scoring.
+Switch at milestone boundaries only. Mid-milestone switching invalidates the
+prompt cache and re-processes the whole session.
