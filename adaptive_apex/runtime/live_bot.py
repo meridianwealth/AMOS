@@ -19,6 +19,10 @@ from adaptive_apex.runtime.pipeline import RuntimePipeline
 from adaptive_apex.runtime.trade_recorder import TradeRecorder
 
 
+class ReconciliationImpossibleError(RuntimeError):
+    pass
+
+
 class LiveBot:
     def __init__(
         self,
@@ -53,6 +57,26 @@ class LiveBot:
 
         if self.quantity <= 0.0:
             raise ValueError("LiveBot quantity must be positive.")
+
+        # Defense in depth, not the primary mechanism (see
+        # _mark_non_terminal_orders_unknown for that): fail fast at
+        # construction rather than let a config that outruns the wired
+        # reconciler's ability to resolve it go unnoticed until a restart
+        # actually hits it. max_open_orders isn't frozen after this point
+        # and a test harness can bypass normal wiring entirely, so this
+        # check alone is not sufficient on its own — same reasoning the
+        # Milestone 6 addendum used for keeping the kernel and the pipeline
+        # both resolving authority independently rather than relying on one.
+        if self.live_risk.max_open_orders > 1 and not getattr(
+            self.reconciler, "resolves_individual_orders", False
+        ):
+            raise ValueError(
+                "live_risk.max_open_orders > 1 requires a reconciler that "
+                "declares resolves_individual_orders = True; the wired "
+                f"{type(self.reconciler).__name__} only compares counts and "
+                "cannot say which of several ambiguous orders is which. "
+                "See open item #12."
+            )
 
         self.validate_only = bool(validate_only)
 
@@ -507,19 +531,32 @@ class LiveBot:
     _TERMINAL_ORDER_STATUSES = {"FILLED", "CANCELLED", "CANCELED", "REJECTED", "EXPIRED"}
 
     def _mark_non_terminal_orders_unknown(self) -> bool:
-        marked_any = False
-
-        for order in self.order_book.orders.values():
+        # Two passes, deliberately: decide before mutating anything, so a
+        # refusal below never leaves the order book partially marked.
+        non_terminal_ids = []
+        for order_id, order in self.order_book.orders.items():
             status = order["status"] if isinstance(order, dict) else order.status
+            if status not in self._TERMINAL_ORDER_STATUSES and status != "UNKNOWN":
+                non_terminal_ids.append(order_id)
 
-            if status in self._TERMINAL_ORDER_STATUSES or status == "UNKNOWN":
-                continue
+        if len(non_terminal_ids) > 1:
+            # The point of reliance: LiveReconciler only compares counts, it
+            # cannot say which of several ambiguous orders resolved to what.
+            # Silently taking the single-order reconciliation_required=True
+            # path here would be open item #12's blind spot made real
+            # instead of hypothetical — refuse instead of guessing.
+            raise ReconciliationImpossibleError(
+                f"{len(non_terminal_ids)} orders are simultaneously "
+                f"non-terminal at restart ({sorted(non_terminal_ids)}) — the "
+                f"wired {type(self.reconciler).__name__} cannot resolve more "
+                "than one ambiguous order at a time. See open item #12."
+            )
 
+        for order_id in non_terminal_ids:
+            order = self.order_book.orders[order_id]
             if isinstance(order, dict):
                 order["status"] = "UNKNOWN"
             else:
                 order.status = "UNKNOWN"
 
-            marked_any = True
-
-        return marked_any
+        return bool(non_terminal_ids)

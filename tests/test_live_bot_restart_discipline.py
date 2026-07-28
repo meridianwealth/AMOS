@@ -3,9 +3,10 @@ from types import SimpleNamespace
 
 from adaptive_apex.runtime.execution_token import TokenAlreadyUsedError
 from adaptive_apex.runtime.kernel import KernelDecision
-from adaptive_apex.runtime.live_bot import LiveBot
+from adaptive_apex.runtime.live_bot import LiveBot, ReconciliationImpossibleError
 from adaptive_apex.runtime.live_lifecycle import LiveLifecycleManager
 from adaptive_apex.runtime.live_position_state import LivePositionState
+from adaptive_apex.runtime.live_reconcile import LiveReconciler
 from adaptive_apex.runtime.live_risk import LiveRiskManager
 
 
@@ -191,3 +192,128 @@ def test_restore_leaves_terminal_orders_untouched():
     # A filled order at restart is not a hazard — trading resumes normally.
     result = bot.process_symbol(FakeInstrument())
     assert result["status"] != "BLOCKED_BY_RECONCILIATION"
+
+
+# --------------------------------- M7 addendum: open item #12 loud guards
+
+
+class ResolvesIndividualOrdersReconciler(LiveReconciler):
+    resolves_individual_orders = True
+
+
+def test_two_simultaneously_non_terminal_orders_at_restart_raise_reconciliation_impossible():
+    # The primary guard, at the point of reliance: LiveReconciler only
+    # compares counts, so it cannot say which of two ambiguous orders is
+    # which. Silently taking the single-order reconciliation_required=True
+    # path here would be open item #12's blind spot made real.
+    bot = make_bot()
+
+    snapshot = {
+        "lifecycle": {"symbol": "BTC-USD", "state": "ENTRY_SUBMITTED", "entry_order_id": "ORDER1"},
+        "orders": {
+            "ORDER1": {
+                "order_id": "ORDER1",
+                "symbol": "BTC-USD",
+                "venue": "kraken",
+                "side": "BUY",
+                "quantity": 0.001,
+                "status": "SUBMITTED",
+                "submitted_ts": "999",
+            },
+            "ORDER2": {
+                "order_id": "ORDER2",
+                "symbol": "BTC-USD",
+                "venue": "kraken",
+                "side": "BUY",
+                "quantity": 0.001,
+                "status": "SUBMITTED",
+                "submitted_ts": "998",
+            },
+        },
+    }
+
+    with pytest.raises(ReconciliationImpossibleError):
+        bot.restore_state(snapshot)
+
+
+def test_two_simultaneously_non_terminal_orders_leaves_order_book_unmutated_on_refusal():
+    # The guard decides before it mutates: a refusal must not leave one
+    # order flipped to UNKNOWN and the other untouched, since that would
+    # make the failure order-dependent rather than a clean refusal.
+    bot = make_bot()
+
+    snapshot = {
+        "lifecycle": {"symbol": "BTC-USD", "state": "ENTRY_SUBMITTED", "entry_order_id": "ORDER1"},
+        "orders": {
+            "ORDER1": {"order_id": "ORDER1", "symbol": "BTC-USD", "status": "SUBMITTED"},
+            "ORDER2": {"order_id": "ORDER2", "symbol": "BTC-USD", "status": "WORKING"},
+        },
+    }
+
+    with pytest.raises(ReconciliationImpossibleError):
+        bot.restore_state(snapshot)
+
+    assert bot.order_book.get("ORDER1")["status"] == "SUBMITTED"
+    assert bot.order_book.get("ORDER2")["status"] == "WORKING"
+
+
+def test_a_single_non_terminal_order_at_restart_is_not_refused_by_the_new_guard():
+    # Negative control for the primary guard: without this, a guard that
+    # fires on everything would pass a refusal-only suite and be useless.
+    # This mirrors test_in_flight_order_resolves_to_unknown_and_blocks_until_reconciled
+    # above, re-asserted here explicitly as the addendum's own negative
+    # control rather than relying on it silently.
+    bot = make_bot()
+
+    snapshot = {
+        "lifecycle": {"symbol": "BTC-USD", "state": "ENTRY_SUBMITTED", "entry_order_id": "ORDER1"},
+        "orders": {
+            "ORDER1": {"order_id": "ORDER1", "symbol": "BTC-USD", "status": "SUBMITTED"},
+        },
+    }
+
+    result = bot.restore_state(snapshot)
+
+    assert result["status"] == "RESTORED"
+    assert result["reconciliation_required"] is True
+    assert bot.order_book.get("ORDER1")["status"] == "UNKNOWN"
+
+
+def test_max_open_orders_above_one_refused_at_construction_with_count_based_reconciler():
+    # The secondary guard, defense in depth: fail fast at startup rather
+    # than wait for a restart to hit the primary guard.
+    lifecycle = LiveLifecycleManager(LivePositionState(symbol="BTC-USD"))
+
+    with pytest.raises(ValueError):
+        LiveBot(
+            adapter=FakeAdapter(),
+            live_risk=LiveRiskManager(max_open_orders=2),
+            reconciler=LiveReconciler(),
+            lifecycle=lifecycle,
+            quantity=0.001,
+        )
+
+
+def test_max_open_orders_above_one_permitted_with_a_reconciler_declaring_per_order_resolution():
+    # The guard refuses what it can't verify, not blanket-bans a
+    # configuration — a reconciler that actually declares the capability is
+    # accepted.
+    lifecycle = LiveLifecycleManager(LivePositionState(symbol="BTC-USD"))
+
+    bot = LiveBot(
+        adapter=FakeAdapter(),
+        live_risk=LiveRiskManager(max_open_orders=2),
+        reconciler=ResolvesIndividualOrdersReconciler(),
+        lifecycle=lifecycle,
+        quantity=0.001,
+    )
+
+    assert bot.live_risk.max_open_orders == 2
+
+
+def test_max_open_orders_default_of_one_is_unaffected_by_the_new_guard():
+    # Negative control for the secondary guard: the default configuration
+    # (max_open_orders=1, default LiveReconciler) — what every other test in
+    # this suite already constructs — must not be refused.
+    bot = make_bot()
+    assert bot.live_risk.max_open_orders == 1

@@ -9,6 +9,14 @@ class LiveReconciler:
     That is enough for live-readiness scaffolding.
     """
 
+    # Declares whether this reconciler can resolve which of several
+    # simultaneously-ambiguous orders is which, rather than only comparing
+    # counts. `LiveBot` reads this — a reconciler that can't answer that
+    # question must never be paired with `max_open_orders > 1` (see
+    # `LiveBot.__init__` and `_mark_non_terminal_orders_unknown`,
+    # Milestone 7 addendum). A future per-order reconciler sets this True.
+    resolves_individual_orders = False
+
     def reconcile(
         self,
         venue_positions: list[dict],

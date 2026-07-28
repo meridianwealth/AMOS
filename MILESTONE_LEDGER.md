@@ -1188,3 +1188,93 @@ Open questions raised for the person:
   - None new.
 
 Status: READY FOR NEXT MILESTONE
+
+## Milestone 7 — addendum: max_open_orders guard for the shallow reconciler (open item #12)
+Date: 2026-07-28
+
+Baseline suite (before this addendum): 214/214 passed
+Final suite (after this addendum):     220/220 passed
+
+**Why this was reopened.** Asked whether item #12 ("`LiveBot`'s
+reconciliation clears on a pass having run, not on per-order resolution")
+should stay "safe by current config" or be made "safe by construction," the
+same way M4's registry raises on an unlisted cost lookup and M5's registry
+refuses `APPROVED` without a named authority rather than trusting the config
+around them to stay correct. It should, and the fix is two guards, not one —
+mirroring the M6 addendum's reasoning for keeping the kernel and the pipeline
+both resolving authority independently rather than trusting one call site to
+always be right.
+
+Files touched:
+  - adaptive_apex/runtime/live_reconcile.py — `LiveReconciler` gains a class
+    attribute `resolves_individual_orders = False`, documented as the
+    capability flag `LiveBot` reads. A future per-order reconciler sets this
+    `True`; nothing else about the class changed.
+  - adaptive_apex/runtime/live_bot.py —
+    - New `ReconciliationImpossibleError(RuntimeError)`.
+    - **Primary guard, at the point of reliance.**
+      `_mark_non_terminal_orders_unknown()` now runs in two passes:
+      collect every non-terminal order id first, decide, then mutate. If it
+      finds more than one simultaneously non-terminal order, it raises
+      `ReconciliationImpossibleError` naming the count, the order ids, and
+      the wired reconciler's class name — it does **not** take the
+      `reconciliation_required = True` path used for the one-order case it
+      can actually reason about. The two-pass structure means a refusal
+      never leaves the order book partially mutated (one order flipped to
+      `UNKNOWN`, another untouched) — verified directly, not assumed.
+    - **Secondary guard, defense in depth, not the primary mechanism.**
+      `LiveBot.__init__` now refuses construction with `ValueError` if
+      `live_risk.max_open_orders > 1` while the wired reconciler's
+      `resolves_individual_orders` is falsy (`getattr` default `False`, so
+      any reconciler that doesn't declare the attribute at all is treated
+      as count-based). Placed next to the existing quantity check, with the
+      same rationale documented inline as the M6 addendum's kernel/pipeline
+      duplication: `max_open_orders` isn't frozen after construction and a
+      test harness can bypass normal wiring, so the construction-time check
+      alone would not be sufficient on its own.
+  - tests/test_live_bot_restart_discipline.py — 6 new tests, all standalone
+    and full-suite verified.
+
+New tests added:
+  - test_two_simultaneously_non_terminal_orders_at_restart_raise_reconciliation_impossible
+    — the primary guard's positive proof: two `SUBMITTED` orders at restart
+    raise `ReconciliationImpossibleError` instead of silently marking both
+    `UNKNOWN` and clearing the same way the one-order case does.
+  - test_two_simultaneously_non_terminal_orders_leaves_order_book_unmutated_on_refusal
+    — the two-pass proof: on refusal, both orders retain their original
+    (pre-restore) status, not a partially-applied `UNKNOWN`.
+  - test_a_single_non_terminal_order_at_restart_is_not_refused_by_the_new_guard
+    — **the negative control the primary guard needs.** Explicitly re-asserts
+    what `test_in_flight_order_resolves_to_unknown_and_blocks_until_reconciled`
+    (Milestone 7 proper) already covered, as this addendum's own stated
+    negative control rather than leaving it implicit: one non-terminal order
+    still takes the normal path, `RESTORED` / `reconciliation_required=True`
+    / `UNKNOWN`, and is not refused.
+  - test_max_open_orders_above_one_refused_at_construction_with_count_based_reconciler
+    — the secondary guard's positive proof: `LiveRiskManager(max_open_orders=2)`
+    paired with a plain `LiveReconciler()` raises `ValueError` at construction.
+  - test_max_open_orders_above_one_permitted_with_a_reconciler_declaring_per_order_resolution
+    — the guard refuses what it can't verify, not the configuration itself:
+    a reconciler subclass declaring `resolves_individual_orders = True`
+    with `max_open_orders=2` constructs successfully.
+  - test_max_open_orders_default_of_one_is_unaffected_by_the_new_guard —
+    negative control for the secondary guard: the default configuration
+    every other test in the suite already constructs is not refused.
+  All 6 verified standalone (`pytest path::test_name`) as well as in the
+  full suite — 6/6 run individually, 220/220 in the full run.
+
+Scenario codes named in this milestone's Definition of Done:
+  - Unchanged from Milestone 7 proper — this addendum closes an
+    engineering-owned gap ([[open-items]] #12 in the vault) surfaced during
+    that milestone's own review, not a new scenario code. No G1/F4 status
+    changes as a result.
+
+Deviations from the plan:
+  - None — this addendum is scoped to open item #12 exactly as raised, and
+    does not touch the separate `runtime/reconcile.py` revival question
+    (logged as its own new open item, vault-only, no code change).
+
+Open questions raised for the person:
+  - None new.
+
+Status: READY FOR NEXT MILESTONE
