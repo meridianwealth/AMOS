@@ -258,3 +258,121 @@ Open questions raised for the person:
   - none — no governance/operator judgment call in this milestone.
 
 Status: READY FOR NEXT MILESTONE
+
+## Milestone 3 — Determinism harness
+Date: 2026-07-28
+
+Baseline suite (before this milestone): 86/86 passed
+Final suite (after this milestone):     102/102 passed
+New tests added:
+  - tests/test_determinism_harness.py::test_r1_same_process_twice_identical_digest
+    — same CSV replayed twice in one process against the real RuntimePipeline
+    yields an identical decision-sequence digest.
+  - tests/test_determinism_harness.py::test_r2_separate_process_identical_digest
+    — the same replay run via two separate `python` subprocess invocations
+    (no PYTHONHASHSEED pinned anywhere in this repo, so each gets its own
+    randomized hash seed) plus one in-process run all produce the same digest.
+  - tests/test_determinism_harness.py::test_r3_replay_decision_path_reads_no_wall_clock
+    — static scan: none of the 15 modules on the real replay decision path
+    contain `datetime.now(`, `time.time()`, or `date.today(`.
+  - tests/test_determinism_harness.py::test_r3_replay_digest_unaffected_by_shifted_wall_clock
+    — patching `time.time()` seven days forward does not change the digest.
+  - tests/test_determinism_harness.py::test_r4_replay_completes_with_network_disabled
+    — replay completes with `socket.socket.connect`/`socket.create_connection`
+    patched to raise if called.
+  - tests/test_determinism_harness.py::test_r5_different_input_produces_different_digest
+    — two distinct input CSVs produce different digests (adapted from the
+    reference's "different seed" criterion — Apex's replay path has no RNG,
+    see below).
+  - tests/test_determinism_harness.py::test_r6_one_input_value_altered_detected_at_correct_index
+    — one bar's close value changed at a known index; divergence detected
+    at exactly that index, not before or after.
+  - tests/test_determinism_harness.py::test_r7_different_input_count_detected
+    — full vs. truncated (`max_events=200`) replay of the same CSV; divergence
+    reported at the truncation point (index 200).
+  - tests/test_determinism_harness.py::test_alpha_models_have_no_unseeded_randomness
+    — static scan confirming none of the three alpha models import `random`,
+    `numpy.random`/`np.random`, `secrets`, or `uuid.uuid4`.
+  - tests/test_reconcile_clock_injection.py — 4 tests: `utc_now_iso(now)`
+    formats the injected timestamp exactly; `reconcile(..., now=fixed)`
+    called twice with the same `now` returns an identical `ts` and staleness
+    verdict; an injected `now` 30s after a 5s-max-stale broker timestamp is
+    correctly flagged stale; omitting `now` still works (legacy wall-clock
+    fallback preserved).
+  - tests/test_paper_simulator_ts_required.py — 3 tests: a fill uses the
+    market event's `ts` field; `simulate_entry`/`simulate_exit` each raise
+    `KeyError` rather than reading the wall clock when `ts` is missing.
+  All 16 new tests pass standalone (`pytest path::test_name`) as well as in
+  the full suite.
+
+Files touched:
+  - adaptive_apex/runtime/reconcile.py — `utc_now_iso()` and `reconcile()`
+    both gained an optional `now: datetime | None` parameter; `_is_stale()`
+    now requires `now` as a parameter instead of calling
+    `datetime.now(timezone.utc)` internally. `now=None` still falls back to
+    the wall clock for backward compatibility (this function's only live
+    caller is archived `legend/tools_era/run_live_guard.py`, not touched).
+  - adaptive_apex/runtime/paper_simulator.py — `PaperBrokerSimulator._extract_ts()`
+    now raises `KeyError` instead of falling back to
+    `datetime.now(timezone.utc).isoformat()` when a market event is missing
+    `ts`. Removed the now-unused `datetime`/`timezone` import.
+  - tests/test_determinism_harness.py — new file, the R1–R7 harness plus
+    the alpha-randomness audit (10 tests total incl. the two R3 tests).
+  - tests/test_reconcile_clock_injection.py — new file, clock-injection
+    regression tests for `reconcile.py`.
+  - tests/test_paper_simulator_ts_required.py — new file, ts-required
+    regression tests for `paper_simulator.py`.
+
+Scenario codes named in this milestone's Definition of Done:
+  - No §46 scenario maps directly (determinism is a §41 Stage-0 exit
+    condition, not a numbered scenario) — the R1–R7 suite itself is the
+    substitute acceptance criterion. All seven pass against Apex's real
+    replay path (`CSVReplayAdapter` → `ReplayRunner` → `RuntimePipeline`,
+    no stub/`FakePipeline` anywhere in the new test file).
+
+Deviations from the plan:
+  - R5's literal "different seed → different digest" criterion doesn't map
+    onto Apex today: the alpha-randomness audit (build step 3) confirms
+    there is no RNG anywhere on the replay/decision path, so there is no
+    seed to vary. Substituted "two different input CSVs → different
+    digests" — the same proof-of-non-vacuousness R5 exists for, adapted to
+    a system with no seed concept. Documented in the test file's module
+    docstring.
+  - Found and closed one instance of the wall-clock-fallback pattern beyond
+    the plan's named scope (`reconcile.py`, plus an audit of `live_bot.py`/
+    `paper_bot.py`/`replay_runner.py`, none of which directly violate):
+    `runtime/paper_simulator.py::_extract_ts()`, one hop downstream of
+    `paper_bot.py`'s decision path (`simulate_entry`/`simulate_exit` are
+    called directly from `PaperBot._handle_entry`/`_handle_exit`). No
+    current caller can actually omit `ts` (CSV replay, live Kraken adapter,
+    and `LiveEventEnricher` all always populate it), so this closes a
+    latent hazard rather than fixing a live one — same shape as Milestone
+    1's `replay_runner.py` finding.
+  - `reconcile()`'s `now` parameter was kept optional (falls back to the
+    wall clock) rather than made required. Its only caller anywhere in the
+    codebase is `legend/tools_era/run_live_guard.py` — archived, not
+    touched per standing rules, not exercised by any test. Making `now`
+    required would have been stricter than the plan's own "accept an
+    injected timestamp" wording asks for, with no live caller to benefit;
+    kept optional for lower-risk backward compatibility.
+  - `live_lifecycle.py`'s `time.time()` fallbacks (`on_entry_filled`,
+    `evaluate_exit`) and `paper_live_runner.py`'s `_utc_date_str()` were
+    audited and left unchanged: both already accept an injected value and
+    only read the wall clock when the caller omits it — the parameterized
+    pattern this milestone asks for is already in place. Also confirmed
+    neither sits on the replay/decision path (`LiveLifecycleManager` is
+    only constructed by `LiveBot`, never `ReplayRunner`/`PaperBot`).
+  - R3 ("replay a week later") is implemented as a static scan (no
+    `datetime`/`time` wall-clock calls anywhere on the 15-module replay
+    decision path) plus a dynamic `time.time()` forward-patch check, rather
+    than a literal freeze-and-replay-a-week-later. A global
+    `datetime.datetime.now` monkeypatch would not actually intercept a
+    module that already did `from datetime import datetime` at import
+    time, and none of the 15 modules import `datetime` at all (confirmed
+    by the static scan itself) — so the static scan is the real guarantee;
+    the dynamic check is defense-in-depth for direct `time.time()` callers.
+
+Open questions raised for the person:
+  - none — no governance/operator judgment call in this milestone.
+
+Status: READY FOR NEXT MILESTONE

@@ -4,8 +4,10 @@ from dataclasses import dataclass, asdict, field
 from datetime import datetime, timezone
 from typing import Any, Dict, List, Optional, Tuple, Protocol
 
-def utc_now_iso() -> str:
-    return datetime.now(timezone.utc).strftime("%Y-%m-%dT%H:%M:%SZ")
+def utc_now_iso(now: Optional[datetime] = None) -> str:
+    if now is None:
+        now = datetime.now(timezone.utc)
+    return now.strftime("%Y-%m-%dT%H:%M:%SZ")
 
 def sha256_json(obj: Any) -> str:
     blob = json.dumps(obj, sort_keys=True, separators=(",", ":")).encode("utf-8")
@@ -82,20 +84,28 @@ def _max(items: List[DriftItem]) -> str:
     if not items: return "NONE"
     return max(items, key=lambda x: _rank(x.severity)).severity
 
-def _is_stale(ts_iso: str, max_s: int) -> bool:
+def _is_stale(ts_iso: str, max_s: int, now: datetime) -> bool:
     try:
         bt = datetime.strptime(ts_iso, "%Y-%m-%dT%H:%M:%SZ").replace(tzinfo=timezone.utc)
     except Exception:
         return True
-    age = (datetime.now(timezone.utc) - bt).total_seconds()
+    age = (now - bt).total_seconds()
     return age > max_s
 
-def reconcile(provider: BrokerStateProvider, expected: ExpectedState, cfg: ReconcileConfig) -> ReconcileResult:
+def reconcile(
+    provider: BrokerStateProvider,
+    expected: ExpectedState,
+    cfg: ReconcileConfig,
+    now: Optional[datetime] = None,
+) -> ReconcileResult:
+    if now is None:
+        now = datetime.now(timezone.utc)
+
     broker = provider.get_broker_state()
     broker_hash = sha256_json(broker)
     expected_hash = sha256_json(expected.to_dict())
 
-    stale = _is_stale(broker.get("ts",""), cfg.stale_seconds_max)
+    stale = _is_stale(broker.get("ts",""), cfg.stale_seconds_max, now)
     drift: List[DriftItem] = []
     actions: List[Dict[str, Any]] = []
 
@@ -168,7 +178,7 @@ def reconcile(provider: BrokerStateProvider, expected: ExpectedState, cfg: Recon
     ok_to_trade = (drift_sev not in cfg.block_on) and (not stale)
 
     out = ReconcileResult(
-        ts=utc_now_iso(),
+        ts=utc_now_iso(now),
         ok_to_trade=ok_to_trade,
         stale=stale,
         drift_severity=drift_sev,

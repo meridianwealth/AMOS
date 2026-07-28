@@ -1,7 +1,6 @@
 from __future__ import annotations
 
 from dataclasses import dataclass
-from datetime import datetime, timezone
 from typing import Optional
 
 
@@ -119,6 +118,9 @@ class PaperBrokerSimulator:
     @staticmethod
     def _extract_ts(market_event: dict) -> str:
         ts = market_event.get("ts")
-        if ts is not None:
-            return str(ts)
-        return datetime.now(timezone.utc).isoformat()
+        if ts is None:
+            raise KeyError(
+                "Market event missing required 'ts' field — a fill cannot be "
+                "timestamped by reading the wall clock inside the decision path."
+            )
+        return str(ts)
