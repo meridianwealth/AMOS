@@ -113,3 +113,86 @@ Open questions raised for the person:
     decision point.
 
 Status: READY FOR NEXT MILESTONE
+
+## Milestone 1 — Close the live cost-source contradiction
+Date: 2026-07-28
+
+Baseline suite (before this milestone): 82/82 passed
+Final suite (after this milestone):     84/84 passed
+New tests added:
+  - tests/test_cost_model.py::test_kraken_taker_resolves_to_measured_80bps_round_trip
+    — CostModel.estimate(venue="kraken", liquidity_role="taker") resolves
+    fees_bps=40.0, round_trip_cost_bps=80.0, matching config/system.yaml's
+    round_trip_cost_bps: 80.0.
+  - tests/test_cost_model.py::test_missing_liquidity_role_raises_type_error
+    — omitting liquidity_role raises TypeError, not a silent default.
+  Both pass standalone and in the full suite.
+
+Files touched:
+  - adaptive_apex/execution/cost_model.py — CostModel.estimate(): liquidity_role
+    made a required keyword-only arg (was default "maker_like").
+  - adaptive_apex/execution/fees.py — FeeEngine.get_fee_bps() and
+    .calc_fee_quote(): liquidity_role made required keyword-only.
+  - adaptive_apex/runtime/pipeline.py:120 — market_event.get("liquidity_role",
+    "maker_like") -> market_event["liquidity_role"] (required, raises
+    KeyError if absent).
+  - adaptive_apex/features/execution.py — deleted the redundant internal
+    FeeEngine fee computation in ExecutionFeatureBuilder.build() (build
+    step 3); fees_bps now a direct market_event.get("fees_bps", 0.0)
+    passthrough. Field kept (two existing tests construct ExecutionFeatures
+    directly with fees_bps=), only its derivation changed.
+  - adaptive_apex/run_paper_bot.py:35, execution/live_binance_adapter.py:37,
+    execution/live_ibkr_adapter.py:50 — hardcoded "maker_like" ->
+    explicit "taker".
+  - adaptive_apex/connectors/kraken_adapter.py, execution/live_kraken_adapter.py
+    — both never set liquidity_role at all; wired to explicit "taker".
+  - adaptive_apex/execution/live_factory.py — removed the
+    print("KRAKEN CONFIG CHECK", ...) block that logged API key/secret
+    length and prefix.
+  - adaptive_apex/replay/replay_runner.py — not in the plan's named file
+    list; added "liquidity_role": "taker" to _event_to_market_event()
+    after finding ReplayRunner's real (non-stub) pipeline default would
+    otherwise KeyError where it previously silently defaulted. See
+    Deviations below.
+  - tests/test_cost_model.py — new file, the two regression tests above.
+  - AMOS-vault/05-build/milestone-notes/M01-notes.md — full build log,
+    reasoning for delete-vs-wire-through, and the additional finding.
+
+Scenario codes named in this milestone's Definition of Done:
+  - E3-1: code fix in place but not yet scenario-harness-verified, pending
+    M9 (Domain E scenario wiring). Static-grep substitute criterion met:
+    zero occurrences of "maker_like" anywhere in adaptive_apex/ (stronger
+    than the DoD's "zero as a default" bar — none remain even as an
+    explicit choice).
+
+Deviations from the plan:
+  - features/execution.py: chose "delete" over "wire-through" for the
+    redundant fee computation (step 3 offered either). Wire-through isn't
+    structurally possible without reordering RuntimePipeline — features
+    are built before CostModel.estimate() runs, so there's no cost figure
+    yet to wire through at that point. Deleted; fees_bps is now an inert
+    passthrough field (confirmed unread downstream).
+  - run_paper_bot.py / live_binance_adapter.py / live_ibkr_adapter.py: the
+    plan says "explicit, named value per venue" without specifying which
+    value for these three. Chose "taker" uniformly for all three (see
+    M01-notes.md for the per-venue reasoning) rather than leaving any of
+    them as an unexamined "maker_like" carryover.
+  - Added a sixth file beyond the plan's five: adaptive_apex/replay/replay_runner.py.
+    Its ReplayRunner._event_to_market_event() never set liquidity_role and
+    defaults to the real RuntimePipeline; no test currently exercises this
+    real-pipeline path (tests always inject a stub), so this was not a test
+    regression risk, but a real replay run would have hit a fresh KeyError
+    the moment pipeline.py's silent default was removed. Closed it the same
+    way as the Kraken connectors.
+  - The plan's own DoD text states "no test file instantiates the real
+    CostModel, FeeEngine, or RuntimePipeline directly." One does:
+    tests/test_paper_bot_scenarios.py::test_blocked_trade_due_to_cost uses
+    the real RuntimePipeline (no pipeline= override). It already set
+    liquidity_role="maker_like" explicitly in its fixture, so it was
+    unaffected by this milestone either way — noting the correction to the
+    plan's claim for the record, not as a blocker.
+
+Open questions raised for the person:
+  - none — no governance/operator judgment call in this milestone.
+
+Status: READY FOR NEXT MILESTONE

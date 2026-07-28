@@ -50,6 +50,8 @@ class ReplayRunner:
         return {
             "symbol": event.symbol,
             "venue": event.venue,
+            # Apex's live/paper orders are market orders; replay mirrors that.
+            "liquidity_role": "taker",
             "ts": event.ts,
 
             # Base OHLCV

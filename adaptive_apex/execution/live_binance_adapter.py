@@ -34,7 +34,7 @@ class LiveBinanceAdapter(LiveAdapterBase):
             "ts": event["ts"],
             "symbol": symbol,
             "venue": "binance",
-            "liquidity_role": "maker_like",
+            "liquidity_role": "taker",
             "close": quote.get("last"),
             "close_4h": quote.get("last"),
             "spread_bps": float(spread_bps),

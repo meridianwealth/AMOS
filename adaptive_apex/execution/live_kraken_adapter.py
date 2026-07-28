@@ -344,6 +344,8 @@ class LiveKrakenAdapter:
         return {
             "symbol": symbol,
             "venue": "kraken",
+            # Apex's live/paper orders against Kraken are market orders.
+            "liquidity_role": "taker",
             "price": last,
             "bid": bid,
             "ask": ask,

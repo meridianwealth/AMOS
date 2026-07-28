@@ -32,7 +32,7 @@ def build_test_events() -> list[dict]:
     base = {
         "symbol": "BTC-USD",
         "venue": "coinbase",
-        "liquidity_role": "maker_like",
+        "liquidity_role": "taker",
         "fees_bps": 10.0,
     }
 

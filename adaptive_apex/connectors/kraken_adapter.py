@@ -116,6 +116,8 @@ class KrakenAdapter(BaseConnector):
             "ts": time.time(),
             "symbol": symbol,
             "source": "kraken",
+            # Apex's live/paper orders against Kraken are market orders.
+            "liquidity_role": "taker",
             "quote": {
                 "bid": bid,
                 "ask": ask,

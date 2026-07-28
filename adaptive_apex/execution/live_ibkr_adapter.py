@@ -47,7 +47,7 @@ class LiveIBKRAdapter(LiveAdapterBase):
             "ts": event["ts"],
             "symbol": symbol,
             "venue": "ibkr",
-            "liquidity_role": "maker_like",
+            "liquidity_role": "taker",
             "close": last,
             "close_4h": last,
             "spread_bps": float(event.get("spread_bps", 0.0) or 0.0),

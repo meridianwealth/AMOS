@@ -117,7 +117,7 @@ class RuntimePipeline:
             venue=venue,
             spread_bps=features.execution.spread_bps,
             slippage_bps=features.execution.slippage_bps,
-            liquidity_role=market_event.get("liquidity_role", "maker_like"),
+            liquidity_role=market_event["liquidity_role"],
         )
 
         economics = self.economics_engine.evaluate(alpha, cost)

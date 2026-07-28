@@ -63,16 +63,6 @@ def build_live_adapter(name: str, config: dict | None = None):
 
         if not api_key or not api_secret:
             raise ValueError("Kraken live adapter requires api_key and api_secret")
-        
-        print(
-            "KRAKEN CONFIG CHECK",
-            {
-                "api_key_len": len(str(api_key)),
-                "api_secret_len": len(str(api_secret)),
-                "api_key_starts": str(api_key)[:4],
-                "api_secret_starts": str(api_secret)[:4],
-            },
-        )
 
         cfg = KrakenLiveConfig(
             api_base_url=config.get("api_base_url", "https://api.kraken.com"),

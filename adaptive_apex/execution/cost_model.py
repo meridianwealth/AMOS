@@ -37,8 +37,9 @@ class CostModel:
         self,
         venue: str,
         spread_bps: float,
+        *,
         slippage_bps: float = 0.0,
-        liquidity_role: str = "maker_like",
+        liquidity_role: str,
     ) -> CostEstimate:
         fee_bps = self.fee_engine.get_fee_bps(
             venue=venue,

@@ -28,7 +28,7 @@ class FeeEngine:
     def get_schedule(self, venue: str) -> FeeSchedule:
         return self.schedules.get((venue or "").lower(), self.schedules["paper_default"])
 
-    def get_fee_bps(self, venue: str, liquidity_role: str = "maker_like") -> float:
+    def get_fee_bps(self, venue: str, *, liquidity_role: str) -> float:
         schedule = self.get_schedule(venue)
         if liquidity_role in {"taker", "taker_like"}:
             return float(schedule.taker_bps)
@@ -39,7 +39,8 @@ class FeeEngine:
         venue: str,
         qty: float,
         price: float,
-        liquidity_role: str = "maker_like",
+        *,
+        liquidity_role: str,
     ) -> float:
         fee_bps = self.get_fee_bps(venue=venue, liquidity_role=liquidity_role)
         notional = float(qty) * float(price)
