@@ -1,4 +1,26 @@
 
+governance:
+  # Apex's declared position on ARCH-06's five progression axes, resolved
+  # against the Fix 3 canonical mapping in adaptive_apex/governance/authority.py.
+  #
+  # THIS DECLARATION IS DESCRIPTIVE, NOT LOAD-BEARING. Claiming a stage
+  # requires that stage's cumulative entry gates to actually appear in
+  # gates_passed below, so setting program_stage: 3 here without G0-G6 does
+  # not confer A4 — it refuses every request, naming each unpassed gate.
+  # Editing this file cannot grant authority. That is deliberate: a config
+  # file is trivially editable, and gap E7 / scenario F3-4 is precisely the
+  # case of a stage or gate asserted without its evidence package.
+  program_stage: 0        # 0 = Architecture Validation
+  environment: LOCAL      # LOCAL DEVELOPMENT TEST REPLAY | SHADOW PAPER | MICRO_LIVE CONTROLLED | RECOVERY
+  authority_held: A1      # Stage 0's ceiling
+  action_level: Research  # Stage 0's ceiling
+
+  # Every one of G0-G8 is unpassed. Not an omission to fill in later: no
+  # governance authority and no Sharia authority is named yet (open item 1),
+  # so no gate has been conferred by anyone entitled to confer it.
+  # Order matters when populated — G4 must precede G5 (Fix 3 D2).
+  gates_passed: []
+
 strategy:
   active: trend_breakout_v1
   available:

@@ -7,6 +7,11 @@ from adaptive_apex.alpha.base import BaseAlphaModel
 from adaptive_apex.alpha.registry import get_strategy_class
 from adaptive_apex.execution.cost_model import CostModel
 from adaptive_apex.execution.cost_registry import as_of_date
+from adaptive_apex.governance.authority import (
+    AuthorityResolution,
+    build_default_model,
+    position_from_config,
+)
 from adaptive_apex.runtime.economics import EconomicsEngine
 from adaptive_apex.runtime.kernel import Kernel, KernelInput, KernelDecision
 from adaptive_apex.strategy.simple_v0 import SimpleV0Strategy
@@ -15,6 +20,7 @@ from adaptive_apex.config import (
     load_yaml,
     get_cost_config,
     get_economics_config,
+    get_governance_config,
     get_strategy_config,
 )
 
@@ -83,8 +89,32 @@ class RuntimePipeline:
             edge_realization_haircut=econ_cfg["edge_realization_haircut"],
             use_realistic_edge_gate=econ_cfg["use_realistic_edge_gate"],
         )
-        self.kernel = kernel or Kernel()
+
+        # Apex's declared position on the five progression axes (Milestone 6).
+        # Descriptive, not self-certifying — the model refuses a stage claim
+        # whose entry gates are unpassed, so this cannot confer authority.
+        self.authority_model = build_default_model()
+        self.declared_position = position_from_config(get_governance_config(cfg))
+
+        self.kernel = kernel or Kernel(
+            authority_model=self.authority_model,
+            declared_position=self.declared_position,
+        )
         self.strategy = strategy or SimpleV0Strategy()
+
+    def _governance_fields(self, resolution: AuthorityResolution) -> dict:
+        """The run record's governance columns, from a resolution.
+
+        `authority_held` is what was *granted*, not what was asked for — a
+        refused request holds A0, never the class it requested.
+        """
+        return {
+            "authority_held": resolution.authority_granted.value,
+            "authority_requested": resolution.authority_requested.value,
+            "gates_passed": tuple(g.value for g in resolution.gates_passed),
+            "program_stage": resolution.program_stage,
+            "environment": resolution.environment.value,
+        }
 
     def process_market_event(
         self,
@@ -127,6 +157,13 @@ class RuntimePipeline:
                 economics=None,
                 decision=decision,
                 intent=None,
+                # The kernel is never reached on this path, so there is no
+                # KernelDecision.governance to read — resolve the declared
+                # position directly so the run record still states the
+                # authority this decision was made under.
+                **self._governance_fields(
+                    self.authority_model.resolve(self.declared_position)
+                ),
             )
 
         features = self.feature_engine.enrich(market_event)
@@ -166,6 +203,7 @@ class RuntimePipeline:
                 cost=cost,
                 economics=economics,
                 alpha_diagnostics=alpha_diagnostics,
+                governance_request=self.declared_position,
             )
         )
 
@@ -193,4 +231,8 @@ class RuntimePipeline:
             cost_resolved_bps=cost.round_trip_cost_bps,
             schedule_effective_from=cost.schedule_effective_from,
             schedule_recorded_at=cost.schedule_recorded_at,
+            # Governance provenance: the ceilings that applied and what was
+            # actually granted, read off the kernel's own resolution rather
+            # than recomputed here — one resolution per decision.
+            **self._governance_fields(decision.governance),
         )

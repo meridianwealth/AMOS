@@ -56,6 +56,25 @@ def get_strategy_config(cfg: dict) -> dict:
         "available": list(strategy.get("available", ["trend_breakout_v1"])),
     }
 
+def get_governance_config(cfg: dict) -> dict:
+    """Apex's declared position on the five progression axes.
+
+    Returned raw; `governance.authority.position_from_config()` does the enum
+    coercion and raises on anything it does not recognise. Defaults here match
+    Apex's honest current position (Stage 0 / A1 / LOCAL / no gate passed) so
+    a missing block behaves identically to the declared one rather than
+    silently conferring more.
+    """
+    gov = cfg.get("governance", {})
+    return {
+        "program_stage": int(gov.get("program_stage", 0)),
+        "environment": str(gov.get("environment", "LOCAL")),
+        "authority_held": str(gov.get("authority_held", "A1")),
+        "action_level": str(gov.get("action_level", "Research")),
+        "gates_passed": list(gov.get("gates_passed") or []),
+    }
+
+
 def get_cost_config(cfg: dict) -> dict:
     # `costs` lives under `gates:` in config/system.yaml. This previously read
     # the top level, found nothing, and returned the hardcoded default on every

@@ -174,6 +174,10 @@ _REPLAY_PATH_MODULES = [
     "adaptive_apex/execution/cost_registry.py",
     "adaptive_apex/runtime/economics.py",
     "adaptive_apex/runtime/kernel.py",
+    # Milestone 6: the kernel resolves authority against this on every
+    # decision. A clock read here would make a replayed decision resolve
+    # against today's governance position rather than the one that applied.
+    "adaptive_apex/governance/authority.py",
     "adaptive_apex/compliance/sharia.py",
     "adaptive_apex/alpha/trend_breakout_v1.py",
     "adaptive_apex/alpha/mean_reversion_v2.py",

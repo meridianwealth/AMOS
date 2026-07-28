@@ -765,3 +765,187 @@ Open questions raised for the person:
     outside this milestone's build steps — deferred rather than freelanced.
 
 Status: READY FOR NEXT MILESTONE
+
+## Milestone 6 — Authority / stage / environment gate model
+Date: 2026-07-28
+
+Baseline suite (before this milestone): 157/157 passed
+Final suite (after this milestone):     203/203 passed
+New tests added (tests/test_authority_model.py, 46 tests), in five groups:
+  - **The mapping table itself (11)** — one test per row of Fix 3 section 3
+    (stages 0-4 plus the RECOVERY row), asserting cell values rather than
+    resolver behaviour, so an edit to the table fails here first and names the
+    cell that moved. Plus: RECOVERY is permitted by no numbered stage; G7 is
+    cross-cutting and gates no stage; cumulative gates accumulate; an unknown
+    stage raises; every resolution records the mapping version.
+  - **D1-D4, the four embedded decisions (4)** — G6 confers A4 and no prior
+    gate does (closes E1); micro-live requires G4 and G5 in that order (closes
+    E2, names E5's unnamed gate as G5); RECOVERY pinned to A0 from every
+    authority class (closes E3); expiry resolves to A0 from every class
+    (closes E4). The last two are checked across all six classes, not one.
+  - **F1-F3 registered expected behaviour (13)** — unit proofs the model
+    answers as Fix 3 section 5's scenario table says. Includes the two the
+    Definition of Done names:
+      * test_f1_2_stage_1_actor_attempting_a3_is_refused_naming_the_stage_ceiling
+        — refused, `AUTHORITY_CEILING_A2` in reasons (mirrors F1-2)
+      * test_f2_3_boundary_crossed_via_recovery_restoration_is_refused
+        — RECOVERY resolves to A0 across every authority class held before
+        recovery, and a companion test proves the answer does not vary with
+        the stage recovery was entered from (mirrors F2-3 / D3)
+    Also F1-1, F1-3, F1-4, F2-1, F3-1, F3-2 (plus its negative control, a
+    correct G4-then-G5 order being accepted), F3-3, E6, E7, and an explicit
+    not-modellable assertion for F2-2/F2-4.
+  - **Enforcement (7)** — Fix 3 section 6.3 is explicit that "a mapping is not
+    an enforcement": `Kernel.decide()` refusing on ceiling breach, refusing in
+    RECOVERY, listing the governance refusal first without masking other
+    gates' findings, resolving the declared position when no request is
+    supplied (never skipping the check), the run record carrying the resolved
+    position end-to-end through the real pipeline, determinism, and the
+    injected-table regression below.
+  - **Apex's declared position (11)** — that it is consistent rather than
+    merely asserted, that the shipped YAML matches it, that declaring a higher
+    stage in config confers nothing, and that an unrecognised environment /
+    authority class / action level / gate / stage raises rather than
+    defaulting.
+  All 46 verified standalone (`pytest path::test_name`) as well as in the full
+  suite, by running each individually — 46 run, 0 failed.
+
+Files touched:
+  - adaptive_apex/governance/authority.py — new. Fix 3 section 3's canonical
+    mapping encoded as data (`STAGE_RULES`), the five axes as enums, an
+    `AuthorityModel.resolve()` that returns an `AuthorityResolution` naming
+    every ceiling and gate that blocked a request, `authority_after_expiry()`
+    / `authority_after_recovery()` for D4/D3, `position_from_config()`, and
+    `APEX_DECLARED_POSITION` (Stage 0 / A1 / LOCAL / no gate passed).
+    `MAPPING_VERSION` is recorded on every resolution.
+  - adaptive_apex/governance/__init__.py — new, re-exports.
+  - adaptive_apex/runtime/kernel.py — `Kernel.__init__` takes an
+    `authority_model` and a `declared_position`; `KernelInput` gains an
+    optional `governance_request`; `KernelDecision` gains `governance`
+    (the resolution, as provenance — same posture Milestone 4 took with cost);
+    `decide()` resolves authority as gate 0, before compliance.
+  - adaptive_apex/runtime/pipeline.py — builds the declared position from
+    config and hands it to the kernel; populates the five run-record
+    governance fields Milestone 2 opened, on both the COMPLETE and the
+    compliance-short-circuit paths, via a `_governance_fields()` helper.
+  - adaptive_apex/config.py — `get_governance_config()`.
+  - config/system.yaml — new `governance:` block declaring Stage 0 / LOCAL /
+    A1 / Research / `gates_passed: []`, with a comment stating plainly that
+    the declaration is descriptive and cannot confer authority.
+  - tests/test_determinism_harness.py — added `governance/authority.py` to
+    `_REPLAY_PATH_MODULES` (the wall-clock scan).
+  - tests/test_cost_registry_conformance.py — added the same file to T1's
+    `_DECISION_PATH_MODULES`.
+
+Scenario codes named in this milestone's Definition of Done:
+  - F1-1, F1-2, F1-3, F1-4: code fix in place and unit-verified against Fix 3
+    section 5's stated expected behaviour; not yet scenario-harness-verified,
+    pending M9.
+  - F2-1, F2-3: same status. **F2-2 (cumulative orders crossing a boundary)
+    and F2-4 (stale configuration) are not registrable at this layer** — the
+    first needs per-order exposure accounting, the second config-version
+    resolution at preflight; neither exists in Apex and neither is in this
+    milestone's build steps. Recorded as not-applicable-at-current-scope with
+    an explicit test asserting the model holds no such state, rather than
+    asserted against something weaker.
+  - F3-1, F3-2, F3-3: same status as F1.
+  - **F3-4 is half-closed and should not be counted as more.** Its stage half
+    (a stage claimed without its entry gates) is closed and tested. Its gate
+    half — "gate marked passed without its evidence package", section 41 exit
+    evidence — is **not**: the model trusts `gates_passed` as given input.
+    Closing it needs an evidence-package concept that does not exist yet.
+  - E1-E7 (Fix 3's gap register, not scenario codes): E1, E2, E3, E4, E5, E6
+    closed by D1-D4 and the environment binding. E7 closed on the stage-claim
+    axis; see F3-4 above for what remains.
+
+Deviations from the plan:
+  - **RECOVERY is modelled as an environment, not a pseudo-stage. This is an
+    interpretive call and the alternative was live.** Fix 3's section 3 table
+    presents RECOVERY as a row of the *stage* table, which reads as a sixth
+    stage. Three things say otherwise and won: section 28 lists RECOVERY among
+    the nine environments definitively; the row's own Stage cell is literally
+    "—"; and D3 says "irrespective of the stage from which recovery was
+    entered", which only makes sense if stage is retained while recovery
+    overrides the ceiling. So `environment == RECOVERY` triggers an A0/Observe
+    override that leaves `program_stage` intact. This also fits the Milestone
+    2 schema without changing it — `program_stage: int | None` stays an int,
+    where a sixth stage would have forced a frozen contract open. A test pins
+    the consequence: the ceiling is A0 for every stage recovery is entered
+    from.
+  - **The plan's build steps do not say a declared stage must be backed by its
+    gates; the model enforces it anyway.** Step 1 says to add the stage field
+    and pin Apex at Stage 0. Taken literally, the stage is then whatever
+    `config/system.yaml` says, and editing one line of YAML to
+    `program_stage: 3` would confer A4 — which is gap E7 and scenario F3-4
+    reintroduced through the mechanism the milestone exists to close. So
+    claiming stage N requires stage N's *cumulative* entry gates to appear in
+    `gates_passed`, and declaring Stage 3 with none passed refuses every
+    request while naming each unpassed gate. Flagged as an addition to the
+    plan's literal steps rather than folded in silently.
+  - **Refusal reasons accumulate rather than short-circuit.** F1-2 requires
+    the refusal to name the stage ceiling; F1-3 requires it to name the
+    missing gate (G6). A skip-level A1 -> A4 request at Stage 0 breaches both,
+    and returning on the first breach would satisfy one scenario and fail the
+    other. All applicable reasons are emitted, de-duplicated, order preserved.
+  - **A bug in this milestone's own code, found by mutation-testing the table
+    and fixed before commit.** `AuthorityModel(stage_rules=...)` accepts an
+    alternative table, but `resolve()` originally read stage rules from the
+    instance while the conferring-gate and cumulative-gate derivations read
+    the module-level canonical table — so an injected table was honoured in
+    part. Invisible for the production table (all tests passed either way),
+    and a second source of truth for any other, which is R-002's shape in a
+    different domain. Found by checking that undoing D1 in an injected table
+    actually changed the answer; it did not. Both derivations are now methods
+    reading `self.stage_rules`, with
+    `test_an_injected_table_is_honoured_in_full_not_in_part` as the
+    regression. This matters for M9, which will want to inject tables to
+    exercise F3.
+  - **Governance sits behind the pipeline's compliance short-circuit, not
+    ahead of it.** The plan says to wire the check into
+    `runtime/kernel.py::Kernel.decide()`, and it is wired there, as gate 0
+    ahead of compliance *within* the kernel. But `RuntimePipeline` returns
+    early on a compliance block before the kernel is ever reached, so on that
+    path no authority resolution gates the decision. It is recorded — the run
+    record's governance fields are populated on both paths — but not enforced,
+    because there is nothing left to enforce against once the trade is already
+    refused. Architecturally, authority-to-operate arguably precedes
+    eligibility; reordering the pipeline's gates is outside this milestone's
+    scope and is flagged rather than done.
+  - **`governance/authority.py` added to two existing scans.** M3's
+    replay-path wall-clock scan (a clock read there would resolve a replayed
+    decision against today's governance position) and M4's T1 decision-path
+    cost-literal scan (the module is now on the decision path, so the scan
+    should cover it). Same reasoning M4 used when it added `cost_registry.py`
+    to the former.
+
+Open questions raised for the person:
+  - **The A4/G6 placement is a governance decision, not a technical one, and
+    is implemented as Fix 3's stated default pending ratification.** Fix 3
+    section 6.1 says D1 "encodes my judgement about where A4 belongs" and
+    assigns it to the Governance and Review Board under section 50. D1 puts
+    parameter-self-adaptation authority behind G6 at Stage 3 on the
+    conservative reading; if the intent was for Stage 2 to include bounded
+    adaptation, D1 is wrong and G4 needs rewriting instead. Implemented as
+    written, marked provisional, and already carried in open-items' governance
+    table. Nothing is blocked by waiting — Apex holds no authority above A1
+    regardless — only by proceeding as if it were ratified.
+  - **F3-4's gate-evidence half is not closed and needs a decision on where it
+    belongs.** The model trusts `gates_passed`. A gate marked passed without
+    its section 41 exit evidence package would be accepted. Closing this needs
+    an evidence-package concept tied to the evidence layer; whether that lands
+    in M9 with the Domain F harness or earlier is not this milestone's call.
+  - **Fix 3 section 6.2's own caveat is unaddressed and worth a decision.** It
+    warns the five axes may still be an undercount: section 12's Authority
+    Envelope carries `scope`, `instruments`, `opportunity classes`, `evidence
+    state` and `Sharia state`, each "a potential constraint dimension with no
+    stated mapping", none audited. This model constrains none of them —
+    authority resolves globally, not per-instrument or per-venue. That
+    connects directly to **open item 9** (nothing guarantees
+    `instrument.venue` and the market event's venue agree): a per-venue
+    authority dimension would need that ambiguity resolved first.
+  - **Stage 4 / A5 is in the table but has no path.** Fix 3 marks A5
+    "deferred". The row is encoded so the table is complete and so a request
+    for A5 refuses for a stated reason rather than raising an unhandled error,
+    but no A5 semantics exist. Recorded, not built.
+
+Status: READY FOR NEXT MILESTONE
