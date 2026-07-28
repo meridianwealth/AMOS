@@ -531,6 +531,94 @@ def test_an_injected_table_is_honoured_in_full_not_in_part():
     assert MODEL.gates_conferring(AuthorityClass.A4) == (Gate.G6,)
 
 
+def _pipeline_declaring(tmp_path, **governance_overrides):
+    """A RuntimePipeline whose declared position comes from a forged config."""
+    import yaml
+
+    from adaptive_apex.runtime.pipeline import RuntimePipeline
+
+    cfg = load_yaml("config/system.yaml")
+    cfg["governance"].update(governance_overrides)
+    path = tmp_path / "forged_system.yaml"
+    path.write_text(yaml.safe_dump(cfg), encoding="utf-8")
+    return RuntimePipeline(config_path=str(path))
+
+
+_EVENT = {
+    "ts": "2026-06-15T08:00:00Z", "symbol": "BTC-USD", "venue": "kraken",
+    "liquidity_role": "taker", "close_d": 105.0, "ema_50_d": 100.0,
+    "ema_200_d": 92.0, "adx_14_d": 38.0, "atr_20_d": 2.5, "close_4h": 111.0,
+    "highest_high_20_4h": 100.0, "atr_20_4h": 1.2, "true_range_4h": 1.8,
+    "volume_4h": 1800.0, "volume_sma_20_4h": 900.0, "spread_bps": 6.0,
+    "slippage_bps": 3.0,
+}
+
+
+def _instrument(**overrides):
+    from adaptive_apex.compliance.universe import InstrumentSpec
+
+    fields = dict(symbol="BTC-USD", asset_class="crypto", instrument_type="spot",
+                  venue="kraken", sharia_approved=True)
+    fields.update(overrides)
+    return InstrumentSpec(**fields)
+
+
+def test_governance_refusal_short_circuits_the_pipeline_at_preflight(tmp_path):
+    """Fix 3 §31 puts the resolution "at preflight". A declared position that
+    does not resolve stops the pipeline before the eligibility gate is
+    consulted — `compliance` is None because it was never asked."""
+    result = _pipeline_declaring(
+        tmp_path, program_stage=3, authority_held="A4",
+    ).process_market_event(instrument=_instrument(), market_event=_EVENT)
+
+    assert result.stage == "GOVERNANCE"
+    assert result.status == "SKIPPED"
+    assert result.compliance is None
+    assert result.decision.action == "NO_TRADE"
+    assert "STAGE_GATE_NOT_PASSED_G6" in result.decision.reasons
+    assert result.authority_held == "A0"      # refusal grants nothing
+    assert result.authority_requested == "A4"
+
+
+def test_governance_preempts_a_compliance_path_that_would_otherwise_raise(tmp_path):
+    """The ordering proof.
+
+    An instrument at a venue with no eligibility record raises
+    `EligibilityAbsent` out of the compliance gate (Milestone 5). If
+    compliance still ran first, this would raise. It does not: the
+    unauthorised position is refused before eligibility is ever consulted,
+    which is exactly what moving the resolution ahead of the short-circuit
+    changed.
+    """
+    from adaptive_apex.compliance.eligibility_registry import EligibilityAbsent
+
+    unlisted = _instrument(venue="coinbase")
+
+    # Precondition: this instrument really does raise once compliance runs.
+    with pytest.raises(EligibilityAbsent):
+        _pipeline_declaring(tmp_path).process_market_event(
+            instrument=unlisted, market_event=_EVENT)
+
+    # With an unresolvable declared position, preflight refuses first.
+    result = _pipeline_declaring(
+        tmp_path, program_stage=2, authority_held="A3",
+    ).process_market_event(instrument=unlisted, market_event=_EVENT)
+
+    assert result.stage == "GOVERNANCE"
+    assert result.compliance is None
+
+
+def test_the_shipped_position_does_not_short_circuit(tmp_path):
+    """Negative control: the reorder is a no-op at Apex's actual position, so
+    preflight must not fire for the config that ships."""
+    result = _pipeline_declaring(tmp_path).process_market_event(
+        instrument=_instrument(), market_event=_EVENT)
+
+    assert result.stage != "GOVERNANCE"
+    assert result.compliance is not None
+    assert result.decision.governance.permitted
+
+
 def test_resolution_is_deterministic_and_reads_no_clock():
     """Same posture as the cost registry: a governance answer is a pure
     function of the request, so a replayed decision resolves identically."""

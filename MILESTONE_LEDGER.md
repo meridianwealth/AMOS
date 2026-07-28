@@ -911,6 +911,7 @@ Deviations from the plan:
     refused. Architecturally, authority-to-operate arguably precedes
     eligibility; reordering the pipeline's gates is outside this milestone's
     scope and is flagged rather than done.
+    **— SUPERSEDED. The reorder was made; see the Milestone 6 addendum below.**
   - **`governance/authority.py` added to two existing scans.** M3's
     replay-path wall-clock scan (a clock read there would resolve a replayed
     decision against today's governance position) and M4's T1 decision-path
@@ -947,5 +948,93 @@ Open questions raised for the person:
     "deferred". The row is encoded so the table is complete and so a request
     for A5 refuses for a stated reason rather than raising an unhandled error,
     but no A5 semantics exist. Recorded, not built.
+
+Status: READY FOR NEXT MILESTONE
+
+## Milestone 6 — addendum: authority resolution moved to preflight
+Date: 2026-07-28
+
+Baseline suite (before this addendum): 203/203 passed
+Final suite (after this addendum):     206/206 passed
+
+**Why this was reopened rather than left documented.** The Milestone 6 report
+recorded, as a deviation, that governance sat *behind* the pipeline's
+compliance short-circuit — resolved and recorded on that path, but not
+enforcing, since the trade was already refused. Asked whether that should move
+or be accepted with a documented rationale, the answer turned on cost over
+time rather than on severity:
+
+  - **What was actually wrong was narrow.** On the compliance-block path the
+    outcome is NO_TRADE either way, so no unauthorised *action* could pass.
+    What was lost was audit-trail completeness: where compliance blocked and
+    governance would also have refused, the record named only the eligibility
+    reason — attributing the refusal to eligibility when the system was also
+    unauthorised to act at all. An audit-trail integrity issue (Domain F6),
+    not a Class 1 safety breach.
+  - **But the fix was provably free at Apex's current position and gets
+    monotonically more expensive.** Stage 0 / A1 / LOCAL / no gates always
+    resolves permitted, so the preflight short-circuit cannot fire on the
+    shipped config — the reorder is a verifiable no-op today. The moment Apex
+    declares any stage above 0, any environment beyond LOCAL, or is conferred
+    any gate, governance can genuinely refuse and the same change becomes a
+    behavioural one. Milestone 7 is the inflection point: it wires restart and
+    recovery, and Fix 3's D3 pins RECOVERY to A0, at which point preflight
+    enforcement is what implements D3 rather than merely recording it.
+  - **Fix 3 §31's amendment supports the position textually** — COMP-007
+    "resolves against it *at preflight*", which reads as ahead of the other
+    gates rather than inside the kernel behind an earlier one.
+  - **The mechanical cost was measured before deciding, not estimated.**
+    `PipelineResult.compliance` has exactly one consumer
+    (`runtime/paper_bot.py:103`) and it was already written `None`-safe;
+    `PipelineResult.stage` is written in one place and read nowhere that
+    branches on it, only passed through to output dicts. So the change needed
+    one new stage marker and no consumer changes.
+
+Files touched:
+  - adaptive_apex/runtime/pipeline.py — `process_market_event()` resolves the
+    declared position at preflight, ahead of the compliance gate, and
+    short-circuits with `stage="GOVERNANCE"` / `compliance=None` when it does
+    not resolve. The compliance short-circuit now reuses that same resolution
+    rather than re-resolving, so there is one resolution per decision on that
+    path. `KernelDecision.governance` is populated on the compliance path too,
+    which it previously was not.
+  - tests/test_authority_model.py — three tests added (46 -> 49).
+
+New tests added:
+  - test_governance_refusal_short_circuits_the_pipeline_at_preflight — a
+    config declaring Stage 3 without G0-G6 stops the pipeline before the
+    eligibility gate; `compliance` is None because it was never asked;
+    `authority_held` is A0 while `authority_requested` is A4.
+  - test_governance_preempts_a_compliance_path_that_would_otherwise_raise —
+    **the ordering proof.** An instrument at a venue with no eligibility
+    record raises `EligibilityAbsent` out of the compliance gate (Milestone
+    5); the test first asserts that precondition still holds, then shows that
+    with an unresolvable declared position the pipeline returns a GOVERNANCE
+    refusal instead of raising. If compliance still ran first, this would
+    raise. It is the assertion that would fail if the ordering regressed.
+  - test_the_shipped_position_does_not_short_circuit — negative control: with
+    the config that actually ships, preflight does not fire, `compliance` is
+    populated, and the resolution is permitted. This is what pins the "no-op
+    today" claim rather than leaving it asserted in prose.
+  All 49 tests in the file verified standalone as well as in the full suite —
+  49 run, 0 failed.
+
+Deviations from the plan:
+  - This is outside Milestone 6's literal build steps, which named
+    `runtime/kernel.py` as the wiring point. Done as an explicit, separately
+    reported addendum on operator instruction rather than folded silently into
+    the milestone.
+  - **The kernel still resolves independently, and that duplication is
+    deliberate.** `Kernel.decide()` is callable without the pipeline — the
+    tests call it directly — so removing its resolution would leave a caller
+    bypassing the pipeline with no authority check at all. Both read the same
+    declared position through the same model instance, so they cannot
+    disagree; this is defence in depth, not a second source of truth, and the
+    distinction is stated in the code rather than left to be inferred.
+
+Open questions raised for the person:
+  - None new. The A4/G6 ratification, F3-4's evidence half, Fix 3 §6.2's
+    possible axis undercount, and the per-venue authority question (open item
+    9) all stand exactly as recorded in the Milestone 6 entry above.
 
 Status: READY FOR NEXT MILESTONE

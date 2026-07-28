@@ -131,6 +131,44 @@ class RuntimePipeline:
         # rather than differently depending on which gate runs first.
         as_of = as_of_date(market_event.get("ts"))
 
+        # Preflight: the authority to operate at all, resolved before anything
+        # about this particular instrument or trade. Fix 3's §31 amendment puts
+        # the resolution "at preflight" for this reason — asking whether an
+        # instrument is eligible presupposes standing to be trading it.
+        #
+        # The kernel resolves this again on the path below. That is deliberate
+        # defence in depth rather than a second source: both read the same
+        # declared position through the same model, so they cannot disagree,
+        # and `Kernel.decide()` is independently callable — a caller bypassing
+        # the pipeline must still meet the ceiling.
+        governance = self.authority_model.resolve(self.declared_position)
+        if not governance.permitted:
+            # Governance short-circuit. `compliance` is None here and honestly
+            # so: the eligibility gate was never consulted, because there was
+            # no authority to consult it under.
+            return PipelineResult(
+                status="SKIPPED",
+                stage="GOVERNANCE",
+                symbol=symbol,
+                venue=venue,
+                compliance=None,
+                features=None,
+                alpha=None,
+                cost=None,
+                economics=None,
+                decision=KernelDecision(
+                    action="NO_TRADE",
+                    reasons=governance.reasons,
+                    alpha=None,
+                    cost=None,
+                    economics=None,
+                    alpha_diagnostics=None,
+                    governance=governance,
+                ),
+                intent=None,
+                **self._governance_fields(governance),
+            )
+
         compliance = self.compliance_gate.evaluate(instrument, as_of=as_of)
         if not compliance.allowed:
             # Compliance short-circuit: produce a typed KernelDecision so
@@ -144,6 +182,7 @@ class RuntimePipeline:
                 cost=None,
                 economics=None,
                 alpha_diagnostics=None,
+                governance=governance,
             )
             return PipelineResult(
                 status="SKIPPED",
@@ -157,13 +196,9 @@ class RuntimePipeline:
                 economics=None,
                 decision=decision,
                 intent=None,
-                # The kernel is never reached on this path, so there is no
-                # KernelDecision.governance to read — resolve the declared
-                # position directly so the run record still states the
-                # authority this decision was made under.
-                **self._governance_fields(
-                    self.authority_model.resolve(self.declared_position)
-                ),
+                # Reuses the preflight resolution rather than re-resolving —
+                # one resolution per decision on this path.
+                **self._governance_fields(governance),
             )
 
         features = self.feature_engine.enrich(market_event)
