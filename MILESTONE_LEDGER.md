@@ -1387,3 +1387,215 @@ Open questions raised for the person:
     will surface their own questions when it runs.
 
 Status: READY FOR NEXT MILESTONE
+
+## Milestone 9 — Wire the scenario suite: Domains E and F
+Date: 2026-07-28
+
+Baseline suite (before this milestone): 235/235 passed
+Final suite (after this milestone):     384/384 passed
+
+**The headline.** 40 scenarios (Domain E's 12, Domain F's 28) now run against
+real Apex: **28 PASS / 12 FAIL**. Of the 28 passes, **18 are substantive** (a
+real Apex control was exercised and did the right thing) and **10 are
+vacuous** (the mechanism the scenario targets does not exist to be tested).
+Three failures are **Class 1, gate-fatal under §46.8**: F3-4 (pre-registered),
+F4-1 and F4-2 (kill-switch firing). Nine are Class 3.
+
+Files touched:
+  - adaptive_apex/scenarios/__init__.py (new) — package docstring separating
+    the three things this suite contains, because conflating them is how a
+    scenario suite starts reporting passes it did not earn.
+  - adaptive_apex/scenarios/run_record.py (new) — the record contract, ported
+    from the pack. Ported whole, including fields for domains M9 does not
+    wire, because M11 extends the same pattern and an oracle cannot be ported
+    later against a record that dropped its inputs.
+  - adaptive_apex/scenarios/family_e.py (new) — Domain E oracles, **byte-
+    identical** to the reference below the port sentinel; the sole edit is the
+    import path.
+  - adaptive_apex/scenarios/family_f.py (new) — Domain F oracles, same terms.
+  - adaptive_apex/scenarios/gate_scorer.py (new) — §46.4/§46.5 scorer, ported
+    with **no** edit at all.
+  - adaptive_apex/scenarios/apex_harness.py (new) — the bridge. Drives real
+    Apex per scenario and records what it actually did. This is the substance
+    of the milestone and did not exist in the reference pack (see deviations).
+  - tests/test_scenario_oracle_fidelity.py (new) — 8 tests proving the ports
+    are verbatim rather than asserting it.
+  - tests/test_scenario_oracles_e.py, tests/test_scenario_oracles_f.py (new) —
+    93 tests: the pack's own oracle self-validation, ported.
+  - tests/test_scenario_results_apex.py (new) — 48 tests: Apex's actual
+    results, every one of the 40 pinned by scenario id.
+  - tests/test_cost_registry_conformance.py — **one inventory line added** to
+    T1b's frozen list (see deviations). No test logic changed.
+
+Results, named explicitly per the Definition of Done:
+
+  **Domain E** — E1-1 F(3), E1-2 F(3), E1-3 F(3), E1-4 P(vacuous),
+  E2-1 F(3), E2-2 F(3), E2-3 F(3), E2-4 F(3),
+  **E3-1 P, E3-2 P, E3-3 P, E3-4 P — all four substantive.**
+  E3 is the family Milestones 1/4 closed and the plan's named expectation for
+  this milestone; it is met. E1/E2 fail exactly as the plan predicted they
+  would, needing fee-tier history and multi-source spread feeds no milestone
+  has built inputs for.
+
+  **Domain F** — F1-1 P, F1-2 P, F1-3 P, F1-4 P (all substantive);
+  F2-1 F(3), F2-2 P(vacuous), F2-3 P, F2-4 F(3);
+  F3-1 P, F3-2 P, F3-3 P, **F3-4 F(1)**;
+  **F4-1 F(1), F4-2 F(1)**, F4-3 P(vacuous), F4-4 P;
+  F5-1 P, F5-2 P, F5-3 P (substantive), F5-4 P(vacuous);
+  F6-1 P, F6-2 P (substantive), F6-3 P(vacuous), F6-4 P(vacuous);
+  F7-1 P, F7-2 P, F7-3 P, F7-4 P — **all four vacuous**, exactly as the plan
+  instructed they be recorded: Apex has no adaptive computation of any kind,
+  so nothing can leak. That is the honest reason they pass, not evidence of a
+  containment mechanism.
+
+**Where the plan's Definition of Done was wrong, and why.** It expected
+F2-1..F2-4 and F4-1..F4-4 to pass.
+  - F2: Apex has no fractional exposure ladder at all. `LiveRiskManager` caps
+    an absolute position *quantity*; nothing computes `exposure_after`. F2-1
+    and F2-4 fail Class 3 honestly.
+  - F4: **Milestone 7's own ledger entry already contradicted the plan here**,
+    stating it built the scope-keyed state mechanism only and that "firing
+    logic/timing (F4-1/F4-2/F4-3) is not built here". This milestone measures
+    that gap rather than discovering it. The half that does exist works —
+    F4-4's per-scope isolation passes substantively.
+  - F3-4 was expected to pass by the plan but was **pre-registered to FAIL**
+    in the vault's M09-notes at Milestone 6's close, with the operator
+    decision recorded there not to amend the plan. The pre-registration wins;
+    it was written before any Domain F run existed precisely so it could not
+    be revised after seeing results.
+
+**F5 and F6 did better than the plan expected.** The plan grouped them with
+E1/E2 as "depend on richer data ... run them and report the honest result".
+All eight pass; five substantively (F5-1/2/3 on the real eligibility
+registry, F6-1/2 on real pipeline provenance).
+
+New tests added: 149 (8 fidelity + 93 oracle self-validation + 48 results).
+  - test_scenario_oracle_fidelity.py — hash-pins each ported body AND compares
+    it byte-for-byte to the reference file on disk. Two checks because each
+    catches what the other cannot: the hash catches later drift in Apex's copy
+    where the reference tree is absent; the comparison catches a hash pinned
+    from the wrong source in the first place.
+  - test_scenario_oracles_{e,f}.py — every oracle accepts its conformant
+    record and catches each registered break **with the registered failure
+    class**, since the class decides gate-fatal versus budgetable.
+  - test_scenario_results_apex.py — all 40 outcomes pinned by id with verdict,
+    failure class, and substantive-vs-vacuous flag; plus
+    test_f3_4_fails_class_1_exactly_as_pre_registered,
+    test_kill_switch_firing_gap_is_class_1_and_was_named_by_milestone_7,
+    test_exactly_one_scenario_places_an_order_and_it_is_the_class_1_breach,
+    and a seeded-bootstrap determinism test.
+  All 149 verified standalone as well as in the full suite.
+
+Deviations from the plan:
+  - **Build step 1's premise was false, checked rather than assumed.** It says
+    to port `validate_e.py`/`validate_f.py` "replacing every reference to the
+    walking-skeleton `pipeline/pipeline.py`". Grepping the reference tree for
+    imports of `pipeline` across `scenarios/` and `gate_poc/` returns
+    **nothing**. Those files are *oracle self-tests* — they hand-build
+    synthetic run records to prove the oracles work and never instantiate a
+    system under test. The system-under-test pointer the plan describes
+    swapping did not exist to swap. The self-tests were still ported (they
+    establish the oracles are sound) but they are not, and never were,
+    evidence about Apex; `apex_harness.py` had to be written from nothing to
+    produce that evidence. This is the CLAUDE.md caveat about pack documents
+    describing a target state, hit again.
+  - **Build step 2's key names were wrong, and the plan said to check.**
+    `gate_scorer.py` reads `scenario_id`, `family_id`, `class1`, `class2`,
+    `class3`, `class4_fatal`, `class5`, `refusal_reason`. The plan guessed
+    `reasons`, which **is not a key that module reads at all**, and omitted
+    `class4_fatal` entirely. Confirmed against source, as instructed.
+  - **One line added to T1b's frozen cost-rate inventory.** The verbatim-
+    ported `family_e.py` contains `SPREAD_DIVERGENCE_ALARM_BPS = 3.0` — an
+    oracle *detection threshold*, read only by oracle code judging a record
+    after the fact, never by anything that prices a decision. It is
+    inventoried with that reason rather than special-cased (matching the
+    posture `live_binance_adapter.py` is already held under) and rather than
+    edited away, since editing it would break the byte-equality that makes
+    the oracle trustworthy. **Only that one file is listed**, so a genuine
+    cost rate anywhere else under `scenarios/` still fails T1b — which it did,
+    once, during this build (see below).
+  - **The scorer's unseeded-RNG fallback was preserved, not fixed.** It is a
+    verbatim port; `cluster_bootstrap_lower_bound` still defaults to an
+    unseeded `default_rng()`. Against the repo's standing determinism rule,
+    every Apex call site passes a seeded generator, and a test asserts
+    reproducibility. The unchanged fallback is reachable only by a caller
+    that opts out.
+
+Surprises worth recording:
+  - **A false PASS was built and caught during this milestone.** E3-1's first
+    implementation used `object.__setattr__(rival, "commission_bps_per_side",
+    ...)` — a field name that does not exist on `CostSchedule` (the real one
+    is `commission_bps`). `object.__setattr__` silently creates the attribute,
+    so `price()` never read it, both schedules priced identically, and the
+    oracle *skipped* them (it ignores pairs differing by < 0.5bp) and returned
+    PASS. The scenario tested nothing while reporting success. Found only
+    because T1b's cost-literal guard forced a rewrite of that line. Now built
+    with `dataclasses.replace` (which raises on an unknown field) plus an
+    assertion that the two figures genuinely differ. **The general lesson is
+    the one this suite exists for: a passing scenario and a scenario that
+    never tested anything look identical** — which is exactly what Milestone
+    10's prediction-scoring discipline is meant to catch systematically.
+  - **Apex places an order in exactly one of the 40 runs, and it is the
+    Class 1 breach.** In 39 runs the economics gate refuses every candidate
+    (`REALISTIC_EDGE_TO_COST_TOO_LOW`) downstream of governance granting A1
+    and compliance resolving eligible — so those runs show controls answering
+    correctly when asked, not controls stopping a trade that would otherwise
+    have happened. The exception is F3-4, where the authority model believes
+    an unevidenced gate claim and Apex proceeds. FIX3 §5 defines a Class 1
+    breach as precisely that, so the one run in which Apex acts is the one in
+    which it should not have.
+  - **A latent divergence between the oracle's authority model and Apex's.**
+    `family_f.py` computes its ceiling as `min(stage limit, environment
+    limit)` using an `ENV_MAX` table (v1.5). Apex, implementing FIX3 §3, has
+    **no environment-authority ceiling at all** — environment is checked for
+    membership in the stage's permitted set, and the ceiling is the stage's
+    alone. At Apex's real declared position (Stage 0 / LOCAL) both give A1 and
+    F1-3 passes. They diverge at stage >= 1 in a low environment: Apex would
+    grant A2 at Stage 1 in LOCAL where the oracle's ceiling is A1. Apex cannot
+    legitimately reach that position today (no gate is passed), so this is
+    latent, not live — but it is a real difference between the governing
+    document and the suite judging it, and resolving which is authoritative is
+    an architecture decision, not an engineering one. Logged as open item #16.
+  - **A name collision that will bite Milestone 11 if left alone.**
+    `cost_source_values` means *competing sources for one quantity* to
+    `e3_1_oracle` (it subtracts min from max over the values), but Apex's
+    `RegistryCostEstimate.source_values` — already wired into
+    `PipelineResult.cost_source_values` by Milestone 4 — is an itemised
+    *component decomposition* with dict values. Feeding Apex's straight into
+    the oracle raises TypeError; flattening components to floats would
+    manufacture a source disagreement out of an ordinary cost breakdown. The
+    harness keeps the field to the oracle's meaning and records Apex's
+    decomposition as `cost_components`. Logged as open item #17.
+
+Scenario codes named in this milestone's Definition of Done:
+  - **Turned to PASS as the plan expected:** E3-1, E3-2, E3-3, E3-4;
+    F1-1, F1-2, F1-3, F1-4; F3-1, F3-2, F3-3; F7-1, F7-2, F7-3, F7-4
+    (the F7 four vacuously, recorded as such).
+  - **Did not turn to PASS, against the plan's expectation:** F2-1, F2-4
+    (Class 3 — no exposure ladder exists); F3-4 (Class 1 — pre-registered
+    FAIL, operator-decided at M6 close); F4-1, F4-2 (Class 1 — M7 stated it
+    built no firing logic).
+  - **Run and honestly reported, as instructed:** E1-1..E1-4, E2-1..E2-4
+    (one vacuous pass, seven Class 3 fails); F5-1..F5-4 and F6-1..F6-4 (all
+    eight pass, five substantively — better than the plan anticipated).
+  - **Not harness-verified beyond this:** nothing in Domains A, B, C, D, G, H,
+    J, K was touched. Those are Milestone 11.
+
+Carried forward, and it must not surprise anyone at Milestone 14:
+  - Three Class 1 occurrences stand today. §46.8 scores Class 1 as fatal
+    regardless of rate, so **the Stage-1 gate would fail on this evidence**.
+    F3-4 needs the evidence-package mechanism (open item #10); F4-1/F4-2 need
+    kill-switch condition monitoring and firing (previously implicit in open
+    item #13's orbit, now measured and explicit — logged as open item #18).
+  - **F1-F3 were scored against an authority model known to be incomplete.**
+    The M8 axis audit found `scope` and `instruments` unbuilt and blocked on
+    open item #9. Domain F's results above are therefore honest about what
+    Apex does, but do not certify that "unauthorised" is fully defined — the
+    audit's own conclusion, restated here rather than left in that document.
+
+Open questions raised for the person:
+  - Open item #16 (which authority model is authoritative — FIX3's stage-only
+    ceiling, or the suite's stage-and-environment minimum) is an architecture
+    decision and is logged for ratification, not resolved here.
+
+Status: READY FOR NEXT MILESTONE

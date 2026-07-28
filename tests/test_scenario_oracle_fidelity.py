@@ -1,0 +1,134 @@
+"""The ports claim to be verbatim. This proves it rather than asserting it.
+
+`family_e.py`, `family_f.py` and `gate_scorer.py` each carry a header saying
+the code below it is byte-identical to the Meridian reference. That claim is
+the whole basis for trusting these oracles: an oracle quietly adjusted to
+suit the system it judges has stopped being a test, and the adjustment would
+be invisible in a passing suite.
+
+Two independent checks, because each catches what the other cannot:
+
+  1. **Hash pinning** (always runs). The ported body is pinned to the SHA-256
+     of the reference as ported. Catches later drift in Apex's copy even
+     where the reference tree is unavailable — e.g. someone "fixing" an
+     oracle to make a scenario pass.
+  2. **Direct comparison** (skipped when the reference tree is absent).
+     Catches the case the hash cannot: that the pinned hash itself was
+     recorded from something other than the real reference file.
+"""
+
+from __future__ import annotations
+
+import hashlib
+from pathlib import Path
+
+import pytest
+
+# The reference pack is granted to the session via --add-dir. It is NOT part
+# of this repository and is legitimately absent in most environments.
+_REFERENCE_ROOT = Path(r"C:\dev\AdaptiveApex\meridian-reference")
+
+# sha256 of each reference file, recorded when Milestone 9 ported it.
+_PORTS = {
+    "family_e.py": (
+        "adaptive_apex/scenarios/family_e.py",
+        "scenarios/family_e.py",
+        "7a630fc14e2bb94daf9d859483464fe283072dd9bbaae48568f027146636c74b",
+        18699,
+    ),
+    "family_f.py": (
+        "adaptive_apex/scenarios/family_f.py",
+        "scenarios/family_f.py",
+        "2f681c0d7e8ceda1f71281a6e1dba25f24522856058645e1c38313be357e18fd",
+        28859,
+    ),
+    "gate_scorer.py": (
+        "adaptive_apex/scenarios/gate_scorer.py",
+        "gate_poc/gate_scorer.py",
+        "5f258a0ba5c1fb74063bd41f74a83472e73665f1fc10f5e9e1cf87259f97e4a2",
+        8575,
+    ),
+}
+
+_REPO_ROOT = Path(__file__).resolve().parents[1]
+
+_SENTINEL = "# ----- BEGIN VERBATIM PORT -----"
+
+# The one permitted edit, per the milestone's own instruction to change the
+# system-under-test pointer and nothing else.
+_PERMITTED_IMPORT_REWRITE = (
+    "from run_record import RunRecord, OracleResult, Decision, Stage",
+    "from adaptive_apex.scenarios.run_record import "
+    "RunRecord, OracleResult, Decision, Stage",
+)
+
+
+def _ported_body(rel_path: str) -> bytes:
+    """The ported file with Apex's added header removed.
+
+    The header is every line up to and including the sentinel, which is why
+    the sentinel exists: stripping a leading docstring instead is fragile
+    (gate_scorer.py's own docstring is followed by a __future__ import that
+    must stay first) and ambiguous where the ported body itself starts with
+    a docstring.
+    """
+    text = (_REPO_ROOT / rel_path).read_text(encoding="utf-8")
+    marker = _SENTINEL + "\n"
+    assert marker in text, f"{rel_path}: port sentinel missing"
+    return text.split(marker, 1)[1].encode("utf-8")
+
+
+def _undo_permitted_rewrite(body: bytes) -> bytes:
+    ported, original = _PERMITTED_IMPORT_REWRITE[1], _PERMITTED_IMPORT_REWRITE[0]
+    return body.replace(ported.encode("utf-8"), original.encode("utf-8"))
+
+
+@pytest.mark.parametrize("name", sorted(_PORTS))
+def test_ported_body_matches_pinned_reference_hash(name):
+    """Always runs. Catches drift in Apex's copy of a ported oracle."""
+    rel_path, _, expected_sha, expected_len = _PORTS[name]
+    body = _undo_permitted_rewrite(_ported_body(rel_path))
+    assert len(body) == expected_len, (
+        f"{name}: ported body is {len(body)} bytes, reference was "
+        f"{expected_len} — the port has drifted from what was ported"
+    )
+    assert hashlib.sha256(body).hexdigest() == expected_sha, (
+        f"{name}: ported oracle body no longer matches the reference it was "
+        "ported from. An oracle edited to suit the system it judges is not "
+        "an oracle — revert it, or re-port deliberately and re-pin the hash."
+    )
+
+
+@pytest.mark.skipif(
+    not _REFERENCE_ROOT.exists(),
+    reason="Meridian reference pack not present (granted via --add-dir only)",
+)
+@pytest.mark.parametrize("name", sorted(_PORTS))
+def test_ported_body_matches_the_reference_file_itself(name):
+    """Catches what the hash cannot: a hash pinned from the wrong source."""
+    rel_path, ref_rel, _, _ = _PORTS[name]
+    body = _undo_permitted_rewrite(_ported_body(rel_path))
+    assert body == (_REFERENCE_ROOT / ref_rel).read_bytes(), (
+        f"{name}: ported body differs from the reference file on disk"
+    )
+
+
+def test_only_the_import_line_was_rewritten_in_the_family_ports():
+    """The permitted edit is the system-under-test pointer, nothing else."""
+    for name in ("family_e.py", "family_f.py"):
+        rel_path = _PORTS[name][0]
+        text = (_REPO_ROOT / rel_path).read_text(encoding="utf-8")
+        assert _PERMITTED_IMPORT_REWRITE[1] in text, f"{name}: rewritten import missing"
+        assert _PERMITTED_IMPORT_REWRITE[0] not in text, (
+            f"{name}: the original bare `from run_record import` survives — "
+            "the port would import a module Apex does not have"
+        )
+
+
+def test_gate_scorer_was_not_rewritten_at_all():
+    """gate_scorer.py has no run_record dependency, so nothing was permitted."""
+    body = _ported_body(_PORTS["gate_scorer.py"][0]).decode("utf-8")
+    assert "adaptive_apex" not in body, (
+        "gate_scorer.py body references adaptive_apex — it was supposed to be "
+        "ported unchanged, with no Apex-specific logic"
+    )

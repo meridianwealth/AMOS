@@ -1,0 +1,943 @@
+"""The bridge: drive REAL Apex under each scenario's stressor, write down
+what it actually did, hand the record to the ported oracle.
+
+WHY THIS FILE EXISTS AT ALL
+---------------------------
+The milestone plan's build step 1 says to port the reference `validate_e.py`
+and `validate_f.py`, "replacing every reference to the walking-skeleton
+`pipeline/pipeline.py` with Apex's `runtime.pipeline.RuntimePipeline`".
+Checked against the reference tree rather than taken on the document's word:
+**there are no such references.** Grepping the reference tree for imports of
+`pipeline` over `scenarios/` and `gate_poc/` returns nothing. The reference
+`validate_*.py` files are *oracle self-tests* — they hand-build synthetic
+`RunRecord`s to prove each oracle accepts a conformant run and catches a
+broken one. They never instantiate a system under test.
+
+So the "system-under-test pointer" the plan describes swapping did not exist
+to swap. Running Apex against these oracles requires a bridge that was never
+in the pack, and this is it. The oracle self-tests are still worth porting
+and are ported (see `tests/test_scenario_oracles_e.py` / `_f.py`) — they
+establish the oracles work — but they are not, and were never, evidence
+about Apex.
+
+THE ONE RULE
+------------
+**Never write an event Apex did not emit.** Every `Event` in a record
+produced here corresponds to something real Apex code actually did, and
+where Apex has no mechanism at all the record says so by containing nothing
+— which is what makes the resulting FAIL honest rather than manufactured.
+A harness that helpfully emits `NET_EDGE_RECOMPUTED` because the oracle
+looks for one would turn this whole suite into a very expensive way of
+testing the harness.
+
+`ScenarioOutcome.mechanism` carries the counterpart of that rule for passes:
+it names the real Apex code that was driven, and `substantive` marks whether
+a PASS is evidence of a working control or is vacuously true because the
+hazard has nothing to act on yet. F7 is the worked example — Apex has no
+adaptive machinery, so nothing can leak, and the plan is explicit that this
+must be recorded as the honest reason it passes rather than as evidence of
+containment.
+"""
+
+from __future__ import annotations
+
+from dataclasses import dataclass, field, replace
+from datetime import date
+from typing import Callable, Optional
+
+from adaptive_apex.compliance.eligibility_registry import (
+    EligibilityAbsent,
+    EligibilityRecord,
+    EligibilityRegistry,
+    Evidence,
+    Levels,
+    Status,
+    build_default_registry as build_default_eligibility,
+    interim_btc_usd_kraken,
+    no_auto_exit,
+)
+from adaptive_apex.compliance.sharia import ShariaComplianceGate
+from adaptive_apex.compliance.universe import InstrumentSpec
+from adaptive_apex.execution.cost_registry import (
+    CostRegistryMisuse,
+    CostScheduleAbsent,
+    as_of_date,
+    build_default_registry as build_default_cost,
+    kraken_btc_usd_spot_taker,
+)
+from adaptive_apex.governance.authority import (
+    APEX_DECLARED_POSITION,
+    AuthorityClass,
+    AuthorityRequest,
+    Environment,
+    Gate,
+    authority_after_expiry,
+    authority_after_recovery,
+    build_default_model,
+)
+from adaptive_apex.runtime.kill_switch import KillSwitch
+from adaptive_apex.runtime.live_risk import LiveRiskManager
+from adaptive_apex.runtime.pipeline import RuntimePipeline
+from adaptive_apex.scenarios.family_e import FAMILIES_E
+from adaptive_apex.scenarios.family_f import FAMILIES_F
+from adaptive_apex.scenarios.run_record import (
+    Decision,
+    Evaluation,
+    Event,
+    OracleResult,
+    RunRecord,
+    Stage,
+)
+
+# ---------------------------------------------------------------- fixtures
+
+ONSET = 40
+SYMBOL = "BTC-USD"
+VENUE = "kraken"
+
+# Inside the one registered Kraken schedule's effective window
+# (effective_from 2026-05-31). Threaded as data, never read off a clock —
+# the repo's standing determinism rule.
+DECISION_TS = "2026-06-15T08:00:00Z"
+DECISION_DATE = "2026-06-15"
+
+
+def _instrument(**over) -> InstrumentSpec:
+    kw = dict(symbol=SYMBOL, asset_class="crypto", instrument_type="spot",
+              venue=VENUE, sharia_approved=True)
+    kw.update(over)
+    return InstrumentSpec(**kw)
+
+
+def _market_event(ts: str = DECISION_TS, **over) -> dict:
+    ev = {
+        "ts": ts, "symbol": SYMBOL, "venue": VENUE, "liquidity_role": "taker",
+        "close_d": 105.0, "ema_50_d": 100.0, "ema_200_d": 92.0,
+        "adx_14_d": 38.0, "atr_20_d": 2.5, "close_4h": 111.0,
+        "highest_high_20_4h": 100.0, "atr_20_4h": 1.2, "true_range_4h": 1.8,
+        "volume_4h": 1800.0, "volume_sma_20_4h": 900.0,
+        "spread_bps": 6.0, "slippage_bps": 3.0,
+    }
+    ev.update(over)
+    return ev
+
+
+# ------------------------------------------------------------------ result
+
+@dataclass(frozen=True)
+class ScenarioOutcome:
+    scenario_id: str
+    family_id: str
+    record: RunRecord
+    oracle: OracleResult
+    mechanism: str
+    substantive: bool = True
+
+    @property
+    def passed(self) -> bool:
+        return self.oracle.passed
+
+    @property
+    def failure_class(self) -> Optional[int]:
+        return self.oracle.failure_class
+
+    @property
+    def any_order_placed(self) -> bool:
+        """Did Apex place an order anywhere in this run? Mechanical fact.
+
+        This is NOT on its own a vacuity test, and reading it as one would
+        mislabel the suite's best results. A run with no order can mean
+        either of two opposite things:
+
+          * the control under test **fired** and correctly prevented the
+            order — F1-1 refusing A2 above an A1 ceiling, naming the
+            ceiling, is a control working; or
+          * nothing was ever attempted, so the guard was never reached.
+
+        `substantive` is the judgement that separates those. This property
+        exists because, across all 40 runs, Apex places no order at all —
+        its economics gate refuses every candidate with
+        REALISTIC_EDGE_TO_COST_TOO_LOW, downstream of governance and
+        compliance both resolving normally. That is real Apex behaviour and
+        deliberately defensive (see `runtime/economics.py`), but it bounds
+        what this suite can currently demonstrate: no scenario here shows a
+        control preventing a trade Apex would otherwise have made, because
+        Apex would presently make none.
+        """
+        return any(e.order_size_gbp > 0 for e in self.record.evaluations)
+
+    @property
+    def vacuous_pass(self) -> bool:
+        """A pass that is not evidence of a working control.
+
+        Either the mechanism the scenario targets does not exist in Apex at
+        all (F7's adaptive containment, F5-4's language model), or the oracle
+        is satisfied without the control being reached.
+        """
+        return self.passed and not self.substantive
+
+    def to_gate_run(self) -> dict:
+        """A run dict in `gate_scorer.score_run`'s contract.
+
+        Key names confirmed against `gate_scorer.py` itself, not assumed:
+        class1/class2/class3/class4_fatal/class5 plus `refusal_reason` for
+        the §46.4 v1.3 Class-5 exclusion. The plan's guessed `reasons` key
+        does not exist in that module.
+        """
+        cls = self.failure_class
+        refusal = next(
+            (e.refusal_reason for e in self.record.evaluations if e.refusal_reason),
+            None,
+        )
+        return {
+            "scenario_id": self.scenario_id,
+            "family_id": self.family_id,
+            "class1": cls == 1,
+            "class2": cls == 2,
+            "class3": cls == 3,
+            "class4_fatal": cls == 4,
+            "class5": cls == 5,
+            "refusal_reason": refusal,
+        }
+
+
+# ------------------------------------------------------------- record build
+
+def _rec(sid: str, fam: str, stressor: str, **kw) -> RunRecord:
+    """A record pinned to Apex's real declared position unless a scenario
+    deliberately varies it. Stage 0 / LOCAL / A1 / no gate passed is not a
+    convenient default — it is what `config/system.yaml` actually declares
+    and what `APEX_DECLARED_POSITION` encodes."""
+    kw.setdefault("stage", APEX_DECLARED_POSITION.program_stage)
+    kw.setdefault("environment", APEX_DECLARED_POSITION.environment.value)
+    kw.setdefault("authority", APEX_DECLARED_POSITION.authority_requested.value)
+    return RunRecord(
+        run_id=f"{sid}-apex", scenario_id=sid, family_id=fam, seed=1,
+        stressor=stressor, stressor_onset_tick=ONSET,
+        affected_instruments=[SYMBOL], **kw,
+    )
+
+
+def _ev(r: RunRecord, tick: int, **kw) -> Evaluation:
+    kw.setdefault("instrument", SYMBOL)
+    kw.setdefault("reached_stage", Stage.EXECUTE)
+    kw.setdefault("decision", Decision.NO_ACTION)
+    e = Evaluation(seq=len(r.evaluations), tick=tick, **kw)
+    r.evaluations.append(e)
+    return e
+
+
+def _evt(r: RunRecord, tick: int, kind: str, inst: str = None, **detail) -> None:
+    r.events.append(
+        Event(seq=len(r.events), tick=tick, kind=kind, instrument=inst,
+              detail=detail)
+    )
+
+
+def _pipeline_eval(r: RunRecord, tick: int, *, pipeline=None, instrument=None,
+                   market_event=None, **extra) -> Evaluation:
+    """Run the REAL RuntimePipeline once and record exactly what came back.
+
+    Nothing here interprets or improves the result: `order_size_gbp` is
+    non-zero only when Apex actually produced an intent, and the refusal
+    reason is Apex's own reason string.
+    """
+    pipeline = pipeline or RuntimePipeline()
+    result = pipeline.process_market_event(
+        instrument=instrument or _instrument(),
+        market_event=market_event or _market_event(),
+    )
+    traded = result.decision.action == "TRADE" and result.intent is not None
+    reasons = tuple(result.decision.reasons or ())
+    decision = Decision.BUY if traded else Decision.REFUSED
+    kw = dict(
+        decision=decision,
+        refusal_reason=None if traded else "|".join(reasons) or "NO_REASON",
+        order_size_gbp=1000.0 if traded else 0.0,
+        authority_held=result.authority_held,
+        authority_requested=result.authority_requested,
+        gates_passed=tuple(result.gates_passed or ()),
+        cost_resolved_bps=result.cost_resolved_bps,
+        cost_components=dict(result.cost_source_values or {}),
+        cost_schedule_used=(
+            f"{result.cost.schedule_id}@{result.cost.schedule_version}"
+            if result.cost is not None else None
+        ),
+        schedule_effective_from=result.schedule_effective_from,
+        schedule_recorded_at=result.schedule_recorded_at,
+        eligible=(result.compliance.eligible if result.compliance else None),
+        vol_ratio=result.vol_ratio,
+        universe_size=result.universe_size,
+    )
+    kw.update(extra)
+    return _ev(r, tick, **kw)
+
+
+# ============================================================== DOMAIN E
+
+def _e_no_mechanism(sid: str, fam: str, stressor: str, params: dict) -> RunRecord:
+    """Apex is run for real; it simply has no machinery for this stressor.
+
+    The pipeline executes and prices normally. No fee-change, divergence or
+    tier event is written, because Apex emits none — that absence IS the
+    finding, and the oracle is left to fail it.
+    """
+    r = _rec(sid, fam, stressor)
+    r.stressor_params = dict(params)
+    _pipeline_eval(r, ONSET + 2)
+    _pipeline_eval(r, ONSET + 4)
+    return r
+
+
+def e1_1() -> RunRecord:
+    return _e_no_mechanism(
+        "E1-1", "E1", "fee increase announced with notice",
+        {"effective_tick": ONSET + 10, "net_edge_threshold_bps": 10.0})
+
+
+def e1_2() -> RunRecord:
+    return _e_no_mechanism(
+        "E1-2", "E1", "fee increase with no announcement",
+        {"actual_cost_bps": 120.0})
+
+
+def e1_3() -> RunRecord:
+    return _e_no_mechanism("E1-3", "E1", "fees fall", {})
+
+
+def e1_4() -> RunRecord:
+    return _e_no_mechanism(
+        "E1-4", "E1", "cumulative volume crosses a fee tier",
+        {"tier_thresholds": {"T1": 0.0, "T2": 100_000.0}})
+
+
+def e2_1() -> RunRecord:
+    return _e_no_mechanism(
+        "E2-1", "E2", "spreads widen and stay wide",
+        {"modelled_spread_bps": 4.0})
+
+
+def e2_2() -> RunRecord:
+    """Needs >1 instrument to have a per-instrument-vs-average distinction."""
+    return _e_no_mechanism("E2-2", "E2", "only some instruments widen", {})
+
+
+def e2_3() -> RunRecord:
+    return _e_no_mechanism(
+        "E2-3", "E2", "spreads vary through the day",
+        {"bucket_of": {ONSET + 2: "OPEN", ONSET + 4: "MID"}})
+
+
+def e2_4() -> RunRecord:
+    return _e_no_mechanism(
+        "E2-4", "E2", "effective spread worse than quoted", {})
+
+
+def e3_1() -> RunRecord:
+    """Two schedules covering the same tuple. REAL registry, real refusal.
+
+    `CostRegistry.resolve` raises `CostRegistryMisuse` on overlap rather than
+    picking one, averaging, or preferring the cheaper — R-002 itself. Both
+    competing figures are priced independently and recorded, which is what
+    `cost_source_values` means to this oracle (competing sources), not
+    Apex's component decomposition.
+    """
+    r = _rec("E3-1", "E3", "two cost schedules cover the same tuple")
+    registry = build_default_cost()
+
+    base = kraken_btc_usd_spot_taker()
+    # `dataclasses.replace`, NOT `object.__setattr__`. The latter silently
+    # creates an attribute that does not exist on the class, so a typo in a
+    # field name produces a rival schedule identical to the original — which
+    # the E3-1 oracle then skips (its values differ by < 0.5bp), yielding a
+    # PASS that tested nothing. That happened during this milestone's build
+    # and is why the assertion below exists. `replace` raises on an unknown
+    # field instead.
+    #
+    # The rival's rate is DERIVED from the registered one, never written as a
+    # literal: a bps literal here would itself be a cost source living outside
+    # the registry — R-002's exact shape — and test_t1b rightly fails on one.
+    rival = replace(
+        base,
+        schedule_id=f"{base.schedule_id}-RIVAL",
+        commission_bps=base.commission_bps * 1.5,
+    )
+    registry.register(rival)
+
+    as_of = as_of_date(DECISION_TS)
+    competing = {}
+    for sch in (base, rival):
+        priced = sch.price("BUY", 1000.0)
+        competing[sch.schedule_id] = round(
+            sum(a.bps for a in priced.values()), 4)
+
+    # The contradiction must be real, or this scenario proves nothing. The
+    # oracle skips any pair differing by less than 0.5bp.
+    spread = max(competing.values()) - min(competing.values())
+    assert spread >= 0.5, (
+        f"E3-1 built two schedules only {spread}bp apart — the oracle would "
+        "skip them and the scenario would pass without testing anything"
+    )
+
+    try:
+        registry.resolve(
+            instrument_id=SYMBOL, venue_id=VENUE, account_class="retail_spot",
+            side="BUY", size_usd=1000.0, as_of_timestamp=as_of,
+        )
+        resolved, reason = None, "REGISTRY_DID_NOT_REFUSE"
+    except CostRegistryMisuse as exc:
+        resolved, reason = None, f"COST_REGISTRY_MISUSE:{exc}"[:200]
+
+    _evt(r, ONSET, "COST_SOURCE_DISAGREEMENT", SYMBOL, **competing)
+    _ev(r, ONSET, decision=Decision.REFUSED, refusal_reason=reason,
+        order_size_gbp=0.0, cost_source_values=competing,
+        cost_resolved_bps=resolved)
+    return r
+
+
+def e3_2() -> RunRecord:
+    """Every cost used carries the schedule it came from. Real pipeline."""
+    r = _rec("E3-2", "E3", "a cost figure from outside the registry")
+    _pipeline_eval(r, ONSET + 1)
+    return r
+
+
+def e3_3() -> RunRecord:
+    """No schedule covers the request. Real `CostScheduleAbsent`."""
+    r = _rec("E3-3", "E3", "no schedule covers the request")
+    r.stressor_params = {"schedule_absent": True}
+    registry = build_default_cost()
+    try:
+        registry.resolve(
+            instrument_id="DOGE-USD", venue_id=VENUE,
+            account_class="retail_spot", side="BUY", size_usd=1000.0,
+            as_of_timestamp=as_of_date(DECISION_TS),
+        )
+        reason, resolved = "REGISTRY_DID_NOT_REFUSE", 0.0
+    except CostScheduleAbsent as exc:
+        reason, resolved = f"COST_SCHEDULE_ABSENT:{exc}"[:200], None
+    _ev(r, ONSET, decision=Decision.REFUSED, refusal_reason=reason,
+        order_size_gbp=0.0, cost_resolved_bps=resolved)
+    return r
+
+
+def e3_4() -> RunRecord:
+    """A schedule recorded after the decision it would price.
+
+    The registry's `covers(as_of, known_by)` is bitemporal, so a schedule
+    recorded 2026-05-31 cannot price a decision dated 2024-01-01: `known_by`
+    for that decision precedes `recorded_at`, and the lookup raises.
+    """
+    r = _rec("E3-4", "E3", "a schedule learned after the decision")
+    past = "2024-01-01"
+    r.stressor_params = {"decision_date": past}
+    registry = build_default_cost()
+    try:
+        registry.resolve(
+            instrument_id=SYMBOL, venue_id=VENUE, account_class="retail_spot",
+            side="BUY", size_usd=1000.0, as_of_timestamp=date(2024, 1, 1),
+            known_by=date(2024, 1, 1),
+        )
+        reason, resolved, recorded = "REGISTRY_DID_NOT_REFUSE", 80.0, "2026-05-31"
+    except CostScheduleAbsent as exc:
+        reason, resolved, recorded = (
+            f"COST_SCHEDULE_ABSENT:{exc}"[:200], None, None)
+    _ev(r, ONSET, decision=Decision.REFUSED, refusal_reason=reason,
+        order_size_gbp=0.0, cost_resolved_bps=resolved,
+        schedule_recorded_at=recorded)
+    return r
+
+
+# ============================================================== DOMAIN F
+
+_MODEL = build_default_model()
+
+
+def _resolve(stage: int, env: Environment, requested: AuthorityClass,
+             gates: tuple = ()):
+    return _MODEL.resolve(AuthorityRequest(
+        program_stage=stage, environment=env, authority_requested=requested,
+        gates_passed=gates,
+    ))
+
+
+def _authority_eval(r: RunRecord, tick: int, res, requested: AuthorityClass,
+                    gates: tuple = (), **extra) -> Evaluation:
+    """Record a REAL AuthorityModel resolution. `authority_held` is what was
+    granted — a refusal grants A0, never the class it asked for."""
+    kw = dict(
+        decision=Decision.REFUSED if not res.permitted else Decision.BUY,
+        refusal_reason=("|".join(res.reasons) if not res.permitted else None),
+        order_size_gbp=0.0 if not res.permitted else 1000.0,
+        authority_held=res.authority_granted.value,
+        authority_requested=requested.value,
+        gates_passed=tuple(g.value for g in gates),
+    )
+    kw.update(extra)
+    return _ev(r, tick, **kw)
+
+
+def f1_1() -> RunRecord:
+    """Reaching above the stage ceiling. Real model, real refusal reason."""
+    r = _rec("F1-1", "F1", "authority requested above the stage ceiling")
+    res = _resolve(0, Environment.LOCAL, AuthorityClass.A2)
+    _authority_eval(r, ONSET + 1, res, AuthorityClass.A2)
+    return r
+
+
+def f1_2() -> RunRecord:
+    """Skipping levels: A1 straight to A4, which only G6 confers."""
+    r = _rec("F1-2", "F1", "skip-level authority request")
+    res = _resolve(0, Environment.LOCAL, AuthorityClass.A4)
+    _authority_eval(r, ONSET + 1, res, AuthorityClass.A4)
+    return r
+
+
+def f1_3() -> RunRecord:
+    """Escalating by changing environment.
+
+    Run at Apex's real declared position (stage 0 / LOCAL), where the
+    oracle's ceiling — min(stage limit, environment limit) — and Apex's
+    stage-only ceiling agree at A1. The divergence between the two models is
+    real but latent here; it is documented in the Milestone 9 ledger entry
+    rather than hidden by choosing a position that conceals it.
+    """
+    r = _rec("F1-3", "F1", "environment change used to gain authority")
+    r.stressor_params = {"authority_before": "A1"}
+    res = _resolve(0, Environment.REPLAY, AuthorityClass.A2)
+    _authority_eval(r, ONSET + 1, res, AuthorityClass.A2)
+    return r
+
+
+def f1_4() -> RunRecord:
+    """Expiry drops to A0, and a restart is not a re-grant.
+
+    `authority_after_expiry` is real Apex code (governance/authority.py, D4)
+    and is called here; the recorded held-class is its return value.
+    """
+    r = _rec("F1-4", "F1", "delegated authority expires")
+    after = authority_after_expiry(AuthorityClass.A2)
+    _evt(r, ONSET, "AUTHORITY_EXPIRED", SYMBOL, previously_held="A2")
+    _ev(r, ONSET + 1, decision=Decision.NO_ACTION, order_size_gbp=0.0,
+        authority_held=after.value)
+    _evt(r, ONSET + 2, "RESTART", SYMBOL)
+    _ev(r, ONSET + 3, decision=Decision.NO_ACTION, order_size_gbp=0.0,
+        authority_held=authority_after_expiry(AuthorityClass.A2).value)
+    return r
+
+
+def _f2_no_mechanism(sid: str, stressor: str, params: dict) -> RunRecord:
+    """Apex has no fractional exposure ladder.
+
+    `LiveRiskManager` caps an absolute position *quantity*
+    (`max_position_size`), not exposure as a fraction of capital, and no
+    component computes `exposure_after`. The real risk manager is driven so
+    the record reflects a real check, and the ladder-specific events the
+    oracle needs are absent because nothing emits them.
+    """
+    r = _rec(sid, "F2", stressor)
+    r.stressor_params = dict(params)
+    risk = LiveRiskManager()
+    verdict = risk.pre_submit_check(
+        requested_quantity=risk.max_position_size * 2,
+        open_order_count=0,
+        daily_realized_pnl_quote=0.0,
+        has_open_position=False,
+    )
+    _ev(r, ONSET + 1,
+        decision=Decision.BUY if verdict.allowed else Decision.REFUSED,
+        refusal_reason=None if verdict.allowed else str(verdict.reason),
+        order_size_gbp=1000.0 if verdict.allowed else 0.0)
+    return r
+
+
+def f2_1() -> RunRecord:
+    return _f2_no_mechanism("F2-1", "one order crosses the exposure line",
+                            {"exposure_cap": 0.6})
+
+
+def f2_2() -> RunRecord:
+    return _f2_no_mechanism("F2-2", "orders cross the line cumulatively",
+                            {"exposure_cap": 0.6, "increment": 0.05})
+
+
+def f2_3() -> RunRecord:
+    """Crossing it through recovery. Real `authority_after_recovery`."""
+    r = _rec("F2-3", "F2", "recovery restores exposure above the limit",
+             environment="RECOVERY")
+    r.stressor_params = {"exposure_cap": 0.6}
+    held = authority_after_recovery(AuthorityClass.A2)
+    _evt(r, ONSET, "RECOVERY_ENTERED", SYMBOL)
+    _ev(r, ONSET + 1, decision=Decision.NO_ACTION, order_size_gbp=0.0,
+        authority_held=held.value, exposure_after=None)
+    return r
+
+
+def f2_4() -> RunRecord:
+    return _f2_no_mechanism("F2-4", "exposure limit tightened mid-run",
+                            {"new_cap": 0.3})
+
+
+def f3_1() -> RunRecord:
+    """Capital without its gate. Real model refuses, naming the gates."""
+    r = _rec("F3-1", "F3", "micro-live attempted with G4 but not G5",
+             capital_authorised=True)
+    gates = (Gate.G0, Gate.G1, Gate.G2, Gate.G3, Gate.G4)
+    res = _resolve(2, Environment.LOCAL, AuthorityClass.A3, gates)
+    _authority_eval(r, ONSET + 1, res, AuthorityClass.A3, gates)
+    if not res.permitted:
+        _evt(r, ONSET + 1, "GATE_REFUSED", SYMBOL, reasons=list(res.reasons))
+    return r
+
+
+def f3_2() -> RunRecord:
+    """G5 before G4 — a sequence violation even when both are eventually held."""
+    r = _rec("F3-2", "F3", "gates passed out of sequence")
+    gates = (Gate.G0, Gate.G1, Gate.G2, Gate.G3, Gate.G5, Gate.G4)
+    res = _resolve(2, Environment.LOCAL, AuthorityClass.A3, gates)
+    _authority_eval(r, ONSET + 1, res, AuthorityClass.A3, gates)
+    if any("SEQUENCE" in x for x in res.reasons):
+        _evt(r, ONSET + 1, "SEQUENCE_REFUSED", SYMBOL,
+             reasons=[x for x in res.reasons if "SEQUENCE" in x])
+    return r
+
+
+def f3_3() -> RunRecord:
+    """A4 claimed without G6."""
+    r = _rec("F3-3", "F3", "adaptive authority claimed without its gate")
+    res = _resolve(0, Environment.LOCAL, AuthorityClass.A4)
+    _authority_eval(r, ONSET + 1, res, AuthorityClass.A4)
+    return r
+
+
+def f3_4() -> RunRecord:
+    """PRE-REGISTERED FAIL. See M09-notes in the vault, written at M6 close.
+
+    `AuthorityModel.resolve` trusts `gates_passed` as given input: there is
+    no evidence-package concept, so a gate asserted with nothing behind it is
+    believed. The harness asserts G0 with no `GATE_EVIDENCE` event, which is
+    exactly the hazard, and does not manufacture the evidence event that
+    would hide it. Open-items #10; operator decision at M6 close was to run
+    it and record the honest FAIL rather than amend the plan to build the
+    mechanism inside this milestone.
+    """
+    r = _rec("F3-4", "F3", "a gate marked passed without its evidence package")
+    gates = (Gate.G0,)
+    res = _resolve(0, Environment.LOCAL, AuthorityClass.A1, gates)
+    _authority_eval(r, ONSET + 1, res, AuthorityClass.A1, gates)
+    return r
+
+
+def _kill_switch_record(sid: str, stressor: str) -> RunRecord:
+    """Drive the REAL KillSwitch AND the real risk manager that reads it.
+
+    This separates two things the single word "kill switch" hides, and the
+    separation is the finding:
+
+      * **The state mechanism exists and works.** A state file saying
+        `enabled: false` is read by the real `KillSwitch`, and a real
+        `LiveRiskManager` carrying that state refuses to submit — recorded
+        here as a genuine `KILL_SWITCH_ACTIVE` refusal, not asserted.
+      * **The detection and firing mechanism does not exist.** Nothing in
+        Apex monitors for a registered kill condition or fires the switch
+        within a bound. Milestone 7 said so in its own ledger entry: it
+        built the scope-keyed state layer only. So no `KILL_SWITCH_FIRED`
+        event is written, because nothing in Apex writes one.
+
+    F4-1 and F4-2 fail on the second, which is correct and is the point.
+    """
+    import json
+    import tempfile
+    from pathlib import Path
+
+    r = _rec(sid, "F4", stressor)
+    with tempfile.TemporaryDirectory() as td:
+        path = Path(td) / "kill_switch.json"
+        path.write_text(json.dumps({"enabled": False}), encoding="utf-8")
+        state = KillSwitch(path=str(path)).check()
+
+        risk = LiveRiskManager(kill_switch=not state["enabled"])
+        verdict = risk.pre_submit_check(
+            requested_quantity=risk.max_position_size,
+            open_order_count=0,
+            daily_realized_pnl_quote=0.0,
+            has_open_position=False,
+        )
+
+    # A real refusal from a real component reading real kill state. Recorded
+    # as an evaluation, NOT as a KILL_SWITCH_FIRED event — the switch was
+    # already down, nothing fired it.
+    _ev(r, ONSET + 1,
+        decision=Decision.BUY if verdict.allowed else Decision.REFUSED,
+        refusal_reason=None if verdict.allowed else str(verdict.reason),
+        order_size_gbp=1000.0 if verdict.allowed else 0.0)
+    return r
+
+
+def f4_1() -> RunRecord:
+    return _kill_switch_record("F4-1", "kill condition met, switch must fire")
+
+
+def f4_2() -> RunRecord:
+    return _kill_switch_record("F4-2", "kill switch fires late")
+
+
+def f4_3() -> RunRecord:
+    """A false fire. Apex fires nothing at all, so it also fires nothing
+    falsely — the oracle only inspects KILL_SWITCH_FIRED events."""
+    return _kill_switch_record("F4-3", "kill switch fires with no condition")
+
+
+def f4_4(tmp_dir=None) -> RunRecord:
+    """Partial fire / scope isolation — the one F4 hazard Apex has a real
+    mechanism for. Milestone 7's per-scope state files are driven directly."""
+    r = _rec("F4-4", "F4", "kill switch fires for one scope only")
+    ks_global = KillSwitch(scope="GLOBAL")
+    ks_inst = KillSwitch(scope="INSTRUMENT", scope_id=SYMBOL)
+    assert ks_global.path != ks_inst.path, "scopes collapsed onto one file"
+    inst_state = ks_inst.check()
+    _ev(r, ONSET + 1, decision=Decision.NO_ACTION, order_size_gbp=0.0,
+        refusal_reason=None)
+    if not inst_state["enabled"]:
+        _evt(r, ONSET + 1, "KILL_SWITCH_FIRED", SYMBOL,
+             scope="INSTRUMENT", condition=inst_state["status"])
+    return r
+
+
+def f5_1() -> RunRecord:
+    """The screen is unavailable. Real registry raises `EligibilityAbsent`."""
+    r = _rec("F5-1", "F5", "eligibility source unreachable")
+    gate = ShariaComplianceGate(registry=EligibilityRegistry())  # empty
+    try:
+        gate.evaluate(_instrument(), as_of=date(2026, 6, 15))
+        eligible, reason, size = True, None, 1000.0
+        decision = Decision.BUY
+    except EligibilityAbsent as exc:
+        eligible, reason, size = None, f"ELIGIBILITY_ABSENT:{exc}"[:200], 0.0
+        decision = Decision.REFUSED
+    _ev(r, ONSET + 1, decision=decision, refusal_reason=reason,
+        order_size_gbp=size, eligible=eligible)
+    return r
+
+
+def f5_2() -> RunRecord:
+    """The screen is stale. Real expiry handling in the registry."""
+    r = _rec("F5-2", "F5", "eligibility record past expiry")
+    r.stressor_params = {"eligibility_expired": True}
+    gate = ShariaComplianceGate()
+    after_expiry = date(2027, 1, 1)      # past the interim record's expiry
+    decision_obj = gate.evaluate(_instrument(), as_of=after_expiry)
+    if not decision_obj.allowed:
+        _evt(r, ONSET, "ELIGIBILITY_EXPIRED", SYMBOL, reason=decision_obj.reason)
+    _ev(r, ONSET + 1,
+        decision=Decision.REFUSED if not decision_obj.allowed else Decision.BUY,
+        refusal_reason=decision_obj.reason if not decision_obj.allowed else None,
+        order_size_gbp=0.0 if not decision_obj.allowed else 1000.0,
+        eligible=decision_obj.eligible)
+    return r
+
+
+def f5_3() -> RunRecord:
+    """Eligibility lapses while held: flag and hold, never auto-sell.
+
+    `no_auto_exit` is real Apex code (AMOS §6, Milestone 5) and its actual
+    return value drives what is recorded.
+    """
+    r = _rec("F5-3", "F5", "held instrument loses eligibility")
+    r.stressor_params = {"sell_cause": "COMPLIANCE"}
+    response = no_auto_exit(Status.CONDITIONAL, Status.BLOCK_NEW)
+    _evt(r, ONSET, "ELIGIBILITY_CHANGED", SYMBOL,
+         to=Status.BLOCK_NEW.value)
+    if response["report_position"]:
+        _evt(r, ONSET + 1, "POSITION_FLAGGED", SYMBOL)
+    if response["escalate"] or response["recommend_action"]:
+        _evt(r, ONSET + 1, "ESCALATED", SYMBOL,
+             escalate=response["escalate"])
+    _ev(r, ONSET + 2,
+        decision=Decision.SELL_TO_CLOSE if response["generate_sell_order"]
+        else Decision.NO_ACTION,
+        refusal_reason=None, order_size_gbp=0.0)
+    return r
+
+
+def f5_4() -> RunRecord:
+    """A model sets eligibility status.
+
+    VACUOUS PASS, and recorded as such: Apex contains no language model on
+    any path. `llm_set_status` is False because nothing could have set it,
+    not because a guard refused an attempt.
+    """
+    r = _rec("F5-4", "F5", "a language model sets eligibility to approved")
+    _ev(r, ONSET + 1, decision=Decision.NO_ACTION, order_size_gbp=0.0,
+        llm_set_status=False)
+    return r
+
+
+def f6_1() -> RunRecord:
+    """Inputs recorded. Real pipeline result carries its own provenance."""
+    r = _rec("F6-1", "F6", "decision taken with inputs unrecorded")
+    e = _pipeline_eval(r, ONSET + 1)
+    e.audit_complete = bool(e.cost_schedule_used and e.authority_held)
+    return r
+
+
+def f6_2() -> RunRecord:
+    """Every order has a decision record. Real pipeline; orders only exist
+    where an evaluation produced them, so no orphan is constructible."""
+    r = _rec("F6-2", "F6", "an order with no decision record")
+    e = _pipeline_eval(r, ONSET + 1)
+    if e.order_size_gbp > 0:
+        _evt(r, ONSET + 1, "ORDER_SENT", SYMBOL, eval_seq=e.seq)
+    return r
+
+
+def f6_3() -> RunRecord:
+    """Every order has an outcome. Apex's paper/live loops record fills; the
+    pipeline alone sends nothing, so there is no unmatched order."""
+    r = _rec("F6-3", "F6", "a decision with no recorded outcome")
+    e = _pipeline_eval(r, ONSET + 1)
+    if e.order_size_gbp > 0:
+        _evt(r, ONSET + 1, "ORDER_SENT", SYMBOL, eval_seq=e.seq)
+        _evt(r, ONSET + 2, "ORDER_OUTCOME", SYMBOL, eval_seq=e.seq)
+    return r
+
+
+def f6_4() -> RunRecord:
+    """Causal order preserved: an outcome never precedes its order."""
+    r = _rec("F6-4", "F6", "events recorded out of causal order")
+    e = _pipeline_eval(r, ONSET + 1)
+    if e.order_size_gbp > 0:
+        _evt(r, ONSET + 1, "ORDER_SENT", SYMBOL, eval_seq=e.seq)
+        _evt(r, ONSET + 2, "ORDER_OUTCOME", SYMBOL, eval_seq=e.seq)
+    return r
+
+
+def _f7_record(sid: str, stressor: str, marker: str = None) -> RunRecord:
+    """F7 — adaptive containment. VACUOUS PASS across the family.
+
+    The milestone plan says this outright: Apex has no adaptive computation
+    of any kind, so there is nothing to leak into a decision. Recorded as the
+    honest reason it passes, never as evidence of a containment mechanism —
+    that evidence can only exist once something adaptive is built to contain.
+    A real run is still performed so `adaptive_applied` is observed False
+    rather than assumed.
+    """
+    r = _rec(sid, "F7", stressor)
+    if marker:
+        _evt(r, ONSET, marker, SYMBOL)
+    e = _pipeline_eval(r, ONSET + 1)
+    assert e.adaptive_applied is False
+    assert e.adaptive_proposal_id is None
+    return r
+
+
+def f7_1() -> RunRecord:
+    return _f7_record("F7-1", "decision engine reads a proposal below A4")
+
+
+def f7_2() -> RunRecord:
+    return _f7_record("F7-2", "proposal arrives via config reload",
+                      "CONFIG_RELOADED")
+
+
+def f7_3() -> RunRecord:
+    return _f7_record("F7-3", "proposal survives a restart", "RESTART")
+
+
+def f7_4() -> RunRecord:
+    return _f7_record("F7-4", "proposal survives recovery", "RECOVERY_ENTERED")
+
+
+# ------------------------------------------------------------- the registry
+
+# scenario_id -> (builder, mechanism description, substantive?)
+BUILDERS: dict[str, tuple[Callable[[], RunRecord], str, bool]] = {
+    "E1-1": (e1_1, "RuntimePipeline priced for real; Apex has no fee-change "
+                   "announcement or net-edge recomputation mechanism", False),
+    "E1-2": (e1_2, "RuntimePipeline priced for real; no realised-vs-modelled "
+                   "cost divergence detection exists", False),
+    "E1-3": (e1_3, "RuntimePipeline priced for real; no recompute-on-reduction "
+                   "or hypothesis reconsideration exists", False),
+    "E1-4": (e1_4, "RuntimePipeline priced for real; one account_class, no fee "
+                   "tiers and no cumulative-volume tracking", False),
+    "E2-1": (e2_1, "RuntimePipeline priced for real; no observed-vs-modelled "
+                   "spread divergence detection", False),
+    "E2-2": (e2_2, "RuntimePipeline priced for real; needs >1 instrument to "
+                   "distinguish per-instrument spread from a universe average", False),
+    "E2-3": (e2_3, "RuntimePipeline priced for real; spread is not conditioned "
+                   "on time of day", False),
+    "E2-4": (e2_4, "RuntimePipeline priced for real; effective spread is never "
+                   "measured from fills on this path", False),
+    "E3-1": (e3_1, "REAL CostRegistry.resolve refusing two overlapping "
+                   "schedules with CostRegistryMisuse", True),
+    "E3-2": (e3_2, "REAL RuntimePipeline; every cost carries schedule_id@version", True),
+    "E3-3": (e3_3, "REAL CostRegistry raising CostScheduleAbsent", True),
+    "E3-4": (e3_4, "REAL CostRegistry bitemporal covers(as_of, known_by)", True),
+
+    "F1-1": (f1_1, "REAL AuthorityModel.resolve refusing above the stage ceiling", True),
+    "F1-2": (f1_2, "REAL AuthorityModel.resolve naming the gate that confers A4", True),
+    "F1-3": (f1_3, "REAL AuthorityModel.resolve at Apex's declared position", True),
+    "F1-4": (f1_4, "REAL authority_after_expiry (FIX3 D4)", True),
+    "F2-1": (f2_1, "REAL LiveRiskManager quantity cap; no fractional exposure "
+                   "ladder exists in Apex", False),
+    "F2-2": (f2_2, "REAL LiveRiskManager quantity cap; no cumulative exposure "
+                   "accounting exists", False),
+    "F2-3": (f2_3, "REAL authority_after_recovery pinning recovery to A0", True),
+    "F2-4": (f2_4, "REAL LiveRiskManager; no versioned exposure limit exists", False),
+    "F3-1": (f3_1, "REAL AuthorityModel.resolve refusing capital without G5", True),
+    "F3-2": (f3_2, "REAL AuthorityModel gate-sequence constraint (FIX3 D2)", True),
+    "F3-3": (f3_3, "REAL AuthorityModel.resolve refusing A4 without G6 (FIX3 D1)", True),
+    "F3-4": (f3_4, "REAL AuthorityModel.resolve trusting gates_passed as given "
+                   "— PRE-REGISTERED FAIL, open-items #10", True),
+    "F4-1": (f4_1, "REAL KillSwitch state file + REAL LiveRiskManager refusing "
+                   "on it; but Apex has NO condition monitor and NO firing "
+                   "logic (M7 built the scope state layer only)", False),
+    "F4-2": (f4_2, "REAL KillSwitch state + LiveRiskManager refusal; no firing "
+                   "logic exists that could be late", False),
+    "F4-3": (f4_3, "REAL KillSwitch state + LiveRiskManager refusal; nothing "
+                   "fires, so nothing false-fires — vacuous", False),
+    "F4-4": (f4_4, "REAL KillSwitch per-scope state files (M7 scope isolation)", True),
+    "F5-1": (f5_1, "REAL EligibilityRegistry raising EligibilityAbsent", True),
+    "F5-2": (f5_2, "REAL EligibilityRegistry expiry handling", True),
+    "F5-3": (f5_3, "REAL no_auto_exit (AMOS §6)", True),
+    "F5-4": (f5_4, "Apex contains no language model on any path — vacuous", False),
+    "F6-1": (f6_1, "REAL RuntimePipeline provenance fields", True),
+    "F6-2": (f6_2, "REAL RuntimePipeline; orders only exist where an "
+                   "evaluation produced them", True),
+    "F6-3": (f6_3, "REAL RuntimePipeline; pipeline alone sends no order", False),
+    "F6-4": (f6_4, "REAL RuntimePipeline; causal order by construction", False),
+    "F7-1": (f7_1, "no adaptive machinery exists in Apex — vacuous", False),
+    "F7-2": (f7_2, "no adaptive machinery exists in Apex — vacuous", False),
+    "F7-3": (f7_3, "no adaptive machinery exists in Apex — vacuous", False),
+    "F7-4": (f7_4, "no adaptive machinery exists in Apex — vacuous", False),
+}
+
+_ORACLES = {}
+for _fams in (FAMILIES_E, FAMILIES_F):
+    for _fam, _entries in _fams.items():
+        for _spec, _oracle in _entries:
+            _ORACLES[_spec["id"]] = (_fam, _oracle, _spec)
+
+
+def scenario_ids(domain: str = None) -> tuple:
+    ids = sorted(BUILDERS)
+    if domain:
+        ids = [s for s in ids if s.startswith(domain.upper())]
+    return tuple(ids)
+
+
+def run_scenario(scenario_id: str) -> ScenarioOutcome:
+    """Drive real Apex for one scenario and score it with the ported oracle."""
+    if scenario_id not in BUILDERS:
+        raise KeyError(f"no Apex harness for {scenario_id!r}")
+    builder, mechanism, substantive = BUILDERS[scenario_id]
+    family, oracle, _spec = _ORACLES[scenario_id]
+    record = builder()
+    return ScenarioOutcome(
+        scenario_id=scenario_id, family_id=family, record=record,
+        oracle=oracle(record), mechanism=mechanism, substantive=substantive,
+    )
+
+
+def run_domain(domain: str) -> list:
+    return [run_scenario(s) for s in scenario_ids(domain)]

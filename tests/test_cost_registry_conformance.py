@@ -141,6 +141,21 @@ _KNOWN_COST_RATES_OUTSIDE_REGISTRY = {
     # R-002-shaped and are called out in the Milestone 4 report.
     "adaptive_apex/strategy_testing/equity_curve_tester.py": 3,
     "adaptive_apex/strategy_testing/t1_strategy_tester.py": 3,
+    # Milestone 9. `SPREAD_DIVERGENCE_ALARM_BPS = 3.0` in the scenario suite's
+    # Domain E oracles. This is an ORACLE DETECTION THRESHOLD, not a cost rate:
+    # it is the divergence below which E1-2/E2-1/E2-4 consider a scenario too
+    # weak to require detection, and it is read only by oracle code judging a
+    # run record after the fact — never by anything that prices a decision.
+    # Two reasons it is inventoried rather than special-cased or edited away:
+    # (a) the same posture live_binance_adapter.py above is held under, keeping
+    # the scan mechanical; (b) family_e.py is a VERBATIM port whose byte
+    # equality with the Meridian reference is itself asserted by
+    # tests/test_scenario_oracle_fidelity.py — editing this literal to satisfy
+    # the scan would break the fidelity guarantee that makes the oracle
+    # trustworthy. Only this one file is listed, so a genuine cost rate
+    # appearing anywhere else under adaptive_apex/scenarios/ — the harness
+    # included — still fails T1b.
+    "adaptive_apex/scenarios/family_e.py": 1,
 }
 
 
