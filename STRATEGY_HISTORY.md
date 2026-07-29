@@ -465,6 +465,24 @@ or otherwise — until a locatable, dated multiple-comparisons contract replaces
 If the source document is later found, this correction should be revisited against its
 actual text, not reversed on the strength of the claim alone.
 
+### Second correction to §16, appended 2026-07-29
+
+The prior correction's claim that the k=20/null-model/control parameters were "not
+locatable in any workbook sheet" is **factually wrong**. They exist verbatim in the
+Strategy scorecard sheet's **W1 cell comment**, owner-signed 2026-07-21, referencing
+"locked decision 8 / defect 5.6." That "not locatable" language is **struck**; the
+parameters are real and dated.
+
+However, read in full, W1's contract validates the **screening panel's own ranking
+accuracy** against a random-shuffle null (k=20 as a grading checkpoint on the pre-screen
+itself, not a scoring rule for an individual candidate) — a materially different
+function from §6's KC1–KC5, which judge a **tested candidate's own measured performance
+net of cost**. The two are complementary, not substitutable. **W1 does not supersede §6**
+— not for the reason originally given (unlocatable), and not for the reason now available
+(the two govern different questions). §6 remains the sole governing kill-criteria
+authority for any tested candidate. No change to open items #20 or #24 — both rest on
+this conclusion, which stands.
+
 ---
 
 ## 17. Sequencing constraint — wave 1 is not runnable at current scope
