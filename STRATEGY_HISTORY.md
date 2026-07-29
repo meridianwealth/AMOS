@@ -197,21 +197,19 @@ test, the eyeballed 2023–2026 window produced a tie (3.44 vs 3.43) — that ou
 
 ## 6. Pre-Committed Kill Criteria — *[ PROPOSED: ratify or adjust before freeze ]*
 
-Any single criterion failing kills v4. Thresholds are proposed defaults; Meridian ratifies.
+§6 ratified and generalized, 29/07/2026. Operator (Hussain) ratifies the thresholds below as proposed, with the original v4/ETH-specific wording replaced by general terms so this section governs any future candidate and validator asset without requiring a rewrite each time. Original v4/ETH text preserved above for the record; this entry is the governing version going forward.
 
-- **KC1 (primary, Phase 1 / ETH):** net of cost, v4 return-per-maxDD must be **≥ 1.25 ×**
-  buy-and-hold's. Within ±25% or below = **FAIL** (a tie is a fail).
-- **KC2 (raw-return floor):** v4 net total return must be **≥ 50%** of B&H net total return.
-  Guards against a flattering ratio built on a trivial absolute return.
-- **KC3 (single-episode robustness):** remove the single largest drawdown-avoidance episode;
-  if v4's return-per-maxDD then falls below B&H's, **FAIL** — the result was path-luck, not a
-  repeatable property.
-- **KC4 (multiple-comparisons haircut):** v4 is attempt #4+. The KC1 margin must survive a
-  deflation adjustment for the number of rules tried (deflated-Sharpe-style). If it only
-  clears the naive bar, **FAIL**. See §7.
-- **KC5 (cross-asset, Phase 2):** v4 must clear KC1 on a **majority** of qualifying
-  crash-inclusive coins, with correlated coins down-weighted as fewer than one independent
-  vote each. Failure to replicate = **FAIL**.
+- **KC1** (primary, Phase 1): net of cost, the candidate's return-per-maxDD must be ≥ 1.25× the buy-and-hold comparator's, on whichever asset serves as that phase's validator. Within ±25% or below = FAIL (a tie is a fail).
+ 
+- **KC2** (raw-return floor): the candidate's net total return must be ≥ 50% of the comparator's net total return.
+
+- **KC3** (single-episode robustness): remove the single largest drawdown-avoidance episode; if the candidate's return-per-maxDD then falls below the comparator's, FAIL.
+
+- **KC4** (multiple-comparisons haircut): the KC1 margin must survive deflation for the number of ideas tried so far (§7's ledger count, never reset). Clearing only the naive bar = FAIL.
+
+- **KC5** (cross-asset, Phase 2): the candidate must clear KC1 on a majority of qualifying crash-inclusive assets, with correlated assets down-weighted as fewer than one independent vote each.
+
+Applies to the next candidate the library queue surfaces, and every one after it — not to v4 specifically, which is withdrawn and will not be tested against these criteria.
 
 ---
 
@@ -417,8 +415,8 @@ Revised ledger:
 anyway. Ratify one or the other; do not leave it ambiguous, because the next candidate's
 deflation bar depends on the answer.
 
-> Ratified by: ______________  Date: ____________
-> Treatment chosen:  ☐ v4 consumes no comparison   ☐ v4 counts as a comparison
+> Ratified by: Hussain  Date: 29/07/2026
+> Treatment chosen:  ☑ v4 consumes no comparison
 
 ---
 
@@ -441,6 +439,31 @@ pre-registered.
 before measurement, clean held-out validation only, measured costs from config, no
 re-implementation in throwaway scripts, and the ban on *"if we had used 45 instead"*
 reasoning.
+
+### Correction to §16, appended 29/07/2026 — the governing contract's cited parameters could not be located
+
+The text above states the library's grading contract *"supersedes the KC1–KC5 structure in
+§6 above... its own multiple-comparisons treatment, which is stricter and already
+pre-registered,"* citing k=20, null = random-shuffle ordering, and control rate 10%.
+
+On inspection: **control rate 10% is independently confirmed** — the Strategy scorecard's
+`control_flag` column and its README (row 81, col 23) both describe a seeded 10% draw of
+rejects sent to backtest as controls, and MAF01's own row shows this mechanism executed
+(seed 20260721). **The k=20 and null-model parameters are not locatable in any workbook
+sheet**, and the document referred to as their source (the workbook's README calls it "the
+Bible," v1.7) could not be found.
+
+A pre-registration that cannot be produced carries no more weight than no pre-registration —
+the whole reason §6's KC1–KC5 are load-bearing in this programme is that they exist in
+writing, dated, before any result. **§16 is therefore corrected: the library's control-flag
+mechanism is a real, demonstrated safeguard against meta-survivorship bias and may inform
+future candidate screening. It does not supersede §6.** §6's KC1–KC5 (ratified and
+generalized above) remain the only pre-registered kill criteria in this programme that can
+be shown to have existed before any result, and govern any future candidate — library-sourced
+or otherwise — until a locatable, dated multiple-comparisons contract replaces them.
+
+If the source document is later found, this correction should be revisited against its
+actual text, not reversed on the strength of the claim alone.
 
 ---
 
@@ -476,11 +499,15 @@ methods, one conclusion.
 The §12 freeze block is **void** — it gated v4, which is withdrawn. Replaced by:
 
 - [x] **v4 withdrawn** (§13) — date: 2026-07-28
-- [ ] **Multiple-comparisons treatment ratified** (§15) — date: ____________
-- [ ] **Library grading contract adopted as governing** (§16) — date: ____________
+- [x] **Multiple-comparisons treatment ratified** (§15) — date: 29/07/2026
+- [x] **§16 corrected — does not supersede §6** (governing contract's cited parameters not
+      locatable; control-flag mechanism confirmed but does not on its own supersede §6; see
+      correction appended to §16 above) — date: 29/07/2026
+- [x] **§6 ratified and generalized** — KC1–KC5 confirmed as the sole governing,
+      pre-registered kill-criteria authority for any future candidate — date: 29/07/2026
 - [ ] **Module 1 complete** — 64 family disputes ruled, R and V recomputed — date: __________
 - [ ] **Module 3 complete** — market data system spec signed, data validated — date: __________
 
-No backtest of any library candidate begins until the last three are signed. Until then the
+No backtest of any library candidate begins until the last two are signed. Until then the
 strategy programme status is **AWAITING DATA INFRASTRUCTURE**, which is a real state, not a
 stall: nothing in the Stage-1 governance build depends on it.
