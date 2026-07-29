@@ -2369,3 +2369,51 @@ the plan describes: there is no v4 to test, no KC1–KC5 verdict to reach, and
 candidate selection has moved to the library's pre-registered queue.
 
 Status: **SUPERSEDED — v4 withdrawn pre-test; programme AWAITING DATA INFRASTRUCTURE**
+
+## Milestone 13 — addendum 2: the stale-file failure mode is closed
+Date: 2026-07-29
+
+Baseline suite: 564/564 passed
+Final suite:    564/564 passed — no code was written
+
+Short entry, recording one state change rather than new work.
+
+**`STRATEGY_HISTORY.md` is now committed** — `a36fb36`, "Decision Record 01:
+v4 withdrawn pre-test; library adopted as selection process". This closes the
+failure mode addendum 1 described: while the file sat modified-but-uncommitted
+in the main checkout, it was structurally invisible to this isolated worktree,
+which is how Milestone 13 came to be assessed against a stale 193-line copy of
+a 486-line document.
+
+Verified after committing:
+  - main checkout and worktree both hold **486 lines, identical blob
+    `510cb3d3f963`**, both at HEAD `a36fb36`; `git log --all --not master`
+    empty; 564/564 from the main checkout.
+  - **Append-only respected: 299 insertions, 7 deletions.** Every deletion is
+    superseded text corrected in place — the `DRAFT` status line, the §4
+    heading, its four `_[ answer ]_` placeholders, and the §12 trailer. No
+    wholesale rewrite.
+  - Staged that file **alone**; the four modified `artifacts/paper/*.jsonl`
+    were deliberately left unstaged.
+
+**One deliberate deviation, recorded rather than left to be noticed.** This
+commit carries **no `Co-Authored-By: Claude` trailer**, unlike every other
+commit in this session. The content is the operator's, with the §4 mechanism
+material transcribed from the Strategy Library's five-judge blind panel. §4's
+authorship rule — *"this section is not Claude's to fill; a Claude-proposed
+hypothesis was the documented mistake in v2"* — is the substantive point of the
+record, so stamping a Claude co-author trailer on the commit that lands those
+answers would misattribute provenance on exactly the axis the document exists
+to protect. The commit message states this explicitly in place of the trailer.
+
+**Milestone 13's status is unchanged by this:** still **SUPERSEDED — v4
+withdrawn pre-test; programme AWAITING DATA INFRASTRUCTURE**. Committing the
+record does not sign §18's three outstanding boxes, and nothing about the gate
+has moved.
+
+Open questions raised for the person:
+  - Unchanged from addendum 1: §15 ratification, §16 adoption, Modules 1 and 3
+    (open item #24). The "consider committing `STRATEGY_HISTORY.md`" question
+    is now closed.
+
+Status: **SUPERSEDED — v4 withdrawn pre-test; programme AWAITING DATA INFRASTRUCTURE**
