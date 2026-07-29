@@ -2417,3 +2417,69 @@ Open questions raised for the person:
     is now closed.
 
 Status: **SUPERSEDED — v4 withdrawn pre-test; programme AWAITING DATA INFRASTRUCTURE**
+
+## Milestone 13 — addendum 3: Gate 2 re-checked against the committed document
+Date: 2026-07-29
+
+Baseline suite: 564/564 passed
+Final suite:    564/564 passed — no code was written
+
+Re-checked the four input preconditions (open items #20–#23) now that
+`STRATEGY_HISTORY.md` is committed and readable from this tree.
+
+**All four measured facts still hold** — re-measured against the code and data,
+not recalled:
+  - `CostRegistry.resolve('ETH-USD')` → `CostScheduleAbsent`
+  - `EligibilityRegistry.resolve('ETH-USD')` → `EligibilityAbsent`
+  - no ETH series in `data/`
+  - `BTCUSDT_1d_full.csv`: **November 2025 still 0 bars**, against 31 in
+    October and 31 in December
+
+**But the re-check found the citations were wrong, and one piece of guidance
+was actively harmful.**
+
+**1. §8 lapsed with v4, and three of the four rows were anchored to it.**
+§16's remain-in-force list is **§§2, 5, 9, 10 and 11**. **§8 (Data Plan) is
+not in it.** It was part of the v4 pre-registration and went with it. Rows
+#21, #22 and #23 all cited §8 as their governing authority; those citations
+are void. Consequences, per row:
+  - **#21** — the Sharia-screening requirement survives on other authority
+    (AMOS's rule, M5's registry design, item #1's appointment), but §8 is no
+    longer what compels it. Re-anchored; finding unchanged.
+  - **#22** — the lapse removes both the Binance-daily-spot specification
+    **and ETH's designation as Phase 1 validator**. **Nothing now nominates
+    ETH specifically.** The item survives as a general data-readiness gap, not
+    an ETH one.
+  - **#23** — the measured defect is unaffected; the authority shifts from
+    §8's integrity gate to **Module 3's gap and split conventions**.
+  - **#20** — did not cite §8, so unaffected by the lapse. Its §5/§11 anchors
+    **survive** (§16 carries them forward, glossed *"measured costs from
+    config"*). Its **KC1/KC2 reference is superseded** though, since §16
+    replaces KC1–KC5 for library-sourced candidates. The requirement stands on
+    §5/§11 alone.
+
+**2. #22's sequencing was inverted, and the original guidance would have
+caused a discipline breach.** §17 requires Module 3 to pre-register symbols,
+venue, granularity, windows and gap/split conventions ***before any fetch***.
+The item originally read *"can be done immediately and in parallel"*.
+**Acquiring ETH data ahead of Module 3 would breach exactly the discipline
+Module 3 exists to impose** — pre-registration before fetch. The row now says
+this item must **not** be actioned early. Had the earlier advice been followed,
+the data would have been fetched before the spec that was supposed to
+constrain it.
+
+All four rows annotated in place with dated notes; original text preserved in
+every case, appended to rather than overwritten, and verified as such.
+
+**What this does not change:** none of it signs any of §18's three outstanding
+boxes, and Milestone 13's status is unchanged.
+
+Open questions raised for the person:
+  - **Is ETH still the right asset at all?** §8 named it Phase 1 validator and
+    §8 is void; §17's wave-1 breakdown is 19 of 20 non-crypto, with the single
+    crypto entry carrying an intraday/multi-venue data gate. Items #20–#22 are
+    currently held open against "any future crypto-asset candidate on Kraken",
+    which may prove to be none. Worth deciding whether they stay open, or close
+    pending Module 3 naming its symbols.
+
+Status: **SUPERSEDED — v4 withdrawn pre-test; programme AWAITING DATA INFRASTRUCTURE**
