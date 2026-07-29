@@ -2160,3 +2160,98 @@ Open questions raised for the person:
     failing — open items #10 and #18 remain the route to that.
 
 Status: READY FOR NEXT MILESTONE
+
+## Milestone 13 — v4 strategy pre-registration and testing
+Date: 2026-07-29
+
+Baseline suite (before this milestone): 564/564 passed
+Final suite (after this milestone):     564/564 passed — **no code was written**
+
+**Status: BLOCKED. No strategy work was started, and none should have been.**
+
+This milestone's single explicit gate is unsigned, and its own governing
+document says so in its own words. `STRATEGY_HISTORY.md` line 3 reads
+**"Status: DRAFT — not frozen"**, and line 8: *"The document is not frozen —
+and **v4 is not eligible to test** — until both are done (see freeze block,
+§12)."*
+
+Verified directly rather than taken from the plan:
+
+  1. **§12 freeze block — all three boxes unchecked, all dates blank:**
+     `[ ] Rule frozen (§2)`, `[ ] Mechanism & counterparty committed by
+     Meridian (§4)`, `[ ] Kill thresholds ratified (§6)`.
+  2. **§4 (Mechanism & Counterparty) is empty** — four questions, each
+     carrying a bare `> _[ answer ]_` placeholder: Q1 mechanism, Q2
+     counterparty, Q3 crowding, Q4 mechanism-level falsification.
+  3. **§6's kill criteria KC1–KC5 remain "PROPOSED: ratify or adjust before
+     freeze"** — thresholds exist as defaults, ratification does not.
+
+**Why §4 was not filled in, explicitly.** The section's own preamble states:
+*"this section is not Claude's to fill. **A Claude-proposed hypothesis was the
+documented mistake in v2.** A blank or a hand-wave here means v4 is not ready
+to test."* The milestone plan restates it as build step 1 — *"Wait for the
+operator, not the planner"* — and CLAUDE.md's standing rules say governance
+decisions are not the developer's. Filling those four answers would have
+produced a testable-looking document and repeated the exact error v4 exists to
+avoid. There is no "stated default" to implement here, because a default
+mechanism story is precisely the defect.
+
+**A second finding, and it is the useful part of this entry: signing the
+freeze block would NOT unblock the milestone.** The plan states *"everything
+else in it is mechanical once that's signed."* **That is not true**, verified
+against the code and data:
+
+  - **ETH cannot be costed.** `CostRegistry.resolve()` for `ETH-USD` raises
+    `CostScheduleAbsent`; the registry holds exactly one schedule, BTC-USD at
+    Kraken. §5's benchmark and KC1/KC2 are all **net of cost**, and §11
+    requires backtests to run through Apex on the centralised cost model. So
+    Phase 1's ETH validation cannot produce a net-of-cost number at all.
+  - **ETH is not Sharia-screened.** `EligibilityRegistry.resolve()` for
+    `ETH-USD` raises `EligibilityAbsent` — correctly, by Milestone 5's design
+    that absence of a record is never eligibility. §8 requires Meridian to
+    screen the universe *before* it is used.
+  - **There is no ETH price data.** `data/` contains BTC series only
+    (`BTCUSDT_1d_full.csv`, `BTCUSDT03.csv`, `btc_1m_march.csv`,
+    `April_kraken.csv`, `bars.csv`). §8 specifies Binance daily spot OHLCV,
+    BTC/ETH from 2017.
+  - **The BTC archive fails §8's own integrity gate.** Measured:
+    `BTCUSDT_1d_full.csv` spans 2017-08-17 → 2026-05-31, 3180 bars, with
+    **exactly one interior gap — 2025-10-31 to 2025-12-01, the whole of
+    November 2025 missing (0 bars, against 31 in each neighbouring month).**
+    §8 names this specific repair as a precondition ("re-pull the missing
+    Nov-2025 month") and states "a series that fails integrity is not used".
+
+  The implementation surface itself is ready — `strategy/base.py` and the
+  strategy interface exist, and the Milestone 4 cost registry is wired — so
+  the "mechanical" claim holds for *code*. It fails on *inputs*.
+
+Files touched:
+  - None. `alpha/`, `strategy/` and `strategy_testing/`'s active-strategy path
+    remain closed, per CLAUDE.md's standing rule that they stay shut until
+    this milestone — which has not started, because it cannot.
+
+New tests added: none. The suite is unchanged at 564/564.
+
+Scenario codes named in this milestone's Definition of Done:
+  - None reached. The DoD's concrete deliverable is "a dated, signed freeze
+    block and a final KC1–KC5 verdict, recorded either way" — neither exists,
+    and neither can until the gate is signed. Domain H and the K-family
+    prediction-scoring scenarios continue to have no real trading decisions to
+    score, exactly as Milestones 9–11 recorded.
+
+Deviations from the plan:
+  - **None, and that is the point.** The plan's build step 1 is a wait
+    instruction. Executing steps 2–4 anyway would have been the deviation.
+
+Open questions raised for the person — **all four are actionable now:**
+  1. **§4's four questions** (mechanism, counterparty, crowding, mechanism-level
+     falsification) — Meridian's to answer. Open item #2.
+  2. **§6's KC1–KC5** — ratify or adjust the proposed thresholds. Open item #2.
+  3. **§12** — sign and date all three boxes.
+  4. **The ETH readiness gap** — an ETH fee schedule (a *measured* figure, not
+     an invented one; relates to open items #3 and #8), an ETH Sharia screen
+     (relates to open item #1's appointment), ETH price data, and the Nov-2025
+     BTC repair. **Logged as open item #20**, because none of it is implied by
+     the freeze block and all of it is needed before Phase 1 can run.
+
+Status: **BLOCKED**
