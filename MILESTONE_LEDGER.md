@@ -2269,3 +2269,103 @@ Open questions raised for the person — **all four are actionable now:**
      repair (Engineering, not gated on the freeze block at all).
 
 Status: **BLOCKED**
+
+## Milestone 13 — addendum: the entry above was written against a stale document
+Date: 2026-07-29
+
+Baseline suite: 564/564 passed
+Final suite:    564/564 passed — **no code was written, in this addendum or the entry above**
+
+**The Milestone 13 entry above is materially wrong, and this corrects it.**
+It is not retracted — the standing rule is correct in place, never rewrite —
+but it should not be read without this.
+
+**The process failure, first, because it will recur.** This session works in
+an isolated git worktree (`.claude/worktrees/m0-ledger`). `STRATEGY_HISTORY.md`
+had been **substantially rewritten in the main checkout and left uncommitted**.
+A worktree cannot see uncommitted changes in another tree, so it held the
+committed 193-line version while the real file was 486 lines. I read the stale
+copy and did not run `git status` on it before treating it as current.
+
+| | What I read | Reality |
+|---|---|---|
+| Lines | 193 | 486 |
+| Status | "DRAFT — not frozen" | **"SUPERSEDED — v4 withdrawn pre-test 2026-07-28"** |
+| §4 | four empty `_[ answer ]_` | **ANSWERED 2026-07-28 from the Strategy Library** |
+| Freeze block | §12, three unchecked | §12 **VOID**; replaced by §18 |
+
+**The lesson, generalised:** worktree isolation protects the user's working
+copy, and the price is that any uncommitted file in the main checkout is
+invisible here. Any future milestone that reads a governance document must
+check `git status` on it in the **main checkout** before treating it as
+current. Two milestones' worth of verification discipline was aimed at commit
+hashes and merge state, and none of it would have caught this, because the
+file was never committed at all.
+
+**What the record should say instead.**
+
+  - **v4 is WITHDRAWN pre-test, not blocked.** Decision Record 01,
+    `STRATEGY_HISTORY.md` §13, dated 2026-07-28. §13's own framing:
+    *"WITHDRAWN, not killed"* — killed means tested and failed; withdrawn
+    means refuted at the mechanism level before any clean validation data was
+    touched.
+  - **§4 was answered, and the answers are the withdrawal reason.** §14
+    records the sequence explicitly as *question → answer → withdrawal, not
+    withdrawal → justification*, and the material came from the library's
+    five blind judges, not from Claude — satisfying the §4 authorship rule
+    that my earlier entry was worried about. Q3 (crowding) is the decisive
+    one: *"no satisfactory answer exists"*, novelty 0.04–0.25.
+  - **This is the pre-registration working exactly as designed.** A hypothesis
+    was specified, its mechanism was interrogated by an independent panel, and
+    it died before consuming clean data. The plan's own DoD anticipated this:
+    *"a killed v4 is exactly as valid an outcome as a promoted one."*
+  - **§12's freeze block is void and §18 replaces it** — 1 of 5 signed:
+    `[x]` v4 withdrawn (2026-07-28); `[ ]` multiple-comparisons treatment
+    (§15); `[ ]` library grading contract adopted (§16); `[ ]` Module 1;
+    `[ ]` Module 3.
+  - **§16 supersedes KC1–KC5** for library-sourced candidates — §6 was written
+    for one candidate tested alone; the library tests a queue under a stricter,
+    already-pre-registered multiple-comparisons treatment.
+  - **Programme status is AWAITING DATA INFRASTRUCTURE**, which §18 calls
+    *"a real state, not a stall: nothing in the Stage-1 governance build
+    depends on it"* — consistent with everything M0–M12 built.
+
+**One claim in §17 was independently verifiable, and it checks out exactly.**
+§17 states that the library's screening *"independently confirms the Milestone
+0 finding"* — that BTC-USD alone gives effective breadth 1.00 and needs
+roughly 30 years of evidence at Sharpe 0.3. Checked against this ledger's own
+Milestone 0 entry: **effective breadth structurally forced to 1.00 (n=1),
+years-to-evidence 67.7 / 30.1 / 10.8 / 4.2 at Sharpe 0.2 / 0.3 / 0.5 / 0.8.**
+30.1 at Sharpe 0.3. The two methods — a correlation-breadth measurement and a
+244-strategy blind screen — agree, having shared no inputs. §17's *"Two
+methods, one conclusion"* is a real convergence, not a rhetorical one.
+
+**What survives from the entry above, and what does not.**
+  - **Survives:** the four measured input findings — ETH uncostable
+    (`CostScheduleAbsent`), ETH unscreened (`EligibilityAbsent`), no ETH data
+    in the repo, and the BTC archive's missing November 2025 (exactly one
+    interior gap, 2025-10-31 to 2025-12-01, 0 bars against 31 either side).
+    All four were measured against the code and data, not read from the
+    document, so the stale copy did not affect them. §17 independently reaches
+    the same conclusion about data being the binding constraint.
+  - **Does not survive:** their framing. #20–#22 were scoped to *"M13 Phase 1
+    ETH validation"*, a trigger that no longer exists. **Re-targeted
+    2026-07-29** to "any future crypto-asset candidate on Kraken, whenever
+    library wave selection surfaces one" — deliberately *not* narrowed to
+    Module 3, because §17's own wave-1 data (19 of 20 non-crypto; the single
+    crypto entry carrying an intraday/multi-venue data gate) does not support
+    assuming ETH is next. All three also now record that they are
+    **co-blocked by item #9**, the venue-identity invariant: data readiness is
+    not wireability while nothing cross-checks `instrument.venue` against
+    `market_event['venue']`. **#23 is unchanged** — it was never gated on the
+    freeze block and is unaffected by the withdrawal.
+  - **Added: open item #24**, tracking §18's three outstanding signatures as a
+    pointer to the authoritative §18 block rather than a restatement of it, so
+    the two cannot drift.
+
+**Revised status.** The earlier entry's **BLOCKED** was right that no work
+should proceed and wrong about why. M13's subject no longer exists in the form
+the plan describes: there is no v4 to test, no KC1–KC5 verdict to reach, and
+candidate selection has moved to the library's pre-registered queue.
+
+Status: **SUPERSEDED — v4 withdrawn pre-test; programme AWAITING DATA INFRASTRUCTURE**
