@@ -524,6 +524,12 @@ The §12 freeze block is **void** — it gated v4, which is withdrawn. Replaced 
 - [x] **§6 ratified and generalized** — KC1–KC5 confirmed as the sole governing,
       pre-registered kill-criteria authority for any future candidate — date: 29/07/2026
 - [ ] **Module 1 complete** — 64 family disputes ruled, R and V recomputed — date: __________
+- [x] **Module 1 complete — CORRECTED WORDING, 2026-07-29** — 64 family disputes ruled
+      (20 reclassified · S047 held · 43 unchanged), **R recomputed** on the
+      within-family/post-move basis; **V deferred to open item #26**, to be recomputed
+      once together with #25's tie-handling fix — date: 2026-07-29
+      *(supersedes the line above, which asserted "R and V recomputed"; V was not
+      recomputed, by deliberate decision — see #26)*
 - [ ] **Module 3 complete** — market data system spec signed, data validated — date: __________
 
 **Module 3's spec now exists as its own document**, vault-held at
