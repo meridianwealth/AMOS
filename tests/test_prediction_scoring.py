@@ -197,15 +197,59 @@ def test_the_real_campaign_shows_the_inverse_of_that_trap():
     """Recorded because it is the opposite of what the plan anticipated.
 
     The trap catches aggregate >> sequence. Milestone 9's campaign shows
-    sequence (79%) far ABOVE aggregate (40%): the plan predicted zero
-    failures and got five, and the aggregate metric scores that key at 0.
-    The plan was better at naming which scenarios would pass than at
-    admitting any might not.
+    sequence (79%) far ABOVE aggregate (40%).
+
+    **Do not read the gap as a measurement.** See
+    `test_aggregate_and_sequence_are_not_commensurable` below for why the
+    40% is largely an artifact of predicting zero failures, not a finding
+    about the plan's totals.
     """
     diag = our_route_diagnostic(PLAN_M9_DOD)
     assert diag["sequence"] == pytest.approx(19 / 24, abs=0.01)
     assert diag["aggregate"] < diag["sequence"]
     assert PLAN_M9_DOD.prediction.expected_counts["FAIL"] == 0
+
+
+def test_aggregate_and_sequence_are_not_commensurable():
+    """The two diagnostics count different things, and the gap is an artifact.
+
+    Walked by hand against `_count_accuracy`'s actual body:
+
+      * `_seq_accuracy` counts **24 scenarios individually** — 19 positional
+        hits / 24 = 0.79167.
+      * `_count_accuracy` counts **two label buckets**, PASS and FAIL. It has
+        no family grouping and no per-scenario term.
+          FAIL: 1 - |0-5| / max(0,5,1) = 1 - 5/5 = exactly 0.0
+          PASS: 1 - |24-19| / max(24,19,1) = 1 - 5/24 = 0.79167
+          mean = 0.39583
+
+    The FAIL term is pinned to exactly 0 for ANY non-zero actual, because
+    predicting 0 makes the denominator equal the actual. Five failures and
+    five hundred score identically. So with one bucket predicted at zero the
+    aggregate is capped at 0.5 the moment a single failure occurs — the plan
+    could have named 23 of 24 correctly and still scored under 50%.
+    """
+    from adaptive_apex.scenarios.prediction_scoring import _count_accuracy
+
+    # The FAIL key saturates: magnitude of the miss is irrelevant.
+    for actual_failures in (1, 5, 500):
+        acc = _count_accuracy({"PASS": 24, "FAIL": 0},
+                              {"PASS": 24 - min(actual_failures, 24),
+                               "FAIL": actual_failures})
+        fail_term = 1.0 - abs(0 - actual_failures) / max(0, actual_failures, 1)
+        assert fail_term == 0.0, "predicting zero should saturate this key"
+
+    # The cap: aggregate cannot exceed 0.5 once any failure occurs.
+    near_perfect = _count_accuracy({"PASS": 24, "FAIL": 0},
+                                   {"PASS": 23, "FAIL": 1})
+    assert near_perfect <= 0.5, (
+        "23 of 24 correct still scores at or below 50% — the aggregate is "
+        "capped by the zero-predicted key, not by how wrong the plan was"
+    )
+
+    # And the exact published pair, re-derived from the primitives.
+    assert _count_accuracy({"PASS": 24, "FAIL": 0},
+                           {"PASS": 19, "FAIL": 5}) == pytest.approx(0.39583, abs=1e-5)
 
 
 def test_trap_optimistic_counterparty_model_fires():

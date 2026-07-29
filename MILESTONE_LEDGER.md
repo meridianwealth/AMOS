@@ -1744,6 +1744,22 @@ Scores (our route only — see the admissibility verdict above):
     aggregate (40%): the plan predicted zero failures and got five, and the
     aggregate metric scores that key at 0. The plan was markedly better at
     naming which scenarios would pass than at admitting any might not.
+    **CORRECTION, appended 2026-07-29 after the arithmetic was walked by
+    hand: the sentence above overstates what the gap measures.** The two
+    figures are not commensurable and the 40% is largely a metric artifact.
+    `_seq_accuracy` counts 24 scenarios individually (19 positional hits /
+    24 = 0.79167). `_count_accuracy` counts **two label buckets**, PASS and
+    FAIL — not families, and not scenarios. Its FAIL term is
+    `1 - |0-5| / max(0,5,1)` = `1 - 5/5` = **exactly 0**, and would be
+    exactly 0 for five failures or five hundred: predicting zero of
+    something saturates that key the instant a single instance occurs.
+    With two keys and one predicted at zero, the aggregate was therefore
+    **capped at 0.5 before the run started** — the plan could have named 23
+    of 24 correctly and still scored under 50%. The over-confidence
+    (predicting zero failures) is real and worth naming; attributing it to
+    the 79-vs-40 *gap* is not, because that gap is produced by the metric's
+    shape rather than by the plan's totals being wrong. See
+    `test_aggregate_and_sequence_are_not_commensurable`.
   - *Optimistic counterparty model*: demonstrated firing on a constructed
     case (realised impact 18bp against a predicted 5bp). It cannot fire on
     real data because Apex produces no realised impact at all.
