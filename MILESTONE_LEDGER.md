@@ -2251,7 +2251,21 @@ Open questions raised for the person — **all four are actionable now:**
   4. **The ETH readiness gap** — an ETH fee schedule (a *measured* figure, not
      an invented one; relates to open items #3 and #8), an ETH Sharia screen
      (relates to open item #1's appointment), ETH price data, and the Nov-2025
-     BTC repair. **Logged as open item #20**, because none of it is implied by
-     the freeze block and all of it is needed before Phase 1 can run.
+     BTC repair. **Logged as open items #20-#23.**
+     **CORRECTION, appended 2026-07-29 at review:** these were first logged as
+     a single bundled item #20 with four sub-owners crammed into one owner
+     cell and one shared checkbox. That was wrong on two counts. (1) The
+     file's own rule is singular — "every item carries *an* owner and *a*
+     target milestone" — and four owners with four different lead times under
+     one `☐ Open` cannot show which parts have cleared; when #20/#22/#23 close
+     and the externally-gated Sharia screen does not, the row would still read
+     untouched. (2) The bundle was titled "ETH readiness gap", but the
+     November-2025 BTC archive defect is **not ETH readiness at all** — it is
+     a BTC series fault blocking different work (Phase 2 and any re-run of
+     M0's correlation measurement), which the shared heading concealed. Now
+     split: **#20** measured ETH fee schedule (Engineering + Operator);
+     **#21** ETH Sharia screen (External, shares #1's appointment and is the
+     longest pole); **#22** ETH price data (Research); **#23** BTC Nov-2025
+     repair (Engineering, not gated on the freeze block at all).
 
 Status: **BLOCKED**
