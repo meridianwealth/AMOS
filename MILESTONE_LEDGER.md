@@ -2457,6 +2457,21 @@ are void. Consequences, per row:
     config"*). Its **KC1/KC2 reference is superseded** though, since §16
     replaces KC1–KC5 for library-sourced candidates. The requirement stands on
     §5/§11 alone.
+    **CORRECTION, appended 2026-07-29 (commit `a422f75`): this is now wrong,
+    and reversed by the operator within hours of being written.** §16 has been
+    corrected in `STRATEGY_HISTORY.md` and **does not supersede §6**. On
+    inspection the library contract's cited parameters could not be produced:
+    the 10% control rate is independently confirmed (the scorecard's
+    `control_flag` column and README, with MAF01 showing the mechanism
+    executed, seed 20260721), but **k=20 and the null-model parameters are not
+    locatable in any workbook sheet, and the source document — the workbook's
+    README calls it "the Bible", v1.7 — could not be found.** The operator's
+    stated reason is the principle this whole programme runs on: *"A
+    pre-registration that cannot be produced carries no more weight than no
+    pre-registration."* So **§6's KC1–KC5 are now the sole governing,
+    pre-registered kill-criteria authority** for any future candidate,
+    library-sourced or otherwise, until a locatable dated contract replaces
+    them — and item #20's KC1/KC2 anchor is live again, not superseded.
 
 **2. #22's sequencing was inverted, and the original guidance would have
 caused a discipline breach.** §17 requires Module 3 to pre-register symbols,
