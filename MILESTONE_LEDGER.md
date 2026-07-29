@@ -2498,3 +2498,81 @@ Open questions raised for the person:
     pending Module 3 naming its symbols.
 
 Status: **SUPERSEDED — v4 withdrawn pre-test; programme AWAITING DATA INFRASTRUCTURE**
+
+## Milestone 13 — addendum 4: full re-audit from build step 1, and the ledger caught up
+Date: 2026-07-29
+
+Baseline suite: 564/564 passed
+Final suite:    564/564 passed — no code written at any point in Milestone 13
+
+Milestone 13 was re-performed from its first build step as an audit. **The ledger had
+fallen badly behind:** everything after addendum 3 — the scorecard, Module 1's ruling,
+the R recompute, open items #25/#26, the §16 second correction, Module 3's spec — was
+recorded only in `STRATEGY_HISTORY.md` and the vault. Grepping this ledger for
+`ecf823f`, `#25` or `#26` returned **zero hits**. This addendum closes that gap and
+records what the re-audit found.
+
+**Verified correct (build steps 1–4):**
+  - **§4 is answered** — 0 `_[ answer ]_` placeholders remain; filled 2026-07-28 from the
+    library's five-judge panel, satisfying the authorship rule.
+  - **§12 is void** and all three of its boxes remain unticked — correct, since it gated
+    the withdrawn v4.
+  - **Build steps 2–4 correctly never ran.** `git log` over `adaptive_apex/alpha`,
+    `strategy` and `strategy_testing` since 2026-07-28 is **empty**; no v4
+    implementation exists anywhere. v4 was withdrawn, so implementing, validating on ETH
+    and applying KC1–KC5 were all correctly not done.
+  - **§18 is 5 of 6**; **Module 3's own gate is 4 of 6**, both vendor sample-pull checks
+    (EODHD, CSI Data) pending account access.
+  - **Open items 1–26, contiguous**, with #20–#26 all present.
+
+**Three defects found by the re-audit, one fixed here:**
+
+  1. **FIXED — Module 1 was marked complete while 44 of its 64 rulings were unrecorded.**
+     The sheet showed 64 rows tagged `panel-disputed`, of which only the **20**
+     reclassified rows carried a ruling; the other **44 still read "owner ruling
+     required"** — including **S047**, which had been explicitly ruled *"no change, kept
+     at Arbitrage"*. The rulings existed in the instruction but never reached the
+     evidentiary artifact, so anyone reading the scorecard saw 44 open disputes behind a
+     checkbox asserting they were closed. All 44 now carry their ruling verbatim (S047's
+     own wording; the 43 others *"severity-1/2 dissent, ruled insufficient to override;
+     reconfirm only if/when this row is actually drawn for backtest"*), family names
+     unchanged, trailing `· n<8` suffixes preserved. Re-verified: **64 disputes, 64
+     ruled, 0 awaiting.** Commit `9d4a3b5`.
+
+  2. **NOT FIXED — 11 rows carry a stale `n<8 → global fallback` marker in a family that
+     is now n=8.** Module 1's reclassification lifted Arbitrage 6→8 and Systematic
+     allocation 5→8. The **20 moved rows** were recomputed on the within-family basis,
+     but the **11 pre-existing members of those two families were not** — they still hold
+     global-fallback R values and stale markers: Arbitrage — S057, S187, S260, S265,
+     S261, S047; Systematic allocation — S008, S062, S232, S207, S093. This is the direct
+     consequence of the instruction to recompute *"the 20 changed rows only"*, flagged at
+     the time and now concrete. **Logged as open item #27**, to be bundled with #25/#26's
+     single re-rank rather than fixed piecemeal.
+
+  3. **NOT FIXED — two §-headings contradict §18.** §6's heading still reads
+     *"[ PROPOSED: ratify or adjust before freeze ]"* although §18 records §6 as ratified
+     and generalized (29/07/2026). And §18's own §16 checkbox still gives its reason as
+     *"cited parameters not locatable"* — language the second §16 correction (`a89ffd5`)
+     struck as factually wrong. Both conclusions stand; only the stated reasons are
+     stale. Flagged for the operator, not edited.
+
+Commits made since addendum 3, now on the record:
+  - `5e3f232` add the strategy scorecard (was untracked)
+  - `a89ffd5` §16 second correction — W1 exists, does not supersede §6
+  - `ecf823f` Module 1: 20 family reclassifications + R recompute (within-family basis)
+  - `2ebcc59` §18 — reference Module 3 spec location and honest status
+  - `0877ac4` §18 — Module 1 complete (corrected wording; V deferred to #26)
+  - `9d4a3b5` Module 1: record the 44 no-change dispute rulings
+
+**Milestone 13's status is unchanged, and cannot change yet.** Its subject — testing v4 —
+no longer exists. Its DoD asks for *"a dated, signed freeze block and a final KC1–KC5
+verdict"*: the freeze block is 5 of 6, and **no KC1–KC5 verdict exists or can exist**,
+because no candidate has been tested. The single remaining gate is Module 3, blocked on
+vendor account access that is nobody in this session's to grant.
+
+Open questions raised for the person:
+  - Items #25, #26 and the new #27 should be fixed as **one** re-rank: audit tie-handling,
+    recompute R for the 11 stranded rows, then recompute V once across all 244.
+  - The two stale headings in defect 3 above.
+
+Status: **SUPERSEDED — v4 withdrawn pre-test; programme AWAITING DATA INFRASTRUCTURE (Module 3, vendor access)**
