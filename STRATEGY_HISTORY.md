@@ -526,6 +526,14 @@ The §12 freeze block is **void** — it gated v4, which is withdrawn. Replaced 
 - [ ] **Module 1 complete** — 64 family disputes ruled, R and V recomputed — date: __________
 - [ ] **Module 3 complete** — market data system spec signed, data validated — date: __________
 
+**Module 3's spec now exists as its own document**, vault-held at
+`05-build/Module-3-market-data-spec.md` (not repo-tracked, per the standing repo/vault
+split — this is methodology, not evidentiary record). Status as of 2026-07-29: scope
+phasing, adjustment convention, universe methodology, and stress-regime windows are
+ratified (4 of 6). **Vendor sample-pull verification (EODHD, CSI Data) is not yet
+complete — Module 3 itself is not complete, and this line should not be checked until
+the vendor checks land.**
+
 No backtest of any library candidate begins until the last two are signed. Until then the
 strategy programme status is **AWAITING DATA INFRASTRUCTURE**, which is a real state, not a
 stall: nothing in the Stage-1 governance build depends on it.
