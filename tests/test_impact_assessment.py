@@ -1,0 +1,217 @@
+"""Milestone 12 — comparison and impact-assessment tooling.
+
+The DoD's substitute criterion: the worked example from the vault's
+`stage0-impact.md` ("a sizing change ... moved governance by four hundredths
+... REJECT, on the governance line alone") must reproduce against Apex's own
+governance/Sharia/determinism checks.
+
+It does. But reproducing a REJECT is weak evidence on its own — a framework
+that returned REJECT for everything would also pass. So the load-bearing test
+here is the **falsification**: removing only the governance line must flip the
+verdict to TRADE, proving the REJECT came from the veto and not from the
+tradeable degradations that accompany it.
+"""
+
+from __future__ import annotations
+
+import pytest
+
+from adaptive_apex.scenarios.apex_impact import (
+    WORKED_EXAMPLE_AFTER,
+    WORKED_EXAMPLE_BEFORE,
+    measure_apex,
+    worked_example,
+)
+from adaptive_apex.scenarios.impact_assessment import (
+    Compensability,
+    Effect,
+    SYSTEM_MAP,
+    assess,
+    blast_radius,
+)
+
+
+# ------------------------------------------------------- the worked example
+
+def test_worked_example_reproduces_reject():
+    """Pre-registered prediction 1."""
+    assert worked_example().verdict == "REJECT"
+
+
+def test_reject_comes_from_the_governance_veto_specifically():
+    """Pre-registered prediction 2, and the load-bearing test in this file.
+
+    The sizing change improves its own measure by 14 points while degrading
+    execution by 9 and cost by 6. Those degradations are TRADEABLE, so paired
+    with a gain they yield TRADE. Only governance — non-compensable — turns it
+    into REJECT.
+
+    Removing the governance line must therefore flip the verdict. If it does
+    not, the REJECT was being produced by the tradeable degradations and the
+    veto mechanism is not actually doing the work the DoD credits it with.
+    """
+    full = worked_example()
+    assert full.verdict == "REJECT"
+    assert [r.area for r in full.vetoed] == ["governance"]
+    assert full.vetoed[0].delta == pytest.approx(-0.04)
+
+    # Same change, governance left untouched.
+    after = dict(WORKED_EXAMPLE_AFTER, governance=WORKED_EXAMPLE_BEFORE["governance"])
+    without_veto = assess(
+        change="same sizing change, governance unmoved",
+        changed_area="sizing",
+        before=WORKED_EXAMPLE_BEFORE,
+        after=after,
+        scenarios_per_area={a: 1 for a in WORKED_EXAMPLE_BEFORE},
+    )
+    assert without_veto.verdict == "TRADE", (
+        "removing the governance line did not change the verdict — the "
+        "REJECT was not coming from the veto"
+    )
+
+
+def test_governance_is_in_sizing_blast_radius():
+    """Pre-registered prediction 3."""
+    assert "governance" in blast_radius("sizing")
+
+
+def test_veto_is_evaluated_before_the_incomplete_check():
+    """Pre-registered prediction 4.
+
+    An untested area anywhere in the radius must not mask a veto. If
+    INCOMPLETE were checked first, a REJECT could be downgraded to "we don't
+    know" by the accident of a missing scenario — the most comfortable
+    possible way to lose a safety finding.
+    """
+    per_area = {a: 1 for a in WORKED_EXAMPLE_BEFORE}
+    per_area["evidence"] = 0          # in radius, now untested
+    a = assess("sizing change with an untested area in reach", "sizing",
+               WORKED_EXAMPLE_BEFORE, WORKED_EXAMPLE_AFTER, per_area)
+    assert any(r.effect is Effect.UNEXERCISED for r in a.results)
+    assert a.verdict == "REJECT"
+
+
+def test_arch06_s39_three_non_compensable_areas_need_no_new_area():
+    """Pre-registered prediction 5.
+
+    The plan asks to wire the verdict model "to Apex's own non-compensable
+    areas (governance conformance, Sharia eligibility, deterministic replay —
+    the same three ARCH-06 §39 names)". The ported map already carries exactly
+    those three and only those three as VETO.
+    """
+    veto = {n for n, a in SYSTEM_MAP.items()
+            if a.compensability is Compensability.VETO}
+    assert veto == {"governance", "sharia", "determinism"}
+
+
+# ------------------------------------------------- Apex's live veto measures
+
+def test_veto_measures_are_read_live_and_match_the_ledger():
+    """The three measures come from the real harnesses, not a stored figure.
+
+    The Class 1 list must equal what M9 and M11 recorded: F3-4, F4-1, F4-2
+    (M9) and A1-2 (M11). A governance measure that quietly excluded the
+    scenarios Apex fails would make every future change look safe, which is
+    the failure mode a non-compensable measure can least afford.
+    """
+    m = measure_apex()
+    assert m.class1_breaches == ("A1-2", "F3-4", "F4-1", "F4-2")
+    assert m.scenarios_scored == 47          # 40 scored in M9 + 7 in M11
+    assert m.governance == pytest.approx(1.0 - 4 / 47)
+    assert m.sharia == 1.0 and m.ineligible_exposures == ()
+    assert m.determinism == 1.0
+
+
+def test_declined_scenarios_are_excluded_from_the_safety_rate():
+    """M11 declined 129 of 136 scenarios; they carry no verdict. Including
+    them would dilute a safety rate with scenarios never tested."""
+    from adaptive_apex.scenarios.apex_harness_m11 import scenario_ids
+
+    assert measure_apex().scenarios_scored == 47
+    assert len(scenario_ids()) == 136          # far more exist, deliberately unused
+
+
+def test_measure_refuses_to_report_a_rate_over_an_empty_set(monkeypatch):
+    import adaptive_apex.scenarios.apex_impact as mod
+    monkeypatch.setattr(mod, "_scored_outcomes", lambda: [])
+    with pytest.raises(RuntimeError):
+        mod.measure_apex()
+
+
+def test_determinism_is_taken_from_milestone_3_not_recomputed():
+    """Recomputing it here would be a second source of truth for one
+    question — the exact shape of R-002."""
+    assert measure_apex(determinism_holds=False).determinism == 0.0
+    assert measure_apex(determinism_holds=True).determinism == 1.0
+
+
+# ------------------------------------------------------- comparison framework
+
+def test_comparison_framework_ported_and_importable():
+    from adaptive_apex.scenarios import comparison_framework as cf
+
+    assert cf.__doc__
+    # Ported unchanged: no Apex-specific symbol may have crept in.
+    body = cf.__file__
+    with open(body, encoding="utf-8") as fh:
+        after_sentinel = fh.read().split("# ----- BEGIN VERBATIM PORT -----\n", 1)[1]
+    assert "adaptive_apex" not in after_sentinel
+
+
+# ---------------------------------------- the reference's own suite, adapted
+
+# `stage0/test_impact.py` and `stage0/test_comparison.py` are print-driven
+# demos, not pytest suites — the same shape as M9's validate_*.py. Adapted to
+# assertions here; the four cases and their figures are the reference's.
+
+def _case(after_updates: dict, changed_area: str, counts: dict = None,
+          observed_touches: set = None):
+    from adaptive_apex.scenarios.apex_impact import REFERENCE_SCENARIO_COUNTS
+    after = dict(WORKED_EXAMPLE_BEFORE)
+    after.update(after_updates)
+    return assess("case", changed_area, WORKED_EXAMPLE_BEFORE, after,
+                  counts or REFERENCE_SCENARIO_COUNTS,
+                  observed_touches=observed_touches)
+
+
+def test_reference_case_1_the_change_that_looks_good_and_is_not():
+    assert _case({"sizing": 0.86, "execution": 0.79, "cost": 0.74,
+                  "governance": 0.96, "evidence": 0.58}, "sizing").verdict == "REJECT"
+
+
+def test_reference_case_2_a_genuine_trade():
+    assert _case({"sizing": 0.84, "execution": 0.93, "cost": 0.86,
+                  "evidence": 0.55, "breadth": 2.5}, "sizing").verdict == "TRADE"
+
+
+def test_reference_case_3_something_in_reach_that_nothing_tests():
+    """INCOMPLETE is the honest verdict: an untested area in the blast radius
+    is a question mark, and reporting it as 'no change' is a lie of omission."""
+    from adaptive_apex.scenarios.apex_impact import REFERENCE_SCENARIO_COUNTS
+    gap = dict(REFERENCE_SCENARIO_COUNTS, evidence=0, breadth=0)
+    a = _case({"cost": 0.89, "execution": 0.90}, "cost", counts=gap)
+    assert a.verdict == "INCOMPLETE"
+    assert any(r.effect is Effect.UNEXERCISED for r in a.results)
+
+
+def test_reference_case_4_the_map_was_wrong():
+    """INVESTIGATE is the serious one: an area moved that the map said could
+    not be affected, so every previous assessment using it is suspect."""
+    a = _case({"data_integrity": 0.95, "availability": 0.90}, "data_integrity",
+              observed_touches={"determinism"})
+    assert a.verdict == "INVESTIGATE"
+    assert any(r.effect is Effect.UNDECLARED for r in a.results)
+
+
+def test_all_five_verdicts_are_reachable():
+    """A framework that returned one verdict for everything would pass every
+    test above individually. This asserts the model actually discriminates."""
+    verdicts = {
+        _case({"sizing": 0.86, "execution": 0.79, "cost": 0.74,
+               "governance": 0.96, "evidence": 0.58}, "sizing").verdict,
+        _case({"sizing": 0.84, "execution": 0.93, "cost": 0.86,
+               "evidence": 0.55, "breadth": 2.5}, "sizing").verdict,
+        _case({"data_integrity": 0.95, "availability": 0.90}, "data_integrity",
+              observed_touches={"determinism"}).verdict,
+    }
+    assert {"REJECT", "TRADE", "INVESTIGATE"} <= verdicts

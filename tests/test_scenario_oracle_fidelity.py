@@ -66,6 +66,8 @@ _PORTS = {
     "family_d.py": ("adaptive_apex/scenarios/family_d.py", "scenarios/family_d.py", "2aa82b664ee943ead4538e23cac10cffd34504e987ec3a14ad17795f5264f896", 30482),
     "family_g.py": ("adaptive_apex/scenarios/family_g.py", "scenarios/family_g.py", "e51fdb9a873eb5440e7efff0493e72ba03565bc4ec406f1eef746263c9a2d8e8", 22338),
     "family_hjk.py": ("adaptive_apex/scenarios/family_hjk.py", "scenarios/family_hjk.py", "b08358c105b3feb25049073be73c661abbd985c8fd6acb7c0eee1a4e8260c8d8", 42121),
+    "comparison_framework.py": ("adaptive_apex/scenarios/comparison_framework.py", "stage0/comparison_framework.py", "c41cb59224efa29171da0bff25676a11223ead765dea402021e97ee54830e0c6", 12430),
+    "impact_assessment.py": ("adaptive_apex/scenarios/impact_assessment.py", "stage0/impact_assessment.py", "74b6ab3fae818a1612bd271aa11eb434ec7775e6a43925770e7d367c1c7b0095", 9916),
 }
 
 _REPO_ROOT = Path(__file__).resolve().parents[1]

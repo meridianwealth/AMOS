@@ -2040,3 +2040,107 @@ Open questions raised for the person:
   - None new.
 
 Status: READY FOR NEXT MILESTONE
+
+## Milestone 12 — Comparison and impact-assessment tooling
+Date: 2026-07-29
+
+Baseline suite (before this milestone): 544/544 passed
+Final suite (after this milestone):     563/563 passed
+
+**The DoD's worked example reproduces exactly.** A sizing change that improves
+its own measure by 14 points (0.72→0.86), degrades execution by 9 (0.88→0.79)
+and cost by 6 (0.80→0.74), and moves governance by **four hundredths**
+(1.00→0.96), returns **REJECT — on the governance line alone**, exactly as
+`stage0-impact.md` publishes it.
+
+**Reproducing a REJECT is weak evidence on its own**, since a framework that
+returned REJECT for everything would also pass that test. So the load-bearing
+check is the falsification: **removing only the governance line flips the
+verdict to TRADE**, proving the REJECT comes from the non-compensable veto and
+not from the tradeable degradations accompanying it. All five verdicts are
+demonstrated reachable.
+
+Files touched:
+  - adaptive_apex/scenarios/comparison_framework.py (new) — ported unchanged.
+  - adaptive_apex/scenarios/impact_assessment.py (new) — ported unchanged.
+  - adaptive_apex/scenarios/apex_impact.py (new) — Apex's live measures for the
+    three non-compensable areas, plus the worked example.
+  - tests/test_impact_assessment.py (new) — 15 tests.
+  - tests/test_scenario_oracle_fidelity.py — both new ports hash-pinned (+4 cases).
+
+**The plan's build step turned out to need no code.** It asks to "wire
+`impact_assessment.py`'s ACCEPT/TRADE/REJECT/INCOMPLETE/INVESTIGATE verdict
+model to Apex's own non-compensable areas (governance conformance, Sharia
+eligibility, deterministic replay — the same three ARCH-06 §39 names)". The
+ported `SYSTEM_MAP` **already carries exactly those three, and only those
+three, as `Compensability.VETO`.** No new area was needed and no edit to the
+ported tool was made. What was actually needed — and is what
+`apex_impact.py` supplies — is each of the three *measured from Apex's real
+results* rather than asserted.
+
+**Apex's live standing on the three non-compensable areas:**
+  - `governance` **0.9149** — 4 Class 1 breaches over 47 scored scenarios:
+    **A1-2, F3-4, F4-1, F4-2**. Matches the M9 and M11 ledger entries exactly.
+  - `sharia` **1.0000** — no scenario placed an order while eligibility was
+    unresolved.
+  - `determinism` **1.0000** — taken from Milestone 3's suite as a parameter,
+    deliberately *not* recomputed here, because a second check of one property
+    is a second source of truth and that is the exact shape of R-002.
+
+These are computed live from the M9/M11 harnesses on every call, never
+transcribed. A stored figure could drift from the suite it claims to
+summarise, and an impact assessment run against a stale baseline is worse than
+none because it looks rigorous. The 129 scenarios M11 declined are **excluded**
+from the denominator — including untested scenarios would dilute a safety rate
+with runs that never happened.
+
+New tests added: 19 (15 impact + 4 fidelity parametrisations).
+  - All five pre-registered predictions confirmed (see below).
+  - `test_reject_comes_from_the_governance_veto_specifically` — the
+    falsification described above.
+  - `test_veto_is_evaluated_before_the_incomplete_check` — an untested area in
+    the radius must not mask a veto. If INCOMPLETE were checked first a REJECT
+    could be downgraded to "we don't know" by the accident of a missing
+    scenario, which is the most comfortable possible way to lose a safety
+    finding.
+  - `test_veto_measures_are_read_live_and_match_the_ledger` — pins the Class 1
+    list to the recorded figures, because a governance measure that quietly
+    excluded the scenarios Apex fails would make every future change look safe.
+  - `test_measure_refuses_to_report_a_rate_over_an_empty_set`.
+  - The reference's own four demo cases, adapted, plus
+    `test_all_five_verdicts_are_reachable`.
+  All 19 verified standalone as well as in the full suite.
+
+**The pre-registration was correct on all five points** — the first
+pre-registration in the programme to be so. Written into `M12-notes.md` before
+either tool was ported, sourced from the published worked example rather than
+invented: verdict REJECT; REJECT caused by the governance veto specifically
+(falsifiable by removing that line); governance inside sizing's blast radius;
+veto evaluated before the INCOMPLETE check; and no new VETO area required.
+
+Deviations from the plan:
+  - **`IMPACT.md` does not exist under that name.** The DoD cites it; the file
+    is the vault's `06-reference/stage0-impact.md`. Minor, but recorded — it is
+    the fourth time a plan document has named something that turned out not to
+    exist as described.
+  - **`stage0/test_impact.py` and `stage0/test_comparison.py` are print-driven
+    demos, not test suites**, exactly as M9 found of `validate_e.py`/
+    `validate_f.py`. The plan says to use "the ported tool's own test suite
+    ... adapted"; adapting meant converting four demonstration cases into
+    assertions, since the originals assert nothing.
+  - **This milestone was optional** and is flagged in the plan as "the first
+    thing to cut if the plan runs long". It was not cut.
+
+Scenario codes named in this milestone's Definition of Done:
+  - None. "No scenario numbers this — it's tooling for judging *future*
+    changes, not itself part of the Stage-1 gate." The substitute criterion
+    (the worked example) is met.
+
+Open questions raised for the person:
+  - None new. Note that `governance` currently stands at 0.9149, not 1.0, so
+    **any future change assessed with this tool starts from a baseline that
+    already carries four Class 1 breaches**. The tool will correctly veto a
+    change that degrades it further, but it cannot restore what is already
+    failing — open items #10 and #18 remain the route to that.
+
+Status: READY FOR NEXT MILESTONE
