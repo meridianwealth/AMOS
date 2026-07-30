@@ -354,9 +354,21 @@ class EligibilityRegistry:
             reasons.append("evidence S5: unresolved or conflicting")
 
         if rec.ruling_authority is None:
+            # Corrected 2026-07-30, alongside the G1 rewire. This read "cannot
+            # support G1" — true before the screened/compliant amendment, false
+            # after it, and it stayed on every answer the registry produced for
+            # long enough to contradict `g1_ready()` returning True. G1 approves
+            # the screening record; the ruling requirement moved to G1-CERT.
+            #
+            # Worded to state what the empty field actually costs, and framed so
+            # it cannot itself read as a compliance claim — this text reaches
+            # `EligibilityAnswer.summary()`, which is one of the surfaces
+            # `tests/test_g1_cert.py` scans.
             exclusions.append(
-                "no Sharia authority appointed — this record is interim and "
-                "cannot support G1")
+                "no Sharia authority appointed — nothing on this record is "
+                "certified. G1 approves the screening record and does not "
+                "require this field; G1-CERT does, and cannot be satisfied "
+                "while it is empty")
 
         may_open = effective in PERMITS_NEW_EXPOSURE and not rec.expired_on(as_of)
         if effective == Status.CONDITIONAL and not rec.conditions:

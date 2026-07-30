@@ -254,6 +254,28 @@ def test_e10_missing_authority_is_declared_on_every_answer_not_omitted():
     assert "no Sharia authority" in a.exclusions[0]
 
 
+def test_e10b_the_missing_authority_exclusion_names_g1_cert_not_g1():
+    """Regression pin for a stale message, corrected 2026-07-30.
+
+    This exclusion read "cannot support G1" — correct before the ratified
+    screened/compliant amendment, wrong after it, and it kept appearing on
+    every answer the registry produced while `g1_ready()` returned True. The
+    two directly contradicted each other.
+
+    An empty `ruling_authority` costs certification, not screening.
+    """
+    a = _registry().resolve(asset_id="NVDA", venue="ibkr", as_of=TODAY)
+    exclusion = a.exclusions[0]
+    assert "G1-CERT" in exclusion
+    assert "cannot support G1\"" not in exclusion  # the superseded wording
+    assert "does not require this field" in exclusion
+
+    # And it must not itself read as a compliance claim — this string reaches
+    # EligibilityAnswer.summary(), a surface tests/test_g1_cert.py scans.
+    from adaptive_apex.compliance.g1_cert import find_compliance_claims
+    assert find_compliance_claims(a.summary()) == ()
+
+
 # --------------------------------------------------------- gate wiring (M5)
 
 
