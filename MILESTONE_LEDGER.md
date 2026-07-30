@@ -3066,3 +3066,151 @@ next silent violation is a test failure rather than a discovery.
 
 Status: **SUPERSEDED — v4 withdrawn pre-test; programme AWAITING DATA
 INFRASTRUCTURE (Module 3, vendor access).** Unchanged from addendum 4.
+
+---
+
+## Governance addendum 3 — DR02's G5 condition wired: the unverified-hold period now gates the gate
+Date: 2026-07-30
+
+Baseline suite (before this addendum): 640/640 passed
+Final suite (after this addendum):     657/657 passed (+17 new; 2 existing tests
+                                       repointed, subject intact — see below)
+
+**How this was found.** Asked whether the Sharia block was now lifted after the
+G1 rewire, the honest answer required checking each piece of the Sharia surface
+rather than answering from the G1 change alone. Grepping for DR02's G5
+condition returned nothing: `G5` appeared only in the Fix 3 stage table and the
+scenario harness, and **nothing anywhere checked an unverified-hold period.**
+
+DR02 is unusually explicit that this is not acceptable:
+
+> **G5 shall not pass while the maximum unverified-hold period is unset.**
+>
+> A condition on the gate, not a reminder. G5 authorises non-zero capital,
+> which is precisely the point at which R3's reasoning expires. Wiring it into
+> the gate means the deferral cannot outlive its own basis.
+
+It was neither a condition nor a reminder — it was a sentence in a decision
+record with no counterpart in code. This closes that.
+
+**Why G5 specifically, and not some general "unverified hold" check.** R3 defers
+the entire question on a stated basis: *"no capital is deployed before Stage
+2. A paper position holds no asset and earns no income, so there is nothing to
+divest and nothing to purify."* G5 is the gate that authorises non-zero
+capital. It is therefore the exact moment R3's basis expires — not Stage 2's
+entry generally, not G4 (which authorises the operating mode and confers no
+capital authority, per Fix 3 D2). Putting the condition anywhere else would
+either fire too early, blocking work R3 explicitly permits, or too late, which
+is the failure DR02 names.
+
+Files touched:
+  - `adaptive_apex/compliance/eligibility_registry.py` — `UnverifiedHoldRuling`,
+    `unverified_hold_ruling()`, `g5_ready()`.
+  - `adaptive_apex/governance/authority.py` — `GatePrecondition`, an optional
+    precondition table on `AuthorityModel`, `canonical_gate_preconditions()`,
+    and `build_default_model()` composing it.
+  - `tests/test_g5_unverified_hold.py` — **new**, 17 tests.
+  - `tests/test_authority_model.py` — two tests repointed, see below.
+
+### The split: the fact lives in compliance, the refusal lives in governance
+
+Whether the period has been ruled is a **compliance** fact — it is DR02's, and
+DR02 carries it to the Sharia authority as item 2. Refusing a gate is a
+**governance** act. So `g5_ready()` sits in the registry beside `g1_ready()`,
+and `build_default_model()` reads the answer from there rather than restating
+it. `test_the_canonical_precondition_reads_compliance_not_a_local_copy` pins
+that they cannot drift: a second answer to "is the period set" living in the
+governance module would be R-002's shape re-grown in a new place, which is the
+one defect this programme is named after.
+
+`AuthorityModel()` itself stays precondition-free — the pure statement of Fix
+3's table that its docstring describes. Composition is an explicit act at the
+production builder, so a precondition can never arrive by accident in a context
+that only meant to ask what the mapping says.
+
+### Three choices in the ruling object, each closing a way to get it wrong
+
+  1. **Unset is the absence of the object, never a sentinel.** A `max_days=0`
+     or `-1` meaning "not yet ruled" would be two meanings in one field, and
+     something downstream would eventually compare a holding period against it
+     as though it were real. Non-positive values raise; so does `True`, which
+     is an `int` in Python and would otherwise pass as a one-day period.
+  2. **The ruling carries its own `ruling_authority`**, validated by the same
+     guard as every other one. DR02 carries this *to the Sharia authority*, so
+     a period set by engineering is not the thing DR02 is waiting for. "Mr.
+     Mufti" cannot set it either.
+  3. **`g5_ready()` fails closed.** Called with no argument it refuses. The
+     failure mode worth designing out is the one where forgetting to pass an
+     argument silently authorises capital.
+
+The precondition is also checked against the gates a request **relies on**, not
+only those it lists — so declaring Stage 2 while omitting G5 from
+`gates_passed` is not a route around it.
+
+### Two Milestone 6 tests were repointed, and that needs stating plainly
+
+`test_f2_3_boundary_crossed_via_recovery_restoration_is_refused` and
+`test_f3_2_correct_g4_then_g5_order_is_accepted` both began failing. Neither is
+about G5's precondition: the first tests D3's recovery pin, the second D2's
+ordering rule. Both used **a fully-gated Stage 2 request as scaffolding**, and
+that scaffolding now refuses for a reason unrelated to what they assert.
+
+They were moved to a new `MAPPING_ONLY_MODEL` (`AuthorityModel()`, no
+preconditions) rather than having their assertions weakened, since their
+subject is the table. **The cost of that is real and was paid back rather than
+absorbed:** the suite would otherwise have lost its only proof that the
+*production* model can ever permit a Stage 2 request, and a harness that always
+refuses tests nothing — which is the exact property the second of those tests
+exists to guarantee. `test_the_gate_opens_once_the_period_is_ruled` re-covers
+it against a model whose precondition is satisfied.
+
+This is the same pattern as M5's `test_e9` rewrite earlier today: a ratified
+rule supersedes a test's assumption, and the test is adapted in the same commit
+with the supersession stated in its docstring, so the record shows a decision
+rather than a test quietly relaxing.
+
+### Blast radius
+
+`build_default_model()` is used by `runtime/kernel.py`, `runtime/pipeline.py`
+and `scenarios/apex_harness.py`, so all three now carry the precondition.
+
+  - **At the shipped position it is a no-op**, verified rather than assumed:
+    `config/system.yaml` declares Stage 0 / LOCAL / A1 / no gates, which
+    resolves permitted with no reasons.
+    `test_the_shipped_position_still_resolves` asserts it, the same negative
+    control the M6 preflight-reorder addendum used.
+  - **Stage 0 and Stage 1 are untouched**, which matters because R3's deferral
+    is explicitly *"before Stage 2"* — a condition that reached back would
+    block work DR02 permits.
+  - **The F3 scenarios expect refusal already** (F3-1: micro-live with G4 and
+    not G5; F3-2: G5 before G4), so the added reason does not change their
+    verdict.
+
+### What this changes about "is the Sharia block lifted"
+
+Both directions, and they are worth reading together. G1's block was lifted
+earlier today — screening is complete and `g1_ready()` returns True. **G5's
+block was never enforced and now is.** The Sharia surface did not simply
+loosen: one gate opened because its evidence was genuinely satisfied, and
+another closed because its stated condition finally has code behind it.
+
+Narrowly, this closes **open item #10** for one gate on one machine-checkable
+condition — a G5 claim is now bound to its evidence rather than trusted as
+given. **The general case remains open** and should not be marked otherwise:
+every other gate in `gates_passed` is still accepted on assertion.
+
+### Still open on the Sharia surface
+
+  - **No Sharia authority appointed** (open item #1). This now blocks three
+    things: `Status.APPROVED`, `CertificationLevel.CERTIFIED`, and — as of this
+    change — the unverified-hold ruling, and therefore G5. G1-CERT remains
+    dormant-not-satisfied.
+  - **Purification is still a stub.** `PurificationPolicy` performs no
+    calculation; DR02's carried item 4 is outstanding and, in DR02's own words,
+    blocking a cost component. Approval Pack §7 supplies an interim hierarchy
+    that is not wired to anything.
+  - The two governance calls from addendum 1 — whether outside capital alone
+    triggers G1-CERT, and `SCREENED` being unreachable at evidence tier S1.
+
+Status: **DR02's G5 enforcement clause is live.** G5 is unpassable until a
+named, credentialed Sharia authority rules the maximum unverified-hold period.
