@@ -16,8 +16,13 @@ Same three rules as the cost registry:
 
 Plus one specific to this domain:
   4. No record can reach APPROVED without a named ruling authority. Until a
-     Sharia authority is appointed that field is empty everywhere, which makes
-     G1 unpassable however complete the register is.
+     Sharia authority is appointed that field is empty everywhere, so no
+     record reaches APPROVED and none reaches CERTIFIED.
+
+     Note this no longer blocks **G1**, and did until 2026-07-30. The
+     amendment below moved the ruling requirement off G1 and onto G1-CERT;
+     what an empty `ruling_authority` blocks now is the *compliance claim*,
+     not the *screening gate*. See `g1_ready()`.
 
 **Amendment, 2026-07-30 — the screened/compliant claim split.** The ratified
 ARCH-06 amendment (vault `03-decisions/ARCH06-Amendment-Sharia-Screened-
@@ -380,42 +385,77 @@ class EligibilityRegistry:
     # ---- gate support
 
     def g1_ready(self) -> tuple:
-        """G1 approves the Sharia methodology. It tests for RULINGS, not lists.
+        """Is the registry evidence for **G1** complete?
 
         Returns (ready, blocking_reasons).
 
-        **Known divergence from the ratified §43 text, recorded 2026-07-30 and
-        deliberately not closed here.** The screened/compliant amendment
-        redefines G1 so that it approves the *screening* record and does
-        **not** require `ruling_authority`; the ruling requirement moves to
-        G1-CERT (`compliance/g1_cert.py`). This method still requires it, so
-        it now implements the pre-amendment G1.
+        §43, as redefined by the ratified screened/compliant amendment and
+        rewired here on 2026-07-30:
 
-        Not changed in this commit for three reasons, none of them inertia:
+            G1 approves that each instrument in the traded universe carries a
+            Sharia SCREENING record — a named, versioned, sourced methodology
+            consistently applied — recorded in the eligibility registry with
+            evidence tier S1-S4. G1 does NOT require `ruling_authority` to be
+            populated, and does not by itself authorize the claim
+            "Sharia-compliant."
 
-          1. The work order that accompanies the ratification scopes the code
-             change to the registry schema and the G1-CERT tests. Rewiring G1's
-             readiness rule is not among its tasks.
-          2. It is not a documentation change. G1 is one of Stage 1's three
-             entry gates, so making it passable on the interim record is what
-             would let Apex claim Stage 1 — a governance consequence that
-             belongs to whoever confers gates, not to this module.
-          3. It would regress M5's two Definition-of-Done tests (`test_e9`,
-             `test_production_registry_g1_is_unpassable`), which assert exactly
-             the behaviour the amendment supersedes. Those tests should be
-             rewritten in the same change that rewires the rule, so the record
-             shows one decision rather than a test quietly relaxing.
+        So this tests for **screening records, not rulings**. The ruling
+        requirement did not disappear; it moved to G1-CERT
+        (`compliance/g1_cert.py`), which fires on external reliance rather
+        than on any stage.
 
-        Until that change lands, G1 stays unpassable. The conservative
-        direction: the gate refuses more than the amendment now requires,
-        never less.
+        **What "ready" means here, and what it does not.** It means the
+        registry evidence G1 asks for is in place. It is **not** a statement
+        that G1 has been passed. Gates are conferred by a governance authority
+        and recorded in `config/system.yaml`'s `gates_passed`, which ships
+        empty; nothing in this module can confer one, and a caller that read a
+        True here as "G1 passed" would be making exactly the error the
+        authority model's "a declared stage is not self-certifying" rule
+        exists to prevent.
+
+        **Consequence of the rewire, stated plainly because it is the point of
+        the change and is easy to miss.** Under the pre-amendment rule this
+        method could not return True: `ruling_authority` is `None` on every
+        record and no authority is appointed, so G1 was unsatisfiable by
+        construction. It is now satisfiable, and against the shipped register
+        it is satisfied — the interim BTC-USD/Kraken record is SCREENED with
+        the Approval Pack stored as its `source_ref`. That is the amendment
+        working as intended: screening is something engineering can complete,
+        and it has been. **It also means open item #10's stated reason for
+        being dormant is now obsolete** — see the ledger addendum dated
+        2026-07-30 that records this change.
+
+        Why `certification_level` and not a re-derivation from `evidence` +
+        `source_ref`: the certification level is the field that records which
+        claim a record supports, and `register()` already enforces what
+        SCREENED requires. Re-deriving "is this screened" here would create a
+        second definition of screening that could drift from the first, which
+        is R-002's exact shape and the defect this programme exists to fix.
         """
         blockers = []
-        unruled = [k for k, r in self._records.items() if r.ruling_authority is None]
-        if unruled:
+
+        unscreened = [
+            k for k, r in self._records.items()
+            if r.certification_level is CertificationLevel.INCOMPLETE
+        ]
+        if unscreened:
             blockers.append(
-                f"{len(unruled)} of {len(self._records)} records carry no ruling "
-                "authority — the register is interim")
+                f"{len(unscreened)} of {len(self._records)} records carry no "
+                "screening record — no sourced, versioned methodology is "
+                "stored against them")
+
+        # §43 names the admissible tiers as S1-S4. SCREENED already excludes
+        # S5 at registration, but CERTIFIED carries no tier guard, so without
+        # this a record could be ruled on while its evidence was still
+        # recorded as unresolved or conflicting.
+        unresolved = [
+            k for k, r in self._records.items() if r.evidence is Evidence.S5
+        ]
+        if unresolved:
+            blockers.append(
+                f"{len(unresolved)} of {len(self._records)} records sit at "
+                "evidence S5 (unresolved or conflicting); §43 admits S1-S4")
+
         if not self._records:
             blockers.append("register is empty")
         return (not blockers), blockers
@@ -462,13 +502,17 @@ def no_auto_exit(status_change_from: Status, status_change_to: Status) -> dict:
 # evidence S4 (a recorded house determination — time-limited, reviewable),
 # levels all passing. All-pass is Apex's *current* behavioural baseline —
 # every existing call site and test already treats BTC-USD as approved
-# (`sharia_approved=True` everywhere) — this milestone closes the structural
-# gap (raise-on-absence, G1 unpassable) without newly restricting the one
-# instrument Apex already trades; an actual level-by-level assessment is for
-# the appointed authority, per DR02's carried-forward item 5.
+# (`sharia_approved=True` everywhere) — Milestone 5 closed the structural gap
+# (raise-on-absence, and G1 unpassable *as G1 was then defined*) without newly
+# restricting the one instrument Apex already trades; an actual level-by-level
+# assessment is for the appointed authority, per DR02's carried-forward item 5.
 #
-# ruling_authority is deliberately None (DR02 S1): this is what keeps
-# g1_ready() unpassable regardless of how complete the interim list becomes.
+# ruling_authority is deliberately None (DR02 S1). Until 2026-07-30 that was
+# also what kept g1_ready() unpassable; it no longer is. DR02 S1's purpose
+# survives the amendment intact but now bites in a different place — an empty
+# ruling authority keeps this record out of APPROVED and out of CERTIFIED, and
+# keeps G1-CERT unsatisfiable, so the interim list still cannot become the
+# compliance basis. What it no longer does is block the *screening* gate.
 #
 # assessed_on matches the date Apex's cost registry became measured
 # (2026-05-31, see execution/cost_registry.py) — the natural point this

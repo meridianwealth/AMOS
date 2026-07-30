@@ -2758,3 +2758,128 @@ G1 itself.
 
 Status: **RATIFIED AND IN FORCE — 2026-07-30. Three governance calls surfaced
 above await a decision; none blocks the current position.**
+
+---
+
+## Governance addendum 2 — G1 rewired to the redefined §43; the code/architecture divergence is closed
+Date: 2026-07-30
+
+Baseline suite (before this addendum): 635/635 passed
+Final suite (after this addendum):     639/639 passed (+4 new, 2 rewritten in place)
+
+The addendum above surfaced three governance calls and left them open. **The
+architecture owner directed the first one closed the same day: rewire
+`g1_ready()` and update M5's tests.** This records that.
+
+**What changed.** `EligibilityRegistry.g1_ready()` implemented the
+*pre-amendment* G1 — it required `ruling_authority` on every record. §43 as
+redefined asks something different:
+
+> G1 approves that each instrument in the traded universe carries a Sharia
+> SCREENING record — a named, versioned, sourced methodology consistently
+> applied — recorded in the eligibility registry with evidence tier S1-S4. G1
+> does NOT require `ruling_authority` to be populated.
+
+`g1_ready()` now tests exactly that: every record carries a screening record
+(`certification_level` is not INCOMPLETE), and no record sits at evidence S5.
+The ruling requirement did not disappear — it lives in G1-CERT, which fires on
+external reliance rather than on any stage.
+
+**Two implementation choices, both deliberate:**
+
+  1. **G1 reads `certification_level` rather than re-deriving "is this
+     screened" from `evidence` + `source_ref`.** `register()` already enforces
+     what SCREENED requires, and a second definition of screening living in the
+     gate could drift from the first. That is R-002's exact shape — two
+     disconnected sources for one fact — and this programme exists to fix it.
+  2. **An explicit S5 check was added, and it closes a real hole rather than
+     restating one.** SCREENED already excludes S5 at registration, but
+     CERTIFIED carries no evidence-tier guard. Without the check, a record
+     could be ruled on by a named authority while its evidence was still
+     recorded as *unresolved or conflicting*, and pass G1. §43 names S1-S4;
+     `test_e9d` is the case.
+
+### The consequence, stated plainly, because it is the point of the change
+
+Under the old rule `g1_ready()` **could not return True**: `ruling_authority`
+is `None` on every record, no authority is appointed, and open item #1 has the
+longest lead time in the programme with no target milestone. G1 was
+unsatisfiable by construction.
+
+**It now returns True against the shipped register.** The interim
+BTC-USD/Kraken record is SCREENED with the Approval Pack stored as its
+`source_ref`, which is precisely what redefined-G1 asks for. Screening is
+something engineering can complete, and it has been completed.
+
+**Ready is not passed, and the distinction is load-bearing.** `g1_ready()`
+answers "is the registry evidence in place". Conferring a gate is a governance
+act recorded in `config/system.yaml`'s `gates_passed`, which ships `[]`, and
+nothing in the registry can perform it. Reading a True here as "G1 passed"
+would be the same error the authority model's *"a declared stage is not
+self-certifying"* rule exists to prevent. `test_g1_evidence_being_ready_is_not_
+the_same_as_g1_being_passed` asserts both halves against the shipped config so
+the distinction is checked rather than merely written down.
+
+### Open item #10's dormancy rationale is now obsolete — corrected in place
+
+This is the part that should not be missed. Item #10 (F3-4's gate-evidence
+half: `gates_passed` is trusted as given, with no binding to a §41 evidence
+package) is tracked as unexploitable, and its 2026-07-28 traceability note
+argued the trigger could not fire on the critical path because:
+
+> *"G1 ... cannot be conferred without a named `ruling_authority`
+> (`EligibilityRegistry.g1_ready()`, M5) — that's item 1, external, no target
+> milestone, parallel-track only."*
+
+**That is no longer true.** G1's registry evidence is complete, so the first
+gate conferral is no longer gated behind an external appointment with no
+timeline — it is gated only on somebody choosing to confer G0/G1/G2. The item
+remains unexploitable today (`gates_passed` is still `[]`, and conferral is a
+human act), but the reason it was *unhurried* has gone. Its own deadline
+column names M14 "or earlier at the first gate conferral, whichever comes
+first"; the second clause just got materially more likely. Corrected in place
+in the vault's `open-items.md`.
+
+### M5's Definition-of-Done tests, rewritten rather than deleted
+
+Both were rewritten in this commit, with the supersession stated in each
+docstring so a reader sees a decision rather than a test quietly relaxing:
+
+  - `test_e9_g1_unpassable_while_no_record_carries_a_ruling_authority` →
+    `test_e9_g1_unready_while_a_record_carries_no_screening_record`. **The
+    DoD's shape survives**: G1 still returns False however many records exist,
+    and still names what is missing. What changed is *what* is missing. It now
+    also asserts the blockers say nothing about rulings.
+  - `test_production_registry_g1_is_unpassable` →
+    `test_production_registry_g1_evidence_is_now_complete`. The assertion
+    flips from False to True.
+
+Three tests were added alongside them: `test_e9c` (G1 passes on a screened,
+sourced, unruled record — the redefinition stated positively and isolated),
+`test_e9d` (the S5 hole), and
+`test_the_shipped_record_still_cannot_satisfy_g1_cert` — because DR02's
+safeguard S1 survives the amendment intact and it was worth proving rather
+than assuming. An empty `ruling_authority` no longer blocks the screening
+gate; it still blocks the compliance claim, so **the interim list still cannot
+become the compliance basis**, which is the whole of what S1 was protecting.
+
+Files touched:
+  - `adaptive_apex/compliance/eligibility_registry.py` — `g1_ready()` rewired;
+    the module docstring's rule 4 and the interim-record comment corrected,
+    both of which asserted G1 was unpassable.
+  - `tests/test_eligibility_registry.py` — two tests rewritten, three added.
+  - Vault: `01-architecture/S43-governance-gates.md` (divergence note replaced
+    with the closure and its consequence), `05-build/open-items.md` (item #10
+    corrected in place; ratification row (a) marked resolved).
+
+**Still open from addendum 1, unchanged:** (b) whether outside capital alone
+triggers G1-CERT — §7's default is implemented; (c) `SCREENED` being
+unreachable at evidence tier S1 under §4's "S2 or above". Note that (c) does
+**not** affect G1: §43 admits S1-S4 and `g1_ready()` reads
+`certification_level`, so an S1 record would fail G1 today for a labelling
+reason rather than a substantive one. No S1 record exists, so nothing is
+blocked — but that is the shape the gap would take, and it is worth knowing
+before the first S1 record is written.
+
+Status: **CLOSED — code and ratified §43 agree. Two governance calls remain
+open; neither blocks the current position.**

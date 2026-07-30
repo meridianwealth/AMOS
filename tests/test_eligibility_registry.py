@@ -5,9 +5,19 @@ production `build_default_registry()` DR02 interim record.
 
 Two tests carry this milestone's stated Definition of Done directly:
   * test_e1_unknown_asset_raises_rather_than_returning_a_boolean
-  * test_e9_g1_unpassable_while_no_record_carries_a_ruling_authority
+  * test_e9_g1_unready_while_a_record_carries_no_screening_record
 The rest exercise the AMOS status/evidence/levels model this milestone ports,
 and the compliance-gate wiring on top of it.
+
+**The second DoD test, and the production-registry test below it, were
+rewritten on 2026-07-30** when the ratified screened/compliant amendment
+redefined §43's G1 — it approves the *screening* record and no longer requires
+`ruling_authority`, which moved to G1-CERT. The old names were
+`test_e9_g1_unpassable_while_no_record_carries_a_ruling_authority` and
+`test_production_registry_g1_is_unpassable`; each rewritten test states its own
+supersession, so the change reads as a decision rather than as a test quietly
+relaxing. See the `MILESTONE_LEDGER.md` governance addendum 2, dated
+2026-07-30.
 """
 
 from __future__ import annotations
@@ -17,6 +27,7 @@ from datetime import date, timedelta
 import pytest
 
 from adaptive_apex.compliance.eligibility_registry import (
+    CertificationLevel,
     EligibilityAbsent,
     EligibilityRecord,
     EligibilityRegistry,
@@ -164,21 +175,73 @@ def test_e8_s2_s3_evidence_requires_a_stored_source_and_version():
 # ------------------------------------------------------------------------- E9
 
 
-def test_e9_g1_unpassable_while_no_record_carries_a_ruling_authority():
-    """DoD: 'a second proves g1_ready() returns (False, [...]) while
-    ruling_authority is empty on every record, however many records exist.'"""
+def test_e9_g1_unready_while_a_record_carries_no_screening_record():
+    """**Rewritten 2026-07-30**, in the same change that rewired `g1_ready()`.
+
+    M5's original DoD read: *'a second proves g1_ready() returns (False, [...])
+    while ruling_authority is empty on every record, however many records
+    exist.'* The ratified screened/compliant amendment supersedes it — §43's
+    redefined G1 approves the *screening* record and explicitly does not
+    require `ruling_authority`, which moved to G1-CERT.
+
+    The DoD's shape survives the change: G1 still returns False however many
+    records exist, and still names what is missing. What changed is *what* is
+    missing. This fixture's four records are all INCOMPLETE — no sourced,
+    versioned methodology stored against any of them — which is now the thing
+    G1 refuses on.
+    """
     r = _registry()
     ready, blockers = r.g1_ready()
     assert ready is False
     assert blockers
     assert "4 of 4 records" in blockers[0]  # however many records exist
-    assert "no ruling" in blockers[0]
+    assert "no screening record" in blockers[0]
+    # And the reason is emphatically *not* the missing ruling authority.
+    assert not any("ruling" in b for b in blockers)
 
 
 def test_e9b_g1_unready_on_an_empty_registry_too():
     ready, blockers = EligibilityRegistry().g1_ready()
     assert ready is False
     assert "empty" in blockers[0]
+
+
+def test_e9c_g1_does_not_require_a_ruling_authority():
+    """The positive statement of the redefinition, isolated from everything
+    else so it cannot pass for an unrelated reason: one record, screened,
+    sourced, and ruled on by nobody."""
+    r = EligibilityRegistry()
+    r.register(EligibilityRecord(
+        asset_id="BTC-USD", venue="kraken", status=Status.CONDITIONAL,
+        evidence=Evidence.S4, levels=ALL_PASS(),
+        assessed_on=date(2026, 6, 1), expires_on=date(2026, 10, 1),
+        source_ref="AAOIFI SS21 v2015 / house calc v1",
+        certification_level=CertificationLevel.SCREENED,
+        conditions=["spot only"]))
+
+    ready, blockers = r.g1_ready()
+    assert ready is True
+    assert blockers == []
+    assert r.records[("BTC-USD", "kraken")].ruling_authority is None
+
+
+def test_e9d_a_ruled_record_still_fails_g1_on_unresolved_evidence():
+    """§43 admits evidence tiers S1-S4. `SCREENED` already excludes S5 at
+    registration, but CERTIFIED carries no tier guard — so without an explicit
+    check a record could be ruled on while its evidence was still recorded as
+    unresolved or conflicting."""
+    r = EligibilityRegistry()
+    r.register(EligibilityRecord(
+        asset_id="DOGE", venue="kraken", status=Status.REVIEW,
+        evidence=Evidence.S5, levels=ALL_PASS(),
+        assessed_on=date(2026, 6, 1), expires_on=date(2026, 10, 1),
+        ruling_authority="Mufti Taqi Usmani, Chairman — AAOIFI Shariah Board",
+        certification_level=CertificationLevel.CERTIFIED,
+        certification_note="Reviewed DOGE spot at Kraken specifically."))
+
+    ready, blockers = r.g1_ready()
+    assert ready is False
+    assert any("S5" in b for b in blockers)
 
 
 # ------------------------------------------------------------------------ E10
@@ -242,10 +305,57 @@ def test_gate_blocks_and_reports_unknown_when_the_interim_record_expires():
     assert decision.eligible is None
 
 
-def test_production_registry_g1_is_unpassable():
-    """The production registry ships with exactly the DR02 interim record —
-    ruling_authority=None — so G1 cannot pass no matter how the rest of the
-    build progresses. This is deliberate (DR02 S1), not a gap to close here."""
+def test_production_registry_g1_evidence_is_now_complete():
+    """**Rewritten 2026-07-30**, replacing `test_production_registry_g1_is_
+    unpassable`, in the same change that rewired `g1_ready()`.
+
+    The old test asserted G1 could not pass "no matter how the rest of the
+    build progresses", on the grounds that `ruling_authority=None` made it
+    unsatisfiable by construction. The ratified amendment moved that
+    requirement to G1-CERT, and the shipped record now carries the Approval
+    Pack as a stored, versioned `source_ref` at SCREENED — which is exactly
+    what redefined-G1 asks for.
+
+    So the assertion flips, and the flip is the point of the change rather
+    than a relaxation of it: screening is something engineering can complete,
+    and it has been completed.
+    """
     ready, blockers = build_default_registry().g1_ready()
-    assert ready is False
-    assert blockers
+    assert ready is True
+    assert blockers == []
+
+
+def test_g1_evidence_being_ready_is_not_the_same_as_g1_being_passed():
+    """The distinction that keeps the test above from being dangerous.
+
+    `g1_ready()` answers "is the registry evidence in place". Conferring a
+    gate is a governance act recorded in `config/system.yaml`'s
+    `gates_passed`, and nothing in the registry can perform it. Reading a True
+    from `g1_ready()` as "G1 passed" would be the same error the authority
+    model's 'a declared stage is not self-certifying' rule exists to prevent.
+    """
+    from adaptive_apex.config import get_governance_config, load_yaml
+    from adaptive_apex.governance.authority import Gate, position_from_config
+
+    ready, _ = build_default_registry().g1_ready()
+    assert ready is True
+
+    shipped = position_from_config(
+        get_governance_config(load_yaml("config/system.yaml")))
+    assert shipped.gates_passed == ()
+    assert Gate.G1 not in shipped.gates_passed
+
+
+def test_the_shipped_record_still_cannot_satisfy_g1_cert():
+    """DR02's safeguard S1 survives the amendment intact — it just bites in a
+    different place. An empty `ruling_authority` no longer blocks the
+    screening gate; it still blocks the compliance claim, so the interim list
+    cannot become the compliance basis."""
+    from adaptive_apex.compliance.g1_cert import (
+        Audience, ClaimPosture, ComplianceClaim, evaluate_g1_cert)
+
+    verdict = evaluate_g1_cert(
+        ClaimPosture(claim=ComplianceClaim.COMPLIANT, audience=Audience.EXTERNAL),
+        build_default_registry())
+    assert verdict.triggered is True
+    assert verdict.blocks is True
