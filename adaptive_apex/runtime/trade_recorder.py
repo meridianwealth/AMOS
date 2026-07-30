@@ -16,8 +16,19 @@ class TradeRecorder:
         self.realized_path = self.output_dir / "realized_trades.jsonl"
         self.decisions_path = self.output_dir / "decisions.jsonl"
 
-    def build_trade_id(self, symbol: str, entry_ts: str) -> str:
-        return f"{symbol}:{entry_ts}"
+    def build_trade_id(self, symbol: str, entry_ts: str, bar_index: int,
+                       mode: str) -> str:
+        """Identify a trade by symbol, timestamp, bar and mode.
+
+        Open item #30. This was ``f"{symbol}:{entry_ts}"``, which is a symbol
+        plus a timestamp and nothing else — two trades on the same symbol at
+        the same bar collide by construction, and every record written so far
+        carries the single value ``BTC-USD:2026-06-10T00:00:00Z``. The bar index
+        and mode come from `strategy_testing/t1_strategy_tester.py`'s existing
+        `f"{symbol}:{ts}:{bar_index}:{self.mode}"`; the safe pattern already
+        existed in the repo, the paper path just did not use it.
+        """
+        return f"{symbol}:{entry_ts}:{bar_index}:{mode}"
 
     def _to_jsonable(self, value: Any) -> Any:
         if value is None:

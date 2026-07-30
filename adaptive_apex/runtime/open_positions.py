@@ -21,6 +21,10 @@ class OpenPaperPosition:
     expected_edge_to_cost: float
     realistic_net_edge_bps: float
     realistic_edge_to_cost: float
+    # The event ordinal this position was entered on. Held on the position, not
+    # recomputed, so entry, exit and snapshot all derive the same trade_id
+    # (open item #30). Mirrors BacktestPosition.entry_bar_index.
+    entry_bar_index: int = 0
 
 
 class OpenPositionBook:

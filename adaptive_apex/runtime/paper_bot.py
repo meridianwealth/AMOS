@@ -39,6 +39,7 @@ class PaperBot:
         recorder: TradeRecorder | None = None,
         position_book: OpenPositionBook | None = None,
         quantity: float = 1.0,
+        mode: str = "paper",
     ):
         self.pipeline = pipeline or RuntimePipeline()
         self.lifecycle = lifecycle or TradeLifecycleManager()
@@ -47,11 +48,16 @@ class PaperBot:
         self.recorder = recorder or TradeRecorder()
         self.position_book = position_book or OpenPositionBook()
         self.quantity = float(quantity)
+        self.mode = str(mode)
+        # Monotonic event ordinal, stamped onto each entry so two trades on the
+        # same symbol and timestamp cannot share a trade_id (open item #30).
+        self._bar_index = -1
 
         if self.quantity <= 0.0:
             raise ValueError("PaperBot quantity must be positive.")
 
     def on_market_event(self, instrument: InstrumentSpec, market_event: dict) -> dict:
+        self._bar_index += 1
         symbol = str(market_event["symbol"])
         venue = str(market_event["venue"])
 
@@ -75,6 +81,8 @@ class PaperBot:
                     "trade_id": self.recorder.build_trade_id(
                         symbol=open_position.symbol,
                         entry_ts=open_position.entry_ts,
+                        bar_index=open_position.entry_bar_index,
+                        mode=self.mode,
                     ),
                     "entry_price": open_position.entry_price,
                     "entry_ts": open_position.entry_ts,
@@ -165,12 +173,15 @@ class PaperBot:
             expected_edge_to_cost=float(result.economics.edge_to_cost),
             realistic_net_edge_bps=float(result.economics.realistic_net_edge_bps),
             realistic_edge_to_cost=float(result.economics.realistic_edge_to_cost),
+            entry_bar_index=self._bar_index,
         )
         self.position_book.open(position)
 
         trade_id = self.recorder.build_trade_id(
             symbol=position.symbol,
             entry_ts=position.entry_ts,
+            bar_index=position.entry_bar_index,
+            mode=self.mode,
         )
 
         self.recorder.record_entry(
@@ -237,6 +248,8 @@ class PaperBot:
         trade_id = self.recorder.build_trade_id(
             symbol=position.symbol,
             entry_ts=position.entry_ts,
+            bar_index=position.entry_bar_index,
+            mode=self.mode,
         )
 
         self.recorder.record_exit(
@@ -292,6 +305,8 @@ class PaperBot:
                 "trade_id": self.recorder.build_trade_id(
                     symbol=p.symbol,
                     entry_ts=p.entry_ts,
+                    bar_index=p.entry_bar_index,
+                    mode=self.mode,
                 ),
                 "symbol": p.symbol,
                 "venue": p.venue,
@@ -327,6 +342,7 @@ class PaperBot:
                 "expected_edge_to_cost": pos.expected_edge_to_cost,
                 "realistic_net_edge_bps": pos.realistic_net_edge_bps,
                 "realistic_edge_to_cost": pos.realistic_edge_to_cost,
+                "entry_bar_index": pos.entry_bar_index,
             }
 
         portfolio_lots = {}
@@ -376,8 +392,11 @@ class PaperBot:
                 expected_edge_to_cost=float(p.get("expected_edge_to_cost", 0.0)),
                 realistic_net_edge_bps=float(p.get("realistic_net_edge_bps", 0.0)),
                 realistic_edge_to_cost=float(p.get("realistic_edge_to_cost", 0.0)),
+                entry_bar_index=int(p.get("entry_bar_index", 0)),
             )
             self.position_book.open(position)
+            # Never re-issue an ordinal a restored position already holds.
+            self._bar_index = max(self._bar_index, position.entry_bar_index)
 
         for symbol, lots_data in state.get("portfolio_lots", {}).items():
             self.portfolio._lots[symbol] = [
