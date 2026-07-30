@@ -6,8 +6,14 @@
 
 ## What this system is
 
-A modular, Sharia-compliant (spot-only, long-only, no leverage, no margin, no
-interest) algorithmic crypto trading system. BTC-USD on Kraken is the only
+A modular, **Sharia-screened** (spot-only, long-only, no leverage, no margin,
+no interest) algorithmic crypto trading system. *Screened*, not *compliant*:
+instruments are evaluated against a named, versioned, sourced methodology and
+recorded in the eligibility registry, which engineering can do. **Compliant**
+would mean an appointed Sharia authority had reviewed these specific
+instruments and ruled on them, and none has — `ruling_authority` is empty on
+every record. See ARCH-06's ratified screened/compliant claim split
+(2026-07-30) and `adaptive_apex/compliance/g1_cert.py`. BTC-USD on Kraken is the only
 validated venue. The project's success criterion is a **validated edge net of
 real costs** — not shipped features. Strategies tested so far: v1, v2, v3 —
 **all killed**. Validated edges: **zero**. Treat any code path or document

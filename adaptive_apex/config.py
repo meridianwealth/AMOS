@@ -75,6 +75,25 @@ def get_governance_config(cfg: dict) -> dict:
     }
 
 
+def get_compliance_config(cfg: dict) -> dict:
+    """Apex's declared Sharia claim posture (ARCH-06 amendment §3, G1-CERT).
+
+    Returned raw; `compliance.g1_cert.posture_from_config()` does the enum
+    coercion and raises on anything it does not recognise. Defaults are the
+    weakest claim available — no claim, to nobody, on own capital — so a
+    missing block can never read as a stronger assertion than one actually
+    made. The failure mode worth avoiding here is a config omission that
+    silently declares compliance.
+    """
+    compliance = cfg.get("compliance", {})
+    return {
+        "claim": str(compliance.get("claim", "NONE")),
+        "audience": str(compliance.get("audience", "ENGINEERING")),
+        "external_capital": bool(compliance.get("external_capital", False)),
+        "surfaces": list(compliance.get("surfaces") or []),
+    }
+
+
 def get_cost_config(cfg: dict) -> dict:
     # `costs` lives under `gates:` in config/system.yaml. This previously read
     # the top level, found nothing, and returned the hardcoded default on every

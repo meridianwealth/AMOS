@@ -2576,3 +2576,185 @@ Open questions raised for the person:
   - The two stale headings in defect 3 above.
 
 Status: **SUPERSEDED — v4 withdrawn pre-test; programme AWAITING DATA INFRASTRUCTURE (Module 3, vendor access)**
+
+---
+
+## Governance addendum — ARCH-06 amendment: the Sharia-screened / Sharia-compliant claim split
+Date: 2026-07-30
+
+Baseline suite (before this addendum): 594/594 passed
+Final suite (after this addendum):     635/635 passed (+41, all new)
+
+**Ratified 2026-07-30 by Hussain, Chief Technology Officer and named governance
+authority for AMOS. Decision: APPROVED. No conditions stated.** Filed here per
+the amendment's §8 instruction that `MILESTONE_LEDGER.md` — dated and
+git-tracked — is the record of whether a governance decision is actually in
+force, and that a vault note describing a decision is not itself that record.
+
+Source documents (vault, not git-tracked):
+  - `03-decisions/ARCH06-Amendment-Sharia-Screened-Compliant-Split.md`
+  - `03-decisions/AMOS_Sharia_Advisory_Board_Approval_Pack_v1.0.docx`
+
+**What the amendment changes, in one sentence.** AMOS stops asserting
+**"Sharia-compliant"** as its default operating claim and asserts
+**"Sharia-screened"** instead — a factual, referenced, non-religious claim
+requiring no external ruling — reserving "Sharia-compliant" for the point, if
+any, where the claim is relied on by someone outside the engineering team.
+
+**Why the distinction is not cosmetic.** The two claims have different
+truth-makers. Screened is something engineering can make true by applying a
+published methodology mechanically and storing the reference. Compliant can be
+made true only by a named, appointed Sharia authority reviewing these specific
+instruments — §14 bars AI from it, §12 reserves it to religious authority
+rather than engineering sign-off. The repo asserted the second while only ever
+having done the first: `ruling_authority` has been `None` on every record since
+Milestone 5, deliberately, while `README.md` simultaneously described the
+system as "Sharia-compliant". That is the gap this closes.
+
+**G1-CERT is claim-triggered, not stage-triggered — the load-bearing design
+choice.** Tying certification to Stage 4 was rejected in the amendment's §1 for
+two reasons worth restating, because both look like details and are not. Stage
+4 / A5 is recorded in the Milestone 6 ledger entry as **deferred, no path
+built**, so gating certification there would put the requirement past the edge
+of anything built or scheduled — functionally identical to deleting it. And it
+runs backwards: the authority ladder escalates review as risk escalates, so
+gating certification at the top of it would hand the highest-authority tier the
+*least* Sharia scrutiny.
+
+Files touched:
+  - `adaptive_apex/compliance/eligibility_registry.py` — `CertificationLevel`
+    (INCOMPLETE / SCREENED / CERTIFIED) on `EligibilityRecord` and
+    `EligibilityAnswer`, defaulting to INCOMPLETE; a `certification_note`
+    field; three new `register()` guards; `_validate_ruling_authority`; a
+    public `records` accessor; the interim BTC-USD/Kraken record moved to
+    SCREENED with the Approval Pack attached as `source_ref`.
+  - `adaptive_apex/compliance/g1_cert.py` — **new.** G1-CERT itself:
+    `ClaimPosture`, `evaluate_g1_cert`, the generated-output scan, and
+    `APEX_DECLARED_CLAIM_POSTURE`.
+  - `adaptive_apex/compliance/purification.py` — the §6 sweep's open question
+    on whether screening still carries a purification obligation, answered
+    provisionally (it does) with the reasoning recorded.
+  - `adaptive_apex/config.py` — `get_compliance_config()`.
+  - `config/system.yaml` — a `compliance:` block declaring the claim posture.
+  - `tests/test_g1_cert.py` — **new**, 41 tests.
+  - `README.md`, `STRATEGY_HISTORY.md` — §6's sweep, corrected in place.
+  - Vault: `01-architecture/S43-governance-gates.md` (§43 canonical text),
+    `03-decisions/AMOS-approval-pack-v1.0-ported.md` (new),
+    `03-decisions/Interim Sharia Screening Framework.md` (DR02 retitle, found
+    already applied), `05-build/open-items.md` (ratification table).
+
+### The "Mr. Mufti" guard
+
+The Approval Pack names its high-level adjudicator as **"Mr. Mufti"** — two
+honorifics and no person. No affiliation, no credentials, no identity anyone
+could later check a review against. `register()` now refuses that shape of
+string for `ruling_authority` outright, requiring `<name>, <credential or
+affiliation>` with at least one non-honorific token in the name part.
+
+This is strict on purpose. Every record in the build carries
+`ruling_authority=None`, so the only string this guard can ever reject is the
+**first real one somebody enters** — which is the one occasion strictness is
+worth having, and the one occasion nobody will be in the mood for it. Alongside
+it: `CERTIFIED` additionally requires a `certification_note` confirming the
+named authority reviewed *this* instrument, which is what stops certification
+being manufactured by adding a name to an existing engineering-judgment record.
+
+### The two Definition-of-Done tests, and why they come as a pair
+
+`test_g1_cert_does_not_fire_at_the_current_declared_position` and
+`test_g1_cert_fires_the_moment_external_reliance_is_declared`. The second is a
+negative control, and without it the first would be worth very little: a gate
+that has never been tripped and a gate that *cannot* be tripped produce the
+same green tick. That is the M9 false-PASS sweep's Layer 2 distinction, applied
+here before it could become a finding rather than after.
+
+The first test is written as a proof rather than an assertion. It does not take
+"no external compliance claim is made" on trust from the config file — it scans
+what Apex actually generates (every registry summary, the compliance gate's
+decision, `README.md`, `STRATEGY_HISTORY.md`, and every text artifact under
+`artifacts/`) and shows the claim is absent there. The config declaration is
+descriptive, exactly as the governance block above it is; what makes it true is
+the evidence, and a declaration that could not be contradicted by evidence
+would be worth nothing. The test asserts the surface list is non-trivial before
+concluding it is clean, so "nothing found" cannot be produced by "nothing
+looked at".
+
+Both hold with `certification_level=INCOMPLETE` on every record, per §7 — the
+flag being up is not what G1-CERT checks for, and a parametrized test proves
+the dormant case stays dormant and the triggered case stays triggered against a
+fully INCOMPLETE register.
+
+### The output scan, and what it is not
+
+Amendment §4 asks for structural enforcement that no generated output renders a
+non-CERTIFIED record as "compliant". The first implementation was a substring
+scan for "compliant" — and it immediately flagged the amendment's *own
+corrective prose*: "*Screened*, not *compliant*", "the screened/compliant claim
+split". A scan whose first act is to condemn its own remedy gets switched off,
+and then catches nothing. It was replaced with an assertion-shaped rule
+(compound claims and affirmative predicates, negations exempted).
+
+**Its limits are recorded as a test, not only a docstring.** "Approved by our
+scholars" passes it. This is a backstop against careless phrasing, not a
+substitute for §6's human sweep, and that sweep stays in the process.
+
+### Three things deliberately not done, each surfaced rather than resolved
+
+  1. **`g1_ready()` still implements the pre-amendment G1.** The ratified §43
+     text says G1 approves the *screening* record and does **not** require
+     `ruling_authority`; the code still requires it. This is the one place
+     where code and ratified architecture now disagree, and it is left open
+     knowingly. Reasons: the accompanying work order scopes the code change to
+     the schema and the G1-CERT tests and does not include it; G1 is one of
+     Stage 1's three entry gates, so making it passable on the interim record
+     is a **gate conferral** — a governance act, not a documentation change;
+     and it would regress M5's two Definition-of-Done tests (`test_e9`,
+     `test_production_registry_g1_is_unpassable`), which should be rewritten in
+     the same change that rewires the rule, so the record shows one decision
+     rather than a test quietly relaxing. **G1 stays unpassable meanwhile — the
+     gate refuses more than the architecture now requires, never less.**
+     Recorded in the code, in vault §43, and here. **Needs a decision.**
+
+  2. **Whether outside capital alone triggers G1-CERT.** §7's boundary
+     condition says it does — *"outside capital enters, or 'compliant' is
+     asserted"*, either one. §2 says the screened claim may appear "in any
+     external material", which read alone would permit outside capital under a
+     screened-only claim. §7 is the more specific statement and is the
+     conservative direction, so **§7's default is implemented** and the tension
+     is flagged, per the standing rule on governance calls. **Needs a
+     decision.**
+
+  3. **`SCREENED` at evidence tier S1.** §4 says SCREENED requires a
+     `source_ref` "at evidence tier S2 or above". Read by *strength* that would
+     mean {S1, S2} and would exclude S4 — impossible, since the amendment's own
+     worked example is the S4 BTC-USD record. So it is read numerically as
+     S2/S3/S4, which has the odd consequence that an **S1** record ("clear
+     mainstream position", the strongest tier) cannot be SCREENED. No S1 record
+     exists, so nothing is blocked today. **Flagged for the appointed
+     authority.**
+
+Also carried, from the Approval Pack diff recorded in the ported vault note:
+§5 permits APPROVED on "a named recognised ruling authority **or named AMOS
+house determination**"; the code permits only the first, because DR02's
+safeguard S1 exists to close exactly that second door. Divergence is in the
+conservative direction; left as-is and flagged.
+
+A second, smaller carry from the same diff: §6 introduces live-verification
+deadlines (10 business days to resolve, mandatory escalation at 30 calendar
+days) that **DR02 does not contain**. DR02 leaves the maximum unverified-hold
+period unset and makes G5 unpassable until it is set. These figures are not
+wired anywhere, and whether they satisfy DR02's G5 condition is the appointed
+authority's call.
+
+**One document named in the work order was not found in the vault:**
+`ARCH06-Amendment-Process-and-Template.md`. Its §3 correct-in-place convention
+and §8 dated-header recommendation were followed as described *within the
+amendment itself*, and as already applied to DR02, but the template was not
+read directly.
+
+Open item #1 (Sharia authority appointment) is unchanged in substance and
+clarified in role: it is now understood as the trigger for **G1-CERT**, not for
+G1 itself.
+
+Status: **RATIFIED AND IN FORCE — 2026-07-30. Three governance calls surfaced
+above await a decision; none blocks the current position.**

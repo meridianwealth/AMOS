@@ -88,6 +88,17 @@ If the last entry is `BLOCKED`, resolve it with me before writing code.
   in the report, and surface it — don't resolve it and move on.
 - **Never log credentials.** Related: `execution/live_factory.py` currently
   prints API key/secret length and prefix; Milestone 1 removes it.
+- **Sharia eligibility status — read the ledger first** (ARCH-06 amendment §8,
+  ratified 2026-07-30). Before consulting or asserting anything about Sharia
+  status: (a) read the `MILESTONE_LEDGER.md` governance addendum for the
+  screened/compliant claim split; (b) treat the vault notes as narrative and
+  sourcing detail, **not** as the record of whether a decision is ratified —
+  the dated, git-tracked ledger entry is that record; (c) never treat an
+  unsigned draft as governing, in the vault or in chat, however complete it
+  reads. AMOS is **Sharia-screened**, not Sharia-compliant: no authority has
+  ruled on any instrument, `ruling_authority` is empty on every record, and
+  asserting "compliant" to anyone outside engineering is what G1-CERT gates
+  (`adaptive_apex/compliance/g1_cert.py`).
 
 ---
 
