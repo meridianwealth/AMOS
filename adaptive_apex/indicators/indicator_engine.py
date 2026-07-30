@@ -282,7 +282,7 @@ class IndicatorEngine:
     Thread safety: NOT thread-safe. Push and read from a single thread.
 
     Usage:
-        engine = IndicatorEngine(symbol="BTC-USD", venue="coinbase")
+        engine = IndicatorEngine(symbol="BTC-USD", venue="kraken")
 
         # Warmup (historical bars, oldest first):
         for bar in daily_history:

@@ -1,3 +1,20 @@
+"""DEPRECATED — superseded by ``execution/cost_registry.py`` at Milestone 4.
+
+This table is the pre-M4 cost source. It must not be reached from any live,
+paper or research execution path: two cost sources for one number is R-002, the
+defect this programme exists to close. Nothing imports it, and
+``test_single_venue_discipline`` and ``test_cost_registry_conformance``'s T2
+both hold that line.
+
+It is kept, unimported, only so the superseded figures remain legible next to
+the registry's measured ones. A venue appearing here confers nothing: pricing
+requires a registered ``CostSchedule``, and its absence raises
+``CostScheduleAbsent`` rather than falling back to anything below.
+
+The ``coinbase`` entry was removed 2026-07-29 — it was never costed under M4,
+never had an eligibility record, and its presence here let a hardcoded
+``venue="coinbase"`` in ``run_paper_bot.py`` resolve a cost before M4 landed.
+"""
 from dataclasses import dataclass
 
 
@@ -9,7 +26,8 @@ class FeeSchedule:
 
 
 DEFAULT_FEE_SCHEDULES = {
-    "coinbase": FeeSchedule(venue="coinbase", maker_bps=10.0, taker_bps=20.0),
+    # "coinbase" removed 2026-07-29 — see the module docstring. Do not re-add a
+    # venue here to make it tradeable; register a measured CostSchedule instead.
     "binance": FeeSchedule(venue="binance", maker_bps=10.0, taker_bps=10.0),
 # Measured 2026-05-31 against real Kraken spot fills (lowest volume tier):
     # taker fee = 40 bps/side. Maker = 25 bps/side per Kraken's published

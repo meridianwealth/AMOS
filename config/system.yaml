@@ -110,12 +110,12 @@ paper:
   warmup_bars: 0  # 0 = disabled; Kraken returns 720 daily bars so ema_200 is valid from day 1
   output_dir: artifacts/paper_live  # separate from artifacts/paper which is used by tests
 
-coinbase:
-  api_base_url: https://api.exchange.coinbase.com
-  api_key: 
-  api_secret: 
-  api_passphrase: YOUR_API_PASSPHRASE
-  auth_mode: disabled
+# coinbase: REMOVED 2026-07-29. Coinbase was never costed under the Milestone 4
+# cost registry and never had an eligibility record built, yet this stanza plus a
+# hardcoded venue="coinbase" in run_paper_bot.py produced 9 decision records
+# against an unregistered second venue. This programme's foundation is BTC-USD on
+# Kraken only. Re-adding connection settings does not make a venue tradeable — a
+# measured CostSchedule must be registered first, or resolve() raises.
 
 kraken:
   api_base_url: https://api.kraken.com
