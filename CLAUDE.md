@@ -1,8 +1,16 @@
 # Adaptive Apex → AMOS — Claude Code orientation
 
-Sharia-constrained crypto trading system being brought up to the ARCH-06 v1.6
-architecture. **82 tests currently pass** (`python -m pytest tests/ -q`) — that
-number is the baseline for every change.
+**Sharia-screened** crypto trading system being brought up to the ARCH-06 v1.6
+architecture. **672 tests pass as of 2026-07-30** (`python -m pytest tests/ -q`).
+
+**Run the suite and use the number you get, not the number on this line.** It
+read 82 until 2026-07-30, by which point the true figure was 672 — a line
+stating a live count goes stale silently every time anyone adds a test, and a
+baseline taken from a stale line is worse than no baseline. The rule is the
+suite passes before your change and passes after it, with the only delta being
+tests you deliberately added.
+
+*Screened*, not *compliant*: see the Sharia note under Standing rules.
 
 ---
 
