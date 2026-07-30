@@ -223,7 +223,8 @@ class EligibilityAnswer:
         return "\n".join(lines)
 
 
-def _validate_ruling_authority(asset_id: str, value: str) -> None:
+def _validate_named_authority(asset_id: str, value: str,
+                              field_name: str = "ruling_authority") -> None:
     """Amendment §4 — the "Mr. Mufti" guard.
 
     The Approval Pack names its adjudicator as **"Mr. Mufti"**: two honorifics
@@ -247,13 +248,13 @@ def _validate_ruling_authority(asset_id: str, value: str) -> None:
     text = (value or "").strip()
     if not text:
         raise RegistryMisuse(
-            f"{asset_id}: ruling_authority was set to an empty string. Leave it "
+            f"{asset_id}: {field_name} was set to an empty string. Leave it "
             "None — an absent authority is recorded as absent, never as blank.")
 
     separator = next((s for s in _CREDENTIAL_SEPARATORS if s in text), None)
     if separator is None:
         raise RegistryMisuse(
-            f"{asset_id}: ruling_authority {value!r} carries no credential or "
+            f"{asset_id}: {field_name} {value!r} carries no credential or "
             "affiliation. Required shape is '<name>, <credential/affiliation>' "
             "— e.g. 'Mufti Taqi Usmani, Chairman — AAOIFI Shariah Board'. A "
             "name or title alone is not a verifiable identity (amendment §4).")
@@ -264,16 +265,24 @@ def _validate_ruling_authority(asset_id: str, value: str) -> None:
 
     if not any(t not in _HONORIFICS for t in name_tokens):
         raise RegistryMisuse(
-            f"{asset_id}: ruling_authority {value!r} names nobody — every word "
+            f"{asset_id}: {field_name} {value!r} names nobody — every word "
             "of it is a title or honorific. 'Mr. Mufti' is the case this guard "
             "exists for: a title is not an individual, and a record cannot be "
             "CERTIFIED against one (amendment §4).")
 
     if len(credential_part.strip(" -—–(),;/")) < 3:
         raise RegistryMisuse(
-            f"{asset_id}: ruling_authority {value!r} opens a credential clause "
+            f"{asset_id}: {field_name} {value!r} opens a credential clause "
             "and leaves it empty. State the appointing institution or the "
             "credential that makes this authority checkable.")
+
+
+def _validate_ruling_authority(asset_id: str, value: str) -> None:
+    """The Sharia-ruling call site. Kept as its own name because populating
+    `ruling_authority` is a categorically different act from naming a
+    governance signatory, even though the string has to satisfy the same
+    shape — see `InterimHoldPolicy.accepted_by`."""
+    _validate_named_authority(asset_id, value, "ruling_authority")
 
 
 class EligibilityRegistry:
@@ -532,7 +541,104 @@ def unverified_hold_ruling() -> Optional[UnverifiedHoldRuling]:
     return None
 
 
-def g5_ready(ruling: Optional[UnverifiedHoldRuling] = None) -> tuple:
+@dataclass(frozen=True)
+class InterimHoldPolicy:
+    """An operator-accepted interim standing in for the unruled period.
+
+    **This is not a Sharia ruling and cannot become one.** It carries
+    `accepted_by`, never `ruling_authority`, and nothing here populates that
+    field on any record. The distinction is the same one the whole
+    screened/compliant amendment turns on: an engineering or governance
+    signatory can accept a *risk*, and only an appointed Sharia authority can
+    issue a *ruling*. Collapsing the two is the "Mr. Mufti" defect wearing a
+    different hat.
+
+    **Why this is a coherent position and not just expedience.** G1-CERT is
+    already dormant on exactly this reasoning — own capital, no external party,
+    so the person bearing the risk is the person accepting it. The same
+    argument carries here: DR02's R3 defers the hold period because nothing is
+    owned before Stage 2; at Stage 2-3 something *is* owned, but only by the
+    architect, and no one else is exposed to the consequence of holding it.
+
+    **It expires.** DR02's own justification for wiring the condition into the
+    gate is that "the deferral cannot outlive its own basis" — an override with
+    no expiry would recreate precisely the problem the condition exists to
+    prevent, one level up.
+    """
+    max_days: int
+    accepted_by: str          # governance signatory — NOT a ruling authority
+    accepted_on: date
+    expires_on: date
+    basis: str
+    own_capital_only: bool = True
+
+    def __post_init__(self) -> None:
+        if not isinstance(self.max_days, int) or isinstance(self.max_days, bool):
+            raise RegistryMisuse(
+                "interim hold period must be a whole number of days")
+        if self.max_days <= 0:
+            raise RegistryMisuse(
+                f"interim hold period must be positive, got {self.max_days}")
+        if self.expires_on <= self.accepted_on:
+            raise RegistryMisuse(
+                "an interim hold policy must expire after it is accepted — an "
+                "override with no live expiry is the thing DR02's condition "
+                "exists to prevent")
+        if not self.own_capital_only:
+            raise RegistryMisuse(
+                "the interim hold policy is accepted on an own-capital-only "
+                "basis. Once capital other than the architect's own is "
+                "exposed, the person bearing the risk is no longer the person "
+                "accepting it, and only a Sharia authority's ruling will do.")
+        _validate_named_authority(
+            "interim hold policy", self.accepted_by, "accepted_by")
+
+    def expired_on(self, as_of: date) -> bool:
+        return as_of >= self.expires_on
+
+
+# ---- the interim policy actually in force
+#
+# Accepted 2026-07-30 by the named governance authority, at his direction,
+# after the alternatives were put to him: amend DR02's clause, or remove the
+# condition. He chose the override, which is the only one of the three that
+# neither edits a ratified Sharia decision record nor lets the code contradict
+# one.
+#
+# **The number is sourced, not invented.** 30 calendar days is the Approval
+# Pack v1.0 §6 escalation threshold for live unresolved verification
+# ("target resolution within 10 business days; mandatory escalation at 30
+# calendar days") — the closest thing to a hold limit anywhere in the
+# programme's own screened-tier evidence. Engineering picking a number out of
+# the air is exactly what this field must not contain.
+#
+# **The expiry is 2026-11-30**, which is both the Approval Pack §7 four-month
+# review point and the interim BTC-USD/Kraken eligibility record's own expiry.
+# The override cannot outlive the screening record it rides on.
+INTERIM_HOLD_ACCEPTED_ON = date(2026, 7, 30)
+INTERIM_HOLD_EXPIRES_ON = date(2026, 11, 30)
+INTERIM_HOLD_MAX_DAYS = 30
+
+
+def interim_hold_policy() -> Optional[InterimHoldPolicy]:
+    """The interim policy in force, or None once it has been superseded."""
+    return InterimHoldPolicy(
+        max_days=INTERIM_HOLD_MAX_DAYS,
+        accepted_by=(
+            "Hussain, Chief Technology Officer — named governance authority "
+            "for AMOS"),
+        accepted_on=INTERIM_HOLD_ACCEPTED_ON,
+        expires_on=INTERIM_HOLD_EXPIRES_ON,
+        basis=(
+            "own capital only, no external party exposed; 30 days taken from "
+            "Approval Pack v1.0 §6's escalation threshold. Interim governance "
+            "acceptance pending DR02 carried item 2 — NOT a Sharia ruling"),
+    )
+
+
+def g5_ready(ruling: Optional[UnverifiedHoldRuling] = None,
+             interim: Optional[InterimHoldPolicy] = None,
+             as_of: Optional[date] = None) -> tuple:
     """DR02: *"G5 shall not pass while the maximum unverified-hold period is
     unset."* Returns (ready, blocking_reasons).
 
@@ -547,16 +653,50 @@ def g5_ready(ruling: Optional[UnverifiedHoldRuling] = None) -> tuple:
     The default is `None` — unset — so a caller who supplies nothing gets a
     refusal, never an accidental pass. The only way through is a real
     `UnverifiedHoldRuling`, which cannot be built without a named,
-    credentialed authority.
+    credentialed authority — or, until one exists, an `InterimHoldPolicy`
+    accepted by the governance authority, which is a weaker thing and says so.
+
+    Returns `(ready, blockers, note)`. `note` is non-empty only when the pass
+    came from the interim override, so a caller can record *how* G5 passed
+    rather than only that it did. A pass on an override and a pass on a ruling
+    must never look the same in an audit trail.
     """
-    if ruling is None:
+    # A real ruling always wins and needs no expiry check — it is the thing
+    # DR02 asks for, not a stand-in for it.
+    if ruling is not None:
+        return True, [], ""
+
+    if interim is None:
         return False, [
             "DR02: the maximum unverified-hold period is unset. G5 authorises "
             "non-zero capital, which is the point R3's 'no capital before "
             "Stage 2' basis expires — the period must be ruled before then "
             "(DR02, carried to the Sharia authority as item 2)."
-        ]
-    return True, []
+        ], ""
+
+    # An expiring override that is never checked against a date is not an
+    # expiring override. Fail closed rather than honour it blind.
+    if as_of is None:
+        return False, [
+            "an interim hold policy is in force but no `as_of` date was "
+            "supplied, so its expiry could not be checked. Thread the decision "
+            "date through `AuthorityRequest.as_of` — an override honoured "
+            "without checking its expiry is an override with no expiry."
+        ], ""
+
+    if interim.expired_on(as_of):
+        return False, [
+            f"the interim hold policy expired {interim.expires_on} and has not "
+            "been replaced. DR02's carried item 2 is still unruled, so G5 "
+            "refuses again — which is the expiry doing its job, not a fault."
+        ], ""
+
+    return True, [], (
+        f"G5_PASSED_ON_INTERIM_OVERRIDE — {interim.max_days}-day interim hold "
+        f"policy accepted by {interim.accepted_by} on {interim.accepted_on}, "
+        f"expiring {interim.expires_on}. NOT a Sharia ruling; DR02 carried "
+        f"item 2 remains unruled."
+    )
 
 
 def no_auto_exit(status_change_from: Status, status_change_to: Status) -> dict:

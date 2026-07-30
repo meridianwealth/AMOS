@@ -3214,3 +3214,125 @@ every other gate in `gates_passed` is still accepted on assertion.
 
 Status: **DR02's G5 enforcement clause is live.** G5 is unpassable until a
 named, credentialed Sharia authority rules the maximum unverified-hold period.
+
+---
+
+## Governance addendum 4 — interim hold policy accepted: G5 unblocked through Stage 3
+Date: 2026-07-30
+
+Baseline suite (before this addendum): 657/657 passed
+Final suite (after this addendum):     668/668 passed (+11 new)
+
+**Decision, and whose it is.** Addendum 3 wired DR02's G5 condition and, in
+doing so, put the Sharia authority appointment (open item #1 — no target
+milestone, longest lead time in the programme) on the critical path to
+**Stage 2**. Asked for that to be unblocked through Stage 3, three options were
+put to the named governance authority:
+
+  1. an interim governance override,
+  2. amending DR02's enforcement clause,
+  3. removing the G5 precondition.
+
+**He chose (1), 2026-07-30.** It is the only one of the three that neither
+edits a ratified Sharia decision record nor lets the code contradict one.
+
+### What was explicitly not done
+
+**Hussain was not recorded as the ruling authority.** He is Chief Technology
+Officer and AMOS's named governance authority; he is not a Sharia adjudicator,
+and §14 places Sharia interpretation outside both AI and engineering. Writing
+his name into `ruling_authority` to satisfy the gate would have been the "Mr.
+Mufti" defect wearing a different hat — a non-Sharia authority populating a
+Sharia ruling field — three weeks after this programme built a guard
+specifically to stop that. `UnverifiedHoldRuling` is untouched and
+`unverified_hold_ruling()` still returns `None`. DR02's carried item 2 remains
+unruled and is recorded as unruled.
+
+### The mechanism
+
+`InterimHoldPolicy` is a separate type from `UnverifiedHoldRuling` and carries
+`accepted_by`, never `ruling_authority`. Nothing about it touches any
+eligibility record; the BTC-USD/Kraken record's `ruling_authority` is still
+`None`, asserted by test.
+
+  - **The period is sourced, not invented.** 30 calendar days is Approval Pack
+    v1.0 §6's escalation threshold for live unresolved verification, the
+    closest thing to a hold limit in the programme's own screened-tier
+    evidence. A field DR02 reserves for a ruling must not be filled with a
+    number engineering picked, even provisionally.
+  - **It expires 2026-11-30**, which is Approval Pack §7's four-month review
+    point *and* the interim BTC-USD/Kraken eligibility record's own expiry —
+    so the override cannot outlive the screening record it rides on. A test
+    pins the two dates together. DR02's stated reason for wiring the condition
+    into the gate is that "the deferral cannot outlive its own basis"; an
+    override without a live expiry would recreate that problem one level up.
+  - **It is own-capital-only, enforced.** Constructing one with
+    `own_capital_only=False` raises. The basis of the acceptance is that the
+    person bearing the risk is the person accepting it — the same boundary
+    G1-CERT already draws. Once outside capital is exposed that basis is gone
+    and only a ruling will do.
+  - **`accepted_by` still refuses a bare title.** Weaker than a ruling is not
+    the same as unaccountable.
+
+### The pass is recorded, not silent
+
+`AuthorityResolution` gains a `notes` channel, separate from `reasons` so it
+cannot affect `permitted`. A Stage 2 grant now reads:
+
+    stage 2 / MICRO_LIVE: A3 GRANTED (ceiling A3)
+        NOTE: G5_PASSED_ON_INTERIM_OVERRIDE — 30-day interim hold policy
+        accepted by Hussain, Chief Technology Officer — named governance
+        authority for AMOS on 2026-07-30, expiring 2026-11-30. NOT a Sharia
+        ruling; DR02 carried item 2 remains unruled.
+
+This is the point of the design rather than decoration. A pass on an override
+and a pass on a scholarly ruling must never look identical in an audit trail —
+that is the screened/compliant conflation again, moved from the record layer to
+the gate layer.
+
+### Dates are threaded, never read
+
+An expiring override needs to know when "now" is, and this programme forbids
+reading the wall clock inside a decision path. So `AuthorityRequest` gains an
+optional `as_of`, and resolution stays a pure function of the request.
+
+**Absent a date, the gate fails closed** — `build_default_model()` with no
+`as_of` refuses G5 exactly as it did before this change. An override honoured
+without checking its expiry is an override with no expiry, so it is not
+honoured at all.
+
+**Operational consequence that must not be discovered later.**
+`runtime/pipeline.py` builds the model with no `as_of` and
+`position_from_config()` produces no `as_of`. At Stage 0 that is a no-op —
+nothing relies on G5, so nothing is checked. **The moment `config/system.yaml`
+declares Stage 2, the live path will refuse until a decision date is threaded
+through to the resolution.** That is the fail-closed behaviour working, but it
+is a real piece of wiring that does not exist yet, and it is better named here
+than found at the point somebody is trying to go micro-live.
+
+### Effect
+
+| Stage | Before | After (with `as_of` in window) |
+|---|---|---|
+| 0 | permitted | permitted |
+| 1 | permitted | permitted |
+| 2 | refused `GATE_PRECONDITION_UNMET_G5` | **permitted**, note recorded |
+| 3 | refused `GATE_PRECONDITION_UNMET_G5` | **permitted**, note recorded |
+
+After 2026-11-30 both revert to refused unless a real ruling exists or the
+policy is renewed. That is the expiry doing its job, not a fault.
+
+### What this does not change
+
+  - **DR02 is unedited.** Its clause stands as written; this is an override
+    recorded against it, not an amendment to it.
+  - **`ruling_authority` is empty everywhere.** APPROVED and CERTIFIED remain
+    unreachable, and G1-CERT remains dormant-not-satisfied.
+  - **Open item #1 is not resolved**, only removed from the Stage 2 critical
+    path until 2026-11-30. If a Sharia authority is not appointed by then, this
+    decision returns to the table rather than lapsing quietly.
+  - Gate *conferral* is still a governance act. `gates_passed` ships empty;
+    none of the above confers G0–G6 on anybody.
+
+Status: **Interim hold policy in force to 2026-11-30, own-capital-only.**
+G5 passes on a recorded governance override, not on a Sharia ruling.

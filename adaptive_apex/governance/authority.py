@@ -80,6 +80,7 @@ flagged for ratification, not settled here.
 from __future__ import annotations
 
 from dataclasses import dataclass
+from datetime import date
 from enum import Enum
 from typing import Optional
 
@@ -264,6 +265,11 @@ class GatePrecondition:
     satisfied: bool
     reason: str          # why not, when unsatisfied
     source: str          # the document imposing it
+    # Non-empty when satisfaction came from something weaker than the thing
+    # the source document actually asks for — e.g. an interim governance
+    # override standing in for an unissued ruling. Surfaced on the resolution
+    # so a pass on an override never reads like a pass on a ruling.
+    note: str = ""
 
 
 # DR02's enforcement clause, as data:
@@ -336,6 +342,11 @@ class AuthorityRequest:
     authority_requested: AuthorityClass
     gates_passed: tuple[Gate, ...] = ()
     action_level: Optional[ActionLevel] = None
+    # The decision date, threaded rather than read. Required only by
+    # preconditions that expire; absent, those fail closed. Never defaulted to
+    # "today" — a governance answer that varies with the wall clock cannot be
+    # replayed, and this module resolves purely.
+    as_of: Optional[date] = None
 
 
 @dataclass(frozen=True)
@@ -350,6 +361,9 @@ class AuthorityResolution:
     environment: Environment
     gates_passed: tuple[Gate, ...]
     reasons: tuple[str, ...]
+    # Recorded on a *pass*, so they cannot affect `permitted`. This is where a
+    # qualified pass says what qualified it.
+    notes: tuple[str, ...] = ()
     mapping_version: str = MAPPING_VERSION
 
     def summary(self) -> str:
@@ -357,7 +371,13 @@ class AuthorityResolution:
                 f"{self.authority_requested.value} "
                 f"{'GRANTED' if self.permitted else 'REFUSED'} "
                 f"(ceiling {self.max_authority.value})")
-        return "\n".join([head] + [f"    {r}" for r in self.reasons])
+        return "\n".join(
+            [head]
+            + [f"    {r}" for r in self.reasons]
+            # Notes render on a pass too — a qualified grant that printed
+            # identically to an unqualified one would defeat the point of
+            # recording the qualification.
+            + [f"    NOTE: {n}" for n in self.notes])
 
 
 class AuthorityModel:
@@ -396,6 +416,7 @@ class AuthorityModel:
         """
         rule = self.rule_for(request.program_stage)
         reasons: list = []
+        notes: list = []
 
         in_recovery = request.environment is Environment.RECOVERY
 
@@ -439,8 +460,15 @@ class AuthorityModel:
             self.cumulative_gates_required(request.program_stage))
         for gate in sorted(relied_on, key=lambda g: g.value):
             precondition = self.gate_preconditions.get(gate)
-            if precondition is not None and not precondition.satisfied:
+            if precondition is None:
+                continue
+            if not precondition.satisfied:
                 reasons.append(f"GATE_PRECONDITION_UNMET_{gate.value}")
+            elif precondition.note:
+                # Satisfied, but by something weaker than the source document
+                # asks for. Recorded as a note, not a reason: it must not
+                # refuse, and it must not be invisible either.
+                notes.append(precondition.note)
 
         # 3. Environment permitted here? (E6)
         if request.environment not in permitted_environments:
@@ -479,6 +507,7 @@ class AuthorityModel:
             environment=request.environment,
             gates_passed=tuple(request.gates_passed),
             reasons=tuple(dict.fromkeys(reasons)),   # de-duped, order preserved
+            notes=tuple(dict.fromkeys(notes)),
             mapping_version=self.mapping_version,
         )
 
@@ -528,7 +557,7 @@ APEX_DECLARED_POSITION = AuthorityRequest(
 )
 
 
-def canonical_gate_preconditions() -> dict:
+def canonical_gate_preconditions(as_of: Optional[date] = None) -> dict:
     """The preconditions in force, resolved against the documents that impose
     them rather than restated here.
 
@@ -544,20 +573,22 @@ def canonical_gate_preconditions() -> dict:
     testable as the pure Fix 3 table it is described as being.
     """
     from adaptive_apex.compliance.eligibility_registry import (
-        g5_ready, unverified_hold_ruling)
+        g5_ready, interim_hold_policy, unverified_hold_ruling)
 
-    ready, blockers = g5_ready(unverified_hold_ruling())
+    ready, blockers, note = g5_ready(
+        unverified_hold_ruling(), interim_hold_policy(), as_of)
     return {
         Gate.G5: GatePrecondition(
             gate=Gate.G5,
             satisfied=ready,
             reason=blockers[0] if blockers else "",
             source="DR02 — Interim Sharia Screening Framework",
+            note=note,
         ),
     }
 
 
-def build_default_model() -> AuthorityModel:
+def build_default_model(as_of: Optional[date] = None) -> AuthorityModel:
     """The production model: Fix 3 §3's table exactly, no local amendments,
     plus the gate preconditions actually in force.
 
@@ -570,7 +601,7 @@ def build_default_model() -> AuthorityModel:
     that gap for exactly one gate, on exactly one condition. **The general
     case remains open.**
     """
-    return AuthorityModel(gate_preconditions=canonical_gate_preconditions())
+    return AuthorityModel(gate_preconditions=canonical_gate_preconditions(as_of))
 
 
 def _coerce(enum_cls, value, field: str):
