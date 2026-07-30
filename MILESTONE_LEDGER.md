@@ -3336,3 +3336,100 @@ policy is renewed. That is the expiry doing its job, not a fault.
 
 Status: **Interim hold policy in force to 2026-11-30, own-capital-only.**
 G5 passes on a recorded governance override, not on a Sharia ruling.
+
+---
+
+## Governance addendum 5 — `as_of` threaded through the pipeline; Stage 2 resolves live
+Date: 2026-07-30
+
+Baseline suite (before this addendum): 668/668 passed
+Final suite (after this addendum):     672/672 passed (+4 end-to-end)
+
+**This closes the follow-up addendum 4 named.** That entry recorded, as a thing
+that would otherwise be found at the worst moment, that `runtime/pipeline.py`
+built the model with no `as_of` and so *"the live path will refuse the moment
+config declares Stage 2 until a decision date is threaded through."* It is
+threaded. That sentence in addendum 4 is now superseded and should be read
+with this entry.
+
+### A latent bug was found while doing it, and the design changed to remove it
+
+Addendum 4 evaluated the override's expiry inside
+`canonical_gate_preconditions(as_of)` and baked the answer into the model at
+construction. That is wrong for any process that outlives its own startup: a
+bot launched in October and still running in December would keep honouring an
+override that lapsed on 2026-11-30, because `satisfied` was computed once. **The
+deferral outliving its basis — the exact failure DR02's clause exists to
+prevent — reintroduced by the mechanism built to respect it.**
+
+Fixed by moving the expiry off the model and onto the decision:
+
+  - `GatePrecondition` now carries `expires_on` and states the *basis*;
+    `AuthorityModel.resolve()` applies the expiry against `request.as_of`.
+  - `build_default_model()` takes no date at all and is back to being
+    construct-once. The model answers "what is the basis"; the request answers
+    "as of when".
+  - `g5_precondition_basis()` was split out of `g5_ready()` so both the gate
+    and the standalone compliance check derive the basis from one place rather
+    than restating which basis applies.
+
+`test_one_process_gives_different_answers_either_side_of_the_expiry` pins it:
+a single pipeline instance permits a September event and refuses a December
+one.
+
+### Refusal reasons are now specific
+
+`GATE_PRECONDITION_UNMET_G5` no longer covers three different situations. The
+module's own stated principle is that a refusal should tell an operator the
+truth rather than the first thing that failed:
+
+  - `GATE_PRECONDITION_UNMET_G5` — no basis at all: no ruling, no policy.
+  - `GATE_PRECONDITION_DATE_REQUIRED_G5` — an expiring basis with no `as_of` to
+    check it against. Fail-closed, and it names the omission.
+  - `GATE_PRECONDITION_EXPIRED_G5` — there was a basis and it has lapsed.
+
+### The threading itself
+
+`process_market_event` already derived `as_of = as_of_date(market_event["ts"])`
+for the eligibility and cost lookups. The declared position is now resolved as
+`replace(self.declared_position, as_of=as_of)` — **the same date the other two
+gates use, deliberately.** Two dates on one decision is how a replay stops
+reproducing.
+
+The dated position is also what is handed to the kernel as
+`governance_request`. It previously received the undated one, which would have
+made the pipeline's own comment — *"both read the same declared position
+through the same model, so they cannot disagree"* — false the moment an
+expiring precondition existed. Preflight and the kernel now resolve identically.
+
+### Verified end to end, not at the model
+
+Four new tests drive the real `RuntimePipeline` with a forged Stage 2 config:
+
+  - Stage 2 gets past preflight inside the window — `compliance is not None`,
+    so the eligibility gate was actually reached rather than the pipeline
+    merely not short-circuiting.
+  - The override note survives into `result.decision.governance.notes`, so the
+    run record shows *how* G5 passed. A qualification that does not reach the
+    record is not a qualification.
+  - The same config on a December event refuses with
+    `GATE_PRECONDITION_EXPIRED_G5` and grants A0.
+  - One pipeline instance, both events, opposite answers.
+
+Live confirmation:
+
+    2026-09-01  stage=COMPLETE    permitted=True   held=A3
+                NOTE: G5_PASSED_ON_INTERIM_OVERRIDE ... NOT a Sharia ruling
+    2026-12-01  stage=GOVERNANCE  permitted=False  held=A0
+                GATE_PRECONDITION_EXPIRED_G5
+
+### Unchanged
+
+`config/system.yaml` still ships Stage 0 with `gates_passed: []`, so none of
+this is active in the shipped configuration — the Stage 2 runs above are
+forged configs in tests. Gate conferral remains a governance act. DR02 is
+unedited, `ruling_authority` is empty everywhere, and carried item 2 is still
+unruled.
+
+Status: **Stage 2 resolves live inside the override window and refuses outside
+it, on the decision's own date.**

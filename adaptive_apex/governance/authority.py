@@ -270,6 +270,15 @@ class GatePrecondition:
     # override standing in for an unissued ruling. Surfaced on the resolution
     # so a pass on an override never reads like a pass on a ruling.
     note: str = ""
+    # When the basis expires. `None` means it does not — a real ruling is not
+    # a stand-in and has no shelf life.
+    #
+    # Held here and evaluated per-resolution rather than baked in when the
+    # model is built. A model constructed once at process start and asked
+    # "satisfied?" would freeze that answer at startup, and a bot running past
+    # the expiry would keep honouring a lapsed override — the deferral
+    # outliving its basis, which is the failure DR02's clause exists to stop.
+    expires_on: Optional[date] = None
 
 
 # DR02's enforcement clause, as data:
@@ -464,6 +473,13 @@ class AuthorityModel:
                 continue
             if not precondition.satisfied:
                 reasons.append(f"GATE_PRECONDITION_UNMET_{gate.value}")
+            elif precondition.expires_on is not None and request.as_of is None:
+                # An expiring basis with nothing to check it against. Fail
+                # closed and name the omission, rather than honour it blind.
+                reasons.append(f"GATE_PRECONDITION_DATE_REQUIRED_{gate.value}")
+            elif (precondition.expires_on is not None
+                  and request.as_of >= precondition.expires_on):
+                reasons.append(f"GATE_PRECONDITION_EXPIRED_{gate.value}")
             elif precondition.note:
                 # Satisfied, but by something weaker than the source document
                 # asks for. Recorded as a note, not a reason: it must not
@@ -557,7 +573,7 @@ APEX_DECLARED_POSITION = AuthorityRequest(
 )
 
 
-def canonical_gate_preconditions(as_of: Optional[date] = None) -> dict:
+def canonical_gate_preconditions() -> dict:
     """The preconditions in force, resolved against the documents that impose
     them rather than restated here.
 
@@ -573,22 +589,23 @@ def canonical_gate_preconditions(as_of: Optional[date] = None) -> dict:
     testable as the pure Fix 3 table it is described as being.
     """
     from adaptive_apex.compliance.eligibility_registry import (
-        g5_ready, interim_hold_policy, unverified_hold_ruling)
+        g5_precondition_basis, interim_hold_policy, unverified_hold_ruling)
 
-    ready, blockers, note = g5_ready(
-        unverified_hold_ruling(), interim_hold_policy(), as_of)
+    satisfied, reason, note, expires_on = g5_precondition_basis(
+        unverified_hold_ruling(), interim_hold_policy())
     return {
         Gate.G5: GatePrecondition(
             gate=Gate.G5,
-            satisfied=ready,
-            reason=blockers[0] if blockers else "",
+            satisfied=satisfied,
+            reason=reason,
             source="DR02 — Interim Sharia Screening Framework",
             note=note,
+            expires_on=expires_on,
         ),
     }
 
 
-def build_default_model(as_of: Optional[date] = None) -> AuthorityModel:
+def build_default_model() -> AuthorityModel:
     """The production model: Fix 3 §3's table exactly, no local amendments,
     plus the gate preconditions actually in force.
 
@@ -601,7 +618,7 @@ def build_default_model(as_of: Optional[date] = None) -> AuthorityModel:
     that gap for exactly one gate, on exactly one condition. **The general
     case remains open.**
     """
-    return AuthorityModel(gate_preconditions=canonical_gate_preconditions(as_of))
+    return AuthorityModel(gate_preconditions=canonical_gate_preconditions())
 
 
 def _coerce(enum_cls, value, field: str):

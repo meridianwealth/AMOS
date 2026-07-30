@@ -30,6 +30,7 @@ from adaptive_apex.compliance.eligibility_registry import (
     InterimHoldPolicy,
     RegistryMisuse,
     UnverifiedHoldRuling,
+    g5_precondition_basis,
     g5_ready,
     interim_hold_policy,
     unverified_hold_ruling,
@@ -149,18 +150,23 @@ def test_the_gate_refuses_when_no_decision_date_is_supplied():
     """
     r = build_default_model().resolve(_stage_2_request())
     assert r.permitted is False
-    assert "GATE_PRECONDITION_UNMET_G5" in r.reasons
+    assert "GATE_PRECONDITION_DATE_REQUIRED_G5" in r.reasons
     assert r.authority_granted is AuthorityClass.A0
 
 
-def test_declaring_stage_2_without_listing_g5_is_refused_too():
-    """The condition attaches to the gate, not to the act of naming it. A
-    Stage 2 claim relies on G5 whether or not it lists it, so omitting it must
-    not be a way around the precondition."""
-    r = build_default_model().resolve(
-        _stage_2_request(gates_passed=(Gate.G0, Gate.G1, Gate.G2, Gate.G3, Gate.G4)))
+def test_the_precondition_applies_to_gates_relied_on_not_merely_listed():
+    """The condition attaches to the gate, not to the act of naming it.
+
+    Checked past the override's expiry and with G5 omitted from
+    `gates_passed`: the expired-precondition reason must still appear, since a
+    Stage 2 claim relies on G5 whether or not it lists it. Dropping a gate from
+    the list must never be a route around its precondition.
+    """
+    r = build_default_model().resolve(_stage_2_request(
+        gates_passed=(Gate.G0, Gate.G1, Gate.G2, Gate.G3, Gate.G4),
+        as_of=AFTER_EXPIRY))
     assert r.permitted is False
-    assert "GATE_PRECONDITION_UNMET_G5" in r.reasons
+    assert "GATE_PRECONDITION_EXPIRED_G5" in r.reasons
 
 
 # ═══════════════════════ the interim override — Stages 2 and 3 unblocked
@@ -170,8 +176,12 @@ IN_WINDOW = date(2026, 9, 1)
 AFTER_EXPIRY = date(2026, 12, 1)
 
 
-def _live_model(as_of: date) -> AuthorityModel:
-    return build_default_model(as_of=as_of)
+# The model no longer takes a date at all: the basis lives on the
+# precondition, the expiry is evaluated per-resolution against
+# `AuthorityRequest.as_of`. A model built once at process start therefore
+# still expires correctly, instead of freezing the answer at startup.
+def _live_model() -> AuthorityModel:
+    return build_default_model()
 
 
 @pytest.mark.parametrize("stage,env,auth,act", [
@@ -187,7 +197,7 @@ def test_stages_2_and_3_are_unblocked_under_the_interim_override(
     """
     from adaptive_apex.governance.authority import cumulative_gates_required
 
-    r = _live_model(IN_WINDOW).resolve(AuthorityRequest(
+    r = _live_model().resolve(AuthorityRequest(
         program_stage=stage, environment=env, authority_requested=auth,
         gates_passed=cumulative_gates_required(stage), action_level=act,
         as_of=IN_WINDOW))
@@ -204,7 +214,7 @@ def test_the_override_pass_is_recorded_rather_than_silent():
     which is the screened/compliant conflation all over again, at the gate
     layer instead of the record layer.
     """
-    r = _live_model(IN_WINDOW).resolve(_stage_2_request(as_of=IN_WINDOW))
+    r = _live_model().resolve(_stage_2_request(as_of=IN_WINDOW))
     assert r.permitted is True
     assert r.notes
     note = r.notes[0]
@@ -218,9 +228,9 @@ def test_the_override_expires_and_the_gate_closes_again():
     """The expiry is the whole reason this is acceptable. DR02's own
     justification for wiring the condition in is that the deferral cannot
     outlive its basis; an override with no live expiry recreates that."""
-    r = _live_model(AFTER_EXPIRY).resolve(_stage_2_request(as_of=AFTER_EXPIRY))
+    r = _live_model().resolve(_stage_2_request(as_of=AFTER_EXPIRY))
     assert r.permitted is False
-    assert "GATE_PRECONDITION_UNMET_G5" in r.reasons
+    assert "GATE_PRECONDITION_EXPIRED_G5" in r.reasons
 
 
 def test_the_override_expiry_matches_the_screening_record_it_rides_on():
@@ -344,10 +354,12 @@ def test_the_canonical_precondition_reads_compliance_not_a_local_copy():
     """One answer to "is the period set", not two. If this ever drifts from
     `g5_ready()` the codebase has re-grown R-002's shape in a new place."""
     canonical = canonical_gate_preconditions()[Gate.G5]
-    ready, blockers, _ = g5_ready(
-        unverified_hold_ruling(), interim_hold_policy(), None)
-    assert canonical.satisfied is ready
-    assert canonical.reason == (blockers[0] if blockers else "")
+    satisfied, reason, note, expires_on = g5_precondition_basis(
+        unverified_hold_ruling(), interim_hold_policy())
+    assert canonical.satisfied is satisfied
+    assert canonical.reason == reason
+    assert canonical.note == note
+    assert canonical.expires_on == expires_on
     assert "DR02" in canonical.source
 
 
@@ -362,3 +374,104 @@ def test_the_bare_model_applies_no_preconditions():
 def test_resolution_stays_deterministic():
     model = build_default_model()
     assert model.resolve(_stage_2_request()) == model.resolve(_stage_2_request())
+
+
+# ═════════════════════════ end to end — Stage 2 through the real pipeline
+
+
+def _pipeline_declaring(tmp_path, **governance_overrides):
+    """A RuntimePipeline whose declared position comes from a forged config.
+    Same helper shape as `test_authority_model.py`."""
+    import yaml
+
+    from adaptive_apex.config import load_yaml
+    from adaptive_apex.runtime.pipeline import RuntimePipeline
+
+    cfg = load_yaml("config/system.yaml")
+    cfg["governance"].update(governance_overrides)
+    path = tmp_path / "forged_system.yaml"
+    path.write_text(yaml.safe_dump(cfg), encoding="utf-8")
+    return RuntimePipeline(config_path=str(path))
+
+
+_EVENT_IN_WINDOW = {
+    "ts": "2026-09-01T08:00:00Z", "symbol": "BTC-USD", "venue": "kraken",
+    "liquidity_role": "taker", "close_d": 105.0, "ema_50_d": 100.0,
+    "ema_200_d": 92.0, "adx_14_d": 38.0, "atr_20_d": 2.5, "close_4h": 111.0,
+    "highest_high_20_4h": 100.0, "atr_20_4h": 1.2, "true_range_4h": 1.8,
+    "volume_4h": 1800.0, "volume_sma_20_4h": 900.0, "spread_bps": 6.0,
+    "slippage_bps": 3.0,
+}
+_EVENT_AFTER_EXPIRY = dict(_EVENT_IN_WINDOW, ts="2026-12-01T08:00:00Z")
+
+_STAGE_2_CONFIG = dict(
+    program_stage=2, environment="MICRO_LIVE", authority_held="A3",
+    action_level="Controlled",
+    gates_passed=["G0", "G1", "G2", "G3", "G4", "G5"],
+)
+
+
+def _instrument(**overrides):
+    from adaptive_apex.compliance.universe import InstrumentSpec
+    fields = dict(symbol="BTC-USD", asset_class="crypto",
+                  instrument_type="spot", venue="kraken", sharia_approved=True)
+    fields.update(overrides)
+    return InstrumentSpec(**fields)
+
+
+def test_stage_2_resolves_through_the_pipeline_inside_the_window(tmp_path):
+    """The actual deliverable, end to end rather than at the model.
+
+    A pipeline declaring Stage 2 must get past preflight — the date the
+    override is checked against comes from the market event, so this also
+    proves the threading works rather than only that the model would permit
+    it if asked correctly.
+    """
+    result = _pipeline_declaring(tmp_path, **_STAGE_2_CONFIG).process_market_event(
+        instrument=_instrument(), market_event=_EVENT_IN_WINDOW)
+
+    assert result.stage != "GOVERNANCE"
+    assert result.compliance is not None      # the gate was actually consulted
+    assert result.decision.governance.permitted
+    assert result.authority_held == "A3"
+
+
+def test_the_pipeline_records_that_the_pass_was_an_override(tmp_path):
+    """The qualification has to survive the trip into the run record, or the
+    audit trail shows an unqualified Stage 2 grant."""
+    result = _pipeline_declaring(tmp_path, **_STAGE_2_CONFIG).process_market_event(
+        instrument=_instrument(), market_event=_EVENT_IN_WINDOW)
+
+    notes = result.decision.governance.notes
+    assert notes
+    assert "G5_PASSED_ON_INTERIM_OVERRIDE" in notes[0]
+    assert "NOT a Sharia ruling" in notes[0]
+
+
+def test_the_pipeline_refuses_stage_2_once_the_override_has_expired(tmp_path):
+    """Same config, a later event. The date comes from the market event, so a
+    replay of December data refuses even though the process is the same one
+    that permitted September — which is the whole reason the expiry is
+    evaluated per-decision rather than at construction."""
+    result = _pipeline_declaring(tmp_path, **_STAGE_2_CONFIG).process_market_event(
+        instrument=_instrument(), market_event=_EVENT_AFTER_EXPIRY)
+
+    assert result.stage == "GOVERNANCE"
+    assert result.status == "SKIPPED"
+    assert result.compliance is None
+    assert "GATE_PRECONDITION_EXPIRED_G5" in result.decision.reasons
+    assert result.authority_held == "A0"
+
+
+def test_one_process_gives_different_answers_either_side_of_the_expiry(tmp_path):
+    """The bug this design avoids, stated as a test: a model built once must
+    not freeze the expiry answer at construction."""
+    pipeline = _pipeline_declaring(tmp_path, **_STAGE_2_CONFIG)
+
+    before = pipeline.process_market_event(
+        instrument=_instrument(), market_event=_EVENT_IN_WINDOW)
+    after = pipeline.process_market_event(
+        instrument=_instrument(), market_event=_EVENT_AFTER_EXPIRY)
+
+    assert before.decision.governance.permitted is True
+    assert after.decision.governance.permitted is False

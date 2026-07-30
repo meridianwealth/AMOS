@@ -636,46 +636,62 @@ def interim_hold_policy() -> Optional[InterimHoldPolicy]:
     )
 
 
-def g5_ready(ruling: Optional[UnverifiedHoldRuling] = None,
-             interim: Optional[InterimHoldPolicy] = None,
-             as_of: Optional[date] = None) -> tuple:
-    """DR02: *"G5 shall not pass while the maximum unverified-hold period is
-    unset."* Returns (ready, blocking_reasons).
+def g5_precondition_basis(ruling: Optional[UnverifiedHoldRuling] = None,
+                          interim: Optional[InterimHoldPolicy] = None) -> tuple:
+    """What G5's precondition rests on, **without applying any expiry.**
 
-    DR02 states the reasoning that makes this a gate condition rather than a
-    note: R3 defers the whole question on the basis that *"no capital is
-    deployed before Stage 2"* — a paper position holds no asset and earns no
-    income, so there is nothing to divest and nothing to purify. **G5 is the
-    gate that authorises non-zero capital**, which is the exact moment R3's
-    basis expires. Wiring the condition into the gate is what stops the
-    deferral outliving its own justification.
+    Returns `(satisfied, reason, note, expires_on)`.
 
-    The default is `None` — unset — so a caller who supplies nothing gets a
-    refusal, never an accidental pass. The only way through is a real
-    `UnverifiedHoldRuling`, which cannot be built without a named,
-    credentialed authority — or, until one exists, an `InterimHoldPolicy`
-    accepted by the governance authority, which is a weaker thing and says so.
+    Split out from `g5_ready` so the gate can hold the basis and check the
+    expiry against each decision's own date. Baking the expiry answer in at
+    model-construction time would freeze it at process start, and a bot
+    running past 2026-11-30 would go on honouring an override that had lapsed
+    hours or months earlier — the deferral outliving its basis, which is the
+    one failure DR02's clause exists to prevent.
 
-    Returns `(ready, blockers, note)`. `note` is non-empty only when the pass
-    came from the interim override, so a caller can record *how* G5 passed
-    rather than only that it did. A pass on an override and a pass on a ruling
-    must never look the same in an audit trail.
+    Both this and `g5_ready` answer from here, so there is one statement of
+    which basis applies.
     """
-    # A real ruling always wins and needs no expiry check — it is the thing
-    # DR02 asks for, not a stand-in for it.
+    # A real ruling always wins and does not expire — it is the thing DR02
+    # asks for, not a stand-in for it.
     if ruling is not None:
-        return True, [], ""
+        return True, "", "", None
 
     if interim is None:
-        return False, [
+        return False, (
             "DR02: the maximum unverified-hold period is unset. G5 authorises "
             "non-zero capital, which is the point R3's 'no capital before "
             "Stage 2' basis expires — the period must be ruled before then "
             "(DR02, carried to the Sharia authority as item 2)."
-        ], ""
+        ), "", None
 
-    # An expiring override that is never checked against a date is not an
-    # expiring override. Fail closed rather than honour it blind.
+    return True, "", (
+        f"G5_PASSED_ON_INTERIM_OVERRIDE — {interim.max_days}-day interim hold "
+        f"policy accepted by {interim.accepted_by} on {interim.accepted_on}, "
+        f"expiring {interim.expires_on}. NOT a Sharia ruling; DR02 carried "
+        f"item 2 remains unruled."
+    ), interim.expires_on
+
+
+def g5_ready(ruling: Optional[UnverifiedHoldRuling] = None,
+             interim: Optional[InterimHoldPolicy] = None,
+             as_of: Optional[date] = None) -> tuple:
+    """DR02: *"G5 shall not pass while the maximum unverified-hold period is
+    unset."* Returns `(ready, blocking_reasons, note)`.
+
+    The complete, self-contained answer, expiry included. `note` is non-empty
+    only when the pass came from the interim override, so a caller can record
+    *how* G5 passed rather than only that it did — a pass on an override and a
+    pass on a ruling must never look the same in an audit trail.
+
+    Fail-closed throughout: no arguments means refused, and an expiring basis
+    with no `as_of` to check it against means refused too.
+    """
+    satisfied, reason, note, expires_on = g5_precondition_basis(ruling, interim)
+    if not satisfied:
+        return False, [reason], ""
+    if expires_on is None:
+        return True, [], note
     if as_of is None:
         return False, [
             "an interim hold policy is in force but no `as_of` date was "
@@ -683,20 +699,13 @@ def g5_ready(ruling: Optional[UnverifiedHoldRuling] = None,
             "date through `AuthorityRequest.as_of` — an override honoured "
             "without checking its expiry is an override with no expiry."
         ], ""
-
-    if interim.expired_on(as_of):
+    if as_of >= expires_on:
         return False, [
-            f"the interim hold policy expired {interim.expires_on} and has not "
-            "been replaced. DR02's carried item 2 is still unruled, so G5 "
-            "refuses again — which is the expiry doing its job, not a fault."
+            f"the interim hold policy expired {expires_on} and has not been "
+            "replaced. DR02's carried item 2 is still unruled, so G5 refuses "
+            "again — which is the expiry doing its job, not a fault."
         ], ""
-
-    return True, [], (
-        f"G5_PASSED_ON_INTERIM_OVERRIDE — {interim.max_days}-day interim hold "
-        f"policy accepted by {interim.accepted_by} on {interim.accepted_on}, "
-        f"expiring {interim.expires_on}. NOT a Sharia ruling; DR02 carried "
-        f"item 2 remains unruled."
-    )
+    return True, [], note
 
 
 def no_auto_exit(status_change_from: Status, status_change_to: Status) -> dict:
