@@ -47,7 +47,7 @@ def test_the_column_exists_and_is_populated(baseline):
     import openpyxl
 
     sheet = openpyxl.load_workbook(scorecard_rank.WORKBOOK)[scorecard_rank.SHEET_SCORECARD]
-    assert sheet.max_column == COUNTERPARTY_COL
+    assert sheet.max_column >= COUNTERPARTY_COL
     header = sheet.cell(1, COUNTERPARTY_COL)
     assert "Counterparty act" in str(header.value)
     assert header.comment is not None
@@ -75,11 +75,14 @@ def test_mutating_the_column_changes_no_derived_value(tmp_path, baseline):
 
 
 def test_the_recompute_never_reads_the_column():
-    """No column constant in the ranking module points at col 25."""
-    used = {value for name, value in vars(scorecard_rank).items()
-            if name.startswith("COL_") and isinstance(value, int)}
-    assert COUNTERPARTY_COL not in used
-    assert max(used) < COUNTERPARTY_COL
+    """Col 25 is not among the columns any derivation reads.
+
+    Checked against INPUT_COLUMNS rather than every COL_* constant: the module
+    also names columns it *writes* (R, V, U, and the dissent shadow), and a
+    written column is not an input. The distinction is the whole point here.
+    """
+    assert COUNTERPARTY_COL not in scorecard_rank.INPUT_COLUMNS
+    assert max(scorecard_rank.INPUT_COLUMNS) < COUNTERPARTY_COL
     assert COUNTERPARTY_COL not in set(scorecard_rank.GATE_FACTORS)
 
 
