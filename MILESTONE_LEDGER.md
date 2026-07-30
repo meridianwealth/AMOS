@@ -2883,3 +2883,186 @@ before the first S1 record is written.
 
 Status: **CLOSED — code and ratified §43 agree. Two governance calls remain
 open; neither blocks the current position.**
+
+---
+
+## Milestone 13 — addendum 5: the ledger caught up again, and what the catch-up found
+Date: 2026-07-30
+
+Suite at addendum 4:            564/564 passed
+Suite at the end of this work:  594/594 passed (+30)
+Suite at time of writing:       639/639 — the extra 45 are the two governance
+                                addenda immediately above, not Milestone 13.
+
+**Addendum 4 was written because the ledger had fallen behind. It has fallen
+behind again, the same way, within a day.** Six commits landed after
+`ff16dcd` (addendum 4 itself). Grepping this ledger for any of them —
+`36eca1c`, `c9d6c09`, `3e9e8d2`, `6bb792e`, `e7c6cd5`, `4675c7a` — returned
+**zero hits** before this entry. Everything below was recorded only in commit
+messages and the vault's open-items register.
+
+That this recurred immediately after an addendum whose stated purpose was to
+close it is the finding, not the backlog itself. The mechanism is visible in
+the record: work is done in a session, committed with a thorough message, and
+the ledger update is treated as a separate step that then doesn't happen. A
+commit message is not the ledger — it is not read bottom-up by the next
+session, and `CLAUDE.md` points a resuming session here.
+
+### What landed, in true commit order
+
+Note the order below is by commit timestamp, which is **not** the order the
+suite counts imply. See "the baseline numbers do not chain" further down.
+
+  1. **`36eca1c` 12:26 — open item #31, the hardcoded Coinbase path.**
+     `run_paper_bot.py` hardcoded `venue="coinbase"` in two places while the M4
+     cost registry has only ever held a Kraken schedule. Both sites now take an
+     explicit venue with no default, and `main()` preflights it through
+     `CostRegistry.resolve()` so an unregistered venue stops the run with
+     `CostScheduleAbsent` rather than falling through to `execution/fees.py`'s
+     pre-M4 table. **This removed the last live route to the second cost
+     source — R-002's own defect shape.** A third hardcode site
+     (`indicator_engine.py`'s docstring example) was found by the new test.
+     Coinbase removed from `DEFAULT_FEE_SCHEDULES` and `config/system.yaml`.
+     The 9 historical Coinbase decision records in `artifacts/paper/`
+     deliberately untouched — evidence of what happened. Suite 572 → 578.
+  2. **`c9d6c09` 12:32 — open item #30, colliding `trade_id`.**
+     `build_trade_id` was `f"{symbol}:{entry_ts}"`, so two trades on the same
+     symbol at the same bar collide by construction; all 110 records in each of
+     `entries`/`exits`/`realized_trades` carry one value. Now
+     `f"{symbol}:{entry_ts}:{bar_index}:{mode}"`, lifted verbatim from
+     `t1_strategy_tester.py` rather than inventing a second scheme.
+     `OpenPaperPosition` gains `entry_bar_index` so the ordinal is stored, not
+     recomputed at each of the four derivation sites. Suite 578 → 584.
+  3. **`3e9e8d2` 12:49 — open items #25/#26/#27, the single re-rank.**
+     This is the item addendum 4 raised as an open question ("should be fixed
+     as **one** re-rank"), and it was done as one. `R_raw` reproduced exactly
+     from the judgments log for all 244 rows, confining the defect to the
+     percentile step. **Scope was wider than #27 recorded:** Module 1 changed
+     the size of 10 of 15 families, not 2, so every unmoved row in an affected
+     family had been ranked in an arena that no longer existed — 172 R cells
+     and 209 V cells changed, against #27's estimate of 11 stranded rows.
+     `tools/scorecard_rank.py` makes the header comments' "recompute from the
+     log, do not hand-edit" instruction enforceable rather than aspirational.
+     Suite 564 → 572.
+  4. **`6bb792e` 12:58 — the counterparty-act observation field** (DR03 §46.7).
+     Two grains: Post-test outcomes col 20 as the log, scorecard col 25 as a
+     rollup pointer. Col 17 untouched and still the definitional *predicted*
+     read — keeping predicted and observed separate, because merging them is
+     the same two-meanings-in-one-cell defect as R-002. The exclusion from the
+     pre-registered screen is verified **structurally, by mutation**: col 25 is
+     mutated across all 244 rows and every derived value must come out
+     unchanged. Suite 584 → 589.
+  5. **`e7c6cd5` 13:44 — a correction to 3e9e8d2, deliberately empty.**
+     3e9e8d2's message stated 14 V-inversions; measured against the pristine
+     pre-Module-1 sheet the count is **21 adjacent, plus 4 non-adjacent (25
+     total)**. The original message was left as written and corrected by a new
+     empty commit rather than rewritten — the append-not-overwrite convention
+     applied to commit messages, which is the right call and worth noting as
+     precedent.
+  6. **`4675c7a` 15:28 — open item #34, `U_verdict`.** Implemented as a dissent
+     fraction; U1 specifies normalised Shannon entropy. Not a rounding
+     difference: dissent cannot separate a 3-2 split from a 3-1-1 split (both
+     0.400) where entropy gives 0.613 and 0.865, and caps at 0.600 where the
+     specified measure reaches 0.960 — so it **systematically understated
+     where a backtest buys most information**, which is what U exists to rank
+     on. 198/244 U values changed, 114/244 bands migrated. The superseded
+     measure retained in col 26 as a shadow that feeds nothing, proved by
+     mutation rather than assertion. V unaffected and needed no second
+     re-rank — re-checked *after* the write, not only before. Suite 589 → 594.
+
+### The baseline numbers do not chain, and the reason matters
+
+Read in commit order the reported suites are 572→578, 578→584, **564→572**,
+584→589, 589→594. The third is not a typo: `3e9e8d2` was authored against the
+post-addendum-4 baseline of 564, in parallel with `36eca1c`/`c9d6c09`, and
+committed onto the same branch afterwards. Each session measured its own
+baseline honestly; the numbers only chain if you know they were parallel.
+
+**Verified independently rather than reasoned about:** the five test files
+those commits added or touched hold exactly **30 tests** today
+(`test_single_venue_discipline`, `test_trade_id_uniqueness`,
+`test_scorecard_ranking`, `test_counterparty_column_excluded`,
+`test_dissent_shadow_excluded`), and 594 − 564 = 30. The endpoint is right and
+no test went missing; only the intermediate baseline is a parallel-branch
+artifact.
+
+This is the M13 addendum 2/3 stale-file failure mode wearing new clothes —
+there it was a worktree reading a stale committed file, here it is two
+worktrees each measuring a live one. **Worth stating plainly because this
+session did it too:** the governance addenda immediately above record a baseline of 594,
+measured in a worktree, and would read as sequential to anyone who did not
+know a parallel branch existed. A suite count is only interpretable next to
+the commit it was measured at.
+
+### Addendum 4's three defects, re-checked
+
+  1. **Defect 1 (44 unrecorded Module 1 rulings) — remains fixed**, at
+     `9d4a3b5`. No change.
+  2. **Defect 2 (11 rows with stale `n<8` markers) — FIXED**, at `3e9e8d2`,
+     and the real scope was 172 R cells across 10 families rather than 11 rows
+     across 2. Addendum 4 recorded this as "to be bundled with #25/#26's single
+     re-rank rather than fixed piecemeal"; that is what happened.
+  3. **Defect 3 (two stale §-headings) — STILL OPEN, both halves.** Re-checked
+     directly in `STRATEGY_HISTORY.md`:
+       - **line 198** still reads `## 6. Pre-Committed Kill Criteria — *[
+         PROPOSED: ratify or adjust before freeze ]*`, although §18 records §6
+         as ratified and generalized on 29/07/2026.
+       - **lines 523–525**, §18's §16 checkbox, still gives its reason as
+         *"governing contract's cited parameters not locatable"* — the language
+         the second §16 correction (`a89ffd5`) struck as factually wrong.
+     Both conclusions stand; only the stated reasons are stale. Flagged for the
+     operator, not edited, per addendum 4's own handling of the same rows.
+     *(Method note: a first grep for the §16 phrase returned nothing and
+     briefly looked fixed — the phrase wraps across two lines. Recorded because
+     a single-line grep is not evidence of absence in this file.)*
+
+### One new finding
+
+**§18's Module 1 checkbox is now understated.** The corrected-wording row
+(`0877ac4`) records *"**R recomputed** ... **V deferred to open item #26**, to
+be recomputed once together with #25's tie-handling fix"*. #26 and #25 were
+discharged by `3e9e8d2` — V *has* now been recomputed across all 244 rows. The
+row's deferral is satisfied and the row has not been updated to say so.
+Flagged, not edited: it is an evidentiary gate row, and ticking or amending one
+is the operator's act.
+
+### Open items register — five fixed items are still marked Open
+
+The register now runs **1–34, contiguous** (it was 1–26 at addendum 4). Status
+as recorded there versus what the commits above actually did:
+
+| Item | Register says | Actually |
+|---|---|---|
+| #25, #26, #27 | ☐ Open | **Discharged** by `3e9e8d2`, which names all three in its subject |
+| #30 | ☐ Open | **Partially** fixed by `c9d6c09` — the key is collision-resistant going forward. Its own message notes two residuals: whether the 110 identical rows are one trade re-logged or distinct trades stamped alike, and `decisions.jsonl`'s missing id/timestamp field |
+| #31 | ☐ Open | **Discharged** by `36eca1c` |
+| #32, #33, #34 | ☑ Resolved | Correct |
+
+The pattern is legible: the later session closed the items it raised itself
+(#32–#34) and left the earlier ones open. **The register currently overstates
+outstanding work by four items and mis-states a fifth.** Not edited here — the
+ask was a ledger update, the register is vault-side and operator-owned, and
+#30's residual needs a judgement that isn't engineering's to make. The rows
+above are the one-minute version of that action.
+
+### Milestone 13's status is unchanged
+
+Nothing above touches the reason M13 cannot close. Its subject — testing v4 —
+still does not exist; v4 was withdrawn pre-test. **§18 remains 5 of 6**, the
+single outstanding gate being **Module 3**, blocked on EODHD and CSI Data
+account access that is nobody in this session's to grant. No KC1–KC5 verdict
+exists or can exist, because no candidate has been tested.
+
+What the six commits above did is raise the quality of the *scorecard* — the
+instrument that will choose the next candidate — not advance the milestone.
+Three of them (#25/#26/#27, #34, and the V-inversion correction) found that a
+pre-registered, owner-signed rule had been silently violated by its own
+implementation. That is worth stating as a pattern rather than three
+incidents: **every derived column checked so far against its own written rule
+has failed that check** — R, V, and U_verdict — and the only reason each was
+caught is that somebody recomputed it from the log rather than reading it.
+`scorecard_rank.py` now derives R, V, T and U from the judgments log, so the
+next silent violation is a test failure rather than a discovery.
+
+Status: **SUPERSEDED — v4 withdrawn pre-test; programme AWAITING DATA
+INFRASTRUCTURE (Module 3, vendor access).** Unchanged from addendum 4.
