@@ -487,6 +487,78 @@ class EligibilityRegistry:
         return list(self._lookups)
 
 
+# ------------------------------------------- DR02: the unverified-hold period
+
+
+@dataclass(frozen=True)
+class UnverifiedHoldRuling:
+    """DR02's carried item 2 — the maximum unverified-hold period.
+
+    **Unset is represented by the absence of this object, never by a sentinel
+    number.** A `max_days=0` or `max_days=-1` standing for "not yet ruled"
+    would be a second meaning in one field, and something downstream would
+    eventually compare against it as though it were a real period.
+
+    Carries its own ruling authority for the same reason APPROVED does: DR02
+    lists this as item 2 of what is *"carried to the Sharia authority on
+    appointment"*, so a period set by anyone else is not the thing DR02 is
+    waiting for. The authority string goes through the same guard as every
+    other, so a bare title cannot set it either.
+    """
+    max_days: int
+    ruling_authority: str
+    ruled_on: date
+
+    def __post_init__(self) -> None:
+        if not isinstance(self.max_days, int) or isinstance(self.max_days, bool):
+            raise RegistryMisuse(
+                "unverified-hold period must be a whole number of days")
+        if self.max_days <= 0:
+            raise RegistryMisuse(
+                f"unverified-hold period must be positive, got {self.max_days}. "
+                "A zero or negative period is not a ruling — leave the ruling "
+                "absent instead, which is what DR02 means by 'unset'.")
+        _validate_ruling_authority("unverified-hold ruling", self.ruling_authority)
+
+
+def unverified_hold_ruling() -> Optional[UnverifiedHoldRuling]:
+    """The production answer: **None**.
+
+    DR02 carries the maximum unverified-hold period to the Sharia authority as
+    item 2 and no authority is appointed, so it is unruled. This returns None
+    rather than a default because a default would *be* the ruling, made by
+    whoever wrote the default.
+    """
+    return None
+
+
+def g5_ready(ruling: Optional[UnverifiedHoldRuling] = None) -> tuple:
+    """DR02: *"G5 shall not pass while the maximum unverified-hold period is
+    unset."* Returns (ready, blocking_reasons).
+
+    DR02 states the reasoning that makes this a gate condition rather than a
+    note: R3 defers the whole question on the basis that *"no capital is
+    deployed before Stage 2"* — a paper position holds no asset and earns no
+    income, so there is nothing to divest and nothing to purify. **G5 is the
+    gate that authorises non-zero capital**, which is the exact moment R3's
+    basis expires. Wiring the condition into the gate is what stops the
+    deferral outliving its own justification.
+
+    The default is `None` — unset — so a caller who supplies nothing gets a
+    refusal, never an accidental pass. The only way through is a real
+    `UnverifiedHoldRuling`, which cannot be built without a named,
+    credentialed authority.
+    """
+    if ruling is None:
+        return False, [
+            "DR02: the maximum unverified-hold period is unset. G5 authorises "
+            "non-zero capital, which is the point R3's 'no capital before "
+            "Stage 2' basis expires — the period must be ruled before then "
+            "(DR02, carried to the Sharia authority as item 2)."
+        ]
+    return True, []
+
+
 def no_auto_exit(status_change_from: Status, status_change_to: Status) -> dict:
     """AMOS section 6 — a compliance change never generates a sell.
 
