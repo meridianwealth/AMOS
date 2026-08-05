@@ -2582,7 +2582,7 @@ Status: **SUPERSEDED — v4 withdrawn pre-test; programme AWAITING DATA INFRASTR
 
 ---
 
-> ## ADDENDUM-NUMBER COLLISION — UNRESOLVED, AWAITING RULING
+> ## ADDENDUM-NUMBER COLLISION — ~~UNRESOLVED, AWAITING RULING~~ **RESOLVED 2026-08-05 (A-minimal)**
 >
 > **[MERGE 2026-08-05]** `worktree-m0-ledger` (9 commits, 2026-07-30) was merged
 > into master today. Both branches independently used the heading
@@ -2596,11 +2596,33 @@ Status: **SUPERSEDED — v4 withdrawn pre-test; programme AWAITING DATA INFRASTR
 > Master's addenda 6-14 and its closing verification report were all numbered
 > against a sequence that had already been consumed.
 >
-> **Both are retained verbatim below, in date order, and NEITHER is renumbered.**
+> ~~**Both are retained verbatim below, in date order, and NEITHER is renumbered.**
 > Append-only discipline forbids rewriting either side, and the renumbering is a
 > ledger-integrity decision for the operator. The worktree entries (2026-07-30)
 > appear first, master's (2026-07-31 onward) after. Proposed resolutions are set
-> out in the merge report; none has been applied.
+> out in the merge report; none has been applied.~~
+>
+> **[RESOLUTION, ruled by Hussain 2026-08-05 — option A-minimal. Paragraph above
+> struck rather than deleted; it was true when written.]**
+>
+> - The **earlier** entry keeps the number: `425e6f5` (2026-07-30) remains
+>   **addendum 5**, in place, unedited.
+> - The **later** entry, `fc01b82` (2026-07-31, Kraken realized-cost), was
+>   renumbered to **addendum 15** and moved to the end of the addendum sequence.
+>   Its content is byte-identical to what was committed; only the heading number
+>   and the position changed, and a dated note sits at both the old and the new
+>   location.
+> - **Addenda 6-14 and the closing verification report were not touched.** That
+>   is the whole point of A-minimal: those nine entries are cross-referenced by
+>   number elsewhere, and renumbering them to close a one-entry gap would break
+>   more citations than it fixes.
+>
+> **Known cost, stated rather than hidden: the sequence now reads 5, 6 … 14, 15,
+> and addendum 15 predates 6-14 chronologically.** Every entry carries its own
+> date; the ordinal is an identifier, not a timeline. Addendum 15 sits before the
+> closing verification report, so the closing report remains the last document in
+> the milestone — if you would rather it sat after, that is a one-block move and
+> this note is the record that the placement was a choice.
 
 ---
 
@@ -3458,47 +3480,16 @@ unruled.
 
 Status: **Stage 2 resolves live inside the override window and refuses outside
 it, on the decision's own date.**
-## Milestone 13 — addendum 5: Kraken redo realized-cost data point (open item #37)
-Date: 2026-07-31
 
-Baseline suite: 594/594 passed
-Final suite:    690/690 passed — 96 new tests, all from earlier this session's Module 3
-(EODHD data-vendor package) and IBKR-adapter work, not from this addendum. This entry
-adds no code and no tests; it records a realized trade and a workbook recompute.
-
-**Realized trade, open item #37 (vault `open-items.md`).** Authorized by Hussain,
-2026-07-31: Kraken BTC-USD, £10-equivalent buy + immediate liquidating sell, routed
-through `EligibilityRegistry` → `ShariaComplianceGate` → `LiveKrakenAdapter.submit_order()`
-— the real path, not a bypass. Both legs confirmed FILLED (not just accepted). Full
-detail: `STRATEGY_HISTORY.md` §20 (execution) and the new realized-cost entry appended
-after it (this measurement, isolated as its own record).
-
-- **Realized cost measured this trip:** 80bps/side, 160bps round trip.
-- **Existing `CostRegistry` figure:** 40bps/side, 80bps round trip — **unchanged, not
-  overwritten.** `execution/cost_registry.py`'s registered schedule was not touched.
-- **Sample size: n=1, at minimum trade size (£10).** Not sufficient to confirm or
-  override the existing registry figure — a single small trade is exactly the kind of
-  data point that can be disproportionately shaped by minimum fee floors, tick-size
-  rounding, or spread-as-a-percentage-of-notional effects that would not scale to a
-  realistically-sized strategy trade. Treated as a realized measurement, not a
-  replacement figure.
-- **Status:** logged under open item #37, pending a second trade at a larger, more
-  representative size before any decision on updating `CostRegistry`.
-
-**Separately, this session's work also triggered a real regression, caught and fixed
-before it reached this ledger as a false "clean" entry:** reclassifying two rows'
-archetype family (scorecard col 24, per Sections D and G of the same M13 instruction)
-changed R/V ranking-arena membership in `tools/scorecard_rank.py`, which broke 6 tests
-(211 rows disagreeing with the pre-registered recompute rule). Verified this was caused
-by this session's edits — not pre-existing — by testing the same suite against the
-pre-edit workbook (18/18 passed there). Fixed via the sheet's own sanctioned mechanism,
-`python tools/scorecard_rank.py --write` (211 rows recomputed); full suite re-confirmed
-clean afterward. Wave-1 membership (top 20 by V) was unaffected. Full narrative:
-`STRATEGY_HISTORY.md` §21's addendum.
-
-Status: **Item #37 remains OPEN** — pipeline-clean measurement achieved, but the 2x
-discrepancy against the original 2026-05-31 figure is a new, unresolved question of its
-own, not a footnote closing the item.
+> **[MOVED 2026-08-05 — see addendum 15, at the end of this sequence.]** The
+> entry that stood here was master's *"Milestone 13 — addendum 5: Kraken redo
+> realized-cost data point (open item #37)"* (`fc01b82`, 2026-07-31). It
+> collided with the addendum 5 already above (`425e6f5`, 2026-07-30, from
+> `worktree-m0-ledger`). Under the A-minimal ruling the earlier entry keeps the
+> number and this one was renumbered to **15** and moved to the end, leaving
+> addenda 6-14 untouched. Nothing was deleted — the content is unchanged at its
+> new position. This pointer exists so the jump from 5 to 6 here is not read as
+> a lost entry.
 
 ## Milestone 13 — addendum 6: IBKR/SPUS probe (open item #36) — three live-discovered
    connector defects, a PRIIPs rejection, and the SPUS→ISUS instrument revision
@@ -3900,6 +3891,67 @@ Status: **M13 NOT YET CLOSED.** Definition of Done requires a signed freeze bloc
 final KC1-KC5 verdict. The freeze block is now signed; the verdict is not final — KC1-KC3
 PASS, KC4 and KC5 unevaluated (KC4 blocked on an unspecified deflation function, KC5 on an
 undefined equity validator set).
+
+## Milestone 13 — addendum 15: Kraken redo realized-cost data point (open item #37)
+Date: 2026-07-31
+
+> **[RENUMBERED 2026-08-05 — A-minimal, ruled by Hussain. Content below is
+> unchanged; only the number and the position moved.]** This entry was written
+> as *"Milestone 13 — addendum 5"* on 2026-07-31. So was a different entry, on
+> 2026-07-30, on the unmerged `worktree-m0-ledger` branch — the two branches
+> numbered independently for the six days the worktree sat unmerged, and the
+> collision only became visible when they were joined on 2026-08-05.
+>
+> The earlier of the two keeps the number: `425e6f5` (2026-07-30, *"the ledger
+> caught up again"*) remains **addendum 5**, in place, above. This one — the
+> later-discovered of the two, `fc01b82`, 2026-07-31 — moved here and became
+> **addendum 15**, so that master's addenda 6-14 keep the numbers they were
+> written and cross-referenced under.
+>
+> **The sequence therefore reads 5, 6 … 14, 15, where 15 predates 6-14
+> chronologically.** That discontinuity is deliberate and is the cost of not
+> renumbering nine entries that other records already cite by number. Dates are
+> on every entry; read those rather than the ordinal if sequence matters.
+
+
+Baseline suite: 594/594 passed
+Final suite:    690/690 passed — 96 new tests, all from earlier this session's Module 3
+(EODHD data-vendor package) and IBKR-adapter work, not from this addendum. This entry
+adds no code and no tests; it records a realized trade and a workbook recompute.
+
+**Realized trade, open item #37 (vault `open-items.md`).** Authorized by Hussain,
+2026-07-31: Kraken BTC-USD, £10-equivalent buy + immediate liquidating sell, routed
+through `EligibilityRegistry` → `ShariaComplianceGate` → `LiveKrakenAdapter.submit_order()`
+— the real path, not a bypass. Both legs confirmed FILLED (not just accepted). Full
+detail: `STRATEGY_HISTORY.md` §20 (execution) and the new realized-cost entry appended
+after it (this measurement, isolated as its own record).
+
+- **Realized cost measured this trip:** 80bps/side, 160bps round trip.
+- **Existing `CostRegistry` figure:** 40bps/side, 80bps round trip — **unchanged, not
+  overwritten.** `execution/cost_registry.py`'s registered schedule was not touched.
+- **Sample size: n=1, at minimum trade size (£10).** Not sufficient to confirm or
+  override the existing registry figure — a single small trade is exactly the kind of
+  data point that can be disproportionately shaped by minimum fee floors, tick-size
+  rounding, or spread-as-a-percentage-of-notional effects that would not scale to a
+  realistically-sized strategy trade. Treated as a realized measurement, not a
+  replacement figure.
+- **Status:** logged under open item #37, pending a second trade at a larger, more
+  representative size before any decision on updating `CostRegistry`.
+
+**Separately, this session's work also triggered a real regression, caught and fixed
+before it reached this ledger as a false "clean" entry:** reclassifying two rows'
+archetype family (scorecard col 24, per Sections D and G of the same M13 instruction)
+changed R/V ranking-arena membership in `tools/scorecard_rank.py`, which broke 6 tests
+(211 rows disagreeing with the pre-registered recompute rule). Verified this was caused
+by this session's edits — not pre-existing — by testing the same suite against the
+pre-edit workbook (18/18 passed there). Fixed via the sheet's own sanctioned mechanism,
+`python tools/scorecard_rank.py --write` (211 rows recomputed); full suite re-confirmed
+clean afterward. Wave-1 membership (top 20 by V) was unaffected. Full narrative:
+`STRATEGY_HISTORY.md` §21's addendum.
+
+Status: **Item #37 remains OPEN** — pipeline-clean measurement achieved, but the 2x
+discrepancy against the original 2026-05-31 figure is a new, unresolved question of its
+own, not a footnote closing the item.
 
 ## Milestone 13 — v4 strategy pre-registration and testing — CLOSING VERIFICATION REPORT
 Date: 2026-08-05
