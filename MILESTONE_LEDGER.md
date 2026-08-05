@@ -4030,3 +4030,36 @@ Open questions raised for the person:
   - #40 (get_order_status field-name defect) is Engineering-owned and unclosed.
 
 Status: READY FOR NEXT MILESTONE
+---
+
+## Decision record pointer — DR04, A0-in-RECOVERY without a decision date
+Date: 2026-08-05
+
+**This is a pointer, not a summary.** The ruling lives in
+`03-decisions/DR04-a0-recovery-without-a-decision-date.md` (vault) and is
+recorded there in full. It is deliberately not restated here: two copies of one
+ruling is R-002's shape applied to governance, and the failure mode is that the
+copies drift and nobody can say which one governed.
+
+- **DR04** — A0-in-RECOVERY without a decision date. Ruled: fail-closed stands;
+  `GATE_PRECONDITION_DATE_REQUIRED_G5` is correct including for A0; the model is
+  not changed. Countersigned by Hussain, 2026-08-05.
+- **Filed as DR04**, the next free number in the DR01/DR02/DR03 series. Verified
+  unused before assignment — `DR04` returned zero hits across the vault and the
+  repo.
+- **Consequences carried in this repo:** `test_f2_3_boundary_crossed_via_recovery_restoration_is_refused`
+  returned to the production model with a date (F2-3's Domain F evidence is no
+  longer asserted against a model production does not run), and
+  `test_f2_3_recovery_without_a_decision_date_fails_closed` added to pin the
+  ruling itself.
+- **Scope boundary, repeated here because it is the part most likely to be
+  over-read:** DR04 does **not** rule on whether DR02's G5 condition should
+  attach to G5 at all, nor on the interim override's 2026-11-30 expiry. Both
+  remain the appointed authority's.
+
+**Filing note.** The DR series has no `DR02-*.md` file in `03-decisions/`,
+though DR02 is cited in ten vault documents and in this repo. That gap is
+recorded here as an observation, not acted on — authoring a missing governing
+document is not an engineering act.
+
+Status: **Recorded. M13 remains BLOCKED; this changes nothing about that.**
