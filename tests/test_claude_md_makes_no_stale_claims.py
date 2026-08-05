@@ -61,7 +61,19 @@ SEARCH_ROOTS = [
     REPO_ROOT,
     REPO_ROOT / "adaptive_apex",
     Path.home() / "Documents" / "AMOS-vault",
+    # meridian-reference is a sibling of the repo, granted via --add-dir. Added
+    # 2026-08-05 after assertion (a) reported `meridian-reference/` missing —
+    # a gap in this list, not in CLAUDE.md.
+    REPO_ROOT.parent / "meridian-reference",
+    REPO_ROOT.parent,
 ]
+
+
+def _expand(tok: str) -> Path:
+    """`~/Documents/AMOS-vault/` is how a human writes it and how CLAUDE.md
+    writes it. Without expansion it resolves to a literal `~` directory and
+    assertion (a) reports a real path as missing."""
+    return Path(tok).expanduser()
 
 # Not paths, and each is here for a stated reason rather than because it was
 # inconvenient. Anything added to this list weakens assertion (a).
@@ -115,11 +127,12 @@ def test_a_every_file_path_mentioned_exists():
             continue
         if not re.search(r"\.(py|md|ya?ml)$", tok) and "/" not in tok:
             continue
+        p = _expand(tok)
         if tok.endswith("/"):          # directory reference
-            if not any((r / tok).is_dir() for r in SEARCH_ROOTS):
+            if not (p.is_dir() or any((r / tok).is_dir() for r in SEARCH_ROOTS)):
                 missing.append(tok)
             continue
-        if not any((r / tok).exists() for r in SEARCH_ROOTS):
+        if not (p.exists() or any((r / tok).exists() for r in SEARCH_ROOTS)):
             missing.append(tok)
     assert not missing, (
         "CLAUDE.md names paths that do not exist: " + ", ".join(missing))

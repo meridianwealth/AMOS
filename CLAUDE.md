@@ -157,15 +157,31 @@ Kraken carries two schedules because its taker fee genuinely doubled — verifie
 against the venue's own fill records. Both are true of their own period, so
 neither was overwritten (STRATEGY_HISTORY.md §29/§30).
 
-**Two known limitations, both deliberate and both pinned by named tests:**
+**Two known limitations, both deliberate and both pinned by named tests.**
+*(The tests were named 2026-08-05. This paragraph previously said "pinned by
+named tests" and named none — a claim that reads as verified without being
+checkable, which is the failure mode this file keeps producing.)*
+
 - `config/system.yaml`'s `round_trip_cost_bps` (now **160.0**) is a single
   *undated* scalar and structurally cannot express a schedule that changed. It
   matches the current schedule only. That is the scalar being date-blind, not
   R-002 returning.
+  Pinned by `tests/test_cost_registry_pipeline_integration.py`
+  `test_the_undated_config_scalar_cannot_match_a_superseded_schedule`, which
+  asserts a June-dated decision resolves to the 80bps that applied then while
+  the scalar reads 160, and says in its own docstring that it should start
+  failing and be retired deliberately if the scalar is ever made date-aware.
 - ISUS's schedule is interim and unmeasured. One real fill exists (2026-08-05)
   but at £77 notional, where a flat £3/side commission dominates — see §32.
   Commission is really a **flat fee**, not a rate; the schedule models it as
   fixed bps, which is only correct at one notional.
+  Pinned by `tests/test_cost_registry_conformance.py`
+  `test_isus_ibkr_interim_resolves_to_25bps_per_side_with_stated_gaps`, which
+  locks the 5bps commission + 20bps spread componentization and states it is
+  not a claim the figure is accurate, and
+  `test_t7_unmeasured_components_are_declared_as_stated_gaps`, which asserts
+  the unmeasured components are reported as exclusions rather than read as a
+  measurement of zero.
 
 ---
 
