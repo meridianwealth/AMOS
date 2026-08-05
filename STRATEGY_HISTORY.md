@@ -242,8 +242,10 @@ isolated test.
   month in the BTC archive; verify no missing days, monotonic timestamps, no zero or duplicate
   bars. A series that fails integrity is not used.
 - **Sharia screen:** Meridian screens the nine alts (business activity + financial ratios;
-  exclude interest-/staking-yield-bearing or non-compliant tokens) **before** they enter the
-  universe.
+  exclude interest-/staking-yield-bearing or screen-failing tokens) **before** they enter the
+  universe. *(Corrected in place 2026-07-30: read "non-compliant tokens". A screen produces
+  a screening result, not a compliance ruling — no authority has ruled on any of these. Per
+  ARCH-06's ratified screened/compliant claim split, §6's sweep list.)*
 
 ---
 

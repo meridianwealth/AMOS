@@ -21,6 +21,21 @@ governance:
   # Order matters when populated — G4 must precede G5 (Fix 3 D2).
   gates_passed: []
 
+compliance:
+  # Apex's declared Sharia claim posture, resolved against G1-CERT in
+  # adaptive_apex/compliance/g1_cert.py (ARCH-06 amendment, ratified
+  # 2026-07-30).
+  #
+  # AS DESCRIPTIVE AND AS NON-LOAD-BEARING AS THE GOVERNANCE BLOCK ABOVE.
+  # Declaring `claim: NONE` does not make it true. What makes it true is that
+  # no generated output asserts otherwise, and tests/test_g1_cert.py checks
+  # that separately against the real output rather than trusting this line.
+  # Editing this file cannot create or retire a compliance claim.
+  claim: NONE            # NONE | SCREENED | COMPLIANT
+  audience: ENGINEERING  # ENGINEERING | EXTERNAL — who the claim is made to
+  external_capital: false  # architect's own capital only, at every stage planned
+  surfaces: []           # where the claim appears, for the audit trail
+
 strategy:
   active: trend_breakout_v1
   available:

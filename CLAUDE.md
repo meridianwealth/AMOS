@@ -1,10 +1,20 @@
 # Adaptive Apex → AMOS — Claude Code orientation
 
-Sharia-constrained crypto trading system being brought up to the ARCH-06 v1.6
-architecture. **745 tests currently pass** (`python -m pytest tests/ -q`) — that
-number is the baseline for every change. *(Was 82 when this file was written;
-updated 2026-08-05. Always re-run the suite and use the real current count
-rather than trusting this line — it is documentation, not a source of truth.)*
+**Sharia-screened** crypto trading system being brought up to the ARCH-06 v1.6
+architecture.
+
+**TEST COUNT DELIBERATELY NOT STATED (2026-08-05).** Run the suite and use the
+number you get. A line stating a live count goes stale silently every time
+anyone adds a test, and a baseline taken from a stale line is worse than no
+baseline. This line has now been wrong three times: it read 82 long after the
+true figure had moved, and two independent corrections (2026-07-30 and
+2026-08-05) set different values from different branches. The suite is also
+NOT currently green — see the open regressions — so no figure stated here
+would be a valid baseline anyway. The rule is unchanged and does not need a
+number: the suite passes before your change and passes after it, with the
+only delta being tests you deliberately added.
+
+*Screened*, not *compliant*: see the Sharia note under Standing rules.
 
 ---
 
@@ -91,6 +101,17 @@ If the last entry is `BLOCKED`, resolve it with me before writing code.
   in the report, and surface it — don't resolve it and move on.
 - **Never log credentials.** Related: `execution/live_factory.py` currently
   prints API key/secret length and prefix; Milestone 1 removes it.
+- **Sharia eligibility status — read the ledger first** (ARCH-06 amendment §8,
+  ratified 2026-07-30). Before consulting or asserting anything about Sharia
+  status: (a) read the `MILESTONE_LEDGER.md` governance addendum for the
+  screened/compliant claim split; (b) treat the vault notes as narrative and
+  sourcing detail, **not** as the record of whether a decision is ratified —
+  the dated, git-tracked ledger entry is that record; (c) never treat an
+  unsigned draft as governing, in the vault or in chat, however complete it
+  reads. AMOS is **Sharia-screened**, not Sharia-compliant: no authority has
+  ruled on any instrument, `ruling_authority` is empty on every record, and
+  asserting "compliant" to anyone outside engineering is what G1-CERT gates
+  (`adaptive_apex/compliance/g1_cert.py`).
 
 ---
 

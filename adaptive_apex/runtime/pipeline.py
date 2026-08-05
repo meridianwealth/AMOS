@@ -1,5 +1,7 @@
 from __future__ import annotations
 
+from dataclasses import replace
+
 from adaptive_apex.compliance.universe import InstrumentSpec
 from adaptive_apex.compliance.sharia import ShariaComplianceGate
 from adaptive_apex.features.engine import FeatureEngine
@@ -141,7 +143,18 @@ class RuntimePipeline:
         # declared position through the same model, so they cannot disagree,
         # and `Kernel.decide()` is independently callable — a caller bypassing
         # the pipeline must still meet the ceiling.
-        governance = self.authority_model.resolve(self.declared_position)
+        # The declared position is static; the date it is resolved *as of* is
+        # not. Gate preconditions that expire — DR02's interim hold policy is
+        # the first — are checked against this, so a run replayed from 2026
+        # data resolves against what was in force in 2026, and a live bot that
+        # outlives an override starts refusing at the right moment rather than
+        # at whatever date it happened to start.
+        #
+        # Same `as_of` the eligibility and cost lookups use, deliberately: one
+        # decision, one date. Two dates on one decision is how a replay stops
+        # reproducing.
+        position = replace(self.declared_position, as_of=as_of)
+        governance = self.authority_model.resolve(position)
         if not governance.permitted:
             # Governance short-circuit. `compliance` is None here and honestly
             # so: the eligibility gate was never consulted, because there was
@@ -238,7 +251,7 @@ class RuntimePipeline:
                 cost=cost,
                 economics=economics,
                 alpha_diagnostics=alpha_diagnostics,
-                governance_request=self.declared_position,
+                governance_request=position,
             )
         )
 

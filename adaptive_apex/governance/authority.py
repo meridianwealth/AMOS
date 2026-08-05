@@ -80,6 +80,7 @@ flagged for ratification, not settled here.
 from __future__ import annotations
 
 from dataclasses import dataclass
+from datetime import date
 from enum import Enum
 from typing import Optional
 
@@ -248,6 +249,57 @@ GATE_SEQUENCE_CONSTRAINTS: tuple[tuple[Gate, Gate], ...] = (
 CROSS_CUTTING_GATES = frozenset({Gate.G7})
 
 
+# ------------------------------------------------------- gate preconditions
+
+@dataclass(frozen=True)
+class GatePrecondition:
+    """A condition that must hold before a gate may be claimed as passed.
+
+    Distinct from the stage/authority table above, which answers "what does
+    this gate confer". This answers "may it be conferred at all", and the two
+    are genuinely different questions: a gate can be correctly placed in the
+    progression and still be unconferrable because an external ruling it
+    depends on does not exist yet.
+    """
+    gate: Gate
+    satisfied: bool
+    reason: str          # why not, when unsatisfied
+    source: str          # the document imposing it
+    # Non-empty when satisfaction came from something weaker than the thing
+    # the source document actually asks for — e.g. an interim governance
+    # override standing in for an unissued ruling. Surfaced on the resolution
+    # so a pass on an override never reads like a pass on a ruling.
+    note: str = ""
+    # When the basis expires. `None` means it does not — a real ruling is not
+    # a stand-in and has no shelf life.
+    #
+    # Held here and evaluated per-resolution rather than baked in when the
+    # model is built. A model constructed once at process start and asked
+    # "satisfied?" would freeze that answer at startup, and a bot running past
+    # the expiry would keep honouring a lapsed override — the deferral
+    # outliving its basis, which is the failure DR02's clause exists to stop.
+    expires_on: Optional[date] = None
+
+
+# DR02's enforcement clause, as data:
+#
+#     "G5 shall not pass while the maximum unverified-hold period is unset.
+#      A condition on the gate, not a reminder. G5 authorises non-zero
+#      capital, which is precisely the point at which R3's reasoning expires.
+#      Wiring it into the gate means the deferral cannot outlive its own
+#      basis."
+#
+# The *fact* of whether the period is set lives in `compliance`, not here —
+# see `build_default_model()`. Duplicating it into this module would create a
+# second answer to one question, which is R-002's shape.
+#
+# An empty default is deliberate: `AuthorityModel()` with no preconditions
+# supplied enforces none, so the class stays a pure statement of Fix 3's
+# table and every precondition is an explicit composition decision made at
+# the point the production model is built.
+NO_GATE_PRECONDITIONS: dict = {}
+
+
 def _cumulative_gates_required(stage_rules: dict, stage: int) -> tuple[Gate, ...]:
     """Every gate needed to legitimately be *at* `stage`, in stage order.
 
@@ -299,6 +351,11 @@ class AuthorityRequest:
     authority_requested: AuthorityClass
     gates_passed: tuple[Gate, ...] = ()
     action_level: Optional[ActionLevel] = None
+    # The decision date, threaded rather than read. Required only by
+    # preconditions that expire; absent, those fail closed. Never defaulted to
+    # "today" — a governance answer that varies with the wall clock cannot be
+    # replayed, and this module resolves purely.
+    as_of: Optional[date] = None
 
 
 @dataclass(frozen=True)
@@ -313,6 +370,9 @@ class AuthorityResolution:
     environment: Environment
     gates_passed: tuple[Gate, ...]
     reasons: tuple[str, ...]
+    # Recorded on a *pass*, so they cannot affect `permitted`. This is where a
+    # qualified pass says what qualified it.
+    notes: tuple[str, ...] = ()
     mapping_version: str = MAPPING_VERSION
 
     def summary(self) -> str:
@@ -320,14 +380,23 @@ class AuthorityResolution:
                 f"{self.authority_requested.value} "
                 f"{'GRANTED' if self.permitted else 'REFUSED'} "
                 f"(ceiling {self.max_authority.value})")
-        return "\n".join([head] + [f"    {r}" for r in self.reasons])
+        return "\n".join(
+            [head]
+            + [f"    {r}" for r in self.reasons]
+            # Notes render on a pass too — a qualified grant that printed
+            # identically to an unqualified one would defeat the point of
+            # recording the qualification.
+            + [f"    NOTE: {n}" for n in self.notes])
 
 
 class AuthorityModel:
     """Fix 3 §3's mapping, queryable. Resolution is pure and reads no clock."""
 
-    def __init__(self, stage_rules: Optional[dict] = None):
+    def __init__(self, stage_rules: Optional[dict] = None,
+                 gate_preconditions: Optional[dict] = None):
         self.stage_rules = dict(stage_rules or STAGE_RULES)
+        # Keyed by Gate. Empty by default — see NO_GATE_PRECONDITIONS.
+        self.gate_preconditions = dict(gate_preconditions or NO_GATE_PRECONDITIONS)
         self.mapping_version = MAPPING_VERSION
 
     def rule_for(self, stage: int) -> StageRule:
@@ -356,6 +425,7 @@ class AuthorityModel:
         """
         rule = self.rule_for(request.program_stage)
         reasons: list = []
+        notes: list = []
 
         in_recovery = request.environment is Environment.RECOVERY
 
@@ -386,6 +456,35 @@ class AuthorityModel:
             if first in order and second in order and order[second] < order[first]:
                 reasons.append(
                     f"GATE_SEQUENCE_VIOLATION_{first.value}_BEFORE_{second.value}")
+
+        # 2b. Gate preconditions. A gate whose precondition is unmet cannot be
+        #     passed, so claiming it is refused — DR02's "a condition on the
+        #     gate, not a reminder".
+        #
+        #     Checked against every gate the request *relies on*, not only the
+        #     ones it lists: a request that omits G5 while declaring Stage 2
+        #     already fails check 1, but one that lists it must fail here, and
+        #     both are the same underlying refusal.
+        relied_on = set(request.gates_passed) | set(
+            self.cumulative_gates_required(request.program_stage))
+        for gate in sorted(relied_on, key=lambda g: g.value):
+            precondition = self.gate_preconditions.get(gate)
+            if precondition is None:
+                continue
+            if not precondition.satisfied:
+                reasons.append(f"GATE_PRECONDITION_UNMET_{gate.value}")
+            elif precondition.expires_on is not None and request.as_of is None:
+                # An expiring basis with nothing to check it against. Fail
+                # closed and name the omission, rather than honour it blind.
+                reasons.append(f"GATE_PRECONDITION_DATE_REQUIRED_{gate.value}")
+            elif (precondition.expires_on is not None
+                  and request.as_of >= precondition.expires_on):
+                reasons.append(f"GATE_PRECONDITION_EXPIRED_{gate.value}")
+            elif precondition.note:
+                # Satisfied, but by something weaker than the source document
+                # asks for. Recorded as a note, not a reason: it must not
+                # refuse, and it must not be invisible either.
+                notes.append(precondition.note)
 
         # 3. Environment permitted here? (E6)
         if request.environment not in permitted_environments:
@@ -424,6 +523,7 @@ class AuthorityModel:
             environment=request.environment,
             gates_passed=tuple(request.gates_passed),
             reasons=tuple(dict.fromkeys(reasons)),   # de-duped, order preserved
+            notes=tuple(dict.fromkeys(notes)),
             mapping_version=self.mapping_version,
         )
 
@@ -473,9 +573,52 @@ APEX_DECLARED_POSITION = AuthorityRequest(
 )
 
 
+def canonical_gate_preconditions() -> dict:
+    """The preconditions in force, resolved against the documents that impose
+    them rather than restated here.
+
+    Currently one: **DR02's G5 condition.** The fact it turns on — whether the
+    maximum unverified-hold period has been ruled — is owned by
+    `compliance.eligibility_registry`, and is read from there so there is one
+    answer to that question in the codebase rather than two.
+
+    The import is function-local and one-directional. `compliance` imports
+    nothing from `governance`, and `eligibility_registry` is a leaf that
+    imports only the standard library, so this edge cannot cycle. Keeping it
+    out of the module header also keeps `AuthorityModel` itself importable and
+    testable as the pure Fix 3 table it is described as being.
+    """
+    from adaptive_apex.compliance.eligibility_registry import (
+        g5_precondition_basis, interim_hold_policy, unverified_hold_ruling)
+
+    satisfied, reason, note, expires_on = g5_precondition_basis(
+        unverified_hold_ruling(), interim_hold_policy())
+    return {
+        Gate.G5: GatePrecondition(
+            gate=Gate.G5,
+            satisfied=satisfied,
+            reason=reason,
+            source="DR02 — Interim Sharia Screening Framework",
+            note=note,
+            expires_on=expires_on,
+        ),
+    }
+
+
 def build_default_model() -> AuthorityModel:
-    """The production model: Fix 3 §3's table exactly, no local amendments."""
-    return AuthorityModel()
+    """The production model: Fix 3 §3's table exactly, no local amendments,
+    plus the gate preconditions actually in force.
+
+    Note what this changes and what it does not. The table is untouched — G5
+    still sits where Fix 3 puts it and still confers what Fix 3 says. What is
+    added is that claiming G5 while DR02's unverified-hold period is unruled
+    is now refused rather than accepted, which is a narrow, evidence-backed
+    instance of the general gap open item #10 tracks (`gates_passed` trusted
+    as given, with nothing binding a claim to its evidence package). It closes
+    that gap for exactly one gate, on exactly one condition. **The general
+    case remains open.**
+    """
+    return AuthorityModel(gate_preconditions=canonical_gate_preconditions())
 
 
 def _coerce(enum_cls, value, field: str):

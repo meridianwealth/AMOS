@@ -2579,6 +2579,885 @@ Status: **SUPERSEDED — v4 withdrawn pre-test; programme AWAITING DATA INFRASTR
 
 ---
 
+
+---
+
+> ## ADDENDUM-NUMBER COLLISION — UNRESOLVED, AWAITING RULING
+>
+> **[MERGE 2026-08-05]** `worktree-m0-ledger` (9 commits, 2026-07-30) was merged
+> into master today. Both branches independently used the heading
+> **"Milestone 13 — addendum 5"** for different content:
+>
+> | Side | Commit | Date | Content |
+> |---|---|---|---|
+> | worktree | `425e6f5` | 2026-07-30 | ledger caught up to the six commits since addendum 4 |
+> | master | `fc01b82` | 2026-07-31 | Kraken redo realized-cost data point (open item #37) |
+>
+> Master's addenda 6-14 and its closing verification report were all numbered
+> against a sequence that had already been consumed.
+>
+> **Both are retained verbatim below, in date order, and NEITHER is renumbered.**
+> Append-only discipline forbids rewriting either side, and the renumbering is a
+> ledger-integrity decision for the operator. The worktree entries (2026-07-30)
+> appear first, master's (2026-07-31 onward) after. Proposed resolutions are set
+> out in the merge report; none has been applied.
+
+---
+
+## Governance addendum — ARCH-06 amendment: the Sharia-screened / Sharia-compliant claim split
+Date: 2026-07-30
+
+Baseline suite (before this addendum): 594/594 passed
+Final suite (after this addendum):     635/635 passed (+41, all new)
+
+**Ratified 2026-07-30 by Hussain, Chief Technology Officer and named governance
+authority for AMOS. Decision: APPROVED. No conditions stated.** Filed here per
+the amendment's §8 instruction that `MILESTONE_LEDGER.md` — dated and
+git-tracked — is the record of whether a governance decision is actually in
+force, and that a vault note describing a decision is not itself that record.
+
+Source documents (vault, not git-tracked):
+  - `03-decisions/ARCH06-Amendment-Sharia-Screened-Compliant-Split.md`
+  - `03-decisions/AMOS_Sharia_Advisory_Board_Approval_Pack_v1.0.docx`
+
+**What the amendment changes, in one sentence.** AMOS stops asserting
+**"Sharia-compliant"** as its default operating claim and asserts
+**"Sharia-screened"** instead — a factual, referenced, non-religious claim
+requiring no external ruling — reserving "Sharia-compliant" for the point, if
+any, where the claim is relied on by someone outside the engineering team.
+
+**Why the distinction is not cosmetic.** The two claims have different
+truth-makers. Screened is something engineering can make true by applying a
+published methodology mechanically and storing the reference. Compliant can be
+made true only by a named, appointed Sharia authority reviewing these specific
+instruments — §14 bars AI from it, §12 reserves it to religious authority
+rather than engineering sign-off. The repo asserted the second while only ever
+having done the first: `ruling_authority` has been `None` on every record since
+Milestone 5, deliberately, while `README.md` simultaneously described the
+system as "Sharia-compliant". That is the gap this closes.
+
+**G1-CERT is claim-triggered, not stage-triggered — the load-bearing design
+choice.** Tying certification to Stage 4 was rejected in the amendment's §1 for
+two reasons worth restating, because both look like details and are not. Stage
+4 / A5 is recorded in the Milestone 6 ledger entry as **deferred, no path
+built**, so gating certification there would put the requirement past the edge
+of anything built or scheduled — functionally identical to deleting it. And it
+runs backwards: the authority ladder escalates review as risk escalates, so
+gating certification at the top of it would hand the highest-authority tier the
+*least* Sharia scrutiny.
+
+Files touched:
+  - `adaptive_apex/compliance/eligibility_registry.py` — `CertificationLevel`
+    (INCOMPLETE / SCREENED / CERTIFIED) on `EligibilityRecord` and
+    `EligibilityAnswer`, defaulting to INCOMPLETE; a `certification_note`
+    field; three new `register()` guards; `_validate_ruling_authority`; a
+    public `records` accessor; the interim BTC-USD/Kraken record moved to
+    SCREENED with the Approval Pack attached as `source_ref`.
+  - `adaptive_apex/compliance/g1_cert.py` — **new.** G1-CERT itself:
+    `ClaimPosture`, `evaluate_g1_cert`, the generated-output scan, and
+    `APEX_DECLARED_CLAIM_POSTURE`.
+  - `adaptive_apex/compliance/purification.py` — the §6 sweep's open question
+    on whether screening still carries a purification obligation, answered
+    provisionally (it does) with the reasoning recorded.
+  - `adaptive_apex/config.py` — `get_compliance_config()`.
+  - `config/system.yaml` — a `compliance:` block declaring the claim posture.
+  - `tests/test_g1_cert.py` — **new**, 41 tests.
+  - `README.md`, `STRATEGY_HISTORY.md` — §6's sweep, corrected in place.
+  - Vault: `01-architecture/S43-governance-gates.md` (§43 canonical text),
+    `03-decisions/AMOS-approval-pack-v1.0-ported.md` (new),
+    `03-decisions/Interim Sharia Screening Framework.md` (DR02 retitle, found
+    already applied), `05-build/open-items.md` (ratification table).
+
+### The "Mr. Mufti" guard
+
+The Approval Pack names its high-level adjudicator as **"Mr. Mufti"** — two
+honorifics and no person. No affiliation, no credentials, no identity anyone
+could later check a review against. `register()` now refuses that shape of
+string for `ruling_authority` outright, requiring `<name>, <credential or
+affiliation>` with at least one non-honorific token in the name part.
+
+This is strict on purpose. Every record in the build carries
+`ruling_authority=None`, so the only string this guard can ever reject is the
+**first real one somebody enters** — which is the one occasion strictness is
+worth having, and the one occasion nobody will be in the mood for it. Alongside
+it: `CERTIFIED` additionally requires a `certification_note` confirming the
+named authority reviewed *this* instrument, which is what stops certification
+being manufactured by adding a name to an existing engineering-judgment record.
+
+### The two Definition-of-Done tests, and why they come as a pair
+
+`test_g1_cert_does_not_fire_at_the_current_declared_position` and
+`test_g1_cert_fires_the_moment_external_reliance_is_declared`. The second is a
+negative control, and without it the first would be worth very little: a gate
+that has never been tripped and a gate that *cannot* be tripped produce the
+same green tick. That is the M9 false-PASS sweep's Layer 2 distinction, applied
+here before it could become a finding rather than after.
+
+The first test is written as a proof rather than an assertion. It does not take
+"no external compliance claim is made" on trust from the config file — it scans
+what Apex actually generates (every registry summary, the compliance gate's
+decision, `README.md`, `STRATEGY_HISTORY.md`, and every text artifact under
+`artifacts/`) and shows the claim is absent there. The config declaration is
+descriptive, exactly as the governance block above it is; what makes it true is
+the evidence, and a declaration that could not be contradicted by evidence
+would be worth nothing. The test asserts the surface list is non-trivial before
+concluding it is clean, so "nothing found" cannot be produced by "nothing
+looked at".
+
+Both hold with `certification_level=INCOMPLETE` on every record, per §7 — the
+flag being up is not what G1-CERT checks for, and a parametrized test proves
+the dormant case stays dormant and the triggered case stays triggered against a
+fully INCOMPLETE register.
+
+### The output scan, and what it is not
+
+Amendment §4 asks for structural enforcement that no generated output renders a
+non-CERTIFIED record as "compliant". The first implementation was a substring
+scan for "compliant" — and it immediately flagged the amendment's *own
+corrective prose*: "*Screened*, not *compliant*", "the screened/compliant claim
+split". A scan whose first act is to condemn its own remedy gets switched off,
+and then catches nothing. It was replaced with an assertion-shaped rule
+(compound claims and affirmative predicates, negations exempted).
+
+**Its limits are recorded as a test, not only a docstring.** "Approved by our
+scholars" passes it. This is a backstop against careless phrasing, not a
+substitute for §6's human sweep, and that sweep stays in the process.
+
+### Three things deliberately not done, each surfaced rather than resolved
+
+  1. **`g1_ready()` still implements the pre-amendment G1.** The ratified §43
+     text says G1 approves the *screening* record and does **not** require
+     `ruling_authority`; the code still requires it. This is the one place
+     where code and ratified architecture now disagree, and it is left open
+     knowingly. Reasons: the accompanying work order scopes the code change to
+     the schema and the G1-CERT tests and does not include it; G1 is one of
+     Stage 1's three entry gates, so making it passable on the interim record
+     is a **gate conferral** — a governance act, not a documentation change;
+     and it would regress M5's two Definition-of-Done tests (`test_e9`,
+     `test_production_registry_g1_is_unpassable`), which should be rewritten in
+     the same change that rewires the rule, so the record shows one decision
+     rather than a test quietly relaxing. **G1 stays unpassable meanwhile — the
+     gate refuses more than the architecture now requires, never less.**
+     Recorded in the code, in vault §43, and here. **Needs a decision.**
+
+  2. **Whether outside capital alone triggers G1-CERT.** §7's boundary
+     condition says it does — *"outside capital enters, or 'compliant' is
+     asserted"*, either one. §2 says the screened claim may appear "in any
+     external material", which read alone would permit outside capital under a
+     screened-only claim. §7 is the more specific statement and is the
+     conservative direction, so **§7's default is implemented** and the tension
+     is flagged, per the standing rule on governance calls. **Needs a
+     decision.**
+
+  3. **`SCREENED` at evidence tier S1.** §4 says SCREENED requires a
+     `source_ref` "at evidence tier S2 or above". Read by *strength* that would
+     mean {S1, S2} and would exclude S4 — impossible, since the amendment's own
+     worked example is the S4 BTC-USD record. So it is read numerically as
+     S2/S3/S4, which has the odd consequence that an **S1** record ("clear
+     mainstream position", the strongest tier) cannot be SCREENED. No S1 record
+     exists, so nothing is blocked today. **Flagged for the appointed
+     authority.**
+
+Also carried, from the Approval Pack diff recorded in the ported vault note:
+§5 permits APPROVED on "a named recognised ruling authority **or named AMOS
+house determination**"; the code permits only the first, because DR02's
+safeguard S1 exists to close exactly that second door. Divergence is in the
+conservative direction; left as-is and flagged.
+
+A second, smaller carry from the same diff: §6 introduces live-verification
+deadlines (10 business days to resolve, mandatory escalation at 30 calendar
+days) that **DR02 does not contain**. DR02 leaves the maximum unverified-hold
+period unset and makes G5 unpassable until it is set. These figures are not
+wired anywhere, and whether they satisfy DR02's G5 condition is the appointed
+authority's call.
+
+**One document named in the work order was not found in the vault:**
+`ARCH06-Amendment-Process-and-Template.md`. Its §3 correct-in-place convention
+and §8 dated-header recommendation were followed as described *within the
+amendment itself*, and as already applied to DR02, but the template was not
+read directly.
+
+Open item #1 (Sharia authority appointment) is unchanged in substance and
+clarified in role: it is now understood as the trigger for **G1-CERT**, not for
+G1 itself.
+
+Status: **RATIFIED AND IN FORCE — 2026-07-30. Three governance calls surfaced
+above await a decision; none blocks the current position.**
+
+---
+
+## Governance addendum 2 — G1 rewired to the redefined §43; the code/architecture divergence is closed
+Date: 2026-07-30
+
+Baseline suite (before this addendum): 635/635 passed
+Final suite (after this addendum):     639/639 passed (+4 new, 2 rewritten in place)
+
+The addendum above surfaced three governance calls and left them open. **The
+architecture owner directed the first one closed the same day: rewire
+`g1_ready()` and update M5's tests.** This records that.
+
+**What changed.** `EligibilityRegistry.g1_ready()` implemented the
+*pre-amendment* G1 — it required `ruling_authority` on every record. §43 as
+redefined asks something different:
+
+> G1 approves that each instrument in the traded universe carries a Sharia
+> SCREENING record — a named, versioned, sourced methodology consistently
+> applied — recorded in the eligibility registry with evidence tier S1-S4. G1
+> does NOT require `ruling_authority` to be populated.
+
+`g1_ready()` now tests exactly that: every record carries a screening record
+(`certification_level` is not INCOMPLETE), and no record sits at evidence S5.
+The ruling requirement did not disappear — it lives in G1-CERT, which fires on
+external reliance rather than on any stage.
+
+**Two implementation choices, both deliberate:**
+
+  1. **G1 reads `certification_level` rather than re-deriving "is this
+     screened" from `evidence` + `source_ref`.** `register()` already enforces
+     what SCREENED requires, and a second definition of screening living in the
+     gate could drift from the first. That is R-002's exact shape — two
+     disconnected sources for one fact — and this programme exists to fix it.
+  2. **An explicit S5 check was added, and it closes a real hole rather than
+     restating one.** SCREENED already excludes S5 at registration, but
+     CERTIFIED carries no evidence-tier guard. Without the check, a record
+     could be ruled on by a named authority while its evidence was still
+     recorded as *unresolved or conflicting*, and pass G1. §43 names S1-S4;
+     `test_e9d` is the case.
+
+### The consequence, stated plainly, because it is the point of the change
+
+Under the old rule `g1_ready()` **could not return True**: `ruling_authority`
+is `None` on every record, no authority is appointed, and open item #1 has the
+longest lead time in the programme with no target milestone. G1 was
+unsatisfiable by construction.
+
+**It now returns True against the shipped register.** The interim
+BTC-USD/Kraken record is SCREENED with the Approval Pack stored as its
+`source_ref`, which is precisely what redefined-G1 asks for. Screening is
+something engineering can complete, and it has been completed.
+
+**Ready is not passed, and the distinction is load-bearing.** `g1_ready()`
+answers "is the registry evidence in place". Conferring a gate is a governance
+act recorded in `config/system.yaml`'s `gates_passed`, which ships `[]`, and
+nothing in the registry can perform it. Reading a True here as "G1 passed"
+would be the same error the authority model's *"a declared stage is not
+self-certifying"* rule exists to prevent. `test_g1_evidence_being_ready_is_not_
+the_same_as_g1_being_passed` asserts both halves against the shipped config so
+the distinction is checked rather than merely written down.
+
+### Open item #10's dormancy rationale is now obsolete — corrected in place
+
+This is the part that should not be missed. Item #10 (F3-4's gate-evidence
+half: `gates_passed` is trusted as given, with no binding to a §41 evidence
+package) is tracked as unexploitable, and its 2026-07-28 traceability note
+argued the trigger could not fire on the critical path because:
+
+> *"G1 ... cannot be conferred without a named `ruling_authority`
+> (`EligibilityRegistry.g1_ready()`, M5) — that's item 1, external, no target
+> milestone, parallel-track only."*
+
+**That is no longer true.** G1's registry evidence is complete, so the first
+gate conferral is no longer gated behind an external appointment with no
+timeline — it is gated only on somebody choosing to confer G0/G1/G2. The item
+remains unexploitable today (`gates_passed` is still `[]`, and conferral is a
+human act), but the reason it was *unhurried* has gone. Its own deadline
+column names M14 "or earlier at the first gate conferral, whichever comes
+first"; the second clause just got materially more likely. Corrected in place
+in the vault's `open-items.md`.
+
+### M5's Definition-of-Done tests, rewritten rather than deleted
+
+Both were rewritten in this commit, with the supersession stated in each
+docstring so a reader sees a decision rather than a test quietly relaxing:
+
+  - `test_e9_g1_unpassable_while_no_record_carries_a_ruling_authority` →
+    `test_e9_g1_unready_while_a_record_carries_no_screening_record`. **The
+    DoD's shape survives**: G1 still returns False however many records exist,
+    and still names what is missing. What changed is *what* is missing. It now
+    also asserts the blockers say nothing about rulings.
+  - `test_production_registry_g1_is_unpassable` →
+    `test_production_registry_g1_evidence_is_now_complete`. The assertion
+    flips from False to True.
+
+Three tests were added alongside them: `test_e9c` (G1 passes on a screened,
+sourced, unruled record — the redefinition stated positively and isolated),
+`test_e9d` (the S5 hole), and
+`test_the_shipped_record_still_cannot_satisfy_g1_cert` — because DR02's
+safeguard S1 survives the amendment intact and it was worth proving rather
+than assuming. An empty `ruling_authority` no longer blocks the screening
+gate; it still blocks the compliance claim, so **the interim list still cannot
+become the compliance basis**, which is the whole of what S1 was protecting.
+
+Files touched:
+  - `adaptive_apex/compliance/eligibility_registry.py` — `g1_ready()` rewired;
+    the module docstring's rule 4 and the interim-record comment corrected,
+    both of which asserted G1 was unpassable.
+  - `tests/test_eligibility_registry.py` — two tests rewritten, three added.
+  - Vault: `01-architecture/S43-governance-gates.md` (divergence note replaced
+    with the closure and its consequence), `05-build/open-items.md` (item #10
+    corrected in place; ratification row (a) marked resolved).
+
+**Still open from addendum 1, unchanged:** (b) whether outside capital alone
+triggers G1-CERT — §7's default is implemented; (c) `SCREENED` being
+unreachable at evidence tier S1 under §4's "S2 or above". Note that (c) does
+**not** affect G1: §43 admits S1-S4 and `g1_ready()` reads
+`certification_level`, so an S1 record would fail G1 today for a labelling
+reason rather than a substantive one. No S1 record exists, so nothing is
+blocked — but that is the shape the gap would take, and it is worth knowing
+before the first S1 record is written.
+
+Status: **CLOSED — code and ratified §43 agree. Two governance calls remain
+open; neither blocks the current position.**
+
+---
+
+## Milestone 13 — addendum 5: the ledger caught up again, and what the catch-up found
+Date: 2026-07-30
+
+Suite at addendum 4:            564/564 passed
+Suite at the end of this work:  594/594 passed (+30)
+Suite at time of writing:       639/639 — the extra 45 are the two governance
+                                addenda immediately above, not Milestone 13.
+
+**Addendum 4 was written because the ledger had fallen behind. It has fallen
+behind again, the same way, within a day.** Six commits landed after
+`ff16dcd` (addendum 4 itself). Grepping this ledger for any of them —
+`36eca1c`, `c9d6c09`, `3e9e8d2`, `6bb792e`, `e7c6cd5`, `4675c7a` — returned
+**zero hits** before this entry. Everything below was recorded only in commit
+messages and the vault's open-items register.
+
+That this recurred immediately after an addendum whose stated purpose was to
+close it is the finding, not the backlog itself. The mechanism is visible in
+the record: work is done in a session, committed with a thorough message, and
+the ledger update is treated as a separate step that then doesn't happen. A
+commit message is not the ledger — it is not read bottom-up by the next
+session, and `CLAUDE.md` points a resuming session here.
+
+### What landed, in true commit order
+
+Note the order below is by commit timestamp, which is **not** the order the
+suite counts imply. See "the baseline numbers do not chain" further down.
+
+  1. **`36eca1c` 12:26 — open item #31, the hardcoded Coinbase path.**
+     `run_paper_bot.py` hardcoded `venue="coinbase"` in two places while the M4
+     cost registry has only ever held a Kraken schedule. Both sites now take an
+     explicit venue with no default, and `main()` preflights it through
+     `CostRegistry.resolve()` so an unregistered venue stops the run with
+     `CostScheduleAbsent` rather than falling through to `execution/fees.py`'s
+     pre-M4 table. **This removed the last live route to the second cost
+     source — R-002's own defect shape.** A third hardcode site
+     (`indicator_engine.py`'s docstring example) was found by the new test.
+     Coinbase removed from `DEFAULT_FEE_SCHEDULES` and `config/system.yaml`.
+     The 9 historical Coinbase decision records in `artifacts/paper/`
+     deliberately untouched — evidence of what happened. Suite 572 → 578.
+  2. **`c9d6c09` 12:32 — open item #30, colliding `trade_id`.**
+     `build_trade_id` was `f"{symbol}:{entry_ts}"`, so two trades on the same
+     symbol at the same bar collide by construction; all 110 records in each of
+     `entries`/`exits`/`realized_trades` carry one value. Now
+     `f"{symbol}:{entry_ts}:{bar_index}:{mode}"`, lifted verbatim from
+     `t1_strategy_tester.py` rather than inventing a second scheme.
+     `OpenPaperPosition` gains `entry_bar_index` so the ordinal is stored, not
+     recomputed at each of the four derivation sites. Suite 578 → 584.
+  3. **`3e9e8d2` 12:49 — open items #25/#26/#27, the single re-rank.**
+     This is the item addendum 4 raised as an open question ("should be fixed
+     as **one** re-rank"), and it was done as one. `R_raw` reproduced exactly
+     from the judgments log for all 244 rows, confining the defect to the
+     percentile step. **Scope was wider than #27 recorded:** Module 1 changed
+     the size of 10 of 15 families, not 2, so every unmoved row in an affected
+     family had been ranked in an arena that no longer existed — 172 R cells
+     and 209 V cells changed, against #27's estimate of 11 stranded rows.
+     `tools/scorecard_rank.py` makes the header comments' "recompute from the
+     log, do not hand-edit" instruction enforceable rather than aspirational.
+     Suite 564 → 572.
+  4. **`6bb792e` 12:58 — the counterparty-act observation field** (DR03 §46.7).
+     Two grains: Post-test outcomes col 20 as the log, scorecard col 25 as a
+     rollup pointer. Col 17 untouched and still the definitional *predicted*
+     read — keeping predicted and observed separate, because merging them is
+     the same two-meanings-in-one-cell defect as R-002. The exclusion from the
+     pre-registered screen is verified **structurally, by mutation**: col 25 is
+     mutated across all 244 rows and every derived value must come out
+     unchanged. Suite 584 → 589.
+  5. **`e7c6cd5` 13:44 — a correction to 3e9e8d2, deliberately empty.**
+     3e9e8d2's message stated 14 V-inversions; measured against the pristine
+     pre-Module-1 sheet the count is **21 adjacent, plus 4 non-adjacent (25
+     total)**. The original message was left as written and corrected by a new
+     empty commit rather than rewritten — the append-not-overwrite convention
+     applied to commit messages, which is the right call and worth noting as
+     precedent.
+  6. **`4675c7a` 15:28 — open item #34, `U_verdict`.** Implemented as a dissent
+     fraction; U1 specifies normalised Shannon entropy. Not a rounding
+     difference: dissent cannot separate a 3-2 split from a 3-1-1 split (both
+     0.400) where entropy gives 0.613 and 0.865, and caps at 0.600 where the
+     specified measure reaches 0.960 — so it **systematically understated
+     where a backtest buys most information**, which is what U exists to rank
+     on. 198/244 U values changed, 114/244 bands migrated. The superseded
+     measure retained in col 26 as a shadow that feeds nothing, proved by
+     mutation rather than assertion. V unaffected and needed no second
+     re-rank — re-checked *after* the write, not only before. Suite 589 → 594.
+
+### The baseline numbers do not chain, and the reason matters
+
+Read in commit order the reported suites are 572→578, 578→584, **564→572**,
+584→589, 589→594. The third is not a typo: `3e9e8d2` was authored against the
+post-addendum-4 baseline of 564, in parallel with `36eca1c`/`c9d6c09`, and
+committed onto the same branch afterwards. Each session measured its own
+baseline honestly; the numbers only chain if you know they were parallel.
+
+**Verified independently rather than reasoned about:** the five test files
+those commits added or touched hold exactly **30 tests** today
+(`test_single_venue_discipline`, `test_trade_id_uniqueness`,
+`test_scorecard_ranking`, `test_counterparty_column_excluded`,
+`test_dissent_shadow_excluded`), and 594 − 564 = 30. The endpoint is right and
+no test went missing; only the intermediate baseline is a parallel-branch
+artifact.
+
+This is the M13 addendum 2/3 stale-file failure mode wearing new clothes —
+there it was a worktree reading a stale committed file, here it is two
+worktrees each measuring a live one. **Worth stating plainly because this
+session did it too:** the governance addenda immediately above record a baseline of 594,
+measured in a worktree, and would read as sequential to anyone who did not
+know a parallel branch existed. A suite count is only interpretable next to
+the commit it was measured at.
+
+### Addendum 4's three defects, re-checked
+
+  1. **Defect 1 (44 unrecorded Module 1 rulings) — remains fixed**, at
+     `9d4a3b5`. No change.
+  2. **Defect 2 (11 rows with stale `n<8` markers) — FIXED**, at `3e9e8d2`,
+     and the real scope was 172 R cells across 10 families rather than 11 rows
+     across 2. Addendum 4 recorded this as "to be bundled with #25/#26's single
+     re-rank rather than fixed piecemeal"; that is what happened.
+  3. **Defect 3 (two stale §-headings) — STILL OPEN, both halves.** Re-checked
+     directly in `STRATEGY_HISTORY.md`:
+       - **line 198** still reads `## 6. Pre-Committed Kill Criteria — *[
+         PROPOSED: ratify or adjust before freeze ]*`, although §18 records §6
+         as ratified and generalized on 29/07/2026.
+       - **lines 523–525**, §18's §16 checkbox, still gives its reason as
+         *"governing contract's cited parameters not locatable"* — the language
+         the second §16 correction (`a89ffd5`) struck as factually wrong.
+     Both conclusions stand; only the stated reasons are stale. Flagged for the
+     operator, not edited, per addendum 4's own handling of the same rows.
+     *(Method note: a first grep for the §16 phrase returned nothing and
+     briefly looked fixed — the phrase wraps across two lines. Recorded because
+     a single-line grep is not evidence of absence in this file.)*
+
+### One new finding
+
+**§18's Module 1 checkbox is now understated.** The corrected-wording row
+(`0877ac4`) records *"**R recomputed** ... **V deferred to open item #26**, to
+be recomputed once together with #25's tie-handling fix"*. #26 and #25 were
+discharged by `3e9e8d2` — V *has* now been recomputed across all 244 rows. The
+row's deferral is satisfied and the row has not been updated to say so.
+Flagged, not edited: it is an evidentiary gate row, and ticking or amending one
+is the operator's act.
+
+### Open items register — five fixed items are still marked Open
+
+The register now runs **1–34, contiguous** (it was 1–26 at addendum 4). Status
+as recorded there versus what the commits above actually did:
+
+| Item | Register says | Actually |
+|---|---|---|
+| #25, #26, #27 | ☐ Open | **Discharged** by `3e9e8d2`, which names all three in its subject |
+| #30 | ☐ Open | **Partially** fixed by `c9d6c09` — the key is collision-resistant going forward. Its own message notes two residuals: whether the 110 identical rows are one trade re-logged or distinct trades stamped alike, and `decisions.jsonl`'s missing id/timestamp field |
+| #31 | ☐ Open | **Discharged** by `36eca1c` |
+| #32, #33, #34 | ☑ Resolved | Correct |
+
+The pattern is legible: the later session closed the items it raised itself
+(#32–#34) and left the earlier ones open. **The register currently overstates
+outstanding work by four items and mis-states a fifth.** Not edited here — the
+ask was a ledger update, the register is vault-side and operator-owned, and
+#30's residual needs a judgement that isn't engineering's to make. The rows
+above are the one-minute version of that action.
+
+### Milestone 13's status is unchanged
+
+Nothing above touches the reason M13 cannot close. Its subject — testing v4 —
+still does not exist; v4 was withdrawn pre-test. **§18 remains 5 of 6**, the
+single outstanding gate being **Module 3**, blocked on EODHD and CSI Data
+account access that is nobody in this session's to grant. No KC1–KC5 verdict
+exists or can exist, because no candidate has been tested.
+
+What the six commits above did is raise the quality of the *scorecard* — the
+instrument that will choose the next candidate — not advance the milestone.
+Three of them (#25/#26/#27, #34, and the V-inversion correction) found that a
+pre-registered, owner-signed rule had been silently violated by its own
+implementation. That is worth stating as a pattern rather than three
+incidents: **every derived column checked so far against its own written rule
+has failed that check** — R, V, and U_verdict — and the only reason each was
+caught is that somebody recomputed it from the log rather than reading it.
+`scorecard_rank.py` now derives R, V, T and U from the judgments log, so the
+next silent violation is a test failure rather than a discovery.
+
+Status: **SUPERSEDED — v4 withdrawn pre-test; programme AWAITING DATA
+INFRASTRUCTURE (Module 3, vendor access).** Unchanged from addendum 4.
+
+---
+
+## Governance addendum 3 — DR02's G5 condition wired: the unverified-hold period now gates the gate
+Date: 2026-07-30
+
+Baseline suite (before this addendum): 640/640 passed
+Final suite (after this addendum):     657/657 passed (+17 new; 2 existing tests
+                                       repointed, subject intact — see below)
+
+**How this was found.** Asked whether the Sharia block was now lifted after the
+G1 rewire, the honest answer required checking each piece of the Sharia surface
+rather than answering from the G1 change alone. Grepping for DR02's G5
+condition returned nothing: `G5` appeared only in the Fix 3 stage table and the
+scenario harness, and **nothing anywhere checked an unverified-hold period.**
+
+DR02 is unusually explicit that this is not acceptable:
+
+> **G5 shall not pass while the maximum unverified-hold period is unset.**
+>
+> A condition on the gate, not a reminder. G5 authorises non-zero capital,
+> which is precisely the point at which R3's reasoning expires. Wiring it into
+> the gate means the deferral cannot outlive its own basis.
+
+It was neither a condition nor a reminder — it was a sentence in a decision
+record with no counterpart in code. This closes that.
+
+**Why G5 specifically, and not some general "unverified hold" check.** R3 defers
+the entire question on a stated basis: *"no capital is deployed before Stage
+2. A paper position holds no asset and earns no income, so there is nothing to
+divest and nothing to purify."* G5 is the gate that authorises non-zero
+capital. It is therefore the exact moment R3's basis expires — not Stage 2's
+entry generally, not G4 (which authorises the operating mode and confers no
+capital authority, per Fix 3 D2). Putting the condition anywhere else would
+either fire too early, blocking work R3 explicitly permits, or too late, which
+is the failure DR02 names.
+
+Files touched:
+  - `adaptive_apex/compliance/eligibility_registry.py` — `UnverifiedHoldRuling`,
+    `unverified_hold_ruling()`, `g5_ready()`.
+  - `adaptive_apex/governance/authority.py` — `GatePrecondition`, an optional
+    precondition table on `AuthorityModel`, `canonical_gate_preconditions()`,
+    and `build_default_model()` composing it.
+  - `tests/test_g5_unverified_hold.py` — **new**, 17 tests.
+  - `tests/test_authority_model.py` — two tests repointed, see below.
+
+### The split: the fact lives in compliance, the refusal lives in governance
+
+Whether the period has been ruled is a **compliance** fact — it is DR02's, and
+DR02 carries it to the Sharia authority as item 2. Refusing a gate is a
+**governance** act. So `g5_ready()` sits in the registry beside `g1_ready()`,
+and `build_default_model()` reads the answer from there rather than restating
+it. `test_the_canonical_precondition_reads_compliance_not_a_local_copy` pins
+that they cannot drift: a second answer to "is the period set" living in the
+governance module would be R-002's shape re-grown in a new place, which is the
+one defect this programme is named after.
+
+`AuthorityModel()` itself stays precondition-free — the pure statement of Fix
+3's table that its docstring describes. Composition is an explicit act at the
+production builder, so a precondition can never arrive by accident in a context
+that only meant to ask what the mapping says.
+
+### Three choices in the ruling object, each closing a way to get it wrong
+
+  1. **Unset is the absence of the object, never a sentinel.** A `max_days=0`
+     or `-1` meaning "not yet ruled" would be two meanings in one field, and
+     something downstream would eventually compare a holding period against it
+     as though it were real. Non-positive values raise; so does `True`, which
+     is an `int` in Python and would otherwise pass as a one-day period.
+  2. **The ruling carries its own `ruling_authority`**, validated by the same
+     guard as every other one. DR02 carries this *to the Sharia authority*, so
+     a period set by engineering is not the thing DR02 is waiting for. "Mr.
+     Mufti" cannot set it either.
+  3. **`g5_ready()` fails closed.** Called with no argument it refuses. The
+     failure mode worth designing out is the one where forgetting to pass an
+     argument silently authorises capital.
+
+The precondition is also checked against the gates a request **relies on**, not
+only those it lists — so declaring Stage 2 while omitting G5 from
+`gates_passed` is not a route around it.
+
+### Two Milestone 6 tests were repointed, and that needs stating plainly
+
+`test_f2_3_boundary_crossed_via_recovery_restoration_is_refused` and
+`test_f3_2_correct_g4_then_g5_order_is_accepted` both began failing. Neither is
+about G5's precondition: the first tests D3's recovery pin, the second D2's
+ordering rule. Both used **a fully-gated Stage 2 request as scaffolding**, and
+that scaffolding now refuses for a reason unrelated to what they assert.
+
+They were moved to a new `MAPPING_ONLY_MODEL` (`AuthorityModel()`, no
+preconditions) rather than having their assertions weakened, since their
+subject is the table. **The cost of that is real and was paid back rather than
+absorbed:** the suite would otherwise have lost its only proof that the
+*production* model can ever permit a Stage 2 request, and a harness that always
+refuses tests nothing — which is the exact property the second of those tests
+exists to guarantee. `test_the_gate_opens_once_the_period_is_ruled` re-covers
+it against a model whose precondition is satisfied.
+
+This is the same pattern as M5's `test_e9` rewrite earlier today: a ratified
+rule supersedes a test's assumption, and the test is adapted in the same commit
+with the supersession stated in its docstring, so the record shows a decision
+rather than a test quietly relaxing.
+
+### Blast radius
+
+`build_default_model()` is used by `runtime/kernel.py`, `runtime/pipeline.py`
+and `scenarios/apex_harness.py`, so all three now carry the precondition.
+
+  - **At the shipped position it is a no-op**, verified rather than assumed:
+    `config/system.yaml` declares Stage 0 / LOCAL / A1 / no gates, which
+    resolves permitted with no reasons.
+    `test_the_shipped_position_still_resolves` asserts it, the same negative
+    control the M6 preflight-reorder addendum used.
+  - **Stage 0 and Stage 1 are untouched**, which matters because R3's deferral
+    is explicitly *"before Stage 2"* — a condition that reached back would
+    block work DR02 permits.
+  - **The F3 scenarios expect refusal already** (F3-1: micro-live with G4 and
+    not G5; F3-2: G5 before G4), so the added reason does not change their
+    verdict.
+
+### What this changes about "is the Sharia block lifted"
+
+Both directions, and they are worth reading together. G1's block was lifted
+earlier today — screening is complete and `g1_ready()` returns True. **G5's
+block was never enforced and now is.** The Sharia surface did not simply
+loosen: one gate opened because its evidence was genuinely satisfied, and
+another closed because its stated condition finally has code behind it.
+
+Narrowly, this closes **open item #10** for one gate on one machine-checkable
+condition — a G5 claim is now bound to its evidence rather than trusted as
+given. **The general case remains open** and should not be marked otherwise:
+every other gate in `gates_passed` is still accepted on assertion.
+
+### Still open on the Sharia surface
+
+  - **No Sharia authority appointed** (open item #1). This now blocks three
+    things: `Status.APPROVED`, `CertificationLevel.CERTIFIED`, and — as of this
+    change — the unverified-hold ruling, and therefore G5. G1-CERT remains
+    dormant-not-satisfied.
+  - **Purification is still a stub.** `PurificationPolicy` performs no
+    calculation; DR02's carried item 4 is outstanding and, in DR02's own words,
+    blocking a cost component. Approval Pack §7 supplies an interim hierarchy
+    that is not wired to anything.
+  - The two governance calls from addendum 1 — whether outside capital alone
+    triggers G1-CERT, and `SCREENED` being unreachable at evidence tier S1.
+
+Status: **DR02's G5 enforcement clause is live.** G5 is unpassable until a
+named, credentialed Sharia authority rules the maximum unverified-hold period.
+
+---
+
+## Governance addendum 4 — interim hold policy accepted: G5 unblocked through Stage 3
+Date: 2026-07-30
+
+Baseline suite (before this addendum): 657/657 passed
+Final suite (after this addendum):     668/668 passed (+11 new)
+
+**Decision, and whose it is.** Addendum 3 wired DR02's G5 condition and, in
+doing so, put the Sharia authority appointment (open item #1 — no target
+milestone, longest lead time in the programme) on the critical path to
+**Stage 2**. Asked for that to be unblocked through Stage 3, three options were
+put to the named governance authority:
+
+  1. an interim governance override,
+  2. amending DR02's enforcement clause,
+  3. removing the G5 precondition.
+
+**He chose (1), 2026-07-30.** It is the only one of the three that neither
+edits a ratified Sharia decision record nor lets the code contradict one.
+
+### What was explicitly not done
+
+**Hussain was not recorded as the ruling authority.** He is Chief Technology
+Officer and AMOS's named governance authority; he is not a Sharia adjudicator,
+and §14 places Sharia interpretation outside both AI and engineering. Writing
+his name into `ruling_authority` to satisfy the gate would have been the "Mr.
+Mufti" defect wearing a different hat — a non-Sharia authority populating a
+Sharia ruling field — three weeks after this programme built a guard
+specifically to stop that. `UnverifiedHoldRuling` is untouched and
+`unverified_hold_ruling()` still returns `None`. DR02's carried item 2 remains
+unruled and is recorded as unruled.
+
+### The mechanism
+
+`InterimHoldPolicy` is a separate type from `UnverifiedHoldRuling` and carries
+`accepted_by`, never `ruling_authority`. Nothing about it touches any
+eligibility record; the BTC-USD/Kraken record's `ruling_authority` is still
+`None`, asserted by test.
+
+  - **The period is sourced, not invented.** 30 calendar days is Approval Pack
+    v1.0 §6's escalation threshold for live unresolved verification, the
+    closest thing to a hold limit in the programme's own screened-tier
+    evidence. A field DR02 reserves for a ruling must not be filled with a
+    number engineering picked, even provisionally.
+  - **It expires 2026-11-30**, which is Approval Pack §7's four-month review
+    point *and* the interim BTC-USD/Kraken eligibility record's own expiry —
+    so the override cannot outlive the screening record it rides on. A test
+    pins the two dates together. DR02's stated reason for wiring the condition
+    into the gate is that "the deferral cannot outlive its own basis"; an
+    override without a live expiry would recreate that problem one level up.
+  - **It is own-capital-only, enforced.** Constructing one with
+    `own_capital_only=False` raises. The basis of the acceptance is that the
+    person bearing the risk is the person accepting it — the same boundary
+    G1-CERT already draws. Once outside capital is exposed that basis is gone
+    and only a ruling will do.
+  - **`accepted_by` still refuses a bare title.** Weaker than a ruling is not
+    the same as unaccountable.
+
+### The pass is recorded, not silent
+
+`AuthorityResolution` gains a `notes` channel, separate from `reasons` so it
+cannot affect `permitted`. A Stage 2 grant now reads:
+
+    stage 2 / MICRO_LIVE: A3 GRANTED (ceiling A3)
+        NOTE: G5_PASSED_ON_INTERIM_OVERRIDE — 30-day interim hold policy
+        accepted by Hussain, Chief Technology Officer — named governance
+        authority for AMOS on 2026-07-30, expiring 2026-11-30. NOT a Sharia
+        ruling; DR02 carried item 2 remains unruled.
+
+This is the point of the design rather than decoration. A pass on an override
+and a pass on a scholarly ruling must never look identical in an audit trail —
+that is the screened/compliant conflation again, moved from the record layer to
+the gate layer.
+
+### Dates are threaded, never read
+
+An expiring override needs to know when "now" is, and this programme forbids
+reading the wall clock inside a decision path. So `AuthorityRequest` gains an
+optional `as_of`, and resolution stays a pure function of the request.
+
+**Absent a date, the gate fails closed** — `build_default_model()` with no
+`as_of` refuses G5 exactly as it did before this change. An override honoured
+without checking its expiry is an override with no expiry, so it is not
+honoured at all.
+
+**Operational consequence that must not be discovered later.**
+`runtime/pipeline.py` builds the model with no `as_of` and
+`position_from_config()` produces no `as_of`. At Stage 0 that is a no-op —
+nothing relies on G5, so nothing is checked. **The moment `config/system.yaml`
+declares Stage 2, the live path will refuse until a decision date is threaded
+through to the resolution.** That is the fail-closed behaviour working, but it
+is a real piece of wiring that does not exist yet, and it is better named here
+than found at the point somebody is trying to go micro-live.
+
+### Effect
+
+| Stage | Before | After (with `as_of` in window) |
+|---|---|---|
+| 0 | permitted | permitted |
+| 1 | permitted | permitted |
+| 2 | refused `GATE_PRECONDITION_UNMET_G5` | **permitted**, note recorded |
+| 3 | refused `GATE_PRECONDITION_UNMET_G5` | **permitted**, note recorded |
+
+After 2026-11-30 both revert to refused unless a real ruling exists or the
+policy is renewed. That is the expiry doing its job, not a fault.
+
+### What this does not change
+
+  - **DR02 is unedited.** Its clause stands as written; this is an override
+    recorded against it, not an amendment to it.
+  - **`ruling_authority` is empty everywhere.** APPROVED and CERTIFIED remain
+    unreachable, and G1-CERT remains dormant-not-satisfied.
+  - **Open item #1 is not resolved**, only removed from the Stage 2 critical
+    path until 2026-11-30. If a Sharia authority is not appointed by then, this
+    decision returns to the table rather than lapsing quietly.
+  - Gate *conferral* is still a governance act. `gates_passed` ships empty;
+    none of the above confers G0–G6 on anybody.
+
+Status: **Interim hold policy in force to 2026-11-30, own-capital-only.**
+G5 passes on a recorded governance override, not on a Sharia ruling.
+
+---
+
+## Governance addendum 5 — `as_of` threaded through the pipeline; Stage 2 resolves live
+Date: 2026-07-30
+
+Baseline suite (before this addendum): 668/668 passed
+Final suite (after this addendum):     672/672 passed (+4 end-to-end)
+
+**This closes the follow-up addendum 4 named.** That entry recorded, as a thing
+that would otherwise be found at the worst moment, that `runtime/pipeline.py`
+built the model with no `as_of` and so *"the live path will refuse the moment
+config declares Stage 2 until a decision date is threaded through."* It is
+threaded. That sentence in addendum 4 is now superseded and should be read
+with this entry.
+
+### A latent bug was found while doing it, and the design changed to remove it
+
+Addendum 4 evaluated the override's expiry inside
+`canonical_gate_preconditions(as_of)` and baked the answer into the model at
+construction. That is wrong for any process that outlives its own startup: a
+bot launched in October and still running in December would keep honouring an
+override that lapsed on 2026-11-30, because `satisfied` was computed once. **The
+deferral outliving its basis — the exact failure DR02's clause exists to
+prevent — reintroduced by the mechanism built to respect it.**
+
+Fixed by moving the expiry off the model and onto the decision:
+
+  - `GatePrecondition` now carries `expires_on` and states the *basis*;
+    `AuthorityModel.resolve()` applies the expiry against `request.as_of`.
+  - `build_default_model()` takes no date at all and is back to being
+    construct-once. The model answers "what is the basis"; the request answers
+    "as of when".
+  - `g5_precondition_basis()` was split out of `g5_ready()` so both the gate
+    and the standalone compliance check derive the basis from one place rather
+    than restating which basis applies.
+
+`test_one_process_gives_different_answers_either_side_of_the_expiry` pins it:
+a single pipeline instance permits a September event and refuses a December
+one.
+
+### Refusal reasons are now specific
+
+`GATE_PRECONDITION_UNMET_G5` no longer covers three different situations. The
+module's own stated principle is that a refusal should tell an operator the
+truth rather than the first thing that failed:
+
+  - `GATE_PRECONDITION_UNMET_G5` — no basis at all: no ruling, no policy.
+  - `GATE_PRECONDITION_DATE_REQUIRED_G5` — an expiring basis with no `as_of` to
+    check it against. Fail-closed, and it names the omission.
+  - `GATE_PRECONDITION_EXPIRED_G5` — there was a basis and it has lapsed.
+
+### The threading itself
+
+`process_market_event` already derived `as_of = as_of_date(market_event["ts"])`
+for the eligibility and cost lookups. The declared position is now resolved as
+`replace(self.declared_position, as_of=as_of)` — **the same date the other two
+gates use, deliberately.** Two dates on one decision is how a replay stops
+reproducing.
+
+The dated position is also what is handed to the kernel as
+`governance_request`. It previously received the undated one, which would have
+made the pipeline's own comment — *"both read the same declared position
+through the same model, so they cannot disagree"* — false the moment an
+expiring precondition existed. Preflight and the kernel now resolve identically.
+
+### Verified end to end, not at the model
+
+Four new tests drive the real `RuntimePipeline` with a forged Stage 2 config:
+
+  - Stage 2 gets past preflight inside the window — `compliance is not None`,
+    so the eligibility gate was actually reached rather than the pipeline
+    merely not short-circuiting.
+  - The override note survives into `result.decision.governance.notes`, so the
+    run record shows *how* G5 passed. A qualification that does not reach the
+    record is not a qualification.
+  - The same config on a December event refuses with
+    `GATE_PRECONDITION_EXPIRED_G5` and grants A0.
+  - One pipeline instance, both events, opposite answers.
+
+Live confirmation:
+
+    2026-09-01  stage=COMPLETE    permitted=True   held=A3
+                NOTE: G5_PASSED_ON_INTERIM_OVERRIDE ... NOT a Sharia ruling
+    2026-12-01  stage=GOVERNANCE  permitted=False  held=A0
+                GATE_PRECONDITION_EXPIRED_G5
+
+### Unchanged
+
+`config/system.yaml` still ships Stage 0 with `gates_passed: []`, so none of
+this is active in the shipped configuration — the Stage 2 runs above are
+forged configs in tests. Gate conferral remains a governance act. DR02 is
+unedited, `ruling_authority` is empty everywhere, and carried item 2 is still
+unruled.
+
+Status: **Stage 2 resolves live inside the override window and refuses outside
+it, on the decision's own date.**
 ## Milestone 13 — addendum 5: Kraken redo realized-cost data point (open item #37)
 Date: 2026-07-31
 

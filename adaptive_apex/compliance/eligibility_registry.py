@@ -16,8 +16,28 @@ Same three rules as the cost registry:
 
 Plus one specific to this domain:
   4. No record can reach APPROVED without a named ruling authority. Until a
-     Sharia authority is appointed that field is empty everywhere, which makes
-     G1 unpassable however complete the register is.
+     Sharia authority is appointed that field is empty everywhere, so no
+     record reaches APPROVED and none reaches CERTIFIED.
+
+     Note this no longer blocks **G1**, and did until 2026-07-30. The
+     amendment below moved the ruling requirement off G1 and onto G1-CERT;
+     what an empty `ruling_authority` blocks now is the *compliance claim*,
+     not the *screening gate*. See `g1_ready()`.
+
+**Amendment, 2026-07-30 — the screened/compliant claim split.** The ratified
+ARCH-06 amendment (vault `03-decisions/ARCH06-Amendment-Sharia-Screened-
+Compliant-Split.md`) separates two claims this module previously conflated:
+
+  * **Sharia-screened** — a named, versioned, sourced methodology applied
+    consistently and recorded here. Engineering can make this true.
+  * **Sharia-compliant** — a named, appointed Sharia authority reviewed these
+    specific instruments and ruled them compliant. Only that authority can
+    make this true, and `ruling_authority` is the only field that records it.
+
+`CertificationLevel` below carries that distinction on every record, so a
+downstream reader is never left inferring certification from the presence of a
+screening record. Nothing in this module renders a non-`CERTIFIED` record as
+"compliant" — see `compliance/g1_cert.py`, which is the gate on that claim.
 """
 
 from __future__ import annotations
@@ -55,6 +75,52 @@ class Evidence(str, Enum):
     S3 = "S3"   # recognised national collective ruling — exception pathway
     S4 = "S4"   # recorded house determination — time-limited, reviewable
     S5 = "S5"   # unresolved or conflicting — no new exposure
+
+
+class CertificationLevel(str, Enum):
+    """Amendment §4. What claim this record actually supports.
+
+    Deliberately *not* derived from `Status`. A record can be CONDITIONAL and
+    perfectly screened, or APPROVED and still uncertified — status answers
+    "may exposure open", certification answers "whose claim is this".
+    """
+    INCOMPLETE = "INCOMPLETE"   # no ruling authority yet — the honest default
+    SCREENED = "SCREENED"       # methodology-based, sourced; no ruling required
+    CERTIFIED = "CERTIFIED"     # ruling_authority populated, real review occurred
+
+
+# Amendment §4: "`SCREENED` requires a stored `source_ref` (standard name +
+# version) at evidence tier S2 or above."
+#
+# Read numerically — S2, S3, S4 — not by strength. The two readings conflict
+# because S1 is the *strongest* tier in AMOS section 4, so "S2 or above" read
+# as strength would mean {S1, S2} and would exclude S4. It cannot: the
+# amendment's own worked example is the interim BTC-USD/Kraken record, which
+# is S4, and the work order directs that record to SCREENED. So the numeric
+# reading is the only one consistent with the instruction it accompanies.
+#
+# The consequence, stated rather than buried: an **S1** record cannot be
+# SCREENED under this rule. That is arguably wrong — S1 is "clear mainstream
+# position, applies automatically", which is stronger evidence than S4, not
+# weaker — but S1 also stores no source to cite, and SCREENED's whole content
+# is "here is the sourced methodology". No S1 record exists in the build, so
+# nothing is blocked today. Flagged for the appointed authority to confirm.
+SCREENED_EVIDENCE_TIERS = (Evidence.S2, Evidence.S3, Evidence.S4)
+
+
+# Bare titles and honorifics. A `ruling_authority` built only from these names
+# nobody — see `_validate_ruling_authority`.
+_HONORIFICS = frozenset({
+    "mr", "mrs", "ms", "miss", "dr", "prof", "professor", "sir", "madam",
+    "sheikh", "shaikh", "shaykh", "sheik", "mufti", "maulana", "mawlana",
+    "molana", "mullah", "imam", "qadi", "qadhi", "ustadh", "ustaz", "hafiz",
+    "alim", "allamah", "haji", "hajji", "rev", "the", "and", "of",
+})
+
+# A credential/affiliation has to be introduced by one of these. Requiring an
+# explicit separator keeps the guard checkable rather than a judgement call
+# about whether a given string "looks like" an affiliation.
+_CREDENTIAL_SEPARATORS = (",", "—", "–", " - ", "(", ";", "/")
 
 
 class EligibilityAbsent(Exception):
@@ -98,6 +164,14 @@ class EligibilityRecord:
     ruling_authority: Optional[str] = None
     source_ref: Optional[str] = None          # required for S2/S3
 
+    # Amendment §4. INCOMPLETE is the real default, not a transient value some
+    # later stage clears: it is the accurate description of "no scholar has
+    # reviewed this yet", and it stays displayed for as long as that is true.
+    certification_level: CertificationLevel = CertificationLevel.INCOMPLETE
+    # CERTIFIED only. Confirms a named, credentialed authority reviewed *this*
+    # instrument — never inherited from an existing engineering-judgment record.
+    certification_note: Optional[str] = None
+
     conditions: list = field(default_factory=list)   # for CONDITIONAL
     reason_codes: list = field(default_factory=list)
     notes: str = ""
@@ -122,18 +196,93 @@ class EligibilityAnswer:
     as_of: date
     reasons: list = field(default_factory=list)
     exclusions: list = field(default_factory=list)
+    certification_level: CertificationLevel = CertificationLevel.INCOMPLETE
 
     def summary(self) -> str:
+        # Amendment §4: no rendering of a non-CERTIFIED record may read as
+        # certification. SCREENED is spelled out as what it is — a sourced
+        # methodology, not a ruling — so a reader of this output cannot
+        # mistake a complete screening record for scholarly approval.
+        cert = self.certification_level
+        if cert is CertificationLevel.CERTIFIED:
+            cert_line = "CERTIFIED — reviewed by the named ruling authority"
+        elif cert is CertificationLevel.SCREENED:
+            cert_line = "SCREENED — sourced methodology only, no ruling authority"
+        else:
+            cert_line = "INCOMPLETE — no ruling authority, nothing certified"
         lines = [f"{self.asset_id} @ {self.venue}: {self.effective_status.value}",
                  f"    new exposure : {'permitted' if self.may_open_new else 'BLOCKED'}",
                  f"    disposal     : {'permitted' if self.may_dispose else 'BLOCKED'}",
                  f"    evidence     : {self.evidence.value}",
+                 f"    certification: {cert_line}",
                  f"    ruled by     : {self.ruling_authority or 'NOBODY — interim register'}"]
         for r in self.reasons:
             lines.append(f"    reason: {r}")
         for e in self.exclusions:
             lines.append(f"    EXCLUDED: {e}")
         return "\n".join(lines)
+
+
+def _validate_named_authority(asset_id: str, value: str,
+                              field_name: str = "ruling_authority") -> None:
+    """Amendment §4 — the "Mr. Mufti" guard.
+
+    The Approval Pack names its adjudicator as **"Mr. Mufti"**: two honorifics
+    and no person. A string like that is not an identity, carries no
+    credential and no affiliation, and cannot be checked by anyone later
+    trying to establish that a real review happened. It is exactly the input
+    this field must refuse, so it is refused at `register()` rather than
+    caught in review — the same posture as the APPROVED-without-authority and
+    S2/S3-without-source guards it sits alongside.
+
+    Required shape: a name, then a separator, then the credential or
+    affiliation that makes the name verifiable. For example
+
+        "Mufti Taqi Usmani, Chairman — AAOIFI Shariah Board"
+
+    This is strict, and deliberately so: every record in the build carries
+    `ruling_authority=None` today, so the only string this can ever reject is
+    the first real one somebody enters, which is the one occasion strictness
+    is worth having.
+    """
+    text = (value or "").strip()
+    if not text:
+        raise RegistryMisuse(
+            f"{asset_id}: {field_name} was set to an empty string. Leave it "
+            "None — an absent authority is recorded as absent, never as blank.")
+
+    separator = next((s for s in _CREDENTIAL_SEPARATORS if s in text), None)
+    if separator is None:
+        raise RegistryMisuse(
+            f"{asset_id}: {field_name} {value!r} carries no credential or "
+            "affiliation. Required shape is '<name>, <credential/affiliation>' "
+            "— e.g. 'Mufti Taqi Usmani, Chairman — AAOIFI Shariah Board'. A "
+            "name or title alone is not a verifiable identity (amendment §4).")
+
+    name_part, _, credential_part = text.partition(separator)
+    name_tokens = [t.strip(".,'\"()").lower() for t in name_part.split()]
+    name_tokens = [t for t in name_tokens if t]
+
+    if not any(t not in _HONORIFICS for t in name_tokens):
+        raise RegistryMisuse(
+            f"{asset_id}: {field_name} {value!r} names nobody — every word "
+            "of it is a title or honorific. 'Mr. Mufti' is the case this guard "
+            "exists for: a title is not an individual, and a record cannot be "
+            "CERTIFIED against one (amendment §4).")
+
+    if len(credential_part.strip(" -—–(),;/")) < 3:
+        raise RegistryMisuse(
+            f"{asset_id}: {field_name} {value!r} opens a credential clause "
+            "and leaves it empty. State the appointing institution or the "
+            "credential that makes this authority checkable.")
+
+
+def _validate_ruling_authority(asset_id: str, value: str) -> None:
+    """The Sharia-ruling call site. Kept as its own name because populating
+    `ruling_authority` is a categorically different act from naming a
+    governance signatory, even though the string has to satisfy the same
+    shape — see `InterimHoldPolicy.accepted_by`."""
+    _validate_named_authority(asset_id, value, "ruling_authority")
 
 
 class EligibilityRegistry:
@@ -153,6 +302,38 @@ class EligibilityRegistry:
                 "source reference and version.")
         if r.expires_on <= r.assessed_on:
             raise RegistryMisuse(f"{r.asset_id}: expiry must follow assessment")
+
+        # ---- amendment §4, the certification claim
+        if r.ruling_authority is not None:
+            _validate_ruling_authority(r.asset_id, r.ruling_authority)
+
+        if r.certification_level is CertificationLevel.SCREENED:
+            if not r.source_ref:
+                raise RegistryMisuse(
+                    f"{r.asset_id}: SCREENED requires a stored source reference "
+                    "— the named, versioned standard the screening was applied "
+                    "from. Without it the claim is unsourced, which is what "
+                    "INCOMPLETE is for.")
+            if r.evidence not in SCREENED_EVIDENCE_TIERS:
+                raise RegistryMisuse(
+                    f"{r.asset_id}: SCREENED requires evidence tier "
+                    f"{'/'.join(e.value for e in SCREENED_EVIDENCE_TIERS)}; "
+                    f"this record is {r.evidence.value}.")
+
+        if r.certification_level is CertificationLevel.CERTIFIED:
+            if not r.ruling_authority:
+                raise RegistryMisuse(
+                    f"{r.asset_id}: CERTIFIED requires a named ruling "
+                    "authority. Certification is that authority's claim, not "
+                    "the register's.")
+            if not (r.certification_note or "").strip():
+                raise RegistryMisuse(
+                    f"{r.asset_id}: CERTIFIED requires a certification note "
+                    "confirming that this named authority reviewed *this* "
+                    "instrument. A note is what stops certification being "
+                    "inherited from an existing engineering-judgment record "
+                    "by adding a name to it (amendment §4).")
+
         self._records[(r.asset_id, r.venue)] = r
 
     def resolve(self, *, asset_id: str, venue: str, as_of: date) -> EligibilityAnswer:
@@ -182,9 +363,21 @@ class EligibilityRegistry:
             reasons.append("evidence S5: unresolved or conflicting")
 
         if rec.ruling_authority is None:
+            # Corrected 2026-07-30, alongside the G1 rewire. This read "cannot
+            # support G1" — true before the screened/compliant amendment, false
+            # after it, and it stayed on every answer the registry produced for
+            # long enough to contradict `g1_ready()` returning True. G1 approves
+            # the screening record; the ruling requirement moved to G1-CERT.
+            #
+            # Worded to state what the empty field actually costs, and framed so
+            # it cannot itself read as a compliance claim — this text reaches
+            # `EligibilityAnswer.summary()`, which is one of the surfaces
+            # `tests/test_g1_cert.py` scans.
             exclusions.append(
-                "no Sharia authority appointed — this record is interim and "
-                "cannot support G1")
+                "no Sharia authority appointed — nothing on this record is "
+                "certified. G1 approves the screening record and does not "
+                "require this field; G1-CERT does, and cannot be satisfied "
+                "while it is empty")
 
         may_open = effective in PERMITS_NEW_EXPOSURE and not rec.expired_on(as_of)
         if effective == Status.CONDITIONAL and not rec.conditions:
@@ -204,6 +397,7 @@ class EligibilityRegistry:
             evidence=rec.evidence, ruling_authority=rec.ruling_authority,
             assessed_on=rec.assessed_on, expires_on=rec.expires_on, as_of=as_of,
             reasons=reasons, exclusions=exclusions,
+            certification_level=rec.certification_level,
         )
         self._lookups.append({"asset": asset_id, "venue": venue, "as_of": as_of,
                               "result": effective.value})
@@ -212,23 +406,306 @@ class EligibilityRegistry:
     # ---- gate support
 
     def g1_ready(self) -> tuple:
-        """G1 approves the Sharia methodology. It tests for RULINGS, not lists.
+        """Is the registry evidence for **G1** complete?
 
         Returns (ready, blocking_reasons).
+
+        §43, as redefined by the ratified screened/compliant amendment and
+        rewired here on 2026-07-30:
+
+            G1 approves that each instrument in the traded universe carries a
+            Sharia SCREENING record — a named, versioned, sourced methodology
+            consistently applied — recorded in the eligibility registry with
+            evidence tier S1-S4. G1 does NOT require `ruling_authority` to be
+            populated, and does not by itself authorize the claim
+            "Sharia-compliant."
+
+        So this tests for **screening records, not rulings**. The ruling
+        requirement did not disappear; it moved to G1-CERT
+        (`compliance/g1_cert.py`), which fires on external reliance rather
+        than on any stage.
+
+        **What "ready" means here, and what it does not.** It means the
+        registry evidence G1 asks for is in place. It is **not** a statement
+        that G1 has been passed. Gates are conferred by a governance authority
+        and recorded in `config/system.yaml`'s `gates_passed`, which ships
+        empty; nothing in this module can confer one, and a caller that read a
+        True here as "G1 passed" would be making exactly the error the
+        authority model's "a declared stage is not self-certifying" rule
+        exists to prevent.
+
+        **Consequence of the rewire, stated plainly because it is the point of
+        the change and is easy to miss.** Under the pre-amendment rule this
+        method could not return True: `ruling_authority` is `None` on every
+        record and no authority is appointed, so G1 was unsatisfiable by
+        construction. It is now satisfiable, and against the shipped register
+        it is satisfied — the interim BTC-USD/Kraken record is SCREENED with
+        the Approval Pack stored as its `source_ref`. That is the amendment
+        working as intended: screening is something engineering can complete,
+        and it has been. **It also means open item #10's stated reason for
+        being dormant is now obsolete** — see the ledger addendum dated
+        2026-07-30 that records this change.
+
+        Why `certification_level` and not a re-derivation from `evidence` +
+        `source_ref`: the certification level is the field that records which
+        claim a record supports, and `register()` already enforces what
+        SCREENED requires. Re-deriving "is this screened" here would create a
+        second definition of screening that could drift from the first, which
+        is R-002's exact shape and the defect this programme exists to fix.
         """
         blockers = []
-        unruled = [k for k, r in self._records.items() if r.ruling_authority is None]
-        if unruled:
+
+        unscreened = [
+            k for k, r in self._records.items()
+            if r.certification_level is CertificationLevel.INCOMPLETE
+        ]
+        if unscreened:
             blockers.append(
-                f"{len(unruled)} of {len(self._records)} records carry no ruling "
-                "authority — the register is interim")
+                f"{len(unscreened)} of {len(self._records)} records carry no "
+                "screening record — no sourced, versioned methodology is "
+                "stored against them")
+
+        # §43 names the admissible tiers as S1-S4. SCREENED already excludes
+        # S5 at registration, but CERTIFIED carries no tier guard, so without
+        # this a record could be ruled on while its evidence was still
+        # recorded as unresolved or conflicting.
+        unresolved = [
+            k for k, r in self._records.items() if r.evidence is Evidence.S5
+        ]
+        if unresolved:
+            blockers.append(
+                f"{len(unresolved)} of {len(self._records)} records sit at "
+                "evidence S5 (unresolved or conflicting); §43 admits S1-S4")
+
         if not self._records:
             blockers.append("register is empty")
         return (not blockers), blockers
 
     @property
+    def records(self) -> dict:
+        """A copy of the register, keyed `(asset_id, venue)`.
+
+        A copy rather than the mapping itself: G1-CERT and any other reader
+        needs to see what is registered, and none of them should be able to
+        register anything by mutating what they were handed.
+        """
+        return dict(self._records)
+
+    @property
     def lookup_trail(self) -> list:
         return list(self._lookups)
+
+
+# ------------------------------------------- DR02: the unverified-hold period
+
+
+@dataclass(frozen=True)
+class UnverifiedHoldRuling:
+    """DR02's carried item 2 — the maximum unverified-hold period.
+
+    **Unset is represented by the absence of this object, never by a sentinel
+    number.** A `max_days=0` or `max_days=-1` standing for "not yet ruled"
+    would be a second meaning in one field, and something downstream would
+    eventually compare against it as though it were a real period.
+
+    Carries its own ruling authority for the same reason APPROVED does: DR02
+    lists this as item 2 of what is *"carried to the Sharia authority on
+    appointment"*, so a period set by anyone else is not the thing DR02 is
+    waiting for. The authority string goes through the same guard as every
+    other, so a bare title cannot set it either.
+    """
+    max_days: int
+    ruling_authority: str
+    ruled_on: date
+
+    def __post_init__(self) -> None:
+        if not isinstance(self.max_days, int) or isinstance(self.max_days, bool):
+            raise RegistryMisuse(
+                "unverified-hold period must be a whole number of days")
+        if self.max_days <= 0:
+            raise RegistryMisuse(
+                f"unverified-hold period must be positive, got {self.max_days}. "
+                "A zero or negative period is not a ruling — leave the ruling "
+                "absent instead, which is what DR02 means by 'unset'.")
+        _validate_ruling_authority("unverified-hold ruling", self.ruling_authority)
+
+
+def unverified_hold_ruling() -> Optional[UnverifiedHoldRuling]:
+    """The production answer: **None**.
+
+    DR02 carries the maximum unverified-hold period to the Sharia authority as
+    item 2 and no authority is appointed, so it is unruled. This returns None
+    rather than a default because a default would *be* the ruling, made by
+    whoever wrote the default.
+    """
+    return None
+
+
+@dataclass(frozen=True)
+class InterimHoldPolicy:
+    """An operator-accepted interim standing in for the unruled period.
+
+    **This is not a Sharia ruling and cannot become one.** It carries
+    `accepted_by`, never `ruling_authority`, and nothing here populates that
+    field on any record. The distinction is the same one the whole
+    screened/compliant amendment turns on: an engineering or governance
+    signatory can accept a *risk*, and only an appointed Sharia authority can
+    issue a *ruling*. Collapsing the two is the "Mr. Mufti" defect wearing a
+    different hat.
+
+    **Why this is a coherent position and not just expedience.** G1-CERT is
+    already dormant on exactly this reasoning — own capital, no external party,
+    so the person bearing the risk is the person accepting it. The same
+    argument carries here: DR02's R3 defers the hold period because nothing is
+    owned before Stage 2; at Stage 2-3 something *is* owned, but only by the
+    architect, and no one else is exposed to the consequence of holding it.
+
+    **It expires.** DR02's own justification for wiring the condition into the
+    gate is that "the deferral cannot outlive its own basis" — an override with
+    no expiry would recreate precisely the problem the condition exists to
+    prevent, one level up.
+    """
+    max_days: int
+    accepted_by: str          # governance signatory — NOT a ruling authority
+    accepted_on: date
+    expires_on: date
+    basis: str
+    own_capital_only: bool = True
+
+    def __post_init__(self) -> None:
+        if not isinstance(self.max_days, int) or isinstance(self.max_days, bool):
+            raise RegistryMisuse(
+                "interim hold period must be a whole number of days")
+        if self.max_days <= 0:
+            raise RegistryMisuse(
+                f"interim hold period must be positive, got {self.max_days}")
+        if self.expires_on <= self.accepted_on:
+            raise RegistryMisuse(
+                "an interim hold policy must expire after it is accepted — an "
+                "override with no live expiry is the thing DR02's condition "
+                "exists to prevent")
+        if not self.own_capital_only:
+            raise RegistryMisuse(
+                "the interim hold policy is accepted on an own-capital-only "
+                "basis. Once capital other than the architect's own is "
+                "exposed, the person bearing the risk is no longer the person "
+                "accepting it, and only a Sharia authority's ruling will do.")
+        _validate_named_authority(
+            "interim hold policy", self.accepted_by, "accepted_by")
+
+    def expired_on(self, as_of: date) -> bool:
+        return as_of >= self.expires_on
+
+
+# ---- the interim policy actually in force
+#
+# Accepted 2026-07-30 by the named governance authority, at his direction,
+# after the alternatives were put to him: amend DR02's clause, or remove the
+# condition. He chose the override, which is the only one of the three that
+# neither edits a ratified Sharia decision record nor lets the code contradict
+# one.
+#
+# **The number is sourced, not invented.** 30 calendar days is the Approval
+# Pack v1.0 §6 escalation threshold for live unresolved verification
+# ("target resolution within 10 business days; mandatory escalation at 30
+# calendar days") — the closest thing to a hold limit anywhere in the
+# programme's own screened-tier evidence. Engineering picking a number out of
+# the air is exactly what this field must not contain.
+#
+# **The expiry is 2026-11-30**, which is both the Approval Pack §7 four-month
+# review point and the interim BTC-USD/Kraken eligibility record's own expiry.
+# The override cannot outlive the screening record it rides on.
+INTERIM_HOLD_ACCEPTED_ON = date(2026, 7, 30)
+INTERIM_HOLD_EXPIRES_ON = date(2026, 11, 30)
+INTERIM_HOLD_MAX_DAYS = 30
+
+
+def interim_hold_policy() -> Optional[InterimHoldPolicy]:
+    """The interim policy in force, or None once it has been superseded."""
+    return InterimHoldPolicy(
+        max_days=INTERIM_HOLD_MAX_DAYS,
+        accepted_by=(
+            "Hussain, Chief Technology Officer — named governance authority "
+            "for AMOS"),
+        accepted_on=INTERIM_HOLD_ACCEPTED_ON,
+        expires_on=INTERIM_HOLD_EXPIRES_ON,
+        basis=(
+            "own capital only, no external party exposed; 30 days taken from "
+            "Approval Pack v1.0 §6's escalation threshold. Interim governance "
+            "acceptance pending DR02 carried item 2 — NOT a Sharia ruling"),
+    )
+
+
+def g5_precondition_basis(ruling: Optional[UnverifiedHoldRuling] = None,
+                          interim: Optional[InterimHoldPolicy] = None) -> tuple:
+    """What G5's precondition rests on, **without applying any expiry.**
+
+    Returns `(satisfied, reason, note, expires_on)`.
+
+    Split out from `g5_ready` so the gate can hold the basis and check the
+    expiry against each decision's own date. Baking the expiry answer in at
+    model-construction time would freeze it at process start, and a bot
+    running past 2026-11-30 would go on honouring an override that had lapsed
+    hours or months earlier — the deferral outliving its basis, which is the
+    one failure DR02's clause exists to prevent.
+
+    Both this and `g5_ready` answer from here, so there is one statement of
+    which basis applies.
+    """
+    # A real ruling always wins and does not expire — it is the thing DR02
+    # asks for, not a stand-in for it.
+    if ruling is not None:
+        return True, "", "", None
+
+    if interim is None:
+        return False, (
+            "DR02: the maximum unverified-hold period is unset. G5 authorises "
+            "non-zero capital, which is the point R3's 'no capital before "
+            "Stage 2' basis expires — the period must be ruled before then "
+            "(DR02, carried to the Sharia authority as item 2)."
+        ), "", None
+
+    return True, "", (
+        f"G5_PASSED_ON_INTERIM_OVERRIDE — {interim.max_days}-day interim hold "
+        f"policy accepted by {interim.accepted_by} on {interim.accepted_on}, "
+        f"expiring {interim.expires_on}. NOT a Sharia ruling; DR02 carried "
+        f"item 2 remains unruled."
+    ), interim.expires_on
+
+
+def g5_ready(ruling: Optional[UnverifiedHoldRuling] = None,
+             interim: Optional[InterimHoldPolicy] = None,
+             as_of: Optional[date] = None) -> tuple:
+    """DR02: *"G5 shall not pass while the maximum unverified-hold period is
+    unset."* Returns `(ready, blocking_reasons, note)`.
+
+    The complete, self-contained answer, expiry included. `note` is non-empty
+    only when the pass came from the interim override, so a caller can record
+    *how* G5 passed rather than only that it did — a pass on an override and a
+    pass on a ruling must never look the same in an audit trail.
+
+    Fail-closed throughout: no arguments means refused, and an expiring basis
+    with no `as_of` to check it against means refused too.
+    """
+    satisfied, reason, note, expires_on = g5_precondition_basis(ruling, interim)
+    if not satisfied:
+        return False, [reason], ""
+    if expires_on is None:
+        return True, [], note
+    if as_of is None:
+        return False, [
+            "an interim hold policy is in force but no `as_of` date was "
+            "supplied, so its expiry could not be checked. Thread the decision "
+            "date through `AuthorityRequest.as_of` — an override honoured "
+            "without checking its expiry is an override with no expiry."
+        ], ""
+    if as_of >= expires_on:
+        return False, [
+            f"the interim hold policy expired {expires_on} and has not been "
+            "replaced. DR02's carried item 2 is still unruled, so G5 refuses "
+            "again — which is the expiry doing its job, not a fault."
+        ], ""
+    return True, [], note
 
 
 def no_auto_exit(status_change_from: Status, status_change_to: Status) -> dict:
@@ -261,13 +738,17 @@ def no_auto_exit(status_change_from: Status, status_change_to: Status) -> dict:
 # evidence S4 (a recorded house determination — time-limited, reviewable),
 # levels all passing. All-pass is Apex's *current* behavioural baseline —
 # every existing call site and test already treats BTC-USD as approved
-# (`sharia_approved=True` everywhere) — this milestone closes the structural
-# gap (raise-on-absence, G1 unpassable) without newly restricting the one
-# instrument Apex already trades; an actual level-by-level assessment is for
-# the appointed authority, per DR02's carried-forward item 5.
+# (`sharia_approved=True` everywhere) — Milestone 5 closed the structural gap
+# (raise-on-absence, and G1 unpassable *as G1 was then defined*) without newly
+# restricting the one instrument Apex already trades; an actual level-by-level
+# assessment is for the appointed authority, per DR02's carried-forward item 5.
 #
-# ruling_authority is deliberately None (DR02 S1): this is what keeps
-# g1_ready() unpassable regardless of how complete the interim list becomes.
+# ruling_authority is deliberately None (DR02 S1). Until 2026-07-30 that was
+# also what kept g1_ready() unpassable; it no longer is. DR02 S1's purpose
+# survives the amendment intact but now bites in a different place — an empty
+# ruling authority keeps this record out of APPROVED and out of CERTIFIED, and
+# keeps G1-CERT unsatisfiable, so the interim list still cannot become the
+# compliance basis. What it no longer does is block the *screening* gate.
 #
 # assessed_on matches the date Apex's cost registry became measured
 # (2026-05-31, see execution/cost_registry.py) — the natural point this
@@ -277,6 +758,24 @@ def no_auto_exit(status_change_from: Status, status_change_to: Status) -> dict:
 # set (DR02, carried item 5) — flagged as provisional, not a ruling.
 BTC_USD_ASSESSED_ON = date(2026, 5, 31)
 BTC_USD_EXPIRES_ON = date(2026, 11, 30)
+
+# Amendment §4 / work-order task 2. The sourced, versioned standard the
+# screening was applied from, cited by a stable vault path rather than by the
+# chat upload it arrived as. The `.docx` is the primary; the `.md` beside it is
+# the ported, readable summary of §§4-8 (equity thresholds, eligibility and
+# tradability model, DR02 rulings, purification hierarchy, crypto pathway) and
+# carries the dated "last substantive edit" header the amendment §8 asks for.
+#
+# §15/§16's signature blocks are deliberately NOT ported. Their named
+# adjudicator is "Mr. Mufti" — two honorifics and no person — which
+# `_validate_ruling_authority` now refuses outright. Every record sourced from
+# this pack is SCREENED and INCOMPLETE on certification until a real identity
+# and a real review exist.
+APPROVAL_PACK_SOURCE_REF = (
+    "AMOS Sharia Advisory Board Approval Pack v1.0 §§4-8 "
+    "(vault: 03-decisions/AMOS_Sharia_Advisory_Board_Approval_Pack_v1.0.docx; "
+    "ported summary: 03-decisions/AMOS-approval-pack-v1.0-ported.md)"
+)
 
 
 def interim_btc_usd_kraken() -> EligibilityRecord:
@@ -289,9 +788,22 @@ def interim_btc_usd_kraken() -> EligibilityRecord:
         assessed_on=BTC_USD_ASSESSED_ON,
         expires_on=BTC_USD_EXPIRES_ON,
         ruling_authority=None,
+        source_ref=APPROVAL_PACK_SOURCE_REF,
+        # SCREENED, not CERTIFIED: the methodology is now named, versioned and
+        # stored, which is the whole of what SCREENED asserts. Certification
+        # would need a ruling authority, and there is none.
+        #
+        # Evidence stays S4, not the pack §8's "S3 CONDITIONAL spot-route": §8
+        # qualifies that tier on "where the recognised national ruling and
+        # exact venue route are stored", and neither is stored. S4 — a recorded
+        # house determination — remains the honest tier.
+        certification_level=CertificationLevel.SCREENED,
         conditions=[
             "interim self-assessed screening only — not yet ratified by an "
             "appointed Sharia authority (DR02)",
+            "screened against Approval Pack v1.0 §8's crypto pathway: spot "
+            "ownership only, separated from staking, delegation, lending, "
+            "Earn, wrapping and derivatives",
         ],
         notes="DR02 interim list. Superseded entirely on Sharia authority appointment.",
     )

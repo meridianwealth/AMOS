@@ -50,6 +50,21 @@ from adaptive_apex.runtime.kernel import Kernel, KernelInput
 
 MODEL = build_default_model()
 
+# The Fix 3 table with **no gate preconditions applied** — the mapping as
+# stated, nothing composed on top.
+#
+# Added 2026-07-30 with DR02's G5 condition. `build_default_model()` now also
+# carries the preconditions actually in force, and DR02's says G5 cannot be
+# passed while the maximum unverified-hold period is unruled — which it is.
+# That makes every fully-gated Stage 2 request refuse, including the ones
+# below that use such a request as *scaffolding* to test something else
+# entirely (D2's ordering rule, D3's recovery pin).
+#
+# Those tests use this model, because their subject is the table. The
+# precondition has its own tests in `test_g5_unverified_hold.py`, including
+# the production-model liveness check that this split would otherwise lose.
+MAPPING_ONLY_MODEL = AuthorityModel()
+
 # Gate sets that legitimately place an actor at each stage.
 GATES_STAGE_1 = (Gate.G0, Gate.G1, Gate.G2)
 GATES_STAGE_2 = GATES_STAGE_1 + (Gate.G3, Gate.G4, Gate.G5)
@@ -266,9 +281,13 @@ def test_f2_3_boundary_crossed_via_recovery_restoration_is_refused():
     This is the second of the two tests Milestone 6's Definition of Done
     names: a simulated RECOVERY transition resolves to A0 *regardless of the
     authority held before recovery*, so it is checked across every class.
+
+    Uses the mapping-only model: the scaffolding is a fully-gated Stage 2
+    position, which DR02's G5 precondition now refuses on production. D3 is
+    about what recovery does to a ceiling, not about whether G5 is passable.
     """
     for held_before in AuthorityClass:
-        r = MODEL.resolve(AuthorityRequest(
+        r = MAPPING_ONLY_MODEL.resolve(AuthorityRequest(
             # Entered from Stage 2, fully gated — recovery still pins to A0.
             program_stage=2,
             environment=Environment.RECOVERY,
@@ -323,11 +342,18 @@ def test_f3_2_g5_before_g4_is_a_sequence_violation():
 
 def test_f3_2_correct_g4_then_g5_order_is_accepted():
     """The negative control for the test above — a harness that always refuses
-    tests nothing."""
-    r = _resolve(program_stage=2, environment=Environment.MICRO_LIVE,
-                 authority_requested=AuthorityClass.A3,
-                 gates_passed=GATES_STAGE_2,
-                 action_level=ActionLevel.CONTROLLED)
+    tests nothing.
+
+    Mapping-only, for the same reason as `test_f2_3` above: this asserts the
+    *ordering rule* accepts a correctly-ordered sequence. DR02's G5
+    precondition would refuse it for an unrelated reason and the control would
+    stop controlling anything.
+    """
+    r = MAPPING_ONLY_MODEL.resolve(AuthorityRequest(
+        program_stage=2, environment=Environment.MICRO_LIVE,
+        authority_requested=AuthorityClass.A3,
+        gates_passed=GATES_STAGE_2,
+        action_level=ActionLevel.CONTROLLED))
     assert r.permitted
     assert r.reasons == ()
 
