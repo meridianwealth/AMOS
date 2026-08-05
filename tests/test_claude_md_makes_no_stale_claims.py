@@ -1,0 +1,258 @@
+"""CLAUDE.md must not carry claims that go stale silently.
+
+CLAUDE.md has now been wrong about four things: the test count (three separate
+times, corrected from two different branches to two different values), the
+"suite is not green" line, the credential-logging claim about
+`execution/live_factory.py`, and — see the limitation section below — a fifth
+claim produced *during* the work to fix the first four.
+
+That is not four mistakes. It is one design flaw with four instances: the file
+restates state that lives elsewhere, and every restatement is a copy that
+drifts. This test is the mechanical half of the fix. It cannot be the whole fix.
+
+WHAT THIS TEST CANNOT DO — READ THIS BEFORE TRUSTING A PASS
+============================================================
+
+**A passing run is not evidence that CLAUDE.md is correct.** It is evidence
+that CLAUDE.md does not contain the specific shapes of error we have already
+been burned by. Those are different claims and the gap between them is where
+the next error will live.
+
+Specifically:
+
+1. **Assertion (d) is a blocklist, and a blocklist is incomplete by
+   construction.** It matches the phrasings that produced known failures. A
+   wrong claim worded differently passes. "Milestone 1 removes it" would have
+   passed every check here on the day it became false.
+
+2. **Prose that is wrong but well-formed passes everything.** A sentence naming
+   a real file, citing a real line, containing no bare count, and avoiding
+   every blocked phrase can still assert something untrue about what the code
+   does. Nothing mechanical catches that. The fifth error was exactly this
+   shape: a statement that only one cost schedule was populated, when three
+   are. It was well-formed, cited nothing false, and was caught by a human
+   ordering a re-verification — not by any check in this file.
+
+3. **Struck text is deliberately exempt** (see `_strip_retracted`). Corrections in
+   this repo are strike-with-dated-note, never silent rewrite, so the original
+   wrong text stays in the file by design. Scanning it would fire on every
+   correctly-executed correction and train everyone to ignore this test. The
+   cost of that exemption: a claim can be "corrected" by wrapping it in `~~`
+   without the correction being true.
+
+So: this test lowers the floor. It does not raise the ceiling. The ceiling is
+the restructure that removes state from this file altogether.
+"""
+from __future__ import annotations
+
+import re
+import sys
+from pathlib import Path
+
+import pytest
+
+REPO_ROOT = Path(__file__).resolve().parent.parent
+CLAUDE_MD = REPO_ROOT / "CLAUDE.md"
+
+# Paths in CLAUDE.md are written the way a reader would say them, not as
+# repo-relative paths — `execution/cost_registry.py` means
+# `adaptive_apex/execution/cost_registry.py`. Resolution tries each root.
+SEARCH_ROOTS = [
+    REPO_ROOT,
+    REPO_ROOT / "adaptive_apex",
+    Path.home() / "Documents" / "AMOS-vault",
+]
+
+# Not paths, and each is here for a stated reason rather than because it was
+# inconvenient. Anything added to this list weakens assertion (a).
+NOT_A_PATH = {
+    "01-architecture/S{NN}-*.md",   # glob placeholder, not a filename
+    "python -m pytest tests/ -q",   # a command
+    "pipeline/pipeline.py",         # meridian-reference, explicitly NOT ported
+}
+
+
+def _text() -> str:
+    return CLAUDE_MD.read_text(encoding="utf-8")
+
+
+# Bound before any monkeypatch, so the mutation check can build "real file plus
+# one known-bad line" rather than replacing the file wholesale.
+_text_original = _text
+
+
+def _strip_retracted(text: str) -> str:
+    """Remove retracted text: ``~~struck~~`` spans and ``*(correction notes)*``.
+
+    Both are **retained wrong text, kept on purpose** so a correction can be
+    audited rather than taken on trust. Neither may be scanned as a live claim.
+
+    The correction-note exemption was added after the first run of this test:
+    it fired on line 16, which *quotes* the stale "not currently green" claim in
+    order to retract it. Firing on a correctly-executed retraction is worse than
+    not firing at all — it teaches everyone to ignore the test, and the natural
+    way to silence it is to delete the quotation, destroying the audit trail the
+    correction exists to create.
+
+    Cost of the exemption, stated so it is not discovered later: a live claim
+    wrapped in `~~` or in `*( )*` is invisible to assertions (c) and (d). See
+    limitation 3.
+    """
+    text = re.sub(r"~~.*?~~", "", text, flags=re.DOTALL)
+    text = re.sub(r"\*\(.*?\)\*", "", text, flags=re.DOTALL)
+    return text
+
+
+def test_a_every_file_path_mentioned_exists():
+    """A path that has moved or been deleted is the cheapest kind of stale."""
+    # Backtick spans must not cross a newline: `[^`]+` across a whole document
+    # matches everything between two unrelated backticks and produces garbage
+    # "paths". Caught by the first run of this test against the real file.
+    tokens = set(re.findall(r"`([^`\n]+)`", _text()))
+    missing = []
+    for tok in sorted(tokens):
+        if tok in NOT_A_PATH:
+            continue
+        if not re.search(r"\.(py|md|ya?ml)$", tok) and "/" not in tok:
+            continue
+        if tok.endswith("/"):          # directory reference
+            if not any((r / tok).is_dir() for r in SEARCH_ROOTS):
+                missing.append(tok)
+            continue
+        if not any((r / tok).exists() for r in SEARCH_ROOTS):
+            missing.append(tok)
+    assert not missing, (
+        "CLAUDE.md names paths that do not exist: " + ", ".join(missing))
+
+
+def test_b_every_line_citation_resolves_to_a_real_line():
+    """`file.py:NN` is a promise that line NN exists. Line numbers drift.
+
+    Vacuous while CLAUDE.md contains no such citation, and deliberately kept
+    anyway — it guards the ones a future edit adds. A test that only exists
+    once it is already needed is a test written after the incident.
+    """
+    cites = re.findall(r"([A-Za-z0-9_./-]+\.(?:py|md|ya?ml)):(\d+)",
+                       _strip_retracted(_text()))
+    broken = []
+    for path, lineno in cites:
+        for root in SEARCH_ROOTS:
+            p = root / path
+            if p.exists():
+                n = len(p.read_text(encoding="utf-8", errors="replace").splitlines())
+                if int(lineno) > n:
+                    broken.append(f"{path}:{lineno} (file has {n} lines)")
+                break
+        else:
+            broken.append(f"{path}:{lineno} (file not found)")
+    assert not broken, "CLAUDE.md cites lines that do not exist: " + ", ".join(broken)
+
+
+def test_c_no_bare_test_count_is_stated():
+    """The failure with the longest history: a number next to the word "test".
+
+    Wrong three times, from two branches, at two different values. The rule the
+    file actually needs — the suite passes before your change and after it —
+    needs no number at all.
+    """
+    live = _strip_retracted(_text())
+    offenders = []
+    for i, line in enumerate(live.splitlines(), 1):
+        for m in re.finditer(r"\b(\d{2,})\b[^.\n]{0,24}?\btests?\b"
+                             r"|\btests?\b[^.\n]{0,24}?\b(\d{2,})\b",
+                             line, flags=re.IGNORECASE):
+            offenders.append(f"line {i}: {m.group(0).strip()!r}")
+    assert not offenders, (
+        "CLAUDE.md states a test count, which goes stale silently:\n  "
+        + "\n  ".join(offenders))
+
+
+# Each entry is a phrasing that produced a real, dated failure in this file.
+# Incomplete by construction — see limitation 1 in the module docstring.
+BLOCKED_SHAPES = [
+    (r"currently\s+prints", "the live_factory credential claim (struck 2026-08-05)"),
+    (r"currently\s+logs", "same shape as the credential claim"),
+    (r"known\s+live\s+defect", "the cost-section heading, closed by M1/M4"),
+    (r"\bsuite\s+is\s+(also\s+)?not\s+(currently\s+)?green", "the line-12 claim"),
+    (r"\bnot\s+currently\s+green", "the line-12 claim"),
+    (r"\b\d+\s+tests?\s+(currently\s+)?pass", "the stale test-count line"),
+    (r"\bcurrently\s+(fails|breaks|is\s+broken)", "same shape, unobserved variant"),
+]
+
+
+@pytest.mark.parametrize("pattern,why", BLOCKED_SHAPES,
+                         ids=[p for p, _ in BLOCKED_SHAPES])
+def test_d_known_stale_claim_shapes_are_absent(pattern, why):
+    """Blocklist of shapes that have actually gone stale here before.
+
+    This is the weakest assertion in the file and the one most likely to be
+    mistaken for a guarantee. It proves the absence of known-bad phrasings and
+    nothing else. See limitation 1.
+    """
+    live = _strip_retracted(_text())
+    hits = [f"line {i}: {l.strip()[:90]}"
+            for i, l in enumerate(live.splitlines(), 1)
+            if re.search(pattern, l, flags=re.IGNORECASE)]
+    assert not hits, (
+        f"CLAUDE.md contains a claim shaped like {why}:\n  " + "\n  ".join(hits))
+
+
+# The four known failures, in their original wording, as they appeared in
+# CLAUDE.md on the day each was live. If a check stops firing on the very text
+# it was written for, the check is decoration.
+KNOWN_HISTORICAL_FAILURES = [
+    ("test count, 2026-07-30 wording", "**745 tests currently pass**"),
+    ("test count, original wording", "**82 tests currently pass** (`python -m pytest`)"),
+    ("line 12, suite-not-green", "The suite is also NOT currently green — see the open regressions"),
+    ("line 102, credential logging",
+     "`execution/live_factory.py` currently prints API key/secret length and prefix"),
+    ("line 121, cost section heading",
+     "## Known live defect — read before touching cost"),
+]
+
+
+@pytest.mark.parametrize("label,snippet", KNOWN_HISTORICAL_FAILURES,
+                         ids=[l for l, _ in KNOWN_HISTORICAL_FAILURES])
+def test_each_known_historical_failure_would_be_caught(label, snippet, monkeypatch):
+    """Mutation check: re-introduce each real past failure and prove it fires.
+
+    Written because the first clean run of this file proved nothing — by then
+    every known stale claim had already been struck, so a pass was consistent
+    both with "the checks work" and with "the checks are decoration". These
+    assertions distinguish the two.
+
+    This does NOT extend coverage to unknown failures. It fixes the checks to
+    the failures they were written for, so a later refactor cannot quietly
+    hollow them out. Limitation 1 is untouched: a wrong claim worded some other
+    way still passes everything here.
+    """
+    monkeypatch.setattr(sys.modules[__name__], "_text",
+                        lambda: _text_original() + "\n" + snippet + "\n")
+    fired = False
+    for check in (test_c_no_bare_test_count_is_stated,):
+        try:
+            check()
+        except AssertionError:
+            fired = True
+    for pattern, why in BLOCKED_SHAPES:
+        try:
+            test_d_known_stale_claim_shapes_are_absent(pattern, why)
+        except AssertionError:
+            fired = True
+    assert fired, (
+        f"No check fires on a known past failure ({label}): {snippet!r}. "
+        "A check that does not catch the thing it was written for is decoration.")
+
+
+def test_the_retraction_exemption_is_real_and_bounded():
+    """Pins the exemption itself, so limitation 3 cannot be quietly widened.
+
+    If `_strip_retracted` ever stopped working, assertion (d) would start firing on
+    every properly-struck correction and the natural fix would be to delete the
+    struck text — destroying the audit trail the strike exists to create.
+    """
+    assert _strip_retracted("a ~~b~~ c") == "a  c"
+    assert _strip_retracted("a ~~b\nstill struck~~ c") == "a  c"
+    assert _strip_retracted("no strikes here") == "no strikes here"
+    # And the exemption must not swallow live text either side of a strike.
+    assert "live" in _strip_retracted("live ~~dead~~ live")
