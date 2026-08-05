@@ -104,8 +104,17 @@ If the last entry is `BLOCKED`, resolve it with me before writing code.
 - **Governance decisions aren't yours.** Where the plan flags something as an
   operator or governance call, implement the stated default, mark it provisional
   in the report, and surface it — don't resolve it and move on.
-- **Never log credentials.** Related: `execution/live_factory.py` currently
-  prints API key/secret length and prefix; Milestone 1 removes it.
+- **Never log credentials.** The rule stands unchanged and is not conditional
+  on any particular file being in breach of it.
+  ~~Related: `execution/live_factory.py` currently prints API key/secret length
+  and prefix; Milestone 1 removes it.~~
+  *(Struck 2026-08-05. Closed by **Milestone 1**. Verified today rather than
+  assumed: `execution/live_factory.py` contains **0** `print(` calls, **0**
+  `logging`/`logger`/`log.` references and **0** `sys.stdout`/`sys.stderr`
+  writes. It reads `api_key`/`api_secret` from the environment and passes them
+  straight to the adapter constructor; they are never emitted, and there is no
+  length or prefix anywhere in the file. The claim was stale, not wrong when
+  written.)*
 - **Sharia eligibility status — read the ledger first** (ARCH-06 amendment §8,
   ratified 2026-07-30). Before consulting or asserting anything about Sharia
   status: (a) read the `MILESTONE_LEDGER.md` governance addendum for the
