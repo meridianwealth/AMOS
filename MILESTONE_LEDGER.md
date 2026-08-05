@@ -4063,3 +4063,160 @@ recorded here as an observation, not acted on — authoring a missing governing
 document is not an engineering act.
 
 Status: **Recorded. M13 remains BLOCKED; this changes nothing about that.**
+
+---
+
+## CLAUDE.md — the orientation document was carrying state, and state drifts
+Date: 2026-08-05
+
+### Diagnosis
+
+CLAUDE.md restated state that lives elsewhere: test counts, suite status, which
+defects were open, what the cost registry contained. Every restatement is a
+copy, and copies drift from the thing they copy without anything announcing it.
+
+**That is R-002's shape applied to the orientation document.** R-002 was two
+disconnected cost sources; this is two disconnected sources for everything
+else. The difference is that R-002 had a registry that could be made canonical,
+while this file had no mechanism at all — no append-only discipline, no
+verification step, and first-read priority in every session, so its errors
+propagated into work before anything checked them.
+
+It is one design flaw, not a run of unrelated mistakes.
+
+### Six errors, not four
+
+Four were known when this work started:
+
+1. **The test count**, wrong three times. It read 82 long after the true figure
+   had moved; two independent corrections (2026-07-30 and 2026-08-05) then set
+   *different* values from *different* branches, neither describing the merged
+   tree.
+2. **"The suite is also NOT currently green — see the open regressions."** Both
+   halves false: the suite was green when the line was written, and "the open
+   regressions" named nothing that exists anywhere.
+3. **The credential-logging claim** — `execution/live_factory.py` said to print
+   API key/secret length and prefix. Closed by M1. Verified 2026-08-05: zero
+   `print(`, zero logging references, zero `sys.stdout`/`sys.stderr` writes.
+4. **The "Known live defect" cost section**, flagged stale by `f4c4c20`.
+
+Two more occurred **during the work to fix those four**, and both were the engineering session's own:
+
+5. **The three-schedule cost line.** A proposed replacement asserting that
+   "Kraken BTC-USD spot taker is the only populated schedule". Three schedules
+   are registered — BTC-USD/kraken v1 and v2, and ISUS/ibkr. Caught by an
+   ordered re-verification step, immediately before it was written.
+6. **Line 121 reported as stale when it was a correct retraction.** A grep for
+   `maker_like` hit the parenthetical *describing what the section used to
+   say*. The section had already been rewritten on 2026-08-05 and is accurate
+   in every clause. Acting on that report would have struck a correct,
+   well-sourced section — the opposite of the fix. Caught only because a
+   re-verification was ordered before writing.
+
+**Neither 5 nor 6 would have been caught by the test built to catch 1–4.** Both
+were caught by a human requiring re-verification against source at the moment
+of writing. That is the finding, and it is not a comfortable one: the
+mechanical control did not catch the two errors produced while building it.
+
+### Two further findings, from reading the file whole
+
+Neither was found by six error investigations, and neither was caught by the
+test. Both were found by reading the document end to end for the restructure —
+which is not a repeatable mechanism and should not be recorded as one.
+
+- **The vault-is-reference paragraph was duplicated verbatim** (former lines
+  60-66). Two identical copies of a standing rule. Verified 2 copies before the
+  restructure, 1 after.
+- **"The 176 scenarios by domain"** — a live bare count of exactly the kind the
+  test exists to prevent, surviving because the number sat next to "scenarios"
+  rather than "tests". Verified against the family modules before removal:
+  **44 families x 4 = 176, so the number was correct.** It was removed anyway.
+  Correctness today is not the criterion; drift capacity is. The check has
+  since been widened to the shape (`9ed7c3c`), and widening it produced two
+  false positives of its own — including one that flagged the very pointer row
+  written to replace the count.
+
+### The fix
+
+- **Four-way disposition** for every section: RULES kept in full; ORIENTATION
+  kept as navigation; STATE removed and replaced by pointers that name the
+  *question* they answer; **EARNED STATE** kept, under five stated criteria,
+  with the cost section as the only member. The criteria are written into the
+  file so "earned" cannot become an escape hatch that re-admits what STATE
+  removed.
+- **Examples cut away from rules.** Rule 102's rule was never wrong; only its
+  attached example was. Every rule carrying an illustrative fact keeps the rule
+  and loses the fact.
+- **`ARCH-06 v1.6 governs` reclassified RULE -> ORIENTATION, version pin kept.**
+  A version pin is **identity** state, not decaying state: a bump is a
+  deliberate governance act and therefore cannot drift silently, which is the
+  failure mode the four-way split exists to prevent. It is also not timeless,
+  so the rules shelf was the wrong one for it. Recorded because the pin looks
+  like exactly the sort of thing a later reader would "tidy" out under the
+  STATE rule.
+- **Append-only discipline extended to CLAUDE.md**, with its reason recorded:
+  the struck text is what made each error diagnosable rather than silently
+  replaced. Error 6 additionally requires that retractions be marked
+  unambiguously — a retraction that merely quotes the wrong claim reads as the
+  claim, to a human and to a regex alike.
+- **`tests/test_claude_md_makes_no_stale_claims.py`** — path existence, line-
+  citation resolution, no bare test counts, and a blocklist of known-failed
+  phrasings, plus a mutation check that re-introduces all five historical
+  failures verbatim and proves a check fires on each.
+
+### The line count went UP, 202 -> 223, and that was accepted
+
+**Length was never the metric; drift capacity was.** The file now carries one
+section of state instead of five, and the added lines are criteria that
+constrain future additions rather than facts that decay.
+
+Recorded so that a future reader does not "tidy" the Earned-state criteria back
+out on the grounds that the restructure was supposed to make the file shorter.
+It was not. It was supposed to make the file stop being wrong.
+
+### The residual — stated, not minimised
+
+**Prose that is wrong but well-formed passes every mechanical check.** A
+sentence naming a real file, citing a real line, containing no bare count and
+avoiding every blocked phrase can still assert something untrue about what the
+code does.
+
+This is evidence, not assertion. `"Milestone 1 removes it."` is a live negative
+control in the test suite: it does **not** fire any check, and it would have
+passed every check here on the day it became false. Errors 5 and 6 were both
+this shape.
+
+Three further limits, each written into the test's own docstring so a passing
+run cannot be misread:
+
+- the blocklist is incomplete by construction — a wrong claim worded
+  differently passes;
+- the retraction exemption can be abused to hide a live claim by wrapping it;
+- **the test has now been wrong about its own subject three times** — a regex
+  spanning newlines, a search-root list missing the sibling directory with no
+  `~` expansion, and two false positives from the widening. A checker that has
+  been wrong three times about its subject is not yet strong evidence about
+  its subject.
+
+### What is closed and what is not
+
+**Closed.** The four known stale claims: the test count is gone and mechanically
+prevented; the not-green line is struck with its correction recorded; the
+credential claim is struck and verified; the cost section is verified accurate
+and now names the tests it had only claimed were named.
+
+**Closed.** The absence of any mechanical check on this file, and the absence of
+append-only discipline on it.
+
+**Not closed.** The failure mode that produced errors 5 and 6. No mechanism in
+this fix detects a well-formed false claim. The only control that has actually
+caught one is a human ordering re-verification against source before writing —
+which is a practice, not a mechanism, and does not survive its practitioner
+being in a hurry.
+
+**Not attempted.** Any claim that this file is now correct. It is now *checked*
+for a handful of specific shapes of error. Those are different claims, and the
+gap between them is where the seventh will live.
+
+Status: **Restructure applied (`d4f8868`), check widened (`9ed7c3c`).
+M13 remains BLOCKED — nothing here changes that.**
