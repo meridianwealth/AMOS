@@ -1,0 +1,104 @@
+"""
+scripts/s023_backtest.py
+
+S023 (Breadth Advance/Decline — Zweig Breadth Thrust) real backtest.
+
+Runs through the real StrategyTester/RuntimePipeline (adaptive_apex/
+replay/breadth_replay_adapter.py, adaptive_apex/alpha/breadth_thrust_v1.py)
+against real EODHD-sourced data (data/backtests/s023/), not a throwaway
+script computing its own P&L.
+
+Runs BOTH tester modes, for a documented reason:
+  - "gated": the real kernel/economics-gated path. ISUS's disclosed 20bps
+    spread assumption produces EQS ~56, below the pipeline's
+    eqs_trade_min=65 (config/system.yaml gates.execution_quality) —
+    calibrated for Kraken's tight crypto spreads, not this instrument's
+    realistic equity/ETF spread. This is expected to show zero gated
+    trades regardless of alpha quality; reported plainly, not silently
+    smoothed over.
+  - "shadow_alpha": raw alpha signal after real costs, bypassing the
+    kernel/EQS gate — StrategyTester's own documented "research
+    diagnostics" mode. This is the real signal-quality read for the
+    kill-or-promote call.
+
+Usage:
+    python scripts/s023_backtest.py
+"""
+from __future__ import annotations
+
+import sys
+from datetime import date
+from pathlib import Path
+
+REPO_ROOT = Path(__file__).resolve().parent.parent
+sys.path.insert(0, str(REPO_ROOT))
+
+from adaptive_apex.alpha.breadth_thrust_v1 import BreadthThrustModel  # noqa: E402
+from adaptive_apex.compliance.universe import InstrumentSpec  # noqa: E402
+from adaptive_apex.replay.breadth_replay_adapter import (  # noqa: E402
+    BreadthAwareStrategyTester,
+    ISUSBreadthReplayAdapter,
+    build_backtest_cost_model,
+)
+from adaptive_apex.runtime.pipeline import RuntimePipeline  # noqa: E402
+
+DATA_DIR = REPO_ROOT / "data" / "backtests" / "s023"
+BACKTEST_START = date(2015, 1, 1)
+
+
+def build_instrument() -> InstrumentSpec:
+    return InstrumentSpec(
+        symbol="ISUS",
+        asset_class="equity",
+        instrument_type="etf",
+        venue="ibkr",
+        sharia_approved=True,
+        spot_only=True,
+        uses_leverage=False,
+        swap_free=False,
+        purification_required=False,
+    )
+
+
+def run_mode(mode: str) -> dict:
+    adapter = ISUSBreadthReplayAdapter(
+        isus_csv_path=str(DATA_DIR / "isus_daily.csv"),
+        breadth_csv_path=str(DATA_DIR / "sp500_breadth_daily.csv"),
+    )
+    pipeline = RuntimePipeline(
+        alpha_model=BreadthThrustModel(),
+        cost_model=build_backtest_cost_model(BACKTEST_START),
+    )
+    tester = BreadthAwareStrategyTester(
+        replay_adapter=adapter,
+        pipeline=pipeline,
+        instrument=build_instrument(),
+        mode=mode,
+        quantity=1.0,
+    )
+    report = tester.run()
+    summary = report.summary()
+    summary["skipped_no_breadth_dates"] = adapter.skipped_no_breadth
+    return summary, report
+
+
+def main() -> None:
+    for mode in ("gated", "shadow_alpha"):
+        print(f"\n{'=' * 70}")
+        print(f"MODE: {mode}")
+        print("=" * 70)
+        summary, report = run_mode(mode)
+        for k, v in summary.items():
+            if k == "mt5_quality_benchmark":
+                continue
+            print(f"  {k}: {v}")
+        if summary["closed_trades"] > 0:
+            print("\n  Sample trades (first 5):")
+            for t in report.trades_as_dicts()[:5]:
+                print(f"    {t['entry_ts']} -> {t['exit_ts']} | "
+                      f"net_pnl_bps={t['net_pnl_bps']:.1f} | "
+                      f"exit_reason={t['exit_reason']}")
+
+
+if __name__ == "__main__":
+    main()

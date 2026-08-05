@@ -25,7 +25,10 @@ class KernelInput:
     Typed input contract for Kernel.decide().
     """
     compliance: object       # ComplianceResult (has .allowed and .reason)
-    features: object         # EnrichedFeatures (has .execution.eqs / .tradeability_ok)
+    # EnrichedFeatures. Kept on the payload for future use (e.g. diagnostics),
+    # but decide() no longer reads .execution.eqs/.tradeability_ok — the EQS
+    # gate was retired 2026-07-31, see the class docstring below.
+    features: object
     alpha: AlphaForecast
     cost: CostEstimate
     economics: TradeEconomics
@@ -90,7 +93,6 @@ class Kernel:
     The kernel does not create edge.
     It validates whether a proposed trade passes:
     - compliance
-    - execution quality (tradeability + EQS minimum)
     - economics (edge vs cost gate)
 
     The kernel is intentionally thin. It does NOT yet enforce:
@@ -102,19 +104,26 @@ class Kernel:
     It DOES enforce, as of Milestone 6, the ARCH-06 Fix 3 authority/stage/
     environment ceilings — see `governance/authority.py`. Fix 3 §6.3 is
     explicit that "a mapping is not an enforcement"; this is the enforcement.
+
+    RETIRED 2026-07-31 (Hussain): the EQS/tradeability gate (absolute
+    spread ceiling, `eqs_trade_min=65`) is removed, not just relaxed.
+    Investigation (STRATEGY_HISTORY.md — EQS retirement) found it was
+    redundant with the economics gate below, which already tests whether
+    edge justifies cost via a ratio (`edge_to_cost`/`realistic_edge_to_cost`
+    vs `min_edge_to_cost`) — a better-calibrated version of the same idea,
+    not a different concern. Verified empirically against real historical
+    data for trend_breakout_v1 and mean_reversion_v2: EQS_BLOCK/
+    TRADEABILITY_BLOCK fired zero times across 3,180 real BTC daily bars
+    for either strategy — it was never actually load-bearing for them.
+    `features.execution.eqs`/`.tradeability_ok` still exist as informational
+    fields (features/execution.py) — just no longer read here.
     """
 
     def __init__(
         self,
-        eqs_trade_min: float = 65.0,
         authority_model: AuthorityModel | None = None,
         declared_position: AuthorityRequest | None = None,
     ):
-        if not (0.0 <= eqs_trade_min <= 100.0):
-            raise ValueError(
-                f"eqs_trade_min must be in [0.0, 100.0], got {eqs_trade_min}"
-            )
-        self.eqs_trade_min = float(eqs_trade_min)
         self.authority_model = authority_model or build_default_model()
         # Apex's honest current position: Stage 0 / A1 / LOCAL / no gate
         # passed. Overridden from config by RuntimePipeline.
@@ -122,7 +131,6 @@ class Kernel:
 
     def decide(self, payload: KernelInput) -> KernelDecision:
         compliance = payload.compliance
-        features = payload.features
         alpha = payload.alpha
         cost = payload.cost
         economics = payload.economics
@@ -145,14 +153,7 @@ class Kernel:
         if not compliance.allowed:
             reasons.append(compliance.reason)
 
-        # 2. Execution / tradability gate
-        if not features.execution.tradeability_ok:
-            reasons.append("TRADEABILITY_BLOCK")
-
-        if features.execution.eqs < self.eqs_trade_min:
-            reasons.append("EQS_BLOCK")
-
-        # 3. Economics gate
+        # 2. Economics gate — the sole cost-vs-edge check post-EQS-retirement.
         if not economics.pass_trade:
             reasons.append(economics.reason)
 

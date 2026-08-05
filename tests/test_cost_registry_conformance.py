@@ -454,11 +454,64 @@ def test_t6_a_span_crossing_a_fee_change_uses_each_schedule_over_its_window():
     assert set(e.total_bps for e in resolved) == {26.0, 40.0}
 
 
-def test_t6_production_registry_still_has_exactly_one_schedule():
-    """Guard, not a claim of correctness. The day a second measured schedule
-    is registered, T6 should be re-pointed at the production registry — this
-    is what makes that day visible."""
-    assert len(build_default_registry().schedules) == 1
+def test_t6_production_registry_has_kraken_and_isus_schedules():
+    """Guard, not a claim of correctness. Re-pointed 2026-07-31 when ISUS's
+    interim/unmeasured schedule was registered for S023's build — this is
+    what makes that day visible. Kraken's is measured (real fills); ISUS's
+    is explicitly interim and unmeasured (execution/cost_registry.py's own
+    isus_ibkr_interim() docstring) — this test only asserts both exist, not
+    that either figure is correct."""
+    schedules = build_default_registry().schedules
+    # Three, not two, as of 2026-08-05: Kraken BTC-USD carries two dated,
+    # non-overlapping schedules because its taker fee genuinely changed
+    # (v1 40bps to 2026-07-31, v2 80bps after). Both are true of their own
+    # period — see cost_registry.py and STRATEGY_HISTORY.md §29.
+    assert len(schedules) == 3
+    versioned = {(s.schedule_id, s.version) for s in schedules}
+    assert versioned == {
+        ("KRAKEN_BTC_USD_SPOT_TAKER", "1"),
+        ("KRAKEN_BTC_USD_SPOT_TAKER", "2"),
+        ("ISUS_IBKR_INTERIM_UNMEASURED", "1"),
+    }
+
+
+def test_the_two_kraken_schedules_do_not_overlap():
+    """Overlapping schedules are 'a registry defect, not a tie to break'
+    (CostRegistry.resolve's own words — it raises on ambiguity). The v1/v2
+    boundary must be exactly closed: no date resolves to both, none to
+    neither."""
+    reg = build_default_registry()
+    for day in (date(2026, 6, 1), date(2026, 7, 30), date(2026, 7, 31),
+                date(2026, 8, 5)):
+        est = reg.resolve(
+            instrument_id="BTC-USD", venue_id="kraken",
+            account_class="retail_spot", side="BUY", size_usd=1000.0,
+            as_of_timestamp=day,
+        )
+        assert est.total_bps in (40.0, 80.0)
+        assert est.schedule_version == ("1" if day < date(2026, 7, 31) else "2")
+
+
+def test_isus_ibkr_interim_resolves_to_25bps_per_side_with_stated_gaps():
+    """Decision 2 (Hussain, 2026-07-31): commission 5bps + spread 20bps
+    placeholder = ~25bps/side, ~50bps round trip. Interim/unmeasured — this
+    test locks the componentization, not a claim the figure is accurate."""
+    reg = build_default_registry()
+    entry = reg.resolve(
+        instrument_id="ISUS", venue_id="ibkr", account_class="retail_spot",
+        side="BUY", size_usd=1000.0, as_of_timestamp=date(2026, 8, 4),
+    )
+    assert entry.commission.bps == 5.0
+    assert entry.spread_cost.bps == 20.0
+    assert entry.total_bps == 25.0
+    assert entry.transaction_tax.bps == 0.0  # no UK stamp duty — Ireland-domiciled
+    assert entry.exclusions  # interim/unmeasured gaps must be disclosed, not silent
+
+    exit_ = reg.resolve(
+        instrument_id="ISUS", venue_id="ibkr", account_class="retail_spot",
+        side="SELL_TO_CLOSE", size_usd=1000.0, as_of_timestamp=date(2026, 8, 4),
+    )
+    assert entry.total_bps + exit_.total_bps == 50.0
 
 
 # ------------------------------------------------------------- T5: it raises

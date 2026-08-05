@@ -251,7 +251,10 @@ def no_auto_exit(status_change_from: Status, status_change_to: Status) -> dict:
 
 # DR02 R1-R3 + S1/S2: the interim framework populated while the Sharia
 # authority appointment (open item #1, longest lead time in the programme) is
-# in progress. One record, BTC-USD at Kraken — Apex's only traded instrument.
+# in progress. Two records as of 2026-07-31: BTC-USD at Kraken (Apex's only
+# *traded* instrument) and SPUS at IBKR (registered for the open item #36
+# cost-measurement probe trade only — not a screening of SPUS as a backtest
+# candidate; see interim_spus_ibkr()'s own notes).
 #
 # Status/evidence/levels are an engineering judgment call, not a ruling:
 # CONDITIONAL (interim, self-assessed, not yet a Sharia authority's APPROVED),
@@ -294,10 +297,109 @@ def interim_btc_usd_kraken() -> EligibilityRecord:
     )
 
 
+# SPUS/IBKR: registered 2026-07-31 for the open item #36 cost-measurement
+# probe trade specifically (a small, real IBKR order to measure the actual
+# commission, the same purpose the original Kraken measurement served for
+# BTC-USD) — not a screening of SPUS as a wave-1 backtest candidate. Same
+# six-month provisional window and ruling_authority=None convention as
+# BTC-USD's own interim record.
+SPUS_ASSESSED_ON = date(2026, 7, 31)
+SPUS_EXPIRES_ON = date(2027, 1, 31)
+
+
+def interim_spus_ibkr() -> EligibilityRecord:
+    return EligibilityRecord(
+        asset_id="SPUS",
+        venue="ibkr",
+        status=Status.CONDITIONAL,
+        evidence=Evidence.S4,
+        levels=Levels(True, True, True, True, True),
+        assessed_on=SPUS_ASSESSED_ON,
+        expires_on=SPUS_EXPIRES_ON,
+        ruling_authority=None,
+        conditions=[
+            "interim self-assessed screening only — not yet ratified by an "
+            "appointed Sharia authority (DR02)",
+        ],
+        notes=(
+            "Interim record for the open item #36 IBKR cost-measurement probe "
+            "trade only. SPUS (SP Funds S&P 500 Sharia Industry Exclusions ETF) "
+            "screens by industry exclusion; full AAOIFI financial-ratio "
+            "screening (debt ratios, interest-income thresholds) has not been "
+            "independently verified. Not an assertion that SPUS is cleared as "
+            "a wave-1 backtest candidate. "
+            "SPY was considered and rejected for this record: it is maximally "
+            "liquid and would isolate the commission measurement most cleanly, "
+            "but as a conventional S&P 500 tracker it includes prohibited-"
+            "sector constituents at the fund level — the same "
+            "prohibited-sector-constituent concern already flagged for S023's "
+            "own 0b finding (Strategy scorecard col 29, Feasibility-Intake-"
+            "Checklist pass, 2026-07-31: 'a conventional broad-market index/ETF "
+            "... includes prohibited-sector constituents at the fund level'). "
+            "Using SPY even for a probe trade risked the appearance of "
+            "treating an unscreened index as cleared, which is why SPUS was "
+            "chosen instead despite its wider spread."
+        ),
+    )
+
+
+# ISUS/IBKR: registered 2026-07-31, same day as SPUS above, after SPUS was
+# found structurally ineligible from this specific UK IBKR account (a real
+# order attempt was rejected — "No Trading Permission, Customer Ineligible
+# ... does not have a KID in English or in a language approved for your
+# country" — a PRIIPs KID gap, categorical for US-domiciled ETFs from a UK
+# account, not a Sharia-screening issue). Hussain ratified S023/S054's
+# traded instrument as ISUS (iShares MSCI USA Islamic UCITS ETF, GBP share
+# class, conid 59731455, ISIN IE00B296QM64) the same day, superseding
+# SPUS for this purpose. SPUS's own record above is left registered, not
+# removed — it was properly screened and is not Sharia-blocked, only
+# venue-blocked; removing it would erase that distinction from the audit
+# trail. Same six-month provisional window and ruling_authority=None
+# convention as SPUS's and BTC-USD's own interim records.
+ISUS_ASSESSED_ON = date(2026, 7, 31)
+ISUS_EXPIRES_ON = date(2027, 1, 31)
+
+
+def interim_isus_ibkr() -> EligibilityRecord:
+    return EligibilityRecord(
+        asset_id="ISUS",
+        venue="ibkr",
+        status=Status.CONDITIONAL,
+        evidence=Evidence.S4,
+        levels=Levels(True, True, True, True, True),
+        assessed_on=ISUS_ASSESSED_ON,
+        expires_on=ISUS_EXPIRES_ON,
+        ruling_authority=None,
+        conditions=[
+            "interim self-assessed screening only — not yet ratified by an "
+            "appointed Sharia authority (DR02)",
+        ],
+        notes=(
+            "Interim record for the open item #36 IBKR cost-measurement probe "
+            "trade, superseding SPUS for this purpose (Hussain, 2026-07-31 — "
+            "PRIIPs KID block made SPUS structurally ineligible from this UK "
+            "account). ISUS (iShares MSCI USA Islamic UCITS ETF) is "
+            "Ireland-domiciled, UCITS-compliant, screens by the same MSCI "
+            "Islamic industry-exclusion methodology as SPUS; full AAOIFI "
+            "financial-ratio screening has not been independently verified. "
+            "Not an assertion that ISUS is cleared as a wave-1 backtest "
+            "candidate. DISCLOSED LIMITATION carried forward: ISUS is more "
+            "tech-concentrated than SPUS (~36-54% technology sector "
+            "depending on classification source; Microsoft alone >12% of "
+            "the fund) — the S023 breadth-signal mismatch already on record "
+            "for SPUS applies to ISUS with at least equal, likely greater, "
+            "force (STRATEGY_HISTORY.md §23)."
+        ),
+    )
+
+
 def build_default_registry() -> EligibilityRegistry:
-    """The production registry: DR02's interim BTC-USD/Kraken record, and
-    nothing else. Any other (asset, venue) raises EligibilityAbsent, by
-    design — absence of a record is not eligibility."""
+    """The production registry: DR02's interim BTC-USD/Kraken record, the
+    SPUS/IBKR and ISUS/IBKR probe-trade records, and nothing else. Any
+    other (asset, venue) raises EligibilityAbsent, by design — absence of
+    a record is not eligibility."""
     reg = EligibilityRegistry()
     reg.register(interim_btc_usd_kraken())
+    reg.register(interim_spus_ibkr())
+    reg.register(interim_isus_ibkr())
     return reg

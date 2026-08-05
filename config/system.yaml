@@ -50,19 +50,30 @@ gates:
   costs:
     # Round-trip transaction cost assumption for research/calibration.
     #
-    # MEASURED 2026-05-31 against real Kraken spot fills: two 0.0001 BTC market
-    # orders, lowest volume tier. Taker fee = 40 bps per side = 80 bps round
-    # trip in fees alone. Spread crossed twice on market orders adds more on top
-    # (not cleanly isolated; all-in estimate ~85-95 bps).
+    # UPDATED 2026-08-05: 80.0 -> 160.0. Kraken's taker fee for this account
+    # and pair genuinely DOUBLED, verified against the venue's own
+    # TradesHistory/TradeVolume endpoints (read-only, no capital):
     #
-    # This is the MARKET-ORDER (taker) cost. It is the number we have hard data
-    # for. If limit-order (maker) execution is later validated AND its real cost
-    # is measured, this may be lowered to the measured maker figure (~50 bps).
+    #   2026-06-01  buy+sell XXBTZUSD, both ordertype=market -> 40.01/40.00 bps
+    #   2026-07-31  buy+sell XXBTZUSD, both ordertype=market -> 80.00/80.00 bps
+    #   live rate today: taker 0.8000, maker 0.4000, bottom tier
     #
-    # DO NOT lower this without measured data. The previous value (32 bps) was an
-    # unvalidated optimistic assumption that made unprofitable strategies (v1, v2)
-    # appear closer to viable than they were.
-    round_trip_cost_bps: 80.0
+    # 80 bps per side x 2 legs = 160 bps round trip in fees alone. Both
+    # measurements were correct on their own date — this is a real change in
+    # the world, not a correction of an error. The tier explanation is ruled
+    # out: the account is already at the WORST tier (0.80% = maxfee), and
+    # tiers only improve with volume. See STRATEGY_HISTORY.md §29 and
+    # execution/cost_registry.py, which now carries BOTH dated schedules so a
+    # June decision still resolves to the 40 bps that actually applied then.
+    #
+    # This is the MARKET-ORDER (taker) cost, fees only. Spread crossed twice
+    # on market orders adds more on top (not cleanly isolated).
+    #
+    # DO NOT lower this without measured data. The previous 80.0 is not
+    # "safer" — it now understates real cost by 2x. An earlier value (32 bps)
+    # was an unvalidated optimistic assumption that made unprofitable
+    # strategies (v1, v2) look closer to viable than they were.
+    round_trip_cost_bps: 160.0
 
     # Account tier the cost registry resolves against. Apex has exactly one
     # today; a second tier means a second registered CostSchedule, not a

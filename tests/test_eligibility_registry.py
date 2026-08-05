@@ -191,6 +191,37 @@ def test_e10_missing_authority_is_declared_on_every_answer_not_omitted():
     assert "no Sharia authority" in a.exclusions[0]
 
 
+def test_open_item_1_deferral_is_safe_only_while_production_discloses_it():
+    """Open item #1 (Sharia authority named) was formally DEFERRED with a
+    disclosed limitation on 2026-08-05 — deliberately NOT closed, since the
+    authority is external and cannot be self-appointed.
+
+    That deferral is only honest while the production registry keeps
+    declaring the absence on every decision it answers. E10 above pins the
+    behaviour on a test registry; this pins it on the one the pipeline
+    actually uses, because that is the path a Stage-1 gate run would report
+    from. If this test ever fails, the programme is silently substituting
+    the interim DR02 scaffolding for a ruling it was never meant to be —
+    exactly what the milestone plan's M14 entry warns against.
+    """
+    registry = build_default_registry()
+
+    ready, blockers = registry.g1_ready()
+    assert ready is False
+    assert blockers
+    assert any("ruling authority" in b for b in blockers)
+
+    # Every record, not merely the first one sampled.
+    for (asset_id, venue), record in registry._records.items():
+        assert record.ruling_authority is None
+        answer = registry.resolve(asset_id=asset_id, venue=venue, as_of=date(2026, 8, 5))
+        assert any("no Sharia authority" in e for e in answer.exclusions), (
+            f"{asset_id}/{venue} answered without declaring the missing authority"
+        )
+        # Interim records may permit exposure; none may read as APPROVED.
+        assert record.status is not Status.APPROVED
+
+
 # --------------------------------------------------------- gate wiring (M5)
 
 
@@ -249,3 +280,17 @@ def test_production_registry_g1_is_unpassable():
     ready, blockers = build_default_registry().g1_ready()
     assert ready is False
     assert blockers
+
+
+def test_production_registry_resolves_isus_ibkr_conditional():
+    """ISUS/ibkr was registered 2026-07-31 to supersede SPUS/ibkr for the
+    open item #36 probe trade (SPUS found structurally ineligible from this
+    UK account on a PRIIPs KID basis, unrelated to Sharia screening).
+    SPUS's own record stays registered (not Sharia-blocked, only
+    venue-blocked) — this only asserts ISUS resolves, not that SPUS is
+    removed."""
+    registry = build_default_registry()
+    answer = registry.resolve(asset_id="ISUS", venue="ibkr", as_of=date(2026, 8, 4))
+    assert answer.effective_status == Status.CONDITIONAL
+    assert answer.may_open_new is True
+    assert answer.ruling_authority is None

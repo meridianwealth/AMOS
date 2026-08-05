@@ -54,22 +54,58 @@ class IBKRStateProvider(BrokerStateProvider):
                     out["ok"] = False
         return out
 
-    # ---- endpoint-mapped methods (implement for your gateway) ----
+    # ---- endpoint-mapped methods ----
+    #
+    # Mapped against IBKR's published Web API docs (interactivebrokers.com/
+    # campus, verified 2026-07-31) - NOT yet exercised against a live
+    # gateway. Treat as a documented-but-unverified mapping, the same status
+    # EODHD's adapter carried before its own live sample-pull: a live
+    # connectivity test is what actually confirms these paths and response
+    # shapes, not this comment.
     def _account_summary(self) -> Dict[str, Any]:
-        # TODO: map to working account summary endpoint
-        return {"equity": None, "cash": None, "currency": None}
+        # GET /portfolio/{accountId}/summary
+        if not self.cfg.account_id:
+            return {"equity": None, "cash": None, "currency": None}
+        r = self.s.get(self._url(f"/v1/api/portfolio/{self.cfg.account_id}/summary"),
+                        timeout=self.cfg.timeout_s)
+        if r.status_code >= 400:
+            return {"equity": None, "cash": None, "currency": None}
+        data = _safe_json(r) or {}
+        equity = data.get("netliquidation", {}).get("amount")
+        cash = data.get("totalcashvalue", {}).get("amount")
+        currency = data.get("netliquidation", {}).get("currency")
+        return {"equity": equity, "cash": cash, "currency": currency}
 
     def _positions(self) -> List[Dict[str, Any]]:
-        # TODO: map to working positions endpoint
-        return []
+        # GET /portfolio/{accountId}/positions/{pageId} - /portfolio/accounts
+        # must be called first per IBKR's docs to initialize the session's
+        # portfolio context before position queries return real data.
+        if not self.cfg.account_id:
+            return []
+        self.s.get(self._url("/v1/api/portfolio/accounts"), timeout=self.cfg.timeout_s)
+        r = self.s.get(
+            self._url(f"/v1/api/portfolio/{self.cfg.account_id}/positions/0"),
+            timeout=self.cfg.timeout_s,
+        )
+        if r.status_code >= 400:
+            return []
+        return _safe_json(r) or []
 
     def _orders(self) -> List[Dict[str, Any]]:
-        # TODO: map to working open orders endpoint
-        return []
+        # GET /iserver/account/orders
+        r = self.s.get(self._url("/v1/api/iserver/account/orders"), timeout=self.cfg.timeout_s)
+        if r.status_code >= 400:
+            return []
+        data = _safe_json(r) or {}
+        return data.get("orders", []) if isinstance(data, dict) else (data or [])
 
     def _fills_recent(self) -> List[Dict[str, Any]]:
-        # TODO: map to working executions/fills endpoint
-        return []
+        # GET /iserver/account/trades - up to 7 prior days; omit `days` for
+        # current-day executions only, per IBKR's docs.
+        r = self.s.get(self._url("/v1/api/iserver/account/trades"), timeout=self.cfg.timeout_s)
+        if r.status_code >= 400:
+            return []
+        return _safe_json(r) or []
 
 def _safe_json(r: requests.Response) -> Any:
     try:

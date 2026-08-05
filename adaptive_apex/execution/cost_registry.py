@@ -345,17 +345,86 @@ def as_of_date(ts) -> date:
 # (two 0.0001 BTC market orders, lowest volume tier) — the same measurement
 # `execution/fees.py` and `config/system.yaml`'s `round_trip_cost_bps: 80.0`
 # record. 40 x 2 legs = the canonical 80 bps round trip.
+#
+# PROVENANCE, confirmed 2026-07-31 (Hussain, directly — not inferred): this
+# measurement was executed manually via a direct PowerShell action, entirely
+# outside `RuntimePipeline`/`ShariaComplianceGate`/`EligibilityRegistry`. The
+# figure itself is likely reliable (real fills, real capital) — the gap is
+# that it was never derived through AMOS's own compliance pipeline, so it is
+# not a governance-clean baseline. Open item #37 (vault, open-items.md) tracks
+# a repeat measurement through the pipeline proper, using BTC-USD's existing
+# CONDITIONAL eligibility record rather than bypassing it. Do not treat this
+# schedule's existence as evidence that a CONDITIONAL-eligibility real trade
+# has ever actually been exercised through the pipeline — it hasn't yet.
 KRAKEN_BTC_USD_MEASURED_2026_05_31 = date(2026, 5, 31)
+
+# SUPERSEDED 2026-08-05, NOT OVERWRITTEN. Kraken's taker fee for this
+# account/pair genuinely DOUBLED between the two measurements — verified
+# against the venue's own `TradesHistory`/`TradeVolume` endpoints, read-only
+# (STRATEGY_HISTORY.md §29):
+#
+#   2026-06-01  buy+sell XXBTZUSD, both ordertype=market  -> 40.01 / 40.00 bps
+#   2026-07-31  buy+sell XXBTZUSD, both ordertype=market  -> 80.00 / 80.00 bps
+#   live schedule today: taker 0.8000, maker 0.4000, bottom tier
+#
+# Both measurements were CORRECT ON THEIR OWN DATE. Neither is an error, so
+# neither is discarded: the 40bps schedule keeps its date range and a second
+# schedule takes over from 2026-07-31. That is what this registry's
+# bitemporality is for — rule 2, "every lookup carries a date... returns the
+# fee that applied then". Overwriting 40 -> 80 in place would silently
+# re-price every already-recorded June decision at a cost it did not pay,
+# which is the same class of defect (a cost figure that does not match what
+# actually happened) that R-002 exists to prevent.
+#
+# The tier hypothesis open item #37 proposed is ruled out on evidence: the
+# account sits at the BOTTOM tier now (tiervolume 0.0, maxfee 0.8000 — 0.80%
+# IS the worst available rate) and one tier up needs $2,500 of 30-day volume
+# against a lifetime history under $100 notional. Tiers only improve with
+# volume; they cannot explain a fee that doubled.
+KRAKEN_BTC_USD_FEE_CHANGED_2026_07_31 = date(2026, 7, 31)
 
 _KRAKEN_STATED_GAPS = (
     "spread_cost, slippage and market_impact are not separately measured for "
     "Kraken BTC-USD; the schedule prices exchange commission only. The "
     "measurement note in config/system.yaml estimates all-in market-order cost "
     "at ~85-95bps, so the resolved figure is a floor, not a central estimate.",
+    "This schedule's measurement was executed manually, outside "
+    "RuntimePipeline/ShariaComplianceGate/EligibilityRegistry entirely "
+    "(confirmed 2026-07-31) — not a governance-clean baseline. Pending a "
+    "properly-executed repeat measurement through the pipeline (open item "
+    "#37, vault open-items.md).",
+    "PROVENANCE DEFECT, recorded not silently corrected: this schedule is "
+    "named and dated 2026-05-31, but no BTC-USD trade occurred on that date "
+    "— the only 2026-05-31 fill was a USDT/USD limit sell. The actual "
+    "measurement fills are both dated 2026-06-01 (verified against Kraken's "
+    "TradesHistory, 2026-08-05). Immaterial to the figure; the date range is "
+    "left as originally registered so no already-recorded lookup silently "
+    "changes answer.",
+)
+
+_KRAKEN_STATED_GAPS_V2 = (
+    "spread_cost, slippage and market_impact are not separately measured for "
+    "Kraken BTC-USD; the schedule prices exchange commission only. The "
+    "resolved figure is a floor, not an all-in central estimate.",
+    "Measured 2026-07-31 through the real compliance pipeline "
+    "(EligibilityRegistry -> ShariaComplianceGate -> submit_order), unlike "
+    "the superseded v1 schedule which was executed manually outside it — so "
+    "this figure IS governance-clean provenance, which the 40bps one was not "
+    "(open item #37, STRATEGY_HISTORY.md §20/§22/§29).",
+    "n=1 at minimum trade size ($13.48 notional). Confirmed against Kraken's "
+    "own published rate for this account (TradeVolume: taker 0.8000 at the "
+    "bottom tier), so it is not a small-size artifact — but a larger "
+    "measurement has still never been taken.",
 )
 
 
 def kraken_btc_usd_spot_taker() -> CostSchedule:
+    """Kraken BTC-USD taker cost as it applied 2026-05-31 .. 2026-07-31.
+
+    Superseded from 2026-07-31 by `kraken_btc_usd_spot_taker_v2()`. Retained,
+    not deleted: a decision recorded in June must still resolve to the fee
+    June actually charged.
+    """
     return CostSchedule(
         schedule_id="KRAKEN_BTC_USD_SPOT_TAKER",
         version="1",
@@ -364,7 +433,9 @@ def kraken_btc_usd_spot_taker() -> CostSchedule:
         instrument_id="BTC-USD",
         liquidity_role="taker",
         effective_from=KRAKEN_BTC_USD_MEASURED_2026_05_31,
-        effective_to=None,
+        # Closed 2026-08-05: the fee changed on this date, so this schedule
+        # stops applying here rather than running open-ended.
+        effective_to=KRAKEN_BTC_USD_FEE_CHANGED_2026_07_31,
         recorded_at=KRAKEN_BTC_USD_MEASURED_2026_05_31,
         commission_bps=40.0,
         commission_flat_usd=0.0,
@@ -383,10 +454,132 @@ def kraken_btc_usd_spot_taker() -> CostSchedule:
     )
 
 
+def kraken_btc_usd_spot_taker_v2() -> CostSchedule:
+    """Kraken BTC-USD taker cost from 2026-07-31 onward — 80 bps/side.
+
+    Measured against real fills routed through the real compliance pipeline
+    (both legs `ordertype=market`, both charged exactly 80.00 bps), and
+    independently confirmed against Kraken's own published rate for this
+    account (`TradeVolume`: taker 0.8000, bottom tier). 80 x 2 legs = 160 bps
+    round trip, which is what `config/system.yaml`'s `round_trip_cost_bps`
+    now records.
+    """
+    return CostSchedule(
+        schedule_id="KRAKEN_BTC_USD_SPOT_TAKER",
+        version="2",
+        venue="kraken",
+        account_class="retail_spot",
+        instrument_id="BTC-USD",
+        liquidity_role="taker",
+        effective_from=KRAKEN_BTC_USD_FEE_CHANGED_2026_07_31,
+        effective_to=None,
+        recorded_at=KRAKEN_BTC_USD_FEE_CHANGED_2026_07_31,
+        commission_bps=80.0,
+        commission_flat_usd=0.0,
+        spread_bps=0.0,
+        spread_spread_bps=0.0,
+        slippage_bps=0.0,
+        slippage_spread_bps=0.0,
+        impact_coefficient=0.0,
+        transaction_tax_bps=0.0,
+        fx_conversion_bps=0.0,
+        custody_annual_bps=0.0,
+        typical_hold_days=0.0,
+        stated_gaps=_KRAKEN_STATED_GAPS_V2,
+    )
+
+
+
+# ISUS/ibkr: interim, explicitly UNMEASURED schedule registered 2026-07-31
+# for S023's backtest (open item #36's IBKR probe never fired a confirmed
+# trade — see STRATEGY_HISTORY.md §23/24 — so there is no real fill to
+# derive this from, unlike Kraken's schedule above). NOT a reuse of
+# Kraken's crypto figure — different market structure, not comparable
+# (Hussain, 2026-07-31, explicit instruction).
+#
+# Componentized:
+#   commission_bps=5.0   — IBKR's published Western European tiered
+#                          schedule (GBP3 flat under GBP6,000 / 0.05%
+#                          above), converges to ~5bps at realistic size.
+#   spread_bps=20.0       — UNVERIFIED, a conservative PLACEHOLDER given
+#                          ISUS's demonstrated thin liquidity this session
+#                          (empty bid/ask observed live, orders that sat
+#                          unfilled for minutes — STRATEGY_HISTORY.md §24),
+#                          not a sourced figure.
+#   transaction_tax_bps=0.0 — explicitly NOT UK stamp duty. ISUS is
+#                          Ireland-domiciled (UCITS, ISIN IE00B296QM64),
+#                          not a UK share, so the 0.5% UK stamp duty does
+#                          not apply. Logged here explicitly so a future
+#                          reader does not mistakenly add it.
+#
+# Total ~25bps/side, ~50bps round trip. Pending a real measurement from a
+# properly-SIZED live trade — the £10-77 test trades already attempted
+# (STRATEGY_HISTORY.md §24) are too small to validate this figure, the
+# same fixed-commission-floor/minimum-size distortion already logged for
+# Kraken's open item #37.
+#
+# account_class reuses "retail_spot" — the only account_class value
+# RuntimePipeline's config currently carries (config/system.yaml's
+# gates.costs.account_class is a single global setting, not per-instrument
+# or per-asset-class). This does not assert ISUS is a spot/crypto
+# instrument; it is the existing config key this lookup must match against
+# without forking pipeline config-loading for one interim schedule.
+ISUS_COST_SCHEDULE_RECORDED = date(2026, 7, 31)
+
+_ISUS_STATED_GAPS = (
+    "Interim, unmeasured schedule — no confirmed live fill exists for ISUS "
+    "at any size (both the fractional and whole-share probe attempts "
+    "self-cancelled with zero fill; see STRATEGY_HISTORY.md SS23/24). "
+    "commission_bps is sourced from IBKR's published fee tier; spread_bps "
+    "(20bps) is an unsourced conservative placeholder, not a measured "
+    "figure. slippage, market_impact and custody are not modelled (0.0, "
+    "not measured at zero).",
+    "Pending a real measurement from a properly-sized live trade — small "
+    "test trades already attempted are too small to validate this figure "
+    "due to fixed-commission-floor distortion, the same lesson already "
+    "logged for Kraken's open item #37.",
+)
+
+
+def isus_ibkr_interim() -> CostSchedule:
+    return CostSchedule(
+        schedule_id="ISUS_IBKR_INTERIM_UNMEASURED",
+        version="1",
+        venue="ibkr",
+        account_class="retail_spot",
+        instrument_id="ISUS",
+        liquidity_role="taker",
+        effective_from=ISUS_COST_SCHEDULE_RECORDED,
+        effective_to=None,
+        recorded_at=ISUS_COST_SCHEDULE_RECORDED,
+        commission_bps=5.0,
+        commission_flat_usd=0.0,
+        spread_bps=20.0,
+        spread_spread_bps=0.0,
+        slippage_bps=0.0,
+        slippage_spread_bps=0.0,
+        impact_coefficient=0.0,
+        transaction_tax_bps=0.0,
+        fx_conversion_bps=0.0,
+        custody_annual_bps=0.0,
+        typical_hold_days=0.0,
+        stated_gaps=_ISUS_STATED_GAPS,
+    )
+
+
 def build_default_registry() -> CostRegistry:
-    """The production registry: exactly one populated schedule, by design."""
+    """The production registry.
+
+    Kraken BTC-USD carries TWO non-overlapping schedules, not one: v1 (40bps,
+    2026-05-31 .. 2026-07-31) and v2 (80bps, 2026-07-31 onward). The fee
+    genuinely changed; both are true of their own period, so a dated lookup
+    resolves to whichever actually applied. Plus ISUS/ibkr's interim
+    unmeasured schedule (2026-07-31, S023 build).
+    """
     reg = CostRegistry()
     reg.register(kraken_btc_usd_spot_taker())
+    reg.register(kraken_btc_usd_spot_taker_v2())
+    reg.register(isus_ibkr_interim())
     return reg
 
 

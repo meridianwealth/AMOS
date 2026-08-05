@@ -24,7 +24,14 @@ from adaptive_apex.replay.csv_replay_adapter import CSVReplayAdapter
 from adaptive_apex.replay.replay_runner import ReplayRunner
 from adaptive_apex.runtime.pipeline import RuntimePipeline
 
+# The round trip that applied 2026-05-31 .. 2026-07-31 (40 bps/side).
 MEASURED_ROUND_TRIP_BPS = 80.0
+# The round trip that applies from 2026-07-31 onward (80 bps/side). Kraken's
+# taker fee doubled; both figures are correct for their own period, and the
+# registry carries both — see cost_registry.py and STRATEGY_HISTORY.md §29.
+CURRENT_ROUND_TRIP_BPS = 160.0
+# A date inside the current (v2) schedule.
+_CURRENT_TS = "2026-08-05T08:00:00Z"
 
 # 2026-06-01T00:00:00Z — inside the Kraken schedule's effective window.
 _EPOCH_AFTER_SCHEDULE = 1_780_272_000.0
@@ -75,17 +82,82 @@ def test_real_pipeline_resolves_exactly_the_measured_round_trip():
 
 
 def test_the_live_path_and_the_research_path_now_read_the_same_number():
-    """The whole of R-002 in one assertion."""
+    """The whole of R-002 in one assertion.
+
+    Evaluated on a CURRENT-dated event. R-002 was two sources disagreeing
+    about the same cost at the same time; the invariant that matters is that
+    a decision made today prices identically on both paths.
+
+    KNOWN STRUCTURAL LIMITATION, made explicit rather than left implicit:
+    `config/system.yaml`'s `round_trip_cost_bps` is a single UNDATED scalar,
+    while the registry is bitemporal. Now that Kraken's fee has actually
+    changed once, the scalar can only ever match the CURRENT schedule — it
+    structurally cannot express "80 before 2026-07-31, 160 after". The
+    following test pins that mismatch so it stays visible.
+    """
     canonical = get_cost_config(load_yaml("config/system.yaml"))["round_trip_cost_bps"]
 
     resolved = (
         RuntimePipeline()
-        .process_market_event(instrument=_instrument(), market_event=_market_event())
+        .process_market_event(
+            instrument=_instrument(), market_event=_market_event(ts=_CURRENT_TS)
+        )
         .cost.round_trip_cost_bps
     )
 
-    assert canonical == MEASURED_ROUND_TRIP_BPS
+    assert canonical == CURRENT_ROUND_TRIP_BPS
     assert resolved == canonical
+
+
+def test_the_undated_config_scalar_cannot_match_a_superseded_schedule():
+    """Guard on the limitation named above, not an endorsement of it.
+
+    A June-dated decision correctly resolves to the 80bps round trip that
+    actually applied then, which no longer equals the undated config scalar
+    (160). That divergence is the registry being RIGHT and the scalar being
+    date-blind — not a resurgence of R-002. If the config scalar is ever made
+    date-aware, this test should start failing and be retired deliberately.
+    """
+    canonical = get_cost_config(load_yaml("config/system.yaml"))["round_trip_cost_bps"]
+
+    historical = (
+        RuntimePipeline()
+        .process_market_event(
+            instrument=_instrument(), market_event=_market_event(ts="2026-06-15T08:00:00Z")
+        )
+        .cost.round_trip_cost_bps
+    )
+
+    assert historical == MEASURED_ROUND_TRIP_BPS
+    assert canonical != historical
+
+
+def test_kraken_cost_resolves_by_date_across_the_fee_change():
+    """Kraken's taker fee genuinely doubled on 2026-07-31. A dated lookup
+    must return the fee that applied THEN — rule 2 of the registry's own
+    contract — not the newest figure applied retroactively."""
+    pipeline = RuntimePipeline()
+
+    before = pipeline.process_market_event(
+        instrument=_instrument(), market_event=_market_event(ts="2026-07-30T08:00:00Z")
+    ).cost
+    on_change = pipeline.process_market_event(
+        instrument=_instrument(), market_event=_market_event(ts="2026-07-31T08:00:00Z")
+    ).cost
+    after = pipeline.process_market_event(
+        instrument=_instrument(), market_event=_market_event(ts=_CURRENT_TS)
+    ).cost
+
+    assert before.round_trip_cost_bps == MEASURED_ROUND_TRIP_BPS   # 40/side
+    assert before.schedule_version == "1"
+    # The change date itself belongs to the NEW schedule (effective_to is
+    # exclusive, effective_from inclusive) — no gap, no overlap.
+    assert on_change.round_trip_cost_bps == CURRENT_ROUND_TRIP_BPS  # 80/side
+    assert on_change.schedule_version == "2"
+    assert after.round_trip_cost_bps == CURRENT_ROUND_TRIP_BPS
+    assert after.entry_cost_bps == 80.0
+    assert after.exit_cost_bps == 80.0
+    assert after.liquidity_role == "taker"
 
 
 def test_a_market_event_claiming_maker_cannot_lower_the_resolved_cost():

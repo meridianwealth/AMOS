@@ -1,8 +1,10 @@
 # Adaptive Apex → AMOS — Claude Code orientation
 
 Sharia-constrained crypto trading system being brought up to the ARCH-06 v1.6
-architecture. **82 tests currently pass** (`python -m pytest tests/ -q`) — that
-number is the baseline for every change.
+architecture. **745 tests currently pass** (`python -m pytest tests/ -q`) — that
+number is the baseline for every change. *(Was 82 when this file was written;
+updated 2026-08-05. Always re-run the suite and use the real current count
+rather than trusting this line — it is documentation, not a source of truth.)*
 
 ---
 
@@ -80,9 +82,10 @@ If the last entry is `BLOCKED`, resolve it with me before writing code.
   append-only.** Correct in place if wrong; never rewrite wholesale.
 - **Determinism:** never read the wall clock inside a decision path — thread it
   as a parameter. Never introduce unseeded randomness.
-- **No strategy work before Milestone 13.** `alpha/`, `strategy/` and
-  `strategy_testing/`'s active-strategy path stay closed until then, even where
-  it would make an earlier test easier to write.
+- **Milestone 13 is now IN PROGRESS** (was: "no strategy work before Milestone
+  13"). `alpha/`, `strategy/` and `strategy_testing/` are open, and S023 has
+  been built and taken through §6's kill criteria. The rule this replaces still
+  applies in spirit: no strategy work that outruns its own evidence.
 - **Governance decisions aren't yours.** Where the plan flags something as an
   operator or governance call, implement the stated default, mark it provisional
   in the report, and surface it — don't resolve it and move on.
@@ -91,20 +94,43 @@ If the last entry is `BLOCKED`, resolve it with me before writing code.
 
 ---
 
-## Known live defect — read before touching cost
+## Cost — R-002 is CLOSED; here is what governs now
 
-`execution/cost_model.py` and `execution/fees.py` default
-`liquidity_role="maker_like"`, resolving Kraken to 25bps/side — **50bps round
-trip against a measured 80bps taker.** Call sites in `runtime/pipeline.py`,
-`features/execution.py`, `run_paper_bot.py` and the Binance/IBKR live adapters
-hardcode or default the same value; the Kraken connector never sets it at all.
+*(This section previously described R-002 as a live defect: two disconnected
+cost sources, `liquidity_role="maker_like"` resolving Kraken to 25bps/side.
+That is fixed. Rewritten 2026-08-05 to describe the current state.)*
 
-Meanwhile `config/system.yaml`'s canonical `round_trip_cost_bps: 80.0` is
-consumed only by the research/backtest path. **Two disconnected cost sources
-exist right now** — this is R-002, and it is what Milestone 1 closes.
+`execution/cost_registry.py` is the single source. `CostModel` computes nothing
+— it resolves the buy and sell legs against the registry and adds them.
+`liquidity_role` is a property of the resolved schedule and can no longer be
+supplied by a caller, which is the mechanism R-002 travelled by.
 
-Until it is closed, any decision the system produces is plumbing proof, not
-edge evidence.
+**Resolution is bitemporal and every lookup carries a date.** It returns the fee
+that applied *then*, not the newest one. Three rules are enforced in code: no
+default, no nearest match, no silent zero — an unregistered (instrument, venue,
+account_class) raises `CostScheduleAbsent`, deliberately.
+
+Registered schedules (`build_default_registry()`):
+
+| Instrument / venue | Version | Effective | Cost |
+|---|---|---|---|
+| BTC-USD / kraken | 1 | 2026-05-31 → 2026-07-31 | 40 bps/side taker |
+| BTC-USD / kraken | 2 | 2026-07-31 → open | **80 bps/side taker** |
+| ISUS / ibkr | 1 | 2026-07-31 → open | ~25 bps/side, **interim, UNMEASURED** |
+
+Kraken carries two schedules because its taker fee genuinely doubled — verified
+against the venue's own fill records. Both are true of their own period, so
+neither was overwritten (STRATEGY_HISTORY.md §29/§30).
+
+**Two known limitations, both deliberate and both pinned by named tests:**
+- `config/system.yaml`'s `round_trip_cost_bps` (now **160.0**) is a single
+  *undated* scalar and structurally cannot express a schedule that changed. It
+  matches the current schedule only. That is the scalar being date-blind, not
+  R-002 returning.
+- ISUS's schedule is interim and unmeasured. One real fill exists (2026-08-05)
+  but at £77 notional, where a flat £3/side commission dominates — see §32.
+  Commission is really a **flat fee**, not a rate; the schedule models it as
+  fixed bps, which is only correct at one notional.
 
 ---
 

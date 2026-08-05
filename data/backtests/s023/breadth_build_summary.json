@@ -1,0 +1,8 @@
+{
+  "total_tickers_attempted": 503,
+  "tickers_succeeded": 503,
+  "tickers_failed": [],
+  "date_range_start": "2015-01-05",
+  "date_range_end": "2026-08-03",
+  "total_trading_days_in_output": 2911
+}
