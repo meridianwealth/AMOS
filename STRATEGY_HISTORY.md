@@ -531,6 +531,19 @@ The §12 freeze block is **void** — it gated v4, which is withdrawn. Replaced 
       *(supersedes the line above, which asserted "R and V recomputed"; V was not
       recomputed, by deliberate decision — see #26)*
 - [ ] **Module 3 complete** — market data system spec signed, data validated — date: __________
+- [x] **Module 3 complete — SIGNED, scope ruled, 2026-08-05** — ruling by Hussain:
+      **the EODHD-verified scope satisfies this line**, with CSI Data/S049's deferral
+      recorded rather than counted as met. This resolves the open question §19 raised
+      and deliberately left undecided ("Read as 'the 11 non-commodity wave-1 rows have
+      a verified data source' — the condition this build's stated scope actually needs
+      — it is met as of this entry. Read as 'every vendor in the original handover,
+      including CSI' — it is not... a programme-status call, not an engineering one").
+      The first reading governs. Evidence: §19's live sample-pull verification
+      (Lehman/JCP/AAPL, all read as passes against actual returned data).
+      **CSI Data / S049 remains deliberately deferred, not silently absorbed** — it is
+      not covered by this signature and S049 cannot be treated as data-ready.
+      *(Supersedes the unchecked line above, same convention as the Module 1 pair.)*
+      — date: 2026-08-05
 
 **Module 3's spec now exists as its own document**, vault-held at
 `05-build/Module-3-market-data-spec.md` (not repo-tracked, per the standing repo/vault
@@ -543,3 +556,1303 @@ the vendor checks land.**
 No backtest of any library candidate begins until the last two are signed. Until then the
 strategy programme status is **AWAITING DATA INFRASTRUCTURE**, which is a real state, not a
 stall: nothing in the Stage-1 governance build depends on it.
+
+---
+
+## 19. Module 3 — EODHD sample-pull verification, logged 2026-07-31
+
+**Appends to §18 — the `[ ] Module 3 complete` line above is not edited in
+place; this section is the evidence that line's own text said must exist
+before it can be checked.** Per the 2026-07-30 addendum to
+`Module-3-market-data-spec.md` (vault), the EODHD paid tier ("EOD Historical
+Data — All World") was purchased 2026-07-30 and CSI Data/S049 was
+deliberately deferred, not pending — logged in full there, not repeated
+here. Logged here, not in the vault, per the repo/vault split above (§18's
+own text calls this line's target "evidentiary record") — the addendum's
+own suggested location (`Module-3-market-data-spec.md` §4a) both conflicts
+with that split and does not actually exist as a located section in any
+copy of that document found; flagged rather than invented.
+
+Ran `scripts/eodhd_sample_pull_verification.py` against the live paid-tier
+key, 2026-07-31. Startup connectivity smoke test passed. Actual returned
+data, not a summary:
+
+### Lehman Brothers (LEH.US), 2007-01-01 .. 2008-12-31 — delisted-security coverage
+
+431 bars returned. First 5:
+
+| date | close | adjusted_close |
+|---|---|---|
+| 2007-01-03 | 78.63 | 78.63 |
+| 2007-01-04 | 76.84 | 76.84 |
+| 2007-01-05 | 76.74 | 76.74 |
+| 2007-01-08 | 78.18 | 78.18 |
+| 2007-01-09 | 78.24 | 78.24 |
+
+Last 5 (data ends here — consistent with the real 2008-09-15 Chapter 11
+filing, not a vendor gap):
+
+| date | close | adjusted_close |
+|---|---|---|
+| 2008-09-11 | 4.22 | 4.22 |
+| 2008-09-12 | 3.65 | 3.65 |
+| 2008-09-15 | 0.21 | 0.21 |
+| 2008-09-16 | 0.30 | 0.30 |
+| 2008-09-17 | 0.13 | 0.13 |
+
+**Read: PASS.** Real price history through the actual collapse, not empty/absent.
+
+### J.C. Penney (JCP.US), 2019-01-01 .. 2020-12-31 — delisted-security coverage
+
+347 bars returned. First 5:
+
+| date | close | adjusted_close |
+|---|---|---|
+| 2019-01-02 | 1.14 | 1.14 |
+| 2019-01-03 | 1.06 | 1.06 |
+| 2019-01-04 | 1.10 | 1.10 |
+| 2019-01-07 | 1.28 | 1.28 |
+| 2019-01-08 | 1.21 | 1.21 |
+
+Last 5 (data ends here — consistent with the real May 2020 bankruptcy filing):
+
+| date | close | adjusted_close |
+|---|---|---|
+| 2020-05-12 | 0.1989 | 0.1989 |
+| 2020-05-13 | 0.2228 | 0.2228 |
+| 2020-05-14 | 0.1949 | 0.1949 |
+| 2020-05-15 | 0.2363 | 0.2363 |
+| 2020-05-18 | 0.1819 | 0.1819 |
+
+**Read: PASS.** Real price history through the actual bankruptcy, not empty/absent.
+
+### AAPL.US, 2020-08-01 .. 2020-09-15 — adjusted-close scaling sanity check
+
+31 bars returned (full range logged, not excerpted — small enough to log
+whole). Corporate actions returned in range: 1 split (2020-08-31, factor
+4.0), 1 dividend (2020-08-07, $0.205).
+
+| date | close | adjusted_close |
+|---|---|---|
+| 2020-08-03 | 435.75 | 105.4763 |
+| 2020-08-04 | 438.66 | 106.1807 |
+| 2020-08-05 | 440.25 | 106.5656 |
+| 2020-08-06 | 455.61 | 110.2836 |
+| 2020-08-07 | 444.45 | 107.7762 |
+| 2020-08-10 | 450.91 | 109.3427 |
+| 2020-08-11 | 437.50 | 106.0909 |
+| 2020-08-12 | 452.04 | 109.6167 |
+| 2020-08-13 | 460.04 | 111.5567 |
+| 2020-08-14 | 459.63 | 111.4572 |
+| 2020-08-17 | 458.43 | 111.1663 |
+| 2020-08-18 | 462.25 | 112.0926 |
+| 2020-08-19 | 462.83 | 112.2332 |
+| 2020-08-20 | 473.10 | 114.7236 |
+| 2020-08-21 | 497.48 | 120.6356 |
+| 2020-08-24 | 503.43 | 122.0785 |
+| 2020-08-25 | 499.30 | 121.0770 |
+| 2020-08-26 | 506.09 | 122.7235 |
+| 2020-08-27 | 500.04 | 121.2564 |
+| 2020-08-28 | 499.23 | 121.0600 |
+| 2020-08-31 | 129.04 | 125.1654 |
+| 2020-09-01 | 134.18 | 130.1511 |
+| 2020-09-02 | 131.40 | 127.4545 |
+| 2020-09-03 | 120.88 | 117.2504 |
+| 2020-09-04 | 120.96 | 117.3280 |
+| 2020-09-08 | 112.82 | 109.4324 |
+| 2020-09-09 | 117.32 | 113.7973 |
+| 2020-09-10 | 113.49 | 110.0823 |
+| 2020-09-11 | 112.00 | 108.6371 |
+| 2020-09-14 | 115.36 | 111.8962 |
+| 2020-09-15 | 115.54 | 112.0708 |
+
+Raw `close` jumps $499.23 → $129.04 on the real 2020-08-31 split date
+(≈4:1, consistent with the split factor EODHD itself returned);
+`adjusted_close` stays continuous across that boundary (121.06 → 125.17,
+an ordinary day's move, no discontinuity) — the vendor's own retroactive
+adjustment is sane.
+
+**Read: PASS.**
+
+### Verdict
+
+All three sample-pulls read as passes against the actual data above. This
+is Claude Code's read of the printed evidence, presented for review — per
+the master build prompt's own rule, the determination belongs to a human
+reviewing the actual returned data, not to an automated check.
+
+- [x] **Module 3 (EODHD, 11 non-commodity wave-1 rows) sample-pull
+      verification complete** — Lehman/JCP/AAPL all read as passes per the
+      data above — date: 2026-07-31. **CSI Data/S049 remains open,
+      deliberately deferred per the 2026-07-30 addendum (Part C) — not
+      folded into this line as if both vendors were equally verified.**
+
+**Open question this entry surfaces rather than resolves:** §18's original
+`Module 3 complete` line above predates the EODHD/CSI split the 2026-07-30
+addendum made explicit, and read literally names both vendors. Read as
+"the 11 non-commodity wave-1 rows have a verified data source" — the
+condition this build's stated scope actually needs — it is met as of this
+entry. Read as "every vendor in the original handover, including CSI" — it
+is not, and won't be while CSI stays deferred. Whether that satisfies
+§18's "no backtest... until the last two are signed" gate for the
+non-commodity rows specifically is a programme-status call, not an
+engineering one — surfaced here, not decided here.
+
+---
+
+## 20. Kraken cost-measurement redo, through the compliance pipeline — logged 2026-07-31
+
+Open item #37 (vault). Authorized by Hussain, 2026-07-31, exact parameters:
+BTC-USD/Kraken, £10 GBP-equivalent sizing, market order, real fill confirmed
+before liquidation, routed through `EligibilityRegistry` →
+`ShariaComplianceGate` → `LiveKrakenAdapter.submit_order()` — the same real
+path `runtime/live_bot.py:247` uses for live strategy trades, not a separate
+placement path.
+
+**Pre-trade checks, all live:** `ShariaComplianceGate.evaluate()` re-run
+fresh as of 2026-07-31 immediately before submission — `allowed=True`,
+BTC-USD's existing `CONDITIONAL` record (assessed 2026-05-31, expires
+2026-11-30) still current. Account balance confirmed via Kraken's real
+`Balance` endpoint (amounts only, no credential values logged): ZGBP 35.0674,
+ZUSD 19.5978, XXBT ~0 — sufficient for the trade. Sizing: £10 ×
+Kraken's own live GBPUSD rate (1.34798) = $13.48 notional ÷ live BTC-USD
+($63,054.60) = 0.00021378 BTC, under the adapter's 0.001 BTC defensive cap.
+
+**Execution — both legs confirmed FILLED, not just accepted:**
+
+| Leg | Order ID | Qty (BTC) | Avg fill price | Notional | Fee |
+|---|---|---|---|---|---|
+| Buy | OTRFZM-3WSY3-3UH74O | 0.00021378 | $63,054.50 | $13.4798 | $0.10784 |
+| Sell | OBNR7X-OAM3J-ORP4Y7 | 0.00021378 | $63,051.50 | $13.4792 | $0.10783 |
+
+Position held ~2 seconds between confirmed fills (buy `close_time`
+1785524197.38, sell `close_time` 1785524199.45) — no unhedged exposure
+beyond confirmation latency.
+
+**Measured cost: 80.00bps per side (0.10784/13.4798 = 0.10783/13.4792 =
+0.0080 exactly, both legs independently), 160bps round trip.**
+
+**Discrepancy flagged, not resolved:** the existing `CostRegistry` schedule
+(`KRAKEN_BTC_USD_SPOT_TAKER`, measured 2026-05-31, commission_bps=40.0)
+records 40bps/side, 80bps round trip. This redo measured **double** that —
+80bps/side, 160bps round trip — through the real compliance pipeline this
+time, with a real fill confirmation at each leg. Two real measurements now
+exist and disagree by a factor of 2. Possible causes not yet checked:
+Kraken's 30-day-volume fee tier may have shifted between 2026-05-31 and
+2026-07-31 (fee tiers are volume-based; a quiet account moves to a higher
+default tier over time), a difference in how the two measurements were
+executed, or something else not yet identified. **Not silently reconciled
+into `execution/cost_registry.py` here** — updating the registry's canonical
+figure is a decision with downstream effects on every cost estimate the
+system produces, and picking which of two disagreeing real measurements to
+trust is exactly the kind of call this project's standing rule reserves for
+Hussain, not something to resolve by code edit. `cost_registry.py`'s
+registered schedule is left untouched pending that decision; this section is
+the evidence for it.
+
+Item #37 status: **measurement complete, pipeline-clean** (real
+`EligibilityRegistry`/`ShariaComplianceGate`/`submit_order()` path exercised
+end-to-end for the first time) — but **not closed**, since the 2x
+discrepancy against the original figure is an open question of its own,
+not a footnote on it.
+
+---
+
+## 21. Wave-1 validation sequencing — logged 2026-07-31
+
+Authorized by Hussain, 2026-07-31 (M13 Section I). Rationale: S267 (BTC-USD)
+is the only genuine crypto candidate in wave-1 (confirmed: 1 of 20 rows —
+the "two crypto candidates" premise was checked earlier and found
+incorrect) and has the fewest remaining blockers of any candidate in the
+batch (Kraken already validated live, cost schedule now measured twice —
+see §20 — Sharia record already exists), so it goes first, alone. The
+remaining 18 equity candidates then run in contamination-aware order: every
+candidate with no crypto-origin story first, in EVoI-rank order (scorecard
+col 22 / this build's own `rank` field) since no other tiebreak was
+specified; MAF04, MAF05 and S054 last, since all three carry an explicit
+"aligns with your crypto dip-buy result" origin note, and testing them last
+preserves the same discipline the original "ETH first, not BTC" rule was
+built to enforce, now applied to candidate order rather than asset order.
+
+**Queue:**
+
+1. S267 (BTC-USD) — alone, first.
+2. S076, S207, S098, S251, S137, S096, S166, S210, S169, S154, S136, S209,
+   S023, S099, S193 — EVoI-rank order, no crypto-origin story on any of
+   these 15.
+3. MAF04, MAF05, S054 — last, in that order.
+
+**Flagged, not resolved:** the relative order among MAF04/MAF05/S054
+(step 3) was not specified by Hussain beyond "last, order not specified —
+flag if a tiebreak is needed." The order shown (MAF04, MAF05, S054) is this
+build's own EVoI-rank default (ranks 7, 16, 18 respectively) applied for
+lack of any other instruction — an arbitrary tiebreak among these three,
+not a reasoned one, and should not be read as a judgment that MAF04 is
+safer to test first than S054 within this trio.
+
+**Gate, unchanged:** per Section I's own text, no candidate's real backtest
+begins until the Section A–H decisions affecting it are confirmed applied
+— all now logged above and in the scorecard (cols 27–39) as of this entry.
+
+**R/V/T/U recompute, forced by the D4/S054 family reclassifications —
+logged 2026-07-31.** Reclassifying S123's and S054's archetype family (col
+24, §"Section D"/"Section G" above) changes arena membership for
+`tools/scorecard_rank.py`'s R computation (R is an averaged-rank percentile
+within the row's family; V depends on R) — col 24 is a genuine ranking
+input, not decoration, per that tool's own header comment ("R = percentile
+rank of R_raw within the row's archetype family"). Caught by
+`python -m pytest tests/ -q`: 6 tests failed
+(`test_scorecard_ranking.py`, `test_counterparty_column_excluded.py`,
+`test_dissent_shadow_excluded.py`) with 211 rows disagreeing against the
+pre-registered rules. Verified this was caused by this session's edits, not
+pre-existing, by running the same tests against the HEAD (pre-edit) copy of
+the workbook — 18/18 passed there. Fix, per the sheet's own stated
+convention ("Do not hand-edit — recompute from the log"): ran
+`python tools/scorecard_rank.py --write`, which recomputed R/V/T/U for all
+244 rows (211 corrected). Full suite re-run clean: **690 passed, 0
+failed.** Confirmed the wave-1 cutoff (top 20 by V) is unaffected — the
+same 19 candidates listed in the queue above are still exactly the top 20
+by V (alongside one non-wave-1 row), and the 15-candidate EVoI sub-order
+inside that queue is unchanged by the recompute (S054/MAF04/MAF05's already
+-flagged, admittedly-arbitrary internal order is the only place fresh V
+numbers would suggest a different sequence - S054 now ranks P5, MAF04 P8,
+MAF05 P16 - not touched here since Section I already explicitly overrides
+raw rank for these three and the arbitrariness of their mutual order is
+already disclosed above).
+
+---
+
+## 22. Kraken redo — realized-cost data point, recorded separately from item #37 — logged 2026-07-31
+
+This is a standalone realized-measurement record. It does not edit §20 or
+open item #37 in place — both stay exactly as written there.
+
+- **Trade:** Kraken BTC-USD, £10-equivalent buy + immediate liquidating
+  sell, 2026-07-31, executed through the real compliance pipeline
+  (`EligibilityRegistry` → `ShariaComplianceGate` → `submit_order()`). Full
+  execution detail (order IDs, fills, timestamps): §20 above.
+- **Realized cost measured this trip:** 80bps/side, 160bps round trip.
+- **Existing `CostRegistry` figure (unchanged, not overwritten):**
+  40bps/side, 80bps round trip (`KRAKEN_BTC_USD_MEASURED_2026_05_31`,
+  `execution/cost_registry.py`).
+- **Sample size: n=1, at minimum trade size (£10).** This is explicitly a
+  single small-size data point, not yet sufficient to confirm or override
+  the existing registry figure — small trades may be disproportionately
+  affected by minimum fee floors, tick-size rounding, or
+  spread-as-percentage-of-notional effects that would not scale to a
+  realistically-sized strategy trade.
+- **Status:** logged as a realized measurement under open item #37, pending
+  a second trade at a larger, more representative size before any decision
+  on updating `CostRegistry`.
+
+---
+
+## 23. IBKR/SPUS probe (open item #36) — three live-discovered connector
+    defects, a regulatory rejection, and the SPUS→ISUS instrument
+    revision — logged 2026-07-31
+
+Attempting the already-authorized item #36 IBKR probe trade (Section J2)
+surfaced real problems only a live gateway could expose — exactly the risk
+the connector's own "not yet exercised against a live gateway" comments
+flagged. None of this was assumed or guessed; every finding below was
+confirmed against the real IBKR Client Portal Gateway before being acted
+on.
+
+**Three code defects found and fixed, in order, each with its own
+regression test, each verified against the live gateway before and after:**
+
+1. **`connect()` called a nonexistent REST endpoint.**
+   `LiveIBKRAdapter.connect()` (`execution/live_ibkr_adapter.py`) called
+   `heartbeat()`, which hit `GET /v1/api/iserver/heartbeat` — a genuine
+   404 against the real gateway (confirmed via direct curl, not assumed).
+   IBKR only exposes heartbeat as a WebSocket keepalive message, not a
+   REST endpoint. Fix: removed the `heartbeat()` call from `connect()` —
+   `tickle()` + `is_authenticated()` already establish and verify the
+   session. Regression test:
+   `test_connect_succeeds_via_tickle_and_auth_status_only`. Grepped the
+   full active codebase for other `heartbeat()` call sites: one other
+   exists, in `legend/connectors/ibkr_smoke.py` — out of scope per the
+   standing "never touch `legend/`" rule, left untouched.
+
+2. **`submit_order()` POSTed to the wrong endpoint shape.** It wrapped
+   the order body as `{"orders": [{...}]}` and POSTed to the *singular*
+   `/iserver/account/{accountId}/order` path — IBKR's documented path for
+   *modifying* an existing order, not placing a new one. Live A/B
+   differential test (read-only, no `confirmed:true` sent): singular
+   endpoint rejected the wrapped body with a genuine 400 (`"conid or
+   conidex is required"`); the documented-correct combination — plural
+   `/iserver/account/{accountId}/orders` + the same wrapped body — returned
+   a valid, structurally identical confirmation question. Fix: changed the
+   endpoint in `IBKRAdapter.place_order()` from singular to plural; body-
+   wrapping logic was already correct and untouched. Regression test:
+   `test_submit_order_posts_wrapped_body_to_plural_orders_endpoint`.
+
+3. **`conid` was sent as a JSON string; IBKR's `/orders` POST body
+   requires a number.** `submit_order()` forwarded `conid` from
+   `order_request` with no type coercion. This codebase deliberately types
+   conid as a string everywhere else (`symbol_to_conid: dict[str, str]`,
+   GET-based endpoints) — correct there. But the `/orders` JSON body
+   specifically requires a number: live A/B test showed a string conid
+   rejected with `"orders request includes parameter with incorrect
+   type"`, an integer conid accepted. Fix: `int(conid)` at the one point
+   the value enters the JSON payload; no other type convention changed.
+   Regression test: `test_submit_order_sends_conid_as_int_not_string`.
+
+Each fix ran the full suite before moving to the next (591 → 691 → 692 →
+693 passed, always exactly baseline+1, zero regressions at any step) and
+was re-verified live against the real gateway before proceeding — a buy-
+path recheck and, per explicit instruction after fix #3, a **sell-path
+dry-test** (same instrument/size, `side="SELL"`, no `confirmed:true`) run
+specifically to catch a sell-specific defect *before* any capital was
+deployed, given the authorized sequence requires immediate liquidation
+with no position held beyond minimum confirmation time. The sell dry-test
+returned the same valid confirmation shape as the buy path — no
+sell-specific defect found, with the honest caveat that this can't fully
+prove behavior against a real held position, only the request shape/typing,
+since no shares were held at dry-test time.
+
+**With all three fixes verified, the real buy attempt was made — and was
+rejected by IBKR itself, not by this codebase:**
+
+```
+"BUY 0.2318 SPUS ARCA"
+No Trading Permission, Customer Ineligible; Ineligibility reasons:
+This product does not have a KID in English or in a language approved for
+your country. Retail clients can trade packaged retail products only if an
+appropriate KID is available.
+```
+
+A PRIIPs KID block: SPUS (US-domiciled) has no Key Information Document
+filed for UK distribution, so this UK IBKR account (`U24529019`, Meridian
+Wealth Limited, IB-UK) cannot be sold it as a retail/institutional
+product. The order never received a real order ID (`UNKNOWN` throughout)
+and was never filled — **no capital moved, nothing was liquidated.** This
+is not SPUS-specific: it is categorical for any US-domiciled ETF sold
+into a UK PRIIPs-governed account, later confirmed by clearing a UCITS
+alternative below.
+
+**Resolution — S023/S054 traded instrument revised, SPUS → ISUS
+(Hussain, 2026-07-31, ratified — supersedes Sections E and G):**
+
+- **New instrument:** ISUS (iShares MSCI USA Islamic UCITS ETF), GBP
+  share class, IBKR conid **59731455**, ISIN **IE00B296QM64**. Confirmed
+  via `/iserver/secdef/search` and cross-verified by searching IBKR
+  directly by the ISIN, which returned exactly ISUS (conid 59731455, GBP)
+  and its USD share class ISDU (conid 68489971) — no ambiguity.
+- **Live eligibility dry-test** (same read-only method used to catch the
+  SPUS block: build the order, POST it, do not send `confirmed:true`):
+  ISUS returned a normal "no market data" confirmation question, the same
+  shape every clean dry-test produced — **no PRIIPS_KID rejection.**
+  Ireland-domiciled (UCITS), it carries a compliant KID; SPUS does not.
+- **DISCLOSED LIMITATION, carried in this same entry, not a separate
+  footnote:** ISUS is more tech-concentrated than SPUS (~36-54%
+  technology sector depending on classification source; Microsoft alone
+  >12% of the fund). The S023 breadth-signal mismatch already on record
+  for SPUS (breadth computed on the full S&P 500 PIT universe while the
+  traded instrument excludes/over/underweights differently; 2022: SPUS
+  -22.75% vs S&P 500 -18.11%) applies to ISUS with at least equal, likely
+  **greater**, force — a broad advance driven by sectors ISUS
+  underweights could confirm the breadth signal while ISUS's own return
+  only partially reflects it. This caveat carries into S023's and S054's
+  eventual backtest write-ups verbatim, per instruction.
+- **EODHD coverage CONFIRMED live 2026-07-31** (`/api/eod/ISUS.LSE`):
+  3,674 daily bars, 2008-01-22 through 2026-08-03, `adjusted_close`
+  present throughout — re-queried with an explicit `2007-01-01` to
+  `2008-02-01` window to rule out a default-range artifact (returned only
+  the single 2008-01-22 row, confirming genuine earliest-data, not a
+  truncated default). **~18.5 years of history, but does NOT reach a 2007
+  start** — falls short by ~10 months. Reported exactly, not rounded
+  either direction.
+- **New finding, flagged not absorbed:** EODHD lists ISUS's currency as
+  **GBX (pence), not GBP** — `{'Code': 'ISUS', 'Exchange': 'LSE',
+  'Currency': 'GBX', 'Isin': 'IE00B296QM64'}` — consistent with the
+  pence-denominated live quote (~7650) also seen via IBKR. Any eventual
+  backtest/execution pipeline touching ISUS needs to handle this GBX/GBP
+  distinction explicitly (divide by 100), not assume EODHD prices are
+  already in GBP.
+- Section F (S096 basket — EFA/IEF/GSG/VNQ for S076/S207/MAF04/MAF05)
+  remains explicitly **OPEN** — this ISUS clearance does not extend to
+  those four legs; each needs its own UCITS-eligible substitute checked
+  separately, not assumed resolved by this entry.
+- Scorecard columns 27-39 updated for S023 (row 114) and S054 (row 102)
+  to reflect ISUS in place of SPUS, with the disclosed limitation carried
+  into Feasibility item 1; feasibility level unchanged (both remain Level
+  2 — the PIT-constituents engineering gap, not instrument choice, is the
+  floor). Full suite re-run clean after the write: 693 passed, 0 failed.
+
+**Status: open item #36 (IBKR probe trade) remains un-executed** — SPUS
+is confirmed structurally ineligible from this account; ISUS is
+eligibility-cleared but no trade has been attempted with it yet. The
+connector code itself is now demonstrably more correct than this morning
+(three real, live-verified bugs fixed), but the actual probe trade is a
+separate, still-open action.
+
+---
+
+## 25. S023 (Breadth Advance/Decline — Zweig Breadth Thrust) — first M13
+    candidate to reach a real, measured backtest verdict — logged 2026-08-05
+
+**Build.** Implemented once against Apex's real strategy interface, not a
+throwaway script: `adaptive_apex/alpha/breadth_thrust_v1.py`
+(`BreadthThrustModel`, a `BaseAlphaModel`), `adaptive_apex/replay/
+breadth_replay_adapter.py` (`ISUSBreadthReplayAdapter`,
+`BreadthAwareStrategyTester`, `build_backtest_cost_model`), a new
+`breadth_advance_pct` field on `DailyFeatures`/`DailyFeatureBuilder`, and
+a new interim ISUS/ibkr `CostSchedule` (`ISUS_IBKR_INTERIM_UNMEASURED`,
+`execution/cost_registry.py`). 4 new test files, 11 new tests, full suite
+593→707 across the build (never more than the day's own additions at any
+single step; final run 707/707, no regressions in existing strategies).
+
+**Params locked (Hussain, 2026-07-31):**
+- Entry: standard Zweig Breadth Thrust — 10-day EMA of Advances/(Advances+
+  Declines) across the S&P 500 (current 503-constituent list applied
+  retroactively; PIT constituents remain unbuilt, the same disclosed gap
+  as every other cross-sectional candidate this session). Fires long when
+  the EMA crosses from below 0.40 to above 0.615 within a 10-trading-day
+  window.
+- Traded instrument: ISUS (conid 59731455), per the S023/S054 revision (§23).
+- Cost: ISUS/ibkr interim schedule, 5bps commission + 20bps spread
+  placeholder = 25bps/side, 50bps round trip — explicitly unmeasured
+  (Decision 2).
+
+**Not locked by Hussain — my own engineering choice, flagged explicitly:**
+exit mechanics. Nothing in the spec, gate notes, or any decision this
+session specifies stop/target/horizon for the post-thrust long. Gate 13
+passes this candidate as "bounded (single-entry, not a stop/target
+number)". Chose stop_bps=800, target_bps=1200, horizon_days=90 — the same
+author-discretion convention `trend_breakout_v1`/`mean_reversion_v2`
+already use for these three fields. **The backtest result below tests
+"Zweig entry + these exit choices" as a package, not the entry signal in
+isolation** — a different exit choice would move the numbers.
+
+**Real data used, not synthetic:** ISUS daily OHLCV 2015-01-02 to
+2026-08-04 (EODHD `ISUS.LSE`, GBX→GBP conversion applied); S&P 500 daily
+advance/decline breadth computed from all 503 current constituents' real
+EODHD daily closes, 2015-01-05 to 2026-08-03 (503/503 tickers, zero
+fetch failures). Both under `data/backtests/s023/` with their own README
+documenting provenance and the PIT-constituent limitation.
+
+**New finding during the build (real, not anticipated going in): the
+Kernel's EQS/tradeability gate structurally blocks ISUS regardless of
+alpha quality.** `EQS = 100 - spread_bps × 2.2`, gate requires `EQS >= 65`
+(`config/system.yaml gates.execution_quality.eqs_trade_min`) — the
+maximum spread that clears it is ~15.9bps, but ISUS's own cost schedule
+(Decision 2, grounded in this session's directly-observed illiquidity —
+empty bid/ask, orders sitting unfilled for minutes, §23/24) assumes
+20bps. This threshold was evidently calibrated for Kraken's tight crypto
+spreads, not equity/ETF microstructure. Confirmed by running the real
+"gated" pipeline path, not inferred.
+
+**Backtest result — ran BOTH `StrategyTester` modes for a documented
+reason:**
+
+- **"gated" (the real kernel/economics path): 0 closed trades.** Blocked
+  by `EQS_BLOCK` on every candidate day, exactly per the finding above —
+  not a statement about S023's edge, a statement about this pipeline's
+  crypto-tuned tradeability threshold never being satisfiable by ISUS's
+  own disclosed spread.
+- **"shadow_alpha" (real costs, kernel/EQS bypassed — the tester's own
+  documented "research diagnostics" mode, the real signal-quality read
+  given the above): 16 closed trades, 2015-2026.**
+  - Win rate 93.75% (15/16), profit factor 39.3, total net PnL 15,784bps,
+    avg net PnL/trade 986.5bps, avg realistic edge-to-cost 3.98-4.16 on
+    winners (clears the pipeline's own `min_edge_to_cost=3.5` threshold),
+    max drawdown 412bps.
+  - 14/16 exits by TAKE_PROFIT (full 1200bps target), 2/16 by TIME_EXIT
+    (90-day horizon): one modest +178.6bps (2023-08-30 entry), one real
+    loss of -412.2bps (2022-09-12 entry — a false-recovery signal into
+    the continuing 2022 decline, the kind of failure this candidate would
+    be expected to have).
+  - Entries: 2015-07-14, 2015-09-16, 2015-10-05, 2015-10-07, 2015-10-09,
+    2015-12-23, 2015-12-29, 2018-02-15, 2018-02-26, 2018-11-07, 2019-01-08,
+    2019-02-06, 2020-10-05, 2022-09-12, 2023-08-30, 2025-04-24.
+  - Note: the well-known March-April 2020 COVID V-recovery does NOT
+    register as a trade here — the breadth low (ratio ~0.014-0.016,
+    mid-March) and the EMA's crossing above 0.615 (mid-April) are more
+    than 10 trading days apart in this real, honestly-computed series, so
+    the strict Zweig window rule correctly excludes it. Not a bug — a
+    genuine window-sensitivity finding worth knowing about, since that
+    episode is often informally cited as a textbook thrust elsewhere.
+
+**Verdict: PROVISIONAL PROMOTE of the entry signal — explicitly NOT a
+promotion to deploy real capital on ISUS via this account, which this
+session's own live evidence argues against.** The signal shows a large,
+statistically-interesting edge in this backtest (93.75% win rate, ~986bps
+avg net edge against ~50bps assumed costs). But:
+1. n=16 over 11 years is a small sample — one realized loss is not enough
+   to calibrate real downside risk.
+2. The 50bps round-trip cost is an explicitly UNMEASURED assumption
+   (Decision 2) — no real fill has ever confirmed it (both probe trades
+   this session self-cancelled with zero fill, §23/24).
+3. PIT-constituent gap: current 503-name S&P 500 applied retroactively,
+   not true historical membership.
+4. Exit mechanics (stop/target/horizon) were my own engineering choice,
+   not locked — this result is a joint test of the entry signal AND those
+   choices, not the entry signal alone.
+5. Most materially: as CURRENTLY CONFIGURED, this pipeline's own EQS gate
+   means the "gated" (real, capital-facing) path produces zero trades for
+   ISUS regardless of signal quality — and independent of that gate, this
+   session's own two live attempts on ISUS both sat unfilled for minutes
+   before self-cancelling, the same thin-liquidity behavior the 20bps
+   spread assumption tries to price in. A backtest's idealized fill model
+   cannot see that friction. Whatever the paper edge, this specific
+   instrument/venue pairing has not yet demonstrated it can actually be
+   traded at all.
+
+Item #36 (the ISUS probe trade) and the EQS-threshold question both
+remain open, separate governance/engineering calls — not resolved or
+silently worked around by this entry.
+
+**Addendum, 2026-08-05 — caveat 5 (partially) resolved, not a rewrite of
+the original entry.** §26 retired the Kernel's EQS/tradeability gate.
+Re-ran this exact backtest post-removal: **"gated" mode now produces the
+same 16 trades as "shadow_alpha", not zero.** The "structurally blocked
+in gated mode regardless of signal quality" half of caveat 5 above is
+resolved and should not be read as still current — economics alone now
+correctly admits these trades through the real, capital-facing path.
+
+This does **not** upgrade S023 to a clean promote. The rest of caveat 5
+stands unchanged: this account has twice failed to get a real fill on
+ISUS at all (both probe attempts self-cancelled with zero fill), and a
+backtest's idealized fill model still can't see that friction. Caveats
+1-4 (n=16 sample, unmeasured 50bps cost assumption, PIT-constituent
+approximation, exit mechanics as an engineering choice rather than a
+locked parameter) are likewise untouched by the EQS removal. Verdict
+remains PROVISIONAL PROMOTE of the entry signal, not a promotion to
+deploy real capital — one blocking reason removed, the others still open.
+
+---
+
+## 26. EQS/tradeability gate retired, consolidated on the economics engine's
+    existing cost-to-edge ratio — logged 2026-08-05
+
+Followed the S023 backtest's own finding (§25): the Kernel's EQS gate
+(`eqs_trade_min=65`, `EQS = 100 - spread_bps*2.2`, max tradeable spread
+~15.9bps) blocked ISUS regardless of alpha quality, while the economics
+engine's own `edge_to_cost`/`realistic_edge_to_cost` check (already
+`min_edge_to_cost=3.5` on the realism-adjusted figure) would have passed
+the same trades cleanly (3.90-4.16). Investigated before building, same
+discipline as every other shared-code change this session.
+
+**Investigation (Step 1)**: `AlphaForecast.gross_edge_bps` already carries
+a real edge magnitude (not a probability — `confidence` is the separate,
+correctly-distinct field); `CostEstimate.round_trip_cost_bps` already
+resolved before the kernel runs. Found the threshold duplicated in THREE
+independent places — `features/execution.py::ExecutionFeatureBuilder`,
+`runtime/kernel.py::Kernel`, and `research/historical_features.py::
+HistoricalFeatureBuilder` (calibration-only, not the live gated path) —
+and found `config/system.yaml`'s entire `gates.execution_quality` block
+(`eqs_trade_min`, `eqs_market_min`, `spread_bps_hard_block/soft/soft2`)
+is **never actually read by any code** — the real enforcement was
+`Kernel.__init__`'s hardcoded `eqs_trade_min: float = 65.0` default, with
+the config value coincidentally matching it.
+
+**Backward-compatibility investigation (Step 2a), empirically verified
+against real historical data, not assumed**: ran the current (EQS-active)
+Kernel through `trend_breakout_v1` and `mean_reversion_v2` against real
+BTC daily data (`data/BTCUSDT_1d_full.csv`, 3,180 bars, 2017-2026).
+`EQS_BLOCK`/`TRADEABILITY_BLOCK` fired **zero times** for either strategy
+— every NO_TRADE was `NO_LONG_DIRECTION`, `REALISTIC_EDGE_TO_COST_TOO_LOW`,
+or `CONFIDENCE_TOO_LOW`. EQS was never actually load-bearing for the two
+pre-existing strategies (same root cause as ISUS's original false-pass:
+`ReplayFeatureEnricher` defaults `spread_bps` to 5.0 when an event
+doesn't supply one, and neither strategy's replay path ever did). Clean
+result — no discrepancy, stop condition not triggered. Cost-incorporation
+check: economics correctly prices ISUS's real 20bps spread (registered on
+the schedule); Kraken's registered schedule prices spread at 0.0
+(pre-existing, already-disclosed gap, `_KRAKEN_STATED_GAPS` — not created
+or worsened by this change).
+
+**Data-validity finding (Step 2b), confirmed with a concrete reproducible
+case**: `ExecutionFeatureBuilder` has no bounds/finiteness check on
+`spread_bps` — `spread_bps=-5.0` produces `eqs=111`, clipped to `100.0`,
+a clean pass; malformed input reads MORE favorably, not less. Logged as
+vault open item #39 (not #38 — that number was already in use for the
+IBKR market-data-subscription item, logged 2026-08-01; used the next free
+number rather than overwrite). **Deliberately not fixed here** — separate
+code path, separate change, per this project's own verification
+discipline.
+
+**Removal (Step 3)**: `Kernel.decide()` (`runtime/kernel.py`) no longer
+reads `features.execution.tradeability_ok`/`.eqs` — the two lines
+removed outright, `eqs_trade_min` removed from `Kernel.__init__` entirely
+(not deprecated-and-ignored). `ExecutionFeatureBuilder`/`ExecutionFeatures`
+left computing `eqs`/`tradeability_ok` as informational-only fields
+(cheap, still useful for diagnostics; removing them would have broken
+several existing test fixtures for no behavioral gain).
+`research/historical_features.py` untouched — confirmed already outside
+the live gated path, nothing to retire there. 5 new regression tests
+(`tests/test_kernel_eqs_retirement.py`): wide-spread/high-edge now clears
+(the actual behavior change), tight-spread/low-edge still blocks (proves
+economics remains the operative gate), wide-spread/low-edge still blocks
+via economics not EQS, tight-spread/high-edge unaffected (the case EQS
+was never blocking), and `eqs_trade_min` confirmed genuinely removed from
+`Kernel.__init__`'s signature. Full suite 707→712, zero regressions.
+Re-ran S023's backtest post-removal: "gated" mode now matches
+"shadow_alpha" exactly (16/16 trades) — economics alone now correctly
+lets S023's already-qualifying trades through, the intended effect.
+
+---
+
+## 27. Open items #25 and #26 closed — the full 244-row R/V audit §18's
+    Module 1 line deferred — logged 2026-08-05
+
+**Appends to §18 — the Module 1 lines above are not edited in place**,
+same convention §19 set for the Module 3 line. §18's corrected Module 1
+entry (2026-07-29) states plainly: *"**V deferred to open item #26**, to
+be recomputed once together with #25's tie-handling fix."* This section
+is the evidence that deferral is now discharged.
+
+**#25 (R tie-handling contradicts its own pre-registered rule).** The
+item required a *"full 244-row audit before any of the untouched rows' R
+values are relied on for a real backtest decision."* That audit has now
+run: `python tools/scorecard_rank.py` (read-only verify mode) reports
+**"244 rows checked; 0 disagree with the pre-registered rules."**
+
+Spot-checked all 8 tied pairs the item named individually. Seven now
+share an averaged R exactly as R1's header comment specifies:
+
+| Pair | Raw | R (both) |
+|---|---|---|
+| S086 / S088 | 0.571 | 0.81 |
+| S089 / S085 | 0.530 | 0.36 |
+| S217 / S065 | 0.408 | 0.53 |
+| S043 / S190 | 0.379 | 0.76 |
+| S021 / S199 | 0.286 | 0.38 |
+| S211 / S155 | 0.448 | 0.76 |
+| MAF02 / S168 | 0.441 | 0.70 |
+
+The eighth, **S260 / S157** (both raw 0.305), now shows *different* R
+values — 0.14 and 0.22 — and this is correct, not a surviving defect.
+The two rows no longer share a ranking arena: S260's family reaches the
+`FAMILY_FLOOR` (n=8) and ranks within-family, while S157's falls back to
+the global arena. Averaged-rank ties are defined *within* an arena; two
+rows in different arenas are not tied for ranking purposes. This is a
+downstream consequence of this session's own family reclassifications
+(M13 Sections D/G — S123 and S054), and `verify()` reports no
+disagreement for either row, which is the check that would have caught it
+had the arena split been wrong.
+
+**#26 (V stale across all 244 rows).** Resolved in exactly the sequence
+the item itself demanded — *"recompute V once, after the tie-handling
+audit, not before"* — because the recompute happened only after the audit
+above passed. `tools/scorecard_rank.py --write` recomputed R, V, U and
+the dissent shadow together in one pass (211 of 244 rows corrected; the
+run and its cause are logged at §21's addendum, where it was caught as a
+test regression rather than performed speculatively). Post-write
+verification is the same clean 244/0 result. Wave-1 membership (top 20 by
+V) was re-checked after the recompute and is unchanged.
+
+Both items are marked **☑ Resolved** in the vault register
+(`05-build/open-items.md`), with this evidence cited there rather than
+only in conversation.
+
+**Scope note, stated rather than assumed:** this closes the *ranking
+integrity* question — R and V now provably follow their own
+pre-registered rules. It does not upgrade what any V value means for
+capital: no wave-1 candidate has yet been tested against §6's KC1–KC5,
+which remain (per §16's twice-corrected finding) the sole governing
+kill-criteria authority for any tested candidate.
+
+---
+
+## 28. S023 vs §6's KC1–KC5 — the first candidate ever run against the
+    ratified kill criteria. KC1–KC3 PASS; KC4 and KC5 NOT EVALUATED
+    — logged 2026-08-05
+
+**This supersedes §25's ad-hoc "PROVISIONAL PROMOTE" framing as the
+governing verdict**, and closes the gap §27 named: until now no wave-1
+candidate had ever been run against §6 at all. §25's own measurements
+(win rate, profit factor, edge-to-cost) stand as recorded — they were
+real — but they were never the criteria this programme pre-registered.
+
+**Method.** New module `adaptive_apex/strategy_testing/kill_criteria.py`
+(9 named tests). It does **not** re-run or re-implement S023: it consumes
+the closed-trade ledger the real pipeline already produced (compliance →
+features → alpha → cost registry → economics → kernel) and converts it
+into the daily equity curve KC1–KC3 are written against — §11's "no
+re-implementation in throwaway scripts" left intact. `equity_curve_tester.py`
+was **not** reused: its own docstring says it is *"NOT the right tool for
+trade-by-trade entry/exit strategies"*, and S023 holds positions across
+many bars after entry, which that module's bar-by-bar direction model
+cannot represent.
+
+Cash leg 0% while flat, per §2's stated convention. Cost carried exactly
+once, via the tester's own cost-inclusive fill prices.
+
+**Validator asset: ISUS**, the traded instrument (§23's revision).
+Comparator: buy-and-hold ISUS over the identical window — asset, window
+and data source held fixed, only the allocation rule varies. Note ISUS is
+**not** contaminated the way §3 rules BTC was for v4: the Zweig Breadth
+Thrust is an externally published indicator with fixed thresholds
+(0.40/0.615), not a rule eyeballed from this asset's own chart.
+
+**Result — 2015-01-05 to 2026-08-03, 2,859 bars, 16 trades, 10.0% time in
+market:**
+
+| | Candidate (net of cost) | Buy-and-hold ISUS |
+|---|---|---|
+| Total return | **+344.69%** | +258.56% |
+| Max drawdown | **9.53%** | 24.48% |
+| Return / MaxDD | **36.16** | 10.56 |
+
+| Criterion | Threshold (§6) | Measured | Verdict |
+|---|---|---|---|
+| **KC1** | ≥ 1.25× comparator's return-per-maxDD | **3.423×** | **PASS** |
+| **KC2** | ≥ 50% of comparator's net total return | **1.333×** | **PASS** |
+| **KC3** | survive removing largest drawdown-avoidance episode | 36.16 → **27.34** vs B&H 10.56 | **PASS** |
+| **KC4** | KC1 margin survives deflation for cumulative idea count | — | **NOT EVALUATED** |
+| **KC5** | clears KC1 on majority of qualifying cross-asset validators | — | **NOT EVALUATED** |
+
+KC3's removed episode: bars 131–172 (42 bars, B&H −6.2%) — forced long
+through it, and the edge survives comfortably.
+
+**Verified independently rather than trusted.** Three checks, all clean:
+(a) the equity curve's total return reproduces the ledger's own compounded
+`net_pnl_bps` to 1e-6 — the curve invents no return; (b) B&H matches the
+raw first/last close exactly; (c) the 24.48% B&H max drawdown is
+identifiably the Feb–Apr 2020 COVID crash, not a data artifact — and
+2022's milder 10.47% is explained by ISUS being GBP-denominated while
+sterling fell against the dollar that year, cushioning a GBP investor.
+
+**Three caveats stated plainly, because a formal PASS carries more weight
+than §25's provisional language did:**
+
+1. **The exit mechanics that produce this result were my engineering
+   choice, not pre-registered.** Target 1200bps, stop 800bps, horizon 90d
+   (§25 flagged this). 14 of 16 exits are take-profits at exactly that
+   target, so the target dominates the return. Verified they were fixed
+   before the first backtest ran and never adjusted afterwards (single
+   write, no subsequent edit) — so this is **not** post-hoc optimisation,
+   and §9's ban is not breached. But KC1–KC3 test "Zweig entry + these
+   exits" as a package, not the entry rule alone.
+2. **Return-per-maxDD structurally favours low-exposure strategies.** At
+   10% time in market, maxDD is mechanically small. §6 chose this metric
+   deliberately for a long/cash allocation shape and S023 is that shape,
+   so it is being applied exactly as written — but the 3.42× margin should
+   be read with that property understood, not as 3.42× the risk-adjusted
+   skill.
+3. **The 50bps round-trip cost remains unmeasured** (interim ISUS
+   schedule), and this account has still never achieved a real fill on
+   ISUS (§23/§24). Both untouched by this result.
+
+**KC4 is now decisive, not moot — and it cannot be computed as specified.**
+A real KC1 margin exists (3.423×), so KC4's deflation has something to act
+on. But §6 says only that the margin "must survive deflation for the
+number of ideas tried so far" without naming a deflation function. The
+vault's FIX4 §3.1 does govern deflation programme-wide (`k_eff`,
+cumulative, monotonic, never reset) — but expresses it in Sharpe /
+t-statistic space, while KC1's margin is a return-per-maxDD ratio. **No
+bridge between the two is specified in §6, in FIX4, or anywhere in the
+vault.** Not invented here — surfaced, exactly as S267's missing ATR
+multiplier and S054's stress-indicator set were.
+
+For the record, §7's ledger stands at **4 consumed comparisons** (v1, v2,
+v3, the SMA-50 BTC diagnostic; v4 consumes none per §15's ratified
+treatment). S023 would be the 5th.
+
+**KC5 is now live work rather than hypothetical**, since Phase 1 passed.
+§8's Phase 2 was written for crypto ("the remaining qualifying coins");
+what constitutes a qualifying cross-asset validator set for an
+equity-breadth strategy is undefined and is a design decision, not an
+engineering one.
+
+**Status: S023 PASSES Phase 1 (KC1–KC3). It is NOT promoted** — two of
+five pre-registered criteria remain unevaluated, one of them blocked on a
+specification gap only the operator can close.
+
+---
+
+## 29. Open item #37's cost discrepancy explained — Kraken's taker fee
+    genuinely doubled between the two measurements. Neither was wrong;
+    the registry's 40bps is now stale — logged 2026-08-05
+
+Item #37 named an unchecked candidate cause for the 40bps-vs-80bps
+disagreement: *"Kraken's 30-day-volume fee tier may have shifted between
+the two measurement dates — not checked."* Checked now, read-only, no
+capital deployed: Kraken's private `TradeVolume` and `TradesHistory`
+endpoints, queried live 2026-08-05.
+
+**Every BTC-USD fill this account has ever made, dated:**
+
+| Date (UTC) | Pair | Side | Order type | Notional | Realized fee |
+|---|---|---|---|---|---|
+| 2026-06-01 17:45 | XXBTZUSD | buy | **market** | $7.16 | **40.01 bps** |
+| 2026-06-01 17:54 | XXBTZUSD | sell | **market** | $7.16 | **40.00 bps** |
+| 2026-07-31 18:56 | XXBTZUSD | buy | **market** | $13.48 | **80.00 bps** |
+| 2026-07-31 18:56 | XXBTZUSD | sell | **market** | $13.48 | **80.00 bps** |
+
+**Both pairs of fills are `ordertype=market` — both taker, same pair,
+same trivial size. The fee doubled.**
+
+Kraken's live fee schedule for this account today:
+
+```
+fees.XXBTZUSD       fee 0.8000  minfee 0.0500  maxfee 0.8000   <- TAKER
+fees_maker.XXBTZUSD fee 0.4000  minfee 0.0000  maxfee 0.4000   <- MAKER
+30-day volume: $26.96    tiervolume: 0.00000    nextvolume: $2,500
+```
+
+**Answer to #37: neither measurement was wrong. Both were correct on
+their own date.** The 2026-06-01 fills really were charged 40bps; the
+2026-07-31 fills really were charged 80bps; and the venue's own API now
+reports 80bps as the current taker rate. The disagreement is a real
+change in the world, not a measurement or pipeline defect.
+
+**The tier hypothesis the item proposed is ruled out**, on evidence
+rather than assertion: the account sits at the **bottom** tier now
+(`tiervolume: 0.00000`, `maxfee: 0.8000` — 0.80% *is* the worst rate
+available), and improving one tier requires $2,500 of 30-day volume. This
+account's entire lifetime trade history totals under $100 of notional, so
+it cannot have occupied a better-than-bottom tier on 2026-06-01 either.
+Fee tiers only improve with volume; they cannot explain a fee that
+*doubled*. The remaining explanation consistent with the evidence is that
+**Kraken changed its published fee schedule** for this account/pair
+between the two dates.
+
+**A near-miss worth recording, because it would have produced a
+confident wrong answer.** The current *maker* rate (0.4000) is exactly
+the old *taker* rate (40bps), which makes "the original measurement
+mislabelled a maker fee as taker" look like an elegant explanation — it
+was the hypothesis forming here before the fills were pulled. The fill
+records refute it outright: both 2026-06-01 legs are `ordertype=market`,
+i.e. genuinely taker. Checking the actual fills rather than stopping at
+the fee schedule is what caught it.
+
+**Consequence: `cost_registry.py`'s `KRAKEN_BTC_USD_SPOT_TAKER` schedule
+(commission_bps=40.0) is now STALE and understates real taker cost by
+exactly 2×**, per the venue's own live API. This is R-002's shape —
+a registered cost figure contradicted by the venue — and it is the one
+thing #37 exists to prevent. **Not changed unilaterally**: raising it to
+80bps also requires `config/system.yaml`'s `round_trip_cost_bps: 80.0`
+(the duplicated second source R-002 warns about) to move to 160.0, and
+re-prices every Kraken-denominated backtest. Recommended, and put to the
+operator rather than applied.
+
+**Impact check, so the recommendation can be judged:** no recorded verdict
+reverses. S023's KC1–KC3 result (§28) prices against the ISUS schedule,
+not Kraken — untouched. `trend_breakout_v1`'s recorded MEASURED NULL
+RESULT and `mean_reversion_v2` were already null; doubling cost only
+deepens a null, never revives it.
+
+**Separate, smaller provenance defect found in the same pull, flagged not
+fixed:** `cost_registry.py`'s constant is named
+`KRAKEN_BTC_USD_MEASURED_2026_05_31` and sets the schedule's
+`effective_from`/`recorded_at` to 2026-05-31 — but **no BTC-USD trade
+occurred on that date.** The only 2026-05-31 fill was a USDT/USD limit
+sell; the BTC measurement fills are both dated **2026-06-01**. The
+schedule is misdated by one day. Immaterial to any number, but it is a
+provenance claim that the venue's own record contradicts, so it is
+recorded rather than quietly corrected.
+
+---
+
+## 30. #37's 80bps update APPLIED — bitemporally, not as an overwrite
+    — logged 2026-08-05
+
+Operator ratified the recommendation in §29. Applied, with one deliberate
+departure from the literal instruction, stated here rather than buried:
+
+**The 40bps figure was NOT overwritten.** §29 established that both
+measurements were correct on their own date. Overwriting 40 → 80 in place
+would have made every already-recorded June 2026 decision re-price at a
+cost it did not pay — a cost figure that does not match what actually
+happened, which is R-002's own defect shape and precisely what this
+registry's rule 2 exists to prevent (*"every lookup carries a date... it
+returns the fee that applied then"*). So the change is modelled the way
+the registry was built to model it:
+
+| Schedule | Version | Effective | commission_bps |
+|---|---|---|---|
+| `KRAKEN_BTC_USD_SPOT_TAKER` | 1 | 2026-05-31 → 2026-07-31 | 40.0 |
+| `KRAKEN_BTC_USD_SPOT_TAKER` | 2 | 2026-07-31 → open | **80.0** |
+
+Verified resolution across the boundary — no gap, no overlap (`effective_to`
+exclusive, `effective_from` inclusive):
+
+```
+2026-06-15 -> v1   40.0 bps/side ( 80.0 round trip)
+2026-07-30 -> v1   40.0 bps/side ( 80.0 round trip)
+2026-07-31 -> v2   80.0 bps/side (160.0 round trip)
+2026-08-05 -> v2   80.0 bps/side (160.0 round trip)
+```
+
+`config/system.yaml`'s `round_trip_cost_bps` updated **80.0 → 160.0**, and
+both cost sources now agree on the current figure (160.0 each) — R-002's
+invariant intact.
+
+**A real structural limitation this exposed, made explicit rather than
+left implicit.** `config/system.yaml`'s `round_trip_cost_bps` is a single
+**undated scalar**, while the registry is bitemporal. Now that the fee has
+actually changed once, that scalar can only ever match the *current*
+schedule — it structurally cannot express "80 before 2026-07-31, 160
+after". A June-dated decision therefore resolves to 80 round trip while
+the config constant reads 160, and **that divergence is the registry being
+right and the scalar being date-blind, not a resurgence of R-002.** Pinned
+by a named test (`test_the_undated_config_scalar_cannot_match_a_superseded_
+schedule`) so it stays visible; if the config scalar is ever made
+date-aware, that test should start failing and be retired deliberately.
+
+**5 new tests** (734 total, from 731, zero regressions): the boundary-date
+resolution across the fee change, the non-overlap guard (`CostRegistry`
+raises on overlapping schedules — *"a registry defect, not a tie to
+break"*), the R-002 same-number invariant re-pinned to a current-dated
+event, and the undated-scalar limitation above. Notably
+`test_t3_identical_arguments_return_identical_results` — which asserts
+40.0 at `AS_OF = 2026-06-15` — **passed untouched throughout**, which is
+the clearest confirmation that historical pricing was preserved rather
+than silently rewritten.
+
+**No recorded verdict reverses**, as predicted in §29 and re-confirmed
+after the change: S023's KC1–KC3 pass (§28) prices against the ISUS
+schedule, not Kraken; `trend_breakout_v1`'s MEASURED NULL RESULT and
+`mean_reversion_v2` were already null, and higher cost only deepens a
+null.
+
+The one-day provenance misdating flagged at the end of §29
+(`KRAKEN_BTC_USD_MEASURED_2026_05_31` vs actual fills on 2026-06-01) is
+**still not corrected** — deliberately. Moving v1's `effective_from`
+would change the answer for any lookup dated 2026-05-31, which is a
+behaviour change nobody asked for. It is now recorded in the schedule's
+own `stated_gaps`, so it surfaces on every estimate that carries it
+rather than living only in this log.
+
+---
+
+## 31. Open item #1 (Sharia authority) formally DEFERRED with a disclosed
+    limitation — explicitly not closed — logged 2026-08-05
+
+Closing #1 was requested, considered, and **refused**, then deferred
+instead at the operator's direction. Recording both the refusal and the
+reasoning, because the refusal is the substantive part.
+
+**Why it could not be closed.** The item's own Owner column reads
+*"External — cannot be self-appointed."* Marking it resolved would not
+appoint anyone; it would make the register assert something the code
+actively contradicts:
+
+- `EligibilityRegistry.g1_ready()` returns `False` while **any** record
+  carries `ruling_authority=None` — and all three do (BTC-USD/kraken,
+  SPUS/ibkr, ISUS/ibkr).
+- `register()` raises `RegistryMisuse` on any `APPROVED` claim without a
+  named authority.
+- `test_production_registry_g1_is_unpassable` asserts this deliberately;
+  its own docstring says *"This is deliberate (DR02 S1), not a gap to
+  close here."*
+
+That is the same defect class this programme keeps catching — item #34's
+*"an owner-signed rule silently contradicted by the values recorded"* —
+and precisely what the milestone plan's M14 entry warns against in
+advance: *"report this limitation explicitly rather than silently
+substitute the interim DR02 scaffolding for a ruling it was never meant
+to be."*
+
+**What deferral means concretely.** Proceeds: backtests, KC evaluation,
+Stage-1 scenario work, and — per M14's own text — even a full Stage-1
+gate run, which *"can still execute and score everything except claim
+Sharia conformance with a real ruling behind it."* Does not proceed: G1,
+purification, Stage 0 exit, any `APPROVED` eligibility status, and any
+Sharia-conformance claim.
+
+**The limitation is mechanically disclosed, not merely documented** —
+which is what makes deferral honest rather than convenient. Verified
+live against the production registry:
+
+```
+g1_ready() -> False
+  blocker: 3 of 3 records carry no ruling authority — the register is interim
+
+resolve(BTC-USD/kraken) exclusions:
+  - no Sharia authority appointed — this record is interim and cannot support G1
+```
+
+Every record answers with that exclusion attached; none can read as
+`APPROVED`. **One real gap was found and closed while checking this:** the
+pre-existing E10 test pinned the disclosure only on a *test* fixture
+registry, not on `build_default_registry()` — the one the pipeline
+actually uses and the one a gate run would report from. Added
+`test_open_item_1_deferral_is_safe_only_while_production_discloses_it`,
+which walks every production record and asserts the disclosure is present
+and the status is not `APPROVED`. If that test ever fails, the deferral
+has stopped being honest. 735 tests, zero regressions.
+
+**To actually close #1:** a named authority, a date, and a scope. Then
+`ruling_authority` gets set on the interim records, each record is
+re-assessed for CONDITIONAL → APPROVED (**the authority's call, not
+engineering's**), and `g1_ready()`'s tests are updated to the new truth.
+Until then the item stays open in substance, whatever its label.
+
+---
+
+## 32. IBKR session keepalive added, and the ISUS probe trade FILLED —
+    the first real equity execution on this account (open item #36)
+    — logged 2026-08-05
+
+### The keepalive, and why it came first
+
+Three consecutive live attempts had failed. Diagnosing the third showed
+the iserver session is **not durable**: it reported `authenticated: true`
+immediately after a gateway restart and `authenticated: false` a few
+minutes later, with `POST /iserver/reauthenticate` returning `"triggered"`
+without reviving it — only a fresh browser login restored it.
+
+Root cause: `/tickle` is the documented keepalive, and the adapter called
+it **exactly once**, in `connect()`, then never again. Nothing held the
+session open. Notably the `heartbeat()` method removed earlier this day
+(§26's fix) was almost certainly intended as this keepalive — it was just
+pointed at `/iserver/heartbeat`, which does not exist. Removing it was
+still correct (it 404'd and blocked `connect()` outright), but it explains
+why nothing was holding the session: the intent existed, the endpoint
+never did.
+
+**This was treated as a precondition for the trade, not a follow-up**, on
+a safety argument: the authorized sequence is buy → confirm fill →
+immediately sell, and a session lapsing *between* a filled buy and its
+liquidating sell would strand a real open position with no working
+connection to close it — strictly worse than the stalls already seen.
+
+Added `IBKRAdapter.keepalive()` (tickles only once the interval has
+elapsed; cheap to call every poll iteration), `seconds_since_tickle()`,
+and on the wrapper `LiveIBKRAdapter.keepalive()` plus `is_session_live()`
+— the latter because *keeping a live session alive* and *resurrecting a
+dead one* are different things, and that distinction is what all three
+failures turned on. The clock is injected, so interval logic is
+deterministic and the 10 new tests never sleep. Two of my own errors were
+caught by those tests (an off-by-one in expected tickle count, and an
+assertion written to read after the loop's final advance); both are
+corrected with the reasoning left in place.
+
+### The trade
+
+Pre-flight, as instructed, before submitting anything: a fresh snapshot
+showed a genuine two-sided quote — **bid 7674 × 23, ask 7686 × 365** —
+materially unlike the two prior attempts, where both sides were empty
+strings. Proceeded.
+
+Routed through the real compliance path (`EligibilityRegistry` →
+`ShariaComplianceGate` → `submit_order()`) and the corrected connector.
+Compliance returned `allowed=True, reason='OK'` against ISUS's CONDITIONAL
+interim record.
+
+| Leg | Order ID | Result |
+|---|---|---|
+| BUY 1 share MKT | `561153232` | **Filled @ 7681.00 GBX**, confirmed t+5s |
+| SELL 1 share MKT | `561153233` | **Filled @ 7668.00 GBX**, confirmed t+5s |
+
+Both legs confirmed by a *real* fill (`cum_fill` moved to 1.0 with an
+average price returned), not merely `PreSubmitted` — the distinction the
+instruction specifically required after the earlier attempts sat at
+`PreSubmitted` indefinitely.
+
+**Position confirmed FLAT.** Authoritative from IBKR's own ledger, not
+inferred: cash £5,000.00 → **£4,993.87**, `stockmarketvalue: 0.0`,
+`position: 0.0`, `realizedpnl: -6.13`.
+
+### Realized cost — and why the headline number must NOT be used
+
+```
+Notional (1 share @ 7681 GBX)  : £76.81
+Realized all-in loss           : £6.13   -> 798 bps round trip (399 bps/side)
+  price legs (7681 -> 7668)    : £0.13   ->  16.9 bps round trip (8.5 bps/side)
+  implied commission (residual): £6.00   -> £3.00/side = 391 bps/side
+```
+
+Commission is not itemised by the Client Portal API, so the split is
+arithmetic — but it lands on **exactly £3.00 per side**, which is
+precisely IBKR's published UK minimum that Decision 2 already cited
+(*"£3 flat under £6,000 / 0.05% above"*). That is a clean confirmation of
+the commission **model**, not a coincidence.
+
+**798 bps round trip is a fixed-fee artifact of a £77 trade, not ISUS's
+cost.** The same £3/side scales as:
+
+| Notional | Commission |
+|---|---|
+| £1,000 | 30.0 bps/side |
+| **£6,000** | **5.0 bps/side** |
+| £10,000 | 3.0 bps/side |
+| £50,000 | 0.6 bps/side |
+
+At £6,000 it is 5.0 bps/side — **exactly** the figure Decision 2 registered
+on the reasoning that it "converges to 5bps at realistic size". The
+interim schedule's commission assumption is therefore confirmed correct
+for realistic size by this measurement rather than contradicted by it.
+
+Spread came in **better** than assumed: ~8.5 bps/side realized against the
+schedule's conservative 20 bps/side placeholder.
+
+**So this measurement does NOT replace the interim ~25 bps/side ISUS
+schedule, and the schedule is left untouched.** It is n=1, at a size where
+the minimum-fee floor dominates — the same distortion already logged for
+Kraken's own small measurements. What it *does* establish, and this is the
+transferable part: the commission structure is a **£3 flat fee**, not a
+percentage, and the schedule currently models commission as flat bps —
+which is only right at one notional.
+
+**Recommendation, not applied:** `CostSchedule` already has a
+`commission_flat_usd` field that `price()` amortises correctly over size
+(`flat_bps = commission_flat_usd / size_usd * 10_000`). Modelling ISUS's
+£3 as a flat fee rather than 5 fixed bps would make its cost correct at
+*every* size instead of only at £6,000. Blocking detail worth naming: that
+field and `size_usd` are USD-denominated while ISUS trades in GBP — the
+registry has no currency dimension, so this needs a decision, not a quiet
+edit.
+
+### Status
+
+Open item #36 is **substantially advanced but not closed here.** Its own
+text asks for *"a real IBKR account, real fills, at whatever tier/commission
+structure is actually used"* — that now exists, and the commission
+structure is known. Whether one £77 fill constitutes a *measured equity
+cost schedule* is a judgment call, and the honest answer is that the
+commission model is measured while the spread component rests on a single
+observation. Left open pending that call and, ideally, one
+realistically-sized fill.
+
+---
+
+## 33. §18's Module 3 line SIGNED — scope ruled to the EODHD reading,
+    CSI deferral recorded — logged 2026-08-05
+
+**Ruling (Hussain, 2026-08-05): the EODHD-verified scope satisfies
+"Module 3 complete". CSI Data / S049's deferral is recorded, not counted
+as met.** §18's checkbox is signed accordingly — by appending a
+superseding `[x]` line beneath the original, the same convention the
+Module 1 pair already established in that block, rather than editing the
+unchecked line in place.
+
+This closes the question §19 raised and expressly declined to answer:
+
+> *"Read as 'the 11 non-commodity wave-1 rows have a verified data
+> source' — the condition this build's stated scope actually needs — it
+> is met as of this entry. Read as 'every vendor in the original
+> handover, including CSI' — it is not, and won't be while CSI stays
+> deferred. Whether that satisfies §18's 'no backtest... until the last
+> two are signed' gate for the non-commodity rows specifically is a
+> programme-status call, not an engineering one — surfaced here, not
+> decided here."*
+
+**The first reading governs.** Evidence is §19's live sample-pull
+verification against real returned data (Lehman through the actual 2008
+collapse, J.C. Penney, Apple across its 4:1 split with `adjusted_close`
+continuous) — presented there for human determination, which this ruling
+supplies.
+
+**What this signature does NOT cover, stated so it cannot be read
+broadly later:** CSI Data remains deferred. S049 (Copper/Gold Ratio
+Macro) is not data-ready and is not made so by this ruling. Any future
+claim that "Module 3 is complete" means the EODHD scope only.
+
+**Freeze-block status after this signature.** §18's two outstanding
+lines were Module 1 and Module 3. Module 1 was signed 2026-07-29 (in its
+corrected form, with V deferred to open item #26 — since **resolved**,
+see §27). Module 3 is signed here. **Both are now signed**, so §18's
+condition — *"No backtest of any library candidate begins until the last
+two are signed"* — is satisfied going forward, and the programme status
+of **AWAITING DATA INFRASTRUCTURE** set in §18 no longer holds.
+
+**Sequencing point recorded rather than glossed:** S023's backtest
+(§25/§28) ran *before* this signature, i.e. while §18's Module 3 line
+was still unchecked. The evidence S023 produced is unaffected — it was
+directed work, run against real data through the real pipeline, and the
+data source it used is precisely the EODHD scope this ruling now
+confirms as sufficient. But the freeze block's own precondition was not
+formally signed at the time the backtest began, and the order in which
+those two things happened is recorded here rather than left for someone
+auditing the sequence later to discover. This is a governance-sequencing
+note, not a finding against the result.
+
+**Still open before M13 can close:** the final KC1–KC5 verdict. KC1–KC3
+PASS (§28); KC4 and KC5 remain unevaluated, KC4 blocked on an unspecified
+deflation function and KC5 on an undefined equity validator set. §18's
+freeze block is now fully signed, but the milestone's Definition of Done
+requires both a signed freeze block *and* a final verdict.
+
+---
+
+## 34. FINAL VERDICT — S023's Phase-1 result is the recorded outcome.
+    NOT PROMOTED. Milestone 13 closes — logged 2026-08-05
+
+**Ruling (Hussain, 2026-08-05): S023's Phase-1 result IS the recorded
+outcome.** M13's Definition of Done — *"a dated, signed freeze block and
+a final KC1–KC5 verdict, recorded either way"* — is satisfied: the freeze
+block was signed at §33, and this is the verdict.
+
+### The verdict
+
+**S023 (Breadth Advance/Decline — Zweig Breadth Thrust): NOT PROMOTED.**
+
+| Criterion | Bar (§6) | Measured | Verdict |
+|---|---|---|---|
+| KC1 | ≥ 1.25× comparator return-per-maxDD | **3.423×** | **PASS** |
+| KC2 | ≥ 50% of comparator net total return | **1.333×** | **PASS** |
+| KC3 | survives removing largest drawdown-avoidance episode | 27.34 vs 10.56 | **PASS** |
+| KC4 | KC1 margin survives deflation for §7's ledger count | — | **NOT EVALUATED** |
+| KC5 | clears KC1 on a majority of qualifying cross-asset validators | — | **NOT EVALUATED** |
+
+Measured on ISUS, 2015-01-05 → 2026-08-03, 2,859 bars, 16 trades, 10.0%
+time in market: candidate +344.69% return / 9.53% maxDD / 36.16
+return-per-maxDD against buy-and-hold ISUS +258.56% / 24.48% / 10.56.
+Full method, verification and caveats at §28.
+
+**Not promoted, and the reasoning is not "it failed".** It cleared every
+criterion that was actually evaluable. It is not promoted because **two
+of five pre-registered criteria could not be evaluated at all** — and §6
+is explicit that clearing only the naive bar is a FAIL (KC4's own
+wording). A candidate that has passed 3 of 5 has not passed §6. Promotion
+on a partial verdict would be precisely the restatement-after-the-fact
+that §46.11 warns of and that §9 bans.
+
+### Why KC4 and KC5 were not evaluated
+
+Neither is an engineering gap and neither was skipped for convenience.
+Both are bars written without a method:
+
+- **KC4** requires the KC1 margin to *"survive deflation for the number
+  of ideas tried so far"* but names no deflation function. FIX4 §3.1
+  governs deflation programme-wide via cumulative `k_eff`, but in
+  Sharpe/t-statistic space, while KC1's margin is a return-per-maxDD
+  ratio. **No bridge is specified in §6, in FIX4, or anywhere in the
+  vault.** Inventing one would have manufactured a pass or a fail out of
+  a choice nobody registered. For the record, §7's ledger stands at 4
+  consumed comparisons (v1, v2, v3, the SMA-50 BTC diagnostic; v4
+  consumes none per §15's ratified treatment); S023 would be the 5th.
+- **KC5** requires clearing KC1 on *"a majority of qualifying
+  crash-inclusive assets"*, but "qualifying" was defined for the crypto
+  phase (§8's *"remaining qualifying coins"*). S023 trades ISUS, an
+  equity ETF. No equity validator set exists.
+
+Both remain open and are the first thing any future candidate hits.
+
+### What this outcome is worth
+
+Per the milestone plan, *"a killed v4 is exactly as valid an outcome as a
+promoted one"* and §46.1's framing that *"a run that correctly refuses to
+trade is a PASS"*. This is that shape of result. Concretely, M13
+produced:
+
+- The first candidate ever built against the real strategy interface and
+  run through the real pipeline end to end — compliance → features →
+  alpha → cost registry → economics → kernel.
+- The first candidate ever measured against §6 at all.
+- A real, verified measurement (§28) that survives three independent
+  cross-checks.
+- Two specification gaps (KC4, KC5) surfaced as *blocking* rather than
+  papered over — which is the mechanism working, since a candidate that
+  looked good was the thing that exposed them.
+
+### Caveats carried forward, not discharged by this ruling
+
+Recorded at §25/§28 and unchanged: the exit mechanics (1200bps target,
+800bps stop, 90d horizon) were an engineering choice, not pre-registered
+— verified fixed before the first run and never adjusted after, so §9 is
+not breached, but KC1–KC3 test entry-plus-those-exits as a package.
+Return-per-maxDD structurally favours a strategy in the market 10% of the
+time. The 50bps cost is an unmeasured interim figure. PIT constituents
+are approximated by the current S&P 500 list applied retroactively. And
+this account has never achieved a fill on ISUS at a realistically-sized
+trade.
+
+**S023 is not killed either.** It is recorded as **not promoted, with
+KC4/KC5 outstanding** — available to complete if those two are ever
+defined, without re-running Phase 1.
