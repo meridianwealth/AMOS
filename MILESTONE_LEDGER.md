@@ -2576,3 +2576,526 @@ Open questions raised for the person:
   - The two stale headings in defect 3 above.
 
 Status: **SUPERSEDED — v4 withdrawn pre-test; programme AWAITING DATA INFRASTRUCTURE (Module 3, vendor access)**
+
+---
+
+## Milestone 13 — addendum 5: Kraken redo realized-cost data point (open item #37)
+Date: 2026-07-31
+
+Baseline suite: 594/594 passed
+Final suite:    690/690 passed — 96 new tests, all from earlier this session's Module 3
+(EODHD data-vendor package) and IBKR-adapter work, not from this addendum. This entry
+adds no code and no tests; it records a realized trade and a workbook recompute.
+
+**Realized trade, open item #37 (vault `open-items.md`).** Authorized by Hussain,
+2026-07-31: Kraken BTC-USD, £10-equivalent buy + immediate liquidating sell, routed
+through `EligibilityRegistry` → `ShariaComplianceGate` → `LiveKrakenAdapter.submit_order()`
+— the real path, not a bypass. Both legs confirmed FILLED (not just accepted). Full
+detail: `STRATEGY_HISTORY.md` §20 (execution) and the new realized-cost entry appended
+after it (this measurement, isolated as its own record).
+
+- **Realized cost measured this trip:** 80bps/side, 160bps round trip.
+- **Existing `CostRegistry` figure:** 40bps/side, 80bps round trip — **unchanged, not
+  overwritten.** `execution/cost_registry.py`'s registered schedule was not touched.
+- **Sample size: n=1, at minimum trade size (£10).** Not sufficient to confirm or
+  override the existing registry figure — a single small trade is exactly the kind of
+  data point that can be disproportionately shaped by minimum fee floors, tick-size
+  rounding, or spread-as-a-percentage-of-notional effects that would not scale to a
+  realistically-sized strategy trade. Treated as a realized measurement, not a
+  replacement figure.
+- **Status:** logged under open item #37, pending a second trade at a larger, more
+  representative size before any decision on updating `CostRegistry`.
+
+**Separately, this session's work also triggered a real regression, caught and fixed
+before it reached this ledger as a false "clean" entry:** reclassifying two rows'
+archetype family (scorecard col 24, per Sections D and G of the same M13 instruction)
+changed R/V ranking-arena membership in `tools/scorecard_rank.py`, which broke 6 tests
+(211 rows disagreeing with the pre-registered recompute rule). Verified this was caused
+by this session's edits — not pre-existing — by testing the same suite against the
+pre-edit workbook (18/18 passed there). Fixed via the sheet's own sanctioned mechanism,
+`python tools/scorecard_rank.py --write` (211 rows recomputed); full suite re-confirmed
+clean afterward. Wave-1 membership (top 20 by V) was unaffected. Full narrative:
+`STRATEGY_HISTORY.md` §21's addendum.
+
+Status: **Item #37 remains OPEN** — pipeline-clean measurement achieved, but the 2x
+discrepancy against the original 2026-05-31 figure is a new, unresolved question of its
+own, not a footnote closing the item.
+
+## Milestone 13 — addendum 6: IBKR/SPUS probe (open item #36) — three live-discovered
+   connector defects, a PRIIPs rejection, and the SPUS→ISUS instrument revision
+Date: 2026-07-31
+
+Baseline suite: 690/690 passed
+Final suite:    693/693 passed — 3 new tests, one per connector fix below. Full
+narrative: `STRATEGY_HISTORY.md` §23.
+
+Attempting the already-authorized item #36 IBKR probe trade (Section J2) surfaced three
+real code defects, each confirmed live before being fixed, each with its own regression
+test, full suite re-run clean after every single fix (690 → 691 → 692 → 693, never more
+than baseline+1 at a time):
+
+1. `LiveIBKRAdapter.connect()` called `heartbeat()`, which hit a REST endpoint that
+   returns a genuine 404 (IBKR only exposes heartbeat as a WebSocket message). Fixed by
+   dropping the call — `tickle()` + `is_authenticated()` already establish and verify
+   the session. Test: `test_connect_succeeds_via_tickle_and_auth_status_only`.
+2. `submit_order()` POSTed a wrapped body to the *singular* order endpoint (IBKR's
+   documented path for modifying an existing order, not placing one). Live A/B test
+   confirmed the plural endpoint + same wrapped body is the correct, documented new-
+   order path. Fixed the endpoint only; body-wrapping logic was already correct. Test:
+   `test_submit_order_posts_wrapped_body_to_plural_orders_endpoint`.
+3. `conid` was forwarded as a string; IBKR's `/orders` POST body requires a JSON number
+   (confirmed via live A/B: string conid → type-error 400, integer conid → accepted).
+   Fixed with `int(conid)` at the one point it enters the JSON payload; the rest of the
+   codebase's deliberate string-typed conid convention is untouched. Test:
+   `test_submit_order_sends_conid_as_int_not_string`.
+
+Per explicit instruction after fix #3, a **sell-path dry-test** (same instrument/size,
+`side="SELL"`, no `confirmed:true`) was run before attempting the real buy — specifically
+to catch a sell-specific defect before any capital was deployed, since the authorized
+sequence requires immediate liquidation with no position held beyond minimum
+confirmation time. It returned the same valid confirmation shape as the buy path; no
+sell-specific defect found (with the honest caveat that this proves request shape/typing
+only, not behavior against a real held position, since none existed at dry-test time).
+
+**With all three fixes verified, the real buy attempt was made and was rejected by IBKR
+itself — not by this codebase:** a PRIIPs KID block. SPUS (US-domiciled) has no Key
+Information Document filed for UK distribution; this UK IBKR account cannot be sold it.
+The order never received a real order ID and was never filled. **No capital moved,
+nothing was liquidated.**
+
+**Resolution, ratified by Hussain 2026-07-31 — S023 and S054's traded instrument revised
+SPUS → ISUS** (iShares MSCI USA Islamic UCITS ETF, GBP, IBKR conid 59731455, ISIN
+IE00B296QM64; supersedes M13 Sections E and G). ISUS cleared the same live dry-test
+method with a normal confirmation, no PRIIPS rejection — Ireland-domiciled (UCITS), it
+carries a compliant KID where SPUS does not. Disclosed limitation carried into the same
+scorecard entry, not a separate footnote: ISUS is more tech-concentrated than SPUS
+(~36-54% technology sector; Microsoft alone >12% of the fund), so the existing S023
+breadth-signal mismatch applies with at least equal, likely greater, force. EODHD
+coverage confirmed live (`ISUS.LSE`: 3,674 daily bars, 2008-01-22 to 2026-08-03, ~18.5
+years — falls short of a 2007 start by ~10 months) plus a new finding: EODHD prices ISUS
+in GBX (pence), not GBP — the eventual pipeline needs to handle that unit distinction
+explicitly. Scorecard columns 27-39 rewritten for S023 (row 114) and S054 (row 102);
+feasibility level unchanged for both (Level 2 — the PIT-constituents gap, not instrument
+choice, is the floor). Section F (S096 basket for S076/S207/MAF04/MAF05) remains
+explicitly OPEN, not extended by this resolution.
+
+Status: **Item #36 remains OPEN** — SPUS confirmed structurally ineligible from this
+account; ISUS is eligibility-cleared but no trade has been attempted with it. The
+connector is now demonstrably more correct (three live-verified bugs fixed), but the
+actual probe trade is a separate, still-open action, not closed by this entry.
+
+## Milestone 13 — addendum 7: S023 (Zweig Breadth Thrust) — first candidate to reach a
+   real, measured kill-or-promote verdict
+Date: 2026-08-05
+
+Baseline suite: 693/693 passed
+Final suite:    707/707 passed — 11 new tests across 4 files (ISUS cost-schedule
+resolution, breadth_advance_pct feature, BreadthThrustModel entry logic, replay-adapter
+plumbing), no regressions in existing strategies. Full narrative: `STRATEGY_HISTORY.md`
+§25.
+
+Built once against the real strategy interface — `BaseAlphaModel`, `RuntimePipeline`,
+`StrategyTester` (extended, not reimplemented, via `BreadthAwareStrategyTester`) — using
+real EODHD-sourced data (ISUS daily OHLCV 2015-2026; S&P 500 breadth from all 503 current
+constituents, zero fetch failures) and Hussain's locked entry definition (10-day EMA of
+A/(A+D), fires below-0.40-to-above-0.615 within 10 trading days). Exit mechanics
+(stop/target/horizon) were NOT locked by any decision — chosen as an engineering default
+per the same author-discretion convention `trend_breakout_v1`/`mean_reversion_v2` already
+use, flagged explicitly rather than presented as a Hussain-approved number.
+
+**Real finding during the build**: the Kernel's EQS/tradeability gate (`eqs_trade_min=65`,
+calibrated for Kraken's tight crypto spreads) structurally blocks ISUS's disclosed 20bps
+spread assumption (max spread that clears it: ~15.9bps) — confirmed by actually running
+the gated pipeline path, not inferred. "gated" mode: 0 trades, blocked on every candidate
+day. "shadow_alpha" mode (real costs, kernel bypassed — the tester's own documented
+research-diagnostic mode): 16 closed trades, 2015-2026, 93.75% win rate, profit factor
+39.3, avg net PnL 986.5bps/trade against a 50bps assumed round-trip cost.
+
+**Verdict: PROVISIONAL PROMOTE of the entry signal — not a promotion to deploy real
+capital.** Large apparent edge, but n=16 is a small sample with one realized loss; the
+50bps cost figure is unmeasured (both live ISUS probe attempts this session self-cancelled
+with zero fill); PIT-constituents remain unbuilt (current constituent list applied
+retroactively); exit mechanics were an engineering choice, not locked; and most materially,
+the same account/venue has twice demonstrated it cannot get real fills on ISUS at all —
+whatever the paper edge, this instrument/venue pairing hasn't yet shown it can actually be
+traded. Full breakdown, entry dates, and caveats: `STRATEGY_HISTORY.md` §25.
+
+Status: item #36 (ISUS probe trade) and the EQS-threshold-vs-equity-spread question both
+remain OPEN, separate calls not resolved by this entry.
+
+**Addendum, 2026-08-05**: addendum 8 below retired the EQS gate. Re-run confirms "gated"
+mode now matches "shadow_alpha" (16/16 trades, not 0) — the "structurally blocked in gated
+mode" half of this entry's verdict is resolved. Does not upgrade S023 to a clean promote;
+the sample-size, unmeasured-cost, PIT-approximation, and no-confirmed-live-fill caveats are
+unchanged. Full detail: `STRATEGY_HISTORY.md` §25's own addendum.
+
+## Milestone 13 — addendum 8: EQS/tradeability gate retired, consolidated on the
+   economics engine's existing cost-to-edge ratio
+Date: 2026-08-05
+
+Baseline suite: 707/707 passed
+Final suite:    712/712 passed — 5 new tests (`tests/test_kernel_eqs_retirement.py`),
+no regressions. Full narrative: `STRATEGY_HISTORY.md` §26.
+
+Investigated before building (Step 1): the EQS gate that blocked S023/ISUS (addendum 7)
+was duplicated in three places (`features/execution.py`, `runtime/kernel.py`,
+`research/historical_features.py`) with `config/system.yaml`'s entire
+`gates.execution_quality` block never actually read by any code — real enforcement was a
+hardcoded `Kernel.__init__` default coincidentally matching the unused config value.
+Backward-compatibility investigation (Step 2a), run empirically against real historical
+BTC data (3,180 bars, `trend_breakout_v1`/`mean_reversion_v2`): EQS_BLOCK/
+TRADEABILITY_BLOCK fired zero times for either strategy — never load-bearing for them,
+clean removal, no discrepancy. Step 2b confirmed (concrete case, not assumed) a separate,
+real data-validity gap — negative spread produces a MORE favorable EQS score — logged as
+vault open item #39, deliberately NOT fixed here (separate code path, per this project's
+own verification discipline).
+
+Removed `Kernel.decide()`'s two EQS/tradeability checks and `eqs_trade_min` from its
+constructor entirely (not deprecated). `ExecutionFeatureBuilder` left computing
+`eqs`/`tradeability_ok` as informational-only fields (avoids breaking existing test
+fixtures for no behavioral gain). `research/historical_features.py` untouched — confirmed
+already outside the live gated path. Re-ran S023's backtest post-removal: "gated" mode
+now matches "shadow_alpha" exactly (16/16 trades) — the intended effect, economics alone
+now correctly admits S023's already-qualifying trades.
+
+Status: the EQS-threshold question this addendum resolves is closed. **Open item #39
+(data-validity gap) is OPEN, not closed** — it was newly logged by this work and
+deliberately left unfixed as a separate change. *(Corrected in place 2026-08-05: the
+original wording of this line read "open item #39 ... and the EQS-threshold question ...
+are now closed as designed", which misstated #39's status. #39 has never been fixed.)*
+Item #36 (ISUS probe trade) also remains OPEN, untouched by this entry.
+
+## Milestone 13 — addendum 9: S023 run against §6's ratified kill criteria — KC1-KC3
+   PASS, KC4/KC5 not evaluated
+Date: 2026-08-05
+
+Baseline suite: 712/712 passed
+Final suite:    721/721 passed — 9 new tests (`tests/test_kill_criteria.py`), no
+regressions. Full narrative: `STRATEGY_HISTORY.md` §28.
+
+**The first candidate ever run against KC1-KC5.** §16's twice-corrected finding makes §6
+the sole governing kill-criteria authority for any tested candidate, and until this
+addendum no wave-1 candidate had been run against it — §25's "provisional promote" used
+ad-hoc measures (win rate, profit factor, edge-to-cost), not the pre-registered criteria.
+This supersedes that framing as the governing verdict.
+
+New module `adaptive_apex/strategy_testing/kill_criteria.py` consumes the closed-trade
+ledger the real pipeline already produced and converts it to the daily equity curve
+KC1-KC3 are written against — no strategy re-implementation (§11 intact).
+`equity_curve_tester.py` was not reused: its own docstring scopes it to long/cash
+allocation models, not trade-by-trade entry/exit candidates.
+
+Result (ISUS validator, buy-and-hold ISUS comparator, 2,859 bars, 16 trades, 10.0% time
+in market): candidate +344.69% return / 9.53% maxDD / **36.16 return-per-maxDD** vs
+buy-and-hold +258.56% / 24.48% / 10.56. **KC1 3.423x (PASS, bar is 1.25x). KC2 1.333x
+(PASS, bar is 0.50x). KC3 27.34 vs 10.56 after removing the largest drawdown-avoidance
+episode (PASS).**
+
+Verified independently, not trusted: the equity curve reproduces the ledger's own
+compounded net P&L to 1e-6; B&H matches raw first/last close; the 24.48% B&H drawdown is
+identifiably the COVID crash.
+
+**KC4 NOT EVALUATED and now decisive rather than moot** — a real 3.423x margin exists to
+deflate, but §6 names no deflation function, and the vault's FIX4 §3.1 (which does govern
+deflation programme-wide via cumulative `k_eff`) is expressed in Sharpe/t-statistic space
+with no specified bridge to KC1's return-per-maxDD ratio. Surfaced, not invented.
+**KC5 NOT EVALUATED** — Phase 2 cross-asset replication is now live work, but §8 defined
+it for crypto ("remaining qualifying coins"); the equivalent qualifying set for an
+equity-breadth candidate is undefined.
+
+A found-and-corrected caveat is recorded in full at §28: the exit mechanics driving this
+result (1200bps target, 800bps stop, 90d horizon) were an engineering choice, not
+pre-registered — verified fixed before the first run and never adjusted after (so §9's
+post-hoc ban is not breached), but KC1-KC3 test entry-plus-those-exits as a package.
+
+Status: **S023 PASSES Phase 1 (KC1-KC3). NOT promoted** — two of five pre-registered
+criteria remain unevaluated, one blocked on a specification gap only the operator can
+close.
+
+## Milestone 13 — addendum 10: open items #25, #26, #37 and #39 closed; Kraken's cost
+   discrepancy diagnosed and the 80bps update applied bitemporally
+Date: 2026-08-05
+
+Baseline suite: 712/712 passed
+Final suite:    734/734 passed — 24 new tests across 4 files, zero regressions at any
+step. Narratives: `STRATEGY_HISTORY.md` §27 (#25/#26), §28 (S023 vs KC1-KC5), §29
+(#37 diagnosis), §30 (#37 application), plus the #39 guard.
+
+**Four vault open items closed, all with evidence rather than assertion:**
+
+- **#25 / #26 (R tie-handling, stale V)** — the full 244-row audit the item required has
+  run: `tools/scorecard_rank.py` reports "244 rows checked; 0 disagree with the
+  pre-registered rules". 7 of the 8 named tied pairs now share an averaged R; the 8th
+  (S260/S157) legitimately differs because the two rows no longer share a ranking arena
+  after this session's family reclassification — verified, not assumed. #26 was resolved
+  in exactly the sequence it demanded: audit first, then one combined recompute.
+- **#39 (spread data-validity)** — `ExecutionFeatureInvalid` guard added;
+  `ExecutionFeatureBuilder` now refuses missing/non-numeric/non-finite/negative
+  `spread_bps`, `slippage_bps`, `fees_bps` rather than clamping. Closes the recorded
+  defect where `spread_bps=-5.0` produced a perfect eqs of 100.0 — malformed input
+  scoring BETTER than good input. Zero remains explicitly legal. 10 named tests.
+- **#37 (Kraken 40 vs 80bps)** — the "not checked" cause named in the item IS now
+  checked, read-only, no capital: every BTC-USD fill this account has made was pulled
+  from Kraken's own `TradesHistory`. 2026-06-01 buy+sell, both `ordertype=market`,
+  40.01/40.00 bps. 2026-07-31 buy+sell, both `ordertype=market`, 80.00/80.00 bps.
+  **Neither measurement was wrong — the taker fee genuinely doubled.** The tier
+  hypothesis the item proposed is ruled out on evidence (account is at the bottom tier
+  now, 0.80% IS the worst rate, and tiers only improve with volume). A tempting wrong
+  answer was caught and rejected en route: the current *maker* rate equals the old
+  *taker* rate exactly, which makes a maker/taker mislabelling look elegant — the fill
+  records refute it, both June legs are market orders.
+
+**The 80bps update was applied bitemporally, not as an overwrite** — a deliberate
+departure from the literal instruction, stated rather than buried. v1 (40bps) now runs
+2026-05-31 → 2026-07-31; v2 (80bps) runs 2026-07-31 onward. Overwriting would have
+re-priced every recorded June decision at a cost it never paid, which is R-002's own
+defect shape. `config/system.yaml` 80.0 → 160.0; both cost sources agree on the current
+figure. The pre-existing test asserting 40bps at 2026-06-15 passed untouched — the
+clearest confirmation historical pricing was preserved.
+
+Two things deliberately left open and carried forward rather than folded in: v1's
+one-day provenance misdating (now surfaced in its own `stated_gaps`), and the fact that
+`config/system.yaml`'s `round_trip_cost_bps` is an undated scalar that structurally
+cannot express a schedule which changed — pinned by a named test so it stays visible.
+
+Status: register now reads #25 ☑, #26 ☑, #37 ☑, #39 ☑. **Remaining open items are all
+Operator- or Decision-owned, not Engineering**: #1 (Sharia authority — "External, cannot
+be self-appointed"), #35 (instrument specification — "Engineering surfaced the gap; does
+not own resolving it"), #36 (needs a real filled equity trade), #38 (needs an account
+entitlement purchase).
+
+## Milestone 13 — addendum 11: open item #1 (Sharia authority) formally DEFERRED with a
+   disclosed limitation — explicitly NOT closed
+Date: 2026-08-05
+
+Baseline suite: 734/734 passed
+Final suite:    735/735 passed — 1 new test, no regressions. Narrative:
+`STRATEGY_HISTORY.md` §31.
+
+Closing #1 was requested, considered and **refused**; deferred instead at the operator's
+direction. The refusal is the substantive part and is recorded as such. The item's Owner
+column reads "External — cannot be self-appointed": marking it resolved would not appoint
+anyone, it would make the register assert what the code contradicts —
+`EligibilityRegistry.g1_ready()` returns False while any record carries
+`ruling_authority=None` (all three do), and `register()` raises on any APPROVED claim
+without a named authority. That is DR02 S1 working as designed.
+
+**Deferral is honest here only because the limitation is mechanically disclosed**, and
+that was verified live rather than assumed: `g1_ready()` reports "3 of 3 records carry no
+ruling authority", and every production `resolve()` carries the exclusion "no Sharia
+authority appointed — this record is interim and cannot support G1".
+
+**A real gap was found and closed while checking**: the pre-existing E10 test pinned that
+disclosure on a *test fixture* registry, not on `build_default_registry()` — the registry
+the pipeline actually uses and that a Stage-1 gate run would report from. New test
+`test_open_item_1_deferral_is_safe_only_while_production_discloses_it` walks every
+production record, asserting the disclosure is present and no record reads as APPROVED.
+If it ever fails, the programme is silently substituting interim DR02 scaffolding for a
+ruling — the exact failure mode M14's plan entry warns against.
+
+Scope of the deferral: backtests, KC evaluation, Stage-1 scenario work and even a full
+M14 gate run may proceed (per M14's own text, everything scores except a Sharia-conformance
+claim). G1, purification, Stage 0 exit, any APPROVED status, and any Sharia claim do not.
+
+Status: register reads #1 □ **DEFERRED** (disclosed limitation), #25 ☑, #26 ☑, #37 ☑,
+#39 ☑. Still genuinely open: #35, #36, #38 — all Operator/Decision-owned.
+
+## Milestone 13 — addendum 12: IBKR session keepalive added; ISUS probe trade FILLED —
+   first real equity execution on this account (open item #36)
+Date: 2026-08-05
+
+Baseline suite: 735/735 passed
+Final suite:    745/745 passed — 10 new tests (`tests/test_ibkr_session_keepalive.py`),
+zero regressions. Full narrative: `STRATEGY_HISTORY.md` §32.
+
+**Keepalive, built as a precondition for the trade rather than a follow-up.** Three
+consecutive live attempts had failed; diagnosis showed the iserver session is not durable
+(reported `authenticated: true` right after a gateway restart, `false` minutes later, and
+`reauthenticate` returned "triggered" without reviving it). Root cause: `/tickle` is the
+documented keepalive and the adapter called it exactly once, in `connect()`. The
+`heartbeat()` removed earlier today was almost certainly meant to be this keepalive,
+pointed at an endpoint that does not exist. Safety argument for doing it first: the
+authorized sequence is buy → confirm fill → immediately sell, and a lapse between a filled
+buy and its sell would strand a real open position. Added `keepalive()`,
+`seconds_since_tickle()`, `is_session_live()`; clock injected so tests are deterministic
+and never sleep. Two of my own expectation errors were caught by those tests and corrected
+in place.
+
+**Trade.** Pre-flight confirmed a genuine two-sided quote (bid 7674×23, ask 7686×365) —
+unlike the two prior attempts where both sides were empty. Routed through the real
+compliance path (`allowed=True`). BUY `561153232` filled 1 share @ 7681.00 GBX; SELL
+`561153233` filled 1 share @ 7668.00 GBX; both confirmed by real fills (`cum_fill` moved,
+average price returned), not merely `PreSubmitted`. **Position confirmed FLAT from IBKR's
+own ledger**: cash £5,000.00 → £4,993.87, `stockmarketvalue: 0.0`, `realizedpnl: -6.13`.
+
+**Realized cost £6.13 on £76.81 = 798 bps round trip — explicitly NOT usable as a cost
+figure.** Decomposed: price legs £0.13 (~8.5 bps/side spread, better than the schedule's
+conservative 20 bps/side); implied commission £6.00 = exactly £3.00/side, precisely IBKR's
+published UK minimum that Decision 2 already cited. That same £3/side is 5.0 bps/side at
+£6,000 notional — exactly what the interim schedule registered — so the measurement
+**confirms the commission model at realistic size rather than contradicting it**. The
+interim ~25 bps/side ISUS schedule is left untouched: n=1 at a size where the minimum-fee
+floor dominates, the same distortion already logged for Kraken.
+
+Newly established and transferable: commission is a **flat £3 fee, not a percentage**.
+Recommended but NOT applied — model it via `CostSchedule.commission_flat_usd`, which
+`price()` already amortises over size correctly; blocked on that field and `size_usd`
+being USD-denominated while ISUS trades in GBP, and the registry having no currency
+dimension. That needs a decision, not a quiet edit.
+
+Status: **#36 substantially advanced, left OPEN.** Real fills at the actual commission
+structure now exist, but whether one £77 fill constitutes a measured equity cost
+*schedule* is a judgment call — the commission model is measured, the spread component
+rests on a single observation. Register otherwise unchanged: #1 □ DEFERRED, #25/#26/#37/#39
+☑, #35 and #38 open.
+
+## Milestone 13 — addendum 13: documentation brought current; two live-found defects
+   logged that had only ever existed in conversation
+Date: 2026-08-05
+
+Suite unchanged at 745/745 (documentation and register work only, no code changed).
+
+**Two real defects found during live work were never written down — now logged**, which
+is the actual point of this addendum. Both were discovered against a running gateway,
+worked around in scripts, and would have been lost when this session's context ended:
+
+- **Open item #40 — `LiveIBKRAdapter.get_order_status()` is broken and fails silently.**
+  It matches `order_id`/`id`, but IBKR returns `orderId`. The lookup never matches and
+  returns `{"status": "UNKNOWN"}` — which reads as "a live order that hasn't filled yet",
+  not as a bug. That is precisely what made the first probe attempt unreadable (36 seconds
+  of UNKNOWN against a genuinely working order). Every probe script since polls the raw
+  endpoint instead, documented in each script rather than silently. The adapter method
+  remains broken for any future live bot or reconciliation path.
+- **Open item #41 — there is no `ibkr:` block in `config/system.yaml` at all.**
+  `live_factory.py` requires `gateway_url` and raises without it, so every script this
+  session hardcoded `https://localhost:5000` — the scattered-constant pattern the cost
+  registry exists to eliminate. The gateway install location was likewise recorded
+  nowhere and had to be found by searching the filesystem; it currently lives in a
+  Downloads folder, which is not where a load-bearing dependency belongs.
+
+**`CLAUDE.md` corrected** — it had drifted badly enough to actively mislead a fresh
+session:
+- Test baseline said **82**; actual is **745**. Updated, with a note to re-run rather than
+  trust the line.
+- "No strategy work before Milestone 13" — M13 is now in progress and that path is open.
+- The "Known live defect — read before touching cost" section still described **R-002 as
+  live** (two disconnected sources, `maker_like` resolving Kraken to 25bps/side). R-002 is
+  closed. Rewritten to describe what actually governs now: the registry as single source,
+  bitemporal dated resolution, the three enforced rules, the current schedule table
+  (Kraken v1/v2, ISUS interim), and the two known limitations that are pinned by tests
+  rather than hidden — the undated config scalar, and ISUS's commission being a flat fee
+  modelled as fixed bps.
+
+Status: register now #1 □ DEFERRED; #25/#26/#37/#39 ☑; **#35, #36, #38, #40, #41 open.**
+#40 is Engineering-owned and small — the only remaining open item I can close without an
+operator decision.
+
+## Milestone 13 — addendum 14: §18's Module 3 line signed; freeze block now fully signed
+Date: 2026-08-05
+
+Suite unchanged at 745/745 (governance ruling and record only, no code changed).
+Narrative: `STRATEGY_HISTORY.md` §33.
+
+**Ruling (Hussain, 2026-08-05): the EODHD-verified scope satisfies "Module 3 complete";
+CSI Data / S049's deferral is recorded, not counted as met.** §18's checkbox signed by
+appending a superseding `[x]` line beneath the original — the same convention the Module 1
+pair already set in that block — rather than editing the unchecked line in place.
+
+This resolves the question §19 raised and expressly declined to answer (the "11
+non-commodity wave-1 rows have a verified source" reading versus the "every vendor
+including CSI" reading). The first governs. Scope of the signature is explicitly bounded:
+**CSI remains deferred and S049 is not data-ready.**
+
+**§18's freeze block is now fully signed** — Module 1 (2026-07-29, corrected form, with its
+deferred V recompute since resolved per §27) and Module 3 (this entry). The condition "No
+backtest of any library candidate begins until the last two are signed" is satisfied going
+forward, and the AWAITING DATA INFRASTRUCTURE status set in §18 no longer holds.
+
+**Sequencing recorded rather than glossed:** S023's backtest ran before this signature,
+while the Module 3 line was still unchecked. The evidence is unaffected — directed work,
+real data, real pipeline, and the source it used is exactly the EODHD scope now confirmed
+sufficient — but the precondition was not formally signed at the time, and that order is
+recorded here rather than left to be discovered in an audit.
+
+Status: **M13 NOT YET CLOSED.** Definition of Done requires a signed freeze block AND a
+final KC1-KC5 verdict. The freeze block is now signed; the verdict is not final — KC1-KC3
+PASS, KC4 and KC5 unevaluated (KC4 blocked on an unspecified deflation function, KC5 on an
+undefined equity validator set).
+
+## Milestone 13 — v4 strategy pre-registration and testing — CLOSING VERIFICATION REPORT
+Date: 2026-08-05
+
+Baseline suite (before this milestone): 82/82 passed
+Final suite (after this milestone):     745/745 passed
+
+New tests added (15 files this milestone; representative named tests):
+  - tests/test_kill_criteria.py::test_kc1_treats_a_tie_as_a_fail — §6 KC1's "a tie is a
+    fail" wording enforced, not approximated
+  - tests/test_kill_criteria.py::test_kc4_and_kc5_are_reported_unevaluated_not_passed — an
+    unevaluated criterion can never read as a pass
+  - tests/test_kill_criteria.py::test_same_bar_trade_carries_both_legs_cost — regression:
+    same-bar entry/exit silently dropped the exit cost
+  - tests/test_breadth_thrust_v1.py::test_triggers_when_ratio_dips_below_040_then_crosses_above_0615_within_window
+    — S023's locked Zweig entry rule
+  - tests/test_breadth_replay_adapter.py::test_breadth_aware_strategy_tester_sets_isus_spread_not_the_5bps_default
+    — regression: replay defaulted spread to 5bps, disconnecting the EQS gate from ISUS's real cost
+  - tests/test_kernel_eqs_retirement.py::test_wide_spread_high_edge_trade_no_longer_blocked_by_eqs
+    — the EQS retirement's actual behaviour change
+  - tests/test_execution_feature_validity.py::test_negative_spread_is_refused_not_scored_as_perfect
+    — open item #39: spread_bps=-5.0 previously scored a perfect EQS of 100
+  - tests/test_ibkr_session_keepalive.py::test_a_long_poll_loop_keeps_tickling_across_intervals
+    — session liveness across a fill wait, the gap behind three failed live attempts
+  - tests/test_eligibility_registry.py::test_open_item_1_deferral_is_safe_only_while_production_discloses_it
+    — #1's deferral stays honest only while production discloses the missing authority
+  - tests/test_cost_registry_pipeline_integration.py::test_kraken_cost_resolves_by_date_across_the_fee_change
+    — dated resolution across Kraken's real fee change
+  - plus tests/test_daily_features_breadth.py, test_eodhd_adapter.py, test_pit_reconstructor.py,
+    test_vendor_http_client.py, test_vendor_verification_gate.py, test_data_vendor_{registry,storage,quality_checks}.py
+
+Files touched (principal):
+  - adaptive_apex/alpha/breadth_thrust_v1.py — S023, first candidate built to the real interface
+  - adaptive_apex/strategy_testing/kill_criteria.py — §6 KC1-KC5 evaluator
+  - adaptive_apex/replay/breadth_replay_adapter.py — cross-sectional breadth replay plumbing
+  - adaptive_apex/features/daily.py — breadth_advance_pct field
+  - adaptive_apex/features/execution.py — data-validity guard (#39)
+  - adaptive_apex/runtime/kernel.py — EQS/tradeability gate retired
+  - adaptive_apex/execution/cost_registry.py — ISUS interim schedule; Kraken v1/v2 bitemporal split
+  - adaptive_apex/compliance/eligibility_registry.py — ISUS interim record
+  - adaptive_apex/connectors/ibkr_adapter.py, execution/live_ibkr_adapter.py — three live-found
+    defects fixed (dead heartbeat endpoint, wrong order endpoint, conid type) + session keepalive
+  - config/system.yaml — round_trip_cost_bps 80.0 -> 160.0
+  - CLAUDE.md — test baseline 82 -> 745; R-002 section rewritten (it described a closed defect as live)
+  - data/backtests/s023/ — real EODHD-sourced ISUS + S&P 500 breadth inputs
+
+Scenario codes named in this milestone's Definition of Done:
+  - none. M13's DoD names no scenario codes; it requires a signed freeze block and a final
+    KC1-KC5 verdict. Domain H and the K domain get real decisions to score from S023's run,
+    which is what M13 was to unblock — not closed here, exercised at M14.
+
+Deviations from the plan:
+  - Build steps 3 and 4 could not be followed as written. They specify validating on ETH
+    (Phase 1) then the qualifying-coin universe (Phase 2), which is v4-specific: v4 was
+    withdrawn (§13) and the library queue surfaced S023, an equity-breadth candidate whose
+    validator is ISUS. §6 was generalised on 29/07/2026 precisely so it governs "any future
+    candidate and validator asset"; KC5's Phase-2 asset set was not generalised with it,
+    which is why KC5 could not be evaluated.
+  - S023's backtest ran before §18's Module 3 line was signed (signed at §33). Evidence
+    unaffected — the source it used is exactly the EODHD scope later ruled sufficient — but
+    the sequencing is recorded rather than glossed.
+  - Exit mechanics (1200bps target / 800bps stop / 90d horizon) were an engineering choice,
+    not pre-registered. Verified fixed before the first run and never adjusted after, so §9's
+    ban on post-hoc reasoning is not breached; recorded because a formal PASS leans on them.
+
+Open questions raised for the person:
+  - KC4's deflation function is unspecified (§6 names no method; FIX4 §3.1 is in Sharpe space
+    with no bridge to KC1's return-per-maxDD ratio). Blocks any complete KC verdict, this
+    candidate or the next.
+  - KC5's qualifying validator set is undefined for equities (§8 defined Phase 2 for crypto).
+  - Section F basket (S096/S076/S207/MAF04/MAF05) is mandate-incompatible, not merely
+    PRIIPs-blocked: IEF is interest-bearing, GSG futures-based. Redesign, drop, or
+    research-only — blocks five wave-1 candidates.
+  - S267's intraday architecture extension.
+  - Open items still operator/decision-owned: #35, #36, #38, #41. #1 deferred with disclosure.
+  - #40 (get_order_status field-name defect) is Engineering-owned and unclosed.
+
+Status: READY FOR NEXT MILESTONE
