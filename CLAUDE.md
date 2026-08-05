@@ -8,11 +8,16 @@ number you get. A line stating a live count goes stale silently every time
 anyone adds a test, and a baseline taken from a stale line is worse than no
 baseline. This line has now been wrong three times: it read 82 long after the
 true figure had moved, and two independent corrections (2026-07-30 and
-2026-08-05) set different values from different branches. The suite is also
-NOT currently green — see the open regressions — so no figure stated here
-would be a valid baseline anyway. The rule is unchanged and does not need a
-number: the suite passes before your change and passes after it, with the
-only delta being tests you deliberately added.
+2026-08-05) set different values from different branches. The rule is
+unchanged and does not need a number: the suite passes before your change and
+passes after it, with the only delta being tests you deliberately added.
+
+*(Corrected in place 2026-08-05. This paragraph previously asserted "The suite
+is also NOT currently green — see the open regressions". Both halves were
+wrong: the suite was green when the line was written, and "the open
+regressions" named nothing — no such list exists in this file or anywhere
+else. A false claim about the suite's state, inside a paragraph arguing for
+accuracy about the suite's state.)*
 
 *Screened*, not *compliant*: see the Sharia note under Standing rules.
 
