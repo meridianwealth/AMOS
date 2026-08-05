@@ -1,133 +1,142 @@
 # Adaptive Apex → AMOS — Claude Code orientation
 
 **Sharia-screened** crypto trading system being brought up to the ARCH-06 v1.6
-architecture.
+architecture. *Screened*, not *compliant* — see Standing rules.
 
-**TEST COUNT DELIBERATELY NOT STATED (2026-08-05).** Run the suite and use the
-number you get. A line stating a live count goes stale silently every time
-anyone adds a test, and a baseline taken from a stale line is worse than no
-baseline. This line has now been wrong three times: it read 82 long after the
-true figure had moved, and two independent corrections (2026-07-30 and
-2026-08-05) set different values from different branches. The rule is
-unchanged and does not need a number: the suite passes before your change and
-passes after it, with the only delta being tests you deliberately added.
-
-*(Corrected in place 2026-08-05. This paragraph previously asserted "The suite
-is also NOT currently green — see the open regressions". Both halves were
-wrong: the suite was green when the line was written, and "the open
-regressions" named nothing — no such list exists in this file or anywhere
-else. A false claim about the suite's state, inside a paragraph arguing for
-accuracy about the suite's state.)*
-
-*Screened*, not *compliant*: see the Sharia note under Standing rules.
+> **This file carries rules, pointers, and state that has earned its place.**
+>
+> Restructured 2026-08-05, after repeated failures of one kind: the file
+> restated state that lives elsewhere, and every restatement is a copy that
+> drifts. That is R-002's shape applied to the orientation document. The full
+> diagnosis, the error count, and what was and was not fixed are in
+> `MILESTONE_LEDGER.md` — deliberately there and not here, because a tally of
+> past errors is itself state.
+>
+> Counts, suite status and open-defect lists have been removed and replaced by
+> pointers naming the question each answers. The cost section stayed: see
+> **Earned state** below for what that required.
+>
+> **This was the last wholesale rewrite.** From here, corrections are
+> strike-with-dated-note. `tests/test_claude_md_makes_no_stale_claims.py`
+> enforces the mechanical part — read its docstring before trusting a pass.
 
 ---
 
-## Reference vault
+## Where things live
 
-Governing architecture, scenarios, decisions and the milestone plan live in a
-separate Obsidian vault, granted to this session via `--add-dir`:
+Each row names the **question** it answers, not the answer. A pointer that
+survives any change to its target is a pointer that tells you nothing.
 
-```
-~/Documents/AMOS-vault/
-```
-
-| Need | Path in vault |
+| Question | Where the answer lives |
 |---|---|
-| Milestone plan (what to build, in order) | `05-build/milestone-plan.md` |
-| What's blocking / not my call to decide | `05-build/open-items.md` |
-| Governing architecture, by section | `01-architecture/S{NN}-*.md` |
-| The 176 scenarios by domain | `02-scenarios/` |
-| Why a rule exists (DR/FIX records) | `03-decisions/` |
-| Known defects | `04-findings/00-findings-register.md` |
-| Terminology | `06-reference/glossary.md` |
+| What to build, in what order, to what Definition of Done | vault `05-build/milestone-plan.md` |
+| What is blocking, and what is not mine to decide | vault `05-build/open-items.md` |
+| What the architecture requires, by section | vault `01-architecture/` |
+| Which scenarios exist, by domain, and how many | vault `02-scenarios/` |
+| Why a rule exists — the ruling and its grounds | vault `03-decisions/` (DR/FIX records) |
+| What defects are known | vault `04-findings/00-findings-register.md` |
+| What a term means | vault `06-reference/glossary.md` |
+| What was built, when, and what it was verified against | `MILESTONE_LEDGER.md` |
+| What each strategy did, and what each measurement showed | `STRATEGY_HISTORY.md` |
+| Whether the suite passes, and how many tests there are | run `python -m pytest tests/ -q` |
+| Which milestone is in progress, and what is open on it | `MILESTONE_LEDGER.md`, read bottom-up |
+| Whether a Sharia decision is ratified | the dated `MILESTONE_LEDGER.md` entry — never a vault note, never a draft |
+| Which milestone ports which reference file | `meridian-reference/README.md` |
+
+The vault is granted to the session via `--add-dir` at `~/Documents/AMOS-vault/`;
+the reference implementations at `C:\dev\AdaptiveApex\meridian-reference\`.
 
 
-## Reference implementations
+## What governs
 
-Working code the milestones port *from*, granted via `--add-dir`:
+**ARCH-06 v1.6.** Where the code and the architecture disagree, the code
+changes. Where the architecture is silent, existing behaviour stands.
 
-C:\dev\AdaptiveApex\meridian-reference\
-
-See its `README.md` for which milestone ports which file. **Read-only — never
-edited in place, never imported by Apex.** Porting adapts it into
-`adaptive_apex/`; importing it directly would create a second implementation of
-things Apex is meant to own.
-
-Not ported: `pipeline/pipeline.py` (walking skeleton, superseded by Apex's
-working pipeline — ignore it entirely).
-
-**The vault is reference. This repo is code and evidence.** Never write the
-ledger, strategy history or artifacts into the vault — duplicating a source of
-truth is the exact defect (R-002) this programme exists to fix.
-
-**The vault is reference. This repo is code and evidence.** Never write the
-ledger, strategy history or artifacts into the vault — duplicating a source of
-truth is the exact defect (R-002) this programme exists to fix.
-
----
-
-## How work proceeds
-
-**One milestone at a time. Stop and report after each.** Full protocol and the
-verification report template are in `05-build/milestone-plan.md` under "How
-this plan is executed". Summary:
-
-1. Re-read the milestone's spec from the plan — don't work from memory.
-2. Run `python -m pytest tests/ -q` and record the baseline count.
-3. Work the build steps in order, running the **full suite after each file
-   changed** — not batched.
-4. Write the tests named in that milestone's Definition of Done.
-5. Final full-suite run; the only delta should be the new passing tests.
-6. Fill the verification report and append it to `MILESTONE_LEDGER.md`.
-7. **Stop.** Wait for confirmation before the next milestone.
-
-Resuming a session: run the suite, report the count, then read
-`MILESTONE_LEDGER.md` bottom-up for the last `READY FOR NEXT MILESTONE` entry.
-If the last entry is `BLOCKED`, resolve it with me before writing code.
+*Orientation, not a standing rule, and the version pin stays.* A version pin is
+**identity** state, not decaying state: a bump is a deliberate governance act,
+so it cannot drift silently — which is the failure mode the four-way split
+exists to prevent. It is also not timeless, so the rules shelf is the wrong
+one for it.
 
 ---
 
 ## Standing rules
 
+Rules only. Where a rule once carried an illustrative fact, the fact has been
+removed: the facts went stale while the rules stayed true, every time.
+
 - **Never regress a passing test.** Breaking one stops the milestone — fix or
   revert before continuing. Never ship a known regression "to fix later."
+- **A pass count cannot detect a deleted test.** Report tests collected
+  alongside tests passed, always, and record both before and after any edit to
+  a test file. Never edit a test file by range or span replacement — edit by
+  function identity.
 - **Never touch `legend/`.** Archived, verified dead, not a reference.
-- **`artifacts/`, `MILESTONE_LEDGER.md` and `STRATEGY_HISTORY.md` are
-  append-only.** Correct in place if wrong; never rewrite wholesale.
+- **`artifacts/`, `MILESTONE_LEDGER.md`, `STRATEGY_HISTORY.md` and this file
+  are append-only.** Correct in place, never rewrite wholesale: strike the
+  wrong text, leave it struck, append a dated note saying what was checked and
+  how.
+  *Why, specifically:* every error found in this file was diagnosable only
+  because the wrong text was still there to compare against. A silent rewrite
+  leaves the same file looking correct and destroys the evidence that it once
+  was not. **Mark retractions unambiguously** — strike them, or wrap them in a
+  dated parenthetical. A retraction that merely quotes the wrong claim reads as
+  the claim itself, both to a human and to the checking test; that misreading
+  has already happened once and cost a section that was struck as stale when it
+  was accurate.
 - **Determinism:** never read the wall clock inside a decision path — thread it
   as a parameter. Never introduce unseeded randomness.
-- **Milestone 13 is now IN PROGRESS** (was: "no strategy work before Milestone
-  13"). `alpha/`, `strategy/` and `strategy_testing/` are open, and S023 has
-  been built and taken through §6's kill criteria. The rule this replaces still
-  applies in spirit: no strategy work that outruns its own evidence.
+- **No strategy work that outruns its own evidence.**
 - **Governance decisions aren't yours.** Where the plan flags something as an
-  operator or governance call, implement the stated default, mark it provisional
-  in the report, and surface it — don't resolve it and move on.
-- **Never log credentials.** The rule stands unchanged and is not conditional
-  on any particular file being in breach of it.
-  ~~Related: `execution/live_factory.py` currently prints API key/secret length
-  and prefix; Milestone 1 removes it.~~
-  *(Struck 2026-08-05. Closed by **Milestone 1**. Verified today rather than
-  assumed: `execution/live_factory.py` contains **0** `print(` calls, **0**
-  `logging`/`logger`/`log.` references and **0** `sys.stdout`/`sys.stderr`
-  writes. It reads `api_key`/`api_secret` from the environment and passes them
-  straight to the adapter constructor; they are never emitted, and there is no
-  length or prefix anywhere in the file. The claim was stale, not wrong when
-  written.)*
+  operator or governance call, implement the stated default, mark it
+  provisional in the report, and surface it — don't resolve it and move on.
+  **A blank ruling bracket means HALT.** A stated default does not override a
+  blank bracket.
+- **Never log credentials.**
+- **The vault is reference. This repo is code and evidence.** Never write the
+  ledger, strategy history or artifacts into the vault — duplicating a source
+  of truth is the exact defect (R-002) this programme exists to fix.
+- **Never edit `meridian-reference/` in place, and never import from it.**
+  Porting adapts code into `adaptive_apex/`; importing it directly would create
+  a second implementation of things Apex is meant to own.
 - **Sharia eligibility status — read the ledger first** (ARCH-06 amendment §8,
   ratified 2026-07-30). Before consulting or asserting anything about Sharia
   status: (a) read the `MILESTONE_LEDGER.md` governance addendum for the
-  screened/compliant claim split; (b) treat the vault notes as narrative and
+  screened/compliant claim split; (b) treat vault notes as narrative and
   sourcing detail, **not** as the record of whether a decision is ratified —
   the dated, git-tracked ledger entry is that record; (c) never treat an
   unsigned draft as governing, in the vault or in chat, however complete it
-  reads. AMOS is **Sharia-screened**, not Sharia-compliant: no authority has
-  ruled on any instrument, `ruling_authority` is empty on every record, and
-  asserting "compliant" to anyone outside engineering is what G1-CERT gates
+  reads. AMOS is **Sharia-screened**, not Sharia-compliant, and asserting
+  "compliant" to anyone outside engineering is what G1-CERT gates
   (`adaptive_apex/compliance/g1_cert.py`).
+- **Before treating a document claim as fact about the code, check the code.**
+  Several pack documents describe a *target* state, not the current one. This
+  has already bitten once.
 
 ---
+
+## Earned state
+
+State normally leaves this file. **One section stays**, and the bar it had to
+clear is written down here so that "earned" does not become an escape hatch
+that re-admits everything the restructure removed.
+
+A section may carry state only if **all five** hold. Four is a fail.
+
+1. **Every clause is verifiable against code or a dated record**, and has been
+   verified — not by the author's recollection, by running or reading the thing.
+2. **Every claim names its source** — the file that owns it, or the ledger or
+   history entry that recorded it.
+3. **Its limitations are stated in the section itself**, each pinned by a named
+   test, and the names are checked before they are written.
+4. **It carries its own dated correction history**, so a reader can see what it
+   used to say and why that changed.
+5. **The state is load-bearing for a decision someone makes without reading
+   further.** Cost is: a wrong figure silently changes whether a strategy looks
+   viable. A test count is not — nobody decides anything on it.
+
+Adding a second member is a change to this list, not an application of it. If
+a section nearly qualifies, it does not qualify.
 
 ## Cost — R-002 is CLOSED; here is what governs now
 
@@ -185,17 +194,29 @@ checkable, which is the failure mode this file keeps producing.)*
 
 ---
 
-## Architecture-first
+## How work proceeds
 
-**ARCH-06 v1.6 governs. Where the code and the architecture disagree, the code
-changes.** Where the architecture is silent, existing behaviour stands.
+**One milestone at a time. Stop and report after each.** The full protocol and
+the verification report template are in vault `05-build/milestone-plan.md`
+under "How this plan is executed". Summary:
 
-Caveat that has already bitten once: several pack documents describe a *target*
-state, not the current one. Before treating a document claim as fact about the
-code, check the code. The gap analysis in the vault's `06-reference/` exists
-because the packs and the code disagreed in several places.
+1. Re-read the milestone's spec from the plan — don't work from memory.
+2. Run `python -m pytest tests/ -q` and record collected and passed.
+3. Work the build steps in order, running the **full suite after each file
+   changed** — not batched.
+4. Write the tests named in that milestone's Definition of Done.
+5. Final full-suite run; the only delta should be the tests you added.
+6. Fill the verification report and append it to `MILESTONE_LEDGER.md`.
+7. **Stop.** Wait for confirmation before the next milestone.
+
+Resuming a session: run the suite, report collected and passed, then read
+`MILESTONE_LEDGER.md` bottom-up for the last `READY FOR NEXT MILESTONE` entry.
+If the last entry is `BLOCKED`, resolve it with me before writing code.
+
+---
 
 ## Model selection
+
 Sonnet 5: M0, M1, M2, M3, M5, M7, M8, M10, M12 — mechanical, fully specified.
 Opus 5: M4, M6, M9, M11, M13, M14 — architectural judgment or gate scoring.
 Switch at milestone boundaries only. Mid-milestone switching invalidates the
