@@ -1,10 +1,23 @@
 """trade_id must separate trades that share a symbol and a timestamp.
 
 Open item #30. `build_trade_id` was `f"{symbol}:{entry_ts}"` — a symbol plus a
-timestamp and nothing else. Every record in `artifacts/paper/entries.jsonl`,
-`exits.jsonl` and `realized_trades.jsonl` carries the single value
-`BTC-USD:2026-06-10T00:00:00Z`: 110 rows, one distinct id. Those records are
-left in place as evidence; this is the forward fix.
+timestamp and nothing else, so two trades on the same symbol at the same bar
+collide by construction.
+
+~~Every record in `artifacts/paper/entries.jsonl`, `exits.jsonl` and
+`realized_trades.jsonl` carries the single value
+`BTC-USD:2026-06-10T00:00:00Z`: 110 rows, one distinct id.~~
+
+*(Struck 2026-08-05, open item #45. Wrong on both figures, and no replacement
+count is given here — a row count in a docstring is the same defect that made
+CLAUDE.md wrong six times. Measured: those files hold rows under the colliding
+pre-fix id AND rows under the post-fix `…:0:paper` form, so "one distinct id"
+has not been true since the fix landed. The "110" was most likely counted from
+a dirty working tree — test byproduct was leaking into this evidence directory
+until #45 separated it, which is exactly how a count taken by eye goes wrong.
+The pre-fix rows are still there; count them yourself if you need a number.)*
+
+Those records are left in place as evidence; this is the forward fix.
 
 The bar index and mode are not a new convention — they are lifted from
 `strategy_testing/t1_strategy_tester.py`'s `f"{symbol}:{ts}:{bar_index}:{mode}"`,

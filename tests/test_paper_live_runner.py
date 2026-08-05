@@ -18,6 +18,7 @@ from adaptive_apex.compliance.universe import InstrumentSpec
 from adaptive_apex.execution.live_adapter_base import LiveAdapterBase
 from adaptive_apex.runtime.kernel import KernelDecision
 from adaptive_apex.runtime.paper_bot import PaperBot
+from adaptive_apex.runtime.trade_recorder import TradeRecorder
 from adaptive_apex.runtime.paper_live_runner import PaperLiveRunner
 
 
@@ -356,7 +357,17 @@ def test_integration_entry_then_exit_via_real_paper_bot():
     enricher_entry = FakeEnricher(spread_bps=6.0, price=entry_price)
     enricher_exit = FakeEnricher(spread_bps=6.0, price=target_price * 1.01)
 
-    bot = PaperBot(pipeline=_StubTradePipeline(), quantity=0.001)
+    # Explicit recorder, pointed at the test output directory. `PaperBot()`
+    # defaults to `TradeRecorder()`, which writes to `artifacts/paper/` — and
+    # that directory is append-only EVIDENCE (the nine Coinbase records behind
+    # open item #31, the colliding trade_ids behind #30), not scratch space.
+    # This test was the only writer leaking into it; every other test already
+    # passes tmp_path or an explicit recorder. Open item #45.
+    bot = PaperBot(
+        pipeline=_StubTradePipeline(),
+        quantity=0.001,
+        recorder=TradeRecorder(output_dir="artifacts/paper_test"),
+    )
     instrument = _build_instrument()
 
     # Two runners share the same bot; alternate enrichers to simulate price move

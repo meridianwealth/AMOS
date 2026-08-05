@@ -161,7 +161,29 @@ paper:
   # No real orders are ever submitted.
   poll_interval_seconds: 60
   warmup_bars: 0  # 0 = disabled; Kraken returns 720 daily bars so ema_200 is valid from day 1
-  output_dir: artifacts/paper_live  # separate from artifacts/paper which is used by tests
+  # ~~separate from artifacts/paper which is used by tests~~
+  #
+  # CORRECTED 2026-08-05 (open item #45, closed). The struck line above was
+  # true when written and is now false. `artifacts/paper/` is NOT the test
+  # output directory — it is append-only EVIDENCE: the nine Coinbase decision
+  # records behind open item #31, and the colliding `trade_id` rows behind #30.
+  #
+  # It had been doing two jobs at once. That is why "which claim governs?" had
+  # no good answer — both governed, over different things. The jobs are now
+  # separated rather than one being declared the winner:
+  #
+  #   artifacts/paper/       production paper-bot output AND preserved evidence.
+  #                          Tracked, append-only. Written by run_paper_bot.py
+  #                          via PaperBot's default TradeRecorder.
+  #   artifacts/paper_live/  this key — paper-on-live-data, run_paper_live_loop.py
+  #   artifacts/paper_test/  test output. Gitignored. Nothing there is evidence.
+  #
+  # Exactly one test was leaking into the evidence directory
+  # (test_paper_live_runner.py, the only PaperBot construction in the suite
+  # without an explicit recorder); every other test already used tmp_path. It
+  # now writes to artifacts/paper_test/. Verified: the suite runs twice with
+  # artifacts/paper/ byte-identical before and after.
+  output_dir: artifacts/paper_live
 
 # coinbase: REMOVED 2026-07-29. Coinbase was never costed under the Milestone 4
 # cost registry and never had an eligibility record built, yet this stanza plus a
