@@ -161,18 +161,45 @@ def test_b_every_line_citation_resolves_to_a_real_line():
     assert not broken, "CLAUDE.md cites lines that do not exist: " + ", ".join(broken)
 
 
-def test_c_no_bare_test_count_is_stated():
-    """The failure with the longest history: a number next to the word "test".
+# Nouns a bare count must not sit next to. Extended when bitten, never
+# pre-emptively.
+#
+# "tests?" was the original: the test count was wrong three times, from two
+# branches, at two values. "scenarios?"/"domains?" were added 2026-08-05 after
+# "The 176 scenarios by domain" was found surviving in CLAUDE.md — the identical
+# defect, missed because the number sat next to a different noun. It was found
+# by reading the file whole, not by any check here.
+#
+# DELIBERATELY NOT GENERALISED to "a bare integer near any noun". That produces
+# false positives on every legitimate figure — dates, version numbers, bps
+# rates, the cost table's own contents — and a check that cries wolf gets
+# muted, which is worse than a narrow one. The list stays targeted and grows
+# only when something gets through.
+COUNTED_NOUNS = r"(?:tests?|scenarios?|domains?)"
 
-    Wrong three times, from two branches, at two different values. The rule the
-    file actually needs — the suite passes before your change and after it —
-    needs no number at all.
+
+def test_c_no_bare_count_is_stated():
+    """The failure with the longest history: a number next to a counted noun.
+
+    The rule the file actually needs — the suite passes before your change and
+    after it — needs no number at all. The same is true of every other count
+    this file has carried.
     """
-    live = _strip_retracted(_text())
+    # Backticked spans are identifiers, not prose claims. Stripped because the
+    # widened noun list matched `02-scenarios` — a DIRECTORY NAME — and a check
+    # that flags the pointer it told you to write is a check nobody keeps.
+    # Counts in real claims sit outside code spans: "745 tests currently pass",
+    # "The 176 scenarios by domain".
+    live = re.sub(r"`[^`\n]*`", "", _strip_retracted(_text()))
     offenders = []
     for i, line in enumerate(live.splitlines(), 1):
-        for m in re.finditer(r"\b(\d{2,})\b[^.\n]{0,24}?\btests?\b"
-                             r"|\btests?\b[^.\n]{0,24}?\b(\d{2,})\b",
+        # Window tightened 2026-08-05 from 24 chars to 12, and punctuation
+        # excluded from it. The negative controls below caught the looser
+        # version matching "...2026-11-30, and tests cover it" — a date and an
+        # unrelated noun in one sentence. The real shape is always tight and
+        # never crosses a clause: "745 tests", "The 176 scenarios by domain".
+        for m in re.finditer(rf"\b(\d{{2,}})\b[^.,;:\n]{{0,12}}?\b{COUNTED_NOUNS}\b"
+                             rf"|\b{COUNTED_NOUNS}\b[^.,;:\n]{{0,12}}?\b(\d{{2,}})\b",
                              line, flags=re.IGNORECASE):
             offenders.append(f"line {i}: {m.group(0).strip()!r}")
     assert not offenders, (
@@ -221,7 +248,39 @@ KNOWN_HISTORICAL_FAILURES = [
      "`execution/live_factory.py` currently prints API key/secret length and prefix"),
     ("line 121, cost section heading",
      "## Known live defect — read before touching cost"),
+    # Not one of the original four. Found 2026-08-05 by reading the file whole,
+    # after six error investigations and one passing test had all missed it.
+    ("the 176 scenarios count", "| The 176 scenarios by domain | `02-scenarios/` |"),
 ]
+
+# Ordinary prose containing numbers, which must NOT fire. Without these the
+# widened noun list could be silently over-broad and nobody would notice until
+# it started crying wolf.
+MUST_NOT_FIRE = [
+    ("a date", "Ratified 2026-07-30 by the named governance authority."),
+    ("a bps figure", "Kraken BTC-USD resolves to 80 bps per side, taker."),
+    ("a version", "ARCH-06 v1.6 governs; FIX3 D2 requires G4 before G5."),
+    ("a number far from a counted noun",
+     "The 30-day interim hold policy expires 2026-11-30, and tests cover it."),
+    # Locked after a real false positive: the widened noun list matched the
+    # DIRECTORY NAME in the pointer row it had just been written to protect.
+    ("a directory name that looks like a count",
+     "| Which scenarios exist, by domain | vault `02-scenarios/` |"),
+]
+
+
+@pytest.mark.parametrize("label,line", MUST_NOT_FIRE,
+                         ids=[l for l, _ in MUST_NOT_FIRE])
+def test_ordinary_prose_with_numbers_does_not_fire(label, line, monkeypatch):
+    """Negative controls for the widened noun list in assertion (c).
+
+    A blocklist that fires on legitimate figures gets muted, and a muted check
+    is worth less than no check. These pin the boundary: dates, rates, version
+    numbers and counts distant from a counted noun all stay silent.
+    """
+    monkeypatch.setattr(sys.modules[__name__], "_text",
+                        lambda: _text_original() + "\n" + line + "\n")
+    test_c_no_bare_count_is_stated()
 
 
 @pytest.mark.parametrize("label,snippet", KNOWN_HISTORICAL_FAILURES,
@@ -242,7 +301,7 @@ def test_each_known_historical_failure_would_be_caught(label, snippet, monkeypat
     monkeypatch.setattr(sys.modules[__name__], "_text",
                         lambda: _text_original() + "\n" + snippet + "\n")
     fired = False
-    for check in (test_c_no_bare_test_count_is_stated,):
+    for check in (test_c_no_bare_count_is_stated,):
         try:
             check()
         except AssertionError:
