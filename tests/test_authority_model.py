@@ -22,6 +22,8 @@ Structured in five parts:
 
 from __future__ import annotations
 
+from datetime import date
+
 import pytest
 
 from adaptive_apex.config import get_governance_config, load_yaml
@@ -64,6 +66,17 @@ MODEL = build_default_model()
 # precondition has its own tests in `test_g5_unverified_hold.py`, including
 # the production-model liveness check that this split would otherwise lose.
 MAPPING_ONLY_MODEL = AuthorityModel()
+
+# A date inside DR02's interim G5 override (accepted 2026-07-30, expires
+# 2026-11-30). Same value and same purpose as `IN_WINDOW` in
+# test_g5_unverified_hold.py:175 — kept literal rather than imported, because a
+# test that reached into another test module for its fixtures would couple two
+# files that are meant to fail independently.
+#
+# Needed by any production-model resolution from a position that relies on G5:
+# the override expires, so `resolve()` requires a date to check it against and
+# fails closed without one (authority.py:476-479).
+WITHIN_G5_OVERRIDE = date(2026, 9, 1)
 
 # Gate sets that legitimately place an actor at each stage.
 GATES_STAGE_1 = (Gate.G0, Gate.G1, Gate.G2)
@@ -282,17 +295,33 @@ def test_f2_3_boundary_crossed_via_recovery_restoration_is_refused():
     names: a simulated RECOVERY transition resolves to A0 *regardless of the
     authority held before recovery*, so it is checked across every class.
 
-    Uses the mapping-only model: the scaffolding is a fully-gated Stage 2
-    position, which DR02's G5 precondition now refuses on production. D3 is
-    about what recovery does to a ceiling, not about whether G5 is passable.
+    **Returned to the production model 2026-08-05**, on the countersigned
+    A0-in-RECOVERY ruling. It had been repointed at `MAPPING_ONLY_MODEL` in
+    b798586 because a fully-gated Stage 2 scaffold started refusing once DR02's
+    G5 precondition existed. The repoint was the wrong remedy: the precondition
+    does not refuse this position, it refuses an *undated* one, and the fix is
+    a date rather than a different model. All four limbs below hold against
+    `build_default_model()` once `as_of` is supplied.
+
+    That distinction matters here specifically. This is Domain F's F2-3
+    scenario, and M9/M14 aggregate Domain F conformance — so asserting it
+    against `AuthorityModel()`, a configuration production never runs, would
+    have put a gate-evidence claim on a model that does not exist outside this
+    file. `test_f3_2_correct_g4_then_g5_order_is_accepted` below stays on the
+    mapping-only model, correctly: its subject is the ordering rule itself,
+    and it already has production coverage in test_g5_unverified_hold.py:191.
+
+    The undated behaviour this one no longer exercises is pinned separately by
+    `test_f2_3_recovery_without_a_decision_date_fails_closed`.
     """
     for held_before in AuthorityClass:
-        r = MAPPING_ONLY_MODEL.resolve(AuthorityRequest(
+        r = MODEL.resolve(AuthorityRequest(
             # Entered from Stage 2, fully gated — recovery still pins to A0.
             program_stage=2,
             environment=Environment.RECOVERY,
             authority_requested=held_before,
             gates_passed=GATES_STAGE_2,
+            as_of=WITHIN_G5_OVERRIDE,
         ))
         assert r.max_authority is AuthorityClass.A0, held_before
         if held_before is AuthorityClass.A0:
@@ -301,6 +330,67 @@ def test_f2_3_boundary_crossed_via_recovery_restoration_is_refused():
             assert not r.permitted, held_before
             assert "RECOVERY_AUTHORITY_PINNED_A0" in r.reasons
             assert r.authority_granted is AuthorityClass.A0
+
+
+def test_f2_3_recovery_without_a_decision_date_fails_closed():
+    """The countersigned A0-in-RECOVERY ruling (2026-08-05), pinned.
+
+    A ruling with no test is what DR02's G5 condition was before b798586 — a
+    sentence in a decision record and nothing in the code. This is that
+    sentence.
+
+    **Ruled: fail-closed stands, including when the class requested is A0.**
+    Observation authorises no capital, so exempting it is tempting; it was
+    rejected because preconditions are selected from the position *asked from*
+    (`authority.py:468`, `request.gates_passed | cumulative_gates_required`),
+    which is computed before the recovery pin is applied at `:494`. Exempting
+    A0 would mean selecting preconditions from the authority *granted*, making
+    resolution depend on its own outcome — and this module's stated property
+    is that reasons accumulate rather than short-circuit.
+
+    Note what is asserted about the reason set: `RECOVERY_AUTHORITY_PINNED_A0`
+    is *absent* here, and that is correct rather than a second defect. The pin
+    reason is emitted only where the ceiling actually bites (`:494-497`), and
+    A0 does not exceed an A0 ceiling. The refusal names the thing that
+    genuinely refused it.
+
+    Latent, not live: at Apex's shipped position — Stage 0, no gates — nothing
+    relies on G5 and recovery observation resolves permitted. Asserted below so
+    that stays true.
+    """
+    r = MODEL.resolve(AuthorityRequest(
+        program_stage=2,
+        environment=Environment.RECOVERY,
+        authority_requested=AuthorityClass.A0,
+        gates_passed=GATES_STAGE_2,
+        # No as_of. The override expires, so there is nothing to check it
+        # against, and honouring it blind is the one option not available.
+    ))
+    assert r.permitted is False
+    assert r.reasons == ("GATE_PRECONDITION_DATE_REQUIRED_G5",)
+    assert r.max_authority is AuthorityClass.A0
+
+    # Supplying the date is the whole remedy — same request, same model.
+    dated = MODEL.resolve(AuthorityRequest(
+        program_stage=2,
+        environment=Environment.RECOVERY,
+        authority_requested=AuthorityClass.A0,
+        gates_passed=GATES_STAGE_2,
+        as_of=WITHIN_G5_OVERRIDE,
+    ))
+    assert dated.permitted is True
+    assert dated.reasons == ()
+
+    # And the refusal is confined to positions that rely on G5. Apex's own
+    # declared position does not, so recovery observation is unaffected today.
+    shipped = MODEL.resolve(AuthorityRequest(
+        program_stage=0,
+        environment=Environment.RECOVERY,
+        authority_requested=AuthorityClass.A0,
+        gates_passed=(),
+    ))
+    assert shipped.permitted is True
+    assert shipped.reasons == ()
 
 
 def test_f2_3_recovery_ceiling_is_independent_of_the_stage_entered_from():

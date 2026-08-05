@@ -307,10 +307,22 @@ def test_the_gate_opens_once_the_period_is_ruled():
     """The liveness half, and the one that stops this being indistinguishable
     from a permanent refusal.
 
-    This also carries the production-model coverage that
-    `test_authority_model.py` gave up when its two Stage 2 scaffolding tests
-    moved to the mapping-only model: a fully-gated, correctly-ordered Stage 2
-    request *is* permitted, once the only thing blocking it is resolved.
+    **Corrected 2026-08-05.** This docstring previously claimed to carry the
+    production-model coverage that `test_authority_model.py` gave up when its
+    two Stage 2 scaffolding tests moved to the mapping-only model. It does not:
+    `_model_with_g5(satisfied=True)` is a hand-built model with a forged
+    precondition, not `build_default_model()`, so it cannot witness anything
+    about production. The claim was false as written.
+
+    The production-model re-coverage is real, and it is
+    `test_stages_2_and_3_are_unblocked_under_the_interim_override` at line 191
+    of this file — `_live_model()` is `build_default_model()`, and its first
+    parametrisation is exactly that Stage 2 request shape. See DR04 (vault
+    `03-decisions/`), which is the ruling this correction came out of.
+
+    What this test does cover, and it is worth covering: the condition is
+    *capable* of opening. A gate that could only ever refuse is
+    indistinguishable from a bug.
     """
     r = _model_with_g5(satisfied=True).resolve(_stage_2_request())
     assert r.permitted is True
