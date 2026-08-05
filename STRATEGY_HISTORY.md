@@ -1536,6 +1536,16 @@ actively contradicts:
 - `EligibilityRegistry.g1_ready()` returns `False` while **any** record
   carries `ruling_authority=None` — and all three do (BTC-USD/kraken,
   SPUS/ibkr, ISUS/ibkr).
+  > **[SUPERSEDED — dated correction appended 2026-08-05, original wording
+  > above left intact.]** This was true of the code in front of me when §31
+  > was written, and it was already wrong about the architecture. The
+  > ratified ARCH-06 amendment (`d302b0f`, 2026-07-30) and its consequent
+  > fix (`18c6d5e`) moved the ruling-authority requirement OFF G1 and onto
+  > **G1-CERT**. §43 as redefined: *"G1 does NOT require `ruling_authority`
+  > to be populated."* Master was running pre-amendment eligibility logic on
+  > an unmerged branch divergence, so the behaviour quoted above was real
+  > but superseded. **An empty `ruling_authority` costs certification, not
+  > screening.**
 - `register()` raises `RegistryMisuse` on any `APPROVED` claim without a
   named authority.
 - `test_production_registry_g1_is_unpassable` asserts this deliberately;
@@ -1568,6 +1578,27 @@ resolve(BTC-USD/kraken) exclusions:
   - no Sharia authority appointed — this record is interim and cannot support G1
 ```
 
+> **[SUPERSEDED — dated correction appended 2026-08-05, transcript above left
+> intact as the genuine output of the code as it then stood.]** Post-merge,
+> the same two calls return:
+>
+> ```
+> g1_ready() -> (False, ['2 of 3 records carry no screening record —
+>                        no sourced, versioned methodology is stored against them'])
+>
+> resolve(BTC-USD/kraken) exclusions:
+>   - no Sharia authority appointed — nothing on this record is certified.
+>     G1 approves the screening record and does not require this field;
+>     G1-CERT does, and cannot be satisfied while it is empty
+> ```
+>
+> Two things changed and they are separate. **(a)** The blocker is now about
+> *screening records*, not rulings — the amendment's intended effect.
+> **(b)** It reads "2 of 3", not "0 of 3", because the SPUS and ISUS records
+> added during M13 were authored against the pre-amendment model and carry
+> `certification_level=INCOMPLETE`. That is a live open question, not part of
+> this correction — see the g1_ready() scoping proposal.
+
 Every record answers with that exclusion attached; none can read as
 `APPROVED`. **One real gap was found and closed while checking this:** the
 pre-existing E10 test pinned the disclosure only on a *test* fixture
@@ -1583,6 +1614,20 @@ has stopped being honest. 735 tests, zero regressions.
 re-assessed for CONDITIONAL → APPROVED (**the authority's call, not
 engineering's**), and `g1_ready()`'s tests are updated to the new truth.
 Until then the item stays open in substance, whatever its label.
+
+> **[PARTIALLY SUPERSEDED — dated correction appended 2026-08-05.]** The
+> first two sentences stand: closing #1 still needs a named authority, and
+> setting `ruling_authority` is still the authority's call. What changes is
+> the *consequence* — populating it satisfies **G1-CERT**, not G1, which the
+> amendment already released from that requirement.
+>
+> **FLAGGED FOR RULING, NOT RESOLVED HERE:** the clause *"and `g1_ready()`'s
+> tests are updated to the new truth"* is now ambiguous rather than simply
+> wrong. Written pre-amendment it meant "when an authority is appointed."
+> Post-amendment it could mean that, or it could mean the tests already
+> needed updating when the amendment landed — which they did, and two of
+> them are now failing. The two readings imply different work and different
+> owners. Not choosing between them.
 
 ---
 

@@ -22,6 +22,33 @@ governance:
   gates_passed: []
 
 compliance:
+  # The instruments G1 is scoped to. ARCH-06 §43, as redefined by the ratified
+  # screened/compliant amendment: "Approves that each instrument in **the
+  # traded universe** carries a Sharia SCREENING record". Before this key
+  # existed, `g1_ready()` iterated every record in the registry regardless of
+  # whether it is traded — architecture and code disagreed, and per
+  # architecture-first the code moved.
+  #
+  # SOURCE OF THIS VALUE — vault `03-decisions/AMOS-approval-pack-v1.0-ported.md`
+  # line 64: "the traded universe is BTC-USD only". That is the whole basis
+  # for the single entry below. No member is inferred, and none is added
+  # because an eligibility record happens to exist: SPUS and ISUS both have
+  # records and neither is traded, which is precisely the distinction this
+  # key exists to make.
+  #
+  # NOT self-certifying, same posture as `gates_passed` above. Naming an
+  # instrument here does not make it eligible, tradeable, or screened — it
+  # states which instruments G1's evidence question is asked ABOUT. An
+  # instrument named here with no registry record does not silently pass;
+  # `resolve()` raises `EligibilityAbsent` on it, as it does for anything else.
+  #
+  # KNOWN ACCEPTED RISK (open item #43, drafted 2026-08-05): this is a SECOND
+  # place instruments are named, alongside the eligibility registry itself.
+  # Two sources for one fact is R-002's shape. Accepted knowingly; nothing
+  # structurally prevents the two drifting apart today.
+  traded_universe:
+    - BTC-USD
+
   # Apex's declared Sharia claim posture, resolved against G1-CERT in
   # adaptive_apex/compliance/g1_cert.py (ARCH-06 amendment, ratified
   # 2026-07-30).

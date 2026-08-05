@@ -286,9 +286,20 @@ def _validate_ruling_authority(asset_id: str, value: str) -> None:
 
 
 class EligibilityRegistry:
-    def __init__(self):
+    def __init__(self, traded_universe: Optional[frozenset] = None):
+        """`traded_universe` scopes `g1_ready()` per ARCH-06 §43, which asks
+        about "each instrument in the **traded universe**", not every record
+        the registry happens to hold.
+
+        `None` means "not configured", and is deliberately NOT the same as
+        "empty". Unconfigured falls back to checking every record — the
+        conservative direction, since it can only report more blockers, never
+        fewer. A missing config key must not be able to make a gate look
+        readier than it is. Ratified 2026-08-05 (Option 1).
+        """
         self._records: dict = {}
         self._lookups: list = []
+        self._traded_universe = traded_universe
 
     def register(self, r: EligibilityRecord) -> None:
         if r.status == Status.APPROVED and not r.ruling_authority:
@@ -455,13 +466,47 @@ class EligibilityRegistry:
         """
         blockers = []
 
+        # ARCH-06 §43 scopes G1 to "each instrument in the traded universe",
+        # which the docstring above already states. Until 2026-08-05 this
+        # method iterated EVERY record regardless, so a record held for a
+        # one-off probe trade (SPUS) or a not-yet-wired candidate (ISUS)
+        # counted against a gate about what Apex actually trades. Code moved
+        # to match the architecture, per architecture-first; the docstring was
+        # already correct and is unchanged.
+        #
+        # `None` = unconfigured, and falls back to every record. That is the
+        # conservative direction: it can only ever surface MORE blockers.
+        # Reversing it would let a missing config key quietly shrink the
+        # question until the gate passed on nothing.
+        scoped = {
+            k: r for k, r in self._records.items()
+            if self._traded_universe is None or k[0] in self._traded_universe
+        }
+
+        # An instrument named in the traded universe with no record at all is
+        # a gap the gate must see. Silence here would be the inverse of the
+        # defect above — scoping the question down to the records that happen
+        # to exist, rather than up to the instruments actually traded.
+        if self._traded_universe is not None:
+            have = {k[0] for k in self._records}
+            missing = sorted(self._traded_universe - have)
+            if missing:
+                blockers.append(
+                    f"{len(missing)} traded-universe instrument(s) have no "
+                    f"eligibility record at all: {', '.join(missing)}")
+
+        # The noun reflects what was ACTUALLY checked. Calling these
+        # "traded-universe records" when no universe is configured would
+        # describe a scoping that did not happen.
+        noun = "records" if self._traded_universe is None else "traded-universe records"
+
         unscreened = [
-            k for k, r in self._records.items()
+            k for k, r in scoped.items()
             if r.certification_level is CertificationLevel.INCOMPLETE
         ]
         if unscreened:
             blockers.append(
-                f"{len(unscreened)} of {len(self._records)} records carry no "
+                f"{len(unscreened)} of {len(scoped)} {noun} carry no "
                 "screening record — no sourced, versioned methodology is "
                 "stored against them")
 
@@ -469,12 +514,15 @@ class EligibilityRegistry:
         # S5 at registration, but CERTIFIED carries no tier guard, so without
         # this a record could be ruled on while its evidence was still
         # recorded as unresolved or conflicting.
+        # Scoped identically to the screening check above — §43's tier
+        # requirement is about traded-universe instruments too, and leaving
+        # this unscoped would reintroduce the same defect one clause later.
         unresolved = [
-            k for k, r in self._records.items() if r.evidence is Evidence.S5
+            k for k, r in scoped.items() if r.evidence is Evidence.S5
         ]
         if unresolved:
             blockers.append(
-                f"{len(unresolved)} of {len(self._records)} records sit at "
+                f"{len(unresolved)} of {len(scoped)} {noun} sit at "
                 "evidence S5 (unresolved or conflicting); §43 admits S1-S4")
 
         if not self._records:
@@ -905,12 +953,35 @@ def interim_isus_ibkr() -> EligibilityRecord:
     )
 
 
-def build_default_registry() -> EligibilityRegistry:
+def build_default_registry(
+    traded_universe: Optional[frozenset] = None,
+) -> EligibilityRegistry:
     """The production registry: DR02's interim BTC-USD/Kraken record, the
     SPUS/IBKR and ISUS/IBKR probe-trade records, and nothing else. Any
     other (asset, venue) raises EligibilityAbsent, by design — absence of
-    a record is not eligibility."""
-    reg = EligibilityRegistry()
+    a record is not eligibility.
+
+    `traded_universe` scopes `g1_ready()` only (ARCH-06 §43). It does NOT
+    change which records exist or what `resolve()` answers for any of them —
+    a record outside the traded universe still resolves exactly as before.
+    Defaults to `config/system.yaml`'s `compliance.traded_universe`; pass an
+    explicit set to override, or `frozenset()` to scope G1 to nothing.
+
+    Config-read failures are deliberately NOT swallowed into "unconfigured".
+    An unreadable config falls through to `None`, which checks every record —
+    the conservative direction. The alternative, treating a broken read as an
+    empty universe, would silently scope the gate's question down to nothing
+    and report a clean G1 on the strength of a missing file.
+    """
+    if traded_universe is None:
+        try:
+            from adaptive_apex.config import get_traded_universe, load_yaml
+            configured = get_traded_universe(load_yaml("config/system.yaml"))
+            traded_universe = configured or None
+        except Exception:
+            traded_universe = None
+
+    reg = EligibilityRegistry(traded_universe=traded_universe)
     reg.register(interim_btc_usd_kraken())
     reg.register(interim_spus_ibkr())
     reg.register(interim_isus_ibkr())

@@ -295,23 +295,47 @@ def test_open_item_1_deferral_is_safe_only_while_production_discloses_it():
     from. If this test ever fails, the programme is silently substituting
     the interim DR02 scaffolding for a ruling it was never meant to be —
     exactly what the milestone plan's M14 entry warns against.
+
+    **Rewritten 2026-08-05.** As first written this asserted the
+    PRE-amendment position — that an empty `ruling_authority` holds **G1**
+    open. The ratified amendment (`d302b0f` / `18c6d5e`, 2026-07-30) moved
+    that requirement to **G1-CERT**; §43 redefined states G1 "does NOT
+    require `ruling_authority` to be populated". The original was authored
+    against master while it was running pre-amendment logic on an unmerged
+    branch divergence. What the deferral actually rests on is unchanged and
+    is what this now pins.
     """
     registry = build_default_registry()
 
+    # G1 asks about screening evidence, scoped to the traded universe, and
+    # that evidence is in place. It is NOT a statement that G1 has passed.
     ready, blockers = registry.g1_ready()
-    assert ready is False
-    assert blockers
-    assert any("ruling authority" in b for b in blockers)
+    assert ready is True
+    assert blockers == []
 
-    # Every record, not merely the first one sampled.
+    # Every record, not merely the first one sampled. Each still declares the
+    # missing authority, and names G1-CERT rather than G1 as what it costs.
     for (asset_id, venue), record in registry._records.items():
         assert record.ruling_authority is None
         answer = registry.resolve(asset_id=asset_id, venue=venue, as_of=date(2026, 8, 5))
-        assert any("no Sharia authority" in e for e in answer.exclusions), (
-            f"{asset_id}/{venue} answered without declaring the missing authority"
+        assert any("G1-CERT" in e for e in answer.exclusions), (
+            f"{asset_id}/{venue} answered without naming G1-CERT"
         )
-        # Interim records may permit exposure; none may read as APPROVED.
+        # Interim records may permit exposure; none may read as APPROVED,
+        # and none may claim certification.
         assert record.status is not Status.APPROVED
+        assert record.certification_level is not CertificationLevel.CERTIFIED
+
+    # G1 being ready is not permission to tell anyone outside engineering
+    # that AMOS is Sharia-compliant. That claim stays blocked.
+    from adaptive_apex.compliance.g1_cert import (
+        Audience, ClaimPosture, ComplianceClaim, evaluate_g1_cert)
+
+    verdict = evaluate_g1_cert(
+        ClaimPosture(claim=ComplianceClaim.COMPLIANT, audience=Audience.EXTERNAL),
+        registry)
+    assert verdict.triggered is True
+    assert verdict.blocks is True
 
 
 # --------------------------------------------------------- gate wiring (M5)

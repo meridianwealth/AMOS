@@ -91,7 +91,21 @@ def get_compliance_config(cfg: dict) -> dict:
         "audience": str(compliance.get("audience", "ENGINEERING")),
         "external_capital": bool(compliance.get("external_capital", False)),
         "surfaces": list(compliance.get("surfaces") or []),
+        "traded_universe": tuple(compliance.get("traded_universe") or ()),
     }
+
+
+def get_traded_universe(cfg: dict) -> frozenset:
+    """The instruments G1's evidence question is scoped to (ARCH-06 §43).
+
+    Returns a frozenset of asset ids. **An absent or empty key returns an
+    empty set, and callers must treat that as "scope unknown", never as
+    "scope is everything".** `g1_ready()` takes the conservative reading —
+    an unconfigured universe falls back to checking every record, which can
+    only ever report MORE blockers, never fewer. A missing config key must
+    not be able to make a gate look readier than it is.
+    """
+    return frozenset(get_compliance_config(cfg)["traded_universe"])
 
 
 def get_cost_config(cfg: dict) -> dict:
