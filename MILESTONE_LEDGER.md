@@ -2687,8 +2687,15 @@ Files touched:
   - `README.md`, `STRATEGY_HISTORY.md` — §6's sweep, corrected in place.
   - Vault: `01-architecture/S43-governance-gates.md` (§43 canonical text),
     `03-decisions/AMOS-approval-pack-v1.0-ported.md` (new),
-    `03-decisions/Interim Sharia Screening Framework.md` (DR02 retitle, found
+    ~~`03-decisions/Interim Sharia Screening Framework.md`~~ (DR02 retitle, found
     already applied), `05-build/open-items.md` (ratification table).
+    *(Path corrected in place 2026-08-05: now
+    `03-decisions/DR02-interim-sharia-screening-framework.md`. Accurate as
+    written — that WAS the filename on 2026-07-30. The retitle had dropped the
+    `DR02-` prefix, which on 2026-08-05 caused a filename search to conclude
+    DR02 did not exist; the prefix has been restored and the title is
+    unchanged. The struck path is left visible because it is what this entry
+    recorded at the time.)*
 
 ### The "Mr. Mufti" guard
 
