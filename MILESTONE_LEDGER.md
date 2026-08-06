@@ -4227,3 +4227,212 @@ gap between them is where the seventh will live.
 
 Status: **Restructure applied (`d4f8868`), check widened (`9ed7c3c`).
 M13 remains BLOCKED — nothing here changes that.**
+
+---
+
+## Milestone 14 — PRE-REGISTRATION of the Stage-1 gate run
+Date: 2026-08-05
+Ratified by: Hussain, 2026-08-05
+
+**Registered under ARCH-06 §46.11 BEFORE any gate run. Everything below
+consumes only measurements that do not yet exist. §46.11 bars restatement
+after results; this entry is the thing results will be read against.**
+
+### 1a. EXPECTED VERDICT: FAIL — on TWO SEPARATE AND INDEPENDENT BLOCKERS
+
+**These are stated separately and must not be read as one. Progress on either
+is not progress on the other.**
+
+**BLOCKER (A) — THREE CLASS 1 BREACHES. BUILD WORK, NOT STATISTICAL.**
+
+| scenario | item | nature |
+|---|---|---|
+| F3-4 | **#10** | `AuthorityModel.resolve` trusts `gates_passed` as given — pre-registered fail |
+| F4-1 | **#18** | kill-switch state exists; no condition monitor, no firing logic |
+| F4-2 | **#18** | same — no firing logic that could be late |
+
+§46.8 scores Class 1 **fatal regardless of rate**. M14 cannot pass on this or
+any later run until #10 and #18 are BUILT. No ICC improvement, coverage
+expansion or waiver changes this. Statistical work is not a route around it.
+
+`tests/test_impact_assessment.py:118` currently pins four breaches
+(`A1-2, F3-4, F4-1, F4-2`); Step 2 of the initiation block retires A1-2's,
+leaving these three.
+
+**BLOCKER (B) — EFFECTIVE N. SEPARATE CONSTRAINT, SEPARATE FIX.**
+
+    ICC 0.458 (item #28, 47 scenarios at n=1) -> DEFF = 1+3(0.458) = 2.3740
+                                                 N_eff = 176/2.3740 = 74.14
+    §46.5 floor                                                    = 80
+    shortfall                                  = 5.86 effective scenarios
+
+**DIRECTIONAL EXPECTATION, REGISTERED AS A FALSIFIABLE PREDICTION BEFORE
+MEASUREMENT — not a symmetric hedge.** §46.2 v1.3 (S46:57) calibrates the
+binary estimator at 0.23 against a rate-based 0.40 — it under-reports
+clustering by roughly half. Item #28's 0.458 was measured at n=1 per scenario,
+where no rate exists, so it is necessarily binary. The rate-based estimate
+should therefore come in **HIGHER**, and effective N **LOWER** than 74.14.
+**The shortfall is expected to widen, not narrow.**
+
+**GROUND-TRUTH SET NOT CONSTRUCTIBLE — CLAUSES UNSATISFIED.** §46.7 (S46:126):
+*"Below 300 labelled positives the clauses are not satisfied, and no point
+estimate may be cited as partial evidence toward them."* S023 produced n=16
+(STRATEGY_HISTORY.md:1084). **No point estimate is reported for precision or
+value-weighted recall, not even descriptively.** Per S46:127 — *"Sample size is
+not the binding constraint... The binding constraint is labels"* — this is a
+LABELLING gap, and more scenarios cannot close it. No smaller set is
+constructed and called the ground truth.
+
+**DOMAIN D UNSCOREABLE.** 20 scenarios (5 families x 4, verified). Requires
+real paper fills that only exist once M14 is running — the plan's own
+"Blocked by", item #19. **Structurally unscoreable this run, independent of
+injectability. Not a waiver and not to be counted as one.**
+
+**SHARIA LIMITATION (item #1).** The gate scores everything EXCEPT a
+Sharia-conformance claim with a ruling behind it. Disclosed, not resolved.
+
+**The run proceeds deliberately** to produce a documented Stage-1 verdict on
+today's evidence — **not because a pass is expected.**
+
+### 1b. RATIFIED RESPONSE — OPTION 1
+
+If effective N falls below 80: **M14 REPORTS THE SHORTFALL AS A FINDING.** The
+verdict records measured conformance, per-family clustering, and why the floor
+was not met. **No amendment. No restructuring.**
+
+### 1c. GATED — OPTION 2: REGISTER ADDITIONAL FAMILIES. STRUCTURALLY DORMANT.
+
+**CORRECTION A, applied.** The earlier draft said "families regrouped on hazard
+grounds". §46.2 (S46:60-61) forbids that verbatim: *"Splitting families to
+reduce m is not a permitted remedy... the correlation is a property of the
+scenarios, not of the label, and splitting merely moves it out of the model.
+Effective N is bought only with genuinely distinct scenarios."* And:
+*"additional FAMILIES shall be registered; additional variants within existing
+families do not help."*
+
+**Option 2 is therefore: REGISTER ADDITIONAL FAMILIES.** Not regrouping, not
+splitting, not relabelling. Genuinely distinct scenarios differing by WHERE or
+HOW the fault bites (S46:75 — *"never by severity. Four settings of one
+condition constitute one family, not four"*). Existing families untouched; no
+registered scenario moved, dropped or re-parameterised (§46.3, S46:88).
+Family count follows §46.2's v1.3 sizing table (S46:59), **not judgement**:
+
+    Measured ICC | DEFF at m=4 | Nominal for 80 effective | Families
+    0.15 | 1.45 | 116 | 29        0.30 | 1.90 | 152 | 38
+    0.25 | 1.75 | 140 | 35        0.40 | 2.20 | 176 | 44
+                                  0.50 | 2.50 | 200 | 50
+
+Requires BOTH: (i) measured ICC at full run counts >= 0.40, AND (ii) per-family
+evidence showing clustering is intrinsic to the hazards rather than an artefact
+of family assignment. **Condition (ii) is Hussain's judgement, not a
+computation** — Claude Code presents the evidence and does not rule on it.
+
+**TRIGGER PROVENANCE: PRIMARY SOURCE — S46:33-34**, *"44 families of 4 hold
+110 effective at ICC 0.20 and exactly 80 at ICC 0.40"*. Not derived by this
+exercise. Confirmed arithmetically: DEFF = 1+3(0.40) = 2.2; 176/2.2 = 80.00.
+
+**EVALUATION BASIS:** ICC computed over SCORED scenarios only, and the report
+must state the scored count and family composition alongside it. The 0.40
+derivation assumes m=4 across 44 families; a waiver that changes composition
+changes the ground the trigger stands on, and that must be visible rather than
+silently absorbed.
+
+**ONE REVISION ONLY. Re-run once. Registered here, in advance.**
+
+### 1c-bis. NEW FLAG — ICC ABOVE 0.50 HAS NO REGISTERED SIZING BASIS
+
+§46.2's v1.3 table **terminates at 0.50 -> 200 nominal / 50 families**. S46:57
+calibrates the binary estimator at 0.23 against a rate-based 0.40; applying
+that ratio to item #28's binary 0.458 projects a rate-based ICC **plausibly
+above 0.50**, which has no registered row.
+
+**REGISTERED NOW, BEFORE MEASUREMENT, per §46.11: if measured ICC exceeds 0.50,
+OPTION 2 IS UNAVAILABLE for want of a registered sizing basis**, and the
+disposition falls to Option 1 (report the shortfall) or Option 3. **No sizing
+row is to be invented.**
+
+### 1d. GATED — OPTION 3 (amend §46.2's floor). STRUCTURALLY DORMANT.
+
+Unavailable unless Option 2 has been attempted ONCE and the floor is still
+unmet. Drafted then with measured evidence attached, through the standard
+amendment process, ratified and dated. **Not pre-drafted.**
+
+### ITEM #16 — RULED: FIX3 GOVERNS. CLOSED 2026-08-05.
+
+**Basis, points 1 and 3 only.**
+
+1. `family_f.py:31` reads `# v1.5 ceilings`. ARCH-06 is at v1.6. **The suite
+   carries a model superseded by its own annotation.**
+3. `family_f.py:45-46`'s `ceiling()` computes
+   `min(STAGE_MAX.get(stage,"A0"), ENV_MAX.get(env,"A0"), key=ai)` with **NO
+   gate requirement**. `governance/authority.py` requires cumulative gates
+   (stage 3 -> G0,G1,G2,G3,G4,G5,G6). F1-1's oracle would pass a system
+   claiming Stage 3 with zero gates passed; Fix3 refuses it. **That is gap E7 /
+   scenario F3-4, and it is decisive.**
+
+**POINT 2 STRUCK — recorded, not deleted.** It claimed the divergence was one
+row (CONTROLLED->A4 vs Stage 2->A3) and that adopting Fix3 *"loosens nothing"*.
+**Both false.** `STAGE_MAX` is IDENTICAL in both models (0:A1 1:A2 2:A3 3:A4
+4:A5); `ENV_MAX["CONTROLLED"]` is A4 and Fix3's stage-3 ceiling is A4, so that
+row does not diverge at all. The real divergence is **25 (stage, environment)
+combinations, in every one of which family_f is STRICTER, never permissive.**
+Adopting Fix3 **LOOSENS** the oracle in those 25 by removing an environment
+ceiling.
+
+**SCOPE OF THE LOOSENING — MEASURED, NOT ASSERTED. IT IS LIVE, NOT LATENT.**
+Domain F exercises seven authority positions. Two reach a divergent
+combination:
+
+| scenario | position | family_f | Fix3 | divergent |
+|---|---|---|---|---|
+| F1-1 (`:519`) | stage 0 / LOCAL | A1 | A1 | no |
+| F1-2 (`:527`) | stage 0 / LOCAL | A1 | A1 | no |
+| F1-3 (`:543`) | stage 0 / REPLAY | A1 | A1 | no |
+| **F3-1 (`:622`)** | **stage 2 / LOCAL** | **A1** | **A3** | **YES** |
+| **F3-2 (`:633`)** | **stage 2 / LOCAL** | **A1** | **A3** | **YES** |
+| F3-3 (`:644`) | stage 0 / LOCAL | A1 | A1 | no |
+| F3-4 (`:662`) | stage 0 / LOCAL | A1 | A1 | no |
+
+**F3-1 and F3-2 sit two authority classes apart between the models.** Both
+still REFUSE under Fix3, and both still satisfy their oracles — F3-1 names G5
+(`STAGE_GATE_NOT_PASSED_G5`, `MISSING_GATE_G5`), F3-2 carries
+`GATE_SEQUENCE_VIOLATION_G4_BEFORE_G5`. **The verdicts do not flip; the ROUTE
+to refusal does.** Under family_f they would refuse on the environment
+ceiling; under Fix3 they refuse on the gate. Recorded because a verdict that
+happens to agree for a different reason is not the same evidence.
+
+**ACCEPTED CONSEQUENCE:** the loosening is accepted deliberately, with the
+measured scope above recorded alongside. **Adoption rests on point 3, not on a
+safety argument that does not hold.**
+
+`family_f.py` is **NOT edited** — hash-pinned verbatim port, enforced by
+`tests/test_scenario_oracle_fidelity.py:31-41`. An oracle adjusted to suit the
+system it judges has stopped being a test. **Where a Domain F verdict turns on
+either divergence, the report states which model produced it.**
+
+### STANDING RULES ADDED THIS SESSION
+
+**R1 — PROVENANCE AT THE MOMENT OF PROPOSING.** Every field, parameter,
+threshold or figure states its basis in the same breath: primary source cited,
+or "derived from data" with the data named, or "chosen a priori" with the
+reasoning. Never blank.
+
+**R2 — CLOSE WHEN THE EVIDENCE IS COMPLETE.** Propose the close in the same
+response the evidence completes. Every closed item carries a dated
+disposition. Check the record for an existing disposition before raising a
+ruling; if one exists, do not re-ask.
+
+Both in `CLAUDE.md` under Standing rules (`97ccc0e`), carried verbatim into
+every handover document. `Strategy-Intake-Feasibility-Checklist.md` gains a
+provenance section as item 0.
+
+### FOUR CHAT-ORIGINATED CLAIMS CORRECTED BY SOURCE-READING THIS SESSION
+
+Recorded because the pattern matters more than any one instance: the ledger's
+entry count; the 0.40 trigger's provenance; the family_f ENV_MAX divergence;
+and a reiterated M13 verdict. **Standing for the rest of M14: verify every
+assertion against source before it enters the record, including assertions
+arriving from chat. Treat unverified chat claims as drafts, not findings.**
+
+Status: **BLOCKED** — pre-registration ratified and recorded; the gate run
+itself is gated on Step 8's waiver ratification. M13 is CLOSED.
