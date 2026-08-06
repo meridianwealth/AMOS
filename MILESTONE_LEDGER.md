@@ -5961,11 +5961,32 @@ information than one that disagrees.
 
 **Consequence, stated plainly because it governs what remains:** *no amount of
 the remaining surface-building can satisfy §46.2's effective-N floor.* The 103
-unscored scenarios sit in 22 unscored families and 22 partially-scored ones;
-scoring every one of them reaches 176 nominal and 57.43 effective. Raised as
-**open item #55**, as architecture's and not engineering's — §46.11 forbids
-restating a criterion after seeing results, so the question is whether 80 was
-set against a register that can produce it, and that is not mine to answer.
+unscored scenarios sit in ~~22 unscored families and 22 partially-scored
+ones~~; scoring every one of them reaches 176 nominal and 57.43 effective.
+Raised as **open item #55**, as architecture's and not engineering's — §46.11
+forbids restating a criterion after seeing results, so the question is whether
+80 was set against a register that can produce it, and that is not mine to
+answer.
+
+> **CORRECTED 2026-08-06, same day, before this addendum had been acted on.**
+> The struck phrase was wrong and was written from the gate output's per-family
+> line, which reports *passes / scored* and not *scored / total* — so it cannot
+> say how many families are complete, and I read it as though it could. Checked
+> by counting `total` and `scored` per family across both harnesses directly.
+>
+> The true split is **22 unscored families (88 scenarios) and 8
+> partially-scored ones (15 scenarios)**; 88 + 15 = 103, which is the only part
+> of the original sentence that was right. Fourteen families are already
+> complete: A2, A6, E1, E2, E3, F1–F7, G1, H2.
+>
+> **This strengthens #55 rather than weakening it, and that is why it is worth
+> correcting rather than letting stand.** 88 of the 103 remaining scenarios lie
+> in families never scored at all — which is precisely the effective-N-friendly
+> kind of work, the kind that raises the family count rather than the cluster
+> size. So the bound above is not a statement about a badly-chosen route: it
+> survives the *best available* route being taken in full, because m is pinned
+> at 4.0 by the register's own shape whichever order the families are scored
+> in. The ceiling is 57.43 against a floor of 80 either way.
 
 **#55 is a different objection from #50 and both bind the same criterion.**
 #50 says the ICC figure is unmeetable in substance on deterministic oracles.
