@@ -46,6 +46,9 @@ from adaptive_apex.governance.authority import (
     build_default_model,
     canonical_gate_preconditions,
 )
+from adaptive_apex.governance.gate_evidence import (
+    FixtureAllGatesEvidenced,
+)
 
 RULED_ON = date(2026, 7, 30)
 AUTHORITY = "Mufti Taqi Usmani, Chairman — AAOIFI Shariah Board"
@@ -56,6 +59,19 @@ GATES_STAGE_2 = (Gate.G0, Gate.G1, Gate.G2, Gate.G3, Gate.G4, Gate.G5)
 def _ruling(max_days: int = 30) -> UnverifiedHoldRuling:
     return UnverifiedHoldRuling(
         max_days=max_days, ruling_authority=AUTHORITY, ruled_on=RULED_ON)
+
+
+def _evidenced(model: AuthorityModel) -> AuthorityModel:
+    """Attach fixture gate evidence to a production-shaped model.
+
+    Open item #10 (built 2026-08-06) made a claimed gate require an evidence
+    package. Every test in this file posits G0-G5 as conferred in order to
+    exercise DR02's G5 PRECONDITION — a different rule entirely — so the
+    fixture supplies them. Tests that are about the evidence requirement itself
+    live in `tests/test_gate_evidence.py` and use the real, empty registry.
+    """
+    model.gate_evidence = FixtureAllGatesEvidenced()
+    return model
 
 
 def _stage_2_request(**overrides) -> AuthorityRequest:
@@ -71,7 +87,8 @@ def _stage_2_request(**overrides) -> AuthorityRequest:
 
 
 def _model_with_g5(satisfied: bool) -> AuthorityModel:
-    return AuthorityModel(gate_preconditions={
+    return AuthorityModel(gate_evidence=FixtureAllGatesEvidenced(),
+                          gate_preconditions={
         Gate.G5: GatePrecondition(
             gate=Gate.G5, satisfied=satisfied,
             reason="" if satisfied else "period unset", source="DR02")})
@@ -148,7 +165,7 @@ def test_the_gate_refuses_when_no_decision_date_is_supplied():
     its expiry is an override with no expiry — which is the exact thing DR02's
     condition exists to prevent, one level up. So no date means no pass.
     """
-    r = build_default_model().resolve(_stage_2_request())
+    r = _evidenced(build_default_model()).resolve(_stage_2_request())
     assert r.permitted is False
     assert "GATE_PRECONDITION_DATE_REQUIRED_G5" in r.reasons
     assert r.authority_granted is AuthorityClass.A0
@@ -162,7 +179,7 @@ def test_the_precondition_applies_to_gates_relied_on_not_merely_listed():
     Stage 2 claim relies on G5 whether or not it lists it. Dropping a gate from
     the list must never be a route around its precondition.
     """
-    r = build_default_model().resolve(_stage_2_request(
+    r = _evidenced(build_default_model()).resolve(_stage_2_request(
         gates_passed=(Gate.G0, Gate.G1, Gate.G2, Gate.G3, Gate.G4),
         as_of=AFTER_EXPIRY))
     assert r.permitted is False
@@ -181,7 +198,7 @@ AFTER_EXPIRY = date(2026, 12, 1)
 # `AuthorityRequest.as_of`. A model built once at process start therefore
 # still expires correctly, instead of freezing the answer at startup.
 def _live_model() -> AuthorityModel:
-    return build_default_model()
+    return _evidenced(build_default_model())
 
 
 @pytest.mark.parametrize("stage,env,auth,act", [
@@ -333,7 +350,7 @@ def test_stage_0_and_stage_1_are_untouched_by_the_condition():
     """R3's deferral is explicitly *"before Stage 2"*, so the condition must
     not reach back and block anything below it — including Apex's own declared
     position, which is where this would be noticed as a break."""
-    model = build_default_model()
+    model = _evidenced(build_default_model())
 
     stage_0 = model.resolve(AuthorityRequest(
         program_stage=0, environment=Environment.LOCAL,
@@ -354,7 +371,7 @@ def test_the_shipped_position_still_resolves():
     this change does, it must be a no-op at the position Apex actually
     declares."""
     from adaptive_apex.governance.authority import APEX_DECLARED_POSITION
-    r = build_default_model().resolve(APEX_DECLARED_POSITION)
+    r = _evidenced(build_default_model()).resolve(APEX_DECLARED_POSITION)
     assert r.permitted is True
     assert r.reasons == ()
 
@@ -380,11 +397,13 @@ def test_the_bare_model_applies_no_preconditions():
     is an explicit act, so a precondition can never arrive by accident in a
     context that only meant to ask what the mapping says."""
     assert AuthorityModel().gate_preconditions == {}
-    assert AuthorityModel().resolve(_stage_2_request()).permitted is True
+    assert AuthorityModel(
+        gate_evidence=FixtureAllGatesEvidenced()
+    ).resolve(_stage_2_request()).permitted is True
 
 
 def test_resolution_stays_deterministic():
-    model = build_default_model()
+    model = _evidenced(build_default_model())
     assert model.resolve(_stage_2_request()) == model.resolve(_stage_2_request())
 
 
@@ -403,7 +422,16 @@ def _pipeline_declaring(tmp_path, **governance_overrides):
     cfg["governance"].update(governance_overrides)
     path = tmp_path / "forged_system.yaml"
     path.write_text(yaml.safe_dump(cfg), encoding="utf-8")
-    return RuntimePipeline(config_path=str(path))
+    # Fixture gate evidence, added 2026-08-06 (open item #10). These tests
+    # forge a config declaring Stage 2 with G0-G5 in order to exercise DR02's
+    # G5 PRECONDITION and its date threading. Production now refuses a
+    # config-declared gate that carries no evidence package — which is #10
+    # working, and is asserted directly in
+    # `test_the_production_pipeline_refuses_a_config_declared_gate` below
+    # rather than being allowed to silently disable these.
+    return RuntimePipeline(
+        config_path=str(path),
+        authority_model=_evidenced(build_default_model()))
 
 
 _EVENT_IN_WINDOW = {
@@ -487,3 +515,36 @@ def test_one_process_gives_different_answers_either_side_of_the_expiry(tmp_path)
 
     assert before.decision.governance.permitted is True
     assert after.decision.governance.permitted is False
+
+
+def test_the_production_pipeline_refuses_a_config_declared_gate(tmp_path):
+    """The counterpart to `_pipeline_declaring`'s fixture, and the reason that
+    fixture is not a way of disabling open item #10.
+
+    Every other pipeline test in this file injects a model carrying fixture
+    evidence, so none of them would notice if the evidence requirement were
+    removed. This one uses the PRODUCTION default: the same forged Stage-2
+    config, and the same event that those tests get a permitted resolution
+    for, must be refused — because `config/system.yaml` is trivially editable
+    and a gate it declares has nothing behind it.
+    """
+    import yaml
+
+    from adaptive_apex.config import load_yaml
+    from adaptive_apex.runtime.pipeline import RuntimePipeline
+
+    cfg = load_yaml("config/system.yaml")
+    cfg["governance"].update(_STAGE_2_CONFIG)
+    path = tmp_path / "forged_system.yaml"
+    path.write_text(yaml.safe_dump(cfg), encoding="utf-8")
+
+    result = RuntimePipeline(config_path=str(path)).process_market_event(
+        instrument=_instrument(), market_event=_EVENT_IN_WINDOW)
+
+    assert result.stage == "GOVERNANCE"
+    assert result.authority_held == "A0", "refusal grants nothing"
+    reasons = result.decision.reasons
+    assert any(r.startswith("GATE_EVIDENCE_ABSENT_") for r in reasons), reasons
+    # All six declared gates are named, not just the first one found.
+    for gate in ("G0", "G1", "G2", "G3", "G4", "G5"):
+        assert f"GATE_EVIDENCE_ABSENT_{gate}" in reasons

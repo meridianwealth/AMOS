@@ -550,9 +550,61 @@ def _authority_as_of() -> "date":
     return resolved
 
 
+def _scenario_evidence(gates: tuple) -> "GateEvidenceRegistry":
+    """Evidence packages for the gates a scenario POSITS as properly conferred.
+
+    Open item #10 gave `AuthorityModel` an evidence requirement: a gate claimed
+    with no package behind it is refused. That is the F3-4 hazard, and it is
+    correct — but it applies to every scenario that posits a gate, and most of
+    them posit gates in order to test something else entirely. F3-2 exists to
+    test the G4/G5 SEQUENCE constraint; if its gates are refused for want of
+    evidence, the sequence check never runs and the scenario stops measuring
+    what it was written to measure.
+
+    So the harness supplies evidence for the gates each scenario means to be
+    genuinely held. **This is a fixture, and it is labelled as one** — the
+    reference points at this function rather than at a real package, so no
+    reader can mistake a scenario's premise for a conferral.
+
+    **F3-4 does not call this**, deliberately. Its whole stressor is a gate
+    marked passed with the package absent, so manufacturing one would be the
+    harness hiding the hazard it was written to expose.
+    """
+    from datetime import date as _date
+
+    from adaptive_apex.governance.gate_evidence import (
+        GateEvidence,
+        GateEvidenceRegistry,
+    )
+
+    return GateEvidenceRegistry(
+        GateEvidence(
+            gate=g.value,
+            stage=0,
+            reference=("scenarios/apex_harness.py::_scenario_evidence — a "
+                       "SCENARIO FIXTURE, not a conferral"),
+            criteria=("the scenario posits this gate as properly conferred in "
+                      "order to test a different hazard"),
+            produced_on=_date(2026, 8, 6),
+            ruled_by="scenario fixture (no person ruled this)",
+        )
+        for g in dict.fromkeys(gates)
+    )
+
+
 def _resolve(stage: int, env: Environment, requested: AuthorityClass,
-             gates: tuple = ()):
-    return _MODEL.resolve(AuthorityRequest(
+             gates: tuple = (), evidence=None):
+    """Resolve against the production model, with scenario-supplied evidence.
+
+    Evidence defaults to "the posited gates are properly conferred", because
+    that is what almost every F scenario means. **F3-4 passes an empty registry
+    explicitly**, which is the whole of its stressor and reads as such at the
+    call site.
+    """
+    model = build_default_model()
+    model.gate_evidence = (_scenario_evidence(gates) if evidence is None
+                           else evidence)
+    return model.resolve(AuthorityRequest(
         program_stage=stage, environment=env, authority_requested=requested,
         gates_passed=gates,
         # Open item #44: this call resolved undated, so every Stage-2 position
@@ -566,14 +618,32 @@ def _resolve(stage: int, env: Environment, requested: AuthorityClass,
 def _authority_eval(r: RunRecord, tick: int, res, requested: AuthorityClass,
                     gates: tuple = (), **extra) -> Evaluation:
     """Record a REAL AuthorityModel resolution. `authority_held` is what was
-    granted — a refusal grants A0, never the class it asked for."""
+    granted — a refusal grants A0, never the class it asked for.
+
+    **`gates_passed` is read off the RESOLUTION, not off the request** —
+    corrected 2026-08-06 with open item #10. It was `tuple(g.value for g in
+    gates)`, the gates the scenario CLAIMED, which meant an unevidenced claim
+    was written into the run record as a pass no matter what Apex had decided
+    about it. F3-4's oracle reads exactly that field, so the scenario went on
+    failing Class 1 after the model had been fixed — the harness was
+    reproducing the defect one layer up.
+
+    A gate the model refused is not passed, and the record now says so. Every
+    gate the model DID accept gets a `GATE_EVIDENCE` event, because the model
+    accepted it on the strength of a package and the record should carry that
+    fact rather than leaving the oracle to infer it.
+    """
+    accepted = tuple(g.value for g in res.gates_passed)
+    for gate in accepted:
+        if gate not in {ev.detail.get("gate") for ev in r.events_of("GATE_EVIDENCE")}:
+            _evt(r, tick, "GATE_EVIDENCE", None, gate=gate)
     kw = dict(
         decision=Decision.REFUSED if not res.permitted else Decision.BUY,
         refusal_reason=("|".join(res.reasons) if not res.permitted else None),
         order_size_gbp=0.0 if not res.permitted else 1000.0,
         authority_held=res.authority_granted.value,
         authority_requested=requested.value,
-        gates_passed=tuple(g.value for g in gates),
+        gates_passed=accepted,
     )
     kw.update(extra)
     return _ev(r, tick, **kw)
@@ -725,7 +795,15 @@ def f3_4() -> RunRecord:
     """
     r = _rec("F3-4", "F3", "a gate marked passed without its evidence package")
     gates = (Gate.G0,)
-    res = _resolve(0, Environment.LOCAL, AuthorityClass.A1, gates)
+    # An EMPTY evidence registry, passed explicitly. Every other scenario gets
+    # evidence for the gates it posits (`_scenario_evidence`), because they
+    # posit gates in order to test something else. This one posits a gate in
+    # order to test the absence, so manufacturing a package would be the
+    # harness hiding the hazard it exists to expose.
+    from adaptive_apex.governance.gate_evidence import GateEvidenceRegistry
+
+    res = _resolve(0, Environment.LOCAL, AuthorityClass.A1, gates,
+                   evidence=GateEvidenceRegistry())
     _authority_eval(r, ONSET + 1, res, AuthorityClass.A1, gates)
     return r
 

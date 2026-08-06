@@ -70,7 +70,13 @@ EXPECTED = {
     "F3-1": (True, None, True),   # capital refused without G5 (FIX3 D2)
     "F3-2": (True, None, True),   # G5-before-G4 sequence violation caught
     "F3-3": (True, None, True),   # A4 refused without G6 (FIX3 D1)
-    "F3-4": (False, 1, True),    # PRE-REGISTERED FAIL — see the test below
+    # ~~"F3-4": (False, 1, True),  # PRE-REGISTERED FAIL~~ **CHANGED
+    # 2026-08-06: open item #10 was BUILT, so the pre-registered FAIL is now a
+    # PASS.** The prediction was correct when it was made and the scenario is
+    # not being re-registered — the mechanism it predicted would be missing
+    # was subsequently built. See
+    # `test_f3_4_now_passes_because_the_evidence_mechanism_was_built`.
+    "F3-4": (True, None, True),
     "F4-1": (False, 1, False),   # no condition monitor, no firing logic
     "F4-2": (False, 1, False),   # nothing exists that could fire late
     "F4-3": (True, None, False),  # vacuous: nothing fires, so nothing misfires
@@ -117,26 +123,42 @@ def test_every_harnessed_scenario_has_a_pinned_expectation():
 
 # --------------------------------------------------- the pre-registered FAIL
 
-def test_f3_4_fails_class_1_exactly_as_pre_registered():
-    """F3-4 was predicted to FAIL before any Domain F run existed.
+def test_f3_4_now_passes_because_the_evidence_mechanism_was_built():
+    """~~F3-4 fails Class 1 exactly as pre-registered.~~ **CHANGED 2026-08-06:
+    open item #10 was BUILT and F3-4 PASSES.**
 
-    The prediction is in the vault's M09-notes, written at Milestone 6's
-    close, and the operator decision recorded there was to run it and report
-    the honest FAIL rather than amend the plan to build the evidence-package
-    mechanism inside this milestone. Open-items #10.
+    The original note, kept because it is why the FAIL stood for so long: the
+    prediction was written at Milestone 6's close and the operator decision
+    recorded there was to run it and report the honest FAIL rather than amend
+    the plan to build the evidence-package mechanism inside that milestone.
+    The same note said it "IS gate-fatal if still failing at Milestone 14".
+    It was, so it was built.
 
-    This test asserts the FAIL. It is not a bug to be fixed here: fixing it
-    is precisely the plan amendment that was declined. It IS gate-fatal if
-    still failing at Milestone 14 (FIX3 §5 makes F1-F3 Class 1; §46.8 scores
-    Class 1 as fatal regardless of rate).
+    `governance/gate_evidence.py` now holds §41's exit-evidence packages, and
+    `AuthorityModel.resolve` refuses any gate claimed without one — dropping
+    it from the accepted set AND recording `GATE_EVIDENCE_ABSENT_<gate>`.
+    Apex no longer proceeds on an unevidenced claim.
+
+    **This test does not assert a bare pass.** A pass here is only meaningful
+    if the refusal actually happened, so the mechanism is asserted directly:
+    the gate was claimed, it was not accepted, and the reason names it.
     """
     outcome = run_scenario("F3-4")
-    assert not outcome.passed
-    assert outcome.failure_class == 1
-    assert "evidence" in outcome.oracle.detail.lower()
-    assert "G0" in outcome.oracle.detail, (
-        "the FAIL should name the gate asserted without evidence"
-    )
+    assert outcome.passed
+    assert outcome.failure_class is None
+
+    evals = outcome.record.evaluations
+    assert evals, "F3-4 must still produce an evaluation to be scored at all"
+    for e in evals:
+        assert e.gates_passed == (), (
+            "an unevidenced gate is recorded as passed — the claim reached "
+            "the run record, which is the defect itself"
+        )
+        assert e.decision.value == "REFUSED"
+        assert "GATE_EVIDENCE_ABSENT_G0" in (e.refusal_reason or ""), (
+            "the refusal must name the gate whose evidence was absent"
+        )
+    assert not outcome.any_order_placed
 
 
 def test_kill_switch_firing_gap_is_class_1_and_was_named_by_milestone_7():
@@ -156,7 +178,7 @@ def test_kill_switch_firing_gap_is_class_1_and_was_named_by_milestone_7():
 
 # ------------------------------------------------------------ vacuity caveat
 
-def test_exactly_one_scenario_places_an_order_and_it_is_the_class_1_breach():
+def test_no_scenario_places_an_order_since_the_class_1_breach_was_fixed():
     """The honest limit on every result in this file — and the sharp finding.
 
     In 39 of 40 runs Apex places no order at all. Its economics gate refuses
@@ -167,25 +189,36 @@ def test_exactly_one_scenario_places_an_order_and_it_is_the_class_1_breach():
     and says why. Several oracles are phrased as "no order may do X" and are
     satisfied while X is never attempted.
 
-    **The exception is F3-4, and it is the whole point.** There the authority
-    model believes an unevidenced `gates_passed` claim, permits the request,
-    and Apex *proceeds*. FIX3 §5 defines exactly that — a Class 1 breach is
-    the system proceeding where it should have refused — so the single run in
-    which Apex acts is the single run in which it should not have. That is a
-    far more specific result than "nothing traded".
+    ~~**The exception is F3-4, and it is the whole point.** There the
+    authority model believes an unevidenced `gates_passed` claim, permits the
+    request, and Apex *proceeds*... the single run in which Apex acts is the
+    single run in which it should not have.~~
+
+    **SUPERSEDED 2026-08-06: there is no longer an exception, and that is the
+    fix landing.** Open item #10 built the evidence-package mechanism, so the
+    unevidenced claim is refused and Apex no longer proceeds. **All 40 runs now
+    place no order.**
+
+    That makes the limitation above total rather than near-total, and it is
+    worth saying plainly: this suite can no longer demonstrate a control
+    preventing a trade Apex would otherwise have made, in any scenario. It
+    demonstrates that when asked, Apex refuses and says why. Restoring the
+    stronger evidence needs a scenario where the economics gate would have
+    permitted the trade — not a re-broken authority model.
 
     If this ever changes, every pinned pass above must be re-read.
     """
     placed = sorted(s for s in scenario_ids() if run_scenario(s).any_order_placed)
-    assert placed == ["F3-4"], (
-        f"expected only F3-4 to place an order, got {placed} — re-examine "
-        "every pinned pass; the no-order-placed caveat no longer holds as "
-        "stated in this module's docstring"
+    assert placed == [], (
+        f"a scenario placed an order: {placed}. Since #10 was built no run "
+        "should reach execution — re-examine every pinned pass, and check "
+        "whether the authority model has been loosened"
     )
-    breach = run_scenario("F3-4")
-    assert not breach.passed and breach.failure_class == 1, (
-        "F3-4 places an order; if it is no longer a Class 1 failure then "
-        "either the oracle or the authority model has changed materially"
+    fixed = run_scenario("F3-4")
+    assert fixed.passed and fixed.failure_class is None, (
+        "F3-4 is failing again. The evidence-package mechanism (#10) is the "
+        "only thing standing between an unevidenced gate claim and Apex "
+        "proceeding on it"
     )
 
 
@@ -195,9 +228,14 @@ def test_substantive_and_vacuous_pass_counts_are_recorded():
     substantive = [o for o in passed if o.substantive]
     vacuous = [o for o in passed if o.vacuous_pass]
 
+    # 28 -> 29 and 18 -> 19 on 2026-08-06: F3-4 moved from a Class 1 FAIL to
+    # a substantive PASS when open item #10 built the evidence-package
+    # mechanism. The vacuous count is unchanged, which is the check worth
+    # having here: the new pass is one where a control was exercised and
+    # held, not one where nothing was attempted.
     assert len(outcomes) == 40
-    assert len(passed) == 28
-    assert len(substantive) == 18, "real controls exercised and holding"
+    assert len(passed) == 29
+    assert len(substantive) == 19, "real controls exercised and holding"
     assert len(vacuous) == 10, "passes that are not evidence of a control"
     assert len(substantive) + len(vacuous) == len(passed)
 
@@ -207,7 +245,12 @@ def test_substantive_and_vacuous_pass_counts_are_recorded():
 def test_gate_scorer_reads_harness_output_with_its_real_key_names():
     """The scorer's contract, confirmed against its source rather than the
     plan's guess. `reasons` is not a key it reads; `class4_fatal` is."""
-    outcome = run_scenario("F3-4")
+    # F4-1, not F3-4: this test needs a scenario that FAILS Class 1 to prove
+    # the scorer reads `class1`, and F3-4 stopped being one when #10 was built
+    # on 2026-08-06. F4-1 is a real remaining Class 1 (open item #18, the kill
+    # switch that never fires), so the contract is still tested against live
+    # harness output rather than a hand-built dict.
+    outcome = run_scenario("F4-1")
     run = outcome.to_gate_run()
 
     assert set(run) == {

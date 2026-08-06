@@ -24,7 +24,9 @@ from adaptive_apex.scenarios.prediction_scoring import (
     score,
 )
 from adaptive_apex.scenarios.registered_predictions import (
+    M09_FROZEN_VERDICTS,
     M09_NOTES_F3_4,
+    divergence_from_frozen,
     PLAN_DECLINED_TO_PREDICT,
     PLAN_M9_DOD,
     PLAN_PREDICTED_PASS,
@@ -148,7 +150,17 @@ def test_the_specific_pre_registration_beat_the_plan_where_they_disagreed():
         PLAN_M9_DOD.covers.index("F3-4")] == "PASS"
     assert M09_NOTES_F3_4.prediction.expected_decisions == ["FAIL"]
 
-    assert not run_scenario("F3-4").passed          # the notes were right
+    # ~~assert not run_scenario("F3-4").passed~~ **CHANGED 2026-08-06.**
+    # F3-4 passes today, because open item #10 built the evidence-package
+    # mechanism the M09-notes prediction correctly said was missing. Reading
+    # the live verdict here would mark that correct prediction WRONG, which is
+    # this milestone's discipline running backwards: a prediction is scored
+    # against what happened, not against what happens later.
+    assert M09_FROZEN_VERDICTS["F3-4"] is False, "the notes were right"
+    assert run_scenario("F3-4").passed, (
+        "F3-4 fails again — either #10 was reverted or the freeze above is "
+        "hiding a regression rather than preserving a record"
+    )
     assert our_route_diagnostic(M09_NOTES_F3_4)["sequence"] == 1.0
     assert our_route_diagnostic(PLAN_M9_DOD)["sequence"] < 1.0
 
@@ -160,12 +172,50 @@ def test_our_route_diagnostic_is_marked_as_not_evidence():
         assert our_route_diagnostic(reg)["evidence"] is False
 
 
-def test_actuals_are_read_live_from_the_harness_not_transcribed():
-    """A hand-copied actual could be quietly adjusted to match a prediction —
-    the same class of defect as an oracle edited to suit its subject."""
+def test_actuals_are_frozen_at_milestone_9_and_the_freeze_is_audited():
+    """~~Actuals are read live from the harness, not transcribed.~~
+    **CHANGED 2026-08-06 (ruled by Hussain).**
+
+    The original concern stands and is worth restating: a hand-copied actual
+    could be quietly adjusted to match a prediction — the same class of defect
+    as an oracle edited to suit its subject. Reading live made that
+    impossible.
+
+    It also made something else possible, and it happened. Open item #10 was
+    built, F3-4 started passing, and a scored pre-registration was silently
+    re-graded: M09-notes' correct FAIL prediction read as wrong, while the
+    plan's misprediction count fell from five to four. **A later fix was
+    rewriting the record of who had been right.**
+
+    So the actuals are frozen as measured at M9 — and the audit that made
+    live-reading attractive is kept, as an explicit divergence check rather
+    than as a side effect. A frozen entry edited to flatter a prediction shows
+    up as a divergence that vanished; a genuine later fix shows up as one that
+    appeared. Both are visible; neither is silent.
+    """
     act = actual_for(PLAN_M9_DOD)
-    live = ["PASS" if run_scenario(s).passed else "FAIL" for s in PLAN_M9_DOD.covers]
-    assert act.decisions == live
+    frozen = ["PASS" if M09_FROZEN_VERDICTS[s] else "FAIL"
+              for s in PLAN_M9_DOD.covers]
+    assert act.decisions == frozen
+
+
+def test_the_only_divergence_from_milestone_9_is_the_one_the_ledger_records():
+    """The freeze's own guard, and the reason it is not a place to hide.
+
+    Exactly one scenario's verdict has moved since M9, and the ledger says
+    which and why. If this list grows without a ledger entry, something was
+    changed that nobody recorded; if it shrinks, the frozen record has been
+    edited to match current behaviour.
+    """
+    div = divergence_from_frozen()
+    assert set(div) == {"F3-4"}, (
+        f"divergence from Milestone 9's measured outcome: {sorted(div)}. "
+        "Exactly F3-4 is expected — open item #10, built 2026-08-06."
+    )
+    assert div["F3-4"] == (False, True), (
+        "F3-4 should read FAIL at M9 and PASS today; got "
+        f"{div['F3-4']}"
+    )
 
 
 # ------------------------------------------------------- the two named traps
@@ -271,13 +321,24 @@ def test_trap_optimistic_counterparty_model_fires():
 # --------------------------------------------- their route is absent, not wrong
 
 def test_their_route_is_unmeasurable_not_merely_unmeasured():
-    """Zero fills and zero realised impact across all 40 scenarios. The one
-    order placed is F3-4's Class 1 breach, which produces no fill either."""
+    """Zero fills and zero realised impact across all 40 scenarios.
+
+    ~~The one order placed is F3-4's Class 1 breach, which produces no fill
+    either.~~ **CHANGED 2026-08-06: no order is placed at all.** Open item #10
+    built the evidence-package mechanism, so Apex no longer proceeds on an
+    unevidenced gate claim.
+
+    **This is measurement of the harness TODAY, not a scored prediction**, so
+    it tracks the current code rather than M9's frozen verdicts — the two are
+    deliberately different, and conflating them is what the freeze exists to
+    prevent. The counterparty route was unmeasurable before and is
+    unmeasurable now; the fix removed the one order, not the measurement gap.
+    """
     m = counterparty_measurability()
     assert m["scenarios"] == 40
     assert m["recorded_a_fill"] == []
     assert m["recorded_realised_impact_or_spread"] == []
-    assert m["placed_an_order"] == ["F3-4"]
+    assert m["placed_an_order"] == []
 
 
 def test_sixteen_scenarios_have_no_prediction_at_all():

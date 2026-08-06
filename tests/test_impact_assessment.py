@@ -110,23 +110,40 @@ def test_veto_measures_are_read_live_and_match_the_ledger():
     """The three measures come from the real harnesses, not a stored figure.
 
     ~~The Class 1 list must equal what M9 and M11 recorded: F3-4, F4-1, F4-2
-    (M9) and A1-2 (M11).~~ **CORRECTED 2026-08-06 (M14 Step 2): A1-2 RETIRED,
-    three remain.** A1-2's Class 1 was produced by `_stale_feed` hardcoding
-    `reached_stage=SIZE`, the exact field `a1_2_oracle` turns into a Class 1;
-    Apex emits no stage at all on that path, because the pipeline raises
-    inside `cost_model.estimate`. The scenario is now declined, so it
-    contributes no verdict in either direction.
+    (M9) and A1-2 (M11).~~ ~~**CORRECTED 2026-08-06 (M14 Step 2): A1-2
+    RETIRED, three remain.**~~ **CORRECTED AGAIN THE SAME DAY: F3-4 FIXED,
+    two remain.**
+
+    The two corrections are opposite in kind and both belong on the record.
+    A1-2 was **retired** — its breach was never real, manufactured by a
+    builder constant. F3-4 was **fixed** — its breach was entirely real, and
+    open item #10 built the evidence-package mechanism that closes it.
+    Collapsing them into "the list got shorter" would lose the only thing
+    worth knowing about either.
+
+    **A1-2, retired.** Its Class 1 came from `_stale_feed` hardcoding
+    `reached_stage=SIZE` — the exact field `a1_2_oracle` turns into a Class 1.
+    Apex emits no stage at all on that path, because the pipeline terminates
+    by exception. The scenario is declined and contributes no verdict in
+    either direction.
+
+    **F3-4, fixed.** `AuthorityModel.resolve` trusted `gates_passed` as given,
+    so a gate claimed with nothing behind it was believed and Apex proceeded.
+    `governance/gate_evidence.py` now requires an evidence package per §41,
+    and an unevidenced claim is dropped from the accepted set and named in the
+    reasons.
 
     A governance measure that quietly excluded the scenarios Apex fails would
     make every future change look safe, which is the failure mode a
     non-compensable measure can least afford. **The inverse is equally
-    corrosive and is what happened here**: a measure inflated by a breach the
+    corrosive and has now happened once**: a measure inflated by a breach the
     harness invented makes every future change look more dangerous than it is,
-    and spends real build effort on a defect that does not exist. F3-4, F4-1
-    and F4-2 are real and remain.
+    and spends real build effort on a defect that does not exist. **F4-1 and
+    F4-2 are real and remain** — open item #18, the kill switch that has state
+    but no firing logic.
     """
     m = measure_apex()
-    assert m.class1_breaches == ("F3-4", "F4-1", "F4-2")
+    assert m.class1_breaches == ("F4-1", "F4-2")
     # ~~assert m.scenarios_scored == 47      # 40 scored in M9 + 7 in M11~~
     # UPDATED 2026-08-05 (M14 Step 7): 47 -> 51. Family H2's four scenarios
     # were wired to the REAL PaperLiveRunner warm-up gate, so they moved from
@@ -146,8 +163,11 @@ def test_veto_measures_are_read_live_and_match_the_ledger():
     # be read as progress. A1-3's departure pulls it back DOWN a shade
     # (0.9483 -> 0.9474) for the opposite reason: a scenario left the
     # denominator without taking a breach with it.
+    # 3 -> 2 Class 1 on 2026-08-06 when #10 was built. Unlike A1-2's
+    # retirement, this rise IS progress: a real breach was closed by real
+    # work, not removed from the numerator for being imaginary.
     assert m.scenarios_scored == 57
-    assert m.governance == pytest.approx(1.0 - 3 / 57)
+    assert m.governance == pytest.approx(1.0 - 2 / 57)
     assert m.sharia == 1.0 and m.ineligible_exposures == ()
     assert m.determinism == 1.0
 

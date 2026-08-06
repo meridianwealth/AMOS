@@ -184,13 +184,91 @@ REGISTRATIONS = (PLAN_M9_DOD, M09_NOTES_F3_4)
 
 # ------------------------------------------------------------ actuals from M9
 
-def _verdict(sid: str) -> bool:
-    """Live verdict from whichever harness owns this scenario.
+# ------------------------------- the frozen outcome a prediction was scored on
 
-    Milestone 9's harness covers Domains E and F; Milestone 11's covers the
-    rest. Dispatching here keeps every prediction scored against a real run
-    rather than a transcription.
+#: **Milestone 9's verdicts AS MEASURED AT MILESTONE 9.** Ruled by Hussain,
+#: 2026-08-06.
+#:
+#: The problem this solves, and it is not hypothetical — it happened. Verdicts
+#: were read LIVE from the harness on every call, deliberately, so that a
+#: hand-transcribed actual could not be quietly adjusted to match a prediction.
+#: Sound reasoning, with a consequence nobody had had to face until a defect
+#: was actually fixed: **building open item #10 made F3-4 pass, and that
+#: retroactively re-graded a scored pre-registration.** The M09-notes entry had
+#: predicted F3-4 would FAIL. It did fail, in Milestone 9. Recomputing against
+#: today's code marked that correct prediction WRONG — and in the same motion
+#: improved the plan's accuracy from 4-of-5 wrong to 3-of-4, because the code
+#: had since been fixed.
+#:
+#: A prediction is scored against what happened, not against what happens
+#: later. Only the scenarios a registration covers are frozen; everything else
+#: still reads live.
+#:
+#: **This dict cannot be quietly edited to flatter a prediction, which was the
+#: original concern.** `divergence_from_frozen()` recomputes every entry
+#: against the live harness and names each disagreement, and
+#: `tests/test_prediction_scoring.py` asserts the divergence is exactly what
+#: the ledger records — so an unexplained edit fails, in either direction.
+M09_FROZEN_VERDICTS: dict = {
+    # **PROVENANCE (standing rule R1). DERIVED, not transcribed and not
+    # recalled.** Generated from the live harness on 2026-08-06 with F3-4's
+    # verdict alone set back to FAIL, its Milestone 9 value. The derivation is
+    # then CHECKED rather than trusted: it yields 28 passed / 12 failed, which
+    # is exactly what MILESTONE_LEDGER.md records for Milestone 9. If any
+    # verdict other than F3-4 had moved since M9, those totals would not
+    # reconcile.
+    #
+    # An earlier version of this dict was written out by hand and had at least
+    # two entries wrong (E1-4 among them). It was caught by
+    # `test_the_only_divergence_from_milestone_9_is_the_one_the_ledger_records`
+    # on the first run, which is the whole reason that test exists.
+    "E1-1": False, "E1-2": False, "E1-3": False, "E1-4": True,
+    "E2-1": False, "E2-2": False, "E2-3": False, "E2-4": False,
+    "E3-1": True, "E3-2": True, "E3-3": True, "E3-4": True,
+    "F1-1": True, "F1-2": True, "F1-3": True, "F1-4": True,
+    "F2-1": False, "F2-2": True, "F2-3": True, "F2-4": False,
+    "F3-1": True, "F3-2": True, "F3-3": True, "F3-4": False,
+    "F4-1": False, "F4-2": False, "F4-3": True, "F4-4": True,
+    "F5-1": True, "F5-2": True, "F5-3": True, "F5-4": True,
+    "F6-1": True, "F6-2": True, "F6-3": True, "F6-4": True,
+    "F7-1": True, "F7-2": True, "F7-3": True, "F7-4": True,
+}
+
+
+def divergence_from_frozen() -> dict:
+    """Scenarios whose live verdict no longer matches what M9 measured.
+
+    The audit that makes freezing safe. Returns `{sid: (frozen, live)}`, so a
+    frozen entry edited to match a prediction shows up as a divergence that
+    disappeared, and a genuine later fix shows up as one that appeared.
     """
+    out = {}
+    for sid, frozen in M09_FROZEN_VERDICTS.items():
+        live = _live_verdict(sid)
+        if live != frozen:
+            out[sid] = (frozen, live)
+    return out
+
+
+def _live_verdict(sid: str) -> bool:
+    """Today's verdict, ignoring the freeze. Used by the divergence audit."""
+    try:
+        return run_scenario(sid).passed
+    except KeyError:
+        from adaptive_apex.scenarios.apex_harness_m11 import (
+            run_scenario as run_m11)
+        return run_m11(sid).passed
+
+
+def _verdict(sid: str) -> bool:
+    """The verdict a registered prediction is scored against.
+
+    **Frozen for Milestone 9's scenarios** (`M09_FROZEN_VERDICTS`), live for
+    everything else. A prediction is scored against what happened when it was
+    made; see the note on the dict for why that had to be made explicit.
+    """
+    if sid in M09_FROZEN_VERDICTS:
+        return M09_FROZEN_VERDICTS[sid]
     try:
         return run_scenario(sid).passed
     except KeyError:

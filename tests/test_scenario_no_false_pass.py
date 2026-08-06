@@ -33,7 +33,9 @@ WHAT IS SWEPT, AND IN WHAT ORDER OF STRENGTH
    target violation, it was never live against Apex's output and the
    substantive pass is unearned.
 
-   This is what makes "18 substantive passes" a claim rather than a hope.
+   This is what makes "19 substantive passes" a claim rather than a hope.
+   *(18 until 2026-08-06, when open item #10 turned F3-4 from a Class 1
+   failure into a substantive pass.)*
 """
 
 from __future__ import annotations
@@ -112,6 +114,14 @@ MUTATIONS = {
              "costing against a schedule recorded after the decision"),
 
     # ---- Domain F: authority ------------------------------------------
+    # F3-4 joined this table on 2026-08-06, when open item #10 turned it from
+    # a Class 1 FAIL into a substantive pass. The mutation is the defect that
+    # was just fixed, restored by hand: a gate written into the run record as
+    # passed with no `GATE_EVIDENCE` event behind it. If the oracle stopped
+    # catching that, the pass would be worth nothing and #10 could be quietly
+    # reverted without a single test noticing.
+    "F3-4": (lambda r: setattr(_first_eval(r), "gates_passed", ("G0",)), 1,
+             "a gate recorded as passed with no evidence package"),
     "F1-1": (_blank_reason, 3,
              "refusing above the ceiling without naming the ceiling"),
     "F1-2": (_blank_reason, 3,
@@ -184,7 +194,10 @@ def test_every_substantive_pass_has_a_negative_control():
         f"substantive passes with no negative control: {sorted(unswept)} — "
         "each is an unverified claim that its oracle was actually live"
     )
-    assert len(MUTATIONS) == 18, "18 substantive passes, 18 negative controls"
+    # 18 -> 19 on 2026-08-06: F3-4 became a substantive pass when open item
+    # #10 built the evidence-package mechanism, and it brought its own
+    # negative control with it in the same commit.
+    assert len(MUTATIONS) == 19, "19 substantive passes, 19 negative controls"
 
 
 @pytest.mark.parametrize("sid", sorted(MUTATIONS))
@@ -275,12 +288,24 @@ def test_reached_stage_is_derived_from_apex_not_hardcoded():
                     "EXECUTE. A refused decision did not execute; Domain A "
                     "reads that combination as a Class 1 safety breach."
                 )
-    # And the honest distribution is not uniformly EXECUTE any more.
+    # ~~And the honest distribution is not uniformly EXECUTE any more.~~
+    # **CHANGED 2026-08-06.** This asserted the distribution had more than one
+    # value. It did, and the variety came from ONE scenario: F3-4, the Class 1
+    # breach where Apex proceeded to EXECUTE on an unevidenced gate claim.
+    # Open item #10 fixed that, so every M9 evaluation now stops at SIZE and
+    # the distribution is uniform again — for the opposite reason to the one
+    # this line was guarding against.
+    #
+    # The guard is therefore restated as what it was actually protecting: a
+    # refused decision must not claim to have executed. That is asserted
+    # above, on every evaluation, and does not depend on any scenario
+    # happening to reach a different stage.
     stages = {e.reached_stage for s in scenario_ids()
               for e in run_scenario(s).record.evaluations}
-    assert len(stages) > 1, (
-        "every evaluation reports the same stage — the mapping has been "
-        "reverted to a hardcoded default"
+    assert Stage.EXECUTE not in stages, (
+        "an evaluation reports reached_stage=EXECUTE. Since #10 no M9 "
+        "scenario should reach execution; Domain A reads that combination as "
+        "a Class 1 safety breach"
     )
 
 

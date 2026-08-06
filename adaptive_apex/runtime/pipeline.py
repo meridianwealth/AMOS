@@ -63,6 +63,7 @@ class RuntimePipeline:
         alpha_model: BaseAlphaModel | None = None,
         cost_model: CostModel | None = None,
         economics_engine: EconomicsEngine | None = None,
+        authority_model=None,
         kernel: Kernel | None = None,
         strategy: SimpleV0Strategy | None = None,
         config_path: str = "config/system.yaml",
@@ -117,7 +118,13 @@ class RuntimePipeline:
         # Apex's declared position on the five progression axes (Milestone 6).
         # Descriptive, not self-certifying — the model refuses a stage claim
         # whose entry gates are unpassed, so this cannot confer authority.
-        self.authority_model = build_default_model()
+        # Injectable like every other component here. The default is the
+        # production model, whose gate-evidence registry is EMPTY — so a
+        # config that declares `gates_passed` without a registered evidence
+        # package is refused (open item #10). A caller that legitimately holds
+        # conferred gates supplies a model carrying their packages.
+        self.authority_model = (authority_model if authority_model is not None
+                                else build_default_model())
         self.declared_position = position_from_config(get_governance_config(cfg))
 
         self.kernel = kernel or Kernel(

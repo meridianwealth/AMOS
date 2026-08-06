@@ -48,9 +48,19 @@ from adaptive_apex.governance.authority import (
     gates_conferring,
     position_from_config,
 )
+from adaptive_apex.governance.gate_evidence import (
+    FixtureAllGatesEvidenced,
+)
 from adaptive_apex.runtime.kernel import Kernel, KernelInput
 
 MODEL = build_default_model()
+# Open item #10 (2026-08-06): a claimed gate now requires an evidence
+# package or it is refused. Every test below posits conferred gates in
+# order to exercise something else — a sequence constraint, a ceiling,
+# a precondition's expiry — so the fixture registry supplies them. F3-4,
+# the scenario that posits a gate in order to test the ABSENCE, uses an
+# empty registry instead and lives in the harness.
+MODEL.gate_evidence = FixtureAllGatesEvidenced()
 
 # The Fix 3 table with **no gate preconditions applied** — the mapping as
 # stated, nothing composed on top.
@@ -65,7 +75,8 @@ MODEL = build_default_model()
 # Those tests use this model, because their subject is the table. The
 # precondition has its own tests in `test_g5_unverified_hold.py`, including
 # the production-model liveness check that this split would otherwise lose.
-MAPPING_ONLY_MODEL = AuthorityModel()
+MAPPING_ONLY_MODEL = AuthorityModel(
+    gate_evidence=FixtureAllGatesEvidenced())
 
 # A date inside DR02's interim G5 override (accepted 2026-07-30, expires
 # 2026-11-30). Same value and same purpose as `IN_WINDOW` in
@@ -639,10 +650,12 @@ def test_an_injected_table_is_honoured_in_full_not_in_part():
         authority_requested=AuthorityClass.A4, gates_passed=GATES_STAGE_2)
 
     assert MODEL.resolve(request).permitted is False        # D1 in force
-    assert AuthorityModel(stage_rules=undone).resolve(request).permitted is True
+    assert AuthorityModel(stage_rules=undone,
+                          gate_evidence=FixtureAllGatesEvidenced()).resolve(request).permitted is True
 
     # And the derivations themselves read the model's own table.
-    assert AuthorityModel(stage_rules=undone).gates_conferring(
+    assert AuthorityModel(stage_rules=undone,
+                          gate_evidence=FixtureAllGatesEvidenced()).gates_conferring(
         AuthorityClass.A4) == STAGE_RULES[2].gates_required
     assert MODEL.gates_conferring(AuthorityClass.A4) == (Gate.G6,)
 
@@ -742,7 +755,9 @@ def test_resolution_is_deterministic_and_reads_no_clock():
         program_stage=1, environment=Environment.PAPER,
         authority_requested=AuthorityClass.A3, gates_passed=GATES_STAGE_1)
     assert MODEL.resolve(request) == MODEL.resolve(request)
-    assert AuthorityModel().resolve(request) == MODEL.resolve(request)
+    assert AuthorityModel(
+        gate_evidence=FixtureAllGatesEvidenced()
+    ).resolve(request) == MODEL.resolve(request)
 
 
 # ══════════════════════════════════════════════ 5. Apex's declared position

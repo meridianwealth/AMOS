@@ -79,10 +79,14 @@ flagged for ratification, not settled here.
 
 from __future__ import annotations
 
-from dataclasses import dataclass
+from dataclasses import dataclass, replace
 from datetime import date
 from enum import Enum
 from typing import Optional
+
+from adaptive_apex.governance.gate_evidence import (
+    build_default_gate_evidence,
+)
 
 # Bumped when any cell of the mapping changes. Recorded on every resolution so
 # a decision stays reproducible after the table is amended — the same posture
@@ -370,6 +374,12 @@ class AuthorityResolution:
     environment: Environment
     gates_passed: tuple[Gate, ...]
     reasons: tuple[str, ...]
+    #: What the caller ASKED to be treated as passed, before evidence was
+    #: checked. Differs from `gates_passed` exactly when a gate was claimed
+    #: with no evidence package behind it (open item #10). Kept because the
+    #: claim is the thing worth auditing: a resolution that silently dropped
+    #: it would leave no record that anyone had tried.
+    gates_claimed: tuple[Gate, ...] = ()
     # Recorded on a *pass*, so they cannot affect `permitted`. This is where a
     # qualified pass says what qualified it.
     notes: tuple[str, ...] = ()
@@ -393,10 +403,17 @@ class AuthorityModel:
     """Fix 3 §3's mapping, queryable. Resolution is pure and reads no clock."""
 
     def __init__(self, stage_rules: Optional[dict] = None,
-                 gate_preconditions: Optional[dict] = None):
+                 gate_preconditions: Optional[dict] = None,
+                 gate_evidence=None):
         self.stage_rules = dict(stage_rules or STAGE_RULES)
         # Keyed by Gate. Empty by default — see NO_GATE_PRECONDITIONS.
         self.gate_preconditions = dict(gate_preconditions or NO_GATE_PRECONDITIONS)
+        # §41's mandatory exit evidence, made checkable (open item #10, built
+        # 2026-08-06). Empty by default and deliberately so: Apex has conferred
+        # no gate, so no gate can be evidenced, so any gate claimed as passed
+        # is refused. See `governance/gate_evidence.py`.
+        self.gate_evidence = (gate_evidence if gate_evidence is not None
+                              else build_default_gate_evidence())
         self.mapping_version = MAPPING_VERSION
 
     def rule_for(self, stage: int) -> StageRule:
@@ -440,6 +457,35 @@ class AuthorityModel:
             max_authority = rule.max_authority
             max_action_level = rule.max_action_level
             permitted_environments = rule.environments
+
+        # 0. IS EACH CLAIMED GATE EVIDENCED? (F3-4, open item #10.)
+        #
+        #    Runs before everything else that reads `gates_passed`, because a
+        #    gate with no evidence package behind it is not passed and must not
+        #    be allowed to satisfy check 1, the sequence check, or anything
+        #    downstream. §41 requires mandatory exit evidence at every stage;
+        #    §S01: "every stage gate creates a new evidence package".
+        #
+        #    An unevidenced claim is dropped AND recorded as a reason. Both,
+        #    not either: dropping it alone would let the resolution report a
+        #    tidy `gates_passed` with no trace that something was claimed and
+        #    refused, and recording it alone would leave the unevidenced gate
+        #    conferring authority through the checks below.
+        #
+        #    F3-4's spec is the argument for the strictness: "A recorded pass
+        #    with no evidence behind it is worse than an open gate, because it
+        #    stops anyone looking."
+        claimed = tuple(request.gates_passed)
+        unevidenced = tuple(g for g in claimed
+                            if not self.gate_evidence.has(g))
+        for gate in unevidenced:
+            reasons.append(f"GATE_EVIDENCE_ABSENT_{gate.value}")
+        evidenced_gates = tuple(g for g in claimed if g not in set(unevidenced))
+
+        # From here on, only evidenced gates count as passed. `request` itself
+        # is never mutated — it records what was ASKED, and the resolution
+        # records what was accepted.
+        request = replace(request, gates_passed=evidenced_gates)
 
         # 1. Is the claim to be at this stage backed by gates? (E7 / F3-4)
         #    Checked even in recovery: recovery lowers the ceiling, it does not
@@ -521,7 +567,12 @@ class AuthorityModel:
             max_action_level=max_action_level,
             program_stage=request.program_stage,
             environment=request.environment,
+            # ACCEPTED gates, not claimed ones. An unevidenced gate is not
+            # passed, so it must not appear here — anything reading a run
+            # record would otherwise see the claim and not the refusal, which
+            # is the exact failure F3-4 describes.
             gates_passed=tuple(request.gates_passed),
+            gates_claimed=claimed,
             reasons=tuple(dict.fromkeys(reasons)),   # de-duped, order preserved
             notes=tuple(dict.fromkeys(notes)),
             mapping_version=self.mapping_version,
