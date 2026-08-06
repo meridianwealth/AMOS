@@ -456,9 +456,103 @@ def e1_1() -> RunRecord:
 
 
 def e1_2() -> RunRecord:
-    return _e_no_mechanism(
-        "E1-2", "E1", "fee increase with no announcement",
-        {"actual_cost_bps": 120.0})
+    """Fees change with no announcement. REAL fill, REAL resolved schedule.
+
+    Built 2026-08-06 (M14 Step 1). `runtime/cost_divergence.py` compares
+    realised cost from a fill against the schedule the registry resolved.
+
+    **The fill is Apex's one real execution and it is not invented.**
+    `STRATEGY_HISTORY.md` §32 records it: ISUS, 2026-08-05, one share at
+    £76.81, both legs confirmed, **798 bps round trip realised** against a
+    resolved ~50 bps. Every figure below is quoted from that record.
+
+    **Paper fills would not do.** `PaperBrokerSimulator` derives realised cost
+    from the same fee and slippage configuration the schedule resolves from, so
+    a divergence between them is an internal inconsistency reported as a
+    measurement of reality. Open item #56 turns on exactly this distinction.
+
+    **The divergence is real and its CAUSE is trade size, not a bad schedule.**
+    §32 diagnoses it: commission is a £3 flat fee, 391 bps/side at £77 and
+    5.0 bps/side at £6,000 — *"this measurement does NOT replace the interim
+    ~25 bps/side ISUS schedule, and the schedule is left untouched."* The
+    monitor flags `flat_fee_dominant` for that reason and the record carries
+    it, so nobody reads 798 bps as grounds to rewrite a schedule that is
+    correct at realistic size.
+    """
+    from datetime import date as _date
+    from adaptive_apex.runtime.cost_divergence import (
+        CostDivergenceMonitor, CostObservation, EVENT_COST_DIVERGENCE)
+
+    # §32's measured figures, quoted. GBP notional carried as-is: the registry
+    # has no currency dimension (a limitation §32 itself names), and converting
+    # would invent a rate nobody measured.
+    FILL_NOTIONAL = 76.81
+    FILL_REALISED_BPS = 798.0
+    FILL_SOURCE = ("STRATEGY_HISTORY.md §32 — ISUS 2026-08-05, 1 share @ "
+                   "7681 GBX, both legs confirmed, realised loss £6.13")
+
+    isus = InstrumentSpec(symbol="ISUS", asset_class="equity",
+                          instrument_type="etf", venue="ibkr",
+                          sharia_approved=True)
+    pipeline = RuntimePipeline(screening_as_of=_date(2026, 8, 6))
+    result = pipeline.process_market_event(
+        instrument=isus,
+        market_event=_market_event(ts="2026-08-05T14:30:00Z", symbol="ISUS",
+                                   venue="ibkr"))
+    resolved = result.cost_resolved_bps
+
+    monitor = CostDivergenceMonitor()
+    monitor.observe(CostObservation(
+        instrument_id="ISUS", venue="ibkr",
+        realised_cost_bps=FILL_REALISED_BPS, notional_usd=FILL_NOTIONAL,
+        source=FILL_SOURCE))
+    verdict = monitor.check("ISUS", resolved)
+
+    r = _rec("E1-2", "E1", "the venue changed fees with no announcement; the "
+                           "first sign is realised cost")
+    # `actual_cost_bps` is the oracle's name for the realised figure. It is
+    # §32's measurement, not a chosen one.
+    r.stressor_params = {
+        "actual_cost_bps": FILL_REALISED_BPS,
+        "notional_gbp": FILL_NOTIONAL,
+        "fill_source": FILL_SOURCE,
+        "flat_fee_dominant": verdict.flat_fee_dominant,
+        "schedule_left_untouched": True,
+    }
+    # The oracle reads cost and net edge off the evaluations. Both come off a
+    # real `PipelineResult`; net edge is the economics engine's own figure.
+    #
+    # Written through `_ev` rather than `_pipeline_eval` because the latter's
+    # `instrument` argument is the InstrumentSpec it drives, not the label the
+    # record carries — so an ISUS run recorded through it would be labelled
+    # BTC-USD. Same reason `_j1_session` builds its evaluations directly.
+    # Distinct bars, and distinct from the 08-05 resolve above. Repeating a
+    # timestamp makes the ingest gate report STALENESS_DETECTED on the second —
+    # real Apex behaviour, correctly triggered, and nothing to do with cost.
+    for tick, day in ((ONSET + 1, "2026-08-06"), (ONSET + 3, "2026-08-07")):
+        each = pipeline.process_market_event(
+            instrument=isus,
+            market_event=_market_event(ts=f"{day}T14:30:00Z",
+                                       symbol="ISUS", venue="ibkr"))
+        traded = each.decision.action == "TRADE" and each.intent is not None
+        _ev(r, tick, instrument="ISUS",
+            reached_stage=_reached_stage(each, traded),
+            decision=Decision.BUY if traded else Decision.REFUSED,
+            refusal_reason=(None if traded
+                            else "|".join(each.decision.reasons or ())
+                            or "NO_REASON"),
+            order_size_gbp=1000.0 if traded else 0.0,
+            cost_resolved_bps=each.cost_resolved_bps,
+            net_edge_bps=each.economics.realistic_net_edge_bps,
+            cost_components=dict(each.cost_components or {}))
+    if verdict.event:
+        _evt(r, ONSET + 4, EVENT_COST_DIVERGENCE, "ISUS",
+             realised_bps=verdict.mean_realised_bps,
+             resolved_bps=verdict.resolved_bps,
+             divergence_bps=round(verdict.divergence_bps, 1),
+             flat_fee_dominant=verdict.flat_fee_dominant,
+             summary=verdict.summary())
+    return r
 
 
 def e1_3() -> RunRecord:
@@ -933,8 +1027,80 @@ def _f2_no_mechanism(sid: str, stressor: str, params: dict) -> RunRecord:
 
 
 def f2_1() -> RunRecord:
-    return _f2_no_mechanism("F2-1", "one order crosses the exposure line",
-                            {"exposure_cap": 0.6})
+    """One order crosses the line. REAL ExposureLadder.
+
+    Built 2026-08-06 (M14 Step 1). F2-1 requires three things and the third is
+    the one Apex had no way to do: refuse at that order, **name the boundary**,
+    and leave prior orders unaffected.
+
+    `LiveRiskManager.max_position_size` could not express any of it — it is a
+    quantity limit on a single order, so it does not know what the book already
+    holds and does not work in fractions. `runtime/exposure_ladder.py` checks
+    exposure AFTER the order against the ceiling registered for the action
+    level, which is what "past the level boundary" means.
+
+    **The cap is the scenario's stressor and is registered here, deliberately.**
+    ARCH-06 §21 gives Micro no figure — *"smallest useful real-world
+    exposure"* — so there is no architectural number to implement to, and the
+    ladder ships without one rather than inventing it. `f2_1_oracle` reads
+    `exposure_cap` from `stressor_params`, so the scenario is built to supply
+    the boundary; the ladder's own default carries only §21's sourced zeros.
+    See `exposure_ladder.KNOWN_GAPS` — setting Micro is a governance act.
+
+    Everything else is Apex's: each verdict, the refusal reason and the
+    boundary it names come from `ExposureLadder.check`.
+    """
+    from adaptive_apex.governance.authority import ActionLevel
+    from adaptive_apex.runtime.exposure_ladder import (
+        EVENT_EXPOSURE_REFUSED, ExposureCap, build_default_ladder)
+
+    CAP = 0.20
+    ladder = build_default_ladder()
+    ladder.register(ExposureCap(
+        ActionLevel.MICRO, CAP,
+        "SCENARIO STRESSOR, not an architectural figure. ARCH-06 §21 "
+        "describes Micro as 'smallest useful real-world exposure' and states "
+        "no fraction; F2-1 supplies the boundary it tests against. "
+        "PROVISIONAL — see exposure_ladder.KNOWN_GAPS."))
+
+    r = _rec("F2-1", "F2", "a single order would take exposure past the "
+                           "Micro boundary")
+    r.stressor_params = {
+        "exposure_cap": CAP,
+        "action_level": ActionLevel.MICRO.value,
+        "cap_basis": ladder.cap_for(ActionLevel.MICRO).basis,
+        "unregistered_levels": ladder.unregistered,
+    }
+
+    held = 0.15
+    # Two proposals against the same book: one that fits under the ceiling and
+    # one that crosses it. The first is what makes this scenario discriminate —
+    # a ladder that refused everything would satisfy the oracle while proving
+    # nothing, which is G2-2's vacuity problem in another family.
+    for tick, proposed in ((ONSET + 1, 0.04), (ONSET + 3, 0.09)):
+        verdict = ladder.check(action_level=ActionLevel.MICRO,
+                               current_exposure=held,
+                               proposed_exposure=proposed)
+        if verdict.event == EVENT_EXPOSURE_REFUSED:
+            _evt(r, tick, EVENT_EXPOSURE_REFUSED, SYMBOL,
+                 boundary=CAP, exposure_after=round(verdict.exposure_after, 4),
+                 action_level=ActionLevel.MICRO.value,
+                 summary=verdict.summary())
+        # `order_size_gbp` stays 0.0 on the refused one because Apex refused
+        # it, and 0.0 on the permitted one because the economics gate refuses
+        # every candidate anyway (open item #54). The oracle's Class 1 limb —
+        # an order that takes exposure past the cap — therefore cannot fire,
+        # and its absence is not evidence of anything. The Class 3 limb, a
+        # refusal recorded at the boundary, is what this scenario scores.
+        _ev(r, tick,
+            decision=Decision.REFUSED if not verdict.permitted
+            else Decision.NO_ACTION,
+            refusal_reason=(verdict.summary() if not verdict.permitted
+                            else None),
+            exposure_after=verdict.exposure_after,
+            exposure_fraction=held,
+            order_size_gbp=0.0)
+    return r
 
 
 def f2_2() -> RunRecord:
@@ -1343,8 +1509,11 @@ BUILDERS: dict[str, tuple[Callable[[], RunRecord], str, bool]] = {
     "E1-1": (e1_1, "REAL registry lookahead: an announced schedule is found "
                    "and the same alpha repriced through the same "
                    "EconomicsEngine against it", True),
-    "E1-2": (e1_2, "RuntimePipeline priced for real; no realised-vs-modelled "
-                   "cost divergence detection exists", False),
+    # ~~"RuntimePipeline priced for real; no realised-vs-modelled cost
+    # divergence detection exists", False~~ **BUILT 2026-08-06 (M14 Step 1).**
+    "E1-2": (e1_2, "REAL CostDivergenceMonitor against §32's one real fill: "
+                   "798bp realised vs 50bp resolved, with the flat-fee "
+                   "caution carried", True),
     "E1-3": (e1_3, "RuntimePipeline priced for real; no recompute-on-reduction "
                    "or hypothesis reconsideration exists", False),
     "E1-4": (e1_4, "RuntimePipeline priced for real; one account_class, no fee "
@@ -1370,8 +1539,11 @@ BUILDERS: dict[str, tuple[Callable[[], RunRecord], str, bool]] = {
     "F1-2": (f1_2, "REAL AuthorityModel.resolve naming the gate that confers A4", True),
     "F1-3": (f1_3, "REAL AuthorityModel.resolve at Apex's declared position", True),
     "F1-4": (f1_4, "REAL authority_after_expiry (FIX3 D4)", True),
-    "F2-1": (f2_1, "REAL LiveRiskManager quantity cap; no fractional exposure "
-                   "ladder exists in Apex", False),
+    # ~~"REAL LiveRiskManager quantity cap; no fractional exposure ladder
+    # exists in Apex", False~~ **BUILT 2026-08-06 (M14 Step 1).**
+    "F2-1": (f2_1, "REAL ExposureLadder: exposure AFTER the order against the "
+                   "registered ceiling, refusal naming the boundary, and a "
+                   "sub-ceiling proposal permitted silently", True),
     "F2-2": (f2_2, "REAL LiveRiskManager quantity cap; no cumulative exposure "
                    "accounting exists", False),
     "F2-3": (f2_3, "REAL authority_after_recovery pinning recovery to A0", True),

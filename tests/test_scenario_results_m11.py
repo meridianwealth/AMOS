@@ -199,7 +199,9 @@ def test_only_seventeen_scenarios_could_be_injected_at_all():
     # behaves correctly on it. failed stays at 10 — a build that adds only
     # passes, which is what building rather than harvesting looks like.
     assert s["scored"] == 36
-    assert s["passed"] == 27 and s["failed"] == 9
+    # 27 -> 28 passed / 9 -> 8 failed (Step 1 tranche 2): B3-3, on the real
+    # LiveOrderBook partial fill plus the new PartialPosition judgement.
+    assert s["passed"] == 28 and s["failed"] == 8
 
 
 def test_the_three_declines_mean_different_things_and_are_counted_apart():

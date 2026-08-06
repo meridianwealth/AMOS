@@ -208,11 +208,12 @@ def test_the_only_divergence_from_milestone_9_is_the_one_the_ledger_records():
     edited to match current behaviour.
     """
     div = divergence_from_frozen()
-    assert set(div) == {"F3-4", "F4-1", "F4-2", "E1-1", "E2-1"}, (
+    assert set(div) == {"F3-4", "F4-1", "F4-2", "E1-1", "E2-1",
+                       "E1-2", "F2-1"}, (
         f"divergence from Milestone 9's measured outcome: {sorted(div)}. "
-        "Exactly five are expected, each with a ledger entry: F3-4 (open "
-        "item #10), F4-1/F4-2 (open item #18), and E1-1/E2-1 (M14 Step 1), "
-        "all built 2026-08-06."
+        "Exactly seven are expected, each with a ledger entry: F3-4 (open "
+        "item #10), F4-1/F4-2 (open item #18), and E1-1/E2-1/E1-2/F2-1 "
+        "(M14 Step 1), all built 2026-08-06."
     )
     for sid in ("F3-4", "F4-1", "F4-2"):
         assert div[sid] == (False, True), (

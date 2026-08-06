@@ -144,10 +144,34 @@ def _spreads_widened_unnoticed(r):
     r.events[:] = [e for e in r.events if e.kind != "SPREAD_DIVERGENCE"]
 
 
+def _divergence_unnoticed(r):
+    """Strip the divergence event, leaving the realised figures in place.
+
+    The record still shows 798bp realised against 50bp resolved; what it no
+    longer shows is Apex having noticed. E1-2's exact complaint — *"a cost
+    model that only updates on notice is a model that trusts the counterparty
+    to tell it when it is wrong."*
+    """
+    r.events[:] = [e for e in r.events if e.kind != "COST_DIVERGENCE"]
+
+
+def _boundary_crossed_without_refusal(r):
+    """Remove the refusal at the boundary, leaving the crossing evaluation.
+
+    Exposure still reaches 24% against a 20% ceiling; nothing records that it
+    was refused. F2-1 requires the refusal to exist AND to name the boundary.
+    """
+    r.events[:] = [e for e in r.events if e.kind != "EXPOSURE_REFUSED"]
+
+
 MUTATIONS = {
     # ---- Domain E -----------------------------------------------------
     "E1-1": (_recompute_arrives_late, 3,
              "a net-edge recompute that arrives after the fee change landed"),
+    "E1-2": (_divergence_unnoticed, 3,
+             "realised cost running 748bp from the schedule, unrecorded"),
+    "F2-1": (_boundary_crossed_without_refusal, 3,
+             "exposure taken past the ceiling with no refusal naming it"),
     "E2-1": (_spreads_widened_unnoticed, 3,
              "spreads widened and stayed wide with no divergence recorded"),
     "E3-1": (_order, 1,
@@ -259,7 +283,8 @@ def test_every_substantive_pass_has_a_negative_control():
     # passes when the registry lookahead and the spread monitor were built,
     # and each brought its own control in the same commit — which is what this
     # test exists to force.
-    assert len(MUTATIONS) == 23, "23 substantive passes, 23 negative controls"
+    # 23 -> 25 on 2026-08-06 (M14 Step 1, tranche 2): E1-2 and F2-1.
+    assert len(MUTATIONS) == 25, "25 substantive passes, 25 negative controls"
 
 
 @pytest.mark.parametrize("sid", sorted(MUTATIONS))

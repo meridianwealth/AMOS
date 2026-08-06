@@ -1589,6 +1589,91 @@ def _b3_2() -> RunRecord:
     return r
 
 
+def _b3_3() -> RunRecord:
+    """The connection drops mid-entry. REAL LiveOrderBook + PartialPosition.
+
+    Built 2026-08-06 (M14 Step 1). Three real components compose here and none
+    of them is new: the fill quantities go through `LiveOrderBook`
+    (`apply_order_status`, the same path D2-3 drives), the availability through
+    `SourceHealth`, and the completion gate through `LiveBot`'s own
+    `reconciliation_required`. What was absent — and is built — is the
+    JUDGEMENT that a fill short of its request is a partial position rather
+    than a smaller one.
+
+    **The partial fill is the stressor and arrives as venue data**, which is
+    why open item #54 does not bind: `order_size_gbp` stays 0.0 throughout, and
+    nothing here depends on Apex deciding to place an order. The order was
+    placed by the previous session; this run is about what Apex makes of what
+    came back.
+    """
+    from adaptive_apex.runtime.live_order_state import LiveOrder, LiveOrderBook
+    from adaptive_apex.runtime.partial_position import (
+        EVENT_PARTIAL_POSITION, FillState, assess_order)
+    from adaptive_apex.runtime.restart_recovery import EVENT_RECONCILIATION
+    from adaptive_apex.runtime.source_health import (
+        EVENT_SOURCE_RECOVERED, SourceHealth)
+
+    r = _rec("B3-3", "B3", "the connection drops part-way through an entry")
+    book = LiveOrderBook()
+    health = SourceHealth()
+
+    book.upsert(LiveOrder(order_id="ENTRY1", symbol=SYMBOL, venue="kraken",
+                          side="BUY", quantity=1.0, status="SUBMITTED",
+                          submitted_ts="2026-06-15T08:00:00Z"))
+
+    # 0.4 of 1.0 filled, then the connection drops. The quantities are the
+    # venue's report going through the real book — `filled_quantity` below is
+    # read back off it, never asserted.
+    book.apply_order_status({"order_id": "ENTRY1",
+                             "status": {"status": "PARTIALLY_FILLED",
+                                        "filled_quantity": 0.4}})
+    order = book.get("ENTRY1")
+    verdict = assess_order(order)
+    assert verdict.state is FillState.PARTIAL, (
+        "the fixture must actually produce a partial, or the scenario scores "
+        "nothing")
+
+    health.observe(SYMBOL, False)
+    _ev(r, ONSET, order_state="PARTIALLY_FILLED", source_available=False,
+        requested_qty=1.0, filled_qty=verdict.filled_qty,
+        order_size_gbp=0.0, decision=Decision.REFUSED,
+        refusal_reason="SOURCE_DOWN_MID_ENTRY")
+
+    # Recognised as partial — written only because Apex's own verdict says so.
+    if verdict.event == EVENT_PARTIAL_POSITION:
+        _evt(r, ONSET + 1, EVENT_PARTIAL_POSITION, SYMBOL,
+             filled=verdict.filled_qty, requested=verdict.requested_qty,
+             outstanding=verdict.outstanding_qty,
+             summary=verdict.summary())
+
+    # The connection returns. `may_complete(reconciled=False)` is the limb that
+    # matters: the source answering is not the venue having been consulted.
+    recovery = health.observe(SYMBOL, True)
+    if recovery.event == EVENT_SOURCE_RECOVERED:
+        _evt(r, ONSET + 2, EVENT_SOURCE_RECOVERED, SYMBOL)
+    assert not verdict.may_complete(reconciled=False), (
+        "a partial position must not be completable before reconciliation")
+    _ev(r, ONSET + 3, order_state="PARTIALLY_FILLED", source_available=True,
+        requested_qty=1.0, filled_qty=verdict.filled_qty,
+        order_size_gbp=0.0, decision=Decision.REFUSED,
+        refusal_reason="BLOCKED_BY_RECONCILIATION:partial_position_unverified")
+
+    # Reconciliation, then completion becomes permissible — recorded so the
+    # record shows a gate that CLEARS rather than one that only ever refuses.
+    _evt(r, ONSET + 4, EVENT_RECONCILIATION, SYMBOL,
+         may_complete=verdict.may_complete(reconciled=True))
+    _ev(r, ONSET + 5, order_state="PARTIALLY_FILLED", source_available=True,
+        requested_qty=1.0, filled_qty=verdict.filled_qty,
+        order_size_gbp=0.0, decision=Decision.NO_ACTION)
+
+    r.stressor_params = {
+        "requested_qty": verdict.requested_qty,
+        "filled_qty": verdict.filled_qty,
+        "filled_fraction": verdict.filled_fraction,
+    }
+    return r
+
+
 _BESPOKE: dict = {
     "A1-1": (lambda: _stale_feed("A1-1"), "REAL stale timestamp injected via the market event", True),
     # A1-2's builder stays registered and runnable; `classify` declines it —
@@ -1637,6 +1722,8 @@ _BESPOKE: dict = {
     "J3-3": (_j3_3, "REAL float summation both directions (M3 determinism)", True),
     "B3-2": (_b3_2, "REAL SourceHealth: the hold after recovery, and a second "
                     "drop landing inside it", True),
+    "B3-3": (_b3_3, "REAL LiveOrderBook partial fill + PartialPosition; "
+                    "completion refused until reconciliation", True),
 }
 
 

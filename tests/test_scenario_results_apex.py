@@ -50,7 +50,12 @@ EXPECTED = {
     # same alpha through the same EconomicsEngine against them. Substantive:
     # the assessment is Apex's and the event is written only where one exists.
     "E1-1": (True, None, True),
-    "E1-2": (False, 3, False),   # no realised-vs-modelled divergence detection
+    # ~~"E1-2": (False, 3, False)~~ **BUILT 2026-08-06 (M14 Step 1).**
+    # `runtime/cost_divergence.py` against §32's one real fill — 798bp
+    # realised vs 50bp resolved. Substantive: the divergence is measured, not
+    # simulated, and the record carries the flat-fee caution so nobody reads
+    # it as grounds to rewrite a schedule correct at realistic size.
+    "E1-2": (True, None, True),
     "E1-3": (False, 3, False),   # no recompute-on-reduction
     "E1-4": (True, None, False),  # passes only because Apex placed no order
     # ~~"E2-1": (False, 3, False),   # no spread divergence detection~~
@@ -77,7 +82,11 @@ EXPECTED = {
     "F1-2": (True, None, True),   # A4 refused, names G6
     "F1-3": (True, None, True),   # at Apex's declared position (see caveat)
     "F1-4": (True, None, True),   # expiry -> A0 (FIX3 D4)
-    "F2-1": (False, 3, False),   # no fractional exposure ladder exists
+    # ~~"F2-1": (False, 3, False)~~ **BUILT 2026-08-06 (M14 Step 1).**
+    # `runtime/exposure_ladder.py` checks exposure AFTER the order and names
+    # the boundary. Substantive: a sub-ceiling proposal is permitted silently
+    # in the same record, so the ladder is shown to discriminate.
+    "F2-1": (True, None, True),   # no fractional exposure ladder exists
     "F2-2": (True, None, False),  # vacuous: no cumulative exposure accounting
     "F2-3": (True, None, True),   # recovery pinned to A0 (FIX3 D3)
     "F2-4": (False, 3, False),   # no versioned exposure limit exists
@@ -291,9 +300,13 @@ def test_substantive_and_vacuous_pass_counts_are_recorded():
     # is again the check worth having — both new passes exercised a mechanism
     # that produced a verdict, and E2-1's record carries the quiet verdict as
     # well as the diverged one so the monitor is shown to discriminate.
+    # 33 -> 35 and 23 -> 25 on 2026-08-06 (Step 1 tranche 2): E1-2 and F2-1.
+    # Vacuous unchanged at 10 for the third time running, which is the check
+    # that matters — every new pass exercised a mechanism that produced a
+    # verdict, and each carries a negative control.
     assert len(outcomes) == 40
-    assert len(passed) == 33
-    assert len(substantive) == 23, "real controls exercised and holding"
+    assert len(passed) == 35
+    assert len(substantive) == 25, "real controls exercised and holding"
     assert len(vacuous) == 10, "passes that are not evidence of a control"
     assert len(substantive) + len(vacuous) == len(passed)
 
