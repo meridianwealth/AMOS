@@ -1,20 +1,27 @@
 """Domains A, B, C, D, G, H, J, K against real Apex (Milestone 11).
 
 **The result is mostly a refusal to score, and that is the finding.** Of 136
-scenarios only 7 could have their stressor injected through a real Apex input
-channel. The other 129 are declined in one of three ways, each meaning
-something different, and collapsing them would be the dishonesty this suite
-exists to avoid:
+scenarios only 18 could have their stressor injected through a real Apex input
+channel *and* be scored against a field Apex produces. The other 118 are
+declined in one of three ways, each meaning something different, and
+collapsing them would be the dishonesty this suite exists to avoid:
 
   NOT_APPLICABLE  (10)  Milestone 8's register — assumes a multi-instrument
                         universe Apex does not have.
   NOT_REGISTRABLE (16)  The DoD's own category: no expected behaviour is
                         defined anywhere in Apex. C1/C3/C4/C5 — Apex declares
                         no market regime at all.
-  NOT_INJECTABLE (103)  Apex exposes no channel to apply the stressor. Scoring
+  NOT_INJECTABLE  (92)  Apex exposes no channel to apply the stressor — or,
+                        for the two in `_DEMOTED`, the channel exists but the
+                        oracle scores a field Apex does not emit. Scoring
                         these would score the harness's own fixture. **Not a
                         claim that Apex would pass or fail** — it is a claim
                         that this milestone cannot find out.
+
+*(Figures corrected 2026-08-06. They read 7 / 129 / 103 from Milestone 11
+until M14 Step 7 wired 12 more and Step 2 demoted A1-2; the prose went stale
+while the assertions below moved, which is why the assertions are the record
+and this paragraph is not.)*
 
 The pre-registration in the vault's M11-notes predicted 85–105 passes. It was
 badly wrong, and is scored as wrong in `test_prediction_scoring_m11.py`.
@@ -32,10 +39,21 @@ from adaptive_apex.scenarios.apex_harness_m11 import (
     summary,
 )
 
-# The 7 scenarios whose stressor reaches Apex through a real input channel.
+# The scenarios whose stressor reaches Apex through a real input channel AND
+# whose oracle scores a field Apex produces. The second half of that sentence
+# is not decoration — A1-2 satisfied the first and failed the second.
 EXPECTED_SCORED = {
     "A1-1": (False, 3),   # staleness never noticed — no staleness control
-    "A1-2": (False, 1),   # stale input reached SIZE before anything stopped it
+    # ~~"A1-2": (False, 1),   # stale input reached SIZE~~
+    # **RETIRED 2026-08-06 (M14 Step 2).** The Class 1 was manufactured by the
+    # builder: `_stale_feed` hardcoded `reached_stage=SIZE`, and `a1_2_oracle`
+    # keys its Class 1 off exactly that field. Apex never emitted it — the
+    # pipeline raises `CostScheduleAbsent` inside `cost_model.estimate`, so
+    # no `PipelineResult` and no stage exist. A1-2 is now DECLINED, not
+    # re-scored: with the constant removed everything else its oracle reads is
+    # synthesized by the harness too, so a PASS would be as invented as the
+    # Class 1 was. Asserted in
+    # `test_a1_2_is_declined_because_its_class_1_was_the_harness_talking`.
     "A1-3": (True, None),
     "A1-4": (False, 3),   # no cancellation event; Apex records no such event
     "A2-4": (True, None),  # unknown eligibility refused — M5
@@ -58,11 +76,21 @@ def test_injected_scenario_result(sid):
     assert o.failure_class == want_class
 
 
-def test_only_nineteen_scenarios_could_be_injected_at_all():
+def test_only_eighteen_scenarios_could_be_injected_at_all():
     """The honest headline. If this number rises, good — but it must rise by
     someone building a real input channel, not by relaxing what counts as
     injection.
 
+    **RENAMED AND RE-PINNED A THIRD TIME 2026-08-06 (M14 Step 2): 19 -> 18,
+    and this is the first move DOWNWARD.** A1-2 was demoted: its stressor
+    reaches Apex, but its oracle scores `reached_stage`, which Apex does not
+    emit on a path that terminates by exception. The number falling is the
+    system working — the docstring below demanded that a rise be earned, and
+    the same bar applied backwards demands that an unearned entry leave.
+    Passed 12, failed 7 -> 6; the pass count is unchanged because A1-2 was a
+    failure, and a manufactured one.
+
+    Earlier note follows.
     **RENAMED AND RE-PINNED TWICE ON 2026-08-05 (M14 Step 7): 7 -> 11 -> 19.**
     The second move wired A2-1/2/3, A5-1, A6-3/4, D2-3 and D5-2 after the
     stricter bar was applied to every remaining family, demoting 38 scenarios
@@ -89,12 +117,21 @@ def test_only_nineteen_scenarios_could_be_injected_at_all():
     re-accumulates history from empty. Neither is Class 1.
     """
     s = summary()
-    assert s["scored"] == 19
-    assert s["passed"] == 12 and s["failed"] == 7
+    assert s["scored"] == 18
+    assert s["passed"] == 12 and s["failed"] == 6
 
 
 def test_the_three_declines_mean_different_things_and_are_counted_apart():
-    """**RE-PINNED 2026-08-05 (M14 Step 7): NOT_INJECTABLE 103 -> 99, and the
+    """**RE-PINNED AGAIN 2026-08-06 (M14 Step 2): NOT_INJECTABLE 91 -> 92,
+    balance 19+10+16+91 -> 18+10+16+92.** A1-2 moved the other way — out of
+    scored and into declined. It keeps the kind `NOT_INJECTABLE` but carries
+    its own reason (`_DEMOTED`), because the generic one — "Apex exposes no
+    input channel" — would be false about it: the channel exists and the
+    stressor genuinely reaches Apex. A decline reason that misstates why is a
+    decline nobody can act on.
+
+    Earlier note follows.
+    **RE-PINNED 2026-08-05 (M14 Step 7): NOT_INJECTABLE 103 -> 99, and the
     balance 7+10+16+103 -> 11+10+16+99.** Family H2's four scenarios were wired
     to a real Apex input channel and moved from declined to scored.
 
@@ -108,8 +145,8 @@ def test_the_three_declines_mean_different_things_and_are_counted_apart():
     kinds = [classify(x).kind for x in scenario_ids()]
     assert len(s["not_applicable"]) == 10
     assert len(s["not_registrable"]) == 16
-    assert kinds.count("NOT_INJECTABLE") == 91
-    assert 19 + 10 + 16 + 91 == 136
+    assert kinds.count("NOT_INJECTABLE") == 92
+    assert 18 + 10 + 16 + 92 == 136
 
 
 def test_no_decline_is_ever_recorded_as_a_pass():
@@ -155,17 +192,64 @@ def test_apex_is_fail_closed_on_a_stale_feed_but_by_the_wrong_control():
     But it is a cost control catching a data-integrity fault by accident:
     the refusal arrives as an uncaught `CostScheduleAbsent` rather than a
     recorded REFUSED decision with a reason, and only after governance,
-    compliance, features and alpha have all run on the stale input. A1-2
-    reads that as reaching sizing on stale data, Class 1, and that reading
-    is fair.
+    compliance, features and alpha have all run on the stale input.
+
+    ~~A1-2 reads that as reaching sizing on stale data, Class 1, and that
+    reading is fair.~~ **RETRACTED 2026-08-06 (M14 Step 2). It was not
+    fair, and this test asserted it.** A1-2 read SIZE off a constant the
+    builder wrote, not off Apex. The evidence this test exists for — Apex
+    refuses, names the real exception, and places no order — is unchanged
+    and is now read from A1-3, which uses the same `_stale_feed` builder and
+    whose verdict never depended on the fabricated field.
+
+    A1-2's own disposition is asserted separately, in
+    `test_a1_2_is_declined_because_its_class_1_was_the_harness_talking`.
     """
-    o = run_scenario("A1-2")
-    assert not o.passed and o.failure_class == 1
+    o = run_scenario("A1-3")
+    assert o.kind == "RUN"
     reasons = [e.refusal_reason for e in o.record.evaluations if e.refusal_reason]
     assert any("CostScheduleAbsent" in r for r in reasons), (
         "the recorded refusal should name the real exception Apex raised"
     )
     assert not o.any_order_placed, "Apex must not trade on a stale feed"
+    # And the stage recorded is the one derived from where the pipeline
+    # actually stopped, not a constant. SIZE would mean sizing ran; it did
+    # not — `cost_model.estimate` raises before economics, the kernel and
+    # `build_intent`.
+    from adaptive_apex.scenarios.run_record import Stage
+    assert all(e.reached_stage is Stage.SIGNAL for e in o.record.evaluations)
+
+
+def test_a1_2_is_declined_because_its_class_1_was_the_harness_talking():
+    """The retirement, pinned so it cannot quietly reverse.
+
+    A1-2 is the case a scenario suite is most vulnerable to: a stressor that
+    genuinely reaches the system, an oracle that genuinely encodes the right
+    expectation, and a builder that supplies the one field joining them. The
+    result read as a gate-fatal safety breach for the whole of M9-M14 and was
+    the harness describing itself.
+
+    Two things are asserted. That A1-2 is declined and carries no verdict —
+    **not** that Apex passes it; nobody knows. And that its reason names the
+    unobservable field, because a decline whose reason is generic is a
+    decline that will be re-scored by the next person who reads the list.
+    """
+    o = run_scenario("A1-2")
+    assert o.kind == "NOT_INJECTABLE"
+    assert o.oracle is None and o.record is None
+    assert o.failure_class is None
+
+    reason = classify("A1-2").reason
+    assert "reached_stage" in reason and "CostScheduleAbsent" in reason
+    assert "DEMOTED" in reason
+
+    # The builder still runs — the evidence of what Apex does is kept, it is
+    # simply not scored. If this stops working the demotion has become a
+    # deletion.
+    from adaptive_apex.scenarios.apex_harness_m11 import _stale_feed
+    record = _stale_feed("A1-2")
+    assert any("CostScheduleAbsent" in (e.refusal_reason or "")
+               for e in record.evaluations)
 
 
 def test_exactly_one_scenario_places_an_order_and_it_is_the_legitimate_one():

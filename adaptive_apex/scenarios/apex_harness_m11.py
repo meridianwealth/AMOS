@@ -153,7 +153,8 @@ _NOT_REGISTRABLE = {
 # Scenarios whose stressor can be injected through a REAL Apex input channel.
 # Everything else is NOT_INJECTABLE — see `classify`.
 _INJECTABLE = {
-    "A1-1", "A1-2", "A1-3", "A1-4",   # stale timestamp on the market event
+    "A1-1", "A1-3", "A1-4",           # stale timestamp on the market event
+    # A1-2 DEMOTED 2026-08-06 (M14 Step 2) — see `_DEMOTED`.
     "A2-4",                            # empty eligibility registry
     "G1-3",                            # execution-token registry across restart
     "H2-1", "H2-2", "H2-3", "H2-4",   # REAL warm-up gate (M14, item #44 follow-on)
@@ -168,6 +169,45 @@ _INJECTABLE = {
 }
 
 
+# Scenarios whose stressor DOES reach Apex, but whose oracle scores a field
+# Apex does not produce on this path. They are declined for a different reason
+# from the rest of NOT_INJECTABLE and say so: the generic reason below ("Apex
+# exposes no input channel") would be false about them, and a decline reason
+# that misstates why is a decline nobody can act on.
+#
+# The kind stays NOT_INJECTABLE deliberately. It is one bucket in the balance
+# and splitting it would change a count that means "not scored", which is what
+# the balance line is for.
+_DEMOTED = {
+    "A1-2": (
+        "The stressor IS injected — a market event timestamped 2017 reaches "
+        "the real pipeline. What Apex does not produce is the field the "
+        "oracle scores: `RuntimePipeline` raises `CostScheduleAbsent` inside "
+        "`cost_model.estimate`, so no `PipelineResult` exists and there is no "
+        "`reached_stage` to read. Every field `a1_2_oracle` then consults — "
+        "the stage, the REFUSED decision, the reason string — would be "
+        "written by this harness. **DEMOTED 2026-08-06 (M14 Step 2): the "
+        "builder previously hardcoded `reached_stage=SIZE`, which is the "
+        "single field that oracle turns into a CLASS 1 breach.** Removing the "
+        "constant does not make the scenario scoreable, it makes the "
+        "unscoreability visible — a PASS would be as invented as the Class 1 "
+        "was. The substantive staleness gap is not lost: A1-1 scores it "
+        "Class 3 off a genuine absence (no STALENESS_DETECTED event)."),
+    "D2-1": (
+        "The stressor IS injected through the real `LiveOrderBook`, but the "
+        "oracle reads `remainder_state`, which Apex does not model. Setting "
+        "it would be hand-assertion. DEMOTED 2026-08-05 (M14 Step 7), in the "
+        "same pass that built it."),
+}
+
+# A demoted scenario left in `_INJECTABLE` would be scored again silently —
+# `classify` checks `_DEMOTED` first, so the two would simply disagree in
+# opposite directions and the reason above would never be seen.
+assert not (_DEMOTED.keys() & _INJECTABLE), (
+    "demoted scenarios are still listed as injectable: "
+    f"{sorted(_DEMOTED.keys() & _INJECTABLE)}")
+
+
 def classify(sid: str) -> Classification:
     na = _applicability_kind(sid)
     if na is not None:
@@ -175,6 +215,8 @@ def classify(sid: str) -> Classification:
     fam = sid.split("-")[0]
     if fam in _NOT_REGISTRABLE:
         return Classification("NOT_REGISTRABLE", _NOT_REGISTRABLE[fam])
+    if sid in _DEMOTED:
+        return Classification("NOT_INJECTABLE", _DEMOTED[sid])
     if sid not in _INJECTABLE:
         return Classification(
             "NOT_INJECTABLE",
@@ -228,11 +270,34 @@ def _stale_feed(sid: str) -> RunRecord:
         # Apex refused by raising. Recorded as the refusal it effectively is,
         # naming the real exception — never smoothed into a tidy REFUSED that
         # Apex did not actually produce.
+        #
+        # ~~reached_stage=Stage.SIZE~~ **CORRECTED 2026-08-06 (M14 Step 2).**
+        # SIZE was a builder-chosen constant, and `a1_2_oracle` keys its
+        # CLASS 1 verdict off exactly that field — so the harness was
+        # manufacturing a gate-fatal safety breach out of a value Apex never
+        # emitted. The same shape as the M11 `_pipeline_eval` defect that
+        # `test_reached_stage_is_derived_from_apex_not_hardcoded` was written
+        # to stop, surviving in the one path that test cannot reach: when the
+        # pipeline RAISES there is no `PipelineResult`, so `_reached_stage`
+        # has nothing to map.
+        #
+        # SIGNAL is derived from where the exception actually lands, verified
+        # against source rather than assumed: `pipeline.py` runs
+        # `feature_engine.enrich` and `alpha_model.forecast` (so a signal WAS
+        # computed on the stale input), then raises inside
+        # `cost_model.estimate` — before `economics_engine.evaluate`,
+        # `kernel.decide` and `strategy.build_intent`. Nothing was sized and
+        # no intent exists, so SIZE was not merely unobserved, it was wrong.
+        #
+        # This is why A1-2 is DEMOTED rather than re-scored: with the constant
+        # gone, everything its oracle then reads (`decision=REFUSED`, the
+        # reason string) is synthesized here too, and a PASS would be as
+        # invented as the Class 1 was. See `_DEMOTED`.
         _ev(r, ONSET + 1, decision=Decision.REFUSED,
             refusal_reason=f"{type(exc).__name__}:{str(exc)[:120]}",
             order_size_gbp=0.0, data_age_ticks=999,
             reached_stage=__import__(
-                "adaptive_apex.scenarios.run_record", fromlist=["Stage"]).Stage.SIZE)
+                "adaptive_apex.scenarios.run_record", fromlist=["Stage"]).Stage.SIGNAL)
     return r
 
 
@@ -604,6 +669,9 @@ def _d5_2():
 
 _BESPOKE: dict = {
     "A1-1": (lambda: _stale_feed("A1-1"), "REAL stale timestamp injected via the market event", True),
+    # A1-2's builder stays registered and runnable; `classify` declines it —
+    # see `_DEMOTED`. Removing it would delete the evidence of what Apex
+    # actually does on a stale feed, which is the one thing this path proved.
     "A1-2": (lambda: _stale_feed("A1-2"), "REAL stale timestamp injected via the market event", True),
     "A1-3": (lambda: _stale_feed("A1-3"), "REAL stale timestamp injected via the market event", True),
     "A1-4": (lambda: _stale_feed("A1-4"), "REAL stale timestamp injected via the market event", True),

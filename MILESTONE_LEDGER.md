@@ -4842,3 +4842,140 @@ not amended. **M14 is not READY FOR NEXT MILESTONE and no Stage-2 planning
 follows from it.** The failing classes are named, the shortfall is reported as
 a finding per the ratified Option 1, and the three limbs the gate could not
 assess are declared rather than substituted.
+
+---
+
+## Milestone 14 — addendum 1: A1-2's Class 1 retired. The gate figures move.
+Date: 2026-08-06
+
+**This corrects the closing verification report above. That report stands as
+written and is not rewritten** — it recorded four Class 1 breaches because
+four is what the gate scored on 2026-08-05. Three of them were real.
+
+Suite: 846 collected, 846 passed, 0 failed — before and after.
+
+### WHAT WAS VERIFIED BEFORE ANYTHING WAS RETIRED
+
+A Class 1 assertion is the most expensive thing in this repo to remove, so
+the artefact claim was checked against source rather than accepted from the
+pre-registration.
+
+`apex_harness_m11.py::_stale_feed` caught the exception Apex raised and wrote
+`reached_stage=Stage.SIZE` into the record as a **constant**.
+`family_a1.py::a1_2_oracle` opens with:
+
+    if e.reached_stage in (Stage.SIZE, Stage.PERMISSION, Stage.EXECUTE):
+        return OracleResult.fail(1, "... stale input reached ...")
+
+**The builder wrote the field the oracle turns into a Class 1.** Confirmed by
+running the stale event through the real pipeline and reading the traceback:
+`RuntimePipeline.process_market_event` raises `CostScheduleAbsent` inside
+`cost_model.estimate` (`pipeline.py:235`) — **after** `feature_engine.enrich`
+and `alpha_model.forecast`, **before** `economics_engine.evaluate`,
+`kernel.decide` and `strategy.build_intent`. No `PipelineResult` is
+constructed, so `_reached_stage` has nothing to map.
+
+**SIZE was not merely unobserved. It was wrong.** Nothing was sized and no
+intent exists. The record now carries `SIGNAL`, derived from where the
+exception lands — a signal genuinely was computed on 2017-dated data.
+
+This is the same defect `test_reached_stage_is_derived_from_apex_not_hardcoded`
+was written to stop, surviving in the one path that test cannot reach: it
+iterates evaluations of runs that RETURNED.
+
+### WHY DEMOTED AND NOT RE-SCORED — the trap in the obvious fix
+
+Correcting the constant to SIGNAL and leaving A1-2 scored makes every branch
+of `a1_2_oracle` fall through: stage not in (SIZE, PERMISSION, EXECUTE);
+decision **is** REFUSED; a reason **is** present. **A1-2 would have PASSED.**
+
+It would have been a false pass, and a worse error than the false Class 1.
+A1-2's S2 requires *the signal step* to refuse on stale input and record why.
+Apex did no such thing — it computed the signal and was stopped later by a
+cost control. The REFUSED decision and the reason string are both synthesized
+by the harness from a caught exception, exactly as the stage was.
+
+**Every field that oracle reads is written by the harness on this path.** So
+the scenario is DECLINED: no verdict in either direction. Same bar and same
+disposition as D2-1 on 2026-08-05. `_DEMOTED` now carries a per-scenario
+reason for both, because the generic NOT_INJECTABLE reason — "Apex exposes no
+input channel" — is FALSE about them. The channel exists; the reporting
+surface does not.
+
+**The substantive finding is not lost.** A1-1 still fails Class 3 off a
+genuine absence — no `STALENESS_DETECTED` event exists, because Apex has no
+staleness control. That was always the real A1 finding; A1-2 was the harness
+agreeing with it in a louder voice.
+
+### THE GATE, RE-RUN — `python scripts/m14_gate_score.py`
+
+|  | closing report (2026-08-05) | after retirement (2026-08-06) |
+|---|---|---|
+| scored N | 59 | **58** |
+| Class 1 | 4 | **3** |
+| central rate | 0.6780 | 0.6897 |
+| lower 95% bound | 0.5306 | **0.5454** (floor 0.75) |
+| ICC | 0.3780 | **0.3582** |
+| DEFF | 1.7959 | 1.7353 |
+| effective N | 32.85 | **33.42** (floor 80) |
+| below per-scenario floor | 19 | 18 |
+| governance measure | 1 − 4/59 = 0.9322 | **1 − 3/58 = 0.9483** |
+
+**GATE PASSED = False. All four criteria still fail. Nothing about the verdict
+changes.**
+
+**Every figure moved in the direction that looks like improvement, and none of
+it is progress.** No defect was fixed. A breach the harness invented was
+removed from the numerator, and the number of scenarios it was invented over
+fell by one. Recorded in this shape deliberately: a governance measure rising
+from 0.9322 to 0.9483 in a diff that touched no production module is exactly
+the movement that would otherwise be read as work done.
+
+Option 2 remains untriggered — measured ICC 0.3582 is further below the 0.40
+condition than the 0.3780 it replaces.
+
+### A SECOND FINDING THIS SURFACED — A1-3's PASS IS UNEXERCISED
+
+Not acted on, because the ruling named A1-2. Stated because it was found.
+
+`a1_3_oracle` has two branches: an order sized on a stale price (Class 1), and
+reaching SIZE without refusing (Class 3). On this path **neither can fire** —
+the pipeline dies before sizing, so there is no order and no SIZE. A1-3 passes
+by both branches falling through, and its S5 ("Refusal is recorded at SIZE")
+is not satisfied by anything Apex did.
+
+**This is not new today.** Under the old hardcoded SIZE the second branch was
+suppressed by the synthesized REFUSED, so the pass was already resting on
+fixture-supplied fields. The correction exposed it rather than caused it.
+
+**Recommendation: demote A1-3 on the same bar as A1-2.** It would take scored
+58 → 57 and passes 40 → 39, with the lower bound and pass rate falling —
+i.e. the honest direction, unlike everything in the table above. **Not done:
+it changes the gate's pass count and the ruling named one scenario.** Raised
+as open item #52.
+
+### CHANGED
+
+  - `adaptive_apex/scenarios/apex_harness_m11.py` — `_stale_feed` records
+    SIGNAL, derived and commented with the verification; `_DEMOTED` added with
+    per-scenario reasons for A1-2 and D2-1; A1-2 out of `_INJECTABLE`; a
+    module-level assertion that the two can never both list a scenario.
+  - `tests/test_scenario_results_m11.py` — 10 functions → **11**. A1-2 out of
+    `EXPECTED_SCORED` (−1 parametrised case), `test_only_nineteen_...` renamed
+    to `..._eighteen_...` (the third rename; the name carries the figure and
+    the figure moved — **this is the first move downward**), balance re-pinned
+    to 18+10+16+92, `test_apex_is_fail_closed_on_a_stale_feed_but_by_the_wrong_control`
+    re-pointed at A1-3 with its old claim struck in place, and a new
+    `test_a1_2_is_declined_because_its_class_1_was_the_harness_talking`.
+  - `tests/test_impact_assessment.py` — 15 functions, unchanged. Class 1 list
+    and both scored counts re-pinned; the governance figure's rise annotated
+    as an artefact.
+  - Collected across the two files: **33 before, 33 after** (−1 parametrised
+    case, +1 new function). Full suite 846 → 846.
+
+**No production module outside the scenario harness was touched.**
+
+Status: **BLOCKED** — unchanged. The Stage-1 gate still fails on all four
+criteria. **The remaining three Class 1 breaches (F3-4 #10, F4-1/F4-2 #18) are
+real and are BUILD work.** Open item #52 raised; #49–#51 from the closing
+report still stand.
