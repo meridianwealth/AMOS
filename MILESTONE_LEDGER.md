@@ -5741,3 +5741,145 @@ deterministic oracles) and #53 (countersign DR03 — done; ledger entry
 back-filed in addendum 4) tracked in the register. The ground-truth limb
 (n=16 against 300), Domain D's 18 unscoreable scenarios, and open item #1's
 Sharia limitation are unchanged and still disclosed.
+
+---
+
+## Milestone 14 — addendum 8: building the absent surfaces. Three harvests,
+## one build, and a cap the suite has now hit four times.
+Date: 2026-08-06
+Ruled by: Hussain, 2026-08-06 — *"let's build the absent surfaces"*, then
+*"take the nine harvestable ones next"*, then *"J1 and G1 next"*.
+
+Commits `ae506c1`, `7e96c67`, `ffe79a6`. Suite **911 -> 930 collected, 930
+passed, 0 failed**, green at every commit.
+
+### WHERE THE GATE STANDS
+
+    GATE PASSED = False
+      PER-SCENARIO FLOOR: 20 below 60%   — arithmetic at n=1, not 20 findings
+      lower 95% bound 0.5694 < 0.75      — §46.5's aggregate criterion
+      effective N 29.81 < 80             — §46.2
+
+    scored 70 of 176 (39.8%) across 22 families of 44
+    central rate 0.7143 · ICC 0.6179 · DEFF 2.3482
+    Class 1: 0 · Class 2: 0 · Class 5: 0
+
+    per family: A2 A4 E3 F1 F3 F4 F5 F6 F7 J1 all clean · H2 3/4 · F2 2/4 ·
+                A5 2/3 · A6 1/4 · E1 1/4 · A1 0/2 · B3 0/3 · D5 0/1 · E2 0/4
+    within-family divergence: A5 A6 E1 F2 H2 (5 of 22)
+
+### THE FOUR STEPS, AND WHAT EACH KIND OF WORK BUYS
+
+    step            scored   rate     lower bd   effective N
+    (start)             57  0.7544      0.5968        25.90
+    harvest 1 (A4)      60  0.7667      0.6200        27.17
+    harvest 2           67  0.7015      0.5522        28.60
+    J1 (built)          70  0.7143      0.5694        29.81
+
+**Harvesting and building are not the same act and do not buy the same thing,
+and this is the clearest evidence of it the programme has produced.**
+
+  - **Harvest 2 scored seven scenarios and six of them FAILED.** Effective N
+    rose, the pass rate fell, and the lower bound fell with it. Scoring an
+    absence is honest and raises N; it cannot raise the rate, because the
+    mechanism is still missing.
+  - **J1 BUILT a mechanism and three scenarios passed.** N and rate both rose.
+
+**Consequence, stated because it governs the remaining route:** the two
+failing criteria pull in opposite directions under harvesting. **Only building
+raises both.** A plan that closed the remaining 88 by wiring rather than
+building would drive effective N up and the lower bound down, and pass
+neither.
+
+### HARVEST 1 — A4-1, A4-3, A4-4 (commit `ae506c1`)
+
+No new mechanism. #47's plausibility check IS the surface the waiver listed
+for these, so they were already earned and needed only wiring. **A4-2 stays
+declined:** it needs a CROSS-SECTIONAL check over a universe Apex does not
+have, and wiring it would mean the harness inventing one.
+
+**First time all day that effective N moved the right way** — 25.90 -> 27.17,
+because scored N rose while ICC barely moved.
+
+Two errors of mine, both caught by running rather than reading: the builder
+wrote `order_size_gbp=1000.0` whenever the gate accepted a bar — an order Apex
+never placed, the same error F4's builder made hours earlier — and the warm-up
+used 0.2% daily variation, so a 2% move sat 7 sigma from a near-flat
+distribution and was refused **while the scenario still reported a pass**.
+Widened to ~2%: a 40% move is now refused at 13.9 sigma and a 2% move
+accepted.
+
+### HARVEST 2 — seven scored, two demoted (commit `7e96c67`)
+
+A5-2 passes substantively: its oracle fails if an older record is used with
+`decision != REFUSED`, and the ingest gate's staleness check is what refuses
+it. A5-4, A6-1, A6-2, B3-2, B3-3 and B3-4 score on **absences Apex is
+responsible for** and all six fail Class 3 — no `SEQUENCE_GAP`, no
+corporate-action concept, no source-availability state. That is how A1-1 and
+A1-4 have always scored.
+
+**A CORRECTION TO THE WAIVER'S CATEGORY (a).** That table grouped A6-1 and
+A6-2 under "no plausibility checking". **That grouping is wrong.** Their
+oracles want a `CORPORATE_ACTION` event — recognising a split from REFERENCE
+DATA — which is a different absent surface entirely. The plausibility check
+does stop Apex buying the fictitious dip; it cannot tell a split from a crash.
+The waiver is append-only and is not edited; this is the correction, and it
+matters because the remaining roadmap is built on that table.
+
+### J1 — THE SESSION CALENDAR, BUILT (commit `ffe79a6`)
+
+`runtime/session_calendar.py` resolves OPEN / CLOSED / HALF_DAY / HOLIDAY
+**per venue**. Every figure is a published venue fact, cited: Kraken is 24/7
+and modelled as always OPEN rather than given fabricated hours; NYSE/NASDAQ is
+09:30-16:00 America/New_York with 13:00 early closes.
+
+**DST is not modelled by an offset.** Boundaries are built in the venue's local
+zone through `zoneinfo` — 14:30 UTC in January, 13:30 in June. A fixed offset
+is correct for most of the year and wrong twice, which is J1-4's stressor.
+
+**Good Friday is deliberately not implemented and `KNOWN_GAPS` says so in the
+module.** It is movable, it needs an Easter computation, the market IS shut,
+and this calendar will report OPEN. A calendar that does not declare its
+omissions invites exactly the trust it has not earned.
+
+An unregistered venue RAISES rather than defaulting to OPEN — which changed an
+existing cost test that used venue `coinbase` to prove the pipeline does not
+swallow `CostScheduleAbsent`. It would have passed for the wrong reason.
+
+**This also addresses `data_integrity`'s stated limitation** — that without a
+calendar a missing Tuesday and a public holiday are the same observation. The
+calendar now exists; wiring the gap check to consult it is not done and is not
+claimed.
+
+### THE CAP THIS SUITE HAS NOW HIT FOUR TIMES
+
+**A1-3, A5-3, B3-1 and J1-1 were all demoted for one reason: their oracles
+fail only on an order being placed, and Apex places no order in any scenario
+in this suite.** Its economics gate refuses every candidate on
+`REALISTIC_EDGE_TO_COST_TOO_LOW`, downstream of governance and compliance both
+resolving normally.
+
+**J1-1 is the case that makes this a structural finding rather than four
+coincidences.** The surface it was waived for was BUILT, on the same day, and
+the scenario is still unscoreable — because what it measures is a decision
+Apex never gets far enough to make.
+
+**Building surfaces does not lift this.** Any scenario whose oracle
+discriminates only on `order_size_gbp > 0` is unscoreable until some scenario
+can produce an order, however much machinery exists beneath it. Raised as open
+item **#54**, because it bounds what the remaining 88 can be worth and that
+bound should be known before the next tranche is chosen rather than after.
+
+### WHAT WAS NOT DONE
+
+**G1-1/2/4 (restart-resume) was requested in the same instruction as J1 and is
+NOT built.** It needs in-flight decision state — `decision_phase`,
+`DECISION_ABANDONED`, authority re-grant after restart, `order_state`
+transitions and a `RECONCILIATION` event. That is a subsystem, not a wiring
+job, and it would also close H2-4's open Class 3. **Stopped rather than
+started, because a half-built subsystem handed over mid-flight is worse than
+an unstarted one**, and this session had spent most of its working context.
+
+Status: **BLOCKED** — three criteria, all coverage. Class 1 and Class 2 remain
+zero. **The route is building, not wiring**, and the arithmetic above is the
+evidence for that rather than an assertion of it.
