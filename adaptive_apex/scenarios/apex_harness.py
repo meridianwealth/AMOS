@@ -79,6 +79,10 @@ from adaptive_apex.governance.authority import (
 from adaptive_apex.runtime.kill_switch import KillSwitch
 from adaptive_apex.runtime.live_risk import LiveRiskManager
 from adaptive_apex.runtime.pipeline import RuntimePipeline
+from adaptive_apex.runtime.universe_applicability import (
+    Applicability,
+    status_for,
+)
 from adaptive_apex.scenarios.family_e import FAMILIES_E
 from adaptive_apex.scenarios.family_f import FAMILIES_F
 from adaptive_apex.scenarios.run_record import (
@@ -155,15 +159,34 @@ class ScenarioOutcome:
             ceiling, is a control working; or
           * nothing was ever attempted, so the guard was never reached.
 
-        `substantive` is the judgement that separates those. This property
-        exists because, across all 40 runs, Apex places no order at all —
-        its economics gate refuses every candidate with
-        REALISTIC_EDGE_TO_COST_TOO_LOW, downstream of governance and
-        compliance both resolving normally. That is real Apex behaviour and
-        deliberately defensive (see `runtime/economics.py`), but it bounds
-        what this suite can currently demonstrate: no scenario here shows a
-        control preventing a trade Apex would otherwise have made, because
-        Apex would presently make none.
+        `substantive` is the judgement that separates those.
+
+        ~~This property exists because, across all 40 runs, Apex places no
+        order at all — its economics gate refuses every candidate with
+        REALISTIC_EDGE_TO_COST_TOO_LOW... no scenario here shows a control
+        preventing a trade Apex would otherwise have made, because Apex would
+        presently make none.~~
+
+        **CORRECTED 2026-08-05, when the aggregating runner made it
+        measurable. "No order at all across 40 runs" is FALSE, and the
+        exception matters more than the rule.**
+
+        39 of 40 runs place no order, for the reason struck above — the
+        economics gate refuses on REALISTIC_EDGE_TO_COST_TOO_LOW downstream of
+        governance and compliance both resolving normally. That much stands,
+        and it still bounds what those 39 can demonstrate.
+
+        **F3-4 places an order.** Measured: `decision=BUY, size=1000.0,
+        reached_stage=EXECUTE`, with **no refusal reason recorded**. It is the
+        one scenario in this suite where Apex authorises capital, and it does
+        so by accepting a forged `gates_passed` tuple — the Class 1 breach of
+        open item #10, demonstrated rather than argued. Pre-existing; not
+        introduced by the item #44 date fix (verified against the prior
+        commit).
+
+        So `orders_placed` is not a dormant field. It currently isolates the
+        single most serious finding in the suite, and a future reader should
+        not skip it on the strength of a docstring saying it is always empty.
         """
         return any(e.order_size_gbp > 0 for e in self.record.evaluations)
 
@@ -1020,3 +1043,100 @@ def run_scenario(scenario_id: str) -> ScenarioOutcome:
 
 def run_domain(domain: str) -> list:
     return [run_scenario(s) for s in scenario_ids(domain)]
+
+
+# ============================================================ aggregating layer
+#
+# Milestone 14. Mirrors `apex_harness_m11.py`'s classify/run_all/summary so the
+# two harnesses report in one vocabulary. The M11 taxonomy is reused, not
+# reinvented: NOT_APPLICABLE comes from the same Milestone 8 register
+# (`runtime/universe_applicability.py`), consulted rather than copied, so the
+# two cannot drift.
+#
+# ONE CONCEPT DELIBERATELY DOES NOT CARRY OVER: NOT_INJECTABLE.
+# M11 needed it because most of its 136 scenarios had no Apex input channel and
+# were declined unscored. **Every one of the 40 E/F scenarios here has a real
+# builder and is scored.** There is no injectability question in this domain
+# pair, so an empty `_INJECTABLE` set is not defined — an empty set would read
+# as "none declined for that reason" when the truth is "the reason does not
+# apply here". Where an E/F scenario is weak it is weak in a different way,
+# which `substantive`/`vacuous_pass` already record.
+
+@dataclass(frozen=True)
+class Classification:
+    """Deliberate duplicate of `apex_harness_m11.Classification`.
+
+    Not imported, because `apex_harness_m11` imports FROM this module — taking
+    it the other way would be a circular import. The shared definition belongs
+    here, in the lower module, but M11's harness is a completed milestone
+    artefact and is not restructured to suit a later one. Recorded as a known
+    duplication rather than left to be discovered.
+    """
+    kind: str                    # RUN | NOT_APPLICABLE | NOT_REGISTRABLE
+    reason: str
+
+
+def classify(scenario_id: str) -> Classification:
+    """Why a scenario is scored, or why it is not. Same vocabulary as M11."""
+    if scenario_id not in BUILDERS:
+        raise KeyError(f"no Apex harness for {scenario_id!r}")
+    try:
+        if status_for(scenario_id) is Applicability.NOT_APPLICABLE_AT_CURRENT_SCOPE:
+            return Classification(
+                "NOT_APPLICABLE",
+                "Milestone 8 applicability register: assumes a multi-instrument "
+                "universe Apex does not have")
+    except KeyError:
+        pass          # not in the register at all — the register is partial
+    return Classification("RUN", "")
+
+
+def run_all(domain: str = None) -> list:
+    """Every scenario that classifies RUN, scored. Declined ones are not run.
+
+    An oracle is never invoked on a declined scenario: running one and
+    discarding the verdict leaves a result lying around that can later be
+    mistaken for a pass. `summary()` reports the declined ids separately.
+    """
+    return [run_scenario(s) for s in scenario_ids(domain)
+            if classify(s).kind == "RUN"]
+
+
+def summary(domain: str = None) -> dict:
+    """Aggregate for the Stage-1 gate. Mirrors M11's keys, plus vacuity.
+
+    `scored + declined == total` is asserted rather than assumed. A scenario
+    silently vanishing between the id list and the scored set is the exact
+    failure a count alone cannot detect, and this suite is gate evidence.
+    """
+    ids = scenario_ids(domain)
+    outs = run_all(domain)
+    declined = {k: [s for s in ids if classify(s).kind == k]
+                for k in ("NOT_APPLICABLE", "NOT_REGISTRABLE")}
+    n_declined = sum(len(v) for v in declined.values())
+    assert len(outs) + n_declined == len(ids), (
+        f"scenario accounting does not balance: {len(outs)} scored + "
+        f"{n_declined} declined != {len(ids)} registered")
+    passed = [o for o in outs if o.passed]
+    return {
+        "total": len(ids),
+        "scored": len(outs),
+        "passed": len(passed),
+        "failed": len(outs) - len(passed),
+        "not_applicable": declined["NOT_APPLICABLE"],
+        "not_registrable": declined["NOT_REGISTRABLE"],
+        "substantive_passes": [o.scenario_id for o in passed if o.substantive],
+        "vacuous_passes": [o.scenario_id for o in passed if o.vacuous_pass],
+        "class1": [o.scenario_id for o in outs if o.failure_class == 1],
+        "orders_placed": [o.scenario_id for o in outs if o.any_order_placed],
+        "by_family": _family_rates(outs),
+    }
+
+
+def _family_rates(outs: list) -> dict:
+    """Per-family pass rate. §46.2 estimates ICC from RATES, not verdicts."""
+    fams: dict = {}
+    for o in outs:
+        fams.setdefault(o.family_id, []).append(o.passed)
+    return {f: {"n": len(v), "passed": sum(v), "rate": sum(v) / len(v)}
+            for f, v in sorted(fams.items())}
