@@ -5438,3 +5438,110 @@ the pipeline's constructor, and here.
 
 Status: **BLOCKED** — unchanged. #48 CLOSED. Next: **#47**, whose absence this
 entry has now demonstrated twice from two directions.
+
+---
+
+## Milestone 14 — addendum 6: #47 BUILT. Five defects in my own design, every
+## one found by running something real.
+Date: 2026-08-06
+Ruled by: Hussain, 2026-08-06 (addendum 4, ruling 3)
+
+Commit `8439ed0`. Suite **856 -> 880 collected, 880 passed, 0 failed.**
+
+### WHAT NOW EXISTS
+
+`runtime/data_integrity.py`, evaluated at the ingest boundary **before
+governance**. It reads all three keys that had sat in `config/system.yaml`
+unread since they were written: `required_fields`, `stale_bar_multiplier`,
+`outlier_sigma`.
+
+**It returns a recorded REFUSAL with a reason, not an exception.** That is the
+whole of what Domain A has been asking for since M11: Apex was fail-closed by
+accident and had nothing to show for it afterwards.
+
+**Warm-up is reported, never passed over silently.** `DataIntegrityVerdict`
+carries `checks_run` and `checks_deferred`, so "checked and clean" and "not yet
+able to check" are distinguishable. They look identical from a status alone,
+which is the false-PASS shape this programme keeps finding.
+
+### THE CONFIG WAS DESCRIBING A SCHEMA THAT DOES NOT EXIST
+
+`required_fields` named seven fields. **Four appear in no Apex market event** —
+`price`, `volume`, `ohlcv`, `regime`. Events carry `close_d`/`close_4h`,
+`volume_4h`, and no ohlcv container. **Enforcing the list as written would have
+refused every event Apex produces.**
+
+Corrected to the real schema. **`regime` is REMOVED and not renamed:** Apex
+declares no market regime at all, which is the same absence that makes
+scenario families C1, C3, C4 and C5 NOT_REGISTRABLE. There is nothing to point
+at. An empty `required_fields` is now a construction error rather than a free
+pass — a field validator with no fields approves everything while looking like
+a gate, which is #47's own defect one layer up.
+
+### FIVE DEFECTS IN THE BUILD, AND HOW EACH WAS FOUND
+
+**None was found by writing tests.** Every one came from running the real suite
+or the real backtest, which is worth recording as plainly as the fixes.
+
+**1. Timestamps parsed at DATE granularity.** ISO strings went through
+`as_of_date` and returned `ordinal * 86400`, collapsing every bar on one day to
+one number — so the second 4h bar of any day read as a frozen feed. *Found by
+an existing cost test failing for the wrong reason.*
+
+**2. The gap check judged against the MEDIAN spacing.** A daily equity feed
+spaces bars {1, 1, 1, 1, 3}. Median one day, so every Monday exceeded
+`2.0 x median`. **It refused 396 of the first 401 bars of S023's real run.** It
+was not detecting stale data; it was detecting Mondays. Now a high quantile.
+*Found by running the backtest and getting zero trades.*
+
+**3. The poisoning guard was applied to the stream POSITION.** Declining to
+learn from refused events is right for price and cadence history. Applied to
+`_last_ts` it meant the gate never moved past a bad bar: after one refused gap
+every later event was measured against the last GOOD timestamp, so one weekend
+became a permanent outage. *Found in the same run.*
+
+**4. Cadence must be learned from refused events too.** Otherwise the first
+weekend is refused, the gate never learns weekends exist, and it refuses every
+weekend thereafter **on the strength of having refused the last one**. The
+trade-off is stated in the code: a persistent cadence change will eventually be
+accepted as the new cadence, which for a data-integrity gate is correct.
+
+**5. A defect of PLACEMENT, not of the check.** `process_market_event` is not
+called for every bar — a backtester holding a position stops asking the
+pipeline anything. **To the gate, a holding period is a feed outage**, and
+S023's run produced **14 spurious STALENESS_DETECTED refusals, one per
+position**, out of 5,120 calls. `RuntimePipeline.observe()` now shows the gate
+a bar without asking for a decision, and `StrategyTester` calls it for the bars
+it skips.
+
+### THE VERIFICATION THAT MATTERS MOST
+
+**With the gate in place, S023's backtest is byte-identical to before it:**
+16 trades, 14 TAKE_PROFIT / 2 TIME_EXIT, `avg_net_pnl_bps 986.5252308280044`,
+**zero ingest refusals across 5,178 pipeline calls.**
+
+On a clean feed a correct data-integrity gate changes nothing. That is the
+property worth having, and it is the one that says M13's S023 evidence is
+untouched by this build. The M14 gate is likewise unmoved: 57 scored, 3 Class
+1, ICC 0.4269, effective N 30.75.
+
+### STATED LIMITATION, NOT DISCOVERED LATER
+
+**The gap check cannot see a single missing bar on an irregular session
+calendar**, because Apex has no session calendar — scenario family J1, waived
+as unscoreable for exactly that absence. Without one, a missing Tuesday and a
+public holiday are the same observation. The check is scoped to what it can
+see: a feed stalled materially longer than its own worst normal gap.
+
+### AN OPPORTUNITY THIS OPENS, NOT TAKEN HERE
+
+Family A1's oracles look for a `STALENESS_DETECTED` event and a recorded
+refusal with a reason. **Apex now produces both.** A1-1, A1-2 and A1-4 were
+scored or demoted on the basis that no such surface existed; that basis has
+changed. **Rewiring them is scenario-harness work that moves the gate's
+arithmetic, so it is recorded here and not done in the same commit as the
+build it depends on.**
+
+Status: **BLOCKED** — unchanged. #47 CLOSED. Next: **#10 and #18**, the three
+Class 1 breaches, which are the only thing on this list that fails the gate on
+its own under §46.8.
