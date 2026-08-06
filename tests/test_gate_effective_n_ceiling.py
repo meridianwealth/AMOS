@@ -1,31 +1,54 @@
 """§46.2's effective-N floor against the register's own shape.
 
-**Why this file exists.** Milestone 14's addendum 8 answered "what would move
-the gate" with *"build the 91 absent surfaces"* — for both failing criteria,
-the lower bound and effective N. Building the restart-recovery surface on
-2026-08-06 raised the lower bound (0.5694 -> 0.5970) and **lowered effective N**
-(29.81 -> 28.13), which that answer does not predict. This file is the
-arithmetic that explains why, pinned so the claim in the ledger is checkable
-rather than recalled.
+**READ THIS FIRST — the framing below was corrected on 2026-08-06, the day it
+was written.** This file originally presented its arithmetic as a *finding*,
+raised as open item #55. It is not one. Every substantive part of it is stated
+in **ARCH-06 §46.2 v1.3**, which was not read before the item was raised: the
+register is *"sized to hold 80 effective at ICC 0.40"*, its sizing table's
+`0.40` row **is** `176 nominal / 44 families`, and *"additional variants within
+existing families do not help"* is §46.2's own wording. **#55 is withdrawn as a
+duplicate**; see the correction block in `MILESTONE_LEDGER.md` addendum 9.
+
+What the file still does is worth keeping, so it is kept: it makes §46.2's
+sizing basis **executable** rather than prose, so a register that drifts from
+44 families of 4 — the shape the whole table is indexed on — fails a test
+instead of silently invalidating the criterion. That is a conformance check on
+the register, not a discovery about the gate.
+
+**Why the arithmetic was written down at all.** Milestone 14's addendum 8
+answered "what would move the gate" with *"build the 91 absent surfaces"* — for
+both failing criteria, the lower bound and effective N. Building the
+restart-recovery surface on 2026-08-06 raised the lower bound (0.5694 ->
+0.5970) and **lowered effective N** (29.81 -> 28.13), which that answer does not
+predict. The explanation below is the reusable part, and it agrees with §46.2
+rather than adding to it.
 
 The mechanism is not subtle once written down. `gate_scorer.effective_n` is
 `nominal / (1 + (m-1)·ICC)` where `m` is the MEAN CLUSTER SIZE. Scoring more
 scenarios inside families already scored raises `m` and — because a completed
 family agrees with itself — raises ICC too. Both terms push DEFF up. Adding a
 NEW family raises the family count instead, and that is what raised effective N
-when J1 was built. **Effective N is bought with families, not with scenarios.**
+when J1 was built. §46.2 v1.3 puts it as *"additional variants within existing
+families do not help"* and *"Effective N is bought only with genuinely distinct
+scenarios"* — so the operational reading is about ORDER, not possibility:
+**scoring an unscored family is worth more than deepening a scored one.**
 
-The consequence is the part worth having a test for: at FULL coverage the
-register has exactly 44 families of exactly 4, so `m` is pinned at 4.0 and
-effective N can never exceed `176 / (1 + 3·ICC)` whatever else is built. That
-puts a hard ICC ceiling on §46.2's floor, and this suite's ICC has moved away
-from it at every measurement.
+The part worth having a test for is that the register's shape is what the whole
+sizing table is indexed on. 44 families of exactly 4 pins `m` at 4.0, which is
+why §46.2's `0.40` row reads `176 / 44`. If that shape ever drifts — a family
+added, split, or resized — every row of that table stops describing this
+register, and the criterion silently changes meaning. These tests fail instead.
 
-Nothing here argues the criterion is wrong. It records what satisfying it would
-require, which is a governance question and is raised as an open item rather
-than resolved. See also open item #50, which is a DIFFERENT objection — that
-the ICC figure is unmeetable in substance on deterministic oracles. This one
-takes the figure entirely at face value and is still binding.
+Nothing here argues the criterion is wrong, and nothing here is a governance
+question: §46.2 v1.3 prescribes the remedy when measured ICC exceeds the sizing
+basis (*"additional FAMILIES shall be registered"*), and `MILESTONE_LEDGER.md`
+addendum 7 already ruled the case where measured ICC runs off the end of the
+table — Option 1, report the shortfall, **"No sizing row is to be invented"**.
+
+~~See also open item #55.~~ **#55 is WITHDRAWN as a duplicate of the above.**
+Open item **#50** remains, and is the live objection: the ICC figure is
+unmeetable in substance on deterministic oracles, which blocks both the claim
+and §46.2's resize remedy that depends on it.
 """
 
 from __future__ import annotations
@@ -57,7 +80,14 @@ def test_the_register_is_44_families_of_exactly_4():
 
 def test_effective_n_at_full_coverage_is_capped_by_icc_alone():
     """With `m` pinned at 4, effective N is a function of ICC and nothing
-    else. Coverage cannot buy past it: 176 is every scenario there is."""
+    else. Coverage cannot buy past it: 176 is every scenario there is.
+
+    **"Cannot buy past it" means past THIS register**, not past the criterion.
+    §46.2 v1.3's remedy when measured ICC exceeds the sizing basis is to
+    register additional FAMILIES, which changes `nominal` and leaves `m` at 4.
+    The 0.4 row below is the register's stated design point, reproduced —
+    §46.2's own table reads `0.40 | 2.20 | 176 | 44`.
+    """
     sizes = _family_sizes()
     nominal, m = sum(sizes.values()), sum(sizes.values()) / len(sizes)
 
@@ -68,7 +98,15 @@ def test_effective_n_at_full_coverage_is_capped_by_icc_alone():
 
 def test_the_icc_ceiling_that_section_46_2_implies_is_0_40():
     """Solve `176 / (1 + 3·ICC) >= 80` for ICC. Derived from the register and
-    the published floor, not asserted: if either moves, so does the answer."""
+    the published floor, not asserted: if either moves, so does the answer.
+
+    ~~"implies"~~ **§46.2 v1.3 STATES it** — *"sized to hold 80 effective at
+    ICC 0.40"* — and this test reproduces that figure from the register and
+    `MIN_EFFECTIVE_N` independently. The name is left alone deliberately:
+    renaming a test is how a test gets lost, and 0.40 is still the right
+    number. What changed on 2026-08-06 is that it is a CONFORMANCE CHECK on the
+    published sizing basis, not a derivation of something new.
+    """
     sizes = _family_sizes()
     nominal, m = sum(sizes.values()), sum(sizes.values()) / len(sizes)
 
@@ -87,6 +125,12 @@ def test_the_measured_icc_trajectory_has_moved_away_from_that_ceiling():
     of 0.6882 is not a near miss on 0.40, and it rose while real defects were
     being closed — a suite whose scenarios agree within their families carries
     less independent information than one that disagrees.
+
+    **What that triggers is already written down**, and was on 2026-08-06:
+    §46.2 v1.3's table stops at ICC 0.50, so 0.6882 is off the end of the
+    published sizing basis. Addendum 7 ruled that case — Option 1, report the
+    shortfall, *"No sizing row is to be invented"*. This test therefore
+    measures the DISTANCE from the sizing basis; it does not propose a new one.
     """
     sizes = _family_sizes()
     nominal, m = sum(sizes.values()), sum(sizes.values()) / len(sizes)

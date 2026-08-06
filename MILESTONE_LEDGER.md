@@ -5935,11 +5935,15 @@ difference between J1 and G1**: J1 opened a family Apex had never scored, G1
 completed one that stood at 1/4. Within-family divergence fell from 5 to 4
 because H2 stopped disagreeing with itself, and that is the ICC rise in words.
 
-**Effective N is bought with families, not with scenarios.**
+~~**Effective N is bought with families, not with scenarios.**~~
+**[RETRACTED AS A FINDING 2026-08-06 — see the correction block below. The
+sentence is TRUE and is not mine: §46.2 v1.3 says it, in almost these words,
+and said it before any of this was built.]**
 
-### AND THEN THE BOUND, WHICH IS THE PART THAT MATTERS
+### ~~AND THEN THE BOUND, WHICH IS THE PART THAT MATTERS~~
+### [THIS ENTIRE SECTION IS RETRACTED — see the correction block that follows it]
 
-Chasing that discrepancy produced a harder result than the explanation.
+~~Chasing that discrepancy produced a harder result than the explanation.~~
 
 The register is **exactly 44 families of exactly 4** — asserted, not recalled
 (`tests/test_gate_effective_n_ceiling.py`). So at full coverage m is pinned at
@@ -5959,14 +5963,14 @@ defects were being closed, for the reason addendum 7 already recorded: a suite
 whose scenarios agree within their families carries less independent
 information than one that disagrees.
 
-**Consequence, stated plainly because it governs what remains:** *no amount of
-the remaining surface-building can satisfy §46.2's effective-N floor.* The 103
+~~**Consequence, stated plainly because it governs what remains:** *no amount of
+the remaining surface-building can satisfy §46.2's effective-N floor.*~~ The 103
 unscored scenarios sit in ~~22 unscored families and 22 partially-scored
 ones~~; scoring every one of them reaches 176 nominal and 57.43 effective.
-Raised as **open item #55**, as architecture's and not engineering's — §46.11
+~~Raised as **open item #55**, as architecture's and not engineering's — §46.11
 forbids restating a criterion after seeing results, so the question is whether
 80 was set against a register that can produce it, and that is not mine to
-answer.
+answer.~~
 
 > **CORRECTED 2026-08-06, same day, before this addendum had been acted on.**
 > The struck phrase was wrong and was written from the gate output's per-family
@@ -5988,9 +5992,82 @@ answer.
 > at 4.0 by the register's own shape whichever order the families are scored
 > in. The ceiling is 57.43 against a floor of 80 either way.
 
-**#55 is a different objection from #50 and both bind the same criterion.**
+~~**#55 is a different objection from #50 and both bind the same criterion.**
 #50 says the ICC figure is unmeetable in substance on deterministic oracles.
-#55 takes the figure entirely at face value and is still binding.
+#55 takes the figure entirely at face value and is still binding.~~
+
+> ## CORRECTION — the section above is RETRACTED. 2026-08-06, same day.
+>
+> **Everything struck above is a rediscovery of ARCH-06 §46.2, which I did not
+> read before writing it.** The arithmetic is right; presenting it as a finding
+> was not. Found by reading the primary sources when asked what would be needed
+> to rule on #55 — which is the check that should have preceded raising it.
+>
+> **What §46.2 v1.3 already says**, in
+> `01-architecture/S46-probability-and-stress-assessment.md`. It carries a
+> sizing table indexed by MEASURED ICC:
+>
+>     Measured ICC | DEFF at m=4 | Nominal for 80 effective | Families
+>     0.15         | 1.45        | 116                      | 29
+>     0.25         | 1.75        | 140                      | 35
+>     0.30         | 1.90        | 152                      | 38
+>     0.40         | 2.20        | 176                      | 44
+>     0.50         | 2.50        | 200                      | 50
+>
+> and then, verbatim: *"The provisional registration target is 176 nominal
+> scenarios in 44 families of 4, **sized to hold 80 effective at ICC 0.40.**
+> After the first full pass the realised ICC shall be measured and the suite
+> resized; where realised effective N falls below 80, **additional FAMILIES
+> shall be registered**... **Effective N is bought only with genuinely distinct
+> scenarios**... additional variants within existing families do not help."*
+>
+> | What the struck text claimed | What is actually the case |
+> |---|---|
+> | "ICC ≤ 0.40 required at 176/44" is a discovered bound | It is the register's **stated design point**, and its own table row |
+> | "Effective N is bought with families, not scenarios" | §46.2's own wording, near-verbatim, predating this build |
+> | "No amount of building can satisfy the floor" | **FALSE.** §46.2 prescribes the remedy: register additional families |
+> | "Architecture must rule whether 80 was set against a register that can produce it" | Already answered: sized at ICC 0.40 with an explicit resize contingency |
+>
+> **And addendum 7 already handled the residue.** When measured ICC first
+> passed 0.50 it recorded that the v1.3 table terminates there (`0.50 -> 200 /
+> 50`), that Option 2 was unavailable *"for want of a registered sizing
+> basis"*, and Hussain ruled **"No sizing row is to be invented"** —
+> disposition Option 1, report the shortfall as a finding. That is exactly
+> today's situation at ICC 0.6882, and it was ratified before this addendum was
+> written.
+>
+> **What survives, and it is narrow.** §46.2's resize contingency depends on a
+> measurement open item **#50** says is unavailable: v1.3 mandates ICC from
+> scenario RATES rather than binary verdicts, and #50 established that every
+> oracle is deterministic, so every rate is exactly 0.0 or 1.0 and the mandated
+> estimator IS the forbidden one. #50 records that this blocks the gate claim;
+> it does not record that it also blocks the prescribed **remedy**. That
+> composition is additive over #50 and is all that is.
+>
+> A second, weaker note, kept because it is operational rather than a finding:
+> the seven mechanisms still to build would complete the four families that
+> currently disagree with themselves (A5, A6, E1, F2), which is projected — not
+> measured — to raise ICC further and push effective N down again.
+>
+> **#55 is withdrawn.** Refiled in the vault register as a duplicate of §46.2
+> v1.3 and addendum 7's ratified Option 1 disposition, retaining only the #50
+> composition. Nothing about the build queue changes: score the 22 unscored
+> families, build the seven mechanisms, report the shortfall per Option 1.
+>
+> **One figure deliberately NOT carried into this ledger as a target.** While
+> checking, I computed what §46.2's resize remedy would cost at ICC 0.6882 —
+> 62 families of 4, i.e. 18 families and 72 scenarios beyond the register. That
+> is precisely the table row §46.2 declines to provide and that Hussain ruled
+> must not be invented. It is named here once, and only so it is not
+> independently rediscovered a third time.
+>
+> **What this cost, stated because it is the reusable part.** CLAUDE.md carries
+> *"Before treating a document claim as fact about the code, check the code."*
+> The inverse holds and is not written down: **before raising a finding about a
+> criterion, read the clause that sets it.** Three sections of this addendum,
+> an open item, a test file and a commit message all assert something §46.2 had
+> already said. The gate scorer implements §46.2 faithfully; I reasoned from
+> the implementation to the requirement instead of reading the requirement.
 
 ### WHAT WAS BUILT — `runtime/restart_recovery.py`
 
@@ -6098,7 +6175,18 @@ gap as the first `KNOWN_GAPS` entry seen from the caller's side, and it is the
 next honest piece of this subsystem.
 
 Status: **BLOCKED** — three criteria, all coverage, Class 1 and Class 2 both
-zero. **The route is still building for the lower bound, and #55 says it is
+zero. ~~**The route is still building for the lower bound, and #55 says it is
 not a route at all for effective N.** That is a change to what addendum 8
 concluded, and the arithmetic above is the evidence for it rather than an
-assertion of it.
+assertion of it.~~
+
+**STATUS RESTATED 2026-08-06 after the correction block above.** BLOCKED,
+unchanged, three criteria, all coverage, Class 1 and Class 2 both zero. **The
+route is building, for both criteria, and it is the route §46.2 and addendum 7
+already set** — score the 22 unscored families and build the seven remaining
+mechanisms, then report the shortfall under addendum 7's ratified Option 1. The
+one correction to addendum 8 that survives is narrower than the retracted text
+claimed and is a matter of ORDER, not of possibility: **completing a family
+already scored raises DEFF and can lower effective N, so scoring an unscored
+family is worth more than deepening a scored one** — which is what §46.2 v1.3
+says, and which J1 and G1 demonstrated in opposite directions on one day.
