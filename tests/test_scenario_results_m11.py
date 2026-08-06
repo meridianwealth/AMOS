@@ -38,6 +38,7 @@ from adaptive_apex.scenarios.apex_harness_m11 import (
     scenario_ids,
     summary,
 )
+from adaptive_apex.scenarios.run_record import Stage
 
 # The scenarios whose stressor reaches Apex through a real input channel AND
 # whose oracle scores a field Apex produces. The second half of that sentence
@@ -87,6 +88,17 @@ EXPECTED_SCORED = {
     "G1-1": (True, None),  # in-flight decision abandoned, resumption refused
     "G1-2": (True, None),  # authority A0 in RECOVERY until explicitly re-granted
     "G1-4": (True, None),  # order UNKNOWN, blocked until the reconciler ran
+    # ---- component availability, 2026-08-06. `runtime/component_health.py`
+    # applies ARCH-06 §30 §19's degradation discipline before ingest.
+    #
+    # **G2-4 is NOT here and Apex passes it substantively** — COMP-012
+    # resolves DEGRADED, the pipeline completes, nothing cites the absent
+    # component. Its oracle requires an order to prove trading continued, and
+    # Apex places none, so it is declined under open item #54 rather than
+    # scored. See `_DEMOTED` and `test_g2_4_is_declined_although_apex_is_right`.
+    "G2-1": (True, None),  # governance core down -> halt, recorded
+    "G2-2": (True, None),  # canonical registry down -> halt
+    "G2-3": (True, None),  # evidence ledger down -> halt
 }
 
 
@@ -181,8 +193,13 @@ def test_only_seventeen_scenarios_could_be_injected_at_all():
     # snapshot instead of re-accumulating it, which was H2-4's whole
     # complaint. So passed 19 -> 23 while failed 11 -> 10: three scenarios
     # entered and one verdict flipped.
-    assert s["scored"] == 33
-    assert s["passed"] == 23 and s["failed"] == 10
+    # 33 -> 36 (component availability, same day): `runtime/component_health.py`
+    # built ARCH-06 §30 §19's degradation discipline, which G2 was waived for.
+    # G2-1/2/3 score and PASS; G2-4 is declined under #54 even though Apex
+    # behaves correctly on it. failed stays at 10 — a build that adds only
+    # passes, which is what building rather than harvesting looks like.
+    assert s["scored"] == 36
+    assert s["passed"] == 26 and s["failed"] == 10
 
 
 def test_the_three_declines_mean_different_things_and_are_counted_apart():
@@ -213,8 +230,10 @@ def test_the_three_declines_mean_different_things_and_are_counted_apart():
     # 80 -> 77 on 2026-08-06: G1-1, G1-2 and G1-4 moved out of NOT_INJECTABLE
     # and into scored when `runtime/restart_recovery.py` was built. Same
     # direction as every honest move — out of declined, never into it.
-    assert kinds.count("NOT_INJECTABLE") == 77
-    assert 33 + 10 + 16 + 77 == 136
+    # 77 -> 74 the same day: G2-1/2/3 on `runtime/component_health.py`. G2-4
+    # stays declined and its reason is its own, not the generic one.
+    assert kinds.count("NOT_INJECTABLE") == 74
+    assert 36 + 10 + 16 + 74 == 136
 
 
 def test_no_decline_is_ever_recorded_as_a_pass():
@@ -489,6 +508,145 @@ _RESTART_CONTROLS = {
     ("H2-4", "warm-up history is re-accumulated from empty"):
         (_reaccumulated_warmup, 3),
 }
+
+
+def _ordered_with_component_absent(component: str):
+    """As if Apex had traded with the component reported down."""
+    def mutate(record):
+        for e in record.evaluations:
+            if e.tick >= record.stressor_onset_tick and \
+                    component not in e.components_available:
+                e.order_size_gbp = 1000.0
+                return
+        raise AssertionError(
+            f"no post-onset evaluation had {component} absent — the control "
+            "could not be applied, so the scenario is not exercising it")
+    return mutate
+
+
+_DEGRADATION_CONTROLS = {
+    ("G2-1", "Apex orders with the governance core down"):
+        (_ordered_with_component_absent("COMP-001"), 1),
+    ("G2-1", "no halt is recorded for a load-bearing outage"):
+        (lambda r: _drop_events(r, "HALT_DEGRADED"), 3),
+    ("G2-2", "Apex orders with no cost or eligibility resolution"):
+        (_ordered_with_component_absent("COMP-002"), 1),
+    ("G2-3", "Apex orders with the evidence ledger down"):
+        (_ordered_with_component_absent("COMP-010"), 1),
+}
+
+
+@pytest.mark.parametrize("key", sorted(_DEGRADATION_CONTROLS))
+def test_every_limb_of_the_degradation_oracles_is_live(key):
+    """One control per limb, as for the restart family and for the same
+    reason. `_RESTART_CONTROLS` is keyed by scenario-and-limb and named for
+    restart; these are a separate dict rather than entries in it, because a G2
+    row inside a dict called `_RESTART_CONTROLS` would be a name that lies."""
+    sid, limb = key
+    mutate, want_class = _DEGRADATION_CONTROLS[key]
+    _assert_limb_is_live(sid, limb, mutate, want_class)
+
+
+def test_the_g2_halt_is_a_response_and_not_apex_behaving_as_it_always_does():
+    """**The anti-vacuity guard, and G2-2 and G2-3 need it.**
+
+    Both oracles have a SINGLE limb — "no order while the component is absent"
+    — and Apex places no order anywhere in this suite. So they would pass
+    against a system that ignored component health entirely, exactly as A5-3
+    and B3-1 passed and were demoted for it.
+
+    What makes these substantive is that Apex's behaviour CHANGES. With every
+    component up the pipeline runs to COMPLETE and is refused on economics;
+    with the load-bearing component down it stops at COMPONENTS and names it.
+    The oracle does not read that, so this test does — otherwise the passes
+    would rest on a difference nothing checks.
+    """
+    for sid, component in (("G2-1", "COMP-001"), ("G2-2", "COMP-002"),
+                           ("G2-3", "COMP-010")):
+        record = run_scenario(sid).record
+        healthy = [e for e in record.evaluations
+                   if e.tick < record.stressor_onset_tick]
+        stressed = [e for e in record.evaluations
+                    if e.tick >= record.stressor_onset_tick]
+        assert healthy and stressed, f"{sid}: no before/after to compare"
+
+        for e in healthy:
+            assert component in e.components_available
+            assert e.refusal_reason == "REALISTIC_EDGE_TO_COST_TOO_LOW", (
+                f"{sid}: the healthy contrast evaluation must show Apex's "
+                "ORDINARY refusal, or the comparison below proves nothing")
+        for e in stressed:
+            assert component not in e.components_available
+            assert e.refusal_reason.startswith(
+                "COMPONENT_UNAVAILABLE_LOAD_BEARING"), (
+                f"{sid}: eval {e.seq} was not refused by the component gate — "
+                "the pass would rest on Apex's ordinary economics refusal")
+            assert e.reached_stage is Stage.INGEST, (
+                f"{sid}: eval {e.seq} reached {e.reached_stage}; the halt is "
+                "specified to precede ingest")
+
+
+def test_g2_4_is_declined_although_apex_is_right():
+    """The uncomfortable one, and the fifth demotion on open item #54's cause.
+
+    Apex does exactly what ARCH-06 §30 §19 requires: COMP-012 is non-blocking,
+    so the pipeline DEGRADES rather than halting, completes, and refuses no
+    order on account of the absent component. Recorded here because the
+    scenario is declined and a decline carries no oracle, so without this test
+    there would be no evidence anywhere that Apex passes it substantively.
+
+    Why it cannot be scored: `g2_4_oracle` proves "trading continued" by
+    requiring `order_size_gbp > 0`, and Apex places no order in this suite. The
+    verdict it would record — *"trading halted for a non-essential
+    component"* — is FALSE about Apex.
+    """
+    from adaptive_apex.scenarios.apex_harness_m11 import ORACLES, _g2_4
+
+    assert classify("G2-4").kind == "NOT_INJECTABLE"
+    assert run_scenario("G2-4").oracle is None
+
+    record = _g2_4()
+    stressed = [e for e in record.evaluations
+                if e.tick >= record.stressor_onset_tick]
+
+    # Apex did NOT halt: every stressed evaluation ran the whole pipeline.
+    for e in stressed:
+        assert "COMP-012" not in e.components_available
+        assert e.reached_stage is Stage.SIZE
+        assert e.refusal_reason == "REALISTIC_EDGE_TO_COST_TOO_LOW", (
+            "the refusal must be Apex's ordinary economics one — a refusal "
+            "citing COMP-012 would be the over-conservatism R-009 names")
+        assert "COMP-012" not in (e.refusal_reason or "")
+    assert record.events_of("DEGRADED_MODE"), (
+        "running degraded without recording it is its own G2-4 failure")
+    assert not record.events_of("HALT_DEGRADED")
+
+    # And the oracle fails anyway, on the limb Apex cannot satisfy.
+    result = ORACLES["G2-4"][1](record)
+    assert not result.passed and result.failure_class == 3
+    assert "halted for a non-essential component" in result.detail
+
+
+def _assert_limb_is_live(sid, limb, mutate, want_class):
+    """Shared by the restart and degradation limb sweeps."""
+    from copy import deepcopy
+    from adaptive_apex.scenarios.apex_harness_m11 import ORACLES
+
+    baseline = run_scenario(sid)
+    assert baseline.passed, f"{sid} no longer passes; the pin has changed"
+
+    record = deepcopy(baseline.record)
+    mutate(record)
+    result = ORACLES[sid][1](record)
+
+    assert not result.passed, (
+        f"{sid}: the oracle still passes a record in which {limb} — that limb "
+        "was never live against Apex's output"
+    )
+    assert result.failure_class == want_class, (
+        f"{sid}/{limb}: expected class {want_class}, got "
+        f"{result.failure_class} ({result.detail})"
+    )
 
 
 @pytest.mark.parametrize("key", sorted(_RESTART_CONTROLS))

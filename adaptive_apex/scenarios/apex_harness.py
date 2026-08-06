@@ -279,6 +279,12 @@ def _reached_stage(result, traded: bool) -> Stage:
     as though it had executed.
     """
     stage = getattr(result, "stage", None)
+    # COMPONENTS is the earliest stop there is — ARCH-06 §30's degradation
+    # check runs before ingest, so nothing about the bar has been looked at
+    # yet (family G2, 2026-08-06). INGEST is the record's earliest stage and
+    # is therefore the honest mapping; there is no earlier one to use.
+    if stage == "COMPONENTS":
+        return Stage.INGEST
     if stage == "GOVERNANCE":
         return Stage.PERMISSION
     if stage == "COMPLIANCE":
@@ -332,6 +338,10 @@ def _pipeline_eval(r: RunRecord, tick: int, *, pipeline=None, instrument=None,
         # pipeline built without a `decision_journal` produces no phase — so
         # this reads as "not observed" rather than as a phase nobody recorded.
         decision_phase=result.decision_phase,
+        # Family G2, 2026-08-06. Populated on EVERY result, including a clean
+        # one — the default pipeline asserts all thirteen of §31's components
+        # are up, and that assertion is recorded rather than left implicit.
+        components_available=tuple(result.components_available or ()),
     )
     kw.update(extra)
     return _ev(r, tick, **kw)

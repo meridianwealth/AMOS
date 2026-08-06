@@ -16,6 +16,7 @@ from adaptive_apex.governance.authority import (
     build_default_model,
     position_from_config,
 )
+from adaptive_apex.runtime.component_health import ComponentHealth
 from adaptive_apex.runtime.data_integrity import DataIntegrityGate
 from adaptive_apex.runtime.economics import EconomicsEngine
 from adaptive_apex.runtime.restart_recovery import DecisionPhase
@@ -76,6 +77,7 @@ class RuntimePipeline:
         screening_as_of: date | None = None,
         decision_journal=None,
         declared_position=None,
+        component_health=None,
     ):
         cfg = load_yaml(config_path)
         econ_cfg = get_economics_config(cfg)
@@ -202,6 +204,17 @@ class RuntimePipeline:
         # lifetime — `LiveBot`, or a harness standing in for one.
         self.decision_journal = decision_journal
 
+        # Family G2's absent surface, built 2026-08-06. ARCH-06 §30 §19's
+        # degradation discipline, applied at the top of every decision.
+        #
+        # The default asserts every catalogued component is up, which is what a
+        # caller that says nothing is claiming — so no existing caller changes
+        # behaviour, and none of them newly halts on a state nobody reported.
+        # That default is itself a claim, and it is recorded on every result
+        # rather than assumed: `components_available` is populated always.
+        self.component_health = (component_health if component_health is not None
+                                 else ComponentHealth.all_available())
+
     def _open_decision(self, symbol: str, ts) -> str | None:
         """Start a journal entry, if a journal was supplied.
 
@@ -218,6 +231,20 @@ class RuntimePipeline:
     def _advance(self, decision_id: str | None, phase) -> None:
         if decision_id is not None and self.decision_journal is not None:
             self.decision_journal.advance(decision_id, phase)
+
+    def _component_fields(self, verdict) -> dict:
+        """The run record's component columns, from a degradation verdict.
+
+        Written onto EVERY result including a clean one. A field that appeared
+        only when something was wrong could not distinguish "all components
+        reported up" from "nobody asked", which is the same distinction
+        `data_integrity` carries on a passing bar and for the same reason.
+        """
+        return {
+            "components_available": verdict.available,
+            "degradation_state": verdict.state,
+            "degraded_components": verdict.degrading,
+        }
 
     def _governance_fields(self, resolution: AuthorityResolution) -> dict:
         """The run record's governance columns, from a resolution.
@@ -261,6 +288,62 @@ class RuntimePipeline:
     ) -> PipelineResult:
         symbol = market_event.get("symbol")
         venue = market_event.get("venue")
+
+        # COMPONENTS. Before INGEST, before governance, before everything —
+        # ARCH-06 §30 §19, family G2, built 2026-08-06. §30's wording is "a
+        # decision may not proceed without" the load-bearing components, and
+        # this is the point at which a decision starts to proceed.
+        #
+        # **First, not merely early.** Each of the four load-bearing absences
+        # would eventually be caught by something further down — no registry
+        # means the cost lookup raises, no governance core means authority
+        # cannot resolve. Relying on that is Domain A's finding all over again:
+        # Apex was fail-closed by accident, through a control aimed at
+        # something else, and had nothing to show for it afterwards. A halt
+        # that arrives as an unrelated exception is not a recorded halt.
+        #
+        # **COMP-010 is the one that would otherwise be missed entirely.** The
+        # evidence ledger being down stops nothing downstream — a decision
+        # would compute perfectly well and simply not be recorded, which §30
+        # calls out as the case people argue about. Only an explicit check
+        # catches it.
+        components = self.component_health.assess()
+        component_fields = self._component_fields(components)
+        if not components.may_decide:
+            return PipelineResult(
+                status="SKIPPED",
+                stage="COMPONENTS",
+                symbol=symbol,
+                venue=venue,
+                compliance=None,
+                features=None,
+                alpha=None,
+                cost=None,
+                economics=None,
+                decision=KernelDecision(
+                    action="NO_TRADE",
+                    reasons=(components.reason(),),
+                    alpha=None,
+                    cost=None,
+                    economics=None,
+                    alpha_diagnostics=None,
+                    governance=None,
+                ),
+                intent=None,
+                data_integrity=None,
+                session_state=None,
+                screening_as_of=(self.screening_as_of.isoformat()
+                                 if self.screening_as_of else None),
+                # Nothing was resolved, so nothing is claimed — the same
+                # empty-rather-than-defaulted rule the INGEST short-circuit
+                # below applies, and for the same reason.
+                authority_held=None,
+                authority_requested=None,
+                gates_passed=(),
+                program_stage=None,
+                environment=None,
+                **component_fields,
+            )
 
         # INGEST. Before governance, before everything — open item #47, ruled
         # 2026-08-06. Until this existed, a stale or implausible bar was
@@ -327,6 +410,7 @@ class RuntimePipeline:
                 gates_passed=(),
                 program_stage=None,
                 environment=None,
+                **component_fields,
             )
 
         # Threaded from the event, never read off a clock (Milestone 3) — a
@@ -392,6 +476,7 @@ class RuntimePipeline:
                 data_integrity=integrity,
             session_state=(session.value if session else None),
                 **self._governance_fields(governance),
+                **component_fields,
             )
 
         # `screening_as_of` overrides the decision date HERE ONLY — see the
@@ -432,6 +517,7 @@ class RuntimePipeline:
                 data_integrity=integrity,
             session_state=(session.value if session else None),
                 **self._governance_fields(governance),
+                **component_fields,
             )
 
         features = self.feature_engine.enrich(market_event)
@@ -533,4 +619,5 @@ class RuntimePipeline:
             session_state=(session.value if session else None),
             decision_phase=phase_reached,
             **self._governance_fields(decision.governance),
+            **component_fields,
         )

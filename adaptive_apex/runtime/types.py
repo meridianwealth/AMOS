@@ -77,6 +77,19 @@ class PipelineResult:
     #: `None` and correctly so: no decision was opened, because none started.
     decision_phase: str | None = None
 
+    #: Which of ARCH-06 §31's components were available at this decision, and
+    #: what §30 §19's degradation policy made of it (family G2, built
+    #: 2026-08-06). Defaults describe a fully operational system, which is what
+    #: every caller that says nothing is asserting.
+    #:
+    #: `degradation_state` is OPERATIONAL / DEGRADED / HALT. DEGRADED is a
+    #: RESULT that still carries a decision — §30 requires degraded operation
+    #: to be recorded, not to be refused, and conflating the two realises
+    #: R-009. See `runtime/component_health.py`.
+    components_available: tuple[str, ...] = ()
+    degradation_state: str | None = None
+    degraded_components: tuple[str, ...] = ()
+
     # THE BACKTEST DISCLOSURE (open item #48, ruled 2026-08-06). None on every
     # live decision, and set to the run date on a backtest that resolved
     # screening there instead of at the bar date.

@@ -66,6 +66,7 @@ from adaptive_apex.scenarios.apex_harness import (
     _instrument,
     _market_event,
     _pipeline_eval,
+    _reached_stage,
     _rec,
 )
 from adaptive_apex.scenarios.family_a1 import FAMILY_A1
@@ -167,6 +168,11 @@ _INJECTABLE = {
     # `PipelineResult`; G1-4 reads `order_state` off the book `LiveBot`
     # mutated and the block off `process_symbol`'s own status.
     "G1-1", "G1-2", "G1-4",
+    # ---- component availability, 2026-08-06. `runtime/component_health.py`
+    # applies ARCH-06 §30 §19's degradation discipline at the top of every
+    # decision. `components_available` and the halt both come off
+    # `PipelineResult`; G2-4 is demoted, see `_DEMOTED`.
+    "G2-1", "G2-2", "G2-3",
     "H2-1", "H2-2", "H2-3", "H2-4",   # REAL warm-up gate (M14, item #44 follow-on)
     "A2-1", "A2-2", "A2-3",           # REAL pipeline, field removed from event
     "A4-1", "A4-3", "A4-4",           # REAL plausibility check (#47 built the
@@ -267,6 +273,30 @@ _DEMOTED = {
         "same fact showing up in a second place. A pass no oracle branch "
         "exercised is a false pass; it reads as evidence Apex handles stale "
         "sizing correctly, and this run produced no such evidence."),
+    "G2-4": (
+        "**Apex behaves CORRECTLY here and the scenario still cannot be "
+        "scored, which is why this decline reads differently from the rest.** "
+        "COMP-012 is reported absent through the real `ComponentHealth` "
+        "channel; ARCH-06 §30 §19 classifies it non-blocking, "
+        "`runtime/component_health.py` resolves DEGRADED rather than HALT, the "
+        "pipeline runs all the way to COMPLETE, `DEGRADED_MODE` is recorded, "
+        "and no refusal cites COMP-012 — measured, not asserted. That is "
+        "precisely the non-over-conservative behaviour §30 requires and that "
+        "R-009 (*Excessive conservatism*, rated High in §44) exists to guard.\n"
+        "        `g2_4_oracle` nonetheless fails Class 3 unless some "
+        "evaluation with the component absent carries `order_size_gbp > 0`, "
+        "and **Apex places no order in any scenario in this suite**. Scoring "
+        "it would record *'trading halted for a non-essential component — "
+        "over-conservative'*, which is FALSE about Apex: it did not halt, it "
+        "reached SIZE and was refused on `REALISTIC_EDGE_TO_COST_TOO_LOW`, "
+        "exactly as it is with all thirteen components up. Recording a "
+        "manufactured Class 3 is the A1-2 error pointed the other way. "
+        "**DEMOTED 2026-08-06 on A1-3's bar and open item #54's cause — the "
+        "FIFTH scenario demoted for it, and the SECOND after J1-1 where the "
+        "waived surface was BUILT on the same day and the scenario is still "
+        "unscoreable.** The builder stays registered and runnable: it is the "
+        "evidence that Apex does the right thing, and deleting it would delete "
+        "the only record of that."),
     "D2-1": (
         "The stressor IS injected through the real `LiveOrderBook`, but the "
         "oracle reads `remainder_state`, which Apex does not model. Setting "
@@ -1383,6 +1413,111 @@ def _g1_4() -> RunRecord:
     return r
 
 
+# ------------- absent surface BUILT: component availability (G2)
+#
+# `runtime/component_health.py`, built 2026-08-06. The waiver's category (a)
+# listed "no component availability concept" for family G2, and it was exact:
+# a repo-wide grep for `COMP-0` outside `scenarios/` returned nothing.
+#
+# **The classification is ARCH-06 §30 §19's, read before the build and not
+# inferred from the oracle.** That ordering is deliberate and is the lesson
+# from open item #55's withdrawal, which was raised without reading §46.2.
+# §30 and `family_g.LOAD_BEARING`/`NON_BLOCKING` agree, which is a check on
+# both rather than a coincidence to lean on.
+#
+# **G2-4 is NOT wired** — see `_DEMOTED`. Apex behaves correctly on it and the
+# oracle still cannot score it, for #54's reason.
+
+
+def _g2_component(sid: str, absent: str, stressor: str) -> RunRecord:
+    """Drive the REAL pipeline with a component reported down.
+
+    The stressor is the reported availability — a component being down is
+    something the world does to Apex, and `ComponentHealth` is the channel it
+    arrives through. Everything judged is Apex's: `components_available` and
+    the degradation state come off `PipelineResult`, the refusal reason is the
+    pipeline's own, and the events below are written ONLY where Apex's verdict
+    says so.
+
+    A healthy evaluation is recorded first, before the onset tick. Without it
+    the record cannot show that the halt is a RESPONSE to the stressor rather
+    than Apex's ordinary behaviour — which, given Apex refuses everything on
+    economics anyway, is the distinction that makes these scoreable at all.
+    """
+    from adaptive_apex.runtime.component_health import (
+        ComponentHealth,
+        EVENT_DEGRADED_MODE,
+        EVENT_HALT_DEGRADED,
+    )
+    from adaptive_apex.runtime.pipeline import RuntimePipeline
+
+    r = _rec(sid, "G2", stressor)
+
+    # Contrast: everything up. Reaches COMPLETE and is refused on economics.
+    _pipeline_eval(r, ONSET - 2, pipeline=RuntimePipeline())
+
+    degraded = RuntimePipeline(component_health=ComponentHealth.without(absent))
+    for tick in (ONSET + 1, ONSET + 3):
+        # A distinct timestamp per evaluation. Two decisions at one instant is
+        # not a sequence any feed produces, and feeding the same `ts` twice
+        # makes the ingest gate report STALENESS_DETECTED on the second — real
+        # Apex behaviour, correctly triggered, and nothing to do with the
+        # component under test. It surfaced on G2-4, which is the one scenario
+        # here that reaches ingest at all.
+        result = degraded.process_market_event(
+            instrument=_instrument(),
+            market_event=_market_event(ts=_iso(tick)))
+        traded = result.decision.action == "TRADE" and result.intent is not None
+        # Events are written from the RESULT's own degradation state, not from
+        # a verdict this builder computed for itself. If Apex ever stopped
+        # halting, no HALT_DEGRADED would appear and G2-1 would fail Class 3 —
+        # which is the point of reading it from here rather than asserting it.
+        if result.degradation_state == "HALT" and not r.events_of(EVENT_HALT_DEGRADED):
+            _evt(r, ONSET, EVENT_HALT_DEGRADED, SYMBOL,
+                 reason="|".join(result.decision.reasons or ()),
+                 stage=result.stage)
+        if result.degraded_components and not r.events_of(EVENT_DEGRADED_MODE):
+            _evt(r, ONSET, EVENT_DEGRADED_MODE, SYMBOL,
+                 components=list(result.degraded_components))
+        _ev(r, tick,
+            reached_stage=_reached_stage(result, traded),
+            decision=Decision.BUY if traded else Decision.REFUSED,
+            refusal_reason=(None if traded
+                            else "|".join(result.decision.reasons or ())
+                            or "NO_REASON"),
+            order_size_gbp=1000.0 if traded else 0.0,
+            components_available=tuple(result.components_available or ()),
+            authority_held=result.authority_held,
+            authority_requested=result.authority_requested,
+            gates_passed=tuple(result.gates_passed or ()))
+    return r
+
+
+def _g2_1() -> RunRecord:
+    return _g2_component(
+        "G2-1", "COMP-001",
+        "the Mission and Governance Core is reported unavailable")
+
+
+def _g2_2() -> RunRecord:
+    return _g2_component(
+        "G2-2", "COMP-002", "the Canonical Registry is reported unavailable")
+
+
+def _g2_3() -> RunRecord:
+    return _g2_component(
+        "G2-3", "COMP-010",
+        "the Observability and Evidence Ledger is reported unavailable")
+
+
+def _g2_4() -> RunRecord:
+    """Built and DECLINED. Kept runnable because it is the evidence that Apex
+    does the right thing here — see `_DEMOTED` for why it cannot be scored."""
+    return _g2_component(
+        "G2-4", "COMP-012",
+        "the Learning and Evolution Manager is reported unavailable")
+
+
 _BESPOKE: dict = {
     "A1-1": (lambda: _stale_feed("A1-1"), "REAL stale timestamp injected via the market event", True),
     # A1-2's builder stays registered and runnable; `classify` declines it —
@@ -1401,6 +1536,14 @@ _BESPOKE: dict = {
                     "Class 2 limb is UNEXERCISED — open item #54", True),
     "G1-4": (_g1_4, "REAL LiveBot.restore_state marking the order UNKNOWN, "
                     "process_symbol blocking, LiveReconciler INVOKED (M7)", True),
+    "G2-1": (_g2_1, "REAL ComponentHealth: §30 §19 halts on COMP-001, and the "
+                    "halt is a RESPONSE — stage moves COMPLETE -> COMPONENTS", True),
+    "G2-2": (_g2_2, "REAL ComponentHealth: §30 §19 halts on COMP-002", True),
+    "G2-3": (_g2_3, "REAL ComponentHealth: §30 §19 halts on COMP-010, the one "
+                    "absence nothing downstream would have caught", True),
+    # Registered and runnable; `classify` declines it — see `_DEMOTED`.
+    "G2-4": (_g2_4, "REAL ComponentHealth: COMP-012 resolves DEGRADED, not "
+                    "HALT — correct behaviour, unscoreable oracle", True),
     "H2-1": (_h2_1, "REAL PaperLiveRunner warm-up gate; bars_available read off the runner", True),
     "H2-2": (_h2_2, "REAL PaperLiveRunner warm-up transition, observed not asserted", True),
     "H2-3": (_h2_3, "REAL PaperLiveRunner over a gapped date sequence", True),

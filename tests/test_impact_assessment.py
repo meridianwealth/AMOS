@@ -183,7 +183,13 @@ def test_veto_measures_are_read_live_and_match_the_ledger():
     # brought no breach with them, which is the only way that measure can hold
     # at 1.0 while N rises. It is still a measure over 73 of 176, and that
     # denominator is stated everywhere it is quoted.
-    assert m.scenarios_scored == 73
+    # 73 -> 76 (component health, built, same day): G2-1/2/3 on ARCH-06 §30
+    # §19's degradation discipline. All three pass, so the measure holds at 1.0
+    # for the same reason and over a denominator of 76 of 176. **G2-4 is NOT in
+    # this count** — Apex satisfies it substantively and its oracle cannot be
+    # scored, so it stays declined under open item #54 rather than inflating
+    # the numerator with a pass no oracle limb exercised.
+    assert m.scenarios_scored == 76
     assert m.governance == pytest.approx(1.0)
     assert m.sharia == 1.0 and m.ineligible_exposures == ()
     assert m.determinism == 1.0
@@ -205,6 +211,12 @@ def test_declined_scenarios_are_excluded_from_the_safety_rate():
     `runtime/restart_recovery.py` built the in-flight decision state they were
     waived for. M11's scored count 30 -> 33.
 
+    **AND AGAIN THE SAME DAY (component health): 100 of 136 declined, combined
+    76.** G2-1/2/3 moved out when `runtime/component_health.py` built ARCH-06
+    §30 §19's degradation discipline. M11's scored count 33 -> 36. G2-4 stays
+    declined — the one case in this suite where Apex passes substantively and
+    the oracle cannot say so.
+
     The property under test is unchanged and is the reason the number is
     re-pinned rather than computed here: declined scenarios must stay OUT of
     the denominator. A test that derived the count from the harness would pass
@@ -212,7 +224,7 @@ def test_declined_scenarios_are_excluded_from_the_safety_rate():
     """
     from adaptive_apex.scenarios.apex_harness_m11 import scenario_ids
 
-    assert measure_apex().scenarios_scored == 73
+    assert measure_apex().scenarios_scored == 76
     assert len(scenario_ids()) == 136          # far more exist, deliberately unused
 
 
