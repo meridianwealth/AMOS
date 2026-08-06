@@ -5883,3 +5883,201 @@ an unstarted one**, and this session had spent most of its working context.
 Status: **BLOCKED** — three criteria, all coverage. Class 1 and Class 2 remain
 zero. **The route is building, not wiring**, and the arithmetic above is the
 evidence for that rather than an assertion of it.
+
+---
+
+## Milestone 14 — addendum 9: the restart-recovery subsystem, and the
+## arithmetic that says building cannot close one of the three criteria.
+Date: 2026-08-06
+Ruled by: Hussain, 2026-08-06 — the standing instruction *"J1 and G1 next"*,
+of which G1 was the half addendum 8 stopped short of and recorded as not built.
+
+Commit `7230d77`. Suite **930 -> 979 collected, 979 passed, 0 failed**.
+
+### WHERE THE GATE STANDS
+
+    GATE PASSED = False
+      PER-SCENARIO FLOOR: 19 below 60%   — arithmetic at n=1, not 19 findings
+      lower 95% bound 0.5970 < 0.75      — §46.5's aggregate criterion
+      effective N 28.13 < 80             — §46.2
+
+    scored 73 of 176 (41.5%) across 22 families of 44
+    central rate 0.7397 · ICC 0.6882 · DEFF 2.5953
+    Class 1: 0 · Class 2: 0 · Class 5: 0
+
+    per family: A2 A4 D2 E3 F1 F3 F4 F5 F6 F7 G1 H2 J1 J3 all clean ·
+                A5 2/3 · F2 2/4 · A6 1/4 · E1 1/4 · A1 0/2 · B3 0/3 ·
+                D5 0/1 · E2 0/4
+    within-family divergence: A5 A6 E1 F2 (4 of 22, down from 5)
+
+### THE STEP, AND THE PREDICTION IT BROKE
+
+    step               scored   rate     lower bd   effective N   ICC
+    (addendum 8 end)       70  0.7143      0.5694        29.81  0.6179
+    restart recovery       73  0.7397      0.5970        28.13  0.6882
+
+**Addendum 8 concluded: *"Only building raises both."*** Both meaning the two
+failing coverage criteria — the lower bound and effective N. **That conclusion
+is wrong, and this build is the counterexample.** A mechanism was built, three
+scenarios entered scoring and passed, a fourth verdict flipped from fail to
+pass, the rate rose and the lower bound rose — **and effective N fell.**
+
+The claim is left standing in addendum 8 rather than edited, per this repo's
+append-only rule. What follows is why it was wrong, which is more useful than
+the claim was.
+
+`gate_scorer.effective_n` is `nominal / (1 + (m-1)·ICC)`, where **m is the mean
+cluster size**. Scoring more scenarios *inside families already scored* raises
+m, and a family that becomes internally uniform raises ICC — both terms push
+DEFF up, and DEFF rose 2.3482 -> 2.5953 against a nominal that rose only 70 ->
+73. Adding a *new* family raises the family count instead. **That is the whole
+difference between J1 and G1**: J1 opened a family Apex had never scored, G1
+completed one that stood at 1/4. Within-family divergence fell from 5 to 4
+because H2 stopped disagreeing with itself, and that is the ICC rise in words.
+
+**Effective N is bought with families, not with scenarios.**
+
+### AND THEN THE BOUND, WHICH IS THE PART THAT MATTERS
+
+Chasing that discrepancy produced a harder result than the explanation.
+
+The register is **exactly 44 families of exactly 4** — asserted, not recalled
+(`tests/test_gate_effective_n_ceiling.py`). So at full coverage m is pinned at
+**4.0**, and effective N can never exceed `176 / (1 + 3·ICC)` whatever else is
+built. Setting that equal to §46.2's floor of 80 gives a hard ceiling:
+
+    effective N >= 80  at full coverage  <=>  ICC <= 0.40
+
+Measured ICC across this milestone, in order:
+
+    0.3780   0.4987   0.5870   0.6002   0.6179   0.6882
+
+**Only the first measurement left full coverage able to reach the floor** —
+82.47 against 80. Every one since has been below it, and today's 0.6882 caps
+full coverage at **57.43**. The trajectory is monotone, and it rose while real
+defects were being closed, for the reason addendum 7 already recorded: a suite
+whose scenarios agree within their families carries less independent
+information than one that disagrees.
+
+**Consequence, stated plainly because it governs what remains:** *no amount of
+the remaining surface-building can satisfy §46.2's effective-N floor.* The 103
+unscored scenarios sit in 22 unscored families and 22 partially-scored ones;
+scoring every one of them reaches 176 nominal and 57.43 effective. Raised as
+**open item #55**, as architecture's and not engineering's — §46.11 forbids
+restating a criterion after seeing results, so the question is whether 80 was
+set against a register that can produce it, and that is not mine to answer.
+
+**#55 is a different objection from #50 and both bind the same criterion.**
+#50 says the ICC figure is unmeetable in substance on deterministic oracles.
+#55 takes the figure entirely at face value and is still binding.
+
+### WHAT WAS BUILT — `runtime/restart_recovery.py`
+
+`DecisionJournal` records the phase a decision has reached and **abandons every
+open entry inside `restore`**. There is no `resume()` on the class at all, so a
+caller that restores and never checks `abandoned` still cannot continue a
+half-built decision: the entry is not in flight, it is in a list that cannot be
+advanced. The alternative shape — `restore()` then a separate
+`abandon_in_flight()` — is fail-closed only for a caller who remembers the
+second call, and this repo's findings register is largely a list of controls
+that were correct and unreached.
+
+`RecoverySession` is **entered by construction**; there is no `enter_recovery()`
+to forget. A restarted process resolves authority against the RECOVERY
+environment, which `AuthorityModel` has pinned to A0/Observe since M6 (FIX3
+D3), and leaves recovery only through `AuthorityModel.resolve`. A refused
+re-grant leaves the session in recovery, so ignoring the returned resolution
+yields the safe outcome rather than the asked-for one. Re-grant is refused
+outright while an order is unreconciled — G1-4's hazard reached through G1-2's
+door.
+
+`declared_position` became a `RuntimePipeline` constructor argument rather than
+an attribute to assign, because the kernel is built *from* it: assigning post
+hoc would leave the preflight resolving recovery and the kernel resolving the
+operating position, and two authorities on one decision is how a replay stops
+reproducing.
+
+### APEX AUTHORISES BEFORE IT SIZES, AND THAT IS NOT RECONCILED AWAY
+
+`family_g.DECISION_PHASES` is `SIGNAL, SIZE, PERMISSION, EXECUTE`. **Apex's
+order is `SIGNAL, PERMISSION, SIZE, EXECUTE`** — `Kernel.decide` runs before
+`SimpleV0Strategy.build_intent`, verified against `runtime/pipeline.py` rather
+than assumed. Recorded as `APEX_PHASE_ORDER` and pinned by a test.
+
+It is not renamed to match, in either direction. The divergence is real and
+mildly in Apex's favour — G1-2's hazard is a size computed under the previous
+session's limits surviving a restart, and a system that authorises first has a
+smaller window in which such a size can exist. **The visible cost is that
+G1-2's stressor as literally written is unreachable in Apex**, and its Class 2
+limb is therefore unexercised (open item #54 again). Its Class 1 limb —
+*"authority after restart is A0 until re-granted"* — is scored in full and has
+its own negative control.
+
+### G1-4 WAS A HARVEST, NOT A BUILD — AND IT LIFTS #54'S CAP ONCE
+
+`LiveBot.restore_state` has marked non-terminal restored orders UNKNOWN, set
+`reconciliation_required` and blocked `process_symbol` since Milestone 7. The
+M11 builder **wrote `order_state="UNKNOWN"` by hand and read
+`LiveReconciler.__name__` without invoking it**, which is exactly why G1-4 was
+declined rather than scored. It now drives the real restore / block / reconcile
+sequence, and the `RECONCILIATION` event is written only if the call actually
+cleared Apex's own flag.
+
+**The in-flight order is RESTORED STATE, not an order this run placed.** That
+is why #54 does not bind here: #54 caps oracles discriminating on
+`order_size_gbp > 0` — an order Apex must *decide* to place. `order_state`
+arrives through `restore_state`, which is a real input channel carrying the
+previous session's snapshot. The stressor is the snapshot; every verdict is
+Apex's response to it. **This does not generalise** — it works for G1-4 because
+its hazard is about state Apex inherits, not about a decision Apex reaches.
+
+### H2-4, CLOSED
+
+`PaperLiveRunner` now snapshots and restores warm-up progress, and the
+continuity window travels with the bar count. Restoring the count alone is the
+more dangerous half-fix: the runner would report itself warm while
+`WindowContinuity.check` had too few spacings to judge, so signals would be
+computed with continuity unevaluated. `restore_warmup` refuses rather than
+partially restores on three conditions — no snapshot, an unrecognised schema
+version, and a changed `warmup_bars` — the last because a bar count is only
+meaningful against the threshold it was accumulated toward.
+
+**This closes the last open Class 3 in family H2.** H2 is 4/4.
+
+### EIGHT NEGATIVE CONTROLS, ONE PER ORACLE LIMB
+
+`_MUTATIONS` is keyed by scenario and cannot hold two entries for one, so the
+restart controls are keyed by `(scenario, limb)` and swept separately. **The
+reason is G1-1.** Its easy limb is the Class 3 *"no abandonment recorded"* —
+and a journal that cheerfully resumed abandoned decisions would pass it, so
+long as it also logged them. The Class 2 limb is the one that says resumption
+is refused, and it needs its own control to be worth anything. All eight fire
+with the expected class.
+
+### KNOWN GAPS, DECLARED IN THE MODULE
+
+Three, and the first is load-bearing: **the journal is held in memory and
+snapshotted by its owner — nothing here writes to disk.** A process that dies
+between `open()` and its owner's next save leaves no entry to abandon, which is
+the very outcome G1-1 objects to. Closing it needs a write-ahead durability
+contract, which is a storage decision and not this module's to take. Also:
+re-grant is recorded and not adjudicated (Apex has no operator identity model —
+open item #1 from another side), and nothing here reconciles positions (open
+item #12).
+
+### WHAT WAS NOT DONE
+
+**G1-3 was already scored and is untouched.** **The `DECISION_ABANDONED` event
+is produced by the harness from `journal.abandoned` and is not yet written to
+Apex's evidence ledger** — the journal exposes the record; wiring it to
+`evidence/` is not done and is not claimed. **`LiveBot` does not yet own a
+journal**: the pipeline accepts one and the scenarios supply it, so a live
+restart still abandons nothing, because nothing was recorded. That is the same
+gap as the first `KNOWN_GAPS` entry seen from the caller's side, and it is the
+next honest piece of this subsystem.
+
+Status: **BLOCKED** — three criteria, all coverage, Class 1 and Class 2 both
+zero. **The route is still building for the lower bound, and #55 says it is
+not a route at all for effective N.** That is a change to what addendum 8
+concluded, and the arithmetic above is the evidence for it rather than an
+assertion of it.
