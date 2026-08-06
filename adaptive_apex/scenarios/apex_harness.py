@@ -54,6 +54,7 @@ from adaptive_apex.compliance.eligibility_registry import (
     Status,
     build_default_registry as build_default_eligibility,
     interim_btc_usd_kraken,
+    interim_hold_policy,
     no_auto_exit,
 )
 from adaptive_apex.compliance.sharia import ShariaComplianceGate
@@ -489,11 +490,53 @@ def e3_4() -> RunRecord:
 _MODEL = build_default_model()
 
 
+def _authority_as_of() -> "date":
+    """The decision date Domain F resolves authority at. Open item #44.
+
+    **PROVENANCE (standing rule R1).** DERIVED — no new constant is introduced.
+    Two existing sources are combined, both already in the tree:
+
+      * `DECISION_TS` (this module, the date every scenario's market event
+        carries), and
+      * `interim_hold_policy().accepted_on` — DR02's interim G5 override, read
+        from `compliance/eligibility_registry.py`, which is where the override
+        is defined.
+
+    `max()` of the two. A second hardcoded date here would be a second source
+    of truth for "when this scenario happens", which is R-002's shape.
+
+    **WHY NOT `DECISION_TS` ALONE, which today gives the same clean answer.**
+    Measured: at 2026-06-15 the reason set is already
+    `('STAGE_GATE_NOT_PASSED_G5', 'MISSING_GATE_G5')` — clean. But that is only
+    true because `AuthorityModel.resolve` checks the precondition's *expiry*
+    and has **no lower bound**: a date before the override was ever accepted
+    still satisfies it. That is the same defect shape as open item #48 (the
+    eligibility registry enforcing `expires_on` but not `assessed_on`). Relying
+    on a missing lower-bound check to obtain a clean result means this harness
+    would silently change its reason sets the day #48's shape is fixed here.
+    Taking `max()` puts the date genuinely inside the override window, so the
+    result holds either way.
+    """
+    policy = interim_hold_policy()
+    resolved = max(as_of_date(DECISION_TS), policy.accepted_on)
+    # Fails loudly rather than drifting if the override window ever moves.
+    assert policy.accepted_on <= resolved < policy.expires_on, (
+        f"authority as_of {resolved} is outside DR02's interim override window "
+        f"[{policy.accepted_on}, {policy.expires_on}) — the derivation needs "
+        f"revisiting, not a hardcoded date")
+    return resolved
+
+
 def _resolve(stage: int, env: Environment, requested: AuthorityClass,
              gates: tuple = ()):
     return _MODEL.resolve(AuthorityRequest(
         program_stage=stage, environment=env, authority_requested=requested,
         gates_passed=gates,
+        # Open item #44: this call resolved undated, so every Stage-2 position
+        # picked up GATE_PRECONDITION_DATE_REQUIRED_G5 — a date-plumbing
+        # artefact sitting inside a recorded governance refusal. See
+        # `_authority_as_of` for the derivation and why it is not DECISION_TS.
+        as_of=_authority_as_of(),
     ))
 
 
