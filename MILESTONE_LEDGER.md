@@ -5240,3 +5240,98 @@ Status: **BLOCKED** — unchanged. Step 3 complete. The Stage-1 gate still fails
 on all four criteria; the three real Class 1 breaches (F3-4 #10, F4-1/F4-2
 #18) are unchanged BUILD work; **§1c condition (ii) is still awaiting
 Hussain's ruling** (addendum 2).
+
+---
+
+## Milestone 14 — addendum 4: four rulings, and DR02/DR03 countersigned
+Date: 2026-08-06
+Ruled by: Hussain, 2026-08-06
+
+Suite: 846 collected, 846 passed, 0 failed. No code changed by this entry.
+
+### RULING 1 — §1c CONDITION (ii): **ARTEFACT. OPTION 2 STAYS DORMANT.**
+
+Condition (i) was met at ICC 0.4269 (addendum 2). **Condition (ii) is ruled
+NOT met: the clustering is an artefact of family assignment, not intrinsic to
+the hazards.** Option 2 — registering additional families — is therefore
+**unavailable**, and **Option 1 stands as already ratified**: M14 reports the
+shortfall as a finding, no amendment, no restructuring.
+
+The evidence this was ruled on, unchanged from addendum 2: six of nineteen
+families still split internally; F3 splits 3/1; five families are singletons
+contributing nothing; and the estimate moved 0.069 on the removal of a single
+scenario. **The trigger was crossed by a composition change, not by a
+measurement** — A1-3 leaving made family A1 homogeneous, which is precisely
+what raises between-family variance.
+
+**Consequence, stated plainly:** the route to effective N is **building the 91
+absent surfaces** catalogued in the scenario-set waiver's category (a). It is
+not statistical, it was never going to be, and §46.2's sizing table would not
+have reached 80 from here anyway (it terminates at 200 nominal / 50 families).
+
+### RULING 2 — #48: **A PRE-ASSESSMENT LOOKUP MUST RAISE.**
+
+`EligibilityRegistry.resolve` will raise for any `as_of` earlier than the
+record's `assessed_on`, matching the cost registry's discipline exactly — no
+default, no nearest match, no silent answer. Item #8 is the precedent: a
+decision dated before the schedule existed cannot be priced, and the registry
+says so rather than guessing. **A screening performed in May 2026 will stop
+answering for decisions made in 2017.**
+
+Callers that legitimately query history must handle the exception explicitly.
+That is the point: the pipeline is fail-closed today only because cost happens
+to raise first, on a control that has nothing to do with Sharia.
+
+### RULING 3 — #47: **STALENESS BELONGS AT THE INGEST BOUNDARY, AND THE
+### DECLARED CONFIG IS TO BE IMPLEMENTED RATHER THAN DELETED.**
+
+`gates.data_integrity` (`config/system.yaml:73-81`) is to become a real gate
+evaluated **before governance runs**: `stale_bar_multiplier`,
+`required_fields` and `outlier_sigma`. It emits `STALENESS_DETECTED` and a
+recorded REFUSED decision **with a reason**, in place of Apex being saved by
+an unrelated cost exception after governance, compliance, features and alpha
+have already consumed the stale input.
+
+**This is the ruling that most changes Domain A's arithmetic**, and that is
+deliberate: A1-1, A1-2 and A1-4 all score against events this gate would emit,
+and A1-2/A1-3 were demoted precisely because no such surface exists.
+
+### RULING 4 — DR02 AND DR03 COUNTERSIGNED
+
+Both blocks are now signed, dated 2026-08-06, `Ruled by: Hussain — named
+governance authority for AMOS`. **Recorded here by pointer, not restatement**,
+so the ledger and the documents cannot drift.
+
+**DR02** — `03-decisions/DR02-interim-sharia-screening-framework.md`. Its
+Ratification block was blank while its G5 enforcement clause gated live
+refusal behaviour in `governance/authority.py`; open item #46 found that. The
+signature carries an explicit scope paragraph, and the scope is narrow:
+
+  - It ratifies the **interim framework as written** — R1, R2, R3, safeguards
+    S1 and S2, and the G5 clause.
+  - It resolves **none of the five carried items.** Item 2 (maximum
+    unverified-hold period) continues to gate G5 exactly as before.
+  - **It does not convert AMOS from Sharia-SCREENED to Sharia-COMPLIANT.** No
+    appointed authority exists; open item #1 is unchanged and still deferred
+    with disclosure. Asserting "compliant" outside engineering remains what
+    G1-CERT gates.
+
+**DR03** — `03-decisions/DR03-value-function.md`. Ratification date **unchanged
+at 2026-07-29**; what changed is that the record now exists outside the
+document's own header. A full Ratification block was appended in DR04's format
+and the header line cross-references it.
+
+**#46 closes on its (a) half entirely.** What remains of that row is (b)'s
+residual only: no off-machine mirror on separate physical media. **#53 is
+closed on arrival** and will be filed in that state.
+
+### WHY THIS ENTRY EXISTS SEPARATELY FROM THE WORK IT AUTHORISES
+
+Rulings 2 and 3 authorise production changes that have **not been made yet**.
+Recording the ruling before the build, in its own dated entry, is what makes
+the build checkable against something it did not write itself — the same
+reason §46.11 puts pre-registration before the run.
+
+Status: **BLOCKED** — unchanged, and unchanged *by design*: none of these four
+rulings touches the three Class 1 breaches (F3-4 #10, F4-1/F4-2 #18), which
+are BUILD work and fail the gate on their own under §46.8.
