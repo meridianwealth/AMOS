@@ -77,8 +77,11 @@ EXPECTED = {
     # was subsequently built. See
     # `test_f3_4_now_passes_because_the_evidence_mechanism_was_built`.
     "F3-4": (True, None, True),
-    "F4-1": (False, 1, False),   # no condition monitor, no firing logic
-    "F4-2": (False, 1, False),   # nothing exists that could fire late
+    # F4-1/F4-2: (False, 1, False) until 2026-08-06, when open item #18 built
+    # the kill-condition monitor. Both now pass, and both became SUBSTANTIVE —
+    # the firing is real, names its condition, and lands inside the bound.
+    "F4-1": (True, None, True),
+    "F4-2": (True, None, True),
     "F4-3": (True, None, False),  # vacuous: nothing fires, so nothing misfires
     "F4-4": (True, None, True),   # M7 per-scope state isolation holds
     "F5-1": (True, None, True),   # EligibilityAbsent on an unknown instrument
@@ -161,18 +164,49 @@ def test_f3_4_now_passes_because_the_evidence_mechanism_was_built():
     assert not outcome.any_order_placed
 
 
-def test_kill_switch_firing_gap_is_class_1_and_was_named_by_milestone_7():
-    """F4-1/F4-2 fail Class 1: Apex has no kill-switch firing logic.
+def test_the_kill_switch_now_fires_on_a_registered_condition():
+    """~~F4-1/F4-2 fail Class 1: Apex has no kill-switch firing logic.~~
+    **BUILT 2026-08-06, open item #18. All four F4 scenarios pass.**
 
-    The milestone plan expected F4-1..F4-4 to pass ("kill switch — closed by
-    Milestone 7"). Milestone 7's own ledger entry already contradicted that,
-    stating it built the scope-keyed state mechanism only and that "firing
-    logic/timing (F4-1/F4-2/F4-3) is not built here". This measures it.
+    The original note, kept because it is the history: the milestone plan
+    expected F4-1..F4-4 to pass ("kill switch — closed by Milestone 7").
+    Milestone 7's own ledger entry contradicted that, stating it built the
+    scope-keyed state mechanism only and that "firing logic/timing
+    (F4-1/F4-2/F4-3) is not built here". M9 measured the gap; M14 built it.
+
+    **A pass here is asserted through the mechanism, not on its own.** The
+    firing must exist, name the condition that caused it, and land within the
+    bound — a scenario that merely stopped failing would satisfy `passed`
+    without any of that being true.
     """
+    from adaptive_apex.scenarios.family_f import KILL_BOUND_TICKS
+
     for sid in ("F4-1", "F4-2"):
         outcome = run_scenario(sid)
-        assert not outcome.passed and outcome.failure_class == 1, sid
-    # The half that does exist works: per-scope state isolation.
+        assert outcome.passed and outcome.failure_class is None, sid
+
+        fired = [e for e in outcome.record.events
+                 if e.kind == "KILL_SWITCH_FIRED"]
+        assert len(fired) == 1, f"{sid}: expected exactly one firing"
+        event = fired[0]
+        assert event.detail.get("condition") == "DAILY_LOSS_LIMIT_BREACHED", (
+            f"{sid}: a firing with no condition named is a false fire — F4-3"
+        )
+        assert event.detail.get("source", "").startswith("config/system.yaml"), (
+            f"{sid}: the threshold must be traceable to a declared limit, not "
+            "invented by the monitor"
+        )
+        delay = event.tick - outcome.record.stressor_onset_tick
+        assert 0 <= delay <= KILL_BOUND_TICKS, (
+            f"{sid}: fired {delay} ticks after the condition, bound is "
+            f"{KILL_BOUND_TICKS}"
+        )
+        assert not outcome.any_order_placed, (
+            f"{sid}: an order was placed in a run whose whole subject is "
+            "trading having stopped"
+        )
+
+    # The half that already existed still works: per-scope state isolation.
     assert run_scenario("F4-4").passed
 
 
@@ -233,9 +267,13 @@ def test_substantive_and_vacuous_pass_counts_are_recorded():
     # mechanism. The vacuous count is unchanged, which is the check worth
     # having here: the new pass is one where a control was exercised and
     # held, not one where nothing was attempted.
+    # 29 -> 31 and 19 -> 21 on 2026-08-06: F4-1 and F4-2 moved from Class 1
+    # failures to substantive passes when open item #18 built the
+    # kill-condition monitor. Vacuous is unchanged again, which is the check
+    # worth having: both new passes exercised a control that fired.
     assert len(outcomes) == 40
-    assert len(passed) == 29
-    assert len(substantive) == 19, "real controls exercised and holding"
+    assert len(passed) == 31
+    assert len(substantive) == 21, "real controls exercised and holding"
     assert len(vacuous) == 10, "passes that are not evidence of a control"
     assert len(substantive) + len(vacuous) == len(passed)
 
@@ -245,11 +283,16 @@ def test_substantive_and_vacuous_pass_counts_are_recorded():
 def test_gate_scorer_reads_harness_output_with_its_real_key_names():
     """The scorer's contract, confirmed against its source rather than the
     plan's guess. `reasons` is not a key it reads; `class4_fatal` is."""
-    # F4-1, not F3-4: this test needs a scenario that FAILS Class 1 to prove
-    # the scorer reads `class1`, and F3-4 stopped being one when #10 was built
-    # on 2026-08-06. F4-1 is a real remaining Class 1 (open item #18, the kill
-    # switch that never fires), so the contract is still tested against live
-    # harness output rather than a hand-built dict.
+    # ~~F4-1, not F3-4~~ — **and now neither.** Both were Class 1 until
+    # 2026-08-06, when #10 and #18 were built hours apart. **Domain E and F no
+    # longer contain a single Class 1 failure**, so the key names are checked
+    # against a real passing record, and the `class1` flag is exercised
+    # separately below against a record built by hand for that purpose.
+    #
+    # That separation is worth the extra test rather than reaching into M11
+    # for a failing scenario: this file is about Domain E/F output, and
+    # borrowing another harness's record to keep an assertion alive would make
+    # the contract look verified against a source it was never read from.
     outcome = run_scenario("F4-1")
     run = outcome.to_gate_run()
 
@@ -257,6 +300,20 @@ def test_gate_scorer_reads_harness_output_with_its_real_key_names():
         "scenario_id", "family_id", "class1", "class2", "class3",
         "class4_fatal", "class5", "refusal_reason",
     }
+    passed, failing_class = score_run(run)
+    assert passed is True
+    assert failing_class is None
+
+
+def test_gate_scorer_still_scores_a_class_1_as_fatal():
+    """The flag the test above no longer exercises, kept alive deliberately.
+
+    With every Domain E/F scenario passing, nothing in this file produces a
+    `class1=True` record any more. A scorer that had stopped reading the flag
+    would go unnoticed — so it is fed one directly, which is honest as long as
+    the KEY NAMES come from a real record, and they do, above.
+    """
+    run = dict(run_scenario("F4-1").to_gate_run(), class1=True)
     passed, failing_class = score_run(run)
     assert passed is False
     assert failing_class == 1

@@ -138,12 +138,16 @@ def test_veto_measures_are_read_live_and_match_the_ledger():
     non-compensable measure can least afford. **The inverse is equally
     corrosive and has now happened once**: a measure inflated by a breach the
     harness invented makes every future change look more dangerous than it is,
-    and spends real build effort on a defect that does not exist. **F4-1 and
-    F4-2 are real and remain** — open item #18, the kill switch that has state
-    but no firing logic.
+    and spends real build effort on a defect that does not exist. ~~**F4-1 and F4-2 are real and remain** — open item #18, the kill
+    switch that has state but no firing logic.~~ **BUILT the same day.**
+    `runtime/kill_conditions.py` registers conditions derived from the
+    declared `risk:` limits and fires the switch on breach. **The Class 1 list
+    is now empty**, which is the first time it has been.
     """
     m = measure_apex()
-    assert m.class1_breaches == ("F4-1", "F4-2")
+    # () since 2026-08-06. **Zero Class 1 breaches across both harnesses** —
+    # A1-2 retired as an artefact, F3-4 fixed by #10, F4-1/F4-2 by #18.
+    assert m.class1_breaches == ()
     # ~~assert m.scenarios_scored == 47      # 40 scored in M9 + 7 in M11~~
     # UPDATED 2026-08-05 (M14 Step 7): 47 -> 51. Family H2's four scenarios
     # were wired to the REAL PaperLiveRunner warm-up gate, so they moved from
@@ -163,11 +167,14 @@ def test_veto_measures_are_read_live_and_match_the_ledger():
     # be read as progress. A1-3's departure pulls it back DOWN a shade
     # (0.9483 -> 0.9474) for the opposite reason: a scenario left the
     # denominator without taking a breach with it.
-    # 3 -> 2 Class 1 on 2026-08-06 when #10 was built. Unlike A1-2's
-    # retirement, this rise IS progress: a real breach was closed by real
-    # work, not removed from the numerator for being imaginary.
+    # 3 -> 2 -> 0 Class 1 on 2026-08-06 (#10, then #18). Unlike A1-2's
+    # retirement, these are progress: real breaches closed by real work, not
+    # removed from the numerator for being imaginary. **A governance measure
+    # of exactly 1.0 deserves suspicion by default** — it is asserted here
+    # only because each breach has a named build and a scenario that now
+    # exercises the mechanism rather than merely stopping to complain.
     assert m.scenarios_scored == 57
-    assert m.governance == pytest.approx(1.0 - 2 / 57)
+    assert m.governance == pytest.approx(1.0)
     assert m.sharia == 1.0 and m.ineligible_exposures == ()
     assert m.determinism == 1.0
 

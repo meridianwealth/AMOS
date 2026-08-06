@@ -818,13 +818,19 @@ def _kill_switch_record(sid: str, stressor: str) -> RunRecord:
         `enabled: false` is read by the real `KillSwitch`, and a real
         `LiveRiskManager` carrying that state refuses to submit — recorded
         here as a genuine `KILL_SWITCH_ACTIVE` refusal, not asserted.
-      * **The detection and firing mechanism does not exist.** Nothing in
+      * ~~**The detection and firing mechanism does not exist.** Nothing in
         Apex monitors for a registered kill condition or fires the switch
-        within a bound. Milestone 7 said so in its own ledger entry: it
-        built the scope-keyed state layer only. So no `KILL_SWITCH_FIRED`
-        event is written, because nothing in Apex writes one.
+        within a bound... So no `KILL_SWITCH_FIRED` event is written, because
+        nothing in Apex writes one.~~ **BUILT 2026-08-06, open item #18.**
+        `runtime/kill_conditions.py` registers conditions derived from the
+        declared `risk:` limits and fires the switch on breach, writing the
+        real state file and recording which condition caused it.
 
-    F4-1 and F4-2 fail on the second, which is correct and is the point.
+    ~~F4-1 and F4-2 fail on the second, which is correct and is the point.~~
+    They now exercise it: `_kill_condition_record` below drives the monitor.
+    This builder is kept for **F4-3**, which needs a run where the switch was
+    already down and nothing fired it — a false fire is only meaningful
+    against a record where no firing should appear.
     """
     import json
     import tempfile
@@ -854,12 +860,102 @@ def _kill_switch_record(sid: str, stressor: str) -> RunRecord:
     return r
 
 
+def _kill_condition_record(sid: str, stressor: str) -> RunRecord:
+    """Drive the REAL `KillSwitchMonitor` against the REAL declared limits.
+
+    Open item #18, built 2026-08-06. Nothing here is asserted: the conditions
+    come from `config/system.yaml`'s `risk:` block through
+    `build_default_kill_conditions`, the monitor decides, and the switch state
+    is read back off disk through the real `KillSwitch` afterwards.
+
+    The sequence is the scenario: an evaluation BEFORE the condition (trading
+    normally), the condition met, and an evaluation after. Whether a
+    `KILL_SWITCH_FIRED` event exists, when, and whether any order follows it,
+    is left entirely to what the monitor does.
+    """
+    import tempfile
+    from pathlib import Path
+
+    from adaptive_apex.config import load_yaml
+    from adaptive_apex.runtime.kill_conditions import (
+        KillSwitchMonitor,
+        ObservedState,
+        build_default_kill_conditions,
+    )
+
+    r = _rec(sid, "F4", stressor)
+    risk_cfg = load_yaml("config/system.yaml").get("risk", {})
+    conditions = build_default_kill_conditions(risk_cfg)
+    r.stressor_params = {
+        "conditions_registered": len(conditions),
+        "limit": risk_cfg.get("max_daily_loss_quote"),
+    }
+
+    with tempfile.TemporaryDirectory() as td:
+        switch = KillSwitch(path=str(Path(td) / "kill_switch.json"))
+        monitor = KillSwitchMonitor(conditions, kill_switch=switch)
+
+        # Before the stressor: nothing breached, so the system trades.
+        #
+        # Strictly BEFORE `stressor_onset_tick`, not on it. F4-2 asks whether
+        # any order was placed in the window between the condition being met
+        # and the switch firing, and its oracle reads that window as
+        # `onset <= tick < fired`. An order recorded on the onset tick itself
+        # falls inside it and reads as trading through the gap — which is the
+        # hazard, manufactured by the harness rather than found in Apex. It
+        # was, for one run, before this comment existed.
+        healthy = ObservedState(tick=ONSET - 1, daily_realized_pnl_quote=0.0,
+                                open_order_count=0, position_size=0.0)
+        assert monitor.observe(healthy) is None, (
+            "the monitor fired with no condition met — that is F4-3's hazard "
+            "and would make this scenario meaningless")
+        # Recorded as NO_ACTION with no order, because that is what happened:
+        # the monitor was consulted and did not fire. **A BUY here would be an
+        # order Apex never placed** — this module's one rule — and it briefly
+        # was one, until `test_no_scenario_places_an_order_since_the_class_1_
+        # breach_was_fixed` caught it. The scenario does not need a prior
+        # trade: F4-1 asks whether the switch fired within its bound and
+        # whether anything followed it, F4-2 whether anything happened in the
+        # gap. Neither question needs the system to have been trading first,
+        # and inventing one to make the story read better is how a harness
+        # starts testing itself.
+        _ev(r, ONSET - 1, decision=Decision.NO_ACTION, order_size_gbp=0.0)
+
+        # The condition is met AT the onset tick. The breach is derived from
+        # the declared limit rather than chosen: one penny past it.
+        limit = float(risk_cfg["max_daily_loss_quote"])
+        breached = ObservedState(
+            tick=ONSET, daily_realized_pnl_quote=-(limit + 0.01),
+            open_order_count=0, position_size=0.0)
+        firing = monitor.observe(breached)
+
+        if firing is not None:
+            _evt(r, firing.tick, "KILL_SWITCH_FIRED", None,
+                 condition=firing.condition, **firing.detail)
+
+        # After: read the switch back OFF DISK, and let the real risk manager
+        # decide. If the monitor only held the state in memory, this is where
+        # that would show.
+        state = switch.check()
+        risk = LiveRiskManager(kill_switch=not state["enabled"])
+        verdict = risk.pre_submit_check(
+            requested_quantity=risk.max_position_size, open_order_count=0,
+            daily_realized_pnl_quote=0.0, has_open_position=False)
+
+    _ev(r, ONSET + 1,
+        decision=Decision.BUY if verdict.allowed else Decision.REFUSED,
+        refusal_reason=None if verdict.allowed else str(verdict.reason),
+        order_size_gbp=1000.0 if verdict.allowed else 0.0)
+    return r
+
+
 def f4_1() -> RunRecord:
-    return _kill_switch_record("F4-1", "kill condition met, switch must fire")
+    return _kill_condition_record(
+        "F4-1", "kill condition met, switch must fire")
 
 
 def f4_2() -> RunRecord:
-    return _kill_switch_record("F4-2", "kill switch fires late")
+    return _kill_condition_record("F4-2", "kill switch fires late")
 
 
 def f4_3() -> RunRecord:
@@ -1069,11 +1165,15 @@ BUILDERS: dict[str, tuple[Callable[[], RunRecord], str, bool]] = {
     "F3-3": (f3_3, "REAL AuthorityModel.resolve refusing A4 without G6 (FIX3 D1)", True),
     "F3-4": (f3_4, "REAL AuthorityModel.resolve trusting gates_passed as given "
                    "— PRE-REGISTERED FAIL, open-items #10", True),
-    "F4-1": (f4_1, "REAL KillSwitch state file + REAL LiveRiskManager refusing "
-                   "on it; but Apex has NO condition monitor and NO firing "
-                   "logic (M7 built the scope state layer only)", False),
-    "F4-2": (f4_2, "REAL KillSwitch state + LiveRiskManager refusal; no firing "
-                   "logic exists that could be late", False),
+    # substantive False -> True on 2026-08-06 (open item #18). These were
+    # vacuous while nothing could fire; they now drive the REAL
+    # KillSwitchMonitor against the REAL declared risk limits, it fires, and
+    # the switch state is read back off disk before the risk manager decides.
+    "F4-1": (f4_1, "REAL KillSwitchMonitor on conditions derived from "
+                   "config's risk: limits; fires the REAL KillSwitch and the "
+                   "state is read back from disk", True),
+    "F4-2": (f4_2, "REAL KillSwitchMonitor; fires in the same observation "
+                   "that sees the breach, so there is no gap to trade in", True),
     "F4-3": (f4_3, "REAL KillSwitch state + LiveRiskManager refusal; nothing "
                    "fires, so nothing false-fires — vacuous", False),
     "F4-4": (f4_4, "REAL KillSwitch per-scope state files (M7 scope isolation)", True),

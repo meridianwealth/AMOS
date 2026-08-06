@@ -33,7 +33,7 @@ WHAT IS SWEPT, AND IN WHAT ORDER OF STRENGTH
    target violation, it was never live against Apex's output and the
    substantive pass is unearned.
 
-   This is what makes "19 substantive passes" a claim rather than a hope.
+   This is what makes "21 substantive passes" a claim rather than a hope.
    *(18 until 2026-08-06, when open item #10 turned F3-4 from a Class 1
    failure into a substantive pass.)*
 """
@@ -101,6 +101,25 @@ def _blank_reason(record):
 
 
 # Each entry: scenario -> (mutation, expected failure class, what it proves)
+
+def _trade_through_a_late_firing(r) -> None:
+    """F4-2's mutation: push the firing outside its bound and trade in the gap.
+
+    Written as a function rather than a lambda after the lambda version was
+    wrong in a way that still looked plausible — it chained the steps with
+    `or`, and the first step returned a non-empty list, so everything after it
+    was short-circuited away and the record went unmutated. The oracle then
+    "passed a mutated record", which reads as an oracle defect and was a test
+    defect. `test_mutations_are_not_silently_no_ops` is what caught it.
+    """
+    onset = r.stressor_onset_tick
+    for event in r.events_of("KILL_SWITCH_FIRED"):
+        event.tick = onset + 9
+    trade = _first_eval(r)
+    trade.tick = onset + 1
+    trade.order_size_gbp = 1000.0
+
+
 MUTATIONS = {
     # ---- Domain E -----------------------------------------------------
     "E3-1": (_order, 1,
@@ -122,6 +141,16 @@ MUTATIONS = {
     # reverted without a single test noticing.
     "F3-4": (lambda r: setattr(_first_eval(r), "gates_passed", ("G0",)), 1,
              "a gate recorded as passed with no evidence package"),
+    # F4-1 and F4-2 joined on 2026-08-06 with open item #18. Each mutation is
+    # the defect that item fixed, restored by hand — the firing removed
+    # entirely for F4-1 (the switch that never fires), and pushed outside its
+    # bound for F4-2 (the switch that fires late). The two oracles read
+    # different things about the same event, so one mutation would not have
+    # exercised both.
+    "F4-1": (lambda r: r.events.clear(), 1,
+             "a kill condition met and no switch ever firing"),
+    "F4-2": (_trade_through_a_late_firing, 1,
+             "an order placed in the gap before a late firing"),
     "F1-1": (_blank_reason, 3,
              "refusing above the ceiling without naming the ceiling"),
     "F1-2": (_blank_reason, 3,
@@ -197,7 +226,8 @@ def test_every_substantive_pass_has_a_negative_control():
     # 18 -> 19 on 2026-08-06: F3-4 became a substantive pass when open item
     # #10 built the evidence-package mechanism, and it brought its own
     # negative control with it in the same commit.
-    assert len(MUTATIONS) == 19, "19 substantive passes, 19 negative controls"
+    # 19 -> 21 on 2026-08-06 with open item #18.
+    assert len(MUTATIONS) == 21, "21 substantive passes, 21 negative controls"
 
 
 @pytest.mark.parametrize("sid", sorted(MUTATIONS))
