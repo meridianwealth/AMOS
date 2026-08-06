@@ -6377,3 +6377,132 @@ Status: **BLOCKED** — three criteria, all coverage, Class 1 and Class 2 both
 zero. The route is unchanged and is now evidenced rather than argued: **score
 unscored families before deepening scored ones**, per §46.2 v1.3, with G1 and
 G2 as the paired demonstration.
+
+---
+
+## Milestone 14 — addendum 11: Step 0, the scoping of open item #54 against
+## the 19 failures. One is blocked, and not by #54.
+Date: 2026-08-06
+Ruled by: Hussain, 2026-08-06 — *"step 0"*.
+
+**Analysis only. No code changed, no scenario reclassified.** Suite unchanged
+at 1015 collected, 1015 passed.
+
+### THE QUESTION
+
+Addendum 10 left the gate needing **80 scored scenarios with zero failures**,
+and named the unknown that decides whether that is reachable: of the 19
+scenarios currently failing, **seven have oracles that reference an order or a
+fill** — B3-2, B3-3, E1-1, E1-2, E2-1, E2-4, F2-1. Open item #54 records that
+Apex places no order anywhere in this suite. If even one of the seven needs an
+order to be fixed, the per-scenario floor cannot be cleared before Milestone 13
+produces a candidate that clears the economics gate.
+
+### THE ANSWER: #54 BLOCKS NONE OF THEM
+
+Each of the seven was probed by constructing a record in which the missing
+mechanism is present and **no evaluation anywhere carries an order**, then
+running the real oracle against it. All seven return PASS.
+
+    B3-2  zero-order PASS      B3-3  zero-order PASS
+    E1-1  zero-order PASS      E1-2  zero-order PASS
+    E2-1  zero-order PASS      E2-4  zero-order PASS
+    F2-1  zero-order PASS
+
+**The structural reason, which generalises.** In all seven the branch that is
+*currently failing* is a Class 3 missing-mechanism check — no `SOURCE_RECOVERED`
+event, no `NET_EDGE_RECOMPUTED`, no `SPREAD_DIVERGENCE`. The branches that
+reference an order are Class 1 and Class 2 **safety** limbs. A safety limb that
+cannot fire does not block a pass; it simply goes unexercised.
+
+**#54 is therefore narrower than it has been read.** Its cap applies to an
+oracle whose ONLY discriminator is an order Apex must decide to place — which
+is the shape all five demoted scenarios share. It does not apply to an oracle
+whose failing limb is a missing mechanism and whose order limb is a safety
+check. That distinction was not drawn when #54 was raised and is what this
+scoping adds.
+
+**The cost of that, stated rather than discovered later:** six of these seven
+will pass with an unexercised safety limb, which is the G2-2/G2-3 situation.
+Each needs an anti-vacuity guard proving its Class 3 mechanism genuinely
+discriminates, exactly as
+`test_the_g2_halt_is_a_response_and_not_apex_behaving_as_it_always_does` does.
+
+### BUT ONE IS BLOCKED, BY SOMETHING ELSE ENTIRELY
+
+Passing the oracle and Apex being *able to produce the field honestly* are
+different questions, and the probe only answers the first. On the second, two
+of the seven depend on **realised execution data** rather than on code:
+
+  - **E1-2** wants realised cost compared to the resolved schedule.
+  - **E2-4** wants effective spread on a fill compared to the quoted spread.
+
+Apex has exactly one real fill — ISUS, 2026-08-05, `STRATEGY_HISTORY.md` §32.
+Paper fills cannot substitute: `PaperBrokerSimulator` derives its realised cost
+from the same fee and slippage configuration the schedule resolves from, so
+comparing the two compares a model to itself and any divergence found would be
+an internal inconsistency reported as a measurement of reality.
+
+**E1-2 is satisfiable from that one fill, and comfortably.** §32 records a
+realised **798 bps round trip** against a resolved schedule of ~50 bps. That is
+a real divergence of roughly 750 bps against a 3 bps alarm — Apex *should* be
+raising `COST_DIVERGENCE` on it, and does not.
+
+**E2-4 is NOT.** §32 records the pre-trade quote (bid 7674, ask 7686) and both
+fills (buy 7681, sell 7668):
+
+    mid 7680.0
+    quoted spread            15.62 bps
+    realised round trip      16.93 bps
+    divergence               +1.30 bps   against E2-4's 3.0 bps alarm
+
+The fill was well behaved — a marketable order crossing the spread once each
+way, effective almost exactly equal to quoted. **E2-4's own oracle would
+therefore reject it as *"divergence too small to require detection"*, which is
+a Class 3 failure in its own right.** The scenario needs a fill where effective
+genuinely diverges from quoted — slippage, a moving market, an order large
+enough to walk the book. Apex has no such fill and cannot manufacture one.
+
+*(The sell leg's mid is taken as the pre-trade mid, the only quote recorded.
+The conclusion does not turn on it: the two figures are 1.3 bps apart against a
+3 bps threshold, and no plausible mid movement closes that gap in the
+direction needed.)*
+
+### WHAT THIS MEANS FOR THE GATE
+
+The per-scenario floor admits **no** failures. So E2-4 alone holds the gate
+shut, and it is not held shut by anything engineering can build:
+
+  - **6 of the 7 are buildable now** — B3-2, B3-3, E1-1, E1-2, E2-1, F2-1.
+  - **E2-4 is data-blocked.** Not by #54, and not by M13 either: it needs real
+    executions with genuine slippage, which arrive with live trading, which is
+    what the gate gates. That circularity is the finding.
+  - The other 12 of the 19 were never order-touching and are unaffected.
+
+**Three dispositions exist and the choice is not mine.** (a) Accept the gate
+cannot pass until real fills with slippage accumulate. (b) Rule that one real
+fill plus a declared n=1 limitation is adequate evidence for E1-2 and that E2-4
+is separately waived on stated grounds — §1.4 forbids reclassifying a *failed*
+scenario, so this would need to be an explicit governance act and not a
+quiet demotion. (c) Something else. §32 already flags the same judgement in its
+own words — *"whether one £77 fill constitutes a measured equity cost schedule
+is a judgment call"* — so this is that call recurring in a second place rather
+than a new question.
+
+### WHAT WAS NOT DONE
+
+**Nothing was built and nothing was reclassified.** E2-4 remains scored and
+failing, which is the honest state. The probe records were synthetic and exist
+only in this analysis — they are not in the harness and no oracle verdict in
+the suite moved.
+
+The build difficulty of the six was assessed but not verified by building:
+E1-1, E2-1 and B3-2 look small (the inputs already reach the pipeline —
+`spread_bps` is on every market event, and the bitemporal registry already
+carries two dated Kraken schedules); B3-3 and F2-1 look medium; E1-2 is small
+in code and depends on the ruling above for its evidence.
+
+Status: **BLOCKED**, unchanged — three criteria, all coverage, Class 1 and
+Class 2 zero. Step 0 is complete and its answer is that Step 1 may proceed on
+six of the seven, with **E2-4 escalated as a governance question rather than
+scheduled as work.**
