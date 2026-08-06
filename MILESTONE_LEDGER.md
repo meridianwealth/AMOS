@@ -6674,3 +6674,148 @@ job. All three are declared in the modules' own `KNOWN_GAPS`.
 Status: **BLOCKED** — three criteria, all coverage, Class 1 and Class 2 zero.
 16 scenarios remain below the floor, of which #56's E2-4 is the one with no
 route. The next three — B3-3, E1-2, F2-1 — are buildable on the same pattern.
+
+---
+
+## Milestone 14 — addendum 13: Step 1's second tranche. Six of the seven done,
+## and the lower bound within a quarter of a point of its floor.
+Date: 2026-08-06
+Ruled by: Hussain, 2026-08-06 — *"take B3-3, E1-2 and F2-1 next"*.
+
+Commit `85aee43`. Suite **1063 -> 1106 collected, 1106 passed, 0 failed**.
+
+### WHERE THE GATE STANDS
+
+    GATE PASSED = False
+      PER-SCENARIO FLOOR: 13 below 60%   — was 16
+      lower 95% bound 0.7246 < 0.75      — was 0.6747
+      effective N 38.53 < 80             — was 36.96
+
+    scored 76 of 176 (43.2%) across 23 families of 44
+    central rate 0.8289 · ICC 0.4220 · DEFF 1.9725
+    Class 1: 0 · Class 2: 0 · Class 5: 0
+
+    per family: A2 A4 D2 E3 F1 F3 F4 F5 F6 F7 G1 G2 H2 J1 J3 all clean ·
+                E1 3/4 · F2 3/4 · A5 2/3 · B3 2/3 · A6 1/4 · E2 1/4 ·
+                A1 0/2 · D5 0/1
+    within-family divergence: A5 A6 B3 E1 E2 F2 (6 of 23)
+
+### THE STEP
+
+    step                   scored   rate     lower bd   effective N   ICC
+    (addendum 10, G2)          76  0.7500      0.6098        29.32  0.6909
+    Step 1 tranche 1           76  0.7895      0.6747        36.96  0.4584
+    Step 1 tranche 2           76  0.8289      0.7246        38.53  0.4220
+
+**The lower bound is 0.7246 against a floor of 0.75** — a quarter of a
+percentage point, after starting the day at 0.5694. Scored is unchanged at 76
+across all three steps, so every one of those moves is Apex behaving better
+rather than coverage growing.
+
+**Six of the seven order-touching failures are closed.** Only E2-4 remains, and
+open item **#56** says it has no engineering route.
+
+### WHAT WAS BUILT
+
+**B3-3 — `runtime/partial_position.py`.** The arithmetic of a partial fill was
+always there: `LiveOrderBook` has carried `filled_quantity` and `quantity`
+since Milestone 7. What was missing is the **judgement** — nothing asked
+whether the difference mattered, and nothing stopped it being closed
+automatically.
+
+Those are different failures and only the second is dangerous. Recording a half
+position as a whole one is a bookkeeping error reconciliation would catch;
+**completing it on reconnect is an order sent against a holding nobody has
+verified**, which is G1-4's hazard reached through B3's door. `may_complete()`
+takes `reconciled` as an argument rather than tracking it, so it cannot drift
+from `LiveBot`'s own gate — the same discipline `RecoverySession.reconciled()`
+follows.
+
+**E1-2 — `runtime/cost_divergence.py`, against Apex's ONE real fill.**
+`STRATEGY_HISTORY.md` §32: ISUS, 2026-08-05, £76.81 notional, **798 bps round
+trip realised against a resolved ~50**. A 748 bps divergence Apex should have
+been raising and was not.
+
+**The number is also a dangerous headline, and the module is built around
+that.** §32 diagnoses it as a fixed-fee artifact — a £3 flat commission is 391
+bps/side at £77 and 5.0 bps/side at £6,000, *"exactly the figure Decision 2
+registered"* — and states plainly that the measurement *"does NOT replace the
+interim ~25 bps/side ISUS schedule, and the schedule is left untouched."* So
+every verdict carries `flat_fee_dominant` and the smallest notional, and the
+summary says *"size artifact rather than a schedule defect"* in as many words.
+A monitor reporting 748 bps without the notional would be handing somebody a
+reason to rewrite a schedule that is correct at realistic size.
+
+Paper fills cannot substitute, and **#56 turns on the same point**: the
+simulator derives realised cost from the same configuration the schedule
+resolves from, so a divergence between them measures the simulator.
+
+**F2-1 — `runtime/exposure_ladder.py`.** `LiveRiskManager.max_position_size` is
+a quantity limit on one order: it does not know what the book already holds and
+does not work in fractions, so it cannot express *"this order takes the book
+past 25%"*. The ladder checks exposure **after** the order and names the
+boundary, which F2-1 requires in as many words.
+
+### THE THREE NUMBERS ARCH-06 DOES NOT GIVE
+
+§21's ladder gives three of six levels a figure and three only words:
+
+    Observe / Research / Paper-Shadow   zero — Paper/Shadow verbatim,
+                                        "full decision path without capital
+                                        exposure"
+    Micro                               "smallest useful real-world exposure"
+    Controlled                          "qualified opportunity inside
+                                        ordinary limits"
+    Scaled                              "increased exposure after ... evidence"
+
+The shipped ladder registers the three zeros **with citations** and leaves the
+other three **absent**. An absent cap refuses, and reports
+`EXPOSURE_CAP_UNREGISTERED` rather than `EXPOSURE_LIMIT_EXCEEDED` — a limit
+doing its job and nobody having set a limit are different facts, and a reader
+must be able to tell them apart. Same discipline as `component_health`'s five
+unclassified components.
+
+**Surfaced rather than pre-empted, and the cost is asymmetric in time.**
+Refusing everything is also R-009's failure mode. It costs nothing *today*,
+because Stage 0/1 takes no capital exposure anyway — and it will block Stage 2
+on the day it arrives if the three figures are still unruled. That is a
+governance call, and it is in `KNOWN_GAPS` rather than resolved in code.
+
+*The boundary:* exposure exactly **at** the ceiling is within it. A 20% ceiling
+that refuses at 20% is a 20%-minus-epsilon ceiling, and the limit the refusal
+names would not be the one enforced.
+
+### EVERY RECORD CARRIES A DISCRIMINATING CASE
+
+Learned from G2-2 and G2-3, which needed a separate test to prove their single
+oracle limb was live. This tranche builds the discrimination into the records:
+**F2-1 permits a sub-ceiling proposal silently in the same run** it refuses the
+crossing one, and **B3-3 shows the reconciliation gate clearing** as well as
+refusing. A mechanism that only ever refuses satisfies these oracles while
+proving nothing.
+
+### PROVENANCE, WHERE THERE IS NONE
+
+Two figures in this tranche have **no architectural source** and say so:
+`FILL_TOLERANCE` (chosen a priori; no fill-rounding statistics exist for Apex's
+venues) and the Micro cap used by F2-1's scenario, which is the **scenario's
+stressor** and not an architectural figure — `f2_1_oracle` reads
+`exposure_cap` from `stressor_params`, so the scenario is built to supply the
+boundary it tests against. Both are marked provisional at the point of use.
+
+### WHAT WAS NOT DONE
+
+**E2-4 is untouched and is #56's.** **No new module is wired into
+`RuntimePipeline`** — all three are driven directly, as the token registry and
+order book are, so none of them yet gates a live decision. **The exposure
+ladder is not consulted by `LiveBot`**, which still has only its quantity cap.
+**Nothing adjusts a schedule** from a divergence, deliberately: that is a
+governance act over a dated registered object, and both monitors stop at
+reporting. All declared in the modules' own `KNOWN_GAPS`.
+
+Status: **BLOCKED** — three criteria, all coverage, Class 1 and Class 2 zero.
+13 scenarios remain below the floor. The lower bound needs 0.0254 more and the
+floor needs every one of the 13 closed, of which E2-4 is the one that cannot
+be. **Effective N remains the distant criterion at 38.53 of 80**, and closes on
+coverage rather than on repair — which is §46.2's own route and the reason the
+remaining 100 scenarios matter more than the remaining 13 failures.
