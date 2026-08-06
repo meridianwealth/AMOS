@@ -45,6 +45,23 @@ from adaptive_apex.runtime.pipeline import RuntimePipeline  # noqa: E402
 DATA_DIR = REPO_ROOT / "data" / "backtests" / "s023"
 BACKTEST_START = date(2015, 1, 1)
 
+# Open item #48, ruled by Hussain 2026-08-06. The eligibility registry gained
+# the lower date bound it never had, so a 2015-dated bar can no longer resolve
+# against a record assessed 2026-07-31 — it raises. The ruling: a backtest is
+# not a decision, so screening resolves once at the RUN date, and every result
+# carries `screening_as_of` to say so.
+#
+# **Fixed, not read off the clock.** A run-date that moves would make this
+# backtest non-reproducible, which is the determinism rule. Bump it
+# deliberately when the screening record is re-derived, exactly as
+# BACKTEST_START is bumped deliberately.
+#
+# **This is a disclosed gap, not a clean result.** ISUS's Sharia eligibility
+# was never verified for 2015-2026. The returns below are conditional on an
+# instrument that is screened-eligible TODAY having been eligible throughout,
+# which nobody has assessed.
+SCREENING_AS_OF = date(2026, 8, 6)
+
 
 def build_instrument() -> InstrumentSpec:
     return InstrumentSpec(
@@ -68,6 +85,7 @@ def run_mode(mode: str) -> dict:
     pipeline = RuntimePipeline(
         alpha_model=BreadthThrustModel(),
         cost_model=build_backtest_cost_model(BACKTEST_START),
+        screening_as_of=SCREENING_AS_OF,
     )
     tester = BreadthAwareStrategyTester(
         replay_adapter=adapter,

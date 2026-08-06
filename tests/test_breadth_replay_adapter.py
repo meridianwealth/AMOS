@@ -130,6 +130,13 @@ def test_breadth_aware_strategy_tester_carries_breadth_field_into_pipeline(tmp_p
         pipeline=RuntimePipeline(
             alpha_model=BreadthThrustModel(),
             cost_model=build_backtest_cost_model(date(2019, 1, 1)),
+            # Added 2026-08-06, open item #48. The eligibility registry now
+            # refuses a lookup dated before the record was assessed, and
+            # ISUS's was assessed 2026-07-31 — so these 2020 bars raise
+            # without it. Mirrors `scripts/s023_backtest.py`'s SCREENING_AS_OF:
+            # a backtest resolves screening once, at the run date, and every
+            # result it produces carries that date.
+            screening_as_of=date(2026, 8, 6),
         ),
         instrument=instrument,
         mode="shadow_alpha",
@@ -173,6 +180,13 @@ def test_breadth_aware_strategy_tester_sets_isus_spread_not_the_5bps_default(tmp
         pipeline=RuntimePipeline(
             alpha_model=BreadthThrustModel(),
             cost_model=build_backtest_cost_model(date(2019, 1, 1)),
+            # Added 2026-08-06, open item #48. The eligibility registry now
+            # refuses a lookup dated before the record was assessed, and
+            # ISUS's was assessed 2026-07-31 — so these 2020 bars raise
+            # without it. Mirrors `scripts/s023_backtest.py`'s SCREENING_AS_OF:
+            # a backtest resolves screening once, at the run date, and every
+            # result it produces carries that date.
+            screening_as_of=date(2026, 8, 6),
         ),
         instrument=instrument,
         mode="shadow_alpha",

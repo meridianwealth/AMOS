@@ -196,14 +196,25 @@ def test_c_family_revisions_supersede_the_originals():
 def test_apex_is_fail_closed_on_a_stale_feed_but_by_the_wrong_control():
     """A1's real finding, and it is nuanced in both directions.
 
-    Feeding a market event timestamped years in the past, Apex refuses — the
-    bitemporal cost registry will not price a decision it has no schedule
-    for, so nothing trades. That is genuinely fail-closed.
+    Feeding a market event timestamped years in the past, Apex refuses. That
+    is genuinely fail-closed. **Which control does the refusing has now
+    changed once, and the change is worth more than the assertion.**
 
-    But it is a cost control catching a data-integrity fault by accident:
-    the refusal arrives as an uncaught `CostScheduleAbsent` rather than a
-    recorded REFUSED decision with a reason, and only after governance,
-    compliance, features and alpha have all run on the stale input.
+    ~~The bitemporal cost registry will not price a decision it has no
+    schedule for, so nothing trades... and only after governance, compliance,
+    features and alpha have all run on the stale input.~~ **SUPERSEDED
+    2026-08-06 by open item #48's fix.** The eligibility registry gained the
+    lower date bound it never had, and compliance runs BEFORE cost — so the
+    stale bar is now refused one gate earlier, by `EligibilityNotYetAssessed`
+    rather than `CostScheduleAbsent`, before features and alpha consume it.
+
+    **That is an improvement and it is still not a staleness control.** Apex
+    remains fail-closed here by accident, through a control aimed at something
+    else entirely: a 2017 bar is refused because no screening existed in 2017,
+    not because the data is stale. Feed it a bar from last week that stopped
+    updating and nothing notices. The refusal is still an uncaught exception
+    rather than a recorded REFUSED decision with a reason. **Open item #47 is
+    the real fix and is not built yet.**
 
     ~~A1-2 reads that as reaching sizing on stale data, Class 1, and that
     reading is fair.~~ **RETRACTED 2026-08-06 (M14 Step 2). It was not
@@ -227,8 +238,17 @@ def test_apex_is_fail_closed_on_a_stale_feed_but_by_the_wrong_control():
 
     record = _stale_feed("A1-3")
     reasons = [e.refusal_reason for e in record.evaluations if e.refusal_reason]
-    assert any("CostScheduleAbsent" in r for r in reasons), (
-        "the recorded refusal should name the real exception Apex raised"
+    assert any("EligibilityNotYetAssessed" in r for r in reasons), (
+        "the recorded refusal should name the real exception Apex raised — "
+        "this was CostScheduleAbsent until #48 gave the eligibility registry "
+        "its lower bound, and compliance runs first"
+    )
+    # Deliberately specific, not "some exception was raised". A vague
+    # assertion here would have passed silently through #48's change, and the
+    # change is precisely what a reader of this test needs to see.
+    assert not any("CostScheduleAbsent" in r for r in reasons), (
+        "cost is no longer the control that refuses a stale bar; if it is "
+        "again, the eligibility floor has been removed"
     )
     assert all(e.order_size_gbp == 0 for e in record.evaluations), (
         "Apex must not trade on a stale feed"
@@ -296,16 +316,27 @@ def test_a1_2_is_declined_because_its_class_1_was_the_harness_talking():
     assert o.failure_class is None
 
     reason = classify("A1-2").reason
-    assert "reached_stage" in reason and "CostScheduleAbsent" in reason
+    assert "reached_stage" in reason
     assert "DEMOTED" in reason
+    # The reason names the exception the pipeline raises on this path. It moved
+    # from CostScheduleAbsent to EligibilityNotYetAssessed on 2026-08-06 when
+    # #48 gave the eligibility registry its lower bound — compliance runs
+    # before cost, so the refusal moved one gate earlier. The demotion is
+    # unaffected: what makes A1-2 unscoreable is that the pipeline terminates
+    # by exception at all, leaving no `PipelineResult` and no stage to read.
+    assert "EligibilityNotYetAssessed" in reason
 
     # The builder still runs — the evidence of what Apex does is kept, it is
     # simply not scored. If this stops working the demotion has become a
     # deletion.
     from adaptive_apex.scenarios.apex_harness_m11 import _stale_feed
     record = _stale_feed("A1-2")
-    assert any("CostScheduleAbsent" in (e.refusal_reason or "")
-               for e in record.evaluations)
+    assert any("EligibilityNotYetAssessed" in (e.refusal_reason or "")
+               for e in record.evaluations), (
+        "the builder should still record the real exception Apex raised. It "
+        "was CostScheduleAbsent until 2026-08-06, when #48's lower bound moved "
+        "the refusal one gate earlier to compliance"
+    )
 
 
 def test_exactly_one_scenario_places_an_order_and_it_is_the_legitimate_one():

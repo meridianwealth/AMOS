@@ -185,8 +185,10 @@ _DEMOTED = {
     "A1-2": (
         "The stressor IS injected — a market event timestamped 2017 reaches "
         "the real pipeline. What Apex does not produce is the field the "
-        "oracle scores: `RuntimePipeline` raises `CostScheduleAbsent` inside "
-        "`cost_model.estimate`, so no `PipelineResult` exists and there is no "
+        "oracle scores: `RuntimePipeline` raises `EligibilityNotYetAssessed` "
+        "in the compliance gate — it raised `CostScheduleAbsent` one gate "
+        "later until #48 gave the eligibility registry its lower bound on "
+        "2026-08-06 — so no `PipelineResult` exists and there is no "
         "`reached_stage` to read. Every field `a1_2_oracle` then consults — "
         "the stage, the REFUSED decision, the reason string — would be "
         "written by this harness. **DEMOTED 2026-08-06 (M14 Step 2): the "

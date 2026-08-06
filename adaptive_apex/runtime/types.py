@@ -54,6 +54,17 @@ class PipelineResult:
     schedule_effective_from: str | None = None
     schedule_recorded_at: str | None = None
 
+    # THE BACKTEST DISCLOSURE (open item #48, ruled 2026-08-06). None on every
+    # live decision, and set to the run date on a backtest that resolved
+    # screening there instead of at the bar date.
+    #
+    # It is a field and not a log line because the ruling made the disclosure
+    # mandatory: a backtest must not be able to report returns without also
+    # reporting that its eligibility was never verified for the simulated
+    # period. Anything reading a result can see it; nothing has to remember to
+    # mention it.
+    screening_as_of: str | None = None
+
     # Concentration/universe fields Milestone 8's viability measures need.
     vol_ratio: float | None = None
     signal_correlation: float | None = None

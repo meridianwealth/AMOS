@@ -1,6 +1,7 @@
 from __future__ import annotations
 
 from dataclasses import replace
+from datetime import date
 
 from adaptive_apex.compliance.universe import InstrumentSpec
 from adaptive_apex.compliance.sharia import ShariaComplianceGate
@@ -62,6 +63,7 @@ class RuntimePipeline:
         kernel: Kernel | None = None,
         strategy: SimpleV0Strategy | None = None,
         config_path: str = "config/system.yaml",
+        screening_as_of: date | None = None,
     ):
         cfg = load_yaml(config_path)
         econ_cfg = get_economics_config(cfg)
@@ -104,6 +106,38 @@ class RuntimePipeline:
         )
         self.strategy = strategy or SimpleV0Strategy()
 
+        # BACKTEST AND RESEARCH ONLY. Ruled by Hussain 2026-08-06, open item
+        # #48. Leave it None and eligibility resolves at the decision's own
+        # date, which is what a live decision must do.
+        #
+        # The problem it solves: open item #48 gave the eligibility registry
+        # the lower date bound it never had, and that immediately barred every
+        # backtest whose bars predate the screening record. S023's 2015-2026
+        # ISUS run is the live case — the record was assessed 2026-07-31, so
+        # every simulated bar before that date now raises.
+        #
+        # The ruling: a backtest is not a decision. It asks "may I trade this
+        # instrument NOW, given this historical price path", so screening
+        # resolves once, at the run date.
+        #
+        # **Cost solves the same problem a different way, and the difference is
+        # deliberate.** `replay/breadth_replay_adapter.build_backtest_cost_model`
+        # builds a research schedule (`ISUS_IBKR_BACKTEST_ASSUMPTION`) spanning
+        # the backtest window, so cost still resolves at the BAR date — against
+        # a schedule openly labelled an assumption. That works for cost because
+        # a fee is a number you can state a counterfactual for. It is the wrong
+        # shape for eligibility: the equivalent would be a screening record
+        # asserting years nobody screened, in the one registry where an
+        # invented record is least affordable. So screening moves its DATE
+        # instead of inventing a RECORD.
+        #
+        # **The disclosure is not optional and is not a comment.** Every
+        # result produced under it carries `screening_as_of` set, so a
+        # backtest cannot report returns without also reporting that its
+        # eligibility was never verified for the simulated period. See
+        # `tests/test_screening_as_of.py`.
+        self.screening_as_of = screening_as_of
+
     def _governance_fields(self, resolution: AuthorityResolution) -> dict:
         """The run record's governance columns, from a resolution.
 
@@ -131,6 +165,11 @@ class RuntimePipeline:
         # what was known in 2024. Shared with the cost lookup below so a
         # missing `ts` fails once, at the point closest to the market event,
         # rather than differently depending on which gate runs first.
+        #
+        # One exception, and it is opt-in and disclosed: a pipeline built with
+        # `screening_as_of` resolves COMPLIANCE at that date instead. Backtest
+        # and research only — see the constructor. Cost and governance still
+        # use `as_of`.
         as_of = as_of_date(market_event.get("ts"))
 
         # Preflight: the authority to operate at all, resolved before anything
@@ -179,10 +218,16 @@ class RuntimePipeline:
                     governance=governance,
                 ),
                 intent=None,
+                screening_as_of=(self.screening_as_of.isoformat()
+                             if self.screening_as_of else None),
                 **self._governance_fields(governance),
             )
 
-        compliance = self.compliance_gate.evaluate(instrument, as_of=as_of)
+        # `screening_as_of` overrides the decision date HERE ONLY — see the
+        # constructor. Cost below keeps `as_of`, deliberately: the two dates
+        # answer different questions and collapsing them was never the fix.
+        compliance = self.compliance_gate.evaluate(
+            instrument, as_of=self.screening_as_of or as_of)
         if not compliance.allowed:
             # Compliance short-circuit: produce a typed KernelDecision so
             # downstream consumers see a consistent shape regardless of which
@@ -211,6 +256,8 @@ class RuntimePipeline:
                 intent=None,
                 # Reuses the preflight resolution rather than re-resolving —
                 # one resolution per decision on this path.
+                screening_as_of=(self.screening_as_of.isoformat()
+                             if self.screening_as_of else None),
                 **self._governance_fields(governance),
             )
 
@@ -282,5 +329,7 @@ class RuntimePipeline:
             # Governance provenance: the ceilings that applied and what was
             # actually granted, read off the kernel's own resolution rather
             # than recomputed here — one resolution per decision.
+            screening_as_of=(self.screening_as_of.isoformat()
+                             if self.screening_as_of else None),
             **self._governance_fields(decision.governance),
         )

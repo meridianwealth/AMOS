@@ -127,6 +127,23 @@ class EligibilityAbsent(Exception):
     """No record for this asset. Deliberately fatal."""
 
 
+class EligibilityNotYetAssessed(EligibilityAbsent):
+    """The record exists but did not exist yet on the date asked about.
+
+    A subclass of `EligibilityAbsent` on purpose: for the date in question
+    there IS no record, and every caller already written to fail closed on an
+    absent record fails closed on this too. Callers that want to distinguish
+    "never assessed" from "not assessed yet" can catch this first.
+
+    Added 2026-08-06 (open item #48, ruled by Hussain). The registry enforced
+    `expires_on` and never `assessed_on`, so a screening performed in May 2026
+    answered `CONDITIONAL, may_open_new=True` for a decision dated 2017 —
+    silently, with no exclusion recorded. The expiry worked; the floor did not
+    exist. This mirrors `CostScheduleAbsent`: no default, no nearest match, no
+    silent answer.
+    """
+
+
 class RegistryMisuse(Exception):
     """Caller broke the contract."""
 
@@ -357,6 +374,20 @@ class EligibilityRegistry:
             raise EligibilityAbsent(
                 f"No eligibility record for {asset_id} at {venue}. "
                 "Absence of a record is not eligibility, and no default is applied.")
+
+        # The LOWER date bound, symmetrical with `expired_on` below (open item
+        # #48, ruled 2026-08-06). A screening cannot answer for a date before
+        # it was performed. Deliberately a raise and not a status: an answer of
+        # any kind here would be the registry guessing what it would have said
+        # nine years ago, and `may_open_new=False` would still be a claim it
+        # had assessed the question and declined.
+        if as_of < rec.assessed_on:
+            raise EligibilityNotYetAssessed(
+                f"No eligibility record for {asset_id} at {venue} as of "
+                f"{as_of}: the record was assessed on {rec.assessed_on}, "
+                f"{(rec.assessed_on - as_of).days} day(s) later. A screening "
+                "does not apply backwards. No default is applied and no "
+                "nearest match is substituted.")
 
         reasons, exclusions = [], []
         effective = rec.status

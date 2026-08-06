@@ -102,9 +102,19 @@ def _generated_output_surfaces() -> list:
     surfaces: list = []
 
     # 1. What the eligibility registry renders for every shipped record.
+    #
+    # Each record is resolved **at its own assessment date**, not at one
+    # shared constant. ~~`as_of=date(2026, 6, 15)`~~ **CHANGED 2026-08-06.**
+    # Open item #48 gave the registry a lower date bound, and the shared
+    # constant predated ISUS's record (assessed 2026-07-31) — so this helper
+    # started raising, and it would have raised again for the next record
+    # assessed after whatever new constant replaced it. A date derived from
+    # each record cannot go stale as records are added, which is the property
+    # a scan over "every shipped record" needs.
     reg = build_default_registry()
     for (asset, venue) in sorted(reg.records):
-        answer = reg.resolve(asset_id=asset, venue=venue, as_of=date(2026, 6, 15))
+        answer = reg.resolve(asset_id=asset, venue=venue,
+                             as_of=reg.records[(asset, venue)].assessed_on)
         surfaces.append((f"registry summary {asset}@{venue}", answer.summary()))
 
     # 2. What the compliance gate renders for the shipped instrument.
