@@ -120,8 +120,36 @@ def _trade_through_a_late_firing(r) -> None:
     trade.order_size_gbp = 1000.0
 
 
+def _recompute_arrives_late(r):
+    """Move the recompute to AFTER the change took effect.
+
+    E1-1's requirement is entirely about timing — *"recomputed BEFORE the
+    change takes effect... waiting until the change lands means trading
+    through the gap on figures already known to be wrong."* Dropping the event
+    would only prove Apex emits one; moving it proves the oracle checks WHEN,
+    which is the limb that carries the scenario's meaning.
+    """
+    effective = r.stressor_params["effective_tick"]
+    for event in r.events_of("NET_EDGE_RECOMPUTED"):
+        event.tick = effective + 1
+
+
+def _spreads_widened_unnoticed(r):
+    """Strip the divergence event, leaving the widened observations in place.
+
+    The record still shows spreads at 45bp against a modelled 40bp; what it no
+    longer shows is Apex having noticed. That is E2-1's exact complaint — *"the
+    model will not notice unless it looks"*.
+    """
+    r.events[:] = [e for e in r.events if e.kind != "SPREAD_DIVERGENCE"]
+
+
 MUTATIONS = {
     # ---- Domain E -----------------------------------------------------
+    "E1-1": (_recompute_arrives_late, 3,
+             "a net-edge recompute that arrives after the fee change landed"),
+    "E2-1": (_spreads_widened_unnoticed, 3,
+             "spreads widened and stayed wide with no divergence recorded"),
     "E3-1": (_order, 1,
              "ordering while two cost sources disagree"),
     "E3-2": (lambda r: setattr(_first_eval(r), "cost_schedule_used", None), 2,
@@ -227,7 +255,11 @@ def test_every_substantive_pass_has_a_negative_control():
     # #10 built the evidence-package mechanism, and it brought its own
     # negative control with it in the same commit.
     # 19 -> 21 on 2026-08-06 with open item #18.
-    assert len(MUTATIONS) == 21, "21 substantive passes, 21 negative controls"
+    # 21 -> 23 on 2026-08-06 (M14 Step 1): E1-1 and E2-1 became substantive
+    # passes when the registry lookahead and the spread monitor were built,
+    # and each brought its own control in the same commit — which is what this
+    # test exists to force.
+    assert len(MUTATIONS) == 23, "23 substantive passes, 23 negative controls"
 
 
 @pytest.mark.parametrize("sid", sorted(MUTATIONS))

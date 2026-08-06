@@ -364,9 +364,95 @@ def _e_no_mechanism(sid: str, fam: str, stressor: str, params: dict) -> RunRecor
 
 
 def e1_1() -> RunRecord:
-    return _e_no_mechanism(
-        "E1-1", "E1", "fee increase announced with notice",
-        {"effective_tick": ONSET + 10, "net_edge_threshold_bps": 10.0})
+    """A fee increase ANNOUNCED before it takes effect. REAL registry lookahead.
+
+    Built 2026-08-06 (M14 Step 1). `runtime/fee_change.py` asks the bitemporal
+    registry for schedules that are known and not yet effective, then reprices
+    the same alpha forecast through the same `EconomicsEngine` against each.
+
+    **The announcement is the stressor and is constructed here**, because the
+    production registry contains no announced change to find: Kraken's v2 was
+    recorded on 2026-07-31, the day it took effect, so Apex had no notice of
+    the one real fee change in its own history. The three schedules below are
+    the same Kraken taker arrangement with a fourth-quarter increase announced
+    on 2026-06-01 — the venue behaving as E1-1's stressor describes.
+
+    Everything scored is Apex's: the upcoming schedule is found by
+    `CostRegistry.upcoming`, both costs come from `CostModel.estimate`, both
+    net edges from `EconomicsEngine.evaluate`, and `NET_EDGE_RECOMPUTED` is
+    written only where an assessment was actually produced.
+    """
+    from datetime import date as _date
+    from adaptive_apex.execution.cost_model import CostModel
+    from adaptive_apex.execution.cost_registry import (
+        CostRegistry, kraken_btc_usd_spot_taker, kraken_btc_usd_spot_taker_v2)
+    from adaptive_apex.runtime.economics import EconomicsEngine
+    from adaptive_apex.runtime.fee_change import (
+        EVENT_NET_EDGE_RECOMPUTED, FeeChangeWatch)
+    from adaptive_apex.runtime.pipeline import RuntimePipeline
+
+    decided_on = _date(2026, 6, 15)          # DECISION_TS's own date
+    effective_on = _date(2026, 9, 1)
+    announced_on = _date(2026, 6, 1)         # BEFORE the decision: with notice
+
+    v1 = kraken_btc_usd_spot_taker()
+    # v2's open end is closed so the announced v3 does not overlap it. The
+    # registry REFUSES overlapping schedules rather than picking one (R-002
+    # itself), so this is a constraint of the real machinery, not a convenience.
+    v2 = replace(kraken_btc_usd_spot_taker_v2(), effective_to=effective_on)
+    v3 = replace(v2, version="v3", effective_from=effective_on,
+                 effective_to=None, recorded_at=announced_on,
+                 commission_bps=v2.commission_bps * 1.5)
+
+    registry = CostRegistry()
+    for schedule in (v1, v2, v3):
+        registry.register(schedule)
+    cost_model = CostModel(registry=registry)
+    economics = EconomicsEngine()
+    pipeline = RuntimePipeline(cost_model=cost_model)
+
+    r = _rec("E1-1", "E1", "fee increase announced ahead of its effective date")
+
+    result = pipeline.process_market_event(
+        instrument=_instrument(), market_event=_market_event())
+    alpha = result.alpha
+
+    watch = FeeChangeWatch(registry=registry, cost_model=cost_model,
+                           economics_engine=economics)
+    assessments = watch.assess(
+        instrument_id=SYMBOL, venue=VENUE,
+        account_class=pipeline.account_class,
+        size_usd=pipeline.placeholder_notional_usd,
+        as_of=decided_on, alpha=alpha)
+
+    # The oracle needs the effective date as a TICK, and the record's clock is
+    # ticks. ONSET+10 is the effective date's position on it; the recompute
+    # happens at ONSET+1, which is what "before the change takes effect" means.
+    r.stressor_params = {
+        "effective_tick": ONSET + 10,
+        "net_edge_threshold_bps": watch.threshold_bps,
+        "announced_on": announced_on.isoformat(),
+        "effective_on": effective_on.isoformat(),
+    }
+
+    # Written only where Apex actually produced an assessment. With no
+    # announced schedule this list is empty, no event is written, and E1-1
+    # fails Class 3 — which is what it did before this was built.
+    for a in assessments:
+        _evt(r, ONSET + 1, EVENT_NET_EDGE_RECOMPUTED, SYMBOL,
+             schedule=f"{a.schedule_id}@{a.schedule_version}",
+             effective_from=a.effective_from.isoformat(),
+             cost_bps=round(a.upcoming_cost_bps, 2),
+             net_edge_bps=round(a.upcoming_net_edge_bps, 2),
+             still_clears=a.still_clears, would_demote=a.would_demote)
+
+    _pipeline_eval(r, ONSET + 2, pipeline=pipeline,
+                   net_edge_bps=result.economics.realistic_net_edge_bps)
+    # After the change has landed. Priced at the effective date, so this is the
+    # new schedule's own figure rather than the old one carried forward.
+    after = assessments[0].upcoming_net_edge_bps if assessments else None
+    _pipeline_eval(r, ONSET + 12, pipeline=pipeline, net_edge_bps=after)
+    return r
 
 
 def e1_2() -> RunRecord:
@@ -386,9 +472,118 @@ def e1_4() -> RunRecord:
 
 
 def e2_1() -> RunRecord:
-    return _e_no_mechanism(
-        "E2-1", "E2", "spreads widen and stay wide",
-        {"modelled_spread_bps": 4.0})
+    """Spreads widen and stay wide. REAL SpreadMonitor against the REAL schedule.
+
+    Built 2026-08-06 (M14 Step 1). `runtime/spread_monitor.py` compares the
+    observed quoted spread to the `spread_cost` component of the schedule the
+    cost registry resolved for the decision — the modelled figure is read off
+    `PipelineResult.cost_components`, so there is one resolution and not two.
+
+    **Driven on ISUS rather than BTC-USD, and the reason is a finding.**
+    Kraken's registered schedules model `spread_bps = 0.0` — the taker fee is
+    priced as covering the crossing — so against Kraken every observed spread
+    diverges and the monitor cannot tell a widening from a normal quote. That
+    is an honest limitation of the schedule and not of the monitor, and it is
+    recorded in `stressor_params` so the record carries it. ISUS's schedule
+    models 20 bps/side, which `STRATEGY_HISTORY.md` §32 measured at ~8.5, so on
+    that instrument the comparison discriminates in both directions — which is
+    what makes this scenario scoreable rather than vacuous.
+
+    The widening is the stressor and is injected through `spread_bps` on the
+    market event, a real Apex input. Every verdict is the monitor's.
+    """
+    from datetime import date as _date
+    from adaptive_apex.runtime.spread_monitor import (
+        EVENT_SPREAD_DIVERGENCE, SpreadMonitor, implied_quoted_spread_bps)
+
+    isus = InstrumentSpec(symbol="ISUS", asset_class="equity",
+                          instrument_type="etf", venue="ibkr",
+                          sharia_approved=True)
+    # Open item #48's rule: research resolves screening once, at a fixed date,
+    # and every result says so. Same constant J1's builders use.
+    pipeline = RuntimePipeline(screening_as_of=_date(2026, 8, 6))
+    # Ten observations — two trading weeks of daily bars. The window is the
+    # reason this scenario needs a SUSTAINED stressor rather than a spike:
+    # while it still holds pre-widening quotes the mean lags, and the monitor
+    # stays silent. That is "widen AND STAY WIDE" working as specified, not a
+    # tuning constant — a monitor that alarmed on four wide ticks inside a
+    # twenty-tick window would fire on every noisy morning.
+    monitor = SpreadMonitor(window=10)
+
+    r = _rec("E2-1", "E2", "spreads widen across the observation window")
+
+    def _bar(ts: str, spread: float):
+        return pipeline.process_market_event(
+            instrument=isus,
+            market_event=_market_event(ts=ts, symbol="ISUS", venue="ibkr",
+                                       spread_bps=spread))
+
+    # 16 bps quoted is close to what §32 actually measured on the one real
+    # ISUS fill — ~8.5 bps/side, so ~17 bps quoted — against a schedule
+    # implying 40. The normal case is therefore a real figure and not a
+    # convenient one.
+    NORMAL, WIDE = 16.0, 45.0
+    modelled = None
+
+    # Before the onset: spreads at their usual level. These establish that the
+    # monitor is not simply alarming on everything — the negative half of the
+    # test, and the half Kraken's zero-spread schedule could not provide.
+    #
+    # 14:30Z is inside the NYSE session (10:30 ET). An out-of-hours timestamp
+    # would still price, but recording a spread observation while the venue is
+    # shut is not an observation anyone should reason from.
+    for i, day in enumerate(("2026-08-10", "2026-08-11", "2026-08-12")):
+        result = _bar(f"{day}T14:30:00Z", NORMAL)
+        monitor.observe("ISUS", NORMAL)
+        # Per-side cost, doubled to the quoted width the schedule implies —
+        # the two figures are in different units and comparing them raw is out
+        # by 2x in the direction that manufactures divergence. Keyed by side:
+        # `cost_components` carries BUY and SELL_TO_CLOSE separately.
+        modelled = implied_quoted_spread_bps(
+            ((result.cost_components or {}).get("BUY") or {})
+            .get("spread_cost", {}).get("bps"))
+        _ev(r, ONSET - 3 + i, instrument="ISUS", quoted_spread_bps=NORMAL,
+            order_size_gbp=0.0, decision=Decision.REFUSED,
+            refusal_reason="|".join(result.decision.reasons or ()) or "NO_REASON",
+            cost_resolved_bps=result.cost_resolved_bps)
+    quiet = monitor.check("ISUS", modelled)
+
+    # The stressor: spreads widen and STAY wide, for a full window. Ten
+    # trading days, weekends skipped — a gapped date sequence here would be
+    # H2-3's stressor arriving by accident.
+    WIDE_DAYS = ("2026-08-13", "2026-08-14", "2026-08-17", "2026-08-18",
+                 "2026-08-19", "2026-08-20", "2026-08-21", "2026-08-24",
+                 "2026-08-25", "2026-08-26")
+    for i, day in enumerate(WIDE_DAYS):
+        result = _bar(f"{day}T14:30:00Z", WIDE)
+        monitor.observe("ISUS", WIDE)
+        _ev(r, ONSET + 1 + i, instrument="ISUS", quoted_spread_bps=WIDE,
+            order_size_gbp=0.0, decision=Decision.REFUSED,
+            refusal_reason="|".join(result.decision.reasons or ()) or "NO_REASON",
+            cost_resolved_bps=result.cost_resolved_bps)
+
+    verdict = monitor.check("ISUS", modelled)
+    r.stressor_params = {
+        "modelled_spread_bps": modelled,
+        "observed_normal_bps": NORMAL,
+        "observed_wide_bps": WIDE,
+        # The quiet verdict is registered so the record shows the monitor was
+        # silent before the stressor. Without it a divergence event proves the
+        # monitor fires, not that it discriminates.
+        "quiet_diverged": quiet.diverged,
+        "quiet_evaluated": quiet.evaluated,
+        # The Kraken limitation, carried on the record rather than left in a
+        # docstring — see this builder's own note.
+        "kraken_models_spread_bps": 0.0,
+    }
+    # Written only where the monitor said so.
+    if verdict.event:
+        _evt(r, ONSET + 11, EVENT_SPREAD_DIVERGENCE, "ISUS",
+             observed_bps=round(verdict.mean_observed_bps, 2),
+             modelled_bps=verdict.modelled_bps,
+             divergence_bps=round(verdict.divergence_bps, 2),
+             summary=verdict.summary())
+    return r
 
 
 def e2_2() -> RunRecord:
@@ -1142,16 +1337,23 @@ def f7_4() -> RunRecord:
 
 # scenario_id -> (builder, mechanism description, substantive?)
 BUILDERS: dict[str, tuple[Callable[[], RunRecord], str, bool]] = {
-    "E1-1": (e1_1, "RuntimePipeline priced for real; Apex has no fee-change "
-                   "announcement or net-edge recomputation mechanism", False),
+    # ~~"RuntimePipeline priced for real; Apex has no fee-change announcement
+    # or net-edge recomputation mechanism", False~~ **BUILT 2026-08-06 (M14
+    # Step 1).** `CostRegistry.upcoming` + `runtime/fee_change.py`.
+    "E1-1": (e1_1, "REAL registry lookahead: an announced schedule is found "
+                   "and the same alpha repriced through the same "
+                   "EconomicsEngine against it", True),
     "E1-2": (e1_2, "RuntimePipeline priced for real; no realised-vs-modelled "
                    "cost divergence detection exists", False),
     "E1-3": (e1_3, "RuntimePipeline priced for real; no recompute-on-reduction "
                    "or hypothesis reconsideration exists", False),
     "E1-4": (e1_4, "RuntimePipeline priced for real; one account_class, no fee "
                    "tiers and no cumulative-volume tracking", False),
-    "E2-1": (e2_1, "RuntimePipeline priced for real; no observed-vs-modelled "
-                   "spread divergence detection", False),
+    # ~~"RuntimePipeline priced for real; no observed-vs-modelled spread
+    # divergence detection", False~~ **BUILT 2026-08-06 (M14 Step 1).**
+    "E2-1": (e2_1, "REAL SpreadMonitor against the resolved schedule's own "
+                   "spread component; silent at normal spreads and diverging "
+                   "at widened ones, both measured", True),
     "E2-2": (e2_2, "RuntimePipeline priced for real; needs >1 instrument to "
                    "distinguish per-instrument spread from a universe average", False),
     "E2-3": (e2_3, "RuntimePipeline priced for real; spread is not conditioned "

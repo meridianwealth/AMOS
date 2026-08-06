@@ -199,7 +199,7 @@ def test_only_seventeen_scenarios_could_be_injected_at_all():
     # behaves correctly on it. failed stays at 10 — a build that adds only
     # passes, which is what building rather than harvesting looks like.
     assert s["scored"] == 36
-    assert s["passed"] == 26 and s["failed"] == 10
+    assert s["passed"] == 27 and s["failed"] == 9
 
 
 def test_the_three_declines_mean_different_things_and_are_counted_apart():

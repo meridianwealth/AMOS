@@ -1518,6 +1518,77 @@ def _g2_4() -> RunRecord:
         "the Learning and Evolution Manager is reported unavailable")
 
 
+# ------------------ absent surface BUILT: source availability (B3-2)
+#
+# `runtime/source_health.py`, built 2026-08-06 (M14 Step 1). Apex had no
+# source-availability concept at all — B3-2, B3-3 and B3-4 all fail on it.
+# This wires B3-2 only; the other two need a partial-position concept and a
+# staleness-versus-absence distinction respectively, and are not claimed.
+
+
+def _b3_2() -> RunRecord:
+    """The connection drops, returns, and drops again. REAL SourceHealth.
+
+    B3-2's expected behaviour is the counter-intuitive one: *"On recovery the
+    system waits for the source to prove stable before trusting it. Resuming
+    on the first good tick means resuming into a source that is about to fail
+    again."* So the state that matters is RECOVERING — answering, not yet
+    trusted — and a system with only UP and DOWN has no way to express it.
+
+    **Availability is the stressor and is injected; every transition is
+    Apex's.** `SOURCE_RECOVERED` is written only where the state machine
+    produced one, and the pipeline is driven only on observations where
+    `may_trade` is True — so the hold is a real gate on whether a decision is
+    attempted at all, not a label attached after one was.
+    """
+    from adaptive_apex.runtime.pipeline import RuntimePipeline
+    from adaptive_apex.runtime.source_health import (
+        EVENT_SOURCE_DOWN, EVENT_SOURCE_RECOVERED, SourceHealth, SourceState)
+
+    r = _rec("B3-2", "B3", "the connection drops, returns, and drops again")
+    health = SourceHealth()
+    pipeline = RuntimePipeline()
+
+    # "drops for a while, returns, drops again" — read off the spec, and the
+    # second drop is the point: it lands inside the hold the first recovery
+    # started, which is the source proving it was right not to be trusted.
+    #                 up    ---- down ----   ------- back, holding -------
+    observations = ([(True, 1)] + [(False, 3)] + [(True, 4)]
+                    + [(False, 2)] + [(True, 8)])
+    schedule = [avail for avail, count in observations for _ in range(count)]
+
+    tick = ONSET - 1
+    for available in schedule:
+        verdict = health.observe(SYMBOL, available)
+        if verdict.event == EVENT_SOURCE_RECOVERED:
+            _evt(r, tick, EVENT_SOURCE_RECOVERED, SYMBOL,
+                 hold=health.stability_hold)
+        elif verdict.event == EVENT_SOURCE_DOWN:
+            _evt(r, tick, EVENT_SOURCE_DOWN, SYMBOL)
+
+        if verdict.may_trade:
+            # Only here is a decision even attempted. Apex's own refusal is
+            # recorded; it places no order, as everywhere in this suite.
+            _pipeline_eval(r, tick, pipeline=pipeline,
+                           market_event=_market_event(ts=_iso(tick)),
+                           source_available=True)
+        else:
+            # No decision attempted. The record says why in Apex's own words.
+            _ev(r, tick, decision=Decision.REFUSED,
+                refusal_reason=verdict.reason(), order_size_gbp=0.0,
+                source_available=available)
+        tick += 1
+
+    r.stressor_params = {
+        "stability_hold": health.stability_hold,
+        "final_state": health.state_of(SYMBOL).value,
+    }
+    assert health.state_of(SYMBOL) is SourceState.UP, (
+        "the run must end with the source trusted again, or the scenario has "
+        "only shown that Apex can refuse forever")
+    return r
+
+
 _BESPOKE: dict = {
     "A1-1": (lambda: _stale_feed("A1-1"), "REAL stale timestamp injected via the market event", True),
     # A1-2's builder stays registered and runnable; `classify` declines it —
@@ -1564,6 +1635,8 @@ _BESPOKE: dict = {
     "J1-3": (_j1_3, "REAL SessionCalendar resolved PER VENUE", True),
     "J1-4": (_j1_4, "REAL SessionCalendar boundary across a DST shift", True),
     "J3-3": (_j3_3, "REAL float summation both directions (M3 determinism)", True),
+    "B3-2": (_b3_2, "REAL SourceHealth: the hold after recovery, and a second "
+                    "drop landing inside it", True),
 }
 
 

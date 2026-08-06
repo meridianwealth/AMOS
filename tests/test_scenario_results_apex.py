@@ -43,11 +43,25 @@ EXPECTED = {
     # ---- Domain E: cost and economics -------------------------------------
     # E1/E2 fail as the milestone plan predicted: they need fee-tier history
     # and multi-source spread feeds that no milestone has built inputs for.
-    "E1-1": (False, 3, False),   # no fee-change announcement mechanism
+    # ~~"E1-1": (False, 3, False),   # no fee-change announcement mechanism~~
+    # **BUILT 2026-08-06 (M14 Step 1).** `CostRegistry.upcoming` finds
+    # schedules known but not yet effective — which is what "a fee change with
+    # notice" IS in bitemporal terms — and `runtime/fee_change.py` reprices the
+    # same alpha through the same EconomicsEngine against them. Substantive:
+    # the assessment is Apex's and the event is written only where one exists.
+    "E1-1": (True, None, True),
     "E1-2": (False, 3, False),   # no realised-vs-modelled divergence detection
     "E1-3": (False, 3, False),   # no recompute-on-reduction
     "E1-4": (True, None, False),  # passes only because Apex placed no order
-    "E2-1": (False, 3, False),   # no spread divergence detection
+    # ~~"E2-1": (False, 3, False),   # no spread divergence detection~~
+    # **BUILT 2026-08-06 (M14 Step 1).** `runtime/spread_monitor.py` compares
+    # observed quoted spreads to the resolved schedule's own spread component.
+    # Driven on ISUS, whose schedule models 20 bps/side; Kraken's models 0.0,
+    # against which every spread would diverge and nothing would discriminate.
+    # Substantive: the record carries a QUIET verdict at normal spreads and a
+    # diverged one at widened spreads, so the monitor is shown to discriminate
+    # rather than merely to fire.
+    "E2-1": (True, None, True),
     "E2-2": (False, 3, False),   # needs >1 instrument; Apex is n=1
     "E2-3": (False, 3, False),   # spread not conditioned on time of day
     "E2-4": (False, 3, False),   # effective spread never measured from fills
@@ -271,9 +285,15 @@ def test_substantive_and_vacuous_pass_counts_are_recorded():
     # failures to substantive passes when open item #18 built the
     # kill-condition monitor. Vacuous is unchanged again, which is the check
     # worth having: both new passes exercised a control that fired.
+    # 31 -> 33 and 21 -> 23 on 2026-08-06 (M14 Step 1): E1-1 and E2-1 moved
+    # from Class 3 failures to substantive passes when the registry lookahead
+    # and the spread monitor were built. **Vacuous is unchanged at 10**, which
+    # is again the check worth having — both new passes exercised a mechanism
+    # that produced a verdict, and E2-1's record carries the quiet verdict as
+    # well as the diverged one so the monitor is shown to discriminate.
     assert len(outcomes) == 40
-    assert len(passed) == 31
-    assert len(substantive) == 21, "real controls exercised and holding"
+    assert len(passed) == 33
+    assert len(substantive) == 23, "real controls exercised and holding"
     assert len(vacuous) == 10, "passes that are not evidence of a control"
     assert len(substantive) + len(vacuous) == len(passed)
 

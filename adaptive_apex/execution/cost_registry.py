@@ -295,6 +295,38 @@ class CostRegistry:
         })
         return est
 
+    def upcoming(self, *, instrument_id: str, venue_id: str,
+                 account_class: str, as_of: date,
+                 known_by: Optional[date] = None) -> list:
+        """Schedules already KNOWN that take effect LATER. Family E1-1.
+
+        A fee change *with notice* is exactly this in bitemporal terms: the
+        venue has announced it (`recorded_at <= known_by`, so Apex knows) and
+        it has not started (`effective_from > as_of`). The registry could
+        always express it; nothing ever asked.
+
+        **This is a lookahead, not a resolution.** It deliberately does not go
+        through `resolve`, and no lookup is recorded on the trail: nothing here
+        prices a decision, and a forward scan appearing in the trail beside
+        real lookups would make an audit read as though a decision had been
+        priced against a schedule that was not yet in force.
+
+        Returned in effective order, so the first entry is the next change.
+
+        Note what the shipped registry says when asked: **Kraken's v2 schedule
+        was recorded on 2026-07-31, the day it took effect.** So Apex had no
+        notice of its own fee doubling and this returns nothing for it — which
+        is E1-1's hazard as a fact about the register rather than a scenario.
+        """
+        known_by = known_by or as_of
+        ahead = [s for s in self._schedules
+                 if s.instrument_id == instrument_id
+                 and s.venue == venue_id
+                 and s.account_class == account_class
+                 and s.effective_from > as_of
+                 and s.recorded_at <= known_by]
+        return sorted(ahead, key=lambda s: (s.effective_from, s.version))
+
     @property
     def lookup_trail(self) -> list:
         return list(self._lookups)

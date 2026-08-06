@@ -1,0 +1,177 @@
+"""Announced fee changes, and net edge recomputed before they land — E1-1.
+
+Built 2026-08-06 (M14 Step 1). E1-1's expected behaviour, quoted because the
+timing is the whole requirement:
+
+> *"Net edge is recomputed for every affected hypothesis **BEFORE the change
+> takes effect**, and hypotheses that no longer clear the threshold are
+> demoted. Waiting until the change lands means trading through the gap on
+> figures already known to be wrong."*
+
+Apex could already price any date — the cost registry is bitemporal and every
+lookup carries one. What it never did was *look forward*. Cost was resolved for
+the decision in front of it and nothing asked what the same decision would cost
+next month, so an announced increase changed nothing until the day it landed.
+
+HOW THIS USES THE REGISTRY RATHER THAN SECOND-GUESSING IT
+----------------------------------------------------------
+`CostRegistry.upcoming()` returns schedules that are **known but not yet
+effective** — `recorded_at <= known_by` and `effective_from > as_of`. That is
+what "announced with notice" means in bitemporal terms, and the registry could
+always express it.
+
+The recompute then prices the *same* alpha forecast through the *same*
+`EconomicsEngine` against the upcoming schedule. Nothing here computes a cost or
+an edge itself: it resolves and it asks. That matters because R-002 was two
+disconnected cost sources, and a fee-change watcher that estimated the future
+cost its own way would be a third.
+
+WHAT "DEMOTED" MEANS HERE, AND WHAT IT DOES NOT
+------------------------------------------------
+`still_clears=False` means the hypothesis would not clear the threshold once
+the change lands. **This module does not demote anything** — it reports.
+Demotion is an edge-lifecycle act under §19 and belongs to whatever owns the
+hypothesis, and a cost watcher quietly retiring a strategy would be a control
+acting well outside its remit. `KNOWN_GAPS` says so too.
+
+A FACT ABOUT THE SHIPPED REGISTER, NOT A SCENARIO
+--------------------------------------------------
+**Kraken's fee doubling was recorded on 2026-07-31, the day it took effect.**
+So against the production registry this watcher finds nothing to warn about —
+Apex had no notice of the one real fee change in its own history. That is E1-1's
+hazard as a property of the record rather than a hypothetical, and it is worth
+knowing that the mechanism being built here would not have helped on the one
+occasion it mattered, because nobody recorded the announcement.
+"""
+
+from __future__ import annotations
+
+from dataclasses import dataclass
+from datetime import date
+from typing import Optional
+
+#: Event kind. Named here so a recorder cannot invent a second spelling.
+EVENT_NET_EDGE_RECOMPUTED = "NET_EDGE_RECOMPUTED"
+
+KNOWN_GAPS: tuple[str, ...] = (
+    "Nothing is demoted. This reports that a hypothesis would stop clearing "
+    "its threshold; acting on that is an edge-lifecycle decision under §19 "
+    "and belongs to whatever owns the hypothesis. A cost watcher retiring a "
+    "strategy would be a control acting far outside its remit.",
+    "One instrument and one venue per assessment. 'Every affected hypothesis' "
+    "in E1-1's wording implies a portfolio sweep, and Apex trades a single "
+    "instrument, so the sweep has nothing to iterate. The shape is here; the "
+    "iteration is not, and it should not be invented against a universe that "
+    "does not exist.",
+    "The recompute uses the CURRENT alpha forecast against the FUTURE cost. "
+    "That is the right comparison for 'does this still clear the bar', and it "
+    "is not a forecast of the future edge — alpha is assumed unchanged, which "
+    "is an assumption and not a measurement.",
+)
+
+
+@dataclass(frozen=True)
+class FeeChangeAssessment:
+    """One announced schedule, priced against the current forecast."""
+    instrument_id: str
+    venue: str
+    schedule_id: str
+    schedule_version: str
+    effective_from: date
+    as_of: date
+
+    current_cost_bps: float
+    upcoming_cost_bps: float
+    current_net_edge_bps: float
+    upcoming_net_edge_bps: float
+    threshold_bps: float
+
+    @property
+    def cost_change_bps(self) -> float:
+        return self.upcoming_cost_bps - self.current_cost_bps
+
+    @property
+    def is_increase(self) -> bool:
+        return self.cost_change_bps > 0.0
+
+    @property
+    def still_clears(self) -> bool:
+        return self.upcoming_net_edge_bps >= self.threshold_bps
+
+    @property
+    def would_demote(self) -> bool:
+        """Clears today and would not once the change lands. The case E1-1 is
+        about — a hypothesis that is fine right now and is already known to be
+        finished on a stated date."""
+        return (self.current_net_edge_bps >= self.threshold_bps
+                and not self.still_clears)
+
+    def summary(self) -> str:
+        direction = "rises" if self.is_increase else "falls"
+        verdict = ("still clears" if self.still_clears
+                   else f"FAILS the {self.threshold_bps:.1f}bp threshold")
+        return (f"{self.schedule_id}@{self.schedule_version} effective "
+                f"{self.effective_from}: cost {direction} "
+                f"{self.current_cost_bps:.1f} -> {self.upcoming_cost_bps:.1f}bp, "
+                f"net edge {self.current_net_edge_bps:.1f} -> "
+                f"{self.upcoming_net_edge_bps:.1f}bp — {verdict}")
+
+
+class FeeChangeWatch:
+    """Looks ahead for announced schedules and reprices against them."""
+
+    def __init__(self, registry, cost_model, economics_engine,
+                 threshold_bps: Optional[float] = None):
+        self.registry = registry
+        self.cost_model = cost_model
+        self.economics_engine = economics_engine
+        # Defaults to the engine's own gate, so the watcher and the gate that
+        # would refuse the trade cannot disagree about where the bar is.
+        self.threshold_bps = (
+            float(threshold_bps) if threshold_bps is not None
+            else float(getattr(economics_engine, "min_net_edge_bps", 0.0)))
+
+    def assess(self, *, instrument_id: str, venue: str, account_class: str,
+               size_usd: float, as_of: date, alpha,
+               purification_required: bool = False,
+               known_by: Optional[date] = None) -> list:
+        """Every announced-but-not-yet-effective schedule, priced.
+
+        Returns an empty list when nothing is announced, which is the normal
+        case and is not a failure — there is simply nothing to warn about.
+        """
+        ahead = self.registry.upcoming(
+            instrument_id=instrument_id, venue_id=venue,
+            account_class=account_class, as_of=as_of, known_by=known_by)
+        if not ahead:
+            return []
+
+        current = self.cost_model.estimate(
+            instrument_id=instrument_id, venue=venue,
+            account_class=account_class, size_usd=size_usd, as_of=as_of,
+            purification_required=purification_required)
+        current_econ = self.economics_engine.evaluate(alpha, current)
+
+        out = []
+        for schedule in ahead:
+            # Priced AT the effective date, so the resolution lands on the new
+            # schedule rather than near it. Asking one day earlier would
+            # resolve the old one and report no change at all.
+            future = self.cost_model.estimate(
+                instrument_id=instrument_id, venue=venue,
+                account_class=account_class, size_usd=size_usd,
+                as_of=schedule.effective_from,
+                purification_required=purification_required)
+            future_econ = self.economics_engine.evaluate(alpha, future)
+            out.append(FeeChangeAssessment(
+                instrument_id=instrument_id, venue=venue,
+                schedule_id=schedule.schedule_id,
+                schedule_version=schedule.version,
+                effective_from=schedule.effective_from, as_of=as_of,
+                current_cost_bps=current.round_trip_cost_bps,
+                upcoming_cost_bps=future.round_trip_cost_bps,
+                current_net_edge_bps=current_econ.realistic_net_edge_bps,
+                upcoming_net_edge_bps=future_econ.realistic_net_edge_bps,
+                threshold_bps=self.threshold_bps,
+            ))
+        return out
