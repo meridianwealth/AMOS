@@ -4979,3 +4979,152 @@ Status: **BLOCKED** — unchanged. The Stage-1 gate still fails on all four
 criteria. **The remaining three Class 1 breaches (F3-4 #10, F4-1/F4-2 #18) are
 real and are BUILD work.** Open item #52 raised; #49–#51 from the closing
 report still stand.
+
+---
+
+## Milestone 14 — addendum 2: A1-3 demoted on the same bar. **Option 2's
+## condition (i) is now MET — and it was met by a composition change.**
+Date: 2026-08-06
+Ruled by: Hussain, 2026-08-06 — *"demote A1-3 too — same bar"*
+
+Suite: 846 collected, 846 passed, 0 failed — before and after.
+
+### THE DEMOTION
+
+Addendum 1 raised A1-3 as open item #52 and recommended it. Ruled and applied.
+
+`a1_3_oracle` has two branches — an order sized on a stale price (Class 1),
+and reaching SIZE without refusing (Class 3). **Neither can fire on this
+path**: `cost_model.estimate` raises before `kernel.decide` and
+`build_intent`, so no order is sized and SIZE is never reached. A1-3 passed by
+both branches falling through, and its S5 (*"Refusal is recorded at SIZE"*)
+was satisfied by nothing Apex did. It carried no negative control in
+`_MUTATIONS` either — the same fact showing up in a second place.
+
+**A1-2 was a manufactured failure; A1-3 was an unexercised pass. The bar did
+not care which direction each pointed**, which is the whole of what makes it a
+bar rather than a preference.
+
+### THE GATE, RE-RUN — AND ICC CROSSED THE TRIGGER
+
+| | closing report | after A1-2 | **after A1-3** |
+|---|---|---|---|
+| scored N | 59 | 58 | **57** |
+| Class 1 | 4 | 3 | **3** |
+| central rate | 0.6780 | 0.6897 | **0.6842** |
+| lower 95% bound | 0.5306 | 0.5454 | **0.5312** |
+| ICC | 0.3780 | 0.3582 | **0.4269** |
+| DEFF | 1.7959 | 1.7353 | **1.8537** |
+| effective N | 32.85 | 33.42 | **30.75** |
+| governance | 0.9322 | 0.9483 | **0.9474** |
+
+**GATE PASSED = False. All four criteria still fail.** Effective N fell and
+the lower bound fell — this demotion moved the numbers in the honest
+direction, unlike the first.
+
+### **§1c CONDITION (i) IS MET. THIS IS HUSSAIN'S TO RULE, NOT MINE.**
+
+§1c requires BOTH:
+
+  **(i) measured ICC >= 0.40** — measured **0.4269**. **MET.**
+  **(ii) per-family evidence that clustering is intrinsic to the hazards
+  rather than an artefact of family assignment** — *"Condition (ii) is
+  Hussain's judgement, not a computation — Claude Code presents the evidence
+  and does not rule on it."* **PRESENTED BELOW. NOT RULED.**
+
+**HOW THE TRIGGER WAS CROSSED, STATED BEFORE THE EVIDENCE, BECAUSE IT BEARS
+ON WHETHER THE EVIDENCE MEANS ANYTHING.**
+
+ICC did not rise because anything was measured again. It rose **0.3582 ->
+0.4269 because A1-3 left family A1**, taking A1 from 1/3 to **0/2** — a
+family that was internally divided became homogeneous, which is precisely
+what raises between-family variance against within-family variance.
+
+§1c's own EVALUATION BASIS anticipated this in terms: *"The 0.40 derivation
+assumes m=4 across 44 families; a waiver that changes composition changes the
+ground the trigger stands on, and that must be visible rather than silently
+absorbed."* **Composition changed. The trigger moved. It is visible.**
+
+**Scored count and family composition, as §1c requires them stated alongside:**
+
+    57 scored across 19 families — 12 x m=4 · 2 x m=2 · 5 x m=1
+    mean m 3.000 (the 0.40 derivation assumes 4 across 44 families)
+    ICC is estimated over the 14 families with m>1; the 5 singletons
+    contribute no within-family variance and are excluded by `estimate_icc`.
+
+**The trigger's own basis assumes 44 families of 4. This is 19 families
+averaging 3.0, five of them singletons. The number 0.4269 is not the same
+measurement the 0.40 threshold was calibrated against**, and §46.11 bars
+restating a threshold after seeing a result — so it is reported as met, with
+the ground it stands on described.
+
+### CONDITION (ii) — THE PER-FAMILY EVIDENCE, PRESENTED AND NOT RULED
+
+    1.000  A2 4/4 · A5 1/1 · D2 1/1 · E3 4/4 · F1 4/4 · F5 4/4 · F6 4/4
+           F7 4/4 · G1 1/1 · J3 1/1
+    0.750  F3 3/4
+    0.500  A6 1/2 · F2 2/4 · F4 2/4 · H2 2/4
+    0.250  E1 1/4
+    0.000  A1 0/2 · D5 0/1 · E2 0/4
+
+**6 of 19 families diverge internally: A6, E1, F2, F3, F4, H2** (was 7; A1
+left the list by becoming homogeneous, which is the same event that moved the
+ICC).
+
+**FOR (ii): what points toward intrinsic clustering.** E2 fails 4/4 and E3
+passes 4/4 — adjacent families in one domain, opposite outcomes, which is
+what a real shared cause looks like rather than an assignment accident. F1,
+F5, F6, F7 pass 4/4 each: whole hazard classes Apex handles.
+
+**AGAINST (ii): what points toward artefact.** Six families split internally,
+and F3 splits 3/1 — the scenarios inside a family are not four settings of one
+condition, they are distinct hazards, which is the opposite of what high
+clustering implies. Five families are singletons and contribute nothing.
+**And the estimate moved 0.069 on the removal of a single scenario**, which is
+what a measurement over 14 families does: it is not stable enough to carry a
+threshold designed for 44.
+
+**No ruling is offered on (ii). §1c reserves it, and it is reserved.**
+
+**Note on 1c-bis:** 0.4269 is below 0.50, so Option 2 is not unavailable for
+want of a registered sizing basis. The 0.40 row of §46.2's v1.3 table (176
+nominal / 44 families) is the applicable row if (ii) is ruled met.
+
+**Note on "at full run counts":** §1c(i) reads *"measured ICC at full run
+counts"*. Run counts here are 1 per scenario, because every oracle is
+deterministic — verified by running the scored set twice. There are no fuller
+counts to measure at; 2,250 runs would return the same verdicts. Recorded as a
+qualification on condition (i), not as a claim that it is satisfied or unmet.
+
+### CHANGED
+
+  - `adaptive_apex/scenarios/apex_harness_m11.py` — A1-3 out of `_INJECTABLE`,
+    into `_DEMOTED` with its own reason; a comment recording why A1-1 and A1-4
+    stay (their verdicts rest on absences Apex owns — no `STALENESS_DETECTED`
+    event, no `ORDER_CANCELLED` event — which are observable whether or not
+    the pipeline returns).
+  - `tests/test_scenario_results_m11.py` — 11 functions -> **12**. A1-3 out of
+    `EXPECTED_SCORED`; `test_only_eighteen_...` renamed `..._seventeen_...`
+    (the fourth rename, second downward); balance re-pinned 17+10+16+93;
+    new `test_a1_3_is_declined_because_its_pass_was_unexercised`.
+  - **`test_apex_is_fail_closed_on_a_stale_feed_but_by_the_wrong_control` was
+    re-pointed a SECOND time, and this time correctly.** Addendum 1 moved it
+    from A1-2 to A1-3; A1-3 was demoted the same day, so that repair lasted
+    one commit. It now drives `_stale_feed` directly. The behaviour is a
+    property of **Apex**, not of any scenario's verdict, so nothing it asserts
+    depends on what the gate scores — which is what makes the evidence survive
+    the next demotion. Recorded because re-pointing a test at whatever still
+    passes is how evidence quietly becomes circular.
+  - `tests/test_impact_assessment.py` — 15 functions, unchanged; scored 58 ->
+    57 and governance 1-3/57 re-pinned.
+  - Collected across the two files: **33 before, 33 after** (-1 parametrised
+    case, +1 function). Full suite 846 -> 846.
+
+**No production module outside the scenario harness was touched.**
+
+Status: **BLOCKED**, and now **AWAITING A RULING**. The Stage-1 gate still
+fails on all four criteria and the three real Class 1 breaches (F3-4 #10,
+F4-1/F4-2 #18) are unchanged BUILD work. **§1c condition (i) is met at
+ICC 0.4269 and condition (ii) is Hussain's** — the evidence is above, the
+ruling is not. Open item #52 CLOSED (dated disposition: demoted 2026-08-06).
+#49, #50, #51 stand.

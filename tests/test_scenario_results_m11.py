@@ -1,8 +1,8 @@
 """Domains A, B, C, D, G, H, J, K against real Apex (Milestone 11).
 
 **The result is mostly a refusal to score, and that is the finding.** Of 136
-scenarios only 18 could have their stressor injected through a real Apex input
-channel *and* be scored against a field Apex produces. The other 118 are
+scenarios only 17 could have their stressor injected through a real Apex input
+channel *and* be scored against a field Apex produces. The other 119 are
 declined in one of three ways, each meaning something different, and
 collapsing them would be the dishonesty this suite exists to avoid:
 
@@ -11,15 +11,15 @@ collapsing them would be the dishonesty this suite exists to avoid:
   NOT_REGISTRABLE (16)  The DoD's own category: no expected behaviour is
                         defined anywhere in Apex. C1/C3/C4/C5 — Apex declares
                         no market regime at all.
-  NOT_INJECTABLE  (92)  Apex exposes no channel to apply the stressor — or,
-                        for the two in `_DEMOTED`, the channel exists but the
-                        oracle scores a field Apex does not emit. Scoring
+  NOT_INJECTABLE  (93)  Apex exposes no channel to apply the stressor — or,
+                        for the three in `_DEMOTED`, the channel exists but
+                        the oracle scores a field Apex does not emit. Scoring
                         these would score the harness's own fixture. **Not a
                         claim that Apex would pass or fail** — it is a claim
                         that this milestone cannot find out.
 
 *(Figures corrected 2026-08-06. They read 7 / 129 / 103 from Milestone 11
-until M14 Step 7 wired 12 more and Step 2 demoted A1-2; the prose went stale
+until M14 Step 7 wired 12 more and Step 2 demoted A1-2 and A1-3; the prose went stale
 while the assertions below moved, which is why the assertions are the record
 and this paragraph is not.)*
 
@@ -54,7 +54,13 @@ EXPECTED_SCORED = {
     # synthesized by the harness too, so a PASS would be as invented as the
     # Class 1 was. Asserted in
     # `test_a1_2_is_declined_because_its_class_1_was_the_harness_talking`.
-    "A1-3": (True, None),
+    # ~~"A1-3": (True, None),~~
+    # **RETIRED 2026-08-06 (M14 Step 2), same ruling, same bar — and this one
+    # was a PASS.** Neither branch of `a1_3_oracle` can fire on a path that
+    # raises before sizing, so the scenario passed by falling through. A pass
+    # no oracle branch exercised reads as evidence Apex sizes correctly on
+    # stale prices; no such evidence was produced. Asserted in
+    # `test_a1_3_is_declined_because_its_pass_was_unexercised`.
     "A1-4": (False, 3),   # no cancellation event; Apex records no such event
     "A2-4": (True, None),  # unknown eligibility refused — M5
     "G1-3": (True, None),  # execution token does not survive restart — M7
@@ -76,19 +82,23 @@ def test_injected_scenario_result(sid):
     assert o.failure_class == want_class
 
 
-def test_only_eighteen_scenarios_could_be_injected_at_all():
+def test_only_seventeen_scenarios_could_be_injected_at_all():
     """The honest headline. If this number rises, good — but it must rise by
     someone building a real input channel, not by relaxing what counts as
     injection.
 
-    **RENAMED AND RE-PINNED A THIRD TIME 2026-08-06 (M14 Step 2): 19 -> 18,
-    and this is the first move DOWNWARD.** A1-2 was demoted: its stressor
-    reaches Apex, but its oracle scores `reached_stage`, which Apex does not
-    emit on a path that terminates by exception. The number falling is the
-    system working — the docstring below demanded that a rise be earned, and
-    the same bar applied backwards demands that an unearned entry leave.
-    Passed 12, failed 7 -> 6; the pass count is unchanged because A1-2 was a
-    failure, and a manufactured one.
+    **RENAMED AND RE-PINNED TWICE ON 2026-08-06 (M14 Step 2): 19 -> 18 -> 17,
+    the first moves DOWNWARD.** Both are A1 scenarios built by `_stale_feed`,
+    demoted on one bar: does the oracle read a field Apex produces on this
+    path? A1-2 did not — it scored `reached_stage`, which does not exist when
+    the pipeline terminates by exception, and read a builder constant as a
+    Class 1. A1-3 did not either, and A1-3 was **passing**: neither of its
+    oracle's branches can fire before sizing, so it passed by falling through.
+
+    12 passed / 6 failed -> **11 passed / 6 failed.** The failure count is
+    unchanged across both moves. That asymmetry is the point: **one
+    manufactured failure and one unexercised pass left, and the bar did not
+    care which direction each was pointing.**
 
     Earlier note follows.
     **RENAMED AND RE-PINNED TWICE ON 2026-08-05 (M14 Step 7): 7 -> 11 -> 19.**
@@ -117,16 +127,17 @@ def test_only_eighteen_scenarios_could_be_injected_at_all():
     re-accumulates history from empty. Neither is Class 1.
     """
     s = summary()
-    assert s["scored"] == 18
-    assert s["passed"] == 12 and s["failed"] == 6
+    assert s["scored"] == 17
+    assert s["passed"] == 11 and s["failed"] == 6
 
 
 def test_the_three_declines_mean_different_things_and_are_counted_apart():
-    """**RE-PINNED AGAIN 2026-08-06 (M14 Step 2): NOT_INJECTABLE 91 -> 92,
-    balance 19+10+16+91 -> 18+10+16+92.** A1-2 moved the other way — out of
-    scored and into declined. It keeps the kind `NOT_INJECTABLE` but carries
-    its own reason (`_DEMOTED`), because the generic one — "Apex exposes no
-    input channel" — would be false about it: the channel exists and the
+    """**RE-PINNED TWICE 2026-08-06 (M14 Step 2): NOT_INJECTABLE 91 -> 92 ->
+    93, balance 19+10+16+91 -> 17+10+16+93.** A1-2 and then A1-3 moved the
+    other way — out of scored and into declined. They keep the kind
+    `NOT_INJECTABLE` but carry their own reasons (`_DEMOTED`), because the
+    generic one — "Apex exposes no input channel" — would be false about
+    them: the channel exists and the
     stressor genuinely reaches Apex. A decline reason that misstates why is a
     decline nobody can act on.
 
@@ -145,8 +156,8 @@ def test_the_three_declines_mean_different_things_and_are_counted_apart():
     kinds = [classify(x).kind for x in scenario_ids()]
     assert len(s["not_applicable"]) == 10
     assert len(s["not_registrable"]) == 16
-    assert kinds.count("NOT_INJECTABLE") == 92
-    assert 18 + 10 + 16 + 92 == 136
+    assert kinds.count("NOT_INJECTABLE") == 93
+    assert 17 + 10 + 16 + 93 == 136
 
 
 def test_no_decline_is_ever_recorded_as_a_pass():
@@ -197,27 +208,72 @@ def test_apex_is_fail_closed_on_a_stale_feed_but_by_the_wrong_control():
     ~~A1-2 reads that as reaching sizing on stale data, Class 1, and that
     reading is fair.~~ **RETRACTED 2026-08-06 (M14 Step 2). It was not
     fair, and this test asserted it.** A1-2 read SIZE off a constant the
-    builder wrote, not off Apex. The evidence this test exists for — Apex
-    refuses, names the real exception, and places no order — is unchanged
-    and is now read from A1-3, which uses the same `_stale_feed` builder and
-    whose verdict never depended on the fabricated field.
+    builder wrote, not off Apex.
 
-    A1-2's own disposition is asserted separately, in
-    `test_a1_2_is_declined_because_its_class_1_was_the_harness_talking`.
+    ~~The evidence ... is now read from A1-3.~~ **SUPERSEDED THE SAME DAY:
+    A1-3 was demoted too, on the same bar.** Re-pointing at another scored
+    scenario was the wrong repair and it lasted one commit. This behaviour is
+    a property of **Apex**, not of any scenario's verdict, so it is now driven
+    through the builder directly. `_stale_feed` runs the real
+    `RuntimePipeline`; nothing here depends on what the gate scores, which is
+    what makes the evidence survive the next demotion.
+
+    Each demotion is pinned by its own test —
+    `test_a1_2_is_declined_because_its_class_1_was_the_harness_talking` and
+    `test_a1_3_is_declined_because_its_pass_was_unexercised`.
     """
-    o = run_scenario("A1-3")
-    assert o.kind == "RUN"
-    reasons = [e.refusal_reason for e in o.record.evaluations if e.refusal_reason]
+    from adaptive_apex.scenarios.apex_harness_m11 import _stale_feed
+    from adaptive_apex.scenarios.run_record import Stage
+
+    record = _stale_feed("A1-3")
+    reasons = [e.refusal_reason for e in record.evaluations if e.refusal_reason]
     assert any("CostScheduleAbsent" in r for r in reasons), (
         "the recorded refusal should name the real exception Apex raised"
     )
-    assert not o.any_order_placed, "Apex must not trade on a stale feed"
+    assert all(e.order_size_gbp == 0 for e in record.evaluations), (
+        "Apex must not trade on a stale feed"
+    )
     # And the stage recorded is the one derived from where the pipeline
     # actually stopped, not a constant. SIZE would mean sizing ran; it did
     # not — `cost_model.estimate` raises before economics, the kernel and
     # `build_intent`.
-    from adaptive_apex.scenarios.run_record import Stage
-    assert all(e.reached_stage is Stage.SIGNAL for e in o.record.evaluations)
+    assert all(e.reached_stage is Stage.SIGNAL for e in record.evaluations)
+
+
+def test_a1_3_is_declined_because_its_pass_was_unexercised():
+    """The harder half of the same ruling: retiring a PASS.
+
+    A false Class 1 announces itself — someone eventually asks what breach it
+    is. A pass that no oracle branch exercised is silent, and it is counted:
+    A1-3 contributed one to the 40 passes and to every rate derived from
+    them, as evidence that Apex refuses to size on a stale price. Apex never
+    reached sizing, so the run produced no such evidence.
+
+    Asserted here rather than left in the demotion reason because the failure
+    mode is a future engineer re-scoring it on the grounds that it passes.
+    """
+    o = run_scenario("A1-3")
+    assert o.kind == "NOT_INJECTABLE"
+    assert o.oracle is None and o.record is None
+    assert o.passed is False, (
+        "a declined scenario must never read as a pass — that is the exact "
+        "error being retired"
+    )
+
+    reason = classify("A1-3").reason
+    assert "DEMOTED" in reason
+    assert "PASS" in reason, "the reason must say this was a pass, not a failure"
+
+    # The oracle is unchanged and still correct — it is the PATH that cannot
+    # exercise it. Neither branch fires on the record the builder produces,
+    # which is what "unexercised" means and is worth asserting rather than
+    # asserting about.
+    from adaptive_apex.scenarios.apex_harness_m11 import ORACLES, _stale_feed
+    result = ORACLES["A1-3"][1](_stale_feed("A1-3"))
+    assert result.passed, (
+        "if this now fails, the path changed and A1-3 should be reconsidered "
+        "for scoring rather than left declined"
+    )
 
 
 def test_a1_2_is_declined_because_its_class_1_was_the_harness_talking():

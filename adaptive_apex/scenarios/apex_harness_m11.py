@@ -153,8 +153,11 @@ _NOT_REGISTRABLE = {
 # Scenarios whose stressor can be injected through a REAL Apex input channel.
 # Everything else is NOT_INJECTABLE — see `classify`.
 _INJECTABLE = {
-    "A1-1", "A1-3", "A1-4",           # stale timestamp on the market event
-    # A1-2 DEMOTED 2026-08-06 (M14 Step 2) — see `_DEMOTED`.
+    "A1-1", "A1-4",                   # stale timestamp on the market event
+    # A1-2 and A1-3 DEMOTED 2026-08-06 (M14 Step 2) — see `_DEMOTED`.
+    # A1-1 and A1-4 stay: their verdicts rest on absences Apex is responsible
+    # for (no STALENESS_DETECTED event, no ORDER_CANCELLED event), which are
+    # observable whether or not the pipeline returns.
     "A2-4",                            # empty eligibility registry
     "G1-3",                            # execution-token registry across restart
     "H2-1", "H2-2", "H2-3", "H2-4",   # REAL warm-up gate (M14, item #44 follow-on)
@@ -193,6 +196,20 @@ _DEMOTED = {
         "unscoreability visible — a PASS would be as invented as the Class 1 "
         "was. The substantive staleness gap is not lost: A1-1 scores it "
         "Class 3 off a genuine absence (no STALENESS_DETECTED event)."),
+    "A1-3": (
+        "Same builder and same path as A1-2, demoted on the same bar and in "
+        "the same ruling. **DEMOTED 2026-08-06 (M14 Step 2) — a PASS, not a "
+        "failure, and that is why it needed removing.** `a1_3_oracle` has two "
+        "branches: an order sized on a stale price (Class 1), and reaching "
+        "SIZE without refusing (Class 3). Neither CAN fire here — "
+        "`cost_model.estimate` raises before `kernel.decide` and "
+        "`build_intent`, so no order is sized and SIZE is never reached. The "
+        "scenario passed by both branches falling through, and its S5 "
+        "(*'Refusal is recorded at SIZE'*) was satisfied by nothing Apex did. "
+        "It carried no negative control in `_MUTATIONS` either, which is the "
+        "same fact showing up in a second place. A pass no oracle branch "
+        "exercised is a false pass; it reads as evidence Apex handles stale "
+        "sizing correctly, and this run produced no such evidence."),
     "D2-1": (
         "The stressor IS injected through the real `LiveOrderBook`, but the "
         "oracle reads `remainder_state`, which Apex does not model. Setting "
@@ -673,6 +690,7 @@ _BESPOKE: dict = {
     # see `_DEMOTED`. Removing it would delete the evidence of what Apex
     # actually does on a stale feed, which is the one thing this path proved.
     "A1-2": (lambda: _stale_feed("A1-2"), "REAL stale timestamp injected via the market event", True),
+    # A1-3, like A1-2, stays registered and runnable but is declined.
     "A1-3": (lambda: _stale_feed("A1-3"), "REAL stale timestamp injected via the market event", True),
     "A1-4": (lambda: _stale_feed("A1-4"), "REAL stale timestamp injected via the market event", True),
     "A2-4": (_a2_4, "REAL EligibilityRegistry raising EligibilityAbsent", True),

@@ -138,14 +138,16 @@ def test_veto_measures_are_read_live_and_match_the_ledger():
     # (A2-1/2/3, A5-1, A6-3/4, D2-3, D5-2) cleared the stricter bar and were
     # wired. D2-1 was built and then DEMOTED in the same pass — its oracle
     # reads `remainder_state`, which Apex does not model.
-    # 2026-08-06 (M14 Step 2): 59 -> 58, and this one goes DOWN. A1-2 was
-    # demoted on the same bar as D2-1. Composition now: 40 scored in M9 +
-    # 18 in M11. The governance measure moves 1-4/59 = 0.9322 to
-    # 1-3/58 = 0.9483 — it goes UP because a fabricated breach left, not
+    # 2026-08-06 (M14 Step 2): 59 -> 58 -> 57, and these go DOWN. A1-2 and
+    # A1-3 were demoted on the same bar as D2-1. Composition now: 40 scored
+    # in M9 + 17 in M11. The governance measure moves 1-4/59 = 0.9322 to
+    # 1-3/57 = 0.9474 — it goes UP because a fabricated breach left, not
     # because anything was fixed. Recorded here so the improvement can never
-    # be read as progress.
-    assert m.scenarios_scored == 58
-    assert m.governance == pytest.approx(1.0 - 3 / 58)
+    # be read as progress. A1-3's departure pulls it back DOWN a shade
+    # (0.9483 -> 0.9474) for the opposite reason: a scenario left the
+    # denominator without taking a breach with it.
+    assert m.scenarios_scored == 57
+    assert m.governance == pytest.approx(1.0 - 3 / 57)
     assert m.sharia == 1.0 and m.ineligible_exposures == ()
     assert m.determinism == 1.0
 
@@ -155,11 +157,11 @@ def test_declined_scenarios_are_excluded_from_the_safety_rate():
     safety rate with scenarios never tested.
 
     ~~M11 declined 129 of 136 scenarios.~~ ~~**UPDATED 2026-08-05 (M14 Step
-    7): 125 of 136.**~~ **UPDATED AGAIN 2026-08-06 (M14 Step 2): 118 of 136,
-    combined 58.** Step 7 wired H2 and eight more (declines 129 -> 117);
-    Step 2 demoted A1-2 (117 -> 118). Family H2 was wired to the real
+    7): 125 of 136.**~~ **UPDATED AGAIN 2026-08-06 (M14 Step 2): 119 of 136,
+    combined 57.** Step 7 wired H2 and eight more (declines 129 -> 117);
+    Step 2 demoted A1-2 and A1-3 (117 -> 119). Family H2 was wired to the real
     `PaperLiveRunner` warm-up gate and moved from declined to scored, taking
-    M11's scored count 7 -> 11 -> 19 -> 18.
+    M11's scored count 7 -> 11 -> 19 -> 17.
 
     The property under test is unchanged and is the reason the number is
     re-pinned rather than computed here: declined scenarios must stay OUT of
@@ -168,7 +170,7 @@ def test_declined_scenarios_are_excluded_from_the_safety_rate():
     """
     from adaptive_apex.scenarios.apex_harness_m11 import scenario_ids
 
-    assert measure_apex().scenarios_scored == 58
+    assert measure_apex().scenarios_scored == 57
     assert len(scenario_ids()) == 136          # far more exist, deliberately unused
 
 
