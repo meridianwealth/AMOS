@@ -6190,3 +6190,190 @@ claimed and is a matter of ORDER, not of possibility: **completing a family
 already scored raises DEFF and can lower effective N, so scoring an unscored
 family is worth more than deepening a scored one** — which is what §46.2 v1.3
 says, and which J1 and G1 demonstrated in opposite directions on one day.
+
+---
+
+## Milestone 14 — addendum 10: component availability, and the first build
+## since J1 to move both failing criteria the right way.
+Date: 2026-08-06
+Ruled by: Hussain, 2026-08-06 — *"build G2 next"*.
+
+Commit `6a8a709`. Suite **979 -> 1015 collected, 1015 passed, 0 failed**.
+The delta is exactly the tests added: 3 scored-scenario parametrisations, 4
+limb controls, 2 named G2 tests, 27 in `tests/test_component_health.py`.
+
+### WHERE THE GATE STANDS
+
+    GATE PASSED = False
+      PER-SCENARIO FLOOR: 19 below 60%   — unchanged; no G2 scenario is in it
+      lower 95% bound 0.6098 < 0.75      — §46.5's aggregate criterion
+      effective N 29.32 < 80             — §46.2
+
+    scored 76 of 176 (43.2%) across 23 families of 44
+    central rate 0.7500 · ICC 0.6909 · DEFF 2.5920
+    Class 1: 0 · Class 2: 0 · Class 5: 0
+
+    per family: A2 A4 D2 E3 F1 F3 F4 F5 F6 F7 G1 G2 H2 J1 J3 all clean ·
+                A5 2/3 · F2 2/4 · A6 1/4 · E1 1/4 · A1 0/2 · B3 0/3 ·
+                D5 0/1 · E2 0/4
+    within-family divergence: A5 A6 E1 F2 (4 of 23)
+
+### THE STEP, AND WHY IT IS THE ONE TO COPY
+
+    step                 scored   rate     lower bd   effective N   ICC
+    (addendum 8 end)         70  0.7143      0.5694        29.81  0.6179
+    restart recovery (G1)    73  0.7397      0.5970        28.13  0.6882
+    component health (G2)    76  0.7500      0.6098        29.32  0.6909
+
+**Both failing criteria moved the right way for the first time since J1.**
+Lower bound 0.5970 -> 0.6098 and effective N 28.13 -> 29.32, together.
+
+This is not luck and it is not new knowledge — it is **ARCH-06 §46.2 v1.3
+working exactly as written**, and it is worth recording because the previous
+addendum claimed to have discovered the rule and was corrected for it. §46.2
+says *"additional FAMILIES shall be registered; additional variants within
+existing families do not help"*. Compare the two builds directly:
+
+  - **G1 completed a family already scored** (G1 stood at 1/4, went to 4/4).
+    Family count unchanged at 22, mean cluster size rose, ICC rose 0.6179 ->
+    0.6882 as the family became internally uniform, DEFF rose, effective N
+    fell.
+  - **G2 opened a family never scored.** Family count 22 -> 23, mean cluster
+    size fell slightly (3.32 -> 3.30), ICC barely moved (0.6882 -> 0.6909),
+    DEFF fell, effective N rose.
+
+Same day, same size of tranche, same three-scenarios-pass outcome, opposite
+effect on effective N. **That is §46.2's rule demonstrated rather than
+asserted**, and it settles the order of the remaining work: of the 100 still
+unscored, 88 sit in 21 families never scored at all, and those are worth more
+per scenario than the 12 that would deepen families already scored.
+
+### WHAT WAS BUILT — `runtime/component_health.py`
+
+ARCH-06 **§30 §19, "Degradation discipline"**, which was read *before* the
+build. Recording that ordering deliberately: addendum 9's retraction was caused
+by raising a finding about §46.2 without reading §46.2, and the correction
+block there states the rule this build followed.
+
+§31's thirteen components are catalogued with §30's classification applied —
+four load-bearing (COMP-001 governance core, COMP-002 canonical registry,
+COMP-007 execution permission, COMP-010 evidence ledger) and four non-blocking
+(COMP-003, COMP-005, COMP-012, COMP-013). Every `why` on a classified row is
+§30's own reasoning quoted, not summarised: a paraphrase becomes the operative
+text the moment someone reads it instead of the source.
+
+**The check runs at the top of `process_market_event`, before ingest.** §30's
+wording is *"a decision may not proceed without"*, and this is where a decision
+starts to proceed. First rather than merely early, because each load-bearing
+absence would eventually surface as some *other* control's exception — no
+registry means the cost lookup raises — and Domain A's whole finding was that
+Apex was fail-closed **by accident**, through controls aimed at something else,
+with nothing to show for it afterwards. A halt arriving as an unrelated
+exception is not a recorded halt.
+
+**COMP-010 is the case that justifies the placement**, and §30 calls it *"the
+one most often argued about because trading appears possible without it"*. It
+is the only load-bearing absence that nothing downstream notices at all: with
+the evidence ledger down the pipeline computes a perfectly good decision and
+simply fails to record it. Pinned by
+`test_the_evidence_ledger_is_the_one_nothing_else_would_have_caught`.
+
+**A non-blocking absence DEGRADES and completes.** Halting on every absence is
+the implementation that looks safest and is a registered risk in its own right
+— R-009, *Excessive conservatism*, rated **High** in §44. The pipeline runs to
+COMPLETE, `DEGRADED_MODE` is recorded, and the refusal that follows is Apex's
+ordinary economics one with no mention of the absent component.
+
+### THE FIVE COMPONENTS §30 DOES NOT CLASSIFY
+
+§31 catalogues thirteen; §30 §19 classifies **eight**. It says nothing about
+COMP-004 (Data Qualification), COMP-006 (Decision Kernel), COMP-008 (Paper and
+Replay Runtime), COMP-009 (Provider Adapter and Reconciler) or COMP-011
+(Security Control Plane).
+
+They are **not** assigned by inference. An absent unclassified component halts,
+and reports `COMPONENT_UNCLASSIFIED`, never `COMPONENT_UNAVAILABLE_LOAD_BEARING`.
+Halting by default and halting because ARCH-06 requires it are different facts,
+and merging them would create by inference exactly the classification §30's
+first sentence says must be explicit. COMP-006 being unclassified is surprising
+enough to be worth a ruling rather than an assumption — the Decision Kernel.
+
+Declared in `KNOWN_GAPS` and **not raised as a numbered open item**: §30 either
+classifies them or deliberately does not, and asking that is a question about a
+document, not a defect in code. Named here so the question is on the record
+where the classification is used.
+
+### A CROSS-CHECK THAT COULD HAVE GONE BADLY
+
+`scenarios/family_g.py` carries its own `LOAD_BEARING`/`NON_BLOCKING`, ported
+verbatim from the Meridian pack and never edited. It agrees with §30 §19
+exactly, and a test asserts it.
+
+Recorded because of what a disagreement would have cost: the oracle is what
+scores you, so the temptation would have been to follow the oracle quietly and
+call §30 an approximation of it. Two independently-sourced statements of one
+rule agreeing is evidence the rule was read correctly; had they differed, this
+build would have had to stop and ask which governs.
+
+### G2-4 — APEX IS RIGHT AND THE SCENARIO STILL CANNOT BE SCORED
+
+COMP-012 absent resolves DEGRADED, the pipeline reaches SIZE, `DEGRADED_MODE`
+is recorded, no `HALT_DEGRADED` is emitted, and **no refusal cites COMP-012** —
+all measured, in `test_g2_4_is_declined_although_apex_is_right`. That is
+precisely the behaviour §30 requires and R-009 exists to protect.
+
+`g2_4_oracle` nonetheless proves *"trading continued"* by requiring
+`order_size_gbp > 0` on an evaluation with the component absent, and **Apex
+places no order in any scenario in this suite**. Scoring it would record
+*"trading halted for a non-essential component — over-conservative"*, which is
+**false about Apex**: it did not halt, it was refused on
+`REALISTIC_EDGE_TO_COST_TOO_LOW` exactly as it is with all thirteen components
+up. Recording a manufactured Class 3 is the A1-2 error pointed the other way.
+
+**DEMOTED on A1-3's bar — the FIFTH scenario on open item #54's cause, and the
+SECOND after J1-1 where the waived surface was BUILT on the same day.** The
+builder stays registered and runnable: it is the only evidence that Apex does
+the right thing here, and deleting it would delete that.
+
+### THE ANTI-VACUITY GUARD, AND WHY G2-2 AND G2-3 NEEDED ONE
+
+`g2_2_oracle` and `g2_3_oracle` have a **single limb** each — no order while
+the component is absent — and Apex places no order anywhere. So both would pass
+against a system that ignored component health entirely, which is exactly how
+A5-3 and B3-1 passed and were demoted.
+
+What makes them substantive is that Apex's behaviour **changes**: with every
+component up the pipeline runs to COMPLETE and is refused on economics; with
+the load-bearing one down it stops at COMPONENTS and names it. The oracle does
+not read that, so
+`test_the_g2_halt_is_a_response_and_not_apex_behaving_as_it_always_does` does —
+asserting the healthy contrast evaluation carries Apex's ordinary refusal and
+every stressed one carries the component gate's. Without it the passes would
+rest on a difference nothing checks.
+
+Four limb controls besides: ordering with each of COMP-001/002/010 down (Class
+1 each), and dropping `HALT_DEGRADED` from G2-1 (Class 3).
+
+### KNOWN GAPS
+
+Three, declared in the module. **Nothing here DETECTS an outage** — availability
+is reported by the caller; there is no probe, heartbeat or timeout, so a
+component that has failed silently is, to this module, available. That is the
+same shape as `restart_recovery`'s durability gap: the policy is built and the
+sensing is not. Also: five components unclassified, above; and the verdict
+carries no hysteresis, so a flapping component produces alternating HALT and
+OPERATIONAL verdicts, which is B3-1's stressor through a different door.
+
+### WHAT WAS NOT DONE
+
+**No component reports its own health to this module** — see above; wiring a
+probe is a separate piece and is not claimed. **`LiveBot` does not consult
+`ComponentHealth`**: the pipeline does, so a live decision is covered, but the
+bot's own pre-decision paths are not. **The seven mechanisms behind the
+per-scenario floor are untouched** — the floor is unchanged at 19, and no G2
+scenario was ever in it.
+
+Status: **BLOCKED** — three criteria, all coverage, Class 1 and Class 2 both
+zero. The route is unchanged and is now evidenced rather than argued: **score
+unscored families before deepening scored ones**, per §46.2 v1.3, with G1 and
+G2 as the paired demonstration.
