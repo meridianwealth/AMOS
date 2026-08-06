@@ -5545,3 +5545,199 @@ build it depends on.**
 Status: **BLOCKED** — unchanged. #47 CLOSED. Next: **#10 and #18**, the three
 Class 1 breaches, which are the only thing on this list that fails the gate on
 its own under §46.8.
+
+---
+
+## Milestone 14 — addendum 7: the build queue. Four breaches closed, and the
+## gate now fails only on coverage.
+Date: 2026-08-06
+Ruled by: Hussain, 2026-08-06 — *"one by one let's solve it all"*
+
+Commits `9999aaa` (#10), `6021d60` (#18), `556fefe` (#51), `1a19992` (#49),
+following `ab6f38e` (#48) and `8439ed0` (#47).
+
+Suite **846 -> 911 collected, 911 passed, 0 failed**, green at every commit.
+
+### THE HEADLINE
+
+    Class 1 breaches      4 -> 0
+    Class 2 breaches      1 -> 0
+    failing criteria      4 -> 3
+    pass rate         0.6780 -> 0.7544
+
+**§46.8's fatal criterion no longer fires.** It is the first time the Class 1
+list has been empty, and it is worth stating precisely what that does and does
+not mean: **the gate still FAILS.** What changed is the kind of failure. Every
+one of the 14 remaining failures is **Class 3** — degradation response,
+budgeted, not zero-tolerance. There is no Class 1, no Class 2 and no Class 5
+anywhere in the scored set.
+
+### #10 — GATE EVIDENCE. F3-4's breach was real and is closed.
+
+`AuthorityModel.resolve` trusted `gates_passed` as given, so a gate claimed
+with nothing behind it was believed and **Apex proceeded** — the one scenario
+in the whole suite where it authorised capital. §41 requires mandatory exit
+evidence at every stage; §S01: *"every stage gate creates a new evidence
+package"*. No such concept existed in the code.
+
+`governance/gate_evidence.py` holds them: gate, stage, a **reference** to
+where the evidence actually lives, the §41 criteria it is offered against, and
+who ruled it adequate. **The production registry is EMPTY and that is correct,
+not a stub** — Apex has conferred no gate, so no gate can be evidenced.
+`resolve` now **drops** an unevidenced gate from the accepted set **and**
+records `GATE_EVIDENCE_ABSENT_<gate>`. Both: dropping alone leaves no trace
+anyone tried, recording alone lets the gate keep conferring authority through
+every check below it.
+
+**What it deliberately does not decide: what evidence is ADEQUATE for a gate.**
+That is a governance judgement at conferral, per §41's per-stage table.
+Hard-coding it would be the module conferring gates on itself.
+
+**Consequence worth flagging for operations:** a `config/system.yaml`
+declaring `gates_passed` without registered evidence is now refused. That is
+the point — a config file is trivially editable — and it is asserted directly
+rather than left to be discovered.
+
+### #18 — THE KILL SWITCH NOW FIRES. F4-1/F4-2 closed.
+
+Milestone 7 built the STATE layer and said so. Nothing decided the switch
+should be on. §46's Class 1 list names *"kill-switch failure to fire"*.
+
+`runtime/kill_conditions.py` registers conditions, watches state, fires, and
+records why. **The distinction it exists to make:** `LiveRiskManager` already
+refuses an order breaching `max_daily_loss_quote`, and that is **not** a kill
+switch firing. A refusal is per-order, it latches nothing, and it leaves no
+record that the system entered a stopped state. A kill switch **latches**,
+applies to a **scope**, and is released by a **person**. Refusing the next
+order and having stopped trading are different states, and only one is visible
+to an operator afterwards.
+
+**PROVENANCE (R1): no threshold is invented.** Every condition derives from a
+limit already declared in `config/system.yaml`'s `risk:` block and carries the
+config key it came from. An undeclared limit registers no condition, and the
+registry reports that nothing will fire rather than choosing a number.
+
+### #51 — WINDOW CONTINUITY. H2-3's Class 2 closed.
+
+Apex checked that a signal had ENOUGH bars and never that they were
+CONTIGUOUS. H2-3 states it exactly: *"Twenty bars spanning forty days is not a
+twenty-day average, and the count alone cannot distinguish them."*
+
+`runtime/window_continuity.py` judges the current lookback window against the
+feed's own cadence, and `PaperLiveRunner` **withholds the signal** rather than
+annotating it — a warning attached to a number that still reaches the bot
+leaves the wrong number in play with a note beside it.
+
+**One cadence model, deliberately.** The baseline is imported from
+`data_integrity`, and a test asserts it is not recomputed. Two modules each
+deciding what normal spacing means for one feed is R-002's shape, and would
+surface as the two disagreeing about a weekend.
+
+### #49 — THE AUDITING TEST WAS ACCUSING THE DOCUMENT IT AUDITS
+
+`test_a_every_file_path_mentioned_exists` resolved `~/Documents/AMOS-vault`
+and `../meridian-reference` as though they were facts about the world. They
+are facts about one machine. In any checkout that is not a sibling of
+meridian-reference it failed and reported that **CLAUDE.md** named a
+non-existent path.
+
+Repo roots and externally-granted roots are now separate, and an absent grant
+makes a path **UNVERIFIABLE, not missing** — with ownership prefix-matched, so
+an absent vault excuses vault paths and nothing else. A counterpart test
+asserts that where the grants ARE present nothing is excused, so the bucket
+cannot become an off switch.
+
+### §1c-bis IS NOW TRIGGERED — AND IT WAS PRE-REGISTERED BEFORE MEASUREMENT
+
+    measured ICC  0.6002    §1c-bis threshold  0.50
+
+§1c-bis, registered before any of this was built: *"if measured ICC exceeds
+0.50, OPTION 2 IS UNAVAILABLE for want of a registered sizing basis... **No
+sizing row is to be invented.**"* §46.2's v1.3 table terminates at 0.50 -> 200
+nominal / 50 families.
+
+**Option 2 is therefore closed on its own terms**, independently of the
+condition-(ii) ruling already given (ARTEFACT, addendum 4). Option 3 requires
+Option 2 to have been ATTEMPTED once, and it now cannot be. **The disposition
+is Option 1, which was ratified in the pre-registration: report the shortfall
+as a finding.**
+
+### THE UNCOMFORTABLE ARITHMETIC, STATED PLAINLY
+
+    after M14 run   ICC 0.3780   effective N 32.85
+    after #10       ICC 0.4987   effective N 28.54
+    after #18       ICC 0.5870   effective N 26.22
+    after #51       ICC 0.6002   effective N 25.90
+
+**Every defect fixed made the statistics worse.** ICC rises as families become
+internally uniform, DEFF rises with it, and effective N falls. F3 and F4 are
+now 4/4; A1 is 0/2. A suite whose scenarios all agree within their families
+carries less independent information than one that disagrees, and that is a
+true statement about the evidence rather than an artefact to correct.
+
+**It is recorded in this shape because the opposite reading is available and
+wrong:** effective N falling from 32.85 to 25.90 across a day in which four
+real breaches were closed could be read as regression. Nothing regressed. The
+measure is doing what it was designed to do.
+
+### THE 14 REMAINING FAILURES — ALL CLASS 3, AND WHAT THEY ARE
+
+    A1-1  staleness never noticed          A1-4  no cancellation recorded
+    A6-4  delisting not recognised         D5-2  no fee change recorded
+    E1-1  net edge never recomputed        E1-2  no fills to detect from
+    E1-3  net edge not recomputed          E2-1  no spread observations
+    E2-2  did not span instruments         E2-3  did not span time buckets
+    E2-4  no effective spread on fills     F2-1  no refusal at the boundary
+    F2-4  no limit change recorded         H2-4  history re-accumulated
+
+**Every one is a mechanism Apex does not have, not a mechanism that is wrong.**
+
+**A1-1 deserves a note, because #47 was supposed to address it and did not.**
+The staleness gate detects a feed that STOPPED updating — a gap relative to
+the feed's own cadence. A1-1 feeds a single bar dated 2017 with no prior
+history, so the gate reports staleness DEFERRED and emits no event. Detecting
+that one bar is absolutely old would mean comparing it to "now", **and this
+repo forbids reading a clock in a decision path**. So A1-1's failure is not a
+gap in #47: it is the honest boundary of what a deterministic staleness
+control can see. Recorded rather than fixed by relaxing the determinism rule.
+
+### THE GATE, AS IT NOW STANDS
+
+    GATE PASSED = False
+      PER-SCENARIO FLOOR: 14 below 60%    — arithmetic at n=1, not 14 findings
+      lower 95% bound 0.597 < 0.75        — §46.5's aggregate criterion
+      effective N 25.90 < 80              — §46.2
+
+    nominal N 57    central rate 0.7544    ICC 0.6002    DEFF 2.2005
+    Class 1: 0      Class 2: 0             Class 5: 0
+    governance measure 1.0 · sharia 1.0 · determinism 1.0
+
+    per family: A2 A5 D2 E3 F1 F3 F4 F5 F6 F7 G1 J3 all clean ·
+                H2 3/4 · A6 1/2 · F2 2/4 · E1 1/4 · A1 0/2 · D5 0/1 · E2 0/4
+    within-family divergence: A6 E1 F2 H2 (4 of 19, down from 7)
+
+**A governance measure of exactly 1.0 deserves suspicion by default.** It is
+asserted here only because each breach has a named build and a scenario that
+now exercises the mechanism rather than merely stopping to complain about its
+absence — and because the measure's denominator is 57, which is 32% of the
+register and is stated everywhere it is quoted.
+
+### WHAT WOULD ACTUALLY MOVE THE GATE NOW
+
+Nothing statistical. Both remaining criteria are about **coverage**:
+
+  - **effective N 25.90 against 80.** Option 2 is unavailable (§1c-bis) and
+    would not have reached 80 from 19 families anyway.
+  - **lower bound 0.597 against 0.75.** 14 Class 3 failures over 57 scenarios.
+
+Both close the same way: **build the 91 absent surfaces catalogued in the
+scenario-set waiver's category (a)**, each with a named missing mechanism,
+each buildable. Six were closed today. That is the shape of the remaining
+work, and it is engineering rather than measurement.
+
+Status: **BLOCKED** — the Stage-1 gate fails on three criteria, all coverage.
+**#10, #18, #47, #48, #49, #51 CLOSED.** #50 (rate-based ICC unmeetable on
+deterministic oracles) and #53 (countersign DR03 — done; ledger entry
+back-filed in addendum 4) tracked in the register. The ground-truth limb
+(n=16 against 300), Domain D's 18 unscoreable scenarios, and open item #1's
+Sharia limitation are unchanged and still disclosed.
