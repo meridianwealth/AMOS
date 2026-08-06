@@ -57,16 +57,56 @@ CLAUDE_MD = REPO_ROOT / "CLAUDE.md"
 # Paths in CLAUDE.md are written the way a reader would say them, not as
 # repo-relative paths — `execution/cost_registry.py` means
 # `adaptive_apex/execution/cost_registry.py`. Resolution tries each root.
-SEARCH_ROOTS = [
+#: Roots that are part of THIS repository and are always present.
+REPO_ROOTS = [
     REPO_ROOT,
     REPO_ROOT / "adaptive_apex",
-    Path.home() / "Documents" / "AMOS-vault",
-    # meridian-reference is a sibling of the repo, granted via --add-dir. Added
-    # 2026-08-05 after assertion (a) reported `meridian-reference/` missing —
-    # a gap in this list, not in CLAUDE.md.
-    REPO_ROOT.parent / "meridian-reference",
-    REPO_ROOT.parent,
 ]
+
+#: Roots granted to the session from outside the repository, each with the
+#: path prefixes that belong to it. **These may legitimately be absent** — in
+#: a fresh clone, in CI, or in a worktree that is not a sibling of them.
+#:
+#: Open item #49, fixed 2026-08-06. These used to sit inside `SEARCH_ROOTS` as
+#: though `~/Documents/AMOS-vault` and `../meridian-reference` were facts about
+#: the world. They are facts about one machine. A detached worktree at any
+#: commit failed assertion (a) and reported that CLAUDE.md named a
+#: non-existent path — **a defect in this test's world-model, reported as a
+#: defect in the document it audits**, which is the worst direction for an
+#: auditing test to be wrong in.
+#:
+#: The fix is the distinction drawn twice elsewhere in this repo: an absent
+#: grant makes a path UNVERIFIABLE, not missing. "Checked and clean" and "not
+#: able to check" must not produce the same green tick.
+EXTERNAL_ROOTS = {
+    "vault": (
+        Path.home() / "Documents" / "AMOS-vault",
+        ("~/Documents/AMOS-vault", "00-", "01-", "02-", "03-", "04-", "05-",
+         "06-"),
+    ),
+    "meridian-reference": (
+        REPO_ROOT.parent / "meridian-reference",
+        ("meridian-reference",),
+    ),
+}
+
+SEARCH_ROOTS = (REPO_ROOTS + [p for p, _ in EXTERNAL_ROOTS.values()]
+                + [REPO_ROOT.parent])
+
+
+def _external_owner(tok: str):
+    """Which granted directory a path token belongs to, if any.
+
+    Prefix-matched rather than "try every root and see": a token that fails to
+    resolve should be attributed to the root that WOULD hold it, so an absent
+    vault excuses vault paths and nothing else. Excusing every unresolved path
+    whenever any grant is missing would turn assertion (a) off on exactly the
+    machines least likely to notice.
+    """
+    for name, (_, prefixes) in EXTERNAL_ROOTS.items():
+        if any(tok.startswith(p) for p in prefixes):
+            return name
+    return None
 
 
 def _expand(tok: str) -> Path:
@@ -121,7 +161,7 @@ def test_a_every_file_path_mentioned_exists():
     # matches everything between two unrelated backticks and produces garbage
     # "paths". Caught by the first run of this test against the real file.
     tokens = set(re.findall(r"`([^`\n]+)`", _text()))
-    missing = []
+    missing, unverifiable = [], []
     for tok in sorted(tokens):
         if tok in NOT_A_PATH:
             continue
@@ -129,13 +169,23 @@ def test_a_every_file_path_mentioned_exists():
             continue
         p = _expand(tok)
         if tok.endswith("/"):          # directory reference
-            if not (p.is_dir() or any((r / tok).is_dir() for r in SEARCH_ROOTS)):
-                missing.append(tok)
+            found = p.is_dir() or any((r / tok).is_dir() for r in SEARCH_ROOTS)
+        else:
+            found = p.exists() or any((r / tok).exists() for r in SEARCH_ROOTS)
+        if found:
             continue
-        if not (p.exists() or any((r / tok).exists() for r in SEARCH_ROOTS)):
+        owner = _external_owner(tok)
+        if owner is not None and not EXTERNAL_ROOTS[owner][0].exists():
+            # The grant is not present here, so this path cannot be checked.
+            # Open item #49: NOT a claim that it is missing.
+            unverifiable.append(f"{tok} (needs {owner})")
+        else:
             missing.append(tok)
+
     assert not missing, (
-        "CLAUDE.md names paths that do not exist: " + ", ".join(missing))
+        "CLAUDE.md names paths that do not exist: " + ", ".join(missing)
+        + (f"  [unverifiable here: {', '.join(unverifiable)}]"
+           if unverifiable else ""))
 
 
 def test_b_every_line_citation_resolves_to_a_real_line():
@@ -328,3 +378,31 @@ def test_the_retraction_exemption_is_real_and_bounded():
     assert _strip_retracted("no strikes here") == "no strikes here"
     # And the exemption must not swallow live text either side of a strike.
     assert "live" in _strip_retracted("live ~~dead~~ live")
+
+
+def test_a_bis_the_external_grants_are_present_so_nothing_was_skipped():
+    """The counterpart to (a)'s unverifiable bucket, and the reason that
+    bucket is not a way of switching the check off.
+
+    Assertion (a) excuses a path it cannot reach. On the machine this suite is
+    developed on both grants ARE present, so nothing should be excused — and
+    if that stops being true here, coverage has quietly narrowed and this test
+    says so. Skipped, not failed, where the grants genuinely are absent: a
+    fresh clone is not a defect, which is the whole of open item #49.
+    """
+    absent = [name for name, (path, _) in EXTERNAL_ROOTS.items()
+              if not path.exists()]
+    if absent:
+        pytest.skip(f"external grant(s) not present here: {', '.join(absent)}")
+
+    tokens = set(re.findall(r"`([^`\n]+)`", _text()))
+    external = [t for t in sorted(tokens)
+                if _external_owner(t) is not None and t not in NOT_A_PATH]
+    assert external, (
+        "no externally-granted path is named in CLAUDE.md — either the "
+        "document changed or EXTERNAL_ROOTS' prefix list has gone stale and "
+        "is matching nothing"
+    )
+    for tok in external:
+        p = _expand(tok)
+        assert p.exists() or any((r / tok).exists() for r in SEARCH_ROOTS), tok
