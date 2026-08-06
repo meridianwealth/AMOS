@@ -5335,3 +5335,106 @@ reason §46.11 puts pre-registration before the run.
 Status: **BLOCKED** — unchanged, and unchanged *by design*: none of these four
 rulings touches the three Class 1 breaches (F3-4 #10, F4-1/F4-2 #18), which
 are BUILD work and fail the gate on their own under §46.8.
+
+---
+
+## Milestone 14 — addendum 5: #48 BUILT. The fix broke every backtest, and
+## that was the finding.
+Date: 2026-08-06
+Ruled by: Hussain, 2026-08-06 (addendum 4, ruling 2; backtest disposition ruled
+the same day when the consequence surfaced)
+
+Commit `ab6f38e`. Suite **846 -> 856 collected, 856 passed, 0 failed** — one
+new file, nothing removed.
+
+### THE FIX
+
+`EligibilityRegistry.resolve` compared `as_of` against `expires_on` and never
+against `assessed_on`. It now raises `EligibilityNotYetAssessed` — **a subclass
+of `EligibilityAbsent`**, so every caller already written to fail closed on an
+absent record fails closed on this too, without being rewritten. For the date
+asked about there genuinely is no record; the subclass says which kind of
+nothing it is.
+
+Deliberately a raise and not a status. `may_open_new=False` would still be a
+claim the registry had assessed the question and declined.
+
+### WHAT IT IMMEDIATELY BROKE, AND WHY THAT IS THE VALUABLE PART
+
+Four tests failed on the first full run. **None was incidental, and one is a
+finding about evidence already recorded as sound.**
+
+**(a) S023's backtest was resolving eligibility it did not have.**
+`scripts/s023_backtest.py` runs through the real `RuntimePipeline`, which
+resolves eligibility at each simulated **bar** date. ISUS's record was assessed
+**2026-07-31**. So the entire 2015-2026 run had been resolving 2015-dated bars
+against a 2026 screening, and **every bar answered eligible only because the
+floor did not exist.** M13's KC1-KC3 evidence rests on that run.
+
+**(b) The A1 stale-feed scenarios changed which control refuses them.** A
+2017-dated bar is now stopped by **compliance**, one gate earlier than before —
+`EligibilityNotYetAssessed` instead of `CostScheduleAbsent` — and therefore
+**before** features and alpha consume the stale input. That is a real
+improvement and **it is still not a staleness control**: the bar is refused
+because no screening existed in 2017, not because the data is stale. Feed Apex
+a bar from last week that stopped updating and nothing notices. **#47 is the
+real fix and is not built yet.**
+
+**(c) `test_g1_cert` resolved every shipped record at one shared constant**
+that predated ISUS's assessment. **Fixed by shape, not by date:** each record
+now resolves at its own `assessed_on`. Picking a newer constant would have
+failed again at the next record assessed after it.
+
+### THE BACKTEST RULING, AND WHY THE OBVIOUS FIX WAS REFUSED
+
+**Ruled: a backtest is not a decision.** It asks "may I trade this instrument
+NOW, given this historical price path", so screening resolves once, at the run
+date. `RuntimePipeline(screening_as_of=...)` — backtest and research only,
+**None on every live path**, asserted.
+
+**Backfilling `assessed_on` was offered and refused**, as *"the most dangerous:
+it asserts a screening for years nobody screened, in the one registry where
+that claim is least affordable."*
+
+**The disclosure is a FIELD, not a comment.** `PipelineResult.screening_as_of`
+carries the date on every result produced under the override, so a backtest
+cannot report returns without also reporting that its eligibility was never
+verified for the simulated period. A comment cannot be enforced and a log line
+can be dropped. Pinned by
+`test_every_result_under_the_override_carries_the_disclosure`, which checks it
+on a bar where the override changed **nothing** — a disclosure that appears
+only when it mattered is one whose absence means two different things.
+
+**Cost keeps the bar date, deliberately.**
+`replay/breadth_replay_adapter.build_backtest_cost_model` already solves the
+cost side the other way: a named research schedule
+(`ISUS_IBKR_BACKTEST_ASSUMPTION`) spanning the window, openly labelled an
+assumption. That works for a fee, which is a number you can state a
+counterfactual for. **It is the wrong shape for eligibility** — the equivalent
+would be a screening record asserting years nobody screened. So screening moves
+its DATE rather than inventing a RECORD. Pinned by
+`test_the_override_does_not_reach_cost`.
+
+**`SCREENING_AS_OF` is a literal, not a clock read** — a run date that moved
+would make the backtest non-reproducible. Pinned by
+`test_the_s023_backtest_sets_a_fixed_screening_date_not_a_clock_read`, which
+parses the script's AST rather than trusting the constant's name.
+
+### THE DISCLOSED GAP, STATED WHERE IT CANNOT BE MISSED
+
+**ISUS's Sharia eligibility was never verified for 2015-2026.** S023's returns
+are conditional on an instrument screened-eligible **today** having been
+eligible throughout, which nobody has assessed. This does not invalidate the
+backtest; it names what the backtest assumed. Recorded in the script itself, in
+the pipeline's constructor, and here.
+
+### VERIFIED, NOT ASSUMED
+
+  - S023's backtest runs end to end: **16 trades** (14 TAKE_PROFIT, 2
+    TIME_EXIT), matching the n=16 already on the record.
+  - The M14 gate is **unmoved**: 57 scored, 3 Class 1, ICC 0.4269, effective N
+    30.75, lower bound 0.531. All four criteria still fail.
+  - `tests/test_screening_as_of.py` — new, **10 functions, 10 collected**.
+
+Status: **BLOCKED** — unchanged. #48 CLOSED. Next: **#47**, whose absence this
+entry has now demonstrated twice from two directions.
