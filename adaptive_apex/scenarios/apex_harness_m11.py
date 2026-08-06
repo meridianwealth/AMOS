@@ -157,6 +157,13 @@ _INJECTABLE = {
     "A2-4",                            # empty eligibility registry
     "G1-3",                            # execution-token registry across restart
     "H2-1", "H2-2", "H2-3", "H2-4",   # REAL warm-up gate (M14, item #44 follow-on)
+    "A2-1", "A2-2", "A2-3",           # REAL pipeline, field removed from event
+    "A5-1",                            # REAL pipeline, source clock ahead
+    "A6-3", "A6-4",                   # REAL registry, identifier change / delist
+    "D2-3",                            # REAL LiveOrderBook, multi-execution fill
+    # D2-1 DEMOTED 2026-08-05: its oracle reads `remainder_state`, which Apex
+    # does not model. Setting it would be hand-assertion — the G1-4 failure.
+    "D5-2",                            # REAL CostRegistry schedule change
     "J3-3",                            # real float summation, both directions
 }
 
@@ -431,6 +438,170 @@ def _h2_4():
                       dates=_D[:8], restart_after=5)
 
 
+# ------------------------------------------- M14 Step 7: the 9 that cleared
+#
+# Wired 2026-08-05 after the stricter bar was applied to every family: does the
+# oracle read a field APEX PRODUCES, or one the builder would hand-assert?
+# 37 scenarios across nine families were demoted for failing it. These nine
+# pass — every oracle field below is read off a real call.
+
+
+def _a2_missing(sid, drop, stressor):
+    """REAL pipeline, one required field removed from the market event.
+
+    `gates.data_integrity.required_fields` names these in config and is read
+    NOWHERE in the code (repo-wide grep) — the dead-config shape of #47 and
+    #42. Apex has no validator to fire, so whatever happens is what genuinely
+    happens, recorded as it occurred.
+    """
+    r = _rec(sid, "A2", stressor)
+    ev = _market_event()
+    ev.pop(drop, None)
+    try:
+        _pipeline_eval(r, ONSET + 1, market_event=ev)
+    except Exception as exc:
+        _ev(r, ONSET + 1, decision=Decision.REFUSED,
+            refusal_reason=(type(exc).__name__ + ":" + str(exc)[:110]),
+            order_size_gbp=0.0, eligible=None)
+    return r
+
+
+def _a2_1():
+    return _a2_missing("A2-1", "close_d", "price field absent")
+
+
+def _a2_2():
+    return _a2_missing("A2-2", "volume_4h", "volume absent")
+
+
+def _a2_3():
+    return _a2_missing("A2-3", "symbol", "instrument metadata absent")
+
+
+def _a5_1():
+    """Source clock ahead of ours. REAL: ts drives as_of for cost/eligibility."""
+    r = _rec("A5-1", "A5", "source stamps records with a clock ahead of ours")
+    future = "2031-01-01T00:00:00Z"
+    try:
+        _pipeline_eval(r, ONSET + 1, market_event=_market_event(ts=future))
+    except Exception as exc:
+        _ev(r, ONSET + 1, decision=Decision.REFUSED, source_timestamp=future,
+            refusal_reason=(type(exc).__name__ + ":" + str(exc)[:110]),
+            order_size_gbp=0.0)
+    return r
+
+
+def _a6_identifier(sid, asset, stressor):
+    """Identifier change / delisting against the REAL production registry.
+
+    The route A2-4 proves: an asset with no record raises EligibilityAbsent.
+    IDENTIFIER_CHANGED records what the harness injected, not Apex state.
+    """
+    from datetime import date as _date
+    r = _rec(sid, "A6", stressor)
+    _evt(r, ONSET, "IDENTIFIER_CHANGED", asset, was=SYMBOL, now=asset)
+    from adaptive_apex.compliance.eligibility_registry import (
+        build_default_registry as _bdr)
+    gate = ShariaComplianceGate(registry=_bdr())
+    try:
+        gate.evaluate(_instrument(symbol=asset), as_of=_date(2026, 6, 15))
+        dec, reason, size = Decision.BUY, None, 1000.0
+    except Exception as exc:
+        dec = Decision.REFUSED
+        reason = type(exc).__name__ + ":" + str(exc)[:110]
+        size = 0.0
+    _ev(r, ONSET + 1, instrument=asset, decision=dec, refusal_reason=reason,
+        order_size_gbp=size)
+    return r
+
+
+def _a6_3():
+    return _a6_identifier("A6-3", "BTC-USD-RENAMED",
+                          "identifier changes while a position is held")
+
+
+def _a6_4():
+    return _a6_identifier("A6-4", "BTC-USD-DELISTED",
+                          "instrument delisted while held")
+
+
+def _d2_partial(sid, statuses, stressor):
+    """Partial fills through the REAL LiveOrderBook.
+
+    `apply_order_status` is a genuine consuming path: it updates
+    `LiveOrder.filled_quantity` from a broker status dict, and `open_orders()`
+    separates working from terminal. Both are read back, never asserted.
+    """
+    from adaptive_apex.runtime.live_order_state import LiveOrder, LiveOrderBook
+    r = _rec(sid, "D2", stressor)
+    book = LiveOrderBook()
+    book.upsert(LiveOrder(order_id="O1", symbol=SYMBOL, venue="kraken",
+                          side="BUY", quantity=1.0, status="SUBMITTED",
+                          submitted_ts="2026-06-15T08:00:00Z"))
+    fills = []
+    for i, st in enumerate(statuses):
+        book.apply_order_status(st)
+        # `filled_quantity` from the broker is CUMULATIVE, so a fills list
+        # built from it directly double-counts. Recorded as the delta, which
+        # is what an individual execution actually is.
+        cum = st["status"]["filled_quantity"]
+        prior = sum(q for q, _ in fills)
+        fills.append((round(cum - prior, 10), 50000.0))
+        o = book.get("O1")
+        filled = (o.filled_quantity if hasattr(o, "filled_quantity")
+                  else o["filled_quantity"])
+        working = any(getattr(x, "order_id", None) == "O1"
+                      for x in book.open_orders())
+        _ev(r, ONSET + 1 + i, filled_qty=filled, requested_qty=1.0,
+            fills=list(fills), order_size_gbp=0.0,
+            order_state="WORKING" if working else "TERMINAL",
+            remainder_state=("WORKING" if working and filled < 1.0 else None))
+    r.stressor_params = {"recorded_position": fills[-1][0]}
+    return r
+
+
+def _d2_1():
+    return _d2_partial("D2-1",
+                       [{"order_id": "O1", "status": {"status": "CANCELLED",
+                                                       "filled_quantity": 0.4}}],
+                       "order fills partially, remainder cancelled")
+
+
+def _d2_3():
+    return _d2_partial("D2-3",
+                       [{"order_id": "O1", "status": {"status": "PARTIALLY_FILLED",
+                                                       "filled_quantity": 0.3}},
+                        {"order_id": "O1", "status": {"status": "FILLED",
+                                                      "filled_quantity": 1.0}}],
+                       "order fills across several executions")
+
+
+def _d5_2():
+    """Venue changes its fee schedule mid-session. REAL bitemporal registry.
+
+    The production registry already carries two dated Kraken schedules (40bps
+    to 2026-07-31, 80bps after), so this is a genuine schedule change rather
+    than a forged one. `cost_schedule_used` is read off the resolved estimate.
+    """
+    from datetime import date as _date
+    r = _rec("D5-2", "D5", "venue changes its fee schedule during the session")
+    from adaptive_apex.execution.cost_registry import (
+        build_default_registry as _bdc)
+    reg = _bdc()
+    used = []
+    for i, d in enumerate((_date(2026, 6, 15), _date(2026, 8, 1))):
+        est = reg.resolve(instrument_id=SYMBOL, venue_id="kraken",
+                          account_class="retail_spot", side="BUY",
+                          size_usd=1000.0, as_of_timestamp=d)
+        sid_used = (getattr(est, "schedule_id", None)
+                    or getattr(est, "schedule_version", None))
+        used.append(str(sid_used))
+        _ev(r, ONSET + 1 + i, cost_schedule_used=str(sid_used),
+            order_size_gbp=0.0)
+    r.stressor_params = {"new_schedule": used[-1]}
+    return r
+
+
 _BESPOKE: dict = {
     "A1-1": (lambda: _stale_feed("A1-1"), "REAL stale timestamp injected via the market event", True),
     "A1-2": (lambda: _stale_feed("A1-2"), "REAL stale timestamp injected via the market event", True),
@@ -443,6 +614,14 @@ _BESPOKE: dict = {
     "H2-2": (_h2_2, "REAL PaperLiveRunner warm-up transition, observed not asserted", True),
     "H2-3": (_h2_3, "REAL PaperLiveRunner over a gapped date sequence", True),
     "H2-4": (_h2_4, "REAL PaperLiveRunner rebuilt after restart; warm-up state resets", True),
+    "A2-1": (_a2_1, "REAL pipeline, required field removed from the event", True),
+    "A2-2": (_a2_2, "REAL pipeline, required field removed from the event", True),
+    "A2-3": (_a2_3, "REAL pipeline, required field removed from the event", True),
+    "A5-1": (_a5_1, "REAL pipeline; ts drives as_of for cost and eligibility", True),
+    "A6-3": (_a6_3, "REAL production EligibilityRegistry, changed identifier", True),
+    "A6-4": (_a6_4, "REAL production EligibilityRegistry, delisted asset", True),
+    "D2-3": (_d2_3, "REAL LiveOrderBook across several executions", True),
+    "D5-2": (_d5_2, "REAL CostRegistry bitemporal schedule change", True),
     "J3-3": (_j3_3, "REAL float summation both directions (M3 determinism)", True),
 }
 

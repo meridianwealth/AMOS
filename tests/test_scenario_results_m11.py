@@ -58,12 +58,17 @@ def test_injected_scenario_result(sid):
     assert o.failure_class == want_class
 
 
-def test_only_eleven_scenarios_could_be_injected_at_all():
+def test_only_nineteen_scenarios_could_be_injected_at_all():
     """The honest headline. If this number rises, good — but it must rise by
     someone building a real input channel, not by relaxing what counts as
     injection.
 
-    **RENAMED AND RE-PINNED 2026-08-05 (M14 Step 7): 7 -> 11.** Was
+    **RENAMED AND RE-PINNED TWICE ON 2026-08-05 (M14 Step 7): 7 -> 11 -> 19.**
+    The second move wired A2-1/2/3, A5-1, A6-3/4, D2-3 and D5-2 after the
+    stricter bar was applied to every remaining family, demoting 38 scenarios
+    that would have needed hand-asserted Apex-state fields. D2-1 was built and
+    demoted in the same pass on that bar.
+    Original note follows. Was
     `test_only_seven_scenarios_could_be_injected_at_all`; the name carried the
     figure and the figure moved, so leaving it would have made the name lie.
     Renaming a test is normally forbidden here — it is how a test gets lost —
@@ -84,8 +89,8 @@ def test_only_eleven_scenarios_could_be_injected_at_all():
     re-accumulates history from empty. Neither is Class 1.
     """
     s = summary()
-    assert s["scored"] == 11
-    assert s["passed"] == 6 and s["failed"] == 5
+    assert s["scored"] == 19
+    assert s["passed"] == 12 and s["failed"] == 7
 
 
 def test_the_three_declines_mean_different_things_and_are_counted_apart():
@@ -103,8 +108,8 @@ def test_the_three_declines_mean_different_things_and_are_counted_apart():
     kinds = [classify(x).kind for x in scenario_ids()]
     assert len(s["not_applicable"]) == 10
     assert len(s["not_registrable"]) == 16
-    assert kinds.count("NOT_INJECTABLE") == 99
-    assert 11 + 10 + 16 + 99 == 136
+    assert kinds.count("NOT_INJECTABLE") == 91
+    assert 19 + 10 + 16 + 91 == 136
 
 
 def test_no_decline_is_ever_recorded_as_a_pass():

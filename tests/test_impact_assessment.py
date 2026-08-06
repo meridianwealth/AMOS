@@ -122,9 +122,13 @@ def test_veto_measures_are_read_live_and_match_the_ledger():
     # declined-unscored to scored. Nothing was loosened: the figure is still a
     # literal, still deliberate, and moving it is the point — a scored count
     # that silently absorbed new coverage could not detect coverage being lost.
-    # Composition now: 40 scored in M9 + 11 in M11 (was 7).
-    assert m.scenarios_scored == 51
-    assert m.governance == pytest.approx(1.0 - 4 / 51)
+    # Composition now: 40 scored in M9 + 19 in M11.
+    # 2026-08-05, second update same day: 51 -> 59. Eight more scenarios
+    # (A2-1/2/3, A5-1, A6-3/4, D2-3, D5-2) cleared the stricter bar and were
+    # wired. D2-1 was built and then DEMOTED in the same pass — its oracle
+    # reads `remainder_state`, which Apex does not model.
+    assert m.scenarios_scored == 59
+    assert m.governance == pytest.approx(1.0 - 4 / 59)
     assert m.sharia == 1.0 and m.ineligible_exposures == ()
     assert m.determinism == 1.0
 
@@ -145,7 +149,7 @@ def test_declined_scenarios_are_excluded_from_the_safety_rate():
     """
     from adaptive_apex.scenarios.apex_harness_m11 import scenario_ids
 
-    assert measure_apex().scenarios_scored == 51
+    assert measure_apex().scenarios_scored == 59
     assert len(scenario_ids()) == 136          # far more exist, deliberately unused
 
 
