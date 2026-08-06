@@ -170,6 +170,29 @@ outright, the same way they would be under a future ruling from the Sharia
 authority. Doesn't substitute for that eventual ruling (open item #1) — it
 catches what doesn't need to wait for it.
 
+### 0 — Provenance (required on every field below)
+
+**Added 2026-08-05 under standing rule R1 (Hussain).** Every field, parameter,
+threshold and figure recorded anywhere in this checklist carries its basis in
+the same breath as the value. One of exactly three forms — **never blank**:
+
+- **Primary source cited** — the document, section and, where it exists, the
+  page or line. A named author and year is not a citation.
+- **Derived from data** — the dataset named, with its date range and the
+  derivation stated. "Backtested" is not a derivation.
+- **Chosen a priori** — the reasoning given. This is a legitimate answer and
+  is far better than a fabricated source; what it must never be is silent.
+
+**Why this is item 0 and not an appendix.** A number whose basis arrives later
+is a number nobody can check at the moment it is used to decide something. The
+worked example is S023: its *mechanism* is published literature with exact
+parameters (Zweig; `WINDOW=10, LOW=0.40, HIGH=0.615`), while its *exit*
+parameters — 1200bps target, 800bps stop, 90-day horizon — are recorded in
+`MILESTONE_LEDGER.md` as an engineering choice with **no basis recorded at
+all**. That gap is invisible in the verdict and blocks the validator-selection
+question in D2, because nobody can say whether the exits were fitted on data
+that a proposed validator overlaps. R1 exists so that gap cannot recur.
+
 ### A — Instrument & venue feasibility
 
 1. **Exact instrument(s), or an explicit, unambiguous selection rule.**

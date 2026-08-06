@@ -112,6 +112,22 @@ removed: the facts went stale while the rules stayed true, every time.
 - **Before treating a document claim as fact about the code, check the code.**
   Several pack documents describe a *target* state, not the current one. This
   has already bitten once.
+- **R1 — PROVENANCE AT THE MOMENT OF PROPOSING.** State the basis for any
+  field, parameter, threshold or figure in the same breath as the figure
+  itself: **primary source cited**, OR **"derived from data"** with the data
+  named, OR **"chosen a priori"** with the reasoning. **Never blank.** A
+  number whose basis arrives later is a number nobody can check at the moment
+  it is used to decide something.
+  *(Ruled by Hussain, 2026-08-05. Carry verbatim into every handover
+  document. `Strategy-Intake-Feasibility-Checklist.md` carries a provenance
+  field for the same reason.)*
+- **R2 — CLOSE WHEN THE EVIDENCE IS COMPLETE.** Propose the close in the
+  same response the evidence completes — not in a later summary. Every
+  closed item carries a **dated disposition**. **Check the record for an
+  existing disposition before raising a ruling; if one exists, do not
+  re-ask.**
+  *(Ruled by Hussain, 2026-08-05. Carry verbatim into every handover
+  document.)*
 
 ---
 
