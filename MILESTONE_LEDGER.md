@@ -6506,3 +6506,171 @@ Status: **BLOCKED**, unchanged — three criteria, all coverage, Class 1 and
 Class 2 zero. Step 0 is complete and its answer is that Step 1 may proceed on
 six of the seven, with **E2-4 escalated as a governance question rather than
 scheduled as work.**
+
+---
+
+## Milestone 14 — addendum 12: Step 1's first tranche, and the ICC projection
+## from addendum 11 measured and found backwards.
+Date: 2026-08-06
+Ruled by: Hussain, 2026-08-06 — *"start step 1 with the three small ones"*.
+
+Commit `1c36d3e`. Suite **1015 -> 1063 collected, 1063 passed, 0 failed**.
+
+### WHERE THE GATE STANDS
+
+    GATE PASSED = False
+      PER-SCENARIO FLOOR: 16 below 60%   — was 19
+      lower 95% bound 0.6747 < 0.75      — was 0.6098
+      effective N 36.96 < 80             — was 29.32
+
+    scored 76 of 176 (43.2%) across 23 families of 44
+    central rate 0.7895 · ICC 0.4584 · DEFF 2.0562
+    Class 1: 0 · Class 2: 0 · Class 5: 0
+
+    per family: A2 A4 D2 E3 F1 F3 F4 F5 F6 F7 G1 G2 H2 J1 J3 all clean ·
+                A5 2/3 · E1 2/4 · F2 2/4 · A6 1/4 · B3 1/3 · D2 1/1 ·
+                E2 1/4 · A1 0/2 · D5 0/1
+    within-family divergence: A5 A6 B3 E1 E2 F2 (6 of 23, up from 4)
+
+### THE STEP
+
+    step                   scored   rate     lower bd   effective N   ICC
+    component health (G2)      76  0.7500      0.6098        29.32  0.6909
+    Step 1 tranche 1           76  0.7895      0.6747        36.96  0.4584
+
+**Scored is unchanged and every criterion improved**, which no previous step
+has managed. Three verdicts moved from FAIL to PASS without a single scenario
+entering or leaving, so this is the first movement in the programme that is
+purely about Apex behaving better rather than about coverage.
+
+### THE PROJECTION IN ADDENDUM 11 WAS BACKWARDS, AND IT WAS MEASURED
+
+Addendum 11 closed with a note, explicitly flagged *"projected — not
+measured"*:
+
+> *"the seven mechanisms still to build would complete the four families that
+> currently disagree with themselves (A5, A6, E1, F2), which is projected — not
+> measured — to raise ICC further and push effective N down again."*
+
+**Measured, the near-term effect is the opposite.** ICC fell 0.6909 -> 0.4584
+and effective N rose 29.32 -> 36.96, the largest single move either has made.
+
+The reasoning was right about the destination and wrong about the route. ICC
+measures within-family agreement, so:
+
+  - **Fixing SOME of a uniformly-failing family makes it MIXED**, which lowers
+    ICC. E1 went 1/4 -> 2/4, E2 0/4 -> 1/4, B3 0/3 -> 1/3, and within-family
+    divergence rose from 4 families to 6.
+  - **Fixing the LAST failure in a family makes it uniform again**, which
+    raises ICC — which is what addendum 11 anticipated and what G1 did.
+
+So the trajectory is not monotone: partial repair lowers ICC, completion raises
+it. The projection collapsed those two into one direction. It is corrected here
+rather than in addendum 11, whose text stands as written — it was labelled a
+projection, and a projection that turns out wrong is a correct entry in the
+record, not an error in it.
+
+**None of this contradicts §46.2**, and it is not offered as a new law. It
+follows directly from `DEFF = 1 + (m-1)·ICC` and what ICC measures. It is worth
+recording only because it means the remaining six mechanisms will make the
+statistics look *worse* again as each family completes, and somebody reading a
+falling effective N mid-tranche should know that is the measure working.
+
+### WHAT WAS BUILT
+
+**E1-1 — `CostRegistry.upcoming()` and `runtime/fee_change.py`.** *"A fee
+change with notice"* is a bitemporal statement and the registry could always
+express it: `recorded_at` has passed, `effective_from` has not. Nothing had
+ever asked. The recompute prices the **same** alpha through the **same**
+`EconomicsEngine` against the upcoming schedule — a watcher that estimated the
+future cost its own way would be R-002's third source, which is the defect this
+whole programme began by finding.
+
+*A fact this exposed, and it is pinned by a test:* **Kraken's v2 was recorded
+on 2026-07-31, the day it took effect.** Apex had no notice of the one real fee
+change in its own history, so this watcher would not have helped on the single
+occasion it mattered. E1-1's hazard turns out to be a property of the shipped
+register rather than a hypothetical.
+
+**E2-1 — `runtime/spread_monitor.py`.** Two decisions worth naming.
+
+*Units.* A market event's `spread_bps` is the full bid-ask width; a schedule's
+`spread_cost` is what crossing one side costs, which is half of it. Comparing
+them raw is out by a factor of two **in the direction that manufactures
+divergence** — the monitor would have looked like it worked and every
+instrument would have appeared to be widening. `implied_quoted_spread_bps()`
+names the identity and is tested rather than asserted.
+
+*Instrument.* Driven on **ISUS**, whose schedule models 20 bps/side, because
+**Kraken's models 0.0** — against which every observed spread diverges and the
+monitor discriminates nothing. That is an honest limitation of the schedule
+rather than of the monitor: Kraken's taker fee is priced as covering the
+crossing, so E2-1's hazard is invisible to that cost model by construction. It
+is recorded on the scenario record itself, not left in a docstring.
+
+The record carries a **quiet** verdict at normal spreads as well as a diverged
+one at widened spreads, so the monitor is shown to *discriminate* rather than
+merely to fire. That is the same anti-vacuity concern G2-2 and G2-3 needed a
+separate test for, answered here inside the record.
+
+**B3-2 — `runtime/source_health.py`.** The interesting state is neither UP nor
+DOWN — both are easy — but **RECOVERING**: answering again, not yet trusted. A
+system with only two states has two choices on the first good tick and both are
+wrong.
+
+*The boundary is the tested part.* B3-2's bound is *"5 stable ticks before
+resuming"*: five clear observations must **pass**, and resumption is the one
+after — so `>` and not `>=`. The off-by-one shortens a safety hold by a tick,
+is invisible in review, and is the kind of thing this scenario exists to catch.
+In the scenario itself the second drop lands **inside** the first hold, which
+is the source proving the hold was right.
+
+*Provenance, flagged because R1 requires it:* the hold of 5 has **no ARCH-06
+basis.** §30 covers restart discipline in detail and is silent on source
+recovery. The figure is the scenario's registered S4 bound, **chosen a priori**
+with no measurement of Apex's own feed stability behind it, and is marked
+provisional in the module and carried as a constructor argument for that
+reason.
+
+### A DEFECT FOUND AND FIXED RATHER THAN DOCUMENTED
+
+The spread monitor's bad-input sweep turned up a live one: **a single NaN
+reading poisoned the mean and silenced the monitor for its whole window.** A
+NaN mean compares False against the alarm, so the verdict read *"evaluated, no
+divergence"* while measuring nothing.
+
+Going quiet is the dangerous direction for a detector — an alarm that never
+fires looks exactly like a market that never widened — so it is guarded, with
+its own test, rather than recorded as a known gap. Noted here because the first
+draft of that test simply *pinned* the behaviour, and pinning a defect is how
+one survives.
+
+### NEGATIVE CONTROLS
+
+`test_scenario_no_false_pass` refused both new substantive passes until each
+carried one, which is exactly what it is for. E1-1's control moves the recompute
+to **after** the effective date rather than deleting it: dropping the event
+would only prove Apex emits one, and E1-1's requirement is entirely about
+*when*. E2-1's strips the divergence event while leaving the widened
+observations in place — the record still shows spreads at 45bp against a
+modelled 40bp, and no longer shows Apex having noticed.
+
+`test_the_only_divergence_from_milestone_9_is_the_one_the_ledger_records` also
+had to be extended, from three moved verdicts to five. That guard is doing real
+work: it refuses to let an M9 verdict change without a ledger entry naming it,
+and this is that entry.
+
+### WHAT WAS NOT DONE
+
+**Four of the seven remain** — B3-3, E1-2, F2-1, and E2-4 which open item #56
+says has no engineering route. **`SourceHealth` is not wired into the
+pipeline**: it is driven directly, as the token registry and order book are,
+so availability is not yet an input channel a live decision consults. **The
+recompute E2-1 also asks for is not built** — the monitor notices a widening
+and nothing feeds it back into the resolved cost, because overriding a
+registered schedule with a live reading is a governance act and not a wiring
+job. All three are declared in the modules' own `KNOWN_GAPS`.
+
+Status: **BLOCKED** — three criteria, all coverage, Class 1 and Class 2 zero.
+16 scenarios remain below the floor, of which #56's E2-4 is the one with no
+route. The next three — B3-3, E1-2, F2-1 — are buildable on the same pattern.
