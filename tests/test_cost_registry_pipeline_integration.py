@@ -185,9 +185,16 @@ def test_a_wider_spread_on_the_event_does_not_change_the_resolved_cost():
     wide = _market_event()
     wide["spread_bps"] = 60.0
 
-    pipeline = RuntimePipeline()
-    a = pipeline.process_market_event(instrument=_instrument(), market_event=narrow)
-    b = pipeline.process_market_event(instrument=_instrument(), market_event=wide)
+    # SEPARATE PIPELINES, added 2026-08-06 (open item #47). The ingest gate
+    # holds per-symbol feed history, and these two events deliberately carry
+    # the SAME timestamp — feeding both to one pipeline is a repeated bar,
+    # which the gate now correctly refuses as a frozen feed. Two observers
+    # each seeing one event is what this test actually means; one observer
+    # seeing the same bar twice was an artefact of it never being checked.
+    a = RuntimePipeline().process_market_event(
+        instrument=_instrument(), market_event=narrow)
+    b = RuntimePipeline().process_market_event(
+        instrument=_instrument(), market_event=wide)
 
     assert a.cost.round_trip_cost_bps == b.cost.round_trip_cost_bps == 80.0
     assert any("not separately measured" in e for e in a.cost.exclusions)

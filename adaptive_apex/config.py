@@ -49,6 +49,25 @@ def get_economics_config(cfg: dict) -> dict:
         ),
     }
 
+def get_data_integrity_config(cfg: dict) -> dict:
+    """`gates.data_integrity` — read for the first time on 2026-08-06.
+
+    The block had sat in `config/system.yaml` unread since it was written
+    (open item #47). There is deliberately **no default for
+    `required_fields`**: an empty tuple means the field check passes on every
+    event, and a gate that silently checks nothing because a config key went
+    missing is worse than no gate. `RuntimePipeline` treats an empty list as a
+    configuration error rather than as "nothing to check".
+    """
+    gates = cfg.get("gates", {})
+    di = gates.get("data_integrity", {})
+    return {
+        "stale_bar_multiplier": float(di.get("stale_bar_multiplier", 2.0)),
+        "outlier_sigma": float(di.get("outlier_sigma", 6.0)),
+        "required_fields": tuple(di.get("required_fields", ())),
+    }
+
+
 def get_strategy_config(cfg: dict) -> dict:
     strategy = cfg.get("strategy", {})
     return {

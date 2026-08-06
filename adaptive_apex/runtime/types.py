@@ -54,6 +54,15 @@ class PipelineResult:
     schedule_effective_from: str | None = None
     schedule_recorded_at: str | None = None
 
+    # What the ingest gate concluded, carried on every result (open item
+    # #47). `None` only on a result built before the gate existed.
+    #
+    # Present even when the event PASSED, deliberately: the verdict records
+    # which checks ran and which were deferred for want of history, and a
+    # reader needs that to tell "checked and clean" from "not yet able to
+    # check". Those two look identical from `status` alone.
+    data_integrity: Any = None
+
     # THE BACKTEST DISCLOSURE (open item #48, ruled 2026-08-06). None on every
     # live decision, and set to the run date on a backtest that resolved
     # screening there instead of at the bar date.

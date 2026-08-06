@@ -197,6 +197,15 @@ class StrategyTester:
             market_event = self.feature_enricher.enrich(self._event_to_market_event(event))
 
             if self.position is not None:
+                # Keep the ingest gate's view of the feed continuous while a
+                # position is open (open item #47). The pipeline is not asked
+                # anything on these bars, and without this the gate sees the
+                # whole holding period as a gap in the feed — S023's real run
+                # produced 14 spurious STALENESS_DETECTED refusals, one per
+                # position, before this line existed.
+                if hasattr(self.pipeline, "observe"):
+                    self.pipeline.observe(market_event)
+
                 exit_payload = self._evaluate_exit(self.position, market_event, i)
                 if exit_payload is not None:
                     self._close_position(exit_payload, market_event, i)

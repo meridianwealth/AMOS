@@ -549,10 +549,29 @@ def test_t5_a_missing_timestamp_raises_rather_than_defaulting_to_today():
 
     event = _market_event()
     del event["ts"]
-    with pytest.raises(CostRegistryMisuse):
-        RuntimePipeline().process_market_event(
-            instrument=_instrument(), market_event=event
-        )
+
+    # ~~with pytest.raises(CostRegistryMisuse): RuntimePipeline()...~~
+    # **CHANGED 2026-08-06 (open item #47).** The property under test is
+    # unchanged and still the point: a missing timestamp must never resolve to
+    # today. What changed is WHICH control enforces it and HOW. The ingest
+    # data-integrity gate now runs before governance and refuses the event as
+    # FIELD_MISSING — a recorded refusal carrying a reason, rather than an
+    # uncaught exception surfacing four stages later from the cost registry.
+    #
+    # That is strictly the better outcome and it is also weaker evidence about
+    # the cost registry, so the registry's own guard is still asserted
+    # directly above (`as_of_date(None)` raises). The two together say: the
+    # registry still refuses, and the pipeline no longer needs it to.
+    result = RuntimePipeline().process_market_event(
+        instrument=_instrument(), market_event=event
+    )
+    assert result.stage == "INGEST"
+    assert result.decision.action == "NO_TRADE"
+    assert result.data_integrity.event_kind == "FIELD_MISSING"
+    assert "ts" in result.data_integrity.detail["missing"]
+    assert result.cost is None, (
+        "nothing may be priced from an event that was refused at ingest"
+    )
 
 
 def test_t5_overlapping_schedules_are_a_defect_not_a_tie_to_break():

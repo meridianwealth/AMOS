@@ -71,16 +71,34 @@ strategy:
     - ema_regime_v3
 gates:
   data_integrity:
+    # EVALUATED since 2026-08-06 by runtime/data_integrity.py, at the ingest
+    # boundary, before governance. Ruled by Hussain, open item #47.
+    #
+    # Until then NOTHING read these three keys. Apex had no staleness control,
+    # no plausibility check and no field validator; what refused a stale bar
+    # was the cost registry raising CostScheduleAbsent by accident, after
+    # governance, compliance, features and alpha had all consumed it.
     stale_bar_multiplier: 2.0
     outlier_sigma: 6.0
     required_fields:
+    # CORRECTED 2026-08-06. The list below previously read
+    #   ts, symbol, price, spread_bps, volume, ohlcv, regime
+    # and FOUR of those seven appear in no Apex market event: `price`,
+    # `volume`, `ohlcv` and `regime`. Events carry `close_d`/`close_4h`,
+    # `volume_4h`, and no ohlcv container. Enforcing the list as written would
+    # have refused every event Apex produces — config describing a schema that
+    # does not exist, which is the defect #47 was raised about, one layer up.
+    #
+    # `regime` is REMOVED and not renamed: Apex declares no market regime at
+    # all. That is the same absence that makes scenario families C1, C3, C4
+    # and C5 NOT_REGISTRABLE — there is no field to point at. Restore it when
+    # a regime concept exists, not before.
     - ts
     - symbol
-    - price
+    - venue
+    - close_d
     - spread_bps
-    - volume
-    - ohlcv
-    - regime
+    - volume_4h
 
   execution_quality:
     eqs_trade_min: 65

@@ -15,6 +15,7 @@ from adaptive_apex.governance.authority import (
     build_default_model,
     position_from_config,
 )
+from adaptive_apex.runtime.data_integrity import DataIntegrityGate
 from adaptive_apex.runtime.economics import EconomicsEngine
 from adaptive_apex.runtime.kernel import Kernel, KernelInput, KernelDecision
 from adaptive_apex.strategy.simple_v0 import SimpleV0Strategy
@@ -22,6 +23,7 @@ from adaptive_apex.runtime.types import PipelineResult
 from adaptive_apex.config import (
     load_yaml,
     get_cost_config,
+    get_data_integrity_config,
     get_economics_config,
     get_governance_config,
     get_strategy_config,
@@ -56,6 +58,7 @@ class RuntimePipeline:
     def __init__(
         self,
         compliance_gate: ShariaComplianceGate | None = None,
+        data_integrity_gate: DataIntegrityGate | None = None,
         feature_engine: FeatureEngine | None = None,
         alpha_model: BaseAlphaModel | None = None,
         cost_model: CostModel | None = None,
@@ -74,6 +77,23 @@ class RuntimePipeline:
         # no real notional to price against yet. Size-invariant under the only
         # registered schedule; load-bearing as soon as that stops being true.
         self.placeholder_notional_usd = cost_cfg["placeholder_notional_usd"]
+
+        # `gates.data_integrity`, evaluated at last (open item #47, ruled
+        # 2026-08-06). An empty `required_fields` is a configuration ERROR and
+        # not "nothing to check": a field validator with no fields passes
+        # everything while looking like a gate, which is the shape of the
+        # defect this whole item was raised about.
+        di_cfg = get_data_integrity_config(cfg)
+        if not di_cfg["required_fields"]:
+            raise ValueError(
+                "gates.data_integrity.required_fields is empty or absent in "
+                f"{config_path}. Refusing to run a field check that checks "
+                "nothing — see runtime/data_integrity.py.")
+        self.data_integrity_gate = data_integrity_gate or DataIntegrityGate(
+            required_fields=di_cfg["required_fields"],
+            stale_bar_multiplier=di_cfg["stale_bar_multiplier"],
+            outlier_sigma=di_cfg["outlier_sigma"],
+        )
 
         self.compliance_gate = compliance_gate or ShariaComplianceGate()
         self.feature_engine = feature_engine or FeatureEngine()
@@ -152,13 +172,84 @@ class RuntimePipeline:
             "environment": resolution.environment.value,
         }
 
+    def observe(self, market_event: dict):
+        """Show the ingest gate a bar without asking for a decision.
+
+        **Why this has to exist** (open item #47). The gate judges the stream
+        it is SHOWN, and `process_market_event` is not called for every bar: a
+        backtester holding a position stops asking the pipeline anything until
+        the position closes. To the gate, a holding period is indistinguishable
+        from a feed outage — and it duly reported one. S023's real run produced
+        **14 spurious STALENESS_DETECTED refusals, one per holding period**,
+        out of 5,120 calls.
+
+        The fault was placement, not the check: a gate that only sees the bars
+        somebody happened to ask about cannot reason about continuity. Callers
+        that skip bars call this for the ones they skip, so the gate's view of
+        the feed stays whole.
+
+        Returns the verdict so a caller can record a genuine fault found while
+        holding, rather than discarding it — but it never decides anything.
+        """
+        return self.data_integrity_gate.evaluate(market_event)
+
     def process_market_event(
         self,
         instrument: InstrumentSpec,
         market_event: dict,
     ) -> PipelineResult:
-        symbol = market_event["symbol"]
-        venue = market_event["venue"]
+        symbol = market_event.get("symbol")
+        venue = market_event.get("venue")
+
+        # INGEST. Before governance, before everything — open item #47, ruled
+        # 2026-08-06. Until this existed, a stale or implausible bar was
+        # consumed by governance, compliance, features and alpha, and was
+        # refused only if it happened to trip a control aimed at something
+        # else (the cost registry's date bound, then the eligibility floor).
+        #
+        # A REFUSAL RECORDED WITH A REASON, not an exception. That distinction
+        # is the whole finding Domain A produced: Apex was fail-closed by
+        # accident and had nothing to show for it afterwards.
+        #
+        # `.get()` above rather than `[]`: the field check owns the verdict on
+        # a missing key, and a KeyError raised before the gate runs would be
+        # the old behaviour wearing a new name.
+        integrity = self.data_integrity_gate.evaluate(market_event)
+        if not integrity.ok:
+            return PipelineResult(
+                status="SKIPPED",
+                stage="INGEST",
+                symbol=symbol,
+                venue=venue,
+                compliance=None,
+                features=None,
+                alpha=None,
+                cost=None,
+                economics=None,
+                decision=KernelDecision(
+                    action="NO_TRADE",
+                    reasons=(f"{integrity.event_kind}: {integrity.reason}",),
+                    alpha=None,
+                    cost=None,
+                    economics=None,
+                    alpha_diagnostics=None,
+                    governance=None,
+                ),
+                intent=None,
+                data_integrity=integrity,
+                screening_as_of=(self.screening_as_of.isoformat()
+                                 if self.screening_as_of else None),
+                # Governance was never resolved, so none of its fields have an
+                # honest value here. Left explicitly empty rather than
+                # defaulted: the class defaults ("A1", stage 0, LOCAL) are a
+                # position Apex holds, and reporting them would claim a
+                # resolution that never happened.
+                authority_held=None,
+                authority_requested=None,
+                gates_passed=(),
+                program_stage=None,
+                environment=None,
+            )
 
         # Threaded from the event, never read off a clock (Milestone 3) — a
         # decision made in 2024 must resolve eligibility, like cost, against
@@ -220,6 +311,7 @@ class RuntimePipeline:
                 intent=None,
                 screening_as_of=(self.screening_as_of.isoformat()
                              if self.screening_as_of else None),
+                data_integrity=integrity,
                 **self._governance_fields(governance),
             )
 
@@ -258,6 +350,7 @@ class RuntimePipeline:
                 # one resolution per decision on this path.
                 screening_as_of=(self.screening_as_of.isoformat()
                              if self.screening_as_of else None),
+                data_integrity=integrity,
                 **self._governance_fields(governance),
             )
 
@@ -331,5 +424,6 @@ class RuntimePipeline:
             # than recomputed here — one resolution per decision.
             screening_as_of=(self.screening_as_of.isoformat()
                              if self.screening_as_of else None),
+            data_integrity=integrity,
             **self._governance_fields(decision.governance),
         )
