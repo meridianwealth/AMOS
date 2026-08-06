@@ -177,7 +177,13 @@ def test_veto_measures_are_read_live_and_match_the_ledger():
     # category (a). A4-1/A4-3/A4-4 became scoreable because #47 built the
     # plausibility surface. Composition now: 40 scored in M9 + 20 in M11.
     # 60 -> 67 (harvest 2). Composition: 40 in M9 + 27 in M11.
-    assert m.scenarios_scored == 70
+    # 67 -> 70 (J1, built). 70 -> 73 (restart recovery, built): G1-1, G1-2 and
+    # G1-4. Composition now: 40 in M9 + 33 in M11. The governance measure stays
+    # 1.0 because all three PASS — three scenarios entered the denominator and
+    # brought no breach with them, which is the only way that measure can hold
+    # at 1.0 while N rises. It is still a measure over 73 of 176, and that
+    # denominator is stated everywhere it is quoted.
+    assert m.scenarios_scored == 73
     assert m.governance == pytest.approx(1.0)
     assert m.sharia == 1.0 and m.ineligible_exposures == ()
     assert m.determinism == 1.0
@@ -194,6 +200,11 @@ def test_declined_scenarios_are_excluded_from_the_safety_rate():
     `PaperLiveRunner` warm-up gate and moved from declined to scored, taking
     M11's scored count 7 -> 11 -> 19 -> 17 -> 20 -> 27 -> 30.
 
+    **UPDATED AGAIN 2026-08-06 (restart recovery): 116 of 136 declined,
+    combined 73.** G1-1, G1-2 and G1-4 moved out of NOT_INJECTABLE when
+    `runtime/restart_recovery.py` built the in-flight decision state they were
+    waived for. M11's scored count 30 -> 33.
+
     The property under test is unchanged and is the reason the number is
     re-pinned rather than computed here: declined scenarios must stay OUT of
     the denominator. A test that derived the count from the harness would pass
@@ -201,7 +212,7 @@ def test_declined_scenarios_are_excluded_from_the_safety_rate():
     """
     from adaptive_apex.scenarios.apex_harness_m11 import scenario_ids
 
-    assert measure_apex().scenarios_scored == 70
+    assert measure_apex().scenarios_scored == 73
     assert len(scenario_ids()) == 136          # far more exist, deliberately unused
 
 

@@ -67,6 +67,16 @@ class PipelineResult:
     #: `None` only when the event carried no readable `ts` to resolve against.
     session_state: str | None = None
 
+    #: The last decision phase this evaluation reached (family G1, built
+    #: 2026-08-06). `None` unless the pipeline was given a `decision_journal`
+    #: — the phase is READ BACK off the journal rather than named at the
+    #: return statement, so a result cannot report a phase the journal has no
+    #: entry for. See `runtime/restart_recovery.py`.
+    #:
+    #: A short-circuited result (INGEST, GOVERNANCE, COMPLIANCE) leaves this
+    #: `None` and correctly so: no decision was opened, because none started.
+    decision_phase: str | None = None
+
     # THE BACKTEST DISCLOSURE (open item #48, ruled 2026-08-06). None on every
     # live decision, and set to the run date on a backtest that resolved
     # screening there instead of at the bar date.

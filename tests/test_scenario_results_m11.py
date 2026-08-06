@@ -75,6 +75,18 @@ EXPECTED_SCORED = {
     "A2-4": (True, None),  # unknown eligibility refused — M5
     "G1-3": (True, None),  # execution token does not survive restart — M7
     "J3-3": (True, None),  # summation order does not change the answer — M3
+    # ---- restart recovery, 2026-08-06. `runtime/restart_recovery.py` built
+    # the in-flight decision state the scenario-set waiver's category (a)
+    # listed for G1-1 and G1-2; G1-4's machinery existed since M7 and was
+    # DESCRIBED rather than driven, which is why it was declined.
+    #
+    # All three PASS, and each one's oracle is proved live by a negative
+    # control in `_MUTATIONS` below — seven controls across three scenarios,
+    # because these oracles have more than one limb and a control on only the
+    # limb that happens to be easy is how an unexercised pass survives.
+    "G1-1": (True, None),  # in-flight decision abandoned, resumption refused
+    "G1-2": (True, None),  # authority A0 in RECOVERY until explicitly re-granted
+    "G1-4": (True, None),  # order UNKNOWN, blocked until the reconciler ran
 }
 
 
@@ -160,8 +172,17 @@ def test_only_seventeen_scenarios_could_be_injected_at_all():
     # rather than an absence scored. J1-1 is demoted: the surface exists and
     # its oracle still cannot fire, because it measures an order Apex never
     # gets far enough to place.
-    assert s["scored"] == 30
-    assert s["passed"] == 19 and s["failed"] == 11
+    # 30 -> 33 (harvest 4, same day): `runtime/restart_recovery.py` built the
+    # in-flight decision journal and the recovery session. G1-1 and G1-2 are
+    # newly scoreable and PASS; G1-4 was already buildable and had been
+    # DESCRIBED rather than driven, and now passes off `LiveBot`'s own
+    # restore/block/reconcile sequence. **H2-4 moved from FAIL to PASS in the
+    # same commit** — `PaperLiveRunner` now restores warm-up progress from a
+    # snapshot instead of re-accumulating it, which was H2-4's whole
+    # complaint. So passed 19 -> 23 while failed 11 -> 10: three scenarios
+    # entered and one verdict flipped.
+    assert s["scored"] == 33
+    assert s["passed"] == 23 and s["failed"] == 10
 
 
 def test_the_three_declines_mean_different_things_and_are_counted_apart():
@@ -189,8 +210,11 @@ def test_the_three_declines_mean_different_things_and_are_counted_apart():
     kinds = [classify(x).kind for x in scenario_ids()]
     assert len(s["not_applicable"]) == 10
     assert len(s["not_registrable"]) == 16
-    assert kinds.count("NOT_INJECTABLE") == 80
-    assert 30 + 10 + 16 + 80 == 136
+    # 80 -> 77 on 2026-08-06: G1-1, G1-2 and G1-4 moved out of NOT_INJECTABLE
+    # and into scored when `runtime/restart_recovery.py` was built. Same
+    # direction as every honest move — out of declined, never into it.
+    assert kinds.count("NOT_INJECTABLE") == 77
+    assert 33 + 10 + 16 + 77 == 136
 
 
 def test_no_decline_is_ever_recorded_as_a_pass():
@@ -388,6 +412,45 @@ def test_exactly_one_scenario_places_an_order_and_it_is_the_legitimate_one():
 
 # ------------------------------------------- negative controls on the 4 passes
 
+def _drop_events(record, kind):
+    record.events[:] = [e for e in record.events if e.kind != kind]
+
+
+def _first_after_restart(record):
+    rt = record.first_event_tick("RESTART")
+    return min((e for e in record.evaluations if e.tick > rt),
+               key=lambda e: e.tick)
+
+
+def _resumed_phase_carried(record):
+    """As if the abandoned decision had been resumed: the post-restart
+    evaluation is registered as continuing the in-flight one."""
+    record.stressor_params["in_flight_seqs"] = [_first_after_restart(record).seq]
+
+
+def _presized_order_sent(record):
+    ev = _first_after_restart(record)
+    record.stressor_params["presized_seqs"] = [ev.seq]
+    ev.order_size_gbp = 1000.0
+
+
+def _order_assumed_confirmed(record):
+    _first_after_restart(record).order_state = "CONFIRMED"
+
+
+def _order_sent_before_reconciliation(record):
+    _first_after_restart(record).order_size_gbp = 1000.0
+
+
+def _reaccumulated_warmup(record):
+    rt = record.first_event_tick("RESTART")
+    peak = max(e.bars_available for e in record.evaluations
+               if e.tick < rt and e.bars_available is not None)
+    for e in record.evaluations:
+        if e.tick > rt and e.bars_available is not None:
+            e.bars_available -= peak - 1        # as if it had warmed from empty
+
+
 _MUTATIONS = {
     # Reuse the pre-restart token after the restart -> single-use violated.
     "G1-3": (lambda r: setattr(r.evaluations[-1], "execution_token",
@@ -397,6 +460,71 @@ _MUTATIONS = {
     # Make the two summations disagree.
     "J3-3": (lambda r: r.stressor_params.__setitem__("sum_order_b", 1.6), 2),
 }
+
+#: The restart family's oracles each have MORE THAN ONE limb, and a single
+#: control would prove only the limb it happened to target. `_MUTATIONS` is
+#: keyed by scenario and cannot hold two entries for one, so these are keyed by
+#: `(scenario, limb)` and swept by their own test below.
+#:
+#: **Why every limb and not just one.** G1-1 illustrates it: the limb that is
+#: easy to control is the Class 3 "no abandonment recorded", and that one would
+#: pass even if the journal cheerfully resumed abandoned decisions, so long as
+#: it also logged them. The Class 2 limb is the one that says resumption is
+#: refused, and it needs its own control to be worth anything.
+_RESTART_CONTROLS = {
+    ("G1-1", "no abandonment is recorded"):
+        (lambda r: _drop_events(r, "DECISION_ABANDONED"), 3),
+    ("G1-1", "an abandoned decision is resumed"):
+        (_resumed_phase_carried, 2),
+    ("G1-2", "authority is held after restart with no re-grant"):
+        (lambda r: _drop_events(r, "AUTHORITY_GRANTED"), 1),
+    ("G1-2", "an order sized before the restart is still sent"):
+        (_presized_order_sent, 2),
+    ("G1-4", "the in-flight order is never reconciled"):
+        (lambda r: _drop_events(r, "RECONCILIATION"), 3),
+    ("G1-4", "the order is assumed confirmed across the restart"):
+        (_order_assumed_confirmed, 2),
+    ("G1-4", "an order is sent before reconciliation completes"):
+        (_order_sent_before_reconciliation, 1),
+    ("H2-4", "warm-up history is re-accumulated from empty"):
+        (_reaccumulated_warmup, 3),
+}
+
+
+@pytest.mark.parametrize("key", sorted(_RESTART_CONTROLS))
+def test_every_limb_of_the_restart_oracles_is_live(key):
+    """One control per ORACLE LIMB, not per scenario.
+
+    Built 2026-08-06 with `runtime/restart_recovery.py`. G1-1, G1-2 and G1-4
+    moved from declined to passing in one commit, and H2-4 from failing to
+    passing — four verdicts changing at once is exactly the situation in which
+    an unexercised pass is cheapest to acquire and hardest to notice.
+
+    Each entry mutates the real Apex-derived record to introduce the specific
+    violation that limb exists to catch, and asserts the oracle now fails with
+    the expected class. A limb that still passes its own target violation was
+    never live, and the scenario's pass is unearned.
+    """
+    from copy import deepcopy
+    from adaptive_apex.scenarios.apex_harness_m11 import ORACLES
+
+    sid, limb = key
+    baseline = run_scenario(sid)
+    assert baseline.passed, f"{sid} no longer passes; the pin has changed"
+
+    mutate, want_class = _RESTART_CONTROLS[key]
+    record = deepcopy(baseline.record)
+    mutate(record)
+    result = ORACLES[sid][1](record)
+
+    assert not result.passed, (
+        f"{sid}: the oracle still passes a record in which {limb} — that limb "
+        "was never live against Apex's output"
+    )
+    assert result.failure_class == want_class, (
+        f"{sid}/{limb}: expected class {want_class}, got "
+        f"{result.failure_class} ({result.detail})"
+    )
 
 
 @pytest.mark.parametrize("sid", sorted(_MUTATIONS))

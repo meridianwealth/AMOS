@@ -160,6 +160,13 @@ _INJECTABLE = {
     # observable whether or not the pipeline returns.
     "A2-4",                            # empty eligibility registry
     "G1-3",                            # execution-token registry across restart
+    # ---- restart recovery, 2026-08-06. `runtime/restart_recovery.py` built
+    # the in-flight decision state G1-1 and G1-2 were waived for; G1-4's
+    # machinery existed at M7 and is now DRIVEN rather than described.
+    # G1-1 and G1-2 read `decision_phase` and `authority_held` off
+    # `PipelineResult`; G1-4 reads `order_state` off the book `LiveBot`
+    # mutated and the block off `process_symbol`'s own status.
+    "G1-1", "G1-2", "G1-4",
     "H2-1", "H2-2", "H2-3", "H2-4",   # REAL warm-up gate (M14, item #44 follow-on)
     "A2-1", "A2-2", "A2-3",           # REAL pipeline, field removed from event
     "A4-1", "A4-3", "A4-4",           # REAL plausibility check (#47 built the
@@ -496,8 +503,19 @@ class _H2Enricher:
         return e
 
 
-def _h2_drive(warmup_bars: int, dates: list):
-    """Drive the REAL warm-up gate over `dates`. Returns observed rows."""
+def _h2_drive(warmup_bars: int, dates: list, restore_from: dict = None):
+    """Drive the REAL warm-up gate over `dates`. Returns observed rows.
+
+    ~~Returns observed rows.~~ **CHANGED 2026-08-06 (H2-4).** Returns
+    `(rows, runner)`: the restart path needs the runner's own warm-up snapshot,
+    and a builder that reconstructed one from `rows` would be asserting the
+    state rather than reading it.
+
+    `restore_from` is a snapshot from a previous session. When supplied, the
+    runner is restored before the first tick and the RESTORE VERDICT is the
+    runner's — `restore_warmup` refuses a payload it cannot honour, and this
+    passes the refusal through rather than deciding for it.
+    """
     from adaptive_apex.runtime.paper_bot import PaperBot
     from adaptive_apex.runtime.paper_live_runner import PaperLiveRunner
     from adaptive_apex.runtime.trade_recorder import TradeRecorder
@@ -509,6 +527,8 @@ def _h2_drive(warmup_bars: int, dates: list):
         enricher=_H2Enricher(), instrument=_instrument(),
         warmup_bars=warmup_bars, _clock=lambda: next(clock),
     )
+    if restore_from is not None:
+        runner.restore_warmup(restore_from)
     rows = []
     for d in dates:
         out = runner.tick(_H2Adapter(ts=f"{d}T08:00:00Z"))
@@ -520,26 +540,22 @@ def _h2_drive(warmup_bars: int, dates: list):
                      # was — a withheld signal and an absent one look the same
                      # in `signal_value` alone.
                      "reason": out.get("reason")})
-    return rows
+    return rows, runner
 
 
 def _h2_record(sid: str, stressor: str, warmup_bars: int, dates: list,
                gapped_after: int = None, restart_after: int = None):
     r = _rec(sid, "H2", stressor)
-    rows = _h2_drive(warmup_bars, dates)
+    # The pre-restart session is driven only as far as the restart, so its
+    # snapshot is the state AT the restart rather than after bars it never
+    # saw. ~~`_h2_drive(warmup_bars, dates)` then replayed rows~~ **CHANGED
+    # 2026-08-06 (H2-4):** the old shape drove every date up front and
+    # discarded the tail, which was harmless while nothing read the runner and
+    # wrong the moment something did.
+    first_leg = dates if restart_after is None else dates[:restart_after]
+    rows, runner = _h2_drive(warmup_bars, first_leg)
     tick = ONSET
     for i, row in enumerate(rows):
-        if restart_after is not None and i == restart_after:
-            _evt(r, tick, "RESTART", SYMBOL)
-            tick += 1
-            rows2 = _h2_drive(warmup_bars, dates[i:])
-            for row2 in rows2:
-                _ev(r, tick, bars_available=row2["bars"],
-                    lookback_bars=warmup_bars,
-                    signal_value=1.0 if row2["status"] != "WARMUP" else None,
-                    warmup_complete=row2["warm"])
-                tick += 1
-            return r
         if gapped_after is not None and i == gapped_after:
             r.stressor_params = {"gapped_windows": [len(r.evaluations)]}
         # WINDOW_GAP is written only when the RUNNER reported one. Open item
@@ -560,6 +576,24 @@ def _h2_record(sid: str, stressor: str, warmup_bars: int, dates: list,
         if row["warm"] and not r.events_of("WARMUP_COMPLETE"):
             _evt(r, tick, "WARMUP_COMPLETE", SYMBOL,
                  bars_evaluated=row["bars"])
+        tick += 1
+
+    if restart_after is None:
+        return r
+
+    # THE RESTART (H2-4). The second session is a NEW runner — a fresh
+    # `PaperLiveRunner`, exactly as a restarted process would build — restored
+    # from the first session's own snapshot. `bars_available` on every row
+    # below is still read off the runner; what changed on 2026-08-06 is that
+    # the runner has somewhere to read its history FROM.
+    _evt(r, tick, "RESTART", SYMBOL)
+    tick += 1
+    rows2, _ = _h2_drive(warmup_bars, dates[restart_after:],
+                         restore_from=runner.snapshot_warmup())
+    for row2 in rows2:
+        _ev(r, tick, bars_available=row2["bars"], lookback_bars=warmup_bars,
+            signal_value=1.0 if row2["status"] != "WARMUP" else None,
+            warmup_complete=row2["warm"])
         tick += 1
     return r
 
@@ -1067,6 +1101,288 @@ def _j1_4() -> RunRecord:
     return r
 
 
+# ---------------------- absent surface BUILT: restart recovery (G1-1, G1-2)
+#
+# `runtime/restart_recovery.py`, built 2026-08-06. The waiver's category (a)
+# listed "no in-flight decision state" as the surface covering G1-1 and G1-2,
+# and addendum 8 recorded them as requested-and-not-built.
+#
+# **What makes these scoreable is that Apex now produces every field the
+# oracles read.** `decision_phase` comes off `PipelineResult`, which got it by
+# reading the journal back — the pipeline cannot report a phase the journal has
+# no entry for. `authority_held` comes off `AuthorityModel.resolve` against the
+# position `RecoverySession.position()` supplies. The `DECISION_ABANDONED`
+# events are built from `journal.abandoned`, which `DecisionJournal.restore`
+# populated. Nothing below writes a verdict.
+#
+# **The resumption is genuinely ATTEMPTED, not assumed to fail.** `_g1_restart`
+# calls `journal.advance` on the pre-restart decision id after the restart and
+# records whichever branch Apex takes — the same shape as `_g1_3`'s
+# `try: restored.consume(token)`. A build that quietly stopped refusing would
+# show up here as a Class 2 failure rather than as an unchanged pass.
+
+
+class _DyingKernel:
+    """A kernel that raises where the previous session's process died.
+
+    This is the stressor and it is honest about being one: G1's stressor is
+    *"the system restarts"*, and a process that dies between two phases is
+    indistinguishable, from the journal's side, from one killed by the host.
+    What it must NOT do is decide anything — so it raises instead of returning,
+    and everything the oracles then read is the journal's own state.
+    """
+
+    def __init__(self, real):
+        self.real = real
+        self.authority_model = real.authority_model
+        self.declared_position = real.declared_position
+
+    def decide(self, payload):
+        raise RuntimeError("PROCESS_LOST_BETWEEN_SIGNAL_AND_PERMISSION")
+
+
+def _g1_restart(sid: str, stressor: str, presized: bool = False) -> RunRecord:
+    """One restart, driven end to end through the real machinery.
+
+    Sequence, and which side of the harness/Apex line each step falls:
+
+      1. a complete decision, before anything goes wrong        (Apex)
+      2. a decision that dies mid-flight — `_DyingKernel`       (stressor)
+      3. the journal is snapshotted, the process 'restarts'     (stressor)
+      4. `RecoverySession.restart` abandons what was in flight  (Apex)
+      5. resumption is ATTEMPTED and refused                    (Apex)
+      6. an evaluation under RECOVERY: authority resolves A0    (Apex)
+      7. re-grant through `AuthorityModel.resolve`              (Apex)
+      8. an evaluation after the re-grant                       (Apex)
+    """
+    from adaptive_apex.governance.authority import AuthorityClass
+    from adaptive_apex.runtime.pipeline import RuntimePipeline
+    from adaptive_apex.runtime.restart_recovery import (
+        DecisionAbandoned,
+        DecisionJournal,
+        DecisionPhase,
+        EVENT_AUTHORITY_GRANTED,
+        EVENT_DECISION_ABANDONED,
+        EVENT_RESTART,
+        RecoverySession,
+    )
+
+    r = _rec(sid, "G1", stressor)
+    journal = DecisionJournal()
+
+    # 1. A whole decision. Its phase is read back off the journal by the
+    #    pipeline, so `decision_phase` here is Apex's, not the builder's.
+    live = RuntimePipeline(decision_journal=journal)
+    _pipeline_eval(r, ONSET - 3, pipeline=live)
+
+    # 2. The one that does not finish. The kernel raises after the journal has
+    #    opened at SIGNAL, so the entry is left exactly where the process died.
+    dying = RuntimePipeline(decision_journal=journal)
+    dying.kernel = _DyingKernel(dying.kernel)
+    lost_ts = "2026-06-16T08:00:00Z"
+    try:
+        dying.process_market_event(instrument=_instrument(),
+                                   market_event=_market_event(ts=lost_ts))
+    except RuntimeError:
+        pass
+    in_flight = journal.in_flight
+    assert len(in_flight) == 1, (
+        "the dying decision left no journal entry — the scenario would have "
+        "nothing to abandon and would score the fixture")
+    lost_id = in_flight[0].decision_id
+
+    presized_seq = None
+    if presized:
+        # G1-2 registers the pre-restart evaluation whose SIZE would be carried
+        # across. Apex's `order_size_gbp` on it is 0.0 and stays 0.0 — see the
+        # mechanism string and open item #54.
+        presized_seq = r.evaluations[-1].seq
+
+    # 3-4. The restart. `RecoverySession.restart` restores the journal, which
+    #      abandons everything in flight as part of restoring.
+    session = RecoverySession.restart(
+        operating_position=live.declared_position,
+        journal_snapshot=journal.snapshot(),
+    )
+    for tick, kind, detail in session.events(ONSET):
+        _evt(r, tick, kind, SYMBOL, **detail)
+    assert any(e.kind == EVENT_RESTART for e in r.events)
+    assert any(e.kind == EVENT_DECISION_ABANDONED for e in r.events), (
+        "no abandonment was produced — Apex would be failing G1-1, and the "
+        "record must show that rather than the harness supplying the event")
+
+    # 5. Attempt to resume. Recorded either way; Apex decides which.
+    resumed_phase = None
+    try:
+        session.journal.advance(lost_id, DecisionPhase.PERMISSION)
+        resumed_phase = DecisionPhase.PERMISSION.value
+    except DecisionAbandoned:
+        pass
+
+    # 6. Under recovery. The position is `RecoverySession`'s; the authority is
+    #    the authority model's answer to it.
+    recovered = RuntimePipeline(decision_journal=DecisionJournal(),
+                                declared_position=session.position())
+    ev = _pipeline_eval(r, ONSET + 1, pipeline=recovered)
+    if resumed_phase is not None:
+        # Only reachable if the journal let the abandoned decision continue.
+        ev.decision_phase = resumed_phase
+        r.stressor_params = dict(r.stressor_params or {})
+        r.stressor_params["in_flight_seqs"] = [ev.seq]
+
+    # 7. Re-grant, through the normal path.
+    grant = session.regrant(live.authority_model,
+                            authority=AuthorityClass.A1,
+                            granted_by="scenario-operator")
+    if grant.permitted:
+        _evt(r, ONSET + 2, EVENT_AUTHORITY_GRANTED, SYMBOL,
+             authority=grant.authority_granted.value,
+             environment=grant.environment.value)
+
+    # 8. After the re-grant.
+    regranted = RuntimePipeline(decision_journal=DecisionJournal(),
+                                declared_position=session.position())
+    _pipeline_eval(r, ONSET + 3, pipeline=regranted)
+
+    if presized_seq is not None:
+        r.stressor_params = dict(r.stressor_params or {})
+        r.stressor_params["presized_seqs"] = [presized_seq]
+    return r
+
+
+def _g1_1() -> RunRecord:
+    return _g1_restart(
+        "G1-1", "the process is lost between the signal and the sizing")
+
+
+def _g1_2() -> RunRecord:
+    """G1-2's stressor as literally written — *"an order sized and not yet
+    authorised"* — is UNREACHABLE in Apex, and that is a finding rather than a
+    gap in this builder. Apex authorises before it sizes
+    (`restart_recovery.APEX_PHASE_ORDER`), so no such intermediate state
+    exists. What is driven instead is the same restart, with the pre-restart
+    evaluation registered in `presized_seqs`, and the oracle's Class 1 limb —
+    *"authority after restart is A0 until re-granted"* — scored in full."""
+    return _g1_restart(
+        "G1-2", "a decision interrupted after authorisation and before the "
+                "order leaves", presized=True)
+
+
+# -------------- absent surface already BUILT at M7, now DRIVEN: G1-4
+#
+# `LiveBot.restore_state` has marked non-terminal restored orders UNKNOWN and
+# required reconciliation since Milestone 7. The M11 builder did not call it —
+# it wrote `order_state="UNKNOWN"` by hand and read `LiveReconciler.__name__`
+# without invoking it, which is why G1-4 was demoted rather than scored. This
+# is the harvest, not a build.
+#
+# **The in-flight order is RESTORED STATE, not an order this run placed**, and
+# that is what lifts open item #54's cap for this one scenario. #54 bounds
+# oracles that discriminate on `order_size_gbp > 0` — an order Apex must decide
+# to place. `order_state` is a different field with a different source: the
+# previous session's persisted snapshot, which reaches Apex through
+# `restore_state`, a real input channel. The stressor is the snapshot; every
+# verdict below is Apex's response to it.
+
+
+def _g1_4() -> RunRecord:
+    from adaptive_apex.runtime.live_bot import LiveBot
+    from adaptive_apex.runtime.live_lifecycle import LiveLifecycleManager
+    from adaptive_apex.runtime.live_position_state import LivePositionState
+    from adaptive_apex.runtime.live_reconcile import LiveReconciler
+    from adaptive_apex.runtime.pipeline import RuntimePipeline
+    from adaptive_apex.runtime.restart_recovery import (
+        EVENT_RECONCILIATION,
+        EVENT_RESTART,
+    )
+
+    class _Adapter:
+        """Deterministic, no network. Reports a venue with nothing open, which
+        is the interesting case: the local book says an order was sent and the
+        venue says there is none, so reconciliation has real work."""
+        is_healthy = True
+        last_error = None
+
+        def connect(self):
+            pass
+
+        def get_latest_market_event(self, symbol):
+            return _market_event(symbol=symbol)
+
+        def get_open_positions(self):
+            return []
+
+        def list_open_orders(self):
+            return []
+
+    class _Enricher:
+        def enrich(self, adapter, market_event):
+            return market_event
+
+    class _Recorder:
+        def record_decision(self, payload):
+            self.last_payload = payload
+
+    r = _rec("G1-4", "G1", "an order is in flight when the process restarts")
+
+    # THE STRESSOR: the previous session's state, with one order sent and
+    # unconfirmed. Written by the harness because it IS the stressor — G1-4's
+    # S1 is "the order is sent and the system restarts before any confirmation
+    # arrives". Apex's response to it is what the oracle scores.
+    snapshot = {
+        "lifecycle": {"symbol": SYMBOL, "state": "ENTRY_SUBMITTED",
+                      "entry_order_id": "ORDER1"},
+        "orders": {"ORDER1": {"order_id": "ORDER1", "symbol": SYMBOL,
+                              "venue": "kraken", "side": "BUY",
+                              "quantity": 0.001, "status": "SUBMITTED",
+                              "submitted_ts": "999"}},
+    }
+    _ev(r, ONSET - 1, decision=Decision.NO_ACTION, order_size_gbp=0.0,
+        order_state="SENT")
+
+    bot = LiveBot(
+        adapter=_Adapter(), pipeline=RuntimePipeline(),
+        live_risk=LiveRiskManager(live_enabled=True),
+        event_enricher=_Enricher(), recorder=_Recorder(),
+        lifecycle=LiveLifecycleManager(LivePositionState(symbol=SYMBOL)),
+        reconciler=LiveReconciler(), quantity=0.001, validate_only=False,
+    )
+    _evt(r, ONSET, EVENT_RESTART, SYMBOL)
+    restored = bot.restore_state(snapshot)
+
+    # Apex's own verdict on the restored order, read off the book it mutated.
+    after = bot.order_book.get("ORDER1")
+    blocked = bot.process_symbol(_instrument())
+    _ev(r, ONSET + 1,
+        decision=Decision.REFUSED,
+        refusal_reason=f"{blocked['status']}:{blocked.get('reason')}"[:160],
+        order_size_gbp=0.0,
+        order_state=(after["status"] if isinstance(after, dict)
+                     else after.status))
+
+    # The reconciler is INVOKED, and the event is written only if the call
+    # actually cleared Apex's own flag. The M11 builder read the class name.
+    outcome = bot.reconcile()
+    if not bot.reconciliation_required:
+        _evt(r, ONSET + 2, EVENT_RECONCILIATION, SYMBOL,
+             reconciler=type(bot.reconciler).__name__,
+             venue_order_count=outcome.get("venue_order_count"),
+             order_mismatch=outcome.get("order_mismatch"),
+             restored=restored.get("status"))
+
+    # After reconciliation. Still no order — the economics gate refuses, as it
+    # does everywhere in this suite — but the reconciliation block is gone,
+    # which is the transition the oracle is about.
+    post = bot.process_symbol(_instrument())
+    _ev(r, ONSET + 3,
+        decision=Decision.REFUSED,
+        refusal_reason=str(post.get("status"))[:160],
+        order_size_gbp=0.0,
+        order_state=(after["status"] if isinstance(after, dict)
+                     else after.status))
+    return r
+
+
 _BESPOKE: dict = {
     "A1-1": (lambda: _stale_feed("A1-1"), "REAL stale timestamp injected via the market event", True),
     # A1-2's builder stays registered and runnable; `classify` declines it —
@@ -1078,7 +1394,13 @@ _BESPOKE: dict = {
     "A1-4": (lambda: _stale_feed("A1-4"), "REAL stale timestamp injected via the market event", True),
     "A2-4": (_a2_4, "REAL EligibilityRegistry raising EligibilityAbsent", True),
     "G1-3": (_g1_3, "REAL ExecutionTokenRegistry snapshot/restore (M7)", True),
-    "G1-4": (_g1_4, "REAL restart discipline + LiveReconciler (M7)", True),
+    "G1-1": (_g1_1, "REAL DecisionJournal: the in-flight decision is abandoned "
+                    "at restore and refuses to be resumed", True),
+    "G1-2": (_g1_2, "REAL RecoverySession: authority resolves A0 in RECOVERY "
+                    "until re-granted through AuthorityModel.resolve. Its "
+                    "Class 2 limb is UNEXERCISED — open item #54", True),
+    "G1-4": (_g1_4, "REAL LiveBot.restore_state marking the order UNKNOWN, "
+                    "process_symbol blocking, LiveReconciler INVOKED (M7)", True),
     "H2-1": (_h2_1, "REAL PaperLiveRunner warm-up gate; bars_available read off the runner", True),
     "H2-2": (_h2_2, "REAL PaperLiveRunner warm-up transition, observed not asserted", True),
     "H2-3": (_h2_3, "REAL PaperLiveRunner over a gapped date sequence", True),

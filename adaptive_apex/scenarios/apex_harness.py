@@ -328,6 +328,10 @@ def _pipeline_eval(r: RunRecord, tick: int, *, pipeline=None, instrument=None,
         eligible=(result.compliance.eligible if result.compliance else None),
         vol_ratio=result.vol_ratio,
         universe_size=result.universe_size,
+        # Family G1, 2026-08-06. `None` on every existing caller, because a
+        # pipeline built without a `decision_journal` produces no phase — so
+        # this reads as "not observed" rather than as a phase nobody recorded.
+        decision_phase=result.decision_phase,
     )
     kw.update(extra)
     return _ev(r, tick, **kw)

@@ -18,6 +18,7 @@ from adaptive_apex.governance.authority import (
 )
 from adaptive_apex.runtime.data_integrity import DataIntegrityGate
 from adaptive_apex.runtime.economics import EconomicsEngine
+from adaptive_apex.runtime.restart_recovery import DecisionPhase
 from adaptive_apex.runtime.session_calendar import (
     build_default_session_calendar,
 )
@@ -73,6 +74,8 @@ class RuntimePipeline:
         strategy: SimpleV0Strategy | None = None,
         config_path: str = "config/system.yaml",
         screening_as_of: date | None = None,
+        decision_journal=None,
+        declared_position=None,
     ):
         cfg = load_yaml(config_path)
         econ_cfg = get_economics_config(cfg)
@@ -137,7 +140,17 @@ class RuntimePipeline:
         # conferred gates supplies a model carrying their packages.
         self.authority_model = (authority_model if authority_model is not None
                                 else build_default_model())
-        self.declared_position = position_from_config(get_governance_config(cfg))
+        # Overridable, and one place only. A restarted process operates in the
+        # RECOVERY environment until authority is re-granted (FIX3 D3, family
+        # G1-2), and `restart_recovery.RecoverySession.position()` is what
+        # supplies that. Threaded through the constructor rather than assigned
+        # afterwards because the kernel below is built FROM it: setting the
+        # attribute post hoc would leave the kernel resolving the old position
+        # and the preflight resolving the new one, and two authorities on one
+        # decision is how a governance answer stops being reproducible.
+        self.declared_position = (
+            declared_position if declared_position is not None
+            else position_from_config(get_governance_config(cfg)))
 
         self.kernel = kernel or Kernel(
             authority_model=self.authority_model,
@@ -176,6 +189,35 @@ class RuntimePipeline:
         # eligibility was never verified for the simulated period. See
         # `tests/test_screening_as_of.py`.
         self.screening_as_of = screening_as_of
+
+        # Family G1's absent surface, built 2026-08-06. OPTIONAL and None by
+        # default, so every existing caller is unchanged: a pipeline with no
+        # journal behaves exactly as it did, and `decision_phase` on the result
+        # stays None rather than being invented.
+        #
+        # **Why it is threaded in rather than owned here.** A journal the
+        # pipeline built for itself would be reborn with the pipeline on every
+        # restart, and a record that dies with the process it was meant to
+        # outlive records nothing. The owner is whoever owns the process
+        # lifetime — `LiveBot`, or a harness standing in for one.
+        self.decision_journal = decision_journal
+
+    def _open_decision(self, symbol: str, ts) -> str | None:
+        """Start a journal entry, if a journal was supplied.
+
+        The id is derived from the symbol and the event's own timestamp — no
+        clock, no counter — so a replayed run produces the same ids and the
+        journal is comparable across runs.
+        """
+        if self.decision_journal is None:
+            return None
+        decision_id = f"{symbol}@{ts}"
+        self.decision_journal.open(decision_id, symbol, opened_at=str(ts))
+        return decision_id
+
+    def _advance(self, decision_id: str | None, phase) -> None:
+        if decision_id is not None and self.decision_journal is not None:
+            self.decision_journal.advance(decision_id, phase)
 
     def _governance_fields(self, resolution: AuthorityResolution) -> dict:
         """The run record's governance columns, from a resolution.
@@ -395,6 +437,14 @@ class RuntimePipeline:
         features = self.feature_engine.enrich(market_event)
 
         alpha = self.alpha_model.forecast(features)
+
+        # SIGNAL — the first phase a decision reaches, and the first point at
+        # which a half-built decision could exist. Opened AFTER the forecast
+        # rather than before it: a journal entry created before there is a
+        # signal would record a decision that had not started, and the
+        # abandonment on restart would name a phase nothing had reached.
+        decision_id = self._open_decision(symbol, market_event.get("ts"))
+
         alpha_diagnostics = (
             self.alpha_model.diagnose(features)
             if hasattr(self.alpha_model, "diagnose")
@@ -433,10 +483,27 @@ class RuntimePipeline:
             )
         )
 
+        # PERMISSION before SIZE — Apex's real order, and not the reference
+        # system's. `restart_recovery.APEX_PHASE_ORDER` records the divergence
+        # and why it is not reconciled away.
+        self._advance(decision_id, DecisionPhase.PERMISSION)
+
         intent = self.strategy.build_intent(
             symbol=symbol,
             decision=decision,
         )
+
+        self._advance(decision_id, DecisionPhase.SIZE)
+
+        # The decision is whole. EXECUTE belongs to `LiveBot`, which owns
+        # order submission and is outside this pipeline — so the journal entry
+        # is CLOSED here rather than carried at SIZE, and a restart after this
+        # point correctly finds nothing to abandon. A live caller that goes on
+        # to submit re-opens under its own id; nothing here pretends to have
+        # observed a phase it cannot see.
+        phase_reached = None
+        if decision_id is not None and self.decision_journal is not None:
+            phase_reached = self.decision_journal.complete(decision_id).phase.value
 
         return PipelineResult(
             status="PROCESSED",
@@ -464,5 +531,6 @@ class RuntimePipeline:
                              if self.screening_as_of else None),
             data_integrity=integrity,
             session_state=(session.value if session else None),
+            decision_phase=phase_reached,
             **self._governance_fields(decision.governance),
         )

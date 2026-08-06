@@ -118,3 +118,40 @@ class WindowContinuity:
             )
         return WindowVerdict(continuous=True, bars=bars, evaluated=True,
                              largest_gap=largest, baseline=baseline)
+
+    # ------------------------------------------------ across a restart (H2-4)
+    #
+    # Added 2026-08-06 with `runtime/restart_recovery.py`. H2-4's expected
+    # behaviour is *"history is restored from the record rather than
+    # re-accumulated"*, and a warm-up count restored without its timestamps
+    # would leave the continuity check blind on exactly the bars it had already
+    # judged: `check()` reports `evaluated=False` below `MIN_SPACINGS`, so a
+    # restarted runner would compute signals with continuity unchecked while
+    # reporting itself warm. Restoring the count alone is the more dangerous
+    # half-fix, which is why both deques travel.
+
+    def snapshot(self) -> dict:
+        """Everything needed to answer `check()` identically after a restart."""
+        return {
+            "lookback": self.lookback,
+            "multiplier": self.multiplier,
+            "history": self._history,
+            "ts": {sym: list(win) for sym, win in self._ts.items()},
+            "spacings": {sym: list(sp) for sym, sp in self._all_spacings.items()},
+        }
+
+    @classmethod
+    def restore(cls, payload: dict) -> "WindowContinuity":
+        """Rebuild from a snapshot. A classmethod returning a NEW object, like
+        `ExecutionTokenRegistry.restore` and `DecisionJournal.restore` — an
+        instance method whose result is discarded is the false-restore this
+        suite has already built once (see the M11 harness's `_g1_3` note)."""
+        window = cls(lookback=int(payload["lookback"]),
+                     multiplier=float(payload.get("multiplier",
+                                                  DEFAULT_MULTIPLIER)),
+                     history=int(payload.get("history", 200)))
+        for sym, values in (payload.get("ts") or {}).items():
+            window._ts[sym] = deque(values, maxlen=window.lookback)
+        for sym, values in (payload.get("spacings") or {}).items():
+            window._all_spacings[sym] = deque(values, maxlen=window._history)
+        return window

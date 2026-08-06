@@ -133,3 +133,71 @@ class PaperLiveRunner:
     @property
     def last_bar_date(self) -> str | None:
         return self._last_bar_date
+
+    # ------------------------------------------------ across a restart (H2-4)
+    #
+    # Built 2026-08-06 alongside `runtime/restart_recovery.py`. H2-4 scored a
+    # Class 3 failure until this existed, and the failure was accurate: nothing
+    # persisted `_bars_evaluated`, so a restarted runner warmed up again from
+    # empty. H2-4's own words for the consequence — *"a system restarted often
+    # enough never leaves warm-up at all"*.
+    #
+    # **This is state restoration, not a claim that history is verified.** The
+    # snapshot is whatever the previous session observed. If that session's
+    # bars were wrong, the restored ones are wrong in the same way. The
+    # continuity window travels with the count for the reason recorded in
+    # `window_continuity.snapshot` — restoring the count alone would leave the
+    # runner reporting itself warm while the gap check had nothing to judge.
+
+    WARMUP_SCHEMA_VERSION = "paper_warmup_v1"
+
+    def snapshot_warmup(self) -> dict:
+        return {
+            "schema_version": self.WARMUP_SCHEMA_VERSION,
+            "warmup_bars": self.warmup_bars,
+            "bars_evaluated": self._bars_evaluated,
+            "last_bar_date": self._last_bar_date,
+            "window": self.window.snapshot() if self.window is not None else None,
+        }
+
+    def restore_warmup(self, payload: dict | None) -> dict:
+        """Restore warm-up progress from a previous session.
+
+        Refuses rather than partially restores. Three refusals, each returning
+        a status and leaving the runner untouched:
+
+          - no snapshot at all — a first start, not a restart
+          - an unrecognised schema version — the same fail-closed rule
+            `LiveStateStore.load` already applies, and for the same reason: a
+            payload from a version that counted bars differently would restore
+            a number that means something else
+          - a different `warmup_bars` — the count is only meaningful against
+            the threshold it was accumulated toward. Restoring 7 bars into a
+            runner requiring 20 would report progress that was never made.
+
+        A refusal is not a failure: the runner simply warms up from empty, as
+        it did before this method existed.
+        """
+        if not payload:
+            return {"status": "NO_SNAPSHOT", "restored": False}
+        if payload.get("schema_version") != self.WARMUP_SCHEMA_VERSION:
+            return {"status": "UNSUPPORTED_WARMUP_VERSION", "restored": False,
+                    "found_version": payload.get("schema_version"),
+                    "expected_version": self.WARMUP_SCHEMA_VERSION}
+        if int(payload.get("warmup_bars", -1)) != self.warmup_bars:
+            return {"status": "WARMUP_THRESHOLD_CHANGED", "restored": False,
+                    "found": payload.get("warmup_bars"),
+                    "expected": self.warmup_bars}
+
+        self._bars_evaluated = int(payload.get("bars_evaluated", 0))
+        self._last_bar_date = payload.get("last_bar_date")
+        window_payload = payload.get("window")
+        if window_payload is not None:
+            self.window = WindowContinuity.restore(window_payload)
+
+        return {
+            "status": "WARMUP_RESTORED",
+            "restored": True,
+            "bars_evaluated": self._bars_evaluated,
+            "warm": self._bars_evaluated > self.warmup_bars,
+        }
