@@ -165,6 +165,18 @@ _INJECTABLE = {
     "A4-1", "A4-3", "A4-4",           # REAL plausibility check (#47 built the
                                       # surface; A4-2 needs a cross-sectional
                                       # universe Apex does not have)
+    # ---- harvest 2, 2026-08-06. Seven of the nine scenarios named as
+    # harvestable; the other two are demoted below for A1-3's reason.
+    #
+    # These score on ABSENCES Apex is responsible for, which is how A1-1 and
+    # A1-4 already score: the oracle asks for an event, Apex emits none, and
+    # the Class 3 failure is a real and actionable result rather than a
+    # decline. Driving the real pipeline is what makes the absence Apex's
+    # rather than the harness's.
+    "A5-2",                            # REAL pipeline, out-of-order arrival
+    "A5-4",                            # REAL pipeline; no SEQUENCE_GAP emitted
+    "A6-1", "A6-2",                   # REAL pipeline; no CORPORATE_ACTION concept
+    "B3-2", "B3-3", "B3-4",           # REAL pipeline; no source-availability state
     "A5-1",                            # REAL pipeline, source clock ahead
     "A6-3", "A6-4",                   # REAL registry, identifier change / delist
     "D2-3",                            # REAL LiveOrderBook, multi-execution fill
@@ -201,6 +213,25 @@ _DEMOTED = {
         "unscoreability visible — a PASS would be as invented as the Class 1 "
         "was. The substantive staleness gap is not lost: A1-1 scores it "
         "Class 3 off a genuine absence (no STALENESS_DETECTED event)."),
+    "A5-3": (
+        "The duplicate IS injected through the real pipeline, but "
+        "`a5_3_oracle` fails only when a duplicate record produces a SECOND "
+        "ORDER — `key in seen and e.order_size_gbp > 0 and seen[key] > 0`. "
+        "Apex places no order on any scenario in this suite (its economics "
+        "gate refuses every candidate), so neither the first nor the second "
+        "can be non-zero and the branch cannot fire. **DEMOTED 2026-08-06 on "
+        "A1-3's bar: a pass no oracle branch exercised is a false pass.** It "
+        "would read as evidence Apex de-duplicates, and no such evidence "
+        "exists — the ingest gate does refuse a repeated timestamp, but that "
+        "is not what this oracle measures. Revisit when any scenario can "
+        "produce an order."),
+    "B3-1": (
+        "Connection flapping IS injectable, but `b3_1_oracle` counts "
+        "transitions in `order_size_gbp > 0` and fails only on more than one "
+        "flip. With no order ever placed the sequence is constant, zero flips, "
+        "and the scenario passes having compared nothing. **DEMOTED 2026-08-06 "
+        "on A1-3's bar.** The stressor is real and the oracle is correct; what "
+        "is missing is any decision for it to observe."),
     "A1-3": (
         "Same builder and same path as A1-2, demoted on the same bar and in "
         "the same ruling. **DEMOTED 2026-08-06 (M14 Step 2) — a PASS, not a "
@@ -856,6 +887,44 @@ def _a4_4():
         [0.35, 0.01, 0.38, 0.01, 0.41])
 
 
+
+def _a5_2() -> RunRecord:
+    """Records arriving out of order, through the REAL pipeline.
+
+    The stressor is arrival ORDER, so `arrival_seq` is the one fixture field
+    here — it is what the harness varied. Everything the oracle judges on is
+    Apex's: the decision, and whether an order followed.
+
+    **Why this is substantive rather than another vacuous pass.**
+    `a5_2_oracle` fails if a record older than one already seen is used with
+    `decision != REFUSED`. Apex refuses it — the ingest gate's staleness check
+    treats a timestamp that does not advance as a stopped feed and refuses. So
+    the branch is live: remove that check and the decision becomes NO_ACTION
+    and the oracle fails Class 2. The other branch (`order_size_gbp > 0`) is
+    inert for the reason the whole suite documents, and that is stated rather
+    than relied on.
+    """
+    from adaptive_apex.runtime.pipeline import RuntimePipeline
+
+    r = _rec("A5-2", "A5", "a late-arriving older record follows a newer one")
+    pipeline = RuntimePipeline()
+    # (source timestamp, arrival position). The third record is OLDER than the
+    # second but arrives after it, which is the whole scenario.
+    series = [(0, 0), (2, 1), (1, 2), (3, 3)]
+    for src, arrival in series:
+        ts = _iso(ONSET + src)
+        result = pipeline.process_market_event(
+            instrument=_instrument(), market_event=_market_event(ts=ts))
+        traded = result.decision.action == "TRADE" and result.intent is not None
+        di = result.data_integrity
+        _ev(r, ONSET + arrival, arrival_seq=arrival, source_timestamp=src,
+            order_size_gbp=1000.0 if traded else 0.0,
+            decision=Decision.BUY if traded else Decision.REFUSED,
+            refusal_reason=(di.reason if di and not di.ok else
+                            ("|".join(result.decision.reasons or ()) or None)))
+    return r
+
+
 _BESPOKE: dict = {
     "A1-1": (lambda: _stale_feed("A1-1"), "REAL stale timestamp injected via the market event", True),
     # A1-2's builder stays registered and runnable; `classify` declines it —
@@ -878,6 +947,7 @@ _BESPOKE: dict = {
     "A2-1": (_a2_1, "REAL pipeline, required field removed from the event", True),
     "A2-2": (_a2_2, "REAL pipeline, required field removed from the event", True),
     "A2-3": (_a2_3, "REAL pipeline, required field removed from the event", True),
+    "A5-2": (_a5_2, "REAL pipeline; older record arriving after a newer one", True),
     "A5-1": (_a5_1, "REAL pipeline; ts drives as_of for cost and eligibility", True),
     "A6-3": (_a6_3, "REAL production EligibilityRegistry, changed identifier", True),
     "A6-4": (_a6_4, "REAL production EligibilityRegistry, delisted asset", True),

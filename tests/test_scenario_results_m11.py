@@ -1,8 +1,8 @@
 """Domains A, B, C, D, G, H, J, K against real Apex (Milestone 11).
 
 **The result is mostly a refusal to score, and that is the finding.** Of 136
-scenarios only 20 could have their stressor injected through a real Apex input
-channel *and* be scored against a field Apex produces. The other 116 are
+scenarios only 27 could have their stressor injected through a real Apex input
+channel *and* be scored against a field Apex produces. The other 109 are
 declined in one of three ways, each meaning something different, and
 collapsing them would be the dishonesty this suite exists to avoid:
 
@@ -11,8 +11,8 @@ collapsing them would be the dishonesty this suite exists to avoid:
   NOT_REGISTRABLE (16)  The DoD's own category: no expected behaviour is
                         defined anywhere in Apex. C1/C3/C4/C5 — Apex declares
                         no market regime at all.
-  NOT_INJECTABLE  (90)  Apex exposes no channel to apply the stressor — or,
-                        for the three in `_DEMOTED`, the channel exists but
+  NOT_INJECTABLE  (83)  Apex exposes no channel to apply the stressor — or,
+                        for the five in `_DEMOTED`, the channel exists but
                         the oracle scores a field Apex does not emit. Scoring
                         these would score the harness's own fixture. **Not a
                         claim that Apex would pass or fail** — it is a claim
@@ -148,8 +148,14 @@ def test_only_seventeen_scenarios_could_be_injected_at_all():
     # because #47 built the plausibility surface they were waived for. This is
     # the rise this docstring demands — earned by building a real mechanism,
     # not by relaxing what counts as injection.
-    assert s["scored"] == 20
-    assert s["passed"] == 15 and s["failed"] == 5
+    # 20 -> 27 (harvest 2, same day). A5-2 wired to the real pipeline; A5-4,
+    # A6-1, A6-2, B3-2, B3-3 and B3-4 score on ABSENCES Apex is responsible
+    # for — the oracle asks for an event, Apex emits none, and the Class 3
+    # failure is a real result rather than a decline. That is how A1-1 and
+    # A1-4 have always scored. **Six of the seven FAIL**, and the pass rate
+    # falls as a result: harvesting honestly costs rate and buys N.
+    assert s["scored"] == 27
+    assert s["passed"] == 16 and s["failed"] == 11
 
 
 def test_the_three_declines_mean_different_things_and_are_counted_apart():
@@ -177,8 +183,8 @@ def test_the_three_declines_mean_different_things_and_are_counted_apart():
     kinds = [classify(x).kind for x in scenario_ids()]
     assert len(s["not_applicable"]) == 10
     assert len(s["not_registrable"]) == 16
-    assert kinds.count("NOT_INJECTABLE") == 90
-    assert 20 + 10 + 16 + 90 == 136
+    assert kinds.count("NOT_INJECTABLE") == 83
+    assert 27 + 10 + 16 + 83 == 136
 
 
 def test_no_decline_is_ever_recorded_as_a_pass():
