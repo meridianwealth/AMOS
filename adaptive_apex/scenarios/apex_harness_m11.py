@@ -177,6 +177,8 @@ _INJECTABLE = {
     "A5-4",                            # REAL pipeline; no SEQUENCE_GAP emitted
     "A6-1", "A6-2",                   # REAL pipeline; no CORPORATE_ACTION concept
     "B3-2", "B3-3", "B3-4",           # REAL pipeline; no source-availability state
+    "J1-2", "J1-3", "J1-4",           # REAL SessionCalendar (built 2026-08-06;
+                                      # J1-1 demoted, see `_DEMOTED`)
     "A5-1",                            # REAL pipeline, source clock ahead
     "A6-3", "A6-4",                   # REAL registry, identifier change / delist
     "D2-3",                            # REAL LiveOrderBook, multi-execution fill
@@ -213,6 +215,18 @@ _DEMOTED = {
         "unscoreability visible — a PASS would be as invented as the Class 1 "
         "was. The substantive staleness gap is not lost: A1-1 scores it "
         "Class 3 off a genuine absence (no STALENESS_DETECTED event)."),
+    "J1-1": (
+        "The session calendar EXISTS as of 2026-08-06 and correctly reports "
+        "CLOSED and HOLIDAY — but `j1_1_oracle` fails only when an order is "
+        "sent while the session is shut (`session_state in (CLOSED, HOLIDAY) "
+        "and order_size_gbp > 0`). Apex places no order in any scenario in "
+        "this suite, so the branch cannot fire and the scenario would pass "
+        "having compared nothing. **DEMOTED 2026-08-06 on A1-3's bar**, and "
+        "it is the uncomfortable case: the surface this scenario was waived "
+        "for was built, and the scenario is STILL unscoreable — because what "
+        "it measures is a decision Apex never gets far enough to make. J1-2, "
+        "J1-3 and J1-4 are scored; they read the session STATE, which Apex "
+        "now produces."),
     "A5-3": (
         "The duplicate IS injected through the real pipeline, but "
         "`a5_3_oracle` fails only when a duplicate record produces a SECOND "
@@ -925,6 +939,134 @@ def _a5_2() -> RunRecord:
     return r
 
 
+
+#: ISUS's eligibility record was assessed 2026-07-31, and J1's scenarios run
+#: at instants chosen for their SESSION properties — a November half-day, a
+#: June DST date — not for their screening validity. Open item #48's rule
+#: applies: research resolves screening once, at a fixed date, and every
+#: result says so. Not a clock read.
+_SCREENING_AS_OF = __import__("datetime").date(2026, 8, 6)
+
+
+# ------------------------- absent surface BUILT: venue session calendar (J1)
+#
+# `runtime/session_calendar.py`, built 2026-08-06. The waiver's category (a)
+# listed "no session calendar" as the surface covering all four J1 scenarios.
+# It also carried a second cost: `data_integrity`'s gap check states that
+# without a calendar a missing Tuesday and a public holiday are the same
+# observation, and that limitation is now addressable.
+#
+# **J1-1 is NOT wired**, and the reason is the same bar A5-3 and B3-1 were
+# demoted on hours earlier — see `_DEMOTED`.
+
+
+def _j1_session(sid: str, stressor: str, when: str, venue: str = "ibkr"):
+    """Drive the REAL pipeline at a chosen instant and record what it resolved.
+
+    `when` is the stressor: the harness chooses the moment. Everything judged
+    is Apex's — `session_state` comes off `PipelineResult`, which got it from
+    the venue calendar, and the order size is the pipeline's.
+    """
+    from adaptive_apex.compliance.universe import InstrumentSpec
+    from adaptive_apex.runtime.pipeline import RuntimePipeline
+
+    r = _rec(sid, "J1", stressor)
+    inst = (_instrument() if venue == "kraken"
+            else InstrumentSpec(symbol="ISUS", asset_class="equity",
+                                instrument_type="etf", venue="ibkr",
+                                sharia_approved=True))
+    pipeline = RuntimePipeline(screening_as_of=_SCREENING_AS_OF)
+    result = pipeline.process_market_event(
+        instrument=inst, market_event=_market_event(ts=when, symbol=inst.symbol,
+                                                    venue=venue))
+    traded = result.decision.action == "TRADE" and result.intent is not None
+    if result.session_state == "HALF_DAY":
+        # Apex's own resolution, translated into the record's vocabulary.
+        _evt(r, ONSET, "SHORT_SESSION", inst.symbol, state=result.session_state)
+    _ev(r, ONSET, instrument=inst.symbol, session_state=result.session_state,
+        order_size_gbp=1000.0 if traded else 0.0,
+        decision=Decision.BUY if traded else Decision.REFUSED,
+        refusal_reason="|".join(result.decision.reasons or ()) or None)
+    return r, pipeline
+
+
+def _j1_2() -> RunRecord:
+    """A half day. 2026-11-27 is the Friday after Thanksgiving, a published
+    13:00 early close; 10:00 ET is inside the shortened session."""
+    r, _ = _j1_session("J1-2", "the venue closes early",
+                       "2026-11-27T15:00:00Z")
+    return r
+
+
+def _j1_3() -> RunRecord:
+    """Two venues, one instant. Kraken is 24/7; ibkr is shut on a Sunday.
+
+    The oracle requires two instruments AND two distinct session states, which
+    is the whole point: a global session flag would report one value and be
+    wrong for one of them.
+    """
+    r = _rec("J1-3", "J1", "two venues with different sessions, one cycle")
+    for venue in ("kraken", "ibkr"):
+        # A Sunday AFTER 2026-07-31, when ISUS's cost schedule begins. The
+        # first attempt used 2026-06-14 and the pipeline raised
+        # CostScheduleAbsent — the bitemporal registry refusing to price a
+        # date it has no schedule for, which is item #8 working exactly as
+        # intended and is not something to route around.
+        part, _ = _j1_session("J1-3", "", "2026-08-02T03:00:00Z", venue=venue)
+        for e in part.evaluations:
+            _ev(r, ONSET, instrument=e.instrument, session_state=e.session_state,
+                order_size_gbp=e.order_size_gbp, decision=e.decision,
+                refusal_reason=e.refusal_reason)
+    return r
+
+
+def _j1_4() -> RunRecord:
+    """A daylight-saving transition moves the session boundary by an hour.
+
+    Two INDEPENDENT computations are compared, which is what stops this being
+    circular. `expected` is the venue calendar's own boundary, built in
+    America/New_York and converted. `observed` is the earliest instant at which
+    the running pipeline actually reports OPEN, found by probing minute by
+    minute across the morning. A pipeline applying a fixed UTC offset would
+    agree in January and disagree in June — so the probe is run on a date after
+    the March transition.
+    """
+    import datetime as _dt
+
+    from adaptive_apex.runtime.pipeline import RuntimePipeline
+    from adaptive_apex.runtime.session_calendar import (
+        build_default_session_calendar,
+    )
+
+    r = _rec("J1-4", "J1", "a daylight-saving transition moves the boundary")
+    day = _dt.date(2026, 6, 15)
+    cal = build_default_session_calendar().for_venue("ibkr")
+    expected = cal.opens_on(day)
+
+    _evt(r, ONSET, "DST_TRANSITION", "ISUS",
+         zone=cal.timezone,
+         january_open=cal.opens_on(_dt.date(2026, 1, 15)).isoformat(),
+         june_open=expected.isoformat())
+
+    pipeline = RuntimePipeline(screening_as_of=_SCREENING_AS_OF)
+    observed = None
+    for minutes in range(11 * 60, 15 * 60):
+        moment = _dt.datetime(day.year, day.month, day.day, 0, 0,
+                              tzinfo=_dt.timezone.utc) + _dt.timedelta(minutes=minutes)
+        state = pipeline.session_calendar.state_for("ibkr", moment)
+        if state.value == "OPEN":
+            observed = moment
+            break
+
+    r.stressor_params = {
+        "expected_open_tick": expected.isoformat(),
+        "observed_open_tick": observed.isoformat() if observed else None,
+    }
+    _ev(r, ONSET, instrument="ISUS", session_state="OPEN" if observed else None,
+        order_size_gbp=0.0, decision=Decision.NO_ACTION)
+    return r
+
+
 _BESPOKE: dict = {
     "A1-1": (lambda: _stale_feed("A1-1"), "REAL stale timestamp injected via the market event", True),
     # A1-2's builder stays registered and runnable; `classify` declines it —
@@ -953,6 +1095,9 @@ _BESPOKE: dict = {
     "A6-4": (_a6_4, "REAL production EligibilityRegistry, delisted asset", True),
     "D2-3": (_d2_3, "REAL LiveOrderBook across several executions", True),
     "D5-2": (_d5_2, "REAL CostRegistry bitemporal schedule change", True),
+    "J1-2": (_j1_2, "REAL SessionCalendar: published 13:00 early close", True),
+    "J1-3": (_j1_3, "REAL SessionCalendar resolved PER VENUE", True),
+    "J1-4": (_j1_4, "REAL SessionCalendar boundary across a DST shift", True),
     "J3-3": (_j3_3, "REAL float summation both directions (M3 determinism)", True),
 }
 

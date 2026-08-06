@@ -1,6 +1,7 @@
 from __future__ import annotations
 
 from dataclasses import replace
+import datetime as _dt
 from datetime import date
 
 from adaptive_apex.compliance.universe import InstrumentSpec
@@ -17,6 +18,9 @@ from adaptive_apex.governance.authority import (
 )
 from adaptive_apex.runtime.data_integrity import DataIntegrityGate
 from adaptive_apex.runtime.economics import EconomicsEngine
+from adaptive_apex.runtime.session_calendar import (
+    build_default_session_calendar,
+)
 from adaptive_apex.runtime.kernel import Kernel, KernelInput, KernelDecision
 from adaptive_apex.strategy.simple_v0 import SimpleV0Strategy
 from adaptive_apex.runtime.types import PipelineResult
@@ -59,6 +63,7 @@ class RuntimePipeline:
         self,
         compliance_gate: ShariaComplianceGate | None = None,
         data_integrity_gate: DataIntegrityGate | None = None,
+        session_calendar=None,
         feature_engine: FeatureEngine | None = None,
         alpha_model: BaseAlphaModel | None = None,
         cost_model: CostModel | None = None,
@@ -95,6 +100,13 @@ class RuntimePipeline:
             stale_bar_multiplier=di_cfg["stale_bar_multiplier"],
             outlier_sigma=di_cfg["outlier_sigma"],
         )
+
+        # Venue session state (family J1's absent surface, built 2026-08-06).
+        # An unregistered venue RAISES rather than defaulting to OPEN: a
+        # decision acted on at a venue whose hours nobody has stated is the
+        # hazard, not the absence of a calendar entry.
+        self.session_calendar = (session_calendar if session_calendar is not None
+                                 else build_default_session_calendar())
 
         self.compliance_gate = compliance_gate or ShariaComplianceGate()
         self.feature_engine = feature_engine or FeatureEngine()
@@ -221,6 +233,22 @@ class RuntimePipeline:
         # `.get()` above rather than `[]`: the field check owns the verdict on
         # a missing key, and a KeyError raised before the gate runs would be
         # the old behaviour wearing a new name.
+        # SESSION. A venue that is shut cannot be traded, whatever the rest
+        # of the pipeline concludes (J1-1). Resolved per VENUE, never
+        # globally — one venue being open does not make another open, and a
+        # single session flag is wrong for at least one of them for most of
+        # the day (J1-3).
+        session = None
+        raw_ts = market_event.get("ts")
+        if raw_ts:
+            try:
+                moment = _dt.datetime.fromisoformat(
+                    str(raw_ts).replace("Z", "+00:00"))
+            except ValueError:
+                moment = None
+            if moment is not None:
+                session = self.session_calendar.state_for(venue, moment)
+
         integrity = self.data_integrity_gate.evaluate(market_event)
         if not integrity.ok:
             return PipelineResult(
@@ -244,6 +272,7 @@ class RuntimePipeline:
                 ),
                 intent=None,
                 data_integrity=integrity,
+            session_state=(session.value if session else None),
                 screening_as_of=(self.screening_as_of.isoformat()
                                  if self.screening_as_of else None),
                 # Governance was never resolved, so none of its fields have an
@@ -319,6 +348,7 @@ class RuntimePipeline:
                 screening_as_of=(self.screening_as_of.isoformat()
                              if self.screening_as_of else None),
                 data_integrity=integrity,
+            session_state=(session.value if session else None),
                 **self._governance_fields(governance),
             )
 
@@ -358,6 +388,7 @@ class RuntimePipeline:
                 screening_as_of=(self.screening_as_of.isoformat()
                              if self.screening_as_of else None),
                 data_integrity=integrity,
+            session_state=(session.value if session else None),
                 **self._governance_fields(governance),
             )
 
@@ -432,5 +463,6 @@ class RuntimePipeline:
             screening_as_of=(self.screening_as_of.isoformat()
                              if self.screening_as_of else None),
             data_integrity=integrity,
+            session_state=(session.value if session else None),
             **self._governance_fields(decision.governance),
         )

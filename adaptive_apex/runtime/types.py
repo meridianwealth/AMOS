@@ -63,6 +63,10 @@ class PipelineResult:
     # check". Those two look identical from `status` alone.
     data_integrity: Any = None
 
+    #: The venue's session state at the decision's timestamp (family J1).
+    #: `None` only when the event carried no readable `ts` to resolve against.
+    session_state: str | None = None
+
     # THE BACKTEST DISCLOSURE (open item #48, ruled 2026-08-06). None on every
     # live decision, and set to the run date on a backtest that resolved
     # screening there instead of at the bar date.

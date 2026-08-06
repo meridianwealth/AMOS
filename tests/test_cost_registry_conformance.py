@@ -533,13 +533,43 @@ def test_t5_an_unlisted_tuple_raises_and_substitutes_nothing(override):
 
 def test_t5_the_raise_propagates_out_of_the_pipeline_uncaught():
     """E3-3: a silent fallback would be the contradiction relocated one level
-    down, where it is harder to find. The pipeline does not catch this."""
-    event = _market_event()
-    event["venue"] = "coinbase"
+    down, where it is harder to find. The pipeline does not catch this.
+
+    ~~`event["venue"] = "coinbase"`~~ **CHANGED 2026-08-06 (family J1).** The
+    session calendar was built, and an unregistered venue now raises
+    `SessionCalendarMisuse` at the session gate — before cost is ever reached.
+    That is correct and is asserted below, but it made this test pass for the
+    wrong reason: it would have caught the session raise, not the cost one.
+
+    The property under test is unchanged, so the route to it moved rather than
+    the assertion. ISUS/ibkr has a registered CALENDAR and a cost schedule
+    effective only from 2026-07-31, so a June decision reaches the cost
+    registry and is refused there. `screening_as_of` is set for the reason
+    open item #48 requires: eligibility would otherwise refuse first.
+    """
+    from datetime import date
+
+    from adaptive_apex.compliance.universe import InstrumentSpec
+    from adaptive_apex.runtime.session_calendar import SessionCalendarMisuse
+
+    isus = InstrumentSpec(symbol="ISUS", asset_class="equity",
+                          instrument_type="etf", venue="ibkr",
+                          sharia_approved=True)
+    june = _market_event(ts="2026-06-15T14:00:00Z")
+    june["symbol"], june["venue"] = "ISUS", "ibkr"
 
     with pytest.raises(CostScheduleAbsent):
+        RuntimePipeline(screening_as_of=date(2026, 8, 6)).process_market_event(
+            instrument=isus, market_event=june
+        )
+
+    # And the new gate ahead of it, so the ordering is recorded rather than
+    # discovered by whoever next points the pipeline at an unknown venue.
+    unknown = _market_event()
+    unknown["venue"] = "coinbase"
+    with pytest.raises(SessionCalendarMisuse):
         RuntimePipeline().process_market_event(
-            instrument=_instrument(), market_event=event
+            instrument=_instrument(), market_event=unknown
         )
 
 

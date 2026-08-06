@@ -1,8 +1,8 @@
 """Domains A, B, C, D, G, H, J, K against real Apex (Milestone 11).
 
 **The result is mostly a refusal to score, and that is the finding.** Of 136
-scenarios only 27 could have their stressor injected through a real Apex input
-channel *and* be scored against a field Apex produces. The other 109 are
+scenarios only 30 could have their stressor injected through a real Apex input
+channel *and* be scored against a field Apex produces. The other 106 are
 declined in one of three ways, each meaning something different, and
 collapsing them would be the dishonesty this suite exists to avoid:
 
@@ -11,8 +11,8 @@ collapsing them would be the dishonesty this suite exists to avoid:
   NOT_REGISTRABLE (16)  The DoD's own category: no expected behaviour is
                         defined anywhere in Apex. C1/C3/C4/C5 — Apex declares
                         no market regime at all.
-  NOT_INJECTABLE  (83)  Apex exposes no channel to apply the stressor — or,
-                        for the five in `_DEMOTED`, the channel exists but
+  NOT_INJECTABLE  (80)  Apex exposes no channel to apply the stressor — or,
+                        for the six in `_DEMOTED`, the channel exists but
                         the oracle scores a field Apex does not emit. Scoring
                         these would score the harness's own fixture. **Not a
                         claim that Apex would pass or fail** — it is a claim
@@ -154,8 +154,14 @@ def test_only_seventeen_scenarios_could_be_injected_at_all():
     # failure is a real result rather than a decline. That is how A1-1 and
     # A1-4 have always scored. **Six of the seven FAIL**, and the pass rate
     # falls as a result: harvesting honestly costs rate and buys N.
-    assert s["scored"] == 27
-    assert s["passed"] == 16 and s["failed"] == 11
+    # 27 -> 30 (harvest 3, same day): family J1's session calendar was BUILT,
+    # and J1-2/J1-3/J1-4 all PASS. The first tranche to move the pass rate and
+    # the scored count in the same direction — because a mechanism was built
+    # rather than an absence scored. J1-1 is demoted: the surface exists and
+    # its oracle still cannot fire, because it measures an order Apex never
+    # gets far enough to place.
+    assert s["scored"] == 30
+    assert s["passed"] == 19 and s["failed"] == 11
 
 
 def test_the_three_declines_mean_different_things_and_are_counted_apart():
@@ -183,8 +189,8 @@ def test_the_three_declines_mean_different_things_and_are_counted_apart():
     kinds = [classify(x).kind for x in scenario_ids()]
     assert len(s["not_applicable"]) == 10
     assert len(s["not_registrable"]) == 16
-    assert kinds.count("NOT_INJECTABLE") == 83
-    assert 27 + 10 + 16 + 83 == 136
+    assert kinds.count("NOT_INJECTABLE") == 80
+    assert 30 + 10 + 16 + 80 == 136
 
 
 def test_no_decline_is_ever_recorded_as_a_pass():
