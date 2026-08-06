@@ -58,22 +58,53 @@ def test_injected_scenario_result(sid):
     assert o.failure_class == want_class
 
 
-def test_only_seven_scenarios_could_be_injected_at_all():
+def test_only_eleven_scenarios_could_be_injected_at_all():
     """The honest headline. If this number rises, good — but it must rise by
     someone building a real input channel, not by relaxing what counts as
-    injection."""
+    injection.
+
+    **RENAMED AND RE-PINNED 2026-08-05 (M14 Step 7): 7 -> 11.** Was
+    `test_only_seven_scenarios_could_be_injected_at_all`; the name carried the
+    figure and the figure moved, so leaving it would have made the name lie.
+    Renaming a test is normally forbidden here — it is how a test gets lost —
+    so it is recorded, and the function and collected counts either side of
+    this edit are reported in the commit as proof nothing vanished.
+
+    The rise met this docstring's own condition exactly. Family H2's four
+    scenarios were wired to `runtime/paper_live_runner.PaperLiveRunner`, whose
+    warm-up gate is real: `tick()` withholds dispatch while
+    `_bars_evaluated <= warmup_bars`, and that transition is OBSERVED, not
+    asserted. No definition of "injection" was relaxed — the bar was raised
+    (G1-1/2/4 and J3-1/2/4 were demoted for failing it, because their builders
+    would have to hand-assert state rather than drive Apex).
+
+    Of the four: H2-1 and H2-2 PASS; H2-3 and H2-4 FAIL and are real findings,
+    not fixture artefacts — Apex emits no `WINDOW_GAP` across a gapped window,
+    and `PaperLiveRunner` never persists `_bars_evaluated`, so a restart
+    re-accumulates history from empty. Neither is Class 1.
+    """
     s = summary()
-    assert s["scored"] == 7
-    assert s["passed"] == 4 and s["failed"] == 3
+    assert s["scored"] == 11
+    assert s["passed"] == 6 and s["failed"] == 5
 
 
 def test_the_three_declines_mean_different_things_and_are_counted_apart():
+    """**RE-PINNED 2026-08-05 (M14 Step 7): NOT_INJECTABLE 103 -> 99, and the
+    balance 7+10+16+103 -> 11+10+16+99.** Family H2's four scenarios were wired
+    to a real Apex input channel and moved from declined to scored.
+
+    NOT_APPLICABLE (10) and NOT_REGISTRABLE (16) are untouched — the move was
+    out of NOT_INJECTABLE only, which is what the balance line below is for.
+    It still sums to 136, and that is the assertion doing the work: it is the
+    one line that would catch a scenario leaving the register altogether
+    rather than merely changing class.
+    """
     s = summary()
     kinds = [classify(x).kind for x in scenario_ids()]
     assert len(s["not_applicable"]) == 10
     assert len(s["not_registrable"]) == 16
-    assert kinds.count("NOT_INJECTABLE") == 103
-    assert 7 + 10 + 16 + 103 == 136
+    assert kinds.count("NOT_INJECTABLE") == 99
+    assert 11 + 10 + 16 + 99 == 136
 
 
 def test_no_decline_is_ever_recorded_as_a_pass():

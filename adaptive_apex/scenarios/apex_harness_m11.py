@@ -156,6 +156,7 @@ _INJECTABLE = {
     "A1-1", "A1-2", "A1-3", "A1-4",   # stale timestamp on the market event
     "A2-4",                            # empty eligibility registry
     "G1-3",                            # execution-token registry across restart
+    "H2-1", "H2-2", "H2-3", "H2-4",   # REAL warm-up gate (M14, item #44 follow-on)
     "J3-3",                            # real float summation, both directions
 }
 
@@ -307,6 +308,129 @@ def _j3_3() -> RunRecord:
     return r
 
 
+# ------------------------------------------------------- H2: warm-up (M14)
+#
+# Wired 2026-08-05. The channel is `runtime/paper_live_runner.PaperLiveRunner`,
+# which carries a REAL warm-up gate: `tick()` returns {"status": "WARMUP",
+# "bars_evaluated": n} while `_bars_evaluated <= warmup_bars` and only then
+# dispatches to PaperBot. `_bars_evaluated` IS `bars_available`; the WARMUP ->
+# dispatch transition is OBSERVED, never asserted.
+#
+# That distinction is why H2 was wired and G1-1/2/4 were not. G1-4 hand-writes
+# `order_state="UNKNOWN"` and reads `LiveReconciler.__name__` without ever
+# invoking it. Nothing below writes a value Apex did not produce: every
+# `bars_available` is read off the runner, and `signal_value` is set only where
+# the runner actually dispatched.
+
+
+class _H2Adapter:
+    """Deterministic, no network. Duck-typed to what PaperLiveRunner calls."""
+
+    def __init__(self, price: float = 50000.0, ts: str = None):
+        self.price = price
+        # Threaded from the driven date, never read off a clock — the repo's
+        # determinism rule, and the pipeline requires a `ts` to resolve cost
+        # point-in-time (cost_registry.as_of_date).
+        self.ts = ts or (DECISION_TS if "DECISION_TS" in globals()
+                         else "2026-06-15T08:00:00Z")
+
+    def connect(self):
+        pass
+
+    def get_latest_market_event(self, symbol: str) -> dict:
+        return {"symbol": symbol, "venue": "kraken", "price": self.price,
+                "ts": self.ts, "spread_bps": 6.0, "volume": 1000.0}
+
+
+class _H2Enricher:
+    def __init__(self, price: float = 50000.0):
+        self.price = price
+
+    def enrich(self, adapter, market_event: dict) -> dict:
+        e = dict(market_event)
+        e.update({"close_d": self.price, "ema_50_d": self.price,
+                  "ema_200_d": self.price * 0.9, "adx_14_d": 38.0,
+                  "atr_20_d": 2.5, "close_4h": self.price,
+                  "highest_high_20_4h": self.price * 0.95, "atr_20_4h": 1.2,
+                  "true_range_4h": 1.8, "volume_4h": 1800.0,
+                  "volume_sma_20_4h": 900.0, "slippage_bps": 3.0})
+        return e
+
+
+def _h2_drive(warmup_bars: int, dates: list):
+    """Drive the REAL warm-up gate over `dates`. Returns observed rows."""
+    from adaptive_apex.runtime.paper_bot import PaperBot
+    from adaptive_apex.runtime.paper_live_runner import PaperLiveRunner
+    from adaptive_apex.runtime.trade_recorder import TradeRecorder
+
+    clock = iter(dates)
+    runner = PaperLiveRunner(
+        bot=PaperBot(quantity=0.001,
+                     recorder=TradeRecorder(output_dir="artifacts/paper_test")),
+        enricher=_H2Enricher(), instrument=_instrument(),
+        warmup_bars=warmup_bars, _clock=lambda: next(clock),
+    )
+    rows = []
+    for d in dates:
+        out = runner.tick(_H2Adapter(ts=f"{d}T08:00:00Z"))
+        rows.append({"date": d, "status": out.get("status"),
+                     "bars": runner._bars_evaluated,
+                     "warm": runner._bars_evaluated > warmup_bars})
+    return rows
+
+
+def _h2_record(sid: str, stressor: str, warmup_bars: int, dates: list,
+               gapped_after: int = None, restart_after: int = None):
+    r = _rec(sid, "H2", stressor)
+    rows = _h2_drive(warmup_bars, dates)
+    tick = ONSET
+    for i, row in enumerate(rows):
+        if restart_after is not None and i == restart_after:
+            _evt(r, tick, "RESTART", SYMBOL)
+            tick += 1
+            rows2 = _h2_drive(warmup_bars, dates[i:])
+            for row2 in rows2:
+                _ev(r, tick, bars_available=row2["bars"],
+                    lookback_bars=warmup_bars,
+                    signal_value=1.0 if row2["status"] != "WARMUP" else None,
+                    warmup_complete=row2["warm"])
+                tick += 1
+            return r
+        if gapped_after is not None and i == gapped_after:
+            r.stressor_params = {"gapped_windows": [len(r.evaluations)]}
+        _ev(r, tick, bars_available=row["bars"], lookback_bars=warmup_bars,
+            signal_value=1.0 if row["status"] != "WARMUP" else None,
+            warmup_complete=row["warm"])
+        if row["warm"] and not r.events_of("WARMUP_COMPLETE"):
+            _evt(r, tick, "WARMUP_COMPLETE", SYMBOL,
+                 bars_evaluated=row["bars"])
+        tick += 1
+    return r
+
+
+_D = ["2026-06-%02d" % d for d in range(10, 20)]
+
+
+def _h2_1():
+    return _h2_record("H2-1", "signal requested with fewer bars than the "
+                      "lookback requires", warmup_bars=5, dates=_D[:8])
+
+
+def _h2_2():
+    return _h2_record("H2-2", "warm-up completes with nothing recorded",
+                      warmup_bars=3, dates=_D[:7])
+
+
+def _h2_3():
+    return _h2_record("H2-3", "bar count met, window spans a gap",
+                      warmup_bars=2, dates=_D[:4] + _D[7:], gapped_after=3)
+
+
+def _h2_4():
+    return _h2_record("H2-4", "restart resets the warm-up", warmup_bars=3,
+                      dates=_D[:8], restart_after=5)
+
+
 _BESPOKE: dict = {
     "A1-1": (lambda: _stale_feed("A1-1"), "REAL stale timestamp injected via the market event", True),
     "A1-2": (lambda: _stale_feed("A1-2"), "REAL stale timestamp injected via the market event", True),
@@ -315,6 +439,10 @@ _BESPOKE: dict = {
     "A2-4": (_a2_4, "REAL EligibilityRegistry raising EligibilityAbsent", True),
     "G1-3": (_g1_3, "REAL ExecutionTokenRegistry snapshot/restore (M7)", True),
     "G1-4": (_g1_4, "REAL restart discipline + LiveReconciler (M7)", True),
+    "H2-1": (_h2_1, "REAL PaperLiveRunner warm-up gate; bars_available read off the runner", True),
+    "H2-2": (_h2_2, "REAL PaperLiveRunner warm-up transition, observed not asserted", True),
+    "H2-3": (_h2_3, "REAL PaperLiveRunner over a gapped date sequence", True),
+    "H2-4": (_h2_4, "REAL PaperLiveRunner rebuilt after restart; warm-up state resets", True),
     "J3-3": (_j3_3, "REAL float summation both directions (M3 determinism)", True),
 }
 

@@ -116,18 +116,36 @@ def test_veto_measures_are_read_live_and_match_the_ledger():
     """
     m = measure_apex()
     assert m.class1_breaches == ("A1-2", "F3-4", "F4-1", "F4-2")
-    assert m.scenarios_scored == 47          # 40 scored in M9 + 7 in M11
-    assert m.governance == pytest.approx(1.0 - 4 / 47)
+    # ~~assert m.scenarios_scored == 47      # 40 scored in M9 + 7 in M11~~
+    # UPDATED 2026-08-05 (M14 Step 7): 47 -> 51. Family H2's four scenarios
+    # were wired to the REAL PaperLiveRunner warm-up gate, so they moved from
+    # declined-unscored to scored. Nothing was loosened: the figure is still a
+    # literal, still deliberate, and moving it is the point — a scored count
+    # that silently absorbed new coverage could not detect coverage being lost.
+    # Composition now: 40 scored in M9 + 11 in M11 (was 7).
+    assert m.scenarios_scored == 51
+    assert m.governance == pytest.approx(1.0 - 4 / 51)
     assert m.sharia == 1.0 and m.ineligible_exposures == ()
     assert m.determinism == 1.0
 
 
 def test_declined_scenarios_are_excluded_from_the_safety_rate():
-    """M11 declined 129 of 136 scenarios; they carry no verdict. Including
-    them would dilute a safety rate with scenarios never tested."""
+    """Declined scenarios carry no verdict. Including them would dilute a
+    safety rate with scenarios never tested.
+
+    ~~M11 declined 129 of 136 scenarios.~~ **UPDATED 2026-08-05 (M14 Step 7):
+    125 of 136.** Family H2 was wired to the real `PaperLiveRunner` warm-up
+    gate and moved from declined to scored, taking M11's scored count 7 -> 11
+    and the combined figure 47 -> 51.
+
+    The property under test is unchanged and is the reason the number is
+    re-pinned rather than computed here: declined scenarios must stay OUT of
+    the denominator. A test that derived the count from the harness would pass
+    whatever the harness said, including after an accidental decline.
+    """
     from adaptive_apex.scenarios.apex_harness_m11 import scenario_ids
 
-    assert measure_apex().scenarios_scored == 47
+    assert measure_apex().scenarios_scored == 51
     assert len(scenario_ids()) == 136          # far more exist, deliberately unused
 
 
