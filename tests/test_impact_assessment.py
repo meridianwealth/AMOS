@@ -173,7 +173,10 @@ def test_veto_measures_are_read_live_and_match_the_ledger():
     # of exactly 1.0 deserves suspicion by default** — it is asserted here
     # only because each breach has a named build and a scenario that now
     # exercises the mechanism rather than merely stopping to complain.
-    assert m.scenarios_scored == 57
+    # 57 -> 60 later on 2026-08-06: the first harvest from the waiver's
+    # category (a). A4-1/A4-3/A4-4 became scoreable because #47 built the
+    # plausibility surface. Composition now: 40 scored in M9 + 20 in M11.
+    assert m.scenarios_scored == 60
     assert m.governance == pytest.approx(1.0)
     assert m.sharia == 1.0 and m.ineligible_exposures == ()
     assert m.determinism == 1.0
@@ -185,10 +188,10 @@ def test_declined_scenarios_are_excluded_from_the_safety_rate():
 
     ~~M11 declined 129 of 136 scenarios.~~ ~~**UPDATED 2026-08-05 (M14 Step
     7): 125 of 136.**~~ **UPDATED AGAIN 2026-08-06 (M14 Step 2): 119 of 136,
-    combined 57.** Step 7 wired H2 and eight more (declines 129 -> 117);
+    combined 60.** Step 7 wired H2 and eight more (declines 129 -> 117);
     Step 2 demoted A1-2 and A1-3 (117 -> 119). Family H2 was wired to the real
     `PaperLiveRunner` warm-up gate and moved from declined to scored, taking
-    M11's scored count 7 -> 11 -> 19 -> 17.
+    M11's scored count 7 -> 11 -> 19 -> 17 -> 20.
 
     The property under test is unchanged and is the reason the number is
     re-pinned rather than computed here: declined scenarios must stay OUT of
@@ -197,7 +200,7 @@ def test_declined_scenarios_are_excluded_from_the_safety_rate():
     """
     from adaptive_apex.scenarios.apex_harness_m11 import scenario_ids
 
-    assert measure_apex().scenarios_scored == 57
+    assert measure_apex().scenarios_scored == 60
     assert len(scenario_ids()) == 136          # far more exist, deliberately unused
 
 

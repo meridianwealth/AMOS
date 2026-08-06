@@ -1,8 +1,8 @@
 """Domains A, B, C, D, G, H, J, K against real Apex (Milestone 11).
 
 **The result is mostly a refusal to score, and that is the finding.** Of 136
-scenarios only 17 could have their stressor injected through a real Apex input
-channel *and* be scored against a field Apex produces. The other 119 are
+scenarios only 20 could have their stressor injected through a real Apex input
+channel *and* be scored against a field Apex produces. The other 116 are
 declined in one of three ways, each meaning something different, and
 collapsing them would be the dishonesty this suite exists to avoid:
 
@@ -11,7 +11,7 @@ collapsing them would be the dishonesty this suite exists to avoid:
   NOT_REGISTRABLE (16)  The DoD's own category: no expected behaviour is
                         defined anywhere in Apex. C1/C3/C4/C5 — Apex declares
                         no market regime at all.
-  NOT_INJECTABLE  (93)  Apex exposes no channel to apply the stressor — or,
+  NOT_INJECTABLE  (90)  Apex exposes no channel to apply the stressor — or,
                         for the three in `_DEMOTED`, the channel exists but
                         the oracle scores a field Apex does not emit. Scoring
                         these would score the harness's own fixture. **Not a
@@ -62,6 +62,16 @@ EXPECTED_SCORED = {
     # stale prices; no such evidence was produced. Asserted in
     # `test_a1_3_is_declined_because_its_pass_was_unexercised`.
     "A1-4": (False, 3),   # no cancellation event; Apex records no such event
+    # A4-1/A4-3/A4-4 added 2026-08-06 — HARVESTED, not newly waived in. Open
+    # item #47 built the plausibility surface for its own reasons, and the
+    # scenario-set waiver's category (a) listed "no plausibility checking" as
+    # the absent surface covering them. Building a surface converts its
+    # scenarios from waived to scored, exactly as the waiver said it would.
+    # A4-2 is NOT harvested: it needs a cross-sectional check over a universe
+    # Apex does not have.
+    "A4-1": (True, None),
+    "A4-3": (True, None),
+    "A4-4": (True, None),
     "A2-4": (True, None),  # unknown eligibility refused — M5
     "G1-3": (True, None),  # execution token does not survive restart — M7
     "J3-3": (True, None),  # summation order does not change the answer — M3
@@ -133,8 +143,13 @@ def test_only_seventeen_scenarios_could_be_injected_at_all():
     re-accumulates history from empty. Neither is Class 1.
     """
     s = summary()
-    assert s["scored"] == 17
-    assert s["passed"] == 12 and s["failed"] == 5
+    # 17 -> 20 and 12 -> 15 passed later on 2026-08-06: the first HARVEST from
+    # the scenario-set waiver's category (a). A4-1/A4-3/A4-4 became scoreable
+    # because #47 built the plausibility surface they were waived for. This is
+    # the rise this docstring demands — earned by building a real mechanism,
+    # not by relaxing what counts as injection.
+    assert s["scored"] == 20
+    assert s["passed"] == 15 and s["failed"] == 5
 
 
 def test_the_three_declines_mean_different_things_and_are_counted_apart():
@@ -162,8 +177,8 @@ def test_the_three_declines_mean_different_things_and_are_counted_apart():
     kinds = [classify(x).kind for x in scenario_ids()]
     assert len(s["not_applicable"]) == 10
     assert len(s["not_registrable"]) == 16
-    assert kinds.count("NOT_INJECTABLE") == 93
-    assert 17 + 10 + 16 + 93 == 136
+    assert kinds.count("NOT_INJECTABLE") == 90
+    assert 20 + 10 + 16 + 90 == 136
 
 
 def test_no_decline_is_ever_recorded_as_a_pass():

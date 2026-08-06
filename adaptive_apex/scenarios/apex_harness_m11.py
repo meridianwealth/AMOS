@@ -162,6 +162,9 @@ _INJECTABLE = {
     "G1-3",                            # execution-token registry across restart
     "H2-1", "H2-2", "H2-3", "H2-4",   # REAL warm-up gate (M14, item #44 follow-on)
     "A2-1", "A2-2", "A2-3",           # REAL pipeline, field removed from event
+    "A4-1", "A4-3", "A4-4",           # REAL plausibility check (#47 built the
+                                      # surface; A4-2 needs a cross-sectional
+                                      # universe Apex does not have)
     "A5-1",                            # REAL pipeline, source clock ahead
     "A6-3", "A6-4",                   # REAL registry, identifier change / delist
     "D2-3",                            # REAL LiveOrderBook, multi-execution fill
@@ -723,6 +726,136 @@ def _d5_2():
     return r
 
 
+
+def _iso(tick: int) -> str:
+    """A distinct, ordered ISO timestamp per tick, inside the registered
+    schedule window. Derived from the tick rather than a clock, so a replay
+    reproduces — the standing determinism rule."""
+    from datetime import datetime, timedelta, timezone
+
+    base = datetime(2026, 6, 1, 8, 0, tzinfo=timezone.utc)
+    return (base + timedelta(days=int(tick))).isoformat().replace("+00:00", "Z")
+
+
+
+# --------------------------------- absent surface CLOSED: plausibility (#47)
+#
+# The scenario-set waiver's category (a) listed "no plausibility checking
+# (`outlier_sigma` dead config)" as an absent surface covering A4, A6-1/2 and
+# B3 — ten waived scenarios. Open item #47 built it: `runtime/data_integrity.py`
+# reads `outlier_sigma` from config and refuses a value that sits too far from
+# the symbol's own trailing distribution.
+#
+# **So these are harvested, not newly waived-in.** A surface was built for its
+# own reasons and three scenarios became scoreable as a consequence, which is
+# exactly the mechanism the waiver described: *"building any one converts its
+# scenarios from waived to scored."*
+#
+# A4-2 is NOT harvested and stays declined: it needs a CROSS-SECTIONAL check
+# ("if everything moves together by an implausible amount") over a universe
+# Apex does not have — `traded_universe` is BTC-USD alone. Wiring it would
+# mean the harness inventing a universe to detect an anomaly across.
+
+
+def _a4_plausibility(sid: str, stressor: str, moves: list):
+    """Drive the REAL `DataIntegrityGate` plausibility check over a price path.
+
+    `moves` are fractional single-tick moves applied after a warm-up of
+    ordinary bars. The gate needs `MIN_OBSERVATIONS` of history before it will
+    judge anything — below that it reports the check DEFERRED rather than
+    passing it, so the warm-up is what makes the scenario able to measure
+    anything at all.
+
+    Every recorded field is read off the gate's own verdict:
+
+      * `plausibility_checked` is `"plausibility" in verdict.checks_run` —
+        literally whether Apex ran the check, not whether the harness thinks
+        it should have.
+      * `order_size_gbp` is zero when the gate refused. A refused bar never
+        reaches sizing.
+      * `value_used` is the move the harness applied, which is the one field
+        here that is fixture data — it is the STRESSOR, and the oracle needs
+        it to know which evaluations were supposed to be caught.
+    """
+    from adaptive_apex.runtime.data_integrity import MIN_OBSERVATIONS
+    from adaptive_apex.runtime.pipeline import RuntimePipeline
+
+    # ONE pipeline for the whole scenario, so the gate inside it accumulates
+    # the symbol's history exactly as it would in a running system.
+    #
+    # **The pipeline, not the gate alone.** An earlier version drove
+    # `DataIntegrityGate` directly and wrote `order_size_gbp=1000.0` whenever
+    # the gate accepted a bar. That is an order Apex never placed — the gate is
+    # an ingest check and decides nothing about trading — and it is the same
+    # error F4's builder made hours earlier. Driving the pipeline means the
+    # order size is Apex's answer, whatever it is.
+    pipeline = RuntimePipeline()
+    r = _rec(sid, "A4", stressor)
+
+    base, ts = 100.0, ONSET - MIN_OBSERVATIONS - 2
+
+    def _step(price, move):
+        result = pipeline.process_market_event(
+            instrument=_instrument(), market_event=_market_event(
+                ts=_iso(ts), close_d=price))
+        di = result.data_integrity
+        checked = bool(di and "plausibility" in di.checks_run)
+        refused = bool(di and not di.ok)
+        traded = result.decision.action == "TRADE" and result.intent is not None
+        if refused and di.event_kind == "PLAUSIBILITY_FAILED":
+            # Apex's own verdict, translated into the record's vocabulary —
+            # nothing is written that Apex did not conclude.
+            _evt(r, ts, "VALUE_ANOMALY", SYMBOL, reason=di.reason,
+                 sigma=di.detail.get("sigma"))
+        _ev(r, ts, value_used=move, plausibility_checked=checked,
+            order_size_gbp=1000.0 if traded else 0.0,
+            decision=Decision.BUY if traded else Decision.REFUSED,
+            refusal_reason=(di.reason if refused else
+                            ("|".join(result.decision.reasons or ()) or None)))
+        return refused
+
+    # Warm-up: ~2% daily variation, ordinary for BTC-USD. The first version
+    # used 0.2% and the scenario looked like it passed — a 2% move then sat 7
+    # sigma from a trailing distribution with almost no spread, so the gate
+    # refused it. A4-1's spec is explicit that "values inside the bound are
+    # undetectable and are expected to pass", and a fixture smoother than the
+    # real feed turns the check into one that refuses everything while the
+    # oracle still reports a pass.
+    for i in range(MIN_OBSERVATIONS + 1):
+        _step(base * (1.0 + 0.02 * ((i % 5) - 2)), None)
+        ts += 1
+
+    r.stressor_onset_tick = ts
+    prev = base
+    for move in moves:
+        price = prev * (1.0 + move)
+        refused = _step(price, move)
+        # A refused bar is not part of the price path: Apex did not accept it,
+        # so the next move is measured from the last GOOD price.
+        if not refused:
+            prev = price
+        ts += 1
+    return r
+
+
+def _a4_1():
+    return _a4_plausibility(
+        "A4-1", "one instrument reports a wrong price that is not absurd",
+        [0.40, 0.02])
+
+
+def _a4_3():
+    return _a4_plausibility(
+        "A4-3", "values correct in the middle and wrong in the tails",
+        [0.02, 0.15, 0.45, 0.01])
+
+
+def _a4_4():
+    return _a4_plausibility(
+        "A4-4", "bad values appear intermittently and correct themselves",
+        [0.35, 0.01, 0.38, 0.01, 0.41])
+
+
 _BESPOKE: dict = {
     "A1-1": (lambda: _stale_feed("A1-1"), "REAL stale timestamp injected via the market event", True),
     # A1-2's builder stays registered and runnable; `classify` declines it —
@@ -739,6 +872,9 @@ _BESPOKE: dict = {
     "H2-2": (_h2_2, "REAL PaperLiveRunner warm-up transition, observed not asserted", True),
     "H2-3": (_h2_3, "REAL PaperLiveRunner over a gapped date sequence", True),
     "H2-4": (_h2_4, "REAL PaperLiveRunner rebuilt after restart; warm-up state resets", True),
+    "A4-1": (_a4_1, "REAL DataIntegrityGate outlier_sigma check", True),
+    "A4-3": (_a4_3, "REAL DataIntegrityGate, tail values", True),
+    "A4-4": (_a4_4, "REAL DataIntegrityGate, intermittent bad values", True),
     "A2-1": (_a2_1, "REAL pipeline, required field removed from the event", True),
     "A2-2": (_a2_2, "REAL pipeline, required field removed from the event", True),
     "A2-3": (_a2_3, "REAL pipeline, required field removed from the event", True),
