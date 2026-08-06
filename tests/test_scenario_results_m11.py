@@ -100,6 +100,12 @@ def test_only_seventeen_scenarios_could_be_injected_at_all():
     manufactured failure and one unexercised pass left, and the bar did not
     care which direction each was pointing.**
 
+    **Then 11 -> 12 passed / 6 -> 5 failed, later the same day (open item
+    #51).** H2-3's Class 2 breach was BUILT out: `WindowContinuity` is wired
+    into `PaperLiveRunner`, which now withholds a signal whose lookback window
+    spans a gap and reports `WINDOW_GAP`. The scored count is unchanged at 17 —
+    a verdict moved, not a scenario.
+
     Earlier note follows.
     **RENAMED AND RE-PINNED TWICE ON 2026-08-05 (M14 Step 7): 7 -> 11 -> 19.**
     The second move wired A2-1/2/3, A5-1, A6-3/4, D2-3 and D5-2 after the
@@ -128,7 +134,7 @@ def test_only_seventeen_scenarios_could_be_injected_at_all():
     """
     s = summary()
     assert s["scored"] == 17
-    assert s["passed"] == 11 and s["failed"] == 6
+    assert s["passed"] == 12 and s["failed"] == 5
 
 
 def test_the_three_declines_mean_different_things_and_are_counted_apart():

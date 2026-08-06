@@ -6,6 +6,7 @@ from typing import Callable
 from adaptive_apex.compliance.universe import InstrumentSpec
 from adaptive_apex.runtime.live_event_enricher import LiveEventEnricher
 from adaptive_apex.runtime.paper_bot import PaperBot
+from adaptive_apex.runtime.window_continuity import WindowContinuity
 
 
 def _utc_date_str() -> str:
@@ -43,6 +44,7 @@ class PaperLiveRunner:
         instrument: InstrumentSpec,
         warmup_bars: int = 0,
         _clock: Callable[[], str] | None = None,
+        window=None,
     ):
         self.bot = bot
         self.enricher = enricher
@@ -51,6 +53,17 @@ class PaperLiveRunner:
         self._clock = _clock or _utc_date_str
         self._last_bar_date: str | None = None
         self._bars_evaluated: int = 0
+
+        # Window continuity — open item #51, scenario H2-3 (Class 2).
+        # The warm-up gate below counts bars and never asked whether they were
+        # contiguous, so a signal could be computed across a gap: "twenty bars
+        # spanning forty days is not a twenty-day average, and the count alone
+        # cannot distinguish them". The window is the lookback the warm-up
+        # establishes, which is `warmup_bars + 1` — the first bar that
+        # actually produces a signal is the one after warm-up completes.
+        self.window = window or (
+            WindowContinuity(lookback=self.warmup_bars + 1)
+            if self.warmup_bars >= 1 else None)
 
     def tick(self, adapter) -> dict:
         """
@@ -80,6 +93,9 @@ class PaperLiveRunner:
         self._bars_evaluated += 1
         self._last_bar_date = today
 
+        if self.window is not None:
+            self.window.observe(self.instrument.symbol, enriched.get("ts", today))
+
         if self._bars_evaluated <= self.warmup_bars:
             return {
                 "status": "WARMUP",
@@ -87,6 +103,24 @@ class PaperLiveRunner:
                 "warmup_bars": self.warmup_bars,
                 "date": today,
             }
+
+        # Continuity, checked AFTER warm-up and BEFORE dispatch (open item
+        # #51). The signal is withheld, not merely flagged: H2-3's expected
+        # behaviour is "the signal is not produced from them", and a warning
+        # attached to a number that still reaches the bot would leave the
+        # wrong number in play with a note beside it.
+        if self.window is not None:
+            verdict = self.window.check(self.instrument.symbol)
+            if not verdict.continuous:
+                return {
+                    "status": "WINDOW_GAP",
+                    "date": today,
+                    "bars_evaluated": self._bars_evaluated,
+                    "reason": verdict.summary(),
+                    "largest_gap": verdict.largest_gap,
+                    "baseline": verdict.baseline,
+                    **verdict.detail,
+                }
 
         outcome = dict(self.bot.on_market_event(self.instrument, enriched))
         outcome["date"] = today

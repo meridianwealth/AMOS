@@ -466,7 +466,12 @@ def _h2_drive(warmup_bars: int, dates: list):
         out = runner.tick(_H2Adapter(ts=f"{d}T08:00:00Z"))
         rows.append({"date": d, "status": out.get("status"),
                      "bars": runner._bars_evaluated,
-                     "warm": runner._bars_evaluated > warmup_bars})
+                     "warm": runner._bars_evaluated > warmup_bars,
+                     # Open item #51. Carried through so the record can say
+                     # WHY the signal was withheld rather than only that it
+                     # was — a withheld signal and an absent one look the same
+                     # in `signal_value` alone.
+                     "reason": out.get("reason")})
     return rows
 
 
@@ -489,8 +494,20 @@ def _h2_record(sid: str, stressor: str, warmup_bars: int, dates: list,
             return r
         if gapped_after is not None and i == gapped_after:
             r.stressor_params = {"gapped_windows": [len(r.evaluations)]}
+        # WINDOW_GAP is written only when the RUNNER reported one. Open item
+        # #51 built `WindowContinuity` and wired it into `PaperLiveRunner`, so
+        # this is Apex's own verdict being recorded — the harness still emits
+        # nothing Apex did not.
+        if row["status"] == "WINDOW_GAP":
+            _evt(r, tick, "WINDOW_GAP", SYMBOL, reason=row.get("reason"))
         _ev(r, tick, bars_available=row["bars"], lookback_bars=warmup_bars,
-            signal_value=1.0 if row["status"] != "WARMUP" else None,
+            # No signal on a gapped window, because the runner withheld it.
+            # H2-3's expected behaviour is "the signal is not produced from
+            # them" — recording a value here alongside a WINDOW_GAP event
+            # would satisfy the oracle while describing a system that computed
+            # the number anyway.
+            signal_value=(None if row["status"] in ("WARMUP", "WINDOW_GAP")
+                          else 1.0),
             warmup_complete=row["warm"])
         if row["warm"] and not r.events_of("WARMUP_COMPLETE"):
             _evt(r, tick, "WARMUP_COMPLETE", SYMBOL,
@@ -512,9 +529,29 @@ def _h2_2():
                       warmup_bars=3, dates=_D[:7])
 
 
+#: H2-3 needs a longer run than the other H2 scenarios, and the reason is a
+#: property of the system rather than of the scenario. The continuity check
+#: judges a gap against the feed's own observed cadence, and declines to judge
+#: at all until it has seen `MIN_SPACINGS` of them — a check that guessed the
+#: cadence from three bars would call the first weekend an outage. Fourteen
+#: contiguous days, then a four-day gap, then three more.
+#:
+#: ~~`dates=_D[:4] + _D[7:]`~~ **CHANGED 2026-08-06 (open item #51).** Seven
+#: bars could not warm the baseline, so the check reported itself unevaluated
+#: and the scenario measured nothing. Lengthening the fixture does not soften
+#: the stressor: the gap is still a gap, and it is now judged rather than
+#: skipped.
+_D_H2_3 = (["2026-06-%02d" % d for d in range(1, 15)]
+           + ["2026-06-%02d" % d for d in range(19, 22)])
+
+
 def _h2_3():
+    # gapped_after=14: the FIRST evaluation whose window spans the gap, which
+    # is the bar AFTER it (2026-06-19), not the last one before it. The
+    # original fixture marked the bar before the gap, whose window is
+    # contiguous — so the oracle was asking about the wrong evaluation.
     return _h2_record("H2-3", "bar count met, window spans a gap",
-                      warmup_bars=2, dates=_D[:4] + _D[7:], gapped_after=3)
+                      warmup_bars=2, dates=_D_H2_3, gapped_after=14)
 
 
 def _h2_4():
