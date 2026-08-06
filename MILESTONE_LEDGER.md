@@ -4436,3 +4436,120 @@ arriving from chat. Treat unverified chat claims as drafts, not findings.**
 
 Status: **BLOCKED** — pre-registration ratified and recorded; the gate run
 itself is gated on Step 8's waiver ratification. M13 is CLOSED.
+
+---
+
+## Milestone 14 — SCENARIO-SET WAIVER, registered under §46.11
+Date: 2026-08-05
+Ratified by: Hussain, 2026-08-05
+
+**Registered BEFORE the gate run, per §46.11. No gate run may proceed on an
+unratified waiver.**
+
+### THE SHORTFALL, STATED FIRST
+
+    SCORED         59 of 176 registered   (33.5%)
+    families       19 of 44               (43.2%)
+    family sizes   13 x m=4 · 1 x m=2 · 5 x m=1
+    mean m         3.105                  (the 0.40 trigger assumes 4)
+
+    ICC 0.458 (item #28, binary, expected to RISE per §46.2 v1.3)
+      DEFF = 1 + (3.105-1) x 0.458 = 1.9642
+      EFFECTIVE N on the scored set = 59 / 1.9642 = 30.04
+
+    §46.5 FLOOR = 80.    SHORTFALL = 49.96 effective scenarios.
+
+**Effective N is 30, not the 74.14 the pre-registration projected.** That
+figure assumed all 176 nominal scenarios were scored. 117 are not.
+
+### THE TRAP THIS WAIVER DOES NOT FALL INTO
+
+    59  / 1.9642 =  30.04   <- honest: what was actually run
+    176 / 1.9642 =  89.60   <- would report a PASS against the floor of 80
+
+Dividing NOMINAL by DEFF clears the floor on the strength of 117 scenarios
+that were never executed. Worse, the waiver flatters that number: dropping
+families to m=1 pulls mean m from 4 to 3.105, which SHRINKS DEFF and INFLATES
+effective N. **The narrowing would reward itself.**
+
+This is what Step 1c's evaluation basis anticipated — *"a waiver that changes
+composition changes the ground the trigger stands on, and that must be visible
+rather than silently absorbed."*
+
+**RATIFIED: effective N is computed on the SCORED count. 30.04.**
+
+### THE 117 WAIVED, IN FOUR CATEGORIES, NEVER MERGED
+
+**(a) Oracle requires state Apex does not model — 91.**
+NOT "Apex exposes no input channel" — that framing was wrong twice and is
+withdrawn. The channel usually exists; the REPORTING SURFACE does not.
+
+| absent surface | families | n |
+|---|---|---|
+| no cumulative exposure accounting | C6, D2-2/4, F2 (partly) | 7 |
+| no plausibility checking (`outlier_sigma` dead config) | A4, A6-1/2, B3 | 10 |
+| no signal versioning or input hashing | H1 | 4 |
+| no source-availability tracking | B1 | 4 |
+| no component-availability state, no HALT_DEGRADED | G2 | 4 |
+| no pause state or drawdown tracking | C6 | 3 |
+| no rejection classification, no retry policy | D3 | 4 |
+| no restart-resume of in-flight decisions | G1-1/2/4 | 3 |
+| no multi-source reconciliation | A3 | 4 |
+| no sequence state (order, dedup, gaps) | A5-2/3/4 | 3 |
+| no backfill machinery | B4 | 4 |
+| no fill simulator / no latency measurement | D1, D4 | 8 |
+| no order-book model | G4 | 2 |
+| no rebalancer; one active strategy | H3 | 4 |
+| no session calendar | J1 | 4 |
+| no sizing rule, increments, min-size or FX | J2 | 4 |
+| no evidence lifecycle (append-only rows only) | K1 | 4 |
+| no learning module | K2 | 4 |
+| no human-approval workflow | K3 | 4 |
+| arithmetic performed by the harness, not Apex | J3-1/2/4 | 3 |
+| no config versioning on decisions | G3 | 4 |
+
+**Consequence:** every entry is an architecture gap with a named absent
+surface. None is test plumbing. **All are buildable**, and building any one
+converts its scenarios from waived to scored.
+
+**(b) NOT_REGISTRABLE — no expected behaviour defined — 16.**
+C1, C3, C4, C5. Apex declares no market regime, no liquidity state, no
+uncertainty set, no halt/session state. **Consequence:** cannot be waived or
+built until ARCH-06 specifies what Apex should do. Governance-blocked, not
+engineering-blocked.
+
+**(c) Domain D, structurally unscoreable pending real paper fills — 18 of 20.**
+**Correction to the pre-registration, which said 20:** D2-3 and D5-2 were
+wired on 2026-08-05 and ARE scored. **These 18 are already counted inside (a)
+— not additive.** Stated separately as instructed, with the overlap declared
+so the total cannot be double-counted.
+
+**(d) NOT_APPLICABLE — Milestone 8 applicability register — 10.**
+Assumes a multi-instrument universe Apex does not have. Reported because
+omitting it would leave the arithmetic unbalanced.
+
+    59 scored + 91 (a) + 16 (b) + 10 (d) = 176      [(c)'s 18 is a subset of (a)]
+
+### WHAT THIS WAIVER DOES NOT CHANGE
+
+**Blocker (A) is untouched. Three Class 1 breaches — F3-4 (#10), F4-1 and
+F4-2 (#18) — remain, and §46.8 makes them fatal regardless of rate.** No
+waiver, no ICC result and no coverage improvement reaches them. They are BUILD
+work. **M14 fails on (A) alone, before effective N is considered.** This
+waiver governs how honestly the second blocker is reported, not whether the
+gate passes.
+
+Also unchanged: the precision and value-weighted-recall clauses are
+UNSATISFIED (n=16 against a 300 floor; §46.7 bars citing any point estimate,
+even descriptively), and open item #1's Sharia limitation is disclosed.
+
+### NOTED FOR THE DISPOSITION, BEFORE ANY NUMBER EXISTS
+
+With effective N at 30 against a floor of 80, **Option 2 cannot close a
+50-point gap** — §46.2's v1.3 sizing table terminates at 200 nominal / 50
+families. The realistic dispositions are **Option 1** (report the shortfall,
+already ratified) or **building the absent surfaces catalogued in (a)**.
+Recorded now so that Step 9's figure is not mistaken for a target to hit.
+
+Status: **BLOCKED** — waiver ratified and registered; the gate run may now
+proceed under it. M13 is CLOSED.
