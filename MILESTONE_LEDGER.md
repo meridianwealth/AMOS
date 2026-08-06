@@ -5128,3 +5128,115 @@ F4-1/F4-2 #18) are unchanged BUILD work. **§1c condition (i) is met at
 ICC 0.4269 and condition (ii) is Hussain's** — the evidence is above, the
 ruling is not. Open item #52 CLOSED (dated disposition: demoted 2026-08-06).
 #49, #50, #51 stand.
+
+---
+
+## Milestone 14 — addendum 3: initiation Step 3 — #47 and #48 filed, #5 closed
+Date: 2026-08-06
+
+Vault-only work. Register at `05-build/open-items.md`, committed and pushed as
+`84ab353` on `git@gitlab.com:meridian-wealth-group/amos-vault.git`. No code
+changed; suite unmoved at 846 collected, 846 passed, 0 failed. Recorded here
+because the ledger is this repo's record of what was done, and a vault edit
+with no repo trace is a change nobody can find later.
+
+Both new items were verified before being written, not carried across from
+chat. **This matters for #47, whose headline was already known and whose
+mechanism was not.**
+
+### #47 — NO STALENESS CONTROL, AND A CONFIG BLOCK THAT NAMES ONE
+
+Zero matches across `adaptive_apex/` (excluding `scenarios/`) for `staleness`,
+`STALENESS_DETECTED`, `stale_bar` or `data_age`. `config/system.yaml:73-81`
+declares `gates.data_integrity` with `stale_bar_multiplier: 2.0`,
+`outlier_sigma: 6.0` and a six-entry `required_fields` list; **no production
+code reads any of them.** The only repo references are a comment in the
+scenario harness and unrelated uses of `data_integrity` as an
+impact-assessment AREA label — a different thing wearing the same string.
+
+**The part worth the verification:** a 2017-dated market event IS refused, so
+Apex looks fail-closed. It is refused by the **cost** registry raising
+`CostScheduleAbsent`, after governance, compliance, features and alpha have
+all run on the stale input, as an uncaught exception rather than a recorded
+REFUSED decision with a reason. **Fail-closed by accident, through a control
+aimed at something else.** Widen the cost schedule and the accident stops.
+
+This is the same fact that forced A1-2's and A1-3's demotions (addenda 1 and
+2), reached from the other direction.
+
+### #48 — THE ELIGIBILITY REGISTRY HAS NO LOWER DATE BOUND
+
+`EligibilityRegistry.resolve` compares `as_of` against `expires_on` (`:180`,
+`:368`) and never against `assessed_on`. Measured against the production
+registry — BTC-USD/kraken, assessed 2026-05-31, expires 2026-11-30:
+
+    as_of 2017-01-01  ->  CONDITIONAL, may_open_new=True
+    as_of 2024-01-01  ->  CONDITIONAL, may_open_new=True
+    as_of 2030-01-01  ->  may_open_new=False
+
+**The expiry works. The floor does not exist.** A screening performed in May
+2026 answers for a decision made nine years earlier, silently, with no
+exclusion recorded. `:314` already validates `expires_on > assessed_on` at
+construction, so the field is known to be meaningful; nothing consults it at
+lookup.
+
+**Two bitemporal registries, failing in opposite directions on the same
+question.** Cost raises for anything before `effective_from` — no default, no
+nearest match, no silent zero (item #8). Eligibility answers eligible.
+
+**Latent, and masked by a control unrelated to Sharia:** `runtime/pipeline.py`
+runs compliance BEFORE cost, so on historical data eligibility says yes and
+cost then raises. The pipeline is fail-closed overall while the compliance
+layer is not. Any caller resolving eligibility without going on to price — a
+backfill, a research query, a reconciliation — gets the wrong answer with
+nothing to catch it.
+
+### #5 — CLOSED, ON THE DOCUMENT, WITH THE RECORD'S THINNESS STATED
+
+`03-decisions/DR03-value-function.md` carries `value(opportunity) =
+log(1 + magnitude) × capacity`, defines both terms against existing pipeline
+data, gives the log-transform's rationale, mandate-gates ground-truth
+eligibility (long-only, spot-only, no leverage, no shorting), and declares
+**Ratified: 2026-07-29**.
+
+**The blocking condition is satisfied in the strong direction.** #5 required
+ratification *before* the ground-truth set was built, or it would be post-hoc
+rationalisation. **The set was never built** — M14's build steps 2 and 3 are
+recorded NOT DONE, blocked on labels. A value function cannot be fitted to a
+set that does not exist.
+
+**Two gaps in the record, and they are gaps in the RECORD, not in the
+decision.** (a) DR03's ratification is self-declared in the document, with no
+`Ruled by:` line — unlike DR04. (b) **This ledger carries no dated
+ratification entry for DR03.** Grepped: the only mentions are a citation at
+`:3001`, the closing report flagging this item, and this addendum.
+
+The rule that the dated git-tracked ledger entry is the record, not the vault
+note, is written for **Sharia** decisions and does not formally reach DR03.
+The same discipline would have produced a ledger entry and did not. **Raised
+as #53 — countersign DR03 and back-file the entry.** A governing document
+whose only ratification evidence is its own header is the shape #46 found in
+DR02, and finding it twice is what makes it a pattern rather than an
+oversight.
+
+### THE REGISTER IS NOW BEHIND THIS LEDGER BY FIVE ITEMS
+
+Stated rather than quietly fixed, because filing an item is a recorded act.
+
+    #49  stale-claim test resolves meridian-reference as a repo SIBLING   raised, unfiled
+    #50  §46.2's rate-based ICC unmeetable on deterministic oracles       raised, unfiled
+    #51  H2-3 Class 2 — gapped window, no WINDOW_GAP emitted             raised, unfiled
+    #52  A1-3's unexercised pass                                          RULED and CLOSED
+                                                                          2026-08-06, unfiled
+    #53  countersign DR03 and back-file its ratification                  raised here, unfiled
+
+All five are in `MILESTONE_LEDGER.md` and pushed, so none is lost — the
+register is simply not yet their home. **Step 3 named #47, #48 and #5; these
+were not in it, and filing them is a separate act, not a tidy-up.** Register
+now runs 1-48 with every row intact (48 numbered rows, five cells each,
+verified after the edit).
+
+Status: **BLOCKED** — unchanged. Step 3 complete. The Stage-1 gate still fails
+on all four criteria; the three real Class 1 breaches (F3-4 #10, F4-1/F4-2
+#18) are unchanged BUILD work; **§1c condition (ii) is still awaiting
+Hussain's ruling** (addendum 2).
