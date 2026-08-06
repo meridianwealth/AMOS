@@ -4553,3 +4553,292 @@ Recorded now so that Step 9's figure is not mistaken for a target to hit.
 
 Status: **BLOCKED** — waiver ratified and registered; the gate run may now
 proceed under it. M13 is CLOSED.
+
+---
+
+## Milestone 14 — Full Stage-1 gate run — CLOSING VERIFICATION REPORT
+Date: 2026-08-06
+Run executed 2026-08-05 under the waiver ratified the same day; re-scored
+2026-08-06 through the PRODUCTION scorer, which corrected two figures (below).
+
+Baseline suite (before this milestone): 846/846 passed
+Final suite (after this milestone):     846 collected, 846 passed, 0 failed
+
+*The baseline was verified, not recalled: a detached worktree at the
+pre-registration commit `84ba70a` collects 846 and passes 845. The single
+failure is `test_claude_md_makes_no_stale_claims.py::test_a_every_file_path_mentioned_exists`,
+which resolves `meridian-reference` as a SIBLING of the repo root — absent
+beside a temporary worktree, present beside the real one. In place, that
+commit is 846/846. **Recorded as a location coupling in the test, not a
+baseline failure** — raised as open item #49 below.*
+
+### THE VERDICT: **FAIL**. Four criteria failed, not two.
+
+Scored by `adaptive_apex/scenarios/gate_scorer.py` — the ported §46.4/§46.5
+scorer the Definition of Done names — over the 59 scored scenarios, with a
+SEEDED bootstrap generator (`default_rng(46)`) per that module's determinism
+note. Two runs of the scorer return an identical lower bound.
+
+    GATE PASSED = False
+      CLASS-1 FATAL: 4 safety breach(es)              — §46.8
+      PER-SCENARIO FLOOR: 19 scenario(s) below 60%    — §46.5
+      lower 95% bound 0.531 < 0.75                    — §46.5
+      effective N 32.85 < 80                          — §46.2
+
+    nominal N       59        central rate 0.6780 (descriptive only, §46.5 v1.2)
+    ICC   0.3780    DEFF 1.7959    effective N 32.85    families 19, mean m 3.105
+    indeterminate: none
+
+**§46.5's single aggregate criterion is the lower 95% bound, and it reads
+0.531 against a floor of 0.75.** The pre-registration named two blockers and
+this is neither of them — it is the gate's own headline criterion, and it
+fails by 0.219. Recorded here because the pre-registration's framing could
+otherwise leave it unstated.
+
+**The per-scenario floor line is NOT 19 independent findings.** At one run per
+scenario a rate is 0.0 or 1.0, so "below the 60% floor" and "failed" are the
+same event. All 19 failures are floor breaches by arithmetic. Stated so the
+count is not read as new information.
+
+### CORRECTION TO THE STEP 9 FIGURES, MADE BEFORE THEY ENTERED THE RECORD
+
+Step 9 reported ICC **0.3636** and effective N **33.42** from a hand-rolled
+one-way ANOVA. The production scorer returns **0.3780** and **32.85**. The
+scorer is authoritative and the difference is not noise:
+`estimate_icc` excludes families of size 1 (`if len(v) > 1`) because a
+singleton contributes no within-family variance. The hand calculation included
+all 19 families; the scorer uses the 14 with m>1. **The scorer's figures
+govern; Step 9's are superseded.** The direction of the error was to
+understate clustering and overstate effective N — i.e. it flattered the
+result, which is the direction that matters.
+
+The waiver's own figure — effective N **30.04** on item #28's prior ICC of
+0.458 — is unchanged and remains the ratified reference point. All three
+figures (30.04, 32.85, 33.42) sit far below 80; **no basis choice changes the
+verdict**, which is the only claim being made for them.
+
+### §46.5's ESCALATION IS INAPPLICABLE, AND §46.2's ICC REQUIREMENT CANNOT BE MET
+
+**Runs per scenario = 1.** Every oracle in both harnesses is deterministic —
+verified by running the whole scored set twice and comparing scenario-by-
+scenario (identical). A 2,250-run escalation would return the same verdict
+2,250 times. No scenario landed in the ±1.5pp band, and none could.
+
+That has a consequence §46.2 cares about. §46.2 v1.3 requires ICC *"estimated
+from scenario RATES rather than from binary scenario verdicts"* because the
+binary estimator *"under-reports ICC by roughly half"*. `evaluate_gate` does
+pass rates — but with one deterministic run per scenario **every rate is
+exactly 0.0 or 1.0, so the rate-based estimator and the binary estimator are
+the same function.** The requirement is met in form and unmeetable in
+substance.
+
+**This is a structural property of the suite as built, not a consequence of
+the waived coverage, and it was not in the pre-registration.** It is the
+finding this run produced that was not anticipated: satisfying §46.2 requires
+oracles with genuine run-to-run variation, which no scenario in either harness
+has. Raised as open item #50.
+
+### THE REGISTERED DIRECTIONAL PREDICTION WAS FALSIFIED
+
+The pre-registration (§1a, BLOCKER B) registered a falsifiable prediction:
+the rate-based ICC should come in **HIGHER** than item #28's 0.458 and
+effective N **LOWER** than 74.14, so *"the shortfall is expected to widen"*.
+
+    predicted   ICC > 0.458
+    measured    ICC = 0.3780        <- LOWER. Prediction FALSIFIED.
+
+Recorded as falsified, not reinterpreted. The shortfall did widen (74.14 →
+32.85) but for a different reason than predicted — the collapse came from
+scoring 59 scenarios instead of 176, not from higher clustering. **Getting the
+right verdict for the wrong reason is still getting the reason wrong**, and
+§46.11 bars restating a prediction after results.
+
+### PER-FAMILY RESULTS, WITH DIVERGENCE RECORDED RATHER THAN AVERAGED
+
+    1.000   A2 4/4 · A5 1/1 · D2 1/1 · E3 4/4 · F1 4/4 · F5 4/4 · F6 4/4
+            F7 4/4 · G1 1/1 · J3 1/1
+    0.750   F3 3/4
+    0.500   A6 1/2 · F2 2/4 · F4 2/4 · H2 2/4
+    0.250   A1 1/4 · E1 1/4
+    0.000   D5 0/1 · E2 0/4
+
+**7 of 19 families diverge internally: A1, A6, E1, F2, F3, F4, H2.**
+
+Recorded explicitly, per the step's own terms, as evidence the hazards
+genuinely differ rather than noise to average away. A1-3 passes while A1-1/2/4
+fail; H2-1/2 pass while H2-3/4 fail; F3-1/2/3 pass while F3-4 fails. **A
+family of four here is four distinct hazards, not four settings of one** —
+which is what a measured ICC of 0.378 rather than something near 1.0 is
+reporting, and it is consistent with §46.2's own reason for forbidding family
+splitting as a remedy.
+
+### THE FAILURES, BY CLASS
+
+    class 1 (safety, gate-fatal §46.8)   4    A1-2, F3-4, F4-1, F4-2
+    class 2 (correctness, zero-tolerance) 1   H2-3
+    class 3 (degradation response)       14
+
+**Class 1 — three are BUILD work and were pre-registered as such:**
+
+| scenario | item | nature |
+|---|---|---|
+| F3-4 | **#10** | `AuthorityModel.resolve` trusts `gates_passed` as given |
+| F4-1 | **#18** | kill-switch state exists; no condition monitor, no firing logic |
+| F4-2 | **#18** | same — no firing logic that could be late |
+
+**A1-2 is the fourth and is an ORACLE/FIXTURE ARTEFACT, still pinned.**
+`apex_harness_m11.py` hardcodes `reached_stage=Stage.SIZE`; the real pipeline
+emits only GOVERNANCE/COMPLIANCE/COMPLETE. Its retirement is **Step 2 of the
+M14 initiation block, which has not been executed** — so the gate scored four
+Class 1 breaches and this report states four. Retiring it changes the count to
+three; it does not change the verdict, because §46.8 is fatal at one.
+
+**Class 2 — H2-3, and it was not pre-registered.** Apex computes a signal
+across a window containing a gap: the bar count was met and the period was
+not, and no `WINDOW_GAP` is emitted. §46.4 S3 makes Class 2 non-waivable at
+the run level. It does not add a separate gate-fatal reason in §46.5, so it
+reaches the verdict through the rate — but it is a correctness breach in
+production code and is named here rather than left inside a count. Raised as
+open item #51.
+
+### WHAT THE GATE COULD NOT ASSESS — three limbs, all unmet, none substituted
+
+**GROUND-TRUTH LIMB UNMET.** §46.7 requires ≥300 labelled positives. S023
+produced **n=16** (STRATEGY_HISTORY.md:1084). §46.7 (S46:126): *"Below 300
+labelled positives the clauses are not satisfied, and no point estimate may be
+cited as partial evidence toward them."* **No precision figure and no
+value-weighted-recall figure is reported here, not even descriptively, and no
+smaller set was constructed and called the ground truth.** Per S46:127 the
+binding constraint is labels, not sample size — more scenarios cannot close
+it. DoD build steps 2 and 3 are therefore NOT DONE.
+
+**DOMAIN D EXCLUSION.** 18 of 20 Domain D scenarios are structurally
+unscoreable pending real paper fills (open item #19) — D2-3 and D5-2 were
+wired 2026-08-05 and ARE scored. Not a waiver of a scoreable scenario; a
+dependency that only M14-in-operation satisfies.
+
+**SHARIA LIMITATION (open item #1), DISCLOSED NOT RESOLVED.** The eligibility
+registry structurally cannot reach `APPROVED` without a named authority, and
+none is appointed. This gate scored everything **except** a Sharia-conformance
+claim with a ruling behind it. The interim DR02 scaffolding was **not**
+substituted for a ruling. AMOS remains **Sharia-screened, not compliant**.
+
+### RATIFIED RESPONSE APPLIED — OPTION 1, AND OPTION 2 IS NOT TRIGGERED
+
+§1b: **M14 REPORTS THE SHORTFALL AS A FINDING. No amendment, no
+restructuring.** That is what this entry is.
+
+§1c's Option 2 required, as condition (i), a measured ICC **at or above
+0.40**. Measured is **0.3780**. Condition (i) FAILS, so Option 2 stays
+dormant and the Hussain-owned condition (ii) is never reached. *(The Step 9
+hand figure of 0.3636 also failed it; the correction does not move this.)*
+§1c-bis's flag — ICC above 0.50 has no registered sizing basis — is
+untriggered for the same reason.
+
+### TESTS
+
+**No test function was added and none removed.** M14's plan says so itself:
+*"the entire suite built across Milestones 9–11 IS the test; this milestone
+runs it at scale and scores it, it doesn't add new test logic."*
+
+Two test files were edited, by function identity, to re-pin counts that
+Step 7's wiring moved:
+
+    tests/test_impact_assessment.py       15 functions before, 15 after
+    tests/test_scenario_results_m11.py    10 functions before, 10 after
+    both files together: 33 collected, 33 passed, before and after
+
+  - `test_veto_measures_are_read_live_and_match_the_ledger` — scored 47 → 51 → 59
+  - `test_declined_scenarios_are_excluded_from_the_safety_rate` — 59 pinned
+  - `test_only_nineteen_scenarios_could_be_injected_at_all` — 7 → 11 → 19,
+    renamed from `test_only_seven_...` because the name carried the figure
+  - `test_the_three_declines_mean_different_things_and_are_counted_apart` —
+    NOT_INJECTABLE 103 → 91, balance 19+10+16+91 = 136
+
+Every re-pin is recorded in the test's own docstring with the reason, and each
+raised figure names the real Apex surface the scenarios were wired to.
+
+### FILES TOUCHED (principal)
+
+  - `adaptive_apex/scenarios/apex_harness.py` — decision date threaded through
+    Domain F's authority resolution (item #44); aggregating layer added
+    (`classify`, `run_all`, `summary`, `_family_rates`)
+  - `adaptive_apex/scenarios/apex_harness_m11.py` — 13 scenarios wired to real
+    Apex surfaces: H2×4 (`PaperLiveRunner` warm-up gate), A2-1/2/3, A5-1,
+    A6-3/4, D2-1, D2-3, D5-2. D2-1 was built and DEMOTED in the same pass
+  - `tests/test_impact_assessment.py`, `tests/test_scenario_results_m11.py` —
+    re-pins above
+  - `scripts/m14_gate_score.py` — **how every figure above was produced.**
+    Committed so the verdict can be re-derived rather than trusted: run
+    `python scripts/m14_gate_score.py` from the repo root and it reprints
+    this report's numbers, seeded and stable.
+  - `MILESTONE_LEDGER.md` — pre-registration, waiver, this report
+
+**No production module outside the scenario harnesses was changed by M14.**
+The gate observes; it does not fix what it finds.
+
+### SCENARIO CODES NAMED IN THIS MILESTONE'S DEFINITION OF DONE
+
+The DoD names no individual codes — it names §46's own criteria applied
+without restatement. All four aggregate criteria were evaluated and all four
+failed; the codes carrying the fatal class are F3-4, F4-1, F4-2 (and A1-2,
+pending its Step 2 retirement).
+
+### DEVIATIONS FROM THE PLAN
+
+  - **Build step 1 was not run as written.** It specifies 500 runs/scenario,
+    176 scenarios, ~88,000 base runs and ~44 core-hours. **Actual: 1 run per
+    scenario, 59 scenarios, seconds.** The oracles are deterministic, so
+    repetition adds no information — verified, not assumed. This is the
+    deviation that makes §46.2's rate-based ICC unmeetable (above).
+  - **59 of 176 scenarios scored (33.5%)**, under the waiver ratified
+    2026-08-05 and appended immediately before the run per §46.11. The 117
+    are catalogued there in four categories that are never merged.
+  - **Build steps 2 and 3 (ground-truth set, value function) NOT DONE** —
+    blocked on labels, not effort.
+  - **Effective N is computed on the SCORED count (59), never the nominal
+    (176).** Dividing 176 by DEFF would clear the floor on the strength of
+    scenarios that were never executed. Ratified in the waiver; restated here
+    because it is the single most inviting error in this report.
+  - **A1-2's Class 1 assertion was not retired** (Step 2 of the initiation
+    block), so the gate scored 4 Class 1 breaches where 3 are real.
+
+### OPEN QUESTIONS RAISED FOR THE PERSON
+
+*Numbering: the vault register currently ends at **#46**. **#47** (staleness
+control absent) and **#48** (eligibility lower date bound unenforced) are
+RESERVED for Step 3 of the M14 initiation block, which has not been executed —
+they are named there and not yet written to the register. The three raised
+below therefore take #49–#51. **None of the three is in the register yet**;
+this entry raises them, it does not file them.*
+
+  - **#49 (new)** — `test_a_every_file_path_mentioned_exists` resolves
+    `meridian-reference` relative to the repo's PARENT, so it fails in any
+    checkout that is not a sibling of it. Engineering-owned, low.
+  - **#50 (new)** — §46.2's rate-based ICC requirement cannot be satisfied by
+    deterministic single-run oracles. Either the oracles gain genuine
+    run-to-run variation, or §46.2 needs an architecture ruling on what ICC
+    means for a deterministic suite. **Governance-owned; not mine to
+    resolve.**
+  - **#51 (new)** — H2-3, Class 2: signal computed across a gapped window,
+    no `WINDOW_GAP` emitted. Engineering-owned, real production defect.
+  - **#10, #18** — the three Class 1 breaches. **BUILD work. M14 cannot pass
+    on any future run until these are built**, whatever happens to coverage
+    or ICC.
+  - **#19** — Domain D's 18 unscoreable scenarios need real paper fills.
+  - **#1** — Sharia authority appointment. Deferred with disclosure; blocks
+    any Sharia-conformance claim, not the gate run itself.
+  - **Item #5 (DR03 value function)** reads ☐ Open in the register but was
+    ratified — Step 3 of the initiation block was never executed and should
+    reconcile it.
+  - **The route forward is BUILD, not statistics.** Effective N 32.85 against
+    a floor of 80 cannot be closed by Option 2: §46.2's v1.3 sizing table
+    terminates at 200 nominal / 50 families. Closing it means building the
+    absent surfaces catalogued in the waiver's category (a) — 91 scenarios,
+    every one with a named missing surface, every one buildable.
+
+Status: **BLOCKED** — Stage-1 gate FAILED on four criteria. Verdict recorded,
+not amended. **M14 is not READY FOR NEXT MILESTONE and no Stage-2 planning
+follows from it.** The failing classes are named, the shortfall is reported as
+a finding per the ratified Option 1, and the three limbs the gate could not
+assess are declared rather than substituted.
