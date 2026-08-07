@@ -237,3 +237,29 @@ Sonnet 5: M0, M1, M2, M3, M5, M7, M8, M10, M12 — mechanical, fully specified.
 Opus 5: M4, M6, M9, M11, M13, M14 — architectural judgment or gate scoring.
 Switch at milestone boundaries only. Mid-milestone switching invalidates the
 prompt cache and re-processes the whole session.
+
+---
+
+## Vault cross-references — MANDATORY TOOL
+
+Any question of the form "what references X", "what cites §N", "is §N used",
+"what depends on X", or "is X an orphan" MUST be answered by running:
+
+    python tools/sectiongraph.py "$HOME/Documents/AMOS-vault" backlinks <N>
+
+Bash here is Git Bash, so use forward slashes.
+
+Do not answer these questions from Grep, Read, or the Obsidian link graph.
+Grep gives wrong answers on this vault: § references appear in table rows,
+wrapped continuation lines, and bold clause declarations, and distinguishing a
+citation from a note's own clause numbering requires the parser. A grep-based
+answer will under-report and will report referenced sections as orphans.
+
+If the tool errors, say so and stop. Do not fall back to Grep silently.
+
+Context: 784 §-reference edges vs ~204 [[wikilinks]]. The wikilink graph is
+not the dependency graph. §43 resolves to S43-governance-gates (canonical);
+S43-G1-redefinition-and-G1-CERT is a companion note.
+
+
+
