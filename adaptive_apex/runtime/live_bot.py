@@ -40,6 +40,7 @@ class LiveBot:
         validate_only: bool = True,                      # ✅ ADD THIS
         exposure_ladder=None,
         cost_divergence=None,
+        execution_quality_monitor=None,
         current_exposure: float = 0.0,
     ):
         self.adapter = adapter
@@ -65,6 +66,7 @@ class LiveBot:
         # denominator here would be a number nobody could check.
         self.exposure_ladder = exposure_ladder
         self.cost_divergence = cost_divergence
+        self.execution_quality_monitor = execution_quality_monitor
         self.current_exposure = float(current_exposure)
 
         self.lifecycle = lifecycle or LiveLifecycleManager(
@@ -301,6 +303,17 @@ class LiveBot:
             quantity=self.quantity,
             status=str(order_response.get("status", "SUBMITTED")),
             submitted_ts=str(order_response.get("submitted_ts", market_event.get("ts", ""))),
+            # The quote this order was placed against — family E2-4, added
+            # 2026-08-07. Captured from the market event that produced the
+            # decision, so it is contemporaneous with the submission by
+            # construction rather than by luck.
+            #
+            # `.get` and not `[]`: a feed that carries no two-sided quote must
+            # not break order submission. The execution is then reported as
+            # UNMEASURABLE, which is honest, rather than as clean.
+            quote_bid=market_event.get("bid"),
+            quote_ask=market_event.get("ask"),
+            quote_ts=str(market_event.get("ts", "")) or None,
         )
         self.order_book.upsert(live_order)
 
@@ -391,6 +404,45 @@ class LiveBot:
                 order.status = "CANCELLED"
             done.append(verdict)
         return done
+
+    def execution_quality(self, symbol: str):
+        """Effective spread against quoted, over this instrument's fills.
+
+        **The measurement Apex could not make until the quote was captured.**
+        Reads the order book rather than taking observations, because the book
+        is where fills and their quotes now both live.
+
+        Returns None when no monitor is wired — distinguishable from a clean
+        verdict, which is the distinction that matters when a detector is
+        silent.
+        """
+        from adaptive_apex.runtime.execution_quality import Execution, Quote
+
+        if self.execution_quality_monitor is None:
+            return None
+        for order in self.order_book.all_orders():
+            if isinstance(order, dict):
+                continue          # dict-form orders carry no quote fields
+            if order.symbol != symbol or not order.filled_quantity:
+                continue
+            quote = None
+            if order.quote_bid is not None and order.quote_ask is not None:
+                quote = Quote(bid=order.quote_bid, ask=order.quote_ask,
+                              ts=order.quote_ts or "")
+            self.execution_quality_monitor.observe(Execution(
+                order_id=order.order_id, symbol=order.symbol,
+                venue=order.venue, side=order.side,
+                price=order.avg_fill_price or 0.0,
+                quantity=order.filled_quantity, ts=order.fill_ts or "",
+                quote=quote,
+                # The fill and the quote are contemporaneous only if the
+                # timestamps agree. A fill seconds after its quote is a
+                # perfectly ordinary execution and an approximate midpoint,
+                # and the verdict says which it had.
+                contemporaneous=bool(
+                    quote and order.fill_ts and order.quote_ts
+                    and order.fill_ts == order.quote_ts)))
+        return self.execution_quality_monitor.check(symbol)
 
     def observe_fill_cost(self, *, instrument_id: str, venue: str,
                           realised_cost_bps: float, notional_usd: float,

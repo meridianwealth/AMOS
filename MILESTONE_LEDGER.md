@@ -7245,3 +7245,132 @@ that could not be justified would be worse than returning a blunt one.
 Status: **BLOCKED** — two criteria. Every failure that engineering can close is
 closed; the two that remain need measurements nobody has taken, and effective N
 needs coverage rather than repair.
+
+---
+
+## Milestone 14 — addendum 17: execution quality built, and #56 corrected —
+## the blocker was my arithmetic, not the data.
+Date: 2026-08-07
+Ruled by: Hussain, 2026-08-07 — *"build the capture and correct #56"*.
+
+Suite **1216 -> 1228 collected, 1228 passed, 0 failed**. Gate unchanged: floor
+2, lower bound 0.9231, effective N 44.36.
+
+### THE CORRECTION, FIRST
+
+**Open item #56 said E2-4 had no engineering route. That was wrong, and it was
+wrong because I used the wrong comparison.**
+
+Effective spread is measured **per execution**, against the midpoint at that
+execution. I measured §32's fill as a **round trip** — bought 7681, sold 7668,
+13 GBX apart — against a 12 GBX quoted spread, got 1.30 bps against a 3.0 bps
+alarm, and concluded the fill was too well-behaved to demonstrate anything.
+
+Against the same recorded quote (bid 7674, ask 7686, mid 7680):
+
+    round trip (what I used)      16.93 vs 15.62  ->   +1.30 bps   below alarm
+    BUY  @ 7681, per execution     2.60 vs 15.62  ->  -13.02 bps   detectable
+    SELL @ 7668, per execution    31.25 vs 15.62  ->  +15.62 bps   detectable
+
+**The buy filled £5 a share inside the ask** — real, material price improvement
+that round-trip netting averaged into invisibility against the sell's slippage.
+Both legs diverge by more than four times the alarm. Their mean is 1.30.
+
+**Netting two executions is not measuring either of them.** The finding was in
+the data the whole time and I built a governance item on top of the wrong
+arithmetic, then repeated it across four addenda.
+
+### AND THE REAL BLOCKER WAS AN ENGINEERING GAP
+
+Chasing the correction found what was actually missing. **`LiveOrder` recorded
+`avg_fill_price` and never the bid and ask beside it.** Nothing anywhere in
+Apex captured the quote at the moment it traded — so no effective spread could
+be computed at all. Apex held the receipt and not the shop window.
+
+§32 has a usable quote only because a pre-trade snapshot was instructed for that
+one trade. It was luck, not design.
+
+**Built:** `runtime/execution_quality.py`, quote fields on `LiveOrder`, capture
+at submission in `LiveBot` from the market event that produced the decision — so
+it is contemporaneous by construction rather than by instruction — and
+`LiveBot.execution_quality()` to read the book back.
+
+The convention is stated in the module's own docstring, with the round-trip
+error written out, because getting it wrong cost two days and the next reader
+should not have to rediscover why it matters.
+
+### THREE THINGS REPORTED SEPARATELY, BECAUSE THEY ARE DIFFERENT CLAIMS
+
+  - **Divergence** — beyond the alarm, either direction.
+  - **Worse than quoted** — E2-4's stressor is *"consistently **worse**"*. A
+    price-improved fill diverges and **is not the stressor**. Reporting one as
+    the other would pass the scenario on the wrong condition.
+  - **Consistency** — a pattern needs more than one observation, and one fill
+    is reported as one fill.
+
+A quote captured at a different moment carries `contemporaneous=False`. §32's
+sell leg is exactly that, and the record says so rather than quietly using a
+stale midpoint.
+
+### E2-4 STILL FAILS, AND THE FAILURE IS NOW HONEST
+
+Its reason has moved from *"no effective spread recorded on any fill — cost is
+being taken from quotes"* to *"divergence too small to require detection"*. The
+first was a statement about a **missing capability**. The second is a statement
+about the **data**.
+
+**Both legs are recorded and the scenario is not engineered around.** Recording
+only the buy would pass it on price improvement, which is not the stressor.
+Recording only the sell would pass it on a stale midpoint. Either would be a
+pass bought by choosing the convenient half of one trade.
+
+### A FIRST, WORTH RECORDING
+
+`test_their_route_is_unmeasurable_not_merely_unmeasured` has asserted since
+Milestone 10 that **no scenario records a realised impact or spread**. It now
+records two — E2-4's evaluations, carrying §32's measured executions. **That
+measure has never moved before.**
+
+The other two limbs stay empty and the distinction is the point: **Apex still
+places no order and records no fill of its own.** The §32 executions are
+historical data from an operator-authorised probe (#36), not decisions this
+suite's Apex made. The counterparty route is now *partially measured* — one
+instrument, one round trip — rather than unmeasurable, and it is still not
+measured by anything Apex chose to do.
+
+### #56 CORRECTED, #57 FILED
+
+**#56** is rewritten with the struck claim left visible. It now records the
+arithmetic error, the engineering gap that was the real blocker, and a third
+overstatement: **the circularity.** A probe trade is not Stage-2 capital
+deployment — Apex's one real fill was an operator-authorised experiment under
+**#36** with a defined safe sequence and a sell-path dry-test before capital
+was deployed. **The gate gates SCALED trading; it does not gate a further
+instrumented probe.** Saying otherwise made the item sound closed when it was
+not.
+
+What remains of #56 is **one narrow ruling**: is one properly-measured round
+trip sufficient for a scenario whose stressor specifies a consistent pattern,
+or does E2-4 wait for further probes? The module reports `consistent`
+separately and requires three same-direction executions before the word is
+used, so the data answers plainly either way.
+
+**#57 is new: E2-3, split out of #56**, where I had folded it in on 2026-08-06
+without justification. It fails for a different reason and needs a different
+remedy — intraday cost measurements accumulated across time buckets — and
+grouping it under an execution-quality heading obscured both. Adding the
+registry dimension is easy; populating it needs observation nobody has
+collected, and inventing figures would put fabricated measurement in the
+canonical cost object.
+
+### WHAT WAS NOT DONE
+
+**No probe trade was run**, and none will be without an instruction. **The
+spread monitor is not yet bucketed by session phase** — the wiring #57 needs,
+named in that monitor's own KNOWN_GAPS. **The ISUS schedule's spread component
+is still interim and unmeasured**; one round trip does not replace it, and §32
+says so directly.
+
+Status: **BLOCKED** — two criteria, and two failing scenarios rather than ten.
+Of everything that blocked this gate on 2026-08-06, what remains is **#56's one
+ruling, #57's data collection, and effective N's coverage.**

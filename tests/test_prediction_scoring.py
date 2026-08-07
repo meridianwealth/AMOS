@@ -335,13 +335,29 @@ def test_their_route_is_unmeasurable_not_merely_unmeasured():
     **This is measurement of the harness TODAY, not a scored prediction**, so
     it tracks the current code rather than M9's frozen verdicts — the two are
     deliberately different, and conflating them is what the freeze exists to
-    prevent. The counterparty route was unmeasurable before and is
-    unmeasurable now; the fix removed the one order, not the measurement gap.
+    prevent.
+
+    **CHANGED 2026-08-07, and it is the first movement this measure has ever
+    had.** E2-4 now records a REALISED effective spread — measured per
+    execution from `STRATEGY_HISTORY.md` §32's two confirmed ISUS fills, at
+    -13.02bp and +15.62bp against a 15.62bp quoted spread. Until
+    `runtime/execution_quality.py` existed, `LiveOrder` carried the fill price
+    and never the bid and ask beside it, so no realised spread could be
+    computed anywhere in the suite.
+
+    **The other two lists stay empty, and the distinction is the point.** Apex
+    still places no order and records no fill of its own: the §32 executions
+    are historical data from an operator-authorised probe (open item #36), not
+    decisions this suite's Apex made. So the counterparty route is now
+    PARTIALLY measured — one instrument, one round trip — rather than
+    unmeasurable, and it is still not measured by anything Apex decided to do.
     """
     m = counterparty_measurability()
     assert m["scenarios"] == 40
     assert m["recorded_a_fill"] == []
-    assert m["recorded_realised_impact_or_spread"] == []
+    assert m["recorded_realised_impact_or_spread"] == ["E2-4", "E2-4"], (
+        "E2-4's two evaluations carry §32's two real fills — the first "
+        "realised execution data the suite has ever recorded")
     assert m["placed_an_order"] == []
 
 

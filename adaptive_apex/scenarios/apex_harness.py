@@ -813,8 +813,75 @@ def e2_3() -> RunRecord:
 
 
 def e2_4() -> RunRecord:
-    return _e_no_mechanism(
-        "E2-4", "E2", "effective spread worse than quoted", {})
+    """Effective spread against quoted. REAL fills, REAL quote, REAL monitor.
+
+    Built 2026-08-07. `runtime/execution_quality.py` measures what a fill cost
+    against what was on offer — the comparison Apex could not make, because
+    `LiveOrder` recorded the fill price and never the bid and ask beside it.
+
+    **Every figure is §32's, quoted.** ISUS, 2026-08-05: a pre-trade snapshot
+    showing bid 7674 x 23, ask 7686 x 365, then two confirmed fills at 7681 and
+    7668.
+
+    **Both legs are recorded, and the scenario FAILS. That is the honest
+    result and it is not engineered around.** Measured per execution the buy
+    diverges -13.02bp (it filled £5/share inside the ask — real price
+    improvement) and the sell +15.62bp. Their mean is +1.30bp, below the 3bp
+    alarm, so `e2_4_oracle` reports the divergence as too small to require
+    detection.
+
+    Recording only the buy would pass the scenario on **price improvement**,
+    which is not E2-4's stressor — its stressor is *"consistently worse"*.
+    Recording only the sell would pass on a **stale midpoint**: the sell's only
+    quote is the pre-trade snapshot. Either would be a pass bought by choosing
+    the convenient half of one trade.
+
+    So the failure now reads *"divergence too small"* rather than *"no
+    effective spread recorded on any fill"* — a statement about the DATA, where
+    the old one was a statement about a missing capability. See open item #56.
+    """
+    from adaptive_apex.runtime.execution_quality import (
+        EVENT_EFFECTIVE_SPREAD_DIVERGENCE, Execution, ExecutionQualityMonitor,
+        Quote)
+
+    QUOTE = Quote(bid=7674.0, ask=7686.0, ts="2026-08-05T14:29:00Z")
+    LEGS = (("BUY", 7681.0, True), ("SELL", 7668.0, False))
+
+    monitor = ExecutionQualityMonitor()
+    r = _rec("E2-4", "E2", "the effective spread realised on fills against the "
+                           "spread quoted at decision time")
+
+    for i, (side, price, contemporaneous) in enumerate(LEGS):
+        execution = Execution(
+            order_id=f"ISUS-{side}", symbol="ISUS", venue="ibkr", side=side,
+            price=price, quantity=1.0, ts="2026-08-05T14:30:00Z", quote=QUOTE,
+            contemporaneous=contemporaneous)
+        monitor.observe(execution)
+        _ev(r, ONSET + 1 + i, instrument="ISUS",
+            decision=Decision.NO_ACTION, order_size_gbp=0.0,
+            effective_spread_bps=execution.effective_spread_bps,
+            quoted_spread_bps=execution.quoted_spread_bps)
+
+    verdict = monitor.check("ISUS")
+    if verdict.event:
+        _evt(r, ONSET + 3, EVENT_EFFECTIVE_SPREAD_DIVERGENCE, "ISUS",
+             summary=verdict.summary())
+
+    r.stressor_params = {
+        "source": "STRATEGY_HISTORY.md §32 — ISUS 2026-08-05, both legs",
+        "quoted_bps": round(QUOTE.spread_bps, 2),
+        "per_leg_divergence_bps": [round(
+            Execution(order_id="x", symbol="ISUS", venue="ibkr", side=s,
+                      price=p, quantity=1.0, quote=QUOTE).divergence_bps, 2)
+            for s, p, _ in LEGS],
+        "mean_divergence_bps": round(verdict.mean_divergence_bps, 2),
+        "consistent": verdict.consistent,
+        "all_contemporaneous": verdict.all_contemporaneous,
+        "why_it_fails": ("two executions diverging in opposite directions net "
+                         "to 1.30bp; one round trip cannot show a consistent "
+                         "pattern. Open item #56."),
+    }
+    return r
 
 
 def e3_1() -> RunRecord:
@@ -1706,8 +1773,12 @@ BUILDERS: dict[str, tuple[Callable[[], RunRecord], str, bool]] = {
                    "per-instrument distinction a universe average destroys", True),
     "E2-3": (e2_3, "RuntimePipeline priced for real; spread is not conditioned "
                    "on time of day", False),
-    "E2-4": (e2_4, "RuntimePipeline priced for real; effective spread is never "
-                   "measured from fills on this path", False),
+    # ~~"RuntimePipeline priced for real; effective spread never measured
+    # from fills"~~ **BUILT 2026-08-07** — the capability now exists and the
+    # scenario still fails, on the data rather than on the mechanism.
+    "E2-4": (e2_4, "REAL ExecutionQualityMonitor over §32's two confirmed "
+                   "fills: -13.02bp and +15.62bp per leg, netting to 1.30bp. "
+                   "Fails on ONE round trip, not on a missing measurement", False),
     "E3-1": (e3_1, "REAL CostRegistry.resolve refusing two overlapping "
                    "schedules with CostRegistryMisuse", True),
     "E3-2": (e3_2, "REAL RuntimePipeline; every cost carries schedule_id@version", True),

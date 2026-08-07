@@ -17,6 +17,19 @@ class LiveOrder:
     filled_quantity: float = 0.0
     fill_ts: Optional[str] = None
 
+    # The quote this order was placed against — family E2-4, added 2026-08-07.
+    # **Apex recorded the receipt and never the shop window.** `avg_fill_price`
+    # has been here since Milestone 7; the bid and ask beside it have not, so
+    # there was nothing to measure an effective spread against and cost was
+    # priced from quotes rather than from fills.
+    #
+    # Optional, because an order placed before a quote was captured is still a
+    # real order — and an execution with no quote is reported as unmeasurable
+    # rather than as clean.
+    quote_bid: Optional[float] = None
+    quote_ask: Optional[float] = None
+    quote_ts: Optional[str] = None
+
 
 class LiveOrderBook:
     def __init__(self):
