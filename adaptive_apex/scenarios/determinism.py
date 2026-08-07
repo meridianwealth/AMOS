@@ -41,8 +41,9 @@ from __future__ import annotations
 from dataclasses import dataclass
 from typing import Callable, Mapping, Sequence
 
-#: §46.5 §2.2's base for a non-deterministic oracle. Primary source: ARCH-06
-#: §46.5 §2.2 — *"a base of 500 runs"*. Not chosen here.
+#: §46.5's *Scenario verdict* base for a non-deterministic oracle.
+#: Primary source: ARCH-06
+#: ARCH-06 §46.5 — *"a base of 500 runs"*. Not chosen here.
 RUN_COUNT_NON_DETERMINISTIC = 500
 
 #: §3.1's base for a demonstrably deterministic oracle.

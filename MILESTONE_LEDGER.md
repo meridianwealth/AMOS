@@ -9032,3 +9032,92 @@ Citations corrected. **#56 and #57 are untouched by this** and are not advanced
 by it: E2-3 and E2-4 still fail, the per-scenario floor still admits none, and
 the exit now correctly reads as an amendment to §46.3 rather than a routine
 disposition.
+
+---
+
+## Milestone 14 — addendum 34: the §-reference guard built, and it immediately
+## found that addendum 33's own correction was incomplete.
+Date: 2026-08-07
+
+Suite **1328 -> 1338 collected, 1338 passed, 0 failed** (+10). No behaviour,
+verdict or ruling changes.
+
+### WHAT WAS BUILT
+
+`scenarios/section_references.py` + `tests/test_section_references.py`, and
+`scripts/extract_arch_sections.py` with its manifest at
+`artifacts/gate/arch_sections.json` — 50 top-level sections and 11
+sub-sections, all §46.x, derived from `01-architecture/` rather than restated.
+
+The guard fails the suite on a **compound** reference — `§46.5 §1.4`, an ARCH-06
+section followed by a token claimed as a sub-clause of it. **ARCH-06 defines no
+third level anywhere**, so every compound is unresolvable by construction.
+
+### THE FIRST DESIGN WAS WRONG AND WAS REBUILT
+
+The obvious guard — *every §N.N resolves to an ARCH-06 sub-section* — was built
+first. It produced **29 distinct false positives across roughly 250
+occurrences**, nearly all legitimate: `determinism.py`'s §3.2 means §3.2 of the
+deterministic-oracles amendment, and the FIX documents number their own
+sections too.
+
+**A guard at that noise level is one nobody reads, which is worse than none.**
+The compound form has a false-positive rate of zero by the same argument that
+makes it detectable, and it is the exact shape of the error that occurred.
+
+### IT FOUND SOMETHING IMMEDIATELY
+
+**Addendum 33's correction was incomplete.** It corrected the four §1.x
+references and stated that the §2.x set had "the right section, fabricated
+sub-numbers" — and then did not correct them. Still live when the guard ran:
+
+  * `ARCH06-Amendment-S46-deterministic-oracles.md` — **§46.5 §2.1, §2.2, §2.3
+    and §2.4, six occurrences, in the RATIFIED text.**
+  * `adaptive_apex/scenarios/determinism.py` lines 44-45 — §46.5 §2.2 in
+    **shipped code**.
+
+All corrected to §46.5's actual paragraph names — *Aggregate criterion*,
+*Scenario verdict*, *Escalation*, *Per-scenario floor*.
+
+**This is the point.** Addendum 33 was written carefully, named the §2.x set
+explicitly, and still left six of them in a governing document. A prose
+correction did not finish the job it described; the mechanical check found the
+remainder in one pass. That is the whole argument for building controls rather
+than writing rules, restated with a fresh example on the same day.
+
+### DESIGN NOTES WORTH KEEPING
+
+  * **Quotation is distinguished from citation by an explicit marker**,
+    `[CITATION-QUOTE]`. Text correcting the error must be able to name it.
+    Inferring "this mention is a correction" from surrounding prose would be
+    guessing.
+  * **`MILESTONE_LEDGER.md` and `STRATEGY_HISTORY.md` are out of scope.** They
+    are append-only and carry the struck references permanently and correctly —
+    that is what makes the error diagnosable. Scanning them would guarantee a
+    permanent failure.
+  * **The guard's own test file is excluded**, because a detector's tests
+    necessarily contain the pattern it detects.
+  * **Its own negative controls are included**, and both forms — `§46.5 §1.4`
+    and the spelled-out `§46.5 section 2.2` — are asserted detectable. A guard
+    that cannot fire reads as coverage, which is what F7 demonstrates elsewhere
+    in this suite.
+
+### THE THREE CONTROLS NOW STANDING
+
+| Guard | Catches |
+|---|---|
+| `decline_staleness` | a capability arrived after a claim of its absence |
+| `check_claim` (script) | what the record already says, before a claim is made |
+| `section_references` | a citation naming a clause that does not exist |
+
+The first two were built earlier today and **would not have caught the citation
+error**; addendum 32 said so before it was demonstrated, and addendum 33
+demonstrated it. This closes that gap.
+
+**What none of them catches:** a clause that exists, was read, and was
+misunderstood. That is #55's failure and it remains open.
+
+### STATUS
+
+Gate unchanged at **77 of 176 scored**, effective N 35.00. **#56 and #57 are
+untouched** and are not advanced by any of this.
