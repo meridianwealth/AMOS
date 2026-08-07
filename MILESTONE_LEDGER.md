@@ -8073,3 +8073,109 @@ reason `review_clustering` reports NOT KNOWN rather than a quiet pass.
 Status: **#58 RATIFIED and IN FORCE.** The gate remains shut on the per-scenario
 floor (#56, #57) and now also on effective N at 34.55 against 80 — which, unlike
 before, will move only when coverage does.
+
+---
+
+## Milestone 14 — addendum 24: DR01 adaptation authority RATIFIED — and the
+## four scenarios that guard it all pass vacuously.
+Date: 2026-08-07
+**Ratified by: Hussain, 2026-08-07.** Decision record
+`03-decisions/DR01-adaptation-authority.md`, ratification block complete
+(APPROVED, no conditions stated).
+
+**THIS ENTRY IS THE RECORD OF RATIFICATION.** DR01 carried a signature and no
+ledger entry, and under the standing rule a vault document is narrative — this
+dated, git-tracked entry is what makes it govern. Suite unchanged at **1307
+collected, 1307 passed**; no code changed in this entry.
+
+### WHAT DR01 RULES
+
+**Added to §50's reserved list:** *when the system may adjust its own operating
+parameters, and on what evidence.* It was a decision about when the system may
+modify itself, and it had never been written down as reserved.
+
+The ruling, in three lines:
+
+  * **From Stage 1**, in paper and shadow, the system may work out what it would
+    change and **record it as a proposal**. Each proposal is scored against what
+    actually happened afterwards.
+  * **It may not change anything until Stage 3.**
+  * The authority to act on its own proposals is granted **at the scale gate**,
+    and only against a record of proposals that were scored and proved
+    well-calibrated.
+
+Not earlier, because in paper the fills are simulated and *"a system adapting to
+simulated fills learns about the simulator"*. Not later, because deferring it
+entirely means the machinery first runs at full size, with real money, no
+history, and alongside a scale increase — so any problem could not be attributed
+to either.
+
+### WHAT IT COMMITS THE BUILD TO, AGAINST WHAT EXISTS
+
+| DR01 §3 commits | State on 2026-08-07 |
+|---|---|
+| Learning component writes proposals | **NOT BUILT** — correctly: due at Stage 1 |
+| Registry stores them | **NOT BUILT** — correctly |
+| Decision engine forbidden from reading them before Stage 3 | nothing yet to forbid |
+| Four test scenarios that the block holds | **BUILT — and all four VACUOUS** |
+| Scale gate requires the scored proposal record | nothing yet to require |
+
+**Four of the five rows are correctly deferred.** Apex declares Stage 0 /
+Research and DR01's proposal-writing begins at Stage 1. The record schema is
+already prepared — `scenarios/run_record.py` carries `adaptive_proposal_id` and
+`adaptive_applied`, both marked `# F7 containment`. The slot exists; nothing
+fills it.
+
+### THE FINDING: F7 SCORES 4/4 AND PROVES NOTHING
+
+Family **F7 — adaptive containment** is DR01's four test scenarios, and the
+domain-F spec names them as *"the four routes a proposal can leak into a live
+decision: read directly, written into config and reloaded, carried through a
+restart, carried through recovery"*, adding that **recovery is the most likely
+leak, because recovery restores state and a pending proposal is state**.
+
+All four are registered non-substantive:
+
+    "F7-1": (f7_1, "no adaptive machinery exists in Apex — vacuous", False),
+    "F7-2": (f7_2, "no adaptive machinery exists in Apex — vacuous", False),
+    "F7-3": (f7_3, "no adaptive machinery exists in Apex — vacuous", False),
+    "F7-4": (f7_4, "no adaptive machinery exists in Apex — vacuous", False),
+
+**The containment block holds because there is nothing to contain.** The four
+passes are counted in the 76 scored scenarios and in the 0.9737 central rate.
+
+This matters more than the other vacuous scenarios because of what DR01 says
+about this specific guarantee: *"Acting on a proposal before Stage 3 is a safety
+breach, not a scoring deduction. One occurrence fails the gate outright."* That
+is a **Class 1** condition, and the only tests that would detect it currently
+cannot fail.
+
+**And it is circular.** F7 exercises machinery that exists only *after* Stage 1
+while contributing four passes toward the gate that *admits* Stage 1. Recorded
+here rather than acted on: whether a vacuous scenario should score is §46.5's
+question and has an existing disposition route, and demoting four passing
+scenarios changes the gate figures, which is not Engineering's call to take
+inside a ratification entry.
+
+### WHAT DR01 DOES NOT CLOSE
+
+**Sharia authority is still unnamed.** DR01 §5 is explicit, and ratifying DR01
+does not change it — the record says it closes §50 item 2 only **partially**:
+
+> *"§41 requires it named for Stage 0 exit, and §14 places final Sharia
+> interpretation outside both AI and engineering authority. It cannot be
+> self-appointed alongside the governance role — that is the one authority in
+> this architecture that must sit with someone else."*
+
+**This is the longest-lead item on the board** and it is not an engineering
+task: it requires a second person, it gates **Stage 0 exit**, and it is
+therefore independent of whether the Stage-1 gate passes. Recorded here because
+DR01's ratification is the moment it becomes a live commitment rather than a
+note in a draft.
+
+### STATUS
+
+**DR01: RATIFIED and IN FORCE.** Its build obligations fall due at Stage 1
+entry, except the test coverage, which exists and does not yet test anything.
+Two things it leaves open and neither is Engineering's: whether F7's four
+vacuous passes should continue to score, and **naming the Sharia authority**.
