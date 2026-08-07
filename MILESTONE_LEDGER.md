@@ -8944,3 +8944,91 @@ zero, and this entry does not claim zero.
 ### STATUS
 
 Suite 1328 passing. Gate unchanged at **77 of 176 scored**, effective N 35.00.
+
+---
+
+## Milestone 14 — addendum 33: CITATION CORRECTION — "§46.5 §1.4" does not
+## exist, and the real clause forbids what it was cited to permit.
+Date: 2026-08-07
+
+Suite unchanged at **1328 collected, 1328 passed**. No code, no verdict and no
+ruling changes. This entry corrects a reference.
+
+### WHAT IS WRONG
+
+**ARCH-06 §46.5 has no numbered sub-clauses.** It is labelled prose —
+*Aggregate criterion*, *Scenario verdict*, *Escalation*, *Per-scenario floor*.
+There is no §46.5 §1.1, §1.2, §1.3, §1.4, §2.2, §2.3 or §2.4.
+
+The rules cited under those numbers are real. They live in **§46.3
+REGISTRATION** (the §1.x set) and in §46.5's own unnumbered paragraphs (the
+§2.x set). Struck and corrected:
+
+| Cited as | Actually |
+|---|---|
+| §46.5 §1.1 registration minimum | **§46.3** |
+| §46.5 §1.2 no two scenarios differ only in parameter value | **§46.3** |
+| §46.5 §1.3 written coverage argument | **§46.3** |
+| §46.5 §1.4 no substitution | **§46.3** |
+| §46.5 §2.2 / §2.3 / §2.4 | §46.5's *Scenario verdict* / *Escalation* / *Per-scenario floor* |
+
+*(`§46.5 v1.2` is NOT an instance of this error and is not corrected: it names
+an amendment version, which is how the section marks its own revisions.)*
+
+### WHERE IT REACHED, AND WHY THAT MATTERS
+
+  - **`03-decisions/ARCH06-Amendment-S46-deterministic-oracles.md` — RATIFIED
+    TODAY, carrying four of them.** Corrected in place to §46.3, with a dated
+    `CITATION CORRECTION` section added rather than a silent fix, because it is
+    a governing document that was signed with the error in it.
+  - `03-decisions/DRAFT-Disposition-56-E2-4-execution-evidence.md`, twice —
+    including a heading, *"Option C — An explicit, reasoned exception to §46.5
+    §1.4"*.
+  - Open item **#57**'s register row, which named a *"§46.5 §1.4 disposition"*
+    as E2-3's route.
+  - **This ledger, at lines 7466, 7688 and 8550.** ~~Struck.~~ Append-only, so
+    they are corrected here rather than edited there.
+
+### THE PART THAT IS NOT COSMETIC
+
+**The real clause forbids the thing the phantom one was cited to permit.**
+§46.3 states:
+
+> *"A registered scenario that fails may not be replaced, re-parameterised or
+> reclassified as out of scope."*
+
+Engineering repeatedly proposed taking E2-3 and E2-4 to *"a joint §46.5 §1.4
+disposition"* — ruling that their stressor does not arise at Apex's venues.
+**That is precisely the reclassification §46.3 prohibits.** It is not a
+disposition route that already exists; obtaining it requires an **explicit
+amendment to §46.3**, which is a materially heavier governance act than the
+word "disposition" conveyed.
+
+**Nothing that has been RULED changes.** Every clause relied on exists and was
+described correctly; #50's substance, #58's, and the §3.5 ruling are all
+unaffected. What was wrong was the pointer, and the false impression it created
+that an easy exit existed.
+
+### HOW IT SURVIVED, AND WHAT WOULD NOT HAVE CAUGHT IT
+
+The number was constructed, then cited from the earlier citation rather than
+from §46 itself, four documents deep.
+
+**The guards built earlier today would not have caught this**, and addendum 32
+said so before it was demonstrated: `decline_staleness` watches whether a
+capability arrived, and `check_claim` reports what the record says about an
+identifier. Neither reads a clause number against the architecture. This is
+#55's failure class — a misreading of something that was read — and it remains
+open.
+
+**A guard that would work is narrow and cheap:** extract every `§NN.N §N.N`
+reference from the repo and the vault and assert each resolves to text that
+exists in `01-architecture/`. Not built here; recorded as the obvious next
+control rather than claimed.
+
+### STATUS
+
+Citations corrected. **#56 and #57 are untouched by this** and are not advanced
+by it: E2-3 and E2-4 still fail, the per-scenario floor still admits none, and
+the exit now correctly reads as an amendment to §46.3 rather than a routine
+disposition.
