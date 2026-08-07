@@ -6964,3 +6964,122 @@ Status: **BLOCKED** — but on **two** criteria now, not three. 10 scenarios
 remain below the floor, of which E2-4 is open item **#56** and has no
 engineering route. Effective N at 39.93 of 80 is the distant one and closes on
 coverage rather than repair.
+
+---
+
+## Milestone 14 — addendum 15: the Step-1 modules wired into the pipeline.
+## Four of seven, and the three that cannot be.
+Date: 2026-08-07
+Ruled by: Hussain, 2026-08-07 — *"wire the modules into the pipeline"*.
+
+Commit `2cb8e26`. Suite **1133 -> 1149 collected, 1149 passed, 0 failed**.
+
+### WHAT THIS CLOSES
+
+Addendum 14 recorded it: *"Five modules built across this step and none is
+wired into `RuntimePipeline`... that wiring is now the largest single piece of
+unclaimed work across this whole step."* Seven by the end of the step. They
+were driven directly by scenario builders, so **the scenarios scored correctly
+while the running system had none of the controls.**
+
+**Four are now in the decision path. Three are not, and cannot be:**
+
+    exposure_ladder      needs the book's CURRENT EXPOSURE
+    cost_divergence      needs REALISED FILLS
+    partial_position     needs ORDER STATE
+
+`RuntimePipeline` sees none of those. It is pre-trade orchestration and
+returns before anything is sent — the three belong to `LiveBot`, which owns the
+position book, the order book and the fills. Stated rather than attempted:
+forcing them into the pipeline would mean giving it a view of state it has no
+business holding.
+
+### THE GATE VERDICT IS UNCHANGED, AND THAT IS THE POINT
+
+    PER-SCENARIO FLOOR: 10 below 60%   lower bound 0.7792   effective N 39.93
+
+Identical to addendum 14. **Wiring changed the system, not the measurements** —
+the scenarios already drove these modules directly, which is exactly why the
+gap was invisible in the numbers and had to be recorded as prose. A commit that
+moved the gate here would have meant the scenarios had been measuring the
+wiring rather than the mechanism.
+
+### THE SAFETY PROPERTY, ASSERTED FIRST
+
+**A pipeline given none of them behaves exactly as it did.** Every parameter
+defaults to `None`, every new result field to `None` or empty. That is what
+makes seven touch-points landable in one commit against 1133 existing tests,
+and `test_a_pipeline_given_no_monitors_behaves_exactly_as_before` is the first
+test in the file.
+
+### CORPORATE ACTIONS GO IN THE GATE, NOT THE PIPELINE
+
+The plausibility check is the thing that mistakes a split for a crash, and it
+is the only object holding the prior price an attribution needs. A pipeline
+that second-guessed the gate's verdict afterwards would be **two opinions on
+one question**. A `DataIntegrityGate` passed in explicitly is left alone — its
+owner decides what it consults, and the pipeline must not reach into an object
+it was handed.
+
+**The gate also rebases its own price history on an attributed action**, and
+that half matters as much as the attribution. Without it every subsequent bar
+sits at the new level against a mean at the old one, and the gate reports an
+outlier every day until the window rolls over — an attribution that fixed one
+bar and broke the next two hundred. It uses the action's own `expected_price`,
+so there is no second formula to disagree with the first, and it adjusts
+nothing outside the gate: the vendor's series is untouched and
+`corporate_actions` still refuses to adjust prices, for the reason recorded
+there.
+
+**All four states measured**, not argued:
+
+    no register        close_d=100 is 364.2 sigma  -> PLAUSIBILITY_FAILED
+    with register      attributed, passes, checks_run includes corporate_action
+    the day after      normal — no attribution needed, the scale moved
+    split + real crash still REFUSED, and the refusal NAMES the action it
+                       considered
+
+### SOURCE HEALTH IS CONSULTED, NEVER FED
+
+A new **SOURCE** stage sits after components and before ingest. DOWN has
+nothing to say; RECOVERING is answering and not yet trusted, which is B3-2's
+whole point and the state a naive *"did a bar arrive"* check gets wrong.
+
+Availability is reported by whoever polls the feed. **A pipeline that marked a
+source up because a bar reached it would be asserting the very thing it is
+meant to be told**, and would clear a recovery hold by ignoring it. Pinned by
+`test_the_pipeline_consults_source_health_and_never_feeds_it`: ten bars through
+a pipeline leave a DOWN source down.
+
+### THE FEE WATCH REPORTS AND NEVER REFUSES
+
+Demotion is an edge-lifecycle act under §19, and a cost watcher retiring a
+strategy would be a control acting far outside its remit. So an announced
+increase large enough to break the threshold must not change this bar's
+decision — asserted by comparing a watched pipeline against an unwatched one on
+the same event and requiring identical actions and reasons.
+
+### A LIMITATION PINNED IN THE WIRING, NOT ONLY IN A DOCSTRING
+
+**Kraken's registered schedules model `spread_bps = 0.0`**, so against that
+reference any observed spread diverges. E2-1's hazard is invisible to that cost
+model by construction, which is why E2-1's scenario is driven on ISUS.
+`test_krakens_zero_spread_schedule_makes_every_spread_look_like_divergence`
+records it in the wiring itself: it is a limitation of the schedule and not of
+the monitor, and smoothing it away would hide exactly what the scenario asks
+about.
+
+### WHAT WAS NOT DONE
+
+**The three `LiveBot` modules.** Named above with the reason each needs state
+the pipeline does not hold. That is the remaining half of addendum 14's
+unclaimed work and it is not claimed here.
+
+**No scenario changed and no verdict moved.** This commit is entirely about
+the running system.
+
+**The 17 unswept substantive passes** from addendum 14 are untouched.
+
+Status: **BLOCKED** — two criteria, unchanged. 10 below the floor, of which
+E2-4 is open item **#56** and has no engineering route; effective N 39.93 of
+80, which closes on coverage rather than repair.
