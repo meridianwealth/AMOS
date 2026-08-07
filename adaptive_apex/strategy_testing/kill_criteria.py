@@ -72,10 +72,14 @@ class KillCriteriaResult:
     kc4_evaluated: bool = False
     kc4_pass: bool | None = None
     kc4_note: str = ""
+    #: Inputs a ratified KC4 would consume, so ratification is a one-line change
+    #: rather than a re-derivation. See `kc4_readiness`.
+    kc4_readiness: dict[str, Any] = field(default_factory=dict)
 
     kc5_evaluated: bool = False
     kc5_pass: bool | None = None
     kc5_note: str = ""
+    kc5_readiness: dict[str, Any] = field(default_factory=dict)
 
     strategy_curve: list[float] = field(default_factory=list)
     bh_curve: list[float] = field(default_factory=list)
@@ -92,6 +96,101 @@ class KillCriteriaResult:
 
 KC1_MULTIPLE = 1.25      # §6 KC1: >= 1.25x the comparator's return-per-maxDD
 KC2_FLOOR = 0.50         # §6 KC2: >= 50% of the comparator's net total return
+
+# ---------------------------------------------------------------- KC4 and KC5
+#
+# Both are pre-registered as CRITERIA and neither is pre-registered as a
+# COMPUTATION. That distinction is the whole of why they are still not
+# evaluated, and it is recorded here rather than left as a bare "NOT EVALUATED".
+
+#: §7's multiple-comparisons ledger, verbatim, minus the entry §15 ratified out.
+#: **Primary source cited:** STRATEGY_HISTORY.md §7 (the four below) and §15
+#: (*"Treatment chosen: v4 consumes no comparison"*, ratified by Hussain
+#: 29/07/2026, on the ground that v4 was never run against validation data so no
+#: result was observed and no selection occurred).
+MULTIPLE_COMPARISONS_LEDGER = (
+    "v1 — trend_breakout — killed",
+    "v2 — mean_reversion — killed",
+    "v3 — SMA-200 regime allocation — killed",
+    "SMA-50 on BTC — diagnostic illustration, in-sample — counted",
+)
+
+#: What §6 KC4 requires and does not supply. It states the KC1 margin *"must
+#: survive deflation for the number of ideas tried so far"* and names the count
+#: — but **no deflation formula is pre-registered anywhere**. §7 adds only a
+#: direction (*"read against this count, not against a single isolated test"*).
+#:
+#: Choosing a method now, with KC1-KC3 already known to PASS, is selection on an
+#: observed result — the precise thing the pre-registration discipline exists to
+#: prevent, and the reason §6's criteria are load-bearing at all (§16's
+#: correction: *"a pre-registration that cannot be produced carries no more
+#: weight than no pre-registration"*).
+KC4_MISSING = (
+    "no deflation method is pre-registered. §6 KC4 names the count but states "
+    "no formula, and §7 states only a direction. Bonferroni, a deflated Sharpe "
+    "ratio and a raised KC1 multiple all 'survive deflation' and give "
+    "different verdicts on the same margin"
+)
+
+#: What §6 KC5 requires and does not supply, for THIS candidate.
+#:
+#: KC5 needs *"a majority of qualifying crash-inclusive assets"*. The only
+#: registered Phase 2 universe is §8's — *"qualifying top-10 coins by history
+#: length"* — written when the candidate was v4, a crypto rule. **S023 is an
+#: equity ETF strategy driven by S&P 500 breadth** (§28: validator ISUS, signal
+#: the Zweig Breadth Thrust on advance/decline data), so §8's universe is not
+#: merely unavailable, it is inapplicable: the signal cannot be computed on a
+#: coin at all.
+#:
+#: Naming a replacement universe now is the same post-hoc selection KC4 faces.
+KC5_MISSING = (
+    "the registered Phase 2 universe (§8: qualifying top-10 coins) was written "
+    "for a crypto candidate and cannot carry an S&P-500-breadth signal at all; "
+    "no universe is registered for an equity candidate, and the correlated-"
+    "asset down-weighting has no stated formula beyond 'fewer than one "
+    "independent vote each'"
+)
+
+
+def comparisons_count(including_candidate: bool = True) -> int:
+    """§7's ledger count for KC4's deflation.
+
+    `including_candidate` follows KC4's own wording — *"the number of ideas
+    tried so far"* — read at the moment the candidate is judged, which includes
+    it. Exposed as a parameter rather than assumed, because the two readings
+    give a different bar and the difference is not Engineering's to settle.
+    """
+    return len(MULTIPLE_COMPARISONS_LEDGER) + (1 if including_candidate else 0)
+
+
+def kc4_readiness(kc1_ratio: float | None) -> dict:
+    """Everything a ratified KC4 would need, and the one thing missing.
+
+    Reports rather than decides. The moment a deflation method is ratified this
+    supplies its inputs unchanged; until then it refuses to invent one.
+    """
+    return {
+        "evaluated": False,
+        "missing": KC4_MISSING,
+        "ledger": list(MULTIPLE_COMPARISONS_LEDGER),
+        "k_including_candidate": comparisons_count(True),
+        "k_excluding_candidate": comparisons_count(False),
+        "kc1_margin_over_threshold": (None if kc1_ratio is None
+                                      else kc1_ratio - KC1_MULTIPLE),
+        "naive_bar": KC1_MULTIPLE,
+    }
+
+
+def kc5_readiness(validator_asset: str) -> dict:
+    """Everything a ratified KC5 would need, and the two things missing."""
+    return {
+        "evaluated": False,
+        "missing": KC5_MISSING,
+        "validator_asset": validator_asset,
+        "registered_universe": "§8 Phase 2 — qualifying top-10 coins by "
+                               "history length",
+        "assets_available": ["ISUS (validator)"],
+    }
 
 
 def _max_drawdown(curve: Sequence[float]) -> float:
@@ -298,8 +397,10 @@ def evaluate_kill_criteria(
         kc3_pass=kc3_pass,
         kc3_episode=episode,
         kc3_stats=kc3_stats,
-        kc4_note=kc4_note,
-        kc5_note=kc5_note,
+        kc4_note=kc4_note or KC4_MISSING,
+        kc4_readiness=kc4_readiness(kc1_ratio),
+        kc5_note=kc5_note or KC5_MISSING,
+        kc5_readiness=kc5_readiness(validator_asset),
         strategy_curve=strategy_curve,
         bh_curve=bh_curve,
     )
@@ -345,10 +446,27 @@ def format_report(result: KillCriteriaResult) -> str:
           + f"  -> {'PASS' if result.kc3_pass else 'FAIL'}")
     else:
         a("  KC3: NOT EVALUATED — no drawdown-avoidance episode found")
+    # KC4/KC5 report WHY they are not evaluated, and what a ruling would need.
+    # A bare "NOT EVALUATED" reads as work outstanding; these are blocked on a
+    # pre-registration that was never written, which is a different thing.
     a(f"  KC4: {'evaluated' if result.kc4_evaluated else 'NOT EVALUATED'}"
       + (f" — {result.kc4_note}" if result.kc4_note else ""))
+    if not result.kc4_evaluated and result.kc4_readiness:
+        r4 = result.kc4_readiness
+        a(f"        ledger count k = {r4['k_including_candidate']} including "
+          f"this candidate ({r4['k_excluding_candidate']} excluding it)")
+        if r4.get("kc1_margin_over_threshold") is not None:
+            a(f"        KC1 margin over the naive {r4['naive_bar']}x bar: "
+              f"{r4['kc1_margin_over_threshold']:+.4f}")
+        a("        everything a ratified method would consume is above; the "
+          "method itself is what is missing")
     a(f"  KC5: {'evaluated' if result.kc5_evaluated else 'NOT EVALUATED'}"
       + (f" — {result.kc5_note}" if result.kc5_note else ""))
+    if not result.kc5_evaluated and result.kc5_readiness:
+        r5 = result.kc5_readiness
+        a(f"        registered universe: {r5['registered_universe']}")
+        a(f"        validator: {r5['validator_asset']}; assets available: "
+          f"{', '.join(r5['assets_available'])}")
     a("")
     a(f"PHASE 1 VERDICT (KC1-KC3 only): {result.phase1_verdict}")
     a("=" * 68)

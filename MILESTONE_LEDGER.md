@@ -9121,3 +9121,98 @@ misunderstood. That is #55's failure and it remains open.
 
 Gate unchanged at **77 of 176 scored**, effective N 35.00. **#56 and #57 are
 untouched** and are not advanced by any of this.
+
+---
+
+## Milestone 14 — addendum 35: KC4 and KC5 cannot be evaluated, and the reason
+## is a missing pre-registration rather than missing work.
+Date: 2026-08-07
+
+Suite **1338 -> 1348 collected, 1348 passed, 0 failed** (+10). Gate unchanged.
+
+### WHAT WAS ASKED, AND WHAT IT TURNED INTO
+
+Taken up as the last item buildable without a ruling: `STRATEGY_HISTORY.md` §28
+records **KC1–KC3 PASS, KC4 and KC5 NOT EVALUATED** for S023. Evaluating them
+looked mechanical.
+
+**It is not, and the obstruction is the same for both: each is pre-registered as
+a CRITERION and neither is pre-registered as a COMPUTATION.**
+
+### KC4 — the count is registered, the method is not
+
+§6 KC4: *"the KC1 margin must survive deflation for the number of ideas tried so
+far (§7's ledger count, never reset). Clearing only the naive bar = FAIL."*
+
+The count is available and now recorded in code. §7 lists five entries; **§15
+ratified 29/07/2026 that v4 consumes no comparison** — never run against
+validation data, so no result was observed and no selection occurred — leaving
+**four counted**, and five including S023 itself.
+
+**No deflation formula is pre-registered anywhere.** §6 states the requirement,
+§7 adds only a direction (*"read against this count, not against a single
+isolated test"*). Bonferroni, a deflated Sharpe ratio, and simply raising the
+KC1 multiple all "survive deflation" and give **different verdicts on the same
+margin**.
+
+**Choosing one now would be selection on an observed result** — KC1–KC3 are
+already known to PASS, and S023's margin over the naive 1.25x bar is +2.1742.
+That is the exact thing the pre-registration discipline exists to prevent, and
+§16's own correction states the principle: *"a pre-registration that cannot be
+produced carries no more weight than no pre-registration."*
+
+### KC5 — the registered universe belongs to a different candidate
+
+§6 KC5: *"the candidate must clear KC1 on a majority of qualifying
+crash-inclusive assets, with correlated assets down-weighted as fewer than one
+independent vote each."*
+
+The only registered Phase 2 universe is **§8's: *"qualifying top-10 coins by
+history length"***, written when the candidate was v4, a crypto rule.
+
+**S023 is an equity ETF strategy driven by S&P 500 breadth** — §28's validator
+is ISUS and the signal is the Zweig Breadth Thrust computed on advance/decline
+data. **§8's universe is not merely unavailable, it is inapplicable: the signal
+cannot be computed on a coin at all.** No amount of downloading closes this;
+it is not a data gap.
+
+Second gap, smaller and still real: *"fewer than one independent vote each"*
+states a direction, not a weight.
+
+### WHAT WAS BUILT
+
+`strategy_testing/kill_criteria.py` extended, 10 tests.
+
+  - **`MULTIPLE_COMPARISONS_LEDGER`** — §7's four counted entries, with §15's
+    ratification cited for the exclusion.
+  - **`comparisons_count(including_candidate=...)`** — both readings of *"ideas
+    tried so far"*, 5 and 4, exposed as a parameter rather than assumed,
+    because the difference changes the bar and is not Engineering's to settle.
+  - **`kc4_readiness` / `kc5_readiness`** — every input a ratified method or
+    universe would consume, so ratification becomes a one-line change rather
+    than a re-derivation.
+  - **The report now says WHY.** A bare "NOT EVALUATED" reads as outstanding
+    engineering; these print the missing pre-registration, the ledger count and
+    the margin.
+
+**The load-bearing test** asserts an unevaluated criterion never carries a
+verdict and is never silently omitted — §6's wording is *FAIL*, not *score*, so
+an absent KC4 would let three-of-five read as three-of-three.
+
+### WHAT WAS NOT DONE, AND WILL NOT BE WITHOUT A RULING
+
+**No deflation method was chosen and no replacement universe was named.** Both
+would be post-hoc selection against a result already known to pass, and both are
+the operator's under §6's own authority.
+
+*(Engineering's view, stated as a view and not a ruling: KC4 is the cheaper of
+the two — one formula, applied to figures already computed. KC5 needs a
+pre-registered equity universe, which is closer to re-opening §8 than to
+finishing a calculation.)*
+
+### STATUS
+
+**S023 remains KC1–KC3 PASS, KC4/KC5 NOT EVALUATED**, exactly as §28 recorded —
+now with the obstruction named in code and pinned by tests rather than left as a
+two-word note. This was the last item buildable without a ruling; **everything
+remaining on M14 is now a decision.**
