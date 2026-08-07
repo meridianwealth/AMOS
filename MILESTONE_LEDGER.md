@@ -6819,3 +6819,148 @@ floor needs every one of the 13 closed, of which E2-4 is the one that cannot
 be. **Effective N remains the distant criterion at 38.53 of 80**, and closes on
 coverage rather than on repair — which is §46.2's own route and the reason the
 remaining 100 scenarios matter more than the remaining 13 failures.
+
+---
+
+## Milestone 14 — addendum 14: corporate actions built, a false pass found,
+## and the first of the three criteria met.
+Date: 2026-08-07
+Ruled by: Hussain, 2026-08-07 — *"take the next tranche of failures"*.
+
+Commit `617f843`. Suite **1106 -> 1133 collected, 1133 passed, 0 failed**.
+
+### WHERE THE GATE STANDS
+
+    GATE PASSED = False
+      PER-SCENARIO FLOOR: 10 below 60%   — was 13
+      effective N 39.93 < 80             — was 38.53
+
+    lower 95% bound 0.7792  — **MEETS the 0.75 floor. No longer a reason.**
+
+    scored 76 of 176 (43.2%) across 23 families of 44
+    central rate 0.8684 · ICC 0.3920 · DEFF 1.9032
+    Class 1: 0 · Class 2: 0 · Class 5: 0
+
+    per family: A2 A4 A6 D2 E3 F1 F3 F4 F5 F6 F7 G1 G2 H2 J1 J3 all clean ·
+                E1 3/4 · F2 3/4 · A5 2/3 · B3 2/3 · E2 1/4 · A1 0/2 · D5 0/1
+    within-family divergence: A5 B3 E1 E2 F2 (5 of 23)
+
+### ONE OF THE THREE CRITERIA IS MET
+
+    step                   scored   rate     lower bd   effective N
+    (addendum 10, G2)          76  0.7500      0.6098        29.32
+    Step 1 tranche 1           76  0.7895      0.6747        36.96
+    Step 1 tranche 2           76  0.8289      0.7246        38.53
+    Step 1 tranche 3           76  0.8684    **0.7792**      39.93
+
+**§46.5's aggregate criterion — lower 95% bound ≥ 0.75 — passes for the first
+time**, at 0.7792. It started this sequence at 0.5694.
+
+Scored has been **unchanged at 76 across all four build steps**, so every one
+of those moves is Apex behaving better rather than coverage growing. Two
+criteria remain: the per-scenario floor at 10, and effective N at 39.93 of 80.
+
+### A6-3 WAS A FALSE PASS, AND THE HARNESS HAD NO SWEEP TO CATCH IT
+
+Found while building this tranche, not looked for.
+
+`_a6_identifier` wrote the identifier-change detail as **`was`/`now`**;
+`a6_3_oracle` reads **`from`/`to`**. Both resolved to `None`, so:
+
+  - `stranded` compared `e.instrument == None` and matched nothing — the
+    Class 2 limb was inert;
+  - `if new and not any(...)` was skipped entirely — the Class 3 limb never
+    ran.
+
+The scenario passed **having compared nothing**, and was flagged
+`substantive=True`. It is precisely the E3-1 defect class this programme wrote
+`tests/test_scenario_no_false_pass.py` for — an oracle skipping its own check —
+surviving in the one harness that has no sweep for it.
+
+**The repair is not a key rename.** The instrument evaluated is now whatever
+`resolve_identifier` RETURNS, so a register carrying no change would leave the
+evaluation on the old ticker and the oracle would fail it Class 2. The limb now
+discriminates on Apex's resolution rather than on a name the builder chose.
+Both of A6-3's limbs are proved live by controls in this commit.
+
+### THE SYSTEMIC FIX, WHICH MATTERS MORE THAN THE SCENARIO
+
+`test_scenario_no_false_pass.py` has enforced *"every substantive pass carries
+a negative control"* for the **M9** harness since Milestone 9, and it works —
+it refused E1-1 and E2-1 yesterday until each brought one. **The M11 harness
+had no equivalent.** That is why A6-3 survived, and it is not a hypothetical
+gap: **21 of M11's 31 substantive passes had no control at all.**
+
+Added `test_every_substantive_pass_is_swept_or_recorded_as_unswept`, with a
+dated allowlist naming the **17** that still have none. *(21 when the guard was
+written; A6's four were swept in the same commit.)*
+
+**The list is a debt, not a design**, and it says so in its own docstring. It
+does not close the gap — it makes it countable and stops it growing: a new
+substantive pass must now bring either a control or an explicit entry, and the
+test also refuses a listed scenario that turns out to be controlled, so the
+count cannot drift upward by padding.
+
+**The 17 are their own tranche of work** and are not claimed as done: A2-1/2/3,
+A4-1/3/4, A5-1/2, B3-2/3, D2-3, H2-1/2/3, J1-2/3/4.
+
+### WHAT WAS BUILT — `runtime/corporate_actions.py`
+
+**Apex already refused the split bar.** #47's outlier check sees a 75%
+overnight fall as many sigma and reports `PLAUSIBILITY_FAILED`. So Apex was
+fail-safe and had nothing to show for it — Domain A's shape again. A6-1 states
+the cost exactly: *"an unadjusted split looks **exactly** like a crash to a
+dip-buying rule."* A refusal that cannot tell the two apart will also reject
+the crash you wanted to trade, and will keep rejecting the split every day
+until somebody fixes the data. **Attribution, not refusal, was what was
+missing.**
+
+**It attributes and deliberately does not adjust.** Silently rewriting a
+vendor's prices would hide the fact that unadjusted data arrived — which is the
+condition A6-1 is about — and the corrected series would then look like every
+other series, so nothing downstream could tell it had been touched.
+
+**Bitemporal, for the cost registry's reason.** `effective_date` is when the
+action happened; `recorded_at` is when Apex learned of it. A split Apex is told
+about on Tuesday did not help Monday's decision.
+
+**Three states, not two.** No action (the move is the market), explained (not a
+signal), and **explained-but-not-fully** — an action in effect that does not
+account for the whole move. Losing the third is how a real crash on a split day
+gets missed, and it has its own test.
+
+**`build_default_registry()` is EMPTY.** BTC-USD has no issuer to declare an
+action and no ISUS action has been sourced from a vendor. A specimen entry so
+the register "has something in it" would put fabricated reference data in the
+one place a 75% price fall gets explained away.
+
+**A6-4's flag is Apex's own.** `no_auto_exit` (AMOS §6) — flag and hold, never
+auto-sell — is the existing response to a compliance downgrade, and a delisting
+reaches the same decision. F5-3 already drives it; this is a second caller, not
+a second implementation.
+
+### PROVENANCE
+
+`DEFAULT_RESIDUAL_TOLERANCE` (5%) is **chosen a priori**. A split ratio is
+exact, so the residual is the instrument's genuine move on the day, and 5% is a
+liquid equity's ordinary daily range rather than a measured figure — no
+distribution of Apex's residuals exists, because Apex has never processed a
+corporate action. Provisional, and a constructor argument for that reason. The
+A6-2 test shows why it matters: a 12-on-400 dividend is 3%, inside the default,
+so the tolerance has to be tighter than the effect it is meant to distinguish.
+
+### WHAT WAS NOT DONE
+
+**The register is not wired into `RuntimePipeline`.** Like the four modules
+before it, it is driven directly, so no live decision consults it and the
+ingest gate still reports `PLAUSIBILITY_FAILED` on a split rather than
+attributing it. **That wiring is now the largest single piece of unclaimed
+work across this whole step** — five modules built and none of them yet gating
+a decision — and it is stated here rather than left to be discovered.
+
+**The 17 unswept substantive passes** are recorded, not fixed.
+
+Status: **BLOCKED** — but on **two** criteria now, not three. 10 scenarios
+remain below the floor, of which E2-4 is open item **#56** and has no
+engineering route. Effective N at 39.93 of 80 is the distant one and closes on
+coverage rather than repair.
