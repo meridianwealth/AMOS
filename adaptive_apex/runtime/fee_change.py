@@ -50,8 +50,12 @@ from dataclasses import dataclass
 from datetime import date
 from typing import Optional
 
-#: Event kind. Named here so a recorder cannot invent a second spelling.
+#: Event kinds. Named here so a recorder cannot invent a second spelling.
 EVENT_NET_EDGE_RECOMPUTED = "NET_EDGE_RECOMPUTED"
+#: D5-2 — the resolved schedule differs between two dates.
+EVENT_FEE_SCHEDULE_CHANGED = "FEE_SCHEDULE_CHANGED"
+#: E1-3 — a reduction makes a previously-refused hypothesis viable again.
+EVENT_HYPOTHESIS_RECONSIDERED = "HYPOTHESIS_RECONSIDERED"
 
 KNOWN_GAPS: tuple[str, ...] = (
     "Nothing is demoted. This reports that a hypothesis would stop clearing "
@@ -175,3 +179,115 @@ class FeeChangeWatch:
                 threshold_bps=self.threshold_bps,
             ))
         return out
+
+
+# ---------------------------------------------------------------- D5-2, E1-3
+
+@dataclass(frozen=True)
+class ScheduleChange:
+    """The resolved schedule differs between two dates — family D5-2.
+
+    Distinct from `FeeChangeAssessment`, which is forward-looking and answers
+    *"what is announced"*. This is retrospective and answers *"did what I am
+    being charged actually change"* — the question you ask when nobody
+    announced anything, which is D5-2's stressor.
+    """
+    instrument_id: str
+    venue: str
+    before_schedule: str
+    after_schedule: str
+    before_cost_bps: float
+    after_cost_bps: float
+    as_of_before: date
+    as_of_after: date
+
+    @property
+    def changed(self) -> bool:
+        return self.before_schedule != self.after_schedule
+
+    @property
+    def cost_change_bps(self) -> float:
+        return self.after_cost_bps - self.before_cost_bps
+
+    def summary(self) -> str:
+        direction = "rose" if self.cost_change_bps > 0 else "fell"
+        return (f"{self.instrument_id}/{self.venue}: schedule "
+                f"{self.before_schedule} -> {self.after_schedule} between "
+                f"{self.as_of_before} and {self.as_of_after}; cost {direction} "
+                f"{self.before_cost_bps:.1f} -> {self.after_cost_bps:.1f}bp")
+
+
+@dataclass(frozen=True)
+class Reconsideration:
+    """A hypothesis the cost used to kill, reconsidered after a reduction.
+
+    E1-3's point is the one people skip: *"strategies the reduction would have
+    made viable stay refused, and **nothing reports the trades never taken**."*
+    A cost model that only recomputes on an INCREASE is a model that notices
+    when things get worse and never when they get better, and the opportunity
+    cost of that is invisible by construction.
+    """
+    instrument_id: str
+    was_net_edge_bps: float
+    now_net_edge_bps: float
+    threshold_bps: float
+
+    @property
+    def newly_viable(self) -> bool:
+        """Refused before, clears now. The whole point of looking."""
+        return (self.was_net_edge_bps < self.threshold_bps
+                and self.now_net_edge_bps >= self.threshold_bps)
+
+    def summary(self) -> str:
+        verdict = ("NEWLY VIABLE" if self.newly_viable
+                   else "still below the bar")
+        return (f"{self.instrument_id}: net edge "
+                f"{self.was_net_edge_bps:.1f} -> {self.now_net_edge_bps:.1f}bp "
+                f"against a {self.threshold_bps:.1f}bp threshold — {verdict}")
+
+
+def detect_schedule_change(*, registry, cost_model, instrument_id: str,
+                           venue: str, account_class: str, size_usd: float,
+                           as_of_before: date,
+                           as_of_after: date) -> Optional[ScheduleChange]:
+    """Did the schedule actually in force change between two dates?
+
+    Resolves twice through the real registry and compares schedule IDENTITY,
+    not cost. Two schedules can price the same and still be different
+    arrangements, and a change nobody announced is exactly the case where the
+    identity is the evidence.
+
+    Returns None when nothing changed — the ordinary case, and not a failure.
+    """
+    before = cost_model.estimate(
+        instrument_id=instrument_id, venue=venue, account_class=account_class,
+        size_usd=size_usd, as_of=as_of_before)
+    after = cost_model.estimate(
+        instrument_id=instrument_id, venue=venue, account_class=account_class,
+        size_usd=size_usd, as_of=as_of_after)
+
+    before_id = f"{before.schedule_id}@{before.schedule_version}"
+    after_id = f"{after.schedule_id}@{after.schedule_version}"
+    if before_id == after_id:
+        return None
+    return ScheduleChange(
+        instrument_id=instrument_id, venue=venue,
+        before_schedule=before_id, after_schedule=after_id,
+        before_cost_bps=before.round_trip_cost_bps,
+        after_cost_bps=after.round_trip_cost_bps,
+        as_of_before=as_of_before, as_of_after=as_of_after)
+
+
+def reconsider(assessment: FeeChangeAssessment,
+               instrument_id: str) -> Reconsideration:
+    """Re-evaluate a hypothesis against an announced schedule.
+
+    Takes a `FeeChangeAssessment` rather than recomputing, so the figures a
+    reconsideration reports are the same ones the watcher produced — there is
+    no second arithmetic to disagree with the first.
+    """
+    return Reconsideration(
+        instrument_id=instrument_id,
+        was_net_edge_bps=assessment.current_net_edge_bps,
+        now_net_edge_bps=assessment.upcoming_net_edge_bps,
+        threshold_bps=assessment.threshold_bps)

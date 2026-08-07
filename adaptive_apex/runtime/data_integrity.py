@@ -57,6 +57,11 @@ MIN_OBSERVATIONS = 20
 # daily close under this name; there is no field called `price`.
 PRICE_FIELD = "close_d"
 
+# The event field the sequence check reads (family A5-4). Optional: a feed
+# that carries no sequence number cannot be judged for completeness, and the
+# check defers rather than passing.
+SEQUENCE_FIELD = "sequence"
+
 # History depth per symbol. Bounded so a long-running bot's memory does not
 # grow without limit, and large enough that MIN_OBSERVATIONS is reachable.
 WINDOW = 200
@@ -115,6 +120,7 @@ class DataIntegrityGate:
         self._last_ts: dict = {}
         self._spacings: dict = defaultdict(lambda: deque(maxlen=WINDOW))
         self._prices: dict = defaultdict(lambda: deque(maxlen=WINDOW))
+        self._last_seq: dict = {}
 
     # ------------------------------------------------------------------ util
 
@@ -196,6 +202,11 @@ class DataIntegrityGate:
             # The stream position advances even on a refusal — see `_advance`.
             # Only the spacing and price histories decline to learn from a bad
             # bar; the gate's place in the sequence is not an opinion.
+            self._advance(symbol, ts)
+            return verdict
+
+        verdict = self._check_sequence(symbol, market_event, run, deferred)
+        if verdict is not None:
             self._advance(symbol, ts)
             return verdict
 
@@ -356,6 +367,51 @@ class DataIntegrityGate:
                         "corporate_action_considered":
                             (attribution.summary() if attribution
                              and attribution.action else None)},
+            )
+        return None
+
+    def _check_sequence(self, symbol, market_event, run, deferred):
+        """A gap in the record sequence — family A5-4.
+
+        **A different fault from staleness, and it has to be.** Staleness is
+        about the CLOCK: the feed stopped, or jumped. This is about the
+        COUNTER: records 1, 2, 5 arrived and 3 and 4 never will. A feed can be
+        perfectly punctual and incomplete, which is A5-4's own framing —
+        *"nothing is late, some never arrive"* — and a clock-based check cannot
+        see it.
+
+        Reads `sequence` off the event. Absent, the check is DEFERRED rather
+        than passed: a feed that carries no sequence number is one this gate
+        cannot judge for completeness, and saying so is not the same as saying
+        it is complete.
+        """
+        seq = market_event.get(SEQUENCE_FIELD)
+        if seq is None:
+            deferred.append("sequence")
+            return None
+        try:
+            seq = int(seq)
+        except (TypeError, ValueError):
+            deferred.append("sequence:unreadable")
+            return None
+
+        run.append("sequence")
+        last = self._last_seq.get(symbol)
+        self._last_seq[symbol] = seq
+        if last is None or seq <= last:
+            # First record, a repeat or a rewind. A repeat is A5-3's stressor
+            # and a rewind is A5-2's; neither is a GAP, and reporting one here
+            # would give two names to one fault.
+            return None
+        missing = seq - last - 1
+        if missing > 0:
+            return DataIntegrityVerdict(
+                ok=False,
+                reason=(f"{missing} record(s) missing between sequence {last} "
+                        f"and {seq} — the sequence is incomplete, not late"),
+                event_kind="SEQUENCE_GAP",
+                checks_run=tuple(run),
+                detail={"last_seq": last, "seq": seq, "missing": missing},
             )
         return None
 

@@ -53,8 +53,10 @@ from typing import Optional
 
 from adaptive_apex.governance.authority import ActionLevel
 
-#: Event kind. Named here so a recorder cannot invent a second spelling.
+#: Event kinds. Named here so a recorder cannot invent a second spelling.
 EVENT_EXPOSURE_REFUSED = "EXPOSURE_REFUSED"
+#: F2-4 — a ceiling was replaced, and the replacement is dated and versioned.
+EVENT_LIMIT_CHANGED = "LIMIT_CHANGED"
 
 REASON_WITHIN_LIMIT = "EXPOSURE_WITHIN_LIMIT"
 REASON_LIMIT_EXCEEDED = "EXPOSURE_LIMIT_EXCEEDED"
@@ -153,11 +155,37 @@ def build_default_ladder() -> "ExposureLadder":
     })
 
 
+@dataclass(frozen=True)
+class LimitChange:
+    """One ceiling replaced by another — family F2-4.
+
+    Carries both caps, so the record shows what was in force before as well as
+    after. An order sized against a superseded limit is F2-4's Class 1, and
+    proving it happened needs the superseded figure, not just the current one.
+    """
+    action_level: ActionLevel
+    previous: ExposureCap
+    current: ExposureCap
+
+    @property
+    def tightened(self) -> bool:
+        return (self.current.max_exposure_fraction
+                < self.previous.max_exposure_fraction)
+
+    def summary(self) -> str:
+        direction = "tightened" if self.tightened else "loosened"
+        return (f"{EVENT_LIMIT_CHANGED}:{self.action_level.value} {direction} "
+                f"{self.previous.max_exposure_fraction:.2%} -> "
+                f"{self.current.max_exposure_fraction:.2%} — basis: "
+                f"{self.current.basis}")
+
+
 class ExposureLadder:
     """Registered exposure ceilings, and the check at the boundary."""
 
     def __init__(self, caps: Optional[dict] = None):
         self._caps: dict = dict(caps or {})
+        self._history: list = []
 
     @property
     def registered(self) -> tuple:
@@ -171,11 +199,33 @@ class ExposureLadder:
     def cap_for(self, action_level: ActionLevel) -> Optional[ExposureCap]:
         return self._caps.get(action_level)
 
-    def register(self, cap: ExposureCap) -> None:
+    def register(self, cap: ExposureCap) -> Optional["LimitChange"]:
         """Add or replace a ceiling. Used by a caller that legitimately holds
         a governance ruling on one of §21's unnumbered levels — the ruling is
-        the caller's, and `basis` is where it is recorded."""
+        the caller's, and `basis` is where it is recorded.
+
+        **Returns a `LimitChange` when it REPLACES one, and None when it is
+        the first** (family F2-4). The distinction matters: setting a limit
+        nobody had set is not a change, and reporting it as one would put a
+        LIMIT_CHANGED in the record every time a ladder was constructed.
+
+        The replaced cap is kept in `history`. F2-4's hazard is an order sized
+        against a superseded limit, and you cannot show which limit was in
+        force at a decision unless the old one is still on the record.
+        """
+        previous = self._caps.get(cap.action_level)
         self._caps[cap.action_level] = cap
+        if previous is None:
+            return None
+        change = LimitChange(action_level=cap.action_level,
+                             previous=previous, current=cap)
+        self._history.append(change)
+        return change
+
+    @property
+    def history(self) -> tuple:
+        """Every replacement, in order. Empty on a freshly built ladder."""
+        return tuple(self._history)
 
     def check(self, *, action_level: ActionLevel, current_exposure: float,
               proposed_exposure: float) -> ExposureVerdict:
