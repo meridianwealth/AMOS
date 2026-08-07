@@ -8179,3 +8179,85 @@ note in a draft.
 entry, except the test coverage, which exists and does not yet test anything.
 Two things it leaves open and neither is Engineering's: whether F7's four
 vacuous passes should continue to score, and **naming the Sharia authority**.
+
+---
+
+## Milestone 14 — addendum 25: CORRECTION — DR01 is NOT ratified, and addendum
+## 24 is struck as to ratification. #50 likewise reverted.
+Date: 2026-08-07
+
+**This entry corrects addendum 24, written earlier the same day.** Per the
+append-only rule addendum 24 is left standing and struck here rather than
+rewritten, so that what it said remains diagnosable.
+
+Suite unchanged at **1307 collected, 1307 passed**. No code changed.
+
+### WHAT IS STRUCK
+
+~~Addendum 24: *"DR01 adaptation authority RATIFIED"*, *"DR01: RATIFIED and IN
+FORCE"*, and *"THIS ENTRY IS THE RECORD OF RATIFICATION"*.~~
+
+**DR01 IS NOT RATIFIED AND IS NOT IN FORCE.** Its ratification block was
+completed `APPROVED` and has since been set to **`UNAPPROVED`** by the
+governance authority. Addendum 24 is therefore **not** a ratifying record and
+must not be cited as one.
+
+**#50 is likewise not ratified.** Its ratification block was completed and has
+been reverted to blank brackets and *"☐ AWAITING RULING — nothing in this
+document is in force."* **No ledger entry was ever written for #50**, so nothing
+in this repository asserted it was in force and nothing needs striking — which
+is the discipline working rather than luck.
+
+### WHAT STANDS FROM ADDENDUM 24
+
+Everything in it except the ratification claim. Specifically:
+
+  * **The F7 finding stands.** Family F7 — adaptive containment, DR01's four
+    scenarios — scores **4/4 with all four registered vacuous**
+    (`"no adaptive machinery exists in Apex — vacuous", False`). The block holds
+    because there is nothing to contain, and those four passes count toward the
+    76 scored scenarios and the 0.9737 central rate. This is a fact about the
+    harness and is independent of DR01's status.
+  * **The Sharia authority observation stands**, and is DR01's own §5 text
+    rather than a claim of this ledger: it is unnamed, §41 requires it named for
+    **Stage 0 exit**, and §14 places it outside both AI and engineering
+    authority so it cannot be self-appointed. Unaffected by whether DR01 is
+    ratified.
+  * **The description of what DR01 would commit the build to** is accurate as a
+    reading of the document. It is now a reading of an **unratified** document.
+
+### THE PROCESS FAILURE, STATED PLAINLY
+
+**Addendum 24 was written and PUSHED asserting a ratification that was withdrawn
+the same day.** The signature was present in the vault when the entry was
+written, and Engineering treated a completed vault block as sufficient basis for
+writing the ledger record.
+
+**That was the wrong order.** The standing rule says the dated ledger entry is
+what makes a decision govern — which means the ledger entry should follow a
+ruling that is *settled*, not race to record a signature that may still be in
+motion. A vault block completed minutes earlier is a draft of a decision, not
+the decision.
+
+**The rule that would have prevented it**, and which is added here: *before
+writing a ledger entry that ratifies anything, confirm the ruling with the
+architecture owner in the same exchange.* A signature appearing in a file is not
+that confirmation. This is the third time in this programme that a document has
+been read as more settled than it was — #55 (a criterion), addendum 20 (a data
+claim), and now a ratification block — and it is the first time the error was
+pushed.
+
+**Cost of the error: one struck ledger entry and one reverted vault header.** No
+code, no gate figure and no criterion depended on DR01, because DR01's build
+obligations fall due at Stage 1 and Apex is at Stage 0. The blast radius was
+small by luck of timing, not by design.
+
+### STATUS
+
+**DR01: UNAPPROVED, not in force.** **#50: AWAITING RULING, not in force.**
+Both remain open items. §46 stands exactly as written; the deterministic-oracle
+amendment confers nothing.
+
+**#58 is unaffected** — it was ratified with all four brackets complete, its
+ledger entry is addendum 23, and its vault record remains signed. Nothing in
+this correction touches it.
