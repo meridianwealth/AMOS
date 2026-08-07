@@ -84,15 +84,29 @@ def read(path):
         return fh.read()
 
 
+YAML_KEY_RE = re.compile(r"^[A-Za-z_][A-Za-z0-9_-]*\s*:", re.MULTILINE)
+
+
 def frontmatter(text):
-    """Return (block, malformed). Malformed = delimiter present but not at
-    line 1, which means Obsidian will NOT parse it as frontmatter."""
+    """Return (block, malformed). Malformed = a genuine YAML block whose
+    opening delimiter is not on line 1, which means Obsidian will NOT parse
+    it. A `---` used as a Markdown horizontal rule is not frontmatter, so the
+    block must actually contain key: value lines to count."""
     lines = text.splitlines()
     for i, line in enumerate(lines[:10]):
         if line.strip() == "---":
             for j in range(i + 1, min(len(lines), i + 40)):
                 if lines[j].strip() == "---":
-                    return "\n".join(lines[i + 1:j]), i != 0
+                    block = "\n".join(lines[i + 1:j])
+                    body = [l for l in block.splitlines() if l.strip()]
+                    if not body:
+                        return "", False
+                    # every non-blank line must look like YAML, else it is
+                    # prose sitting between two horizontal rules
+                    keyed = sum(1 for l in body if YAML_KEY_RE.match(l))
+                    if keyed == 0 or keyed < len(body) / 2:
+                        return "", False
+                    return block, i != 0
             break
     return "", False
 
