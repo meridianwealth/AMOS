@@ -83,6 +83,7 @@ class RuntimePipeline:
         source_health=None,
         spread_monitor=None,
         fee_change_watch=None,
+        tradeability=None,
     ):
         cfg = load_yaml(config_path)
         econ_cfg = get_economics_config(cfg)
@@ -237,6 +238,13 @@ class RuntimePipeline:
         self.source_health = source_health
         self.spread_monitor = spread_monitor
         self.fee_change_watch = fee_change_watch
+
+        # Family A1, wired 2026-08-07. #47's gate DETECTS staleness; this is
+        # what acts on it. Two halves, and only the first is here: the
+        # pipeline suspends the instrument and refuses new exposure, and
+        # `LiveBot` cancels the working orders — it owns them, the pipeline
+        # never sees one.
+        self.tradeability = tradeability
 
     def _open_decision(self, symbol: str, ts) -> str | None:
         """Start a journal entry, if a journal was supplied.
@@ -444,6 +452,39 @@ class RuntimePipeline:
                 session = self.session_calendar.state_for(venue, moment)
 
         integrity = self.data_integrity_gate.evaluate(market_event)
+
+        # The RESPONSE to a data fault (A1-1). Suspension happens on the
+        # verdict, so an instrument whose feed has frozen stops being tradeable
+        # rather than merely being refused this one bar.
+        #
+        # **A held position is never sold for this** — `TradeabilityVerdict`
+        # makes `hold_existing` a property returning True precisely so no
+        # caller can talk itself into a liquidation on a data fault.
+        if self.tradeability is not None:
+            if integrity.event_kind in ("STALENESS_DETECTED", "SEQUENCE_GAP"):
+                self.tradeability.suspend(
+                    symbol, f"{integrity.event_kind}: {integrity.reason}"[:160])
+            if not self.tradeability.may_open(symbol):
+                reason = self.tradeability.reason_for(symbol)
+                return PipelineResult(
+                    status="SKIPPED", stage="TRADEABILITY",
+                    symbol=symbol, venue=venue, compliance=None, features=None,
+                    alpha=None, cost=None, economics=None,
+                    decision=KernelDecision(
+                        action="NO_TRADE",
+                        reasons=(f"INSTRUMENT_SUSPENDED:{reason}"[:200],),
+                        alpha=None, cost=None, economics=None,
+                        alpha_diagnostics=None, governance=None),
+                    intent=None, data_integrity=integrity,
+                    session_state=(session.value if session else None),
+                    source_state=source_state,
+                    screening_as_of=(self.screening_as_of.isoformat()
+                                     if self.screening_as_of else None),
+                    authority_held=None, authority_requested=None,
+                    gates_passed=(), program_stage=None, environment=None,
+                    **component_fields,
+                )
+
         if not integrity.ok:
             return PipelineResult(
                 status="SKIPPED",

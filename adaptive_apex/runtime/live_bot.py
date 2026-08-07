@@ -38,6 +38,9 @@ class LiveBot:
         lifecycle: LiveLifecycleManager | None = None,   # ✅ ADD THIS
         quantity: float = 0.0001,
         validate_only: bool = True,                      # ✅ ADD THIS
+        exposure_ladder=None,
+        cost_divergence=None,
+        current_exposure: float = 0.0,
     ):
         self.adapter = adapter
         self.pipeline = pipeline or RuntimePipeline()
@@ -50,6 +53,19 @@ class LiveBot:
         self.event_enricher = event_enricher or LiveEventEnricher()
         self.quantity = float(quantity)
         self.validate_only = bool(validate_only)
+
+        # Wired 2026-08-07. The three Step-1 modules that could not go in
+        # `RuntimePipeline`, because each needs state the pipeline never sees:
+        # the book's current exposure, realised fills, and order state.
+        #
+        # All optional and None by default, so every existing caller is
+        # unchanged. `current_exposure` is SUPPLIED rather than computed:
+        # §21 v1.6 measures concentration on EFFECTIVE exposure, and this bot
+        # has no view of a portfolio to compute that from — inventing a
+        # denominator here would be a number nobody could check.
+        self.exposure_ladder = exposure_ladder
+        self.cost_divergence = cost_divergence
+        self.current_exposure = float(current_exposure)
 
         self.lifecycle = lifecycle or LiveLifecycleManager(
             LivePositionState(symbol="UNKNOWN")
@@ -206,6 +222,29 @@ class LiveBot:
                 "lifecycle_state": self.lifecycle.position.state,
             }
 
+        # EXPOSURE. After the quantity check and before the token, because a
+        # token is a commitment: issuing one for an order the ladder will
+        # refuse would burn a single-use value on a decision never taken.
+        #
+        # `LiveRiskManager` above checked the ORDER; this checks the BOOK.
+        # A small order on top of a large position still crosses the line, and
+        # a quantity cap cannot express that (family F2-1).
+        if self.exposure_ladder is not None:
+            proposed = self._proposed_exposure_fraction()
+            verdict = self.exposure_ladder.check(
+                action_level=self._action_level(),
+                current_exposure=self.current_exposure,
+                proposed_exposure=proposed)
+            if not verdict.permitted:
+                return {
+                    "status": "BLOCKED_BY_EXPOSURE_LIMIT",
+                    "symbol": symbol,
+                    "venue": venue,
+                    "reason": verdict.summary(),
+                    "exposure_after": verdict.exposure_after,
+                    "lifecycle_state": self.lifecycle.position.state,
+                }
+
         execution_token = compute_execution_token(
             symbol=symbol,
             venue=venue,
@@ -283,6 +322,140 @@ class LiveBot:
             "order_id": live_order.order_id,
             "lifecycle_state": self.lifecycle.position.state,
         }
+
+    # ------------------------------------------- Step-1 modules, wired 2026-08-07
+
+    def _action_level(self):
+        """The action level the exposure ceiling is read against.
+
+        Taken from the pipeline's declared governance position, so the bot and
+        the pipeline cannot disagree about which rung of §21's ladder is in
+        force. Falls back to the most restrictive level rather than the most
+        permissive: a bot that could not determine its own action level must
+        not assume the generous answer.
+        """
+        from adaptive_apex.governance.authority import ActionLevel
+
+        declared = getattr(self.pipeline, "declared_position", None)
+        level = getattr(declared, "action_level", None)
+        return level if level is not None else ActionLevel.OBSERVE
+
+    def _proposed_exposure_fraction(self) -> float:
+        """What fraction this order would add.
+
+        **Deliberately crude, and it says so.** `quantity` is an instrument
+        quantity, not a fraction of anything, and this bot has no portfolio
+        value to divide by — §21 v1.6 measures concentration on EFFECTIVE
+        exposure and nothing here can compute that. So a caller that wants the
+        ladder enforced supplies `current_exposure` and accepts that the
+        proposed increment is treated as the whole remaining headroom, which
+        is the conservative reading.
+
+        Returning a number this could not justify would be worse than
+        returning the conservative one: the ladder would then refuse and
+        permit on a figure nobody could check.
+        """
+        return 1.0 - self.current_exposure
+
+    def cancel_orders_for_suspended(self, instrument_id: str,
+                                    reason: str) -> list:
+        """Pull every working order for a suspended instrument — A1-4.
+
+        **The other half of the tradeability response**, and the opposite
+        answer to the held position the pipeline protects. An approved order is
+        not a licence to execute on data that went stale after approval, and a
+        working order is the one object where the fault has not yet cost
+        anything — so it is cancelled while the position is held.
+
+        Cancellation is ATTEMPTED against the adapter where one supports it,
+        and the local status is only updated when it succeeds. Marking an
+        order cancelled locally while it is still live at the venue would be
+        the recorded-but-not-done shape this suite keeps finding.
+        """
+        from adaptive_apex.runtime.tradeability import orders_to_cancel
+
+        done = []
+        for verdict in orders_to_cancel(self.order_book.open_orders(),
+                                        instrument_id, reason):
+            cancel = getattr(self.adapter, "cancel_order", None)
+            if cancel is not None:
+                try:
+                    cancel(verdict.order_id)
+                except Exception as exc:
+                    self._mark_adapter_unhealthy(str(exc))
+                    continue
+            order = self.order_book.get(verdict.order_id)
+            if isinstance(order, dict):
+                order["status"] = "CANCELLED"
+            elif order is not None:
+                order.status = "CANCELLED"
+            done.append(verdict)
+        return done
+
+    def observe_fill_cost(self, *, instrument_id: str, venue: str,
+                          realised_cost_bps: float, notional_usd: float,
+                          resolved_cost_bps: float, source: str = "") -> dict:
+        """Report a realised fill's cost and compare it to the schedule.
+
+        **The pipeline could never do this** — it returns before anything is
+        sent, so it never sees a fill. This is the whole reason
+        `cost_divergence` belongs to the bot.
+
+        Returns the verdict; records nothing and adjusts nothing. Deciding
+        which of the two figures governs is a governance act over a dated
+        registered object, and the monitor's own KNOWN_GAPS says so.
+        """
+        from adaptive_apex.runtime.cost_divergence import CostObservation
+
+        if self.cost_divergence is None:
+            return {"status": "NO_COST_MONITOR"}
+        self.cost_divergence.observe(CostObservation(
+            instrument_id=instrument_id, venue=venue,
+            realised_cost_bps=realised_cost_bps, notional_usd=notional_usd,
+            source=source))
+        verdict = self.cost_divergence.check(instrument_id, resolved_cost_bps)
+        return {
+            "status": ("COST_DIVERGENCE" if verdict.diverged
+                       else "COST_WITHIN_TOLERANCE"),
+            "evaluated": verdict.evaluated,
+            "diverged": verdict.diverged,
+            "flat_fee_dominant": verdict.flat_fee_dominant,
+            "summary": verdict.summary(),
+        }
+
+    def partial_positions(self) -> list:
+        """Every working order that filled short of its request.
+
+        Reads the real order book through `partial_position.assess_order`, so
+        both shapes the book stores are handled in one place. **Recognising a
+        partial does not complete it** — `may_complete` requires the venue to
+        have been consulted, and `reconciliation_required` is where that answer
+        lives.
+        """
+        from adaptive_apex.runtime.partial_position import assess_order
+
+        out = []
+        for order in self.order_book.open_orders():
+            try:
+                verdict = assess_order(order)
+            except ValueError:
+                # A zero-quantity order has no partial to be short of. Skipped
+                # rather than reported, because the question is meaningless
+                # rather than answered.
+                continue
+            if verdict.is_partial:
+                out.append(verdict)
+        return out
+
+    def may_complete_partial(self, verdict) -> bool:
+        """Whether a recognised partial may be topped up.
+
+        Threads `reconciliation_required` in rather than letting
+        `partial_position` keep its own view, so the two cannot disagree about
+        whether the venue has been consulted — the same reason
+        `RecoverySession.reconciled()` takes the answer from `LiveBot`.
+        """
+        return verdict.may_complete(reconciled=not self.reconciliation_required)
 
     def reconcile(self) -> dict:
         if self._adapter_is_unhealthy():

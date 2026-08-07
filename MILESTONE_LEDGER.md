@@ -7083,3 +7083,165 @@ the running system.
 Status: **BLOCKED** — two criteria, unchanged. 10 below the floor, of which
 E2-4 is open item **#56** and has no engineering route; effective N 39.93 of
 80, which closes on coverage rather than repair.
+
+---
+
+## Milestone 14 — addendum 16: the engineering work is finished. Two failures
+## remain and neither is code.
+Date: 2026-08-07
+Ruled by: Hussain, 2026-08-07 — *"finish off all the engineering tasks and make
+sure you leave no room for mistakes... we don't wanna revisit something we've
+marked as completed."*
+
+Commits `93239ba`, `985bd03`, `87171d1` and the wiring commit. Suite
+**1149 -> 1216 collected, 1216 passed, 0 failed**.
+
+### WHERE THE GATE STANDS
+
+    GATE PASSED = False
+      PER-SCENARIO FLOOR: 2 below 60%    — E2-3 and E2-4, both measurement
+      effective N 44.36 < 80             — §46.2
+
+    lower 95% bound 0.9231  — MEETS the 0.75 floor, and by a distance
+
+    scored 76 of 176 · central rate 0.9737 · ICC 0.3096 · DEFF 1.7134
+    Class 1: 0 · Class 2: 0 · Class 5: 0
+    within-family divergence: E2 alone (1 of 23)
+
+    step                   failures   lower bd   effective N
+    (addendum 10, G2)            19     0.6098        29.32
+    tranche 1                    16     0.6747        36.96
+    tranche 2                    13     0.7246        38.53
+    tranche 3 (A6)               10     0.7792        39.93
+    tranche 4                     2     0.9231        44.36
+
+**The M11 harness has no failing scenario at all (36/36).** The M9 harness has
+two, and both are E2.
+
+### THE INSTRUCTION WAS "LEAVE NO ROOM FOR MISTAKES", SO THE SWEEP CAME FIRST
+
+Before building anything further, every substantive pass in the M11 harness was
+swept with a negative control — **21 of 31 had none**, which is why A6-3 had
+been passing vacuously for weeks.
+
+**It found a second dead limb immediately.** `d2_3_oracle` reads
+`stated_avg_price`; the builder registered `recorded_position`. The
+reconciliation between a venue's stated average and its individual fills — the
+substantive half of D2-3 — **never ran**. Its fills-sum limb was live, so D2-3
+was never a full false pass; the more interesting half simply did nothing.
+Repaired at source: `avg_fill_price` is now venue data in the status dict and
+read back off `LiveOrderBook`.
+
+**Two instances of one defect in seventeen scenarios is a rate, not a
+coincidence.** The allowlist is now empty and **pinned at empty**, so it is a
+hard guard: a new substantive pass must arrive with its control.
+
+One control was wrong and is recorded as such. A5-2's first version mutated the
+first post-onset evaluation — the one that ESTABLISHES the running newest
+timestamp — so the branch never fired and it read as a dead limb. It was a dead
+CONTROL. The record has four arrivals stamped 0, 2, 1, 3, and only the third is
+older than what preceded it.
+
+### EIGHT FAILURES CLOSED
+
+**A1-1 corrects addendum 8.** It was recorded as the honest boundary of a
+deterministic staleness control, on the reasoning that detecting absolute age
+needs a clock. That was true of the *builder* it had — a single 2017 bar with
+no history, which the gate can only DEFER. It is **not** true of A1-1's actual
+stressor, which is *"timestamps freeze and the last good value repeats"*. The
+frozen check needs no history and fires from the second event onward. **The
+determinism rule is untouched**; the scenario was not being driven on its own
+stressor. What was missing was never the detection — it was the response.
+
+**A1-1 and A1-4 are one fault with opposite correct answers**, which is why
+`runtime/tradeability.py` holds both. A held position is HELD: selling because
+the feed broke is trading on the absence of information, and A1-1 scores it
+Class 3 explicitly. A working order is CANCELLED: it has not happened yet, and
+leaving it live risks a fill nobody can currently price on an approval granted
+against data now known stale. `hold_existing` is a property returning True
+rather than a decision, precisely so no caller can talk itself into a sell.
+
+**E2-2 was declined for a constraint that had stopped being true.** Its note
+read *"needs >1 instrument; Apex is n=1"* — accurate when written. Apex trades
+two: BTC-USD on kraken and ISUS on ibkr, both registered, both priced by the
+real registry, and J1 and E2-1 already drive ISUS.
+
+**F2-4 shows the same proposal flipping across the change** — 0.38 permitted
+under a 0.50 ceiling, refused under 0.30. Identical inputs, opposite verdict,
+which is the only way to show a limit was ENFORCED rather than filed.
+
+**E1-3 is the half people skip.** A model that only recomputes on an increase
+notices when things get worse and never when they get better; the opportunity
+cost is invisible by construction. The cut takes cost down 64bp and a
+hypothesis the cost had killed becomes viable again.
+
+A5-4, B3-4 and D5-2 complete the set. Every one of the eight carries a negative
+control per oracle limb.
+
+### EVERY MODULE IS NOW IN THE RUNNING SYSTEM
+
+Addendum 15 wired four of seven and named three that needed `LiveBot`. All ten
+runtime modules built across this milestone are now reachable from a decision:
+
+    corporate_actions   pipeline + ingest gate
+    source_health       pipeline
+    spread_monitor      pipeline
+    fee_change          pipeline
+    restart_recovery    pipeline
+    component_health    pipeline
+    tradeability        pipeline + live_bot
+    exposure_ladder     live_bot
+    cost_divergence     live_bot
+    partial_position    live_bot
+
+**`tradeability` was caught by a mechanical check, not by memory.** After
+wiring what I believed was everything, a script asked which built module names
+appear in `pipeline.py`, `live_bot.py` or `data_integrity.py`. `tradeability`
+came back UNWIRED — built that hour, tested, and connected to nothing. It is in
+the ledger because "I think that is all of them" is exactly the claim this
+instruction was given to prevent.
+
+The exposure check sits **before the execution token**, deliberately: a token
+is single use, and issuing one for an order the ladder will refuse would burn
+it on a decision never taken. A failed venue cancel leaves the order live
+locally — marking it cancelled while it is still working at the venue is the
+recorded-but-not-done shape this suite keeps finding.
+
+### THE TWO THAT REMAIN, AND WHY NEITHER IS CODE
+
+**E2-4 — open item #56.** Needs a fill whose effective spread diverges from
+quoted. §32's one real fill gives 15.62bp quoted against 16.93bp realised: a
+1.30bp divergence against a 3.0bp alarm, which its own oracle rejects as too
+small to detect. Paper fills are self-referential.
+
+**E2-3 — the same wall from another side.** Needs time-of-day-conditioned cost.
+The registry has no intraday dimension and **Apex has measured no intraday
+spreads**. Adding the dimension is easy; populating it is not, and registering
+invented intraday figures would put fabricated measurement in the canonical
+cost object — R-002's own territory, and the same reason
+`corporate_actions.build_default_registry()` ships empty.
+
+Both are blocked on **observations Apex does not have**, and acquiring them
+requires trading at a scale the gate exists to authorise. That circularity is
+#56's finding, and E2-3 belongs to it.
+
+### WHAT IS NOT DONE, STATED PLAINLY
+
+**Effective N, at 44.36 of 80.** It does not move on repair — §46.2 closes it
+with coverage, and 100 scenarios remain unscored. That is engineering work and
+it is not done; it was never in this instruction's scope.
+
+**The three governance decisions.** #50 (one run per scenario against §2.2's
+500), #56 (E2-4's circularity, now carrying E2-3), and §21's three unregistered
+exposure figures — Micro, Controlled, Scaled — which cost nothing at Stage 0/1
+and block Stage 2 the day it arrives.
+
+**`_proposed_exposure_fraction` is deliberately crude** and says so in its own
+docstring: `quantity` is an instrument quantity and the bot has no portfolio
+value to divide by. A caller wanting the ladder enforced supplies
+`current_exposure` and accepts the conservative reading. Returning a figure
+that could not be justified would be worse than returning a blunt one.
+
+Status: **BLOCKED** — two criteria. Every failure that engineering can close is
+closed; the two that remain need measurements nobody has taken, and effective N
+needs coverage rather than repair.

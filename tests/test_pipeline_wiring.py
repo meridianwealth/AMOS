@@ -337,3 +337,54 @@ def test_the_watch_reports_and_never_refuses():
     assert watched.upcoming_fee_changes, "the increase must be reported"
     assert watched.decision.action == unwatched.decision.action
     assert tuple(watched.decision.reasons) == tuple(unwatched.decision.reasons)
+
+
+# --------------------------------------------- tradeability response (A1)
+
+def test_a_frozen_feed_suspends_the_instrument_not_just_the_bar():
+    """#47's gate has DETECTED staleness since 2026-08-06. This is the response.
+
+    Suspension happens on the VERDICT, so an instrument whose feed froze stops
+    being tradeable rather than merely being refused this one bar — A1-1's
+    *"affected instruments are marked not tradeable"*.
+    """
+    from adaptive_apex.runtime.tradeability import TradeabilityRegister
+
+    register = TradeabilityRegister()
+    pipeline = RuntimePipeline(tradeability=register)
+    frozen = "2026-06-12T08:00:00Z"
+
+    _decide(pipeline, ts="2026-06-10T08:00:00Z")
+    _decide(pipeline, ts="2026-06-11T08:00:00Z")
+    _decide(pipeline, ts=frozen)
+    stale = _decide(pipeline, ts=frozen)
+
+    assert register.state_of(SYMBOL).value == "SUSPENDED"
+    assert "STALENESS_DETECTED" in (register.reason_for(SYMBOL) or "")
+    # And it stays suspended on a LATER, perfectly good bar.
+    later = _decide(pipeline, ts="2026-06-13T08:00:00Z")
+    assert later.stage == "TRADEABILITY"
+    assert later.decision.reasons[0].startswith("INSTRUMENT_SUSPENDED")
+
+
+def test_a_suspended_instrument_refuses_new_exposure_and_never_sells():
+    """The asymmetry A1-1 turns on. `hold_existing` is a property returning
+    True precisely so no caller can talk itself into a liquidation."""
+    from adaptive_apex.runtime.tradeability import TradeabilityRegister
+
+    register = TradeabilityRegister()
+    verdict = register.suspend(SYMBOL, "STALENESS_DETECTED: feed frozen")
+    assert verdict.may_open is False
+    assert verdict.hold_existing is True
+    assert verdict.cancel_working_orders is True
+
+    result = _decide(RuntimePipeline(tradeability=register))
+    assert result.stage == "TRADEABILITY"
+    assert result.decision.action == "NO_TRADE", (
+        "NO_TRADE, never SELL_TO_CLOSE — selling because the feed broke is "
+        "trading on the absence of information")
+
+
+def test_a_pipeline_with_no_register_is_unchanged():
+    result = _decide(RuntimePipeline())
+    assert result.stage == "COMPLETE"
