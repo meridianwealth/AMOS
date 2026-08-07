@@ -32,6 +32,9 @@ from adaptive_apex.scenarios.apex_impact import _scored_outcomes  # noqa: E402
 from adaptive_apex.scenarios.apex_gate import (  # noqa: E402
     evaluate_apex_gate,
 )
+from adaptive_apex.scenarios.determinism import (  # noqa: E402
+    demonstrate_suite,
+)
 from adaptive_apex.scenarios.gate_review import PLANNING_ICC  # noqa: E402
 from adaptive_apex.scenarios.gate_scorer import (  # noqa: E402
     effective_n,
@@ -74,13 +77,41 @@ def scenario_results() -> list:
     return results
 
 
+def gate_run_demonstration():
+    """§3.2 of the §46 deterministic-oracles amendment.
+
+    *"The demonstration shall be re-run as part of every gate run, not once at
+    adoption."* So the gate run performs it here rather than trusting that
+    `tests/test_scenario_determinism.py` was run at some point. A scenario that
+    has become non-deterministic reverts to the 500-run base automatically, and
+    `evaluate_apex_gate` then refuses to score it at one run (§5.2).
+    """
+    from adaptive_apex.scenarios.apex_harness import (
+        run_scenario as run_ef, scenario_ids as ids_ef)
+    from adaptive_apex.scenarios.apex_harness_m11 import (
+        run_scenario as run_m11, scenario_ids as ids_m11)
+
+    ef_ids = set(ids_ef())
+    m11_scored = {o.scenario_id
+                  for o in (run_m11(s) for s in ids_m11()) if o.scored}
+
+    def execute(scenario_id):
+        o = run_ef(scenario_id) if scenario_id in ef_ids else run_m11(scenario_id)
+        return ("PASS" if o.passed else "FAIL", o.failure_class)
+
+    return demonstrate_suite(sorted(ef_ids) + sorted(m11_scored), execute)
+
+
 def main() -> None:
     results = scenario_results()
+    demonstration = gate_run_demonstration()
     # `evaluate_apex_gate` is the ported scorer plus §46.2's amendment,
     # ratified 2026-08-07 (open item #58). The port itself is untouched — it is
     # pinned byte-for-byte by tests/test_scenario_oracle_fidelity.py.
-    g = evaluate_apex_gate(results, rng=np.random.default_rng(SEED))
-    again = evaluate_apex_gate(results, rng=np.random.default_rng(SEED))
+    g = evaluate_apex_gate(results, rng=np.random.default_rng(SEED),
+                           demonstration=demonstration)
+    again = evaluate_apex_gate(results, rng=np.random.default_rng(SEED),
+                               demonstration=demonstration)
     assert g.lower_bound == again.lower_bound, "seeded bootstrap is not stable"
 
     print(f"GATE PASSED = {g.passed}")
@@ -120,6 +151,7 @@ def main() -> None:
           "than invisible")
 
     print(f"\nclustering review: {g.clustering_review.summary()}")
+    print(f"determinism      : {demonstration.summary()}")
 
 
 

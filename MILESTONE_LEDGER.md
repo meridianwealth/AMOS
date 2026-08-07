@@ -8261,3 +8261,120 @@ amendment confers nothing.
 **#58 is unaffected** — it was ratified with all four brackets complete, its
 ledger entry is addendum 23, and its vault record remains signed. Nothing in
 this correction touches it.
+
+---
+
+## Milestone 14 — addendum 26: §46 deterministic-oracles amendment RATIFIED —
+## the standing demonstration built, and a conflict with #58 flagged.
+Date: 2026-08-07
+**Ratified by: Hussain, 2026-08-07**, confirmed directly in the working session
+and in the decision record.
+
+**THIS ENTRY IS THE RECORD OF RATIFICATION.** Decision record
+`03-decisions/ARCH06-Amendment-S46-deterministic-oracles.md`, renamed from
+`DRAFT-` on ratification.
+
+Suite **1307 -> 1318 collected, 1318 passed, 0 failed** (+11). Gate verdict
+unchanged.
+
+*(Written under the rule adopted in addendum 25: a ledger entry ratifying
+anything follows confirmation from the architecture owner in the same exchange,
+never a signature observed in a file. That confirmation was given.)*
+
+### WHAT NOW GOVERNS
+
+**§46's exam was written for a system whose behaviour varies between runs. Apex
+has no such variation, by deliberate design**, and §39 makes deterministic
+replay non-compensable, so §46 moves rather than Apex.
+
+  * **§3.1** — run count follows demonstrated determinism, **per scenario**. A
+    demonstrably deterministic scenario has a base of **one** run and a binary
+    verdict; others keep 500. The report states which ran at which.
+  * **§3.2** — determinism is **demonstrated, never asserted**, by a standing
+    automated test executing each scenario at least twice within the gate run
+    and comparing verdict and failure class.
+  * **§3.3** — the ±1.5pp escalation band is **inapplicable by construction,
+    not waived**. A binary verdict cannot land in 88.5–91.5%.
+  * **§3.4** — the per-scenario floor becomes **stricter**: a failing
+    deterministic scenario records 0%, below the 60% floor, so **no failing
+    scenario is permitted at all**.
+  * **§5.2** — reversion is automatic, and the scorer **refuses** to score a
+    suite whose run counts and demonstrated determinism disagree.
+
+### WHAT WAS BUILT
+
+`scenarios/determinism.py`, `tests/test_scenario_determinism.py` (**11 tests**),
+plus wiring into `apex_gate` and the gate script.
+
+    determinism : demonstrated for 76 of 76 scenario(s) at 1 run each; 0 at 500
+
+  - **The standing test is the evidence for the run count**, and its docstring
+    says so: delete it and every scenario reverts to 500 runs by §3.2's own
+    words. It is not marked slow and takes 3.24s.
+  - **Verdict AND failure class are compared**, because §3.2 requires both. A
+    scenario failing Class 3 on one run and Class 1 on the next has the same
+    verdict and a completely different meaning — §46.8 makes Class 1 gate-fatal
+    and Class 3 budgeted. A test pins that case specifically.
+  - **§5.2's refusal raises rather than warns**, and is exercised end to end: a
+    real gate run is scored, then one scenario's demonstration is poisoned and
+    the scorer refuses.
+  - **An undemonstrated scenario defaults to 500 runs, never to the cheaper
+    answer** — §3.2's *"absence of evidence of variation is not evidence of its
+    absence"*.
+  - **The demonstration re-runs inside every gate run** (§3.2), not once at
+    adoption, so a scenario that becomes non-deterministic reverts without
+    anyone noticing it.
+  - Nothing reads a flag, comment or registry entry, per §5.1.
+
+### A CONFLICT WITH #58, FLAGGED RATHER THAN DECIDED
+
+**§3.5 of this amendment and the §46.2 amendment ratified earlier today give
+different answers to the same question.**
+
+§3.5 reasons that a clean deterministic suite has ICC 0, design effect 1.0 and
+effective N equal to nominal, so §46.2's floor resolves to *"score at least 80
+scenarios and pass every one of them."*
+
+**#58 (addendum 23) computes effective N on the planning ICC of 0.40 at a fixed
+design effect of 2.20, and bars the measured ICC from the criterion entirely** —
+which is the quantity §3.5 reasons from. Under #58 the floor resolves to **score
+176 and pass every one**.
+
+**80 against 176. Both ratified 2026-08-07.**
+
+**Engineering has taken #58 as governing**, on three grounds: it is the later
+and more specific ruling on this exact question; it carries its own ledger entry
+and implementation with 34 tests; and §3.5 presents itself as a *"stated
+consequence ... recorded here so it is not discovered later"* rather than as an
+operative clause — a description whose basis has since changed.
+
+**This is Engineering's reading and it is reversible.** It is recorded here and
+in an Engineering note appended to the decision record, flagged rather than
+buried, because it changes the remaining work by a factor of 2.2. If the intent
+was that §3.5 governs and #58 yields, the effective-N basis returns to the
+measured estimator — and with it the figure that moves 23.00 to 76.00 at
+constant coverage depending only on where failures sit.
+
+### A CORRECTION TO #58, ARISING FROM THIS RATIFICATION
+
+**Addendum 23 and the #58 decision record describe that amendment as INTERIM**,
+*"if #50 is resolved and the oracles gain genuine run-to-run variation"*.
+
+~~That framing.~~ **Struck 2026-08-07.** #50 is now resolved, and it resolves in
+the direction that Apex can **never** acquire that variation — §39 classifies
+deterministic replay as non-compensable and §5.3 of this amendment forbids
+removing or adding stressor variation to change a run count. Both conjuncts can
+therefore never hold together.
+
+**#58's planning-ICC basis is effectively PERMANENT**, not interim, unless §39
+itself changes. The word "interim" in addendum 23 and in
+`ARCH06-Amendment-S46-2-effective-n-basis.md` should be read as struck by this
+entry.
+
+### STATUS
+
+**#50: RATIFIED and IN FORCE.** The standing demonstration exists and passes for
+all 76 scored scenarios, so the run count of one is evidenced rather than
+assumed. **One item outstanding and it is the architecture owner's:** whether
+§3.5 or #58 governs the effective-N floor. The gate remains shut on the
+per-scenario floor (#56, #57) and on effective N.

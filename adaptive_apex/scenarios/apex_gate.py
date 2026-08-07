@@ -35,6 +35,8 @@ from __future__ import annotations
 from dataclasses import dataclass, field
 from typing import Optional
 
+from adaptive_apex.scenarios.determinism import (
+    RUN_COUNT_DETERMINISTIC, SuiteDemonstration, assert_run_counts_agree)
 from adaptive_apex.scenarios.gate_review import (
     MIN_EFFECTIVE_N, PLANNING_ICC, ClusteringReview,
     effective_n_on_planning_basis, review_clustering, verdicts_by_family)
@@ -72,6 +74,10 @@ class AmendedGateResult:
     class1_occurrences: int
     concentration: float
     clustering_review: Optional[ClusteringReview] = None
+    #: §3.1 — the run count each scenario was scored at. Reported because the
+    #: amendment requires it: "the report states which scenarios were run at
+    #: which". Empty when no demonstration was supplied.
+    run_counts: dict = field(default_factory=dict)
     scenarios: list = field(default_factory=list)
     #: What the port would have reported, kept so the change is auditable
     #: rather than invisible.
@@ -90,6 +96,11 @@ class AmendedGateResult:
             "criterion input)",
             f"  concentration    {self.concentration:.2f}",
         ]
+        if self.run_counts:
+            counts = sorted(set(self.run_counts.values()))
+            lines.append(
+                f"  run counts       {counts} over "
+                f"{len(self.run_counts)} scenario(s) — §3.1, demonstrated")
         for reason in self.reasons:
             lines.append(f"  ! {reason}")
         if self.clustering_review is not None:
@@ -99,7 +110,9 @@ class AmendedGateResult:
 
 def evaluate_apex_gate(scenario_results: list, *, rng=None,
                        dependencies=None,
-                       open_milestones=()) -> AmendedGateResult:
+                       open_milestones=(),
+                       demonstration: Optional[SuiteDemonstration] = None
+                       ) -> AmendedGateResult:
     """Score the gate under the amended §46.2.
 
     `dependencies` maps a milestone to the scenario families it declares it
@@ -107,6 +120,18 @@ def evaluate_apex_gate(scenario_results: list, *, rng=None,
     triggered review FLAGS and says blocking is not known** — it does not
     report a quiet pass.
     """
+    # §5.2 of the §46 deterministic-oracles amendment: "The gate scorer shall
+    # refuse to score a suite in which any scenario's run count and demonstrated
+    # determinism disagree." Every scenario here is scored from a single run, so
+    # the claim is 1 across the board and the evidence must support it. Raises
+    # rather than warns — a suite scored at one run per scenario on scenarios
+    # never shown to be deterministic reports a verdict it did not establish.
+    run_counts = {}
+    if demonstration is not None:
+        run_counts = {s.scenario_id: RUN_COUNT_DETERMINISTIC
+                      for s in scenario_results}
+        assert_run_counts_agree(demonstration, run_counts)
+
     base = evaluate_gate(scenario_results, rng=rng)
 
     eff_n, deff = effective_n_on_planning_basis(base.nominal_n,
@@ -136,6 +161,6 @@ def evaluate_apex_gate(scenario_results: list, *, rng=None,
         lower_bound=base.lower_bound,
         class1_occurrences=base.class1_occurrences,
         concentration=review.concentration, clustering_review=review,
-        scenarios=list(scenario_results),
+        run_counts=run_counts, scenarios=list(scenario_results),
         measured_basis_effective_n=base.effective_n,
     )
