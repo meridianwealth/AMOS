@@ -20,6 +20,7 @@ from adaptive_apex.runtime.component_health import ComponentHealth
 from adaptive_apex.runtime.data_integrity import DataIntegrityGate
 from adaptive_apex.runtime.economics import EconomicsEngine
 from adaptive_apex.runtime.restart_recovery import DecisionPhase
+from adaptive_apex.runtime.spread_monitor import implied_quoted_spread_bps
 from adaptive_apex.runtime.session_calendar import (
     build_default_session_calendar,
 )
@@ -78,6 +79,10 @@ class RuntimePipeline:
         decision_journal=None,
         declared_position=None,
         component_health=None,
+        corporate_actions=None,
+        source_health=None,
+        spread_monitor=None,
+        fee_change_watch=None,
     ):
         cfg = load_yaml(config_path)
         econ_cfg = get_economics_config(cfg)
@@ -100,10 +105,17 @@ class RuntimePipeline:
                 "gates.data_integrity.required_fields is empty or absent in "
                 f"{config_path}. Refusing to run a field check that checks "
                 "nothing — see runtime/data_integrity.py.")
+        # `corporate_actions` reaches the INGEST gate rather than being held
+        # here (family A6, wired 2026-08-07). The plausibility check is the
+        # thing that mistakes a split for a crash and the only object holding
+        # the prior price; attributing anywhere else would be a second opinion
+        # on the gate's own verdict. A gate passed in explicitly is left alone
+        # — its owner decides what it consults.
         self.data_integrity_gate = data_integrity_gate or DataIntegrityGate(
             required_fields=di_cfg["required_fields"],
             stale_bar_multiplier=di_cfg["stale_bar_multiplier"],
             outlier_sigma=di_cfg["outlier_sigma"],
+            corporate_actions=corporate_actions,
         )
 
         # Venue session state (family J1's absent surface, built 2026-08-06).
@@ -214,6 +226,17 @@ class RuntimePipeline:
         # rather than assumed: `components_available` is populated always.
         self.component_health = (component_health if component_health is not None
                                  else ComponentHealth.all_available())
+
+        # Wired 2026-08-07. All optional and all None by default, so every
+        # existing caller is unchanged and none of them newly refuses anything.
+        #
+        # **`source_health` is CONSULTED, never fed.** Availability is
+        # reported to it by whoever polls the feed; a pipeline that marked a
+        # source up merely because a bar arrived would be asserting the thing
+        # it is supposed to be told.
+        self.source_health = source_health
+        self.spread_monitor = spread_monitor
+        self.fee_change_watch = fee_change_watch
 
     def _open_decision(self, symbol: str, ts) -> str | None:
         """Start a journal entry, if a journal was supplied.
@@ -345,6 +368,52 @@ class RuntimePipeline:
                 **component_fields,
             )
 
+        # SOURCE. After components, before ingest — family B3, wired
+        # 2026-08-07. A source that is DOWN has nothing to say; one that is
+        # RECOVERING is answering and not yet trusted, which is the state
+        # B3-2 exists for and the one a naive "did a bar arrive" check gets
+        # wrong.
+        #
+        # Consulted, never fed: `SourceHealth.observe` belongs to whoever polls
+        # the feed. A pipeline that marked the source up because a bar reached
+        # it would be asserting the very thing it is meant to be told.
+        source_state = None
+        if self.source_health is not None:
+            source_state = self.source_health.state_of(symbol).value
+            if not self.source_health.may_trade(symbol):
+                return PipelineResult(
+                    status="SKIPPED",
+                    stage="SOURCE",
+                    symbol=symbol,
+                    venue=venue,
+                    compliance=None,
+                    features=None,
+                    alpha=None,
+                    cost=None,
+                    economics=None,
+                    decision=KernelDecision(
+                        action="NO_TRADE",
+                        reasons=(f"SOURCE_NOT_TRUSTED:{source_state}",),
+                        alpha=None,
+                        cost=None,
+                        economics=None,
+                        alpha_diagnostics=None,
+                        governance=None,
+                    ),
+                    intent=None,
+                    data_integrity=None,
+                    session_state=None,
+                    source_state=source_state,
+                    screening_as_of=(self.screening_as_of.isoformat()
+                                     if self.screening_as_of else None),
+                    authority_held=None,
+                    authority_requested=None,
+                    gates_passed=(),
+                    program_stage=None,
+                    environment=None,
+                    **component_fields,
+                )
+
         # INGEST. Before governance, before everything — open item #47, ruled
         # 2026-08-06. Until this existed, a stale or implausible bar was
         # consumed by governance, compliance, features and alpha, and was
@@ -398,6 +467,7 @@ class RuntimePipeline:
                 intent=None,
                 data_integrity=integrity,
             session_state=(session.value if session else None),
+            source_state=source_state,
                 screening_as_of=(self.screening_as_of.isoformat()
                                  if self.screening_as_of else None),
                 # Governance was never resolved, so none of its fields have an
@@ -475,6 +545,7 @@ class RuntimePipeline:
                              if self.screening_as_of else None),
                 data_integrity=integrity,
             session_state=(session.value if session else None),
+            source_state=source_state,
                 **self._governance_fields(governance),
                 **component_fields,
             )
@@ -516,6 +587,7 @@ class RuntimePipeline:
                              if self.screening_as_of else None),
                 data_integrity=integrity,
             session_state=(session.value if session else None),
+            source_state=source_state,
                 **self._governance_fields(governance),
                 **component_fields,
             )
@@ -554,6 +626,39 @@ class RuntimePipeline:
             as_of=as_of,
             purification_required=instrument.purification_required,
         )
+
+        # SPREAD. Observed quoted spread against the schedule's own spread
+        # component (family E2, wired 2026-08-07). After cost, because the
+        # reference figure IS the resolved schedule's — asking earlier would
+        # mean resolving a second time, and two resolutions on one decision is
+        # R-002's shape.
+        spread_divergence = None
+        if self.spread_monitor is not None:
+            self.spread_monitor.observe(symbol, market_event.get("spread_bps"))
+            modelled = implied_quoted_spread_bps(
+                ((cost.source_values or {}).get("BUY") or {})
+                .get("spread_cost", {}).get("bps"))
+            verdict = self.spread_monitor.check(symbol, modelled)
+            spread_divergence = {
+                "evaluated": verdict.evaluated,
+                "diverged": verdict.diverged,
+                "observed_bps": verdict.mean_observed_bps,
+                "modelled_bps": verdict.modelled_bps,
+                "summary": verdict.summary(),
+            }
+
+        # FEE CHANGES. Announced-but-not-yet-effective schedules, repriced
+        # against this same forecast (family E1, wired 2026-08-07). Reported,
+        # never acted on: demotion is an edge-lifecycle act under §19 and does
+        # not belong to a cost watcher.
+        upcoming_fee_changes = ()
+        if self.fee_change_watch is not None:
+            upcoming_fee_changes = tuple(self.fee_change_watch.assess(
+                instrument_id=instrument.symbol, venue=venue,
+                account_class=self.account_class,
+                size_usd=self.placeholder_notional_usd,
+                as_of=as_of, alpha=alpha,
+                purification_required=instrument.purification_required))
 
         economics = self.economics_engine.evaluate(alpha, cost)
 
@@ -617,7 +722,10 @@ class RuntimePipeline:
                              if self.screening_as_of else None),
             data_integrity=integrity,
             session_state=(session.value if session else None),
+            source_state=source_state,
             decision_phase=phase_reached,
+            spread_divergence=spread_divergence,
+            upcoming_fee_changes=upcoming_fee_changes,
             **self._governance_fields(decision.governance),
             **component_fields,
         )

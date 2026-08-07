@@ -90,6 +90,20 @@ class PipelineResult:
     degradation_state: str | None = None
     degraded_components: tuple[str, ...] = ()
 
+    #: Wired 2026-08-07. All three are `None`/empty unless the pipeline was
+    #: given the corresponding monitor, so a caller that supplies none sees
+    #: exactly what it saw before.
+    #:
+    #: A corporate action deliberately has NO field here: an attributed one
+    #: rides in `data_integrity.detail["corporate_action"]`, because the
+    #: attribution is the ingest gate's verdict on the bar and splitting it
+    #: from the verdict would give a reader two places to look.
+    source_state: str | None = None
+    spread_divergence: dict | None = None
+    #: Announced-but-not-yet-effective cost schedules, priced. Empty is the
+    #: normal case and is not a failure — there is simply nothing announced.
+    upcoming_fee_changes: tuple = ()
+
     # THE BACKTEST DISCLOSURE (open item #48, ruled 2026-08-06). None on every
     # live decision, and set to the run date on a backtest that resolved
     # screening there instead of at the bar date.

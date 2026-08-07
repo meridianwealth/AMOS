@@ -97,10 +97,20 @@ class DataIntegrityGate:
     """
 
     def __init__(self, required_fields=None, stale_bar_multiplier: float = 2.0,
-                 outlier_sigma: float = 6.0):
+                 outlier_sigma: float = 6.0, corporate_actions=None):
         self.required_fields = tuple(required_fields or ())
         self.stale_bar_multiplier = float(stale_bar_multiplier)
         self.outlier_sigma = float(outlier_sigma)
+        # Family A6, wired 2026-08-07. `None` means no register is consulted
+        # and behaviour is exactly as before; the shipped register is empty, so
+        # supplying it changes nothing until an action is registered.
+        #
+        # **This gate is where attribution belongs**, not the pipeline above
+        # it. The plausibility check is the thing that mistakes a split for a
+        # crash, and it is the only object holding the prior price the
+        # attribution needs. A pipeline that second-guessed this verdict
+        # afterwards would be two opinions on one question.
+        self.corporate_actions = corporate_actions
 
         self._last_ts: dict = {}
         self._spacings: dict = defaultdict(lambda: deque(maxlen=WINDOW))
@@ -157,7 +167,7 @@ class DataIntegrityGate:
         reporting "stale" on an event that never carried a timestamp would name
         the wrong fault.
         """
-        run, deferred = [], []
+        run, deferred, notes = [], [], {}
 
         missing = [f for f in self.required_fields if f not in market_event]
         run.append("required_fields")
@@ -189,14 +199,20 @@ class DataIntegrityGate:
             self._advance(symbol, ts)
             return verdict
 
-        verdict = self._check_plausibility(symbol, market_event, run, deferred)
+        verdict = self._check_plausibility(symbol, market_event, run, deferred,
+                                          notes)
         if verdict is not None:
             self._advance(symbol, ts)
             return verdict
 
         self._observe(symbol, ts, market_event)
+        # `notes` carries an ATTRIBUTED corporate action on an otherwise
+        # passing bar. It rides in `detail` rather than in a new field: a
+        # reader already looks there for why a verdict says what it says, and
+        # an attributed split is exactly that — a pass with a reason.
         return DataIntegrityVerdict(ok=True, checks_run=tuple(run),
-                                    checks_deferred=tuple(deferred))
+                                    checks_deferred=tuple(deferred),
+                                    detail=dict(notes))
 
     def _check_staleness(self, symbol, ts, run, deferred):
         """A feed that stopped updating, in the two shapes it actually takes.
@@ -274,7 +290,7 @@ class DataIntegrityGate:
         idx = min(len(ordered) - 1, int(0.9 * len(ordered)))
         return float(ordered[idx])
 
-    def _check_plausibility(self, symbol, market_event, run, deferred):
+    def _check_plausibility(self, symbol, market_event, run, deferred, notes):
         """`outlier_sigma`, against the symbol's own recent history.
 
         Absence of the price field is NOT a fault here — `required_fields` is
@@ -299,6 +315,32 @@ class DataIntegrityGate:
 
         z = abs(value - mean) / sd
         if z > self.outlier_sigma:
+            # Family A6, wired 2026-08-07. Before calling this implausible,
+            # ask whether reference data explains it. A6-1: *"an unadjusted
+            # split looks EXACTLY like a crash to a dip-buying rule"* — and a
+            # gate that cannot tell them apart rejects both, forever, until
+            # somebody notices the data is unadjusted.
+            attribution = self._attribute(symbol, market_event, prices)
+            if attribution is not None and attribution.explained:
+                run.append("corporate_action")
+                notes["corporate_action"] = {
+                    "type": attribution.action.action_type.value,
+                    "expected_price": attribution.expected_price,
+                    "observed_price": attribution.observed_price,
+                    "residual": attribution.residual,
+                    "summary": attribution.summary(),
+                }
+                # Rebase THIS GATE'S OWN history so its scale stays meaningful.
+                # Without it every subsequent bar sits at the new level against
+                # a mean at the old one, and the gate would report an outlier
+                # every day until the window rolled over — an attribution that
+                # fixed one bar and broke the next two hundred.
+                #
+                # It adjusts nothing outside this object: the vendor's series
+                # is untouched, and `corporate_actions` still refuses to
+                # adjust prices for exactly the reason recorded there.
+                self._rebase(symbol, attribution.action)
+                return None
             return DataIntegrityVerdict(
                 ok=False,
                 reason=(f"{PRICE_FIELD}={value} is {z:.1f} sigma from the "
@@ -306,9 +348,59 @@ class DataIntegrityGate:
                         f"{self.outlier_sigma})"),
                 event_kind="PLAUSIBILITY_FAILED",
                 checks_run=tuple(run),
-                detail={"value": value, "mean": mean, "sigma": z},
+                detail={"value": value, "mean": mean, "sigma": z,
+                        # Present and unexplained is a THIRD state and worth
+                        # carrying: an action was in effect and did not
+                        # account for the move, so this is a real move on a
+                        # corporate-action day rather than either alone.
+                        "corporate_action_considered":
+                            (attribution.summary() if attribution
+                             and attribution.action else None)},
             )
         return None
+
+    def _attribute(self, symbol, market_event, prices):
+        """Ask the register whether a corporate action explains this move.
+
+        Returns None when no register is wired, when there is no prior price
+        to compare against, or when the date cannot be read — all of which are
+        "cannot say", never "not explained".
+        """
+        if self.corporate_actions is None or not prices:
+            return None
+        value = market_event.get(PRICE_FIELD)
+        prior = prices[-1]
+        if value is None or prior is None or prior <= 0:
+            return None
+        try:
+            as_of = as_of_date(market_event.get("ts"))
+        except Exception:
+            return None
+        try:
+            return self.corporate_actions.attribute_move(
+                symbol, as_of=as_of, prior_price=prior, observed_price=value)
+        except Exception:
+            # A register that cannot answer must not take the gate down with
+            # it. The unattributed path below still refuses the bar, which is
+            # the safe outcome.
+            return None
+
+    def _rebase(self, symbol, action) -> None:
+        """Restate this gate's price history on the post-action scale.
+
+        Uses the action's own `expected_price`, so a split divides and a
+        dividend subtracts by exactly the transform that explained the bar —
+        there is no second formula to disagree with the first.
+        """
+        history = self._prices.get(symbol)
+        if not history:
+            return
+        rebased = []
+        for price in history:
+            adjusted = action.expected_price(price)
+            rebased.append(price if adjusted is None else adjusted)
+        history.clear()
+        history.extend(rebased)
 
     def _observe(self, symbol, ts, market_event) -> None:
         """What a PASSING event teaches the gate: the price distribution only.
