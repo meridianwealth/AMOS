@@ -8657,3 +8657,67 @@ catch.
 blocking Stage 0 exit). Still not resolved, still external, still cannot be
 self-appointed. **Milestone 14: BLOCKED on TWO items — coverage and ground
 truth** — neither of which is the Sharia authority.
+
+---
+
+## Milestone 14 — addendum 30: addendum 29 restated, consistently with open
+## item #1. Stages and milestones pass; nothing claims conformance.
+Date: 2026-08-07
+Ruled by: **Hussain, 2026-08-07** — *"I wanted the stages and milestone to pass
+without claiming any conformance."*
+
+Suite unchanged at **1318 collected, 1318 passed.** No code changed.
+
+### THE POSITION, IN FULL
+
+**Stages and milestones proceed and may pass. No conformance is claimed at any
+of them.** The Sharia-authority appointment is required at **Stage 3**.
+
+That is open item #1's deferral of 2026-08-05 with its endpoint made explicit.
+#1 already established that work proceeds — *"backtests, KC evaluation, Stage-1
+scenario work, and ... even a full Stage-1 gate run"* — under a mechanically
+disclosed limitation. This entry names when the appointment falls due and adds
+**Stage 0 exit** to what proceeds.
+
+**What stays shut, unchanged and not conditioned on any stage:** G1-CERT,
+purification, any APPROVED eligibility status, and any external
+Sharia-compliance claim. **AMOS is Sharia-SCREENED, not Sharia-compliant.**
+The screened/compliant split ratified 2026-07-30 is untouched.
+
+**No code changes, and none should.** `g1_ready()` returns False while any
+record carries no ruling authority, `register()` raises on an APPROVED claim
+without one, and every production `resolve()` carries the exclusion. That
+machinery does not consult a stage and must not start to: a deferral
+implemented by relaxing a registry check would convert a disclosed limitation
+into a silent one, which is what
+`test_open_item_1_deferral_is_safe_only_while_production_discloses_it` catches.
+
+### WHAT ADDENDUM 29 GOT WRONG
+
+~~*"ARCH-06 §41's stage table still reads Stage 0 ... §41 needs an amendment to
+match, or the two conflict. Outstanding, architecture's."*~~ **Struck.**
+
+There is no conflict to amend. §41 lists a named governance/Sharia authority as
+a Stage-0 exit criterion **so that Stage 0 is not exited on an unbacked
+conformance position.** That purpose is met here by the stronger route: **no
+conformance position is asserted at all**, at any stage before 3, and the
+registry mechanically refuses to let one be asserted. A criterion guarding
+against a claim is satisfied by never making the claim.
+
+Addendum 29 also framed this as a **"governance RELAXATION"** requiring a trail
+of consequent amendments. That framing was wrong in emphasis and generated work
+that does not exist. **Nothing is relaxed**: every gate the appointment guards
+remains shut, and the only thing that moved is the date by which an external
+appointment must exist.
+
+*(Recorded as a correction rather than silently rewritten, per the append-only
+rule. Addendum 29's Part 1 — that #1 never blocked the M14 gate run — stands and
+is unaffected.)*
+
+### STATUS
+
+**Open item #1: DEFERRED TO STAGE 3.** Unresolved, external, not
+self-appointable — and not blocking any stage, milestone or gate before Stage 3.
+
+**Milestone 14: BLOCKED on two items, coverage and ground truth.** Neither is
+the Sharia authority.
