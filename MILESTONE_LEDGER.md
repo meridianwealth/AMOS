@@ -7832,3 +7832,130 @@ Status: **effective N shortfall UNCHANGED at 44.36. Not closable by build.
 Blocked on #58** — whether §46.2's effective-N floor can be applied to this
 estimator at all — which is architecture's, and on the coverage scope decision
 in #19.
+
+---
+
+## Milestone 14 — addendum 22: #58 ruled — a fixed ICC for the criterion, a
+## review for the clustering, and blocking only where something depends on it.
+Date: 2026-08-07
+Ruled by: **Hussain, 2026-08-07** — *"we can have an ICC value set when
+everything is coherent and working fine but then set a threshold on when things
+need to be put on performance review which is where we go in and fix issues"*,
+and on the review's effect: *"it should flag but also monitor if this will cause
+problems in an upcoming milestone or work order step which is then it should
+block"*.
+
+Suite **1273 -> 1292 collected, 1292 passed, 0 failed** (+19). **The ratified
+gate criterion is UNCHANGED** and the gate verdict is unmoved.
+
+### THE RULING, AND WHY IT IS BETTER THAN WHAT WAS OFFERED
+
+Four options were put up. The ruling took none of them and split the problem
+instead: **a fixed ICC for the criterion, and a separate trigger for when the
+suite needs going into.**
+
+That separation is the right one and the options had missed it. §46.2 makes one
+number do two jobs — it is read as a coverage measure while being computed from
+the run's own verdicts. Splitting them gives a criterion that cannot be moved by
+fixing an oracle, and puts the clustering question where it belongs, as an alarm
+that names what to go and fix.
+
+  * **Criterion:** §46.2's own planning ICC of **0.40**, sourced from the
+    section's sizing table (`0.40 | 2.20 | 176 | 44`) and its statement that the
+    register is *"sized to hold 80 effective at ICC 0.40"*. Effective N becomes
+    `nominal / 2.20` — a pure function of coverage, reaching exactly 80.00 at
+    the full 176.
+  * **Review trigger:** any family failing **in its entirety**.
+  * **Review effect:** flags; **blocks** where a family it names is declared as
+    needed by a milestone not yet complete.
+
+**This is a TIGHTENING.** Today's figure falls **44.36 -> 34.55**, and the floor
+becomes unreachable except by scoring all 176 scenarios. It removes a number
+that was going to rise on its own for the wrong reason.
+
+### THE OBVIOUS TRIGGER DOES NOT WORK, AND THAT HAD TO BE CHECKED
+
+The measured ICC was the natural candidate for the review trigger. It cannot
+serve, and the reason is the same defect: on binary verdicts at one run per
+scenario it is effectively **two-valued**.
+
+| arrangement (76 scenarios throughout) | ICC | concentration |
+|---|---|---|
+| 8 failures across 8 families | 0.0000 | 1.00 |
+| **actual — 2 failures in E2** | 0.3096 | **2.00** |
+| 4 failures inside E2 | 1.0000 | 4.00 |
+| 8 failures across 2 whole families | 1.0000 | 4.00 |
+
+It reads 0 whenever failures are spread and 1 whenever a whole family fails —
+a whole-family-failure detector, not a clustering measurement.
+
+**`concentration` = failures / families containing a failure** measures the same
+thing directly and monotonically, with no ANOVA, no rates and no distributional
+assumption. 1.0 is fully spread; 4.0 is whole families going together.
+
+### TWO FIGURES THAT NEEDED NO PROVENANCE BECAUSE NEITHER WAS CHOSEN
+
+**0.40** is §46.2's published sizing basis, cited above. **Whole-family
+failure** is structural: a family that fails entirely has delivered one piece of
+evidence and not four, which is exactly the quantity the design effect models,
+so the sizing that assumed four is void for that family by definition.
+
+**The early-warning tier at concentration >= 2.0 was offered and REJECTED**
+(*"No — structural trigger only"*). It would have fired today on E2, where the
+two real failures are, so it would have earned its keep immediately. It was
+rejected because **2.0 is chosen a priori** and nothing measured supports it
+over 1.8 or 2.5, where every other figure in the rule is sourced. R1 held
+against a threshold that would have looked useful.
+
+### WHAT WAS BUILT, AND THE LINE IT STOPS AT
+
+`adaptive_apex/scenarios/gate_review.py` + **19 tests**, and
+`scripts/extract_milestone_dependencies.py`.
+
+  - **`evaluate_gate`'s criterion is NOT changed.** §46.2 as ratified computes
+    effective N from a measured ICC; changing that is an amendment, not a scorer
+    edit, and writing it first would be taking the decision by implementing it.
+    `scripts/m14_gate_score.py` reports the planning-basis figure and the review
+    **alongside** the ratified figures, under a header saying PROVISIONAL.
+  - **The load-bearing test** asserts the planning basis is a pure function of
+    coverage — that no verdict can reach it — and a second asserts that closing
+    one oracle moves it by exactly nothing.
+  - **The dependency map is NOT hardcoded.** The milestone plan is vault
+    reference and this repo is code; a second copy in a module would drift,
+    which is R-002's shape. It is derived into `artifacts/gate/` instead.
+  - **"Not blocking" and "not known to block" are different states** and report
+    differently. With no declaration supplied a review says **NOT KNOWN**.
+
+### A GAP IN THE PLAN THIS EXPOSED, STATED RATHER THAN PAPERED OVER
+
+Eight milestones declare scenario dependencies in the plan's text — M0, M1, M4,
+M5, M6, M7, M9, M11. **M13 and M14 declare none**, so under this rule no
+clustering review could block the two milestones still open. That is a fact
+about the plan's wording, not a finding that they are independent of the suite,
+and it is why the default is NOT KNOWN rather than a quiet pass.
+
+### A TEST CORRECTED, BY FUNCTION IDENTITY
+
+`test_the_measured_icc_trajectory_has_moved_away_from_that_ceiling` froze the
+trajectory 0.3780 → 0.6882 and asserted it monotone up. **The seventh
+measurement is 0.3096** and the monotonic assertion is now false. Struck in
+place with the reason — the six rising figures tracked failures becoming
+concentrated in one family, and the seventh tracks there being only two failures
+left; **neither tracked clustering**. The test now asserts non-monotonicity and
+guards against a measurement being dropped rather than appended. Collected 4
+before, 4 after; no test lost.
+
+### STATUS
+
+Draft amendment at
+`03-decisions/DRAFT-ARCH06-Amendment-S46-2-effective-n-basis.md`, **unsigned,
+every ratification bracket blank**. A blank bracket means HALT: the planning
+basis does not govern until that block is completed and a dated ledger entry
+records it.
+
+**#58: RULED as to design, BUILT provisionally, awaiting ratification of the
+§46.2 amendment.** The gate remains shut on the per-scenario floor (#56, #57).
+Note the interaction recorded in addendum 21 still stands and is the reason this
+was taken first: closing either of those would move the *measured* figure 44.36
+-> 76.00 for reasons unrelated to coverage. On the planning basis it would move
+by nothing.

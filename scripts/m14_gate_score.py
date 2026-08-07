@@ -29,6 +29,12 @@ REPO_ROOT = Path(__file__).resolve().parent.parent
 sys.path.insert(0, str(REPO_ROOT))
 
 from adaptive_apex.scenarios.apex_impact import _scored_outcomes  # noqa: E402
+from adaptive_apex.scenarios.gate_review import (  # noqa: E402
+    PLANNING_ICC,
+    effective_n_on_planning_basis,
+    review_clustering,
+    verdicts_by_family,
+)
 from adaptive_apex.scenarios.gate_scorer import (  # noqa: E402
     effective_n,
     evaluate_gate,
@@ -102,6 +108,24 @@ def main() -> None:
     mbar = float(np.mean([len(v) for v in fam.values()]))
     e, d = effective_n(g.nominal_n, mbar, PRIOR_ICC)
     print(f"\non the #28 prior ICC={PRIOR_ICC}: DEFF={d:.4f} effective N={e:.2f}")
+
+    # ---------------------------------------------- open item #58, PROVISIONAL
+    # Ruled by Hussain 2026-08-07: a fixed ICC for the criterion, with a review
+    # that flags on clustering and blocks only where an upcoming milestone
+    # depends on what failed. Reported ALONGSIDE the figures above and NOT
+    # substituted for them: §46.2 as ratified computes effective N from a
+    # measured ICC, and changing that is an amendment, not a scorer edit. The
+    # draft is `03-decisions/DRAFT-ARCH06-Amendment-S46-2-effective-n-basis.md`.
+    print("\n--- open item #58, PROVISIONAL — not the ratified criterion ---")
+    planning_e, planning_d = effective_n_on_planning_basis(g.nominal_n, 4.0)
+    print(f"on §46.2's PLANNING ICC={PLANNING_ICC}: DEFF={planning_d:.4f} "
+          f"effective N={planning_e:.2f}  (floor 80)")
+    print(f"  measured basis says {g.effective_n:.2f}; the difference is "
+          f"{g.effective_n - planning_e:+.2f}, and it is")
+    print("  the measured basis that moves when a verdict changes, not this one.")
+
+    review = review_clustering(verdicts_by_family(results))
+    print(f"\nclustering review: {review.summary()}")
 
 
 if __name__ == "__main__":

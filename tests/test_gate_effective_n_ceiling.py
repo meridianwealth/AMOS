@@ -135,12 +135,31 @@ def test_the_measured_icc_trajectory_has_moved_away_from_that_ceiling():
     sizes = _family_sizes()
     nominal, m = sum(sizes.values()), sum(sizes.values()) / len(sizes)
 
-    measured = (0.3780, 0.4987, 0.5870, 0.6002, 0.6179, 0.6882)
-    assert list(measured) == sorted(measured), "the trajectory is monotone up"
+    # **CORRECTED 2026-08-07 (open item #58).** The trajectory REVERSED: the
+    # seventh measurement is 0.3096, below the 0.40 ceiling that the first six
+    # were moving away from.
+    #
+    # ~~`assert list(measured) == sorted(measured), "the trajectory is monotone
+    # up"`~~ — struck, because it is now false, and it was never measuring what
+    # its name said. `scripts/icc_sensitivity.py` shows the estimator reads
+    # 0.0000 whenever failures are spread across families and 1.0000 whenever a
+    # whole family fails, on the SAME 76 scenarios. The six rising figures
+    # tracked failures becoming concentrated in one family; this one tracks
+    # there being only two failures left. Neither tracked clustering.
+    measured = (0.3780, 0.4987, 0.5870, 0.6002, 0.6179, 0.6882, 0.3096)
+    assert list(measured) != sorted(measured), (
+        "the trajectory is no longer monotone — if it has become monotone "
+        "again, a measurement was dropped rather than appended")
 
     ceilings = [effective_n(nominal, m, icc)[0] for icc in measured]
     assert ceilings[0] > MIN_EFFECTIVE_N, (
-        "the FIRST measurement was the only one from which full coverage could "
-        "have reached the floor — 82.47 against 80, and it has fallen ever "
-        "since")
-    assert all(c < MIN_EFFECTIVE_N for c in ceilings[1:])
+        "the FIRST measurement was the only one of the original six from which "
+        "full coverage could have reached the floor — 82.47 against 80")
+    assert all(c < MIN_EFFECTIVE_N for c in ceilings[1:6])
+
+    # The seventh clears the floor at full coverage, which the first six did
+    # not. **This is not good news and must not be read as any.** It is the
+    # same estimator on a suite that has almost stopped failing, and #58 is the
+    # finding that the figure is therefore an artifact of failure placement.
+    assert ceilings[6] > MIN_EFFECTIVE_N
+    assert round(ceilings[6], 2) == 91.25
