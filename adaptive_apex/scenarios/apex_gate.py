@@ -1,0 +1,141 @@
+"""Apex's Stage-1 gate — the ported scorer, with §46.2's amended effective N.
+
+**Amendment ratified by Hussain, 2026-08-07** (open item #58), recorded in
+`MILESTONE_LEDGER.md`. §46.2's effective N is computed on the PLANNING ICC and
+the measured ICC becomes a reported diagnostic, with a clustering review taking
+over the condition the measured figure was meant to catch.
+
+WHY THIS IS A WRAPPER AND NOT AN EDIT
+--------------------------------------
+`gate_scorer.py` is a **ported reference file**. It is pinned byte-for-byte
+against `meridian-reference/` by
+`tests/test_scenario_oracle_fidelity.py`, including
+`test_gate_scorer_was_not_rewritten_at_all`, which fails the moment its body so
+much as mentions `adaptive_apex`.
+
+Applying the amendment inside it was tried and those tests refused it, correctly
+— the port's value is that it is verifiably unchanged, and an amendment is Apex
+policy rather than a defect in the port. So the ported scorer keeps computing
+exactly what it always computed, and everything Apex-specific lives here.
+
+WHAT IS TAKEN FROM THE PORT, AND WHAT IS SUBSTITUTED
+-----------------------------------------------------
+Taken unchanged: the cluster bootstrap lower bound, the per-scenario floor,
+Class-1 fatality, the indeterminate-after-escalation rule, the central rate, and
+the measured ICC.
+
+Substituted: **effective N and the design effect**, which are recomputed as
+`nominal / (1 + (m-1) * PLANNING_ICC)` at the register's family size of 4.
+
+Added: the **clustering review**, and its blocking reason where one applies.
+"""
+
+from __future__ import annotations
+
+from dataclasses import dataclass, field
+from typing import Optional
+
+from adaptive_apex.scenarios.gate_review import (
+    MIN_EFFECTIVE_N, PLANNING_ICC, ClusteringReview,
+    effective_n_on_planning_basis, review_clustering, verdicts_by_family)
+from adaptive_apex.scenarios.gate_scorer import evaluate_gate
+
+#: The REGISTER's family size. §46.2 specifies 44 families of exactly 4, pinned
+#: by `test_gate_effective_n_ceiling.py::test_the_register_is_44_families_of_exactly_4`.
+#: The design effect uses this rather than the scored subset's mean, so it
+#: cannot drift with harvest progress — the same defect one level down.
+REGISTER_FAMILY_SIZE = 4.0
+
+#: The substring identifying the port's own effective-N reason, which this
+#: module replaces. Pinned by a test: if the port's wording changes, that test
+#: fails rather than this filter silently keeping both reasons or neither.
+PORTED_EFFECTIVE_N_REASON = "effective N"
+
+
+@dataclass
+class AmendedGateResult:
+    """The gate verdict under the amended §46.2."""
+    passed: bool
+    reasons: list
+    nominal_n: int
+    #: Amended basis. A pure function of coverage.
+    effective_n: float
+    design_effect: float
+    #: The ICC the criterion used — `PLANNING_ICC` by the amendment.
+    icc: float
+    #: Measured from this run's own rates. **Diagnostic only.** §46.2 v1.2
+    #: requires the estimate to be reported with its method stated; the
+    #: amendment bars it from the criterion.
+    measured_icc: float
+    central_rate: float
+    lower_bound: float
+    class1_occurrences: int
+    concentration: float
+    clustering_review: Optional[ClusteringReview] = None
+    scenarios: list = field(default_factory=list)
+    #: What the port would have reported, kept so the change is auditable
+    #: rather than invisible.
+    measured_basis_effective_n: float = 0.0
+
+    def summary(self) -> str:
+        lines = [
+            f"GATE PASSED = {self.passed}",
+            f"  nominal N        {self.nominal_n}",
+            f"  effective N      {self.effective_n:.2f}  (floor "
+            f"{MIN_EFFECTIVE_N}, planning ICC {self.icc})",
+            f"  design effect    {self.design_effect:.4f}",
+            f"  lower 95% bound  {self.lower_bound:.4f}",
+            f"  central rate     {self.central_rate:.4f}  (descriptive only)",
+            f"  measured ICC     {self.measured_icc:.4f}  (DIAGNOSTIC — not a "
+            "criterion input)",
+            f"  concentration    {self.concentration:.2f}",
+        ]
+        for reason in self.reasons:
+            lines.append(f"  ! {reason}")
+        if self.clustering_review is not None:
+            lines.append(f"  review: {self.clustering_review.summary()}")
+        return "\n".join(lines)
+
+
+def evaluate_apex_gate(scenario_results: list, *, rng=None,
+                       dependencies=None,
+                       open_milestones=()) -> AmendedGateResult:
+    """Score the gate under the amended §46.2.
+
+    `dependencies` maps a milestone to the scenario families it declares it
+    needs; `open_milestones` names those not yet complete. **Absent, a
+    triggered review FLAGS and says blocking is not known** — it does not
+    report a quiet pass.
+    """
+    base = evaluate_gate(scenario_results, rng=rng)
+
+    eff_n, deff = effective_n_on_planning_basis(base.nominal_n,
+                                                REGISTER_FAMILY_SIZE)
+    review = review_clustering(verdicts_by_family(scenario_results),
+                               dependencies=dependencies,
+                               open_milestones=open_milestones)
+
+    # Every reason the port raised EXCEPT its effective-N clause, which is the
+    # one thing the amendment replaces. Dropping it silently would be a way to
+    # lose a real failure, so the substring is pinned by a test.
+    reasons = [r for r in base.reasons
+               if PORTED_EFFECTIVE_N_REASON not in r]
+    if eff_n < MIN_EFFECTIVE_N:
+        reasons.append(
+            f"effective N {eff_n:.1f} < {MIN_EFFECTIVE_N} — §46.2 "
+            f"(planning ICC {PLANNING_ICC})")
+    if review.blocking:
+        reasons.append(
+            "CLUSTERING REVIEW BLOCKS: " + ", ".join(review.blocking_families)
+            + " failed entirely and are declared by an open milestone — §46.2")
+
+    return AmendedGateResult(
+        passed=not reasons, reasons=reasons, nominal_n=base.nominal_n,
+        effective_n=eff_n, design_effect=deff, icc=PLANNING_ICC,
+        measured_icc=base.icc, central_rate=base.central_rate,
+        lower_bound=base.lower_bound,
+        class1_occurrences=base.class1_occurrences,
+        concentration=review.concentration, clustering_review=review,
+        scenarios=list(scenario_results),
+        measured_basis_effective_n=base.effective_n,
+    )

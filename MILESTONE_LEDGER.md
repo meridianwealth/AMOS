@@ -7959,3 +7959,117 @@ Note the interaction recorded in addendum 21 still stands and is the reason this
 was taken first: closing either of those would move the *measured* figure 44.36
 -> 76.00 for reasons unrelated to coverage. On the planning basis it would move
 by nothing.
+
+---
+
+## Milestone 14 — addendum 23: §46.2 amended and RATIFIED — effective N moves to
+## the planning basis, and the gate figure falls 44.36 -> 34.55.
+Date: 2026-08-07
+**Ratified by: Hussain, 2026-08-07** (dated 07/08/2026 on the decision record).
+
+**THIS ENTRY IS THE RECORD OF RATIFICATION.** Per the standing rule the vault
+document is narrative and sourcing detail; this dated, git-tracked entry is what
+makes the amendment govern.
+
+Decision record: `03-decisions/ARCH06-Amendment-S46-2-effective-n-basis.md`
+(renamed from `DRAFT-...` on ratification).
+
+Suite **1292 -> 1307 collected, 1307 passed, 0 failed** (+15).
+
+### WHAT NOW GOVERNS
+
+**§46.2's effective N is computed on the PLANNING ICC of 0.40**, at the
+register's family size of 4, giving a design effect of **2.2000**. Effective N
+is `nominal / 2.2` and nothing else — a pure function of coverage, with no
+verdict as an input.
+
+**The measured ICC remains computed and reported as a DIAGNOSTIC** and is barred
+from the criterion. **A clustering review** is raised when any family fails
+entirely; it flags, and blocks only where a family it names is declared by a
+milestone not yet complete.
+
+### THE GATE FIGURE, BEFORE AND AFTER
+
+```
+GATE PASSED = False
+  PER-SCENARIO FLOOR: 2 scenario(s) below 60% — §46.5
+  effective N 34.5 < 80 — §46.2 (planning ICC 0.4)
+
+nominal N       76
+lower 95% bound 0.9231  (floor 0.75)
+ICC (criterion) 0.4000  — §46.2 PLANNING basis, amended 2026-08-07
+DEFF            2.2000
+effective N     34.55  (floor 80)
+measured ICC    0.3096  DIAGNOSTIC ONLY — not a criterion input (#58)
+concentration   2.00    (1.0 spread, 4.0 whole families)
+```
+
+**Effective N falls 44.36 -> 34.55.** The superseded figure is still printed,
+labelled as superseded, so the change is auditable rather than invisible.
+
+**This is a tightening.** The floor is now unreachable by any route except
+scoring all 176 scenarios, and it can no longer be moved by fixing an oracle.
+
+### THE PORTED SCORER WAS NOT EDITED, AND A GUARD STOPPED THE ATTEMPT
+
+The amendment was first applied inside `scenarios/gate_scorer.py`. **Three tests
+refused it immediately** —
+`test_ported_body_matches_pinned_reference_hash[gate_scorer.py]`,
+`test_ported_body_matches_the_reference_file_itself[gate_scorer.py]`, and
+`test_gate_scorer_was_not_rewritten_at_all`, the last of which fails the moment
+the body so much as mentions `adaptive_apex`.
+
+**The guard was right and was not weakened.** `gate_scorer.py` is a ported
+reference file whose whole value is being verifiably unchanged, and an amendment
+is Apex policy rather than a defect in the port. The edit was reverted in full
+and the amendment now lives in **`scenarios/apex_gate.py`**, which calls the
+port and substitutes only what §46.2 amended:
+
+  - **Taken from the port unchanged:** the cluster bootstrap lower bound, the
+    per-scenario floor, Class-1 fatality, indeterminate-after-escalation, the
+    central rate, and the measured ICC.
+  - **Substituted:** effective N and the design effect.
+  - **Added:** the clustering review and its blocking reason.
+
+A test asserts running the wrapper does not perturb the port's own output.
+
+**One filter needed pinning.** The wrapper drops the port's effective-N reason
+and appends its own; dropping it silently would be a way to lose a real
+failure. `test_the_ported_effective_n_reason_still_matches_the_filter` asserts
+the port raises **exactly one** matching reason, so a change to the reference's
+wording fails loudly rather than the gate reporting the criterion twice or not
+at all.
+
+### `m` IS THE REGISTER'S 4, NOT THE SCORED SUBSET'S MEAN
+
+The scored subset's mean family size is 3.45 and drifts as scenarios are
+harvested. Using it would let the design effect move with harvest progress —
+**the same defect one level down**, and the reason the amendment fixes m at the
+register's specified family size of 4. Pinned by
+`test_the_register_family_size_is_four_and_not_the_scored_mean`.
+
+### THE TWO PROPERTIES #58 EXISTS FOR ARE NOW REGRESSION-GUARDED
+
+  - `test_fixing_one_oracle_cannot_move_effective_n` — two failures in one
+    family and one failure give the **same** effective N, and asserts the port
+    would have disagreed.
+  - `test_effective_n_is_insensitive_to_where_failures_sit` — concentrated and
+    spread failures at equal coverage give the **same** figure, and again that
+    the port would not have.
+
+### WHAT IS NOT CLOSED
+
+**The amendment is explicitly interim.** If **#50** is resolved and the oracles
+gain genuine run-to-run variation, the measured estimator becomes meetable and
+**should be restored deliberately** rather than left superseded by default. That
+is written into the decision record and repeated here because it is the kind of
+condition that gets forgotten once the workaround stops hurting.
+
+**The M13/M14 dependency gap stands.** Neither declares a scenario dependency in
+the milestone plan, so no clustering review could block either milestone still
+open. A fact about the plan's wording, not a finding of independence, and the
+reason `review_clustering` reports NOT KNOWN rather than a quiet pass.
+
+Status: **#58 RATIFIED and IN FORCE.** The gate remains shut on the per-scenario
+floor (#56, #57) and now also on effective N at 34.55 against 80 — which, unlike
+before, will move only when coverage does.
