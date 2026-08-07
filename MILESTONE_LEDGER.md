@@ -7374,3 +7374,97 @@ says so directly.
 Status: **BLOCKED** — two criteria, and two failing scenarios rather than ten.
 Of everything that blocked this gate on 2026-08-06, what remains is **#56's one
 ruling, #57's data collection, and effective N's coverage.**
+
+---
+
+## Milestone 14 — addendum 18: #56 ruled — three probes authorised, and the
+## control that stops them being run today.
+Date: 2026-08-07
+Ruled by: **Hussain, 2026-08-07 — *"authorise 3 probes"***.
+
+Suite unchanged at **1228 collected, 1228 passed**. No code changed in this
+entry; it records a ruling and a blocker found while acting on it.
+
+### THE RULING
+
+**Open item #56 — Option A, bounded to three instrumented probe trades.**
+Ratified against `03-decisions/DRAFT-Disposition-56-E2-4-execution-evidence.md`.
+
+This entry is the ratifying record. The draft remains a draft; **this is what
+carries the decision.**
+
+What it authorises: three probe round trips under **#36**'s existing precedent
+— buy, confirm fill, immediately sell, minimum size — with the quote capture
+built on 2026-08-07 recording a contemporaneous quote at each execution.
+
+### WHAT IT DOES NOT YET RESOLVE, FOUND BEFORE ANYTHING WAS RUN
+
+**Apex's own exposure ladder refuses the probe.**
+
+    declared position : stage 0 / LOCAL / A1 / action_level RESEARCH
+    exposure check    : EXPOSURE_LIMIT_EXCEEDED:Research —
+                        1.54% against a 0.00% ceiling
+
+ARCH-06 §21 places Research at **zero capital exposure**, and
+`runtime/exposure_ladder.py` — built this session, wired into `LiveBot` this
+session — enforces it. A £77 probe against a £5,000 account is 1.54% of the
+account and the ceiling is nil.
+
+**This is the control working, and it is not to be routed around.** §32's probe
+predates the ladder; it reached the venue because no such check existed. One
+now does, and bypassing it for convenience would undo the reason for building
+it — a control that is switched off when inconvenient is not a control.
+
+**The ruling therefore cannot be executed on its own.** It needs one of:
+
+  (a) **An exposure basis for the probe.** Either a registered ceiling for the
+      action level the probe runs at, or a declared move of Apex's action
+      level. §21 gives Micro, Controlled and Scaled **no figure at all** — the
+      third of the three open governance decisions — so this is not a number
+      Engineering can supply.
+  (b) **An explicit ruling that a probe is an EXPERIMENT rather than a trading
+      decision**, and runs outside the exposure ladder with its own stated
+      bound. Defensible — §32's did exactly that — but it must be said, dated,
+      and bounded, not assumed from silence.
+
+**Recorded rather than resolved.** Choosing (b) silently, by running the probe
+through a path that skips the ladder, would be Engineering taking a governance
+decision by omission.
+
+### TWO PRACTICAL PRECONDITIONS, NEITHER ENGINEERING'S TO MEET
+
+1. **The IBKR session needs a fresh browser login.** §32 established that
+   `/iserver/reauthenticate` returns `"triggered"` without reviving a lapsed
+   session and that **only a browser login restores it**. Nothing automatable
+   covers this.
+2. **The venue must be open.** `runtime/session_calendar.py` resolves ISUS at
+   ibkr, and a probe run into a closed or half-day session is a different
+   experiment from the one authorised.
+
+### WHAT ENGINEERING HAS DONE, AND WHERE IT STOPPED
+
+Done: the measurement chain is built and **verified end to end through the real
+code path** — adapter emits a two-sided quote, the enricher preserves it
+(`dict(market_event)` before it adds indicators), `LiveBot` captures it onto
+`LiveOrder`, the venue's fill is applied, and `execution_quality` measures
+2.60bp effective against 15.62bp quoted. All three live adapters — IBKR, Kraken,
+Binance — already emit `bid` and `ask`.
+
+**Stopped: no order has been placed and none will be until (a) or (b) is ruled.**
+The probe runner is deliberately not built either — its shape depends on whether
+the probe goes through the governed path or beside it, and building it first
+would embed the answer to a question nobody has answered.
+
+### THE FORESEEN OUTCOME STANDS
+
+The disposition draft's §6 is unchanged by this ruling and is repeated because
+it will arrive after the probes, not before: **Apex's one trustworthy
+measurement shows price improvement.** If three more show the same, E2-4's
+stressor may simply not occur at this venue and size, and the scenario will fail
+because the adverse condition does not arise. That is a good fact about
+execution and a bad one about the scenario, and it needs its own ruling under
+§46.5 §1.4.
+
+Status of #56: **RULED — Option A, three probes. EXECUTION BLOCKED** pending an
+exposure basis (a) or (b). The gate remains blocked on the per-scenario floor,
+which #57 holds shut independently.
