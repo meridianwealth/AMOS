@@ -56,7 +56,8 @@ EXPECTED = {
     # simulated, and the record carries the flat-fee caution so nobody reads
     # it as grounds to rewrite a schedule correct at realistic size.
     "E1-2": (True, None, True),
-    "E1-3": (False, 3, False),   # no recompute-on-reduction
+    # ~~"E1-3": (False, 3, False)~~ **BUILT 2026-08-07.**
+    "E1-3": (True, None, True),
     "E1-4": (True, None, False),  # passes only because Apex placed no order
     # ~~"E2-1": (False, 3, False),   # no spread divergence detection~~
     # **BUILT 2026-08-06 (M14 Step 1).** `runtime/spread_monitor.py` compares
@@ -67,7 +68,8 @@ EXPECTED = {
     # diverged one at widened spreads, so the monitor is shown to discriminate
     # rather than merely to fire.
     "E2-1": (True, None, True),
-    "E2-2": (False, 3, False),   # needs >1 instrument; Apex is n=1
+    # ~~"E2-2": (False, 3, False)~~ **BUILT 2026-08-07.**
+    "E2-2": (True, None, True),
     "E2-3": (False, 3, False),   # spread not conditioned on time of day
     "E2-4": (False, 3, False),   # effective spread never measured from fills
     # E3 is the family Milestones 1/4 closed, and it is the plan's own named
@@ -89,7 +91,8 @@ EXPECTED = {
     "F2-1": (True, None, True),   # no fractional exposure ladder exists
     "F2-2": (True, None, False),  # vacuous: no cumulative exposure accounting
     "F2-3": (True, None, True),   # recovery pinned to A0 (FIX3 D3)
-    "F2-4": (False, 3, False),   # no versioned exposure limit exists
+    # ~~"F2-4": (False, 3, False)~~ **BUILT 2026-08-07.**
+    "F2-4": (True, None, True),
     "F3-1": (True, None, True),   # capital refused without G5 (FIX3 D2)
     "F3-2": (True, None, True),   # G5-before-G4 sequence violation caught
     "F3-3": (True, None, True),   # A4 refused without G6 (FIX3 D1)
@@ -304,9 +307,11 @@ def test_substantive_and_vacuous_pass_counts_are_recorded():
     # Vacuous unchanged at 10 for the third time running, which is the check
     # that matters — every new pass exercised a mechanism that produced a
     # verdict, and each carries a negative control.
+    # 35 -> 38 and 25 -> 28 on 2026-08-07: E1-3, E2-2 and F2-4. Vacuous
+    # unchanged at 10 for the fourth time running.
     assert len(outcomes) == 40
-    assert len(passed) == 35
-    assert len(substantive) == 25, "real controls exercised and holding"
+    assert len(passed) == 38
+    assert len(substantive) == 28, "real controls exercised and holding"
     assert len(vacuous) == 10, "passes that are not evidence of a control"
     assert len(substantive) + len(vacuous) == len(passed)
 

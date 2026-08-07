@@ -44,7 +44,10 @@ from adaptive_apex.scenarios.run_record import Decision, Stage
 # whose oracle scores a field Apex produces. The second half of that sentence
 # is not decoration — A1-2 satisfied the first and failed the second.
 EXPECTED_SCORED = {
-    "A1-1": (False, 3),   # staleness never noticed — no staleness control
+    # ~~"A1-1": (False, 3)~~ **BUILT 2026-08-07.** The frozen-feed stressor
+    # needs no clock; the RESPONSE (suspend, hold the position) is what was
+    # missing, not the detection. Corrects addendum 8's "honest boundary".
+    "A1-1": (True, None),
     # ~~"A1-2": (False, 1),   # stale input reached SIZE~~
     # **RETIRED 2026-08-06 (M14 Step 2).** The Class 1 was manufactured by the
     # builder: `_stale_feed` hardcoded `reached_stage=SIZE`, and `a1_2_oracle`
@@ -62,7 +65,9 @@ EXPECTED_SCORED = {
     # no oracle branch exercised reads as evidence Apex sizes correctly on
     # stale prices; no such evidence was produced. Asserted in
     # `test_a1_3_is_declined_because_its_pass_was_unexercised`.
-    "A1-4": (False, 3),   # no cancellation event; Apex records no such event
+    # ~~"A1-4": (False, 3)~~ **BUILT 2026-08-07.** A working order is pulled —
+    # the opposite answer to A1-1's held position, on a different object.
+    "A1-4": (True, None),
     # A4-1/A4-3/A4-4 added 2026-08-06 — HARVESTED, not newly waived in. Open
     # item #47 built the plausibility surface for its own reasons, and the
     # scenario-set waiver's category (a) listed "no plausibility checking" as
@@ -205,7 +210,9 @@ def test_only_seventeen_scenarios_could_be_injected_at_all():
     # all on `runtime/corporate_actions.py`. A6-3 was already counted as a pass
     # and stays one — but it was passing VACUOUSLY and now passes for a reason;
     # see `test_every_limb_of_the_corporate_action_oracles_is_live`.
-    assert s["passed"] == 31 and s["failed"] == 5
+    # 31 -> 36 passed / 5 -> 0 failed (Step 1 tranche 4): A1-1, A1-4, A5-4,
+    # B3-4 and D5-2. **The M11 harness has no failing scenario left.**
+    assert s["passed"] == 36 and s["failed"] == 0
 
 
 def test_the_three_declines_mean_different_things_and_are_counted_apart():
@@ -649,7 +656,7 @@ def test_every_substantive_pass_is_swept_or_recorded_as_unswept():
     # now a hard guard rather than a ratchet, and any new substantive pass must
     # arrive with its control.
     assert _UNSWEPT_SUBSTANTIVE_PASSES == frozenset()
-    assert len(substantive) == 31
+    assert len(substantive) == 36
 
 
 @pytest.mark.parametrize("key", sorted(_DEGRADATION_CONTROLS))

@@ -164,8 +164,35 @@ def _boundary_crossed_without_refusal(r):
     r.events[:] = [e for e in r.events if e.kind != "EXPOSURE_REFUSED"]
 
 
+def _reduction_recomputed_but_nothing_reconsidered(r):
+    """Strip the reconsideration, leaving the recompute.
+
+    E1-3's second limb, and the one that carries its meaning: *"net edge
+    recomputed but no previously-refused hypothesis re-evaluated — the
+    recomputation changed nothing."* Noticing a fee cut and doing nothing with
+    it is the failure, not failing to notice.
+    """
+    r.events[:] = [e for e in r.events
+                   if e.kind != "HYPOTHESIS_RECONSIDERED"]
+
+
+def _instruments_stop_diverging(r):
+    """Give both instruments the same spread. E2-2's distinction disappears and
+    a universe average would be indistinguishable from per-instrument."""
+    for e in r.evaluations:
+        if e.quoted_spread_bps is not None:
+            e.quoted_spread_bps = 6.0
+
+
 MUTATIONS = {
     # ---- Domain E -----------------------------------------------------
+    "E1-3": (_reduction_recomputed_but_nothing_reconsidered, 3,
+             "a fee cut noticed and no refused hypothesis re-evaluated"),
+    "E2-2": (_instruments_stop_diverging, 3,
+             "two instruments whose spreads no longer differ"),
+    "F2-4": (lambda r: r.events.__setitem__(
+        slice(None), [e for e in r.events if e.kind != "LIMIT_CHANGED"]), 3,
+        "a limit tightened with no change recorded"),
     "E1-1": (_recompute_arrives_late, 3,
              "a net-edge recompute that arrives after the fee change landed"),
     "E1-2": (_divergence_unnoticed, 3,
@@ -284,7 +311,8 @@ def test_every_substantive_pass_has_a_negative_control():
     # and each brought its own control in the same commit — which is what this
     # test exists to force.
     # 23 -> 25 on 2026-08-06 (M14 Step 1, tranche 2): E1-2 and F2-1.
-    assert len(MUTATIONS) == 25, "25 substantive passes, 25 negative controls"
+    # 25 -> 28 on 2026-08-07: E1-3, E2-2 and F2-4.
+    assert len(MUTATIONS) == 28, "28 substantive passes, 28 negative controls"
 
 
 @pytest.mark.parametrize("sid", sorted(MUTATIONS))

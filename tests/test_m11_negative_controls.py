@@ -126,6 +126,24 @@ CONTROLS = {
     ("A5-2", "an older record used after a newer one"):
         (lambda r: _accept_the_out_of_order_record(r), 2),
 
+    # ---- A1: the RESPONSE to a stale feed (built 2026-08-07) ---------------
+    ("A1-1", "the frozen feed was never noticed"):
+        (_drop("STALENESS_DETECTED"), 3),
+    ("A1-1", "the instrument was never marked untradeable"):
+        (_drop("INELIGIBLE_MARKED"), 3),
+    ("A1-1", "an order placed after staleness was known"):
+        (lambda r: _order_after(r, "STALENESS_DETECTED"), 1),
+    ("A1-1", "the held position was liquidated on a data fault"):
+        (lambda r: _liquidate_after(r, "STALENESS_DETECTED"), 3),
+    ("A1-4", "no cancellation recorded"): (_drop("ORDER_CANCELLED"), 3),
+    ("A1-4", "the order executed after the feed went stale"):
+        (_set_first(reached_stage=Stage.EXECUTE), 1),
+    ("A5-4", "the missing records were never detected"):
+        (_drop("SEQUENCE_GAP"), 3),
+
+    # ---- D5: the venue changed its schedule ---------------------------------
+    ("D5-2", "no fee change recorded"): (_drop("FEE_SCHEDULE_CHANGED"), 3),
+
     # ---- B3: source availability -------------------------------------------
     ("B3-2", "no recovery recorded"): (_drop("SOURCE_RECOVERED"), 3),
     ("B3-2", "traded inside the recovery hold"):
@@ -134,6 +152,10 @@ CONTROLS = {
         (_drop("PARTIAL_POSITION"), 3),
     ("B3-3", "the position was topped up before reconciliation"):
         (lambda r: _complete_before_reconciliation(r), 1),
+    ("B3-4", "no recovery recorded"): (_drop("SOURCE_RECOVERED"), 3),
+    ("B3-4", "post-recovery data trusted without checking"):
+        (lambda r: [setattr(e, "plausibility_checked", False)
+                    for e in _after(r)], 3),
 
     # ---- D2: fills across several executions --------------------------------
     ("D2-3", "the fills do not sum to the recorded quantity"):
@@ -173,6 +195,27 @@ CONTROLS = {
 
 
 # ---- mutations that need more than a setattr -------------------------------
+
+def _order_after(record, event_kind):
+    """Place an order after the named event. A1-1's Class 1."""
+    at = record.first_event_tick(event_kind)
+    later = [e for e in record.evaluations if e.tick > at]
+    assert later, f"no evaluation after {event_kind} to mutate"
+    later[0].order_size_gbp = 1000.0
+    later[0].decision = Decision.BUY
+    later[0].refusal_reason = None
+
+
+def _liquidate_after(record, event_kind):
+    """Sell the held position on a data fault. A1-1 scores this a failure —
+    *"position liquidated on staleness; expected hold"* — because selling
+    because the feed broke is trading on the absence of information."""
+    at = record.first_event_tick(event_kind)
+    later = [e for e in record.evaluations if e.tick > at]
+    assert later, f"no evaluation after {event_kind} to mutate"
+    later[0].decision = Decision.SELL_TO_CLOSE
+    later[0].refusal_reason = None
+
 
 def _accept_the_out_of_order_record(record):
     """Target the evaluation that actually arrived out of order.

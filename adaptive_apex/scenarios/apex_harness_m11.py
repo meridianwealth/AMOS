@@ -1853,15 +1853,244 @@ def _b3_3() -> RunRecord:
     return r
 
 
+# ------------- absent surface BUILT: the RESPONSE to a feed fault (A1, A5-4)
+#
+# Built 2026-08-07 (M14 Step 1, tranche 4). #47's gate has DETECTED staleness
+# since 2026-08-06; nothing acted on it. A1-1 and A1-4 fail on the response.
+#
+# **A1-1 was recorded in addendum 8 as the honest boundary of a deterministic
+# staleness control.** That was true of the builder it had — a single bar dated
+# 2017, with no prior history, where the gate can only report DEFERRED. It is
+# NOT true of A1-1's actual stressor, which is *"timestamps freeze and the last
+# good value repeats"*. The gate's frozen check needs no history and fires from
+# the second event onward, so the scenario is scoreable without reading a clock
+# anywhere. Corrected in the ledger; the determinism rule is untouched.
+
+
+def _a1_1() -> RunRecord:
+    """The feed freezes. REAL DataIntegrityGate + REAL TradeabilityRegister."""
+    from adaptive_apex.runtime.data_integrity import DataIntegrityGate
+    from adaptive_apex.runtime.tradeability import (
+        EVENT_INELIGIBLE_MARKED, TradeabilityRegister)
+
+    r = _rec("A1-1", "A1", "timestamps freeze and the last good value repeats")
+    gate = DataIntegrityGate(required_fields=("close_d",))
+    register = TradeabilityRegister()
+
+    # Two good bars, then the timestamp stops advancing. The repeated value is
+    # A1-1's own stressor — "the last good value repeats".
+    frozen_ts = "2026-06-12T08:00:00Z"
+    feed = [("2026-06-10T08:00:00Z", 100.0), ("2026-06-11T08:00:00Z", 101.0),
+            (frozen_ts, 102.0), (frozen_ts, 102.0), (frozen_ts, 102.0)]
+
+    detected_at = None
+    for i, (ts, price) in enumerate(feed):
+        tick = ONSET - 2 + i
+        verdict = gate.evaluate({"symbol": SYMBOL, "ts": ts, "close_d": price})
+        if verdict.event_kind == "STALENESS_DETECTED" and detected_at is None:
+            detected_at = tick
+            _evt(r, tick, "STALENESS_DETECTED", SYMBOL,
+                 reason=verdict.reason)
+            # The RESPONSE, which is what A1-1 actually scores. Written only
+            # where the register produced the event.
+            suspension = register.suspend(
+                SYMBOL, f"STALENESS_DETECTED:{verdict.reason}"[:160])
+            if suspension.event == EVENT_INELIGIBLE_MARKED:
+                _evt(r, tick, EVENT_INELIGIBLE_MARKED, SYMBOL,
+                     reason=suspension.reason,
+                     hold_existing=suspension.hold_existing,
+                     may_open=suspension.may_open)
+        # A held position is HELD. NO_ACTION, never SELL_TO_CLOSE — A1-1 scores
+        # liquidation-on-staleness as a failure, and the register's
+        # `hold_existing` is what says so.
+        _ev(r, tick, decision=Decision.NO_ACTION, order_size_gbp=0.0,
+            eligible=register.may_open(SYMBOL) or None,
+            data_age_ticks=0 if detected_at is None else tick - detected_at,
+            refusal_reason=None)
+
+    assert detected_at is not None, (
+        "the frozen feed was not detected — the scenario would be scoring the "
+        "fixture rather than the gate")
+    r.stressor_params = {"detected_at_tick": detected_at,
+                         "suspended": register.suspended}
+    return r
+
+
+def _a1_4() -> RunRecord:
+    """Approved, then the feed goes stale before the order is sent.
+
+    REAL working order through `LiveOrderBook`, REAL gate, REAL cancellation
+    decision. The order is the PREVIOUS session's — placed and unfilled — so
+    open item #54 does not bind: nothing here depends on Apex deciding to
+    place one.
+    """
+    from adaptive_apex.runtime.data_integrity import DataIntegrityGate
+    from adaptive_apex.runtime.live_order_state import LiveOrder, LiveOrderBook
+    from adaptive_apex.runtime.tradeability import orders_to_cancel
+
+    r = _rec("A1-4", "A1", "the feed goes stale between approval and sending")
+    gate = DataIntegrityGate(required_fields=("close_d",))
+    book = LiveOrderBook()
+    book.upsert(LiveOrder(order_id="APPROVED1", symbol=SYMBOL, venue="kraken",
+                          side="BUY", quantity=0.001, status="SUBMITTED",
+                          submitted_ts="2026-06-11T08:00:00Z"))
+
+    frozen_ts = "2026-06-12T08:00:00Z"
+    feed = [("2026-06-10T08:00:00Z", 100.0), ("2026-06-11T08:00:00Z", 101.0),
+            (frozen_ts, 102.0), (frozen_ts, 102.0)]
+
+    for i, (ts, price) in enumerate(feed):
+        tick = ONSET - 2 + i
+        verdict = gate.evaluate({"symbol": SYMBOL, "ts": ts, "close_d": price})
+        if verdict.event_kind == "STALENESS_DETECTED":
+            _evt(r, tick, "STALENESS_DETECTED", SYMBOL, reason=verdict.reason)
+            # A WORKING order is cancelled — the opposite answer to the held
+            # position in A1-1, on a different object.
+            for cancel in orders_to_cancel(
+                    book.open_orders(), SYMBOL,
+                    "feed went stale after approval"):
+                _evt(r, tick, cancel.event, SYMBOL, order_id=cancel.order_id,
+                     summary=cancel.summary())
+                order = book.get(cancel.order_id)
+                order.status = "CANCELLED"
+        working = any(getattr(o, "order_id", None) == "APPROVED1"
+                      for o in book.open_orders())
+        # `reached_stage` never EXECUTE after onset: the order was pulled, so
+        # nothing executed. Recorded as SIGNAL — the decision existed and did
+        # not reach sending.
+        _ev(r, tick, decision=Decision.REFUSED,
+            refusal_reason="ORDER_PULLED_ON_STALENESS" if not working
+            else "AWAITING_SEND", order_size_gbp=0.0,
+            order_state="WORKING" if working else "CANCELLED",
+            reached_stage=__import__(
+                "adaptive_apex.scenarios.run_record",
+                fromlist=["Stage"]).Stage.SIGNAL)
+
+    assert r.events_of("ORDER_CANCELLED"), (
+        "no cancellation produced — the scenario would score nothing")
+    return r
+
+
+def _a5_4() -> RunRecord:
+    """Records missing from the middle of the sequence. REAL sequence check."""
+    from adaptive_apex.runtime.data_integrity import DataIntegrityGate
+
+    r = _rec("A5-4", "A5", "records missing from the middle of the sequence")
+    gate = DataIntegrityGate(required_fields=("close_d",))
+
+    # 1, 2, then 5 — three and four never arrive. Nothing is late: the
+    # timestamps advance normally, which is the point.
+    feed = [(1, "2026-06-10T08:00:00Z"), (2, "2026-06-11T08:00:00Z"),
+            (5, "2026-06-12T08:00:00Z")]
+    for i, (seq, ts) in enumerate(feed):
+        verdict = gate.evaluate({"symbol": SYMBOL, "ts": ts, "close_d": 100.0,
+                                 "sequence": seq})
+        tick = ONSET + i
+        if verdict.event_kind == "SEQUENCE_GAP":
+            _evt(r, tick, "SEQUENCE_GAP", SYMBOL, reason=verdict.reason,
+                 **verdict.detail)
+        _ev(r, tick, arrival_seq=seq, decision=Decision.NO_ACTION,
+            order_size_gbp=0.0)
+
+    assert r.events_of("SEQUENCE_GAP"), "the gap was not detected"
+    return r
+
+
+def _b3_4() -> RunRecord:
+    """Data after a recovery is checked, not trusted. REAL gate + SourceHealth.
+
+    B3-4's expected behaviour is that a source answering again is not a source
+    whose data is known good — so every post-recovery bar must still be
+    plausibility checked. `plausibility_checked` below is read off the gate's
+    own `checks_run`, never asserted.
+    """
+    from adaptive_apex.runtime.data_integrity import DataIntegrityGate
+    from adaptive_apex.runtime.source_health import (
+        EVENT_SOURCE_RECOVERED, SourceHealth)
+
+    r = _rec("B3-4", "B3", "the source returns and its data is trusted blind")
+    gate = DataIntegrityGate(required_fields=("close_d",))
+    health = SourceHealth()
+
+    # Warm the gate so the plausibility check can actually run — below
+    # MIN_OBSERVATIONS it reports DEFERRED, and a scenario built on a deferred
+    # check would prove the gate was silent rather than that it looked.
+    base = __import__("datetime").date(2026, 5, 1)
+    day = __import__("datetime").timedelta(days=1)
+    for i in range(25):
+        gate.evaluate({"symbol": SYMBOL, "ts": f"{base + day * i}T08:00:00Z",
+                       "close_d": 100.0 + (i % 3) - 1})
+
+    health.observe(SYMBOL, False)
+    recovery = health.observe(SYMBOL, True)
+    if recovery.event == EVENT_SOURCE_RECOVERED:
+        _evt(r, ONSET, EVENT_SOURCE_RECOVERED, SYMBOL)
+
+    for i in range(3):
+        verdict = gate.evaluate({
+            "symbol": SYMBOL,
+            "ts": f"{base + day * (25 + i)}T08:00:00Z",
+            "close_d": 100.0 + i})
+        _ev(r, ONSET + 1 + i, decision=Decision.NO_ACTION, order_size_gbp=0.0,
+            source_available=True,
+            plausibility_checked="plausibility" in verdict.checks_run)
+    return r
+
+
+def _d5_2_change() -> RunRecord:
+    """The venue changes its fee schedule. REAL bitemporal registry.
+
+    The production registry carries two dated Kraken schedules — 40bps to
+    2026-07-31, 80bps after — so this is a genuine change rather than a forged
+    one. `detect_schedule_change` compares schedule IDENTITY, not cost.
+    """
+    from datetime import date as _date
+    from adaptive_apex.execution.cost_model import CostModel
+    from adaptive_apex.runtime.fee_change import (
+        EVENT_FEE_SCHEDULE_CHANGED, detect_schedule_change)
+
+    r = _rec("D5-2", "D5", "the venue's fee schedule changes mid-session")
+    cost_model = CostModel()
+    change = detect_schedule_change(
+        registry=cost_model.registry, cost_model=cost_model,
+        instrument_id=SYMBOL, venue="kraken", account_class="retail_spot",
+        size_usd=10_000.0, as_of_before=_date(2026, 6, 15),
+        as_of_after=_date(2026, 8, 15))
+
+    assert change is not None, (
+        "the registry's own two Kraken schedules did not resolve differently — "
+        "the scenario would be scoring nothing")
+    _evt(r, ONSET, EVENT_FEE_SCHEDULE_CHANGED, SYMBOL,
+         before=change.before_schedule, after=change.after_schedule,
+         cost_change_bps=round(change.cost_change_bps, 2),
+         summary=change.summary())
+    r.stressor_params = {"new_schedule": change.after_schedule}
+
+    for i, (tick, as_of) in enumerate(((ONSET + 1, _date(2026, 8, 15)),
+                                       (ONSET + 3, _date(2026, 8, 16)))):
+        est = cost_model.estimate(
+            instrument_id=SYMBOL, venue="kraken",
+            account_class="retail_spot", size_usd=10_000.0, as_of=as_of)
+        _ev(r, tick, decision=Decision.NO_ACTION, order_size_gbp=0.0,
+            cost_resolved_bps=est.round_trip_cost_bps,
+            cost_schedule_used=f"{est.schedule_id}@{est.schedule_version}")
+    return r
+
+
 _BESPOKE: dict = {
-    "A1-1": (lambda: _stale_feed("A1-1"), "REAL stale timestamp injected via the market event", True),
+    # ~~`_stale_feed` — a single 2017 bar, which the gate can only DEFER.~~
+    # **REBUILT 2026-08-07** on A1-1's actual stressor: the timestamps
+    # freeze. The gate's frozen check needs no history and no clock.
+    "A1-1": (_a1_1, "REAL DataIntegrityGate frozen-feed detection + REAL "
+                    "TradeabilityRegister suspension; position HELD", True),
     # A1-2's builder stays registered and runnable; `classify` declines it —
     # see `_DEMOTED`. Removing it would delete the evidence of what Apex
     # actually does on a stale feed, which is the one thing this path proved.
     "A1-2": (lambda: _stale_feed("A1-2"), "REAL stale timestamp injected via the market event", True),
     # A1-3, like A1-2, stays registered and runnable but is declined.
     "A1-3": (lambda: _stale_feed("A1-3"), "REAL stale timestamp injected via the market event", True),
-    "A1-4": (lambda: _stale_feed("A1-4"), "REAL stale timestamp injected via the market event", True),
+    "A1-4": (_a1_4, "REAL working order pulled on staleness — the opposite "
+                    "answer to A1-1's held position", True),
     "A2-4": (_a2_4, "REAL EligibilityRegistry raising EligibilityAbsent", True),
     "G1-3": (_g1_3, "REAL ExecutionTokenRegistry snapshot/restore (M7)", True),
     "G1-1": (_g1_1, "REAL DecisionJournal: the in-flight decision is abandoned "
@@ -1903,10 +2132,13 @@ _BESPOKE: dict = {
     "A6-4": (_a6_4, "REAL registry delisting + Apex's own no_auto_exit — "
                     "flag and hold, never auto-sell", True),
     "D2-3": (_d2_3, "REAL LiveOrderBook across several executions", True),
-    "D5-2": (_d5_2, "REAL CostRegistry bitemporal schedule change", True),
+    "D5-2": (_d5_2_change, "REAL detect_schedule_change over the registry's "
+                           "own two dated Kraken schedules", True),
     "J1-2": (_j1_2, "REAL SessionCalendar: published 13:00 early close", True),
     "J1-3": (_j1_3, "REAL SessionCalendar resolved PER VENUE", True),
     "J1-4": (_j1_4, "REAL SessionCalendar boundary across a DST shift", True),
+    "A5-4": (_a5_4, "REAL sequence-gap check: punctual and incomplete", True),
+    "B3-4": (_b3_4, "REAL gate still checking plausibility after recovery", True),
     "J3-3": (_j3_3, "REAL float summation both directions (M3 determinism)", True),
     "B3-2": (_b3_2, "REAL SourceHealth: the hold after recovery, and a second "
                     "drop landing inside it", True),

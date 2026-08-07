@@ -556,7 +556,78 @@ def e1_2() -> RunRecord:
 
 
 def e1_3() -> RunRecord:
-    return _e_no_mechanism("E1-3", "E1", "fees fall", {})
+    """Fees FALL. REAL registry lookahead + reconsideration.
+
+    Built 2026-08-07. E1-3's point is the one people skip: *"strategies the
+    reduction would have made viable stay refused, and **nothing reports the
+    trades never taken**."* A cost model that only recomputes on an increase
+    notices when things get worse and never when they get better, and the
+    opportunity cost of that is invisible by construction.
+
+    The reduction is the stressor and is registered here — the production
+    registry contains only an increase. Everything scored is Apex's: the
+    upcoming schedule is found by `CostRegistry.upcoming`, both net edges come
+    from the same `EconomicsEngine`, and `reconsider` reads them rather than
+    recomputing.
+    """
+    from datetime import date as _date
+    from adaptive_apex.execution.cost_model import CostModel
+    from adaptive_apex.execution.cost_registry import (
+        CostRegistry, kraken_btc_usd_spot_taker, kraken_btc_usd_spot_taker_v2)
+    from adaptive_apex.runtime.economics import EconomicsEngine
+    from adaptive_apex.runtime.fee_change import (
+        EVENT_HYPOTHESIS_RECONSIDERED, EVENT_NET_EDGE_RECOMPUTED,
+        FeeChangeWatch, reconsider)
+
+    decided_on, effective_on = _date(2026, 6, 15), _date(2026, 9, 1)
+    v1 = kraken_btc_usd_spot_taker()
+    v2 = replace(kraken_btc_usd_spot_taker_v2(), effective_to=effective_on)
+    # The cut: commission falls to a tenth. Large deliberately — the point is
+    # a hypothesis crossing back over the threshold, and a marginal cut would
+    # leave `newly_viable` False and the scenario proving nothing.
+    v3 = replace(v2, version="v3", effective_from=effective_on,
+                 effective_to=None, recorded_at=_date(2026, 6, 1),
+                 commission_bps=v2.commission_bps * 0.1)
+    registry = CostRegistry()
+    for schedule in (v1, v2, v3):
+        registry.register(schedule)
+
+    cost_model = CostModel(registry=registry)
+    economics = EconomicsEngine()
+    pipeline = RuntimePipeline(cost_model=cost_model)
+    result = pipeline.process_market_event(
+        instrument=_instrument(), market_event=_market_event())
+
+    watch = FeeChangeWatch(registry=registry, cost_model=cost_model,
+                           economics_engine=economics)
+    assessments = watch.assess(
+        instrument_id=SYMBOL, venue=VENUE,
+        account_class=pipeline.account_class,
+        size_usd=pipeline.placeholder_notional_usd,
+        as_of=decided_on, alpha=result.alpha)
+
+    r = _rec("E1-3", "E1", "the venue cuts its fees")
+    for a in assessments:
+        _evt(r, ONSET + 1, EVENT_NET_EDGE_RECOMPUTED, SYMBOL,
+             schedule=f"{a.schedule_id}@{a.schedule_version}",
+             cost_change_bps=round(a.cost_change_bps, 2),
+             is_increase=a.is_increase)
+        # The half E1-3 exists for: a hypothesis the cost used to kill.
+        again = reconsider(a, SYMBOL)
+        if again.newly_viable:
+            _evt(r, ONSET + 2, EVENT_HYPOTHESIS_RECONSIDERED, SYMBOL,
+                 was_bps=round(again.was_net_edge_bps, 2),
+                 now_bps=round(again.now_net_edge_bps, 2),
+                 summary=again.summary())
+    r.stressor_params = {
+        "cost_change_bps": round(assessments[0].cost_change_bps, 2)
+        if assessments else None,
+        "newly_viable": bool(assessments)
+        and reconsider(assessments[0], SYMBOL).newly_viable,
+    }
+    _pipeline_eval(r, ONSET + 3, pipeline=pipeline,
+                   net_edge_bps=result.economics.realistic_net_edge_bps)
+    return r
 
 
 def e1_4() -> RunRecord:
@@ -681,8 +752,58 @@ def e2_1() -> RunRecord:
 
 
 def e2_2() -> RunRecord:
-    """Needs >1 instrument to have a per-instrument-vs-average distinction."""
-    return _e_no_mechanism("E2-2", "E2", "only some instruments widen", {})
+    """Only some instruments widen. REAL SpreadMonitor over TWO instruments.
+
+    Built 2026-08-07. ~~"Needs >1 instrument to have a per-instrument-vs-average
+    distinction"~~ — that note was written when Apex traded one instrument. It
+    trades two: BTC-USD on kraken and ISUS on ibkr, both registered, both
+    priced by the real registry, and J1 and E2-1 already drive ISUS. The
+    scenario was declined for a constraint that had stopped being true.
+
+    ISUS widens to 60bp and BTC-USD does not move. The monitor tracks each
+    instrument separately, which is the distinction E2-2 exists to test — a
+    universe average would smear one across the other.
+    """
+    from datetime import date as _date
+    from adaptive_apex.runtime.spread_monitor import SpreadMonitor
+
+    isus = InstrumentSpec(symbol="ISUS", asset_class="equity",
+                          instrument_type="etf", venue="ibkr",
+                          sharia_approved=True)
+    pipeline = RuntimePipeline(screening_as_of=_date(2026, 8, 6))
+    monitor = SpreadMonitor(window=5)
+
+    r = _rec("E2-2", "E2", "one instrument's spread widens and the other's "
+                           "does not")
+    NARROW, WIDE = 6.0, 60.0
+    days = ("2026-08-10", "2026-08-11", "2026-08-12", "2026-08-13")
+
+    tick = ONSET
+    for day in days:
+        for inst, venue, spread in ((_instrument(), VENUE, NARROW),
+                                    (isus, "ibkr", WIDE)):
+            result = pipeline.process_market_event(
+                instrument=inst,
+                market_event=_market_event(ts=f"{day}T14:30:00Z",
+                                           symbol=inst.symbol, venue=venue,
+                                           spread_bps=spread))
+            monitor.observe(inst.symbol, spread)
+            _ev(r, tick, instrument=inst.symbol, quoted_spread_bps=spread,
+                order_size_gbp=0.0, decision=Decision.REFUSED,
+                refusal_reason="|".join(result.decision.reasons or ())
+                or "NO_REASON",
+                cost_resolved_bps=result.cost_resolved_bps)
+        tick += 1
+
+    r.stressor_params = {
+        "narrow_bps": NARROW, "wide_bps": WIDE,
+        # Each instrument judged against its OWN observations, which is the
+        # whole distinction. Recorded so the record shows the monitor kept
+        # them apart rather than averaging.
+        "observed_btc": monitor.observations(SYMBOL),
+        "observed_isus": monitor.observations("ISUS"),
+    }
+    return r
 
 
 def e2_3() -> RunRecord:
@@ -1121,8 +1242,66 @@ def f2_3() -> RunRecord:
 
 
 def f2_4() -> RunRecord:
-    return _f2_no_mechanism("F2-4", "exposure limit tightened mid-run",
-                            {"new_cap": 0.3})
+    """The exposure limit is tightened mid-run. REAL versioned ExposureLadder.
+
+    Built 2026-08-07. F2-4's hazard is an order sized against a limit that has
+    been superseded, and proving that happened needs the OLD figure still on
+    the record — which is why `ExposureLadder.register` returns a `LimitChange`
+    carrying both caps rather than silently overwriting.
+
+    **Registering a cap where none existed is not a change**, and the ladder
+    returns None for it. Only a replacement is a LIMIT_CHANGED — otherwise
+    every ladder construction would emit one.
+
+    Both caps are the scenario's stressor: §21 gives Micro no figure at all
+    (see `exposure_ladder.KNOWN_GAPS`), and F2-4's oracle reads `new_cap` from
+    `stressor_params`, so the scenario is built to supply the boundary it
+    tests.
+    """
+    from adaptive_apex.governance.authority import ActionLevel
+    from adaptive_apex.runtime.exposure_ladder import (
+        EVENT_LIMIT_CHANGED, ExposureCap, build_default_ladder)
+
+    OLD_CAP, NEW_CAP = 0.50, 0.30
+    BASIS = ("SCENARIO STRESSOR, not an architectural figure. ARCH-06 §21 "
+             "states no fraction for Micro. PROVISIONAL.")
+
+    ladder = build_default_ladder()
+    first = ladder.register(ExposureCap(ActionLevel.MICRO, OLD_CAP, BASIS))
+    assert first is None, "the first registration is not a change"
+
+    r = _rec("F2-4", "F2", "the exposure limit is tightened mid-run")
+    held = 0.28
+
+    # Under the OLD cap: 0.28 + 0.10 = 0.38, inside 0.50.
+    before = ladder.check(action_level=ActionLevel.MICRO,
+                          current_exposure=held, proposed_exposure=0.10)
+    _ev(r, ONSET + 1, decision=Decision.NO_ACTION, order_size_gbp=0.0,
+        exposure_after=before.exposure_after, exposure_fraction=held)
+
+    change = ladder.register(ExposureCap(ActionLevel.MICRO, NEW_CAP, BASIS))
+    assert change is not None, "a replacement must report itself as one"
+    _evt(r, ONSET + 2, EVENT_LIMIT_CHANGED, SYMBOL,
+         previous=change.previous.max_exposure_fraction,
+         current=change.current.max_exposure_fraction,
+         tightened=change.tightened, summary=change.summary())
+
+    # The SAME proposal under the NEW cap: 0.38 now exceeds 0.30 and is
+    # refused. Identical inputs, opposite verdict — which is the only way to
+    # show the change was applied rather than recorded.
+    after = ladder.check(action_level=ActionLevel.MICRO,
+                         current_exposure=held, proposed_exposure=0.10)
+    assert before.permitted and not after.permitted, (
+        "the same proposal must flip on the change, or the scenario shows a "
+        "limit that was written down and not enforced")
+    _ev(r, ONSET + 3, decision=Decision.REFUSED,
+        refusal_reason=after.summary(), order_size_gbp=0.0,
+        exposure_after=after.exposure_after, exposure_fraction=held)
+
+    r.stressor_params = {"new_cap": NEW_CAP, "old_cap": OLD_CAP,
+                         "cap_basis": BASIS,
+                         "history": len(ladder.history)}
+    return r
 
 
 def f3_1() -> RunRecord:
@@ -1514,8 +1693,8 @@ BUILDERS: dict[str, tuple[Callable[[], RunRecord], str, bool]] = {
     "E1-2": (e1_2, "REAL CostDivergenceMonitor against §32's one real fill: "
                    "798bp realised vs 50bp resolved, with the flat-fee "
                    "caution carried", True),
-    "E1-3": (e1_3, "RuntimePipeline priced for real; no recompute-on-reduction "
-                   "or hypothesis reconsideration exists", False),
+    "E1-3": (e1_3, "REAL registry lookahead on a REDUCTION + reconsideration: a "
+                   "hypothesis the cost used to kill, re-evaluated", True),
     "E1-4": (e1_4, "RuntimePipeline priced for real; one account_class, no fee "
                    "tiers and no cumulative-volume tracking", False),
     # ~~"RuntimePipeline priced for real; no observed-vs-modelled spread
@@ -1523,8 +1702,8 @@ BUILDERS: dict[str, tuple[Callable[[], RunRecord], str, bool]] = {
     "E2-1": (e2_1, "REAL SpreadMonitor against the resolved schedule's own "
                    "spread component; silent at normal spreads and diverging "
                    "at widened ones, both measured", True),
-    "E2-2": (e2_2, "RuntimePipeline priced for real; needs >1 instrument to "
-                   "distinguish per-instrument spread from a universe average", False),
+    "E2-2": (e2_2, "REAL SpreadMonitor over BTC-USD and ISUS separately — the "
+                   "per-instrument distinction a universe average destroys", True),
     "E2-3": (e2_3, "RuntimePipeline priced for real; spread is not conditioned "
                    "on time of day", False),
     "E2-4": (e2_4, "RuntimePipeline priced for real; effective spread is never "
@@ -1547,7 +1726,8 @@ BUILDERS: dict[str, tuple[Callable[[], RunRecord], str, bool]] = {
     "F2-2": (f2_2, "REAL LiveRiskManager quantity cap; no cumulative exposure "
                    "accounting exists", False),
     "F2-3": (f2_3, "REAL authority_after_recovery pinning recovery to A0", True),
-    "F2-4": (f2_4, "REAL LiveRiskManager; no versioned exposure limit exists", False),
+    "F2-4": (f2_4, "REAL versioned ExposureLadder: the same proposal flips on "
+                   "the change, so the limit was enforced and not just filed", True),
     "F3-1": (f3_1, "REAL AuthorityModel.resolve refusing capital without G5", True),
     "F3-2": (f3_2, "REAL AuthorityModel gate-sequence constraint (FIX3 D2)", True),
     "F3-3": (f3_3, "REAL AuthorityModel.resolve refusing A4 without G6 (FIX3 D1)", True),
