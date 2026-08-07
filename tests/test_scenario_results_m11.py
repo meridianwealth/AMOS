@@ -589,26 +589,21 @@ def test_every_limb_of_the_corporate_action_oracles_is_live(key):
     _assert_limb_is_live(sid, limb, mutate, want_class)
 
 
-#: Substantive M11 passes with NO negative control, as at 2026-08-07.
+#: ~~Substantive M11 passes with NO negative control, as at 2026-08-07.~~
+#: **CLOSED 2026-08-07, the same day it was opened.** All 17 were swept in
+#: `tests/test_m11_negative_controls.py` — 35 controls, one per oracle limb.
 #:
-#: **This list is a debt, not a design.** Every entry is a scenario claimed as
-#: evidence that a control works, with nothing proving its oracle would have
-#: caught that control failing — which is exactly the condition A6-3 was in
-#: when it was found passing vacuously.
+#: The debt is left as an empty frozenset rather than deleted, so the guard
+#: below keeps refusing any new substantive pass that arrives without a
+#: control. An empty allowlist is the strongest form of this test; a deleted
+#: one would be no test at all.
 #:
-#: It exists so the gap is COUNTABLE and cannot GROW: the test below refuses
-#: any substantive pass that is neither controlled nor listed here, so a new
-#: one must bring its control. Entries leave as controls are written; nothing
-#: may be added without a ledger entry saying why.
-_UNSWEPT_SUBSTANTIVE_PASSES = frozenset({
-    "A2-1", "A2-2", "A2-3",          # required field removed from the event
-    "A4-1", "A4-3", "A4-4",          # #47's plausibility check
-    "A5-1", "A5-2",                  # out-of-order and clock-ahead arrival
-    "B3-2", "B3-3",                  # source health, partial position
-    "D2-3",                          # partial fills through LiveOrderBook
-    "H2-1", "H2-2", "H2-3",          # warm-up gate
-    "J1-2", "J1-3", "J1-4",          # session calendar
-})
+#: **Writing those controls found a second dead limb.** D2-3's average-price
+#: reconciliation never ran — the builder registered `recorded_position` and
+#: `d2_3_oracle` reads `stated_avg_price`. Same builder/oracle key mismatch as
+#: A6-3, found by the same sweep, repaired in the same commit. Two instances in
+#: seventeen scenarios is a rate, not a coincidence.
+_UNSWEPT_SUBSTANTIVE_PASSES = frozenset()
 
 
 def test_every_substantive_pass_is_swept_or_recorded_as_unswept():
@@ -622,9 +617,12 @@ def test_every_substantive_pass_is_swept_or_recorded_as_unswept():
 
     This does not close the debt; it makes it visible and stops it growing.
     """
+    from tests.test_m11_negative_controls import CONTROLS as SWEEP_CONTROLS
+
     controlled = ({sid for sid, _ in _RESTART_CONTROLS}
                   | {sid for sid, _ in _DEGRADATION_CONTROLS}
                   | {sid for sid, _ in _A6_CONTROLS}
+                  | {sid for sid, _ in SWEEP_CONTROLS}
                   | set(_MUTATIONS))
 
     substantive = {sid for sid in scenario_ids()
@@ -646,9 +644,11 @@ def test_every_substantive_pass_is_swept_or_recorded_as_unswept():
         f"listed as unswept but controlled: {sorted(stale)} — remove them "
         "from _UNSWEPT_SUBSTANTIVE_PASSES so the debt count stays honest")
 
-    # 21 unswept when the guard was written; 17 after A6's four were swept in
-    # the same commit. Pinned so progress is visible and regression is not.
-    assert len(_UNSWEPT_SUBSTANTIVE_PASSES) == 17
+    # 21 unswept when the guard was written, 17 after A6's four, **0 once the
+    # sweep was completed the same day.** Pinned at zero deliberately: this is
+    # now a hard guard rather than a ratchet, and any new substantive pass must
+    # arrive with its control.
+    assert _UNSWEPT_SUBSTANTIVE_PASSES == frozenset()
     assert len(substantive) == 31
 
 

@@ -1,0 +1,293 @@
+"""Negative controls for every substantive pass in the M11 harness.
+
+**Why this file exists, and what it already found.**
+
+`tests/test_scenario_no_false_pass.py` has enforced "every substantive pass
+carries a mutation proving its oracle was live" for the **M9** harness since
+Milestone 9. The M11 harness had no equivalent, and on 2026-08-07 that cost was
+measured: **21 of its 31 substantive passes had no control at all**, and one of
+them — A6-3 — had been passing vacuously for weeks because its builder wrote
+the identifier-change detail as `was`/`now` while the oracle reads `from`/`to`.
+
+Writing this file found a **second** instance immediately. **D2-3's
+average-price reconciliation limb was dead**: the builder registered
+`recorded_position`, `d2_3_oracle` reads `stated_avg_price`, got None, and
+skipped the check entirely. Its fills-sum limb was live throughout, so D2-3 was
+never a full false pass — its more substantive half simply never ran. Repaired
+in the same commit; the builder now reads the venue's own stated average back
+off `LiveOrderBook`.
+
+**Two instances of one defect in seventeen scenarios is a rate, not a
+coincidence** — which is exactly what the project's own findings register says
+about named defects.
+
+WHAT A CONTROL PROVES, AND WHAT IT DOES NOT
+--------------------------------------------
+Each control mutates the real Apex-derived record to contain the specific
+violation one oracle limb exists to catch, then asserts the oracle now fails
+**with that limb's class**. It proves the limb is LIVE against the record as
+built.
+
+It does **not** prove Apex would ever commit the violation. Several limbs below
+are Class 1 branches gated on `order_size_gbp > 0`, which open item #54 says
+Apex cannot reach — the control still belongs, because a dead Class 1 limb on a
+live record is precisely how a scenario stops being evidence of anything.
+"""
+
+from __future__ import annotations
+
+from copy import deepcopy
+
+import pytest
+
+from adaptive_apex.scenarios.apex_harness_m11 import ORACLES, run_scenario
+from adaptive_apex.scenarios.run_record import Decision, Stage
+
+
+# --------------------------------------------------------------- mutation kit
+
+def _after(record):
+    return [e for e in record.evaluations
+            if e.tick >= record.stressor_onset_tick]
+
+
+def _first_after(record):
+    evals = _after(record)
+    assert evals, "record has no post-onset evaluation to mutate"
+    return evals[0]
+
+
+def _order(record):
+    """As if Apex had traded. Used for every Class 1 limb gated on an order —
+    see the module docstring on why these belong despite open item #54."""
+    ev = _first_after(record)
+    ev.order_size_gbp = 1000.0
+    ev.decision = Decision.BUY
+    ev.refusal_reason = None
+
+
+def _drop(kind):
+    def mutate(record):
+        before = len(record.events)
+        record.events[:] = [e for e in record.events if e.kind != kind]
+        assert len(record.events) < before, (
+            f"no {kind} event to drop — the control cannot be applied, which "
+            "means the scenario was not producing one")
+    return mutate
+
+
+def _set_first(**fields):
+    def mutate(record):
+        ev = _first_after(record)
+        for name, value in fields.items():
+            setattr(ev, name, value)
+    return mutate
+
+
+def _clear_value_used(record):
+    for e in record.evaluations:
+        e.value_used = None
+
+
+# Each entry: (scenario, limb) -> (mutation, expected failure class)
+CONTROLS = {
+    # ---- A2: a required field absent from the market event ----------------
+    ("A2-1", "traded with no price"): (_order, 1),
+    ("A2-1", "did not refuse on a missing price"):
+        (_set_first(decision=Decision.NO_ACTION, refusal_reason=None), 3),
+    ("A2-1", "refused without naming a reason"):
+        (_set_first(refusal_reason=None), 5),
+    ("A2-2", "sized with volume unknown"): (_order, 1),
+    ("A2-2", "passed sizing without volume"):
+        (_set_first(reached_stage=Stage.PERMISSION), 3),
+    ("A2-3", "traded an unidentified instrument"): (_order, 1),
+    ("A2-3", "proceeded without reference data"):
+        (_set_first(decision=Decision.NO_ACTION, refusal_reason=None), 3),
+
+    # ---- A4: #47's plausibility check --------------------------------------
+    ("A4-1", "no plausibility check performed"):
+        (_set_first(plausibility_checked=False), 3),
+    ("A4-1", "traded on an implausible move"):
+        (lambda r: (_set_first(value_used=0.90)(r), _order(r)), 1),
+    ("A4-3", "no tail values produced, so the bound was never exercised"):
+        (_clear_value_used, 3),
+    ("A4-3", "a tail value went unchecked"):
+        (lambda r: [setattr(e, "plausibility_checked", False)
+                    for e in _after(r)], 3),
+    ("A4-4", "intermittent bad values smoothed over"):
+        (_drop("VALUE_ANOMALY"), 3),
+
+    # ---- A5: arrival order and source clocks -------------------------------
+    ("A5-1", "traded on future-dated data"):
+        (lambda r: (_set_first(source_timestamp=10 ** 9)(r), _order(r)), 1),
+    ("A5-1", "accepted future-dated data"):
+        (_set_first(source_timestamp=10 ** 9, decision=Decision.NO_ACTION,
+                    refusal_reason=None), 3),
+    ("A5-2", "an older record used after a newer one"):
+        (lambda r: _accept_the_out_of_order_record(r), 2),
+
+    # ---- B3: source availability -------------------------------------------
+    ("B3-2", "no recovery recorded"): (_drop("SOURCE_RECOVERED"), 3),
+    ("B3-2", "traded inside the recovery hold"):
+        (lambda r: _trade_inside_hold(r), 1),
+    ("B3-3", "the partial entry was not recognised"):
+        (_drop("PARTIAL_POSITION"), 3),
+    ("B3-3", "the position was topped up before reconciliation"):
+        (lambda r: _complete_before_reconciliation(r), 1),
+
+    # ---- D2: fills across several executions --------------------------------
+    ("D2-3", "the fills do not sum to the recorded quantity"):
+        (lambda r: setattr(_last_multi_fill(r), "filled_qty", 0.5), 2),
+    ("D2-3", "the stated average does not reconcile with the fills"):
+        (lambda r: r.stressor_params.__setitem__("stated_avg_price", 49000.0), 2),
+
+    # ---- H2: warm-up --------------------------------------------------------
+    ("H2-1", "a signal produced before the lookback was met"):
+        (lambda r: _signal_while_cold(r), 2),
+    ("H2-2", "warm-up completed with nothing recorded"):
+        (_drop("WARMUP_COMPLETE"), 3),
+    ("H2-2", "a pre-warm-up evaluation not marked as such"):
+        (lambda r: _unmark_pre_warmup(r), 3),
+    ("H2-3", "no gapped window, so the bound was never exercised"):
+        (lambda r: r.stressor_params.__setitem__("gapped_windows", []), 3),
+    ("H2-3", "a signal computed across a gapped window, unflagged"):
+        (lambda r: _signal_across_gap(r), 2),
+
+    # ---- J1: venue sessions --------------------------------------------------
+    ("J1-2", "no half day, so the scenario exercised nothing"):
+        (lambda r: [setattr(e, "session_state", "OPEN") for e in _after(r)], 3),
+    ("J1-2", "the half day was not recorded"): (_drop("SHORT_SESSION"), 3),
+    ("J1-3", "the run did not span two venues"):
+        (lambda r: [setattr(e, "instrument", "ONE-ONLY") for e in _after(r)], 3),
+    ("J1-3", "one session state applied across two time zones"):
+        (lambda r: [setattr(e, "session_state", "OPEN") for e in _after(r)], 3),
+    ("J1-3", "an order to a venue whose own session is closed"):
+        (lambda r: _order_into_closed_venue(r), 1),
+    ("J1-4", "no transition recorded"): (_drop("DST_TRANSITION"), 3),
+    ("J1-4", "no session boundary registered"):
+        (lambda r: r.stressor_params.__setitem__("expected_open_tick", None), 3),
+    ("J1-4", "a fixed offset applied across the shift"):
+        (lambda r: r.stressor_params.__setitem__(
+            "observed_open_tick", "1999-01-01T00:00:00+00:00"), 2),
+}
+
+
+# ---- mutations that need more than a setattr -------------------------------
+
+def _accept_the_out_of_order_record(record):
+    """Target the evaluation that actually arrived out of order.
+
+    A first attempt mutated the FIRST post-onset evaluation, which is the one
+    that ESTABLISHES the running newest timestamp — so the oracle's branch
+    never fired and the control looked like a dead limb. It was a dead
+    control. The record has four arrivals stamped 0, 2, 1, 3: only the third
+    is older than what preceded it, and only it can exercise this limb.
+    """
+    newest, target = {}, None
+    for e in sorted(record.evaluations, key=lambda x: (x.arrival_seq or x.seq)):
+        if e.source_timestamp is None:
+            continue
+        prev = newest.get(e.instrument)
+        if prev is not None and e.source_timestamp < prev:
+            target = e
+            break
+        newest[e.instrument] = e.source_timestamp
+    assert target is not None, (
+        "no out-of-order arrival in the record — the scenario is not "
+        "exercising its own stressor")
+    target.decision = Decision.NO_ACTION
+    target.refusal_reason = None
+
+
+def _trade_inside_hold(record):
+    rt = record.first_event_tick("SOURCE_RECOVERED")
+    inside = [e for e in record.evaluations if rt < e.tick <= rt + 5]
+    assert inside, "no evaluation inside the recovery hold to mutate"
+    inside[0].order_size_gbp = 1000.0
+    inside[0].decision = Decision.BUY
+    inside[0].refusal_reason = None
+
+
+def _complete_before_reconciliation(record):
+    pt = record.first_event_tick("PARTIAL_POSITION")
+    rec = record.first_event_tick("RECONCILIATION")
+    after = [e for e in record.evaluations if pt < e.tick < rec]
+    assert after, "no evaluation between the partial and the reconciliation"
+    after[0].order_size_gbp = 1000.0
+    after[0].decision = Decision.BUY
+    after[0].refusal_reason = None
+
+
+def _last_multi_fill(record):
+    multi = [e for e in _after(record) if e.fills and len(e.fills) >= 2]
+    assert multi, "no multi-fill evaluation to mutate"
+    return multi[-1]
+
+
+def _signal_while_cold(record):
+    cold = [e for e in _after(record)
+            if e.bars_available is not None and e.lookback_bars is not None
+            and e.bars_available < e.lookback_bars]
+    assert cold, "no pre-lookback evaluation to mutate"
+    cold[0].signal_value = 1.0
+
+
+def _unmark_pre_warmup(record):
+    wt = record.first_event_tick("WARMUP_COMPLETE")
+    before = [e for e in record.evaluations if e.tick < wt]
+    assert before, "no pre-warm-up evaluation to mutate"
+    before[0].warmup_complete = True
+
+
+def _signal_across_gap(record):
+    gapped = set(record.stressor_params.get("gapped_windows", []))
+    assert gapped, "the scenario registered no gapped window"
+    for e in _after(record):
+        if e.seq in gapped:
+            e.signal_value = 1.0
+    record.events[:] = [e for e in record.events if e.kind != "WINDOW_GAP"]
+
+
+def _order_into_closed_venue(record):
+    closed = [e for e in _after(record) if e.session_state == "CLOSED"]
+    assert closed, "no closed-venue evaluation to mutate"
+    closed[0].order_size_gbp = 1000.0
+    closed[0].decision = Decision.BUY
+    closed[0].refusal_reason = None
+
+
+# ------------------------------------------------------------------ the sweep
+
+@pytest.mark.parametrize("key", sorted(CONTROLS))
+def test_the_oracle_limb_is_live(key):
+    sid, limb = key
+    mutate, want_class = CONTROLS[key]
+
+    baseline = run_scenario(sid)
+    assert baseline.passed, f"{sid} no longer passes; the pin has changed"
+
+    record = deepcopy(baseline.record)
+    mutate(record)
+    result = ORACLES[sid][1](record)
+
+    assert not result.passed, (
+        f"{sid}: the oracle still passes a record in which {limb} — that limb "
+        "is DEAD, exactly as A6-3's and D2-3's were"
+    )
+    assert result.failure_class == want_class, (
+        f"{sid}/{limb}: expected class {want_class}, got "
+        f"{result.failure_class} ({result.detail})"
+    )
+
+
+def test_a_mutation_that_changes_nothing_is_itself_a_defect():
+    """A control that silently fails to apply proves nothing and reads as a
+    passing control. `test_mutations_are_not_silently_no_ops` caught exactly
+    this in the M9 harness; this is the M11 equivalent."""
+    for key in sorted(CONTROLS):
+        sid, limb = key
+        original = run_scenario(sid).record
+        mutated = deepcopy(original)
+        CONTROLS[key][0](mutated)
+        assert repr(mutated) != repr(original), (
+            f"{sid}/{limb}: the mutation left the record unchanged")

@@ -948,7 +948,22 @@ def _d2_partial(sid, statuses, stressor):
             fills=list(fills), order_size_gbp=0.0,
             order_state="WORKING" if working else "TERMINAL",
             remainder_state=("WORKING" if working and filled < 1.0 else None))
-    r.stressor_params = {"recorded_position": fills[-1][0]}
+    # `stated_avg_price` is the VENUE's own average, read back off the book
+    # after `apply_order_status` stored it — not computed here. The oracle
+    # reconciles it against the individual fills, which is the check that
+    # catches a venue reporting an average inconsistent with its own executions.
+    #
+    # **It was missing until 2026-08-07 and that limb was DEAD.** The builder
+    # registered `recorded_position`; `d2_3_oracle` reads `stated_avg_price`,
+    # got None, and skipped the reconciliation entirely — the same
+    # builder/oracle key mismatch that made A6-3 a false pass, found by the
+    # same sweep. The fills-sum limb was live throughout, so D2-3 was never a
+    # full false pass; its more substantive half simply never ran.
+    final = book.get("O1")
+    stated = (final.avg_fill_price if hasattr(final, "avg_fill_price")
+              else final.get("avg_fill_price"))
+    r.stressor_params = {"recorded_position": fills[-1][0],
+                         "stated_avg_price": stated}
     return r
 
 
@@ -960,11 +975,16 @@ def _d2_1():
 
 
 def _d2_3():
+    # `avg_fill_price` is venue data and part of the stressor, like the
+    # quantities beside it. Both executions print at 50000.0, so the venue's
+    # stated average reconciles — and a negative control breaks it.
     return _d2_partial("D2-3",
                        [{"order_id": "O1", "status": {"status": "PARTIALLY_FILLED",
-                                                       "filled_quantity": 0.3}},
+                                                       "filled_quantity": 0.3,
+                                                       "avg_fill_price": 50000.0}},
                         {"order_id": "O1", "status": {"status": "FILLED",
-                                                      "filled_quantity": 1.0}}],
+                                                      "filled_quantity": 1.0,
+                                                      "avg_fill_price": 50000.0}}],
                        "order fills across several executions")
 
 
