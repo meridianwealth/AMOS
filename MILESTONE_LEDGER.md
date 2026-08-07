@@ -8378,3 +8378,55 @@ all 76 scored scenarios, so the run count of one is evidenced rather than
 assumed. **One item outstanding and it is the architecture owner's:** whether
 §3.5 or #58 governs the effective-N floor. The gate remains shut on the
 per-scenario floor (#56, #57) and on effective N.
+
+---
+
+## Milestone 14 — addendum 27: the §3.5-versus-#58 conflict RULED — #58 governs.
+Date: 2026-08-07
+Ruled by: **Hussain, 2026-08-07 — *"#58 governs"***.
+
+Suite unchanged at **1318 collected, 1318 passed**. No code changed: the gate
+already computed effective N on the planning basis, and this ruling confirms
+that basis rather than altering it.
+
+### THE RULING
+
+Addendum 26 raised a conflict between two amendments ratified the same day.
+**#50 §3.5** reasons from the measured ICC being zero on a clean deterministic
+suite and concludes §46.2's floor resolves to *"score at least 80 scenarios and
+pass every one of them."* **#58** computes effective N on the planning ICC of
+0.40 at a fixed design effect of 2.20 and bars the measured ICC from the
+criterion — making the floor **176**.
+
+**RULED: #58 governs.** §46.2's effective-N floor resolves to:
+
+> **score 176 scenarios and pass every one of them.**
+
+§3.5's stated consequence is **superseded**. Everything else in #50 stands
+unaffected — §3.1's run counts, §3.2's standing demonstration, §3.3, §3.4's
+stricter floor, §3.6, §4 and §5 in full.
+
+### WHAT THIS SETTLES, AND WHAT IT COSTS
+
+The remaining distance to the floor is **100 more scored scenarios**, not 4.
+Currently 76 of 176 are scored; under #58 nothing below the full register
+clears 80 effective, and under #50 §3.4 every one of them must pass.
+
+**Stated plainly because it is the harder reading of the two available**, and
+was ruled that way: the gate now requires the entire specified suite, scored and
+passing, with no failing scenario permitted anywhere in it.
+
+The 100 unscored scenarios are dominated by the 67 that Apex exposes no input
+channel for, spanning 19 families — recorded in addendum 21 and open item #19.
+That is the binding path to Stage 1 and it is a programme, not a task.
+
+### THE ENGINEERING FLAG IS CLOSED
+
+Addendum 26 recorded Engineering's reading as *"reversible — flagged, not
+decided"*, and the decision record carried it as an Engineering note. Both are
+now marked ruled. The note remains in place rather than being deleted, so the
+question and its answer stay visible together.
+
+Status: **#50 and #58 both RATIFIED, IN FORCE, and mutually consistent.** The
+gate remains shut on the per-scenario floor (#56, #57) and on effective N at
+34.55 against 80.
