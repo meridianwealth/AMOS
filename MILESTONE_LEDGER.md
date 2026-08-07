@@ -8554,3 +8554,106 @@ disposition with E2-4).
 per-scenario floor and on effective N, with no Class 1 or Class 2 breach, and
 it will not pass by anything Engineering can do without one of the three
 blockers above moving.
+
+---
+
+## Milestone 14 — addendum 29: the Sharia-authority deferral extended to STAGE 3,
+## and addendum 28's blocker list corrected.
+Date: 2026-08-07
+Ruled by: **Hussain, 2026-08-07** — *"fix the deferral till Stage 3"*.
+
+Suite unchanged at **1318 collected, 1318 passed**. **No code changes, and none
+is implied** — see "What does not change" below.
+
+### PART 1 — A CORRECTION TO ADDENDUM 28, INDEPENDENT OF THE RULING
+
+~~Addendum 28: *"MILESTONE 14: BLOCKED"* on three things, the third being the
+Sharia authority.~~ **Struck.** The Sharia authority **does not block M14 and
+did not on 2026-08-05 either.** Open item #1's deferral says so in terms:
+
+> *"work proceeds on everything that does not require a ruling — backtests, KC
+> evaluation, Stage-1 scenario work, and (per the milestone plan's own M14
+> entry) even a full Stage-1 gate run, which 'can still execute and score
+> everything EXCEPT claim Sharia conformance with a real ruling behind it'."*
+
+It is a **disclosed limitation on what M14 may CLAIM**, not a bar on running it.
+Addendum 28 read the milestone plan's "Blocked by" line without reconciling it
+against the deferral that already qualified it. **M14's blockers are two:
+coverage and ground truth.**
+
+*(This is the fourth time this programme has read a document as more binding
+than the record makes it — #55, addendum 20, the ratification blocks, and now
+this. The rule stands and is evidently not yet habitual: reconcile a "blocked
+by" against any later disposition before repeating it.)*
+
+### PART 2 — THE RULING
+
+**The requirement to name a Sharia authority is deferred to STAGE 3.** It is no
+longer a condition of Stage 0 exit or of anything at Stage 1 or Stage 2.
+
+**This is a governance RELAXATION, not a clarification, and it was ruled as one
+after the conflict was put to the architecture owner.** Recorded plainly so that
+no later reader mistakes it for a correction of a misreading:
+
+  * **ARCH-06 §41's stage table lists a named governance/Sharia authority as a
+    STAGE 0 exit criterion** — *"Stage 0 | ... named governance/Sharia
+    authority; ..."*. That text is unchanged by this entry.
+  * **Open item #1's blocking cell reads "G1, purification, Stage 0 exit, and
+    any honest Sharia claim at M14."** Also unchanged by this entry.
+  * **DR01 §5 restates the Stage 0 position.**
+
+**None of the three said Stage 3 before this ruling.** The ruling moves it.
+
+### WHAT THIS UNBLOCKS
+
+**Stage 0 exit and Stage 1 no longer require the appointment.** That is the
+whole of the effect, and for the programme's current position it is the whole of
+the point: Apex is at Stage 0 working toward a Stage-1 gate, and the appointment
+is external, cannot be self-appointed, and had no forecastable date.
+
+### WHAT DOES NOT CHANGE — AND THIS IS THE LOAD-BEARING PART
+
+**Nothing that the appointment gates is unlocked by deferring it.** Deferring
+*when the appointment is required* does not confer what the appointment would
+have conferred. Specifically, all of the following remain shut until a named
+authority exists, whenever that is:
+
+  * **G1-CERT**, per the ratified ARCH-06 amendment of 2026-07-30 which moved
+    the ruling-authority requirement off G1 and onto G1-CERT.
+  * **Purification.**
+  * **Any APPROVED eligibility status.** All three production records
+    (BTC-USD/kraken, SPUS/ibkr, ISUS/ibkr) carry `ruling_authority=None`.
+  * **Any external Sharia-compliance claim.** AMOS remains **Sharia-SCREENED,
+    not Sharia-compliant**, and the screened/compliant split ratified
+    2026-07-30 is untouched by this entry.
+
+**No code changes and none should.** `EligibilityRegistry.g1_ready()` returns
+False while any record carries no ruling authority; `register()` raises
+`RegistryMisuse` on an APPROVED claim without one; every production `resolve()`
+already carries the exclusion *"no Sharia authority appointed — this record is
+interim and cannot support G1"*. That machinery is unconditional and does not
+consult a stage. **It must stay that way** — a deferral implemented by relaxing
+a registry check would convert a disclosed limitation into a silent one, which
+is the exact failure mode
+`test_open_item_1_deferral_is_safe_only_while_production_discloses_it` exists to
+catch.
+
+### TWO THINGS LEFT INCONSISTENT, NAMED RATHER THAN QUIETLY FIXED
+
+1. **ARCH-06 §41's stage table still reads Stage 0.** A ledger entry records a
+   ruling; it does not rewrite the architecture. **§41 needs an amendment to
+   match, or the two conflict** — and the standing rule is that where code and
+   architecture disagree the code changes, which offers no guidance where the
+   architecture disagrees with a ruling. **Outstanding, architecture's.**
+2. **DR01 §5 still says Stage 0 exit.** Left as it is, to move with the §41
+   amendment so the architecture text and the decision record change together.
+   **Open item #1's register row IS updated** by this entry — the register is
+   the live tracking table, and leaving it asserting a blocker the owner has
+   just ruled away would be worse than a second correction later.
+
+### STATUS
+
+**Open item #1: DEFERRED TO STAGE 3** (was: deferred with disclosed limitation,
+blocking Stage 0 exit). Still not resolved, still external, still cannot be
+self-appointed. **Milestone 14: BLOCKED on TWO items — coverage and ground
+truth** — neither of which is the Sharia authority.
