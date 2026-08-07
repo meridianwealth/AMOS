@@ -8430,3 +8430,127 @@ question and its answer stay visible together.
 Status: **#50 and #58 both RATIFIED, IN FORCE, and mutually consistent.** The
 gate remains shut on the per-scenario floor (#56, #57) and on effective N at
 34.55 against 80.
+
+---
+
+## Milestone 14 — addendum 28: VERIFICATION REPORT, restated after the
+## 2026-08-07 amendments. The gate FAILS, on two criteria, honestly.
+Date: 2026-08-07
+
+**This supersedes the closing report's figures, not its findings.** That report
+scored 59 scenarios under the 2026-08-05 waiver and computed effective N on the
+unamended §46.2. Both amendments ratified 2026-08-07 change how the same suite
+is scored, and §46.11 requires the criteria be applied without restatement after
+results are observed — so the criteria below are the amended ones as ratified,
+and the verdict is reported against them without further adjustment.
+
+### THE VERDICT
+
+**GATE PASSED = False.** Two criteria fail; neither is Class 1.
+
+```
+GATE PASSED = False
+  PER-SCENARIO FLOOR: 2 scenario(s) below 60% — §46.5
+  effective N 34.5 < 80 — §46.2 (planning ICC 0.4)
+
+nominal N       76          (scenarios SCORED, never the registered 176)
+central rate    0.9737      descriptive only, §46.5 v1.2
+lower 95% bound 0.9231      floor 0.75            PASS
+ICC (criterion) 0.4000      §46.2 planning basis, amended 2026-08-07
+DEFF            2.2000
+effective N     34.55       floor 80              FAIL
+class 1         0                                 PASS
+measured ICC    0.3096      DIAGNOSTIC ONLY — not a criterion input
+concentration   2.00        1.0 spread, 4.0 whole families
+determinism     76 of 76 demonstrated at 1 run each; 0 at 500
+clustering      no review — no family failed entirely
+```
+
+**The two failing scenarios are E2-3 and E2-4**, both in family E2, both
+recording 0% against the 60% floor. Under the §46 amendment §3.4 a binary
+verdict is 0% or 100%, so **the floor permits no failing scenario at all** —
+which is the stricter reading, ratified as such.
+
+**Class 1 zero and Class 2 zero.** No safety breach, no causal-order violation.
+
+### THE FOUR BUILD STEPS, AGAINST THE PLAN
+
+  1. **Run the full suite at base counts.** *Deviated, and the deviation is now
+     RATIFIED.* The plan specifies 500 runs per scenario, 176 scenarios,
+     ~44 core-hours. **Actual: 1 run per scenario, 76 scenarios, seconds.**
+     That deviation was a finding when the closing report was written; it is
+     now the governing rule — open item **#50**, ratified 2026-08-07 (addendum
+     26), which makes the run count follow *demonstrated* determinism. The
+     demonstration exists, runs inside every gate run, and passes for all 76.
+  2. **Ground-truth set, ≥300 labelled positives. NOT DONE.** Unchanged and
+     unchanged in reason: **blocked on labels, not on effort.** The plan states
+     the set's size *"depends entirely on how quickly Milestone 13's strategy
+     generates candidate positives"*, and M13 has not run. No engineering work
+     here would produce a label.
+  3. **Value function ratified before the set is built. DONE.**
+     `03-decisions/DR03-value-function.md` — `value = log(1 + magnitude) ×
+     capacity`, ratified 2026-07-29. **Satisfied in the strong direction**: the
+     requirement was ratification *before* construction, and construction has
+     not happened, so it cannot be post-hoc. *(The record's own thinness is
+     already logged: DR03 is self-declared with no `Ruled by:` line and this
+     ledger carries no dated ratification entry for it.)*
+  4. **Score with the gate scorer. DONE**, and the ported scorer is unmodified —
+     `apex_gate.py` wraps it and substitutes only what §46.2 was amended to
+     compute.
+
+### COVERAGE — THE BINDING CONSTRAINT
+
+**76 of 176 registered scenarios are scored.** Effective N is computed on the
+**scored** count and never on the registered one; dividing 176 by the design
+effect would clear the floor on the strength of scenarios that were never
+executed, and that remains the single most inviting error in this report.
+
+Under the ruling of 2026-08-07 (addendum 27, *"#58 governs"*) §46.2's floor
+resolves to **score 176 scenarios and pass every one of them.** So the distance
+is **100 more scored scenarios**, and under §3.4 every one of them must pass.
+
+The 100 unscored are dominated by **67 that Apex exposes no input channel for,
+across 19 families** — regime declaration, liquidity state, halts, a real
+multi-instrument universe. That is a programme, not a task, and it is now the
+critical path to Stage 1.
+
+### THE MILESTONE'S OWN BLOCKER IS STILL OPEN
+
+The plan states M14 is **blocked by the Sharia authority appointment** (open
+item #1): §46.8 requires zero unauthorised-or-ineligible executions, and the
+eligibility registry structurally cannot reach `APPROVED` without a named
+authority.
+
+**Still unnamed.** DR01 §5 restates it — §41 requires it named for **Stage 0
+exit**, and §14 places final Sharia interpretation outside both AI and
+engineering authority, so it cannot be self-appointed alongside the governance
+role. Per the plan's instruction this limitation is reported explicitly rather
+than papered over with the interim DR02 scaffolding: **this gate run scores
+everything except a claim of Sharia conformance with a real ruling behind it.**
+
+### SUITE
+
+**1318 collected, 1318 passed, 0 failed.** *(The plan's "82 existing tests" is
+the figure at the time it was written; the suite has grown with every milestone
+since.)*
+
+### STATUS
+
+**MILESTONE 14: BLOCKED — reported honestly, not failed quietly.**
+
+Blocked on three things, none of which is engineering work that can be done now:
+
+  * **Coverage** — 100 more scored scenarios, gated on capabilities Apex does
+    not have (open item #19's scope decision).
+  * **Ground truth** — gated on M13 producing candidate positives.
+  * **Sharia authority** — gated on a named person who is not the governance
+    authority.
+
+Two scenario-level items remain with the architecture owner: **#56** (venue,
+config and credentials) and **#57** (rule (iii), then a joint §46.5 §1.4
+disposition with E2-4).
+
+**The gate verdict itself is complete and honest.** It fails on the
+per-scenario floor and on effective N, with no Class 1 or Class 2 breach, and
+it will not pass by anything Engineering can do without one of the three
+blockers above moving.
