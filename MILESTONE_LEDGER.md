@@ -7702,3 +7702,133 @@ Status of #57: **PREMISE CORRECTED, DIMENSION BUILT, MEASUREMENT RECORDED.
 Still failing, now for two stated reasons rather than a missing capability.
 BLOCKED on ruling (a).** Together with #56 it holds the per-scenario floor, and
 therefore the Stage-1 gate, shut.
+
+---
+
+## Milestone 14 — addendum 21: the effective-N shortfall — why building cannot
+## close it, and why the number itself does not measure what it is read as.
+Date: 2026-08-07
+
+Suite unchanged at **1273 collected, 1273 passed**. No production code changed
+in this entry; it adds one analysis script and records what it found.
+
+### WHAT WAS ASKED, AND WHAT TURNED OUT TO BE THE CASE
+
+Asked to close the gap between effective N 44.36 and §46.2's floor of 80. Two
+things were found, and the second matters more than the first.
+
+### 1. THE SHORTFALL IS A HARVEST BACKLOG, AND §46.2's REMEDY IS NOT YET DUE
+
+**76 of 176 registered scenarios are scored.** 40 in the E/F harness, 36 of 136
+in the M11 harness; **100 are declined**. The declines are dominated by one
+reason — **67 scenarios across 19 families**: *"Apex exposes no input channel
+through which this stressor can be applied, so any verdict would score the
+harness's own fixture rather than Apex."* The remainder: 10 multi-instrument
+(B2, C2, G4), 4 each for C1 regime / C3 liquidity / C4 uncertain regime / C5
+halt, and roughly 7 individually-reasoned near-misses, most already deliberately
+demoted.
+
+At the currently measured ICC of 0.3096 and m=4:
+
+| nominal | families | DEFF | effective N |
+|---|---|---|---|
+| 76 (today) | 19 | 1.9288 | 39.40 |
+| 155 | 39 | 1.9288 | **80.3 — break-even** |
+| 176 (full) | 44 | 1.9288 | **91.25** |
+
+So **full coverage clears the floor with margin at today's ICC, and no
+additional families need registering.** §46.2's remedy — *"where realised
+effective N falls below 80, additional FAMILIES shall be registered"* — is
+explicitly conditioned on *"after the first full pass"*, and there has been no
+full pass. Applying it now would inflate the register beyond the specified 176
+to fix a backlog.
+
+**But the backlog is not closable as a task.** Reaching 155 nominal needs **79
+more scored scenarios**, and the largest block is the 67 that need input
+channels Apex does not have — regime declaration, liquidity state, halts, a
+real multi-instrument universe. That is milestone-scale work spanning 19
+families, and C1's four are additionally blocked on M13 (`alpha/` closed).
+
+### 2. THE FINDING: EFFECTIVE N IS DOMINATED BY FAILURE PLACEMENT, NOT COVERAGE
+
+`scripts/icc_sensitivity.py` re-scores **the same 76 scenarios** repeatedly,
+changing only which verdicts fail. **Nominal coverage is 76 in every row.**
+
+| arrangement | fails | ICC | effective N |
+|---|---|---|---|
+| ACTUAL — 2 failures, both in E2 | 2 | 0.3096 | **44.36** |
+| 1 failure (E2-3 alone) | 1 | 0.0000 | **76.00** |
+| 0 failures | 0 | 0.0000 | 76.00 |
+| 2 failures, split over 2 families | 2 | 0.0000 | 76.00 |
+| 3 failures, split over 3 families | 3 | 0.0000 | 76.00 |
+| **4 failures, ALL inside E2** | 4 | 1.0000 | **23.00** |
+| **4 failures, one in each of 4 families** | 4 | 0.0000 | **76.00** |
+
+**Effective N ranges 23.00 to 76.00 — 3.3x — at constant coverage.** Two
+consequences, both bad:
+
+  - **It is non-monotonic in failures.** Four failures spread across families
+    report a HIGHER effective N (76.00) than two failures concentrated in one
+    (44.36). More failures, more effective independent evidence.
+  - **Closing a single scenario would move it from 44.36 to 76.00.** Ruling on
+    #56 or #57 — either one — would raise effective N by 31.6 without a single
+    scenario being added. That is a 71% movement in a §46.2 criterion bought by
+    fixing one oracle.
+
+**The mechanism, from `gate_scorer.estimate_icc`.** It is a one-way ANOVA,
+`ICC = (MSB − MSW) / (MSB + (m−1)·MSW)`, **clipped at 0**. On binary verdicts at
+one run per scenario, with 21 of 22 families internally unanimous, the estimator
+has almost no signal: spread the failures and MSW rises until the numerator goes
+negative and clips to **exactly 0**, giving DEFF 1.0 and effective N = nominal;
+concentrate them and within-family variance vanishes, giving **ICC exactly
+1.0**. The estimate is therefore decided by whether one family disagrees with
+itself, not by clustering across the suite.
+
+**This also explains a movement #55 recorded as puzzling.** That item logged ICC
+rising 0.3780 → 0.4987 → 0.5870 → 0.6002 → 0.6179 → 0.6882 and noted the
+direction contradicted addendum 8's prediction. Today the same estimator reads
+**0.3096**. The trajectory was tracking how concentrated the failures were, not
+how clustered the scenarios are — which is why it moved against expectation and
+has now reversed as the failure count fell to two.
+
+### HOW THIS DIFFERS FROM #19, #50 AND #55 — CHECKED BEFORE RAISING
+
+  - **#19** says coverage alone cannot clear the floor, evidenced at the ICC
+    then measured (0.458). It is about coverage. **Its arithmetic no longer
+    binds**: at 0.3096, full coverage reaches 91.25.
+  - **#50** identifies the ROOT CAUSE — §46.2's rate-based ICC cannot be
+    satisfied by deterministic single-run oracles, so every rate is 0.0 or 1.0.
+    **#58 is its measured consequence**, which #50 does not state: that the
+    resulting figure swings 3.3x on failure placement and moves in the wrong
+    direction. #50 bounds what may be *claimed*; this bounds what the number
+    *is*.
+  - **#55** was withdrawn as a rediscovery of §46.2 v1.3. Its arithmetic
+    (effective N bought with families, ICC ≤ 0.40 needed at full coverage) is
+    correct and is not what is claimed here.
+
+Raised as **open item #58**, owner architecture, with #50 named as its cause.
+
+### A SECOND FINDING, FOUND ON THE WAY
+
+**One scenario out of 176 places an order** — G1-3, and none in the E/F
+harness. Every other scenario scores Apex's refusal path, because the economics
+gate declines every candidate against a 160 bps round trip. Several declines say
+so individually (A5-3: *"Apex places no order on any scenario in this suite"*;
+B3-1 demoted on the same ground), but the suite-wide figure has not been stated
+before. It bounds what the 0.9737 pass rate can mean: a system that does not
+trade satisfies most safety oracles without exercising them. Recorded under #58
+rather than raised separately, being the same measurement problem seen from the
+other side.
+
+### WHAT WAS NOT DONE
+
+**No scenario was harvested and no verdict changed.** Harvesting is the wrong
+lever while the number it feeds is dominated by an artifact, and choosing which
+of 19 families' input channels to build is a scope decision, not Engineering's.
+The counterfactual scoring in `icc_sensitivity.py` is measurement only and
+nothing it writes reaches a gate run.
+
+Status: **effective N shortfall UNCHANGED at 44.36. Not closable by build.
+Blocked on #58** — whether §46.2's effective-N floor can be applied to this
+estimator at all — which is architecture's, and on the coverage scope decision
+in #19.
