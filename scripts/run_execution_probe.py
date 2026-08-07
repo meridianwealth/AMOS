@@ -1,0 +1,98 @@
+"""Run one instrumented probe trade — open item #56, Option A.
+
+    python scripts/run_execution_probe.py            # dry run, submits nothing
+    python scripts/run_execution_probe.py --confirm  # PLACES A REAL ORDER
+
+Authorised by Hussain, 2026-08-07: three probes, £100 notional each, running
+outside `runtime/exposure_ladder.py` as an EXPERIMENT rather than a trading
+decision. See MILESTONE_LEDGER.md — that entry is the authority, not this file.
+
+**--confirm places a real order with real money.** Without it nothing is sent.
+"""
+
+from __future__ import annotations
+
+import argparse
+import sys
+from datetime import datetime, timezone
+from pathlib import Path
+
+# Same convention as `scripts/m14_gate_score.py`, so an operator does not have
+# to remember which script needs `python -m` and which does not.
+REPO_ROOT = Path(__file__).resolve().parent.parent
+sys.path.insert(0, str(REPO_ROOT))
+
+from adaptive_apex.runtime.execution_probe import (  # noqa: E402
+    PROBE_COUNT_AUTHORISED,
+    PROBE_NOTIONAL_LIMIT_GBP,
+    PROBE_STRANDED,
+    ExecutionProbe,
+)
+from adaptive_apex.runtime.execution_quality import (  # noqa: E402
+    ExecutionQualityMonitor,
+)
+from adaptive_apex.runtime.session_calendar import (  # noqa: E402
+    build_default_session_calendar,
+)
+
+
+def main() -> int:
+    ap = argparse.ArgumentParser(description=__doc__)
+    ap.add_argument("--symbol", default="ISUS")
+    ap.add_argument("--venue", default="ibkr")
+    ap.add_argument("--confirm", action="store_true",
+                    help="PLACE A REAL ORDER. Omit for a dry run.")
+    args = ap.parse_args()
+
+    # The clock is read HERE, at the operator boundary, and threaded in — never
+    # inside the probe. The repo's determinism rule applies to a runner too.
+    now = datetime.now(timezone.utc)
+
+    # Built through the same factory and the same config the live bot uses —
+    # `adaptive_apex/run_live_bot.py`. A probe that constructed its own adapter
+    # would be measuring a connection nothing else uses.
+    try:
+        from config.config_loader import load_config
+        from adaptive_apex.execution.live_factory import build_live_adapter
+
+        cfg = load_config()
+        adapter = build_live_adapter(args.venue, config=cfg[args.venue])
+    except Exception as exc:                                   # pragma: no cover
+        print(f"could not build the {args.venue} adapter: "
+              f"{type(exc).__name__}: {exc}")
+        print("This is a configuration or session problem, not a probe "
+              "refusal. Nothing was submitted.")
+        return 2
+
+    monitor = ExecutionQualityMonitor()
+    probe = ExecutionProbe(adapter, args.symbol, venue=args.venue,
+                           session_calendar=build_default_session_calendar(),
+                           monitor=monitor)
+
+    print(f"probe bound  : £{PROBE_NOTIONAL_LIMIT_GBP:.0f} per probe, "
+          f"{PROBE_COUNT_AUTHORISED} authorised")
+    print(f"time (UTC)   : {now.isoformat()}")
+
+    pre = probe.preflight(now)
+    print(f"preflight    : {pre.summary()}")
+    if not pre.ok:
+        return 1
+
+    if not args.confirm:
+        print("\nDRY RUN — nothing submitted. Re-run with --confirm to place "
+              "a real order.")
+        return 0
+
+    result = probe.run(now, confirm=True)
+    print(f"result       : {result.summary()}")
+    if result.executions:
+        print(f"measured     : {monitor.check(args.symbol).summary()}")
+
+    if result.status == PROBE_STRANDED:
+        print("\n*** A POSITION IS OPEN AND UNHEDGED. CLOSE IT MANUALLY. ***")
+        return 3
+    return 0 if result.executions else 1
+
+
+if __name__ == "__main__":                                     # pragma: no cover
+    sys.exit(main())

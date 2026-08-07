@@ -7468,3 +7468,105 @@ execution and a bad one about the scenario, and it needs its own ruling under
 Status of #56: **RULED — Option A, three probes. EXECUTION BLOCKED** pending an
 exposure basis (a) or (b). The gate remains blocked on the per-scenario floor,
 which #57 holds shut independently.
+
+---
+
+## Milestone 14 — addendum 19: the probe basis ruled, the runner built, and
+## three operational blockers that stop it running from here.
+Date: 2026-08-07
+Ruled by: **Hussain, 2026-08-07 — *"go with (b), £100 bound per probe"***.
+
+Suite **1228 -> 1241 collected, 1241 passed, 0 failed**. **No order has been
+placed.**
+
+### THE RULING
+
+**#56's execution basis is (b):** a probe is an **EXPERIMENT, not a trading
+decision**. It runs **outside** `runtime/exposure_ladder.py`, under its own
+stated bound of **£100 notional per probe**, three probes authorised.
+
+This entry is the ratifying record.
+
+**Why (b) is coherent rather than a bypass.** Apex declares Research, §21 puts
+Research at zero capital exposure, and the ladder correctly refuses. A probe is
+excepted because it is **not a decision Apex reached**: nothing in
+`runtime/execution_probe.py` consults the kernel, the alpha model or the
+economics gate, no signal is computed and no edge is claimed. It buys a fixed
+minimum quantity to observe what execution costs and sells it straight back.
+§32's probe was the same act, before a ladder existed to be excepted from.
+
+**The bound replaces the ceiling and is enforced in code.** It is checked at
+preflight and again immediately before submission, and a probe constructed with
+a bound above £100 **raises at construction** — the bound is the authority, and
+raising it in code would be taking a ruling nobody gave.
+
+### WHAT WAS BUILT
+
+`runtime/execution_probe.py` and `scripts/run_execution_probe.py`, 13 tests.
+
+  - **`confirm=False` is the default and submits nothing.** A real order
+    requires the caller to say so explicitly, in the call, every time.
+  - **Five separate refusal reasons**, not one boolean: dead session, shut
+    venue, one-sided quote, below minimum size, over the bound. §32 lost three
+    attempts to a condition nobody could see.
+  - **An adapter with no liveness probe is treated as NOT live.** §32's finding
+    was that a session reports authenticated and is not; assuming health from
+    silence is the error that cost those attempts.
+  - **A failed sell after a filled buy is reported as `PROBE_STRANDED`**, by
+    name, with *HUMAN ACTION REQUIRED* in the summary. §32 named this as the
+    hazard the sequence exists to avoid, and it is the one outcome that must
+    never be summarised as a failed probe.
+  - **Each leg re-reads the quote**, so every execution carries its own
+    contemporaneous midpoint. §32's sell had to borrow the pre-trade quote and
+    its measurement is unusable for exactly that reason.
+  - A test asserts the probe **never calls the exposure ladder** — being
+    excepted from a control and quietly invoking it are different claims.
+
+### THREE OPERATIONAL BLOCKERS, FOUND BY RUNNING THE DRY RUN
+
+The runner was pointed at the real configuration and the real factory. It got
+no further than building an adapter, and the reasons are worth recording
+because two of them were assumed away until measured.
+
+1. **There is no IBKR configuration in this repo at all.** `load_config()`
+   returns `broker`, `compliance`, `gates`, `governance`, **`kraken`**, `live`,
+   `paper`, `risk`, `strategy`. There is no `ibkr` key, so `gateway_url`,
+   `account_id` and `symbol_to_conid` are all absent. **§32's ISUS probe was
+   not run from this repository's configuration**, and cannot be reproduced
+   from it as it stands. That was assumed and is false.
+2. **Kraken's credentials are not set in this environment.**
+   `KRAKEN_API_KEY` and `KRAKEN_API_SECRET` are both unset. *(Checked for
+   existence only; no value was read or printed.)*
+3. **`live.enabled` is `False`.** The live switch is off.
+
+**So no probe can be run from this session on either venue.** That is a
+configuration and credentials position, not a refusal by any control, and it is
+not Engineering's to change: turning on a live switch and supplying broker
+credentials are operator acts.
+
+### A CHOICE OF VENUE THAT IS NOT ENGINEERING'S EITHER
+
+The authorised probes were discussed against ISUS, because §32's fill is ISUS
+and #56 is about extending that measurement. **The configured broker is
+Kraken**, and BTC-USD is the instrument carrying the ratified eligibility
+record while ISUS's is CONDITIONAL and interim.
+
+There is a real argument for Kraken beyond convenience: **its registered
+schedules model `spread_bps = 0.0`** — the limitation recorded against E2-1 —
+so an effective-spread measurement there would put a real number where there is
+currently a zero. Against that, £100 of BTC is a different experiment from £100
+of an equity ETF, and E2-4's evidence to date is ISUS's.
+
+Recorded as a decision, not resolved.
+
+### WHAT WAS NOT DONE
+
+**No order placed, no credential read, no config written.** The runner exists
+and refuses cleanly; the dry run reports the adapter could not be built and
+says explicitly that nothing was submitted.
+
+Status of #56: **basis RULED (b), £100 per probe, three authorised. Runner
+BUILT and tested. Execution blocked on operator configuration** — IBKR config
+absent, Kraken credentials unset, `live.enabled` false — **and on a venue
+choice.** The gate remains blocked on the per-scenario floor, which #57 holds
+shut independently of all of this.
