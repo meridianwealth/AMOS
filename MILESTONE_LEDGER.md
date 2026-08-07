@@ -8834,3 +8834,113 @@ not a side effect of harvesting. **Left for the architecture owner.**
 Coverage **77 of 176**. M14 blocked on coverage and ground truth; of the two,
 ground truth now turns on **§46.7's construction method under #50's run count**,
 which is a governance question rather than a labelling backlog.
+
+---
+
+## Milestone 14 — addendum 32: the recurring failure made mechanical. A stale
+## claim now fails the suite instead of being noticed by accident.
+Date: 2026-08-07
+Requested by: **Hussain, 2026-08-07** — *"how can we fix the recurring failure
+so it never comes down to this, as this has cost us lots of resources"*.
+
+Suite **1320 -> 1328 collected, 1328 passed, 0 failed** (+8). No behaviour
+changed; this entry adds a control and a tool.
+
+### THE FAILURE, STATED ONCE AND PRECISELY
+
+Six times on 2026-08-07 a claim was acted on that a later record had already
+answered. In every case the shape was identical:
+
+> A document said X. A **later** dated record, or the underlying data, said
+> not-X. The first was read and acted on without checking for the second.
+
+| Claim acted on | What was already true |
+|---|---|
+| "Apex has measured no intraday spreads" (#57) | 51,044 quotes in `data/` |
+| "no session-state concept anywhere in Apex" (C5) | `runtime/session_calendar.py` built 2026-08-06 |
+| "Domain D unscoreable until real paper fills exist" | `runtime/paper_simulator.py` exists |
+| "assumes a multi-instrument universe Apex does not have" (B2/C2/G4) | two instruments registered |
+| "`remainder_state`, which Apex does not model" (D2-1) | `LiveOrderBook` reported both inputs |
+| M14 "blocked by the Sharia authority appointment" | open item #1's 2026-08-05 deferral already qualified it |
+
+**Rules did not fix this.** The rule *"read the source before raising a finding"*
+was written into the record on 2026-08-06 after #55, by the same author who then
+broke it three more times the following day. A seventh rule was the cheapest
+available response and the least likely to work.
+
+### WHAT WAS BUILT — 1. THE GROUND-MOVED GUARD
+
+`scenarios/decline_staleness.py` + `tests/test_decline_staleness.py` (8 tests).
+
+A decline of the form *"Apex exposes no channel for this"* is a claim about the
+runtime surface. The module records that surface — 51 modules across
+`runtime/` and `execution/` as at 2026-08-07 — and the test **fails when it
+changes**:
+
+    THE GROUND THE SCENARIO DECLINES STAND ON HAS MOVED.
+      ARRIVED (1): runtime/regime_declaration.py
+
+**Four of the six failures above share this exact trigger** and would have been
+caught by it: each was a claim of absence written before the capability landed.
+
+Three things about its design, each deliberate:
+
+  - **It draws no conclusion.** It cannot know which decline a new module
+    invalidates — `session_calendar.py` never mentions C5 and
+    `paper_simulator.py` never mentions Domain D. A heuristic that guessed
+    would miss those or drown the signal. It reports what moved and leaves the
+    judgement where judgement belongs.
+  - **Removals count too**, in the other direction: a scenario scored against a
+    surface that no longer exists.
+  - **Its own negative control is included**, and the guard was verified to
+    fire by temporarily adding a module — a guard that cannot fail reads as
+    coverage, which is the failure mode F7 already demonstrates elsewhere in
+    this suite.
+
+**The failure message says the thing that matters:** re-record the fingerprint
+only after re-reading the declines. Re-recording to make a red test green
+converts the control into a formality, which is precisely the condition it
+replaces.
+
+### WHAT WAS BUILT — 2. THE CLAIM CHECKER
+
+`scripts/check_claim.py <identifier>` answers *"what does the record already say
+about this?"* across the four places a claim can be superseded — **CODE** (with
+the date each module first landed), **DATA**, **LEDGER**, **STRATEGY_HISTORY**
+and **VAULT** dispositions — in one command.
+
+    $ python scripts/check_claim.py session_calendar
+    CODE — adaptive_apex/runtime/session_calendar.py (first landed 2026-08-06)
+    LEDGER — [J1 — THE SESSION CALENDAR, BUILT (commit ffe79a6)]
+
+    $ python scripts/check_claim.py market_events
+    DATA — data/market_events_2026-04-12.jsonl   (26,556,500 bytes)  ...
+
+Both of those refute a claim that was made anyway, in one command each.
+
+**The cost was never the lookup. It was deciding the lookup was unnecessary.**
+This makes checking cheaper than skipping, which is the only version of the
+habit that survives a deadline.
+
+**Stated limitation:** open-item lookup by bare number is imprecise — asking for
+`56` also matches rows whose text contains "56". It is a reporter and is
+described as one; it draws no conclusion, for the same reason the guard does
+not.
+
+### WHAT THIS DOES NOT FIX, STATED SO IT IS NOT ASSUMED
+
+  - **#55's actual failure was misreading a clause that WAS read**, too late to
+    stop the finding being raised. No fingerprint catches that.
+  - **DR01's ratification** was a governance error, not a stale claim. Its fix
+    is the rule adopted in addendum 25 — a ledger entry ratifying anything
+    follows confirmation from the architecture owner in the same exchange — and
+    that rule has since worked once, on #50.
+  - Neither mechanism reads a document's *meaning*. They report that the ground
+    moved and where to look.
+
+**Expected effect: the dominant failure mode moves from silent to loud.** Not to
+zero, and this entry does not claim zero.
+
+### STATUS
+
+Suite 1328 passing. Gate unchanged at **77 of 176 scored**, effective N 35.00.

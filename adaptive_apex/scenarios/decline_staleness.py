@@ -1,0 +1,176 @@
+"""A claim that a capability is ABSENT goes stale when the capability lands.
+
+**This module exists because that happened four times in one day**, and every
+time it was found by accident rather than caught:
+
+  * Family C5 was declined for *"no trading-halt or session-state concept
+    anywhere in Apex"*. `runtime/session_calendar.py` had been built.
+  * Domain D was recorded as *"unscoreable until real paper fills exist"*.
+    `runtime/paper_simulator.py` existed and read `slippage_bps` off the market
+    event.
+  * B2, C2 and G4 were declined as assuming *"a multi-instrument universe Apex
+    does not have"*. Apex trades two, both registered.
+  * D2-1 was demoted because `remainder_state` was *"something Apex does not
+    model"*. `LiveOrderBook` was already reporting the venue status and
+    outstanding quantity it is derived from.
+
+Each decline was **true when written**. None was re-examined when the thing it
+asserted was missing arrived, because nothing made anyone look.
+
+WHAT THIS DOES, AND WHY IT IS A FINGERPRINT RATHER THAN A RULE
+---------------------------------------------------------------
+It records the runtime and execution surface as it stood when the declines were
+last verified, and fails when that surface changes. The failure is not "a
+decline is wrong" — it cannot know that. It is **"the ground these declines
+stand on has moved; go and look"**, raised at the only moment the check is cheap
+and the only moment it is reliably remembered: when the suite runs.
+
+A rule in a document asking the same thing already existed in spirit and was
+broken repeatedly by the same author who wrote it. A failing test is not more
+virtuous, only harder to walk past.
+
+WHAT IT DELIBERATELY DOES NOT DO
+---------------------------------
+It does not try to match a module to the decline it might invalidate. That
+mapping is a judgement — `session_calendar.py` did not mention C5 and
+`paper_simulator.py` did not mention Domain D — and a heuristic that guessed
+would either miss those or drown the signal in false positives. It reports what
+moved and leaves the judgement where judgement belongs.
+
+**Removals count too.** A capability deleted can invalidate a decline in the
+other direction: a scenario scored on a surface that no longer exists.
+"""
+
+from __future__ import annotations
+
+import pathlib
+from dataclasses import dataclass
+
+PACKAGE = pathlib.Path(__file__).resolve().parent.parent
+
+#: The directories whose contents a decline of the form "Apex has no X" is
+#: implicitly a claim about. `scenarios/` is excluded deliberately — it is the
+#: harness, and a change there is not a change in Apex's capability.
+WATCHED = ("runtime", "execution")
+
+
+def surface() -> tuple:
+    """Every module a capability could arrive in, sorted and qualified."""
+    out = []
+    for sub in WATCHED:
+        directory = PACKAGE / sub
+        if not directory.is_dir():
+            continue
+        out += [f"{sub}/{p.name}" for p in directory.glob("*.py")
+                if p.name != "__init__.py"]
+    return tuple(sorted(out))
+
+
+#: The surface as it stood when the 100 declines in `apex_harness_m11.py` were
+#: last verified against it. **Re-record this only after re-reading the
+#: declines**, never to make a failing test pass — doing the latter converts
+#: this from a control into a formality, which is precisely what it exists to
+#: replace.
+VERIFIED_ON = "2026-08-07"
+VERIFIED_SURFACE = (
+    "execution/cost_model.py",
+    "execution/cost_registry.py",
+    "execution/fees.py",
+    "execution/intraday_spread_profile.py",
+    "execution/live_adapter_base.py",
+    "execution/live_binance_adapter.py",
+    "execution/live_factory.py",
+    "execution/live_ibkr_adapter.py",
+    "execution/live_kraken_adapter.py",
+    "execution/live_order_router.py",
+    "runtime/attribution.py",
+    "runtime/component_health.py",
+    "runtime/corporate_actions.py",
+    "runtime/cost_divergence.py",
+    "runtime/data_integrity.py",
+    "runtime/economics.py",
+    "runtime/execution_probe.py",
+    "runtime/execution_quality.py",
+    "runtime/execution_token.py",
+    "runtime/exposure_ladder.py",
+    "runtime/fee_change.py",
+    "runtime/kernel.py",
+    "runtime/kill_conditions.py",
+    "runtime/kill_switch.py",
+    "runtime/live_bot.py",
+    "runtime/live_event_enricher.py",
+    "runtime/live_lifecycle.py",
+    "runtime/live_order_state.py",
+    "runtime/live_position_state.py",
+    "runtime/live_reconcile.py",
+    "runtime/live_risk.py",
+    "runtime/live_state_store.py",
+    "runtime/open_positions.py",
+    "runtime/paper_bot.py",
+    "runtime/paper_live_runner.py",
+    "runtime/paper_portfolio.py",
+    "runtime/paper_simulator.py",
+    "runtime/partial_position.py",
+    "runtime/pipeline.py",
+    "runtime/reconcile.py",
+    "runtime/restart_recovery.py",
+    "runtime/session_calendar.py",
+    "runtime/source_health.py",
+    "runtime/spread_monitor.py",
+    "runtime/trade_lifecycle.py",
+    "runtime/trade_recorder.py",
+    "runtime/tradeability.py",
+    "runtime/types.py",
+    "runtime/universe.py",
+    "runtime/universe_applicability.py",
+    "runtime/window_continuity.py",
+)
+
+
+@dataclass(frozen=True)
+class SurfaceDrift:
+    """What has arrived or gone since the declines were verified."""
+    added: tuple
+    removed: tuple
+
+    @property
+    def drifted(self) -> bool:
+        return bool(self.added or self.removed)
+
+    def summary(self) -> str:
+        if not self.drifted:
+            return (f"runtime and execution surface unchanged since "
+                    f"{VERIFIED_ON}: {len(VERIFIED_SURFACE)} modules")
+        lines = [
+            "THE GROUND THE SCENARIO DECLINES STAND ON HAS MOVED.",
+            "",
+            f"Verified against the surface as at {VERIFIED_ON}. Since then:",
+        ]
+        if self.added:
+            lines.append(f"  ARRIVED ({len(self.added)}): "
+                         + ", ".join(self.added))
+        if self.removed:
+            lines.append(f"  GONE ({len(self.removed)}): "
+                         + ", ".join(self.removed))
+        lines += [
+            "",
+            "Every decline asserting that Apex lacks a capability was true when",
+            "written and may not be now. Four such declines went stale unnoticed",
+            "on 2026-08-07 alone — C5's session concept, Domain D's paper fills,",
+            "B2/C2's multi-instrument universe, and D2-1's remainder state.",
+            "",
+            "Re-read the declines in `scenarios/apex_harness_m11.py` against the",
+            "modules above, harvest what has become scoreable, then update",
+            "VERIFIED_SURFACE and VERIFIED_ON in this file.",
+            "",
+            "Updating them WITHOUT re-reading the declines makes this a",
+            "formality, which is the failure it was built to replace.",
+        ]
+        return "\n".join(lines)
+
+
+def drift() -> SurfaceDrift:
+    now = set(surface())
+    verified = set(VERIFIED_SURFACE)
+    return SurfaceDrift(added=tuple(sorted(now - verified)),
+                        removed=tuple(sorted(verified - now)))
