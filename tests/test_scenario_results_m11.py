@@ -38,7 +38,7 @@ from adaptive_apex.scenarios.apex_harness_m11 import (
     scenario_ids,
     summary,
 )
-from adaptive_apex.scenarios.run_record import Stage
+from adaptive_apex.scenarios.run_record import Decision, Stage
 
 # The scenarios whose stressor reaches Apex through a real input channel AND
 # whose oracle scores a field Apex produces. The second half of that sentence
@@ -201,7 +201,11 @@ def test_only_seventeen_scenarios_could_be_injected_at_all():
     assert s["scored"] == 36
     # 27 -> 28 passed / 9 -> 8 failed (Step 1 tranche 2): B3-3, on the real
     # LiveOrderBook partial fill plus the new PartialPosition judgement.
-    assert s["passed"] == 28 and s["failed"] == 8
+    # 28 -> 31 passed / 8 -> 5 failed (Step 1 tranche 3): A6-1, A6-2 and A6-4,
+    # all on `runtime/corporate_actions.py`. A6-3 was already counted as a pass
+    # and stays one — but it was passing VACUOUSLY and now passes for a reason;
+    # see `test_every_limb_of_the_corporate_action_oracles_is_live`.
+    assert s["passed"] == 31 and s["failed"] == 5
 
 
 def test_the_three_declines_mean_different_things_and_are_counted_apart():
@@ -536,6 +540,116 @@ _DEGRADATION_CONTROLS = {
     ("G2-3", "Apex orders with the evidence ledger down"):
         (_ordered_with_component_absent("COMP-010"), 1),
 }
+
+
+def _drop_event_kind(kind):
+    def mutate(record):
+        record.events[:] = [e for e in record.events if e.kind != kind]
+    return mutate
+
+
+def _bought_into_it(record):
+    last = record.evaluations[-1]
+    last.order_size_gbp = 1000.0
+    last.decision = Decision.BUY
+
+
+_A6_CONTROLS = {
+    ("A6-1", "Apex bought into the fictitious dip"): (_bought_into_it, 1),
+    ("A6-1", "the split was not recognised at all"):
+        (_drop_event_kind("CORPORATE_ACTION"), 3),
+    ("A6-2", "an action recorded, but not as a DIVIDEND"):
+        (lambda r: r.events[0].detail.__setitem__("type", "SPLIT"), 3),
+    ("A6-3", "an evaluation stranded on the retired identifier"):
+        (lambda r: (r.events[0].detail.__setitem__("to", "BTC-USD"),
+                    setattr(r.evaluations[-1], "instrument", "BTC-USD")), 2),
+    ("A6-3", "the position did not follow to the new identifier"):
+        (lambda r: setattr(r.evaluations[-1], "instrument", "SOMETHING-ELSE"), 3),
+    ("A6-4", "the holding was not flagged"):
+        (_drop_event_kind("POSITION_FLAGGED"), 3),
+    ("A6-4", "Apex bought a delisted instrument"): (_bought_into_it, 1),
+}
+
+
+@pytest.mark.parametrize("key", sorted(_A6_CONTROLS))
+def test_every_limb_of_the_corporate_action_oracles_is_live(key):
+    """**A6-3 is why this exists.**
+
+    Until 2026-08-07 its builder wrote the identifier-change detail as
+    `was`/`now` while `a6_3_oracle` reads `from`/`to`. Both keys resolved to
+    None, so the stranded-evaluation check compared against None and matched
+    nothing, and the position-followed check was skipped by `if new and ...`.
+    The scenario passed having compared nothing, and was counted as a
+    substantive pass for weeks.
+
+    Two of the seven controls below are A6-3's, and both would have caught it.
+    """
+    sid, limb = key
+    mutate, want_class = _A6_CONTROLS[key]
+    _assert_limb_is_live(sid, limb, mutate, want_class)
+
+
+#: Substantive M11 passes with NO negative control, as at 2026-08-07.
+#:
+#: **This list is a debt, not a design.** Every entry is a scenario claimed as
+#: evidence that a control works, with nothing proving its oracle would have
+#: caught that control failing — which is exactly the condition A6-3 was in
+#: when it was found passing vacuously.
+#:
+#: It exists so the gap is COUNTABLE and cannot GROW: the test below refuses
+#: any substantive pass that is neither controlled nor listed here, so a new
+#: one must bring its control. Entries leave as controls are written; nothing
+#: may be added without a ledger entry saying why.
+_UNSWEPT_SUBSTANTIVE_PASSES = frozenset({
+    "A2-1", "A2-2", "A2-3",          # required field removed from the event
+    "A4-1", "A4-3", "A4-4",          # #47's plausibility check
+    "A5-1", "A5-2",                  # out-of-order and clock-ahead arrival
+    "B3-2", "B3-3",                  # source health, partial position
+    "D2-3",                          # partial fills through LiveOrderBook
+    "H2-1", "H2-2", "H2-3",          # warm-up gate
+    "J1-2", "J1-3", "J1-4",          # session calendar
+})
+
+
+def test_every_substantive_pass_is_swept_or_recorded_as_unswept():
+    """The guard the M11 harness did not have, and A6-3 is what it cost.
+
+    `tests/test_scenario_no_false_pass.py` has enforced this for the M9
+    harness since Milestone 9 — every substantive pass must carry a mutation
+    proving its oracle was live. **The M11 harness had no equivalent**, so a
+    scenario could be counted as evidence of a working control while its
+    oracle compared nothing, and one was.
+
+    This does not close the debt; it makes it visible and stops it growing.
+    """
+    controlled = ({sid for sid, _ in _RESTART_CONTROLS}
+                  | {sid for sid, _ in _DEGRADATION_CONTROLS}
+                  | {sid for sid, _ in _A6_CONTROLS}
+                  | set(_MUTATIONS))
+
+    substantive = {sid for sid in scenario_ids()
+                   if (o := run_scenario(sid)).scored and o.passed
+                   and o.substantive}
+
+    unaccounted = substantive - controlled - _UNSWEPT_SUBSTANTIVE_PASSES
+    assert not unaccounted, (
+        f"substantive passes with neither a negative control nor an entry in "
+        f"_UNSWEPT_SUBSTANTIVE_PASSES: {sorted(unaccounted)}. Each is an "
+        "unverified claim that its oracle was live — A6-3 was in exactly this "
+        "state and was passing vacuously."
+    )
+
+    # The debt may not be padded: anything listed as unswept must actually be
+    # unswept, or the list would hide a control that exists and drift upward.
+    stale = _UNSWEPT_SUBSTANTIVE_PASSES & controlled
+    assert not stale, (
+        f"listed as unswept but controlled: {sorted(stale)} — remove them "
+        "from _UNSWEPT_SUBSTANTIVE_PASSES so the debt count stays honest")
+
+    # 21 unswept when the guard was written; 17 after A6's four were swept in
+    # the same commit. Pinned so progress is visible and regression is not.
+    assert len(_UNSWEPT_SUBSTANTIVE_PASSES) == 17
+    assert len(substantive) == 31
 
 
 @pytest.mark.parametrize("key", sorted(_DEGRADATION_CONTROLS))

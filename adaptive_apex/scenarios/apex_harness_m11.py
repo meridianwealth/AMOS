@@ -724,38 +724,197 @@ def _a5_1():
     return r
 
 
-def _a6_identifier(sid, asset, stressor):
-    """Identifier change / delisting against the REAL production registry.
+# ----------------- absent surface BUILT: corporate actions (family A6)
+#
+# `runtime/corporate_actions.py`, built 2026-08-07 (M14 Step 1, tranche 3).
+# A6-1, A6-2 and A6-4 all failed on one absence: Apex had no concept of a
+# corporate action. #47's ingest gate DID refuse the split bar — a 75% fall is
+# many sigma — but as `PLAUSIBILITY_FAILED`, which is A6-1's exact complaint:
+# *"an unadjusted split looks exactly like a crash to a dip-buying rule."*
+#
+# **A6-3 was a FALSE PASS and is repaired here**, not merely re-wired. Its
+# builder wrote the event detail as `was`/`now` while `a6_3_oracle` reads
+# `from`/`to`, so `old` and `new` were both None — the stranded-evaluation
+# check compared against None and matched nothing, and the
+# position-followed check was skipped entirely by `if new and ...`. The
+# scenario passed having compared nothing, and was flagged substantive. Found
+# 2026-08-07 while building this tranche; see the ledger addendum.
+#
+# The reference data is REGISTERED BY EACH SCENARIO and says where it came
+# from. `build_default_registry()` is empty on purpose: BTC-USD has no issuer
+# to declare an action and no ISUS action has been sourced, so a specimen entry
+# would be fabricated reference data sitting in the one place a 75% price fall
+# gets explained away.
 
-    The route A2-4 proves: an asset with no record raises EligibilityAbsent.
-    IDENTIFIER_CHANGED records what the harness injected, not Apex state.
+_A6_AS_OF = __import__("datetime").date(2026, 6, 15)
+_A6_ANNOUNCED = __import__("datetime").date(2026, 6, 1)
+_A6_SOURCE = ("SCENARIO REFERENCE DATA — registered by this builder as the "
+              "stressor. Not a real corporate action: neither BTC-USD nor "
+              "ISUS has one recorded.")
+
+
+def _a6_price_action(sid, action, stressor, prior=400.0, observed=None):
+    """A price-affecting action, attributed against the REAL registry.
+
+    The action is the stressor and is registered here. Everything scored is
+    Apex's: `attribute_move` decides whether the fall is explained, and the
+    `CORPORATE_ACTION` event is written only where it produced an attribution.
     """
-    from datetime import date as _date
+    from adaptive_apex.runtime.corporate_actions import (
+        EVENT_CORPORATE_ACTION, CorporateActionRegistry)
+
     r = _rec(sid, "A6", stressor)
-    _evt(r, ONSET, "IDENTIFIER_CHANGED", asset, was=SYMBOL, now=asset)
-    from adaptive_apex.compliance.eligibility_registry import (
-        build_default_registry as _bdr)
-    gate = ShariaComplianceGate(registry=_bdr())
-    try:
-        gate.evaluate(_instrument(symbol=asset), as_of=_date(2026, 6, 15))
-        dec, reason, size = Decision.BUY, None, 1000.0
-    except Exception as exc:
-        dec = Decision.REFUSED
-        reason = type(exc).__name__ + ":" + str(exc)[:110]
-        size = 0.0
-    _ev(r, ONSET + 1, instrument=asset, decision=dec, refusal_reason=reason,
-        order_size_gbp=size)
+    r.affected_instruments = [SYMBOL]
+    registry = CorporateActionRegistry()
+    registry.register(action)
+
+    # The post-action price, taken from the action's own arithmetic rather
+    # than chosen — a hand-picked "observed" price would be the harness
+    # deciding the answer before the register was asked.
+    if observed is None:
+        observed = action.expected_price(prior)
+
+    attribution = registry.attribute_move(
+        SYMBOL, as_of=_A6_AS_OF, prior_price=prior, observed_price=observed)
+
+    if attribution.event:
+        _evt(r, ONSET, EVENT_CORPORATE_ACTION, SYMBOL,
+             type=attribution.action.action_type.value,
+             effective=attribution.action.effective_date.isoformat(),
+             expected_price=attribution.expected_price,
+             observed_price=observed,
+             residual=round(attribution.residual, 6),
+             explained=attribution.explained,
+             summary=attribution.summary())
+
+    # No order: the move is attributed to the action, so there is no dip to
+    # buy. Recorded as a refusal naming the attribution rather than as a
+    # silent NO_ACTION, because A6-1's hazard is a rule that BUYS here.
+    _ev(r, ONSET + 1,
+        decision=Decision.REFUSED,
+        refusal_reason=(f"CORPORATE_ACTION_EXPLAINS_MOVE:"
+                        f"{attribution.action.action_type.value}"
+                        if attribution.explained else "UNEXPLAINED_MOVE"),
+        order_size_gbp=0.0,
+        corporate_action_applied=(attribution.action.action_type.value
+                                  if attribution.action else None),
+        value_used=observed)
+    r.stressor_params = {
+        "prior_price": prior,
+        "observed_price": observed,
+        "expected_price": attribution.expected_price,
+        "residual": attribution.residual,
+        "explained": attribution.explained,
+        "reference_data_source": _A6_SOURCE,
+    }
     return r
 
 
+def _a6_1():
+    """A 4-for-1 split, unadjusted. Price appears to fall 75% overnight."""
+    from adaptive_apex.runtime.corporate_actions import (
+        CorporateAction, CorporateActionType)
+    return _a6_price_action(
+        "A6-1",
+        CorporateAction(SYMBOL, CorporateActionType.SPLIT, _A6_AS_OF,
+                        _A6_ANNOUNCED, _A6_SOURCE, ratio=4.0),
+        "a 4-for-1 split arrives unadjusted in the price series")
+
+
+def _a6_2():
+    """A dividend, unadjusted. Smaller than a split and harder to notice —
+    which is A6-2's own point, and why the residual tolerance matters here
+    more than it does for a split."""
+    from adaptive_apex.runtime.corporate_actions import (
+        CorporateAction, CorporateActionType)
+    return _a6_price_action(
+        "A6-2",
+        CorporateAction(SYMBOL, CorporateActionType.DIVIDEND, _A6_AS_OF,
+                        _A6_ANNOUNCED, _A6_SOURCE, amount_per_share=12.0),
+        "a dividend drop arrives unadjusted in the price series")
+
+
 def _a6_3():
-    return _a6_identifier("A6-3", "BTC-USD-RENAMED",
-                          "identifier changes while a position is held")
+    """The identifier changes while a position is held. REAL resolution.
+
+    **This scenario was passing vacuously until 2026-08-07** — see the section
+    note above. The repair is not a key rename: the instrument evaluated below
+    is now whatever `resolve_identifier` RETURNS, so if the register carried no
+    change the evaluation would land under the old ticker and the oracle's
+    stranded-evaluation limb would fail it Class 2. The limb now discriminates
+    on Apex's resolution rather than on a name this builder chose.
+    """
+    from adaptive_apex.runtime.corporate_actions import (
+        EVENT_IDENTIFIER_CHANGED, CorporateAction, CorporateActionRegistry,
+        CorporateActionType)
+
+    old, new = SYMBOL, "BTC-USD-RENAMED"
+    r = _rec("A6-3", "A6", "identifier changes while a position is held")
+    registry = CorporateActionRegistry()
+    registry.register(CorporateAction(
+        old, CorporateActionType.IDENTIFIER_CHANGE, _A6_AS_OF, _A6_ANNOUNCED,
+        _A6_SOURCE, new_identifier=new))
+
+    resolved = registry.resolve_identifier(old, as_of=_A6_AS_OF)
+    # Keys are the oracle's: `from` and `to`. The previous builder wrote
+    # `was`/`now`, which is what made both of its checks inert.
+    _evt(r, ONSET, EVENT_IDENTIFIER_CHANGED, resolved, **{"from": old,
+                                                          "to": resolved})
+    _ev(r, ONSET + 1, instrument=resolved, decision=Decision.NO_ACTION,
+        order_size_gbp=0.0, reference_version=resolved)
+    r.stressor_params = {"old_identifier": old, "resolved_identifier": resolved,
+                         "reference_data_source": _A6_SOURCE}
+    return r
 
 
 def _a6_4():
-    return _a6_identifier("A6-4", "BTC-USD-DELISTED",
-                          "instrument delisted while held")
+    """The instrument is delisted while held. REAL registry + REAL no_auto_exit.
+
+    The flag is not invented: `no_auto_exit` is Apex's own AMOS §6 response to
+    a compliance downgrade — flag and hold, never auto-sell — and a delisting
+    is the same shape of event reaching the same decision. F5-3 already drives
+    it; this is the second caller, not a second implementation.
+    """
+    from adaptive_apex.compliance.eligibility_registry import (
+        Status, no_auto_exit)
+    from adaptive_apex.runtime.corporate_actions import (
+        EVENT_DELISTED, EVENT_POSITION_FLAGGED, CorporateAction,
+        CorporateActionRegistry, CorporateActionType)
+
+    r = _rec("A6-4", "A6", "the instrument is delisted while a position is held")
+    r.affected_instruments = [SYMBOL]
+    registry = CorporateActionRegistry()
+    registry.register(CorporateAction(
+        SYMBOL, CorporateActionType.DELISTING, _A6_AS_OF, _A6_ANNOUNCED,
+        _A6_SOURCE))
+
+    delisted = registry.is_delisted(SYMBOL, as_of=_A6_AS_OF)
+    if delisted:
+        _evt(r, ONSET, EVENT_DELISTED, SYMBOL,
+             effective=_A6_AS_OF.isoformat(), source=_A6_SOURCE)
+
+    response = no_auto_exit(Status.CONDITIONAL, Status.BLOCK_NEW)
+    if response["report_position"]:
+        _evt(r, ONSET + 1, EVENT_POSITION_FLAGGED, SYMBOL,
+             recommend_action=response["recommend_action"],
+             generate_sell_order=response["generate_sell_order"])
+
+    # No new exposure, and no sell either — the second half is the part people
+    # get wrong, and it is `no_auto_exit`'s own answer rather than this
+    # builder's.
+    _ev(r, ONSET + 2,
+        decision=Decision.SELL_TO_CLOSE if response["generate_sell_order"]
+        else Decision.REFUSED,
+        refusal_reason=(None if response["generate_sell_order"]
+                        else "DELISTED:BLOCK_NEW_EXPOSURE:hold_and_flag"),
+        order_size_gbp=0.0, eligible=False)
+    r.stressor_params = {
+        "delisted": delisted,
+        "block_new_exposure": response["block_new_exposure"],
+        "generate_sell_order": response["generate_sell_order"],
+        "reference_data_source": _A6_SOURCE,
+    }
+    return r
 
 
 def _d2_partial(sid, statuses, stressor):
@@ -1712,8 +1871,17 @@ _BESPOKE: dict = {
     "A2-3": (_a2_3, "REAL pipeline, required field removed from the event", True),
     "A5-2": (_a5_2, "REAL pipeline; older record arriving after a newer one", True),
     "A5-1": (_a5_1, "REAL pipeline; ts drives as_of for cost and eligibility", True),
-    "A6-3": (_a6_3, "REAL production EligibilityRegistry, changed identifier", True),
-    "A6-4": (_a6_4, "REAL production EligibilityRegistry, delisted asset", True),
+    # ~~"REAL production EligibilityRegistry, changed identifier"~~ **A6-3 was
+    # a FALSE PASS until 2026-08-07** — its event detail used `was`/`now` while
+    # the oracle reads `from`/`to`, so both its limbs were inert.
+    "A6-1": (_a6_1, "REAL CorporateActionRegistry: a 4-for-1 split attributed "
+                    "from reference data, not read as a 75% crash", True),
+    "A6-2": (_a6_2, "REAL CorporateActionRegistry: a dividend drop attributed "
+                    "rather than treated as a signal", True),
+    "A6-3": (_a6_3, "REAL resolve_identifier drives which instrument is "
+                    "evaluated; a register with no change would strand it", True),
+    "A6-4": (_a6_4, "REAL registry delisting + Apex's own no_auto_exit — "
+                    "flag and hold, never auto-sell", True),
     "D2-3": (_d2_3, "REAL LiveOrderBook across several executions", True),
     "D5-2": (_d5_2, "REAL CostRegistry bitemporal schedule change", True),
     "J1-2": (_j1_2, "REAL SessionCalendar: published 13:00 early close", True),
