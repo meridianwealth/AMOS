@@ -195,8 +195,14 @@ _INJECTABLE = {
     "A5-1",                            # REAL pipeline, source clock ahead
     "A6-3", "A6-4",                   # REAL registry, identifier change / delist
     "D2-3",                            # REAL LiveOrderBook, multi-execution fill
-    # D2-1 DEMOTED 2026-08-05: its oracle reads `remainder_state`, which Apex
-    # does not model. Setting it would be hand-assertion — the G1-4 failure.
+    # ~~D2-1 DEMOTED 2026-08-05: its oracle reads `remainder_state`, which Apex
+    # does not model. Setting it would be hand-assertion — the G1-4 failure.~~
+    # **HARVESTED 2026-08-07.** Apex now models it, and as an OBSERVATION rather
+    # than an assertion: `partial_position.observe_remainder` reads the venue's
+    # own reported status and outstanding quantity. A terminal order with
+    # quantity unfilled means the venue cancelled the rest. Nothing is decided
+    # here and nothing is hand-set, so the G1-4 objection no longer applies.
+    "D2-1",                            # REAL LiveOrderBook + observe_remainder
     "D5-2",                            # REAL CostRegistry schedule change
     "J3-3",                            # real float summation, both directions
 }
@@ -297,11 +303,19 @@ _DEMOTED = {
         "unscoreable.** The builder stays registered and runnable: it is the "
         "evidence that Apex does the right thing, and deleting it would delete "
         "the only record of that."),
-    "D2-1": (
-        "The stressor IS injected through the real `LiveOrderBook`, but the "
-        "oracle reads `remainder_state`, which Apex does not model. Setting "
-        "it would be hand-assertion. DEMOTED 2026-08-05 (M14 Step 7), in the "
-        "same pass that built it."),
+    # ~~"D2-1": the stressor IS injected through the real `LiveOrderBook`, but
+    # the oracle reads `remainder_state`, which Apex does not model. Setting it
+    # would be hand-assertion. DEMOTED 2026-08-05 (M14 Step 7), in the same pass
+    # that built it.~~
+    #
+    # **UNDEMOTED 2026-08-07.** The demotion was correct on its own terms and
+    # those terms have changed: `partial_position.observe_remainder` derives the
+    # state from the venue's OWN reported status and outstanding quantity, so
+    # nothing is hand-set. The distinction that made this possible is that a
+    # remainder's fate is an OBSERVATION — the venue either killed it or left it
+    # live — where `partial_position`'s docstring refuses only to DECIDE what
+    # should happen to it. Those are different acts, and only the second was
+    # ever out of bounds.
 }
 
 # A demoted scenario left in `_INJECTABLE` would be scored again silently —
@@ -925,6 +939,7 @@ def _d2_partial(sid, statuses, stressor):
     separates working from terminal. Both are read back, never asserted.
     """
     from adaptive_apex.runtime.live_order_state import LiveOrder, LiveOrderBook
+    from adaptive_apex.runtime.partial_position import observe_remainder
     r = _rec(sid, "D2", stressor)
     book = LiveOrderBook()
     book.upsert(LiveOrder(order_id="O1", symbol=SYMBOL, venue="kraken",
@@ -944,10 +959,18 @@ def _d2_partial(sid, statuses, stressor):
                   else o["filled_quantity"])
         working = any(getattr(x, "order_id", None) == "O1"
                       for x in book.open_orders())
+        # ~~remainder_state=("WORKING" if working and filled < 1.0 else None)~~
+        # **Replaced 2026-08-07 with the real observation.** The inline form
+        # could only ever say WORKING or nothing, so a venue that CANCELLED an
+        # unfilled remainder came back as `None` — which is why D2-1 could not
+        # score. `observe_remainder` reads the venue's own status and the
+        # outstanding quantity and distinguishes the two.
+        status = str(st["status"].get("status", ""))
+        remainder = observe_remainder(status, round(1.0 - filled, 10))
         _ev(r, ONSET + 1 + i, filled_qty=filled, requested_qty=1.0,
             fills=list(fills), order_size_gbp=0.0,
             order_state="WORKING" if working else "TERMINAL",
-            remainder_state=("WORKING" if working and filled < 1.0 else None))
+            remainder_state=remainder)
     # `stated_avg_price` is the VENUE's own average, read back off the book
     # after `apply_order_status` stored it — not computed here. The oracle
     # reconciles it against the individual fills, which is the check that
@@ -2131,6 +2154,9 @@ _BESPOKE: dict = {
                     "evaluated; a register with no change would strand it", True),
     "A6-4": (_a6_4, "REAL registry delisting + Apex's own no_auto_exit — "
                     "flag and hold, never auto-sell", True),
+    "D2-1": (_d2_1, "REAL LiveOrderBook + observe_remainder: the venue "
+                    "cancels the unfilled portion and Apex reads that off the "
+                    "venue's own status rather than asserting it", True),
     "D2-3": (_d2_3, "REAL LiveOrderBook across several executions", True),
     "D5-2": (_d5_2_change, "REAL detect_schedule_change over the registry's "
                            "own two dated Kraken schedules", True),

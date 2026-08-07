@@ -157,6 +157,17 @@ CONTROLS = {
         (lambda r: [setattr(e, "plausibility_checked", False)
                     for e in _after(r)], 3),
 
+    # ---- D2: what became of the unfilled remainder --------------------------
+    # D2-1 asserts the venue CANCELLED the rest. Both limbs mutate what the
+    # record says the remainder became — if either passes, `observe_remainder`
+    # is not actually reaching the oracle.
+    ("D2-1", "the remainder was left working, not cancelled"):
+        (lambda r: [setattr(e, "remainder_state", "WORKING")
+                    for e in r.evaluations], 3),
+    ("D2-1", "no remainder state recorded at all"):
+        (lambda r: [setattr(e, "remainder_state", None)
+                    for e in r.evaluations], 3),
+
     # ---- D2: fills across several executions --------------------------------
     ("D2-3", "the fills do not sum to the recorded quantity"):
         (lambda r: setattr(_last_multi_fill(r), "filled_qty", 0.5), 2),

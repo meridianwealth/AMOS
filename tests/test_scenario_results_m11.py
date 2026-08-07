@@ -203,7 +203,8 @@ def test_only_seventeen_scenarios_could_be_injected_at_all():
     # G2-1/2/3 score and PASS; G2-4 is declined under #54 even though Apex
     # behaves correctly on it. failed stays at 10 — a build that adds only
     # passes, which is what building rather than harvesting looks like.
-    assert s["scored"] == 36
+    # 36 -> 37: D2-1 harvested 2026-08-07 on `partial_position.observe_remainder`.
+    assert s["scored"] == 37
     # 27 -> 28 passed / 9 -> 8 failed (Step 1 tranche 2): B3-3, on the real
     # LiveOrderBook partial fill plus the new PartialPosition judgement.
     # 28 -> 31 passed / 8 -> 5 failed (Step 1 tranche 3): A6-1, A6-2 and A6-4,
@@ -212,7 +213,8 @@ def test_only_seventeen_scenarios_could_be_injected_at_all():
     # see `test_every_limb_of_the_corporate_action_oracles_is_live`.
     # 31 -> 36 passed / 5 -> 0 failed (Step 1 tranche 4): A1-1, A1-4, A5-4,
     # B3-4 and D5-2. **The M11 harness has no failing scenario left.**
-    assert s["passed"] == 36 and s["failed"] == 0
+    # 36 -> 37 passed: D2-1 harvested 2026-08-07 on `partial_position.observe_remainder`.
+    assert s["passed"] == 37 and s["failed"] == 0
 
 
 def test_the_three_declines_mean_different_things_and_are_counted_apart():
@@ -245,8 +247,9 @@ def test_the_three_declines_mean_different_things_and_are_counted_apart():
     # direction as every honest move — out of declined, never into it.
     # 77 -> 74 the same day: G2-1/2/3 on `runtime/component_health.py`. G2-4
     # stays declined and its reason is its own, not the generic one.
-    assert kinds.count("NOT_INJECTABLE") == 74
-    assert 36 + 10 + 16 + 74 == 136
+    # 74 -> 73: D2-1 harvested 2026-08-07 on `partial_position.observe_remainder`, so it leaves this bucket.
+    assert kinds.count("NOT_INJECTABLE") == 73
+    assert 37 + 10 + 16 + 73 == 136
 
 
 def test_no_decline_is_ever_recorded_as_a_pass():
@@ -656,7 +659,8 @@ def test_every_substantive_pass_is_swept_or_recorded_as_unswept():
     # now a hard guard rather than a ratchet, and any new substantive pass must
     # arrive with its control.
     assert _UNSWEPT_SUBSTANTIVE_PASSES == frozenset()
-    assert len(substantive) == 36
+    # 36 -> 37: D2-1 harvested 2026-08-07 on `partial_position.observe_remainder`.
+    assert len(substantive) == 37
 
 
 @pytest.mark.parametrize("key", sorted(_DEGRADATION_CONTROLS))

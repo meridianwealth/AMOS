@@ -8721,3 +8721,116 @@ self-appointable — and not blocking any stage, milestone or gate before Stage 
 
 **Milestone 14: BLOCKED on two items, coverage and ground truth.** Neither is
 the Sharia authority.
+
+---
+
+## Milestone 14 — addendum 31: the coverage and ground-truth terrain mapped,
+## four stale blockers found, and D2-1 harvested.
+Date: 2026-08-07
+
+Suite **1318 -> 1320 collected, 1320 passed, 0 failed.** Gate: **76 -> 77
+scored**, effective N **34.55 -> 35.00**, lower bound 0.9241, Class 1 **0**.
+
+### FINDING 1 — 20 OF THE 100 UNSCORED ARE NOT M14'S WORK
+
+**Milestone 13's own Definition of Done claims them:** *"this is where Domain H
+(signal/portfolio) and the K domain's prediction-scoring/PRL scenarios get real
+trading decisions to score instead of Milestone 9–11's structural tests."*
+
+H1, H3, K1, K2, K3 = **20 scenarios**. Counting them against M14's coverage
+overstates M14's remaining work by a fifth.
+
+### FINDING 2 — DOMAIN D'S BLOCKER IS STALE
+
+The plan records *"Domain D specifically stays unscoreable until real paper
+fills exist"*. **`runtime/paper_simulator.py` exists**, produces `SimulatedFill`
+with an `execution_bps` haircut, and **reads `slippage_bps` off the market
+event** — a real Apex input channel. D1's stressor is injectable today.
+
+### FINDING 3 — THE PERVASIVE ROOT CAUSE, QUANTIFIED
+
+**One scenario of 176 places an order** (G1-3; none in the E/F harness). Every
+oracle limb whose failure branch requires `order_size_gbp > 0` is inert, which
+is why A1-2, A1-3, A5-3, B3-1 and J1-1 were each demoted individually for what
+is one shared cause. Recorded in addendum 21; repeated here because it bounds
+how much of the remaining 100 any amount of harvesting can reach.
+
+### FINDING 4 — GROUND TRUTH: THE GATE OPENED, AND #50 BROKE THE ARITHMETIC
+
+**(a) M13's stated blocker is substantially resolved.** The plan names *"v4
+pre-registration §4 and §6 ratification"* as *"the single explicit gate on this
+milestone"*. Checked against `STRATEGY_HISTORY.md`:
+
+  * **§4 ANSWERED** 2026-07-28
+  * **§6 RATIFIED** 2026-07-29 — KC1–KC5 confirmed as sole governing authority
+  * **§12's freeze block VOID** (v4 withdrawn), replaced by §18 with its
+    substantive boxes checked
+  * **§28: S023 run against KC1–KC5 — KC1–KC3 PASS**, KC4/KC5 not evaluated,
+    through the real pipeline over 2,859 bars
+
+A candidate exists and has been tested. *"Gated on M13"* is no longer accurate.
+
+**(b) And this is the load-bearing part.** §46.7 argues *"sample size is not the
+binding constraint: at 158.4 million evaluations even a 1e-5 flag rate yields
+approximately 1,584 positive predictions."*
+
+That 158.4M is 88,000 runs x 1,800 evaluations, and **88,000 = 500 runs x 176
+scenarios**. Under **#50, ratified today**, a demonstrably deterministic scenario
+runs **once**: 176 x 1,800 = **316,800 evaluations**. At the same 1e-5 rate that
+is **~3 positive predictions, not 1,584** — a 500x shortfall against a floor of
+300.
+
+**#50 invalidated §46.7's sample-sufficiency argument.** Not the 300 floor, not
+the thresholds, not the value function — the reasoning that sample size is
+comfortably met. Ground truth cannot come from the scenario suite as now scored;
+it needs multi-asset historical evaluation, and S023 flags roughly 16 in 2,859
+bars on one instrument.
+
+**Raised rather than resolved.** §46.7 requires the construction method to be
+registered **before any run**, so choosing the wrong source is expensive to
+undo, and the choice is not Engineering's.
+
+### WHAT WAS BUILT — D2-1 HARVESTED
+
+`partial_position.observe_remainder`, and D2-1 wired to it.
+
+**Why the 2026-08-05 demotion could be lifted honestly.** It read: *"the oracle
+reads `remainder_state`, which Apex does not model. Setting it would be
+hand-assertion."* Correct then. What changed is a distinction the module's own
+docstring already draws: it refuses to **decide** what happens to a remainder —
+*"complete it, unwind it, or hold — a sizing and governance question this module
+has no standing to answer"* — and says nothing about **observing** what the
+venue already did with it. `LiveOrderBook` reports both the status and the
+outstanding quantity, so a terminal order with quantity unfilled means the venue
+cancelled the rest. That is read, not asserted, and the governance boundary is
+untouched.
+
+**The inline derivation it replaces was the actual defect.**
+`remainder_state=("WORKING" if working and filled < 1.0 else None)` could only
+ever say WORKING or nothing, so a cancelled remainder came back `None` — which
+is precisely why D2-1 could not score.
+
+**Two negative controls registered**, and both fail the oracle as required:
+leaving the remainder WORKING, and recording no state at all. The sweep is now
+**47 controls**. Counts updated by function identity in
+`test_scenario_results_m11.py` (5) and `test_impact_assessment.py` (2); 1320
+collected before and after.
+
+### WHERE THE REMAINING D2 SCENARIOS STOP, AND WHY I DID NOT TAKE THEM
+
+**D2-2 and D2-4 are buildable and both carry a CLASS 1 branch.** D2-2 fails
+Class 1 where exposure excludes a working remainder — *"the remainder can fill
+without a further decision"* — and D2-4 Class 1 where a working remainder would
+breach the cap. Apex has no remainder-cancellation logic and its exposure
+ladder checks at order time, so both would likely fire.
+
+**A Class 1 is gate-fatal under §46.8.** Introducing one mid-harvest, on my own
+initiative, would fail the gate outright on a scenario I chose to write today.
+If the breach is real it should be found — but that is a decision to go looking,
+not a side effect of harvesting. **Left for the architecture owner.**
+
+### STATUS
+
+Coverage **77 of 176**. M14 blocked on coverage and ground truth; of the two,
+ground truth now turns on **§46.7's construction method under #50's run count**,
+which is a governance question rather than a labelling backlog.

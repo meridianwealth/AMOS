@@ -68,6 +68,44 @@ KNOWN_GAPS: tuple[str, ...] = (
 )
 
 
+#: What became of the unfilled portion. **These are OBSERVATIONS of the venue's
+#: own reported order state, not decisions this module takes.** The distinction
+#: is the whole reason they can live here: the module refuses to decide what to
+#: do with a remainder (see the docstring above), and reporting what the venue
+#: already did with it is a different act entirely.
+REMAINDER_WORKING = "WORKING"      # order not terminal, quantity still live
+REMAINDER_CANCELLED = "CANCELLED"  # order terminal with quantity unfilled
+
+#: Venue statuses that mean the order is finished. Same set as
+#: `LiveOrderBook`, deliberately — two modules disagreeing about what
+#: "terminal" means would put an order in two states at once.
+TERMINAL_STATUSES = frozenset({"FILLED", "CANCELLED", "CANCELED", "REJECTED",
+                               "EXPIRED"})
+
+
+def observe_remainder(status, remaining_qty) -> Optional[str]:
+    """What the VENUE did with the unfilled portion. D2's whole question.
+
+    Returns `None` when there is no remainder to describe — absent, not
+    `CANCELLED`, because "nothing was left over" and "the leftover was killed"
+    are different facts and D2-1 turns on exactly that difference.
+
+    A terminal order with quantity unfilled means the venue cancelled the rest;
+    a live order with quantity unfilled means it is still working and **can
+    still fill without a further decision**, which is why D2-2 requires exposure
+    to count it and D2-4 requires the limit to be re-checked against it.
+    """
+    try:
+        outstanding = float(remaining_qty)
+    except (TypeError, ValueError):
+        return None
+    if outstanding <= 0:
+        return None
+    if str(status).upper() in TERMINAL_STATUSES:
+        return REMAINDER_CANCELLED
+    return REMAINDER_WORKING
+
+
 class FillState(str, Enum):
     NONE = "NONE"            # nothing filled
     PARTIAL = "PARTIAL"      # some filled, less than requested
