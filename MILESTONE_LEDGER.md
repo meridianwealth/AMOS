@@ -7570,3 +7570,135 @@ BUILT and tested. Execution blocked on operator configuration** — IBKR config
 absent, Kraken credentials unset, `live.enabled` false — **and on a venue
 choice.** The gate remains blocked on the per-scenario floor, which #57 holds
 shut independently of all of this.
+
+---
+
+## Milestone 14 — addendum 20: #57 — the intraday dimension built, the premise
+## corrected, and the ruling it actually needs.
+Date: 2026-08-07
+
+Suite **1241 -> 1273 collected, 1273 passed, 0 failed** (+32). Gate **unmoved
+and deliberately so**: 2 scenarios below the floor, lower 95% bound 0.9231,
+effective N 44.36. Nothing here was built to move a number.
+
+### #57'S PREMISE WAS FALSE, AND IT WAS FALSE FOR THE SAME REASON #55 WAS
+
+Open item #57 states that **"Apex has measured no intraday spreads"** and
+concludes the item "is not close" — needing "an operations and data-collection
+programme, not a build."
+
+**That is wrong.** `data/market_events_*.jsonl` holds **51,044 timestamped
+quotes, every one carrying a real `spread_bps`**, from three capture runs
+spanning six UTC dates in April 2026 and covering **all 24 hours**. The
+measurement has been sitting in the repository the whole time.
+
+This is the second finding raised without reading the primary source, after
+#55. The rule recorded then — *read the clause that sets the criterion before
+raising a finding about it* — **extends to data files**, and is restated here
+because restating it is cheaper than making the error a third time.
+
+### WHAT THE DATA ACTUALLY SAYS — FOUR MEASURED FINDINGS
+
+Derived by `scripts/derive_intraday_spread_profile.py`, which is deterministic
+and reproducible; the evidence artifact is
+`artifacts/intraday/btc_usd_source_venue_utc_hour.json`.
+
+1. **The intraday effect is real and structured.** Pooled hourly p99 runs
+   **0.069 bps at 10:00 UTC to 0.622 bps at 22:00 UTC — 9.0x** — clustering
+   around the US equity session and the 13:00-16:00 UTC overlap.
+2. **It is invisible to the median.** Hourly medians span 0.00134..0.00141 bps,
+   a **1.06x** range. **92.4% of all quotes sit at the venue's $0.01 minimum
+   tick**, so the book is tick-pinned and the entire intraday signal lives in
+   the upper tail. A profile built on the median would report, precisely and
+   wrongly, that almost nothing varies. This is why `PhaseSpread` carries four
+   statistics rather than one.
+3. **It is economically immaterial at this venue.** The widest hour's p99 is
+   **0.78% of one side's Kraken taker commission** (0.622 bps against 80 bps).
+   E2-3's hazard is that a constant figure biases execution toward the worst
+   moments; on BTC-USD/kraken the fee dwarfs the intraday variation by more
+   than two orders of magnitude, so **the bias E2-3 describes cannot arise at
+   this instrument and venue** — which is a fact about the venue, not a
+   property of Apex.
+4. **The observations are from a venue Apex de-registered.** Source is
+   Coinbase, struck off on **2026-07-29** for having "never been costed under
+   M4" (open item #31, `execution/fees.py`). Apex executes BTC-USD at Kraken.
+   A spread observed at one venue is not evidence about cost at another.
+
+### WHAT WAS BUILT
+
+`adaptive_apex/execution/intraday_spread_profile.py`,
+`scripts/derive_intraday_spread_profile.py`, and phase bucketing in
+`runtime/spread_monitor.py`. **32 tests.**
+
+  - **A venue guard that refuses rather than substitutes.** A profile observed
+    at one venue raises when asked to speak for another. Silently substituting
+    is R-002's shape — one figure, two unreconciled sources — relocated into
+    the time dimension.
+  - **A 24-hour venue is given no open, mid or close.** `SessionPhase` carries
+    `CONTINUOUS` as the statement that the venue *has* no session, so a crypto
+    observation cannot be labelled `MID` and read later as a mid-session
+    measurement. Crypto observations record on a `UTC_HOUR` basis instead.
+  - **The bands were not fitted to the answer, and that cost the scenario.**
+    Drawing three "phase" bands around the observed 13:00-16:00 and 21:00-22:00
+    peaks would have produced a profile that varies and a scenario that passes.
+    §46.11 names it: *"restatement after results are observed is
+    rationalisation irrespective of its statistical merit, and the argument for
+    it will sound reasonable, which is what makes it dangerous."* Session
+    phases come from the venue's calendar or they do not exist.
+  - **`SpreadMonitor` now buckets by phase** — the wiring its own `KNOWN_GAPS`
+    named as "not done". `phase=` is optional and `None` changes nothing, so
+    every existing caller behaves exactly as before; a test pins that the alarm
+    window is identical with and without it.
+  - **The shipped profile registry is EMPTY**, as
+    `corporate_actions.build_default_registry()` is, and its test says so and
+    says it should be retired deliberately once matched-venue data exists.
+
+### A GUARD CAUGHT ME, AND IT WAS RIGHT
+
+The first version registered the measured Coinbase profile inside the package.
+`tests/test_single_venue_discipline.py::test_no_module_hardcodes_coinbase`
+failed it immediately — that guard exists because pricing a decision against an
+unregistered venue is R-002 itself (open item #31, nine paper records).
+
+**The guard was not weakened.** The profile was removed from the package, the
+generated data module deleted, the de-registered venue struck from
+`CONTINUOUS_VENUES`, and the measurement re-homed to `artifacts/` as evidence.
+A control that is switched off when inconvenient is not a control, and the
+inconvenience here was entirely mine.
+
+### WHY E2-3 STILL FAILS, AND WHAT WOULD CHANGE THAT
+
+`e2_3_oracle` requires two time buckets to resolve **different**
+`cost_resolved_bps`. **The cost path is untouched and resolves exactly what it
+resolved yesterday.** That was deliberate.
+`runtime/spread_monitor.py`'s `KNOWN_GAPS` had already ruled on the question
+before it was asked here:
+
+> *"Feeding an observed spread back into the resolved cost would mean
+> overriding a registered schedule with an observation, **which is a governance
+> act**: the registry's whole discipline is that a cost figure comes from a
+> dated, measured schedule and never from a live reading."*
+
+So writing that wiring and letting a passing scenario argue for it afterwards
+is precisely the governance decision the standing rules reserve. **#57 needs a
+ruling, and it is a narrower one than the item as filed suggests:**
+
+  **(a) May an observed spread condition a resolved cost, and under what
+  guards?** If yes, the remaining work is small and Engineering's. If no, E2-3
+  cannot pass by construction and needs a §46.5 §1.4 disposition — the same
+  route E2-4 needs, and for a related reason.
+
+  **(b) Even with (a) ruled yes, matched-venue observations are required.**
+  Apex has none: BTC-USD data is Coinbase and execution is Kraken; ISUS has one
+  quote snapshot. `SpreadMonitor` now accumulates per phase, so **collection
+  starts on the next paper or live run with no further build** — it needs
+  elapsed time, not an operations programme. Note also that Kraken's schedules
+  model `spread_bps = 0.0`, so even matched-venue crypto observations would
+  have no spread component to condition.
+
+**Recorded rather than resolved.**
+
+Status of #57: **PREMISE CORRECTED, DIMENSION BUILT, MEASUREMENT RECORDED.
+Still failing, now for two stated reasons rather than a missing capability.
+BLOCKED on ruling (a).** Together with #56 it holds the per-scenario floor, and
+therefore the Stage-1 gate, shut.

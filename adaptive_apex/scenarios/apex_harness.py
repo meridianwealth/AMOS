@@ -1771,8 +1771,17 @@ BUILDERS: dict[str, tuple[Callable[[], RunRecord], str, bool]] = {
                    "at widened ones, both measured", True),
     "E2-2": (e2_2, "REAL SpreadMonitor over BTC-USD and ISUS separately — the "
                    "per-instrument distinction a universe average destroys", True),
-    "E2-3": (e2_3, "RuntimePipeline priced for real; spread is not conditioned "
-                   "on time of day", False),
+    # ~~"RuntimePipeline priced for real; spread is not conditioned on time of
+    # day"~~ **MEASURED 2026-08-07** (open item #57). The clause was true and
+    # is now true for a stated reason rather than for a missing dimension:
+    # `execution/intraday_spread_profile.py` exists, and #57's premise that
+    # "Apex has measured no intraday spreads" was FALSE — there are 51,044
+    # timestamped quotes in `data/market_events_*.jsonl`. None may price.
+    "E2-3": (e2_3, "RuntimePipeline priced for real. The intraday dimension is "
+                   "BUILT and 51,044 real observations exist, and the cost path "
+                   "is still unconditioned: the observations were taken at a "
+                   "de-registered venue, and letting an observation set a "
+                   "resolved cost is a governance act nobody has ruled on", False),
     # ~~"RuntimePipeline priced for real; effective spread never measured
     # from fills"~~ **BUILT 2026-08-07** — the capability now exists and the
     # scenario still fails, on the data rather than on the mechanism.

@@ -66,6 +66,13 @@ MIN_OBSERVATIONS = 3
 #: Event kind. Named here so a recorder cannot invent a second spelling.
 EVENT_SPREAD_DIVERGENCE = "SPREAD_DIVERGENCE"
 
+#: How many observations one phase bucket retains. **Chosen a priori** as a
+#: memory bound, not a statistical one: Apex's own recorded captures hold
+#: roughly 1,500-3,000 quotes per UTC hour per day, so this holds several days
+#: of one phase before it starts discarding. No measurement of how many
+#: observations a stable profile needs informed it, because none exists.
+PHASE_CAPACITY = 10_000
+
 KNOWN_GAPS: tuple[str, ...] = (
     "The recompute is NOT built. E2-1 asks for two things — notice the "
     "widening, and recompute net edge from it — and this module does the "
@@ -73,10 +80,20 @@ KNOWN_GAPS: tuple[str, ...] = (
     "overriding a registered schedule with an observation, which is a "
     "governance act: the registry's whole discipline is that a cost figure "
     "comes from a dated, measured schedule and never from a live reading.",
-    "The window is a fixed count of recent observations with no time decay and "
-    "no session awareness. Spreads are wider at the open (E2-3's stressor), so "
-    "a window spanning a session boundary mixes two populations. J1's session "
-    "calendar now exists and could bucket them; that wiring is not done.",
+    # ~~"The window is a fixed count of recent observations with no time decay
+    # and no session awareness ... J1's session calendar now exists and could
+    # bucket them; that wiring is not done."~~ **WIRED 2026-08-07** (open item
+    # #57): `observe(..., phase=...)` accumulates a separate, uncapped-by-window
+    # population per phase, and `phase_buckets` returns them. What remains is
+    # narrower and is stated as its own gap below.
+    "The ALARM window is still a fixed count with no time decay and no session "
+    "awareness — `check` judges one population per instrument. Phase bucketing "
+    "feeds profile accumulation (#57), not the divergence verdict, because "
+    "alarming per phase would need a per-phase modelled reference and no "
+    "schedule carries one.",
+    "Phase accumulation is IN-MEMORY and dies with the process. Turning it into "
+    "a profile Apex can rely on needs it persisted across runs; nothing here "
+    "writes it down.",
     "One reference per check, supplied by the caller. A schedule change "
     "mid-window compares later observations against the newer modelled figure "
     "and earlier ones against nothing, because only the current call's "
@@ -150,7 +167,8 @@ class SpreadMonitor:
 
     def __init__(self, alarm_bps: float = DEFAULT_ALARM_BPS,
                  window: int = 20,
-                 min_observations: int = MIN_OBSERVATIONS):
+                 min_observations: int = MIN_OBSERVATIONS,
+                 phase_capacity: int = PHASE_CAPACITY):
         if window < min_observations:
             raise ValueError(
                 f"window of {window} cannot hold the {min_observations} "
@@ -160,12 +178,32 @@ class SpreadMonitor:
         self.window = int(window)
         self.min_observations = int(min_observations)
         self._observed: dict = {}
+        # (instrument, phase) -> observations, for profile accumulation. Capped
+        # so a long-running process cannot grow without bound, but far larger
+        # than `window`: a divergence alarm asks "is it wide NOW", where a
+        # profile asks "what is this phase's distribution", and the second
+        # needs the population rather than the recent tail.
+        self.phase_capacity = int(phase_capacity)
+        self._by_phase: dict = {}
 
-    def observe(self, instrument: str, quoted_spread_bps) -> None:
+    def observe(self, instrument: str, quoted_spread_bps, *,
+                phase: Optional[str] = None) -> None:
         """Record one quoted spread. A missing or unparseable reading is
         ignored rather than refused — `data_integrity` owns the verdict on a
         malformed field, and two modules reporting it would produce two
-        findings for one fault."""
+        findings for one fault.
+
+        `phase` is the session phase or time bucket the observation falls in,
+        from `execution.intraday_spread_profile.bucket_of`. **Optional, and
+        `None` changes nothing** — the alarm window is unaffected either way,
+        so every existing caller behaves exactly as before. Supplying it starts
+        the per-phase accumulation E2-3 needs (open item #57).
+
+        The phase is taken as an argument rather than derived here. This module
+        does not know the venue, must not read a clock, and deriving a session
+        boundary is `session_calendar`'s job — a second module computing it
+        would be two answers to one question.
+        """
         if quoted_spread_bps is None:
             return
         try:
@@ -185,9 +223,30 @@ class SpreadMonitor:
             return
         self._observed.setdefault(
             instrument, deque(maxlen=self.window)).append(value)
+        if phase is not None:
+            self._by_phase.setdefault(
+                (instrument, str(phase)),
+                deque(maxlen=self.phase_capacity)).append(value)
 
     def observations(self, instrument: str) -> tuple:
         return tuple(self._observed.get(instrument) or ())
+
+    def phases(self, instrument: str) -> tuple:
+        """Phases with at least one observation, sorted. Never invents one."""
+        return tuple(sorted(p for (i, p) in self._by_phase if i == instrument))
+
+    def phase_observations(self, instrument: str, phase: str) -> tuple:
+        return tuple(self._by_phase.get((instrument, str(phase))) or ())
+
+    def phase_buckets(self, instrument: str) -> dict:
+        """Every accumulated phase for one instrument, phase -> observations.
+
+        Deliberately raw. Reducing these to a profile needs the venue, the
+        observation dates and the basis, none of which this module holds, and
+        `execution.intraday_spread_profile.summarise` is where that belongs.
+        """
+        return {p: self.phase_observations(instrument, p)
+                for p in self.phases(instrument)}
 
     def check(self, instrument: str, modelled_spread_bps) -> SpreadVerdict:
         """Judge the current window against the modelled spread.
