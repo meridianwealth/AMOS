@@ -9404,3 +9404,93 @@ rather than on judgement. The decision record
 `03-decisions/DRAFT-S46-7-ground-truth-construction-method.md` is updated with
 the sizing result and Engineering's corrected assessment of A; its ratification
 block stays blank.
+
+---
+
+## Milestone 14 — addendum 38: §46.7 method RULED — Option A. One of five
+## parameters registered; the first step is blocked on a credential.
+Date: 2026-08-07
+Ruled by: **Hussain, 2026-08-07 — *"Option A"***, given directly in the working
+session.
+
+**THIS ENTRY IS THE RECORD OF RATIFICATION.** Decision record
+`03-decisions/DRAFT-S46-7-ground-truth-construction-method.md` — **the `DRAFT-`
+prefix is retained deliberately**, because four of the five parameters §46.7
+requires are still blank and the document does not yet authorise a run.
+
+Suite unchanged at **1354 collected, 1354 passed**. No code changed. Gate
+unchanged.
+
+### WHAT WAS RULED
+
+**The source.** Ground truth is built by **multi-asset historical labelling**:
+the detector is run across an equity universe over history, each flagged
+opportunity is labelled against its realised forward outcome, and value is
+weighted by DR03's ratified function.
+
+This is what §46.7 envisages, and it does double duty — *"the labelled set is
+the same asset R-001 edge validation requires."*
+
+### WHAT REMAINS UNREGISTERED, AND WHY THAT MATTERS
+
+§46.7 requires **five** things registered before any run. Ruling the source
+settles **one**. Still blank:
+
+  * **the universe** — which instruments, over which window
+  * **the operating point** — the threshold at which precision and recall are
+    jointly measured
+  * **the labelling rule** — what makes a flagged opportunity a true positive
+  * **the horizon** — over what period an opportunity is judged to have paid
+
+**No run may be executed.** The operating point must follow a sizing pass **on
+the real universe**, and the reason is no longer theoretical: addendum 37's
+sizing on one instrument eliminated Option B outright, at a point where
+registering first would have fixed a threshold that could not deliver 300.
+
+### THE FIRST STEP IS BLOCKED, AND NOT BY ENGINEERING
+
+**`EODHD_API_KEY` is not set in this environment.** *(Checked for existence
+only; no value was read or printed, per the standing rule on credentials.)*
+
+Everything else is present: `adaptive_apex/data_vendors/eodhd_adapter.py`
+exists, `scripts/s023_backtest.py` and the infra-validation scripts exist, and
+the pull has already succeeded at **503/503 tickers**
+(`breadth_build_summary.json`). The method is not in doubt and the code is not
+missing. **The key is.**
+
+Same class of blocker as #56's Kraken and IBKR credentials: an operator act.
+
+### ORDER OF WORK ONCE THE KEY IS AVAILABLE
+
+  1. **Re-pull** the 503 constituent histories through the existing adapter.
+  2. **Size** the detector across the real universe — recorded, and **before**
+     any threshold is chosen.
+  3. **Register** the four remaining parameters, dated, together.
+  4. **Then** build and label the set.
+
+Steps 2 and 3 are in that order deliberately. §46.7 forbids selecting the
+operating point after observing results at it; computing how many positives a
+threshold yields is sizing, which §46.7 does itself.
+
+### A LIMITATION THAT TRAVELS WITH WHATEVER IS BUILT
+
+From `data/backtests/s023/README.md`: the constituent list is the **current
+(2026)** S&P 500 membership applied retroactively across the whole window, not
+true point-in-time membership. **`point_in_time_constituents` is confirmed
+unavailable from both EODHD and IBKR.**
+
+Any ground-truth set built this way inherits a survivorship-bias-style
+approximation, and must say so wherever its precision and recall are reported.
+
+### OPTION C REMAINS IN FORCE MEANWHILE
+
+Until the set exists, §46.7's clauses are **NOT SATISFIED**, no point estimate
+may be cited as partial evidence, and M14's verification report keeps saying
+build step 2 is not done.
+
+### STATUS
+
+**§46.7: METHOD RULED (A). 1 of 5 parameters registered. BLOCKED on
+`EODHD_API_KEY`.** M14's ground-truth limb has moved from *"no method"* to *"a
+ruled method awaiting a credential and four registrations"* — which is real
+progress and is not the same as being unblocked.
