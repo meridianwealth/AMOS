@@ -9494,3 +9494,219 @@ build step 2 is not done.
 `EODHD_API_KEY`.** M14's ground-truth limb has moved from *"no method"* to *"a
 ruled method awaiting a credential and four registrations"* — which is real
 progress and is not the same as being unblocked.
+
+---
+
+## Milestone 14 — addendum 39: the credential was never missing, and the
+## sizing it was blocking says the registered operating point is not usable.
+Date: 2026-08-08
+
+Suite **1354 collected, 1354 passed** — unchanged from addendum 38. No code
+changed; nothing was written to `adaptive_apex/`, `scripts/` or `data/`. Gate
+unchanged.
+
+### FIRST: ADDENDUM 38'S BLOCKER WAS STALE ON THE DAY IT WAS WRITTEN
+
+Addendum 38 recorded M14's ground-truth limb as **BLOCKED on `EODHD_API_KEY`**,
+*"not set in this environment"*, and called it *"an operator act"* of the same
+class as #56's Kraken and IBKR credentials.
+
+**It was not. The key is present in the repo-root `.env`** and has been
+throughout. Addendum 38 checked `os.environ` only. Both EODHD scripts —
+`scripts/eodhd_infra_validation.py:58` and
+`scripts/eodhd_sample_pull_verification.py:47` — implement `_load_env_key()`
+with an explicit `.env` fallback for exactly this reason, and
+`eodhd_sample_pull_verification.py`'s own docstring says so: *"Key is read from
+the EODHD_API_KEY environment variable if set, otherwise parsed directly from
+the repo-root .env file."*
+
+**Verified live, not inferred.** One `fetch_ohlcv` call through the real
+`EodhdAdapter` returned 22 AAPL bars for 2026-07-01..2026-07-31. The key
+authenticates. *(Existence and authentication only; the value was never read,
+printed or logged, per the standing rule on credentials.)*
+
+*Provenance of the "23 characters" figure quoted in the working session:
+derived from data — the length of the `.env` line's value, computed without
+printing it.*
+
+**No operator act is outstanding.** The correct disposition of addendum 38's
+blocker, dated 2026-08-08, is: **WITHDRAWN — the blocker did not exist.**
+
+### SECOND: STEP 1 WAS NOT RUN, AND THAT IS THE FINDING
+
+Addendum 38's order of work was: **(1)** re-pull the 503 constituent histories,
+**(2)** size the detector across the real universe *before* any threshold is
+chosen, **(3)** register the four remaining parameters, **(4)** build and label.
+
+Step 2 was run first, because it turned out not to need step 1 — and because it
+constrains step 3, which is the whole reason §46.7 puts sizing before
+registration.
+
+**503 live pulls were not spent.** 33 were.
+
+### THE RECONCILIATION THAT HAD TO COME FIRST
+
+Addendum 37's grid could not be relied on until its counting rule was known,
+because this entry's conclusion is a function of that count. Three candidate
+rules were tested against its published table:
+
+| rule | 0.40/0.615/10 | 0.40/0.55/20 | 0.45/0.50/10 | 0.50/0.52/10 | 0.50/0.50/10 |
+|---|---|---|---|---|---|
+| addendum 37 | 12 | 40 | 134 | 219 | 276 |
+| **re-arm, fresh dip required, window enforced** | **12** | **40** | **134** | **219** | **276** |
+| re-arm, no window | 32 | 40 | 134 | 219 | 276 |
+| upward crossing of `high` | 14 | 103 | 180 | 276 | 276 |
+
+**Exact match on the first rule, all five cells.** Addendum 37 counted distinct
+*re-armed* thrusts, not firing bars — raw firing bars are 24/305/808/1066/1344.
+Its figures stand and are used unchanged below.
+
+*Provenance: derived from data — `data/backtests/s023/sp500_breadth_daily.csv`,
+2,911 bars, 2015-01-05 to 2026-08-03, the same file addendum 37 sized against.*
+
+### THE STRUCTURAL FINDING: UNIVERSE BREADTH DOES NOT BUY INDEPENDENT POSITIVES
+
+`BreadthThrustModel.forecast()` (`adaptive_apex/alpha/breadth_thrust_v1.py:111`)
+reads **exactly one input**: `features.daily.breadth_advance_pct`. It is a
+market-wide cross-sectional statistic. Nothing in the trigger path is
+instrument-specific.
+
+**So under Option A every instrument in the universe fires on the same dates.**
+Adding instruments multiplies labelled *(instrument, date)* pairs. It adds no
+trigger events.
+
+This is §46.9's own sentence, in this specific case:
+
+> *"Evaluation count scales with universe breadth multiplied by bar count;
+> independent information scales with distinct market regimes in the underlying
+> history, which no amount of re-evaluation increases."*
+
+Applying §46.2's deflation with cluster size `m` = instruments sharing a firing
+date and `D` = distinct trigger events:
+
+    effective = D*m / (1 + (m-1)*ICC)     ->  D / ICC  as m -> infinity
+
+**The ceiling is `D / ICC`, and no universe of any size exceeds it.**
+
+### ICC MEASURED, NOT ASSUMED
+
+*Provenance: derived from data — 33 tickers, 2,935 daily bars each,
+2014-12-01 to 2026-08-04, pulled live from EODHD through the real
+`EodhdAdapter`. One-way ANOVA ICC, clusters = the 12 firing dates at the
+registered §28 point.*
+
+**Sample, not the universe, and the bias direction is stated.** The 503-name
+list used to build the breadth series was not retained
+(`data/backtests/s023/README.md`). The 33 are 3 per GICS sector, chosen a
+priori for spread; they are all large caps, which are *more* correlated than the
+index average, so this sample if anything **overstates** ICC — and overstating
+ICC understates the shortfall reported below.
+
+| horizon (bars) | ICC(return) | ICC(ret>0) | ICC(ret>12%) |
+|---|---|---|---|
+| 21 | 0.484 | 0.314 | 0.092 |
+| 63 (the model's 90-day default) | 0.176 | 0.105 | 0.141 |
+| 126 | 0.148 | 0.171 | 0.098 |
+
+The three horizons and three labelling rules are **ILLUSTRATIVE and are not
+registrations** — they are run as a sensitivity band *precisely because* the
+real horizon and labelling rule are blank governance parameters. **No precision
+or recall was computed, and none may be.**
+
+### AT THE REGISTERED OPERATING POINT, ALL NINE COMBINATIONS FAIL
+
+D = 12. Floor = 300.
+
+| horizon | rule | ICC | ceiling `D/ICC` | at m=503 |
+|---|---|---|---|---|
+| 21 | continuous | 0.484 | **24.8** | 24.8 |
+| 21 | ret>0 | 0.314 | **38.2** | 38.1 |
+| 21 | ret>12% | 0.092 | **130.9** | 128.3 |
+| 63 | continuous | 0.176 | **68.3** | 67.7 |
+| 63 | ret>0 | 0.105 | **113.9** | 112.0 |
+| 63 | ret>12% | 0.141 | **84.9** | 83.9 |
+| 126 | continuous | 0.148 | **81.0** | 80.1 |
+| 126 | ret>0 | 0.171 | **70.3** | 69.6 |
+| 126 | ret>12% | 0.098 | **122.6** | 120.3 |
+
+**The highest ceiling across every combination is 131, against a floor of 300.**
+Reaching 300 at D=12 needs ICC below 0.04; the lowest value measured is 0.092.
+
+**The conclusion does not depend on which labelling rule or horizon is
+eventually registered.** That is what makes it safe to state while those
+brackets are blank.
+
+### AND THE SAME ARITHMETIC ACROSS THE REST OF THE GRID
+
+*Approximation, flagged: ICC was measured at the registered point's 12 dates
+and applied to the other operating points, whose dates differ.*
+
+| operating point | D | ICC 0.092 | ICC 0.176 | ICC 0.484 |
+|---|---|---|---|---|
+| **0.40/0.615/10 (registered, §28)** | 12 | 130 FAIL | 68 FAIL | 25 FAIL |
+| 0.40/0.550/20 | 40 | 435 OK | 227 FAIL | 83 FAIL |
+| 0.45/0.500/10 | 134 | 1457 OK | 761 OK | 277 FAIL |
+| 0.50/0.520/10 | 219 | 2380 OK | 1244 OK | 452 OK |
+| 0.50/0.500/10 (degenerate midline) | 276 | 3000 OK | 1568 OK | 570 OK |
+
+The points that clear the floor on effective count are the ones addendum 37
+already characterised as having *"stopped being a breadth thrust in any
+meaningful sense."* **The two constraints pull in opposite directions**, and
+nothing in the middle of the grid satisfies both comfortably.
+
+### THE GOVERNANCE QUESTION — BLANK BRACKET, HALT
+
+Everything above is arithmetic. **This is not, and it is not mine.**
+
+**Is §46.7's floor of 300 a NOMINAL count or an EFFECTIVE one?**
+
+§46.7 says *"a minimum of 300 labelled positive predictions"* and **a nominal
+reading is available on its face** — 12 dates x 25 instruments = 300, and
+Option A satisfies it today. Three things in the architecture pull the other
+way, and they are stated here rather than resolved:
+
+  1. **§46.7 requires precision as a 99% Wilson lower bound.** Wilson assumes
+     independent Bernoulli trials. Over 300 positives that are 12 market-wide
+     events replicated across 25 instruments, the interval it returns is far
+     narrower than the evidence supports. The *count* would be met while the
+     *statistic §46.7 actually names* is invalid.
+  2. **§46.9 warns against exactly this**, adjacently and in the quoted words
+     above, and separately requires *"effective instrument count at least 2
+     with rho-bar reported"* — the architecture already asks for rho-bar in
+     this vicinity.
+  3. **§46.2 already deflates nominal by ICC**, and addendum 23 ratified the
+     move to effective N on this same reasoning. Reading §46.7's floor as
+     nominal makes §46.7 the one place a clustered count is taken at face
+     value.
+
+**Consequence, either way:**
+
+  * **Ruled NOMINAL** — Option A proceeds. The registered §28 point stands,
+    ~25 instruments suffice, and the reported precision interval must carry an
+    explicit disclosure that its 300 positives comprise 12 independent events.
+  * **Ruled EFFECTIVE** — the registered §28 operating point is **not
+    registrable for ground truth at any universe size**, and step 3 cannot
+    proceed until an operating point is chosen that clears both the effective
+    floor and the "is it still a breadth thrust" test. On present evidence no
+    point on addendum 37's grid clearly does both.
+
+**No parameter was registered. No run was executed.** §46.7 still has one of
+five registered (source = Option A, addendum 38); universe, operating point,
+labelling rule and horizon remain blank.
+
+### OPTION C REMAINS IN FORCE
+
+Unchanged. §46.7's clauses are **NOT SATISFIED**, no point estimate may be
+cited as partial evidence, and M14's verification report keeps saying build
+step 2 is not done.
+
+### STATUS
+
+**Addendum 38's credential blocker: WITHDRAWN — it did not exist.**
+**§46.7: 1 of 5 parameters registered. BLOCKED on a governance ruling** —
+whether the 300 floor is nominal or effective — **not on a credential and not
+on engineering.**
+
+This is the sizing precondition doing the same job it did in addendum 37, one
+step later: it caught an operating point that cannot deliver what registering
+it would claim, *before* it was registered.
