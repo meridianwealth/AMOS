@@ -9307,3 +9307,100 @@ header as well.
 data, not a decision. **#56: unchanged** — operator configuration and a venue
 choice. **Both scenarios still fail and the gate remains shut on them**, which
 Option B neither changed nor claimed to.
+
+---
+
+## Milestone 14 — addendum 37: §46.7 sizing run. Option B FAILS its own
+## precondition, and Option A is far cheaper than Engineering said.
+Date: 2026-08-07
+Ruled by: **Hussain, 2026-08-07** — Option **B, sized before registering, with
+C as the honest interim**, on Engineering's recommendation.
+
+Suite unchanged at **1354 collected, 1354 passed**. No code changed.
+
+### THE RULING WAS "SIZE FIRST". THE SIZING KILLED THE OPTION.
+
+**B is not registrable.** No operating point in the grid reaches §46.7's floor
+of 300 labelled positives on the data Apex holds.
+
+Detector: S023's Zweig Breadth Thrust — the 10-day EMA of
+advances/(advances+declines) rising from below `lower` to above `upper` within
+`window` trading days, over 2,911 bars, 2015-01-05 to 2026-08-03.
+
+| lower | upper | window | positives |
+|---|---|---|---|
+| **0.40** | **0.615** | **10** | **12** ← registered point (§28) |
+| 0.40 | 0.550 | 20 | 40 |
+| 0.45 | 0.500 | 10 | 134 |
+| 0.50 | 0.520 | 10 | 219 |
+| **0.50** | **0.500** | **10** | **276 — grid maximum** |
+
+**276 against a floor of 300**, and that maximum sits at `lower = upper = 0.50`
+— a plain midline crossing that has stopped being a breadth thrust in any
+meaningful sense. **There is no honest operating point on one instrument that
+reaches 300.**
+
+*(The registered point yields 12 firings against §28's 16 trades. Both are the
+same order and the difference is not investigated here — it is not needed to
+answer the sizing question, and chasing it would be scope this entry does not
+have.)*
+
+**No precision or recall was computed, and none may be** until an operating
+point is registered. §46.7 performs this same arithmetic itself; what it forbids
+is choosing a point after seeing results at it.
+
+### THIS IS THE SEQUENCE WORKING, NOT A SETBACK
+
+Engineering recommended B and the architecture owner ruled it **with sizing
+first**. Had the order been reversed, an operating point would have been
+registered that could not have delivered 300 — and the shortfall would have
+surfaced only after the labelling work was done.
+
+**The precondition existed precisely to catch this, and it did.**
+
+### AND ENGINEERING OVERSTATED OPTION A'S COST
+
+The draft said Option A *"needs a data acquisition programme ... procurement,
+licensing and validation before any labelling starts."* **That is wrong**, and
+`data/backtests/s023/README.md` says so plainly:
+
+> *"`sp500_breadth_daily.csv` — ... computed from all **503 tickers** in the
+> current (2026) S&P 500 constituent list, **each pulled live from EODHD**"*,
+> with `breadth_build_summary.json` recording **503/503 succeeded**.
+
+**The licence exists, the fetch works, and it has already run successfully
+across 503 instruments.** The per-ticker series were aggregated into the breadth
+file and not retained, but re-pulling them is re-running a job that worked, not
+a procurement programme.
+
+**503 instruments against the ~19 needed** to reach 300 positives at S023's
+observed rate. A is not merely feasible; it clears the floor with a wide margin.
+
+**One limitation carries over and must be disclosed in any set built this way**,
+from the same README:
+
+> *"this is the CURRENT constituent list applied retroactively across the whole
+> window, not true point-in-time membership ... a survivorship-bias-style
+> approximation."*
+
+`point_in_time_constituents` is confirmed unavailable from both EODHD and IBKR.
+
+### WHAT NOW STANDS
+
+**Option B: FALSIFIED by its own sizing gate. Not registrable.**
+**Option C: in force as the honest interim** — §46.7's clauses are NOT
+SATISFIED, no point estimate may be cited, and M14's verification report already
+says so.
+**Option A: now the recommended method**, on a corrected cost assessment.
+
+Nothing is registered. The five parameters §46.7 requires — source, universe,
+operating point, labelling rule, horizon — remain blank, and the sizing above is
+the only new input to them.
+
+### STATUS
+
+**§46.7 ground truth: METHOD STILL UNRULED**, with B eliminated on evidence
+rather than on judgement. The decision record
+`03-decisions/DRAFT-S46-7-ground-truth-construction-method.md` is updated with
+the sizing result and Engineering's corrected assessment of A; its ratification
+block stays blank.
