@@ -9216,3 +9216,94 @@ finishing a calculation.)*
 now with the obstruction named in code and pinned by tests rather than left as a
 two-word note. This was the last item buildable without a ruling; **everything
 remaining on M14 is now a decision.**
+
+---
+
+## Milestone 14 — addendum 36: #56 and #57 — Option B RULED. The registry may
+## express a phase-conditioned schedule; live override stays forbidden.
+Date: 2026-08-07
+Ruled by: **Hussain, 2026-08-07 — *"go with B"***, given directly in the working
+session and confirmed against the disposition's signed ratification table.
+
+**THIS ENTRY IS THE RECORD OF RATIFICATION.** Decision record
+`03-decisions/Disposition-56-57-E2-3-and-E2-4.md`, renamed from `DRAFT-`.
+
+Suite **1348 -> 1354 collected, 1354 passed, 0 failed** (+6). **Gate unchanged
+and deliberately so** — 77 of 176 scored, effective N 35.00, E2-3 and E2-4 still
+failing.
+
+*(Written under addendum 25's rule: a ledger entry ratifying anything follows
+confirmation from the architecture owner in the same exchange. It was given.)*
+
+### WHAT WAS RULED
+
+**#57's question was narrower than it had been described**, and the disposition
+separated three things that had been treated as one:
+
+  1. **Live override** — an observation changes the cost used for the decision
+     being made now. **FORBIDDEN, re-affirmed.**
+  2. **Measurement into a new dated schedule version.** **Already permitted and
+     already exercised** — Kraken v1→v2 on observed fill records; §32's ISUS
+     measurement deliberately refused as n=1. No ruling needed, none given.
+  3. **A phase-conditioned schedule** — a registered schedule whose spread
+     component varies by session phase, still dated, still measured, still
+     single-source, reading no live value at decision time. **PERMITTED.**
+
+Only (3) was ever open. It is a registry **structure** question, not a
+provenance concession, which is why it costs nothing to grant.
+
+### WHAT IT DID NOT DECIDE, STATED PLAINLY
+
+**§46.3 stands unamended. The gate is not opened.** E2-3 and E2-4 remain failing
+scenarios, §46.5's per-scenario floor still admits none, and the Stage-1 gate is
+still shut on them. Option B was chosen over Option C precisely because it takes
+no position on that.
+
+**Nothing was built against the permission, and that is correct.** A
+phase-conditioned schedule with no measured phases would ship empty and add
+registry surface to satisfy a scenario rather than a need — the same reasoning
+that keeps `corporate_actions.build_default_registry()` empty.
+
+  * **E2-3 still needs** matched-venue intraday observations.
+    `runtime/spread_monitor.py` accumulates them per phase from the next paper
+    or live run: **elapsed time, not work.**
+  * **E2-4 still needs** the three authorised probes, which need operator
+    configuration and a venue choice.
+
+### THE FORBIDDEN HALF IS NOW ENFORCED, NOT MERELY WRITTEN
+
+`tests/test_live_override_forbidden.py`, **6 tests**. The load-bearing one is
+structural:
+
+> **`execution/cost_registry.py` and `execution/cost_model.py` may not import
+> `intraday_spread_profile`, `spread_monitor` or `execution_quality`.**
+
+Those two modules are what PRODUCE a resolved cost. If either reads a live
+observation, the single-source discipline is broken at its origin — which is
+R-002 exactly, the defect this programme exists to close. **Verified to fire**
+by temporarily adding the import.
+
+The remaining five pin the shipped profile registry as empty, no profile as
+pricing-eligible for a traded pair, the cross-venue guard still refusing, and
+`SpreadMonitor` still exposing no method that returns a cost.
+
+**Why this test and not a note.** A permission and a prohibition were issued in
+the same breath, and they are easy to conflate later. The prohibition is the
+half with no natural advocate: nobody will be inconvenienced by it until the
+moment they want to cross it, which is exactly when a written note gets read
+generously. The guard removes that reading.
+
+### A NOTE ON THE SIGNED RECORD
+
+The disposition's ratification table reads `APPROVED` without naming an option.
+**The option is B**, from the working session, and this entry is where that is
+recorded — the table alone would leave a reader unable to tell B from C, and
+the two differ on whether the gate opens. The document now says so in its
+header as well.
+
+### STATUS
+
+**#57: the registry question is RULED and closed.** What remains under #57 is
+data, not a decision. **#56: unchanged** — operator configuration and a venue
+choice. **Both scenarios still fail and the gate remains shut on them**, which
+Option B neither changed nor claimed to.
