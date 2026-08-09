@@ -53,6 +53,13 @@ REGISTER_FAMILY_SIZE = 4.0
 #: fails rather than this filter silently keeping both reasons or neither.
 PORTED_EFFECTIVE_N_REASON = "effective N"
 
+#: The substring identifying the port's per-scenario-floor reason. The port
+#: computes the failing scenario IDs and formats only their COUNT; this module
+#: puts them back. Pinned by a test for exactly the reason
+#: `PORTED_EFFECTIVE_N_REASON` is: if the port's wording changes, that test
+#: fails loudly rather than this rewrite silently doing nothing.
+PORTED_FLOOR_REASON = "PER-SCENARIO FLOOR"
+
 
 @dataclass
 class AmendedGateResult:
@@ -108,6 +115,21 @@ class AmendedGateResult:
         return "\n".join(lines)
 
 
+def _name_the_floor_failures(reason: str, scenario_results: list) -> str:
+    """Put the failing scenario IDs back into the port's floor reason.
+
+    §46.5's floor is the criterion most often read out of a report rather than
+    re-derived, and the port reports it as a bare count. On 2026-08-08 that
+    count was the only durable trace of WHICH scenarios failed: the IDs existed
+    in memory, were formatted away, and had to be recovered by re-running the
+    harness. Naming them costs nothing and closes that.
+    """
+    below = sorted(s.scenario_id for s in scenario_results if s.below_floor)
+    if not below:
+        return reason
+    return f"{reason} — {', '.join(below)}"
+
+
 def evaluate_apex_gate(scenario_results: list, *, rng=None,
                        dependencies=None,
                        open_milestones=(),
@@ -143,7 +165,9 @@ def evaluate_apex_gate(scenario_results: list, *, rng=None,
     # Every reason the port raised EXCEPT its effective-N clause, which is the
     # one thing the amendment replaces. Dropping it silently would be a way to
     # lose a real failure, so the substring is pinned by a test.
-    reasons = [r for r in base.reasons
+    reasons = [_name_the_floor_failures(r, scenario_results)
+               if PORTED_FLOOR_REASON in r else r
+               for r in base.reasons
                if PORTED_EFFECTIVE_N_REASON not in r]
     if eff_n < MIN_EFFECTIVE_N:
         reasons.append(

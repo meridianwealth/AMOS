@@ -4,7 +4,12 @@ The ledger's closing report for M14 cites figures (ICC 0.3780, effective N
 32.85, lower 95% bound 0.531). This script is how they were produced, so that
 they can be re-derived rather than trusted. Run from the repo root:
 
-    python scripts/m14_gate_score.py
+    python scripts/m14_gate_score.py --run-date 2026-08-08
+
+~~`python scripts/m14_gate_score.py`~~ still works and still prints everything,
+but writes nothing. **Added 2026-08-08:** `--run-date` persists the run to
+`artifacts/gate/m14_gate_run_<date>.json`, including the per-scenario rates and
+oracle details that were previously unrecoverable without a re-run.
 
 It uses the PRODUCTION scorer — `adaptive_apex/scenarios/gate_scorer.py`, the
 ported §46.4/§46.5 implementation the Definition of Done names — not a
@@ -19,7 +24,9 @@ that a second scoring pass returns an identical lower bound.
 
 from __future__ import annotations
 
+import argparse
 import collections
+import re
 import sys
 from pathlib import Path
 
@@ -35,6 +42,9 @@ from adaptive_apex.scenarios.apex_gate import (  # noqa: E402
 from adaptive_apex.scenarios.determinism import (  # noqa: E402
     demonstrate_suite,
 )
+from adaptive_apex.scenarios.gate_artifact import (  # noqa: E402
+    write_gate_run_artifact,
+)
 from adaptive_apex.scenarios.gate_review import PLANNING_ICC  # noqa: E402
 from adaptive_apex.scenarios.gate_scorer import (  # noqa: E402
     effective_n,
@@ -45,9 +55,19 @@ from adaptive_apex.scenarios.gate_scorer import (  # noqa: E402
 SEED = 46
 PRIOR_ICC = 0.458          # open item #28, measured binary at n=1
 
+#: `YYYY-MM-DD`. Validated rather than trusted: a malformed date silently
+#: produces a junk filename, and a junk filename is an artifact nobody finds.
+RUN_DATE_RE = re.compile(r"^\d{4}-\d{2}-\d{2}$")
 
-def scenario_results() -> list:
-    """One run record per scored scenario.
+
+def scenario_results() -> tuple:
+    """One run record per scored scenario, and the outcome it came from.
+
+    Returns `(results, outcomes)` as PARALLEL lists. The outcomes are carried
+    so the run artifact can record each scenario's oracle DETAIL beside the
+    scorer's verdict — the two are computed independently and only the
+    scorer's verdict governs, but a verdict with no reason attached is exactly
+    what made the 2026-08-08 floor question unanswerable from disk.
 
     Runs per scenario is 1, deliberately: every oracle in both harnesses is
     deterministic, so repetition adds no information. That is also why §46.5's
@@ -55,7 +75,7 @@ def scenario_results() -> list:
     be distinguished from the binary one — both are recorded as findings in
     the ledger rather than worked around here.
     """
-    results = []
+    results, outcomes = [], []
     for o in _scored_outcomes():
         fc = o.failure_class
         run = {
@@ -74,7 +94,8 @@ def scenario_results() -> list:
         assert (r.verdict == "PASS") == bool(o.passed), (
             f"{o.scenario_id}: harness passed={o.passed}, scorer {r.verdict}")
         results.append(r)
-    return results
+        outcomes.append(o)
+    return results, outcomes
 
 
 def gate_run_demonstration():
@@ -102,8 +123,22 @@ def gate_run_demonstration():
     return demonstrate_suite(sorted(ef_ids) + sorted(m11_scored), execute)
 
 
-def main() -> None:
-    results = scenario_results()
+def main(argv=None) -> None:
+    ap = argparse.ArgumentParser(
+        description="M14 Stage-1 gate run.")
+    ap.add_argument(
+        "--run-date", metavar="YYYY-MM-DD",
+        help="Date to stamp the run artifact with. Threaded in rather than "
+             "read off a clock, per the standing determinism rule. Without "
+             "it no artifact is written and the script says so.")
+    ap.add_argument(
+        "--artifact-root", metavar="DIR", default=str(REPO_ROOT),
+        help="Repo root the artifact path resolves against.")
+    args = ap.parse_args(argv)
+    if args.run_date and not RUN_DATE_RE.match(args.run_date):
+        ap.error("--run-date must be YYYY-MM-DD")
+
+    results, outcomes = scenario_results()
     demonstration = gate_run_demonstration()
     # `evaluate_apex_gate` is the ported scorer plus §46.2's amendment,
     # ratified 2026-08-07 (open item #58). The port itself is untouched — it is
@@ -152,6 +187,18 @@ def main() -> None:
 
     print(f"\nclustering review: {g.clustering_review.summary()}")
     print(f"determinism      : {demonstration.summary()}")
+
+    if args.run_date:
+        path = write_gate_run_artifact(
+            g, outcomes, demonstration, run_date=args.run_date,
+            root=Path(args.artifact_root))
+        print(f"\nartifact         : {path}")
+    else:
+        print("\nartifact         : NOT WRITTEN — pass --run-date YYYY-MM-DD "
+              "to persist this run.")
+        print("  Without it every figure above exists only in this terminal, "
+              "which is the")
+        print("  H1 gap closed on 2026-08-08. This line is loud on purpose.")
 
 
 

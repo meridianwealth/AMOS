@@ -9710,3 +9710,140 @@ on engineering.**
 This is the sizing precondition doing the same job it did in addendum 37, one
 step later: it caught an operating point that cannot deliver what registering
 it would claim, *before* it was registered.
+
+---
+
+## Milestone 14 — addendum 40: the gate's own evidence was unwritable, and
+## E2-3 had been failing at a guard rail rather than at its check.
+Date: 2026-08-08
+
+Suite **1354 -> 1363 collected, 1363 passed, 0 failed** (+9). **Gate verdict
+unchanged in every figure** — 77 of 176 scored, effective N 35.00, lower bound
+0.9241, measured ICC 0.3035, Class 1 zero, E2-3 and E2-4 still failing. That
+is the acceptance criterion of this entry, not an aside.
+
+*(The work order for this entry predicted +8, counting §7 as two additions
+because they land in two files; it adds three test functions — two in
+`test_apex_gate.py`, one in `test_scenario_results_apex.py`. 6 + 3 = 9.
+Recorded as measured, per the standing rule that a pass count is reported
+alongside a collect count precisely so an arithmetic slip cannot hide in it.)*
+
+### THE QUESTION THAT COULD NOT BE ANSWERED
+
+Asked which scenarios were below §46.5's per-scenario floor. **The answer was
+not on disk anywhere.**
+
+`scripts/m14_gate_score.py` carried no file write of any kind — its entire
+output surface was `print()`. And `gate_scorer.evaluate_gate` builds
+`floor = [s.scenario_id for s in scenario_results if s.below_floor]` and then
+formats only `len(floor)` into the reason. **The IDs were computed and thrown
+away.** The only durable record naming E2-3 and E2-4 was hand-written prose in
+this ledger, and a hand-transcribed figure is the copy that drifts — R-002's
+shape, relocated into gate evidence.
+
+`artifacts/gate/` held two files, neither a gate result. Answering the question
+required re-running the harness in-process.
+
+**Closed.** `scenarios/gate_artifact.py` writes
+`artifacts/gate/m14_gate_run_<date>.json` carrying every per-scenario rate,
+verdict, failing class, floor flag and **oracle detail**, plus the whole
+aggregate block. The failing IDs are also named in the reason string itself,
+rewritten in `apex_gate.py` — the ported scorer is untouched and
+`test_scenario_oracle_fidelity.py` is the proof.
+
+**The run date is a CLI parameter with no default.** A run without one writes
+nothing and says so loudly. A silent skip would let this gap return the first
+time somebody forgot the flag.
+
+First artifact written 2026-08-08:
+`artifacts/gate/m14_gate_run_2026-08-08.json`, 77 scenarios,
+`floor.below == ["E2-3", "E2-4"]`.
+
+### ADDENDUM 20 DESCRIBED A BRANCH THAT HAD NEVER EXECUTED
+
+~~*"`e2_3_oracle` requires two time buckets to resolve **different**
+`cost_resolved_bps`. The cost path is untouched and resolves exactly what it
+resolved yesterday."*~~
+
+**STRUCK 2026-08-08.** That is the oracle's substantive branch. E2-3 never
+reached it. Its recorded detail was **"scenario did not span time buckets"** —
+the GUARD RAIL at `family_e.py:258`.
+
+`e2_3()` delegated to `_e_no_mechanism`, which builds evaluations through
+`_pipeline_eval`, which never sets `quoted_spread_bps`. The oracle skips every
+evaluation where that field is `None`, so `buckets` came back empty — with both
+ticks correctly registered in `bucket_of` and both evaluations correctly landed
+on them. **The scenario had never been driven on its own stressor.**
+
+The behavioural gap addendum 20 described is real. The run record was not
+evidence of it. A Class 3 FAIL recorded for the wrong reason reads as the right
+reason to anyone who stops at the verdict, and #57's disposition rests on the
+reading that was never demonstrated.
+
+### THE REPAIR, AND WHY IT PROVES NOTHING CONVENIENT
+
+`e2_3` is now a bespoke builder driving the real `RuntimePipeline` at two UTC
+hours against a 9x quoted-spread step, recording the quote that priced each
+evaluation.
+
+**The verdict was stated before the rebuild ran, per §46.11**: still FAIL,
+still Class 3, still rate 0.0. It is. The detail moved from *"scenario did not
+span time buckets"* to *"one spread figure (80bp) applied across all time
+buckets"*.
+
+**And the record now shows something addendum 20 did not.** Kraken's
+`spread_cost` component is **0.0 at both hours**, on both legs — the 80bp is
+40bp commission per side and nothing else. The cost path does not merely fail
+to condition on time of day; **it does not read the quote at all.** That is the
+same fact `e2_1` records about Kraken from the other side.
+
+*Provenance: derived from data — `run_scenario("E2-3")`, 2026-08-08,
+`cost_components["BUY"]["spread_cost"]["bps"] == 0.0` and likewise for
+`SELL_TO_CLOSE`, at both tick 42 (quoted 6.0bp) and tick 44 (quoted 54.0bp).*
+
+Provenance of the two injected figures, per R1: **which hours** is derived from
+data — `artifacts/intraday/btc_usd_source_venue_utc_hour.json`, pooled hourly
+p99 0.069bp at 10:00 UTC against 0.622bp at 22:00 UTC, 9.0x, observed at a
+de-registered source venue and used only to choose which hours differ, never to
+price. **The magnitudes are chosen a priori**: the measured p99s sit two orders
+of magnitude below one side's 80bp taker fee and would not be materially wider
+in S1's sense, so injecting them would test nothing.
+
+Buckets are **UTC hours, not open/mid/close**. A 24-hour venue has no session —
+the same discipline `SessionPhase.CONTINUOUS` encodes.
+
+### WHAT THIS DOES NOT DO
+
+**The gate does not open.** E2-3 and E2-4 still fail, §46.5's floor still
+admits none, effective N is still 35.00 against 80.
+
+**#56 is untouched** — three authorised probes, blocked on operator
+configuration and a venue choice. **#57's data requirement is untouched** —
+matched-venue intraday observations. Only the evidence trail behind its stated
+reason is repaired. **No governance question was resolved**, and nothing here
+bears on Option B (addendum 36); `tests/test_live_override_forbidden.py` is
+unchanged and green.
+
+### TWO THINGS RAISED, NOT RESOLVED
+
+Recorded here rather than left in conversation, because a finding that lives
+only in prose is the defect this entry exists to close.
+
+  1. **Should the ledger's carried-forward figures be re-derived from the
+     artifact from now on?** The current headline — *77 of 176, effective N
+     35.00* — is arithmetic (77 / 2.2 on the planning ICC), not the output of a
+     re-run. With a dated artifact on disk that becomes checkable rather than
+     transcribed. This changes how verification reports are written, so it is a
+     process call, not an engineering one.
+
+  2. **`score_scenario` never reads a scenario's registered `S3_classes`.**
+     `gate_scorer.score_run` applies a hardcoded
+     `in_scope=frozenset({1, 2, 3, 5})` to every scenario, so a scenario's
+     registered in-scope classes are not enforced against what is actually
+     scored. **Verified 2026-08-08: all 176 specs register exactly
+     `[1, 2, 3, 5]`**, so nothing is mis-scored today — but the registration
+     field is decorative, and §46.3 says S3 may not be amended once runs begin,
+     which presumes it is load-bearing. Raised, not fixed: it is a port
+     behaviour, and changing what the gate scores is not an engineering call.
+
+Status: **BLOCKED, unchanged** — coverage, ground truth, Sharia authority.

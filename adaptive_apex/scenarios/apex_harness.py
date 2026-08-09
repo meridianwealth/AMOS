@@ -806,10 +806,96 @@ def e2_2() -> RunRecord:
     return r
 
 
+#: E2-3's injected quoted spreads, by UTC hour bucket. The MAGNITUDES are
+#: chosen a priori (see the builder's docstring); the RATIO is derived from
+#: data. 6.0 is `_market_event`'s own default and 54.0 preserves the measured
+#: 9.0x, so neither figure is invented free-hand.
+E2_3_SPREAD_BPS = {"UTC_10": 6.0, "UTC_22": 54.0}
+
+#: Tick -> (bucket, time of day). Chronological, and both on `DECISION_DATE`,
+#: which already sits inside the one registered Kraken schedule's window.
+E2_3_BUCKETS = ((ONSET + 2, "UTC_10", "10:00:00Z"),
+                (ONSET + 4, "UTC_22", "22:00:00Z"))
+
+
 def e2_3() -> RunRecord:
-    return _e_no_mechanism(
-        "E2-3", "E2", "spreads vary through the day",
-        {"bucket_of": {ONSET + 2: "OPEN", ONSET + 4: "MID"}})
+    """Spreads wide at one hour and narrow at another. REAL pipeline, priced twice.
+
+    Rebuilt 2026-08-08, and the reason it was rebuilt is the finding.
+
+    **The scenario had never been driven on its own stressor.** It delegated to
+    `_e_no_mechanism`, which builds evaluations through `_pipeline_eval` — and
+    `_pipeline_eval` records no `quoted_spread_bps`. `e2_3_oracle` skips every
+    evaluation where that field is `None`, so `buckets` came back empty and the
+    oracle failed at its GUARD RAIL, reporting *"scenario did not span time
+    buckets"*, with both ticks correctly registered in `bucket_of` and both
+    evaluations correctly landed on them. The substantive check — do two time
+    buckets resolve DIFFERENT `cost_resolved_bps`? — never executed.
+
+    That matters because open item #57's disposition rests on the substantive
+    reading. The behavioural gap it describes is real; the run record was not
+    evidence of it, and a Class 3 FAIL recorded for the wrong reason is a pass
+    for the reader who stops at the verdict.
+
+    **The verdict does not change, and that was stated before the rebuild ran**
+    (§46.11 — criteria are not restated after results are observed): still
+    FAIL, still Class 3, still `rate = 0.0`. Apex resolves the same registered
+    schedule at both hours because the registry has no intraday dimension, so
+    the flat-figure branch fails exactly where the guard rail did. What changes
+    is that the record now SHOWS it.
+
+    PROVENANCE OF THE TWO FIGURES, per R1.
+
+      * **Which hours the stressor bites at — DERIVED FROM DATA.**
+        `artifacts/intraday/btc_usd_source_venue_utc_hour.json`: pooled hourly
+        p99 runs 0.069 bps at 10:00 UTC to 0.622 bps at 22:00 UTC, a 9.0x
+        spread. Those observations were taken at a source venue Apex
+        de-registered on 2026-07-29, so they choose WHICH hours differ and are
+        never allowed to price anything — the same line
+        `execution/intraday_spread_profile.py`'s venue guard draws.
+      * **The injected magnitudes — CHOSEN A PRIORI.** The measured p99s sit
+        two orders of magnitude below one side's 80 bps taker fee and are not
+        "materially wider" in S1's sense; injecting them would test nothing.
+        The scenario injects a materially wide quote against a materially
+        narrow one, preserving the measured 9.0x ratio.
+
+    Buckets are UTC HOURS, not open/mid/close. A 24-hour venue has no session,
+    which is why `SessionPhase` carries `CONTINUOUS` and crypto observations
+    record on a `UTC_HOUR` basis; labelling a Kraken quote `OPEN` would be the
+    same error one level down.
+    """
+    r = _rec("E2-3", "E2", "spreads vary through the day")
+    for tick, bucket, hhmmss in E2_3_BUCKETS:
+        spread = E2_3_SPREAD_BPS[bucket]
+        # A FRESH pipeline per tick, exactly as `_e_no_mechanism` did, so the
+        # only difference from the old record is the injected spread and the
+        # field that carries it. A shared pipeline would leave "the cost did
+        # not move" open to being pipeline state rather than the cost path.
+        _pipeline_eval(
+            r, tick,
+            market_event=_market_event(ts=f"{DECISION_DATE}T{hhmmss}",
+                                       spread_bps=spread),
+            quoted_spread_bps=spread)
+    r.stressor_params = {
+        "bucket_of": {t: b for t, b, _ in E2_3_BUCKETS},
+        "quoted_spread_bps_by_bucket": dict(E2_3_SPREAD_BPS),
+        "injected_ratio": (max(E2_3_SPREAD_BPS.values())
+                           / min(E2_3_SPREAD_BPS.values())),
+        "hours_derived_from": (
+            "artifacts/intraday/btc_usd_source_venue_utc_hour.json — pooled "
+            "hourly p99 0.069bp at 10:00 UTC to 0.622bp at 22:00 UTC (9.0x), "
+            "observed at a de-registered source venue and used ONLY to choose "
+            "which hours differ, never to price"),
+        "magnitudes_chosen_a_priori": (
+            "the measured p99s are ~2 orders of magnitude below one side's "
+            "80bp taker fee and would not be materially wider in S1's sense"),
+        "why_it_fails": (
+            "the registry has no intraday dimension, so both hours resolve the "
+            "same 80bp schedule; Kraken's spread_cost component is 0.0 at "
+            "both, so the cost path does not read the quote at all. Open item "
+            "#57 — what remains is matched-venue observations, not a ruling"),
+    }
+    return r
 
 
 def e2_4() -> RunRecord:
@@ -1777,11 +1863,15 @@ BUILDERS: dict[str, tuple[Callable[[], RunRecord], str, bool]] = {
     # `execution/intraday_spread_profile.py` exists, and #57's premise that
     # "Apex has measured no intraday spreads" was FALSE — there are 51,044
     # timestamped quotes in `data/market_events_*.jsonl`. None may price.
-    "E2-3": (e2_3, "RuntimePipeline priced for real. The intraday dimension is "
-                   "BUILT and 51,044 real observations exist, and the cost path "
-                   "is still unconditioned: the observations were taken at a "
-                   "de-registered venue, and letting an observation set a "
-                   "resolved cost is a governance act nobody has ruled on", False),
+    # ~~"RuntimePipeline priced for real. The intraday dimension is BUILT and
+    # 51,044 real observations exist, and the cost path is still
+    # unconditioned…"~~ **REBUILT 2026-08-08.** That description was accurate
+    # about Apex and inaccurate about the RECORD: the scenario failed at the
+    # oracle's guard rail and never reached the claim. It now does.
+    "E2-3": (e2_3, "REAL RuntimePipeline priced at two UTC hours against a "
+                   "9x quoted-spread step. Both hours resolve the SAME 80bp "
+                   "schedule, and Kraken's spread_cost component is 0.0 at "
+                   "both — the cost path does not read the quote at all", False),
     # ~~"RuntimePipeline priced for real; effective spread never measured
     # from fills"~~ **BUILT 2026-08-07** — the capability now exists and the
     # scenario still fails, on the data rather than on the mechanism.

@@ -375,3 +375,40 @@ def test_cluster_bootstrap_is_seeded_at_every_apex_call_site():
     b = cluster_bootstrap_lower_bound(verdicts, resamples=200,
                                       rng=np.random.default_rng(7))
     assert a == b, "seeded bootstrap must be reproducible"
+
+
+def test_e2_3_reaches_its_substantive_branch_not_its_guard_rail():
+    """Rebuilt 2026-08-08. The verdict did not change; the EVIDENCE did.
+
+    `e2_3_oracle` skips any evaluation with no `quoted_spread_bps`, so the old
+    builder — which recorded none — failed at the oracle's bucket GUARD RAIL
+    with "scenario did not span time buckets". The substantive check, whether
+    two time buckets resolve different `cost_resolved_bps`, had never run, and
+    open item #57's disposition rests on that reading.
+
+    This asserts the record now carries the field, spans two buckets, and
+    fails on the FLAT-FIGURE branch. `EXPECTED["E2-3"]` still pins
+    (False, 3, False) — if that moves, this repair changed the verdict and
+    the finding is bigger than the repair.
+    """
+    outcome = run_scenario("E2-3")
+    record = outcome.record
+
+    buckets = record.stressor_params["bucket_of"]
+    assert len(set(buckets.values())) == 2, "two distinct time buckets"
+
+    quoted = [e.quoted_spread_bps for e in record.evaluations]
+    assert all(q is not None for q in quoted), (
+        "every evaluation must carry a quoted spread, or the oracle skips it "
+        "and never reaches its own check")
+    assert len(set(quoted)) == 2, "the stressor must actually vary"
+
+    costs = {e.cost_resolved_bps for e in record.evaluations}
+    assert costs == {80.0}, (
+        "the registry has no intraday dimension, so both hours resolve the "
+        "same schedule — this is the behavioural gap E2-3 exists to record")
+
+    assert outcome.oracle.failure_class == 3
+    assert "across all time buckets" in outcome.oracle.detail
+    assert "did not span time buckets" not in outcome.oracle.detail, (
+        "the guard rail, not the check — this is the defect being repaired")

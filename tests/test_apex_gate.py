@@ -3,7 +3,8 @@ import numpy as np
 import pytest
 
 from adaptive_apex.scenarios.apex_gate import (
-    PORTED_EFFECTIVE_N_REASON, REGISTER_FAMILY_SIZE, evaluate_apex_gate)
+    PORTED_EFFECTIVE_N_REASON, PORTED_FLOOR_REASON, REGISTER_FAMILY_SIZE,
+    evaluate_apex_gate)
 from adaptive_apex.scenarios.gate_review import MIN_EFFECTIVE_N, PLANNING_ICC
 from adaptive_apex.scenarios.gate_scorer import evaluate_gate, score_scenario
 
@@ -98,9 +99,40 @@ def test_the_effective_n_reason_appears_exactly_once():
 
 
 def test_other_ported_reasons_pass_through_untouched():
+    """Since 2026-08-08 the floor reason passes through EXTENDED with its
+    failing scenario IDs rather than dropped — which is what this assertion
+    is actually about: the port's reason survives, it is not filtered out the
+    way the effective-N reason is."""
     rows = _rows({"E2": [F, F, F, F], "F1": [P, P, P, P]})
     g = evaluate_apex_gate(rows, rng=np.random.default_rng(SEED))
     assert any("PER-SCENARIO FLOOR" in r for r in g.reasons)
+
+
+def test_the_ported_floor_reason_still_matches_the_filter():
+    """**The pin that stops the rewrite failing silently.**
+
+    `evaluate_apex_gate` rewrites the port's per-scenario-floor reason to name
+    the failing scenarios. If the ported wording ever changes, this fails
+    loudly rather than the gate quietly going back to reporting a bare count —
+    which is the H1 gap it was built to close.
+    """
+    base = evaluate_gate(_rows({"E2": [P, P, F, F]}),
+                         rng=np.random.default_rng(SEED))
+    matching = [r for r in base.reasons if PORTED_FLOOR_REASON in r]
+    assert len(matching) == 1, (
+        f"expected exactly one ported floor reason, got {base.reasons}")
+
+
+def test_the_floor_reason_names_the_scenarios_not_just_a_count():
+    """§46.5's floor is read out of reports more often than it is re-derived,
+    and the port reports it as a count. On 2026-08-08 that count was the only
+    durable trace of which scenarios failed."""
+    g = evaluate_apex_gate(_rows({"E2": [P, P, F, F], "F1": [P, P, P, P]}),
+                           rng=np.random.default_rng(SEED))
+    floor = [r for r in g.reasons if PORTED_FLOOR_REASON in r]
+    assert len(floor) == 1
+    assert "E2-3" in floor[0] and "E2-4" in floor[0]
+    assert "2 scenario(s)" in floor[0], "the count is kept, not replaced"
 
 
 def test_a_class_one_breach_still_fails_the_gate():
