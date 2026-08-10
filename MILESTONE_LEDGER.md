@@ -9847,3 +9847,132 @@ only in prose is the defect this entry exists to close.
      behaviour, and changing what the gate scores is not an engineering call.
 
 Status: **BLOCKED, unchanged** — coverage, ground truth, Sharia authority.
+
+---
+
+## Milestone 14 — addendum 41: §46.7's 300 floor RULED EFFECTIVE, and the
+## registered operating point cannot reach it at any universe size.
+Date: 2026-08-10
+Ruled by: **Hussain, 2026-08-09** — EFFECTIVE, against the two readings set
+out in addendum 39.
+
+Suite **1363 -> 1370 collected, 1370 passed, 0 failed** (+7). **Gate untouched
+and unchanged** — 77 of 176 scored, effective N 35.00, E2-3 and E2-4 still
+failing. This ruling bears on the ground-truth limb only.
+
+**THIS ENTRY IS THE RECORD OF RATIFICATION.** Decision record
+`03-decisions/Disposition-46-7-nominal-vs-effective.md` carries the reasoning.
+
+### THE RULING
+
+**§46.7's floor of 300 labelled positive predictions is an EFFECTIVE count**,
+deflated by ICC on the same basis §46.2 uses.
+
+Three grounds. §46.7 names a 99% Wilson lower bound, which assumes independent
+trials — so the nominal reading satisfies the clause with a number its own
+statistic cannot support. §46.9 warns about this case adjacently and asks for
+rho-bar in the same vicinity. §46.2 already deflates nominal by ICC, ratified
+in addendum 23, and nominal would make §46.7 the one place in the architecture
+where a clustered count is taken at face value.
+
+The nominal reading was available on the clause's face and was not taken.
+
+### A CORRECTION TO WHAT WAS PUT TO THE ARCHITECTURE OWNER
+
+~~*"At the registered operating point the best possible 99% Wilson lower bound
+is 0.689 against a 0.92 threshold — impossible even at 100% correct"*, with a
+supporting grid reading *"D=134 needs 97.8% raw".*~~
+
+**STRUCK 2026-08-10. Those figures were computed on an ICC of 1.0**, treating a
+firing date's 25 instruments as carrying the information of one. The measured
+ICC is 0.092 to 0.484. Recomputed by ICC deflation:
+
+| registered point, D=12, m=25 | effective n | ceiling at any m | perfect 99% LB |
+|---|---|---|---|
+| ICC 0.092 (best measured) | 93.5 | 130.4 | 0.946 — would clear 0.92 |
+| ICC 0.176 (default horizon) | 57.4 | 68.2 | 0.913 |
+| ICC 0.484 (worst measured) | 23.8 | 24.8 | 0.816 |
+
+**The precision interval is not what closes §46.7. The count is.** Effective n
+of 24 to 94 against a floor of 300, with a ceiling of 130 at any universe
+size — and §46.7 states that below 300 the clauses are not satisfied and no
+point estimate may be cited, so the interval question never arises.
+
+**The ruling and its consequence are unchanged.** The correction is recorded
+because a ruling whose stated grounds are partly wrong invites reopening on the
+wrong question.
+
+### THE FINDING, COMPUTED ACROSS THE WHOLE GRID
+
+*Provenance: derived from data — all 45 sized points classified from
+`data/backtests/s023/sp500_breadth_daily.csv`, 2,911 bars, 2015-01-05 to
+2026-08-03, using the re-arm counting rule addendum 39 reconciled against
+addendum 37 exactly on all five published cells. Re-verified 2026-08-10 against
+the extracted module: 12 / 40 / 134 / 219 / 276, all five exact.*
+
+| operating point | D | best ICC | worst ICC | class |
+|---|---|---|---|---|
+| **0.40/0.615/10 — REGISTERED (§28)** | 12 | — | — | **UNREACHABLE** |
+| 0.40/0.550/20 | 40 | 22 names | — | CONTINGENT |
+| 0.45/0.500/10 | 134 | 3 names | — | CONTINGENT |
+| 0.50/0.550/10 | 166 | 2 names | 8 names | REACHABLE |
+| 0.50/0.520/10 | 219 | 2 names | 3 names | REACHABLE |
+| 0.50/0.500/10 | 276 | 2 names | 2 names | REACHABLE |
+
+**Across all 45: 4 UNREACHABLE, 32 CONTINGENT, 9 REACHABLE — and all 9
+REACHABLE points sit at `lower = 0.50`**, a move from just below the midline to
+just above it, which addendum 37 already called *"stopped being a breadth
+thrust in any meaningful sense."*
+
+**CONTINGENT is not "nearly there."** It means the answer is decided by the
+labelling rule and the horizon, both of which are blank brackets. Choosing them
+to make a point viable is selecting the operating point after observing
+results, which §46.7 forbids in terms and §46.11 names as rationalisation.
+
+**So: §46.7 is NOT SATISFIABLE by the S023 breadth thrust.** Not blocked —
+closed. That is a finding about the signal, not an obstacle to engineer around,
+and producing it is what the gate is for.
+
+### WHAT WAS BUILT
+
+`alpha/breadth_thrust_sizing.py` — one implementation of the count and the
+reachability classification, imported by both the sizing script and the test.
+The script previously carried its own copy; a test reimplementing the thing it
+checks proves nothing, and two copies of one calculation is R-002's shape.
+
+*(The extraction was verified to be faithful rather than assumed: the script's
+former `thrusts()` and the extracted one are the same function, and the
+extracted one reproduces addendum 37's five published cells exactly.)*
+
+`scripts/size_ground_truth_operating_point.py` rewritten. Its `reaches 300?`
+column tested the raw firing count against 300 at a universe of one, which
+under this ruling is the wrong test in **both** directions — it under-reported
+points a small universe does reach, and gave no signal at all about the
+distinction that decides the question.
+
+`tests/test_46_7_not_satisfiable.py`, **7 tests**, all computed from the real
+series rather than asserted. The load-bearing one asserts every grid point is
+unreachable, contingent, or at the midline — there is no fourth category. One
+test scans the package for a Wilson interval or any callable named for
+precision or recall, and says in its own docstring that it should start failing
+and be retired deliberately once the remaining parameters are registered.
+*(Checked before it was written, so it passes on real state rather than by
+luck: the package currently contains neither.)*
+
+### WHAT THIS DOES NOT DO
+
+**No gate criterion moves.** Effective N stays 35.00 against 80.
+
+**§46.7 is not amended**, and no parameter was registered. Universe, operating
+point, labelling rule and horizon remain blank, deliberately: registering them
+against a detector that cannot use them would be registration theatre.
+
+**Option C remains in force.** §46.7's clauses are NOT SATISFIED and no point
+estimate may be cited as partial evidence toward them.
+
+**Referred, not started:** the ground-truth limb needs a signal with more
+distinct events, and one whose independence is measured rather than assumed.
+That belongs to the strategy intake process, not to this milestone.
+
+Status: **M14 BLOCKED, unchanged** — coverage, ground truth, Sharia authority.
+This settles what the ground-truth blocker IS. It does not remove it.
