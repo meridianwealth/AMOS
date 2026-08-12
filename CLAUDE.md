@@ -128,6 +128,36 @@ removed: the facts went stale while the rules stayed true, every time.
   re-ask.**
   *(Ruled by Hussain, 2026-08-05. Carry verbatim into every handover
   document.)*
+- **R3 — BUILD THE GAP, NOT THE CHECK.** Applies whenever the system is found
+  to lack a mechanism it should have, **however the gap was found** — a
+  scenario failure, a reading of the code, a measurement, a review. The route
+  is the same; the trigger is not part of it.
+  **Name the gap before starting**: what is missing, and what the system does
+  today in its absence. A build that cannot name the gap it closes is a
+  change, not a fix.
+  **Build what the gap needs, not the narrowest thing that turns a check
+  green.** Where a scenario found the gap, its expected behaviour is evidence
+  of what the mechanism is *for*; it is not the specification of the
+  mechanism. The test: **state what the mechanism does that the check does not
+  require.** If there is nothing, the build is scoped to the check and the gap
+  is still open.
+  **Re-scoring does not gate the build** — once the mechanism is built and its
+  own tests pass, work continues. **Re-scoring gates the STAGE**: every
+  scenario bearing on a mechanism built during a stage is re-scored before
+  that stage is declared finished, and the result recorded whichever way it
+  goes. A mechanism built and never re-scored is an assertion that the gap is
+  closed, not evidence of it.
+  **Where a build does not move the verdict, that is the finding** — the gap
+  was misidentified or is larger than the build. Record it rather than
+  building again on the same reading.
+  **Nothing about the check may be changed to accommodate the build.** Not the
+  scenario, not the threshold, not the criterion. Where the check appears
+  wrong, that is §46.3's repair route or §51's amendment route, each with its
+  own evidence and its own ruling, and **never taken in the same act as a
+  build.**
+  *(Ruled by Hussain, 2026-08-11. Carry verbatim into every handover
+  document. Companion to §46.3, which governs scenarios, and §51, which
+  governs the architecture.)*
 
 ---
 
