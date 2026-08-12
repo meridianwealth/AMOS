@@ -1,0 +1,287 @@
+"""The repair record §46.3 requires, and the pin that makes it unavoidable.
+
+**What §46.3 now says.** REPAIR landed in ARCH-06 §46.3 on 2026-08-12:
+
+    *"Repair is permitted only where the verdict is PREDICTED BEFORE the
+    change and is UNCHANGED after it. The prediction is recorded before the
+    repair is made. Where the verdict moves, the change is not a repair."*
+
+Nothing in this repository recorded a prediction before a repair. Four
+historical repairs — D2-3, E2-3, F3-4, F4-1/F4-2 — were made and written up
+afterwards, two of them filed under a build heading, and E2-3 cited §46.11 as
+its authority, which is §46's adoption condition and governs amending §46
+rather than repairing a scenario.
+
+**Ordering comes from git, not from a field.** Every previous attempt to record
+"this was written first" used a date string, and every one failed the same
+way: `predates` is asserted only for truthiness, `made_at_seq` is hardcoded to
+`0` in every registration that has one. A field that records compliance does
+not establish it. So the prediction's position in time is derived from history
+instead — see `change_ordering.py`. `sha_before` is the pivot: while it matches
+the code, the change has not landed; once it stops matching, it has.
+
+**The forbidden case cannot be written down.** §46.3 makes `verdict_predicted`
+necessarily equal to `verdict_before`. An entry where they differ is declaring
+a re-parameterisation, which §46.3 line 65 already forbids, so construction
+raises rather than recording the intent.
+
+**The escape hatch, and why it is not a bar** *(ruled 2026-08-12)*. The pin
+below covers all 79 builders. Not every builder change is a repair — helpers
+get renamed, a stressor gets a clearer name, dead branches go. Requiring those
+to be dressed as repairs would corrupt the repair record, and requiring a
+ruling for them would stop ordinary work. So a change outside repair is
+recorded as itself: `kind=HARNESS_CHANGE_OUTSIDE_REPAIR`, with `why` **uncapped
+and not second-guessed** — no length rule, no content check, no route, no
+verdict prediction, no ruling. **The record is the control, not a bar.** What
+it buys is that the builder surface stops being editable without leaving a
+trace, which is what let F3-4's builder change hide inside a build.
+
+**The gap this leaves, stated rather than hidden.** The pin catches a builder
+that CHANGES. It cannot catch a scenario that should have been repaired and
+was not, and it does not compel a prediction to be made before the fact — only
+to exist by the time the change lands. Ordering is what supplies the "before",
+and ordering is checked at suite time, which can be skipped by not running the
+suite. So can every other guard in this repository.
+"""
+
+from __future__ import annotations
+
+import ast
+import hashlib
+from dataclasses import dataclass, field
+from enum import Enum
+from pathlib import Path
+from typing import Optional
+
+_SCENARIOS_DIR = Path(__file__).resolve().parent
+
+#: §46.3 scopes REPAIR to defects (a) and (c). Case (b) — the oracle would
+#: record something false — is a removal ground with no repair route, because
+#: repairing it would mean altering the oracle, and *"an oracle adjusted to
+#: suit the system it judges has stopped being a test."*
+REPAIRABLE_CASES = ("a", "c")
+
+
+class ScenarioChangeMisuse(Exception):
+    """An entry was written in a way that cannot be checked."""
+
+
+class RepairUnpredicted(Exception):
+    """A builder changed with no entry declaring it.
+
+    This is the historical shape: the change lands, the write-up follows, and
+    the prediction that §46.3 requires never existed.
+    """
+
+
+class RepairIsReparameterisation(Exception):
+    """An entry predicts a verdict different from the one standing.
+
+    §46.3 line 65: *"A registered scenario may not be replaced,
+    re-parameterised or reclassified to make a result more favourable."* A
+    change that moves the verdict is not a repair; it is raised under §51 and
+    the scenario is left as it stands until that ruling is given.
+    """
+
+
+class RepairMovedTheVerdict(Exception):
+    """The repair landed and the verdict is not what was predicted."""
+
+
+class ChangeKind(Enum):
+    #: A §46.3 repair: the builder is corrected so the oracle reaches the check
+    #: it was written to make, and the verdict does not move.
+    REPAIR = "repair"
+    #: Any other change to a pinned builder. Recorded, not gated.
+    HARNESS_CHANGE_OUTSIDE_REPAIR = "harness_change_outside_repair"
+
+
+def symbol_source(symbol: str, root=None) -> str:
+    """The source text of `"module:function"`, exactly as written.
+
+    AST extraction rather than `git log -L`, because it is exact on Python and
+    does not depend on git's funcname heuristic. Its limitation is stated
+    rather than discovered: it reads the NAMED symbol's own body, so a change
+    in a helper it calls is invisible here — which is why `symbols` is a tuple
+    and why E2-3, whose defect was in `_e_no_mechanism` and `_pipeline_eval`
+    rather than in `e2_3`, is the worked example for filling it in.
+    """
+    module, _, func = symbol.partition(":")
+    if not module or not func:
+        raise ScenarioChangeMisuse(
+            f"symbol {symbol!r} is not 'module:function'")
+    base = Path(root) if root is not None else _SCENARIOS_DIR
+    path = base / f"{module}.py"
+    if not path.exists():
+        raise ScenarioChangeMisuse(f"{symbol}: no module at {path}")
+    # Normalised for the same reason `change_ordering` normalises: the working
+    # tree is CRLF here and git blobs are LF, and the two hashes have to be
+    # comparable or the ordering check finds nothing and says so quietly.
+    text = path.read_text(encoding="utf-8").replace("\r\n", "\n")
+    for node in ast.walk(ast.parse(text)):
+        if isinstance(node, (ast.FunctionDef, ast.AsyncFunctionDef)) \
+                and node.name == func:
+            return ast.get_source_segment(text, node)
+    raise ScenarioChangeMisuse(f"{symbol}: no function {func!r} in {path.name}")
+
+
+def symbol_sha(symbol: str, root=None) -> str:
+    return hashlib.sha256(
+        symbol_source(symbol, root=root).encode("utf-8")).hexdigest()
+
+
+@dataclass(frozen=True)
+class ScenarioChange:
+    """One declared change to a scenario builder.
+
+    An entry IS the repair record. A build has no entry — the distinction is
+    the existence of the row rather than a flag on it, so it cannot be
+    mislabelled, which is precisely how F3-4's builder change was filed under
+    a build heading.
+    """
+
+    change_id: str
+    #: `("module:function", ...)` — the builder AND every shared helper the
+    #: change touches.
+    symbols: tuple
+    #: What is changing and why, written so a non-technical reader can check
+    #: the claim. §46.3's own bar for removal evidence, applied to repair.
+    #: **Never truncated, never validated beyond non-empty.**
+    why: str
+    kind: ChangeKind = ChangeKind.REPAIR
+    scenario_id: Optional[str] = None
+    #: `(("module:function", sha256), ...)` at prediction time. The pivot that
+    #: decides pending-versus-landed with no date at all.
+    sha_before: tuple = ()
+    #: `(passed, failure_class)` as it stands when the entry is written.
+    verdict_before: Optional[tuple] = None
+    #: `(passed, failure_class)` after the repair. §46.3 forces it EQUAL.
+    verdict_predicted: Optional[tuple] = None
+    case: Optional[str] = None
+
+    def __post_init__(self) -> None:
+        if not isinstance(self.kind, ChangeKind):
+            raise ScenarioChangeMisuse(
+                f"kind {self.kind!r} is not a ChangeKind")
+        for name in ("change_id", "why"):
+            if not str(getattr(self, name) or "").strip():
+                raise ScenarioChangeMisuse(
+                    f"scenario change {self.change_id!r} has an empty {name}. "
+                    "A change nobody can read is not a record of anything.")
+        if not self.symbols:
+            raise ScenarioChangeMisuse(
+                f"{self.change_id}: no symbols. Without them nothing can tell "
+                "whether the change has landed.")
+        for sym in self.symbols:
+            if ":" not in str(sym):
+                raise ScenarioChangeMisuse(
+                    f"{self.change_id}: symbol {sym!r} is not "
+                    "'module:function'")
+        if set(dict(self.sha_before)) != set(self.symbols):
+            raise ScenarioChangeMisuse(
+                f"{self.change_id}: sha_before covers "
+                f"{sorted(dict(self.sha_before))} but symbols are "
+                f"{sorted(self.symbols)}. A symbol with no recorded hash "
+                "cannot be told pending from landed.")
+
+        if self.kind is ChangeKind.HARNESS_CHANGE_OUTSIDE_REPAIR:
+            # Deliberately nothing further. `why` is uncapped, no case, no
+            # verdict prediction, no ruling. Ruled 2026-08-12: the record is
+            # the control, not a bar. Adding a check here would turn the
+            # escape hatch into the thing it exists to avoid.
+            return
+
+        if not self.scenario_id:
+            raise ScenarioChangeMisuse(
+                f"{self.change_id}: a repair is scenario-scoped (§46.3); "
+                "without a scenario_id the entry links to no verdict.")
+        if self.case not in REPAIRABLE_CASES:
+            raise ScenarioChangeMisuse(
+                f"{self.change_id}: case {self.case!r} is not one of "
+                f"{REPAIRABLE_CASES}. §46.3 scopes REPAIR to defects (a) and "
+                "(c); case (b) is a removal ground with no repair route, "
+                "because repairing it would mean altering the oracle.")
+        if self.verdict_before is None or self.verdict_predicted is None:
+            raise ScenarioChangeMisuse(
+                f"{self.change_id}: §46.3 permits repair only where the "
+                "verdict is PREDICTED BEFORE the change and is UNCHANGED "
+                "after it. An entry with no prediction records nothing that "
+                "can later be checked.")
+        if tuple(self.verdict_before) != tuple(self.verdict_predicted):
+            raise RepairIsReparameterisation(
+                f"{self.change_id}: predicts {self.verdict_predicted} where "
+                f"{self.verdict_before} stands. §46.3: *'Where the verdict "
+                "moves, the change is not a repair'* — it alters what the "
+                "scenario reports and therefore what the gate measures, and "
+                "it is not engineering's to make. Raise it under §51 and "
+                "leave the scenario as it stands until that ruling is given.")
+
+    @property
+    def pending(self) -> bool:
+        """True while every symbol still hashes to what was recorded."""
+        return all(symbol_sha(sym) == sha for sym, sha in self.sha_before)
+
+
+#: **Empty at landing, deliberately.** The four historical repairs are not
+#: retro-blessed: an entry written now would claim a prediction that was never
+#: made, which is the practice this exists to end rather than to legitimise.
+SCENARIO_CHANGES: tuple = ()
+
+
+# --------------------------------------------------------------- builder pin
+
+def _pin_path() -> Path:
+    return _SCENARIOS_DIR / "builder_pin.py"
+
+
+def current_builder_shas() -> dict:
+    """Every registered builder symbol, hashed as it stands now."""
+    from adaptive_apex.scenarios.builder_pin import BUILDER_PIN
+    return {sym: symbol_sha(sym) for sym in BUILDER_PIN}
+
+
+def drifted_builders() -> dict:
+    """`{symbol: (pinned, actual)}` for every builder that has changed."""
+    from adaptive_apex.scenarios.builder_pin import BUILDER_PIN
+    out = {}
+    for sym, pinned in BUILDER_PIN.items():
+        actual = symbol_sha(sym)
+        if actual != pinned:
+            out[sym] = (pinned, actual)
+    return out
+
+
+def check_pending(changes=None) -> dict:
+    """Enforce the cheap half at import: no builder changes without a record.
+
+    Returns `{"pending": [...], "landed": [...]}` for the caller to report.
+    Raises `RepairUnpredicted` where a builder has drifted from the pin and no
+    entry names it — the shape every historical repair had.
+
+    The git-ordering half runs at suite time: it needs ~33 blob reads and three
+    subprocess calls, which is far too slow to sit in an import.
+    """
+    changes = SCENARIO_CHANGES if changes is None else changes
+    declared = {sym for c in changes for sym in c.symbols}
+    drifted = drifted_builders()
+
+    undeclared = sorted(set(drifted) - declared)
+    if undeclared:
+        raise RepairUnpredicted(
+            f"these builder symbols have changed with nothing declaring it: "
+            f"{undeclared}.\n"
+            "A builder is what constructs the record an oracle scores, so a "
+            "change here can move a verdict without touching an oracle — "
+            "which is how F3-4's builder change hid inside a build.\n"
+            "Two ways forward, and neither is a ruling:\n"
+            "  * it is a §46.3 REPAIR — add a ScenarioChange with the verdict "
+            "PREDICTED BEFORE the change and unchanged after it;\n"
+            "  * it is any other change — add a ScenarioChange with "
+            "kind=HARNESS_CHANGE_OUTSIDE_REPAIR and say what you did. The "
+            "reason is uncapped and is not second-guessed.\n"
+            "Then re-pin `builder_pin.py` in the same commit.")
+
+    return {
+        "pending": sorted(c.change_id for c in changes if c.pending),
+        "landed": sorted(c.change_id for c in changes if not c.pending),
+    }

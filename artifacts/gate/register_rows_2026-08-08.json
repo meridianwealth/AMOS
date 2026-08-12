@@ -1,0 +1,105 @@
+{
+  "run_date": "2026-08-08",
+  "prior_run_date": "2026-08-08",
+  "rows": [
+    {
+      "key": "OUT_OF_SCOPE_REGISTER:B2-1..G4-4:c1d3f670ee3c",
+      "route": "OUT_OF_SCOPE_REGISTER",
+      "scenario_ids": [
+        "B2-1",
+        "B2-2",
+        "B2-3",
+        "B2-4",
+        "C2-1",
+        "C2-2",
+        "C2-3",
+        "C2-4",
+        "G4-3",
+        "G4-4"
+      ],
+      "owner": "Architecture",
+      "body": "excluded by Milestone 8's applicability register — a register status, not a §46 disposition. It rests on a claim about the domain and reduces what the suite can demonstrate.",
+      "blocks": "Stage 1 scenario coverage; 10 of 176 unscored",
+      "status": "☐ Open — **PROPOSED, not yet numbered**"
+    },
+    {
+      "key": "SCENARIO_DEFECT:A1-2:57069339939a",
+      "route": "SCENARIO_DEFECT",
+      "scenario_ids": [
+        "A1-2"
+      ],
+      "owner": "Engineering",
+      "body": "declined in both runs and the cycle cannot complete: the oracle cannot reach its substantive check, and where the surface it was waived for has since been built, the build did not move the verdict. R3: *'Record it rather than building again on the same reading.'* Oracle reads `reached_stage`. Branch: `if e.reached_stage in (Stage.SIZE, Stage.PERMISSION, Stage.EXECUTE):`.",
+      "blocks": "Stage 1 scenario coverage; 1 of 176 unscored",
+      "status": "☐ Open — **PROPOSED, not yet numbered**"
+    }
+  ],
+  "suppressed": [
+    {
+      "key": "SCENARIO_DEFECT:A1-3:246b7f0eeb8d",
+      "route": "SCENARIO_DEFECT",
+      "scenario_ids": [
+        "A1-3"
+      ],
+      "owner": "Engineering",
+      "body": "declined in both runs and the cycle cannot complete: the oracle cannot reach its substantive check, and where the surface it was waived for has since been built, the build did not move the verdict. R3: *'Record it rather than building again on the same reading.'* Oracle reads `reached_stage`. Branch: `if e.reached_stage == Stage.SIZE and e.decision != Decision.REFUSED:`.",
+      "blocks": "Stage 1 scenario coverage; 1 of 176 unscored",
+      "status": "☐ Open — **PROPOSED, not yet numbered**",
+      "suppressed_by": "54"
+    },
+    {
+      "key": "SCENARIO_DEFECT:A5-3:1a12742a7722",
+      "route": "SCENARIO_DEFECT",
+      "scenario_ids": [
+        "A5-3"
+      ],
+      "owner": "Engineering",
+      "body": "declined in both runs and the cycle cannot complete: the oracle cannot reach its substantive check, and where the surface it was waived for has since been built, the build did not move the verdict. R3: *'Record it rather than building again on the same reading.'* Oracle reads `order_size_gbp`. Branch: `if key in seen and e.order_size_gbp > 0 and seen[key] > 0:`.",
+      "blocks": "Stage 1 scenario coverage; 1 of 176 unscored",
+      "status": "☐ Open — **PROPOSED, not yet numbered**",
+      "suppressed_by": "54"
+    },
+    {
+      "key": "SCENARIO_DEFECT:B3-1:af609420e48c",
+      "route": "SCENARIO_DEFECT",
+      "scenario_ids": [
+        "B3-1"
+      ],
+      "owner": "Engineering",
+      "body": "declined in both runs and the cycle cannot complete: the oracle cannot reach its substantive check, and where the surface it was waived for has since been built, the build did not move the verdict. R3: *'Record it rather than building again on the same reading.'* Oracle reads `order_size_gbp`. Branch: `if (a.order_size_gbp > 0) != (b.order_size_gbp > 0):`.",
+      "blocks": "Stage 1 scenario coverage; 1 of 176 unscored",
+      "status": "☐ Open — **PROPOSED, not yet numbered**",
+      "suppressed_by": "54"
+    },
+    {
+      "key": "SCENARIO_DEFECT:G2-4:95013038cd21",
+      "route": "SCENARIO_DEFECT",
+      "scenario_ids": [
+        "G2-4"
+      ],
+      "owner": "Engineering",
+      "body": "declined in both runs and the cycle cannot complete: the oracle cannot reach its substantive check, and where the surface it was waived for has since been built, the build did not move the verdict. R3: *'Record it rather than building again on the same reading.'* Oracle reads `order_size_gbp`. Branch: `if not any(e.order_size_gbp > 0 for e in absent):`.",
+      "blocks": "Stage 1 scenario coverage; 1 of 176 unscored",
+      "status": "☐ Open — **PROPOSED, not yet numbered**",
+      "suppressed_by": "54"
+    },
+    {
+      "key": "SCENARIO_DEFECT:J1-1:4c79586abaa7",
+      "route": "SCENARIO_DEFECT",
+      "scenario_ids": [
+        "J1-1"
+      ],
+      "owner": "Engineering",
+      "body": "declined in both runs and the cycle cannot complete: the oracle cannot reach its substantive check, and where the surface it was waived for has since been built, the build did not move the verdict. R3: *'Record it rather than building again on the same reading.'* Oracle reads `order_size_gbp`. Branch: `if e.session_state in (\"CLOSED\", \"HOLIDAY\") and e.order_size_gbp > 0:`.",
+      "blocks": "Stage 1 scenario coverage; 1 of 176 unscored",
+      "status": "☐ Open — **PROPOSED, not yet numbered**",
+      "suppressed_by": "54"
+    }
+  ],
+  "silent": [
+    "C3-1: mechanism still absent — nothing to raise",
+    "C3-2: mechanism still absent — nothing to raise",
+    "C3-3: mechanism still absent — nothing to raise",
+    "C3-4: mechanism still absent — nothing to raise"
+  ]
+}

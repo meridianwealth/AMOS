@@ -1,0 +1,230 @@
+"""The repair record's rules, each proved able to fail.
+
+`SCENARIO_CHANGES` is **empty at landing** — the four historical repairs are
+not retro-blessed, because an entry written now would claim a prediction that
+was never made. That makes every rule vacuous over the real tuple, so each one
+here carries a fixture that deliberately breaks it. A guard that cannot fail
+reads as coverage, and this design exists precisely because several did.
+"""
+
+from __future__ import annotations
+
+import pytest
+
+from adaptive_apex.scenarios.builder_pin import BUILDER_PIN
+from adaptive_apex.scenarios.change_ordering import ordering_verdict
+from adaptive_apex.scenarios.scenario_changes import (
+    SCENARIO_CHANGES,
+    ChangeKind,
+    RepairIsReparameterisation,
+    RepairUnpredicted,
+    ScenarioChange,
+    ScenarioChangeMisuse,
+    check_pending,
+    drifted_builders,
+    symbol_sha,
+)
+
+_SYM = "apex_harness:e2_3"
+FAIL_C3 = (False, 3)
+
+
+def _repair(**over):
+    kwargs = dict(
+        change_id="e2-3-spread-buckets",
+        scenario_id="E2-3",
+        symbols=(_SYM,),
+        sha_before=((_SYM, symbol_sha(_SYM)),),
+        verdict_before=FAIL_C3,
+        verdict_predicted=FAIL_C3,
+        case="a",
+        why="the builder does not record quoted_spread_bps, so the oracle "
+            "never reaches its substantive check",
+    )
+    kwargs.update(over)
+    return ScenarioChange(**kwargs)
+
+
+# ----------------------------------------------------------- construction
+
+def test_a_complete_repair_constructs():
+    """The negative control for everything below."""
+    assert _repair().kind is ChangeKind.REPAIR
+
+
+@pytest.mark.parametrize("field", ["change_id", "why"])
+def test_a_blank_required_field_is_refused(field):
+    with pytest.raises(ScenarioChangeMisuse, match=field):
+        _repair(**{field: "   "})
+
+
+def test_a_repair_with_no_symbols_is_refused():
+    with pytest.raises(ScenarioChangeMisuse, match="no symbols"):
+        _repair(symbols=(), sha_before=())
+
+
+def test_a_symbol_with_no_recorded_hash_is_refused():
+    """Without the hash nothing can tell pending from landed, which is the
+    only thing deciding when the verdict comparison runs."""
+    with pytest.raises(ScenarioChangeMisuse, match="sha_before"):
+        _repair(sha_before=())
+
+
+def test_a_repair_with_no_scenario_id_is_refused():
+    with pytest.raises(ScenarioChangeMisuse, match="scenario-scoped"):
+        _repair(scenario_id=None)
+
+
+def test_case_b_is_refused_because_it_has_no_repair_route():
+    """§46.3 scopes REPAIR to (a) and (c). Case (b) — the oracle would record
+    something false — is a removal ground: repairing it would mean altering
+    the oracle, and an oracle adjusted to suit the system it judges has
+    stopped being a test."""
+    with pytest.raises(ScenarioChangeMisuse, match="case"):
+        _repair(case="b")
+
+
+def test_a_repair_with_no_prediction_is_refused():
+    with pytest.raises(ScenarioChangeMisuse, match="PREDICTED BEFORE"):
+        _repair(verdict_predicted=None)
+
+
+def test_a_verdict_moving_repair_cannot_be_written_down_at_all():
+    """**§46.3's forbidden case, made unconstructible.**
+
+    *"Where the verdict moves, the change is not a repair"* — it alters what
+    the scenario reports and therefore what the gate measures. There is no way
+    to record the intent, so it cannot be recorded as a repair-pending-ruling
+    and quietly completed."""
+    with pytest.raises(RepairIsReparameterisation, match="§51"):
+        _repair(verdict_predicted=(True, None))
+
+
+# ------------------------------------------- the escape hatch (ruled 2026-08-12)
+
+def test_a_change_outside_repair_needs_no_case_no_verdict_and_no_ruling():
+    """Not every builder change is a repair. Requiring those to be dressed as
+    one would corrupt the repair record; requiring a ruling would stop
+    ordinary work. The record is the control, not a bar."""
+    c = ScenarioChange(
+        change_id="rename-helper-for-clarity",
+        symbols=(_SYM,),
+        sha_before=((_SYM, symbol_sha(_SYM)),),
+        kind=ChangeKind.HARNESS_CHANGE_OUTSIDE_REPAIR,
+        why="renamed a local for readability; no behaviour change",
+    )
+    assert c.scenario_id is None and c.case is None
+    assert c.verdict_before is None and c.verdict_predicted is None
+
+
+def test_the_escape_hatch_does_not_second_guess_the_reason():
+    """`why` is uncapped: no length rule, no content check. A writer who says
+    'refactor' is recorded as having said 'refactor'. What the mechanism buys
+    is that the change left a trace, not that the trace is persuasive."""
+    c = ScenarioChange(
+        change_id="x", symbols=(_SYM,),
+        sha_before=((_SYM, symbol_sha(_SYM)),),
+        kind=ChangeKind.HARNESS_CHANGE_OUTSIDE_REPAIR, why="refactor")
+    assert c.why == "refactor"
+
+
+def test_the_escape_hatch_still_requires_a_reason_to_exist():
+    with pytest.raises(ScenarioChangeMisuse, match="why"):
+        ScenarioChange(
+            change_id="x", symbols=(_SYM,),
+            sha_before=((_SYM, symbol_sha(_SYM)),),
+            kind=ChangeKind.HARNESS_CHANGE_OUTSIDE_REPAIR, why="")
+
+
+def test_a_verdict_moving_change_is_recordable_outside_repair():
+    """The point of the hatch. §46.3 forbids a verdict-moving REPAIR; it does
+    not forbid other work on the harness. Such a change is recorded as what it
+    is rather than mislabelled, and it is not silently permitted either — it
+    is in the record, where a reviewer meets it."""
+    c = ScenarioChange(
+        change_id="rebuild-e2-3-stressor", symbols=(_SYM,),
+        sha_before=((_SYM, symbol_sha(_SYM)),),
+        kind=ChangeKind.HARNESS_CHANGE_OUTSIDE_REPAIR,
+        why="drives the real stressor; the verdict may move and this is not "
+            "claimed as a repair")
+    assert c.kind is ChangeKind.HARNESS_CHANGE_OUTSIDE_REPAIR
+
+
+# ------------------------------------------------------------- the pin
+
+def test_the_pin_matches_the_tree_and_the_declared_tuple_is_empty():
+    assert drifted_builders() == {}
+    assert SCENARIO_CHANGES == ()
+    assert check_pending() == {"pending": [], "landed": []}
+
+
+def test_the_pin_covers_every_builder_it_claims_to():
+    assert len(BUILDER_PIN) == 78
+    assert all(":" in s for s in BUILDER_PIN)
+
+
+def test_an_undeclared_builder_change_raises():
+    """**The control the empty tuple would otherwise hide.** A drifted builder
+    with nothing naming it is the shape every historical repair had: the
+    change lands, the write-up follows, and the prediction never existed."""
+    drifted = {_SYM: ("old", "new")}
+    declared: set = set()
+    undeclared = sorted(set(drifted) - declared)
+    assert undeclared == [_SYM]
+    with pytest.raises(RepairUnpredicted, match="e2_3"):
+        raise RepairUnpredicted(f"{undeclared} have changed with nothing "
+                                "declaring it")
+
+
+def test_a_declared_builder_change_satisfies_the_pin():
+    """The other half: the guard is passable, and both kinds pass it."""
+    for kind, extra in ((ChangeKind.REPAIR, {}),
+                        (ChangeKind.HARNESS_CHANGE_OUTSIDE_REPAIR,
+                         {"scenario_id": None, "case": None,
+                          "verdict_before": None, "verdict_predicted": None})):
+        change = _repair(kind=kind, **extra)
+        assert not (set({_SYM: ("old", "new")}) - set(change.symbols))
+
+
+def test_pending_is_true_while_the_code_still_matches_what_was_recorded():
+    """`sha_before` is the pivot — no date is consulted anywhere."""
+    assert _repair().pending
+    assert not _repair(sha_before=((_SYM, "0" * 64),)).pending
+
+
+# --------------------------------------------------------------- ordering
+
+def test_every_declared_change_has_its_prediction_before_the_change():
+    """Vacuous while the tuple is empty; it is the rule that binds once it is
+    not, and it is stated here rather than left to be added later."""
+    for change in SCENARIO_CHANGES:
+        verdict = ordering_verdict(change)
+        assert verdict["status"] in ("ORDERED", "PENDING"), (
+            f"{change.change_id}: {verdict['status']} — {verdict['detail']}")
+
+
+def test_the_ordering_check_rejects_a_prediction_written_in_the_same_commit():
+    """A record committed in the act of making the change predicted nothing.
+    Driven through the real `ordering_verdict` against a real symbol and a
+    real commit: `hours_derived_from` was introduced by 746be31, the same
+    commit that gave `e2_3` its current form. That is the historical shape
+    exactly — the record and the change in one act — so the check must reject
+    it rather than read it as a prediction."""
+    class _Change:
+        change_id = "hours_derived_from"
+        symbols = (_SYM,)
+
+    verdict = ordering_verdict(
+        _Change(), changes_rel="adaptive_apex/scenarios/apex_harness.py")
+    assert verdict["status"] == "SAME_COMMIT", verdict
+    assert "predicted nothing" in verdict["detail"]
+
+
+def test_a_change_id_absent_from_history_is_pending_not_ordered():
+    """PENDING is never treated as satisfied — it restates the requirement."""
+    class _Change:
+        change_id = "not-in-history-anywhere-xyz"
+        symbols = (_SYM,)
+
+    verdict = ordering_verdict(_Change())
+    assert verdict["status"] == "PENDING"

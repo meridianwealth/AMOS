@@ -83,6 +83,11 @@ from adaptive_apex.runtime.universe_applicability import (
     Applicability,
     status_for,
 )
+from adaptive_apex.scenarios.decline_evidence import (
+    DeclineEvidence,
+    DeclineUnclassified,
+    Route,
+)
 from adaptive_apex.scenarios.family_e import FAMILIES_E
 from adaptive_apex.scenarios.family_f import FAMILIES_F
 from adaptive_apex.scenarios.run_record import (
@@ -1990,6 +1995,17 @@ class Classification:
     """
     kind: str                    # RUN | NOT_APPLICABLE | NOT_REGISTRABLE
     reason: str
+    #: See `apex_harness_m11.Classification.evidence`. A required field has to
+    #: be added in both places precisely because the class is duplicated; a
+    #: field added to one copy only would leave a decline route with no
+    #: evidence, which is the gap this closes.
+    evidence: Optional[DeclineEvidence] = None
+
+    def __post_init__(self) -> None:
+        if self.kind != "RUN" and self.evidence is None:
+            raise DeclineUnclassified(
+                f"a {self.kind} classification was produced with no evidence. "
+                "See apex_harness_m11.Classification for why.")
 
 
 def classify(scenario_id: str) -> Classification:
@@ -2001,7 +2017,14 @@ def classify(scenario_id: str) -> Classification:
             return Classification(
                 "NOT_APPLICABLE",
                 "Milestone 8 applicability register: assumes a multi-instrument "
-                "universe Apex does not have")
+                "universe Apex does not have",
+                # No E or F scenario is in Milestone 8's register today, so
+                # this branch is unreached. It carries evidence anyway: an
+                # unreached branch that would raise the moment it IS reached is
+                # a trap, and the register entry is knowable here.
+                evidence=DeclineEvidence(
+                    route=Route.OUT_OF_SCOPE_REGISTER,
+                    register_entry=scenario_id))
     except KeyError:
         pass          # not in the register at all — the register is partial
     return Classification("RUN", "")
@@ -2056,3 +2079,13 @@ def _family_rates(outs: list) -> dict:
         fams.setdefault(o.family_id, []).append(o.passed)
     return {f: {"n": len(v), "passed": sum(v), "rate": sum(v) / len(v)}
             for f, v in sorted(fams.items())}
+
+
+# Imported at module level in BOTH harnesses deliberately: `run_scenario`
+# cannot execute without the builder pin having been checked. See
+# `scenario_changes` for what it catches and, more importantly, what it does
+# not — it cannot compel a prediction to be made, only to exist by the time
+# the change lands.
+from adaptive_apex.scenarios.scenario_changes import check_pending  # noqa: E402
+
+check_pending()

@@ -79,6 +79,32 @@ def _scored_outcomes() -> list:
     return out
 
 
+def _declined_outcomes() -> list:
+    """The exclusion, as a list rather than a number.
+
+    The sibling of `_scored_outcomes`, and deliberately separate from it: no
+    caller can pick these up by accident, and the scorer's input is not
+    widened by one character. §46.5's rate is computed over the scored set and
+    that is unchanged.
+
+    This exists so the gate ARTIFACT can report what was excluded and on whose
+    authority. The docstring above says the exclusion is "counted, not
+    silent"; until now it was counted nowhere a reader of the evidence could
+    see it.
+    """
+    from adaptive_apex.scenarios.apex_harness import (
+        run_scenario as run_ef, scenario_ids as ids_ef)
+    from adaptive_apex.scenarios.apex_harness_m11 import (
+        run_scenario as run_m11, scenario_ids as ids_m11)
+
+    # E/F is not consulted: `ScenarioOutcome` has no `scored` at all, because
+    # every one of the 40 has a real builder and is scored. That is a property
+    # of the type, not a filter that happens to be empty — see the
+    # NOT_INJECTABLE note in `apex_harness`. If an E/F scenario ever declines,
+    # `apex_harness.classify` raises without evidence long before here.
+    return [o for o in (run_m11(s) for s in ids_m11()) if not o.scored]
+
+
 def measure_apex(determinism_holds: bool = True) -> VetoMeasures:
     """Compute all three VETO measures from live harness output.
 

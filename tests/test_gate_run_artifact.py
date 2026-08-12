@@ -141,3 +141,38 @@ def test_no_wall_clock_is_read(tmp_path):
     g = _gate({"F1": [P, P, P, P]})
     with pytest.raises(TypeError):
         write_gate_run_artifact(g, root=tmp_path)
+
+
+def test_the_declines_block_reports_the_backlog_without_scoring_it():
+    """The artifact carried the 77 scored and nothing about the 99 declined, so
+    a reader saw the rate but not the size of what it was computed over.
+
+    The block is REPORTED, never scored: no criterion reads it, and declines
+    never reach the scorer. `unclassified` is separated from the rest because a
+    reader who saw only `by_kind` would read every decline as a settled
+    finding, which is what 79 of them are not.
+    """
+    from adaptive_apex.scenarios.decline_evidence import DeclineEvidence, Route
+    from adaptive_apex.scenarios.gate_artifact import declines_block
+
+    class _O:
+        def __init__(self, sid, kind, ev):
+            self.scenario_id, self.kind, self.evidence = sid, kind, ev
+
+    block = declines_block([
+        _O("A1-1", "RUN", None),
+        _O("A1-3", "NOT_INJECTABLE", DeclineEvidence(
+            route=Route.SCENARIO_DEFECT, oracle_branch="if x:",
+            defect_case="a")),
+        _O("C1-1", "NOT_REGISTRABLE", DeclineEvidence(
+            route=Route.UNCLASSIFIED, note="never classified")),
+        # An outcome that arrived with no evidence at all is bucketed, not
+        # skipped — dropping it would hide the thing the block is for.
+        _O("C1-2", "NOT_REGISTRABLE", None),
+    ])
+
+    assert block["total"] == 3, "RUN must not be counted as a decline"
+    assert block["by_kind"] == {"NOT_INJECTABLE": 1, "NOT_REGISTRABLE": 2}
+    assert block["by_route"] == {
+        "SCENARIO_DEFECT": 1, "UNCLASSIFIED": 1, "NO_EVIDENCE": 1}
+    assert block["unclassified"] == ["C1-1", "C1-2"]

@@ -58,6 +58,47 @@ def artifact_path(run_date: str, root=None) -> Path:
     return root / GATE_ARTIFACT_DIR / f"m14_gate_run_{run_date}.json"
 
 
+def declines_block(outcomes=()) -> dict:
+    """What was NOT scored, and on whose authority.
+
+    The gate artifact has always carried the 77 scored scenarios and nothing
+    about the 99 declined, so a reader could see the rate but not the size of
+    what the rate was computed over. That is the same shape as reporting a
+    pass count without a collected count.
+
+    **This block is reported, never scored.** No gate criterion reads it;
+    declines are filtered out at `apex_impact.py` (`if o.scored`) and never
+    reach the scorer. It exists so the backlog is visible in the evidence
+    rather than only in the code.
+
+    `unclassified` is the honest size of the debt: declines where no route has
+    been chosen, as distinct from declines that were classified and evidenced.
+    A reader who sees only `by_kind` would read 99 settled findings.
+    """
+    declined = [o for o in outcomes if getattr(o, "kind", "RUN") != "RUN"]
+
+    by_kind: dict = {}
+    by_route: dict = {}
+    unclassified = []
+    for o in declined:
+        by_kind[o.kind] = by_kind.get(o.kind, 0) + 1
+        ev = getattr(o, "evidence", None)
+        # `None` is recorded as its own bucket rather than skipped. An outcome
+        # that reached here with no evidence would be a finding, and silently
+        # dropping it would hide exactly what this block is for.
+        route = "NO_EVIDENCE" if ev is None else ev.route.value
+        by_route[route] = by_route.get(route, 0) + 1
+        if route in ("UNCLASSIFIED", "NO_EVIDENCE"):
+            unclassified.append(o.scenario_id)
+
+    return {
+        "total": len(declined),
+        "by_kind": dict(sorted(by_kind.items())),
+        "by_route": dict(sorted(by_route.items())),
+        "unclassified": sorted(unclassified),
+    }
+
+
 def gate_run_artifact(gate, outcomes=(), demonstration=None, *,
                       run_date: str) -> dict:
     """The whole run as a plain dict, ready to serialise.
@@ -98,6 +139,11 @@ def gate_run_artifact(gate, outcomes=(), demonstration=None, *,
 
     return {
         "schema": ARTIFACT_SCHEMA,
+        # ADDITIVE, and the schema is deliberately NOT bumped — see
+        # ARTIFACT_SCHEMA above: bump when a field's MEANING changes, never on
+        # an addition. Nothing in `scenarios`, `gate` or `floor` is touched,
+        # and no criterion reads this block.
+        "declines": declines_block(outcomes),
         "run_date": run_date,
         "gate": {
             "passed": gate.passed,

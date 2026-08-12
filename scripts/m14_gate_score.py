@@ -35,7 +35,10 @@ import numpy as np
 REPO_ROOT = Path(__file__).resolve().parent.parent
 sys.path.insert(0, str(REPO_ROOT))
 
-from adaptive_apex.scenarios.apex_impact import _scored_outcomes  # noqa: E402
+from adaptive_apex.scenarios.apex_impact import (  # noqa: E402
+    _declined_outcomes,
+    _scored_outcomes,
+)
 from adaptive_apex.scenarios.apex_gate import (  # noqa: E402
     evaluate_apex_gate,
 )
@@ -189,9 +192,13 @@ def main(argv=None) -> None:
     print(f"determinism      : {demonstration.summary()}")
 
     if args.run_date:
+        # Declined outcomes are appended for the `declines` block ONLY. They
+        # reach no criterion: the scorer ran on `results` above and is already
+        # finished, and `gate_run_artifact` joins outcomes to gate scenarios
+        # by id, which a declined scenario never matches.
         path = write_gate_run_artifact(
-            g, outcomes, demonstration, run_date=args.run_date,
-            root=Path(args.artifact_root))
+            g, list(outcomes) + _declined_outcomes(), demonstration,
+            run_date=args.run_date, root=Path(args.artifact_root))
         print(f"\nartifact         : {path}")
     else:
         print("\nartifact         : NOT WRITTEN — pass --run-date YYYY-MM-DD "

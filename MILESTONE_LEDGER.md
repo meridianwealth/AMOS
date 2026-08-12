@@ -10279,3 +10279,154 @@ paragraph makes what it requires harder to misread.**
 Status: **BLOCKED**, unchanged — coverage and ground truth. Nothing in this
 entry moves the gate.
 
+
+---
+
+## Addendum 43 — a decline carries its own classification, and the builders stop being editable in silence
+
+**Date:** 2026-08-12. **Model:** Opus 5. **Committed:** no — working tree only,
+for operator review.
+
+**Baseline: 1370 collected, 1370 passed.** **Final: 1455 collected, 1455
+passed.** The only delta is 85 added tests; no test was edited, renamed or
+removed, and no existing test's assertions were changed.
+
+### What this builds
+
+`classify()` returned a free-prose reason that nothing checked. Three
+family-level claims — C1, C4, C5, sixteen scenarios between them — asserted
+absences the record already refutes, and 67 scenarios carried a single
+fall-through string. A decline is now **unconstructible without its evidence**,
+and four of the evidence fields **fail the suite by machine** when the claim
+goes stale.
+
+| Step | Landed |
+|---|---|
+| §6.1-3 | `scenarios/decline_evidence.py` — `Route` (6 values), `DeclineEvidence`, `DeclineEvidenceMisuse`/`DeclineUnclassified`; `evidence` wired into `Classification` in **both** harnesses |
+| §6.4-5 | 22 authored declines migrated; the 67 recorded `UNCLASSIFIED`; ratchet pinned at **79** |
+| §6.6 | Four machine checks, each with a negative control; `artifacts/gate/arch_sections.json` regenerated (**50 → 51 top-level; §51 was missing**) — this design is its first consumer |
+| §6.7 | Additive `declines` block in the gate artifact; `ARTIFACT_SCHEMA` **not** bumped |
+| §8.9-11 | `scripts/emit_register_rows.py`, its tests, and register-row reconciliation |
+| §9.1-5 | `scenario_changes.py`, `change_ordering.py`, `builder_pin.py` (78 builders), import-time check in both harnesses |
+
+**Counts unchanged, which is the point.** RUN 37 · NOT_APPLICABLE 10 ·
+NOT_REGISTRABLE 16 · NOT_INJECTABLE 73 · sum 136. Every existing `reason`
+string is byte-identical; evidence rides alongside in a parallel table whose
+keys are asserted equal at import.
+
+**Routes at migration:** UNCLASSIFIED 79 · OUT_OF_SCOPE_REGISTER 10 ·
+SCENARIO_DEFECT 6 · R3_MECHANISM_ABSENT 4. *Provenance: derived from data —
+counted by importing `classify`, 2026-08-12.*
+
+### Gate: UNMOVED
+
+`m14_gate_score.py --run-date 2026-08-12` compared field by field against
+`artifacts/gate/m14_gate_run_2026-08-08.json`:
+
+`passed` False→False · `nominal_n` 77→77 · `effective_n` 35.0→35.0 ·
+`central_rate` 0.974025974025974 unchanged · `lower_bound` 0.9240506329113924
+unchanged · `class1_occurrences` 0→0 · `floor.below` identical (2) · all 77
+per-scenario verdicts identical · `schema` 1→1 · one new top-level key,
+`declines`, and none removed.
+
+### Two rulings taken on top of the plan
+
+**Ruling 1 — the escape hatch (Option 3).** `builder_pin.py` pins all 78 named
+builders by AST source hash. A drifted builder with nothing declaring it raises
+`RepairUnpredicted` at import. Two ways past it, neither a ruling: a §46.3
+repair with its verdict predicted, or `kind=HARNESS_CHANGE_OUTSIDE_REPAIR` with
+an **uncapped `why` that is not second-guessed** — no length rule, no content
+check, no route, no verdict, no ruling. The record is the control, not a bar.
+
+**Ruling 2 — `_INJECTABLE`.** A scenario could leave scoring entirely by
+deleting one string from an allowlist, landing in the generic fall-through
+where it is indistinguishable from the 67 never classified. `_SCORED_AT` pins
+the 37; a pinned scenario absent from both `_INJECTABLE` and `_DEMOTED` raises
+`ScoredScenarioRemovedWithoutEvidence` at import. **Asymmetric deliberately:**
+adding is free, because that is the direction every honest move has gone.
+
+**Ruling 3 — blocking on an unset path.** `test_register_row_reconciliation.py`
+**fails** rather than skips when the vault is absent. The plan proposed the
+skip-when-absent idiom; a check that passes because a path is unset reports
+coverage it does not have.
+
+### Two defects found while building, both silent-failure shaped
+
+1. **`subprocess` decoded git's UTF-8 output in the system codepage.** Every
+   em-dash in a docstring became mojibake, so no blob could hash equal to the
+   working tree and `symbol_landed_commit` returned `None` for every symbol —
+   which reads identically to "nothing to check". Fixed with an explicit
+   `encoding="utf-8"`; the reason is recorded in the code.
+2. **CRLF vs LF.** The working tree is CRLF here and git blobs are LF. Both
+   hashers now normalise, for the same reason.
+
+Both would have produced a permanently green, permanently vacuous ordering
+check. They are recorded because that is the exact failure class this addendum
+exists to remove.
+
+### Gaps, stated as gaps and NOT counted as controls
+
+* **The pin cannot compel a prediction to be made**, only to exist by the time
+  a change lands. Every historical repair — D2-3, E2-3, F3-4, F4-1/F4-2 —
+  would still be undetectable. `SCENARIO_CHANGES` is **empty at landing**: the
+  four are not retro-blessed, because an entry written now would claim a
+  prediction that was never made.
+* **Two builders are unpinned**: A1-2 and A1-3 are lambdas inside `_BESPOKE`
+  with no symbol to hash. Both belong to demoted scenarios that are never
+  built, so the unpinned surface does not execute. Named here rather than left
+  to be found.
+* **The git-ordering half runs at suite time** and can be bypassed by not
+  running the suite. So can every other guard in this repository.
+* **Register reconciliation has reconciled nothing real yet** — one sidecar
+  exists and no row it names is closed. The logic is proved by its
+  fixture-driven control; the real arm is empty. A green here is not evidence
+  that the register and the declines agree.
+* **The import-time `_SCORED_AT` raise was verified by its predicate**, not by
+  mutating module source at runtime. The predicate is tested directly with a
+  deletion fixture; the two-line `if` around it is not separately exercised.
+
+### Rows PROPOSED, not raised — the register is the operator's
+
+Nothing was written to `05-build/open-items.md`. Three items for review:
+
+1. **C1, C4 and C5 are `UNCLASSIFIED` with their refuted claims preserved in
+   `note`.** `regime_declared`, `regime_confidence` and
+   `regime_uncertainty_reason` all exist (`run_record.py:103,104,115`) and
+   `runtime.session_calendar` resolves. Deciding what they actually are is
+   separate work under §46.3 and §51.
+2. **The builders remain the largest unprotected surface by behaviour**, now
+   pinned against silent change but still with no content assertion on what
+   they construct.
+3. **`decline_staleness.WATCHED` excludes `alpha/`**, which C1's own reason
+   points at — the guard structurally could not have caught it. Not widened
+   here: `test_decline_staleness.py` pins the tuple, and that is a separate
+   decision.
+
+### Deviations from the plan, and why
+
+* **§7.1 and §8.8.13 are now stale.** They were written before §46.3's
+  REPAIR, NOT APPLICABLE and REGISTER SIZE clauses landed (84e27d5). §46.3 now
+  defines both a repair route and NOT APPLICABLE. The build is unaffected: the
+  ten stay `OUT_OF_SCOPE_REGISTER`, which is Milestone 8's register status and
+  deliberately **not** §46.3's NOT APPLICABLE — reclassifying them is separate
+  work, as the clause-landing work order stated.
+* **Case 2 is computed, not declared uncomputable.** §8.2 called it underivable
+  because no repair record existed; §9 built one. It is computed from the
+  declared changes — never from an artifact diff, since several changes can
+  land between two runs — and reports zero because the record is empty.
+* **§8.7 step 9's "emits zero rows" was not met, and should not have been.**
+  Case 3 derives from evidence alone, not from a diff, so the M8 register row
+  emits on every run. One candidate row, four silent, zero suppressed.
+* **C3 took `R3_MECHANISM_ABSENT`, not `ARCH_GAP_RAISED`.** No liquidity or
+  regime row exists in the register, so `raised_ref` could not be filled
+  without inventing one — the mechanism refusing to let a gap route be claimed
+  without a raise, working as designed. C3's `absent_symbol` is **chosen a
+  priori** (R1): `runtime/liquidity_regime:LiquidityRegime`, the name the
+  surrounding convention would give it. Its weakness — a build under a
+  different name would not fire the check — is recorded in the code.
+* **`_declined_outcomes()` added to `apex_impact.py`.** Without it the
+  `declines` block reported 0 in a real gate run. `_scored_outcomes` is
+  untouched and the scorer's input is unchanged.
+
+Status: **BLOCKED**, unchanged — coverage and ground truth. Nothing in this
+entry moves the gate.

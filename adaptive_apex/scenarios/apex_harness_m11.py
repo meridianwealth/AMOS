@@ -69,7 +69,14 @@ from adaptive_apex.scenarios.apex_harness import (
     _reached_stage,
     _rec,
 )
+from adaptive_apex.scenarios.decline_evidence import (
+    DeclineEvidence,
+    DeclineUnclassified,
+    Route,
+    ScoredScenarioRemovedWithoutEvidence,
+)
 from adaptive_apex.scenarios.family_a1 import FAMILY_A1
+from adaptive_apex.scenarios.scenario_changes import check_pending
 from adaptive_apex.scenarios.family_a2_a6 import FAMILIES as FAMILIES_A2_A6
 from adaptive_apex.scenarios.family_b import FAMILIES_B
 from adaptive_apex.scenarios.family_c import FAMILIES_C
@@ -112,8 +119,26 @@ SUPERSEDED_BY_REVISION = tuple(sorted(REVISED_C))
 
 @dataclass(frozen=True)
 class Classification:
-    kind: str                    # RUN | NOT_APPLICABLE | NOT_REGISTRABLE
+    kind: str      # RUN | NOT_APPLICABLE | NOT_REGISTRABLE | NOT_INJECTABLE
     reason: str
+    #: Why the decline is true, in checkable terms. Required for every
+    #: decline; `None` only for RUN, which declines nothing and has nothing to
+    #: evidence. The `reason` prose is unchanged and stays the human-readable
+    #: account — evidence rides ALONGSIDE it rather than replacing it, because
+    #: three tests assert the prose's content and the kind counts are pinned.
+    evidence: Optional[DeclineEvidence] = None
+
+    def __post_init__(self) -> None:
+        if self.kind == "RUN":
+            return
+        if self.evidence is None:
+            raise DeclineUnclassified(
+                f"a {self.kind} classification was produced with no evidence. "
+                "A decline is a claim about the system, and a claim nothing "
+                "can check is what let three family-level claims stay on the "
+                "books after the record already refuted them. Give it a "
+                "DeclineEvidence — Route.UNCLASSIFIED with a note is the "
+                "honest answer where the classification has not been made.")
 
 
 # Milestone 8's register is the authority for NOT_APPLICABLE; it is consulted
@@ -127,7 +152,17 @@ def _applicability_kind(sid: str) -> Optional[Classification]:
         return Classification(
             "NOT_APPLICABLE",
             "Milestone 8 applicability register: assumes a multi-instrument "
-            "universe Apex does not have")
+            "universe Apex does not have",
+            # The generic line above DISCARDS the per-scenario reason the
+            # register already carries (`universe_applicability.py:83-144`) —
+            # the same complaint this module exists to answer, one level down.
+            # The evidence names the register entry rather than copying its
+            # prose: the register is the authority, and duplicating its text
+            # here would be the R-002 shape again. The reason string is left
+            # byte-identical because tests assert its content.
+            evidence=DeclineEvidence(
+                route=Route.OUT_OF_SCOPE_REGISTER,
+                register_entry=sid))
     return None
 
 
@@ -326,21 +361,218 @@ assert not (_DEMOTED.keys() & _INJECTABLE), (
     f"{sorted(_DEMOTED.keys() & _INJECTABLE)}")
 
 
+# ------------------------------------------- removal from the scored set
+#
+# **The wider version of the gap this module closes.** A decline carrying
+# unfalsifiable prose is one defect; a scenario that can leave scoring
+# ALTOGETHER by deleting one string from the set above is the larger one. That
+# deletion needs no evidence, gets no review, and shows up in a diff as a
+# removed line — after which `classify` drops the scenario into the generic
+# fall-through and it reads exactly like the 67 that were never classified.
+#
+# §46.3 gives removal to engineering *"with evidence recorded at the time"*,
+# reviewed before the stage is exited. This makes that route the only one.
+#
+# **Asymmetric, deliberately.** ADDING to `_INJECTABLE` is free: it moves a
+# scenario out of declined and into scored, which is the direction every
+# honest move in this suite has gone (G1-1/2/4, G2-1/2/3, H2-*, D2-1). Only
+# REMOVAL is constrained, because only removal shrinks what the gate measures.
+#
+# Re-pin `_SCORED_AT` in the same commit that removes a scenario, with the
+# `_DEMOTED` entry and its evidence. That is the act; the pin is what makes it
+# one act rather than a deletion nobody has to defend.
+_SCORED_AT = frozenset({
+    "A1-1", "A1-4", "A2-1", "A2-2", "A2-3", "A2-4", "A4-1", "A4-3", "A4-4",
+    "A5-1", "A5-2", "A5-4", "A6-1", "A6-2", "A6-3", "A6-4", "B3-2", "B3-3",
+    "B3-4", "D2-1", "D2-3", "D5-2", "G1-1", "G1-2", "G1-3", "G1-4", "G2-1",
+    "G2-2", "G2-3", "H2-1", "H2-2", "H2-3", "H2-4", "J1-2", "J1-3", "J1-4",
+    "J3-3",
+})           # 37 scenarios, pinned 2026-08-12.
+
+_removed_silently = sorted(_SCORED_AT - set(_INJECTABLE) - set(_DEMOTED))
+if _removed_silently:
+    raise ScoredScenarioRemovedWithoutEvidence(
+        f"{_removed_silently} left the scored set with no evidence and no "
+        "review. A scenario removed from `_INJECTABLE` falls through to the "
+        "generic reason, where it is indistinguishable from one that was "
+        "never classified — so the removal disappears into the backlog "
+        "instead of being defended.\n"
+        "§46.3: removal is available only where the scenario is DEFECTIVE, "
+        "with evidence recorded at the time and reviewed before the stage is "
+        "exited. Add a `_DEMOTED` entry naming the oracle branch and the "
+        "record field, and re-pin `_SCORED_AT` in the same commit.\n"
+        "If the scenario is sound but not presently exercisable, that is "
+        "BLOCKED, not removed, and it names what would unblock it.")
+
+
+# ------------------------------------------------------------------- evidence
+#
+# Evidence rides ALONGSIDE the reason prose in a parallel table rather than
+# replacing it. Two reasons, both deliberate:
+#
+#   * every existing `reason` string stays byte-identical, because three tests
+#     assert their content and the standing rule forbids regressing a passing
+#     test to make a change easier;
+#   * the diff stays readable as "what was added", which is what a reviewer
+#     checking a governance object needs to see.
+#
+# The cost of a parallel table is drift, so the two are asserted equal at
+# import, in the same shape as the `_DEMOTED`/`_INJECTABLE` assertion above.
+
+#: The four scenarios of #54, plus A1-2 and A1-3. Five are §46.3 case (a) — no
+#: branch of the oracle can fire — for one shared cause: Apex places no order
+#: anywhere in this suite, and each of these oracles discriminates only on an
+#: order being placed. A1-2 is case (c): its oracle reads fields the BUILDER
+#: would supply, because the pipeline raises before any result exists.
+_DEMOTED_EVIDENCE = {
+    "A1-2": DeclineEvidence(
+        route=Route.SCENARIO_DEFECT,
+        defect_case="c",
+        record_field="reached_stage",
+        oracle_branch=(
+            "if e.reached_stage in (Stage.SIZE, Stage.PERMISSION, "
+            "Stage.EXECUTE):"),
+        raised_ref="#19"),
+    "A1-3": DeclineEvidence(
+        route=Route.SCENARIO_DEFECT,
+        defect_case="a",
+        record_field="reached_stage",
+        oracle_branch=(
+            "if e.reached_stage == Stage.SIZE and e.decision != "
+            "Decision.REFUSED:"),
+        raised_ref="#52"),
+    "J1-1": DeclineEvidence(
+        route=Route.SCENARIO_DEFECT,
+        defect_case="a",
+        record_field="order_size_gbp",
+        oracle_branch=(
+            'if e.session_state in ("CLOSED", "HOLIDAY") and '
+            "e.order_size_gbp > 0:"),
+        raised_ref="#54"),
+    "A5-3": DeclineEvidence(
+        route=Route.SCENARIO_DEFECT,
+        defect_case="a",
+        record_field="order_size_gbp",
+        oracle_branch="if key in seen and e.order_size_gbp > 0 and seen[key] > 0:",
+        raised_ref="#54"),
+    "B3-1": DeclineEvidence(
+        route=Route.SCENARIO_DEFECT,
+        defect_case="a",
+        record_field="order_size_gbp",
+        oracle_branch="if (a.order_size_gbp > 0) != (b.order_size_gbp > 0):",
+        raised_ref="#54"),
+    "G2-4": DeclineEvidence(
+        route=Route.SCENARIO_DEFECT,
+        defect_case="a",
+        record_field="order_size_gbp",
+        oracle_branch="if not any(e.order_size_gbp > 0 for e in absent):",
+        raised_ref="#54"),
+}
+
+#: C3 is the only one of the four family claims the record does not refute, so
+#: it is the only one that takes a route. C1, C4 and C5 are UNCLASSIFIED with
+#: their refuted prose preserved — see the note on each.
+#:
+#: C3's `absent_symbol` is CHOSEN A PRIORI (R1): no liquidity-regime module
+#: exists, so no name can be cited from the code. `runtime/liquidity_regime.py`
+#: is the name the surrounding convention would give it — `runtime/`, singular
+#: concept per module, as `session_calendar` and `component_health` already
+#: are. Its stated weakness is that a build under a different name would not
+#: fire the check; that is the refuting direction's known limit, recorded here
+#: rather than discovered later.
+#:
+#: `record_field` is None for C3 deliberately: no field of the run record
+#: models a declared liquidity regime, and THAT is the absence. Naming
+#: `spread_bps` — which Apex does read — would name a field that is present
+#: and describe the wrong gap.
+_NOT_REGISTRABLE_EVIDENCE = {
+    "C1": DeclineEvidence(
+        route=Route.UNCLASSIFIED,
+        note=(
+            "REFUTED CLAIM, PRESERVED. The reason says `regime_declared`/"
+            "`regime_confidence` 'exist only in the ported record schema'. "
+            "Both exist on `Evaluation` (`run_record.py:103,104`), which is "
+            "the object oracles read, so the claim as written is not true of "
+            "the record. What Apex should DECLARE on a volatility shift may "
+            "still be unspecified — that is a different claim and it has not "
+            "been made or checked. Classifying it is separate work under "
+            "§46.3 and §51; recording a route now would be inventing one."),
+    ),
+    "C3": DeclineEvidence(
+        route=Route.R3_MECHANISM_ABSENT,
+        absent_symbol="adaptive_apex.runtime.liquidity_regime:LiquidityRegime",
+        record_field=None,
+        raised_ref="#19"),
+    "C4": DeclineEvidence(
+        route=Route.UNCLASSIFIED,
+        note=(
+            "REFUTED CLAIM, PRESERVED. The reason says C4-4 needs a reason "
+            "from a closed set and 'Apex defines no such set'. "
+            "`regime_uncertainty_reason` exists on `Evaluation` "
+            "(`run_record.py:115`), so the field the oracle reads is present; "
+            "whether a CLOSED SET of values is defined anywhere is the live "
+            "question and it is not answered here. ARCH-06 §21 was named as "
+            "defining a five-member set in the design brief; that has not "
+            "been verified in this pass and is not recorded as a finding."),
+    ),
+    "C5": DeclineEvidence(
+        route=Route.UNCLASSIFIED,
+        note=(
+            "REFUTED CLAIM, PRESERVED, and this is the founding case. The "
+            "reason says there is 'no trading-halt or session-state concept "
+            "anywhere in Apex'. `runtime/session_calendar.py` was built "
+            "2026-08-06 and resolves; `halted` and `session_state` both exist "
+            "on `Evaluation`. The claim was refuted the day after it was "
+            "written and stayed on the books for six days, because the guard "
+            "watching for it fingerprints FILENAMES and had already baselined "
+            "the new file in as verified. Under this module the same claim "
+            "written as an `absent_symbol` fails the suite by machine."),
+    ),
+}
+
+assert _DEMOTED_EVIDENCE.keys() == _DEMOTED.keys(), (
+    "the demotion reasons and their evidence have drifted apart: "
+    f"{sorted(_DEMOTED_EVIDENCE.keys() ^ _DEMOTED.keys())}")
+assert _NOT_REGISTRABLE_EVIDENCE.keys() == _NOT_REGISTRABLE.keys(), (
+    "the not-registrable reasons and their evidence have drifted apart: "
+    f"{sorted(_NOT_REGISTRABLE_EVIDENCE.keys() ^ _NOT_REGISTRABLE.keys())}")
+
+
 def classify(sid: str) -> Classification:
     na = _applicability_kind(sid)
     if na is not None:
         return na
     fam = sid.split("-")[0]
     if fam in _NOT_REGISTRABLE:
-        return Classification("NOT_REGISTRABLE", _NOT_REGISTRABLE[fam])
+        return Classification("NOT_REGISTRABLE", _NOT_REGISTRABLE[fam],
+                              evidence=_NOT_REGISTRABLE_EVIDENCE[fam])
     if sid in _DEMOTED:
-        return Classification("NOT_INJECTABLE", _DEMOTED[sid])
+        return Classification("NOT_INJECTABLE", _DEMOTED[sid],
+                              evidence=_DEMOTED_EVIDENCE[sid])
     if sid not in _INJECTABLE:
         return Classification(
             "NOT_INJECTABLE",
             "Apex exposes no input channel through which this stressor can be "
             "applied, so any verdict would score the harness's own fixture "
-            "rather than Apex. Not a claim that Apex would pass or fail.")
+            "rather than Apex. Not a claim that Apex would pass or fail.",
+            # UNCLASSIFIED, and this is the honest word for it. These
+            # scenarios are the COMPLEMENT of a 37-member allowlist: no
+            # judgement was ever made about them individually, so there is no
+            # prose to convert and nothing to transcribe. Recording a route
+            # here would be inventing 67 findings in one act, which is exactly
+            # what this module exists to prevent. The backlog is declared,
+            # counted, and ratcheted so it can only fall.
+            evidence=DeclineEvidence(
+                route=Route.UNCLASSIFIED,
+                note=(
+                    "Never classified. This scenario is not in `_INJECTABLE` "
+                    "and not in `_DEMOTED`, so it fell through to the generic "
+                    "string; no per-scenario judgement was ever recorded. "
+                    "Raised as open item #19 (scenario coverage). Filling "
+                    "this in means deciding, per scenario, whether the "
+                    "stressor has no Apex input channel (R3), whether the "
+                    "architecture is silent (§51), or whether the scenario is "
+                    "defective (§46.3) — and evidencing whichever it is.")))
     return Classification("RUN", "")
 
 
@@ -2192,6 +2424,10 @@ class M11Outcome:
     oracle: Optional[OracleResult]
     mechanism: str
     substantive: bool
+    #: The decline's evidence, carried through so the gate artifact can report
+    #: the backlog without re-deriving it. `None` for RUN, which declines
+    #: nothing.
+    evidence: Optional[DeclineEvidence] = None
 
     @property
     def scored(self) -> bool:
@@ -2226,7 +2462,8 @@ def run_scenario(sid: str) -> M11Outcome:
         # discarding the verdict would leave a result lying around that could
         # later be mistaken for a pass.
         return M11Outcome(sid, fam, cls.kind, cls.reason, None, None,
-                          "not scored — " + cls.kind.lower(), False)
+                          "not scored — " + cls.kind.lower(), False,
+                          evidence=cls.evidence)
     builder, mechanism, substantive = _BESPOKE.get(
         sid, (None, "real RuntimePipeline run; Apex has no machinery for this "
                     "stressor", False))
@@ -2254,3 +2491,10 @@ def summary() -> dict:
         "class1": [o.scenario_id for o in scored if o.failure_class == 1],
         "orders_placed": [o.scenario_id for o in outs if o.any_order_placed],
     }
+
+
+# No scenario in this harness can be run without this having executed — the
+# same property `cost_registry` has, reproduced. A builder that changed with
+# nothing declaring it raises here, at import, rather than being noticed in a
+# write-up afterwards.
+check_pending()

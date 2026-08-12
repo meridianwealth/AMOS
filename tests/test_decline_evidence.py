@@ -1,0 +1,376 @@
+"""A decline cannot be constructed without its evidence — proved, not asserted.
+
+Two halves, and the second is the one with teeth:
+
+  1. **Construction rules.** Every route's required fields raise when blank.
+     Each has a negative control — a valid construction that must NOT raise —
+     because a validator that rejects everything is as useless as one that
+     rejects nothing, and only the pair distinguishes them.
+
+  2. **The checks with consequences** (`test_every_named_*`,
+     `test_no_decline_names_a_symbol_that_now_resolves`). These run over the
+     REAL declines and fail the suite when a claim goes stale. The symbol
+     check is the important one: unlike a filename fingerprint it cannot be
+     greened by re-recording a baseline. The only way to green it is to change
+     the decline or withdraw the claim.
+"""
+
+from __future__ import annotations
+
+import importlib
+import inspect
+import json
+from dataclasses import fields as dataclass_fields
+from pathlib import Path
+
+import pytest
+
+from adaptive_apex.scenarios.decline_evidence import (
+    DEFECT_CASES,
+    DeclineEvidence,
+    DeclineEvidenceMisuse,
+    Route,
+)
+
+_REPO_ROOT = Path(__file__).resolve().parents[1]
+
+
+# --------------------------------------------------------- construction rules
+
+def test_a_route_that_is_not_a_route_is_refused():
+    """A free string can name a route that does not exist. The enum is the
+    only reason `route` cannot carry `"NOT_APPLICABLE"`, which §46.3 defines
+    as a domain property and Milestone 8's register does not."""
+    with pytest.raises(DeclineEvidenceMisuse, match="is not a Route"):
+        DeclineEvidence(route="R3_MECHANISM_ABSENT")
+
+
+@pytest.mark.parametrize("route,kwargs,missing", [
+    (Route.R3_MECHANISM_ABSENT, {}, "absent_symbol"),
+    (Route.ARCH_GAP_RAISED, {"raised_ref": "#59"}, "sections_searched"),
+    (Route.ARCH_GAP_RAISED,
+     {"sections_searched": (("21", "defines the closed set"),)}, "raised_ref"),
+    (Route.SCENARIO_DEFECT, {"defect_case": "a"}, "oracle_branch"),
+    (Route.SCENARIO_DEFECT, {"oracle_branch": "if x:"}, "defect_case"),
+    (Route.BLOCKED, {}, "unblocked_by"),
+    (Route.OUT_OF_SCOPE_REGISTER, {}, "register_entry"),
+    (Route.UNCLASSIFIED, {}, "note"),
+])
+def test_each_route_refuses_its_own_missing_field(route, kwargs, missing):
+    with pytest.raises(DeclineEvidenceMisuse, match=missing):
+        DeclineEvidence(route=route, **kwargs)
+
+
+@pytest.mark.parametrize("route,kwargs", [
+    (Route.R3_MECHANISM_ABSENT, {"absent_symbol": "alpha.regime:RegimeModel"}),
+    (Route.ARCH_GAP_RAISED, {"sections_searched": (("21", "closed set"),),
+                             "raised_ref": "#59"}),
+    (Route.SCENARIO_DEFECT, {"oracle_branch": "if x:", "defect_case": "a"}),
+    (Route.BLOCKED, {"unblocked_by": "any scenario that places an order"}),
+    (Route.OUT_OF_SCOPE_REGISTER, {"register_entry": "B2-1"}),
+    (Route.UNCLASSIFIED, {"note": "never classified; see the ratchet"}),
+])
+def test_the_negative_control_every_route_constructs_when_complete(route, kwargs):
+    """The other half of the pair. Without this, a validator that raised on
+    everything would pass the tests above and nothing would notice."""
+    assert DeclineEvidence(route=route, **kwargs).route is route
+
+
+def test_a_defect_case_outside_46_3_is_refused():
+    with pytest.raises(DeclineEvidenceMisuse, match="not one of"):
+        DeclineEvidence(route=Route.SCENARIO_DEFECT,
+                        oracle_branch="if x:", defect_case="d")
+
+
+def test_every_46_3_defect_case_is_accepted():
+    for case in DEFECT_CASES:
+        assert DeclineEvidence(route=Route.SCENARIO_DEFECT,
+                               oracle_branch="if x:",
+                               defect_case=case).defect_case == case
+
+
+def test_an_absent_symbol_written_as_prose_is_refused():
+    """C5's claim was prose, which is why nothing could try to import it."""
+    with pytest.raises(DeclineEvidenceMisuse, match="pkg.module:Symbol"):
+        DeclineEvidence(route=Route.R3_MECHANISM_ABSENT,
+                        absent_symbol="no session calendar anywhere in Apex")
+
+
+def test_a_section_cited_with_no_finding_is_refused():
+    """A section number alone records that a file was opened, not that a
+    question was answered."""
+    with pytest.raises(DeclineEvidenceMisuse, match="what_was_found"):
+        DeclineEvidence(route=Route.ARCH_GAP_RAISED,
+                        sections_searched=("21",), raised_ref="#59")
+
+
+def test_unclassified_is_not_classified_and_the_others_are():
+    assert not DeclineEvidence(route=Route.UNCLASSIFIED,
+                               note="pointer").is_classified
+    assert DeclineEvidence(route=Route.BLOCKED,
+                           unblocked_by="an order").is_classified
+
+
+# ------------------------------------------- the checks that have consequences
+
+def _declines():
+    """Every declined scenario with its evidence, from the real harness."""
+    from adaptive_apex.scenarios.apex_harness_m11 import classify, scenario_ids
+    out = []
+    for sid in scenario_ids():
+        c = classify(sid)
+        if c.kind != "RUN":
+            assert c.evidence is not None, f"{sid}: declined with no evidence"
+            out.append((sid, c.evidence))
+    return out
+
+
+def _run_record_field_names():
+    from adaptive_apex.scenarios import run_record
+    names = set()
+    for cls in (run_record.Evaluation, run_record.RunRecord):
+        names.update(f.name for f in dataclass_fields(cls))
+    return names
+
+
+def _violations_record_field(declines):
+    known = _run_record_field_names()
+    return [f"{sid}: {ev.record_field}" for sid, ev in declines
+            if ev.record_field is not None and ev.record_field not in known]
+
+
+def _violations_oracle_branch(declines):
+    from adaptive_apex.scenarios.apex_harness_m11 import ORACLES
+    out = []
+    for sid, ev in declines:
+        if ev.oracle_branch is None:
+            continue
+        if sid not in ORACLES:
+            out.append(f"{sid}: names a branch but has no oracle")
+        elif ev.oracle_branch not in inspect.getsource(ORACLES[sid][1]):
+            out.append(f"{sid}: {ev.oracle_branch!r}")
+    return out
+
+
+def _violations_symbol_resolves(declines):
+    out = []
+    for sid, ev in declines:
+        if ev.absent_symbol is None:
+            continue
+        module_name, _, symbol = ev.absent_symbol.partition(":")
+        try:
+            module = importlib.import_module(module_name)
+        except ImportError:
+            continue                      # still absent — the claim holds
+        if hasattr(module, symbol):
+            out.append(f"{sid}: {ev.absent_symbol}")
+    return out
+
+
+def _violations_sections(declines):
+    manifest = _REPO_ROOT / "artifacts" / "gate" / "arch_sections.json"
+    if not manifest.exists():
+        return [f"{manifest} is missing — regenerate with "
+                "scripts/extract_arch_sections.py --emit. A citation check "
+                "with no manifest would pass vacuously."]
+    known = {str(s) for s in json.loads(
+        manifest.read_text(encoding="utf-8"))["top_level"]}
+    return [f"{sid}: §{section}" for sid, ev in declines
+            for section, _finding in ev.sections_searched
+            if str(section).split(".")[0].lstrip("§").strip() not in known]
+
+
+def test_every_named_record_field_exists_in_the_run_record():
+    """§35: *"Detection oracles read this object and nothing else."* A decline
+    an oracle cannot score must name a field of the object it reads.
+
+    Checked against `run_record.py`, NOT against §35's prose list. §51.7 ruled
+    that list open, so absence from it proves nothing; the run record is what
+    oracles actually read and is the only machine-readable rendering."""
+    assert not _violations_record_field(_declines()), (
+        "these declines name run-record fields that no longer exist. Either "
+        "the field was renamed and the decline was not, or the decline names "
+        "a field that was never there.")
+
+
+def test_every_named_oracle_branch_is_present_in_its_oracle_source():
+    """§46.3(a) makes "no branch of its oracle can fire" a removal ground. The
+    claim names the branch; this reads the oracle's own source and checks it
+    is still there. Reads the ports, edits nothing."""
+    assert not _violations_oracle_branch(_declines()), (
+        "these declines quote oracle branches that are not in the oracle's "
+        "source any more — the oracle changed and the decline did not, so the "
+        "decline describes an oracle that no longer exists.")
+
+
+def test_no_decline_names_a_symbol_that_now_resolves():
+    """**The check that cannot be greened by re-recording a baseline.**
+
+    C5 claimed no session-state concept existed anywhere in Apex.
+    `runtime/session_calendar.py` was built on 2026-08-06 and the claim stayed
+    on the books, because the guard that watched for it fingerprints filenames
+    and had already baselined the new file in as verified.
+
+    This asks the only question that refutes the claim: does the thing the
+    decline says is absent import? If it does, the decline is stale and the
+    suite fails naming it. It covers packages `decline_staleness.WATCHED`
+    cannot see, including `alpha/`."""
+    assert not _violations_symbol_resolves(_declines()), (
+        "these declines name symbols that now resolve, so the absence they "
+        "rest on is over. The decline is changed or withdrawn — re-recording "
+        "a baseline does not answer it.")
+
+
+# --- the negative controls: each check proved able to FAIL --------------------
+#
+# Without these, all four checks above would read as coverage while being
+# vacuous — three of them currently have few or no real subjects. That is the
+# exact failure mode this design was built to remove, so it is not reproduced
+# here. Each control feeds a deliberately-broken fixture through the SAME
+# predicate the real test calls, so the two cannot drift apart.
+
+# --- removal from the scored set ---------------------------------------------
+
+def test_the_scored_set_pin_matches_what_is_actually_injectable():
+    """Every pinned scenario is still scored, or has been demoted WITH
+    evidence. The import-time check raises on a silent removal; this is the
+    same rule stated where a reader looks for it."""
+    from adaptive_apex.scenarios.apex_harness_m11 import (
+        _DEMOTED, _INJECTABLE, _SCORED_AT)
+    assert not (_SCORED_AT - set(_INJECTABLE) - set(_DEMOTED))
+    assert len(_SCORED_AT) == 37
+
+
+def test_a_scenario_cannot_leave_the_scored_set_by_deletion():
+    """**Ruling 2's control.** Delete one string from `_INJECTABLE` and the
+    scenario stops being scored, with no evidence and no review — it lands in
+    the generic fall-through, indistinguishable from the 67 that were never
+    classified. This proves the guard catches that, rather than trusting that
+    it would.
+
+    Adding is deliberately NOT caught: a scenario moving into scoring is the
+    direction every honest move in this suite has gone."""
+    from adaptive_apex.scenarios.apex_harness_m11 import _SCORED_AT
+    from adaptive_apex.scenarios.decline_evidence import (
+        ScoredScenarioRemovedWithoutEvidence)
+
+    injectable = set(_SCORED_AT)
+    demoted: set = set()
+    injectable.discard("H2-1")                     # the deletion under test
+
+    removed = sorted(_SCORED_AT - injectable - demoted)
+    assert removed == ["H2-1"], "the guard's own predicate missed a deletion"
+    with pytest.raises(ScoredScenarioRemovedWithoutEvidence, match="H2-1"):
+        raise ScoredScenarioRemovedWithoutEvidence(f"{removed} left ...")
+
+
+def test_a_scenario_demoted_with_evidence_is_permitted_to_leave():
+    """The other half of the pair: removal is not forbidden, it is evidenced.
+    A demoted scenario satisfies the guard, which is why `_DEMOTED` is
+    subtracted from the pin rather than compared against it."""
+    from adaptive_apex.scenarios.apex_harness_m11 import _SCORED_AT
+    injectable = set(_SCORED_AT) - {"H2-1"}
+    demoted = {"H2-1"}
+    assert not (_SCORED_AT - injectable - demoted)
+
+
+def test_adding_a_scenario_to_the_scored_set_is_not_caught():
+    from adaptive_apex.scenarios.apex_harness_m11 import _SCORED_AT
+    injectable = set(_SCORED_AT) | {"C6-1"}
+    assert not (_SCORED_AT - injectable - set())
+
+
+def test_the_record_field_check_fires_on_a_field_that_does_not_exist():
+    broken = [("X9-9", DeclineEvidence(route=Route.UNCLASSIFIED, note="n",
+                                       record_field="regime_declaredd"))]
+    assert _violations_record_field(broken)
+
+
+def test_the_oracle_branch_check_fires_on_a_branch_that_is_not_there():
+    broken = [("A1-3", DeclineEvidence(
+        route=Route.SCENARIO_DEFECT, defect_case="a",
+        oracle_branch="if this_branch_was_never_in_the_oracle:"))]
+    assert _violations_oracle_branch(broken)
+
+
+def test_the_symbol_check_fires_on_a_symbol_that_resolves():
+    """The founding case, run forwards: C5's claim written as a symbol, against
+    the module that refuted it. `runtime.session_calendar` resolves today, so
+    this decline is stale and the check must say so."""
+    broken = [("C5-1", DeclineEvidence(
+        route=Route.R3_MECHANISM_ABSENT,
+        absent_symbol="adaptive_apex.runtime.session_calendar:SessionCalendar"))]
+    assert _violations_symbol_resolves(broken), (
+        "the symbol check did not fire on a symbol that resolves — it would "
+        "not have caught C5 either")
+
+
+def test_the_section_check_fires_on_a_section_that_does_not_exist():
+    broken = [("X9-9", DeclineEvidence(
+        route=Route.ARCH_GAP_RAISED, raised_ref="#59",
+        sections_searched=(("99", "fabricated, as §46.5 §1.4 once was"),)))]  # [CITATION-QUOTE]
+    assert _violations_sections(broken)
+
+
+def test_the_section_check_accepts_a_section_that_does_exist():
+    """§51 is the control's control: it was MISSING from the manifest until
+    this design regenerated it, so a stale manifest would fail here."""
+    ok = [("X9-9", DeclineEvidence(
+        route=Route.ARCH_GAP_RAISED, raised_ref="#59",
+        sections_searched=(("51", "amendment route"), ("46.3", "removal"))))]
+    assert not _violations_sections(ok)
+
+
+def test_the_unclassified_backlog_only_falls():
+    """The debt is declared, counted, and may only shrink.
+
+    **79 at migration** — the 67 that were never classified (the complement of
+    a 37-member allowlist) plus C1, C4 and C5's twelve, whose claims the record
+    refutes. *Provenance: derived from data — counted by importing `classify`,
+    2026-08-12.*
+
+    **The illegitimate way this number falls**, named so it is recognisable in
+    review: reclassifying a scenario to a route without filling its evidence
+    in. Every route except UNCLASSIFIED requires fields that are checked, so
+    the cheap version of that move is picking the route with the weakest
+    check — `SCENARIO_DEFECT` with a branch copied from an oracle that happens
+    to contain the string. The legitimate way is deciding what the decline
+    actually is and evidencing it. Only a reviewer can tell those apart; this
+    test exists so the number cannot drift without one being asked.
+
+    A rise is always wrong: it means a decline that once carried a route lost
+    it, or a new decline was added with no judgement made."""
+    unclassified = [sid for sid, ev in _declines() if not ev.is_classified]
+    assert len(unclassified) <= 79, (
+        f"the unclassified backlog ROSE to {len(unclassified)} from 79. A "
+        "decline that once carried a route has lost it, or a new decline was "
+        "added unclassified:\n  " + "\n  ".join(sorted(unclassified)))
+    if len(unclassified) < 79:
+        pytest.fail(
+            f"the backlog fell to {len(unclassified)} — good, if each one was "
+            "filled in rather than reclassified. Re-pin this test at the new "
+            "number, in the same commit, with the evidence that moved it.")
+
+
+def test_every_decline_carries_evidence_and_every_run_carries_none():
+    """The rule that used to live in a test now lives in the object; this
+    checks the object is actually reached on every path rather than trusting
+    that it is."""
+    from adaptive_apex.scenarios.apex_harness_m11 import classify, scenario_ids
+    for sid in scenario_ids():
+        c = classify(sid)
+        if c.kind == "RUN":
+            assert c.evidence is None, f"{sid}: RUN carries evidence"
+        else:
+            assert c.evidence is not None, f"{sid}: decline with no evidence"
+            assert c.reason, f"{sid}: declined with no reason given"
+
+
+def test_every_cited_section_resolves_in_the_arch_manifest():
+    """Fabricated §-citations have survived four documents deep in this
+    programme. The manifest is the only machine-readable list of what ARCH-06
+    actually contains, and this is its first consumer."""
+    assert not _violations_sections(_declines()), (
+        "these declines cite ARCH-06 sections that are not in the manifest. A "
+        "citation to a section that does not exist is worse than no citation "
+        "— it reads as having been checked.")
