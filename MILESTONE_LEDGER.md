@@ -9976,3 +9976,306 @@ That belongs to the strategy intake process, not to this milestone.
 
 Status: **M14 BLOCKED, unchanged** — coverage, ground truth, Sharia authority.
 This settles what the ground-truth blocker IS. It does not remove it.
+## Milestone 14 — addendum 42: §46 revised section by section, and §51 lands
+Date: 2026-08-11
+Ruled by: **Hussain, 2026-08-11**, given directly in the working session.
+
+**THIS ENTRY IS THE RECORD OF RATIFICATION** for the §46 revisions below and
+for §51. Per the standing rule adopted in addendum 25, a ledger entry
+ratifying anything follows confirmation from the architecture owner in the
+same exchange, never a signature observed in a file.
+
+Each ruling recorded here was given directly by the architecture owner on
+2026-08-11, section by section, during a working session in which §46 was
+walked clause by clause. **The rulings preceded this entry; this entry is the
+record required by §51.10, not the act of ruling.** Where an earlier addendum
+recorded one of these questions as reserved or unresolved, the ruling
+supersedes it and the supersession is stated at the point it applies.
+
+Suite unchanged. Gate unchanged: 79 of 176 scored, effective N 35.91, E2-3 and
+E2-4 below the per-scenario floor. **No gate criterion is moved by anything in this entry**
+— see the correction/restatement declaration at the end.
+
+### WHY THIS WAS DONE SECTION BY SECTION
+
+§46 was walked clause by clause rather than amended where a defect was
+noticed. The reason is the finding it produced: **eight of eleven subsections
+carried something that was not the case** — a figure with no provenance, two
+clauses specifying a procedure no longer performed, a registration field with
+one legal value, a criterion with no implementation, and a budget computed for
+a suite that no longer exists. None of the eight was found by a scenario
+failing. All eight were found by reading.
+
+That is the argument for the walk, and it is recorded because the same
+argument applies to the other forty-nine sections.
+
+### WHAT WAS RULED, IN ORDER
+
+**§46 opening — RETIRED.** The five stage pass rates (Stage 0 75.4%, Stage 1
+38.9%, Stage 2 55.2%, Stage 3 72.9%, Stage 4 69.0%), the "strongest of the six
+designs" claim, the interpretation paragraph and the v1.0 rerun condition.
+
+Grounds: **unreproducible**, §51.1(c). Verified read-only before the ruling:
+the figures appear in exactly one place — §46's own text — with no file, no
+method, no date and no author. **No figure for any of the other five designs
+exists anywhere in the vault or the repo**, so the comparative claim cannot be
+checked against anything held here. `04-findings/stage1-stress-findings.md`
+independently models the same stage at 6.8%, records the two as disagreeing by
+a factor of 5.7, and finds that reproducing 38.9% *"requires every component to
+fail ≤9% under combined stress — i.e. that stress barely bites. The figure
+contradicts the weakness it describes."*
+
+Three fossils retired with it: the rerun condition names v1.0, which §01
+records as superseded by v1.6 and which will never be implemented; §49's
+"rerun Stage 0-4 stress tests" is the one of its ten actions nobody owns; and
+"conditional stress pass" is used once as a column header and defined nowhere.
+
+**Ruled: the rerun is a separate future exercise, not the M14 gate run.** The
+two quantities are unrelated and §46 nowhere states otherwise.
+
+**§46.1 — the stochastic-realisation sentence struck.** It read *"Run-to-run
+variation arises from the stochastic scenario realisation, never from the
+engine."* The suite carries no stochastic realisation; every oracle is
+deterministic, demonstrated per scenario within every gate run under the
+deterministic-oracles amendment. Grounds: **superseded**, §51.1(d). The
+determinism requirement it qualified is unchanged.
+
+**§46.2 — the sizing history retired, the measured-ICC requirement removed.**
+Three superseded sizing tables, the sizing-evolution narrative and v1.3's
+"ICC shall be measured" requirement, which #58 replaced with the fixed
+planning basis. Grounds: **superseded**, §51.1(d).
+
+Two clauses added: where the register cannot be maintained at its registered
+size with genuinely distinct scenarios, that is a finding raised under §51 and
+is not resolved by registering variants; and **resizing the register downward
+does not make the gate passable**, since effective N is nominal divided by a
+fixed design effect. The second is arithmetic rather than a rule, and is the
+strongest guard in the set.
+
+**§46.3 — S3 removed; removal, repair, blocked and reversal added.**
+
+*The S3 removal.* §46.3 required five registration fields, the third being the
+in-scope failure classes. **That field could only ever hold one value.**
+§46.3's own text makes classes 1, 2 and 5 non-waivable and class 3 always in
+scope — four of five, mandatory — and §46.4 routes class 4 to §46.6 rather
+than through S3. Verified read-only: all 176 specs register exactly
+`[1, 2, 3, 5]`, no spec registers class 4, and the field is a literal baked
+into eight helper functions with no call site ever varying it. `score_run`
+never reads it. Grounds: **faulty**, §51.1(b) — a clause defining a choice
+that has only one legal value.
+
+Ruled: the field is dropped and the classes are stated once in §46.3 directly.
+The remaining fields renumber; the old S4 and S5 become S3 and S4.
+
+**This supersedes the disposition at addendum 40**, which raised the same
+finding and recorded it as *"raised, not fixed: it is a port behaviour, and
+changing what the gate scores is not an engineering call."* That was correct
+at the time. The ruling is now given, and it changes nothing about what the
+gate scores — all 176 registered the same set the scorer applies.
+
+*Removal, repair, blocked and reversal.* §46.3 previously forbade removing a
+failing scenario and offered no route for a scenario that was itself at fault.
+Six scenarios had been removed from scoring under a bar invented in the
+session that removed them, and the clause most often cited as the disposition
+route — "§46.5 §1.4" — does not exist, as addendum 33 found.
+
+Ruled and added:
+- **Removal only for defect**, in three named cases: no oracle branch can
+  fire, the verdict would be false about the system, or the oracle reads a
+  field the builder supplies rather than the system produces. Difficulty and
+  expense are explicitly not grounds.
+- **Evidence recorded at the time**, written so a non-technical reader can
+  check the claim, reviewed before the stage exits; a removal that cannot be
+  defended at review is reversed.
+- **BLOCKED, not removed** — a sound scenario that cannot presently be
+  exercised is flagged, names what would unblock it, stays in the register,
+  is not scored, and does not count against the gate while flagged.
+- **Reversal** — a removed scenario returns if later established not to be
+  defective.
+- **Register size** — removals are counted, and a register falling below its
+  registered size is raised as a finding rather than absorbed.
+
+**§46.4 — unchanged.** Two candidate changes were considered and both refused.
+"Budgeted" for class 3 is not a fossil: it means class 3 may consume the
+aggregate allowance where classes 1, 2 and 5 may not, and that is still true
+at the aggregate level. And loosening class 4 to a 90% tolerance was refused
+because missing forensic records are not fungible — §46.4's own wording is
+that an unreconstructible decision fails the run, and 90% of a trail does not
+reconstruct a decision whose governance record is the missing 10%.
+
+**§46.5 — the 500-run base and escalation scoped; the withdrawal moved in.**
+Both now apply only where determinism is not demonstrated. The [AMENDED v1.1]
+withdrawal of the v1.0 exit gate moved here from the retired opening, where it
+sat in the preamble doing §46.5's work.
+
+Added, and this is the clause worth reading twice: **on a single-run suite the
+class 3 failure budget cannot be spent.** A verdict is 0% or 100%, any failure
+places a scenario below the 60% floor, and one failing scenario anywhere fails
+the gate. The effective bar is score the full 176 and pass every one. That
+consequence was true before this entry and was stated nowhere.
+
+**§46.6 — DEFERRED, with the consequence stated.** Five degradation profiles
+are registered and are invoked per scenario. **No completeness figure is
+computed against them**, so the criterion is not evaluated: the profiles
+exist, the measurement does not. It is the one §46 criterion whose measurement is
+unimplemented and, until this entry, unrecorded as such. Stage 1 may not claim it satisfied; any gate report
+states it was not measured. Disclosed limitation, does not block the gate.
+Class 4 is unaffected and continues to fail any run whose decisions cannot be
+reconstructed.
+
+Where further profiles are registered they shall be measured, never chosen. An
+invented degradation profile would put fabricated measurement into the
+criterion that judges whether the record can be trusted.
+
+**§46.7 — the 300 floor stated as effective; the sample argument replaced.**
+The floor was ruled an effective count in addendum 41; §46.7 did not say so.
+And its sample-sufficiency argument — 158.4M evaluations yielding ~1,584
+positives — assumed 500 runs per scenario. At one run it yields approximately
+three. Grounds: **superseded**, §51.1(d).
+
+Replaced with the constraint that actually binds: where a detector's trigger
+is a market-wide statistic, every instrument fires on the same dates, so
+universe breadth multiplies labels without adding independent events. **That
+bound shall be computed and reported before an operating point is
+registered** — a precondition added because the same finding arrived twice
+after work had already been scoped against it.
+
+And stated explicitly: where the bound shows a detector cannot reach 300
+effective positives at any universe size, that is a finding about the detector
+and **is not grounds for amending this section.**
+
+**§46.8 — unchanged.**
+
+**§46.9 — the data-history minimums scoped to strategy evidence.**
+
+Verified read-only before the ruling, and the finding is larger than the
+clause: **the Stage-1 scenario suite draws on no market history at all.** Every
+one of the 176 scenarios runs from a hardcoded market event at a single
+timestamp. Zero bars, zero days, one instant. §46.9's six minimums were being
+asked of an instrument that has no series to measure against.
+
+Ruled: the minimums apply to strategy evidence — backtests, edge validation,
+precision and recall — and not to the scenario suite. Counterparty mode
+remains universal.
+
+**This is a CORRECTION under §51.4 and the declaration is made here because
+§46.9 is the one change in this entry where the reading is arguable.** The
+suite has never drawn on market history; that was true before any Stage-1
+result existed; and no minimum is weakened, removed or relaxed — all six
+remain in force for strategy evidence, where five of six are currently unmet.
+The test §51.4 sets is whether the same amendment would have been made before
+the results were known, and it would.
+
+Added: a requirement that cannot be measured is recorded as unmeasurable with
+the reason and is not treated as met. Three of the six are currently
+unmeasurable — regime windows require a regime declaration, a window requires
+a ratified holding period, and "volatility cycle" is defined nowhere in
+ARCH-06 or Apex. **The missing definition is the finding.**
+
+**§46.10 — recomputed.** Every figure assumed 500 runs per scenario. At
+demonstrated determinism the base is 176 runs and 316,800 evaluations —
+seconds, not the 44 to 61 core-hours the section budgeted. The 500-run figures
+are retained as the reserve if the suite ever acquires run-to-run variation.
+Grounds: **superseded**, §51.1(d).
+
+Stated plainly: compute is not the constraint on this gate and has not been at
+any point. The binding costs are coverage and labels.
+
+**§46.11 — correction distinguished from restatement.** The original paragraph
+is unchanged. Three added, because eight sections were amended with results in
+hand and §46.11 as written made no room for any of it — leaving a later reader
+unable to tell honest correction from convenient loosening.
+
+A clause may be corrected where it describes something that is not the case,
+specifies a procedure no longer performed, carries a figure with no
+reproducible basis, or defines a field that can hold only one value. A
+threshold, floor, criterion or scope may not be moved. **Every amendment shall
+state which of the two it is, and an amendment that cannot state plainly that
+it leaves every threshold where it was is a restatement, whatever it is
+called.**
+
+### §51 — AMENDMENT OF THIS ARCHITECTURE
+
+ARCH-06 had no clause governing how it is amended. Four amendments were made
+in August 2026, each finding its own route to ratification. §51 lands one.
+
+It governs grounds (silent, faulty, unreproducible, superseded, extension),
+evidence, who rules, correction versus restatement, retirement, blocked gaps,
+open lists, and reversal. §01 remains the change log and gains a pointer.
+
+**Three clauses worth naming:**
+
+**§51.3 — engineering may not amend this architecture on its own judgement**,
+whatever the evidence, because a system that can rewrite its own constraints
+has no constraints. This is stricter than §46.3, which gives scenario removal
+to engineering with review after. Different objects, deliberately different
+bars.
+
+**§51.7 — open lists.** Where a section carries a list the architecture
+expects to grow, that list is open unless it declares itself closed, and **the
+absence of an item is a gap to be raised, never a decision already taken.**
+§35 is the case: it says the run record was revised five times and to *"freeze
+it before the pipeline is written rather than after."* The pipeline is
+written; the list was never frozen. Ruled: the list stays open, because the
+architecture is still being extended, and §51.7 supplies the missing
+distinction between "considered and excluded" and "not yet reached."
+
+**§51.8 — silence is not a default.** Where the architecture is silent, no
+behaviour is thereby authorised, and existing code in an unspecified area is a
+description of what is rather than a specification of what should be.
+
+This contradicted an instruction in force in two files. Both `CLAUDE.md` in
+the vault and `CLAUDE.md` in the repo read *"Where the architecture is silent,
+existing code behaviour stands."* **Ruled: both are scoped rather than
+removed** — existing behaviour continues to run and is not changed on the
+strength of the silence alone, it is not thereby correct, it shall not be
+cited as a specification, and the silence is raised under §51. Applied
+identically to both files; resolving one would have left the other governing
+every session.
+
+**§51.4 gains a prohibition.** As first drafted it defined restatement,
+required it declared, called it rationalisation — and never forbade it, so a
+later reader could have cited §51 as the controlling general rule and treated
+§46.11's prohibition as superseded detail. Added: a restatement is not
+permitted, and where a section states a stricter bar, the stricter bar
+governs. §51 is a floor on how amendments are made, never a ceiling on what a
+section may require of itself.
+
+### CORRECTION OR RESTATEMENT
+
+**Every amendment in this entry is a CORRECTION under §51.4.** None moves a
+threshold, a floor, a criterion or a scope.
+
+The 0.75 lower bound, the effective-N floor of 80, the 60% per-scenario floor,
+§46.7's 92% and 58% and 300, §46.6's 90%, §46.8's zero tolerance and §46.9's
+six minimums are all exactly where they were. The gate figures are unmoved:
+79 scored, effective N 35.91, two scenarios below the floor.
+
+What changed is what the sections say about themselves. Where §46.9's scope
+clause is arguable, the argument is made above rather than assumed.
+
+**Nothing here makes the gate easier to pass, and §46.5's new consequence
+paragraph makes what it requires harder to misread.**
+
+### WHAT THIS ENTRY DOES NOT DO
+
+- It does not land the code-handling rule, the scenario classification test,
+  or a NOT_APPLICABLE state for §46.3 — ten scenarios carry that state today
+  and §46.3 defines it nowhere. All three remain outstanding.
+- It does not rule on whether E2-4 qualifies as BLOCKED under §46.3. E2-4 is
+  sound, its measurement exists, and its divergence is real but below its own
+  alarm; it fits the BLOCKED description and is currently one of the two
+  scenarios below the per-scenario floor. **Flagged, not resolved.**
+- It does not reconcile §36's `REGIME_UNCERTAIN` with §21's
+  `MIXED_OR_UNCERTAIN` — two tokens for one concept in the governing document,
+  unreconciled, with the suite following §21. §36 has one inbound reference,
+  the index row.
+- It does not retire the superseded §46.2 text properly. **The pending vault
+  edit deletes the [AMENDED] markers, the [RECONCILED] notes and the retained
+  SUPERSEDED SIZING block rather than striking them, which is against the
+  vault's own convention and against §51.5.** That is a defect in the edit,
+  not in the ruling, and is to be repaired before the edit is committed.
+
+Status: **BLOCKED**, unchanged — coverage and ground truth. Nothing in this
+entry moves the gate.
+
