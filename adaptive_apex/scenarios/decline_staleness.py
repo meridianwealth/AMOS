@@ -133,6 +133,24 @@ def surface() -> tuple:
 #: harvested and is not blocked on these modules: it is blocked on a
 #: registered cross-class universe and on multi-horizon evaluation,
 #: ruled 2026-08-13. The mechanism is built and waiting for both.
+#: RE-VERIFIED A FIFTH TIME 2026-08-13, on the arrival of
+#: `runtime/regime_assess.py` (SVC-024) and `runtime/regime_events.py`
+#: (EVT-013). **This is the first re-read whose harvest is deliberately
+#: WITHHELD, and the reason is a ruling rather than an absence.**
+#:
+#:   * These two modules DO bear on the C1 and C4 declines — those are
+#:     the regime families, and C1/C4's preserved notes record that
+#:     `regime_declared`, `regime_confidence` and
+#:     `regime_uncertainty_reason` exist while what Apex should DECLARE
+#:     was unspecified. It is specified now, in §21 and §35.
+#:   * **The eight C1/C4 oracles are SUPERSEDED** (ruled 2026-08-13); a
+#:     fresh research-derived question set is being drafted in parallel.
+#:     Harvesting against superseded oracles would score this build
+#:     against assertions already withdrawn.
+#:   * So: nothing scored, nothing registered, no route assigned. The
+#:     capability landed; the questions it will answer are being
+#:     rewritten. Recorded here so a later reader does not read the
+#:     unchanged decline counts as an oversight.
 VERIFIED_ON = "2026-08-13"
 VERIFIED_SURFACE = (
     "execution/cost_model.py",
@@ -180,6 +198,8 @@ VERIFIED_SURFACE = (
     "runtime/pause_state.py",
     "runtime/pipeline.py",
     "runtime/reconcile.py",
+    "runtime/regime_assess.py",
+    "runtime/regime_events.py",
     "runtime/restart_recovery.py",
     "runtime/session_calendar.py",
     "runtime/source_health.py",

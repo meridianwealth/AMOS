@@ -74,6 +74,20 @@ class LiveEventEnricher:
             }
         )
 
+        # INTERVAL THREAD (2026-08-13). Both intervals are held on this object
+        # and were dropped at this return: the enricher knew the resolution of
+        # every field it computed and the constructed event carried none of it,
+        # so nothing downstream could tell a daily field from a 4h one except
+        # by trusting the suffix in its name.
+        #
+        # ADDITIVE ONLY. No `_d` or `_4h` field is renamed or repurposed, and
+        # nothing downstream is required to read these yet. §35's OBJ-OBS
+        # cannot be constructed by a path that cannot state its resolution;
+        # this is the live path becoming able to state it. One discard point,
+        # so this covers live and paper-live both.
+        enriched["interval_minutes_d"] = self.daily_interval_minutes
+        enriched["interval_minutes_4h"] = self.h4_interval_minutes
+
         return enriched
 
     @staticmethod

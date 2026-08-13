@@ -21,6 +21,11 @@ from adaptive_apex.alpha.ema_regime_v3 import EmaRegimeV3
 
 
 _STRATEGY_REGISTRY: dict[str, type[BaseAlphaModel]] = {
+    # R-BV-1 (2026-08-13): this strategy's replay/backtest results are
+    # INVALID — it reads both the _d and _4h field families, which the replay
+    # path computes from ONE series. It stays SELECTABLE and is not removed:
+    # the classification is on the RESULTS, not on the code, and removing it
+    # would destroy the evidence the classification rests on.
     "trend_breakout_v1": TrendBreakoutForecastModel,
     "mean_reversion_v2": MeanReversionForecastModel,
     "ema_regime_v3": EmaRegimeV3,

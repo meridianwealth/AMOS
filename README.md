@@ -72,6 +72,16 @@ run_paper_bot / run_paper_live_loop
       → features/engine.py           feature enrichment
       → alpha/registry.py            strategy selection (config-driven)
           alpha/trend_breakout_v1.py   (KILLED — kept as baseline)
+                                       MEASURED NULL RESULT annotated
+                                       2026-08-13: SOURCED at commit 87724ee
+                                       (2026-05-22) — 255 entries, +5.12 bps
+                                       net, realization ~0.28. Non-fabricating
+                                       calibration path (two real series, no
+                                       cross-assignment). Recorded as a commit
+                                       message, not a ledger entry.
+                                       R-BV-1 per D-1: REPLAY results INVALID;
+                                       the 2026-05-22 calibration run is not,
+                                       so the v1 kill is well-supported.
           alpha/mean_reversion_v2.py   (KILLED)
           alpha/ema_regime_v3.py       (KILLED — recorded per history)
       → execution/cost_model.py      cost estimate (see open bug above)

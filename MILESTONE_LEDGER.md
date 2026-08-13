@@ -10597,3 +10597,751 @@ anything previously recorded.
 
 Status: **M14 BLOCKED, unchanged** — coverage, ground truth, Sharia authority.
 Nothing in this entry bears on any of the three.
+
+## Milestone 14 — addendum 45: the object model lands — §35's two prose specs,
+## the closed-set relocation, R-OM-5's conviction score, and two interval threads
+
+Date: 2026-08-13
+**Ratified by: Hussain** — R-OM-1 through R-OM-4 on 2026-08-13 (recorded in
+addendum 44); R-OM-5 on 2026-08-13, twice: first as a single derived score,
+then AMENDED the same day to a composite. This entry records the amended form
+only. The composition formula below is **PROPOSED, not ratified** — the ruling
+fixes that conviction is derived, composite, entropy-bearing and closed to
+external input; it does not fix how the components combine.
+
+---
+
+### 1. R-OM-5 — THE CONVICTION SCORE, and the boundary it may not cross
+
+§21's confidence clause is **rewritten, not retired**. A regime call carries a
+conviction score, derived from its distribution and never independently set.
+
+**PROPOSED FORMULA** — the geometric mean of two components, both pure
+functions of the distribution:
+
+    conviction = sqrt( C x M )
+      C = 1 - H(p) / ln(k)        normalised concentration; H is Shannon
+                                  entropy over the call's k states, k <= 3
+      M = p(1) - p(2)             dominance margin: largest state probability
+                                  less the second largest
+      k = 1  =>  conviction = 1.0 by construction (ln 1 = 0; stated rather
+                                  than left to a division by zero)
+
+*Provenance (R1): CHOSEN A PRIORI from §21's own text and from the failure
+modes each component covers. Not derived from data; no external source is
+cited, and none is claimed.*
+
+**Why both components, and why neither alone.** They disagree, and each is
+right about something the other cannot see. Worked from two three-state calls:
+
+| distribution | C | M | reading |
+|---|---|---|---|
+| {0.60, 0.20, 0.20} | 0.135 | 0.40 | leader is clear; mass is spread |
+| {0.60, 0.39, 0.01} | 0.345 | 0.21 | mass is concentrated; top two near-tied |
+
+Concentration alone ranks the second call higher, though its leading two states
+are almost tied and it cannot be acted on. Margin alone ranks the first higher,
+though its mass is spread across every state. **A score that gates action must
+refuse both**, which is what the geometric mean does: either component at zero
+forces the score to zero, and neither can rescue the other. Entropy is required
+by the ruling; margin earns its place because §21 defines uncertainty as *"no
+state dominates"*, and margin is the direct measure of dominance.
+
+**Coherence with the uncertainty flag.** Conviction is zero exactly when the
+top two states tie, which is exactly the MIXED_OR_UNCERTAIN test. The score and
+the flag therefore cannot contradict each other at the boundary — the property
+that matters, and it survives the move to a composite.
+
+### 2. THE BOUNDARY — what is excluded, and why, stated per component
+
+**No input external to the call enters the score.** Volatility, breadth,
+drawdown and every other reading of the world shape the distribution UPSTREAM
+and are never applied again inside conviction. Conviction compresses what the
+distribution already says; applying a world reading twice is R-OM-4's
+second-opinion failure.
+
+**INFORMATION-SET DEPTH IS EXCLUDED — this is the boundary question the
+amendment asked to be answered explicitly, and it falls OUTSIDE.** The
+reasoning differs from volatility's, and that difference is the point. Depth is
+not world-data — it is metadata about the call's own construction, so it clears
+the first test. It fails the second: **it is not something the distribution
+already says.** An honest estimator has ALREADY expressed its information set
+in the distribution's shape — a call from ten observations should be flatter
+than one from a thousand. Discounting for depth inside conviction would let an
+overconfident estimator keep producing peaked distributions while conviction
+quietly compensated, which is the second opinion R-OM-4 forbids and leaves the
+real defect — the estimator — unrepaired. Where depth binds it already has a
+designated expression: **INSUFFICIENT_HISTORY**, a member of §21's closed set.
+Recording it in conviction as well would state one fact twice on two axes.
+
+**MARKER STATUS (FILTERED/SMOOTHED) IS EXCLUDED.** It is a property of the
+call, so it clears the first test too — and it is excluded on a third ground:
+§21 makes it CATEGORICAL, *"only a FILTERED call may inform a decision."* That
+is an eligibility condition, not a degree. Folding a prohibition into a score
+turns it into a preference: a smoothed call with a peaked distribution would
+out-score a filtered call with a flat one, and anything comparing scores would
+prefer the forbidden one.
+
+### 3. §35 — OBJ-OBS, THE OBSERVATION, SPECIFIED IN PROSE
+
+Per R-OM-1, in the manner of OBJ-RUN rather than as a catalogue row: every
+catalogue row in §35 is uncited and unbuilt, and the one prose-specified object
+is the one that got built.
+
+The spec carries the DATA RESOLUTION field per the 2026-08-11 ruling —
+resolution lives on the observation and on no other object. §15 governs it:
+raw observations are immutable, so a correction is a new observation
+superseding an earlier one rather than an edit.
+
+**§35 line 25's dangling forward reference is discharged.** It said the holding
+period and the span a regime declaration covers "each take their own field when
+the object carrying it is specified", and named no object. They are now named:
+the holding period belongs to the strategy object, the span belongs to
+OBJ-REGIME, and neither may be read off a resolution.
+
+**The constructor case is specified rather than assumed away.** An observation
+whose source cannot state a resolution CANNOT BE CONSTRUCTED — a refusal, on
+line 25's own ground that a regime computed against an unstated resolution is
+unfalsifiable. Live, EODHD and fixture paths can state a resolution and
+construct now. **Replay and backtest cannot**: they map one series into two
+named resolutions, so any resolution stated there would be a claim the source
+does not support. They construct observations only after the R3 build that
+removes the duplication — the same build that retires the R-BV-1 blocks. A
+path that cannot state a resolution honestly does not get a default; it gets no
+observation.
+
+### 4. §35 — OBJ-REGIME, THE REGIME CALL, SPECIFIED IN PROSE
+
+Distribution across at most three states; the FILTERED/SMOOTHED marker; the
+uncertainty reason from §21's closed set; the conviction score of item 1.
+
+**The marker is a field of the object, not of its consumer.** A call that
+leaves the marker to whoever reads it can be read as filtered by one consumer
+and smoothed by another. The cautionary precedent is already in the estate: an
+unmarked point-in-time-reconstructed bar is indistinguishable from one never
+reconstructed, and the distinction must travel with the object because nothing
+downstream can recover it.
+
+**The uncertainty reason attaches to the DISTRIBUTION** (R-OM-4's axis), not to
+the call as a whole and not to any single state. Where a state dominates there
+is no reason to state, and a reason recorded against a dominant distribution is
+a defect rather than extra information.
+
+**Two time axes, per R-OM-3, distinct and neither derived from the other:**
+observation arrival (`is_backfill`/`revises_seq`) and the call's information
+set (FILTERED/SMOOTHED). Any combination is possible — a call from punctual
+observations may be smoothed; a call from a late observation may be filtered
+with respect to the moment it describes. This is valid-time versus
+transaction-time, and §29's `covers(as_of, known_by)` already carries it.
+
+**The envelope is discharged on §29's cost-schedule model** (§35 line 77):
+identity and version, the moment described and the moment known, provenance and
+model version, supersession. A superseded call is not deleted — it stays
+resolvable at its own knowledge time, so a decision can be read against the
+call that informed it rather than the one that replaced it.
+
+**OBJ-RUN's three regime scalars become a derived, non-settable projection.**
+Declared regime is the dominant state, or MIXED_OR_UNCERTAIN where none
+dominates. **Regime confidence IS the conviction score** and carries no
+independent value. **Regime uncertainty reason is the distribution's reason on
+§21's axis**, not a second separately-settable field — which closes the
+ambiguity where a reader could not tell whether that scalar was the detector's
+uncertainty or the market's. None of the three may be written directly.
+
+### 5. R-OM-2 — THE CLOSED SET RELOCATED
+
+`adaptive_apex/contracts/regime.py` (new package) carries the five members,
+checked member for member against §21 and against `family_c_rev.py:21-27`.
+
+**PROPOSED HOME, with reasoning.** `contracts/` is new because no existing
+package is neutral: `runtime/` is production, `scenarios/` is the harness, and
+a shared definition in either makes one side read its contract from the other.
+The package imports nothing from the rest of `adaptive_apex/`.
+
+**The pinned copy is untouched and becomes a conformance check.**
+`tests/test_regime_contract.py` reads `family_c_rev.py` read-only and asserts
+equality; a second test pins the five members against §21 directly, so both
+copies cannot drift together and still pass. **Neither side wins silently** —
+the failure message says §21 is the authority and a change is a §51 amendment
+there first. No oracle is touched and nothing pinned is edited.
+
+The set is a `frozenset`, so a caller that would rather not raise an amendment
+cannot extend it, and `require_uncertainty_reason` refuses free text including
+the empty string — §21's ground being that a reason which cannot be routed to a
+response is not a diagnosis.
+
+### 6. THE TWO INTERVAL THREADS
+
+**Live** — `LiveEventEnricher` held both intervals and dropped them at its
+return, so the constructed event carried no resolution and nothing downstream
+could distinguish a daily field from a 4h one except by trusting the suffix in
+its name. Both are now carried as `interval_minutes_d` and
+`interval_minutes_4h`. **Additive only**: no `_d`/`_4h` field renamed or
+repurposed, nothing required to read them yet. One discard point, so this
+covers live and paper-live both.
+
+**EODHD** — `"period": "d"` was a literal in the request, dropped eleven lines
+later at `CanonicalBar`. `CanonicalBar` gains `interval`, defaulted to `"d"`,
+and the adapter threads the requested value rather than re-asserting one.
+
+**PROPOSED SIGNATURE CHANGE, with reasoning.**
+`fetch_ohlcv(symbol, start, end)` gains `interval: str = "d"`. The signature
+could not express an interval, which made every adapter implementing it
+permanently daily-only **and undiscoverably so** — a caller reading it could
+not tell whether daily was a choice or a limit, and an adapter wanting to offer
+4h bars had nowhere to say so. A defaulted parameter is the minimal fix: the
+interval becomes expressible and the daily default explicit, with **no call
+site changed and no behaviour changed**.
+
+### CORRECTION OR RESTATEMENT
+
+**Item 1 is a CORRECTION of the same day's earlier ruling**: R-OM-5 was first
+ratified as a single derived score and amended to a composite before either was
+built on. The §21 clause was revised in place rather than appended to, so the
+section carries one formula and not two.
+
+Items 3 through 6 are **new specification**, neither correcting nor restating.
+Item 2's boundary answer is **new**, and is the explicit response the amendment
+asked for.
+
+### WHAT THIS ENTRY DOES NOT DO
+
+- It does not build SVC-024, EVT-013 or any detector logic — Step 5.
+- It does not touch the replay/breadth builds or the duplication fix, and
+  **retires no R-BV-1 warning block**. Track B remains gated on the
+  source-provenance ruling.
+- It does not touch any gate, oracle or `family_*.py` beyond one read-only
+  import in the conformance test. **No gate criterion moves.**
+- It does not treat three proposals as settled: the conviction formula, the
+  `contracts/` home and the `fetch_ohlcv` signature all await ratification.
+
+Status: **M14 BLOCKED, unchanged** — coverage, ground truth, Sharia authority.
+
+
+### Addendum 45 — ratification note, appended 2026-08-13
+
+**All three proposals in addendum 45 are RATIFIED by Hussain, 2026-08-13**, the
+same day they were proposed: the composite conviction formula, the
+`adaptive_apex/contracts/` home for the closed set, and the defaulted
+`interval` parameter on `fetch_ohlcv`.
+
+~~"The composition formula below is **PROPOSED, not ratified**"~~ and the
+matching qualifications in items 5 and 6 are **STRUCK** — they were true when
+written and are not now. Appended rather than edited, per the append-only rule:
+the wrong text stays visible so a reader can see what it used to say.
+
+§21's clause carried the same marker and has been corrected in place, since an
+architecture section asserting "awaiting ratification" after ratification is a
+stale claim of exactly the kind this programme keeps paying for. That is one
+line, `01-architecture/S21-decision-architecture.md`, and it is the only vault
+change this note accompanies.
+
+
+## Milestone 14 — addendum 46: the regime spine — SVC-024 and EVT-013 built
+## fresh from the spec, the vocabulary system-side, and four annotations
+
+Date: 2026-08-13
+**Ratified by: Hussain, 2026-08-13** — four rulings, recorded verbatim below.
+The EVT-013 change criterion and its threshold are **PROPOSED**, not ratified.
+
+---
+
+### THE FOUR RULINGS, VERBATIM
+
+**1. Output specification and prose-vs-row.** Both get brief prose specs, per
+the evidence that rows don't become code. The heavy lifting is done — the §35
+regime object IS the output contract. SVC-024's prose: RegimeAssess computes
+and emits the regime object per §35 — FILTERED at construction, `computed_at`
+threaded as a parameter, never a wall clock. EVT-013's prose: fires on a change
+in the distribution per §21's ruled clause (never on a label switch the
+distribution does not substantiate), carrying the new and the prior regime
+object.
+
+**2. EVT-013 change criterion.** Proposed with R1 basis, marked PROPOSED,
+ratified from the report.
+
+**3. TrendRegimeModel.** Demoted in place. *"TrendRegimeModel is a
+strategy-local filter; it is not SVC-024 and not its ancestor; the service is
+built fresh from the §35 spec."* Not retired — load-bearing inside a registered
+strategy, and touching it is the replay track's territory. Not wrapped —
+wrapping would promote a disqualified shape into the service.
+
+**4. Scoring hook — EXPLICITLY DEFERRED.** Connecting regime to scoring or the
+kernel is OUT of scope this turn and, when it comes, **connects from outside
+the byte-pin**. Recorded here so the deferral is a decision on the record and
+not an assumption anyone has to reconstruct.
+
+### PLACEMENT, PROPOSED
+
+SVC-024's prose landed in **§32**, EVT-013's in **§34**, each immediately after
+its catalogue block, rather than both in §35 beside the object. **One section,
+one kind of thing**: §32 owns services and §34 owns events, and §35 owns the
+object both reference. Putting a service spec in §35 would make the object
+section the home for everything that touches the object, which is how a
+section stops having a subject.
+
+### THE EVT-013 CRITERION — PROPOSED, NOT RATIFIED
+
+Fires where EITHER holds: **(a)** the SUPPORT SET changed — a state entered or
+left; **(b)** TOTAL VARIATION DISTANCE >= **0.10**, TV = ½·Σ|p_new − p_prior|
+over the union of supports.
+
+*Provenance (R1): chosen a priori from the failure mode §21 names. Not derived
+from data; no external source cited and none claimed.*
+
+**The floor is the whole point.** §21 forbids firing on a label switch the
+distribution does not substantiate — and two states can cross on an
+arbitrarily small movement: {0.501, 0.499} → {0.499, 0.501} flips the declared
+regime while moving 0.002. **Any TV threshold strictly above zero makes that
+class of event impossible to fire.** 0.10 is high enough that estimator jitter
+cannot reach it and low enough that a material move is reported. Verified on
+construction: the hair-thin flip does NOT fire (TV 0.002); a 0.30 move with NO
+label change DOES fire; a 0.02-mass state entering the support fires on the
+support trigger. The criterion never consults the label at all.
+
+### R3 — WHAT ACT 2 DOES THAT NO CURRENT CHECK REQUIRES
+
+The uncertainty closed set had **no production consumer at all**, so this is
+the first check of its kind rather than a stronger version of an existing one.
+It refuses non-members and free text including the empty string, per §21's
+ground that a reason which cannot be routed to a response is not a diagnosis.
+
+Added under **R-OM-2 applied to a second set, not a new decision**: the nine
+regime states lived only in byte-pinned `family_c.py:24`, so production had to
+import its vocabulary from the harness that judges it, or restate nine strings.
+Same defect, same ruled remedy.
+
+### R3 — EVERY INVARIANT SVC-024 ENFORCES THAT NO EXISTING CHECK REQUIRES
+
+Written as a graded enumeration, because the new question set will be graded
+against it.
+
+1. **Support cap ≤ 3.** A fourth state is refused at construction; §21 makes
+   admitting one a §51 amendment with evidence of persistence.
+2. **Sum to 1.0** within 1e-9. An unnormalised distribution is not a
+   distribution, and every derived value would be computed against a
+   denominator nobody stated.
+3. **Every support member is one of the eight substantive states.**
+4. **MIXED_OR_UNCERTAIN may not carry mass.** It is a projection of the
+   distribution's shape; mass on it would state uncertainty twice — once in
+   the shape and once as a competing state — and the two could disagree.
+5. **Conviction is a property, not a field.** There is no way to write a
+   conviction that disagrees with the distribution it summarises.
+6. **Conviction is the ratified composite** √(concentration × margin), and
+   **no input external to the call enters it**.
+7. **Boundary consistency, enforced in both directions.** A reason recorded
+   against a dominant distribution is refused; a non-dominant distribution
+   with no reason is refused. §21 ties the flag and the score to one quantity,
+   and this makes them unable to disagree.
+8. **FILTERED is set at construction**, not by a consumer, and is a field of
+   the object. SMOOTHED exists in the type because §35 requires the
+   distinction to be expressible; **nothing in this build produces one**.
+9. **Uncertainty reasons come from the closed set**, validated through
+   `contracts/`.
+10. **`computed_at` is a required parameter with no default.** A caller that
+    has not decided what moment a call was made at has not decided whether it
+    is replayable.
+11. **`effective_at` is distinct from `computed_at`**, so the two time axes
+    R-OM-3 kept apart stay apart on the object.
+12. **Envelope per §35 on the CostSchedule model**: model version, provenance,
+    supersession link.
+13. **The OBJ-RUN projection is derived and non-settable** — declared regime,
+    regime confidence (which IS conviction), uncertainty reason.
+14. **A call with no states is refused**, and an `information_set` outside
+    {FILTERED, SMOOTHED} is refused.
+
+**Not one of these is required by any existing check anywhere in the estate.**
+Before this build the fields existed on the run record and nothing wrote them.
+
+### THE ESTIMATOR IS A PLACEHOLDER AND SAYS SO
+
+`PlaceholderEstimator`, named PLACEHOLDER in the code, here, and in the report.
+A deterministic mapping from fields the market event already carries. **No HMM,
+no fitted model, nothing calibrated** — the estimation model is unruled.
+
+Where it lacks a basis to distinguish states it emits a flat distribution and
+**INSUFFICIENT_HISTORY**, which is the honest answer and not a defect: §21's
+closed set exists so that "I do not know" can be stated in a form that routes
+to a response. Replacing the estimator changes **none** of the fourteen
+invariants above — which is why they are separated.
+
+### ACT 5 — THE ANNOTATIONS
+
+**Four MEASURED NULL RESULT sites** (`STRATEGY_HISTORY.md:1436`, `:1510`,
+`alpha/__init__.py`, `README.md:74`): each annotated as **unsourced — no
+locatable record anywhere in the repository or the vault** — standing as
+pre-discipline history per the ruling. Not struck, because it may well be true;
+not relied upon, because nothing can check it.
+
+**`trend_breakout_v1`'s registration**: noted R-BV-1 INVALID **while
+selectable**. The classification is on the results, not the code, and removing
+the strategy would destroy the evidence the classification rests on.
+
+**`TrendRegimeModel`**: the demotion comment, naming all three disqualifiers —
+shape, vocabulary, evidence base.
+
+### DECLINE STALENESS — THE FIRST DELIBERATELY WITHHELD HARVEST
+
+The guard fired on the two new `runtime/` modules. Its re-read found that they
+**do** bear on the C1 and C4 declines — those are the regime families, and
+their preserved notes record that the fields existed while what Apex should
+DECLARE was unspecified. It is specified now.
+
+**The harvest was withheld**: the eight C1/C4 oracles are SUPERSEDED (ruled
+2026-08-13) and a research-derived question set is being drafted in parallel.
+Harvesting against superseded oracles would score this build against assertions
+already withdrawn. Nothing scored, nothing registered, no route assigned —
+recorded in the guard itself so the unchanged decline counts do not read as an
+oversight.
+
+### WHAT THIS ENTRY DOES NOT DO
+
+- **No scoring.** Ruling 4's deferral is recorded, not assumed.
+- No scenario registered, edited or retired; no gate, oracle, fidelity test or
+  `family_*.py` touched. **No gate criterion moves.**
+- SVC-024 is **not wired into any decision or into the kernel**, and EVT-013
+  has **no consumer** — existing and firing correctly is the deliverable.
+- No fitted estimator; no replay or breadth build; §32's drift and
+  model-authority duties remain unspecified and are not discharged.
+
+Status: **M14 BLOCKED, unchanged** — coverage, ground truth, Sharia authority.
+
+
+## Milestone 14 — addendum 47: disposition-prep findings received,
+## dispositions pending
+
+Date: 2026-08-13
+**Ratified by: nobody — NOTHING IN THIS ENTRY IS A DISPOSITION.** It records
+what a disposition-prep pass found, so the findings are on the record before
+the operator rules on any of them. Every item below is evidence received and
+awaiting a ruling.
+
+---
+
+### 1. `trend_breakout_v1`'s MEASURED NULL RESULT IS SOURCED — correction
+
+**Commit `87724ee`, 2026-05-22**, carries the full verdict in its message: 255
+candidate entries, +5.12 bps net, realization ~0.28, concluding *"retire v1,
+design v2 from a different premise."*
+
+**And it ran through the non-fabricating research path.**
+`run_calibration.py:361-362` fetches **two genuinely separate series** — 1d and
+4h JSONL — and `HistoricalFeatureBuilder.build` computes daily features from
+daily bars and 4H features from 4H bars, **with no cross-assignment**. This is
+not the replay path R-BV-1 describes.
+
+**The earlier "unsourced" finding was wrong, and the reason it was wrong is
+worth more than the correction.** It searched DOCUMENTS and not GIT HISTORY. A
+verdict recorded as a commit message is invisible to a search of the vault and
+the ledger, and this programme has now been bitten by that asymmetry once. The
+annotations at all four sites have been revised in place — they were
+uncommitted drafts, not record, so revision rather than strike-and-append is
+correct there.
+
+**`mean_reversion_v2`'s nullity remains genuinely UNSOURCED**: no commit, no
+artifact, no numbers anywhere. It stands as pre-discipline history per the
+ruling of 2026-08-13.
+
+### 2. The EQS run measured a DEFAULT, not the strategies
+
+The defaulted-spread mechanism: **replay CSVs carry no spread column**, so the
+spread falls to a constant **5.0**, which yields **eqs 89**, at which the gate
+**structurally could not fire**. The run therefore measured the default, not
+the strategies it was taken to measure.
+
+### 3. The load-bearing-for-S023 contradiction
+
+The same mechanism cuts the other way where the spread is real: **ISUS spread
+20 → eqs 56 → the gate FIRES**. Addendum 7's own wording is the source of the
+contradiction, and it is recorded here rather than resolved.
+
+### 4. Kraken's 80bps figure — two independent venue-sourced confirmations
+
+The figure carries **two independent confirmations, both sourced from the
+venue's own records**. Recorded as received.
+
+### 5. R-BV-1 — a criterion-vs-ground divergence, now surfaced
+
+**The calibration run is swept in by R-BV-1's WORDING and cleared by its
+GROUND.** The wording invalidates runs whose strategy read both the `_d` and
+`_4h` families; the ground is *fabricated resolution* — one series mapped into
+both contracts, values equal by construction. The calibration path fetches two
+real series, so the ground does not reach it while the wording does.
+
+This is exactly the shape §46.3 and R3 keep naming: a criterion that catches
+more than its stated reason supports. **It is surfaced, not resolved, and
+nothing here alters R-BV-1's recorded applications** — `trend_breakout_v1`
+INVALID, `mean_reversion_v2` INVALID, S023/`breadth_thrust_v1` unaffected — all
+of which stand until ruled.
+
+### 6. The eight scenarios' true status: NOT_REGISTRABLE, not BLOCKED
+
+**BLOCKED is not a harness kind.** The eight are `NOT_REGISTRABLE`. The
+distinction matters because the two route differently and only one of them
+exists in the code.
+
+### 7. The EQS retirement carries two dates for one act
+
+`runtime/kernel.py`'s docstring says **RETIRED 2026-07-31 (Hussain)**; **§26**
+and **ledger addendum 8** both date the same retirement **2026-08-05**.
+
+Logged as finding **6** in the vault's findings register. **Nothing was
+edited** — not the kernel docstring, not the historical ledger entry. Neither
+date is asserted correct: correcting one before knowing which is right would
+destroy the evidence that they disagree.
+
+---
+
+### ALL DISPOSITIONS PENDING OWNER RULING
+
+Nothing in this entry disposes of anything. **Nothing herein alters R-BV-1's
+recorded applications until ruled.** The scenario statuses, the EQS
+re-measurement question, the R-BV-1 criterion/ground divergence and the date
+discrepancy are each awaiting a decision that is not engineering's to make.
+
+**What this turn changed:** four annotation sites corrected in place, one
+findings-register row added, this entry. No code, no gate, no oracle, no
+`family_*.py`, nothing in the regime spine. Suite unchanged at 1574 passed,
+1 skipped.
+
+Status: **M14 BLOCKED, unchanged** — coverage, ground truth, Sharia authority.
+
+
+## Milestone 14 — addendum 48: dispositions D-1, D-2 and D-3 ruled
+
+Date: 2026-08-13
+**Ratified by: Hussain, 2026-08-13.** Three dispositions on the findings
+addendum 47 recorded. This entry is the record required by §51.10; addendum 47
+carried the evidence and disposed of nothing.
+
+---
+
+### D-1 — R-BV-1 IS SCOPED BY ITS GROUND
+
+**Invalidity attaches where the FABRICATION MECHANISM OPERATED** — both field
+families computed from one series — **not merely wherever a strategy read both
+families.**
+
+* The two replay-path runs **remain INVALID**.
+* The **2026-05-22 calibration run** (commit `87724ee`, two genuinely distinct
+  series, no cross-assignment) is **OUTSIDE the ruling and stands as valid
+  evidence.**
+
+Consistent with the built-but-unread scoping at addendum 44 item 10: **a
+criterion is bounded by its stated ground.** This is the criterion-vs-ground
+divergence addendum 47 item 5 surfaced, now closed in favour of the ground.
+
+**Consequence:** `trend_breakout_v1`'s null result is **sourced and valid**,
+and **the v1 kill is well-supported**. `mean_reversion_v2`'s nullity remains
+unsourced.
+
+**Recorded at four sites**, each corrected in place because each previously
+said or implied that v1's backtest results were invalid without qualification —
+which under D-1 reads as though the evidence for the kill were unsound, the
+opposite of what is ruled: `STRATEGY_HISTORY.md` ×2, `alpha/__init__.py`,
+`README.md`. The vault's findings-register row 5 carries the scoping.
+
+**The eight R-BV-1 warning blocks are NOT edited.** Each sits at a site where
+the mechanism does operate, and each already opens by stating that ground —
+*"the `_d` and `_4h` field families on this path are computed from ONE
+series"*. They are locally true as written. Their retirement condition is
+unchanged: the R3 build that removes the duplication.
+
+### D-2 — THE EQS GATE RETIREMENT STANDS; ITS GROUNDS ARE CORRECTED
+
+**The retirement remains in force. No reinstatement** — a gate change requires
+its own ruling, and one that would move S023's recorded verdict.
+
+**The ground on the record was wrong.** It read *"the gate never fires."* It is
+corrected to: **the gate's ~15.9 bps spread ceiling wrongly evaluated ISUS
+against Kraken-tight spread assumptions, blocking a sound candidate** — per
+addendum 7's own record.
+
+**Why the old ground was wrong, kept because it is the instructive part.** The
+cited run could not have demonstrated what it was read as demonstrating:
+replay CSVs carry no spread column, so the spread fell to a hard-coded constant
+of **5.0**, which yields **eqs 89**, at which the gate **structurally could not
+fire**. The run measured a default, not the strategies. Where the spread is
+real the same mechanism runs the other way — **ISUS spread 20 → eqs 56 → the
+gate fires** — which is the contradiction addendum 47 item 3 recorded.
+
+**~~The 2026-08-05 closure's stated ground~~ is ANNOTATED as having rested on
+an uninformative test.** Struck rather than rewritten: addendum 8 stays exactly
+as it stands, because a closure whose ground is corrected later is evidence
+about how the closure was reached, and editing it would destroy that. This
+paragraph is the correction; addendum 8 is the artefact.
+
+**The two-date discrepancy remains FLAGGED and UNRESOLVED**: `runtime/kernel.py`
+dates the retirement 2026-07-31, §26 and addendum 8 date it 2026-08-05.
+Findings-register row 6. Nothing edited, neither date asserted correct.
+
+### D-3 — THE KRAKEN COST UPDATE STANDS AS-IS
+
+The per-side taker fee of **80 bps** is **twice venue-confirmed** — real fills
+and the published rate, two independent confirmations.
+
+**Its load-bearing arithmetic consequence, stated explicitly because it is the
+figure that actually binds:** **160 bps round trip**
+(`round_trip_cost_bps: 160.0`) — what the economics gate evaluates against, and
+**the binding constraint on open item #54.** That is the number that decides
+whether any candidate clears, and it is why Apex places one order in 176
+scenarios.
+
+**One annotation:** the `mean_reversion_v2` limb of the original impact
+argument is **unsourced**; under D-1 the `trend_breakout_v1` limb is **valid**.
+The argument therefore rests on one sound limb and one that cannot be checked —
+recorded at both `STRATEGY_HISTORY.md` sites where that argument is made.
+
+---
+
+### WHAT THESE RULINGS DO NOT DO
+
+- **No gate is reinstated and no gate criterion moves.** D-2 is explicit that
+  reinstatement is a separate ruling.
+- **No cost figure changes.** D-3 confirms 80/160 as they stand.
+- The two-date discrepancy is not resolved.
+- `mean_reversion_v2`'s nullity is not rescued — it remains unsourced, and
+  under D-1 nothing about the calibration run bears on it.
+- Nothing in the regime spine, no scenario, no oracle, no `family_*.py`.
+
+Suite unchanged at 1574 passed, 1 skipped.
+
+Status: **M14 BLOCKED, unchanged** — coverage, ground truth, Sharia authority.
+
+
+## Milestone 14 — addendum 49: the C1/C4 register-size ceremony package
+## ratified in full — R-CER-1 through R-CER-6
+
+Date: 2026-08-13
+**Ratified by: Hussain, 2026-08-13.** The ceremony package assembled the same
+day is ratified as a whole, with R-CER-4 resolved by a targeting instruction
+rather than a further ruling.
+
+**THIS ENTRY PERFORMS NO RETIREMENT AND NO REGISTRATION.** It is the §51.10
+record of the decision. The acts themselves are the registration turn's, and
+until that turn runs, all eight C1/C4 scenarios remain exactly as they stand.
+
+---
+
+### R-CER-1 — SCOPE, FINAL
+
+**Five limbs across four scenarios retired, §46.3 ground (b):** C1-4, C4-1,
+C4-2, C4-3, and **C4-4's confidence limb only**.
+
+**Three retained unchanged:** C1-1 (SOUND, failing honestly, no defect), C1-2
+(BLOCKED), C1-3 (BLOCKED, same cause). **C4-4's closed-set limb intent is
+carried forward** — that limb was sound.
+
+**Net 5, not 8.** The eight-scenario framing that preceded this package
+overstated the retirement by three.
+
+### R-CER-2 — GROUNDS
+
+As documented in the package's Section 2. **C4-1 and C4-2's ground stands
+CORRECTED** to the `cost_schedule_used` field-semantics defect, **not** the
+original regime-citation ground.
+
+The correction matters beyond bookkeeping: the oracles filter
+`cost_schedule_used == "MOMENTUM"` / `== "REVERSION"`, while that field carries
+the cost-provenance identifier, populated as
+`f"{schedule_id}@{schedule_version}"` and shaped like
+`KRAKEN_BTC_USD_SPOT_TAKER@v3`. **The limbs are unreachable by construction and
+would remain unreachable under any regime implementation whatsoever** — which
+the regime-citation ground would not have established. Verified against oracle
+source and `_pipeline_eval`'s mapping at HEAD.
+
+**C4-4 alone scores from `family_c_rev.py`**; the other seven score from
+`family_c.py`. Recorded because the two files are separately pinned and a
+reader checking one will not see the other.
+
+### R-CER-3 — INTENTS AND THE VARIANT TEST
+
+As documented in Sections 3 and 4. **Three of the four live pairings clear at
+Low or Low–moderate risk as designed**: anti-thrash (C1-4),
+demotion-on-regime-change (C4-1/C4-2, mechanism corrected), and
+ambiguity-declared-not-forced (C4-4's closed-set half).
+
+§46.2 governs, verbatim: *"Effective N is bought only with genuinely distinct
+scenarios; additional variants within existing families do not help."*
+
+### R-CER-4 — THE C4-3 / C1-2 OVERLAP, RESOLVED BY TARGETING
+
+**Not a new ruling — a design constraint on the replacement scenario.**
+
+The persistence question replacing C4-3's intent **must be scoped explicitly to
+DISTRIBUTIONAL MOVEMENT** — a stated TV-based or support-set persistence
+measure — **and must explicitly EXCLUDE any exposure-side condition. It may not
+read `exposure_fraction` or any capital-state field.**
+
+This keeps it structurally distinct from C1-2's exposure-persistence intent
+**even after C1-2 unblocks**, which is the hazard the package flagged: C1-2 is
+RETAINED, so a variant of its intent would put two live scenarios on one
+question rather than a new question against a retired one.
+
+**The registration turn implements this as a constraint, not as open design
+space.**
+
+### R-CER-5 — THE QUESTION SET, BY CATEGORY
+
+As documented in Section 5.
+
+* **5a — seven candidates, registrable AND scoreable now**: support cap ≤3;
+  sum-to-1; closed-set enforcement including the empty string;
+  MIXED_OR_UNCERTAIN may not carry mass; boundary consistency (conviction zero
+  at a tie); FILTERED-only gating, negative half; EVT-013 never firing on an
+  unsubstantiated label switch, negative half.
+* **5b — BLOCKED on the estimator ruling**: INSUFFICIENT_HISTORY on thin data;
+  EVT-013's substantive firing behaviour; **the prefix property** — appending
+  data never changes a past FILTERED call.
+* **5c — BLOCKED on a synthetic harness**: ground-truth accuracy against
+  planted switches, misclassification costed asymmetrically.
+* **5d — BLOCKED on estimator AND replay repair**: conviction calibration
+  against realized outcomes; benchmarking against alternatives.
+
+**THE GOVERNING FRAME, RATIFIED WITH THE REST.** SR 11-7 (Board of Governors of
+the Federal Reserve System & OCC, 4 April 2011) sets three pillars —
+conceptual soundness, ongoing monitoring, outcomes analysis. **5a satisfies
+CONCEPTUAL SOUNDNESS ONLY, and a set stopping there must not be represented as
+validating the detector.** That sentence is ratified, not commentary: it is
+what stops seven green invariant checks being read as evidence the regime call
+is any good.
+
+### R-CER-6 — DENOMINATOR: +2 FAMILIES
+
+**Ratified: eight new scenarios in two families.**
+
+| | Nominal | ÷ DEFF 2.2000 |
+|---|---|---|
+| Now | 176 | 80.00 |
+| After the five retirements | **171** | **77.73** |
+| **After +2 families** | **179** | **81.36** |
+
+Clears the 80 floor **with margin**. Supply-consistent with Section 5's yield
+of seven 5a candidates plus the blocked categories, and it avoids the
+partial-family justification the +5 option would have required under §46.2's
+no-variant rule. **+1 family reaches only 175 / 79.55 and does not clear.**
+
+---
+
+### OPEN, EXPLICITLY NOT RESOLVED HERE
+
+1. **The estimator ruling** — gates 5b and 5d. Still unspecified; the package
+   assumes its eventual existence, not its design.
+2. **The `deploy()` caller build** — gates C1-2 and C1-3's eventual unblock,
+   convergent with open item #54. Verified uncalled at HEAD: `grep` for
+   `.deploy(` across `adaptive_apex/` and `tests/` returns no caller.
+3. **The remaining three variant pairings** beyond C4-3/C1-2 — left to the
+   registration turn's own read against R-CER-3's table.
+
+### WHAT THIS ENTRY DOES NOT DO
+
+- **No scenario is retired, registered, edited or reclassified.** All eight
+  C1/C4 scenarios stand exactly as they are until the registration turn.
+- No `_INJECTABLE` change, no builder, no pin, no oracle, no `family_*.py`.
+- **No gate criterion moves**, and the register is still 176 nominal / 80.00
+  effective until the retirement lands.
+- The estimator is not designed and the synthetic harness is not built.
+
+Suite unchanged at 1574 passed, 1 skipped.
+
+Status: **M14 BLOCKED, unchanged** — coverage, ground truth, Sharia authority.

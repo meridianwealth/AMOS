@@ -1434,6 +1434,9 @@ operator rather than applied.
 **Impact check, so the recommendation can be judged:** no recorded verdict
 reverses. S023's KC1–KC3 result (§28) prices against the ISUS schedule,
 not Kraken — untouched. `trend_breakout_v1`'s recorded MEASURED NULL
+
+> **MEASURED NULL RESULT — ANNOTATED 2026-08-13.** **`trend_breakout_v1`'s null IS SOURCED.** Commit `87724ee` (2026-05-22) carries the full verdict in its message: 255 candidate entries, +5.12 bps net, realization ~0.28, concluding *"retire v1, design v2 from a different premise."* It ran through the NON-FABRICATING research path — `run_calibration.py:361-362` fetches two genuinely separate series (1d and 4h JSONL), and `HistoricalFeatureBuilder.build` computes daily features from daily bars and 4H features from 4H bars, with no cross-assignment. The verdict was recorded as a COMMIT MESSAGE rather than a ledger entry, which is why a search of documents missed it: the earlier finding searched documents and not git history. **`mean_reversion_v2`'s nullity remains genuinely UNSOURCED** — no commit, no artifact, no numbers anywhere — and stands as PRE-DISCIPLINE HISTORY per the ruling of 2026-08-13, not struck because it may well be true and not relied upon because nothing can check it. **D-1 (ratified 2026-08-13)**: R-BV-1 is scoped BY ITS GROUND — invalidity attaches where the fabrication mechanism operated, both families computed from one series, not merely wherever a strategy read both. The calibration run is outside the ruling, so v1's null is **sourced AND VALID** and the v1 kill is well-supported. **D-3**: in the cost-impact argument this sentence belongs to, the `trend_breakout_v1` limb is valid and the `mean_reversion_v2` limb is unsourced — the argument rests on one sound limb and one that cannot be checked.
+
 RESULT and `mean_reversion_v2` were already null; doubling cost only
 deepens a null, never revives it.
 
@@ -1508,6 +1511,9 @@ than silently rewritten.
 **No recorded verdict reverses**, as predicted in §29 and re-confirmed
 after the change: S023's KC1–KC3 pass (§28) prices against the ISUS
 schedule, not Kraken; `trend_breakout_v1`'s MEASURED NULL RESULT and
+
+> **MEASURED NULL RESULT — ANNOTATED 2026-08-13.** **`trend_breakout_v1`'s null IS SOURCED.** Commit `87724ee` (2026-05-22) carries the full verdict in its message: 255 candidate entries, +5.12 bps net, realization ~0.28, concluding *"retire v1, design v2 from a different premise."* It ran through the NON-FABRICATING research path — `run_calibration.py:361-362` fetches two genuinely separate series (1d and 4h JSONL), and `HistoricalFeatureBuilder.build` computes daily features from daily bars and 4H features from 4H bars, with no cross-assignment. The verdict was recorded as a COMMIT MESSAGE rather than a ledger entry, which is why a search of documents missed it: the earlier finding searched documents and not git history. **`mean_reversion_v2`'s nullity remains genuinely UNSOURCED** — no commit, no artifact, no numbers anywhere — and stands as PRE-DISCIPLINE HISTORY per the ruling of 2026-08-13, not struck because it may well be true and not relied upon because nothing can check it. **D-1 (ratified 2026-08-13)**: R-BV-1 is scoped BY ITS GROUND — invalidity attaches where the fabrication mechanism operated, both families computed from one series, not merely wherever a strategy read both. The calibration run is outside the ruling, so v1's null is **sourced AND VALID** and the v1 kill is well-supported. **D-3**: in the cost-impact argument this sentence belongs to, the `trend_breakout_v1` limb is valid and the `mean_reversion_v2` limb is unsourced — the argument rests on one sound limb and one that cannot be checked.
+
 `mean_reversion_v2` were already null, and higher cost only deepens a
 null.
 

@@ -41,6 +41,23 @@ class TrendRegimeAssessment:
 
 class TrendRegimeModel:
     """
+    DEMOTED IN PLACE 2026-08-13, by ruling.
+
+    **TrendRegimeModel is a strategy-local filter. It is not SVC-024 and not
+    its ancestor.** SVC-024 RegimeAssess was built fresh from the §35 spec —
+    see `runtime/regime_assess.py`.
+
+    Three things disqualified this class from becoming the service, each
+    independently: its SHAPE is a boolean plus a scalar where §21 requires a
+    distribution; its VOCABULARY is free-text reasons ("DAILY_TREND_NOT_UP",
+    "DAILY_ADX_TOO_LOW", "OK"), none of which is a member of §21's closed
+    set, which forbids free text; and its EVIDENCE BASE is trend_breakout_v1,
+    whose backtest results are INVALID under R-BV-1.
+
+    Not retired — it is load-bearing inside a registered strategy, and
+    touching it is the replay track's territory. Not wrapped — wrapping would
+    promote a disqualified shape into the service.
+
     Daily regime filter (v1).
 
     Valid regime requires:

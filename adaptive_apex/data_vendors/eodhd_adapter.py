@@ -143,14 +143,15 @@ class EodhdAdapter(MarketDataAdapter):
     def _symbol_code(self, symbol: str) -> str:
         return symbol if "." in symbol else f"{symbol}.{self._exchange_suffix}"
 
-    def fetch_ohlcv(self, symbol: str, start: date, end: date) -> list[CanonicalBar]:
+    def fetch_ohlcv(self, symbol: str, start: date, end: date,
+                    interval: str = "d") -> list[CanonicalBar]:
         self._check_verification_gate()
         code = self._symbol_code(symbol)
         payload = self._client.get(
             f"{EODHD_BASE_URL}/eod/{code}",
             params={
                 "api_token": self._api_key,
-                "period": "d",
+                "period": interval,
                 "fmt": "json",
                 "from": start.isoformat(),
                 "to": end.isoformat(),
@@ -176,6 +177,12 @@ class EodhdAdapter(MarketDataAdapter):
                     adjusted_close=_require(row, "adjusted_close", float, context),
                     volume=_require(row, "volume", float, context),
                     source_vendor=VENDOR_NAME,
+                    # INTERVAL THREAD (2026-08-13). `interval` was the literal
+                    # "d" in the request above and was dropped here, so the bar
+                    # could not state the resolution it had just been fetched
+                    # at. Threaded rather than re-asserted: this is the value
+                    # the request actually carried.
+                    interval=interval,
                 )
             )
 

@@ -31,6 +31,16 @@ class CanonicalBar:
     adjusted_close: float
     volume: float
     source_vendor: str
+    #: The bar's own interval, as the vendor was asked for it — "d", "1h", "5m".
+    #: Added 2026-08-13. It was a literal in the request and was dropped eleven
+    #: lines later at construction, so a bar could not state its own resolution
+    #: and every consumer had to assume one. §35's OBJ-OBS cannot be built by a
+    #: source that cannot state its resolution; this is what lets this one.
+    #:
+    #: Defaulted to "d" so every existing construction site is unchanged: the
+    #: adapter has only ever requested daily bars, so the default records what
+    #: was already true rather than asserting something new.
+    interval: str = "d"
 
 
 @dataclass(frozen=True)
@@ -89,8 +99,20 @@ class MarketDataAdapter(ABC):
     capabilities: VendorCapabilities
 
     @abstractmethod
-    def fetch_ohlcv(self, symbol: str, start: date, end: date) -> list[CanonicalBar]:
-        """Raw fetch over a fixed historical range. No `as_of` — see design doc."""
+    def fetch_ohlcv(self, symbol: str, start: date, end: date,
+                    interval: str = "d") -> list[CanonicalBar]:
+        """Raw fetch over a fixed historical range. No `as_of` — see design doc.
+
+        `interval` added 2026-08-13, DEFAULTED so no existing caller changes.
+
+        The signature could not express an interval, which made every adapter
+        implementing it permanently daily-only AND UNDISCOVERABLY SO: a caller
+        reading the signature could not tell whether daily was a choice or a
+        limit, and an adapter that wanted to offer 4h bars had nowhere to say
+        so. A defaulted parameter is the minimal fix — it makes the interval
+        expressible and the daily default explicit, without touching a single
+        call site.
+        """
         raise NotImplementedError
 
     @abstractmethod
