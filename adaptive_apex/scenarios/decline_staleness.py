@@ -123,6 +123,16 @@ def surface() -> tuple:
 #:   * C3's `absent_symbol` still the only one declared, still absent.
 #:   * **Harvest is A3-1..A3-4, in flight in this same build** — injectable at
 #:     step 5, re-scored at step 7. Recorded as harvested only when that lands.
+#: RE-VERIFIED A FOURTH TIME 2026-08-13, on the arrival of
+#: `runtime/capital_state.py` and `runtime/pause_state.py` (family C6).
+#: Scanned all 136 classifications for text bearing on drawdown, pause,
+#: exposure, equity or peak: **no hits at all.** C3's absent_symbol is
+#: still the only one declared, still absent.
+#:
+#: **Harvest is C6-1..C6-3, in flight in this build.** C6-4 is NOT
+#: harvested and is not blocked on these modules: it is blocked on a
+#: registered cross-class universe and on multi-horizon evaluation,
+#: ruled 2026-08-13. The mechanism is built and waiting for both.
 VERIFIED_ON = "2026-08-13"
 VERIFIED_SURFACE = (
     "execution/cost_model.py",
@@ -138,6 +148,7 @@ VERIFIED_SURFACE = (
     "runtime/ambiguity.py",
     "runtime/attribution.py",
     "runtime/candidate_values.py",
+    "runtime/capital_state.py",
     "runtime/component_health.py",
     "runtime/config_resolution.py",
     "runtime/corporate_actions.py",
@@ -166,6 +177,7 @@ VERIFIED_SURFACE = (
     "runtime/paper_portfolio.py",
     "runtime/paper_simulator.py",
     "runtime/partial_position.py",
+    "runtime/pause_state.py",
     "runtime/pipeline.py",
     "runtime/reconcile.py",
     "runtime/restart_recovery.py",

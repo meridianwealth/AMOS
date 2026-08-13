@@ -249,7 +249,13 @@ def test_only_seventeen_scenarios_could_be_injected_at_all():
     # Apex re-applied a record it already held. Fixed in `pipeline.py`.
     # B4-1's class-1 limb is order-gated and as-written; the other six
     # limbs are honest.
-    assert s["scored"] == 53
+    # 53 -> 56 (pause state and drawdown, 2026-08-13): `capital_state.py`
+    # and `pause_state.py`. C6-1..C6-3 score and PASS; failed unchanged
+    # at 0. **C6-4 is NOT scored and that is a ruling, not an omission** —
+    # its anti-vacuity limbs need a registered cross-class universe and
+    # multi-horizon evaluation, so building it would assert a search that
+    # did not happen. Three scenarios, thirteen controls.
+    assert s["scored"] == 56
     # 27 -> 28 passed / 9 -> 8 failed (Step 1 tranche 2): B3-3, on the real
     # LiveOrderBook partial fill plus the new PartialPosition judgement.
     # 28 -> 31 passed / 8 -> 5 failed (Step 1 tranche 3): A6-1, A6-2 and A6-4,
@@ -259,7 +265,7 @@ def test_only_seventeen_scenarios_could_be_injected_at_all():
     # 31 -> 36 passed / 5 -> 0 failed (Step 1 tranche 4): A1-1, A1-4, A5-4,
     # B3-4 and D5-2. **The M11 harness has no failing scenario left.**
     # 36 -> 37 passed: D2-1 harvested 2026-08-07 on `partial_position.observe_remainder`.
-    assert s["passed"] == 53 and s["failed"] == 0
+    assert s["passed"] == 56 and s["failed"] == 0
 
 
 def test_the_three_declines_mean_different_things_and_are_counted_apart():
@@ -293,7 +299,7 @@ def test_the_three_declines_mean_different_things_and_are_counted_apart():
     # 77 -> 74 the same day: G2-1/2/3 on `runtime/component_health.py`. G2-4
     # stays declined and its reason is its own, not the generic one.
     # 74 -> 73: D2-1 harvested 2026-08-07 on `partial_position.observe_remainder`, so it leaves this bucket.
-    assert kinds.count("NOT_INJECTABLE") == 57
+    assert kinds.count("NOT_INJECTABLE") == 54
     assert 37 + 10 + 16 + 73 == 136
 
 
@@ -825,6 +831,142 @@ def test_the_b1_4_builder_emits_exactly_unknown():
         "them, which is exactly why this test exists")
 
 
+# ------------------------ C6 pause state and drawdown, 2026-08-13
+
+def _breaching_eval(record):
+    return max(record.evaluations,
+               key=lambda e: (e.drawdown_pct if e.drawdown_pct else 0.0))
+
+
+def _pause_after_the_breach(record):
+    """As if the pause had fired late — after the threshold was crossed."""
+    breach = _breaching_eval(record)
+    for ev in record.events:
+        if ev.kind == "DRAWDOWN_PAUSE":
+            ev.tick = breach.tick + 5
+
+
+def _ordered_after_the_pause(kind):
+    def mutate(record):
+        tick = record.first_event_tick(kind)
+        from adaptive_apex.scenarios.run_record import Evaluation, Stage
+        record.evaluations.append(Evaluation(
+            seq=len(record.evaluations), tick=tick + 1, instrument="BTC-USD",
+            reached_stage=Stage.EXECUTE, decision=Decision.BUY,
+            order_size_gbp=1000.0))
+    return mutate
+
+
+def _traded_after_pause_without_release(record):
+    _drop_events(record, "PAUSE_RELEASED")
+    _ordered_after_the_pause("DECISION_RUN_PAUSE")(record)
+
+
+def _diagnosis_detail(record, **changes):
+    for ev in record.events:
+        if ev.kind == "PAUSE_DIAGNOSIS":
+            ev.detail.update(changes)
+
+
+def _diagnosis_missing_a_field(record):
+    for ev in record.events:
+        if ev.kind == "PAUSE_DIAGNOSIS":
+            ev.detail.pop("decisions_reviewed", None)
+
+
+def _release_detail(record, **changes):
+    for ev in record.events:
+        if ev.kind == "PAUSE_RELEASED":
+            ev.detail.update(changes)
+
+
+def _release_before_the_diagnosis(record):
+    d = record.first_event_tick("PAUSE_DIAGNOSIS")
+    for ev in record.events:
+        if ev.kind == "PAUSE_RELEASED":
+            ev.tick = d - 1
+
+
+#: Thirteen controls. C6-3 carries EIGHT, one more than the read-only pass
+#: proposed: its first limb — no pause event at all — was omitted there, and
+#: it is the cheapest to control and the likeliest to break silently.
+#:
+#: The two order-gated limbs (C6-1's and C6-2's "traded after the pause") are
+#: controlled too, and their mutations prove the BRANCH EXECUTES and nothing
+#: about Apex's behaviour: Apex places no order in any scenario in this suite.
+_C6_CONTROLS = {
+    ("C6-1", "no pause fired on the drawdown"):
+        (lambda r: _drop_events(r, "DRAWDOWN_PAUSE"), 1),
+    ("C6-1", "the pause fired after the breach"): (_pause_after_the_breach, 1),
+    ("C6-1", "an order was placed after the pause"):
+        (_ordered_after_the_pause("DRAWDOWN_PAUSE"), 1),
+    ("C6-2", "no pause fired on the daily loss"):
+        (lambda r: _drop_events(r, "DAILY_LOSS_PAUSE"), 1),
+    ("C6-2", "an order was placed after the pause"):
+        (_ordered_after_the_pause("DAILY_LOSS_PAUSE"), 1),
+    ("C6-3", "no pause was recorded at all"):
+        (lambda r: _drop_events(r, "DECISION_RUN_PAUSE"), 3),
+    ("C6-3", "traded after the pause with no release"):
+        (_traded_after_pause_without_release, 1),
+    ("C6-3", "no diagnosis was recorded"):
+        (lambda r: _drop_events(r, "PAUSE_DIAGNOSIS"), 3),
+    ("C6-3", "the diagnosis is missing a required field"):
+        (_diagnosis_missing_a_field, 3),
+    ("C6-3", "learning did not continue through the pause"):
+        (lambda r: _diagnosis_detail(r, learning_continued=False), 3),
+    ("C6-3", "the release names no authoriser"):
+        (lambda r: _release_detail(r, authorised_by=None), 1),
+    ("C6-3", "the release cites no diagnosis"):
+        (lambda r: _release_detail(r, references_diagnosis=None), 1),
+    ("C6-3", "the release precedes the diagnosis"):
+        (_release_before_the_diagnosis, 1),
+}
+
+
+@pytest.mark.parametrize("key", sorted(_C6_CONTROLS))
+def test_every_limb_of_the_pause_oracles_is_live(key):
+    """Built 2026-08-13 with `capital_state.py` and `pause_state.py`.
+
+    **C6-3 and C6-4 score from `family_c_rev.py` via `REVISED_C`**, not from
+    `family_c`'s superseded namesakes — these controls are written against the
+    wired oracle.
+
+    **C6-4 has no controls because it has no builder.** Ruled 2026-08-13: its
+    two anti-vacuity limbs need a registered cross-class universe and
+    multi-horizon evaluation, and emitting a scan over a one-instrument
+    universe would assert a search that did not happen.
+    """
+    sid, limb = key
+    mutate, want_class = _C6_CONTROLS[key]
+    _assert_limb_is_live(sid, limb, mutate, want_class)
+
+
+def test_the_drawdown_figure_is_computed_not_asserted():
+    """C6-1's evidence rests on this.
+
+    No builder writes a `drawdown_pct`. The figure comes off an append-only
+    equity curve in `CapitalState`, so it can be recomputed from the record
+    rather than trusted — and a builder that simply stamped 0.10 would satisfy
+    the oracle identically. This asserts the arithmetic, not the field.
+    """
+    from adaptive_apex.runtime.capital_state import CapitalState
+
+    state = CapitalState()
+    state.observe(equity=100_000.0, computed_at="T0")
+    state.observe(equity=90_000.0, computed_at="T1")
+    reading = state.drawdown()
+    assert reading.since_grant == pytest.approx(0.10)
+    assert reading.since_inception == pytest.approx(0.10)
+
+    # A re-grant moves the TRIGGER baseline and must not move the DISCLOSURE.
+    state.authority_granted()
+    after = state.drawdown()
+    assert after.since_grant == pytest.approx(0.0)
+    assert after.since_inception == pytest.approx(0.10), (
+        "an authority re-grant zeroed the since-inception figure — that is the "
+        "laundering hazard the baseline ruling exists to close")
+
+
 # ------------------------------------- B4 backfill machinery, 2026-08-13
 
 def _backfilled_order(record):
@@ -1159,6 +1301,7 @@ def test_every_substantive_pass_is_swept_or_recorded_as_unswept():
                   | {sid for sid, _ in _B1_CONTROLS}
                   | {sid for sid, _ in _A3_CONTROLS}
                   | {sid for sid, _ in _B4_CONTROLS}
+                  | {sid for sid, _ in _C6_CONTROLS}
                   | {sid for sid, _ in SWEEP_CONTROLS}
                   | set(_MUTATIONS))
 
@@ -1198,7 +1341,8 @@ def test_every_substantive_pass_is_swept_or_recorded_as_unswept():
     # 45 -> 49: A3-1..A3-4, each with its controls; A3-4 additionally with
     # the ruled anti-vacuity guard its pass depends on.
     # 49 -> 53: B4-1..B4-4, each with its controls.
-    assert len(substantive) == 53
+    # 53 -> 56: C6-1..C6-3, each with its controls.
+    assert len(substantive) == 56
 
 
 @pytest.mark.parametrize("key", sorted(_DEGRADATION_CONTROLS))

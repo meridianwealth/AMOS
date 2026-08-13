@@ -424,6 +424,23 @@ def _pipeline_eval(r: RunRecord, tick: int, *, pipeline=None, instrument=None,
         # that oracle silently un-exercisable.
         is_backfill=bool(result.is_backfill),
         revises_seq=result.revises_seq,
+        # Family C6, 2026-08-13. Both computed by `CapitalState` from an
+        # append-only equity curve, never asserted by a builder.
+        #
+        # `drawdown_pct` is the SINCE-GRANT figure — the trigger baseline
+        # ruled 2026-08-13. The since-inception disclosure has no home on the
+        # run record (the schema is a byte-pinned port and carries one
+        # drawdown field), so it rides on `PipelineResult` only. That is a
+        # limitation of the record, not of the mechanism: the non-resetting
+        # figure exists and is readable, it simply does not reach the oracles.
+        #
+        # `None` maps to the record's 0.0 default only where nothing measured;
+        # a real 0.0 drawdown and an unmeasured one are distinguishable on
+        # `PipelineResult` and not on `Evaluation`, for the same reason.
+        drawdown_pct=(result.drawdown_pct
+                      if result.drawdown_pct is not None else None),
+        exposure_fraction=(result.exposure_fraction
+                           if result.exposure_fraction is not None else 0.0),
     )
     kw.update(extra)
     return _ev(r, tick, **kw)

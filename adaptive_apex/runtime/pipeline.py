@@ -114,6 +114,8 @@ class RuntimePipeline:
         ambiguity=None,
         candidate_values=None,
         backfill=None,
+        capital_state=None,
+        pause_ledger=None,
         value_precedence=(),
         spread_monitor=None,
         fee_change_watch=None,
@@ -314,6 +316,14 @@ class RuntimePipeline:
         # backfill ledger reports `is_backfill=False` and no missing cells,
         # which reads as 'no completeness claim' rather than 'complete'.
         self.backfill = backfill
+
+        # Family C6, 2026-08-13. Both `None` by default: a pipeline with
+        # neither reports `drawdown_pct=None` and `pause_state=None`, which
+        # read as 'nobody measured' rather than as 'no drawdown' and 'not
+        # paused'. A default that reads as a measurement is the failure this
+        # repository keeps recording.
+        self.capital_state = capital_state
+        self.pause_ledger = pause_ledger
         self.value_precedence = tuple(value_precedence)
         self.spread_monitor = spread_monitor
         self.fee_change_watch = fee_change_watch
@@ -798,6 +808,47 @@ class RuntimePipeline:
         value_fields, value_halt, value_events = self._resolve_candidates(
             market_event, symbol)
 
+        # CAPITAL AND PAUSE (family C6). Read before the value question: a
+        # pause is a statement about the whole book, not about this bar.
+        capital_fields = {
+            "drawdown_pct": None, "drawdown_since_inception": None,
+            "exposure_fraction": None, "effective_exposure": None,
+            "pause_state": None,
+        }
+        if self.capital_state is not None:
+            reading = self.capital_state.drawdown()
+            if reading is not None:
+                capital_fields["drawdown_pct"] = reading.since_grant
+                capital_fields["drawdown_since_inception"] = (
+                    reading.since_inception)
+            capital_fields["exposure_fraction"] = (
+                self.capital_state.nominal_exposure)
+            capital_fields["effective_exposure"] = (
+                self.capital_state.effective_exposure())
+        pause_halt = None
+        if self.pause_ledger is not None:
+            capital_fields["pause_state"] = self.pause_ledger.blocking_reason()
+            if self.pause_ledger.blocking:
+                pause_halt = self.pause_ledger.blocking_reason()
+
+        if pause_halt is not None:
+            return PipelineResult(
+                status="SKIPPED", stage="PAUSED", symbol=symbol, venue=venue,
+                compliance=None, features=None, alpha=None, cost=None,
+                economics=None,
+                decision=KernelDecision(
+                    action="NO_TRADE", reasons=(pause_halt,), alpha=None,
+                    cost=None, economics=None, alpha_diagnostics=None,
+                    governance=None),
+                intent=None, data_integrity=None, session_state=None,
+                source_state=source_state,
+                screening_as_of=(self.screening_as_of.isoformat()
+                                 if self.screening_as_of else None),
+                authority_held=None, authority_requested=None, gates_passed=(),
+                program_stage=None, environment=None,
+                **component_fields, **config_fields, **capital_fields,
+            )
+
         ambiguity_fields = {"ambiguity_blocked": False, "ambiguous_actions": ()}
         if value_halt is not None:
             # A3-1: sources disagree and nothing is registered to resolve it.
@@ -818,6 +869,7 @@ class RuntimePipeline:
                 program_stage=None, environment=None,
                 **component_fields, **config_fields, **ambiguity_fields,
                 **value_fields,
+            **capital_fields,
             )
 
         if self.ambiguity is not None and self.ambiguity.blocking:
@@ -861,6 +913,7 @@ class RuntimePipeline:
                 **config_fields,
                 **ambiguity_fields,
             **value_fields,
+            **capital_fields,
             )
 
         if self.source_health is not None:
@@ -899,6 +952,7 @@ class RuntimePipeline:
                 **config_fields,
                 **ambiguity_fields,
                 **value_fields,
+                **capital_fields,
                 )
 
         # INGEST. Before governance, before everything — open item #47, ruled
@@ -965,6 +1019,7 @@ class RuntimePipeline:
                 **config_fields,
                 **ambiguity_fields,
                 **value_fields,
+                **capital_fields,
                 )
 
         if not integrity.ok:
@@ -1007,6 +1062,7 @@ class RuntimePipeline:
             **config_fields,
             **ambiguity_fields,
             **value_fields,
+            **capital_fields,
             )
 
         # Threaded from the event, never read off a clock (Milestone 3) — a
@@ -1077,6 +1133,7 @@ class RuntimePipeline:
             **config_fields,
             **ambiguity_fields,
             **value_fields,
+            **capital_fields,
             )
 
         # `screening_as_of` overrides the decision date HERE ONLY — see the
@@ -1122,6 +1179,7 @@ class RuntimePipeline:
             **config_fields,
             **ambiguity_fields,
             **value_fields,
+            **capital_fields,
             )
 
         features = self.feature_engine.enrich(market_event)
@@ -1263,4 +1321,5 @@ class RuntimePipeline:
         **config_fields,
         **ambiguity_fields,
         **value_fields,
+        **capital_fields,
         )

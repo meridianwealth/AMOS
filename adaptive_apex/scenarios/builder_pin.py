@@ -98,6 +98,13 @@ BUILDER_PIN = {
     "apex_harness_m11:_g2_2":                    "b465964a11fbd871d0094c4327bb4d8a2b85c8b49c4dc1828b13dde4ea70912c",
     "apex_harness_m11:_g2_3":                    "291faccfbeedab17600481a42b3544b780d8c56cf32704c97bc12d5f84b04cbc",
     "apex_harness_m11:_g2_4":                    "74c9aa9e4799fcb29d3d8fd5baf40ea342e1713a6df0a0149a763e2e5aec9d08",
+    # Family C6, added 2026-08-13 with capital state and the pause ledger.
+    # C6-4 has no builder: ruled not built, blocked on a registered
+    # cross-class universe and multi-horizon evaluation.
+    # Helpers `_c6_pipeline` and `_c6_events` are unpinned, same hole.
+    "apex_harness_m11:_c6_1":                    "928079ff1021436a15368d06fed2a2572f0fca57f60c65f55e2d4f8680c70d53",
+    "apex_harness_m11:_c6_2":                    "f14ff94bd8e2f2cdeffb461a021748ca6d0e2b8e0da5e9ea5a2418a606a20b29",
+    "apex_harness_m11:_c6_3":                    "77dbcb861c895a5bebe064f43e834ca83bfd3ebc3a4f616fadfa024499288f47",
     # Family B4, added 2026-08-13 with the backfill ledger. Helpers
     # `_b4_setup`, `_b4_eval` and `_b4_offer` are unpinned, same hole.
     "apex_harness_m11:_b4_1":                    "2753227be95902c911282fb76528ac329e72c108e97b83a12f12b9884d54ec86",

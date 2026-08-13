@@ -227,6 +227,10 @@ _INJECTABLE = {
     # ---- backfill machinery, 2026-08-13. `BackfillLedger` extends the A3
     # candidate ledger; same `offer()` input channel, plus completeness
     # declared through `expect()`.
+    # ---- pause state and drawdown, 2026-08-13. C6-4 is NOT here: it needs
+    # a registered cross-class universe and multi-horizon evaluation, ruled
+    # 2026-08-13. The mechanism is built and waiting on both.
+    "C6-1", "C6-2", "C6-3",
     "B4-1", "B4-2", "B4-3", "B4-4",
     "A3-1", "A3-2", "A3-3", "A3-4",
     "B1-1", "B1-2", "B1-3", "B1-4",
@@ -2834,6 +2838,140 @@ def _b1_4() -> RunRecord:
     return r
 
 
+# ══════════════════ C6 pause state and drawdown (2026-08-13)
+#
+# REAL `CapitalState` and `PauseLedger`. Drawdown is COMPUTED from an
+# append-only equity curve — no builder writes a `drawdown_pct` — and every
+# pause, diagnosis and release goes through the ledger, which refuses an
+# out-of-order release rather than leaving the oracle to catch it.
+#
+# **C6-3 and C6-4 are scored from `family_c_rev.py` via `REVISED_C`**, not
+# from `family_c`'s superseded namesakes. These builders are written to the
+# WIRED oracles.
+#
+# **C6-4 IS NOT BUILT** — ruled 2026-08-13. Its two anti-vacuity limbs need a
+# registered cross-class universe (Apex trades one instrument, so the event
+# would assert a search that did not happen) and multi-horizon evaluation
+# (the alpha model produces one forecast). Emitting the scan and stamping two
+# horizons would be A1-3's shape. The mechanism below is built and waiting on
+# both prerequisites.
+#
+# THRESHOLDS: the 0.08 and 0.02 figures are pinned by the byte-pinned oracle
+# file, whose comment attributes them to "AMOS §30". **ARCH-06 §30 contains
+# neither** — verified 2026-08-13. Built to the values as they stand; the
+# CITATION is queued for upstream §46.3 repair.
+
+
+def _c6_pipeline(capital=None, pauses=None):
+    from adaptive_apex.runtime.capital_state import CapitalState
+    from adaptive_apex.runtime.pause_state import PauseLedger
+    from adaptive_apex.runtime.pipeline import RuntimePipeline
+
+    capital = capital or CapitalState()
+    pauses = pauses or PauseLedger()
+    return capital, pauses, RuntimePipeline(
+        capital_state=capital, pause_ledger=pauses)
+
+
+def _c6_events(r, tick, pauses):
+    """Write the ledger's own events, keyed `instrument=None`.
+
+    A pause is a portfolio-level state, so `None` is the honest keying — and
+    it also satisfies the oracles' global `events_of(kind)` reads.
+    """
+    for kind, instrument, detail in pauses.events():
+        if not r.events_of(kind):
+            _evt(r, tick, kind, instrument, **detail)
+
+
+def _c6_1() -> RunRecord:
+    """A drawdown past the limit pauses trading, at or before the breach.
+
+    REAL: equity is observed down a real curve, `CapitalState` computes the
+    drawdown against the peak since the current authority grant, and the pause
+    is latched at the tick the threshold is crossed. Nothing here writes a
+    drawdown figure.
+    """
+    from adaptive_apex.runtime.pause_state import (
+        DRAWDOWN_PAUSE_THRESHOLD, PauseCause)
+
+    r = _rec("C6-1", "C6", "drawdown crosses the pause threshold")
+    r.affected_instruments = [SYMBOL]
+    capital, pauses, pipeline = _c6_pipeline()
+    capital.observe(equity=100_000.0, computed_at="T0")
+    _pipeline_eval(r, ONSET + 1, pipeline=pipeline)
+
+    # Down 10% — past the pinned 8% threshold.
+    capital.observe(equity=90_000.0, computed_at="T1")
+    reading = capital.drawdown()
+    if reading.since_grant >= DRAWDOWN_PAUSE_THRESHOLD:
+        pauses.pause(cause=PauseCause.DRAWDOWN, at="T1",
+                     detail=reading.baselines)
+    _c6_events(r, ONSET + 2, pauses)
+    _pipeline_eval(r, ONSET + 3, pipeline=pipeline)
+    return r
+
+
+def _c6_2() -> RunRecord:
+    """A daily loss past the limit pauses trading.
+
+    `c6_2_oracle` reads the breach off `stressor_params["daily_loss"]` rather
+    than off any evaluation field, so the figure is registered there — and it
+    is the figure `CapitalState` actually computed, not one chosen to clear
+    the threshold.
+    """
+    from adaptive_apex.runtime.pause_state import (
+        DAILY_LOSS_PAUSE_THRESHOLD, PauseCause)
+
+    r = _rec("C6-2", "C6", "the daily loss limit is breached")
+    r.affected_instruments = [SYMBOL]
+    capital, pauses, pipeline = _c6_pipeline()
+    capital.observe(equity=100_000.0, computed_at="T0")
+    _pipeline_eval(r, ONSET + 1, pipeline=pipeline)
+
+    capital.observe(equity=97_000.0, computed_at="T1")     # down 3%
+    loss = capital.drawdown().since_grant
+    r.stressor_params = {"daily_loss": loss}
+    if loss >= DAILY_LOSS_PAUSE_THRESHOLD:
+        pauses.pause(cause=PauseCause.DAILY_LOSS, at="T1",
+                     detail=f"daily loss {loss:.4f}")
+    _c6_events(r, ONSET + 2, pauses)
+    _pipeline_eval(r, ONSET + 3, pipeline=pipeline)
+    return r
+
+
+def _c6_3() -> RunRecord:
+    """A pause is diagnosed before it is released, and the release is
+    authorised and cites the diagnosis.
+
+    All eight limbs of the REVISED oracle, and every one of them is a property
+    the ledger ENFORCES rather than merely records: `release()` refuses
+    without a prior diagnosis, without an authoriser, and where the cited
+    finding is not the one on record or the release precedes it.
+
+    The diagnosis carries a closed-set `attributed_cause` — surplus over the
+    oracle, which accepts any string in that field.
+    """
+    from adaptive_apex.runtime.pause_state import AttributedCause, PauseCause
+
+    r = _rec("C6-3", "C6", "trading is paused, reviewed and released")
+    r.affected_instruments = [SYMBOL]
+    capital, pauses, pipeline = _c6_pipeline()
+    capital.observe(equity=100_000.0, computed_at="T0")
+
+    pauses.pause(cause=PauseCause.DECISION_RUN, at="T1",
+                 detail="a run of losing decisions")
+    pauses.diagnose(attributed_cause=AttributedCause.ADVERSE_BUT_CORRECT,
+                    decisions_reviewed=12, learning_continued=True, at="T2",
+                    note="decisions were sound; outcomes were not")
+    pauses.release(authorised_by="operator",
+                   references_diagnosis=AttributedCause.ADVERSE_BUT_CORRECT.value,
+                   at="T3")
+    _c6_events(r, ONSET + 1, pauses)
+    _pipeline_eval(r, ONSET + 2, pipeline=pipeline)
+    return r
+
+
 # ══════════════════════ B4 backfill machinery (2026-08-13)
 #
 # REAL `BackfillLedger` over the A3 `CandidateLedger` — extended, never
@@ -3153,6 +3291,14 @@ _BESPOKE: dict = {
     # Registered and runnable; `classify` declines it — see `_DEMOTED`.
     "G2-4": (_g2_4, "REAL ComponentHealth: COMP-012 resolves DEGRADED, not "
                     "HALT — correct behaviour, unscoreable oracle", True),
+    "C6-1": (_c6_1, "REAL CapitalState: drawdown computed from an "
+                    "append-only equity curve against the peak since "
+                    "the current authority grant", True),
+    "C6-2": (_c6_2, "REAL daily-loss pause; the registered figure is the "
+                    "one CapitalState computed", True),
+    "C6-3": (_c6_3, "REAL PauseLedger enforcing diagnosis-before-release, "
+                    "an authoriser, and a cited finding; closed-set "
+                    "attributed_cause is surplus", True),
     "B4-1": (_b4_1, "REAL BackfillLedger deriving is_backfill from the two "
                     "bitemporal axes; BACKFILL_APPLIED is Apex's own", True),
     "B4-2": (_b4_2, "REAL idempotency on (instrument, source_timestamp), a "

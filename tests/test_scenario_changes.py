@@ -170,7 +170,8 @@ def test_the_pin_covers_every_builder_it_claims_to():
     # arrival, same commit-unit.
     # 86 -> 90 on 2026-08-13: the four A3 builders.
     # 90 -> 94 on 2026-08-13: the four B4 builders.
-    assert len(BUILDER_PIN) == 94
+    # 94 -> 97 on 2026-08-13: three C6 builders (C6-4 not built).
+    assert len(BUILDER_PIN) == 97
     assert all(":" in s for s in BUILDER_PIN)
 
 

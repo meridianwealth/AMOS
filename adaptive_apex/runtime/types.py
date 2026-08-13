@@ -266,3 +266,30 @@ class PipelineResult:
     #: time. Empty where nothing was declared expected — which reads as "no
     #: completeness claim", not as "complete".
     backfill_missing: tuple[str, ...] = ()
+
+    # ────────────────── CAPITAL STATE AND PAUSE (family C6, 2026-08-13)
+    #
+    # WHAT WAS MISSING. Nothing accumulated exposure or computed drawdown —
+    # no equity curve, no peak, no baseline — and there was no pause: the kill
+    # switch and the reconciliation latch carry no cause, no diagnosis and no
+    # authorised release. See `runtime/capital_state.py`, `runtime/pause_state.py`.
+
+    #: Peak-to-current since the CURRENT AUTHORITY GRANT. The trigger measure,
+    #: ruled 2026-08-13.
+    drawdown_pct: float | None = None
+
+    #: Peak-to-current since INCEPTION, which never resets. Recorded alongside
+    #: the trigger so an authority re-grant cannot zero the measure while the
+    #: capital is still down — the laundering hazard the baseline ruling
+    #: closed. No C6 oracle reads it.
+    drawdown_since_inception: float | None = None
+
+    #: Committed capital over equity. NOMINAL — it sums positions and knows
+    #: nothing about correlation. §21 v1.6 asks for the effective measure;
+    #: `effective_exposure` returns None until something can supply a
+    #: correlation, rather than silently substituting this one.
+    exposure_fraction: float | None = None
+    effective_exposure: float | None = None
+
+    #: `PAUSED:<cause>:<stage>` while a pause stands unreleased, else None.
+    pause_state: str | None = None

@@ -9,6 +9,8 @@ from adaptive_apex.runtime.ambiguity import (
     AmbiguityLedger,
     AmbiguityReason,
 )
+from adaptive_apex.runtime.capital_state import CapitalState
+from adaptive_apex.runtime.pause_state import PauseLedger
 from adaptive_apex.runtime.source_health import SourceHealth
 from adaptive_apex.runtime.execution_token import (
     ExecutionTokenRegistry,
@@ -51,6 +53,8 @@ class LiveBot:
         current_exposure: float = 0.0,
         source_health=None,
         ambiguity=None,
+        capital_state=None,
+        pause_ledger=None,
     ):
         self.adapter = adapter
 
@@ -64,9 +68,17 @@ class LiveBot:
         # feeds keeps reporting `None`, which is true. See `pipeline.py`.
         self.source_health = source_health or SourceHealth()
         self.ambiguity = ambiguity or AmbiguityLedger()
+        # Family C6, 2026-08-13. Owned here for the reason the journal and
+        # the ambiguity ledger record: the owner is whoever owns the process
+        # lifetime, and a pause that dies with the process is lifted by a
+        # crash — the failure it exists to prevent.
+        self.capital_state = capital_state or CapitalState()
+        self.pause_ledger = pause_ledger or PauseLedger()
 
         self.pipeline = pipeline or RuntimePipeline(
-            source_health=self.source_health, ambiguity=self.ambiguity)
+            source_health=self.source_health, ambiguity=self.ambiguity,
+            capital_state=self.capital_state,
+            pause_ledger=self.pause_ledger)
         self.order_router = order_router or LiveOrderRouter()
         self.live_risk = live_risk or LiveRiskManager()
         self.order_book = order_book or LiveOrderBook()
@@ -267,7 +279,7 @@ class LiveBot:
         risk = self.live_risk.pre_submit_check(
             requested_quantity=self.quantity,
             open_order_count=len(self.order_book.open_orders()),
-            daily_realized_pnl_quote=0.0,
+            daily_realized_pnl_quote=self._realised_daily_pnl_quote(),
             has_open_position=self.position_book.has_open_position(symbol),
         )
 
@@ -623,6 +635,24 @@ class LiveBot:
 
         return result
 
+    def _realised_daily_pnl_quote(self) -> float:
+        """Realised P&L for the day, in quote currency.
+
+        GAP 3, wired 2026-08-13. This was hard-coded `0.0`, so
+        `LiveRiskManager`'s daily-loss limb could never fire in production —
+        the one loss control Apex had was fed a constant.
+
+        **This is wiring, not mechanism**, and the units question it exposes
+        is settled elsewhere: `max_daily_loss_quote` is a flat quote amount
+        while C6-2's threshold is a FRACTION, so the two are not comparable
+        quantities. Ruled 2026-08-13: `PauseLedger` owns the fractional
+        threshold and the latch; this stays a per-order quote backstop, now
+        fed a real number. Different granularity, both fail closed, neither
+        overrides the other.
+        """
+        return float(self.lifecycle.position.metadata.get(
+            "realised_pnl_quote", 0.0) or 0.0)
+
     def _adapter_is_unhealthy(self) -> bool:
         if hasattr(self.adapter, "is_healthy"):
             return not bool(getattr(self.adapter, "is_healthy"))
@@ -749,6 +779,9 @@ class LiveBot:
             # it exists for, and a bespoke store would be a second
             # persistence mechanism for one question.
             "ambiguity": self.ambiguity.snapshot(),
+            # Family C6. A pause held only in memory is lifted by a crash.
+            "capital_state": self.capital_state.snapshot(),
+            "pause_ledger": self.pause_ledger.snapshot(),
         }
 
 
@@ -799,6 +832,9 @@ class LiveBot:
         # assumption -- "it probably did not happen" -- that the ledger
         # exists to refuse.
         self.ambiguity = AmbiguityLedger.restore(state.get("ambiguity"))
+        # An active pause stays active across a restart.
+        self.capital_state = CapitalState.restore(state.get("capital_state"))
+        self.pause_ledger = PauseLedger.restore(state.get("pause_ledger"))
         if self.ambiguity.blocking:
             self.reconciliation_required = True
 
