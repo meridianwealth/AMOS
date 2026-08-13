@@ -159,7 +159,16 @@ def test_the_pin_matches_the_tree_and_the_declared_tuple_is_empty():
 
 
 def test_the_pin_covers_every_builder_it_claims_to():
-    assert len(BUILDER_PIN) == 78
+    # 78 -> 82 on 2026-08-13: the four G3 builders landed with the
+    # configuration-identity build and were pinned in the same commit.
+    #
+    # "claims to" is doing real work in this name. The pin is generated from
+    # the builder registries, so a NEW builder is not forced into it by
+    # anything — this count is what makes an unpinned addition visible, and
+    # only because it is asserted rather than derived.
+    # 82 -> 86 on 2026-08-13: the four B1 builders, pinned with their
+    # arrival, same commit-unit.
+    assert len(BUILDER_PIN) == 86
     assert all(":" in s for s in BUILDER_PIN)
 
 

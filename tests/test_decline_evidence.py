@@ -339,13 +339,31 @@ def test_the_unclassified_backlog_only_falls():
     test exists so the number cannot drift without one being asked.
 
     A rise is always wrong: it means a decline that once carried a route lost
-    it, or a new decline was added with no judgement made."""
+    it, or a new decline was added with no judgement made.
+
+    **RE-PINNED 79 -> 75 on 2026-08-13** (Milestone 14, family G3). The four
+    that left are G3-1..4, and they left the LEGITIMATE way: the mechanism
+    they were declined for absent — configuration identity on a decision —
+    was built (`runtime/config_resolution.py`), they were added to
+    `_INJECTABLE`, and they are now SCORED rather than declined. A scenario
+    that is scored produces no decline at all, so it cannot be in this
+    backlog under any route.
+
+    Not reclassification: no route was assigned to any of the four, and
+    `classify` returns RUN for each. *Provenance: derived from data — counted
+    by importing `classify`, 2026-08-13.*
+
+    **RE-PINNED AGAIN 75 -> 71 the same day**, and by the same route: B1-1..B1-4
+    left the backlog because `runtime/ambiguity.py` built the mechanism they
+    were declined for and they are now SCORED. No route was assigned to any
+    of the four; `classify` returns RUN. *Provenance: derived from data —
+    counted by importing `classify`, 2026-08-13.*"""
     unclassified = [sid for sid, ev in _declines() if not ev.is_classified]
-    assert len(unclassified) <= 79, (
-        f"the unclassified backlog ROSE to {len(unclassified)} from 79. A "
+    assert len(unclassified) <= 71, (
+        f"the unclassified backlog ROSE to {len(unclassified)} from 71. A "
         "decline that once carried a route has lost it, or a new decline was "
         "added unclassified:\n  " + "\n  ".join(sorted(unclassified)))
-    if len(unclassified) < 79:
+    if len(unclassified) < 71:
         pytest.fail(
             f"the backlog fell to {len(unclassified)} — good, if each one was "
             "filled in rather than reclassified. Re-pin this test at the new "

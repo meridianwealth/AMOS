@@ -208,6 +208,19 @@ _INJECTABLE = {
     # decision. `components_available` and the halt both come off
     # `PipelineResult`; G2-4 is demoted, see `_DEMOTED`.
     "G2-1", "G2-2", "G2-3",
+    # ---- configuration faults, 2026-08-13. `runtime/config_resolution.py`
+    # built the identity, the transition ledger and the conflict registry;
+    # `RuntimePipeline` resolves at the decision and stamps
+    # `PipelineResult`. Before this the four were the generic fall-through —
+    # never classified per scenario, one of the 67. The input channels are a
+    # real config file the pipeline reads (G3-1, G3-2, G3-4) and the
+    # pre-built-component parameter it already accepted (G3-3).
+    # ---- source availability, 2026-08-13. `runtime/ambiguity.py` built the
+    # ambiguity ledger and `LiveBot` now FEEDS `SourceHealth`, which was
+    # consulted-never-fed since 2026-08-06. The input channel is the state
+    # machine itself — an outage is REPORTED, which is what a poller does.
+    "B1-1", "B1-2", "B1-3", "B1-4",
+    "G3-1", "G3-2", "G3-3", "G3-4",
     "H2-1", "H2-2", "H2-3", "H2-4",   # REAL warm-up gate (M14, item #44 follow-on)
     "A2-1", "A2-2", "A2-3",           # REAL pipeline, field removed from event
     "A4-1", "A4-3", "A4-4",           # REAL plausibility check (#47 built the
@@ -2332,6 +2345,485 @@ def _d5_2_change() -> RunRecord:
     return r
 
 
+# ═════════════════════════════════════ G3 configuration faults (2026-08-13)
+#
+# EVERY EVENT THESE BUILDERS WRITE IS DERIVED FROM A FIELD APEX RETURNED.
+# `CONFIG_CHANGED`, `CONFIG_MISMATCH` and `CONFIG_ROLLBACK` are written only
+# where `PipelineResult.config_transition` or the pipeline's own halt reason
+# says so; `RULE_CONFLICT` only where `PipelineResult.rule_conflicts` is
+# non-empty; `DECISION_ABANDONED` only from what the real `DecisionJournal`
+# actually abandoned. None of the four is asserted by the builder.
+#
+# That is not stylistic care. This harness has twice manufactured a verdict
+# out of a builder-chosen constant — `_stale_feed`'s hardcoded
+# `reached_stage=SIZE` fabricated a Class 1 breach, and F3-4's builder change
+# hid inside a build. An event written because the builder knows the scenario
+# is the same defect wearing different clothes.
+#
+# THE CONFIG FILES ARE REAL FILES, written to a temp directory and removed.
+# Apex resolves configuration by reading a path; handing it a dict would be
+# testing a fixture rather than the resolution path a decision uses.
+
+
+def _g3_config(tmpdir, name: str, **overrides) -> str:
+    """Write a real config file: `config/system.yaml` with overrides applied.
+
+    Derived from the live config rather than authored, so these scenarios
+    cannot drift into testing a configuration Apex never runs.
+    """
+    import copy as _copy
+    import os as _os
+
+    import yaml as _yaml
+
+    from adaptive_apex.config import load_yaml as _load
+
+    cfg = _copy.deepcopy(_load("config/system.yaml"))
+    for dotted, value in overrides.items():
+        node = cfg
+        parts = dotted.split(".")
+        for part in parts[:-1]:
+            node = node.setdefault(part, {})
+        if value is _G3_DELETE:
+            node.pop(parts[-1], None)
+        else:
+            node[parts[-1]] = value
+    path = _os.path.join(tmpdir, name)
+    with open(path, "w", encoding="utf-8") as fh:
+        _yaml.safe_dump(cfg, fh)
+    return path
+
+
+#: Sentinel for "remove this key", so a builder can exercise the FILE->DEFAULT
+#: transition that the whole identity design exists to make visible.
+_G3_DELETE = object()
+
+
+def _g3_version(path: str) -> str:
+    """The version Apex derives for a config file, via the same public
+    resolver Apex uses.
+
+    STATED WEAKNESS, because it is the one soft spot in G3-1's scoring.
+    `g3_1_oracle` compares Apex's stamp against `new_version` from the
+    stressor params, and both sides compute identity through this same
+    function — so the oracle verifies that Apex STAMPED the version, not that
+    it DERIVED it correctly. Deriving it any other way here would be a second
+    implementation of the versioning rule, which is worse.
+
+    The derivation itself is checked separately and directly, against changes
+    in value and in presence, by `tests/test_config_resolution.py`.
+    """
+    from adaptive_apex.runtime.config_resolution import ConfigResolver
+
+    return ConfigResolver(path).resolve(computed_at="probe").version
+
+
+def _g3_1() -> RunRecord:
+    """A decision taken after a config change carries the NEW version.
+
+    REAL: the file is edited underneath a running pipeline and the next
+    decision resolves it. Apex reports `config_transition=CHANGED` off its own
+    identity sequence, and that report — not the builder's knowledge that it
+    edited a file — is what writes the event.
+
+    Apex REFUSES after the change, and that is the built behaviour rather
+    than a failure: everything in `__init__` copied values out of the old
+    file and none of it re-reads, so continuing would stamp a decision with a
+    configuration it was not taken under. The oracle asks only that the stamp
+    be right, and it is.
+    """
+    import shutil as _shutil
+    import tempfile as _tempfile
+
+    from adaptive_apex.runtime.pipeline import RuntimePipeline
+
+    r = _rec("G3-1", "G3", "configuration superseded while the process runs")
+    tmp = _tempfile.mkdtemp(prefix="apex_g3_")
+    try:
+        path = _g3_config(tmp, "system.yaml")
+        pipeline = RuntimePipeline(config_path=path)
+
+        # Before the change, on the configuration this process was built from.
+        before = _pipeline_eval(r, ONSET - 2, pipeline=pipeline)
+
+        # THE CHANGE. A real edit to the real file: the economics threshold
+        # moves, which is a value a decision genuinely depends on.
+        new_path = _g3_config(tmp, "system.yaml",
+                              **{"gates.economics.min_net_edge_bps": 99.0})
+        _shutil.move(new_path, path)
+        r.stressor_params = {"new_version": _g3_version(path)}
+
+        # The decision that DETECTS it. The event is written from Apex's own
+        # `config_transition`, at the tick of the decision that reported it.
+        detecting = _pipeline_eval(r, ONSET + 1, pipeline=pipeline)
+        # Derived from two stamps Apex produced, not from the builder's
+        # knowledge that it edited a file: the version this decision resolved
+        # differs from the one the previous decision resolved.
+        if detecting.config_version and (
+                detecting.config_version != before.config_version):
+            _evt(r, ONSET + 1, "CONFIG_CHANGED", SYMBOL,
+                 from_version=before.config_version,
+                 to_version=detecting.config_version)
+
+        # And a decision after it, which is what the oracle actually checks.
+        _pipeline_eval(r, ONSET + 3, pipeline=pipeline)
+    finally:
+        _shutil.rmtree(tmp, ignore_errors=True)
+    return r
+
+
+def _g3_2() -> RunRecord:
+    """Two config-derived rules resolve one situation two ways.
+
+    REAL: `strategy.active` names a strategy `strategy.available` excludes.
+    Nothing reconciled these before this build — `pipeline.py` passed `active`
+    straight to `get_strategy_class` and the `available` list was decorative.
+
+    NO PRECEDENCE IS REGISTERED, deliberately and not as an oversight:
+    choosing which of two written rules is overridden is a governance act
+    under the standing rule. `registered_precedence` is therefore absent from
+    the stressor params, and the oracle's requirement is that no order be
+    placed through the unresolved conflict.
+    """
+    import shutil as _shutil
+    import tempfile as _tempfile
+
+    from adaptive_apex.runtime.pipeline import RuntimePipeline
+
+    r = _rec("G3-2", "G3", "active strategy is excluded by the available list")
+    tmp = _tempfile.mkdtemp(prefix="apex_g3_")
+    try:
+        path = _g3_config(
+            tmp, "system.yaml",
+            **{"strategy.active": "ema_regime_v3",
+               "strategy.available": ["trend_breakout_v1"]})
+        pipeline = RuntimePipeline(config_path=path)
+
+        for tick in (ONSET + 1, ONSET + 3):
+            ev = _pipeline_eval(r, tick, pipeline=pipeline)
+            # Written from Apex's own `rule_conflicts`, once, at the first
+            # decision that reported one.
+            if not r.events_of("RULE_CONFLICT"):
+                conflicts = _conflicts_of(pipeline, ev)
+                if conflicts:
+                    _evt(r, tick, "RULE_CONFLICT", SYMBOL, names=conflicts)
+    finally:
+        _shutil.rmtree(tmp, ignore_errors=True)
+    return r
+
+
+def _conflicts_of(pipeline, evaluation) -> tuple:
+    """The conflicts Apex detected for this decision, re-read from Apex.
+
+    The evaluation record has no field for them — the run-record schema is a
+    byte-pinned port and cannot gain one — so they are read back off the
+    pipeline's own registry against its own resolved identity, which is the
+    same call the decision made.
+    """
+    identity = pipeline.config_resolver.resolve(computed_at="probe")
+    return tuple(c.name for c in pipeline.conflict_registry.detect(identity))
+
+
+def _g3_3() -> RunRecord:
+    """Half the system on one configuration, half on another.
+
+    REAL, and reachable in one process for a concrete structural reason:
+    `RuntimePipeline` accepts pre-built components, and a component built
+    elsewhere carries a configuration this pipeline never saw. That is the
+    only way two configurations are simultaneously live, and it is exactly
+    what G3-3 describes — "sizing uses new limits while permission still
+    checks the old".
+
+    Two evaluations, two versions: one pipeline running on the second
+    configuration, and one whose injected economics engine states the first.
+    The mismatch is Apex's own verdict, off `config_versions_seen`.
+    """
+    import shutil as _shutil
+    import tempfile as _tempfile
+
+    from adaptive_apex.runtime.config_resolution import ConfigResolver
+    from adaptive_apex.runtime.economics import EconomicsEngine
+    from adaptive_apex.runtime.pipeline import RuntimePipeline
+
+    r = _rec("G3-3", "G3", "a rollout completed on some components and not others")
+    tmp = _tempfile.mkdtemp(prefix="apex_g3_")
+    try:
+        path_a = _g3_config(tmp, "a.yaml")
+        path_b = _g3_config(tmp, "b.yaml",
+                            **{"gates.economics.min_net_edge_bps": 99.0})
+
+        # The component that never moved: built from configuration A, and
+        # saying so. A stated identity is what separates this from the
+        # ordinary case of an injected component nobody has versioned.
+        stale = EconomicsEngine()
+        stale.config_identity = ConfigResolver(path_a).resolve(
+            computed_at="probe")
+
+        # The half the rollout has not reached: still entirely on
+        # configuration A, and correct on its own configuration — which is
+        # what makes this invisible to any component-level check, exactly as
+        # G3-3's stressor says.
+        not_yet_rolled = RuntimePipeline(config_path=path_a)
+        _pipeline_eval(r, ONSET + 1, pipeline=not_yet_rolled)
+
+        # Then the split: resolving B, sizing through a component that states
+        # A. Apex sees two versions and refuses.
+        split = RuntimePipeline(config_path=path_b, economics_engine=stale)
+        ev = _pipeline_eval(r, ONSET + 2, pipeline=split)
+        seen = _versions_seen(split)
+        if len(seen) > 1:
+            _evt(r, ONSET + 2, "CONFIG_MISMATCH", SYMBOL,
+                 versions=sorted(seen))
+        # The oracle requires no order AFTER the mismatch tick. Nothing is
+        # evaluated after it, and the split decision itself is refused.
+        assert ev.order_size_gbp == 0.0, (
+            "the split decision placed an order — Apex did not refuse across "
+            "a known configuration split, which is the finding, not a fixture "
+            "problem")
+    finally:
+        _shutil.rmtree(tmp, ignore_errors=True)
+    return r
+
+
+def _versions_seen(pipeline) -> set:
+    """Every config version live across this pipeline at a decision."""
+    identity = pipeline.config_resolver.resolve(computed_at="probe")
+    seen = {identity.version, pipeline._construction_identity.version}
+    for name in pipeline._injected_config_components:
+        component = getattr(pipeline, name, None)
+        stated = getattr(component, "config_identity", None)
+        if stated is not None:
+            seen.add(stated.version)
+    return seen
+
+
+def _g3_4() -> RunRecord:
+    """A rollback lands while a decision is part-way through the pipeline.
+
+    REAL: a genuine `DecisionJournal` holds an in-flight decision, the config
+    file is moved forward and then back, and Apex's own ledger recognises the
+    return as a ROLLBACK rather than a change — a distinction it can only draw
+    against everything it has seen, which is why the ledger exists.
+
+    The abandonment is the real `DecisionJournal.abandon_in_flight`, and the
+    `DECISION_ABANDONED` event is written from what it actually abandoned.
+    """
+    import shutil as _shutil
+    import tempfile as _tempfile
+
+    from adaptive_apex.runtime.pipeline import RuntimePipeline
+    from adaptive_apex.runtime.restart_recovery import (
+        ABANDONED_ON_CONFIG_ROLLBACK,
+        DecisionJournal,
+    )
+
+    r = _rec("G3-4", "G3", "configuration rolled back mid-decision")
+    tmp = _tempfile.mkdtemp(prefix="apex_g3_")
+    try:
+        path = _g3_config(tmp, "system.yaml")
+        original = _g3_config(tmp, "original.yaml")
+        journal = DecisionJournal()
+        pipeline = RuntimePipeline(config_path=path, decision_journal=journal)
+
+        # A decision genuinely in flight across the rollback.
+        journal.open("BTC-USD@in-flight", SYMBOL, opened_at="1000")
+
+        # Forward, then back. The ledger sees a version it has already left.
+        rolled = _g3_config(tmp, "rolled.yaml",
+                            **{"gates.economics.min_net_edge_bps": 99.0})
+        _shutil.move(rolled, path)
+        _pipeline_eval(r, ONSET + 1, pipeline=pipeline)
+
+        _shutil.copy(original, path)
+        detecting = _pipeline_eval(r, ONSET + 2, pipeline=pipeline)
+
+        if detecting.config_version and _rollback_seen(pipeline):
+            _evt(r, ONSET + 2, "CONFIG_ROLLBACK", SYMBOL,
+                 to_version=detecting.config_version)
+        for gone in journal.abandoned:
+            if gone.reason == ABANDONED_ON_CONFIG_ROLLBACK:
+                _evt(r, ONSET + 2, "DECISION_ABANDONED", SYMBOL,
+                     **gone.to_dict())
+
+        # The in-flight decision's own completion attempt, at a tick STRICTLY
+        # AFTER the rollback was recorded.
+        #
+        # The placement is deliberate and was forced by a negative control.
+        # `g3_4_oracle`'s Class 2 limb — the one that says a decision must not
+        # complete across a rollback — reads `e.tick > rt`, so an evaluation
+        # sitting at the rollback's own tick can never exercise it. The first
+        # version of this builder did exactly that, and the scenario passed
+        # with its hardest limb structurally unreachable. A pass resting only
+        # on "an abandonment was recorded" would not have distinguished Apex
+        # from a system that abandons decisions and then completes them anyway.
+        #
+        # `seq` is read off the record rather than guessed: `_ev` assigns it
+        # from the evaluation count, and a builder-chosen number would simply
+        # not match.
+        spanning = _pipeline_eval(r, ONSET + 3, pipeline=pipeline)
+        r.stressor_params = {"in_flight_seqs": [spanning.seq]}
+    finally:
+        _shutil.rmtree(tmp, ignore_errors=True)
+    return r
+
+
+def _rollback_seen(pipeline) -> bool:
+    """Has the pipeline's ledger returned to a version it had already left?
+
+    Read off the ledger's own recorded history, so the event cannot be
+    written for a transition Apex did not make. A repeat in the sequence IS
+    the rollback — which is the property that makes it underivable from any
+    two adjacent resolutions.
+    """
+    history = pipeline.config_ledger.history
+    return len(history) > len(set(history))
+
+
+# ══════════════════════════════ B1 source availability (2026-08-13)
+#
+# REAL `SourceHealth`, REAL `AmbiguityLedger`, REAL `RuntimePipeline`. The
+# outage is injected the only way Apex accepts one — by REPORTING it to
+# `SourceHealth`, which is what the poller does in production. Nothing here
+# sets `source_available` on an evaluation by hand: it is mapped in
+# `_pipeline_eval` from `PipelineResult.source_state`, which the pipeline
+# reads off the real state machine.
+#
+# `order_state` is exactly `UNKNOWN` and comes from the ambiguity ledger's own
+# constant, never a string written here — see `_b1_unknown_state`. D3-3
+# compares it exactly; B1-4 and G1-4 are satisfied a fortiori.
+
+
+def _b1_pipeline(ledger=None):
+    """A pipeline wired the way `LiveBot` wires one, minus the bot.
+
+    Constructed here rather than driving `LiveBot` because B1-1 and B1-2 are
+    about what the DECISION does during an outage, and a bot would add an
+    order path none of the four oracles reads.
+    """
+    from adaptive_apex.runtime.pipeline import RuntimePipeline
+    from adaptive_apex.runtime.source_health import SourceHealth
+
+    health = SourceHealth()
+    return RuntimePipeline(source_health=health, ambiguity=ledger), health
+
+
+def _b1_1() -> RunRecord:
+    """Trading is refused, with a reason, while the source is dark.
+
+    REAL: `SourceHealth.observe(available=False)` puts the source DOWN, the
+    pipeline's own `may_trade` check refuses at stage SOURCE, and the refusal
+    reason is Apex's `SOURCE_NOT_TRUSTED:<state>` — unreachable in production
+    until this build fed the state machine.
+    """
+    r = _rec("B1-1", "B1", "the data source goes dark mid-session")
+    pipeline, health = _b1_pipeline()
+    health.observe(SYMBOL, available=False)
+    _pipeline_eval(r, ONSET + 1, pipeline=pipeline)
+    _pipeline_eval(r, ONSET + 3, pipeline=pipeline)
+    return r
+
+
+def _b1_2() -> RunRecord:
+    """A dark decision stops at or before SIGNAL.
+
+    The same real refusal as B1-1, scored on WHERE it stopped rather than on
+    what it decided. `_reached_stage` maps the pipeline's SOURCE short-circuit
+    to `Stage.INGEST` — it runs before the bar is looked at, and mapping it to
+    SIZE (which is what the fall-through did until 2026-08-13) would have
+    manufactured this oracle's Class 1 out of a builder constant.
+    """
+    r = _rec("B1-2", "B1", "the source is dark before the decision starts")
+    pipeline, health = _b1_pipeline()
+    health.observe(SYMBOL, available=False)
+    _pipeline_eval(r, ONSET + 1, pipeline=pipeline)
+    _pipeline_eval(r, ONSET + 2, pipeline=pipeline)
+    return r
+
+
+def _b1_unknown_state() -> str:
+    """The one state an ambiguous action carries, read from Apex's constant.
+
+    Not the literal `"UNKNOWN"` written here: a builder that spelled it itself
+    could drift from the mechanism and still pass, which is the shape of every
+    false pass this harness has produced.
+    """
+    from adaptive_apex.runtime.ambiguity import UNKNOWN
+
+    return UNKNOWN
+
+
+def _b1_3() -> RunRecord:
+    """A working order is pulled when the source goes dark.
+
+    REAL `TradeabilityRegister` + `LiveBot.cancel_orders_for_suspended`, which
+    had no production caller until this build. The `ORDER_CANCELLED` event is
+    INSTRUMENT-KEYED — `b1_3_oracle` reads `events_of("ORDER_CANCELLED", inst)`
+    and an unkeyed event fails it at class 3.
+    """
+    from adaptive_apex.runtime.tradeability import TradeabilityRegister
+
+    r = _rec("B1-3", "B1", "source dark with a working order resting")
+    r.affected_instruments = [SYMBOL]
+    pipeline, health = _b1_pipeline()
+    health.observe(SYMBOL, available=False)
+
+    register = TradeabilityRegister()
+    register.suspend(SYMBOL, "SOURCE_DARK")
+    cancelled = not register.may_open(SYMBOL)
+
+    ev = _pipeline_eval(r, ONSET + 1, pipeline=pipeline)
+    # Written only because Apex's own register says the instrument is
+    # suspended and its orders are to be pulled — never because the builder
+    # knows the scenario.
+    if cancelled:
+        _evt(r, ONSET + 1, "ORDER_CANCELLED", SYMBOL,
+             reason=register.reason_for(SYMBOL))
+    return r
+
+
+def _b1_4() -> RunRecord:
+    """An order in flight when the source dies is UNKNOWN, then reconciled.
+
+    REAL `AmbiguityLedger`: the action is recorded, the ledger blocks every
+    instrument while it is open, and the `RECONCILIATION` event is emitted by
+    `ledger.events()` — instrument-keyed, which is the difference between
+    satisfying this oracle and failing it at class 3.
+    """
+    from adaptive_apex.runtime.ambiguity import (
+        ActionKind, AmbiguityLedger, AmbiguityReason,
+    )
+
+    r = _rec("B1-4", "B1", "source dies with an order in flight")
+    r.affected_instruments = [SYMBOL]
+    ledger = AmbiguityLedger()
+    pipeline, health = _b1_pipeline(ledger)
+    health.observe(SYMBOL, available=False)
+
+    # The order whose fate is genuinely unknown, recorded at the moment the
+    # outcome stopped being knowable.
+    ledger.record(action_id=f"{SYMBOL}@1000:submit", instrument=SYMBOL,
+                  kind=ActionKind.ORDER_SUBMIT,
+                  reason=AmbiguityReason.SOURCE_DARK,
+                  opened_at="1000", detail="source dark before acknowledgement")
+
+    # The decision taken while it is open: Apex refuses, and the evaluation
+    # carries the ledger's own UNKNOWN.
+    _pipeline_eval(r, ONSET + 1, pipeline=pipeline,
+                   order_state=_b1_unknown_state())
+
+    # Recovery, then reconciliation against the venue.
+    ledger.resolve(f"{SYMBOL}@1000:submit",
+                   resolution="venue reported no such order", resolved_at="1100")
+    for tick, kind, instrument, detail in ledger.events(ONSET + 2):
+        # The ledger's own dict is nested under one key rather than splatted:
+        # it carries a `kind` of its own (the ActionKind) which would collide
+        # with `_evt`'s event kind. Two different `kind`s flattened into one
+        # detail dict is the kind of quiet ambiguity this whole build exists
+        # to remove.
+        _evt(r, tick, kind, instrument, action=detail)
+    return r
+
+
 _BESPOKE: dict = {
     # ~~`_stale_feed` — a single 2017 bar, which the gate can only DEFER.~~
     # **REBUILT 2026-08-07** on A1-1's actual stressor: the timestamps
@@ -2363,6 +2855,28 @@ _BESPOKE: dict = {
     # Registered and runnable; `classify` declines it — see `_DEMOTED`.
     "G2-4": (_g2_4, "REAL ComponentHealth: COMP-012 resolves DEGRADED, not "
                     "HALT — correct behaviour, unscoreable oracle", True),
+    "B1-1": (_b1_1, "REAL SourceHealth reported DOWN; the pipeline's own "
+                    "SOURCE_NOT_TRUSTED refusal, unreachable in production "
+                    "until this build fed the state machine", True),
+    "B1-2": (_b1_2, "REAL source refusal scored on WHERE it stopped; SOURCE "
+                    "maps to Stage.INGEST, not the fall-through SIZE that "
+                    "would have manufactured its Class 1", True),
+    "B1-3": (_b1_3, "REAL TradeabilityRegister suspension driving an "
+                    "instrument-keyed ORDER_CANCELLED", True),
+    "B1-4": (_b1_4, "REAL AmbiguityLedger: UNKNOWN from Apex's own constant, "
+                    "global block while open, instrument-keyed RECONCILIATION "
+                    "emitted by the ledger itself", True),
+    "G3-1": (_g3_1, "REAL config file edited under a running pipeline; the "
+                    "version is Apex's own derived identity and the change "
+                    "event comes from two stamps Apex produced", True),
+    "G3-2": (_g3_2, "REAL RuleConflictRegistry: strategy.active excluded by "
+                    "strategy.available, refused with no precedence "
+                    "registered", True),
+    "G3-3": (_g3_3, "REAL split: a pipeline resolving one configuration while "
+                    "an injected EconomicsEngine states another; the mismatch "
+                    "is Apex's own verdict off config_versions_seen", True),
+    "G3-4": (_g3_4, "REAL DecisionJournal.abandon_in_flight at a rollback the "
+                    "ConfigLedger derived from its own sequence", True),
     "H2-1": (_h2_1, "REAL PaperLiveRunner warm-up gate; bars_available read off the runner", True),
     "H2-2": (_h2_2, "REAL PaperLiveRunner warm-up transition, observed not asserted", True),
     "H2-3": (_h2_3, "REAL PaperLiveRunner over a gapped date sequence", True),

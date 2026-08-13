@@ -124,6 +124,14 @@ _PHASE_RANK: dict[DecisionPhase, int] = {
 #: read it, and two spellings of one reason is R-002's shape in miniature.
 ABANDONED_ON_RESTART = "ABANDONED_ON_RESTART"
 
+#: The second reason a decision can be abandoned (family G3, 2026-08-13). A
+#: configuration rollback landing while a decision is part-way through the
+#: pipeline is the same hazard a restart is — a decision half-made under one
+#: set of rules and finished under another was made under neither — but it is
+#: NOT a restart, and recording it as one would claim a process died that did
+#: not. Two reasons, one abandonment mechanism.
+ABANDONED_ON_CONFIG_ROLLBACK = "ABANDONED_ON_CONFIG_ROLLBACK"
+
 #: Event kinds this module is the source of. Named here so a recorder cannot
 #: invent a fifth spelling of one of them.
 EVENT_RESTART = "RESTART"
@@ -316,6 +324,40 @@ class DecisionJournal:
     @property
     def abandoned(self) -> tuple[AbandonedDecision, ...]:
         return tuple(self._abandoned)
+
+    # --------------------------------------------- abandonment without a restart
+
+    def abandon_in_flight(self, reason: str) -> tuple[AbandonedDecision, ...]:
+        """Abandon everything in flight, in place, for a reason that is not a
+        restart. Returns what was abandoned; empty when nothing was in flight.
+
+        WHY THIS IS AN INSTANCE METHOD WHERE `restore` IS A CLASSMETHOD, since
+        that asymmetry looks like an oversight and is not. `restore` rebuilds
+        the journal because the process died and the object with it. A
+        configuration rollback kills no process: the journal is the same
+        object, held by the same owner, and returning a new one would leave
+        that owner holding the pre-rollback journal — the exact false pass
+        `ExecutionTokenRegistry.restore` is documented against in the M11
+        harness. So this one mutates, deliberately, and returns the
+        abandonments rather than a journal.
+
+        The phase recorded is the phase REACHED, as with a restart: the reason
+        tells an operator what happened, the phase tells them how much work it
+        cost and what state was half-built.
+        """
+        gone = tuple(
+            AbandonedDecision(
+                decision_id=entry.decision_id,
+                instrument=entry.instrument,
+                phase_reached=entry.phase,
+                opened_at=entry.opened_at,
+                reason=reason,
+            )
+            for entry in self._in_flight.values()
+        )
+        self._abandoned.extend(gone)
+        self._in_flight.clear()
+        return gone
 
     # ------------------------------------------------------- across a restart
 

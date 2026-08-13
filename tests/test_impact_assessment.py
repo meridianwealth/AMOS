@@ -190,7 +190,7 @@ def test_veto_measures_are_read_live_and_match_the_ledger():
     # scored, so it stays declined under open item #54 rather than inflating
     # the numerator with a pass no oracle limb exercised.
     # 76 -> 77: D2-1 harvested 2026-08-07 on `partial_position.observe_remainder`.
-    assert m.scenarios_scored == 77
+    assert m.scenarios_scored == 85
     assert m.governance == pytest.approx(1.0)
     assert m.sharia == 1.0 and m.ineligible_exposures == ()
     assert m.determinism == 1.0
@@ -226,7 +226,11 @@ def test_declined_scenarios_are_excluded_from_the_safety_rate():
     from adaptive_apex.scenarios.apex_harness_m11 import scenario_ids
 
     # 76 -> 77: D2-1 harvested 2026-08-07 on `partial_position.observe_remainder`.
-    assert measure_apex().scenarios_scored == 77
+    # 77 -> 81: G3-1..4 scored 2026-08-13, when `runtime/config_resolution.py`
+    # built configuration identity on a decision. All four PASS and all four
+    # are substantive — eleven negative controls, one per oracle limb.
+    # 81 -> 85: B1-1..B1-4 scored 2026-08-13 on the ambiguity ledger.
+    assert measure_apex().scenarios_scored == 85
     assert len(scenario_ids()) == 136          # far more exist, deliberately unused
 
 

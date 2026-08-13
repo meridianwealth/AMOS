@@ -17,9 +17,21 @@ from adaptive_apex.governance.authority import (
     position_from_config,
 )
 from adaptive_apex.runtime.component_health import ComponentHealth
+from adaptive_apex.runtime.ambiguity import AmbiguityLedger
+
+from adaptive_apex.runtime.config_resolution import (
+    ConfigLedger,
+    ConfigResolver,
+    ConfigTransition,
+    build_default_conflict_registry,
+    resolve_identity,
+)
 from adaptive_apex.runtime.data_integrity import DataIntegrityGate
 from adaptive_apex.runtime.economics import EconomicsEngine
-from adaptive_apex.runtime.restart_recovery import DecisionPhase
+from adaptive_apex.runtime.restart_recovery import (
+    ABANDONED_ON_CONFIG_ROLLBACK,
+    DecisionPhase,
+)
 from adaptive_apex.runtime.spread_monitor import implied_quoted_spread_bps
 from adaptive_apex.runtime.session_calendar import (
     build_default_session_calendar,
@@ -40,6 +52,14 @@ from adaptive_apex.config import (
 # path to thread through, so the entry leg is always a BUY. Revisit if
 # Milestone 13's strategy ever opens a short side.
 ENTRY_SIDE = "BUY"
+
+#: `computed_at` for the configuration resolved when a pipeline is CONSTRUCTED,
+#: as distinct from one resolved at a decision. A sentinel and not a timestamp
+#: because there is no decision here to date it against, and manufacturing one
+#: would mean reading a clock — which the determinism rule forbids on any path
+#: a decision depends on. It is not hashed into the version, so it cannot make
+#: two identical configurations look different. See `config_resolution`.
+_CONSTRUCTION = "at-construction"
 
 class RuntimePipeline:
     """
@@ -81,9 +101,12 @@ class RuntimePipeline:
         component_health=None,
         corporate_actions=None,
         source_health=None,
+        ambiguity=None,
         spread_monitor=None,
         fee_change_watch=None,
         tradeability=None,
+        config_resolver=None,
+        conflict_registry=None,
     ):
         cfg = load_yaml(config_path)
         econ_cfg = get_economics_config(cfg)
@@ -235,7 +258,35 @@ class RuntimePipeline:
         # reported to it by whoever polls the feed; a pipeline that marked a
         # source up merely because a bar arrived would be asserting the thing
         # it is supposed to be told.
+        # ~~DEFAULTED TO A REAL INSTANCE 2026-08-13.~~ **REVERTED THE SAME DAY,
+        # before landing.** The proposal called for defaulting this so the
+        # `SOURCE_NOT_TRUSTED` refusal below would stop being unreachable in
+        # production, and argued it was safe because an unobserved symbol
+        # resolves UP.
+        #
+        # `test_pipeline_wiring.py::test_a_pipeline_given_no_monitors_behaves_exactly_as_before`
+        # caught it, and it was right to. The argument was about `may_trade`;
+        # the defect was in `source_state`, which would have moved from `None`
+        # to `"UP"` on every result. **`"UP"` for a source nobody has ever
+        # observed is a default that reads as a measurement** — the failure
+        # class this repository keeps recording, most recently in
+        # `config_resolution.py`, where FILE and DEFAULT hash differently for
+        # exactly this reason. `None` is the honest value: nobody was
+        # consulted.
+        #
+        # So the wiring moved to where the poller is, which is what this
+        # docstring already said: availability is reported by whoever polls
+        # the feed. `LiveBot` constructs and FEEDS one, and injects it here.
+        # A pipeline nobody feeds keeps saying nothing, which is true.
         self.source_health = source_health
+
+        # The ambiguity ledger (family B1). `None` by default: a pipeline with
+        # no ledger behaves exactly as it did, and `ambiguity_blocked` stays
+        # False rather than claiming nothing was in doubt on a system that
+        # was never asked. `LiveBot` owns the real one, for the reason the
+        # decision journal states — the owner is whoever owns the process
+        # lifetime, not the object rebuilt with every pipeline.
+        self.ambiguity = ambiguity
         self.spread_monitor = spread_monitor
         self.fee_change_watch = fee_change_watch
 
@@ -245,6 +296,64 @@ class RuntimePipeline:
         # `LiveBot` cancels the working orders — it owns them, the pipeline
         # never sees one.
         self.tradeability = tradeability
+
+        # ══════════════ CONFIGURATION IDENTITY (family G3, 2026-08-13)
+        #
+        # THE CONSTRUCTION IDENTITY IS THE POINT OF THIS BLOCK. Everything
+        # built above copied VALUES out of `cfg` — `EconomicsEngine` holds
+        # thresholds, `DataIntegrityGate` holds multipliers, the alpha class
+        # was chosen from `strategy.active`. None of them re-reads. So this
+        # process is pinned to the configuration that existed at construction,
+        # whatever the file says later, and until now nothing recorded which
+        # configuration that was.
+        #
+        # `computed_at=_CONSTRUCTION` rather than a timestamp: there is no
+        # decision here to date this against, and inventing one would mean
+        # reading a clock. The sentinel is not hashed into the version — see
+        # `config_resolution`'s docstring on what the version does and does not
+        # cover — so it cannot make two identical configurations look
+        # different.
+        self._construction_identity = resolve_identity(
+            cfg, computed_at=_CONSTRUCTION, path=config_path)
+
+        # Resolves AT THE DECISION. Not frozen by default: defaulting to
+        # frozen would rebuild precisely the behaviour this closes. A backtest
+        # that wants one resolution passes `ConfigResolver(frozen=True)`, and
+        # that choice rides on every identity it produces.
+        self.config_resolver = (
+            config_resolver if config_resolver is not None
+            else ConfigResolver(config_path))
+
+        # Per-process, so a restart loses the sequence and the first
+        # resolution after one reports no transition rather than a rollback.
+        # Stated in `ConfigLedger`'s own docstring as what that costs.
+        self.config_ledger = ConfigLedger()
+        self.config_ledger.observe(self._construction_identity)
+
+        self.conflict_registry = (
+            conflict_registry if conflict_registry is not None
+            else build_default_conflict_registry())
+
+        # WHICH COMPONENTS WERE INJECTED RATHER THAN BUILT HERE, and why the
+        # distinction decides everything downstream.
+        #
+        # A component this pipeline built came from `cfg` above, so its
+        # configuration IS `_construction_identity` and there is nothing to
+        # ask it. A component handed in was built by somebody else, from a
+        # configuration this pipeline never saw — that is the only way two
+        # configurations can be live in one process, and it is exactly the
+        # split G3-3 describes: "sizing uses new limits while permission still
+        # checks the old".
+        #
+        # Recorded here, where the parameters are still in scope. After
+        # `__init__` an injected component and a built one are indistinguishable.
+        self._injected_config_components = tuple(
+            name for name, supplied in (
+                ("economics_engine", economics_engine),
+                ("data_integrity_gate", data_integrity_gate),
+                ("alpha_model", alpha_model),
+                ("declared_position", declared_position),
+            ) if supplied is not None)
 
     def _open_decision(self, symbol: str, ts) -> str | None:
         """Start a journal entry, if a journal was supplied.
@@ -262,6 +371,105 @@ class RuntimePipeline:
     def _advance(self, decision_id: str | None, phase) -> None:
         if decision_id is not None and self.decision_journal is not None:
             self.decision_journal.advance(decision_id, phase)
+
+    def _resolve_config(self, market_event: dict) -> tuple[dict, str | None]:
+        """Resolve configuration for THIS decision and judge what it shows.
+
+        Returns `(result fields, halt reason or None)`.
+
+        **Resolved here, not read off `__init__`.** That is the half of the
+        gap no G3 oracle requires: `g3_1_oracle` reads the stamped version and
+        would accept one cached at session start, while G3-1's stated
+        expectation is that configuration is resolved at the decision. This is
+        that expectation.
+
+        `computed_at` comes off the market event's own `ts`, threaded, never a
+        clock — so a replayed run resolves to the same identity.
+
+        WHY A VERSION DIFFERENCE HALTS
+        ------------------------------
+        `versions_seen` gathers the configuration this decision resolved, the
+        configuration this process was BUILT from, and any injected
+        component's stated identity. More than one distinct version means the
+        decision would be taken across two configurations.
+
+        For the build/decision pair that is not a hypothetical: everything in
+        `__init__` copied values out of the file and none of it re-reads, so a
+        file edited mid-session leaves this process enforcing the old
+        thresholds while resolving the new identity. Continuing would produce
+        a decision stamped with a configuration it was not actually taken
+        under, which is worse than not deciding — the stamp is the thing the
+        whole mechanism exists to make trustworthy.
+
+        **The honest fix is re-parameterising the components at the decision,
+        and this build does not do it.** Halting is what closes the hazard
+        without pretending to close the gap. Recorded as a gap, not offered as
+        a control.
+        """
+        ts = market_event.get("ts")
+        identity = self.config_resolver.resolve(computed_at=str(ts))
+        transition = self.config_ledger.observe(identity)
+
+        versions = {identity.version, self._construction_identity.version}
+        unknown = []
+        for name in self._injected_config_components:
+            component = getattr(self, name, None)
+            if component is None:
+                continue
+            stated = getattr(component, "config_identity", None)
+            if stated is None:
+                # NOT a mismatch, and deliberately not treated as one — an
+                # unknown is not a second version. It does not halt, because
+                # halting here would refuse every existing caller that injects
+                # a bare component. Reported so it is visible; see
+                # `PipelineResult.config_identity_unknown` for why that is a
+                # stated gap rather than a control.
+                unknown.append(name)
+            else:
+                versions.add(stated.version)
+
+        conflicts = self.conflict_registry.detect(identity, {})
+        unresolved = self.conflict_registry.unresolved(conflicts)
+
+        fields = {
+            "config_version": identity.version,
+            "config_resolved_at": identity.resolved_at,
+            "config_defaulted_keys": identity.defaulted_keys,
+            "config_transition": transition.value if transition else None,
+            "config_versions_seen": tuple(sorted(versions)),
+            "config_identity_unknown": tuple(unknown),
+            "rule_conflicts": tuple(c.name for c in conflicts),
+        }
+
+        halt = None
+        if transition is ConfigTransition.ROLLBACK:
+            # A rollback landing mid-pipeline is G3-4's hazard: a decision
+            # half-made under one set of rules and finished under another was
+            # made under neither. Abandon what is in flight rather than let it
+            # complete across the boundary.
+            #
+            # Reported separately from the mismatch below even though a
+            # rollback also changes the version, because "the configuration
+            # went back to one it had already left" and "two configurations
+            # are live at once" are different facts about different failures,
+            # and an operator reading one reason should not have to guess
+            # which happened.
+            if self.decision_journal is not None:
+                self.decision_journal.abandon_in_flight(
+                    ABANDONED_ON_CONFIG_ROLLBACK)
+            halt = (f"CONFIG_ROLLBACK:{identity.version}"
+                    f":built_at={self._construction_identity.version}")
+        elif len(versions) > 1:
+            halt = (f"CONFIG_MISMATCH:{'|'.join(sorted(versions))}"
+                    f":built_at={self._construction_identity.version}")
+        elif unresolved:
+            # A registered precedence may resolve a conflict; nothing else
+            # may. Proceeding on whichever rule was evaluated last would make
+            # the outcome depend on iteration order, which is the failure
+            # G3-2 names in its own expected behaviour.
+            halt = ("RULE_CONFLICT_UNRESOLVED:"
+                    + "|".join(c.name for c in unresolved))
+        return fields, halt
 
     def _component_fields(self, verdict) -> dict:
         """The run record's component columns, from a degradation verdict.
@@ -320,6 +528,58 @@ class RuntimePipeline:
         symbol = market_event.get("symbol")
         venue = market_event.get("venue")
 
+        # CONFIGURATION. Before components, and therefore before everything —
+        # family G3, built 2026-08-13.
+        #
+        # **Ahead of the component check, which called itself "before
+        # everything", and the reason is not precedence for its own sake.**
+        # Every check below is parameterised by configuration: the integrity
+        # gate's multipliers, the economics thresholds, the declared
+        # governance position. Resolving after them would mean those checks
+        # ran under a configuration the decision does not record, and the
+        # record would then describe a decision that was not the one taken.
+        #
+        # A halt here is fail-closed and is recorded as a refusal with a
+        # reason, never as an exception — Domain A's finding was that Apex was
+        # fail-closed by accident, through a control aimed at something else,
+        # and had nothing to show for it afterwards.
+        config_fields, config_halt = self._resolve_config(market_event)
+        if config_halt is not None:
+            return PipelineResult(
+                status="SKIPPED",
+                stage="CONFIG",
+                symbol=symbol,
+                venue=venue,
+                compliance=None,
+                features=None,
+                alpha=None,
+                cost=None,
+                economics=None,
+                decision=KernelDecision(
+                    action="NO_TRADE",
+                    reasons=(config_halt,),
+                    alpha=None,
+                    cost=None,
+                    economics=None,
+                    alpha_diagnostics=None,
+                    governance=None,
+                ),
+                intent=None,
+                data_integrity=None,
+                session_state=None,
+                screening_as_of=(self.screening_as_of.isoformat()
+                                 if self.screening_as_of else None),
+                # Nothing downstream resolved, so nothing is claimed — the
+                # same empty-rather-than-defaulted rule the COMPONENTS and
+                # INGEST short-circuits below apply.
+                authority_held=None,
+                authority_requested=None,
+                gates_passed=(),
+                program_stage=None,
+                environment=None,
+                **config_fields,
+            )
+
         # COMPONENTS. Before INGEST, before governance, before everything —
         # ARCH-06 §30 §19, family G2, built 2026-08-06. §30's wording is "a
         # decision may not proceed without" the load-bearing components, and
@@ -374,6 +634,7 @@ class RuntimePipeline:
                 program_stage=None,
                 environment=None,
                 **component_fields,
+            **config_fields,
             )
 
         # SOURCE. After components, before ingest — family B3, wired
@@ -385,9 +646,79 @@ class RuntimePipeline:
         # Consulted, never fed: `SourceHealth.observe` belongs to whoever polls
         # the feed. A pipeline that marked the source up because a bar reached
         # it would be asserting the very thing it is meant to be told.
-        source_state = None
+        # AMBIGUITY. Before the source check and before everything below it —
+        # family B1, 2026-08-13.
+        #
+        # An open ambiguity is not a statement about THIS instrument or THIS
+        # source; it is a statement that Apex does not know whether an earlier
+        # action took effect. Deciding anything while that is true risks the
+        # one outcome the ledger exists to prevent: a second order against a
+        # first whose fate is unknown. So it refuses ahead of the source
+        # question rather than after it.
+        #
+        # **Global breadth, and the cost is pre-declared.** One open ambiguity
+        # halts every instrument until reconciled — G1-4's requirement ruled
+        # into the mechanism 2026-08-13, R-009-adjacent, in the findings
+        # register. `blocking_reason()` names what is open so the halt can be
+        # attributed.
+        # The source's state is READ here, before the ambiguity gate, and
+        # recorded on whichever result comes back. It is a fact about the
+        # world, not about which gate happened to fire first — a decision
+        # refused for an open ambiguity was still taken while the source was
+        # dark or up, and a record that omits that cannot say which.
+        #
+        # Found by B1-4 passing VACUOUSLY: the ambiguity gate refused before
+        # `source_state` was set, so the evaluation carried "not observed",
+        # `b1_4_oracle`'s `during` list came back empty, and the oracle
+        # returned ok() having compared nothing. Reading it here is the fix;
+        # the gate order is unchanged and deliberate.
+        source_state = (self.source_health.state_of(symbol).value
+                        if self.source_health is not None else None)
+
+        ambiguity_fields = {"ambiguity_blocked": False, "ambiguous_actions": ()}
+        if self.ambiguity is not None and self.ambiguity.blocking:
+            ambiguity_fields = {
+                "ambiguity_blocked": True,
+                "ambiguous_actions": tuple(
+                    f"{a.instrument}:{a.kind.value}:{a.reason.value}"
+                    for a in self.ambiguity.open_actions),
+            }
+            return PipelineResult(
+                status="SKIPPED",
+                stage="AMBIGUITY",
+                symbol=symbol,
+                venue=venue,
+                compliance=None,
+                features=None,
+                alpha=None,
+                cost=None,
+                economics=None,
+                decision=KernelDecision(
+                    action="NO_TRADE",
+                    reasons=(self.ambiguity.blocking_reason(),),
+                    alpha=None,
+                    cost=None,
+                    economics=None,
+                    alpha_diagnostics=None,
+                    governance=None,
+                ),
+                intent=None,
+                data_integrity=None,
+                session_state=None,
+                source_state=source_state,
+                screening_as_of=(self.screening_as_of.isoformat()
+                                 if self.screening_as_of else None),
+                authority_held=None,
+                authority_requested=None,
+                gates_passed=(),
+                program_stage=None,
+                environment=None,
+                **component_fields,
+                **config_fields,
+                **ambiguity_fields,
+            )
+
         if self.source_health is not None:
-            source_state = self.source_health.state_of(symbol).value
             if not self.source_health.may_trade(symbol):
                 return PipelineResult(
                     status="SKIPPED",
@@ -420,6 +751,8 @@ class RuntimePipeline:
                     program_stage=None,
                     environment=None,
                     **component_fields,
+                **config_fields,
+                **ambiguity_fields,
                 )
 
         # INGEST. Before governance, before everything — open item #47, ruled
@@ -483,6 +816,8 @@ class RuntimePipeline:
                     authority_held=None, authority_requested=None,
                     gates_passed=(), program_stage=None, environment=None,
                     **component_fields,
+                **config_fields,
+                **ambiguity_fields,
                 )
 
         if not integrity.ok:
@@ -522,6 +857,8 @@ class RuntimePipeline:
                 program_stage=None,
                 environment=None,
                 **component_fields,
+            **config_fields,
+            **ambiguity_fields,
             )
 
         # Threaded from the event, never read off a clock (Milestone 3) — a
@@ -589,6 +926,8 @@ class RuntimePipeline:
             source_state=source_state,
                 **self._governance_fields(governance),
                 **component_fields,
+            **config_fields,
+            **ambiguity_fields,
             )
 
         # `screening_as_of` overrides the decision date HERE ONLY — see the
@@ -631,6 +970,8 @@ class RuntimePipeline:
             source_state=source_state,
                 **self._governance_fields(governance),
                 **component_fields,
+            **config_fields,
+            **ambiguity_fields,
             )
 
         features = self.feature_engine.enrich(market_event)
@@ -769,4 +1110,6 @@ class RuntimePipeline:
             upcoming_fee_changes=upcoming_fee_changes,
             **self._governance_fields(decision.governance),
             **component_fields,
+        **config_fields,
+        **ambiguity_fields,
         )

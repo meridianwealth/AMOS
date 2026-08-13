@@ -120,3 +120,87 @@ class PipelineResult:
     signal_correlation: float | None = None
     universe_size: int | None = None
     concentration: float | None = None
+
+    # ─────────────────────────── CONFIGURATION IDENTITY (family G3, 2026-08-13)
+    #
+    # WHAT WAS MISSING. Configuration resolved once at `RuntimePipeline.__init__`
+    # and nothing about it reached the decision. Given a decision, Apex could
+    # not reconstruct which configuration produced it; given a config change,
+    # it could not say which decisions fell either side. See
+    # `runtime/config_resolution.py` for the mechanism and the gap statement.
+    #
+    # All additive and all defaulted, so every existing construction site is
+    # unaffected and a result built before the mechanism existed reads as
+    # "not observed" rather than as a configuration nobody recorded — the same
+    # posture `decision_phase` and `components_available` take above.
+
+    #: Derived from the resolved `(key, value, source)` triples, never
+    #: declared. `None` only when the pipeline was given no resolver.
+    #:
+    #: NAME COLLISION, CHECKED AND DELIBERATE. `run_record.Evaluation` carries
+    #: a `config_version` too, and at Milestone 11 an identically-named pair
+    #: (`cost_source_values`) turned out to mean two different things and had
+    #: to be renamed on Apex's side — see this module's `cost_components`.
+    #: This one was checked against that precedent before the name was reused:
+    #: both sides mean the same thing, a string identifying the configuration
+    #: in force at the decision, so the harness maps one to the other directly.
+    #: The difference is in who may assert it — the run record accepts whatever
+    #: a builder writes; this field can only hold what the config resolves to.
+    config_version: str | None = None
+
+    #: The `computed_at` the resolution was threaded, never a clock read.
+    config_resolved_at: str | None = None
+
+    #: Keys the file did not carry, so the literal default was used. THE
+    #: LOAD-BEARING FIELD, and the one no G3 oracle asks for: a non-empty
+    #: tuple here means the decision ran on values nobody wrote down.
+    config_defaulted_keys: tuple[str, ...] = ()
+
+    #: `CHANGED` or `ROLLBACK` where this decision's resolution differed from
+    #: the previous one, else `None`. Derived from the identity sequence by
+    #: `ConfigLedger`, so it cannot report a change that was not one.
+    config_transition: str | None = None
+
+    #: Every distinct config version held across the components at this
+    #: decision. More than one is a split rollout, and the pipeline refuses.
+    config_versions_seen: tuple[str, ...] = ()
+
+    #: Injected components that state no config identity at all. NOT the same
+    #: as a mismatch and deliberately not treated as one — an unknown is not a
+    #: second version. It does not halt, because halting would break every
+    #: existing caller that injects a bare component, and that is recorded as
+    #: a stated gap rather than dressed up as a control: an unstated identity
+    #: is arguably worse than a mismatched one, and this build only reports it.
+    config_identity_unknown: tuple[str, ...] = ()
+
+    #: Names of registered rule conflicts detected at this decision — two
+    #: config-derived rules resolving one situation two ways.
+    rule_conflicts: tuple[str, ...] = ()
+
+    # ──────────────────────────── AMBIGUITY (family B1, 2026-08-13)
+    #
+    # WHAT WAS MISSING. Apex could not distinguish "the action did not happen"
+    # from "I do not know whether the action happened" — every failure path
+    # collapsed to the first. See `runtime/ambiguity.py` for the gap statement
+    # and for why the blocking breadth is global.
+    #
+    # Additive and defaulted, so a result built by a caller that holds no
+    # ledger reads as "nothing was in doubt" rather than as an assertion
+    # nobody made — the posture `decision_phase` and `components_available`
+    # take above.
+
+    #: True while ANY ambiguous action is open, in ANY instrument. Global
+    #: deliberately: G1-4 forbids an order in any instrument between a restart
+    #: and its reconciliation, and a per-instrument block would satisfy B1-4
+    #: and D3-3 while failing G1-4.
+    #:
+    #: **The operational cost is pre-declared** (ruled 2026-08-13, and in the
+    #: findings register): one open ambiguity halts every instrument until it
+    #: is reconciled. R-009-adjacent, accepted knowingly, recorded so a reader
+    #: asking "why did everything halt" finds a decision rather than a
+    #: surprise.
+    ambiguity_blocked: bool = False
+
+    #: What is open, as `instrument:kind:reason` — never a bare count. A halt
+    #: an operator cannot attribute is a halt they will disable.
+    ambiguous_actions: tuple[str, ...] = ()

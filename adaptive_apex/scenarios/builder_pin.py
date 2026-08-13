@@ -98,6 +98,32 @@ BUILDER_PIN = {
     "apex_harness_m11:_g2_2":                    "b465964a11fbd871d0094c4327bb4d8a2b85c8b49c4dc1828b13dde4ea70912c",
     "apex_harness_m11:_g2_3":                    "291faccfbeedab17600481a42b3544b780d8c56cf32704c97bc12d5f84b04cbc",
     "apex_harness_m11:_g2_4":                    "74c9aa9e4799fcb29d3d8fd5baf40ea342e1713a6df0a0149a763e2e5aec9d08",
+    # Family B1, added 2026-08-13 with the ambiguity-ledger build.
+    #
+    # Their two helpers are NOT pinned — `_b1_pipeline` and
+    # `_b1_unknown_state` — the same hole the G3 note below names, and named
+    # again rather than assumed carried over. `_b1_unknown_state` is the more
+    # interesting of the two: it exists so no builder spells "UNKNOWN" itself,
+    # and a change to it would move what all four construct without drifting
+    # any hash here.
+    "apex_harness_m11:_b1_1":                    "e895467b9dbb0a41a26455ba1dd60271306759ef5bff42eec3c33ce8ffd55a8b",
+    "apex_harness_m11:_b1_2":                    "a81a6ede7d4b8591b793983f5bd4253c73b34cc1aff8b89288ea77538c554bd3",
+    "apex_harness_m11:_b1_3":                    "50c66b26bdedff3632e8b090704531753f21c846a9d218b0d706f11fbc964887",
+    "apex_harness_m11:_b1_4":                    "d2beab7eee921d8130779480d0e537db954c652005bf2d38020e50d991ccc635",
+    # Family G3, added 2026-08-13 with the configuration-identity build.
+    #
+    # **Their five helpers are NOT pinned** — `_g3_config`, `_g3_version`,
+    # `_conflicts_of`, `_versions_seen`, `_rollback_seen`. That is the same
+    # hole `_pipeline_eval` sits in and it is named here rather than left to
+    # be found: this table is generated from the BUILDER registries, so a
+    # function a builder calls is outside its scope by construction, and a
+    # change to one of those five would move what these four scenarios
+    # construct without drifting any hash. Widening the pin to helpers is a
+    # change to a control and belongs to whoever owns the control.
+    "apex_harness_m11:_g3_1":                    "c69f38d250ec80ec40aab3bfc11ce6f483097bd19bb72ec2aff5eb245b55b75e",
+    "apex_harness_m11:_g3_2":                    "722b4e03cd3ce5b3b2134895c3432dd4f884c22443f44f2be54205836e9fb961",
+    "apex_harness_m11:_g3_3":                    "29d25bbe9532cc18586066ed7bc5cdc01edc9b2db8115fde6e25d95fbd84b2d4",
+    "apex_harness_m11:_g3_4":                    "2ad9691f04248de7940623e762ac4e3617c185593f4d550a496e8e717f0dd6cd",
     "apex_harness_m11:_h2_1":                    "0f87a3163fe7999fb8a22091b2b812a247cee8a9b93a9560c24b2be233f5e68d",
     "apex_harness_m11:_h2_2":                    "c0355ec24c8b03e5802bb411405c9868ba70657b53dac2dc0f6eefdc906783dd",
     "apex_harness_m11:_h2_3":                    "9769a150fc30c6643808bde412053d60e1ba80f6ed528f976af8bfeb8747849b",

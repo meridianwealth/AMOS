@@ -71,7 +71,46 @@ def surface() -> tuple:
 #: declines**, never to make a failing test pass — doing the latter converts
 #: this from a control into a formality, which is precisely what it exists to
 #: replace.
-VERIFIED_ON = "2026-08-07"
+#: RE-VERIFIED 2026-08-13, on the arrival of `runtime/config_resolution.py`
+#: (Milestone 14, family G3 step 1). What the re-read actually checked, so a
+#: later reader can judge whether it was one:
+#:
+#:   * Every scenario's `classify()` reason and evidence note was scanned for
+#:     a claim bearing on configuration. **No decline anywhere mentions
+#:     config** — the arrival refutes no decline's text.
+#:   * The single declared `absent_symbol` in the whole register is C3's
+#:     `runtime/liquidity_regime:LiquidityRegime`. Still absent; the new
+#:     module carries a different name and does not touch that claim.
+#:   * The declines the arrival DOES bear on are G3-1..4, which are
+#:     `NOT_INJECTABLE`/`UNCLASSIFIED`. Their reclassification is PARKED by
+#:     the operator's ruling of 2026-08-13 and gated on the G3 re-score, so
+#:     nothing is harvested here and nothing is asserted about them.
+#:
+#: Harvest: NIL, for the stated reason rather than by default.
+#:
+#: **A limitation this re-baselining does not fix**, recorded rather than
+#: left implicit: the fingerprint is filenames, so it fires on an ARRIVAL and
+#: is structurally blind to a MODIFICATION. The G3 build wires the capability
+#: into `runtime/pipeline.py` at a later step, and this guard cannot fire on
+#: that. Re-baselining now therefore costs no coverage that waiting would
+#: have preserved — but it does not provide any either.
+#: RE-VERIFIED AGAIN 2026-08-13, on the arrival of `runtime/ambiguity.py`
+#: (family B1, the shared-hazard build). Second arrival the same day; the
+#: re-read was run again rather than assumed to still hold:
+#:
+#:   * No decline's text bears on ambiguity, source availability, unknown
+#:     order state or reconciliation — scanned across all 136 classifications.
+#:   * C3's `absent_symbol` is still the only one declared, still absent.
+#:   * **Harvest is NOT nil this time, and is in flight in this same build.**
+#:     B1-1..B1-4 are declined today for the mechanism this module provides;
+#:     they are made injectable at step 7 of the B1 build and re-scored at
+#:     step 9. Recording them as harvested here, before that lands, would
+#:     claim coverage the register does not yet have.
+#:   * D3-3 is NOT harvested and stays capped: `rejection_class` and
+#:     `retry_count` are produced by nothing in `adaptive_apex/`, so the
+#:     shared mechanism does not reach it. Built union-wide so it needs no
+#:     rework when something classifies a venue response.
+VERIFIED_ON = "2026-08-13"
 VERIFIED_SURFACE = (
     "execution/cost_model.py",
     "execution/cost_registry.py",
@@ -83,8 +122,10 @@ VERIFIED_SURFACE = (
     "execution/live_ibkr_adapter.py",
     "execution/live_kraken_adapter.py",
     "execution/live_order_router.py",
+    "runtime/ambiguity.py",
     "runtime/attribution.py",
     "runtime/component_health.py",
+    "runtime/config_resolution.py",
     "runtime/corporate_actions.py",
     "runtime/cost_divergence.py",
     "runtime/data_integrity.py",

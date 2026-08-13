@@ -3,6 +3,13 @@ from __future__ import annotations
 from adaptive_apex.compliance.universe import InstrumentSpec
 from adaptive_apex.execution.live_adapter_base import LiveAdapterBase
 from adaptive_apex.execution.live_order_router import LiveOrderRouter
+from adaptive_apex.runtime.ambiguity import (
+    UNKNOWN as AMBIGUITY_UNKNOWN,
+    ActionKind,
+    AmbiguityLedger,
+    AmbiguityReason,
+)
+from adaptive_apex.runtime.source_health import SourceHealth
 from adaptive_apex.runtime.execution_token import (
     ExecutionTokenRegistry,
     TokenAlreadyUsedError,
@@ -42,9 +49,24 @@ class LiveBot:
         cost_divergence=None,
         execution_quality_monitor=None,
         current_exposure: float = 0.0,
+        source_health=None,
+        ambiguity=None,
     ):
         self.adapter = adapter
-        self.pipeline = pipeline or RuntimePipeline()
+
+        # Family B1, 2026-08-13. Both are OWNED HERE and injected into the
+        # pipeline, not defaulted inside it — the owner is whoever owns the
+        # process lifetime, the same reasoning `decision_journal` records.
+        #
+        # `source_health` in particular must not be defaulted pipeline-side:
+        # an unfed `SourceHealth` reports UP for a source nobody has observed,
+        # which is a default that reads as a measurement. A pipeline nobody
+        # feeds keeps reporting `None`, which is true. See `pipeline.py`.
+        self.source_health = source_health or SourceHealth()
+        self.ambiguity = ambiguity or AmbiguityLedger()
+
+        self.pipeline = pipeline or RuntimePipeline(
+            source_health=self.source_health, ambiguity=self.ambiguity)
         self.order_router = order_router or LiveOrderRouter()
         self.live_risk = live_risk or LiveRiskManager()
         self.order_book = order_book or LiveOrderBook()
@@ -142,12 +164,31 @@ class LiveBot:
                 market_event=raw_market_event,
             )
         except Exception as exc:
+            # FEEDING SOURCE HEALTH (family B1, 2026-08-13). `SourceHealth` was
+            # built 2026-08-06 and never fed by anything in production — its
+            # own docstring says "Nothing here DETECTS an outage. Availability
+            # is reported by the caller." Nobody was the caller, so
+            # `SOURCE_NOT_TRUSTED` was unreachable outside the harness.
+            #
+            # The bot is the honest reporter because it is what polls. The
+            # pipeline deliberately does NOT do this: a pipeline that marked a
+            # source up because a bar reached it would be asserting the very
+            # thing it is meant to be told.
+            self.source_health.observe(instrument.symbol, available=False)
             self._mark_adapter_unhealthy(str(exc))
             return {
                 "status": "MARKET_EVENT_FETCH_FAILED",
                 "symbol": instrument.symbol,
                 "reason": str(exc),
+                "source_state": self.source_health.state_of(
+                    instrument.symbol).value,
             }
+
+        # The fetch succeeded, so the source answered. Reported for the same
+        # reason the failure is: the recovery half of `SourceHealth`'s state
+        # machine needs successes to count, and its five-observation stability
+        # hold is what stops a flapping source being trusted on one good bar.
+        self.source_health.observe(instrument.symbol, available=True)
 
         symbol = str(market_event["symbol"])
         venue = str(market_event["venue"])
@@ -167,6 +208,21 @@ class LiveBot:
                 "venue": venue,
                 "reason": str(exc),
             }
+
+        # THE SECOND HALF OF THE TRADEABILITY RESPONSE, connected 2026-08-13
+        # (family B1-3). `pipeline.py` has stated the design since 2026-08-07:
+        # "Two halves, and only the first is here: the pipeline suspends the
+        # instrument and refuses new exposure, and LiveBot cancels the working
+        # orders." `cancel_orders_for_suspended` was written for it and had no
+        # production caller — its only callers were three tests. Registered as
+        # a findings-register entry; this is the wire.
+        #
+        # Driven off the pipeline's own `stage`, not off a second reading of
+        # the tradeability register: two places deciding whether an instrument
+        # is suspended is R-002's shape, and the pipeline already decided.
+        if result.stage == "TRADEABILITY":
+            self._cancelled_on_suspension = self.cancel_orders_for_suspended(
+                symbol, "|".join(result.decision.reasons or ())[:160])
 
         self.recorder.record_decision(
             {
@@ -287,12 +343,39 @@ class LiveBot:
         try:
             order_response = self.adapter.submit_order(order_request)
         except Exception as exc:
+            # THE GAP THIS CLOSES (family B1, 2026-08-13). This handler used to
+            # return here and nothing else. `LiveOrder(...)` below was never
+            # reached, so a request that the venue ACCEPTED before the response
+            # was lost, and a request that never left the process, produced
+            # byte-identical outcomes: no order record, no state, no latch.
+            # Apex could not distinguish "it did not happen" from "I do not
+            # know whether it happened", and the next tick would resend.
+            #
+            # **Recorded HERE, at the moment the outcome became unknown**, and
+            # not at the next restart. That placement is the mechanism, not an
+            # implementation detail: `_mark_non_terminal_orders_unknown`
+            # iterates `order_book.orders`, so an order lost at this point is
+            # not in the book and even a restart cannot find it.
+            self.ambiguity.record(
+                action_id=f"{symbol}@{market_event.get('ts')}:submit",
+                instrument=symbol,
+                kind=ActionKind.ORDER_SUBMIT,
+                reason=AmbiguityReason.AMBIGUOUS_RESPONSE,
+                opened_at=str(market_event.get("ts")),
+                detail=f"{type(exc).__name__}:{str(exc)[:160]}",
+            )
+            self.reconciliation_required = True
             self._mark_adapter_unhealthy(str(exc))
             return {
                 "status": "ORDER_SUBMIT_FAILED",
                 "symbol": symbol,
                 "venue": venue,
                 "reason": str(exc),
+                # The two facts that were missing. `order_state` is exactly
+                # UNKNOWN — D3-3 compares it exactly, and B1-4 and G1-4 are
+                # satisfied a fortiori by it.
+                "order_state": AMBIGUITY_UNKNOWN,
+                "ambiguity_recorded": True,
             }
 
         live_order = LiveOrder(
@@ -660,6 +743,12 @@ class LiveBot:
             },
             "orders": self._snapshot_orders(),
             "execution_tokens": sorted(self.token_registry.consumed),
+            # Family B1, 2026-08-13. Rides inside the snapshot the runner
+            # already persists through `LiveStateStore` — an ambiguity
+            # latch that dies with the process is worthless for the case
+            # it exists for, and a bespoke store would be a second
+            # persistence mechanism for one question.
+            "ambiguity": self.ambiguity.snapshot(),
         }
 
 
@@ -704,6 +793,14 @@ class LiveBot:
         self.token_registry = ExecutionTokenRegistry.restore(
             {"consumed_tokens": state.get("execution_tokens", [])}
         )
+
+        # Open ambiguities survive the restart AS OPEN. A restart is not
+        # an answer from the venue, and treating it as one is the exact
+        # assumption -- "it probably did not happen" -- that the ledger
+        # exists to refuse.
+        self.ambiguity = AmbiguityLedger.restore(state.get("ambiguity"))
+        if self.ambiguity.blocking:
+            self.reconciliation_required = True
 
         # §30 restart discipline: an order in flight at restart is UNKNOWN,
         # never assumed unfilled and resent. Reconciliation against the venue

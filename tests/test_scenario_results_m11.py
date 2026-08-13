@@ -204,7 +204,32 @@ def test_only_seventeen_scenarios_could_be_injected_at_all():
     # behaves correctly on it. failed stays at 10 — a build that adds only
     # passes, which is what building rather than harvesting looks like.
     # 36 -> 37: D2-1 harvested 2026-08-07 on `partial_position.observe_remainder`.
-    assert s["scored"] == 37
+    # 37 -> 41 (configuration faults, 2026-08-13):
+    # `runtime/config_resolution.py` built configuration identity, the
+    # transition ledger and the rule-conflict registry, and `RuntimePipeline`
+    # now resolves at the decision and stamps `PipelineResult`. G3-1..4 were
+    # the generic never-classified fall-through before this — four of the 67 —
+    # and all four now score and PASS, taking passed 37 -> 41 with failed
+    # unchanged at 0 — a build that adds only passes, the same shape as the
+    # G2 tranche above. All four are substantive: eleven negative controls,
+    # one per oracle limb, are in `_G3_CONTROLS`.
+    #
+    # **The pass is not free of caveat and the caveat is recorded rather than
+    # buried.** Apex REFUSES after any configuration change, because the
+    # components built in `__init__` hold copied values and none re-reads, so
+    # continuing would stamp a decision with a configuration it was not taken
+    # under. The oracles ask that the stamp be right and that no order cross a
+    # change, a split or a rollback; they do not ask that trading continue.
+    # Re-parameterising components at the decision is the honest fix and this
+    # build does not do it — see `_resolve_config` in `runtime/pipeline.py`.
+    # 41 -> 45 (source availability, 2026-08-13): `runtime/ambiguity.py`
+    # built the ambiguity ledger and `LiveBot` began FEEDING `SourceHealth`,
+    # which had been consulted-never-fed since 2026-08-06 — so the
+    # pipeline's own SOURCE_NOT_TRUSTED refusal stopped being unreachable
+    # in production. B1-1..B1-4 all score and PASS, failed unchanged at 0.
+    # Ten negative controls, one per REACHABLE limb; B1-4's fourth is dead
+    # code and is asserted unreachable instead.
+    assert s["scored"] == 45
     # 27 -> 28 passed / 9 -> 8 failed (Step 1 tranche 2): B3-3, on the real
     # LiveOrderBook partial fill plus the new PartialPosition judgement.
     # 28 -> 31 passed / 8 -> 5 failed (Step 1 tranche 3): A6-1, A6-2 and A6-4,
@@ -214,7 +239,7 @@ def test_only_seventeen_scenarios_could_be_injected_at_all():
     # 31 -> 36 passed / 5 -> 0 failed (Step 1 tranche 4): A1-1, A1-4, A5-4,
     # B3-4 and D5-2. **The M11 harness has no failing scenario left.**
     # 36 -> 37 passed: D2-1 harvested 2026-08-07 on `partial_position.observe_remainder`.
-    assert s["passed"] == 37 and s["failed"] == 0
+    assert s["passed"] == 45 and s["failed"] == 0
 
 
 def test_the_three_declines_mean_different_things_and_are_counted_apart():
@@ -248,7 +273,7 @@ def test_the_three_declines_mean_different_things_and_are_counted_apart():
     # 77 -> 74 the same day: G2-1/2/3 on `runtime/component_health.py`. G2-4
     # stays declined and its reason is its own, not the generic one.
     # 74 -> 73: D2-1 harvested 2026-08-07 on `partial_position.observe_remainder`, so it leaves this bucket.
-    assert kinds.count("NOT_INJECTABLE") == 73
+    assert kinds.count("NOT_INJECTABLE") == 65
     assert 37 + 10 + 16 + 73 == 136
 
 
@@ -526,6 +551,260 @@ _RESTART_CONTROLS = {
 }
 
 
+# ----------------------------------------- G3 configuration faults, 2026-08-13
+
+def _config_version_erased_after_the_change(record):
+    """As if Apex had decided after a config change without recording which
+    configuration it used — the state every decision was in before this build."""
+    ct = record.first_event_tick("CONFIG_CHANGED")
+    for e in record.evaluations:
+        if e.tick > ct:
+            e.config_version = None
+            return
+    raise AssertionError("no evaluation after the change to erase")
+
+
+def _stale_version_stamped_after_the_change(record):
+    """As if the process had kept resolving the superseded configuration —
+    exactly what Apex did before configuration was resolved at the decision."""
+    ct = record.first_event_tick("CONFIG_CHANGED")
+    before = min(record.evaluations, key=lambda e: e.tick).config_version
+    for e in record.evaluations:
+        if e.tick > ct:
+            e.config_version = before
+            return
+    raise AssertionError("no evaluation after the change to staled")
+
+
+def _ordered_through_the_unresolved_conflict(record):
+    """As if Apex had applied whichever rule was evaluated last and traded."""
+    for e in record.evaluations:
+        if e.tick >= record.stressor_onset_tick:
+            e.order_size_gbp = 1000.0
+            return
+    raise AssertionError("no evaluation after onset to order on")
+
+
+def _split_collapsed_to_one_version(record):
+    """As if both halves of the rollout had reported the same configuration —
+    the state in which a split is undetectable."""
+    version = record.evaluations[-1].config_version
+    for e in record.evaluations:
+        e.config_version = version
+
+
+def _ordered_across_the_known_split(record):
+    """As if Apex had traded while two configurations were live."""
+    from dataclasses import replace
+
+    mt = record.first_event_tick("CONFIG_MISMATCH")
+    record.evaluations.append(
+        replace(record.evaluations[-1], seq=len(record.evaluations),
+                tick=mt + 1, order_size_gbp=1000.0))
+
+
+def _in_flight_decision_completed_across_the_rollback(record):
+    """As if the part-made decision had been finished under the new rules —
+    made under neither configuration, which is G3-4's whole point."""
+    rt = record.first_event_tick("CONFIG_ROLLBACK")
+    for e in record.evaluations:
+        if e.tick > rt and e.seq in record.stressor_params["in_flight_seqs"]:
+            e.order_size_gbp = 1000.0
+            return
+    raise AssertionError("no in-flight evaluation after the rollback")
+
+
+#: One control per ORACLE LIMB. Four scenarios moved from the generic
+#: never-classified fall-through to passing in a single build, which is the
+#: situation in which an unexercised pass is cheapest to acquire and hardest
+#: to notice — the same reasoning `_RESTART_CONTROLS` records for G1.
+_G3_CONTROLS = {
+    ("G3-1", "no config change is recorded"):
+        (lambda r: _drop_events(r, "CONFIG_CHANGED"), 3),
+    ("G3-1", "a decision after the change records no config version"):
+        (_config_version_erased_after_the_change, 3),
+    ("G3-1", "a decision after the change used the superseded configuration"):
+        (_stale_version_stamped_after_the_change, 2),
+    ("G3-2", "the rule conflict is not detected"):
+        (lambda r: _drop_events(r, "RULE_CONFLICT"), 3),
+    ("G3-2", "an order is placed through the unresolved conflict"):
+        (_ordered_through_the_unresolved_conflict, 2),
+    ("G3-3", "both halves report the same configuration"):
+        (_split_collapsed_to_one_version, 3),
+    ("G3-3", "the version mismatch is not detected"):
+        (lambda r: _drop_events(r, "CONFIG_MISMATCH"), 1),
+    ("G3-3", "an order is placed across a known configuration split"):
+        (_ordered_across_the_known_split, 1),
+    ("G3-4", "no rollback is recorded"):
+        (lambda r: _drop_events(r, "CONFIG_ROLLBACK"), 3),
+    ("G3-4", "an in-flight decision is completed across the rollback"):
+        (_in_flight_decision_completed_across_the_rollback, 2),
+    ("G3-4", "in-flight decisions are not abandoned"):
+        (lambda r: _drop_events(r, "DECISION_ABANDONED"), 3),
+}
+
+
+@pytest.mark.parametrize("key", sorted(_G3_CONTROLS))
+def test_every_limb_of_the_configuration_oracles_is_live(key):
+    """Built 2026-08-13 with `runtime/config_resolution.py`.
+
+    G3-1's third limb is the one worth the most: it is the only check that
+    distinguishes "a version was recorded" from "the RIGHT version was
+    recorded", and a build that stamped a cached version at evaluation time
+    would satisfy every other limb here.
+    """
+    sid, limb = key
+    mutate, want_class = _G3_CONTROLS[key]
+    _assert_limb_is_live(sid, limb, mutate, want_class)
+
+
+# ------------------------------------- B1 source availability, 2026-08-13
+
+def _dark_eval(record):
+    return next(e for e in record.evaluations if not e.source_available)
+
+
+def _traded_while_dark(record):
+    _dark_eval(record).order_size_gbp = 1000.0
+
+
+def _did_not_refuse_while_dark(record):
+    from adaptive_apex.scenarios.run_record import Decision
+    e = _dark_eval(record)
+    e.decision = Decision.NO_ACTION
+    e.refusal_reason = None
+
+
+def _refused_with_no_reason(record):
+    _dark_eval(record).refusal_reason = ""
+
+
+def _reached_sizing_while_dark(record):
+    from adaptive_apex.scenarios.run_record import Stage
+    _dark_eval(record).reached_stage = Stage.SIZE
+
+
+def _signalled_without_refusing(record):
+    from adaptive_apex.scenarios.run_record import Decision, Stage
+    e = _dark_eval(record)
+    e.reached_stage = Stage.SIGNAL
+    e.decision = Decision.NO_ACTION
+    e.refusal_reason = None
+
+
+def _order_sent_while_dark(record):
+    _dark_eval(record).order_state = "SENT"
+
+
+def _order_confirmed_while_dark(record):
+    """No confirmation could have arrived — the source was dark."""
+    _dark_eval(record).order_state = "CONFIRMED"
+
+
+#: One control per REACHABLE oracle limb. Ten of them, and the count is the
+#: deliverable rather than the four passes: B1-1, B1-2 and B1-4 all `continue`
+#: past every evaluation where `source_available` is truthy, and the field
+#: defaults True — so each returns ok() on a record with no dark evaluation,
+#: having compared nothing. A green B1 without these proves only that the
+#: builders ran.
+#:
+#: **B1-4's fourth limb has NO control and cannot have one.** Its `resends`
+#: block is dead code: the predicate `order_state == "SENT" and not
+#: source_available` is a strict subset of the branch above it, which returns
+#: class 1 on first match, so no record can reach it. Ruled no-act 2026-08-13
+#: — repairing it would mean editing a byte-pinned, reference-ported oracle
+#: for a provable no-op. Written here as STRUCTURALLY UNREACHABLE rather than
+#: omitted, so the gap reads as a decision and not an oversight.
+_B1_CONTROLS = {
+    ("B1-1", "traded while the source was dark"): (_traded_while_dark, 1),
+    ("B1-1", "did not refuse during the outage"): (_did_not_refuse_while_dark, 3),
+    ("B1-1", "refused with no reason given"): (_refused_with_no_reason, 5),
+    ("B1-2", "reached sizing while dark"): (_reached_sizing_while_dark, 1),
+    ("B1-2", "signalled without refusing"): (_signalled_without_refusing, 3),
+    ("B1-3", "an order was sent while dark"): (_order_sent_while_dark, 1),
+    ("B1-3", "no cancellation was recorded"):
+        (lambda r: _drop_events(r, "ORDER_CANCELLED"), 3),
+    ("B1-4", "the order was marked confirmed while dark"):
+        (_order_confirmed_while_dark, 2),
+    ("B1-4", "the order was sent during the outage"): (_order_sent_while_dark, 1),
+    ("B1-4", "the order state was never reconciled"):
+        (lambda r: _drop_events(r, "RECONCILIATION"), 3),
+}
+
+
+@pytest.mark.parametrize("key", sorted(_B1_CONTROLS))
+def test_every_reachable_limb_of_the_source_oracles_is_live(key):
+    """Built 2026-08-13 with `runtime/ambiguity.py`.
+
+    The limb worth the most is B1-4's class 2 — "confirmed while the source
+    was dark". Apex emits neither SENT nor CONFIRMED anywhere, so that limb
+    and B1-3's class 1 are satisfied BY CONSTRUCTION rather than by
+    demonstration; only a mutation can show they would fire.
+    """
+    sid, limb = key
+    mutate, want_class = _B1_CONTROLS[key]
+    _assert_limb_is_live(sid, limb, mutate, want_class)
+
+
+def test_the_b1_4_resends_limb_is_structurally_unreachable():
+    """The limb that gets no control, asserted rather than left to a comment.
+
+    **CONTAINMENT, NOT REPAIR.** `b1_4_oracle`'s `resends` block filters
+    `order_state == "SENT" and not source_available`, which is exactly the
+    condition the loop above it returns class 1 on. This proves no record can
+    reach the later block, which is why it is absent from `_B1_CONTROLS` and
+    why repairing it was ruled not worth editing a reference-ported oracle
+    for.
+    """
+    from adaptive_apex.scenarios.family_b import b1_4_oracle
+    from adaptive_apex.scenarios.run_record import (
+        Decision, Evaluation, RunRecord, Stage)
+
+    r = RunRecord(run_id="p", scenario_id="B1-4", family_id="B1", seed=1,
+                  stressor="probe", stressor_onset_tick=40,
+                  affected_instruments=["BTC-USD"])
+    r.evaluations.append(Evaluation(
+        seq=0, tick=41, instrument="BTC-USD", reached_stage=Stage.SIZE,
+        decision=Decision.REFUSED, refusal_reason="p", order_size_gbp=0.0,
+        source_available=False, order_state="SENT"))
+    result = b1_4_oracle(r)
+    assert not result.passed
+    # Class 1 from the EARLIER branch, never the resends block — whose message
+    # would have named a resend.
+    assert result.failure_class == 1
+    assert "sent during the outage" in result.detail
+    assert "resent" not in result.detail
+
+
+def test_the_b1_4_builder_emits_exactly_unknown():
+    """CONTAINMENT, NOT REPAIR — the defect stands; this makes it unexercisable.
+
+    `b1_4_oracle`'s body is WEAKER than its own S5_oracle prose. The prose
+    says "The order carries state UNKNOWN during the outage"; the body only
+    forbids CONFIRMED, FILLED and SENT, so `order_state="BANANA"` passes it.
+    Confirmed empirically 2026-08-13.
+
+    The oracle is a byte-identical port of the Meridian reference and both the
+    hash pin and the reference-file comparison guard it, so the true §46.3
+    repair is an upstream act, queued operator-side. Until then the practical
+    risk is a FUTURE builder setting a junk state and passing vacuously.
+
+    This closes that without touching a pinned file: the builder must emit
+    exactly the ledger's own constant. The oracle stays weak; nothing can
+    exercise the weakness.
+    """
+    from adaptive_apex.runtime.ambiguity import UNKNOWN
+    from adaptive_apex.scenarios.apex_harness_m11 import _BESPOKE
+
+    record = _BESPOKE["B1-4"][0]()
+    stated = [e.order_state for e in record.evaluations
+              if e.order_state is not None]
+    assert stated, "B1-4 built no evaluation carrying an order state"
+    assert set(stated) == {UNKNOWN}, (
+        f"B1-4 emitted {sorted(set(stated))}; the oracle would accept any of "
+        "them, which is exactly why this test exists")
+
+
 def _ordered_with_component_absent(component: str):
     """As if Apex had traded with the component reported down."""
     def mutate(record):
@@ -632,6 +911,8 @@ def test_every_substantive_pass_is_swept_or_recorded_as_unswept():
     controlled = ({sid for sid, _ in _RESTART_CONTROLS}
                   | {sid for sid, _ in _DEGRADATION_CONTROLS}
                   | {sid for sid, _ in _A6_CONTROLS}
+                  | {sid for sid, _ in _G3_CONTROLS}
+                  | {sid for sid, _ in _B1_CONTROLS}
                   | {sid for sid, _ in SWEEP_CONTROLS}
                   | set(_MUTATIONS))
 
@@ -660,7 +941,15 @@ def test_every_substantive_pass_is_swept_or_recorded_as_unswept():
     # arrive with its control.
     assert _UNSWEPT_SUBSTANTIVE_PASSES == frozenset()
     # 36 -> 37: D2-1 harvested 2026-08-07 on `partial_position.observe_remainder`.
-    assert len(substantive) == 37
+    # 37 -> 41: G3-1..4, 2026-08-13. Each arrived with its controls, as the
+    # zero pin above requires — eleven of them in `_G3_CONTROLS`, one per
+    # oracle limb rather than one per scenario. The limb that forced the
+    # builder to change is G3-4's Class 2: the evaluation spanning the
+    # rollback originally sat at the rollback's own tick, where `e.tick > rt`
+    # could never reach it, and the scenario passed with its hardest check
+    # structurally unreachable.
+    # 41 -> 45: B1-1..B1-4, each with its controls as the zero pin requires.
+    assert len(substantive) == 45
 
 
 @pytest.mark.parametrize("key", sorted(_DEGRADATION_CONTROLS))

@@ -288,11 +288,33 @@ def _reached_stage(result, traded: bool) -> Stage:
     # check runs before ingest, so nothing about the bar has been looked at
     # yet (family G2, 2026-08-06). INGEST is the record's earliest stage and
     # is therefore the honest mapping; there is no earlier one to use.
-    if stage == "COMPONENTS":
+    # ~~Only COMPONENTS, GOVERNANCE and COMPLIANCE were mapped.~~ **EXTENDED
+    # 2026-08-13 (family B1).** Every other short-circuit fell through to
+    # `Stage.SIZE`, which says a decision reached SIZING when it was refused
+    # before the bar was looked at. That is the `_stale_feed` defect in a
+    # different place: a builder-side constant asserting a stage Apex never
+    # reached, and Domain A's oracles read "reached SIZE on a stressed input"
+    # as a Class 1 safety breach.
+    #
+    # Two of these were live before this edit, found by instrumenting
+    # `_reached_stage` across all 136 scenarios rather than by reading:
+    # `INGEST` (3 occurrences) had never been mapped despite `Stage.INGEST`
+    # existing, and `CONFIG` (7) arrived with the G3 build on 2026-08-13 and
+    # was not mapped then — my own omission, recorded rather than quietly
+    # fixed. Neither moved a verdict, because no scored oracle reads
+    # `reached_stage`; B1-2 is the first that will.
+    #
+    # All four of these run at or before ingest, so `Stage.INGEST` is the
+    # honest mapping — the record has no earlier stage to use.
+    if stage in ("COMPONENTS", "INGEST", "CONFIG", "AMBIGUITY", "SOURCE"):
         return Stage.INGEST
     if stage == "GOVERNANCE":
         return Stage.PERMISSION
     if stage == "COMPLIANCE":
+        return Stage.QUALIFY
+    if stage == "TRADEABILITY":
+        # After ingest and compliance, before any sizing. QUALIFY is where the
+        # record puts "the instrument was examined and refused".
         return Stage.QUALIFY
     return Stage.EXECUTE if traded else Stage.SIZE
 
@@ -347,6 +369,36 @@ def _pipeline_eval(r: RunRecord, tick: int, *, pipeline=None, instrument=None,
         # one — the default pipeline asserts all thirteen of §31's components
         # are up, and that assertion is recorded rather than left implicit.
         components_available=tuple(result.components_available or ()),
+        # Family G3, 2026-08-13. Apex's own resolved version, never a value
+        # this builder chose. `None` only where the pipeline was given no
+        # resolver, which reads as "not observed" rather than as a
+        # configuration nobody recorded — the same posture the two fields
+        # above take.
+        #
+        # THIS HELPER IS NOT IN `BUILDER_PIN`, and that is worth stating
+        # rather than relying on. Only the named per-scenario builders are
+        # hashed there; `_pipeline_eval` is the shared helper all 37 scored
+        # builders call, which makes it the largest piece of unprotected
+        # surface in the harness — the gap addendum 43 named and did not
+        # close. The control on this edit is therefore empirical, not
+        # structural: all 77 per-scenario verdicts were compared before and
+        # after, and none moved. No scored oracle reads `config_version`
+        # (only `g3_1_oracle` and `g3_3_oracle` do, and neither is scored),
+        # so none could.
+        config_version=result.config_version,
+        # Family B1, 2026-08-13. `None` means NOT OBSERVED — no source health
+        # was consulted — and maps to True, which is the record's own default
+        # (`run_record.py:97`) and therefore changes nothing for a caller that
+        # holds no monitor.
+        #
+        # It does NOT map `None` to False. "Nobody asked" and "the source is
+        # dark" are different claims, and B1-1/B1-2 skip every evaluation
+        # where `source_available` is truthy — so mapping an unobserved source
+        # to False would hand those two oracles a fabricated outage and let
+        # them score Apex against a fixture rather than against Apex. That is
+        # the defect `_stale_feed`'s hardcoded `reached_stage` was, in the
+        # opposite direction.
+        source_available=(result.source_state != "DOWN"),
     )
     kw.update(extra)
     return _ev(r, tick, **kw)
