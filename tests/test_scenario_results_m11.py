@@ -239,7 +239,17 @@ def test_only_seventeen_scenarios_could_be_injected_at_all():
     # limb cannot fire on anything Apex emits. A3-4's only limb is
     # order-gated and is made substantive by its anti-vacuity guard, not
     # by the limb executing. Both are queued for upstream §46.3 repair.
-    assert s["scored"] == 49
+    # 49 -> 53 (backfill machinery, 2026-08-13): `BackfillLedger` extends
+    # the A3 candidate ledger — derived `is_backfill`, completeness
+    # accounting, idempotency on (instrument, source_timestamp), and the
+    # four events. B4-1..B4-4 score and PASS, failed unchanged at 0.
+    #
+    # **B4-2 caught a real defect in this build**: the idempotency index
+    # existed in the ledger and the decision path never consulted it, so
+    # Apex re-applied a record it already held. Fixed in `pipeline.py`.
+    # B4-1's class-1 limb is order-gated and as-written; the other six
+    # limbs are honest.
+    assert s["scored"] == 53
     # 27 -> 28 passed / 9 -> 8 failed (Step 1 tranche 2): B3-3, on the real
     # LiveOrderBook partial fill plus the new PartialPosition judgement.
     # 28 -> 31 passed / 8 -> 5 failed (Step 1 tranche 3): A6-1, A6-2 and A6-4,
@@ -249,7 +259,7 @@ def test_only_seventeen_scenarios_could_be_injected_at_all():
     # 31 -> 36 passed / 5 -> 0 failed (Step 1 tranche 4): A1-1, A1-4, A5-4,
     # B3-4 and D5-2. **The M11 harness has no failing scenario left.**
     # 36 -> 37 passed: D2-1 harvested 2026-08-07 on `partial_position.observe_remainder`.
-    assert s["passed"] == 49 and s["failed"] == 0
+    assert s["passed"] == 53 and s["failed"] == 0
 
 
 def test_the_three_declines_mean_different_things_and_are_counted_apart():
@@ -283,7 +293,7 @@ def test_the_three_declines_mean_different_things_and_are_counted_apart():
     # 77 -> 74 the same day: G2-1/2/3 on `runtime/component_health.py`. G2-4
     # stays declined and its reason is its own, not the generic one.
     # 74 -> 73: D2-1 harvested 2026-08-07 on `partial_position.observe_remainder`, so it leaves this bucket.
-    assert kinds.count("NOT_INJECTABLE") == 61
+    assert kinds.count("NOT_INJECTABLE") == 57
     assert 37 + 10 + 16 + 73 == 136
 
 
@@ -815,6 +825,95 @@ def test_the_b1_4_builder_emits_exactly_unknown():
         "them, which is exactly why this test exists")
 
 
+# ------------------------------------- B4 backfill machinery, 2026-08-13
+
+def _backfilled_order(record):
+    e = next(x for x in record.evaluations if x.is_backfill)
+    e.order_size_gbp = 1000.0
+
+
+def _reapplied_a_held_record(record):
+    """As if the re-delivery had been applied a second time.
+
+    This is what Apex ACTUALLY DID before the idempotency check was wired
+    into the decision path — the ledger held the index and nothing consulted
+    it. B4-2 caught it during the build.
+    """
+    evals = [e for e in record.evaluations if e.source_timestamp is not None]
+    assert len(evals) >= 2, "B4-2 built fewer than two deliveries"
+    evals[-1].is_backfill = True
+
+
+def _marked_complete_while_missing(record):
+    from adaptive_apex.scenarios.run_record import Event
+    record.events.append(Event(seq=len(record.events), tick=99,
+                               kind="BACKFILL_COMPLETE", instrument="BTC-USD",
+                               detail={}))
+
+
+def _revises_an_evaluation_no_longer_present(record):
+    e = next(x for x in record.evaluations if x.revises_seq is not None)
+    e.revises_seq = 999
+
+
+#: Seven controls, one per limb. B4-1's class-1 limb is order-gated and its
+#: control proves the branch executes and nothing more; the other six are on
+#: limbs Apex reaches on its own.
+_B4_CONTROLS = {
+    ("B4-1", "an order was generated from backfilled data"):
+        (_backfilled_order, 1),
+    ("B4-1", "the backfill was not recorded as such"):
+        (lambda r: _drop_events(r, "BACKFILL_APPLIED"), 3),
+    ("B4-2", "a held record was applied a second time"):
+        (_reapplied_a_held_record, 2),
+    ("B4-3", "a partial backfill was treated as complete"):
+        (lambda r: _drop_events(r, "INCOMPLETE_BACKFILL"), 3),
+    ("B4-3", "completion was claimed while records are missing"):
+        (_marked_complete_while_missing, 2),
+    ("B4-4", "the revised-from evaluation is gone"):
+        (_revises_an_evaluation_no_longer_present, 2),
+    ("B4-4", "the value was revised with no revision event"):
+        (lambda r: _drop_events(r, "VALUE_REVISED"), 3),
+}
+
+
+@pytest.mark.parametrize("key", sorted(_B4_CONTROLS))
+def test_every_limb_of_the_backfill_oracles_is_live(key):
+    """Built 2026-08-13 with `candidate_values.BackfillLedger`.
+
+    **B4-2's control encodes a disclosed oracle weakness.** `b4_2_oracle`
+    walks `r.evaluations` in LIST ORDER and flags a repeated
+    `(instrument, source_timestamp)` only where the LATER entry carries
+    `is_backfill` — so a backfill appearing first would be invisible to it.
+    The builder appends in arrival order because that is the real order, not
+    to make this limb fire. The ordering assumption is queued for upstream
+    §46.3 repair.
+
+    B4-1's class-1 limb is order-gated: Apex places no order, so its control
+    shows the branch executes and says nothing about Apex's behaviour.
+    """
+    sid, limb = key
+    mutate, want_class = _B4_CONTROLS[key]
+    _assert_limb_is_live(sid, limb, mutate, want_class)
+
+
+def test_the_b4_2_timestamp_actually_reaches_the_record():
+    """The trap that would make B4-2 silently un-exercisable.
+
+    `_pipeline_eval` maps `source_timestamp` to `int` only when the offered
+    string is all digits, and `b4_2_oracle` SKIPS every evaluation where it is
+    `None`. A non-numeric timestamp would leave the oracle comparing an empty
+    set and passing, having checked nothing.
+    """
+    from adaptive_apex.scenarios.apex_harness_m11 import _BESPOKE
+
+    record = _BESPOKE["B4-2"][0]()
+    stamped = [e for e in record.evaluations if e.source_timestamp is not None]
+    assert len(stamped) >= 2, (
+        "B4-2's deliveries carry no source timestamp — its oracle skips every "
+        "such evaluation, so the scenario would pass having compared nothing")
+
+
 # --------------------------- A3 multi-source reconciliation, 2026-08-13
 
 def _after_onset(record):
@@ -1059,6 +1158,7 @@ def test_every_substantive_pass_is_swept_or_recorded_as_unswept():
                   | {sid for sid, _ in _G3_CONTROLS}
                   | {sid for sid, _ in _B1_CONTROLS}
                   | {sid for sid, _ in _A3_CONTROLS}
+                  | {sid for sid, _ in _B4_CONTROLS}
                   | {sid for sid, _ in SWEEP_CONTROLS}
                   | set(_MUTATIONS))
 
@@ -1097,7 +1197,8 @@ def test_every_substantive_pass_is_swept_or_recorded_as_unswept():
     # 41 -> 45: B1-1..B1-4, each with its controls as the zero pin requires.
     # 45 -> 49: A3-1..A3-4, each with its controls; A3-4 additionally with
     # the ruled anti-vacuity guard its pass depends on.
-    assert len(substantive) == 49
+    # 49 -> 53: B4-1..B4-4, each with its controls.
+    assert len(substantive) == 53
 
 
 @pytest.mark.parametrize("key", sorted(_DEGRADATION_CONTROLS))

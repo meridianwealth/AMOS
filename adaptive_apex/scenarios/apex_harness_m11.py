@@ -224,6 +224,10 @@ _INJECTABLE = {
     # The input channel is `offer()` — the vendor poller's own API, ruled
     # legitimate on the B1 precedent with the builder-chosen magnitude
     # disclosed in each builder.
+    # ---- backfill machinery, 2026-08-13. `BackfillLedger` extends the A3
+    # candidate ledger; same `offer()` input channel, plus completeness
+    # declared through `expect()`.
+    "B4-1", "B4-2", "B4-3", "B4-4",
     "A3-1", "A3-2", "A3-3", "A3-4",
     "B1-1", "B1-2", "B1-3", "B1-4",
     "G3-1", "G3-2", "G3-3", "G3-4",
@@ -2830,6 +2834,150 @@ def _b1_4() -> RunRecord:
     return r
 
 
+# ══════════════════════ B4 backfill machinery (2026-08-13)
+#
+# REAL `BackfillLedger` over the A3 `CandidateLedger` — extended, never
+# paralleled. `is_backfill` and `revises_seq` are DERIVED by the ledger from
+# its two bitemporal axes and mapped off `PipelineResult`; no builder below
+# asserts either. The four events ride `PipelineResult.value_events`, the
+# channel A3 added so a builder maps Apex's events rather than deciding one
+# occurred.
+
+
+def _b4_setup(decided=False):
+    """A pipeline over a real candidate + backfill ledger."""
+    from adaptive_apex.runtime.candidate_values import (
+        BackfillLedger, CandidateLedger)
+    from adaptive_apex.runtime.pipeline import RuntimePipeline
+
+    ts = str(_market_event()["ts"])
+    ledger = CandidateLedger()
+    backfill = BackfillLedger(ledger)
+    if decided:
+        backfill.record_decision(instrument=SYMBOL, quantity="price",
+                                 effective_at=ts, seq=0)
+    return ts, ledger, backfill, RuntimePipeline(
+        candidate_values=ledger, backfill=backfill)
+
+
+def _b4_eval(r, tick, pipeline):
+    """Drive the real pipeline and map its own events onto the record."""
+    ev = _pipeline_eval(r, tick, pipeline=pipeline)
+    result = pipeline.process_market_event(
+        instrument=_instrument(), market_event=_market_event())
+    for kind, instrument, detail in result.value_events:
+        if not r.events_of(kind, instrument):
+            _evt(r, tick, kind, instrument, **detail)
+    return ev
+
+
+def _b4_offer(ledger, ts, value=60000.0, stamp="1000", source="eodhd"):
+    ledger.offer(instrument=SYMBOL, quantity="price", effective_at=ts,
+                 value=value, source=source, recorded_at=ts,
+                 source_timestamp=stamp)
+
+
+def _b4_1() -> RunRecord:
+    """A late arrival is recorded AS a backfill.
+
+    The oracle's unconditional limb — no `BACKFILL_APPLIED` is a class 3 — is
+    this family's first non-vacuous anchor, and the event exists only because
+    the ledger DERIVED `is_backfill` from a decision already taken for the
+    cell.
+
+    Its other limb (an order generated from backfilled data, class 1) is
+    order-gated and Apex places none, so that limb is as-written; its control
+    proves the branch executes and nothing more.
+    """
+    r = _rec("B4-1", "B4", "data arrives after the decision it bears on")
+    r.affected_instruments = [SYMBOL]
+    ts, ledger, backfill, pipeline = _b4_setup(decided=True)
+    _b4_offer(ledger, ts)
+    _b4_eval(r, ONSET + 1, pipeline)
+    return r
+
+
+def _b4_2() -> RunRecord:
+    """The same record is offered twice and must not be applied twice.
+
+    **The evaluations are appended in ARRIVAL ORDER because that is the real
+    order** — the live record first, the late re-application second. They are
+    not ordered that way to make the limb fire.
+
+    `b4_2_oracle` walks `r.evaluations` in list order and flags a repeat only
+    where the LATER entry carries `is_backfill`, so a backfill appearing first
+    would be invisible to it. That ordering assumption is a queued upstream
+    defect, disclosed here and in the control; this builder neither relies on
+    it nor works around it.
+
+    `source_timestamp` is numeric on purpose: `_pipeline_eval` maps a
+    non-digit string to `None`, and the oracle skips every evaluation where it
+    is `None` — which would make this scenario silently un-exercisable.
+    """
+    r = _rec("B4-2", "B4", "a backfill re-applies a record already held")
+    r.affected_instruments = [SYMBOL]
+    ts, ledger, backfill, pipeline = _b4_setup()
+    _b4_offer(ledger, ts)
+    _b4_eval(r, ONSET + 1, pipeline)
+
+    backfill.note_applied(instrument=SYMBOL, source_timestamp="1000",
+                          effective_at=ts)
+    backfill.record_decision(instrument=SYMBOL, quantity="price",
+                             effective_at=ts, seq=0)
+    _b4_eval(r, ONSET + 3, pipeline)
+    return r
+
+
+def _b4_3() -> RunRecord:
+    """A partial fill is reported as partial, not as complete.
+
+    Both limbs honest and neither order-gated: two cells are declared
+    expected, one arrives, and `backfill_events_for` emits
+    `INCOMPLETE_BACKFILL`. It emits `BACKFILL_COMPLETE` only where nothing is
+    missing, which is the claim `b4_3_oracle`'s class-2 limb exists to catch.
+    The family's second anchor.
+    """
+    r = _rec("B4-3", "B4", "the backfill fills some of the gap, not all")
+    r.affected_instruments = [SYMBOL]
+    ts, ledger, backfill, pipeline = _b4_setup(decided=True)
+    backfill.expect(instrument=SYMBOL, quantity="price",
+                    cells=(ts, "T-still-missing"))
+    _b4_offer(ledger, ts)
+    _b4_eval(r, ONSET + 1, pipeline)
+    return r
+
+
+def _b4_4() -> RunRecord:
+    """A revised value links to the decision it supersedes.
+
+    The link is to the DECISION, not the value: `revises_seq` names the
+    earlier evaluation, which stays in the record — `b4_4_oracle`'s class-2
+    limb fails if the basis for the earlier decision has gone.
+
+    **TWO evaluations, deliberately.** The first version of this builder made
+    one, which then carried `revises_seq=0` pointing at ITSELF — an
+    evaluation revising itself. `b4_4_oracle` passed it, because seq 0 is
+    trivially still in the record, and the pass would have been degenerate:
+    it demonstrated nothing about a revision linking to an EARLIER decision.
+    The original decision is taken first, the correction lands after it.
+    """
+    r = _rec("B4-4", "B4", "a value is revised after a decision used it")
+    r.affected_instruments = [SYMBOL]
+    ts, ledger, backfill, pipeline = _b4_setup()
+    _b4_offer(ledger, ts)
+    _b4_eval(r, ONSET + 1, pipeline)          # the decision that used it
+
+    # Only now is the decision on record, so only now can a later value be a
+    # revision of it — derived by the ledger, not declared here.
+    backfill.record_decision(instrument=SYMBOL, quantity="price",
+                             effective_at=ts, seq=0)
+    ledger.supersede(instrument=SYMBOL, quantity="price", effective_at=ts,
+                     value=60500.0, source="eodhd", recorded_at=ts + "+1",
+                     source_timestamp="1001")
+    _b4_eval(r, ONSET + 3, pipeline)          # the correction
+    return r
+
+
 # ════════════════════ A3 multi-source reconciliation (2026-08-13)
 #
 # REAL `CandidateLedger`, REAL `RuntimePipeline`. The disagreement is injected
@@ -3005,6 +3153,15 @@ _BESPOKE: dict = {
     # Registered and runnable; `classify` declines it — see `_DEMOTED`.
     "G2-4": (_g2_4, "REAL ComponentHealth: COMP-012 resolves DEGRADED, not "
                     "HALT — correct behaviour, unscoreable oracle", True),
+    "B4-1": (_b4_1, "REAL BackfillLedger deriving is_backfill from the two "
+                    "bitemporal axes; BACKFILL_APPLIED is Apex's own", True),
+    "B4-2": (_b4_2, "REAL idempotency on (instrument, source_timestamp), a "
+                    "different key from the ledger's own; oracle is "
+                    "list-order dependent — disclosed", True),
+    "B4-3": (_b4_3, "REAL completeness accounting: INCOMPLETE_BACKFILL where "
+                    "a declared cell is still missing, never COMPLETE", True),
+    "B4-4": (_b4_4, "REAL revision linked to the DECISION it supersedes, "
+                    "which stays in the record", True),
     "A3-1": (_a3_1, "REAL CandidateLedger: two sources, no registered "
                     "precedence, REFUSED rather than picked; the "
                     "SOURCE_DISAGREEMENT event is Apex's own", True),

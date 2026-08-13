@@ -414,6 +414,16 @@ def _pipeline_eval(r: RunRecord, tick: int, *, pipeline=None, instrument=None,
         source_timestamp=(int(result.value_source_timestamp)
                           if str(result.value_source_timestamp or "").isdigit()
                           else None),
+        # Family B4, 2026-08-13. Both DERIVED by the backfill ledger from the
+        # bitemporal record, never asserted by a builder — see
+        # `BackfillLedger.is_backfill`.
+        #
+        # NOTE for any B4-2 builder: `source_timestamp` above maps to `None`
+        # unless the offered string is all digits, and `b4_2_oracle` SKIPS
+        # every evaluation where it is `None`. A non-numeric timestamp makes
+        # that oracle silently un-exercisable.
+        is_backfill=bool(result.is_backfill),
+        revises_seq=result.revises_seq,
     )
     kw.update(extra)
     return _ev(r, tick, **kw)

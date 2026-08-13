@@ -20,6 +20,7 @@ from adaptive_apex.runtime.component_health import ComponentHealth
 from adaptive_apex.runtime.ambiguity import AmbiguityLedger
 from adaptive_apex.runtime.candidate_values import (
     CandidateAbsent,
+    backfill_events_for,
     CandidateLedger,
     events_for,
 )
@@ -112,6 +113,7 @@ class RuntimePipeline:
         source_health=None,
         ambiguity=None,
         candidate_values=None,
+        backfill=None,
         value_precedence=(),
         spread_monitor=None,
         fee_change_watch=None,
@@ -307,6 +309,11 @@ class RuntimePipeline:
         # vendor wins a disagreement is a governance act under the standing
         # rule; detection and refusal land, the choice is surfaced.
         self.candidate_values = candidate_values
+
+        # Family B4, 2026-08-13. `None` by default: a pipeline with no
+        # backfill ledger reports `is_backfill=False` and no missing cells,
+        # which reads as 'no completeness claim' rather than 'complete'.
+        self.backfill = backfill
         self.value_precedence = tuple(value_precedence)
         self.spread_monitor = spread_monitor
         self.fee_change_watch = fee_change_watch
@@ -440,7 +447,45 @@ class RuntimePipeline:
             "value_events": tuple(
                 (kind, inst, detail)
                 for _t, kind, inst, detail in events_for(resolved, 0)),
+            "is_backfill": False, "revises_seq": None,
+            "backfill_missing": (),
         }
+        if self.backfill is not None and resolved.taken:
+            # Read off the ledger, never asserted here. `is_backfill` is a
+            # reading of the two bitemporal axes; `revises_seq` names the
+            # decision this value supersedes.
+            taken = next((c for c in resolved.candidates
+                          if c.source == resolved.source), None)
+            if taken is not None:
+                # IDEMPOTENCY, ENFORCED HERE and not merely indexed.
+                #
+                # A record whose `(instrument, source_timestamp)` was already
+                # applied is a RE-DELIVERY, not a new application: nothing is
+                # applied, so `is_backfill` stays False and no event fires.
+                #
+                # **Apex re-applied before this existed**, and B4-2 caught it:
+                # the ledger held the index and the decision path never
+                # consulted it, so the second delivery was marked as a fresh
+                # backfill. That was an incomplete build rather than a finding
+                # about Apex, and the scenario is what surfaced it.
+                already = (
+                    taken.source_timestamp is not None
+                    and self.backfill.already_held(
+                        instrument=symbol,
+                        source_timestamp=taken.source_timestamp))
+                if not already:
+                    fields["is_backfill"] = self.backfill.is_backfill(taken)
+                    fields["revises_seq"] = self.backfill.revises_seq_for(taken)
+            state = self.backfill.completeness(
+                instrument=symbol, quantity=_PRICE, known_by=ts)
+            fields["backfill_missing"] = state.missing
+            fields["value_events"] = fields["value_events"] + tuple(
+                backfill_events_for(
+                    self.backfill, instrument=symbol, quantity=_PRICE,
+                    known_by=ts, applied=tuple(
+                        c for c in resolved.candidates
+                        if fields["is_backfill"]
+                        and self.backfill.is_backfill(c))))
         events = fields["value_events"]
         halt = None
         if not resolved.taken:

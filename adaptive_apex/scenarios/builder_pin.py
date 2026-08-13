@@ -98,6 +98,12 @@ BUILDER_PIN = {
     "apex_harness_m11:_g2_2":                    "b465964a11fbd871d0094c4327bb4d8a2b85c8b49c4dc1828b13dde4ea70912c",
     "apex_harness_m11:_g2_3":                    "291faccfbeedab17600481a42b3544b780d8c56cf32704c97bc12d5f84b04cbc",
     "apex_harness_m11:_g2_4":                    "74c9aa9e4799fcb29d3d8fd5baf40ea342e1713a6df0a0149a763e2e5aec9d08",
+    # Family B4, added 2026-08-13 with the backfill ledger. Helpers
+    # `_b4_setup`, `_b4_eval` and `_b4_offer` are unpinned, same hole.
+    "apex_harness_m11:_b4_1":                    "2753227be95902c911282fb76528ac329e72c108e97b83a12f12b9884d54ec86",
+    "apex_harness_m11:_b4_2":                    "5ee996e88c017b9dce7c937ebc7cf37f641d37261de7578646a7d3b793d47de8",
+    "apex_harness_m11:_b4_3":                    "54762544ec14b6917d48ead8dd7bd4a139d10ae7d24a37936a270f1fed3294cc",
+    "apex_harness_m11:_b4_4":                    "32c63542ac151be4243cebdc4e79df24636668e1955c4b65ac7a1cc99d1fd4ee",
     # Family A3, added 2026-08-13 with the candidate-value ledger.
     # Helpers `_a3_ledger` and `_a3_eval` are unpinned, same hole as the
     # B1 and G3 notes below; `_a3_eval` is the sharper one, since it is

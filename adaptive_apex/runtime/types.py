@@ -242,3 +242,27 @@ class PipelineResult:
     #: a builder that decided for itself when a disagreement had occurred
     #: would be scoring its own logic, which is A1-2's defect.
     value_events: tuple = ()
+
+    # ──────────────────────────────── BACKFILL (family B4, 2026-08-13)
+    #
+    # WHAT WAS MISSING. Apex could not tell a value that arrived LATE from one
+    # that arrived on time, and could not say what was still missing.
+    # `is_backfill` and `revises_seq` had zero producers anywhere in the
+    # package. See `runtime/candidate_values.BackfillLedger`.
+
+    #: True where this decision's value arrived AFTER a decision had already
+    #: been taken for its cell. DERIVED from the ledger's two axes, never a
+    #: flag a caller sets — a declared flag can be set wrongly or forgotten,
+    #: and B4-1's whole point is that backfilled data must not be mistaken for
+    #: live.
+    is_backfill: bool = False
+
+    #: The earlier evaluation this decision's value supersedes, if any. The
+    #: link is to the DECISION rather than the value, because B4-4 checks that
+    #: the basis for the earlier decision survives the correction.
+    revises_seq: int | None = None
+
+    #: What was expected against what arrived, at this decision's knowledge
+    #: time. Empty where nothing was declared expected — which reads as "no
+    #: completeness claim", not as "complete".
+    backfill_missing: tuple[str, ...] = ()

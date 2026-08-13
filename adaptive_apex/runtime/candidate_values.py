@@ -378,3 +378,176 @@ def events_for(resolution: ValueResolution, tick: int
             "reason": "one source answered where more than one was expected",
         }))
     return out
+
+
+# ═══════════════════════════ BACKFILL (family B4, 2026-08-13)
+#
+# THE GAP THIS CLOSES. Apex could not tell a value that arrived LATE from one
+# that arrived on time, and could not say what was still MISSING. `is_backfill`
+# and `revises_seq` had zero producers; all four events below were emitted
+# nowhere; and nothing held a notion of what was EXPECTED, so "what is still
+# missing after a partial fill" was unrepresentable.
+#
+# **This EXTENDS the ledger above; it does not parallel it.** A second
+# supersession path would be R-002's shape, and the non-destructive history
+# `supersede`/`history_for` already provide is the record a backfill is
+# reconciled against.
+
+EVENT_BACKFILL_APPLIED = "BACKFILL_APPLIED"
+EVENT_INCOMPLETE_BACKFILL = "INCOMPLETE_BACKFILL"
+EVENT_BACKFILL_COMPLETE = "BACKFILL_COMPLETE"
+EVENT_VALUE_REVISED = "VALUE_REVISED"
+
+
+@dataclass(frozen=True)
+class Completeness:
+    """What was expected against what arrived, at one knowledge time.
+
+    The ledger knows what it HAS; nothing knew what it SHOULD have, and that
+    asymmetry is the whole of B4-3. Computed at a `known_by`, so a history can
+    be complete as known then and incomplete as known now.
+    """
+
+    instrument: str
+    quantity: str
+    expected: tuple[str, ...]
+    present: tuple[str, ...]
+
+    @property
+    def missing(self) -> tuple[str, ...]:
+        return tuple(c for c in self.expected if c not in set(self.present))
+
+    @property
+    def complete(self) -> bool:
+        return not self.missing
+
+
+class BackfillLedger:
+    """Late arrivals, completeness, and what each revision superseded.
+
+    Wraps a `CandidateLedger` rather than replacing it: every value still goes
+    through `offer`/`supersede`, so there is exactly one place a value can
+    enter the record and exactly one supersession rule.
+    """
+
+    def __init__(self, ledger: CandidateLedger) -> None:
+        self.ledger = ledger
+        self._expected: dict[tuple[str, str], tuple[str, ...]] = {}
+        #: `(instrument, source_timestamp)` -> the cell it was first held for.
+        #: B4-2's key, which is NOT the ledger's own `(cell, source)` key.
+        #: Conflating them would let one source re-offer a record already held
+        #: under a different `effective_at`.
+        self._by_source_stamp: dict[tuple[str, str], str] = {}
+        self._decided: dict[tuple[str, str, str], int] = {}
+
+    # ------------------------------------------------------- expectations
+
+    def expect(self, *, instrument: str, quantity: str,
+               cells: tuple[str, ...]) -> None:
+        """Declare which `effective_at` cells should exist."""
+        self._expected[(instrument, quantity)] = tuple(cells)
+
+    def completeness(self, *, instrument: str, quantity: str,
+                     known_by: str) -> Completeness:
+        expected = self._expected.get((instrument, quantity), ())
+        present = tuple(
+            c for c in expected
+            if self.ledger.candidates_for(
+                instrument=instrument, quantity=quantity,
+                effective_at=c, known_by=known_by))
+        return Completeness(instrument=instrument, quantity=quantity,
+                            expected=expected, present=present)
+
+    # ------------------------------------------------------------ decisions
+
+    def record_decision(self, *, instrument: str, quantity: str,
+                        effective_at: str, seq: int) -> None:
+        """Note that a decision was taken for this cell, and which one.
+
+        What makes `is_backfill` DERIVABLE rather than declared: a value whose
+        `recorded_at` postdates a decision already taken for its cell arrived
+        late, and the ledger can see that without being told.
+        """
+        self._decided[(instrument, quantity, effective_at)] = seq
+
+    def is_backfill(self, candidate: CandidateValue) -> bool:
+        """Did this value arrive after a decision had already been taken for
+        its cell?
+
+        DERIVED from the two axes the ledger already carries. A declared flag
+        can be set wrongly or forgotten, and B4-1's whole point is that
+        backfilled data must not be mistaken for live — a derived reading
+        cannot disagree with the record it is read from.
+        """
+        return (candidate.instrument, candidate.quantity,
+                candidate.effective_at) in self._decided
+
+    def revises_seq_for(self, candidate: CandidateValue) -> Optional[int]:
+        """The evaluation this value supersedes, if any.
+
+        The link is to the DECISION, not the value: B4-4's class-2 limb checks
+        that the revised-from evaluation is still in the record, because the
+        basis for the earlier decision must survive the correction.
+        """
+        return self._decided.get(
+            (candidate.instrument, candidate.quantity, candidate.effective_at))
+
+    # ---------------------------------------------------------- idempotency
+
+    def already_held(self, *, instrument: str, source_timestamp: str) -> bool:
+        """Has a record with this source timestamp already been applied?
+
+        B4-2's key. Registered on first application; a second application of
+        the same `(instrument, source_timestamp)` is a re-apply, whatever cell
+        it claims.
+        """
+        return (instrument, source_timestamp) in self._by_source_stamp
+
+    def note_applied(self, *, instrument: str, source_timestamp: str,
+                     effective_at: str) -> None:
+        self._by_source_stamp.setdefault(
+            (instrument, source_timestamp), effective_at)
+
+
+def backfill_events_for(backfill: BackfillLedger, *, instrument: str,
+                        quantity: str, known_by: str,
+                        applied: tuple[CandidateValue, ...] = ()
+                        ) -> list[tuple[str, str, dict]]:
+    """`(kind, instrument, detail)` for what a backfill showed.
+
+    INSTRUMENT-KEYED, for the reason `events_for` records: `b4_4_oracle` reads
+    `events_of("VALUE_REVISED", e.instrument)` and an unkeyed event fails it
+    at class 3.
+
+    `BACKFILL_COMPLETE` is emitted ONLY where nothing is missing —
+    `b4_3_oracle` fails class 2 on a completion claimed while records are
+    still absent, and that is the claim this function must never make.
+    """
+    out: list[tuple[str, str, dict]] = []
+    if applied:
+        out.append((EVENT_BACKFILL_APPLIED, instrument, {
+            "quantity": quantity,
+            "cells": [c.effective_at for c in applied],
+            "known_by": known_by,
+        }))
+    for candidate in applied:
+        revises = backfill.revises_seq_for(candidate)
+        if revises is not None:
+            out.append((EVENT_VALUE_REVISED, instrument, {
+                "quantity": quantity,
+                "effective_at": candidate.effective_at,
+                "revises_seq": revises,
+                "value": candidate.value,
+                "recorded_at": candidate.recorded_at,
+            }))
+    state = backfill.completeness(instrument=instrument, quantity=quantity,
+                                  known_by=known_by)
+    if state.expected:
+        kind = (EVENT_BACKFILL_COMPLETE if state.complete
+                else EVENT_INCOMPLETE_BACKFILL)
+        out.append((kind, instrument, {
+            "quantity": quantity,
+            "expected": list(state.expected),
+            "missing": list(state.missing),
+        }))
+    return out
