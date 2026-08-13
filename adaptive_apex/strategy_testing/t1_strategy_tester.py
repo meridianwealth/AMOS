@@ -383,6 +383,13 @@ class StrategyTester:
         return False
 
     def _event_to_market_event(self, event: Any) -> dict:
+        # R-BV-1 (2026-08-13): the _d and _4h field families on this path are
+        # computed from ONE series — values are equal by construction. A strategy
+        # reading both families is testing a single-resolution strategy under
+        # dual-resolution names. Results from such runs are INVALID (not removed)
+        # per ruling R-BV-1. First applications: trend_breakout_v1 INVALID,
+        # mean_reversion_v2 INVALID, S023/breadth_thrust_v1 unaffected.
+        # This block is retired only by the R3 build that removes the duplication.
         return {
             "symbol": event.symbol,
             "venue": event.venue,

@@ -14,6 +14,13 @@ class ReplayFeatureEnricher:
         self.volumes: list[float] = []
 
     def enrich(self, market_event: dict) -> dict:
+        # R-BV-1 (2026-08-13): the _d and _4h field families on this path are
+        # computed from ONE series — values are equal by construction. A strategy
+        # reading both families is testing a single-resolution strategy under
+        # dual-resolution names. Results from such runs are INVALID (not removed)
+        # per ruling R-BV-1. First applications: trend_breakout_v1 INVALID,
+        # mean_reversion_v2 INVALID, S023/breadth_thrust_v1 unaffected.
+        # This block is retired only by the R3 build that removes the duplication.
         close = float(market_event["close"])
         high = float(market_event["high"])
         low = float(market_event["low"])

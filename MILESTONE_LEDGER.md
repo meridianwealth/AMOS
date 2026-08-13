@@ -10430,3 +10430,170 @@ Nothing was written to `05-build/open-items.md`. Three items for review:
 
 Status: **BLOCKED**, unchanged — coverage and ground truth. Nothing in this
 entry moves the gate.
+
+## Milestone 14 — addendum 44: the regime-expression rulings, recorded under
+## §51.10 — twelve items, two of them ratified before any record existed
+
+Date: 2026-08-13
+**Ratified by: Hussain** — items 1 and 2 on 2026-08-11 and 2026-08-12
+respectively; items 3 through 11 on 2026-08-13. This entry is the record
+required by §51.10: *"Every amendment carries a dated entry recording the
+ground, the evidence, the ruling, and the correction-or-restatement
+declaration. The dated entry is the record of whether an amendment is in
+force; a draft, a note, or a description of a decision is not."*
+
+**Two of these were in force with no record anywhere.** See item 12.
+
+---
+
+### 1. §35 TIMEFRAME — ratified 2026-08-11, recorded here for the first time
+
+Ground: **§51.1(e) EXTENSION**. Committed at `df59273`. The amendment has been
+in force since ratification; no vault or ledger entry recorded it until now.
+
+### 2. REGIME EXPRESSION — ratified 2026-08-12, recorded here for the first time
+
+A regime call is a **probability distribution across regime states**, not one
+declared state with a confidence number. At most **three** states; a fourth
+requires an amendment under §51 and evidence of persistence. Every call is
+marked **FILTERED** (computed only from data available at the time of the
+call) or **SMOOTHED** (computed using data that arrived later), and **only a
+FILTERED call may inform a decision**. Uncertainty is a property of the
+distribution: where no state dominates the call is **MIXED_OR_UNCERTAIN** and
+the reason is stated from §21's closed set. A transition is a **change in the
+distribution**, not a switch between labels.
+
+Basis cited as a **class of finding under §51.2**.
+
+### 3. PLACEMENT — ratified 2026-08-13
+
+The clause lands in **§21, immediately before the closed-set clause**, so the
+object is specified before its properties. Field-level landing and any §35
+expression are **deferred to the object-spec turn**.
+
+*Landed this turn.* §21 was 36 lines; the clause is now line 34 and the
+closed-set clause line 35.
+
+### 4. §36 READING CORRECTION — ratified 2026-08-13
+
+**§36's regime row is the DETECTOR'S LIFECYCLE**, on the same axis as its seven
+sibling rows — not the market's states. A drafted insertion there was
+abandoned, evidenced by the vault's own `COMMIT_EDITMSG`. **`trending`,
+`ranging` and `volatile` appear nowhere in ARCH-06.**
+
+This corrects an earlier misreading. Recorded as a correction, not a
+restatement.
+
+### 5. R-OM-1 — OBJECT SHAPE
+
+`Observation` carries the data resolution, and is specified in **§35 as prose
+in the manner of OBJ-RUN**. The regime call is a **canonical object** carrying
+the distribution, the FILTERED/SMOOTHED marker and the uncertainty reason.
+OBJ-RUN's three scalars are **retained as a derived, non-settable projection**.
+
+*Basis:* master-data-with-read-only-copies is a recognised SSOT configuration
+("Single source of truth", Wikipedia; verified 2026-08-13). Canonical
+estimation produces a distribution — Hamilton 1989, *Econometrica* 57(2);
+Rabiner 1989, *Proc. IEEE* 77(2); Zucchini, MacDonald & Langrock 2016, CRC
+Press. Four-plus states overfit — Frühwirth-Schnatter 2006, Springer;
+corroborated in application by arXiv:2605.27848 (verified).
+
+### 6. R-OM-2 — CLOSED-SET HOME
+
+The uncertainty closed set moves to a **neutral spec-level home read by both
+production and the oracles**; neither imports from the other. **The pinned copy
+in `family_c_rev.py` stays untouched** and becomes a conformance check via one
+equality test.
+
+*Basis:* the SSOT principle; oracle/SUT independence mandated in DO-178C,
+ISO 26262, FDA guidance and IEEE 1012 (NASA Software Engineering Handbook
+R084; verified 2026-08-13).
+
+### 7. R-OM-3 — MARKER RELATION
+
+`is_backfill`/`revises_seq` and FILTERED/SMOOTHED are retained as **two
+formally distinct time axes** — observation arrival versus the call's
+information set. **Neither merged nor derived from the other.** The axis
+definitions are recorded in the spec.
+
+*Basis:* the valid-time/transaction-time distinction, standard in finance —
+Neelamegam, Bhogal, Samimi & Ozturkoglu 2026, *J. Data, Information and
+Management* 8:71–96, DOI 10.1007/s42488-026-00162-x (verified 2026-08-13);
+Hamilton 1989; and §29's own `covers(as_of, known_by)` precedent.
+
+### 8. R-OM-4 — SYNC CONTRACT
+
+`REGIME_UNCERTAIN` is **derived**: entry follows from the distribution being
+MIXED_OR_UNCERTAIN and is **never independently set**. §36 line 25's envelope
+attaches to the **transition record**, not to the derived value. The same
+pattern is reserved for `TRANSITION_IN_PROGRESS` and `SHIFT_DETECTED`.
+
+*Basis:* the SSOT copy taxonomy — independently updated copies require
+reconciliation (verified); derived state is computed, not saved
+(event-sourcing projection principle).
+
+### 9. R-BV-1 — BACKTEST VALIDITY
+
+Replay and backtest results from runs whose strategy read **both the `_d` and
+`_4h` families** are **INVALID, not removed**.
+
+*Ground:* fabricated resolution. The Step 4 narrowed report, verified at HEAD,
+found `ReplayRunner._event_to_market_event` and
+`StrategyTester._event_to_market_event` map **one CSV series into both
+contracts**, and `ReplayFeatureEnricher` computes both indicator families from
+the same arrays — **values equal by construction**. Live and EODHD paths merely
+discard a known interval at one site each.
+
+The reversal path is open, per the **BLOCKED-not-removed** pattern. Warning
+blocks land at the eight sites named in item 11's register line.
+
+### 10. R-BV-1 SCOPING
+
+**Built-but-unread falls OUTSIDE the criterion.** Invalidity flows from a
+strategy **acting on** fabricated resolution; constructed-then-discarded output
+influences nothing.
+
+### 11. R-BV-1 FIRST APPLICATIONS
+
+* **S023 / `breadth_thrust_v1` — UNAFFECTED.** It reads exactly one daily
+  field, and its fills are priced off unsuffixed base keys.
+* **`trend_breakout_v1` — INVALID.** Reads both families.
+* **`mean_reversion_v2` — INVALID.** Reads both families.
+
+Verified at HEAD `643689f`.
+
+### 12. RECORD NOTE — the gap this entry cures
+
+**Items 1 and 2 were ratified before any vault or ledger record existed.** The
+sole prior trace of item 2 was an **abandoned commit message**. This entry
+cures that gap and is the first record of either.
+
+Anchor references for items 5 through 8 were **fetched and confirmed
+2026-08-13**. **No reference cites a document claimed to exist in the vault** —
+each is an external, independently checkable source.
+
+---
+
+### CORRECTION OR RESTATEMENT
+
+**Item 4 is a CORRECTION**: §36's regime row was previously read as the
+market's states and is the detector's lifecycle. **Item 12 records a
+RESTATEMENT gap rather than a substantive change**: items 1 and 2 were already
+in force, and what changes today is that they are on the record.
+
+Items 3 and 5 through 11 are **new rulings**, neither correcting nor restating
+anything previously recorded.
+
+### WHAT THIS ENTRY DOES NOT DO
+
+- It does not land the §35/`Observation` spec, the regime object, or the
+  closed-set relocation. All three are the next regime-track turn.
+- It does not rule on **source provenance** — that is pending its own ruling.
+- It does not fix the duplication R-BV-1 describes. The warning blocks are
+  markers, not a repair; they are retired only by the R3 build that removes
+  the duplication.
+- It does not touch any gate, oracle, or `family_*.py`, and **no gate criterion
+  moves**.
+
+Status: **M14 BLOCKED, unchanged** — coverage, ground truth, Sharia authority.
+Nothing in this entry bears on any of the three.

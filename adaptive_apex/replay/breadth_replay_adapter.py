@@ -205,6 +205,16 @@ class BreadthAwareStrategyTester(StrategyTester):
     """
 
     def _event_to_market_event(self, event) -> dict:
+        # R-BV-1 (2026-08-13): the _d and _4h field families on this path are
+        # computed from ONE series — values are equal by construction. A strategy
+        # reading both families is testing a single-resolution strategy under
+        # dual-resolution names. Results from such runs are INVALID (not removed)
+        # per ruling R-BV-1. First applications: trend_breakout_v1 INVALID,
+        # mean_reversion_v2 INVALID, S023/breadth_thrust_v1 unaffected.
+        # This block is retired only by the R3 build that removes the duplication.
+        # Additionally on THIS path: `breadth_advance_pct_d` is asserted with a
+        # `_d` suffix from a single `breadth_advance_pct` field, so the suffix
+        # claims a daily resolution nothing here backs.
         market_event = super()._event_to_market_event(event)
         market_event["breadth_advance_pct_d"] = float(event.breadth_advance_pct)
         market_event["spread_bps"] = ISUS_SPREAD_BPS
