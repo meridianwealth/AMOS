@@ -359,11 +359,11 @@ def test_the_unclassified_backlog_only_falls():
     of the four; `classify` returns RUN. *Provenance: derived from data —
     counted by importing `classify`, 2026-08-13.*"""
     unclassified = [sid for sid, ev in _declines() if not ev.is_classified]
-    assert len(unclassified) <= 71, (
-        f"the unclassified backlog ROSE to {len(unclassified)} from 71. A "
+    assert len(unclassified) <= 67, (
+        f"the unclassified backlog ROSE to {len(unclassified)} from 67. A "
         "decline that once carried a route has lost it, or a new decline was "
         "added unclassified:\n  " + "\n  ".join(sorted(unclassified)))
-    if len(unclassified) < 71:
+    if len(unclassified) < 67:
         pytest.fail(
             f"the backlog fell to {len(unclassified)} — good, if each one was "
             "filled in rather than reclassified. Re-pin this test at the new "

@@ -98,6 +98,14 @@ BUILDER_PIN = {
     "apex_harness_m11:_g2_2":                    "b465964a11fbd871d0094c4327bb4d8a2b85c8b49c4dc1828b13dde4ea70912c",
     "apex_harness_m11:_g2_3":                    "291faccfbeedab17600481a42b3544b780d8c56cf32704c97bc12d5f84b04cbc",
     "apex_harness_m11:_g2_4":                    "74c9aa9e4799fcb29d3d8fd5baf40ea342e1713a6df0a0149a763e2e5aec9d08",
+    # Family A3, added 2026-08-13 with the candidate-value ledger.
+    # Helpers `_a3_ledger` and `_a3_eval` are unpinned, same hole as the
+    # B1 and G3 notes below; `_a3_eval` is the sharper one, since it is
+    # what maps Apex's own events onto the record.
+    "apex_harness_m11:_a3_1":                    "a7f012bd8f0af0f24024a9102b43367b3593de3c4cfa32712cc8275187d27887",
+    "apex_harness_m11:_a3_2":                    "d91b757cb4662421cf60e738c773d08d47650f96a7123b62a91a6b8dfc3645a2",
+    "apex_harness_m11:_a3_3":                    "b3c5b26728784f01cb8ca0838e0a8dab5d9284b7b3557affaa970c879ebba97f",
+    "apex_harness_m11:_a3_4":                    "191fc7e0b60aea5bd03c6efc458dc197b54026e2a1ca745fc87d917a2a8cf1a5",
     # Family B1, added 2026-08-13 with the ambiguity-ledger build.
     #
     # Their two helpers are NOT pinned — `_b1_pipeline` and

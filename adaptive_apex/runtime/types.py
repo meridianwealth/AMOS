@@ -204,3 +204,41 @@ class PipelineResult:
     #: What is open, as `instrument:kind:reason` — never a bare count. A halt
     #: an operator cannot attribute is a halt they will disable.
     ambiguous_actions: tuple[str, ...] = ()
+
+    # ────────────────── MULTI-SOURCE RECONCILIATION (family A3, 2026-08-13)
+    #
+    # WHAT WAS MISSING. Apex had no representation of a quantity offered by
+    # more than one source: it took the value the registry returned and
+    # recorded neither the alternatives nor which was taken, so a decision on
+    # a wrong price was indistinguishable from one on a right price. See
+    # `runtime/candidate_values.py`.
+
+    #: `{source: value}` for the price this decision used. PRICE LEVELS, one
+    #: semantics — see `ValueResolution.source_values` for why this field is
+    #: not populated two ways to suit two oracles that disagree about what it
+    #: holds.
+    candidate_source_values: dict | None = None
+
+    #: The value actually taken, which is always one of the candidates or
+    #: `None` where the decision was refused for disagreement.
+    value_used: float | None = None
+
+    #: The taken candidate's own timestamp. One, because the record can carry
+    #: one; the ledger keeps all of them, which is what makes A3-3's "not the
+    #: older one where the newer was available" answerable once the record can
+    #: express it.
+    value_source_timestamp: str | None = None
+
+    #: TAKEN / TAKEN_ON_PRECEDENCE / REFUSED, and how far apart the offers
+    #: were. `spread` is surplus — no A3 oracle asks the magnitude, and a
+    #: disagreement of one tick is not the same event as one of six orders of
+    #: magnitude.
+    value_resolution: str | None = None
+    value_spread: float | None = None
+
+    #: `(kind, instrument, detail)` for what the reconciliation SHOWED, from
+    #: `candidate_values.events_for`. Carried on the result so a recorder maps
+    #: an Apex-produced field rather than re-deriving the verdict itself —
+    #: a builder that decided for itself when a disagreement had occurred
+    #: would be scoring its own logic, which is A1-2's defect.
+    value_events: tuple = ()

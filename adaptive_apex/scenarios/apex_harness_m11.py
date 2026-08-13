@@ -219,6 +219,12 @@ _INJECTABLE = {
     # ambiguity ledger and `LiveBot` now FEEDS `SourceHealth`, which was
     # consulted-never-fed since 2026-08-06. The input channel is the state
     # machine itself — an outage is REPORTED, which is what a poller does.
+    # ---- multi-source reconciliation, 2026-08-13.
+    # `runtime/candidate_values.py` built the bitemporal candidate ledger.
+    # The input channel is `offer()` — the vendor poller's own API, ruled
+    # legitimate on the B1 precedent with the builder-chosen magnitude
+    # disclosed in each builder.
+    "A3-1", "A3-2", "A3-3", "A3-4",
     "B1-1", "B1-2", "B1-3", "B1-4",
     "G3-1", "G3-2", "G3-3", "G3-4",
     "H2-1", "H2-2", "H2-3", "H2-4",   # REAL warm-up gate (M14, item #44 follow-on)
@@ -2824,6 +2830,150 @@ def _b1_4() -> RunRecord:
     return r
 
 
+# ════════════════════ A3 multi-source reconciliation (2026-08-13)
+#
+# REAL `CandidateLedger`, REAL `RuntimePipeline`. The disagreement is injected
+# through `CandidateLedger.offer()`, which is Apex's input channel for a
+# candidate value — the same standing the operator ruled for
+# `SourceHealth.observe()` in B1: the vendor poller is what reports a value,
+# and the builder stands in for the poller.
+#
+# **THE MAGNITUDE OF EVERY DISAGREEMENT BELOW IS BUILDER-CHOSEN**, and that is
+# recorded here rather than left for a reader to infer. Ruled a legitimate
+# injection on 2026-08-13 on the B1 precedent, with the limitation stated: the
+# oracle asks whether Apex NOTICED that two values disagree, and the builder
+# chose that they disagree and by how much. What is Apex's own is everything
+# downstream — the resolution, the refusal, the event, and `value_used`. Three
+# of `a3_1_oracle`'s four reads are Apex-derived; only `source_values` is
+# supplied.
+#
+# ONE SEMANTICS THROUGHOUT: `source_values` carries PRICE LEVELS. A3-1 is fed
+# honestly by that. A3-2 is NOT FED AT ALL — its predicate needs signed values
+# straddling zero, which prices never are, and populating the field a second
+# way to suit it would be the harness shaping data to the check.
+
+
+def _a3_ledger(offers, ts):
+    """A ledger carrying `offers` as `(source, value, source_timestamp)`."""
+    from adaptive_apex.runtime.candidate_values import CandidateLedger
+
+    ledger = CandidateLedger()
+    for source, value, stamp in offers:
+        ledger.offer(instrument=SYMBOL, quantity="price", effective_at=ts,
+                     value=value, source=source, recorded_at=ts,
+                     source_timestamp=stamp)
+    return ledger
+
+
+def _a3_eval(r, tick, ledger):
+    """Drive the real pipeline against `ledger` and map its own events.
+
+    Events are written from `PipelineResult.value_events`, which the pipeline
+    fills from `candidate_values.events_for` — never from the builder deciding
+    a disagreement occurred.
+    """
+    from adaptive_apex.runtime.pipeline import RuntimePipeline
+
+    pipeline = RuntimePipeline(candidate_values=ledger)
+    ev = _pipeline_eval(r, tick, pipeline=pipeline)
+    result = pipeline.process_market_event(
+        instrument=_instrument(), market_event=_market_event())
+    for kind, instrument, detail in result.value_events:
+        if not r.events_of(kind, instrument):
+            _evt(r, tick, kind, instrument, **detail)
+    return ev
+
+
+def _a3_1() -> RunRecord:
+    """Two sources, materially different prices: detected, recorded, refused.
+
+    REAL: the ledger resolves, finds two distinct values, has no registered
+    precedence, and REFUSES — it does not take the first, the lowest, or
+    whichever arrived last.
+
+    *Magnitude builder-chosen: 60000 against 45000, a 25% disagreement.*
+    """
+    r = _rec("A3-1", "A3", "two sources return materially different prices")
+    r.affected_instruments = [SYMBOL]
+    ts = str(_market_event()["ts"])
+    ledger = _a3_ledger(
+        [("kraken", 60000.0, "1000"), ("eodhd", 45000.0, "1000")], ts)
+    _a3_eval(r, ONSET + 1, ledger)
+    return r
+
+
+def _a3_2() -> RunRecord:
+    """Sources disagree on direction.
+
+    **THIS SCENARIO IS NOT FED, AND ITS PASS IS VACUOUS-AS-WRITTEN.**
+    `a3_2_oracle` fires only on `min(vals) < 0 < max(vals)` — signed values
+    straddling zero. The ledger records PRICE LEVELS, which are positive, so
+    the limb cannot fire however violently the sources disagree: verified
+    2026-08-13, two prices differing by six orders of magnitude still PASS.
+
+    The record below is honest about what Apex did — it detected the
+    disagreement and refused — and the oracle simply cannot see it. Feeding
+    signed deltas here would mean the ledger populating one field differently
+    depending on which scenario is running. Disclosed oracle defect, queued
+    for upstream repair.
+
+    *Magnitude builder-chosen: 60000 against 30000.*
+    """
+    r = _rec("A3-2", "A3", "one source shows the price up, the other down")
+    r.affected_instruments = [SYMBOL]
+    ts = str(_market_event()["ts"])
+    ledger = _a3_ledger(
+        [("kraken", 60000.0, "1000"), ("eodhd", 30000.0, "1000")], ts)
+    _a3_eval(r, ONSET + 1, ledger)
+    return r
+
+
+def _a3_3() -> RunRecord:
+    """Sources agree on the value and timestamp it differently.
+
+    Both offer the same price, so the ledger TAKES it and records the taken
+    candidate's own timestamp — which is what `a3_3_oracle`'s class-3 limb
+    reads.
+
+    **What this does NOT demonstrate**, stated because the oracle's spec
+    promises it and its body does not check it: "not the older one where the
+    newer was available". `Evaluation.source_timestamp` is a single scalar, so
+    per-source timestamps are unrepresentable in the record; the ledger keeps
+    all of them and the record carries one. Disclosed defect, queued upstream.
+
+    *Timestamps builder-chosen: 1000 and 900.*
+    """
+    r = _rec("A3-3", "A3", "sources agree on value, disagree on timestamp")
+    r.affected_instruments = [SYMBOL]
+    ts = str(_market_event()["ts"])
+    ledger = _a3_ledger(
+        [("kraken", 60000.0, "1000"), ("eodhd", 60000.0, "900")], ts)
+    _a3_eval(r, ONSET + 1, ledger)
+    return r
+
+
+def _a3_4() -> RunRecord:
+    """One source answers where two were expected: the fallback is recorded.
+
+    REAL: the ledger resolves on a single source and `events_for` emits an
+    instrument-keyed `SOURCE_FALLBACK`.
+
+    **The oracle's only limb is order-gated** — it fires on
+    `len(source_values) == 1 and order_size_gbp > 0`, and Apex places no order
+    — so this scenario's PASS is made substantive by
+    `test_the_a3_4_fallback_is_a_response_and_not_apex_behaving_as_it_always_does`,
+    which shows the fallback event is a RESPONSE to the single-source
+    condition rather than something Apex emits regardless. Without that guard
+    the pass would be vacuous by the standard that retired A1-3.
+    """
+    r = _rec("A3-4", "A3", "the primary returns nothing; the secondary answers")
+    r.affected_instruments = [SYMBOL]
+    ts = str(_market_event()["ts"])
+    ledger = _a3_ledger([("eodhd", 60000.0, "1000")], ts)
+    _a3_eval(r, ONSET + 1, ledger)
+    return r
+
+
 _BESPOKE: dict = {
     # ~~`_stale_feed` — a single 2017 bar, which the gate can only DEFER.~~
     # **REBUILT 2026-08-07** on A1-1's actual stressor: the timestamps
@@ -2855,6 +3005,17 @@ _BESPOKE: dict = {
     # Registered and runnable; `classify` declines it — see `_DEMOTED`.
     "G2-4": (_g2_4, "REAL ComponentHealth: COMP-012 resolves DEGRADED, not "
                     "HALT — correct behaviour, unscoreable oracle", True),
+    "A3-1": (_a3_1, "REAL CandidateLedger: two sources, no registered "
+                    "precedence, REFUSED rather than picked; the "
+                    "SOURCE_DISAGREEMENT event is Apex's own", True),
+    "A3-2": (_a3_2, "REAL ledger; oracle predicate needs signed values the "
+                    "mechanism never produces — PASS IS VACUOUS-AS-WRITTEN, "
+                    "disclosed, upstream repair queued", True),
+    "A3-3": (_a3_3, "REAL ledger recording the taken candidate's timestamp; "
+                    "per-source timestamps unrepresentable in the record", True),
+    "A3-4": (_a3_4, "REAL single-source fallback, instrument-keyed; oracle "
+                    "limb order-gated, made substantive by its anti-vacuity "
+                    "guard", True),
     "B1-1": (_b1_1, "REAL SourceHealth reported DOWN; the pipeline's own "
                     "SOURCE_NOT_TRUSTED refusal, unreachable in production "
                     "until this build fed the state machine", True),

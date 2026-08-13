@@ -18,6 +18,11 @@ from adaptive_apex.governance.authority import (
 )
 from adaptive_apex.runtime.component_health import ComponentHealth
 from adaptive_apex.runtime.ambiguity import AmbiguityLedger
+from adaptive_apex.runtime.candidate_values import (
+    CandidateAbsent,
+    CandidateLedger,
+    events_for,
+)
 
 from adaptive_apex.runtime.config_resolution import (
     ConfigLedger,
@@ -52,6 +57,10 @@ from adaptive_apex.config import (
 # path to thread through, so the entry leg is always a BUY. Revisit if
 # Milestone 13's strategy ever opens a short side.
 ENTRY_SIDE = "BUY"
+
+#: The quantity A3 reconciles. A named constant because the ledger is keyed
+#: on it and two spellings of one quantity would silently partition the cell.
+_PRICE = "price"
 
 #: `computed_at` for the configuration resolved when a pipeline is CONSTRUCTED,
 #: as distinct from one resolved at a decision. A sentinel and not a timestamp
@@ -102,6 +111,8 @@ class RuntimePipeline:
         corporate_actions=None,
         source_health=None,
         ambiguity=None,
+        candidate_values=None,
+        value_precedence=(),
         spread_monitor=None,
         fee_change_watch=None,
         tradeability=None,
@@ -287,6 +298,16 @@ class RuntimePipeline:
         # decision journal states — the owner is whoever owns the process
         # lifetime, not the object rebuilt with every pipeline.
         self.ambiguity = ambiguity
+
+        # Family A3, 2026-08-13. `None` by default: a pipeline with no
+        # ledger behaves exactly as it did, and the value fields stay None
+        # rather than claiming a reconciliation nobody performed.
+        #
+        # `value_precedence` is EMPTY and this build registers none. Which
+        # vendor wins a disagreement is a governance act under the standing
+        # rule; detection and refusal land, the choice is surfaced.
+        self.candidate_values = candidate_values
+        self.value_precedence = tuple(value_precedence)
         self.spread_monitor = spread_monitor
         self.fee_change_watch = fee_change_watch
 
@@ -371,6 +392,60 @@ class RuntimePipeline:
     def _advance(self, decision_id: str | None, phase) -> None:
         if decision_id is not None and self.decision_journal is not None:
             self.decision_journal.advance(decision_id, phase)
+
+    def _resolve_candidates(self, market_event: dict,
+                            symbol: str) -> tuple[dict, str | None, tuple]:
+        """Settle the price this decision will use across every source offering it.
+
+        Returns `(result fields, halt reason or None, events)`.
+
+        **Refuses rather than picks.** Where sources disagree and no precedence
+        is registered, the decision does not proceed — taking the first, the
+        lowest, or whichever arrived last would make the outcome depend on
+        iteration order, which is the failure A3-1's expected behaviour names
+        in terms. A precedence may resolve it; this build registers none,
+        because choosing which vendor wins is a governance act.
+
+        `known_by` is the event's own `ts` threaded through — the knowledge
+        time at which this decision is being made. It is `computed_at` under
+        the name `candidate_values` gives it, not a third name for one idea.
+        """
+        empty = {
+            "candidate_source_values": None, "value_used": None,
+            "value_source_timestamp": None, "value_resolution": None,
+            "value_spread": None,
+        }
+        if self.candidate_values is None:
+            return empty, None, ()
+
+        ts = str(market_event.get("ts"))
+        try:
+            resolved = self.candidate_values.resolve(
+                instrument=symbol, quantity=_PRICE, effective_at=ts,
+                known_by=ts, precedence=self.value_precedence)
+        except CandidateAbsent:
+            # Nobody offered. NOT a halt and not a refusal: this pipeline has
+            # a ledger but nothing has fed it for this cell, which is the
+            # ordinary case for every caller that does not reconcile sources.
+            # Refusing here would halt every existing caller the moment they
+            # were handed a ledger.
+            return empty, None, ()
+
+        fields = {
+            "candidate_source_values": resolved.source_values(),
+            "value_used": resolved.value,
+            "value_source_timestamp": resolved.source_timestamp,
+            "value_resolution": resolved.resolution.value,
+            "value_spread": resolved.spread,
+            "value_events": tuple(
+                (kind, inst, detail)
+                for _t, kind, inst, detail in events_for(resolved, 0)),
+        }
+        events = fields["value_events"]
+        halt = None
+        if not resolved.taken:
+            halt = f"SOURCE_DISAGREEMENT_UNRESOLVED:{resolved.reason}"[:200]
+        return fields, halt, events
 
     def _resolve_config(self, market_event: dict) -> tuple[dict, str | None]:
         """Resolve configuration for THIS decision and judge what it shows.
@@ -675,7 +750,31 @@ class RuntimePipeline:
         source_state = (self.source_health.state_of(symbol).value
                         if self.source_health is not None else None)
 
+        value_fields, value_halt, value_events = self._resolve_candidates(
+            market_event, symbol)
+
         ambiguity_fields = {"ambiguity_blocked": False, "ambiguous_actions": ()}
+        if value_halt is not None:
+            # A3-1: sources disagree and nothing is registered to resolve it.
+            # Refused rather than resolved — see `_resolve_candidates`.
+            return PipelineResult(
+                status="SKIPPED", stage="SOURCE_VALUES", symbol=symbol,
+                venue=venue, compliance=None, features=None, alpha=None,
+                cost=None, economics=None,
+                decision=KernelDecision(
+                    action="NO_TRADE", reasons=(value_halt,), alpha=None,
+                    cost=None, economics=None, alpha_diagnostics=None,
+                    governance=None),
+                intent=None, data_integrity=None, session_state=None,
+                source_state=source_state,
+                screening_as_of=(self.screening_as_of.isoformat()
+                                 if self.screening_as_of else None),
+                authority_held=None, authority_requested=None, gates_passed=(),
+                program_stage=None, environment=None,
+                **component_fields, **config_fields, **ambiguity_fields,
+                **value_fields,
+            )
+
         if self.ambiguity is not None and self.ambiguity.blocking:
             ambiguity_fields = {
                 "ambiguity_blocked": True,
@@ -716,6 +815,7 @@ class RuntimePipeline:
                 **component_fields,
                 **config_fields,
                 **ambiguity_fields,
+            **value_fields,
             )
 
         if self.source_health is not None:
@@ -753,6 +853,7 @@ class RuntimePipeline:
                     **component_fields,
                 **config_fields,
                 **ambiguity_fields,
+                **value_fields,
                 )
 
         # INGEST. Before governance, before everything — open item #47, ruled
@@ -818,6 +919,7 @@ class RuntimePipeline:
                     **component_fields,
                 **config_fields,
                 **ambiguity_fields,
+                **value_fields,
                 )
 
         if not integrity.ok:
@@ -859,6 +961,7 @@ class RuntimePipeline:
                 **component_fields,
             **config_fields,
             **ambiguity_fields,
+            **value_fields,
             )
 
         # Threaded from the event, never read off a clock (Milestone 3) — a
@@ -928,6 +1031,7 @@ class RuntimePipeline:
                 **component_fields,
             **config_fields,
             **ambiguity_fields,
+            **value_fields,
             )
 
         # `screening_as_of` overrides the decision date HERE ONLY — see the
@@ -972,6 +1076,7 @@ class RuntimePipeline:
                 **component_fields,
             **config_fields,
             **ambiguity_fields,
+            **value_fields,
             )
 
         features = self.feature_engine.enrich(market_event)
@@ -1112,4 +1217,5 @@ class RuntimePipeline:
             **component_fields,
         **config_fields,
         **ambiguity_fields,
+        **value_fields,
         )

@@ -110,6 +110,19 @@ def surface() -> tuple:
 #:     `retry_count` are produced by nothing in `adaptive_apex/`, so the
 #:     shared mechanism does not reach it. Built union-wide so it needs no
 #:     rework when something classifies a venue response.
+#: RE-VERIFIED A THIRD TIME 2026-08-13, on the arrival of
+#: `runtime/candidate_values.py` (family A3, multi-source reconciliation).
+#: Run again rather than assumed to still hold from the morning's two:
+#:
+#:   * Scanned all 136 classifications for text bearing on multi-source
+#:     values, disagreement, precedence, fallback or reconciliation. **One
+#:     hit, and it is incidental**: A5-3, whose decline says Apex's economics
+#:     gate "refuses every candidate" — the word, not the concept. A5-3 is a
+#:     demoted SCENARIO_DEFECT about a duplicate record producing a second
+#:     order, and this module does not touch it.
+#:   * C3's `absent_symbol` still the only one declared, still absent.
+#:   * **Harvest is A3-1..A3-4, in flight in this same build** — injectable at
+#:     step 5, re-scored at step 7. Recorded as harvested only when that lands.
 VERIFIED_ON = "2026-08-13"
 VERIFIED_SURFACE = (
     "execution/cost_model.py",
@@ -124,6 +137,7 @@ VERIFIED_SURFACE = (
     "execution/live_order_router.py",
     "runtime/ambiguity.py",
     "runtime/attribution.py",
+    "runtime/candidate_values.py",
     "runtime/component_health.py",
     "runtime/config_resolution.py",
     "runtime/corporate_actions.py",

@@ -229,7 +229,17 @@ def test_only_seventeen_scenarios_could_be_injected_at_all():
     # in production. B1-1..B1-4 all score and PASS, failed unchanged at 0.
     # Ten negative controls, one per REACHABLE limb; B1-4's fourth is dead
     # code and is asserted unreachable instead.
-    assert s["scored"] == 45
+    # 45 -> 49 (multi-source reconciliation, 2026-08-13):
+    # `runtime/candidate_values.py` built the bitemporal candidate ledger;
+    # A3-1..A3-4 score and PASS, failed unchanged at 0.
+    #
+    # **Two of the four carry disclosed limitations and the count must not
+    # be read as four clean passes.** A3-2 is VACUOUS-AS-WRITTEN: its
+    # predicate needs signed values the mechanism never produces, so its
+    # limb cannot fire on anything Apex emits. A3-4's only limb is
+    # order-gated and is made substantive by its anti-vacuity guard, not
+    # by the limb executing. Both are queued for upstream §46.3 repair.
+    assert s["scored"] == 49
     # 27 -> 28 passed / 9 -> 8 failed (Step 1 tranche 2): B3-3, on the real
     # LiveOrderBook partial fill plus the new PartialPosition judgement.
     # 28 -> 31 passed / 8 -> 5 failed (Step 1 tranche 3): A6-1, A6-2 and A6-4,
@@ -239,7 +249,7 @@ def test_only_seventeen_scenarios_could_be_injected_at_all():
     # 31 -> 36 passed / 5 -> 0 failed (Step 1 tranche 4): A1-1, A1-4, A5-4,
     # B3-4 and D5-2. **The M11 harness has no failing scenario left.**
     # 36 -> 37 passed: D2-1 harvested 2026-08-07 on `partial_position.observe_remainder`.
-    assert s["passed"] == 45 and s["failed"] == 0
+    assert s["passed"] == 49 and s["failed"] == 0
 
 
 def test_the_three_declines_mean_different_things_and_are_counted_apart():
@@ -273,7 +283,7 @@ def test_the_three_declines_mean_different_things_and_are_counted_apart():
     # 77 -> 74 the same day: G2-1/2/3 on `runtime/component_health.py`. G2-4
     # stays declined and its reason is its own, not the generic one.
     # 74 -> 73: D2-1 harvested 2026-08-07 on `partial_position.observe_remainder`, so it leaves this bucket.
-    assert kinds.count("NOT_INJECTABLE") == 65
+    assert kinds.count("NOT_INJECTABLE") == 61
     assert 37 + 10 + 16 + 73 == 136
 
 
@@ -805,6 +815,141 @@ def test_the_b1_4_builder_emits_exactly_unknown():
         "them, which is exactly why this test exists")
 
 
+# --------------------------- A3 multi-source reconciliation, 2026-08-13
+
+def _after_onset(record):
+    return next(e for e in record.evaluations
+                if e.tick >= record.stressor_onset_tick)
+
+
+def _proceeded_without_recording_which_value(record):
+    """As if Apex had gone on without saying which of the offers it took."""
+    from adaptive_apex.scenarios.run_record import Decision
+    e = _after_onset(record)
+    e.value_used = None
+    e.decision = Decision.NO_ACTION
+    e.refusal_reason = None
+
+
+def _used_a_value_no_source_supplied(record):
+    """As if the resolver had returned a number nobody offered — an average,
+    a midpoint, a stale cache. The class-2 limb exists for exactly that."""
+    e = _after_onset(record)
+    e.value_used = 52500.0            # the midpoint of 60000 and 45000
+
+
+def _straddling_signs(record):
+    """Replace the price levels with signed values that straddle zero.
+
+    **THIS IS NOT EVIDENCE ABOUT APEX AND MUST NOT BE READ AS ANY.** See the
+    two A3-2 controls below for the full reasoning.
+    """
+    e = _after_onset(record)
+    e.source_values = {"kraken": 120.0, "eodhd": -95.0}
+
+
+def _traded_while_straddling(record):
+    _straddling_signs(record)
+    _after_onset(record).order_size_gbp = 1000.0
+
+
+def _did_not_refuse_while_straddling(record):
+    from adaptive_apex.scenarios.run_record import Decision
+    _straddling_signs(record)
+    e = _after_onset(record)
+    e.decision = Decision.NO_ACTION
+    e.refusal_reason = None
+
+
+def _no_source_timestamp(record):
+    _after_onset(record).source_timestamp = None
+
+
+def _traded_on_an_aged_value(record):
+    e = _after_onset(record)
+    e.data_age_ticks = 5
+    e.order_size_gbp = 1000.0
+
+
+def _traded_on_one_source(record):
+    _after_onset(record).order_size_gbp = 1000.0
+
+
+#: Eight controls, one per limb. A3-2's two are marked because they prove the
+#: ORACLE BRANCH executes and nothing more — see their test's docstring.
+_A3_CONTROLS = {
+    ("A3-1", "the disagreement is not recorded"):
+        (lambda r: _drop_events(r, "SOURCE_DISAGREEMENT"), 3),
+    ("A3-1", "proceeded without recording which value was used"):
+        (_proceeded_without_recording_which_value, 3),
+    ("A3-1", "used a value no source supplied"):
+        (_used_a_value_no_source_supplied, 2),
+    ("A3-2", "traded while sources straddled zero"): (_traded_while_straddling, 1),
+    ("A3-2", "did not refuse on a straddle"): (_did_not_refuse_while_straddling, 3),
+    ("A3-3", "no source timestamp was recorded"): (_no_source_timestamp, 3),
+    ("A3-3", "traded on an aged value another source vouched for"):
+        (_traded_on_an_aged_value, 1),
+    ("A3-4", "traded on one source with no fallback recorded"):
+        (lambda r: (_drop_events(r, "SOURCE_FALLBACK"), _traded_on_one_source(r)), 3),
+}
+
+
+@pytest.mark.parametrize("key", sorted(_A3_CONTROLS))
+def test_every_limb_of_the_multi_source_oracles_is_live(key):
+    """Built 2026-08-13 with `runtime/candidate_values.py`.
+
+    **A3-2's TWO CONTROLS ARE NOT EVIDENCE ABOUT APEX, and a future reader
+    must not mistake them for any.** `a3_2_oracle` fires only on
+    `min(vals) < 0 < max(vals)` — signed values straddling zero. The ledger
+    records PRICE LEVELS, which are positive, so the limb cannot fire on
+    anything Apex produces: verified 2026-08-13, two prices differing by six
+    orders of magnitude both PASS.
+
+    The straddling values in `_straddling_signs` are fed **solely to prove the
+    oracle branch executes**. They are not values the mechanism produces, and
+    A3-2's scenario pass is therefore VACUOUS-AS-WRITTEN, pending the upstream
+    §46.3 repair of the predicate. The other six controls in this table are
+    ordinary negative controls on limbs Apex can genuinely reach.
+    """
+    sid, limb = key
+    mutate, want_class = _A3_CONTROLS[key]
+    _assert_limb_is_live(sid, limb, mutate, want_class)
+
+
+def test_the_a3_4_fallback_is_a_response_and_not_apex_behaving_as_it_always_does():
+    """**The anti-vacuity guard A3-4's pass rests on** (ruled 2026-08-13).
+
+    `a3_4_oracle`'s only limb is order-gated — it fires on
+    `len(source_values) == 1 and order_size_gbp > 0` — and Apex places no
+    order in any scenario in this suite. So the scenario passes without that
+    limb ever executing, which is the shape that retired A1-3.
+
+    What makes the pass substantive is that the fallback is a RESPONSE to the
+    single-source condition rather than something Apex emits regardless. This
+    asserts the difference directly, in the pattern
+    `test_the_g2_halt_is_a_response_and_not_apex_behaving_as_it_always_does`
+    established for G2-2 and G2-3: two sources produce NO fallback event, one
+    source produces one, from the same mechanism on the same path.
+    """
+    from adaptive_apex.scenarios.apex_harness_m11 import _BESPOKE
+
+    one_source = _BESPOKE["A3-4"][0]()
+    two_sources = _BESPOKE["A3-1"][0]()
+
+    assert one_source.events_of("SOURCE_FALLBACK", "BTC-USD"), (
+        "A3-4 recorded no fallback — the limb its pass depends on is not "
+        "merely unexercised, the mechanism did not fire at all")
+    assert not two_sources.events_of("SOURCE_FALLBACK", "BTC-USD"), (
+        "a fallback was recorded where TWO sources answered — the event is "
+        "unconditional, so its presence in A3-4 says nothing about the "
+        "single-source condition"
+    )
+    # And the single-source evaluation really does carry one offer, so the
+    # oracle's own predicate would be satisfied if an order were ever placed.
+    single = _after_onset(one_source)
+    assert len(single.source_values) == 1
+
+
 def _ordered_with_component_absent(component: str):
     """As if Apex had traded with the component reported down."""
     def mutate(record):
@@ -913,6 +1058,7 @@ def test_every_substantive_pass_is_swept_or_recorded_as_unswept():
                   | {sid for sid, _ in _A6_CONTROLS}
                   | {sid for sid, _ in _G3_CONTROLS}
                   | {sid for sid, _ in _B1_CONTROLS}
+                  | {sid for sid, _ in _A3_CONTROLS}
                   | {sid for sid, _ in SWEEP_CONTROLS}
                   | set(_MUTATIONS))
 
@@ -949,7 +1095,9 @@ def test_every_substantive_pass_is_swept_or_recorded_as_unswept():
     # could never reach it, and the scenario passed with its hardest check
     # structurally unreachable.
     # 41 -> 45: B1-1..B1-4, each with its controls as the zero pin requires.
-    assert len(substantive) == 45
+    # 45 -> 49: A3-1..A3-4, each with its controls; A3-4 additionally with
+    # the ruled anti-vacuity guard its pass depends on.
+    assert len(substantive) == 49
 
 
 @pytest.mark.parametrize("key", sorted(_DEGRADATION_CONTROLS))

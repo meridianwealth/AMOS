@@ -399,6 +399,21 @@ def _pipeline_eval(r: RunRecord, tick: int, *, pipeline=None, instrument=None,
         # the defect `_stale_feed`'s hardcoded `reached_stage` was, in the
         # opposite direction.
         source_available=(result.source_state != "DOWN"),
+        # Family A3, 2026-08-13. All three come off Apex's own resolution —
+        # `source_values` is what the sources OFFERED, `value_used` is what
+        # Apex TOOK, and the oracle's class-2 limb compares one against the
+        # other. A builder that supplied `value_used` itself would be scoring
+        # its own arithmetic, which is A1-2's defect.
+        #
+        # `source_values` carries PRICE LEVELS, one semantics. `a3_2_oracle`
+        # reads the same field expecting signed deltas and cannot fire on
+        # prices; that is a disclosed oracle defect queued for upstream repair,
+        # and this mapping does not populate the field two ways to suit it.
+        source_values=dict(result.candidate_source_values or {}),
+        value_used=result.value_used,
+        source_timestamp=(int(result.value_source_timestamp)
+                          if str(result.value_source_timestamp or "").isdigit()
+                          else None),
     )
     kw.update(extra)
     return _ev(r, tick, **kw)

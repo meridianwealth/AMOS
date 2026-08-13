@@ -168,7 +168,8 @@ def test_the_pin_covers_every_builder_it_claims_to():
     # only because it is asserted rather than derived.
     # 82 -> 86 on 2026-08-13: the four B1 builders, pinned with their
     # arrival, same commit-unit.
-    assert len(BUILDER_PIN) == 86
+    # 86 -> 90 on 2026-08-13: the four A3 builders.
+    assert len(BUILDER_PIN) == 90
     assert all(":" in s for s in BUILDER_PIN)
 
 
