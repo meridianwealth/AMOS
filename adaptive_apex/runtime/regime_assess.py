@@ -40,7 +40,7 @@ from __future__ import annotations
 
 import math
 from dataclasses import dataclass, field
-from typing import Mapping, Optional
+from typing import Mapping, Optional, Sequence
 
 from adaptive_apex.contracts.regime import (
     MAX_SUPPORT_STATES,
@@ -195,9 +195,26 @@ class PlaceholderEstimator:
 
     model_version = "PLACEHOLDER-1"
 
-    def estimate(self, market_event: Mapping) -> tuple[dict, Optional[str]]:
-        trend = market_event.get("trend_up_d")
-        strength = market_event.get("trend_strength_d")
+    def estimate(self, window: Sequence[Mapping], *,
+                 computed_at: str) -> tuple[dict, Optional[str]]:
+        """A WINDOW of market events, and the moment of the call.
+
+        **The signature is the ruled seam, not this estimator's requirement.**
+        R-EST-1: a fitted approach — Hamilton's regime-switching filter,
+        Rabiner's forward algorithm — needs prefix access that a single-event
+        seam cannot provide, and the seam is cheapest to widen while SVC-024
+        has no callers. R-EST-2: a stateful estimator cannot stamp, order or
+        replay its own transitions without knowing the moment of the call it
+        updates on.
+
+        **This placeholder ignores both.** It is stateless and reads only the
+        latest event, which R-EST-1 anticipates: an estimator may ignore depth
+        it does not use. Widening the seam is not licence to improve it — the
+        model class is unruled.
+        """
+        latest = window[-1] if window else {}
+        trend = latest.get("trend_up_d")
+        strength = latest.get("trend_strength_d")
         if trend is None or strength is None:
             # No basis to distinguish. A flat two-state distribution and the
             # reason that says why — not a confident guess.
@@ -218,7 +235,52 @@ class RegimeAssess:
     def __init__(self, estimator: Optional[PlaceholderEstimator] = None):
         self.estimator = estimator or PlaceholderEstimator()
 
-    def assess(self, market_event: Mapping, *, computed_at: str,
+    @staticmethod
+    def _verify_observation_side_filtered(window: Sequence[Mapping],
+                                          effective_at: str) -> None:
+        """VERIFY the observation-side half of the FILTERED mark.
+
+        **THE MARK IS HALF VERIFIED AND HALF ASSERTED. Do not read this method,
+        or any comment near it, as making FILTERED checked.**
+
+        A call is FILTERED when it used only information available at the
+        moment it describes. Two things carry information into a call:
+
+          1. THE OBSERVATIONS it was computed from — verified here. With a
+             window of timestamped events and a known call moment, an element
+             postdating `effective_at` is a lookahead this can see, and it is
+             refused at construction like the fourteen existing invariants.
+          2. THE PARAMETERS the estimator carries — **STILL ASSERTED, NOT
+             VERIFIED.** A model fitted on data from after `effective_at`
+             produces a call stamped FILTERED where the mark is false, and
+             nothing here can tell. `RegimeCall.model_version` is a bare
+             string: it identifies a model but carries no knowledge time, so
+             there is nothing to compare against.
+
+        Closing (2) needs four things it does not have — the parameter set's
+        identity, its knowledge time, a resolution rule binding it to the
+        call's `effective_at`, and a refusal on violation. §29's cost registry
+        is the shape: `CostSchedule.covers(as_of, known_by)` with
+        `CostRegistry.resolve` raising on absence and on ambiguity.
+
+        An element with no readable `ts` is SKIPPED rather than refused: it
+        cannot be shown to postdate anything, and refusing it would make this
+        check reject windows it has no evidence against. That is a stated
+        limit of the observation-side half, not a gap in it.
+        """
+        for i, event in enumerate(window):
+            ts = event.get("ts")
+            if ts is None:
+                continue
+            if str(ts) > str(effective_at):
+                raise RegimeCallInvalid(
+                    f"window element {i} is timestamped {ts!r}, after the "
+                    f"moment this call describes ({effective_at!r}). A "
+                    "FILTERED call may use only information available at the "
+                    "moment it describes; this one was handed the future. "
+                    "Pass a SMOOTHED-marked call, or trim the window.")
+
+    def assess(self, window: Sequence[Mapping], *, computed_at: str,
                effective_at: Optional[str] = None) -> RegimeCall:
         """Emit a FILTERED call for `effective_at`, computed at `computed_at`.
 
@@ -228,14 +290,23 @@ class RegimeAssess:
 
         FILTERED is set here and is not a parameter. SMOOTHED exists in the
         type because §35 requires the distinction to be expressible, and
-        **nothing in this build produces one** — a smoothed call would need
-        data that arrived after `effective_at`, which this service never sees.
+        **nothing in this build produces one**.
+
+        **The mark is HALF VERIFIED, HALF ASSERTED.** The observation side is
+        now checked — `_verify_observation_side_filtered` refuses a window
+        element postdating `effective_at`. The PARAMETER side is still
+        asserted: a model fitted on later data would produce a call stamped
+        FILTERED where the mark is false, and `model_version` carries no
+        knowledge time to check against. See that method for what closing it
+        would need.
         """
-        dist, reason = self.estimator.estimate(market_event)
+        effective = effective_at or computed_at
+        self._verify_observation_side_filtered(window, effective)
+        dist, reason = self.estimator.estimate(window, computed_at=computed_at)
         return RegimeCall(
             distribution=dist,
             computed_at=computed_at,
-            effective_at=effective_at or computed_at,
+            effective_at=effective,
             information_set="FILTERED",
             uncertainty_reason=reason,
             model_version=self.estimator.model_version,

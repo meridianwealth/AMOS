@@ -11814,3 +11814,129 @@ scenarios were never scored; the eight registered are BLOCKED.
 **1593 passed, 1 skipped, ZERO RED.**
 
 Status: **M14 BLOCKED, unchanged** — coverage, ground truth, Sharia authority.
+
+
+## Milestone 14 — addendum 53: the estimator seam widened, and half of
+## FILTERED made verifiable
+
+Date: 2026-08-14
+**Ratified by: Hussain, 2026-08-14** — R-EST-1 and R-EST-2, implemented
+together because both touch the same two functions.
+
+---
+
+### R-EST-1, VERBATIM
+
+*"The estimator seam receives a window of market events, not a single event.
+Basis: a fitted approach (Hamilton's regime-switching filter, Rabiner's
+forward algorithm) requires prefix access a single-event seam cannot provide;
+a stateless rules estimator is unaffected, since it may ignore depth it does
+not use."*
+
+### R-EST-2, VERBATIM
+
+*"The seam carries `computed_at`. Basis: a stateful estimator cannot stamp,
+order, or replay its own transitions without knowing the moment of the call it
+updates on — and the discipline already exists at `observe(*, equity,
+computed_at)`, which refuses a reading without one on the stated principle
+that a caller who has not decided what timestamp a value belongs to has not
+decided whether it is replayable."*
+
+### THREADED, NOT DERIVED — AND WHY THE PRECEDENT DID NOT WIN
+
+`computed_at` could have been derived from the window's last element's `ts`,
+and `pipeline.py:355` is the precedent — *"off the market event's own ts,
+threaded, never a clock read."*
+
+**The ruling says threaded, and the reason is the failure mode.** A derived
+moment is **silently wrong** when the window is empty, or when its last
+element carries no `ts` — both states this build produces routinely. A
+threaded parameter forces the caller to decide, and a caller who has not
+decided has not decided whether the call is replayable.
+
+`assess()` and `estimate()` both take it keyword-only with **no default**, so
+omission is a `TypeError` at the call site rather than a plausible-looking
+timestamp deeper in. Asserted directly by
+`test_computed_at_is_required_and_has_no_default`.
+
+**Cheap because SVC-024 has zero callers.** Verified before changing: the only
+`.assess(` hits in the estimate are the demoted `TrendRegimeModel`, which is a
+different class. Every future call site would have raised the price.
+
+### THE FILTERED SPLIT — STATED PRECISELY, IN CODE AND HERE
+
+**The mark is HALF VERIFIED and HALF ASSERTED. It is not "now verified", and
+no comment, docstring or test in this build says that it is.**
+
+Two things carry information into a regime call:
+
+1. **THE OBSERVATIONS it was computed from — VERIFIED as of this turn.** With
+   a window of timestamped events and a known call moment,
+   `_verify_observation_side_filtered` refuses any element postdating
+   `effective_at`, at construction, alongside the fourteen existing
+   invariants. An element AT `effective_at` is permitted — it was available.
+2. **THE PARAMETERS the estimator carries — STILL ASSERTED.** A model fitted
+   on data from after `effective_at` produces a call stamped FILTERED where
+   the mark is false, and nothing in the mechanism can tell.
+   `RegimeCall.model_version` is a bare string: it identifies a model but
+   carries no knowledge time, so there is nothing to compare against.
+
+**A stated limit of the verified half**, recorded rather than discovered: an
+element with no readable `ts` is SKIPPED, not refused. It cannot be shown to
+postdate anything, and refusing it would make the check reject windows it has
+no evidence against.
+
+**The overclaim guard is a test, not a comment.**
+`test_the_parameter_side_of_filtered_is_still_asserted` asserts that
+`RegimeCall` carries no parameter-knowledge-time field, and its docstring says
+it SHOULD START FAILING and be retired deliberately once one exists — so a
+later reader cannot conclude from a green suite that FILTERED is checked.
+
+### WHAT CLOSING THE PARAMETER SIDE WOULD NEED
+
+Four things, none of which exists:
+
+1. **The parameter set's identity** — distinct from `model_version`, which
+   names a model rather than a fitted instance.
+2. **Its knowledge time** — when the parameters became known.
+3. **A resolution rule** binding that knowledge time to the call's
+   `effective_at`.
+4. **A refusal on violation**, at construction.
+
+**§29's cost registry is the shape**, and it is already in the estate:
+`CostSchedule.covers(as_of, known_by)` for the resolution rule, and
+`CostRegistry.resolve`'s posture of raising on absence AND on ambiguity — no
+default, no nearest match, no silent tie-break. Building it is a separate act
+and needs the model class ruled first, since a parameter set's identity
+depends on what a parameter set is.
+
+### THE PLACEHOLDER'S DEAD BRANCH — MORE CONSPICUOUS, NOT REPAIRED
+
+The plan pass found `PlaceholderEstimator` reads `trend_up_d` and
+`trend_strength_d`, **fields that exist nowhere in the repository**, so its
+informative branch is unreachable and it always emits a flat distribution plus
+INSUFFICIENT_HISTORY.
+
+**The seam change makes this more conspicuous, as anticipated.** The estimator
+now receives a whole window and reads one field off its last element — a
+signature that advertises depth against a body that uses none, and a body
+whose one use is of fields nothing produces. `test_the_placeholder_may_ignore
+_depth_it_does_not_use` pins the current behaviour honestly: one event and
+three produce the identical call.
+
+**NOT REPAIRED.** Fixing it means choosing a model class, which is unruled.
+
+### SUITE
+
+**1593 → 1602 passed, 1 skipped.** +9, the new seam tests. No existing test
+edited; zero red.
+
+### WHAT THIS ENTRY DOES NOT DO
+
+- Does not verify FILTERED. See the split above.
+- Does not choose a model class, repair the placeholder, or wire SVC-024 into
+  the pipeline — it still has no callers.
+- Does not touch Track B, `deploy()`, or any pinned file. No gate criterion
+  moves; the register is unchanged at 180/46.
+
+Status: **M14 BLOCKED, unchanged** — coverage, ground truth, Sharia authority.
