@@ -44,37 +44,32 @@ _SERIES = _REPO / "data" / "markets" / "real" / "BTCUSDT_BINANCE_1d.jsonl"
 #: (17.8-29.9 bars), and small enough that a failure is readable.
 BUILDER_TICKS = 200
 
-#: The fitted states, mapped onto §21's ratified vocabulary.
+#: The fitted states, in §21's SINGLE-ASSET vocabulary (R-VOC-4).
 #:
-#: **PROPOSED, 2026-08-14, NOT RATIFIED — AND THE GAP IT FILLS WAS FOUND BY
-#: TRYING TO BUILD THESE SCENARIOS.** The fit produces state INDICES with no
-#: names; §21's vocabulary is a closed set of six; and **nothing in the estate
-#: maps one to the other**. `RegimeCall` refuses an unnamed state at
-#: construction, so a scenario cannot be built until the mapping exists. No
-#: R-EST or R-VOC ruling covers it.
+#: **RATIFIED 2026-08-14, replacing the PROPOSED cross-asset mapping.** The
+#: previous mapping — LOW_VOLATILITY_RANGE / HIGH_VOLATILITY_DISLOCATION /
+#: RISK_ON_TREND — was proposed when §21 held only cross-asset names and no
+#: single-asset ones existed to use. It claimed what the estimator cannot see:
+#: "dislocation" denotes cross-market arbitrage-parity violations and
+#: "risk-on" is capital rotating between asset classes, while this estimator
+#: reads ONE instrument's returns, realised volatility and drawdown.
 #:
-#: The mapping proposed, from the fitted parameters alone:
+#: R-VOC-4 admitted the two names that describe what it CAN see:
 #:
-#:   s0  32.7% vol, -0.06%/day, -8.1% drawdown  -> LOW_VOLATILITY_RANGE
-#:       The lowest volatility of the three and a flat return: a range, not a
-#:       trend in either direction.
-#:   s1  52.6% vol, -0.20%/day, -17.5% drawdown -> HIGH_VOLATILITY_DISLOCATION
-#:       The highest volatility, the worst return and the deepest drawdown
-#:       together. RISK_OFF_TREND was the alternative and is REJECTED: the
-#:       state's defining feature in the fit is its VOLATILITY (1.6x the
-#:       calmest state) rather than the direction of its drift, which is only
-#:       -0.20%/day.
-#:   s2  42.1% vol, +0.51%/day, -1.6% drawdown  -> RISK_ON_TREND
-#:       Strong positive drift near the highs. Elevated volatility does not
-#:       make it a dislocation: the sign of the drift is what separates it.
+#:   s0  32.7% vol, -0.06%/day,  -8.1% dd, 17.8 bars -> LOW_VOLATILITY_RANGE
+#:       Lowest volatility, flat return. Already a single-asset claim and
+#:       retained unchanged by R-VOC-4.
+#:   s1  52.6% vol, -0.20%/day, -17.5% dd, 29.9 bars -> VOLATILE_DRAWDOWN
+#:       Elevated volatility, price well below its recent peak.
+#:   s2  42.1% vol, +0.51%/day,  -1.6% dd, 23.1 bars -> VOLATILE_ADVANCE
+#:       Elevated volatility, price rising and near that peak.
 #:
-#: **THE MAPPING IS LOAD-BEARING FOR RG1-3 AND RG1-4 ONLY** — the scenarios
-#: that construct a `RegimeCall`. RG1-1, RG1-2, RG2-3 and RG2-4 read
-#: distributions as dicts and would score identically under any labelling,
-#: which is stated so a reader can see how far an unratified mapping reaches.
+#: **The volatility term is shared between s1 and s2 deliberately** — the
+#: rising state is the SECOND-most volatile, so a HIGH/LOW pairing would
+#: assert an ordering the data contradicts. Direction separates them.
 FITTED_STATE_VOCABULARY = ("LOW_VOLATILITY_RANGE",
-                           "HIGH_VOLATILITY_DISLOCATION",
-                           "RISK_ON_TREND")
+                           "VOLATILE_DRAWDOWN",
+                           "VOLATILE_ADVANCE")
 
 #: What each fitted state is, in plain terms, beside its §21 name.
 STATE_READING = ("CHOP", "STRESS", "BULL")

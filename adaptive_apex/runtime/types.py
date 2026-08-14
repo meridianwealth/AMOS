@@ -100,6 +100,15 @@ class PipelineResult:
     #: from the verdict would give a reader two places to look.
     source_state: str | None = None
     spread_divergence: dict | None = None
+    # R-WIRE-1 stage one: the regime call, RECORDED. Nothing in the decision
+    # path reads these — `_pipeline_eval` maps the three scalars onto
+    # `Evaluation`, which is a record, not an input.
+    regime_distribution: dict | None = None
+    regime_declared: str | None = None
+    regime_confidence: float | None = None
+    regime_previous: dict | None = None
+    regime_window_bars: int | None = None
+    regime_live_eligible: bool | None = None
     #: Announced-but-not-yet-effective cost schedules, priced. Empty is the
     #: normal case and is not a failure — there is simply nothing announced.
     upcoming_fee_changes: tuple = ()

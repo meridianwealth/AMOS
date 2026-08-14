@@ -270,3 +270,85 @@ def test_the_register_is_never_defined_in_this_file():
 def test_ids_are_unique():
     ids = [r.ruling_id for r in RULINGS]
     assert len(ids) == len(set(ids))
+
+
+# ═══════════════════════════ PENDING_TRIGGER — an open question with a
+# ═══════════════════════════ MECHANICAL trigger (R-VOC-5)
+
+
+def test_a_pending_trigger_question_does_not_bind():
+    """It is a QUESTION, not a ruling. Treating it as binding would let an
+    unanswered question look like a decision."""
+    from adaptive_apex.governance.ruling_register import (
+        BINDING, RulingStatus, triggered_questions)
+
+    assert RulingStatus.PENDING_TRIGGER not in BINDING
+    questions = triggered_questions()
+    assert questions and all(not q.binds for q in questions)
+
+
+def test_a_pending_trigger_entry_must_carry_a_checkable_condition():
+    """A question that becomes live 'at some point' is a note, and a note
+    decays."""
+    with pytest.raises(RulingMalformed, match="parking space with extra steps"):
+        Ruling(ruling_id="R-ZZZ-97", ratified_on="2026-08-14",
+               ratified_by="H", text="x" * 50,
+               status=RulingStatus.PENDING_TRIGGER)
+
+
+def test_the_multi_instrument_question_is_registered_and_not_yet_triggered():
+    """**THE MECHANICAL TRIGGER, EVALUATED.**
+
+    R-VOC-4 divided the vocabulary on the ground that a single-asset estimator
+    cannot evidence a cross-asset claim. That ground dissolves the moment a
+    fit reads more than one instrument — so the condition is checked against
+    the real parameter store rather than left to a reader to notice.
+
+    While the condition is FALSE this passes. When it becomes TRUE it fails,
+    and the failure is the re-ratification R-VOC-5 names.
+    """
+    from adaptive_apex.governance.ruling_register import by_id
+    from adaptive_apex.runtime.regime_parameters import default_store
+
+    question = by_id("R-VOC-5")
+    assert question is not None
+    assert question.status is RulingStatus.PENDING_TRIGGER
+    assert "MORE THAN ONE INSTRUMENT" in question.trigger_condition
+
+    multi = [s.full_id for s in default_store()
+             if len(_instruments_of(s)) > 1]
+    assert not multi, (
+        f"parameter sets {multi} cover more than one instrument, which "
+        "TRIGGERS R-VOC-5: the single-asset/cross-asset division in §21 now "
+        "rests on a premise that has stopped holding, and the naming needs "
+        "re-ratification before these parameters inform a call.")
+
+
+def _instruments_of(parameter_set) -> set:
+    """Instruments a fit's input span covers.
+
+    Read from the recorded `source_series` rather than inferred: a fit that
+    consumed two series records two, and a checker that guessed from the
+    feature count would be wrong the first time a single instrument supplied
+    three features — which is exactly today's case.
+    """
+    source = parameter_set.parameters.get("source_series", "")
+    if isinstance(source, (list, tuple)):
+        return set(source)
+    return {source} if source else set()
+
+
+def test_the_trigger_would_fire_on_a_multi_instrument_fit():
+    """**PROOF THE TRIGGER BITES.** Constructed, not registered — the
+    demonstration must not leave a false parameter set behind."""
+    from dataclasses import replace
+
+    from adaptive_apex.runtime.regime_parameters import BTC_DAILY_MV_PARAMETERS
+
+    single = BTC_DAILY_MV_PARAMETERS
+    assert len(_instruments_of(single)) == 1
+
+    multi = replace(single, parameters={
+        **single.parameters,
+        "source_series": ["BTCUSDT_BINANCE_1D", "ETH_USD_BINANCE_1D"]})
+    assert len(_instruments_of(multi)) == 2

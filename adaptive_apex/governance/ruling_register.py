@@ -85,9 +85,23 @@ class RulingStatus(Enum):
     SUPERSEDED = "SUPERSEDED"
     #: Ratified then withdrawn without a replacement.
     WITHDRAWN = "WITHDRAWN"
+    #: **NOT YET RATIFIED, AND NOT YET NEEDED.** An open question that becomes
+    #: REQUIRED when a stated condition holds.
+    #:
+    #: `PENDING_RECORD` cannot express this and using it would be wrong in
+    #: both directions: that status means "ratified, ledger entry owed", so
+    #: its both-ways check fires the moment the entry is written — and a
+    #: question nobody has answered is not a ruling awaiting transcription.
+    #: The distinction is between a DEBT (record what was decided) and a
+    #: TRIGGER (decide when the condition arrives).
+    PENDING_TRIGGER = "PENDING_TRIGGER"
 
 
 #: Statuses that bind today. A ruling in either must be findable by a reader.
+#:
+#: `PENDING_TRIGGER` is deliberately absent: it is an open QUESTION, not a
+#: ruling, and treating it as binding would let an unanswered question look
+#: like a decision.
 BINDING = (RulingStatus.IN_FORCE, RulingStatus.PENDING_RECORD)
 
 #: `R-` then a family then a number. Matches every ruling id in the estate.
@@ -128,6 +142,10 @@ class Ruling:
     #: What owes the ledger entry. Required when PENDING_RECORD, so the debt
     #: is attributable rather than merely counted.
     pending_reason: str = ""
+    #: What makes this question live. Required when PENDING_TRIGGER, and
+    #: MECHANICAL rather than prose: a note decays, a checked condition does
+    #: not. The conformance check evaluates it.
+    trigger_condition: str = ""
 
     def __post_init__(self) -> None:
         if not RULING_ID.match(self.ruling_id):
@@ -147,6 +165,12 @@ class Ruling:
             raise RulingMalformed(
                 f"{self.ruling_id} is SUPERSEDED by nothing named. A ruling "
                 "replaced by an unnamed successor cannot be followed forward.")
+        if self.status is RulingStatus.PENDING_TRIGGER and not self.trigger_condition:
+            raise RulingMalformed(
+                f"{self.ruling_id} is PENDING_TRIGGER with no condition. A "
+                "question that becomes live 'at some point' is a note, and a "
+                "note decays; the condition must be checkable or the entry is "
+                "a parking space with extra steps.")
         if self.status is RulingStatus.PENDING_RECORD and not self.pending_reason:
             raise RulingMalformed(
                 f"{self.ruling_id} is PENDING_RECORD with no reason. A pending "
@@ -296,6 +320,29 @@ RULINGS: tuple = (
                "is deferred because 30 was chosen a priori and then checked, "
                "not derived."),
     ),
+    Ruling(
+        ruling_id="R-VOC-5",
+        ratified_on="2026-08-14",
+        ratified_by="Hussain",
+        status=RulingStatus.PENDING_TRIGGER,
+        trigger_condition=(
+            "any registered parameter set whose fit input span covers MORE "
+            "THAN ONE INSTRUMENT. Checked mechanically against the parameter "
+            "store by tests/test_ruling_register_conformance.py."),
+        text=("OPEN QUESTION, NOT YET RULED. When an estimator reads more "
+              "than one instrument, the regime state naming requires "
+              "re-ratification: whether the cross-asset names then apply, "
+              "whether both name sets coexist, and what a call means when the "
+              "two disagree."),
+        basis=("R-VOC-4 divided the vocabulary on the ground that a "
+               "single-asset estimator cannot evidence a cross-asset claim. "
+               "That ground dissolves the moment the estimator reads more "
+               "than one instrument, and the division would then be resting "
+               "on a premise that had quietly stopped holding. Registered "
+               "with a mechanical trigger rather than as a note because a "
+               "note decays and nothing catches it — which is the pattern "
+               "R-GOV-1 exists for."),
+    ),
 )
 
 
@@ -313,3 +360,9 @@ def binding_rulings() -> tuple:
 def pending_rulings() -> tuple:
     return tuple(r for r in RULINGS
                  if r.status is RulingStatus.PENDING_RECORD)
+
+
+def triggered_questions() -> tuple:
+    """Open questions awaiting a condition. Not rulings; not binding."""
+    return tuple(r for r in RULINGS
+                 if r.status is RulingStatus.PENDING_TRIGGER)

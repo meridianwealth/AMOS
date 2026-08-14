@@ -15388,3 +15388,297 @@ gate criterion moved. No vault file edited.
   license that and does not.
 
 Status: **M14 BLOCKED, unchanged** — coverage, ground truth, Sharia authority.
+
+
+## Milestone 14 — addendum 67: §21's single-asset names, and SVC-024 wired to
+## record
+
+Date: 2026-08-14
+**Ratified by: Hussain, 2026-08-14** — R-VOC-4, R-WIRE-1, R-EST-14.
+**R-VOC-5 registered as an open question with a mechanical trigger.**
+**R-WIRE-2 is RESHAPED by this turn's finding, not ratified — see the
+per-bar verdict.**
+
+Baseline: **1915 passed / 5 skipped / 1920 collected.**
+R2: all four ruling ids absent from the ledger at turn start.
+
+---
+
+# ACT 1 — R-VOC-4: SINGLE-ASSET BEHAVIOURAL NAMES
+
+### THE NAMES PROPOSED, AND THEIR BASES
+
+| fitted state | observables | name |
+|---|---|---|
+| s0 — 32.7% vol, −0.06%/day, −8.1% dd, 17.8 bars | lowest volatility, flat return | **LOW_VOLATILITY_RANGE** *(retained)* |
+| s1 — 52.6% vol, −0.20%/day, −17.5% dd, 29.9 bars | elevated volatility, price well below its recent peak | **VOLATILE_DRAWDOWN** |
+| s2 — 42.1% vol, +0.51%/day, −1.6% dd, 23.1 bars | elevated volatility, price rising and near that peak | **VOLATILE_ADVANCE** |
+
+**Both new names are describable from returns, realised volatility and
+drawdown alone.** "Drawdown" is distance below a rolling peak of ONE series;
+"advance" is one price rising. Neither implies capital rotating between asset
+classes, nor a cross-market arbitrage-parity violation. A test asserts no
+single-asset name contains RISK_ON, RISK_OFF, DISLOCATION, LIQUIDITY,
+INFLATION, COMMODITY or CRYPTO.
+
+### **THE SHARED VOLATILITY TERM IS THE DESIGN, AND IT CARRIES THE WRINKLE**
+
+The recorded finding is that **volatility is not monotone in return** — the
+rising state is the SECOND-most volatile of three. A
+`HIGH_VOLATILITY_*` / `LOW_VOLATILITY_*` pairing would therefore have asserted
+an ordering the data contradicts, and would have been false of s2 specifically.
+
+So the two new names **share their volatility term** and are separated by
+**DIRECTION**. A test asserts neither carries a HIGH/LOW qualifier that would
+rank them. The naming encodes the wrinkle instead of tripping over it.
+
+### THE CROSS-ASSET NAMES ARE RETAINED, NOT RETIRED — AND THE DIFFERENCE MATTERS
+
+R-VOC-1 retired `CRYPTO_RISK_ON`/`CRYPTO_RISK_OFF` because they were **wrong**:
+they named an asset class the instrument record already carried. R-VOC-4
+retires nothing. `RISK_ON_TREND`, `RISK_OFF_TREND`,
+`HIGH_VOLATILITY_DISLOCATION`, `LIQUIDITY_STRESS` and
+`COMMODITY_OR_INFLATION_SHOCK` are **right for a model that can see what they
+describe** and become emittable when one exists.
+
+`SUPPORT_STATES` returns to **eight**, and **that is a coincidence, not a
+reversal** — recorded in the code because the count alone would read as an
+undoing of R-VOC-1.
+
+### LANDED IN §21, WITH THE DISTINCTION IN THE CLAUSE
+
+The amendment sits at **§21 line 36**, immediately after the enumeration it
+extends (which moves nothing) and before the uncertainty closed set. **The
+single-asset/cross-asset division is stated in the clause itself**, with its
+ground — the RORO index built from multiple asset classes, the 32-market
+regime index, "dislocation" as a cross-market parity violation — so a reader
+of §21 alone can see why the division exists.
+
+### THE ADDITION MECHANISM WORKED WITHOUT BEING TOUCHED
+
+R-VOC-2's partition is `PINNED == (LIVE | RETIRED) − ADDED`. `AddedState` was
+built when `ADDED_STATES` was empty, *"so the first lawful amendment would not
+have to soften the check to land"*. **This is that amendment, and the check
+was not edited.** Both names carry their §51 amendment and evidence of
+persistence — 0.9665 and 0.9567 diagonals against R-EST-10's 0.80 floor.
+
+A test now asserts the added register is **load-bearing**: without subtracting
+it the partition would fail.
+
+### THE PROPOSED MAPPING FROM LAST TURN IS RETIRED
+
+Addendum 66 proposed LOW_VOLATILITY_RANGE / HIGH_VOLATILITY_DISLOCATION /
+RISK_ON_TREND, **because no single-asset names existed to use**. Two of the
+three claimed what the estimator cannot see. They are replaced.
+
+### **R-VOC-5 — THE MULTI-INSTRUMENT TRIGGER, AND A NEW STATUS IT NEEDED**
+
+**`PENDING_RECORD` could not express this, and using it would have been wrong
+in both directions.** That status means *"ratified, ledger entry owed"*, so
+its both-ways check fires the moment the entry is written — and a question
+nobody has answered is not a ruling awaiting transcription. The distinction is
+between a **DEBT** (record what was decided) and a **TRIGGER** (decide when
+the condition arrives).
+
+**`PENDING_TRIGGER` is added**, requiring a `trigger_condition` and
+deliberately excluded from `BINDING` — an open question must not read as a
+decision. R-VOC-5's condition: *any registered parameter set whose fit input
+span covers more than one instrument*, checked mechanically against the
+parameter store. While false, it passes; when true, it **fails**, and that
+failure is the re-ratification. A second test proves the trigger bites by
+constructing a two-instrument set without registering it.
+
+### ACT 1 SUITE
+
+**1915 → 1923 passed. +8**, and four existing tests updated for the widened
+vocabulary — the update was the count and the partition arithmetic, not any
+weakening.
+
+---
+
+# ACT 2 — R-WIRE-1 STAGE ONE: RECORD ONLY
+
+`runtime/regime_recorder.py`, wired as an optional collaborator.
+
+### THE COLLABORATOR PATTERN, FOLLOWED EXACTLY
+
+Optional on `__init__` defaulting `None`; guarded by
+`if self.regime_recorder is not None:`; contributes fields to
+`PipelineResult`; no restructuring. Tests assert the default, the guard, and
+that a pipeline without one records nothing.
+
+### **NOTHING CONSUMES IT — AND THAT IS A CHECKED FACT**
+
+`test_no_verdict_moves_when_the_recorder_is_attached` runs the same event
+through a pipeline with and without a recorder and asserts the status, stage,
+decision, intent and economics are **identical** while the regime fields
+populate. A structural test additionally asserts no regime field is READ
+between the recorder and the return.
+
+**No gate criterion moved, and stage one is built so none can.**
+
+### THE TWO THINGS THE SEAM NEEDED
+
+**1. THE WINDOW — accumulated in the RECORDER, not the pipeline.** Precedent
+allowed either: the pipeline already holds per-symbol state. But the window is
+the ESTIMATOR'S input and its depth is a property of the fitted model
+(R-EST-5 fixes it to the model version and makes changing it a refit). In the
+pipeline it would split one fact across two owners — the parameter set saying
+1236 bars while the pipeline decided how many it kept.
+
+`WINDOW_BARS = 120`. R1 — twice `regime_features`' 60-bar warm-up. The filter
+itself is Markov and needs only the previous posterior; the window exists to
+warm the FEATURES.
+
+**2. `detect()`'s PRIOR — held in the recorder, and it is the ONLY new state.**
+Nothing else could hold it: the call store is append-only and **write-only
+from the estimator's side** (R-PS-3), so it cannot be read back. One previous
+call per symbol, replaced on each successful assessment. A test asserts the
+recorder's entire private state is `{_windows, _previous}` — nothing else
+persists.
+
+### THE SEAM NOW POINTS AT THE FIT — RG2-2 MOVES
+
+`FittedEstimator` replaces `PlaceholderEstimator`, matching
+`estimate(window, *, computed_at) -> (distribution, reason)` exactly.
+
+**A contract detail worth recording**: the seam's window is **market EVENTS**,
+not feature vectors — R-EST-1 fixed that, and
+`_verify_observation_side_filtered` depends on it, reading each element's `ts`
+to refuse a bar postdating the moment described. So features ride on the
+events under `regime_features`. An event without them is **skipped, not
+defaulted**: a zero-filled feature vector is an observation nobody made.
+
+**RG2-2 STATUS: BLOCKED → SCOREABLE.** The placeholder emitted
+INSUFFICIENT_HISTORY by construction on every call; the fitted estimator emits
+it only when the window genuinely is too thin, verified in both directions.
+The scenario's builder is not written here — that is the next coverage act —
+but the blocker named in the decline table is gone.
+
+### R-EST-14 — ELIGIBILITY DERIVED, AND THE REFUSAL HAS NO HOME YET
+
+`live_eligible(parameter_set)` computes from
+`StateCountDiagnostic.all_criteria_passed`. **Nothing is stored**, and a test
+asserts no stored flag exists to disagree with the derivation — a second copy
+would drift, which is R-002's shape at the governance layer.
+
+**Recorded consequence:** `default_store()` still registers the univariate set
+(diagonals 0.752/0.642) and derived eligibility marks it **research-only with
+no edit to the set**. That matters because parameter sets are superseded, not
+edited — a stored flag would have required rewriting a frozen record.
+
+**The refusal is NOT built.** R-EST-14 puts it at the DECISION BOUNDARY, and
+**stage one has no decision boundary**. It belongs in the kernel's permission
+step when stage two lands; building it anywhere else now would put a live-path
+guard where no live path exists.
+
+### DETERMINISM — **EXECUTED, NOT DERIVED**
+
+The scoping pass inferred determinism from 5.55e-16 oracle agreement, which
+implies it without being the same thing. Run twice over 300 real feature
+vectors:
+
+    calls per run  : 299 / 299
+    BIT-IDENTICAL  : True
+    sha256 run 1   : 5c66c911fd1d9a00b7bdda232db30995…
+    sha256 run 2   : 5c66c911fd1d9a00b7bdda232db30995…
+    max |diff|     : 0.000e+00   (exactly zero, not merely close)
+
+Also verified: no wall-clock token on the regime path, and every
+`SUPPORT_STATES` iteration goes through `sorted()`.
+
+---
+
+## **THE PER-BAR VERDICT — R-WIRE-2 IS RESHAPED, NOT RATIFIED**
+
+R-WIRE-2 (proposed) holds that a regime call is current until its successor
+exists, with **no staleness threshold** — a rule that holds only if the
+pipeline produces a call per bar.
+
+### **IT CANNOT. THERE ARE SEVENTEEN GUARDS BEFORE THE RECORDER, AND TEN OF
+### THEM RETURN EARLY.**
+
+Every path that returns a `PipelineResult` **before** the recorder runs, and
+therefore produces **no call for that bar**:
+
+**DATA-AVAILABILITY conditions** — the existing posture applies, and
+`data_integrity` already judges gaps against observed spacing:
+
+1. `not integrity.ok` — a gap, a stale feed, a malformed field.
+2. `not self.source_health.may_trade(symbol)` — a failed or degraded fetch.
+3. `self.ambiguity.blocking` — unresolved multi-source disagreement.
+
+**GOVERNANCE AND STATE refusals** — the pipeline deliberately declines:
+
+4. `config_halt` — configuration superseded mid-run.
+5. `not components.may_decide` — a required component absent.
+6. `self.pause_ledger.blocking` — a drawdown or operator pause.
+7. `value_halt` — an unresolved candidate value.
+8. `not self.tradeability.may_open(symbol)` — instrument not tradeable.
+9. `not governance.permitted` — authority insufficient.
+10. `not compliance.allowed` — Sharia screening refused.
+
+### WHAT THIS MEANS FOR R-WIRE-2
+
+**The two classes need different treatment, and collapsing them is the trap.**
+
+For **(1)–(3)** the answer is already ruled: these are data-availability
+conditions with an existing posture, and *"a path that cannot state a
+resolution honestly gets no observation, not a default"* (§35). No call is the
+CORRECT outcome, and R-WIRE-2's no-threshold rule survives — the previous call
+stays current because no better information arrived.
+
+For **(4)–(10)** it does not survive. A pause lasting thirty bars leaves the
+last call "current" for thirty bars under a no-threshold rule, **and it is
+genuinely stale**: the market moved, the system simply declined to decide.
+Nothing about the market justified holding that call; a governance state did.
+
+**PROPOSED RESHAPING, not a decision:** R-WIRE-2's no-threshold rule should
+bind on the DATA-AVAILABILITY class only, and calls should continue to be
+recorded through the governance-refusal class — which would mean **moving the
+recorder earlier**, above the governance gates and below data integrity. That
+is a real design change with its own consequences (it would record calls on
+bars the system refused to trade), and it is **proposed for ruling rather than
+taken here**, because moving the recorder is exactly the kind of change that
+looks harmless and alters what "a call exists" means.
+
+**The alternative** — leaving the recorder where it is and accepting that no
+call exists on a refused bar — is defensible and simpler, but then R-WIRE-2
+needs a staleness concept for the governance class, which it currently
+forbids.
+
+**Either way the current placement is stated, not accidental**, and the answer
+to "can it produce a call per bar" is **no, and here are the ten paths**.
+
+### ACT 2 SUITE
+
+**1923 → 1940 passed. +17**, all in
+`tests/test_regime_wiring_stage_one.py`.
+
+---
+
+### THE STALENESS GUARD
+
+Tenth firing, on `runtime/regime_recorder.py`. Re-read performed; **RG2-2's
+blocker is removed** (see above), RG2-1's is unchanged — its oracle reads
+`supporting_observations`, a field no fit supplies. Fingerprint updated after
+the re-read.
+
+### CLOSE
+
+**1915 → 1940 passed; 5 skipped; 1920 → 1945 collected. Zero red.**
+Act 1 +8, Act 2 +17.
+
+Byte-pins absolute; `test_scenario_oracle_fidelity.py` 30 passed, unedited.
+**No gate criterion moved**, and stage one is designed so none could.
+
+### WHAT THIS ENTRY DOES NOT DO
+
+- Does not build stage two or its enumeration.
+- Does not ratify R-WIRE-2; it reshapes it and proposes the split.
+- Does not move the recorder above the governance gates — proposed only.
+- Does not build R-EST-14's refusal; stage one has no decision boundary.
+- Does not write RG2-2's builder, set the conviction-to-size figure, or touch
+  RG2-1's missing event field.
+
+Status: **M14 BLOCKED, unchanged** — coverage, ground truth, Sharia authority.

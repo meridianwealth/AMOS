@@ -154,18 +154,23 @@ def test_rg2_2_blocker_is_the_seam_not_the_fit():
 
 def test_the_fitted_states_are_mapped_onto_the_ratified_vocabulary():
     """**A GAP FOUND BY TRYING TO BUILD.** The fit produces state INDICES;
-    §21's vocabulary is a closed set of six; nothing mapped one to the other,
-    and `RegimeCall` refuses an unnamed state at construction.
+    §21's vocabulary is a closed set; nothing mapped one to the other, and
+    `RegimeCall` refuses an unnamed state at construction.
 
-    The mapping is PROPOSED and unratified.
+    **RATIFIED as R-VOC-4**, and the names changed in doing so: the proposed
+    mapping used CROSS-ASSET names the estimator cannot evidence.
     """
-    from adaptive_apex.contracts.regime import SUPPORT_STATES
+    from adaptive_apex.contracts.regime import (
+        SINGLE_ASSET_STATES, SUPPORT_STATES)
+
+    # Every fitted state now takes a SINGLE-ASSET name — the point of R-VOC-4.
+    assert set(FITTED_STATE_VOCABULARY) <= SINGLE_ASSET_STATES
 
     assert len(FITTED_STATE_VOCABULARY) == 3
     assert set(FITTED_STATE_VOCABULARY) <= SUPPORT_STATES
     assert FITTED_STATE_VOCABULARY == ("LOW_VOLATILITY_RANGE",
-                                       "HIGH_VOLATILITY_DISLOCATION",
-                                       "RISK_ON_TREND")
+                                       "VOLATILE_DRAWDOWN",
+                                       "VOLATILE_ADVANCE")
 
 
 def test_the_mapping_is_load_bearing_for_only_two_scenarios():

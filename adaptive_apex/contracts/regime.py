@@ -155,15 +155,54 @@ def require_uncertainty_reason(reason: str) -> str:
 #: one exists.
 ARCHITECTURAL_SOURCE = "ARCH-06 §21"
 
-#: The six states a distribution may place mass on. Was eight until R-VOC-1.
-SUPPORT_STATES: frozenset[str] = frozenset({
+# ─────────────────── R-VOC-4 (ratified Hussain, 2026-08-14) ───────────────────
+#
+# **THE VOCABULARY IS DIVIDED, AND THE DIVISION BINDS ON WHAT AN ESTIMATOR MAY
+# EMIT.** Two names describing SINGLE-ASSET behaviour are added;
+# LOW_VOLATILITY_RANGE joins them, unchanged, because it was already a
+# single-asset descriptive claim.
+#
+# The CROSS-ASSET names remain in the vocabulary and are simply unused by a
+# single-asset estimator. They are not retired — R-VOC-1 retired names that
+# were WRONG; these are RIGHT for a model that can see what they describe, and
+# become emittable when one exists.
+#
+# Why the division is real rather than tidy: risk-on/risk-off is defined by
+# capital rotating BETWEEN asset classes and is measured across many markets
+# at once (a Federal Reserve working paper builds its RORO index from multiple
+# asset classes; a production regime index tracks 32 markets). "Dislocation"
+# in the literature denotes cross-market arbitrage-parity violations, not
+# single-asset volatility. Apex's estimator reads ONE instrument's returns,
+# realised volatility and drawdown, and **cannot see any of that**.
+#
+# **THE PAIR'S SYMMETRIC VOLATILITY TERM CARRIES A FINDING.** Volatility is
+# not monotone in return: the fitted rising state is the SECOND-most volatile
+# of three. A HIGH_VOLATILITY_* against LOW_VOLATILITY_* pairing would have
+# asserted an ordering the data contradicts, so what separates the two names
+# is DIRECTION — drawdown against advance — and the volatility term is shared.
+
+#: States describable from ONE instrument's returns, realised volatility and
+#: drawdown. What the current estimator may place mass on.
+SINGLE_ASSET_STATES: frozenset[str] = frozenset({
+    "LOW_VOLATILITY_RANGE",
+    "VOLATILE_DRAWDOWN",
+    "VOLATILE_ADVANCE",
+})
+
+#: States whose evidence is cross-market. Emittable only by a model that reads
+#: cross-asset inputs; unused by the current estimator, and NOT retired.
+CROSS_ASSET_STATES: frozenset[str] = frozenset({
     "RISK_ON_TREND",
     "RISK_OFF_TREND",
-    "LOW_VOLATILITY_RANGE",
     "HIGH_VOLATILITY_DISLOCATION",
     "LIQUIDITY_STRESS",
     "COMMODITY_OR_INFLATION_SHOCK",
 })
+
+#: The eight states a distribution may place mass on. Was six until R-VOC-4,
+#: and eight before R-VOC-1 removed two that named an asset class — the count
+#: returning to eight is a coincidence, not a reversal.
+SUPPORT_STATES: frozenset[str] = SINGLE_ASSET_STATES | CROSS_ASSET_STATES
 
 #: The declared-regime projection where no state dominates. Derived, never a
 #: support member — see above.
@@ -265,15 +304,52 @@ class AddedState:
     ground: str
 
 
-#: Admitted since the pinned copy was frozen. **Empty**, so the partition
-#: reduces to R-VOC-2's ratified form `PINNED == REGIME_STATES | RETIRED`.
-ADDED_STATES: tuple[AddedState, ...] = ()
+#: Admitted since the pinned copy was frozen. **No longer empty as of
+#: R-VOC-4**, which is the first exercise of this half of the partition — and
+#: the reason `AddedState` was built before there was anything to put in it.
+#:
+#: The partition is now `PINNED == (REGIME_STATES | RETIRED) - ADDED`.
+ADDED_STATES: tuple[AddedState, ...] = (
+    AddedState(
+        name="VOLATILE_DRAWDOWN",
+        ruling="R-VOC-4",
+        ruled_on="2026-08-14",
+        amendment=("ARCH-06 §21, regime state vocabulary clause, amended "
+                   "2026-08-14 under §51 to divide the vocabulary into "
+                   "single-asset and cross-asset names."),
+        evidence_of_persistence=(
+            "The fitted state it names holds a 0.9665 transition diagonal — "
+            "an expected duration of 29.9 bars, the LONGEST of the three — "
+            "against R-EST-10's ratified 0.80 floor. It is also the "
+            "best-occupied of the three at 0.329 smoothed mass."),
+        ground=("Elevated realised volatility while the price sits well below "
+                "its recent peak. Describable from returns, realised "
+                "volatility and drawdown alone; asserts nothing about "
+                "cross-asset rotation or cross-market mispricing."),
+    ),
+    AddedState(
+        name="VOLATILE_ADVANCE",
+        ruling="R-VOC-4",
+        ruled_on="2026-08-14",
+        amendment=("ARCH-06 §21, regime state vocabulary clause, amended "
+                   "2026-08-14 under §51."),
+        evidence_of_persistence=(
+            "0.9567 transition diagonal — 23.1 bars expected duration — "
+            "against the 0.80 floor, at 0.363 smoothed mass."),
+        ground=("Elevated realised volatility while the price rises and sits "
+                "near its recent peak. **The volatility term is shared with "
+                "VOLATILE_DRAWDOWN deliberately**: the fitted rising state is "
+                "the second-most volatile, so naming it for LOW volatility "
+                "would be false and naming its counterpart for HIGH "
+                "volatility would assert an ordering the data contradicts."),
+    ),
+)
 
 ADDED_STATE_NAMES: frozenset[str] = frozenset(a.name for a in ADDED_STATES)
 
 
 class RegimeStateUnknown(ValueError):
-    """A state outside the seven-member vocabulary was offered."""
+    """A state outside the vocabulary was offered."""
 
 
 def require_support_state(state: str) -> str:
@@ -307,7 +383,8 @@ def require_support_state(state: str) -> str:
         )
     if state not in SUPPORT_STATES:
         raise RegimeStateUnknown(
-            f"{state!r} is not one of the six states the vocabulary permits "
+            f"{state!r} is not one of the {len(SUPPORT_STATES)} states the "
+            f"vocabulary permits "
             f"mass on: {sorted(SUPPORT_STATES)}. The vocabulary is closed and "
             f"{ARCHITECTURAL_SOURCE} holds it; a seventh substantive state is "
             "a §51 amendment to that section with evidence of persistence, "

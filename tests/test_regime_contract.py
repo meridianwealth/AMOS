@@ -100,30 +100,78 @@ def test_the_two_asset_class_states_are_retired():
     assert not (REGIME_STATES & RETIRED_STATE_NAMES)
 
 
-def test_the_vocabulary_is_the_six_behavioural_states_plus_the_projection():
-    """Pinned literally, so both the canonical set and any copy cannot drift
-    together into agreement on a wrong membership — the same reason
-    `test_the_set_has_exactly_the_five_members_section_21_names` exists.
+def test_the_vocabulary_is_the_eight_behavioural_states_plus_the_projection():
+    """Pinned literally, so the canonical set and any copy cannot drift
+    together into agreement on a wrong membership.
 
-    Six, not eight. Seven with the projection, not nine.
+    **EIGHT since R-VOC-4** — six until then, and eight before R-VOC-1 removed
+    two that named an asset class. **The count returning to eight is a
+    coincidence and not a reversal**: the two admitted here are single-asset
+    behavioural names, and the two retired named an asset class.
     """
     from adaptive_apex.contracts.regime import (
+        CROSS_ASSET_STATES,
         MIXED_OR_UNCERTAIN,
         REGIME_STATES,
+        SINGLE_ASSET_STATES,
         SUPPORT_STATES,
     )
 
-    assert set(SUPPORT_STATES) == {
+    assert set(SINGLE_ASSET_STATES) == {
+        "LOW_VOLATILITY_RANGE",
+        "VOLATILE_DRAWDOWN",
+        "VOLATILE_ADVANCE",
+    }
+    assert set(CROSS_ASSET_STATES) == {
         "RISK_ON_TREND",
         "RISK_OFF_TREND",
-        "LOW_VOLATILITY_RANGE",
         "HIGH_VOLATILITY_DISLOCATION",
         "LIQUIDITY_STRESS",
         "COMMODITY_OR_INFLATION_SHOCK",
     }
-    assert len(SUPPORT_STATES) == 6
+    # The two halves partition the vocabulary: no overlap, nothing outside.
+    assert not (SINGLE_ASSET_STATES & CROSS_ASSET_STATES)
+    assert set(SUPPORT_STATES) == set(SINGLE_ASSET_STATES) | set(CROSS_ASSET_STATES)
+    assert len(SUPPORT_STATES) == 8
     assert set(REGIME_STATES) == set(SUPPORT_STATES) | {MIXED_OR_UNCERTAIN}
-    assert len(REGIME_STATES) == 7
+    assert len(REGIME_STATES) == 9
+
+
+def test_the_cross_asset_names_are_retained_not_retired():
+    """R-VOC-1 retired names that were WRONG. R-VOC-4 does not retire these —
+    they are RIGHT for a model that can see what they describe, and become
+    emittable when one exists."""
+    from adaptive_apex.contracts.regime import (
+        CROSS_ASSET_STATES, RETIRED_STATE_NAMES, SUPPORT_STATES)
+
+    assert CROSS_ASSET_STATES <= SUPPORT_STATES
+    assert not (CROSS_ASSET_STATES & RETIRED_STATE_NAMES)
+
+
+def test_the_single_asset_names_describe_only_what_the_estimator_observes():
+    """R-VOC-4's constraint: describable from returns, realised volatility and
+    drawdown alone, implying no cross-asset sentiment or cross-market
+    mispricing."""
+    from adaptive_apex.contracts.regime import SINGLE_ASSET_STATES
+
+    forbidden = ("RISK_ON", "RISK_OFF", "DISLOCATION", "LIQUIDITY",
+                 "INFLATION", "COMMODITY", "CRYPTO")
+    for state in SINGLE_ASSET_STATES:
+        for token in forbidden:
+            assert token not in state, f"{state} implies {token}"
+
+
+def test_the_volatility_term_is_shared_because_volatility_is_not_monotone():
+    """**THE FINDING THE NAMES CARRY.** The fitted rising state is the
+    SECOND-most volatile of three, so a HIGH_VOLATILITY_* / LOW_VOLATILITY_*
+    pairing would assert an ordering the data contradicts. Direction separates
+    them; volatility does not."""
+    from adaptive_apex.contracts.regime import SINGLE_ASSET_STATES
+
+    volatile = {s for s in SINGLE_ASSET_STATES if s.startswith("VOLATILE_")}
+    assert volatile == {"VOLATILE_DRAWDOWN", "VOLATILE_ADVANCE"}
+    # Neither carries a HIGH/LOW qualifier that would rank them.
+    assert not any("HIGH" in s or "LOW" in s for s in volatile)
 
 
 def test_every_retirement_carries_its_ruling_its_date_and_its_ground():

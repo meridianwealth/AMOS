@@ -118,6 +118,7 @@ class RuntimePipeline:
         pause_ledger=None,
         value_precedence=(),
         spread_monitor=None,
+        regime_recorder=None,
         fee_change_watch=None,
         tradeability=None,
         config_resolver=None,
@@ -326,6 +327,11 @@ class RuntimePipeline:
         self.pause_ledger = pause_ledger
         self.value_precedence = tuple(value_precedence)
         self.spread_monitor = spread_monitor
+        # R-WIRE-1 STAGE ONE — RECORD ONLY. Optional, defaulting None, guarded
+        # at its one use site. **No decision reads what it produces**, so by
+        # construction no verdict can move; consumption is stage two and
+        # arrives after its own enumeration.
+        self.regime_recorder = regime_recorder
         self.fee_change_watch = fee_change_watch
 
         # Family A1, wired 2026-08-07. #47's gate DETECTS staleness; this is
@@ -1222,6 +1228,17 @@ class RuntimePipeline:
         # reference figure IS the resolved schedule's — asking earlier would
         # mean resolving a second time, and two resolutions on one decision is
         # R-002's shape.
+        # REGIME — recorded, never consumed (R-WIRE-1 stage one). Placed
+        # after the features it reads and before the decision, so the call
+        # describes the same bar the decision is taken on — but nothing
+        # downstream reads `regime_fields`, and a test asserts that.
+        regime_fields = {}
+        if self.regime_recorder is not None:
+            observed = self.regime_recorder.observe(
+                symbol, market_event.get("regime_features"))
+            if observed is not None:
+                regime_fields = observed
+
         spread_divergence = None
         if self.spread_monitor is not None:
             self.spread_monitor.observe(symbol, market_event.get("spread_bps"))
@@ -1315,6 +1332,7 @@ class RuntimePipeline:
             source_state=source_state,
             decision_phase=phase_reached,
             spread_divergence=spread_divergence,
+            **regime_fields,
             upcoming_fee_changes=upcoming_fee_changes,
             **self._governance_fields(decision.governance),
             **component_fields,

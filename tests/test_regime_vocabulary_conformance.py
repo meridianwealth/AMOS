@@ -101,17 +101,35 @@ def test_the_pinned_copy_equals_the_canonical_set_plus_its_recorded_history():
     )
 
 
-def test_with_an_empty_added_register_it_is_the_ratified_form():
-    """R-VOC-2 ratified `PINNED == REGIME_STATES | RETIRED_STATE_NAMES`.
+def test_the_added_register_is_now_exercised_and_the_partition_still_holds():
+    """**THE FIRST EXERCISE OF THIS HALF OF THE PARTITION.**
 
-    The implementation generalises it to handle additions. This asserts the
-    generalisation has not quietly changed what was ratified: with nothing
-    added, the two expressions are the same set.
+    R-VOC-2 ratified `PINNED == REGIME_STATES | RETIRED_STATE_NAMES` at a
+    moment when nothing had been added, and the implementation generalised it
+    to `(LIVE | RETIRED) - ADDED` so a lawful addition would not have to
+    soften the check to land. R-VOC-4 is that addition, and it lands without
+    the check being touched — which is the mechanism working as designed
+    rather than being worked around.
     """
-    assert ADDED_STATES == ()
-    assert partition(REGIME_STATES, RETIRED_STATE_NAMES, ADDED_STATE_NAMES) == (
-        set(REGIME_STATES) | set(RETIRED_STATE_NAMES))
-    assert _pinned() == set(REGIME_STATES) | set(RETIRED_STATE_NAMES)
+    assert {a.name for a in ADDED_STATES} == {"VOLATILE_DRAWDOWN",
+                                              "VOLATILE_ADVANCE"}
+    assert partition(REGIME_STATES, RETIRED_STATE_NAMES,
+                     ADDED_STATE_NAMES) == _pinned()
+    # And WITHOUT subtracting the additions it would NOT hold — so the added
+    # register is genuinely load-bearing now, not decorative.
+    assert (set(REGIME_STATES) | set(RETIRED_STATE_NAMES)) != _pinned()
+
+
+def test_every_added_state_carries_its_amendment_and_evidence():
+    """§21 requires a §51 amendment WITH EVIDENCE OF PERSISTENCE. Both are
+    mandatory on `AddedState`, and both are checked to be substantive rather
+    than merely present."""
+    for added in ADDED_STATES:
+        assert added.ruling == "R-VOC-4"
+        assert "§21" in added.amendment and "§51" in added.amendment
+        assert "diagonal" in added.evidence_of_persistence
+        assert "0.80" in added.evidence_of_persistence or \
+               "floor" in added.evidence_of_persistence
 
 
 # ═══════════════════════════════════ the four properties
@@ -126,12 +144,13 @@ def test_an_unruled_deletion_fails():
     """
     mutilated = set(REGIME_STATES) - {"LIQUIDITY_STRESS"}
 
-    assert partition(mutilated, RETIRED_STATE_NAMES) != _pinned()
+    assert partition(mutilated, RETIRED_STATE_NAMES,
+                     ADDED_STATE_NAMES) != _pinned()
 
     # And green is available only by RECORDING it — the check is not softened,
     # the register absorbs it, and the register has an evidence burden.
     recorded = RETIRED_STATE_NAMES | {"LIQUIDITY_STRESS"}
-    assert partition(mutilated, recorded) == _pinned()
+    assert partition(mutilated, recorded, ADDED_STATE_NAMES) == _pinned()
 
 
 def test_a_laundered_deletion_fails():
@@ -158,11 +177,12 @@ def test_an_unruled_addition_fails_until_an_added_state_record_carries_it():
     """
     widened = set(REGIME_STATES) | {"FUNDING_RATE_STRESS"}
 
-    assert partition(widened, RETIRED_STATE_NAMES) != _pinned()
+    assert partition(widened, RETIRED_STATE_NAMES,
+                     ADDED_STATE_NAMES) != _pinned()
 
     # Ruled: an AddedState record makes the check pass again, and only then.
     assert partition(widened, RETIRED_STATE_NAMES,
-                     {"FUNDING_RATE_STRESS"}) == _pinned()
+                     ADDED_STATE_NAMES | {"FUNDING_RATE_STRESS"}) == _pinned()
 
 
 def test_editing_the_pinned_copy_fails():
