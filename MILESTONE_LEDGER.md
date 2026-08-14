@@ -12890,3 +12890,266 @@ record; this note is the pointer from the commit graph to it.
   series' provenance.
 
 Status: **M14 BLOCKED, unchanged** — coverage, ground truth, Sharia authority.
+
+
+## Milestone 14 — addendum 58: the three Binance series provenanced, and
+## R-EST-3, R-EST-5 and R-EST-6 cured onto the record
+
+Date: 2026-08-14
+**Ratified by: Hussain** — R-EST-3, R-EST-5, R-EST-6 (all 2026-08-14).
+
+**The ratified estimator's training data is now usable.** Nothing was
+acquired; the data has been on disk since 2026-05-22 and lacked only
+provenance.
+
+---
+
+# PART 1 — ACT 5 FIRST: THREE RULINGS CURED ONTO THE RECORD
+
+Recorded before the work they govern, because they were ratified before it
+and their absence has already cost a pass. **`grep -o "R-EST-[0-9]"` over this
+ledger returned only R-EST-1, 2 and 4** — verified at the start of this turn,
+which is the R2 check doing its job. This is the FOURTH occurrence of the
+pattern, and it hobbled the parameter-store pass, which could name envelope
+fields but not their admissible values because it could not read the rulings.
+
+### R-EST-3, VERBATIM — STATE COUNT BY DIAGNOSTIC, NOT FIAT
+
+*"Fit both two- and three-state specifications; select three only if all four
+hold: information criteria (AIC, BIC, HQIC) all favour it; every state holds a
+meaningful share of observations (cited threshold: below 1% indicates
+over-specification rather than a persistent structure); transitions show
+persistence (high diagonal probabilities); states are economically
+distinguishable (clear separation in conditional means and variances). Failing
+any, take two. The selection run and its per-criterion outcome are recorded
+and re-runnable."*
+
+**BASIS, VERBATIM:** *"the literature is split on the number while consistent
+on the diagnostic — three-state support for equity returns and interest rates
+including arXiv:2605.27848 (already cited for R-OM-1, arguing three separates
+calm/transitional/crisis where two blends moderate volatility into calm);
+two-state support on the same methods (arXiv:1804.09252); the documented
+failure mode of guessing high (a three-state model on two-state data carves
+outliers into a spurious regime); §21's cap unchanged as the ceiling the
+diagnostic operates under."*
+
+**All four conjuncts, and the failure is to TWO** — the conservative branch is
+the default, not the tie-break.
+
+### R-EST-5, VERBATIM — WINDOW DEPTH IS DERIVED, NOT SET
+
+*"Floor = the greater of the longest indicator warm-up and 250 bars
+(Basel/FRTB-anchored minimum). Above the floor, depth selected by
+out-of-sample score with evidence recorded. Expressed in bars, so each
+timeframe derives its own duration and registering a new resolution needs no
+fresh decision. Fixed to the model version and travelling with its provenance;
+changing it is a refit with a record, never a runtime setting. Adaptive
+selection deferred with citation — it outperforms fixed windows but not
+uniformly, and adds a second moving part before the first estimator exists."*
+
+**Expressed in BARS is the load-bearing clause** and it is the same principle
+R-TB-2 settled for the series layer: a figure in bars derives its own duration
+per timeframe, so registering a resolution needs no fresh decision. 250 bars
+is 250 days at 1d and ~41.7 days at 4h, and neither number had to be ruled.
+
+**"Never a runtime setting"** is the half most easily lost: depth travels with
+the model version's provenance, so changing it is a refit with a record.
+
+### R-EST-6, VERBATIM — THE ESTIMATOR IS FITTED
+
+*"The estimator is fitted."* With basis, accepted costs — *"parameter store
+with §35 envelope, resolution rule with refusal, SR 11-7 continuing
+validation"* — and the recorded known gap:
+
+*"BTC/ETH ρ̄ = 0.814 gives ~1.1 effective instruments against §46's minimum of
+2, which §46's SCOPE clause limits to strategy evidence and does not bind
+conformance grading — binding only when estimator output is offered as
+strategy evidence, requiring a recorded waiver, and closable only with a
+non-crypto instrument."*
+
+**The gap is recorded as OPEN, not discharged.** ~1.1 effective instruments
+against a minimum of 2 is a real shortfall; what §46's SCOPE clause does is
+say WHERE it binds, not that it is absent. It closes only with a non-crypto
+instrument, and neither the ISUS series nor the S&P breadth series is an
+estimator input today.
+
+---
+
+# PART 2 — ACTS 1–4: THE THREE SERIES
+
+### ACT 1 — JSONL: AN EXTENSION, AND IT IS SAID SO EXPLICITLY
+
+Read `series/provenance.py`, `series_set.py` and the loaders first, as
+instructed. **The finding: only ONE function was format-bound.**
+`read_timestamps` used `csv.DictReader`; everything downstream —
+`verify_spacing`, `SeriesProvenance`, `SeriesSet`, the whole registration path
+— consumes a list of floats and was already format-agnostic.
+
+So: **an extension, not a build.** No format abstraction, no reader class, no
+new interface. A suffix dispatch (`_iter_rows`) and a shared timestamp
+coercion (`_timestamp_seconds`), and the CSV path is unchanged — asserted by a
+test that reads a real CSV through the same function.
+
+**Two refusals were built that the CSV reader never needed:**
+
+* **A NAIVE datetime is REFUSED, not assumed UTC.** A whole-hour offset error
+  shifts every bar equally and is therefore INVISIBLE to the spacing check, so
+  the assumption would never be caught. A date-only stamp is still admitted at
+  UTC midnight — it carries no time to be wrong about, which is
+  `isus_daily.csv`'s existing reading, unchanged.
+* **A malformed line is REFUSED, not skipped.** Skipping turns unparsed bars
+  into a gap the spacing check would attribute to the market.
+
+**A boundary, stated rather than blurred:** `AlignedSeriesReplay` builds on
+`CSVReplayAdapter` and is still CSV-only. Registering these series for
+provenance does not go through it, so this turn's scope is met; feeding them
+to an aligned replay would need that adapter extended, and that is the fit's
+turn, not this one.
+
+### ACT 2 — THE THREE SIDECARS, WITH GRADES ARGUED
+
+Nine required fields each, none defaulted.
+
+**`timestamp_convention = "open"`, established TWO independent ways** because
+Track B named a mis-declared 4-hour stamp as a silent four-hour lookahead:
+
+1. **From the fetch code.** `connectors/binance_adapter.py:101-104` documents
+   the kline row as `[open_time_ms, open, high, low, close, volume,
+   close_time_ms, ...]`, maps `ts` from **`row[0]` — the open time** — and
+   discards `row[6]`, the close time. Matches Binance's published
+   `/api/v3/klines` contract.
+2. **From the files' own structure.** The 1d and 4h BTC series both stamp
+   their first bar `2023-01-01T00:00:00+00:00` **with the same open,
+   16541.77**. A daily bar sharing a stamp AND an open with the day's FIRST
+   intraday bar is what open-stamping produces; under close-stamping the
+   daily bar's first stamp would fall at the day's END and could not coincide
+   with the first 4-hour bar.
+
+**GRADE: `VENDOR_DOCUMENTED` for all three, and the grade is ARGUED.** The
+interval was a **request parameter** — the Binance interval string passed to a
+documented endpoint whose interval semantics the vendor publishes — so the
+declaration derives from the REQUEST THAT PRODUCED THE FILE and not from
+measuring the file. That is what makes the cross-check non-circular here,
+unlike `data/btc_1m_march.csv`, which carries `MEASURED_FROM_FILE` and states
+of itself that it passes by construction.
+
+**THE LIMIT OF THAT GRADE, STATED IN EACH SIDECAR:** the link from THESE BYTES
+to THAT RUN is inferred from SHAPE — the files match `save_bars`' output
+exactly and no other writer in the estate produces it — not from a run
+manifest, because all three predate the provenance regime (2026-05-22 and
+2026-06-10 against R-TB-1 on 2026-08-14). **The interval's basis is
+independent; the file's identity is inferred.** A stronger grade would have
+required a manifest that does not exist.
+
+Producers identified rather than assumed: BTC 1d/4h by
+`research/run_calibration.py` (`save_bars`); ETH 1d by `run_regime_backtest.py`
+(`_save_bars`). **`_save_bars` is a second copy of `save_bars`, line for
+line** — recorded in the ETH sidecar as a drift hazard, not fixed here.
+
+**A real mismatch recorded rather than smoothed:** all three declare
+`venue: kraken` while the bars are **Binance's**. Kraken is the venue whose
+measured cost schedule Apex prices against (`cost_registry`: BTC-USD/kraken),
+so the field is correct for its purpose — but where the PRICES come from and
+where the EXECUTION is priced genuinely differ, and that belongs in the
+provenance rather than in a reader's assumption.
+
+### ACT 3 — THE SPACING CHECK: ALL THREE PASS
+
+| series | declared | modal | spacings | multiples | gaps |
+|---|---|---|---|---|---|
+| BTCUSDT_BINANCE_1d | 86400s | 86400s | 1237 | (1,) | **none** |
+| BTCUSDT_BINANCE_4h | 14400s | 14400s | 7426 | (1,) | **none** |
+| ETH_USD_BINANCE_1d | 86400s | 86400s | 3082 | (1,) | **none** |
+
+**Perfectly uniform, no gaps at all**, which is reported as a fact about these
+series rather than assumed of any series: crypto trades continuously, so a
+gapless daily series is expected here where an equity series' weekends are
+not. `isus_daily.csv` shows `(1,2,3,4,5)` and `BTCUSDT_1d_full.csv` a 31-day
+hole as multiple 31; both are correct treatments of different data.
+
+### ACT 4 — THE MATCHED PAIR: **A TRUE AGGREGATE, VERIFIED**
+
+Identical start stamp. **1237 complete days checked, and on every one of them
+all five fields match the aggregate of that day's six 4-hour bars EXACTLY** —
+open = first, high = max, low = min, close = last, volume = sum. No divergence
+at any tolerance. **And no daily bar equals any single 4-hour bar (0 of
+1237)**, so the daily series is not a relabelling of one — the same question
+`test_the_daily_series_is_a_true_aggregate_not_a_relabelling` asks of the
+synthetic fixture, asked here of real data, because R-BV-1's fabrication is
+exactly what would invalidate the fit.
+
+Ratio 7427/1238 = **5.9992**, one bar short of 6×. **The shortfall is
+explained, not tolerated** — and explaining it produced the turn's real
+finding.
+
+### **THE FINDING THE SPACING CHECK CANNOT MAKE — EVERY SERIES ENDS ON AN
+### IN-PROGRESS BAR**
+
+All three files end with a bar that **had not closed when the file was
+written**. Confirmed three independent ways:
+
+1. **Fetch time inside the bar's own window.** BTC 1d: written 16.77h into a
+   24h bar. BTC 4h: 0.77h into a 4h bar. ETH 1d: 19.83h into a 24h bar.
+2. **The aggregate disagrees, and disagrees in a diagnostic pattern.** The
+   final daily bar's **open, high and low match** the five available 4-hour
+   bars exactly, while its **close (76911.48 vs 76942.45) and volume
+   (6976.95944 vs 6978.93133) differ**. That asymmetry is the signature of two
+   snapshots of one still-forming day taken moments apart; a complete day
+   could not produce it.
+3. **The 6× shortfall.** 6 × 1238 = 7428; the file holds 7427 — that day's
+   20:00 bar had not begun.
+
+**THE SPACING CHECK CANNOT SEE THIS AND WILL NEVER FAIL ON IT.** An
+in-progress bar carries a perfectly ordinary stamp, so spacing stays uniform.
+**That is a stated limit of R-TB-1's mechanism, not a defect in it** — R-TB-1
+checks that a declared interval matches observed spacing, and this bar's
+spacing is correct; what is wrong is its COMPLETENESS, a different property.
+
+**Consequence, and it is directly R-TB-3's:** a bar still open at `t` does not
+exist for a decision at `t`. Training on it would train on one observation
+that means something categorically different from the other 1237. **Recorded
+in all three sidecars where a consumer meets it, and pinned by a test that
+re-derives the evidence** rather than trusting the note — a test written to
+START FAILING if the files are ever refetched to completion, so the note must
+then be struck deliberately rather than left standing and false.
+
+Not corrected in the data: these are real vendor bytes and editing them would
+be inventing a bar. **The remedy is the consumer's — drop the final bar.**
+
+### A CONSTRAINT ON CROSS-INSTRUMENT WORK, FOUND WHILE REGISTERING
+
+`SeriesSet` is keyed by RESOLUTION, so ETH 1d is refused into the set holding
+BTC 1d — correctly. **Two instruments are two sets; a resolution key cannot
+carry an instrument.** Recorded because R-EST-6's known gap is about a second
+instrument, and this is the shape any closure of it must take. ETH is also
+**span-mismatched** with the BTC pair (2018-01-01→2026-06-10 against
+2023-01-01→2026-05-22), so a cross-instrument run must intersect spans
+explicitly.
+
+### SUITE
+
+**1671 → 1700 passed, 1 skipped; 1672 → 1701 collected. Zero red.**
+
+* **+29 tests**, all in the new `tests/test_binance_series_provenance.py`,
+  which runs against the REAL files rather than fixtures — a fixture would
+  prove the machinery works without proving the data is usable. Fixtures
+  appear only for shapes no real file has (naive timestamp, malformed line).
+* No existing test edited, deleted or weakened. The JSONL extension turned
+  nothing red: `read_timestamps`' CSV behaviour is unchanged and asserted so.
+* Byte-pins absolute: `family_c.py` and `family_c_rev.py` show no diff;
+  `test_scenario_oracle_fidelity.py` 30 passed, unedited.
+* No gate criterion moved; the register is unchanged at 180/46.
+
+### WHAT THIS ENTRY DOES NOT DO
+
+- Does not fit anything. R-EST-6's estimator, the call store and the parameter
+  store are ruled and sequenced after this.
+- Does not extend `CSVReplayAdapter`/`AlignedSeriesReplay` to JSONL — the
+  boundary is stated above.
+- Does not correct the final in-progress bar in any file, deduplicate
+  `_save_bars` against `save_bars`, or reconcile the Binance-bars/Kraken-venue
+  mismatch. All three recorded.
+- Does not close R-EST-6's effective-instrument gap; it needs a non-crypto
+  instrument and none is an estimator input.
+
+Status: **M14 BLOCKED, unchanged** — coverage, ground truth, Sharia authority.

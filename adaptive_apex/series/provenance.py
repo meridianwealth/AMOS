@@ -370,31 +370,116 @@ def filename_hint_conflicts(data_path, provenance: SeriesProvenance) -> bool:
     return False
 
 
-def read_timestamps(data_path) -> list[float]:
-    """Timestamps from a CSV, from either a `ts` or a `date` column.
+def _timestamp_seconds(value, data_path) -> float:
+    """One row's timestamp as epoch seconds, whatever shape it arrived in.
 
-    Both exist in the estate: `bars.csv` and `btc_1m_march.csv` carry epoch
-    `ts`; `isus_daily.csv` and `sp500_breadth_daily.csv` carry ISO `date`.
-    An ISO date resolves to its exact UTC midnight, which is why
-    MULTIPLE_TOLERANCE_SECONDS can stand at zero for those files.
+    Three shapes exist in the estate and all three are read here rather than
+    at three call sites:
+
+    * a NUMBER — `bars.csv`'s 1000, `btc_1m_march.csv`'s 1772323200.0. Its
+      UNIT is not decided here: `verify_spacing` scales by the sidecar's
+      declared `timestamp_unit`, which is the whole of R-TB-1's second half.
+    * a DATE-ONLY string — `isus_daily.csv`, `sp500_breadth_daily.csv`.
+      Resolves to exact UTC midnight.
+    * a FULL ISO-8601 datetime, offset included — every `.jsonl` series,
+      written by `run_calibration.save_bars` and
+      `run_regime_backtest._save_bars` as `bar.ts.isoformat()`.
+
+    A NAIVE datetime is REFUSED rather than assumed UTC. Assuming would make a
+    series in another zone off by hours with nothing to say so, and a
+    whole-hour offset error is invisible to a spacing check because it shifts
+    every bar equally.
     """
-    import csv
     from datetime import datetime, timezone
 
-    out: list[float] = []
-    with Path(data_path).open("r", encoding="utf-8-sig", newline="") as f:
+    if isinstance(value, (int, float)) and not isinstance(value, bool):
+        return float(value)
+
+    text = str(value).strip()
+    try:
+        return float(text)
+    except ValueError:
+        pass
+
+    try:
+        parsed = datetime.fromisoformat(text.replace("Z", "+00:00"))
+    except ValueError:
+        raise ProvenanceMalformed(
+            f"{data_path}: timestamp {value!r} is neither a number nor an "
+            "ISO-8601 date or datetime, so the series' spacing cannot be "
+            "measured and its declared interval cannot be checked."
+        ) from None
+
+    if parsed.tzinfo is None:
+        if parsed.time() == parsed.time().min:
+            # A date-only stamp. UTC midnight is the reading `isus_daily.csv`
+            # has always been given, and it is stated rather than inferred.
+            parsed = parsed.replace(tzinfo=timezone.utc)
+        else:
+            raise ProvenanceMalformed(
+                f"{data_path}: timestamp {value!r} carries a time but no "
+                "timezone. It is REFUSED rather than assumed UTC: a "
+                "whole-hour offset error shifts every bar equally and is "
+                "therefore invisible to the spacing check, so the assumption "
+                "would never be caught."
+            )
+    return parsed.timestamp()
+
+
+def _iter_rows(data_path):
+    """Rows of a bar file, as dicts. CSV and JSONL.
+
+    **A dispatch, not a format abstraction.** JSONL support is an EXTENSION of
+    the existing shape rather than a build: everything downstream —
+    `verify_spacing`, `SeriesProvenance`, `SeriesSet` — consumes a list of
+    floats and is already format-agnostic, so the only format-bound thing in
+    the machinery was this reader.
+    """
+    import csv
+    import json
+
+    path = Path(data_path)
+    if path.suffix.lower() in (".jsonl", ".ndjson"):
+        with path.open("r", encoding="utf-8-sig") as f:
+            for number, line in enumerate(f, start=1):
+                line = line.strip()
+                if not line:
+                    continue
+                try:
+                    yield json.loads(line)
+                except json.JSONDecodeError as exc:
+                    raise ProvenanceMalformed(
+                        f"{path}: line {number} is not readable JSON ({exc}). "
+                        "A partially-readable series is refused rather than "
+                        "read best-effort — a file missing bars it does not "
+                        "report is a gap the spacing check would attribute to "
+                        "the market."
+                    ) from None
+        return
+
+    with path.open("r", encoding="utf-8-sig", newline="") as f:
         for row in csv.DictReader(f):
-            row = {str(k).strip(): v for k, v in row.items()}
-            if row.get("ts") not in (None, ""):
-                out.append(float(row["ts"]))
-            elif row.get("date") not in (None, ""):
-                out.append(datetime.strptime(row["date"], "%Y-%m-%d")
-                           .replace(tzinfo=timezone.utc).timestamp())
-            else:
-                raise ProvenanceMalformed(
-                    f"{data_path}: row carries neither `ts` nor `date`, so "
-                    "its spacing cannot be measured and the declared interval "
-                    "cannot be checked.")
+            yield {str(k).strip(): v for k, v in row.items()}
+
+
+def read_timestamps(data_path) -> list[float]:
+    """Timestamps from a bar file, from either a `ts` or a `date` field.
+
+    CSV and JSONL. `bars.csv` and `btc_1m_march.csv` carry epoch `ts`;
+    `isus_daily.csv` and `sp500_breadth_daily.csv` carry ISO `date`; the
+    `.jsonl` series carry a full ISO-8601 `ts`. See `_timestamp_seconds`.
+    """
+    out: list[float] = []
+    for row in _iter_rows(data_path):
+        if row.get("ts") not in (None, ""):
+            out.append(_timestamp_seconds(row["ts"], data_path))
+        elif row.get("date") not in (None, ""):
+            out.append(_timestamp_seconds(row["date"], data_path))
+        else:
+            raise ProvenanceMalformed(
+                f"{data_path}: row carries neither `ts` nor `date`, so "
+                "its spacing cannot be measured and the declared interval "
+                "cannot be checked.")
     return out
 
 

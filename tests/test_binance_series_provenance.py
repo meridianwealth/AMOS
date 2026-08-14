@@ -1,0 +1,304 @@
+"""The three Binance series under R-TB-1, and JSONL support for the loader.
+
+These run against the REAL files on disk, not fixtures. That is the point: the
+estimator R-EST-6 ratified will train on exactly these bytes, and a fixture
+would prove the machinery works without proving the data is usable.
+
+Fixtures appear only where a real file cannot exhibit the shape — a naive
+timestamp, malformed JSON — because no file in the estate has one.
+"""
+
+from __future__ import annotations
+
+import json
+from datetime import datetime
+from pathlib import Path
+
+import pytest
+
+from adaptive_apex.series.provenance import (
+    ProvenanceMalformed,
+    load_and_verify,
+    load_provenance,
+    read_timestamps,
+    sidecar_path_for,
+)
+from adaptive_apex.series.series_set import (
+    ResolutionAlreadyRegistered,
+    SeriesSet,
+)
+
+REPO = Path(__file__).resolve().parents[1]
+BTC_1D = REPO / "data" / "markets" / "real" / "BTCUSDT_BINANCE_1d.jsonl"
+BTC_4H = REPO / "data" / "markets" / "real" / "BTCUSDT_BINANCE_4h.jsonl"
+ETH_1D = REPO / "data" / "markets" / "regime" / "ETH_USD_BINANCE_1d.jsonl"
+
+DAY = 86_400
+H4 = 14_400
+
+
+def _bars(path):
+    return [json.loads(line) for line in path.read_text(encoding="utf-8").splitlines()
+            if line.strip()]
+
+
+def _ts(bar):
+    return datetime.fromisoformat(bar["ts"])
+
+
+# ═══════════════════════════ Act 1 — JSONL is read, and by the same loader
+
+
+def test_the_loader_reads_jsonl_as_well_as_csv():
+    """An EXTENSION of `read_timestamps`, not a parallel reader.
+
+    Everything downstream — `verify_spacing`, `SeriesProvenance`, `SeriesSet`
+    — consumes a list of floats and was already format-agnostic, so the
+    reader was the only format-bound part of the machinery.
+    """
+    stamps = read_timestamps(BTC_1D)
+    assert len(stamps) == 1238
+    assert all(isinstance(s, float) for s in stamps)
+    # And the CSV path is untouched: same function, same call, a real CSV.
+    assert len(read_timestamps(REPO / "data" / "bars.csv")) == 3
+
+
+def test_a_full_iso_datetime_with_offset_is_read():
+    """The `.jsonl` shape. The CSV `date` branch parsed `%Y-%m-%d` only and
+    would have raised on `2023-01-01T00:00:00+00:00`."""
+    stamps = read_timestamps(BTC_1D)
+    expected = datetime.fromisoformat("2023-01-01T00:00:00+00:00").timestamp()
+    assert stamps[0] == expected
+
+
+def test_a_naive_datetime_is_refused_rather_than_assumed_utc(tmp_path):
+    """**A whole-hour offset error shifts every bar equally, so it is
+    invisible to the spacing check** — the assumption would never be caught.
+    Refused instead.
+
+    Fixture rather than real file: no series in the estate carries one, which
+    is why the guard has to be built rather than observed.
+    """
+    p = tmp_path / "naive.jsonl"
+    p.write_text('{"ts": "2023-01-01T09:30:00"}\n', encoding="utf-8")
+    with pytest.raises(ProvenanceMalformed, match="no timezone"):
+        read_timestamps(p)
+
+
+def test_a_date_only_stamp_still_resolves_to_utc_midnight(tmp_path):
+    """The one naive case that IS admissible, and it is admissible because it
+    carries no time to be wrong about — `isus_daily.csv`'s reading, unchanged
+    by this extension."""
+    p = tmp_path / "dates.jsonl"
+    p.write_text('{"date": "2023-01-01"}\n{"date": "2023-01-02"}\n', encoding="utf-8")
+    stamps = read_timestamps(p)
+    assert stamps[1] - stamps[0] == DAY
+
+
+def test_a_malformed_line_is_refused_not_skipped(tmp_path):
+    """A partially-read series is worse than an unreadable one: the bars that
+    failed to parse become a GAP the spacing check would attribute to the
+    market."""
+    p = tmp_path / "broken.jsonl"
+    p.write_text('{"ts": 1}\n{ not json\n{"ts": 3}\n', encoding="utf-8")
+    with pytest.raises(ProvenanceMalformed, match="line 2"):
+        read_timestamps(p)
+
+
+# ═══════════════════════════ Acts 2 & 3 — the sidecars and the cross-check
+
+
+@pytest.mark.parametrize("path,resolution,interval,bars", [
+    (BTC_1D, "1d", DAY, 1238),
+    (BTC_4H, "4h", H4, 7427),
+    (ETH_1D, "1d", DAY, 3083),
+])
+def test_each_series_declares_and_passes_the_spacing_check(path, resolution,
+                                                           interval, bars):
+    """R-TB-1 in full, against real data: declaration AND check, or nothing."""
+    prov, verification = load_and_verify(path)
+
+    assert prov.resolution == resolution
+    assert prov.bar_interval_seconds == interval
+    assert verification.modal_spacing_seconds == float(interval)
+    assert verification.spacings_examined == bars - 1
+    # Crypto trades continuously: no weekends, so no gaps. Reported as a fact
+    # about these series, not assumed of any series.
+    assert verification.multiples_seen == (1,)
+    assert not verification.is_irregular
+
+
+@pytest.mark.parametrize("path", [BTC_1D, BTC_4H, ETH_1D])
+def test_each_series_is_open_stamped_and_says_so(path):
+    """**The silent four-hour lookahead Track B named.** Binance klines stamp
+    the OPEN — `binance_adapter.py` maps `ts` from `row[0]`, documented as
+    `open_time_ms`, and discards `row[6]`, the close time.
+    """
+    assert load_provenance(path).timestamp_convention == "open"
+
+
+@pytest.mark.parametrize("path", [BTC_1D, BTC_4H, ETH_1D])
+def test_each_declaration_is_independent_of_the_file_it_is_checked_against(path):
+    """The grade must be EARNED. VENDOR_DOCUMENTED because the interval was a
+    REQUEST PARAMETER to a documented endpoint, so it derives from the request
+    rather than from measuring the file — unlike `btc_1m_march.csv`, which
+    carries MEASURED_FROM_FILE and states of itself that it passes by
+    construction.
+    """
+    prov = load_provenance(path)
+    assert prov.interval_declared_by == "VENDOR_DOCUMENTED"
+    assert prov.declaration_is_independent is True
+
+
+@pytest.mark.parametrize("path", [BTC_1D, BTC_4H, ETH_1D])
+def test_the_in_progress_final_bar_is_recorded_in_the_sidecar(path):
+    """**THE FINDING THE SPACING CHECK CANNOT MAKE.**
+
+    Every one of these three files ends with a bar that had not closed when
+    the file was written. An in-progress bar carries a perfectly ordinary
+    stamp, so spacing stays uniform and the cross-check passes — a stated
+    limit of R-TB-1's mechanism, not a defect in it.
+
+    The sidecar is where a consumer meets it, so the sidecar is where it is
+    asserted to be.
+    """
+    notes = load_provenance(path).notes
+    assert "IN-PROGRESS" in notes
+    assert "MUST BE DROPPED" in notes
+
+
+@pytest.mark.parametrize("path,interval", [(BTC_1D, DAY), (BTC_4H, H4),
+                                           (ETH_1D, DAY)])
+def test_the_final_bar_had_not_closed_when_the_file_was_written(path, interval):
+    """The evidence for the note above, re-derived rather than trusted.
+
+    The file's mtime falls INSIDE the final bar's own window. This test would
+    begin to fail if the files were ever refetched to completion — which is
+    the right behaviour: the note would then be wrong and must be removed
+    deliberately rather than left standing.
+    """
+    last_open = _ts(_bars(path)[-1]).timestamp()
+    written = path.stat().st_mtime
+    assert last_open < written < last_open + interval, (
+        "the final bar no longer looks in-progress; if the series was "
+        "refetched, the sidecar's IN-PROGRESS note is now false and must be "
+        "struck with a dated correction rather than silently kept")
+
+
+# ═══════════════════════════ Act 4 — the matched pair
+
+
+def test_the_btc_pair_shares_a_span_and_yields_six_bars_a_day():
+    daily, h4 = _bars(BTC_1D), _bars(BTC_4H)
+    assert daily[0]["ts"] == h4[0]["ts"] == "2023-01-01T00:00:00+00:00"
+    assert len(h4) / len(daily) == pytest.approx(6.0, abs=0.01)
+    # Exactly one short of 6x, and the shortfall is explained rather than
+    # tolerated: the final day's 20:00 bar had not begun when the file was
+    # written. 6*1238 = 7428; the file holds 7427.
+    assert len(h4) == 6 * len(daily) - 1
+
+
+def test_the_daily_series_is_a_true_aggregate_not_a_relabelling():
+    """**THE ONE THAT MATTERS.** The same question
+    `test_aligned_series_replay` asks of the synthetic fixture, asked of real
+    data — because the fitted estimator's value rests entirely on these two
+    series being genuinely matched rather than one written twice, which is
+    precisely the R-BV-1 fabrication.
+
+    Verdict: on all 1237 COMPLETE days, every one of open / high / low /
+    close / volume matches the aggregate of that day's six 4-hour bars
+    exactly. No divergence at any tolerance. And no daily bar equals any
+    single 4-hour bar, so the daily series is not a relabelling of one.
+    """
+    daily, h4 = _bars(BTC_1D), _bars(BTC_4H)
+
+    by_day: dict = {}
+    for bar in h4:
+        by_day.setdefault(_ts(bar).replace(hour=0), []).append(bar)
+    complete = {day: sorted(bars, key=_ts)
+                for day, bars in by_day.items() if len(bars) == 6}
+    assert len(complete) == 1237
+
+    checked = copies = 0
+    for bar in daily:
+        chunk = complete.get(_ts(bar).replace(hour=0))
+        if chunk is None:
+            continue                    # the in-progress final day
+        checked += 1
+        assert bar["open"] == chunk[0]["open"]
+        assert bar["high"] == max(c["high"] for c in chunk)
+        assert bar["low"] == min(c["low"] for c in chunk)
+        assert bar["close"] == chunk[-1]["close"]
+        assert bar["volume"] == pytest.approx(
+            sum(c["volume"] for c in chunk), rel=1e-12)
+        if any(c["high"] == bar["high"] and c["low"] == bar["low"]
+               and c["volume"] == bar["volume"] for c in chunk):
+            copies += 1
+
+    assert checked == 1237
+    assert copies == 0, (
+        f"{copies} daily bars are identical to a single 4-hour bar — the "
+        "daily series would be a relabelling, not an aggregate")
+
+
+def test_the_incomplete_final_day_does_not_aggregate_and_that_is_the_evidence():
+    """The final daily bar disagrees with the aggregate of the five 4-hour
+    bars that exist for it — on CLOSE and VOLUME only, while open, high and
+    low agree exactly.
+
+    That asymmetry is the signature of two snapshots of one still-forming day
+    taken moments apart, and it is what makes the in-progress finding
+    conclusive rather than suspected: a genuinely complete day could not
+    produce it.
+    """
+    daily, h4 = _bars(BTC_1D), _bars(BTC_4H)
+    last = daily[-1]
+    tail = sorted([b for b in h4 if _ts(b).replace(hour=0)
+                   == _ts(last).replace(hour=0)], key=_ts)
+
+    assert len(tail) == 5
+    assert last["open"] == tail[0]["open"]
+    assert last["high"] == max(c["high"] for c in tail)
+    assert last["low"] == min(c["low"] for c in tail)
+    assert last["close"] != tail[-1]["close"]
+    assert last["volume"] != pytest.approx(sum(c["volume"] for c in tail))
+
+
+# ═══════════════════════════ the pair as a registered SeriesSet
+
+
+def test_the_btc_pair_registers_as_a_two_resolution_series_set():
+    """What the estimator will be handed. Both series verified, keyed by
+    resolution, ready for R-TB-3's alignment."""
+    series = SeriesSet.from_paths([BTC_1D, BTC_4H])
+    assert series.resolutions() == ("1d", "4h")
+    assert series.field_suffixes() == ("_d", "_4h")
+
+
+def test_a_second_instrument_cannot_join_one_resolution_keyed_set():
+    """ETH is a second INSTRUMENT, not a second resolution.
+
+    `SeriesSet` is keyed by resolution, so it refuses — correctly. Recorded
+    because it is a real constraint on how cross-instrument work must be
+    structured: two instruments are two sets, and a resolution key cannot
+    carry an instrument.
+    """
+    series = SeriesSet.from_paths([BTC_1D, BTC_4H])
+    with pytest.raises(ResolutionAlreadyRegistered):
+        series.register(ETH_1D)
+
+    assert SeriesSet.from_paths([ETH_1D]).resolutions() == ("1d",)
+
+
+def test_the_eth_series_span_does_not_match_the_btc_pair():
+    """Stated so a cross-instrument run intersects spans rather than assuming
+    them: ETH runs 2018-01-01 → 2026-06-10, BTC 2023-01-01 → 2026-05-22."""
+    eth, btc = _bars(ETH_1D), _bars(BTC_1D)
+    assert eth[0]["ts"] < btc[0]["ts"]
+    assert eth[-1]["ts"] > btc[-1]["ts"]
+
+
+@pytest.mark.parametrize("path", [BTC_1D, BTC_4H, ETH_1D])
+def test_each_sidecar_travels_beside_its_series(path):
+    assert sidecar_path_for(path).exists()
+    assert sidecar_path_for(path).name == path.name + ".provenance.json"
