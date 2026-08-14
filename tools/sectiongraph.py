@@ -111,8 +111,68 @@ def frontmatter(text):
     return "", False
 
 
+def has_whole_body_fence(text):
+    """True where a bare fence wraps the note's entire body.
+
+    THE SIGNATURE, and it is not the one you would guess. Every file in
+    `01-architecture/` that carries a fence carries EXACTLY TWO bare ``` lines
+    whose second is the LAST NON-EMPTY LINE of the file. Verified across all
+    53 files, 2026-08-14: 51 match, 2 carry no fence at all
+    (`00-ARCH-06-index.md`, `S43-G1-redefinition-and-G1-CERT.md`), and none
+    carries one, three or more.
+
+    **The opening fence's LINE NUMBER is deliberately not part of the test.**
+    A rule keyed to "opens in the header region" looks right and is wrong:
+    `S43-governance-gates.md` opens its fence at line 34, because it carries an
+    extended prose header — a divergence-closed note — above the verbatim ARCH
+    text. Keyed to a line window, §43 would have stayed silently blind while
+    every other section was fixed, which is the failure mode this whole
+    function is being repaired for.
+
+    A trailing newline is irrelevant by construction:
+    `S46-probability-and-stress-assessment.md` has none, so a naive count
+    reports its closing fence at "191 of 190 lines". Testing against the last
+    NON-EMPTY line makes the presence or absence of that newline immaterial.
+    """
+    lines = text.split("\n")
+    fences = [i for i, line in enumerate(lines) if line.strip() == "```"]
+    if len(fences) != 2:
+        return False
+    non_empty = [i for i, line in enumerate(lines) if line.strip()]
+    return bool(non_empty) and fences[1] == non_empty[-1]
+
+
 def strip_code(text):
-    """Drop fenced code blocks so example syntax isn't parsed as references."""
+    """Drop fenced code blocks so example syntax isn't parsed as references.
+
+    R-TOOL-1 (ratified Hussain, 2026-08-14): a fence that wraps a note's whole
+    body is NOT a code block and its contents stay parseable. Interior
+    snippets elsewhere in the vault are stripped exactly as before.
+
+    THE DEFECT THIS REPAIRS, AND ITS SCALE
+    ---------------------------------------
+    51 of 53 files in `01-architecture/` wrap their entire body in a bare
+    fence, marking verbatim ARCH-06 text against the note's own commentary
+    beneath "Source of truth: ARCH-06 v1.6. This governs." Stripping it
+    deleted the architecture before parsing, so **this tool has never been
+    able to see an architecture-to-architecture reference** — it answered
+    "does §21 cite §35?" with a confident zero throughout the programme, while
+    CLAUDE.md mandated it for exactly that question.
+
+    The trade the old behaviour made: it suppressed 17 real architecture edges
+    to suppress ONE spurious reference — `FIX2-canonical-cost-registry.md`'s
+    `# MANDATORY — see §5` inside a genuine snippet. That one is still
+    suppressed, and a test asserts it, because a fix that simply deleted this
+    function would satisfy every positive assertion while quietly
+    reintroducing the defect the function exists to prevent.
+
+    **The architecture files are NOT unfenced**, deliberately: the fence does
+    semantic work, unfencing would not remove the need to change this tool
+    (the FIX2 snippet would remain parseable either way), and one file changes
+    here rather than 51 — with no rendering change anywhere.
+    """
+    if has_whole_body_fence(text):
+        return text
     return re.sub(r"```.*?```", "", text, flags=re.DOTALL)
 
 

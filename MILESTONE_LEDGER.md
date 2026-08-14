@@ -13153,3 +13153,243 @@ explicitly.
   instrument and none is an estimator input.
 
 Status: **M14 BLOCKED, unchanged** — coverage, ground truth, Sharia authority.
+
+
+## Milestone 14 — addendum 59: R-TOOL-1 — sectiongraph's fence blindness
+## repaired, and the audit of what it hid
+
+Date: 2026-08-14
+**Ratified by: Hussain, 2026-08-14** — R-TOOL-1.
+
+**990 → 1007 edges. +17, exactly the ruling's ground.**
+
+**ALL PRIOR BACKLINK FIGURES ON THIS TRACK WERE LOWER BOUNDS, NOT COUNTS.**
+Superseded entries named below.
+
+---
+
+### R-TOOL-1, VERBATIM
+
+*"Fix the parser; do not unfence the architecture files. `strip_code` becomes
+whole-body-fence aware. The signature is verified unambiguous across all 53
+files: exactly two bare fences, opening in the header region, closing on the
+final line; no file carries one, three, or more. Interior fenced snippets
+elsewhere in the vault remain stripped."*
+
+**GROUNDS, VERBATIM:** *"the current behaviour suppresses 17 real architecture
+edges to suppress exactly one spurious reference (FIX2-canonical-cost-registry
+.md's `# MANDATORY — see §5`, inside a snippet); unfencing would not remove
+the need to change the tool, since that snippet would remain parseable; the
+fence does semantic work, marking verbatim ARCH-06 text against the note's own
+commentary beneath "Source of truth: ARCH-06 v1.6. This governs."; and one
+file changes rather than 51, with no rendering change and no test rewritten."*
+
+R2: addendum 57 recorded the finding and left the fix unruled. This extends
+that disposition rather than re-raising it.
+
+---
+
+### ACT 1 — THE FIX, AND A CORRECTION TO THE RULING'S STATED SIGNATURE
+
+**The ruling's signature is right in substance and wrong in one detail, and
+the detail would have left one section blind.**
+
+*"opening in the header region, closing on the final line."* The closing half
+holds. **The opening half does not**: `S43-governance-gates.md` opens its
+fence at **line 34**, because it carries an extended prose header — a
+divergence-closed note — above the verbatim ARCH text. Every other fenced file
+opens by line 20 or so. A detector keyed to a header-region line window would
+have excluded S43 silently, leaving §43 blind while every other section was
+repaired — which is precisely the failure mode being fixed.
+
+**Implemented against the invariant that actually holds, verified across all
+53 files:** exactly two bare fences, and **the second is the LAST NON-EMPTY
+LINE**. 51 match; 2 carry no fence at all (`00-ARCH-06-index.md`,
+`S43-G1-redefinition-and-G1-CERT.md`); none carries one, three or more.
+
+Testing against the last NON-EMPTY line also disposes of the S46 artifact by
+construction rather than by exception:
+`S46-probability-and-stress-assessment.md` has no trailing newline, so a naive
+count reports its closing fence at "191 of 190 lines". It is the last
+non-empty line, and the rule needs no special case for it.
+
+**One file changed**, `tools/sectiongraph.py`: a new `has_whole_body_fence`
+predicate, and `strip_code` returning the text unchanged where it holds.
+Interior snippets everywhere else strip exactly as before.
+
+### THE TESTS, AND WHY THE NEGATIVE ONE IS THE WHOLE POINT
+
+`tests/test_sectiongraph_fence_awareness.py`, **14 tests**.
+
+**POSITIVE, asserted LITERALLY** — these are text facts, and an edge vanishing
+means the architecture text changed, which a reader should be told rather than
+have absorbed by a tolerant assertion. All eight present:
+§21→§35, §21→§51, §32→§21, §32→§35, §34→§21, §35→§15, §35→§21, §35→§29.
+
+**NEGATIVE — and it BITES, demonstrated rather than asserted.** Simulating the
+over-reaching fix (`strip_code = lambda t: t`) reintroduces exactly one edge:
+**FIX2 line 114, bare §5, from inside the snippet.** The test fails under that
+mutation and passes under the real fix. Without it, a fix that simply deleted
+`strip_code` would satisfy all eight positive assertions while reintroducing
+the defect the function exists to prevent.
+
+**A PRECISION THE RULING'S PHRASING LACKED.** *"FIX2 must still produce no
+edge to §5"* is not the assertion, because **FIX2 produces five §5 edges and
+always has** — `§5.1`–`§5.4`, its own clause numbering, plus a cross-table
+citation at line 213. Those are identical before and after and have nothing to
+do with the fence. The property that actually distinguishes a fix from a
+deletion is narrower: **no BARE §5 — no sub-reference — from inside the
+snippet.** Asserted that way, and the looser phrasing would have passed
+vacuously against a graph that never carried a bare §5 from FIX2 either way.
+
+**COUNTS AS A PROPERTY, NOT A LITERAL.** *"No architecture section has zero
+outbound references while its body cites another section"* — the invariant the
+bug violated. A literal 17 breaks on every legitimate amendment; worse, the
+old count was internally CONSISTENT and consistently wrong, so no count could
+have caught it.
+
+**A NINTH GUARD, ADDED BEYOND THE RULING.** `strip_code` can only DELETE text,
+so the repaired tool must be a strict SUPERSET of the old one. The test
+reconstructs the old behaviour, builds both graphs and asserts no reference
+was lost — so the error-direction claim below is CHECKED, not merely stated.
+
+### THE 5-VERSUS-6 RECONCILIATION — **BOTH WERE RIGHT ABOUT DIFFERENT THINGS**
+
+Measured directly on `S21-decision-architecture.md`:
+
+* **7** total §-occurrences: §21×2, §35×3, §51×2.
+* **1** visible under the old `strip_code` — a §21 self-reference.
+* **6** hidden by the fence: §21×1, §35×3, §51×2.
+* Of those 6, **one is §21's own self-reference**, which the tool excludes by
+  design (a note's references to its own section are not cross-note edges).
+* **5** cross-references remain.
+
+So addendum 57's **6** counted RAW OCCURRENCES hidden and was correct as
+stated — it said "§ refs hidden inside fences", which is what it measured. The
+plan pass's **5** counted CROSS-references and was correct for the graph.
+**The tool's own number, now that it can see them, is 5** — `§35 (3x)` and
+`§51 (2x)`. The plan pass's figure is the right one for any edge question;
+addendum 57's is the right one for "how much text was being deleted".
+
+---
+
+# ACT 2 — THE AUDIT
+
+**THE ERROR DIRECTION IS UNIFORMLY REASSURING, AND IT IS NOW PROVEN RATHER
+THAN ARGUED.** `strip_code` could only delete text, so the tool under-reported
+and could never invent. **Nothing previously reported as PRESENT is affected;
+only figures of absence or sparsity could be wrong.** Verified by the
+superset test above.
+
+### 2a — THE RE-MEASURED FIGURES
+
+| Section | Recorded | **True** | Citers that were invisible |
+|---|---|---|---|
+| §35 | 3 notes | **5** | §21, §32 |
+| §21 | 9 notes | **12** | §32, §34, §35 |
+| §29 | 7 notes | **8** | §35 |
+| §15 | 7 notes | **8** | §35 |
+| §51 | 2 notes | **3** | §21 **and §01** |
+
+**One citer the instruction's table did not predict:** §51 also gains
+`S01-document-control.md`, not only §21. Reported because a table of
+known-missing citers that turns out to be incomplete is exactly the kind of
+thing this audit exists to catch.
+
+**SUPERSEDED ENTRIES, NAMED SO A FUTURE READER DOES NOT FIND TWO INCOMPATIBLE
+NUMBERS WITH NO EXPLANATION.** Every backlink figure in **addenda 54, 55 and
+57** is a LOWER BOUND measured by a tool that could not see architecture
+bodies, not a count. Addendum 57's "§21: 25 / §35: 4" line-counts and its
+"63 visible / 18 hidden" table are the clearest instances. They were true of
+the tool's output on the day; they were never true of the vault.
+
+### **§35 — THE CASE THAT MATTERS, AND A PRECISION THAT CHANGES THE ANSWER**
+
+§35's figure of three — two of them the index and a milestone note — was used
+in the object-model passes as evidence that §35 has a small, named blast
+radius.
+
+**At the time of those passes the true figure was 4, not 5, and the single
+invisible citer was §32 alone.** §21's three references to §35 all sit on
+line 35, which is the R-VOC-3 clause committed as `f7f4daf` — **this week**.
+Before R-VOC-3, S21 cited §35 zero times. Reporting the true-count-then rather
+than the true-count-now is the difference between auditing the passes and
+auditing them against a vault they never saw.
+
+**DOES THE CONCLUSION SURVIVE? YES IN SIZE, NO IN CHARACTER — and the second
+half is the finding.**
+
+Four notes is still a small blast radius, so the SIZE claim holds. But the
+recorded three were index / scenario note / build note — **all downstream
+consumers**. The invisible fourth was `S32-service-catalogue.md`, an
+ARCHITECTURE SECTION, and it cites §35 for SVC-024's output contract *"AND
+EMITS THE REGIME OBJECT SPECIFIED IN §35, and that object is its output
+contract in full."*
+
+That is a different KIND of dependency. A change to §35 that alters OBJ-REGIME
+does not merely require updating a build note — it can require a §51 amendment
+to §32, whose service contract is stated in terms of it. The passes' arithmetic
+was right and their governance-weight reading was understated: **§35's blast
+radius was never purely downstream.** No conclusion is reversed; one is
+qualified, and the qualification is recorded here rather than left for someone
+to rediscover.
+
+### 2b — ADDENDA 54 AND 55 AUDITED
+
+Four §35 claims, each checked against the section text:
+
+1. *"§35: a path unable to state a resolution honestly gets no observation,
+   not a default"* — **TRUE.** §35 line 80: *"does not get a default
+   resolution; it gets no observation until it can."*
+2. *"Basis: primary, ARCH-06 §35, 'only data available at the time it
+   describes'"* — **TRUE**, §35 line 83, and they are §35's own words rather
+   than a quotation of §21.
+3. *"§35 line 80's two conjuncts"* — **TRUE.** Line 80 is the
+   cannot-be-constructed sentence carrying both.
+4. R-TB-3's close-not-stamp basis, same phrase as (2) — **TRUE.**
+
+**VERDICT: every claim was TEXT-TRUE AND GRAPH-INVISIBLE. None was false.**
+All four are now provable as edges. The pass was right to leave them
+unverified rather than assume them clean — the audit was cheap and the
+alternative was an assumption.
+
+### 2c — R-S5-2's PROMISE: **SATISFIED IN FULL**
+
+R-S5-2 holds that ratified cross-references are *"provable as sectiongraph
+edges."* For §35's seven outbound and §21's five that was UNSATISFIABLE until
+this fix — not unsatisfied, unsatisfiable, which is a stronger defect.
+
+Now: **§35 → 7 outbound references across §15, §21, §29. §21 → 5 across §35,
+§51.** Exactly the figures the ruling named.
+
+Tested more broadly than asked: across **all 53** architecture files, the set
+of sections cited in a body but absent from the graph is **EMPTY**. No
+ratified cross-reference fails to appear, so there is no separate finding.
+
+### SUITE
+
+**1700 → 1714 passed, 1 skipped; 1701 → 1715 collected. Zero red.**
+
+* **+14 tests**, all in the new `tests/test_sectiongraph_fence_awareness.py`.
+  No existing test edited, deleted or weakened — the ruling's "no test
+  rewritten" holds because the tool had **no test file at all** before today,
+  which is itself worth recording: a tool CLAUDE.md mandates was unpinned.
+* Byte-pins absolute: `family_c.py` and `family_c_rev.py` show no diff;
+  `test_scenario_oracle_fidelity.py` 30 passed, unedited.
+* No gate criterion moved; the register is unchanged at 180/46.
+* **No vault file was edited.** The audit is read-only, as R-TOOL-1 requires.
+
+### WHAT THIS ENTRY DOES NOT DO
+
+- Does not unfence anything; the fence stays and does its semantic work.
+- Does not revisit any object-model conclusion beyond the §35 qualification
+  above, which is recorded rather than acted on.
+- Does not amend CLAUDE.md's sectiongraph rule. The rule was right about what
+  it protects against and is now backed by a tool that can answer the question
+  — but the rule's context line ("784 §-reference edges") is another
+  superseded figure, and correcting it is an edit to a governed file, not part
+  of this ruling.
+- Does not touch the call store, the parameter store, the estimator, or
+  `AlignedSeriesReplay`'s JSONL extension.
+
+Status: **M14 BLOCKED, unchanged** — coverage, ground truth, Sharia authority.
