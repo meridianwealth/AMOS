@@ -36,6 +36,8 @@ there first — not here, and not in a caller that finds the five insufficient.
 
 from __future__ import annotations
 
+from dataclasses import dataclass
+
 
 #: Why the system does not know which regime it is in. Each member routes to a
 #: DIFFERENT response, which is what makes the set closed rather than a
@@ -87,16 +89,16 @@ def require_uncertainty_reason(reason: str) -> str:
 # ═════════════════════ THE REGIME STATE VOCABULARY (Step 5, 2026-08-13)
 #
 # R-OM-2 ruled the uncertainty closed set into a neutral home. The regime state
-# vocabulary has the IDENTICAL problem and takes the identical remedy: the nine
-# members live only in `scenarios/family_c.py:24`, a byte-pinned harness module,
-# so production either imports its vocabulary from the thing that judges it or
-# restates nine strings. This is R-OM-2 applied to a second set, not a new
-# decision.
+# vocabulary has the IDENTICAL problem and takes the identical remedy: the
+# members lived only in `scenarios/family_c.py:24`, a byte-pinned harness
+# module, so production either imports its vocabulary from the thing that
+# judges it or restates the strings. This is R-OM-2 applied to a second set,
+# not a new decision.
 #
 # **THREE-STATES CAPS THE SUPPORT, NOT THE VOCABULARY.** §21 limits a call to at
-# most three states; it does not limit which nine a state may be drawn from. A
-# call chooses up to three of the substantive members below and puts no mass on
-# the rest.
+# most three states; it does not limit which of the vocabulary a state may be
+# drawn from. A call chooses up to three of the substantive members below and
+# puts no mass on the rest.
 #
 # **MIXED_OR_UNCERTAIN IS NOT A SUPPORT MEMBER.** It is in the vocabulary
 # because the declared-regime PROJECTION can take it, but no probability is ever
@@ -104,8 +106,35 @@ def require_uncertainty_reason(reason: str) -> str:
 # state dominates". Putting mass on "I do not know" would state uncertainty twice
 # — once in the shape of the distribution and once as a state competing with the
 # others — and the two could then disagree.
+#
+# ─────────────────── R-VOC-1 (ratified Hussain, 2026-08-14) ───────────────────
+#
+# **REGIME STATES NAME BEHAVIOUR, NOT ASSET CLASS.** `CRYPTO_RISK_ON` and
+# `CRYPTO_RISK_OFF` are RETIRED. They named an asset class, which the
+# instrument record already holds at `InstrumentSpec.asset_class` — the
+# no-two-copies defect R-OM-4 was ruled against.
+#
+# The sharper ground is what retaining them would have done to measurement:
+# **one market condition would have had two possible labels with no rule for
+# choosing between them**, so a cross-asset comparison would have measured
+# label inconsistency rather than detector skill.
+#
+# Asset-class analysis is not lost — it is IMPROVED. Every call attaches to an
+# instrument carrying its asset class, so results group by asset class after
+# the fact against a single shared vocabulary, which is the only way the
+# grouping means anything.
+#
+# **WHAT §21 DOES AND DOES NOT SAY — A RECORDED GAP, NOT A RESOLVED ONE.**
+# §21 line 34 states that a call is "a probability distribution across regime
+# states" and enumerates the closed UNCERTAINTY-REASON set at line 35, but it
+# ENUMERATES NO REGIME STATES ANYWHERE, and neither does any other section: the
+# strings appear nowhere in the vault. `family_c.py:24` cites "AMOS §22" for
+# them and §22 is resource-allocation. So the sentence below about a new state
+# being "a §51 amendment" names a route whose target section does not yet state
+# the set. Recorded here rather than resolved: choosing where the vocabulary is
+# written down is a governance act, not a code change.
 
-#: The eight states a distribution may place mass on.
+#: The six states a distribution may place mass on. Was eight until R-VOC-1.
 SUPPORT_STATES: frozenset[str] = frozenset({
     "RISK_ON_TREND",
     "RISK_OFF_TREND",
@@ -113,15 +142,13 @@ SUPPORT_STATES: frozenset[str] = frozenset({
     "HIGH_VOLATILITY_DISLOCATION",
     "LIQUIDITY_STRESS",
     "COMMODITY_OR_INFLATION_SHOCK",
-    "CRYPTO_RISK_ON",
-    "CRYPTO_RISK_OFF",
 })
 
 #: The declared-regime projection where no state dominates. Derived, never a
 #: support member — see above.
 MIXED_OR_UNCERTAIN = "MIXED_OR_UNCERTAIN"
 
-#: The full nine-member vocabulary, for conformance against the pinned copy.
+#: The full seven-member vocabulary. Was nine until R-VOC-1.
 REGIME_STATES: frozenset[str] = SUPPORT_STATES | {MIXED_OR_UNCERTAIN}
 
 #: §21: a call carries at most three states. A cap and not a target — two
@@ -129,16 +156,79 @@ REGIME_STATES: frozenset[str] = SUPPORT_STATES | {MIXED_OR_UNCERTAIN}
 MAX_SUPPORT_STATES = 3
 
 
+@dataclass(frozen=True)
+class RetiredState:
+    """A state that WAS in the vocabulary and deliberately no longer is.
+
+    Modelled on `scenarios/removal.py`'s `RemovalRecord`, and for the same
+    reason: a thing leaving a closed set must carry its ground, its ruling and
+    its date, or the set's history becomes a matter of recollection. Sharing
+    that shape means a vocabulary retirement cannot be recorded with less
+    rigour than a scenario removal.
+
+    **This is the ruling written down, not a conformance mechanism.** Every
+    proposal for reconciling the canonical set with the byte-pinned copy needs
+    this record; none of them is chosen by its existence.
+    """
+
+    name: str
+    ruling: str
+    ruled_on: str
+    ground: str
+    forward_provision: str = ""
+
+
+#: Retired members, each with the ruling that authorises its absence.
+RETIRED_STATES: tuple[RetiredState, ...] = (
+    RetiredState(
+        name="CRYPTO_RISK_ON",
+        ruling="R-VOC-1",
+        ruled_on="2026-08-14",
+        ground=("Named an asset class, not a market behaviour. The asset class "
+                "is already held on InstrumentSpec.asset_class (R-OM-4's "
+                "no-two-copies defect), and retaining it would give one market "
+                "condition two possible labels with no rule for choosing "
+                "between them — so cross-asset comparison would measure label "
+                "inconsistency rather than detector skill."),
+        forward_provision=(
+            "A crypto-specific state may be added later under §21 (amendment "
+            "plus evidence of persistence) IF crypto exhibits behaviour "
+            "nothing else does — but it must be named for the BEHAVIOUR "
+            "(funding-rate stress, weekend liquidity collapse), never the "
+            "asset class, so it stays emittable for anything else exhibiting "
+            "the same condition."),
+    ),
+    RetiredState(
+        name="CRYPTO_RISK_OFF",
+        ruling="R-VOC-1",
+        ruled_on="2026-08-14",
+        ground=("The same defect inverted. Asset class may CONDITION "
+                "decisions; it does not NAME states."),
+        forward_provision=(
+            "As CRYPTO_RISK_ON: behaviour-named, never asset-class-named."),
+    ),
+)
+
+#: Just the names, for set arithmetic against the pinned copy.
+RETIRED_STATE_NAMES: frozenset[str] = frozenset(r.name for r in RETIRED_STATES)
+
+
 class RegimeStateUnknown(ValueError):
-    """A state outside the nine-member vocabulary was offered."""
+    """A state outside the seven-member vocabulary was offered."""
 
 
 def require_support_state(state: str) -> str:
     """Return `state` if a distribution may place mass on it, else raise.
 
-    Refuses MIXED_OR_UNCERTAIN specifically, and the message says why: it is a
-    projection of the distribution's shape, not something the distribution can
-    contain.
+    Three refusals, each naming its own reason rather than collapsing into one
+    "not in the set":
+
+    * MIXED_OR_UNCERTAIN — a projection of the distribution's shape, not
+      something the distribution can contain.
+    * A RETIRED state — names the ruling that retired it and what to do
+      instead, because "CRYPTO_RISK_ON is not a state" is true but useless to
+      a caller who has one in hand.
+    * Anything else — outside the vocabulary entirely.
     """
     if state == MIXED_OR_UNCERTAIN:
         raise RegimeStateUnknown(
@@ -146,10 +236,22 @@ def require_support_state(state: str) -> str:
             "no state dominates, not a state a distribution may place mass on. "
             "Leave the mass on the substantive states and let the flag derive."
         )
+    retired = {r.name: r for r in RETIRED_STATES}.get(state)
+    if retired is not None:
+        raise RegimeStateUnknown(
+            f"{state!r} was RETIRED from the vocabulary by {retired.ruling} "
+            f"({retired.ruled_on}). {retired.ground} Put the mass on the "
+            f"behavioural state the condition actually is — one of "
+            f"{sorted(SUPPORT_STATES)} — and let the instrument's "
+            "`asset_class` carry the asset class, which is where it already "
+            f"lives. {retired.forward_provision}"
+        )
     if state not in SUPPORT_STATES:
         raise RegimeStateUnknown(
-            f"{state!r} is not one of the eight states §21's vocabulary permits "
+            f"{state!r} is not one of the six states the vocabulary permits "
             f"mass on: {sorted(SUPPORT_STATES)}. The vocabulary is closed; a "
-            "ninth substantive state is a §51 amendment."
+            "seventh substantive state is a §51 amendment with evidence of "
+            "persistence — see the recorded gap above about which section "
+            "would carry it."
         )
     return state
