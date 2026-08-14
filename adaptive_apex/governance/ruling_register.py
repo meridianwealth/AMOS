@@ -240,6 +240,62 @@ RULINGS: tuple = (
                "bar carries a perfectly ordinary stamp, and the check tests "
                "INTERVAL where what is wrong is COMPLETENESS."),
     ),
+    Ruling(
+        ruling_id="R-EST-10",
+        ratified_on="2026-08-14",
+        ratified_by="Hussain",
+        text=("MIN_DIAGONAL = 0.80 is ratified as R-EST-3's conjunct-3 "
+              "threshold, empirically anchored below every published "
+              "financial value."),
+        basis=("Proposed a priori from expected duration 1/(1-p) = 5 bars. "
+               "Ratified because the multivariate fit's diagonals "
+               "(0.944/0.967/0.957) clear it with margin while the "
+               "univariate fit's (0.752/0.642) failed it decisively - the "
+               "threshold discriminated exactly where it was meant to."),
+    ),
+    Ruling(
+        ruling_id="R-EST-11",
+        ratified_on="2026-08-14",
+        ratified_by="Hussain",
+        text=("MIN_SD_RATIO = 1.5, measured on the return-feature "
+              "conditional standard deviation, is ratified as R-EST-3's "
+              "conjunct-4 threshold, and is recorded as the "
+              "WEAKEST-EVIDENCED conjunct."),
+        basis=("A priori, from position size scaling as 1/volatility: a 1.5x "
+               "volatility difference implies a ~33% sizing difference, the "
+               "smallest that changes an allocation. Recorded as weakest "
+               "because no measurement supports the figure - unlike "
+               "MIN_DIAGONAL, which the two fits discriminated between."),
+    ),
+    Ruling(
+        ruling_id="R-EST-12",
+        ratified_on="2026-08-14",
+        ratified_by="Hussain",
+        text=("The two-state fallback must clear the same bars before LIVE "
+              "USE, not before fitting. Parameter sets emitted meanwhile "
+              "carry a research-only marking which the live path must "
+              "refuse."),
+        basis=("R-EST-3 specifies two states as the fallback without a floor "
+               "of its own, so a fallback can be emitted that would fail the "
+               "three-state test. Gating the FIT would suppress evidence; "
+               "gating LIVE USE withholds reliance. The multivariate "
+               "two-state fallback (0.975/0.982) clears the bars; the "
+               "univariate one (0.752/0.642) does not."),
+    ),
+    Ruling(
+        ruling_id="R-EST-13",
+        ratified_on="2026-08-14",
+        ratified_by="Hussain",
+        text=("Best-of-N random restarts are required for the multivariate "
+              "fit. The seed and the restart count are both recorded, and "
+              "the likelihood spread is carried as a stated gap. N itself is "
+              "DEFERRED."),
+        basis=("Measured: across 30 restarts the three-state log-likelihood "
+               "ranged 4493.78..4958.01 and only 4 of 30 reached the best "
+               "optimum, so a single fit misses it about 87% of the time. N "
+               "is deferred because 30 was chosen a priori and then checked, "
+               "not derived."),
+    ),
 )
 
 

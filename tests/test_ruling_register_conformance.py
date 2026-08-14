@@ -239,7 +239,11 @@ def test_the_register_does_not_claim_to_be_exhaustive():
     in_ledger = set(re.findall(r"\bR-[A-Z]{2,4}-\d+\b", _ledger()))
     registered = {r.ruling_id for r in RULINGS}
 
-    assert registered <= in_ledger | {"R-GOV-1"}
+    # NOT asserted here: that every registered ruling is in the ledger.
+    # That is `test_every_ruling_in_force_appears_in_the_ledger`'s job,
+    # and duplicating it made this test fail for the OTHER test's reason
+    # whenever a ruling was mid-cure — which happened the first time four
+    # rulings were registered before their entry was written.
     assert len(in_ledger) > len(registered), (
         "the register now covers as much as the ledger — if it is genuinely "
         "complete, say so deliberately and replace this test")

@@ -15069,3 +15069,322 @@ file, and asserts the winning seed, the log-likelihood and the diagonals.
   description, and a persistent in-sample description is still in-sample.
 
 Status: **M14 BLOCKED, unchanged** — coverage, ground truth, Sharia authority.
+
+
+## Milestone 14 — addendum 66: the RG scenarios scored, and the synthetic
+## ground-truth harness
+
+Date: 2026-08-14
+**Ratified by: Hussain, 2026-08-14** — R-EST-10, R-EST-11, R-EST-12, R-EST-13.
+
+Baseline: **1869 passed / 5 skipped / 1874 collected.**
+
+---
+
+### THE FOUR RULINGS, CARRIED — THE FIT TURN DID NOT
+
+R2 check at the start of this turn: `grep -c` returned **0 for all four**, and
+the register held only five entries. R-GOV-1's check fired on all four the
+moment they were registered, and stayed red until this entry was written —
+which is the mechanism working exactly as designed.
+
+**R-EST-10:** *"MIN_DIAGONAL = 0.80 is ratified as R-EST-3's conjunct-3
+threshold, empirically anchored below every published financial value."*
+Basis: proposed a priori from expected duration 1/(1−p) = 5 bars; ratified
+because the multivariate fit's diagonals (0.944/0.967/0.957) clear it with
+margin while the univariate fit's (0.752/0.642) failed it decisively — **the
+threshold discriminated exactly where it was meant to.**
+
+**R-EST-11:** *"MIN_SD_RATIO = 1.5, measured on the return-feature conditional
+standard deviation, is ratified as R-EST-3's conjunct-4 threshold, and is
+recorded as the WEAKEST-EVIDENCED conjunct."* Basis: a priori, from position
+size scaling as 1/volatility. Weakest because **no measurement supports the
+figure** — unlike MIN_DIAGONAL, which the two fits discriminated between.
+
+**R-EST-12:** *"The two-state fallback must clear the same bars before LIVE
+USE, not before fitting. Parameter sets emitted meanwhile carry a
+research-only marking which the live path must refuse."* Basis: gating the FIT
+would suppress evidence; gating LIVE USE withholds reliance.
+
+**R-EST-13:** *"Best-of-N random restarts are required for the multivariate
+fit. The seed and the restart count are both recorded, and the likelihood
+spread is carried as a stated gap. N itself is DEFERRED."*
+
+---
+
+# ACT 1 — THE RG SCENARIOS, SCORED
+
+### **THE PREMISE THAT WAS WRONG, AND IT REFRAMED THE ACT**
+
+The instruction says four RG scenarios were *"scoreable-now (5a category)"*.
+**They were not scoreable: not one of the eight had a builder.** The ceremony
+registered questions and deliberately deferred construction —
+*"registration precedes construction"* — and the decline table says so
+plainly for each: *"a builder for RG1-1"*, *"a builder for RG1-2"*, and so on.
+
+So Act 1 was not a re-assessment against new capability. **It was the deferred
+half of the ceremony**: writing six builders, then scoring.
+
+### THE TABLE
+
+| scenario | before | now | what moved it |
+|---|---|---|---|
+| RG1-1 anti-thrash | registered, no builder | **PASS** | builder written; `regime_events.detect` already existed |
+| RG1-2 support cap | registered, no builder | **PASS** | builder written; `RegimeCall` already enforced |
+| RG1-3 supersession | builder-blocked (narrowed a. 62) | **PASS** | builder written; the call store had already supplied supersession + order |
+| RG1-4 routable reason | registered, no builder | **PASS** | builder written; `contracts/regime` already enforced |
+| RG2-1 persistence | blocked: missing event field | **STILL BLOCKED** | **unchanged, and the estimator did not touch it** |
+| RG2-2 thin data | blocked: estimator | **STILL BLOCKED — blocker MOVED** | fit exists; **the SEAM still uses `PlaceholderEstimator`**, so a pass would still score the placeholder. Blocker is now WIRING. |
+| RG2-3 transition fires | blocked: estimator | **PASS** | **the fit unblocked it** — a detector that moves the distribution for reasons now exists |
+| RG2-4 prefix property | blocked: estimator | **PASS** | **the fit unblocked it** — there is now a prefix to have |
+
+**Six of eight scored, all six PASS.**
+
+### **RG2-4 IS SCOREABLE, AND THAT IS A CHANGE WORTH ITS OWN LINE**
+
+The instruction expected it to remain blocked pending the JSONL extension to
+`AlignedSeriesReplay` over the real matched pair. **It does not need that.**
+The prefix property is a property of the FILTER, and the filter runs on the
+daily series alone: the builder filters a 100-bar prefix and the full 200-bar
+series and compares the overlapping calls. They are identical to 12 decimal
+places. The aligned matched pair would be a *second*, richer instance of the
+same question — not a prerequisite for the first.
+
+**The single most important anti-lookahead check per the external basis now
+passes against real data.**
+
+### THE ORACLES BITE — VERIFIED, NOT ASSUMED
+
+Perturbation tests for each newly-scoreable scenario: RG2-4 with one call
+altered → FAIL class 1, *"reading the future"*; RG2-3 with the events removed
+→ FAIL; RG1-2 with an unnormalised distribution → FAIL.
+
+### **A SCORING TRAP I FELL INTO AND CAUGHT**
+
+`OracleResult.ok` is a **static constructor, not a property**. Reading
+`result.ok` on an instance returns a bound method — **always truthy**. My first
+scoring run therefore reported **six PASSes that meant nothing**, and the
+non-vacuity checks appeared to show every oracle was vacuous. Both readings
+were artefacts of the same mistake.
+
+The field is `passed`. Re-scored, the six genuinely pass and the oracles
+genuinely bite. `test_the_result_field_is_passed_and_ok_is_a_constructor` pins
+the trap so nobody re-enters it.
+
+### **A GAP FOUND BY TRYING TO BUILD: THE FIT HAS NO STATE NAMES**
+
+`RegimeCall` refuses a state outside §21's closed six. **The fit produces
+state INDICES, and nothing in the estate maps one to the other** — no R-EST
+ruling, no R-VOC ruling. A scenario cannot be built until the mapping exists.
+
+**PROPOSED, unratified**, from the fitted parameters alone:
+
+* s0 (32.7% vol, −0.06%/day, −8.1% dd) → **LOW_VOLATILITY_RANGE** — lowest
+  volatility, flat return: a range, not a trend either way.
+* s1 (52.6% vol, −0.20%/day, −17.5% dd) → **HIGH_VOLATILITY_DISLOCATION**.
+  RISK_OFF_TREND was the alternative and is **rejected**: the state's defining
+  feature is its VOLATILITY (1.6× the calmest) rather than the direction of a
+  −0.20%/day drift.
+* s2 (42.1% vol, +0.51%/day, −1.6% dd) → **RISK_ON_TREND** — the sign of the
+  drift separates it; elevated volatility does not make it a dislocation.
+
+**How far the unratified mapping reaches, stated:** it is load-bearing for
+**RG1-3 only** — the sole builder constructing a `RegimeCall`. RG1-1, RG1-2,
+RG2-3 and RG2-4 read distributions as dicts and would score identically under
+any labelling.
+
+### ACT 1 SUITE
+
+**1869 → 1892 passed. +23**, all in `tests/test_family_regime_scoring.py`.
+
+---
+
+# ACT 2 — THE SYNTHETIC GROUND-TRUTH HARNESS
+
+`tests/synthetic_regime_harness.py` — not a `test_` module, so pytest does not
+collect it; it is a library the test file drives.
+
+### THE GENERATOR IS HAND-ROLLED, AND THE SUBSTANTIVE REASON IS THE SECOND ONE
+
+Practically, hmmlearn does not install on 3.14. **Substantively, a
+same-library generator asks only whether this wiring can recover a
+Gaussian-HMM process that this wiring generated** — it tests filtering,
+labels, seeds and the round-trip, and nothing about model adequacy, because
+generator and estimator share every assumption.
+
+**And it plants what hmmlearn's sampler cannot.** HMM sojourn times are
+geometric by construction; `duration="fixed"` plants runs of exactly 25 bars —
+a law the model **cannot represent**. A test verifies every completed run is
+exactly 25, which a geometric law could not produce, and a second verifies the
+geometric control does *not* produce fixed runs (without it the comparison
+would be empty).
+
+### **THE HARNESS'S FIRST RUN WAS A PERFECT SCORE, AND THAT WAS A DEFECT**
+
+Brier **0.00000**, argmax 1.0000, every call in the top conviction bucket, at
+both duration laws. **A harness that always scores perfectly cannot detect a
+broken filter** — so a perfect score is a finding about the harness, not a
+result about the detector.
+
+The cause: `MIN_PLANT_SEPARATION` is a LOWER bound on the sd-ratio, for label
+matching. Mean OVERLAP is a different quantity and needed an UPPER bound. The
+initial plant sat ~8σ apart, making the task trivial.
+
+**`HARD_SEPARATION_SIGMA = 1.5` was added.** R1 — chosen a priori as the point
+where adjacent states overlap substantially, so the filter must use the
+transition structure rather than reading each observation off alone. The 8σ
+plant is **kept as the verification case**: at that separation a correct
+filter must score near zero, so a poor score there is unambiguous evidence of
+a defect rather than of a hard problem.
+
+### THE RUN
+
+| plant | Brier | log-loss | argmax |
+|---|---|---|---|
+| fixed, 8.0σ (verification) | 0.00000 | 0.00001 | 1.0000 |
+| geometric, 8.0σ | 0.00000 | 0.00000 | 1.0000 |
+| **fixed, 1.5σ** | **0.12407** | **0.22828** | 0.9225 |
+| **geometric, 1.5σ** | **0.11541** | **0.22000** | 0.9275 |
+
+**Negative controls at 1.5σ — without these the harness is unfalsified:**
+
+| model | Brier | vs correct |
+|---|---|---|
+| correct | 0.12407 | — |
+| means swapped | **1.08915** | **8.8× worse** |
+| transition matrix flattened | **0.37982** | **3.1× worse** |
+
+**The harness discriminates.**
+
+### THE SCORING RULE
+
+**Brier as headline, log-loss beside it, argmax reported only for contrast.**
+Argmax scores 0.34/0.33/0.33 identically to 0.99/0.005/0.005 — *precisely the
+dressing-up-noise case this harness exists to detect* — and a test proves both
+proper rules separate them where argmax cannot. Brier is the headline because
+it is **bounded in [0,2]**, so one catastrophic call cannot dominate an
+average and scores compare across runs of different length. Log-loss is
+carried because it punishes confident errors far more sharply, and their
+disagreeing is itself informative. Its floor is 1e-15 — a log-loss returning
+infinity is unusable for comparison and would hide whether the rest of the run
+was good.
+
+### CONVICTION: CALIBRATION BY BUCKET, REPORTED NOT GATED
+
+| conviction | n | accuracy | mean conviction |
+|---|---|---|---|
+| [0.40, 0.60) | 67 | 0.6418 | 0.5343 |
+| [0.60, 0.80) | 130 | 0.7231 | 0.7145 |
+| [0.80, 0.95) | 248 | 0.9315 | 0.8939 |
+| [0.95, 1.00) | 754 | 0.9801 | 0.9848 |
+
+*(fixed durations, 1.5σ)* **Monotone**, and mean conviction tracks accuracy
+closely — the detector is well calibrated on planted data.
+
+**Not scored separately, deliberately**: a second scalar double-counts what a
+proper rule already captures. The bucket check answers the different question
+— *are higher-conviction calls actually more often right* — and distinguishes
+**right-but-never-confident** from **confident-and-wrong**, which no single
+number does. A test constructs both shapes and shows the buckets separate
+them. **Reported, not gated**: gating needs a threshold, and that would be a
+new R1 figure nothing here supplies.
+
+### BOTH ERROR DIRECTIONS, SEPARATE AND UNCOMBINED
+
+| | fixed 1.5σ | geometric 1.5σ |
+|---|---|---|
+| volatile-as-calm *(costlier)* | 16/400 = **0.0400** | 21/546 = **0.0385** |
+| calm-as-volatile | 25/800 = **0.0312** | 31/654 = **0.0474** |
+
+The cited asymmetry (arXiv:2104.03667 — classifying a volatile regime as calm
+is costlier, because the investor fails to hedge tail risk and the loss side
+of the volatility–return relationship is more convex) gives **direction and
+reason, not an exchange rate**. Weighting would need a cost ratio the source
+does not supply, so both are reported and a reader applies their own. A test
+asserts **no combined figure exists** to be mistaken for a verdict.
+
+### THE MORE INFORMATIVE QUESTION, ANSWERED
+
+Does the detector recover regimes whose durations it does not assume?
+**Yes, and it degrades gracefully**: Brier 0.12407 on fixed durations against
+0.11541 on geometric — about **7.5% worse**. The penalty for violating the
+model's own sojourn assumption is small. Asserted loosely in the test, because
+the point is the shape of the result rather than the third decimal.
+
+### THE THREE BREACHES, GUARDED
+
+1. **Generator importable from production** — guarded by living in `tests/`,
+   and a test scans every file under `adaptive_apex/` for any reference.
+   `decline_staleness.WATCHED` covers this shape by construction.
+2. **Planted parameter sets in the production store** — *no guard existed.*
+   **Proposed convention:** `SYNTHETIC_FAMILY =
+   "SYNTHETIC_HARNESS_DO_NOT_DEPLOY"` marks every planted set, and a test
+   asserts the production store contains none.
+3. **Synthetic calls in the production call store** — same shape, same remedy:
+   `SYNTHETIC_CALL_PREFIX = "synthetic-harness-"`.
+
+### THE BOUNDARY, ASSERTED NOT JUST STATED
+
+The harness touches **neither store**, and a test proves it by source
+inspection. Grading against STORED calls is for REAL calls — this harness
+generates data and calls in one run, so there are no historical calls to
+compare against. And the parameter store's two conjuncts assume real
+timestamps that arrived in a real order; **on planted data you control both
+sides, so the check passes by construction and demonstrates nothing.** A
+vacuous pass recorded beside real ones is indistinguishable from a meaningful
+one later.
+
+### **WHAT THE HARNESS LICENSES — AND WHAT IT DOES NOT**
+
+**IMPLEMENTATION VERIFICATION, NOT VALIDATION** — a rung the register
+ceremony's two-item scale does not name.
+
+**Passing licenses:** the forward filter recovers a planted chain, including
+one whose duration law the model cannot express; label handling is sound; seed
+discipline holds; the parameter round-trip through `FittedHMM` is lossless.
+
+**It licenses NOTHING about real markets.** The ratified sentence is carried
+verbatim in the harness's own docstring, and a test asserts it is there:
+
+    5a SATISFIES CONCEPTUAL SOUNDNESS ONLY; A SET STOPPING THERE MUST NOT BE
+    REPRESENTED AS VALIDATING THE DETECTOR.
+
+**THE VERDICT ON THE DETECTOR:** the filter is correct — it recovers planted
+states at Brier 0.124 on a deliberately hard plant, is well calibrated,
+degrades gracefully on an unassumed duration law, and scores 3–9× worse when
+deliberately broken. **None of that is evidence the three-state BTC fit
+describes real regimes.** It is evidence the machinery computing that fit's
+calls does what it claims.
+
+### ACT 2 SUITE
+
+**1892 → 1915 passed. +23**, all in `tests/test_synthetic_regime_harness.py`.
+
+---
+
+### CLOSE
+
+**1869 → 1915 passed; 5 skipped; 1874 → 1920 collected. Zero red.**
+Act 1 +23, Act 2 +23.
+
+One existing test was corrected: `test_the_register_does_not_claim_to_be_
+exhaustive` duplicated the conformance check's own assertion and so failed for
+the OTHER test's reason whenever a ruling was mid-cure — which happened the
+first time four rulings were registered before their entry was written.
+
+Byte-pins absolute; `test_scenario_oracle_fidelity.py` 30 passed, unedited. No
+gate criterion moved. No vault file edited.
+
+### WHAT THIS ENTRY DOES NOT DO
+
+- Does not wire SVC-024, touch the freshness rule, or implement R-EST-12's
+  live-path refusal — all three land with the wiring work.
+- Does not set N for R-EST-13.
+- Does not ratify the fitted-state → §21 vocabulary mapping; it is PROPOSED,
+  and how far it reaches is recorded.
+- Does not build RG2-1 or RG2-2, and does not restate their old blockers: one
+  needs an event field, the other needs the seam wired.
+- Does not claim the BTC fit describes real regimes. The harness cannot
+  license that and does not.
+
+Status: **M14 BLOCKED, unchanged** — coverage, ground truth, Sharia authority.
