@@ -25,6 +25,7 @@ from adaptive_apex.execution.cost_registry import (
     isus_ibkr_interim,
     kraken_btc_usd_spot_taker,
 )
+from adaptive_apex.series.provenance import ResolutionMismatch, load_and_verify
 from adaptive_apex.strategy_testing.t1_strategy_tester import StrategyTester
 
 
@@ -73,6 +74,39 @@ class ISUSBreadthReplayAdapter:
             raise FileNotFoundError(f"ISUS CSV not found: {self.isus_csv_path}")
         if not self.breadth_csv_path.exists():
             raise FileNotFoundError(f"Breadth CSV not found: {self.breadth_csv_path}")
+
+        # R-TB-1: BOTH series declare and are checked. The breadth series is
+        # not a second RESOLUTION — it is a second CHANNEL at the same one, so
+        # it cannot go in a SeriesSet keyed by resolution alongside ISUS. It is
+        # verified in its own right anyway, because `breadth_advance_pct_d`
+        # asserts a daily suffix and that suffix must be backed by something.
+        #
+        # Both series carry weekends: their spacings are {1, 2, 3, 4, 5} days
+        # and the modal-plus-whole-multiple rule passes them, where an
+        # all-spacings-equal rule would refuse ~600 of 2911 bars — the
+        # `_baseline_spacing` incident's exact shape.
+        self.provenance, self.verification = load_and_verify(self.isus_csv_path)
+        self.breadth_provenance, self.breadth_verification = load_and_verify(
+            self.breadth_csv_path)
+
+        if self.breadth_provenance.resolution != self.provenance.resolution:
+            raise ResolutionMismatch(
+                f"ISUS bars are {self.provenance.resolution} but the breadth "
+                f"series is {self.breadth_provenance.resolution}. This adapter "
+                "joins them bar-for-bar by date, which is only sound at one "
+                "shared resolution; joining across resolutions is a "
+                "cross-timeframe alignment question and has its own rule "
+                "(series/alignment.py), not a silent merge.")
+
+    @property
+    def resolution(self) -> str:
+        """The verified resolution of the traded series. What makes the `_d`
+        suffix on this path a claim its source supports."""
+        return self.provenance.resolution
+
+    @property
+    def field_suffix(self) -> str:
+        return self.provenance.field_suffix
 
     def _load_breadth(self) -> dict[str, float]:
         breadth_by_date = {}
@@ -205,16 +239,15 @@ class BreadthAwareStrategyTester(StrategyTester):
     """
 
     def _event_to_market_event(self, event) -> dict:
-        # R-BV-1 (2026-08-13): the _d and _4h field families on this path are
-        # computed from ONE series — values are equal by construction. A strategy
-        # reading both families is testing a single-resolution strategy under
-        # dual-resolution names. Results from such runs are INVALID (not removed)
-        # per ruling R-BV-1. First applications: trend_breakout_v1 INVALID,
-        # mean_reversion_v2 INVALID, S023/breadth_thrust_v1 unaffected.
-        # This block is retired only by the R3 build that removes the duplication.
-        # Additionally on THIS path: `breadth_advance_pct_d` is asserted with a
-        # `_d` suffix from a single `breadth_advance_pct` field, so the suffix
-        # claims a daily resolution nothing here backs.
+        # R-BV-1 WARNING BLOCK RETIRED HERE 2026-08-14, both §35 conjuncts met.
+        # `breadth_advance_pct_d`'s `_d` suffix was previously a claim nothing
+        # backed. It is now backed: `sp500_breadth_daily.csv` carries its own
+        # provenance sidecar declaring 86400s bars, cross-checked against its
+        # own spacing at construction, and the adapter refuses if that
+        # resolution differs from the traded series' (R-TB-1).
+        # **The invalidity of runs already made is not retired.** S023 was
+        # unaffected by R-BV-1 in the first place (D-1), so nothing changes
+        # for it either way.
         market_event = super()._event_to_market_event(event)
         market_event["breadth_advance_pct_d"] = float(event.breadth_advance_pct)
         market_event["spread_bps"] = ISUS_SPREAD_BPS

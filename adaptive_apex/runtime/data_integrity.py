@@ -38,7 +38,25 @@ import statistics
 from collections import defaultdict, deque
 from dataclasses import dataclass, field
 
+from adaptive_apex.contracts.resolution import field_suffix
 from adaptive_apex.execution.cost_registry import as_of_date
+
+#: Field suffixes that name a RESOLUTION rather than being part of the field's
+#: own name. Only these two exist in the estate's market-event contract; a
+#: third arrives with a third feature family, not with a third series.
+_RESOLUTION_SUFFIXES = ("_4h", "_d")
+
+
+def _resolution_stem(name: str):
+    """`"volume_4h"` → `"volume"`; `"spread_bps"` → None (not resolved).
+
+    Longest suffix first, so `close_4h` is not read as stem `close_4` with
+    suffix `h`.
+    """
+    for suffix in sorted(_RESOLUTION_SUFFIXES, key=len, reverse=True):
+        if name.endswith(suffix):
+            return name[: -len(suffix)]
+    return None
 
 # Enough spacings for a high quantile to have seen the feed's IRREGULAR
 # cadence, not just its regular one. Chosen a priori at 10: on a daily equity
@@ -164,6 +182,48 @@ class DataIntegrityGate:
         except Exception:
             return None
 
+    def _required_for(self, market_event: dict) -> tuple:
+        """The required fields for THIS event, given what it declares.
+
+        WHY THIS IS NOT A FIXED LIST ANY MORE (R-TB-2, 2026-08-14)
+        ----------------------------------------------------------
+        `gates.data_integrity.required_fields` names `close_d` AND `volume_4h`
+        — it requires every event to carry TWO resolutions. That is the R-BV-1
+        fabrication written into configuration: with the duplication removed,
+        an honest single-series event carries one resolution and could never
+        pass ingest. It was found exactly that way, by a daily-only replay
+        being SKIPPED at INGEST on `volume_4h` for all 60 bars.
+
+        **The relaxation is available only to a path that declares what it
+        carries, and it is not a relaxation for that path.** An event with a
+        `resolutions` key gets its suffixed requirements computed from that
+        declaration: the stems named in config (`close`, `volume`) are
+        required at EVERY declared resolution, and at no other. So a
+        daily-only event must carry `close_d` and `volume_d` — it is asked for
+        MORE than the fixed list asked of it, not less, and it is simply not
+        asked for a resolution it never claimed.
+
+        **An event that declares nothing is treated exactly as before**, with
+        the full configured list enforced. The live and fixture paths take
+        that branch and their behaviour is unchanged.
+        """
+        declared = market_event.get("resolutions")
+        if not declared:
+            return self.required_fields
+
+        suffixes = tuple(field_suffix(r) for r in declared)
+        out: list[str] = []
+        for name in self.required_fields:
+            stem = _resolution_stem(name)
+            if stem is None:
+                out.append(name)
+                continue
+            for suffix in suffixes:
+                candidate = f"{stem}{suffix}"
+                if candidate not in out:
+                    out.append(candidate)
+        return tuple(out)
+
     # ---------------------------------------------------------------- checks
 
     def evaluate(self, market_event: dict) -> DataIntegrityVerdict:
@@ -175,7 +235,8 @@ class DataIntegrityGate:
         """
         run, deferred, notes = [], [], {}
 
-        missing = [f for f in self.required_fields if f not in market_event]
+        missing = [f for f in self._required_for(market_event)
+                   if f not in market_event]
         run.append("required_fields")
         if missing:
             return DataIntegrityVerdict(

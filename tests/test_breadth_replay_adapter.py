@@ -11,9 +11,15 @@ from adaptive_apex.replay.breadth_replay_adapter import (
 )
 from adaptive_apex.compliance.universe import InstrumentSpec
 from adaptive_apex.alpha.breadth_thrust_v1 import BreadthThrustModel
+from tests.series_fixtures import write_provenance
 
 
 def _write_isus_csv(path, rows):
+    """ISUS daily bars AND the provenance sidecar R-TB-1 requires.
+
+    The declaration is what makes `breadth_advance_pct_d`'s `_d` suffix a
+    claim the source supports rather than an assertion nothing backs.
+    """
     import csv
 
     with path.open("w", newline="", encoding="utf-8") as f:
@@ -24,9 +30,13 @@ def _write_isus_csv(path, rows):
         w.writeheader()
         for r in rows:
             w.writerow(r)
+    write_provenance(path, bar_interval_seconds=86_400, symbol="ISUS",
+                     venue="ibkr", series_id="ISUS_FIXTURE")
 
 
 def _write_breadth_csv(path, rows):
+    """The breadth series and ITS sidecar. Not a second RESOLUTION — a second
+    CHANNEL at the same one — and the adapter refuses if the two disagree."""
     import csv
 
     with path.open("w", newline="", encoding="utf-8") as f:
@@ -36,29 +46,41 @@ def _write_breadth_csv(path, rows):
         w.writeheader()
         for r in rows:
             w.writerow(r)
+    write_provenance(path, bar_interval_seconds=86_400,
+                     symbol="SP500-BREADTH", venue="derived",
+                     series_id="BREADTH_FIXTURE")
 
 
 def test_isus_replay_adapter_converts_gbx_to_gbp_and_joins_breadth(tmp_path):
     isus_csv = tmp_path / "isus.csv"
     breadth_csv = tmp_path / "breadth.csv"
 
+    # Three bars, not two: R-TB-1's cross-check needs two spacings for a
+    # modal value to exist, and a one-spacing file is refused rather than
+    # exempted. The third bar is that requirement.
     _write_isus_csv(isus_csv, [
         {"date": "2020-01-01", "open": 5000, "high": 5100, "low": 4900,
          "close": 5050, "adjusted_close": 5050, "volume": 100},
         {"date": "2020-01-02", "open": 5050, "high": 5150, "low": 5000,
          "close": 5100, "adjusted_close": 5100, "volume": 150},
+        {"date": "2020-01-03", "open": 5100, "high": 5200, "low": 5050,
+         "close": 5150, "adjusted_close": 5150, "volume": 200},
     ])
     _write_breadth_csv(breadth_csv, [
         {"date": "2020-01-01", "advances": 300, "declines": 200,
          "ratio": 0.6, "ratio_ema10": 0.55},
         {"date": "2020-01-02", "advances": 350, "declines": 150,
          "ratio": 0.7, "ratio_ema10": 0.60},
+        {"date": "2020-01-03", "advances": 360, "declines": 140,
+         "ratio": 0.72, "ratio_ema10": 0.62},
     ])
 
     adapter = ISUSBreadthReplayAdapter(str(isus_csv), str(breadth_csv))
     events = list(adapter.iter_market_events())
 
-    assert len(events) == 2
+    assert len(events) == 3
+    # The `_d` suffix this path writes is now backed by a checked declaration.
+    assert adapter.resolution == "1d"
     assert events[0].symbol == "ISUS"
     assert events[0].venue == "ibkr"
     # GBX -> GBP: 5050 pence -> 50.50 GBP
@@ -79,10 +101,18 @@ def test_isus_replay_adapter_skips_dates_with_no_breadth_reading(tmp_path):
          "close": 5050, "adjusted_close": 5050, "volume": 100},
         {"date": "2020-01-02", "open": 5050, "high": 5150, "low": 5000,
          "close": 5100, "adjusted_close": 5100, "volume": 150},
+        {"date": "2020-01-03", "open": 5100, "high": 5200, "low": 5050,
+         "close": 5150, "adjusted_close": 5150, "volume": 200},
     ])
-    # Only one date has a breadth reading -- the other should be skipped,
-    # not defaulted/guessed.
+    # Only ONE date has a breadth reading -- the others should be skipped,
+    # not defaulted/guessed. Both series must still be long enough to have
+    # their declared interval checked, so the breadth file carries three rows
+    # and the join drops the two ISUS dates it cannot match.
     _write_breadth_csv(breadth_csv, [
+        {"date": "2019-12-30", "advances": 300, "declines": 200,
+         "ratio": 0.6, "ratio_ema10": 0.50},
+        {"date": "2019-12-31", "advances": 300, "declines": 200,
+         "ratio": 0.6, "ratio_ema10": 0.52},
         {"date": "2020-01-01", "advances": 300, "declines": 200,
          "ratio": 0.6, "ratio_ema10": 0.55},
     ])
@@ -91,7 +121,7 @@ def test_isus_replay_adapter_skips_dates_with_no_breadth_reading(tmp_path):
     events = list(adapter.iter_market_events())
 
     assert len(events) == 1
-    assert adapter.skipped_no_breadth == 1
+    assert adapter.skipped_no_breadth == 2
 
 
 def test_breadth_aware_strategy_tester_carries_breadth_field_into_pipeline(tmp_path):
@@ -158,13 +188,23 @@ def test_breadth_aware_strategy_tester_sets_isus_spread_not_the_5bps_default(tmp
     spread 4x tighter than what the backtest's own costs assume."""
     isus_csv = tmp_path / "isus.csv"
     breadth_csv = tmp_path / "breadth.csv"
+    # Three bars: a one-bar series has no spacing at all, so its declared
+    # interval cannot be checked and it is refused rather than exempted.
     _write_isus_csv(isus_csv, [
         {"date": "2020-01-01", "open": 5000, "high": 5100, "low": 4900,
          "close": 5050, "adjusted_close": 5050, "volume": 100},
+        {"date": "2020-01-02", "open": 5050, "high": 5150, "low": 5000,
+         "close": 5100, "adjusted_close": 5100, "volume": 120},
+        {"date": "2020-01-03", "open": 5100, "high": 5200, "low": 5050,
+         "close": 5150, "adjusted_close": 5150, "volume": 140},
     ])
     _write_breadth_csv(breadth_csv, [
         {"date": "2020-01-01", "advances": 300, "declines": 200,
          "ratio": 0.6, "ratio_ema10": 0.55},
+        {"date": "2020-01-02", "advances": 310, "declines": 190,
+         "ratio": 0.62, "ratio_ema10": 0.56},
+        {"date": "2020-01-03", "advances": 320, "declines": 180,
+         "ratio": 0.64, "ratio_ema10": 0.57},
     ])
 
     from adaptive_apex.runtime.pipeline import RuntimePipeline

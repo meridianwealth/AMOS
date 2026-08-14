@@ -11940,3 +11940,508 @@ edited; zero red.
   moves; the register is unchanged at 180/46.
 
 Status: **M14 BLOCKED, unchanged** — coverage, ground truth, Sharia authority.
+
+
+## Milestone 14 — addendum 54: Track B — the N-timeframe foundation, source
+## provenance, and the removal of the fabrication
+
+Date: 2026-08-14
+**Ratified by: Hussain, 2026-08-14** — R-TB-1 and R-TB-2.
+
+**THE R-BV-1 FABRICATION IS GONE.** One series no longer produces two named
+resolutions anywhere in the estate.
+
+---
+
+### R-TB-1, VERBATIM
+
+*"Every dataset declares its bar interval in a sidecar file travelling
+alongside it, and the loader performs a mandatory spacing cross-check,
+refusing on mismatch. Neither half suffices alone: a declaration can be wrong
+undetected; measured spacing yields a number without a unit (bars.csv spaces
+at 60 units, unit unstated). Posture follows CostRegistry — no default, no
+nearest match, raise rather than guess. Filename parsing is refuted as a
+provenance source on evidence at HEAD: data/btc_1m_march.csv is uniform
+14400-second spacing (4-hour bars) behind a filename whose '1m' means one
+month of history — a parser would be wrong by 240×. It survives only as an
+additional cross-check."*
+
+### R-TB-2, VERBATIM
+
+*"Feature building, data loading, and provenance are shaped to accommodate N
+timeframes from the outset; adding a resolution is registering another series
+with its own sidecar and spacing check, never a rewrite. Trading, testing, and
+backtesting are all expected to run across multiple timeframes, so no
+single-resolution assumption may be baked into what you build now. The
+foundation is populated with the series that honestly exist today: where a
+timeframe's series is absent, its features are simply not built — not
+defaulted, not fabricated, not inferred from another resolution. This resolves
+the h4 question as a consequence: h4 is not 'optional' — it is one of N
+timeframes, present when its series is. Anything downstream requiring an
+unloaded resolution fails clearly rather than receiving a manufactured number
+(§35: a path unable to state a resolution honestly gets no observation, not a
+default)."*
+
+---
+
+### THE SIDECAR — A PARALLEL CONVENTION, NOT AN EXTENSION
+
+`<filename>.provenance.json`, beside the data file, one per series. The FULL
+filename plus the suffix, so two files sharing a stem cannot share a sidecar.
+
+Required, none defaulted: `schema_version`, `series_id`,
+`bar_interval_seconds`, `timestamp_unit`, `timestamp_convention`,
+`interval_declared_by`, `symbol`, `venue`, `source`.
+
+**Why not extend `breadth_build_summary.json`.** Three reasons, and a fourth
+that only appeared on inspection.
+
+1. A build summary describes HOW A FILE WAS PRODUCED; provenance declares WHAT
+   A FILE IS. A vendor CSV was never built and would never acquire one.
+2. It covers a DIRECTORY, not a file — it sits beside two CSVs and describes
+   one. Provenance must be one-to-one with the series or it cannot travel
+   with it.
+3. Extending it would make provenance optional-by-construction for every
+   dataset without a builder, which is the "declaration silently absent"
+   failure in a new place.
+
+**4. A CLOSER PRECEDENT EXISTS AND IS DEAD.**
+`adaptive_apex/data/markets/MANIFEST.json` declares `"bar_interval": "5m"` for
+eight series — a directory-level declared interval — and **no code in this
+repository reads it.** The plan pass named `breadth_build_summary.json`'s
+omission of an interval as the original finding; the sharper finding is the
+manifest that DOES state one and is read by nothing. A declaration with no
+check is not weak evidence, it is a comment. That is the strongest single
+argument for the mandatory cross-check, and it was sitting in the estate.
+
+### THE CROSS-CHECK: THE MODAL RULE, AND WHY NOT EQUALITY
+
+**The MODAL spacing must equal the declared interval, and every spacing must
+be a whole multiple of it.**
+
+Equality across all spacings would refuse correct data, and **this estate has
+already paid for that error once**: `data_integrity._baseline_spacing` used a
+median and refused 396 of the first 401 bars of S023's real backtest, because
+a daily equity feed spaces at {1,1,1,1,3} days across a weekend. It was not
+detecting stale data; it was detecting Mondays.
+
+The mode survives that. Missing bars add LARGER multiples and never change
+which step is most frequent.
+
+**The irregular case, verified against the real file.** `isus_daily.csv`:
+2927 spacings, mode 86400, `multiples_seen = (1, 2, 3, 4, 5)` — weekends and
+holidays, all whole multiples, PASSES. `sp500_breadth_daily.csv` likewise.
+`BTCUSDT_1d_full.csv` carries one 31-day hole; `multiples_seen` includes 31,
+so the interval is confirmed and the hole is REPORTED rather than smoothed —
+whether a 31-day hole is acceptable is the caller's judgement, and this check
+cannot make it for them.
+
+**The unitless case.** `bars.csv` spaces at 60. The sidecar's `timestamp_unit`
+is what turns that into a duration: the SAME three timestamps pass as
+1-minute bars under `seconds` and are refused under `milliseconds`. **No
+sidecar was written for `bars.csv`**, deliberately — nothing independent
+states its unit, and writing one from the file would invent the provenance
+this mechanism exists to require. It is now unloadable, which is the correct
+outcome.
+
+**Every threshold, with its basis (R1).**
+
+* `MULTIPLE_TOLERANCE_SECONDS = 0.0` — **chosen a priori at zero.** Every
+  series in the estate carries exact integer epoch stamps (verified:
+  `bars.csv` 1000/1060/1120; `btc_1m_march.csv` 1772323200.0;
+  `BTCUSDT_1d_full.csv` 1502928000; `isus_daily.csv` ISO dates → exact UTC
+  midnights). No jitter has been measured, so any non-zero figure would be a
+  number with nothing behind it. Set from a real feed's measured jitter if one
+  ever arrives — not guessed now to leave room.
+* `MIN_SPACINGS = 2` — **derived from what a mode is.** One spacing cannot
+  distinguish the interval from a gap. Below it the loader RAISES; a short
+  file is not an exempt file, because an exemption of that shape is how a
+  default returns.
+* **No modal-dominance FRACTION** — a "mode must be ≥X%" rule needs an X and
+  no measurement supplies one. The mode is required only to be UNIQUE; a tie
+  raises. The whole-multiple rule already refuses the shapes a fraction would
+  catch.
+
+**Filename parsing, refuted on the evidence.** `btc_1m_march.csv` verifies at
+uniform 14400s across all 185 spacings — 4-hour bars — and
+`filename_hint_conflicts` reports True for it, deliberately, as a prompt to
+re-read the filename and never as evidence about the data.
+
+**Circularity is recorded, not dressed up.** `interval_declared_by` is a closed
+set of three, and `MEASURED_FROM_FILE` carries `declaration_is_independent =
+False`, because a sidecar written from the file it is checked against passes
+by construction. `btc_1m_march.csv` is the estate's one such file and says so
+in its own notes.
+
+### THE N-TIMEFRAME STRUCTURE — AND EXACTLY HOW FAR "N" REACHES
+
+`SeriesSet.from_paths([...])`. **Adding a resolution is one more path.**
+Nothing enumerates permitted resolutions: `resolution_name()` DERIVES the name
+from the interval, so 15m or 3d already have names. One alias is declared —
+daily's field suffix is `_d`, not `_1d` — because renaming that contract would
+change the check side of eleven test files.
+
+**Asked for a resolution it was not given, it raises `ResolutionAbsent`**
+naming what was asked, listing what is present, and stating that no default
+and no nearest match will be substituted — `CostRegistry.resolve`'s posture.
+Two series claiming one resolution is refused: which one silently wins is the
+bug.
+
+**WHERE N STOPS, STATED RATHER THAN CLAIMED AWAY.** The series layer admits
+any interval with no code change. The FEATURE layer defines families for `_d`
+and `_4h` only. A 1h series registers and verifies cleanly and then has
+nothing to compute — `FeatureFamilyUndefined`, which says in terms that this
+is the feature layer's gap and not a defect in the data. Adding a family is
+one table entry plus a builder: additive, not a rewrite, and not free.
+
+### THE FABRICATION REMOVED, AND THE BLAST RADIUS
+
+Both `_event_to_market_event` methods and `ReplayFeatureEnricher` now emit the
+ONE family named by the adapter's verified resolution. `require_source_
+resolution` refuses any adapter that cannot state one, at the seam where the
+path is assembled rather than several frames later.
+
+**A consumer that asks for an absent resolution gets `ResolutionAbsent` at the
+line that wanted the value.** `FeatureBundle.h4` holds an `AbsentResolution`
+sentinel rather than `None`, because `'NoneType' object has no attribute
+'zscore'` names neither the resolution, nor why it is missing, nor the fix.
+The sentinel is falsey, so `if features.h4:` is a plain check with no
+exception. Field names and every existing construction are unchanged.
+
+**The blast radius was DEEPER than the plan pass found.** `H4FeatureBuilder.
+build`'s `float(market_event["close_4h"])` was named, and `FeatureEngine.
+enrich` now builds the families whose keys are present. But the binding
+constraint was one layer above: **`config/system.yaml`'s
+`gates.data_integrity.required_fields` names `close_d` AND `volume_4h`** — the
+ingest gate required every event to carry two resolutions. That is the R-BV-1
+fabrication written into CONFIGURATION, and no honest single-resolution event
+could ever have passed it. Found the way such things are found: a daily-only
+replay came back SKIPPED at INGEST on `volume_4h`, 60 bars out of 60.
+
+`DataIntegrityGate` is now resolution-aware, and **the relaxation is not a
+relaxation**: an event carrying a `resolutions` key is required to have the
+configured stems at EVERY resolution it declares and none it does not — so a
+daily-only event must carry `close_d` AND `volume_d`, which the fixed list
+never asked for. An event that declares nothing takes the old branch
+unchanged, which is where the live and fixture paths sit.
+
+### THE ALIGNMENT RULE — **PROPOSED, 2026-08-14, AWAITING RATIFICATION**
+
+    A decision taken at moment `t` may use, from any resolution, only bars
+    whose CLOSE time is at or before `t`. A bar still open at `t` does not
+    exist for that decision.
+
+* **Clause 1 — close, not stamp.** *Basis: primary, ARCH-06 §35, "only data
+  available at the time it describes."* A bar's high, low, close and volume
+  are unknown until it closes. **Which moment the stamp denotes is therefore
+  part of provenance**, and `timestamp_convention` became a required sidecar
+  field because of this clause: Binance klines are OPEN-stamped, so reading
+  `btc_1m_march.csv`'s bars as available at their stamps would be a silent
+  four-hour lookahead that nothing in this estate would currently catch.
+* **Clause 2 — at `t` admissible, after `t` not.** *Basis: primary,
+  consistency with `RegimeAssess._verify_observation_side_filtered`
+  (addendum 53), which permits a window element AT `effective_at` and refuses
+  one after.* Two anti-lookahead rules in one estate must not differ by one
+  bar; whichever were chosen, choosing it twice is the point.
+* **Clause 3 — no carry-forward beyond the last close.** *Basis: chosen a
+  priori.* Advancing a stale bar toward `t` manufactures a bar that never
+  existed — the R-BV-1 defect in a different costume. Staleness is real
+  information and is REPORTED (`VisibleWindow.staleness_seconds`).
+
+**It is not a resampling rule** and deliberately says nothing about building a
+daily bar from six 4-hour bars: aggregation needs a session boundary, and Apex
+has no session calendar — the same absence `_baseline_spacing` documents and
+family J1 is waived for. A rule that silently assumed UTC midnights would be
+that gap re-entering as an assumption.
+
+**Built and tested, not wired.** No path merges two series, because doing so
+would put an unratified alignment into force.
+
+### R-BV-1 WARNING BLOCKS — RETIRED, AGAINST BOTH CONJUNCTS EXPLICITLY
+
+§35 line 80's two conjuncts, each assessed:
+
+**(1) The path can state a resolution its source supports — MET.** Every
+replay/backtest adapter now loads a sidecar and passes the spacing
+cross-check before it will construct, and `require_source_resolution` refuses
+an adapter that cannot state one. A path with an unprovenanced file does not
+run at an assumed resolution; it does not run.
+
+**(2) The path no longer maps one series into two named resolutions — MET.**
+One series, one family, named by the verified resolution.
+
+Both met, so **all eight path blocks are retired**, dated 2026-08-14:
+`run_replay.py`, `run_strategy_tester.py`, `scripts/s023_backtest.py`,
+`scripts/s023_kill_criteria.py`, `replay_runner.py`,
+`replay_feature_enricher.py`, `t1_strategy_tester.py`,
+`breadth_replay_adapter.py`.
+
+**THE INVALIDITY OF RUNS ALREADY MADE IS NOT RETIRED AND CANNOT BE.** No code
+change makes a past run valid. `trend_breakout_v1` and `mean_reversion_v2`
+replay/backtest results stay INVALID per D-1; those records live in
+`alpha/registry.py`, `alpha/__init__.py`, `trend_breakout_v1.py` and
+`README.md` and are deliberately untouched. Those four were never among the
+eight — the eight are the sites carrying "retired only by the R3 build that
+removes the duplication", and the four carry the result verdict instead.
+
+### A REAL LOSS, RECORDED RATHER THAN RE-TUNED — R6 NEEDS A RULING
+
+**The determinism harness's R6 detection threshold moved from ~250 to ~2500 on
+a ~29,000 price — 0.9% to 8.6%.**
+
+R1–R7 ran a single DAILY series through `trend_breakout_v1`, which reads
+`features.h4`. That was only ever possible because the replay path wrote the
+`_4h` family from those same daily bars: **R1–R7 were digesting the
+fabrication.** With it removed the harness runs a daily model on daily data,
+and the serialized result carries only the regime call — a threshold decision,
+blind until the threshold moves. Measured, not guessed: 1500 and 2000 are
+invisible; 2500 localises at index 150.
+
+This is a genuine reduction in a determinism guarantee's resolving power. The
+route back is a two-series fixture, which needs the alignment rule above
+ratified first. **Recorded as a finding for ruling, not treated as a fixture
+detail.**
+
+### SUITE
+
+**1602 → 1644 passed, 1 skipped. Zero red.**
+
+* **+42 tests, all new**: 38 in `test_series_provenance_and_alignment.py`, 3
+  in `test_csv_replay_adapter.py`, 1 in `test_replay_runner.py`.
+* **Fixture updates, no test deleted and no assertion weakened**: sidecars
+  added to seven fixture writers; four fixtures grown from one or two bars to
+  three (a one-spacing file is refused, not exempted); `_event` in
+  `test_replay_feature_integrity.py` stopped writing both families from one
+  close — it was reproducing the fabrication inside a fixture and hiding what
+  the enricher itself emitted; two harnesses swapped `trend_breakout_v1` for
+  the daily-only `EmaRegimeV3`, because a daily series cannot honestly feed a
+  model that reads 4h.
+
+### WHAT THIS ENTRY DOES NOT DO
+
+- Does not ratify the alignment rule. PROPOSED.
+- Does not acquire any series. Missing resolutions are an acquisition item;
+  the structure is built and populated with what exists.
+- Does not wire multi-series replay, touch the estimator or SVC-024, or go
+  near `deploy()`, C1-2/C1-3 or any pinned file.
+- Does not revalidate any past run.
+
+Status: **M14 BLOCKED, unchanged** — coverage, ground truth, Sharia authority.
+
+
+## Milestone 14 — addendum 55: the two-series fixture — R6's sensitivity
+## restored, and past its original figure
+
+Date: 2026-08-14
+**Ratified by: Hussain, 2026-08-14** — R-TB-3, the alignment rule.
+
+**R6: 0.9% before → 8.6% after the fabrication was removed → 0.00003% now.**
+
+---
+
+### R-TB-3, VERBATIM
+
+*"A decision at moment t may use, from any resolution, only bars whose close
+time is at or before t. A bar still open at t does not exist for that
+decision. Riders: a stale bar is reported stale, never carried forward —
+advancing one manufactures a bar that never existed; 'at t' is admissible,
+after t is not (consistency with the seam's observation-side verification,
+addendum 53 — two anti-lookahead rules must not differ by one bar). Bases:
+close-not-stamp from §35's 'only data available at the time it describes';
+no-carry-forward chosen a priori with reasoning stated. This binds every
+decision, not only regime calls (R-EST-4 is its regime-layer form)."*
+
+Ratified from the PROPOSED form built in addendum 54, unchanged.
+
+### THE FIXTURE — **SYNTHETIC, AND LABELLED AS SUCH IN ITS OWN SIDECARS**
+
+`tests/series_fixtures.py`. A pure function of the bar index — no randomness,
+no wall clock. Both sidecars carry the word SYNTHETIC in their `source` field,
+and a test asserts they do, so the label cannot be lost by editing the
+generator alone.
+
+**THE 4-HOUR SERIES IS PRIMARY; THE DAILY IS ITS TRUE OHLCV AGGREGATE.** That
+is the real relationship between two resolutions of one instrument, and it is
+the exact opposite of R-BV-1: there one series was WRITTEN TWICE under two
+names with values equal by construction; here a daily high is the MAX of six
+4-hour highs, a daily volume their SUM, and `atr_20_d` is a different quantity
+from `atr_20_4h` because it is computed over different bars.
+
+The 4-hour close carries three components. The third is the point:
+
+* a slow trend and a 9-bar swing — the 36-hour period is deliberately NOT a
+  whole number of days, so the daily aggregate does not repeat;
+* an INTRADAY component of exactly one day's period. **This is what a daily
+  bar cannot express**: a bar records first, max, min and last, and says
+  nothing about the path between them. Two days with identical daily OHLCV can
+  have different intraday sequences, and the 4-hour features — EMA-20 over
+  4-hour bars, the 12-bar z-score, true range — read that path.
+
+**The precedent for checking this was in the estate and is cited in the
+test**: `_event` in `test_replay_feature_integrity.py` had been reproducing
+the fabrication inside a fixture, writing `close_d` and `close_4h` from one
+close. `test_the_daily_series_is_a_true_aggregate_not_a_relabelling` is the
+guard against repeating it.
+
+An incomplete trailing day is DROPPED, not part-aggregated: a daily bar built
+from four of its six 4-hour bars is a bar that never existed — the
+no-carry-forward rider applied at construction time.
+
+**The day boundary is a property of the GENERATOR, not a claim about the
+world.** Apex has no session calendar (`data_integrity._baseline_spacing`, the
+J1 waiver), so a UTC-midnight grid is a stated construction and not something
+anyone is entitled to reuse as an assumption.
+
+Both series pass R-TB-1 independently:
+
+| file | resolution | declared | convention | modal | n | multiples | independent |
+|---|---|---|---|---|---|---|---|
+| synthetic_1d.csv | 1d | 86400s | open | 86400s | 59 | (1,) | yes |
+| synthetic_4h.csv | 4h | 14400s | open | 14400s | 359 | (1,) | yes |
+
+### THE ALIGNMENT ARITHMETIC — WRITTEN OUT, BECAUSE THIS IS WHERE IT HIDES
+
+Both series are **OPEN-stamped** (Binance's documented kline convention, the
+one the estate's real 4-hour file uses). So a bar stamped `ts` closes at
+`ts + interval`, and **the entire rule turns on that one addition.** Reading an
+open-stamped 4-hour bar as available at its stamp is a FOUR-HOUR lookahead
+that nothing else in this estate would catch.
+
+    4h bar k     opens T0 + 14400·k        closes T0 + 14400·(k+1)
+    daily bar d  opens T0 + 86400·d        closes T0 + 86400·(d+1)
+
+    decision moment  t_k = T0 + 14400·(k+1)      ← the CLOSE, not the stamp
+
+    daily bar d visible at t_k
+        ⟺  86400·(d+1) ≤ 14400·(k+1)
+        ⟺  6·(d+1) ≤ k+1
+        ⟺  d ≤ (k−5)/6
+
+**The consequence is the rule's whole point.** Through a trading day the
+decision sees YESTERDAY's daily bar; today's becomes visible exactly at the
+sixth 4-hour close, whose close IS the day's close — admissible because "at t"
+is admissible, which is the clause chosen to agree with addendum 53's
+observation-side check rather than differ from it by one bar.
+
+Measured over the fixture, the daily bar's reported staleness through a day
+is `[0, 14400, 28800, 43200, 57600, 72000, 0]` seconds. **Reported, never
+carried forward**: the stale bar is not advanced toward the decision moment,
+and its age travels on the event.
+
+**Warm-up is stated, not defaulted.** No aligned event exists until every
+registered resolution has a closed bar — the first five 4-hour closes yield
+nothing, because daily bar 0 has not closed. Emitting a partial event would
+ask every consumer to distinguish "absent because early in the replay" from
+"absent because no series is registered", two different facts that must not
+share one signal. So 360 4-hour bars yield 355 decisions, and results index
+`i` is 4-hour bar `i + 5`.
+
+**A resolution's rolling feature state advances only when one of ITS bars
+closes** — the daily enricher does not advance five times a day. Reusing the
+previous family is not carrying a bar forward: it asserts that the last closed
+bar's features still stand, which is true, and the staleness travels alongside.
+
+### THE THRESHOLD, RE-DERIVED — AND WHY IT MOVED
+
+**The mechanism, which matters more than the number.**
+`trend_breakout_v1.diagnose` puts `breakout_distance_bps` — a CONTINUOUS
+4-hour quantity — into `alpha_diagnostics`, serialized into every result. The
+daily-only substitute `EmaRegimeV3` has **no `diagnose` method at all**, so
+`alpha_diagnostics` was `None` on all 220 events and the only price-dependent
+observable left was a threshold decision. That is why R6 went blind below
+8.6%, and why restoring a second real series restores it.
+
+**MEASURED, 2026-08-14.** Altering 4-hour bar 155 (close 32741.30) and reading
+the first divergence in the serialized results:
+
+| bump | % of price | first divergence |
+|---|---|---|
+| 0.01 | 0.00003% | **150** |
+| 0.05 | 0.00015% | **150** |
+| 0.10 | 0.00031% | **150** |
+| 0.50 | 0.0015% | **150** |
+| 1.00 | 0.0031% | **150** |
+| 25.0 | 0.076% | **150** |
+| 100 | 0.31% | **150** |
+| 250 | 0.76% | **150** |
+| 500 | 1.53% | **150** |
+
+Compare the daily-only harness: 1500 and 2000 INVISIBLE, 2500 (8.6%) the first
+magnitude that localised.
+
+**R6's perturbation is now 0.01 — the fixture's own quantum (R1).** Prices are
+written to two decimals, so one cent is the smallest alteration the fixture
+can express; there is no smaller number to try. **A quantum is not a tuned
+threshold**: it makes R6 assert the strongest claim the fixture supports —
+*any expressible change is localised at the correct index* — rather than a
+figure someone chose. A guard asserts the perturbation survives rounding, so
+R6 cannot pass vacuously by comparing two identical inputs.
+
+**Sensitivity is not merely restored; it is ~30× better than the pre-removal
+0.9%**, and the reason is not that this fixture is more forgiving. It is that
+the old figure was measured against a coarser channel: the `_4h` diagnostics
+that made 250 visible were computed from DAILY bars, so they moved only as
+much as a daily bar moved. Now they are computed from a 4-hour series, and a
+4-hour close is a thing the model reads directly.
+
+**THE ALTERATION IS ONE VALUE IN THE GENERATING SERIES**, and the daily file
+is re-aggregated from it — which is how a real intraday correction propagates.
+Leaving the daily file untouched would have made the two series mutually
+inconsistent, which is a fixture defect, not a sharper test.
+
+### THE HARNESS, RE-BASED
+
+R1–R7 now run `AlignedSeriesReplay → ReplayRunner → RuntimePipeline` with the
+pipeline's **default** alpha model — `trend_breakout_v1` is back, because both
+resolutions have a series behind them, each with its own sidecar and its own
+passed spacing check. The daily-only `EmaRegimeV3` substitute is gone.
+
+`_REPLAY_PATH_MODULES` gains `aligned_series_replay.py`, `series/alignment.py`
+and `series/provenance.py`: **alignment decides WHICH bars a decision sees**,
+so a wall-clock read there would change the visible set between two runs of
+one input — the sharpest way this harness could be defeated, and R3 now covers
+it.
+
+### WHAT WAS BUILT, NOT JUST FIXTURED
+
+`AlignedSeriesReplay` is a real replay path, not a test double: it registers N
+series, drives on the FINEST resolution (a coarser driver would step over
+finer closes and silently reduce the replay's own resolution), and refuses a
+file whose bar closes are not ascending rather than sorting silently.
+`ReplayRunner` gained a second branch — an adapter states EITHER one verified
+`.resolution` or plural `.resolutions`, and neither is defaulted.
+`MultiResolutionFeatureEnricher` holds one enricher per resolution and merges
+in sorted order, because an iteration-order dependency would quietly break the
+determinism this harness exists to assert.
+
+### A PREMISE CORRECTED MID-BUILD
+
+The first draft of `test_the_two_families_are_computed_from_different_series`
+asserted `close_d != close_4h`. **It failed on the first event, and it was the
+assertion that was wrong.** Event 0 is a day boundary, where a day's close IS
+its last 4-hour bar's close — that is what aggregation MEANS, and asserting
+inequality there would have been asserting that a true aggregate is a defect.
+The test now checks the boundary equality explicitly, checks inequality
+mid-day, and checks `atr_20_d != atr_20_4h` and `high_d != high_4h` on every
+event, which is the pair that was equal by construction under R-BV-1.
+
+### SUITE
+
+**1644 → 1656 passed, 1 skipped. Zero red.**
+
+* **+12 tests**, all in `test_aligned_series_replay.py`.
+* **`test_determinism_harness.py` holds at 9** — no test added, none deleted,
+  none weakened. Every one of R1–R7 asserts the same property against a
+  fixture that no longer fabricates, and R6 asserts a strictly stronger one.
+  Counts move 220 → 355 results because a 4-hour driver produces more decision
+  moments than a daily one over the same span, minus the five warm-up bars.
+
+### WHAT THIS ENTRY DOES NOT DO
+
+- Does not touch the CRYPTO vocabulary retirement, the estimator or its model
+  class, the window rule, or SVC-024's wiring.
+- Does not claim the fixture is market evidence. It is synthetic and says so
+  in both sidecars.
+- No pinned file, no gate criterion, no architecture amendment.
+
+Status: **M14 BLOCKED, unchanged** — coverage, ground truth, Sharia authority.

@@ -1,10 +1,15 @@
-# R-BV-1 (2026-08-13): the _d and _4h field families on this path are
-# computed from ONE series — values are equal by construction. A strategy
-# reading both families is testing a single-resolution strategy under
-# dual-resolution names. Results from such runs are INVALID (not removed)
-# per ruling R-BV-1. First applications: trend_breakout_v1 INVALID,
-# mean_reversion_v2 INVALID, S023/breadth_thrust_v1 unaffected.
-# This block is retired only by the R3 build that removes the duplication.
+# R-BV-1 WARNING BLOCK RETIRED 2026-08-14, both conjuncts met (ARCH-06 §35
+# line 80). (1) The path can state a resolution its source supports: the
+# adapter loads a `.provenance.json` sidecar and cross-checks the declared
+# interval against the file's own spacing before it will construct, and
+# `require_source_resolution` refuses any adapter without one. (2) The path no
+# longer maps one series into two named resolutions: one series yields one
+# feature family, named by the verified resolution.
+#
+# THE INVALIDITY OF RUNS ALREADY MADE IS NOT RETIRED AND CANNOT BE. Results
+# produced by the fabricating path stay INVALID — trend_breakout_v1 and
+# mean_reversion_v2 per D-1 — and those records live in alpha/registry.py,
+# alpha/__init__.py, trend_breakout_v1.py and README.md, deliberately kept.
 from __future__ import annotations
 
 import argparse

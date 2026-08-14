@@ -4,7 +4,9 @@ from dataclasses import asdict, dataclass
 from typing import Any, Iterable, Literal, Optional
 
 from adaptive_apex.compliance.universe import InstrumentSpec
+from adaptive_apex.contracts.resolution import field_suffix
 from adaptive_apex.replay.replay_feature_enricher import ReplayFeatureEnricher
+from adaptive_apex.replay.replay_runner import require_source_resolution
 from adaptive_apex.runtime.pipeline import RuntimePipeline
 
 TesterMode = Literal["gated", "shadow_alpha"]
@@ -174,7 +176,12 @@ class StrategyTester:
             raise ValueError("mode must be 'gated' or 'shadow_alpha'")
         self.replay_adapter = replay_adapter
         self.pipeline = pipeline or RuntimePipeline()
-        self.feature_enricher = ReplayFeatureEnricher()
+
+        # THE RESOLUTION COMES FROM THE SOURCE (R-TB-1/R-TB-2). See
+        # replay_runner.require_source_resolution — same seam, same refusal.
+        self.resolution = require_source_resolution(replay_adapter)
+        self.resolution_suffix = field_suffix(self.resolution)
+        self.feature_enricher = ReplayFeatureEnricher(self.resolution)
         self.instrument = instrument or InstrumentSpec(
             symbol="BTC-USD",
             venue="replay",
@@ -383,14 +390,20 @@ class StrategyTester:
         return False
 
     def _event_to_market_event(self, event: Any) -> dict:
-        # R-BV-1 (2026-08-13): the _d and _4h field families on this path are
-        # computed from ONE series — values are equal by construction. A strategy
-        # reading both families is testing a single-resolution strategy under
-        # dual-resolution names. Results from such runs are INVALID (not removed)
-        # per ruling R-BV-1. First applications: trend_breakout_v1 INVALID,
-        # mean_reversion_v2 INVALID, S023/breadth_thrust_v1 unaffected.
-        # This block is retired only by the R3 build that removes the duplication.
-        return {
+        """Base OHLCV plus the ONE resolution this adapter's source supports.
+
+        The `_d` and `_4h` families were both written here from one series,
+        equal by construction — the R-BV-1 fabrication. The suffix now comes
+        from the adapter's VERIFIED provenance (R-TB-1), and the resolution
+        with no series behind it is not written at all.
+
+    R-BV-1 WARNING BLOCK RETIRED HERE 2026-08-14, both §35 conjuncts met: the
+    path states a sidecar-declared, spacing-checked resolution, and no longer
+    maps one series into two. **The invalidity of runs already made is not
+    retired** — see alpha/registry.py and README.md.
+    """
+        suffix = self.resolution_suffix
+        market_event = {
             "symbol": event.symbol,
             "venue": event.venue,
             "ts": event.ts,
@@ -404,17 +417,13 @@ class StrategyTester:
             "close": event.close,
             "price": event.price,
             "volume": event.volume,
-            "open_d": event.open,
-            "high_d": event.high,
-            "low_d": event.low,
-            "close_d": event.close,
-            "volume_d": event.volume,
-            "open_4h": event.open,
-            "high_4h": event.high,
-            "low_4h": event.low,
-            "close_4h": event.close,
-            "volume_4h": event.volume,
+            "resolutions": (self.resolution,),
         }
+        for field, value in (("open", event.open), ("high", event.high),
+                             ("low", event.low), ("close", event.close),
+                             ("volume", event.volume)):
+            market_event[f"{field}{suffix}"] = value
+        return market_event
 
 
 def _price(market_event: dict, field: str) -> float:

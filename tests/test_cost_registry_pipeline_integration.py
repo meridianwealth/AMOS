@@ -20,7 +20,9 @@ import pytest
 
 from adaptive_apex.compliance.universe import InstrumentSpec
 from adaptive_apex.config import get_cost_config, load_yaml
+from adaptive_apex.alpha.ema_regime_v3 import EmaRegimeV3
 from adaptive_apex.replay.csv_replay_adapter import CSVReplayAdapter
+from tests.series_fixtures import write_provenance
 from adaptive_apex.replay.replay_runner import ReplayRunner
 from adaptive_apex.runtime.pipeline import RuntimePipeline
 
@@ -228,9 +230,22 @@ def test_replay_end_to_end_prices_every_bar_at_the_measured_cost(tmp_path):
             f"{price * 1.01:.2f},{price * 0.99:.2f},{price:.2f},{1000.0 + i:.2f}"
         )
     csv_path.write_text("\n".join(lines) + "\n", encoding="utf-8")
+    # Daily bars — the loop above spaces them 86_400s apart — so the sidecar
+    # declares 86_400 and R-TB-1's cross-check confirms it against the file
+    # this test just wrote.
+    write_provenance(csv_path, bar_interval_seconds=86_400)
 
+    # A DAILY series feeds a DAILY model. The pipeline's default,
+    # trend_breakout_v1, reads `features.h4`, which this single daily series
+    # cannot honestly supply — before 2026-08-14 it appeared to, because the
+    # replay path wrote the `_4h` family from these same daily bars. With that
+    # fabrication removed, asking for h4 here raises ResolutionAbsent naming
+    # the resolution. What this test asserts — that every bar reaching the
+    # cost stage is priced at the measured schedule — is unchanged by the
+    # model; it only needs one this data can feed.
     results = ReplayRunner(
-        replay_adapter=CSVReplayAdapter(str(csv_path)), pipeline=RuntimePipeline()
+        replay_adapter=CSVReplayAdapter(str(csv_path)),
+        pipeline=RuntimePipeline(alpha_model=EmaRegimeV3()),
     ).run()
 
     assert len(results) == 60

@@ -4,6 +4,8 @@ import csv
 from pathlib import Path
 from dataclasses import dataclass
 
+from adaptive_apex.series.provenance import load_and_verify
+
 
 @dataclass
 class ReplayMarketEvent:
@@ -34,20 +36,55 @@ class CSVReplayAdapter:
     the `paper_default` 10bps maker row, pricing every replayed decision at
     20bps round trip against a measured 80. That was R-002 living in the
     backtest path; the default is now Apex's one validated venue.
+
+    PROVENANCE IS MANDATORY (R-TB-1, 2026-08-14)
+    ---------------------------------------------
+    **A CSV without a `.provenance.json` sidecar cannot be replayed.** The
+    sidecar declares the bar interval, the timestamp unit and the timestamp
+    convention; the constructor cross-checks the declared interval against the
+    file's own spacing and refuses on mismatch. Nothing is defaulted and
+    nothing is inferred from the filename — `data/btc_1m_march.csv` is 4-hour
+    bars whose "1m" means one month, and a filename parser would be wrong by
+    240x.
+
+    This is what lets the replay path STATE a resolution its source supports,
+    which is the first of §35's two conjuncts for constructing observations at
+    all. Before it, the path had no resolution to state and so mapped one
+    series into two named ones — the R-BV-1 fabrication.
     """
 
     def __init__(
         self,
         csv_path: str,
-        symbol: str = "BTC-USD",
-        venue: str = "kraken",
+        symbol: str | None = None,
+        venue: str | None = None,
     ):
         self.csv_path = Path(csv_path)
-        self.symbol = symbol
-        self.venue = venue
 
         if not self.csv_path.exists():
             raise FileNotFoundError(f"CSV file not found: {self.csv_path}")
+
+        # Raises ProvenanceAbsent / ProvenanceMalformed / ResolutionMismatch /
+        # ResolutionUnverifiable. Every one of them is a refusal to replay a
+        # file that cannot say what it is.
+        self.provenance, self.verification = load_and_verify(self.csv_path)
+
+        # The sidecar declares the instrument; explicit arguments still win,
+        # because a caller may legitimately replay one venue's bars priced
+        # against another's schedule and that is a stated choice rather than
+        # a silent one.
+        self.symbol = symbol or self.provenance.symbol
+        self.venue = venue or self.provenance.venue
+
+    @property
+    def resolution(self) -> str:
+        """The verified resolution of this source. Derived from the checked
+        interval, never declared separately, so it cannot disagree with it."""
+        return self.provenance.resolution
+
+    @property
+    def field_suffix(self) -> str:
+        return self.provenance.field_suffix
 
     def iter_market_events(self):
         # utf-8-sig handles BOM issues from Windows/PowerShell

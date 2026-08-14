@@ -1,0 +1,12 @@
+{
+  "schema_version": 1,
+  "series_id": "SP500_BREADTH_DAILY",
+  "bar_interval_seconds": 86400,
+  "timestamp_unit": "seconds",
+  "timestamp_convention": "close",
+  "interval_declared_by": "BUILDER_EMITTED",
+  "symbol": "SP500-BREADTH",
+  "venue": "derived",
+  "source": "advance/decline ratio across 503 S&P 500 constituents, EMA-10 smoothed; built by the S023 breadth builder",
+  "notes": "BUILDER_EMITTED, not measured: breadth_build_summary.json records 503 of 503 tickers succeeding over 2911 trading days 2015-01-05..2026-08-03, and a builder that emits one row per constituent trading day emits daily bars by construction. That summary states the row count and the date range but NOT the interval \u2014 its omission was the original finding this sidecar answers. Same weekend/holiday multiples as the ISUS series it is joined to, and the same absent session calendar."
+}

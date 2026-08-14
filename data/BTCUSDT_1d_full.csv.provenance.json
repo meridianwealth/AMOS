@@ -1,0 +1,12 @@
+{
+  "schema_version": 1,
+  "series_id": "BTCUSDT_1D_FULL",
+  "bar_interval_seconds": 86400,
+  "timestamp_unit": "seconds",
+  "timestamp_convention": "open",
+  "interval_declared_by": "VENDOR_DOCUMENTED",
+  "symbol": "BTC-USD",
+  "venue": "kraken",
+  "source": "Binance daily klines, BTCUSDT, consolidated (adaptive_apex/consolidate_binance_daily.py)",
+  "notes": "Binance klines are documented as open-stamped, one bar per UTC day. 3180 spacings: 3178 at 86400s and one at 2678400s \u2014 a 31-day gap, a whole multiple of the declared interval and therefore a run of missing bars rather than a wrong interval. The rule reports it (multiples_seen carries 31) rather than smoothing it away; whether a 31-day hole is acceptable for a given use is the caller's judgement and not something this check can make for them."
+}

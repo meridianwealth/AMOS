@@ -1,0 +1,12 @@
+{
+  "schema_version": 1,
+  "series_id": "BTCUSDT_4H_MARCH_SAMPLE",
+  "bar_interval_seconds": 14400,
+  "timestamp_unit": "seconds",
+  "timestamp_convention": "open",
+  "interval_declared_by": "MEASURED_FROM_FILE",
+  "symbol": "BTC-USD",
+  "venue": "kraken",
+  "source": "Binance kline export, sampled",
+  "notes": "MEASURED_FROM_FILE \u2014 THE DECLARATION IS NOT INDEPENDENT OF THE CHECK, so the cross-check on this file passes by construction and is weaker evidence than a vendor-documented one. Recorded rather than dressed up: no vendor documentation travelled with this file. THE FILENAME IS WRONG AND IS THE REFUTATION OF FILENAME PARSING: '1m' here means one month of history, while the bars are uniform 14400s (4-hour) across all 185 spacings \u2014 a parser would be wrong by 240x. filename_hint_conflicts reports True for this file, deliberately. timestamp_convention 'open' follows Binance's documented kline convention, which IS independent of this file; under alignment.py each bar closes at ts+14400, so reading it as available at its stamp would be a four-hour lookahead."
+}

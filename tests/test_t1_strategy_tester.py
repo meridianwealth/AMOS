@@ -21,9 +21,18 @@ class FakeEvent:
 
 
 class FakeAdapter:
+    # R-TB-1/R-TB-2: an adapter must state a resolution its source supports,
+    # and StrategyTester refuses one that cannot. A fake source states its own
+    # — the two bars below are 60s apart, so "1m" is the honest answer for it.
+    # 4h, and the bars below are spaced to match it. A fake source may state
+    # its own resolution — but it must state one the feature layer can build,
+    # and it must not state one its bars contradict, which is why the second
+    # bar moved from t=60 to t=14400.
+    resolution = "4h"
+
     def iter_market_events(self):
         yield FakeEvent("BTC-USD", "replay", 0.0, 100.0, 101.0, 99.0, 100.0, 10.0, 100.0)
-        yield FakeEvent("BTC-USD", "replay", 60.0, 100.0, 106.0, 100.5, 105.0, 10.0, 105.0)
+        yield FakeEvent("BTC-USD", "replay", 14400.0, 100.0, 106.0, 100.5, 105.0, 10.0, 105.0)
 
 class FakePipeline:
     def process_market_event(self, instrument, market_event):

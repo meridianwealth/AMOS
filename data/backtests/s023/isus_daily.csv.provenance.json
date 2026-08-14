@@ -1,0 +1,12 @@
+{
+  "schema_version": 1,
+  "series_id": "ISUS_IBKR_DAILY",
+  "bar_interval_seconds": 86400,
+  "timestamp_unit": "seconds",
+  "timestamp_convention": "close",
+  "interval_declared_by": "VENDOR_DOCUMENTED",
+  "symbol": "ISUS",
+  "venue": "ibkr",
+  "source": "EODHD end-of-day series for ISUS (iShares MSCI USA Islamic UCITS ETF), priced in GBX",
+  "notes": "EODHD's end-of-day endpoint is documented as one bar per TRADING DAY, stamped with the session's date \u2014 a close-convention daily bar. The declaration is therefore independent of this file's spacing. Spacings are {1,2,3,4,5} days across weekends and holidays: whole multiples of the declared interval, which is exactly the shape the modal rule admits and an all-spacings-equal rule would refuse. Apex has no session calendar (see data_integrity._baseline_spacing, scenario family J1), so a missing Tuesday and a public holiday remain indistinguishable here \u2014 that gap is unchanged by this sidecar."
+}
