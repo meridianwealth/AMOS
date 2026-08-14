@@ -60,7 +60,11 @@ SIDECAR_SUFFIX = ".provenance.json"
 #: Bumped when a required field is added. A sidecar at an unknown version is
 #: refused rather than read best-effort — a half-understood declaration is
 #: worse than an absent one, because it reads as present.
-SCHEMA_VERSION = 1
+#: Bumped to 2 on 2026-08-14 by R-TB-4, which added `trusted_bars` as a
+#: REQUIRED field. A version-1 sidecar is refused rather than read with the
+#: field defaulted — see `trusted_bars` on `SeriesProvenance` for why a
+#: default is the one thing this field must not have.
+SCHEMA_VERSION = 2
 
 #: Seconds per timestamp unit. THE FIX FOR bars.csv's UNITLESS 60.
 TIMESTAMP_UNITS: dict[str, float] = {
@@ -134,6 +138,25 @@ class SeriesProvenance:
     symbol: str
     venue: str
     source: str
+    #: How many bars FROM THE START of the series are complete (R-TB-4).
+    #:
+    #: **COMPLETENESS IS DECLARED, NOT INFERRED — and it has no default.** A
+    #: default of "all bars trusted" would reproduce exactly the silence this
+    #: field exists to end: all three Binance series end on a bar that had not
+    #: closed when the file was written, and R-TB-1's spacing check cannot see
+    #: that and never will. An in-progress bar carries a perfectly ordinary
+    #: stamp; the check tests INTERVAL, and what is wrong here is COMPLETENESS.
+    #:
+    #: **THE HONEST LIMIT, STATED RATHER THAN DISCOVERED.** R-TB-1 pairs a
+    #: declaration with an independent measurement, and that second half is
+    #: NOT AVAILABLE here: nothing in a bar file distinguishes a closed final
+    #: bar from an open one. Two partial cross-checks exist and neither
+    #: generalises — a matched pair can be aggregated against each other (which
+    #: is how the BTC finding was made conclusive), and file mtime falling
+    #: inside the final bar's window is evidence but not durable. So this field
+    #: is a CLAIM, checked only for internal consistency (`0 <= trusted_bars
+    #: <= bars present`), and its truth rests on whoever wrote the sidecar.
+    trusted_bars: int
     sidecar_path: Optional[Path] = None
     notes: str = ""
 
@@ -182,7 +205,76 @@ def sidecar_path_for(data_path) -> Path:
 
 _REQUIRED = ("schema_version", "series_id", "bar_interval_seconds",
              "timestamp_unit", "timestamp_convention", "interval_declared_by",
-             "symbol", "venue", "source")
+             "symbol", "venue", "source", "trusted_bars")
+
+
+class IncompleteTailConsumed(ValueError):
+    """A consumer asked for bars the series declares incomplete.
+
+    R-TB-4: bars beyond the trusted count *"must not be consumed: excluded
+    from replay windows and from fitting"*. Under R-TB-3 a bar still open at
+    `t` does not exist for a decision at `t` — this is the same rule at the
+    other end of the pipeline, where the bar is open at the moment the FILE
+    was written rather than at the moment of the decision.
+    """
+
+
+@dataclass(frozen=True)
+class TailExclusion:
+    """What was withheld, and why. **The exclusion made visible.**
+
+    R-TB-4 requires the exclusion be visible rather than silent, on the
+    stated ground that *"a consumer that silently drops a bar is only
+    marginally better than one that silently uses it."* So consumption
+    returns this alongside the data rather than quietly returning less of it.
+    """
+
+    series_id: str
+    bars_present: int
+    bars_trusted: int
+    reason: str = ""
+
+    @property
+    def bars_excluded(self) -> int:
+        return self.bars_present - self.bars_trusted
+
+    @property
+    def any_excluded(self) -> bool:
+        return self.bars_excluded > 0
+
+    def summary(self) -> str:
+        if not self.any_excluded:
+            return (f"{self.series_id}: all {self.bars_present} bars are "
+                    "declared complete; nothing excluded")
+        return (f"{self.series_id}: {self.bars_excluded} of "
+                f"{self.bars_present} bars EXCLUDED as incomplete "
+                f"(trusted prefix = {self.bars_trusted})"
+                + (f" — {self.reason}" if self.reason else ""))
+
+
+def trusted_prefix(items, provenance: SeriesProvenance,
+                   *, reason: str = "") -> tuple[list, TailExclusion]:
+    """The consumable prefix of `items`, and the record of what was withheld.
+
+    **The exclusion is RETURNED, not logged and not implied.** A caller must
+    receive the record to receive the data, so the fact that bars were dropped
+    cannot be missed by a caller that simply does not look for it.
+
+    Refuses when the declaration exceeds the data: a sidecar claiming more
+    trusted bars than the file holds is a claim the file cannot support, and
+    the R-TB-1 posture is to raise rather than take the smaller of the two.
+    """
+    present = len(items)
+    trusted = provenance.trusted_bars
+    if trusted > present:
+        raise IncompleteTailConsumed(
+            f"{provenance.series_id}: the sidecar declares {trusted} trusted "
+            f"bars but the file holds {present}. A declaration the data "
+            "cannot support is refused rather than silently clamped — the "
+            "sidecar and the file disagree, and neither is assumed right.")
+    return list(items[:trusted]), TailExclusion(
+        series_id=provenance.series_id, bars_present=present,
+        bars_trusted=trusted, reason=reason)
 
 
 def load_provenance(data_path) -> SeriesProvenance:
@@ -239,6 +331,14 @@ def load_provenance(data_path) -> SeriesProvenance:
             f"{raw['interval_declared_by']!r}; must be one of "
             f"{sorted(DECLARATION_SOURCES)}.")
 
+    trusted = raw["trusted_bars"]
+    if not isinstance(trusted, int) or isinstance(trusted, bool) or trusted < 0:
+        raise ProvenanceMalformed(
+            f"{path} declares trusted_bars {trusted!r}; must be a non-negative "
+            "whole number of bars counted FROM THE START of the series. There "
+            "is deliberately no default: a defaulted 'all bars trusted' is "
+            "exactly the silence R-TB-4 exists to end.")
+
     interval = raw["bar_interval_seconds"]
     if not isinstance(interval, int) or interval <= 0:
         raise ProvenanceMalformed(
@@ -254,6 +354,7 @@ def load_provenance(data_path) -> SeriesProvenance:
         symbol=str(raw["symbol"]),
         venue=str(raw["venue"]),
         source=str(raw["source"]),
+        trusted_bars=trusted,
         sidecar_path=path,
         notes=str(raw.get("notes", "")),
     )

@@ -263,6 +263,19 @@ class RegimeAssess:
         is the shape: `CostSchedule.covers(as_of, known_by)` with
         `CostRegistry.resolve` raising on absence and on ambiguity.
 
+        **UPDATE 2026-08-14 (addendum 62): ALL FOUR NOW EXIST AS A MECHANISM,
+        AND THE GAP IS STILL OPEN.** `runtime/parameter_store.py` (R-PS-1/2)
+        supplies the identity (`ParameterSet.full_id`), the knowledge time
+        (`recorded_at`), the resolution rule (`covers`, binding BOTH
+        `recorded_at <= effective_at` and `fit_input_span_end <=
+        effective_at`), and the refusal (`ParameterSetAbsent`,
+        `ParameterSetAmbiguous`). **What is missing is the WIRING**: this
+        service resolves no parameter set and `RegimeCall` carries no
+        parameter identity, so nothing here can still tell whether the
+        parameters postdate the call. The distinction matters — "the mechanism
+        does not exist" and "the mechanism exists and is not connected" call
+        for different next steps, and only the second is now true.
+
         An element with no readable `ts` is SKIPPED rather than refused: it
         cannot be shown to postdate anything, and refusing it would make this
         check reject windows it has no evidence against. That is a stated

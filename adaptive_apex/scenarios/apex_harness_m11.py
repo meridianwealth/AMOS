@@ -586,8 +586,14 @@ _REGIME_EVIDENCE = {
                   "construction today."),
         "RG1-3": ("a builder for RG1-3 producing two successive calls with an "
                   "order between them",
-                  "Needs a record carrying a supersession and an order after "
-                  "it."),
+                  "~~Needs a record carrying a supersession and an order after "
+                  "it.~~ HALF UNBLOCKED 2026-08-14: the call store "
+                  "(runtime/call_store.py, R-PS-3) now provides exactly that "
+                  "— CallRecord carries `supersedes`, the ledger carries "
+                  "append order, and `current_records()` resolves the two. "
+                  "The REMAINING blocker is the builder alone. Narrowed, not "
+                  "removed; found by the decline-staleness guard firing on "
+                  "the new module and demanding this re-read."),
         "RG1-4": ("a builder for RG1-4",
                   "contracts/regime enforces the closed set today."),
         "RG2-1": ("`supporting_observations` on the transition record, plus a "

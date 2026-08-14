@@ -1,5 +1,5 @@
 {
-  "schema_version": 1,
+  "schema_version": 2,
   "series_id": "SP500_BREADTH_DAILY",
   "bar_interval_seconds": 86400,
   "timestamp_unit": "seconds",
@@ -8,5 +8,6 @@
   "symbol": "SP500-BREADTH",
   "venue": "derived",
   "source": "advance/decline ratio across 503 S&P 500 constituents, EMA-10 smoothed; built by the S023 breadth builder",
-  "notes": "BUILDER_EMITTED, not measured: breadth_build_summary.json records 503 of 503 tickers succeeding over 2911 trading days 2015-01-05..2026-08-03, and a builder that emits one row per constituent trading day emits daily bars by construction. That summary states the row count and the date range but NOT the interval \u2014 its omission was the original finding this sidecar answers. Same weekend/holiday multiples as the ISUS series it is joined to, and the same absent session calendar."
+  "notes": "BUILDER_EMITTED, not measured: breadth_build_summary.json records 503 of 503 tickers succeeding over 2911 trading days 2015-01-05..2026-08-03, and a builder that emits one row per constituent trading day emits daily bars by construction. That summary states the row count and the date range but NOT the interval \u2014 its omission was the original finding this sidecar answers. Same weekend/holiday multiples as the ISUS series it is joined to, and the same absent session calendar. R-TB-4 (2026-08-14): trusted_bars = 2911 of 2911 \u2014 ALL BARS TRUSTED. The final bar (2026-08-03) closed a full day before the file was written (2026-08-04 23:12Z), so it is complete under any reading of the session boundary \u2014 which matters, because the session-calendar caveat recorded on the ISUS series it is joined to does NOT bite here: the margin is a whole day, not minutes.",
+  "trusted_bars": 2911
 }

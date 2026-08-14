@@ -13393,3 +13393,860 @@ ratified cross-reference fails to appear, so there is no separate finding.
   `AlignedSeriesReplay`'s JSONL extension.
 
 Status: **M14 BLOCKED, unchanged** — coverage, ground truth, Sharia authority.
+
+
+## Milestone 14 — addendum 60: R-TOOL-2 — CLAUDE.md's superseded edge figure
+## corrected to a property, and two siblings found
+
+Date: 2026-08-14
+**Ratified by: Hussain, 2026-08-14** — R-TOOL-2.
+
+**784 → no number at all.** The figure is replaced by a property and a
+pointer, on this repository's own stated rules.
+
+R2: flagged in addendum 57, recorded as superseded-but-out-of-scope in
+addendum 59. This closes it rather than re-raising it.
+
+---
+
+### ACT 1 — WHAT THE SENTENCE CLAIMED, AND WHETHER A NUMBER BELONGS THERE
+
+The sentence read: *"Context: 784 §-reference edges vs ~204 [[wikilinks]]. The
+wikilink graph is not the dependency graph."*
+
+**Its job is the RELATIONSHIP, not the value.** It exists to stop a reader
+reaching for Obsidian's link graph by establishing that the real dependency
+graph is much larger and differently shaped. **Nobody decides anything on 784
+versus 1007.** The argument survives the number's removal completely intact.
+
+**FORM CHOSEN: a property plus a pointer. No literal, no as-of date.** Three
+grounds, each from a rule already in force:
+
+1. **CLAUDE.md's own restructure principle**, quoted in its own header:
+   *"Counts, suite status and open-defect lists have been removed and replaced
+   by pointers naming the question each answers."* **The 784 figure is a
+   survivor of that restructure.** It should have gone then; it did not,
+   because the count sat next to a noun the check did not cover.
+2. **The Earned-state bar, criterion 5** — state may stay only where it is
+   *"load-bearing for a decision someone makes without reading further."* The
+   edge count fails it outright. By this file's own rules it may not carry
+   that state.
+3. **R-REG-1's principle** — a literal figure in a governed file either needs
+   a mechanism keeping it true, or it should not be a literal.
+
+**WHY NOT A LITERAL WITH A CHECK, examined rather than dismissed.** A test
+asserting CLAUDE.md's number equals the tool's output is buildable, and it is
+the wrong trade twice over. **(a)** The vault is granted by `--add-dir` and is
+legitimately absent, so the check must SKIP there — leaving the literal
+unguarded in exactly the environments that cannot verify it, which is the
+"checked and clean" / "not able to check" conflation this suite already
+refuses elsewhere. **(b)** It would go red on every legitimate vault edit,
+permanently coupling "edit the architecture" to "edit CLAUDE.md". That is a
+standing tax for a number carrying no decision.
+
+**WHY NOT AN AS-OF DATE.** A dated count is still a copy that drifts; it makes
+the drift legible rather than absent. Legible drift is worth having when the
+figure is load-bearing — the cost table is dated for exactly that reason. This
+one is not.
+
+**WHAT IS LOST, STATED.** The sense of scale. Mitigated, not ignored: the
+replacement keeps the qualitative claim (*"several times larger"*) and names
+the command that prints the current figures, so a reader who wants the number
+is one command away and gets a true one.
+
+**WHAT THE CHECK ASSERTS UNDER EACH OPTION**, as asked:
+
+* *Literal* — `test_claude_md_makes_no_stale_claims.py` could compare the
+  stated integer against `sectiongraph report`, skipping when the vault is
+  absent. Buildable; rejected above.
+* *As-of date* — it could assert the date parses and is not in the future.
+  That checks the FORM of the claim, never its truth.
+* *Property (chosen)* — it asserts the opposite: that **no bare count next to
+  a graph noun appears at all**. That is checkable with no vault, never
+  skips, and cannot drift.
+
+### ACT 2 — THE CORRECTION, AND THE MECHANISM THAT WOULD HAVE CAUGHT IT
+
+**Struck, not rewritten**, per the append-only rule: the wrong text stays
+visible with a dated note saying what was checked and how. The note records
+that the figure was wrong TWICE OVER — measured by a parser that could not see
+architecture bodies (R-TOOL-1), and drifted besides: **784 stated against 1007
+actual on the day it was struck.**
+
+**`COUNTED_NOUNS` widened** from `tests|scenarios|domains` to add
+`edges|references|wikilinks|backlinks`.
+
+**THIS IS THE THIRD INSTANCE OF ONE PATTERN, AND THE PATTERN IS THE FINDING.**
+The noun list grew for `tests` after three failures; for `scenarios|domains`
+after *"The 176 scenarios by domain"* was found **by reading the file whole,
+not by any check**; and now for `edges` after *"784 §-reference edges"* was
+found the same way. Each time, a bare count sat beside a noun nobody had
+thought to list. The list is a blocklist and incomplete by construction — the
+module docstring says so — and this is what incompleteness costs in practice:
+one undetected stale claim per widening, found by a human each time.
+
+**Proven to bite, not asserted.** The 784 line is added to
+`KNOWN_HISTORICAL_FAILURES`. With the OLD noun list restored, that case FAILS;
+with the widened list it passes. The check demonstrably catches the shape it
+was widened for.
+
+**Two negative controls added with it**, because a widened blocklist that
+fires on legitimate prose gets muted: the replacement sentence itself (*"The
+§-reference graph is several times larger than the wikilink graph"*) must stay
+silent, and so must *"Ratified 2026-08-14; cross-references are provable as
+graph edges."* A widening that fired on the correction it was written to
+protect would be worse than no widening.
+
+**One correction to my own first attempt**, recorded because the suite caught
+it: the replacement initially wrote the pointer as a backticked full command,
+and `test_a_every_file_path_mentioned_exists` correctly read it as a path that
+does not exist. The pointer now names the tool's `report` command in the
+file's existing convention instead. **The stale-claims test caught a defect in
+its own correction**, which is the first time it has done so.
+
+### ACT 3 — SIBLINGS. TWO FOUND, ONE MATERIAL.
+
+**SIBLING 1 — `06-reference/00-section-backlinks.md`, MATERIAL.** A
+GENERATED vault file whose own banner reads *"Generated file — do not
+hand-edit. Produced by `tools/sectiongraph.py emit`. Regenerate after any
+change to §-references."* It states **"787 reference edges across 42 notes, 50
+canonical sections."** True today: **1007 edges, 53 notes, 51 sections** —
+stale on all three figures.
+
+Three things make it worse than CLAUDE.md's line:
+* It was **already stale before R-TOOL-1** (990 against 787), so it has not
+  been regenerated across many vault edits despite instructing that it be.
+* **It disagrees with CLAUDE.md** — 787 against 784, two numbers for one fact,
+  which is R-002's shape in the documentation layer.
+* **Nothing links to it.** A grep for referencing notes returns nothing, so
+  the index built to make backlinks discoverable is itself unreachable, which
+  is why the staleness went unnoticed.
+
+**REPORTED, NOT FIXED.** It is a vault file and a second governed artifact; a
+second ruling. Regenerating it is one command and the decision is not mine.
+
+**SIBLING 2 — the orphan list. CHECKED AND CLEAN, which is worth stating.**
+Anything asserting sparseness or orphanhood was suspect, since the tool
+under-reported edges. Verified by running a genuine pre-fix copy of the tool
+(extracted from `8a151e8^`) against the current vault and diffing:
+**the orphan output is BYTE-IDENTICAL before and after — 9 sections, the same
+9.** Zero sections were falsely reported as orphans. The two copies do differ
+(990 vs 1007 edges), so the comparison is real and not a no-op.
+
+Why it holds: the 17 hidden edges all pointed at sections already cited by
+non-architecture notes, so no section crossed the zero boundary. **The error
+direction was under-reporting of edge COUNTS, never of section REACHABILITY.**
+
+**Also checked:** CLAUDE.md's *"§43 resolves to S43-governance-gates
+(canonical); S43-G1-redefinition-and-G1-CERT is a companion note"* — still
+true; the tool reports zero ambiguous sections, so the companion mechanism
+resolves as described.
+
+### A TOOL CLAUDE.md MANDATES HAD NO TESTS — AND A QUESTION THE LEDGER POSES
+
+Recorded as its own item, from R-TOOL-1's turn: **`tools/sectiongraph.py` had
+no test file at all until 2026-08-14.** A tool this file MANDATES for a whole
+class of question — *"MUST be answered by running"* — was entirely unpinned,
+which is why a defect present since it was written survived every use of it.
+The mandate and the assurance were never connected.
+
+**THE QUESTION THIS POSES, RECORDED RATHER THAN ANSWERED: are there other
+mandated tools with no tests?** Not investigated here — it is a sweep with its
+own scope and its own ruling, and answering it inside a turn about one figure
+would be the scope creep this ledger keeps refusing. What can be said without
+investigating: `tools/` is not covered by the milestone Definition-of-Done
+convention, which names tests for `adaptive_apex/` modules, so the absence was
+structural rather than an oversight in one case.
+
+### SUITE
+
+**1714 → 1717 passed, 1 skipped; 1715 → 1718 collected. Zero red.**
+
+* **+3 tests**, all in `test_claude_md_makes_no_stale_claims.py`: one
+  historical-failure regression case (the 784 line) and two negative controls.
+  No test deleted; none weakened. The noun list was WIDENED, which strengthens
+  assertion (c).
+* Byte-pins absolute: `family_c.py` and `family_c_rev.py` show no diff;
+  `test_scenario_oracle_fidelity.py` 30 passed, unedited.
+* No gate criterion moved; the register is unchanged at 180/46.
+* **No vault file edited.** Act 3 is read-only, as scoped.
+
+### WHAT THIS ENTRY DOES NOT DO
+
+- Does not regenerate `06-reference/00-section-backlinks.md`, or touch any
+  vault file. Second governed artifact, second ruling.
+- Does not sweep `tools/` for untested mandated tools; the question is posed,
+  not answered.
+- Does not add a mechanism pinning any edge count anywhere — the whole point
+  of the form chosen is that there is no longer a number to pin.
+- Does not touch the call store, the parameter store, the estimator, or
+  `AlignedSeriesReplay`'s JSONL extension.
+
+Status: **M14 BLOCKED, unchanged** — coverage, ground truth, Sharia authority.
+
+
+## Milestone 14 — addendum 61: R-TB-4's trusted-bar count, and R-PS-3's
+## call store
+
+Date: 2026-08-14
+**Ratified by: Hussain, 2026-08-14** — R-TB-4; R-PS-1, R-PS-2, R-PS-3.
+
+Two independent builds, no shared files, reported as separated acts with
+their own suite counts.
+
+Baseline: **1717 passed / 1 skipped / 1718 collected.**
+
+---
+
+# PART 0 — THE RULING-RECORD GAP, RECURRING
+
+**`grep -o "R-PS-[0-9]"` over this ledger returned EMPTY** at the start of
+this turn. R-PS-1, R-PS-2 and R-PS-3 were ratified and appeared nowhere.
+
+**THIS IS THE IDENTICAL GAP CURED FOR R-EST-3/5/6 IN COMMIT `300a2a4`,
+RECURRING ONE RULING-FAMILY LATER IN THE SAME WEEK.** Recorded as a PATTERN
+rather than an incident, which is the point:
+
+* R-EST-3, R-EST-5, R-EST-6 — ratified, absent, cured 2026-08-14 (addendum 58).
+* R-PS-1, R-PS-2, R-PS-3 — ratified, absent, cured 2026-08-14 (here).
+
+Two families, one week, same shape. The common factor is that a ruling given
+in a turn's *instruction* is acted on immediately and recorded only if that
+turn's ledger entry happens to quote it — so a ruling that shapes work
+without being the work's subject falls through. **The R2 disposition check
+catches it only because it is run at the start of every turn**; nothing
+prevents it. A mechanism would be a ruling register with its own conformance
+check, on `test_register_size_conformance.py`'s model. **Not proposed as a
+build here** — it is a governance artifact and wants its own ruling.
+
+### R-PS-1, ~~VERBATIM~~ — **STRUCK 2026-08-14, SEE THE CORRECTION BELOW**
+
+~~*"The parameter store carries the fitted instance: a parameter set has its
+own identity, distinct from the model version, its own knowledge time, and a
+resolution rule binding it to a call's effective_at with a refusal on
+violation — on §29's CostSchedule.covers(as_of, known_by) model."*~~
+
+*(**CORRECTED 2026-08-14, addendum 62.** The text above was recorded under
+the word VERBATIM and is NOT the ruling's own words — it is a paraphrase
+reconstructed from the design brief. It collapses a **TWO-CONJUNCT**
+requirement into "a resolution rule ... with a refusal on violation", losing
+the half that does the work: the ruling requires that BOTH
+`fit_input_span_end <= effective_at` AND `recorded_at <= effective_at` bind,
+and states explicitly that neither implies the other. A build scoped against
+the struck text would have implemented ONE check where the ruling requires
+TWO, and would have passed a parameter set stamped June but fitted through
+August. The true text is carried in
+`adaptive_apex/governance/ruling_register.py` and quoted in addendum 62.
+Found by R-GOV-1's own build — the register's first act was to expose a
+defect in the cure that preceded it.)*
+
+### R-PS-2, VERBATIM
+
+*"Home: runtime/. contracts/ holds definitions and no state; runtime/ holds
+stateful services and ledgers."*
+
+### R-PS-3, VERBATIM
+
+*"The call store is built before the parameter store: the cost registry's
+anti-gaming protection has two components, bitemporal resolution and recorded
+past decisions, and regime has only the first. It is also RG2-4's blocker."*
+
+---
+
+# ACT 1 — R-TB-4: THE TRUSTED-BAR COUNT
+
+### R-TB-4, VERBATIM
+
+*"Completeness is declared, not inferred. The provenance schema carries a
+machine-readable trusted-bar count — the number of bars from the start of the
+series that are complete. Bars beyond it are declared incomplete and must not
+be consumed: excluded from replay windows and from fitting, with the exclusion
+visible rather than silent. The series still loads; only the incomplete tail
+is refused. A consumer that ignores the marker is the defect."*
+
+### FORM AND REQUIREDNESS — PROPOSED AND LANDED
+
+**`trusted_bars: int`, REQUIRED, `SCHEMA_VERSION` 1 → 2.**
+
+The trade as stated: a count defaulting to "all bars trusted" reproduces
+today's silence; a mandatory count invalidates existing sidecars until
+backfilled.
+
+**Mandatory, and the invalidation window is ZERO** because every sidecar is
+backfilled in this same turn. The mechanism for handling an old sidecar
+already exists and is already a refusal — `load_provenance` refuses an unknown
+`schema_version` rather than reading best-effort — so the version bump uses a
+posture the file already had rather than inventing one.
+
+**What an absent marker means: REFUSAL.** R-TB-1's posture is no default, no
+nearest match, raise rather than guess. Completeness cannot be inferred from a
+bar file, so an absent declaration is not a gap to fill with an assumption; it
+is a file that has not said, and a file that has not said cannot be consumed.
+
+**THE HONEST LIMIT, STATED IN THE FIELD ITSELF.** R-TB-1's design is a
+declaration PAIRED WITH an independent measurement, and **the second half is
+not available here** — nothing in a bar file distinguishes a closed final bar
+from an open one. Two partial cross-checks exist and neither generalises: a
+matched pair can be aggregated against each other (how the BTC finding was
+made conclusive), and file mtime falling inside the final bar's window is
+evidence but not durable. So `trusted_bars` is a CLAIM, checked only for
+internal consistency (`0 <= trusted_bars <= bars present`), and its truth
+rests on whoever wrote the sidecar. That is weaker than the interval
+declaration and is written into the field's own docstring.
+
+### **A PREMISE WRONG: THERE ARE SEVEN PROVENANCED SERIES, NOT FOUR**
+
+The instruction said *"populate it for all four provenanced series."* **The
+repo carries SEVEN sidecars.** The three additional ones were found by the
+suite failing after the schema bump — not by reading the instruction — and one
+of them changed the answer materially.
+
+| series | bars | trusted | excluded | how established |
+|---|---|---|---|---|
+| `btc_1m_march.csv` | 186 | **186** | 0 | written **27.1 days after** its final bar closed; final bar closes exactly on the month boundary |
+| `BTCUSDT_1d_full.csv` | 3180 | **3180** | 0 | written **9.6 days after** close; 24h crypto on a UTC grid, boundary unambiguous |
+| `sp500_breadth_daily.csv` | 2911 | **2911** | 0 | final bar closed **a full day** before writing |
+| `isus_daily.csv` | 2928 | **2927** | 1 | **see below — the ground is weaker here** |
+| `BTCUSDT_BINANCE_1d.jsonl` | 1238 | **1237** | 1 | written 16.77h into a 24h bar; close/volume disagree with the 4h aggregate |
+| `BTCUSDT_BINANCE_4h.jsonl` | 7427 | **7426** | 1 | written 0.77h into a 4h bar |
+| `ETH_USD_BINANCE_1d.jsonl` | 3083 | **3082** | 1 | written 19.83h into a 24h bar |
+
+**`btc_1m_march.csv` was CHECKED, NOT PRESUMED**, as instructed — and it is
+complete, by a 27-day margin.
+
+### **THE FOURTH INCOMPLETE SERIES, AND A CAVEAT I WILL NOT OVERCLAIM PAST**
+
+**`isus_daily.csv` — the S023 ISUS series — is also affected**, and it was not
+in the instruction's list.
+
+The mtime method says in-progress: written 2026-08-04 23:12Z, **48 minutes
+before** the 2026-08-04 bar closes on a UTC-midnight grid. **But ISUS is a
+session-bound equity ETF, not 24h crypto** — its daily bar closes at the
+London market close (~15:30Z), and by that reading the bar was already
+complete when the file was written. **Apex has no session calendar** (the J1
+waiver, `data_integrity._baseline_spacing`), so **the method cannot settle it
+either way.**
+
+**The conservative reading is taken and stated**: `trusted_bars` is a
+statement about what may be CONSUMED, not a metaphysical claim about the bar,
+and declining to consume a bar whose completeness cannot be established is
+R-TB-1's posture expressed as the only value this field can carry.
+
+**COST OF THE CHOICE: NIL IN PRACTICE.** S023 inner-joins ISUS against the
+breadth series, which ends 2026-08-03, so the 2026-08-04 bar **was already
+dropped by the join** — verified, not assumed. That was luck; it is now
+design. The pair is also completeness-MISMATCHED (breadth complete, ISUS not),
+which is exactly the sort of asymmetry a joined pair hides.
+
+### THE EXCLUSION IS AT CONSUMPTION, NOT AT READ — AND DELIBERATELY
+
+`read_timestamps` still reads every bar, because **R-TB-1's spacing check MUST
+see the incomplete tail**: its spacing is perfectly valid, and hiding it would
+change the measured mode on a short series. The trusted count is about
+CONSUMPTION. Two consumers honour it:
+
+* **`research/bar_io.load_trusted_bars`** — the fitting path. Returns
+  `(bars, exclusion)`. **A caller cannot obtain the bars without also
+  receiving the record**, so "bars were dropped" cannot be missed by not
+  looking. Returning a shorter list instead would make a deliberate exclusion
+  indistinguishable from a truncated file.
+* **`CSVReplayAdapter.iter_market_events`** — yields the trusted prefix only
+  and sets `self.exclusion`.
+
+`TailExclusion` reports even when NOTHING is excluded — *"all 3180 bars are
+declared complete"* — because "nothing excluded" and "never checked" must not
+look the same.
+
+### ALSO RECORDED, NOT ACTED ON
+
+**The re-fetch hazard.** Mapping `row[6]` (close time) instead of `row[0]`
+(open) would produce a byte-plausible file that **passes the spacing check
+unchanged** and is shifted by one whole interval. The spacing check measures
+intervals between stamps and is blind to which moment the stamp denotes; only
+`timestamp_convention` carries that, and it is a declaration with no
+independent check. Same shape as the completeness gap: R-TB-1's second half
+is unavailable.
+
+**The fragility note.** The JSONL sidecars declare `timestamp_unit: seconds`
+while the files carry ISO-8601 STRINGS. This is CORRECT — the field describes
+the post-coercion value that `verify_spacing` scales by, not the bytes — and
+it is WRONG if read as a claim about the bytes. Recorded because the reading
+is available and nothing in the field name prevents it.
+
+### ACT 1 SUITE
+
+**1717 → 1738 passed, 1 skipped. +21, all in the new
+`tests/test_trusted_bar_count.py`.** No existing test deleted or weakened; two
+were adjusted to the new required field (`_prov()` in
+`test_series_provenance_and_alignment.py`, and `write_provenance` in
+`tests/series_fixtures.py`, which now COUNTS the fixture's bars rather than
+defaulting — true for synthetic data because the generators emit only closed
+bars).
+
+---
+
+# ACT 2 — THE CALL STORE
+
+`adaptive_apex/runtime/call_store.py`, per R-PS-2: `contracts/` holds
+definitions and no state; `runtime/` holds stateful services and ledgers.
+
+### THE FOUR RULINGS, EACH SHAPING ONE PART
+
+**1. ONE RECORD, WITH A RESOLVABLE INPUT REFERENCE.** `InputReference` carries
+`series_id`, `first_ts`, `last_ts`, `bar_count` and `trusted_bars_at_call` —
+structured, so a verifier can REBUILD the window. `describe()` exists for
+humans and a test asserts **its prose is not what gets stored**: stored as
+prose, anti-gaming still works and the prefix property silently does not.
+`trusted_bars_at_call` is there because a later re-fetch extending the series
+would otherwise make an old call's window unreconstructable — the prefix
+property would fail for a reason nobody could diagnose.
+
+**2. WRITE-ONLY FROM THE ESTIMATOR.** `EstimatorCallWriter` has exactly one
+public method, `record`, and **no read path at all** — enforced by ABSENCE,
+not refusal. A `read()` that raised would still be a read path in the type,
+and something would eventually catch the exception and carry on. `__slots__`
+means a read handle cannot be attached afterwards either; a test asserts both.
+
+**3. APPEND-ONLY, CORRECTION BY SUPERSESSION.** Duplicate ids refused;
+supersession pointing at an absent call refused; superseded records **remain
+readable at their own identity**, mirroring `CostRegistry` retaining Kraken v1
+with `effective_to` closed. A test asserts the file's earlier bytes are a
+PREFIX of the later bytes — the ledger was appended to, not rewritten.
+
+**4. DIVERGENCE: RAISE IN CONFORMANCE, RECORD IN AUDIT.** `compare()` returns
+a `Divergence` and **never raises on a divergence**; the caller disposes.
+`raise_if_diverged()` is the RG2-4 disposition; collecting verdicts in a loop
+is the refit-audit disposition, and a test runs three divergent comparisons
+without anything crashing. **The store never decides which question was being
+asked.**
+
+### THE REDUNDANT DERIVED VALUES — A FREE CHECK THAT EARNS ITS KEEP
+
+Conviction, concentration, margin, declared regime and the uncertainty flag
+are stored alongside the distribution and **recomputed on read, never trusted
+as authority**. Tests corrupt each side independently — a tampered conviction
+and a tampered distribution — and both are caught. Tolerance is **1e-9, the
+same figure `RegimeCall` already uses for sum-to-one** and deliberately not a
+new number: the quantities are of the same kind, and a second looser tolerance
+would let a corruption pass a check construction would have refused.
+
+### THE ONE LIVE HAZARD, AND HOW APPEND-ONLY ADDRESSES IT
+
+File mutability between the determinism harness's two runs: a store written
+during run 1 that run 2 could observe would make the runs differ for a reason
+having nothing to do with determinism.
+
+**Append-only closes it because the hazard needs a MUTATION, not a write.** A
+record once appended is never edited or removed, so any prefix is stable for
+all time, and two runs over one input append byte-identical records.
+**The load-bearing half is ruling 2**: the estimator never READS the store, so
+nothing in the decision path can observe what a previous run appended. A store
+that were read would reintroduce the hazard even while append-only — the two
+rulings are needed together, and neither alone suffices.
+
+**Two hazards NOT re-guarded**, per the brief's measurements: JSON float
+round-tripping is exact, and `SUPPORT_STATES` ordering is not in play because
+a stored call serialises a dict. Nothing was built against either.
+
+### **WHAT THE STORE CANNOT DO — STATED PLAINLY AND PINNED BY A TEST**
+
+**It detects that a re-run diverged. It cannot attribute the divergence.**
+Without parameter resolution, a post-refit divergence is indistinguishable
+between three causes — the refit, a code change, and a data change. The
+anti-gaming guarantee **completes at the parameter store, not here.**
+
+This **confirms R-PS-3's sequencing rather than undermining it**: the cost
+registry's protection has two components, this is the second of regime's two,
+and two components are needed for the guarantee. `Divergence` carries no
+`cause` field and no `attributed_to` field, and a test asserts their absence
+so the limit cannot be quietly overclaimed later.
+
+### THE DECLINE-STALENESS GUARD FIRED — AND THE RE-READ FOUND SOMETHING
+
+`runtime/call_store.py` arriving in the watched surface fired the guard for
+the **sixth** time. The re-read it demands was performed rather than the
+fingerprint being re-stamped.
+
+**Nothing became scoreable.** RG2-2, RG2-3 and RG2-4 all name *a real
+estimator* as their blocker, and R-PS-3's *"it is also RG2-4's blocker"* means
+the store is A prerequisite, not THE one — with a placeholder emitting
+INSUFFICIENT_HISTORY by construction there is still no prefix to have.
+
+**But one decline NARROWED, and it would have gone unnoticed.** RG1-3's
+recorded blocker was *"a builder for RG1-3 producing two successive calls with
+an order between them"* plus *"needs a record carrying a supersession and an
+order after it."* **The call store now provides exactly that second half** —
+`CallRecord` carries `supersedes`, the ledger carries append order, and
+`current_records()` resolves the two. The decline text is struck in place with
+a dated note; **the remaining blocker is the builder alone.** Narrowed, not
+removed, and not re-routed — changing a decline's route is a governance act.
+
+`VERIFIED_ON` moved to 2026-08-14 and `runtime/call_store.py` was added to
+`VERIFIED_SURFACE`, after the re-read and not instead of it.
+
+### ACT 2 SUITE
+
+**1738 → 1765 passed, 1 skipped. +27, all in the new
+`tests/test_call_store.py`.** No existing test deleted or weakened.
+
+---
+
+### CLOSE
+
+**Baseline 1717 → 1765 passed, 1 skipped; 1718 → 1766 collected. Zero red.**
+Act 1 +21, Act 2 +27, both new files.
+
+Byte-pins absolute: `family_c.py` and `family_c_rev.py` show no diff;
+`test_scenario_oracle_fidelity.py` 30 passed, unedited. No gate criterion
+moved; the register is unchanged at 180/46. No vault file edited.
+
+### WHAT THIS ENTRY DOES NOT DO
+
+- Does not extend `AlignedSeriesReplay` to JSONL — next turn, and R-TB-4 was
+  its prerequisite.
+- Does not build the parameter store, fit anything, or wire SVC-024.
+- Does not re-route RG1-3 or any other decline; the narrowing is recorded.
+- Does not propose a ruling register as a build, though the R-PS gap argues
+  for one.
+- Does not resolve the ISUS session-boundary question; it is stated as
+  unresolvable with what Apex holds.
+
+Status: **M14 BLOCKED, unchanged** — coverage, ground truth, Sharia authority.
+
+
+## Milestone 14 — addendum 62: R-GOV-1's ruling register, the JSONL replay
+## extension, and R-PS-1's parameter store
+
+Date: 2026-08-14
+**Ratified by: Hussain, 2026-08-14** — R-GOV-1; R-PS-1, R-PS-2, R-PS-3
+(re-recorded, see the correction below).
+
+Three independent builds, reported as separated acts with their own suite
+counts. Baseline: **1765 passed / 1 skipped / 1766 collected.**
+
+---
+
+# ACT 1 — R-GOV-1: THE RULING REGISTER
+
+### R-GOV-1, VERBATIM
+
+*"A machine-readable register of ratified rulings, with a conformance check
+that fails when a ruling is in force but absent from the ledger."*
+
+**GROUND, VERBATIM:** *"Three occurrences in one week — R-EST-3/5/6 (cured in
+300a2a4); R-TB-4 (mid-cure when the fit-scoping pass ran); R-PS-1/2/3 (absent
+across two sessions while three briefs were built on them — the
+parameter-store brief could name envelope fields but not their admissible
+values, because it could not read the rulings it was scoping against).
+Rulings reach the record only when a write turn is instructed to carry them;
+nothing systematically catches the gap."*
+
+### THE PATTERN, NOT THE INSTANCES
+
+**A ruling reaches the record only when a write turn is INSTRUCTED to carry
+it.** So a ruling that SHAPES work without being the work's SUBJECT falls
+through — which is why all three gaps involved rulings used as PREMISES rather
+than as deliverables. The R2 disposition check catches it only because a human
+runs it at the start of every turn, and a check that depends on remembering to
+look is precisely what is being replaced.
+
+### DESIGN (§51.3 — proposed and built)
+
+**Home: `governance/`.** Not `contracts/` (definitions without state) and not
+`runtime/` (stateful services and ledgers) — R-PS-2 draws that line and a
+ruling register is neither. `governance/` already holds `authority.py` and
+`gate_evidence.py`.
+
+**What identifies a ruling:** `ruling_id` (format-checked — a typo'd id is a
+ruling nothing can find), `ratified_on`, `ratified_by`, `text` VERBATIM, and
+`basis` (R1). A ruling without a date and a ratifier is an assertion, not a
+governance act.
+
+**What "in force" means:** ratified, and neither superseded nor withdrawn.
+
+**How the transient is expressed — and this is the design's core.**
+Ratified-and-not-yet-written is a LEGITIMATE state; a check that cannot say so
+either fires falsely on every mid-turn ruling or gets switched off, and both
+end with the check gone. So `PENDING_RECORD` exists and **the check runs in
+BOTH directions**:
+
+* IN_FORCE and ABSENT from the ledger → **fails.** The gap R-GOV-1 exists for.
+* PENDING_RECORD and PRESENT in the ledger → **fails.** The entry was written
+  and nobody promoted the status, so the register has begun lying in the
+  safe-looking direction. **Without this, `PENDING_RECORD` becomes a permanent
+  parking space** and the register decays into a list of things once intended
+  while every check stays green.
+
+A pending entry must name what OWES it, so the debt is attributable.
+
+**No clock is read to age a pending entry.** A staleness rule would need
+wall-clock time — forbidden on any checked path — and would make the verdict
+depend on when it ran. The two-way check does the work instead: the pending
+state cannot survive the ledger entry that resolves it.
+
+**The record is the source; the check reads it** — R-VOC-2's shape, with
+`test_the_register_is_never_defined_in_this_file` asserted again rather than
+trusted.
+
+### **THE REGISTER'S FIRST ACT WAS TO EXPOSE A DEFECT IN THE CURE THAT
+### PRECEDED IT**
+
+**Addendum 61 recorded R-PS-1 under the word VERBATIM while carrying a
+PARAPHRASE.** The struck text read *"…its own knowledge time, and a resolution
+rule binding it to a call's effective_at with a refusal on violation"*. The
+actual ruling requires **TWO conjuncts and says neither implies the other**:
+`fit_input_span_end <= effective_at` AND `recorded_at <= effective_at`.
+
+**A build scoped against the struck text would have implemented ONE check
+where the ruling requires TWO** — and would have admitted a set stamped June
+but fitted through August for a July call, carrying six weeks of the call's
+future. That is not a wording quibble; it is the whole of Act 3's central
+guard.
+
+Addendum 61's entry is **struck in place with a dated note**, per the
+append-only rule. The true text now lives in the register.
+
+**This is the fourth instance of the recording defect in one week, and the
+first of a NEW SHAPE**: not a ruling ABSENT, but a ruling PRESENT AND WRONG. A
+presence check cannot catch it, which is why the register stores the text
+rather than merely the id — and why `Ruling` refuses a text short enough to be
+a summary. **A length floor cannot detect a paraphrase; nothing mechanical
+can.** That limit is written into the test rather than left to be discovered.
+
+### THE CHECK, DEMONSTRATED FIRING
+
+On a real unrecorded ruling, mid-turn — R-GOV-1 itself, before this entry
+existed:
+
+    AssertionError: rulings are IN_FORCE but appear nowhere in
+    MILESTONE_LEDGER.md: ['R-GOV-1']. A ruling that binds but is unrecorded is
+    one nothing downstream can read — the parameter-store brief could name
+    envelope fields but not their admissible values for exactly this reason.
+
+### AN HONEST LIMIT, FOUND DURING THE BUILD
+
+**The check detects ABSENCE, not INADEQUACY.** A ruling id mentioned once in
+passing satisfies it as fully as one with a verbatim entry and basis — and
+this was OBSERVED, not theorised: striking addendum 61's paraphrase added the
+string "R-GOV-1" to a correction note, which turned the check green before
+R-GOV-1 had any entry of its own. A heuristic on nearby words would fire on
+correction notes and get muted. Recorded in the test's own docstring.
+
+**The register does not claim to be exhaustive** — 5 entries against ~34
+ruling ids in the ledger — and a test asserts the gap so nobody reads it as
+the full record.
+
+### ACT 1 SUITE
+
+**1765 → 1784 passed, 1 skipped. +19**, all in
+`tests/test_ruling_register_conformance.py`.
+
+---
+
+# ACT 2 — THE JSONL REPLAY EXTENSION
+
+**R-TB-4 was the stated prerequisite and it held.** Without it, extending the
+adapter would have converted a documented, pinned finding — every Binance
+series ends on a bar that had not closed — into a silent data defect, because
+the replay path would have begun consuming the in-progress bar.
+
+**An extension, not a build**, and the margin was wider than the provenance
+one: `__init__` already called `load_and_verify`; `ReplayMarketEvent` is
+format-agnostic; `AlignedSeriesReplay` consumes only floats and the dataclass.
+The CSV assumption was confined to `iter_market_events`.
+
+**THE COERCION IS REUSED, NOT REIMPLEMENTED.** `_timestamp_seconds` and
+`_iter_rows` are imported from `series/provenance.py` — a second ISO→epoch
+conversion would be R-002's shape in the timestamp layer. Asserted
+STRUCTURALLY (`adapter._timestamp_seconds is provenance._timestamp_seconds`)
+and by source inspection (`"fromisoformat" not in` the method's source), so
+the two cannot drift.
+
+**The two inherited refusals, with sharper reasons here than in provenance:**
+
+* **A naive datetime is refused, not assumed UTC.** In provenance the offset
+  is invisible because it shifts every bar EQUALLY. Here it is worse and
+  concrete: `bar_close_time` ADDS the interval to the stamp, so every close
+  would be wrong by that offset and **R-TB-3's visibility rule would admit
+  bars that had not closed**.
+* **A malformed line is refused, not skipped.** In provenance a skipped line
+  becomes a gap attributed to the market. Here **skipping changes WHICH BARS
+  ARE VISIBLE at `t`**, so alignment would produce decision moments that never
+  existed.
+
+**The naming, addressed rather than excused.** The parameter is now
+`data_path`; `csv_path` is retained as an accepted alias (keyword and
+attribute) because callers pass it by name across the estate and a silent
+breakage would be a worse defect than the wrong name. Passing both or neither
+is refused rather than resolved by precedence. The "CSV file not found"
+message now reads "bar file not found". **The CLASS name is unchanged and
+recorded as a known misnomer**: renaming `CSVReplayAdapter` touches every call
+site and every test naming it, which is a rename with no governance content.
+
+**The two-paths-to-close hazard does not exist in this format**, and the
+reason is worth recording: `save_bars` writes six fields and no close time,
+and the second path was discarded UPSTREAM in `binance_adapter` (`row[6]`
+dropped at fetch). **So the hazard lives at RE-FETCH, not at read** — a
+re-fetch mapping `row[6]` would produce a byte-plausible file that passes the
+spacing check unchanged and is shifted by one whole interval.
+
+**Demonstrated on real data:** BTC 1d → 1237 events (1 of 1238 excluded); BTC
+4h → 7426 (1 of 7427 excluded); the matched pair aligned under R-TB-3 →
+**7421 decision moments**, with a test asserting no visible bar closes after
+its decision moment across the whole real series, and that no excluded bar
+ever appears in a visible window.
+
+### ACT 2 SUITE
+
+**1784 → 1795 passed, 1 skipped. +11**, all in
+`tests/test_jsonl_replay_path.py`. **No existing test was edited** — the
+extension and the rename passed the suite unchanged.
+
+---
+
+# ACT 3 — THE PARAMETER STORE
+
+`adaptive_apex/runtime/parameter_store.py`, per R-PS-2.
+
+### WHY §29's PRECEDENT SUPPLIES ONE TIME AND NOT THE OTHER
+
+`CostSchedule.covers(as_of, known_by)` carries a single knowledge axis because
+**a cost schedule is OBSERVED** — the venue changed its fee, we learned of it,
+and the only question is whether we knew yet. **A parameter set is INFERRED**,
+from a span of data, which adds a second axis the precedent has no analogue
+for. A set can be honestly recorded in June and still carry August's data if
+it was fitted later and back-stamped: the knowledge check passes, the data
+lookahead is total.
+
+**Demonstrated on the constructed case, which is the ruling's own example:**
+
+    set stamped 2026-06-01, fitted through 2026-08-14
+      selection conjunct (recorded_at <= effective_at) : True   <- a
+                                    knowledge-time-only check PASSES
+      data      conjunct (fit_span_end <= effective_at): False  <- and this
+                                    is what catches it
+    REFUSED: no parameter set covers 2026-07-01. DATA LOOKAHEAD blocked
+    ['regime_hmm@fit-june-stamped']: their fit_input_span_end is after the
+    moment the call describes, so they were fitted on data the call cannot
+    have seen.
+
+The mirror case is tested too — fitted through June, not recorded until August
+— so "neither implies the other" is shown in BOTH directions rather than
+asserted once.
+
+### TWO BREAKS FROM THE PRECEDENT, WRITTEN INTO THE SPEC
+
+**1. `effective_from` IS A CHOICE, NOT A FACT.** For a schedule it is when the
+venue changed its fee — an event. Here it is **when we decided to deploy**, a
+governance act. So `effective_from_decided_by` is REQUIRED: a date nobody owns
+is a date nobody can question. `effective_from_decision_basis` records why.
+
+**2. `stated_gaps` IS MORE LOAD-BEARING HERE.** A schedule's gaps qualify a
+price; **a fit's gaps qualify every call the parameters ever produce**, and
+they travel with the parameters or they are lost. `BTC_ETH_EFFECTIVE_
+INSTRUMENTS_GAP` is provided as a constant so it is quoted rather than
+re-typed, and it states WHERE it binds: ~1.1 effective instruments at ρ̄ =
+0.814 against §46's minimum of 2, binding only where the output is offered as
+STRATEGY EVIDENCE, not binding conformance grading, closable only with a
+non-crypto instrument.
+
+### THE FOUR FIELDS WITH NO CostSchedule ANALOGUE
+
+Because a schedule is observed and a parameter set is inferred, **the
+inference itself must be recorded**:
+
+* `fit_input_span_end` — R-PS-1's first conjunct; nothing else supplies it.
+* `state_count_diagnostic` — R-EST-3's PER-CRITERION outcome. All four
+  criteria, each with its VALUE and its VERDICT, and `selected` is CHECKED
+  against them: three states while any conjunct failed is REFUSED. Recording
+  only "two states" makes the selection unre-examinable, and "failed on
+  information criteria" versus "failed on state occupancy" imply different
+  next steps.
+* `window_depth_bars` — R-EST-5's depth, in BARS, floored at 250
+  (Basel/FRTB-anchored) so each timeframe derives its own duration.
+* `rng_seed` — REQUIRED, not optional. A parameter set is reproducible only if
+  its seed is, and **"there was no randomness" is itself a claim** — record it
+  as seed 0 rather than omitting the field.
+
+Identity is `family@instance`, because `model_version` names a MODEL and two
+refits of one version would otherwise be indistinguishable.
+
+### RESOLUTION POSTURE
+
+Injected at construction, resolved per call. **On a call no set covers:
+RAISE**, per `CostScheduleAbsent` — and specifically NOT a flat distribution
+with `INSUFFICIENT_HISTORY`, which is about DATA DEPTH and would state one
+fault under another's name. That error class is already refused by
+`contracts/regime.py` when it rejects MIXED_OR_UNCERTAIN as a support member,
+and the refusal message names the disclaimer explicitly.
+
+Ambiguity raises with no tie-break: two fitted instances may differ in every
+parameter. The refusal distinguishes FOUR reasons — absent family, outside the
+deploy interval, data lookahead, selection lookahead — because "no parameters"
+and "parameters that would be lookahead" call for different responses.
+
+### **WHAT COMPLETES HERE, AND WHAT DOES NOT**
+
+The call store detects that a re-run diverged but **cannot attribute** it: a
+post-refit divergence is indistinguishable between the refit, a code change
+and a data change.
+
+**NOW ENFORCEABLE THAT WAS NOT:** with a parameter set identity recorded on
+the call, an **UNCHANGED identity RULES THE REFIT OUT** — the attribution the
+call store alone could not make. `CallRecord.parameter_set_id` already exists
+for it, and a test exercises the two stores together.
+
+**STILL NOT ENFORCEABLE, STATED PLAINLY:** code changes and data changes
+remain indistinguishable FROM EACH OTHER. Ruling the refit out narrows three
+causes to two; it does not identify which. Closing that needs the code version
+and the input digest on the record, and **neither is ruled**. The anti-gaming
+guarantee is now two-thirds attributable rather than complete, and saying
+otherwise would overclaim.
+
+### A SECOND GAP MOVED, AND THE DISTINCTION MATTERS
+
+The staleness guard fired on `runtime/parameter_store.py` (seventh firing) and
+the re-read it demands was performed. **Nothing became scoreable** — no
+decline names parameters. But addendum 53's FILTERED parameter-side gap named
+**four things it did not have**, and **all four now exist**: identity
+(`full_id`), knowledge time (`recorded_at`), a resolution rule (`covers`), and
+a refusal (`ParameterSetAbsent`).
+
+**The gap is still OPEN, and the reason is wiring, not absence.**
+`RegimeAssess` resolves no parameter set and `RegimeCall` carries no parameter
+identity, so nothing there can yet tell whether the parameters postdate the
+call. `regime_assess.py`'s docstring is amended in place with a dated note
+saying exactly this, because **"the mechanism does not exist" and "the
+mechanism exists and is not connected" call for different next steps**, and
+only the second is now true. The seam's overclaim guard still passes,
+correctly — `RegimeCall` is unchanged.
+
+### ACT 3 SUITE
+
+**1795 → 1816 passed, 1 skipped. +21**, all in
+`tests/test_parameter_store.py`.
+
+---
+
+### CLOSE
+
+**1765 → 1816 passed, 1 skipped; 1766 → 1817 collected. Zero red.**
+Act 1 +19, Act 2 +11, Act 3 +21 — three new test files, no existing test
+deleted or weakened.
+
+Byte-pins absolute: `family_c.py` and `family_c_rev.py` show no diff;
+`test_scenario_oracle_fidelity.py` 30 passed, unedited. No gate criterion
+moved; the register is unchanged at 180/46. No vault file edited.
+
+### WHAT THIS ENTRY DOES NOT DO
+
+- Does not fit anything, choose a library, or run a probe — the probe act
+  heads the next turn.
+- Does not wire the parameter store into SVC-024, which is what would close
+  the FILTERED parameter-side gap.
+- Does not rename `CSVReplayAdapter` the class; recorded as a known misnomer.
+- Does not backfill the register with the estate's ~34 historical rulings; it
+  is seeded with the five R-GOV-1's ground names and says so.
+- Does not regenerate `00-section-backlinks.md`.
+
+Status: **M14 BLOCKED, unchanged** — coverage, ground truth, Sharia authority.

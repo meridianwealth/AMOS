@@ -151,7 +151,7 @@ def surface() -> tuple:
 #:     capability landed; the questions it will answer are being
 #:     rewritten. Recorded here so a later reader does not read the
 #:     unchanged decline counts as an oversight.
-VERIFIED_ON = "2026-08-13"
+VERIFIED_ON = "2026-08-14"
 VERIFIED_SURFACE = (
     "execution/cost_model.py",
     "execution/cost_registry.py",
@@ -165,6 +165,7 @@ VERIFIED_SURFACE = (
     "execution/live_order_router.py",
     "runtime/ambiguity.py",
     "runtime/attribution.py",
+    "runtime/call_store.py",
     "runtime/candidate_values.py",
     "runtime/capital_state.py",
     "runtime/component_health.py",
@@ -194,6 +195,7 @@ VERIFIED_SURFACE = (
     "runtime/paper_live_runner.py",
     "runtime/paper_portfolio.py",
     "runtime/paper_simulator.py",
+    "runtime/parameter_store.py",
     "runtime/partial_position.py",
     "runtime/pause_state.py",
     "runtime/pipeline.py",

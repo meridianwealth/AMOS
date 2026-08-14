@@ -39,12 +39,26 @@ def write_provenance(csv_path,
                      timestamp_unit: str = "seconds",
                      timestamp_convention: str = "close",
                      series_id: str = "FIXTURE",
+                     trusted_bars: int | None = None,
                      source: str = "test fixture, generated in-test") -> Path:
-    """Write the sidecar for `csv_path` and return its path."""
+    """Write the sidecar for `csv_path` and return its path.
+
+    R-TB-4's `trusted_bars` is COUNTED from the file rather than defaulted:
+    the generators here emit only CLOSED bars, so "every bar is complete" is a
+    true declaration about synthetic data and not an assumption standing in
+    for one. Pass `trusted_bars` explicitly to write a fixture with a
+    deliberately incomplete tail.
+    """
     p = Path(csv_path)
+    if trusted_bars is None:
+        text = p.read_text(encoding="utf-8-sig") if p.exists() else ""
+        rows = [ln for ln in text.splitlines() if ln.strip()]
+        # CSV carries a header row; JSONL does not.
+        trusted_bars = max(0, len(rows) - (1 if p.suffix.lower() == ".csv" else 0))
     sidecar = p.with_name(p.name + ".provenance.json")
     sidecar.write_text(json.dumps({
-        "schema_version": 1,
+        "schema_version": 2,
+        "trusted_bars": trusted_bars,
         "series_id": series_id,
         "bar_interval_seconds": bar_interval_seconds,
         "timestamp_unit": timestamp_unit,

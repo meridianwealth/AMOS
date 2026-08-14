@@ -287,9 +287,29 @@ answer will under-report and will report referenced sections as orphans.
 
 If the tool errors, say so and stop. Do not fall back to Grep silently.
 
-Context: 784 §-reference edges vs ~204 [[wikilinks]]. The wikilink graph is
-not the dependency graph. §43 resolves to S43-governance-gates (canonical);
-S43-G1-redefinition-and-G1-CERT is a companion note.
+Context: ~~784 §-reference edges vs ~204 [[wikilinks]].~~ The §-reference
+graph is several times larger than the wikilink graph, and **the wikilink
+graph is not the dependency graph.** For the current sizes, run the same tool
+with `report` in place of `backlinks <N>` — the figures are deliberately not
+written down here. §43 resolves to
+S43-governance-gates (canonical); S43-G1-redefinition-and-G1-CERT is a
+companion note.
+
+*(The struck figure was corrected 2026-08-14 under R-TOOL-2. It was wrong
+twice over: it was measured by a parser that could not see architecture
+bodies — R-TOOL-1's defect, addendum 59 — and it had drifted besides. On the
+day it was struck the tool reported 1007 edges against the stated 784. It is
+replaced by a property and a pointer rather than a fresh number, on this
+file's own rules: **"Counts... have been removed and replaced by pointers
+naming the question each answers"**, and the Earned-state bar's criterion 5 —
+state may stay only where it is load-bearing for a decision someone makes
+without reading further. Nobody decides anything on 784 versus 1007; the
+sentence's whole job is the RELATIONSHIP, which no longer needs a number to
+carry it. Why it survived the restructure: `test_claude_md_makes_no_stale_
+claims.py`'s bare-count check matches counted nouns, and "edges" was not one
+of them — the identical miss as "The 176 scenarios by domain", which was also
+found by reading rather than by the check. "edges" and its siblings are now in
+that list.)*
 
 
 

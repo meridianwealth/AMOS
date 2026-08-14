@@ -225,7 +225,17 @@ def test_b_every_line_citation_resolves_to_a_real_line():
 # rates, the cost table's own contents — and a check that cries wolf gets
 # muted, which is worse than a narrow one. The list stays targeted and grows
 # only when something gets through.
-COUNTED_NOUNS = r"(?:tests?|scenarios?|domains?)"
+#
+# "edges?"/"references?"/"wikilinks?"/"backlinks?" were added 2026-08-14 under
+# R-TOOL-2, after "784 §-reference edges vs ~204 [[wikilinks]]" was found in
+# the vault-cross-reference section. THE THIRD INSTANCE OF ONE PATTERN: a
+# bare count sitting next to a noun this list did not cover, found by reading
+# the file rather than by any check here — exactly as "176 scenarios" was.
+# The figure was doubly wrong: measured by a parser that could not see
+# architecture bodies (R-TOOL-1), and drifted besides — 784 stated against
+# 1007 actual on the day it was struck.
+COUNTED_NOUNS = (r"(?:tests?|scenarios?|domains?|edges?|references?"
+                 r"|wikilinks?|backlinks?)")
 
 
 def test_c_no_bare_count_is_stated():
@@ -301,6 +311,10 @@ KNOWN_HISTORICAL_FAILURES = [
     # Not one of the original four. Found 2026-08-05 by reading the file whole,
     # after six error investigations and one passing test had all missed it.
     ("the 176 scenarios count", "| The 176 scenarios by domain | `02-scenarios/` |"),
+    # The THIRD instance of the same pattern, found 2026-08-14 the same way —
+    # by reading, not by a check. Doubly wrong: measured by a parser that
+    # could not see architecture bodies (R-TOOL-1), and drifted besides.
+    ("the 784 edge count", "Context: 784 §-reference edges vs ~204 [[wikilinks]]."),
 ]
 
 # Ordinary prose containing numbers, which must NOT fire. Without these the
@@ -316,6 +330,13 @@ MUST_NOT_FIRE = [
     # DIRECTORY NAME in the pointer row it had just been written to protect.
     ("a directory name that looks like a count",
      "| Which scenarios exist, by domain | vault `02-scenarios/` |"),
+    # Added with the R-TOOL-2 noun widening: prose that NAMES the graph
+    # without counting it is the replacement text itself, and it must stay
+    # silent or the correction would fire the check written to protect it.
+    ("the graph described without a count",
+     "The §-reference graph is several times larger than the wikilink graph."),
+    ("a year near the word references",
+     "Ratified 2026-08-14; cross-references are provable as graph edges."),
 ]
 
 

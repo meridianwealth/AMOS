@@ -1,10 +1,14 @@
 from __future__ import annotations
 
-import csv
 from pathlib import Path
 from dataclasses import dataclass
 
-from adaptive_apex.series.provenance import load_and_verify
+from adaptive_apex.series.provenance import (
+    TailExclusion,
+    _iter_rows,
+    _timestamp_seconds,
+    load_and_verify,
+)
 
 
 @dataclass
@@ -22,9 +26,10 @@ class ReplayMarketEvent:
 
 class CSVReplayAdapter:
     """
-    Reads historical OHLCV bars from CSV and emits one market event at a time.
+    Reads historical OHLCV bars — **CSV or JSONL** — and emits one market
+    event at a time.
 
-    Expected CSV columns:
+    Expected fields:
     ts, open, high, low, close, volume
 
     Optional columns:
@@ -55,19 +60,47 @@ class CSVReplayAdapter:
 
     def __init__(
         self,
-        csv_path: str,
+        data_path: str | None = None,
         symbol: str | None = None,
         venue: str | None = None,
+        *,
+        csv_path: str | None = None,
     ):
-        self.csv_path = Path(csv_path)
+        """`data_path` is a CSV **or** a JSONL bar file.
 
-        if not self.csv_path.exists():
-            raise FileNotFoundError(f"CSV file not found: {self.csv_path}")
+        THE PARAMETER WAS RENAMED, AND THE OLD NAME STILL WORKS. `csv_path`
+        was accurate when the class read one format and became a lie when it
+        read two — "a class named for one format reading two is a lie the
+        next reader inherits". The keyword is retained because callers pass
+        it by name across the estate and a silent breakage would be a worse
+        defect than the wrong name; it is not deprecated by comment alone,
+        it is simply an accepted alias.
+
+        The CLASS name is unchanged. Renaming `CSVReplayAdapter` would touch
+        every call site and every test that names it, which is a rename with
+        no governance content — recorded as a known misnomer rather than
+        performed here.
+        """
+        if (data_path is None) == (csv_path is None):
+            raise TypeError(
+                "pass exactly one of `data_path` (preferred) or `csv_path` "
+                "(the retained alias). Passing both leaves it ambiguous which "
+                "file was meant, and passing neither names no file at all.")
+        self.data_path = Path(data_path if data_path is not None else csv_path)
+
+        if not self.data_path.exists():
+            raise FileNotFoundError(f"bar file not found: {self.data_path}")
 
         # Raises ProvenanceAbsent / ProvenanceMalformed / ResolutionMismatch /
         # ResolutionUnverifiable. Every one of them is a refusal to replay a
         # file that cannot say what it is.
-        self.provenance, self.verification = load_and_verify(self.csv_path)
+        self.provenance, self.verification = load_and_verify(self.data_path)
+
+        # R-TB-4. Set on the first pass through the file; None until then,
+        # because the exclusion is a fact about the data and this adapter has
+        # not read the data yet. `None` and "nothing excluded" are different
+        # states and are not collapsed into one.
+        self.exclusion = None
 
         # The sidecar declares the instrument; explicit arguments still win,
         # because a caller may legitimately replay one venue's bars priced
@@ -75,6 +108,11 @@ class CSVReplayAdapter:
         # a silent one.
         self.symbol = symbol or self.provenance.symbol
         self.venue = venue or self.provenance.venue
+
+    @property
+    def csv_path(self) -> Path:
+        """The retained alias, as an attribute. Same file, older name."""
+        return self.data_path
 
     @property
     def resolution(self) -> str:
@@ -87,46 +125,57 @@ class CSVReplayAdapter:
         return self.provenance.field_suffix
 
     def iter_market_events(self):
-        # utf-8-sig handles BOM issues from Windows/PowerShell
-        with self.csv_path.open("r", encoding="utf-8-sig", newline="") as f:
-            reader = csv.DictReader(f)
+        """Yield ONLY the bars the series declares complete (R-TB-4).
 
-            required = {"ts", "open", "high", "low", "close", "volume"}
+        The incomplete tail is refused, not passed on for a downstream caller
+        to notice: under R-TB-3 a bar still open at `t` does not exist for a
+        decision at `t`, and here it was open at the moment the FILE was
+        written — the same rule at the other end of the pipeline.
 
-            # Clean header names (strip whitespace)
-            fieldnames = {
-                str(name).strip()
-                for name in (reader.fieldnames or [])
-            }
-
-            missing = required - fieldnames
-
+        **The exclusion is recorded on `self.exclusion`, not merely applied.**
+        R-TB-4 requires it be visible, on the ground that a consumer silently
+        dropping a bar is only marginally better than one silently using it.
+        """
+        required = {"ts", "open", "high", "low", "close", "volume"}
+        emitted = total = 0
+        for row in _iter_rows(self.data_path):
+            missing = required - set(row)
             if missing:
                 raise RuntimeError(
-                    f"CSV missing required columns: {sorted(missing)}. "
-                    f"Found columns: {sorted(fieldnames)}"
-                )
+                    f"{self.data_path.suffix.lstrip('.').upper() or 'file'} "
+                    f"missing required columns: {sorted(missing)}. "
+                    f"Found columns: {sorted(row)}")
 
-            for row in reader:
-                # Clean row keys
-                row = {
-                    str(k).strip(): v
-                    for k, v in row.items()
-                }
+            symbol = row.get("symbol") or self.symbol
+            venue = row.get("venue") or self.venue
 
-                symbol = row.get("symbol") or self.symbol
-                venue = row.get("venue") or self.venue
+            close = float(row["close"])
 
-                close = float(row["close"])
+            total += 1
+            if emitted >= self.provenance.trusted_bars:
+                # Beyond the trusted prefix. Counted, then dropped.
+                continue
+            emitted += 1
 
-                yield ReplayMarketEvent(
-                    symbol=symbol,
-                    venue=venue,
-                    ts=float(row["ts"]),
-                    open=float(row["open"]),
-                    high=float(row["high"]),
-                    low=float(row["low"]),
-                    close=close,
-                    volume=float(row["volume"]),
-                    price=close,
-                )
+            yield ReplayMarketEvent(
+                symbol=symbol,
+                venue=venue,
+                # THE ONE FORMAT MISMATCH, AND IT IS NOT REIMPLEMENTED HERE.
+                # CSV carries epoch seconds; JSONL carries ISO-8601. The
+                # coercion — with its naive-datetime refusal — already exists
+                # in `series/provenance.py` and is REUSED. A second ISO->epoch
+                # conversion would be R-002's shape in the timestamp layer:
+                # two implementations of one fact, free to drift.
+                ts=_timestamp_seconds(row["ts"], self.data_path),
+                open=float(row["open"]),
+                high=float(row["high"]),
+                low=float(row["low"]),
+                close=close,
+                volume=float(row["volume"]),
+                price=close,
+            )
+
+        self.exclusion = TailExclusion(
+            series_id=self.provenance.series_id,
+            bars_present=total, bars_trusted=emitted,
+            reason="declared incomplete by the series' own sidecar (R-TB-4)")

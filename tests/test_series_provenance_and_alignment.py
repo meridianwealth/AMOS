@@ -139,7 +139,12 @@ def _prov(**kw) -> SeriesProvenance:
     base = dict(series_id="T", bar_interval_seconds=86400,
                 timestamp_unit="seconds", timestamp_convention="close",
                 interval_declared_by="VENDOR_DOCUMENTED", symbol="X",
-                venue="v", source="s")
+                venue="v", source="s",
+                # R-TB-4: required, no default. These helpers construct
+                # provenance for SPACING tests, which see every bar by
+                # design, so the value is immaterial to them — but it must
+                # still be stated, which is the field working as intended.
+                trusted_bars=0)
     base.update(kw)
     return SeriesProvenance(**base)
 
