@@ -26,7 +26,22 @@ def _rows(spec):
     return out
 
 
-def _suite(n_families=19, fails_in_first=0):
+def _suite(n_families=19, fails_in_first=0, n_scenarios=None):
+    """Build a synthetic suite.
+
+    `n_scenarios` added 2026-08-14: the post-ceremony register is NOT four per
+    family (retirements leave short families), so a helper that can only build
+    multiples of four cannot express it. Families are filled four-at-a-time and
+    the last one is short, which is the shape a retirement actually produces.
+    """
+    if n_scenarios is not None:
+        spec, remaining, f = {}, n_scenarios, 0
+        while remaining > 0:
+            take = min(4, remaining)
+            spec[f"X{f}"] = [True] * take
+            remaining -= take
+            f += 1
+        return _rows(spec)
     spec = {}
     for f in range(n_families):
         verdicts = [True] * 4
@@ -50,11 +65,41 @@ def test_effective_n_is_computed_on_the_planning_basis():
     assert round(g.effective_n, 4) == round(len(rows) / 2.2, 4)
 
 
-def test_the_full_register_would_clear_the_floor_exactly():
-    g = evaluate_apex_gate(_suite(n_families=44),
+def test_the_full_register_clears_the_floor_with_margin():
+    """RECOMPUTED 2026-08-14 under R-REG-2 — a ruled recomputation, not a
+    criterion drifting.
+
+    ~~44 families / 176 scenarios / effective == MIN_EFFECTIVE_N exactly~~
+
+    The arithmetic, shown so the next reader sees a deliberate figure rather
+    than an inherited one:
+
+        register        180 scenarios in 46 families   (ARCH-06 §46.3, amended)
+        design effect   2.2000                          (§46.2, unchanged)
+        effective       180 / 2.2000 = 81.82
+        floor           80                              (§46.2, UNCHANGED)
+        margin          81.82 - 80 = 1.82
+
+    **The floor did not move.** R-REG-2: it is a ratified adequacy criterion,
+    independent of register size, and it does not track the register. What
+    moved is the register, and therefore what the register YIELDS.
+
+    The assertion changes from EXACT EQUALITY to CLEARANCE WITH MARGIN, and
+    that is the substantive half of the recomputation: the old form pinned the
+    register to the precise size that cleared the floor and nothing else, so
+    any change at all broke it. Margin is the point — 1.36 of headroom against
+    a future removal re-breaching the floor.
+
+    Note `n_families=46` yields 184 under this helper's four-per-family
+    construction, not 180; the register's post-ceremony families are not all
+    of size four. The helper is therefore given the scenario count directly.
+    """
+    g = evaluate_apex_gate(_suite(n_scenarios=180),
                            rng=np.random.default_rng(SEED))
-    assert g.nominal_n == 176
-    assert round(g.effective_n, 6) == float(MIN_EFFECTIVE_N)
+    assert g.nominal_n == 180
+    assert round(g.effective_n, 2) == 81.82
+    assert g.effective_n > float(MIN_EFFECTIVE_N)
+    assert round(g.effective_n - float(MIN_EFFECTIVE_N), 2) == 1.82
     assert not any("effective N" in r for r in g.reasons)
 
 

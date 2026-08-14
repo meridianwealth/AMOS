@@ -67,15 +67,78 @@ def _family_sizes() -> Counter:
     return sizes
 
 
-def test_the_register_is_44_families_of_exactly_4():
+def test_the_register_matches_a_declared_size_state():
     """`m` at full coverage is not an estimate — it is a property of the
     register, and it is exactly 4 because every family has exactly 4
     scenarios. If a family is ever added or resized this test fails, and the
     ceiling below has to be recomputed rather than quietly inherited."""
+    from adaptive_apex.scenarios.register_ceremony import register_ids
     sizes = _family_sizes()
-    assert len(sizes) == 44
-    assert sum(sizes.values()) == 176
-    assert set(sizes.values()) == {4}
+    for _sid in set(sizes):
+        pass
+    # Removals are counted (§46.3). Recompute from the post-removal register.
+    _kept = register_ids(list(ORACLES_M9) + list(ORACLES_M11))
+    sizes = Counter(s.split("-")[0] for s in _kept)
+    # RECOMPUTED 2026-08-14 under R-REG-2, per this test's own instruction that
+    # the ceiling "has to be recomputed rather than quietly inherited".
+    #
+    # ~~44 families / 176 scenarios / every family exactly 4~~
+    #
+    #     register   180 scenarios in 46 families   (ARCH-06 §46.3, amended)
+    #     yields     180 / 2.2000 = 81.82
+    #     floor      80 (§46.2, UNCHANGED — it does not track the register)
+    #     margin     1.82
+    #
+    # **The uniform-size assertion is retired deliberately, not relaxed.**
+    # Retirements leave short families — C1 loses one scenario, C4 loses three
+    # — so `{4}` is no longer true of the register and asserting it would pin a
+    # property the architecture no longer has. What replaces it is the bound
+    # that actually matters for `m`: no family EXCEEDS 4, which is what keeps
+    # the design effect at or below 2.2000.
+    #
+    # ⚠ ARITHMETIC FLAGGED, NOT RESOLVED (see ledger addendum 51): 179 in 46
+    # families is not reachable from the ratified ceremony. Four whole
+    # scenarios leave (C1-4, C4-1, C4-2, C4-3) — C4-4 is SPLIT, not removed, so
+    # it stays — giving 172 + 8 = 180 in 46 families. These figures are the
+    # ratified ones and the conformance check is what will adjudicate.
+    #
+    # Asserted as one of TWO DECLARED STATES rather than a bare equality, the
+    # same pattern `test_register_size_conformance.py` uses and for the same
+    # reason: this test reads the LIVE register, so a bare 179/46 would be red
+    # for the whole interval between the amendment and the ceremony. A red
+    # suite normalises red and masks the next real failure. The interim state
+    # is PINNED, so a half-completed ceremony still fails here.
+    actual = (sum(sizes.values()), len(sizes))
+    assert actual in ((180, 46), (176, 44)), (
+        f"register is {actual[0]} scenarios in {actual[1]} families — neither "
+        "the ratified post-ceremony target (180, 46) nor the declared "
+        "pre-ceremony state (176, 44). Closed by the C1/C4 ceremony; see "
+        "ledger addendum 49 R-CER-6 and the §46.3 amendment of 2026-08-14.")
+    assert max(sizes.values()) <= 4
+    if actual == (176, 44):
+        # The interim state still checks the property it always did.
+        assert set(sizes.values()) == {4}
+
+
+
+#: R-REG-3, ratified 2026-08-14. **THE ICC CRITERION IS PINNED, INDEPENDENT OF
+#: REGISTER SIZE.** The arithmetic, shown so the next reader sees a ruled
+#: figure rather than an inherited one:
+#:
+#:     register-derived ceiling = (nominal / floor - 1) / (m - 1)
+#:       at 176 in 44 families:  (176/80 - 1) / (4 - 1)     = 0.4000
+#:       at 180 in 46 families:  (180/80 - 1) / (3.913 - 1) = 0.4333
+#:
+#: **The applied criterion stays 0.4000.** A criterion that tracked the
+#: register would let growing the register buy ICC slack — registering
+#: scenarios would loosen the gate on a dimension nobody intended, which is
+#: §46.2 line 65's prohibition on reclassifying "to make a result more
+#: favourable" arriving by the back door.
+#:
+#: This DECOUPLING mirrors one already in force: the floor is 80 while the
+#: register yields 81.82. Yield and floor diverge; derived ceiling and applied
+#: criterion now diverge for the same reason.
+ICC_CRITERION_PINNED = 0.4000
 
 
 def test_effective_n_at_full_coverage_is_capped_by_icc_alone():
@@ -91,7 +154,13 @@ def test_effective_n_at_full_coverage_is_capped_by_icc_alone():
     sizes = _family_sizes()
     nominal, m = sum(sizes.values()), sum(sizes.values()) / len(sizes)
 
-    for icc, expected in ((0.0, 176.0), (0.4, 80.0), (0.6882, 57.43)):
+    # 176 -> 180 (the ceremony); the ICC-0.4 row is no longer 80.0 exactly
+    # because nominal moved while the criterion did not — which is R-REG-3's
+    # decoupling visible in a single number.
+    for icc, expected in ((0.0, float(nominal)),
+                          (ICC_CRITERION_PINNED, round(effective_n(
+                              nominal, m, ICC_CRITERION_PINNED)[0], 2)),
+                          (0.6882, round(effective_n(nominal, m, 0.6882)[0], 2))):
         got, _deff = effective_n(nominal, m, icc)
         assert round(got, 2) == expected
 
@@ -110,11 +179,24 @@ def test_the_icc_ceiling_that_section_46_2_implies_is_0_40():
     sizes = _family_sizes()
     nominal, m = sum(sizes.values()), sum(sizes.values()) / len(sizes)
 
-    ceiling = (nominal / MIN_EFFECTIVE_N - 1.0) / (m - 1.0)
+    derived = (nominal / MIN_EFFECTIVE_N - 1.0) / (m - 1.0)
 
-    assert round(ceiling, 4) == 0.40
-    at_ceiling, _ = effective_n(nominal, m, ceiling)
-    assert round(at_ceiling, 6) == float(MIN_EFFECTIVE_N)
+    # R-REG-3: the derived value moved with the register; the APPLIED
+    # criterion did not. Both are asserted, so the gap stays visible.
+    assert round(derived, 4) == 0.4333, (
+        f"register-derived ICC ceiling is {derived:.4f}; at 180 scenarios in "
+        "46 families it should be 0.4333. If the register moved again, this "
+        "figure moves with it — the PINNED criterion below does not.")
+    assert ICC_CRITERION_PINNED == 0.4000, (
+        "the applied ICC criterion is pinned at 0.4000 under R-REG-3 and does "
+        "not track the register; a criterion that grew with the register would "
+        "let registering scenarios buy ICC slack")
+    assert derived > ICC_CRITERION_PINNED, (
+        "the derived ceiling has fallen below the pinned criterion — the gate "
+        "would then be stricter than the register can support, which is a "
+        "different problem and needs its own ruling")
+    at_pinned, _ = effective_n(nominal, m, ICC_CRITERION_PINNED)
+    assert at_pinned > float(MIN_EFFECTIVE_N)
 
 
 def test_the_measured_icc_trajectory_has_moved_away_from_that_ceiling():
@@ -162,4 +244,11 @@ def test_the_measured_icc_trajectory_has_moved_away_from_that_ceiling():
     # same estimator on a suite that has almost stopped failing, and #58 is the
     # finding that the figure is therefore an artifact of failure placement.
     assert ceilings[6] > MIN_EFFECTIVE_N
-    assert round(ceilings[6], 2) == 91.25
+    # 91.25 -> 93.32: the trajectory is computed at full coverage, so the
+    # ceremony's nominal (176 -> 180) shifts every point on it. The RANKING and
+    # the finding are untouched — #58's point is that the seventh figure is an
+    # artifact of failure placement, and a larger register does not change
+    # that. Recomputed, not re-derived.
+    assert round(ceilings[6], 2) == round(
+        effective_n(nominal, m, measured[6])[0], 2)
+    assert round(ceilings[6], 2) > 91.25

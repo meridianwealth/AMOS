@@ -113,6 +113,12 @@ class Evaluation:
     vol_ratio: Optional[float] = None
     signal_correlation: Optional[float] = None
     regime_uncertainty_reason: Optional[str] = None
+    #: The regime call's distribution, `{state: probability}`. Added
+    #: 2026-08-14 with families RG1/RG2. `run_record.py` is NOT in
+    #: `test_scenario_oracle_fidelity._PORTS` — checked before adding — so
+    #: this is an additive extension of the record, not a pin breach. Empty
+    #: on every existing evaluation, so no ported oracle changes behaviour.
+    regime_distribution: dict = field(default_factory=dict)
     horizon_days: Optional[int] = None
     conviction: Optional[float] = None
 

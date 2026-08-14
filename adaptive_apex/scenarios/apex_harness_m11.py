@@ -83,6 +83,7 @@ from adaptive_apex.scenarios.family_c import FAMILIES_C
 from adaptive_apex.scenarios.family_c_rev import REVISED_C
 from adaptive_apex.scenarios.family_d import FAMILIES_D
 from adaptive_apex.scenarios.family_g import FAMILIES_G
+from adaptive_apex.scenarios.family_regime import FAMILIES_REGIME
 from adaptive_apex.scenarios.family_hjk import FAMILIES_HJK
 from adaptive_apex.scenarios.run_record import Decision, OracleResult, RunRecord
 
@@ -102,7 +103,7 @@ def _build_oracles() -> dict:
     for spec, oracle in FAMILY_A1:                       # a LIST, not a dict
         out[spec["id"]] = (spec["family"], oracle)
     for fams in (FAMILIES_A2_A6, FAMILIES_B, FAMILIES_C, FAMILIES_D,
-                 FAMILIES_G, FAMILIES_HJK):
+                 FAMILIES_G, FAMILIES_HJK, FAMILIES_REGIME):
         for fam, entries in fams.items():
             for spec, oracle in entries:
                 out[spec["id"]] = (fam, oracle)
@@ -565,6 +566,48 @@ assert _NOT_REGISTRABLE_EVIDENCE.keys() == _NOT_REGISTRABLE.keys(), (
     f"{sorted(_NOT_REGISTRABLE_EVIDENCE.keys() ^ _NOT_REGISTRABLE.keys())}")
 
 
+#: Families RG1/RG2, registered 2026-08-14. Every one carries a ROUTE at
+#: registration — none falls through to UNCLASSIFIED. Registering eight
+#: scenarios with no judgement recorded would raise the unclassified backlog,
+#: and `test_the_unclassified_backlog_only_falls` is right that a rise is
+#: always wrong: it would mean eight declines added with nothing decided.
+#:
+#: All eight are BLOCKED under §46.3 — "sound but cannot presently be
+#: exercised" — and each names what unblocks it, which the clause requires.
+_REGIME_EVIDENCE = {
+    sid: DeclineEvidence(route=Route.BLOCKED, unblocked_by=unblocked, note=note)
+    for sid, (unblocked, note) in {
+        "RG1-1": ("a builder for RG1-1",
+                  "The mechanism it scores (regime_events.detect) exists and "
+                  "is exercised by unit tests; this is unblocked by writing a "
+                  "builder, not by building capability."),
+        "RG1-2": ("a builder for RG1-2",
+                  "RegimeCall enforces the support cap and sum-to-1 at "
+                  "construction today."),
+        "RG1-3": ("a builder for RG1-3 producing two successive calls with an "
+                  "order between them",
+                  "Needs a record carrying a supersession and an order after "
+                  "it."),
+        "RG1-4": ("a builder for RG1-4",
+                  "contracts/regime enforces the closed set today."),
+        "RG2-1": ("`supporting_observations` on the transition record, plus a "
+                  "builder",
+                  "The oracle reads a field the event detail does not yet "
+                  "carry. Unblocked by extending the event, then a builder."),
+        "RG2-2": ("a real estimator (R-CER-5 category 5b)",
+                  "The placeholder emits INSUFFICIENT_HISTORY by construction, "
+                  "so a pass would score the placeholder, not an estimator."),
+        "RG2-3": ("a real estimator (R-CER-5 category 5b)",
+                  "Substantive firing needs a detector that moves the "
+                  "distribution for reasons."),
+        "RG2-4": ("a real estimator (R-CER-5 category 5b)",
+                  "The prefix property needs a prefix to have — the single "
+                  "most important anti-lookahead check per the external "
+                  "basis."),
+    }.items()
+}
+
+
 def classify(sid: str) -> Classification:
     na = _applicability_kind(sid)
     if na is not None:
@@ -576,6 +619,9 @@ def classify(sid: str) -> Classification:
     if sid in _DEMOTED:
         return Classification("NOT_INJECTABLE", _DEMOTED[sid],
                               evidence=_DEMOTED_EVIDENCE[sid])
+    if sid in _REGIME_EVIDENCE:
+        return Classification("NOT_INJECTABLE", _REGIME_EVIDENCE[sid].note,
+                              evidence=_REGIME_EVIDENCE[sid])
     if sid not in _INJECTABLE:
         return Classification(
             "NOT_INJECTABLE",

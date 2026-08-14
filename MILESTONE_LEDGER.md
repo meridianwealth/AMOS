@@ -11345,3 +11345,472 @@ no-variant rule. **+1 family reaches only 175 / 79.55 and does not clear.**
 Suite unchanged at 1574 passed, 1 skipped.
 
 Status: **M14 BLOCKED, unchanged** — coverage, ground truth, Sharia authority.
+
+## Milestone 14 — addendum 50: §46.3's removal mechanism built — the register
+## can now do what the architecture has always authorised
+
+Date: 2026-08-14
+**Ratified by: nobody yet** — the enum's name and home are PROPOSED. The gap
+and the ruling to build it are the operator's, 2026-08-13: retire properly,
+do not work around it.
+
+**NOTHING HAS BEEN REMOVED.** No scenario's status changed, the register is
+still 176 in 44 families, and the mechanism is not wired to it.
+
+---
+
+### THE GAP, NAMED (R3)
+
+§46.3 authorises removal — *"A scenario may be removed from scoring only where
+it is DEFECTIVE... Three cases qualify"* — and specifies grounds, a stage-exit
+review, the REGISTER SIZE consequence and a REVERSAL path. **Nothing
+implemented any of it.** Verified at HEAD before building: `Route` carries
+R3_MECHANISM_ABSENT, ARCH_GAP_RAISED, SCENARIO_DEFECT, BLOCKED,
+OUT_OF_SCOPE_REGISTER, UNCLASSIFIED; `ChangeKind` carries REPAIR and
+HARNESS_CHANGE_OUTSIDE_REPAIR. **No REMOVED, no RETIRED, in either.**
+
+`SCENARIO_DEFECT` is a decline route whose scenarios stay in the register and
+in `ORACLES` — the six `_DEMOTED` scenarios prove it. **A register that can
+BLOCK but never REMOVE cannot execute its own governing section.**
+
+### ACT 1 — THE STATUS, AND WHY A THIRD AXIS (PROPOSED)
+
+`RegisterStatus` — `IN_REGISTER` / `REMOVED` — in `scenarios/removal.py`.
+
+Argued from each enum's subject. **`Route`** answers *which route resolves this
+DECLINE*: every member names a route leading somewhere — build it, amend the
+architecture, repair it, unblock it. **Removal is not a route to anywhere; it
+is the scenario leaving.** **`ChangeKind`** answers *what changed in a pinned
+builder*; removal changes no builder.
+
+**The new axis answers a question neither asks: is this scenario in the
+register at all.** §46.3 treats that as primary — *"A flagged scenario ...
+STAYS IN THE REGISTER."* Membership and scoring-status are **orthogonal**: a
+BLOCKED scenario is IN_REGISTER and unscored. Modelling both on one axis is
+what would let "blocked" drift into "removed", which is the drift §46.3 spends
+two paragraphs preventing.
+
+### ACT 2 — THE EVIDENCE RECORD, AND ITS R3 STATEMENT
+
+`RemovalRecord`: scenario id, §46.3 ground letter, **the defect QUOTED from
+oracle source**, the establishing evidence citation, the date, and the
+**verdict at removal**. All required; blank or whitespace refused; a ground
+outside §46.3's three cases refused.
+
+**R3 — what this enforces that no current check requires.** Nothing today
+checks anything about a removal, because nothing today can remove. Beyond that
+baseline, four properties no existing check has an analogue for: the ground
+must be one of §46.3's three letters rather than free prose; the defect must be
+**quoted** rather than described, since §46.3 requires evidence *"written so a
+non-technical reader can check the claim"* and a paraphrase is not checkable
+against source; the verdict at removal is **mandatory**, which no decline
+record requires; and removing the same scenario twice is refused, because a
+second removal would overwrite the grounds the first was reviewed against.
+
+### ACT 3 — REGISTER COUNTING
+
+**What reads the register total today**, verified at HEAD:
+`apex_harness_m11.scenario_ids()` (sorted `ORACLES`); `_family_sizes()` in
+`test_gate_effective_n_ceiling` (`ORACLES_M9 + ORACLES_M11`);
+`registered_predictions.py:367,386`; `scripts/emit_register_rows.py:160`. All
+derive membership from `ORACLES` in the two harnesses.
+
+**Each must exclude removed ids.** `RemovalRegister.in_register()`,
+`register_size()` and `family_sizes()` provide that, taking the id set as
+input rather than reaching for the live register.
+
+**NO GATE CRITERION MOVED, and the mechanism is built so it could not.** The
+register starts EMPTY and is wired to nothing; with an empty register every
+count is the identity function. `test_apex_gate.py:56` (`nominal_n == 176`)
+and `test_gate_effective_n_ceiling.py:77` (`sum(sizes) == 176`, `len == 44`)
+are **untouched and passing**. They are the tripwire working as designed and
+they fail deliberately when the register actually changes — the ceremony's
+problem, gated on two rulings not yet made.
+
+`family_sizes` reports an emptied family as **zero rather than an absent key**,
+because families are the unit §46.2 legislates in and a vanished key would
+understate what the register lost.
+
+### ACT 4 — REVERSAL, AND THE ANTI-GAMING ARGUMENT
+
+`ReversalRecord` mirrors the removal in rigour: what established the scenario
+is NOT defective, the citation, the date — all required. Reversing something
+never removed is refused, or a reversal becomes a back door into the register,
+and the register's size is a gate input.
+
+**§46.2 line 65 treated as load-bearing.** *"A registered scenario may not be
+replaced, re-parameterised or reclassified to make a result more favourable."*
+
+**Removal costs coverage and cannot buy a pass by itself** — §46.3's REGISTER
+SIZE clause makes the total the denominator, and *"a register that falls below
+that size cannot satisfy 46.5 whatever the verdicts."* A smaller register is a
+HARDER gate. That is structural and needs no policing.
+
+**One vector survives, and it is the only one.** §46.5's per-scenario floor
+means a single failing scenario fails the gate — so removing a FAILING
+scenario *does* make the result more favourable. `verdict_at_removal` is
+therefore mandatory, and `awaiting_stage_exit_review` names exactly those
+removals, so the reviewer's attention lands where the incentive is rather than
+spread evenly.
+
+**Not refused outright, deliberately**: a scenario can be both failing AND
+genuinely defective, and refusing would make a real defect unremovable for
+having been red. What it cannot be is quiet.
+
+### ACT 5 — TESTS
+
+15 added, `tests/test_scenario_removal.py`. Suite **1574 → 1589 passed, 1
+skipped**; the delta is exactly the new file. Incomplete grounds refused (five
+parametrised cases); ground outside the three letters refused; removed
+scenario excluded from the count; empty register changes nothing; emptied
+family reads zero; reversal without record refused; reversal returns the
+scenario; reversing a non-removal refused; double removal refused; failing
+removal flagged; **BLOCKED and REMOVED asserted non-interchangeable**,
+including that `Route` still has no REMOVED member.
+
+### AWAITING RATIFICATION
+
+The enum's **name** (`RegisterStatus`), its **two members**, and its **home**
+(`scenarios/removal.py`).
+
+### WHAT THIS ENTRY DOES NOT DO
+
+- **Removes nothing.** No scenario status changed; register still 176/44.
+- Does not touch `family_*.py`, oracles, pins, the fidelity test, or the three
+  176 assertions.
+- Does not perform the §46.3 size amendment or the ceiling recomputation —
+  both are the owner's, both pending, and both gate the ceremony.
+- No estimator, no `deploy()` caller, no Track B.
+
+Status: **M14 BLOCKED, unchanged** — coverage, ground truth, Sharia authority.
+
+## Milestone 14 — addendum 51: §46.3's size clause amended, and the
+## conformance check that binds it to the register
+
+Date: 2026-08-14
+**Ratified by: Hussain, 2026-08-13** — R-REG-1 and R-REG-2, implemented here.
+
+**NOTHING IS RETIRED OR REGISTERED.** The register still holds 176 in 44
+families; the ceremony is the next turn.
+
+---
+
+### R-REG-1, VERBATIM
+
+*"§46.3's size clause amended. From '176 scenarios in 44 families' to '179
+scenarios in 46 families,' with the effective floor recomputed as derived from
+it: 179 ÷ 2.2 = 81.36. Attached requirement: a conformance check binds the
+architecture's stated size to the register's actual size — divergence fails the
+suite, naming both figures and the §-reference. The check detects and reports;
+it never amends (§51.3)."*
+
+### R-REG-2, VERBATIM
+
+*"The effective-N floor stands at 80. The floor is a ratified adequacy
+criterion, independent of register size; it does not track the register. The
+enlarged register clears it with 1.36 of margin, and that margin is intentional
+headroom against a future retirement re-breaching."*
+
+### A WORDING TENSION BETWEEN THEM, RESOLVED IN R-REG-2's FAVOUR
+
+R-REG-1 says *"the effective floor recomputed as derived from it: 81.36"*;
+R-REG-2 says *"the floor stands at 80… it does not track the register."* Read
+together, **81.36 is what the register YIELDS, not the floor** — the floor is
+80 and the margin is 1.36. §46.3's amended text says so explicitly, because a
+section that called 81.36 "the floor" would have the register setting its own
+adequacy bar, which is the coupling R-REG-2 exists to forbid.
+
+### ACT 1 — THE AMENDMENT, GROUND 51.1(e) EXTENSION
+
+**Before:** *"REGISTER SIZE. Removals are counted. The register is sized at 176
+scenarios in 44 families, and the gate's effective count is computed from it; a
+register that falls below that size cannot satisfy 46.5 whatever the
+verdicts."*
+
+**After:** the same clause with 179/46, plus: *"[AMENDED 2026-08-14, ground
+51.1(e) EXTENSION] The effective count this size yields is 179 / 2.2000 =
+81.36. It is not the floor: the effective-N floor is 80 under 46.2 and does not
+track the register, so the enlarged register clears it with 1.36 of margin,
+which is deliberate headroom against a future removal re-breaching it."*
+
+**Ground (e) EXTENSION, not (d) SUPERSEDED.** (d) covers *"a state of the
+system that is no longer the case"* — but 176/44 IS still the case at the
+moment of amendment, and it was correct when written. The register is GROWING,
+under §46.2's own direction that *"additional FAMILIES shall be registered"*,
+and §51.4 makes a list the architecture expects to grow extensible under (e)
+*"without the extension being treated as a defect in what came before."* (d)
+would imply the original figures were wrong. They were not.
+
+Removal, repair, BLOCKED and the rest of REGISTER SIZE are untouched.
+
+### ACT 2 — THE CONFORMANCE CHECK
+
+`tests/test_register_size_conformance.py`, 4 tests. Second application of
+R-OM-2's pattern.
+
+**Source of truth: the vault text is read directly.** The alternative — a
+recorded constant in the repo — is the very defect the check exists to catch: a
+second copy of one fact, free to drift from the section it claims to mirror
+while the test passes against the copy. Reading the section means the test
+cannot pass while disagreeing with the architecture. The cost is stated:
+coupling to the vault's presence, so the check SKIPS when the section is
+absent, and a fourth test asserts the skip is by ABSENCE ONLY — a parse failure
+FAILS, because a check that cannot read its figure must not report success.
+
+**THE RED-BETWEEN-TURNS HANDLING — neither offered option was taken.** An
+expected-red suite normalises red and masks the next real failure; a
+self-expiring allowance is a check switched off, and a check that is off is not
+a check.
+
+Instead the pair (stated, actual) must be in one of **two declared states**:
+
+* `PRE_CEREMONY` — stated 179/46, actual 176/44, carrying its closing
+  condition by name.
+* `POST_CEREMONY` — stated and actual agree.
+
+**Anything else fails.** During the interval the check still checks: the
+register is pinned at exactly 176/44, so a half-completed ceremony — 177, or
+179 in 45 families — is RED, which a blanket allowance would have hidden. When
+the ceremony lands, the interim state stops matching and equality is required
+thereafter, so the allowance cannot outlive its purpose by being forgotten.
+
+A second test pins the STATED size at (179, 46) independently, so an amendment
+reverting §46.3 to 176/44 cannot make the check pass by agreeing with the
+un-ceremonied register — green for the wrong reason.
+
+### ACT 3 — THE RECOMPUTED ASSERTIONS
+
+**`test_apex_gate.py` — this IS the ruled recomputation, not a criterion
+drifting.** R-REG-2 authorises it explicitly. Renamed
+`test_the_full_register_clears_the_floor_with_margin`; the arithmetic is in the
+test's own docstring:
+
+    register 179 in 46 families · DEFF 2.2000 · yields 81.36
+    floor 80 (UNCHANGED) · margin 1.36
+
+**The substantive half is the change from EXACT EQUALITY to CLEARANCE WITH
+MARGIN.** The old form pinned the register to the precise size that cleared the
+floor and nothing else, so any change at all broke it. Margin is the point.
+
+`_suite()` gained an `n_scenarios` parameter: the post-ceremony register is not
+four-per-family — retirements leave short families — so a helper that can only
+build multiples of four cannot express it.
+
+**`test_gate_effective_n_ceiling.py`** reads the LIVE register, so it takes the
+same two-declared-states pattern rather than a bare 179/46 that would be red
+for the whole interval. Renamed
+`test_the_register_matches_a_declared_size_state`. The uniform-size assertion
+`{4}` is **retired deliberately, not relaxed**: retirements leave short
+families, so `{4}` stops being true of the register, and asserting it would pin
+a property the architecture no longer has. What replaces it is the bound that
+actually governs `m`: no family exceeds 4. In the interim state `{4}` is still
+asserted, because it is still true there.
+
+### ⚠ ARITHMETIC FLAGGED, NOT RESOLVED
+
+**179 in 46 families does not appear reachable from the ratified ceremony.**
+
+R-CER-1 retires *"five limbs across four scenarios"* — but **C4-4 is SPLIT, not
+removed**: its confidence limb goes, its closed-set limb is *"retained,
+unmodified, in place."* So C4-4 remains a registered scenario, and only FOUR
+whole scenarios leave: C1-4, C4-1, C4-2, C4-3.
+
+    176 - 4 = 172, + 8 new = 180 in 46 families, yielding 81.82
+
+R-CER-6's 171 → 179 counts the C4-4 limb as a whole scenario leaving. Reaching
+179 requires C4-4 removed entirely, which contradicts R-CER-1's retention of
+its closed-set limb — and would leave family C4 empty.
+
+**A second problem underlies it:** a LIMB cannot be retired without editing the
+oracle, and `family_c_rev.py` is byte-pinned. The removal mechanism built in
+addendum 50 operates on whole scenarios (`RemovalRecord.scenario_id`), as
+§46.3's REMOVAL clause does.
+
+**Implemented as ratified regardless**, because the figures are ruled and the
+conformance check built this turn is exactly what adjudicates: if the ceremony
+produces 180, the check goes red naming both figures, and §46.3 is re-amended.
+That is the mechanism working, not failing.
+
+### SUITE
+
+**1589 → 1593 passed, 1 skipped.** +4, the conformance file. No test is red;
+no existing test was edited except the two ruled recomputations.
+
+Status: **M14 BLOCKED, unchanged.**
+
+
+## Milestone 14 — addendum 52: the C1/C4 register-size ceremony, performed —
+## four retired, eight registered, §46.3 at 180/46, ICC pinned at 0.4000
+
+Date: 2026-08-14
+**Ratified by: Hussain** — R-CER-1..7 (2026-08-13/14) and R-REG-1..3.
+
+**THE REGISTER HAS CHANGED.** 176 in 44 families → **180 in 46 families**.
+
+---
+
+### R-REG-3, VERBATIM, AND WHY IT MATTERS MOST
+
+*"The ICC ceiling is pinned at 0.4000, independent of register size."*
+
+The arithmetic that forced the ruling:
+
+    register-derived ceiling = (nominal / floor - 1) / (m - 1)
+      at 176 in 44 families:  (176/80 - 1) / (4 - 1)     = 0.4000
+      at 180 in 46 families:  (180/80 - 1) / (3.913 - 1) = 0.4333
+
+**A criterion that tracked the register would let growing the register buy ICC
+slack.** Registering scenarios would loosen the gate on a dimension nobody
+intended — §46.2 line 65's prohibition on reclassifying *"to make a result more
+favourable"* arriving by the back door. The gate runs at measured ICC 0.3051
+against 0.4000; moving the ceiling to 0.4333 would hand over headroom nobody
+ruled.
+
+**The decoupling mirrors one already in force**: the floor is 80 while the
+register yields 81.82. Yield and floor diverge; derived ceiling and applied
+criterion now diverge for the same reason. Both figures are asserted in
+`test_gate_effective_n_ceiling`, so the gap stays visible rather than becoming
+folklore.
+
+### THE FOUR REMOVALS — §46.3 ground (b), evidence recorded
+
+Performed through the ratified mechanism. **`family_c.py` and
+`family_c_rev.py` are untouched**: a removal is a `RegisterStatus` change,
+which is why the third axis was built.
+
+* **C1-4** — quoted: `regime_changes = sum(1 for a, b in zip(after,
+  after[1:]) if a.regime_declared != b.regime_declared)`. §21: *"A transition
+  is a change in the distribution, not a switch between labels."* The oracle's
+  core measure is the quantity the architecture excludes.
+* **C4-1** — quoted: the `cost_schedule_used == "MOMENTUM"` filter. The field
+  carries the cost-provenance identifier, `{schedule_id}@{schedule_version}`,
+  shaped like `KRAKEN_BTC_USD_SPOT_TAKER@v3`. **It can never equal "MOMENTUM",
+  so the limb is unreachable BY CONSTRUCTION — under any regime implementation
+  whatsoever.** This ground is INDEPENDENT of the regime rulings: it would hold
+  if §21 had never been amended.
+* **C4-2** — the identical defect inverted (`"REVERSION"`).
+* **C4-3** — quoted: the `PERSISTENCE_OBSERVATIONS` guard on
+  `regime_declared`, which §21 makes a PROJECTION. Persistence-on-projection is
+  the transitions clause inverted.
+
+All four carry `verdict_at_removal = "NOT_SCORED (NOT_REGISTRABLE)"`, so none
+triggers `awaiting_stage_exit_review` — **removing them cannot have made any
+result more favourable, because none was scored.**
+
+### C4-4 — RETAINED ENTIRE, KNOWN DEFECT RECORDED (R-CER-7)
+
+The C4-4 split was **unimplementable**: a limb lives inside one oracle
+function, excising it requires editing byte-pinned `family_c_rev.py`, and the
+removal mechanism operates on whole scenarios as §46.3's clause does.
+
+**Mechanism, proposed: `KnownDefect`, a subclass of `RemovalRecord`.** The
+evidence burden is identical — ground letter, quoted defect, citation, date,
+verdict — and only the CONSEQUENCE differs, so sharing the validation means a
+known defect cannot be recorded with less rigour than a removal.
+
+**Two alternatives rejected.** *A field on the register row*: there is no
+register-row object — rows are derived, and it would have to be invented for
+this. *The decline-evidence structure*: wrong subject — a decline says "this
+was not scored", while C4-4 IS scored and grades on its sound limb, so `Route`
+would say something false.
+
+C4-4's confidence limb now stands as a recorded defect whose failures are
+**expected rather than informative**; its closed-set limb continues to grade.
+
+### THE EIGHT REGISTRATIONS, WITH CARRY-FORWARD MAPPING
+
+**RG1 — the call is well formed**
+
+| Scenario | Intent | Distinct because |
+|---|---|---|
+| RG1-1 | anti-thrash **← C1-4** | measures distributional movement, not label switches |
+| RG1-2 | **machinery-derived** | support cap ≤3 and sum-to-1; no retired ancestor |
+| RG1-3 | demotion **← C4-1/C4-2** | reads the distribution, not a cost-provenance field |
+| RG1-4 | ambiguity-declared **← C4-4 closed-set half** | membership at the contract boundary, not a scalar threshold |
+
+**RG2 — persistence, and three BLOCKED**
+
+* **RG2-1** — the persistence replacement for C4-3, under R-CER-4's binding
+  constraint: scoped to distributional movement, and **forbidden from reading
+  `exposure_fraction` or any capital-state field**. That constraint is written
+  into the oracle's own docstring, because it is what keeps it structurally
+  distinct from C1-2's retained exposure-persistence intent **after C1-2
+  unblocks** — which is when the hazard bites.
+* **RG2-2 / RG2-3 / RG2-4** — registered **BLOCKED**, not deferred and not
+  omitted, each naming its unblocker: the estimator. RG2-4 is the **prefix
+  property**, the single most important anti-lookahead check per the external
+  basis.
+
+**All eight carry a route at registration.** The unclassified backlog held flat
+at 60 — registering eight scenarios with nothing decided would have raised it,
+and `test_the_unclassified_backlog_only_falls` is right that a rise is always
+wrong. The decline-evidence machinery enforced §46.3's *"a flagged scenario
+names what would unblock it"* during the build, refusing every BLOCKED record
+until `unblocked_by` was supplied.
+
+### THE COVERAGE STATEMENT (§46.3)
+
+**What the swap changes about domain C.** Domain C loses four scenarios — C1
+falls from 4 to 3, C4 from 4 to 1 — and gains none; the eight registrations
+land in two NEW families, RG1 and RG2. Domain C's coverage therefore NARROWS,
+and the regime questions now live under their own families rather than inside
+the domain whose scenarios they replace. That is deliberate: the retired four
+tested regime behaviour through fields that do not carry it, and rebuilding
+them in place would have inherited the surface that made them defective.
+
+**Covered.** The well-formedness of a regime call — support cap, normalisation,
+closed-set membership, the derived-conviction boundary, and the negative half
+of transition firing. These exercise `RegimeCall`, `contracts/regime` and
+`regime_events.detect` against the committed contract.
+
+**Uncovered, and acceptable at this stage.** Everything requiring an estimator:
+thin-history declaration, substantive transition firing, the prefix property,
+ground-truth accuracy against planted switches, and conviction calibration
+against realised outcomes. These are registered BLOCKED with named unblockers
+rather than omitted, so the register states what it cannot yet demonstrate.
+They are acceptable now because the estimation model is unruled — scoring a
+placeholder would measure the placeholder.
+
+**5a satisfies conceptual soundness only; a set stopping there must not be
+represented as validating the detector.**
+
+Under SR 11-7's three pillars — conceptual soundness, ongoing monitoring,
+outcomes analysis — the scoreable set reaches the first and neither of the
+others.
+
+### §46.3 RE-AMENDED, 179 → 180
+
+Ground 51.1(e) EXTENSION, as before; re-amended the same day under R-CER-7
+because the C4-4 split proved unimplementable, so four whole scenarios leave
+rather than five limbs.
+
+**The conformance check forced it** — exactly as designed. It is now in
+POST_CEREMONY equality: stated 180/46, actual 180/46.
+
+### THE REGISTER'S FINAL COMPOSITION
+
+| | |
+|---|---|
+| Nominal | **180 scenarios** |
+| Families | **46** |
+| Yield | 180 / 2.2000 = **81.82** |
+| Floor | **80** (§46.2, unchanged) |
+| Margin | **1.82** |
+| ICC criterion | **0.4000, PINNED** (R-REG-3; register-derived value 0.4333) |
+
+**No gate criterion moved.** Scored scenarios unchanged at 96, effective N
+unchanged at 43.64, E2-3 and E2-4 still below the §46.5 floor. The four retired
+scenarios were never scored; the eight registered are BLOCKED.
+
+### WHAT THIS ENTRY DOES NOT DO
+
+- No builder is written for any RG scenario; registration precedes
+  construction, and all eight are BLOCKED with named unblockers.
+- No estimator, no `deploy()` caller, no Track B.
+- No pinned file modified; the fidelity test is green and unedited.
+
+### SUITE
+
+**1593 passed, 1 skipped, ZERO RED.**
+
+Status: **M14 BLOCKED, unchanged** — coverage, ground truth, Sharia authority.

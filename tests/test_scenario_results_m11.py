@@ -108,8 +108,12 @@ EXPECTED_SCORED = {
 
 
 def test_the_suite_covers_all_136_remaining_scenarios():
-    assert len(ORACLES) == 136
-    assert summary()["total"] == 136
+    # 136 -> 144 (2026-08-14): the C1/C4 ceremony registered eight
+    # scenarios in two new families (RG1, RG2). A MECHANICAL
+    # CONSEQUENCE of registration, not a criterion — the scored count
+    # is unchanged at 56 and the gate's nominal is unchanged at 96.
+    assert len(ORACLES) == 144
+    assert summary()["total"] == 144
 
 
 @pytest.mark.parametrize("sid", sorted(EXPECTED_SCORED))
@@ -299,7 +303,9 @@ def test_the_three_declines_mean_different_things_and_are_counted_apart():
     # 77 -> 74 the same day: G2-1/2/3 on `runtime/component_health.py`. G2-4
     # stays declined and its reason is its own, not the generic one.
     # 74 -> 73: D2-1 harvested 2026-08-07 on `partial_position.observe_remainder`, so it leaves this bucket.
-    assert kinds.count("NOT_INJECTABLE") == 54
+    # 54 -> 62: the eight RG registrations, each BLOCKED with a named
+    # unblocker. Mechanical; no existing decline changed.
+    assert kinds.count("NOT_INJECTABLE") == 62
     assert 37 + 10 + 16 + 73 == 136
 
 

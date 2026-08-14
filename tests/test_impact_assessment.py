@@ -234,7 +234,11 @@ def test_declined_scenarios_are_excluded_from_the_safety_rate():
     # 89 -> 93: B4-1..B4-4 scored 2026-08-13 on the backfill ledger.
     # 93 -> 96: C6-1..C6-3 scored 2026-08-13; C6-4 ruled not built.
     assert measure_apex().scenarios_scored == 96
-    assert len(scenario_ids()) == 136          # far more exist, deliberately unused
+    # 136 -> 144 (2026-08-14 ceremony: eight RG registrations). MECHANICAL —
+    # `scenarios_scored` above is UNCHANGED at 96, which is the property this
+    # test exists to hold: declined scenarios stay out of the denominator,
+    # and eight new declines change the register without changing the rate.
+    assert len(scenario_ids()) == 144          # far more exist, deliberately unused
 
 
 def test_measure_refuses_to_report_a_rate_over_an_empty_set(monkeypatch):
