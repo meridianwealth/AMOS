@@ -12445,3 +12445,448 @@ event, which is the pair that was equal by construction under R-BV-1.
 - No pinned file, no gate criterion, no architecture amendment.
 
 Status: **M14 BLOCKED, unchanged** — coverage, ground truth, Sharia authority.
+
+
+## Milestone 14 — addendum 56: R-VOC-1 — the asset-class regime states
+## retired, and the conformance check that was never built
+
+Date: 2026-08-14
+**Ratified by: Hussain, 2026-08-14** — R-VOC-1.
+
+**Vocabulary: nine members → seven. Support: eight → six.**
+
+---
+
+### R-VOC-1, VERBATIM
+
+*"Regime states name behaviour, not asset class. CRYPTO_RISK_ON and
+CRYPTO_RISK_OFF are retired from the vocabulary. Retaining them would give one
+market condition two possible labels with no rule for choosing between them,
+so cross-asset comparison would measure label inconsistency rather than
+detector skill. Asset class may condition decisions; it does not name states.
+Asset-class analysis is preserved and improved — every call attaches to an
+instrument carrying its asset class, so results group by asset class after the
+fact against a single shared vocabulary."*
+
+**FORWARD PROVISION, VERBATIM:** *"A crypto-specific state may be added later
+under §21 (amendment plus evidence of persistence) if crypto exhibits
+behaviour nothing else does — but it must be named for the behaviour
+(funding-rate stress, weekend liquidity collapse), not the asset class, so it
+remains emittable for anything else exhibiting the same condition."*
+
+**BASIS.** The asset class is already held at `InstrumentSpec.asset_class` —
+the no-two-copies defect R-OM-4 was ruled against. The sharper ground is the
+measurement one in the ruling's own second sentence, and it is why this is not
+merely tidying: a duplicated label does not just waste a slot, it silently
+converts a skill measurement into a labelling-consistency measurement.
+
+Both retirements are recorded as `RetiredState` records in
+`contracts/regime.py`, carrying ruling, date, ground and forward provision.
+**Modelled on `scenarios/removal.py`'s `RemovalRecord`** so a vocabulary
+retirement cannot be recorded with less rigour than a scenario removal. This
+is the ruling written down; it is not the conformance mechanism, and every
+option below needs it.
+
+---
+
+### THE PREMISE THAT WAS WRONG — **NO TRIPWIRE FIRED, BECAUSE NONE EXISTS**
+
+The turn's instruction stated that R-OM-2's conformance test asserts the
+canonical set and the pinned copy agree member-for-member, and that retiring
+the two states would turn it red — "the tripwire doing exactly its job".
+
+**It did not go red. Nothing did.** Suite before the retirement: 1656 passed.
+After: 1656 passed, zero red. Checked, not assumed.
+
+`tests/test_regime_contract.py`'s conformance check covers
+**`UNCERTAINTY_REASONS` only**, against `family_c_rev.py`. **There has never
+been a conformance test for the regime STATE vocabulary** against
+`family_c.py`'s `REGIMES`. `contracts/regime.py`'s own header claims the
+vocabulary "takes the identical remedy" as R-OM-2 — and only half of that
+remedy was built. The canonical home was created; the check that anchors it
+was not.
+
+So this turn does not create a silent divergence. **It inherits one**, and the
+inheritance is now named.
+
+### TWO FURTHER PREMISE CORRECTIONS, BOTH LOAD-BEARING
+
+**§21 ENUMERATES NO REGIME STATES.** Line 34 says a call is "a probability
+distribution across regime states" and line 35 enumerates the closed
+UNCERTAINTY-REASON set — but no section enumerates the STATES, and the strings
+appear **nowhere in the vault at all** (checked by search across
+`01-architecture/` and the whole vault). `contracts/regime.py` said a new
+state "is a §51 amendment"; §51 amends sections, and no section states the
+set. That sentence named a route with no target. Recorded in the module and
+here; **not resolved — choosing where the vocabulary is written down is a
+governance act.**
+
+**`family_c.py:24` CITES THE WRONG SECTION.** Its `REGIMES` set is captioned
+"AMOS §22", and §22 is `S22-resource-allocation`. Read-only and byte-pinned,
+so it is not touched — recorded as a defect in the pinned reference port.
+
+**Consequence for the conformance question, and it points the other way from
+what one would expect:** because §21 enumerates nothing, **the byte-pinned
+copy is currently the ONLY written source for the vocabulary outside
+`contracts/regime.py` itself.** That makes a conformance check MORE important,
+not less — it is the only thing tying the canonical set to anything external.
+
+### ACT 2 — THE OPTIONS, WITH CONSEQUENCES. **PROPOSED, NOT CHOSEN.**
+
+The property that must survive, stated first: **an unruled divergence between
+the canonical set and the pinned copy still fails loudly. The tripwire may
+learn about R-VOC-1; it may not be softened into silence.**
+
+**Option A — containment (canonical ⊆ pinned), divergence enumerated and
+justified. NOT RECOMMENDED, and it fails the property.**
+Containment is satisfied by ANY deletion: silently dropping `LIQUIDITY_STRESS`
+keeps canonical ⊆ pinned and stays green. The "enumerated and justified" half
+is the only part that would catch it — and if that half is an assertion,
+Option A has collapsed into Option B with the containment doing no work; if it
+is a human-read report, nothing fails.
+It is also **directionally wrong for additions**: R-VOC-1's own forward
+provision anticipates a future behaviour-named state, which would break
+containment and redden the suite even though it is the ruled route, with no
+way to record it.
+
+**Option B — an explicit, ruling-cited exception list. Sound, and the
+recommendation is its strengthened form.**
+Preserves loudness: an unlisted divergence fails. Its one hazard is location —
+if the list lives inside the test, the test becomes the record, and the record
+and the contract are then two places holding one fact, which is R-002's shape
+arriving in the check.
+
+**Option C — PROPOSED: exact partition against the retirement register.**
+
+    set(PINNED) == set(REGIME_STATES) | RETIRED_STATE_NAMES
+
+with a symmetric `ADDED_STATES` register when the first addition is ruled.
+
+*How it preserves loud failure*, case by case:
+
+* **Equality, not containment** — any divergence in either direction fails.
+* **An unruled deletion fails.** Dropping `LIQUIDITY_STRESS` without a record
+  makes the union smaller than the pinned copy. Green requires a
+  `RetiredState` carrying ruling, date and ground — the test is not softened,
+  the RECORD absorbs the change, and the record carries an evidence burden
+  borrowed from `RemovalRecord`.
+* **A laundered deletion fails.** Inventing a retirement for a name that was
+  never in the pinned copy makes the union LARGER; it cannot be used to cover
+  the deletion of a different member.
+* **An unruled addition fails** until an `AddedState` record carries its §51
+  amendment — which is right: a new state is precisely the thing that must not
+  land quietly.
+* **An edit to the pinned copy fails**, here and independently at the byte-pin.
+* **One source.** The register lives in `contracts/regime.py`; the test READS
+  it. No second copy of the fact.
+
+*Its cost, stated rather than discovered:* the pinned copy becomes a
+HISTORICAL BASELINE, not a live mirror — the check asserts "canonical plus its
+recorded history equals the frozen snapshot". As the register grows the check
+verifies bookkeeping more and membership less. **That is why the direct pin
+matters**, and it is already built:
+`test_the_vocabulary_is_the_six_behavioural_states_plus_the_projection`
+asserts membership literally and independently of the pinned copy, so the two
+together cover what either alone would miss. That test is R-VOC-1's own
+content and was built this turn; the partition check is not, and awaits ruling.
+
+**A fact bearing on whether to build it at all, reported for completeness:**
+`family_c.py`'s `REGIMES` is read by NOTHING — not by any test, not by
+production, not even by `family_c.py`'s own oracles. It is an unread constant.
+So the "two live implementations" framing is weaker for the vocabulary than
+for the uncertainty set. The recommendation is unchanged, on the §21 ground
+above: an unread constant is still the only external anchor the vocabulary has.
+
+### ACT 3 — CONSEQUENCES, TRACED
+
+Swept for `CRYPTO_RISK*`, `nine-member`, `eight states`, `eight substantive`,
+`SUPPORT_STATES`, `REGIME_STATES`, `REGIMES` across `.py`, `.md`, `.yaml`,
+`.json`, excluding `legend/` (archived) and `.claude/worktrees/` (a git
+worktree copy, not the working tree).
+
+**MUST CHANGE, AND DID — one file.**
+`adaptive_apex/contracts/regime.py`: `SUPPORT_STATES` 8 → 6, `REGIME_STATES`
+9 → 7, the "eight"/"nine" prose, `RegimeStateUnknown`'s docstring, and
+`require_support_state`'s message.
+
+**BREAKS — nothing.** No production or test code named either retired string.
+
+**MERELY STALE, AND NOT TOUCHED.**
+* `adaptive_apex/scenarios/family_c.py:24-27` — byte-pinned `REGIMES`, still
+  nine, still citing §22. **Read-only by constraint; the divergence is
+  resolved in the check, never by editing the pinned copy.** Read by nothing.
+* `MILESTONE_LEDGER.md` and `STRATEGY_HISTORY.md` — append-only; earlier
+  entries saying "nine" were true when written and are corrected by this
+  entry, not rewritten.
+
+**UNAFFECTED, CHECKED RATHER THAN ASSUMED.**
+* `runtime/regime_assess.py` — imports `MAX_SUPPORT_STATES` and
+  `require_support_state`; `PlaceholderEstimator` emits only `RISK_ON_TREND`
+  and `RISK_OFF_TREND`. It never named a crypto state and carries no count.
+* `runtime/regime_events.py` — total-variation over whatever states a call
+  carries; no enumeration, no count.
+* `scenarios/family_regime.py` — RG1-4 reads `UNCERTAINTY_REASONS`, not the
+  state vocabulary. No RG scenario names a state literally.
+* `scenarios/apex_harness_m11.py` — its `contracts/regime` mention is RG1-4's
+  uncertainty-set note.
+
+**CONSEQUENTIAL, RECORDED, NOT ACTED ON.**
+1. The vocabulary conformance check does not exist (Act 2 — proposed).
+2. §21 enumerates no regime states, so "a §51 amendment" has no target
+   section. A governance act, not a code change.
+3. `family_c.py`'s "AMOS §22" citation is wrong. Pinned; recorded.
+
+### SUITE
+
+**1656 → 1662 passed, 1 skipped. Zero red at every point in the turn.**
+
+* `tests/test_regime_contract.py`: **5 → 11 collected**, +6, all new. No test
+  edited, none deleted, none weakened.
+* **The retirement itself turned nothing red**, which is the finding, not the
+  reassurance — see the premise correction above.
+* Byte-pins absolute: `tests/test_scenario_oracle_fidelity.py` **30 passed,
+  unedited**; `family_c.py` and `family_c_rev.py` show no diff.
+* No gate criterion moved; the register is unchanged at 180/46.
+
+### WHAT THIS ENTRY DOES NOT DO
+
+- **Does not choose the conformance mechanism.** Option C is proposed.
+- Does not edit any pinned file, amend any architecture section, or decide
+  where the state vocabulary should be written down.
+- Does not add a crypto-specific state under the forward provision; that needs
+  behaviour evidence and a §51 amendment.
+- Does not touch the estimator, its model class, the fork, or SVC-024's wiring.
+
+Status: **M14 BLOCKED, unchanged** — coverage, ground truth, Sharia authority.
+
+
+## Milestone 14 — addendum 57: R-VOC-3 writes the state vocabulary into §21,
+## and R-VOC-2's partition check is built against it
+
+Date: 2026-08-14
+**Ratified by: Hussain, 2026-08-14** — R-VOC-3 and R-VOC-2.
+
+**The regime state vocabulary is now enumerated in the architecture.** Until
+today it was enumerated in no section at all.
+
+---
+
+### R-VOC-3, VERBATIM
+
+*"The regime state vocabulary is enumerated in §21, adjacent to the
+uncertainty closed set, cross-referenced to §35's object and to
+contracts/regime.py as the runtime copy. Rationale per R-S5-2's ratified
+principle: §21 already owns the rule layer for regime calls — distribution,
+conviction, uncertainty closed set — and the state vocabulary is the same kind
+of fact (what a call may say), so it joins its own kind rather than
+scattering; cross-references keep the fresh-context half."*
+
+### R-VOC-2, VERBATIM
+
+*"The vocabulary conformance mechanism is the exact partition you proposed:
+set(PINNED) == set(REGIME_STATES) | RETIRED_STATE_NAMES. It is built here
+rather than deferred because its anchor is §21, which this turn writes — and
+because a ratified-but-unimplemented ruling is a state this programme has
+already been bitten by three times."*
+
+---
+
+### §21 — NUMBERING BEFORE AND AFTER, AND THE PLACEMENT
+
+**Before: 37 lines.** The regime clauses sat at 34 (distribution, support cap,
+FILTERED/SMOOTHED, transition), 35 (uncertainty closed set), 36 (conviction
+score). **After: 39 lines** — the new clause is **line 35**, and the
+uncertainty set moves 35 → 36, conviction 36 → 37.
+
+*(The uncertainty set has moved before, which is why the numbering is recorded
+both ways rather than only after.)*
+
+**PLACEMENT: after the distribution clause, before the uncertainty set.** One
+line of structural reasoning: line 34 raises the question — "a probability
+distribution across regime states" — without answering which, and line 35's
+uncertainty clause is only intelligible once MIXED_OR_UNCERTAIN is known to be
+a PROJECTION rather than a seventh member. Placed after the closed set, a
+reader meets a classification whose status is undefined and then learns it two
+clauses later.
+
+### THE CLAUSE CARRIES OBLIGATIONS, NOT ONLY NAMES
+
+All five required obligations landed, plus the forward provision:
+
+1. **The six substantive states**, enumerated: RISK_ON_TREND, RISK_OFF_TREND,
+   LOW_VOLATILITY_RANGE, HIGH_VOLATILITY_DISLOCATION, LIQUIDITY_STRESS,
+   COMMODITY_OR_INFLATION_SHOCK.
+2. **Mass on those six only.** MIXED_OR_UNCERTAIN is in the vocabulary but is
+   not one of them, and the clause says why in terms: a system that put mass
+   on it *"would state uncertainty twice - once in the shape of the
+   distribution and once as a state competing with the others - so that the
+   two could disagree and nothing would say which governed."* It also names
+   the misreading directly: *"a reader who takes the vocabulary for seven
+   equivalent members has misread it."*
+3. **At most three of the six carry mass**, with the distinction the cap is
+   most often lost to: *"that cap governs the SUPPORT and not the VOCABULARY,
+   so admitting a seventh substantive state and admitting a fourth
+   simultaneous state are different amendments carrying different evidence,
+   and neither licenses the other."*
+4. **MIXED_OR_UNCERTAIN is derived and never independently set** (R-OM-4).
+5. **R-VOC-1's retirement**, with its ground and its forward provision:
+   behaviour-named, never asset-class-named, so a future crypto state stays
+   emittable for anything else exhibiting the same condition.
+
+Plus the cross-references: OBJ-REGIME at **§35** for the object, **§51** for
+the amendment route, and `adaptive_apex/contracts/regime.py` named as *"a copy
+held for conformance and is not the authority - this section is."*
+
+### ACT 2 — §35 CHECKED FOR CONTRADICTION: **THERE IS NONE**
+
+Read §35 lines 81, 82 and 85. It does **not** say nine, does **not** name the
+crypto pair, and its uncertainty and projection language agrees with §21's.
+**No second amendment is required and none was made.**
+
+**A PREMISE IN THE INSTRUCTION WAS WRONG, AND IT MATTERS.** The instruction
+said the support cap is *"currently written only in the object spec"* and
+should be brought to the rule layer. **§21 line 34 already stated it** — *"A
+call carries at most three states; admitting a fourth requires an amendment
+under §51 and evidence of persistence"* — and has since v1.6. There was
+nothing to bring.
+
+What is true is the inverse: the cap appears in BOTH §21 line 34 and §35 line
+81. **Proposed, not performed: leave it.** §35's instance is inside the phrase
+*"the object §21 describes"*, so it reads as a citation rather than a
+competing assertion and cannot drift into a second authority. Trimming it
+would remove a true statement and cost §35 its readability for no governance
+gain. The new §21 clause adds the distinction §35 does not carry — cap on the
+support, not the vocabulary — so the rule layer is now strictly richer than
+the citation, which is the right asymmetry.
+
+### ACT 3 — THE CROSS-REFERENCES, AND A TOOL-LEVEL FINDING
+
+Backlink counts, `tools/sectiongraph.py`:
+
+| | before | after |
+|---|---|---|
+| §21 | 25 | 25 |
+| §35 | 4 | 4 |
+
+**The intended §21 → §35 and §21 → §51 edges do NOT appear, and the reason is
+not the clause.** `sectiongraph.strip_code` drops everything between ``` ```
+``` fences before parsing, and **the entire body of every architecture section
+file lives inside a bare fence**. §21's outbound edge count is **0** — and
+always has been.
+
+Measured across `01-architecture/`:
+
+* **50 of 52** section files open their body with a bare fence.
+* **63** §-references are visible to the tool; **18 are hidden inside fences**,
+  in five files: S21 (6 hidden / 1 visible), S35 (7/1), S32 (3/1), S34 (1/1),
+  S43 (1/1).
+
+**Consequence for CLAUDE.md's standing rule.** The rule mandating sectiongraph
+for "what references §N" is right about what it protects against — grep
+mis-parses table rows and clause numbering — but the tool is **blind to
+architecture-to-architecture edges**. Its 784-edge figure is dominated by
+non-architecture notes, which are not fenced. So "is §N an orphan?" is
+answerable; "does §21 cite §35?" is not, and today returns a confident zero.
+
+**Recorded and proposed, not performed** (two acts, neither ruled): either
+`strip_code` learns to keep a fence that spans a whole document body, or the
+architecture files drop the fence. The clause's cross-references are correct
+in the text either way — this is the graph failing to see them, not their
+absence. The tool was run as CLAUDE.md requires and its result reported rather
+than replaced by a grep.
+
+### ACT 4 — R-VOC-2's PARTITION CHECK, BUILT
+
+`tests/test_regime_vocabulary_conformance.py`, **9 tests**. One
+implementation, `partition(live, retired, added)`, drives both the live
+assertion and every property test — a separate mock would let the properties
+pass against a rule the real check does not use.
+
+**The register lives in the contract; the check reads it.** `RETIRED_STATES`
+and `ADDED_STATES` are in `contracts/regime.py` beside the vocabulary they
+qualify. `test_the_register_is_never_defined_in_this_file` asserts it rather
+than trusting convention: were they moved into the test, the test would BE the
+record and record and contract would be two copies of one fact — R-002's shape
+arriving inside the check built to prevent it.
+
+**The four properties, each with its test:**
+
+1. **Unruled deletion fails.** Dropping `LIQUIDITY_STRESS` without a record
+   shrinks the union below the pinned copy. Green is available only by
+   recording a `RetiredState` carrying ruling, date and ground — the check is
+   not softened, the register absorbs the change, and the register bears
+   `RemovalRecord`'s evidence burden. *This is the case containment could not
+   catch, and the reason containment was rejected.*
+2. **A laundered deletion fails.** A retirement invented for a name never in
+   the pinned copy ENLARGES the union while the deletion shrinks it, so they
+   do not cancel; the test asserts the invented name and the missing real one
+   separately. Without this the register would be a way to buy silence.
+3. **Unruled addition fails** until an `AddedState` record carries it. §21's
+   forward provision anticipates a behaviour-named state and it must not land
+   quietly.
+4. **Editing the pinned copy fails** — here, and independently at the byte-pin
+   (`test_scenario_oracle_fidelity.py`, 30 passed, unedited).
+
+**`AddedState` makes §21's burden structural**: `amendment` and
+`evidence_of_persistence` are positional and undefaulted, so the first lawful
+addition cannot be recorded with less than §21 asks. A test asserts the
+incomplete construction raises.
+
+**The generalisation is pinned against the ruling.** R-VOC-2 ratified
+`PINNED == REGIME_STATES | RETIRED_STATE_NAMES`; the implementation subtracts
+`ADDED_STATE_NAMES` so additions are expressible.
+`test_with_an_empty_added_register_it_is_the_ratified_form` asserts that with
+`ADDED_STATES == ()` the two expressions are the same set — so the
+generalisation cannot have quietly changed what was ratified.
+
+**The cost, stated in the module rather than discovered later.** The pinned
+copy is a HISTORICAL BASELINE, not a live mirror: as the register grows this
+check verifies bookkeeping more and membership less. That is why it is not the
+only check — `test_the_vocabulary_is_the_six_behavioural_states_plus_the_
+projection` asserts membership literally against §21, independent of the
+pinned copy. Neither is redundant.
+
+### ACT 5 — THE STANDING CLAIMS RECONCILED
+
+`contracts/regime.py`'s recorded gap is **struck, not deleted**, with a dated
+note saying what closed it — the amendment is only legible against the absence
+it closed. `ARCHITECTURAL_SOURCE = "ARCH-06 §21"` is now cited in the refusal
+message, so a caller offering an unknown state is told WHERE the rule lives
+rather than merely that one exists. Each `RetiredState` carries
+`architectural_source` naming §21's clause — a field that could not have been
+populated last turn, because there was no section to cite.
+
+### RECORD CORRECTION — COMMIT ff58614
+
+**Content and message do not correspond.** `ff58614` (2026-08-14 13:17:41)
+contains exactly one file, `adaptive_apex/contracts/regime.py` (+120/−18) —
+R-VOC-1's Act 1, the retirement of the two asset-class states. Its message
+describes Track B: sidecar provenance, the N-timeframe foundation, alignment,
+the R6 sensitivity restoration. **That work landed in `0eccf2a`, 33 files.**
+
+So `git log` reads as though R-VOC-1 never happened and as though Track B
+landed twice. **History is not rewritten** — the discrepancy is recorded here,
+which is the append-only remedy this file exists for. Addendum 56 is R-VOC-1's
+record; this note is the pointer from the commit graph to it.
+
+### SUITE
+
+**1662 → 1671 passed, 1 skipped; 1663 → 1672 collected. Zero red.**
+
+* **+9 tests**, all in the new `tests/test_regime_vocabulary_conformance.py`.
+  No existing test edited, deleted or weakened.
+* Byte-pins absolute: `family_c.py` and `family_c_rev.py` show no diff;
+  `test_scenario_oracle_fidelity.py` 30 passed, unedited.
+* No gate criterion moved; the register is unchanged at 180/46.
+
+### WHAT THIS ENTRY DOES NOT DO
+
+- Does not amend §35. No contradiction was found; the shared support-cap
+  sentence is proposed for retention, with reasons.
+- Does not fix `sectiongraph.py` or unfence the architecture files. Recorded
+  and proposed; both are separate acts.
+- Does not correct `family_c.py`'s "AMOS §22" caption (byte-pinned), rewrite
+  commit history, touch the estimator, the parameter store, or the Binance
+  series' provenance.
+
+Status: **M14 BLOCKED, unchanged** — coverage, ground truth, Sharia authority.

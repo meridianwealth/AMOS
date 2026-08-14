@@ -124,15 +124,36 @@ def require_uncertainty_reason(reason: str) -> str:
 # the fact against a single shared vocabulary, which is the only way the
 # grouping means anything.
 #
-# **WHAT §21 DOES AND DOES NOT SAY — A RECORDED GAP, NOT A RESOLVED ONE.**
-# §21 line 34 states that a call is "a probability distribution across regime
-# states" and enumerates the closed UNCERTAINTY-REASON set at line 35, but it
-# ENUMERATES NO REGIME STATES ANYWHERE, and neither does any other section: the
-# strings appear nowhere in the vault. `family_c.py:24` cites "AMOS §22" for
-# them and §22 is resource-allocation. So the sentence below about a new state
-# being "a §51 amendment" names a route whose target section does not yet state
-# the set. Recorded here rather than resolved: choosing where the vocabulary is
-# written down is a governance act, not a code change.
+# ~~WHAT §21 DOES AND DOES NOT SAY — A RECORDED GAP, NOT A RESOLVED ONE.~~
+# ~~§21 enumerates no regime states anywhere, and neither does any other
+# section; the strings appear nowhere in the vault. So the sentence below about
+# a new state being "a §51 amendment" names a route whose target section does
+# not yet state the set.~~
+#
+# **CLOSED 2026-08-14 by R-VOC-3.** The gap above was real when written and is
+# now filled: §21 carries the enumeration at line 35, immediately after the
+# distribution clause it answers and immediately before the uncertainty closed
+# set, and it carries the vocabulary's OBLIGATIONS and not merely its names —
+# mass on the six only, MIXED_OR_UNCERTAIN as a derived projection that may not
+# carry mass, the support cap as a cap on the SUPPORT and not the VOCABULARY,
+# and R-VOC-1's retirement with its forward provision. The struck text is left
+# standing because the amendment is only legible against the absence it closed.
+#
+# **`family_c.py:24` still cites "AMOS §22" for the vocabulary, and §22 is
+# resource-allocation.** Byte-pinned; recorded as a defect in the reference
+# port, not corrected here.
+#
+# **THIS MODULE IS A COPY, NOT THE AUTHORITY.** §21 is. R-OM-2's neutral home
+# exists so that production and the scenario oracles read one runtime copy
+# rather than production reading its vocabulary from the harness that judges
+# it; it never made this file the source. A seventh substantive state is a §51
+# amendment TO §21 — the route is now real and named, where before it gestured
+# at a section that held nothing.
+
+#: The architectural authority for everything in this section of the module.
+#: Cited in refusals so a caller is told where the rule lives, not merely that
+#: one exists.
+ARCHITECTURAL_SOURCE = "ARCH-06 §21"
 
 #: The six states a distribution may place mass on. Was eight until R-VOC-1.
 SUPPORT_STATES: frozenset[str] = frozenset({
@@ -176,6 +197,10 @@ class RetiredState:
     ruled_on: str
     ground: str
     forward_provision: str = ""
+    #: Where the retirement is written into the architecture. Empty until
+    #: R-VOC-3 (2026-08-14) gave §21 the vocabulary; before that there was no
+    #: section to cite, which is the gap R-VOC-3 closed.
+    architectural_source: str = ""
 
 
 #: Retired members, each with the ruling that authorises its absence.
@@ -197,6 +222,7 @@ RETIRED_STATES: tuple[RetiredState, ...] = (
             "(funding-rate stress, weekend liquidity collapse), never the "
             "asset class, so it stays emittable for anything else exhibiting "
             "the same condition."),
+        architectural_source="ARCH-06 §21, regime state vocabulary clause",
     ),
     RetiredState(
         name="CRYPTO_RISK_OFF",
@@ -206,11 +232,44 @@ RETIRED_STATES: tuple[RetiredState, ...] = (
                 "decisions; it does not NAME states."),
         forward_provision=(
             "As CRYPTO_RISK_ON: behaviour-named, never asset-class-named."),
+        architectural_source="ARCH-06 §21, regime state vocabulary clause",
     ),
 )
 
 #: Just the names, for set arithmetic against the pinned copy.
 RETIRED_STATE_NAMES: frozenset[str] = frozenset(r.name for r in RETIRED_STATES)
+
+
+@dataclass(frozen=True)
+class AddedState:
+    """A state admitted to the vocabulary AFTER the pinned copy was frozen.
+
+    The symmetric half of `RetiredState`, and it carries a heavier burden
+    because §21 imposes one: a new substantive state is a §51 amendment WITH
+    EVIDENCE OF PERSISTENCE, so `amendment` and `evidence_of_persistence` are
+    required rather than optional. A state admitted without either is a
+    vocabulary widened by writing a string, which is the act §21's clause
+    exists to prevent.
+
+    Empty today. It exists so that the conformance check can distinguish a
+    RULED addition from an unruled one — without it, every addition would look
+    identical to a defect and the first lawful amendment would have to soften
+    the check to land.
+    """
+
+    name: str
+    ruling: str
+    ruled_on: str
+    amendment: str                  # the §51 amendment that admitted it
+    evidence_of_persistence: str    # §21 requires it; a claim is not evidence
+    ground: str
+
+
+#: Admitted since the pinned copy was frozen. **Empty**, so the partition
+#: reduces to R-VOC-2's ratified form `PINNED == REGIME_STATES | RETIRED`.
+ADDED_STATES: tuple[AddedState, ...] = ()
+
+ADDED_STATE_NAMES: frozenset[str] = frozenset(a.name for a in ADDED_STATES)
 
 
 class RegimeStateUnknown(ValueError):
@@ -249,9 +308,9 @@ def require_support_state(state: str) -> str:
     if state not in SUPPORT_STATES:
         raise RegimeStateUnknown(
             f"{state!r} is not one of the six states the vocabulary permits "
-            f"mass on: {sorted(SUPPORT_STATES)}. The vocabulary is closed; a "
-            "seventh substantive state is a §51 amendment with evidence of "
-            "persistence — see the recorded gap above about which section "
-            "would carry it."
+            f"mass on: {sorted(SUPPORT_STATES)}. The vocabulary is closed and "
+            f"{ARCHITECTURAL_SOURCE} holds it; a seventh substantive state is "
+            "a §51 amendment to that section with evidence of persistence, "
+            "and it lands there before it lands here."
         )
     return state
