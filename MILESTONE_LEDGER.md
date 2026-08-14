@@ -14250,3 +14250,822 @@ moved; the register is unchanged at 180/46. No vault file edited.
 - Does not regenerate `00-section-backlinks.md`.
 
 Status: **M14 BLOCKED, unchanged** — coverage, ground truth, Sharia authority.
+
+
+## Milestone 14 — addendum 63: the library probe, and the first fitted
+## regime estimator
+
+Date: 2026-08-14
+Baseline: **1816 passed / 1 skipped / 1817 collected.**
+
+---
+
+# ACT 1 — THE PROBE. **THE RULING IS CONFIRMED, AND STRENGTHENED.**
+
+Scratch venv only; nothing in the repo touched, no dependency declared.
+statsmodels **0.14.6**, numpy 2.5.2, scipy 1.18.0, Python 3.14.3.
+
+### 1. statsmodels' filtered/smoothed exposure — **THE LOAD-BEARING CLAIM, HELD**
+
+Both are **separately named, first-class attributes** on the results object:
+
+    filtered_marginal_probabilities    (600, 2)
+    smoothed_marginal_probabilities    (600, 2)
+    predicted_marginal_probabilities   (600, 2)
+    (+ filtered_joint_, smoothed_joint_, predicted_joint_, initial_)
+
+They are **not the same object**, **not numerically equal** — max difference
+**0.638** on the probe series — and **neither is a default**: a caller names
+the one it wants. §21's FILTERED-only rule is enforceable by naming, exactly
+as the ruling assumed.
+
+### 2. Information criteria — **ALL THREE PRESENT**
+
+`res.aic`, `res.bic`, `res.hqic` all exist as attributes with values
+(-3335.75 / -3309.37 / -3325.48 on the probe). **R-EST-3's first conjunct
+needs no arithmetic of our own** — nothing is missing.
+
+### 3. hmmlearn's filtered output — **NONE. THE RULING'S ARGUMENT IS STRONGER
+### THAN IT CLAIMED.**
+
+**hmmlearn could not be installed here, and that is itself a finding.** Latest
+is 0.3.3; its wheels cover **cp38–cp313 only, no cp314**, and the source build
+fails on this machine: *"Microsoft Visual C++ 14.0 or greater is required."*
+So it was read from the 0.3.3 sdist instead — the actual current source, which
+is stronger than documentation and weaker than a probe, and is labelled as
+such.
+
+Public surface: `aic, bic, converged, decode, fit,
+get_stationary_distribution, predict, predict_proba, report, sample, score,
+score_samples`. **The string "filtered" does not occur in `base.py` or
+`hmm.py` at all.** `score_samples` returns posteriors from
+`_compute_posteriors_log(fwdlattice, bwdlattice)` — both lattices, therefore
+SMOOTHED. The forward lattice is a local variable inside `_score_log`.
+
+**So in statsmodels the FORBIDDEN quantity is merely separately named; in
+hmmlearn the REQUIRED quantity is absent from the public API.** The ruling
+said the split rests on the forbidden quantity being unreachable by accident;
+the sharper truth is that hmmlearn cannot supply the required one at all.
+
+### 4. hmmlearn's criteria — **NATIVE, and a small correction**
+
+`aic()` and `bic()` are real methods (`-2*score + 2*n_params`, and the BIC
+form), not something a caller computes. **`hqic` is absent.** They are METHODS
+taking `X`, not attributes — they recompute the score on data passed in.
+
+### Also confirmed
+
+* **`search_reps` exists** (default 0) — and **`fit()` takes NO generator or
+  seed argument**: its signature contains no `random_state`, `rng` or `seed`,
+  and the random start search calls **`np.random.uniform`**, numpy's GLOBAL
+  legacy RNG. **Reproducibility requires seeding the global state**, which is
+  a constraint on the fit rather than a preference, and is why `rng_seed` is a
+  required parameter-store field.
+* **hmmlearn's `random_state` IS a constructor parameter** —
+  `__init__(self, n_components, algorithm, random_state, n_iter, ...)`, stored
+  as `self.random_state`, resolved through sklearn's `check_random_state`.
+
+**VERDICT: proceed.** No probe result contradicts the ruling.
+
+**RECORDED FOR TURN C:** hmmlearn is **not installable on this machine**
+without MSVC build tools or a Python ≤3.13. Turn C's synthetic harness is
+scheduled against it, and that is a real obstacle to plan around rather than
+discover.
+
+---
+
+# ACT 2 — THE FIT
+
+Fitted on the provenanced BTC daily series, **trusted prefix only**: 1237 of
+1238 bars, the final one excluded because it had not closed when the file was
+written (R-TB-4). 1237 closes → **1236 log returns** — returns, not levels, as
+ruled. Span **2023-01-01 .. 2026-05-21**.
+
+### THE FITS
+
+| | k=2 | k=3 |
+|---|---|---|
+| converged | **True** | **True** |
+| log-likelihood | 2931.7674 | 2947.8571 |
+| AIC | −5851.535 | **−5871.714** |
+| BIC | **−5820.817** | −5810.279 |
+| HQIC | −5839.980 | **−5848.606** |
+| smoothed mass | 0.590 / 0.410 | 0.093 / 0.313 / 0.594 |
+| diag(P) | 0.752 / 0.642 | 0.756 / 0.489 / 0.692 |
+| state sd | 0.0126 / 0.0352 | 0.0484 / 0.0080 / 0.0246 |
+| annualised vol | 24.1% / 67.2% | 92.5% / 15.3% / 47.1% |
+
+### R-EST-3's FOUR CONJUNCTS — **SELECTED: TWO**
+
+| # | conjunct | value | verdict |
+|---|---|---|---|
+| 1 | information criteria (all three favour three) | AIC ✓ (−5871.7 < −5851.5), HQIC ✓ (−5848.6 < −5840.0), **BIC ✗** (−5810.3 > −5820.8) | **FAIL** |
+| 2 | state occupancy ≥ 1% | min smoothed mass **0.0934** | PASS |
+| 3 | transition persistence ≥ 0.80 | min diagonal **0.4885** (duration 2.0 bars) | **FAIL** |
+| 4 | economic separation, sd ratio ≥ 1.5 | **6.029** | PASS |
+
+Two conjuncts failed, so **two states**. The BIC disagreement is the
+diagnostic working, not a tie to be broken: BIC penalises parameters most
+heavily and R-EST-3 requires all three criteria, precisely so that a split
+decision resolves conservatively.
+
+### THE TWO NEW THRESHOLDS — PROPOSED, WITH BASES
+
+R-EST-3 names conjuncts 3 and 4 and supplies no figures. Both are **chosen a
+priori** and neither is measured; both are proposed for ratification.
+
+**Conjunct 3 — `MIN_DIAGONAL = 0.80`.** Basis: expected run length in a state
+is 1/(1 − p_ii). At 0.80 that is **5 bars**; below it a "regime" on daily data
+lasts under a trading week and cannot be told apart from short-run
+autocorrelation in volatility. A parameter-free alternative was considered and
+rejected as too weak alone — p_ii > π_i (more persistent than an i.i.d. draw
+with the same marginal) is necessary but not sufficient, and a chain can clear
+it while switching every other bar.
+
+**Conjunct 4 — `MIN_SD_RATIO = 1.5`, on the CONDITIONAL STANDARD DEVIATION.**
+Basis: position size scales roughly as 1/volatility, so a 1.5× volatility
+difference implies a **~33% difference in size** — the smallest gap that
+changes an allocation rather than being absorbed by rounding. A consumer that
+would size two states identically has not been given two states. Measured on
+volatility rather than means because in financial return series the mean
+separation is small and noisy while the volatility separation is the signal —
+visible here: means differ by 0.2%/day, standard deviations by 2.8×. **Mean
+separation is RECORDED but not gated**, so the figure is on file for a future
+ruling without this build asserting a threshold nothing supports.
+
+### CONJUNCT 2's AMBIGUITY, RESOLVED AND STATED
+
+The cited 1% is ambiguous between smoothed mass, filtered mass and Viterbi
+share. **Smoothed mass is used**, for three reasons: it IS the quantity the
+fit maximises against (the EM responsibilities γ ARE the smoothed posteriors),
+so a state with near-zero smoothed mass is a state the fit found no evidence
+for; it is what the literature's mixing-proportions check monitors; and
+Viterbi share is a HARD assignment that can report exactly 0 for a state
+carrying real mass, which at a 1% threshold is the difference between "absent"
+and "rare".
+
+**§21's FILTERED-only rule does not bind here, and the reason is recorded:**
+that rule governs what may inform a DECISION. This is model selection —
+offline, once, over a window whose end is known by construction. **Stated
+consequence:** the diagnostic measures a different quantity from the one the
+deployed detector emits, so a state can be well-occupied in smoothed terms and
+rarely dominant in filtered terms.
+
+### CONJUNCT 2's DOUBLE DUTY, RECORDED WITH ITS BASIS
+
+It serves **over-specification AND spurious-maximum detection** — the
+literature's mixing-proportion monitoring (Lagona et al.; short-EM
+class-proportion checks). **This changes how a failure should be read**: a
+near-empty state is over-specification OR a spurious maximum, and this
+conjunct does not distinguish them. Written into the recorded criterion.
+
+### NON-CONVERGENCE IS A FIRST-CLASS OUTCOME
+
+`converged` is a FIELD on `RegimeFitOutcome`, not an exception. An unconverged
+three-state fit **fails conjunct 1 regardless of its criteria** — an
+unconverged optimum's likelihood is not a likelihood anyone can compare — and
+is recorded, never crashed on and never silently retried. Both fits here
+converged; the path is tested with a constructed unconverged outcome.
+
+### SEED STABILITY — EVIDENCE, NOT TUNING
+
+`search_reps=50`, and five seeds (20260814, 1, 42, 777, 2026) produced an
+**identical log-likelihood, 2931.7674**, differing only by **label
+permutation** (states swapping index). That is evidence the optimum is global
+for this series rather than a spurious local maximum. **Label switching is
+present** and is a known HMM identification issue, not a defect — recorded so
+a later reader does not mistake it for instability.
+
+### **THE SANITY READ: THE STATES LOOK LIKE A VOLATILITY MIXTURE, NOT A
+### REGIME PROCESS**
+
+The four conjuncts selected two states and the eye catches what they do not.
+
+**The selected two-state model would itself FAIL conjunct 3.** Its diagonals
+are **0.7521 and 0.6422** — expected durations **4.0 and 2.8 bars** — against
+the 0.80 floor proposed for the three-state test. R-EST-3 applies its
+conjuncts to the THREE-state candidate and names two as the fallback **without
+a floor of its own**, so this fit is admissible under the ruling as written.
+It is also weakly persistent.
+
+Read economically: the two states are **24% and 67% annualised volatility**
+with a 2.8× separation — that part is clean and interpretable. But a regime
+that lasts three to four days is not a regime a daily strategy can act on; it
+is closer to a **two-component Gaussian mixture absorbing the fat tails of
+daily crypto returns** than to a persistent regime process. The high-vol state
+also carries the *higher* mean (0.25%/day vs 0.04%), which is the opposite of
+the risk-off reading one would expect and is consistent with the mixture
+interpretation rather than a risk-on/risk-off one.
+
+**This is recorded as a stated gap on the parameter set, not worked around.**
+No threshold was moved and no specification was tuned to produce a nicer
+answer — that would be building to the check.
+
+### THE ENVELOPE EMITTED
+
+`runtime/regime_parameters.py` registers
+`regime_markov_switching@btc-usd-1d-20260814` with both times
+(`recorded_at` 2026-08-14, `fit_input_span_end` 2026-05-21),
+`effective_from_decided_by` = Hussain with its basis, the full four-conjunct
+diagnostic, `window_depth_bars` 1236 (≥ 250), `rng_seed` 20260814, and **four
+stated gaps**: the ~1.1-effective-instruments gap, the conjunct-3 finding
+above, single-instrument/single-venue/no-holdout, and the Gaussian-emission
+caveat.
+
+**The two-conjunct refusal, demonstrated against the real fit:** a copy
+back-stamped with `fit_input_span_end` in December passes the knowledge-time
+conjunct for a September call and is refused on the data conjunct.
+
+### DEPENDENCY, NOT ADDED — A DECISION FOR THE OPERATOR
+
+`statsmodels` is imported **lazily inside `fit_specification`** and is NOT in
+`requirements.txt`. The repo environment does not have it, so
+`test_the_recorded_fit_reproduces` SKIPS there — and a skip is not a pass, so
+`test_the_fit_refuses_rather_than_degrading` pins that the fit RAISES rather
+than degrading to a hand-rolled EM. **Verified under the scratch env: with
+statsmodels present the reproduction test RUNS and PASSES**, re-deriving
+llf 2931.7674 and the state standard deviations from the raw file.
+
+Declaring the dependency is a real change to the estate's install surface and
+is left for ruling.
+
+### THE STALENESS GUARD, AND A SECOND NARROWING
+
+Eighth firing, on `runtime/regime_parameters.py` — note that
+`research/regime_fit.py` did NOT trigger it, because `WATCHED` covers
+`runtime` and `execution` only. **Nothing became scoreable**, and RG2-2/3/4
+narrowed the same way RG1-3 did last turn: their blocker was *"a real
+estimator"*; one now exists, and the remaining blocker is **wiring** —
+`RegimeAssess` still constructs `PlaceholderEstimator`, so `assess()` still
+emits the placeholder. Struck in place with a dated note. Blocker moved from
+"no fit exists" to "the fit is not connected".
+
+### SUITE
+
+**1816 → 1834 passed, 1 → 2 skipped; 1817 → 1836 collected. Zero red.**
+**+18 tests**, all in `tests/test_regime_fit.py`. The second skip is the
+statsmodels-gated reproduction test, which passes when the library is present.
+
+Byte-pins absolute: `family_c.py` and `family_c_rev.py` show no diff;
+`test_scenario_oracle_fidelity.py` 30 passed, unedited. No gate criterion
+moved. No vault file edited.
+
+### WHAT THIS ENTRY DOES NOT DO
+
+- Does not wire SVC-024 — it still has zero callers, the freshness rule is
+  unruled, and that is a separate act.
+- Does not declare statsmodels as a dependency.
+- Does not build the synthetic harness or grade any RG scenario (Turn C).
+- Does not tune the specification, move a threshold, or hold out a test
+  period; the fit is in-sample description and says so.
+
+Status: **M14 BLOCKED, unchanged** — coverage, ground truth, Sharia authority.
+
+
+## Milestone 14 — addendum 64: the feature vector, Apex's filter, and a fit
+## blocked by the environment
+
+Date: 2026-08-14
+**Ratified by: Hussain, 2026-08-14** — R-EST-7, R-EST-8, R-EST-9.
+
+Baseline: **1834 passed / 2 skipped / 1836 collected.**
+
+**ACTS 1, 2 AND 5 ARE DELIVERED IN FULL. ACT 3 IS BLOCKED — hmmlearn cannot
+be installed on this machine — SO ACT 4's SANITY READ CANNOT BE PERFORMED.**
+The blockage is environmental, not a refutation of any ruling, and the fit
+code is written, tested-where-testable and ready to run.
+
+---
+
+### R-EST-7, R-EST-8, R-EST-9 — VERBATIM
+
+**R-EST-7:** *"the observable is a feature vector, not raw returns. At minimum
+log returns plus a realized-volatility measure; further features (drawdown
+from a rolling peak, a trend or range measure) proposed by you with R1 bases.
+Every feature must be stationary — a documented requirement, since trending
+indicators mislead the model and must be differenced or detrended. Every
+feature must also be computable from the trusted prefix alone and must obey
+R-TB-3: no feature may use a bar that had not closed at the decision moment."*
+
+**R-EST-8:** *"hmmlearn fits; Apex owns the filter. [...] the forward
+recursion is implemented in Apex from the fitted parameters — startprob_,
+transmat_, means_, covars_ — not read from a library internal. Do not depend
+on _do_forward_pass or any private method. [...] filtering is the
+gate-critical computation — it produces the call that informs a decision."*
+
+**R-EST-9:** *"statsmodels becomes a test-side oracle, not production.
+Validate your filter implementation against filtered_marginal_probabilities on
+a univariate case where both can run."*
+
+**The principle the source states, recorded verbatim because it is the
+principle and not an implementation note:** *"this choice is not a minor
+implementation detail — it changes what 'regime' means in your model."*
+
+---
+
+# ACT 1 — THE FEATURE VECTOR
+
+Three features, all computed from the trusted prefix (1237 of 1238 bars).
+
+| feature | lookback | stationarity basis |
+|---|---|---|
+| `log_return` | 1 bar | First difference of a log price. Log prices are I(1); the difference is I(0) **by construction**. R-EST-7's stated minimum. |
+| `log_realized_vol` | 20 bars | **The LOG, not the level.** Raw realized volatility is right-skewed, bounded below at zero and strongly persistent; its logarithm is approximately Gaussian and far closer to stationary. This matters for a GAUSSIAN emission specifically — a right-skewed input gets a state put on the skew, **which is the first fit's failure mode**. |
+| `drawdown` | 60 bars | Bounded in (−1, 0] by construction — a ratio to a rolling maximum — so it **cannot trend** and needs no differencing. |
+
+**Lookbacks, R1 bases, both chosen a priori.** `RV_LOOKBACK = 20`: the
+conventional monthly window, and near the shortest giving a usable second
+moment — the relative standard error of a standard deviation from n
+observations is ~1/√(2(n−1)), which is ~16% at n=20 and ~24% at n=10.
+`DRAWDOWN_LOOKBACK = 60`: one quarter, the shortest conventional horizon at
+which the rolling peak is a real high rather than last week's noise while
+still returning to zero within a normal cycle.
+
+**Why a third feature at all.** Drawdown is the one feature here that is NOT a
+volatility measure — it carries position-within-the-cycle, which volatility
+discards. Its orthogonality is **measured, not assumed**:
+
+    correlation      log_return   log_rv    drawdown
+    log_return         +1.000     +0.045     +0.224
+    log_realized_vol   +0.045     +1.000     -0.268
+    drawdown           +0.224     -0.268     +1.000
+
+All |ρ| ≤ 0.268. That matters concretely: a full-covariance Gaussian HMM on
+near-collinear features has a near-singular covariance and fits something
+meaningless, so the figure belongs beside the fit rather than in a reviewer's
+head.
+
+### R-TB-3 COMPLIANCE, ASSERTED BY PERTURBATION NOT INSPECTION
+
+Every window is **backward-looking and inclusive of the current bar**:
+feature at index t uses bars in [t−L+1, t]. `test_no_feature_reaches_forward`
+changes a LATE close and asserts no earlier row moves — an off-by-one that
+included t+1, or a window that accidentally centred itself, fails there and is
+invisible to a reading of the slice expression. A second test asserts the
+**prefix property at the feature layer**: rebuilding from a truncated series
+reproduces every row the truncation still covers.
+
+### THE WARM-UP COST, REPORTED
+
+| | |
+|---|---|
+| trusted closes | 1237 |
+| log returns | 1236 |
+| warm-up (binding: drawdown) | 60 bars |
+| **usable n** | **1177** |
+| R-EST-5's floor | 250 — **cleared with 4.7× margin** |
+
+---
+
+# ACT 2 — THE FILTER, AND ITS ORACLE
+
+`runtime/regime_filter.py`. The forward recursion, from parameters:
+
+    α_1(i) ∝ π_i · b_i(x_1)
+    α_t(i) ∝ [ Σ_j α_{t-1}(j) · A[j][i] ] · b_i(x_t)
+
+normalised at every step. **Observation t+1 appears nowhere in α_t**, and the
+backward pass is simply not implemented — smoothing is not something a caller
+can reach by passing a flag.
+
+**Numerically:** log-sum-exp at each step, Cholesky for the multivariate
+density, forward substitution rather than an explicit inverse. Unnormalised
+forward variables underflow to zero within a few hundred observations, and **a
+filter that silently underflows returns a uniform posterior that looks like
+honest uncertainty** — which is why the normalisation is per-step and not
+deferred.
+
+**No private methods.** `_do_forward_pass` and friends are off limits and a
+test asserts they are absent from the code body (scanning the module docstring
+would flag its own prohibition — that was a real test bug, found and fixed).
+The filter's entire input is the four parameter arrays, so a fit produced
+anywhere filters identically.
+
+**A non-positive-definite covariance RAISES rather than being regularised**: a
+nudged covariance is a different model from the one that was fitted, and
+silently fitting one is how a singular fit becomes an invisible one.
+
+### R-EST-9 — THE ORACLE, AND THE NUMBER
+
+Validated against statsmodels' `filtered_marginal_probabilities` on the real
+BTC daily return series, 1236 observations, two states:
+
+    MAX |apex − statsmodels| = 5.551e-16
+
+That is ~2.5 machine epsilons — **agreement to floating point**, which is the
+deliverable the ruling asked for.
+
+**TOLERANCE ASSERTED: 1e-12.** R1 — chosen a priori at roughly three orders of
+magnitude above the measured divergence, so the test pins "the same
+computation" without failing on a BLAS or compiler difference that reorders a
+sum. A tolerance AT the measured value would pin this machine rather than the
+algorithm; looser than 1e-12 would admit a genuinely different recursion.
+
+**The transposition the oracle exists to catch.** statsmodels'
+`regime_transition` is P[i,j] = P(Sₜ=i | Sₜ₋₁=j); `FittedHMM.transmat` is
+row-stochastic P(j|i). The oracle test transposes explicitly and comments why
+— **a filter with the matrix the wrong way round is silently plausible**, and
+this is precisely the class of error a hand-rolled gate-critical routine
+invites. A negative control asserts a column-stochastic matrix is refused at
+construction.
+
+**Also pinned without any library**: the first step and second step against
+hand-computed Gaussian densities; every row a distribution; an absorbing chain
+staying absorbed; the perturbation test; and **the prefix property at the
+routine level** — filtering 1..t alone equals filtering 1..T read at t, which
+is what RG2-4 will test at the scenario level.
+
+---
+
+# ACT 3 — **BLOCKED. THE FIT DID NOT RUN.**
+
+**hmmlearn cannot be installed on this machine, and this was verified rather
+than assumed:**
+
+* Only Python **3.14.3** is present (`py -0` lists one interpreter).
+* hmmlearn's latest, **0.3.3**, ships wheels for **cp38–cp313 only** — no
+  cp314. Checked against the PyPI API, not documentation.
+* The source build fails: *"Microsoft Visual C++ 14.0 or greater is
+  required."* No Visual Studio or Build Tools directory exists on the machine.
+* Tried 0.3.2 as well; same failure.
+
+**WHAT WAS NOT DONE, AND WHY.** `pomegranate` ships a **pure-Python wheel**
+and would have installed. It was not used. Substituting a different library —
+or hand-rolling EM, which is well within reach given the filter above — would
+produce numbers and would be **a different model from the one R-EST-6 and
+R-EST-8 ratified**. The estate's posture on exactly this was set last turn
+when the univariate fit refused to degrade, and it is unchanged: *"an
+estimator whose provenance is 'we wrote our own' is a different model."*
+
+**WHAT WAS DELIVERED INSTEAD.** `fit_multivariate` is written against
+hmmlearn's real API with `random_state` threaded (a constructor parameter,
+unlike statsmodels' global-state search), returning both a `RegimeFitOutcome`
+and a `FittedHMM` ready for Apex's filter. It is import-tested, its refusal is
+tested, and its live test is `skipif`-gated and **has never executed**. Said
+plainly rather than implied: a skip is not a pass.
+
+**HQIC is computed, and the fact that it is computed is recorded.** hmmlearn
+ships `aic()` and `bic()` as METHODS and **no HQIC**; R-EST-3's first conjunct
+names all three, so `hannan_quinn(lnL, k, n) = 2k·ln(ln n) − 2lnL` is
+implemented and hand-checked. The free-parameter count is written out
+explicitly — (k−1) + k(k−1) + kd + kd(d+1)/2 — because a wrong count moves
+AIC, BIC and HQIC **together**, which reads as agreement between the criteria
+rather than as a shared error.
+
+**The thresholds remain PROPOSED and unratified**: `MIN_DIAGONAL = 0.80`,
+`MIN_SD_RATIO = 1.5`. No conjunct table can be produced for a fit that did not
+run, and constructing one from the univariate fit would be reporting the old
+specification's numbers under the new one's heading.
+
+# ACT 4 — **THE SANITY READ CANNOT BE PERFORMED**
+
+Do the states persist? Do their volatilities separate? Does the high-volatility
+state still carry the higher mean? **All three are unanswerable without the
+fit**, and answering them from the previous specification would be exactly the
+error this turn exists to correct.
+
+What CAN be said, and is worth saying: the diagnosis was **the observable**,
+and the observable is now built and verified — stationary, non-collinear,
+warm-up costed, and provably free of forward reach. The three-feature vector
+carries volatility *level* and *cycle position*, which the return series
+discarded and which the first fit therefore could not express. Whether that
+changes the answer is an empirical question and it remains open.
+
+---
+
+# ACT 5 — DEPENDENCY DECLARATION
+
+**There was no dev/test convention. Confirmed rather than assumed:**
+`requirements.txt` carried six entries, while `pytest` (imported by **94** test
+modules) and `matplotlib` (imported by one module under `adaptive_apex/`) were
+undeclared. `scipy` and `sklearn` are importable but imported by **nothing**
+under `adaptive_apex/` — ambient, not dependencies.
+
+**Landed:**
+* `hmmlearn` → `requirements.txt`, with its Python-3.14 unavailability
+  recorded in the file itself, so the blocker stays visible rather than
+  becoming folklore.
+* `statsmodels` → new `requirements-dev.txt`, as R-EST-9's **test-side
+  oracle**. Adding it to the production list would have widened the very gap
+  this act names.
+* `pytest` → `requirements-dev.txt`, previously undeclared.
+
+**THE PROPOSED CONVENTION, for ruling:**
+
+    requirements.txt      — imported by adaptive_apex/ at runtime.
+    requirements-dev.txt  — imported only by tests/, scripts/ or tooling.
+
+**Recorded, not fixed:** `matplotlib` belongs in `requirements.txt` by that
+rule and is not added here — correcting a pre-existing declaration gap is a
+separate decision from declaring this turn's, and it is not taken
+unilaterally.
+
+---
+
+### THE STALENESS GUARD
+
+Ninth firing, on `runtime/regime_filter.py`. Re-read performed; **nothing
+became scoreable**. RG2-4's blocker is unchanged — *"the fit is not
+connected"*, narrowed last turn — though it is worth recording that **the
+prefix property RG2-4 exists to test is now implemented and pinned at the
+routine level**, which is a strictly smaller remaining gap than before.
+Fingerprint updated after the re-read, not instead of it.
+
+### SUITE
+
+**1834 → 1863 passed; 2 → 5 skipped; 1836 → 1868 collected. Zero red.**
+
+* **+29 tests**: 12 features, 16 filter, 4 fit (net of one absorbed).
+* The three added skips are honest ones: two hmmlearn-gated (never executed),
+  one statsmodels-gated in the production env. **Under the scratch env with
+  statsmodels present, both oracle tests RUN AND PASS.**
+* Byte-pins absolute; `test_scenario_oracle_fidelity.py` 30 passed, unedited.
+* No gate criterion moved. No vault file edited.
+
+### WHAT THIS ENTRY DOES NOT DO
+
+- Does not fit. Act 3 is blocked and no substitute was used.
+- Does not report a conjunct table or a sanity read for a fit that did not run.
+- Does not set the persistence floor for the two-state fallback — held
+  deliberately, and it now waits on an environment as well as a result.
+- Does not wire SVC-024, touch the freshness rule, build the synthetic
+  harness, or grade any RG scenario.
+- Does not add `matplotlib` to `requirements.txt`.
+
+**WHAT UNBLOCKS ACT 3**, so the next turn does not rediscover it: a Python
+≤3.13 interpreter on this machine, or MSVC C++ Build Tools installed, or a
+ruling admitting a different library. The first is the cheapest.
+
+Status: **M14 BLOCKED, unchanged** — coverage, ground truth, Sharia authority.
+
+
+## Milestone 14 — addendum 65: the multivariate fit — **REGIMES, NOT A
+## MIXTURE**
+
+Date: 2026-08-14
+Baseline: **1863 passed / 5 skipped / 1868 collected.**
+
+**The re-specification worked.** Persistence went from 2.8–4.1 bars to
+17.8–29.9. The high-volatility state's pathology inverted. All four of
+R-EST-3's conjuncts pass and three states are selected. The parameter set is
+emitted.
+
+---
+
+### ENVIRONMENT CHECK (first, as instructed)
+
+    python     : 3.13.15
+    hmmlearn   : 0.3.3  -- IMPORTS OK
+    statsmodels: 0.14.6
+    numpy      : 2.5.2 | sklearn 1.9.0
+    GaussianHMM importable: True
+
+The blocker is cleared. Python 3.13 was present on the machine and the
+`cp313` wheel installed without a compiler, exactly as stated. The 3.14
+production environment is unchanged and still has neither library — which is
+why the repo modules import both lazily.
+
+---
+
+# ACT 1 — THE FIT
+
+Trusted prefix (1237 of 1238 bars) → feature vector → **n = 1177**.
+
+| | k=2 | k=3 |
+|---|---|---|
+| converged | True | True |
+| llf | 4468.2748 | **4958.0080** |
+| free params | 21 | 35 |
+| AIC | −8894.550 | **−9846.016** |
+| BIC | −8788.064 | **−9668.541** |
+| HQIC | −8854.399 | **−9779.099** |
+| diag(P) | 0.975 / 0.982 | 0.944 / 0.967 / 0.957 |
+| durations (bars) | 40.1 / 55.1 | 17.8 / 29.9 / 23.1 |
+| smoothed mass | 0.440 / 0.560 | 0.308 / 0.329 / 0.363 |
+
+**Convergence history.** Both converged. k=2 reached its tolerance in 25 EM
+iterations, k=3 in 72; the last five log-likelihoods of each run rise
+monotonically by <0.02, which is the tolerance floor rather than a plateau of
+concern. hmmlearn emitted "Model is not converging" warnings on individual
+restarts whose delta went *negative* — recorded, not suppressed, and those
+restarts simply lost the best-of-N comparison.
+
+**FREE-PARAMETER CONVENTION, stated.** My own last-turn finding was that
+`gaussian_hmm_free_parameters` gives **7** for k=2,d=1 where statsmodels
+reports **6**, because statsmodels does not count the initial distribution as
+free. **For the multivariate case I count it** — (k−1) + k(k−1) + kd +
+kd(d+1)/2 — giving 21 and 35. The reason: hmmlearn *fits* `startprob_` by EM,
+so it is an estimated quantity here in a way it is not in statsmodels'
+formulation. The convention matters only for AIC/BIC/HQIC comparability
+BETWEEN the two specifications, and since both use the same convention the
+comparison is internally consistent.
+
+### **MULTI-SEED STABILITY — AND IT IS NOT STABLE**
+
+Five seeds, as last turn:
+
+| seed | k=2 llf | k=3 llf | k=3 diagonals |
+|---|---|---|---|
+| 20260814 | 4466.88 | 4858.12 | 0.911 / 0.959 / 0.962 |
+| 1 | 4468.25 | **4494.04** | **0.002 / 0.288 / 0.981** ← degenerate |
+| 42 | 4493.25 | **4472.25** | **0.000 / 0.000 / 0.976** ← degenerate |
+| 777 | 4468.29 | 4764.46 | 0.951 / 0.954 / 0.971 |
+| 2026 | 4468.23 | 4762.04 | 0.951 / 0.952 / 0.971 |
+
+**Two of five seeds collapse to a degenerate solution** with near-zero
+diagonals — a state the chain leaves immediately. Last turn's univariate fit
+gave an *identical* log-likelihood at every seed; this one does not, and the
+difference is a real property of the richer likelihood surface, not a
+regression.
+
+**So best-of-N restarts were implemented** — the analogue of statsmodels'
+`search_reps`, which R-EST-3's companion ruling already endorses, applied
+where hmmlearn provides no equivalent. Over 30 restarts:
+
+* k=3 log-likelihood ranged **4493.78 … 4958.01** — a 464-point spread.
+* **Only 4 of 30 restarts reached the best optimum.** A single fit misses it
+  ~87% of the time; 30 restarts miss it ~1.3%.
+* k=2 ranged 4464.54 … 4468.27 — far tamer, but it shares the loop, because a
+  specification's multi-modality is not knowable before fitting it.
+
+**The recorded seed did not find the best optimum.** Base seed 20260814 gave
+llf 4858.12; the winning restart was seed **20260821** at 4958.01 — 100 log
+points better. Both numbers are recorded, and the fit is reproducible from the
+base seed *and the restart count together*.
+
+---
+
+# ACT 2 — R-EST-3's FOUR CONJUNCTS: **ALL PASS → THREE STATES**
+
+| # | conjunct | value | verdict |
+|---|---|---|---|
+| 1 | all three criteria favour three | AIC −9846.0 < −8894.5; BIC −9668.5 < −8788.1; HQIC −9779.1 < −8854.4 | **PASS** |
+| 2 | occupancy ≥ 1% (smoothed mass) | min **0.3080** — 30× the threshold | **PASS** |
+| 3 | persistence ≥ 0.80 | min diagonal **0.9438** (17.8 bars) | **PASS** |
+| 4 | separation, sd ratio ≥ 1.5 | **1.8226** | **PASS** |
+
+Contrast the univariate fit, where 1 and 3 failed. **The BIC disagreement is
+gone**: BIC now prefers three states by 880 points.
+
+**Under the PROPOSED thresholds the verdict is three; under ANY plausible
+alternative it is still three.** Conjunct 3 clears 0.80 by 0.14 and would
+clear 0.90; conjunct 4 clears 1.5 by 0.32 and would clear 1.75. The
+new specification's numbers do not argue for different figures — they clear
+the proposed ones comfortably, where the old fit failed them badly. Both
+remain **PROPOSED and unratified.**
+
+### MIN_SD_RATIO UNDER MULTIVARIATE EMISSIONS — RESTATED
+
+The threshold was defined on the conditional standard deviation of a
+*univariate return*. With a feature vector there are three candidate analogues
+and they are not equivalent:
+
+1. **the return feature's own sd** — what is gated, ratio **1.8226**;
+2. **the generalised standard deviation**, det(Σ)^(1/2d) — the natural
+   multivariate analogue, since it reduces to the sd when d=1. Ratio
+   **1.8069**;
+3. **Mahalanobis separation between state means** — measures separation of
+   *locations* rather than *scales*. Measured: s0–s1 2.766, s0–s2 1.772,
+   s1–s2 3.808.
+
+**THE THRESHOLD DOES NOT TRANSFER AUTOMATICALLY, AND IS NOT MADE TO.** 1.5 was
+justified by position size scaling as 1/volatility — a claim about the
+*return's* volatility, not about a three-dimensional volume. So the gate stays
+on (1), where the basis holds, and (2) and (3) are **reported, not gated**, so
+a future ruling has the figures without this build asserting a threshold
+nothing supports. That the two agree here (1.807 vs 1.823) is reassuring and
+is not evidence they always would.
+
+**Per-feature separation, which is where the structure actually lives:**
+
+    log_return      sd-ratio 1.823   means -0.0006 / -0.0020 / +0.0051
+    log_realized_vol sd-ratio 1.105  means -4.066 / -3.593 / -3.816
+    drawdown        sd-ratio 3.924   means -0.081 / -0.175 / -0.016
+
+**Volatility separates by LEVEL (means), not by spread** — sd-ratio 1.105 but
+implied annualised volatilities of 32.7% / 52.6% / 42.1%. Drawdown separates
+most sharply. That is what a regime process should look like and it is not
+what the univariate fit produced.
+
+---
+
+# ACT 3 — THE SANITY READ
+
+**Do the states persist? YES, decisively.** Diagonals 0.9438 / 0.9665 /
+0.9567 → expected durations **17.8, 29.9 and 23.1 bars**. The univariate fit
+gave 2.0–4.1. A three-to-four-week regime is something a daily strategy can
+act on; a three-day one is not.
+
+**Do they separate cleanly, and on what?** Cleanly, and **across all three
+features rather than only volatility** — which is the substantive difference
+from last turn. Volatility separates by level (32.7 / 52.6 / 42.1% annualised),
+drawdown separates most sharply (−8.1% / −17.5% / −1.6%), and the return means
+separate by sign (−0.06% / −0.20% / +0.51% per day).
+
+**Does the high-volatility state still carry the higher mean? NO — IT IS
+INVERTED.** The highest-volatility state (s1, 52.6%) now carries the **worst
+return** (−0.197%/day) **and** the **deepest drawdown** (−17.5%). Last turn's
+sharpest warning sign is gone, and a test asserts both facts so it cannot
+return unnoticed.
+
+**Do the states have an economic reading? YES, without straining:**
+
+* **s0 — CHOP.** 32.7% vol, −0.06%/day, −8.1% drawdown, 17.8 bars. Quiet
+  consolidation: lowest volatility, flat returns, mid-cycle.
+* **s1 — STRESS.** 52.6% vol, −0.20%/day, −17.5% drawdown, 29.9 bars. Highest
+  volatility, worst return, deepest drawdown, and the *longest* expected
+  duration — bear markets grind.
+* **s2 — BULL.** 42.1% vol, +0.51%/day, −1.6% drawdown, 23.1 bars. Elevated
+  volatility with strong positive returns near the highs.
+
+**One honest wrinkle, not smoothed over:** volatility is not monotone in
+return — s2 (bull) has the *second-highest* volatility. That is not an
+artifact; **crypto bull markets are volatile**, and upside volatility is a
+well-documented feature of the asset class. The diagnostic that matters is
+that the *worst* volatility state has the *worst* return, and it does. The
+drawdown feature orders the three cleanly and unambiguously.
+
+### **THE VERDICT: REGIMES.**
+
+Not a better-dressed mixture. Three independent things say so and they are not
+restatements of each other: **persistence** (17.8–29.9 bars, a 6× improvement,
+and a mixture has no reason to be sticky); **the inverted volatility–return
+relationship** (a mixture absorbing fat tails puts the fat tail wherever the
+big moves are, regardless of sign — this fit does not); and **a coherent
+economic reading** across three features where the univariate fit could only
+name "quiet" and "violent".
+
+**R-EST-7 was right, and the diagnosis was exact.** The cause was the
+observable. The same data, the same family of model, the same library
+discipline — and a different answer, because the model was finally shown the
+structure it was being asked to find.
+
+---
+
+# ACT 4 — EMITTED
+
+Both the diagnostic and the sanity read support it, which is the stated
+condition. `regime_markov_switching@btc-usd-1d-mv-20260814`, full envelope:
+both R-PS-1 times, `effective_from_decided_by` with basis, the per-conjunct
+diagnostic, `window_depth_bars` 1177, `rng_seed` 20260814 (base) with the
+winning restart recorded separately, and **five stated gaps**.
+
+**The univariate set is SUPERSEDED, not deleted.** Its `effective_to` closes
+at 2026-08-14T12:00Z where the new one's `effective_from` opens — abutting,
+no gap, no overlap, `CostRegistry` retaining Kraken v1 as the model. A call
+dated that morning still resolves to the set that would have informed it; a
+call dated after resolves to the new one. Tested in both directions.
+
+**The five stated gaps**, each qualifying every call these parameters produce:
+the ~1.1-effective-instruments gap; the **multi-modal likelihood surface**
+(reproducible from base seed *and* restart count, not robust to an arbitrary
+seed); single instrument / venue / resolution with **no holdout**; **Gaussian
+emissions on a bounded feature** (drawdown lives in (−1,0] and cannot be
+Gaussian — a working approximation, not a claim about the density); and the
+diagnostic measuring **smoothed** mass where the runtime filter emits
+**filtered**.
+
+**The held ruling now has its evidence.** R-EST-3 sets no persistence floor
+for the two-state fallback. A properly-specified two-state fit gives diagonals
+**0.975 / 0.982** — clearing the proposed 0.80 easily, where the univariate
+fallback failed it at 0.75 / 0.64. The floor question can now be ruled against
+a well-specified result rather than a badly-configured one.
+
+---
+
+### "A SKIP IS NOT A PASS" — PROVED ON MY OWN TEST
+
+`test_the_multivariate_fit_runs_when_the_library_is_present` was written last
+turn while hmmlearn could not be installed. **On its first execution it
+failed**: it unpacked two values from `fit_multivariate`, which returns three.
+The defect was invisible for exactly as long as the test could not run — which
+is the argument I made last turn, demonstrated against me. It is now a real
+reproduction test: it re-derives the recorded three-state fit from the raw
+file, and asserts the winning seed, the log-likelihood and the diagonals.
+
+### SUITE
+
+**1863 → 1869 passed; 5 skipped; 1868 → 1874 collected. Zero red.**
+
+* **+6 tests** in `test_regime_fit.py`; two existing tests updated for the
+  supersession (which they correctly caught).
+* **Previously-skipped tests that now execute** — under the 3.13 environment,
+  all four: both statsmodels oracle tests, the univariate reproduction, and
+  the multivariate fit. **In 3.13: 55 passed, 2 skipped** (the two refusal
+  paths, correctly unreachable when the libraries are present).
+* The 5 skips in the 3.14 production environment are the mirror image: 4
+  library-gated, 1 pre-existing (`MERIDIAN_REFERENCE_PATH`).
+* Byte-pins absolute; `test_scenario_oracle_fidelity.py` 30 passed, unedited.
+* No gate criterion moved. No vault file edited.
+
+### WHAT THIS ENTRY DOES NOT DO
+
+- Does not ratify MIN_DIAGONAL or MIN_SD_RATIO; both stay PROPOSED.
+- Does not set the two-state fallback's persistence floor; the evidence is
+  now recorded and the ruling is still yours.
+- Does not wire SVC-024, touch the freshness rule, build the synthetic
+  harness, or grade any RG scenario.
+- Does not claim predictive skill. No holdout was taken; this is in-sample
+  description, and a persistent in-sample description is still in-sample.
+
+Status: **M14 BLOCKED, unchanged** — coverage, ground truth, Sharia authority.

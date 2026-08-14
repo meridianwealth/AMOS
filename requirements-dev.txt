@@ -1,0 +1,29 @@
+# Test- and development-only dependencies.
+#
+# **THIS FILE IS NEW (2026-08-14) AND SO IS THE CONVENTION.** Before it the
+# estate had no dev/test dependency split: `requirements.txt` carried six
+# entries while `pytest` (imported by 94 test modules) and `matplotlib`
+# (imported by one module under adaptive_apex/) were undeclared. Adding
+# statsmodels to the production list would have widened that gap; this file
+# is the narrower alternative.
+#
+# THE PROPOSED CONVENTION, for ruling:
+#   requirements.txt      — imported by adaptive_apex/ at runtime.
+#   requirements-dev.txt  — imported only by tests/, scripts/ or tooling.
+# Install both for development:  pip install -r requirements.txt -r requirements-dev.txt
+#
+# **RECORDED, NOT FIXED HERE**: `matplotlib` is imported by one module under
+# adaptive_apex/ and belongs in requirements.txt by the rule above; `scipy`
+# and `sklearn` are importable in this environment but imported by NOTHING in
+# adaptive_apex/, so they are ambient rather than dependencies. Correcting a
+# pre-existing declaration gap is a separate decision from declaring this
+# turn's, and it is not made unilaterally here.
+
+# R-EST-9: statsmodels is a TEST-SIDE ORACLE, never production. It validates
+# Apex's own forward recursion against `filtered_marginal_probabilities` on a
+# univariate case both can run (tests/test_regime_filter.py). Production must
+# not import it — the FILTERED guarantee rests on pinned Apex code.
+statsmodels
+
+# Imported by 94 test modules and previously undeclared.
+pytest

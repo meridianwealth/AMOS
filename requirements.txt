@@ -4,3 +4,16 @@ pandas
 numpy
 requests
 reportlab
+
+# ── Regime estimation (R-EST-6, R-EST-8; added 2026-08-14) ───────────────────
+# hmmlearn FITS the multivariate Gaussian HMM. Apex owns the FILTER
+# (runtime/regime_filter.py) because hmmlearn has no filtered output at all,
+# so this dependency supplies estimation only and never the call itself.
+#
+# **NOT INSTALLABLE ON PYTHON 3.14 TODAY**: 0.3.3 ships wheels for cp38-cp313
+# and its source build needs MSVC C++ build tools. Declared because it is a
+# real production dependency of the fit; the environment is the blocker, and
+# recording the requirement is how that stays visible rather than becoming
+# folklore.
+hmmlearn
+

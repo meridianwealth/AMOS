@@ -202,6 +202,8 @@ VERIFIED_SURFACE = (
     "runtime/reconcile.py",
     "runtime/regime_assess.py",
     "runtime/regime_events.py",
+    "runtime/regime_filter.py",
+    "runtime/regime_parameters.py",
     "runtime/restart_recovery.py",
     "runtime/session_calendar.py",
     "runtime/source_health.py",

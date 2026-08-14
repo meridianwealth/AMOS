@@ -602,14 +602,14 @@ _REGIME_EVIDENCE = {
                   "carry. Unblocked by extending the event, then a builder."),
         "RG2-2": ("a real estimator (R-CER-5 category 5b)",
                   "The placeholder emits INSUFFICIENT_HISTORY by construction, "
-                  "so a pass would score the placeholder, not an estimator."),
+                  "so a pass would score the placeholder, not an estimator. ~~NEEDS A FITTED ESTIMATOR TO EXIST.~~ NARROWED 2026-08-14: one now does — runtime/regime_parameters.py carries a fitted two-state Markov-switching set (R-EST-6), selected by R-EST-3's diagnostic. The REMAINING blocker is WIRING: RegimeAssess still constructs PlaceholderEstimator, so assess() still emits the placeholder. Blocker moved from 'no fit exists' to 'the fit is not connected'."),
         "RG2-3": ("a real estimator (R-CER-5 category 5b)",
                   "Substantive firing needs a detector that moves the "
-                  "distribution for reasons."),
+                  "distribution for reasons. ~~NEEDS A FITTED ESTIMATOR TO EXIST.~~ NARROWED 2026-08-14: one now does — runtime/regime_parameters.py carries a fitted two-state Markov-switching set (R-EST-6), selected by R-EST-3's diagnostic. The REMAINING blocker is WIRING: RegimeAssess still constructs PlaceholderEstimator, so assess() still emits the placeholder. Blocker moved from 'no fit exists' to 'the fit is not connected'."),
         "RG2-4": ("a real estimator (R-CER-5 category 5b)",
                   "The prefix property needs a prefix to have — the single "
                   "most important anti-lookahead check per the external "
-                  "basis."),
+                  "basis. ~~NEEDS A FITTED ESTIMATOR TO EXIST.~~ NARROWED 2026-08-14: one now does — runtime/regime_parameters.py carries a fitted two-state Markov-switching set (R-EST-6), selected by R-EST-3's diagnostic. The REMAINING blocker is WIRING: RegimeAssess still constructs PlaceholderEstimator, so assess() still emits the placeholder. Blocker moved from 'no fit exists' to 'the fit is not connected'."),
     }.items()
 }
 
