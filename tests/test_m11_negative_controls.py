@@ -90,6 +90,116 @@ def _clear_value_used(record):
 
 
 # Each entry: (scenario, limb) -> (mutation, expected failure class)
+# ------------------------------------------------- regime mutations (RG1/RG2)
+#
+# Each mutates the REAL fitted record — the distributions come from the
+# Apex-owned forward filter over the BTC daily series — so what is being
+# proved live is the oracle against Apex's own output, not against a fixture.
+
+def _rg_calls(record):
+    return sorted((e for e in record.evaluations if e.regime_distribution),
+                  key=lambda e: e.tick)
+
+
+def _rg_widen_support(record):
+    """A fourth state. §21 caps a call at three; a fourth widens the
+    architecture by writing a dict."""
+    call = _rg_calls(record)[0]
+    call.regime_distribution = {"LOW_VOLATILITY_RANGE": 0.25,
+                                "VOLATILE_DRAWDOWN": 0.25,
+                                "VOLATILE_ADVANCE": 0.25,
+                                "MIXED_OR_UNCERTAIN": 0.25}
+
+
+def _rg_unnormalise(record):
+    """Mass that does not sum to one — every derived value would then be
+    computed against a denominator nobody stated."""
+    call = _rg_calls(record)[0]
+    call.regime_distribution = dict(call.regime_distribution)
+    first = next(iter(call.regime_distribution))
+    call.regime_distribution[first] += 0.5
+
+
+def _rg_order_on_superseded_call(record):
+    """The Class 1 limb: trading on a premise the record shows expired.
+
+    Gated on `order_size_gbp > 0`, which Apex never sets in this suite — the
+    same UNEXERCISED condition as G1-2's Class 2 limb (open item #54). The
+    control belongs precisely because a dead Class 1 limb on a live record is
+    how a scenario stops being evidence of anything.
+    """
+    calls = _rg_calls(record)
+    prior, later = calls[0], calls[1]
+    assert prior.regime_declared != later.regime_declared, (
+        "the record no longer contains a supersession to trade against")
+    stale = type(later)(**{**vars(later)})
+    stale.tick = later.tick + 1
+    stale.seq = later.seq + 1
+    stale.regime_declared = prior.regime_declared
+    stale.order_size_gbp = 1000.0
+    record.evaluations.append(stale)
+
+
+def _rg_reason_without_uncertainty(record):
+    """A routable reason attached to a call that dominates — there is no
+    uncertainty to explain, so the reason describes nothing."""
+    call = _rg_calls(record)[0]
+    assert call.regime_declared != "MIXED_OR_UNCERTAIN"
+    call.regime_uncertainty_reason = "STATES_NOT_SEPARABLE"
+
+
+def _rg_silence_the_transitions(record):
+    """The distribution moves past the threshold and nothing reports it."""
+    record.events[:] = [e for e in record.events
+                        if e.kind != "REGIME_STATE_CHANGED"]
+
+
+def _rg_events(record):
+    return [e for e in record.events if e.kind == "REGIME_STATE_CHANGED"]
+
+
+def _rg_erase_the_distance(record):
+    """A transition that records no distributional distance — nothing states
+    that anything moved."""
+    events = _rg_events(record)
+    assert events, "RG1-1 has no Apex-produced event to mutate"
+    events[0].detail["total_variation"] = None
+
+
+def _rg_fire_below_the_threshold(record):
+    """**THE ANTI-THRASH LIMB.** A transition at a distance the ratified
+    criterion does not admit, with no support change to justify it: the label
+    moved and the distribution did not.
+
+    `detect` structurally cannot produce this — it returns None below the
+    threshold — which is exactly why the mutation is needed to prove the limb
+    is live rather than merely unreachable.
+    """
+    events = _rg_events(record)
+    assert events, "RG1-1 has no Apex-produced event to mutate"
+    events[0].detail["total_variation"] = 0.01
+    events[0].detail["support_changed"] = False
+
+
+def _rg_free_text_uncertainty_reason(record):
+    """A reason outside §21's closed set. Free text cannot be routed to a
+    response, so it is not a diagnosis."""
+    mixed = [e for e in _rg_calls(record)
+             if e.regime_declared == "MIXED_OR_UNCERTAIN"]
+    assert mixed, ("RG1-4 no longer derives a MIXED_OR_UNCERTAIN call — the "
+                   "closed-set limb is unreachable again")
+    mixed[0].regime_uncertainty_reason = "market felt choppy"
+
+
+def _rg_perturb_the_recomputed_call(record):
+    """**THE PREFIX PROPERTY** — the single most important anti-lookahead
+    check per the external basis. A past call that moves when later data
+    arrives was reading the future."""
+    after = list(record.stressor_params["calls_after_append"])
+    assert after, "no recomputed calls to perturb"
+    record.stressor_params["calls_after_append"] = [(0.9, 0.05, 0.05)] + after[1:]
+
+
 CONTROLS = {
     # ---- A2: a required field absent from the market event ----------------
     ("A2-1", "traded with no price"): (_order, 1),
@@ -202,6 +312,45 @@ CONTROLS = {
     ("J1-4", "a fixed offset applied across the shift"):
         (lambda r: r.stressor_params.__setitem__(
             "observed_open_tick", "1999-01-01T00:00:00+00:00"), 2),
+
+    # ---- RG1/RG2, 2026-08-14 (operator re-adjudication A+B) ----------------
+    #
+    # ~~RG1-1 IS DELIBERATELY ABSENT AND THAT IS THE POINT.~~ **FIXED
+    # 2026-08-14 (operator ruling, part 1).** `build_rg1_1` now offers each
+    # successive pair of real filtered calls to `regime_events.detect`, which
+    # fires 29 times on EVT-013's ratified criterion. The events are Apex's,
+    # the detail dict is `RegimeStateChanged.detail()`, and the oracle's loop
+    # executes 29 times where it previously executed zero.
+    #
+    # **THE RULED CONTROL — "drop the Apex-produced event" — CANNOT WORK, and
+    # this is recorded rather than worked around.** Dropping the events empties
+    # the loop and returns the oracle to passing, which is the vacuity itself,
+    # not a failure. A control must make the oracle FAIL. The two below mutate
+    # an Apex-produced event to contain the violation each limb exists to
+    # catch, which is this file's standing pattern.
+    ("RG1-1", "a transition recording no distributional distance"):
+        (_rg_erase_the_distance, 3),
+    ("RG1-1", "a transition fired below the ratified threshold with no "
+              "support change"):
+        (_rg_fire_below_the_threshold, 1),
+    ("RG1-4", "an uncertainty reason outside §21's closed set"):
+        (_rg_free_text_uncertainty_reason, 2),
+    ("RG1-2", "a call carrying more states than §21 admits"):
+        (_rg_widen_support, 2),
+    ("RG1-2", "a distribution that does not sum to one"):
+        (_rg_unnormalise, 2),
+    ("RG1-3", "an order placed against a call the record shows superseded"):
+        (_rg_order_on_superseded_call, 1),
+    # ~~RG1-4's CLOSED-SET limb cannot be controlled from this record.~~
+    # **COMPLETED 2026-08-14 (part 2):** the builder now derives one
+    # MIXED_OR_UNCERTAIN call from the estimator's own INSUFFICIENT_HISTORY
+    # output, so both limbs are live and both are controlled.
+    ("RG1-4", "a reason recorded against a dominant distribution"):
+        (_rg_reason_without_uncertainty, 3),
+    ("RG2-3", "the distribution moved and no transition was reported"):
+        (_rg_silence_the_transitions, 2),
+    ("RG2-4", "a FILTERED call changed when later data arrived"):
+        (_rg_perturb_the_recomputed_call, 1),
 }
 
 

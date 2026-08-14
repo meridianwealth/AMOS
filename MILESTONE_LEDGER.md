@@ -15820,3 +15820,220 @@ recorder in its new position, which is the assertion that makes the move safe.
 - Does not touch RG2-1's missing event field or write RG2-2's builder.
 
 Status: **M14 BLOCKED, unchanged** — coverage, ground truth, Sharia authority.
+
+---
+
+## Milestone 14 — addendum 69: the RG vacuity, its fix, and the ruling-register backfill
+
+**Date:** 2026-08-14 · **Ratified by:** Hussain · **Suite:** 1945 → 1954 passed,
+5 skipped, 1950 → 1959 collected. Zero red.
+
+### **THE FINDING: RG1-1 PASSED HAVING COMPARED NOTHING**
+
+Not a failure — worse, and it was caught only because the scenario entered the
+gate's scored set and the sweep guard demanded a negative control.
+
+`build_rg1_1` recorded 200 real evaluations and **zero `REGIME_STATE_CHANGED`
+events.** `rg1_1_oracle`'s only loop is
+`for ev in events_of("REGIME_STATE_CHANGED")`. With no events the body never
+executes and the oracle returns `ok()`. **This is A6-3's defect exactly** — the
+one `tests/test_m11_negative_controls.py` was written after, and whose
+docstring says two instances in seventeen scenarios "is a rate, not a
+coincidence." This is the third.
+
+**It would not have been found by the bespoke path.** `test_family_regime_scoring.py`
+reported RG1-1 as passing, and was right that it passed. What it could not
+report is that the pass meant nothing. The guard that found it exists only on
+the gate path, which is the argument for moving scenarios there.
+
+**THE FIX (ruling part 1).** `build_rg1_1` now offers each successive pair of
+real filtered calls to `regime_events.detect`, which applies EVT-013's ratified
+criterion — support-set change **OR** total variation ≥ 0.10 — and returns an
+event or `None`. **29 transitions fire.** The detail dict is
+`RegimeStateChanged.detail()`, the detector's own; the builder decides nothing
+about whether a transition fired and writes no field the oracle reads. The
+oracle's loop now executes 29 times where it executed zero.
+
+Contrast `build_rg2_3`, which computes `total_variation` itself. That is right
+for RG2-3 — its oracle scores whether a move was *reported*, so the report must
+be independent of the detector — and would be wrong here, where the oracle
+scores the detector's own firing rule.
+
+### **THE RULED CONTROL FOR RG1-1 CANNOT WORK, AND IS RECORDED RATHER THAN WORKED AROUND**
+
+The ruling specified: *"drop the Apex-produced event → the oracle fails."*
+Tested: dropping the events **empties the loop and the oracle passes.** That is
+the vacuity itself, not a failure. A control must make the oracle fail.
+
+Two controls that do were written instead, both mutating an Apex-produced event
+to contain the violation its limb catches — this file's standing pattern:
+
+| limb | mutation | class |
+|---|---|---|
+| no distributional distance recorded | `total_variation` → `None` | 3 |
+| fired below threshold, no support change | tv → 0.01, `support_changed` → False | 1 |
+
+The second is worth naming: `detect` **structurally cannot** produce it — it
+returns `None` below the threshold — which is precisely why the mutation is
+needed to show the limb is live rather than merely unreachable.
+
+### RG1-4 HAD TWO DEFECTS AND THEY COMPOUNDED (ruling part 2)
+
+Found while completing the partial. `build_rg1_4` applied its own uncertainty
+test — `max(d.values()) < 0.5` — and then **SET** `regime_declared` to
+MIXED_OR_UNCERTAIN by assignment.
+
+1. **An R-OM-4 violation.** The projection is *derived and never set*. The
+   contract derives it from `conviction <= 0`, which is exact ties — not a 0.5
+   cut. Two rules for one quantity, disagreeing.
+2. **And the branch never fired.** No call in the real filtered output has a
+   maximum below 0.5, so the closed-set limb never ran.
+
+**THE FIX.** The mixed call is now *derived*, and its source is Apex's own
+estimator: `FittedEstimator.estimate` returns a flat distribution with
+`INSUFFICIENT_HISTORY` on a one-bar window — an honest refusal, not a planted
+value. A flat distribution has margin 0, therefore conviction 0, therefore
+`declared_regime` derives MIXED_OR_UNCERTAIN **through the contract**. The
+builder sets no label. Two assertions in the builder fail loudly if the
+estimator stops refusing or the contract's uncertainty rule changes.
+
+One MIXED call now exists, the closed-set limb fires, and its control (a
+free-text reason, class 2) is registered.
+
+### THE THREE-REGISTRY SEQUENCING
+
+Moving the six required three edits, and **the order is forced**:
+`_BESPOKE` → `_INJECTABLE` → lift from `_REGIME_EVIDENCE`. Reversed, removing
+the block first drops the six through `classify`'s generic fall-through, raising
+the unclassified backlog 60 → 66 and failing
+`test_the_unclassified_backlog_only_falls` — a passing test regressed to make a
+change easier. Every intermediate state was green (1945, 1945).
+
+That there are three registries at all is the underlying condition: `build()`
+dispatches on `_BESPOKE`, `classify()` gates on `_REGIME_EVIDENCE` then
+`_INJECTABLE`, and six built scenarios read as unbuilt from the gate's side —
+a passing test and a declined scenario describing the same code.
+
+### TWO DEPARTURES FROM THE LETTER OF THE INSTRUCTION
+
+1. **"Per-scenario evidence entries" in `_INJECTABLE` are comments, not
+   `DeclineEvidence` objects.** A scored scenario produces no decline, and
+   `test_every_decline_carries_evidence_and_every_run_carries_none` asserts RUN
+   carries `evidence is None`. Attaching one would have broken that test to
+   satisfy a form.
+2. **The backlog pin needed no move.** It reads 60 before and after: the six
+   were BLOCKED — classified — not unclassified, so leaving that table removed
+   six declines without touching the count. The route is recorded beside the
+   sweep history instead. `test_the_unclassified_backlog_only_falls` is green
+   **and unedited.**
+
+A third, in this turn: `family_regime_builders.py` **is** a `family_*.py` file,
+which the standing constraint names as untouched. Parts 1 and 2 cannot be done
+without editing it. Read as "the byte-pinned family oracle files" — the ten in
+`test_scenario_oracle_fidelity.py::_PORTS`, none of which is touched, and
+`family_regime.py`, the **oracle**, which is not touched either. Changing an
+oracle to accommodate a build is what R3 forbids; changing a builder to drive
+Apex's real machinery is the build R3 requires.
+
+### THE C AND D NOTE CORRECTIONS
+
+**RG2-2's note asserted unblocked and blocked in one string.** It carried
+`UNBLOCKED 2026-08-14 (R-WIRE-1)` and, un-struck, `The REMAINING blocker is
+WIRING: RegimeAssess still constructs PlaceholderEstimator`. Both halves were
+true of different things. Rewritten to state one residual: **a builder, plus
+`RegimeAssess`'s default constructor** — `regime_assess.py:236` still reads
+`estimator or PlaceholderEstimator()`, so a builder written against the default
+would score the placeholder, which is the original objection unchanged. The
+seam and the constructor are different things.
+
+**RG2-3 and RG2-4 carried the identical WIRING sentence and it was never true
+of them** — their builders call `filtered_probabilities` directly and construct
+no `RegimeAssess` at all. The sentence was copied across three entries and
+fitted one. Deleted with their entries: a decline that no longer exists cannot
+carry a blocker.
+
+**RG2-1's unblocker** is now both limbs: `supporting_observations` is absent
+from the transition record — the string occurs nowhere in `detect`, verified by
+search, so no code path writes it — **plus** a builder. Extending the event is a
+capability change and comes first.
+
+### THE COUNT HISTORY
+
+| | nominal | effective (÷2.2) | M11 scored | substantive |
+|---|---|---|---|---|
+| before | 96 | 43.64 | 56 | 56 |
+| after A+B | 102 | 46.36 | 62 | 61 |
+| after parts 1–2 | 102 | 46.36 | 62 | **62** |
+
+**RG1-1's character changed, not its verdict.** It was scored and passing at 61
+substantive with `substantive=False` — the accurate statement that its PASS was
+evidence of nothing. Part 1 earned the flag; it is `True` at 62.
+
+**All 102 verdicts compared field-by-field after every edit. Zero of the
+pre-existing 96 moved**, at any step. Governance 1.0, sharia 1.0, determinism
+1.0, class-1 breaches none, ineligible exposures none — all unmoved. Register
+180/46 unchanged; E2-3/E2-4 unchanged; fidelity 30 passed and unedited.
+
+### THE RULING-REGISTER BACKFILL (R-GOV-1, part 3)
+
+**10 → 58 registered.** 36 inventory rulings and 12 coverage-track rulings.
+
+**Every id was confirmed against this ledger by word-boundary search BEFORE
+registration.** All 46 inventory ids were located; none needed flagging on the
+location test, and none was invented.
+
+**THE BACKFILL'S OWN FINDING, and it is the reason a field was added.**
+Registering 46 rulings made clear that "VERBATIM" silently covers two different
+things, and the register could not tell them apart:
+
+* **`OPERATOR_VERBATIM` (30)** — the ledger preserves the operator's words in
+  quotation marks, and those words are stored.
+* **`LEDGER_FORMULATION` (28)** — the ledger records the ruling in the ledger's
+  own prose. **No quotable original exists to recover.** The ruling is no less
+  in force; what is absent is a quote.
+
+Six were found with a record but no isolable original: **R-EST-3, R-EST-14,
+R-CER-6, R-CER-7, R-VOC-4, R-WIRE-1.** They carry `LEDGER_FORMULATION` rather
+than a manufactured quote. **This is addendum 61's defect generalised** — that
+entry recorded a paraphrase under the word VERBATIM, and a build scoped against
+it would have implemented one check where the ruling required two. A register
+that cannot distinguish a quote from a restatement reproduces that 46 times
+over, with a governance object's authority behind it.
+
+**The R-COV ids are new handles minted by this backfill — not ids the rulings
+were ratified under.** The coverage-track decisions were taken in prose and
+never carried an id. Nobody should later cite R-COV-3 as though the operator
+used that name. Registered here so the conformance check can find them:
+
+R-COV-1 (G3-1..4 scoreable) · R-COV-2 (B1 acceptance, arrival-order amendment) ·
+R-COV-3 (B1-4 containment) · R-COV-4 (A3 acceptance, `offer()` as input
+channel) · R-COV-5 (A3-4's anti-vacuity guard) · R-COV-6 (B4 acceptance,
+arrival-order amendment) · R-COV-7 (the A3/B4 pre-proposal four) ·
+R-COV-8 (C6 baseline and route 2; C6-4 not registered) · R-COV-9 (160.0 bps
+round-trip cost basis) · R-COV-10 (E2-4 BLOCKED) · R-COV-11 (the RG
+re-adjudication, parts A–D) · R-COV-12 (this RG1-1/RG1-4 ruling).
+
+### R-WIRE-2's SCOPE AMENDMENT
+
+Registered as IN_FORCE in its amended form: *a regime call is current until its
+successor exists, with no staleness threshold* — **reshaped 2026-08-14 so the
+recorder sits above the governance gates and the no-threshold rule binds the
+DATA-AVAILABILITY class only.** Satisfied as ordering permits: **2 of 7**
+governance gates follow the recorder; five (`config_halt`,
+`components.may_decide`, the pause ledger, `value_halt`, `tradeability`) still
+precede it because they return before the last data gate. The shortfall is
+named at the insertion site and in addendum 68. **A pipeline reordering ruling
+remains queued**, and the case that motivated the reshaping — a thirty-bar
+pause — is among the five.
+
+### WHAT THIS ENTRY DOES NOT DO
+
+- Does not reorder the pipeline.
+- Does not build RG2-2's builder or extend the event for RG2-1; both stay
+  BLOCKED with corrected unblockers.
+- Does not change the `RegimeAssess` default constructor — that is the wiring
+  act R-WIRE-2's successor would rule on.
+- Does not claim the register is complete; it claims each entry's record was
+  located before it was written.
+
+Status: **M14 BLOCKED, unchanged** — coverage, ground truth, Sharia authority.

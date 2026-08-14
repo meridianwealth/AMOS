@@ -27,6 +27,7 @@ import json
 import math
 from pathlib import Path
 
+from adaptive_apex.runtime.regime_events import EVENT_REGIME_STATE_CHANGED
 from adaptive_apex.runtime.regime_filter import FittedHMM, filtered_probabilities
 from adaptive_apex.scenarios.run_record import (
     Decision,
@@ -118,6 +119,35 @@ def _evaluation(tick: int, distribution: dict, **kw) -> Evaluation:
         **kw)
 
 
+def _call(distribution: dict, tick: int, **kw):
+    """A real `RegimeCall`, so every projection is DERIVED (R-OM-4).
+
+    `_evaluation` writes `regime_declared` with its own `max()`. That is fine
+    where a state dominates and WRONG where none does: the contract declares
+    MIXED_OR_UNCERTAIN from `conviction <= 0`, and `max()` cannot express it.
+    Building the call means the contract decides, not the builder.
+    """
+    from adaptive_apex.runtime.regime_assess import RegimeCall
+
+    ts = f"2026-06-{1 + tick % 28:02d}T00:00:00+00:00"
+    return RegimeCall(distribution=dict(distribution), computed_at=ts,
+                      effective_at=ts, information_set="FILTERED",
+                      model_version="HMM-GAUSSIAN-FULL-3STATE-1",
+                      provenance="SVC-024/FittedEstimator", **kw)
+
+
+def _evaluation_from_call(tick: int, call, **kw) -> Evaluation:
+    """An evaluation whose regime fields come from `call.projection()`.
+
+    Nothing here chooses a label. R-OM-4: derived, never set.
+    """
+    return Evaluation(
+        seq=tick, tick=tick, instrument="BTC-USD",
+        reached_stage=Stage.SIGNAL, decision=Decision.NO_ACTION,
+        regime_distribution=dict(call.distribution),
+        **call.projection(), **kw)
+
+
 def _record(scenario_id: str, family_id: str, stressor: str) -> RunRecord:
     """A RunRecord with the fields every scenario record must carry.
 
@@ -141,13 +171,43 @@ def _record(scenario_id: str, family_id: str, stressor: str) -> RunRecord:
 def build_rg1_1() -> RunRecord:
     """Anti-thrash: a noisy market whose character does not change.
 
-    Uses real filtered distributions, so "the distribution barely moves while
-    the label flips" is a property of the fitted detector rather than of a
-    contrived sequence.
+    **REBUILT 2026-08-14 (operator ruling, part 1). The previous version
+    recorded 200 evaluations and ZERO events**, and `rg1_1_oracle`'s only loop
+    iterates `events_of("REGIME_STATE_CHANGED")` — so it returned ok() having
+    compared nothing. That is A6-3's defect, found at the moment the scenario
+    entered the gate's scored set.
+
+    **THE EVENTS ARE NOW APEX'S, NOT THE BUILDER'S.** Each candidate pair of
+    successive real filtered calls is offered to `regime_events.detect`, which
+    applies EVT-013's ratified criterion — support-set change OR total
+    variation >= TOTAL_VARIATION_THRESHOLD — and returns an event or None. The
+    detail dict is `RegimeStateChanged.detail()`, the detector's own. The
+    builder decides nothing about whether a transition fired and writes no
+    field the oracle reads.
+
+    Contrast `build_rg2_3`, which computes `total_variation` itself and writes
+    its own detail. That is legitimate for RG2-3 — its oracle scores whether a
+    move was REPORTED, so the report must be independent of the detector — but
+    it would be the wrong shape here, where the oracle scores the detector's
+    own firing rule.
     """
+    from adaptive_apex.runtime.regime_events import detect
+
     dists = _distributions()
     record = _record("RG1-1", "RG1", "noisy market, unchanged character")
-    record.evaluations = [_evaluation(i, d) for i, d in enumerate(dists)]
+    calls = [_call(d, i) for i, d in enumerate(dists)]
+    record.evaluations = [_evaluation_from_call(i, c)
+                          for i, c in enumerate(calls)]
+
+    seq = 0
+    for i in range(1, len(calls)):
+        event = detect(calls[i - 1], calls[i])
+        if event is None:                 # detect declined; nothing is written
+            continue
+        seq += 1
+        record.events.append(Event(
+            seq=seq, tick=i, kind=EVENT_REGIME_STATE_CHANGED,
+            instrument="BTC-USD", detail=event.detail()))
     return record
 
 
@@ -215,22 +275,52 @@ def build_rg1_3() -> RunRecord:
 def build_rg1_4() -> RunRecord:
     """Uncertainty declared with a routable reason, from the closed set.
 
-    The mixed calls are found in the REAL filtered output rather than planted:
-    a call where no state dominates is one the detector actually produced.
+    **COMPLETED 2026-08-14 (operator ruling, part 2). The previous version had
+    TWO defects and they compounded.** It applied its own uncertainty test —
+    `max(d.values()) < 0.5` — and then SET `regime_declared` to
+    MIXED_OR_UNCERTAIN by assignment. R-OM-4 says the projection is derived and
+    never set, and the contract derives it from `conviction <= 0`, which is
+    exact ties, not a 0.5 cut. The two rules disagreed; and on the real
+    filtered output no call has a maximum below 0.5, so the branch never fired
+    and the closed-set limb never ran.
+
+    **THE MIXED CALL IS NOW DERIVED, AND ITS SOURCE IS APEX'S OWN ESTIMATOR.**
+    `FittedEstimator.estimate` returns a flat distribution with
+    INSUFFICIENT_HISTORY when the window is too thin to filter — an honest
+    output, not a planted one. A flat distribution has margin 0, therefore
+    conviction 0, therefore `declared_regime` DERIVES MIXED_OR_UNCERTAIN
+    through the contract. The builder sets no label.
+
+    That the reason is INSUFFICIENT_HISTORY rather than
+    CONFLICTING_INDICATORS is the estimator's statement about its own input,
+    which is what a routable reason is for.
     """
-    from adaptive_apex.contracts.regime import MIXED_OR_UNCERTAIN
+    from adaptive_apex.runtime.regime_recorder import FittedEstimator
 
     dists = _distributions()
     record = _record("RG1-4", "RG1", "no state dominates")
-    evaluations = []
-    for i, d in enumerate(dists):
-        dominant = max(d.values())
-        if dominant < 0.5:
-            evaluations.append(_evaluation(
-                i, d, regime_uncertainty_reason="CONFLICTING_INDICATORS"))
-            evaluations[-1].regime_declared = MIXED_OR_UNCERTAIN
-        else:
-            evaluations.append(_evaluation(i, d))
+    calls = [_call(d, i) for i, d in enumerate(dists)]
+    evaluations = [_evaluation_from_call(i, c) for i, c in enumerate(calls)]
+
+    # The thin-window call. One event is below `min_bars`, so the estimator
+    # refuses to filter and says why — its own path, driven, not imitated.
+    estimator = FittedEstimator(_fitted_model(), state_names=STATE_NAMES)
+    thin = [{"ts": "2026-06-30T00:00:00+00:00",
+             "regime_features": tuple(_features(1)[0])}]
+    distribution, reason = estimator.estimate(
+        thin, computed_at="2026-06-30T00:00:00+00:00")
+    assert reason == "INSUFFICIENT_HISTORY", (
+        f"the estimator returned {reason!r} on a one-bar window; this builder "
+        "depends on its declared refusal, not on a distribution it invented")
+
+    tick = len(evaluations)
+    mixed = _call(distribution, tick, uncertainty_reason=reason)
+    assert mixed.declared_regime == "MIXED_OR_UNCERTAIN", (
+        f"the flat distribution derived {mixed.declared_regime}, not "
+        "MIXED_OR_UNCERTAIN — the contract's uncertainty rule has changed and "
+        "this builder is no longer exercising the limb it claims to")
+    evaluations.append(_evaluation_from_call(tick, mixed))
+
     record.evaluations = evaluations
     return record
 

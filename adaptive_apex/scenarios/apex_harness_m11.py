@@ -268,6 +268,26 @@ _INJECTABLE = {
     "D2-1",                            # REAL LiveOrderBook + observe_remainder
     "D5-2",                            # REAL CostRegistry schedule change
     "J3-3",                            # real float summation, both directions
+    # ---- regime, 2026-08-14 (operator re-adjudication A+B on Turn 1's
+    # evidence). These six were BLOCKED for want of a builder; the builders
+    # exist and drive real mechanisms, so the ground of the decline is gone.
+    #
+    # **THE EVIDENCE IS PER SCENARIO AND IT IS A COMMENT, NOT A
+    # `DeclineEvidence`.** A scenario that runs produces no decline, and
+    # `test_every_decline_carries_evidence_and_every_run_carries_none` asserts
+    # RUN carries `evidence is None`. Attaching a decline object to a scored
+    # scenario would break that test to satisfy a form.
+    #
+    # The input channel in every case is the fitted estimator over the real
+    # BTC daily series — the same channel `_BESPOKE` names above. None of the
+    # six scores a field the builder writes; each is listed with what makes
+    # its verdict Apex's rather than the harness's:
+    "RG1-1",   # regime_events.detect decides whether a transition fired
+    "RG1-2",   # contracts/regime refuses a bad distribution at construction
+    "RG1-3",   # CallStore.current_records resolves supersession, not the builder
+    "RG1-4",   # the closed UNCERTAINTY_REASONS set refuses a sixth reason
+    "RG2-3",   # the fitted HMM moves the distribution; the builder plants no move
+    "RG2-4",   # the forward filter's own prefix behaviour, over real bars
 }
 
 
@@ -572,44 +592,63 @@ assert _NOT_REGISTRABLE_EVIDENCE.keys() == _NOT_REGISTRABLE.keys(), (
 #: and `test_the_unclassified_backlog_only_falls` is right that a rise is
 #: always wrong: it would mean eight declines added with nothing decided.
 #:
-#: All eight are BLOCKED under §46.3 — "sound but cannot presently be
-#: exercised" — and each names what unblocks it, which the clause requires.
+#: ~~All eight are BLOCKED under §46.3 — "sound but cannot presently be
+#: exercised" — and each names what unblocks it, which the clause requires.~~
+#:
+#: **TWO REMAIN BLOCKED as of 2026-08-14** (operator re-adjudication, parts
+#: A–D, on the evidence table of the preceding turn). RG1-1..RG1-4, RG2-3 and
+#: RG2-4 left this table the legitimate way: their stated unblocker — a
+#: builder — was supplied, so they are in `_INJECTABLE` and `_BESPOKE` and
+#: `classify` returns RUN for each. A scored scenario produces no decline, so
+#: it cannot appear here under any route.
+#:
+#: **The six did not leave because a note was rewritten.** That is the
+#: illegitimate move `test_the_unclassified_backlog_only_falls` names, and it
+#: is worth being explicit that this was not it: the ground of each decline
+#: was removed, and the gate-path verdict is recorded either way.
 _REGIME_EVIDENCE = {
     sid: DeclineEvidence(route=Route.BLOCKED, unblocked_by=unblocked, note=note)
     for sid, (unblocked, note) in {
-        "RG1-1": ("a builder for RG1-1",
-                  "The mechanism it scores (regime_events.detect) exists and "
-                  "is exercised by unit tests; this is unblocked by writing a "
-                  "builder, not by building capability."),
-        "RG1-2": ("a builder for RG1-2",
-                  "RegimeCall enforces the support cap and sum-to-1 at "
-                  "construction today."),
-        "RG1-3": ("a builder for RG1-3 producing two successive calls with an "
-                  "order between them",
-                  "~~Needs a record carrying a supersession and an order after "
-                  "it.~~ HALF UNBLOCKED 2026-08-14: the call store "
-                  "(runtime/call_store.py, R-PS-3) now provides exactly that "
-                  "— CallRecord carries `supersedes`, the ledger carries "
-                  "append order, and `current_records()` resolves the two. "
-                  "The REMAINING blocker is the builder alone. Narrowed, not "
-                  "removed; found by the decline-staleness guard firing on "
-                  "the new module and demanding this re-read."),
-        "RG1-4": ("a builder for RG1-4",
-                  "contracts/regime enforces the closed set today."),
-        "RG2-1": ("`supporting_observations` on the transition record, plus a "
-                  "builder",
-                  "The oracle reads a field the event detail does not yet "
-                  "carry. Unblocked by extending the event, then a builder."),
-        "RG2-2": ("a real estimator (R-CER-5 category 5b)",
-                  "The placeholder emits INSUFFICIENT_HISTORY by construction, "
-                  "~~so a pass would score the placeholder, not an estimator.~~ UNBLOCKED 2026-08-14 (R-WIRE-1): runtime/regime_recorder.FittedEstimator points the seam at the fitted model and emits INSUFFICIENT_HISTORY only when the window genuinely is thin. A builder is now the only remaining work. ~~NEEDS A FITTED ESTIMATOR TO EXIST.~~ NARROWED 2026-08-14: one now does — runtime/regime_parameters.py carries a fitted two-state Markov-switching set (R-EST-6), selected by R-EST-3's diagnostic. The REMAINING blocker is WIRING: RegimeAssess still constructs PlaceholderEstimator, so assess() still emits the placeholder. Blocker moved from 'no fit exists' to 'the fit is not connected'."),
-        "RG2-3": ("a real estimator (R-CER-5 category 5b)",
-                  "Substantive firing needs a detector that moves the "
-                  "distribution for reasons. ~~NEEDS A FITTED ESTIMATOR TO EXIST.~~ NARROWED 2026-08-14: one now does — runtime/regime_parameters.py carries a fitted two-state Markov-switching set (R-EST-6), selected by R-EST-3's diagnostic. The REMAINING blocker is WIRING: RegimeAssess still constructs PlaceholderEstimator, so assess() still emits the placeholder. Blocker moved from 'no fit exists' to 'the fit is not connected'."),
-        "RG2-4": ("a real estimator (R-CER-5 category 5b)",
-                  "The prefix property needs a prefix to have — the single "
-                  "most important anti-lookahead check per the external "
-                  "basis. ~~NEEDS A FITTED ESTIMATOR TO EXIST.~~ NARROWED 2026-08-14: one now does — runtime/regime_parameters.py carries a fitted two-state Markov-switching set (R-EST-6), selected by R-EST-3's diagnostic. The REMAINING blocker is WIRING: RegimeAssess still constructs PlaceholderEstimator, so assess() still emits the placeholder. Blocker moved from 'no fit exists' to 'the fit is not connected'."),
+        # RG1-1..RG1-4, RG2-3, RG2-4 LEFT THIS TABLE 2026-08-14 — scored, not
+        # reclassified. See the header above and `_INJECTABLE`.
+        #
+        # RG2-3 and RG2-4 carried, un-struck, the sentence "The REMAINING
+        # blocker is WIRING: RegimeAssess still constructs
+        # PlaceholderEstimator". **It was never true of them**: their builders
+        # drive `runtime/regime_filter.filtered_probabilities` over the fitted
+        # parameter set directly and never construct a `RegimeAssess` at all.
+        # The sentence was copied across three entries and only fitted one.
+        # It is deleted with the entries rather than corrected in place,
+        # because a decline that no longer exists cannot carry a blocker.
+        "RG2-1": ("`supporting_observations` absent from the transition "
+                  "record — nothing in `runtime/regime_events.detect` "
+                  "produces it — plus a builder",
+                  "**BOTH LIMBS, AND NEITHER IS SUPPLIED.** `rg2_1_oracle` "
+                  "reads `ev.detail.get(\"supporting_observations\")` "
+                  "(family_regime.py:201); that string occurs nowhere in "
+                  "`detect`, so the field is not merely unset — no code path "
+                  "writes it. Verified by search 2026-08-14, not by "
+                  "recollection. Extending the event is a capability change "
+                  "and comes first; the builder is second and cannot "
+                  "substitute for it."),
+        "RG2-2": ("a builder, plus `RegimeAssess`'s DEFAULT CONSTRUCTOR "
+                  "wiring — `regime_assess.py:236` still reads "
+                  "`estimator or PlaceholderEstimator()`",
+                  "**THE SEAM AND THE CONSTRUCTOR ARE DIFFERENT THINGS, AND "
+                  "THIS NOTE PREVIOUSLY ASSERTED UNBLOCKED AND BLOCKED IN ONE "
+                  "STRING.** Corrected 2026-08-14 on the operator's ruling "
+                  "(part C). What is true: `runtime/regime_recorder."
+                  "FittedEstimator` exists and satisfies the seam's "
+                  "signature, and `fitted_assessor()` returns "
+                  "`RegimeAssess(estimator=FittedEstimator(...))`. What is "
+                  "ALSO true, and is the residual: a bare `RegimeAssess()` "
+                  "still builds `PlaceholderEstimator`, which emits "
+                  "INSUFFICIENT_HISTORY by construction — so a builder "
+                  "written against the default would score the placeholder, "
+                  "which is the original objection unchanged. Injecting the "
+                  "fitted estimator at every construction site, or changing "
+                  "the default, is a WIRING act with its own ruling; a "
+                  "builder alone does not close this."),
     }.items()
 }
 
@@ -3433,6 +3472,83 @@ _BESPOKE: dict = {
     "B3-3": (_b3_3, "REAL LiveOrderBook partial fill + PartialPosition; "
                     "completion refused until reconciliation", True),
 }
+
+# ---- RG1/RG2, 2026-08-14. **THE BUILDERS EXISTED AND THE GATE COULD NOT
+# REACH THEM.** `family_regime_builders.BUILDERS` was written 2026-08-14 and
+# scored only by `tests/test_family_regime_scoring.py`, which calls
+# `ORACLES[sid](BUILDERS[sid]())` directly. `build()` dispatches on `_BESPOKE`
+# and on nothing else, so six built scenarios read as unbuilt from the gate's
+# side — a passing test and a declined scenario describing the same code.
+#
+# Registered HERE rather than by teaching `build()` a second lookup: two
+# dispatch paths would be two answers to "what does this scenario run", which
+# is R-002's shape in the harness.
+#
+# ~~ONE OF THE SIX IS MARKED NON-SUBSTANTIVE.~~ **FIXED 2026-08-14; the
+# finding and its route are kept because the diagnosis is the useful part.** RG1-1's builder records 200 real evaluations and ZERO
+# `REGIME_STATE_CHANGED` events. `rg1_1_oracle`'s only loop is
+# `for ev in events_of("REGIME_STATE_CHANGED")`, so on this record the body
+# never executes and the oracle returns ok() having compared nothing. That is
+# A6-3's defect exactly — the one `tests/test_m11_negative_controls.py` was
+# written after. Its verdict is recorded as it fell (PASS) because the
+# operator ruled verdicts stand either way; `substantive=False` is the
+# accurate statement of what that PASS is evidence of, which is nothing.
+# Writing a control that ADDS an event would prove the limb works on a record
+# the builder does not produce — a control that proves nothing, which is the
+# defect this file names in its own docstring.
+_BESPOKE.update({
+    sid: (builder, mechanism, substantive)
+    for sid, (builder, mechanism, substantive) in {
+        "RG1-1": (lambda: _RG()["RG1-1"](),
+                  "REAL regime_events.detect: 29 transitions fired by Apex's "
+                  "own EVT-013 criterion over successive fitted calls, detail "
+                  "dict from RegimeStateChanged.detail(). ~~VACUOUS PASS~~ "
+                  "FIXED 2026-08-14 (ruling part 1) — the oracle's loop now "
+                  "executes 29 times where it executed zero, and both limbs "
+                  "are controlled",
+                  True),
+        "RG1-2": (lambda: _RG()["RG1-2"](),
+                  "REAL RegimeCall construction: support cap and sum-to-1 "
+                  "enforced by contracts/regime, not by the builder — and "
+                  "checked on all 200 calls, so the limb runs 200 times",
+                  True),
+        "RG1-3": (lambda: _RG()["RG1-3"](),
+                  "REAL CallStore: supersession resolved by "
+                  "current_records() over append order (R-PS-3). Its Class 1 "
+                  "limb is gated on order_size_gbp > 0 and Apex places no "
+                  "order anywhere in this suite — the same UNEXERCISED "
+                  "condition as G1-2's, open item #54, and controlled below",
+                  True),
+        "RG1-4": (lambda: _RG()["RG1-4"](),
+                  "REAL contracts/regime. **PARTIAL**: no call in the record "
+                  "is MIXED_OR_UNCERTAIN, so the closed-set limb — the "
+                  "substantive one — does not fire. What IS exercised, on all "
+                  "200 calls, is the converse limb: a reason recorded against "
+                  "a dominant distribution. Controlled on that limb only, and "
+                  "the gap is stated rather than counted as coverage",
+                  True),
+        "RG2-3": (lambda: _RG()["RG2-3"](),
+                  "REAL fitted 3-state Gaussian HMM over BTC daily bars; the "
+                  "distribution moves for reasons, not by construction, and "
+                  "the record carries real REGIME_STATE_CHANGED events",
+                  True),
+        "RG2-4": (lambda: _RG()["RG2-4"](),
+                  "REAL prefix property over the Apex-owned forward filter — "
+                  "the anti-lookahead check, scored on real bars",
+                  True),
+    }.items()
+})
+
+
+def _RG():
+    """`family_regime_builders` imported at CALL time, not at module import.
+
+    It reads the BTC daily series off disk and runs the fitted filter to build
+    its records. Doing that at import would make every consumer of this module
+    — including `classify`, which never builds anything — pay for it.
+    """
+    from adaptive_apex.scenarios.family_regime_builders import BUILDERS
+    return BUILDERS
 
 
 def build(sid: str) -> RunRecord:

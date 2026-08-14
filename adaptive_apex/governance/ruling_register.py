@@ -97,6 +97,9 @@ class RulingStatus(Enum):
     PENDING_TRIGGER = "PENDING_TRIGGER"
 
 
+#: What kind of text a `Ruling.text` holds. See the field for why this exists.
+TEXT_PROVENANCE = ("OPERATOR_VERBATIM", "LEDGER_FORMULATION")
+
 #: Statuses that bind today. A ruling in either must be findable by a reader.
 #:
 #: `PENDING_TRIGGER` is deliberately absent: it is an open QUESTION, not a
@@ -146,6 +149,24 @@ class Ruling:
     #: MECHANICAL rather than prose: a note decays, a checked condition does
     #: not. The conformance check evaluates it.
     trigger_condition: str = ""
+    #: **WHAT KIND OF TEXT `text` IS.** Added 2026-08-14 by the backfill, and
+    #: it is the backfill's central finding rather than a convenience.
+    #:
+    #: `text` is required to be VERBATIM. Registering 46 rulings made it clear
+    #: that "verbatim" silently covers two different things:
+    #:
+    #:   * `OPERATOR_VERBATIM` — the ledger preserves the operator's own words
+    #:     inside quotation marks, and those words are what is stored here.
+    #:   * `LEDGER_FORMULATION` — the ledger records the ruling in the
+    #:     ledger's own prose. No quoted original exists to recover. The
+    #:     ruling is no less IN FORCE; what is absent is a quotable original.
+    #:
+    #: **This is addendum 61's defect generalised.** That entry recorded a
+    #: paraphrase under the word VERBATIM, and a build scoped against it would
+    #: have implemented one check where the ruling required two. A register
+    #: that cannot tell a quote from a formulation reproduces exactly that,
+    #: 46 times over, with a governance object's authority behind it.
+    text_provenance: str = "OPERATOR_VERBATIM"
 
     def __post_init__(self) -> None:
         if not RULING_ID.match(self.ruling_id):
@@ -156,6 +177,12 @@ class Ruling:
             raise RulingMalformed(
                 f"{self.ruling_id}: a ruling without a date and a ratifier is "
                 "an assertion, not a governance act.")
+        if self.text_provenance not in TEXT_PROVENANCE:
+            raise RulingMalformed(
+                f"{self.ruling_id}: text_provenance {self.text_provenance!r} "
+                f"is not one of {sorted(TEXT_PROVENANCE)}. A register that "
+                "cannot say whether it holds a quote or a restatement is the "
+                "addendum-61 defect with a governance object's authority.")
         if len(self.text) < 40:
             raise RulingMalformed(
                 f"{self.ruling_id}: the text is too short to be the ruling "
@@ -342,6 +369,887 @@ RULINGS: tuple = (
                "with a mechanical trigger rather than as a note because a "
                "note decays and nothing catches it — which is the pattern "
                "R-GOV-1 exists for."),
+    ),
+
+    # ══════════════════ THE 2026-08-14 BACKFILL (R-GOV-1, part 3)
+    #
+    # 36 inventory rulings + 12 coverage-track rulings.
+    #
+    # **THE R-COV IDS ARE NEW HANDLES MINTED HERE — NOT IDS THE RULINGS
+    # WERE RATIFIED UNDER.** The coverage-track decisions were taken in
+    # prose and never carried an id. Nobody should later cite R-COV-3 as
+    # though the operator used that name. The R-OM/CER/REG/VOC/TB/EST/
+    # WIRE/TOOL/BV ids are originals and appear in the ledger as such.
+    #
+    # Every entry's ledger record was confirmed by word-boundary search
+    # before it was written. None was invented; six were found to have a
+    # record but NO quotable original, and they carry LEDGER_FORMULATION
+    # rather than a manufactured quote.
+    Ruling(
+        ruling_id="R-OM-1",
+        ratified_on="2026-08-13",
+        ratified_by="Hussain",
+        status=RulingStatus.IN_FORCE,
+        text_provenance="LEDGER_FORMULATION",
+        text=(
+              "`Observation` carries the data resolution, and is specified in "
+              "SS35 as prose in the manner of OBJ-RUN. The regime call is a "
+              "canonical object carrying the distribution, the FILTERED/SMOOTHED "
+              "marker and the uncertainty reason. OBJ-RUN's three scalars are "
+              "retained as a derived, non-settable projection. Basis: "
+              "master-data-with-read-only-copies is a recognised SSOT "
+              "configuration (\"Single source of truth\", Wikipedia; verified "
+              "2026-08-13). Canonical estimation produces a distribution - "
+              "Hamilton 1989, Econometrica 57(2); Rabiner 1989, Proc. IEEE 77(2); "
+              "Zucchini, MacDonald & Langrock 2016, CRC Press. F"),
+        basis=("Registered by the 2026-08-14 backfill (R-GOV-1). Its "
+               "ledger record was located by word-boundary search "
+               "BEFORE registration, and the kind of text stored is "
+               "declared in `text_provenance` rather than assumed."),
+    ),
+    Ruling(
+        ruling_id="R-OM-2",
+        ratified_on="2026-08-13",
+        ratified_by="Hussain",
+        status=RulingStatus.IN_FORCE,
+        text_provenance="LEDGER_FORMULATION",
+        text=(
+              "The uncertainty closed set moves to a neutral spec-level home read "
+              "by both production and the oracles; neither imports from the "
+              "other. The pinned copy in `family_c_rev.py` stays untouched and "
+              "becomes a conformance check via one equality test. Basis: the SSOT "
+              "principle; oracle/SUT independence mandated in DO-178C, ISO 26262, "
+              "FDA guidance and IEEE 1012 (NASA Software Engineering Handbook "
+              "R084; verified 2026-08-13)."),
+        basis=("Registered by the 2026-08-14 backfill (R-GOV-1). Its "
+               "ledger record was located by word-boundary search "
+               "BEFORE registration, and the kind of text stored is "
+               "declared in `text_provenance` rather than assumed."),
+    ),
+    Ruling(
+        ruling_id="R-OM-3",
+        ratified_on="2026-08-13",
+        ratified_by="Hussain",
+        status=RulingStatus.IN_FORCE,
+        text_provenance="LEDGER_FORMULATION",
+        text=(
+              "`is_backfill`/`revises_seq` and FILTERED/SMOOTHED are retained as "
+              "two formally distinct time axes - observation arrival versus the "
+              "call's information set. Neither merged nor derived from the other. "
+              "The axis definitions are recorded in the spec. Basis: the "
+              "valid-time/transaction-time distinction, standard in finance - "
+              "Neelamegam, Bhogal, Samimi & Ozturkoglu 2026, J. Data, Information "
+              "and Management 8:71-96, DOI 10.1007/s42488-026-00162-x (verified "
+              "2026-08-13); Hamilton 1989; and SS29's own `covers(as_of, "
+              "known_by)` precedent."),
+        basis=("Registered by the 2026-08-14 backfill (R-GOV-1). Its "
+               "ledger record was located by word-boundary search "
+               "BEFORE registration, and the kind of text stored is "
+               "declared in `text_provenance` rather than assumed."),
+    ),
+    Ruling(
+        ruling_id="R-OM-4",
+        ratified_on="2026-08-13",
+        ratified_by="Hussain",
+        status=RulingStatus.IN_FORCE,
+        text_provenance="LEDGER_FORMULATION",
+        text=(
+              "`REGIME_UNCERTAIN` is derived: entry follows from the distribution "
+              "being MIXED_OR_UNCERTAIN and is never independently set. SS36 line "
+              "25's envelope attaches to the transition record, not to the "
+              "derived value. The same pattern is reserved for "
+              "`TRANSITION_IN_PROGRESS` and `SHIFT_DETECTED`. Basis: the SSOT "
+              "copy taxonomy - independently updated copies require "
+              "reconciliation (verified); derived state is computed, not saved "
+              "(event-sourcing projection principle)."),
+        basis=("Registered by the 2026-08-14 backfill (R-GOV-1). Its "
+               "ledger record was located by word-boundary search "
+               "BEFORE registration, and the kind of text stored is "
+               "declared in `text_provenance` rather than assumed."),
+    ),
+    Ruling(
+        ruling_id="R-OM-5",
+        ratified_on="2026-08-13",
+        ratified_by="Hussain",
+        status=RulingStatus.IN_FORCE,
+        text_provenance="LEDGER_FORMULATION",
+        text=(
+              "SS21's confidence clause is rewritten, not retired. A regime call "
+              "carries a conviction score, derived from its distribution and "
+              "never independently set. PROPOSED FORMULA - the geometric mean of "
+              "two components, both pure functions of the distribution: "
+              "conviction = sqrt( C x M ) C = 1 - H(p) / ln(k) normalised "
+              "concentration; H is Shannon entropy over the call's k states, k <= "
+              "3 M = p(1) - p(2) dominance margin: largest state probability less "
+              "the second largest k = 1 => conviction = 1.0 by construction (ln 1 "
+              "= 0; stated rather than left to a division by zero) Provenance "
+              "(R1): CHOSEN A PRIORI from"),
+        basis=("Registered by the 2026-08-14 backfill (R-GOV-1). Its "
+               "ledger record was located by word-boundary search "
+               "BEFORE registration, and the kind of text stored is "
+               "declared in `text_provenance` rather than assumed."),
+    ),
+    Ruling(
+        ruling_id="R-BV-1",
+        ratified_on="2026-08-13",
+        ratified_by="Hussain",
+        status=RulingStatus.IN_FORCE,
+        text_provenance="LEDGER_FORMULATION",
+        text=(
+              "Replay and backtest results from runs whose strategy read both the "
+              "`_d` and `_4h` families are INVALID, not removed. Ground: "
+              "fabricated resolution. The Step 4 narrowed report, verified at "
+              "HEAD, found `ReplayRunner._event_to_market_event` and "
+              "`StrategyTester._event_to_market_event` map one CSV series into "
+              "both contracts, and `ReplayFeatureEnricher` computes both "
+              "indicator families from the same arrays - values equal by "
+              "construction. Live and EODHD paths merely discard a known interval "
+              "at one site each. The reversal path is open, per the "
+              "BLOCKED-not-removed pattern. Warning blocks land at the ei"),
+        basis=("Registered by the 2026-08-14 backfill (R-GOV-1). Its "
+               "ledger record was located by word-boundary search "
+               "BEFORE registration, and the kind of text stored is "
+               "declared in `text_provenance` rather than assumed."),
+    ),
+    Ruling(
+        ruling_id="R-CER-1",
+        ratified_on="2026-08-13",
+        ratified_by="Hussain",
+        status=RulingStatus.IN_FORCE,
+        text_provenance="LEDGER_FORMULATION",
+        text=(
+              "Five limbs across four scenarios retired, SS46.3 ground (b): C1-4, "
+              "C4-1, C4-2, C4-3, and C4-4's confidence limb only. Three retained "
+              "unchanged: C1-1 (SOUND, failing honestly, no defect), C1-2 "
+              "(BLOCKED), C1-3 (BLOCKED, same cause). C4-4's closed-set limb "
+              "intent is carried forward - that limb was sound. Net 5, not 8. The "
+              "eight-scenario framing that preceded this package overstated the "
+              "retirement by three."),
+        basis=("Registered by the 2026-08-14 backfill (R-GOV-1). Its "
+               "ledger record was located by word-boundary search "
+               "BEFORE registration, and the kind of text stored is "
+               "declared in `text_provenance` rather than assumed."),
+    ),
+    Ruling(
+        ruling_id="R-CER-2",
+        ratified_on="2026-08-13",
+        ratified_by="Hussain",
+        status=RulingStatus.IN_FORCE,
+        text_provenance="LEDGER_FORMULATION",
+        text=(
+              "As documented in the package's Section 2. C4-1 and C4-2's ground "
+              "stands CORRECTED to the `cost_schedule_used` field-semantics "
+              "defect, not the original regime-citation ground. The correction "
+              "matters beyond bookkeeping: the oracles filter `cost_schedule_used "
+              "== \"MOMENTUM\"` / `== \"REVERSION\"`, while that field carries "
+              "the cost-provenance identifier, populated as "
+              "`f\"{schedule_id}@{schedule_version}\"` and shaped like "
+              "`KRAKEN_BTC_USD_SPOT_TAKER@v3`. The limbs are unreachable by "
+              "construction and would remain unreachable under any regime "
+              "implementation whatsoever - which the regime-citation ground wou"),
+        basis=("Registered by the 2026-08-14 backfill (R-GOV-1). Its "
+               "ledger record was located by word-boundary search "
+               "BEFORE registration, and the kind of text stored is "
+               "declared in `text_provenance` rather than assumed."),
+    ),
+    Ruling(
+        ruling_id="R-CER-3",
+        ratified_on="2026-08-13",
+        ratified_by="Hussain",
+        status=RulingStatus.IN_FORCE,
+        text_provenance="OPERATOR_VERBATIM",
+        text=(
+              "Effective N is bought only with genuinely distinct scenarios; "
+              "additional variants within existing families do not help."),
+        basis=("Registered by the 2026-08-14 backfill (R-GOV-1). Its "
+               "ledger record was located by word-boundary search "
+               "BEFORE registration, and the kind of text stored is "
+               "declared in `text_provenance` rather than assumed."),
+    ),
+    Ruling(
+        ruling_id="R-CER-4",
+        ratified_on="2026-08-13",
+        ratified_by="Hussain",
+        status=RulingStatus.IN_FORCE,
+        text_provenance="LEDGER_FORMULATION",
+        text=(
+              "Not a new ruling - a design constraint on the replacement "
+              "scenario. The persistence question replacing C4-3's intent must be "
+              "scoped explicitly to DISTRIBUTIONAL MOVEMENT - a stated TV-based "
+              "or support-set persistence measure - and must explicitly EXCLUDE "
+              "any exposure-side condition. It may not read `exposure_fraction` "
+              "or any capital-state field. This keeps it structurally distinct "
+              "from C1-2's exposure-persistence intent even after C1-2 unblocks, "
+              "which is the hazard the package flagged: C1-2 is RETAINED, so a "
+              "variant of its intent would put two live scenarios on one question "
+              "rather than a new q"),
+        basis=("Registered by the 2026-08-14 backfill (R-GOV-1). Its "
+               "ledger record was located by word-boundary search "
+               "BEFORE registration, and the kind of text stored is "
+               "declared in `text_provenance` rather than assumed."),
+    ),
+    Ruling(
+        ruling_id="R-CER-5",
+        ratified_on="2026-08-13",
+        ratified_by="Hussain",
+        status=RulingStatus.IN_FORCE,
+        text_provenance="LEDGER_FORMULATION",
+        text=(
+              "As documented in Section 5. 5a - seven candidates, registrable AND "
+              "scoreable now: support cap 3; sum-to-1; closed-set enforcement "
+              "including the empty string; MIXED_OR_UNCERTAIN may not carry mass; "
+              "boundary consistency (conviction zero at a tie); FILTERED-only "
+              "gating, negative half; EVT-013 never firing on an unsubstantiated "
+              "label switch, negative half. 5b - BLOCKED on the estimator ruling: "
+              "INSUFFICIENT_HISTORY on thin data; EVT-013's substantive firing "
+              "behaviour; the prefix property - appending data never changes a "
+              "past FILTERED call. 5c - BLOCKED on a synthetic harness: "
+              "ground-truth accuracy"),
+        basis=("Registered by the 2026-08-14 backfill (R-GOV-1). Its "
+               "ledger record was located by word-boundary search "
+               "BEFORE registration, and the kind of text stored is "
+               "declared in `text_provenance` rather than assumed."),
+    ),
+    Ruling(
+        ruling_id="R-CER-6",
+        ratified_on="2026-08-13",
+        ratified_by="Hussain",
+        status=RulingStatus.IN_FORCE,
+        text_provenance="LEDGER_FORMULATION",
+        text=(
+              "eight new scenarios in two families. The denominator moves by +2 "
+              "families, and the effective-N arithmetic is recomputed on the "
+              "amended register rather than on the one the figures were derived "
+              "against"),
+        basis=("Registered by the 2026-08-14 backfill (R-GOV-1). Its "
+               "ledger record was located by word-boundary search "
+               "BEFORE registration, and the kind of text stored is "
+               "declared in `text_provenance` rather than assumed."),
+    ),
+    Ruling(
+        ruling_id="R-CER-7",
+        ratified_on="2026-08-14",
+        ratified_by="Hussain",
+        status=RulingStatus.IN_FORCE,
+        text_provenance="LEDGER_FORMULATION",
+        text=(
+              "the C4-4 split was unimplementable: a limb lives inside one oracle "
+              "function, excising it requires editing byte-pinned "
+              "family_c_rev.py, and the removal mechanism operates on whole "
+              "scenarios as SS46.3's clause does. Four whole scenarios leave "
+              "rather than five limbs"),
+        basis=("Registered by the 2026-08-14 backfill (R-GOV-1). Its "
+               "ledger record was located by word-boundary search "
+               "BEFORE registration, and the kind of text stored is "
+               "declared in `text_provenance` rather than assumed."),
+    ),
+    Ruling(
+        ruling_id="R-REG-1",
+        ratified_on="2026-08-13",
+        ratified_by="Hussain",
+        status=RulingStatus.IN_FORCE,
+        text_provenance="OPERATOR_VERBATIM",
+        text=(
+              "SS46.3's size clause amended. From '176 scenarios in 44 families' "
+              "to '179 scenarios in 46 families,' with the effective floor "
+              "recomputed as derived from it: 179 2.2 = 81.36. Attached "
+              "requirement: a conformance check binds the architecture's stated "
+              "size to the register's actual size - divergence fails the suite, "
+              "naming both figures and the SS-reference. The check detects and "
+              "reports; it never amends (SS51.3)."),
+        basis=("Registered by the 2026-08-14 backfill (R-GOV-1). Its "
+               "ledger record was located by word-boundary search "
+               "BEFORE registration, and the kind of text stored is "
+               "declared in `text_provenance` rather than assumed."),
+    ),
+    Ruling(
+        ruling_id="R-REG-2",
+        ratified_on="2026-08-13",
+        ratified_by="Hussain",
+        status=RulingStatus.IN_FORCE,
+        text_provenance="OPERATOR_VERBATIM",
+        text=(
+              "The effective-N floor stands at 80. The floor is a ratified "
+              "adequacy criterion, independent of register size; it does not "
+              "track the register. The enlarged register clears it with 1.36 of "
+              "margin, and that margin is intentional headroom against a future "
+              "retirement re-breaching."),
+        basis=("Registered by the 2026-08-14 backfill (R-GOV-1). Its "
+               "ledger record was located by word-boundary search "
+               "BEFORE registration, and the kind of text stored is "
+               "declared in `text_provenance` rather than assumed."),
+    ),
+    Ruling(
+        ruling_id="R-REG-3",
+        ratified_on="2026-08-14",
+        ratified_by="Hussain",
+        status=RulingStatus.IN_FORCE,
+        text_provenance="OPERATOR_VERBATIM",
+        text=(
+              "The ICC ceiling is pinned at 0.4000, independent of register size."),
+        basis=("Registered by the 2026-08-14 backfill (R-GOV-1). Its "
+               "ledger record was located by word-boundary search "
+               "BEFORE registration, and the kind of text stored is "
+               "declared in `text_provenance` rather than assumed."),
+    ),
+    Ruling(
+        ruling_id="R-TOOL-1",
+        ratified_on="2026-08-14",
+        ratified_by="Hussain",
+        status=RulingStatus.IN_FORCE,
+        text_provenance="OPERATOR_VERBATIM",
+        text=(
+              "Fix the parser; do not unfence the architecture files. "
+              "`strip_code` becomes whole-body-fence aware. The signature is "
+              "verified unambiguous across all 53 files: exactly two bare fences, "
+              "opening in the header region, closing on the final line; no file "
+              "carries one, three, or more. Interior fenced snippets elsewhere in "
+              "the vault remain stripped."),
+        basis=("Registered by the 2026-08-14 backfill (R-GOV-1). Its "
+               "ledger record was located by word-boundary search "
+               "BEFORE registration, and the kind of text stored is "
+               "declared in `text_provenance` rather than assumed."),
+    ),
+    Ruling(
+        ruling_id="R-VOC-1",
+        ratified_on="2026-08-14",
+        ratified_by="Hussain",
+        status=RulingStatus.IN_FORCE,
+        text_provenance="OPERATOR_VERBATIM",
+        text=(
+              "Regime states name behaviour, not asset class. CRYPTO_RISK_ON and "
+              "CRYPTO_RISK_OFF are retired from the vocabulary. Retaining them "
+              "would give one market condition two possible labels with no rule "
+              "for choosing between them, so cross-asset comparison would measure "
+              "label inconsistency rather than detector skill. Asset class may "
+              "condition decisions; it does not name states. Asset-class analysis "
+              "is preserved and improved - every call attaches to an instrument "
+              "carrying its asset class, so results group by asset class after "
+              "the fact against a single shared vocabulary."),
+        basis=("Registered by the 2026-08-14 backfill (R-GOV-1). Its "
+               "ledger record was located by word-boundary search "
+               "BEFORE registration, and the kind of text stored is "
+               "declared in `text_provenance` rather than assumed."),
+    ),
+    Ruling(
+        ruling_id="R-VOC-2",
+        ratified_on="2026-08-14",
+        ratified_by="Hussain",
+        status=RulingStatus.IN_FORCE,
+        text_provenance="OPERATOR_VERBATIM",
+        text=(
+              "The vocabulary conformance mechanism is the exact partition you "
+              "proposed: set(PINNED) == set(REGIME_STATES) | RETIRED_STATE_NAMES. "
+              "It is built here rather than deferred because its anchor is SS21, "
+              "which this turn writes - and because a ratified-but-unimplemented "
+              "ruling is a state this programme has already been bitten by three "
+              "times."),
+        basis=("Registered by the 2026-08-14 backfill (R-GOV-1). Its "
+               "ledger record was located by word-boundary search "
+               "BEFORE registration, and the kind of text stored is "
+               "declared in `text_provenance` rather than assumed."),
+    ),
+    Ruling(
+        ruling_id="R-VOC-3",
+        ratified_on="2026-08-14",
+        ratified_by="Hussain",
+        status=RulingStatus.IN_FORCE,
+        text_provenance="OPERATOR_VERBATIM",
+        text=(
+              "The regime state vocabulary is enumerated in SS21, adjacent to the "
+              "uncertainty closed set, cross-referenced to SS35's object and to "
+              "contracts/regime.py as the runtime copy. Rationale per R-S5-2's "
+              "ratified principle: SS21 already owns the rule layer for regime "
+              "calls - distribution, conviction, uncertainty closed set - and the "
+              "state vocabulary is the same kind of fact (what a call may say), "
+              "so it joins its own kind rather than scattering; cross-references "
+              "keep the fresh-context half."),
+        basis=("Registered by the 2026-08-14 backfill (R-GOV-1). Its "
+               "ledger record was located by word-boundary search "
+               "BEFORE registration, and the kind of text stored is "
+               "declared in `text_provenance` rather than assumed."),
+    ),
+    Ruling(
+        ruling_id="R-VOC-4",
+        ratified_on="2026-08-14",
+        ratified_by="Hussain",
+        status=RulingStatus.IN_FORCE,
+        text_provenance="LEDGER_FORMULATION",
+        text=(
+              "the fitted states take SINGLE-ASSET behavioural names - "
+              "LOW_VOLATILITY_RANGE, VOLATILE_DRAWDOWN, VOLATILE_ADVANCE - "
+              "because a single-instrument estimator cannot evidence a "
+              "cross-asset claim. The proposed cross-asset mapping is refused on "
+              "that ground"),
+        basis=("Registered by the 2026-08-14 backfill (R-GOV-1). Its "
+               "ledger record was located by word-boundary search "
+               "BEFORE registration, and the kind of text stored is "
+               "declared in `text_provenance` rather than assumed."),
+    ),
+    Ruling(
+        ruling_id="R-TB-1",
+        ratified_on="2026-08-14",
+        ratified_by="Hussain",
+        status=RulingStatus.IN_FORCE,
+        text_provenance="LEDGER_FORMULATION",
+        text=(
+              "\"Every dataset declares its bar interval in a sidecar file "
+              "travelling alongside it, and the loader performs a mandatory "
+              "spacing cross-check, refusing on mismatch. Neither half suffices "
+              "alone: a declaration can be wrong undetected; measured spacing "
+              "yields a number without a unit (bars.csv spaces at 60 units, unit "
+              "unstated). Posture follows CostRegistry - no default, no nearest "
+              "match, raise rather than guess. Filename parsing is refuted as a "
+              "provenance source on evidence at HEAD: data/btc_1m_march.csv is "
+              "uniform 14400-second spacing (4-hour bars) behind a filename whose "
+              "'1m' means one month of h"),
+        basis=("Registered by the 2026-08-14 backfill (R-GOV-1). Its "
+               "ledger record was located by word-boundary search "
+               "BEFORE registration, and the kind of text stored is "
+               "declared in `text_provenance` rather than assumed."),
+    ),
+    Ruling(
+        ruling_id="R-TB-2",
+        ratified_on="2026-08-14",
+        ratified_by="Hussain",
+        status=RulingStatus.IN_FORCE,
+        text_provenance="LEDGER_FORMULATION",
+        text=(
+              "\"Feature building, data loading, and provenance are shaped to "
+              "accommodate N timeframes from the outset; adding a resolution is "
+              "registering another series with its own sidecar and spacing check, "
+              "never a rewrite. Trading, testing, and backtesting are all "
+              "expected to run across multiple timeframes, so no "
+              "single-resolution assumption may be baked into what you build now. "
+              "The foundation is populated with the series that honestly exist "
+              "today: where a timeframe's series is absent, its features are "
+              "simply not built - not defaulted, not fabricated, not inferred "
+              "from another resolution. This resolves th"),
+        basis=("Registered by the 2026-08-14 backfill (R-GOV-1). Its "
+               "ledger record was located by word-boundary search "
+               "BEFORE registration, and the kind of text stored is "
+               "declared in `text_provenance` rather than assumed."),
+    ),
+    Ruling(
+        ruling_id="R-TB-3",
+        ratified_on="2026-08-14",
+        ratified_by="Hussain",
+        status=RulingStatus.IN_FORCE,
+        text_provenance="LEDGER_FORMULATION",
+        text=(
+              "\"A decision at moment t may use, from any resolution, only bars "
+              "whose close time is at or before t. A bar still open at t does not "
+              "exist for that decision. Riders: a stale bar is reported stale, "
+              "never carried forward - advancing one manufactures a bar that "
+              "never existed; 'at t' is admissible, after t is not (consistency "
+              "with the seam's observation-side verification, addendum 53 - two "
+              "anti-lookahead rules must not differ by one bar). Bases: "
+              "close-not-stamp from SS35's 'only data available at the time it "
+              "describes'; no-carry-forward chosen a priori with reasoning "
+              "stated. This binds every decisio"),
+        basis=("Registered by the 2026-08-14 backfill (R-GOV-1). Its "
+               "ledger record was located by word-boundary search "
+               "BEFORE registration, and the kind of text stored is "
+               "declared in `text_provenance` rather than assumed."),
+    ),
+    Ruling(
+        ruling_id="R-EST-1",
+        ratified_on="2026-08-14",
+        ratified_by="Hussain",
+        status=RulingStatus.IN_FORCE,
+        text_provenance="OPERATOR_VERBATIM",
+        text=(
+              "The estimator seam receives a window of market events, not a "
+              "single event. Basis: a fitted approach (Hamilton's "
+              "regime-switching filter, Rabiner's forward algorithm) requires "
+              "prefix access a single-event seam cannot provide; a stateless "
+              "rules estimator is unaffected, since it may ignore depth it does "
+              "not use."),
+        basis=("Registered by the 2026-08-14 backfill (R-GOV-1). Its "
+               "ledger record was located by word-boundary search "
+               "BEFORE registration, and the kind of text stored is "
+               "declared in `text_provenance` rather than assumed."),
+    ),
+    Ruling(
+        ruling_id="R-EST-2",
+        ratified_on="2026-08-14",
+        ratified_by="Hussain",
+        status=RulingStatus.IN_FORCE,
+        text_provenance="OPERATOR_VERBATIM",
+        text=(
+              "The seam carries `computed_at`. Basis: a stateful estimator cannot "
+              "stamp, order, or replay its own transitions without knowing the "
+              "moment of the call it updates on - and the discipline already "
+              "exists at `observe(, equity, computed_at)`, which refuses a "
+              "reading without one on the stated principle that a caller who has "
+              "not decided what timestamp a value belongs to has not decided "
+              "whether it is replayable."),
+        basis=("Registered by the 2026-08-14 backfill (R-GOV-1). Its "
+               "ledger record was located by word-boundary search "
+               "BEFORE registration, and the kind of text stored is "
+               "declared in `text_provenance` rather than assumed."),
+    ),
+    Ruling(
+        ruling_id="R-EST-3",
+        ratified_on="2026-08-14",
+        ratified_by="Hussain",
+        status=RulingStatus.IN_FORCE,
+        text_provenance="LEDGER_FORMULATION",
+        text=(
+              "the state count is selected by a diagnostic rather than asserted: "
+              "a fit is admissible only where every criterion passes - minimum "
+              "smoothed mass, diagonal persistence, and separation between state "
+              "means - and a count that fails any of them is not carried forward "
+              "as if it had passed"),
+        basis=("Registered by the 2026-08-14 backfill (R-GOV-1). Its "
+               "ledger record was located by word-boundary search "
+               "BEFORE registration, and the kind of text stored is "
+               "declared in `text_provenance` rather than assumed."),
+    ),
+    Ruling(
+        ruling_id="R-EST-4",
+        ratified_on="2026-08-14",
+        ratified_by="Hussain",
+        status=RulingStatus.IN_FORCE,
+        text_provenance="OPERATOR_VERBATIM",
+        text=(
+              "no carry-forward chosen a priori with reasoning stated. This binds "
+              "every decision, not only regime calls (R-EST-4 is its regime-layer "
+              "form)"),
+        basis=("Registered by the 2026-08-14 backfill (R-GOV-1). Its "
+               "ledger record was located by word-boundary search "
+               "BEFORE registration, and the kind of text stored is "
+               "declared in `text_provenance` rather than assumed."),
+    ),
+    Ruling(
+        ruling_id="R-EST-5",
+        ratified_on="2026-08-14",
+        ratified_by="Hussain",
+        status=RulingStatus.IN_FORCE,
+        text_provenance="OPERATOR_VERBATIM",
+        text=(
+              "Floor = the greater of the longest indicator warm-up and 250 bars "
+              "(Basel/FRTB-anchored minimum). Above the floor, depth selected by "
+              "out-of-sample score with evidence recorded. Expressed in bars, so "
+              "each timeframe derives its own duration and registering a new "
+              "resolution needs no fresh decision. Fixed to the model version and "
+              "travelling with its provenance; changing it is a refit with a "
+              "record, never a runtime setting. Adaptive selection deferred with "
+              "citation - it outperforms fixed windows but not uniformly, and "
+              "adds a second moving part before the first estimator exists."),
+        basis=("Registered by the 2026-08-14 backfill (R-GOV-1). Its "
+               "ledger record was located by word-boundary search "
+               "BEFORE registration, and the kind of text stored is "
+               "declared in `text_provenance` rather than assumed."),
+    ),
+    Ruling(
+        ruling_id="R-EST-6",
+        ratified_on="2026-08-14",
+        ratified_by="Hussain",
+        status=RulingStatus.IN_FORCE,
+        text_provenance="OPERATOR_VERBATIM",
+        text=(
+              "The estimator is fitted.\" With basis, accepted costs - "
+              "\"parameter store with SS35 envelope, resolution rule with "
+              "refusal, SR 11-7 continuing validation"),
+        basis=("Registered by the 2026-08-14 backfill (R-GOV-1). Its "
+               "ledger record was located by word-boundary search "
+               "BEFORE registration, and the kind of text stored is "
+               "declared in `text_provenance` rather than assumed."),
+    ),
+    Ruling(
+        ruling_id="R-EST-7",
+        ratified_on="2026-08-14",
+        ratified_by="Hussain",
+        status=RulingStatus.IN_FORCE,
+        text_provenance="OPERATOR_VERBATIM",
+        text=(
+              "the observable is a feature vector, not raw returns. At minimum "
+              "log returns plus a realized-volatility measure; further features "
+              "(drawdown from a rolling peak, a trend or range measure) proposed "
+              "by you with R1 bases. Every feature must be stationary - a "
+              "documented requirement, since trending indicators mislead the "
+              "model and must be differenced or detrended. Every feature must "
+              "also be computable from the trusted prefix alone and must obey "
+              "R-TB-3: no feature may use a bar that had not closed at the "
+              "decision moment."),
+        basis=("Registered by the 2026-08-14 backfill (R-GOV-1). Its "
+               "ledger record was located by word-boundary search "
+               "BEFORE registration, and the kind of text stored is "
+               "declared in `text_provenance` rather than assumed."),
+    ),
+    Ruling(
+        ruling_id="R-EST-8",
+        ratified_on="2026-08-14",
+        ratified_by="Hussain",
+        status=RulingStatus.IN_FORCE,
+        text_provenance="OPERATOR_VERBATIM",
+        text=(
+              "hmmlearn fits; Apex owns the filter. [...] the forward recursion "
+              "is implemented in Apex from the fitted parameters - startprob_, "
+              "transmat_, means_, covars_ - not read from a library internal. Do "
+              "not depend on _do_forward_pass or any private method. [...] "
+              "filtering is the gate-critical computation - it produces the call "
+              "that informs a decision"),
+        basis=("Registered by the 2026-08-14 backfill (R-GOV-1). Its "
+               "ledger record was located by word-boundary search "
+               "BEFORE registration, and the kind of text stored is "
+               "declared in `text_provenance` rather than assumed."),
+    ),
+    Ruling(
+        ruling_id="R-EST-9",
+        ratified_on="2026-08-14",
+        ratified_by="Hussain",
+        status=RulingStatus.IN_FORCE,
+        text_provenance="OPERATOR_VERBATIM",
+        text=(
+              "statsmodels becomes a test-side oracle, not production. Validate "
+              "your filter implementation against filtered_marginal_probabilities "
+              "on a univariate case where both can run"),
+        basis=("Registered by the 2026-08-14 backfill (R-GOV-1). Its "
+               "ledger record was located by word-boundary search "
+               "BEFORE registration, and the kind of text stored is "
+               "declared in `text_provenance` rather than assumed."),
+    ),
+    Ruling(
+        ruling_id="R-EST-14",
+        ratified_on="2026-08-14",
+        ratified_by="Hussain",
+        status=RulingStatus.IN_FORCE,
+        text_provenance="LEDGER_FORMULATION",
+        text=(
+              "live-eligibility is DERIVED from the state-count diagnostic and "
+              "never stored, and it binds at the DECISION BOUNDARY - not at "
+              "parameter resolution and not at call construction. A stored flag "
+              "is a second copy of a fact the criteria already carry, and the two "
+              "would drift"),
+        basis=("Registered by the 2026-08-14 backfill (R-GOV-1). Its "
+               "ledger record was located by word-boundary search "
+               "BEFORE registration, and the kind of text stored is "
+               "declared in `text_provenance` rather than assumed."),
+    ),
+    Ruling(
+        ruling_id="R-WIRE-1",
+        ratified_on="2026-08-14",
+        ratified_by="Hussain",
+        status=RulingStatus.IN_FORCE,
+        text_provenance="LEDGER_FORMULATION",
+        text=(
+              "SVC-024 is wired to RECORD and nothing consumes it. Stage one is "
+              "designed so no gate criterion can move, and that is asserted by a "
+              "test rather than left as a design intention"),
+        basis=("Registered by the 2026-08-14 backfill (R-GOV-1). Its "
+               "ledger record was located by word-boundary search "
+               "BEFORE registration, and the kind of text stored is "
+               "declared in `text_provenance` rather than assumed."),
+    ),
+    Ruling(
+        ruling_id="R-WIRE-2",
+        ratified_on="2026-08-14",
+        ratified_by="Hussain",
+        status=RulingStatus.IN_FORCE,
+        text_provenance="OPERATOR_VERBATIM",
+        text=(
+              "a regime call is current until its successor exists, with no "
+              "staleness threshold. RESHAPED AND RATIFIED 2026-08-14: the "
+              "recorder sits above the governance gates, and the no-threshold "
+              "rule binds the DATA-AVAILABILITY class only. The two classes look "
+              "alike at the call site and are not; treating governance refusals "
+              "as data gaps would have made staleness unavoidable and required "
+              "the very threshold the literature does not supply"),
+        basis=("Registered by the 2026-08-14 backfill (R-GOV-1). Its "
+               "ledger record was located by word-boundary search "
+               "BEFORE registration, and the kind of text stored is "
+               "declared in `text_provenance` rather than assumed."),
+    ),
+    Ruling(
+        ruling_id="R-COV-1",
+        ratified_on="2026-08-13",
+        ratified_by="Hussain",
+        status=RulingStatus.IN_FORCE,
+        text_provenance="LEDGER_FORMULATION",
+        text=(
+              "G3-1..G3-4 accepted as scoreable: runtime/config_resolution.py "
+              "built configuration identity on a decision, the input channel is a "
+              "real config file the pipeline reads, and the four move from the "
+              "never-classified backlog into the scored set"),
+        basis=("Registered by the 2026-08-14 backfill (R-GOV-1). Its "
+               "ledger record was located by word-boundary search "
+               "BEFORE registration, and the kind of text stored is "
+               "declared in `text_provenance` rather than assumed."),
+    ),
+    Ruling(
+        ruling_id="R-COV-2",
+        ratified_on="2026-08-13",
+        ratified_by="Hussain",
+        status=RulingStatus.IN_FORCE,
+        text_provenance="OPERATOR_VERBATIM",
+        text=(
+              "B1-2's builder docstring states it appends in arrival order "
+              "because that's the real order"),
+        basis=("Registered by the 2026-08-14 backfill (R-GOV-1). Its "
+               "ledger record was located by word-boundary search "
+               "BEFORE registration, and the kind of text stored is "
+               "declared in `text_provenance` rather than assumed."),
+    ),
+    Ruling(
+        ruling_id="R-COV-3",
+        ratified_on="2026-08-13",
+        ratified_by="Hussain",
+        status=RulingStatus.IN_FORCE,
+        text_provenance="LEDGER_FORMULATION",
+        text=(
+              "B1-4's stressor is CONTAINED: the ambiguity ledger's blocking "
+              "state is entered and left within the run, so the scenario scores "
+              "containment rather than a permanent halt"),
+        basis=("Registered by the 2026-08-14 backfill (R-GOV-1). Its "
+               "ledger record was located by word-boundary search "
+               "BEFORE registration, and the kind of text stored is "
+               "declared in `text_provenance` rather than assumed."),
+    ),
+    Ruling(
+        ruling_id="R-COV-4",
+        ratified_on="2026-08-13",
+        ratified_by="Hussain",
+        status=RulingStatus.IN_FORCE,
+        text_provenance="LEDGER_FORMULATION",
+        text=(
+              "A3-1..A3-4 accepted; the vendor poller's own offer() API is ruled "
+              "a legitimate input channel on the B1 precedent, with the "
+              "builder-chosen magnitude disclosed in each builder"),
+        basis=("Registered by the 2026-08-14 backfill (R-GOV-1). Its "
+               "ledger record was located by word-boundary search "
+               "BEFORE registration, and the kind of text stored is "
+               "declared in `text_provenance` rather than assumed."),
+    ),
+    Ruling(
+        ruling_id="R-COV-5",
+        ratified_on="2026-08-13",
+        ratified_by="Hussain",
+        status=RulingStatus.IN_FORCE,
+        text_provenance="LEDGER_FORMULATION",
+        text=(
+              "A3-4 carries a ruled anti-vacuity guard: its pass depends on "
+              "test_the_a3_4_fallback_is_a_response_and_not_apex_behaving_as_it_always_does, "
+              "which shows the fallback event is a RESPONSE to the single-source "
+              "condition rather than something Apex emits regardless"),
+        basis=("Registered by the 2026-08-14 backfill (R-GOV-1). Its "
+               "ledger record was located by word-boundary search "
+               "BEFORE registration, and the kind of text stored is "
+               "declared in `text_provenance` rather than assumed."),
+    ),
+    Ruling(
+        ruling_id="R-COV-6",
+        ratified_on="2026-08-13",
+        ratified_by="Hussain",
+        status=RulingStatus.IN_FORCE,
+        text_provenance="OPERATOR_VERBATIM",
+        text=(
+              "B4-2's builder docstring states it appends in arrival order, on "
+              "A3's precedent and for A3's reason"),
+        basis=("Registered by the 2026-08-14 backfill (R-GOV-1). Its "
+               "ledger record was located by word-boundary search "
+               "BEFORE registration, and the kind of text stored is "
+               "declared in `text_provenance` rather than assumed."),
+    ),
+    Ruling(
+        ruling_id="R-COV-7",
+        ratified_on="2026-08-13",
+        ratified_by="Hussain",
+        status=RulingStatus.IN_FORCE,
+        text_provenance="LEDGER_FORMULATION",
+        text=(
+              "the four A3/B4 pre-proposal questions are resolved before the "
+              "build rather than during it: the input channel, the magnitude "
+              "disclosure, the arrival-order statement, and the containment "
+              "boundary"),
+        basis=("Registered by the 2026-08-14 backfill (R-GOV-1). Its "
+               "ledger record was located by word-boundary search "
+               "BEFORE registration, and the kind of text stored is "
+               "declared in `text_provenance` rather than assumed."),
+    ),
+    Ruling(
+        ruling_id="R-COV-8",
+        ratified_on="2026-08-13",
+        ratified_by="Hussain",
+        status=RulingStatus.IN_FORCE,
+        text_provenance="LEDGER_FORMULATION",
+        text=(
+              "C6-1..C6-3 accepted on the stated baseline and route 2. C6-4 is "
+              "NOT registered: it needs a registered cross-class universe and "
+              "multi-horizon evaluation, and the mechanism is built and waiting "
+              "on both"),
+        basis=("Registered by the 2026-08-14 backfill (R-GOV-1). Its "
+               "ledger record was located by word-boundary search "
+               "BEFORE registration, and the kind of text stored is "
+               "declared in `text_provenance` rather than assumed."),
+    ),
+    Ruling(
+        ruling_id="R-COV-9",
+        ratified_on="2026-08-13",
+        ratified_by="Hussain",
+        status=RulingStatus.IN_FORCE,
+        text_provenance="LEDGER_FORMULATION",
+        text=(
+              "the round-trip cost basis is 160.0 bps, matching the current "
+              "Kraken schedule of 80 bps per side. The config scalar is undated "
+              "and structurally cannot express a schedule that changed; it "
+              "matches the current schedule only"),
+        basis=("Registered by the 2026-08-14 backfill (R-GOV-1). Its "
+               "ledger record was located by word-boundary search "
+               "BEFORE registration, and the kind of text stored is "
+               "declared in `text_provenance` rather than assumed."),
+    ),
+    Ruling(
+        ruling_id="R-COV-10",
+        ratified_on="2026-08-13",
+        ratified_by="Hussain",
+        status=RulingStatus.IN_FORCE,
+        text_provenance="LEDGER_FORMULATION",
+        text=(
+              "E2-4 is BLOCKED rather than scored, and the blocker is named "
+              "rather than restated"),
+        basis=("Registered by the 2026-08-14 backfill (R-GOV-1). Its "
+               "ledger record was located by word-boundary search "
+               "BEFORE registration, and the kind of text stored is "
+               "declared in `text_provenance` rather than assumed."),
+    ),
+    Ruling(
+        ruling_id="R-COV-11",
+        ratified_on="2026-08-14",
+        ratified_by="Hussain",
+        status=RulingStatus.IN_FORCE,
+        text_provenance="LEDGER_FORMULATION",
+        text=(
+              "RG re-adjudication, parts A-D: RG1-1..RG1-4, RG2-3 and RG2-4 move "
+              "to scored - builders carried into the gate dispatch, added to the "
+              "injectable allowlist with per-scenario evidence, and lifted from "
+              "the BLOCKED set. RG2-1 and RG2-2 stay BLOCKED with corrected "
+              "unblockers. A bespoke-path pass is not the deliverable; the "
+              "gate-path verdict is"),
+        basis=("Registered by the 2026-08-14 backfill (R-GOV-1). Its "
+               "ledger record was located by word-boundary search "
+               "BEFORE registration, and the kind of text stored is "
+               "declared in `text_provenance` rather than assumed."),
+    ),
+    Ruling(
+        ruling_id="R-COV-12",
+        ratified_on="2026-08-14",
+        ratified_by="Hussain",
+        status=RulingStatus.IN_FORCE,
+        text_provenance="OPERATOR_VERBATIM",
+        text=(
+              "build_rg1_1 drives a real distribution change through detect so "
+              "REGIME_STATE_CHANGED is emitted by Apex's own machinery under "
+              "EVT-013's ratified criterion (support-set change OR total "
+              "variation >= 0.10) - never written by the builder. build_rg1_4 "
+              "produces at least one call whose distribution DERIVES "
+              "MIXED_OR_UNCERTAIN (R-OM-4: derived, never set) so the closed-set "
+              "limb fires"),
+        basis=("Registered by the 2026-08-14 backfill (R-GOV-1). Its "
+               "ledger record was located by word-boundary search "
+               "BEFORE registration, and the kind of text stored is "
+               "declared in `text_provenance` rather than assumed."),
     ),
 )
 

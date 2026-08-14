@@ -173,15 +173,33 @@ def test_the_fitted_states_are_mapped_onto_the_ratified_vocabulary():
                                        "VOLATILE_ADVANCE")
 
 
-def test_the_mapping_is_load_bearing_for_only_two_scenarios():
-    """Stated so a reader can see how far an unratified mapping reaches: only
-    the scenarios that CONSTRUCT a RegimeCall depend on it."""
+def test_how_far_the_state_vocabulary_reaches():
+    """~~The mapping is load-bearing for only two scenarios.~~
+
+    **RENAMED AND RE-PINNED 2026-08-14.** The old name and its docstring
+    ("how far an UNRATIFIED mapping reaches") were stale in both halves: the
+    mapping was ratified as R-VOC-4, and its reach WIDENED the same day when
+    parts 1 and 2 gave RG1-1 and RG1-4 real `RegimeCall` construction.
+
+    The reach is stated rather than minimised, because the number's whole job
+    is to let a reader see how much depends on the vocabulary:
+
+      * `build_rg1_3` constructs two directly — the supersession pair;
+      * `_call()` is the shared helper parts 1 and 2 added, so RG1-1 and RG1-4
+        now depend on it too, through one construction site rather than three.
+
+    That is three `RegimeCall(` occurrences and FOUR scenarios reaching the
+    vocabulary. The count rises if a builder constructs a call directly; it
+    does not rise when a builder routes through `_call()`, which is the
+    reason the helper exists.
+    """
     import inspect
 
     from adaptive_apex.scenarios import family_regime_builders
 
     source = inspect.getsource(family_regime_builders)
     assert "RegimeCall" in source
-    # RG1-3 is the only builder that constructs one; RG1-4 relies on the
-    # closed uncertainty set rather than on state names.
-    assert source.count("RegimeCall(") == 2      # both inside build_rg1_3
+    assert source.count("RegimeCall(") == 3   # two in build_rg1_3, one in _call
+    # The four scenarios whose records now carry contract-derived projections.
+    for builder in ("build_rg1_1", "build_rg1_3", "build_rg1_4"):
+        assert builder in source
