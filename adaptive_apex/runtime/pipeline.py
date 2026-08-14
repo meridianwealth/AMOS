@@ -1071,6 +1071,39 @@ class RuntimePipeline:
             **capital_fields,
             )
 
+        # ── REGIME — RECORDED, NEVER CONSUMED (R-WIRE-1 stage one) ────────
+        #
+        # **PLACED HERE BY R-WIRE-2 (ratified 2026-08-14), AND THE POSITION IS
+        # THE RULING.** It sits BELOW every data-availability gate and ABOVE
+        # the governance refusals that remain, because *a regime call
+        # describes the market, not whether Apex is permitted to act on it*.
+        # Suppressing the call because the system declined to decide conflates
+        # two unrelated facts, and would leave a thirty-bar pause holding a
+        # thirty-bar-old call nominally "current".
+        #
+        # ABOVE it, deliberately: `ambiguity`, `source_health` and
+        # `integrity`. No call is the CORRECT outcome there — §35's posture
+        # that a path unable to observe honestly gets no observation rather
+        # than a default — and the window must not ingest a bar the system
+        # judged untrustworthy either.
+        #
+        # **FIVE GOVERNANCE GATES STILL PRECEDE THIS POINT and the shortfall
+        # is recorded rather than papered over**: `config_halt`,
+        # `components.may_decide`, the pause ledger, `value_halt` and
+        # `tradeability` all return before the last data-availability gate
+        # (`integrity`, above), so no single insertion point can sit below all
+        # three data gates and above all seven governance gates. Reordering
+        # the pipeline to separate the classes is a restructuring with its own
+        # ruling; see ledger addendum 68.
+        #
+        # Nothing downstream READS `regime_fields`, and a test asserts it.
+        regime_fields = {}
+        if self.regime_recorder is not None:
+            observed = self.regime_recorder.observe(
+                symbol, market_event.get("regime_features"))
+            if observed is not None:
+                regime_fields = observed
+
         # Threaded from the event, never read off a clock (Milestone 3) — a
         # decision made in 2024 must resolve eligibility, like cost, against
         # what was known in 2024. Shared with the cost lookup below so a
@@ -1140,6 +1173,7 @@ class RuntimePipeline:
             **ambiguity_fields,
             **value_fields,
             **capital_fields,
+            **regime_fields,
             )
 
         # `screening_as_of` overrides the decision date HERE ONLY — see the
@@ -1186,6 +1220,7 @@ class RuntimePipeline:
             **ambiguity_fields,
             **value_fields,
             **capital_fields,
+            **regime_fields,
             )
 
         features = self.feature_engine.enrich(market_event)
@@ -1228,17 +1263,6 @@ class RuntimePipeline:
         # reference figure IS the resolved schedule's — asking earlier would
         # mean resolving a second time, and two resolutions on one decision is
         # R-002's shape.
-        # REGIME — recorded, never consumed (R-WIRE-1 stage one). Placed
-        # after the features it reads and before the decision, so the call
-        # describes the same bar the decision is taken on — but nothing
-        # downstream reads `regime_fields`, and a test asserts that.
-        regime_fields = {}
-        if self.regime_recorder is not None:
-            observed = self.regime_recorder.observe(
-                symbol, market_event.get("regime_features"))
-            if observed is not None:
-                regime_fields = observed
-
         spread_divergence = None
         if self.spread_monitor is not None:
             self.spread_monitor.observe(symbol, market_event.get("spread_bps"))

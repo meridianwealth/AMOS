@@ -15682,3 +15682,141 @@ Byte-pins absolute; `test_scenario_oracle_fidelity.py` 30 passed, unedited.
   RG2-1's missing event field.
 
 Status: **M14 BLOCKED, unchanged** — coverage, ground truth, Sharia authority.
+
+---
+
+## Milestone 14 — addendum 68: R-WIRE-2 RATIFIED AS RESHAPED, and the gates turn out to be interleaved
+
+**Date:** 2026-08-14 · **Ratified by:** Hussain · **Suite:** 1940 → 1945 passed,
+5 skipped, 1950 collected. Zero red.
+
+### THE RULING, VERBATIM
+
+> R-WIRE-2 ratified as reshaped (2026-08-14, Hussain) — the recorder sits above
+> the governance gates, and the no-threshold rule binds the data-availability
+> class only.
+
+And the reason the operator gave for refusing the collapse, recorded because it
+is the load-bearing part and would otherwise survive only as a design choice
+nobody could interrogate:
+
+> Recorded as the reason the collapse was refused: the two classes look alike
+> at the call site and are not. Treating governance refusals as data gaps would
+> have made staleness unavoidable and required the very threshold the
+> literature does not supply.
+
+Addendum 67 proposed the split and declined to take it. It is taken here.
+
+### WHAT MOVED
+
+The recorder was lifted out of its position just above `spread_divergence` and
+re-inserted immediately after the `integrity` early-return block. **The position
+is the ruling**, so it is asserted structurally by
+`test_the_recorder_sits_below_every_data_gate_and_above_the_later_ones` rather
+than left to a comment.
+
+The move was **not observable when first made** — the early returns below the
+recorder did not carry the regime fields, so a call produced on a refused bar
+was computed and then discarded at the return. `**regime_fields,` was appended
+to the governance-refusal and compliance-refusal return sites (the final return
+already carried it). Three `PipelineResult` returns now follow the recorder and
+all three carry the call. **A placement whose effect is not visible in the
+result is a placement that did not happen**; this one nearly shipped that way.
+
+### **THE FINDING: THE GATES ARE INTERLEAVED, AND THE SPLIT IS THEREFORE PARTIAL**
+
+Addendum 67 listed the ten early-returning guards as two clean classes. They
+are not two clean blocks. Measured against the file as it now stands:
+
+| Line | Gate | Class | Relative to recorder |
+|---|---|---|---|
+| 683 | `config_halt` | GOVERNANCE | **before** |
+| 739 | `not components.may_decide` | GOVERNANCE | **before** |
+| 836 | `pause_ledger.blocking` | GOVERNANCE | **before** |
+| 859 | `value_halt` | GOVERNANCE | **before** |
+| 881 | `ambiguity.blocking` | DATA | before |
+| 926 | `not source_health.may_trade` | DATA | before |
+| 1006 | `not tradeability.may_open` | GOVERNANCE | **before** |
+| 1031 | `not integrity.ok` | DATA | before |
+| **1101** | **RECORDER** | | |
+| 1141 | `not governance.permitted` | GOVERNANCE | after ✓ |
+| 1184 | `not compliance.allowed` | GOVERNANCE | after ✓ |
+
+Five governance gates sit **above** the last data-availability gate. **No single
+insertion point can therefore satisfy both halves of the ruling.** A recorder
+placed high enough to catch `config_halt` would sit above `integrity` and would
+ingest bars the system judged untrustworthy — which is the one thing §35
+forbids outright.
+
+**The non-negotiable half was prioritised**, and the shortfall is recorded
+rather than papered over: **2 of 7 governance gates now continue to a call; 5
+still return without one.** Named, so no reader has to rediscover them:
+`config_halt`, `components.may_decide`, the pause ledger, `value_halt`,
+`tradeability`.
+
+This is written into `process_market_event` at the insertion site — under the
+heading **"FIVE GOVERNANCE GATES STILL PRECEDE THIS POINT and the shortfall is
+recorded rather than papered over"** — and pinned by
+`test_the_five_earlier_governance_gates_are_recorded_as_a_shortfall`, which
+fails if the comment is deleted or the gates are reordered around it.
+
+**Full separation requires reordering the pipeline**, which is a restructuring
+with its own consequences and its own ruling. It is **not** taken here.
+
+Note what this leaves standing: the operator's stated concern — a thirty-bar
+pause holding a thirty-bar-old call — is the **pause ledger**, at L836, which is
+one of the five. **The reshaping does not yet reach the case that motivated it.**
+Stated plainly rather than left for a later reader to notice.
+
+### VERIFIED BEHAVIOURALLY, NOT ONLY STRUCTURALLY
+
+Run against the deployed multivariate fit on real BTC daily bars:
+
+```
+  normal bar                      : status=PROCESSED stage=COMPLETE   call=VOLATILE_DRAWDOWN
+  COMPLIANCE refusal (leverage)   : status=SKIPPED   stage=COMPLIANCE call=VOLATILE_DRAWDOWN  ← survives
+  DATA refusal (missing volume_4h): status=SKIPPED   stage=INGEST     call=None               ← correctly absent
+```
+
+Two false triggers were used before these: `sharia_approved=False` does not
+refuse (the eligibility registry governs, not the spec flag), and
+`close_d=None` raises in the feature engine rather than reaching the integrity
+gate. **Both produced plausible-looking output**; the first would have reported
+a PASS for a gate that never fired. Recorded because a verification that tests
+the wrong path is worse than none.
+
+### THE WINDOW, AND WHY IT IS THE SAME QUESTION
+
+`test_the_window_does_not_ingest_a_bar_the_system_judged_untrustworthy` asserts
+the recorder's per-symbol window is byte-identical after a data-refused bar. A
+window that absorbed a refused bar would carry it into **every subsequent call**
+for the length of the window — 120 bars — which makes the placement question
+about state, not only about output.
+
+### TESTS ADDED (+5, all in `tests/test_regime_wiring_stage_one.py`)
+
+- `test_a_call_survives_a_compliance_refusal` — the ruling, behaviourally.
+- `test_no_call_is_produced_when_data_does_not_permit` — the other half.
+- `test_the_window_does_not_ingest_a_bar_the_system_judged_untrustworthy`
+- `test_the_recorder_sits_below_every_data_gate_and_above_the_later_ones`
+- `test_the_five_earlier_governance_gates_are_recorded_as_a_shortfall`
+
+### CLOSE
+
+**1940 → 1945 passed; 5 skipped; 1945 → 1950 collected. Zero red.** The only
+delta is the five tests above.
+
+Byte-pins absolute; `test_scenario_oracle_fidelity.py` unedited. **No gate
+criterion moved** — stage one still records and nothing consumes, and
+`test_no_verdict_moves_when_the_recorder_is_attached` continues to pass with the
+recorder in its new position, which is the assertion that makes the move safe.
+
+### WHAT THIS ENTRY DOES NOT DO
+
+- Does not reorder the pipeline; five governance gates still precede the
+  recorder and the case that motivated the reshaping is among them.
+- Does not build stage two or its cross-domain enumeration.
+- Does not build R-EST-14's refusal; stage one still has no decision boundary.
+- Does not touch RG2-1's missing event field or write RG2-2's builder.
+
+Status: **M14 BLOCKED, unchanged** — coverage, ground truth, Sharia authority.

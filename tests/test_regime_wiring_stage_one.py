@@ -335,3 +335,107 @@ def test_the_state_vocabulary_is_iterated_deterministically():
     for line in source.splitlines():
         if "SUPPORT_STATES" in line and "for " in line:
             assert "sorted(" in line, line
+
+
+# ═══════════════════════════ R-WIRE-2 (ratified as reshaped, 2026-08-14)
+#
+# The recorder sits BELOW every data-availability gate and ABOVE the
+# governance refusals that follow it. *A regime call describes the market, not
+# whether Apex is permitted to act on it.*
+
+
+def _warmed(window=120):
+    recorder = fitted_recorder()
+    for vector in _features(window):
+        recorder.observe("BTC-USD", vector)
+    return RuntimePipeline(regime_recorder=recorder)
+
+
+def test_a_call_survives_a_compliance_refusal():
+    """**THE RULING, VERIFIED BEHAVIOURALLY.**
+
+    Suppressing the call because the system declined to decide conflates two
+    unrelated facts — and would leave a thirty-bar pause holding a
+    thirty-bar-old call nominally 'current'.
+    """
+    from adaptive_apex.compliance.universe import InstrumentSpec
+
+    leveraged = InstrumentSpec(symbol="BTC-USD", asset_class="crypto",
+                               instrument_type="spot", venue="kraken",
+                               sharia_approved=True, uses_leverage=True)
+    result = _warmed().process_market_event(
+        instrument=leveraged,
+        market_event=_market_event(regime_features=_features(200)[100]))
+
+    assert result.status == "SKIPPED"
+    assert result.stage == "COMPLIANCE"
+    assert "LEVERAGE_NOT_ALLOWED" in result.decision.reasons
+    # And the call is there anyway.
+    assert result.regime_declared is not None
+    assert result.regime_confidence is not None
+
+
+def test_no_call_is_produced_when_data_does_not_permit():
+    """**THE OTHER HALF, AND IT IS NOT A THRESHOLD.** §35: a path unable to
+    observe honestly gets no observation rather than a default. The absence is
+    a data-availability condition with an existing posture, not a
+    regime-modelling one."""
+    event = _market_event(regime_features=_features(200)[100])
+    del event["volume_4h"]                      # a required ingest field
+
+    result = _warmed().process_market_event(
+        instrument=_instrument(), market_event=event)
+
+    assert result.status == "SKIPPED"
+    assert result.stage == "INGEST"
+    assert result.regime_declared is None
+    assert result.regime_distribution is None
+
+
+def test_the_window_does_not_ingest_a_bar_the_system_judged_untrustworthy():
+    """The recorder sits BELOW the data gates for this reason too: a window
+    that absorbed a refused bar would carry it into every later call."""
+    pipeline = _warmed()
+    before = pipeline.regime_recorder.previous("BTC-USD")
+
+    event = _market_event(regime_features=_features(200)[150])
+    del event["volume_4h"]
+    pipeline.process_market_event(instrument=_instrument(), market_event=event)
+
+    assert pipeline.regime_recorder.previous("BTC-USD") == before
+
+
+def test_the_recorder_sits_below_every_data_gate_and_above_the_later_ones():
+    """Position asserted structurally, because the position IS the ruling."""
+    source = inspect.getsource(RuntimePipeline.process_market_event)
+    at = source.index("if self.regime_recorder is not None:")
+
+    for data_gate in ("self.ambiguity is not None and self.ambiguity.blocking",
+                      "not self.source_health.may_trade",
+                      "not integrity.ok"):
+        assert source.index(data_gate) < at, data_gate
+
+    for later_gate in ("not governance.permitted", "not compliance.allowed"):
+        assert source.index(later_gate) > at, later_gate
+
+
+def test_the_five_earlier_governance_gates_are_recorded_as_a_shortfall():
+    """**HONEST ABOUT WHAT THE MOVE DID NOT REACH.**
+
+    `config_halt`, `components.may_decide`, the pause ledger, `value_halt` and
+    `tradeability` all return BEFORE the last data-availability gate, so no
+    single insertion point can sit below all three data gates and above all
+    seven governance gates. The shortfall is written into the pipeline at the
+    insertion site rather than left for a reader to discover.
+    """
+    source = inspect.getsource(RuntimePipeline.process_market_event)
+    at = source.index("if self.regime_recorder is not None:")
+
+    for earlier in ("config_halt is not None", "not components.may_decide",
+                    "self.pause_ledger.blocking", "value_halt is not None",
+                    "not self.tradeability.may_open"):
+        assert source.index(earlier) < at, earlier
+
+    note = source[:at]
+    assert "FIVE GOVERNANCE GATES STILL PRECEDE THIS POINT" in note
+    assert "addendum 68" in note
