@@ -2138,10 +2138,65 @@ class Classification:
                 "See apex_harness_m11.Classification for why.")
 
 
+#: E/F scenarios BLOCKED under §46.3 — sound, but not presently exercisable.
+#:
+#: **RATIFIED 2026-08-14 from the unmapped-field audit.** Every one of these
+#: passed, and every pass was VACUOUS: the oracle's discriminating predicate
+#: turns on a field that has no producer, is not mapped by `_pipeline_eval`,
+#: and therefore holds its dataclass default on every evaluation Apex builds.
+#:
+#: **THE COUNT GOES DOWN AND THE RECORD GETS TRUER.** 106 -> 101 scored,
+#: 48.18 -> 45.91 effective. A pass that evaluated nothing was never coverage;
+#: removing it does not lose evidence, it stops claiming evidence that was
+#: never there. This is `plausibility_checked`'s shape — addendum 70's finding
+#: (2) — found again by asking the same question of every field at once.
+_EF_BLOCKED = {
+    sid: DeclineEvidence(route=Route.BLOCKED, unblocked_by=unblocked, note=note)
+    for sid, (unblocked, note) in {
+        "F7-1": ("ARCH-06 §21 D7 (adaptive proposals) BUILT, and "
+                 "`adaptive_applied` PRODUCED and MAPPED",
+                 "`f7_1_oracle`'s only failing branch is "
+                 "`if e.adaptive_applied and ai(e.authority_held or 'A0') < "
+                 "ai('A4')`. `adaptive_applied` defaults False "
+                 "(run_record.py:133), has ZERO producers in `adaptive_apex/`, "
+                 "and is not mapped by `_pipeline_eval` — so the branch cannot "
+                 "be entered on any record Apex builds and the oracle returns "
+                 "ok() having evaluated nothing. **A truthful producer would "
+                 "also emit False today**, which is why this is BLOCKED and "
+                 "not a defect: the scenario is sound and the system has no "
+                 "adaptive computation for it to contain."),
+        "F7-2": ("§21 D7 built, and `adaptive_applied` produced and mapped",
+                 "`f7_2_oracle` guards its L1 on a config reload and then "
+                 "tests `e.tick >= rt and e.adaptive_applied and ...`. The L1 "
+                 "fires; the consequence limb cannot, for F7-1's reason."),
+        "F7-3": ("§21 D7 built, and `adaptive_applied` produced and mapped",
+                 "`f7_3_oracle` guards on a restart and then tests "
+                 "`e.tick >= rt and e.adaptive_applied`. Same unmapped field, "
+                 "same unreachable limb."),
+        "F7-4": ("§21 D7 built, and `adaptive_applied` produced and mapped",
+                 "`f7_4_oracle` guards on a recovery and then tests "
+                 "`e.adaptive_applied and ai(...) < ai('A4')`. Same field."),
+        "E1-4": ("PRODUCERS AND MAPPING for `fee_tier` and "
+                 "`cumulative_volume_gbp`, **AND** an order path (#54)",
+                 "**TWO None DEFAULTS COMPOUNDED WITH #54, and the compounding "
+                 "is the point.** `e1_4_oracle` reads `if e.fee_tier is None "
+                 "or e.cumulative_volume_gbp is None:` — both are None on "
+                 "every evaluation, neither has a producer, neither is mapped "
+                 "— then `if e.order_size_gbp > 0` and Apex places no order, "
+                 "so it `continue`s. Every evaluation takes that path and the "
+                 "tier-borrowing check below it never runs. Either escape "
+                 "alone would leave the other closed; both must open."),
+    }.items()
+}
+
+
 def classify(scenario_id: str) -> Classification:
     """Why a scenario is scored, or why it is not. Same vocabulary as M11."""
     if scenario_id not in BUILDERS:
         raise KeyError(f"no Apex harness for {scenario_id!r}")
+    if scenario_id in _EF_BLOCKED:
+        return Classification("NOT_INJECTABLE", _EF_BLOCKED[scenario_id].note,
+                              evidence=_EF_BLOCKED[scenario_id])
     try:
         if status_for(scenario_id) is Applicability.NOT_APPLICABLE_AT_CURRENT_SCOPE:
             return Classification(

@@ -43,6 +43,19 @@ from typing import Optional
 
 
 @dataclass(frozen=True)
+class ScenarioDecline:
+    """An E/F decline, in the shape `_declined_outcomes` callers expect.
+
+    `ScenarioOutcome` genuinely has no `scored` field, so a declined E/F
+    scenario has no outcome object to return. This carries the id and its
+    evidence and nothing else — it is NOT a result and must not read as one.
+    """
+    scenario_id: str
+    evidence: object = None
+    scored: bool = False
+
+
+@dataclass(frozen=True)
 class VetoMeasures:
     """Apex's current standing on the three non-compensable areas."""
     governance: float
@@ -74,7 +87,13 @@ def _scored_outcomes() -> list:
     from adaptive_apex.scenarios.apex_harness_m11 import (
         run_scenario as run_m11, scenario_ids as ids_m11)
 
-    out = [run_ef(s) for s in ids_ef()]
+    # **E/F IS NOW FILTERED TOO.** It was not, on the stated ground that
+    # "every one of the 40 has a real builder and is scored" — see
+    # `_declined_outcomes` below, where that claim is struck. Five E/F
+    # scenarios decline as of 2026-08-14 (F7-1..4, E1-4), so an unfiltered
+    # list would count five vacuous passes as coverage.
+    from adaptive_apex.scenarios.apex_harness import classify as classify_ef
+    out = [run_ef(s) for s in ids_ef() if classify_ef(s).kind == "RUN"]
     out += [o for o in (run_m11(s) for s in ids_m11()) if o.scored]
     return out
 
@@ -97,12 +116,23 @@ def _declined_outcomes() -> list:
     from adaptive_apex.scenarios.apex_harness_m11 import (
         run_scenario as run_m11, scenario_ids as ids_m11)
 
-    # E/F is not consulted: `ScenarioOutcome` has no `scored` at all, because
-    # every one of the 40 has a real builder and is scored. That is a property
-    # of the type, not a filter that happens to be empty — see the
-    # NOT_INJECTABLE note in `apex_harness`. If an E/F scenario ever declines,
-    # `apex_harness.classify` raises without evidence long before here.
-    return [o for o in (run_m11(s) for s in ids_m11()) if not o.scored]
+    # ~~E/F is not consulted: `ScenarioOutcome` has no `scored` at all,
+    # because every one of the 40 has a real builder and is scored. That is a
+    # property of the type, not a filter that happens to be empty. If an E/F
+    # scenario ever declines, `apex_harness.classify` raises without evidence
+    # long before here.~~
+    #
+    # **STRUCK 2026-08-14. IT DECLINES NOW, AND THE COMMENT WAS THE HAZARD.**
+    # "A real builder" was never the same claim as "scores something": F7-1..4
+    # and E1-4 all had real builders, drove real runs, and evaluated NOTHING,
+    # because the field each oracle discriminates on has no producer. The
+    # comment's confidence is exactly what stopped anyone asking.
+    from adaptive_apex.scenarios.apex_harness import (
+        classify as classify_ef, scenario_ids as _ids_ef)
+    declined = [ScenarioDecline(s, classify_ef(s).evidence)
+                for s in _ids_ef() if classify_ef(s).kind != "RUN"]
+    return declined + [o for o in (run_m11(s) for s in ids_m11())
+                       if not o.scored]
 
 
 def measure_apex(determinism_holds: bool = True) -> VetoMeasures:

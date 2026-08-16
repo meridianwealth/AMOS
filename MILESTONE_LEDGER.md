@@ -16215,3 +16215,147 @@ not progress toward the floor, and presenting a 1.8-point move as a route to
 - Does not change any oracle. `family_c.py` is byte-pinned and untouched.
 
 Status: **M14 BLOCKED, unchanged** — coverage, ground truth, Sharia authority.
+
+---
+
+## Milestone 14 — addendum 71: the unmapped-field audit — five vacuous passes retired, and a guard that had to be measured twice
+
+**Date:** 2026-08-14 · **Ratified by:** Hussain · **Suite:** 1983 → 1992 passed,
+5 skipped, 1988 → 1997 collected. Zero red.
+
+### **THE COUNT GOES DOWN AND THE RECORD GETS TRUER**
+
+**106 → 101 nominal. 48.18 → 45.91 effective.** Stated first because it is the
+point: a pass that evaluated nothing was never coverage, and removing it loses
+no evidence — it stops claiming evidence that was never there.
+
+### THE FINDING
+
+`Evaluation` carries 97 fields. `_pipeline_eval` maps **31** of them, grown by
+accretion — a family at a time, each addition correct in itself, none ever
+asked what the whole set looked like.
+
+*(The ruling stated 27 of 97. Measured at 31 on this tree: addendum 70 added
+`halted`, `venue_state` and `plausibility_checked`, and the residual is the
+scan heuristic. The ratio is not the finding and no decision rests on it; the
+RELATIONSHIP — roughly a third, by accretion — is what matters.)*
+
+**The ratio is not itself a defect.** Most unmapped fields have no
+`PipelineResult` counterpart at all: they are harness-stressor inputs a builder
+legitimately sets. **The defect is SILENCE** — a field nothing fills, read by
+an oracle that therefore evaluates nothing.
+
+### THE FIVE, RE-ADJUDICATED (ruling 1)
+
+**F7-1..F7-4 — `adaptive_applied`.** Verified: defaults `False`
+(`run_record.py:133`), **zero producers** in `adaptive_apex/`, unmapped, set
+only inside tests. Every F7 oracle's sole failing branch turns on it
+(`family_f.py:593, 613, 631, 653`), so none can be entered on any record Apex
+builds. All four returned `ok()` having evaluated nothing —
+**`plausibility_checked`'s shape in a gate-fatal safety family.**
+
+BLOCKED, not defective: **a truthful producer would also emit `False` today.**
+The scenarios are sound; Apex has no adaptive computation for them to contain.
+Unblocked by: §21 D7 built **and** `adaptive_applied` produced and mapped.
+
+`apex_harness.py` had already written this down — *"F7 — adaptive
+containment. VACUOUS PASS across the family"* — in the builder's own
+docstring, while the scenarios continued to count as scored. The comment was
+right and changed nothing, which is its own lesson.
+
+**E1-4 — two `None` defaults compounded with #54.** `e1_4_oracle` reads
+`if e.fee_tier is None or e.cumulative_volume_gbp is None:` — both `None` on
+every evaluation, neither with a producer, neither mapped — then
+`if e.order_size_gbp > 0`, which Apex never satisfies, so it `continue`s.
+Every evaluation takes that path and the tier-borrowing check below never
+runs. **Either escape alone leaves the other closed; both must open.**
+
+### THE E/F FILTER, AND THE COMMENT THAT WAS THE HAZARD
+
+`apex_impact._declined_outcomes` carried: *"E/F is not consulted:
+`ScenarioOutcome` has no `scored` at all, because every one of the 40 has a
+real builder and is scored. That is a property of the type, not a filter that
+happens to be empty."*
+
+**Struck.** "A real builder" was never the same claim as "scores something":
+F7-1..4 and E1-4 all had real builders, drove real runs, and evaluated
+nothing. The comment's confidence is exactly what stopped anyone asking.
+`_scored_outcomes` now filters E/F through `classify` as it always did for
+M11, and `ScenarioDecline` carries an E/F decline in the shape callers expect.
+
+### THE GUARD (ruling 2) — **AND IT HAD TO BE MEASURED TWICE**
+
+The honest part of this entry. Three criteria were written; the first two were
+wrong, and the second was wrong in the way that matters.
+
+**Attempt 1 — "unmapped and read by a scored oracle."** Flagged J1-2, J1-3
+(`session_state`) and RG1-2/3/4 (`regime_distribution`, `regime_declared`).
+All five are sound: those fields are unmapped but **builder-set**, which is how
+every harness-stressor field legitimately works. The criterion caught the
+wrong thing.
+
+**Attempt 2 — scoped to fields with a `PipelineResult` counterpart.** Green.
+**And it caught 0 of the 5 scenarios the audit had already found**, because
+`adaptive_applied`, `fee_tier` and `cumulative_volume_gbp` have no counterpart
+at all. **A guard that cannot catch the defect it cites is decorative**, and
+this one was green, plausible, and would have shipped had it not been probed
+against the known answers. Dropping the counterpart filter caught all five and
+flagged 62 of 101 — true, and useless.
+
+**Attempt 3 — CORPUS-DEAD FIELDS.** A field non-default anywhere in the suite
+has a producer; a field at its default on every evaluation of every built
+record has none. Catches all five, flags seven, and is now pinned by
+`test_the_guard_actually_catches_the_scenarios_it_was_written_for`, which
+clears the block table in memory and asserts the five reappear. **A guard
+nobody has seen fire is a guard nobody has tested.**
+
+### **TWO MORE, FOUND BY THE GUARD AND NOT BY THE AUDIT**
+
+- **F5-4** — `llm_set_status` is corpus-dead.
+- **F6-1** — `audit_complete` is corpus-dead.
+
+Same shape as the five, outside the ruling's scope. **Declared in
+`READ_BUT_UNMAPPED_WITH_JUSTIFICATION` as owing a re-adjudication — not
+justified away, and not silently passing.** They remain scored pending a
+ruling; if ruled as the five were, the count falls again to 99 / 45.00.
+
+`session_state` is separately queued in the allow-list as *"the next
+`plausibility_checked`"*: `PipelineResult.session_state` is written `None` on
+every path in `pipeline.py` — a field with no producer.
+
+### THE STANDING REQUIREMENT
+
+Every future family work order names its class-B fields up front: **J2**
+(`lot_size`, `rounded_qty`, `fx_rate`, `fx_rate_asof`); **K1**
+(`evidence_state`, `evidence_expires_tick`); **H1** (`inputs_hash`,
+`signal_version`); K2/K3/D1/D5/G4/C2/C4/RG2 per the audit table.
+
+### CEREMONY
+
+**All 97 non-re-adjudicated verdicts compared verbatim. MOVED: 0.** Governance
+1.0, sharia 1.0, determinism 1.0, class-1 none, ineligible none. C5-1..C5-4
+still scored and passing. Backlog pin **unchanged at 56** — BLOCKED is
+classified, so the five leaving the scored set does not touch it. Backlog
+guard, fidelity test and byte-pinned oracle files untouched.
+
+Pins moved with the route stated: scored 106 → 101.
+
+### THE ARITHMETIC, PLAINLY
+
+**101 nominal, 45.91 effective, floor 80 — shortfall 34.09.** The gate fails
+on E2-3/E2-4 and on the coverage floor, and this act moved the shortfall
+**further away** by 2.27 points. That is the correct direction for the record
+and the wrong direction for the count, and both are true at once.
+
+The vacuous-pass tally is now **eight**: A6-3, D2-3, `source_state`/B1-4,
+RG1-1, `plausibility_checked`/C5-4, F7-1..4 and E1-4 (as one audit), plus F5-4
+and F6-1 pending. Every one found by a guard or by accident; none by review.
+
+### WHAT THIS ENTRY DOES NOT DO
+
+- Does not re-adjudicate F5-4 or F6-1 — declared, awaiting ruling.
+- Does not map `session_state`, or build a producer for any dead field.
+- Does not touch any oracle. `family_e.py` and `family_f.py` are byte-pinned
+  and unchanged.
+
+Status: **M14 BLOCKED, unchanged** — coverage, ground truth, Sharia authority.

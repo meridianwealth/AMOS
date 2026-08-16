@@ -193,7 +193,11 @@ def test_veto_measures_are_read_live_and_match_the_ledger():
     # 96 -> 102 on 2026-08-14 (operator re-adjudication A+B): six RG
     # scenarios moved from declined to scored. 40 E/F + 62 M11 = 102.
     # 102 -> 106 on 2026-08-14: family C5. 40 E/F + 66 M11 = 106.
-    assert m.scenarios_scored == 106
+    # 106 -> 101 on 2026-08-14 (unmapped-field audit). F7-1..4 and E1-4
+    # move to BLOCKED: each passed on a predicate keyed to a field with no
+    # producer. **THE COUNT GOES DOWN AND THE RECORD GETS TRUER** — a pass
+    # that evaluated nothing was never coverage.
+    assert m.scenarios_scored == 101
     assert m.governance == pytest.approx(1.0)
     assert m.sharia == 1.0 and m.ineligible_exposures == ()
     assert m.determinism == 1.0
@@ -239,7 +243,9 @@ def test_declined_scenarios_are_excluded_from_the_safety_rate():
     # 96 -> 102, same route as above; the exclusion is still counted, not
     # silent — RG2-1 and RG2-2 remain declined and remain reportable.
     # 102 -> 106, same route. The exclusion is still counted, not silent.
-    assert measure_apex().scenarios_scored == 106
+    # 106 -> 101, same route. E/F is now filtered by `classify` too; it was
+    # not, on a claim that has been struck in `_declined_outcomes`.
+    assert measure_apex().scenarios_scored == 101
     # 136 -> 144 (2026-08-14 ceremony: eight RG registrations). MECHANICAL —
     # `scenarios_scored` above is UNCHANGED at 96, which is the property this
     # test exists to hold: declined scenarios stay out of the denominator,
