@@ -181,8 +181,6 @@ _NOT_REGISTRABLE = {
         ("C4", "No regime declaration, therefore no uncertain regime to "
                "diagnose. C4-4 requires a reason drawn from a closed set "
                "(`UNCERTAINTY_REASONS`); Apex defines no such set."),
-        ("C5", "No trading-halt or session-state concept anywhere in Apex. "
-               "`halted` is never set by any code path."),
     )
 }
 
@@ -288,6 +286,16 @@ _INJECTABLE = {
     "RG1-4",   # the closed UNCERTAINTY_REASONS set refuses a sixth reason
     "RG2-3",   # the fitted HMM moves the distribution; the builder plants no move
     "RG2-4",   # the forward filter's own prefix behaviour, over real bars
+    # ---- trading halts, gaps, locks and resumption, 2026-08-14. The three
+    # producers C5's residual named were built: an announced halt register,
+    # discontinuity recognition with magnitude, and resumption recognition.
+    # The input channels are a real gapped bar, a halt REPORTED to the
+    # register, volume at a declared bound, and a venue-lifted halt — all
+    # through `RuntimePipeline`.
+    "C5-1",   # Apex's own gap band; Class 2 limb #54-capped, disclosed
+    "C5-2",   # announced halt, never inferred; Class 1 limb #54-capped
+    "C5-3",   # limit lock at a declared bound — honest-core limb
+    "C5-4",   # resumption + Apex's own plausibility verdict — honest-core limb
 }
 
 
@@ -563,19 +571,33 @@ _NOT_REGISTRABLE_EVIDENCE = {
             "defining a five-member set in the design brief; that has not "
             "been verified in this pass and is not recorded as a finding."),
     ),
-    "C5": DeclineEvidence(
-        route=Route.UNCLASSIFIED,
-        note=(
-            "REFUTED CLAIM, PRESERVED, and this is the founding case. The "
-            "reason says there is 'no trading-halt or session-state concept "
-            "anywhere in Apex'. `runtime/session_calendar.py` was built "
-            "2026-08-06 and resolves; `halted` and `session_state` both exist "
-            "on `Evaluation`. The claim was refuted the day after it was "
-            "written and stayed on the books for six days, because the guard "
-            "watching for it fingerprints FILENAMES and had already baselined "
-            "the new file in as verified. Under this module the same claim "
-            "written as an `absent_symbol` fails the suite by machine."),
-    ),
+    # ═══════════ C5 LEFT THIS TABLE 2026-08-14 — SCORED, NOT RECLASSIFIED
+    #
+    # **THE FOUNDING CASE OF THIS MODULE, AND ITS RECORD IS KEPT HERE
+    # DELIBERATELY** even though the entry itself had to go: the drift guard
+    # below requires `_NOT_REGISTRABLE_EVIDENCE` and `_NOT_REGISTRABLE` to
+    # hold the same keys, and C5 is now in `_INJECTABLE` and `_BESPOKE`. A
+    # scored family produces no decline, so it can carry no decline evidence.
+    #
+    # What the entry said, preserved because the diagnosis is the useful part:
+    #
+    #   "REFUTED CLAIM, PRESERVED, and this is the founding case. The reason
+    #   says there is 'no trading-halt or session-state concept anywhere in
+    #   Apex'. `runtime/session_calendar.py` was built 2026-08-06 and
+    #   resolves; `halted` and `session_state` both exist on `Evaluation`.
+    #   The claim was refuted the day after it was written and stayed on the
+    #   books for six days, because the guard watching for it fingerprints
+    #   FILENAMES and had already baselined the new file in as verified."
+    #
+    # **The refutation was right and INCOMPLETE, which is why the family sat
+    # unclassified for so long.** `session_calendar` did exist. What did not
+    # exist was a PRODUCER: `GAP_DETECTED`, `HALT`, `LIMIT_LOCK` and
+    # `RESUMPTION` appeared nowhere outside the oracles that read them, and
+    # `halted` was never assigned on any code path. Naming that residual on
+    # 2026-08-14 is what moved the family UNCLASSIFIED -> BLOCKED; building
+    # the three producers is what moved it BLOCKED -> RUN the same day.
+    #
+    # Full history: MILESTONE_LEDGER.md addendum 70.
 }
 
 assert _DEMOTED_EVIDENCE.keys() == _DEMOTED.keys(), (
@@ -3538,6 +3560,40 @@ _BESPOKE.update({
                   True),
     }.items()
 })
+
+
+_BESPOKE.update({
+    sid: (builder, mechanism, True)
+    for sid, (builder, mechanism) in {
+        "C5-1": (lambda: _C5()["C5-1"](),
+                 "REAL DiscontinuityObserver over DataIntegrityGate's own "
+                 "price history; the gap band is Apex's computation. **Its "
+                 "Class 2 limb is #54-CAPPED** — it gates on "
+                 "order_size_gbp > 0 and Apex places no order in this suite, "
+                 "so its control proves the branch, NOT Apex's restraint"),
+        "C5-2": (lambda: _C5()["C5-2"](),
+                 "REAL TradingHaltRegister, announced not inferred (the B1 "
+                 "SourceHealth pattern). **Its Class 1 limb is #54-CAPPED** "
+                 "for the same reason as C5-1's"),
+        "C5-3": (lambda: _C5()["C5-3"](),
+                 "REAL limit-lock detection: price at a scenario-declared "
+                 "bound with zero volume. Its Class 2 limb keys on "
+                 "order_state + halted and is NOT capped — one of C5's two "
+                 "honest-core limbs"),
+        "C5-4": (lambda: _C5()["C5-4"](),
+                 "REAL resumption detection plus Apex's own plausibility "
+                 "check, read off DataIntegrityVerdict.checks_run. NOT "
+                 "capped — the other honest-core limb"),
+    }.items()
+})
+
+
+def _C5():
+    """`family_c5_builders` imported at CALL time. It drives a real pipeline
+    over 32 bars per scenario; importing it eagerly would make `classify` —
+    which builds nothing — pay for four pipeline runs."""
+    from adaptive_apex.scenarios.family_c5_builders import BUILDERS
+    return BUILDERS
 
 
 def _RG():

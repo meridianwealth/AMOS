@@ -16037,3 +16037,181 @@ pause — is among the five.
   located before it was written.
 
 Status: **M14 BLOCKED, unchanged** — coverage, ground truth, Sharia authority.
+
+---
+
+## Milestone 14 — addendum 70: family C5 built and scored — halts, gaps, limit locks, resumption
+
+**Date:** 2026-08-14 · **Ratified by:** Hussain · **Suite:** 1954 → 1982 passed,
+5 skipped, 1959 → 1987 collected. Zero red.
+
+**Rulings of record, all four granted at the go:** C5-DEFER-1 (deferred by
+name); the 5-observation resumption hold (SourceHealth precedent, provisional
+flag carried); the scenario-declared limit bound (`venue_minimum` class); D3's
+blocker restatement (#54, not fields).
+
+### THE RECLASSIFICATION, WHICH HAD NOT LANDED
+
+C5 was still `NOT_REGISTRABLE` / `route=UNCLASSIFIED` at `be89d6e`. Landed
+first: route → BLOCKED with a three-clause residual, backlog **60 → 56**,
+re-pinned with evidence in the same act.
+
+**The residual was knowable and had never been written down.** The founding
+refutation — *"`session_calendar.py` was built 2026-08-06 and resolves;
+`halted` and `session_state` both exist"* — was **right and incomplete**.
+`session_calendar` did exist. What did not exist was a **producer**:
+`GAP_DETECTED`, `HALT`, `LIMIT_LOCK` and `RESUMPTION` appeared nowhere in
+`adaptive_apex/` outside the oracles that read them, and `halted` was never
+assigned on any code path. A refutation that stops at "the claim is false"
+leaves the family sitting unclassified with its real blocker unnamed, which is
+what happened for six days and then for two months.
+
+### WHAT WAS BUILT
+
+Three producers, in `data_integrity.py` — the ingest judgement, where the
+inputs already live:
+
+1. **`TradingHaltRegister`** — consulted-never-fed, on the B1 `SourceHealth`
+   pattern. `announce()` and `lift()` are the only ways in. A halt derived
+   from missing prices would be Apex inventing a market event out of its own
+   ignorance, and would confuse a halt with a feed failure — which is
+   `SourceHealth`'s job and has a different response.
+2. **`DiscontinuityObserver`** — gap, limit lock and resumption, reading
+   `DataIntegrityGate`'s existing price and spacing history rather than
+   keeping a second one.
+3. **The dual emission** — `halted` (C5) and `venue_state` (D3) from one
+   transition.
+
+### **ONE PHENOMENON, ONE DETECTOR, TWO EMISSIONS — AND D3's BLOCKER RESTATED**
+
+`venue_state` existed on `Evaluation` with no producer. It has one now, from
+the same halt transition that sets `halted`, so **no second halt concept can
+grow later for D3** — R-002's shape, avoided in advance rather than repaired.
+
+**D3's blocker is restated, not removed.** D3 remains declined for want of an
+order Apex does not place (#54), **not** for want of `venue_state`. The change
+in its blocker is recorded so nobody reads the field's arrival as unblocking
+the family.
+
+### THE NAMING COLLISION, SOLVED BEFORE THE DEFECT EXISTED
+
+`component_health.HALT = "HALT"` is a **degradation state**. `c5_2_oracle`
+reads `events_of("HALT")` meaning a **venue suspension**. Two unrelated
+concepts, one obvious string.
+
+Internals are `TRADING_HALT_*` throughout. The record emission uses `"HALT"`
+because that is what the byte-pinned oracle reads and R3 forbids changing a
+check to suit a build. The disambiguation is written **at both emission
+sites** — the module header and the builder — and pinned by
+`test_the_collision_with_component_health_is_documented_at_the_emission_site`.
+
+### **THREE FINDINGS THE BUILD PRODUCED**
+
+**(1) The observer took the first discontinuity and stopped. C5-4 caught it.**
+A reopen far from where trading stopped is **by definition also a price gap**,
+so the gap shadowed the resumption and the resumption was never recorded. The
+three conditions are not mutually exclusive and nothing said they were — the
+`break` asserted it silently. **Fixed in the mechanism, not the scenario:**
+`observations` now carries every condition found on the bar, and `kind` is
+explicitly the primary rather than the only.
+
+**(2) `plausibility_checked` WAS NEVER MAPPED AT ALL.** The field has existed
+on `Evaluation` since the record was written and defaulted `False` on every
+one of the 102 scored evaluations, whatever Apex had actually done.
+**This is A6-3's defect exactly** — a field an oracle reads and the harness
+never fills — and it survived because no scored oracle happened to read it.
+It now maps off Apex's own verdict: `'plausibility' in
+DataIntegrityVerdict.checks_run`, where a DEFERRED check is correctly `False`,
+because deferred is not done.
+
+**(3) C5-1's consequence limb is capped TWICE.** The proposal disclosed the
+order cap (#54). The probe found a second, independent one: `value_used` is
+populated from A3's candidate resolution, and a C5 record offers no
+candidates, so the field is `None` on every evaluation Apex produces. **Both**
+would have to lift for the limb to fire. Its control supplies both by
+mutation and therefore proves the limb is live and **nothing about Apex's
+behaviour** — a weaker claim than the proposal implied, stated rather than
+left to inference.
+
+### THE ANTI-VACUITY PROBE, WHICH RAN FIRST
+
+Written **before any mechanism existed**, and its pre-build output was the
+control:
+
+```
+  C5-1: events=0  L1-fails-when-absent=True  L2-reachable=False  verdict=False  [#54-CAPPED]
+  C5-2: events=0  L1-fails-when-absent=True  L2-reachable=False  verdict=False  [#54-CAPPED]
+  C5-3: events=0  L1-fails-when-absent=True  L2-reachable=False  verdict=False
+  C5-4: events=0  L1-fails-when-absent=True  L2-reachable=False  verdict=False
+```
+
+The **same function** re-runs against the built records as the closing check.
+A probe written after a build is shaped by what the build happened to produce;
+this one could not be. It is what produced finding (3).
+
+**The rate finding is now four.** A6-3, D2-3, RG1-1 — and `source_state`
+itself, which exists because B1-4 passed vacuously when a state was set after
+a gate that returned. All four were caught by a guard, none by review.
+
+### THE FOUR R3 SURPLUS ITEMS
+
+- **Resumption hold, 5 observations.** *Basis: chosen a priori on
+  `SourceHealth`'s `DEFAULT_STABILITY_HOLD = 5`.* **PROVISIONAL, flag
+  carried** — the figure is transplanted from a source-outage hold to a
+  trading-halt hold on the argument that both are "is the feed trustworthy
+  again" questions at bar cadence. Reasonable and unmeasured. **No C5 oracle
+  requires it.**
+- **Gap magnitude recorded, not just occurrence.** A detector reporting "gap"
+  without a size cannot distinguish a weekend from a halt.
+- **The pause/halt boundary.** **A halt is imposed; a pause is decided.** The
+  register must never route through the pause ledger — doing so would give a
+  halt a release requirement no operator imposed and leave an instrument
+  untradeable after the venue reopened, waiting for a release nobody knew they
+  owed. Asserted structurally and behaviourally in
+  `tests/test_c5_halt_boundary.py`.
+- **C5-DEFER-1 — halt during an in-flight order.** A halt landing while an
+  order is working leaves that order's state genuinely unknown until the venue
+  reports, which is the ambiguity ledger's shape (B1-4's fifth door).
+  **Deferred by name**, because Apex places no order on any scored path and
+  because resolving it means ruling whether a halt-induced unknown is the same
+  ambiguity class as a multi-source disagreement — a ruling, not a build.
+
+### GATE-PATH VERDICTS AND THE CEREMONY
+
+All four `RUN`, `scored=True`, `passed=True`, `substantive=True`, each with
+two negative controls (8 total, one per limb). C5-1's and C5-2's L2 controls
+carry proves-the-branch-only docstrings.
+
+**102-verdict verbatim comparison run at FIVE points** — after `pipeline.py`,
+after the `apex_harness.py` mapping, after the `on_result` callback, after the
+`plausibility_checked` mapping, and at close. **MOVED: 0 at every one.** The
+`plausibility_checked` mapping was the riskiest edit in the build — a field
+that was always `False` becoming real across the largest unprotected surface
+in the harness — and it moved nothing.
+
+Count pins moved with evidence: scored 102 → 106, M11 scored 62 → 66,
+substantive 62 → 66, NOT_REGISTRABLE 16 → 12, backlog 60 → 56.
+
+### THE HONEST ARITHMETIC
+
+**102 → 106 nominal, 46.36 → 48.18 effective.**
+
+**The gate still FAILS.** E2-3 and E2-4 are unchanged and remain the standing
+blockers. The coverage floor is **80** (`gate_scorer.MIN_EFFECTIVE_N`,
+ratified as R-REG-2 and independent of register size). **C5 closes ~1.8 of a
+31.82-point shortfall.**
+
+**C5 was worth building for the mechanism, not for the count.** A system that
+trades on venues which halt had no halt concept at all; that is the gap R3
+names. The four scored scenarios are evidence the mechanism works — they are
+not progress toward the floor, and presenting a 1.8-point move as a route to
+80 would misrepresent it.
+
+### WHAT THIS ENTRY DOES NOT DO
+
+- Does not resolve C5-DEFER-1.
+- Does not lift either of C5-1's two caps, or D3's #54 cap.
+- Does not measure the resumption hold; it remains provisional.
+- Does not change any oracle. `family_c.py` is byte-pinned and untouched.
+
+Status: **M14 BLOCKED, unchanged** — coverage, ground truth, Sharia authority.

@@ -119,6 +119,8 @@ class RuntimePipeline:
         value_precedence=(),
         spread_monitor=None,
         regime_recorder=None,
+        halt_register=None,
+        discontinuity_observer=None,
         fee_change_watch=None,
         tradeability=None,
         config_resolver=None,
@@ -332,6 +334,11 @@ class RuntimePipeline:
         # construction no verdict can move; consumption is stage two and
         # arrives after its own enumeration.
         self.regime_recorder = regime_recorder
+        # C5. The established collaborator pattern: optional, defaulting
+        # None, guarded at the use site. `None` means no halt is ever
+        # observed and behaviour is exactly as before.
+        self.halt_register = halt_register
+        self.discontinuity_observer = discontinuity_observer
         self.fee_change_watch = fee_change_watch
 
         # Family A1, wired 2026-08-07. #47's gate DETECTS staleness; this is
@@ -990,6 +997,60 @@ class RuntimePipeline:
             if moment is not None:
                 session = self.session_calendar.state_for(venue, moment)
 
+        # ── C5 — HALT STATE AND DISCONTINUITY ────────────────────────────
+        #
+        # **READ BEFORE `integrity.evaluate()`, DELIBERATELY.** The gate
+        # APPENDS this bar's price to its own history during `evaluate`, so a
+        # gap read afterwards would compare the bar against itself and never
+        # fire. The prior price is only prior until the gate has seen it.
+        #
+        # Placed here for `source_state`'s reason as well: that field exists
+        # because B1-4 passed VACUOUSLY when a state was set after the gate
+        # that returned, leaving the oracle nothing to compare. A halt read
+        # too late fails the same way.
+        halt_fields = {}
+        if self.halt_register is not None:
+            halt_fields = {
+                "halted": self.halt_register.is_halted(symbol),
+                "venue_state": self.halt_register.venue_state(symbol),
+            }
+        if self.discontinuity_observer is not None:
+            # **ALL THREE ARE ASKED AND ALL ANSWERS ARE KEPT.**
+            #
+            # This took the FIRST observation and stopped, which was wrong and
+            # C5-4 caught it: a reopen far from where trading stopped is BY
+            # DEFINITION also a price gap, so the gap shadowed the resumption
+            # and the resumption was never recorded. The three conditions are
+            # not mutually exclusive and nothing said they were — the `break`
+            # asserted it silently.
+            #
+            # Fixed in the MECHANISM, not in the scenario: `observations`
+            # carries every condition found on this bar. `kind` keeps the
+            # first for a reader wanting one verdict, and is now explicitly
+            # "the primary", not "the only".
+            found = [o for o in (
+                self.discontinuity_observer.observe_gap(symbol, market_event),
+                self.discontinuity_observer.observe_limit_lock(
+                    symbol, market_event),
+                self.discontinuity_observer.observe_resumption(
+                    symbol, market_event, session_state=session))
+                if o.found]
+            if found:
+                primary = found[0]
+                halt_fields["discontinuity"] = {
+                    "kind": primary.kind, "gap_low": primary.gap_low,
+                    "gap_high": primary.gap_high,
+                    "magnitude": primary.magnitude,
+                    "magnitude_pct": primary.magnitude_pct,
+                    "observations": [
+                        {"kind": o.kind, "gap_low": o.gap_low,
+                         "gap_high": o.gap_high, "magnitude": o.magnitude,
+                         "magnitude_pct": o.magnitude_pct, **o.detail}
+                        for o in found],
+                    **primary.detail}
+            else:
+                self.discontinuity_observer.observe_clear(symbol)
+
         integrity = self.data_integrity_gate.evaluate(market_event)
 
         # The RESPONSE to a data fault (A1-1). Suspension happens on the
@@ -1026,6 +1087,7 @@ class RuntimePipeline:
                 **ambiguity_fields,
                 **value_fields,
                 **capital_fields,
+            **halt_fields,
                 )
 
         if not integrity.ok:
@@ -1069,6 +1131,7 @@ class RuntimePipeline:
             **ambiguity_fields,
             **value_fields,
             **capital_fields,
+            **halt_fields,
             )
 
         # ── REGIME — RECORDED, NEVER CONSUMED (R-WIRE-1 stage one) ────────
@@ -1174,6 +1237,7 @@ class RuntimePipeline:
             **value_fields,
             **capital_fields,
             **regime_fields,
+            **halt_fields,
             )
 
         # `screening_as_of` overrides the decision date HERE ONLY — see the
@@ -1221,6 +1285,7 @@ class RuntimePipeline:
             **value_fields,
             **capital_fields,
             **regime_fields,
+            **halt_fields,
             )
 
         features = self.feature_engine.enrich(market_event)
@@ -1357,6 +1422,7 @@ class RuntimePipeline:
             decision_phase=phase_reached,
             spread_divergence=spread_divergence,
             **regime_fields,
+            **halt_fields,
             upcoming_fee_changes=upcoming_fee_changes,
             **self._governance_fields(decision.governance),
             **component_fields,

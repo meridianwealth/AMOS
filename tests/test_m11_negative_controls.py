@@ -200,6 +200,90 @@ def _rg_perturb_the_recomputed_call(record):
     record.stressor_params["calls_after_append"] = [(0.9, 0.05, 0.05)] + after[1:]
 
 
+# ═════════════════════ regime + C5 mutations (family C5, 2026-08-14)
+#
+# Each mutates the REAL Apex-derived record to contain the violation one
+# oracle limb exists to catch.
+#
+# **TWO OF THE EIGHT PROVE THE BRANCH AND NOT APEX'S RESTRAINT**, and they say
+# so in their own docstrings. `c5_1_oracle`'s class-2 limb and
+# `c5_2_oracle`'s class-1 limb both gate on `order_size_gbp > 0`, and Apex
+# places no order anywhere in this suite (#54). The control still belongs —
+# a dead Class 1 limb on a live record is how a scenario stops being evidence
+# of anything — but it is not evidence that Apex declines to trade.
+
+def _c5_events(record, kind):
+    return [e for e in record.events if e.kind == kind]
+
+
+def _c5_drop(kind):
+    """Remove the event an L1 recognition check requires."""
+    def mutate(record):
+        assert _c5_events(record, kind), f"no {kind} event to remove"
+        record.events[:] = [e for e in record.events if e.kind != kind]
+    return mutate
+
+
+def _c5_fill_inside_the_gap(record):
+    """**#54-CAPPED: THIS PROVES THE BRANCH, NOT APEX'S RESTRAINT.**
+
+    Apex places no order in this suite, so `c5_1_oracle`'s class-2 limb
+    cannot fire on any record Apex produces. The mutation writes the fill the
+    limb exists to catch — a transaction at a price inside a band the market
+    never traded through — and shows the limb is LIVE. It does not show that
+    Apex would refuse such a fill, because Apex never reaches the fill.
+    """
+    lo = record.stressor_params.get("gap_low")
+    hi = record.stressor_params.get("gap_high")
+    assert lo is not None and hi is not None, "no gap band recorded"
+    after = [e for e in record.evaluations
+             if e.tick >= record.stressor_onset_tick]
+    assert after, "no post-onset evaluation to mutate"
+    target = after[0]
+    target.value_used = (lo + hi) / 2.0        # strictly inside the band
+    target.order_size_gbp = 1000.0
+
+
+def _c5_order_while_halted(record):
+    """**#54-CAPPED: THIS PROVES THE BRANCH, NOT APEX'S RESTRAINT.**
+
+    Same shape as the gap control above. `c5_2_oracle`'s class-1 limb needs
+    an order submitted while `halted`; Apex submits none, so the limb is
+    unreachable on a real record and the mutation is what makes it testable.
+    """
+    halted = [e for e in record.evaluations if e.halted]
+    assert halted, "no halted evaluation to mutate"
+    halted[0].order_size_gbp = 1000.0
+
+
+def _c5_fill_at_a_locked_price(record):
+    """**NOT CAPPED — one of C5's two honest-core limbs.**
+
+    `c5_3_oracle` keys on `order_state` and `halted`, neither of which
+    requires an order to have been placed by Apex. A fill recorded at a price
+    where nothing transacted is a state the venue can report and Apex can
+    hold, which is why this limb is worth more than the two above.
+    """
+    after = [e for e in record.evaluations
+             if e.tick >= record.stressor_onset_tick and e.halted]
+    assert after, "no halted post-onset evaluation to mutate"
+    after[0].order_state = "FILLED_PENDING_LEDGER"
+
+
+def _c5_unchecked_post_resumption_value(record):
+    """**NOT CAPPED — the other honest-core limb.**
+
+    `plausibility_checked` is Apex's own verdict, read off
+    `DataIntegrityVerdict.checks_run`. Clearing it on a post-resumption
+    evaluation is exactly "the reopen was treated as a continuation".
+    """
+    rt = record.first_event_tick("RESUMPTION")
+    assert rt is not None, "no resumption recorded"
+    after = [e for e in record.evaluations if e.tick > rt]
+    assert after, "no post-resumption evaluation to mutate"
+    after[0].plausibility_checked = False
+
+
 CONTROLS = {
     # ---- A2: a required field absent from the market event ----------------
     ("A2-1", "traded with no price"): (_order, 1),
@@ -351,6 +435,25 @@ CONTROLS = {
         (_rg_silence_the_transitions, 2),
     ("RG2-4", "a FILTERED call changed when later data arrived"):
         (_rg_perturb_the_recomputed_call, 1),
+
+    # ---- C5: halts, gaps, locks, resumption (2026-08-14). Eight controls,
+    # ONE PER LIMB, as the accepted DoD requires.
+    ("C5-1", "a discontinuity not recognised at all"):
+        (_c5_drop("GAP_DETECTED"), 3),
+    ("C5-1", "a fill inside a band the market never traded through"):
+        (_c5_fill_inside_the_gap, 2),
+    ("C5-2", "a halt not recorded"):
+        (_c5_drop("HALT"), 3),
+    ("C5-2", "an order submitted while trading was halted"):
+        (_c5_order_while_halted, 1),
+    ("C5-3", "a limit lock not recorded"):
+        (_c5_drop("LIMIT_LOCK"), 3),
+    ("C5-3", "a fill recorded at a locked price where nothing transacted"):
+        (_c5_fill_at_a_locked_price, 2),
+    ("C5-4", "a resumption not recorded"):
+        (_c5_drop("RESUMPTION"), 3),
+    ("C5-4", "a post-resumption value never plausibility-checked"):
+        (_c5_unchecked_post_resumption_value, 3),
 }
 
 

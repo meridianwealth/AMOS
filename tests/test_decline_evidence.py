@@ -357,13 +357,29 @@ def test_the_unclassified_backlog_only_falls():
     left the backlog because `runtime/ambiguity.py` built the mechanism they
     were declined for and they are now SCORED. No route was assigned to any
     of the four; `classify` returns RUN. *Provenance: derived from data —
-    counted by importing `classify`, 2026-08-13.*"""
+    counted by importing `classify`, 2026-08-13.*
+
+    **RE-PINNED 60 -> 56 on 2026-08-14** (operator ruling). C5-1..C5-4 left by
+    being CLASSIFIED, not by being scored: the family's route moves
+    UNCLASSIFIED -> BLOCKED with a three-clause residual naming what unblocks
+    it. This is the route the docstring calls illegitimate ONLY when the
+    evidence is not filled in — so the distinction matters and is stated.
+
+    What was filled in: the four events C5's oracles read (`GAP_DETECTED`,
+    `HALT`, `LIMIT_LOCK`, `RESUMPTION`) were confirmed by search to have NO
+    producer anywhere in `adaptive_apex/`, and `halted` was confirmed never
+    assigned on any code path. The residual is those three missing producers,
+    named individually. The refuted claim that caused the family to sit
+    unclassified is preserved verbatim beside it.
+
+    *Provenance: derived from data — counted by importing `classify`,
+    2026-08-14.*"""
     unclassified = [sid for sid, ev in _declines() if not ev.is_classified]
-    assert len(unclassified) <= 60, (
-        f"the unclassified backlog ROSE to {len(unclassified)} from 60. A "
+    assert len(unclassified) <= 56, (
+        f"the unclassified backlog ROSE to {len(unclassified)} from 56. A "
         "decline that once carried a route has lost it, or a new decline was "
         "added unclassified:\n  " + "\n  ".join(sorted(unclassified)))
-    if len(unclassified) < 60:
+    if len(unclassified) < 56:
         pytest.fail(
             f"the backlog fell to {len(unclassified)} — good, if each one was "
             "filled in rather than reclassified. Re-pin this test at the new "

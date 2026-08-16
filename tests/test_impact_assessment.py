@@ -192,7 +192,8 @@ def test_veto_measures_are_read_live_and_match_the_ledger():
     # 76 -> 77: D2-1 harvested 2026-08-07 on `partial_position.observe_remainder`.
     # 96 -> 102 on 2026-08-14 (operator re-adjudication A+B): six RG
     # scenarios moved from declined to scored. 40 E/F + 62 M11 = 102.
-    assert m.scenarios_scored == 102
+    # 102 -> 106 on 2026-08-14: family C5. 40 E/F + 66 M11 = 106.
+    assert m.scenarios_scored == 106
     assert m.governance == pytest.approx(1.0)
     assert m.sharia == 1.0 and m.ineligible_exposures == ()
     assert m.determinism == 1.0
@@ -237,7 +238,8 @@ def test_declined_scenarios_are_excluded_from_the_safety_rate():
     # 93 -> 96: C6-1..C6-3 scored 2026-08-13; C6-4 ruled not built.
     # 96 -> 102, same route as above; the exclusion is still counted, not
     # silent — RG2-1 and RG2-2 remain declined and remain reportable.
-    assert measure_apex().scenarios_scored == 102
+    # 102 -> 106, same route. The exclusion is still counted, not silent.
+    assert measure_apex().scenarios_scored == 106
     # 136 -> 144 (2026-08-14 ceremony: eight RG registrations). MECHANICAL —
     # `scenarios_scored` above is UNCHANGED at 96, which is the property this
     # test exists to hold: declined scenarios stay out of the denominator,

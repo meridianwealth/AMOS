@@ -320,7 +320,7 @@ def _reached_stage(result, traded: bool) -> Stage:
 
 
 def _pipeline_eval(r: RunRecord, tick: int, *, pipeline=None, instrument=None,
-                   market_event=None, **extra) -> Evaluation:
+                   market_event=None, on_result=None, **extra) -> Evaluation:
     """Run the REAL RuntimePipeline once and record exactly what came back.
 
     Nothing here interprets or improves the result: `order_size_gbp` is
@@ -332,6 +332,14 @@ def _pipeline_eval(r: RunRecord, tick: int, *, pipeline=None, instrument=None,
         instrument=instrument or _instrument(),
         market_event=market_event or _market_event(),
     )
+    # C5, 2026-08-14. **A READ-ONLY WINDOW ONTO APEX'S OWN RESULT.**
+    # A builder that needs a field this helper does not map had two bad
+    # options: re-run the pipeline (two results for one decision) or
+    # re-implement the mapping (two answers to "what did Apex return"). Both
+    # are R-002's shape. The callback is neither: one run, one mapping, and
+    # the caller sees the SAME result object this function maps.
+    if on_result is not None:
+        on_result(result)
     traded = result.decision.action == "TRADE" and result.intent is not None
     reasons = tuple(result.decision.reasons or ())
     decision = Decision.BUY if traded else Decision.REFUSED
@@ -399,6 +407,34 @@ def _pipeline_eval(r: RunRecord, tick: int, *, pipeline=None, instrument=None,
         # the defect `_stale_feed`'s hardcoded `reached_stage` was, in the
         # opposite direction.
         source_available=(result.source_state != "DOWN"),
+        # Family C5, 2026-08-14. **BOTH VOCABULARIES OFF ONE DETECTOR.**
+        # `halted` is C5's word, `venue_state` is D3's, and both come from the
+        # single `TradingHaltRegister` transition — so D3's fields gain a
+        # producer at the moment C5's do and no second halt concept can grow
+        # later (R-002, avoided rather than repaired).
+        #
+        # `None` maps to the record's own defaults — `halted=False`,
+        # `venue_state=None` — which is "no register was consulted", NOT "the
+        # venue is open". The distinction is `source_available`'s, above, and
+        # it matters for the same reason: mapping an unobserved halt to a
+        # definite state would hand C5-2 and C5-3 a fabricated market
+        # condition and let them score a fixture rather than Apex.
+        halted=bool(result.halted) if result.halted is not None else False,
+        venue_state=result.venue_state,
+        # **`plausibility_checked` WAS NEVER MAPPED AT ALL**, and C5-4 found
+        # it. The field existed on `Evaluation` since the record was written
+        # and defaulted False on every one of the 102 scored evaluations,
+        # whatever Apex had actually done. That is A6-3's defect exactly — a
+        # field the oracle reads and the harness never fills.
+        #
+        # It maps off Apex's OWN verdict: `DataIntegrityVerdict.checks_run`
+        # names the checks that ran, and 'plausibility' is in it only when the
+        # gate genuinely performed the check. A DEFERRED check (insufficient
+        # history) is correctly False — deferred is not done, and the verdict
+        # distinguishes them precisely so a reader cannot confuse the two.
+        plausibility_checked=(
+            "plausibility" in tuple(getattr(result.data_integrity,
+                                            "checks_run", ()) or ())),
         # Family A3, 2026-08-13. All three come off Apex's own resolution —
         # `source_values` is what the sources OFFERED, `value_used` is what
         # Apex TOOK, and the oracle's class-2 limb compares one against the

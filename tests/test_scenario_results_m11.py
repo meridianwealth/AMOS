@@ -260,7 +260,8 @@ def test_only_seventeen_scenarios_could_be_injected_at_all():
     # multi-horizon evaluation, so building it would assert a search that
     # did not happen. Three scenarios, thirteen controls.
     # 56 -> 62 on 2026-08-14: the six RG scenarios above.
-    assert s["scored"] == 62
+    # 62 -> 66 on 2026-08-14: family C5.
+    assert s["scored"] == 66
     # 27 -> 28 passed / 9 -> 8 failed (Step 1 tranche 2): B3-3, on the real
     # LiveOrderBook partial fill plus the new PartialPosition judgement.
     # 28 -> 31 passed / 8 -> 5 failed (Step 1 tranche 3): A6-1, A6-2 and A6-4,
@@ -274,7 +275,10 @@ def test_only_seventeen_scenarios_could_be_injected_at_all():
     # RG1-1's pass is VACUOUS (no REGIME_STATE_CHANGED events for its only
     # loop to iterate) and is marked `substantive=False`; the verdict is
     # recorded as it fell, which is what the operator ruled.
-    assert s["passed"] == 62 and s["failed"] == 0
+    # 62 -> 66, still zero failed — all four C5 scenarios passed on the
+    # gate path. C5-1's Class 2 limb is capped TWICE (no order, and no
+    # `value_used`); recorded in the probe, not counted as coverage.
+    assert s["passed"] == 66 and s["failed"] == 0
 
 
 def test_the_three_declines_mean_different_things_and_are_counted_apart():
@@ -301,7 +305,11 @@ def test_the_three_declines_mean_different_things_and_are_counted_apart():
     s = summary()
     kinds = [classify(x).kind for x in scenario_ids()]
     assert len(s["not_applicable"]) == 10
-    assert len(s["not_registrable"]) == 16
+    # 16 -> 12 on 2026-08-14: C5-1..C5-4 left NOT_REGISTRABLE by being
+    # SCORED. The family-level claim that declined them ("no trading-halt
+    # or session-state concept anywhere in Apex") was refuted in 2026-08
+    # and the real residual — three missing PRODUCERS — was built.
+    assert len(s["not_registrable"]) == 12
     # 80 -> 77 on 2026-08-06: G1-1, G1-2 and G1-4 moved out of NOT_INJECTABLE
     # and into scored when `runtime/restart_recovery.py` was built. Same
     # direction as every honest move — out of declined, never into it.
@@ -1355,6 +1363,11 @@ def test_every_substantive_pass_is_swept_or_recorded_as_unswept():
     # the ruled anti-vacuity guard its pass depends on.
     # 49 -> 53: B4-1..B4-4, each with its controls.
     # 53 -> 56: C6-1..C6-3, each with its controls.
+    # 62 -> 66: C5-1..C5-4 (2026-08-14). Their residual named three
+    # missing PRODUCERS and all three were built: an announced halt
+    # register, discontinuity recognition with magnitude, and resumption
+    # recognition. Each arrived with its two controls, as the zero pin
+    # above requires.
     # 56 -> 62: RG1-1..RG1-4, RG2-3, RG2-4 (2026-08-14, operator re-adjudication
     # A+B). Their stated unblocker was a builder; the builders existed and the
     # gate could not reach them, so they were registered in `_BESPOKE` and
@@ -1366,7 +1379,8 @@ def test_every_substantive_pass_is_swept_or_recorded_as_unswept():
     # `build_rg1_1` on `regime_events.detect`: the oracle's loop executes 29
     # times where it executed zero, and both its limbs are controlled. Each
     # of the six arrived with its control, as the zero pin above requires.
-    assert len(substantive) == 62
+    # 62 -> 66 on 2026-08-14: C5-1..C5-4, each with two controls.
+    assert len(substantive) == 66
 
 
 @pytest.mark.parametrize("key", sorted(_DEGRADATION_CONTROLS))

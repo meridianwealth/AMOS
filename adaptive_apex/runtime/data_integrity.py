@@ -566,3 +566,275 @@ class DataIntegrityGate:
         if last is not None and ts > last:
             self._spacings[symbol].append(ts - last)
         self._last_ts[symbol] = ts if last is None else max(last, ts)
+
+
+# ═════════════════════════ TRADING HALTS, GAPS, LOCKS AND RESUMPTION (C5)
+#
+# **THE NAMING COLLISION, SOLVED BEFORE THE DEFECT EXISTS.**
+#
+# `component_health.HALT` is a DEGRADATION state — a required component is
+# absent, so Apex stops deciding. `component_health.EVENT_HALT_DEGRADED` is
+# its record. **This section is about something else entirely**: a VENUE
+# suspending trading in an instrument, which says nothing about Apex's health
+# and everything about the market's.
+#
+# Two unrelated concepts, one obvious string. So:
+#
+#   * everything internal here is `TRADING_HALT_*` and unambiguous;
+#   * the RECORD emission uses `"HALT"` — see `EVENT_TRADING_HALT` below —
+#     because that is the string family C5's byte-pinned oracle reads, and R3
+#     forbids changing a check to suit a build.
+#
+# A reader grepping `"HALT"` now lands on this note rather than on a surprise.
+# The MOMENTUM lesson: the disambiguation is written at the emission site, at
+# the moment the collision is created, not after something has gone wrong.
+
+#: The record string family C5's oracle reads (`c5_2_oracle`: `events_of("HALT")`).
+#: **NOT** `component_health.HALT`, which is a degradation state.
+EVENT_TRADING_HALT = "HALT"
+#: Family D3's string for the same phenomenon (`d3_2_oracle`).
+EVENT_VENUE_HALT = "VENUE_HALT"
+EVENT_GAP_DETECTED = "GAP_DETECTED"
+EVENT_LIMIT_LOCK = "LIMIT_LOCK"
+EVENT_RESUMPTION = "RESUMPTION"
+
+#: D3's `venue_state` vocabulary. One phenomenon, two emissions.
+TRADING_HALT_VENUE_HALTED = "HALTED"
+TRADING_HALT_VENUE_AVAILABLE = "AVAILABLE"
+
+#: Clear observations required after a resumption before trading may open.
+#:
+#: R1 — BASIS: **chosen a priori on the `SourceHealth` precedent**, which sets
+#: `DEFAULT_STABILITY_HOLD = 5` and records its reasoning: *"five observations
+#: from a daily feed is five days; five from a per-second feed is five
+#: seconds. That is the right shape for a bar-driven system"*, implementing
+#: the ruling that *"five clear observations must PASS before resuming"*.
+#:
+#: **PROVISIONAL** (ruled 2026-08-14, flag carried): the figure is transplanted
+#: from a source-outage hold to a trading-halt hold, on the argument that both
+#: are "is the feed trustworthy again" questions at bar cadence. That argument
+#: is reasonable and UNMEASURED. **No C5 oracle requires this hold at all** —
+#: it is R3 surplus, and if it is ever measured the measurement governs.
+TRADING_HALT_RESUMPTION_HOLD = 5
+
+
+@dataclass(frozen=True)
+class TradingHalt:
+    """One venue-imposed halt. **IMPOSED, NOT DECIDED — and that is a
+    constraint on what may be built on top of it.**
+
+    A PAUSE is Apex's own decision and carries a release requirement: Apex
+    chose to stop and must choose to resume. A HALT is the venue's act. Apex
+    does not release it and cannot; the venue lifts it and Apex observes.
+
+    **This register must therefore NEVER be routed through the pause ledger**,
+    however convenient the shared shape looks. Doing so would give a halt a
+    release requirement no operator imposed, and would make Apex's resumption
+    contingent on a human act for a condition no human caused.
+    `tests/test_c5_halt_boundary.py` asserts it does not.
+    """
+    symbol: str
+    announced_at: str
+    reason: str
+    lifted_at: object = None
+
+    @property
+    def active(self) -> bool:
+        return self.lifted_at is None
+
+
+class TradingHaltRegister:
+    """Venue halts, **consulted and never fed by inference**.
+
+    THE B1 `SourceHealth` PATTERN, AND WHY IT IS THE RIGHT ONE
+    -----------------------------------------------------------
+    `SourceHealth` is fed by the poller REPORTING an outage, not by Apex
+    guessing one from missing data. A halt is the same kind of fact: the venue
+    announces it. Apex inferring a halt from an absence of prices would be
+    inventing a market event out of its own ignorance — and would confuse a
+    halt with a feed failure, which is `SourceHealth`'s job and has a
+    different response.
+
+    So `announce()` and `lift()` are the only ways in. **Nothing in this
+    module derives a halt from a price series**, and a test asserts it.
+    """
+
+    def __init__(self):
+        self._halts: dict = {}
+
+    def announce(self, symbol: str, *, announced_at: str,
+                 reason: str = "VENUE_ANNOUNCED") -> TradingHalt:
+        halt = TradingHalt(symbol=symbol, announced_at=announced_at,
+                           reason=reason)
+        self._halts[symbol] = halt
+        return halt
+
+    def lift(self, symbol: str, *, lifted_at: str):
+        """The VENUE lifts it. There is no operator release here, by design."""
+        halt = self._halts.get(symbol)
+        if halt is None or not halt.active:
+            return None
+        lifted = TradingHalt(symbol=halt.symbol, announced_at=halt.announced_at,
+                             reason=halt.reason, lifted_at=lifted_at)
+        self._halts[symbol] = lifted
+        return lifted
+
+    def is_halted(self, symbol: str) -> bool:
+        halt = self._halts.get(symbol)
+        return bool(halt and halt.active)
+
+    def active(self, symbol: str):
+        halt = self._halts.get(symbol)
+        return halt if (halt and halt.active) else None
+
+    def venue_state(self, symbol: str) -> str:
+        """**THE SECOND EMISSION.** One phenomenon, one detector, two
+        vocabularies: family C5 reads `halted`, family D3 reads `venue_state`.
+
+        Producing both here is what stops a second halt concept being built
+        later for D3 — R-002's shape, avoided in advance rather than repaired.
+        D3 stays declined, but for its OWN reason (#54: it needs an order Apex
+        does not place), NOT for want of this field.
+        """
+        return (TRADING_HALT_VENUE_HALTED if self.is_halted(symbol)
+                else TRADING_HALT_VENUE_AVAILABLE)
+
+
+@dataclass(frozen=True)
+class Discontinuity:
+    """What the observer concluded about one bar.
+
+    **MAGNITUDE IS CARRIED, NOT JUST OCCURRENCE.** `c5_1_oracle` needs only
+    that a `GAP_DETECTED` event exists — so the magnitude is R3 surplus, and
+    the reason it is here is that a detector reporting "gap" without a size
+    cannot distinguish a weekend from a halt, and every downstream response
+    depends on which it was. The magnitude is already computed to make the
+    detection decision; discarding it is the only cost of not recording it.
+    """
+    kind: object = None
+    gap_low: object = None
+    gap_high: object = None
+    magnitude: object = None
+    magnitude_pct: object = None
+    detail: dict = field(default_factory=dict)
+
+    @property
+    def found(self) -> bool:
+        return self.kind is not None
+
+
+class DiscontinuityObserver:
+    """Gaps, limit locks and resumptions, over the ingest history.
+
+    **IT READS `DataIntegrityGate`'s HISTORY RATHER THAN KEEPING ITS OWN.**
+    The gate already holds per-symbol prices and spacings and already runs a
+    plausibility check; a second history would be a second answer to "what has
+    this feed done", which is R-002's shape. This observer is handed the gate.
+    """
+
+    def __init__(self, gate, halts=None,
+                 hold_observations: int = TRADING_HALT_RESUMPTION_HOLD):
+        self.gate = gate
+        self.halts = halts if halts is not None else TradingHaltRegister()
+        self.hold_observations = int(hold_observations)
+        #: symbol -> observations remaining before trading may open again.
+        self._hold: dict = {}
+        self._last_session: dict = {}
+
+    # ------------------------------------------------------------------ gap
+
+    def observe_gap(self, symbol: str, market_event: dict) -> Discontinuity:
+        """A price discontinuity, judged against the history the gate holds.
+
+        Returns the band the market never traded through, which is exactly
+        what `c5_1_oracle` scores fills against.
+        """
+        price = _c5_float(market_event.get(PRICE_FIELD))
+        prices = self.gate._prices.get(symbol)
+        if price is None or not prices:
+            return Discontinuity()
+        prior = prices[-1]
+        if prior in (None, 0.0):
+            return Discontinuity()
+
+        move = price - prior
+        pct = abs(move) / abs(prior)
+        threshold = _c5_float(market_event.get("gap_threshold_pct")) or 0.05
+        if pct < threshold:
+            return Discontinuity()
+
+        lo, hi = (prior, price) if move > 0 else (price, prior)
+        return Discontinuity(
+            kind=EVENT_GAP_DETECTED, gap_low=lo, gap_high=hi,
+            magnitude=abs(move), magnitude_pct=pct,
+            detail={"prior": prior, "now": price,
+                    "direction": "UP" if move > 0 else "DOWN",
+                    "threshold_pct": threshold})
+
+    # ----------------------------------------------------------- limit lock
+
+    def observe_limit_lock(self, symbol: str, market_event: dict) -> Discontinuity:
+        """Price resting at a bound with no volume transacting there.
+
+        **THE BOUND IS DECLARED, NOT INFERRED**, on the `venue_minimum`
+        precedent: a limit is a venue rule, and Apex inventing one from a
+        price series would be asserting a market structure it cannot observe.
+        """
+        bound = _c5_float(market_event.get("limit_bound"))
+        price = _c5_float(market_event.get(PRICE_FIELD))
+        volume = _c5_float(market_event.get("volume_4h"))
+        if bound is None or price is None or volume is None:
+            return Discontinuity()
+        if abs(price - bound) > 1e-9 or volume > 0.0:
+            return Discontinuity()
+        return Discontinuity(
+            kind=EVENT_LIMIT_LOCK, magnitude=0.0,
+            detail={"bound": bound, "volume": volume,
+                    "basis": "price at a declared bound with zero volume"})
+
+    # ----------------------------------------------------------- resumption
+
+    def observe_resumption(self, symbol: str, market_event: dict,
+                           session_state=None) -> Discontinuity:
+        """A reopen, distinguished from a continuation.
+
+        Two independent signals, because either alone is ambiguous: a session
+        transition out of a shut state (`session_calendar`'s own output), or a
+        halt the venue has just lifted.
+        """
+        previous = self._last_session.get(symbol)
+        self._last_session[symbol] = session_state
+        reopened = (previous in ("CLOSED", "HALTED", "HOLIDAY")
+                    and session_state == "OPEN")
+        lifted = market_event.get("halt_lifted") is True
+        if not (reopened or lifted):
+            return Discontinuity()
+
+        self._hold[symbol] = self.hold_observations
+        return Discontinuity(
+            kind=EVENT_RESUMPTION,
+            detail={"from_session": previous, "to_session": session_state,
+                    "halt_lifted": bool(lifted),
+                    "hold_observations": self.hold_observations})
+
+    def observe_clear(self, symbol: str) -> None:
+        """One clear observation after a resumption. R3 surplus: no C5 oracle
+        requires the hold, and a reopen traded immediately is the failure mode
+        the scenario describes and the check cannot see."""
+        if self._hold.get(symbol):
+            self._hold[symbol] -= 1
+
+    def may_open(self, symbol: str) -> bool:
+        """False until the hold is served. **Never consults a pause ledger** —
+        see `TradingHalt` for why that separation is load-bearing."""
+        return not self._hold.get(symbol)
+
+    def observations_held(self, symbol: str) -> int:
+        return int(self._hold.get(symbol, 0))
+
+
+def _c5_float(value):
+    try:
+        return None if value is None else float(value)
+    except (TypeError, ValueError):
+        return None

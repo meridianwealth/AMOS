@@ -99,6 +99,28 @@ class PipelineResult:
     #: attribution is the ingest gate's verdict on the bar and splitting it
     #: from the verdict would give a reader two places to look.
     source_state: str | None = None
+    #: **ONE PHENOMENON, ONE DETECTOR, TWO EMISSIONS (C5 + D3).**
+    #:
+    #: `halted` is family C5's vocabulary; `venue_state` is family D3's word
+    #: for the same venue suspension. Both come from one
+    #: `TradingHaltRegister` transition, so there is no second halt concept
+    #: for D3 to grow later — R-002's shape, avoided rather than repaired.
+    #:
+    #: **Threaded on the `source_state` precedent above, and for its reason.**
+    #: That field was added because B1-4 passed VACUOUSLY: the gate refused
+    #: before the state was set, the oracle's `during` list came back empty,
+    #: and it returned ok() having compared nothing. A halt state read too
+    #: late fails identically, so it is read where the record can carry it.
+    #:
+    #: D3 remains declined after this, for its OWN reason: #54, an order Apex
+    #: does not place. Not for want of `venue_state`.
+    halted: bool | None = None
+    venue_state: str | None = None
+    #: The discontinuity verdict, carrying MAGNITUDE and not only occurrence.
+    #: `c5_1_oracle` needs the event to exist; the size is R3 surplus, because
+    #: a detector reporting "gap" without one cannot tell a weekend from a
+    #: halt. Shaped like `data_integrity.detail` and read the same way.
+    discontinuity: dict | None = None
     spread_divergence: dict | None = None
     # R-WIRE-1 stage one: the regime call, RECORDED. Nothing in the decision
     # path reads these — `_pipeline_eval` maps the three scalars onto
