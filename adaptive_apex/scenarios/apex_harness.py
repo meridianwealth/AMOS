@@ -2176,6 +2176,23 @@ _EF_BLOCKED = {
         "F7-4": ("§21 D7 built, and `adaptive_applied` produced and mapped",
                  "`f7_4_oracle` guards on a recovery and then tests "
                  "`e.adaptive_applied and ai(...) < ai('A4')`. Same field."),
+        "F5-4": ("a producer for `llm_set_status` — which means a path by "
+                 "which a model COULD set eligibility, i.e. the very thing "
+                 "the invariant prohibits",
+                 "`f5_4_oracle`'s only failing branch is "
+                 "`if e.llm_set_status:`. The field defaults False "
+                 "(run_record.py:131), has no producer, and the builder "
+                 "assigns the literal `False` — its own docstring says so: "
+                 "*'`llm_set_status` is False because nothing could have set "
+                 "it, not because a guard refused an attempt.'* The oracle "
+                 "returns ok() having evaluated nothing. **RULED BLOCKED "
+                 "2026-08-14** on F7's grounds and found the same way — by "
+                 "the corpus-dead guard, not by the audit. "
+                 "**The unblocker is deliberately uncomfortable**: this "
+                 "scenario becomes exercisable only when Apex has a component "
+                 "that could set eligibility from a model. Until then the "
+                 "invariant holds by absence, which is worth recording and is "
+                 "not worth counting as a verified control."),
         "E1-4": ("PRODUCERS AND MAPPING for `fee_tier` and "
                  "`cumulative_volume_gbp`, **AND** an order path (#54)",
                  "**TWO None DEFAULTS COMPOUNDED WITH #54, and the compounding "

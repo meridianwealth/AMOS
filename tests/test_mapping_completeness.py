@@ -92,16 +92,20 @@ UNMAPPED_BY_DESIGN = {
 #: say what is owed. The right resolution is a route (BLOCKED, with the field
 #: named in the unblocker), which is what F7-1..4 and E1-4 received.
 READ_BUT_UNMAPPED_WITH_JUSTIFICATION = {
-    "F5-4": (
-        "`llm_set_status` is corpus-dead. **FOUND BY THIS GUARD, NOT BY THE "
-        "AUDIT, and NOT YET RULED.** The 2026-08-14 ruling re-adjudicated "
-        "five scenarios; this is a sixth of the same shape that the audit's "
-        "field list did not reach. Recorded here so it is declared rather "
-        "than passing silently. Owed: a re-adjudication."),
     "F6-1": (
-        "`audit_complete` is corpus-dead. **FOUND BY THIS GUARD, NOT BY THE "
-        "AUDIT, and NOT YET RULED.** Same shape and same standing as F5-4. "
-        "Owed: a re-adjudication."),
+        "**A KNOWN FALSE POSITIVE OF THIS GUARD, AND THE ENTRY EXISTS TO SAY "
+        "SO RATHER THAN TO EXCUSE IT.** `audit_complete` defaults `True` and "
+        "is DERIVED — `apex_harness.py:1898` computes "
+        "`bool(e.cost_schedule_used and e.authority_held)` from Apex's own "
+        "output, and both source fields are genuinely populated. The derived "
+        "value coincides with the default, which is what the corpus-dead "
+        "criterion sees; but if Apex stopped recording its cost schedule or "
+        "its authority, F6-1 would FAIL. The predicate evaluated and found "
+        "nothing wrong, which is a real negative result, not a limb that "
+        "cannot fire. Its second conjunct (`decision != NO_ACTION`) holds "
+        "too. **F6-1 stays SCORED.** The blind spot: a derived field whose "
+        "true value equals its default is indistinguishable from a dead one "
+        "by value alone."),
 }
 
 

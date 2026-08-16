@@ -16353,9 +16353,83 @@ and F6-1 pending. Every one found by a guard or by accident; none by review.
 
 ### WHAT THIS ENTRY DOES NOT DO
 
-- Does not re-adjudicate F5-4 or F6-1 — declared, awaiting ruling.
+- ~~Does not re-adjudicate F5-4 or F6-1 — declared, awaiting ruling.~~
+  **SUPERSEDED 2026-08-14 by addendum 72, folded into this same act.**
+  F5-4 is ruled BLOCKED. **F6-1 is NOT** — this entry's report of it
+  was wrong, and the correction is in 72.
 - Does not map `session_state`, or build a producer for any dead field.
 - Does not touch any oracle. `family_e.py` and `family_f.py` are byte-pinned
   and unchanged.
+
+Status: **M14 BLOCKED, unchanged** — coverage, ground truth, Sharia authority.
+
+
+---
+
+## Milestone 14 — addendum 72: F5-4 ruled BLOCKED; F6-1 was a false positive of my own guard
+
+**Date:** 2026-08-14 · **Ratified by:** Hussain · **Folded into addendum 71's
+act, before its commit.** Suite: 1992 passed / 5 skipped / 1997 collected.
+
+### THE RULING AS GIVEN, AND WHY ONLY HALF OF IT LANDED
+
+*"F5-4/F6-1 ruled BLOCKED, fold into the act before the second commit."*
+
+**The ruling rested on addendum 71's report, and that report was wrong about
+F6-1.** Checking the two before implementing them showed they are not the same
+shape at all:
+
+| | F5-4 | F6-1 |
+|---|---|---|
+| field | `llm_set_status` | `audit_complete` |
+| default | `False` | **`True`** |
+| producer | none — builder assigns the literal `False` | **DERIVED**: `bool(e.cost_schedule_used and e.authority_held)`, `apex_harness.py:1898` |
+| source fields | — | both genuinely populated (True/True) |
+| second conjunct | n/a | `decision != NO_ACTION` — **holds** (REFUSED) |
+
+**F5-4 is vacuous.** Its builder's own docstring says so: *"`llm_set_status`
+is False because nothing could have set it, not because a guard refused an
+attempt."* Ruled BLOCKED, and its unblocker is deliberately uncomfortable —
+the scenario becomes exercisable only when Apex has a component that COULD set
+eligibility from a model. Until then the invariant holds by absence, which is
+worth recording and is not worth counting as a verified control.
+
+**F6-1 is not.** `audit_complete` is computed from Apex's own output, and if
+Apex stopped recording its cost schedule or its authority the scenario would
+FAIL. The predicate evaluated and found nothing wrong — a real negative
+result, not a limb that cannot fire. **F6-1 stays SCORED.**
+
+### **THE GUARD'S BLIND SPOT, NAMED**
+
+The corpus-dead criterion asks whether a field ever deviates from its
+dataclass default anywhere in the suite. **A DERIVED field whose true value
+happens to equal its default is indistinguishable from a dead one by value
+alone.** `audit_complete` defaults True and is True because Apex genuinely
+records its inputs; the guard cannot tell that from a field nothing writes.
+
+Recorded in `READ_BUT_UNMAPPED_WITH_JUSTIFICATION` as a **known false
+positive**, not as an excuse — the entry says the guard is wrong here and why.
+That list now holds one entry and it is a defect of the guard rather than of a
+scenario, which is the honest state.
+
+**This is the third criterion for this guard and the second time measuring it
+against known answers changed the answer.** Addendum 71 records attempt 2
+shipping green while catching 0 of 5. This is attempt 3 producing a false
+positive that a ruling was issued on. The guard is useful and it is not
+trustworthy on its own — every flag it raises needs the same per-field check
+that F5-4 and F6-1 just received.
+
+### COUNT
+
+**101 → 100 nominal, 45.91 → 45.45 effective.** Six E/F scenarios now decline,
+not five. Floor 80; **shortfall 34.55**, moved a further 0.46 away.
+
+All 96 non-re-adjudicated verdicts compared verbatim — **MOVED: 0**.
+Governance 1.0, sharia 1.0, determinism 1.0, class-1 none. Backlog pin
+unchanged at 56. Byte-pinned oracle files untouched.
+
+The vacuous-pass tally is **seven confirmed**, not eight: A6-3, D2-3,
+`source_state`/B1-4, RG1-1, `plausibility_checked`/C5-4, F7-1..4 and E1-4,
+F5-4. F6-1 is withdrawn from that list.
 
 Status: **M14 BLOCKED, unchanged** — coverage, ground truth, Sharia authority.
