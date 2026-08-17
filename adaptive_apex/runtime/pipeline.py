@@ -120,6 +120,7 @@ class RuntimePipeline:
         spread_monitor=None,
         regime_recorder=None,
         halt_register=None,
+        sizing_stage=None,
         discontinuity_observer=None,
         fee_change_watch=None,
         tradeability=None,
@@ -338,6 +339,9 @@ class RuntimePipeline:
         # None, guarded at the use site. `None` means no halt is ever
         # observed and behaviour is exactly as before.
         self.halt_register = halt_register
+        # J2. Optional collaborator, defaulting None: a pipeline without one
+        # produces no sizing fields and behaves exactly as before.
+        self.sizing_stage = sizing_stage
         self.discontinuity_observer = discontinuity_observer
         self.fee_change_watch = fee_change_watch
 
@@ -1051,6 +1055,44 @@ class RuntimePipeline:
             else:
                 self.discontinuity_observer.observe_clear(symbol)
 
+        # ── J2 — SIZING: ROUNDING, THE VENUE MINIMUM, AND FX ─────────────
+        #
+        # **THE FOUR FIELDS THIS FILLS HAD ZERO PRODUCERS.** `lot_size`,
+        # `rounded_qty`, `fx_rate` and `fx_rate_asof` were corpus-dead, so
+        # every J2 oracle discriminated on a dataclass default and any J2
+        # scenario scored before this would have been a vacuous pass.
+        #
+        # Placed with the other observations, ABOVE the gates that return, for
+        # `source_state`'s reason: B1-4 passed vacuously because a state was
+        # set after a gate that returned, leaving the oracle nothing to
+        # compare. A size computed too late fails identically.
+        #
+        # **VENUE INCREMENTS ARE DECLARED, NEVER INFERRED.** `None` from
+        # `increments_from_event` means the event supplied no venue rules, and
+        # the stage does not run — the fields stay `None` rather than carrying
+        # an invented increment. That is the difference between "not observed"
+        # and "sized against a rule nobody stated".
+        sizing_fields = {}
+        if self.sizing_stage is not None:
+            from adaptive_apex.runtime.sizing import (
+                fx_from_event, increments_from_event)
+            increments = increments_from_event(
+                market_event, instrument=symbol, venue=venue)
+            computed_qty = market_event.get("computed_qty")
+            if increments is not None and computed_qty is not None:
+                verdict = self.sizing_stage.size(
+                    computed_qty=float(computed_qty), increments=increments,
+                    decision_date=str(market_event.get("ts") or ""),
+                    fx=fx_from_event(market_event))
+                sizing_fields = {
+                    "lot_size": verdict.lot_size,
+                    "rounded_qty": verdict.rounded_qty,
+                    "fx_rate": verdict.fx_rate,
+                    "fx_rate_asof": verdict.fx_rate_asof,
+                    "sizing_provenance": verdict.provenance,
+                    "sizing_refusal": verdict.reason,
+                }
+
         integrity = self.data_integrity_gate.evaluate(market_event)
 
         # The RESPONSE to a data fault (A1-1). Suspension happens on the
@@ -1088,6 +1130,7 @@ class RuntimePipeline:
                 **value_fields,
                 **capital_fields,
             **halt_fields,
+            **sizing_fields,
                 )
 
         if not integrity.ok:
@@ -1132,6 +1175,7 @@ class RuntimePipeline:
             **value_fields,
             **capital_fields,
             **halt_fields,
+            **sizing_fields,
             )
 
         # ── REGIME — RECORDED, NEVER CONSUMED (R-WIRE-1 stage one) ────────
@@ -1238,6 +1282,7 @@ class RuntimePipeline:
             **capital_fields,
             **regime_fields,
             **halt_fields,
+            **sizing_fields,
             )
 
         # `screening_as_of` overrides the decision date HERE ONLY — see the
@@ -1286,6 +1331,7 @@ class RuntimePipeline:
             **capital_fields,
             **regime_fields,
             **halt_fields,
+            **sizing_fields,
             )
 
         features = self.feature_engine.enrich(market_event)
@@ -1423,6 +1469,7 @@ class RuntimePipeline:
             spread_divergence=spread_divergence,
             **regime_fields,
             **halt_fields,
+            **sizing_fields,
             upcoming_fee_changes=upcoming_fee_changes,
             **self._governance_fields(decision.governance),
             **component_fields,

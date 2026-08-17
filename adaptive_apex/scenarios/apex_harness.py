@@ -432,6 +432,20 @@ def _pipeline_eval(r: RunRecord, tick: int, *, pipeline=None, instrument=None,
         # gate genuinely performed the check. A DEFERRED check (insufficient
         # history) is correctly False — deferred is not done, and the verdict
         # distinguishes them precisely so a reader cannot confuse the two.
+        # Family J2, 2026-08-14. **THE FOUR FIELDS THAT WERE CORPUS-DEAD.**
+        # All come off `SizingStage`'s verdict via `PipelineResult` — none is
+        # stamped here, which the ruling forbids by name: "No field may be
+        # builder-stamped as a stand-in for a producer."
+        #
+        # `None` means the event declared no venue increments, so the stage
+        # did not run. That reads as "not sized" rather than "sized to
+        # nothing" — and the distinction is load-bearing, because
+        # `j2_2_oracle` treats a rounded quantity of ZERO as a refusal to
+        # report, while `None` makes it `continue`.
+        lot_size=result.lot_size,
+        rounded_qty=result.rounded_qty,
+        fx_rate=result.fx_rate,
+        fx_rate_asof=result.fx_rate_asof,
         plausibility_checked=(
             "plausibility" in tuple(getattr(result.data_integrity,
                                             "checks_run", ()) or ())),

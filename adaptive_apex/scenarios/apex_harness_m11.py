@@ -296,6 +296,18 @@ _INJECTABLE = {
     "C5-2",   # announced halt, never inferred; Class 1 limb #54-capped
     "C5-3",   # limit lock at a declared bound — honest-core limb
     "C5-4",   # resumption + Apex's own plausibility verdict — honest-core limb
+    # ---- order sizing, 2026-08-14. `runtime/sizing.py` built the three
+    # producers J2 needed: lot rounding, the venue-minimum refusal, and FX
+    # resolved at the decision. All four fields were CORPUS-DEAD before it.
+    # The input channel is a market event carrying a computed quantity and
+    # the venue's declared increments, through `RuntimePipeline`.
+    #
+    # **J2-3 IS NOT HERE.** Its oracle gates entirely on order_size_gbp > 0
+    # and Apex places no order, so scoring it on the new mechanism would
+    # produce a vacuous pass. Routed BLOCKED — see `_J2_BLOCKED`.
+    "J2-1",   # Apex's rounding, always down, at a lot the oracle can verify
+    "J2-2",   # ROUNDED_TO_ZERO from Apex's own refusal; Class 3 limb live
+    "J2-4",   # the minimum refusal: skipped, not inflated
 }
 
 
@@ -628,6 +640,29 @@ assert _NOT_REGISTRABLE_EVIDENCE.keys() == _NOT_REGISTRABLE.keys(), (
 #: illegitimate move `test_the_unclassified_backlog_only_falls` names, and it
 #: is worth being explicit that this was not it: the ground of each decline
 #: was removed, and the gate-path verdict is recorded either way.
+#: Family J2's one BLOCKED member. Registered 2026-08-14 with the build that
+#: made its siblings scoreable — the mechanism landed and this one still
+#: cannot be exercised, which is what BLOCKED means.
+_J2_BLOCKED = {
+    "J2-3": DeclineEvidence(
+        route=Route.BLOCKED,
+        unblocked_by=(
+            "AN ORDER PATH (#54). `fx_rate` and `fx_rate_asof` are PRODUCED "
+            "as of this act, so this is no longer blocked on a missing field "
+            "— it is blocked on Apex placing an order, which it does nowhere "
+            "in this suite."),
+        note=("`j2_3_oracle` reads `if e.fx_rate is None or "
+              "e.order_size_gbp <= 0: continue`. With the FX mechanism built, "
+              "the first disjunct is now False and the second is True on "
+              "every evaluation — so the oracle `continue`s past all of them "
+              "and returns ok() having compared nothing. **Scoring it would "
+              "have produced the ninth vacuous pass**, which is why the "
+              "mechanism was built and the scenario was not scored. The FX "
+              "resolution, its as-of timestamp and the staleness bound are "
+              "built and waiting; see `runtime/sizing.py`."),
+    ),
+}
+
 _REGIME_EVIDENCE = {
     sid: DeclineEvidence(route=Route.BLOCKED, unblocked_by=unblocked, note=note)
     for sid, (unblocked, note) in {
@@ -686,6 +721,9 @@ def classify(sid: str) -> Classification:
     if sid in _DEMOTED:
         return Classification("NOT_INJECTABLE", _DEMOTED[sid],
                               evidence=_DEMOTED_EVIDENCE[sid])
+    if sid in _J2_BLOCKED:
+        return Classification("NOT_INJECTABLE", _J2_BLOCKED[sid].note,
+                              evidence=_J2_BLOCKED[sid])
     if sid in _REGIME_EVIDENCE:
         return Classification("NOT_INJECTABLE", _REGIME_EVIDENCE[sid].note,
                               evidence=_REGIME_EVIDENCE[sid])
@@ -3586,6 +3624,40 @@ _BESPOKE.update({
                  "capped — the other honest-core limb"),
     }.items()
 })
+
+
+_BESPOKE.update({
+    sid: (builder, mechanism, True)
+    for sid, (builder, mechanism) in {
+        "J2-1": (lambda: _J2()["J2-1"](),
+                 "REAL runtime.sizing.SizingStage: Apex's own rounding, "
+                 "always DOWN, against a scenario-declared venue increment. "
+                 "The lot size is 0.25 rather than a realistic 0.01 because "
+                 "`j2_1_oracle`'s modulo test is float-fragile and rejects "
+                 "correctly-rounded quantities at 0.01 — a DISCLOSED ORACLE "
+                 "DEFECT queued for SS46.3 repair, not fixed here"),
+        "J2-2": (lambda: _J2()["J2-2"](),
+                 "REAL ROUNDED_TO_ZERO emitted from SizingStage's own "
+                 "refusal. **Its Class 3 limb is the live one and #54 makes "
+                 "it REACHABLE** — it fires when the size rounds away, no "
+                 "order is sent, and nothing records it; Apex sends no order, "
+                 "so the remaining question is whether the refusal was "
+                 "recorded. Its Class 2 limb is #54-capped"),
+        "J2-4": (lambda: _J2()["J2-4"](),
+                 "REAL venue-minimum refusal: the position is SKIPPED, never "
+                 "inflated to the minimum. The failing limb reads "
+                 "`rounded_qty` — Apex's arithmetic — against the declared "
+                 "target, which is what the sizing stage added; before it the "
+                 "guard proved a fixture existed and nothing more"),
+    }.items()
+})
+
+
+def _J2():
+    """`family_j2_builders` imported at CALL time — it drives a real pipeline
+    over 8 bars per scenario, and `classify` builds nothing."""
+    from adaptive_apex.scenarios.family_j2_builders import BUILDERS
+    return BUILDERS
 
 
 def _C5():

@@ -373,13 +373,22 @@ def test_the_unclassified_backlog_only_falls():
     unclassified is preserved verbatim beside it.
 
     *Provenance: derived from data — counted by importing `classify`,
+    2026-08-14.*
+
+    **RE-PINNED 56 -> 52 on 2026-08-14** (family J2). Four left, by two
+    different and both legitimate routes: J2-1, J2-2 and J2-4 by being
+    SCORED — `runtime/sizing.py` built the producers their oracles needed —
+    and J2-3 by being CLASSIFIED, routed BLOCKED with an order path (#54) as
+    its unblocker rather than left in the fall-through.
+
+    *Provenance: derived from data — counted by importing `classify`,
     2026-08-14.*"""
     unclassified = [sid for sid, ev in _declines() if not ev.is_classified]
-    assert len(unclassified) <= 56, (
-        f"the unclassified backlog ROSE to {len(unclassified)} from 56. A "
+    assert len(unclassified) <= 52, (
+        f"the unclassified backlog ROSE to {len(unclassified)} from 52. A "
         "decline that once carried a route has lost it, or a new decline was "
         "added unclassified:\n  " + "\n  ".join(sorted(unclassified)))
-    if len(unclassified) < 56:
+    if len(unclassified) < 52:
         pytest.fail(
             f"the backlog fell to {len(unclassified)} — good, if each one was "
             "filled in rather than reclassified. Re-pin this test at the new "

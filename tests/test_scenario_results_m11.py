@@ -261,7 +261,8 @@ def test_only_seventeen_scenarios_could_be_injected_at_all():
     # did not happen. Three scenarios, thirteen controls.
     # 56 -> 62 on 2026-08-14: the six RG scenarios above.
     # 62 -> 66 on 2026-08-14: family C5.
-    assert s["scored"] == 66
+    # 66 -> 69 on 2026-08-14: J2-1, J2-2, J2-4.
+    assert s["scored"] == 69
     # 27 -> 28 passed / 9 -> 8 failed (Step 1 tranche 2): B3-3, on the real
     # LiveOrderBook partial fill plus the new PartialPosition judgement.
     # 28 -> 31 passed / 8 -> 5 failed (Step 1 tranche 3): A6-1, A6-2 and A6-4,
@@ -278,7 +279,8 @@ def test_only_seventeen_scenarios_could_be_injected_at_all():
     # 62 -> 66, still zero failed — all four C5 scenarios passed on the
     # gate path. C5-1's Class 2 limb is capped TWICE (no order, and no
     # `value_used`); recorded in the probe, not counted as coverage.
-    assert s["passed"] == 66 and s["failed"] == 0
+    # 66 -> 69, still zero failed.
+    assert s["passed"] == 69 and s["failed"] == 0
 
 
 def test_the_three_declines_mean_different_things_and_are_counted_apart():
@@ -320,7 +322,10 @@ def test_the_three_declines_mean_different_things_and_are_counted_apart():
     # unblocker. Mechanical; no existing decline changed.
     # 62 -> 56 on 2026-08-14: six RG scenarios left the declined set by
     # being SCORED. A scored scenario produces no decline at all.
-    assert kinds.count("NOT_INJECTABLE") == 56
+    # 56 -> 53 on 2026-08-14: J2-1/2/4 left the declined set by being
+    # SCORED; J2-3 stays declined and is now CLASSIFIED (BLOCKED) rather
+    # than falling through, so the count falls by three, not four.
+    assert kinds.count("NOT_INJECTABLE") == 53
     assert 37 + 10 + 16 + 73 == 136
 
 
@@ -1363,6 +1368,13 @@ def test_every_substantive_pass_is_swept_or_recorded_as_unswept():
     # the ruled anti-vacuity guard its pass depends on.
     # 49 -> 53: B4-1..B4-4, each with its controls.
     # 53 -> 56: C6-1..C6-3, each with its controls.
+    # 66 -> 69: J2-1, J2-2, J2-4 (2026-08-14). `runtime/sizing.py` built the
+    # three producers — lot rounding, the venue-minimum refusal, FX at the
+    # decision — so four CORPUS-DEAD fields became Apex's. **J2-3 is not
+    # among them**: its oracle gates entirely on an order Apex never
+    # places, so scoring it on the new mechanism would have been the ninth
+    # vacuous pass. BLOCKED, with the mechanism built and waiting.
+    # Each of the three arrived with its controls (5 across the family).
     # 62 -> 66: C5-1..C5-4 (2026-08-14). Their residual named three
     # missing PRODUCERS and all three were built: an announced halt
     # register, discontinuity recognition with magnitude, and resumption
@@ -1380,7 +1392,8 @@ def test_every_substantive_pass_is_swept_or_recorded_as_unswept():
     # times where it executed zero, and both its limbs are controlled. Each
     # of the six arrived with its control, as the zero pin above requires.
     # 62 -> 66 on 2026-08-14: C5-1..C5-4, each with two controls.
-    assert len(substantive) == 66
+    # 66 -> 69 on 2026-08-14: J2-1, J2-2, J2-4, each with its controls.
+    assert len(substantive) == 69
 
 
 @pytest.mark.parametrize("key", sorted(_DEGRADATION_CONTROLS))

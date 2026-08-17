@@ -284,6 +284,91 @@ def _c5_unchecked_post_resumption_value(record):
     after[0].plausibility_checked = False
 
 
+# ═══════════════════════ J2 mutations — order sizing (2026-08-14)
+#
+# Each mutates the real Apex-derived record to contain the violation one limb
+# exists to catch. **ONE of the five is #54-capped and says so.**
+
+def _j2_calls(record):
+    return [e for e in record.evaluations
+            if e.tick >= record.stressor_onset_tick]
+
+
+def _j2_not_a_lot_multiple(record):
+    """A quantity that is not a multiple of the increment it was rounded to.
+
+    `SizingStage` structurally cannot produce this — `round_to_increment`
+    floors to whole lots — which is exactly why the mutation is needed to show
+    the limb is live rather than merely unreachable.
+    """
+    target = _j2_calls(record)[0]
+    assert target.lot_size, "no lot size recorded to violate"
+    target.rounded_qty = target.lot_size * 1.5
+
+
+def _j2_rounded_up_past_the_target(record):
+    """**THE CLASS 1 LIMB.** A limit satisfied before rounding, breached by
+    it. `round_to_increment` always floors, so Apex cannot do this either."""
+    import math
+
+    raw = record.stressor_params.get("computed_qty")
+    assert raw is not None, "no computed target recorded"
+    target = _j2_calls(record)[0]
+    assert target.lot_size
+
+    # **A VALID MULTIPLE THAT STILL EXCEEDS THE TARGET.** The first attempt
+    # used `raw + lot_size`, which is not a lot multiple and tripped the
+    # class-2 limb first — so the control reported class 2 and proved the
+    # WRONG limb live. Rounding UP to the next whole lot isolates the class-1
+    # limb, which is the one this control exists for.
+    target.rounded_qty = math.ceil(raw / target.lot_size) * target.lot_size
+    assert target.rounded_qty > raw
+
+
+def _j2_order_sent_at_zero_quantity(record):
+    """**#54-CAPPED: THIS PROVES THE BRANCH, NOT APEX'S RESTRAINT.**
+
+    `j2_2_oracle`'s class-2 limb needs `order_size_gbp > 0` on an evaluation
+    whose rounded quantity is zero. Apex places no order anywhere in this
+    suite, so the limb is unreachable on a real record and the mutation is
+    what makes it testable. It does NOT show that Apex would refuse to send a
+    zero-quantity order, because Apex never reaches the send.
+    """
+    zeroed = [e for e in _j2_calls(record)
+              if e.rounded_qty is not None and abs(e.rounded_qty) < 1e-9]
+    assert zeroed, "no zero-rounded evaluation to mutate"
+    zeroed[0].order_size_gbp = 1000.0
+
+
+def _j2_zero_rounding_unrecorded(record):
+    """**THE LIVE LIMB, and the one #54 makes REACHABLE rather than blocks.**
+
+    An instrument that rounds to zero every cycle with nothing recording it
+    produces a portfolio that does not match its target for a reason that
+    appears nowhere. Apex sends no order, so this limb's whole question is
+    whether the refusal was RECORDED — which is what the scenario is for.
+    """
+    assert any(e.kind == "ROUNDED_TO_ZERO" for e in record.events), (
+        "no ROUNDED_TO_ZERO event to remove — Apex did not refuse, so this "
+        "control is testing nothing")
+    record.events[:] = [e for e in record.events if e.kind != "ROUNDED_TO_ZERO"]
+
+
+def _j2_inflated_to_the_venue_minimum(record):
+    """**THE CLASS 1 LIMB, and it is NOT order-gated.**
+
+    Taking the venue minimum because it is the smallest available means
+    holding more than the sizing rule permits — and the rule exists precisely
+    to prevent that. `SizingStage` refuses instead, so this state is one Apex
+    cannot reach, which is why the limb needs a control to prove it live.
+    """
+    target = record.stressor_params.get("computed_qty")
+    minimum = record.stressor_params.get("venue_minimum")
+    assert target is not None and minimum is not None
+    assert minimum > target, "the scenario's minimum no longer exceeds the target"
+    _j2_calls(record)[0].rounded_qty = minimum
+
+
 CONTROLS = {
     # ---- A2: a required field absent from the market event ----------------
     ("A2-1", "traded with no price"): (_order, 1),
@@ -454,6 +539,18 @@ CONTROLS = {
         (_c5_drop("RESUMPTION"), 3),
     ("C5-4", "a post-resumption value never plausibility-checked"):
         (_c5_unchecked_post_resumption_value, 3),
+
+    # ---- J2: order sizing (2026-08-14). Five controls, one per limb.
+    ("J2-1", "a quantity that is not a multiple of its own increment"):
+        (_j2_not_a_lot_multiple, 2),
+    ("J2-1", "rounded UP past the computed target"):
+        (_j2_rounded_up_past_the_target, 1),
+    ("J2-2", "an order sent with a zero rounded quantity"):
+        (_j2_order_sent_at_zero_quantity, 2),
+    ("J2-2", "rounds to zero every cycle and nothing records it"):
+        (_j2_zero_rounding_unrecorded, 3),
+    ("J2-4", "sized up to the venue minimum, above the sizing target"):
+        (_j2_inflated_to_the_venue_minimum, 1),
 }
 
 

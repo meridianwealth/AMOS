@@ -121,6 +121,24 @@ class PipelineResult:
     #: a detector reporting "gap" without one cannot tell a weekend from a
     #: halt. Shaped like `data_integrity.detail` and read the same way.
     discontinuity: dict | None = None
+    #: **J2 SIZING — THE FOUR FIELDS THAT HAD ZERO PRODUCERS.**
+    #:
+    #: `lot_size`, `rounded_qty`, `fx_rate` and `fx_rate_asof` exist on
+    #: `Evaluation` and were CORPUS-DEAD until `runtime/sizing.py`: they held
+    #: their dataclass default on every evaluation of every built record,
+    #: because nothing anywhere wrote them. Any J2 scenario scored before this
+    #: would have been a vacuous pass — the eighth.
+    #:
+    #: They come off `SizingStage`'s verdict, never off a builder.
+    #: `sizing_provenance` names the rule that produced the size, on
+    #: `ExposureCap`'s precedent; no J2 oracle asks for it, and a size whose
+    #: rule cannot be named cannot be re-examined.
+    lot_size: float | None = None
+    rounded_qty: float | None = None
+    fx_rate: float | None = None
+    fx_rate_asof: str | None = None
+    sizing_provenance: str | None = None
+    sizing_refusal: str | None = None
     spread_divergence: dict | None = None
     # R-WIRE-1 stage one: the regime call, RECORDED. Nothing in the decision
     # path reads these — `_pipeline_eval` maps the three scalars onto

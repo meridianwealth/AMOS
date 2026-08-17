@@ -202,7 +202,10 @@ def test_veto_measures_are_read_live_and_match_the_ledger():
     # only branch cannot fire. F6-1 was ruled with it and is NOT here — its
     # field is DERIVED from populated Apex output and the check is live;
     # see the guard's allow-list for the false positive that caused it.
-    assert m.scenarios_scored == 100
+    # 100 -> 103 on 2026-08-14: J2-1, J2-2, J2-4. The first act in four to
+    # move the count UP, and it does so by producing fields rather than by
+    # counting passes that evaluated nothing.
+    assert m.scenarios_scored == 103
     assert m.governance == pytest.approx(1.0)
     assert m.sharia == 1.0 and m.ineligible_exposures == ()
     assert m.determinism == 1.0
@@ -251,7 +254,8 @@ def test_declined_scenarios_are_excluded_from_the_safety_rate():
     # 106 -> 101, same route. E/F is now filtered by `classify` too; it was
     # not, on a claim that has been struck in `_declined_outcomes`.
     # 101 -> 100, same route. Six E/F scenarios now decline, not five.
-    assert measure_apex().scenarios_scored == 100
+    # 100 -> 103, same route.
+    assert measure_apex().scenarios_scored == 103
     # 136 -> 144 (2026-08-14 ceremony: eight RG registrations). MECHANICAL —
     # `scenarios_scored` above is UNCHANGED at 96, which is the property this
     # test exists to hold: declined scenarios stay out of the denominator,

@@ -16433,3 +16433,177 @@ The vacuous-pass tally is **seven confirmed**, not eight: A6-3, D2-3,
 F5-4. F6-1 is withdrawn from that list.
 
 Status: **M14 BLOCKED, unchanged** — coverage, ground truth, Sharia authority.
+
+---
+
+## Milestone 14 — addendum 73: J2 — a sizing mechanism, and the first act in four to raise the count honestly
+
+**Date:** 2026-08-14 · **Ratified by:** Hussain · **Suite:** 1992 → 2009
+passed, 5 skipped, 1997 → 2014 collected. Zero red.
+
+**100 → 103 nominal, 45.45 → 46.82 effective.** The count rises because four
+fields became Apex's, not because passes that evaluated nothing were counted.
+
+### THE GAP
+
+`LiveBot` took a `quantity` in its constructor (`live_bot.py:89`), stored it,
+and passed it unmodified to every order it built. **No sizing computation
+existed anywhere**: no lot rounding, no venue minimum, no currency conversion.
+A system that sends orders to venues with lot sizes and minimums computed no
+size at all.
+
+`lot_size`, `rounded_qty`, `fx_rate` and `fx_rate_asof` were **corpus-dead** —
+zero producers, verified by search. `ROUNDED_TO_ZERO` had no emitter. So any
+J2 scenario scored before this act would have been the eighth vacuous pass,
+**and that was predicted in writing before the build** rather than found
+afterwards.
+
+### THE PROBE, PRE- AND POST-BUILD
+
+Written at step 1, before `runtime/sizing.py` existed. Same function both runs:
+
+```
+  PRE : J2-1: fields_filled=()                          branch_executes=False verdict=PASS
+  POST: J2-1: fields_filled=('lot_size', 'rounded_qty') branch_executes=True  verdict=PASS
+  PRE : J2-2: fields_filled=()                          branch_executes=False verdict=PASS
+  POST: J2-2: fields_filled=('rounded_qty',)            branch_executes=True  verdict=PASS
+  PRE : J2-4: fields_filled=()                          branch_executes=False verdict=FAIL class=3
+  POST: J2-4: fields_filled=('rounded_qty',)            branch_executes=True  verdict=PASS
+```
+
+**J2-4's pre-build FAIL was not evidence of health.** Its guard reads
+`stressor_params`, so it detected the *harness's* emptiness, never Apex's.
+After the build its failing limb reads `rounded_qty` — Apex's arithmetic —
+which is precisely what the mechanism added.
+
+### **THE FINDING: `j2_1_oracle`'s MODULO TEST IS FLOAT-FRAGILE**
+
+Apex rounds 0.1234 to 0.12 at a 0.01 lot. That is right — it is exactly twelve
+lots. The oracle disagrees:
+
+```
+    0.12 / 0.01  ==  12.0                    <- exactly twelve lots
+    0.12 % 0.01  ==  0.009999999999999993    <- oracle: NOT a multiple
+    FLOAT_TOLERANCE == 1e-9                  <- so the check FAILS
+```
+
+**J2-1 initially failed class 2 on a correctly-rounded quantity.** Shipping
+that would have recorded a FALSE FAIL against Apex, and this estate already
+holds that *"a false FAIL is as corrosive as a false PASS and, at Class 1,
+considerably more expensive."*
+
+**The check was not touched.** `family_hjk.py` is byte-pinned and R3 forbids
+changing a check in the same act as a build. Instead the scenario declares a
+**0.25** lot, which is binary-exact, so the oracle can verify Apex's real
+rounding rather than tripping on its own arithmetic. The lot size is a
+scenario-declared venue fact on the ruled `venue_minimum` class, so choosing
+one the check can evaluate is a fixture choice, not a check change.
+
+**And the mechanism is proven NOT to be scoped to that choice.**
+`test_apex_rounds_correctly_at_a_lot_size_the_oracle_cannot_verify` drives the
+same stage at the realistic 0.01 increment, asserts the answer is 0.12 and
+exactly twelve lots, and **pins the oracle's rejection of it** — so the defect
+has a stated starting point against which a repair can be verified.
+
+**Recorded as a disclosed oracle defect, queued for the §46.3 repair route.**
+Not fixed here, and not silently avoided.
+
+### WHAT WAS BUILT
+
+`runtime/sizing.py` — **`runtime/`, not `execution/`**, on R-PS-2's line:
+`execution/` prices or transmits an order that already exists; sizing decides
+whether and how much, and its refusal is a decision Apex takes. Every other
+decision-path stage lives in `runtime/`.
+
+- `round_to_increment` — **always DOWN.** A position sized to sit inside a
+  limit and then rounded up is outside it, and the limit was checked against a
+  number that never traded. `j2_1_oracle`'s class-1 limb says exactly this.
+- `TradingHalt`-style refusals: `ROUNDED_TO_ZERO` and `BELOW_VENUE_MINIMUM`.
+  **The position is SKIPPED, never inflated to the minimum** — taking the
+  minimum because it is the smallest available means holding more than the
+  sizing rule permits, and the rule exists to prevent that.
+- `FxRate` requires its `as_of` **at construction**, so an untimestamped rate
+  cannot exist to be recorded. `j2_3_oracle` fails class 3 on exactly that.
+
+**No venue-increment registry was built** (ruled). Increments arrive on the
+market event until measured data exists; a `cost_registry`-shaped one would
+stand beside ISUS's interim schedule as a second unmeasured registry.
+
+### R-002, AND WHY ONLY ONE OF THREE IS A DUPLICATE
+
+- **`LiveBot.quantity`** — the real overlap. Documented as the paper-trading
+  override it is; **not changed** (ruled), because that touches the live order
+  path. The two cannot disagree today: `LiveBot` does not consult the stage
+  and the stage does not write to `LiveBot`.
+- **`order_size_gbp=1000.0`** in `_pipeline_eval` — harness-side, hardcoded,
+  untouched. Read only when `traded` is True, which #54 prevents.
+- **`candidate_values.quantity`** — a **naming collision, not a duplicate**:
+  there it is the *named observable being resolved*, a string key like
+  `"close"`. Documented at the sizing module's head so a grep lands on the
+  distinction. The `HALT` lesson applied a third time.
+
+### **J2-3: BLOCKED, AND NOT ON A DEAD FIELD**
+
+`fx_rate` and `fx_rate_asof` are produced as of this act. J2-3 is blocked on
+an **order** — `if e.fx_rate is None or e.order_size_gbp <= 0: continue` — and
+Apex places none. With the mechanism built, the first disjunct is now False
+and the second True on every evaluation, so the oracle would `continue` past
+all of them. **Scoring it would have been the ninth vacuous pass.** The FX
+resolution, its as-of and the staleness bound are built and waiting.
+
+### R3 SURPLUS — THREE, EACH WITH A BASIS
+
+1. **Sizing provenance** (`SIZING-FIXED-QTY-1@kraken/increments-v1`) on
+   `ExposureCap`'s precedent. No J2 oracle asks which rule sized a position.
+2. **Increment versioning** on §29's supersession posture — a venue that
+   changes its lot size has not made every prior rounding wrong.
+3. **FX staleness bound**, one day, *chosen a priori* on §29's bitemporal
+   posture. **PROVISIONAL and UNMEASURED.** `j2_3_oracle` asks only that the
+   timestamp *match*; a bound is what would actually prevent the error rather
+   than detect it afterwards.
+
+### CEREMONY
+
+**All 100 pre-existing verdicts compared verbatim at four points** — after
+`pipeline.py`, after the `apex_harness.py` mapping, at registration, and at
+close. **MOVED: 0 at every one.** Governance 1.0, sharia 1.0, determinism 1.0,
+class-1 none.
+
+Five negative controls, one per limb. **One correction during the build**: the
+class-1 control first used `raw + lot_size`, which is not a lot multiple and
+tripped the class-2 limb — so it proved the *wrong* limb live. Rounding up to
+the next whole lot isolates it.
+
+Mapping ratio **31 → 35 of 97**; the four fields left the corpus-dead list by
+becoming produced, which is the deliverable rather than an allow-list entry.
+
+The decline-staleness guard fired an **eleventh** time on `runtime/sizing.py`;
+re-read performed, no other decline rests on the absence of a sizing
+computation, fingerprint updated.
+
+Pins moved with the route stated: scored 100 → 103, M11 66 → 69, substantive
+66 → 69, NOT_INJECTABLE 56 → 53, backlog **56 → 52** (three by being scored,
+one by being classified).
+
+Byte-pinned oracle files and `family_hjk.py` untouched.
+
+### THE ARITHMETIC
+
+**103 nominal, 46.82 effective, floor 80 — shortfall 33.18**, down from 34.55.
+**J2 closed 1.37 points.**
+
+The gate still fails on E2-3/E2-4 and on the coverage floor. The last four
+acts moved the count 106 → 101 → 100 → 103: two down, one up, and **the two
+downward moves were the more valuable ones**, because they removed claims that
+were never true. This one is worth having for the mechanism — Apex can now
+compute a size — and the 1.37 points are a by-product, not the point.
+
+### WHAT THIS ENTRY DOES NOT DO
+
+- Does not repair `j2_1_oracle`'s float-fragile modulo test — disclosed and
+  queued for §46.3.
+- Does not change `LiveBot` to consume the sizing stage (ruled out of scope).
+- Does not build a venue-increment registry (ruled).
+- Does not score J2-3, and does not measure the FX staleness bound.
+
+Status: **M14 BLOCKED, unchanged** — coverage, ground truth, Sharia authority.

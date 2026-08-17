@@ -151,6 +151,21 @@ def surface() -> tuple:
 #:     capability landed; the questions it will answer are being
 #:     rewritten. Recorded here so a later reader does not read the
 #:     unchanged decline counts as an oversight.
+#: RE-VERIFIED AN ELEVENTH TIME 2026-08-14, on the arrival of
+#: `runtime/sizing.py` (J2's lot rounding, venue minimum and FX-at-decision).
+#:
+#:   * **Scanned all classifications for text bearing on sizing, quantity,
+#:     lot, increment, rounding, minimum or FX: the hits are J2's own**, which
+#:     are the scenarios this module was built for and which are registered in
+#:     this same act. No OTHER decline rests on the absence of a sizing
+#:     computation.
+#:   * C3's `absent_symbol` is still the only one declared, still absent.
+#:   * **Harvest is J2-1, J2-2 and J2-4, in flight in this build** — registered
+#:     at step 7, re-scored at step 8. **J2-3 is NOT harvested**: its oracle
+#:     gates entirely on `order_size_gbp > 0` and Apex places no order, so
+#:     scoring it on the new mechanism would produce the ninth vacuous pass.
+#:     It is routed BLOCKED with an order path (#54) as its unblocker, and the
+#:     FX mechanism is built and waiting.
 VERIFIED_ON = "2026-08-14"
 VERIFIED_SURFACE = (
     "execution/cost_model.py",
@@ -207,6 +222,7 @@ VERIFIED_SURFACE = (
     "runtime/regime_recorder.py",
     "runtime/restart_recovery.py",
     "runtime/session_calendar.py",
+    "runtime/sizing.py",
     "runtime/source_health.py",
     "runtime/spread_monitor.py",
     "runtime/trade_lifecycle.py",
