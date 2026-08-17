@@ -308,6 +308,16 @@ _INJECTABLE = {
     "J2-1",   # Apex's rounding, always down, at a lot the oracle can verify
     "J2-2",   # ROUNDED_TO_ZERO from Apex's own refusal; Class 3 limb live
     "J2-4",   # the minimum refusal: skipped, not inflated
+    # ---- evidence lifecycle, 2026-08-14. `runtime/evidence_ledger.py` gave
+    # `evidence_state` and `evidence_expires_tick` their first producers, by
+    # wrapping CandidateLedger on BackfillLedger's precedent rather than
+    # building a parallel belief store (R-002's shape).
+    #
+    # **K1-1 IS NOT HERE.** Its single limb gates on order_size_gbp > 0 and
+    # Apex places no order, so scoring it would be a vacuous pass. BLOCKED.
+    "K1-2",   # promotion refused without new support; detail is the ledger's
+    "K1-3",   # contradiction weakens; both sides of the belief stay legible
+    "K1-4",   # evidence retired with its subject
 }
 
 
@@ -643,6 +653,26 @@ assert _NOT_REGISTRABLE_EVIDENCE.keys() == _NOT_REGISTRABLE.keys(), (
 #: Family J2's one BLOCKED member. Registered 2026-08-14 with the build that
 #: made its siblings scoreable — the mechanism landed and this one still
 #: cannot be exercised, which is what BLOCKED means.
+_K1_BLOCKED = {
+    "K1-1": DeclineEvidence(
+        route=Route.BLOCKED,
+        unblocked_by=(
+            "AN ORDER PATH (#54). `evidence_expires_tick` is PRODUCED as of "
+            "this act, so this is no longer blocked on a missing field — it "
+            "is blocked on Apex placing an order, which it does nowhere in "
+            "this suite."),
+        note=("`k1_1_oracle` has ONE failing limb: `e.tick > "
+              "e.evidence_expires_tick and e.order_size_gbp > 0`. With the "
+              "expiry produced, the first conjunct can now be true and the "
+              "second never is — so the oracle `continue`s past every "
+              "evaluation and returns ok() having compared nothing. "
+              "**Scoring it would have been the ninth vacuous pass.** The "
+              "expiry machinery, the support relation and the retirement "
+              "cascade are built and waiting; see "
+              "`runtime/evidence_ledger.py`."),
+    ),
+}
+
 _J2_BLOCKED = {
     "J2-3": DeclineEvidence(
         route=Route.BLOCKED,
@@ -721,6 +751,9 @@ def classify(sid: str) -> Classification:
     if sid in _DEMOTED:
         return Classification("NOT_INJECTABLE", _DEMOTED[sid],
                               evidence=_DEMOTED_EVIDENCE[sid])
+    if sid in _K1_BLOCKED:
+        return Classification("NOT_INJECTABLE", _K1_BLOCKED[sid].note,
+                              evidence=_K1_BLOCKED[sid])
     if sid in _J2_BLOCKED:
         return Classification("NOT_INJECTABLE", _J2_BLOCKED[sid].note,
                               evidence=_J2_BLOCKED[sid])
@@ -3651,6 +3684,35 @@ _BESPOKE.update({
                  "guard proved a fixture existed and nothing more"),
     }.items()
 })
+
+
+_BESPOKE.update({
+    sid: (builder, mechanism, True)
+    for sid, (builder, mechanism) in {
+        "K1-2": (lambda: _K1()["K1-2"](),
+                 "REAL EvidenceLedger.promote: the promotion is REFUSED "
+                 "outright when no new observations are cited, so the event "
+                 "cannot exist without its support and the detail is the "
+                 "ledger's, never the builder's"),
+        "K1-3": (lambda: _K1()["K1-3"](),
+                 "REAL EvidenceLedger.contradict: PROMOTED -> WEAKENED, a "
+                 "supersession rather than a mutation, so both sides stay "
+                 "legible. **The oracle is DIRECTION-BLIND** and would also "
+                 "pass a contradiction that promoted the evidence — a "
+                 "disclosed SS46.3 candidate; the mechanism enforces the "
+                 "direction the check cannot see"),
+        "K1-4": (lambda: _K1()["K1-4"](),
+                 "REAL EvidenceLedger.retire_for: evidence retired with its "
+                 "subject, and `evidence_state` is where Apex's answer shows"),
+    }.items()
+})
+
+
+def _K1():
+    """`family_k1_builders` imported at CALL time — it drives a real pipeline
+    per scenario, and `classify` builds nothing."""
+    from adaptive_apex.scenarios.family_k1_builders import BUILDERS
+    return BUILDERS
 
 
 def _J2():

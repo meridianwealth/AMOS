@@ -442,6 +442,16 @@ def _pipeline_eval(r: RunRecord, tick: int, *, pipeline=None, instrument=None,
         # nothing" — and the distinction is load-bearing, because
         # `j2_2_oracle` treats a rounded quantity of ZERO as a refusal to
         # report, while `None` makes it `continue`.
+        # Family K1, 2026-08-14. **TWO MORE FIELDS OFF THE CORPUS-DEAD LIST.**
+        # Both come from `EvidenceLedger`'s current version for the
+        # instrument — never stamped here.
+        #
+        # `None` means NO EVIDENCE WAS RECORDED, not that the belief is
+        # inactive. `k1_4_oracle` tests `evidence_state == "ACTIVE"`, so
+        # mapping an unobserved belief to a definite state would hand it a
+        # fabricated one — `source_available`'s distinction exactly.
+        evidence_state=result.evidence_state,
+        evidence_expires_tick=result.evidence_expires_tick,
         lot_size=result.lot_size,
         rounded_qty=result.rounded_qty,
         fx_rate=result.fx_rate,

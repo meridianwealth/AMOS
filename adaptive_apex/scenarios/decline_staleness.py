@@ -166,6 +166,22 @@ def surface() -> tuple:
 #:     scoring it on the new mechanism would produce the ninth vacuous pass.
 #:     It is routed BLOCKED with an order path (#54) as its unblocker, and the
 #:     FX mechanism is built and waiting.
+#: RE-VERIFIED A TWELFTH TIME 2026-08-14, on the arrival of
+#: `runtime/evidence_ledger.py` (K1's belief lifecycle).
+#:
+#:   * **Scanned all classifications for text bearing on evidence, belief,
+#:     support, promotion, contradiction, expiry or retirement: the hits are
+#:     K1's own**, registered in this same act. No OTHER decline rests on the
+#:     absence of an evidence lifecycle.
+#:   * **`evidence/evidence_recorder.py` is NOT this module's ancestor and no
+#:     decline was ever written against it.** It is a trade audit log
+#:     (CANDIDATE_DECISION / TRADE_OPENED / TRADE_CLOSED), write-only, and the
+#:     false-friend finding is recorded rather than left for the next reader.
+#:   * C3's `absent_symbol` is still the only one declared, still absent.
+#:   * **Harvest is K1-2, K1-3 and K1-4, in flight in this build.** **K1-1 is
+#:     NOT harvested**: its single limb gates on `order_size_gbp > 0` and Apex
+#:     places no order, so scoring it would produce the ninth vacuous pass. It
+#:     is routed BLOCKED with an order path (#54) as its unblocker.
 VERIFIED_ON = "2026-08-14"
 VERIFIED_SURFACE = (
     "execution/cost_model.py",
@@ -189,6 +205,7 @@ VERIFIED_SURFACE = (
     "runtime/cost_divergence.py",
     "runtime/data_integrity.py",
     "runtime/economics.py",
+    "runtime/evidence_ledger.py",
     "runtime/execution_probe.py",
     "runtime/execution_quality.py",
     "runtime/execution_token.py",

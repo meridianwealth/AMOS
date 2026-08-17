@@ -382,13 +382,22 @@ def test_the_unclassified_backlog_only_falls():
     its unblocker rather than left in the fall-through.
 
     *Provenance: derived from data — counted by importing `classify`,
+    2026-08-14.*
+
+    **RE-PINNED 52 -> 48 on 2026-08-14** (family K1), by the same two routes
+    as J2: K1-2, K1-3 and K1-4 by being SCORED once
+    `runtime/evidence_ledger.py` produced the fields their oracles read, and
+    K1-1 by being CLASSIFIED — routed BLOCKED with an order path (#54) as its
+    unblocker rather than left in the fall-through.
+
+    *Provenance: derived from data — counted by importing `classify`,
     2026-08-14.*"""
     unclassified = [sid for sid, ev in _declines() if not ev.is_classified]
-    assert len(unclassified) <= 52, (
-        f"the unclassified backlog ROSE to {len(unclassified)} from 52. A "
+    assert len(unclassified) <= 48, (
+        f"the unclassified backlog ROSE to {len(unclassified)} from 48. A "
         "decline that once carried a route has lost it, or a new decline was "
         "added unclassified:\n  " + "\n  ".join(sorted(unclassified)))
-    if len(unclassified) < 52:
+    if len(unclassified) < 48:
         pytest.fail(
             f"the backlog fell to {len(unclassified)} — good, if each one was "
             "filled in rather than reclassified. Re-pin this test at the new "

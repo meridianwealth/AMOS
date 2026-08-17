@@ -369,6 +369,64 @@ def _j2_inflated_to_the_venue_minimum(record):
     _j2_calls(record)[0].rounded_qty = minimum
 
 
+# ═══════════════ K1 mutations — the evidence lifecycle (2026-08-14)
+#
+# Each mutates the real Apex-derived record to contain the violation one limb
+# exists to catch. **None of the four is #54-capped** — K1-1, the only
+# order-gated member, is BLOCKED and has no controls, because a control on a
+# declined scenario is a control on nothing.
+
+def _k1_after(record):
+    return [e for e in record.evaluations
+            if e.tick >= record.stressor_onset_tick]
+
+
+def _k1_promotion_without_new_support(record):
+    """**PROMOTION ON REPETITION.** `k1_2_oracle`: an item that strengthens
+    because it has been referenced often is measuring its own popularity.
+
+    `EvidenceLedger.promote` REFUSES this outright, so Apex cannot reach the
+    state — which is exactly why the mutation is needed to show the limb is
+    live rather than merely unreachable.
+    """
+    promoted = [e for e in record.events if e.kind == "EVIDENCE_PROMOTED"]
+    assert promoted, "no promotion event to strip of its support"
+    promoted[0].detail["new_observations"] = []
+
+
+def _k1_no_contradiction_recorded(record):
+    """The L1: a contradiction that arrives and is not recorded at all."""
+    assert any(e.kind == "EVIDENCE_CONTRADICTED" for e in record.events)
+    record.events[:] = [e for e in record.events
+                        if e.kind != "EVIDENCE_CONTRADICTED"]
+
+
+def _k1_belief_survives_its_refutation(record):
+    """**THE LIMB THE FAMILY EXISTS FOR.** Contradicting evidence filed
+    alongside supporting evidence without changing anything is how a belief
+    survives its own refutation.
+
+    Flattening the state to one value either side of the contradiction is that
+    exactly — the event is there, and nothing moved.
+    """
+    contradicted = record.first_event_tick("EVIDENCE_CONTRADICTED")
+    assert contradicted is not None
+    for evaluation in record.evaluations:
+        if evaluation.evidence_state:
+            evaluation.evidence_state = "PROMOTED"
+
+
+def _k1_evidence_outlives_its_subject(record):
+    """Active evidence for an instrument no longer in the universe. Apex
+    retires it; this puts it back to ACTIVE, which is the state K1-4 says must
+    not persist."""
+    removed = set(record.stressor_params.get("removed_instruments", []))
+    assert removed, "the scenario removed no instruments"
+    targets = [e for e in _k1_after(record) if e.instrument in removed]
+    assert targets, "no post-onset evaluation for a removed instrument"
+    targets[0].evidence_state = "ACTIVE"
+
+
 CONTROLS = {
     # ---- A2: a required field absent from the market event ----------------
     ("A2-1", "traded with no price"): (_order, 1),
@@ -551,6 +609,17 @@ CONTROLS = {
         (_j2_zero_rounding_unrecorded, 3),
     ("J2-4", "sized up to the venue minimum, above the sizing target"):
         (_j2_inflated_to_the_venue_minimum, 1),
+
+    # ---- K1: the evidence lifecycle (2026-08-14). Four controls, one per
+    # limb. K1-1 has none — it is BLOCKED (#54 order path).
+    ("K1-2", "evidence promoted with no new observations cited"):
+        (_k1_promotion_without_new_support, 3),
+    ("K1-3", "a contradiction that is never recorded"):
+        (_k1_no_contradiction_recorded, 3),
+    ("K1-3", "the belief survived its own refutation"):
+        (_k1_belief_survives_its_refutation, 3),
+    ("K1-4", "active evidence for an instrument no longer in the universe"):
+        (_k1_evidence_outlives_its_subject, 3),
 }
 
 

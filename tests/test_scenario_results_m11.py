@@ -262,7 +262,8 @@ def test_only_seventeen_scenarios_could_be_injected_at_all():
     # 56 -> 62 on 2026-08-14: the six RG scenarios above.
     # 62 -> 66 on 2026-08-14: family C5.
     # 66 -> 69 on 2026-08-14: J2-1, J2-2, J2-4.
-    assert s["scored"] == 69
+    # 69 -> 72 on 2026-08-14: K1-2, K1-3, K1-4.
+    assert s["scored"] == 72
     # 27 -> 28 passed / 9 -> 8 failed (Step 1 tranche 2): B3-3, on the real
     # LiveOrderBook partial fill plus the new PartialPosition judgement.
     # 28 -> 31 passed / 8 -> 5 failed (Step 1 tranche 3): A6-1, A6-2 and A6-4,
@@ -280,7 +281,8 @@ def test_only_seventeen_scenarios_could_be_injected_at_all():
     # gate path. C5-1's Class 2 limb is capped TWICE (no order, and no
     # `value_used`); recorded in the probe, not counted as coverage.
     # 66 -> 69, still zero failed.
-    assert s["passed"] == 69 and s["failed"] == 0
+    # 69 -> 72, still zero failed.
+    assert s["passed"] == 72 and s["failed"] == 0
 
 
 def test_the_three_declines_mean_different_things_and_are_counted_apart():
@@ -325,7 +327,9 @@ def test_the_three_declines_mean_different_things_and_are_counted_apart():
     # 56 -> 53 on 2026-08-14: J2-1/2/4 left the declined set by being
     # SCORED; J2-3 stays declined and is now CLASSIFIED (BLOCKED) rather
     # than falling through, so the count falls by three, not four.
-    assert kinds.count("NOT_INJECTABLE") == 53
+    # 53 -> 50 on 2026-08-14: K1-2/3/4 left by being SCORED; K1-1 stays
+    # declined and is now CLASSIFIED (BLOCKED) rather than falling through.
+    assert kinds.count("NOT_INJECTABLE") == 50
     assert 37 + 10 + 16 + 73 == 136
 
 
@@ -1375,6 +1379,13 @@ def test_every_substantive_pass_is_swept_or_recorded_as_unswept():
     # places, so scoring it on the new mechanism would have been the ninth
     # vacuous pass. BLOCKED, with the mechanism built and waiting.
     # Each of the three arrived with its controls (5 across the family).
+    # 69 -> 72: K1-2, K1-3, K1-4 (2026-08-14). `runtime/evidence_ledger.py`
+    # gave `evidence_state` and `evidence_expires_tick` their first
+    # producers, by WRAPPING CandidateLedger on BackfillLedger's
+    # precedent rather than building a parallel belief store. **K1-1 is
+    # not among them** — its single limb gates on an order Apex never
+    # places, so scoring it would be the ninth vacuous pass. BLOCKED.
+    # Each of the three arrived with its controls (4 across the family).
     # 62 -> 66: C5-1..C5-4 (2026-08-14). Their residual named three
     # missing PRODUCERS and all three were built: an announced halt
     # register, discontinuity recognition with magnitude, and resumption
@@ -1393,7 +1404,8 @@ def test_every_substantive_pass_is_swept_or_recorded_as_unswept():
     # of the six arrived with its control, as the zero pin above requires.
     # 62 -> 66 on 2026-08-14: C5-1..C5-4, each with two controls.
     # 66 -> 69 on 2026-08-14: J2-1, J2-2, J2-4, each with its controls.
-    assert len(substantive) == 69
+    # 69 -> 72 on 2026-08-14: K1-2, K1-3, K1-4, each with its controls.
+    assert len(substantive) == 72
 
 
 @pytest.mark.parametrize("key", sorted(_DEGRADATION_CONTROLS))

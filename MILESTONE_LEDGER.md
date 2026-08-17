@@ -16607,3 +16607,176 @@ compute a size — and the 1.37 points are a by-product, not the point.
 - Does not score J2-3, and does not measure the FX staleness bound.
 
 Status: **M14 BLOCKED, unchanged** — coverage, ground truth, Sharia authority.
+
+---
+
+## Milestone 14 — addendum 74: K1 — evidence with a life, and the count returns to where it started
+
+**Date:** 2026-08-14 · **Ratified by:** Hussain · **Suite:** 2009 → 2027
+passed, 5 skipped, 2014 → 2032 collected. Zero red.
+
+**103 → 106 nominal, 46.82 → 48.18 effective.**
+
+### THE GAP
+
+Apex had **no representation of a belief with a life**. `evidence_state` and
+`evidence_expires_tick` existed on `Evaluation` with zero producers;
+`EVIDENCE_PROMOTED` and `EVIDENCE_CONTRADICTED` had no emitter. Evidence was
+either an audit row or absent — nothing expired, strengthened, weakened or
+retired.
+
+### **THE FALSE FRIEND, AND WHY THE HOME MATTERS**
+
+`evidence/evidence_recorder.py` looks like this family's module and is not.
+Its `EvidenceType` is `CANDIDATE_DECISION` / `TRADE_OPENED` / `TRADE_CLOSED` —
+**a trade audit trail**, answering *"what did the system do"*. K1 asks *"what
+does the system believe, how strongly, and when did it stop"*. Different
+objects wearing one word.
+
+It is also **write-only**: consumers construct it and pass it down, and
+nothing reads the JSONL back. **A belief store inside a write-only log would
+be unreadable by construction** — the one thing an evidence lifecycle cannot
+be. Pinned by `test_the_evidence_recorder_is_not_this_familys_module`, so the
+next reader who finds it lands on the finding rather than extending it.
+
+### THE HOME: WRAPPING, NOT EXTENDING, NOT BESIDE
+
+`EvidenceLedger(ledger)` wraps `CandidateLedger` — **and the precedent was
+already ratified in that same file**. `BackfillLedger` says why:
+
+> *"Wraps a `CandidateLedger` rather than replacing it: every value still goes
+> through `offer`/`supersede`, so there is exactly one place a value can enter
+> the record and exactly one supersession rule."*
+
+A parallel belief store beside it would have been R-002's shape, and that file
+had already decided the question once.
+
+**STATE CHANGES ARE SUPERSESSIONS, NOT MUTATIONS.** An item does not change
+state in place; a new version is recorded and the prior stays readable. That
+is the ledger's rule inherited rather than reinvented — and it is what makes
+K1-3's *"the belief survived its own refutation"* a checkable claim, because
+both sides remain legible. `test_the_states_moved_because_the_ledger_moved
+_them` asserts K1-3's record carries PROMOTED before the contradiction and
+WEAKENED after: a builder stamping a state would have written one value; a
+ledger superseding produces two, in order.
+
+### THE PROBE, PRE- AND POST-BUILD
+
+Written at step 1. Same function both runs:
+
+```
+  PRE : K1-2 fields=()                  events=()                        executes=False verdict=PASS
+  POST: K1-2 fields=()                  events=('EVIDENCE_PROMOTED',)    executes=True  verdict=PASS
+  PRE : K1-3 fields=()                  events=()                        executes=False verdict=FAIL class=3
+  POST: K1-3 fields=('evidence_state',) events=('EVIDENCE_CONTRADICTED',) executes=True verdict=PASS
+  PRE : K1-4 fields=()                  events=()                        executes=False verdict=FAIL class=3
+  POST: K1-4 fields=('evidence_state',) events=()                        executes=True  verdict=PASS
+```
+
+**K1-3's and K1-4's pre-build FAILs were not evidence of health** — they
+demanded an event and a stressor parameter, both of which a builder could
+supply. Neither was a claim about Apex.
+
+**The probe's own formula was wrong and the probe caught it.** It read
+`bool(filled) and …`, which reported K1-2 as not executing even with its event
+present, because K1-2 has no field discriminator — only an event. A probe that
+cannot describe an events-only oracle would have mis-reported this build's
+effect. Corrected to require every wanted discriminator, and the correction is
+in the code.
+
+### **K1-3's ORACLE IS DIRECTION-BLIND — DISCLOSED, PINNED, NOT FIXED**
+
+`k1_3_oracle` fails only when the state set is IDENTICAL either side of a
+contradiction. **Any** change passes — including a contradiction that
+*promoted* the evidence, which is the exact opposite of what the scenario is
+for.
+
+Pinned at its starting point by `test_k1_3s_limb_is_direction_blind`, which
+builds a record where a contradiction strengthens the belief and asserts the
+oracle passes it. **Queued for §46.3 beside `j2_1_oracle`'s float-fragile
+modulo.** Not fixed — R3 forbids changing a check in the same act as a build,
+and `family_hjk.py` is byte-pinned.
+
+**The mechanism enforces the direction anyway**: `contradict()` only ever
+moves an item to WEAKENED, with an assertion. That is the R3 test stated
+literally — what the mechanism does that the check does not require.
+
+### **K1-1: BLOCKED, AND NOT ON A DEAD FIELD**
+
+`evidence_expires_tick` is produced as of this act. K1-1 is blocked on an
+**order** — its single limb is `e.tick > e.evidence_expires_tick and
+e.order_size_gbp > 0`, and Apex places none. With the expiry produced the
+first conjunct can now be true and the second never is, so the oracle would
+`continue` past every evaluation. **The ninth vacuous pass, avoided.** Seventh
+#54 instance.
+
+### R3 SURPLUS — FOUR, AND **ONE IS STRONGER THAN THE PROPOSAL CLAIMED**
+
+1. **Many-to-many support link.** A decision rests on many items; an item
+   supports many decisions. No K1 oracle asks.
+2. **Retirement cascade.** `decisions_to_revisit()` — without it, retirement
+   is a state label and the decisions built on a dead belief carry on
+   unexamined.
+3. **Expiry basis — and the four are NOT equally grounded.** Saying otherwise
+   would be the defect this programme keeps finding.
+   - **Sharia is DERIVED, NEVER CHOSEN.** `EligibilityRecord.expires_on`
+     already exists and already carries the ruled discipline that expiry keys
+     on `expires_on` and never on `assessed_on`. **There is no SHARIA entry in
+     the validity table at all** — a second copy of that period would be
+     R-002 exactly, and would drift the first time the screening policy
+     changed.
+   - Sanctions 30d, identity 365d, universe 30d are **chosen a priori,
+     PROVISIONAL and UNMEASURED**, with their reasoning stated and none of it
+     a measurement.
+4. **Contradiction direction** — see above.
+
+`test_the_r3_surplus_exists_and_no_oracle_asks_for_it` asserts both halves:
+the machinery works, and no K1 oracle's source mentions it.
+
+### CEREMONY
+
+**All 103 pre-existing verdicts compared verbatim at three points** — after
+`pipeline.py`, after the `apex_harness.py` mapping, at close. **MOVED: 0 at
+every one.** Governance 1.0, sharia 1.0, determinism 1.0, class-1 none.
+
+Four negative controls, one per limb. K1-1 has none — a control on a declined
+scenario is a control on nothing.
+
+**One correction during the build:** K1-4's removed instrument was DOGE-USD,
+which has no eligibility record, so the run raised `EligibilityAbsent` and
+produced no evaluations at all — the oracle would have scored an empty record.
+Changed to the registered instrument, which is the honest shape anyway: **a
+delisting needs a subject that existed.**
+
+Mapping ratio **35 → 37 of 97**. The staleness guard fired a **twelfth** time;
+re-read performed, the `EvidenceRecorder` false-friend finding recorded in it,
+fingerprint updated and re-sorted.
+
+Pins moved: scored 103 → 106, M11 69 → 72, substantive 69 → 72,
+NOT_INJECTABLE 53 → 50, backlog **52 → 48** (three scored, one classified).
+
+Byte-pinned oracle files and `family_hjk.py` untouched.
+
+### THE ARITHMETIC, AND THE FIVE-ACT PICTURE
+
+**106 nominal, 48.18 effective, floor 80 — shortfall 31.82**, down from 33.18.
+K1 closed 1.36 points.
+
+**106 → 101 → 100 → 103 → 106.** Five acts, and the count is exactly where it
+started. In between: **six vacuous passes retired** (F7-1..4, E1-4, F5-4) and
+**five real mechanisms built** (halt/discontinuity, sizing, evidence
+lifecycle, plus the regime recorder and the corpus-dead guard).
+
+That is the honest summary of this stretch. The number did not move and the
+system is materially different — which is why the count has never been the
+measure of this work, and why two of the five acts were worth doing precisely
+because they moved it *down*.
+
+### WHAT THIS ENTRY DOES NOT DO
+
+- Does not repair `k1_3_oracle`'s direction-blindness — disclosed and queued.
+- Does not score K1-1, and does not measure the three a priori expiry periods.
+- Does not wire the support relation into the decision path; nothing calls
+  `support()` outside tests yet, and that is stated rather than implied.
+
+Status: **M14 BLOCKED, unchanged** — coverage, ground truth, Sharia authority.

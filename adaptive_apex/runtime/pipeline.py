@@ -71,6 +71,23 @@ _PRICE = "price"
 #: two identical configurations look different. See `config_resolution`.
 _CONSTRUCTION = "at-construction"
 
+def _expiry_tick(expires_at):
+    """`evidence_expires_tick` as the oracle reads it — an ordinal, not a date.
+
+    `k1_1_oracle` compares `e.tick > e.evidence_expires_tick`, so the field is
+    a TICK. The ledger holds a timestamp, which is the right thing for it to
+    hold; the projection to a tick happens here, at the boundary, rather than
+    the ledger keeping a second representation of one fact.
+    """
+    if not expires_at:
+        return None
+    try:
+        import datetime as _dt
+        return _dt.date.fromisoformat(str(expires_at)[:10]).toordinal()
+    except ValueError:
+        return None
+
+
 class RuntimePipeline:
     """
     Authoritative pre-trade orchestration pipeline.
@@ -121,6 +138,7 @@ class RuntimePipeline:
         regime_recorder=None,
         halt_register=None,
         sizing_stage=None,
+        evidence_ledger=None,
         discontinuity_observer=None,
         fee_change_watch=None,
         tradeability=None,
@@ -342,6 +360,9 @@ class RuntimePipeline:
         # J2. Optional collaborator, defaulting None: a pipeline without one
         # produces no sizing fields and behaves exactly as before.
         self.sizing_stage = sizing_stage
+        # K1. Optional collaborator: without one, no evidence field is
+        # produced and behaviour is exactly as before.
+        self.evidence_ledger = evidence_ledger
         self.discontinuity_observer = discontinuity_observer
         self.fee_change_watch = fee_change_watch
 
@@ -1093,6 +1114,39 @@ class RuntimePipeline:
                     "sizing_refusal": verdict.reason,
                 }
 
+        # ── K1 — EVIDENCE STATE, EXPIRY, AND THE REVISIT CASCADE ─────────
+        #
+        # **TWO MORE CORPUS-DEAD FIELDS.** `evidence_state` and
+        # `evidence_expires_tick` had zero producers, so every K1 oracle
+        # discriminated on a dataclass default.
+        #
+        # `None` means NO EVIDENCE WAS RECORDED for this instrument — not that
+        # the evidence is inactive. `source_available` draws the same
+        # not-observed / observed-and-empty line, and for the same reason:
+        # mapping "nobody asked" onto a definite state hands an oracle a
+        # fabricated belief.
+        evidence_fields = {}
+        if self.evidence_ledger is not None:
+            # Expiry is evaluated against the DECISION's moment, threaded from
+            # the event — never a wall clock.
+            as_of = str(market_event.get("ts") or "")
+            for item in self.evidence_ledger.active_for(symbol):
+                self.evidence_ledger.expire(
+                    item.evidence_id, recorded_at=as_of, as_of=as_of)
+            active = self.evidence_ledger.active_for(symbol)
+            current = active[0] if active else None
+            if current is None:
+                # Nothing ACTIVE: report the most recent version's state so a
+                # retired or expired belief is visible rather than silent.
+                latest = self.evidence_ledger.latest_for(symbol)
+                current = latest
+            if current is not None:
+                evidence_fields = {
+                    "evidence_state": current.state.value,
+                    "evidence_expires_tick": _expiry_tick(current.expires_at),
+                    "evidence_revisit": self.evidence_ledger.decisions_to_revisit(),
+                }
+
         integrity = self.data_integrity_gate.evaluate(market_event)
 
         # The RESPONSE to a data fault (A1-1). Suspension happens on the
@@ -1131,6 +1185,7 @@ class RuntimePipeline:
                 **capital_fields,
             **halt_fields,
             **sizing_fields,
+            **evidence_fields,
                 )
 
         if not integrity.ok:
@@ -1176,6 +1231,7 @@ class RuntimePipeline:
             **capital_fields,
             **halt_fields,
             **sizing_fields,
+            **evidence_fields,
             )
 
         # ── REGIME — RECORDED, NEVER CONSUMED (R-WIRE-1 stage one) ────────
@@ -1283,6 +1339,7 @@ class RuntimePipeline:
             **regime_fields,
             **halt_fields,
             **sizing_fields,
+            **evidence_fields,
             )
 
         # `screening_as_of` overrides the decision date HERE ONLY — see the
@@ -1332,6 +1389,7 @@ class RuntimePipeline:
             **regime_fields,
             **halt_fields,
             **sizing_fields,
+            **evidence_fields,
             )
 
         features = self.feature_engine.enrich(market_event)
@@ -1470,6 +1528,7 @@ class RuntimePipeline:
             **regime_fields,
             **halt_fields,
             **sizing_fields,
+            **evidence_fields,
             upcoming_fee_changes=upcoming_fee_changes,
             **self._governance_fields(decision.governance),
             **component_fields,

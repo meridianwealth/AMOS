@@ -139,6 +139,22 @@ class PipelineResult:
     fx_rate_asof: str | None = None
     sizing_provenance: str | None = None
     sizing_refusal: str | None = None
+    #: **K1 EVIDENCE LIFECYCLE — TWO MORE FIELDS THAT HAD ZERO PRODUCERS.**
+    #:
+    #: `evidence_state` and `evidence_expires_tick` were CORPUS-DEAD until
+    #: `runtime/evidence_ledger.py`. Any K1 scenario scored before it would
+    #: have been the ninth vacuous pass.
+    #:
+    #: They come off `EvidenceLedger`'s current version for the instrument,
+    #: never off a builder. `None` means no evidence was recorded for this
+    #: instrument — NOT that the evidence is inactive, which is the same
+    #: not-observed / observed-and-empty distinction `source_available` draws.
+    evidence_state: str | None = None
+    evidence_expires_tick: int | None = None
+    #: Decisions resting on evidence now terminal. **R3 surplus** — no K1
+    #: oracle asks, and without it retirement is a state label and nothing
+    #: more.
+    evidence_revisit: tuple = ()
     spread_divergence: dict | None = None
     # R-WIRE-1 stage one: the regime call, RECORDED. Nothing in the decision
     # path reads these — `_pipeline_eval` maps the three scalars onto
