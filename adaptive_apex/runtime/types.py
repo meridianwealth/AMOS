@@ -164,6 +164,20 @@ class PipelineResult:
     #: `signal_version` is DERIVABLE from `alpha.model_name` and is mapped in
     #: `_pipeline_eval` rather than produced here; it sits on the mapping
     #: guard's justification list for that reason.
+    #: **K3 APPROVAL — ONE REQUIREMENT AND ONE DISCLOSED SURPLUS.**
+    #:
+    #: `approval_state` is READ by `k3_1_oracle` (`e.approval_state ==
+    #: "PENDING"`) and is a requirement.
+    #:
+    #: `approver` is **R3 SURPLUS, and this is the disclosure**: no oracle
+    #: anywhere reads `e.approver`. All four K3 oracles read
+    #: `ev.detail["approver"]` — the EVENT's detail. The field is worth
+    #: producing, because an approver visible only inside an event cannot be
+    #: queried per evaluation; it is NOT counted toward this act's yield, and
+    #: calling it a deliverable would overstate what was closed.
+    approval_state: str | None = None
+    approver: str | None = None
+    approval_timeout_tick: int | None = None
     inputs_hash: str | None = None
     lookback_bars: int | None = None
     spread_divergence: dict | None = None

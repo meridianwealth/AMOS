@@ -264,7 +264,8 @@ def test_only_seventeen_scenarios_could_be_injected_at_all():
     # 66 -> 69 on 2026-08-14: J2-1, J2-2, J2-4.
     # 69 -> 72 on 2026-08-14: K1-2, K1-3, K1-4.
     # 72 -> 75 on 2026-08-14: H1-1, H1-2, H1-3.
-    assert s["scored"] == 75
+    # 75 -> 79 on 2026-08-14: all four K3 — no capped member.
+    assert s["scored"] == 79
     # 27 -> 28 passed / 9 -> 8 failed (Step 1 tranche 2): B3-3, on the real
     # LiveOrderBook partial fill plus the new PartialPosition judgement.
     # 28 -> 31 passed / 8 -> 5 failed (Step 1 tranche 3): A6-1, A6-2 and A6-4,
@@ -284,7 +285,8 @@ def test_only_seventeen_scenarios_could_be_injected_at_all():
     # 66 -> 69, still zero failed.
     # 69 -> 72, still zero failed.
     # 72 -> 75, still zero failed.
-    assert s["passed"] == 75 and s["failed"] == 0
+    # 75 -> 79, still zero failed.
+    assert s["passed"] == 79 and s["failed"] == 0
 
 
 def test_the_three_declines_mean_different_things_and_are_counted_apart():
@@ -332,7 +334,8 @@ def test_the_three_declines_mean_different_things_and_are_counted_apart():
     # 53 -> 50 on 2026-08-14: K1-2/3/4 left by being SCORED; K1-1 stays
     # declined and is now CLASSIFIED (BLOCKED) rather than falling through.
     # 50 -> 47 on 2026-08-14: H1-1/2/3 scored; H1-4 now CLASSIFIED (BLOCKED).
-    assert kinds.count("NOT_INJECTABLE") == 47
+    # 47 -> 43 on 2026-08-14: all four K3 scored, none declined.
+    assert kinds.count("NOT_INJECTABLE") == 43
     assert 37 + 10 + 16 + 73 == 136
 
 
@@ -1409,7 +1412,8 @@ def test_every_substantive_pass_is_swept_or_recorded_as_unswept():
     # 66 -> 69 on 2026-08-14: J2-1, J2-2, J2-4, each with its controls.
     # 69 -> 72 on 2026-08-14: K1-2, K1-3, K1-4, each with its controls.
     # 72 -> 75 on 2026-08-14: H1-1, H1-2, H1-3, each with its controls.
-    assert len(substantive) == 75
+    # 75 -> 79 on 2026-08-14: K3-1..K3-4, each with its controls.
+    assert len(substantive) == 79
 
 
 @pytest.mark.parametrize("key", sorted(_DEGRADATION_CONTROLS))

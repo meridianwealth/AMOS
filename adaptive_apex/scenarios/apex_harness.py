@@ -478,6 +478,16 @@ def _pipeline_eval(r: RunRecord, tick: int, *, pipeline=None, instrument=None,
         signal_version=(result.alpha.model_name if result.alpha else None),
         inputs_hash=result.inputs_hash or "",
         lookback_bars=result.lookback_bars,
+        # Family K3, 2026-08-14. `approval_state` is `k3_1_oracle`'s
+        # requirement; `approver` is DISCLOSED SURPLUS — no oracle reads the
+        # field, and mapping it is worth doing without counting it as a
+        # deliverable.
+        #
+        # `None` means no approval was ever requested for this instrument —
+        # not that one was refused. Those are different facts and only one
+        # indicts the queue.
+        approval_state=result.approval_state,
+        approver=result.approver,
         evidence_state=result.evidence_state,
         evidence_expires_tick=result.evidence_expires_tick,
         lot_size=result.lot_size,

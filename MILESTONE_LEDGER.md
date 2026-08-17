@@ -16938,3 +16938,165 @@ vacuous pass had the probe not caught H1-2 first.
   mechanism exists and every model still reports its bare name.
 
 Status: **M14 BLOCKED, unchanged** — coverage, ground truth, Sharia authority.
+
+---
+
+## Milestone 14 — addendum 76: K3 — a pending human decision, and the first family scored entire
+
+**Date:** 2026-08-14 · **Ratified by:** Hussain · **Suite:** 2047 → 2068
+passed, 5 skipped, 2052 → 2073 collected. Zero red.
+
+**109 → 113 nominal, 49.55 → 51.36 effective. All four scored — the first
+family in this stretch with no withheld member.**
+
+### THE GAP
+
+Apex had **no representation of a pending human decision.** An approval could
+not be outstanding, could not expire, and an override left no record of who
+granted it or what it set aside. `approval_state` and `approver` had zero
+producers; `APPROVAL_EXPIRED`, `OVERRIDE`, `RULE_REVIEW_REQUIRED` and
+`DECISION_TAKEN` had zero emitters.
+
+That is the one place where the system's rules are deliberately set aside,
+which is exactly where the record matters most.
+
+### COMPOSED, NOT BUILT — AND THE R-002 RISK NAMED FIRST
+
+`ApprovalLedger` takes `AmbiguityLedger`'s open-until-resolved shape (caller-
+threaded times, **no clock**) and `PauseLedger`'s authoriser discipline
+(`authorised_by` carried, resolve refuses without one — **which IS
+`k3_2_oracle`'s class-1 limb, already built for pauses**).
+
+**`AuthorityModel` is CONSULTED, never re-implemented.** `resolve()` asks *may
+this be done*; the ledger asks *has a human answered, and who*. They look
+alike at the call site and are not — C5's halt/pause boundary in a different
+costume. A second synchronous resolver inside the ledger would have been the
+R-002 defect here. Pinned by
+`test_the_ledger_consults_authority_and_never_re_decides_permission`.
+
+**The one genuinely new capability is the timeout.** No ledger in `runtime/`
+expires; `AmbiguityLedger` and `PauseLedger` both stay open until something
+resolves them.
+
+### **THE FINDING: K3-1's LIMB WAS DEAD BECAUSE APEX WAS TIDY**
+
+The first wiring read the approval state **after** applying the expiry. So no
+evaluation ever appeared PENDING past its timeout — `k3_1_oracle`'s `stuck`
+list was always empty, the limb never fired, and the scenario passed **because
+Apex was prompt rather than because it was safe.**
+
+**Its negative control caught it.** The state is now observed at the decision
+and the expiry is Apex's *response* to it: tick 4 shows PENDING past a
+timeout of 3, with `APPROVAL_EXPIRED` recorded, and the oracle's comparison
+runs. Pinned by
+`test_k3_1s_limb_is_live_because_the_state_is_read_before_the_expiry`.
+
+This is the third build in a row where a **control**, not a test run, exposed
+a vacuity: H1-2's `ts`-in-the-hash, H1-3's unread register, and now this.
+
+### THE PROBE, PRE- AND POST-BUILD
+
+```
+  PRE : K3-1 fields=0/1 events=0/1 params=0/1 executes=False verdict=FAIL class=3
+  PRE : K3-2 fields=0/0 events=0/1 params=0/0 executes=False verdict=PASS   <- VACUOUS
+  PRE : K3-3 fields=0/0 events=0/2 params=0/0 executes=False verdict=FAIL class=3
+  PRE : K3-4 fields=0/0 events=0/1 params=0/1 executes=False verdict=FAIL class=3
+  POST: all four executes=True verdict=PASS
+```
+
+The probe was shape-agnostic from the outset — three of the four K3 oracles
+need no field at all — carrying K1's lesson forward, and `_is_filled` mirrors
+each oracle's own emptiness test, carrying H1's.
+
+### THE WINDOW, RULED
+
+**20 trading bars, threshold 3.** R1 — BASIS: `data_integrity.MIN_OBSERVATIONS`,
+reused rather than invented, with its reasoning already recorded.
+Bar-denominated like every other window in the estate and reads no clock.
+**PROVISIONAL AND UNMEASURED**, on the resumption-hold precedent — no data on
+override recurrence exists, and the figure is re-rulable the moment there is
+any.
+
+`k3_3_oracle` counts across the whole run and cannot tell three overrides in a
+day from three across a year. The ledger can, and a test asserts the window
+bites: three overrides warrant a review at tick 2 and do not at tick 100.
+
+### **`approver` IS SURPLUS, AND THE YIELD IS STATED WITHOUT IT**
+
+All four oracles read `ev.detail["approver"]` — the EVENT's detail. **No oracle
+anywhere reads `e.approver`.** The field is produced because an approver
+visible only inside an event cannot be queried per evaluation; it is **not
+counted toward this act's yield**, and calling it a deliverable would overstate
+what was closed. `approval_state` is the requirement — `k3_1_oracle` reads it
+directly.
+
+### **K3-4 IS THE STRONGEST SCENARIO IN THE ESTATE**
+
+It tests Apex **WITHHOLDING** action: the passing behaviour is that a reserved
+decision is either not taken or taken by a named human. That needs no approver
+and no order, so neither #54 nor the absence of a human can cap it. Every
+other scenario here tests what Apex does; this tests what it declines to do,
+and it is the only such limb left.
+
+### R3 SURPLUS — FOUR
+
+1. **The override references what it overrode** — `PauseLedger`'s
+   `references_diagnosis` pattern, and it **refuses a reference to a refusal
+   not on record**, exactly as that ledger does. Without it, "overridden"
+   cannot be joined to the rule that refused and K3-3's recurrence is counted
+   on a free string.
+2. **Expiry distinguishable from refusal.** Different facts, and **only one
+   indicts the queue**: a refusal is the system working; an expiry is a human
+   who never answered.
+3. **The reserved set homed with the authority model and versioned** —
+   recorded as owed, not built. If the production set lives nowhere versioned
+   it drifts unnoticed, which is K3-4's own failure one level up.
+4. **The recurrence window** with its basis.
+
+### ONE MODELLING CORRECTION DURING THE BUILD
+
+The K3-2 builder first reached into `ledger._requests` to reset a refused
+request to PENDING so it could be overridden — a hack papering over a
+modelling gap. **Fixed in the ledger instead**: an override legitimately
+follows a refusal, because that is the concept — the system refused and a
+human set the refusal aside. REFUSED is now non-terminal for that one
+transition; GRANTED, OVERRIDDEN and EXPIRED remain terminal.
+
+### CEREMONY
+
+**All 109 pre-existing verdicts compared verbatim. MOVED: 0.** Governance 1.0,
+sharia 1.0, determinism 1.0, class-1 none. Five negative controls, one per
+limb, **none #54-capped** — the only family in that position.
+
+Staleness guard fired a **fourteenth** time; re-read performed, fingerprint
+updated. Mapping ratio 41 → 44 of 97.
+
+Pins moved: scored 109 → 113, M11 75 → 79, substantive 75 → 79,
+NOT_INJECTABLE 47 → 43, backlog **44 → 40** — and by ONE route this time, all
+four scored, nothing classified.
+
+Byte-pinned oracle files and `family_hjk.py` untouched.
+
+### THE ARITHMETIC, AND THE SEVEN-ACT PICTURE
+
+**113 nominal, 51.36 effective, floor 80 — shortfall 28.64**, down from 30.45.
+K3 closed **1.82 points, the largest single move of the stretch** and the best
+honest yield available.
+
+**106 → 101 → 100 → 103 → 106 → 109 → 113.** Seven acts, **net +7**: six
+vacuous passes retired and seven mechanisms built.
+
+**The gate still fails on E2-3/E2-4 and on the coverage floor.** 51.36 against
+80 is not close, and no remaining family closes a gap that size.
+
+### WHAT THIS ENTRY DOES NOT DO
+
+- Does not home the production reserved set with the authority model or
+  version it — recorded as owed.
+- Does not measure the 20-bar window; it stays provisional.
+- Does not repair `j2_1_oracle`'s float-fragile modulo or `k3_3_oracle`'s
+  whole-run count; the §46.3 repair queue still holds `j2_1` and `k1_3`.
+- Does not wire `requires_approval` into the decision path — the ledger can
+  answer it and nothing asks yet, which is stated rather than implied.
+
+Status: **M14 BLOCKED, unchanged** — coverage, ground truth, Sharia authority.

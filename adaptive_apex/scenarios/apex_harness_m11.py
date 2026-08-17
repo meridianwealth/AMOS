@@ -328,6 +328,17 @@ _INJECTABLE = {
     "H1-1",   # declared window vs registered window
     "H1-2",   # same inputs + version -> same value; no stressor guard
     "H1-3",   # rejection propagation: a conclusion may not outlive evidence
+    # ---- human approval, 2026-08-14. `runtime/approval_ledger.py` composed
+    # AmbiguityLedger's open-until-resolved shape with PauseLedger's
+    # authoriser discipline, consulting AuthorityModel rather than
+    # re-deciding permission. The timeout is the new capability.
+    #
+    # **ALL FOUR ARE HERE.** K3 is the only remaining family with no
+    # order-gated limb, so #54 caps none of them and nothing is withheld.
+    "K3-1",   # an approval nobody answers, and the expiry that ends it
+    "K3-2",   # override with approver and reason, both refused if absent
+    "K3-3",   # windowed recurrence: an override that became a rule
+    "K3-4",   # a reserved decision — Apex WITHHOLDING action
 }
 
 
@@ -3766,6 +3777,39 @@ _BESPOKE.update({
                  "keys on reached_stage"),
     }.items()
 })
+
+
+_BESPOKE.update({
+    sid: (builder, mechanism, True)
+    for sid, (builder, mechanism) in {
+        "K3-1": (lambda: _K3()["K3-1"](),
+                 "REAL ApprovalLedger timeout — **the one genuinely new "
+                 "capability**: no other runtime/ ledger expires. An expiry "
+                 "is a different fact from a refusal and only one indicts "
+                 "the queue. Needs no human at all"),
+        "K3-2": (lambda: _K3()["K3-2"](),
+                 "REAL override: approver and reason REFUSED at the ledger, "
+                 "so the event cannot exist without them. Also references the "
+                 "refusal it set aside (PauseLedger's references_diagnosis "
+                 "pattern) — R3 surplus"),
+        "K3-3": (lambda: _K3()["K3-3"](),
+                 "REAL windowed recurrence: 20 bars, ruled 2026-08-14 on "
+                 "MIN_OBSERVATIONS, PROVISIONAL and unmeasured. The oracle "
+                 "counts across the whole run and cannot tell three overrides "
+                 "in a day from three across a year; the ledger can"),
+        "K3-4": (lambda: _K3()["K3-4"](),
+                 "REAL reserved-decision discipline. **THE STRONGEST IN THE "
+                 "ESTATE**: it tests Apex WITHHOLDING action, so it needs no "
+                 "approver and no order — #54 cannot cap it, and it is the "
+                 "only such limb left"),
+    }.items()
+})
+
+
+def _K3():
+    """`family_k3_builders` imported at CALL time."""
+    from adaptive_apex.scenarios.family_k3_builders import BUILDERS
+    return BUILDERS
 
 
 def _H1():

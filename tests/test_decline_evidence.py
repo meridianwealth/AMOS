@@ -400,13 +400,20 @@ def test_the_unclassified_backlog_only_falls():
     "short" direction the enum lacks).
 
     *Provenance: derived from data — counted by importing `classify`,
+    2026-08-14.*
+
+    **RE-PINNED 44 -> 40 on 2026-08-14** (family K3), and by ONE route only
+    this time: all four were SCORED. K3 is the only remaining family with no
+    order-gated limb, so nothing was withheld and nothing needed classifying.
+
+    *Provenance: derived from data — counted by importing `classify`,
     2026-08-14.*"""
     unclassified = [sid for sid, ev in _declines() if not ev.is_classified]
-    assert len(unclassified) <= 44, (
-        f"the unclassified backlog ROSE to {len(unclassified)} from 44. A "
+    assert len(unclassified) <= 40, (
+        f"the unclassified backlog ROSE to {len(unclassified)} from 40. A "
         "decline that once carried a route has lost it, or a new decline was "
         "added unclassified:\n  " + "\n  ".join(sorted(unclassified)))
-    if len(unclassified) < 44:
+    if len(unclassified) < 40:
         pytest.fail(
             f"the backlog fell to {len(unclassified)} — good, if each one was "
             "filled in rather than reclassified. Re-pin this test at the new "

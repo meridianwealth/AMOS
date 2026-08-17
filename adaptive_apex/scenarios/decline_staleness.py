@@ -199,6 +199,20 @@ def surface() -> tuple:
 #:     derived signal value is never negative and the inverted-direction case
 #:     cannot be constructed from Apex's output at all. The second blocker is
 #:     §51-adjacent and would survive the order path opening.
+#: RE-VERIFIED A FOURTEENTH TIME 2026-08-14, on the arrival of
+#: `runtime/approval_ledger.py` (K3's pending human decision, with a timeout).
+#:
+#:   * **Scanned all classifications for text bearing on approval, override,
+#:     approver, escalation or reserved decisions: the hits are K3's own**,
+#:     registered in this same act.
+#:   * **No other decline rests on the absence of an approval concept.** The
+#:     authority MODEL has existed since Fix 3 and answers a different
+#:     question — *may this be done* — which is why this ledger consults it
+#:     rather than re-deciding permission.
+#:   * C3's `absent_symbol` is still the only one declared, still absent.
+#:   * **Harvest is all four: K3-1, K3-2, K3-3, K3-4.** K3 is the only
+#:     remaining family with NO order-gated limb, so #54 caps none of them and
+#:     nothing is withheld.
 VERIFIED_ON = "2026-08-14"
 VERIFIED_SURFACE = (
     "execution/cost_model.py",
@@ -212,6 +226,7 @@ VERIFIED_SURFACE = (
     "execution/live_kraken_adapter.py",
     "execution/live_order_router.py",
     "runtime/ambiguity.py",
+    "runtime/approval_ledger.py",
     "runtime/attribution.py",
     "runtime/call_store.py",
     "runtime/candidate_values.py",

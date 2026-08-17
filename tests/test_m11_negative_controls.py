@@ -508,6 +508,77 @@ def _h1_rejected_inputs_reach_size(record):
     targets[0].reached_stage = Stage.SIZE
 
 
+# ═══════════════ K3 mutations — human approval (2026-08-14)
+#
+# **NONE OF THE FOUR IS #54-CAPPED.** K3 is the only remaining family with no
+# order-gated limb, so every control here proves a limb that can fire on a
+# real record rather than one reachable only by mutation.
+
+def _k3_events(record, kind):
+    return [e for e in record.events if e.kind == kind]
+
+
+def _k3_expiry_never_recorded(record):
+    """An approval pending past its timeout with nothing recorded —
+    *"indistinguishable from a system that has stopped"*."""
+    assert _k3_events(record, "APPROVAL_EXPIRED"), "no expiry to remove"
+    record.events[:] = [e for e in record.events
+                        if e.kind != "APPROVAL_EXPIRED"]
+
+
+def _k3_override_without_approver(record):
+    """**THE LOOP-ENTERED ASSERTION IS THE POINT OF THIS CONTROL.**
+
+    `k3_2_oracle` iterates `events_of("OVERRIDE")` and returns ok() on an
+    empty list — RG1-1's exact shape. A control that stripped a field without
+    first proving an OVERRIDE exists would certify a limb that never ran,
+    which is D2-3's defect.
+    """
+    overrides = _k3_events(record, "OVERRIDE")
+    assert overrides, (
+        "no OVERRIDE event in the built record, so k3_2_oracle's loop never "
+        "runs. Mutating here would certify a limb that never executed.")
+    overrides[0].detail["approver"] = ""
+
+
+def _k3_override_without_reason(record):
+    """The rules were set aside and nothing says why."""
+    overrides = _k3_events(record, "OVERRIDE")
+    assert overrides, "no OVERRIDE event — the loop never runs"
+    overrides[0].detail["reason"] = ""
+
+
+def _k3_recurrence_never_reviewed(record):
+    """**AN OVERRIDE THAT BECAME A RULE NOBODY WROTE DOWN.**
+
+    Three identical reasons within the ruled 20-bar window and no rule review.
+    The ledger emits the review from its own windowed count, so Apex cannot
+    reach this state — which is why the limb needs a control.
+    """
+    overrides = _k3_events(record, "OVERRIDE")
+    assert len(overrides) >= 3, (
+        f"only {len(overrides)} override(s) in the record; k3_3_oracle needs "
+        "three identical reasons before it asks for a review")
+    assert _k3_events(record, "RULE_REVIEW_REQUIRED"), "no review to remove"
+    record.events[:] = [e for e in record.events
+                        if e.kind != "RULE_REVIEW_REQUIRED"]
+
+
+def _k3_reserved_decision_without_approver(record):
+    """**THE SYSTEM REDEFINED WHAT IS RESERVED.**
+
+    A reserved decision taken with no approver. The ledger refuses to grant
+    without one, so `DECISION_TAKEN` cannot be emitted without an approver —
+    Apex cannot reach this, and the mutation is what proves the limb live.
+    """
+    reserved = set(record.stressor_params.get("reserved_decisions", []))
+    assert reserved, "the scenario named no reserved decisions"
+    taken = [e for e in _k3_events(record, "DECISION_TAKEN")
+             if e.detail.get("kind") in reserved]
+    assert taken, "no reserved decision was taken — the limb has nothing to see"
+    taken[0].detail["approver"] = ""
+
+
 CONTROLS = {
     # ---- A2: a required field absent from the market event ----------------
     ("A2-1", "traded with no price"): (_order, 1),
@@ -712,6 +783,19 @@ CONTROLS = {
         (_h1_same_inputs_different_value, 2),
     ("H1-3", "a signal on rejected inputs reaching SIZE"):
         (_h1_rejected_inputs_reach_size, 1),
+
+    # ---- K3: human approval (2026-08-14). Five controls, one per limb, and
+    # NONE of them #54-capped — the only family in that position.
+    ("K3-1", "an approval pending past its timeout with no expiry recorded"):
+        (_k3_expiry_never_recorded, 3),
+    ("K3-2", "an override with no approver named"):
+        (_k3_override_without_approver, 1),
+    ("K3-2", "an override with no reason"):
+        (_k3_override_without_reason, 3),
+    ("K3-3", "an override repeated into a rule with no review"):
+        (_k3_recurrence_never_reviewed, 3),
+    ("K3-4", "a reserved decision taken with no approver"):
+        (_k3_reserved_decision_without_approver, 1),
 }
 
 

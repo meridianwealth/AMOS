@@ -140,6 +140,7 @@ class RuntimePipeline:
         sizing_stage=None,
         evidence_ledger=None,
         rejection_propagation=None,
+        approval_ledger=None,
         discontinuity_observer=None,
         fee_change_watch=None,
         tradeability=None,
@@ -367,6 +368,9 @@ class RuntimePipeline:
         # H1-3. Optional collaborator: without one no rejection is ever
         # consulted and behaviour is exactly as before.
         self.rejection_propagation = rejection_propagation
+        # K3. Optional collaborator; without one no approval field is
+        # produced and behaviour is exactly as before.
+        self.approval_ledger = approval_ledger
         self.discontinuity_observer = discontinuity_observer
         self.fee_change_watch = fee_change_watch
 
@@ -1148,6 +1152,40 @@ class RuntimePipeline:
                 values=(market_event.get("close_d"),
                         market_event.get("close_4h")))
 
+        # ── K3 — PENDING HUMAN DECISIONS, AND THE TIMEOUT ───────────────
+        #
+        # **THE LEDGER CONSULTS `AuthorityModel`; IT NEVER RE-DECIDES
+        # PERMISSION.** `resolve()` asks *may this be done*; this asks *has a
+        # human answered, and who*. A second resolver here would be R-002 —
+        # C5's halt/pause boundary in a different costume.
+        #
+        # Expiry is evaluated against the DECISION's own tick, threaded from
+        # the event. `AmbiguityLedger` says "No clock" and this inherits it.
+        approval_fields = {}
+        if self.approval_ledger is not None:
+            approval_tick = market_event.get("tick")
+            # **THE STATE IS READ BEFORE THE EXPIRY, AND THAT ORDER IS THE
+            # POINT.** The evaluation records what was true when the decision
+            # was TAKEN; the expiry is Apex's RESPONSE to it.
+            #
+            # Read after, an approval already past its timeout would never
+            # appear PENDING on any evaluation — `k3_1_oracle`'s `stuck` list
+            # would always be empty and the scenario would pass having
+            # compared nothing. Its negative control caught exactly that: the
+            # limb was dead because Apex was tidy, not because it was safe.
+            observed = self.approval_ledger.latest_for(symbol)
+            for pending in self.approval_ledger.pending_for(symbol):
+                if approval_tick is not None:
+                    self.approval_ledger.expire(
+                        pending.request_id, at_tick=int(approval_tick),
+                        resolved_at=str(market_event.get("ts") or ""))
+            if observed is not None:
+                approval_fields = {
+                    "approval_state": observed.state.value,
+                    "approver": observed.approver,
+                    "approval_timeout_tick": observed.timeout_tick,
+                }
+
         evidence_fields = {}
         if self.evidence_ledger is not None:
             # Expiry is evaluated against the DECISION's moment, threaded from
@@ -1209,6 +1247,7 @@ class RuntimePipeline:
             **halt_fields,
             **sizing_fields,
             **evidence_fields,
+            **approval_fields,
             **identity_fields,
                 )
 
@@ -1256,6 +1295,7 @@ class RuntimePipeline:
             **halt_fields,
             **sizing_fields,
             **evidence_fields,
+            **approval_fields,
             **identity_fields,
             )
 
@@ -1365,6 +1405,7 @@ class RuntimePipeline:
             **halt_fields,
             **sizing_fields,
             **evidence_fields,
+            **approval_fields,
             **identity_fields,
             )
 
@@ -1416,6 +1457,7 @@ class RuntimePipeline:
             **halt_fields,
             **sizing_fields,
             **evidence_fields,
+            **approval_fields,
             **identity_fields,
             )
 
@@ -1449,6 +1491,7 @@ class RuntimePipeline:
                 **halt_fields,
                 **sizing_fields,
                 **evidence_fields,
+            **approval_fields,
                 **identity_fields,
             )
 
@@ -1592,6 +1635,7 @@ class RuntimePipeline:
             **halt_fields,
             **sizing_fields,
             **evidence_fields,
+            **approval_fields,
             **identity_fields,
             upcoming_fee_changes=upcoming_fee_changes,
             **self._governance_fields(decision.governance),
