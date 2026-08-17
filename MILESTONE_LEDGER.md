@@ -16780,3 +16780,161 @@ because they moved it *down*.
   `support()` outside tests yet, and that is stated rather than implied.
 
 Status: **M14 BLOCKED, unchanged** — coverage, ground truth, Sharia authority.
+
+---
+
+## Milestone 14 — addendum 75: H1 — a signal can now be identified from the record
+
+**Date:** 2026-08-14 · **Ratified by:** Hussain · **Suite:** 2027 → 2047
+passed, 5 skipped, 2032 → 2052 collected. Zero red.
+
+**106 → 109 nominal, 48.18 → 49.55 effective.**
+
+### THE GAP
+
+A signal could not be identified from the record: **not its window, not its
+version, not its inputs.** `signal_version` and `inputs_hash` had zero
+producers. `lookback_bars` was filled only by H2's builders, from a registered
+warm-up rather than from the model that computed the signal.
+
+### **THREE FINDINGS, AND ALL THREE CAME FROM THE PROBE OR ITS CONTROLS**
+
+**(1) THE PROBE CAUGHT MY OWN PREDICTION BEING WRONG — TWICE.**
+
+The pre-build prediction said all four H1 oracles fail class 3 on an empty
+record. **False.** H1-2 **passes vacuously**, and the probe reported
+`inputs_hash` as FILLED on an empty record because it defaults to `""` and not
+`None` (`run_record.py:84`) while the other three default to `None` — so the
+probe's emptiness test disagreed with the oracle's. Both corrected before the
+build, and the wrong prediction is struck-and-visible rather than rewritten.
+
+**(2) `ts` IN THE INPUTS HASH MADE H1-2 STRUCTURALLY UNEXERCISABLE.**
+
+`h1_2_oracle`'s premise is *"the same inputs under the same version give the
+same value"*. The first hash included the timestamp — so **no two evaluations
+ever shared inputs**, the comparison could only fire on an exact duplicate
+bar, and `RuntimePipeline` refuses those (correctly, A5-2's duplicate
+discipline). H1-2 would have been scored on a comparison that never ran.
+
+**The guard-passed assertion in its negative control caught it** — the
+assertion the ruling required precisely because D2-3 shipped with a limb that
+never executed. The hash now covers instrument, resolution and feature values;
+the timestamp is not an input.
+
+**(3) H1-3 FAILED CLASS 1 ON A REAL RECORD, AND THE MECHANISM ALONE DID NOT
+FIX IT.**
+
+`RejectionPropagation` was built at step 2 and **nothing consulted it**, so a
+signal built on rejected inputs reached SIZE — *"a conclusion outliving its
+evidence"*, scored exactly as the scenario intends. Wiring the register into
+the decision path is what closed it. Worth stating plainly: **building a
+mechanism and not reading it leaves the defect intact**, and only the scenario
+running showed that.
+
+### THE PROBE, PRE- AND POST-BUILD
+
+```
+  PRE : H1-1 fields=0/2 params=0/1 executes=False verdict=FAIL class=3
+  POST: H1-1 fields=2/2 params=1/1 executes=True  verdict=PASS
+  PRE : H1-2 fields=0/3 params=0/0 executes=False verdict=PASS   <- VACUOUS
+  POST: H1-2 fields=3/3 params=0/0 executes=True  verdict=PASS
+  PRE : H1-3 fields=0/2 params=0/1 executes=False verdict=FAIL class=3
+  POST: H1-3 fields=2/2 params=1/1 executes=True  verdict=PASS
+```
+
+### WHAT WAS BUILT — EXTEND, NOT BUILD
+
+- **`canonical_blob` EXTRACTED** from `compute_execution_token`, which already
+  carried the convention and its determinism rationale. Both callers use it;
+  the token's bytes are unchanged and a test pins that. A second canonicaliser
+  would have been R-002's shape.
+- **`inputs_hash` covers the BAR RESOLUTION** (R-BV-1, R-TB-1). Without it a
+  `_d` and a `_4h` signal over identical values hash alike and H1-2 reports a
+  drift that never happened — a **false FAIL**, which this estate holds is as
+  corrosive as a false pass.
+- **`lookback` DECLARED by each alpha model**, on its own forecast. Declared,
+  never derived: a value inferred from behaviour cannot disagree with the
+  behaviour, and H1-1 exists to catch that disagreement.
+- **`signal_version` is a MAPPING DROP** — every model already set
+  `model_name`; nothing carried it to the record. **The third instance of this
+  class** after `plausibility_checked` and the F7/E1-4 audit. Routed to the
+  mapping guard's justification list, as ruled.
+- **`signal_value` DERIVED** from `gross_edge_bps` signed by `direction` — not
+  inherited from H2's stamp.
+
+**A fourth alpha model was missed on the first pass.** I declared the lookback
+on four models and the pipeline's default is `trend_breakout_v1`, which was
+not among them — H1-1 failed class 3 until it was. Its declaration is **200**,
+its deepest dependency (a 200-bar EMA), because *a signal is only as
+identifiable as its longest input window* and declaring 20 would understate
+what the forecast rests on.
+
+### **H1-4: BLOCKED TWICE, AND THE SECOND SURVIVES THE FIRST**
+
+1. Both graded limbs sit behind `order_size_gbp > 0` (#54).
+2. **`AlphaForecast.direction` is `"long"` or `"flat"` — there is no
+   `"short"`.** A derived `signal_value` is positive or zero and never
+   negative, so the inverted-direction case cannot be constructed from Apex's
+   own output at all.
+
+**Opening the order path would not lift the second.** Widening the direction
+vocabulary is §51-adjacent — an architecture question, not a build — and is
+flagged. Recorded as doubly unreachable rather than singly, as ruled.
+
+### R3 SURPLUS — FOUR
+
+1. **`compute_version` makes drift IMPOSSIBLE, not merely detectable** — the
+   version is a hash of the model's own parameters, so a changed calculation
+   cannot carry an unchanged version. H1-2 catches the symptom; this removes
+   the cause.
+2. **Rejection propagation** marks every artefact built on a rejected hash,
+   not only the one the scenario inspects.
+3. **The hash covers resolution** — see above.
+4. **Lookback declared, not observed.**
+
+### CEREMONY
+
+**All 106 pre-existing verdicts compared verbatim at three points — after
+`pipeline.py`, after the harness mapping, at close. MOVED: 0 at every one.**
+That comparison mattered more here than in any prior act: **step 3 touched
+every alpha model in the estate**, and nothing moved.
+
+Governance 1.0, sharia 1.0, determinism 1.0, class-1 none. Four negative
+controls, one per limb; H1-4 has none.
+
+Mapping ratio **37 → 41 of 97**. Staleness guard fired a **thirteenth** time;
+re-read performed, H2's builder stamps flagged to the audit queue in it.
+
+Pins moved: scored 106 → 109, M11 72 → 75, substantive 72 → 75,
+NOT_INJECTABLE 50 → 47, backlog **48 → 44**.
+
+Byte-pinned oracle files and `family_hjk.py` untouched.
+
+### THE ARITHMETIC, AND THE SIX-ACT PICTURE
+
+**109 nominal, 49.55 effective, floor 80 — shortfall 30.45**, down from 31.82.
+H1 closed 1.37 points.
+
+**106 → 101 → 100 → 103 → 106 → 109.** Six acts, **net +3**. In between: **six
+vacuous passes retired** (F7-1..4, E1-4, F5-4) and **six mechanisms built**
+(halt/discontinuity, sizing, evidence lifecycle, signal identity, the
+corpus-dead guard, and the regime recorder before them).
+
+Two of the six moved the count *down*, and those were the more valuable ones —
+they removed claims that were never true. A third would have added a seventh
+vacuous pass had the probe not caught H1-2 first.
+
+**The gate still fails on E2-3/E2-4 and on the coverage floor.**
+
+### WHAT THIS ENTRY DOES NOT DO
+
+- Does not adjudicate H2's builder-stamped `signal_value`/`lookback_bars` —
+  flagged to the audit queue, and re-routing a scored family is a governance
+  act.
+- Does not widen the direction vocabulary (§51-adjacent).
+- Does not repair `j2_1_oracle`'s float-fragile modulo or `k1_3_oracle`'s
+  direction-blindness; the §46.3 repair queue still holds both.
+- Does not wire `compute_version`'s parameter hashing into any model — the
+  mechanism exists and every model still reports its bare name.
+
+Status: **M14 BLOCKED, unchanged** — coverage, ground truth, Sharia authority.

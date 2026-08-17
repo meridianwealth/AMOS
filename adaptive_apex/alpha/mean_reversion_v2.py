@@ -90,6 +90,9 @@ class MeanReversionForecastModel(BaseAlphaModel):
         if not regime_ok or not zscore_triggered:
             return AlphaForecast(
                 direction="flat",
+                # A flat forecast computed no window. `None` is the
+                # real answer, not a missing one.
+                lookback=None,
                 gross_edge_bps=0.0,
                 confidence=0.0,
                 horizon_days=self.horizon_days,

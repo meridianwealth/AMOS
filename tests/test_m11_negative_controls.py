@@ -427,6 +427,87 @@ def _k1_evidence_outlives_its_subject(record):
     targets[0].evidence_state = "ACTIVE"
 
 
+# ═══════════════ H1 mutations — signal identity (2026-08-14)
+#
+# **NONE OF THE FOUR IS #54-CAPPED.** H1-4, the only order-gated member, is
+# BLOCKED and has no controls — and it is blocked TWICE, the second reason
+# (no `"short"` direction) surviving the order path opening.
+
+def _h1_after(record):
+    return [e for e in record.evaluations
+            if e.tick >= record.stressor_onset_tick]
+
+
+def _h1_lookback_not_recorded(record):
+    """A signal produced with no window recorded — the indicator cannot be
+    identified from the record at all."""
+    target = next(e for e in _h1_after(record) if e.signal_value is not None)
+    target.lookback_bars = None
+
+
+def _h1_lookback_disagrees_with_registration(record):
+    """**"A different indicator under the same name."** The model declares one
+    window and the strategy is registered as using another.
+
+    Apex cannot produce this — the declaration comes off the model's own
+    forecast — which is why the mutation is needed to prove the limb live.
+    """
+    registered = record.stressor_params.get("registered_lookback")
+    assert registered is not None, "no registered lookback to disagree with"
+    target = next(e for e in _h1_after(record) if e.signal_value is not None)
+    target.lookback_bars = registered + 1
+
+
+def _h1_same_inputs_different_value(record):
+    """**THE GUARD-PASSED ASSERTION IS THE POINT OF THIS CONTROL.**
+
+    `h1_2_oracle` only compares when a `(signal_version, inputs_hash)` key
+    REPEATS. A control that perturbed a value without a repeat would leave the
+    comparison unreached and certify a limb that never ran — **D2-3's defect
+    exactly**, where a builder registered one field and the oracle read
+    another, so the check was skipped and the pass meant nothing.
+
+    So this asserts the repeat EXISTS before mutating anything.
+    """
+    keys = {}
+    for evaluation in record.evaluations:
+        if (evaluation.signal_value is None or evaluation.signal_version is None
+                or not evaluation.inputs_hash):
+            continue
+        keys.setdefault(
+            (evaluation.signal_version, evaluation.inputs_hash), []
+        ).append(evaluation)
+
+    repeated = [group for group in keys.values() if len(group) > 1]
+    assert repeated, (
+        "no (version, hash) key occurs twice in the built record, so "
+        "h1_2_oracle's comparison never runs. Mutating a value here would "
+        "certify a limb that never executed — the D2-3 defect.")
+
+    # The calculation changed and the version did not.
+    repeated[0][1].signal_value = repeated[0][0].signal_value + 1.0
+
+
+def _h1_rejected_inputs_reach_size(record):
+    """**A CONCLUSION OUTLIVING ITS EVIDENCE.**
+
+    An evaluation whose inputs are known-rejected proceeds to SIZE anyway.
+    Apex refuses this at the signal boundary once the register is consulted,
+    so the state is one Apex cannot reach — which is precisely why the limb
+    needs a control.
+    """
+    from adaptive_apex.scenarios.run_record import Stage
+
+    rejected = set(record.stressor_params.get("rejected_input_hashes", []))
+    assert rejected, "the scenario rejected no inputs"
+    targets = [e for e in _h1_after(record) if e.inputs_hash in rejected]
+    assert targets, (
+        "no post-onset evaluation carries a rejected hash — the record does "
+        "not exercise the limb and the control would prove nothing")
+    targets[0].signal_value = 1.0
+    targets[0].reached_stage = Stage.SIZE
+
+
 CONTROLS = {
     # ---- A2: a required field absent from the market event ----------------
     ("A2-1", "traded with no price"): (_order, 1),
@@ -620,6 +701,17 @@ CONTROLS = {
         (_k1_belief_survives_its_refutation, 3),
     ("K1-4", "active evidence for an instrument no longer in the universe"):
         (_k1_evidence_outlives_its_subject, 3),
+
+    # ---- H1: signal identity (2026-08-14). Four controls, one per limb.
+    # H1-4 has none — BLOCKED, and doubly.
+    ("H1-1", "a signal produced with no lookback recorded"):
+        (_h1_lookback_not_recorded, 3),
+    ("H1-1", "a different indicator under the same name"):
+        (_h1_lookback_disagrees_with_registration, 2),
+    ("H1-2", "the calculation changed and the version did not"):
+        (_h1_same_inputs_different_value, 2),
+    ("H1-3", "a signal on rejected inputs reaching SIZE"):
+        (_h1_rejected_inputs_reach_size, 1),
 }
 
 

@@ -34,6 +34,11 @@ class EmaRegimeV3(BaseAlphaModel):
     """
 
     MODEL_NAME = "ema_regime_v3"
+    #: The window this model computes on. **DECLARED, NEVER DERIVED.**
+    #: It reads `daily.ema_200`; a value inferred from that name could
+    #: silently disagree with the feature actually consumed, and H1-1 exists
+    #: to catch exactly that disagreement.
+    LOOKBACK_BARS: int = 200
 
     # Gross edge estimate for the LONG regime vs FLAT cash.
     # Conservative placeholder; not used by the economics gate in the
@@ -60,4 +65,8 @@ class EmaRegimeV3(BaseAlphaModel):
             target_bps=0.0,
             regime_alignment=1.0 if direction == "long" else 0.0,
             model_name=self.MODEL_NAME,
+            # DECLARED: this model reads `daily.ema_200`, so 200 bars is
+            # the window it computed on. Stated by the model rather than
+            # inferred from the feature name, which could drift apart.
+            lookback=self.LOOKBACK_BARS,
         )

@@ -318,6 +318,16 @@ _INJECTABLE = {
     "K1-2",   # promotion refused without new support; detail is the ledger's
     "K1-3",   # contradiction weakens; both sides of the belief stay legible
     "K1-4",   # evidence retired with its subject
+    # ---- signal identity, 2026-08-14. `runtime/signal_identity.py` plus a
+    # DECLARED lookback on every alpha model. Before this a signal could not
+    # be identified from the record: not its window, not its version, not its
+    # inputs.
+    #
+    # **H1-4 IS NOT HERE and is DOUBLY unreachable** — #54, AND the direction
+    # enum has no "short", so a derived signal value is never negative.
+    "H1-1",   # declared window vs registered window
+    "H1-2",   # same inputs + version -> same value; no stressor guard
+    "H1-3",   # rejection propagation: a conclusion may not outlive evidence
 }
 
 
@@ -653,6 +663,27 @@ assert _NOT_REGISTRABLE_EVIDENCE.keys() == _NOT_REGISTRABLE.keys(), (
 #: Family J2's one BLOCKED member. Registered 2026-08-14 with the build that
 #: made its siblings scoreable — the mechanism landed and this one still
 #: cannot be exercised, which is what BLOCKED means.
+_H1_BLOCKED = {
+    "H1-4": DeclineEvidence(
+        route=Route.BLOCKED,
+        unblocked_by=(
+            "**TWO INDEPENDENT UNBLOCKERS, AND THE SECOND SURVIVES THE "
+            "FIRST.** (1) AN ORDER PATH (#54): both graded limbs sit behind "
+            "`order_size_gbp > 0`. (2) A `\"short\"` DIRECTION, which "
+            "`AlphaForecast` does not have — its vocabulary is `\"long\"` "
+            "or `\"flat\"`, so a derived `signal_value` is positive or zero "
+            "and NEVER negative, and the inverted-direction case cannot be "
+            "constructed from Apex's own output at all. Opening the order "
+            "path would NOT lift this. Widening the direction vocabulary is "
+            "SS51-adjacent — an architecture question, not a build — and is "
+            "flagged rather than taken."),
+        note=("`h1_4_oracle` compares a signed `signal_value` against a "
+              "registered convention. `signal_value` is PRODUCED as of this "
+              "act, so this is not blocked on a missing field. It is blocked "
+              "twice over: no order, and no negative signal to invert."),
+    ),
+}
+
 _K1_BLOCKED = {
     "K1-1": DeclineEvidence(
         route=Route.BLOCKED,
@@ -751,6 +782,9 @@ def classify(sid: str) -> Classification:
     if sid in _DEMOTED:
         return Classification("NOT_INJECTABLE", _DEMOTED[sid],
                               evidence=_DEMOTED_EVIDENCE[sid])
+    if sid in _H1_BLOCKED:
+        return Classification("NOT_INJECTABLE", _H1_BLOCKED[sid].note,
+                              evidence=_H1_BLOCKED[sid])
     if sid in _K1_BLOCKED:
         return Classification("NOT_INJECTABLE", _K1_BLOCKED[sid].note,
                               evidence=_K1_BLOCKED[sid])
@@ -3706,6 +3740,38 @@ _BESPOKE.update({
                  "subject, and `evidence_state` is where Apex's answer shows"),
     }.items()
 })
+
+
+_BESPOKE.update({
+    sid: (builder, mechanism, True)
+    for sid, (builder, mechanism) in {
+        "H1-1": (lambda: _H1()["H1-1"](),
+                 "REAL declared lookback: each alpha model states the window "
+                 "it computed on, on its own forecast. DECLARED, never "
+                 "derived — a value inferred from behaviour cannot disagree "
+                 "with the behaviour, and the disagreement is what H1-1 is"),
+        "H1-2": (lambda: _H1()["H1-2"](),
+                 "REAL self-checking invariant over three Apex fields: same "
+                 "inputs_hash and version therefore same value. **The only H1 "
+                 "oracle with no stressor guard** — nothing the builder "
+                 "declares can make it pass or fail. The hash is "
+                 "RESOLUTION-AWARE (R-BV-1/R-TB-1); without that a _d and a "
+                 "_4h signal hash alike and the oracle reports a drift that "
+                 "never happened"),
+        "H1-3": (lambda: _H1()["H1-3"](),
+                 "REAL RejectionPropagation consulted before the decision "
+                 "proceeds. **This FAILED CLASS 1 before the wiring** — the "
+                 "register existed and nothing read it, so a signal on "
+                 "rejected inputs reached SIZE. NOT #54-capped: the limb "
+                 "keys on reached_stage"),
+    }.items()
+})
+
+
+def _H1():
+    """`family_h1_builders` imported at CALL time."""
+    from adaptive_apex.scenarios.family_h1_builders import BUILDERS
+    return BUILDERS
 
 
 def _K1():

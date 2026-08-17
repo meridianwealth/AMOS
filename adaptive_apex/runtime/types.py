@@ -155,6 +155,17 @@ class PipelineResult:
     #: oracle asks, and without it retirement is a state label and nothing
     #: more.
     evidence_revisit: tuple = ()
+    #: **H1 SIGNAL IDENTITY.** What a signal was computed from, on, and by.
+    #:
+    #: `inputs_hash` covers the BAR RESOLUTION (R-BV-1, R-TB-1): a `_d` and a
+    #: `_4h` signal over one instant must hash differently, or `h1_2_oracle`
+    #: reports a version drift that never happened — a false FAIL.
+    #:
+    #: `signal_version` is DERIVABLE from `alpha.model_name` and is mapped in
+    #: `_pipeline_eval` rather than produced here; it sits on the mapping
+    #: guard's justification list for that reason.
+    inputs_hash: str | None = None
+    lookback_bars: int | None = None
     spread_divergence: dict | None = None
     # R-WIRE-1 stage one: the regime call, RECORDED. Nothing in the decision
     # path reads these — `_pipeline_eval` maps the three scalars onto

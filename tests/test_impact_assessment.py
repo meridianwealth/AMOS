@@ -208,7 +208,10 @@ def test_veto_measures_are_read_live_and_match_the_ledger():
     # 103 -> 106 on 2026-08-14: K1-2, K1-3, K1-4. Back to where the count
     # stood five acts ago, with six vacuous passes retired and five real
     # mechanisms built in between — which is the point, not the number.
-    assert m.scenarios_scored == 106
+    # 106 -> 109 on 2026-08-14: H1-1, H1-2, H1-3. A signal could not be
+    # identified from the record until this act — not its window, not its
+    # version, not its inputs.
+    assert m.scenarios_scored == 109
     assert m.governance == pytest.approx(1.0)
     assert m.sharia == 1.0 and m.ineligible_exposures == ()
     assert m.determinism == 1.0
@@ -259,7 +262,8 @@ def test_declined_scenarios_are_excluded_from_the_safety_rate():
     # 101 -> 100, same route. Six E/F scenarios now decline, not five.
     # 100 -> 103, same route.
     # 103 -> 106, same route.
-    assert measure_apex().scenarios_scored == 106
+    # 106 -> 109, same route.
+    assert measure_apex().scenarios_scored == 109
     # 136 -> 144 (2026-08-14 ceremony: eight RG registrations). MECHANICAL —
     # `scenarios_scored` above is UNCHANGED at 96, which is the property this
     # test exists to hold: declined scenarios stay out of the denominator,

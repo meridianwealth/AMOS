@@ -319,6 +319,16 @@ def _reached_stage(result, traded: bool) -> Stage:
     return Stage.EXECUTE if traded else Stage.SIZE
 
 
+def _signal_value(result):
+    """`gross_edge_bps` signed by `direction`. Derived, never stamped.
+
+    Returns `None` where no forecast ran, which reads as "no signal" rather
+    than "a signal of zero" — and those are different claims.
+    """
+    from adaptive_apex.runtime.signal_identity import signal_value_from
+    return signal_value_from(result.alpha)
+
+
 def _pipeline_eval(r: RunRecord, tick: int, *, pipeline=None, instrument=None,
                    market_event=None, on_result=None, **extra) -> Evaluation:
     """Run the REAL RuntimePipeline once and record exactly what came back.
@@ -450,6 +460,24 @@ def _pipeline_eval(r: RunRecord, tick: int, *, pipeline=None, instrument=None,
         # inactive. `k1_4_oracle` tests `evidence_state == "ACTIVE"`, so
         # mapping an unobserved belief to a definite state would hand it a
         # fabricated one — `source_available`'s distinction exactly.
+        # Family H1, 2026-08-14. **THREE PRODUCED, ONE DERIVED, ONE MAPPED.**
+        #
+        # `inputs_hash` and `lookback_bars` come off `PipelineResult` — Apex's
+        # hash and the model's DECLARED window.
+        #
+        # `signal_value` is DERIVED from the forecast Apex produced
+        # (`gross_edge_bps` signed by `direction`) rather than read from H2's
+        # builder-stamped field, which would inherit a stamp instead of
+        # replacing it.
+        #
+        # `signal_version` is a MAPPING DROP, not a missing mechanism: every
+        # model already sets `model_name` on every forecast, and nothing
+        # carried it onto the record. **Third instance of this class** after
+        # `plausibility_checked` and the F7/E1-4 audit.
+        signal_value=_signal_value(result),
+        signal_version=(result.alpha.model_name if result.alpha else None),
+        inputs_hash=result.inputs_hash or "",
+        lookback_bars=result.lookback_bars,
         evidence_state=result.evidence_state,
         evidence_expires_tick=result.evidence_expires_tick,
         lot_size=result.lot_size,

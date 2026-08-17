@@ -182,6 +182,23 @@ def surface() -> tuple:
 #:     NOT harvested**: its single limb gates on `order_size_gbp > 0` and Apex
 #:     places no order, so scoring it would produce the ninth vacuous pass. It
 #:     is routed BLOCKED with an order path (#54) as its unblocker.
+#: RE-VERIFIED A THIRTEENTH TIME 2026-08-14, on the arrival of
+#: `runtime/signal_identity.py` (H1's input hash, version and lookback).
+#:
+#:   * **Scanned all classifications for text bearing on signal identity,
+#:     version, lookback, indicator window or input hashing: the hits are
+#:     H1's own**, registered in this same act.
+#:   * **H2 is NOT harvested and is NOT declined** — it is already scored.
+#:     Its builders STAMP `signal_value` and `lookback_bars` from a runner's
+#:     status and a registered warm-up, which is weaker than Apex-produced.
+#:     **Flagged to the audit queue, not adjudicated in a build act.**
+#:   * C3's `absent_symbol` is still the only one declared, still absent.
+#:   * **Harvest is H1-1, H1-2 and H1-3, in flight in this build.** **H1-4 is
+#:     NOT harvested and is DOUBLY unreachable**: both graded limbs sit behind
+#:     an order (#54), AND `AlphaForecast.direction` has no `"short"`, so a
+#:     derived signal value is never negative and the inverted-direction case
+#:     cannot be constructed from Apex's output at all. The second blocker is
+#:     §51-adjacent and would survive the order path opening.
 VERIFIED_ON = "2026-08-14"
 VERIFIED_SURFACE = (
     "execution/cost_model.py",
@@ -239,6 +256,7 @@ VERIFIED_SURFACE = (
     "runtime/regime_recorder.py",
     "runtime/restart_recovery.py",
     "runtime/session_calendar.py",
+    "runtime/signal_identity.py",
     "runtime/sizing.py",
     "runtime/source_health.py",
     "runtime/spread_monitor.py",

@@ -7,6 +7,25 @@ class TokenAlreadyUsedError(RuntimeError):
     pass
 
 
+def canonical_blob(*parts) -> bytes:
+    """**THE ONE CANONICALISER. Extracted 2026-08-14 for H1's `inputs_hash`.**
+
+    The convention was already here, inside `compute_execution_token`:
+    pipe-joined fields, UTF-8, sha256. H1 needs the same discipline over a
+    signal's inputs, and a SECOND canonicaliser over the overlapping
+    `(ts, symbol)` tuple would be R-002's shape — two spellings of one rule,
+    drifting the first time either was touched.
+
+    So the rule moved here and both callers use it. `compute_execution_token`
+    hashes exactly the bytes it hashed before; a test pins that.
+
+    `None` is rendered as an empty field rather than the string "None": a
+    missing input and the literal word must not collide.
+    """
+    rendered = "|".join("" if p is None else str(p) for p in parts)
+    return rendered.encode("utf-8")
+
+
 def compute_execution_token(
     symbol: str,
     venue: str,
@@ -18,8 +37,8 @@ def compute_execution_token(
     # determinism rule): the same decision inputs always yield the same
     # token, so a duplicate/replayed market event after a restart collides
     # with the token already consumed for it rather than minting a fresh one.
-    blob = f"{symbol}|{venue}|{ts}|{side}|{quantity}".encode("utf-8")
-    return hashlib.sha256(blob).hexdigest()
+    return hashlib.sha256(
+        canonical_blob(symbol, venue, ts, side, quantity)).hexdigest()
 
 
 class ExecutionTokenRegistry:

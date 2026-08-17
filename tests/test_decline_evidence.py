@@ -391,13 +391,22 @@ def test_the_unclassified_backlog_only_falls():
     unblocker rather than left in the fall-through.
 
     *Provenance: derived from data — counted by importing `classify`,
+    2026-08-14.*
+
+    **RE-PINNED 48 -> 44 on 2026-08-14** (family H1), by the same two routes:
+    H1-1, H1-2 and H1-3 by being SCORED once `runtime/signal_identity.py` and
+    the declared lookback produced the fields their oracles read, and H1-4 by
+    being CLASSIFIED — BLOCKED on TWO independent unblockers (#54, and a
+    "short" direction the enum lacks).
+
+    *Provenance: derived from data — counted by importing `classify`,
     2026-08-14.*"""
     unclassified = [sid for sid, ev in _declines() if not ev.is_classified]
-    assert len(unclassified) <= 48, (
-        f"the unclassified backlog ROSE to {len(unclassified)} from 48. A "
+    assert len(unclassified) <= 44, (
+        f"the unclassified backlog ROSE to {len(unclassified)} from 44. A "
         "decline that once carried a route has lost it, or a new decline was "
         "added unclassified:\n  " + "\n  ".join(sorted(unclassified)))
-    if len(unclassified) < 48:
+    if len(unclassified) < 44:
         pytest.fail(
             f"the backlog fell to {len(unclassified)} — good, if each one was "
             "filled in rather than reclassified. Re-pin this test at the new "

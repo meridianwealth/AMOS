@@ -28,6 +28,13 @@ from adaptive_apex.alpha.types import AlphaForecast
 from adaptive_apex.features.combine import FeatureBundle
 
 
+#: The deepest input window this model computes on. **DECLARED, NEVER
+#: DERIVED** — a value inferred from the feature names could silently
+#: disagree with what the forecast actually consumed, and H1-1 exists to
+#: catch exactly that disagreement.
+LOOKBACK_BARS: int = 200
+
+
 # ─────────────────────────────────────────────────────────────────────────────
 # Regime assessment — v1-specific
 # ─────────────────────────────────────────────────────────────────────────────
@@ -217,6 +224,12 @@ class TrendBreakoutForecastModel(BaseAlphaModel):
                 target_bps=0.0,
                 regime_alignment=regime.regime_alignment,
                 model_name="trend_breakout_v1",
+                # DECLARED: the model's DEEPEST input window governs. It
+                # reads `trend_up` (a 200-bar EMA), `adx_14`, `atr_20` and
+                # `highest_high_20`; a signal is only as identifiable as its
+                # longest dependency, so 200 is the honest declaration and
+                # 20 would understate what the forecast rests on.
+                lookback=LOOKBACK_BARS,
             )
 
         d = features.daily
@@ -253,4 +266,10 @@ class TrendBreakoutForecastModel(BaseAlphaModel):
             target_bps=target_bps,
             regime_alignment=regime.regime_alignment,
             model_name="trend_breakout_v1",
+            # DECLARED: the model's DEEPEST input window governs. It reads
+            # `trend_up` (a 200-bar EMA), `adx_14`, `atr_20` and
+            # `highest_high_20`; a signal is only as identifiable as its
+            # longest dependency, so 200 is the honest declaration and 20
+            # would understate what the forecast rests on.
+            lookback=LOOKBACK_BARS,
         )

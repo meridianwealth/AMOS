@@ -95,6 +95,8 @@ class BreadthThrustModel(BaseAlphaModel):
             target_bps=0.0,
             regime_alignment=regime_alignment,
             model_name=MODEL_NAME,
+            # DECLARED, not derived: the model's own rolling window.
+            lookback=self.WINDOW,
         )
 
     def _thrust_triggered(self) -> bool:
@@ -133,4 +135,6 @@ class BreadthThrustModel(BaseAlphaModel):
             target_bps=self.target_bps,
             regime_alignment=saturation,
             model_name=MODEL_NAME,
+            # DECLARED, not derived: the model's own rolling window.
+            lookback=self.WINDOW,
         )

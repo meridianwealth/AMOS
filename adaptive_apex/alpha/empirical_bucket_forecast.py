@@ -43,6 +43,9 @@ class EmpiricalBucketForecastModel(BaseAlphaModel):
         if prediction is None:
             return AlphaForecast(
                 direction="flat",
+                # A flat forecast computed no window. `None` is the
+                # real answer, not a missing one.
+                lookback=None,
                 gross_edge_bps=0.0,
                 confidence=0.0,
                 horizon_days=0,
@@ -55,6 +58,9 @@ class EmpiricalBucketForecastModel(BaseAlphaModel):
         if not prediction.tradable:
             return AlphaForecast(
                 direction="flat",
+                # A flat forecast computed no window. `None` is the
+                # real answer, not a missing one.
+                lookback=None,
                 gross_edge_bps=0.0,
                 confidence=0.0,
                 horizon_days=0,

@@ -139,6 +139,7 @@ class RuntimePipeline:
         halt_register=None,
         sizing_stage=None,
         evidence_ledger=None,
+        rejection_propagation=None,
         discontinuity_observer=None,
         fee_change_watch=None,
         tradeability=None,
@@ -363,6 +364,9 @@ class RuntimePipeline:
         # K1. Optional collaborator: without one, no evidence field is
         # produced and behaviour is exactly as before.
         self.evidence_ledger = evidence_ledger
+        # H1-3. Optional collaborator: without one no rejection is ever
+        # consulted and behaviour is exactly as before.
+        self.rejection_propagation = rejection_propagation
         self.discontinuity_observer = discontinuity_observer
         self.fee_change_watch = fee_change_watch
 
@@ -1125,6 +1129,25 @@ class RuntimePipeline:
         # not-observed / observed-and-empty line, and for the same reason:
         # mapping "nobody asked" onto a definite state hands an oracle a
         # fabricated belief.
+        # ── H1 — SIGNAL IDENTITY ─────────────────────────────────────────
+        #
+        # The hash is computed from the event Apex actually received, and
+        # **carries the bar resolution**: without it a `_d` and a `_4h` signal
+        # over one instant hash identically and `h1_2_oracle` reports a
+        # version drift that never happened.
+        #
+        # `lookback_bars` comes from the FORECAST's declared window, below —
+        # not from here, because only the model knows what it computed on.
+        from adaptive_apex.runtime.signal_identity import compute_inputs_hash
+        identity_fields = {}
+        raw_ts_for_hash = str(market_event.get("ts") or "")
+        if raw_ts_for_hash:
+            identity_fields["inputs_hash"] = compute_inputs_hash(
+                symbol=symbol,
+                resolution=str(market_event.get("bar_resolution") or "1d"),
+                values=(market_event.get("close_d"),
+                        market_event.get("close_4h")))
+
         evidence_fields = {}
         if self.evidence_ledger is not None:
             # Expiry is evaluated against the DECISION's moment, threaded from
@@ -1186,6 +1209,7 @@ class RuntimePipeline:
             **halt_fields,
             **sizing_fields,
             **evidence_fields,
+            **identity_fields,
                 )
 
         if not integrity.ok:
@@ -1232,6 +1256,7 @@ class RuntimePipeline:
             **halt_fields,
             **sizing_fields,
             **evidence_fields,
+            **identity_fields,
             )
 
         # ── REGIME — RECORDED, NEVER CONSUMED (R-WIRE-1 stage one) ────────
@@ -1340,6 +1365,7 @@ class RuntimePipeline:
             **halt_fields,
             **sizing_fields,
             **evidence_fields,
+            **identity_fields,
             )
 
         # `screening_as_of` overrides the decision date HERE ONLY — see the
@@ -1390,11 +1416,48 @@ class RuntimePipeline:
             **halt_fields,
             **sizing_fields,
             **evidence_fields,
+            **identity_fields,
             )
 
         features = self.feature_engine.enrich(market_event)
 
+        # ── H1-3 — A CONCLUSION MAY NOT OUTLIVE ITS EVIDENCE ─────────────
+        #
+        # **THE GAP THIS CLOSES, MEASURED RATHER THAN ASSUMED.** Before this,
+        # H1-3 FAILED CLASS 1 on a real record: a signal built on inputs that
+        # were rejected downstream reached SIZE, because a rejection arriving
+        # after computation had no path back to the signal. The register was
+        # built at step 2 and nothing consulted it — so the mechanism existed
+        # and the defect remained, which is worth stating plainly.
+        #
+        # Consulted HERE, before the decision proceeds: an evaluation whose
+        # inputs are known-rejected stops at SIGNAL and goes no further.
+        if (self.rejection_propagation is not None
+                and identity_fields.get("inputs_hash")
+                and self.rejection_propagation.is_rejected(
+                    identity_fields["inputs_hash"])):
+            return PipelineResult(
+                status="SKIPPED", stage="SIGNAL", symbol=symbol, venue=venue,
+                compliance=compliance, features=features, alpha=None,
+                cost=None, economics=None,
+                decision=KernelDecision(
+                    action="NO_ACTION",
+                    reasons=("INPUTS_REJECTED",
+                             self.rejection_propagation.reason_for(
+                                 identity_fields["inputs_hash"]) or "")),
+                intent=None,
+                **halt_fields,
+                **sizing_fields,
+                **evidence_fields,
+                **identity_fields,
+            )
+
         alpha = self.alpha_model.forecast(features)
+        # The model's DECLARED window, read off its own forecast. Not inferred
+        # here from feature names — a value derived from behaviour cannot
+        # disagree with the behaviour, and h1_1_oracle exists to catch exactly
+        # that disagreement.
+        identity_fields["lookback_bars"] = getattr(alpha, "lookback", None)
 
         # SIGNAL — the first phase a decision reaches, and the first point at
         # which a half-built decision could exist. Opened AFTER the forecast
@@ -1529,6 +1592,7 @@ class RuntimePipeline:
             **halt_fields,
             **sizing_fields,
             **evidence_fields,
+            **identity_fields,
             upcoming_fee_changes=upcoming_fee_changes,
             **self._governance_fields(decision.governance),
             **component_fields,
