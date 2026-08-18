@@ -17198,3 +17198,105 @@ checks, and defect-pins due to fire.**
   split across two commits** — stated because a reader of `1dc2ab5` alone sees
   four lines, not a repair.
 Status: **M14 BLOCKED, unchanged** — coverage, ground truth, Sharia authority.
+
+---
+
+## Milestone 14 — addendum 78: the rulings of addendum 77 get handles
+
+Addendum 77 recorded four rulings and five open questions in prose. **The
+ruling register is id-keyed** — `_mentions()` matches `\bR-[A-Z]{2,4}-\d+\b`
+against the ledger — so a ruling named only in prose cannot be registered
+under any status without failing the conformance check on the spot.
+
+This entry mints the handles. It rules nothing new: every ruling below is
+already in force, ratified in conversation and recorded at addendum 77. What
+was missing was a name the machine can find.
+
+### THE DEFECT THIS ENTRY REPAIRS
+Addendum 77 was drafted against a register schema that had already been read.
+The id requirement was known and not applied. **A governance record written in
+a form its own guard cannot see** is the R-GOV-1 shape one level up, and it
+took a read-only pass to surface it rather than review — the same failure mode
+the vacuous-pass discipline was built for.
+
+### I. RULINGS — handles minted, all IN FORCE
+- **R-COV-13 — reclassify-ten.** The universe-gated scenarios move
+  NOT_APPLICABLE → BLOCKED under §46.3: impossible versus unbuilt. Arithmetic
+  unchanged. The multi-instrument universe is named as the shared unblocker.
+  Same genre as R-COV-10/11, different scenarios.
+- **R-COV-14 — consolidated control-scope.** The anti-vacuity probe is
+  mandatory pre-scoring for every family; the probe must match each oracle's
+  own emptiness test; every guard ships with a negative control that clears
+  its condition and asserts it fires; every family work order names its
+  class-B (corpus-dead) fields up front. **Generalises R-COV-5**, which rules
+  an anti-vacuity guard for A3-4 alone.
+- **R-COV-15 — halt during an in-flight order, deferred by name.** Recorded at
+  addendum 77 as "C5-DEFER-1", which is not a legal ruling id. The name is
+  retained in prose; this is its handle. Its ledger-presence test already
+  exists at `test_c5_halt_boundary.py:159`.
+- **R-CER-8 — the R3 departure at `6d4ecee`.**
+  `test_k1_3s_limb_is_direction_blind` was a defect-pin written to fail when
+  the k1_3 repair landed. It fired as designed and was inverted inside the
+  repair act. **R3 forbids a check moving in the act it checks.** Ruled a
+  knowing exception rather than left unrecorded.
+
+### II. OPEN QUESTIONS — handles minted, PENDING_TRIGGER
+Each carries a mechanical condition, and each needs a hand-written evaluator
+plus a negative control. **There is no shared evaluator** — R-VOC-5 is the
+only precedent and takes two functions. That cost is stated here rather than
+discovered during act 2.
+- **R-COV-16 — the registration decision.** Live when the OUT_OF_SCOPE_REGISTER
+  count moves off 10, or the §46.3 register size moves off 180.
+- **R-WIRE-3 — pipeline reordering.** Live when any of the five named
+  governance gates stops preceding the recorder site in
+  `process_market_event`. An evaluator already exists:
+  `test_the_five_earlier_governance_gates_are_recorded_as_a_shortfall` does
+  the source-order analysis. **Correction to addendum 77:** it records five
+  gates preceding the recorder, not "2 of 7 refusals caught" — the figures are
+  consistent but the checked one is five.
+- **R-COV-17 — LiveBot consumes sizing.** Live when `live_bot.py` imports the
+  sizing module. The #54 follow-on.
+- **R-EST-15 — the H2 stamp audit flag.** Live when an H2 builder passes
+  `signal_value` or `lookback_bars` into an evaluation the `_pipeline_eval`
+  mapping also fills. Both fields are mapped and H2-builder-stamped today.
+
+### III. NOT A RULING, NOT A TRIGGER — §9's recount
+**The §9 recount cannot be PENDING_TRIGGER: its condition is already true.**
+The ledger records 78 builders; `len(BUILDER_PIN)` is 97. PENDING_TRIGGER
+means *not yet needed*, and filing a live discrepancy as a future one is decay
+in the safe-looking direction — the same failure `PENDING_RECORD` carries its
+reverse check to prevent.
+It is also not ruled here. **Ruling a count before the count is performed is
+what R1 forbids.** It is recorded as an owed repair: perform the recount,
+then rule the number.
+
+### IV. OWED — repairs, not rulings
+- **The §9 recount**, above. 78 recorded against 97 pinned.
+- **The stale `_k22()` fixture**, `validate_hjk.py:259` — reference-side only,
+  zero hits in this repo. Waits on the K2 build.
+- **The upstream oracle-defect pile** — wrong citations, §30/§22 mis-cites,
+  direction-blind and self-referential oracles.
+- **The §46.3 repair queue has no home in code.** Not in the register (no
+  queue status exists), not in `removal.py` or `scenario_changes.py` (both
+  govern a repair when performed, neither holds repairs owed), and `Route:
+  SCENARIO_DEFECT` holds a different set of six. It exists as ledger prose and
+  code comments only. Recorded, not fixed.
+
+### THE MARGIN THIS ENTRY MUST RESPECT
+`test_the_register_does_not_claim_to_be_exhaustive` asserts strictly that the
+ledger carries MORE distinct ruling ids than the register. At addendum 77 the
+figures were 59 and 58 — **a margin of one**, carried by `R-TOOL-2`, which is
+in the ledger and unregistered.
+This entry mints **eight** ids (59 → 67). Act 2 may register at most seven.
+Stated as arithmetic because a register that quietly reaches parity turns that
+test red for a reason unrelated to anything act 2 intended.
+
+### WHAT THIS ENTRY DOES NOT DO
+- Does not rule anything new. Every ruling in §I was ratified at addendum 77.
+- Does not register anything. That is act 2, and it needs eight evaluators and
+  controls it does not yet have.
+- Does not perform the §9 recount, repair `_k22()`, or touch the oracle pile.
+- Does not give the §46.3 repair queue a home in code.
+- Does not move a verdict. Scored 113, effective 51.36, floor 80, shortfall
+  28.64 — unchanged.
+Status: **M14 BLOCKED, unchanged** — coverage, ground truth, Sharia authority.
