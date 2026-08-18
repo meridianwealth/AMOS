@@ -17472,3 +17472,264 @@ green acts is exactly the condition under which a shortfall stops being read.
   the wider question stays answerable, and nothing asks it yet.
 
 Status: **M14 BLOCKED, unchanged** — coverage, ground truth, Sharia authority.
+
+---
+
+## Milestone 14 — addendum 80: four acts that score nothing — a family dropped, a wrong finding struck, a hazard closed, and a guard that caught its own act
+
+**Date:** 2026-08-18 · **Ratified by:** Hussain · **Suite:** 2096 → 2105
+passed + **1 FAILED** → 2109 passed, 5 skipped.
+
+**116 nominal, 52.73 effective — UNCHANGED.** **None of these four acts scores
+a scenario**, and two of them are ruled on a HAZARD rather than a defect. That
+is stated first, before anything else in this entry, because four acts in a row
+that move no verdict are exactly the acts a later reader mistakes for coverage.
+
+---
+
+### I. THE J3 + D5-3 READ-ONLY PASS — AND THE FAMILY IT DROPPED
+
+**THE PREMISE WAS WRONG FOUR WAYS.** The act was commissioned as *"J3 and D5-3,
+recount remainders"*. Measured:
+
+1. **J3-3 is already RUN**, scored and builder-pinned. The remainder is
+   **three**, not four.
+2. All four are **UNCLASSIFIED**, not BLOCKED. `classify()` returns
+   `NOT_INJECTABLE` / `Route.UNCLASSIFIED` for J3-1, J3-2, J3-4 and D5-3.
+3. **D5-3 appears ZERO times in this ledger.** `grep -c "D5-3"` returns 0, so
+   *"recount"* has no referent — there is no earlier count to recount against.
+4. **They need different machinery**, which splits the act rather than
+   combining it.
+
+**J3-2 AND D5-3 ARE VACUOUS PASSES ON AN EMPTY RECORD** — measured by probe,
+not read off the source.
+
+**J3-2's fail branch is UNREACHABLE.** Apex is **long-only by compliance
+rule**: `eligibility_registry.py:796` returns `"generate_sell_order": False` as
+the permitted response to an eligibility downgrade, so `SELL_TO_CLOSE` cannot
+be emitted anywhere in the estate. The oracle's failing limb has no producer
+and can have none while that rule stands.
+
+**D5-3 is dead on BOTH limbs.** `venue_reported_price` and
+`feed_observed_price` have **zero producers**; and in paper mode the venue
+price is **DERIVED FROM** the feed price — `paper_simulator.py:64`,
+`fill_price = reference_price * (1.0 + execution_bps / 10000.0)` — so the two
+**cannot disagree by construction**. Building a producer would not help: it
+would have to fabricate a disagreement the simulator's own arithmetic forbids.
+
+**J3-1 IS ORDER-FRAGILE.** The same two evaluations in reversed list order give
+**opposite verdicts**, confirmed experimentally rather than argued. It also
+scores **pre-onset evaluations**, alone in its family.
+
+**RULED (Hussain): J3 + D5-3 DROPPED from the buildable queue.** J3-1's
+`CapitalState` reconciler and J3-4's round-trip check **stay on the engineering
+list as real gaps that score nothing** — the distinction this programme keeps
+having to redraw between a mechanism worth building and a scenario worth
+scoring.
+
+**RULED (Hussain): J3-3 RECORDED as a §46.3(c) candidate, NOT retired.** Its
+builder computes `sum([0.1,0.2,0.3,0.4,0.5])` forward and reversed **with
+Python's own `sum`** and registers both; the oracle then compares two floats
+**CPython produced**. **No Apex module runs.** It is a test of the interpreter's
+floating-point associativity, scored as though it were a test of the system.
+Three ledger lines rest on it.
+
+#### THE HEADROOM ARITHMETIC — SURFACED, NOT RESOLVED
+
+§46.3 sizes the register at **180**, giving **81.82** effective against a floor
+of **80** — **1.82 of headroom**.
+
+| register | effective | headroom |
+|---|---|---|
+| 180 — as §46.3 sizes it | 81.82 | **1.82** |
+| 177 — less J3-1, J3-2, J3-4 | 80.45 | **0.45** |
+| 176 — less J3-3 as well | 80.00 | **0.00** |
+
+**The §46.3 route for this ONE family consumes the entire margin the amendment
+was written to provide.** Not a reason to keep a vacuous scenario, and it is
+not being used as one — it is the reason the amendment's sizing cannot absorb a
+second family of this kind, and that is a fact about §46.3 rather than about
+J3.
+
+---
+
+### II. THE R-EST-15 AUDIT — ACT 2'S FINDING WAS WRONG
+
+**ACT 2 MEASURED A CONJUNCTION AS TWO SEPARATE CLAUSES.** R-EST-15's condition
+asks whether **one evaluation** is *both* H2-stamped *and* `_pipeline_eval`-
+mapped. Act 2 checked each clause across the corpus independently, found each
+true somewhere, and concluded the conjunction held.
+
+**R-EST-15's condition is FALSE.** **No evaluation is both**, measured three
+independent ways. **Struck with a dated note, not erased**, and the act-2 test
+**inverted to assert the note carries the diagnosis** — so the record cannot
+quietly lose the fact that the register once held a ruling on a wrong
+measurement.
+
+**THE AUDIT FOUND A WIDER HAZARD THAN H2.** `kw.update(extra)` let a builder
+kwarg **silently override any mapped field** — last write wins, no warning, no
+report. A builder could replace a value Apex had computed and nothing anywhere
+would say so.
+
+**ONE override existed estate-wide** — `_b3_2`'s `source_available` — and it
+was **REDUNDANT**: the mapped and builder values are identical on all three
+evaluations, and B3-2 **PASSes both ways**. **Tidiness, not a defect.**
+
+**THE REGEX PASS RAN ONE FALSE POSITIVE IN TWO HITS**; the AST walk corrected
+it. **44 mapped fields, not 45** — `instrument` is a *parameter* of
+`_pipeline_eval`, not a mapped field. That confusion is now recorded inside
+`_apply_overrides`' own docstring, so it cannot be re-made as a bug in the
+guard.
+
+---
+
+### III. DECLARED OVERRIDES — THE BUILD
+
+**RULED:** an override must be **DECLARED** via `override={...}`; a bare kwarg
+naming a mapped field **raises**; a **REDUNDANT** declared override **raises**
+— an override that changes nothing is the shape the estate already rules a
+defect elsewhere; `_b3_2`'s line **DELETED**, with the measurement recorded at
+the deletion site.
+
+**THE FORBIDDEN SET IS DERIVED FROM `set(kw)` AT RUNTIME — no second list to
+drift.** A hand-maintained list of mapped fields would go stale the next time a
+family added one, and `kw` has changed on almost every build in this programme.
+**That is R-002's shape**, and it is refused here by construction rather than
+by discipline.
+
+**EXTENSION ACCEPTED BY RULING.** `_authority_eval` carried the **identical**
+hazard over **6 mapped fields across 7 call sites**, with **zero live
+overrides**. Guarded through **ONE shared helper** rather than a second guard —
+because two guards enforcing one rule is the same defect one layer up.
+
+**R-EST-15 registered PENDING_TRIGGER**, its evaluator asserting the
+conjunction **ON ONE OBJECT**, with a **control showing two separately-true
+clauses across a PAIR of evaluations do NOT satisfy it**. That control exists
+specifically so act 2's error cannot be re-made by a future evaluator.
+**Register 65 → 66, margin 67 > 66.**
+
+#### TWO SELF-CAUGHT DEFECTS
+
+**(a) `declared_repairs` counted every change rather than repairs.**
+`emit_register_rows.py` read `len(SCENARIO_CHANGES)`. **Indistinguishable from
+correct while the tuple was empty** — and the first entry ever added is **not a
+repair**, so the count would have been wrong on its first real use and right
+only while it was measuring nothing.
+
+**(b) `test_scenario_changes` asserted a STATE rather than an invariant.** It
+pinned `SCENARIO_CHANGES == ()`, so **the mechanism turned its own test red the
+first time it was used for its purpose**. Renamed and re-pinned to the
+invariant it was always meant to carry.
+
+Both are the same error in two places: a check that is satisfied by *emptiness*
+tells you nothing about the thing it names, and passes loudest exactly when it
+is measuring least.
+
+---
+
+### IV. THE SAME_COMMIT ORDERING EXCEPTION
+
+**THE DECLARED-OVERRIDES COMMIT TRIPPED ITS OWN NEW GUARD.** The
+`ScenarioChange` entry and the builder change landed in the **same commit**, so
+by the guard's own rule **the prediction predicted nothing**. Act III therefore
+closed with the suite **RED** — `1 failed, 2105 passed`.
+
+**RULED (Hussain): record the violation. Do not fake a prediction; do not
+rewrite the commit.**
+
+**The verdict WAS measured beforehand** — the R-EST-15 audit built B3-2 **twice**
+and recorded PASS both ways in `artifacts/r_est_15_audit_act_2026-08-18.md`.
+What is absent is not the prediction but **a strictly earlier COMMIT to hold
+it**, and there could not have been one: this is the **first entry
+`SCENARIO_CHANGES` has ever carried**, so the declaration mechanism and its
+first use necessarily landed together. **R-CER-8 cited as precedent** — the
+same shape, a rule met by a mechanism whose own first use it could not
+anticipate.
+
+Writing a prediction artifact now and re-pointing the entry at it would be the
+**post-hoc assertion addendum 43 forbids**, and would convert a visible
+violation into an invisible one.
+
+**THE GUARD IS NOT WEAKENED.** `ordering_verdict` is unchanged and **still
+returns SAME_COMMIT**; the entry still fails the ordering rule and says so.
+**The declared status must MATCH the actual failure**, so an exception naming a
+different failure clears nothing. **Three checks stop the exception becoming a
+parking space**: an unexcepted SAME_COMMIT entry still fails, an exception with
+no reason or no date is refused at construction, and `ORDERING_EXCEPTABLE` is
+pinned.
+
+**STRICTER THAN INSTRUCTED: `OUT_OF_ORDER` is NOT exceptable.** A prediction
+committed *after* its change is not a prediction, and no reason makes it one.
+`SAME_COMMIT` is the only status where a genuine prediction can exist and still
+be unorderable. `ORDERED` and `PENDING` are excluded too — excepting a clean
+status would be excepting nothing.
+
+---
+
+### CEREMONY
+
+**116 verdicts compared verbatim. MOVED: 0.** Governance 1.0, sharia 1.0,
+determinism 1.0, class-1 breaches none.
+
+**Suite 2096 → 2105 passed + 1 failed → 2109 passed, 5 skipped**; 2114
+collected. **Byte-pinned oracle files: 0 changed**; fidelity **30 passed**.
+Reference clean at **`1dc2ab5`**, untouched.
+
+*(The commissioning note gave this span as "2096 → 2106 → 2109 passed". The
+middle figure was **2105 passed and 1 FAILED**, not 2106 passed. The build
+wins, and the difference is not cosmetic: **act III ended RED, and that red is
+act IV's entire subject.** Recording it as a clean 2106 would erase the one
+fact the fourth act exists to preserve. 2096 was measured at act 2's commit in
+a throwaway worktree — 2101 collected, less 5 skipped — not derived.)*
+
+---
+
+### THE ARITHMETIC
+
+**116 nominal, 52.73 effective, floor 80, shortfall 27.27 — UNCHANGED.**
+
+**None of these four acts scores a scenario.** Acts III and IV are ruled on a
+**HAZARD rather than a defect** — the estate-wide override found exactly one
+instance and it was verdict-neutral — and **they are not coverage work.** Act I
+*removes* candidates rather than adding them; act II corrects a record.
+
+The shortfall is where addendum 79 left it, and no act in this entry moved it
+one way or the other.
+
+---
+
+### THE PATTERN WORTH NAMING
+
+**Four guards in this stretch fired correctly the FIRST time they were
+genuinely used** — the corpus-dead guard, the shape-aware probe, the
+mapping-completeness guard, and the ordering guard, which caught **its own
+act**.
+
+**And three needed correcting before they were worth trusting:** addendum 71's
+corpus-dead criteria, addendum 74's shape-blind probe formula, and the R-002
+boundary guard that **forbade documenting the boundary it enforced** (addendum
+79(c)).
+
+**One bad guard is an incident; the rate is the finding.** Roughly as many
+guards in this stretch have needed repair as have worked first time — and every
+one of the repairs was found by *using* the guard, never by reviewing it. The
+practical consequence is already standing policy and is restated here because
+the run of green acts makes it easy to drop: **a new guard is not evidence
+until something has failed it.**
+
+---
+
+### WHAT THIS ENTRY DOES NOT DO
+
+- **Does not retire J3-3**, or any §46.3 candidate. Recorded as a candidate;
+  the retirement is its own act with its own ruling.
+- **Does not perform the §9 recount** — 78 recorded against 97 pinned, ruled
+  its own act and still outstanding.
+- **Does not repair `k2_1`'s `>` horizon guard or the stale `_k22()` fixture.**
+  One reference-side act, queued, **prediction-first**.
+- **Does not build J3-1's `CapitalState` reconciler or J3-4's round-trip
+  check.** Both stay on the engineering list; neither scores anything.
+- **Does not move any verdict**, and does not claim the H2 trigger is
+  unreachable — only that no evaluation satisfies R-EST-15's conjunction today.
+
+Status: **M14 BLOCKED, unchanged** — coverage, ground truth, Sharia authority.
