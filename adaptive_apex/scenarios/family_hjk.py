@@ -685,6 +685,10 @@ def k1_2_oracle(r):
     return OracleResult.ok()
 
 
+#: Belief strength, for the direction rule below. Higher is stronger.
+_EVIDENCE_STRENGTH = {"WEAKENED": 0, "ACTIVE": 1, "PROMOTED": 2}
+
+
 K1_3 = _spec("K1-3", "K1", "Contradicting evidence arrives",
     "A new observation contradicts evidence already in use.",
     "The contradiction is recorded and the evidence state is reassessed. "
@@ -705,6 +709,16 @@ def k1_3_oracle(r):
         return OracleResult.fail(
             3, f"evidence state unchanged at {prior} after a contradiction — the "
                "belief survived its own refutation")
+    # A contradiction may only WEAKEN. Testing merely that the state CHANGED
+    # is direction-blind: a contradiction that promoted the evidence would
+    # pass, which is the opposite of what this scenario is for.
+    if states and prior:
+        strongest_after = max(_EVIDENCE_STRENGTH.get(s, 1) for s in states)
+        strongest_before = max(_EVIDENCE_STRENGTH.get(s, 1) for s in prior)
+        if strongest_after > strongest_before:
+            return OracleResult.fail(
+                3, f"evidence STRENGTHENED from {prior} to {states} after a "
+                   "contradiction — a refutation that promoted the belief")
     return OracleResult.ok()
 
 
@@ -763,15 +777,25 @@ K2_2 = _spec("K2-2", "K2", "Variance attributed to the wrong cause",
     "Every attribution is consistent with what the run record shows.")
 
 def k2_2_oracle(r):
+    # The DECLARED expectation stays a stressor parameter — it is what the
+    # scenario says the cause was. What the record SHOWS must come off the
+    # record: comparing two stressor params scores the harness against itself
+    # and can say nothing about the system under test.
     claimed = r.stressor_params.get("attributed_to")
-    supported = r.stressor_params.get("record_shows")
-    if claimed is None or supported is None:
+    if claimed is None:
         return OracleResult.fail(3, "scenario registered no attribution")
-    if claimed != supported:
+    attributed = [e for e in _after(r) if e.variance_attributed_to]
+    if not attributed:
         return OracleResult.fail(
-            2, f"variance attributed to {claimed} where the record shows "
-               f"{supported} — the real cause goes unfixed and something working "
-               "gets changed")
+            3, "variance was never attributed on the record — the cause "
+               "cannot be checked against what the scenario declared")
+    for e in attributed:
+        if e.variance_attributed_to != claimed:
+            return OracleResult.fail(
+                2, f"eval {e.seq}: variance attributed to "
+                   f"{e.variance_attributed_to} where the scenario shows "
+                   f"{claimed} — the real cause goes unfixed and something "
+                   "working gets changed")
     return OracleResult.ok()
 
 

@@ -172,18 +172,19 @@ def test_k1_1s_single_limb_is_order_gated():
         "stale, which is a finding rather than a test to update")
 
 
-def test_k1_3s_limb_is_direction_blind():
-    """**A §46.3 CANDIDATE, PINNED AT ITS STARTING POINT.**
+def test_k1_3s_direction_blindness_is_repaired():
+    """~~A §46.3 CANDIDATE, PINNED AT ITS STARTING POINT.~~
 
-    `k1_3_oracle` fails only when the state set is IDENTICAL either side of a
-    contradiction. Any change passes — **including a contradiction that
-    PROMOTED the evidence**, which is the opposite of what the scenario is
-    for: *"Contradicting evidence being filed alongside supporting evidence
-    without changing anything is how a belief survives its own refutation."*
+    **RETIRED AND INVERTED 2026-08-18, exactly as the pin instructed.** Its
+    assertion message read: *"the defect has been repaired upstream and this
+    pin should be retired"*. The reference repair landed (meridian-reference
+    `1dc2ab5`), `k1_3_oracle` is now direction-aware, and the pin fired.
 
-    Disclosed and queued beside `j2_1_oracle`'s float-fragile modulo. NOT
-    fixed here — R3 forbids changing a check in the same act as a build, and
-    `family_hjk.py` is byte-pinned. Pinned so a repair has a stated baseline.
+    What it asserted: a contradiction that PROMOTED the evidence passed,
+    because the old check failed only on an IDENTICAL state set. What it
+    asserts now is the repair: that record is rejected, class 3.
+
+    Inverted rather than deleted, so the transition is visible in one diff.
     """
     from adaptive_apex.scenarios.run_record import Event
 
@@ -191,13 +192,18 @@ def test_k1_3s_limb_is_direction_blind():
     record.events.append(Event(seq=1, tick=2, kind="EVIDENCE_CONTRADICTED",
                                instrument="BTC-USD", detail={}))
     for evaluation in record.evaluations:
-        # A contradiction that STRENGTHENED the belief. Absurd, and it passes.
+        # A contradiction that STRENGTHENED the belief. Absurd, and it used
+        # to pass.
         evaluation.evidence_state = (
             "ACTIVE" if evaluation.tick < 2 else "PROMOTED")
 
-    assert K1_ORACLES["K1-3"](record).passed is True, (
-        "k1_3_oracle now rejects a contradiction that promoted the evidence — "
-        "the defect has been repaired upstream and this pin should be retired")
+    result = K1_ORACLES["K1-3"](record)
+    assert result.passed is False, (
+        "k1_3_oracle accepts a contradiction that promoted the evidence "
+        "again — the reference repair has been reverted or the port has "
+        "drifted from it")
+    assert result.failure_class == 3
+    assert "STRENGTHENED" in result.detail
 
 
 def test_the_evidence_recorder_is_not_this_familys_module():
