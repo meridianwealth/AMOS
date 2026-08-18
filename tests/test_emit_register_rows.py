@@ -15,6 +15,7 @@ import pytest
 from adaptive_apex.scenarios.decline_evidence import DeclineEvidence, Route
 from scripts.emit_register_rows import (
     OWNER_BY_ROUTE,
+    OwnerOverrideRefused,
     PROPOSED_STATUS,
     already_raised,
     build_candidates,
@@ -175,13 +176,69 @@ def test_a_scenario_that_now_scores_is_not_raised_at_all():
 
 
 def test_case_3_emits_the_m8_register_as_one_grouped_row():
-    """#54's precedent: several scenario ids in a single row."""
+    """#54's precedent: several scenario ids in a single row.
+
+    **RE-ROUTED 2026-08-18 (R-COV-13).** ~~`route == OUT_OF_SCOPE_REGISTER`~~ —
+    the ten are now `BLOCKED` under §46.3. The row is unchanged in shape; what
+    moved is the disposition it carries.
+
+    **AND THE OWNER IS ASSERTED AGAINST THE DERIVATION, NOT WITH IT.**
+    `OWNER_BY_ROUTE[BLOCKED]` is Engineering. This row must say Architecture
+    anyway (ruling 3), so the assertion below is only meaningful because it
+    disagrees with what the route derives — which is the whole point of the
+    override and the reason it is spelled out here rather than inherited.
+    """
     result = build_candidates(_ARTIFACT, _ARTIFACT, [])
     m8 = [c for c in result["candidates"]
-          if c["route"] == Route.OUT_OF_SCOPE_REGISTER.value]
+          if c["route"] == Route.BLOCKED.value]
     assert len(m8) == 1, "the ten must be one row, not ten"
     assert len(m8[0]["scenario_ids"]) == 10
     assert m8[0]["owner"] == "Architecture"
+    assert m8[0]["owner"] != OWNER_BY_ROUTE[Route.BLOCKED], (
+        "the override no longer disagrees with the derivation — either "
+        "OWNER_BY_ROUTE changed or the override was dropped, and ruling 3's "
+        "point (Engineering cannot trade a second instrument) has been lost")
+
+
+def test_case_3_does_not_sweep_in_the_engineering_blocked_scenarios():
+    """**THE SELECTOR MOVED FROM ROUTE TO REGISTER MEMBERSHIP, AND THIS IS WHY.**
+
+    Before R-COV-13 the ten WERE the whole of `OUT_OF_SCOPE_REGISTER`, so the
+    route was a safe selector. They now share `BLOCKED` with declines that are
+    genuinely engineering-blocked — an order path, a producer, a constructor
+    wiring. Selecting on the route alone would group those into the Milestone 8
+    row and hand them an owner who is not waiting on them.
+    """
+    from adaptive_apex.runtime.universe_applicability import (
+        not_applicable_at_current_scope)
+    from adaptive_apex.scenarios.apex_harness_m11 import classify, scenario_ids
+
+    blocked = {s for s in scenario_ids()
+               if getattr(classify(s).evidence, "route", None) is Route.BLOCKED}
+    register_gated = set(not_applicable_at_current_scope())
+    engineering_blocked = blocked - register_gated
+    assert engineering_blocked, (
+        "no engineering-blocked scenario remains, so this control proves "
+        "nothing — it needs at least one BLOCKED decline outside the register")
+
+    result = build_candidates(_ARTIFACT, _ARTIFACT, [])
+    m8 = [c for c in result["candidates"]
+          if c["route"] == Route.BLOCKED.value][0]
+    assert not set(m8["scenario_ids"]) & engineering_blocked, (
+        f"case 3 swept in {sorted(set(m8['scenario_ids']) & engineering_blocked)}"
+        " — these are blocked on work engineering can actually do")
+
+
+def test_a_redundant_owner_override_is_refused():
+    """An override that agrees with the derivation records a disagreement that
+    does not exist, and would go stale invisibly if `OWNER_BY_ROUTE` ever moved
+    to agree with it. Same rule as the harness's declared field overrides."""
+    with pytest.raises(OwnerOverrideRefused):
+        _row(Route.BLOCKED, ["B2-1"], None, "why", owner="Engineering")
+
+    # And the override still works where it genuinely disagrees.
+    assert _row(Route.BLOCKED, ["B2-1"], None, "why",
+                owner="Architecture")["owner"] == "Architecture"
 
 
 def test_case_4_does_not_fire_while_the_mechanism_is_still_absent():

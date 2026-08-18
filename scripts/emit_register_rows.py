@@ -174,13 +174,34 @@ def build_candidates(prior: dict, current: dict, rows: list) -> dict:
 
     # --- case 3: the Milestone 8 register. Grouped into ONE row, following
     # #54's precedent of naming several scenario ids in a single row.
-    m8 = [sid for sid, _ in by_route.get(Route.OUT_OF_SCOPE_REGISTER, [])]
+    #
+    # **SELECTED BY REGISTER MEMBERSHIP, NOT BY ROUTE — changed 2026-08-18
+    # under R-COV-13.** The ten used to be the whole of
+    # `Route.OUT_OF_SCOPE_REGISTER`, so the route WAS the selector. They are
+    # now `Route.BLOCKED`, which they share with five declines that are
+    # genuinely engineering-blocked (an order path, a producer, a constructor
+    # wiring). Routing on BLOCKED would sweep those five into this row and
+    # hand them the wrong owner. The register is the authority for who is in
+    # this set, so it is asked directly — consulted, not copied (R-002).
+    from adaptive_apex.runtime.universe_applicability import (
+        not_applicable_at_current_scope)
+
+    register_gated = set(not_applicable_at_current_scope())
+    m8 = [sid for sid, _ in by_route.get(Route.BLOCKED, [])
+          if sid in register_gated]
     if m8:
         candidates.append(_row(
-            Route.OUT_OF_SCOPE_REGISTER, sorted(m8), None,
-            "excluded by Milestone 8's applicability register — a register "
-            "status, not a §46 disposition. It rests on a claim about the "
-            "domain and reduces what the suite can demonstrate."))
+            Route.BLOCKED, sorted(m8), None,
+            "BLOCKED under §46.3 pending a multi-instrument traded universe "
+            "— reclassified 2026-08-18 from a Milestone 8 register status, "
+            "which was not a §46 disposition at all and read as impossible "
+            "rather than unbuilt. The unblocking condition is named and "
+            "machine-checkable: `traded_universe` in `config/system.yaml` "
+            "carrying more than one member. It reduces what the suite can "
+            "demonstrate until then.",
+            # RULING 3, 2026-08-18: explicit, because BLOCKED derives
+            # Engineering and Engineering cannot trade a second instrument.
+            owner="Architecture"))
 
     # --- case 4: a build landed and the scenario still does not score. R3:
     # *"Where a build does not move the verdict, that is the finding."*
@@ -274,7 +295,33 @@ def build_candidates(prior: dict, current: dict, rows: list) -> dict:
     }
 
 
-def _row(route, scenario_ids, ev, why: str) -> dict:
+class OwnerOverrideRefused(Exception):
+    """An explicit owner was supplied that the route already derives."""
+
+
+def _row(route, scenario_ids, ev, why: str, *, owner: str = None) -> dict:
+    """`owner` is DERIVED from the route unless explicitly overridden.
+
+    **THE OVERRIDE EXISTS FOR EXACTLY ONE CASE, RULED 2026-08-18 (R-COV-13
+    ruling 3).** When the Milestone 8 ten moved to `Route.BLOCKED`, they
+    inherited BLOCKED's owner — Engineering — and that is wrong: **Engineering
+    cannot unblock them.** Every other BLOCKED decline waits on something
+    engineering can build (an order path, a producer, a constructor wiring).
+    These ten wait on a decision to trade a second instrument, which is a
+    governance call. Deriving the owner would have silently transferred ten
+    scenarios to a team with no means to act on them.
+
+    **The override is DECLARED, never silent, and a redundant one raises.**
+    Same shape as `apex_harness._apply_overrides`: an override that changes
+    nothing is not a no-op, it is a claim that the derivation is wrong where
+    it is in fact right, and it would go stale invisibly if `OWNER_BY_ROUTE`
+    ever changed to agree with it.
+    """
+    derived = OWNER_BY_ROUTE[route]
+    if owner is not None and owner == derived:
+        raise OwnerOverrideRefused(
+            f"owner {owner!r} is what {route.value} already derives — a "
+            "redundant override records a disagreement that does not exist")
     bits = [why]
     if ev is not None:
         if ev.record_field:
@@ -291,7 +338,7 @@ def _row(route, scenario_ids, ev, why: str) -> dict:
         "key": evidence_key(route.value, scenario_ids, body),
         "route": route.value,
         "scenario_ids": scenario_ids,
-        "owner": OWNER_BY_ROUTE[route],
+        "owner": derived if owner is None else owner,
         "body": body,
         "blocks": f"Stage 1 scenario coverage; {len(scenario_ids)} of 176 unscored",
         "status": PROPOSED_STATUS,

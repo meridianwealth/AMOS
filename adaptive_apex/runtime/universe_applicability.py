@@ -177,3 +177,58 @@ def not_applicable_at_current_scope() -> tuple[str, ...]:
         e.scenario_id for e in REGISTER
         if e.status is Applicability.NOT_APPLICABLE_AT_CURRENT_SCOPE
     )
+
+
+# ===================================================== THE SHARED UNBLOCKER
+#
+# Added 2026-08-18 under R-COV-13, which ruled these ten from
+# NOT_APPLICABLE to BLOCKED under §46.3. §46.3's own words: *"A flagged
+# scenario names what would unblock it."*
+#
+# WHY IT LIVES HERE AND NOT IN THE HARNESS. This register is already the
+# authority for WHY each of the ten declines — it carries a per-scenario
+# reason for every entry above. The condition that would clear them is the
+# same property one level up: this register's entire premise is n=1. A
+# harness that spelled the unblocker out itself would be a second statement
+# of one fact, which is R-002's shape and is the defect the harness's own
+# classification comment already names. So the harness CONSULTS this and
+# copies nothing.
+
+#: The config key that decides it, named rather than described so the claim
+#: can be checked against the file instead of believed.
+TRADED_UNIVERSE_KEY = "traded_universe"
+TRADED_UNIVERSE_FILE = "config/system.yaml"
+
+#: The condition that unblocks every scenario this register declines.
+#:
+#: **Deliberately anchored on a value, not on an intention.** "When Apex
+#: supports multiple instruments" is unfalsifiable prose that could be read
+#: as satisfied at any time by anyone. `traded_universe` growing beyond one
+#: member is a fact about a file, and `test_universe_applicability.py`
+#: asserts it is exactly 1 TODAY — so the day it grows, that check fires and
+#: these ten are forced back onto the table rather than sitting here still
+#: labelled blocked. That is the same design as `DeclineEvidence`'s
+#: `absent_symbol`: a claim whose only route to green is the world changing
+#: or the claim being withdrawn, never a re-recorded baseline.
+MULTI_INSTRUMENT_UNBLOCKER = (
+    "A MULTI-INSTRUMENT TRADED UNIVERSE. Every scenario in Milestone 8's "
+    "applicability register assumes Apex holds or evaluates more than one "
+    "instrument; Apex trades exactly one. The unblocking condition is "
+    f"`{TRADED_UNIVERSE_KEY}` in `{TRADED_UNIVERSE_FILE}` carrying more than "
+    "one member (it carries exactly one, BTC-USD, sourced to the approval "
+    "pack). This is NOT an engineering build: no amount of code makes a "
+    "second instrument tradeable, so the decision is a governance one and "
+    "the ten stay Architecture-owned. Until it changes, each of the ten is "
+    "unbuilt against a named condition — not impossible."
+)
+
+
+def shared_unblocker() -> str:
+    """What would unblock every scenario this register declines.
+
+    One string for all ten, and that is the honest shape: they do not have
+    ten different blockers, they have one, and ten inline copies of it would
+    drift the moment the universe changed. The harness calls this; it does
+    not restate it.
+    """
+    return MULTI_INSTRUMENT_UNBLOCKER

@@ -55,6 +55,7 @@ from adaptive_apex.runtime.execution_token import (
 from adaptive_apex.runtime.live_risk import LiveRiskManager
 from adaptive_apex.runtime.universe_applicability import (
     Applicability,
+    shared_unblocker,
     status_for,
 )
 from adaptive_apex.scenarios.apex_harness import (
@@ -152,18 +153,45 @@ def _applicability_kind(sid: str) -> Optional[Classification]:
     if status is Applicability.NOT_APPLICABLE_AT_CURRENT_SCOPE:
         return Classification(
             "NOT_APPLICABLE",
-            "Milestone 8 applicability register: assumes a multi-instrument "
-            "universe Apex does not have",
-            # The generic line above DISCARDS the per-scenario reason the
+            # ~~"Milestone 8 applicability register: assumes a multi-instrument
+            # universe Apex does not have"~~ — REWRITTEN 2026-08-18 under
+            # R-COV-13 ruling 1. The struck text stated an IMPOSSIBILITY, which
+            # is the claim R-COV-13 found false: these ten are unbuilt against
+            # a condition nobody has met, not incapable of ever being run.
+            #
+            # ~~"The reason string is left byte-identical because tests assert
+            # its content."~~ — THAT COMMENT WAS FALSE AND HAD ALWAYS BEEN
+            # FALSE. Measured 2026-08-18: no test asserts this string's
+            # content. The only test-side occurrence is a module docstring in
+            # `test_scenario_results_m11.py`; the assertions that do exist are
+            # `assert o.reason` (non-empty) and a >60-chars/contains-"Apex"
+            # sweep that iterates `not_registrable` and never reaches these
+            # ten. A constraint nobody checked had been deterring edits for as
+            # long as it had existed.
+            "Milestone 8 applicability register: BLOCKED pending a "
+            "multi-instrument traded universe. Apex trades exactly one "
+            "instrument, so the scenario cannot be exercised YET — it is not "
+            "impossible, and the condition that would clear it is named in "
+            "the evidence rather than left to inference",
+            # The generic line above still DISCARDS the per-scenario reason the
             # register already carries (`universe_applicability.py:83-144`) —
             # the same complaint this module exists to answer, one level down.
             # The evidence names the register entry rather than copying its
             # prose: the register is the authority, and duplicating its text
-            # here would be the R-002 shape again. The reason string is left
-            # byte-identical because tests assert its content.
+            # here would be the R-002 shape again.
+            #
+            # ROUTE ONLY (R-COV-13 ruling 4). `kind` stays "NOT_APPLICABLE":
+            # there is no BLOCKED member of the kind vocabulary, and changing
+            # it would move `summary()["not_applicable"]`, the balance line in
+            # `test_scenario_results_m11.py`, and `_out_of_scope_count()` —
+            # turning a truthfulness fix into a count-moving act.
+            # **THE RESIDUAL INCONSISTENCY IS REAL AND IS NOT RESOLVED HERE:**
+            # the coarse bucket still reads NOT_APPLICABLE while the §46.3
+            # disposition reads BLOCKED. Recorded rather than papered over.
             evidence=DeclineEvidence(
-                route=Route.OUT_OF_SCOPE_REGISTER,
-                register_entry=sid))
+                route=Route.BLOCKED,
+                register_entry=sid,
+                unblocked_by=shared_unblocker()))
     return None
 
 

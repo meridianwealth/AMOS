@@ -81,6 +81,7 @@ from adaptive_apex.runtime.live_risk import LiveRiskManager
 from adaptive_apex.runtime.pipeline import RuntimePipeline
 from adaptive_apex.runtime.universe_applicability import (
     Applicability,
+    shared_unblocker,
     status_for,
 )
 from adaptive_apex.scenarios.decline_evidence import (
@@ -2357,15 +2358,27 @@ def classify(scenario_id: str) -> Classification:
         if status_for(scenario_id) is Applicability.NOT_APPLICABLE_AT_CURRENT_SCOPE:
             return Classification(
                 "NOT_APPLICABLE",
-                "Milestone 8 applicability register: assumes a multi-instrument "
-                "universe Apex does not have",
-                # No E or F scenario is in Milestone 8's register today, so
-                # this branch is unreached. It carries evidence anyway: an
-                # unreached branch that would raise the moment it IS reached is
-                # a trap, and the register entry is knowable here.
+                # ~~"assumes a multi-instrument universe Apex does not have"~~
+                # REWRITTEN 2026-08-18 under R-COV-13, in step with the M11
+                # twin. Kept deliberately in sync: this branch is UNREACHED
+                # today (no E or F scenario sits in Milestone 8's register),
+                # and an unreached branch is exactly where a divergence hides
+                # — the suite cannot catch a route that never executes. The
+                # two would then disagree the first time an E or F scenario
+                # entered the register, which is the worst moment to discover
+                # it.
+                "Milestone 8 applicability register: BLOCKED pending a "
+                "multi-instrument traded universe. Apex trades exactly one "
+                "instrument, so the scenario cannot be exercised YET — it is "
+                "not impossible, and the condition that would clear it is "
+                "named in the evidence rather than left to inference",
+                # It carries evidence anyway: an unreached branch that would
+                # raise the moment it IS reached is a trap, and both the
+                # register entry and the shared unblocker are knowable here.
                 evidence=DeclineEvidence(
-                    route=Route.OUT_OF_SCOPE_REGISTER,
-                    register_entry=scenario_id))
+                    route=Route.BLOCKED,
+                    register_entry=scenario_id,
+                    unblocked_by=shared_unblocker()))
     except KeyError:
         pass          # not in the register at all — the register is partial
     return Classification("RUN", "")
