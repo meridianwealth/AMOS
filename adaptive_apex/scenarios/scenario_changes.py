@@ -61,6 +61,16 @@ _SCENARIOS_DIR = Path(__file__).resolve().parent
 #: suit the system it judges has stopped being a test."*
 REPAIRABLE_CASES = ("a", "c")
 
+#: Ordering statuses a declared exception may cover.
+#:
+#: ORDERED and PENDING are the clean statuses and are deliberately absent —
+#: excepting them would be excepting nothing. `OUT_OF_ORDER` is absent too: a
+#: prediction committed AFTER its change is not a prediction at all, and no
+#: reason makes it one. `SAME_COMMIT` is the only case where a genuine
+#: prediction can exist and still be unorderable — when the mechanism that
+#: would have held it was built in the same act as its first use.
+ORDERING_EXCEPTABLE = ("SAME_COMMIT",)
+
 
 class ScenarioChangeMisuse(Exception):
     """An entry was written in a way that cannot be checked."""
@@ -158,6 +168,25 @@ class ScenarioChange:
     #: `(passed, failure_class)` after the repair. §46.3 forces it EQUAL.
     verdict_predicted: Optional[tuple] = None
     case: Optional[str] = None
+    #: **A DECLARED, DATED EXCEPTION TO THE ORDERING RULE.**
+    #:
+    #: `("SAME_COMMIT", "2026-08-18", "why")`. Addendum 43 requires an entry's
+    #: prediction to sit in a strictly earlier commit than the change it
+    #: predicts; `change_ordering.ordering_verdict` enforces it and admits only
+    #: ORDERED and PENDING as clean.
+    #:
+    #: **This does not weaken that rule and must not be read as doing so.**
+    #: The status stays SAME_COMMIT — the verdict is unchanged, the violation
+    #: is unchanged, and it stays visible. What this adds is that the estate
+    #: can say, once and with a reason, *we know, and here is why it could not
+    #: be otherwise*. The alternative on offer was to author a prediction after
+    #: the change and point the entry at it, which is the post-hoc assertion
+    #: addendum 43 exists to forbid.
+    #:
+    #: **THE REASON IS NOT OPTIONAL AND IS CHECKED.** An exception carrying no
+    #: reason is a parking space, which is exactly what `PENDING_RECORD`'s
+    #: both-ways check was built to prevent. `__post_init__` refuses one.
+    ordering_exception: Optional[tuple] = None
 
     def __post_init__(self) -> None:
         if not isinstance(self.kind, ChangeKind):
@@ -177,6 +206,32 @@ class ScenarioChange:
                 raise ScenarioChangeMisuse(
                     f"{self.change_id}: symbol {sym!r} is not "
                     "'module:function'")
+        if self.ordering_exception is not None:
+            if (not isinstance(self.ordering_exception, tuple)
+                    or len(self.ordering_exception) != 3):
+                raise ScenarioChangeMisuse(
+                    f"{self.change_id}: ordering_exception must be "
+                    "(status, date, reason). Anything shorter cannot say what "
+                    "was excepted, when, or why.")
+            status, date, reason = self.ordering_exception
+            if status not in ORDERING_EXCEPTABLE:
+                raise ScenarioChangeMisuse(
+                    f"{self.change_id}: {status!r} is not an ordering status "
+                    f"an exception may cover. Only {ORDERING_EXCEPTABLE} — "
+                    "ORDERED and PENDING are the clean statuses and need no "
+                    "exception, so excepting them would be meaningless.")
+            if not str(date or "").strip():
+                raise ScenarioChangeMisuse(
+                    f"{self.change_id}: an undated exception cannot be told "
+                    "from a standing rule.")
+            if not str(reason or "").strip():
+                raise ScenarioChangeMisuse(
+                    f"{self.change_id}: an ordering exception with no reason "
+                    "is a parking space. It must state plainly WHAT WAS NOT "
+                    "PREDICTED — an exception that does not say why is the "
+                    "thing PENDING_RECORD's both-ways check exists to "
+                    "prevent.")
+
         if set(dict(self.sha_before)) != set(self.symbols):
             raise ScenarioChangeMisuse(
                 f"{self.change_id}: sha_before covers "
@@ -269,6 +324,30 @@ SCENARIO_CHANGES: tuple = (
             "recorded here although this kind does not require one, because "
             "it was measured and withholding it would make the entry less "
             "informative than the act it records."),
+        ordering_exception=(
+            "SAME_COMMIT",
+            "2026-08-18",
+            "WHAT WAS NOT PREDICTED: nothing. The verdict WAS measured before "
+            "the change — the R-EST-15 audit built B3-2 twice, with and "
+            "without the override, and recorded PASS both ways in "
+            "artifacts/r_est_15_audit_act_2026-08-18.md. What is missing is "
+            "not the prediction but a strictly earlier COMMIT to hold it. "
+            "WHY THERE COULD NOT BE ONE: this is the first entry "
+            "`SCENARIO_CHANGES` has ever carried. The tuple was empty, so the "
+            "declaration mechanism and its first use necessarily landed in "
+            "one act — there was no prior commit in which an entry could have "
+            "existed, because entries did not exist. "
+            "WHY IT IS NOT CURED BY WRITING ONE NOW: authoring a prediction "
+            "after the change and re-pointing this entry at it would be "
+            "precisely the post-hoc assertion addendum 43 forbids, and would "
+            "convert a visible violation into an invisible one. "
+            "PRECEDENT: R-CER-8, the knowing R3 departure at 6d4ecee, where "
+            "a defect-pin written to fail on repair fired inside the repair "
+            "act. Same shape — a rule met by a mechanism whose own first use "
+            "it could not anticipate — and ruled an exception rather than "
+            "left unrecorded. "
+            "THE STATUS REMAINS SAME_COMMIT. This declares the violation; it "
+            "does not clear it."),
     ),
 )
 

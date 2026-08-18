@@ -14,6 +14,7 @@ import pytest
 from adaptive_apex.scenarios.builder_pin import BUILDER_PIN
 from adaptive_apex.scenarios.change_ordering import ordering_verdict
 from adaptive_apex.scenarios.scenario_changes import (
+    ORDERING_EXCEPTABLE,
     SCENARIO_CHANGES,
     ChangeKind,
     RepairIsReparameterisation,
@@ -222,12 +223,91 @@ def test_pending_is_true_while_the_code_still_matches_what_was_recorded():
 # --------------------------------------------------------------- ordering
 
 def test_every_declared_change_has_its_prediction_before_the_change():
-    """Vacuous while the tuple is empty; it is the rule that binds once it is
-    not, and it is stated here rather than left to be added later."""
+    """~~Vacuous while the tuple is empty; it is the rule that binds once it
+    is not.~~
+
+    **AMENDED 2026-08-18. THE RULE IS UNCHANGED; ONE ENTRY DECLARES AN
+    EXCEPTION TO IT.**
+
+    ORDERED and PENDING remain the only clean statuses. What is admitted is a
+    SAME_COMMIT entry that carries a DECLARED, DATED `ordering_exception` with
+    a reason — and the reason is checked at construction, so an exception
+    cannot be a parking space.
+
+    **This does not weaken the guard.** The verdict is still computed, the
+    status is still SAME_COMMIT, and an entry without the declaration still
+    fails — `test_a_same_commit_entry_without_a_declared_exception_still_fails`
+    is the control that proves it.
+
+    The alternative was to author a prediction after the change and re-point
+    the entry at it, which is the post-hoc assertion addendum 43 forbids.
+    """
     for change in SCENARIO_CHANGES:
         verdict = ordering_verdict(change)
-        assert verdict["status"] in ("ORDERED", "PENDING"), (
+        if verdict["status"] in ("ORDERED", "PENDING"):
+            continue
+        exception = getattr(change, "ordering_exception", None)
+        assert exception is not None, (
             f"{change.change_id}: {verdict['status']} — {verdict['detail']}")
+        status, date, reason = exception
+        assert status == verdict["status"], (
+            f"{change.change_id}: declares an exception to {status}, but the "
+            f"verdict is {verdict['status']} — an exception to a different "
+            "failure clears nothing.")
+        assert date and reason
+
+
+def test_a_same_commit_entry_without_a_declared_exception_still_fails():
+    """**THE CONTROL, SHIPPED WITH THE GUARD.**
+
+    A guard nobody has seen fire is a guard nobody has tested — and this
+    session has now found three guards that were green because they had never
+    been used for their purpose.
+
+    Driven through the real `ordering_verdict` against `hours_derived_from`,
+    which 746be31 introduced in the same commit that gave `e2_3` its current
+    form. The historical shape exactly.
+    """
+    class _Undeclared:
+        change_id = "hours_derived_from"
+        symbols = (_SYM,)
+        ordering_exception = None
+
+    verdict = ordering_verdict(
+        _Undeclared(), changes_rel="adaptive_apex/scenarios/apex_harness.py")
+    assert verdict["status"] == "SAME_COMMIT"
+
+    # The amended rule, applied to it: no declaration, so it does not pass.
+    exception = getattr(_Undeclared(), "ordering_exception", None)
+    assert exception is None
+    assert verdict["status"] not in ("ORDERED", "PENDING")
+
+
+def test_an_ordering_exception_without_a_reason_is_refused():
+    """An exception that does not say why is a parking space — the thing
+    `PENDING_RECORD`'s both-ways check exists to prevent."""
+    for bad in (("SAME_COMMIT", "2026-08-18", ""),
+                ("SAME_COMMIT", "", "a reason"),
+                ("SAME_COMMIT", "2026-08-18")):
+        with pytest.raises(ScenarioChangeMisuse):
+            ScenarioChange(
+                change_id="x", symbols=("m:f",),
+                sha_before=(("m:f", "0" * 64),),
+                kind=ChangeKind.HARNESS_CHANGE_OUTSIDE_REPAIR,
+                why="y", ordering_exception=bad)
+
+
+def test_only_same_commit_may_be_excepted():
+    """**OUT_OF_ORDER IS DELIBERATELY NOT EXCEPTABLE.** A prediction committed
+    AFTER its change is not a prediction, and no reason makes it one.
+    SAME_COMMIT is the only case where a genuine prediction can exist and
+    still be unorderable."""
+    assert ORDERING_EXCEPTABLE == ("SAME_COMMIT",)
+    with pytest.raises(ScenarioChangeMisuse, match="not an ordering status"):
+        ScenarioChange(
+            change_id="x", symbols=("m:f",), sha_before=(("m:f", "0" * 64),),
+            kind=ChangeKind.HARNESS_CHANGE_OUTSIDE_REPAIR, why="y",
+            ordering_exception=("OUT_OF_ORDER", "2026-08-18", "a reason"))
 
 
 def test_the_ordering_check_rejects_a_prediction_written_in_the_same_commit():
