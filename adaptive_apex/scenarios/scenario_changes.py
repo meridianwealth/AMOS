@@ -225,7 +225,52 @@ class ScenarioChange:
 #: **Empty at landing, deliberately.** The four historical repairs are not
 #: retro-blessed: an entry written now would claim a prediction that was never
 #: made, which is the practice this exists to end rather than to legitimise.
-SCENARIO_CHANGES: tuple = ()
+SCENARIO_CHANGES: tuple = (
+    # ══════════ 2026-08-18 — the declared-override guard (rulings 1–3)
+    #
+    # **NOT A §46.3 REPAIR, AND FILED AS WHAT IT IS.** A repair corrects a
+    # builder so the oracle reaches a check it could not previously make, and
+    # §46.3's cases (a) and (c) describe that. Neither describes this: the
+    # override was REDUNDANT and the oracle already reached every check.
+    #
+    # So it is a HARNESS_CHANGE_OUTSIDE_REPAIR — a change to the builder
+    # surface made under a governance ruling rather than to fix a scenario.
+    # Filing it as a repair would put a §46.3 case label on it that does not
+    # fit, which is the failure the two kinds exist to keep apart.
+    ScenarioChange(
+        change_id="2026-08-18-declared-overrides",
+        symbols=("apex_harness_m11:_b3_2",),
+        sha_before=(
+            ("apex_harness_m11:_b3_2",
+             "cd201b6643cdcf91ab6dd68599771814578c2f5c004f41533efea523bb74e6cc"),
+        ),
+        kind=ChangeKind.HARNESS_CHANGE_OUTSIDE_REPAIR,
+        why=(
+            "Deleted `source_available=True` from `_b3_2`'s `_pipeline_eval` "
+            "call, under ruling 3 of 2026-08-18 following the R-EST-15 audit. "
+            "WHY DELETED RATHER THAN DECLARED: `kw.update(extra)` let a "
+            "builder kwarg silently replace a value the mapping had computed. "
+            "Option (b) was ruled — an override stays possible and must be "
+            "DECLARED via `override={...}`, and a bare kwarg on a mapped "
+            "field now raises. Ruling 2 adds that a REDUNDANT declared "
+            "override also raises, on the estate's own precedent that a "
+            "mutation changing nothing is a defect. This override was "
+            "redundant, so declaring it was not available and deletion was "
+            "the only form left. "
+            "THE MEASUREMENT, PERFORMED BEFORE THE CHANGE: the audit built "
+            "B3-2 twice — once as written, once with the override stripped at "
+            "call time — and compared. `source_available` was identical on "
+            "all three overridden evaluations (ticks 39, 55, 56), because the "
+            "mapping computes `source_state != DOWN`, `source_state` is None "
+            "there, and the mapping deliberately reads None as NOT OBSERVED, "
+            "which is True. The builder passed True. The same answer, twice. "
+            "VERDICT: B3-2 PASSED with the override and PASSES without it — "
+            "predicted before the change, unchanged after. The prediction is "
+            "recorded here although this kind does not require one, because "
+            "it was measured and withholding it would make the entry less "
+            "informative than the act it records."),
+    ),
+)
 
 
 # --------------------------------------------------------------- builder pin

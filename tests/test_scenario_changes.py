@@ -152,10 +152,25 @@ def test_a_verdict_moving_change_is_recordable_outside_repair():
 
 # ------------------------------------------------------------- the pin
 
-def test_the_pin_matches_the_tree_and_the_declared_tuple_is_empty():
+def test_the_pin_matches_the_tree_and_every_declared_change_has_landed():
+    """~~...and the declared tuple is empty.~~
+
+    **RE-PINNED 2026-08-18, ON THE FIRST ENTRY EVER DECLARED.** The assertion
+    was `SCENARIO_CHANGES == ()`, which encoded a STATE — nothing declared yet
+    — rather than the invariant. So the mechanism turned its own test red the
+    moment it was used for the thing it was built for.
+
+    The invariant it should have asserted, and now does: the pin matches the
+    tree, and nothing is left PENDING. A pending entry means a change was
+    predicted and never made; a drifted builder with no entry means one was
+    made and never predicted. Both are the failure. An entry that has LANDED
+    is the mechanism working.
+    """
     assert drifted_builders() == {}
-    assert SCENARIO_CHANGES == ()
-    assert check_pending() == {"pending": [], "landed": []}
+    assert check_pending()["pending"] == [], (
+        "a change is declared and has not landed — the prediction exists and "
+        "the edit does not")
+    assert len(check_pending()["landed"]) == len(SCENARIO_CHANGES)
 
 
 def test_the_pin_covers_every_builder_it_claims_to():

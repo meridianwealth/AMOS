@@ -329,8 +329,73 @@ def _signal_value(result):
     return signal_value_from(result.alpha)
 
 
+class HarnessOverrideRefused(ValueError):
+    """A builder tried to replace a mapped field without declaring it, or
+    declared an override that changes nothing."""
+
+
+def _apply_overrides(kw: dict, extra: dict, override, *, where: str) -> None:
+    """**RULED 2026-08-18 (option b): an override stays possible and must be
+    DECLARED.** Mutates `kw` in place, then folds in `extra`.
+
+    THE HAZARD THIS CLOSES
+    =======================
+    `kw.update(extra)` let a builder kwarg silently replace a value Apex had
+    computed. Last write won and nothing reported it. The R-EST-15 audit found
+    ONE instance estate-wide — `_b3_2`'s `source_available=True`, redundant and
+    verdict-neutral — so **this guard is ruled on the hazard, not on a
+    defect**, and it moves no verdict.
+
+    **THE FORBIDDEN SET IS DERIVED, NEVER LISTED.** It is `set(kw)` at the
+    moment of the call. A second place that knew which fields are mapped would
+    drift the next time a family added one — R-002's shape, and `kw` changes
+    on almost every build in this programme.
+
+    `instrument` is deliberately NOT in it: it is a PARAMETER of
+    `_pipeline_eval`, not a mapped field, and putting it in the forbidden set
+    would make every legal call raise. That confusion produced a false
+    positive in the audit's first regex pass and is recorded here so it does
+    not produce a bug in the guard.
+
+    THREE REFUSALS
+    ===============
+    1. a bare kwarg naming a mapped field — undeclared;
+    2. a declared override of a field nothing maps — declaring a replacement
+       for a value that was never computed;
+    3. a declared override whose value EQUALS the mapped value. **Ruled a
+       defect on the estate's own precedent**: `test_a_mutation_that_changes_
+       nothing_is_itself_a_defect` holds that a control changing nothing is a
+       defect, and an intervention changing nothing is the same shape.
+    """
+    undeclared = sorted(set(kw) & set(extra))
+    if undeclared:
+        raise HarnessOverrideRefused(
+            f"{where}: {undeclared} would silently replace a value the "
+            f"mapping computed (currently {[kw[f] for f in undeclared]!r}). "
+            "A builder may override a mapped field, but must DECLARE it: pass "
+            f"override={{{undeclared[0]!r}: ...}} instead of a bare keyword. "
+            "An override nobody can see is a builder scoring itself.")
+
+    for field, value in (override or {}).items():
+        if field not in kw:
+            raise HarnessOverrideRefused(
+                f"{where}: override declares {field!r}, which the mapping does "
+                "not fill. There is no computed value to replace — pass it as "
+                "an ordinary keyword.")
+        if kw[field] == value:
+            raise HarnessOverrideRefused(
+                f"{where}: override of {field!r} to {value!r} is REDUNDANT — "
+                "the mapping already computes exactly that. An override that "
+                "changes nothing is a no-op dressed as an intervention; "
+                "delete it.")
+        kw[field] = value
+
+    kw.update(extra)
+
+
 def _pipeline_eval(r: RunRecord, tick: int, *, pipeline=None, instrument=None,
-                   market_event=None, on_result=None, **extra) -> Evaluation:
+                   market_event=None, on_result=None, override=None,
+                   **extra) -> Evaluation:
     """Run the REAL RuntimePipeline once and record exactly what came back.
 
     Nothing here interprets or improves the result: `order_size_gbp` is
@@ -552,7 +617,7 @@ def _pipeline_eval(r: RunRecord, tick: int, *, pipeline=None, instrument=None,
         exposure_fraction=(result.exposure_fraction
                            if result.exposure_fraction is not None else 0.0),
     )
-    kw.update(extra)
+    _apply_overrides(kw, extra, override, where="_pipeline_eval")
     return _ev(r, tick, **kw)
 
 
@@ -1402,7 +1467,7 @@ def _resolve(stage: int, env: Environment, requested: AuthorityClass,
 
 
 def _authority_eval(r: RunRecord, tick: int, res, requested: AuthorityClass,
-                    gates: tuple = (), **extra) -> Evaluation:
+                    gates: tuple = (), override=None, **extra) -> Evaluation:
     """Record a REAL AuthorityModel resolution. `authority_held` is what was
     granted — a refusal grants A0, never the class it asked for.
 
@@ -1431,7 +1496,7 @@ def _authority_eval(r: RunRecord, tick: int, res, requested: AuthorityClass,
         authority_requested=requested.value,
         gates_passed=accepted,
     )
-    kw.update(extra)
+    _apply_overrides(kw, extra, override, where="_authority_eval")
     return _ev(r, tick, **kw)
 
 

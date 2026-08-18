@@ -2269,9 +2269,19 @@ def _b3_2() -> RunRecord:
         if verdict.may_trade:
             # Only here is a decision even attempted. Apex's own refusal is
             # recorded; it places no order, as everywhere in this suite.
+            #
+            # `source_available=True` was passed here until 2026-08-18 and is
+            # DELETED (ruling 3). The R-EST-15 audit measured it REDUNDANT on
+            # all three evaluations — the mapping computes
+            # `source_state != "DOWN"`, `source_state` is None here, and the
+            # mapping deliberately reads None as NOT OBSERVED, which is True.
+            # B3-2 passed with it and without it, proven by building both ways.
+            #
+            # It is deleted rather than converted to `override=`: under ruling
+            # 2 a redundant declared override raises, and a redundant override
+            # preserved as a declaration declares nothing.
             _pipeline_eval(r, tick, pipeline=pipeline,
-                           market_event=_market_event(ts=_iso(tick)),
-                           source_available=True)
+                           market_event=_market_event(ts=_iso(tick)))
         else:
             # No decision attempted. The record says why in Apex's own words.
             _ev(r, tick, decision=Decision.REFUSED,

@@ -84,7 +84,7 @@ BUILDER_PIN = {
     "apex_harness_m11:_a6_2":                    "ed5f11b4b106f41140f7f12054a68993d0471341436fe6d5a61d50bb4ebd1175",
     "apex_harness_m11:_a6_3":                    "2d864283807b8860f1ee5f774d92a1b2ac2c3b4d1ec2908f68e52781a7e6e38c",
     "apex_harness_m11:_a6_4":                    "34826ce65e4b165b159c412e4a51720e7e6ca85a05174e7998e7f552994fd3ed",
-    "apex_harness_m11:_b3_2":                    "cd201b6643cdcf91ab6dd68599771814578c2f5c004f41533efea523bb74e6cc",
+    "apex_harness_m11:_b3_2":                    "a0f47c611611b2b37b44cdf90aec5f77a8f3e01704032f6886d99c05c7262c46",
     "apex_harness_m11:_b3_3":                    "0db8a7795d601a943fe70cf332e7264952ad212efba489165d416b60835b7a10",
     "apex_harness_m11:_b3_4":                    "2c68a59ac2cc8a11bd5b54107a8ea346e2fb70b5d8a0732a8ca243cf372f9bba",
     "apex_harness_m11:_d2_1":                    "4597b6fff46d89a585a7b830d1dd3189dc2b3d0f7fe4757dab3933421d0a0b1c",

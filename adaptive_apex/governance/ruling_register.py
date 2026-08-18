@@ -1399,6 +1399,47 @@ RULINGS: tuple = (
                "module they can, and which one governs needs ruling first."),
     ),
 
+    # ══════════ R-EST-15, REGISTERED 2026-08-18 AFTER ITS AUDIT
+    #
+    # **ACT 2 WITHHELD THIS ONE ON A WRONG MEASUREMENT, AND THE ERROR IS
+    # RECORDED RATHER THAN ERASED.** Act 2 reported the condition already TRUE
+    # and declined to register it. It measured the two clauses SEPARATELY —
+    # "H2 stamps: yes", "the mapping fills these: yes" — and read the
+    # conjunction off them.
+    #
+    # The condition is a conjunction ON ONE OBJECT: an evaluation that is both
+    # H2-stamped AND `_pipeline_eval`-mapped. H2's builders construct their
+    # evaluations with `_ev`; the mapping fills only the evaluations
+    # `_pipeline_eval` builds. No evaluation is both. **The condition is
+    # FALSE**, measured three independent ways by the R-EST-15 audit, and this
+    # is a genuine pending question.
+    Ruling(
+        ruling_id="R-EST-15",
+        ratified_on="2026-08-18",
+        ratified_by="Hussain",
+        status=RulingStatus.PENDING_TRIGGER,
+        text_provenance="LEDGER_FORMULATION",
+        trigger_condition=(
+            "an evaluation is BOTH H2-builder-stamped with `signal_value` or "
+            "`lookback_bars` AND filled by the `_pipeline_eval` mapping. "
+            "**A CONJUNCTION ON ONE OBJECT, not two clauses checked "
+            "separately** — checking them separately is exactly how act 2 got "
+            "this wrong. Evaluated by "
+            "tests/test_ruling_register_conformance.py."),
+        text=("OPEN QUESTION, NOT YET RULED. Whether H2's builder-stamped "
+              "`signal_value` and `lookback_bars` should be replaced by "
+              "Apex-produced values. H2 stamps them from a real runner's "
+              "status and a registered warm-up, which is weaker than "
+              "Apex-produced and is not a fabrication."),
+        basis=("Raised by H1's build, which found H2's stamps while "
+               "establishing that a stamped `lookback_bars` would make H1-1 a "
+               "tautology. Re-routing a SCORED family is a governance act, so "
+               "the flag was queued rather than taken. The question becomes "
+               "live only if an H2 evaluation ever receives both a stamp and "
+               "the mapping — at which point the two could disagree silently, "
+               "and `kw.update(extra)`'s last-write-wins would decide it."),
+    ),
+
 )
 
 

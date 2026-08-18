@@ -151,7 +151,8 @@ def verdicts_of(artifact: dict) -> dict:
 def build_candidates(prior: dict, current: dict, rows: list) -> dict:
     """Cases 1, 3 and 4. Case 2 comes from the repair record, not a diff."""
     from adaptive_apex.scenarios.apex_harness_m11 import classify, scenario_ids
-    from adaptive_apex.scenarios.scenario_changes import SCENARIO_CHANGES
+    from adaptive_apex.scenarios.scenario_changes import (
+    SCENARIO_CHANGES, ChangeKind)
 
     prior_scored = verdicts_of(prior)
     current_scored = verdicts_of(current)
@@ -261,7 +262,14 @@ def build_candidates(prior: dict, current: dict, rows: list) -> dict:
         "candidates": kept,
         "suppressed": suppressed,
         "silent": silent,
-        "declared_repairs": len(SCENARIO_CHANGES),
+        # **REPAIRS ONLY, NOT EVERY DECLARED CHANGE.** This read
+        # `len(SCENARIO_CHANGES)` until 2026-08-18, which was indistinguishable
+        # from correct while the tuple was empty — and the first entry ever
+        # added was a HARNESS_CHANGE_OUTSIDE_REPAIR, which §8.2's case 2 is
+        # explicitly not about. Counting it as a repair would report a repair
+        # nobody performed.
+        "declared_repairs": sum(1 for c in SCENARIO_CHANGES
+                                if c.kind is ChangeKind.REPAIR),
         "verdict_moved": len(moved),
     }
 

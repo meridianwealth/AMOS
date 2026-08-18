@@ -486,38 +486,123 @@ def test_the_livebot_trigger_would_fire_on_the_import():
     assert "runtime.sizing" in pretend
 
 
-def test_r_est_15_is_deliberately_unregistered_and_why():
-    """**THE ONE OF THE EIGHT THAT COULD NOT BE REGISTERED AS MINTED.**
+def test_act_2s_r_est_15_finding_was_wrong_and_the_error_stays_recorded():
+    """~~R-EST-15 is deliberately unregistered, because its condition is
+    already true.~~
 
-    Addendum 78 minted R-EST-15 as PENDING_TRIGGER for the H2 stamp audit
-    flag, with the condition *"live when an H2 builder passes `signal_value`
-    or `lookback_bars` into an evaluation the `_pipeline_eval` mapping also
-    fills"* — and noted in the same breath that *"both fields are mapped and
-    H2-builder-stamped today"*.
+    **THAT FINDING WAS WRONG. STRUCK 2026-08-18, NOT ERASED.**
 
-    **That condition is ALREADY TRUE**, so PENDING_TRIGGER is the wrong
-    status: it means *not yet needed*, and addendum 78 itself ruled that
-    "filing a live discrepancy as a future one is decay in the safe-looking
-    direction" — for the §9 recount, on identical reasoning.
+    Act 2 declined to register R-EST-15, reporting its condition already TRUE.
+    It measured the two clauses SEPARATELY — "H2 stamps: yes", "the mapping
+    fills these: yes" — and read the conjunction off them. The condition is a
+    conjunction ON ONE OBJECT, and no evaluation is ever both, because H2
+    builds with `_ev` and the mapping fills only what `_pipeline_eval` builds.
 
-    So R-EST-15 is NOT registered. It is an owed audit, not a pending
-    question, and it needs the same disposition §9's recount got: perform the
-    audit, then rule. This test asserts the condition really is live, so the
-    absence stays a finding rather than becoming a gap.
+    The R-EST-15 audit measured it three independent ways and found the
+    condition FALSE. R-EST-15 is registered as a genuine PENDING_TRIGGER.
+
+    **This test is inverted rather than deleted** so the error and its
+    correction are both legible — every error found in this estate was
+    diagnosable because the wrong text was still there to compare against.
+    What it asserts now is that the correction holds.
     """
     import inspect
 
-    from adaptive_apex.scenarios import apex_harness
+    from adaptive_apex.governance import ruling_register
+
+    question = by_id("R-EST-15")
+    assert question is not None, (
+        "R-EST-15 is unregistered again — act 2's wrong finding has been "
+        "reinstated")
+    assert question.status is RulingStatus.PENDING_TRIGGER
+
+    # The strike note lives with the entry, so a reader of the register meets
+    # the error before the correction.
+    source = inspect.getsource(ruling_register)
+    assert "ACT 2 WITHHELD THIS ONE ON A WRONG MEASUREMENT" in source
+    assert "RECORDED RATHER THAN ERASED" in source
+    # And the diagnosis, not merely the fact of an error: a reader who meets
+    # the note should learn WHY it was wrong, or the strike teaches nothing.
+    assert "conjunction ON ONE OBJECT" in source
+
+
+# ═══════════════ R-EST-15's TRIGGER — a CONJUNCTION ON ONE OBJECT
+
+
+def _stamped_and_mapped() -> list:
+    """Evaluations that are BOTH H2-builder-stamped AND pipeline-mapped.
+
+    **THE CONJUNCTION, ON ONE OBJECT.** Act 2 checked the two clauses
+    separately — "H2 stamps: yes", "the mapping fills these: yes" — and
+    concluded the condition was live. It is not: H2's builders construct their
+    evaluations with `_ev`, and the mapping fills only what `_pipeline_eval`
+    builds, so no single evaluation is ever both.
+
+    A mapped evaluation is identified by a field only `_pipeline_eval` sets
+    and no H2 builder passes — `components_available`, which comes off
+    `PipelineResult` on every real run.
+    """
     from adaptive_apex.scenarios.apex_harness_m11 import run_scenario
 
-    assert by_id("R-EST-15") is None, (
-        "R-EST-15 has been registered — if its status is PENDING_TRIGGER the "
-        "live-condition problem above still stands and should be re-read")
+    both = []
+    for sid in ("H2-1", "H2-2", "H2-3", "H2-4"):
+        for e in run_scenario(sid).record.evaluations:
+            stamped = (e.signal_value is not None
+                       or e.lookback_bars is not None)
+            mapped = bool(e.components_available) or bool(e.gates_passed)
+            if stamped and mapped:
+                both.append((sid, e.seq))
+    return both
 
-    mapping = inspect.getsource(apex_harness._pipeline_eval)
-    assert "signal_value=" in mapping and "lookback_bars=" in mapping
 
-    record = run_scenario("H2-1").record
-    assert any(e.lookback_bars is not None for e in record.evaluations), (
-        "H2 no longer stamps `lookback_bars` — the condition has gone quiet "
-        "and R-EST-15 could now be registered as a genuine PENDING_TRIGGER")
+def test_the_h2_stamp_question_is_registered_and_not_yet_triggered():
+    """**R-EST-15's TRIGGER, EVALUATED AS A CONJUNCTION.**
+
+    While no evaluation is both, this passes. When one is, it fails — and the
+    failure is the re-adjudication R-EST-15 names, because at that point a
+    stamp and a mapped value could disagree and `kw.update(extra)`'s
+    last-write-wins would silently decide it.
+    """
+    question = by_id("R-EST-15")
+    assert question is not None
+    assert question.status is RulingStatus.PENDING_TRIGGER
+    assert "CONJUNCTION ON ONE OBJECT" in question.trigger_condition
+
+    both = _stamped_and_mapped()
+    assert not both, (
+        f"evaluations {both} are BOTH H2-stamped and pipeline-mapped, which "
+        "TRIGGERS R-EST-15: a builder stamp and an Apex-computed value now "
+        "meet on one object, and which survives is decided by update order "
+        "rather than by a ruling.")
+
+
+def test_the_h2_trigger_would_fire_on_a_stamped_and_mapped_evaluation():
+    """**PROOF THE TRIGGER BITES**, and that the conjunction is what is
+    checked. Constructed, not registered — an H2 builder is not changed to
+    demonstrate this.
+
+    The first version of this check asked the two clauses separately and would
+    have passed a record where neither object carried both. This one fails it.
+    """
+    from adaptive_apex.scenarios.run_record import (
+        Decision, Evaluation, Stage)
+
+    stamped_only = Evaluation(
+        seq=0, tick=0, instrument="BTC-USD", reached_stage=Stage.SIGNAL,
+        decision=Decision.NO_ACTION, lookback_bars=200)
+    mapped_only = Evaluation(
+        seq=1, tick=1, instrument="BTC-USD", reached_stage=Stage.SIGNAL,
+        decision=Decision.NO_ACTION, components_available=("COMP-001",))
+    both = Evaluation(
+        seq=2, tick=2, instrument="BTC-USD", reached_stage=Stage.SIGNAL,
+        decision=Decision.NO_ACTION, lookback_bars=200,
+        components_available=("COMP-001",))
+
+    def conjunction(e):
+        return ((e.signal_value is not None or e.lookback_bars is not None)
+                and (bool(e.components_available) or bool(e.gates_passed)))
+
+    # Two separate clauses hold across the PAIR, and the conjunction does not.
+    assert conjunction(stamped_only) is False
+    assert conjunction(mapped_only) is False
+    assert conjunction(both) is True
