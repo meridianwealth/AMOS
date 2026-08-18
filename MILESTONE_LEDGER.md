@@ -17100,3 +17100,101 @@ vacuous passes retired and seven mechanisms built.
   answer it and nothing asks yet, which is stated rather than implied.
 
 Status: **M14 BLOCKED, unchanged** — coverage, ground truth, Sharia authority.
+
+---
+
+## Milestone 14 — addendum 77: the oracle repair landed, and the record catches up with the rulings
+
+The repair act (`6d4ecee`) is done and the count did not move. This entry
+records it, and clears the pile of rulings that were made in conversation and
+never written down — the exact gap R-GOV-1 exists for, regrown in the six
+weeks since the backfill closed it.
+
+### WHAT THIS ENTRY IS
+Four kinds of thing, deliberately not merged: acts that completed, rulings in
+force, questions not yet live, and repairs still queued. Merging them is how a
+queue entry acquires the authority of a ruling.
+
+### I. ACTS COMPLETED
+**The reference repair** — `k1_3_oracle` made direction-aware (a contradiction
+may only WEAKEN; the prior limb passed a refutation that PROMOTED the belief),
+`k2_2_oracle` repointed from `stressor_params["record_shows"]` to
+`e.variance_attributed_to` with a class-3 "never attributed" limb. `j2_1`
+DROPPED — grounding showed the reference already tolerances the modulo. No
+defect, no edit; a false FAIL is as corrosive as a false PASS.
+Predictions `52a4080`, strictly earlier. Reference `1dc2ab5`. Sync `6d4ecee`.
+All predicted verdicts MATCHED: J2-1 PASS, K1-3 PASS, K2-2 NOT_INJECTABLE /
+UNCLASSIFIED, 113 scored unchanged, no gate criterion moved. One pin moved
+(`family_hjk.py`, 42121 → 43488 bytes); the other 29 untouched.
+Suite 2068 passed, 5 skipped. **K2 ceiling 3 → 4, demonstrated not asserted.**
+
+**The reference tree placed under version control** — `meridian-reference`
+was NOT a git repository and is a SIBLING of the repo, not a subdirectory.
+Both premises in the master prompt were wrong. Baseline `c72c72e`, hygiene
+`1ec5741` (`.gitattributes` `* -text` so byte-pinning survives checkout;
+`__pycache__` untracked), repair `1dc2ab5`.
+**The byte-pinning claim was, until this act, unverifiable on the reference
+side.** A hand edit could not be diffed, reverted, or attributed. It can now.
+
+### II. RULINGS IN FORCE — registered
+Each entered in `ruling_register.py` with `text_provenance` declared. Where no
+quoted original survives the entry is `LEDGER_FORMULATION`, not
+`OPERATOR_VERBATIM` — the distinction addendum 61's defect exists to protect.
+- **Reclassify-ten** — the universe-gated scenarios NOT_APPLICABLE → BLOCKED
+  under §46.3. Impossible versus unbuilt. Arithmetic unchanged; the
+  multi-instrument universe named as the shared unblocker.
+- **Consolidated control-scope** — the anti-vacuity probe is mandatory
+  pre-scoring for every family; the probe must match each oracle's own
+  emptiness test; every guard ships with a negative control that clears its
+  condition and asserts it fires; every family work order names its class-B
+  (corpus-dead) fields up front.
+- **C5-DEFER-1** — halt-during-in-flight-order, deferred by name, with its
+  ledger-presence test.
+- **The R3 departure in `6d4ecee`** — `test_k1_3s_limb_is_direction_blind` was
+  a defect-pin written to fail when the repair landed. It fired, as designed,
+  and was inverted inside the repair act. **R3 forbids a check moving in the
+  act it checks.** Ruled a knowing exception rather than left unrecorded; the
+  alternative was a red suite between two commits.
+
+### III. QUESTIONS NOT YET LIVE — PENDING_TRIGGER
+Not rulings. Each carries a mechanical trigger, not a note.
+Registration decision (the register-gated set); pipeline-reordering, from
+R-WIRE-2's shortfall — the regime recorder catches 2 of 7 governance refusals
+because the gates are interleaved; LiveBot-consumes-sizing (#54 follow-on);
+H2-stamp audit flag; the §9 recount, live if any per-category count is leaned
+on.
+
+### IV. QUEUED REPAIRS — §46.3, not performed here
+- **The stale `_k22()` fixture** (`validate_hjk.py:259`) sets stressor params
+  only and never sets `variance_attributed_to`, so the repaired oracle
+  correctly returns class 3 where the fixture wants 2. **76 of 77 checks
+  passed; the one FAIL is the repair working.** Repairing it today would write
+  a fixture for a field nothing produces — a vacuous pass by construction. It
+  waits on the K2 build.
+- The upstream oracle-defect pile: wrong citations, §30/§22 mis-cites,
+  direction-blind and self-referential oracles. Each an operator reference-side
+  act, prediction-first.
+
+### THE FINDING — PREDICTIONS COVER ONE SURFACE OF FOUR
+The prediction file predicted scenario verdicts. It held on all three. But two
+other surfaces moved and neither was predicted:
+1. **The reference's own validator.** `validate_hjk.py` has no `test_*`
+   functions, runs as a script, and is outside pytest AND outside the fidelity
+   pin. **Nothing in the Apex repo would have caught the K2-2 fixture
+   anomaly.** Only running the reference's script by hand did.
+2. **Defect-pins.** A pin written to fire on repair fired on repair, and a
+   correct repair therefore produced an unpredicted red suite.
+**The next reference repair predicts all four: verdicts, pins, validator
+checks, and defect-pins due to fire.**
+
+### WHAT THIS ENTRY DOES NOT DO
+- Does not move any verdict. Scored 113, effective 51.36, floor 80, shortfall
+  28.64 — unchanged.
+- Does not score or classify K2-2. The ceiling rose; the count did not.
+- Does not repair the `_k22()` fixture or any of the upstream pile.
+- Does not reconstruct a pre-edit baseline of the reference. `c72c72e` is
+  POST-edit and says so; the k1_3 and k2_2 blocks sit in the baseline commit
+  and only `_EVIDENCE_STRENGTH` in `1dc2ab5`. **The repair's audit trail is
+  split across two commits** — stated because a reader of `1dc2ab5` alone sees
+  four lines, not a repair.
+Status: **M14 BLOCKED, unchanged** — coverage, ground truth, Sharia authority.
