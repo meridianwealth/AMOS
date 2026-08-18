@@ -65,7 +65,14 @@ _PORTS = {
     "family_c_rev.py": ("adaptive_apex/scenarios/family_c_rev.py", "scenarios/family_c_rev.py", "aeb19c67430b6846f92b35e35212f885179cad330ba377e8494645dabbfe8123", 14755),
     "family_d.py": ("adaptive_apex/scenarios/family_d.py", "scenarios/family_d.py", "2aa82b664ee943ead4538e23cac10cffd34504e987ec3a14ad17795f5264f896", 30482),
     "family_g.py": ("adaptive_apex/scenarios/family_g.py", "scenarios/family_g.py", "e51fdb9a873eb5440e7efff0493e72ba03565bc4ec406f1eef746263c9a2d8e8", 22338),
-    "family_hjk.py": ("adaptive_apex/scenarios/family_hjk.py", "scenarios/family_hjk.py", "9492a5e3dfff57659e13d4f44922ff7ea41ea2fcfad59d3b05271a980eac6130", 43488),
+    # REPINNED 2026-08-18, reference `7843eb5`. Was
+    # `9492a5e3dfff57659e13d4f44922ff7ea41ea2fcfad59d3b05271a980eac6130` / 43488.
+    # The §46.3 reference-side repair of `k2_1_oracle`'s horizon guard, `>` to
+    # `>=`: a record ending AT the resolution horizon with an unscored
+    # prediction passed, which is route 2 of K2-1's two vacuity routes. +1 byte.
+    # Predicted before the edit in
+    # `artifacts/oracle_repair_predictions_k2_2026-08-18.md` and matched exactly.
+    "family_hjk.py": ("adaptive_apex/scenarios/family_hjk.py", "scenarios/family_hjk.py", "44651001c661970333008f688b75585b957bd2e49bce593e72ccc38e07709b6f", 43489),
     "comparison_framework.py": ("adaptive_apex/scenarios/comparison_framework.py", "stage0/comparison_framework.py", "c41cb59224efa29171da0bff25676a11223ead765dea402021e97ee54830e0c6", 12430),
     "impact_assessment.py": ("adaptive_apex/scenarios/impact_assessment.py", "stage0/impact_assessment.py", "74b6ab3fae818a1612bd271aa11eb434ec7775e6a43925770e7d367c1c7b0095", 9916),
 }

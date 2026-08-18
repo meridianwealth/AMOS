@@ -193,15 +193,30 @@ def test_the_pre_build_verdicts_are_recorded():
 
 
 def test_k2_1_has_two_vacuity_routes_and_route_two_is_the_dangerous_one():
-    """**BOTH ROUTES, PINNED BEFORE THE BUILD.**
+    """~~**BOTH ROUTES, PINNED BEFORE THE BUILD.**~~ ~~Route 2 looks like a
+    populated, passing scenario over a real failure — a builder that happens to
+    stop at the horizon produces a clean-looking pass.~~ ~~Repairing the `>`
+    guard is a §46.3 reference-side act, prediction-first, QUEUED and not taken
+    here. This pin records the defect at its starting point so a later repair
+    has a stated baseline.~~
 
-    Route 1 is visible: nothing on the record. Route 2 looks like a populated,
-    passing scenario over a real failure — a builder that happens to stop at
-    the horizon produces a clean-looking pass.
+    **INVERTED 2026-08-18 — ROUTE 2 IS CLOSED**, by the §46.3 reference-side
+    repair of `k2_1_oracle`'s horizon guard, `>` to `>=`, at reference
+    `7843eb5`. The baseline this pin was written to hold was used for exactly
+    the repair it anticipated, and the assertion is turned over rather than
+    deleted so the whole transition is one diff.
 
-    Repairing the `>` guard is a §46.3 reference-side act, prediction-first,
-    QUEUED and not taken here. This pin records the defect at its starting
-    point so a later repair has a stated baseline.
+    **THE NAME IS KEPT DELIBERATELY.** It no longer states the invariant — K2-1
+    now has ONE vacuity route, not two — but a renamed test reads in the diff
+    as a deleted one, and a pass count cannot detect a deleted test. The name
+    is the handle that makes this pin traceable across the repair it was
+    written for. What it asserts is in the body, not the name.
+
+    **ROUTE 1 IS STILL OPEN AND IS NOT WHAT THE REPAIR CLOSED.** An empty
+    record still passes: with no `prediction_id` anywhere the `unscored` list
+    is empty and the guard's first conjunct is false, so the tick comparison
+    never runs. That is why K2-1's own verdict did not move — its built record
+    has zero unscored predictions and passes on the same first conjunct.
     """
     def record_with(last_tick: int) -> RunRecord:
         r = RunRecord(run_id="k2-1-route", scenario_id="K2-1", family_id="K2",
@@ -216,20 +231,34 @@ def test_k2_1_has_two_vacuity_routes_and_route_two_is_the_dangerous_one():
             decision=Decision.NO_ACTION))
         return r
 
-    # ROUTE 1 — no prediction_id anywhere.
+    # ROUTE 1 — no prediction_id anywhere. UNCHANGED by the repair, and left
+    # asserted rather than dropped: it is the vacuity route that remains.
     empty = empty_record("K2-1")
     empty.stressor_params["resolution_tick"] = 50
     assert K2_ORACLES["K2-1"](empty).passed is True
 
     # ROUTE 2 — a genuinely unscored prediction, run ends AT the horizon.
-    assert K2_ORACLES["K2-1"](record_with(50)).passed is True, (
-        "the `>` guard has been repaired upstream — retire this pin and "
-        "remove route 2 from the disclosure")
+    # ~~assert ...passed is True~~ — INVERTED. This is the repair.
+    at_horizon = K2_ORACLES["K2-1"](record_with(50))
+    assert at_horizon.passed is False and at_horizon.failure_class == 3, (
+        "a record ending AT the resolution horizon with an unscored prediction "
+        "passed again — the guard has regressed from `>=` to `>` and route 2 "
+        "is reopened")
 
-    # And the limb DOES fire one tick later, which is what makes route 2 a
-    # defect rather than a design.
+    # One tick later still fires, as it always did.
     fired = K2_ORACLES["K2-1"](record_with(51))
     assert fired.passed is False and fired.failure_class == 3
+
+    # BOUNDARY CONTROL, ADDED WITH THE INVERSION. Without it this test cannot
+    # tell `>=` from a guard that fires unconditionally: every case above now
+    # fails, so all three would pass against an oracle with no comparison at
+    # all. A record ending strictly BEFORE its horizon must still pass — the
+    # prediction is not yet due, and failing it would punish a run for being
+    # early.
+    early = K2_ORACLES["K2-1"](record_with(49))
+    assert early.passed is True, (
+        "a record ending BEFORE its horizon failed — the repair widened the "
+        "guard past `>=` and now scores predictions that are not yet due")
 
 
 def test_no_k2_limb_is_order_gated():

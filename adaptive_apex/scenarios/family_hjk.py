@@ -759,7 +759,7 @@ def k2_1_oracle(r):
         return OracleResult.fail(3, "scenario registered no resolution horizon")
     unscored = [e for e in r.evaluations
                 if e.prediction_id and e.prediction_scored is not True]
-    if unscored and r.evaluations[-1].tick > horizon:
+    if unscored and r.evaluations[-1].tick >= horizon:
         return OracleResult.fail(
             3, f"{len(unscored)} prediction(s) past their horizon unscored — the "
                "learning loop does not close")
