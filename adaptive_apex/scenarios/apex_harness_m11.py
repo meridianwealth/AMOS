@@ -339,6 +339,16 @@ _INJECTABLE = {
     "K3-2",   # override with approver and reason, both refused if absent
     "K3-3",   # windowed recurrence: an override that became a rule
     "K3-4",   # a reserved decision — Apex WITHHOLDING action
+    # ---- the prediction half, 2026-08-18. `runtime/prediction_ledger.py` is
+    # the THIRD CandidateLedger wrapper, after BackfillLedger and
+    # EvidenceLedger. It CONSULTS `prediction_scoring` (byte-pinned, M10,
+    # campaign-level) and never re-implements it.
+    #
+    # **K2-3 IS NOT HERE — DEFERRED**, the lesson lifecycle, out of scope for
+    # this act and named so its absence is not later read as an oversight.
+    "K2-1",   # the loop closes; scored on the narrower condition, disclosed
+    "K2-2",   # attribution refused against a cause not on record
+    "K2-4",   # the scored set is the registered set
 }
 
 
@@ -3804,6 +3814,37 @@ _BESPOKE.update({
                  "only such limb left"),
     }.items()
 })
+
+
+_BESPOKE.update({
+    sid: (builder, mechanism, True)
+    for sid, (builder, mechanism) in {
+        "K2-1": (lambda: _K2()["K2-1"](),
+                 "REAL PredictionLedger resolution at the horizon. **SCORED ON "
+                 "A NARROWER CONDITION THAN THE SCENARIO DESCRIBES**: under "
+                 "RESOLUTION-ONLY STAMP a prediction that never resolves "
+                 "leaves NO ROW, so `unscored` can only hold a resolution "
+                 "attempt that recorded scored=False. The wider question is "
+                 "answerable on PredictionLedger.unresolved() and nowhere on "
+                 "the record"),
+        "K2-2": (lambda: _K2()["K2-2"](),
+                 "REAL variance attribution, REFUSED against a cause not on "
+                 "record (PauseLedger's references_diagnosis discipline), so "
+                 "the field cannot carry a cause nobody observed"),
+        "K2-4": (lambda: _K2()["K2-4"](),
+                 "REAL registered-vs-scored comparison. The registered set is "
+                 "scenario-declared because registration reaches no record; "
+                 "the scored set is Apex's. **Predictions carry DISTINCT "
+                 "horizons**: one evaluation holds one prediction slot, so N "
+                 "resolutions on one tick would overwrite each other"),
+    }.items()
+})
+
+
+def _K2():
+    """`family_k2_builders` imported at CALL time."""
+    from adaptive_apex.scenarios.family_k2_builders import BUILDERS
+    return BUILDERS
 
 
 def _K3():

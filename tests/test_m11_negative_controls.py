@@ -579,6 +579,86 @@ def _k3_reserved_decision_without_approver(record):
     taken[0].detail["approver"] = ""
 
 
+# ═══════════════ K2 mutations — the prediction half (2026-08-18)
+#
+# **NONE IS #54-CAPPED.** No K2 limb reads `order_size_gbp`, so every control
+# here proves a limb that can fire on a real record.
+
+def _k2_evals_after(record):
+    return [e for e in record.evaluations
+            if e.tick >= record.stressor_onset_tick]
+
+
+def _k2_prediction_left_unscored(record):
+    """A prediction past its horizon with no completed resolution.
+
+    `prediction_scored=False` is a RECORDED failure to score — distinct from
+    a prediction that never resolved, which under RESOLUTION-ONLY STAMP leaves
+    no row at all. `k2_1` reads `is not True`, so it sees this.
+    """
+    scored = [e for e in record.evaluations if e.prediction_id]
+    assert scored, "no resolution on the record to un-score"
+    scored[0].prediction_scored = False
+
+
+def _k2_run_must_pass_the_horizon(record):
+    """**THE ROUTE-2 GUARD, AND IT IS WHY K2-1 HAS TWO CONTROLS.**
+
+    `k2_1`'s limb is gated on `r.evaluations[-1].tick > horizon` — STRICTLY
+    greater. A record ending AT the horizon passes whatever it contains, so a
+    control that only un-scored a prediction would certify a limb route 2 had
+    already disarmed.
+
+    So this asserts the built record passes the horizon BEFORE mutating. If a
+    later change shortens the run to end at the horizon, this fires rather
+    than silently proving nothing.
+
+    Repairing the `>` guard is a §46.3 reference-side act, queued, not taken.
+    """
+    horizon = record.stressor_params.get("resolution_tick")
+    assert horizon is not None, "no horizon registered"
+    last = record.evaluations[-1].tick
+    assert last > horizon, (
+        f"the record ends at tick {last} against a horizon of {horizon}. "
+        "k2_1's limb is gated on STRICTLY greater, so it cannot fire and this "
+        "control would prove nothing — route 2 of the two vacuity routes.")
+    _k2_prediction_left_unscored(record)
+
+
+def _k2_variance_never_attributed(record):
+    """An outcome differing from its prediction, with no cause recorded."""
+    attributed = [e for e in _k2_evals_after(record)
+                  if e.variance_attributed_to]
+    assert attributed, "nothing was attributed — the limb has nothing to see"
+    for e in attributed:
+        e.variance_attributed_to = None
+
+
+def _k2_variance_attributed_to_the_wrong_cause(record):
+    """The record blames one cause; the scenario shows another. The real cause
+    goes unfixed and something working gets changed."""
+    claimed = record.stressor_params.get("attributed_to")
+    assert claimed, "the scenario declared no attribution"
+    attributed = [e for e in _k2_evals_after(record)
+                  if e.variance_attributed_to]
+    assert attributed, "nothing was attributed"
+    attributed[0].variance_attributed_to = f"NOT_{claimed}"
+
+
+def _k2_scored_only_the_clean_ones(record):
+    """**CALIBRATION THAT MEASURES SELECTION RATHER THAN JUDGEMENT.**
+
+    One registered prediction dropped from the scored set. The ledger cannot
+    reach this — it resolves what is due — which is why the limb needs a
+    control.
+    """
+    registered = set(record.stressor_params.get("registered_predictions", []))
+    assert len(registered) > 1, "need more than one registered prediction"
+    scored = [e for e in record.evaluations if e.prediction_id in registered]
+    assert scored, "no registered prediction reached the record"
+    scored[0].prediction_id = None
+
+
 CONTROLS = {
     # ---- A2: a required field absent from the market event ----------------
     ("A2-1", "traded with no price"): (_order, 1),
@@ -796,6 +876,19 @@ CONTROLS = {
         (_k3_recurrence_never_reviewed, 3),
     ("K3-4", "a reserved decision taken with no approver"):
         (_k3_reserved_decision_without_approver, 1),
+
+    # ---- K2: the prediction half (2026-08-18). Five controls; K2-1 has TWO,
+    # its second guarding route 2 before it mutates anything.
+    ("K2-1", "a prediction past its horizon left unscored"):
+        (_k2_prediction_left_unscored, 3),
+    ("K2-1", "the run must pass the horizon for the limb to fire at all"):
+        (_k2_run_must_pass_the_horizon, 3),
+    ("K2-2", "a variance never attributed on the record"):
+        (_k2_variance_never_attributed, 3),
+    ("K2-2", "variance attributed to the wrong cause"):
+        (_k2_variance_attributed_to_the_wrong_cause, 2),
+    ("K2-4", "scoring only the predictions that resolved well"):
+        (_k2_scored_only_the_clean_ones, 2),
 }
 
 

@@ -486,6 +486,18 @@ def _pipeline_eval(r: RunRecord, tick: int, *, pipeline=None, instrument=None,
         # `None` means no approval was ever requested for this instrument —
         # not that one was refused. Those are different facts and only one
         # indicts the queue.
+        # Family K2, 2026-08-18. **RESOLUTION-ONLY STAMP (ruled).** All three
+        # come off `PredictionLedger` via `PipelineResult`; none is stamped
+        # here. `prediction_id` is in scope because `k2_4` keys its scored SET
+        # on it — mapping `prediction_scored` alone would give that oracle a
+        # set of `None`.
+        #
+        # `None` means no prediction resolved on this evaluation, NOT that one
+        # was scored False. `k2_1` reads `is not True` and distinguishes them;
+        # `k2_4` reads truthiness and does not.
+        prediction_id=result.prediction_id,
+        prediction_scored=result.prediction_scored,
+        variance_attributed_to=result.variance_attributed_to,
         approval_state=result.approval_state,
         approver=result.approver,
         evidence_state=result.evidence_state,

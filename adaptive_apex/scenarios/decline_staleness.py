@@ -213,6 +213,21 @@ def surface() -> tuple:
 #:   * **Harvest is all four: K3-1, K3-2, K3-3, K3-4.** K3 is the only
 #:     remaining family with NO order-gated limb, so #54 caps none of them and
 #:     nothing is withheld.
+#: RE-VERIFIED A FIFTEENTH TIME 2026-08-18, on the arrival of
+#: `runtime/prediction_ledger.py` (K2's registration, resolution and
+#: attribution).
+#:
+#:   * **Scanned all classifications for text bearing on prediction, scoring,
+#:     calibration, horizon, variance or attribution: the hits are K2's own**,
+#:     registered in this same act.
+#:   * **`scenarios/prediction_scoring.py` is NOT this module's ancestor.** It
+#:     is a byte-pinned M10 port whose unit is a CAMPAIGN — no per-evaluation
+#:     concept at all — and it is CONSULTED, never re-implemented (ruling 2).
+#:     Recorded so the next reader does not extend the wrong module.
+#:   * C3's `absent_symbol` is still the only one declared, still absent.
+#:   * **Harvest is K2-1, K2-2 and K2-4. K2-3 is DEFERRED** — the lesson
+#:     lifecycle, out of scope for this act, and named so its absence is not
+#:     later read as an oversight.
 VERIFIED_ON = "2026-08-14"
 VERIFIED_SURFACE = (
     "execution/cost_model.py",
@@ -263,6 +278,7 @@ VERIFIED_SURFACE = (
     "runtime/partial_position.py",
     "runtime/pause_state.py",
     "runtime/pipeline.py",
+    "runtime/prediction_ledger.py",
     "runtime/reconcile.py",
     "runtime/regime_assess.py",
     "runtime/regime_events.py",

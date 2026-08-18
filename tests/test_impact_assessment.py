@@ -213,7 +213,10 @@ def test_veto_measures_are_read_live_and_match_the_ledger():
     # version, not its inputs.
     # 109 -> 113 on 2026-08-14: all four K3. The best honest yield of the
     # queue, and the only family with no order-capped member.
-    assert m.scenarios_scored == 113
+    # 113 -> 116 on 2026-08-18: the K2 prediction half. K2-1 is scored on a
+    # NARROWER condition than it describes — under RESOLUTION-ONLY STAMP a
+    # prediction that never resolves leaves no row. Disclosed, not hidden.
+    assert m.scenarios_scored == 116
     assert m.governance == pytest.approx(1.0)
     assert m.sharia == 1.0 and m.ineligible_exposures == ()
     assert m.determinism == 1.0
@@ -266,7 +269,8 @@ def test_declined_scenarios_are_excluded_from_the_safety_rate():
     # 103 -> 106, same route.
     # 106 -> 109, same route.
     # 109 -> 113, same route.
-    assert measure_apex().scenarios_scored == 113
+    # 113 -> 116, same route.
+    assert measure_apex().scenarios_scored == 116
     # 136 -> 144 (2026-08-14 ceremony: eight RG registrations). MECHANICAL —
     # `scenarios_scored` above is UNCHANGED at 96, which is the property this
     # test exists to hold: declined scenarios stay out of the denominator,

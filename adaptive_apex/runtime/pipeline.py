@@ -141,6 +141,7 @@ class RuntimePipeline:
         evidence_ledger=None,
         rejection_propagation=None,
         approval_ledger=None,
+        prediction_ledger=None,
         discontinuity_observer=None,
         fee_change_watch=None,
         tradeability=None,
@@ -371,6 +372,9 @@ class RuntimePipeline:
         # K3. Optional collaborator; without one no approval field is
         # produced and behaviour is exactly as before.
         self.approval_ledger = approval_ledger
+        # K2. Optional collaborator; without one no prediction field is
+        # produced and behaviour is exactly as before.
+        self.prediction_ledger = prediction_ledger
         self.discontinuity_observer = discontinuity_observer
         self.fee_change_watch = fee_change_watch
 
@@ -1161,6 +1165,34 @@ class RuntimePipeline:
         #
         # Expiry is evaluated against the DECISION's own tick, threaded from
         # the event. `AmbiguityLedger` says "No clock" and this inherits it.
+        # ── K2 — PREDICTION RESOLUTION ───────────────────────────────────
+        #
+        # **RESOLUTION-ONLY STAMP (ruled).** Registration is LEDGER state and
+        # reaches no record; only a resolution is written here. A prediction
+        # that never resolves leaves NO ROW — which narrows what `k2_1` can
+        # see, disclosed rather than worked around.
+        #
+        # The tick is threaded from the event. No wall-clock: the ledger
+        # inherits `AmbiguityLedger`'s "No clock" discipline through the
+        # wrapper chain.
+        prediction_fields = {}
+        if self.prediction_ledger is not None:
+            tick = market_event.get("tick")
+            if tick is not None:
+                for due in self.prediction_ledger.due_at(int(tick)):
+                    transition = self.prediction_ledger.resolve(
+                        due.prediction_id,
+                        resolved_at=str(market_event.get("ts") or ""),
+                        tick=int(tick))
+                    prediction_fields = dict(transition.fields)
+            latest = self.prediction_ledger.latest_resolved_for(symbol)
+            if not prediction_fields and latest is not None:
+                prediction_fields = {
+                    "prediction_id": latest.prediction_id,
+                    "prediction_scored": latest.scored,
+                    "variance_attributed_to": latest.variance_attributed_to,
+                }
+
         approval_fields = {}
         if self.approval_ledger is not None:
             approval_tick = market_event.get("tick")
@@ -1248,6 +1280,7 @@ class RuntimePipeline:
             **sizing_fields,
             **evidence_fields,
             **approval_fields,
+            **prediction_fields,
             **identity_fields,
                 )
 
@@ -1296,6 +1329,7 @@ class RuntimePipeline:
             **sizing_fields,
             **evidence_fields,
             **approval_fields,
+            **prediction_fields,
             **identity_fields,
             )
 
@@ -1406,6 +1440,7 @@ class RuntimePipeline:
             **sizing_fields,
             **evidence_fields,
             **approval_fields,
+            **prediction_fields,
             **identity_fields,
             )
 
@@ -1458,6 +1493,7 @@ class RuntimePipeline:
             **sizing_fields,
             **evidence_fields,
             **approval_fields,
+            **prediction_fields,
             **identity_fields,
             )
 
@@ -1492,6 +1528,7 @@ class RuntimePipeline:
                 **sizing_fields,
                 **evidence_fields,
             **approval_fields,
+            **prediction_fields,
                 **identity_fields,
             )
 
@@ -1636,6 +1673,7 @@ class RuntimePipeline:
             **sizing_fields,
             **evidence_fields,
             **approval_fields,
+            **prediction_fields,
             **identity_fields,
             upcoming_fee_changes=upcoming_fee_changes,
             **self._governance_fields(decision.governance),

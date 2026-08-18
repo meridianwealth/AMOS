@@ -175,6 +175,23 @@ class PipelineResult:
     #: producing, because an approver visible only inside an event cannot be
     #: queried per evaluation; it is NOT counted toward this act's yield, and
     #: calling it a deliverable would overstate what was closed.
+    #: **K2 PREDICTIONS — THREE FIELDS, ALL CORPUS-DEAD BEFORE THIS.**
+    #:
+    #: **RESOLUTION-ONLY STAMP (ruled).** These are written at the tick a
+    #: prediction RESOLVES. The record does not show when it was made, and
+    #: there is no backfill or rewrite path.
+    #:
+    #: `prediction_id` was not in the original scope and is in it: `k2_4` keys
+    #: its scored SET on it, so producing `prediction_scored` alone would give
+    #: that oracle a set of `None`.
+    #:
+    #: `prediction_scored=False` is a RECORDED failure to score, distinct from
+    #: a prediction that never resolved and leaves no row. `k2_1` reads
+    #: `is not True` and sees the difference; `k2_4` reads truthiness and does
+    #: not. Both are correct for what each asks.
+    prediction_id: str | None = None
+    prediction_scored: bool | None = None
+    variance_attributed_to: str | None = None
     approval_state: str | None = None
     approver: str | None = None
     approval_timeout_tick: int | None = None

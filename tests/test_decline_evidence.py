@@ -407,13 +407,21 @@ def test_the_unclassified_backlog_only_falls():
     order-gated limb, so nothing was withheld and nothing needed classifying.
 
     *Provenance: derived from data — counted by importing `classify`,
-    2026-08-14.*"""
+    2026-08-14.*
+
+    **RE-PINNED 40 -> 37 on 2026-08-18** (the K2 prediction half). Three left
+    by being SCORED — K2-1, K2-2, K2-4 — once `runtime/prediction_ledger.py`
+    produced the fields their oracles read. **K2-3 stays unclassified and is
+    DEFERRED**, named rather than left to look like an oversight.
+
+    *Provenance: derived from data — counted by importing `classify`,
+    2026-08-18.*"""
     unclassified = [sid for sid, ev in _declines() if not ev.is_classified]
-    assert len(unclassified) <= 40, (
-        f"the unclassified backlog ROSE to {len(unclassified)} from 40. A "
+    assert len(unclassified) <= 37, (
+        f"the unclassified backlog ROSE to {len(unclassified)} from 37. A "
         "decline that once carried a route has lost it, or a new decline was "
         "added unclassified:\n  " + "\n  ".join(sorted(unclassified)))
-    if len(unclassified) < 40:
+    if len(unclassified) < 37:
         pytest.fail(
             f"the backlog fell to {len(unclassified)} — good, if each one was "
             "filled in rather than reclassified. Re-pin this test at the new "
