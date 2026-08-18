@@ -21,6 +21,47 @@ class FeatureFamilyUndefined(ValueError):
     """A series was registered at a resolution the feature layer cannot build."""
 
 
+class InstrumentSwitched(ValueError):
+    """One enricher was fed bars from two instruments.
+
+    THE DEFECT THIS CLOSES (2026-08-18)
+    ------------------------------------
+    `enrich` appended to the rolling arrays unconditionally, with no notion of
+    WHICH instrument a bar belonged to. Five BTC bars followed by one ETH bar
+    produced `ema_50_d = 15900.0` and `atr_14_d = 3222.0` — a volatility
+    manufactured entirely from the 16500-to-1200 asset change, with no error.
+
+    **AND THE ONE CHECK THAT COULD CATCH IT IS DISARMED BY THE SAME EVENT.**
+    `DataIntegrityGate` keys its price history per SYMBOL and defers
+    plausibility below `MIN_OBSERVATIONS`. Measured on identical prices:
+
+        one symbol, 25 bars then a 1200 print -> PLAUSIBILITY_FAILED
+        same bars, the 1200 print labelled ETH -> ok, checks=('required_fields',)
+
+    The switch alone turns a caught outlier into a clean pass, because a fresh
+    symbol key has no history and both plausibility AND staleness silently
+    defer. The corruption disables its own detector, which is why this is
+    guarded where the state lives rather than left to a downstream gate.
+
+    FIRES ONLY WHEN A SYMBOL IS SUPPLIED AND DIFFERS
+    -------------------------------------------------
+    Two callers legitimately supply none, and neither may break:
+
+    * `MultiResolutionFeatureEnricher` hands each per-resolution enricher a
+      bare `{close, high, low, volume}` — it has already checked the symbol at
+      its own level, on the event it received.
+    * a bar with no `symbol` key at all is not a claim about an instrument,
+      and inventing a violation from an absence would refuse the very
+      callers this guard exists to protect.
+
+    **`run_strategy_tester --symbol` is NOT affected and must never be.**
+    `csv_replay_adapter.py:104-109` documents that override as legitimate —
+    replaying one venue's bars against another's schedule is a stated choice.
+    That path relabels every bar CONSISTENTLY, so the symbol never switches
+    mid-stream and this guard stays silent, which is the correct outcome.
+    """
+
+
 class ReplayFeatureEnricher:
     """Builds ONE resolution's feature family from ONE series.
 
@@ -67,7 +108,32 @@ class ReplayFeatureEnricher:
         self.lows: list[float] = []
         self.volumes: list[float] = []
 
+        #: The instrument these rolling arrays describe, fixed by the first
+        #: bar that names one. `None` means no bar has claimed an instrument
+        #: yet — not that the arrays are empty.
+        self.symbol = None
+
+    def _check_instrument(self, symbol) -> None:
+        """Fix the instrument on the first bar that names one; refuse a switch.
+
+        See `InstrumentSwitched` for why an ABSENT symbol is not a violation.
+        """
+        if symbol is None:
+            return
+        if self.symbol is None:
+            self.symbol = symbol
+            return
+        if symbol != self.symbol:
+            raise InstrumentSwitched(
+                f"this enricher holds {len(self.closes)} bar(s) of "
+                f"{self.symbol!r} and was handed a bar of {symbol!r}. The "
+                "rolling EMA/ATR/ADX windows would span two instruments and "
+                "emit plausible numbers computed across the switch — and the "
+                "integrity gate cannot catch it, because it keys history per "
+                "symbol and defers plausibility on a fresh key.")
+
     def enrich(self, market_event: dict) -> dict:
+        self._check_instrument(market_event.get("symbol"))
         close = float(market_event["close"])
         high = float(market_event["high"])
         low = float(market_event["low"])
@@ -276,6 +342,14 @@ class MultiResolutionFeatureEnricher:
         self._per = {r: ReplayFeatureEnricher(r) for r in sorted(resolutions)}
         self._family: dict[str, dict] = {r: {} for r in self._per}
 
+        #: The instrument this merge describes. Checked HERE rather than
+        #: threaded down, because the aligned event carries the symbol
+        #: (`replay_runner.py:156`) while the per-resolution calls below
+        #: deliberately do not — they pass bare OHLCV. Guarding at the level
+        #: that already has the value costs a read; threading it would change
+        #: two signatures to learn nothing more.
+        self.symbol = None
+
     @property
     def resolutions(self) -> tuple:
         return tuple(self._per)
@@ -285,7 +359,26 @@ class MultiResolutionFeatureEnricher:
 
         `bars` maps resolution → the newest VISIBLE bar; `advanced` names the
         resolutions whose bar closed at this moment.
+
+        **The instrument is checked before any family advances.** A merge is
+        exactly where cross-instrument corruption became invisible: each
+        per-resolution enricher is fed from one file and stays internally
+        consistent, so no rolling window fuses — the fault is that families
+        from different instruments are merged under ONE symbol. Checking here
+        catches what checking inside them cannot.
         """
+        symbol = market_event.get("symbol")
+        if symbol is not None:
+            if self.symbol is None:
+                self.symbol = symbol
+            elif symbol != self.symbol:
+                raise InstrumentSwitched(
+                    f"this merge holds {self.symbol!r} and was handed an "
+                    f"event for {symbol!r}. Every merged event carries one "
+                    "symbol, so the families of two instruments would be "
+                    "stamped with a single name and nothing downstream could "
+                    "separate them.")
+
         for resolution in self.resolutions:
             if resolution not in advanced:
                 continue

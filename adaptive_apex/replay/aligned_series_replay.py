@@ -117,8 +117,24 @@ class AlignedSeriesReplay:
                     "file is a provenance problem, not a formatting one.")
             self._bars[registered.resolution] = bars
             self._closes[registered.resolution] = closes
-            self.symbol = symbol or adapter.symbol
             self.venue = venue or adapter.venue
+
+        # ~~`self.symbol = symbol or adapter.symbol` INSIDE the loop.~~
+        # HOISTED 2026-08-18. It was last-wins: the symbol stamped on every
+        # emitted event was whichever series happened to iterate last, which
+        # is not a decision but an accident of ordering. It was CORRECT only
+        # because a set held one instrument — and nothing enforced that until
+        # `SeriesSet.register` gained its instrument guard in this act.
+        #
+        # **A value that is correct only by accident is what hid the defect.**
+        # With a mixed set the loop stamped `BTC-USD` on an event carrying
+        # ETH's daily close, and read as deliberate. Reading the set's own
+        # symbol once says what is true and cannot drift with iteration order.
+        #
+        # `venue` is deliberately LEFT in the loop: `SeriesSet` guards the
+        # instrument, not the venue, so there is no set-level venue to read
+        # and hoisting it would assert an invariant nothing enforces.
+        self.symbol = symbol or series.symbol
 
         # The finest resolution drives, because it is the only one that can
         # express every other's close as one of its own moments. A coarser

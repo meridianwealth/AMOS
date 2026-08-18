@@ -1,4 +1,10 @@
-from adaptive_apex.replay.replay_feature_enricher import ReplayFeatureEnricher
+import pytest
+
+from adaptive_apex.replay.replay_feature_enricher import (
+    InstrumentSwitched,
+    MultiResolutionFeatureEnricher,
+    ReplayFeatureEnricher,
+)
 from adaptive_apex.features.h4 import H4FeatureBuilder
 
 
@@ -61,3 +67,77 @@ def test_breakout_uses_previous_window_not_current_bar():
     assert features.highest_high_20 == 100.0
     assert features.breakout_up is True
     assert features.breakout_distance_bps > 0.0
+
+
+# ═════════════════ THE INSTRUMENT GUARD (act 0b, 2026-08-18)
+
+
+def test_one_enricher_refuses_a_mid_stream_instrument_switch():
+    """**THE PROBE.** Five BTC bars then one ETH bar used to produce
+    `ema_50_d = 15900.0` and `atr_14_d = 3222.0` — a volatility manufactured
+    from the 16500-to-1200 asset change, with no error anywhere.
+    """
+    enricher = ReplayFeatureEnricher("1d")
+    for i in range(5):
+        enricher.enrich(_event(i, 16500.0, high=16600.0, low=16400.0,
+                               suffix="_d"))
+
+    eth = _event(5, 1200.0, high=1210.0, low=1190.0, suffix="_d")
+    eth["symbol"] = "ETH-USD"
+    with pytest.raises(InstrumentSwitched) as exc:
+        enricher.enrich(eth)
+
+    assert "BTC-USD" in str(exc.value) and "ETH-USD" in str(exc.value)
+    assert len(enricher.closes) == 5, (
+        "the refused bar was appended anyway — the guard reports a switch it "
+        "has already let corrupt the window")
+
+
+def test_the_merge_refuses_a_switch_even_though_no_window_fuses():
+    """**The MultiResolution level, and why it is guarded separately.**
+
+    Each per-resolution enricher is fed from one file and never fuses a
+    window. The corruption is that families from two instruments get merged
+    under ONE symbol, which no per-resolution guard can see — so the check
+    lives where the merged event is, and that event carries the symbol
+    already (`replay_runner.py:156`).
+    """
+    class _Bar:
+        def __init__(self, px):
+            self.close = self.high = self.low = px
+            self.volume = 1000.0
+
+    merger = MultiResolutionFeatureEnricher(("1d",))
+    merger.enrich({"symbol": "BTC-USD"}, bars={"1d": _Bar(16500.0)},
+                  advanced=("1d",))
+    with pytest.raises(InstrumentSwitched):
+        merger.enrich({"symbol": "ETH-USD"}, bars={"1d": _Bar(1200.0)},
+                      advanced=("1d",))
+
+
+def test_a_bar_naming_no_instrument_does_not_fire_the_guard():
+    """**The control that keeps two legitimate callers working.**
+
+    Without it the guard would refuse the callers it exists to protect, and
+    both probes above would still pass — a guard that raises on everything
+    catches every switch.
+
+    (1) `MultiResolutionFeatureEnricher` hands each per-resolution enricher a
+    bare `{close, high, low, volume}`; (2) `run_strategy_tester --symbol`
+    relabels every bar CONSISTENTLY, which `csv_replay_adapter.py:104-109`
+    documents as legitimate, so the symbol never switches mid-stream.
+    """
+    enricher = ReplayFeatureEnricher("1d")
+    for i in range(5):
+        bar = _event(i, 100.0 + i, suffix="_d")
+        del bar["symbol"]
+        enricher.enrich(bar)
+    assert len(enricher.closes) == 5 and enricher.symbol is None
+
+    # And a consistently relabelled stream — the --symbol override — passes.
+    relabelled = ReplayFeatureEnricher("1d")
+    for i in range(5):
+        bar = _event(i, 100.0 + i, suffix="_d")
+        bar["symbol"] = "RENAMED"
+        relabelled.enrich(bar)
+    assert relabelled.symbol == "RENAMED" and len(relabelled.closes) == 5

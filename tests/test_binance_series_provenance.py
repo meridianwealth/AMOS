@@ -24,6 +24,7 @@ from adaptive_apex.series.provenance import (
     sidecar_path_for,
 )
 from adaptive_apex.series.series_set import (
+    InstrumentMismatch,
     ResolutionAlreadyRegistered,
     SeriesSet,
 )
@@ -302,3 +303,68 @@ def test_the_eth_series_span_does_not_match_the_btc_pair():
 def test_each_sidecar_travels_beside_its_series(path):
     assert sidecar_path_for(path).exists()
     assert sidecar_path_for(path).name == path.name + ".provenance.json"
+
+
+# ═════════════════ THE INSTRUMENT GUARD (act 0b, 2026-08-18)
+#
+# `test_a_second_instrument_cannot_join_one_resolution_keyed_set` above is
+# UNCHANGED and still passes: it registers ETH at a resolution BTC already
+# holds, so the resolution check fires first, exactly as before. Its docstring
+# claimed a resolution key cannot carry an instrument — TRUE only as of this
+# act, and only these tests verify it. It was green while the claim was false
+# because it exercised nothing but the collision.
+
+
+def test_a_second_instrument_cannot_join_on_a_FREE_resolution():
+    """**THE PROBE. This is the case that used to join silently.**
+
+    BTC at 4h, ETH at 1d — no resolution collision, so nothing refused it.
+    `SeriesSet.from_paths([BTC_4H, ETH_1D])` registered cleanly and the
+    aligned replay then emitted ONE event stamped `BTC-USD` carrying ETH's
+    daily close of 1196.13 beside BTC's 4h close of 16533.04.
+
+    Run against the REAL files, per this module's own premise: a fixture
+    would prove the guard works without proving these bytes are refused.
+    """
+    with pytest.raises(InstrumentMismatch) as exc:
+        SeriesSet.from_paths([BTC_4H, ETH_1D])
+
+    message = str(exc.value)
+    assert "BTC-USD" in message and "ETH-USD" in message, (
+        "the refusal must name BOTH instruments — a reader who cannot see "
+        "which two collided cannot act on it")
+
+
+def test_the_refusal_is_on_the_INSTRUMENT_not_the_resolution():
+    """**Without this, the probe above proves nothing new.**
+
+    `ResolutionAlreadyRegistered` already refused a second 1d series, so a
+    test that merely observes "registration refused" would have passed before
+    this act. What is new is a refusal where the resolutions do NOT collide —
+    4h against 1d, two free slots — and the two exceptions are distinct types
+    so the reason is checkable rather than inferred.
+    """
+    with pytest.raises(InstrumentMismatch):
+        SeriesSet.from_paths([BTC_4H, ETH_1D])
+
+    # The colliding case still raises the OTHER exception, unchanged. If this
+    # ever became InstrumentMismatch the check order would have flipped, and
+    # two existing tests elsewhere would be silently observing a new type.
+    series = SeriesSet.from_paths([BTC_1D, BTC_4H])
+    with pytest.raises(ResolutionAlreadyRegistered):
+        series.register(ETH_1D)
+
+
+def test_a_single_instrument_at_two_resolutions_still_registers():
+    """**The negative control on the guard itself.**
+
+    A guard that refused every second series would pass both tests above and
+    would have broken the estate's only real multi-resolution set. This is the
+    shape act 0b must NOT prevent, and it is the shape the loop act needs.
+    """
+    series = SeriesSet.from_paths([BTC_1D, BTC_4H])
+    assert series.resolutions() == ("1d", "4h")
+    assert series.symbol == "BTC-USD"
+
+    # Each instrument on its own is fine; two SETS is the supported shape.
+    assert SeriesSet.from_paths([ETH_1D]).symbol == "ETH-USD"
