@@ -17300,3 +17300,175 @@ test red for a reason unrelated to anything act 2 intended.
 - Does not move a verdict. Scored 113, effective 51.36, floor 80, shortfall
   28.64 — unchanged.
 Status: **M14 BLOCKED, unchanged** — coverage, ground truth, Sharia authority.
+
+---
+
+## Milestone 14 — addendum 79: K2's prediction half — the third wrapper, and a probe that corrected its own author
+
+**Date:** 2026-08-18 · **Ratified by:** Hussain · **Suite:** 2068 → 2089
+passed, 5 skipped. Zero red.
+
+**113 → 116 nominal, 51.36 → 52.73 effective.** K2-1, K2-2 and K2-4 scored.
+K2-3 deferred.
+
+### THE GAP
+
+`prediction_id`, `prediction_scored` and `variance_attributed_to` existed on
+`Evaluation` with **zero producers**. A prediction could not be registered,
+could not be resolved, and a variance could not be attributed to anything.
+The learning loop had no record at all.
+
+### THE TWO RULINGS OF 2026-08-18
+
+**RULING 1 — RESOLUTION-ONLY STAMP.** `prediction_scored` is written at the
+tick a prediction RESOLVES. The record does not show when it was made. No
+retroactive backfill, no rewrite path.
+
+**RULING 2 — the ledger computes score values by calling
+`prediction_scoring.score()`.** It is the estate's only scoring implementation
+and is byte-pinned. **Consult, never re-implement.**
+
+### THE MECHANISM
+
+`runtime/prediction_ledger.py` — **the THIRD `CandidateLedger` wrapper**, after
+`BackfillLedger` and `EvidenceLedger`. The pattern's stated reason applies
+unchanged: *"Wraps a `CandidateLedger` rather than replacing it: every value
+still goes through `offer`/`supersede`, so there is exactly one place a value
+can enter the record and exactly one supersession rule."*
+
+**THE R-002 BOUNDARY, AND IT IS THE REAL RISK IN THIS FAMILY.**
+`scenarios/prediction_scoring.py` is a byte-pinned M10 port whose unit is a
+CAMPAIGN — `Prediction`, `Actual`, `Score`, `campaign()` — with no
+per-evaluation concept at all. The ledger asks *does this prediction exist, and
+has it resolved*; that module asks *was it any good*. **They look alike at the
+call site**, which is the same shape as `ApprovalLedger` consulting
+`AuthorityModel` rather than re-deciding permission, and C5's halt/pause
+boundary before that.
+
+**Enforced by a test, not by a comment:**
+`test_the_ledger_consults_prediction_scoring_and_never_reimplements_it` fails
+if the ledger defines `score`, `campaign`, or any `Admissibility` member.
+
+### **THE DISCLOSURE — K2-1 IS SCORED ON THE NARROWER CONDITION**
+
+Its text is *"a prediction passed its horizon unscored"*. **That is not what
+is checked.**
+
+Under RESOLUTION-ONLY STAMP a prediction that never resolves leaves **no row
+on the record**. So `k2_1`'s `unscored` list can only be populated by a
+resolution attempt that recorded `prediction_scored=False` — a strictly
+narrower condition than the scenario describes.
+
+**The wider question answers on `PredictionLedger.unresolved()` and nowhere on
+the record**, which is precisely why that method exists as R3 surplus. Without
+it, ruling 1 would make "what is outstanding" permanently unanswerable rather
+than merely unrecorded, and those are different and unequal things.
+
+Recorded in four places — the ledger docstring, the builder docstring,
+`_BESPOKE`'s mechanism string, and the count-pin comment — and presented as
+the full check in none of them.
+
+### THE THREE FINDINGS
+
+**(a) THE WRITTEN PREDICTION WAS WRONG, AND THE PROBE CAUGHT IT.**
+The prediction said K2-1 and K2-4 pass vacuously on an empty record. **False.**
+K2-4 is the only vacuous one — `registered` is an empty set when its param is
+absent, so `missing` is empty and it returns ok() having compared nothing.
+**K2-1 FAILS class 3 on its HORIZON guard**, never reaching the unscored limb
+at all: an empty record carries no `resolution_tick`.
+
+That distinction matters, because route 1 of K2-1's two vacuity routes needs
+`resolution_tick` PRESENT and no `prediction_id` — on a wholly empty record
+the oracle fails earlier, for a different reason. **Struck-and-visible in the
+probe rather than rewritten. This is the third time a probe has corrected its
+own prediction file**, after H1's and K3's.
+
+**(b) ONE EVALUATION CARRIES ONE PREDICTION SLOT.**
+K2-4 failed class 2 with two of three predictions missing from the scored set.
+`Evaluation.prediction_id` is singular, so three resolutions on one tick
+overwrote each other and `k2_4`'s set held one id where three were registered.
+
+**A consequence of the record's shape under ruling 1, not an oracle defect**,
+and not something a builder may paper over by writing ids itself. Fixed by
+giving predictions DISTINCT horizons so each resolves on its own tick — which
+is also the realistic shape, since predictions are made about different
+horizons rather than all about one. Pinned by
+`test_k2_4_carries_every_registered_prediction_on_its_own_tick`, which asserts
+no two predictions share a resolution tick.
+
+**(c) THE R-002 GUARD FORBADE DOCUMENTING THE BOUNDARY IT ENFORCES.**
+As first written it grepped the whole module for `Admissibility` and fired on
+the **prose explaining why the ledger does not implement it** — so the guard
+would have pushed its own justification out of the file. Now scoped to the
+code below the docstring.
+
+**A guard that punishes its own explanation is a guard-quality finding**, and
+it belongs beside the corpus-dead guard's two wrong criteria (addendum 71) and
+K1's shape-blind probe formula (addendum 74). Three guards in this stretch have
+needed their own correction before they were worth trusting.
+
+### K2-1's TWO CONTROLS, AND ROUTE 2 CLOSED
+
+`k2_1`'s limb is gated on `r.evaluations[-1].tick > horizon` — **strictly
+greater**. A record ending AT the horizon passes whatever it contains. That is
+route 2, and it is the dangerous one: route 1 is visible as an empty record,
+while route 2 looks like a populated, passing scenario over a real failure.
+
+So K2-1 has two controls. The second, `_k2_run_must_pass_the_horizon`,
+**asserts the built record's last tick strictly exceeds the horizon BEFORE
+mutating anything** — otherwise it would certify a limb route 2 had already
+disarmed, which is D2-3's defect. A closing-probe test asserts the same
+property on the built record.
+
+### CEREMONY
+
+**All 113 pre-existing verdicts compared verbatim at TWO shared-machinery
+steps — after `pipeline.py` and after the `apex_harness.py` mapping. MOVED: 0
+at both.** Governance 1.0, sharia 1.0, determinism 1.0, class-1 breaches none,
+ineligible exposures none.
+
+**Suite 2068 → 2089 passed, 5 skipped.** Byte-pinned oracle files and
+`prediction_scoring.py`: **0 changed**. Reference clean at `1dc2ab5`,
+untouched.
+
+**Three fields off the corpus-dead list**: `prediction_id`,
+`prediction_scored`, `variance_attributed_to`. `prediction_id` was **not in the
+original scope** — both in-scope oracles read it, and `k2_4` keys its scored
+SET on it, so producing the other two alone would have given that oracle a set
+of `None`. The scope correction was made before the build rather than
+discovered during it.
+
+Five negative controls, **K2-1 with two**. The staleness guard fired a
+fifteenth time; re-read performed, `prediction_scoring.py` recorded in it as
+NOT this module's ancestor so the next reader does not extend the wrong file.
+
+Pins moved: scored 113 → 116, M11 79 → 82, substantive 79 → 82,
+NOT_INJECTABLE 43 → 40, backlog 40 → 37.
+
+### THE ARITHMETIC
+
+**116 nominal, 52.73 effective, floor 80 — shortfall 28.64 → 27.27.** K2's
+prediction half closed **1.36 points**.
+
+**106 → 101 → 100 → 103 → 106 → 109 → 113 → 116.** Eight acts, net **+10**:
+six vacuous passes retired and eight mechanisms built.
+
+**THE GATE STILL FAILS.** E2-3 and E2-4 are unchanged and remain the standing
+blockers, and **52.73 against a floor of 80 is not close — no remaining family
+closes a gap that size.** Stated plainly because a run of eight consecutive
+green acts is exactly the condition under which a shortfall stops being read.
+
+### WHAT THIS ENTRY DOES NOT DO
+
+- **Does not repair `k2_1`'s `>` horizon guard.** Queued on the §46.3
+  reference-side repair route, prediction-first, and deliberately not taken in
+  the same act as a build.
+- **Does not score or unblock K2-3.** Deferred — the lesson lifecycle — and
+  named in three places so its absence is not later read as an oversight.
+- **Does not register any ruling.** That is act 2, and R-GOV-1's debt from
+  addenda 77 and 78 still stands.
+- Does not move any verdict beyond the three named.
+- Does not wire `PredictionLedger.unresolved()` into any consumer; it exists so
+  the wider question stays answerable, and nothing asks it yet.
+
+Status: **M14 BLOCKED, unchanged** — coverage, ground truth, Sharia authority.
