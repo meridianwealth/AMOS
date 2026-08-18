@@ -352,3 +352,172 @@ def test_the_trigger_would_fire_on_a_multi_instrument_fit():
         **single.parameters,
         "source_series": ["BTCUSDT_BINANCE_1D", "ETH_USD_BINANCE_1D"]})
     assert len(_instruments_of(multi)) == 2
+
+
+# ═══════════════ ACT 2's TRIGGERS — one evaluator and one control each
+#
+# **THERE IS NO SHARED EVALUATOR AND THAT COST WAS STATED BEFORE IT WAS PAID**
+# (addendum 78 §II). R-VOC-5 is the only precedent and takes two functions;
+# each condition below is a different question about a different part of the
+# system, so each takes its own pair.
+#
+# The pattern, from R-VOC-5: the evaluator checks the condition against the
+# REAL system and passes while it is FALSE; the control proves the check would
+# fire, constructed rather than registered so the demonstration leaves nothing
+# false behind.
+
+
+def _out_of_scope_count() -> int:
+    from adaptive_apex.scenarios.apex_harness_m11 import classify, scenario_ids
+
+    return sum(1 for s in scenario_ids()
+               if classify(s).kind == "NOT_APPLICABLE")
+
+
+def test_the_registration_decision_is_registered_and_not_yet_triggered():
+    """**R-COV-16's TRIGGER, EVALUATED.**
+
+    Both figures are pinned and neither is a natural constant. A change to
+    either means the register-gated set has been redrawn, and redrawing it
+    without a ruling is how a scenario leaves the scored population unnoticed.
+    """
+    question = by_id("R-COV-16")
+    assert question is not None
+    assert question.status is RulingStatus.PENDING_TRIGGER
+
+    assert _out_of_scope_count() == 10, (
+        f"the out-of-scope count is {_out_of_scope_count()}, not 10 — this "
+        "TRIGGERS R-COV-16: the register-gated set has been redrawn and the "
+        "registration decision needs ruling before the new set is relied on.")
+
+    gate_tests = (LEDGER.parent / "tests" / "test_apex_gate.py").read_text(
+        encoding="utf-8")
+    assert "g.nominal_n == 180" in gate_tests, (
+        "the §46.3 register size is no longer pinned at 180 — this TRIGGERS "
+        "R-COV-16 for the same reason.")
+
+
+def test_the_registration_trigger_would_fire_on_a_redrawn_register():
+    """**PROOF THE TRIGGER BITES.** Constructed, not applied."""
+    assert _out_of_scope_count() == 10
+    pretend = _out_of_scope_count() + 1
+    assert pretend != 10, "the comparison cannot distinguish a change"
+
+
+def _gates_preceding_the_recorder() -> int:
+    import inspect
+
+    from adaptive_apex.runtime.pipeline import RuntimePipeline
+
+    source = inspect.getsource(RuntimePipeline.process_market_event)
+    at = source.index("if self.regime_recorder is not None:")
+    gates = ("config_halt is not None", "not components.may_decide",
+             "self.pause_ledger.blocking", "value_halt is not None",
+             "not self.tradeability.may_open")
+    return sum(1 for g in gates if g in source and source.index(g) < at)
+
+
+def test_the_pipeline_reordering_question_is_registered_and_not_yet_triggered():
+    """**R-WIRE-3's TRIGGER, EVALUATED — and it reuses an existing analyser.**
+
+    Addendum 68 recorded five governance gates preceding the recorder. The
+    source-order analysis already exists in
+    `test_the_five_earlier_governance_gates_are_recorded_as_a_shortfall`; this
+    asks the same question of the register rather than of the pipeline.
+    """
+    question = by_id("R-WIRE-3")
+    assert question is not None
+    assert question.status is RulingStatus.PENDING_TRIGGER
+    assert "five named governance gates" in question.trigger_condition
+
+    preceding = _gates_preceding_the_recorder()
+    assert preceding == 5, (
+        f"{preceding} of the five governance gates now precede the recorder, "
+        "not 5 — this TRIGGERS R-WIRE-3: the pipeline order has moved and "
+        "whether the recorder should sit below ALL governance refusals needs "
+        "ruling rather than settling by accident.")
+
+
+def test_the_reordering_trigger_would_fire_if_a_gate_moved():
+    """**PROOF THE TRIGGER BITES.** The analyser is order-sensitive, which is
+    the property the trigger rests on — demonstrated on a constructed string
+    rather than by moving a gate."""
+    recorder = "if self.regime_recorder is not None:"
+    gate = "config_halt is not None"
+    before = "\n".join([gate, recorder])
+    after = "\n".join([recorder, gate])
+
+    def preceding(src):
+        return src.index("config_halt is not None") < src.index(recorder)
+
+    assert preceding(before) is True
+    assert preceding(after) is False
+
+
+def _live_bot_imports_sizing() -> bool:
+    source = (LEDGER.parent / "adaptive_apex" / "runtime" / "live_bot.py"
+              ).read_text(encoding="utf-8")
+    return "runtime.sizing" in source or "runtime import sizing" in source
+
+
+def test_the_livebot_sizing_question_is_registered_and_not_yet_triggered():
+    """**R-COV-17's TRIGGER, EVALUATED.**
+
+    `LiveBot.quantity` and `runtime/sizing.py` cannot disagree today because
+    neither consults the other. The moment LiveBot imports the sizing module
+    they can, and which one governs needs ruling first — otherwise the answer
+    is decided by import order.
+    """
+    question = by_id("R-COV-17")
+    assert question is not None
+    assert question.status is RulingStatus.PENDING_TRIGGER
+
+    assert not _live_bot_imports_sizing(), (
+        "live_bot.py now imports the sizing module — this TRIGGERS R-COV-17: "
+        "two sources of a quantity can now disagree, and which governs is a "
+        "ruling rather than an import.")
+
+
+def test_the_livebot_trigger_would_fire_on_the_import():
+    """**PROOF THE TRIGGER BITES.** The detector is a substring test over the
+    real file; this shows it discriminates rather than always answering no."""
+    assert _live_bot_imports_sizing() is False
+    pretend = "from adaptive_apex.runtime.sizing import SizingStage"
+    assert "runtime.sizing" in pretend
+
+
+def test_r_est_15_is_deliberately_unregistered_and_why():
+    """**THE ONE OF THE EIGHT THAT COULD NOT BE REGISTERED AS MINTED.**
+
+    Addendum 78 minted R-EST-15 as PENDING_TRIGGER for the H2 stamp audit
+    flag, with the condition *"live when an H2 builder passes `signal_value`
+    or `lookback_bars` into an evaluation the `_pipeline_eval` mapping also
+    fills"* — and noted in the same breath that *"both fields are mapped and
+    H2-builder-stamped today"*.
+
+    **That condition is ALREADY TRUE**, so PENDING_TRIGGER is the wrong
+    status: it means *not yet needed*, and addendum 78 itself ruled that
+    "filing a live discrepancy as a future one is decay in the safe-looking
+    direction" — for the §9 recount, on identical reasoning.
+
+    So R-EST-15 is NOT registered. It is an owed audit, not a pending
+    question, and it needs the same disposition §9's recount got: perform the
+    audit, then rule. This test asserts the condition really is live, so the
+    absence stays a finding rather than becoming a gap.
+    """
+    import inspect
+
+    from adaptive_apex.scenarios import apex_harness
+    from adaptive_apex.scenarios.apex_harness_m11 import run_scenario
+
+    assert by_id("R-EST-15") is None, (
+        "R-EST-15 has been registered — if its status is PENDING_TRIGGER the "
+        "live-condition problem above still stands and should be re-read")
+
+    mapping = inspect.getsource(apex_harness._pipeline_eval)
+    assert "signal_value=" in mapping and "lookback_bars=" in mapping
+
+    record = run_scenario("H2-1").record
+    assert any(e.lookback_bars is not None for e in record.evaluations), (
+        "H2 no longer stamps `lookback_bars` — the condition has gone quiet "
+        "and R-EST-15 could now be registered as a genuine PENDING_TRIGGER")

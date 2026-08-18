@@ -1251,6 +1251,154 @@ RULINGS: tuple = (
                "BEFORE registration, and the kind of text stored is "
                "declared in `text_provenance` rather than assumed."),
     ),
+    # ══════════════ ADDENDA 77-78's RULINGS, REGISTERED (act 2, 2026-08-18)
+    #
+    # Addendum 77 recorded four rulings and five open questions IN PROSE. The
+    # register is id-keyed, so addendum 78 minted handles for them. This is the
+    # registration those two entries were building toward.
+    #
+    # **SEVEN OF THE EIGHT MINTED IDS ARE HERE. R-EST-15 IS NOT**, and its
+    # absence is a finding rather than an omission — see the note after the
+    # last entry.
+    Ruling(
+        ruling_id="R-COV-13",
+        ratified_on="2026-08-18",
+        ratified_by="Hussain",
+        status=RulingStatus.IN_FORCE,
+        text_provenance="LEDGER_FORMULATION",
+        text=("Reclassify-ten: the universe-gated scenarios move "
+              "NOT_APPLICABLE -> BLOCKED under SS46.3. Impossible versus "
+              "unbuilt. Arithmetic unchanged; the multi-instrument universe is "
+              "named as the shared unblocker."),
+        basis=("NOT_APPLICABLE says a scenario can never be exercised; BLOCKED "
+               "says it cannot be exercised YET and names what would change "
+               "that. Ten scenarios were filed under the first while the "
+               "second was true of them, which understates what a "
+               "multi-instrument universe would unlock. Same genre as "
+               "R-COV-10 and R-COV-11, different scenarios."),
+    ),
+    Ruling(
+        ruling_id="R-COV-14",
+        ratified_on="2026-08-18",
+        ratified_by="Hussain",
+        status=RulingStatus.IN_FORCE,
+        text_provenance="LEDGER_FORMULATION",
+        text=("Consolidated control-scope: the anti-vacuity probe is mandatory "
+              "pre-scoring for every family; the probe must match each "
+              "oracle's own emptiness test; every guard ships with a negative "
+              "control that clears its condition and asserts it fires; every "
+              "family work order names its class-B (corpus-dead) fields up "
+              "front."),
+        basis=("Generalises R-COV-5, which ruled an anti-vacuity guard for "
+               "A3-4 alone. Each clause was learned from a specific failure: "
+               "the probe from RG1-1's vacuous pass; the emptiness-test clause "
+               "from H1's probe reporting `inputs_hash` filled because it "
+               "defaults to '' rather than None; the negative-control clause "
+               "from the corpus-dead guard shipping green and catching 0 of 5; "
+               "the class-B clause from J2 and K2 both finding a needed field "
+               "absent from their own work orders."),
+    ),
+    Ruling(
+        ruling_id="R-COV-15",
+        ratified_on="2026-08-18",
+        ratified_by="Hussain",
+        status=RulingStatus.IN_FORCE,
+        text_provenance="LEDGER_FORMULATION",
+        text=("Halt during an in-flight order is DEFERRED BY NAME. A halt "
+              "landing while an order is working leaves that order's state "
+              "genuinely unknown until the venue reports, which is the "
+              "ambiguity ledger's shape (B1-4's fifth door). Deferred because "
+              "Apex places no order on any scored path, and because resolving "
+              "it means ruling whether a halt-induced unknown is the same "
+              "ambiguity class as a multi-source disagreement."),
+        basis=("Recorded at addendum 77 as 'C5-DEFER-1', which is not a legal "
+               "ruling id and therefore invisible to `_mentions()`. The name "
+               "is retained in prose; this is its handle. Its ledger-presence "
+               "test already exists at tests/test_c5_halt_boundary.py:159."),
+    ),
+    Ruling(
+        ruling_id="R-CER-8",
+        ratified_on="2026-08-18",
+        ratified_by="Hussain",
+        status=RulingStatus.IN_FORCE,
+        text_provenance="LEDGER_FORMULATION",
+        text=("The R3 departure at 6d4ecee is a KNOWING EXCEPTION. "
+              "`test_k1_3s_limb_is_direction_blind` was a defect-pin written "
+              "to fail when the k1_3 repair landed. It fired as designed and "
+              "was inverted inside the repair act. R3 forbids a check moving "
+              "in the act it checks; this is ruled an exception rather than "
+              "left unrecorded."),
+        basis=("The alternative was a red suite between two commits. Recording "
+               "the departure is what keeps R3 a rule with a named exception "
+               "rather than a rule quietly broken — and a defect-pin is the "
+               "one class of check whose PURPOSE is to fail when the thing it "
+               "pins is fixed, which R3 did not anticipate."),
+    ),
+    Ruling(
+        ruling_id="R-COV-16",
+        ratified_on="2026-08-18",
+        ratified_by="Hussain",
+        status=RulingStatus.PENDING_TRIGGER,
+        text_provenance="LEDGER_FORMULATION",
+        trigger_condition=(
+            "the NOT_APPLICABLE / OUT_OF_SCOPE_REGISTER count moves off 10, OR "
+            "the SS46.3 register size moves off 180. Checked mechanically by "
+            "tests/test_ruling_register_conformance.py."),
+        text=("OPEN QUESTION, NOT YET RULED. The registration decision for the "
+              "register-gated set: which scenarios belong in the applicability "
+              "register, and on whose authority, once either the out-of-scope "
+              "count or the register size moves."),
+        basis=("Both figures are pinned today and neither is a natural "
+               "constant. A change to either means the register-gated set has "
+               "been redrawn, and redrawing it without a ruling is how a "
+               "scenario leaves the scored population unnoticed."),
+    ),
+    Ruling(
+        ruling_id="R-WIRE-3",
+        ratified_on="2026-08-18",
+        ratified_by="Hussain",
+        status=RulingStatus.PENDING_TRIGGER,
+        text_provenance="LEDGER_FORMULATION",
+        trigger_condition=(
+            "any of the five named governance gates stops preceding the "
+            "regime recorder site in `process_market_event`. The gates are "
+            "config_halt, components.may_decide, the pause ledger, value_halt "
+            "and tradeability. An evaluator already exists: "
+            "test_the_five_earlier_governance_gates_are_recorded_as_a_shortfall "
+            "does the source-order analysis."),
+        text=("OPEN QUESTION, NOT YET RULED. Whether the pipeline is "
+              "reordered so the regime recorder sits below ALL governance "
+              "refusals rather than two of them. R-WIRE-2's shortfall: the "
+              "gates are interleaved, so no single insertion point can sit "
+              "below all three data gates and above all seven governance "
+              "gates."),
+        basis=("Addendum 68 recorded five gates preceding the recorder. "
+               "Reordering is a restructuring with its own consequences, and "
+               "the case that motivated R-WIRE-2's reshaping - a thirty-bar "
+               "pause holding a thirty-bar-old call - is among the five that "
+               "still precede it."),
+    ),
+    Ruling(
+        ruling_id="R-COV-17",
+        ratified_on="2026-08-18",
+        ratified_by="Hussain",
+        status=RulingStatus.PENDING_TRIGGER,
+        text_provenance="LEDGER_FORMULATION",
+        trigger_condition=(
+            "`runtime/live_bot.py` imports the sizing module. Checked "
+            "mechanically by tests/test_ruling_register_conformance.py."),
+        text=("OPEN QUESTION, NOT YET RULED. Whether LiveBot consumes the "
+              "sizing stage rather than its constructor `quantity` constant. "
+              "The #54 follow-on: LiveBot takes a quantity and passes it "
+              "unmodified to every order it builds, while runtime/sizing.py "
+              "computes one."),
+        basis=("Addendum 73 documented LiveBot.quantity as the paper-trading "
+               "override it is, and ruled the live order path out of scope for "
+               "that act. The two cannot disagree today because neither "
+               "consults the other; the moment LiveBot imports the sizing "
+               "module they can, and which one governs needs ruling first."),
+    ),
+
 )
 
 
