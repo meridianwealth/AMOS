@@ -10,6 +10,33 @@ from adaptive_apex.series.provenance import (
     load_and_verify,
 )
 
+#: The keys a bar row may use to state its moment, in PRECEDENCE ORDER.
+#:
+#: Mirrors `provenance.read_timestamps` (`provenance.py:574-582`) deliberately
+#: and must keep mirroring it: that function decides which field the SPACING
+#: CHECK measures, and this one decides which field the REPLAY emits. If they
+#: disagreed, a series would be verified on one clock and replayed on another
+#: — the sidecar would certify bars nobody ran.
+_MOMENT_ORDER = ("ts", "date")
+_MOMENT_KEYS = frozenset(_MOMENT_ORDER)
+
+
+def _moment_of(row: dict):
+    """The row's moment, `ts` before `date`.
+
+    No file in the estate carries both — measured, 11 carry `ts`, 5 carry
+    `date`, none carries both — so the precedence is unexercised today and is
+    pinned by a test rather than left to be discovered. It exists because
+    `read_timestamps` already had to choose, and a second reader silently
+    choosing differently is worse than either choice.
+    """
+    for key in _MOMENT_ORDER:
+        value = row.get(key)
+        if value not in (None, ""):
+            return value
+    raise RuntimeError(
+        f"row carries neither `ts` nor `date`: {sorted(row)}")
+
 
 @dataclass
 class ReplayMarketEvent:
@@ -136,11 +163,61 @@ class CSVReplayAdapter:
         R-TB-4 requires it be visible, on the ground that a consumer silently
         dropping a bar is only marginally better than one silently using it.
         """
-        required = {"ts", "open", "high", "low", "close", "volume"}
+        # ~~`required = {"ts", ...}`~~ — WIDENED 2026-08-18 (act 1b-i). A bar
+        # file states its moment as EITHER `ts` or `date`, never both, and
+        # this path accepted only the first. `isus_daily.csv` carries `date`
+        # and was refused outright on a missing column, so the second
+        # instrument could be REGISTERED in a `SeriesSet` (that layer already
+        # read both) and then not replayed. Two layers disagreed about what a
+        # bar file looks like; this is the one that was wrong.
+        #
+        # **The file is NOT rewritten and no derived copy is made** (ruled).
+        # A converted copy would be a second source for one series' bars, free
+        # to drift from the sidecar that verifies it — R-002's exact shape,
+        # and the reason the repair is here rather than in the data.
+        #
+        # ═══ RECORDED, DELIBERATELY NOT FIXED: ISUS IS QUOTED IN PENCE ═══
+        #
+        # `isus_daily.csv` carries GBX. Its last row closes at **7677**, which
+        # is **£76.77**. Until this act the adapter refused the file on a
+        # missing `ts`, and THAT REFUSAL WAS THE ONLY THING KEEPING PENCE OUT
+        # OF THE GENERAL REPLAY PATH. After this widening the file loads and
+        # yields ~7677 where a GBP consumer would expect ~76.77 — a 100x
+        # error that looks like a plausible price, not like a fault.
+        #
+        # **No conversion is added here, and adding one would be the error.**
+        # The currency ruling has not been made: whether Apex holds one
+        # denomination, converts at the adapter, or carries a unit on the
+        # event is a decision with consequences for cost, sizing and the cost
+        # registry, and it is not engineering's to take. A conversion slipped
+        # in beside a column fix would settle it silently and permanently.
+        #
+        # **What contains it today:** nothing routes ISUS through this
+        # adapter. `breadth_replay_adapter.py` reads the file with its own
+        # `csv.DictReader` (:113-122) and `scripts/s023_backtest.py` uses
+        # that, so the pence stay inside a path that already expects them.
+        # The exposure is created by this act and is real; it is bounded by
+        # having no caller, which is a fact about today and not a guarantee.
+        required = {"open", "high", "low", "close", "volume"}
         emitted = total = 0
         for row in _iter_rows(self.data_path):
             missing = required - set(row)
-            if missing:
+            # THE MOMENT-KEY LIMB IS UNREACHABLE TODAY, AND IS KEPT ANYWAY.
+            # Measured 2026-08-18: a file naming no moment is refused in
+            # `__init__` by `read_timestamps` inside `load_and_verify`, with
+            # `ProvenanceMalformed`, before this loop runs at all — earlier
+            # and cleaner than a refusal here. What remains reachable is a
+            # missing OHLCV column, which is what the widened `required`
+            # still catches and what its own test exercises.
+            #
+            # Kept on the estate's stated precedent for exactly this shape:
+            # *"an unreached branch that would raise the moment it IS reached
+            # is a trap"* (`apex_harness.py`, the NOT_APPLICABLE branch). If
+            # a future path constructs an adapter without the provenance
+            # check, this refuses rather than emitting a bar with no moment.
+            if missing or not (_MOMENT_KEYS & set(row)):
+                if not (_MOMENT_KEYS & set(row)):
+                    missing = missing | {"ts` or `date"}
                 raise RuntimeError(
                     f"{self.data_path.suffix.lstrip('.').upper() or 'file'} "
                     f"missing required columns: {sorted(missing)}. "
@@ -166,7 +243,15 @@ class CSVReplayAdapter:
                 # in `series/provenance.py` and is REUSED. A second ISO->epoch
                 # conversion would be R-002's shape in the timestamp layer:
                 # two implementations of one fact, free to drift.
-                ts=_timestamp_seconds(row["ts"], self.data_path),
+                #
+                # `_moment_of` mirrors `read_timestamps`' precedence exactly
+                # (`provenance.py:574-582`): `ts` wins, `date` is the
+                # fallback. Two readers of one file MUST agree on which field
+                # names the moment, or the spacing check verifies a series the
+                # replay does not emit. `_timestamp_seconds` already handles
+                # a bare `2015-01-02` — verified, 1420156800.0 — so nothing
+                # about the conversion is extended here.
+                ts=_timestamp_seconds(_moment_of(row), self.data_path),
                 open=float(row["open"]),
                 high=float(row["high"]),
                 low=float(row["low"]),
