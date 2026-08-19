@@ -30,6 +30,17 @@ _SYM = "apex_harness:e2_3"
 FAIL_C3 = (False, 3)
 
 
+# Two REAL paths with known, different positions relative to `_SYM`'s landing
+# commit (746be31). Used to construct ordering cases rather than assert against
+# whatever the live record happens to contain.
+#
+#   PRED_SAME_COMMIT  added BY 746be31 — the same commit that gave `e2_3` its
+#                     current form. The historical shape exactly.
+#   PRED_EARLIER      added by 6ea6e92, a strict ancestor of 746be31.
+PRED_SAME_COMMIT = "artifacts/gate/m14_gate_run_2026-08-08.json"
+PRED_EARLIER = "scripts/size_ground_truth_operating_point.py"
+
+
 def _repair(**over):
     kwargs = dict(
         change_id="e2-3-spread-buckets",
@@ -39,6 +50,9 @@ def _repair(**over):
         verdict_before=FAIL_C3,
         verdict_predicted=FAIL_C3,
         case="a",
+        # Added 2026-08-18: a REPAIR must name its prediction artefact, since
+        # the ordering check now times that document rather than this entry.
+        prediction=PRED_EARLIER,
         why="the builder does not record quoted_spread_bps, so the oracle "
             "never reaches its substantive check",
     )
@@ -264,22 +278,17 @@ def test_a_same_commit_entry_without_a_declared_exception_still_fails():
     session has now found three guards that were green because they had never
     been used for their purpose.
 
-    Driven through the real `ordering_verdict` against `hours_derived_from`,
-    which 746be31 introduced in the same commit that gave `e2_3` its current
-    form. The historical shape exactly.
+    ~~Driven against `hours_derived_from`, which 746be31 introduced.~~
+    **REWRITTEN 2026-08-18** for the same reason as the test above: ordering
+    times the PREDICTION now, so the case is built from one.
+    `artifacts/gate/m14_gate_run_2026-08-08.json` was added BY 746be31, the
+    commit that gave `e2_3` its current form — the historical shape exactly.
     """
-    class _Undeclared:
-        change_id = "hours_derived_from"
-        symbols = (_SYM,)
-        ordering_exception = None
+    undeclared = _repair(prediction=PRED_SAME_COMMIT)
+    assert undeclared.ordering_exception is None
 
-    verdict = ordering_verdict(
-        _Undeclared(), changes_rel="adaptive_apex/scenarios/apex_harness.py")
+    verdict = ordering_verdict(undeclared)
     assert verdict["status"] == "SAME_COMMIT"
-
-    # The amended rule, applied to it: no declaration, so it does not pass.
-    exception = getattr(_Undeclared(), "ordering_exception", None)
-    assert exception is None
     assert verdict["status"] not in ("ORDERED", "PENDING")
 
 
@@ -311,27 +320,67 @@ def test_only_same_commit_may_be_excepted():
 
 
 def test_the_ordering_check_rejects_a_prediction_written_in_the_same_commit():
-    """A record committed in the act of making the change predicted nothing.
-    Driven through the real `ordering_verdict` against a real symbol and a
-    real commit: `hours_derived_from` was introduced by 746be31, the same
-    commit that gave `e2_3` its current form. That is the historical shape
-    exactly — the record and the change in one act — so the check must reject
-    it rather than read it as a prediction."""
-    class _Change:
-        change_id = "hours_derived_from"
-        symbols = (_SYM,)
+    """**THE RULE THE REPAIR MUST NOT WEAKEN.**
 
-    verdict = ordering_verdict(
-        _Change(), changes_rel="adaptive_apex/scenarios/apex_harness.py")
+    ~~Driven against `hours_derived_from`, introduced by 746be31.~~ **REWRITTEN
+    2026-08-18**: ordering now times the PREDICTION ARTEFACT, not the
+    declaration, so the case has to be constructed from a prediction rather
+    than from a `change_id`.
+
+    `artifacts/gate/m14_gate_run_2026-08-08.json` was ADDED BY 746be31 — the
+    same commit that gave `e2_3` its current form. A prediction written in the
+    act of making the change predicted nothing, and that is still a violation.
+    """
+    verdict = ordering_verdict(_repair(prediction=PRED_SAME_COMMIT))
     assert verdict["status"] == "SAME_COMMIT", verdict
     assert "predicted nothing" in verdict["detail"]
 
 
-def test_a_change_id_absent_from_history_is_pending_not_ordered():
-    """PENDING is never treated as satisfied — it restates the requirement."""
-    class _Change:
-        change_id = "not-in-history-anywhere-xyz"
-        symbols = (_SYM,)
+def test_a_declaration_in_the_same_commit_is_no_longer_a_violation():
+    """**THE REPAIR ITSELF.**
 
-    verdict = ordering_verdict(_Change())
+    `check_pending` REQUIRES the declaration, the re-pin and the builder edit
+    in one commit — a declaration-only commit leaves the entry PENDING and the
+    suite red. So the old check, which timed the declaration, reported
+    SAME_COMMIT for every declared builder repair by construction, while the
+    real prediction sat correctly in an earlier commit.
+
+    Here the entry itself is not in committed history at all (it is
+    constructed in-test, so no commit introduces its `change_id`), and its
+    PREDICTION was added by 6ea6e92, a strict ancestor of `e2_3`'s landing
+    commit 746be31. Under the old check this was PENDING-or-worse; under the
+    repaired one it is ORDERED, because the document that matters is earlier.
+    """
+    verdict = ordering_verdict(_repair(prediction=PRED_EARLIER))
+    assert verdict["status"] == "ORDERED", verdict
+
+
+def test_a_repair_naming_no_prediction_fails_loudly():
+    """A repair with nothing to point at cannot be ordered against anything.
+
+    Asserted at BOTH gates, because they catch different mistakes:
+    construction refuses a REPAIR with no `prediction`, and `ordering_verdict`
+    refuses one that reaches it anyway — a duck-typed caller, or an entry
+    built before the field existed.
+    """
+    with pytest.raises(ScenarioChangeMisuse, match="prediction"):
+        _repair(prediction=None)
+    with pytest.raises(ScenarioChangeMisuse, match="prediction"):
+        _repair(prediction="   ")
+
+    class _NoPrediction:
+        change_id = "no-prediction-anywhere"
+        symbols = (_SYM,)
+        prediction = None
+        kind = ChangeKind.REPAIR
+
+    verdict = ordering_verdict(_NoPrediction())
+    assert verdict["status"] == "NO_PREDICTION", verdict
+    assert verdict["status"] not in ("ORDERED", "PENDING")
+
+
+def test_a_prediction_absent_from_history_is_pending_not_ordered():
+    """PENDING is never treated as satisfied — it restates the requirement."""
+    verdict = ordering_verdict(
+        _repair(prediction="artifacts/not-in-history-anywhere-xyz.md"))
     assert verdict["status"] == "PENDING"

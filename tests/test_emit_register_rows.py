@@ -334,6 +334,10 @@ def test_the_declared_repair_count_moves_on_a_repair_and_not_on_anything_else():
         case="c",
         verdict_before=(True, None),
         verdict_predicted=(True, None),
+        # Required of a REPAIR since 2026-08-18: the ordering check times the
+        # prediction artefact, so an entry that names none cannot be ordered.
+        # A real path, because construction refuses an empty one.
+        prediction="scripts/size_ground_truth_operating_point.py",
     )
     other = ScenarioChange(
         change_id="control-not-a-repair",

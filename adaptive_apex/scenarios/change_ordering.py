@@ -9,9 +9,17 @@ fact, so it is derived rather than asserted.
 
 **The three primitives.**
 
-  * **A — where the prediction was introduced.** `git log -S "<change_id>"`
-    over `scenario_changes.py`, first commit. This is why `change_id` must be
-    a unique literal: without one there is no A.
+  * **A — where the prediction was introduced.** ~~`git log -S "<change_id>"`
+    over `scenario_changes.py`, first commit.~~ **REPAIRED 2026-08-18 (ruled:
+    option (b)):** `git log --diff-filter=A` over the PREDICTION ARTEFACT the
+    entry names. The struck form timed the DECLARATION, and a declaration is
+    not a prediction — `check_pending` requires the declaration, the re-pin
+    and the builder edit in ONE commit, so every declared builder repair was
+    reported SAME_COMMIT by construction while its real prediction sat
+    correctly in an earlier commit. The rule was satisfied and the checker
+    watched the wrong artefact. An exception would have worked and was
+    deliberately refused: excepting every future repair is how an escape hatch
+    becomes a habit.
   * **B — where the current builder came into being.** Walk the commits that
     touch the harness, extract the named symbol from each blob by AST, hash
     it, and take the first commit whose hash equals today's. The walk is
@@ -101,8 +109,48 @@ def _sha_of_symbol_in_text(text: str, func: str) -> Optional[str]:
 
 def introducing_commit(needle: str, rel_path: str = CHANGES_REL,
                        root=None) -> Optional[str]:
-    """Commit A: the first commit whose diff adds `needle` to `rel_path`."""
+    """The first commit whose diff adds `needle` to `rel_path`.
+
+    **NO LONGER THE ORDERING SOURCE.** Until 2026-08-18 this located commit A
+    by searching `scenario_changes.py` for the `change_id` — that is, it timed
+    the DECLARATION. See `prediction_commit` and `ordering_verdict` for why
+    that was the wrong artefact. Kept as a primitive because it is still the
+    honest way to ask "when did this literal first appear in that file", and
+    the same-commit control uses it to construct its case.
+    """
     out = _git(["log", "-S", needle, "--reverse", "--format=%H", "--",
+                rel_path], _repo(root))
+    lines = [ln.strip() for ln in out.splitlines() if ln.strip()]
+    return lines[0] if lines else None
+
+
+def prediction_commit(rel_path: str, root=None) -> Optional[str]:
+    """Commit A: the commit that ADDED the prediction artefact at `rel_path`.
+
+    **THIS IS THE REPAIR, 2026-08-18 (ruled: option (b)).** Ordering used to be
+    measured from the `ScenarioChange` DECLARATION — the commit that first
+    wrote the `change_id` into `scenario_changes.py`. That is not the
+    prediction. Addendum 43 requires the PREDICTION to precede the change, and
+    the prediction is a document.
+
+    **The conflict this resolves was structural, not incidental.**
+    `check_pending` requires the declaration and the re-pin to land in the
+    SAME commit as the builder edit — a declaration in an earlier commit
+    leaves the entry PENDING and the suite red. So every declared builder
+    repair was forced into `SAME_COMMIT` by construction, while its actual
+    prediction sat correctly in an earlier commit. The rule was satisfied and
+    the checker was watching the wrong thing.
+
+    **An exception was available and was deliberately not used.** Excepting
+    every future repair would turn an escape hatch into a habit, and an
+    exception that hides a measurement error records nothing.
+
+    `--diff-filter=A` so this is the commit that CREATED the file. A later
+    edit to a prediction does not re-date it; if it did, revising a prediction
+    after the fact would move it forward and could make a violation look
+    ordered.
+    """
+    out = _git(["log", "--diff-filter=A", "--reverse", "--format=%H", "--",
                 rel_path], _repo(root))
     lines = [ln.strip() for ln in out.splitlines() if ln.strip()]
     return lines[0] if lines else None
@@ -153,15 +201,48 @@ def ordering_verdict(change, root=None, changes_rel: str = CHANGES_REL) -> dict:
     """Whether one entry's prediction precedes the change it predicts.
 
     `status` is one of:
-      * `PENDING`  — the change has not landed in committed history yet;
-      * `ORDERED`  — the entry precedes every symbol's landing commit;
-      * `SAME_COMMIT` / `OUT_OF_ORDER` — it does not, and which way it failed.
+      * `PENDING`  — the prediction or the change is not committed yet;
+      * `ORDERED`  — the PREDICTION precedes every symbol's landing commit;
+      * `SAME_COMMIT` / `OUT_OF_ORDER` — it does not, and which way it failed;
+      * `NO_PREDICTION` — a repair naming no prediction artefact at all;
+      * `NOT_APPLICABLE` — a change outside repair, which needs none.
+
+    **What is measured changed on 2026-08-18: the PREDICTION, not the
+    declaration.** A `ScenarioChange` entry landing in the same commit as the
+    builder edit is no longer a violation — `check_pending` requires exactly
+    that. A PREDICTION landing in the same commit still is, and must be.
     """
-    a = introducing_commit(change.change_id, rel_path=changes_rel, root=root)
+    # ~~`a = introducing_commit(change.change_id, rel_path=changes_rel)`~~
+    # REPAIRED 2026-08-18 (ruled: option (b)). That timed the DECLARATION —
+    # the commit that first wrote `change_id` into `scenario_changes.py` — and
+    # a declaration is not a prediction. `check_pending` requires the
+    # declaration, the re-pin and the builder edit in ONE commit, so every
+    # declared builder repair was forced into SAME_COMMIT by construction
+    # while its real prediction sat correctly in an earlier commit. The rule
+    # was satisfied; the checker watched the wrong artefact.
+    prediction = getattr(change, "prediction", None)
+    if not prediction:
+        # §46.3 requires the prediction for a REPAIR. A change outside repair
+        # carries none by design — the module docstring is explicit that it
+        # needs "no verdict prediction" — so ordering does not apply to it.
+        kind = getattr(change, "kind", None)
+        if getattr(kind, "name", "") == "HARNESS_CHANGE_OUTSIDE_REPAIR":
+            return {"status": "NOT_APPLICABLE", "detail": (
+                f"{change.change_id} is a change outside repair and declares "
+                "no prediction. §46.3's ordering rule governs repairs; this "
+                "entry is recorded, not predicted.")}
+        return {"status": "NO_PREDICTION", "detail": (
+            f"{change.change_id} names no prediction artefact. §46.3 permits "
+            "repair only where the verdict is PREDICTED BEFORE the change, so "
+            "a repair with nothing to point at cannot be ordered against "
+            "anything — which is the historical shape this mechanism exists "
+            "to end, not a technicality.")}
+
+    a = prediction_commit(prediction, root=root)
     if a is None:
         return {"status": "PENDING", "detail": (
-            f"{change.change_id} is not in committed history yet. The rule "
-            "applies the moment it is committed; landing it in the same "
+            f"{prediction} is not in committed history yet. The rule applies "
+            "the moment it is committed; landing the PREDICTION in the same "
             "commit as the change fires the same-commit rule.")}
 
     problems = []

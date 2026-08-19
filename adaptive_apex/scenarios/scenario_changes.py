@@ -168,6 +168,26 @@ class ScenarioChange:
     #: `(passed, failure_class)` after the repair. §46.3 forces it EQUAL.
     verdict_predicted: Optional[tuple] = None
     case: Optional[str] = None
+    #: **Repo-relative path to the PREDICTION ARTEFACT this entry rests on.**
+    #:
+    #: Added 2026-08-18 (ruled: option (b)). Until then nothing linked an
+    #: entry to its prediction, so `ordering_verdict` timed the DECLARATION
+    #: instead — the commit that first wrote `change_id` into this file. That
+    #: is structurally forced to be the change's own commit, because
+    #: `check_pending` requires the declaration and the re-pin to land WITH
+    #: the builder edit. Every declared repair therefore reported
+    #: `SAME_COMMIT` while its real prediction sat correctly earlier.
+    #:
+    #: **The document is the prediction; this field is what makes that
+    #: checkable.** Timed by `--diff-filter=A`, so a later edit to a
+    #: prediction does not re-date it — otherwise revising one after the fact
+    #: could move a violation into looking ordered.
+    #:
+    #: Required for `REPAIR` (§46.3 permits repair only where the verdict is
+    #: predicted beforehand). Optional for `HARNESS_CHANGE_OUTSIDE_REPAIR`,
+    #: which this module's own docstring says needs "no verdict prediction";
+    #: where one exists anyway it is named and measured.
+    prediction: Optional[str] = None
     #: **A DECLARED, DATED EXCEPTION TO THE ORDERING RULE.**
     #:
     #: `("SAME_COMMIT", "2026-08-18", "why")`. Addendum 43 requires an entry's
@@ -262,6 +282,14 @@ class ScenarioChange:
                 "verdict is PREDICTED BEFORE the change and is UNCHANGED "
                 "after it. An entry with no prediction records nothing that "
                 "can later be checked.")
+        if not str(self.prediction or "").strip():
+            raise ScenarioChangeMisuse(
+                f"{self.change_id}: a REPAIR must name its `prediction` — the "
+                "repo-relative path to the artefact recording the verdict "
+                "BEFORE the change. §46.3's ordering rule is checked against "
+                "that document; an entry pointing at nothing cannot be "
+                "ordered against anything, which is the historical shape this "
+                "mechanism exists to end. A change outside repair needs none.")
         if tuple(self.verdict_before) != tuple(self.verdict_predicted):
             raise RepairIsReparameterisation(
                 f"{self.change_id}: predicts {self.verdict_predicted} where "
@@ -295,6 +323,15 @@ SCENARIO_CHANGES: tuple = (
     ScenarioChange(
         change_id="2026-08-18-declared-overrides",
         symbols=("apex_harness_m11:_b3_2",),
+        # Named 2026-08-18 when `prediction` was added. **This entry's status
+        # does NOT change under the repaired check**: the audit landed in
+        # `6be4fda`, which is the same commit as the builder edit, so it stays
+        # SAME_COMMIT and its declared exception remains necessary. That is
+        # the right answer — its prediction genuinely was not committed
+        # earlier, so the exception records a real departure rather than a
+        # measurement error. Retiring it is a separate ruling and is not taken
+        # here.
+        prediction="artifacts/r_est_15_audit_act_2026-08-18.md",
         sha_before=(
             ("apex_harness_m11:_b3_2",
              "cd201b6643cdcf91ab6dd68599771814578c2f5c004f41533efea523bb74e6cc"),
@@ -399,11 +436,19 @@ def check_pending(changes=None) -> dict:
             "which is how F3-4's builder change hid inside a build.\n"
             "Two ways forward, and neither is a ruling:\n"
             "  * it is a §46.3 REPAIR — add a ScenarioChange with the verdict "
-            "PREDICTED BEFORE the change and unchanged after it;\n"
+            "PREDICTED BEFORE the change and unchanged after it, naming the "
+            "prediction artefact in `prediction`. **THAT DOCUMENT MUST BE "
+            "COMMITTED FIRST, IN ITS OWN EARLIER COMMIT** — the ordering "
+            "check times the prediction, not this entry;\n"
             "  * it is any other change — add a ScenarioChange with "
             "kind=HARNESS_CHANGE_OUTSIDE_REPAIR and say what you did. The "
             "reason is uncapped and is not second-guessed.\n"
-            "Then re-pin `builder_pin.py` in the same commit.")
+            "Then re-pin `builder_pin.py` in the same commit as the entry and "
+            "the edit. **That is correct and is no longer an ordering "
+            "violation** — since 2026-08-18 the ordering check times the "
+            "PREDICTION ARTEFACT rather than this declaration, so the "
+            "declaration landing with the change is exactly what is wanted. "
+            "What must be earlier is the prediction document itself.")
 
     return {
         "pending": sorted(c.change_id for c in changes if c.pending),
