@@ -207,6 +207,40 @@ class PipelineResult:
     regime_previous: dict | None = None
     regime_window_bars: int | None = None
     regime_live_eligible: bool | None = None
+    #: FILTERED or SMOOTHED — §21.34's mark, carried onto the RECORD.
+    #:
+    #: **WHY IT IS HERE NOW, WHILE NOTHING READS IT.** §21.34: *"Every call is
+    #: marked FILTERED, computed only from data available at the time of the
+    #: call, or SMOOTHED, computed using data that arrived later; only a
+    #: FILTERED call may inform a decision."* The mark was a field of
+    #: `RegimeCall` (`regime_assess.py:76`) and of nothing else — the six
+    #: fields above recorded the call and dropped the one property that says
+    #: whether it may be used.
+    #:
+    #: Today the rule is unenforced but UNBREAKABLE: `regime_filter.py`
+    #: implements the forward recursion only, `test_the_filter_never_looks_
+    #: forward` proves it by perturbation, and no decision path consumes a
+    #: regime call at all. **The day stage two wires consumption, a consumer
+    #: would have had no mark available to check** — the rule would become
+    #: unenforced AND breakable in the same commit that first gave it
+    #: something to break. Carrying it now costs one field; carrying it later
+    #: costs one per consumer.
+    #:
+    #: **PERMISSIVE DEFAULT, RECORDED AS A GAP.** `None` here and `"FILTERED"`
+    #: on `RegimeCall` both read as eligible. A caller building a call from
+    #: smoothed posteriors and forgetting the argument gets a record that
+    #: looks usable. The fail-safe shape is no default at all — held for
+    #: stage two rather than pre-built here, because a guard written against
+    #: a consumer that does not exist is infrastructure-first.
+    #:
+    #: **SMOOTHED HAS NEVER BEEN ASSIGNED ANYWHERE IN THE ESTATE.** The branch
+    #: is dead and the distinction has never been exercised on a record.
+    #:
+    #: **R-EST-14 names the enforcement home** — live-eligibility at the
+    #: DECISION BOUNDARY, the kernel's permission step, when stage two lands.
+    #: Not at construction, not at parameter resolution, and not here: this
+    #: field is a record, not a check.
+    information_set: str | None = None
     #: Announced-but-not-yet-effective cost schedules, priced. Empty is the
     #: normal case and is not a failure — there is simply nothing announced.
     upcoming_fee_changes: tuple = ()

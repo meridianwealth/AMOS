@@ -143,6 +143,19 @@ class RegimeRecorder:
             "regime_previous": previous,
             "regime_window_bars": len(window),
             "regime_live_eligible": self.live_eligible,
+            # §21.34's mark, carried onto the record rather than left on
+            # `RegimeCall` alone. **A STATED FACT, NOT A DEFAULT**: the
+            # distribution above comes from `filtered_probabilities`, whose
+            # own docstring is the warrant — *"P(S_t = i | x_1..x_t) …
+            # Observation t+1 appears nowhere in α_t"*, proven by
+            # perturbation in `test_the_filter_never_looks_forward`. This
+            # recorder cannot emit a smoothed call, so the literal is
+            # accurate here and is not a placeholder for one.
+            #
+            # Nothing reads it yet. It exists so that the stage-two consumer
+            # has a mark to check at the decision boundary (R-EST-14) rather
+            # than discovering there is none.
+            "information_set": "FILTERED",
         }
 
     def previous(self, symbol: str) -> Optional[Mapping]:

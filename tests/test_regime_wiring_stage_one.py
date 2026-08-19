@@ -439,3 +439,92 @@ def test_the_five_earlier_governance_gates_are_recorded_as_a_shortfall():
     note = source[:at]
     assert "FIVE GOVERNANCE GATES STILL PRECEDE THIS POINT" in note
     assert "addendum 68" in note
+
+
+# ═══════════ §21.34's MARK, CARRIED ONTO THE RECORD (2026-08-19)
+
+
+def test_the_recorder_emits_the_information_set_mark():
+    """§21.34: *"Every call is marked FILTERED … or SMOOTHED … only a FILTERED
+    call may inform a decision."* The mark was a field of `RegimeCall` and of
+    nothing else; the six recorded fields dropped the one property that says
+    whether the call may be used.
+
+    The value is a STATED FACT, not a default: the distribution comes from
+    `filtered_probabilities`, whose recursion carries no observation later
+    than `t` — proven by perturbation in `test_the_filter_never_looks_forward`.
+    """
+    recorder = fitted_recorder(window_bars=10)
+    for vector in _features(30):
+        observed = recorder.observe("BTC-USD", vector)
+
+    assert observed["information_set"] == "FILTERED"
+
+
+def test_the_mark_survives_the_round_trip_onto_the_recorded_result():
+    """**THE ROUND TRIP, not the field's presence.**
+
+    A field declared on `PipelineResult` and emitted by the recorder still
+    proves nothing if the two never meet. `process_market_event` splats the
+    recorder's dict onto the result, so this drives a real pipeline with a
+    real recorder and reads the mark back off the RESULT.
+    """
+    features = _features(200)
+    recorder = fitted_recorder()
+    for vector in features[:120]:
+        recorder.observe("BTC-USD", vector)
+
+    result = RuntimePipeline(regime_recorder=recorder).process_market_event(
+        instrument=_instrument(),
+        market_event=_market_event(regime_features=features[100]))
+
+    assert result.regime_declared is not None, (
+        "the recorder never produced a call, so the round trip is untested")
+    assert result.information_set == "FILTERED", (
+        "the mark did not survive from the recorder onto the result — the "
+        "record carries the call and drops the property that says whether a "
+        "consumer may act on it")
+
+
+def test_the_round_trip_assertion_would_fail_if_the_field_were_dropped():
+    """**THE CONTROL.** Every emitted dict carries the mark today, so the two
+    tests above pass over a uniform collection — the shape this estate has
+    found four times, where a check is green because nothing varies.
+
+    So a recorder that DROPS the key is constructed, and the same round trip
+    is required to fail on it. Constructed, never registered.
+    """
+    class DroppingRecorder:
+        """A recorder of the pre-2026-08-19 shape: six keys, no mark."""
+
+        def __init__(self, inner):
+            self._inner = inner
+
+        def observe(self, symbol, features):
+            observed = self._inner.observe(symbol, features)
+            if observed is None:
+                return None
+            return {k: v for k, v in observed.items()
+                    if k != "information_set"}
+
+    features = _features(200)
+    inner = fitted_recorder()
+    for vector in features[:120]:
+        inner.observe("BTC-USD", vector)
+
+    result = RuntimePipeline(
+        regime_recorder=DroppingRecorder(inner)).process_market_event(
+            instrument=_instrument(),
+            market_event=_market_event(regime_features=features[100]))
+
+    assert result.regime_declared is not None, "the control produced no call"
+    # The field still EXISTS on the result — it is declared on the dataclass —
+    # so a presence check would pass here. Only the round-trip assertion
+    # catches it, which is why the test above asserts the value.
+    assert hasattr(result, "information_set")
+    assert result.information_set is None, (
+        "dropping the key should leave the permissive default, which is "
+        "exactly the gap recorded on the field: None reads as eligible")
+
+    with pytest.raises(AssertionError):
+        assert result.information_set == "FILTERED"
