@@ -412,3 +412,113 @@ def test_e2_3_reaches_its_substantive_branch_not_its_guard_rail():
     assert "across all time buckets" in outcome.oracle.detail
     assert "did not span time buckets" not in outcome.oracle.detail, (
         "the guard rail, not the check — this is the defect being repaired")
+
+
+# ═══════════ E1-3's ALPHA MODEL IS EXPLICIT (2026-08-19)
+#
+# Declared as `2026-08-19-e1-3-explicit-alpha`, §46.3 case (c). The builder
+# called `RuntimePipeline(cost_model=cost_model)` with no `alpha_model`, so it
+# resolved whatever `config/system.yaml` named as `strategy.active`. Of 116
+# scored scenarios across both harnesses, exactly ONE moved under
+# `ema_regime_v3` — this one.
+#
+# **THESE CONTROLS DO NOT SHOW E1-3 IS STRATEGY-INDEPENDENT, AND MUST NOT BE
+# READ THAT WAY.** They show the dependency is now DECLARED. The scenario
+# tests Apex's reconsideration behaviour under ONE strategy, which is narrower
+# than its name implies.
+
+
+def test_e1_3_passes_whatever_strategy_active_names():
+    """**THE POINT OF THE REPAIR.**
+
+    Before it, this scenario's verdict was hostage to a config key it never
+    named: switching `strategy.active` to `ema_regime_v3` moved E1-3 from
+    `(True, None)` to `(False, 3)`, because `e1_3_oracle` needs a
+    HYPOTHESIS_RECONSIDERED event and only `trend_breakout_v1` produces one
+    on this record.
+
+    The swap is done at the resolution seam and restored, so nothing false is
+    left behind and `config/system.yaml` is not touched.
+    """
+    import adaptive_apex.runtime.pipeline as pipeline_module
+    from adaptive_apex.alpha.ema_regime_v3 import EmaRegimeV3
+    from adaptive_apex.scenarios.apex_harness import run_scenario
+
+    before = run_scenario("E1-3")
+    assert before.oracle.passed is True
+
+    original = pipeline_module.get_strategy_class
+    pipeline_module.get_strategy_class = lambda name: EmaRegimeV3
+    try:
+        under_other = run_scenario("E1-3")
+    finally:
+        pipeline_module.get_strategy_class = original
+
+    assert under_other.oracle.passed is True, (
+        "E1-3 failed under a different `strategy.active` — the builder is "
+        "inheriting the configured alpha model again rather than naming its "
+        "own, and the verdict is hostage to config once more")
+
+    assert run_scenario("E1-3").oracle.passed is True, "seam not restored"
+
+
+def test_e1_3s_builder_names_its_alpha_model_rather_than_inheriting_it():
+    """The mechanism, asserted on the source rather than inferred from a pass.
+
+    A verdict that happens to be stable proves nothing about WHY. This reads
+    the builder and requires the model to be named at the call.
+    """
+    import inspect
+
+    from adaptive_apex.scenarios.apex_harness import e1_3
+
+    source = inspect.getsource(e1_3)
+    assert "alpha_model=TrendBreakoutForecastModel()" in source, (
+        "e1_3 no longer passes an explicit alpha model — it is back to "
+        "inheriting `strategy.active`")
+
+
+def test_the_explicit_alpha_assertion_would_fail_on_an_inherited_pipeline():
+    """**The control on the control.**
+
+    Both assertions above pass today. Neither would notice a REVERSION unless
+    the check can distinguish an explicit pipeline from an inherited one — so
+    this exercises the inherited form directly and shows it lacks exactly what
+    the assertion requires.
+
+    Without this, `"alpha_model=..." in source` could be satisfied by any
+    unrelated text and the pass would be an accident.
+    """
+    inherited = "    pipeline = RuntimePipeline(cost_model=cost_model)\n"
+    explicit = ("    pipeline = RuntimePipeline(cost_model=cost_model,\n"
+                "                               alpha_model="
+                "TrendBreakoutForecastModel())\n")
+
+    assert "alpha_model=TrendBreakoutForecastModel()" not in inherited, (
+        "the inherited form would satisfy the assertion — it cannot detect a "
+        "reversion, and the two tests above prove nothing")
+    assert "alpha_model=TrendBreakoutForecastModel()" in explicit
+
+    # And the verdict really does move on the inherited form: this is the
+    # measured fact the repair rests on, asserted rather than remembered.
+    import adaptive_apex.runtime.pipeline as pipeline_module
+    from adaptive_apex.alpha.ema_regime_v3 import EmaRegimeV3
+    from adaptive_apex.runtime.pipeline import RuntimePipeline
+    from adaptive_apex.scenarios.apex_harness import _instrument, _market_event
+
+    original = pipeline_module.get_strategy_class
+    pipeline_module.get_strategy_class = lambda name: EmaRegimeV3
+    try:
+        inherited_pipeline = RuntimePipeline()
+        explicit_pipeline = RuntimePipeline(
+            alpha_model=__import__(
+                "adaptive_apex.alpha.trend_breakout_v1", fromlist=["x"]
+            ).TrendBreakoutForecastModel())
+    finally:
+        pipeline_module.get_strategy_class = original
+
+    assert type(inherited_pipeline.alpha_model).__name__ == "EmaRegimeV3", (
+        "an inherited pipeline did NOT pick up the configured strategy — the "
+        "seam this repair closes does not exist as described")
+    assert type(explicit_pipeline.alpha_model).__name__ == \
+        "TrendBreakoutForecastModel"

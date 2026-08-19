@@ -30,7 +30,13 @@ from __future__ import annotations
 BUILDER_PIN = {
     "apex_harness:e1_1":                         "1f6d4e9389071e84e41878e72a123cfee71a5088f7e8aecd8a9f1f8f8412976d",
     "apex_harness:e1_2":                         "92fbc7b8db7553b26829a27a64a7e5a771e41465168be716d51d14c88ca5bb5b",
-    "apex_harness:e1_3":                         "f68154c5862504e1c0a0da9e435aaa9ad25a885c5e6c8d22ef97b1734a4b8d21",
+    # RE-PINNED 2026-08-19, declared as `2026-08-19-e1-3-explicit-alpha`
+    # (§46.3 case (c)). Was
+    # `f68154c5862504e1c0a0da9e435aaa9ad25a885c5e6c8d22ef97b1734a4b8d21`.
+    # The builder now passes `alpha_model=TrendBreakoutForecastModel()`
+    # explicitly instead of inheriting `strategy.active`. Verdict unchanged,
+    # (True, None) before and after — §46.3 forces that and it holds.
+    "apex_harness:e1_3":                         "37af4e8f5854a33ffa0da68e258e260115ffa9410224161a62233f5b2b6ac344",
     "apex_harness:e1_4":                         "96216d3de6b4e23c7dd803aa93b1ded69729ca4b57c1e2cc84b88e6ca19590a1",
     "apex_harness:e2_1":                         "c520fc0bc1e931313c919db1caf9ec9b45d36fa0f920c98ee42b0bd10ae7cb53",
     "apex_harness:e2_2":                         "0cc40d94faf066418008fb92f4818aa5729a97cf3451529d0172f842af8f91f8",

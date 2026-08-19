@@ -386,6 +386,78 @@ SCENARIO_CHANGES: tuple = (
             "THE STATUS REMAINS SAME_COMMIT. This declares the violation; it "
             "does not clear it."),
     ),
+
+    # ══════════ 2026-08-19 — E1-3's builder pinned to an explicit strategy
+    #
+    # **A §46.3 REPAIR, case (c).** The builder constructs a record whose
+    # verdict depended on a value it never named — `strategy.active` — so the
+    # scenario could not produce a true verdict about the system whatever the
+    # system did, once that config key moved. Case (c) is the fit; the repair
+    # names the dependency rather than removing it.
+    ScenarioChange(
+        change_id="2026-08-19-e1-3-explicit-alpha",
+        symbols=("apex_harness:e1_3",),
+        sha_before=(
+            ("apex_harness:e1_3",
+             "f68154c5862504e1c0a0da9e435aaa9ad25a885c5e6c8d22ef97b1734a4b8d21"),
+        ),
+        # **THE FIRST ENTRY TO USE THE REPAIRED ORDERING CHECK.** This document
+        # landed in `0d8aafc`, a strict ancestor of the commit carrying the
+        # builder edit, so the verdict reads ORDERED and no exception is
+        # needed. Under the pre-2026-08-18 check — which timed this
+        # DECLARATION rather than the prediction — the same act would have
+        # reported SAME_COMMIT, because `check_pending` requires the entry,
+        # the re-pin and the edit in one commit.
+        prediction="artifacts/e1_3_builder_independence_predictions_2026-08-18.md",
+        scenario_id="E1-3",
+        case="c",
+        verdict_before=(True, None),
+        verdict_predicted=(True, None),
+        why=(
+            "E1-3's builder called `RuntimePipeline(cost_model=cost_model)` "
+            "with no `alpha_model`, so it resolved whatever "
+            "`config/system.yaml` named as `strategy.active`. MEASURED across "
+            "BOTH harnesses by swapping the resolved strategy in process: of "
+            "116 scored scenarios (apex_harness_m11 82 + apex_harness 34), "
+            "exactly ONE moves under `ema_regime_v3` and it is this one — "
+            "E1-3, (True, None) -> (False, 3). "
+            "CAUSE: `e1_3_oracle` requires a HYPOTHESIS_RECONSIDERED event, a "
+            "hypothesis refused on cost that the fee cut makes viable again, "
+            "and only `trend_breakout_v1` produces one on this record. The "
+            "builder's own comment already knew the shape: 'a marginal cut "
+            "would leave newly_viable False and the scenario proving "
+            "nothing.' "
+            "THE REPAIR passes `alpha_model=TrendBreakoutForecastModel()` "
+            "explicitly. The verdict is UNCHANGED — (True, None) before and "
+            "predicted after — because the builder is pinned to the strategy "
+            "it already resolved. §46.3 forces that equality and it holds. "
+            "WHAT THIS DOES NOT DO: it does not make E1-3 "
+            "strategy-independent. The scenario now tests Apex's "
+            "reconsideration behaviour UNDER ONE STRATEGY, which is narrower "
+            "than its name implies. A hidden dependency becomes a declared "
+            "one; the evidential reach is unchanged. "
+            "PREDICTION PROVENANCE: predicted in "
+            "`artifacts/e1_3_builder_independence_predictions_2026-08-18.md`, "
+            "which landed in commit 0d8aafc. **THAT COMMIT'S MESSAGE "
+            "DESCRIBES ACT 1b-ii ONLY** — the prediction file was swept in by "
+            "a `git add -A` while 1b-ii was still unstaged. The file is "
+            "nonetheless in a strictly earlier commit than this change, which "
+            "is what addendum 43 requires; the untidiness is in the commit "
+            "message, not in the ordering. Recorded here so a reader looking "
+            "for the prediction knows to look inside a commit that does not "
+            "advertise it. "
+            "RECORDED, NOT REPAIRED: five other sites in `apex_harness.py` "
+            "inherit the active strategy the same way — `_pipeline_eval:406` "
+            "(NOT a builder but the shared 44-field mapper, 13 call sites of "
+            "which 9 inherit, so wider exposure than any builder), and the "
+            "builders e1_1:687, e1_2:772, e2_1:944, e2_2:1048. All five "
+            "measured INSENSITIVE today — none moved under `ema_regime_v3` — "
+            "but insensitive is not uncoupled, and that measurement is "
+            "against ONE alternative only, `ema_regime_v3` being the sole "
+            "other daily-capable registered model. A third strategy could "
+            "move any of them, unmeasured. R3 forbids widening a build past "
+            "the gap ruled, so they are recorded rather than repaired."),
+    ),
 )
 
 

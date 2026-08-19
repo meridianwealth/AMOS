@@ -76,6 +76,7 @@ from adaptive_apex.governance.authority import (
     authority_after_recovery,
     build_default_model,
 )
+from adaptive_apex.alpha.trend_breakout_v1 import TrendBreakoutForecastModel
 from adaptive_apex.runtime.kill_switch import KillSwitch
 from adaptive_apex.runtime.live_risk import LiveRiskManager
 from adaptive_apex.runtime.pipeline import RuntimePipeline
@@ -869,7 +870,39 @@ def e1_3() -> RunRecord:
 
     cost_model = CostModel(registry=registry)
     economics = EconomicsEngine()
-    pipeline = RuntimePipeline(cost_model=cost_model)
+
+    # ═══ THE ALPHA MODEL IS EXPLICIT, AND THE DEPENDENCY IS REAL ═══
+    #
+    # ~~`RuntimePipeline(cost_model=cost_model)`~~ — CHANGED 2026-08-19, ruled
+    # by Hussain. That form passed no `alpha_model`, so it resolved whatever
+    # `config/system.yaml` named as `strategy.active`. **This scenario does
+    # not survive that being anything else.** Measured by swapping the
+    # resolved strategy in process across BOTH harnesses: of 116 scored
+    # scenarios, exactly ONE moves under `ema_regime_v3`, and it is this one —
+    # E1-3, `(True, None) -> (False, 3)`.
+    #
+    # WHY: `e1_3_oracle` requires a `HYPOTHESIS_RECONSIDERED` event — a
+    # hypothesis refused on cost that the fee cut makes viable again. Only
+    # `trend_breakout_v1` produces one on this record. The builder's own
+    # comment below already knew the shape: *"a marginal cut would leave
+    # `newly_viable` False and the scenario proving nothing."*
+    #
+    # **WHAT THIS DOES NOT DO, AND MUST NOT BE READ AS DOING.** It does NOT
+    # make E1-3 strategy-independent. After this change the scenario tests
+    # Apex's reconsideration behaviour UNDER ONE STRATEGY — the one named on
+    # the next line — which is **narrower than the scenario's name implies**.
+    # E1-3 reads as a claim about Apex's fee-reduction handling generally;
+    # what it demonstrates is that handling for one alpha model. The repair
+    # converts a HIDDEN dependency into a DECLARED one. That is worth doing —
+    # an accidental coupling breaks silently the day config moves, a declared
+    # one does not — but the scenario's evidential reach is unchanged and
+    # nothing here widens it.
+    #
+    # Precedent, and it explains itself the same way:
+    # `tests/test_breadth_replay_adapter.py:153-157` passes an explicit
+    # pipeline with a comment saying why.
+    pipeline = RuntimePipeline(cost_model=cost_model,
+                               alpha_model=TrendBreakoutForecastModel())
     result = pipeline.process_market_event(
         instrument=_instrument(), market_event=_market_event())
 
