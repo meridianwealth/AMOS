@@ -96,18 +96,26 @@ def test_the_register_matches_a_declared_size_state():
     # that actually matters for `m`: no family EXCEEDS 4, which is what keeps
     # the design effect at or below 2.2000.
     #
-    # ⚠ ARITHMETIC FLAGGED, NOT RESOLVED (see ledger addendum 51): 179 in 46
-    # families is not reachable from the ratified ceremony. Four whole
-    # scenarios leave (C1-4, C4-1, C4-2, C4-3) — C4-4 is SPLIT, not removed, so
-    # it stays — giving 172 + 8 = 180 in 46 families. These figures are the
-    # ratified ones and the conformance check is what will adjudicate.
+    # ~~⚠ ARITHMETIC FLAGGED, NOT RESOLVED (see ledger addendum 51): 179 in 46
+    # families is not reachable from the ratified ceremony.~~
+    #
+    # **RESOLVED AND CORRECTED 2026-08-19.** There was never a disagreement to
+    # adjudicate: §46.3 states 180 in 46 families and carries the reason
+    # inline — *"RE-AMENDED the same day 179 → 180 under R-CER-7"*. **179 is
+    # SUPERSEDED, not a typo and not a rival quantity.** The two differ only
+    # in the removal count: 184 − 5 = 179, 184 − 4 = 180. The arithmetic below
+    # was right all along — four whole scenarios leave (C1-4, C4-1, C4-2,
+    # C4-3), C4-4 is SPLIT rather than removed so it stays, giving
+    # 172 + 8 = 180 in 46 families. The conformance check has since adjudicated
+    # and takes its EQUALITY branch: stated (180, 46) == actual (180, 46).
     #
     # Asserted as one of TWO DECLARED STATES rather than a bare equality, the
     # same pattern `test_register_size_conformance.py` uses and for the same
-    # reason: this test reads the LIVE register, so a bare 179/46 would be red
-    # for the whole interval between the amendment and the ceremony. A red
-    # suite normalises red and masks the next real failure. The interim state
-    # is PINNED, so a half-completed ceremony still fails here.
+    # reason: this test reads the LIVE register, so a bare equality would have
+    # been red for the whole interval between the amendment and the ceremony.
+    # A red suite normalises red and masks the next real failure. The interim
+    # state is PINNED, so a half-completed ceremony still fails here — and it
+    # is now unreachable, since the ceremony has landed.
     actual = (sum(sizes.values()), len(sizes))
     assert actual in ((180, 46), (176, 44)), (
         f"register is {actual[0]} scenarios in {actual[1]} families — neither "

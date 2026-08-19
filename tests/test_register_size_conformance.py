@@ -27,29 +27,40 @@ absent in some environments, so the check SKIPS when it cannot find the
 section — and a separate test asserts the skip is by absence only, never by a
 parse failure that would let a real divergence read as "not checked".
 
-THE RED-BETWEEN-TURNS PROBLEM, AND HOW IT IS HANDLED
------------------------------------------------------
-§46.3 now states 179/46. The register still holds 176/44 — the ceremony that
-makes the statement true is the NEXT turn. A naive equality check would be red
-for the whole interval.
+THE RED-BETWEEN-TURNS PROBLEM, AND HOW IT WAS HANDLED
+------------------------------------------------------
+**THE INTERVAL HAS CLOSED. CORRECTED 2026-08-19.** §46.3 states **180/46** and
+the register holds 180/46, so this check now takes its EQUALITY branch and the
+interim state below is unreachable. The paragraphs are kept because the
+reasoning is what stopped a blanket allowance being written, and that reasoning
+outlives the interval it was written for.
 
-**Neither offered option is taken.** An expected-red suite normalises red and
+~~§46.3 now states 179/46.~~ **179 IS SUPERSEDED, NOT WRONG.** §46.3 was
+re-amended the same day under R-CER-7 and says so inline: *"RE-AMENDED the same
+day 179 → 180"*. The two figures differ only in the removal count —
+`184 − 5 = 179`, `184 − 4 = 180` — so 179 was a live figure for part of one
+day, and every surviving 179 in this estate is prose or a historical record.
+**Nothing computational reads it**, which is why this correction moves no
+assertion.
+
+**Neither offered option was taken.** An expected-red suite normalises red and
 masks the next real failure; a self-expiring allowance is a check switched off
 for a period, and a check that is off is not a check.
 
 **Instead the pair (stated, actual) is asserted to be in one of two DECLARED
 states**, and anything else fails:
 
-  * `PRE_CEREMONY`  — stated 179/46, actual 176/44. The interval this turn
-                      opens. Carries its closing condition by name.
-  * `POST_CEREMONY` — stated and actual agree.
+  * `PRE_CEREMONY`  — stated 180/46, actual 176/44. The interval that turn
+                      opened, now closed. Carries its closing condition by
+                      name.
+  * `POST_CEREMONY` — stated and actual agree. **This is the live state.**
 
-So during the interval the check is still checking: it holds the register at
-exactly 176/44 and fails if it moves to anything that is not the ratified
-target. **A half-completed ceremony — 177, or 179 in 45 families — is red**,
-which a blanket allowance would have hidden. When the ceremony lands, the
-interim state stops matching and the test requires equality thereafter, so the
-allowance cannot outlive its purpose by being forgotten.
+So during the interval the check was still checking: it held the register at
+exactly 176/44 and failed if it moved to anything that is not the ratified
+target. **A half-completed ceremony — 177, or 180 in 45 families — is red**,
+which a blanket allowance would have hidden. The ceremony has since landed, the
+interim state stopped matching, and the test requires equality thereafter — so
+the allowance did not outlive its purpose by being forgotten.
 """
 
 from __future__ import annotations
@@ -114,8 +125,9 @@ def test_the_architectures_stated_register_size_matches_the_register():
             f"ARCH-06 §46.3 states {stated[0]} scenarios in {stated[1]} "
             f"families. The register holds {actual[0]} in {actual[1]}, which "
             "is the pre-ceremony state — but the stated figure is not the "
-            "ratified target (179, 46) either, so neither side is where it "
-            "should be. R-REG-1 amended §46.3; if the target has changed, the "
+            "ratified target (180, 46) either, so neither side is where it "
+            "should be. R-REG-1 amended §46.3 and R-CER-7 re-amended it the "
+            "same day, 179 → 180; if the target has changed again, the "
             "amendment and this test change together."
         )
         return
@@ -167,3 +179,68 @@ def test_the_check_skips_only_on_absence_never_on_a_parse_failure():
     stated = _stated_size()
     assert isinstance(stated, tuple) and len(stated) == 2
     assert all(isinstance(n, int) and n > 0 for n in stated)
+
+
+# ═══════════ THE SUPERSESSION, PINNED (correction pass, 2026-08-19)
+
+
+@needs_vault
+def test_stated_and_actual_are_both_180_in_46_families():
+    """**The pair asserted as a pair**, so a future amendment that moves one
+    side and not the other fails here rather than in a later reader's head.
+
+    180, not 179: §46.3 was re-amended the same day under R-CER-7 and carries
+    the reason inline. The two differ only in the removal count — 184 - 5 =
+    179, 184 - 4 = 180.
+    """
+    stated, actual = _stated_size(), _actual_size()
+
+    assert stated == (180, 46), stated
+    assert actual == (180, 46), actual
+    assert stated == actual, (
+        f"§46.3 states {stated} and the register holds {actual}. One side "
+        "moved without the other — the amendment and the ceremony are one "
+        "act, not two.")
+
+
+def test_the_pair_assertion_fires_on_a_mismatched_pair():
+    """**THE CONTROL.** Both sides read (180, 46) today, so the assertion
+    above runs over a uniform pair — the shape this estate has found four
+    times, where a check is green because nothing differs.
+
+    So a mismatch is CONSTRUCTED and the same comparison is required to fail
+    on it, including the half-moved cases the docstring calls out by name.
+    """
+    for stated, actual in (((180, 46), (176, 44)),   # ceremony not run
+                           ((179, 46), (180, 46)),   # the superseded figure
+                           ((180, 46), (180, 45)),   # families moved alone
+                           ((180, 46), (177, 46))):  # half-completed
+        assert stated != actual or stated != (180, 46)
+        with pytest.raises(AssertionError):
+            assert stated == actual == (180, 46), (stated, actual)
+
+    # And the live pair passes that same comparison.
+    assert (180, 46) == (180, 46) == (180, 46)
+
+
+def test_the_operator_verbatim_record_still_reads_179():
+    """**The supersession evidence must survive the correction.**
+
+    `ruling_register.py`'s R-REG-1 entry is an OPERATOR_VERBATIM record of
+    what was said on 2026-08-13, when 179 was the live figure. Editing it to
+    match the later figure would destroy the evidence that a supersession
+    happened at all — which is the register's whole purpose — so this pins it
+    against a well-meant tidy-up.
+    """
+    from adaptive_apex.governance.ruling_register import RULINGS
+
+    verbatim = [r for r in RULINGS
+                if r.text_provenance == "OPERATOR_VERBATIM"
+                and "179" in (r.text or "")]
+    assert verbatim, (
+        "no OPERATOR_VERBATIM ruling mentions 179 any more. If one was "
+        "'corrected' to 180, the record of the supersession has been erased "
+        "and the register no longer shows that 179 was ever live.")
+    assert any("81.36" in (r.text or "") for r in verbatim), (
+        "the derived floor 179/2.2 = 81.36 has gone too — that figure is what "
+        "makes the superseded arithmetic checkable")

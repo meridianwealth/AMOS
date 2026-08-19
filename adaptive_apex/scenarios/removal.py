@@ -42,8 +42,11 @@ the split.** A BLOCKED scenario is `IN_REGISTER` and unscored. A removed
 scenario is neither. Modelling them on one axis is what would let "blocked"
 drift into "removed" — the drift §46.3 spends two paragraphs preventing.
 
-**PROPOSED, awaiting ratification**: the name `RegisterStatus`, its two
-members, and this module as its home.
+~~**PROPOSED, awaiting ratification**~~: the name `RegisterStatus`, its two
+members, and this module as its home. **RATIFIED — corrected 2026-08-19.**
+`R-CER-6` (2026-08-13) and `R-REG-3` (2026-08-14) are both `IN_FORCE` in
+`governance/ruling_register.py`. The proposal text outlived the ruling that
+answered it.
 
 THE ANTI-GAMING ARGUMENT — §46.2 LINE 65 IS LOAD-BEARING HERE
 --------------------------------------------------------------
@@ -187,12 +190,32 @@ class ReversalRecord:
 class RemovalRegister:
     """Which scenarios have been removed, on what grounds, and what returned.
 
-    **Starts EMPTY and is not wired to the live register.** This module builds
-    the capability; running it against the register is the ceremony turn's act
-    and is gated on two rulings that have not been made — the §46.3 size
-    amendment and the ceiling recomputation. With an empty register every
-    count below is the identity function, which is why the three hard-coded
-    176 assertions still pass untouched.
+    ~~**Starts EMPTY and is not wired to the live register.** … gated on two
+    rulings that have not been made … which is why the three hard-coded 176
+    assertions still pass untouched.~~
+
+    **CORRECTED 2026-08-19. THE CEREMONY HAS RUN AND BOTH RULINGS ARE MADE** —
+    `R-CER-6` (2026-08-13) and `R-REG-3` (2026-08-14), both `IN_FORCE`. The
+    §46.3 amendment landed and was re-amended the same day under `R-CER-7`
+    (179 → 180); the ceiling was recomputed under `R-REG-2`. The register now
+    holds **180 scenarios in 46 families**, and the assertions that read 176
+    have been recomputed to 180 and 81.82.
+
+    **THE STRUCK SENTENCE DESCRIBED A DEFAULT CONSTRUCTION, NOT THE RUNNING
+    SYSTEM, AND THAT AMBIGUITY COST A FALSE ALARM.** Disambiguated here rather
+    than deleted, because the misreading is the thing worth preventing:
+
+      * `RemovalRegister()` — a *bare instance* — does start empty. That is
+        what the sentence meant.
+      * The *running system* has exactly one populated instance:
+        `register_ceremony.register_ids()` **IS** `RemovalRegister.in_register()`,
+        populated at import, and it takes 184 oracles to 180 by excluding
+        C1-4, C4-1, C4-2 and C4-3.
+
+    One store, one populated instance, one accessor. **There is no second
+    source of truth here** — a reader who takes the struck sentence as a
+    statement about the live register will conclude there is one, and that is
+    precisely the false alarm this correction closes.
     """
 
     def __init__(self) -> None:
