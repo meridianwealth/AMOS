@@ -22,7 +22,7 @@ from __future__ import annotations
 
 from dataclasses import dataclass
 
-from adaptive_apex.alpha.base import BaseAlphaModel
+from adaptive_apex.alpha.base import SCORECARD_ID_UNKNOWN, BaseAlphaModel
 from adaptive_apex.alpha.diagnostics import AlphaDiagnostics
 from adaptive_apex.alpha.types import AlphaForecast
 from adaptive_apex.features.combine import FeatureBundle
@@ -166,6 +166,15 @@ class TrendBreakoutForecastModel(BaseAlphaModel):
     clear retail cost basis (~32 bps round-trip) on BTC spot. Kept as the
     baseline future strategies must beat.
     """
+
+    #: **UNKNOWN — no scorecard row is established for this model.**
+    #: The nearest candidate offered by the 2026-08-19 pass was S076
+    #: (Donchian/Volatility Breakout, slot 3/5), and it does NOT match:
+    #: S076 is a Donchian 20-55 channel with an ATR stop, while this model
+    #: is a 20-bar high breakout behind a daily trend/ADX filter. That is
+    #: inference from prose, not measurement, and writing it down would
+    #: create a link the evidence does not support.
+    scorecard_id = SCORECARD_ID_UNKNOWN
 
     def __init__(
         self,

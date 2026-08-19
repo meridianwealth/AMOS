@@ -68,6 +68,16 @@ class BreadthThrustModel(BaseAlphaModel):
     across multiple independent event streams.
     """
 
+    #: **MEASURED, not inferred.** The row's own `Strategy ID & version` cell,
+    #: verbatim. The module header above already quoted its col-2 spec
+    #: verbatim in 2026-07-31; this makes that link machine-checkable instead
+    #: of a comment. `tests/test_scorecard_traceability.py` asserts the row
+    #: text matches the mechanism, reading the workbook rather than a literal.
+    #:
+    #: This is the ONLY one of the five alpha models whose scorecard row is
+    #: established. The other four declare `SCORECARD_ID_UNKNOWN`.
+    scorecard_id = "S023 · v1.7"
+
     WINDOW: int = 10
     LOW_THRESHOLD: float = 0.40
     HIGH_THRESHOLD: float = 0.615

@@ -27,7 +27,7 @@ macro-conditioned allocation per the Phase-0 candidate list).
 
 from __future__ import annotations
 
-from adaptive_apex.alpha.base import BaseAlphaModel
+from adaptive_apex.alpha.base import SCORECARD_ID_UNKNOWN, BaseAlphaModel
 from adaptive_apex.alpha.types import AlphaForecast
 from adaptive_apex.features.combine import FeatureBundle
 
@@ -63,6 +63,13 @@ class MeanReversionForecastModel(BaseAlphaModel):
     preceding 48 hours. If measurement shows an unusually high hit_stop
     rate, this is a likely contributor — would be addressed in v2.1.
     """
+
+    #: **UNKNOWN — no scorecard row is established for this model.**
+    #: Candidates offered by the 2026-08-19 pass were S021 (Bollinger Mean
+    #: Reversion, review) and S199 (RSI Mean Reversion, reject); neither was
+    #: matched against this model's actual entry rule, and neither is
+    #: slotted. Inference from prose, not measurement.
+    scorecard_id = SCORECARD_ID_UNKNOWN
 
     def __init__(
         self,

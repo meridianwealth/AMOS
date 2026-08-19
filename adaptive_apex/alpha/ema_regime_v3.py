@@ -20,7 +20,7 @@ trade-by-trade. This is an allocation rule, not an entry/exit strategy.
 """
 from __future__ import annotations
 
-from adaptive_apex.alpha.base import BaseAlphaModel
+from adaptive_apex.alpha.base import SCORECARD_ID_UNKNOWN, BaseAlphaModel
 from adaptive_apex.alpha.types import AlphaForecast
 from adaptive_apex.features.combine import FeatureBundle
 
@@ -32,6 +32,16 @@ class EmaRegimeV3(BaseAlphaModel):
     Not a trade-by-trade strategy: stop_bps and target_bps are not meaningful
     here. The allocation decision is binary — LONG or FLAT — updated daily.
     """
+
+    #: **UNKNOWN — no scorecard row is established for this model, and that
+    #: is the finding this whole act exists to surface.** This model was
+    #: ruled into `strategy.active` on 2026-08-18; the 2026-08-19 pass then
+    #: found its four nearest analogues — MAF01, S211, S155, S172, all
+    #: price-vs-200MA — were REJECTED by the panel, and none is slotted.
+    #: Those four are inference from prose, not measurement, so none is
+    #: recorded here. What IS recorded is that nothing links this model to
+    #: an approved row.
+    scorecard_id = SCORECARD_ID_UNKNOWN
 
     MODEL_NAME = "ema_regime_v3"
     #: The window this model computes on. **DECLARED, NEVER DERIVED.**

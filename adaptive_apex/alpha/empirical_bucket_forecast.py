@@ -1,6 +1,6 @@
 from __future__ import annotations
 
-from adaptive_apex.alpha.base import BaseAlphaModel
+from adaptive_apex.alpha.base import SCORECARD_ID_UNKNOWN, BaseAlphaModel
 from adaptive_apex.alpha.types import AlphaForecast
 from adaptive_apex.features.combine import FeatureBundle
 from adaptive_apex.research.bucket_model import BucketModel
@@ -18,6 +18,12 @@ class EmpiricalBucketForecastModel(BaseAlphaModel):
     - If a bucket has too few samples or is not tradable, return flat.
     - This is only as good as the calibration dataset used to fit the bucket model.
     """
+
+    #: **UNKNOWN — no scorecard row is established for this model.** No
+    #: candidate was found: the 2026-08-19 mechanism search over all 244
+    #: rows returned nothing resembling an empirical-bucket lookup. That is
+    #: an absence of evidence either way, recorded as unknown.
+    scorecard_id = SCORECARD_ID_UNKNOWN
 
     def __init__(
         self,
