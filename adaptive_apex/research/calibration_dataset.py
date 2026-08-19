@@ -88,9 +88,22 @@ class CalibrationRow:
     # distance and an embargo parameter buildable later.
     #
     # WHAT THESE THREE DO AND DO NOT UNLOCK, stated so neither is assumed:
-    #   * They DO give latency and its stability, and the purge distance from
-    #     `information_anchor` plus `holding_period_bars` — and therefore
-    #     whether two rows observed overlapping outcomes.
+    #   * They DO give latency and its stability, and the purge distance
+    #     from `information_anchor` to `resolved_at` — and therefore whether
+    #     two rows observed overlapping outcomes.
+    #
+    #     **CORRECTED IN PLACE 2026-08-19.** This read "from
+    #     `information_anchor` plus `holding_period_bars`", which contradicts
+    #     the paragraph three above: deriving anything from a bar count needs
+    #     a BAR INTERVAL, and no interval exists on this row. Corrected rather
+    #     than struck because it is a factual error in a docstring written the
+    #     same day, not a superseded claim with history worth preserving.
+    #
+    #     The two routes agree numerically on the current producer only
+    #     because its grid is gapless and its clamp
+    #     (`real_calibration_builder.py:174`, `min(i + bars, len - 1)`) never
+    #     fires. At the tail of a series, or on any producer with gaps, they
+    #     diverge — and the wrong sentence is invisible until they do.
     #   * They DO NOT give execution-cost decomposition, which needs PRICES at
     #     each moment that this row does not carry.
     #   * They DO NOT give feature freshness, which is PER RESOLUTION. After
