@@ -1076,6 +1076,66 @@ reason:**
     genuine window-sensitivity finding worth knowing about, since that
     episode is often informally cited as a textbook thrust elsewhere.
 
+> ### ⚠ STRIKE — 2026-08-18: THE EXIT FIGURES ABOVE REST ON A MIXED PRICE BASIS
+>
+> **The text above STANDS as written and is not rewritten.** What follows is
+> what was checked, how, and what the figures become on one basis.
+>
+> **WHAT IT RESTS ON.** `breadth_replay_adapter.py` took `open`, `high` and
+> `low` from the RAW EODHD series and `close` from `adjusted_close`. Those are
+> two different series: measured on `data/backtests/s023/isus_daily.csv`,
+> **2702 of 2928 bars (92.3%) carried a close outside their own day's
+> high-low range**, the adjusted series sitting ~13% below raw across early
+> ISUS history. The raw close violates the range on **zero** bars.
+>
+> **No OHLC validity check existed anywhere in the estate** — confirmed
+> against `data_vendors/quality_checks.py`, which compares no price to
+> high/low — so the out-of-range close reached ATR, the 20-bar breakout
+> window and the exit logic unchallenged. The visible symptom is in the
+> figures above: every one of the 14 TAKE_PROFIT exits returns an identical
+> **1144.1bps**, because the +1200bps target was tripped ON THE ENTRY BAR,
+> before the market moved.
+>
+> **THE TWO BASES, BOTH RE-RUN 2026-08-18 THROUGH THE REAL
+> `scripts/s023_backtest.py`, shadow_alpha:**
+>
+> | basis | trades | win rate | total net | exits |
+> |---|---|---|---|---|
+> | MIXED (as recorded above) | 16 | 93.75% | **15,784.4 bps** | 14 TAKE_PROFIT, 2 TIME_EXIT |
+> | CONSISTENT RAW (repaired) | 8 | 62.5% | **425.4 bps** | 2 STOP_LOSS, 5 TIME_EXIT, 1 TAKE_PROFIT |
+>
+> **The mixed run reproduces the record above exactly — 16 / 93.75% /
+> 15,784 / 14+2 — and that is what validates the method**: the reconstruction
+> is the shipped path, not a hand-rolled substitute. **The overstatement is
+> ~37x.** Max drawdown moves 412bps → 1164.6bps; profit factor 39.3 → 1.19;
+> edge-capture 5.29 → 0.28.
+>
+> *(An earlier hand-rolled figure of 10 trades / 60.0% / 880.6bps was WRONG
+> and is struck here rather than carried forward — it did not go through the
+> real tester.)*
+>
+> **THE ENTRY SIGNAL IS UNAFFECTED, AND THIS IS THE ONE THING THE STRIKE DOES
+> NOT TOUCH.** `breadth_thrust_v1.forecast()` reads
+> `features.daily.breadth_advance_pct` and nothing else — verified by source
+> inspection: it mentions no `close`, `high`, `low`, `open`, `atr`, `ema` or
+> `price` at all. It cannot see ISUS's own price on either basis, so the
+> entry dates listed above stand. **What changed is what happened after
+> entry.** The trade count falls 16 → 8 for the same reason: instant
+> take-profits freed the position immediately, so later signals opened new
+> trades, where real exits hold the position through the 90-day horizon and
+> absorb them.
+>
+> **The verdict below was reached on the struck figures.** It is left standing
+> and unedited; whether PROVISIONAL PROMOTE survives 425.4bps and a 62.5% win
+> rate is a fresh judgement on the corrected evidence, and it is not taken
+> here.
+>
+> Repaired in act 1b-ii: one basis for all four OHLC fields, plus the
+> `OHLCInvalid` check whose absence let this live. Ruled by Hussain
+> 2026-08-18 on §18 (replay and paper stand as separate evidence), REQ-008
+> (the tiers stay distinct) and the estate's own recurring objection to costs
+> applied to a number that never traded (`sizing.py:177`).
+
 **Verdict: PROVISIONAL PROMOTE of the entry signal — explicitly NOT a
 promotion to deploy real capital on ISUS via this account, which this
 session's own live evidence argues against.** The signal shows a large,

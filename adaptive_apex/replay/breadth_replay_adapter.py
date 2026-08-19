@@ -29,6 +29,20 @@ from adaptive_apex.series.provenance import ResolutionMismatch, load_and_verify
 from adaptive_apex.strategy_testing.t1_strategy_tester import StrategyTester
 
 
+class OHLCInvalid(ValueError):
+    """A bar's close lies outside its own [low, high].
+
+    Added 2026-08-18 with the one-basis repair. **No OHLC validity check
+    existed anywhere in the estate**, which is why an adjusted close sitting
+    ~13% below the day's raw low travelled all the way into ATR, the 20-bar
+    breakout window and the exit logic without anything objecting.
+
+    Raised rather than clamped or skipped: a bar that violates this is not a
+    slightly-wrong bar, it is two price series merged into one row, and the
+    only honest thing to do with it is refuse it.
+    """
+
+
 @dataclass
 class BreadthMarketEvent:
     symbol: str
@@ -134,10 +148,47 @@ class ISUSBreadthReplayAdapter:
             # GBX (pence) -> GBP: EODHD prices ISUS in pence (confirmed live,
             # STRATEGY_HISTORY.md SS23/24), not GBP despite the contract's
             # own currency field saying GBP.
+            # ONE BASIS, APPLIED TO ALL FOUR FIELDS. Ruled 2026-08-18.
+            #
+            # ~~`close = float(row["adjusted_close"]) / 100.0`~~ — this took
+            # OHL from RAW and close from ADJUSTED, and the two are different
+            # series. Measured on this file: **2702 of 2928 bars (92.3%)
+            # carried a close outside their own day's high-low range.** Raw
+            # close violates it zero times.
+            #
+            # WHY RAW AND NOT ADJUSTED: §18 requires replay and paper to stand
+            # as separate evidence and REQ-008 keeps the tiers distinct, so a
+            # replay must price what a venue actually quoted. An adjusted
+            # price is a reference series no venue ever quoted — and applying
+            # costs to a number that never traded is the estate's own
+            # recurring objection (`sizing.py:177`).
+            #
+            # WHAT IT COST: `ReplayFeatureEnricher` consumes `high`/`low` for
+            # ATR and the 20-bar breakout, and nothing anywhere validated that
+            # close lay inside [low, high]. With a close ~13% below the day's
+            # low, several S023 entries tripped the +1200bps take-profit ON
+            # THE ENTRY BAR, before the market moved. See the dated strike in
+            # STRATEGY_HISTORY.md: 16 trades / 93.8% / 15,784.4 bps net on the
+            # mixed basis against 8 / 62.5% / 425.4 bps on consistent raw —
+            # an overstatement of roughly 37x.
+            #
+            # Entries are NOT affected: `breadth_thrust_v1.forecast()` reads
+            # only the S&P breadth ratio, never ISUS's own price.
             open_ = float(row["open"]) / 100.0
             high = float(row["high"]) / 100.0
             low = float(row["low"]) / 100.0
-            close = float(row["adjusted_close"]) / 100.0
+            close = float(row["close"]) / 100.0
+
+            # THE CHECK WHOSE ABSENCE LET THE DEFECT LIVE.
+            # Cheap, and it fires on the bar rather than on a downstream
+            # symptom: an out-of-range close reaches ATR, the breakout window
+            # and the exit logic before anything looks wrong.
+            if not (low <= close <= high):
+                raise OHLCInvalid(
+                    f"{date_str}: close {close} lies outside [low {low}, "
+                    f"high {high}]. A bar whose close never traded inside its "
+                    "own range is two price series merged, not one bar — "
+                    "which is exactly how the adjusted/raw mix survived.")
 
             yield BreadthMarketEvent(
                 symbol=self.symbol,

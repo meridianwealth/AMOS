@@ -3,10 +3,13 @@ BreadthAwareStrategyTester), added 2026-08-04/05."""
 
 from datetime import date
 
+import pytest
+
 from adaptive_apex.replay.breadth_replay_adapter import (
     BreadthAwareStrategyTester,
     BreadthMarketEvent,
     ISUSBreadthReplayAdapter,
+    OHLCInvalid,
     build_backtest_cost_model,
 )
 from adaptive_apex.compliance.universe import InstrumentSpec
@@ -234,3 +237,118 @@ def test_breadth_aware_strategy_tester_sets_isus_spread_not_the_5bps_default(tmp
     event = next(adapter.iter_market_events())
     market_event = tester._event_to_market_event(event)
     assert market_event["spread_bps"] == 20.0
+
+
+# ═══════════ ONE BASIS, CONSISTENTLY (act 1b-ii, 2026-08-18)
+#
+# **EVERY FIXTURE ABOVE SETS `close == adjusted_close`, AND THAT IS WHY ALL
+# 2127 TESTS WERE BLIND TO THIS.** The adapter took OHL from raw and close
+# from adjusted; where the two are equal the mix is invisible. On the real
+# file they differ by ~13%, and 2702 of 2928 bars (92.3%) carried a close
+# outside their own day's high-low range. The fixtures below make them
+# DIFFER, which is the only way the repair is actually exercised.
+
+
+def _mixed_basis_rows():
+    """Bars where `adjusted_close` is well outside the raw [low, high].
+
+    Modelled on the real file's shape: EODHD's adjusted series sits ~13%
+    below raw for early ISUS history, so an adjusted close is not a slightly
+    different number — it is outside the day's traded range entirely.
+    """
+    return [
+        {"date": "2020-01-01", "open": 5000, "high": 5100, "low": 4900,
+         "close": 5050, "adjusted_close": 4400, "volume": 100},
+        {"date": "2020-01-02", "open": 5050, "high": 5150, "low": 5000,
+         "close": 5100, "adjusted_close": 4450, "volume": 150},
+        {"date": "2020-01-03", "open": 5100, "high": 5200, "low": 5050,
+         "close": 5150, "adjusted_close": 4500, "volume": 200},
+    ]
+
+
+def _breadth_rows():
+    return [
+        {"date": "2020-01-01", "advances": 300, "declines": 200,
+         "ratio": 0.6, "ratio_ema10": 0.45},
+        {"date": "2020-01-02", "advances": 350, "declines": 150,
+         "ratio": 0.7, "ratio_ema10": 0.50},
+        {"date": "2020-01-03", "advances": 400, "declines": 100,
+         "ratio": 0.8, "ratio_ema10": 0.55},
+    ]
+
+
+def test_the_adapter_reads_raw_close_not_adjusted(tmp_path):
+    """**THE REPAIR, on bars where the two bases genuinely differ.**
+
+    Ruled 2026-08-18: the replay prices what a venue actually quoted. §18
+    requires replay and paper to stand as separate evidence and REQ-008 keeps
+    the tiers distinct; an adjusted price is a reference series no venue ever
+    quoted, and applying costs to a number that never traded is the estate's
+    own recurring objection (`sizing.py:177`).
+    """
+    isus_csv, breadth_csv = tmp_path / "isus.csv", tmp_path / "breadth.csv"
+    _write_isus_csv(isus_csv, _mixed_basis_rows())
+    _write_breadth_csv(breadth_csv, _breadth_rows())
+
+    events = list(ISUSBreadthReplayAdapter(str(isus_csv),
+                                           str(breadth_csv)).iter_market_events())
+    assert len(events) == 3
+    # GBX -> GBP, from the RAW close. Adjusted would give 44.00.
+    assert events[0].close == 50.50
+    assert events[0].price == 50.50
+
+
+def test_every_emitted_bar_has_its_close_inside_its_own_range(tmp_path):
+    """**THE CHECK WHOSE ABSENCE LET THE DEFECT LIVE.**
+
+    No OHLC validity check existed anywhere in the estate — verified across
+    `data_vendors/quality_checks.py`, which compares no prices to high/low at
+    all. So a close 13% below the day's low reached ATR, the 20-bar breakout
+    window and the exit logic with nothing objecting.
+    """
+    isus_csv, breadth_csv = tmp_path / "isus.csv", tmp_path / "breadth.csv"
+    _write_isus_csv(isus_csv, _mixed_basis_rows())
+    _write_breadth_csv(breadth_csv, _breadth_rows())
+
+    for event in ISUSBreadthReplayAdapter(str(isus_csv),
+                                          str(breadth_csv)).iter_market_events():
+        assert event.low <= event.close <= event.high, (
+            f"{event.ts}: close {event.close} outside "
+            f"[{event.low}, {event.high}]")
+
+
+def test_the_ohlc_check_fires_on_a_bar_whose_close_is_outside_its_range(tmp_path):
+    """**The control. Without it the check above passes against no check.**
+
+    A file whose RAW close is itself outside the raw range is not a basis
+    mix — it is a malformed bar — and it must be refused for the same reason:
+    a close that never traded inside its own range is not one bar.
+    """
+    isus_csv, breadth_csv = tmp_path / "isus.csv", tmp_path / "breadth.csv"
+    rows = _mixed_basis_rows()
+    rows[1]["close"] = 9999          # far above its own high of 5150
+    _write_isus_csv(isus_csv, rows)
+    _write_breadth_csv(breadth_csv, _breadth_rows())
+
+    adapter = ISUSBreadthReplayAdapter(str(isus_csv), str(breadth_csv))
+    with pytest.raises(OHLCInvalid, match="outside"):
+        list(adapter.iter_market_events())
+
+
+def test_the_old_mixed_basis_would_now_be_refused(tmp_path):
+    """**What the repair would have caught, had the check existed.**
+
+    Feeding the ADJUSTED value in as the close — which is exactly what the
+    adapter used to do — is now refused rather than silently priced. This is
+    the shipped defect reproduced against the guard that now stops it.
+    """
+    isus_csv, breadth_csv = tmp_path / "isus.csv", tmp_path / "breadth.csv"
+    rows = _mixed_basis_rows()
+    for row in rows:                 # what the pre-repair line effectively did
+        row["close"] = row["adjusted_close"]
+    _write_isus_csv(isus_csv, rows)
+    _write_breadth_csv(breadth_csv, _breadth_rows())
+
+    with pytest.raises(OHLCInvalid):
+        list(ISUSBreadthReplayAdapter(str(isus_csv),
+                                      str(breadth_csv)).iter_market_events())
