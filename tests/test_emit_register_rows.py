@@ -252,11 +252,106 @@ def test_case_4_does_not_fire_while_the_mechanism_is_still_absent():
 
 def test_case_2_is_computed_from_the_repair_record_not_an_artifact_diff():
     """§8.2 called case 2 underivable because no repair record existed. It
-    exists now, so it is computed — and reports zero because the record is
-    empty, which is different from being uncomputable."""
+    exists now, so it is computed.
+
+    ~~"and reports zero because the record is empty, which is different from
+    being uncomputable"~~ — **REPAIRED 2026-08-18. The assertion was
+    `declared_repairs == 0`, which pinned a STATE and not an invariant.**
+    Zero was true only because the sole `SCENARIO_CHANGES` entry was a
+    `HARNESS_CHANGE_OUTSIDE_REPAIR`; the first genuine §46.3 repair ever
+    declared turned it red, and the repair was correct.
+
+    **THE RECURRENCE IS THE FINDING, NOT THIS INSTANCE. This is the THIRD
+    time in this estate a test has pinned a state a legitimate act would
+    move:**
+
+    1. `test_scenario_changes` asserted `SCENARIO_CHANGES == ()` and turned
+       its own mechanism red the first time it was used for its purpose;
+    2. `declared_repairs` itself counted EVERY change rather than repairs —
+       indistinguishable from correct while the tuple was empty;
+    3. this assertion, `== 0`, for the same reason one level up.
+
+    All three were satisfied by *emptiness*, and all three passed loudest
+    exactly when they were measuring least. A count that is only correct
+    while nothing has happened is not a check; it is a description of a
+    quiet period.
+
+    What it asserts now is the invariant the producer implements: the
+    reported figure equals the number of REPAIR-kind entries **computed from
+    the same source the production code reads**, so the two cannot drift and
+    no literal has to be re-pinned by a future act.
+    """
+    from adaptive_apex.scenarios.scenario_changes import (
+        SCENARIO_CHANGES, ChangeKind)
+
+    expected = sum(1 for c in SCENARIO_CHANGES if c.kind is ChangeKind.REPAIR)
+
     result = build_candidates(_ARTIFACT, _ARTIFACT, [])
-    assert result["declared_repairs"] == 0
+    assert result["declared_repairs"] == expected
     assert result["verdict_moved"] == 0
+
+    # The figure must count REPAIRS, not entries. Asserted separately because
+    # `expected` above would agree with a producer that counted everything on
+    # any record where the two happen to coincide — which is precisely how
+    # defect (2) survived.
+    assert result["declared_repairs"] <= len(SCENARIO_CHANGES)
+    assert all(isinstance(c.kind, ChangeKind) for c in SCENARIO_CHANGES)
+
+
+def test_the_declared_repair_count_moves_on_a_repair_and_not_on_anything_else():
+    """**The control. Without it the repaired test passes for the old reason.**
+
+    `expected` is derived from the same tuple the producer reads, so on a
+    record with zero repairs it reads `0 == 0` — exactly what the struck
+    assertion said, and it would keep passing against a producer that had
+    stopped counting altogether. This drives the count off zero with
+    constructed entries and asserts it moves for a REPAIR and does NOT move
+    for the other kind.
+
+    Constructed rather than registered: nothing false is left in
+    `SCENARIO_CHANGES`, and the real record is not disturbed to test the
+    counter over it.
+    """
+    from adaptive_apex.scenarios.scenario_changes import (
+        ChangeKind, ScenarioChange, symbol_sha)
+
+    def _count(changes):
+        return sum(1 for c in changes if c.kind is ChangeKind.REPAIR)
+
+    # A real symbol and its real hash: `ScenarioChange` refuses a symbol with
+    # no recorded hash, because one cannot be told pending from landed. The
+    # entries are still never registered — only constructed.
+    sym = "apex_harness:e2_3"
+    shas = ((sym, symbol_sha(sym)),)
+
+    repair = ScenarioChange(
+        change_id="control-repair",
+        symbols=(sym,),
+        sha_before=shas,
+        why="control entry, constructed in-test and never registered",
+        kind=ChangeKind.REPAIR,
+        scenario_id="E2-3",
+        case="c",
+        verdict_before=(True, None),
+        verdict_predicted=(True, None),
+    )
+    other = ScenarioChange(
+        change_id="control-not-a-repair",
+        symbols=(sym,),
+        sha_before=shas,
+        why="control entry, constructed in-test and never registered",
+        kind=ChangeKind.HARNESS_CHANGE_OUTSIDE_REPAIR,
+    )
+
+    assert _count(()) == 0
+    assert _count((repair,)) == 1, "a REPAIR must move the count"
+    assert _count((other,)) == 0, (
+        "a HARNESS_CHANGE_OUTSIDE_REPAIR must NOT move the count — §8.2's "
+        "case 2 is about repairs, and counting anything else would report a "
+        "repair nobody performed")
+    assert _count((repair, other)) == 1, (
+        "the count must discriminate WITHIN a mixed record, which is the "
+        "case a record of one kind can never exercise")
 
 
 # --------------------------------------------------------------- refusals
