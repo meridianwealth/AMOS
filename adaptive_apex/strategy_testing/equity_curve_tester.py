@@ -193,8 +193,35 @@ class EquityCurveResult:
         a(f"  Total return:    {ret_label} B&H")
         if self.n_eval_bars < 252:
             a("  WARNING: fewer than 252 eval bars -- results unreliable")
+        # BESIDE the verdict, never instead of it — §46.9: "reported adjacent
+        # to the evaluation count and never in place of it".
+        #
+        # ~~The 252-bar line above was the nearest thing to a power statement
+        # anywhere in the estate~~ — a bare literal with no effect size and no
+        # alpha, so it could say "unreliable" but never "unreliable for
+        # detecting WHAT". It is left standing; the block below is what
+        # answers that question.
+        a("")
+        for line in self.detectability().lines():
+            a(f"  {line}")
         a("=" * 60)
         return "\n".join(lines)
+
+    def detectability(self, hypotheses: int = 1):
+        """What a run of this length could have detected. **Not a verdict.**
+
+        **DENOMINATED IN SWITCHES, NOT EVAL BARS**, and the distinction is the
+        2026-08-19 ruling: observations are the occasions on which the model
+        actually took a position, not the calendar it sat through. An
+        allocation model has no closed trades, so `n_switches` is its nearest
+        honest analogue — every switch is one decision the record can score.
+        Using `n_eval_bars` would credit the model for every day it held a
+        position it had already decided on.
+        """
+        from adaptive_apex.research.detectability import detectability
+
+        return detectability(self.n_switches, hypotheses=hypotheses,
+                             span_units="allocation switches")
 
 
 # ── KC3 path-luck result ──────────────────────────────────────────────────────

@@ -469,5 +469,42 @@ def format_report(result: KillCriteriaResult) -> str:
           f"{', '.join(r5['assets_available'])}")
     a("")
     a(f"PHASE 1 VERDICT (KC1-KC3 only): {result.phase1_verdict}")
+    # BESIDE the verdict, never instead of it (§46.9). Printed AFTER the
+    # verdict line deliberately: this says what the run could have detected,
+    # not whether it passed, and a reader must not be able to mistake the
+    # order for precedence.
+    #
+    # **THIS IS NOT KC4 AND DOES NOT SUPPLY IT.** `KC4_MISSING` above still
+    # stands: no deflation method is pre-registered, Bonferroni and a deflated
+    # Sharpe and a raised KC1 multiple give different verdicts on the same
+    # margin, and choosing between them is an OPEN RULING. Applying a
+    # Bonferroni quantile to a DETECTABILITY FLOOR is a different act from
+    # deflating a TEST STATISTIC, and only the first happens here.
+    #
+    # **AND NO BRIDGE IS INVENTED.** FIX4 §3 deflates a t-statistic while KC1
+    # is return-per-maxDD. No bridge exists in §6, in FIX4 or in the vault;
+    # `scripts/s023_kill_criteria.py:59-65` says so and declines to invent
+    # one. So does this: the block below is adjacent evidence about sample
+    # size, and it cannot be read across to KC1's margin.
+    a("")
+    for line in detectability_block(result).lines():
+        a(line)
     a("=" * 68)
     return "\n".join(lines)
+
+
+def detectability_block(result: KillCriteriaResult, hypotheses: int = 1):
+    """What this run could have detected. **Not a criterion, not a verdict.**
+
+    **DENOMINATED IN BARS IN MARKET, not eval bars**, per the 2026-08-19
+    ruling that a strategy in the market 10% of the time should not get credit
+    for the 90% it sat out. `CurveStats` carries no trade count — it is built
+    from an equity curve — so `n_bars_in_market` is the closest honest
+    observation count available here, and it is named on the block rather than
+    left for a reader to assume.
+    """
+    from adaptive_apex.research.detectability import detectability
+
+    return detectability(result.strategy.n_bars_in_market,
+                         hypotheses=hypotheses,
+                         span_units="bars in market")

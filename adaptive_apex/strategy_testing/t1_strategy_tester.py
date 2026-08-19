@@ -6,6 +6,7 @@ from typing import Any, Iterable, Literal, Optional
 from adaptive_apex.compliance.universe import InstrumentSpec
 from adaptive_apex.contracts.resolution import field_suffix
 from adaptive_apex.replay.replay_feature_enricher import ReplayFeatureEnricher
+from adaptive_apex.research.detectability import detectability
 from adaptive_apex.replay.replay_runner import require_source_resolution
 from adaptive_apex.runtime.pipeline import RuntimePipeline
 
@@ -135,6 +136,17 @@ class StrategyTesterReport:
             "avg_realistic_edge_to_cost": _avg([t.realistic_edge_to_cost for t in trades]),
             "edge_capture_ratio": (expectancy / _avg([t.expected_realistic_net_edge_bps for t in trades])) if trades and abs(_avg([t.expected_realistic_net_edge_bps for t in trades])) > 1e-12 else 0.0,
             "exit_reason_counts": _counts([t.exit_reason for t in trades]),
+            # THE DETECTABILITY BLOCK — what this run could have detected.
+            #
+            # **ADJACENT EVIDENCE, NEVER A VERDICT** (§46.9: reported "adjacent
+            # to the evaluation count and never in place of it"). Every figure
+            # above is a point estimate with no uncertainty attached; this says
+            # what size of edge a run of this length could have found at all.
+            #
+            # Denominated in CLOSED TRADES, per the 2026-08-19 ruling: FIX4's
+            # power table is in trades, and a strategy in the market 10% of the
+            # time should not get credit for the 90% it sat out.
+            "detectability": asdict(detectability(len(trades))),
             "mt5_quality_benchmark": {
                 "order_lifecycle": "implemented: flat -> open -> closed",
                 "costs": "implemented: entry and exit execution bps embedded in fill price",
