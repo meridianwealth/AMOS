@@ -45,6 +45,7 @@ from adaptive_apex.connectors.binance_adapter import BinanceAdapter
 from adaptive_apex.research.bar_data import Bar
 from adaptive_apex.research.bar_io import load_bars as _bar_io_load_bars, save_bars as _bar_io_save_bars
 from adaptive_apex.research.real_calibration_builder import RealCalibrationBuilder
+from adaptive_apex.series.provenance import load_provenance
 from adaptive_apex.research.calibration_dataset import compute_all_bucket_stats
 
 
@@ -375,7 +376,18 @@ def main() -> None:
     )
 
     print(f"\nBuilding calibration dataset for strategy: {args.strategy}...")
-    dataset = builder.build_dataset(daily_bars=daily_bars, h4_bars=h4_bars)
+    # R-TB-3 needs each series' timestamp convention and bar interval to know
+    # when a bar CLOSED, and `series/alignment.py` refuses to guess either.
+    # Both files carry a sidecar, so the facts are loaded rather than assumed
+    # — and `load_provenance` raises if one is absent, which is the correct
+    # failure: a calibration run whose admission rule rests on a guess is
+    # worse than one that does not start.
+    dataset = builder.build_dataset(
+        daily_bars=daily_bars,
+        h4_bars=h4_bars,
+        daily_provenance=load_provenance(DAILY_PATH),
+        h4_provenance=load_provenance(H4_PATH),
+    )
 
     report_strategy_summary(args.strategy, builder)
 
