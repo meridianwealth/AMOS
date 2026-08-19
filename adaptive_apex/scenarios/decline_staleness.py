@@ -228,6 +228,26 @@ def surface() -> tuple:
 #:   * **Harvest is K2-1, K2-2 and K2-4. K2-3 is DEFERRED** — the lesson
 #:     lifecycle, out of scope for this act, and named so its absence is not
 #:     later read as an oversight.
+#: RE-VERIFIED A SIXTEENTH TIME 2026-08-19, on the arrival of
+#: `runtime/power_gate.py` (§18's power bar on the promotion path).
+#:
+#:   * **Scanned all classifications for text bearing on power, detection,
+#:     significance, sample size, statistical confidence or deflation.** Two
+#:     terms hit and NEITHER is about statistical power: `detect` matches A1-2
+#:     (a stale-timestamp stressor reaching the pipeline) and RG2-1 (a regime
+#:     TRANSITION detector's `supporting_observations`); `confidence` matches
+#:     C1-1..C1-4, which is `regime_confidence`, a regime field rather than an
+#:     interval. `power`, `significan`, `sample size`, `underpowered`,
+#:     `statistical` and `deflat` match nothing.
+#:   * **NO DECLINE RESTS ON THE ABSENCE OF A POWER CONCEPT**, so none is
+#:     harvested by this arrival and none becomes stale because of it.
+#:   * **The gate is on the PROMOTION path, not the decision path.** It is not
+#:     wired into `process_market_event`, and wiring it there is what would
+#:     move a scored verdict — see the act's own report. A scenario's decline
+#:     therefore cannot turn on it.
+#:   * C3's `absent_symbol` is still the only one declared, still absent.
+#:   * **Harvest is NONE.** This act scores no scenario, and that is stated so
+#:     the absence is not later read as an oversight.
 VERIFIED_ON = "2026-08-14"
 VERIFIED_SURFACE = (
     "execution/cost_model.py",
@@ -278,6 +298,7 @@ VERIFIED_SURFACE = (
     "runtime/partial_position.py",
     "runtime/pause_state.py",
     "runtime/pipeline.py",
+    "runtime/power_gate.py",
     "runtime/prediction_ledger.py",
     "runtime/reconcile.py",
     "runtime/regime_assess.py",

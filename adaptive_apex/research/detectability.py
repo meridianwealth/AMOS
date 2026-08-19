@@ -135,6 +135,69 @@ def minimum_detectable_sharpe(span: float, eff_breadth: float,
     return float(t_crit / math.sqrt(eff_breadth * span))
 
 
+#: §18's bar: *"Where detection_power is below 0.80 the hypothesis may be
+#: registered only as exploratory."* Not a default chosen here — the section's.
+POWER_BAR = 0.80
+
+#: z for 80% power. One place, so the constant cannot drift between callers.
+Z_POWER_80 = 0.8416212335729143
+
+
+def power_scaling_factor(power: float = POWER_BAR) -> float:
+    """How much larger than `s_min` the `power`-line effect size is.
+
+    **`s_min` IS NOT A POWER FIGURE, AND THAT IS THE POINT.** It is
+    `t_crit / sqrt(n)` — the effect exactly at the critical value — so a
+    strategy whose true edge equals `s_min` is detected barely more often than
+    a coin toss. Measured: **62.4%**, and invariantly so, because it is a fixed
+    relation between the two-sided quantile and the one-sided critical value
+    with no `n` in it.
+
+    §18 asks for **0.80**, which is larger by a constant **1.2686**.
+
+    The relation, written out because a reader should not have to reconstruct
+    it: an effect `d` is detected with power `1-β` when
+
+        d · sqrt(n)  =  z_alpha + z_beta
+
+    so the 0.80-line effect is `(z_alpha + z_beta) / sqrt(n)` against `s_min`'s
+    `z_two_sided / sqrt(n)`. The ratio is free of `n`, which is why one
+    constant serves every sample size.
+
+    **CROSS-CHECKED AGAINST FIX4'S OWN PUBLISHED FIGURE**, not against this
+    module: `n = ((z_alpha + z_beta)/0.20)^2 = 154.56 → 155 trades for 80%
+    power at per-trade Sharpe 0.20`. `tests/test_power_gate.py` asserts it.
+    """
+    if not 0.0 < power < 1.0:
+        raise ValueError(f"power={power} is not a probability strictly "
+                         "between 0 and 1")
+    z_beta = _normal_quantile(power)
+    return (T_CRIT_ONE_SIDED_95 + z_beta) / T_CRIT_TWO_SIDED_95
+
+
+def minimum_detectable_sharpe_at_power(events: int, *, hypotheses: int = 1,
+                                       power: float = POWER_BAR,
+                                       eff_breadth: float =
+                                       EFFECTIVE_BREADTH_TODAY) -> float:
+    """The edge a run of `events` could detect `power` of the time.
+
+    **THE QUANTITY THE GATE ASKS FOR — and it is NOT power proper.** Power
+    needs a registered effect size per hypothesis and nothing in this estate
+    registers one (§18's `detection_power` has zero occurrences in code). This
+    answers the same governance question from data the estate actually has:
+    *how large would the edge have to be for this run to have found it?*
+
+    Two dials, both on, and they are separate:
+      * **Bonferroni** prices HOW MANY TIMES you looked. Direction-blind.
+      * **Two-sided** is what lets the gate see the bad direction as well as
+        the good — which refusing an underpowered RETIREMENT requires. A
+        one-sided test cannot judge a retirement at all.
+    """
+    base = minimum_detectable_sharpe(
+        float(events), eff_breadth, two_sided_bonferroni_t(hypotheses))
+    return base * power_scaling_factor(power)
+
+
 @dataclass(frozen=True)
 class Detectability:
     """What a run of this size could have detected. **Never a verdict.**"""
