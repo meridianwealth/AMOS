@@ -61,7 +61,18 @@ _PORTS = {
     "family_a1.py": ("adaptive_apex/scenarios/family_a1.py", "scenarios/family_a1.py", "47cd80b66ded41ffabe4c539ec776a767a2c04bc2891fcdd643673601228dacb", 7779),
     "family_a2_a6.py": ("adaptive_apex/scenarios/family_a2_a6.py", "scenarios/family_a2_a6.py", "7080fb11d9a8645c4993cbdbb4eb1c0aab002049f47bdd0adf80856fb0274495", 20864),
     "family_b.py": ("adaptive_apex/scenarios/family_b.py", "scenarios/family_b.py", "783f6b96b0bf3f6c69133e9e23b0c2f7fd98ea1c2e1ac57d575a6d452b6070af", 18478),
-    "family_c.py": ("adaptive_apex/scenarios/family_c.py", "scenarios/family_c.py", "6ca2cb1b272534c6006d2843a59c6c6197be08869455abe8b69d4ec6553da651", 28013),
+    # REPINNED 2026-08-19, reference `3b4cccb`. Was
+    # `6ca2cb1b272534c6006d2843a59c6c6197be08869455abe8b69d4ec6553da651` / 28013.
+    # R-RGM-2: `PERSISTENCE_OBSERVATIONS` 2 -> 3, superseding AMOS §23's 2 —
+    # the literature's central tendency is 3+ and the published band at a
+    # daily/allocator horizon is 2-5, so 2 sat at the aggressive edge.
+    # **BOTH FIELDS MOVE.** +169 bytes is the two-line comment, not the
+    # constant; carrying the old length forward would break the pin even with
+    # the right sha, and the length check fires first.
+    # Predicted before the edit in
+    # `artifacts/persistence_observations_2_to_3_prediction_2026-08-19.md`
+    # and matched exactly.
+    "family_c.py": ("adaptive_apex/scenarios/family_c.py", "scenarios/family_c.py", "08fc31594d79acb15634e1b83228d2d6007f276d2674a0772c10d4ded855a083", 28182),
     "family_c_rev.py": ("adaptive_apex/scenarios/family_c_rev.py", "scenarios/family_c_rev.py", "aeb19c67430b6846f92b35e35212f885179cad330ba377e8494645dabbfe8123", 14755),
     "family_d.py": ("adaptive_apex/scenarios/family_d.py", "scenarios/family_d.py", "2aa82b664ee943ead4538e23cac10cffd34504e987ec3a14ad17795f5264f896", 30482),
     "family_g.py": ("adaptive_apex/scenarios/family_g.py", "scenarios/family_g.py", "e51fdb9a873eb5440e7efff0493e72ba03565bc4ec406f1eef746263c9a2d8e8", 22338),

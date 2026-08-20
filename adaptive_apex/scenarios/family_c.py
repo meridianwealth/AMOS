@@ -31,7 +31,9 @@ DAILY_LOSS_PAUSE = 0.02
 DRAWDOWN_PAUSE = 0.08
 MAX_DEPLOYED = 0.60
 
-PERSISTENCE_OBSERVATIONS = 2      # AMOS §23
+# PERSISTENCE: 3 ruled 2026-08-19, superseding AMOS §23's 2. Literature
+# central tendency 3+; published band 2-5 at a daily/allocator horizon.
+PERSISTENCE_OBSERVATIONS = 3      # AMOS §23 states 2 — superseded
 LOW_CONFIDENCE = 0.60
 
 
