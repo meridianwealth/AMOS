@@ -1135,6 +1135,51 @@ reason:**
 > 2026-08-18 on §18 (replay and paper stand as separate evidence), REQ-008
 > (the tiers stay distinct) and the estate's own recurring objection to costs
 > applied to a number that never traded (`sizing.py:177`).
+>
+> **PROVISIONAL PROMOTE DOES NOT STAND — RULED BY HUSSAIN, 2026-08-19.** This
+> answers the question this block explicitly deferred above — *"whether
+> PROVISIONAL PROMOTE survives 425.4bps and a 62.5% win rate is a fresh
+> judgement on the corrected evidence, and it is not taken here"* — and it is
+> placed HERE, beside the strike, rather than in an entry of its own, because
+> this is where the question is posed. Anywhere else and a reader finds it open
+> in one place and settled in another.
+>
+> **IT REVERSES NO LIVE PROMOTION, AND THAT FRAMING IS THE POINT.** The
+> governing verdict was **ALREADY NOT PROMOTED** before this ruling was made:
+> §28 superseded §25's framing on 2026-08-05, and §34 recorded the final
+> verdict the same day. What this settles is §25's own WORDING, which the
+> strike above left standing and unresolved. The distinction is not cosmetic —
+> "reversed" would imply capital exposure was authorised on the struck figures
+> and later pulled back, and **none ever was**.
+>
+> **THE GROUND, RESTATED SO IT TRAVELS WITH THE RULING.** The recorded
+> 15,784.4 bps overstates the corrected 425.4 bps by **37.1×**, because **2702
+> of 2928 ISUS bars (92.3%)** carried a close outside their own day's high-low
+> range. **The signature is the fourteen identical 1144.1 bps TAKE_PROFIT
+> exits.** A real market cannot produce fourteen separate exits at the same
+> figure to one decimal place; fourteen identical numbers are a MECHANISM, not
+> a result. That uniformity sat in the table above from the day it was written
+> and was read past — which is the part worth carrying forward, because the
+> tell was in the record, not in the code.
+>
+> **REPLACED BY ANNOTATION. NO STATE IS INVENTED TO HOLD IT.** This record has
+> no strategy-verdict vocabulary to vacate into: `WITHDRAWN` exists only as
+> `RulingStatus.WITHDRAWN`, which is for RULINGS, and strategy verdicts here
+> are prose. Minting a strategy-verdict state for one use would create a second
+> vocabulary that nothing reads and nothing checks. So the estate's established
+> strike-and-append form is used instead, and **everything below in §25 that
+> asserts PROVISIONAL PROMOTE stands UNEDITED and is superseded by this
+> note** — both the verdict block immediately following and the closing line of
+> the 2026-08-05 addendum at the end of the section, which repeats it. A test
+> pins that both still read PROVISIONAL PROMOTE, on the same discipline as
+> `ruling_register.py:654-655`: a later tidy-up must not erase what was
+> superseded, because the superseded text is the only evidence the supersession
+> happened.
+>
+> **WHAT IS NOT TOUCHED.** The ENTRY SIGNAL is unaffected, as the strike above
+> already records: `breadth_thrust_v1.forecast()` reads
+> `features.daily.breadth_advance_pct` and cannot see ISUS's price on either
+> basis, so the entry dates stand. What does not survive is the PROMOTE.
 
 **Verdict: PROVISIONAL PROMOTE of the entry signal — explicitly NOT a
 promotion to deploy real capital on ISUS via this account, which this
@@ -1496,6 +1541,52 @@ reverses. S023's KC1–KC3 result (§28) prices against the ISUS schedule,
 not Kraken — untouched. `trend_breakout_v1`'s recorded MEASURED NULL
 
 > **MEASURED NULL RESULT — ANNOTATED 2026-08-13.** **`trend_breakout_v1`'s null IS SOURCED.** Commit `87724ee` (2026-05-22) carries the full verdict in its message: 255 candidate entries, +5.12 bps net, realization ~0.28, concluding *"retire v1, design v2 from a different premise."* It ran through the NON-FABRICATING research path — `run_calibration.py:361-362` fetches two genuinely separate series (1d and 4h JSONL), and `HistoricalFeatureBuilder.build` computes daily features from daily bars and 4H features from 4H bars, with no cross-assignment. The verdict was recorded as a COMMIT MESSAGE rather than a ledger entry, which is why a search of documents missed it: the earlier finding searched documents and not git history. **`mean_reversion_v2`'s nullity remains genuinely UNSOURCED** — no commit, no artifact, no numbers anywhere — and stands as PRE-DISCIPLINE HISTORY per the ruling of 2026-08-13, not struck because it may well be true and not relied upon because nothing can check it. **D-1 (ratified 2026-08-13)**: R-BV-1 is scoped BY ITS GROUND — invalidity attaches where the fabrication mechanism operated, both families computed from one series, not merely wherever a strategy read both. The calibration run is outside the ruling, so v1's null is **sourced AND VALID** and the v1 kill is well-supported. **D-3**: in the cost-impact argument this sentence belongs to, the `trend_breakout_v1` limb is valid and the `mean_reversion_v2` limb is unsourced — the argument rests on one sound limb and one that cannot be checked.
+>
+> **STRUCK 2026-08-19 — `87724ee`'s FIGURES ARE NOT REPRODUCIBLE UNDER R-TB-3.
+> THE RETIREMENT STANDS. ONLY REPRODUCIBILITY IS STRUCK.** The 255 candidate
+> entries, +5.12 bps net and ~0.28 realization cited above were measured
+> through `run_calibration.py` → `RealCalibrationBuilder` →
+> `HistoricalFeatureBuilder` — the very path this annotation vouches for —
+> whose daily slice admitted bars on `b.ts <= current_h4_bar.ts` against an
+> OPEN-stamped daily series. Measured at that call site and recorded there:
+> **6163 of 7395 decision moments — 83.3% — read a daily bar that had not yet
+> closed, reaching up to 20 HOURS ahead.**
+>
+> **THIS IS NOT THE DEFECT THE 2026-08-13 ANNOTATION CLEARED, AND THE TWO MUST
+> NOT BE CONFLATED.** That annotation cleared **R-BV-1** — the fabrication of
+> two bar families from ONE series — and it was CORRECT: the 1d and 4h series
+> are genuinely separate, D-1's scoping-by-ground stands exactly as written,
+> and nothing above is retracted. **R-TB-3 is a DIFFERENT defect**: two real
+> series, one of them read before it had closed. *"Sourced AND VALID"* was a
+> true finding about R-BV-1 and does not reach this.
+>
+> **THE BIAS RAN IN THE STRATEGY'S FAVOUR, SO THE NULL IS A STRONGER NULL.**
+> `trend_breakout_v1` gates entry on `features.daily.trend_up` and
+> `features.daily.adx_14` — a regime FILTER. Admitting an unclosed daily bar
+> lets that filter select on up to 20 hours of the day it is about to trade,
+> which for a long breakout is HELP, not noise. A strategy handed part of the
+> answer still returned +5.12 bps net at ~0.28 realization; correcting the bias
+> can only make that worse. **The v1 kill is better supported after this strike
+> than before it.** *(Provenance: this direction is an a-priori argument from
+> the mechanism — a filter selecting on partially-known outcomes — NOT a
+> re-measurement. `87724ee` has not been re-run. Re-running it is not required
+> for the retirement to stand; it would be required to state a FIGURE, which is
+> why no corrected figure is stated here.)*
+>
+> **WHAT IS STRUCK, EXACTLY.** The three figures may not be cited as
+> measurements of v1's edge, quoted into a later argument, or used as a
+> baseline. Everything else in this annotation — the sourcing, the commit, the
+> separateness of the two series, D-1, D-3 — is untouched, as is the retirement
+> itself.
+>
+> **`MULTIPLE_COMPARISONS_LEDGER` ENTRY 1 IS UNAFFECTED — VERIFIED, NOT
+> ASSUMED.** `kill_criteria.py:111-116` records the entry as the literal string
+> *"v1 — trend_breakout — killed"* and **carries no numbers at all**. It
+> records that a comparison was CONSUMED, not what the trial measured, and a
+> consumed comparison stays consumed whatever its figures turn out to be.
+> `comparisons_count()` returns `len(MULTIPLE_COMPARISONS_LEDGER) + 1` and
+> reads no figure, so k does not move and the tests pinning
+> `comparisons_count(True) == 5` are untouched.
 
 RESULT and `mean_reversion_v2` were already null; doubling cost only
 deepens a null, never revives it.
@@ -1573,6 +1664,52 @@ after the change: S023's KC1–KC3 pass (§28) prices against the ISUS
 schedule, not Kraken; `trend_breakout_v1`'s MEASURED NULL RESULT and
 
 > **MEASURED NULL RESULT — ANNOTATED 2026-08-13.** **`trend_breakout_v1`'s null IS SOURCED.** Commit `87724ee` (2026-05-22) carries the full verdict in its message: 255 candidate entries, +5.12 bps net, realization ~0.28, concluding *"retire v1, design v2 from a different premise."* It ran through the NON-FABRICATING research path — `run_calibration.py:361-362` fetches two genuinely separate series (1d and 4h JSONL), and `HistoricalFeatureBuilder.build` computes daily features from daily bars and 4H features from 4H bars, with no cross-assignment. The verdict was recorded as a COMMIT MESSAGE rather than a ledger entry, which is why a search of documents missed it: the earlier finding searched documents and not git history. **`mean_reversion_v2`'s nullity remains genuinely UNSOURCED** — no commit, no artifact, no numbers anywhere — and stands as PRE-DISCIPLINE HISTORY per the ruling of 2026-08-13, not struck because it may well be true and not relied upon because nothing can check it. **D-1 (ratified 2026-08-13)**: R-BV-1 is scoped BY ITS GROUND — invalidity attaches where the fabrication mechanism operated, both families computed from one series, not merely wherever a strategy read both. The calibration run is outside the ruling, so v1's null is **sourced AND VALID** and the v1 kill is well-supported. **D-3**: in the cost-impact argument this sentence belongs to, the `trend_breakout_v1` limb is valid and the `mean_reversion_v2` limb is unsourced — the argument rests on one sound limb and one that cannot be checked.
+>
+> **STRUCK 2026-08-19 — `87724ee`'s FIGURES ARE NOT REPRODUCIBLE UNDER R-TB-3.
+> THE RETIREMENT STANDS. ONLY REPRODUCIBILITY IS STRUCK.** The 255 candidate
+> entries, +5.12 bps net and ~0.28 realization cited above were measured
+> through `run_calibration.py` → `RealCalibrationBuilder` →
+> `HistoricalFeatureBuilder` — the very path this annotation vouches for —
+> whose daily slice admitted bars on `b.ts <= current_h4_bar.ts` against an
+> OPEN-stamped daily series. Measured at that call site and recorded there:
+> **6163 of 7395 decision moments — 83.3% — read a daily bar that had not yet
+> closed, reaching up to 20 HOURS ahead.**
+>
+> **THIS IS NOT THE DEFECT THE 2026-08-13 ANNOTATION CLEARED, AND THE TWO MUST
+> NOT BE CONFLATED.** That annotation cleared **R-BV-1** — the fabrication of
+> two bar families from ONE series — and it was CORRECT: the 1d and 4h series
+> are genuinely separate, D-1's scoping-by-ground stands exactly as written,
+> and nothing above is retracted. **R-TB-3 is a DIFFERENT defect**: two real
+> series, one of them read before it had closed. *"Sourced AND VALID"* was a
+> true finding about R-BV-1 and does not reach this.
+>
+> **THE BIAS RAN IN THE STRATEGY'S FAVOUR, SO THE NULL IS A STRONGER NULL.**
+> `trend_breakout_v1` gates entry on `features.daily.trend_up` and
+> `features.daily.adx_14` — a regime FILTER. Admitting an unclosed daily bar
+> lets that filter select on up to 20 hours of the day it is about to trade,
+> which for a long breakout is HELP, not noise. A strategy handed part of the
+> answer still returned +5.12 bps net at ~0.28 realization; correcting the bias
+> can only make that worse. **The v1 kill is better supported after this strike
+> than before it.** *(Provenance: this direction is an a-priori argument from
+> the mechanism — a filter selecting on partially-known outcomes — NOT a
+> re-measurement. `87724ee` has not been re-run. Re-running it is not required
+> for the retirement to stand; it would be required to state a FIGURE, which is
+> why no corrected figure is stated here.)*
+>
+> **WHAT IS STRUCK, EXACTLY.** The three figures may not be cited as
+> measurements of v1's edge, quoted into a later argument, or used as a
+> baseline. Everything else in this annotation — the sourcing, the commit, the
+> separateness of the two series, D-1, D-3 — is untouched, as is the retirement
+> itself.
+>
+> **`MULTIPLE_COMPARISONS_LEDGER` ENTRY 1 IS UNAFFECTED — VERIFIED, NOT
+> ASSUMED.** `kill_criteria.py:111-116` records the entry as the literal string
+> *"v1 — trend_breakout — killed"* and **carries no numbers at all**. It
+> records that a comparison was CONSUMED, not what the trial measured, and a
+> consumed comparison stays consumed whatever its figures turn out to be.
+> `comparisons_count()` returns `len(MULTIPLE_COMPARISONS_LEDGER) + 1` and
+> reads no figure, so k does not move and the tests pinning
+> `comparisons_count(True) == 5` are untouched.
 
 `mean_reversion_v2` were already null, and higher cost only deepens a
 null.

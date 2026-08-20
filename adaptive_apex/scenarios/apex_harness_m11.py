@@ -733,6 +733,72 @@ _H1_BLOCKED = {
     ),
 }
 
+# ══════════ DOMAIN C's regime rulings, recorded 2026-08-19 (Hussain)
+#
+# **A RECORDING ACT. NOTHING SCORES AND NO VERDICT MOVES.** Five decisions were
+# ratified; this table records the two that reclassify anything. `kind` stays
+# `NOT_REGISTRABLE` for both — R-COV-13's precedent, where the universe ten
+# moved ROUTE only and the coarse bucket was left alone precisely because
+# moving it would have changed counts without changing evidence.
+#
+# The other three rulings reclassify nothing and are recorded in the evidence
+# of the scenarios they govern rather than here:
+#
+#   * HYSTERESIS (C1-4) — C1-4 is already REMOVED under §46.3(b) on an ORACLE
+#     defect, which the regime ruling does not reach. A removed scenario stays
+#     removed.
+#   * LIQUIDITY AS A SEPARATE DIMENSION (C3-1..4) — already correctly routed
+#     `R3_MECHANISM_ABSENT` against `runtime.liquidity_regime:LiquidityRegime`.
+#     The ruling SPECIFIES WHAT TO BUILD; it reclassifies nothing until that
+#     symbol exists.
+#   * MIXED_OR_UNCERTAIN → HOLD (C4-4) — C4-4 keeps its disposition and its
+#     recorded `KnownDefect`. Touching its limb would mean editing byte-pinned
+#     `family_c_rev.py`.
+#
+# **WHERE THE RULING IDS ARE NOT.** They are not in
+# `governance/ruling_register.py`, and that is enforced rather than chosen:
+# `test_every_ruling_in_force_appears_in_the_ledger` requires a
+# MILESTONE_LEDGER entry before a ruling may be IN_FORCE, and
+# `test_the_register_does_not_claim_to_be_exhaustive` requires the ledger to
+# carry MORE ids than the register — a condition `PENDING_RECORD` cannot cure,
+# because it counts ids regardless of status. **The ledger addendum comes
+# first; the register cannot outrun it.** Recorded here so the sequencing is
+# visible rather than rediscovered.
+#: ONE condition clears both C1-1 and C1-3, so it is ONE STRING. A paraphrase
+#: per scenario would let a reader think there were two conditions — and the
+#: first draft of this act paraphrased it, which its own control caught.
+_C1_SCORED_DETECTOR = (
+    "A REGIME DETECTOR THAT HAS BEEN SCORED. Ruled 2026-08-19: a regime "
+    "change obliges an exposure change — CONSTANT RISK, VARIABLE SIZE, with "
+    "size scaling INVERSELY with regime volatility (normal in calm, reduced "
+    "in transition, significantly reduced in crisis). It is NOT a blanket cut "
+    "on any change. **ACTIVATION WAITS ON A SCORED DETECTOR**: "
+    "`runtime/regime_assess.PlaceholderEstimator` is 'not fitted, not "
+    "calibrated, not an HMM' by its own docstring, and wiring position size "
+    "to it would make sizing WORSE, not better — an unmeasured signal "
+    "converted into a capital decision.")
+
+_C1_BLOCKED = {
+    "C1-1": DeclineEvidence(
+        route=Route.BLOCKED,
+        unblocked_by=_C1_SCORED_DETECTOR,
+        note=("The ruling supplies the mechanism this scenario was declining "
+              "for the absence of, and the deferral text IS the unblocker: "
+              "what is missing is no longer 'what should Apex do' but a "
+              "detector whose output has been scored. Recorded, not built — "
+              "no sizing rule, no volatility bands and no thresholds are "
+              "chosen here."),
+    ),
+    "C1-3": DeclineEvidence(
+        route=Route.BLOCKED,
+        unblocked_by=_C1_SCORED_DETECTOR,
+        note=("Governed by the same 2026-08-19 ruling as C1-1, and carrying "
+              "the SAME unblocker object rather than a copy: one condition "
+              "clears both scenarios, and two wordings would let a reader "
+              "think there were two conditions to satisfy."),
+    ),
+}
+
 _K1_BLOCKED = {
     "K1-1": DeclineEvidence(
         route=Route.BLOCKED,
@@ -825,6 +891,13 @@ def classify(sid: str) -> Classification:
     if na is not None:
         return na
     fam = sid.split("-")[0]
+    # Domain C's per-scenario rulings sit BEFORE the family branch, because
+    # C1's decline is family-level and two of its four now have a narrower,
+    # ruled answer. **`kind` is unchanged** — only the route and the evidence
+    # move, so `not_registrable` still counts 12 and no verdict shifts.
+    if sid in _C1_BLOCKED:
+        return Classification("NOT_REGISTRABLE", _NOT_REGISTRABLE[fam],
+                              evidence=_C1_BLOCKED[sid])
     if fam in _NOT_REGISTRABLE:
         return Classification("NOT_REGISTRABLE", _NOT_REGISTRABLE[fam],
                               evidence=_NOT_REGISTRABLE_EVIDENCE[fam])

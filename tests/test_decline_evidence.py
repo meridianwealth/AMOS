@@ -415,13 +415,38 @@ def test_the_unclassified_backlog_only_falls():
     DEFERRED**, named rather than left to look like an oversight.
 
     *Provenance: derived from data — counted by importing `classify`,
-    2026-08-18.*"""
+    2026-08-18.*
+
+    **RE-PINNED 37 -> 35 on 2026-08-19** (Domain C's regime rulings). C1-1 and
+    C1-3 left by being CLASSIFIED, not scored: their route moves UNCLASSIFIED
+    -> BLOCKED with an `unblocked_by` naming a REGIME DETECTOR THAT HAS BEEN
+    SCORED. Same route as C5's move on 2026-08-14, and the docstring calls
+    that route illegitimate ONLY when the evidence is not filled in — so what
+    was filled in is stated here.
+
+    What was filled in: the ruling of 2026-08-19 supplies the mechanism these
+    two were declined for the absence of — constant risk, variable size, size
+    scaling inversely with regime volatility — and its own deferral clause
+    supplies the unblocker. `runtime/regime_assess.PlaceholderEstimator` is
+    "not fitted, not calibrated, not an HMM" by its own docstring, so a scored
+    detector is a real, checkable condition rather than a restatement of the
+    decline.
+
+    **C1-2 and C1-4 did NOT move, and that is the discriminating fact.** C1-2's
+    ruling (persistence 3, up from 2) is a change to byte-pinned `family_c.py`
+    and is a separate reference-side act; C1-4 is already REMOVED under
+    §46.3(b) on an ORACLE defect the regime ruling does not reach. A rule that
+    moved all four would have been reclassification by family, which is the
+    move this test exists to catch.
+
+    *Provenance: derived from data — counted by importing `classify`,
+    2026-08-19.*"""
     unclassified = [sid for sid, ev in _declines() if not ev.is_classified]
-    assert len(unclassified) <= 37, (
-        f"the unclassified backlog ROSE to {len(unclassified)} from 37. A "
+    assert len(unclassified) <= 35, (
+        f"the unclassified backlog ROSE to {len(unclassified)} from 35. A "
         "decline that once carried a route has lost it, or a new decline was "
         "added unclassified:\n  " + "\n  ".join(sorted(unclassified)))
-    if len(unclassified) < 37:
+    if len(unclassified) < 35:
         pytest.fail(
             f"the backlog fell to {len(unclassified)} — good, if each one was "
             "filled in rather than reclassified. Re-pin this test at the new "
