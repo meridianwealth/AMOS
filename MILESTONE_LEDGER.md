@@ -17733,3 +17733,359 @@ until something has failed it.**
   unreachable — only that no evaluation satisfies R-EST-15's conjunction today.
 
 Status: **M14 BLOCKED, unchanged** — coverage, ground truth, Sharia authority.
+
+---
+
+## Milestone 14 — addendum 81: the backtesting-honesty chain, Domain C's five rulings, and a test-design defect committed twice
+
+**Date:** 2026-08-19 · **Ratified by:** Hussain · **Suite:** 2148 → 2272
+passed, 5 skipped. Zero red at every commit boundary.
+
+**116 nominal, 52.73 effective — UNCHANGED by every act in this entry.**
+Nine acts, none of which scores a scenario. That is stated first because a
+stretch this long invites the assumption that something moved, and nothing did.
+
+---
+
+### I. THE BACKTESTING-HONESTY CHAIN — SIX ACTS
+
+The estate could run a backtest and could not say what the result was worth.
+These six acts do not make a result better; they make an untrustworthy one
+say so.
+
+**DETECTABILITY.** Every result object — `StrategyTesterReport`,
+`EquityCurveResult`, `KillCriteriaResult` — now reports what it could and
+could not have detected, **beside the verdict and never in place of it**
+(§46.9's own wording). `t_crit` is FIX4's **two-sided Bonferroni**; hypotheses
+are counted **NOMINAL** (S023's 45-point sizing sweep is **45, not 1**, per
+FIX4's own fallback *"conservative, and wrong in the safe direction"*);
+observations are **CLOSED TRADES**, because FIX4's power table is denominated
+in trades and a strategy in the market 10% of the time should not get credit
+for the 90% it sat out.
+
+**THE STOP CONDITION FIRED, AND THE DIAGNOSIS WAS THE FINDING.** The act
+required the inversion to reproduce M00's breakeven of Sharpe 0.557 at
+t_crit=1.645 on 8.79 years, and said to STOP if it did not. **It did not — and
+the inversion was correct.** All four of M00's recorded years-to-clear-zero
+figures reproduce exactly (67.7 / 30.1 / 10.8 / 4.2), as does FIX4's published
+**155 trades at d=0.20** (154.56). M00's own equation, `8.8 = (1.645/S)^2`,
+solves to **0.5545**; 0.557 implies a span of 8.722 years. **0.557 is M00's
+rounding of its own arithmetic**, and stopping would have discarded a
+four-ways-verified inversion to match it. Pinned by a test that records all
+three figures so nobody "fixes" the correct one.
+
+**THE DAILY-SLICE CONVERSION.** `RealCalibrationBuilder` admitted daily bars
+on `b.ts <= current_h4_bar.ts` against an OPEN-stamped daily series.
+**Measured: 6163 of 7395 decision moments — 83.3% — read a daily bar that had
+not closed, reaching up to 20 HOURS ahead.**
+
+**The 83.3% is arithmetic, not a property of this dataset**: five of every six
+4-hour bars sit inside an open daily bar, and 5/6 = 83.3%. Twenty hours rather
+than twenty-four because the decision moment is the h4 bar's CLOSE — the entry
+is taken at `current_h4_bar.close` — so the reach is `86400 - 14400*(j+1)` =
+20/16/12/8/4/0.
+
+**NOT A NEW RULE.** R-TB-3 was ratified 2026-08-14, is registered IN_FORCE,
+implemented in `series/alignment.py` and already enforced in
+`replay/aligned_series_replay.py`. **This was a ratified rule with an
+unconverted call site — R-002's shape** — so the fix CONSULTS the ratified
+implementation and restates none of its arithmetic. Both provenances became
+required keyword arguments with no default: `alignment.py` *"refuses to
+guess"* a timestamp convention, and a default would be that guess with a
+friendlier face.
+
+**CALIBRATIONROW'S THREE MOMENTS.** `information_anchor` (when the information
+was ACTUALLY AVAILABLE — not the bar stamp, which under open stamping differs
+by a whole interval), `entry_at`, and `resolved_at`. **All three stored, all
+three ABSOLUTE.** Resolution is stored rather than derived for a narrower
+reason than safety: deriving it needs a BAR INTERVAL and no interval exists
+anywhere on the row, so storing is not the safer option but the only one.
+
+`NOT_AN_OBSERVATION` is a **TYPE in `contracts/`**, not the
+`exit_reason="PREDICTION_ONLY"` literal it replaces — that occurred once,
+was read by nothing, and said the wrong kind of thing, since `exit_reason`
+names how an outcome ENDED while this says the row is not an outcome at all.
+
+**THE ALPHA MODEL WAS NOT TOUCHED, AND THAT SHAPED THE DESIGN.**
+`build_runtime_lookup_row`'s only caller is
+`alpha/empirical_bucket_forecast.py:41`. A prediction-time caller has no
+moments to give, so requiring them would have forced that edit and tripped the
+act's own stop condition. The signature is unchanged and the sentinel is
+supplied internally.
+
+**THE HYPOTHESIS REGISTRY.** §18's four mandatory fields —
+`effective_n_planned`, `detection_power`, `k_eff_at_registration`,
+`deflated_threshold` — had **ZERO occurrences in code**. The estate held the
+rule and not the instrument. Recorded at **EVALUATION grain**: a 45-point
+sweep writes 45 rows, because one row saying "swept 45" stores a summary and
+loses the ability to reconstruct either the candidate count or the cumulative
+`k_eff`.
+
+**THE TWO NULLS ARE OPPOSITE PROBLEMS, AND THE RECORD SAYS WHICH IS WHICH.**
+`deflated_threshold` is blocked on an UNRULED METHOD — that null **BLOCKS a
+claim** and is safe by construction. `detection_power` is blocked on an
+UNREGISTERED INPUT while FIX4 supplies the method in full — and because
+nothing classifies exploratory versus confirmatory, **every result carries
+confirmatory weight by omission, so that null PERMITS a claim.** A record that
+cannot tell them apart reproduces the defect it exists to expose.
+
+**Backfill is two reconstructable and THREE unknowable, not four.** SMA-50 on
+BTC reconstructs at 1 (*"Exactly one parameter … committed at 50. Frozen"*,
+*"not swept"*); S023's sweep at 45 (`MILESTONE_LEDGER.md:9907`). v1 is
+unknowable — its NULL is sourced at `87724ee` (255 entries) but 255 is an
+OBSERVATION count and the model carries four knobs with no sweep record; v2 is
+unsourced entirely; v3 has no parameterisation recorded. **Five entries were
+recorded rather than a sixth invented.**
+
+**THE HOLDOUT PARTITION.** §46.9's *"contiguous most-recent holdout of at
+least 25% of the span"*, taken literally and **reserved FIRST** — a
+walk-forward rolling across the whole span consumes it, so any fold structure
+lives inside the development side.
+
+**A THIN HOLDOUT IS REPORTED, NEVER RESIZED.** Researched: 3:1 is the standard
+in-sample/out-of-sample ratio, so 25% is the DEFAULT rather than a strict
+criterion; **adjusting a split rule because a result is thin is the documented
+overfitting mechanism the split exists to prevent**; and the literature's own
+answer to a one-trade window is that the strategy trades too rarely to
+validate this way, not that the window is wrong.
+
+**THE POWER GATE.** §18's **0.80** bar, reached by scaling `s_min` by
+**1.2686** — `s_min` alone marks the **62.4%** line, invariantly, being a
+fixed relation between the two-sided quantile and the one-sided critical value
+with no `n` in it. **SHIPS ACTIVE** (a gate that ships switched off tends to
+stay switched off), **NO GRANDFATHERING** (an exemption for the incumbent
+exempts precisely the thing least examined), **two-sided WITH Bonferroni** —
+two separate dials, where Bonferroni prices how many times you looked and
+two-sided is what lets the gate see the bad direction.
+
+**IT REFUSES UNDERPOWERED RETIREMENTS, NOT PROMOTIONS ONLY.** A test that
+could not have detected an edge, finding nothing, tells you nothing — *"it
+failed"* and *"we could not tell"* look identical in a record, and only one is
+evidence. Four of five ledger entries are kills, so this side bites more often.
+
+**IT REFUSES EVERYTHING THE ESTATE HAS, AND THAT IS REPORTED RATHER THAN TUNED
+AROUND.** S023 at 8 closed trades needs a per-trade Sharpe above **1.15** at
+k=45 — measured 1.463, several times FIX4's most generous column. All 56
+slotted scorecard candidates have zero events. **All three registered
+strategies declare no `claimed_edge` at all**, `trend_breakout_v1` included,
+which is the one currently active.
+
+**IT IS NOT WIRED, AND THE REASON IS A CONFLICT BETWEEN TWO RULINGS.**
+Ships-active and MOVED 0 cannot both hold through the decision path:
+`_pipeline_eval` builds a default `RuntimePipeline()` reaching ~37 scored
+scenarios, so wiring would halt every one at CONFIG. **MOVED 0 was the stop
+condition, so it won.** Wiring is owed as its own act — the one that also
+gives the strategies an edge to be judged on.
+
+---
+
+### II. THE FIVE DOMAIN C RULINGS
+
+Ratified 2026-08-19 by Hussain. **The ids below are MINTED BY THIS ENTRY.**
+The reclassification act cites the ruling by DATE and names no id, because
+`ruling_register.py` could not take them — see §III. Act two registers them.
+
+**R-RGM-1 — THE EXPOSURE OBLIGATION.** A regime change obliges an exposure
+change: **CONSTANT RISK, VARIABLE SIZE**, size scaling INVERSELY with regime
+volatility — normal in calm, reduced in transition, significantly reduced in
+crisis. **NOT a blanket cut on any change.** *Basis:* constant risk is the
+standard formulation and it is the volatility that varies, not the appetite.
+**ACTIVATION WAITS ON A SCORED DETECTOR** — `PlaceholderEstimator` is *"not
+fitted, not calibrated, not an HMM"* by its own docstring, and wiring position
+size to it would make sizing WORSE, not better. *Scope: C1-1, C1-3.*
+
+**R-RGM-2 — PERSISTENCE IS THREE, up from two.** *Basis:* the literature's
+central tendency is 3+ and the published band for a daily/allocator horizon is
+2–5, so two sat at the aggressive edge rather than inside it. Revisable on an
+OUT-OF-SAMPLE measurement of flip-and-revert frequency against whipsaw cost —
+**never on a result.** *Scope: C1-2. NOT IMPLEMENTED — `family_c.py` is
+byte-pinned; a reference-side act with predictions first.*
+
+**R-RGM-3 — HYSTERESIS REQUIRED**, entry and exit thresholds differing, width
+**DERIVED** from the 160 bps cost basis and signal volatility, never chosen.
+*Basis:* no-trade-zone portfolios are an optimality result under transaction
+costs, and banding dominates reducing rebalance frequency on the same cost
+budget. *Scope: C1-4 — **already REMOVED under §46.3(b), so this ruling
+reaches a removed scenario and RECLASSIFIES NOTHING.** Recorded because a
+ruling that goes unrecorded merely because its scenario left the register is
+one nobody can find when the mechanism is built.*
+
+**R-RGM-4 — LIQUIDITY IS A SEPARATE DECLARED DIMENSION, not a regime state.**
+*Basis, three independent grounds:* it does not track volatility empirically;
+it LEADS price structure rather than summarising it; and folding it in would
+spend §21.34's three-state cap on a quantity that is not a regime.
+**FAKE-ORDER DETECTION IS A NAMED FUTURE CONSUMER** — spoofing is a
+liquidity-QUALITY question with no expression as a regime label at all, which
+is why it is a dimension. Vocabulary is a fresh closed set to be **MEASURED,
+not named from convention**. *Scope: C3-1..4 — already correctly routed
+R3_MECHANISM_ABSENT against `runtime.liquidity_regime:LiquidityRegime`. **The
+ruling specifies what to build and moves C3's route not at all** until that
+symbol exists; it still does not import.*
+
+**R-RGM-5 — MIXED_OR_UNCERTAIN OBLIGES HOLD.** Keep positions, open nothing
+new, do not resize. *Basis:* the reason set is already ratified in §21, so
+this decides the RESPONSE rather than the vocabulary, and hold is the only
+response adding no new exposure on a call the system says it cannot resolve.
+*Scope: C4-4, which stays exactly as it is — IN_REGISTER, NOT_REGISTRABLE,
+carrying its recorded `KnownDefect`. Touching the limb would mean editing
+byte-pinned `family_c_rev.py`.*
+
+---
+
+### III. THE RECLASSIFICATION, THE RATCHET, AND WHY NO ID IS IN THE REGISTER
+
+**C1-1 and C1-3 move UNCLASSIFIED → BLOCKED**, carrying an `unblocked_by`
+naming a scored regime detector. **`kind` is untouched — route only**, on
+R-COV-13's precedent, so `not_registrable` still counts 12 and no verdict
+moves. Both carry the **same unblocker object**, not a copy: one condition
+clears both, and two wordings would let a reader think there were two
+conditions.
+
+**THE BACKLOG RATCHET FIRED: 37 → 35, re-pinned in the same commit with the
+evidence**, which is what the guard's own message instructs. It has two halves
+— an upper bound and a lower-bound trip — and both were moved.
+
+**C1-2 AND C1-4 DID NOT MOVE, AND THAT IS THE DISCRIMINATING FACT.** A rule
+that moved all four C1 scenarios would have been reclassification by family,
+which is exactly what that ratchet exists to catch. C1-2's ruling is a
+byte-pinned change; C1-4 is already removed.
+
+**FOUR OF THE TWELVE WERE ALREADY REMOVED** under §46.3(b) on 2026-08-14 —
+C1-4, C4-1, C4-2, C4-3 — on ORACLE-defect grounds the regime rulings do not
+reach. **C4-1's `cost_schedule_used` carries a provenance identifier and can
+never equal `"MOMENTUM"`: unreachable by construction, independent of every
+ruling in this entry.** `register_ids()` takes 184 to 180 excluding exactly
+those four.
+
+**WHY THE IDS ARE NOT YET REGISTERED.** The five were drafted into
+`ruling_register.py` and **two guards refused them**:
+`test_every_ruling_in_force_appears_in_the_ledger` requires a ledger entry
+before a ruling may be IN_FORCE, and `test_the_register_does_not_claim_to_be_
+exhaustive` requires the ledger to carry MORE ids than the register — **which
+`PENDING_RECORD` cannot cure, because it counts ids regardless of status.**
+The draft was reverted. **The ledger addendum comes first; the register cannot
+outrun it.** That sequencing is now recorded at the table in
+`apex_harness_m11.py` so it is not rediscovered.
+
+---
+
+### IV. THE RECORD REPAIRS
+
+**THE 179/180 QUESTION IS ANSWERED: THERE IS NO DISAGREEMENT.** §46.3 states
+**180 in 46 families** and carries the reason inline — *"RE-AMENDED the same
+day 179 → 180 under R-CER-7"*. Measured: stated (180, 46) == actual (180, 46),
+and the conformance check takes its **EQUALITY branch**. **179 is SUPERSEDED,
+not a typo and not a rival quantity**: the two differ only in the removal
+count, `184 − 5 = 179` against `184 − 4 = 180`. Nothing computational reads
+179; every survivor was prose or a historical record.
+
+**Eight stale locations corrected BY CONTENT, not by line number** — and that
+mattered: both tripwire citations had moved, one to a blank line and one into
+a loop body.
+
+**`ruling_register.py:654-655` DELIBERATELY UNTOUCHED.** It is an
+OPERATOR_VERBATIM record of what was said on 2026-08-13, when 179 was the live
+figure. **Editing it to match a later supersession would destroy the evidence
+that the supersession happened** — which is the register's whole purpose. A
+test now pins that some OPERATOR_VERBATIM ruling still reads 179 *and* the
+derived floor 81.36, so a well-meant tidy-up cannot erase it.
+
+**THE FALSE R-002 ALARM, AND WHY IT WAS FALSE.** `RemovalRegister`'s docstring
+said it *"starts EMPTY and is not wired to the live register"*. **That
+describes the CLASS's default construction, not the running system** — a bare
+`RemovalRegister()` does start empty, while the running system has exactly one
+populated instance: `register_ceremony.register_ids()` **IS**
+`RemovalRegister.in_register()`, populated at import. One store, one instance,
+one accessor. The sentence is now disambiguated rather than deleted, because
+the misreading is the thing worth preventing.
+
+Also corrected: `R-CER-6` (2026-08-13) and `R-REG-3` (2026-08-14) are both
+IN_FORCE, and the module claiming they were unratified had simply outlived the
+rulings that answered it.
+
+---
+
+### CEREMONY
+
+**116 verdicts compared verbatim at every act, across BOTH harnesses —
+`apex_harness_m11` (82) + `apex_harness` (34) = 116. MOVED: 0, every time.**
+
+Governance 1.0, sharia 1.0, determinism 1.0, class-1 breaches none.
+**Suite 2148 → 2272 passed, 5 skipped**, green at every commit boundary.
+Byte-pinned oracle files **0 changed**; fidelity 30 passed throughout.
+Reference clean at `7843eb5`, untouched by every act.
+
+Two guards fired mid-act and were obeyed rather than worked around: the
+**decline-staleness** guard on the arrival of `runtime/power_gate.py` — a
+sixteenth re-verification, scanning every classification for power, detection,
+significance, sample-size, statistical-confidence and deflation terms, finding
+**no decline rests on the absence of a power concept**, harvest NONE — and the
+**backlog ratchet** at §III.
+
+---
+
+### ARITHMETIC
+
+**Register 180 scenarios in 46 families.** Effective **81.82** at the
+**PLANNING** design effect **2.2000** (m = 4) — **not** the measured 3.9130.
+The estate pins the planning basis deliberately and `test_apex_gate.py` says
+so in terms; substituting the measured quantity would change the bar without a
+ruling.
+
+**Tolerance is FOUR unscorable. Two of the eight Domain C survivors must
+convert.**
+
+**Scored 116 nominal, 52.73 effective, floor 80, shortfall 27.27 — UNCHANGED
+by every act in this entry.** Nine acts, nothing scored, no verdict moved.
+
+**THE GATE STILL FAILS, AND BUILDING ALONE CANNOT REACH THE FLOOR** — 76.36
+effective at register 180, 78.18 at 184, because twelve NOT_REGISTRABLE
+scenarios (C1, C3, C4) are governance-blocked pending ARCH-06. Stated again
+because a stretch of nine green acts is exactly the condition under which a
+shortfall stops being read.
+
+---
+
+### THE PATTERN WORTH NAMING
+
+**A TEST-DESIGN DEFECT COMMITTED TWICE, RECORDED AS SUCH.** A control that
+scans a module's PROSE for a word the prose legitimately uses to describe an
+ABSENCE. In the holdout act it scanned for `embargo` and failed on the very
+sentence scoping the act correctly; in the power gate it scanned for
+`enabled`/`bypass` and failed on *"There is no `enabled` flag and no bypass
+argument"* — the line stating the guarantee. **Both are now API-surface checks:
+signatures and public names, never text.** One is a slip; twice is a shape,
+and it is written down as one.
+
+**And the state-not-invariant count stands at FIVE.** `SCENARIO_CHANGES == ()`;
+`declared_repairs` counting every change; `declared_repairs == 0`; the
+`37 + 10 + 16 + 73 == 136` tautology, which compares two literals and cannot
+fail whatever the system does; and — found by reading, not by a failure — an
+`assert … or True` written into this stretch's own Domain C control. All six
+share one property: **they pass loudest exactly when they are measuring
+least.**
+
+---
+
+### WHAT THIS ENTRY DOES NOT DO
+
+- **Does not register the five ruling ids.** Act two, and it must follow this
+  commit — the ordering is enforced by two guards, not by preference.
+- **Does not implement PERSISTENCE_OBSERVATIONS 2 → 3.** Byte-pinned; the
+  prediction is committed and the hand edit is outstanding.
+- **Does not wire the power gate.** See §I: ships-active and MOVED 0 conflict
+  through the decision path, and MOVED 0 was the stop condition.
+- **Does not build** the liquidity dimension, a hysteresis width, or a scored
+  regime detector. R-RGM-3 and R-RGM-4 specify; nothing here implements.
+- **Does not correct `MILESTONE_LEDGER.md:11424-11426`'s stale tripwire
+  citation**, which still cites `test_apex_gate.py:56` (`nominal_n == 176`)
+  where the file now asserts 180 and 81.82 — append-only, so a dated addendum
+  is the route, and it is owed.
+- **Does not correct `pause_state.py:70`'s stale line citation.** Owed, not
+  taken.
+- **Does not amend §51** for the persistence rule, the liquidity dimension or
+  the exposure obligation. **All three still have no ARCH-06 home**, and
+  recording a ruling is not the same act as giving it a section.
+- Does not move any verdict, in either harness.
+
+Status: **M14 BLOCKED, unchanged** — coverage, ground truth, Sharia authority.
