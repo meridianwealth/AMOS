@@ -2231,3 +2231,70 @@ but the failure is now specific rather than general:
   strongest untested candidate in the right corner — high hit rate AND
   concentrated per-event drift — and is BLOCKED ON DATA: the estate holds no
   earnings dates or estimates. EODHD is already wired for bars and actions.
+
+---
+
+## §34 — S023's breadth was survivorship-biased. Measured 2026-08-24: real, directional, and it did not move the signal.
+
+**The measurement, first.** Three breadth series over the same 2,922 days,
+differing only in which names are members on each date:
+
+| definition | mean ratio | Zweig thrusts 2015-2026 |
+|---|---|---|
+| current roster applied backwards (biased) | 0.5258 | 14 |
+| Wikipedia point-in-time | 0.5226 | 14 |
+| hanshof 2015 snapshot | 0.5220 | 15 |
+
+rho 0.9967 against the Wikipedia reconstruction, 0.9898 against hanshof.
+
+**The bias was real and it pointed the predicted way.** The biased series
+reads high by 0.32 percentage points against BOTH independent
+reconstructions. Names leave the index for underperforming, so a ratio
+computed over survivors is inflated. Direction confirmed, not assumed.
+
+**And it was far too small to matter.** The thrust count — the thing S023
+actually trades — is unchanged. Breadth is a ratio over ~490 names; the
+correction adds and removes a handful per date and they largely cancel.
+
+**The check on the reconstruction is that the two independent histories agree
+with each other more closely than either agrees with the biased build**:
+0.5226 and 0.5220, against 0.5258. Two differently-sourced membership
+histories converging is evidence the reconstruction works rather than merely
+runs.
+
+**So the PIT series is adopted because it is correct and free, NOT because it
+changed a verdict.** Under R3, where a build does not move the verdict, that
+is the finding — and the finding here is that S023's breadth signal was not
+inflated in any way that mattered. That is now measured, in both directions,
+rather than assumed in either.
+
+### What made the defect survivable, which is the more useful part
+
+The builder's README disclosed the bias honestly. Three things let it reach a
+scored result anyway:
+
+1. **The caveat lived only in prose.** The provenance sidecar — the artefact a
+   consumer actually reads — said nothing. It now carries the bias, the
+   measurement, and a `superseded_by`.
+2. **The tell reads as a quality signal.** *503 of 503 tickers succeeding,
+   zero failures.* A survivorship-free build of the same window fails on ~5 of
+   726, because delisted names genuinely stop reporting. **Zero failures was
+   the fingerprint of the defect, not assurance against it.**
+3. **A guard built to catch missing data was blocking the fix.** EODHD's
+   truncation check refuses a short series and cannot tell a page cap from an
+   acquisition — so it refused exactly the 233 departed names whose collection
+   removes the bias. `expect_delisting=True` now separates the two.
+
+**Also corrected: the reconstruction's own horizon.** Its first draft returned
+the log's oldest row, 1976-07-01, which would have let `members_on("1980")`
+answer confidently with something close to today's roster — the survivorship
+bias reappearing through the very property built to bound it. The horizon is
+measured from log density instead and computes to 2011-01-01. A second draft
+set the density threshold at 10 and admitted 2009 and 2010 on 13 and 11
+recorded changes against a real turnover of ~20-25 names a year; 15 is about
+two thirds of true turnover and is the threshold that stands.
+
+Full measurement, stated gaps and rename drift:
+`artifacts/breadth_survivorship_measurement_2026-08-24.md`.
+Pinned by `tests/test_index_membership.py` (23 tests). Suite 2,879 collected,
+2,873 passed, 6 skipped.

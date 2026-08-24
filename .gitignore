@@ -13,3 +13,9 @@ artifacts/paper_test/
 
 # Excel lock files, created whenever the scorecard workbook is open
 ~$*
+
+# Raw price cache for the survivorship-free breadth rebuild: 726 EODHD series,
+# ~42MB, re-fetchable by `scripts/rebuild_breadth_pit.py --fetch`. The DERIVED
+# series (`data/backtests/s023/sp500_breadth_daily_pit.csv`) and its sidecar
+# are tracked — those are the evidence. This is the scratch it was built from.
+artifacts/breadth_pit_cache/

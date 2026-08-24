@@ -446,7 +446,39 @@ def surface() -> tuple:
 #:     class-granular checks fired 10 times in 21; **the one module-granular
 #:     check fired 1 for 1.** That is the design lesson of the two days: ask
 #:     whether the CONCEPT arrived, not whether a guessed class name did.
-VERIFIED_ON = "2026-08-21"
+#: **24th re-verification, 2026-08-24 — two data adapters.**
+#: `data_vendors/fred_adapter.py`, `data_vendors/index_membership.py`.
+#: Harvest: **NIL, and the shape of the nil is the finding.**
+#:
+#: All 31 declines re-read, then cross-checked mechanically: every
+#: classification's reason scanned for the quantities these two modules
+#: actually supply — VIX, credit spread, macro, yield curve, breakeven, fed
+#: funds, and constituent / index member / survivorship / point-in-time /
+#: delisted. **Zero hits of 31**, and the reading agrees with the count.
+#:
+#:   * **NEITHER MODULE IS A RUNTIME MECHANISM.** Both are `data_vendors`
+#:     adapters: they fetch a series and refuse a bad one. No decline is
+#:     blocked on the absence of a series. The 31 divide into declines
+#:     blocked on a runtime concept Apex does not declare (C1, C4: regime;
+#:     C3: liquidity state) and declines blocked on an oracle limb that
+#:     needs an order or a position Apex never produces (A5-3, B3-1, G4-1,
+#:     G4-2, H3-1, H3-2, J1-1, J2-3, J3-2, K1-1). A CSV fetcher moves
+#:     neither.
+#:   * **WHAT DID CHANGE IS NOT A VERDICT.** C1 and C4 assert Apex declares
+#:     no market REGIME. A regime declaration needs an input to declare
+#:     from, and until 2026-08-24 no macro series reached Apex at all, so
+#:     that build was blocked on data nobody had. It is now blocked on a
+#:     build. That is a change in what stands between the scenario and a
+#:     score, and it is NOT a change in the score — recorded here so the
+#:     next reader does not have to rediscover it, and deliberately not
+#:     recorded as a harvest.
+#:   * **THE GUARD FIRED ON A DIRECTORY IT ALREADY WATCHED**, which is the
+#:     cheap case and worth noting as such: `data_vendors` entered the
+#:     surface on 2026-08-21, so these two arrived into a watched namespace
+#:     and were caught by module count rather than by anyone remembering.
+#:     The 2026-08-21 note records the expensive case — twelve modules
+#:     visible at once because the DIRECTORY was added.
+VERIFIED_ON = "2026-08-24"
 VERIFIED_SURFACE = (
     #: ═══════ `data_vendors/` ENTERS THE SURFACE, 2026-08-21 ═══════
     #: Twelve modules become visible at once because the DIRECTORY was added,
@@ -477,7 +509,9 @@ VERIFIED_SURFACE = (
     "data_vendors/default_registry.py",
     "data_vendors/eodhd_adapter.py",
     "data_vendors/exceptions.py",
+    "data_vendors/fred_adapter.py",          # arrived 2026-08-24, harvest NIL
     "data_vendors/http_client.py",
+    "data_vendors/index_membership.py",      # arrived 2026-08-24, harvest NIL
     "data_vendors/kraken_depth_adapter.py",
     "data_vendors/order_book.py",
     "data_vendors/pit_reconstructor.py",

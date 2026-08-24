@@ -145,7 +145,23 @@ class EodhdAdapter(MarketDataAdapter):
         return symbol if "." in symbol else f"{symbol}.{self._exchange_suffix}"
 
     def fetch_ohlcv(self, symbol: str, start: date, end: date,
-                    interval: str = "d") -> list[CanonicalBar]:
+                    interval: str = "d",
+                    expect_delisting: bool = False) -> list[CanonicalBar]:
+        """Daily bars. `expect_delisting` relaxes the truncation guard.
+
+        **DECLARED BY THE CALLER, NEVER INFERRED.** A security that left its
+        index mid-window legitimately has a short series, and the guard below
+        cannot tell that from a vendor page cap. Found 2026-08-22 while
+        assembling a survivorship-free universe: ACE, AGN, BHI, CBS and AET
+        all raised `TruncatedVendorDataError` for the correct reason — they
+        were acquired years before the window ended.
+
+        **The irony is the point.** A guard built to catch MISSING data was
+        refusing exactly the delisted names a survivorship-free build needs,
+        so the path of least resistance led back to a survivors-only
+        universe. Relaxing it silently would have removed the guard; making
+        the caller assert the delisting keeps it.
+        """
         self._check_verification_gate()
         code = self._symbol_code(symbol)
         payload = self._client.get(
@@ -187,7 +203,8 @@ class EodhdAdapter(MarketDataAdapter):
                 )
             )
 
-        self._check_truncation(symbol, start, end, bars)
+        if not expect_delisting:
+            self._check_truncation(symbol, start, end, bars)
         return bars
 
     def _check_truncation(

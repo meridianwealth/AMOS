@@ -19110,3 +19110,102 @@ all three buckets at once — the failure a coverage count alone would hide.
 
 Status: **M14 BLOCKED, unchanged** — coverage (63.18 of 80), ground truth,
 Sharia authority.
+
+---
+
+## Addendum 82 — the breadth series was survivorship-biased, the correction was measured, and it did not move the signal
+
+**Date:** 2026-08-24
+**Suite:** 2,879 collected, 2,873 passed, 6 skipped (2,856 collected before
+this act; the delta is 23 tests in `tests/test_index_membership.py`).
+
+### What was found
+
+`data/backtests/s023/sp500_breadth_daily.csv` computes advance/decline breadth
+over the CURRENT (2026) 503-name roster applied backwards across 2015-2026.
+**233 companies that were index members during the window are absent from it
+entirely.** The builder's README disclosed this; the provenance sidecar, which
+is what a consumer reads, did not.
+
+The prior conclusion — that point-in-time constituents were *"confirmed
+unavailable from both EODHD and IBKR"* — was true and the inference from it
+was not. No vendor sells us the history; the membership CHANGES are published,
+and roster-plus-change-log reconstructs any past date. That route was never
+tried.
+
+### What was built (R3)
+
+- **`adaptive_apex/data_vendors/index_membership.py`** — PIT S&P 500
+  membership from Wikipedia's roster and its 407-row dated change log.
+  **What it does that no check required:** it reports its own HORIZON and
+  refuses beyond it, rather than silently degrading into the bias it exists to
+  remove; it names departed tickers rather than counting them, because a
+  rebuild must FETCH them; and it carries the change log as data so a later
+  correction propagates.
+- **`eodhd_adapter.fetch_ohlcv(expect_delisting=True)`** — the truncation
+  guard could not distinguish a page cap from an acquisition, so a mechanism
+  built to catch missing data was blocking the collection that removes the
+  bias. Verified against known acquisition dates (AGN, BHI, CBS, AET, ANTM).
+- **`data/backtests/s023/sp500_breadth_daily_pit.csv`** — 2,922 rows,
+  membership 490-502 per date, sidecar carrying `RECONSTRUCTION_CAVEAT`,
+  `supersedes`, and the measurement.
+
+### The measurement
+
+| definition | mean ratio | Zweig thrusts |
+|---|---|---|
+| biased | 0.5258 | 14 |
+| Wikipedia PIT | 0.5226 | 14 |
+| hanshof 2015 | 0.5220 | 15 |
+
+rho 0.9967. **The bias is real and directional — the biased series reads high
+against both independent reconstructions, exactly as survivorship predicts —
+and it is too small to move the signal.** The PIT series is adopted because it
+is correct and free, not because it changed a verdict. Under R3 that is the
+finding, and it is recorded as one.
+
+### Two corrections made in the course of it
+
+1. **The horizon was wrong in the dangerous direction.** It returned the log's
+   oldest row (1976-07-01), which would let `members_on("1980")` answer with
+   something close to today's roster — the bias reappearing through the
+   property built to bound it. Now measured from log density: 2011-01-01. A
+   second draft used a density threshold of 10 and admitted 2009/2010 on 13
+   and 11 changes against ~20-25 real turnover a year; 15 stands.
+2. **`urllib.parse` was never imported** into `index_membership`, so the live
+   fetch path raised and the one caller had patched the module from outside
+   rather than fixing it. Import added, patch removed, pinned by a test.
+
+### Append-only discipline
+
+The biased CSV is **retained**, not overwritten. Its sidecar is amended in
+place to carry the bias, the measurement and a `superseded_by`. Overwriting it
+would leave the repo looking correct and destroy the evidence that it once was
+not — the same reasoning this rule states for the ledger.
+
+### Decline register — 24th re-verification
+
+`fred_adapter.py` and `index_membership.py` entering the surface fired
+`test_decline_staleness`. All 31 declines re-read and cross-checked
+mechanically against the quantities the two modules supply: **0 hits of 31.**
+Neither is a runtime mechanism. `VERIFIED_ON` advanced to 2026-08-24 with the
+nil harvest and its shape recorded.
+
+One status change that is not a verdict: C1/C4 assert Apex declares no market
+regime, and a regime declaration needs an input. That build was blocked on
+data nobody had; it is now blocked on a build.
+
+### Stated gaps
+
+Membership is reconstructed, not licensed. Rename drift unresolved (FISV→FI,
+BNY→BK, MRSH→MMC). Agreement with hanshof degrades going back — 97.2% in 2025,
+81.9% in 2015 — so both reconstructions are weakest where the window is
+oldest. hanshof is a fixed 2015 snapshot, a sanity check rather than a third
+measurement.
+
+Full detail: `artifacts/breadth_survivorship_measurement_2026-08-24.md`,
+`STRATEGY_HISTORY.md` §34.
+
+Status: **M14 BLOCKED, unchanged** — coverage (63.18 of 80), ground truth,
+Sharia authority. This act corrected a data defect and did not score a
+scenario.
