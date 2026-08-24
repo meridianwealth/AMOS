@@ -2661,3 +2661,88 @@ panel already wants them; the stack already holds what they read. That is one
 ruling each against a purchase decision that unblocks 14.
 
 Suite 2,893 collected, 2,887 passed, 6 skipped.
+
+---
+
+## §39 — Conviction becomes a hypothesis: the register, and the two things that would have made it lie
+
+**Ruled by Hussain, 2026-08-24:** every strategy in the library is tested in
+descending conviction order, and the whole exercise is recorded so conviction
+can be checked against outcome. Conviction stops being a filter that is
+trusted and becomes a claim that is measured.
+
+This dissolves the adjudication decision entirely. There is no slot/reject
+cut-off to set — **all 244 are in the order, rejects included** — and the
+ranking itself is now under test.
+
+`data/conviction_register.json` is registered on 2026-08-24, covering all 244,
+with the order, the outcome vocabulary and the statistic fixed BEFORE the
+outcomes. Rebuilding it is refused while the file exists: an order re-derived
+after outcomes are known can be made to fit them, which is the failure the
+register exists to prevent.
+
+### Two things that would have made the answer wrong
+
+**1. Seven outcomes were already known.** S076, S096, MAF04, S023, S207, S054
+and MAF05 were tested before the register existed, so they cannot test a
+prediction the register had not yet made. They are flagged
+`known_at_registration` and excluded from the statistic.
+
+**2. Testability is not independent of conviction — and the check fired
+immediately.**
+
+| | mean conviction |
+|---|---|
+| tested (5 scoreable) | **0.956** |
+| untested (237) | **0.482** |
+
+The seven tested are not a random seven: they are the ones that happened to
+carry a ruled instrument cell, and they sit almost entirely in the top band.
+Scoring a calibration on them would measure the top decile with no variance in
+the predictor. **This is the survivorship defect from the breadth series, one
+level up** — and the register reports the check beside any coefficient, or the
+coefficient is void.
+
+`NOT_TESTED` is therefore a first-class outcome carrying its reason; an entry
+constructed without one is refused. Current reasons: 107 `review` with no
+instrument cell, 81 panel REJECT, 46 slotted with no instrument cell, 3 queued.
+
+### Three things fixed in advance rather than chosen later
+
+- **`NOT_SCOREABLE` is not a failure.** S054 ran and could not be judged.
+  Scoring it as a KILL would punish a strategy for the window's shortness,
+  which is a fact about the data.
+- **Both conviction figures are kept.** The displayed figure is
+  family-normalised and sets the order per the ruling; the raw one rides along
+  so "which of the two predicted anything" stays answerable. Measured: they
+  correlate at **0.772**, and **none of the top 25 by displayed sits below the
+  raw median** — the normalisation is not distorting the head of the order.
+  *(An earlier note in this session implied it might be; measuring it showed
+  otherwise.)*
+- **No coefficient below 20 scoreable outcomes.** A Spearman on a handful
+  swings on one reclassification.
+
+### The ceiling is not 1.0, and reporting it as though it were would understate a good result
+
+Spearman against a BINARY outcome cannot reach unity — the outcome column is
+one block of KILL and one of PASS, all ties, so even a ranking that separates
+them perfectly tops out near **0.87** for a balanced split and lower as the
+split gets lopsided. `achievable_maximum()` computes the ceiling for the actual
+pass/kill counts and travels with the coefficient, so a result reads as a
+fraction of what was attainable rather than of an unreachable 1.0.
+
+*Found by a test asserting a perfect ranking scores 1.0, which failed at
+0.867. The test was wrong, not the code — and it is the one arithmetic trap in
+this design that would have made a strong ranking look mediocre.*
+
+### Current state
+
+244 registered · 1 PASS · 4 KILL · 1 NOT_SCOREABLE · 1 RETRACTED · 237
+NOT_TESTED · **0 counting toward the calibration** (all five scoreable
+outcomes predate the register). No coefficient is reported and none should be.
+
+Next in the ruled order: S024, S049, S053, S098, S120, S134, S136, S201, S210,
+S251 — all at conviction 1.00, and **nine of the ten are blocked only on an
+instrument cell.**
+
+Suite 2,912 collected, 2,906 passed, 6 skipped.
