@@ -85,7 +85,12 @@ from adaptive_apex.strategy_testing.kill_criteria import (  # noqa: E402
 
 DATA = REPO_ROOT / "data" / "backtests" / "s023"
 BREADTH_PIT = DATA / "sp500_breadth_daily_pit.csv"
-ISUS = DATA / "isus_daily.csv"
+#: **THE EXTENDED SERIES.** Same instrument and vendor, byte-identical over
+#: 2,928 overlapping bars; only the requested start moved, 2015 -> 2010. The
+#: breadth series now reaches the membership horizon at 2011, and pairing it
+#: with a price file that starts in 2015 would throw away four years of the
+#: signal for no reason but when the file was first pulled.
+ISUS = DATA / "isus_daily_from2010.csv"
 
 #: ISUS/IBKR, schedule v1 — **INTERIM and UNMEASURED, and that is the
 #: headline rather than a footnote.** One real fill exists (2026-08-05) at £77

@@ -158,8 +158,13 @@ def test_the_repo_and_the_library_disagree_about_what_has_been_tested():
     # a single-element list, so every honest run would have reddened this
     # test and invited a re-pin without a re-read. What matters is which
     # strategies are queued, not how many.
+    # **S054 JOINED 2026-08-24** — the first strategy scored on FRED macro
+    # data and the PIT universe, and it carries a DECLINE rather than a kill:
+    # 3 independent crisis episodes in 13.9 years against a floor of 5. The
+    # queue growing on a decline matters as much as on a kill; a strategy
+    # that could not be tested is a result the workbook needs.
     assert set(gaps["awaiting_import"]) == {"S023", "S076", "S096", "MAF04",
-                                            "S207", "MAF05"}
+                                            "S207", "MAF05", "S054"}
     # **MAF05 IS IN THE QUEUE CARRYING A RETRACTION, NOT A RESULT.** Its
     # first run executed S096's rule and produced byte-identical numbers for
     # two different strategies; `MAF05-RETRACTION-2026-08-21` supersedes it

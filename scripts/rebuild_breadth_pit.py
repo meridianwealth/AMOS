@@ -79,7 +79,20 @@ def membership():
     return im.load(_cached_opener)
 
 
-START, END = dt.date(2015, 1, 1), dt.date(2026, 8, 21)
+#: **THE WINDOW STARTS AT THE MEMBERSHIP HORIZON, NOT AT A ROUND NUMBER.**
+#: It ran from 2015 until 2026-08-24 for no reason beyond the ISUS file
+#: happening to start there, and that discarded four VIX>40 crisis episodes —
+#: including August 2011 — from every strategy conditioned on stress. The
+#: reconstruction reaches 2011-01-01 (`SP500Membership.horizon`), so the
+#: series does too. Prices start a year earlier so a 200-day moving average
+#: is defined on the horizon's first day rather than 200 days after it.
+#:
+#: The GFC stays out of reach and that is a real limit, not an oversight:
+#: Wikipedia's change log is too sparse before 2011 to reconstruct membership,
+#: so a breadth figure for 2008 would be today's roster applied backwards —
+#: the bias this whole file exists to remove.
+PRICE_START = dt.date(2010, 1, 1)
+START, END = dt.date(2011, 1, 1), dt.date(2026, 8, 21)
 XREF = REPO_ROOT / "artifacts" / "_xref_hanshof.json"
 
 
@@ -105,7 +118,7 @@ def universe(m):
     """Every ticker any definition ever needs: today's roster plus everything
     that left during the window. The departed names ARE the correction."""
     current = set(m._current)
-    gone = set(m.departures_between("2015-01-01", "2026-08-21"))
+    gone = set(m.departures_between(str(START), str(END)))
     return sorted(current | gone), current, gone
 
 
@@ -120,10 +133,20 @@ def fetch_all():
     for i, t in enumerate(tickers, 1):
         path = CACHE / f"{t.replace('.', '_')}.json"
         if path.exists():
-            ok += 1
-            continue
+            # **A CACHED SERIES THAT STARTS TOO LATE IS A CACHE MISS.** The
+            # window moved back to the membership horizon; a bare exists()
+            # check would keep serving the old short series and the extra
+            # years would silently never arrive.
+            try:
+                have = json.loads(path.read_text(encoding="utf-8"))
+            except Exception:
+                have = {}
+            if have and "__error__" not in have and min(have) <= str(
+                    PRICE_START + dt.timedelta(days=25)):
+                ok += 1
+                continue
         try:
-            bars = ad.fetch_ohlcv(t, START, END, expect_delisting=True)
+            bars = ad.fetch_ohlcv(t, PRICE_START, END, expect_delisting=True)
             path.write_text(json.dumps(
                 {str(b.date): b.adjusted_close for b in bars}), encoding="utf-8")
             if bars:
@@ -183,7 +206,7 @@ def compare():
     hanshof_2015 = set(xref["2015"][1])
 
     dates = sorted({d for s in prices.values() for d in s})
-    dates = [d for d in dates if "2015-01-01" <= d <= "2026-08-21"]
+    dates = [d for d in dates if str(START) <= d <= str(END)]
     print(f"trading days: {len(dates)}  {dates[0]} -> {dates[-1]}")
 
     series = {
@@ -232,7 +255,7 @@ def emit():
     prices = load_prices()
     m = membership()
     dates = sorted({d for s in prices.values() for d in s})
-    dates = [d for d in dates if "2015-01-01" <= d <= "2026-08-21"]
+    dates = [d for d in dates if str(START) <= d <= str(END)]
 
     rows = []
     for d, prev in zip(dates[1:], dates[:-1]):

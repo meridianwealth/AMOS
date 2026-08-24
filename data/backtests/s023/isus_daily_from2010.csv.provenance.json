@@ -1,0 +1,14 @@
+{
+  "schema_version": 2,
+  "series_id": "ISUS_IBKR_DAILY_FROM2010",
+  "bar_interval_seconds": 86400,
+  "timestamp_unit": "seconds",
+  "timestamp_convention": "close",
+  "interval_declared_by": "VENDOR_DOCUMENTED",
+  "symbol": "ISUS.LSE",
+  "venue": "ibkr",
+  "source": "EODHD end-of-day series for ISUS (iShares MSCI USA Islamic UCITS ETF), priced in GBX",
+  "notes": "EXTENDED WINDOW, 2026-08-24. Identical instrument and vendor to isus_daily.csv; only the requested start moved, from 2015-01-02 to 2010-01-01. The 2015 start was an accident of when the file was first pulled and it discarded four VIX>40 crisis episodes from every stress-conditioned strategy. Overlap with the prior file was checked bar-for-bar: 2928 common bars, worst relative difference 0.00e+00 \u2014 the same series, not a re-based one.\n\nUSABLE HISTORY IS BOUNDED BY MEMBERSHIP, NOT BY THIS FILE. Bars exist from 2008-01-22, but any strategy needing the S&P 500 PIT universe is capped at the reconstruction horizon of 2011-01-01. The GFC is in this price series and is NOT reachable for cross-sectional triggers.\n\nEODHD's end-of-day endpoint is documented as one bar per TRADING DAY, stamped with the session's date \u2014 a close-convention daily bar. The declaration is therefore independent of this file's spacing. Spacings are {1,2,3,4,5} days across weekends and holidays: whole multiples of the declared interval, which is exactly the shape the modal rule admits and an all-spacings-equal rule would refuse. Apex has no session calendar (see data_integrity._baseline_spacing, scenario family J1), so a missing Tuesday and a public holiday remain indistinguishable here \u2014 that gap is unchanged by this sidecar. R-TB-4 (2026-08-14): trusted_bars = 2927 of 2928 \u2014 THE FINAL BAR IS EXCLUDED, AND THE GROUND IS WEAKER HERE THAN FOR THE CRYPTO SERIES, WHICH IS WHY IT IS WRITTEN DOWN. The mtime method says in-progress: the file was written 2026-08-04 23:12Z, 48 minutes before the 2026-08-04 bar closes on a UTC-midnight grid. **BUT ISUS IS A SESSION-BOUND EQUITY ETF, NOT 24h CRYPTO**, so its daily bar closes at the London market close (~15:30Z), not at UTC midnight \u2014 and by that reading the bar was already complete when the file was written. APEX HAS NO SESSION CALENDAR (the J1 waiver, data_integrity._baseline_spacing), so THE METHOD CANNOT SETTLE IT EITHER WAY. The conservative reading is taken and stated: trusted_bars is a statement about what may be CONSUMED, not a metaphysical claim about the bar, and declining to consume a bar whose completeness cannot be established is the R-TB-1 posture (raise rather than guess) expressed as the only value this field can carry. COST OF THE CHOICE: nil in practice \u2014 S023 inner-joins ISUS against the breadth series, which ends 2026-08-03, so the 2026-08-04 bar was ALREADY dropped by the join. That was luck; it is now design.",
+  "trusted_bars": 3636,
+  "supersedes_window_of": "isus_daily.csv"
+}

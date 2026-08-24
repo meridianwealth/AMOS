@@ -19403,3 +19403,84 @@ runs disagree.
 
 Status: **M14 BLOCKED, unchanged** — coverage (63.18 of 80), ground truth,
 Sharia authority.
+
+---
+
+## Addendum 85 — S054 declined on evidence; the test window was four crises too short
+
+**Date:** 2026-08-24
+**Suite:** 2,893 collected, 2,887 passed, 6 skipped (unchanged count; one
+existing test re-pinned to admit S054 to the import queue).
+
+### S054 — DECLINE, not a kill
+
+First strategy scored on FRED macro data and the PIT universe. It does not
+fail; it **cannot be measured**. `≥2-of-3` crisis triggers fire on **3
+independent episodes in 13.9 years** — August 2011, March-April 2020, April
+2025 — against an a-priori floor of 5 declared in the runner.
+
+Three episodes cannot carry KC1-KC3: KC1 describes whichever crisis dominates,
+and KC3 removes the largest episode, deleting a third of the evidence by
+construction. Descriptive figures are recorded and labelled as such (3 trades,
+all profitable, worst +10.2%, against a benchmark that returned 481%).
+
+### T2 is unobtainable and was NOT substituted
+
+FRED's keyless endpoint returns 793 rows from 2023-08-25 for BAMLH0A0HYM2
+**whatever window is asked** — `cosd`/`coed` ignored for this series, while
+VIXCLS honours them and returns 7,732 rows to 1997. ICE BofA data appears
+licence-restricted on the public endpoint. The authenticated FRED API needs a
+free key.
+
+Substituting a different credit series would change the ruled strategy — the
+800bps threshold is calibrated to HY OAS and a Baa stand-in near 2% would never
+reach it. **Governance call, surfaced not taken.**
+
+**The hole is BOUNDED without the data.** T2 can only fire by pairing with T1
+or T3, so S054 never fires outside their union: **10 episodes**. Obtaining T2
+*might* therefore lift S054 over the floor. **This decline is reversible by a
+data decision**, which is why it is recorded as a decline and not a kill.
+
+### The window defect, which was general and not S054's
+
+Every stress-conditioned strategy ran from 2015 — an accident of when the ISUS
+file was first pulled — discarding **four VIX>40 episodes** including the GFC
+and August 2011.
+
+- Prices now start 2010; ISUS.LSE reaches 2008-01-22. Continuity verified
+  bar-for-bar against the existing file: 2,928 common bars, **worst relative
+  difference 0.00e+00.**
+- The window now starts at the **membership horizon (2011-01-01)** rather than
+  a round number, and the script says why in a comment at the constant.
+- Universe 744 -> **806**; breadth series 2,922 -> **3,926 rows**.
+- **The GFC stays unreachable and that is stated as a limit, not an
+  oversight**: the change log is too sparse before 2011, so 2008 breadth would
+  be today's roster applied backwards — the exact bias addenda 82/84 removed.
+
+**S023's kill re-run on the longer window and STANDS**: KC1 0.273 (was 0.182),
+9 closed trades over 15.6 years rather than 6 over 11, KC2 0.224, KC3 FAIL,
+KC4 p=1.0000.
+
+### New reusable series
+
+`%-of-PIT-universe-below-200-day-MA` — 3,932 days from 2011-01-03, median
+34.7%, range 3.2%-96.8%, computed over point-in-time membership. Trigger 3
+here; reusable by anything conditioning on market participation.
+
+### Two decisions outstanding, both surfaced
+
+1. **A free FRED API key** would likely unlock BAMLH0A0HYM2 and could move
+   S054 from 3 episodes toward its ceiling of 10. Registration is an operator
+   act.
+2. **EODHD Fundamentals Data Feed, GBP 59.99/month** — gates S099, S251, S193
+   (PEAD) and ~12 further library strategies, and supplies independent
+   point-in-time constituents back to 2012-04-04, retiring the sole dependence
+   on Wikipedia that addendum 84 showed to be fragile.
+
+Nine queued strategies still carry blank instrument cells and are blocked on a
+ruling, not on engineering: S098, S136, S137, S154, S166, S169, S193, S209,
+S210. **S209 and S210 are index-rebalance strategies and the PIT membership
+built this week is precisely their input.**
+
+Status: **M14 BLOCKED, unchanged** — coverage (63.18 of 80), ground truth,
+Sharia authority.

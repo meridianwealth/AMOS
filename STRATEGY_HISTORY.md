@@ -2490,3 +2490,93 @@ unchanged.**
 Pinned by five new tests in `tests/test_index_membership.py`, including the
 remove-only-rows assertion against the live page. Suite 2,893 collected,
 2,887 passed, 6 skipped.
+
+---
+
+## §37 — S054 DECLINED on evidence, not killed on performance: 3 crisis episodes in 13.9 years
+
+**Verdict: NOT SCOREABLE.** S054 is the first strategy tested on FRED macro
+data and the point-in-time universe, and it does not fail — it cannot be
+measured.
+
+### What fires, and how rarely
+
+| trigger | source | days | episodes |
+|---|---|---|---|
+| T1 VIX > 40 | FRED VIXCLS | 45 | 6 |
+| T2 HY OAS > 800bps | FRED BAMLH0A0HYM2 | **unavailable** | — |
+| T3 >80% of PIT universe below 200d MA | built in-house | 69 | 8 |
+| **≥2-of-3 FIRES** | | **32** | **3** |
+
+The three episodes: **2011-08-08→10-03** (euro crisis / US downgrade),
+**2020-03-09→04-21** (COVID), **2025-04-07→08** (tariff shock). Over 13.9
+years.
+
+**Three independent episodes cannot carry KC1–KC3.** KC1 would describe
+whichever crisis dominates; KC3 removes the largest episode and re-measures,
+which here deletes a third of the evidence by construction. The floor is
+declared a priori at five episodes and stated in the runner, because the
+threshold decides the outcome.
+
+### The missing trigger is bounded, not guessed
+
+FRED's keyless endpoint serves 793 rows from 2023-08-25 for BAMLH0A0HYM2
+**whatever window is requested** — `cosd` and `coed` are ignored for this
+series, while VIXCLS honours them and returns 7,732 rows to 1997. The ICE BofA
+family appears licence-restricted on the public graph endpoint; the
+authenticated FRED API needs a free key nobody has registered.
+
+**No substitute was made, and that is the point.** The 800bps threshold is
+calibrated to high-yield OAS; a Baa-spread stand-in sits near 2% and would
+never reach it, so swapping the series would silently change the ruled
+strategy. Hussain's Section G names BAMLH0A0HYM2 by ID.
+
+**What T2 could do is bounded WITHOUT the credit data.** T2 fires the rule only
+by pairing with T1 or T3, so S054 can never fire outside their union. That
+union is **10 episodes** — so obtaining T2 *might* lift S054 over the floor,
+and this decline is one a data decision can reverse. That distinguishes it
+sharply from a kill.
+
+### Descriptive only, and labelled as such in the record
+
+| hold | trades | ret/maxDD | total | worst trade |
+|---|---|---|---|---|
+| 21 | 3 | 3.75 | 42.9% | +10.2% |
+| 63 | 3 | 3.83 | 53.5% | +14.9% |
+| 126 | 3 | 11.12 | 90.0% | +18.8% |
+| 252 | 3 | 13.59 | 161.8% | +33.7% |
+| *buy-and-hold ISUS* | — | *19.67* | *481.4%* | — |
+
+**Every trade was profitable at every horizon** — worst +10.2%. That is
+suggestive and it is not evidence: three observations, all crisis entries,
+in a window whose benchmark returned 481%. Recorded so the hypothesis survives
+for retesting, explicitly not as a result.
+
+### The window was too short and nobody had noticed
+
+The stack ran from 2015 for no reason beyond when the ISUS file was first
+pulled, and that discarded **four VIX>40 crisis episodes** including the GFC
+and August 2011.
+
+- **Prices** now start 2010 (ISUS.LSE reaches 2008-01-22). Verified against the
+  existing file bar-for-bar: 2,928 common bars, **worst relative difference
+  0.00e+00** — the same series, not a re-based one.
+- **The window** now starts at the *membership horizon*, 2011-01-01, not at a
+  round number. The GFC stays out of reach and that is a real limit, honestly
+  bounded: Wikipedia's change log is too sparse before 2011, so a 2008 breadth
+  figure would be today's roster applied backwards — the bias the whole PIT
+  rebuild exists to remove.
+- Universe grew 744 → **806 tickers**; breadth series 2,922 → **3,926 rows**.
+
+**S023's kill was re-run on the longer window and stands**: KC1 0.273 (was
+0.182), **9 closed trades over 15.6 years** instead of 6 over 11, KC2 0.224,
+KC3 FAIL, KC4 p=1.0000. Better-supported, same verdict.
+
+### New derived series
+
+`%-of-PIT-universe-below-200-day-MA`, 3,932 days from 2011-01-03. Median
+34.7%, range 3.2%–96.8%. Built over point-in-time membership, so it does not
+inherit the survivorship defect of the current-roster build. It is trigger 3
+here and is reusable by any strategy conditioning on participation.
+
+Suite 2,893 collected, 2,887 passed, 6 skipped.
