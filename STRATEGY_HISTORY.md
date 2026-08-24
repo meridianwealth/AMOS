@@ -2580,3 +2580,84 @@ inherit the survivorship defect of the current-roster build. It is trigger 3
 here and is reusable by any strategy conditioning on participation.
 
 Suite 2,893 collected, 2,887 passed, 6 skipped.
+
+---
+
+## §38 — The 144 unassessed, triaged: the bottleneck is rulings, not data
+
+**The premise was wrong and measuring it was the point.** 244 strategies, 7
+tested, and the assumption was that data and vendor cost were the constraint.
+They are not. Of 244: **81 rejected, 19 in the assessed queue, and 144 never
+adjudicated or feasibility-assessed at all** — 107 at verdict `review`, 37
+slotted with no feasibility level.
+
+Worse, the 37 slotted ones were assessed against a stack that held no
+point-in-time membership, no survivorship-free breadth, no participation
+series and no macro data. Their assessments went stale in the direction that
+matters.
+
+### What actually stands in the way, across the 144
+
+| bucket | n | who unblocks it |
+|---|---|---|
+| **needs adjudication first** (`review`) | 84 | the panel — has not decided to pursue |
+| **needs an instrument ruling** (`slot`) | 25 | Hussain — one ruling each |
+| **read the spec** (classifier abstained) | 21 | a human read |
+| **blocked on a vendor** | 14 | a purchase |
+
+**Only 14 of 144 are blocked on data.** 109 are blocked on a decision nobody
+has made.
+
+### What the stack was MEASURED to hold, 2026-08-24
+
+Probed against the live subscription, not recalled — the S023 README's
+*"confirmed unavailable from EODHD"* is what recalling produces.
+
+| requirement | held | evidence |
+|---|---|---|
+| OHLCV | **yes** | 806 PIT tickers cached 2010-2026 |
+| BREADTH | **yes** | built this week: 3,926-row PIT series + participation |
+| MACRO | **partial** | FRED wired; BAMLH0A0HYM2 licence-restricted |
+| EVENTS | **partial** | `/div` and `/splits` REACHABLE (dividends carry declaration/record/payment dates to 2012); `/calendar/earnings` **403** |
+| SENTIMENT | **partial** | `/sentiments` REACHABLE — 2,181 daily rows/symbol from 2016-02-19; `/news` ignores `from`, so no headline history |
+| FUNDAMENTALS | no | 403 — plan limit, not data limit |
+| INSIDER | no | 403 |
+| INTRADAY | no | 403, EOD-only plan |
+
+**Two of these were surprises and both widen what is testable:** dividends and
+splits are available, and daily aggregate sentiment is available back to 2016.
+Neither had been established.
+
+### The shortlist is 25 and I do not trust 25 of it
+
+`library_data_requirements.py` validates at 89% against 19 human assessments,
+so ~11% error was expected. **Reading the 25 by hand found at least 8
+misclassified, all in the optimistic direction:**
+
+- **S009** analyst EPS revisions → needs estimates. No vendor identified;
+  Sharadar lacks them too.
+- **S084, S085** → need earnings dates. `/calendar/earnings` is 403.
+- **S117** guidance-raise events, **S028/S215** buyback announcement dates →
+  no source in the stack; `/div` and `/splits` do not carry them.
+- **S063** on-chain MVRV/NUPL, **S237** token-unlock calendars → separate
+  vendors entirely.
+
+And two err the other way: **S012 (TRIN)** and **S245 (up/down volume ratio)**
+are computable from EODHD, but the price cache stores only `adjusted_close`,
+so they need volume added to it — engineering, not a purchase.
+
+**So the honest shortlist is ~15, not 25**, and it is recorded as ~15. A clean
+list of 25 would have been the more impressive artefact and the less true one.
+
+*This is the same failure shape as everything else found this week: a
+plausible, well-formed output that nothing internal would flag. The classifier
+did not error; it matched "revision breadth" to BREADTH and "earnings gap" to
+OHLCV, and both readings look reasonable until someone reads the spec.*
+
+### The cheapest unblock in the library
+
+**25 strategies carry a `slot` verdict and need only an instrument cell.** The
+panel already wants them; the stack already holds what they read. That is one
+ruling each against a purchase decision that unblocks 14.
+
+Suite 2,893 collected, 2,887 passed, 6 skipped.
