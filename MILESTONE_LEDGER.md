@@ -19484,3 +19484,110 @@ built this week is precisely their input.**
 
 Status: **M14 BLOCKED, unchanged** — coverage (63.18 of 80), ground truth,
 Sharia authority.
+
+---
+
+## Addendum 86 — a fitted regime estimator, and the C1/C4 gap re-stated rather than closed
+
+**Date:** 2026-08-24
+**Suite:** 2,928 collected, 2,922 passed, 6 skipped (2,912 before; +16 tests).
+
+### What was built
+
+`runtime/regime_estimator.py` — a **fitted** single-asset regime estimator,
+drop-in for `PlaceholderEstimator` behind SVC-024. The placeholder said of
+itself: *"Not fitted, not calibrated, not an HMM... it exists so SVC-024 can
+emit a well-formed call while the estimation model is unruled."*
+
+**It closes the half-asserted FILTERED mark.** `RegimeAssess.assess` states
+the defect against itself — *"a model fitted on later data would produce a
+call stamped FILTERED where the mark is false, and `model_version` carries no
+knowledge time to check against"* — and addendum 62 found all four mechanisms
+existed in `parameter_store` with *"what is missing is the WIRING"*. The
+estimator now resolves a dated `ParameterSet` before it will estimate, so both
+of R-PS-1's conjuncts bind, and `model_version` carries the fit's knowledge
+time and span end.
+
+### Measured, out of sample
+
+Fitted on the first third of ISUS 2010-2026, then run forward over 2,424 bars
+it never saw:
+
+| | |
+|---|---|
+| agreement with the SMOOTHED label | **87.6%** |
+| majority-class baseline | **72.9%** |
+| lift | **+14.7pp** |
+| persistence | **96.4%** |
+
+**The baseline is reported beside the agreement and that is not decoration:** a
+single-state estimator scores whatever that state's base rate is, and 87.6%
+would read as skill without the 72.9% next to it.
+
+**Confidence is monotone but badly scaled.** At stated 0.3 and above, realised
+accuracy is ~100% — it says 0.5 and is right every time. Worst calibration gap
+0.66. **Under-confident, which is the safe direction:** an over-confident
+estimator sizes on false certainty, this one under-sizes. Recorded as a stated
+gap, not fixed.
+
+It also **under-calls the volatile states** — 356 declared against 656 in the
+target — which is where most of the residual disagreement sits.
+
+### How accuracy is measured at all
+
+A regime label has no ground truth, and scoring the estimator against the
+returns it conditions would be circular. §35 already reserved
+`information_set` ∈ {FILTERED, SMOOTHED} and nothing had ever produced a
+SMOOTHED one. `smoothed_labels` does — hindsight labelling — and exists ONLY
+as the target. `score_agreement` **refuses a target not marked SMOOTHED**,
+because scoring a filtered call against another filtered call measures two
+guesses agreeing and reads as accuracy.
+
+### The finding: the C1/C4 gap was misidentified (R3)
+
+**The decline text is false as written and has been since 2026-08-13.** It
+says *"Apex declares no market regime... `regime_declared`/`regime_confidence`
+exist only in the ported record schema."* `regime_assess.py` has produced both
+since 2026-08-13. **No guard caught it: module-arrival detection is
+structurally blind to a capability arriving inside a module already watched.**
+
+**C1 is still not scoreable, and the reason is now exact.** `c1_1_oracle`
+requires `regime_declared == "HIGH_VOLATILITY_DISLOCATION"` — a
+CROSS_ASSET_STATE, which R-VOC-4 (Hussain, 2026-08-14) rules emittable only by
+*"a model that reads cross-asset inputs"*. This estimator reads one
+instrument, so it may not emit it **by ruling, not by omission**.
+
+**So the gap is not "Apex declares no regime". It is "Apex has no CROSS-ASSET
+regime model"** — and that names something now buildable: VIX and the yield
+curve arrive through `fred_adapter`, breadth and participation through the PIT
+rebuild. Those inputs did not exist when these declines were written.
+
+Re-scoring C1/C4 is **owed, not done** — R3: re-scoring gates the stage, not
+the build.
+
+### Two ruled figures the build got wrong first, both caught by existing guards
+
+- **`MIN_BARS` was reasoned to 120 and R-EST-5 rules a floor of 250**
+  (Basel/FRTB-anchored). `ParameterSet` refused the fit. A number reasoned
+  from first principles where a ruling exists is not a second opinion; it is
+  the ruling not being read. Now `250 + LOOKBACK`, because the floor is on
+  bars CONSUMED and the first `LOOKBACK` bars produce no features.
+- **`rng_seed` was omitted** and the store refused: *"'there was no
+  randomness' is itself a claim — record it as seed 0."* Now 0, deliberately.
+
+### One defect fixed in the estimator, not in a test
+
+The direction tilt saturated and drove a state to probability **exactly
+zero** — the model asserting a state is impossible on twenty bars of one
+instrument, and `RegimeCall.margin`/`conviction` derive from the distribution,
+so a hard zero reports maximal certainty exactly where the model extrapolates
+hardest. Floored at 1e-3.
+
+### Recorded about the placeholder, not fixed
+
+`PlaceholderEstimator` emits `RISK_ON_TREND`/`RISK_OFF_TREND` — CROSS_ASSET
+states it passes validation on because they are in the vocabulary, and which
+contradict R-VOC-4's division. Changing what an existing estimator emits is a
+separate act with its own re-scoring.
+
+Status: **M14 BLOCKED, unchanged.**

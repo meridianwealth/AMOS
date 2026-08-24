@@ -478,6 +478,37 @@ def surface() -> tuple:
 #:     and were caught by module count rather than by anyone remembering.
 #:     The 2026-08-21 note records the expensive case — twelve modules
 #:     visible at once because the DIRECTORY was added.
+#: **25th re-verification, 2026-08-24 — the fitted regime estimator.**
+#: `runtime/regime_estimator.py`.
+#: Harvest: **NIL, and it RE-STATES the C1/C4 gap rather than closing it.**
+#:
+#:   * **THE C1/C4 DECLINE TEXT IS FALSE AS WRITTEN AND HAS BEEN SINCE
+#:     2026-08-13.** It says *"Apex declares no market regime...
+#:     `regime_declared`/`regime_confidence` exist only in the ported record
+#:     schema"*. `runtime/regime_assess.py` (SVC-024) has produced both since
+#:     2026-08-13, and a FITTED estimator behind it exists as of today. The
+#:     claim went stale eleven days ago and no guard caught it, because
+#:     `regime_assess.py` was already inside VERIFIED_SURFACE when it was
+#:     built — **module-arrival cannot detect a capability arriving inside a
+#:     module already watched.** That is a real limit of this guard, stated
+#:     here rather than left to be rediscovered.
+#:   * **C1 IS STILL NOT SCOREABLE, AND THE REASON IS NOW EXACT.**
+#:     `c1_1_oracle` requires `regime_declared == "HIGH_VOLATILITY_
+#:     DISLOCATION"`. That is a CROSS_ASSET_STATE, and R-VOC-4 (Hussain,
+#:     2026-08-14) rules those emittable only by *"a model that reads
+#:     cross-asset inputs"*. The new estimator reads ONE instrument's
+#:     returns, volatility and drawdown, so it may not emit it — by ruling,
+#:     not by omission.
+#:   * **SO THE GAP WAS MISIDENTIFIED, WHICH IS THE FINDING (R3).** It is not
+#:     "Apex declares no regime". It is "Apex has no CROSS-ASSET regime
+#:     model", which names something buildable: VIX and the yield curve reach
+#:     the estate through `fred_adapter`, breadth and participation through
+#:     the PIT rebuild, and cross-asset inputs were absent when these
+#:     declines were written. **That build is now possible and was not.**
+#:   * **RE-SCORING IS OWED, NOT DONE.** R3: re-scoring gates the STAGE, not
+#:     the build. C1/C4 must be re-scored against a cross-asset estimator
+#:     when one exists; today's build does not move their verdict and this
+#:     entry records that rather than implying progress.
 VERIFIED_ON = "2026-08-24"
 VERIFIED_SURFACE = (
     #: ═══════ `data_vendors/` ENTERS THE SURFACE, 2026-08-21 ═══════
@@ -619,6 +650,7 @@ VERIFIED_SURFACE = (
     "runtime/rebalance.py",
     "runtime/reconcile.py",
     "runtime/regime_assess.py",
+    "runtime/regime_estimator.py",   # arrived 2026-08-24, harvest NIL
     "runtime/regime_events.py",
     "runtime/regime_filter.py",
     "runtime/regime_parameters.py",
