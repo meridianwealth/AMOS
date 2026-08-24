@@ -131,9 +131,32 @@ def test_instrument_is_a_parameter_and_never_forbidden():
                         and isinstance(sub.value, ast.Call)):
                     mapped |= {k.arg for k in sub.value.keywords if k.arg}
     assert "instrument" not in mapped
-    assert len(mapped) == 44, (
-        f"the mapping now fills {len(mapped)} fields, not 44 — the audit's "
+    assert len(mapped) == 47, (
+        f"the mapping now fills {len(mapped)} fields, not 47 — the audit's "
         "figure has moved and the guard's reach with it")
+    # **RE-PINNED 46 -> 47 on 2026-08-21**: `depth_available_gbp`, declared on
+    # `Evaluation` since M11 and dead ever since. It gained a producer
+    # (`data_vendors/order_book.py` via `RuntimePipeline.book_observer`) and
+    # its mapping in the SAME act, on the rule this file's previous entry
+    # states.
+    assert "depth_available_gbp" in mapped, (
+        "the depth field is unmapped again — C3-2, C3-4 and G4-1's class-3 "
+        "limb all read it, and unmapped it returns the dataclass default "
+        "forever")
+    # **RE-PINNED 44 -> 46 on 2026-08-21**, with the evidence that moved it.
+    # `adaptive_proposal_id` and `adaptive_applied` were added to
+    # `PipelineResult` and mapped in the SAME act (D7, Act 3), which is what
+    # `test_mapping_completeness.py` demanded the moment the fields appeared —
+    # it failed with exactly these two names before this line changed.
+    #
+    # A RISE here is the honest direction: the guard measures the mapping's
+    # REACH, and two more fields reaching `Evaluation` is more surface
+    # covered, not less. A FALL would mean a field stopped being mapped and
+    # is the case worth reading twice.
+    assert {"adaptive_proposal_id", "adaptive_applied"} <= mapped, (
+        "the two D7 fields are no longer mapped — F7's oracles would read the "
+        "dataclass default forever, which is the vacuous pass this guard and "
+        "`test_mapping_completeness.py` both exist to catch")
 
 
 # ═══════════════════════════ the estate, after the deletion

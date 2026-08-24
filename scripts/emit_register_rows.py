@@ -203,6 +203,91 @@ def build_candidates(prior: dict, current: dict, rows: list) -> dict:
             # Engineering and Engineering cannot trade a second instrument.
             owner="Architecture"))
 
+    # --- case 5: BLOCKED ON A DATA SOURCE, raised one row each.
+    #
+    # **RULED 2026-08-20 (Hussain).** A BLOCKED scenario with a named unblocker
+    # is exactly what the register exists to show, and leaving these unraised
+    # hid three of the unscorable.
+    #
+    # **WHAT THEY WERE BEFORE THIS CASE EXISTED — measured, not assumed.**
+    # C3-2, C3-3 and C3-4 were reclassified from `R3_MECHANISM_ABSENT` to
+    # `BLOCKED` on 2026-08-19. Case 4 walks only `R3_MECHANISM_ABSENT`, so they
+    # left the `silent` list; case 3 selects by REGISTER MEMBERSHIP and they are
+    # not in the Milestone 8 register, so they did not arrive in its grouped
+    # row either. **They were neither raised nor silent — they were invisible**,
+    # which is a worse state than either and is the actual defect this case
+    # closes.
+    #
+    # **WHY THE SELECTOR IS THE UNBLOCKER ITSELF, BY IDENTITY.** Routing on
+    # BLOCKED alone would sweep in seven declines blocked on engineering work
+    # (an order path, a producer, a scored detector) — the same mistake case 3
+    # documents and refuses. Selecting on the two DATA-SOURCE anchors, held by
+    # the modules that own the facts and compared with `is`, picks exactly the
+    # scenarios blocked on data that does not arrive, cannot pick up an
+    # engineering-blocked one, and would correctly pick up a future scenario
+    # blocked on the same feed. Consulted, never copied — R-002's shape refused
+    # the same way case 3 refuses it.
+    #
+    # ═══ WHAT THIS MECHANISM DOES NOT SEE — RECORDED 2026-08-20, NOT ACTED ON
+    #
+    # **45 of the 62 declined scenarios carrying evidence are neither raised
+    # nor silent.** This function walks four routes — ARCH_GAP_RAISED, BLOCKED
+    # (register-gated in case 3, data-source-blocked here), R3_MECHANISM_ABSENT
+    # and SCENARIO_DEFECT — and **never touches UNCLASSIFIED at all**. Anything
+    # outside those routes is not examined, so it appears in no row and in no
+    # silent count: unaccounted for, which is a worse state than either.
+    #
+    # **Seven other BLOCKED declines are in exactly that state** — C1-1, C1-3,
+    # H1-4, J2-3, K1-1, RG2-1, RG2-2 — and **all seven carry unblockers**, so
+    # the rule the invariant test states ("an unblocker means a row") already
+    # reaches them. They are not raised here because they are blocked on
+    # ENGINEERING work, and widening the selector to catch them would have
+    # raised ten scenarios where three were ruled.
+    #
+    # **Whether those seven are raised is the same question that was ruled for
+    # C3 on 2026-08-20, and it is the operator's.** Recorded here rather than
+    # resolved, so the next reader meets the gap at the mechanism that has it
+    # instead of rediscovering it by measurement.
+    # ═══
+    from adaptive_apex.runtime.parameter_store import (
+        cross_asset_estimator_inputs_unblocker)
+    from adaptive_apex.runtime.spread_monitor import order_book_unblocker
+    from adaptive_apex.scenarios.register_ceremony import KNOWN_DEFECTS
+
+    data_source_unblockers = (order_book_unblocker(),
+                              cross_asset_estimator_inputs_unblocker())
+
+    for sid, ev in by_route.get(Route.BLOCKED, []):
+        if sid in register_gated:
+            continue  # case 3's grouped row already carries these ten.
+        if not any(ev.unblocked_by is u for u in data_source_unblockers):
+            continue  # blocked on engineering work, not on a data source.
+        why = (
+            "BLOCKED under §46.3 on a DATA SOURCE Apex does not receive. Not "
+            "an engineering gap: no amount of code derives the missing input "
+            "from what arrives, so a detector written today would observe "
+            "nothing and the scenario would pass VACUOUSLY — which is why the "
+            "decline is recorded against the input rather than against a "
+            "missing symbol. The condition is named below and is "
+            "machine-checkable.")
+        if sid in KNOWN_DEFECTS:
+            defect = KNOWN_DEFECTS[sid]
+            why += (
+                f" **A KnownDefect is recorded against one limb** (§46.3"
+                f"({defect.ground.value}), {defect.recorded_on}): "
+                f"`{defect.defect_quoted}`. The scenario is RETAINED and its "
+                "other limb continues to grade; failures on the defective limb "
+                "are expected rather than informative.")
+        # **EXPLICIT ARCHITECTURE OWNER, RULED 2026-08-20 (Hussain).** BLOCKED
+        # derives Engineering, and Engineering cannot act on either of these:
+        # an order-book feed is a procurement decision and a non-crypto
+        # estimator input is a governance one. Same shape as the M8 row's
+        # override under R-COV-13 ruling 3, and for the reason `_row`'s own
+        # docstring gives — deriving the owner "would have silently transferred
+        # ten scenarios to a team with no means to act on them."
+        candidates.append(_row(Route.BLOCKED, [sid], ev, why,
+                               owner="Architecture"))
+
     # --- case 4: a build landed and the scenario still does not score. R3:
     # *"Where a build does not move the verdict, that is the finding."*
     for sid, ev in by_route.get(Route.R3_MECHANISM_ABSENT, []):
@@ -330,6 +415,12 @@ def _row(route, scenario_ids, ev, why: str, *, owner: str = None) -> dict:
             bits.append(f"Branch: `{ev.oracle_branch}`.")
         if ev.absent_symbol:
             bits.append(f"Absent symbol: `{ev.absent_symbol}`.")
+        # **Added 2026-08-20.** A BLOCKED row that does not state its own
+        # unblocking condition is a row nobody can act on or retire. No row
+        # emitted before this date carried an `unblocked_by` — checked, not
+        # assumed — so no existing `evidence_key` changes.
+        if ev.unblocked_by:
+            bits.append(f"Unblocked by: {ev.unblocked_by}")
         if ev.sections_searched:
             bits.append("Sections searched: " + "; ".join(
                 f"§{s} ({f})" for s, f in ev.sections_searched) + ".")
@@ -339,6 +430,11 @@ def _row(route, scenario_ids, ev, why: str, *, owner: str = None) -> dict:
         "route": route.value,
         "scenario_ids": scenario_ids,
         "owner": derived if owner is None else owner,
+        # **THE OBJECT, not a copy of its text.** `body` concatenates strings
+        # and destroys identity; a caller that must prove the row consulted the
+        # owning module rather than pasting its wording needs the object
+        # itself. Deliberately outside `body`, so it is not hashed into `key`.
+        "unblocked_by": ev.unblocked_by if ev is not None else None,
         "body": body,
         "blocks": f"Stage 1 scenario coverage; {len(scenario_ids)} of 176 unscored",
         "status": PROPOSED_STATUS,

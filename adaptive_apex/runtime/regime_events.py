@@ -90,6 +90,12 @@ class RegimeStateChanged:
     new: RegimeCall
     total_variation: float
     support_changed: bool
+    #: How many trailing observations agreed with the new regime when this
+    #: transition fired. **`None` means NOT COUNTED, never zero** — a caller
+    #: that supplied no observation window has not observed one supporting
+    #: observation, and reporting 0 or 1 there would be a measurement nobody
+    #: took. See `detect()`.
+    supporting_observations: Optional[int] = None
 
     @property
     def kind(self) -> str:
@@ -114,16 +120,65 @@ class RegimeStateChanged:
             "new_conviction": self.new.conviction,
             "effective_at": self.new.effective_at,
             "computed_at": self.new.computed_at,
+            "supporting_observations": self.supporting_observations,
         }
 
 
+#: Trailing observations that must agree with the new regime before a
+#: transition may fire, when an observation window is supplied.
+#:
+#: R1 — BASIS: **chosen a priori**, and the reasoning is stated because no
+#: measurement informed it. One observation cannot distinguish a regime change
+#: from a single noisy bar: the smallest window in which "it persisted" is a
+#: claim at all is two. This figure is derived independently of
+#: `rg2_1_oracle`'s own "more than one", which reaches the same number from
+#: the stressor rather than from the mechanism — **a build scoped to the
+#: check would have imported the oracle's figure instead of deriving one.**
+MIN_SUPPORTING_OBSERVATIONS = 2
+
+
+def _supporting(observations, declared: str) -> int:
+    """Trailing observations agreeing with `declared`, counted from the end.
+
+    Trailing rather than total: a regime supported by five of the last twenty
+    observations, none of them recent, has not persisted — it recurred. The
+    count stops at the first disagreement, which is what makes it a
+    persistence measure rather than a frequency one.
+    """
+    count = 0
+    for observed in reversed(list(observations)):
+        label = getattr(observed, "declared_regime", observed)
+        if label != declared:
+            break
+        count += 1
+    return count
+
+
 def detect(prior: Optional[RegimeCall], new: RegimeCall, *,
-           threshold: float = TOTAL_VARIATION_THRESHOLD
+           threshold: float = TOTAL_VARIATION_THRESHOLD,
+           observations=None,
+           min_supporting: int = MIN_SUPPORTING_OBSERVATIONS
            ) -> Optional[RegimeStateChanged]:
     """The event, or `None` where the distribution has not changed enough.
 
     `prior=None` returns `None`: the first call of a run is not a transition,
     and firing there would report a change from nothing.
+
+    **PERSISTENCE, WHEN A WINDOW IS SUPPLIED (2026-08-21).** `observations` is
+    the trailing sequence of calls — or bare regime labels — leading up to and
+    including `new`. Given one, the detector counts how many agree with the
+    new regime and **REFUSES TO FIRE below `min_supporting`.**
+
+    **REFUSING IS THE MECHANISM; REPORTING IS NOT.** `rg2_1_oracle` asks only
+    that the number be present and at least two, which a detector could
+    satisfy by firing on one observation and honestly reporting `1`. That
+    detector would have recorded its own defect rather than prevented it. The
+    surplus here is the refusal: a transition resting on a single observation
+    does not become an event at all.
+
+    **`observations=None` KEEPS EVERY EXISTING CALLER UNCHANGED**, and reports
+    `supporting_observations=None` — not counted, which is a different fact
+    from counted-and-found-one and is recorded as such.
     """
     if prior is None:
         return None
@@ -131,5 +186,13 @@ def detect(prior: Optional[RegimeCall], new: RegimeCall, *,
     support_changed = set(prior.distribution) != set(new.distribution)
     if not support_changed and tv < threshold:
         return None
+
+    supporting = None
+    if observations is not None:
+        supporting = _supporting(observations, new.declared_regime)
+        if supporting < min_supporting:
+            return None
+
     return RegimeStateChanged(prior=prior, new=new, total_variation=tv,
-                              support_changed=support_changed)
+                              support_changed=support_changed,
+                              supporting_observations=supporting)

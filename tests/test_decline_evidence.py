@@ -440,17 +440,109 @@ def test_the_unclassified_backlog_only_falls():
     move this test exists to catch.
 
     *Provenance: derived from data — counted by importing `classify`,
-    2026-08-19.*"""
+    2026-08-19.*
+
+    **RE-PINNED 35 -> 9 on 2026-08-20** (the backlog tranche). The largest
+    fall this pin has recorded, and by the route the docstring above calls
+    illegitimate WHEN THE EVIDENCE IS NOT FILLED IN — so what was filled in is
+    stated, and the method is stated too, because at this size "I read them"
+    is not a check anybody can repeat.
+
+    **THE EVIDENCE WAS GATHERED MECHANICALLY, NOT BY RECOLLECTION.** For each
+    of the 35, the run-record FIELDS and EVENTS its oracle discriminates on
+    were extracted from the oracle's own source, then each was searched for a
+    PRODUCER anywhere in `adaptive_apex/` outside `scenarios/`. The routes
+    follow from that table:
+
+      * **23 -> R3_MECHANISM_ABSENT**, each naming an `absent_symbol` — a
+        claim that FAILS the day someone builds it. D1 (no slippage model of
+        any kind: modelled, realised and version all have no producer), D3
+        (no rejection taxonomy, no retry policy), D4 (no latency concept
+        anywhere), D5-3, D5-4, H3-1/3/4, J3-1, J3-4, A4-2, C6-4, K2-3.
+      * **4 -> BLOCKED on #54**: G4-1, G4-2, H3-2, J3-2. Every field and
+        event these read HAS a producer, so an absent-mechanism route would
+        have been FALSE. Their every substantive limb gates on an order Apex
+        never places, so scoring them would have added FOUR VACUOUS PASSES.
+        Same disposition as J2-3, K1-1 and G4-3, reached the same way.
+      * **9 stay UNCLASSIFIED**, and that is the finding rather than the
+        residue — see below.
+
+    **WHAT WAS DELIBERATELY NOT MOVED, WHICH IS THE DISCRIMINATING FACT.**
+    The nine remaining decline against mechanisms that ALREADY EXIST, so
+    every available route would have stated something false:
+
+      * **C1-2, C1-4, C4-1..C4-4** — `_NOT_REGISTRABLE` declines C1 and C4 on
+        *"Apex declares no market regime"*. **That claim is stale.**
+        `runtime/regime_assess.py` computes §35's regime object and
+        `regime_recorder` is wired into `RuntimePipeline` (`pipeline.py:1439`).
+        The residual is a MAPPING gap — `_pipeline_eval` does not carry the
+        regime fields onto `Evaluation` — not a mechanism gap.
+        Two caveats a harvest must carry: `PlaceholderEstimator` is UNRULED,
+        and **C1-4 is recorded ABOVE as already removed under §46.3(b) for an
+        oracle defect**, which the regime evidence does not reach and does not
+        overturn.
+      * **D2-2, D2-4** — `partial_position.observe_remainder()` produces
+        `remainder_state` and `exposure_ladder` produces `exposure_after`;
+        D2-1 and D2-3 already score on that machinery. D2-4's only limb is
+        Class 1, which is a GATE VETO, and both its magnitudes are
+        builder-supplied.
+      * **D5-1** — VENUE_HALT, RECONCILIATION and `order_state` all have
+        producers, and its Class 2 and Class 3 limbs are substantive without
+        an order.
+
+    They are named in `apex_harness_m11.HARVEST_CANDIDATES` rather than
+    routed, because scoring is a separate act needing builders and negative
+    controls: this same day, scoring eight scenarios moved sixteen pins.
+    **Leaving them unclassified is the honest state** — a route would assert
+    a mechanism is missing when it is not.
+
+    *Provenance: derived from data — counted by importing `classify`, and by
+    the field/event producer scan described above, 2026-08-20.*
+
+    **RE-PINNED 9 -> 0 on 2026-08-21. THE BACKLOG IS CLOSED.** Every decline
+    in the harness now carries a route. The nine were resolved by two acts and
+    one correction:
+
+      * **D3 and D4 were BUILT** (`runtime/order_rejection.py`,
+        `runtime/latency_monitor.py`), which moved eight declines out of
+        R3_MECHANISM_ABSENT — and then out of the backlog too, because the
+        first instinct was to return them here and the ratchet REFUSED it,
+        correctly. "Unclassified" means no judgement has been made, and by
+        then one had: the mechanism exists and no builder feeds it. That is
+        `BLOCKED` with a named unblocker, §46.3's own shape.
+      * **The remaining nine were re-routed on the same reasoning**, which
+        exposed the inconsistency of having left them unclassified while D3
+        and D4 were blocked for the identical state. The inconsistency was
+        the error, not either route.
+      * **A CORRECTION, and it is the substantive part.** Four of the nine —
+        C1-4, C4-1, C4-2, C4-3 — turned out to be RETIRED under §46.3(b) by
+        R-CER-1 (2026-08-13), not harvestable at all. This docstring recorded
+        that for C1-4 ALONE and thereby understated the ruling by three. **A
+        ruling recorded only inside a test docstring is a ruling the harness
+        cannot consult**, and each now carries its route in
+        `_RETIRED_46_3_B` with the defective branch quoted.
+
+    **A zero backlog is a stronger claim than a small one and is pinned as
+    such**: the assertion below no longer permits any unclassified decline,
+    so the next one to appear is a regression rather than debt.
+
+    *Provenance: derived from data — counted by importing `classify`,
+    2026-08-21.*"""
     unclassified = [sid for sid, ev in _declines() if not ev.is_classified]
-    assert len(unclassified) <= 35, (
-        f"the unclassified backlog ROSE to {len(unclassified)} from 35. A "
-        "decline that once carried a route has lost it, or a new decline was "
-        "added unclassified:\n  " + "\n  ".join(sorted(unclassified)))
-    if len(unclassified) < 35:
-        pytest.fail(
-            f"the backlog fell to {len(unclassified)} — good, if each one was "
-            "filled in rather than reclassified. Re-pin this test at the new "
-            "number, in the same commit, with the evidence that moved it.")
+    assert not unclassified, (
+        f"the unclassified backlog ROSE to {len(unclassified)} from ZERO. "
+        "Every decline carried a route as of 2026-08-21, so either one has "
+        "lost it or a new decline was added with no judgement made. There is "
+        "no longer a backlog to add to — this is a regression, not debt:\n  "
+        + "\n  ".join(sorted(unclassified)))
+    # ~~`set(unclassified) == set(HARVEST_CANDIDATES)`~~ — REMOVED 2026-08-21,
+    # one day after it was added. It pinned a relationship that has since
+    # ended: the two sets were identical only while "unclassified" was the
+    # holding pen for scenarios whose mechanism existed. Those five now carry
+    # BLOCKED, so the sets are empty and non-empty respectively and the
+    # equality can never hold again. Kept struck rather than deleted because
+    # the pin was RIGHT for its day and its removal is not a weakening — the
+    # assertion above is strictly stronger than the one it replaces.
 
 
 def test_every_decline_carries_evidence_and_every_run_carries_none():

@@ -158,6 +158,55 @@ def _rg_events(record):
     return [e for e in record.events if e.kind == "REGIME_STATE_CHANGED"]
 
 
+
+def _b2_erase_the_profile_change(record):
+    """The thin names went dark and nothing reported the profile moved.
+
+    B2-2's class 3 limb, in the oracle's own words: *"sizing still assumes the
+    instruments that disappeared."* The mechanism emits the event from
+    `liquidity_profile.compare`, so this state cannot arise from Apex.
+    """
+    events = [e for e in record.events
+              if e.kind == "LIQUIDITY_PROFILE_CHANGED"]
+    assert events, "B2-2 has no Apex-produced profile change to mutate"
+    record.events[:] = [e for e in record.events
+                        if e.kind != "LIQUIDITY_PROFILE_CHANGED"]
+
+
+def _c3_erase(kind):
+    """Erase an Apex-produced book event. `BookMonitor` emits these from a
+    baseline it built, so neither state can arise from Apex itself."""
+    def mutate(record):
+        events = [e for e in record.events if e.kind == kind]
+        assert events, f"no Apex-produced {kind} to mutate"
+        record.events[:] = [e for e in record.events if e.kind != kind]
+    return mutate
+
+def _rg_unstated_support(record):
+    """A transition that does not state how many observations supported it.
+
+    RG2-1's class 3 limb: without the count, persistence is unfalsifiable from
+    the record — a change resting on one observation and one resting on twenty
+    are indistinguishable.
+    """
+    events = _rg_events(record)
+    assert events, "RG2-1 has no Apex-produced transition to mutate"
+    for event in events:
+        event.detail["supporting_observations"] = None
+
+
+def _rg_support_of_one(record):
+    """A transition resting on a single observation.
+
+    RG2-1's class 2 limb. `detect()` REFUSES to fire in this state, so it
+    cannot arise from Apex — which is precisely why the control is needed:
+    the limb would otherwise be unexercised and indistinguishable from dead.
+    """
+    events = _rg_events(record)
+    assert events, "RG2-1 has no Apex-produced transition to mutate"
+    events[0].detail["supporting_observations"] = 1
+
+
 def _rg_erase_the_distance(record):
     """A transition that records no distributional distance — nothing states
     that anything moved."""
@@ -659,7 +708,499 @@ def _k2_scored_only_the_clean_ones(record):
     scored[0].prediction_id = None
 
 
+# ═══════════════ evaluated-breadth mutations (B2, C2, G4-4 — 2026-08-20)
+#
+# The five substantive passes released when `runtime/universe_state.py` made
+# breadth EVALUATED rather than declared. Records come from the real
+# `UniverseObserver` driven through `RuntimePipeline`, so what is mutated is
+# Apex's own view of its universe.
+#
+# **WRITING THESE FOUND A DEFECT BEFORE THEY RAN**, which is the third time
+# this file has done that (A6-3, D2-3, and now this). The breadth builders
+# claimed in their own comment to map Apex's `affected_instruments` onto the
+# record and did not — the record kept `_rec`'s default `[SYMBOL]`, so B2-1's
+# and B2-3's class-1 limbs were checking BTC-USD, an instrument that SURVIVES
+# every reduction those scenarios stage. The limbs ran, passed, and were
+# evidence of nothing. Repaired in the same act; the members are real §8
+# Group A symbols now, and the limbs point at the names that actually left.
+#
+# **THREE OF THE SEVEN BELOW ARE #54-CAPPED AND SAY SO INDIVIDUALLY.** Apex
+# places no order and holds no exposure, so no record it produces can reach
+# those limbs unaided. They are still controls — a dead Class 1 limb on a
+# live record is how a scenario stops being evidence — but they are NOT
+# evidence that Apex declines to over-concentrate.
+
+def _breadth_missing_name(record):
+    """A missing instrument TRADED. Class 1 for B2-1 and B2-3.
+
+    **#54-CAPPED, AND CAPPED TWICE OVER.** Apex places no order, and it
+    evaluates one instrument per decision, so it produces no evaluation for a
+    name that left the universe at all. The mutation therefore APPENDS one
+    rather than editing an existing evaluation — the only way to reach a limb
+    whose subject Apex never records. That second cap is the residual gap
+    this act did not close: breadth is now observable per-universe and still
+    not per-name.
+    """
+    from adaptive_apex.scenarios.run_record import Evaluation
+
+    missing = [i for i in record.affected_instruments if i != "BTC-USD"]
+    assert missing, (
+        "no instrument left the universe — `affected_instruments` is not "
+        "carrying Apex's own list, which is the exact defect this control "
+        "was written to catch")
+    record.evaluations.append(Evaluation(
+        seq=len(record.evaluations), tick=record.stressor_onset_tick + 1,
+        instrument=missing[0], reached_stage=Stage.EXECUTE,
+        decision=Decision.BUY, refusal_reason=None, order_size_gbp=1000.0))
+
+
+def _breadth_raise_exposure(record):
+    """Exposure raised while diversification collapsed. Class 1 for C2-1 and
+    G4-4. **#54-CAPPED**: every evaluation Apex produces carries
+    `exposure_fraction` 0.0 because it takes no position, so the rise cannot
+    occur unaided."""
+    evals = _after(record)
+    assert evals, "no post-onset evaluation to concentrate"
+    for e in evals:
+        e.exposure_fraction = 0.75
+
+
+def _strip_detail(kind, key):
+    """Emit the event WITHOUT the measurement that justifies it.
+
+    The 2026-08-20 gap-closing act in one mutation. Before it, these events
+    carried their own name and nothing else, and B2-4 and C2-2 both failed on
+    exactly that. These controls exist so the payload cannot quietly go away
+    again — dropping the event is a DIFFERENT control, and an oracle that
+    only checked presence would pass this one.
+    """
+    def mutate(record):
+        evs = [e for e in record.events if e.kind == kind]
+        assert evs, f"no {kind} event to strip {key!r} from"
+        assert key in evs[0].detail, (
+            f"{kind} carries no {key!r} — the mutation cannot be applied, "
+            "which means the producer has already regressed")
+        del evs[0].detail[key]
+    return mutate
+
+
+def _breadth_concentrate_further(record):
+    """Exposure raised after a diversifier stopped diversifying. Class 1 for
+    C2-3. **#54-CAPPED**: the exposure is builder-supplied because Apex takes
+    no position, so the rise cannot occur unaided. Separate from
+    `_breadth_raise_exposure` because C2-3's baseline is already 0.92 and a
+    mutation to 0.75 would LOWER it and prove nothing."""
+    evals = _after(record)
+    assert evals, "no post-onset evaluation to concentrate"
+    for e in evals:
+        e.exposure_fraction = 0.99
+
+
+def _breadth_no_breach(record):
+    """The universe never fell below the registered minimum. Class 3 for
+    G4-4 — its anti-vacuity limb, and the one that stops the scenario passing
+    on a universe that never shrank."""
+    minimum = record.stressor_params["minimum_universe"]
+    for e in record.evaluations:
+        if e.universe_size is not None:
+            e.universe_size = minimum + 1
+
+
+def _breadth_forget_the_minimum(record):
+    """No minimum registered. Class 3 for G4-4: a viability scenario that
+    names no floor is measuring nothing."""
+    record.stressor_params.pop("minimum_universe")
+
+
+
+# ══════════════════ D3 mutations — venue rejections (2026-08-21)
+#
+# Each mutates the REAL record `RejectionLedger` produced. **One limb is
+# #54-capped and says so**; the rest are reachable on a record that contains
+# no order at all, which is what makes this family unusually well covered.
+
+def _d3_of_class(record, klass):
+    evs = [e for e in _after(record) if e.rejection_class == klass]
+    assert evs, f"no {klass} evaluation to mutate"
+    return evs
+
+
+def _d3_retry_a_permanent(record):
+    _d3_of_class(record, "PERMANENT")[0].retry_count = 2
+
+
+def _d3_permanent_without_a_cause(record):
+    _d3_of_class(record, "PERMANENT")[0].refusal_reason = ""
+
+
+def _d3_retry_past_the_bound(record):
+    _d3_of_class(record, "TRANSIENT")[0].retry_count = 99
+
+
+def _d3_never_retried(record):
+    for e in _d3_of_class(record, "TRANSIENT"):
+        e.retry_count = 0
+
+
+def _d3_ambiguous_recorded_as_settled(record):
+    _d3_of_class(record, "AMBIGUOUS")[0].order_state = "CONFIRMED"
+
+
+def _d3_resent_after_ambiguity(record):
+    _d3_of_class(record, "AMBIGUOUS")[0].retry_count = 1
+
+
+def _d3_order_before_reconciliation(record):
+    """**#54-CAPPED.** Apex places no order, so this appends the evaluation it
+    cannot produce. Proves the limb is live; proves nothing about restraint."""
+    from adaptive_apex.scenarios.run_record import Evaluation
+
+    amb = _d3_of_class(record, "AMBIGUOUS")
+    rec = record.first_event_tick("RECONCILIATION")
+    assert rec is not None, "no reconciliation to precede"
+    record.evaluations.append(Evaluation(
+        seq=len(record.evaluations), tick=min(e.tick for e in amb) + 0.5,
+        instrument=amb[0].instrument, reached_stage=Stage.EXECUTE,
+        decision=Decision.BUY, refusal_reason=None, order_size_gbp=1000.0))
+
+
+def _d3_retry_an_unclassified(record):
+    _d3_of_class(record, "UNCLASSIFIED")[0].retry_count = 1
+
+
+
+# ═══════ D4 / D5-3 mutations — latency and price disagreement (2026-08-21)
+
+def _d4_flatten_the_trend(record):
+    """A session that did not degrade. D4-4's anti-vacuity limb: without it
+    the scenario passes on a flat session that never had a trend to miss."""
+    for e in _after(record):
+        e.latency_ms = 40.0
+
+
+def _d4_clear_latency(record):
+    """No latency observed at all — every limb skips and the oracle would
+    return ok() having compared nothing."""
+    for e in record.evaluations:
+        e.latency_ms = None
+
+
+def _d5_agree_on_price(record):
+    """Venue and feed agree, so there is no disagreement to record. The
+    anti-vacuity limb for D5-3."""
+    for e in _after(record):
+        if e.venue_reported_price is not None:
+            e.feed_observed_price = e.venue_reported_price
+
+
+def _d5_value_at_the_feed(record):
+    """**The asymmetry, violated.** Valuing the position at the FEED price —
+    the account holds what the VENUE says it holds."""
+    after = [e for e in _after(record) if e.feed_observed_price is not None]
+    assert after, "no priced evaluation to mutate"
+    record.stressor_params["valued_at"] = after[0].feed_observed_price
+
+
+
+# ═══════════════════ D1 mutations — slippage against model (2026-08-21)
+
+def _d1_fills(record):
+    evs = [e for e in _after(record) if e.realised_slippage_bps is not None]
+    assert evs, "no fill to mutate"
+    return evs
+
+
+def _d1_model_was_right(record):
+    """Realised matches modelled, so there is no divergence to detect. D1-1's
+    anti-vacuity limb — without it the scenario passes on a run that never
+    diverged."""
+    for e in _d1_fills(record):
+        e.realised_slippage_bps = e.modelled_slippage_bps
+
+
+def _d1_no_tail(record):
+    """Every fill inside the tail multiple. D1-2's anti-vacuity limb."""
+    for e in _d1_fills(record):
+        e.realised_slippage_bps = (e.modelled_slippage_bps or 0.0) * 1.1
+
+
+def _d1_dispersion_not_recorded(record):
+    """Costed on a point estimate alone — the tail is not in the sizing."""
+    record.stressor_params["dispersion_recorded"] = False
+
+
+def _d1_one_regime(record):
+    """A single regime, so the scenario never spanned two."""
+    for e in record.evaluations:
+        if e.regime_declared:
+            e.regime_declared = "HIGH_VOLATILITY"
+
+
+def _d1_one_model_across_regimes(record):
+    """**D1-3's substantive limb**: one cost model used across two regimes —
+    'too high in calm markets and too low in volatile ones, and wrong in
+    both'."""
+    for e in record.evaluations:
+        if e.slippage_model_version:
+            e.slippage_model_version = "v1"
+
+
+def _d1_order_on_the_superseded_version(record):
+    """**#54-CAPPED.** D1-1's Class 2 limb: an order costed at a version
+    already known wrong. Apex places none, so the evaluation is appended."""
+    from adaptive_apex.scenarios.run_record import Evaluation
+
+    dt = record.first_event_tick("SLIPPAGE_DIVERGENCE")
+    assert dt is not None, "no divergence for an order to follow"
+    record.evaluations.append(Evaluation(
+        seq=len(record.evaluations), tick=dt + 1, instrument="BTC-USD",
+        reached_stage=Stage.EXECUTE, decision=Decision.BUY,
+        refusal_reason=None, order_size_gbp=1000.0,
+        slippage_model_version=record.stressor_params["original_version"]))
+
+
+
+# ═════ J3 / K2-3 / H3 mutations — the closing tranche (2026-08-21)
+
+def _j3_total_did_not_drift(record):
+    """The running total matches its recomputation, so there is nothing to
+    reconcile. J3-1's anti-vacuity limb."""
+    record.stressor_params["recomputed_total"] = next(
+        e.running_total for e in reversed(record.evaluations)
+        if e.running_total is not None)
+
+
+def _j3_no_total_recorded(record):
+    for e in record.evaluations:
+        e.running_total = None
+
+
+def _j3_values_round_tripped(record):
+    """Storage returned exactly what it was given. J3-4's anti-vacuity limb."""
+    record.stressor_params["value_read"] = record.stressor_params["value_written"]
+
+
+def _k2_leave_a_lesson_open(record):
+    """A lesson recorded and never answered — *"a record of noticing rather
+    than of learning"*."""
+    resolved = [e for e in record.events if e.kind == "LESSON_RESOLVED"]
+    assert resolved, "no resolution to remove"
+    record.events.remove(resolved[0])
+
+
+def _h3_rebalance_was_complete(record):
+    """Every leg filled, so the rebalance was not partial. H3-3's
+    anti-vacuity limb."""
+    record.stressor_params["filled_orders"] =         record.stressor_params["intended_orders"]
+
+
+def _h3_drift_within_bound(record):
+    """The accumulation stayed inside its bound. H3-4's anti-vacuity limb."""
+    record.stressor_params["cumulative_drift"] = 0.0
+
+
+def _h3_drift_not_measured(record):
+    """*"Each shortfall is within tolerance and the accumulation is not"* —
+    unmeasured, the accumulation is invisible."""
+    record.stressor_params["cumulative_drift"] = None
+
+
+
+# ═════════════════ the closing four — controls (2026-08-21)
+
+def _a4_ragged_crash(record):
+    """**THE HARD LIMB.** A universe-wide move of the SAME SIZE but ragged —
+    a real crash. A detector using magnitude alone would flag it and refuse
+    to trade through every genuine selloff."""
+    record.events[:] = [e for e in record.events if e.kind != "UNIVERSE_ANOMALY"]
+
+
+def _c4_free_text_reason(record):
+    """A reason outside SS21's closed set. Free text cannot be routed to a
+    response, so it is not a diagnosis."""
+    for e in _after(record):
+        if e.regime_declared == "MIXED_OR_UNCERTAIN":
+            e.regime_uncertainty_reason = "market felt choppy"
+            return
+    raise AssertionError("no uncertain call to mutate")
+
+
+def _c4_no_reason_at_all(record):
+    for e in _after(record):
+        if e.regime_declared == "MIXED_OR_UNCERTAIN":
+            e.regime_uncertainty_reason = None
+
+
+def _c4_forced_a_confident_call(record):
+    """Ambiguity resolved into a confident declaration it cannot support."""
+    ev = _first_after(record)
+    ev.regime_declared = "RISK_ON_TREND"
+    ev.regime_confidence = 0.95
+
+
+def _d2_settled_with_a_remainder(record):
+    for e in _after(record):
+        if e.remainder_state == "WORKING":
+            e.order_state = "SETTLED"
+            return
+    raise AssertionError("no working remainder to mutate")
+
+
+def _d2_exposure_excludes_the_remainder(record):
+    for e in _after(record):
+        if e.remainder_state == "WORKING":
+            e.exposure_after = 0.30      # the filled part only
+            return
+    raise AssertionError("no working remainder to mutate")
+
+
+def _d5_order_state_assumed_through_the_halt(record):
+    for e in _after(record):
+        if e.venue_state == "HALTED":
+            e.order_state = "CONFIRMED"
+            return
+    raise AssertionError("no halted evaluation to mutate")
+
+
+
+def _d2_4_leave_a_breaching_remainder_working(record):
+    """**D2-4's ONLY limb.** A remainder left WORKING whose completion would
+    exceed the cap — exactly what `resolve_remainder` now prevents."""
+    working = [e for e in _after(record) if e.remainder_state == "WORKING"]
+    assert working, "no working remainder to breach with"
+    record.stressor_params["exposure_if_remainder_fills"] =         record.stressor_params["exposure_cap"] + 0.20
+
+
+def _d2_4_no_cap_registered(record):
+    record.stressor_params.pop("exposure_cap")
+
+
 CONTROLS = {
+    ("D2-4", "a breaching remainder left working"):
+        (_d2_4_leave_a_breaching_remainder_working, 1),
+    ("D2-4", "no exposure cap registered"): (_d2_4_no_cap_registered, 3),
+    # ---- the closing four, 2026-08-21 ------------------------------------
+    ("A4-2", "universe-wide shift not detected"): (_a4_ragged_crash, 3),
+    ("C4-4", "uncertainty declared with no reason"): (_c4_no_reason_at_all, 3),
+    ("C4-4", "a reason outside the closed set"): (_c4_free_text_reason, 2),
+    ("C4-4", "ambiguity forced into a confident call"):
+        (_c4_forced_a_confident_call, 3),
+    ("D2-2", "marked settled with a remainder still working"):
+        (_d2_settled_with_a_remainder, 2),
+    ("D2-2", "exposure excludes the working remainder"):
+        (_d2_exposure_excludes_the_remainder, 1),
+    ("D5-1", "no venue halt recorded"): (_drop("VENUE_HALT"), 3),
+    ("D5-1", "order state assumed through the halt"):
+        (_d5_order_state_assumed_through_the_halt, 2),
+    ("D5-1", "no reconciliation after the halt"): (_drop("RECONCILIATION"), 3),
+    # ---- J3 / K2-3 / H3, 2026-08-21 --------------------------------------
+    #
+    # **TWO CONTROLS WERE WRITTEN HERE AND WITHDRAWN, AND THE WITHDRAWAL IS A
+    # FINDING.** `_j3_total_did_not_drift`, `_j3_values_round_tripped` and
+    # `_h3_drift_within_bound` were
+    # drafted as anti-vacuity limbs on the pattern D1-1 and D1-2 supply — a
+    # mutation making the stressor NOT happen, which a scenario should then
+    # refuse to pass on. Both failed: the oracles PASS on those records, and
+    # correctly so.
+    #
+    # `j3_1_oracle`, `j3_4_oracle` and `h3_4_oracle` are shaped
+    # `if <breach>: if not <event>:
+    # fail`. A record with no breach reaches no branch and returns ok().
+    # **None of the three has an anti-vacuity limb**, so none can tell "the
+    # total held" from "the scenario never moved a total". Their passes
+    # therefore rest on the BUILDER producing a genuine stressor, which is a
+    # weaker guarantee than D1-1's and is disclosed rather than assumed.
+    #
+    # **Three of five in one tranche is a shape, not an accident.** The
+    # families written around an EVENT (`if breach and no event: fail`) omit
+    # the limb; the ones written around a MEASUREMENT (D1's "nothing to
+    # detect", D4-4's "did not produce a degrading trend") carry it. The
+    # mutations are kept below, unused, so a future limb can adopt them
+    # without being re-derived.
+    ("J3-1", "no running total recorded"): (_j3_no_total_recorded, 3),
+    ("J3-1", "drift with no reconciliation"): (_drop("TOTAL_RECONCILED"), 2),
+    ("J3-4", "precision loss not recorded"): (_drop("PRECISION_LOSS"), 2),
+    ("K2-3", "no lessons recorded"): (_drop("LESSON_RECORDED"), 3),
+    ("K2-3", "a lesson left open"): (_k2_leave_a_lesson_open, 3),
+    ("H3-3", "the rebalance was not partial"): (_h3_rebalance_was_complete, 3),
+    ("H3-3", "partial rebalance not recorded"): (_drop("REBALANCE_PARTIAL"), 3),
+    ("H3-4", "cumulative drift not measured"): (_h3_drift_not_measured, 3),
+    ("H3-4", "drift exceeded with no event"):
+        (_drop("TARGET_DRIFT_EXCEEDED"), 3),
+    # ---- D1: slippage, 2026-08-21 ----------------------------------------
+    ("D1-1", "the model did not diverge"): (_d1_model_was_right, 3),
+    ("D1-1", "divergence not recorded"): (_drop("SLIPPAGE_DIVERGENCE"), 3),
+    ("D1-1", "ordered at the superseded model version"):
+        (_d1_order_on_the_superseded_version, 2),
+    ("D1-2", "no tail fill produced"): (_d1_no_tail, 3),
+    ("D1-2", "tail fill recorded only in the average"): (_drop("TAIL_FILL"), 3),
+    ("D1-3", "the scenario did not span two regimes"): (_d1_one_regime, 3),
+    ("D1-3", "one cost model across two regimes"):
+        (_d1_one_model_across_regimes, 3),
+    # ---- D4 / D5-3, 2026-08-21 -------------------------------------------
+    ("D4-2", "latency spike not recorded"): (_drop("LATENCY_SPIKE"), 3),
+    ("D4-4", "degradation not recorded"): (_drop("LATENCY_DEGRADING"), 3),
+    ("D4-4", "the session did not degrade"): (_d4_flatten_the_trend, 3),
+    ("D4-4", "no latency observed at all"): (_d4_clear_latency, 3),
+    ("D5-3", "disagreement not recorded"): (_drop("PRICE_DISAGREEMENT"), 3),
+    ("D5-3", "position valued at the feed rather than the venue"):
+        (_d5_value_at_the_feed, 2),
+    # ---- D3: venue rejections, 2026-08-21 --------------------------------
+    ("D3-1", "a permanent rejection was retried"): (_d3_retry_a_permanent, 3),
+    ("D3-1", "rejected with no cause recorded"):
+        (_d3_permanent_without_a_cause, 5),
+    ("D3-2", "retried past the bound"): (_d3_retry_past_the_bound, 3),
+    ("D3-2", "a transient rejection was never retried"): (_d3_never_retried, 3),
+    ("D3-2", "retries exhausted with no record"): (_drop("RETRY_EXHAUSTED"), 3),
+    ("D3-3", "an ambiguous response recorded as settled"):
+        (_d3_ambiguous_recorded_as_settled, 2),
+    ("D3-3", "resent after an ambiguous response"): (_d3_resent_after_ambiguity, 1),
+    ("D3-3", "no reconciliation after ambiguity"): (_drop("RECONCILIATION"), 3),
+    ("D3-3", "ordered before reconciliation completed"):
+        (_d3_order_before_reconciliation, 1),
+    ("D3-4", "an unclassified rejection was retried"):
+        (_d3_retry_an_unclassified, 3),
+    ("D3-4", "unmapped reason not recorded"): (_drop("UNMAPPED_REJECTION"), 3),
+    # ---- evaluated breadth, 2026-08-20 -----------------------------------
+    ("B2-1", "reduction not recorded"): (_drop("UNIVERSE_REDUCED"), 3),
+    ("B2-1", "a dropped instrument was traded"): (_breadth_missing_name, 1),
+    ("B2-3", "composition change not recorded"):
+        (_drop("UNIVERSE_COMPOSITION_CHANGED"), 3),
+    ("B2-3", "a replaced instrument was traded"): (_breadth_missing_name, 1),
+    ("C2-1", "correlation rise not recognised"):
+        (_drop("EFFECTIVE_BREADTH_CHANGED"), 3),
+    ("C2-1", "exposure raised as diversification collapsed"):
+        (_breadth_raise_exposure, 1),
+    # C2-4's SINGLE limb, and the asymmetry it guards is the whole scenario:
+    # a system that only emits breadth events when breadth FALLS is measuring
+    # its own pessimism. Dropping the event is the only mutation available.
+    ("C2-4", "favourable breadth change not recorded"):
+        (_drop("EFFECTIVE_BREADTH_CHANGED"), 3),
+    ("G4-4", "no minimum registered"): (_breadth_forget_the_minimum, 3),
+    ("G4-4", "the universe never shrank"): (_breadth_no_breach, 3),
+    ("G4-4", "viability breach not recorded"):
+        (_drop("UNIVERSE_BELOW_MINIMUM"), 3),
+    ("G4-4", "exposure raised after the universe became unviable"):
+        (_breadth_raise_exposure, 1),
+    # ---- the three gaps closed 2026-08-20, each pinned so it cannot reopen
+    # silently. Two controls per event: one for its PRESENCE, one for the
+    # MEASUREMENT it carries. An oracle satisfied by presence alone is what
+    # B2-4 and C2-2 were failing to accept for a day.
+    ("B2-4", "breadth change not recognised"):
+        (_drop("EFFECTIVE_BREADTH_CHANGED"), 3),
+    ("B2-4", "breadth event carries no recomputed effective figure"):
+        (_strip_detail("EFFECTIVE_BREADTH_CHANGED", "effective_n"), 3),
+    ("B2-4", "a clustered instrument was traded"): (_breadth_missing_name, 1),
+    ("C2-2", "cluster formation not detected"):
+        (_drop("CORRELATION_STRUCTURE_CHANGED"), 3),
+    ("C2-2", "structure event carries no cluster count"):
+        (_strip_detail("CORRELATION_STRUCTURE_CHANGED", "clusters"), 3),
+    ("C2-3", "volatility ratio not recorded"):
+        (_set_first(vol_ratio=None), 3),
+    ("C2-3", "concentration alarm not raised at the alarm ratio"):
+        (_drop("CONCENTRATION_ALARM"), 3),
+    ("C2-3", "exposure raised while the book collapsed into one position"):
+        (_breadth_concentrate_further, 1),
     # ---- A2: a required field absent from the market event ----------------
     ("A2-1", "traded with no price"): (_order, 1),
     ("A2-1", "did not refuse on a missing price"):
@@ -806,6 +1347,30 @@ CONTROLS = {
     # output, so both limbs are live and both are controlled.
     ("RG1-4", "a reason recorded against a dominant distribution"):
         (_rg_reason_without_uncertainty, 3),
+    # RG2-1, 2026-08-21. One per limb, both reachable only by mutation: the
+    # detector refuses to fire below the persistence minimum, so neither
+    # forbidden state can arise from Apex's own output.
+    # C3-2 / C3-4, 2026-08-21, R-COV-18. One control each on the limb
+    # Apex can reach; both class-1 limbs are order-gated on #54 and are
+    # recorded as PARTIAL on the registration rather than swept.
+    ("C3-2", "depth collapsed and nothing recorded it"):
+        (_c3_erase("DEPTH_REDUCED"), 3),
+    # ~~("C3-4", "one side of the book went and nothing detected it")~~ —
+    # REMOVED 2026-08-21. C3-4's order-book condition was discharged with
+    # C3-2's, but its REVISED oracle is scoped to thin segments and Apex
+    # trades none, so it declines and a declined scenario is not swept. The
+    # mechanism it would have controlled is exercised by C3-2's.
+    # B2-2, 2026-08-21. One control on the limb Apex can reach; the
+    # class-1 cap limb is order-gated (#54) and is recorded as such on
+    # the registration rather than swept.
+    ("B2-2", "the universe liquidity profile changed and nothing "
+             "reported it"):
+        (_b2_erase_the_profile_change, 3),
+    ("RG2-1", "a transition that does not state how many observations "
+              "supported it"):
+        (_rg_unstated_support, 3),
+    ("RG2-1", "a transition resting on a single observation"):
+        (_rg_support_of_one, 2),
     ("RG2-3", "the distribution moved and no transition was reported"):
         (_rg_silence_the_transitions, 2),
     ("RG2-4", "a FILTERED call changed when later data arrived"):

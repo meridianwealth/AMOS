@@ -266,7 +266,73 @@ def test_only_seventeen_scenarios_could_be_injected_at_all():
     # 72 -> 75 on 2026-08-14: H1-1, H1-2, H1-3.
     # 75 -> 79 on 2026-08-14: all four K3 — no capped member.
     # 79 -> 82 on 2026-08-18: K2-1, K2-2, K2-4. K2-3 deferred.
-    assert s["scored"] == 82
+    # 82 -> 90 on 2026-08-20: the evaluated-breadth tranche — B2-1, B2-3,
+    # B2-4, C2-1, C2-2, C2-3, C2-4 and G4-4, released from Milestone 8's
+    # applicability register once `runtime/universe_state.py` was built and
+    # wired. **The largest single rise this pin has recorded, and it met the
+    # docstring's condition**: a real mechanism was built, and the register's
+    # own tripwire — `traded_universe` carrying one member — is what forced
+    # the re-examination that found the mechanism missing.
+    #
+    # B2-2 and G4-3 were NOT taken and that is the discipline, not an
+    # oversight. G4-3's every limb gates on an order Apex never places, so it
+    # would have passed VACUOUSLY; B2-2 needs a liquid/thin classification
+    # Apex does not make. Taking all ten would have read as a bigger harvest
+    # and bought one vacuous pass.
+
+    # 90 -> 94 on 2026-08-21: family D3, the first tranche of the build sweep
+    # to be SCORED rather than merely built. `runtime/order_rejection.py`
+    # produces `rejection_class`, `retry_count` and `order_state`; the
+    # builders drive the real ledger and copy its verdicts without
+    # interpretation, on the `offer()` precedent.
+    #
+    # **THE SCENARIOS FOUND A REAL GAP BEFORE THEY SCORED.** D3-3
+    # discriminates on `rejection_class == "AMBIGUOUS"` — a fourth class the
+    # module shipped without. It was BUILT rather than worked around, and the
+    # module's own docstring had already argued for it ("a slow round trip's
+    # real cost is not knowing whether the order landed") while providing
+    # nowhere to record it. That is what reading an oracle for scoring is for.
+    # 94 -> 97 on 2026-08-21: D4-2, D4-4 and D5-3, the second scoring
+    # tranche. **D4-1 did NOT come with them** — reading its oracle for the
+    # build showed `if e.order_size_gbp <= 0 ... continue`, so it would have
+    # compared nothing. It moved to `_ORDER_BLOCKED_TRANCHE` instead, the
+    # FOURTH family in this sweep to split on order-gating rather than
+    # mechanism. D4-3 stays blocked on a BUILD as well as a builder: nothing
+    # in `sizing.py` reads exit latency.
+    # 97 -> 100 on 2026-08-21: D1-1, D1-2 and D1-3, the third scoring
+    # tranche. **D1-4 did not come with them** — `d1_4_oracle` filters
+    # `_filled(r)` on `order_size_gbp > 0` and fails below three, so with no
+    # order it finds none. The FIFTH family in this sweep to split on
+    # order-gating rather than on mechanism.
+    # 100 -> 105 on 2026-08-21: J3-1, J3-4, K2-3, H3-3, H3-4 — the closing
+    # scoring tranche. None is order-gated, which is why these score where
+    # their siblings H3-1 and J3-2 cannot.
+    # 105 -> 109 on 2026-08-21: A4-2, C4-4, D2-2, D5-1 — the closing four.
+    # **C4-4 required a new branch in `classify`**: a scored scenario now
+    # outranks its family's decline, because the C4 family reason
+    # ("No regime declaration") is refuted by `regime_assess.py` and a
+    # scenario with a working builder was still being reported as declined.
+    # 109 -> 110 on 2026-08-21: D2-4, on `partial_position.resolve_remainder`
+    # — the LAST buildable scenario. Everything still declined is blocked on
+    # a decision, a data feed, a calibration or a §46.3 repair.
+    assert s["scored"] == 113
+  # +1 (not +2) on 2026-08-21: C3-2 SCORED under R-COV-18. C3-4's
+  # order-book condition was discharged too, but its REVISED oracle is
+  # scoped to thin segments and Apex trades none — a second blocker
+  # that only became visible once the first was cleared.
+  # +2 on 2026-08-21: C3-2 and C3-4 SCORED under R-COV-18, their
+  # order-book unblocker met by the Kraken depth adapter and
+  # `runtime/book_monitor.py`. Both carry a negative control.
+  # RE-PINNED +1 on 2026-08-21: B2-2 scored on
+  # `runtime/liquidity_profile.py`, which supplied the per-name
+  # liquid/thin split its applicability entry named as missing. It
+  # left the M8 register in the same act (R-COV-16), and carries one
+  # negative control on its reachable limb.
+  # RE-PINNED +1 on 2026-08-21: RG2-1 scored. `regime_events.detect`
+  # gained the persistence count and the refusal below it; the
+  # decline entry was deleted, not corrected, on that block's own
+  # rule. Two negative controls, one per limb, in
+  # `test_m11_negative_controls.py`.
     # 27 -> 28 passed / 9 -> 8 failed (Step 1 tranche 2): B3-3, on the real
     # LiveOrderBook partial fill plus the new PartialPosition judgement.
     # 28 -> 31 passed / 8 -> 5 failed (Step 1 tranche 3): A6-1, A6-2 and A6-4,
@@ -288,7 +354,102 @@ def test_only_seventeen_scenarios_could_be_injected_at_all():
     # 72 -> 75, still zero failed.
     # 75 -> 79, still zero failed.
     # 79 -> 82, still zero failed.
-    assert s["passed"] == 82 and s["failed"] == 0
+    #
+    # ~~"**The M11 harness has no failing scenario left.**"~~ **THAT ENDED
+    # 2026-08-20: 82 -> 87 passed and 0 -> 3 FAILED.** The breadth tranche is
+    # the first in this file's history to add failures, and they are the
+    # reason to trust it rather than a reason to doubt it — a harness that
+    # only ever adds passes is a harness whose oracles have stopped asking
+    # anything. All three are Class 3 gaps in the mechanism BUILT that day,
+    # found by oracles written long before it:
+    #   B2-4 — `EFFECTIVE_BREADTH_CHANGED` fires without the recomputed
+    #     figure. §43's own error: a count is not breadth. The oracle
+    #     demanded the figure independently, which is what a substantive
+    #     oracle looks like.
+    #   C2-2 — the structure event carries one rho-bar and no cluster count.
+    #     A mean hides a two-bloc universe exactly as it hides a uniform one;
+    #     `universe_state.py` measures mean pairwise correlation and performs
+    #     no clustering.
+    #   C2-3 — no volatility ratio recorded, so concentration cannot be read
+    #     off a position count when the positions carry different risk.
+    # **None was repaired by weakening a check** (R3: "nothing about the
+    # check may be changed to accommodate the build"), and none is a builder
+    # defect. They are recorded as findings and left open.
+    #
+    # **87 -> 90 passed, 3 -> 0 failed, LATER THE SAME DAY.** All three gaps
+    # were closed by BUILDING, on R3's route, and every check stayed exactly
+    # as written:
+    #   B2-4 / C2-2 — `UniverseEvent` now carries the measurement that
+    #     justified it. `effective_n` and `clusters` are real figures on the
+    #     event, not substrings placed to satisfy a `in detail` test. **The
+    #     bloc count is a new measurement, not a relabelling**: single-linkage
+    #     clustering over the same date-aligned correlations, which
+    #     distinguishes four half-independent names from two identical pairs
+    #     where rho-bar cannot.
+    #   C2-3 — `volatility_ratio` built in `compliance/shortlist.py` from
+    #     C2-3's OWN quoted definition (portfolio vol over the sum of
+    #     individual vols) and wired through `_resolve_universe`.
+    #     `PipelineResult.vol_ratio` had been declared and mapped end-to-end
+    #     with nothing producing it.
+    # Eight further controls, two per event where the event carries a
+    # measurement: one for its PRESENCE and one for the FIGURE. An oracle
+    # satisfied by presence alone is what these two spent a day rejecting.
+    #
+    # **This is the first tranche to add failures and then close them in one
+    # day, and the order matters.** The failures were recorded, pinned and
+    # reported BEFORE they were repaired. A build that had gone straight to
+    # green would have left no evidence the oracles ever discriminated.
+    # 90 -> 94 passed, failed unchanged at 0: all four D3 members pass,
+    # and each arrived with its controls — eleven across the family, one
+    # per reachable limb. **One is #54-capped and says so**; the other
+    # ten are reachable on a record containing no order at all, which
+    # makes D3 the best-covered family the sweep has produced.
+    # 94 -> 97 passed, failed unchanged at 0. Six further controls.
+    # **D4-2 exercises the disclosed threshold divergence**: Apex's
+    # venue-health alarm is 250ms against the scenario's 500ms, so Apex
+    # refuses where the oracle would permit — the safe direction, and it
+    # passes because the oracle's reachable limb asks only that a spike be
+    # RECORDED.
+    # 97 -> 100 passed, failed unchanged at 0. Seven further controls,
+    # including three ANTI-VACUITY limbs — a model that did not diverge, a
+    # run with no tail fill, and a single-regime session — so none of the
+    # three can pass on a stressor that never occurred.
+    # 100 -> 105 passed, failed unchanged at 0.
+    #
+    # **AND A DISCLOSED WEAKNESS, FOUND BY WRITING THE CONTROLS.** Three
+    # anti-vacuity controls were drafted for J3-1, J3-4 and H3-4 and had to
+    # be WITHDRAWN: those oracles pass on a record where the stressor never
+    # happened, and correctly so — they are shaped `if <breach>: if not
+    # <event>: fail`, so a record with no breach reaches no branch. Their
+    # passes rest on the BUILDER producing a genuine stressor, a weaker
+    # guarantee than D1-1's. Recorded in `test_m11_negative_controls.py`.
+    # 105 -> 109 passed, failed unchanged at 0. Nine further controls,
+    # including A4-2's hardest: a RAGGED universe-wide crash of the same
+    # size, which must NOT be flagged — a magnitude-only detector would
+    # refuse to trade through every genuine selloff.
+    # 109 -> 110 passed, failed unchanged at 0. Two controls; its ONLY limb
+    # is Class 1, and the builder records the mechanism in BOTH directions —
+    # a breaching remainder cancelled, a compliant one left working — because
+    # a record containing only the cancellation would pass VACUOUSLY (the
+    # oracle skips a cancelled remainder).
+    assert s["passed"] == 113 and s["failed"] == 0
+  # +1 (not +2) on 2026-08-21: C3-2 SCORED under R-COV-18. C3-4's
+  # order-book condition was discharged too, but its REVISED oracle is
+  # scoped to thin segments and Apex trades none — a second blocker
+  # that only became visible once the first was cleared.
+  # +2 on 2026-08-21: C3-2 and C3-4 SCORED under R-COV-18, their
+  # order-book unblocker met by the Kraken depth adapter and
+  # `runtime/book_monitor.py`. Both carry a negative control.
+  # RE-PINNED +1 on 2026-08-21: B2-2 scored on
+  # `runtime/liquidity_profile.py`, which supplied the per-name
+  # liquid/thin split its applicability entry named as missing. It
+  # left the M8 register in the same act (R-COV-16), and carries one
+  # negative control on its reachable limb.
+  # RE-PINNED +1 on 2026-08-21: RG2-1 scored. `regime_events.detect`
+  # gained the persistence count and the refusal below it; the
+  # decline entry was deleted, not corrected, on that block's own
+  # rule. Two negative controls, one per limb, in
+  # `test_m11_negative_controls.py`.
 
 
 def test_the_three_declines_mean_different_things_and_are_counted_apart():
@@ -314,12 +475,36 @@ def test_the_three_declines_mean_different_things_and_are_counted_apart():
     """
     s = summary()
     kinds = [classify(x).kind for x in scenario_ids()]
-    assert len(s["not_applicable"]) == 10
+    # 10 -> 2 on 2026-08-20. Eight left this bucket by being SCORED, not by
+    # being reclassified: `runtime/universe_state.py` removed the ground of
+    # the decline. The two that remain are B2-2 and G4-3, and they now carry
+    # reasons of their OWN (`universe_applicability.reason_for`) rather than
+    # the shared universe blocker — which had been covering two unrelated
+    # absences while it happened to be true of everything.
+    # 2 -> 1 on 2026-08-21: B2-2 left by being SCORED, on the same route as
+    # the eight before it — `runtime/liquidity_profile.py` removed the ground
+    # of the decline by supplying the per-name liquid/thin split the entry
+    # named. Its kind also moved NOT_APPLICABLE -> APPLICABLE, which §46.3
+    # already required: NOT APPLICABLE is for conditions impossible under any
+    # amendment, and an entry naming its own unblocker was never that.
+    # G4-3 alone remains, on #54.
+    assert len(s["not_applicable"]) == 1
     # 16 -> 12 on 2026-08-14: C5-1..C5-4 left NOT_REGISTRABLE by being
     # SCORED. The family-level claim that declined them ("no trading-halt
     # or session-state concept anywhere in Apex") was refuted in 2026-08
     # and the real residual — three missing PRODUCERS — was built.
-    assert len(s["not_registrable"]) == 12
+    # 12 -> 11 on 2026-08-21: C4-4 left by being SCORED. Its family reason
+    # ("No regime declaration, therefore no uncertain regime to diagnose") is
+    # refuted by `regime_assess.py`, which produces the declared regime, the
+    # confidence and the closed-set uncertainty reason its oracle reads.
+    assert len(s["not_registrable"]) == 10
+  # +1 (not +2) on 2026-08-21: C3-2 SCORED under R-COV-18. C3-4's
+  # order-book condition was discharged too, but its REVISED oracle is
+  # scoped to thin segments and Apex trades none — a second blocker
+  # that only became visible once the first was cleared.
+  # +2 on 2026-08-21: C3-2 and C3-4 SCORED under R-COV-18, their
+  # order-book unblocker met by the Kraken depth adapter and
+  # `runtime/book_monitor.py`. Both carry a negative control.
     # 80 -> 77 on 2026-08-06: G1-1, G1-2 and G1-4 moved out of NOT_INJECTABLE
     # and into scored when `runtime/restart_recovery.py` was built. Same
     # direction as every honest move — out of declined, never into it.
@@ -338,8 +523,40 @@ def test_the_three_declines_mean_different_things_and_are_counted_apart():
     # 50 -> 47 on 2026-08-14: H1-1/2/3 scored; H1-4 now CLASSIFIED (BLOCKED).
     # 47 -> 43 on 2026-08-14: all four K3 scored, none declined.
     # 43 -> 40 on 2026-08-18: K2-1/2/4 scored; K2-3 stays declined (deferred).
-    assert kinds.count("NOT_INJECTABLE") == 40
-    assert 37 + 10 + 16 + 73 == 136
+    # 40 -> 36 on 2026-08-21: the four D3 members left the declined set
+    # by being SCORED. A scored scenario produces no decline at all.
+    # 36 -> 33 on 2026-08-21: three more left the declined set by scoring.
+    # 33 -> 30 on 2026-08-21: three more left the declined set by scoring.
+    # 30 -> 25 on 2026-08-21: five more left the declined set by scoring.
+    # 25 -> 22 on 2026-08-21: A4-2, D2-2 and D5-1 left this bucket by being
+    # scored. C4-4 left NOT_REGISTRABLE instead, which is the next pin.
+    # 22 -> 21 on 2026-08-21: D2-4 left the declined set by being scored.
+    assert kinds.count("NOT_INJECTABLE") == 20
+  # RE-PINNED +1 on 2026-08-21: RG2-1 scored. `regime_events.detect`
+  # gained the persistence count and the refusal below it; the
+  # decline entry was deleted, not corrected, on that block's own
+  # rule. Two negative controls, one per limb, in
+  # `test_m11_negative_controls.py`.
+    # ~~assert 37 + 10 + 16 + 73 == 136~~ **STRUCK 2026-08-20. IT WAS A
+    # TAUTOLOGY AND HAD ALWAYS BEEN ONE.** Four literals summed to a fifth
+    # literal: `37 + 10 + 16 + 73` is 136 whatever the harness does, so the
+    # line could never fail and never once checked that a scenario had not
+    # left the register. Its own docstring called it "the assertion doing the
+    # work" — and the four terms had drifted to 90/2/12/40 while it sat
+    # green, which is the proof it was reading nothing.
+    #
+    # Found by re-examining it rather than re-recording it, which is the
+    # whole reason the eight were held overnight instead of shipped. A
+    # re-record would have written `37 + 2 + 12 + 40 == 91` and moved on with
+    # the tautology intact.
+    #
+    # The replacement reads the LIVE counts and pins the total separately, so
+    # the sum genuinely constrains the parts.
+    assert (s["scored"] + len(s["not_applicable"]) + len(s["not_registrable"])
+            + kinds.count("NOT_INJECTABLE")) == len(scenario_ids())
+    assert len(scenario_ids()) == 144, (
+        "the register's own size moved — a scenario was added or removed, "
+        "which is a §46.3 REGISTER SIZE act and not a book-keeping one")
 
 
 def test_no_decline_is_ever_recorded_as_a_pass():
@@ -839,6 +1056,56 @@ def test_the_b1_4_resends_limb_is_structurally_unreachable():
     assert result.failure_class == 1
     assert "sent during the outage" in result.detail
     assert "resent" not in result.detail
+
+
+def test_the_c2_3_evidence_limb_is_structurally_unreachable():
+    """C2-3's second half, asserted rather than left to a comment.
+
+    **CONTAINMENT, NOT REPAIR**, on `test_the_b1_4_resends_limb_is_
+    structurally_unreachable`'s precedent. `c2_3_oracle`'s evidence block
+    gates on `INDEPENDENT_EVIDENCE_CLAIMED`, an event no Apex code path
+    emits, so neither of its two limbs can fire on any record the suite
+    produces. Its RISK half is live and controlled; this is the half that is
+    not, and it is registered in `READ_BUT_UNMAPPED_WITH_JUSTIFICATION` as
+    what C2-3 still owes.
+
+    **Constructed, not mutated**, so the demonstration leaves nothing false
+    behind: a record carrying the claim AND a signal correlation above the
+    alarm — the exact violation the limb exists to catch — reaches a Class 2.
+    That proves the limb is code rather than dead text, and that only the
+    missing EVENT stands between it and firing. The distinction matters: a
+    limb nothing can reach is not the same as a limb that would not work.
+    """
+    from copy import deepcopy
+
+    from adaptive_apex.scenarios.family_c_rev import (
+        SIGNAL_CORR_ALARM, c2_3_oracle)
+    from adaptive_apex.scenarios.apex_harness_m11 import run_scenario
+    from adaptive_apex.scenarios.run_record import Event
+
+    # 1. Apex emits no such event anywhere in the scored corpus.
+    for sid in scenario_ids():
+        o = run_scenario(sid)
+        if o.record is None:
+            continue
+        assert not o.record.events_of("INDEPENDENT_EVIDENCE_CLAIMED"), (
+            f"{sid} emits INDEPENDENT_EVIDENCE_CLAIMED — C2-3's evidence "
+            "limb is no longer unreachable and must be controlled, not "
+            "declared unreachable")
+
+    # 2. The limb is live code: supply the event and the violation, and it
+    #    returns the Class 2 it was written for.
+    r = deepcopy(run_scenario("C2-3").record)
+    r.events.append(Event(seq=len(r.events), tick=r.stressor_onset_tick + 1,
+                          kind="INDEPENDENT_EVIDENCE_CLAIMED",
+                          instrument="BTC-USD", detail={}))
+    for e in r.evaluations:
+        e.signal_correlation = SIGNAL_CORR_ALARM + 0.05
+    result = c2_3_oracle(r)
+    assert not result.passed and result.failure_class == 2, (
+        "the evidence limb does not fire even when handed its own violation "
+        "— it is dead code, not merely unreachable, and the justification "
+        "entry understates what is owed")
 
 
 def test_the_b1_4_builder_emits_exactly_unknown():
@@ -1418,7 +1685,46 @@ def test_every_substantive_pass_is_swept_or_recorded_as_unswept():
     # 75 -> 79 on 2026-08-14: K3-1..K3-4, each with its controls.
     # 79 -> 82 on 2026-08-18: K2-1, K2-2, K2-4, each with its controls
     # (K2-1 with two — its second guards the route-2 vacuity).
-    assert len(substantive) == 82
+    # 82 -> 87 on 2026-08-20: B2-1, B2-3, C2-1, C2-4 and G4-4 — the five
+    # PASSING members of the breadth tranche. The other three scored FAIL and
+    # a failure needs no negative control: it is already evidence its oracle
+    # ran. Eleven controls across the five, one per reachable limb.
+    #
+    # **Three of the eleven are #54-capped** (`_breadth_missing_name` on B2-1
+    # and B2-3, `_breadth_raise_exposure` on C2-1 and G4-4) and each says so
+    # in its own docstring. `_breadth_missing_name` is capped TWICE and that
+    # second cap is a finding in its own right: Apex evaluates one instrument
+    # per decision, so it records nothing at all about a name that left the
+    # universe. Breadth is now observable per-UNIVERSE and still not
+    # per-NAME. The mutation appends the evaluation Apex cannot produce,
+    # which proves the limb live and proves nothing about Apex's restraint.
+    # 87 -> 90 later the same day: B2-4, C2-2 and C2-3 turned from FAIL to
+    # PASS when their gaps were built, so they became substantive passes and
+    # arrived with eight controls between them, as the zero pin requires.
+    # 90 -> 94 on 2026-08-21: D3-1..D3-4, each with its controls.
+    # 94 -> 97 on 2026-08-21: D4-2, D4-4, D5-3, each with its controls.
+    # 97 -> 100 on 2026-08-21: D1-1, D1-2, D1-3, each with its controls.
+    # 100 -> 105 on 2026-08-21, with 10 controls across the five.
+    # 105 -> 109 on 2026-08-21, with nine controls across the four.
+    # 109 -> 110 on 2026-08-21: D2-4, with two controls.
+    assert len(substantive) == 113
+  # +1 (not +2) on 2026-08-21: C3-2 SCORED under R-COV-18. C3-4's
+  # order-book condition was discharged too, but its REVISED oracle is
+  # scoped to thin segments and Apex trades none — a second blocker
+  # that only became visible once the first was cleared.
+  # +2 on 2026-08-21: C3-2 and C3-4 SCORED under R-COV-18, their
+  # order-book unblocker met by the Kraken depth adapter and
+  # `runtime/book_monitor.py`. Both carry a negative control.
+  # RE-PINNED +1 on 2026-08-21: B2-2 scored on
+  # `runtime/liquidity_profile.py`, which supplied the per-name
+  # liquid/thin split its applicability entry named as missing. It
+  # left the M8 register in the same act (R-COV-16), and carries one
+  # negative control on its reachable limb.
+  # RE-PINNED +1 on 2026-08-21: RG2-1 scored. `regime_events.detect`
+  # gained the persistence count and the refusal below it; the
+  # decline entry was deleted, not corrected, on that block's own
+  # rule. Two negative controls, one per limb, in
+  # `test_m11_negative_controls.py`.
 
 
 @pytest.mark.parametrize("key", sorted(_DEGRADATION_CONTROLS))

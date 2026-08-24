@@ -52,19 +52,87 @@ class EconomicsEngine:
     - use realism-adjusted edge for final gating if enabled
 
     NOTE ON DEFAULTS:
-    With default haircut=0.25 and min_edge_to_cost=3.5, the gate effectively
-    requires gross_edge_bps >= 14 × round_trip_cost_bps. This is intentionally
+    ~~With default haircut=0.25 and min_edge_to_cost=3.5, the gate effectively
+    requires gross_edge_bps >= 14 x round_trip_cost_bps. This is intentionally
     defensive while v1 is known to be unprofitable. When v2 is calibrated
-    against real evidence, these defaults should be retuned — most likely
-    haircut=0.5 and min_edge_to_cost=2.0 on the realistic edge.
+    against real evidence, these defaults should be retuned - most likely
+    haircut=0.5 and min_edge_to_cost=2.0 on the realistic edge.~~
+
+    **RETUNED 2026-08-21 UNDER R-ECON-1 (Hussain), AND KEPT AFTER THE
+    MEASUREMENT BELOW WAS PUT TO HIM.** The retune was applied, measured,
+    reverted, reported, and then REAFFIRMED. It is in force on its own
+    merits - v1 withdrawn, S023 calibrated - and NOT on the belief that it
+    unblocks anything, because it does not.
+
+    **THIS IS RECORDED AS A DELIBERATE DECISION TAKEN AGAINST A KNOWN NULL
+    RESULT.** A later reader must not infer that the retune was expected to
+    move coverage: it was measured first and shown not to, and was kept
+    anyway because the BAR IS NOW WHERE THE EVIDENCE IS. Anyone re-opening
+    this should argue about the bar, not about the twelve scenarios.
+
+    **WHAT THE MEASUREMENT SHOWED.** The harness's alpha produces
+    `gross_edge_bps=140.4` against a resolved cost of 80.0 - an edge-to-cost
+    of **1.755**. The retune drops the effective bar from 14x to 4x, and
+    1.755 does not clear 4x. It does not clear 2.67x either (haircut 0.75).
+    Solving for what WOULD admit it: haircut 1.0 and min_edge_to_cost 1.75 -
+    believe every basis point of a backtest and require the edge to exceed
+    cost by 75%. **No defensible setting of these two parameters unblocks
+    the suite**, so #54 is not a threshold problem.
+
+    **IT IS A SIGNAL PROBLEM, AND THE SIGNAL IS INVALID.** The 140.4bps comes
+    from `model_name='trend_breakout_v1'`, which is RULED INVALID under
+    R-BV-1 (the data-fabricating path). The twelve order-gated scenarios are
+    therefore blocked behind an alpha model the estate has already
+    disqualified - which is a different finding from "the gate is too tight",
+    and one no threshold change reaches.
+
+    **AND IT BROKE E1-3**, which is not incidental: E1-3 tests a hypothesis
+    the cost used to KILL being re-evaluated when cost falls. Moving the
+    gate moves which hypotheses are killed, so that scenario is sensitive to
+    this parameter BY DESIGN. A retune that bought no coverage and cost a
+    passing scenario is a regression under the standing rule.
+
+    ~~**RETUNED 2026-08-21, under R-ECON-1 (Hussain).** Both
+    conditions this note set for itself are met: v1 is withdrawn, and S023 is
+    calibrated against real evidence at a measured realistic edge-to-cost of
+    3.98-4.16.
+
+    haircut=0.5 and min_edge_to_cost=2.0 give an effective bar of
+    **gross_edge_bps >= 4 x round_trip_cost_bps** (the bar is
+    min_edge_to_cost / haircut, because realistic_edge_to_cost is the raw
+    ratio multiplied by the haircut). That sits ON S023's measurement rather
+    than below it.
+
+    **WHY 0.5 AND NOT 0.75.** 0.5 is the standard practitioner haircut for
+    backtest-to-live, and published degradation for well-built systems is
+    10-50%. 0.75 is defensible on IMPLEMENTATION grounds alone - slippage,
+    the price moving during execution - which is what `edge_realization`
+    names.
+
+    But Harvey & Liu's finding is that a flat haircut is the wrong instrument
+    for SELECTION bias, which needs a non-linear correction in the number of
+    trials. **That is KC4's job** (Hansen's SPA, R-KILL-1), and KC4 IS NOT
+    BUILT: R-KILL-2 leaves its parameters unruled. So today this haircut is
+    carrying both jobs whether or not it was designed to, and moving to 0.75
+    would drop selection protection that KC4 has not yet arrived to replace.
+
+    **0.75 is RULED IN ADVANCE and gated on KC4 going live** - see R-ECON-2,
+    which is PENDING_TRIGGER rather than a suggestion, so the change happens
+    by decision rather than by drift.
+
+    **A LIMITATION BOTH FIGURES SHARE.** Apex has ONE real fill in its
+    history (STRATEGY_HISTORY.md SS32). Neither 0.5 nor 0.75 is measured
+    against Apex's own execution; both are borrowed from the literature. The
+    first genuine fill series should replace this parameter rather than
+    confirm it.
     """
 
     def __init__(
         self,
         min_net_edge_bps: float = 25.0,
-        min_edge_to_cost: float = 3.5,
+        min_edge_to_cost: float = 2.0,
         min_confidence: float = 0.55,
-        edge_realization_haircut: float = 0.25,
+        edge_realization_haircut: float = 0.5,
         use_realistic_edge_gate: bool = True,
     ):
         self.min_net_edge_bps = float(min_net_edge_bps)

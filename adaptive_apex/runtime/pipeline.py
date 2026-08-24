@@ -136,6 +136,9 @@ class RuntimePipeline:
         value_precedence=(),
         spread_monitor=None,
         regime_recorder=None,
+        adaptive_ledger=None,
+        book_observer=None,
+        depth_band_bps=None,
         halt_register=None,
         sizing_stage=None,
         evidence_ledger=None,
@@ -147,6 +150,7 @@ class RuntimePipeline:
         tradeability=None,
         config_resolver=None,
         conflict_registry=None,
+        universe_observer=None,
     ):
         cfg = load_yaml(config_path)
         econ_cfg = get_economics_config(cfg)
@@ -356,6 +360,22 @@ class RuntimePipeline:
         # construction no verdict can move; consumption is stage two and
         # arrives after its own enumeration.
         self.regime_recorder = regime_recorder
+        # D7 adaptive proposals, 2026-08-21. Same collaborator pattern:
+        # optional, defaulting None, guarded at its use site. `None` means no
+        # proposal is ever offered and behaviour is exactly as before.
+        #
+        # **PRODUCED AND MAPPED IN ONE ACT, DELIBERATELY.** `regime_fields`
+        # is the counter-example three lines above: produced into
+        # `PipelineResult` at stage one and never mapped onto `Evaluation`,
+        # so a test now asserts nothing downstream reads it and the C1 family
+        # still declines on a MAPPING gap. Splitting the two is what created
+        # that gap, so they are not split here.
+        self.adaptive_ledger = adaptive_ledger
+        # Order-book depth, 2026-08-21. Optional collaborator, defaulting
+        # None, guarded at its use site: `None` means no book is observed
+        # and every existing run keeps the record it had.
+        self.book_observer = book_observer
+        self.depth_band_bps = depth_band_bps
         # C5. The established collaborator pattern: optional, defaulting
         # None, guarded at the use site. `None` means no halt is ever
         # observed and behaviour is exactly as before.
@@ -421,6 +441,19 @@ class RuntimePipeline:
         self.conflict_registry = (
             conflict_registry if conflict_registry is not None
             else build_default_conflict_registry())
+
+        # UNIVERSE OBSERVER, wired 2026-08-20. `None` by default, and that is
+        # the honest default rather than a conservative one: a pipeline with
+        # no observer reports `universe_size=None`, which reads as "not
+        # observed". Defaulting to `len(traded_universe)` here would report a
+        # NOMINAL count on every decision as though breadth had been measured,
+        # and nominal breadth is the exact quantity §43 says means nothing —
+        # seventeen screened ETFs and seven of them measured the same 1.80
+        # effective on 2026-08-20.
+        #
+        # So the observer is supplied by whoever actually holds return series.
+        # The pipeline reports what it was given and invents nothing.
+        self.universe_observer = universe_observer
 
         # WHICH COMPONENTS WERE INJECTED RATHER THAN BUILT HERE, and why the
         # distinction decides everything downstream.
@@ -552,6 +585,62 @@ class RuntimePipeline:
             halt = f"SOURCE_DISAGREEMENT_UNRESOLVED:{resolved.reason}"[:200]
         return fields, halt, events
 
+    def _resolve_universe(self, market_event: dict) -> dict:
+        """What Apex can see of its universe at THIS decision.
+
+        Returns result fields, never raising: an observer that cannot answer
+        leaves `universe_size` None, which reads as "not observed" and is a
+        different claim from a universe of zero or one.
+
+        **`universe_size` is NOMINAL and that is what the field means** —
+        `g4_4_oracle` compares it against a registered `minimum_universe`, so
+        a count is the quantity being asked for. The EFFECTIVE figure, which
+        is the one §43 makes load-bearing, is not squeezed into this field: it
+        drives `UNIVERSE_BELOW_MINIMUM`, which fires on effective breadth
+        against §46's floor of 2 and not on the count. That split is the whole
+        design — reporting the count where a count is asked for, and judging
+        on effective breadth where a judgement is made.
+
+        No clock: the observer is asked about the event in front of it.
+        """
+        # **`exposure_fraction` IS DELIBERATELY NOT RETURNED HERE.**
+        # `capital_fields` already produces it from capital state, and a
+        # second producer of one field is R-002 exactly — the defect this
+        # programme exists to remove. Found the moment this was wired, by
+        # `PipelineResult` refusing two values for the keyword. The observer
+        # CONSUMES an exposure fraction to judge concentration; it does not
+        # own one.
+        #
+        # **`vol_ratio` IS RETURNED HERE, AND IT WAS CHECKED FIRST.** The
+        # comment above is the record of a duplicate producer caught by the
+        # type system, so the same check was run before adding this one:
+        # `PipelineResult.vol_ratio` is declared in `types.py` and NOTHING
+        # anywhere assigns it. C2-3 has been failing on that absence — the
+        # field was mapped end-to-end with no producer at the head of it.
+        observer = self.universe_observer
+        if observer is None:
+            return {"universe_size": None, "universe_events": (),
+                    "affected_instruments": (), "vol_ratio": None}
+        try:
+            a = observer.observe(market_event)
+        except Exception as exc:  # noqa: BLE001 - see below
+            # Fail-closed to "not observed", never to a count. A broken
+            # observer must not be able to report breadth it did not measure,
+            # and Domain A's finding was that failing closed by accident
+            # leaves nothing on the record — so the reason is carried.
+            return {"universe_size": None,
+                    "universe_events": (f"UNIVERSE_OBSERVER_FAILED:{type(exc).__name__}",),
+                    "affected_instruments": (), "vol_ratio": None}
+        return {
+            "universe_size": a.nominal_size,
+            "universe_events": tuple(a.events),
+            "affected_instruments": tuple(a.affected_instruments),
+            # None when unmeasurable, never 1.0. A book whose concentration
+            # could not be measured is not a concentrated book, and C2-3's
+            # oracle distinguishes the two.
+            "vol_ratio": a.vol_ratio,
+        }
+
     def _resolve_config(self, market_event: dict) -> tuple[dict, str | None]:
         """Resolve configuration for THIS decision and judge what it shows.
 
@@ -679,6 +768,48 @@ class RuntimePipeline:
             "environment": resolution.environment.value,
         }
 
+    def _depth_fields(self, symbol: str) -> dict:
+        """The book's depth for this instrument, or `{}` where none is wired.
+
+        **`{}` AND `None` MEAN DIFFERENT THINGS AND BOTH ARE DELIBERATE.**
+        No observer returns `{}` — the field keeps its default and the record
+        is exactly as it was. An observer that returns no book sets the field
+        to `None` explicitly, which says "we looked and there was no book",
+        and is not the same as a book with nothing in it.
+        """
+        if self.book_observer is None:
+            return {}
+        from adaptive_apex.data_vendors.order_book import (
+            DEFAULT_DEPTH_BAND_BPS)
+        book = self.book_observer.observe(symbol)
+        if book is None:
+            return {"depth_available_gbp": None}
+        band = self.depth_band_bps or DEFAULT_DEPTH_BAND_BPS
+        return {"depth_available_gbp": book.depth_within(band)}
+
+    def _adaptive_fields(self, resolution: AuthorityResolution,
+                         market_event: dict) -> dict:
+        """D7's proposal columns, from the same resolution governance reads.
+
+        **THE AUTHORITY COMES FROM THE RESOLUTION, NOT FROM A PARAMETER.**
+        `authority_granted` is what was actually held — a refused request holds
+        A0, never the class it asked for — so a proposal cannot be applied by
+        requesting A4 and being refused, which is F1-3's shape pointed at
+        adaptation.
+
+        Returns `{}` when no ledger is wired or nothing is due, so every
+        existing run keeps the record it had.
+        """
+        if self.adaptive_ledger is None:
+            return {}
+        tick = market_event.get("tick")
+        if tick is None:
+            return {}
+        outcome = self.adaptive_ledger.offer_due(
+            tick=int(tick),
+            authority_held=resolution.authority_granted)
+        return outcome.record_fields if outcome is not None else {}
+
     def observe(self, market_event: dict):
         """Show the ingest gate a bar without asking for a decision.
 
@@ -724,6 +855,12 @@ class RuntimePipeline:
         # fail-closed by accident, through a control aimed at something else,
         # and had nothing to show for it afterwards.
         config_fields, config_halt = self._resolve_config(market_event)
+        # Evaluated breadth, resolved alongside configuration and before any
+        # gate: every return path below spreads these, so a decision refused
+        # early still records what the universe looked like when it was
+        # refused. A field only present on the happy path would be missing
+        # exactly where a breadth collapse is most likely to matter.
+        universe_fields = self._resolve_universe(market_event)
         if config_halt is not None:
             return PipelineResult(
                 status="SKIPPED",
@@ -757,7 +894,7 @@ class RuntimePipeline:
                 gates_passed=(),
                 program_stage=None,
                 environment=None,
-                **config_fields,
+                **config_fields, **universe_fields,
             )
 
         # COMPONENTS. Before INGEST, before governance, before everything —
@@ -814,7 +951,7 @@ class RuntimePipeline:
                 program_stage=None,
                 environment=None,
                 **component_fields,
-            **config_fields,
+            **config_fields, **universe_fields,
             )
 
         # SOURCE. After components, before ingest — family B3, wired
@@ -896,7 +1033,7 @@ class RuntimePipeline:
                                  if self.screening_as_of else None),
                 authority_held=None, authority_requested=None, gates_passed=(),
                 program_stage=None, environment=None,
-                **component_fields, **config_fields, **capital_fields,
+                **component_fields, **config_fields, **universe_fields, **capital_fields,
             )
 
         ambiguity_fields = {"ambiguity_blocked": False, "ambiguous_actions": ()}
@@ -917,7 +1054,7 @@ class RuntimePipeline:
                                  if self.screening_as_of else None),
                 authority_held=None, authority_requested=None, gates_passed=(),
                 program_stage=None, environment=None,
-                **component_fields, **config_fields, **ambiguity_fields,
+                **component_fields, **config_fields, **universe_fields, **ambiguity_fields,
                 **value_fields,
             **capital_fields,
             )
@@ -960,7 +1097,7 @@ class RuntimePipeline:
                 program_stage=None,
                 environment=None,
                 **component_fields,
-                **config_fields,
+                **config_fields, **universe_fields,
                 **ambiguity_fields,
             **value_fields,
             **capital_fields,
@@ -999,7 +1136,7 @@ class RuntimePipeline:
                     program_stage=None,
                     environment=None,
                     **component_fields,
-                **config_fields,
+                **config_fields, **universe_fields,
                 **ambiguity_fields,
                 **value_fields,
                 **capital_fields,
@@ -1272,7 +1409,7 @@ class RuntimePipeline:
                     authority_held=None, authority_requested=None,
                     gates_passed=(), program_stage=None, environment=None,
                     **component_fields,
-                **config_fields,
+                **config_fields, **universe_fields,
                 **ambiguity_fields,
                 **value_fields,
                 **capital_fields,
@@ -1321,7 +1458,7 @@ class RuntimePipeline:
                 program_stage=None,
                 environment=None,
                 **component_fields,
-            **config_fields,
+            **config_fields, **universe_fields,
             **ambiguity_fields,
             **value_fields,
             **capital_fields,
@@ -1430,8 +1567,10 @@ class RuntimePipeline:
             session_state=(session.value if session else None),
             source_state=source_state,
                 **self._governance_fields(governance),
+                **self._adaptive_fields(governance, market_event),
+                **self._depth_fields(symbol),
                 **component_fields,
-            **config_fields,
+            **config_fields, **universe_fields,
             **ambiguity_fields,
             **value_fields,
             **capital_fields,
@@ -1483,8 +1622,10 @@ class RuntimePipeline:
             session_state=(session.value if session else None),
             source_state=source_state,
                 **self._governance_fields(governance),
+                **self._adaptive_fields(governance, market_event),
+                **self._depth_fields(symbol),
                 **component_fields,
-            **config_fields,
+            **config_fields, **universe_fields,
             **ambiguity_fields,
             **value_fields,
             **capital_fields,
@@ -1677,8 +1818,10 @@ class RuntimePipeline:
             **identity_fields,
             upcoming_fee_changes=upcoming_fee_changes,
             **self._governance_fields(decision.governance),
+            **self._adaptive_fields(decision.governance, market_event),
+            **self._depth_fields(symbol),
             **component_fields,
-        **config_fields,
+        **config_fields, **universe_fields,
         **ambiguity_fields,
         **value_fields,
         **capital_fields,

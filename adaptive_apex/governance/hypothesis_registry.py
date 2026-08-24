@@ -18,8 +18,26 @@ silently.
 No deflation function is built. `kill_criteria.KC4_MISSING` refuses to deflate
 and says why — Bonferroni, a deflated Sharpe and a raised KC1 multiple *"give
 different verdicts on the same margin"* — and no method is pre-registered.
-**KC1 is NOT deflated**: it stays a risk gate, with a deflated Sharpe ruled in
-as the significance test alongside it. No metric bridge is built here.
+~~**KC1 is NOT deflated**: it stays a risk gate, with a deflated Sharpe ruled
+in as the significance test alongside it.~~ **STRUCK 2026-08-20 — THIS
+SENTENCE ASSERTED A RULING THAT DID NOT EXIST.** Searched that day across the
+ruling register, `MILESTONE_LEDGER.md` and the whole tree: no ruling for a
+deflated Sharpe, or for any deflation method, was ever recorded. The ledger
+says the opposite in terms — *"No deflation formula is pre-registered
+anywhere"* (addendum at `MILESTONE_LEDGER.md:9152`).
+
+**It was right about the SHAPE and wrong about the METHOD, and unrecorded in
+either case** — which is the more instructive half. A governance module
+carrying an unrecorded ruling reads as authority to everything downstream,
+and this one sat directly above the count KC4 consumes.
+
+**Now true, and now RECORDED: R-KILL-3** (Hussain, 2026-08-20) rules that KC1
+is not deflated and stays a risk gate, with **Hansen's SPA** — not a deflated
+Sharpe — running alongside it as the significance test (R-KILL-1). No metric
+bridge is built here, and under R-KILL-3 none is needed: the bridge was
+unbuildable because return-per-maxDD is a path functional with no stable
+sampling distribution, which is a property of the metric rather than a gap in
+the tooling.
 
 THE R-002 ANSWER: `MULTIPLE_COMPARISONS_LEDGER` ALREADY IS THIS COUNT
 -----------------------------------------------------------------------

@@ -208,13 +208,21 @@ def test_the_only_divergence_from_milestone_9_is_the_one_the_ledger_records():
     edited to match current behaviour.
     """
     div = divergence_from_frozen()
+    # ~~E1-3 in the divergence set~~ — **IT LEFT ON 2026-08-21, AND THAT IS
+    # THE INTERESTING PART.** R-ECON-1 retuned the economics gate, E1-3
+    # stopped finding a newly-viable hypothesis, and its verdict returned to
+    # Milestone 9's ORIGINAL measured outcome. **A divergence closing is not
+    # progress here**: it means the M14 Step 1 tranche-4 improvement for this
+    # scenario has been undone by a later ruling, and the frozen record is
+    # once more what Apex produces. Nine remain.
     assert set(div) == {"F3-4", "F4-1", "F4-2", "E1-1", "E2-1",
-                       "E1-2", "F2-1", "E1-3", "E2-2", "F2-4"}, (
+                       "E1-2", "F2-1", "E2-2", "F2-4"}, (
         f"divergence from Milestone 9's measured outcome: {sorted(div)}. "
-        "Exactly ten are expected, each with a ledger entry: F3-4 (open "
+        "Exactly NINE are expected, each with a ledger entry: F3-4 (open "
         "item #10), F4-1/F4-2 (open item #18), E1-1/E2-1/E1-2/F2-1 "
-        "(M14 Step 1, 2026-08-06), and E1-3/E2-2/F2-4 (Step 1 tranche 4, "
-        "2026-08-07)."
+        "(M14 Step 1, 2026-08-06), and E2-2/F2-4 (Step 1 tranche 4, "
+        "2026-08-07). E1-3 was the tenth and RETURNED to M9's outcome "
+        "under R-ECON-1 on 2026-08-21."
     )
     for sid in ("F3-4", "F4-1", "F4-2"):
         assert div[sid] == (False, True), (

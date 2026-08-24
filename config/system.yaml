@@ -46,8 +46,23 @@ compliance:
   # place instruments are named, alongside the eligibility registry itself.
   # Two sources for one fact is R-002's shape. Accepted knowingly; nothing
   # structurally prevents the two drifting apart today.
+  # EXPANDED 2026-08-20, ratified by Hussain. Second member added under the
+  # governance route `runtime/universe_applicability.py` names: this key
+  # carrying more than one member is the stated unblocker for Milestone 8's
+  # ten register-gated scenarios.
+  #
+  # XRP-USD is DERIVED, not chosen: lowest measured correlation to BTC (0.466)
+  # of §8's ten Group A assets, equal-longest history (4,233 daily bars from
+  # 2015), and it clears §46's severe-stress-episode test. Predictions were
+  # recorded before this edit in
+  # artifacts/traded_universe_expansion_predictions_2026-08-20.md.
+  #
+  # SCREENED, NOT CERTIFIED. XRP-USD/kraken is CONDITIONAL / S4 / SCREENED
+  # with no ruling authority, sourced to Approval Pack v1.0 §8. Membership
+  # here is a decision to trade, and is not a Sharia compliance claim.
   traded_universe:
     - BTC-USD
+    - XRP-USD
 
   # Apex's declared Sharia claim posture, resolved against G1-CERT in
   # adaptive_apex/compliance/g1_cert.py (ARCH-06 amendment, ratified
@@ -155,10 +170,20 @@ gates:
   economics:
     enabled: true
     min_net_edge_bps: 25.0
-    min_edge_to_cost: 3.5
+    # ~~3.5~~ -> 2.0, R-ECON-1 (Hussain, 2026-08-21). With the haircut below
+    # this gives an effective bar of gross >= 4x round-trip cost, sitting ON
+    # S023's measured realistic edge-to-cost of 3.98-4.16 rather than below
+    # it. **Measured NOT to unblock the order path** (the harness alpha is
+    # 1.755x) and kept anyway, on the bar's own merits.
+    min_edge_to_cost: 2.0
     min_confidence: 0.55
     require_long_direction: true
-    edge_realization_haircut: 0.25
+    # ~~0.25~~ -> 0.5, R-ECON-1. The standard practitioner backtest-to-live
+    # haircut. **NOT 0.75**, which is defensible on implementation grounds
+    # alone but would drop selection protection that KC4 (R-KILL-1) has not
+    # yet arrived to replace - see R-ECON-2, which gates 0.75 on KC4 going
+    # live so the change happens by decision rather than by drift.
+    edge_realization_haircut: 0.5
     use_realistic_edge_gate: true
 
 live:

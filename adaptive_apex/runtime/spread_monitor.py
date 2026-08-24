@@ -73,6 +73,73 @@ EVENT_SPREAD_DIVERGENCE = "SPREAD_DIVERGENCE"
 #: observations a stable profile needs informed it, because none exists.
 PHASE_CAPACITY = 10_000
 
+#: The record field that would carry depth if a book feed existed. It is
+#: DECLARED on `Evaluation` and populated by nothing — which is the checkable
+#: value the unblocker below is anchored on.
+ORDER_BOOK_DEPTH_FIELD = "depth_available_gbp"
+
+#: What would unblock C3-2 and C3-4, and **it is ONE condition for both**.
+#:
+#: **WHY THIS MODULE IS ITS HOME**, argued from the code rather than by
+#: convenience — three reasons, and no new module is created:
+#:
+#: 1. This module already owns the boundary between the quote Apex receives and
+#:    the book it does not. Its docstring states the arriving side in terms:
+#:    *"`spread_bps` arrives on every market event and reaches the feature
+#:    engine"*. Depth and book-side would arrive on that same feed and do not
+#:    arrive at all. One home for one fact.
+#: 2. It already carries `KNOWN_GAPS` — a declared list of what quote data
+#:    cannot answer here and why. An order-book absence is that same kind of
+#:    fact, and a second module asserting what the feed provides would be two
+#:    sources for one claim: R-002's shape.
+#: 3. The alternatives are each wrong on their own subject. `parameter_store`
+#:    owns fits and their inputs, which is C3-3's question, not this one.
+#:    `cost_registry` owns dated fee schedules — a book feed is not a price we
+#:    were charged. `tradeability` owns whether an instrument may be traded,
+#:    not what the market data describes.
+#:
+#: **ONE ANCHOR FOR TWO SCENARIOS, because it is one data source.** C3-2 needs
+#: depth at the quote; C3-4 needs which side of the book is present. Both
+#: arrive from an order-book feed or neither does, and two wordings would let a
+#: reader think there were two conditions to satisfy.
+ORDER_BOOK_UNBLOCKER = (
+    "AN ORDER-BOOK FEED. Apex receives TOP-OF-BOOK ONLY: a spread arrives on "
+    "every market event and reaches the feature engine, and nothing about the "
+    "book behind it does. C3-2 needs the size available at the quote and C3-4 "
+    "needs which side of the book is present; both come from an order-book "
+    f"feed or neither does. The checkable value is `{ORDER_BOOK_DEPTH_FIELD}` "
+    "on `Evaluation` — DECLARED on the record and populated by nothing, on any "
+    "path, in either harness. "
+    "~~This is a DATA-SOURCE condition, not an engineering one: no amount of "
+    "code derives depth from a top-of-book spread, so a detector written "
+    "today would observe nothing and its scenario would pass vacuously.~~ "
+    "**CLAUSE CORRECTED 2026-08-21 — THE SOURCE HALF IS DISCHARGED FOR CRYPTO "
+    "AND THIS IS NOW AN ENGINEERING CONDITION.** "
+    "`data_vendors/kraken_depth_adapter.py` fetches Kraken's public book "
+    "(free, unauthenticated, no contract) and `data_vendors/order_book.py` "
+    "maps it to a canonical snapshot answering both questions — "
+    "`depth_within` for C3-2, `imbalance` for C3-4. Checked the same day: "
+    "EODHD, the estate's existing vendor, sells no order-book product at ANY "
+    "tier, so the original 'a feed must be bought' reading was correct about "
+    "EODHD and wrong about the venue. "
+    "**WHAT REMAINS IS WIRING**: no market event carries depth and no path "
+    "writes the field, so a detector written today would STILL observe "
+    "nothing. The vacuity warning stands; only its cause has moved. ETF depth "
+    "is a separate and still-unacquired question, and nothing in the register "
+    "turns on it today."
+)
+
+
+def order_book_unblocker() -> str:
+    """What would unblock C3-2 and C3-4.
+
+    Reached through a function so the harness REFERENCES this condition rather
+    than copying it — `universe_applicability.shared_unblocker()`'s shape.
+    Identity is what proves a caller consulted it instead of pasting the text.
+    """
+    return ORDER_BOOK_UNBLOCKER
+
+
 KNOWN_GAPS: tuple[str, ...] = (
     "The recompute is NOT built. E2-1 asks for two things — notice the "
     "widening, and recompute net edge from it — and this module does the "

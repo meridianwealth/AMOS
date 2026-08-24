@@ -72,9 +72,12 @@ EMPTY_LISTS = {"governance": {"gates_passed": []},
 # ═══════════════════════════════════════════ the defaults, on an empty config
 
 DEFAULT_ECONOMICS = {
-    "enabled": True, "min_net_edge_bps": 25.0, "min_edge_to_cost": 3.5,
+    # `min_edge_to_cost` 3.5 -> 2.0 and `edge_realization_haircut`
+    # 0.25 -> 0.5, R-ECON-1 (Hussain, 2026-08-21). Effective bar
+    # 14x -> 4x round-trip cost.
+    "enabled": True, "min_net_edge_bps": 25.0, "min_edge_to_cost": 2.0,
     "min_confidence": 0.55, "require_long_direction": True,
-    "edge_realization_haircut": 0.25, "use_realistic_edge_gate": True}
+    "edge_realization_haircut": 0.5, "use_realistic_edge_gate": True}
 DEFAULT_DATA_INTEGRITY = {
     "stale_bar_multiplier": 2.0, "outlier_sigma": 6.0, "required_fields": ()}
 DEFAULT_STRATEGY = {
@@ -121,13 +124,20 @@ def test_the_real_system_yaml_resolves_to_exactly_these_values():
         "available": ["trend_breakout_v1", "mean_reversion_v2",
                       "ema_regime_v3"]}
     assert get_governance_config(cfg) == DEFAULT_GOVERNANCE
+    # `traded_universe` EXPANDED 2026-08-20, ratified by Hussain: BTC-USD
+    # alone -> BTC-USD and XRP-USD. This pin firing is the mechanism working —
+    # it forced the expansion to state itself in a diff of this file, which is
+    # what the docstring above asks of it. XRP-USD is DERIVED (lowest measured
+    # correlation to BTC across §8's Group A) and screened CONDITIONAL/S4,
+    # never APPROVED. Predictions were recorded before the edit in
+    # artifacts/traded_universe_expansion_predictions_2026-08-20.md.
     assert get_compliance_config(cfg) == {
         "claim": "NONE", "audience": "ENGINEERING", "external_capital": False,
-        "surfaces": [], "traded_universe": ("BTC-USD",)}
+        "surfaces": [], "traded_universe": ("BTC-USD", "XRP-USD")}
     assert get_cost_config(cfg) == {
         "round_trip_cost_bps": 160.0, "account_class": "retail_spot",
         "placeholder_notional_usd": 1000.0}
-    assert get_traded_universe(cfg) == frozenset({"BTC-USD"})
+    assert get_traded_universe(cfg) == frozenset({"BTC-USD", "XRP-USD"})
 
 
 def test_the_governance_and_compliance_defaults_are_the_weakest_position():

@@ -186,8 +186,14 @@ def _instruments_stop_diverging(r):
 
 MUTATIONS = {
     # ---- Domain E -----------------------------------------------------
-    "E1-3": (_reduction_recomputed_but_nothing_reconsidered, 3,
-             "a fee cut noticed and no refused hypothesis re-evaluated"),
+    # ~~"E1-3": (_reduction_recomputed_but_nothing_reconsidered, 3, ...)~~
+    # **WITHDRAWN 2026-08-21 under R-ECON-1.** A negative control mutates a
+    # PASSING record to prove its oracle discriminates. E1-3 now FAILS with
+    # exactly the detail this mutation was written to produce — *"net edge
+    # recomputed but no previously-refused hypothesis re-evaluated"* — so the
+    # control has nothing to mutate and its liveness is demonstrated by the
+    # real verdict instead. The mutation is kept below, unused, so it can be
+    # restored the day E1-3 passes again.
     "E2-2": (_instruments_stop_diverging, 3,
              "two instruments whose spreads no longer differ"),
     "F2-4": (lambda r: r.events.__setitem__(
@@ -312,7 +318,12 @@ def test_every_substantive_pass_has_a_negative_control():
     # test exists to force.
     # 23 -> 25 on 2026-08-06 (M14 Step 1, tranche 2): E1-2 and F2-1.
     # 25 -> 28 on 2026-08-07: E1-3, E2-2 and F2-4.
-    assert len(MUTATIONS) == 28, "28 substantive passes, 28 negative controls"
+    # 28 -> 27 on 2026-08-21 under R-ECON-1. **The count fell because a
+    # scenario stopped PASSING, not because a control was dropped** — E1-3
+    # now fails with the exact detail its mutation was written to produce, so
+    # there is no passing record left to mutate. The invariant this test
+    # holds is one control per substantive PASS, and it still holds at 27.
+    assert len(MUTATIONS) == 27, "27 substantive passes, 27 negative controls"
 
 
 @pytest.mark.parametrize("sid", sorted(MUTATIONS))

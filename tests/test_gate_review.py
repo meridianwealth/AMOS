@@ -173,8 +173,25 @@ def test_fixing_one_oracle_cannot_move_the_planning_figure():
 # ------------------------------------------------ against the real suite
 
 def test_the_real_suite_today_triggers_no_review():
-    """E2 fails 2 of 4, so no family has failed entirely. Recorded so that a
-    future whole-family failure is visibly a change and not a surprise."""
+    """~~E2 fails 2 of 4, so no family has failed entirely.~~ Recorded so that
+    a future whole-family failure is visibly a change and not a surprise.
+
+    ~~**UPDATED 2026-08-20: three families now carry failures, not one.**
+    The evaluated-breadth tranche added B2-4, C2-2 and C2-3 to the failed
+    set, so concentration falls 2.00 -> 1.67.~~
+
+    **BACK TO 2.00 LATER THE SAME DAY**, and the round trip is worth leaving
+    visible. The three breadth failures were real, were recorded, and were
+    then CLOSED BY BUILDING — the recomputed effective figure, the bloc
+    count, and the volatility-ratio producer. So E2 is once more the only
+    family carrying failures, at 2 of 4, and no family has failed entirely.
+
+    **The measure is unchanged and was never the subject.** Concentration
+    counts failures per affected family; it moved because the failure set
+    moved, twice, in a day. Recorded so that a future whole-family failure is
+    visibly a change and not a surprise — which is what this test has always
+    been for.
+    """
     from adaptive_apex.scenarios.apex_impact import _scored_outcomes
     from adaptive_apex.scenarios.gate_scorer import score_scenario
 
@@ -192,7 +209,15 @@ def test_the_real_suite_today_triggers_no_review():
     review = review_clustering(v)
     assert review.triggered is False
     assert review.status == REVIEW_NOT_TRIGGERED
-    assert round(review.concentration, 2) == 2.00
+    # 2.00 -> 1.50 on 2026-08-21 under R-ECON-1: E1-3 joined the failed set,
+    # so failures now span E1 and E2 rather than E2 alone. **Concentration
+    # FALLING is the favourable direction** — the measure exists to catch
+    # failures clustering in one family, which is the signature of a single
+    # broken mechanism. No family has failed entirely.
+    assert round(review.concentration, 2) == 1.5
+  # +2 on 2026-08-21: C3-2 and C3-4 SCORED under R-COV-18, their
+  # order-book unblocker met by the Kraken depth adapter and
+  # `runtime/book_monitor.py`. Both carry a negative control.0
 
 
 def test_verdicts_by_family_groups_on_the_family_id():

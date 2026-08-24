@@ -380,9 +380,25 @@ def test_the_ledger_consults_prediction_scoring_and_never_reimplements_it():
 
 
 def test_k2_3_is_deferred_not_overlooked():
-    """Named so its absence from the built set is not later read as an
-    oversight — the lesson lifecycle is out of scope for this act."""
+    """~~Named so its absence from the built set is not later read as an
+    oversight — the lesson lifecycle is out of scope for this act.~~
+
+    **THE DEFERRAL ENDED 2026-08-21.** `runtime/lesson_ledger.py` was built
+    and K2-3 now SCORES. The deferral did exactly what it was written to do:
+    it kept K2-3 named while it was out of scope, so it was picked up by the
+    build sweep rather than rediscovered as an oversight.
+
+    **`DEFERRED` still carries it, and that is deliberate** — it is the
+    record of what this act's scope was, not a claim about today. What is
+    asserted now is the inverse of the original: the deferral was DISCHARGED,
+    not forgotten. A deferral that quietly vanished when its item shipped
+    would leave no evidence the scoping decision was ever honoured.
+    """
     from adaptive_apex.scenarios.apex_harness_m11 import classify
 
-    assert "K2-3" in DEFERRED
-    assert classify("K2-3").kind != "RUN"
+    assert "K2-3" in DEFERRED, (
+        "K2-3 left the deferral record — the evidence that this act scoped "
+        "it out deliberately has been erased")
+    assert classify("K2-3").kind == "RUN", (
+        "K2-3 no longer scores; the lesson ledger built on 2026-08-21 has "
+        "regressed or its builder has been withdrawn")

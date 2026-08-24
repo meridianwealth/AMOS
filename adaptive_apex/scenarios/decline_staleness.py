@@ -51,7 +51,22 @@ PACKAGE = pathlib.Path(__file__).resolve().parent.parent
 #: The directories whose contents a decline of the form "Apex has no X" is
 #: implicitly a claim about. `scenarios/` is excluded deliberately — it is the
 #: harness, and a change there is not a change in Apex's capability.
-WATCHED = ("runtime", "execution")
+#: ~~("runtime", "execution")~~ — **`data_vendors` ADDED 2026-08-21, and the
+#: omission had already cost something.** On that day
+#: `data_vendors/order_book.py` and `data_vendors/kraken_depth_adapter.py`
+#: arrived — an order-book feed, the exact capability C3-2 and C3-4 decline
+#: for — and this guard did not fire, because the directory was not watched.
+#: The guard whose entire job is noticing that the ground under a decline
+#: moved was blind to the ground it moved on.
+#:
+#: **WHY IT WAS ONLY TWO DIRECTORIES**, so the fix is not read as the original
+#: being careless: every decline this file was built for said "Apex has no X",
+#: and Apex's capabilities lived in `runtime/` and `execution/`. Data
+#: ACQUISITION was not a capability any decline turned on — until C3-2 and
+#: C3-4 were routed on a DATA-SOURCE condition, which is a claim about a
+#: vendor surface and not about Apex's own code. The category that broke the
+#: assumption arrived after the assumption did.
+WATCHED = ("runtime", "execution", "data_vendors")
 
 
 def surface() -> tuple:
@@ -248,8 +263,228 @@ def surface() -> tuple:
 #:   * C3's `absent_symbol` is still the only one declared, still absent.
 #:   * **Harvest is NONE.** This act scores no scenario, and that is stated so
 #:     the absence is not later read as an oversight.
-VERIFIED_ON = "2026-08-14"
+#: **RE-VERIFIED 2026-08-20 on the arrival of `runtime/universe_state.py`** —
+#: the seventeenth re-verification, and the first where the guard caught a
+#: decline going stale rather than confirming none had.
+#:
+#:   * **Scan performed, not assumed.** Every decline's reason and evidence
+#:     was searched for `universe`, `breadth`, `correlat`, `concentrat`,
+#:     `exposure`, `instrument`, `cross-name`, `bloc`, `subset` and `multi`.
+#:     17 declines matched.
+#:   * **Of the 17: 7 are unrelated** — C1-1/C1-3 (regime), C3-2/C3-3
+#:     (liquidity), G2-4 (component health plus #54), H1-4 (signal sign plus
+#:     #54), RG2-2 (estimator wiring). None turns on breadth.
+#:   * **10 are the register-gated set** (B2×4, C2×4, G4-3, G4-4). ~~The
+#:     mechanism they lack now EXISTS, and they are still declined: nothing
+#:     consumes it. `PipelineResult.universe_size` is None, and no code path
+#:     writes `affected_instruments`. A module existing is not a decision path
+#:     reading it — the same distinction the power-gate arrival turned on.~~
+#:   * **But their reason had gone FALSE**, and that is this act's harvest.
+#:     It claimed "Apex trades exactly one instrument"; `traded_universe`
+#:     carried two from 2026-08-20. Corrected in `apex_harness_m11.py` and in
+#:     `universe_applicability.py`'s own header, struck rather than rewritten.
+#:   * ~~**Harvest is NONE SCOREABLE, ONE CORRECTED.**~~
+#:
+#:   **SUPERSEDED LATER THE SAME DAY. HARVEST IS EIGHT SCOREABLE, TWO
+#:   RE-GROUNDED, ONE CORRECTED.** The struck paragraph was accurate when
+#:   written and stopped being accurate within hours: the pipeline was wired
+#:   to the observer, the builders were written, and B2-1/B2-3/B2-4/C2-1/
+#:   C2-2/C2-3/C2-4/G4-4 scored — five passing, three failing on real gaps.
+#:
+#:   **The distinction it drew was RIGHT and is why the harvest happened.**
+#:   "A module existing is not a decision path reading it" is what sent the
+#:   work to `pipeline.py` and the builders rather than stopping at the
+#:   module. This entry is left struck rather than deleted precisely because
+#:   the reasoning survives its own conclusion — a reader needs to see a
+#:   correct principle producing a temporary verdict, or they will read every
+#:   struck line here as an error.
+#:
+#:   **The two that stayed declined were RE-GROUNDED, not left.** B2-2 and
+#:   G4-3 were declining against a condition that had just been discharged,
+#:   which would have made them stale the moment the eight moved. B2-2 needs
+#:   a liquid/thin classification Apex does not make; G4-3's every limb gates
+#:   on an order Apex never places (#54), so scoring it would have been a
+#:   vacuous pass. Neither reason is about universe size and neither ever
+#:   was — the shared blocker had been covering two unrelated absences.
+#:
+#:   **THIS TRIGGERED R-COV-16** (out-of-scope count 10 -> 2), which is an
+#:   OPEN QUESTION and is Hussain's to rule. Recorded here because a guard
+#:   that harvests a scenario set and does not say it moved a governance
+#:   tripwire is under-reporting its own effect.
+#: **18th re-verification, 2026-08-21 — `runtime/order_rejection.py`.**
+#: Harvest: **FOUR RE-ROUTED, NONE SCOREABLE YET.**
+#:
+#: The module was built to close D3's gap, so the arrival was EXPECTED — the
+#: first time this guard has fired on a module built deliberately against
+#: declines it was known to affect. That does not make the re-verification a
+#: formality: the question is which declines moved, and the answer was not
+#: the obvious one.
+#:
+#:   * **D3-1..D3-4 leave R3_MECHANISM_ABSENT for BLOCKED.** Every field and
+#:     event their oracles read now has a producer, so "the mechanism is
+#:     absent" became false. What is missing is a BUILDER feeding it, which is
+#:     §46.3's *sound, but not presently exercisable* — the same third
+#:     condition yesterday's breadth work had to state separately.
+#:   * **The guard was NOT what caught this, and that is the finding.**
+#:     `test_decline_evidence`'s `absent_symbol` check caught it first: D3-1
+#:     and D3-3 named `order_rejection:RejectionClass`, the symbol resolved,
+#:     and the suite went red within minutes of the module landing. A
+#:     falsifiable claim beat a scheduled re-read.
+#:   * **D3-2 and D3-4 did NOT trip that check**, and they were equally
+#:     stale. They named `RetryPolicy` and `UnmappedRejection` — names the
+#:     build did not use, because the bound lives on `RejectionLedger` and
+#:     UNMAPPED is a `RejectionClass` member. Their symbols still do not
+#:     resolve while the capability plainly exists. **`absent_symbol` is
+#:     falsifiable only where the builder happens to choose the predicted
+#:     name**, and that limit is recorded here rather than worked around.
+#:   * Nothing else moved: no other decline rests on rejection handling.
+#:
+#: **19th re-verification, 2026-08-21 — `runtime/latency_monitor.py`.**
+#: Harvest: **FOUR RE-ROUTED, NONE SCOREABLE YET**, and the same shape as the
+#: 18th an hour earlier. D4-1..D4-4 leave R3_MECHANISM_ABSENT for BLOCKED: the
+#: module produces `latency_ms`, `exit_latency_ms` and the effective data age,
+#: and emits LATENCY_SPIKE, LATENCY_DEGRADING and EFFECTIVE_AGE_EXCEEDED, so
+#: "no latency concept anywhere" became false. What is missing is a builder
+#: reporting round trips.
+#:
+#:   * **THE `absent_symbol` GUARD CAUGHT ONE OF FOUR.** The four named
+#:     `LatencyMonitor`, `LatencyAlarm`, `ExitLatency` and `LatencyTrend`.
+#:     Only the first resolves — the alarm, the exit path and the trend are
+#:     BEHAVIOURS of `LatencyMonitor`, not types. **Predicting a class per
+#:     behaviour over-predicts almost every time**, which is now measured
+#:     rather than suspected: 2 of 4 on D3, 1 of 4 on D4.
+#:   * **D4-3 is blocked on a BUILD as well as a builder**, and says so in its
+#:     own note rather than sharing the family's. Its oracle wants SIZING to
+#:     reference exit latency; `latency_monitor` measures the two paths apart,
+#:     and nothing in `sizing.py` reads either. A builder alone will not clear
+#:     it, and recording that now stops it being discovered mid-harvest.
+#:
+#: **20th re-verification, 2026-08-21 — `runtime/slippage_model.py`.**
+#: Harvest: **FOUR RE-ROUTED, NONE SCOREABLE YET.** D1-1..D1-4 leave
+#: R3_MECHANISM_ABSENT for BLOCKED. The module produces
+#: `modelled_slippage_bps` (size- and regime-aware), `realised_slippage_bps`
+#: and `slippage_model_version`, and emits SLIPPAGE_DIVERGENCE and TAIL_FILL.
+#:
+#:   * **The struck declines' central claim was RIGHT and shaped the build.**
+#:     They said `cost_divergence.py` is not this mechanism because it
+#:     compares realised COST against a fee SCHEDULE while slippage is
+#:     execution price against DECISION price. The two stayed separate for
+#:     exactly that reason.
+#:   * **`absent_symbol` scorecard, three days running: 4 of 12.** D3 2/4,
+#:     D4 1/4, D1 1/4. Every miss has the same shape — a BEHAVIOUR predicted
+#:     as a TYPE (`SlippageDispersion`, `RegimeSlippageModel`,
+#:     `SizeAwareSlippage`, `RetryPolicy`, `LatencyAlarm`, `ExitLatency`,
+#:     `LatencyTrend`). The guard works; the naming convention it depends on
+#:     is the part that does not, and one third is now a measured rate rather
+#:     than an impression.
+#:   * **A THRESHOLD DIVERGENCE WAS FOUND AND DELIBERATELY NOT RESOLVED.**
+#:     `latency_monitor.SPIKE_ALARM_MS` is 1000ms and
+#:     `family_d.LATENCY_ALARM_MS` is 500ms, so Apex is LOOSER than the check
+#:     D4-2 will apply. Aligning it would be scoping a build to its own check
+#:     (R3). Disclosed in D4-2's note so the resulting failure is read as the
+#:     finding it is.
+#:
+#: **21st re-verification, 2026-08-21 — `runtime/price_reconciliation.py` and
+#: `runtime/venue_availability.py`.** Harvest: **TWO RE-ROUTED, AND TO
+#: DIFFERENT PLACES, WHICH IS THE FINDING.**
+#:
+#:   * **D5-3 -> BLOCKED on a builder.** Its Class 3 limb needs no order, so
+#:     a builder alone makes it scoreable.
+#:   * **D5-4 -> BLOCKED on #54, mechanism notwithstanding.** `d5_4_oracle`
+#:     requires evaluations with `order_size_gbp > 0` at an AVAILABLE venue
+#:     and fails Class 3 when it finds none. With no orders it finds none
+#:     always — **a FALSE FAILURE against a venue mechanism that behaves
+#:     correctly.** Building the capability did NOT make it scoreable, and
+#:     assuming it had is the error this re-read exists to prevent.
+#:   * `absent_symbol` scorecard: 2 of 2 resolved this time
+#:     (`PriceDisagreement`, `VenueAvailability`) — the first clean sweep,
+#:     and both were predicted as NOUNS for things that genuinely are types.
+#:     Running total 6 of 14.
+#:
+#: **22nd re-verification, 2026-08-21 — the closing sweep.**
+#: `runtime/rebalance.py`, `runtime/numeric_integrity.py`,
+#: `runtime/cross_sectional.py`, `runtime/lesson_ledger.py`.
+#: Harvest: **SEVEN RE-ROUTED — SIX to a builder, ONE to #54.**
+#:
+#:   * H3-3, H3-4, A4-2, J3-1, J3-4, K2-3 -> BLOCKED on a builder.
+#:   * **H3-1 -> BLOCKED on #54**, mechanism notwithstanding: its oracle
+#:     opens `if e.order_size_gbp <= 0 ... continue`, so with no order it
+#:     compares nothing and returns ok(). **The H3 family splits on
+#:     ORDER-GATING, not on mechanism** — the third time in two days that
+#:     building a capability did not make its siblings equally scoreable.
+#:   * **`R3_MECHANISM_ABSENT` now stands at 2**, from 23 on 2026-08-20.
+#:     C6-4 is the only member of `_BACKLOG_TRANCHE` left and is correctly
+#:     there: its blocker is a REGISTERED CROSS-CLASS UNIVERSE, a governance
+#:     act rather than a module. `cross_sectional.py` judges one tick ACROSS
+#:     instruments; C6-4 needs one strategy across ASSET CLASSES and
+#:     HORIZONS.
+#:   * `absent_symbol` scorecard, final: **10 of 21 resolved.** Every miss
+#:     was a BEHAVIOUR predicted as a TYPE. Under half, measured across the
+#:     whole sweep — the guard is real and its hit rate is a coin flip.
+#:
+#: **23rd re-verification, 2026-08-21 — the closing pair.**
+#: `runtime/liquidity_regime.py`, `runtime/cross_class.py`.
+#: Harvest: **TWO RE-ROUTED. `R3_MECHANISM_ABSENT` IS NOW ZERO.**
+#:
+#:   * **C3-1 -> BLOCKED on #54.** `liquidity_regime.py` was built to the
+#:     2026-08-19 ruling and stamps every `CostBasis` with a regime version,
+#:     so "costing at the old regime" is expressible. But `c3_1_oracle`'s
+#:     whole body sits inside `if e.order_size_gbp > 0`. **The C3 family is
+#:     blocked on THREE different things** — mechanism (was C3-1), data
+#:     conditions (C3-2/3/4), and now an order path — which a family-level
+#:     reading missed twice.
+#:   * **C6-4 -> BLOCKED on a GOVERNANCE act.** `cross_class.py` emits
+#:     CROSS_CLASS_SCAN even when the scan finds nothing, and makes HOLD
+#:     compete as a scored candidate. `CrossClassScanner` REFUSES to
+#:     construct without a registered cross-class universe, so the blank
+#:     bracket is now unrepresentable rather than merely honoured.
+#:   * **THE GUARD THAT CAUGHT C3-1 WAS MODULE-GRANULAR, AND THAT IS WHY IT
+#:     WORKED.** `test_the_liquidity_symbol_still_does_not_resolve` imported
+#:     the MODULE. Its `absent_symbol` sibling named a CLASS
+#:     (`LiquidityRegime`) and the build produced `LiquidityMonitor`, so the
+#:     symbol check would have stayed silent. Across the whole sweep the
+#:     class-granular checks fired 10 times in 21; **the one module-granular
+#:     check fired 1 for 1.** That is the design lesson of the two days: ask
+#:     whether the CONCEPT arrived, not whether a guessed class name did.
+VERIFIED_ON = "2026-08-21"
 VERIFIED_SURFACE = (
+    #: ═══════ `data_vendors/` ENTERS THE SURFACE, 2026-08-21 ═══════
+    #: Twelve modules become visible at once because the DIRECTORY was added,
+    #: not because twelve capabilities arrived. The declines were re-read
+    #: against them — mechanically, by scanning every classification's reason
+    #: and unblocker for data-source language (feed, vendor, order book,
+    #: depth, series, acquisition). **Four hits, and the harvest is NIL:**
+    #:
+    #:   * **C3-2, C3-4** — the order-book feed. The SOURCE now exists
+    #:     (`kraken_depth_adapter.py`), so their unblocker's "DATA-SOURCE
+    #:     condition, not an engineering one" clause is FALSE for crypto and
+    #:     has been struck at its home in `spread_monitor.ORDER_BOOK_UNBLOCKER`.
+    #:     They stay BLOCKED: `depth_available_gbp` is still populated by
+    #:     nothing on any path, so a detector today still observes nothing.
+    #:     **The cause of the vacuity moved; the vacuity did not.**
+    #:   * **C3-3** — `source_series`. Unaffected by these modules, which are
+    #:     crypto depth. Measured separately on 2026-08-21 at 1.959 effective
+    #:     instruments against a minimum of 2.
+    #:   * **G4-1** — reads `depth_available_gbp`. Its note claims the field
+    #:     IS produced by `spread_monitor.py`; that claim was already found
+    #:     false and is a recorded record defect. Still false, and these
+    #:     modules make the field PRODUCIBLE, not produced.
+    #:
+    #: **THIS RE-READ IS WHY THE DIRECTORY WAS ADDED**, and the omission had
+    #: already cost one: the depth adapter landed earlier the same day and
+    #: this guard did not fire.
+    "data_vendors/base.py",
+    "data_vendors/default_registry.py",
+    "data_vendors/eodhd_adapter.py",
+    "data_vendors/exceptions.py",
+    "data_vendors/http_client.py",
+    "data_vendors/kraken_depth_adapter.py",
+    "data_vendors/order_book.py",
+    "data_vendors/pit_reconstructor.py",
+    "data_vendors/quality_checks.py",
+    "data_vendors/registry.py",
+    "data_vendors/storage.py",
+    "data_vendors/verification_gate.py",
     "execution/cost_model.py",
     "execution/cost_registry.py",
     "execution/fees.py",
@@ -260,9 +495,38 @@ VERIFIED_SURFACE = (
     "execution/live_ibkr_adapter.py",
     "execution/live_kraken_adapter.py",
     "execution/live_order_router.py",
+    #: ARRIVED 2026-08-21, Act 3. The F7 declines WERE re-read against it
+    #: before this line was added — the guard's own instruction — and the
+    #: outcome is recorded on F7-1: its first clause (§21 D7 built) is
+    #: discharged and struck, its other two (produced, mapped) stand, and the
+    #: family stays BLOCKED. **Nothing became scoreable**, which is the
+    #: harvest result rather than the absence of one.
+    "runtime/adaptive_proposal.py",
     "runtime/ambiguity.py",
     "runtime/approval_ledger.py",
     "runtime/attribution.py",
+    #: ARRIVED 2026-08-21. The declines WERE re-read against it, and this is
+    #: the entry where the re-read did NOT end in "nothing moved".
+    #:
+    #: **C3-2 and C3-4's unblocker is now MET on its engineering terms.** This
+    #: module produces `DEPTH_REDUCED` and `ONE_SIDED_BOOK`, both of which had
+    #: no producer anywhere; with `data_vendors/order_book.py` and the
+    #: pipeline's `book_observer`, `depth_available_gbp` reaches the record.
+    #: Builders exist for both scenarios and both oracles PASS on real
+    #: monitor-produced verdicts.
+    #:
+    #: **HARVEST IS NIL ANYWAY, BY A GOVERNANCE DECISION AND NOT AN ABSENCE.**
+    #: Scoring them moved 28 checks, and `test_c3_reclassification.py` and
+    #: `test_domain_c_rulings.py` pin the disposition Domain C's rulings gave
+    #: these two: BLOCKED, raised to architecture, each carrying a named owner.
+    #: Leaving that state is a ruling and the operator takes it. The full
+    #: reasoning, and the two facts the ruling needs, are recorded at the
+    #: entries themselves in `apex_harness_m11._C3_BLOCKED`.
+    #:
+    #: G4-1 was re-read too and is NOT harvested: its class-3 limb reads
+    #: `depth_available_gbp`, which is now producible, but no G4 builder wires
+    #: an observer and its other limb is order-gated on #54.
+    "runtime/book_monitor.py",
     "runtime/call_store.py",
     "runtime/candidate_values.py",
     "runtime/capital_state.py",
@@ -270,6 +534,8 @@ VERIFIED_SURFACE = (
     "runtime/config_resolution.py",
     "runtime/corporate_actions.py",
     "runtime/cost_divergence.py",
+    "runtime/cross_class.py",
+    "runtime/cross_sectional.py",
     "runtime/data_integrity.py",
     "runtime/economics.py",
     "runtime/evidence_ledger.py",
@@ -281,6 +547,19 @@ VERIFIED_SURFACE = (
     "runtime/kernel.py",
     "runtime/kill_conditions.py",
     "runtime/kill_switch.py",
+    "runtime/latency_monitor.py",
+    "runtime/lesson_ledger.py",
+    #: ARRIVED 2026-08-21. The declines WERE re-read against it before this
+    #: line was added. **B2-2 was harvested** — its entry named the missing
+    #: per-name liquid/thin split exactly, this module supplies it, and the
+    #: scenario now scores (kind NOT_APPLICABLE -> APPLICABLE, out-of-scope
+    #: ceiling 2 -> 1 in the same act per R-COV-16). G4-3 was re-read and NOT
+    #: harvested: its blocker is #54, which this does not touch. C3-1..C3-4
+    #: were re-read and are unaffected — this module is the CROSS-SECTIONAL
+    #: axis and C3 declines on the temporal one, which is
+    #: `liquidity_regime.py`'s subject.
+    "runtime/liquidity_profile.py",
+    "runtime/liquidity_regime.py",
     "runtime/live_bot.py",
     "runtime/live_event_enricher.py",
     "runtime/live_lifecycle.py",
@@ -289,7 +568,9 @@ VERIFIED_SURFACE = (
     "runtime/live_reconcile.py",
     "runtime/live_risk.py",
     "runtime/live_state_store.py",
+    "runtime/numeric_integrity.py",
     "runtime/open_positions.py",
+    "runtime/order_rejection.py",
     "runtime/paper_bot.py",
     "runtime/paper_live_runner.py",
     "runtime/paper_portfolio.py",
@@ -300,6 +581,8 @@ VERIFIED_SURFACE = (
     "runtime/pipeline.py",
     "runtime/power_gate.py",
     "runtime/prediction_ledger.py",
+    "runtime/price_reconciliation.py",
+    "runtime/rebalance.py",
     "runtime/reconcile.py",
     "runtime/regime_assess.py",
     "runtime/regime_events.py",
@@ -310,6 +593,7 @@ VERIFIED_SURFACE = (
     "runtime/session_calendar.py",
     "runtime/signal_identity.py",
     "runtime/sizing.py",
+    "runtime/slippage_model.py",
     "runtime/source_health.py",
     "runtime/spread_monitor.py",
     "runtime/trade_lifecycle.py",
@@ -318,6 +602,8 @@ VERIFIED_SURFACE = (
     "runtime/types.py",
     "runtime/universe.py",
     "runtime/universe_applicability.py",
+    "runtime/universe_state.py",
+    "runtime/venue_availability.py",
     "runtime/window_continuity.py",
 )
 

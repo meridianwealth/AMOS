@@ -87,9 +87,125 @@ BTC_ETH_EFFECTIVE_INSTRUMENTS_GAP = (
     "Effective instruments ~1.1 (BTC/ETH mean correlation 0.814) against "
     "§46's minimum of 2. Binding only where this fit's output is offered as "
     "STRATEGY EVIDENCE, where it requires a recorded waiver; it does not bind "
-    "conformance grading (§46 SCOPE). Closable only with a non-crypto "
-    "instrument, and none is an estimator input today."
+    "conformance grading (§46 SCOPE). ~~Closable only with a non-crypto "
+    "instrument, and none is an estimator input today.~~ "
+    "**LAST CLAUSE CORRECTED 2026-08-21 BY MEASUREMENT.** A non-crypto "
+    "instrument is NECESSARY AND NOT SUFFICIENT: BTC+ETH+ISUS.LSE measures "
+    "1.959 effective instruments and FAILS the minimum of 2, narrowly. What "
+    "closes it is a DIVERSIFYING instrument — adding ISWD.LSE reaches only "
+    "1.992 because it duplicates ISUS's exposure, while ISDE.LSE reaches "
+    "2.236. See artifacts/effective_instruments_measurement_2026-08-21.md."
 )
+
+#: **THE MEASUREMENT BEHIND THE CORRECTION ABOVE**, named so a reader can check
+#: it rather than take the clause on trust. Dated returns from the estate's own
+#: two price CSVs, aligned by date, through `compliance.shortlist`'s own
+#: correlation and effective-count functions.
+#:
+#: R1 — BASIS: derived from data, 2026-08-21, n=2742 daily returns over
+#: 2015-01-02 → 2026-08-03.
+#:
+#: **A DISAGREEMENT THIS CONSTANT DOES NOT RESOLVE.** The gap above records
+#: BTC/ETH ρ̄ = 0.814; the same measurement over the aligned window gives
+#: 0.5885. The windows differ and possibly the return convention does too.
+#: Neither is asserted here to be wrong — it is recorded because two
+#: measurements of one quantity disagree and governance reads only one of them.
+EFFECTIVE_INSTRUMENTS_MEASURED_2026_08_21 = {
+    ("BTC", "ETH"): 1.259,
+    ("BTC", "ETH", "ISUS.LSE"): 1.959,
+    ("BTC", "ETH", "ISUS.LSE", "ISWD.LSE"): 1.992,
+    ("BTC", "ETH", "ISUS.LSE", "ISDE.LSE"): 2.236,
+    ("BTC", "ETH", "XRP", "ISUS.LSE"): 2.123,
+}
+
+#: §46.9's ratified minimum. **A THRESHOLD, NOT A MEASUREMENT** — the measured
+#: ~1.1 lives in `BTC_ETH_EFFECTIVE_INSTRUMENTS_GAP` above and is deliberately
+#: not restated here, because two homes for one figure is R-002's shape.
+EFFECTIVE_INSTRUMENTS_MINIMUM = 2
+
+#: The `ParameterSet.parameters` key naming what a fit actually READ. This is
+#: the checkable value the unblocker below is anchored on: a string in a
+#: registered parameter set, not a claim about intent.
+ESTIMATOR_INPUT_SERIES_KEY = "source_series"
+
+#: What would unblock C3-3, and it lives HERE rather than in the scenario
+#: harness because the fact it points at lives here — one home for one fact.
+#:
+#: **Deliberately anchored on values, not on an intention**, on
+#: `universe_applicability.MULTI_INSTRUMENT_UNBLOCKER`'s pattern. It is NOT
+#: that constant reused: that one is anchored on `traded_universe` — what Apex
+#: TRADES — and C3-3's condition is what the estimator READS. The two can move
+#: independently in either direction.
+#:
+#: **THE BLOCKER IS THE INPUT, NOT THE EMITTER**, and that is the whole reason
+#: this is BLOCKED rather than R3_MECHANISM_ABSENT. An emitter could be written
+#: today; it would observe nothing, and a scenario that passes because its
+#: detector saw nothing is a vacuous pass. Routing C3-3 at the missing emitter
+#: would name a gap a week of work closes while leaving the real one — no
+#: cross-asset input to detect stress ACROSS — untouched.
+#:
+#: **IT IS A CONJUNCTION, AND BOTH HALVES ARE REQUIRED.**
+#: Neither half alone is sufficient, and each fails in a different direction:
+#:
+#: * MEMBERSHIP ALONE IS COARSE. A listed miner or a crypto-treasury equity is
+#:   a non-crypto instrument by any register and moves with crypto anyway, so
+#:   the half would read satisfied while the estimator still sees one factor.
+#: * THE COUNT ALONE IS WINDOWED AND INVERTS. Effective instruments is computed
+#:   from a correlation over a window, and correlation COMPRESSES under stress
+#:   — so it reads highest in calm and collapses exactly when the
+#:   liquidity-stress condition C3-3 tests arrives. It can also clear on crypto
+#:   alone: XRP's lower correlation to BTC and ETH is the existence proof.
+#:
+#: A conjunction can therefore only fire LATER than either half, never earlier,
+#: which is the safe direction for an unblocker.
+#:
+#: **NEITHER HALF IS INVENTED.** The count is §46.9's ratified threshold, held
+#: above as `EFFECTIVE_INSTRUMENTS_MINIMUM`. Membership is
+#: `BTC_ETH_EFFECTIVE_INSTRUMENTS_GAP`'s own closing words.
+CROSS_ASSET_ESTIMATOR_INPUTS_UNBLOCKER = (
+    "CROSS-ASSET INPUTS THE ESTIMATOR ACTUALLY READS. Two conditions, BOTH "
+    "required: (1) a NON-CRYPTO INSTRUMENT among the estimator's inputs — a "
+    f"registered parameter set whose `{ESTIMATOR_INPUT_SERIES_KEY}` names one, "
+    "which is `BTC_ETH_EFFECTIVE_INSTRUMENTS_GAP`'s own closure condition "
+    "('closable only with a non-crypto instrument, and none is an estimator "
+    "input today'); AND (2) EFFECTIVE INSTRUMENTS of at least "
+    f"{EFFECTIVE_INSTRUMENTS_MINIMUM}, §46.9's ratified minimum, against the "
+    "~1.1 that gap records. NEITHER HALF ALONE: membership alone is coarse — a "
+    "listed miner or crypto-treasury equity satisfies it while moving with "
+    "crypto; the count alone is WINDOWED and INVERTS — correlation compresses "
+    "under stress, so it reads highest in calm and collapses exactly when the "
+    "liquidity-stress condition C3-3 tests arrives, and it can clear on crypto "
+    "alone, XRP's lower correlation to BTC and ETH being the existence proof. "
+    "THE BLOCKER IS THE INPUT, NOT THE EMITTER: an emitter could be written "
+    "today and would observe nothing, which would convert an honest BLOCKED "
+    "into a vacuous pass."
+)
+
+
+def estimator_input_series(parameter_sets) -> tuple:
+    """The distinct series every registered fit read, in first-seen order.
+
+    **The checkable value**, and it takes the sets as an ARGUMENT rather than
+    importing them: `regime_parameters` imports this module, so reaching the
+    other way would be a cycle. The caller supplies what is registered; this
+    function only reads it.
+    """
+    seen = []
+    for parameter_set in parameter_sets:
+        series = parameter_set.parameters.get(ESTIMATOR_INPUT_SERIES_KEY)
+        if series is not None and series not in seen:
+            seen.append(series)
+    return tuple(seen)
+
+
+def cross_asset_estimator_inputs_unblocker() -> str:
+    """What would unblock C3-3.
+
+    Reached through a function so a harness REFERENCES this condition rather
+    than copying it — `universe_applicability.shared_unblocker()`'s shape, and
+    for its reason: an inline copy drifts the moment the fit changes.
+    """
+    return CROSS_ASSET_ESTIMATOR_INPUTS_UNBLOCKER
 
 
 class ParameterStoreError(ValueError):

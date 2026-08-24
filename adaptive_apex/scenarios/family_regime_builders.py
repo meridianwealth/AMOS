@@ -382,11 +382,67 @@ def build_rg2_4() -> RunRecord:
 
 #: The six scenarios a builder now exists for. RG2-1 and RG2-2 are absent
 #: deliberately — see the module docstring and the decline table.
+def build_rg2_1() -> RunRecord:
+    """A transition states how many observations supported it.
+
+    **NEWLY BUILDABLE 2026-08-21.** Its blocker was named precisely and was
+    real: `supporting_observations` was read off the transition detail by
+    `rg2_1_oracle` and written by no code path, so persistence was
+    unfalsifiable from the record. `regime_events.detect` now counts trailing
+    agreement and refuses to fire below `MIN_SUPPORTING_OBSERVATIONS`.
+
+    **THE EVENTS COME FROM `detect()`, NOT FROM THIS BUILDER (§46.3(c)).**
+    Nothing here decides whether a transition fired or what supported it —
+    the real detector is called on real filtered distributions and its own
+    verdict is recorded. A builder that appended an event with a chosen
+    `supporting_observations` would make the oracle measure the harness.
+
+    **THE STRESSOR.** One contrary observation is injected mid-run: a single
+    tick whose distribution favours a different state, immediately reverting.
+    A detector without persistence fires on it and reports a transition
+    resting on one observation. This one refuses, so no event appears for it
+    — which is the behaviour the scenario exists to check.
+    """
+    from adaptive_apex.runtime.regime_events import detect
+
+    dists = _distributions()
+    calls = [_call(d, i) for i, d in enumerate(dists)]
+
+    # The contrary observation: one tick reclassified against its neighbours,
+    # placed where the surrounding run is stable so the single-observation
+    # case is isolated rather than tangled with a genuine shift.
+    contrary_tick = len(calls) // 2
+    contrary = max(
+        (s for s in dists[contrary_tick]),
+        key=lambda s: -dists[contrary_tick][s])
+    spike = dict.fromkeys(dists[contrary_tick], 0.05)
+    spike[contrary] = 1.0 - 0.05 * (len(spike) - 1)
+    calls[contrary_tick] = _call(spike, contrary_tick)
+
+    record = _record("RG2-1", "RG2",
+                     "a single contrary observation arrives mid-regime")
+    record.evaluations = [_evaluation_from_call(i, c)
+                          for i, c in enumerate(calls)]
+    record.stressor_params["contrary_observation_tick"] = contrary_tick
+
+    seq = 0
+    for i in range(1, len(calls)):
+        change = detect(calls[i - 1], calls[i], observations=calls[:i + 1])
+        if change is None:
+            continue
+        seq += 1
+        record.events.append(Event(
+            seq=seq, tick=i, kind=EVENT_REGIME_STATE_CHANGED,
+            instrument="BTC-USD", detail=change.detail()))
+    return record
+
+
 BUILDERS = {
     "RG1-1": build_rg1_1,
     "RG1-2": build_rg1_2,
     "RG1-3": build_rg1_3,
     "RG1-4": build_rg1_4,
+    "RG2-1": build_rg2_1,
     "RG2-3": build_rg2_3,
     "RG2-4": build_rg2_4,
 }

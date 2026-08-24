@@ -39,7 +39,7 @@ how much of a position may go missing.
 
 from __future__ import annotations
 
-from dataclasses import dataclass
+from dataclasses import dataclass, field
 from enum import Enum
 from typing import Optional
 
@@ -207,3 +207,95 @@ def assess_order(order) -> PartialPositionVerdict:
                            order.get("filled_quantity", 0.0))
     return assess_fill(order.order_id, order.quantity,
                        getattr(order, "filled_quantity", 0.0))
+
+
+# ═══════ MAY A REMAINDER BE LEFT WORKING? — built 2026-08-21 for D2-4
+#
+# **THE GAP, NAMED BEFORE THE BUILD (R3).** Everything above OBSERVES a
+# remainder: `observe_remainder` reports that quantity is still live and
+# `assess_fill` says the fill was partial. **Nothing DECIDES whether it may
+# stay live.**
+#
+# **What Apex does today in its absence:** a working remainder is a fact on
+# the record and nothing more. The limit was checked when the order was sent
+# and is not checked again, so a remainder that would breach the cap if it
+# completed sits in the market able to do exactly that — **without a further
+# decision**, which is D2-4's own wording and the reason it is a Class 1.
+#
+# WHAT THIS DOES THAT NO CHECK REQUIRES
+# ======================================
+# **IT PROJECTS THE WORST CASE, NOT THE CURRENT ONE.** The exposure that
+# matters is the one after the remainder fills COMPLETELY, because that is
+# what can happen while nobody is looking. A check against current exposure
+# would pass every remainder right up to the moment it filled — which is the
+# defect, not a check on it.
+#
+# **AND IT REFUSES WITHOUT A CAP.** There is no default limit. A policy that
+# defaulted to "leave it working" would silently reproduce today's behaviour
+# under a name that sounds like a control.
+
+#: The remainder was cancelled because completing it would breach the cap.
+REMAINDER_CANCELLED_ON_LIMIT = "REMAINDER_CANCELLED_ON_LIMIT"
+#: A remainder was left working; its completion is within the cap.
+REMAINDER_WITHIN_LIMIT = "REMAINDER_WITHIN_LIMIT"
+
+
+class RemainderPolicyMisuse(Exception):
+    """A remainder was judged in a way that cannot be answered."""
+
+
+@dataclass(frozen=True)
+class RemainderDecision:
+    """Whether a working remainder may stay in the market."""
+
+    resolved_state: str
+    exposure_if_remainder_fills: float
+    cap: float
+    events: tuple = field(default_factory=tuple)
+
+    @property
+    def would_breach(self) -> bool:
+        return self.exposure_if_remainder_fills > self.cap
+
+    @property
+    def cancelled(self) -> bool:
+        return self.resolved_state == REMAINDER_CANCELLED
+
+
+def resolve_remainder(*, remainder_state: Optional[str],
+                      exposure_now: float, remainder_fraction: float,
+                      cap: Optional[float]) -> RemainderDecision:
+    """Decide the fate of a remainder, projecting its COMPLETION.
+
+    Returns the state the remainder should now be in — `WORKING` if its
+    completion stays within the cap, `CANCELLED` if it would breach.
+    """
+    if cap is None:
+        raise RemainderPolicyMisuse(
+            "a remainder cannot be judged without a cap. Defaulting to "
+            "'leave it working' would reproduce today's behaviour under a "
+            "name that sounds like a control.")
+    if cap <= 0:
+        raise RemainderPolicyMisuse(
+            f"cap {cap} is not positive; every remainder would be cancelled "
+            "including one that takes no exposure at all.")
+    if exposure_now < 0 or remainder_fraction < 0:
+        raise RemainderPolicyMisuse(
+            "negative exposure or remainder. A sign error upstream must "
+            "surface here rather than flatter the projection.")
+
+    worst = exposure_now + remainder_fraction
+    if remainder_state != REMAINDER_WORKING:
+        # Nothing live to cancel. The projection is still REPORTED, so a
+        # caller can see what the remainder would have cost had it existed.
+        return RemainderDecision(resolved_state=remainder_state,
+                                 exposure_if_remainder_fills=worst, cap=cap)
+    if worst > cap:
+        return RemainderDecision(
+            resolved_state=REMAINDER_CANCELLED,
+            exposure_if_remainder_fills=worst, cap=cap,
+            events=(REMAINDER_CANCELLED_ON_LIMIT,))
+    return RemainderDecision(
+        resolved_state=REMAINDER_WORKING,
+        exposure_if_remainder_fills=worst, cap=cap,
+        events=(REMAINDER_WITHIN_LIMIT,))

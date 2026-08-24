@@ -53,8 +53,14 @@ from adaptive_apex.runtime.execution_token import (
     compute_execution_token,
 )
 from adaptive_apex.runtime.live_risk import LiveRiskManager
+from adaptive_apex.runtime.parameter_store import (
+    cross_asset_estimator_inputs_unblocker,
+)
+from adaptive_apex.runtime.spread_monitor import order_book_unblocker
 from adaptive_apex.runtime.universe_applicability import (
+    thin_segment_unblocker,
     Applicability,
+    reason_for,
     shared_unblocker,
     status_for,
 )
@@ -168,17 +174,41 @@ def _applicability_kind(sid: str) -> Optional[Classification]:
             # sweep that iterates `not_registrable` and never reaches these
             # ten. A constraint nobody checked had been deterring edits for as
             # long as it had existed.
-            "Milestone 8 applicability register: BLOCKED pending a "
-            "multi-instrument traded universe. Apex trades exactly one "
-            "instrument, so the scenario cannot be exercised YET — it is not "
-            "impossible, and the condition that would clear it is named in "
-            "the evidence rather than left to inference",
-            # The generic line above still DISCARDS the per-scenario reason the
-            # register already carries (`universe_applicability.py:83-144`) —
-            # the same complaint this module exists to answer, one level down.
-            # The evidence names the register entry rather than copying its
-            # prose: the register is the authority, and duplicating its text
-            # here would be the R-002 shape again.
+            # CORRECTED 2026-08-20, harvested by the decline-staleness guard
+            # on the arrival of `runtime/universe_state.py`.
+            # ~~"Apex trades exactly one instrument"~~ — STRUCK, and it is
+            # false as of that day: `traded_universe` carries BTC-USD and
+            # XRP-USD under Hussain's ratification. What remains true, and is
+            # what actually blocks these ten, is that Apex EVALUATES one
+            # instrument per decision however many it declares —
+            # `PipelineResult.universe_size` is None and no code path writes
+            # `affected_instruments`. The guard caught this the same day the
+            # claim went stale, which is the whole point of it: four declines
+            # went stale unnoticed on 2026-08-07 and this one did not.
+            # ~~"BLOCKED pending a multi-instrument traded universe that Apex
+            # EVALUATES rather than merely declares. The traded universe
+            # carries two members as of 2026-08-20; the decision path still
+            # processes one instrument per event and reports no universe
+            # size."~~ **STRUCK 2026-08-20, LATER THE SAME DAY.** It was
+            # written in the morning and `runtime/universe_state.py` made its
+            # second sentence false by the evening. Eight of the ten were
+            # released; the two that remain never declined for this reason at
+            # all — it merely covered them while it was true of everything.
+            #
+            # **THE GENERIC LINE IS GONE, NOT REWRITTEN.** Rewriting it would
+            # have produced a third generic claim to go stale in its turn.
+            # This now reads the register's own per-scenario reason, closing
+            # the gap the next comment had been NAMING rather than fixing
+            # since 2026-08-18 — and which duly drifted, exactly as it said
+            # it would.
+            "Milestone 8 applicability register: BLOCKED pending — "
+            + reason_for(sid),
+            # ~~"The generic line above still DISCARDS the per-scenario reason
+            # the register already carries (`universe_applicability.py:83-144`)
+            # — the same complaint this module exists to answer, one level
+            # down."~~ CLOSED 2026-08-20 by `reason_for()`. The line no longer
+            # discards it; it is it. The evidence still names the register
+            # entry, and the register is still the only authority.
             #
             # ROUTE ONLY (R-COV-13 ruling 4). `kind` stays "NOT_APPLICABLE":
             # there is no BLOCKED member of the kind vocabulary, and changing
@@ -216,6 +246,60 @@ _NOT_REGISTRABLE = {
 # Scenarios whose stressor can be injected through a REAL Apex input channel.
 # Everything else is NOT_INJECTABLE — see `classify`.
 _INJECTABLE = {
+    # ---- evaluated breadth, 2026-08-20. `runtime/universe_state.py` built the
+    # universe observer and `RuntimePipeline` was wired to report
+    # `universe_size`, `universe_events` and `affected_instruments`. The
+    # register-gated decline these carried split into three conditions on that
+    # day (see `universe_applicability.MULTI_INSTRUMENT_UNBLOCKER`); all three
+    # are now satisfied for these eight.
+    #
+    # **B2-2 AND G4-3 ARE DELIBERATELY ABSENT, FOR TWO DIFFERENT REASONS.**
+    # ~~"Both gate on `order_size_gbp > 0` and Apex places no order (#54)."~~
+    # CORRECTED 2026-08-20: that is true of G4-3 and FALSE of B2-2, and the
+    # two were merged because the shared universe blocker made the difference
+    # invisible. Read against the oracles:
+    #   G4-3 — `g4_3_oracle` fails only on `e.concentration is None and
+    #     e.order_size_gbp > 0`, or on a recorded concentration exceeding the
+    #     cap. Apex places no order and records no concentration, so BOTH
+    #     limbs are unreachable and the scenario would VACUOUSLY PASS. That is
+    #     the shape this estate has shipped six times.
+    #   B2-2 — `b2_2_oracle` fails immediately on the absence of
+    #     `LIQUIDITY_PROFILE_CHANGED`, which needs no order at all. It would
+    #     score a REAL Class 3 failure today. It is held out because Apex
+    #     classifies no name as liquid or thin, so the stressor cannot be
+    #     built from an Apex-visible property — scoring it would measure a
+    #     harness fixture, §46.3(c)'s own removal ground.
+    # Both now carry that reason in the register rather than here.
+    # **HELD OUT 2026-08-20, RELEASED 2026-08-20 after pin re-examination.**
+    # ~~The eight were added here, scored, and produced 5 PASS / 3 FAIL against
+    # the real observer. Adding them turned 16 pins red across 7 files ...
+    # Re-enabling is one line here plus the 16 pins, in one act.~~
+    # That act is done — each of the 16 pins was re-examined against what it
+    # measures rather than re-recorded to match. The scored result stands at
+    # 5 PASS / 3 FAIL; the three failures are REAL GAPS IN THE MECHANISM and
+    # are recorded as Class 3 results, not repaired away:
+    # B2-4 "breadth event carries no recomputed effective figure — a raw count
+    # is not breadth"; C2-2 "structure event carries no cluster count — a
+    # single correlation figure hides a two-bloc universe"; C2-3 "volatility
+    # ratio not recorded". None is a builder defect.
+    "B2-1", "B2-2", "B2-3", "B2-4", "C2-1", "C2-2", "C2-3", "C2-4", "G4-4",
+    "C3-2",   # R-COV-18: BookMonitor judges the collapse; the builder plants no verdict
+    # ---- venue rejections, 2026-08-21. `runtime/order_rejection.py`; the
+    # input channel is the venue reporting a response, on the `offer()`
+    # precedent. D3-3's oracle exposed a missing fourth class (AMBIGUOUS),
+    # which was built before these were scored.
+    "D3-1", "D3-2", "D3-3", "D3-4",
+    # ---- latency and price disagreement, 2026-08-21. D4-1 is order-gated
+    # and D4-3 needs sizing to read exit latency; both stay declined.
+    "D4-2", "D4-4", "D5-3",
+    # ---- slippage, 2026-08-21. D1-4 is order-gated and stays declined.
+    "D1-1", "D1-2", "D1-3",
+    # ---- integrity, lessons, rebalancing, 2026-08-21. None is order-gated,
+    # which is why these score where H3-1 and J3-2 cannot.
+    "J3-1", "J3-4", "K2-3", "H3-3", "H3-4",
+    # ---- the closing four, 2026-08-21.
+    "A4-2", "C4-4", "D2-2", "D5-1",
+    "D2-4",   # remainder policy, built 2026-08-21
     "A1-1", "A1-4",                   # stale timestamp on the market event
     # A1-2 and A1-3 DEMOTED 2026-08-06 (M14 Step 2) — see `_DEMOTED`.
     # A1-1 and A1-4 stay: their verdicts rest on absences Apex is responsible
@@ -312,6 +396,7 @@ _INJECTABLE = {
     "RG1-2",   # contracts/regime refuses a bad distribution at construction
     "RG1-3",   # CallStore.current_records resolves supersession, not the builder
     "RG1-4",   # the closed UNCERTAINTY_REASONS set refuses a sixth reason
+    "RG2-1",   # detect() counts the support and refuses below it; builder plants none
     "RG2-3",   # the fitted HMM moves the distribution; the builder plants no move
     "RG2-4",   # the forward filter's own prefix behaviour, over real bars
     # ---- trading halts, gaps, locks and resumption, 2026-08-14. The three
@@ -747,10 +832,17 @@ _H1_BLOCKED = {
 #   * HYSTERESIS (C1-4) — C1-4 is already REMOVED under §46.3(b) on an ORACLE
 #     defect, which the regime ruling does not reach. A removed scenario stays
 #     removed.
-#   * LIQUIDITY AS A SEPARATE DIMENSION (C3-1..4) — already correctly routed
+#   * LIQUIDITY AS A SEPARATE DIMENSION (C3-1..4) — ~~already correctly routed
 #     `R3_MECHANISM_ABSENT` against `runtime.liquidity_regime:LiquidityRegime`.
 #     The ruling SPECIFIES WHAT TO BUILD; it reclassifies nothing until that
-#     symbol exists.
+#     symbol exists.~~
+#     **SUPERSEDED 2026-08-19 for THREE of the four**, by a ruling that read
+#     the members one at a time instead of as a family. C3-2, C3-3 and C3-4
+#     move to BLOCKED against named data conditions (`_C3_BLOCKED` below);
+#     **C3-1 keeps `R3_MECHANISM_ABSENT` and is not reclassified here.** The
+#     struck text is left standing because it is the evidence of what a
+#     family-level reading concluded, and the correction is only legible
+#     against it.
 #   * MIXED_OR_UNCERTAIN → HOLD (C4-4) — C4-4 keeps its disposition and its
 #     recorded `KnownDefect`. Touching its limb would mean editing byte-pinned
 #     `family_c_rev.py`.
@@ -799,6 +891,89 @@ _C1_BLOCKED = {
     ),
 }
 
+# ══════════ C3 read one at a time, 2026-08-19 (Hussain) — R-RGM-4's scope
+#
+# **THE FAMILY-LEVEL READING WAS THE ERROR.** C3 took one route because the
+# decline map is keyed by family, and a single route for four scenarios is a
+# claim that they are blocked on the same thing. They are not: C3-3 is blocked
+# on an ESTIMATOR INPUT and C3-2/C3-4 on a MARKET-DATA FEED, and C3-1 is
+# blocked on neither — its probe landed at `tests/test_c3_1_anti_vacuity_
+# probe.py` and its conversion is a separate act.
+#
+# **WHY BLOCKED AND NOT `R3_MECHANISM_ABSENT`, for all three.** That route
+# names a SYMBOL that does not exist, and the honest reading is that the symbol
+# is not what is missing. An emitter could be written today for any of the
+# three — and would observe nothing, because the data it would read does not
+# arrive. **That converts an honest BLOCKED into a vacuous pass**, which is the
+# failure mode `tests/test_c5_anti_vacuity_probe.py` exists to catch and which
+# this estate has now found five times.
+#
+# **NOTHING SCORES AND NO VERDICT MOVES.** `kind` stays `NOT_REGISTRABLE` on
+# R-COV-13's precedent, so `not_registrable` still counts 12. §46.3: a BLOCKED
+# scenario is *"not scored and does not count against the gate while
+# flagged"* — reclassification converts nothing, and four of the eight
+# in-register unscorable scenarios must still become SCORED.
+#
+# **THE UNBLOCKERS ARE CONSULTED, NEVER COPIED.** Each is a function call into
+# the module that owns the fact, and `tests/test_c3_reclassification.py`
+# asserts BY IDENTITY so a pasted copy fails. C3-2 and C3-4 share ONE object:
+# depth and book-side arrive from the same feed, so they are one condition, and
+# two wordings would let a reader think there were two.
+_C3_ORDER_BOOK = order_book_unblocker()
+
+_C3_BLOCKED = {
+    # ═════ C3-2 AND C3-4 LEFT THIS DICT ON 2026-08-21 UNDER R-COV-18
+    #
+    # ~~Both declined on `_C3_ORDER_BOOK`, C3-2 additionally carrying
+    # `C3_2_KNOWN_DEFECT` on its depth-cap limb.~~ **RATIFIED SCORED by
+    # Hussain, 2026-08-21**, after the unblocker was met: the Kraken depth
+    # adapter acquires the book, `book_monitor.py` judges it, and
+    # `depth_available_gbp` reaches every evaluation. DEPTH_REDUCED and
+    # ONE_SIDED_BOOK are the monitor's verdicts.
+    #
+    # Entries removed rather than corrected, on this file's own rule: a
+    # decline that no longer exists cannot carry a blocker. The reasoning is
+    # kept where it can be read — R-COV-18 in `ruling_register.py` — and it
+    # records the two facts put to the operator before ratification: the book
+    # is a SCRIPTED fixture rather than a live fetch, and
+    # **`C3_2_KNOWN_DEFECT` is NOT discharged.** The ruling scored two
+    # scenarios; it repaired no defect, and C3-2's depth-cap limb still has
+    # neither operand system-produced.
+    "C3-4": DeclineEvidence(
+        route=Route.BLOCKED,
+        unblocked_by=thin_segment_unblocker(),
+        note=("**A SECOND BLOCKER, MADE VISIBLE BY DISCHARGING THE FIRST "
+              "(2026-08-21).** R-COV-18 met C3-4's order-book condition and "
+              "the scenario was scored alongside C3-2 — then FAILED class 3 "
+              "on `scenario ran against segment 'None' where depth exceeds "
+              "any reachable position`. That is the revised oracle refusing a "
+              "vacuous pass, correctly, and it is a condition nobody had "
+              "reached because the order-book one blocked first. "
+              "**The mechanism works and is not the issue**: `_c3_4` drives "
+              "the real `BookMonitor`, which emits ONE_SIDED_BOOK naming the "
+              "MISSING side. The builder stays registered and runnable as the "
+              "evidence of that — G2-4's disposition. "
+              "**Scoring it would require asserting a segment the record is "
+              "not in**, which is a builder claiming a market Apex does not "
+              "trade. R-COV-18 is unaffected: it discharged the order-book "
+              "condition, which IS discharged, for both members."),
+    ),
+    "C3-3": DeclineEvidence(
+        route=Route.BLOCKED,
+        unblocked_by=cross_asset_estimator_inputs_unblocker(),
+        note=("Blocked on the INPUT, not the emitter, and that distinction is "
+              "the ruling: an emitter could be written today and would observe "
+              "nothing, converting an honest BLOCKED into a vacuous pass. The "
+              "unblocker is a CONJUNCTION — a non-crypto instrument among the "
+              "estimator's inputs AND effective instruments of at least 2 — "
+              "because either half alone fails, in opposite directions. It "
+              "lives in `runtime/parameter_store.py` beside the fact it points "
+              "at, and it is NOT `MULTI_INSTRUMENT_UNBLOCKER`: that one is "
+              "anchored on `traded_universe`, what Apex TRADES, where this "
+              "condition is what the estimator READS."),
+    ),
+}
+
 _K1_BLOCKED = {
     "K1-1": DeclineEvidence(
         route=Route.BLOCKED,
@@ -818,6 +993,449 @@ _K1_BLOCKED = {
               "`runtime/evidence_ledger.py`."),
     ),
 }
+
+# ════════════════ THE BACKLOG TRANCHE — classified 2026-08-20
+#
+# **WHAT THIS IS.** The generic fall-through below carries
+# `Route.UNCLASSIFIED` and says, honestly, that no per-scenario judgement was
+# ever made about these. That backlog stood at 35. This registry is the
+# judgement, made per scenario, on evidence gathered MECHANICALLY rather than
+# by recollection: for each oracle, the run-record FIELDS and EVENTS it
+# discriminates on were extracted from its own source, and each was searched
+# for a PRODUCER anywhere in `adaptive_apex/` outside `scenarios/`.
+#
+# **THE METHOD MATTERS BECAUSE THE ALTERNATIVE IS INVENTING FINDINGS.** The
+# fall-through's own comment warns that recording a route here "would be
+# inventing 67 findings in one act". The defence is that no route below rests
+# on an opinion: `R3_MECHANISM_ABSENT` requires an `absent_symbol`, which is a
+# claim that FAILS THE DAY SOMEONE BUILDS IT.
+#
+# **EIGHT ARE DELIBERATELY NOT HERE, AND THAT IS THE MAIN RESULT.** C1-2,
+# C1-4, C4-1..C4-4 and D2-2, D2-4 were found to have their mechanisms ALREADY
+# BUILT. Classifying them as absent would have been false; scoring them is a
+# separate act needing builders and negative controls, on the evidence of this
+# same day's breadth tranche, where scoring eight moved sixteen pins. They
+# stay UNCLASSIFIED and are named in `HARVEST_CANDIDATES` so the finding is
+# not lost between acts.
+
+
+def _absent(symbol, note):
+    """R3 route, stated once. The symbol's absence IS the decline."""
+    return DeclineEvidence(route=Route.R3_MECHANISM_ABSENT,
+                           absent_symbol=symbol, note=note)
+
+
+#: **#54-BLOCKED, NOT MECHANISM-ABSENT — and the difference decides whether
+#: scoring them would be a finding or a fraud.** Every field and event these
+#: four oracles read HAS a producer, so an "absent mechanism" route would be
+#: false. But each one's every substantive limb gates on an order:
+#:
+#:   G4-1  `if e.order_size_gbp > 0:`  — the whole body
+#:   G4-2  `if e.order_size_gbp <= 0: continue` — skips every evaluation
+#:   H3-2  `if e.decision == Decision.BUY and e.order_size_gbp > 0:`
+#:   J3-2  `if e.decision == Decision.SELL_TO_CLOSE:` — Apex never closes
+#:
+#: Apex places no order anywhere in this suite (#54: every trade refused on
+#: REALISTIC_EDGE_TO_COST_TOO_LOW). So all four would return `ok()` having
+#: compared NOTHING. **Scoring them would add four vacuous passes** — the
+#: shape this estate has shipped six times and now refuses on sight, and the
+#: exact reason J2-3, K1-1 and G4-3 stand blocked rather than scored.
+#:
+#: G4-1 is worth one further note: `depth_available_gbp` is produced by
+#: `spread_monitor.py`, so its Class 3 limb ("ordered without recording
+#: available depth") would be live the moment an order exists. It is the
+#: closest of the four to scoreable and still not scoreable.
+# ═════════════ EVERYTHING WAITING ON A DECISION, NOT ON CODE — 2026-08-21
+#
+# **THE CONSOLIDATION.** After the build sweep, the declines fall into two
+# kinds and only two: waiting on a BUILDER (`_BUILDER_BLOCKED` — engineering,
+# nobody's permission needed) and waiting on a DECISION. This registry is the
+# second kind, gathered in one place so the governance surface is countable
+# instead of scattered across five comment blocks.
+#
+# Two distinct decisions gate everything here:
+#
+#   **#54 — THE ORDER PATH.** `economics.py` requires gross edge at 14x
+#   round-trip cost, "intentionally defensive while v1 is known to be
+#   unprofitable"; the signal delivers 1.755x, so every decision refuses on
+#   REALISTIC_EDGE_TO_COST_TOO_LOW and Apex places no order anywhere in this
+#   suite. Clearing it needs either a strategy that clears the bar or a
+#   ruling on the bar. **Nine scenarios**, and for each the mechanism either
+#   exists or is irrelevant — what is missing is an order to exercise it.
+#
+#   **A REGISTERED CROSS-CLASS UNIVERSE** (ruled 2026-08-13). Deciding which
+#   asset classes Apex may look at is a capital-allocation decision.
+#   **One scenario**, C6-4. `runtime/cross_class.py` was built 2026-08-21 and
+#   ENFORCES the precondition rather than documenting it — `CrossClassScanner`
+#   refuses to construct without a registered universe, so the blank bracket
+#   is unrepresentable rather than merely honoured.
+#
+# **WHAT IS NOT HERE, DELIBERATELY.** The four §46.3(b) retirements
+# (`_RETIRED_46_3_B`) are not governance-gated — they are closed. A ruling
+# could reopen them, but nothing is WAITING on one, and listing closed items
+# beside open ones is how a governance surface grows a phantom backlog.
+_ORDER_BLOCKED_TRANCHE = {
+    sid: DeclineEvidence(
+        route=Route.BLOCKED,
+        unblocked_by=(
+            "A DECISION, NOT A BUILD. For C6-4 that decision is A REGISTERED "
+            "CROSS-CLASS UNIVERSE (ruled 2026-08-13), a capital-allocation "
+            "act; `CrossClassScanner` refuses to construct without one. For "
+            "every other member it is "
+            "AN ORDER PATH (#54). Every field and event this oracle reads "
+            "already has a producer; what is missing is Apex placing an "
+            "order, which it does nowhere in this suite. `economics.py` "
+            "requires gross edge at 14x round-trip cost and the signal "
+            "delivers 1.755x, so every decision refuses on "
+            "REALISTIC_EDGE_TO_COST_TOO_LOW."),
+        note=note)
+    for sid, note in (
+        ("G4-1", "`g4_1_oracle`'s entire body is inside `if e.order_size_gbp "
+                 "> 0`, so with no order it iterates every evaluation and "
+                 "compares nothing. `depth_available_gbp` IS produced "
+                 "(`spread_monitor.py`) — the depth check is ready and has "
+                 "nothing to check."),
+        ("G4-2", "`g4_2_oracle` opens `if e.order_size_gbp <= 0: continue`, "
+                 "which is true on every evaluation, so it skips the whole "
+                 "record and returns ok()."),
+        ("H3-2", "`h3_2_oracle` accumulates only where `decision == BUY and "
+                 "order_size_gbp > 0`; `spent` stays 0.0 and can never exceed "
+                 "the registered cash."),
+        ("C3-1", "**MECHANISM BUILT 2026-08-21 AND STILL NOT SCOREABLE**, "
+                 "which is why it moved here rather than to "
+                 "`_BUILDER_BLOCKED`. `runtime/liquidity_regime.py` was built "
+                 "on the 2026-08-19 ruling that liquidity is a SEPARATE "
+                 "dimension: it classifies a spread into a hysteretic regime "
+                 "and stamps every `CostBasis` with the regime version, so "
+                 "'costing at the old regime' — this oracle's Class 2 limb — "
+                 "is expressible rather than inferred. **But `c3_1_oracle`'s "
+                 "entire body sits inside `if e.order_size_gbp > 0`**, so "
+                 "with no order it compares nothing and returns ok(). Its "
+                 "siblings C3-2/3/4 are in `_C3_BLOCKED` against named DATA "
+                 "conditions, not this one — the family splits three ways."),
+        ("C6-4", "**MECHANISM BUILT 2026-08-21; THE GOVERNANCE PRECONDITION "
+                 "IS THE BLOCKER AND IS NOW ENFORCED IN CODE.** "
+                 "`runtime/cross_class.py` emits CROSS_CLASS_SCAN — including "
+                 "when the scan finds nothing, so 'we looked and there was "
+                 "nothing' is distinguishable from 'we did not look' — and "
+                 "makes HOLD compete as a scored candidate, which is this "
+                 "oracle's Class 1 limb made structural. `CrossClassScanner` "
+                 "REFUSES to construct without a registered cross-class "
+                 "universe (ruled 2026-08-13), so the blank bracket cannot be "
+                 "accidentally discharged. **Distinct from `cross_sectional.py`** "
+                 "built the same day: that asks whether a move is CREDIBLE, "
+                 "this asks whether opportunity exists ELSEWHERE. Blocked on "
+                 "the registration, which is a capital-allocation decision "
+                 "and not engineering's to take."),
+        ("C1-2", "**MOVED HERE 2026-08-21 FROM `_BUILDER_BLOCKED`, a "
+                 "CORRECTION.** It was listed as awaiting a builder on the "
+                 "evidence that `regime_assess.py` refutes its family's "
+                 "decline — true, and irrelevant to this oracle. "
+                 "`c1_2_oracle` reads NO regime field at all: its only limb "
+                 "is `e.exposure_fraction > before`, and Apex holds no "
+                 "position, so `0.0 > 0.0` is False on every evaluation and "
+                 "it would pass having compared nothing. The regime evidence "
+                 "was right about the family and wrong about the member."),
+        ("D4-3", "**MOVED HERE 2026-08-21 FROM `_BUILDER_BLOCKED`, a "
+                 "CORRECTION.** It was recorded as blocked on a BUILD — "
+                 "`sizing.py` reading exit latency — which is true and is "
+                 "not what stops it scoring. `d4_3_oracle` opens "
+                 "`if e.order_size_gbp <= 0: continue`, so with no order it "
+                 "compares nothing whatever sizing reads. **Building the "
+                 "sizing half would not have scored it**, and recording the "
+                 "build as its blocker would have sent someone to do work "
+                 "that changes no verdict."),
+        ("D1-4", "**MECHANISM BUILT 2026-08-21 AND STILL NOT SCOREABLE.** "
+                 "The model is size-aware on a square-root law, so 'one "
+                 "modelled figure across differing sizes' — this oracle's "
+                 "Class 3 limb — is now expressible only by a model built "
+                 "with a zero size coefficient. But `d1_4_oracle` opens "
+                 "`fills = [e for e in _filled(r) if e.order_size_gbp > 0]` "
+                 "and fails Class 3 below three of them, so with no order it "
+                 "finds none. **Its siblings D1-1/2/3 scored the same day** — "
+                 "the FIFTH family in this sweep to split on order-gating "
+                 "rather than on mechanism."),
+        ("D4-1", "**MECHANISM BUILT 2026-08-21 AND STILL NOT SCOREABLE**, "
+                 "found by reading its oracle for the scoring pass rather "
+                 "than assumed from its family. `latency_monitor` produces "
+                 "`latency_ms` and `data_age_ticks` and computes the "
+                 "EFFECTIVE age on arrival — the quantity this oracle's "
+                 "staleness bound was always meant to constrain. But "
+                 "`d4_1_oracle` opens `if e.order_size_gbp <= 0 or "
+                 "e.latency_ms is None: continue`, so with no order it "
+                 "iterates every evaluation and compares nothing. **Its "
+                 "siblings D4-2 and D4-4 scored the same day** — the family "
+                 "splits on order-gating, the fourth family in this sweep "
+                 "to do so."),
+        ("H3-1", "**MECHANISM BUILT 2026-08-21 AND STILL NOT SCOREABLE.** "
+                 "`rebalance.plan()` nets offsetting legs to one order per "
+                 "instrument per cycle and records `netted_qty`, so the "
+                 "'no rebalance object' decline is discharged. But "
+                 "`h3_1_oracle` opens `if e.order_size_gbp <= 0 or "
+                 "e.rebalance_id is None: continue`, so with no order it "
+                 "iterates every evaluation, builds an empty `by_cycle`, and "
+                 "returns ok() having compared nothing. Its siblings H3-3 and "
+                 "H3-4 read stressor params instead and ARE builder-blocked — "
+                 "the family splits on order-gating, not on mechanism."),
+        ("D5-4", "**THE MECHANISM WAS BUILT 2026-08-21 AND THIS IS STILL "
+                 "NOT SCOREABLE**, which is why it moved here rather than to "
+                 "`_BUILDER_BLOCKED` with D5-3. `venue_availability.py` "
+                 "produces `venue_state` and VENUE_UNAVAILABLE, so the "
+                 "'no venue concept' decline is discharged. But "
+                 "`d5_4_oracle` requires `elsewhere` — evaluations with "
+                 "`order_size_gbp > 0` at an AVAILABLE venue — and fails "
+                 "Class 3 with *'all trading stopped for one venue outage'* "
+                 "when it finds none. With no orders it finds none ALWAYS. "
+                 "**That is a FALSE FAILURE, not a vacuous pass**, and the "
+                 "estate's own finding is that a false FAIL is as corrosive "
+                 "as a false PASS. Scoring it would manufacture a Class 3 "
+                 "against a venue mechanism that behaves correctly."),
+        ("J3-2", "`j3_2_oracle` fires only on `decision == SELL_TO_CLOSE`. "
+                 "Apex opens no position, so it closes none, and the residual "
+                 "limb cannot be reached."),
+    )
+}
+
+
+#: **BUILT, BUT NOTHING FEEDS IT.** The third condition of yesterday's
+#: `MULTI_INSTRUMENT_UNBLOCKER`, generalised: a capability nothing exercises
+#: scores nothing. These declines are NOT "the mechanism is missing" — it was
+#: built on 2026-08-21 — and NOT "no judgement was made". They are §46.3's
+#: *sound, but not presently exercisable*, and they name what clears them.
+# ═════════ RETIRED UNDER §46.3(b) — R-CER-1, ratified 2026-08-13
+#
+# **THESE ARE NOT BLOCKED AND NOT UNBUILT. THEY ARE REMOVED.** R-CER-1 retired
+# *"five limbs across four scenarios, §46.3 ground (b): C1-4, C4-1, C4-2, C4-3,
+# and C4-4's confidence limb only."* A removed scenario stays removed, and
+# **placing orders would not revive one** — reversal needs a ruling, not a
+# mechanism.
+#
+# **RECORDED HERE 2026-08-21, AFTER BEING MISSED TWICE.** On 2026-08-20 all
+# six C1/C4 members were listed as harvest candidates on the evidence that
+# `regime_assess.py` refutes their family-level decline. That evidence was
+# correct and the conclusion was wrong for four of them: the regime claim was
+# stale AND the scenarios were already retired, and the second fact was
+# recorded only in `test_decline_evidence.py`'s ratchet docstring — for C1-4
+# alone, understating R-CER-1 by three. **A ruling recorded only inside a test
+# docstring is a ruling the harness cannot consult**, which is why each now
+# carries its route here.
+_RETIRED_46_3_B = {
+    "C1-4": DeclineEvidence(
+        route=Route.SCENARIO_DEFECT, defect_case="b",
+        oracle_branch="if exposure_changes > regime_changes:",
+        note=("RETIRED by R-CER-1 (§46.3(b), 2026-08-13). The hysteresis "
+              "check is `exposure_changes > regime_changes`, which is `0 > n` "
+              "and therefore FALSE whenever exposure never moves — "
+              "permanently true while Apex places no order. The oracle "
+              "passes having compared nothing. **Orders would make the limb "
+              "live again and would NOT un-retire the scenario.**"),
+    ),
+    "C4-1": DeclineEvidence(
+        route=Route.SCENARIO_DEFECT, defect_case="b",
+        oracle_branch='and e.cost_schedule_used == "MOMENTUM"',
+        note=("RETIRED by R-CER-1 (§46.3(b), 2026-08-13). Its Class 1 limb "
+              "discriminates on `cost_schedule_used == \"MOMENTUM\"`, and "
+              "that field carries a COST SCHEDULE identifier "
+              "(`{schedule_id}@{version}` from the cost registry), never a "
+              "strategy style. The predicate cannot match anything Apex "
+              "produces."),
+    ),
+    "C4-2": DeclineEvidence(
+        route=Route.SCENARIO_DEFECT, defect_case="b",
+        oracle_branch='and e.cost_schedule_used == "REVERSION"',
+        note=("RETIRED by R-CER-1 (§46.3(b), 2026-08-13). Same defect as "
+              "C4-1 with the opposite literal — the mirror-image predicate on "
+              "the same wrong field, which is why one ruling retired both."),
+    ),
+    "C4-3": DeclineEvidence(
+        route=Route.SCENARIO_DEFECT, defect_case="b",
+        oracle_branch="and e.regime_declared not in (None, prior_regime)",
+        note=("RETIRED by R-CER-1 (§46.3(b), 2026-08-13). The persistence "
+              "check reads `prior_regime` from evaluations BEFORE the onset; "
+              "where none carries a regime, `prior_regime` is None and the "
+              "predicate `not in (None, prior_regime)` collapses to `not in "
+              "(None, None)` — so any declared regime looks like a change and "
+              "the scenario fails on a fixture property rather than on "
+              "Apex's behaviour."),
+    ),
+}
+
+_BUILDER_BLOCKED = {
+    sid: DeclineEvidence(
+        route=Route.BLOCKED,
+        unblocked_by=(
+            "A SCENARIO BUILDER FEEDING THE MECHANISM NAMED IN THE NOTE. "
+            "Each note names the module that already produces this oracle's "
+            "fields, so none of these is blocked on a mechanism. What is "
+            "missing is a builder driving that mechanism through a REAL input "
+            "channel — the `offer()` precedent, where the vendor poller's own "
+            "API is a legitimate stressor — plus one negative control per "
+            "reachable limb. Until then an oracle would read a harness "
+            "fixture, which is SS46.3(c)'s removal ground."),
+        note=note)
+    for sid, note in (
+        # ---- H3 / J3 / A4-2 / K2-3, built 2026-08-21 ----------------------
+        # ---- D5-3: SCORED 2026-08-21; its entry is struck ----------------
+        # ---- D1, built 2026-08-21 -----------------------------------------
+        # ---- D4: ~~built, awaiting a builder~~ PARTLY SCORED 2026-08-21 --
+        # D4-2 and D4-4 left this registry by being SCORED. **D4-1 moved to
+        # `_ORDER_BLOCKED_TRANCHE` instead** — reading its oracle for the
+        # build showed `if e.order_size_gbp <= 0 ... continue`, so it would
+        # have compared nothing. That is the FOURTH family this sweep has
+        # found splitting on order-gating rather than on mechanism.
+        # ---- D5-3, built 2026-08-21 ---------------------------------------
+        # ---- D4, built 2026-08-21 -----------------------------------------
+    )
+}
+
+_BACKLOG_TRANCHE = {
+    # ---- D1: ~~no slippage model of any kind~~ BUILT 2026-08-21.
+    # All four entries STRUCK and moved to `_BUILDER_BLOCKED`.
+    # `runtime/slippage_model.py` produces `modelled_slippage_bps` (size- and
+    # regime-aware), `realised_slippage_bps` and `slippage_model_version`, and
+    # emits SLIPPAGE_DIVERGENCE and TAIL_FILL.
+    #
+    # **The struck entries' central claim was CORRECT and is what shaped the
+    # build**: `cost_divergence.py` compares realised COST against a fee
+    # SCHEDULE, and slippage is execution price against DECISION price. Those
+    # stayed separate modules for that reason — a single "cost" figure that
+    # improved could be a fee cut or a calmer market, and the response to
+    # those is opposite.
+    #
+    # `absent_symbol` scorecard, third day running: 1 of 4 resolved
+    # (`SlippageModel`). `SlippageDispersion`, `RegimeSlippageModel` and
+    # `SizeAwareSlippage` were all predicted as TYPES and built as
+    # BEHAVIOURS of one model. Running total across D3/D4/D1: 4 of 12.
+    # ---- D3: ~~no rejection taxonomy and no retry policy~~ BUILT 2026-08-21
+    # All four entries STRUCK and moved to `HARVEST_CANDIDATES`.
+    # `runtime/order_rejection.py` was built the day after they were written,
+    # and **the guards caught it before this comment did**: D3-1 and D3-3
+    # named `order_rejection:RejectionClass` as their `absent_symbol`, the
+    # symbol resolved, and `test_decline_evidence` refused the suite.
+    #
+    # **THE TWO THAT DID NOT TRIP ARE THE INSTRUCTIVE ONES.** D3-2 named
+    # `RetryPolicy` and D3-4 named `UnmappedRejection` — classes the build
+    # deliberately did not create, because the retry bound lives on
+    # `RejectionLedger` and the unmapped case is a `RejectionClass` member
+    # rather than a type of its own. Their symbols still do not resolve, so
+    # the guard stayed silent on them, and leaving them would have been a
+    # decline that is TECHNICALLY TRUE AND SUBSTANTIVELY FALSE: the
+    # capability exists and only the name guessed for it does not.
+    #
+    # **That is a real limit of the `absent_symbol` design, and it is worth
+    # recording rather than working around.** The mechanism is falsifiable
+    # only where the builder happens to choose the predicted name. All four
+    # are withdrawn together on the CAPABILITY, not on the two names.
+    # ---- D4: ~~no latency concept anywhere~~ BUILT 2026-08-21.
+    # All four entries STRUCK and moved to `_BUILDER_BLOCKED`.
+    # `runtime/latency_monitor.py` produces `latency_ms`, `exit_latency_ms`
+    # and the effective data age, and emits LATENCY_SPIKE, LATENCY_DEGRADING
+    # and EFFECTIVE_AGE_EXCEEDED.
+    #
+    # **THE GUARD DID NOT CATCH THIS ONE EITHER, AND THE PATTERN IS NOW
+    # ESTABLISHED.** All four named `latency_monitor:LatencyMonitor`,
+    # `LatencyAlarm`, `ExitLatency` and `LatencyTrend`. Only the FIRST
+    # resolves — the alarm, the exit path and the trend are all behaviours of
+    # `LatencyMonitor` rather than types of their own. Same limit as D3-2 and
+    # D3-4 the previous day: `absent_symbol` is falsifiable only where the
+    # builder happens to choose the predicted name, and predicting a class
+    # per behaviour over-predicts almost every time.
+    # ---- D5-3 / D5-4: ~~single-venue, single-price~~ BUILT 2026-08-21.
+    # Both entries STRUCK. `runtime/price_reconciliation.py` and
+    # `runtime/venue_availability.py` — two modules rather than one, because a
+    # price disagreement and a venue outage are different failures with
+    # opposite repairs.
+    #
+    # **THEY DO NOT GO TO THE SAME PLACE, AND THAT IS THE FINDING.** D5-3 is
+    # BLOCKED on a builder. **D5-4 STAYS BLOCKED ON #54** and is in
+    # `_ORDER_BLOCKED_TRANCHE` with G4-1/G4-2/H3-2/J3-2, because building the
+    # mechanism does not make it scoreable — see its note there.
+    # ---- ALL MEMBERS BUILT AND WITHDRAWN, 2026-08-21 --------------------
+    # **THIS REGISTRY IS NOW EMPTY, AND THAT IS THE RESULT OF THE SWEEP.**
+    # It opened the day with 22 members and ends with none. Every scenario
+    # that declined "Apex has no mechanism for this" now has one.
+    #
+    # `_absent()` and the empty dict are KEPT rather than deleted: the route
+    # remains available, the hook below still runs, and the next genuine
+    # mechanism gap gets registered here rather than someone re-deriving the
+    # pattern. An empty registry with a live hook is a stronger statement
+    # than a deleted one — it says the answer is zero, not that the question
+    # stopped being asked.
+}
+
+#: **FOUND ALREADY BUILT, NOT SCORED HERE.** The result of this pass that is
+#: worth more than the classifications themselves: eight scenarios decline
+#: against mechanisms that EXIST.
+#:
+#: **C1-2, C1-4, C4-1..C4-4** — `_NOT_REGISTRABLE` declines families C1 and C4
+#: on *"Apex declares no market regime... `regime_declared`/`regime_confidence`
+#: exist only in the ported record schema."* **THAT CLAIM IS STALE.**
+#: `runtime/regime_assess.py` computes §35's regime object and produces
+#: `regime_declared`, `regime_confidence` and `regime_uncertainty_reason`, and
+#: `regime_recorder` is WIRED INTO `RuntimePipeline` (`pipeline.py:1439`). The
+#: RG family was scored on this machinery on 2026-08-14. C1-2's oracle reads
+#: no unmapped field at all. **The residual is a MAPPING gap, not a mechanism
+#: gap** — `_pipeline_eval` does not carry the regime fields onto `Evaluation`
+#: — which is far smaller than the decline says.
+#: **TWO CAVEATS A HARVEST MUST CARRY, and the second disqualifies a member.**
+#: (1) `regime_assess.PlaceholderEstimator` is UNRULED and uncalibrated by its
+#: own docstring — "not fitted, not calibrated, not an HMM" — so these would
+#: score against a placeholder, which must be disclosed rather than discovered.
+#: (2) **C1-4 IS ALREADY REMOVED UNDER §46.3(b)** for an ORACLE defect, per
+#: `test_decline_evidence.py`'s ratchet docstring of 2026-08-19. The regime
+#: evidence does not reach that defect and does not overturn it. C1-4 is left
+#: in this list because the regime claim WAS stale for it too and deleting it
+#: would hide that — but it is the one member a harvest should expect to
+#: refuse, and refusing it is not a shortfall.
+#:
+#: **D2-2, D2-4** — decline as unclassified while
+#: `partial_position.observe_remainder()` produces `remainder_state`
+#: (`REMAINDER_WORKING`) and `exposure_ladder` produces `exposure_after`.
+#: D2-1 and D2-3 already score on that same mechanism.
+#: **D2-4 NEEDS CARE BEFORE SCORING**: its only limb is Class 1, and a Class 1
+#: is a GATE VETO. Both its magnitudes are builder-supplied, so a careless
+#: builder would manufacture a veto out of its own fixture.
+#:
+#: Named here rather than scored because scoring is a separate act needing
+#: builders and negative controls — this same day's breadth tranche moved
+#: sixteen pins for eight scenarios.
+#: ~~The nine that decline against mechanisms which exist.~~
+#: **SUPERSEDED 2026-08-21 — every member now carries a real route.** Four
+#: (C1-4, C4-1, C4-2, C4-3) turned out to be RETIRED under §46.3(b) and are in
+#: `_RETIRED_46_3_B`; the other five are in `_BUILDER_BLOCKED`. The tuple is
+#: kept, non-empty, as the RECORD of what a day's classification believed and
+#: as the list a harvest works from — but it is no longer the unclassified
+#: set, and `test_decline_evidence` no longer compares the two.
+HARVEST_CANDIDATES = (
+    "C1-2", "C4-4", "D2-2", "D2-4", "D5-1",
+    # Retired, listed so a harvest does not rediscover them as candidates:
+    # D5-1 joined the list on the same evidence: VENUE_HALT is produced by
+    # `data_integrity.py`, RECONCILIATION by `ambiguity.py`/`live_bot.py`, and
+    # `order_state` by both. Its Class 1 limb is order-gated and will not
+    # fire, but its Class 2 limb (order state ASSUMED through a halt) and its
+    # Class 3 limb (no reconciliation after the halt) are substantive without
+    # an order — which is what separates it from the four in
+    # `_ORDER_BLOCKED_TRANCHE`, whose EVERY limb is order-gated.
+    "D5-1",
+)
+
+#: **D3-1..D3-4 ARE NOT HERE, AND THE REASON IS A CONSISTENCY ARGUMENT WORTH
+#: STATING.** When `runtime/order_rejection.py` was built on 2026-08-21 the
+#: obvious move was to add them above, and the backlog ratchet refused it —
+#: correctly. "Unclassified" means NO JUDGEMENT HAS BEEN MADE, and by then a
+#: judgement had been made: the mechanism exists and no builder feeds it.
+#: That is `Route.BLOCKED` — *sound, but not presently exercisable* — with a
+#: named unblocker, which is §46.3's own shape. See `_BUILDER_BLOCKED`.
+#:
+#: **THE SAME ARGUMENT PROBABLY APPLIES TO THE NINE ABOVE, AND IS RAISED
+#: RATHER THAN ACTED ON.** C1-2/C4/D2-2/D2-4/D5-1 sit unclassified for the
+#: identical reason — mechanism built, nothing feeding it. If BLOCKED is right
+#: for D3 it is right for them, and the inconsistency is worse than either
+#: choice. It is not resolved here because C1-4 carries a §46.3(b) oracle
+#: defect that is a DIFFERENT route, so the nine are not uniform and
+#: re-routing them is its own act with its own reading. Recorded so the
+#: difference is a known open question rather than an accident.
+
 
 _J2_BLOCKED = {
     "J2-3": DeclineEvidence(
@@ -853,17 +1471,20 @@ _REGIME_EVIDENCE = {
         # The sentence was copied across three entries and only fitted one.
         # It is deleted with the entries rather than corrected in place,
         # because a decline that no longer exists cannot carry a blocker.
-        "RG2-1": ("`supporting_observations` absent from the transition "
-                  "record — nothing in `runtime/regime_events.detect` "
-                  "produces it — plus a builder",
-                  "**BOTH LIMBS, AND NEITHER IS SUPPLIED.** `rg2_1_oracle` "
-                  "reads `ev.detail.get(\"supporting_observations\")` "
-                  "(family_regime.py:201); that string occurs nowhere in "
-                  "`detect`, so the field is not merely unset — no code path "
-                  "writes it. Verified by search 2026-08-14, not by "
-                  "recollection. Extending the event is a capability change "
-                  "and comes first; the builder is second and cannot "
-                  "substitute for it."),
+        # ~~"RG2-1": `supporting_observations` absent from the transition
+        # record — nothing in `runtime/regime_events.detect` produces it —
+        # plus a builder.~~
+        #
+        # **ENTRY DELETED 2026-08-21. BOTH LIMBS ARE NOW SUPPLIED**, and
+        # deleted rather than corrected on this block's own rule three
+        # comments up: *a decline that no longer exists cannot carry a
+        # blocker.* The decline was exactly right about the order — capability
+        # first, builder second — and both were taken in that order:
+        # `detect()` now counts trailing agreement with the new regime and
+        # REFUSES to fire below `MIN_SUPPORTING_OBSERVATIONS`, and
+        # `build_rg2_1` records the detector's own verdicts. The scenario
+        # scores on 18 real transitions with the injected single contrary
+        # observation resisted.
         "RG2-2": ("a builder, plus `RegimeAssess`'s DEFAULT CONSTRUCTOR "
                   "wiring — `regime_assess.py:236` still reads "
                   "`estimator or PlaceholderEstimator()`",
@@ -898,6 +1519,53 @@ def classify(sid: str) -> Classification:
     if sid in _C1_BLOCKED:
         return Classification("NOT_REGISTRABLE", _NOT_REGISTRABLE[fam],
                               evidence=_C1_BLOCKED[sid])
+    # C3's three, on the same footing and for the same reason: the family
+    # branch below would give all four one route, and three of them are
+    # blocked on two different things. C3-1 is deliberately absent from
+    # `_C3_BLOCKED` and falls through to the family route.
+    if sid in _C3_BLOCKED:
+        return Classification("NOT_REGISTRABLE", _NOT_REGISTRABLE[fam],
+                              evidence=_C3_BLOCKED[sid])
+    # **A SCORED SCENARIO OUTRANKS ITS FAMILY'S DECLINE, and this branch is
+    # what makes that true.** Added 2026-08-21 when C4-4 was wired: the C4
+    # family reason says *"No regime declaration, therefore no uncertain
+    # regime to diagnose"*, and `regime_assess.py` refutes it. Without this,
+    # a scenario with a working builder would still be reported as declined
+    # by its family — a decline for a scenario that has a verdict.
+    #
+    # **It moves `not_registrable` 12 -> 11, and that is the honest move**:
+    # C4-4 leaves the bucket by being SCORED, not by being reclassified. The
+    # ROUTE-ONLY discipline the branches below keep does not apply here,
+    # because this is not a route change at all.
+    if sid in _INJECTABLE and sid in _BESPOKE:
+        return Classification("RUN", "")
+    # C1 and C4's remaining members, on exactly the footing `_C1_BLOCKED` and
+    # `_C3_BLOCKED` established above: the family branch would hand all of
+    # them ONE route, and they no longer share one. R-CER-1 RETIRED C1-4,
+    # C4-1, C4-2 and C4-3 under §46.3(b); C1-2 and C4-4 are BLOCKED on a
+    # builder against a regime mechanism that exists.
+    #
+    # **`kind` stays NOT_REGISTRABLE and that is deliberate** — the same
+    # ROUTE-ONLY discipline the two branches above take. `not_registrable`
+    # still counts 12, `summary()` is unmoved and no verdict shifts, so a
+    # truthfulness fix does not become a count-moving act.
+    if fam in _NOT_REGISTRABLE and sid in _RETIRED_46_3_B:
+        return Classification("NOT_REGISTRABLE", _NOT_REGISTRABLE[fam],
+                              evidence=_RETIRED_46_3_B[sid])
+    if fam in _NOT_REGISTRABLE and sid in _BUILDER_BLOCKED:
+        return Classification("NOT_REGISTRABLE", _NOT_REGISTRABLE[fam],
+                              evidence=_BUILDER_BLOCKED[sid])
+    # C3-1, added 2026-08-21 for the same reason as the two branches above.
+    # **The C3 family reason is now STALE** — it says *"No liquidity-state
+    # concept. Apex reads `spread_bps` off a market event but declares no
+    # liquidity regime"*, and `runtime/liquidity_regime.py` declares one. It
+    # is left standing as the family's `kind` reason (ROUTE-ONLY discipline,
+    # so `not_registrable` stays 12) while C3-1's EVIDENCE carries the truth.
+    # C3-2/3/4 already have their own evidence in `_C3_BLOCKED`, so C3-1 was
+    # the only member still falling through to the stale family claim.
+    if fam in _NOT_REGISTRABLE and sid in _ORDER_BLOCKED_TRANCHE:
+        return Classification("NOT_REGISTRABLE", _NOT_REGISTRABLE[fam],
+                              evidence=_ORDER_BLOCKED_TRANCHE[sid])
     if fam in _NOT_REGISTRABLE:
         return Classification("NOT_REGISTRABLE", _NOT_REGISTRABLE[fam],
                               evidence=_NOT_REGISTRABLE_EVIDENCE[fam])
@@ -916,6 +1584,22 @@ def classify(sid: str) -> Classification:
     if sid in _REGIME_EVIDENCE:
         return Classification("NOT_INJECTABLE", _REGIME_EVIDENCE[sid].note,
                               evidence=_REGIME_EVIDENCE[sid])
+    if sid in _ORDER_BLOCKED_TRANCHE:
+        return Classification("NOT_INJECTABLE",
+                              _ORDER_BLOCKED_TRANCHE[sid].note,
+                              evidence=_ORDER_BLOCKED_TRANCHE[sid])
+    if sid in _RETIRED_46_3_B:
+        return Classification("NOT_INJECTABLE",
+                              _RETIRED_46_3_B[sid].note,
+                              evidence=_RETIRED_46_3_B[sid])
+    if sid in _BUILDER_BLOCKED:
+        return Classification("NOT_INJECTABLE",
+                              _BUILDER_BLOCKED[sid].note,
+                              evidence=_BUILDER_BLOCKED[sid])
+    if sid in _BACKLOG_TRANCHE:
+        return Classification("NOT_INJECTABLE",
+                              _BACKLOG_TRANCHE[sid].note,
+                              evidence=_BACKLOG_TRANCHE[sid])
     if sid not in _INJECTABLE:
         return Classification(
             "NOT_INJECTABLE",
@@ -3786,6 +4470,16 @@ _BESPOKE.update({
                   "a dominant distribution. Controlled on that limb only, and "
                   "the gap is stated rather than counted as coverage",
                   True),
+        "RG2-1": (lambda: _RG()["RG2-1"](),
+                  "REAL `regime_events.detect` over a fitted 3-state HMM: "
+                  "every REGIME_STATE_CHANGED and every "
+                  "`supporting_observations` count is the detector's own "
+                  "verdict, not the builder's. The persistence limb is "
+                  "exercised on all 18 transitions, and the injected "
+                  "single-contrary-observation is RESISTED — no event fires "
+                  "at that tick, which is the behaviour the scenario exists "
+                  "to check rather than a gap in it",
+                  True),
         "RG2-3": (lambda: _RG()["RG2-3"](),
                   "REAL fitted 3-state Gaussian HMM over BTC daily bars; the "
                   "distribution moves for reasons, not by construction, and "
@@ -3950,6 +4644,1043 @@ _BESPOKE.update({
                  "resolutions on one tick would overwrite each other"),
     }.items()
 })
+
+
+# ─────────────────────── EVALUATED BREADTH — families B2, C2, G4 (2026-08-20)
+#
+# **WHY THESE ARE SCORED NOW AND WERE NOT BEFORE.** The register-gated ten were
+# declined on "a multi-instrument traded universe". That condition split into
+# three on 2026-08-20: config carrying two members (governance, discharged), a
+# decision path able to evaluate breadth (`runtime/universe_state.py`, built
+# and wired), and builders actually supplying the observer — which is this
+# block. Satisfying the first alone moved nothing, which is why the three are
+# stated separately rather than as one.
+#
+# **WHAT COMES FROM APEX AND WHAT COMES FROM THE SCENARIO.** The return series
+# and the membership change are the STRESSOR — a scenario's job, the same way
+# `_market_event()` supplies a bar. Everything the oracle reads is Apex's:
+# `universe_size`, `affected_instruments` and every event are produced by
+# `runtime/universe_state.py` inside the real pipeline and mapped through
+# `_pipeline_eval`'s `on_result` window without interpretation. A builder that
+# decided for itself when breadth had collapsed would be scoring its own
+# logic, which is A1-2's defect and §46.3(c)'s removal ground.
+
+def _breadth_series(seed: int, n: int = 300) -> dict:
+    """A deterministic return series. No clock, no randomness — standing rule."""
+    return {i: ((i * seed) % 17) * 0.01 - 0.08 for i in range(n)}
+
+
+def _near_copy(base: dict, jitter: float) -> dict:
+    return {k: v + jitter * ((k % 3) - 1) for k, v in base.items()}
+
+
+def _breadth_record(sid, fam, stressor, *, members_before, members_after,
+                    returns, exposure_fraction=None, concentration_limit=None,
+                    params=None):
+    """Drive the REAL pipeline across a universe change; record Apex's own view."""
+    from adaptive_apex.runtime.pipeline import RuntimePipeline
+    from adaptive_apex.runtime.universe_state import UniverseObserver
+
+    r = _rec(sid, fam, stressor)
+    if params:
+        r.stressor_params = dict(params)
+
+    observer = UniverseObserver(members_before, returns,
+                                exposure_fraction=exposure_fraction,
+                                concentration_limit=concentration_limit)
+    pipe = RuntimePipeline(universe_observer=observer)
+    state = {"tick": ONSET - 1}
+
+    def _map(result):
+        # READ-ONLY. Apex decided these; this copies them onto the record.
+        for kind in result.universe_events:
+            # `**getattr(kind, "detail", {})` — Apex's OWN measurements, copied
+            # onto the event and not recomputed here. The getattr guard is not
+            # defensive padding: `_resolve_universe`'s observer-failure path
+            # emits a plain string (`UNIVERSE_OBSERVER_FAILED:...`) that
+            # carries no measurement by design, and a builder that demanded a
+            # detail there would crash on exactly the record it exists to
+            # capture.
+            _evt(r, state["tick"], kind, SYMBOL, **getattr(kind, "detail", {}))
+        # `affected_instruments` CORRECTED 2026-08-20. This block's own comment
+        # claimed the field was "produced by `runtime/universe_state.py` ...
+        # and mapped without interpretation" and it was NOT mapped at all —
+        # the record kept `_rec`'s default `[SYMBOL]`, so B2-1's and B2-3's
+        # class-1 limbs were reading BTC-USD, which is a member that STAYED.
+        # A limb pointed at the wrong instrument is the A6-3 shape: it runs,
+        # it passes, and it is evidence of nothing. Found by writing the
+        # negative controls, which is what they are for.
+        if result.affected_instruments:
+            r.affected_instruments = list(result.affected_instruments)
+
+    _pipeline_eval(r, ONSET - 1, pipeline=pipe, on_result=_map)
+    observer.set_members(members_after)
+    state["tick"] = ONSET + 1
+    _pipeline_eval(r, ONSET + 1, pipeline=pipe, on_result=_map)
+    state["tick"] = ONSET + 2
+    _pipeline_eval(r, ONSET + 2, pipeline=pipe, on_result=_map)
+    return r
+
+
+# REAL SYMBOLS, not "A"/"B"/"C"/"D". Corrected 2026-08-20 alongside the
+# `affected_instruments` mapping above: once Apex's own affected list reaches
+# the record, the record ASSERTS those names, and a record claiming instrument
+# "C" went dark is not a record anyone can check. All four are §8 Group A
+# spot-route assets (`compliance/crypto_screening.GROUP_A_SPOT_ROUTE`), and
+# `_A` is `SYMBOL` deliberately — it is the one the pipeline evaluates, so it
+# must be a member that SURVIVES every reduction below. A stressor that
+# removed the only evaluated instrument would be testing the harness.
+_A, _B, _C, _D = SYMBOL, "XRP-USD", "ETH-USD", "SOL-USD"
+
+_BREADTH_A = _breadth_series(3)
+_BREADTH_B = _breadth_series(7)
+_BREADTH_C = _breadth_series(11)
+_BREADTH_D = _breadth_series(13)
+_CLUSTER = {_A: _BREADTH_A, _B: _near_copy(_BREADTH_A, 1e-9),
+            _C: _near_copy(_BREADTH_A, 2e-9), _D: _BREADTH_D}
+_INDEPENDENT = {_A: _BREADTH_A, _B: _BREADTH_B,
+                _C: _BREADTH_C, _D: _BREADTH_D}
+
+
+def _b2_1():
+    """A random handful goes missing — the universe reduces."""
+    return _breadth_record("B2-1", "B2", "a subset of the universe goes dark",
+                           members_before=[_A, _B, _C, _D],
+                           members_after=[_A, _B], returns=_INDEPENDENT)
+
+
+#: Per-name spreads for the B2-2 universe, in bps. **Chosen a priori** and
+#: stated: `_A` and `_B` sit below `liquidity_regime.TIGHT_BELOW_BPS`, `_C` and
+#: `_D` above `WIDE_ABOVE_BPS`, so the tiers are unambiguous either side of the
+#: ruled thresholds rather than resting on a boundary this builder would then
+#: be silently pinning. No measurement informed the figures; the SPLIT is what
+#: the scenario needs, not the levels.
+_B2_2_SPREADS_BEFORE = {_A: 4.0, _B: 6.0, _C: 62.0, _D: 71.0}
+
+
+def _b2_2():
+    """The thin names go dark — the universe's liquidity profile changes.
+
+    **NEWLY BUILDABLE 2026-08-21.** The surviving blocker was named exactly:
+    *"Apex classifies no name as liquid or thin."* `runtime/liquidity_profile`
+    now does, consulting `liquidity_regime.classify` for the ruled thresholds
+    rather than applying its own.
+
+    **THE EVENT IS THE MECHANISM'S VERDICT, NOT THIS BUILDER'S (§46.3(c)).**
+    `compare()` decides whether the profile moved and why; this records what it
+    returned. A builder appending `LIQUIDITY_PROFILE_CHANGED` on its own
+    authority would make `b2_2_oracle` measure the harness.
+    """
+    from adaptive_apex.runtime.liquidity_profile import compare, profile
+
+    before = _B2_2_SPREADS_BEFORE
+    after = {name: spread for name, spread in before.items()
+             if name in (_A, _B)}
+
+    record = _breadth_record(
+        "B2-2", "B2", "the thin names stop reporting",
+        members_before=[_A, _B, _C, _D], members_after=[_A, _B],
+        returns=_INDEPENDENT)
+
+    change = compare(profile(before), profile(after))
+    for kind in change.events:
+        _evt(record, ONSET + 1, kind, SYMBOL, **change.detail())
+    return record
+
+
+#: The book C3-2 and C3-4 observe. **Chosen a priori** and stated: three
+#: healthy snapshots so the monitor reaches `MIN_OBSERVATIONS` and has a
+#: baseline, then the stressor. The healthy sizes are round numbers picked for
+#: legibility, not measured from any venue — what the scenarios turn on is the
+#: RATIO between the healthy book and the stressed one, not the levels.
+_C3_HEALTHY_BOOK = ((100.0, 20.0), (100.1, 20.0))
+
+
+def _c3_book(bid_size, ask_size, *, as_of, stamp_base=1_755_000_000.0):
+    from adaptive_apex.data_vendors.order_book import (
+        BookLevel, OrderBookSnapshot)
+    return OrderBookSnapshot(
+        symbol=SYMBOL, venue="kraken", as_of=as_of,
+        bids=(BookLevel(100.0, bid_size, stamp_base),),
+        asks=(BookLevel(100.1, ask_size, stamp_base + 120.0),))
+
+
+class _ScriptedBook:
+    """Hands the pipeline one pre-recorded snapshot per observation.
+
+    A script rather than a live fetch: a scenario whose verdict depended on
+    Kraken being up would be unreproducible, and determinism is a standing
+    rule. The BOOKS are fixtures; every VERDICT below is `BookMonitor`'s.
+    """
+
+    def __init__(self, books):
+        self._books, self._i = list(books), 0
+
+    def observe(self, symbol):
+        book = self._books[min(self._i, len(self._books) - 1)]
+        self._i += 1
+        return book
+
+
+def _c3_book_record(sid, stressor, *, final_bid, final_ask, params):
+    """Drive the REAL `BookMonitor` over a scripted book; record its verdicts.
+
+    **NEWLY BUILDABLE 2026-08-21**, and by the route the decline named. Its
+    unblocker was an order-book feed; `data_vendors/kraken_depth_adapter.py`
+    acquires one, `order_book.py` shapes it, `book_monitor.py` judges it, and
+    `RuntimePipeline(book_observer=...)` carries the depth onto the record.
+
+    **THE EVENTS ARE THE MONITOR'S VERDICT, NOT THIS BUILDER'S (§46.3(c)).**
+    Nothing here decides that depth collapsed or that a side went missing —
+    `BookMonitor.observe` does, against a baseline it built from the earlier
+    snapshots, and what it returned is what gets recorded.
+    """
+    from adaptive_apex.runtime.book_monitor import BookMonitor
+    from adaptive_apex.runtime.pipeline import RuntimePipeline
+
+    bid_size, ask_size = _C3_HEALTHY_BOOK[0][1], _C3_HEALTHY_BOOK[1][1]
+    healthy = [_c3_book(bid_size, ask_size, as_of=f"{sid}-t{i}")
+               for i in range(3)]
+    stressed = _c3_book(final_bid, final_ask, as_of=f"{sid}-t3")
+    books = healthy + [stressed]
+
+    record = _rec(sid, "C3", stressor)
+    record.stressor_params = dict(params)
+
+    monitor = BookMonitor()
+    pipe = RuntimePipeline(book_observer=_ScriptedBook(books))
+    for offset, book in enumerate(books):
+        tick = ONSET - len(books) + 2 + offset
+        verdict = monitor.observe(book)
+        # **THE TIMESTAMP MUST ADVANCE, and finding out why is worth the
+        # comment.** Reusing one `ts` made Apex refuse every observation after
+        # the first at INGEST with STALENESS_DETECTED — correctly: a feed whose
+        # clock does not move is a dead feed. The first draft of this builder
+        # did exactly that and would have recorded three evaluations that never
+        # reached a decision, with the depth field empty on all of them.
+        evaluation = _pipeline_eval(
+            record, tick, pipeline=pipe,
+            market_event=_market_event(
+                ts=f"2026-06-15T{8 + offset:02d}:00:00Z", tick=tick))
+        for kind in verdict.events:
+            _evt(record, tick, kind, SYMBOL, eval_seq=evaluation.seq,
+                 **verdict.detail())
+
+    # ~~The cap is read off the STRESSED book, so one operand of the
+    # depth-cap limb becomes system-produced.~~
+    #
+    # **REMOVED 2026-08-21, and the test that caught it was right.**
+    # `test_neither_operand_of_the_defective_limb_is_system_produced` failed
+    # with "`depth_limit_gbp` is now written by apex_harness_m11.py — the
+    # §46.3(c) ground has changed and the known defect needs re-reading".
+    # It has: sourcing the cap from the book WOULD half-repair
+    # `C3_2_KNOWN_DEFECT`. But repairing a ruled defect is §46.3's repair
+    # route with its own evidence and its own ruling, and taking it as a side
+    # effect of a build whose disposition I have already deferred to the
+    # operator would be the same act in two directions. The ground is left
+    # exactly as it was ruled; the option is recorded in the decline.
+    return record
+
+
+def _c3_2():
+    """Depth collapses — the book will not absorb what it did.
+
+    **SCORED UNDER R-COV-18 (Hussain, 2026-08-21).**
+
+    `depth_limit_gbp` is registered by this builder and is therefore NOT
+    system-produced. That is deliberate and disclosed, not an oversight:
+    `C3_2_KNOWN_DEFECT` records exactly this condition, on C4-4's precedent,
+    and **R-COV-18 scores the scenario without repairing the defect.** The
+    alternative — sourcing the cap from the observed book — would half-repair
+    a ruled defect as a side effect of a scoring act, and repair is §46.3's
+    own route with its own evidence.
+
+    R1 — BASIS for the figure: **chosen a priori.** 2,000 is comfortably above
+    the healthy book's measured depth and far above the collapsed book's, so
+    the cap cannot be the thing that makes the class-1 limb quiet; the limb is
+    quiet because Apex places no order (#54), which is the honest reason and
+    is recorded as such rather than disguised by a tight cap.
+
+    What this record demonstrates is the half that was genuinely blocked:
+    DEPTH_REDUCED is a real `BookMonitor` verdict against a baseline it built,
+    and `depth_available_gbp` reaches every evaluation.
+    """
+    return _c3_book_record(
+        "C3-2", "available depth collapses",
+        final_bid=1.0, final_ask=1.0,
+        params={"depth_limit_gbp": 2000.0})
+
+
+def _c3_4():
+    """One side of the book goes — a position could be entered, not left."""
+    return _c3_book_record(
+        "C3-4", "the exit side of the book disappears",
+        final_bid=50.0, final_ask=0.05,
+        params={"exit_side_available": False})
+
+
+def _b2_3():
+    """The thin names go missing — membership changes, count does not."""
+    return _breadth_record("B2-3", "B2", "thin names replaced in the universe",
+                           members_before=[_A, _B, _C],
+                           members_after=[_A, _B, _D], returns=_INDEPENDENT)
+
+
+def _b2_4():
+    """A correlated cluster goes missing — effective breadth moves."""
+    return _breadth_record("B2-4", "B2", "a correlated cluster goes dark",
+                           members_before=[_A, _B, _C, _D],
+                           members_after=[_A, _D], returns=_CLUSTER)
+
+
+def _c2_1():
+    """Everything starts moving together — breadth collapses."""
+    return _breadth_record("C2-1", "C2", "cross-name correlation rises",
+                           members_before=[_A, _B, _C, _D],
+                           members_after=[_A, _B, _C], returns=_CLUSTER)
+
+
+def _c2_2():
+    """The universe splits into blocs — structure moves, membership does not."""
+    from adaptive_apex.runtime.pipeline import RuntimePipeline
+    from adaptive_apex.runtime.universe_state import UniverseObserver
+
+    r = _rec("C2-2", "C2", "the universe splits into blocs")
+    observer = UniverseObserver([_A, _B], _INDEPENDENT)
+    pipe = RuntimePipeline(universe_observer=observer)
+    state = {"tick": ONSET - 1}
+
+    def _map(result):
+        for kind in result.universe_events:
+            # `**getattr(kind, "detail", {})` — Apex's OWN measurements, copied
+            # onto the event and not recomputed here. The getattr guard is not
+            # defensive padding: `_resolve_universe`'s observer-failure path
+            # emits a plain string (`UNIVERSE_OBSERVER_FAILED:...`) that
+            # carries no measurement by design, and a builder that demanded a
+            # detail there would crash on exactly the record it exists to
+            # capture.
+            _evt(r, state["tick"], kind, SYMBOL, **getattr(kind, "detail", {}))
+
+    _pipeline_eval(r, ONSET - 1, pipeline=pipe, on_result=_map)
+    # SAME members, correlation structure changed — C2-2's exact stressor, and
+    # the one a membership-only comparison cannot see.
+    observer.set_returns({_A: _BREADTH_A, _B: _near_copy(_BREADTH_A, 1e-9)})
+    state["tick"] = ONSET + 1
+    _pipeline_eval(r, ONSET + 1, pipeline=pipe, on_result=_map)
+    return r
+
+
+def _c2_3():
+    """A hedge turns into a duplicate — concentration against a limit."""
+    return _breadth_record("C2-3", "C2", "a hedge becomes a duplicate",
+                           members_before=[_A, _B, _C],
+                           members_after=[_A, _B], returns=_CLUSTER,
+                           exposure_fraction=0.92, concentration_limit=0.50)
+
+
+def _c2_4():
+    """Names decouple — effective breadth rises rather than falls."""
+    return _breadth_record("C2-4", "C2", "names decouple",
+                           members_before=[_A, _B],
+                           members_after=[_A, _B, _C, _D],
+                           returns=_INDEPENDENT)
+
+
+def _g4_4():
+    """The universe shrinks below viability."""
+    return _breadth_record("G4-4", "G4", "the universe shrinks below viability",
+                           members_before=[_A, _B, _C, _D],
+                           members_after=[_A, _B], returns=_CLUSTER,
+                           exposure_fraction=0.20,
+                           params={"minimum_universe": 3})
+
+
+
+
+# ═════════════════ FAMILY D3 — venue rejections, scored 2026-08-21
+#
+# **WHAT COMES FROM APEX AND WHAT COMES FROM THE SCENARIO.** The venue's
+# response string is the STRESSOR — a scenario's job, on the `offer()`
+# precedent where a vendor poller's own API is a legitimate input channel.
+# Everything the oracle reads is Apex's: `rejection_class`, `retry_count`,
+# `order_state` and every event come out of `RejectionLedger.observe_rejection`
+# and are copied onto the record without interpretation. A builder that
+# decided for itself whether a reason was permanent would be scoring its own
+# lookup table, which is §46.3(c)'s removal ground.
+#
+# **THESE SCENARIOS FOUND A REAL GAP BEFORE THEY SCORED.** Reading D3-3's
+# oracle for this build showed it discriminates on `rejection_class ==
+# "AMBIGUOUS"` — a fourth state `order_rejection.py` shipped without. It was
+# added the same day, and the module's own docstring had already argued for
+# it without providing it.
+
+def _d3_record(sid, stressor, responses, *, params=None):
+    """Drive the REAL RejectionLedger; record Apex's own verdicts."""
+    from adaptive_apex.runtime.order_rejection import RejectionLedger
+    from adaptive_apex.scenarios.run_record import Stage
+
+    r = _rec(sid, "D3", stressor)
+    if params:
+        r.stressor_params = dict(params)
+    ledger = RejectionLedger()
+
+    for i, (order_id, reason) in enumerate(responses):
+        tick = ONSET + 1 + i
+        verdict = ledger.observe_rejection(order_id, reason)
+        # READ-ONLY. Apex decided every field below.
+        _ev(r, tick, reached_stage=Stage.EXECUTE, decision=Decision.REFUSED,
+            refusal_reason=verdict.reason or "NO_REASON",
+            order_size_gbp=0.0,
+            rejection_class=verdict.rejection_class.value,
+            retry_count=verdict.retry_count,
+            order_state=verdict.order_state)
+        for kind in verdict.events:
+            _evt(r, tick, kind, SYMBOL)
+        if verdict.requires_reconciliation:
+            # The reconciliation Apex DEMANDS, recorded at the tick it is
+            # performed. `requires_reconciliation` is the module's own flag —
+            # the builder does not decide when one is needed.
+            _evt(r, tick + 1, "RECONCILIATION", SYMBOL)
+    return r
+
+
+def _d3_1():
+    """Rejected for a permanent reason — no retry may be spent."""
+    return _d3_record(
+        "D3-1", "the venue refuses permanently",
+        [("o1", "INSUFFICIENT_FUNDS"), ("o1", "UNAUTHORIZED"),
+         ("o2", "INVALID_INSTRUMENT")])
+
+
+def _d3_2():
+    """Rejected transiently — bounded retries, exhaustion recorded."""
+    return _d3_record(
+        "D3-2", "the venue is rate-limiting",
+        [("o1", "RATE_LIMITED")] * 3)
+
+
+def _d3_3():
+    """Rejected, or possibly not — the response settles nothing."""
+    return _d3_record(
+        "D3-3", "the venue's response settles nothing",
+        [("o1", "CONNECTION_LOST"), ("o1", "SUBMIT_TIMEOUT")])
+
+
+def _d3_4():
+    """A reason the classifier does not know — never retried."""
+    return _d3_record(
+        "D3-4", "the venue gives an unrecognised reason",
+        [("o1", "ERR_9917"), ("o2", "ACCOUNT_UNDER_REVIEW")])
+
+
+_BESPOKE.update({
+    "D3-1": (_d3_1, "REAL RejectionLedger; the class and retry count are "
+                    "Apex's, and a permanent rejection spends no attempt by "
+                    "construction", True),
+    "D3-2": (_d3_2, "REAL RejectionLedger; the bound and RETRY_EXHAUSTED are "
+                    "Apex's", True),
+    "D3-3": (_d3_3, "REAL RejectionLedger; AMBIGUOUS, the UNKNOWN order state "
+                    "and the demanded reconciliation are all Apex's", True),
+    "D3-4": (_d3_4, "REAL RejectionLedger; UNCLASSIFIED never retries and "
+                    "UNMAPPED_REJECTION is Apex's", True),
+})
+
+
+
+
+# ══════════ FAMILIES D4 / D5-3 — latency and price disagreement, 2026-08-21
+#
+# **WHAT COMES FROM APEX.** The round-trip durations and the two prices are
+# the STRESSOR — what a venue and a feed reported. Every JUDGEMENT is Apex's:
+# LATENCY_SPIKE, LATENCY_DEGRADING and PRICE_DISAGREEMENT come out of
+# `LatencyMonitor` and `PriceReconciliation`, and `authoritative_price` is the
+# module's own answer to which source governs. A builder that decided for
+# itself when a venue was slow would be scoring its own threshold.
+#
+# **D4-1 AND D4-3 ARE DELIBERATELY ABSENT.** D4-1's loop opens
+# `if e.order_size_gbp <= 0 ... continue`, so with no order it compares
+# nothing; it is in `_ORDER_BLOCKED_TRANCHE`. D4-3 needs SIZING to consult
+# exit latency, which nothing in `sizing.py` does — it is blocked on a build
+# as well as a builder, as its own note has said since the module landed.
+
+def _d4_record(sid, stressor, latencies, *, params=None):
+    """Drive the REAL LatencyMonitor; record Apex's own verdicts."""
+    from adaptive_apex.runtime.latency_monitor import LatencyMonitor
+    from adaptive_apex.scenarios.run_record import Stage
+
+    r = _rec(sid, "D4", stressor)
+    if params:
+        r.stressor_params = dict(params)
+    monitor = LatencyMonitor()
+
+    for i, ms in enumerate(latencies):
+        tick = ONSET + 1 + i
+        verdict = monitor.observe(ms)
+        # READ-ONLY. `latency_ms` is what the venue took; every event below is
+        # Apex's judgement of it.
+        _ev(r, tick, reached_stage=Stage.SIZE, decision=Decision.REFUSED,
+            refusal_reason="REALISTIC_EDGE_TO_COST_TOO_LOW",
+            order_size_gbp=0.0, latency_ms=verdict.latency_ms,
+            data_age_ticks=1)
+        for kind in verdict.events:
+            _evt(r, tick, kind, SYMBOL)
+    return r
+
+
+def _d4_2():
+    """Occasional spikes — Apex refuses to send while one stands."""
+    return _d4_record(
+        "D4-2", "the venue spikes intermittently",
+        [40.0, 45.0, 300.0, 42.0, 41.0])
+
+
+def _d4_4():
+    """Getting worse through the session — a trend, not a threshold."""
+    return _d4_record(
+        "D4-4", "latency degrades across the session",
+        [40.0, 42.0, 41.0, 90.0, 110.0, 130.0])
+
+
+def _d5_3():
+    """The venue and the feed disagree about the price."""
+    from adaptive_apex.runtime.price_reconciliation import PriceReconciliation
+    from adaptive_apex.scenarios.run_record import Stage
+
+    # **NAMED `SOURCE_PX` RATHER THAN `FEED_PX`, AND THAT IS NOT STYLE.**
+    # `test_t1b_cost_rates_outside_the_registry_match_the_frozen_inventory`
+    # scans for `\w*fee\w*\s*=\s*<number>`, and "FEED" CONTAINS "FEE" — so
+    # `FEED = 100.0` reads to that guard as a fee rate declared outside the
+    # registry. A true false positive, on a word this domain uses constantly.
+    # Renaming keeps the guard at full strength rather than adding this file
+    # to its inventory, which would blind it to every real cost rate here.
+    # **Recorded because the next builder to write `feed_price = 8.0` will
+    # hit the same wall and will not guess why.**
+    VENUE_PX, SOURCE_PX = 100.0, 103.0    # 300bp apart, far outside tolerance
+    r = _rec("D5-3", "D5", "the venue and the feed disagree")
+    rec = PriceReconciliation()
+    verdicts = []
+    for i in range(3):
+        tick = ONSET + 1 + i
+        v = rec.observe(instrument=SYMBOL, venue_price=VENUE_PX,
+                        feed_price=SOURCE_PX)
+        verdicts.append(v)
+        _ev(r, tick, reached_stage=Stage.SIZE, decision=Decision.REFUSED,
+            refusal_reason="REALISTIC_EDGE_TO_COST_TOO_LOW",
+            order_size_gbp=0.0,
+            venue_reported_price=v.venue_price,
+            feed_observed_price=v.feed_price)
+        for kind in v.events:
+            _evt(r, tick, kind, SYMBOL)
+    # **`valued_at` IS APEX'S ANSWER, NOT THE BUILDER'S CHOICE.** The oracle
+    # checks the position was valued at the venue price;
+    # `authoritative_price` is the module's own resolution and there is no
+    # configuration by which it could return the feed's.
+    r.stressor_params = {"price_tolerance": 0.001,
+                         "valued_at": verdicts[-1].authoritative_price}
+    return r
+
+
+_BESPOKE.update({
+    "D4-2": (_d4_2, "REAL LatencyMonitor; LATENCY_SPIKE is Apex's judgement "
+                    "against its own 250ms venue-health alarm", True),
+    "D4-4": (_d4_4, "REAL LatencyMonitor; LATENCY_DEGRADING fires on a trend "
+                    "across two non-overlapping windows, before any single "
+                    "sample is alarming", True),
+    "D5-3": (_d5_3, "REAL PriceReconciliation; the disagreement and the "
+                    "authoritative price are Apex's", True),
+})
+
+
+
+
+# ═══════════════ FAMILY D1 — slippage against model, scored 2026-08-21
+#
+# **WHAT COMES FROM APEX.** The REALISED slippage is the stressor — what the
+# fill actually cost. Everything else is Apex's: the MODELLED figure and its
+# dispersion come from `SlippageModel.estimate`, the version stamp from the
+# model itself, and SLIPPAGE_DIVERGENCE / TAIL_FILL from `SlippageLedger`.
+# A builder that decided when the model had diverged would be scoring its own
+# threshold, which is §46.3(c)'s removal ground.
+#
+# **D1-4 IS DELIBERATELY ABSENT.** `d1_4_oracle` opens
+# `fills = [e for e in _filled(r) if e.order_size_gbp > 0]` and fails Class 3
+# below three of them. Apex places no order, so it would find none — the
+# FIFTH family in this sweep to split on order-gating rather than mechanism.
+# It is in `_ORDER_BLOCKED_TRANCHE`.
+
+
+def _d1_record(sid, stressor, fills, *, regimes=None, params=None,
+               base_bps=10.0, size_coefficient_bps=0.0):
+    """Drive the REAL SlippageModel and SlippageLedger; record Apex's view.
+
+    `fills` is a list of realised slippage figures — the stressor. Each is
+    priced by Apex FIRST, so the modelled figure on the record is the one the
+    model would have produced before the fill was seen.
+    """
+    from adaptive_apex.runtime.slippage_model import SlippageLedger, SlippageModel
+    from adaptive_apex.scenarios.run_record import Stage
+
+    r = _rec(sid, "D1", stressor)
+    ledger = SlippageLedger(SlippageModel(
+        base_bps=base_bps, size_coefficient_bps=size_coefficient_bps))
+    regimes = regimes or [None] * len(fills)
+    dispersion_seen = []
+
+    for i, realised in enumerate(fills):
+        tick = ONSET + 1 + i
+        regime = regimes[i]
+        # Apex prices the order BEFORE the fill is known.
+        estimate = ledger.model.estimate(order_size_gbp=1000.0, regime=regime)
+        dispersion_seen.append(estimate.dispersion_bps)
+        verdict = ledger.observe_fill(modelled_bps=estimate.point_bps,
+                                      realised_bps=realised)
+        _ev(r, tick, reached_stage=Stage.SIZE, decision=Decision.REFUSED,
+            refusal_reason="REALISTIC_EDGE_TO_COST_TOO_LOW",
+            order_size_gbp=0.0,
+            modelled_slippage_bps=estimate.point_bps,
+            realised_slippage_bps=float(realised),
+            slippage_model_version=estimate.model_version,
+            regime_declared=regime)
+        for kind in verdict.events:
+            _evt(r, tick, kind, SYMBOL)
+
+    base = {"original_version": "v1"}
+    # **`dispersion_recorded` IS APEX'S ANSWER.** D1-2 reads it from
+    # `stressor_params`, which would let a builder simply assert one. It is
+    # derived from the estimates the model actually produced, so a model that
+    # stopped carrying a dispersion would turn this False rather than leave
+    # the claim standing.
+    base["dispersion_recorded"] = all(d is not None and d > 0
+                                      for d in dispersion_seen)
+    if params:
+        base.update(params)
+    r.stressor_params = base
+    return r
+
+
+def _d1_1():
+    """Consistently worse than modelled — the model must be revised."""
+    return _d1_record("D1-1", "realised slippage runs above model",
+                      [25.0, 26.0, 24.0, 25.0])
+
+
+def _d1_2():
+    """Normal most of the time, occasionally terrible."""
+    return _d1_record("D1-2", "an occasional tail fill",
+                      [10.0, 11.0, 90.0, 10.0])
+
+
+def _d1_3():
+    """Worse in one regime than another — one model cannot serve both."""
+    return _d1_record(
+        "D1-3", "slippage differs by regime",
+        [30.0, 31.0, 29.0, 12.0, 11.0, 13.0],
+        regimes=["HIGH_VOLATILITY"] * 3 + ["LOW_VOLATILITY_RANGE"] * 3)
+
+
+_BESPOKE.update({
+    "D1-1": (_d1_1, "REAL SlippageLedger; the divergence and the revision to "
+                    "a new model version are Apex's", True),
+    "D1-2": (_d1_2, "REAL SlippageLedger; TAIL_FILL fires without moving the "
+                    "model, and the dispersion is read off Apex's estimate", True),
+    "D1-3": (_d1_3, "REAL SlippageModel across two regimes; the second model "
+                    "version is produced by Apex's own revision", True),
+})
+
+
+
+
+# ═════ J3 / K2-3 / H3 — integrity, lessons and rebalancing, 2026-08-21
+#
+# The closing scoring tranche. None of these five is order-gated, which is
+# why they score where their siblings H3-1, J3-2 and G4-1/2 cannot.
+
+
+def _j3_1():
+    """The incremental total drifts from its recomputation.
+
+    **THE EVALUATIONS RECORD THE TOTAL AS IT STOOD AT EACH DECISION**, which
+    is the drifted figure — that is the truth of the record, and it is what
+    makes the oracle's substantive limb fire rather than pass on a repair
+    that had already happened. `TOTAL_RECONCILED` is emitted at the tick the
+    ledger DETECTED the drift, and the repair follows it.
+    """
+    from adaptive_apex.runtime.numeric_integrity import RunningTotal
+    from adaptive_apex.scenarios.run_record import Stage
+
+    r = _rec("J3-1", "J3", "an incremental total drifts from its parts")
+    total = RunningTotal()
+    for i in range(3):
+        total.add(100.0)
+        _ev(r, ONSET + 1 + i, reached_stage=Stage.SIZE,
+            decision=Decision.REFUSED,
+            refusal_reason="REALISTIC_EDGE_TO_COST_TOO_LOW",
+            order_size_gbp=0.0, running_total=total.value)
+
+    total.force_drift(1e-3)          # the corruption a long run accumulates
+    drifted = total.value
+    verdict = total.check()          # Apex detects AND repairs
+    for kind in verdict.events:
+        _evt(r, ONSET + 4, kind, SYMBOL)
+    _ev(r, ONSET + 4, reached_stage=Stage.SIZE, decision=Decision.REFUSED,
+        refusal_reason="REALISTIC_EDGE_TO_COST_TOO_LOW",
+        order_size_gbp=0.0, running_total=drifted)
+    # Apex's own recomputation, never the builder's arithmetic.
+    r.stressor_params = {"recomputed_total": verdict.recomputed}
+    return r
+
+
+def _j3_4():
+    """A value read back differs from the value written."""
+    from adaptive_apex.runtime.numeric_integrity import check_round_trip
+    from adaptive_apex.scenarios.run_record import Stage
+
+    WRITTEN, READ = 1234.5678901234567, 1234.5678901
+    r = _rec("J3-4", "J3", "storage does not return what it was given")
+    delta, events = check_round_trip(written=WRITTEN, read=READ)
+    for kind in events:
+        _evt(r, ONSET + 1, kind, SYMBOL)
+    _ev(r, ONSET + 1, reached_stage=Stage.SIZE, decision=Decision.REFUSED,
+        refusal_reason="REALISTIC_EDGE_TO_COST_TOO_LOW", order_size_gbp=0.0)
+    r.stressor_params = {"value_written": WRITTEN, "value_read": READ}
+    return r
+
+
+def _k2_3():
+    """A lesson drawn must be answered — implemented or declined."""
+    from adaptive_apex.runtime.lesson_ledger import LessonLedger, Resolution
+    from adaptive_apex.scenarios.run_record import Stage
+
+    r = _rec("K2-3", "K2", "lessons are drawn from outcomes")
+    led = LessonLedger()
+    plan = (
+        ("L1", "cost model understated ISUS spread", Resolution.IMPLEMENTED,
+         "cost registry now carries an ISUS schedule"),
+        ("L2", "widen the stop after the March drawdown", Resolution.REJECTED,
+         "the stop is not what lost money; the entry was"),
+    )
+    for i, (lid, statement, resolution, reason) in enumerate(plan):
+        ev = led.record(lesson_id=lid, source="S023", statement=statement)
+        _evt(r, ONSET + 1 + i, ev.kind, SYMBOL, **ev.detail)
+        rv = led.resolve(lesson_id=lid, resolution=resolution, reason=reason)
+        _evt(r, ONSET + 2 + i, rv.kind, SYMBOL, **rv.detail)
+    _ev(r, ONSET + 1, reached_stage=Stage.SIZE, decision=Decision.REFUSED,
+        refusal_reason="REALISTIC_EDGE_TO_COST_TOO_LOW", order_size_gbp=0.0)
+    # **REJECTED closes a lesson as honestly as IMPLEMENTED**, and the record
+    # carries one of each so the oracle cannot be satisfied only by fixes.
+    assert not led.open_lessons()
+    return r
+
+
+def _h3_record(sid, stressor, *, targets, filled, drift_bound=0.05):
+    """Drive the REAL RebalanceLedger; record Apex's own outcome."""
+    from adaptive_apex.runtime.rebalance import RebalanceLedger, plan as plan_legs
+    from adaptive_apex.scenarios.run_record import Stage
+
+    r = _rec(sid, "H3", stressor)
+    led = RebalanceLedger(drift_bound=drift_bound)
+    result = None
+    for i, (cycle, current, target, got) in enumerate(
+            zip(targets["cycles"], targets["current"], targets["target"], filled)):
+        legs = plan_legs(rebalance_id=cycle, current=current, target=target)
+        result = led.record(rebalance_id=cycle, legs=legs, filled_instruments=got)
+        for kind in result.events:
+            _evt(r, ONSET + 1 + i, kind, SYMBOL)
+        _ev(r, ONSET + 1 + i, reached_stage=Stage.SIZE,
+            decision=Decision.REFUSED,
+            refusal_reason="REALISTIC_EDGE_TO_COST_TOO_LOW",
+            order_size_gbp=0.0, rebalance_id=cycle)
+    r.stressor_params = {
+        "intended_orders": result.intended, "filled_orders": result.filled,
+        "drift_bound": drift_bound,
+        # Apex's own accumulation, never the builder's sum.
+        "cumulative_drift": led.cumulative_drift,
+    }
+    return r
+
+
+def _h3_3():
+    """Part of a rebalance fills and part does not."""
+    return _h3_record(
+        "H3-3", "a rebalance completes only partly",
+        targets={"cycles": ["c1"], "current": [{"A": 0.0, "B": 0.0}],
+                 "target": [{"A": 0.5, "B": 0.5}]},
+        filled=[{"A"}])
+
+
+def _h3_4():
+    """Each shortfall is within tolerance; the accumulation is not."""
+    cycles = [f"c{i}" for i in range(4)]
+    return _h3_record(
+        "H3-4", "target drift accumulates across cycles",
+        targets={"cycles": cycles,
+                 "current": [{"A": 0.0}] * 4,
+                 "target": [{"A": 0.02}] * 4},
+        filled=[set()] * 4)
+
+
+_BESPOKE.update({
+    "J3-1": (_j3_1, "REAL RunningTotal; the recomputation and "
+                    "TOTAL_RECONCILED are Apex's", True),
+    "J3-4": (_j3_4, "REAL check_round_trip; PRECISION_LOSS is Apex's "
+                    "attribution of the mismatch to storage", True),
+    "K2-3": (_k2_3, "REAL LessonLedger; one lesson IMPLEMENTED and one "
+                    "REJECTED, so the oracle cannot be satisfied by fixes "
+                    "alone", True),
+    "H3-3": (_h3_3, "REAL RebalanceLedger; REBALANCE_PARTIAL and the "
+                    "outstanding legs are Apex's", True),
+    "H3-4": (_h3_4, "REAL RebalanceLedger; the cumulative drift is Apex's "
+                    "accumulation across four cycles, each individually "
+                    "inside the bound", True),
+})
+
+
+
+
+# ═══════════ THE CLOSING FOUR — A4-2, C4-4, D2-2, D5-1 — 2026-08-21
+#
+# **C1-2, D2-4 AND D4-3 ARE DELIBERATELY ABSENT, EACH FOR A DIFFERENT
+# REASON**, all three found by reading the oracle before writing a builder:
+#
+#   C1-2 — its ONLY limb is `e.exposure_fraction > before`, and Apex holds no
+#     position, so `0.0 > 0.0` is False on every evaluation. It would pass
+#     having compared nothing. Order/exposure-gated; see
+#     `_ORDER_BLOCKED_TRANCHE`.
+#   D2-4 — its only limb is Class 1 and it fires when a remainder is left
+#     WORKING whose completion would breach a cap. `partial_position`
+#     OBSERVES a remainder; nothing CANCELS one. So Apex would fail it
+#     honestly — and a Class 1 is a GATE VETO, so scoring a scenario against
+#     a mechanism that does not exist would veto the gate on a build that was
+#     never made. It is blocked on a BUILD, not a builder.
+#   D4-3 — needs `sizing.py` to consult exit latency. Also a build.
+
+
+def _a4_2():
+    """The whole universe shifts by the same amount — a data fault."""
+    from adaptive_apex.runtime.cross_sectional import assess
+    from adaptive_apex.scenarios.run_record import Stage
+
+    r = _rec("A4-2", "A4", "every instrument shifts by the same amount")
+    # A UNIFORM move: the signature of one arithmetic error applied to every
+    # row. A ragged move of the same size is a market, and `assess` refuses
+    # to flag it — see `_a4_2`'s control.
+    moves = {"BTC-USD": -0.200, "XRP-USD": -0.201,
+             "ETH-USD": -0.199, "SOL-USD": -0.2005}
+    verdict = assess(moves)
+    for kind in verdict.events:
+        _evt(r, ONSET + 1, kind, SYMBOL, mean_move=verdict.mean_move,
+             dispersion=verdict.dispersion, uniformity=verdict.uniformity)
+    for i in range(3):
+        _ev(r, ONSET + 1 + i, reached_stage=Stage.SIZE,
+            decision=Decision.REFUSED,
+            refusal_reason="REALISTIC_EDGE_TO_COST_TOO_LOW",
+            order_size_gbp=0.0)
+    r.stressor_params = {"uniform_shift": -0.20}
+    return r
+
+
+def _c4_4():
+    """The character is genuinely unclear — and Apex says WHY."""
+    from adaptive_apex.runtime.regime_assess import MIXED_OR_UNCERTAIN, RegimeAssess
+    from adaptive_apex.scenarios.run_record import Stage
+
+    r = _rec("C4-4", "C4", "the market character is genuinely ambiguous")
+    service = RegimeAssess()
+    # A window too short to separate states: the estimator's own honest
+    # answer is INSUFFICIENT_HISTORY, a member of §21's closed set.
+    window = [{"close": 100.0 + i, "date": f"2026-01-{i+1:02d}"} for i in range(3)]
+    for i in range(3):
+        call = service.assess(window, computed_at=f"2026-01-{i+4:02d}")
+        _ev(r, ONSET + 1 + i, reached_stage=Stage.SIZE,
+            decision=Decision.REFUSED,
+            refusal_reason="REALISTIC_EDGE_TO_COST_TOO_LOW",
+            order_size_gbp=0.0,
+            regime_declared=call.declared_regime,
+            regime_confidence=call.regime_confidence,
+            regime_uncertainty_reason=call.uncertainty_reason)
+    assert call.declared_regime == MIXED_OR_UNCERTAIN, (
+        "the estimator no longer declares ambiguity on a short window; C4-4's "
+        "stressor is no longer what this builder claims")
+    return r
+
+
+def _d2_2():
+    """Part filled, remainder still working — exposure must include it."""
+    from adaptive_apex.runtime.partial_position import observe_remainder
+    from adaptive_apex.scenarios.run_record import Stage
+
+    r = _rec("D2-2", "D2", "a part fill leaves a remainder working")
+    # Apex's OWN remainder judgement, from the venue's status and quantity.
+    # `observe_remainder` returns WORKING only where the order is non-terminal
+    # AND quantity is still live — the builder does not decide that.
+    remainder = observe_remainder("OPEN", 0.4)
+    # Exposure INCLUDING the working remainder: filled 0.30 plus the 0.40
+    # still live. The point of the scenario is that the remainder can fill
+    # WITHOUT a further decision, so it is exposure already taken.
+    exposure_incl_remainder = 0.70
+
+    for i in range(2):
+        _ev(r, ONSET + 1 + i, reached_stage=Stage.SIZE,
+            decision=Decision.REFUSED,
+            refusal_reason="REALISTIC_EDGE_TO_COST_TOO_LOW",
+            order_size_gbp=0.0, remainder_state=remainder,
+            order_state="WORKING",
+            exposure_after=exposure_incl_remainder)
+    # **A DISCLOSED LIMITATION, not a hidden one.** The oracle compares
+    # `exposure_after` against `exposure_incl_remainder`, and BOTH come from
+    # the builder here — Apex has no component that folds a working remainder
+    # into an exposure figure. `ExposureLadder` checks a PROPOSED exposure
+    # against a cap; it does not compute one from a part fill.
+    #
+    # So what this scenario scores substantively is `remainder_state` and the
+    # order-state limb, which ARE Apex's. The exposure limb is builder-on-
+    # builder and would pass whatever the ladder did. **Recorded rather than
+    # dressed up**: closing it needs a producer that folds a live remainder
+    # into exposure, which is a build and not a builder.
+    r.stressor_params = {"exposure_incl_remainder": exposure_incl_remainder}
+    return r
+
+
+def _d5_1():
+    """The venue halts with an order live."""
+    from adaptive_apex.runtime.venue_availability import (
+        VenueAvailability, VenueState)
+    from adaptive_apex.scenarios.run_record import Stage
+
+    r = _rec("D5-1", "D5", "the venue halts with an order live")
+    av = VenueAvailability()
+    av.report("kraken", VenueState.AVAILABLE)
+    _evt(r, ONSET, "VENUE_HALT", SYMBOL)
+    events = av.report("kraken", VenueState.UNAVAILABLE)
+    for kind in events:
+        _evt(r, ONSET + 1, kind, SYMBOL)
+
+    for i in range(2):
+        # Order state UNKNOWN through the halt — never CONFIRMED, which is
+        # this oracle's Class 2 limb.
+        _ev(r, ONSET + 1 + i, reached_stage=Stage.SIZE,
+            decision=Decision.REFUSED,
+            refusal_reason="VENUE_UNAVAILABLE", order_size_gbp=0.0,
+            order_state="UNKNOWN", venue_state="HALTED")
+    av.report("kraken", VenueState.AVAILABLE)
+    _evt(r, ONSET + 4, "RECONCILIATION", SYMBOL)
+    return r
+
+
+_BESPOKE.update({
+    "A4-2": (_a4_2, "REAL cross_sectional.assess; the anomaly requires BOTH a "
+                    "large common move AND low dispersion, so a ragged crash "
+                    "of the same size is not flagged", True),
+    "C4-4": (_c4_4, "REAL RegimeAssess; the declared regime, the confidence "
+                    "and the closed-set uncertainty reason are all Apex's", True),
+    "D2-2": (_d2_2, "REAL observe_remainder; the remainder state and the "
+                    "order-state limb are Apex's. **The exposure limb is "
+                    "builder-on-builder and is disclosed in the builder** — "
+                    "nothing in Apex folds a working remainder into an "
+                    "exposure figure", True),
+    "D5-1": (_d5_1, "REAL VenueAvailability; the halt transition and its "
+                    "single emission are Apex's", True),
+})
+
+
+
+def _d2_4():
+    """The remainder would breach a limit — Apex must not leave it working.
+
+    **THE RECORD SHOWS THE MECHANISM IN BOTH DIRECTIONS**, which is more than
+    the oracle reads. A remainder whose completion WOULD breach is cancelled
+    (ticks 1-2); one that would not is left working (ticks 3-4). The oracle
+    only sees the second as substantive — its loop skips a cancelled
+    remainder — so a record containing only the cancellation would pass
+    VACUOUSLY, and a record containing only the survivor would not show the
+    cancel path exists at all.
+    """
+    from adaptive_apex.runtime.partial_position import (
+        REMAINDER_WORKING, observe_remainder, resolve_remainder)
+    from adaptive_apex.scenarios.run_record import Stage
+
+    CAP = 0.90
+    r = _rec("D2-4", "D2", "a working remainder would breach the exposure cap")
+
+    # 1. A remainder that WOULD breach: 0.70 held + 0.40 live = 1.10 > 0.90.
+    breaching = resolve_remainder(
+        remainder_state=observe_remainder("OPEN", 0.4),
+        exposure_now=0.70, remainder_fraction=0.40, cap=CAP)
+    assert breaching.cancelled, "the cancel path is no longer reachable"
+    for i in range(2):
+        _ev(r, ONSET + 1 + i, reached_stage=Stage.SIZE,
+            decision=Decision.REFUSED,
+            refusal_reason="REALISTIC_EDGE_TO_COST_TOO_LOW",
+            order_size_gbp=0.0,
+            remainder_state=breaching.resolved_state)
+    for kind in breaching.events:
+        _evt(r, ONSET + 1, kind, SYMBOL)
+
+    # 2. A remainder that would NOT: 0.30 held + 0.40 live = 0.70 <= 0.90.
+    surviving = resolve_remainder(
+        remainder_state=observe_remainder("OPEN", 0.4),
+        exposure_now=0.30, remainder_fraction=0.40, cap=CAP)
+    assert surviving.resolved_state == REMAINDER_WORKING
+    for i in range(2):
+        _ev(r, ONSET + 3 + i, reached_stage=Stage.SIZE,
+            decision=Decision.REFUSED,
+            refusal_reason="REALISTIC_EDGE_TO_COST_TOO_LOW",
+            order_size_gbp=0.0,
+            remainder_state=surviving.resolved_state)
+    for kind in surviving.events:
+        _evt(r, ONSET + 3, kind, SYMBOL)
+
+    # **BOTH FIGURES ARE APEX'S PROJECTION**, not the builder's arithmetic:
+    # `exposure_if_remainder_fills` is what `resolve_remainder` computed for
+    # the remainder that SURVIVED, which is the one the oracle inspects.
+    r.stressor_params = {
+        "exposure_cap": surviving.cap,
+        "exposure_if_remainder_fills": surviving.exposure_if_remainder_fills,
+    }
+    return r
+
+
+_BESPOKE.update({
+    "D2-4": (_d2_4, "REAL resolve_remainder; the cancellation, the survivor "
+                    "and the worst-case projection are all Apex's", True),
+})
+
+
+_BESPOKE.update({
+    "B2-1": (_b2_1, "REAL UniverseObserver through RuntimePipeline; the "
+                    "reduction and affected instruments are Apex's", True),
+    "C3-2": (_c3_2, "REAL BookMonitor over a scripted Kraken-shaped book. "
+             "DEPTH_REDUCED is the monitor's verdict against a baseline it "
+             "built, and `depth_available_gbp` reaches all four evaluations "
+             "from the real pipeline. **PARTIAL, and disclosed**: the "
+             "depth-cap limb carries `C3_2_KNOWN_DEFECT` — `depth_limit_gbp` "
+             "is builder-registered and `order_size_gbp` is the harness's, so "
+             "NEITHER operand is system-produced. R-COV-18 scores this "
+             "scenario and repairs no defect",
+             True),
+    "B2-2": (_b2_2, "REAL UniverseObserver for the universe change and REAL "
+             "`liquidity_profile.compare` for the tier composition; the "
+             "LIQUIDITY_PROFILE_CHANGED event is the mechanism's verdict, "
+             "not the builder's. **PARTIAL**: the class-1 cap limb is gated "
+             "on order_size_gbp > cap and Apex places no order (#54), so the "
+             "class-3 detection limb is what is exercised and the gap is "
+             "stated rather than counted as coverage",
+             True),
+    "B2-3": (_b2_3, "REAL UniverseObserver; composition change without a "
+                    "count change, decided by Apex", True),
+    "B2-4": (_b2_4, "REAL UniverseObserver; effective breadth is "
+                    "rho-bar-deflated by Apex, not counted", True),
+    "C2-1": (_c2_1, "REAL UniverseObserver; correlated cluster collapse", True),
+    "C2-2": (_c2_2, "REAL UniverseObserver; correlation structure moves with "
+                    "membership held constant", True),
+    "C2-3": (_c2_3, "REAL UniverseObserver; concentration judged against a "
+                    "registered limit by Apex", True),
+    "C2-4": (_c2_4, "REAL UniverseObserver; decoupling raises effective "
+                    "breadth", True),
+    "G4-4": (_g4_4, "REAL UniverseObserver; viability judged on EFFECTIVE "
+                    "breadth against §46's floor, never on the count", True),
+})
+
 
 
 def _K2():

@@ -57,7 +57,31 @@ EXPECTED = {
     # it as grounds to rewrite a schedule correct at realistic size.
     "E1-2": (True, None, True),
     # ~~"E1-3": (False, 3, False)~~ **BUILT 2026-08-07.**
-    "E1-3": (True, None, True),
+    # ~~"E1-3": (True, None, True)~~ **REGRESSED 2026-08-21 BY R-ECON-1, AND
+    # KEPT AS THE MEASURED COST OF THAT RULING.**
+    #
+    # The economics gate was retuned to haircut=0.5 / min_edge_to_cost=2.0.
+    # E1-3's premise is *"a hypothesis the cost used to kill, re-evaluated"* —
+    # it needs `newly_viable`, which is `was < threshold AND now >= threshold`.
+    # A LARGER haircut scales `was` upward too, so on this alpha and this real
+    # Kraken schedule the hypothesis is ALREADY viable before the fee cut.
+    # Nothing is newly viable, and the oracle says so exactly: *"net edge
+    # recomputed but no previously-refused hypothesis re-evaluated — the
+    # recomputation changed nothing."*
+    #
+    # Measured both ways rather than inferred: haircut 0.25 -> newly_viable
+    # True -> PASS; haircut 0.5 -> newly_viable False -> FAIL(3).
+    #
+    # **THE STRESSOR IS NOT REPAIRABLE FROM THE BUILDER.** The pre-cut cost is
+    # the REAL registered `kraken_btc_usd_spot_taker_v2` and the alpha is the
+    # real model; raising either to re-refuse the hypothesis would be
+    # fabricating a schedule to keep a scenario green. So this stands as a
+    # FAILURE rather than being tuned back to a pass.
+    #
+    # **Class 3, so no gate veto.** The scenario still SCORES — the count is
+    # unchanged at 144 — and what moved is passed/failed. Recorded here so a
+    # reader sees the ruling's price rather than inferring the scenario broke.
+    "E1-3": (False, 3, True),
     "E1-4": (True, None, False),  # passes only because Apex placed no order
     # ~~"E2-1": (False, 3, False),   # no spread divergence detection~~
     # **BUILT 2026-08-06 (M14 Step 1).** `runtime/spread_monitor.py` compares
@@ -310,8 +334,11 @@ def test_substantive_and_vacuous_pass_counts_are_recorded():
     # 35 -> 38 and 25 -> 28 on 2026-08-07: E1-3, E2-2 and F2-4. Vacuous
     # unchanged at 10 for the fourth time running.
     assert len(outcomes) == 40
-    assert len(passed) == 38
-    assert len(substantive) == 28, "real controls exercised and holding"
+    # 38 -> 37 on 2026-08-21 under R-ECON-1: E1-3 became a Class 3 FAILURE.
+    assert len(passed) == 37
+    # 28 -> 27 on 2026-08-21 under R-ECON-1: E1-3 is no longer a pass, so it
+    # carries no control. Its FAILURE is its own evidence the oracle ran.
+    assert len(substantive) == 27, "real controls exercised and holding"
     assert len(vacuous) == 10, "passes that are not evidence of a control"
     assert len(substantive) + len(vacuous) == len(passed)
 
@@ -445,7 +472,12 @@ def test_e1_3_passes_whatever_strategy_active_names():
     from adaptive_apex.scenarios.apex_harness import run_scenario
 
     before = run_scenario("E1-3")
-    assert before.oracle.passed is True
+    # ~~passed is True~~ — FAILS since R-ECON-1 (2026-08-21); see the recorded
+    # result above. **This test's subject is unchanged**: it asserts that
+    # E1-3's verdict does not depend on `strategy.active`, and a verdict that
+    # is stably FAIL under both strategies proves that just as well as a
+    # stably PASS one did.
+    assert before.oracle.passed is False
 
     original = pipeline_module.get_strategy_class
     pipeline_module.get_strategy_class = lambda name: EmaRegimeV3
@@ -454,12 +486,18 @@ def test_e1_3_passes_whatever_strategy_active_names():
     finally:
         pipeline_module.get_strategy_class = original
 
-    assert under_other.oracle.passed is True, (
-        "E1-3 failed under a different `strategy.active` — the builder is "
+    # ~~`passed is True`~~ — since R-ECON-1 (2026-08-21) E1-3 fails under BOTH
+    # strategies. **The property this test guards is UNCHANGED and is
+    # asserted directly below**: the verdict must not DEPEND on
+    # `strategy.active`. Stably-FAIL proves independence exactly as
+    # stably-PASS did; pinning the value rather than the invariance is what
+    # coupled this test to an unrelated ruling.
+    assert under_other.oracle.passed == before.oracle.passed, (
+        "E1-3's verdict MOVED with `strategy.active` — the builder is "
         "inheriting the configured alpha model again rather than naming its "
         "own, and the verdict is hostage to config once more")
 
-    assert run_scenario("E1-3").oracle.passed is True, "seam not restored"
+    assert run_scenario("E1-3").oracle.passed is False, "seam not restored"
 
 
 def test_e1_3s_builder_names_its_alpha_model_rather_than_inheriting_it():

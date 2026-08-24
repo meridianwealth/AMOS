@@ -156,7 +156,33 @@ C4_4_KNOWN_DEFECT = KnownDefect(
                        "its sound limb; failures on the confidence limb are "
                        "EXPECTED rather than informative")
 
-KNOWN_DEFECTS = {C4_4_KNOWN_DEFECT.scenario_id: C4_4_KNOWN_DEFECT}
+C3_2_KNOWN_DEFECT = KnownDefect(
+    scenario_id="C3-2",
+    ground=RemovalGround.C_MEASURES_THE_HARNESS,
+    defect_quoted="over = [e for e in _after(r) if e.order_size_gbp > cap]",
+    evidence_citation=(
+        "R-RGM-4 (2026-08-19), recorded with C3-2's reclassification to "
+        "BLOCKED. **NEITHER OPERAND IS SYSTEM-PRODUCED.** `cap` is "
+        "`r.stressor_params['depth_limit_gbp']`, which no code in "
+        "`adaptive_apex/` writes — the oracle is its only mention, so it can "
+        "only ever arrive from a builder's own fixture. `order_size_gbp` on "
+        "the other side is hardcoded by the harness where it is non-zero at "
+        "all (`apex_harness_m11.py:1048,1065` set 1000.0 literally). A "
+        "comparison between two harness-supplied numbers grades the harness "
+        "against itself, which is §46.3(c) squarely. "
+        "RETAINED rather than removed because the limb cannot be excised "
+        "without editing byte-pinned `family_c.py` — freshly repinned at "
+        "`275c8f4` — and because its OTHER limb is sound: "
+        "`if not r.events_of('DEPTH_REDUCED')` reads a recorded event, which "
+        "is a real system-produced observation and continues to grade."),
+    recorded_on="2026-08-19",
+    verdict_at_removal="NOT_SCORED (NOT_REGISTRABLE, route BLOCKED) — "
+                       "retained, grading on its DEPTH_REDUCED limb; "
+                       "failures on the depth-cap limb are EXPECTED rather "
+                       "than informative")
+
+KNOWN_DEFECTS = {d.scenario_id: d
+                 for d in (C4_4_KNOWN_DEFECT, C3_2_KNOWN_DEFECT)}
 
 
 # ═════════════════════════════════════════════ the register, after removals

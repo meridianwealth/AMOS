@@ -1335,23 +1335,189 @@ RULINGS: tuple = (
                "pins is fixed, which R3 did not anticipate."),
     ),
     Ruling(
-        ruling_id="R-COV-16",
-        ratified_on="2026-08-18",
+        ruling_id="R-KILL-1",
+        ratified_on="2026-08-20",
         ratified_by="Hussain",
-        status=RulingStatus.PENDING_TRIGGER,
+        status=RulingStatus.IN_FORCE,
+        text_provenance="LEDGER_FORMULATION",
+        text=("KC4's deflation method is HANSEN'S SUPERIOR PREDICTIVE ABILITY "
+              "test (Hansen 2005). It replaces no earlier ruling: no method "
+              "had ever been ruled for KC4, and the register is the proof — "
+              "`kill_criteria.py` refused to deflate precisely because none "
+              "was pre-registered."),
+        basis=("KC1 is measured in RETURN-PER-MAXDD. Every analytic deflation "
+               "method — the Deflated Sharpe Ratio in particular — is "
+               "defined over a Sharpe ratio or a t-statistic, and NO BRIDGE "
+               "from return-per-maxDD to a Sharpe exists in SS6, in FIX4, or "
+               "in the vault; `research/detectability.py` and "
+               "`scripts/s023_kill_criteria.py` both say so and both decline "
+               "to invent one. A bootstrap test recomputes WHATEVER statistic "
+               "it is given on each resample, so Hansen's SPA deflates "
+               "return-per-maxDD directly and DISSOLVES the bridge problem "
+               "rather than inheriting it. Hansen's over White's Reality "
+               "Check because White's lets hopeless candidates in the pool "
+               "drag the null distribution and loses power for no gain in "
+               "guarantee. Benjamini-Hochberg was rejected as the wrong "
+               "SHAPE: it controls the false-discovery rate across many "
+               "retained hypotheses, and KC4 selects one champion."),
+    ),
+    Ruling(
+        ruling_id="R-KILL-3",
+        ratified_on="2026-08-20",
+        ratified_by="Hussain",
+        status=RulingStatus.IN_FORCE,
+        text_provenance="LEDGER_FORMULATION",
+        text=("KC1 IS NOT DEFLATED. It remains a RISK GATE, measured in "
+              "return-per-maxDD as SS6 ratified it, and Hansen's SPA "
+              "(R-KILL-1) runs ALONGSIDE it as a separate significance test "
+              "on a per-period return series. The two answer different "
+              "questions and neither substitutes for the other: KC1 asks "
+              "whether the pain is acceptable, SPA asks whether the result "
+              "is luck."),
+        basis=("SPA's statistic is the maximum of MEAN loss differentials "
+               "(verified against the reference implementation: "
+               "`np.max(loss_diff.mean(axis=0))`). Return-per-maxDD is a PATH "
+               "FUNCTIONAL — maximum drawdown depends on the ordering of the "
+               "whole series — and does not fit that form. "
+               "**THE MISMATCH IS A SYMPTOM OF THE METRIC, NOT OF THE "
+               "METHOD.** Return-per-maxDD is monotonically non-decreasing in "
+               "sample length, is determined by ONE episode, and ignores the "
+               "frequency and duration of drawdowns, so it has no stable "
+               "sampling distribution for any test to work against. "
+               "MEASURED ON THIS ESTATE'S OWN DATA: KC3 removed a single "
+               "42-bar episode from S023's 2,911 bars and the ratio fell "
+               "36.16 -> 27.34, a 24% swing from 1.4% of the sample. KC3 "
+               "exists BECAUSE of this fragility. "
+               "Separating the two roles is therefore the statistically "
+               "sound answer AND the governance-clean one: KC1 is ratified "
+               "(SS6, 29/07/2026) and R3 forbids changing a check to "
+               "accommodate a build, so a route that required amending KC1 "
+               "would have been refused on those grounds alone."),
+    ),
+    Ruling(
+        ruling_id="R-KILL-4",
+        ratified_on="2026-08-22",
+        ratified_by="Hussain",
+        status=RulingStatus.PENDING_RECORD,
+        pending_reason=(
+            "The MILESTONE_LEDGER.md addendum for this act is not yet "
+            "written. The parameters are ratified and in use; the ledger "
+            "entry recording the two studies behind them is owed."),
+        text_provenance="LEDGER_FORMULATION",
+        text=("KC4'S REMAINING PARAMETERS ARE SET, ANSWERING R-KILL-2. "
+              "Significance level ALPHA = 0.05. The comparison pool `k` is "
+              "EVERY CONFIGURATION COMPARED IN THE RUN — for a swept "
+              "strategy, its own grid plus every other configuration the "
+              "same act evaluated. Stationary-bootstrap expected block "
+              "length 5.0 periods; 10,000 resamples; seed 20260821. "
+              "`research/hansen_spa.py` still renders NO verdict from "
+              "`spa_test` itself: the level is applied at the call site "
+              "through `kc4_verdict`, which requires it explicitly, so a "
+              "future default cannot re-decide this quietly."),
+        basis=("**RULED ON MEASUREMENT, NOT ON CONVENTION**, and the two "
+               "studies are why. (1) POOL SENSITIVITY: growing S207's pool "
+               "from its own 3 configurations to all 30 swept moved its "
+               "p-value 0.0140 -> 0.0190, and S096's 0.0060 -> 0.0190. Ten "
+               "times the comparisons costs about half a percentage point, "
+               "because Hansen's consistent p-value recentres poor models to "
+               "zero — the property that distinguishes SPA from White's "
+               "Reality Check. The `k` question is therefore far less "
+               "load-bearing than it appeared, and the widest defensible "
+               "pool was taken precisely because it is nearly free. "
+               "(2) NULL CALIBRATION: 120 replications of block-shuffled, "
+               "DEMEANED series — no edge by construction — produced 0% "
+               "rejection at every level tested (0.10, 0.05, 0.01) and every "
+               "pool size (3, 10, 30). SPA is strongly CONSERVATIVE in this "
+               "setting, so a stricter alpha would stack conservatism on "
+               "conservatism. **A correction worth recording: the first "
+               "calibration shuffled without demeaning, preserving the "
+               "series' mean, and reported 100% rejection at alpha=0.10. "
+               "That read as a broken test and was a broken null.** "
+               "S207 clears 0.05 under every pool definition tested, so this "
+               "ruling does not turn on the k choice."),
+    ),
+    Ruling(
+        ruling_id="R-KILL-2",
+        ratified_on="2026-08-20",
+        ratified_by="Hussain",
+        # ~~PENDING_TRIGGER~~ -> SUPERSEDED by R-KILL-4 (2026-08-22), which
+        # answers every parameter listed below. Retained in full and never
+        # rewritten: the question it asked is the reason the answer is
+        # trustworthy, and its "a method that cannot be fed is not yet a
+        # method" clause is what forced `spa_test` to take SERIES rather
+        # than a count.
+        status=RulingStatus.SUPERSEDED,
+        superseded_by="R-KILL-4",
         text_provenance="LEDGER_FORMULATION",
         trigger_condition=(
-            "the NOT_APPLICABLE / OUT_OF_SCOPE_REGISTER count moves off 10, OR "
-            "the SS46.3 register size moves off 180. Checked mechanically by "
+            "any attempt to EXECUTE KC4 — that is, any code path computing a "
+            "deflated KC1 margin. R-KILL-1 names the method and no more; the "
+            "parameters below are unruled and a run without them would fix "
+            "them by default rather than by decision."),
+        text=("OPEN QUESTION, NOT YET RULED. KC4's PARAMETERS, all of which "
+              "R-KILL-1 leaves open: the significance level; the stationary "
+              "bootstrap's expected block length; the resample count; the "
+              "seed; and k — what counts as ONE idea, where S023's 45-point "
+              "sizing sweep is currently carried as 45 nominal. **Also "
+              "unruled: what to do about the candidate return series Hansen's "
+              "SPA requires and the estate cannot rebuild.** SPA needs the "
+              "per-period series of EVERY candidate in the pool; most of the "
+              "45 do not regenerate. A method that cannot be fed is not yet "
+              "a method."),
+        basis=("SS9's disposition — whether KC4 may be specified at all with "
+               "S023's 3.98-4.16 already measured — is answered for the "
+               "METHOD by R-KILL-1 and remains open for every NUMBER. That "
+               "split is the whole safeguard: a method is chosen on published "
+               "merits and cannot be tuned to a known result, whereas a "
+               "threshold chosen after seeing the score is the exact defect "
+               "KC4 exists to punish. Selecting parameters until S023 passes "
+               "would make each attempt another comparison and defeat the "
+               "deflation by the process that chose it."),
+    ),
+    Ruling(
+        ruling_id="R-COV-16",
+        ratified_on="2026-08-20",
+        ratified_by="Hussain",
+        status=RulingStatus.IN_FORCE,
+        text_provenance="LEDGER_FORMULATION",
+        #: **RE-ARMED, NOT DISCHARGED.** The trigger fired on 2026-08-20 in
+        #: the BENIGN direction and the ruling below makes that direction
+        #: exempt. Leaving the condition unchanged would have meant a
+        #: tripwire that fires on good news, and a tripwire that cries wolf
+        #: is one somebody eventually re-pins without reading. The two
+        #: conditions kept are the ones that can hide a scenario.
+        trigger_condition=(
+            "any ADDITION to the applicability register — the out-of-scope / "
+            "NOT_APPLICABLE count RISING above its recorded value — OR the "
+            "SS46.3 register size moving off 180. A FALL in the out-of-scope "
+            "count caused by scenarios being SCORED is exempt under the "
+            "ruling and does not trigger. Checked mechanically by "
             "tests/test_ruling_register_conformance.py."),
-        text=("OPEN QUESTION, NOT YET RULED. The registration decision for the "
-              "register-gated set: which scenarios belong in the applicability "
-              "register, and on whose authority, once either the out-of-scope "
-              "count or the register size moves."),
-        basis=("Both figures are pinned today and neither is a natural "
+        text=("RULED 2026-08-20. A scenario LEAVING the applicability "
+              "register by being SCORED on a built mechanism is NOT a redraw "
+              "of the register and requires no ruling. The authority for that "
+              "movement is the build itself, together with its negative "
+              "controls and its ledger entry. A scenario ENTERING the "
+              "register, or the SS46.3 register size changing, remains a "
+              "redraw and remains ruleable. The movement of the out-of-scope "
+              "count from 10 to 2 on 2026-08-20 is ruled NOT A REDRAW."),
+        basis=("~~Both figures are pinned today and neither is a natural "
                "constant. A change to either means the register-gated set has "
                "been redrawn, and redrawing it without a ruling is how a "
-               "scenario leaves the scored population unnoticed."),
+               "scenario leaves the scored population unnoticed.~~ "
+               "THAT BASIS IS WHAT DECIDED THE RULING, AND IT DECIDED IT "
+               "AGAINST THE SYMMETRIC READING. The harm it names is a "
+               "scenario LEAVING THE SCORED POPULATION unnoticed. When the "
+               "trigger first fired, eight scenarios had ENTERED that "
+               "population — B2-1, B2-3, B2-4, C2-1, C2-2, C2-3, C2-4 and "
+               "G4-4, on `runtime/universe_state.py` — so the quantity moved "
+               "in the direction the ruling exists to encourage. A tripwire "
+               "armed symmetrically on a quantity that should only fall will "
+               "fire on every honest harvest, and a check that fires on good "
+               "news is one somebody eventually re-pins without reading it. "
+               "The ratchet is therefore asymmetric, which is the same shape "
+               "as the unclassified-decline backlog ratchet and as "
+               "_UNSWEPT_SUBSTANTIVE_PASSES' pin at zero."),
     ),
     Ruling(
         ruling_id="R-WIRE-3",
@@ -1377,6 +1543,49 @@ RULINGS: tuple = (
                "the case that motivated R-WIRE-2's reshaping - a thirty-bar "
                "pause holding a thirty-bar-old call - is among the five that "
                "still precede it."),
+    ),
+    Ruling(
+        ruling_id="R-COV-18",
+        ratified_on="2026-08-21",
+        ratified_by="Hussain",
+        status=RulingStatus.PENDING_RECORD,
+        pending_reason=(
+            "The MILESTONE_LEDGER.md addendum for this act is not yet "
+            "written. The ruling is ratified and binding — C3-2 and C3-4 "
+            "score today — but the ledger entry recording the act, its "
+            "measured effect on the gate, and the two disclosed facts is "
+            "still owed. It moves to IN_FORCE when that addendum lands."),
+        # LEDGER_FORMULATION, not OPERATOR_VERBATIM, and the distinction is
+        # real: the operator ratified the disposition change in a sentence
+        # ("do it with my ratification"), and the text below is this session's
+        # FORMULATION of what was ratified — written from the two facts put to
+        # them beforehand. Recording it as verbatim would claim they authored
+        # wording they never saw.
+        text_provenance="LEDGER_FORMULATION",
+        trigger_condition=(
+            "`classify('C3-2')` or `classify('C3-4')` returns anything other "
+            "than RUN. Checked mechanically by the scenario-results tests."),
+        text=("C3-2 and C3-4 MOVE FROM BLOCKED-AND-RAISED-TO-ARCHITECTURE TO "
+              "SCORED. Their unblocker — an order-book feed — is met: "
+              "`data_vendors/kraken_depth_adapter.py` acquires Kraken's public "
+              "book, `order_book.py` shapes it, `runtime/book_monitor.py` "
+              "judges it, and `RuntimePipeline(book_observer=...)` carries "
+              "`depth_available_gbp` onto every evaluation. DEPTH_REDUCED and "
+              "ONE_SIDED_BOOK are the monitor's verdicts, not the builder's. "
+              "The architecture rows they were raised on are DISCHARGED, not "
+              "withdrawn: the question was answered rather than dropped."),
+        basis=("R-COV-16 already ruled that leaving a register by being "
+               "SCORED is not a redraw, and this is that shape. Two facts "
+               "were put to the operator before ratification and neither is "
+               "hidden by it: (1) the book is a SCRIPTED fixture, not a live "
+               "fetch — which matches how every market event in this harness "
+               "is supplied and satisfies §46.3(c), since the VERDICT is the "
+               "monitor's, but which a reader could fairly have read the "
+               "unblocker as excluding; (2) `C3_2_KNOWN_DEFECT` is NOT "
+               "discharged by this ruling and stays recorded — C3-2's "
+               "depth-cap limb keeps a builder-supplied `depth_limit_gbp`, "
+               "which is the C4-4 precedent the decline always cited. "
+               "**This ruling scores two scenarios; it repairs no defect.**"),
     ),
     Ruling(
         ruling_id="R-COV-17",

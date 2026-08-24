@@ -317,7 +317,17 @@ def test_open_item_1_deferral_is_safe_only_while_production_discloses_it():
     # missing authority, and names G1-CERT rather than G1 as what it costs.
     for (asset_id, venue), record in registry._records.items():
         assert record.ruling_authority is None
-        answer = registry.resolve(asset_id=asset_id, venue=venue, as_of=date(2026, 8, 5))
+        # Resolved at EACH RECORD'S OWN assessment date, not at one fixed
+        # date for all of them. Corrected 2026-08-20, when XRP-USD/kraken
+        # joined the traded universe: it was assessed that day, and a fixed
+        # as_of of 2026-08-05 asked the register what it thought about an
+        # instrument fifteen days before it was screened. `resolve()` raising
+        # `EligibilityNotYetAssessed` there is the register working — a
+        # screening does not apply backwards (open item #48) — so the fixture
+        # was wrong, not the rule. Using the record's own date keeps this test
+        # correct for every record added after it.
+        answer = registry.resolve(asset_id=asset_id, venue=venue,
+                                  as_of=record.assessed_on)
         assert any("G1-CERT" in e for e in answer.exclusions), (
             f"{asset_id}/{venue} answered without naming G1-CERT"
         )

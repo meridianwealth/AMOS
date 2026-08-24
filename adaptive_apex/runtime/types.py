@@ -198,9 +198,38 @@ class PipelineResult:
     inputs_hash: str | None = None
     lookback_bars: int | None = None
     spread_divergence: dict | None = None
+    # Order-book depth, 2026-08-21. Notional resting within a band of mid,
+    # from `data_vendors/order_book.py`. **Produced and mapped in one act**,
+    # like the D7 fields below and unlike the regime ones above.
+    #
+    # `None` means NO BOOK WAS OBSERVED, never "the book was empty" — a
+    # market with no depth and a run with no feed must not read alike, which
+    # is the whole condition C3-2 and C3-4 exist to detect.
+    depth_available_gbp: float | None = None
+    # D7 adaptive proposals, 2026-08-21. What the system proposed changing and
+    # whether the authority gate let it. `adaptive_applied` is the OUTCOME:
+    # False on a refusal, with the proposal still named, so a contained
+    # refusal is distinguishable from a system with no adaptive machinery.
+    #
+    # **MAPPED ONTO `Evaluation` IN THE SAME ACT** — see the note below for
+    # why that is stated rather than assumed.
+    adaptive_proposal_id: str | None = None
+    adaptive_applied: bool = False
     # R-WIRE-1 stage one: the regime call, RECORDED. Nothing in the decision
-    # path reads these — `_pipeline_eval` maps the three scalars onto
-    # `Evaluation`, which is a record, not an input.
+    # path reads these — ~~`_pipeline_eval` maps the three scalars onto
+    # `Evaluation`, which is a record, not an input.~~
+    #
+    # **STRUCK 2026-08-21. THE MAPPING CLAIMED HERE DOES NOT EXIST.** The
+    # string `regime` occurs exactly once in `scenarios/apex_harness.py`, in
+    # an unrelated comment at line 881; `_pipeline_eval` carries no regime
+    # field onto `Evaluation`. The harness's own C1 decline says the same in
+    # its own words — *"the residual is a MAPPING gap"* — so the two records
+    # disagreed and this one was wrong. Left struck rather than deleted: this
+    # is exactly the failure the adaptive fields above were produced and
+    # mapped together to avoid, and deleting the evidence would remove the
+    # reason. **Repairing the regime mapping is Act 4's work, not this
+    # act's** (R3: nothing about another gap is changed to accommodate a
+    # build).
     regime_distribution: dict | None = None
     regime_declared: str | None = None
     regime_confidence: float | None = None
@@ -261,6 +290,31 @@ class PipelineResult:
     signal_correlation: float | None = None
     universe_size: int | None = None
     concentration: float | None = None
+
+    # ───────────────────────── EVALUATED BREADTH (families B2/C2/G4, 2026-08-20)
+    #
+    #: Events the universe observer produced for THIS decision —
+    #: `UNIVERSE_REDUCED`, `UNIVERSE_COMPOSITION_CHANGED`,
+    #: `EFFECTIVE_BREADTH_CHANGED`, `CORRELATION_STRUCTURE_CHANGED`,
+    #: `CONCENTRATION_ALARM`, `UNIVERSE_BELOW_MINIMUM`.
+    #:
+    #: Carried on the result for `value_events`' stated reason: a recorder
+    #: maps an Apex-produced field rather than re-deriving the verdict, and a
+    #: builder that decided for itself when breadth had collapsed would be
+    #: scoring its own logic.
+    #:
+    #: **`UNIVERSE_BELOW_MINIMUM` fires on EFFECTIVE breadth, not on
+    #: `universe_size`.** The count above answers "how many are in view",
+    #: which is what `g4_4_oracle` compares against a registered minimum; the
+    #: judgement runs on rho-bar-deflated breadth against §46's floor of 2.
+    #: Firing it on the count would be the §43 error the observer exists to
+    #: avoid, and no oracle would notice.
+    universe_events: tuple = ()
+
+    #: Which instruments a universe change touched. Empty tuple means "none
+    #: this decision"; it never means "not observed" — that is
+    #: `universe_size is None`.
+    affected_instruments: tuple = ()
 
     # ─────────────────────────── CONFIGURATION IDENTITY (family G3, 2026-08-13)
     #

@@ -53,8 +53,26 @@ def test_no_drift_reports_no_drift():
 
 def test_the_fingerprint_covers_the_directories_a_capability_can_arrive_in():
     """`scenarios/` is excluded deliberately — it is the harness, and a change
-    there is not a change in Apex's capability."""
-    assert WATCHED == ("runtime", "execution")
+    there is not a change in Apex's capability.
+
+    ~~`assert WATCHED == ("runtime", "execution")`~~
+
+    **`data_vendors` ADDED 2026-08-21, AFTER THE OMISSION COST SOMETHING.**
+    An order-book feed — the capability C3-2 and C3-4 decline for — arrived in
+    `data_vendors/` that day and this guard did not fire, because the
+    directory was not watched. The original pair was not careless: every
+    decline this file was built for said "Apex has no X", and Apex's
+    capabilities live in `runtime/` and `execution/`. Data ACQUISITION only
+    became a category a decline turns on when C3-2 and C3-4 were routed on a
+    DATA-SOURCE condition, which is a claim about a vendor surface rather than
+    about Apex's own code.
+
+    **`compliance/` and `alpha/` are still excluded, and that is now a
+    decision rather than an oversight** — no decline in the register today
+    turns on a claim about either. The next one that does should add its
+    directory here and say so, as this entry does.
+    """
+    assert WATCHED == ("runtime", "execution", "data_vendors")
     assert "scenarios" not in WATCHED
     assert all(m.split("/")[0] in WATCHED for m in surface())
 

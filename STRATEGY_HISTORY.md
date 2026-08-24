@@ -2106,3 +2106,128 @@ trade.
 **S023 is not killed either.** It is recorded as **not promoted, with
 KC4/KC5 outstanding** — available to complete if those two are ever
 defined, without re-running Phase 1.
+
+
+---
+
+## §33 — The strength problem, measured: why #54 refuses, and what would change it
+
+**Date:** 2026-08-21. **Not a promotion, not a backtest.** A search across the
+244-row library for a strategy able to clear `economics.py`, followed by two
+probes on data the estate already holds. Every figure below is on the
+DEVELOPMENT span with the §46.9 holdout reserved first and untouched.
+
+### THE BAR IS TWO-DIMENSIONAL, AND THAT WAS NOT WRITTEN DOWN ANYWHERE
+
+`economics.py` refuses on the FIRST limb that fails, so the surviving record
+named only one of them. There are two, and they pull in opposite directions:
+
+    edge limb        gross_edge_bps  >=  (min_edge_to_cost / haircut) x cost
+                                     =   (2.0 / 0.5) x cost  =  4.0 x cost
+    confidence limb  confidence      >=  min_confidence  =  0.55
+
+and `confidence` is not a free parameter: `EmpiricalBucketForecastModel` sets
+it to `hit_target_rate`. **So the second limb is a hit-rate floor of 55%.**
+
+R1 — BASIS: `config/system.yaml` (min_edge_to_cost 2.0 per R-ECON-1, haircut
+0.5, min_confidence 0.55); `alpha/empirical_bucket_forecast.py` for the
+confidence identity.
+
+### WHAT THE BAR IS, IN BPS, BY VENUE
+
+| Venue | Round-trip cost | Gross edge required |
+|---|---|---|
+| kraken BTC-USD (v2, 80bps/side) | 160 bps | **640 bps — 6.40% per round trip** |
+| ibkr ISUS @ £5,000 notional | 52 bps | 208 bps |
+| ibkr ISUS @ £500 notional | 160 bps | **640 bps** |
+
+**The equity bar moves with account size**, because the ibkr commission is a
+FLAT £3/side that the registry models as fixed bps — the limitation already
+pinned by `test_isus_ibkr_interim_resolves_to_25bps_per_side_with_stated_gaps`,
+here showing what it costs. Below ~£1,200 notional the equity venue is no
+cheaper than Kraken. **The gate's verdict is therefore partly a
+capital-allocation fact, and nothing in the system expresses that.**
+
+### THE SEARCH
+
+Screened on TRADE SHAPE rather than on the panel's conviction, because
+conviction records panel agreement and the gate asks about edge per round
+trip. Slow-clock timing-shape strategies with a slot verdict: **three**, of
+which one is neither rates nor credit — **S096 Faber TAA**. Crypto has
+nineteen candidates on a weekly-or-slower clock and the best carries
+conviction 0.45; none is slot-verdict at a slow clock.
+
+### PROBE 1 — S096 FABER TAA ON ISUS (n=11 round trips, 104 dev months)
+
+Parameters a priori: Faber's published 10-month MA, monthly check, cash
+default. Nothing fitted.
+
+    mean gross edge  +277.0 bps      median  -177.5 bps
+    hit rate          4/11 = 36%     mean hold 6.5m, 1.27 trades/yr
+    best +2694.4      worst -621.7
+
+**Clears the edge limb at 2.77x realistic (bar 2.0x) and FAILS the confidence
+limb at 0.36 (bar 0.55).** The system would refuse it on
+`CONFIDENCE_TOO_LOW`, and would be right to:
+
+    drop the single best trade -> mean +35.3 bps
+    drop the best two          -> mean -227.2 bps  (NEGATIVE)
+    the top trade is 88% of the summed edge
+
+Both winners are 19-month holds; nine of eleven trades are <=8 months and
+seven of those lose. **The mean describes none of the trades.** It does not
+clear on Kraken at any reading.
+
+### PROBE 2 — MAF04 PRICE-TO-MA STRETCH ON ISUS (2195 dev bars)
+
+The mirror shape. Nine a-priori configurations (MA {20,50,100} x entry z
+{-1.5,-2.0,-2.5}), **all nine recorded, losers included**, so the selection
+is itself measurable.
+
+    confidence limb: cleared by 9 of 9   (hit rates 0.61 - 0.84)
+    edge limb      : cleared by 1 of 9
+    BOTH           : ma100_z1.5 only - mean +255.2 bps, hit 0.70,
+                     realistic edge-to-cost 2.45x, n=20 trades
+
+**And it does not survive deflation.** Measured through the layer built the
+same day:
+
+    PSR = 0.974  ->  DSR = 0.814  (NOT significant at the paper's 95%)
+    deflated against E[max SR] = 0.274 over N=9 trials, T=20
+    return_shape: n=20, LOW CONFIDENCE (n<70), worst trade = 52% of all loss
+
+The winner is the best of nine tries, and the multiplicity correction says so.
+**This is the first result in the programme that the raw numbers passed and
+the measurement layer refused.**
+
+### THE FINDING
+
+**No strategy tested clears the bar on evidence that survives deflation** —
+but the failure is now specific rather than general:
+
+1. **Kraken/crypto is structurally closed to strategy selection.** 640 bps
+   gross per round trip is beyond every slow-clock candidate in the library.
+   The lever there is COST, not signal, and no search will change that.
+2. **The two limbs select opposite payoff shapes.** Trend clears edge and
+   fails hit rate; mean reversion clears hit rate and mostly fails edge. The
+   gate admits only the corner where both hold, and one configuration of one
+   strategy reached it.
+3. **n is the binding constraint, not edge.** MAF04's winner fails on 20
+   trades from 9 trials. The fix is more trades and fewer trials — a WIDER
+   UNIVERSE, not a better signal. That is the cross-asset loop, and it is
+   built.
+
+### NOT DONE, AND WHY
+
+- **Nothing promoted.** MAF04 is a candidate, not a strategy. The holdout is
+  still unread and stays that way.
+- **The notional is not chosen.** It changes the verdict and it is a
+  capital-allocation act — the same class as the registered cross-class
+  universe ruled on 2026-08-13, and not mine to take.
+- **`_ORDER_BLOCKED_TRANCHE`'s note says "14x round-trip cost"**, which
+  matches neither the current 4.0x nor the pre-R-ECON-1 7.0x. Stale; flagged,
+  not yet struck.
+- **PEAD (S086/S088/S193, slot verdicts, conviction 0.81-0.89)** is the
+  strongest untested candidate in the right corner — high hit rate AND
+  concentrated per-event drift — and is BLOCKED ON DATA: the estate holds no
+  earnings dates or estimates. EODHD is already wired for bars and actions.

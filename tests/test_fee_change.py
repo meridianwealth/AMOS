@@ -155,7 +155,18 @@ def test_an_announced_increase_is_priced_against_the_same_engine():
 def test_a_hypothesis_that_clears_today_and_not_after_is_flagged_for_demotion():
     """E1-1's actual case: fine right now, and already known to be finished on
     a stated date."""
-    [a] = _assess(_registry(multiplier=2.0), alpha=_Alpha(edge_bps=400.0))
+    # ~~`multiplier=2.0, edge_bps=400.0`~~ — RECALIBRATED 2026-08-21 under
+    # R-ECON-1, which doubled the haircut. **The FIXTURE was calibrated to
+    # the old gate**, not the behaviour: at haircut 0.5 the upcoming net edge
+    # rose above the 25.0 threshold and the hypothesis went on clearing, so
+    # the test could no longer see the demotion it exists to see.
+    #
+    # **The magnitudes are raised; the ASSERTIONS are untouched.** Re-pinning
+    # `still_clears` to True would have inverted the test's own subject — it
+    # is named for a hypothesis that is FLAGGED FOR DEMOTION — and left a
+    # green test asserting the opposite of its name. A steeper fee increase
+    # restores the condition on the real mechanism.
+    [a] = _assess(_registry(multiplier=4.0), alpha=_Alpha(edge_bps=400.0))
     assert a.current_net_edge_bps >= a.threshold_bps, "must clear today"
     assert a.still_clears is False
     assert a.would_demote is True
@@ -168,6 +179,10 @@ def test_a_hypothesis_already_failing_is_not_reported_as_a_demotion():
     as such would credit the watcher with a finding it did not make."""
     [a] = _assess(_registry(), alpha=_Alpha(edge_bps=10.0))
     assert a.current_net_edge_bps < a.threshold_bps
+    # Unchanged by R-ECON-1: this hypothesis fails before the fee change and
+    # after it, at either haircut. A blanket edit touched this assertion
+    # alongside its neighbour's on 2026-08-21 and was restored — the two
+    # tests look alike and assert opposite things.
     assert a.still_clears is False
     assert a.would_demote is False
 

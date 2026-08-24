@@ -182,10 +182,10 @@ CONFIG_KEYS: tuple[KeySpec, ...] = (
     # --- gates.economics (config.py:34-50) ---
     KeySpec("gates.economics.enabled", ("gates.economics",), "enabled", True),
     KeySpec("gates.economics.min_net_edge_bps", ("gates.economics",), "min_net_edge_bps", 25.0),
-    KeySpec("gates.economics.min_edge_to_cost", ("gates.economics",), "min_edge_to_cost", 3.5),
+    KeySpec("gates.economics.min_edge_to_cost", ("gates.economics",), "min_edge_to_cost", 2.0),   # R-ECON-1
     KeySpec("gates.economics.min_confidence", ("gates.economics",), "min_confidence", 0.55),
     KeySpec("gates.economics.require_long_direction", ("gates.economics",), "require_long_direction", True),
-    KeySpec("gates.economics.edge_realization_haircut", ("gates.economics",), "edge_realization_haircut", 0.25),
+    KeySpec("gates.economics.edge_realization_haircut", ("gates.economics",), "edge_realization_haircut", 0.5),  # R-ECON-1
     KeySpec("gates.economics.use_realistic_edge_gate", ("gates.economics",), "use_realistic_edge_gate", True),
 
     # --- gates.data_integrity (config.py:52-68) ---

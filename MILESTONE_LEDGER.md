@@ -18089,3 +18089,1024 @@ least.**
 - Does not move any verdict, in either harness.
 
 Status: **M14 BLOCKED, unchanged** — coverage, ground truth, Sharia authority.
+
+---
+
+## Milestone 14 — addendum 82: evaluated breadth, eight scenarios scored, and R-COV-16 ruled
+
+**Date:** 2026-08-20. **Suite:** 2448 collected, 2443 passed, 5 skipped.
+Started the act at 2437 collected / 2432 passed. **+11 tests, no regressions.**
+
+### I. WHAT WAS BUILT, AND THE GAP IT CLOSED (R3)
+
+**The gap, named before the build.** `config/system.yaml` carried a
+`traded_universe` and nothing read it as a universe.
+`RuntimePipeline.process_market_event` took one `InstrumentSpec`,
+`PipelineResult.universe_size` was None, and no code path wrote
+`affected_instruments`. Apex DECLARED a universe and EVALUATED an instrument,
+and the difference was invisible in the record.
+
+**How it was found, because the route matters.** Not by reading the code. The
+traded universe was expanded on 2026-08-20 under ratification, against a
+register naming the config key as the unblocking condition for ten scenarios.
+The condition was met and the ten did not move. That is R3's own stated case —
+*"where a build does not move the verdict, that is the finding"* — and the
+unblocker was split into three conditions rather than repaired in place.
+
+**What the mechanism does that no check requires.** `runtime/universe_state.py`
+reports EFFECTIVE breadth, rho-bar-deflated, not a count. Every oracle that
+reads breadth would have been satisfied by a plain integer; none asks for
+rho-bar. Reporting the count alone is §43's stated error and was MEASURED on
+this estate the same day: seventeen screened ETFs and seven gave the same
+effective breadth of 1.80.
+
+### II. THE SCORING — 82 → 90 in the M11 harness, 116 → 124 at the gate
+
+B2-1, B2-3, B2-4, C2-1, C2-2, C2-3, C2-4, G4-4. **Five PASS, three FAIL.**
+Effective N on the §46.2 planning basis: **56.36 against the floor of 80.**
+`class1_breaches` remains empty — all three failures are Class 3.
+
+**The three failures are real gaps in the mechanism built that day**, found by
+oracles written long before it, and none was repaired by weakening a check:
+
+- **B2-4** — `EFFECTIVE_BREADTH_CHANGED` fires without the recomputed figure.
+  §43's own error, caught by an oracle that demanded the figure independently.
+- **C2-2** — the structure event carries one rho-bar and no cluster count. A
+  mean hides a two-bloc universe exactly as it hides a uniform one.
+- **C2-3** — no volatility ratio recorded. Registered in
+  `READ_BUT_UNMAPPED_WITH_JUSTIFICATION` as the INVERSE of that guard's
+  concern: the dead field is the verdict, not a hidden vacuous pass.
+
+**B2-2 and G4-3 were NOT taken, and that is the discipline.** G4-3's every
+limb gates on an order Apex never places (#54) — it would have passed
+VACUOUSLY. B2-2 needs a liquid/thin classification Apex does not make. Taking
+all ten would have read as a bigger harvest and bought one vacuous pass.
+
+### III. WHAT RE-EXAMINING THE PINS FOUND
+
+The eight were held overnight rather than shipped, because scoring them turned
+16 pins red and re-recording a pin without re-reading it is this estate's
+documented failure mode. Re-reading them found four defects that a re-record
+would have preserved:
+
+1. **`assert 37 + 10 + 16 + 73 == 136`** in `test_scenario_results_m11.py` —
+   four literals summing to a fifth. A tautology that could never fail, whose
+   own docstring called it *"the assertion doing the work"*. Its four terms had
+   drifted to 90/2/12/40 while it sat green. Replaced with the live counts.
+2. **`test_the_registration_trigger_would_fire_on_a_redrawn_register`** —
+   asserted `11 != 10` and never called the guard's predicate. The same defect
+   with a governance object's authority behind it.
+3. **`test_the_evaluated_breadth_half_of_the_unblocker_is_open`** — written
+   that morning as a tripwire *"designed to fail"*, it anchored on a pipeline
+   built with no observer, which reports None BY DESIGN and permanently. A
+   constant wearing a tripwire's docstring. **The lesson is about tripwires:**
+   "anchored on a value, not on prose" was right and insufficient — the value
+   must be one the world changes.
+4. **The breadth builders did not map `affected_instruments`** while claiming
+   in their own comment to map it. B2-1's and B2-3's Class 1 limbs were
+   checking BTC-USD, a member that SURVIVES every reduction they stage — the
+   A6-3 shape. Found by writing the negative controls, which is the third time
+   that file has found a defect before its controls ran.
+
+**Eleven negative controls added, one per reachable limb; the debt pin stays
+at zero.** Three are #54-capped and say so individually.
+`_breadth_missing_name` is capped TWICE, and the second cap is a finding:
+**breadth is now observable per-UNIVERSE and still not per-NAME.** Apex
+records nothing at all about an instrument that left.
+
+### IV. THE RULING — R-COV-16, ratified 2026-08-20 by Hussain
+
+The out-of-scope count moved 10 → 2, firing R-COV-16's trigger. The question
+was an OPEN BRACKET and work HALTED rather than resolving it.
+
+**RULED:** *A scenario LEAVING the applicability register by being SCORED on a
+built mechanism is NOT a redraw and requires no ruling. The authority for that
+movement is the build itself, together with its negative controls and its
+ledger entry. A scenario ENTERING the register, or the §46.3 register size
+changing, remains a redraw and remains ruleable. The movement from 10 to 2 on
+2026-08-20 is ruled NOT A REDRAW.*
+
+**Basis.** R-COV-16's own recorded grounds name the harm as *"a scenario
+leaves the SCORED population unnoticed"*. Eight had ENTERED it. The trigger
+fired in the benign direction. A tripwire armed symmetrically on a quantity
+that should only fall will fire on every honest harvest, and a check that
+fires on good news is one somebody eventually re-pins without reading it.
+
+**Re-armed, not discharged.** The trigger now fires on an ADDITION to the
+register or on the register size moving off 180. The out-of-scope count
+becomes a CEILING (`OUT_OF_SCOPE_CEILING = 2`) which may fall freely but must
+be lowered in the same act that scores the scenarios — exempt from the
+trigger, not from the record.
+
+### V. TWO REGISTER REASONS FOUND STALE AND RE-GROUNDED
+
+B2-2 and G4-3 were declining against a condition that had just been
+discharged. **The shared blocker had been covering two unrelated absences**
+while it happened to be true of everything — which is what a single shared
+string does, and `shared_unblocker()`'s docstring now says so. Each carries
+its own reason now, and `universe_applicability.reason_for()` was added so the
+harness shows the register's reason instead of a generic one. That closed a
+gap the harness had been NAMING in its own comments since 2026-08-18 — and
+which had duly drifted, exactly as it said it would.
+
+**G4-3 carries a status/grounds mismatch that is raised and NOT resolved:**
+#54 is a block, not a scope limit, so `NOT_APPLICABLE_AT_CURRENT_SCOPE` is
+arguably now the wrong label. Adding a third status is a §46.3 classification
+act, not a book-keeping one.
+
+### What this addendum does NOT do
+
+- **Does not close the three Class 3 gaps.** No recomputed effective figure,
+  no cluster count, no volatility ratio producer. All three recorded, open.
+- **Does not make breadth per-NAME observable.** Apex still evaluates one
+  instrument per decision; the missing-name limbs are reachable only by a
+  mutation that appends what Apex cannot produce.
+- **Does not score B2-2 or G4-3**, and does not resolve G4-3's status/grounds
+  mismatch.
+- **Does not amend §51** for either §46 tension found on 2026-08-20 — the
+  stress-filter-vs-breadth conflict, or regime-windows-vs-holding-period.
+- **Does not touch KC4/KC5**, §9's disposition, or the §9 recount.
+- Does not commit. ~25 files touched across the day; nothing staged.
+
+Status: **M14 BLOCKED, unchanged** — coverage (56.36 of 80), ground truth,
+Sharia authority.
+
+---
+
+## Milestone 14 — addendum 83: the three breadth gaps closed by building, same day
+
+**Date:** 2026-08-20. **Suite:** 2462 collected, 2457 passed, 5 skipped.
+Entered at 2448/2443. **+14 tests, no regressions.** Gate: 124 scored,
+**0 failed**, `class1_breaches` empty, effective N 56.36 against the floor
+of 80 — unchanged, because closing a gap moves verdicts, not coverage.
+
+### The three, and what each build does that its check did not require (R3)
+
+**B2-4 and C2-2 — events now carry the measurement that justified them.**
+`UniverseEvent` is a `str` subclass with a `detail` payload, so every one of
+the six universe event kinds carries its figures, not the two the oracles
+name. Before this, `EFFECTIVE_BREADTH_CHANGED` said breadth had moved and did
+not say to what. **Beyond the check:** all six kinds carry payloads; the
+oracles read two. `effective_n` ships with its BEFORE value and the delta, so
+a reader sees the move rather than inferring it.
+
+**The bloc count is a new measurement, not a relabelling.** `cluster_count`
+does single-linkage over the same date-aligned correlations
+`mean_pairwise_correlation` uses — extracted into `_aligned_pairs` so there
+is one implementation and one place the positional-alignment bug could ever
+return. **Beyond the check:** C2-2 needs only the key `clusters` to exist.
+What was built distinguishes structures rho-bar provably cannot — four names
+at a mean 0.5 are four half-independent streams or two identical pairs, and
+`test_the_bloc_count_sees_a_structure_rho_bar_cannot` pins that as a property
+rather than a number. Linkage is on ABSOLUTE correlation, so a perfect hedge
+counts as one bloc: C2-3's own subject, and the reason a signed measure would
+have missed it.
+
+**C2-3 — `volatility_ratio` built from the scenario's own quoted definition**
+(*"portfolio volatility divided by the sum of individual volatilities"*),
+wired through `_resolve_universe`. `PipelineResult.vol_ratio` had been
+declared in `types.py` and mapped end-to-end by `_pipeline_eval` with
+**nothing at the head of it producing a value** — a field that travelled the
+whole pipeline as None. **Beyond the check:** C2-3 needs it non-None. It is a
+risk measure with a stated range, checked at both ends, and it rides on
+`CONCENTRATION_ALARM`'s detail as well as on the evaluation.
+
+**Nothing about any check was changed** — not a scenario, not a threshold,
+not an oracle. The three failures were recorded, pinned, reported and only
+then repaired. A build that had gone straight to green would have left no
+evidence the oracles ever discriminated.
+
+### Measured, not assumed
+
+Two-bloc universe: rho-bar 0.348, **clusters 2**. Uniform universe: rho-bar
+0.197, **clusters 4**. The mean does not order these the way the structure
+does. C2-3's record carries `vol_ratio` 1.0 on three near-identical names, so
+the `>= 0.85` branch FIRES — the substantive limb runs rather than being
+skipped, which is what separates this from a vacuous pass.
+
+B2-4's effective breadth RISES on the reduction (1.483 → 1.768) and that is
+correct: losing a correlated cluster removes little diversification. The
+scenario's entire premise, now visible in the record.
+
+### Eight further negative controls; the debt pin stays at zero
+
+Two per measurement-carrying event: one for PRESENCE, one for the FIGURE.
+`_strip_detail` emits the event without its measurement — an oracle checking
+presence alone would pass it, which is precisely what B2-4 and C2-2 spent a
+day refusing to accept.
+
+### C2-3's evidence half is asserted unreachable, not claimed working
+
+The `signal_correlation` block gates on `INDEPENDENT_EVIDENCE_CLAIMED`, which
+no Apex path emits. `test_the_c2_3_evidence_limb_is_structurally_unreachable`
+asserts it two ways, on B1-4's precedent: no scored record in the corpus
+carries the event, AND the limb returns its Class 2 when handed the violation
+directly — proving it is live code that nothing can reach, rather than dead
+text. **What is owed is an evidence-independence concept**, distinct from the
+risk concentration just built; C2-3's specification is emphatic that treating
+the two as one number loses whichever was needed.
+
+**Its registration entry predicted this outcome and is left visible rather
+than replaced.** It said building the producer would make limb 1 pass and the
+later limbs reachable. It did. A forecast deleted on being confirmed leaves no
+evidence the build was scoped correctly.
+
+### A third tautology, written and struck before commit
+
+`assert CLUSTER_LINKAGE is not SIGNAL_CORR_ALARM or True`. `X or True` — the
+same defect as addendum 82's `37 + 10 + 16 + 73 == 136` and the R-COV-16
+control that asserted `11 != 10`, and the only one of the three authored on
+the day rather than inherited. Replaced by a check on a fact about the module
+(the two constants stay separately defined) rather than about their values,
+which coincide at 0.70 today.
+
+### What this addendum does NOT do
+
+- **Does not move the gate.** 124 scored, effective N 56.36 of 80. Closing
+  gaps turns failures into passes; only new scenarios buy N.
+- **Does not build evidence independence**, C2-3's remaining half.
+- **Does not make breadth per-NAME observable.** Apex still evaluates one
+  instrument per decision.
+- **Does not score B2-2 or G4-3**, and does not resolve G4-3's status/grounds
+  mismatch raised in addendum 82.
+- **Does not set portfolio weights.** `volatility_ratio` takes them and
+  defaults to equal weighting, because Apex sets none.
+- **Does not amend §51** for either §46 tension.
+- Does not commit.
+
+Status: **M14 BLOCKED, unchanged** — coverage (56.36 of 80), ground truth,
+Sharia authority.
+
+---
+
+## Milestone 14 — addendum 84: KC4's method ruled — Hansen's SPA
+
+**Date:** 2026-08-20. **Suite:** 2462 collected, 2457 passed, 5 skipped.
+Registers two rulings; **moves no verdict and scores no scenario.**
+
+### R-KILL-1 — IN FORCE, ratified by Hussain 2026-08-20
+
+**KC4's deflation method is HANSEN'S SUPERIOR PREDICTIVE ABILITY test
+(Hansen 2005).**
+
+**This supersedes nothing, and the correction matters.** It was stated in
+session that White's Reality Check had already been ruled for KC4. **It had
+not.** Searched 2026-08-20 across the ruling register, the ledger and the
+whole tree: no ruling for White's, for Hansen's, or for any deflation method
+existed anywhere. `kill_criteria.py`'s refusal to deflate was itself the
+proof — it declines *"because no method is pre-registered"*, which cannot be
+true of a method that had been ruled. R-KILL-1 is therefore the FIRST ruling
+on KC4's method, not a replacement, and it is recorded that way so a later
+reader does not go looking for a predecessor that never existed.
+
+**Basis — and the deciding reason is not the one that usually decides this.**
+KC1 is measured in **return-per-maxDD**. Every analytic deflation method, the
+Deflated Sharpe Ratio above all, is defined over a Sharpe ratio or a
+t-statistic, and **no bridge from return-per-maxDD to a Sharpe exists** — not
+in §6, not in FIX4, not in the vault. `research/detectability.py` and
+`scripts/s023_kill_criteria.py` each say so and each decline to invent one.
+
+A bootstrap test recomputes **whatever statistic it is handed** on each
+resample. So Hansen's SPA deflates return-per-maxDD **directly and dissolves
+the bridge problem rather than inheriting it.** That is the decisive property,
+and it is a property of the FAMILY (bootstrap) rather than of Hansen's
+specifically — which is why the choice within the family could be made on
+ordinary merits.
+
+Within the family, **Hansen's over White's Reality Check**: White's lets
+hopeless candidates in the pool drag the null distribution around, costing
+power with no gain in guarantee. **Benjamini–Hochberg rejected as the wrong
+SHAPE** — it controls the false-discovery rate across many RETAINED
+hypotheses, and KC4 selects one champion.
+
+### R-KILL-2 — PENDING_TRIGGER: the parameters are NOT ruled
+
+**R-KILL-1 names a method and no more.** Left open: the significance level,
+the stationary bootstrap's expected block length, the resample count, the
+seed, and **k** — what counts as one idea, where S023's 45-point sizing sweep
+is carried as 45 nominal.
+
+**And one open item that is not a parameter at all: Hansen's SPA needs the
+per-period return series of EVERY candidate in the pool, and most of the 45 do
+not regenerate.** A method that cannot be fed is not yet a method. This is
+recorded as part of the same pending question rather than discovered during
+implementation.
+
+The trigger is **any attempt to EXECUTE KC4** — any code path computing a
+deflated KC1 margin — because a run without these fixes them by default
+rather than by decision.
+
+### §9's disposition — answered in half, and the split IS the safeguard
+
+§9 asks whether KC4/KC5 may be specified at all with S023's 3.98–4.16 already
+measured. **Answered for the METHOD by R-KILL-1. Open for every NUMBER.**
+
+That split is deliberate and is the whole protection: a method chosen on
+published merits cannot be tuned to a known result, whereas a threshold chosen
+after seeing the score is the exact defect KC4 exists to punish. **Selecting
+parameters until S023 passes would make each attempt another comparison and
+defeat the deflation by the process that chose it.**
+
+### KC5 — one clause acquired machinery today, unruled
+
+KC5 requires *"correlated assets down-weighted as fewer than one independent
+vote each."* That is `compliance/shortlist.effective_count` and
+`cluster_count`, both built 2026-08-20 for the breadth tranche (addendum 83).
+**Noted as available, NOT ruled as KC5's down-weighting function** — which
+assets qualify as crash-inclusive, what "majority" means, and whether these
+are the right primitives all remain open.
+
+### A stale claim found and NOT repaired
+
+`research/detectability.py` states *"effective breadth is 1.00 today, forced
+by n=1."* That went stale on 2026-08-20: the traded universe carries two
+members and effective breadth is measured rather than forced. **KC4 reads from
+that module**, so the claim is load-bearing for the work R-KILL-2 gates.
+Recorded here and left alone — repairing it is a separate act with its own
+evidence, and this addendum registers rulings.
+
+### What this addendum does NOT do
+
+- **Does not implement KC4.** No code computes a deflated margin; R-KILL-2's
+  trigger fires the moment any does.
+- **Does not rule any KC4 parameter**, or resolve the missing candidate series.
+- **Does not rule KC5** in any part.
+- **Does not evaluate S023** against KC4 or KC5. Both remain NOT EVALUATED.
+- **Does not repair** `detectability.py`'s stale breadth claim.
+- Does not commit.
+
+Status: **M14 BLOCKED, unchanged** — coverage (56.36 of 80), ground truth,
+Sharia authority.
+
+---
+
+## Milestone 14 — addendum 85: KC1 stays a risk gate — R-KILL-3, and three findings from the research
+
+**Date:** 2026-08-20. Registers one ruling, corrects one module, records three
+findings. **Moves no verdict and scores no scenario.**
+
+### R-KILL-3 — IN FORCE, ratified by Hussain 2026-08-20
+
+**KC1 IS NOT DEFLATED.** It remains a RISK GATE in return-per-maxDD as §6
+ratified it, and Hansen's SPA (R-KILL-1) runs **alongside** it as a separate
+significance test on a per-period return series. KC1 asks whether the pain is
+acceptable; SPA asks whether the result is luck. Neither substitutes for the
+other.
+
+**Why the two could not be merged.** SPA's statistic is the maximum of MEAN
+loss differentials — verified against the reference implementation rather than
+assumed: `np.max(loss_diff.mean(axis=0))`. Return-per-maxDD is a PATH
+FUNCTIONAL, since maximum drawdown depends on the ordering of the whole
+series, and does not fit that form.
+
+**A CORRECTION TO WHAT WAS SAID IN SESSION.** It was stated that a bootstrap
+method would "dissolve" the metric-bridge problem. **That was too strong and
+is withdrawn.** Bootstrap narrows the problem; it does not remove it, because
+SPA and White's Reality Check are both built on a mean of per-period
+differentials. Recorded because the ruling was taken partly on that claim, and
+a ruling resting on an overstated premise invites reopening on the wrong
+question.
+
+**THE MISMATCH IS A SYMPTOM OF THE METRIC, NOT OF THE METHOD** — this is the
+finding, and it is what makes R-KILL-3 the right answer rather than merely the
+convenient one. Return-per-maxDD (the Calmar/MAR family) is monotonically
+non-decreasing in sample length, is determined by a SINGLE episode, and
+ignores the frequency and duration of drawdowns. It has no stable sampling
+distribution for any test to work against. No choice of method would have
+fixed that.
+
+**Measured on this estate's own data, not asserted from the literature:** KC3
+removed a single 42-bar episode from S023's 2,911 bars and the ratio fell
+**36.16 → 27.34 — a 24% swing from 1.4% of the sample.** KC3 exists BECAUSE
+of this fragility; it is a patch for exactly the weakness the research names.
+
+**Governance-clean as well as sound.** KC1 is ratified (§6, Hussain,
+29/07/2026). R3 forbids changing a check to accommodate a build, so any route
+requiring KC1 to be amended would have been refused on those grounds
+independently of its statistical merits. R-KILL-3 reaches a sound test
+**without touching a ratified criterion.**
+
+### FINDING 1 — a governance module asserted a ruling that did not exist
+
+`hypothesis_registry.py:21` read: *"KC1 is NOT deflated: it stays a risk gate,
+with a deflated Sharpe ruled in as the significance test alongside it."*
+
+Searched 2026-08-20 across the ruling register, this ledger and the whole
+tree: **no ruling for a deflated Sharpe, or for any deflation method, was ever
+recorded.** This ledger says the opposite in terms — *"No deflation formula is
+pre-registered anywhere"* (`MILESTONE_LEDGER.md:9152`).
+
+**It was right about the SHAPE and wrong about the METHOD, and unrecorded in
+either case** — the more instructive half. A governance module carrying an
+unrecorded ruling reads as authority to everything downstream, and this one
+sat directly above the count KC4 consumes. Struck in place with a dated note
+pointing at R-KILL-3, which makes the shape true and names the actual method.
+
+**The register's own conformance test cannot catch this class**: it checks
+that rulings IN the register appear in the ledger. A ruling asserted in a
+docstring and never registered is invisible to it. Recorded as a gap, not
+closed here.
+
+### FINDING 2 — KC5 compares on a metric its own qualifier makes incomparable
+
+KC5 requires clearing KC1 on *"a majority of qualifying crash-inclusive
+assets"*, and §8's registered universe qualifies them as *"top-10 coins by
+HISTORY LENGTH."*
+
+**Maximum drawdown is monotonically non-decreasing in history length.** So the
+qualification criterion is the very property that makes the metric
+incomparable across the assets being compared: longer-history assets are
+systematically penalised in the denominator, and a "majority of assets" vote
+therefore weights them unequally by an artefact of sample length rather than
+by performance.
+
+Independent of anything decided about KC4. **Not repaired here** — KC5 is
+unruled in every part and this is one more thing its ruling must address.
+
+### FINDING 3 — KC1's fragility is now measured, not merely argued
+
+The 36.16 → 27.34 figure above is recorded as a standing datum. It is the
+estate's own evidence for the metric weakness the literature describes, and it
+came from a check (KC3) that already existed for that reason. Anyone later
+proposing to strengthen KC1 — Ulcer Index or CDaR as reported evidence
+alongside, being the obvious routes — starts from this rather than from a
+fresh argument.
+
+### What is still open on KC4
+
+**k is NOT ruled.** The recommendation put was 46 (45 S023 sizing points plus
+the SMA-50 diagnostic, the nominal/evaluation grain) against the ledger's 5
+(the candidate grain). Hussain ruled A and did not rule k; it stays inside
+R-KILL-2 with the significance level, the seed, and the missing v1/v2/v3
+series. Recorded explicitly so that a later reader does not infer k from the
+recommendation having been made in the same breath.
+
+### What this addendum does NOT do
+
+- **Does not implement KC4 or KC5.** R-KILL-2's trigger still fires on any
+  code path computing a deflated margin.
+- **Does not rule k**, the significance level, the block length or the seed.
+- **Does not repair KC5's length-comparability defect**, or rule KC5 at all.
+- **Does not change KC1** — R-KILL-3 exists precisely so that nothing has to.
+- **Does not close** the register's blind spot to rulings asserted outside it.
+- **Does not repair** `detectability.py`'s stale *"effective breadth is 1.00,
+  forced by n=1"* claim, still owed from addendum 84.
+- Does not commit.
+
+Status: **M14 BLOCKED, unchanged** — coverage (56.36 of 80), ground truth,
+Sharia authority.
+
+---
+
+## Milestone 14 — addendum 86: the unclassified backlog, 35 → 9
+
+**Date:** 2026-08-20. **Suite:** 2462 collected, 2457 passed, 5 skipped.
+**Moves no verdict and scores no scenario.** The gate is unchanged at 124
+scored / effective N 56.36 of 80 — this act buys no N and was not expected to.
+
+### The method, stated because at this size "I read them" is not a check
+
+For each of the 35, the run-record FIELDS and EVENTS its oracle discriminates
+on were extracted **from the oracle's own source**, and each was then searched
+for a PRODUCER anywhere in `adaptive_apex/` outside `scenarios/`. Every route
+below follows from that table rather than from a reading.
+
+The fall-through's own comment warns that routing these "would be inventing 67
+findings in one act". The defence is structural: `R3_MECHANISM_ABSENT`
+requires an `absent_symbol` — a `pkg.module:Symbol` path — which is **a claim
+that fails the day someone builds it.**
+
+### The disposition
+
+**23 → R3_MECHANISM_ABSENT**, each naming its absent symbol:
+- **D1 (all four) — Apex has NO slippage model of any kind.**
+  `modelled_slippage_bps`, `realised_slippage_bps` and
+  `slippage_model_version` have no producer anywhere. **`cost_divergence.py`
+  is not this mechanism**, and the distinction is the finding: it compares
+  realised COST against a resolved fee SCHEDULE, while slippage is execution
+  price against DECISION price. All four D1 oracles open on `_filled(r)` and
+  would find nothing to compare.
+- **D3 (all four)** — no rejection taxonomy and no retry policy.
+  `rejection_class` and `retry_count` have no producer, so
+  permanent-versus-transient is a distinction Apex cannot express. D3-3's
+  entry names only the MISSING half: `RECONCILIATION` and `order_state` do
+  have producers.
+- **D4 (all four)** — no latency concept anywhere.
+- D5-3, D5-4, H3-1, H3-3, H3-4, J3-1, J3-4, A4-2, C6-4, K2-3.
+
+**4 → BLOCKED on #54**: G4-1, G4-2, H3-2, J3-2. **Every field and event these
+read HAS a producer**, so an absent-mechanism route would have been FALSE.
+Their every substantive limb gates on an order Apex never places, so scoring
+them would have added **four vacuous passes**. Same disposition as J2-3, K1-1
+and G4-3, reached the same way. G4-1 is closest to scoreable —
+`depth_available_gbp` is produced by `spread_monitor.py`, so its depth check
+is ready and has nothing to check.
+
+**9 stay UNCLASSIFIED, and that is the result rather than the residue.**
+
+### THE MAIN FINDING — nine decline against mechanisms that already exist
+
+Every available route would have stated something false, so none was taken.
+
+**C1-2, C1-4, C4-1..C4-4 — a stale family-level claim.** `_NOT_REGISTRABLE`
+declines C1 and C4 on *"Apex declares no market regime. AMOS §22's regime
+states have no counterpart in the code: `regime_declared`/`regime_confidence`
+exist only in the ported record schema."*
+
+**That claim is stale.** `runtime/regime_assess.py` computes §35's regime
+object and produces all three fields, and `regime_recorder` is **wired into
+`RuntimePipeline`** (`pipeline.py:1439`). The RG family was scored on this
+machinery on 2026-08-14. C1-2's oracle reads no unmapped field at all.
+**The residual is a MAPPING gap** — `_pipeline_eval` does not carry the regime
+fields onto `Evaluation` — which is far smaller than the decline says.
+
+Two caveats travel with it: `PlaceholderEstimator` is UNRULED and
+uncalibrated, and **C1-4 is already removed under §46.3(b)** for an oracle
+defect the regime evidence does not reach.
+
+**D2-2, D2-4** — `partial_position.observe_remainder()` produces
+`remainder_state`; `exposure_ladder` produces `exposure_after`; D2-1 and D2-3
+already score on that machinery. **D2-4 needs care**: its only limb is Class 1
+— a GATE VETO — and both its magnitudes are builder-supplied, so a careless
+builder would manufacture a veto out of its own fixture.
+
+**D5-1** — VENUE_HALT (`data_integrity.py`), RECONCILIATION and `order_state`
+all have producers, and its Class 2 and Class 3 limbs are substantive without
+an order. That is what separates it from the four order-blocked above, whose
+EVERY limb is order-gated.
+
+All nine are named in `apex_harness_m11.HARVEST_CANDIDATES`. **Leaving them
+unclassified is the honest state**: a route would assert a mechanism is
+missing when it is not.
+
+### The ratchet fired and was re-pinned with membership, not just a count
+
+`test_the_unclassified_backlog_only_falls` refused the fall and demanded the
+evidence, as designed. Re-pinned 35 → 9. **The membership is now pinned as
+well as the count** — `set(unclassified) == set(HARVEST_CANDIDATES)` — because
+a swap that kept the number would otherwise pass unnoticed.
+
+### The pattern this act confirms for the third time in one day
+
+Breadth (addendum 82), regime (here), and partial fills (here) all show the
+same shape: **a mechanism is built for one scenario and its siblings are never
+revisited.** The decline goes stale silently, because nothing re-reads a
+decline once written. Three instances in one day is a rate, not a coincidence
+— and the estate's own answer to that is `decline_staleness.py`, which fires
+on a MODULE ARRIVING and would not have caught any of these three, since in
+each case the module had already arrived.
+
+### What this addendum does NOT do
+
+- **Does not score anything.** 124 scored, unchanged.
+- **Does not harvest the nine.** That is a separate act needing builders and
+  negative controls; this same day, scoring eight moved sixteen pins.
+- **Does not repair the stale C1/C4 claim in `_NOT_REGISTRABLE`** — the claim
+  is recorded as stale here and in `HARVEST_CANDIDATES`, and rewriting the
+  family reason is part of the harvest act, not of the classification.
+- **Does not close `decline_staleness.py`'s blind spot** to mechanisms that
+  arrived before the decline was written.
+- **Does not repair** `detectability.py`'s stale breadth claim, still owed.
+- Does not commit.
+
+Status: **M14 BLOCKED, unchanged** — coverage (56.36 of 80), ground truth,
+Sharia authority.
+
+---
+
+## Milestone 14 — addendum 87: the 21-scenario build sweep
+
+**Date:** 2026-08-21. **Suite:** 2569 collected, 2564 passed, 5 skipped.
+Entered the day at 2497/2492. **+72 tests, no regressions.**
+**Scores nothing. The gate is unchanged at 124 / effective N 56.36 of 80** —
+a mechanism buys no N until a builder feeds it, and that was true of all nine.
+
+### Nine modules, seven acts
+
+`order_rejection` · `latency_monitor` · `slippage_model` ·
+`price_reconciliation` · `venue_availability` · `rebalance` ·
+`numeric_integrity` · `cross_sectional` · `lesson_ledger`
+
+**R3_MECHANISM_ABSENT: 23 → 2.** The only survivors are C3-1 and C6-4, and
+C6-4 is correctly there — its blocker is a REGISTERED CROSS-CLASS UNIVERSE,
+a governance act rather than a module.
+
+| Route | 2026-08-20 | now |
+|---|---|---|
+| RUN | 90 | 90 |
+| BLOCKED | 20 | **42** |
+| R3_MECHANISM_ABSENT | 23 | **2** |
+| SCENARIO_DEFECT | 6 | 10 |
+| UNCLASSIFIED | 35 | **0** |
+
+### THE FINDING OF THE SWEEP — building is not enough, three times over
+
+**Three families split on ORDER-GATING rather than on mechanism**, and each
+split was found by reading the oracle rather than by assuming the family moved
+together:
+
+  * **D5-4** — `venue_availability` was built and D5-4 still cannot score.
+    Its oracle requires orders at an AVAILABLE venue and fails Class 3 when it
+    finds none. With no orders it finds none always: **a FALSE FAILURE
+    against a mechanism that behaves correctly.** D5-3 moved; D5-4 did not.
+  * **H3-1** — `rebalance.plan()` nets legs and records `netted_qty`, and
+    H3-1 still cannot score: `if e.order_size_gbp <= 0 ... continue` empties
+    its loop, so it returns ok() having compared nothing. H3-3 and H3-4 read
+    stressor params instead and ARE builder-blocked.
+  * **G4-1, G4-2, H3-2, J3-2** — classified the day before on the same
+    ground.
+
+**A false FAIL is as corrosive as a false PASS**, and this sweep produced the
+first case where a correct mechanism would have manufactured one.
+
+### The `absent_symbol` guard, measured rather than assumed
+
+**10 of 21 resolved.** D3 2/4, D4 1/4, D1 1/4, D5 2/2, the final seven 4/7.
+
+**Every miss has one shape: a BEHAVIOUR predicted as a TYPE** —
+`RetryPolicy`, `LatencyAlarm`, `ExitLatency`, `LatencyTrend`,
+`SlippageDispersion`, `RegimeSlippageModel`, `SizeAwareSlippage`. The bound
+lives on a ledger; the alarm is a method; the trend is a window. **Under half,
+across a whole sweep: the guard is real and its hit rate is a coin flip.**
+Recorded as a measured property of the design, not a complaint about it — the
+eleven misses were caught by re-reading, which is what the re-verification
+discipline is for.
+
+### What each build does that its check does not require (R3)
+
+Named per module, because "build the gap, not the check" is only checkable if
+the surplus is stated:
+
+  * **order_rejection** — UNMAPPED is a CLASS, not a fallback to transient,
+    and unmapped reasons accumulate as EVIDENCE so the vocabulary grows from
+    observed venue behaviour.
+  * **latency_monitor** — EFFECTIVE AGE ON ARRIVAL. A five-tick-old bar with
+    two ticks of latency is seven ticks old when the order lands, and Apex
+    called it five.
+  * **slippage_model** — a DISPERSION, and divergence REVISES the model
+    rather than merely alarming, without rewriting estimates already stamped.
+  * **price_reconciliation** — the venue is authoritative STRUCTURALLY, with
+    no configuration to prefer the feed.
+  * **venue_availability** — three states, because a two-state model must
+    default one way and defaulting to available makes an unmonitored venue
+    silently tradeable.
+  * **rebalance** — drift accumulates ACROSS cycles, which no single-cycle
+    tolerance check could see.
+  * **numeric_integrity** — it REPAIRS, replacing the drifted figure with one
+    recomputed from source; an alarm alone reports the fault and keeps using
+    it.
+  * **cross_sectional** — it distinguishes a REAL CRASH from a bad feed by
+    requiring low DISPERSION as well as a large common move. A
+    magnitude-only detector refuses to trade through every genuine crash.
+  * **lesson_ledger** — REJECTION closes a lesson as honestly as
+    implementation, so the ledger measures learning rather than churn.
+
+### One threshold revised on evidence, one repair ratified and closed
+
+**`SPIKE_ALARM_MS` 1000 → 250**, and the R1 basis moved from *chosen a
+priori* to *derived from data*: Kraken publishes ~2.5ms baseline and sub-30ms
+jitter under load. The old reasoning priced latency against MARKET MOVEMENT,
+which is an HFT concern — at Apex's daily and 4-hour bars a second of latency
+costs approximately nothing in price. **What it costs is CERTAINTY about
+whether the order landed.** Reframed as a venue-health alarm, with an adaptive
+limb (10x the venue's own median) because Kraken and IBKR are different
+distributions and Apex trades both.
+
+**Hussain ratified a repair of `family_d.LATENCY_ALARM_MS` (500ms) and it is
+CLOSED NOT-ACTIONED**, on two grounds found while scoping it:
+(1) the threshold is read only by a Class 1 limb that also requires an order
+Apex never places, so it changes no verdict; (2) `family_d.py` is byte-pinned
+AND compared against the Meridian reference on disk, so an edit fails a guard
+only editing `meridian-reference/` could satisfy — forbidden outright.
+**The ratification stands ready and reopens if an order path lands.**
+
+### What this addendum does NOT do
+
+- **Does not score a single scenario.** All 42 BLOCKED entries need a builder
+  and negative controls; that is the next act and it is the one that buys N.
+- **Does not wire any module into `RuntimePipeline`.** Nine mechanisms exist
+  and none is consulted by a decision path — the same gap `universe_state.py`
+  had for a day, and the reason none of this moves the gate.
+- **Does not resolve C6-4** or C3-1, the two genuine mechanism gaps left.
+- **Does not repair** `family_d`'s threshold, `detectability.py`'s stale
+  breadth claim, or KC5's length-comparability defect.
+- Does not commit.
+
+Status: **M14 BLOCKED, unchanged** — coverage (56.36 of 80), ground truth,
+Sharia authority.
+
+---
+
+## Milestone 14 — addendum 88: the last two mechanisms, and the governance surface folded into one place
+
+**Date:** 2026-08-21. **Suite:** 2588 collected, 2583 passed, 5 skipped.
+**`R3_MECHANISM_ABSENT` IS NOW ZERO**, from 23 the previous day.
+Gate unchanged at 124 / effective N 56.36 of 80.
+
+### The two built
+
+**`runtime/liquidity_regime.py`** (C3-1), to the 2026-08-19 ruling that
+liquidity is a SEPARATE dimension from volatility. A spread becomes a
+hysteretic STATE, and every `CostBasis` is stamped with the regime version —
+so "costing at the old regime", C3-1's Class 2 limb, is EXPRESSIBLE rather
+than inferred from two numbers. An absent spread is UNKNOWN, never NORMAL.
+
+**`runtime/cross_class.py`** (C6-4). Emits CROSS_CLASS_SCAN **even when the
+scan finds nothing**, because emitting only on a hit makes "we looked and
+there was nothing" identical to "we did not look" — the exact confusion the
+scenario is about. HOLD competes as a scored candidate, which makes C6-4's
+Class 1 limb — *"paid round-trip cost to do worse"* — structural.
+
+**Distinct from `cross_sectional.py`**, built hours earlier: that asks whether
+a universe-wide move is CREDIBLE; this asks whether opportunity exists
+ELSEWHERE. Same word, different subject, asserted by an import check.
+
+### THE GOVERNANCE PRECONDITION IS NOW ENFORCED IN CODE
+
+`CrossClassScanner` **refuses to construct** without a registered cross-class
+universe and refuses to scan a class outside it. C6-4's blocker (ruled
+2026-08-13) is a capital-allocation decision, and it is now **unrepresentable
+to discharge accidentally** rather than merely documented. A blank ruling
+bracket that the code itself enforces cannot be honoured by mistake.
+
+### Neither became scoreable, and the reasons differ
+
+  * **C3-1 — blocked on #54.** `c3_1_oracle`'s entire body sits inside
+    `if e.order_size_gbp > 0`. **The C3 family is blocked on THREE different
+    things**: mechanism (was C3-1), data conditions (C3-2/3/4), and now an
+    order path. A family-level reading missed this twice.
+  * **C6-4 — blocked on the registration.** Engineering is done; the decision
+    is not engineering's to take.
+
+### The consolidation
+
+`_ORDER_BLOCKED_TRANCHE` now carries **all eight scenarios waiting on a
+DECISION rather than on code**: C3-1, C6-4, D5-4, G4-1, G4-2, H3-1, H3-2,
+J3-2. Two decisions gate them — **#54's order path** (seven) and **a
+registered cross-class universe** (one). The declines now fall into exactly
+two kinds: waiting on a BUILDER (44 BLOCKED, engineering, nobody's permission
+needed) and waiting on a DECISION.
+
+The four §46.3(b) retirements are deliberately NOT folded in. They are
+CLOSED, not waiting — and listing closed items beside open ones is how a
+governance surface grows a phantom backlog.
+
+### THE DESIGN LESSON OF THE SWEEP, now measured
+
+**The guard that caught C3-1 was MODULE-granular, and that is why it worked.**
+`test_the_liquidity_symbol_still_does_not_resolve` imported the MODULE. Its
+`absent_symbol` sibling named a CLASS — `LiquidityRegime` — and the build
+produced `LiquidityMonitor`, so the symbol check would have stayed silent.
+
+Across the two days: **class-granular checks fired 10 times in 21; the one
+module-granular check fired 1 for 1.** Every miss was a BEHAVIOUR predicted as
+a TYPE. **Ask whether the CONCEPT arrived, not whether a guessed class name
+did.** Recorded as a measured property of the `absent_symbol` design, which
+remains sound — its hit rate is simply a coin flip, and the eleven misses were
+caught by re-reading, which is what the re-verification discipline is for.
+
+### A test that predicted its own change, and was obeyed
+
+`test_c3_1_is_still_silent_and_still_names_its_absent_symbol` carried the
+message *"C3-1 now carries an unblocker, so the invariant above requires it to
+be raised — a finding, not a test to update."* It fired. Following it revealed
+a SECOND finding: the emitter raises BLOCKED rows only on two DATA-SOURCE
+anchors, so C3-1 moved OUT of `silent` and did NOT arrive in `raised`.
+**It joined the group the emitter already documents — *"45 of the 62 declined
+scenarios carrying evidence are neither raised nor silent"* — which grew by
+one.** Asserted explicitly now, because an invisible scenario is worse than
+either a raised or a silent one.
+
+### What this addendum does NOT do
+
+- **Does not score a single scenario.** 124, unchanged. All 44 BLOCKED
+  entries need a builder and negative controls.
+- **Does not wire any of the eleven new modules into `RuntimePipeline`.**
+- **Does not register a cross-class universe** — that is the ruling C6-4
+  waits on, and it is not engineering's to take.
+- **Does not close** the emitter's 45-invisible gap, `detectability.py`'s
+  stale breadth claim, or KC5's length-comparability defect.
+- Does not commit.
+
+Status: **M14 BLOCKED, unchanged** — coverage (56.36 of 80), ground truth,
+Sharia authority.
+
+---
+
+## Milestone 14 — addendum 89: the scoring pass — 124 to 139
+
+**Date:** 2026-08-21. **Suite:** 2625 collected, 2620 passed, 5 skipped.
+**Gate: 124 → 139 scored, effective N 56.36 → 63.18 of 80.**
+`class1_breaches` empty throughout; all 105 M11 scenarios that score, PASS.
+
+### Wiring was checked and NOT done, deliberately
+
+The obvious act was to wire eleven modules into `RuntimePipeline`. Checked
+first: **these modules belong to the EXECUTION path, not the decision path.**
+`process_market_event` IS the decision; rejections, latency, fills and
+reconciliations happen after it. Wiring them into the pipeline would have been
+wrong-shaped. The builders drive each mechanism directly and copy Apex's own
+verdicts onto the record — the `offer()` precedent, where a venue reporting a
+response is a legitimate input channel.
+
+### Four tranches, fifteen scenarios
+
+  * **D3 ×4** — rejections. Eleven controls, ten of them reachable with no
+    order at all, which makes D3 the best-covered family of the sweep.
+  * **D4-2, D4-4, D5-3** — latency and price disagreement. Six controls.
+  * **D1-1, D1-2, D1-3** — slippage. Seven controls.
+  * **J3-1, J3-4, K2-3, H3-3, H3-4** — integrity, lessons, rebalancing. Ten.
+
+### SCORING FOUND A REAL GAP IN A MODULE BUILT THE SAME DAY
+
+Reading D3-3's oracle for its builder showed it discriminates on
+`rejection_class == "AMBIGUOUS"` — a FOURTH state `order_rejection.py` shipped
+without. The venue answered and its answer settles nothing: the order may be
+live, may be dead.
+
+**It is not a shade of UNCLASSIFIED.** An unrecognised REASON is a rejection
+whose grounds are unknown; this is a response whose OUTCOME is unknown. And it
+is the expensive one — the module's own docstring had already argued that a
+slow round trip's real cost is *"not knowing whether the order landed"* and
+then provided nowhere to record it. **Built, not worked around**: never
+retried, order state forced to UNKNOWN, reconciliation demanded.
+
+`UNMAPPED` was also renamed `UNCLASSIFIED` to match the scenario suite's
+vocabulary. Not scoping to the check — nothing is imported and no criterion
+moved — but a private synonym would have left D3-4's retry limb reading past
+the state in silence.
+
+### ORDER-GATING SPLIT FIVE FAMILIES, AND READING FIRST CAUGHT EVERY ONE
+
+D4-1, D1-4 and H3-1 each have a built mechanism and each would have compared
+NOTHING: their oracles open on `order_size_gbp > 0`. They joined D5-4, G4-1,
+G4-2, H3-2, J3-2 and C3-1 in `_ORDER_BLOCKED_TRANCHE`. **In every case the
+oracle was read before the builder was written**, and in every case that is
+what prevented a vacuous pass.
+
+### THREE ANTI-VACUITY CONTROLS WERE DRAFTED AND WITHDRAWN
+
+For J3-1, J3-4 and H3-4. Each mutation made the stressor NOT happen, expecting
+the oracle to refuse — and each oracle PASSED, correctly. They are shaped
+`if <breach>: if not <event>: fail`, so a record with no breach reaches no
+branch.
+
+**Three of five in one tranche is a shape, not an accident.** Oracles written
+around an EVENT omit the anti-vacuity limb; those written around a MEASUREMENT
+(D1's *"nothing to detect"*, D4-4's *"did not produce a degrading trend"*)
+carry it. Those three passes therefore rest on the BUILDER supplying a genuine
+stressor — a weaker guarantee, disclosed rather than assumed. The unused
+mutations are kept so a future limb can adopt them.
+
+### A GUARD FALSE POSITIVE WORTH KNOWING
+
+`test_t1b_cost_rates_outside_the_registry_match_the_frozen_inventory` fired on
+the D5-3 builder. The match was `FEED = 100.0` — **because FEED contains
+FEE**, and the pattern is a cost-name stem followed by a number. Renamed to
+`SOURCE_PX` rather than adding a 5,000-line harness to the guard's inventory,
+which would have blinded it to every real cost rate in the file. Recorded in
+the builder, because the next person to write a feed price literal will hit
+the same wall and will not guess why.
+
+### A DEFERRAL DISCHARGED RATHER THAN FORGOTTEN
+
+K2-3 was deferred at the K2 tranche of 2026-08-18 and NAMED, which is why the
+build sweep picked it up instead of rediscovering it. `DEFERRED` still carries
+it — that is the record of what the act scoped out — and the pin now asserts
+the deferral was discharged rather than that K2-3 is absent.
+
+### What this addendum does NOT do
+
+- **Does not clear the gate.** 63.18 of 80; 176 scored are needed.
+- **Does not score** A4-2, C1-2, C4-4, D2-2, D2-4, D4-3, D5-1 — the seven
+  still blocked on a builder. D4-3 also needs `sizing.py` to read exit
+  latency.
+- **Does not wire anything into `RuntimePipeline`**, for the reason above.
+- **Does not add an anti-vacuity limb** to J3-1, J3-4 or H3-4 — that is a
+  §46.3 repair on byte-pinned oracles, not a build.
+- Does not commit.
+
+Status: **M14 BLOCKED, unchanged** — coverage (63.18 of 80), ground truth,
+Sharia authority.
+
+
+---
+
+## Ledger addendum 82 — the measurement layer, and a blocker that was two blockers
+
+**Date:** 2026-08-21 · **Suite:** 2769 passed, 5 skipped, 2774 collected
+(before this act: 2731 passed, 5 skipped, 2736 collected — delta is the 38
+tests added, no test removed and none regressed).
+
+### WHAT THIS ACT WAS FOR
+
+S023 was described as "fully backtested". It measured **3 of 13**. The gap
+was not research: seven of the ten absences were MISSING INPUTS, and four of
+those seven were pure bookkeeping — the run computed an equity curve to reach
+KC1-KC3 and kept only the ratios. **The evidence existed and did not survive
+the function.**
+
+So the layer built here is a seam, not a set of utilities: any strategy that
+speaks to an `EvidenceCollector` becomes measurable, whatever it does
+internally. `ALL_MEASURES` is a **closed list of 13** so that "how many did we
+take" has a denominator rather than being a count of whatever happened to run.
+
+### THE FINDING: `deflated_t_stat` WAS MISCLASSIFIED, AND THE SHAPE OF THE
+### ERROR MATTERS MORE THAN THE CORRECTION
+
+`STRUCTURALLY_BLOCKED` recorded it as *"needs k, the trial count. R-KILL-2
+leaves KC4's parameters unruled; guessing k here would silently choose the
+answer."*
+
+**That collapsed two different things into one blocker.**
+
+  * The **statistic** needs `k`. `k` is *observable* — it is how many
+    configurations were tried — and the collector now retains every one,
+    losers included. Nothing was ever unruled about counting.
+  * The **gate threshold** needs the ruling. That, and only that, is what
+    R-KILL-2 leaves open.
+
+The consequence of the collapse was not cosmetic. `structurally_blocked`
+means *nobody can measure this*; `missing_inputs` means *this run did not
+collect it*. Filing a fixable absence as an unfixable one **removes it from
+the list of things anyone would try to fix** — and it had been sitting in the
+wrong list while the fix was four lines of bookkeeping.
+
+**Struck in place** (`measurement_runner.STRUCTURALLY_BLOCKED`), with the
+struck text left readable above the correction, per this repo's append-only
+rule. Blockers now number **two**, not three: `factor_residual_alpha` (no
+factor series) and `correlation_to_book` (no live book, #54).
+
+**The governance line held.** `deflated_sharpe.from_trials` reports the DSR as
+a **probability** and `DEFLATED_GATE_UNRULED` travels with the figure saying
+so in the same string. The 95% mark in `significant` is Bailey & López de
+Prado's own statistical convention — it is **not** KC4's pass threshold, which
+stays unruled. A measurement does not get to make a governance decision by
+picking a cutoff, and R3's rule that a build must not change the check applies
+just as much when the check is a gate.
+
+### THE THREE BUILT
+
+1. **`research/deflated_sharpe.py`** — Bailey & López de Prado's DSR, from the
+   **primary source** (`davidhbailey.com/dhbpapers/deflated-sharpe.pdf`), not
+   a secondary summary. This mattered: the cross-check against the paper
+   caught a **wrong PSR denominator** in the secondary source —
+   `sqrt(1 + (S/6)SR - (K-3)/24 SR^2)` where the paper has
+   `sqrt(1 - g3*SR + ((g4-1)/4)*SR^2)`. Equation 1's expected-maximum term is
+   verified verbatim against the paper's own wording.
+   `_norm_ppf` is Acklam's closed-form rational approximation rather than a
+   SciPy call, so a library version cannot move a governance figure; it is
+   pinned against published quantiles (0.975 → 1.959964).
+   `from_trials` derives **every** input from recorded evidence — `k` counted
+   from the sweep, `trial_sr_variance` from the OBSERVED dispersion of the
+   trials' Sharpes (the paper's own prescription), skewness from
+   `return_shape`'s **bias-corrected** G1 rather than the raw moment, because
+   raw g1 understates skew in small samples and understating negative skew
+   flatters the PSR. The excess→non-excess kurtosis conversion happens **once,
+   at that seam**, since it is exactly where a silent 3.0 shift would enter.
+   `N=1` is refused outright: with one trial there was no selection, so DSR
+   reduces to PSR and reporting it as deflated would claim a correction that
+   was never applied.
+
+2. **The cross-asset loop** (`EvidenceCollector.record_asset`) — KC5's
+   collection point. It **refuses a bare sequence of returns** and requires
+   dated ones, because a positional alignment pairs different calendar days
+   across venues; measured on 2026-08-20 as rho-bar 0.449 where the truth was
+   0.619, an error in the direction that flatters breadth. An asset cannot be
+   recorded twice — a repeat would cast its vote twice in the KC5 electorate.
+
+3. **Paper-fill implementation shortfall** (`from_simulated_fill`) — and this
+   one is deliberately **partial**. `explicit` and `opportunity` are honest on
+   paper: a commission is a commission, and an unfilled quantity costs
+   whatever the price did. `delay` and `implicit` are **artefacts of the
+   simulator's construction** — it fills instantly at a modelled haircut — and
+   are named in `SIMULATION_ARTEFACTS` with the caveat returned alongside the
+   figure. Reporting the total without that split would be the same class of
+   error as "fully backtested": arithmetically correct, and read as something
+   it is not.
+
+### THE MEASURED RESULT
+
+A fully-collecting run now measures **9 of 13**, against S023's 3. The two
+remaining missing inputs are **not bookkeeping** and are named as such:
+`implementation_shortfall` needs an order Apex does not place (#54), and
+`kc5_cross_asset` needs a universe a single-asset run did not cover.
+`9 + 2 + 2 = 13` is asserted in the test, so a measure cannot go missing from
+all three buckets at once — the failure a coverage count alone would hide.
+
+### What this addendum does NOT do
+
+- **Does not clear the gate.** 63.18 of 80, unchanged — this act built
+  measurement, not scenario coverage.
+- **Does not rule KC4's threshold.** The statistic is reported; the verdict is
+  not asserted. R-KILL-2 remains open and is not this act's to close.
+- **Does not re-measure S023.** The collector makes the measurements
+  available; running them against S023 is a separate act with its own record.
+- **Does not make `effective_trials` the paper's Appendix 3 method** — it
+  applies the estate's own §18 correlation deflation and says so in its
+  docstring, because that is what exists and is tested, not because it is what
+  the paper specifies.
+- Does not commit.
+
+Status: **M14 BLOCKED, unchanged** — coverage (63.18 of 80), ground truth,
+Sharia authority.

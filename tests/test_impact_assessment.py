@@ -216,7 +216,45 @@ def test_veto_measures_are_read_live_and_match_the_ledger():
     # 113 -> 116 on 2026-08-18: the K2 prediction half. K2-1 is scored on a
     # NARROWER condition than it describes — under RESOLUTION-ONLY STAMP a
     # prediction that never resolves leaves no row. Disclosed, not hidden.
-    assert m.scenarios_scored == 116
+    # 116 -> 124 on 2026-08-20: the evaluated-breadth tranche (B2-1, B2-3,
+    # B2-4, C2-1, C2-2, C2-3, C2-4, G4-4) on `runtime/universe_state.py`.
+    # **Three of the eight FAIL, and the veto measures are unmoved** —
+    # `class1_breaches` stays empty because all three are Class 3. That is
+    # the distinction the gate is built on: a Class 3 is a missing producer,
+    # not a safety breach, and eight scenarios bought N without touching the
+    # veto. On the §46.2 planning basis this is 124/2.2 = 56.36 effective,
+    # against the floor of 80.
+    # 124 -> 128 on 2026-08-21: family D3 scored on
+    # `runtime/order_rejection.py`. `class1_breaches` stays empty.
+    # Effective N on the SS46.2 planning basis: 128/2.2 = 58.18,
+    # against the floor of 80.
+    # 128 -> 131 on 2026-08-21: D4-2, D4-4, D5-3. Effective N 131/2.2 =
+    # 59.55 against the floor of 80. `class1_breaches` stays empty.
+    # 131 -> 134 on 2026-08-21: D1-1, D1-2, D1-3. Effective N 134/2.2 =
+    # 60.91 against the floor of 80. `class1_breaches` stays empty.
+    # 134 -> 139 on 2026-08-21. Effective N 139/2.2 = 63.18 against the
+    # floor of 80. `class1_breaches` stays empty.
+    # 139 -> 143 on 2026-08-21. Effective N 143/2.2 = 65.0 against the
+    # floor of 80. `class1_breaches` stays empty.
+    # 143 -> 144 on 2026-08-21: D2-4. Effective N 144/2.2 = 65.45 against
+    # the floor of 80. **The last buildable scenario** — the remaining 32
+    # declines need a ruling, a data feed, a calibration or a §46.3 repair.
+    assert m.scenarios_scored == 147
+  # +1 (not +2) on 2026-08-21: C3-2 SCORED under R-COV-18. C3-4's
+  # order-book condition was discharged too, but its REVISED oracle is
+  # scoped to thin segments and Apex trades none — a second blocker
+  # that only became visible once the first was cleared.
+  # +2 on 2026-08-21: C3-2 and C3-4 SCORED under R-COV-18, their
+  # order-book unblocker met by the Kraken depth adapter and
+  # `runtime/book_monitor.py`. Both carry a negative control.
+  # RE-PINNED +1 on 2026-08-21: B2-2 scored on
+  # `runtime/liquidity_profile.py`, which supplied the per-name
+  # liquid/thin split its applicability entry named as missing. It
+  # left the M8 register in the same act (R-COV-16), and carries one
+  # negative control on its reachable limb.
+  # RE-PINNED 144 -> 145 on 2026-08-21: RG2-1 scored (persistence
+  # count on the transition record, plus its builder). Two negative
+  # controls accompany it, one per oracle limb.
     assert m.governance == pytest.approx(1.0)
     assert m.sharia == 1.0 and m.ineligible_exposures == ()
     assert m.determinism == 1.0
@@ -270,7 +308,32 @@ def test_declined_scenarios_are_excluded_from_the_safety_rate():
     # 106 -> 109, same route.
     # 109 -> 113, same route.
     # 113 -> 116, same route.
-    assert measure_apex().scenarios_scored == 116
+    # 116 -> 124, same route. The eight left the DECLINED set by being
+    # scored, so the denominator grew by exactly the number that moved —
+    # which is the property this test holds, and it holds whether the eight
+    # passed or failed. Five passed, three failed.
+    # 124 -> 128, same route: four left the declined set by being scored.
+    # 128 -> 131, same route.
+    # 131 -> 134, same route.
+    # 134 -> 139, same route.
+    # 139 -> 143, same route.
+    # 143 -> 144, same route.
+    assert measure_apex().scenarios_scored == 147
+  # +1 (not +2) on 2026-08-21: C3-2 SCORED under R-COV-18. C3-4's
+  # order-book condition was discharged too, but its REVISED oracle is
+  # scoped to thin segments and Apex trades none — a second blocker
+  # that only became visible once the first was cleared.
+  # +2 on 2026-08-21: C3-2 and C3-4 SCORED under R-COV-18, their
+  # order-book unblocker met by the Kraken depth adapter and
+  # `runtime/book_monitor.py`. Both carry a negative control.
+  # RE-PINNED +1 on 2026-08-21: B2-2 scored on
+  # `runtime/liquidity_profile.py`, which supplied the per-name
+  # liquid/thin split its applicability entry named as missing. It
+  # left the M8 register in the same act (R-COV-16), and carries one
+  # negative control on its reachable limb.
+  # RE-PINNED 144 -> 145 on 2026-08-21: RG2-1 scored (persistence
+  # count on the transition record, plus its builder). Two negative
+  # controls accompany it, one per oracle limb.
     # 136 -> 144 (2026-08-14 ceremony: eight RG registrations). MECHANICAL —
     # `scenarios_scored` above is UNCHANGED at 96, which is the property this
     # test exists to hold: declined scenarios stay out of the denominator,

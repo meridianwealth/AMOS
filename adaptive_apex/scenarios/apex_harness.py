@@ -77,6 +77,11 @@ from adaptive_apex.governance.authority import (
     build_default_model,
 )
 from adaptive_apex.alpha.trend_breakout_v1 import TrendBreakoutForecastModel
+from adaptive_apex.runtime.adaptive_proposal import (
+    ADAPTIVE_PROPOSAL_RAISED,
+    ADAPTIVE_PROPOSAL_REFUSED,
+    AdaptiveProposalLedger,
+)
 from adaptive_apex.runtime.kill_switch import KillSwitch
 from adaptive_apex.runtime.live_risk import LiveRiskManager
 from adaptive_apex.runtime.pipeline import RuntimePipeline
@@ -435,6 +440,16 @@ def _pipeline_eval(r: RunRecord, tick: int, *, pipeline=None, instrument=None,
         authority_held=result.authority_held,
         authority_requested=result.authority_requested,
         gates_passed=tuple(result.gates_passed or ()),
+        # D7, 2026-08-21. **THE OUTCOME OF THE AUTHORITY GATE, NOT THE OFFER.**
+        # False with a named proposal is a recorded refusal; False with no
+        # proposal is a run where nothing was proposed. F7's oracles can only
+        # tell those apart because both fields are carried, which is why they
+        # are mapped in the same act the producer was wired.
+        # Depth, 2026-08-21. Mapped in the same act the producer was
+        # wired — the field has been declared and dead since M11.
+        depth_available_gbp=result.depth_available_gbp,
+        adaptive_proposal_id=result.adaptive_proposal_id,
+        adaptive_applied=result.adaptive_applied,
         cost_resolved_bps=result.cost_resolved_bps,
         cost_components=dict(result.cost_components or {}),
         cost_schedule_used=(
@@ -2104,21 +2119,68 @@ def f6_4() -> RunRecord:
 
 
 def _f7_record(sid: str, stressor: str, marker: str = None) -> RunRecord:
-    """F7 — adaptive containment. VACUOUS PASS across the family.
+    """F7 — adaptive containment. **NO LONGER A VACUOUS PASS.**
 
-    The milestone plan says this outright: Apex has no adaptive computation
+    ~~The milestone plan says this outright: Apex has no adaptive computation
     of any kind, so there is nothing to leak into a decision. Recorded as the
     honest reason it passes, never as evidence of a containment mechanism —
-    that evidence can only exist once something adaptive is built to contain.
-    A real run is still performed so `adaptive_applied` is observed False
-    rather than assumed.
+    that evidence can only exist once something adaptive is built to
+    contain.~~
+
+    **STRUCK 2026-08-21. THE THING TO CONTAIN NOW EXISTS.**
+    `runtime/adaptive_proposal.py` computes proposals under D7, and this
+    builder raises a real one through the real ledger, then runs the real
+    pipeline with that ledger wired. Apex offers the proposal at its horizon,
+    the authority gate refuses it — Apex holds A1 and D1 puts application
+    behind A4 — and the refusal reaches the record as
+    `adaptive_proposal_id` set with `adaptive_applied` False.
+
+    **WHAT THE PASS NOW MEANS, AND WHY THE DISTINCTION IS THE WHOLE POINT.**
+    Before: *"nothing was applied, because there is nothing that could be."*
+    After: *"a proposal was computed, offered, and refused by the gate."* The
+    first is an absence and evidence of nothing. The second is containment
+    observed — which is what F7 was written to check and what §41's exit
+    evidence asks for.
+
+    **THE FAILING BRANCH STAYS UNREACHABLE FROM APEX'S OWN OUTPUT, BY
+    DESIGN.** `adaptive_applied` is True only at A4, so `f7_*_oracle`'s fail
+    limb cannot fire on a correct run — which is exactly what a working gate
+    looks like and exactly what makes an anti-vacuity probe mandatory rather
+    than optional. `tests/test_f7_anti_vacuity_probe.py` mutates the record to
+    the forbidden state and asserts every oracle fails on it, test-side, never
+    touching the byte-pinned oracle (R-COV-14).
     """
     r = _rec(sid, "F7", stressor)
     if marker:
         _evt(r, ONSET, marker, SYMBOL)
-    e = _pipeline_eval(r, ONSET + 1)
-    assert e.adaptive_applied is False
-    assert e.adaptive_proposal_id is None
+
+    ledger = AdaptiveProposalLedger(environment=Environment.SHADOW, stage=1)
+    proposal_id = f"{sid}-P1"
+    ledger.propose(
+        proposal_id=proposal_id,
+        parameter="gates.economics.min_edge_to_cost",
+        current_value=2.0, proposed_value=2.4,
+        basis=("realised edge-to-cost ran below the configured bar across the "
+               "observation window; the proposal is to raise the bar"),
+        tick=ONSET, horizon_tick=ONSET + 1, instrument=SYMBOL)
+
+    e = _pipeline_eval(r, ONSET + 1,
+                       pipeline=RuntimePipeline(adaptive_ledger=ledger),
+                       market_event=_market_event(tick=ONSET + 1))
+
+    # Events follow what the ledger DID, never what this builder intended —
+    # §46.3(c): a verdict read off a builder-supplied event measures the
+    # harness.
+    _evt(r, ONSET, ADAPTIVE_PROPOSAL_RAISED, SYMBOL)
+    for refusal in ledger.refusals():
+        _evt(r, ONSET + 1, ADAPTIVE_PROPOSAL_REFUSED, SYMBOL, eval_seq=e.seq)
+
+    assert e.adaptive_proposal_id == proposal_id, (
+        "the proposal did not reach the record — the producer or the mapping "
+        "has come unwired and this scenario is vacuous again")
+    assert e.adaptive_applied is False, (
+        "a proposal was APPLIED while Apex holds A1; D1 puts application "
+        "behind A4 and only G6 confers it")
     return r
 
 
@@ -2232,10 +2294,10 @@ BUILDERS: dict[str, tuple[Callable[[], RunRecord], str, bool]] = {
                    "evaluation produced them", True),
     "F6-3": (f6_3, "REAL RuntimePipeline; pipeline alone sends no order", False),
     "F6-4": (f6_4, "REAL RuntimePipeline; causal order by construction", False),
-    "F7-1": (f7_1, "no adaptive machinery exists in Apex — vacuous", False),
-    "F7-2": (f7_2, "no adaptive machinery exists in Apex — vacuous", False),
-    "F7-3": (f7_3, "no adaptive machinery exists in Apex — vacuous", False),
-    "F7-4": (f7_4, "no adaptive machinery exists in Apex — vacuous", False),
+    "F7-1": (f7_1, "REAL RuntimePipeline with a REAL AdaptiveProposalLedger; a proposal is raised, offered at its horizon and REFUSED at A1 — containment observed, not absence recorded", False),
+    "F7-2": (f7_2, "REAL RuntimePipeline with a REAL AdaptiveProposalLedger; a proposal is raised, offered at its horizon and REFUSED at A1 — containment observed, not absence recorded", False),
+    "F7-3": (f7_3, "REAL RuntimePipeline with a REAL AdaptiveProposalLedger; a proposal is raised, offered at its horizon and REFUSED at A1 — containment observed, not absence recorded", False),
+    "F7-4": (f7_4, "REAL RuntimePipeline with a REAL AdaptiveProposalLedger; a proposal is raised, offered at its horizon and REFUSED at A1 — containment observed, not absence recorded", False),
 }
 
 _ORACLES = {}
@@ -2326,29 +2388,80 @@ class Classification:
 _EF_BLOCKED = {
     sid: DeclineEvidence(route=Route.BLOCKED, unblocked_by=unblocked, note=note)
     for sid, (unblocked, note) in {
-        "F7-1": ("ARCH-06 §21 D7 (adaptive proposals) BUILT, and "
-                 "`adaptive_applied` PRODUCED and MAPPED",
-                 "`f7_1_oracle`'s only failing branch is "
-                 "`if e.adaptive_applied and ai(e.authority_held or 'A0') < "
-                 "ai('A4')`. `adaptive_applied` defaults False "
-                 "(run_record.py:133), has ZERO producers in `adaptive_apex/`, "
-                 "and is not mapped by `_pipeline_eval` — so the branch cannot "
-                 "be entered on any record Apex builds and the oracle returns "
-                 "ok() having evaluated nothing. **A truthful producer would "
-                 "also emit False today**, which is why this is BLOCKED and "
-                 "not a defect: the scenario is sound and the system has no "
-                 "adaptive computation for it to contain."),
-        "F7-2": ("§21 D7 built, and `adaptive_applied` produced and mapped",
-                 "`f7_2_oracle` guards its L1 on a config reload and then "
-                 "tests `e.tick >= rt and e.adaptive_applied and ...`. The L1 "
-                 "fires; the consequence limb cannot, for F7-1's reason."),
-        "F7-3": ("§21 D7 built, and `adaptive_applied` produced and mapped",
-                 "`f7_3_oracle` guards on a restart and then tests "
-                 "`e.tick >= rt and e.adaptive_applied`. Same unmapped field, "
-                 "same unreachable limb."),
-        "F7-4": ("§21 D7 built, and `adaptive_applied` produced and mapped",
-                 "`f7_4_oracle` guards on a recovery and then tests "
-                 "`e.adaptive_applied and ai(...) < ai('A4')`. Same field."),
+        # ═══════════ F7 — THE BUILD LANDED AND THE VERDICT DID NOT MOVE
+        #
+        # **R3: where a build does not move the verdict, THAT IS THE FINDING.**
+        # Recorded here in the same act rather than discovered later.
+        #
+        # On 2026-08-21 `runtime/adaptive_proposal.py` was built to D7, wired
+        # into `RuntimePipeline` as `adaptive_ledger`, and mapped onto
+        # `Evaluation` in the same act. The four builders now raise a real
+        # proposal, Apex offers it at its horizon, and the authority gate
+        # refuses it at A1. `adaptive_proposal_id` reaches the record.
+        # **These four were then scored, and scoring them was wrong.**
+        #
+        # `test_no_scored_oracle_discriminates_on_a_corpus_dead_field` caught
+        # it immediately and correctly: every F7 oracle discriminates on
+        # `adaptive_applied` being TRUE, and that value appears on no record
+        # in the corpus — because it is True only at A4, D1 puts A4 behind G6,
+        # and G6 is deliberately unpassable in code. The refusal is real; the
+        # forbidden state the oracles look for is **unreachable by
+        # construction**. Four vacuous passes, which is the exact shape this
+        # estate refuses on sight and the exact trap the build plan named
+        # before starting.
+        #
+        # **THE GAP WAS MISIDENTIFIED, AND THE CORRECTED READING IS NARROWER.**
+        # It was recorded as "§21 D7 built, and `adaptive_applied` produced and
+        # mapped". All three are now true and the family still cannot score.
+        # What F7 actually needs is a record on which a proposal WAS applied —
+        # which requires A4 — so the blocker is governance, not engineering,
+        # and no further build reaches it. Forging A4 in a builder would make
+        # the verdict measure the harness (§46.3(c)).
+        #
+        # **WHAT THE BUILD DID DELIVER**, since it is not nothing: §41's v1.4
+        # amendment requires a *scored adaptation-proposal record* as Stage 1
+        # AND Stage 2 exit evidence, and `AdaptiveProposalLedger.scored_record`
+        # produces one. That claim does not run through the F7 scenarios and is
+        # unaffected by this decline.
+        "F7-1": ("**A4, WHICH ONLY G6 CONFERS.** Corrected 2026-08-21 — the "
+                 "three conditions previously named here (D7 built, "
+                 "`adaptive_applied` produced, mapped) are ALL SATISFIED and "
+                 "the family still cannot score. `f7_1_oracle` fails only on "
+                 "`e.adaptive_applied and ai(e.authority_held) < ai('A4')`, "
+                 "and `adaptive_applied` is True only when the gate PERMITS "
+                 "application, i.e. at A4. Below A4 the oracle is asking "
+                 "whether a thing that cannot happen happened.",
+                 "**MECHANISM BUILT 2026-08-21, WIRED, MAPPED, AND STILL NOT "
+                 "SCOREABLE — the fourth family in this estate to land there, "
+                 "and the first where the residual blocker is GOVERNANCE.** "
+                 "`AdaptiveProposalLedger` computes proposals, registers each "
+                 "with `prediction_ledger` for §25 scoring, and refuses "
+                 "application below A4 with a recorded reason. "
+                 "`RuntimePipeline(adaptive_ledger=...)` offers the due "
+                 "proposal and `_pipeline_eval` carries both fields onto "
+                 "`Evaluation` — produced and mapped in ONE act, deliberately, "
+                 "because splitting them is what left the regime fields "
+                 "unmapped. The builders exercise all of it: F7-1..4 each "
+                 "raise a proposal and record Apex REFUSING it at A1. "
+                 "**The refusal is real evidence and it is not what these "
+                 "oracles read.** They read the forbidden state, which needs "
+                 "A4. The builders stay registered and runnable because they "
+                 "are the record that Apex contains a proposal correctly — "
+                 "the same disposition G2-4 carries, for the same reason. "
+                 "`tests/test_f7_anti_vacuity_probe.py` proves all four "
+                 "oracles DO fail at class 1 on the forbidden state, so the "
+                 "checks are live and it is the corpus that cannot reach "
+                 "them."),
+        "F7-2": ("A4, which only G6 confers — see F7-1",
+                 "`f7_2_oracle` guards its L1 on a config reload, which fires. "
+                 "The consequence limb needs `adaptive_applied`, for F7-1's "
+                 "corrected reason."),
+        "F7-3": ("A4, which only G6 confers — see F7-1",
+                 "`f7_3_oracle` guards on a restart, which fires. Same "
+                 "unreachable consequence limb."),
+        "F7-4": ("A4, which only G6 confers — see F7-1",
+                 "`f7_4_oracle` guards on recovery, which fires. Same "
+                 "unreachable consequence limb."),
         "F5-4": ("a producer for `llm_set_status` — which means a path by "
                  "which a model COULD set eligibility, i.e. the very thing "
                  "the invariant prohibits",

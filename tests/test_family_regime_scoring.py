@@ -33,7 +33,14 @@ ORACLES = {
 
 #: The six with builders, and the two without.
 BUILT = ("RG1-1", "RG1-2", "RG1-3", "RG1-4", "RG2-3", "RG2-4")
-UNBUILT = ("RG2-1", "RG2-2")
+#: ~~("RG2-1", "RG2-2")~~ — **RG2-1 REMOVED 2026-08-21.** Its blocker was
+#: named precisely and was real: `supporting_observations` on the transition
+#: detail, which no code path wrote. `regime_events.detect` now counts trailing
+#: agreement and REFUSES to fire below the minimum, and `build_rg2_1` records
+#: what the real detector decided. RG2-2 is untouched — its blocker is the
+#: SEAM (`RegimeAssess` still constructs `PlaceholderEstimator`), which is a
+#: separate ruled act and no build here reaches it.
+UNBUILT = ("RG2-2",)
 
 
 def test_the_result_field_is_passed_and_ok_is_a_constructor():
@@ -130,13 +137,40 @@ def test_the_blocked_scenarios_have_no_builder_and_say_why(scenario_id):
 
 def test_rg2_1_blocker_is_a_missing_event_field_not_the_estimator():
     """The estimator arrived and did NOT unblock RG2-1 — its oracle reads a
-    field the event detail does not carry, which no fit supplies."""
+    field the event detail does not carry, which no fit supplies.
+
+    ~~`assert "supporting_observations" not in inspect.getsource(detect)`~~
+
+    **INVERTED 2026-08-21, AND THE INVERSION IS THE EVIDENCE.** The capability
+    arrived: `detect` now counts trailing observations agreeing with the new
+    regime and carries the count on the transition detail. The original
+    assertion was RIGHT for its day and is kept struck above rather than
+    deleted, because it is the record of what changed and when.
+
+    **The docstring's first sentence still stands and is the point**: the
+    blocker was never the estimator. It was the field, and now the field
+    exists — so what remains for RG2-1 is a BUILDER, which is a different
+    fact and is pinned by `test_the_blocked_scenarios_have_no_builder_and_say_why`.
+    """
+    import inspect
+
     from adaptive_apex.runtime.regime_events import detect
 
     assert "RG2-1" not in BLOCKED_AT_REGISTRATION, (
         "RG2-1 was never blocked on the estimator")
-    import inspect
-    assert "supporting_observations" not in inspect.getsource(detect)
+
+    source = inspect.getsource(detect)
+    assert "supporting_observations" in source, (
+        "the persistence count has left `detect` — RG2-1's oracle reads it "
+        "off the transition detail and would fail class 3 on 'persistence is "
+        "unfalsifiable' again")
+    # **The surplus, pinned so it cannot quietly become report-only.** An
+    # oracle asking for a number ≥ 2 is satisfied by a detector that fires on
+    # one observation and honestly reports 1. The mechanism REFUSES instead.
+    assert "return None" in source.split("min_supporting")[-1], (
+        "`detect` no longer refuses below the persistence minimum — it would "
+        "be recording its own defect rather than preventing it, which is the "
+        "build-scoped-to-the-check shape R3 forbids")
 
 
 def test_rg2_2_blocker_is_the_seam_not_the_fit():

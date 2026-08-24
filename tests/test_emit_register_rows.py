@@ -12,7 +12,19 @@ import json
 
 import pytest
 
+from adaptive_apex.runtime.parameter_store import (
+    CROSS_ASSET_ESTIMATOR_INPUTS_UNBLOCKER as CROSS_ASSET,
+)
+from adaptive_apex.runtime.spread_monitor import (
+    ORDER_BOOK_UNBLOCKER as ORDER_BOOK,
+)
+from adaptive_apex.runtime.universe_applicability import (
+    not_applicable_at_current_scope,
+)
+from adaptive_apex.scenarios.apex_harness_m11 import classify, scenario_ids
 from adaptive_apex.scenarios.decline_evidence import DeclineEvidence, Route
+
+REGISTER_GATED = frozenset(not_applicable_at_current_scope())
 from scripts.emit_register_rows import (
     OWNER_BY_ROUTE,
     OwnerOverrideRefused,
@@ -155,11 +167,26 @@ def test_an_open_row_does_suppress():
 def test_without_suppression_the_same_six_would_all_be_raised():
     """The negative control. If this ever returns fewer than six, the test
     above stops proving anything — it would be passing because nothing was
-    raisable, not because suppression worked."""
+    raisable, not because suppression worked.
+
+    **6 -> 10 on 2026-08-21.** C1-4, C4-1, C4-2 and C4-3 were routed
+    SCENARIO_DEFECT that day, recording a retirement R-CER-1 had ruled on
+    2026-08-13 and which the harness had never carried — it lived only in a
+    test docstring, and for C1-4 alone, understating the ruling by three.
+
+    **The claim this control makes is a FLOOR, not a count**, and it is
+    re-expressed as one so that recording an existing ruling never again
+    reddens a test that does not care about the number. A rise is fine and
+    expected as more retirements are recorded; a FALL is what would hollow
+    out the suppression test above.
+    """
     result = build_candidates(_ARTIFACT, _ARTIFACT, [])
     defects = [c for c in result["candidates"]
                if c["route"] == Route.SCENARIO_DEFECT.value]
-    assert len(defects) == 6
+    assert len(defects) >= 6, (
+        f"only {len(defects)} defect rows are raisable, below the six this "
+        "control needs. The suppression test above would now pass because "
+        "nothing was raisable rather than because suppression worked.")
     assert not result["suppressed"]
 
 
@@ -188,11 +215,32 @@ def test_case_3_emits_the_m8_register_as_one_grouped_row():
     disagrees with what the route derives — which is the whole point of the
     override and the reason it is spelled out here rather than inherited.
     """
+    from adaptive_apex.runtime.universe_applicability import (
+        not_applicable_at_current_scope)
+
     result = build_candidates(_ARTIFACT, _ARTIFACT, [])
+    # **SELECTOR TIGHTENED 2026-08-20, ASSERTION UNCHANGED.** ~~`if c["route"]
+    # == Route.BLOCKED.value`~~ was unambiguous while this was the only BLOCKED
+    # row. It no longer is: case 5 raises the data-source-blocked scenarios
+    # individually, also under BLOCKED. The claim being made — the M8 TEN are
+    # ONE grouped row — is untouched; what changed is that identifying that row
+    # now has to say which row it means. Selected by the register that owns the
+    # set, consulted rather than copied, exactly as case 3 itself selects.
+    register_gated = set(not_applicable_at_current_scope())
     m8 = [c for c in result["candidates"]
-          if c["route"] == Route.BLOCKED.value]
-    assert len(m8) == 1, "the ten must be one row, not ten"
-    assert len(m8[0]["scenario_ids"]) == 10
+          if c["route"] == Route.BLOCKED.value
+          and set(c["scenario_ids"]) == register_gated]
+    assert len(m8) == 1, "the register-gated set must be one row, not many"
+    # ~~10~~ **2 from 2026-08-20.** Eight were scored on
+    # `runtime/universe_state.py` and left the set. The GROUPING claim this
+    # test makes is unaffected by the size — one row for whatever the
+    # register declines — which is why the selector was already written to
+    # consult `not_applicable_at_current_scope()` rather than a literal list.
+    # That tightening was made the same morning for an unrelated reason and
+    # is what let the set shrink by eight without this test needing to be
+    # told which eight.
+    # ~~2~~ -> 1. 2026-08-21: B2-2 left this register when `runtime/liquidity_profile.py` supplied the per-name liquid/thin split its entry named as missing. G4-3 alone remains, blocked on #54. R-COV-16 exempts a FALL from the trigger, not from the record.
+    assert len(m8[0]["scenario_ids"]) == 1
     assert m8[0]["owner"] == "Architecture"
     assert m8[0]["owner"] != OWNER_BY_ROUTE[Route.BLOCKED], (
         "the override no longer disagrees with the derivation — either "
@@ -241,13 +289,303 @@ def test_a_redundant_owner_override_is_refused():
                 owner="Architecture")["owner"] == "Architecture"
 
 
-def test_case_4_does_not_fire_while_the_mechanism_is_still_absent():
-    """C3's four scenarios name a symbol that does not resolve, so no build
-    landed and there is nothing to raise. They appear in the silent count."""
+def test_silence_means_nothing_to_raise_and_an_unblocker_means_a_row():
+    """**RE-PINNED AS AN INVARIANT 2026-08-20, ruled by Hussain.**
+
+    ~~`test_case_4_does_not_fire_while_the_mechanism_is_still_absent`: "C3's
+    four scenarios name a symbol that does not resolve... They appear in the
+    silent count" — `assert len(result["silent"]) == 4`.~~
+
+    **THAT LITERAL WAS NOT STALE — IT CAUGHT A REAL CHANGE, AND WAS LEFT RED ON
+    PURPOSE FOR A TURN.** When C3-2/3/4 moved to BLOCKED on 2026-08-19 they left
+    case 4's `R3_MECHANISM_ABSENT` walk, and the count fell 4 → 1. The question
+    it raised — should three BLOCKED scenarios be raised as register rows? — was
+    a question, not a pin, and it was ruled separately. It is answered now, so
+    the check is re-pinned to the RULE rather than to the number.
+
+    **THE INVARIANT.** A declined scenario the mechanism examines is *silent*
+    when there is nothing to raise, and *raised* when it carries an unblocking
+    condition. Stated that way, a future reclassification moves it without a
+    hand edit — which the `== 4` could not do.
+
+    **R3's position, stated rather than assumed.** This check moves in the act
+    that changes what it measures. That is normally forbidden. It is permitted
+    here because the change to what it measures is the RULED SUBJECT of the
+    act, not an accommodation of a build: the operator ruled that the three are
+    raised, and a check asserting they are silent would then be asserting
+    something the ruling made false.
+    """
     result = build_candidates(_ARTIFACT, _ARTIFACT, [])
+    raised = {sid for c in result["candidates"] for sid in c["scenario_ids"]}
+    silent = {entry.split(":")[0] for entry in result["silent"]}
+
+    assert not raised & silent, "a scenario cannot be both raised and silent"
+
+    # Nothing R3_MECHANISM_ABSENT is raised, because no such build has landed —
+    # the half of the original assertion that was always true and stays true.
     assert not [c for c in result["candidates"]
                 if c["route"] == Route.R3_MECHANISM_ABSENT.value]
-    assert len(result["silent"]) == 4
+
+    # THE RULE, in both directions.
+    for sid in silent:
+        assert classify(sid).evidence.unblocked_by is None, (
+            f"{sid} is silent while carrying an unblocking condition — it has "
+            "something to raise and the mechanism is not raising it")
+    for sid in raised - {s for c in result["candidates"]
+                         for s in c["scenario_ids"] if len(c["scenario_ids"]) > 1}:
+        evidence = classify(sid).evidence
+        if evidence.route is Route.BLOCKED:
+            assert evidence.unblocked_by, (
+                f"{sid} is raised as BLOCKED with no unblocking condition — "
+                "the row states no way to retire it")
+
+
+def test_c3_1_is_still_silent_and_still_names_its_absent_symbol():
+    """~~**THE DISCRIMINATING CASE.** The act raises three of four. A change
+    that raised everything would satisfy every assertion above and would be
+    wrong.~~
+
+    **NOW FOUR OF FOUR, AND THIS TEST PREDICTED ITS OWN CHANGE.** Its final
+    assertion carried the message *"C3-1 now carries an unblocker, so the
+    invariant above requires it to be raised — a finding, not a test to
+    update."* On 2026-08-21 `runtime/liquidity_regime.py` was built, C3-1
+    moved to BLOCKED with an unblocker, and the tripwire fired exactly as
+    written. **The instruction it left was followed rather than overridden:**
+    the invariant is that a scenario carrying an unblocker is RAISED, and
+    C3-1 now satisfies it.
+
+    **BUT NOT RAISED — AND THAT IS A SECOND FINDING, MEASURED HERE RATHER
+    THAN ASSUMED.** An invariant of "raised if and only if it carries an
+    unblocker" was written first and FAILED: this emitter raises BLOCKED rows
+    only where the unblocker is one of the two DATA-SOURCE anchors, held by
+    identity. That selector is deliberate — case 5's own comment refuses
+    "routing on BLOCKED alone" because it would sweep in declines blocked on
+    engineering work. C3-1 is now blocked on #54, which is engineering.
+
+    **So C3-1 moved OUT of `silent` and did not arrive in `raised`.** It
+    joined the group this module already documents: *"45 of the 62 declined
+    scenarios carrying evidence are neither raised nor silent."* That group
+    grew by one on 2026-08-21, and the growth is asserted below rather than
+    left to be rediscovered — an invisible scenario is worse than either a
+    raised or a silent one, which is case 5's own finding.
+    """
+    result = build_candidates(_ARTIFACT, _ARTIFACT, [])
+    silent = {entry.split(":")[0] for entry in result["silent"]}
+    raised = {sid for c in result["candidates"] for sid in c["scenario_ids"]}
+
+    # ~~The three blocked on DATA are raised.~~ **ONE, from 2026-08-21.**
+    # C3-2 and C3-4 were SCORED under R-COV-18 when their order-book condition
+    # was met, so they raise nothing: the register carries open questions, and
+    # an answered one emitted as a row would ask the architecture to rule on
+    # something already settled.
+    assert "C3-3" in raised, "C3-3 is blocked on data and was not raised"
+    for sid in ("C3-2", "C3-4"):
+        assert sid not in raised, (
+            f"{sid} is scored under R-COV-18 and must raise no row")
+
+    # C3-1 is blocked on ENGINEERING and is therefore invisible to this
+    # emitter. Asserted explicitly so the gap is countable.
+    assert "C3-1" not in silent, "C3-1 is no longer mechanism-absent"
+    assert "C3-1" not in raised, (
+        "C3-1 is now raised — case 5's selector has widened beyond the two "
+        "data-source anchors, which is a change to what this report claims "
+        "to cover and needs its own reading")
+
+    evidence = classify("C3-1").evidence
+    assert evidence.route is Route.BLOCKED
+    assert evidence.absent_symbol is None
+    assert "#54" in evidence.unblocked_by
+
+
+#: ~~C3-2 and C3-4~~ removed 2026-08-21: SCORED under R-COV-18, so they
+#: raise no row at all. A discharged condition emits nothing, which is the
+#: point — the register carries open questions, not answered ones. C3-3 is
+#: the only C3 member still raised.
+@pytest.mark.parametrize("sid,anchor", [("C3-3", "cross_asset")])
+def test_each_raised_c3_row_names_its_own_unblocker_by_identity(sid, anchor):
+    """**Consulted, never copied.** The row carries the OBJECT the owning
+    module holds, so a pasted wording fails even though it would compare
+    equal."""
+    from adaptive_apex.runtime.parameter_store import (
+        CROSS_ASSET_ESTIMATOR_INPUTS_UNBLOCKER)
+    from adaptive_apex.runtime.spread_monitor import ORDER_BOOK_UNBLOCKER
+
+    result = build_candidates(_ARTIFACT, _ARTIFACT, [])
+    row = next(c for c in result["candidates"] if c["scenario_ids"] == [sid])
+
+    expected = (ORDER_BOOK_UNBLOCKER if anchor == "order_book"
+                else CROSS_ASSET_ESTIMATOR_INPUTS_UNBLOCKER)
+    assert row["unblocked_by"] is expected
+    # And the rendered body states it, so a human reading the register row can
+    # see the condition without opening the code.
+    assert expected in row["body"]
+
+
+#: ~~C3-2 and C3-4~~ removed 2026-08-21: SCORED under R-COV-18, so they
+#: raise no row at all. A discharged condition emits nothing, which is the
+#: point — the register carries open questions, not answered ones. C3-3 is
+#: the only C3 member still raised.
+@pytest.mark.parametrize("sid", ["C3-3"])
+def test_each_raised_c3_row_carries_an_EXPLICIT_architecture_owner(sid):
+    """**ASSERTED AGAINST THE DERIVATION, NOT WITH IT** — the discipline
+    `test_case_3_emits_the_m8_register_as_one_grouped_row` already applies to
+    the M8 row, for the same reason.
+
+    Ruled 2026-08-20: BLOCKED derives Engineering, and Engineering can act on
+    neither of these conditions. An order-book feed is a procurement decision;
+    a non-crypto estimator input is a governance one. `_row`'s own docstring
+    names the hazard the override exists to prevent — deriving the owner
+    *"would have silently transferred ten scenarios to a team with no means to
+    act on them."*
+
+    The second assertion is what makes this test load-bearing rather than
+    decorative: if `OWNER_BY_ROUTE[BLOCKED]` ever became Architecture, the
+    override would stop disagreeing with the derivation, the mechanism would
+    start REFUSING it as redundant, and this check must be the thing that says
+    so rather than the row quietly inheriting a value nobody chose.
+    """
+    result = build_candidates(_ARTIFACT, _ARTIFACT, [])
+    row = next(c for c in result["candidates"] if c["scenario_ids"] == [sid])
+
+    assert row["owner"] == "Architecture"
+    assert row["owner"] != OWNER_BY_ROUTE[Route.BLOCKED], (
+        "the override no longer disagrees with the derivation — either "
+        "OWNER_BY_ROUTE changed or the override was dropped, and the ruling's "
+        "point (Engineering cannot buy a feed) has been lost")
+
+
+def test_without_the_override_the_c3_rows_would_read_engineering():
+    """**THE CONTROL PROVING THE OVERRIDE IS LOAD-BEARING.**
+
+    Constructed rather than argued: the same route, the same evidence, no
+    `owner` argument — and the row reads Engineering. A future reader can see
+    from this that dropping the override does not leave the value unchanged,
+    it hands three scenarios to a team that cannot act on them.
+    """
+    evidence = classify("C3-3").evidence
+    derived = _row(Route.BLOCKED, ["C3-3"], evidence, "why")
+    assert derived["owner"] == "Engineering"
+    assert derived["owner"] == OWNER_BY_ROUTE[Route.BLOCKED]
+
+    overridden = _row(Route.BLOCKED, ["C3-3"], evidence, "why",
+                      owner="Architecture")
+    assert overridden["owner"] == "Architecture"
+    assert overridden["owner"] != derived["owner"], (
+        "the override changes nothing — it is decorative")
+
+
+def test_the_override_refusal_fires_on_a_redundant_one():
+    """**Confirmed, not assumed.** The mechanism refuses an override that
+    agrees with the derivation, so the C3 rows only got theirs because it
+    genuinely disagrees. Both directions are exercised: the redundant one
+    raises, the non-redundant one is accepted."""
+    evidence = classify("C3-3").evidence
+
+    with pytest.raises(OwnerOverrideRefused):
+        _row(Route.BLOCKED, ["C3-3"], evidence, "why",
+             owner=OWNER_BY_ROUTE[Route.BLOCKED])
+
+    assert _row(Route.BLOCKED, ["C3-3"], evidence, "why",
+                owner="Architecture")["owner"] == "Architecture"
+
+
+def test_the_m8_row_was_not_touched():
+    """Its override already stood. This act adds three rows beside it and
+    changes nothing about it."""
+    result = build_candidates(_ARTIFACT, _ARTIFACT, [])
+    m8 = next(c for c in result["candidates"]
+              if set(c["scenario_ids"]) == REGISTER_GATED)
+    assert m8["owner"] == "Architecture"
+    # ~~10~~ 2 from 2026-08-20; see case 3 above. The OWNER is what this test
+    # guards and it is unmoved: the row still says Architecture against a
+    # route that derives Engineering.
+    # ~~2~~ -> 1. 2026-08-21: B2-2 left this register when `runtime/liquidity_profile.py` supplied the per-name liquid/thin split its entry named as missing. G4-3 alone remains, blocked on #54. R-COV-16 exempts a FALL from the trigger, not from the record.
+    assert len(m8["scenario_ids"]) == 1
+    assert m8["unblocked_by"] is None, (
+        "the M8 row carries evidence now — it passed `ev=None` deliberately, "
+        "writing its condition into its own prose")
+
+
+def test_c3_2s_row_states_its_known_defect_and_c3_4s_does_not():
+    """The rows differ where the scenarios differ. A row set that said the same
+    thing about all three would be describing the family, not the members."""
+    result = build_candidates(_ARTIFACT, _ARTIFACT, [])
+    rows = {c["scenario_ids"][0]: c for c in result["candidates"]
+            if len(c["scenario_ids"]) == 1}
+
+    # ~~C3-2's row states its KnownDefect and C3-4's does not.~~
+    # **RE-EXPRESSED 2026-08-21.** Both were scored under R-COV-18 and neither
+    # raises a row now, so there is no row to carry the statement. **The
+    # KnownDefect itself is NOT discharged** — R-COV-18 scored two scenarios
+    # and repaired no defect — so what is pinned is that it still exists and
+    # still names its limb, at its own home rather than in a register row it
+    # no longer has.
+    assert "C3-2" not in rows and "C3-4" not in rows, (
+        "a scored scenario is raising a register row")
+    assert "KnownDefect" not in rows["C3-3"]["body"]
+
+    from adaptive_apex.scenarios.register_ceremony import C3_2_KNOWN_DEFECT
+    assert "order_size_gbp > cap" in str(C3_2_KNOWN_DEFECT), (
+        "the known defect no longer names the limb it is about — scoring the "
+        "scenario must not have quietly retired it")
+
+
+def test_the_selector_cannot_sweep_in_an_engineering_blocked_scenario():
+    """**THE FIRING CONTROL FOR THE SELECTOR.** Case 3 documents the mistake of
+    routing on BLOCKED alone; case 5 must not repeat it. Seven declines are
+    BLOCKED on engineering work and none may appear."""
+    result = build_candidates(_ARTIFACT, _ARTIFACT, [])
+    raised = {sid for c in result["candidates"] for sid in c["scenario_ids"]}
+
+    engineering_blocked = [
+        sid for sid in scenario_ids()
+        if (ev := classify(sid).evidence) is not None
+        and ev.route is Route.BLOCKED
+        and ev.unblocked_by not in (ORDER_BOOK, CROSS_ASSET)
+        and sid not in REGISTER_GATED]
+    assert len(engineering_blocked) >= 5, (
+        f"only {len(engineering_blocked)} engineering-blocked declines — this "
+        "control is measuring a near-empty collection and proves little")
+    assert not set(engineering_blocked) & raised
+
+
+def test_the_identity_selector_FIRES_on_a_pasted_unblocker():
+    """**CONSTRUCTED FAILING CASE.** A scenario BLOCKED with an equal-but-copied
+    unblocker must NOT be selected — that is what `is` buys over `==`, and
+    without this the selector could be equality in disguise.
+
+    `_a_copy_of` is imported from `test_c3_reclassification.py` rather than
+    rewritten: `text[:]` and `"".join([text])` both return the original in
+    CPython, so a naive copy would test interning rather than the harness, and
+    two implementations of that subtlety would be one too many.
+    """
+    from tests.test_c3_reclassification import _a_copy_of
+
+    pasted = _a_copy_of(ORDER_BOOK)
+    assert pasted == ORDER_BOOK and pasted is not ORDER_BOOK
+
+    selected_by_identity = any(pasted is u for u in (ORDER_BOOK, CROSS_ASSET))
+    selected_by_equality = any(pasted == u for u in (ORDER_BOOK, CROSS_ASSET))
+    assert selected_by_equality, "the paste is not faithful"
+    assert not selected_by_identity, (
+        "a pasted unblocker would be selected — the mechanism is comparing by "
+        "equality, and a drifting copy would be raised as if it were the "
+        "owning module's own condition")
+
+
+def test_a_blocked_scenario_with_no_unblocker_is_refused_by_the_invariant():
+    """**THE OTHER FIRING CASE.** The invariant says a raised BLOCKED row
+    states how to retire it. Constructed here because no such scenario exists
+    today, and asserting against the current three only would prove nothing.
+    """
+    from adaptive_apex.scenarios.decline_evidence import (
+        DeclineEvidence, DeclineEvidenceMisuse)
+
+    # The strongest form: the record refuses to represent one at all.
+    with pytest.raises(DeclineEvidenceMisuse):
+        DeclineEvidence(route=Route.BLOCKED)
+    with pytest.raises(DeclineEvidenceMisuse):
+        DeclineEvidence(route=Route.BLOCKED, unblocked_by="")
 
 
 def test_case_2_is_computed_from_the_repair_record_not_an_artifact_diff():

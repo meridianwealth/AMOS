@@ -76,6 +76,30 @@ class DelistedSecurity:
 
 
 @dataclass(frozen=True)
+class ListedInstrument:
+    """One tradeable instrument as the venue itself lists it.
+
+    The complement of `DelistedSecurity`: what is listed NOW, not what left.
+    Deliberately a thin mapping of the vendor's own row — `Code`, `Name`,
+    `Country`, `Exchange`, `Currency`, `Type`, `Isin` — because the moment
+    this type starts interpreting (deriving an asset class, guessing whether
+    two share classes are one fund) it becomes a second opinion about the
+    venue's own listing, which is the drift R-002 names.
+
+    `isin` is Optional because the vendor genuinely omits it on some rows;
+    None means "the venue did not state one", never "there isn't one".
+    """
+    symbol: str
+    name: str
+    country: str
+    exchange: str
+    currency: str
+    instrument_type: str
+    isin: Optional[str]
+    source_vendor: str
+
+
+@dataclass(frozen=True)
 class SymbolResolution:
     query: str
     resolved_symbol: Optional[str]

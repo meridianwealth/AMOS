@@ -10,3 +10,6 @@ secrets/
 # the scratch half of the job it used to do alone. Nothing here is evidence.
 # Convention follows `artifacts/paper_live/` in config/system.yaml. Item #45.
 artifacts/paper_test/
+
+# Excel lock files, created whenever the scorecard workbook is open
+~$*

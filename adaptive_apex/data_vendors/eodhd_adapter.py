@@ -25,6 +25,7 @@ from .base import (
     CanonicalBar,
     CorporateAction,
     DelistedSecurity,
+    ListedInstrument,
     MarketDataAdapter,
     SymbolResolution,
     VendorCapabilities,
@@ -300,6 +301,58 @@ class EodhdAdapter(MarketDataAdapter):
                     name=name,
                     delisted_date=_parse_date(delisted_date_raw, context),
                     last_price_date=_parse_date(last_price_date_raw, context),
+                    source_vendor=VENDOR_NAME,
+                )
+            )
+        return out
+
+    def fetch_listed_universe(self, exchange: Optional[str] = None
+                              ) -> list[ListedInstrument]:
+        """Every instrument the exchange currently lists — the whole list.
+
+        **No filtering happens here, and that is the point.** The catalogue
+        this feeds exists so that instrument selection is derived from stated
+        criteria rather than chosen, and a fetch that quietly dropped types or
+        applied a name filter would reintroduce the selection it exists to
+        remove. Filtering is the shortlist layer's job, where the criteria are
+        written down and checkable.
+
+        Same endpoint as `fetch_delisted_universe` without `delisted=1`, so
+        the two are complements over one vendor surface rather than two
+        independent mappings.
+        """
+        self._check_verification_gate()
+        context = "fetch_listed_universe"
+        payload = self._client.get(
+            f"{EODHD_BASE_URL}/exchange-symbol-list/{exchange or self._exchange_suffix}",
+            params={"api_token": self._api_key, "fmt": "json"},
+        )
+        if not isinstance(payload, list):
+            raise MalformedVendorResponseError(f"{context}: response not a list")
+
+        out = []
+        for row in payload:
+            code = _require(row, "Code", str, context)
+            # `Type` decides which screening route an instrument takes (§4's
+            # issuer ratios versus an inherited index methodology), so a row
+            # without one cannot be routed and must not be guessed at.
+            instrument_type = row.get("Type")
+            if not instrument_type:
+                raise MalformedVendorResponseError(
+                    f"{context}: {code!r} carries no Type — an instrument "
+                    "whose type is unknown cannot be routed to a screening "
+                    "method, and defaulting it would pick one silently"
+                )
+            isin = row.get("Isin") or None
+            out.append(
+                ListedInstrument(
+                    symbol=code,
+                    name=row.get("Name") or code,
+                    country=row.get("Country") or "",
+                    exchange=row.get("Exchange") or "",
+                    currency=row.get("Currency") or "",
+                    instrument_type=instrument_type,
+                    isin=isin,
                     source_vendor=VENDOR_NAME,
                 )
             )

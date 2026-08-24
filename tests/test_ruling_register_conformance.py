@@ -374,34 +374,104 @@ def _out_of_scope_count() -> int:
                if classify(s).kind == "NOT_APPLICABLE")
 
 
-def test_the_registration_decision_is_registered_and_not_yet_triggered():
-    """**R-COV-16's TRIGGER, EVALUATED.**
+#: The out-of-scope count as last RULED. ~~10~~ 2 from 2026-08-20.
+#:
+#: **THIS IS A CEILING, NOT A PIN.** Under R-COV-16 as ruled, the count may
+#: FALL freely — a fall means scenarios were scored on a built mechanism,
+#: which is the outcome the register exists to work toward. It may not RISE
+#: without a ruling, because a rise is a scenario leaving the scored
+#: population, which is the harm R-COV-16's basis names.
+#: ~~2~~ — **LOWERED 2 -> 1 on 2026-08-21, in the same act that scored B2-2**,
+#: which is what R-COV-16 requires of a FALL: it is exempt from the trigger,
+#: not from the record. B2-2 left the applicability register because
+#: `runtime/liquidity_profile.py` supplies the per-name liquid/thin split its
+#: entry named as the missing capability. G4-3 remains, blocked on #54.
+OUT_OF_SCOPE_CEILING = 1
 
-    Both figures are pinned and neither is a natural constant. A change to
-    either means the register-gated set has been redrawn, and redrawing it
-    without a ruling is how a scenario leaves the scored population unnoticed.
+
+def test_the_registration_decision_is_registered_and_not_yet_triggered():
+    """**R-COV-16's TRIGGER, EVALUATED.** ~~and not yet triggered~~ — it
+    TRIGGERED 2026-08-20 and was RULED the same day; the name is kept so the
+    change is visible rather than hidden behind a rename.
+
+    ~~Both figures are pinned and neither is a natural constant. A change to
+    either means the register-gated set has been redrawn.~~ **Half of that
+    survived the ruling.** The register size is still pinned symmetrically.
+    The out-of-scope count is now a CEILING: it fell 10 -> 2 when eight
+    scenarios were scored on `runtime/universe_state.py`, and R-COV-16 ruled
+    that leaving the register by being scored is not a redraw.
+
+    **The trigger was re-armed rather than discharged**, on the reasoning
+    recorded in the ruling's own basis: a tripwire armed symmetrically on a
+    quantity that should only fall fires on every honest harvest, and a check
+    that fires on good news is one somebody eventually re-pins without
+    reading it.
     """
     question = by_id("R-COV-16")
     assert question is not None
-    assert question.status is RulingStatus.PENDING_TRIGGER
+    assert question.status is RulingStatus.IN_FORCE, (
+        "R-COV-16 was ruled on 2026-08-20; a register still showing it "
+        "PENDING_TRIGGER has lost the ruling")
+    # The ruling is only meaningful if the re-armed condition is recorded
+    # with it — a discharged trigger and a re-armed one look identical from
+    # the status alone.
+    assert "ADDITION" in question.trigger_condition
 
-    assert _out_of_scope_count() == 10, (
-        f"the out-of-scope count is {_out_of_scope_count()}, not 10 — this "
-        "TRIGGERS R-COV-16: the register-gated set has been redrawn and the "
-        "registration decision needs ruling before the new set is relied on.")
+    assert _out_of_scope_count() <= OUT_OF_SCOPE_CEILING, (
+        f"the out-of-scope count is {_out_of_scope_count()}, ABOVE the ruled "
+        f"ceiling of {OUT_OF_SCOPE_CEILING} — a scenario has ENTERED the "
+        "applicability register. This TRIGGERS R-COV-16: an addition is a "
+        "redraw and needs ruling before the new set is relied on.")
+    # A FALL is exempt and must not silently leave the ceiling stale — the
+    # ceiling is lowered as part of the act that scores the scenarios, which
+    # is where the negative controls and the ledger entry are written too.
+    assert _out_of_scope_count() == OUT_OF_SCOPE_CEILING, (
+        f"the count has fallen to {_out_of_scope_count()} without "
+        "OUT_OF_SCOPE_CEILING being lowered to match. The fall is EXEMPT from"
+        "the trigger, not from the record: lower the ceiling in the same act "
+        "that scores the scenarios.")
 
     gate_tests = (LEDGER.parent / "tests" / "test_apex_gate.py").read_text(
         encoding="utf-8")
     assert "g.nominal_n == 180" in gate_tests, (
         "the §46.3 register size is no longer pinned at 180 — this TRIGGERS "
-        "R-COV-16 for the same reason.")
+        "R-COV-16, whose register-size limb is unchanged by the 2026-08-20 "
+        "ruling and remains symmetric.")
 
 
 def test_the_registration_trigger_would_fire_on_a_redrawn_register():
-    """**PROOF THE TRIGGER BITES.** Constructed, not applied."""
-    assert _out_of_scope_count() == 10
-    pretend = _out_of_scope_count() + 1
-    assert pretend != 10, "the comparison cannot distinguish a change"
+    """**PROOF THE TRIGGER BITES.** Constructed, not applied.
+
+    **REWRITTEN 2026-08-20, AND THE OLD VERSION IS WHY.** It read:
+
+        assert _out_of_scope_count() == 10
+        pretend = _out_of_scope_count() + 1
+        assert pretend != 10, "the comparison cannot distinguish a change"
+
+    That proves 11 != 10. It exercises no predicate belonging to the guard —
+    the guard's comparison is never called — so it would have stayed green
+    against any broken trigger. It is the same defect as the
+    `37 + 10 + 16 + 73 == 136` tautology found in
+    `test_scenario_results_m11.py` during this act: an assertion over
+    literals wearing the costume of a check.
+
+    This version calls the real predicate on constructed counts, in BOTH
+    directions, because the ruling made the two directions differ.
+    """
+    def triggers(count: int) -> bool:
+        """R-COV-16's ruled predicate, applied to a hypothetical count."""
+        return count > OUT_OF_SCOPE_CEILING
+
+    assert triggers(OUT_OF_SCOPE_CEILING + 1), (
+        "an ADDITION to the register does not trigger — the guard cannot see "
+        "the redraw it exists to catch")
+    assert not triggers(OUT_OF_SCOPE_CEILING - 1), (
+        "a FALL triggers, which R-COV-16 exempted on 2026-08-20; the guard "
+        "would fire on every honest harvest")
+    assert not triggers(OUT_OF_SCOPE_CEILING), "the ruled state triggers"
+    assert triggers(10), (
+        "the pre-ruling count of 10 does not trigger against today's ceiling "
+        "— the ceiling was not lowered when the eight were scored")
 
 
 def _gates_preceding_the_recorder() -> int:
