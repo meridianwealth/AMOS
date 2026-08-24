@@ -2746,3 +2746,80 @@ S251 — all at conviction 1.00, and **nine of the ten are blocked only on an
 instrument cell.**
 
 Suite 2,912 collected, 2,906 passed, 6 skipped.
+
+---
+
+## §40 — S210 KILLED on significance, not on direction. The first strategy with real statistical power.
+
+**Verdict: KILL on KC4.** Hansen SPA p=0.1453 against α=0.05 (R-KILL-4),
+pool of 6 configurations.
+
+**First strategy tested under the conviction-order ruling, and the first with
+a sample that can carry a verdict.** 261 index-addition events over 2011–2026,
+13–27 per year, against the 2-to-9 trades every earlier run rested on.
+
+### The index effect is there, in both directions
+
+| entry | exit | n | mean abnormal | hit rate | ret/maxDD |
+|---|---|---|---|---|---|
+| **T-5** | **T+0** | 261 | **+0.61%** | 54.4% | 6.81 |
+| T-5 | T+5 | 261 | +0.39% | 52.5% | 2.48 |
+| T+0 | T+5 | 261 | −0.33% | 47.5% | −0.78 |
+| T+0 | T+21 | 261 | −0.97% | 47.5% | −0.97 |
+| T+0 | T+63 | 261 | **−1.51%** | 47.5% | −0.99 |
+
+**Run-up into the effective date, reversal after — exactly the shape Shleifer
+(1986), Harris & Gurel (1986) and Chen, Noronha & Singal (2004) describe.**
+Both signs are right and the reversal corroborates the mechanism rather than
+merely mirroring it.
+
+**The pre-registered window was the best of the seven.** (−5, 0) was fixed
+before any of these numbers existed, on the literature's canonical
+announcement-to-effective trade. That it also topped the sweep is evidence the
+pre-registration was not fitted — the one thing that would have made this run
+worthless.
+
+### Why it dies anyway
+
+**Raw t = 1.57 on n=261, before any deflation.** Mean +0.613%, sd 6.298%. It
+is already below 1.96 unadjusted; SPA's correction for the seven-configuration
+search takes p to 0.1453. **This is not a marginal miss** — the effect is real
+in direction, small in magnitude, and not distinguishable from zero.
+
+Which is what the post-2000 literature predicts: the index effect decayed once
+it was widely known and front-run.
+
+### Two things done right that would each have faked a pass
+
+- **Returns are MARKET-ADJUSTED against the equal-weight POINT-IN-TIME
+  universe**, subtracted per event over identical calendar days. Raw returns
+  would have credited the strategy with whatever the market did while it
+  happened to be long — and 2011–2026 was a bull market.
+- **The benchmark is point-in-time, not today's roster.** A survivorship-biased
+  benchmark understates the market and flatters every event measured against
+  it. Using the biased series here would have inflated the abnormal return by
+  roughly the 0.36pp/day gap measured in §36.
+
+### Stated gap: measurability is not tradeability
+
+The added names are arbitrary S&P 500 constituents, and **Apex cannot
+Sharia-screen individual US equities** — the §4 ratio screen does not exist in
+this codebase; only §8's structural screen for crypto does. An edge measured
+here would not have been cleared to trade even had it been significant. The
+run records that rather than implying clearance.
+
+### What it needed, and what closed it
+
+S210's feasibility floor read *"Level 2, principally item 5 (PIT constituents
+— a real, named adapter capability gap)"*. **That gap closed 2026-08-24.**
+This is the first strategy the point-in-time work actually unblocked, and the
+first tested with no instrument ruling required — its cell is one of only two
+in the library where the SELECTION RULE itself is named.
+
+### Calibration state
+
+1 of 244 now counts toward the conviction calibration. **Selection bias
+unchanged and still severe:** tested mean conviction 0.963 against untested
+0.480. No coefficient reported, and none should be until 20 outcomes exist.
+
+Suite 2,912 collected, 2,906 passed, 6 skipped.

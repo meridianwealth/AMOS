@@ -107,9 +107,9 @@
    "test_rank": 11,
    "conviction": 1.0,
    "conviction_raw": 0.581,
-   "outcome": "NOT_TESTED",
-   "reason": "no ruled instrument cell",
-   "note": "",
+   "outcome": "KILL",
+   "reason": "",
+   "note": "KC4 FAIL: Hansen SPA p=0.1453 vs alpha=0.05 (R-KILL-4), pool=6. 261 index-addition events 2011-2026. Direction matches the literature - +0.61% mean abnormal T-5..T+0, -1.51% T+0..T+63 reversal - and the pre-registered window was the best of 7. But raw t=1.57 is already below 1.96 before deflation. Not marginal: not significant.",
    "known_at_registration": false
   },
   {

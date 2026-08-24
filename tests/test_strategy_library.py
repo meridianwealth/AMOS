@@ -163,8 +163,12 @@ def test_the_repo_and_the_library_disagree_about_what_has_been_tested():
     # 3 independent crisis episodes in 13.9 years against a floor of 5. The
     # queue growing on a decline matters as much as on a kill; a strategy
     # that could not be tested is a result the workbook needs.
+    # **S210 JOINED 2026-08-24** — the first strategy tested under the
+    # conviction-order ruling, and the first with a sample that can carry a
+    # verdict: 261 index-addition events against the 2-to-9 trades every
+    # earlier run rested on.
     assert set(gaps["awaiting_import"]) == {"S023", "S076", "S096", "MAF04",
-                                            "S207", "MAF05", "S054"}
+                                            "S207", "MAF05", "S054", "S210"}
     # **MAF05 IS IN THE QUEUE CARRYING A RETRACTION, NOT A RESULT.** Its
     # first run executed S096's rule and produced byte-identical numbers for
     # two different strategies; `MAF05-RETRACTION-2026-08-21` supersedes it
