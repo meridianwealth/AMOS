@@ -443,7 +443,7 @@ def run_one(strategy, rule, grid_name, recorded_on: str) -> dict:
         out = collector.to_output(
             walk_forward_steps=5, walk_forward_purge=5, walk_forward_embargo=5,
             kill_criteria_result={
-                "kc1_return_per_maxdd":
+                "kc1_ratio":
                     f"KC1 {'PASS' if (pk[2] and pk[2] >= KC1_MULTIPLE) else 'FAIL'}: "
                     f"portfolio return-per-maxDD {None if pk[0] is None else round(pk[0], 2)} "
                     f"vs equal-weight buy-and-hold {None if pk[1] is None else round(pk[1], 2)}"
@@ -451,8 +451,8 @@ def run_one(strategy, rule, grid_name, recorded_on: str) -> dict:
                     f"against the {KC1_MULTIPLE}x floor. Measured on the "
                     f"PORTFOLIO curve: an always-invested weighted strategy "
                     f"has no closed-trade ledger.",
-                "kc2_return_floor": "KC2 not evaluated: no trade ledger",
-                "kc3_episode_robustness":
+                "kc2_ratio": "KC2 not evaluated: no trade ledger",
+                "kc3_ratio":
                     "KC3 not evaluated: no closed-trade ledger to remove an "
                     "episode from",
             })
@@ -470,16 +470,16 @@ def run_one(strategy, rule, grid_name, recorded_on: str) -> dict:
     out = collector.to_output(
         walk_forward_steps=5, walk_forward_purge=5, walk_forward_embargo=5,
         kill_criteria_result={
-            "kc1_return_per_maxdd":
+            "kc1_ratio":
                 f"KC1 {'PASS' if primary.kc1_pass else 'FAIL'}: ratio "
                 f"{primary.kc1_ratio if primary.kc1_ratio is None else round(primary.kc1_ratio, 3)}"
                 f" vs {KC1_MULTIPLE}x floor, per-asset "
                 + ", ".join(f"{t}={None if k.kc1_ratio is None else round(k.kc1_ratio, 2)}"
                             for t, k in kc_rows),
-            "kc2_return_floor":
+            "kc2_ratio":
                 f"KC2 {'PASS' if primary.kc2_pass else 'FAIL'}: ratio "
                 f"{primary.kc2_ratio if primary.kc2_ratio is None else round(primary.kc2_ratio, 3)}",
-            "kc3_episode_robustness":
+            "kc3_ratio":
                 (f"KC3 {'PASS' if primary.kc3_pass else 'FAIL'}"
                  if primary.kc3_evaluated else
                  "KC3 not evaluated: no drawdown-avoidance episode found"),

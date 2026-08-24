@@ -2298,3 +2298,87 @@ Full measurement, stated gaps and rename drift:
 `artifacts/breadth_survivorship_measurement_2026-08-24.md`.
 Pinned by `tests/test_index_membership.py` (23 tests). Suite 2,879 collected,
 2,873 passed, 6 skipped.
+
+---
+
+## §35 — S023 KILLED. Zweig breadth thrust on ISUS fails KC1, KC2, KC3 and KC4 unanimously.
+
+**Verdict: KILL.** Every criterion that could be evaluated fails, and they
+fail in agreement.
+
+| criterion | result |
+|---|---|
+| KC1 return-per-maxDD | **FAIL 0.19×** — 2.20 vs buy-and-hold ISUS 11.57, floor 1.25× |
+| KC2 return floor | **FAIL** — ratio 0.209 over 6 closed trades |
+| KC3 episode robustness | **FAIL** — evaluated, does not survive |
+| KC4 Hansen SPA vs buy-and-hold | **FAIL** — p_consistent 1.0000 against α=0.05 (R-KILL-4) |
+| KC5 cross-asset | not evaluated — one instrument; KC5 needs three |
+| PBO | 7.7% (not overfit) |
+| edge decay | 65% of early edge gone · MATERIAL |
+
+**Not one configuration in the grid clears the floor.** hold63 0.65, hold126
+2.20 (the pre-registered candidate), hold189 2.09, hold252 4.76 — against a
+buy-and-hold comparator of 11.57. The best configuration in the sweep is still
+less than half the comparator, so this is not a parameterisation that was
+badly chosen; the rule loses to holding at every horizon tested.
+
+**Why it loses is not mysterious.** Ten thrusts fire after warmup, merging
+into 6 held positions. The rule is out of the market roughly two thirds of a
+window in which ISUS rose 267%. A long-only timing rule that sits out most of
+a bull market cannot beat holding on return-per-maxDD, and KC1 is exactly the
+question of whether timing beat holding.
+
+### What was and was not Zweig's
+
+R1 — BASIS: primary source cited, with one substitution and one construction,
+both named at the site.
+
+- **Zweig's:** the 10-day EMA, the 0.40 and 0.615 thresholds, the 10-day
+  travel window (*Winning on Wall Street*, 1986).
+- **Substituted, stated:** Zweig defines the indicator on **NYSE** breadth;
+  this measures **S&P 500** breadth, a narrower large-cap universe. The
+  thresholds were NOT re-fitted — re-fitting them on the data that scores the
+  result is the overfit the apparatus exists to deflate.
+- **Constructed, stated:** Zweig specifies **no exit**. He reported forward
+  returns at 6 and 12 months. The holding period is therefore a swept
+  parameter with 126 bars pre-registered as the candidate, and the exit rule
+  is this programme's, not his.
+
+**This kill is against the rule as specified.** A different exit — a trailing
+stop, a breadth-based exit, a regime overlay — is a different strategy and
+would need its own mechanism, its own pre-registration and its own run.
+
+### The survivorship correction did not save it and did not sink it
+
+S023 was the reason the breadth series was rebuilt: its `Feasibility 3` floor
+held it at Level 2 on exactly one blocker, *"PIT-derived breadth data,
+point_in_time_constituents not built"*. That gap closed 2026-08-24 (§34), and
+the correction moved the thrust count by nothing (14 vs 14 over the full
+series). **S023 was then killed on its own merits, over clean data.** Both
+halves matter: the strategy did not die of a data defect, and it was not
+rescued by removing one.
+
+### Two recording defects found and fixed in the course of it
+
+Both were in how the result was written down, not in the result. KC1, KC2 and
+KC3 are identical across every row.
+
+1. **KC1 never reached the permanent record — on ANY run this programme has
+   made.** `measurement_runner` reads `kc1_ratio`; both runner scripts passed
+   `kc1_return_per_maxdd`, which is its OUTPUT name. The verdict was dropped
+   silently and the record then read *"no kill_criteria result supplied for
+   this run"* — indistinguishable from a run that never computed it. Every
+   kill in this programme rests on KC1, and the machine-readable record of
+   those kills said the field was absent. S076, S096, MAF04 and S207 have been
+   re-run and now carry theirs.
+2. **KC4's benchmark defaulted to cash.** `spa_test` defaults
+   `benchmark_returns` to a zero series, so the first run reported KC4
+   p=0.0295 "superior" directly beneath KC1 FAIL at 0.19×. Both were true and
+   they answered different questions — the rule beats cash and loses to
+   holding ISUS. Re-scored against buy-and-hold: p=1.0000, FAIL.
+
+Superseded rows are retained and marked (`S023-SUPERSESSION-2026-08-24`);
+pinned by `tests/test_kill_criteria_reach_the_record.py` and
+`tests/test_strategy_library.py::test_s023s_two_superseded_rows_are_marked_as_superseded`.
+
+Suite 2,888 collected, 2,882 passed, 6 skipped.

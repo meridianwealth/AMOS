@@ -103,6 +103,17 @@ J_FLIP = 22
 P_ID = 0
 
 
+#: Words the record itself uses to open a cell that RULES a basket. Both are
+#: dispositions of the same governance act; `REVISED` marks one that
+#: supersedes an earlier ruling, which makes it stronger evidence, not weaker.
+#:
+#: **A CLOSED TUPLE, not a pattern.** The guard's whole job is that the
+#: universe comes from the record rather than the tester, and a loose match
+#: ("contains a name that looks like a ticker") would return it to the tester
+#: by the back door. `PARTIALLY` is excluded on purpose.
+RULED_DISPOSITIONS = ("RESOLVED", "REVISED")
+
+
 class StrategyLibraryUnavailable(Exception):
     """The workbook could not be read. NEVER a reason to fall back to a copy."""
 
@@ -147,12 +158,33 @@ class Strategy:
 
     @property
     def instruments_ruled(self) -> bool:
-        """Whether the instrument cell records a RESOLVED ruling.
+        """Whether the instrument cell records a ruling that names the basket.
 
         A strategy whose basket is unresolved cannot be tested against one:
         any universe chosen for it would be the tester's, not the record's.
+
+        **THE PREDICATE READS THE RECORD'S VOCABULARY, NOT ONE WORD OF IT.**
+        It matched only `RESOLVED` until 2026-08-24, and under-reported by
+        exactly one strategy: S023's cell opens *"REVISED (Hussain,
+        2026-07-31, S023/S054 traded-instrument revision — supersedes Section
+        E): traded instrument = ISUS ... conid 59731455, ISIN IE00B296QM64,
+        NOT SPUS. Basis: SPUS is structurally ineligible from this UK IBKR
+        account — a live order attempt confirmed it."*
+
+        That is a dated ruling by the governance authority naming ONE
+        instrument with its conid, its ISIN and its grounds — more specific
+        than most cells that say RESOLVED. The estate had already acted on
+        it: the 2026-08-10 S023 run recorded `ISUS_IBKR@v1` as its cost
+        model. **The disposition existed and the reader did not know the
+        word** (R2 — do not re-ask a settled question).
+
+        Widening this does not let a tester choose anything. The universe
+        still comes wholly from the cell; what changed is which dispositions
+        the reader recognises. `PARTIALLY` is deliberately NOT among them —
+        a partly-resolved basket is an unresolved one for this purpose.
         """
-        return str(self.instruments or "").strip().upper().startswith("RESOLVED")
+        return str(self.instruments or "").strip().upper().startswith(
+            RULED_DISPOSITIONS)
 
     @property
     def slotted(self) -> bool:

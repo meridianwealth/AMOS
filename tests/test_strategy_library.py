@@ -172,25 +172,37 @@ def test_the_repo_and_the_library_disagree_about_what_has_been_tested():
 
 
 def test_backtested_is_not_one_thing():
-    """**S023 IS IN-SAMPLE DESCRIPTION, NOT VALIDATED EVIDENCE**, and the
-    module says which rather than letting one word cover both.
+    """**"Backtested" covers several different states and the module says
+    which one**, rather than letting one word carry all of them.
+
+    *(Updated 2026-08-24. This test previously asserted S023 had NO deflated
+    statistic and was in-sample only — true of the 2026-08-10 backfilled row
+    it was written against, and superseded by real work: the 2026-08-24 run
+    over survivorship-free breadth reserves a holdout and computes PBO. The
+    assertions moved; the intent did not, and S023 is now a SHARPER example
+    of it than before — it carries a deflation statistic and still has no
+    out-of-sample split, which is exactly the distinction one word would
+    hide.)*
 
     `research/holdout.py` is explicit that it *"makes the reservation; it does
-    not build the walk-forward"*, and S023's script never calls it. So there
-    is no IS/OOS split, no trial count and no deflated statistic — exactly the
-    three `Post-test outcomes` columns that would record them.
+    not build the walk-forward"*. The reservation is now made, so a deflated
+    statistic exists — and the walk-forward still is not built, so the IS/OOS
+    split and the trial count do not.
     """
     e = sl.backtest_evidence("S023")
     assert e.has_repo_artifacts is True
     assert e.in_post_test_sheet is False
     # Read from the REPO record now, not from the workbook's empty sheet.
-    assert e.is_in_sample_only is True
+    assert e.is_in_sample_only is False
+    assert e.deflated_t_and_pbo is not None and "PBO" in e.deflated_t_and_pbo
+    # **STILL ABSENT, and that is the half of the point that did not move.**
+    # A reserved holdout is not a walk-forward, and a PBO figure is not an
+    # out-of-sample result.
     assert e.is_oos_split is None
     assert e.n_trials is None
-    assert e.deflated_t_and_pbo is None
     assert any("has not imported" in n for n in e.notes)
     # And the record STATES its gaps rather than leaving them inferred.
-    assert any("walk-forward" in n for n in e.notes)
+    assert any("NOT MEASURED" in n or "walk-forward" in n for n in e.notes)
 
 
 def test_the_n_trials_column_exists_and_is_the_k_kc4_needs():
@@ -310,13 +322,21 @@ def test_the_record_reads_no_clock():
         assert forbidden not in src, f"{forbidden} in a recorded artefact"
 
 
-def test_s023s_record_carries_its_measured_figures_and_its_absences():
-    """The row was backfilled from the ledger, and says so. What it MEASURED
-    is present; what it did NOT do is present as None rather than missing."""
+def test_s023s_backfilled_record_carries_its_measured_figures_and_its_absences():
+    """The 2026-08-10 row was backfilled from the ledger, and says so. What it
+    MEASURED is present; what it did NOT do is present as None rather than
+    missing.
+
+    *(Updated 2026-08-24. This previously asserted `len(rows) == 1` — true
+    when S023 had one row and false the moment it was re-tested. A count is
+    not an identity: the subject is now named by its run id, so re-testing
+    S023 again does not break a test about the backfilled row.)*
+    """
     from adaptive_apex.research.post_test_record import read
 
-    rows = read("S023")
-    assert len(rows) == 1
+    rows = [r for r in read("S023")
+            if r.get("run_id") == "s023-shadow-alpha-2026-08-10"]
+    assert len(rows) == 1, "the backfilled 2026-08-10 row is not on file"
     row = rows[0]
     assert row["is_in_sample_only"] is True
     assert row["measured"]["return_over_maxdd"] == 36.16
@@ -324,3 +344,28 @@ def test_s023s_record_carries_its_measured_figures_and_its_absences():
     assert row["measured"]["n_trials"] is None
     assert "Backfilled" in row["stated_gaps"]
     assert row["data_snapshot_hash"] and row["code_hash"]
+
+
+def test_s023s_two_superseded_rows_are_marked_as_superseded():
+    """**A wrong row left un-marked reads as a result.** The two
+    `S023-breadth-pit-2026-08-24` rows recorded a null KC1 on the key-name
+    defect, and the first of them scored KC4 against cash rather than
+    buy-and-hold. They are retained as the only evidence the defect existed,
+    so something on the file has to say they are not to be read."""
+    from adaptive_apex.research.post_test_record import read
+
+    rows = read("S023")
+    superseded = [r for r in rows
+                  if r.get("run_id") == "S023-breadth-pit-2026-08-24"]
+    assert len(superseded) == 2, "the superseded rows are not on file"
+
+    marker = [r for r in rows
+              if r.get("run_id") == "S023-SUPERSESSION-2026-08-24"]
+    assert len(marker) == 1
+    gaps = marker[0]["stated_gaps"]
+    assert "SUPERSED" in gaps and "S023-breadth-pit-2026-08-24" in gaps
+    assert "kc1_ratio" in gaps          # names the defect, not just the fact
+
+    # The STANDING result is the last row, so `backtest_evidence` reads the
+    # measurement and not the retraction.
+    assert rows[-1]["run_id"] == "S023-breadth-pit-vs-bh-2026-08-24"

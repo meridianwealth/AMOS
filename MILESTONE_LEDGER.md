@@ -19209,3 +19209,96 @@ Full detail: `artifacts/breadth_survivorship_measurement_2026-08-24.md`,
 Status: **M14 BLOCKED, unchanged** — coverage (63.18 of 80), ground truth,
 Sharia authority. This act corrected a data defect and did not score a
 scenario.
+
+---
+
+## Addendum 83 — S023 killed on clean data, and KC1 was found never to have reached the record
+
+**Date:** 2026-08-24
+**Suite:** 2,888 collected, 2,882 passed, 6 skipped (2,879 before; +8 KC
+plumbing tests, +1 supersession test).
+
+### S023 — KILL
+
+Zweig breadth thrust on ISUS, over the survivorship-free breadth series built
+in addendum 82. **KC1 FAIL 0.19× (2.20 vs buy-and-hold ISUS 11.57, floor
+1.25×), KC2 FAIL 0.209, KC3 FAIL, KC4 FAIL p=1.0000 against α=0.05.** No
+configuration in the swept grid clears the floor; the best (hold252, 4.76) is
+still under half the comparator. PBO 7.7%, edge decay MATERIAL.
+
+The rule is out of the market roughly two thirds of a window in which ISUS
+rose 267%. KC1 asks whether timing beat holding, and it did not.
+
+**S023 was the reason the breadth series was rebuilt** — its Feasibility 3
+floor named `point_in_time_constituents` as its one blocker. The rebuild moved
+the thrust count by nothing (14 vs 14) and S023 died on its own merits over
+clean data. It was neither killed by a data defect nor rescued by removing
+one. Detail: `STRATEGY_HISTORY.md` §35.
+
+### The defect worth the addendum: KC1 never reached the permanent record
+
+`measurement_runner.run` reads kill-criteria results under `kc1_ratio`,
+`kc2_ratio`, `kc3_ratio`. Both runner scripts passed `kc1_return_per_maxdd`
+etc — the runner's OUTPUT names. The keys were accepted, ignored, and the
+record written with `return_over_maxdd: null` and a `stated_gaps` reading
+*"no kill_criteria result supplied for this run"*.
+
+**That string is false and is worse than a blank.** KC1 was computed and
+printed to the console; the record says it was never supplied, which is
+indistinguishable from a run that never computed it. **Every kill this
+programme has recorded rests on KC1, and every one of those records said the
+field was absent.** The numbers survived only in ledger prose — R-002's exact
+shape, in the artefact class built to prevent it.
+
+Fixed in both runners. S076, S096, MAF04, S207 and S023 re-run; all now carry
+their KC1 verdict in `measured.return_over_maxdd`. Pinned by
+`tests/test_kill_criteria_reach_the_record.py` (8 tests), which checks the
+runner's accepted keys against its own source rather than a retyped copy, and
+names the specific wrong key so it cannot return by copy-paste.
+
+### Second defect: KC4's benchmark defaulted to cash
+
+`spa_test` defaults `benchmark_returns` to a zero series. The first S023 run
+therefore reported KC4 p=0.0295 "superior" immediately beneath KC1 FAIL at
+0.19×. Both true; different questions. A long-only timing rule on one
+instrument is decided against **holding it**, so KC4 now takes buy-and-hold
+explicitly: p=1.0000, FAIL, coherent with KC1.
+
+`library_backtest.py` still uses the cash default, deliberately and
+unchanged — its strategies are multi-asset and their comparator question is
+not S023's. Flagged here rather than changed in the same act as a build.
+
+### A governance predicate widened, and it should be reviewed
+
+`Strategy.instruments_ruled` matched only cells opening `RESOLVED`. S023's
+opens **`REVISED`** — *"(Hussain, 2026-07-31 ... traded instrument = ISUS ...
+conid 59731455, ISIN IE00B296QM64, NOT SPUS. Basis: SPUS is structurally
+ineligible from this UK IBKR account — a live order attempt confirmed it)"*.
+
+That is a dated ruling by the governance authority naming one instrument with
+its conid, ISIN and grounds — more specific than most cells saying RESOLVED —
+and the estate had already acted on it (the 2026-08-10 run recorded
+`ISUS_IBKR@v1`). Under R2 the disposition existed, so it was not re-asked; the
+predicate now reads `RULED_DISPOSITIONS = ("RESOLVED", "REVISED")`.
+
+**Surfaced rather than settled.** S023 is the only cell in 244 that opens
+REVISED, `PARTIALLY` is deliberately excluded, and the universe still comes
+wholly from the record — but widening a predicate that decides what may be
+tested is a governance-adjacent act and is flagged for review.
+
+### Retained, not deleted
+
+Two S023 rows recorded before the plumbing fix are retained and marked by
+`S023-SUPERSESSION-2026-08-24`, which names the defect rather than only the
+fact. The standing result is the last row, so `backtest_evidence` reads the
+measurement and not the retraction.
+
+Two tests in `test_strategy_library.py` were updated: both encoded S023's
+state as of 2026-08-10 — one asserting it had no deflated statistic, one
+asserting it had exactly one record. Real work superseded both. The first now
+asserts the sharper form of its own intent (a deflation statistic exists AND
+there is still no out-of-sample split); the second names its subject by run id
+rather than counting rows.
+
+Status: **M14 BLOCKED, unchanged** — coverage (63.18 of 80), ground truth,
+Sharia authority.
