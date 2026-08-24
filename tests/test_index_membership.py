@@ -47,6 +47,10 @@ CHANGES = """
 | February 16, 2010 || BRK.B || Berkshire Hathaway || BNI || Burlington || Acquired
 |-
 | December 4, 2019 || AAPL || Apple || CBS || CBS Corp || Merger
+|-
+| June 30, 2021 || || || CAG || [[Conagra Brands]] || Market capitalization changes.
+|-
+| March 3, 2020 || MMM || 3M || || || Market capitalization changes.
 |}
 """
 
@@ -90,6 +94,80 @@ def test_prose_dates_become_iso_and_both_sides_of_a_change_are_kept():
     assert by_date["2022-06-20"].added == "XOM"
     assert by_date["2022-06-20"].removed == "AET"
     assert by_date["2019-12-04"].removed == "CBS"
+
+
+# ── the empty-cell shift: survivorship reintroduced by the parser ────────────
+
+def test_a_removal_with_no_replacement_is_read_as_a_REMOVAL():
+    """**THE WORST BUG THIS MODULE HAS HAD, AND IT WAS INVISIBLE INSIDE.**
+
+    The columns are `date | added | added-name | removed | removed-name |
+    reason`. A removal with no replacement leaves the two added cells empty.
+    `_cells` compacted empties away, every later cell shifted left, and
+    `cells[1]` — the ADDED column — picked up the REMOVED ticker. A company
+    that LEFT the index was recorded as having JOINED it, so the walk
+    backwards discarded it before that date instead of restoring it and the
+    name vanished from every historical roster.
+
+    41 of 407 live rows took that path — Conagra, Eastman, Gap, CarMax,
+    Macy's, VF Corp, Vornado, Dentsply among them. It is exactly the
+    survivorship bias this module exists to remove, produced by its own
+    parser, and nothing internal could see it: the rosters were the right
+    size and every ticker in them was real.
+    """
+    by_date = {c.effective: c for c in fetch_changes(BOTH)}
+    row = by_date["2021-06-30"]
+    assert row.removed == "CAG", "a removal-only row must record a REMOVAL"
+    assert row.added == "", "and must not invent an addition"
+
+
+def test_an_addition_with_no_replacement_is_read_as_an_ADDITION():
+    """The mirror case — trailing empties rather than leading ones. Without
+    it, a fix that simply hard-coded 'column 3 is the ticker' would pass the
+    check above and break every index expansion."""
+    by_date = {c.effective: c for c in fetch_changes(BOTH)}
+    row = by_date["2020-03-03"]
+    assert row.added == "MMM"
+    assert row.removed == ""
+
+
+def test_a_removed_name_survives_to_the_historical_roster():
+    """The consequence, asserted where it bites. CAG left in 2021, so a 2015
+    roster MUST contain it — that is the whole point of reconstructing."""
+    m = membership()
+    assert "CAG" in m.members_on("2015-06-15")
+    assert "CAG" not in m.members_on("2022-06-15")
+
+
+def test_the_live_log_yields_both_kinds_of_one_sided_row():
+    """**A ZERO HERE IS THE FINGERPRINT.** Before the fix the live log
+    parsed to 42 add-only rows and EXACTLY ZERO remove-only ones — an
+    asymmetry no real index history produces, and the cheapest signal that
+    the columns had shifted. Asserted against the live page because the
+    constructed fixture cannot go stale in the way the real one did."""
+    changes = fetch_changes()
+    add_only = sum(1 for c in changes if c.added and not c.removed)
+    remove_only = sum(1 for c in changes if c.removed and not c.added)
+    assert remove_only > 0, (
+        "no removal-only rows parsed. Either Wikipedia's table changed shape "
+        "or the empty-cell shift is back; both mean historical rosters are "
+        "missing companies that left the index.")
+    assert add_only > 0
+    # Neither kind should dominate: the shift produced 42/0.
+    assert 0.2 < remove_only / add_only < 5.0, (
+        f"{add_only} add-only against {remove_only} remove-only is the "
+        "lopsided shape a column shift produces")
+
+
+def test_reconstructed_rosters_are_the_size_of_the_index():
+    """The size tripwire, at the live log. The shift did not change roster
+    size much — 492 against a true ~503 — which is why size alone never
+    caught it; but a roster that drifts far below 500 is broken however it
+    got there."""
+    m = load()
+    for as_of in ("2011-06-15", "2015-06-15", "2020-06-15", "2025-06-15"):
+        n = len(m.members_on(as_of))
+        assert 495 <= n <= 515, f"{as_of}: {n} members is not an S&P 500"
 
 
 def test_changes_come_back_oldest_first():
@@ -188,8 +266,12 @@ def test_an_empty_roster_is_refused():
 def test_departures_names_the_tickers_not_just_a_count():
     """A count cannot be fetched. The breadth rebuild needs the delisted
     tickers themselves or it silently rebuilds the same biased series."""
+    # CAG is here because its row is a REMOVAL WITH NO REPLACEMENT — the
+    # shape the parser used to read as an addition. A departure list that
+    # omitted it would leave those names unfetched, which is how the bias
+    # survived a rebuild meant to remove it.
     assert membership().departures_between("2015-01-01", "2026-01-01") == \
-        frozenset({"AET", "CBS"})
+        frozenset({"AET", "CAG", "CBS"})
 
 
 def test_departures_respects_the_window():

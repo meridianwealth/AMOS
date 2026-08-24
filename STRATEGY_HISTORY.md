@@ -2236,6 +2236,14 @@ but the failure is now specific rather than general:
 
 ## §34 — S023's breadth was survivorship-biased. Measured 2026-08-24: real, directional, and it did not move the signal.
 
+> **FIGURES SUPERSEDED 2026-08-24 — see §36.** The parser that built
+> this measurement was itself dropping companies that left the index (41
+> of 407 change rows), so the departed population was under-counted on
+> BOTH sides of the comparison. The conclusion below — real, directional,
+> too small to move the signal — is unchanged and the thrust counts are
+> identical, but every figure in this section is superseded by §36's.
+> Read them there.
+
 **The measurement, first.** Three breadth series over the same 2,922 days,
 differing only in which names are members on each date:
 
@@ -2382,3 +2390,103 @@ pinned by `tests/test_kill_criteria_reach_the_record.py` and
 `tests/test_strategy_library.py::test_s023s_two_superseded_rows_are_marked_as_superseded`.
 
 Suite 2,888 collected, 2,882 passed, 6 skipped.
+
+---
+
+## §36 — CORRECTION to §34: the reconstruction had a survivorship bug of its own, found only by cross-reference
+
+**§34's headline conclusion survives. Its figures do not, and the reason it
+survived is worth more than the figures.**
+
+On 2026-08-24, challenged on why the membership list had been cross-referenced
+against only one source, a proper comparison was run against `hanshof`'s full
+daily history (1996-2025, 3,483 rows) rather than the two snapshots used
+before. Agreement degraded monotonically going back — 96.5% in 2025 to 76.2%
+in 2011 — and diagnosing it found a parser defect.
+
+### The defect
+
+Wikipedia's change log has columns
+`date | added | added-name | removed | removed-name | reason`. **A removal with
+no replacement leaves the two added cells empty:**
+
+```
+|| June 30, 2026 || || || CAG || [[Conagra Brands]] || Market capitalization changes.
+```
+
+`_cells` ended with `[c for c in out if c != ""]`, which dropped empty cells
+and shifted every later cell left. `cells[1]` — the ADDED column — picked up
+the REMOVED ticker. **A company that LEFT the index was recorded as having
+JOINED it**, so the walk backwards discarded it before that date instead of
+restoring it, and the name vanished from every historical roster.
+
+**41 of 407 rows took that path.** Conagra, Eastman Chemical, Gap, CarMax,
+Macy's, VF Corp, Vornado and Dentsply among them — every one a company that
+left the index, which is to say precisely the population whose absence IS
+survivorship bias. The module built to remove survivorship bias was
+reintroducing it through its own parser.
+
+### Why nothing internal caught it
+
+**The rosters were the right size and every ticker in them was real.** 492
+against a true ~503 is a 2% shortfall, well inside anything a size check would
+tolerate. The fingerprint was elsewhere and was not being looked at: the log
+parsed to 42 add-only rows and **exactly zero remove-only rows** — an
+asymmetry no real index history produces. That is now asserted against the
+live page.
+
+*This is the answer to "why cross-reference at all".* Every internal check
+passed. Only an independently-sourced membership history exposed it, and only
+after the comparison was done properly rather than at two dates.
+
+### Corrected figures
+
+| | §34 (buggy parser) | corrected |
+|---|---|---|
+| departed companies fetched | 233 | **251** |
+| universe | 726 tickers | **744** |
+| members per date | 490–502 | **502–507** |
+| wiki PIT mean ratio | 0.5226 | **0.5223** |
+| mean difference vs biased | +0.00320 | **+0.00359** |
+| rho | 0.9967 | **0.9964** |
+| Zweig thrusts (biased / PIT / hanshof) | 14 / 14 / 15 | **14 / 14 / 15** |
+
+Agreement with hanshof improved in **every** year of the window — 2011 rose
+76.2% → 78.6%, 2015 81.2% → 83.9%, 2025 96.5% → 97.6%.
+
+### What the conclusion was and still is
+
+**Unchanged: the bias is real, directional, and too small to move the signal.**
+The thrust count is identical, and the mean difference moved from 0.32pp to
+0.36pp — slightly larger, in the same direction, which is what closing a
+survivorship hole should do.
+
+**But note how it survived.** The parser bug removed companies that left the
+index — the same population, in the same direction, as the bias being
+measured. Both the biased series and the "corrected" one were under-counting
+departures, so the difference between them was understated. **The conclusion
+held because the error was in the direction that shrinks the measured gap, not
+because the measurement was sound.** Had it gone the other way, §34 would have
+reported a clean result over broken data.
+
+### Also fixed
+
+Two remaining disagreement classes were diagnosed rather than assumed:
+
+- **Renames are benign.** 16 pairs confirmed the same company by identical
+  EODHD closes (ANTM/ELV, ABC/COR, CTL/LUMN, MYL/VTRS, FB/META and others).
+  EODHD backfills a renamed company's full history under its CURRENT ticker,
+  our reconstruction uses current tickers, and the old symbols never enter our
+  universe — so each company is counted once, correctly. Verified: **zero
+  double-counted pairs** at 2015, 2018 and 2021.
+- **hanshof is the incomplete one early**, not us. Its roster is 447 names in
+  2011 against a real index of ~500, which is most of what still shows as
+  "ours only".
+
+`STRATEGY_HISTORY.md` §35's S023 kill was re-run on the corrected series:
+**KC1 0.182 (was 0.19), KC2 0.200, KC3 FAIL, KC4 p=1.0000. The kill stands
+unchanged.**
+
+Pinned by five new tests in `tests/test_index_membership.py`, including the
+remove-only-rows assertion against the live page. Suite 2,893 collected,
+2,887 passed, 6 skipped.

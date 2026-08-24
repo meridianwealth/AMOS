@@ -19302,3 +19302,104 @@ rather than counting rows.
 
 Status: **M14 BLOCKED, unchanged** — coverage (63.18 of 80), ground truth,
 Sharia authority.
+
+---
+
+## Addendum 84 — the reconstruction was reintroducing survivorship through its own parser; found by cross-reference, not by any internal check
+
+**Date:** 2026-08-24
+**Suite:** 2,893 collected, 2,887 passed, 6 skipped (2,888 before; +5 parser
+tests).
+
+### Why this addendum exists
+
+Challenged on 2026-08-24 as to why membership had been cross-referenced
+against only one source at only two dates. The proper comparison — hanshof's
+full daily history, 1996-2025, year by year — found a defect in
+`index_membership._cells`.
+
+### The defect
+
+The change log's columns are
+`date | added | added-name | removed | removed-name | reason`. A **removal with
+no replacement** leaves the two added cells empty. `_cells` ended with
+`[c for c in out if c != ""]`, compacting them away and shifting every later
+cell left, so `cells[1]` — the ADDED column — read the REMOVED ticker.
+
+**A company that LEFT the index was recorded as having JOINED it.** The walk
+backwards then discarded it before that date instead of restoring it, and the
+name disappeared from every historical roster.
+
+**41 of 407 rows.** Conagra, Eastman, Gap, CarMax, Macy's, VF Corp, Vornado,
+Dentsply among them — companies that left the index, which is exactly the
+population whose absence constitutes survivorship bias. **Addendum 82's
+module, built to remove that bias, was reintroducing it.**
+
+### Why every internal check passed
+
+The rosters were the right SIZE (492 against ~503, a 2% shortfall) and every
+ticker in them was REAL. Nothing about the output looked wrong. The
+fingerprint was an asymmetry nobody was reading: **42 add-only rows against
+exactly ZERO remove-only rows**, which no real index history produces. That is
+now asserted against the live page, with a ratio bound so a partial
+recurrence fails too.
+
+**The general lesson, recorded because it will recur:** a reconstruction
+cannot validate itself. Size checks, ticker-shape checks and internal
+consistency all passed. Only an independently-sourced history exposed it.
+
+### Corrected figures (addendum 82 superseded)
+
+| | addendum 82 | corrected |
+|---|---|---|
+| departed companies | 233 | **251** |
+| universe | 726 | **744** |
+| members per date | 490-502 | **502-507** |
+| wiki PIT mean ratio | 0.5226 | **0.5223** |
+| mean difference | +0.00320 | **+0.00359** |
+| thrusts (biased/PIT/hanshof) | 14/14/15 | **14/14/15** |
+
+Agreement with hanshof rose in every year: 2011 76.2%→78.6%, 2015
+81.2%→83.9%, 2025 96.5%→97.6%.
+
+### The conclusion held, and not for a good reason
+
+Addendum 82's finding — bias real, directional, too small to move the signal —
+is **unchanged**, and the mean gap widened slightly (0.32pp → 0.36pp), which is
+what closing a survivorship hole should do.
+
+**But the bug removed the same population, in the same direction, as the bias
+being measured.** Both series under-counted departures, so the gap between
+them was understated. The conclusion survived because the error shrank the
+measured difference rather than inflating it. Had it gone the other way,
+addendum 82 would have reported a clean result over broken data. **That is
+luck, not method**, and it is recorded as such.
+
+### Two disagreement classes diagnosed rather than assumed
+
+- **Renames are benign.** 16 pairs confirmed as one company by identical EODHD
+  closes. EODHD backfills a renamed company's history under its CURRENT
+  ticker; our reconstruction uses current tickers; old symbols never enter the
+  universe. **Zero double-counted pairs** measured at 2015, 2018, 2021.
+- **hanshof is the incomplete source early** — 447 names in 2011 against a
+  real ~500 — which accounts for most of the residual "ours only".
+
+### Also recorded
+
+**EODHD DOES sell point-in-time constituents, back to 2012-04-04.** The S023
+README's *"confirmed unavailable from both EODHD and IBKR"* is true of OUR
+subscription and misleading as written: probed 2026-08-24, our token returns
+403 on the Fundamentals API for AAPL as well as for GSPC.INDX, so this is a
+plan limitation, not a data limitation. The cheapest plan carrying it is
+**Fundamentals Data Feed, £59.99/month**. That is a purchase decision and is
+surfaced, not taken.
+
+S023's kill (addendum 83) re-run on the corrected series: **KC1 0.182, KC2
+0.200, KC3 FAIL, KC4 p=1.0000 — unchanged.**
+
+Wikipedia wikitext is now cached to disk by the rebuild script, after a 429
+during this work: a rebuild that refetches on every invocation can have two
+runs disagree.
+
+Status: **M14 BLOCKED, unchanged** — coverage (63.18 of 80), ground truth,
+Sharia authority.

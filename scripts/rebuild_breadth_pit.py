@@ -55,6 +55,30 @@ from adaptive_apex.data_vendors.verification_gate import (  # noqa: E402
 )
 
 CACHE = REPO_ROOT / "artifacts" / "breadth_pit_cache"
+WIKI_CACHE = REPO_ROOT / "artifacts" / "breadth_pit_cache" / "_wikitext"
+
+
+def _cached_opener(page: str) -> str:
+    """Read the change log and roster from disk, fetching once.
+
+    **Wikipedia rate-limits, and a rebuild that refetches on every invocation
+    both annoys the publisher and makes two runs of the same script capable
+    of disagreeing.** The cache makes the membership input as fixed as the
+    price cache beside it. Delete the directory to refresh deliberately.
+    """
+    WIKI_CACHE.mkdir(parents=True, exist_ok=True)
+    path = WIKI_CACHE / (page.replace("/", "_").replace("&", "and") + ".wikitext")
+    if path.exists():
+        return path.read_text(encoding="utf-8")
+    text = im._wikitext(page)          # the module's own live fetch
+    path.write_text(text, encoding="utf-8")
+    return text
+
+
+def membership():
+    return im.load(_cached_opener)
+
+
 START, END = dt.date(2015, 1, 1), dt.date(2026, 8, 21)
 XREF = REPO_ROOT / "artifacts" / "_xref_hanshof.json"
 
@@ -87,7 +111,7 @@ def universe(m):
 
 def fetch_all():
     CACHE.mkdir(parents=True, exist_ok=True)
-    m = im.load()
+    m = membership()
     tickers, current, gone = universe(m)
     print(f"universe: {len(tickers)} tickers "
           f"({len(current)} current, {len(gone)} departed)")
@@ -152,7 +176,7 @@ def breadth(prices, member_fn, dates):
 def compare():
     prices = load_prices()
     print(f"cached price series: {len(prices)}")
-    m = im.load()
+    m = membership()
     _, current, _ = universe(m)
 
     xref = json.loads(XREF.read_text(encoding="utf-8"))
@@ -206,7 +230,7 @@ def emit():
     reasoning the append-only rule states for the ledger.
     """
     prices = load_prices()
-    m = im.load()
+    m = membership()
     dates = sorted({d for s in prices.values() for d in s})
     dates = [d for d in dates if "2015-01-01" <= d <= "2026-08-21"]
 

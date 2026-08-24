@@ -160,7 +160,33 @@ def _cells(row: str) -> list:
         text = re.sub(r"\[\[([^\]|]*\|)?([^\]]*)\]\]", r"\2", text)
         text = re.sub(r"<[^>]+>", " ", text)
         out.append(text.strip(" |\n"))
-    return [c for c in out if c != ""]
+    # **INTERIOR EMPTY CELLS ARE LOAD-BEARING AND DROPPING THEM WAS A
+    # SURVIVORSHIP BUG.** This returned `[c for c in out if c != ""]` until
+    # 2026-08-24. The change log's columns are
+    # `date | added | added-name | removed | removed-name | reason`, and a
+    # REMOVAL WITH NO REPLACEMENT leaves the two added cells empty:
+    #
+    #     || June 30, 2026 || || || CAG || [[Conagra Brands]] || Market cap...
+    #
+    # Compacting that row shifts every later cell left, so `cells[1]` — the
+    # ADDED column — reads CAG, and a company that LEFT the index is recorded
+    # as having JOINED it. The walk backwards then discards it before that
+    # date instead of restoring it, and the name disappears from every
+    # historical roster. 41 of 407 rows took that path, among them Conagra,
+    # Eastman, Gap, CarMax, Macy's, VF Corp, Vornado and Dentsply.
+    #
+    # It is the exact bias this module exists to remove, reintroduced by its
+    # own parser, and it was invisible from the inside: the rosters were the
+    # right SIZE and every ticker in them was real. Only a cross-reference
+    # against an independently-sourced membership history exposed it.
+    #
+    # Leading empties are split artefacts (`|| date` yields one before the
+    # first cell) and are dropped; interior ones are data and are kept.
+    while out and out[0] == "":
+        out.pop(0)
+    while out and out[-1] == "":
+        out.pop()
+    return out
 
 
 def fetch_changes(opener=None) -> list:
