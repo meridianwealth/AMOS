@@ -20102,3 +20102,74 @@ Nine strategies have been tested and nine died; that prior should govern the
 spend.
 
 Status: **M14 BLOCKED, unchanged.**
+
+---
+
+## Addendum 93 — a generated capability inventory, and the route a fresh session cannot miss
+
+**Date:** 2026-08-25
+**Suite:** 2,996 collected, 2,990 passed, 6 skipped (+11 tests).
+
+### Why
+
+This session built **four** things that already existed in this repo:
+
+| built | already there |
+|---|---|
+| a regime estimator | `runtime/regime_assess.py` (SVC-024), shipped 2026-08-13 |
+| — | plus a fitted 3-state HMM in `runtime/regime_parameters.py` |
+| a prose asset-class classifier | a structured `asset_class` column on every library row |
+| an escalation of 25 instrument decisions | checklist item A1, which already assigns that field |
+| regime scoring | `runtime/call_store.py` — a RULED call ledger (R-PS-3), and RG2-4's blocker |
+
+**The fourth was found by the inventory itself, on its first run.** None of
+these was a process failure. All four were not knowing what was there.
+
+### What was built
+
+`tools/capability_inventory.py` — **generated on every invocation, never
+stored.** A written inventory goes stale and then lies, which is the defect
+this estate keeps finding in itself; this one has no cached artefact to drift.
+
+    python tools/capability_inventory.py --check regime
+
+It reports, per module: what it answers, its public surface, **which rulings
+it cites** (do not re-derive R-EST-5's 250-bar floor), and whether it is a
+**self-declared placeholder** — because `PlaceholderEstimator` saying *"not
+fitted, not calibrated, not an HMM"* means the CONTRACT exists and the seam is
+what you want, not a rewrite.
+
+**A miss says so honestly**: *"That is NOT proof it does not exist."* A tool
+that reported absence would license the exact build it exists to prevent.
+
+### The route, and why it is a test
+
+A fresh session loads exactly one file automatically: `CLAUDE.md`. So the row
+pointing at the inventory is the single point of failure for the whole
+mechanism — delete it and the tool still runs while nobody runs it.
+
+Three rows added to `Where things live`, one standing rule added **with its
+reason attached** (a rule with no reason gets deleted by whoever finds it
+inconvenient), and `tests/test_capability_inventory.py` fails if any of it is
+removed. The regression test asserts `--check regime` surfaces both SVC-024
+and the call store by name.
+
+### The run order
+
+`06-reference/strategy-run-order.md` in the vault — the four stages, what must
+be true at each gate, and three traps this estate has actually fallen into: a
+gate that passes because nothing happened, a number that is right today and
+cannot stay right, and a decline that was true when written.
+
+**It was first written to `01-architecture/S46-...` and moved the same day.**
+That directory holds ARCH-06's own sections; adding one is a §51 amendment,
+and a procedure sitting there reads as ratified architecture. The same
+reasoning had been applied to S32 an hour earlier and then violated — the
+architecture-fence conformance test caught it.
+
+### What this does not do
+
+It does not judge quality, and it does not replace reading the module. A
+`--check` hit is the start of a read.
+
+Status: **M14 BLOCKED, unchanged.**

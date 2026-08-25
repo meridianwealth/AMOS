@@ -42,6 +42,9 @@ survives any change to its target is a pointer that tells you nothing.
 | Which milestone is in progress, and what is open on it | `MILESTONE_LEDGER.md`, read bottom-up |
 | Whether a Sharia decision is ratified | the dated `MILESTONE_LEDGER.md` entry — never a vault note, never a draft |
 | Which milestone ports which reference file | `meridian-reference/README.md` |
+| **Does this capability already exist?** | **`tools/capability_inventory.py`** — run it with `--check <term>` BEFORE building |
+| What must be true before backtest, paper or live | vault `06-reference/strategy-run-order.md` |
+| What IS a strategy's rule, and what fills the gaps | `Strategy-Intake-Feasibility-Checklist.md` §E and §E15a |
 
 The vault is granted to the session via `--add-dir` at `~/Documents/AMOS-vault/`;
 the reference implementations at `C:\dev\AdaptiveApex\meridian-reference\`.
@@ -71,6 +74,21 @@ removed: the facts went stale while the rules stayed true, every time.
   alongside tests passed, always, and record both before and after any edit to
   a test file. Never edit a test file by range or span replacement — edit by
   function identity.
+- **CHECK WHAT EXISTS BEFORE YOU BUILD.** Run `tools/capability_inventory.py`
+  with `--check <term>` first, every time.
+  *Why, specifically:* on 2026-08-25 one session built **four** things that
+  were already in this repo — a regime estimator (SVC-024 had shipped twelve
+  days earlier, with a fitted HMM beside it), a prose asset-class classifier
+  (a structured `asset_class` column sat on every row), an escalation of 25
+  instrument decisions (checklist item A1 already assigned that field), and
+  regime scoring (`runtime/call_store.py`, a ruled call ledger, already
+  existed). None was a process failure; all four were not knowing what was
+  there. The inventory is GENERATED, so unlike a written list it cannot go
+  stale and tell you the opposite.
+- **A self-declared placeholder is a SEAM, not an absence.**
+  `PlaceholderEstimator` says of itself *"not fitted, not calibrated, not an
+  HMM"* — that module is where the implementation goes, not something to
+  route around. The inventory flags these.
 - **Never touch `legend/`.** Archived, verified dead, not a reference.
 - **`artifacts/`, `MILESTONE_LEDGER.md`, `STRATEGY_HISTORY.md` and this file
   are append-only.** Correct in place, never rewrite wholesale: strike the
