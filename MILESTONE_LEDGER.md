@@ -19849,3 +19849,84 @@ across several citing papers, and they are load-bearing here.
 Full review, with sources: `artifacts/regime_forecast_literature_2026-08-25.md`.
 
 Status: **M14 BLOCKED, unchanged.**
+
+---
+
+## Addendum 90 — backtest cost was a second source of truth; now it resolves and reports its coverage
+
+**Date:** 2026-08-25
+**Suite:** 2,981 collected, 2,975 passed, 6 skipped (2,967 before; +14 tests).
+
+### The defect (R-002, live)
+
+Four backtest runners each declared their own cost constant —
+`ROUND_TRIP_BPS = 11.02` in `library_backtest.py` and
+`backtest_s210_index_add.py`, `= 50.0` in the S023 and S054 runners — while
+CLAUDE.md names `execution/cost_registry.py` **"the single source"**.
+
+They were matched to the registry BY HAND. Correct on the day, and
+structurally unable to stay correct: the registry knows Kraken's taker fee
+doubled on 2026-07-31 and a flat scalar cannot express a schedule that
+changed. **Two sources for one fact is the exact defect the registry was
+rebuilt to remove.**
+
+### And the registry cannot price the backtest window, which is the larger finding
+
+Probed 2026-08-25. The registry holds **three schedules**: BTC-USD/kraken
+(two versions) and ISUS/ibkr from 2026-07-31. **There is no US-equity
+schedule at all.** The backtests run 2011-2026.
+
+| run | bars | resolved | assumed |
+|---|---|---|---|
+| S023 / S054 (ISUS) | 3,499 | **16 (0.5%)** | 3,483 |
+| S210 / library (SPY) | 3,937 | **0 (0.0%)** | 3,937 |
+
+So the honest answer for almost every bar was *"no schedule covers this
+date"* — which the registry states by raising `CostScheduleAbsent` rather
+than substituting a nearest match. **I filled that silence with a constant
+instead of recording the absence.**
+
+### The fix, and what it deliberately is not
+
+`research/backtest_costs.py` asks the registry per date, falls back only to a
+**declared** interim, and **counts the fallback**. `CostBasis.summary()` now
+goes into `cost_model_version` on every run record, so a run states its cost
+and its coverage together.
+
+**It does NOT register historical schedules to close the gap.** That would put
+invented IBKR and pre-2026 ISUS fee history into the one place the estate
+trusts. An interim that declares itself is worse-looking and more honest.
+
+Three outcomes are now distinguishable where there was one: RESOLVED, ASSUMED
+at a stated rate, and UNPRICED. An interim with no stated basis is refused
+(R1), and `round_trip_bps` on an unpriced window raises rather than returning
+0.0, which would read as a free instrument.
+
+### No verdict moved, and that is the point
+
+S023 KC1 0.273, S054 NOT SCOREABLE at 3 episodes, S210 KC4 p=0.1453, the
+library kills unchanged. **The figures were right; the claim about where they
+came from was not.** Had a fee changed mid-window the constants would have
+been silently wrong, and nothing would have said so.
+
+Pinned by `tests/test_backtest_costs.py` (14 tests), including a regression
+guard that fails any runner re-declaring a `ROUND_TRIP_BPS` constant and a
+check that every runner records its coverage, not merely its rate.
+
+### One test corrected
+
+`test_s023s_two_superseded_rows_are_marked_as_superseded` pinned the standing
+run's exact DATE. Re-running S023 is legitimate and expected; the assertion
+now matches the run-id prefix, so an ordinary re-run no longer reads as a
+regression.
+
+### The open question this leaves
+
+`RuntimePipeline` resolves cost through the registry; the backtests now do
+too, but through a different call path. **They still do not share the event
+loop** — a strategy validated in backtest would run different code in paper.
+Unifying them is gated on #54: the economics gate refuses every order for want
+of a valid alpha (`trend_breakout_v1` is ruled INVALID under R-BV-1), so
+routing backtests through the runtime today would produce zero trades.
+
+Status: **M14 BLOCKED, unchanged.**

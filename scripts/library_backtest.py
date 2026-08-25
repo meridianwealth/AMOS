@@ -44,6 +44,7 @@ REPO_ROOT = pathlib.Path(__file__).resolve().parent.parent
 sys.path.insert(0, str(REPO_ROOT))
 
 from adaptive_apex.research import measurement_runner as mr  # noqa: E402
+from adaptive_apex.research.backtest_costs import price_window  # noqa: E402
 from adaptive_apex.research.evidence_collector import (  # noqa: E402
     EvidenceCollector, sweep,
 )
@@ -86,7 +87,22 @@ SPA_SEED = KC4_SEED
 #: streaming. It is a real measurement where `Roll` gave a fabricated one
 #: (Roll put SPY at 38.6bp/side against a true ~0.13), but it is one moment,
 #: and spreads widen exactly when a trend strategy exits.
-ROUND_TRIP_BPS = 11.02
+#: **COST IS RESOLVED THROUGH `cost_registry` WHERE IT CAN BE (R-002).**
+#: ~~ROUND_TRIP_BPS = 11.02~~ — struck 2026-08-25. This script declared its own
+#: constant while CLAUDE.md names the registry "the single source". Two sources
+#: for one fact is the defect the registry was rebuilt to remove.
+#:
+#: **THE REGISTRY HAS NO US-EQUITY SCHEDULE AT ALL**, so coverage here is
+#: ZERO and the run says so rather than implying a resolved figure. Registering
+#: one would mean inventing IBKR's historical fee schedule, which is worse than
+#: an interim that declares itself.
+INTERIM_PER_SIDE_BPS = 5.51
+INTERIM_BASIS = ("IBKR_US_EQUITY@interim-2026-08-21: median half-spread 0.51bp "
+                 "measured live across the basket plus IBKR's published 5bp "
+                 "commission. ONE MOMENT's snapshot - eleven readings over "
+                 "~40 seconds, four of five instruments identical on every "
+                 "one, which reads like a static feed; and spreads widen "
+                 "exactly when a trend strategy exits")
 COST_MODEL_VERSION = "IBKR_US_EQUITY@interim-2026-08-21 (11.02bp round trip)"
 
 #: Portfolio-level KC1 for always-invested strategies.
@@ -115,6 +131,33 @@ WARMUP = 250
 
 class BasketAbsent(Exception):
     """The ruled basket is not in the price file."""
+
+_COST_BASIS = None
+
+
+def _price_cost(dates, instrument_id="SPY") -> None:
+    """Resolve this run's cost through the registry. **Called once.**
+
+    The registry holds NO US-equity schedule, so this resolves nothing and
+    counts every bar as assumed. That zero is the honest output: it names the
+    gap instead of implying a figure came from the single source.
+    """
+    global _COST_BASIS
+    _COST_BASIS = price_window(
+        instrument_id=instrument_id, venue_id="ibkr",
+        account_class="retail_spot", dates=dates, size_usd=10_000.0,
+        interim_per_side_bps=INTERIM_PER_SIDE_BPS,
+        interim_basis=INTERIM_BASIS)
+
+
+def _round_trip() -> float:
+    """Round-trip bps. **Raises before pricing** — a figure available
+    beforehand would be the default this replaced."""
+    if _COST_BASIS is None:
+        raise RuntimeError(
+            "cost has not been resolved for this run; call _price_cost(dates) "
+            "before any cost site reads a rate")
+    return _COST_BASIS.round_trip_bps
 
 
 def load_basket() -> tuple:
@@ -253,7 +296,7 @@ def erc_returns(rows, tickers, dates, n):
            for t in tickers}
     idx = {t: {d: i for i, (d, _) in enumerate(s)} for t, s in per.items()}
     ends = set(month_ends(per[tickers[0]]))
-    cost, weights, out = ROUND_TRIP_BPS / 10_000, {}, []
+    cost, weights, out = _round_trip() / 10_000, {}, []
     n_bars = max(len(s) for s in per.values())
     for i in range(WARMUP, n_bars):
         day = 0.0
@@ -276,7 +319,7 @@ def erc_returns(rows, tickers, dates, n):
 def portfolio_returns(rows, tickers, dates, rule, params):
     """Equal-weight across the basket. Cost charged on the bar position
     changes, which is the bar it is actually paid."""
-    cost = ROUND_TRIP_BPS / 10_000
+    cost = _round_trip() / 10_000
     per = {}
     for t in tickers:
         s = [(d, rows[d][t]) for d in dates if rows[d].get(t)]
@@ -364,6 +407,7 @@ def run_one(strategy, rule, grid_name, recorded_on: str) -> dict:
     # Evaluated ONCE, then shared: the sweep records every configuration and
     # SPA deflates against the same pool. Two evaluations would risk the two
     # disagreeing about what was compared.
+    _price_cost(dates)
     evaluated = {k: _eval(v) for k, v in sorted(grid.items())}
     collector = sweep(strategy_id=sid, run_id=run_id, configurations=grid,
                       evaluate=lambda p: evaluated[
@@ -377,7 +421,7 @@ def run_one(strategy, rule, grid_name, recorded_on: str) -> dict:
     collector.reserve_holdout(
         [Row(float(i), float(i + 1)) for i in range(len(base))], fraction=0.25)
 
-    kc_rows, cost_side = [], ROUND_TRIP_BPS / 20_000
+    kc_rows, cost_side = [], _round_trip() / 20_000
 
     if rule == "erc":
         # **NO TRADE LEDGER EXISTS FOR AN ALWAYS-INVESTED STRATEGY.** The
@@ -459,7 +503,7 @@ def run_one(strategy, rule, grid_name, recorded_on: str) -> dict:
         result, path = mr.run_and_record(
             out, recorded_on=recorded_on,
             window_start=dates[0], window_end=dates[-1],
-            cost_model_version=COST_MODEL_VERSION,
+            cost_model_version=_COST_BASIS.summary(),
             benchmark_version=f"equal-weight buy-and-hold {'/'.join(tickers)}",
             data_snapshot_hash=snapshot_hash(), code_hash=code_hash())
         return {"result": result, "path": path, "kc": [],
@@ -488,7 +532,7 @@ def run_one(strategy, rule, grid_name, recorded_on: str) -> dict:
     result, path = mr.run_and_record(
         out, recorded_on=recorded_on,
         window_start=dates[0], window_end=dates[-1],
-        cost_model_version=COST_MODEL_VERSION,
+        cost_model_version=_COST_BASIS.summary(),
         benchmark_version=f"buy-and-hold {'/'.join(tickers)}, same window",
         data_snapshot_hash=snapshot_hash(), code_hash=code_hash())
     return {"result": result, "path": path, "kc": kc_rows,

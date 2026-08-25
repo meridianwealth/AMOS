@@ -73,6 +73,7 @@ sys.path.insert(0, str(REPO_ROOT))
 sys.stdout.reconfigure(encoding="utf-8", errors="replace")
 
 from adaptive_apex.research import measurement_runner as mr  # noqa: E402
+from adaptive_apex.research.backtest_costs import price_window  # noqa: E402
 from adaptive_apex.research import strategy_library as sl  # noqa: E402
 from adaptive_apex.research.evidence_collector import sweep  # noqa: E402
 from adaptive_apex.research.hansen_spa import (  # noqa: E402
@@ -99,7 +100,22 @@ ISUS = DATA / "isus_daily_from2010.csv"
 #: measured for US equities is NOT used: ISUS is LSE-listed in GBP and
 #: substituting a US figure for it would be a silent cost swap of exactly the
 #: kind `cost_registry` was rebuilt to prevent.
-ROUND_TRIP_BPS = 50.0
+#: **COST IS RESOLVED THROUGH `cost_registry`, NOT DECLARED HERE (R-002).**
+#: ~~ROUND_TRIP_BPS = 50.0~~ — struck 2026-08-25. This script carried its own
+#: constant, hand-matched to the registry's ISUS schedule: correct on the day
+#: and structurally unable to stay correct, which is the second-source defect
+#: the registry exists to remove.
+#:
+#: **THE REGISTRY CANNOT PRICE MOST OF THIS WINDOW, AND THAT IS NOW COUNTED.**
+#: Measured 2026-08-25: 16 of 3,582 bars resolve (0.45%); ISUS/ibkr is
+#: registered only from 2026-07-31 and the run starts in 2011. The rest fall
+#: back to the DECLARED interim below and are reported as assumed. Inventing
+#: historical schedules to close the gap would put fabricated fee history into
+#: the one place the estate trusts.
+INTERIM_PER_SIDE_BPS = 25.0
+INTERIM_BASIS = ("ISUS_IBKR@v1 interim, UNMEASURED: one real fill (2026-08-05) "
+                 "at GBP 77 notional where a flat GBP 3/side commission "
+                 "dominates, so a fixed-bps shape is correct at one notional")
 COST_MODEL_VERSION = "ISUS_IBKR@v1 (interim, UNMEASURED, 25bp/side)"
 
 #: Zweig's own parameters. Fixed before the sweep runs.
@@ -121,6 +137,31 @@ WARMUP = 252
 
 class InputAbsent(Exception):
     """A required series is missing, or is the superseded biased one."""
+
+#: Set once per run by `_price_cost`, so every cost site reads ONE resolved
+#: figure rather than each re-resolving and possibly disagreeing.
+_COST_BASIS = None
+
+
+def _price_cost(dates) -> None:
+    """Resolve this run's cost through the registry. **Called once.**"""
+    global _COST_BASIS
+    _COST_BASIS = price_window(
+        instrument_id="ISUS", venue_id="ibkr", account_class="retail_spot",
+        dates=dates, size_usd=10_000.0,
+        interim_per_side_bps=INTERIM_PER_SIDE_BPS,
+        interim_basis=INTERIM_BASIS)
+
+
+def _round_trip() -> float:
+    """Round-trip bps for this run. **Raises before pricing**, deliberately:
+    a cost read before the window was priced would be a default."""
+    if _COST_BASIS is None:
+        raise InputAbsent(
+            "cost has not been resolved for this run. `_price_cost(dates)` "
+            "must run before any cost site reads a rate — a figure available "
+            "beforehand would be a default, which is what this replaced.")
+    return _COST_BASIS.round_trip_bps
 
 
 def load_breadth() -> list:
@@ -201,7 +242,7 @@ def positions_for(dates, ratios, hold) -> dict:
 
 def strategy_returns(dates, closes, pos) -> list:
     """Log returns from WARMUP, cost charged on the bar the position turns."""
-    cost, out = ROUND_TRIP_BPS / 10_000, []
+    cost, out = _round_trip() / 10_000, []
     for i in range(WARMUP, len(dates)):
         held = pos.get(i - 1, 0)
         r = math.log(closes[dates[i]] / closes[dates[i - 1]]) if held else 0.0
@@ -276,6 +317,7 @@ def run(recorded_on: str) -> int:
         raise InputAbsent(
             f"only {len(dates)} overlapping bars — too few to score")
 
+    _price_cost(dates)
     hits = sorted(i for i in thrust_bars(ratios) if i >= WARMUP)
     print(f"S023  ISUS x S&P500 PIT breadth")
     print(f"  bars {len(dates)}  {dates[0]} -> {dates[-1]}")
@@ -317,7 +359,7 @@ def run(recorded_on: str) -> int:
           f"floor={KC1_MULTIPLE}x  "
           f"pass={bool(ratio and ratio >= KC1_MULTIPLE)}")
 
-    cost_side = ROUND_TRIP_BPS / 20_000
+    cost_side = _round_trip() / 20_000
     trades = trades_from(dates, closes, positions_for(dates, ratios,
                                                       CANDIDATE_HOLD),
                          cost_side)
@@ -404,7 +446,7 @@ def run(recorded_on: str) -> int:
     result, path = mr.run_and_record(
         out, recorded_on=recorded_on,
         window_start=dates[WARMUP], window_end=dates[-1],
-        cost_model_version=COST_MODEL_VERSION,
+        cost_model_version=_COST_BASIS.summary(),
         benchmark_version="buy-and-hold ISUS, same window",
         data_snapshot_hash=snapshot_hash(), code_hash=code_hash())
     print(f"\n  recorded -> {path}")

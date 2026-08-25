@@ -69,6 +69,7 @@ sys.stdout.reconfigure(encoding="utf-8", errors="replace")
 
 import scripts.rebuild_breadth_pit as rb  # noqa: E402
 from adaptive_apex.research import measurement_runner as mr  # noqa: E402
+from adaptive_apex.research.backtest_costs import price_window  # noqa: E402
 from adaptive_apex.research import strategy_library as sl  # noqa: E402
 from adaptive_apex.research.evidence_collector import sweep  # noqa: E402
 from adaptive_apex.research.hansen_spa import (  # noqa: E402
@@ -85,7 +86,22 @@ DATA = REPO_ROOT / "data" / "backtests" / "s210"
 #: across a five-ETF basket plus IBKR's published 5bp commission. **Interim**
 #: — one moment's snapshot, and spreads widen exactly when a forced-flow
 #: event draws liquidity.
-ROUND_TRIP_BPS = 11.02
+#: **COST IS RESOLVED THROUGH `cost_registry` WHERE IT CAN BE (R-002).**
+#: ~~ROUND_TRIP_BPS = 11.02~~ — struck 2026-08-25. This script declared its own
+#: constant while CLAUDE.md names the registry "the single source". Two sources
+#: for one fact is the defect the registry was rebuilt to remove.
+#:
+#: **THE REGISTRY HAS NO US-EQUITY SCHEDULE AT ALL**, so coverage here is
+#: ZERO and the run says so rather than implying a resolved figure. Registering
+#: one would mean inventing IBKR's historical fee schedule, which is worse than
+#: an interim that declares itself.
+INTERIM_PER_SIDE_BPS = 5.51
+INTERIM_BASIS = ("IBKR_US_EQUITY@interim-2026-08-21: median half-spread 0.51bp "
+                 "measured live across the basket plus IBKR's published 5bp "
+                 "commission. ONE MOMENT's snapshot - eleven readings over "
+                 "~40 seconds, four of five instruments identical on every "
+                 "one, which reads like a static feed; and spreads widen "
+                 "exactly when a trend strategy exits")
 COST_MODEL_VERSION = "IBKR_US_EQUITY@interim-2026-08-21 (11.02bp round trip)"
 
 #: (entry offset, exit offset) in trading days relative to the effective date.
@@ -103,6 +119,33 @@ MIN_BARS_BEFORE, MIN_BARS_AFTER = 25, 130
 
 class InputAbsent(Exception):
     """A required input is missing."""
+
+_COST_BASIS = None
+
+
+def _price_cost(dates, instrument_id="SPY") -> None:
+    """Resolve this run's cost through the registry. **Called once.**
+
+    The registry holds NO US-equity schedule, so this resolves nothing and
+    counts every bar as assumed. That zero is the honest output: it names the
+    gap instead of implying a figure came from the single source.
+    """
+    global _COST_BASIS
+    _COST_BASIS = price_window(
+        instrument_id=instrument_id, venue_id="ibkr",
+        account_class="retail_spot", dates=dates, size_usd=10_000.0,
+        interim_per_side_bps=INTERIM_PER_SIDE_BPS,
+        interim_basis=INTERIM_BASIS)
+
+
+def _round_trip() -> float:
+    """Round-trip bps. **Raises before pricing** — a figure available
+    beforehand would be the default this replaced."""
+    if _COST_BASIS is None:
+        raise RuntimeError(
+            "cost has not been resolved for this run; call _price_cost(dates) "
+            "before any cost site reads a rate")
+    return _COST_BASIS.round_trip_bps
 
 
 @dataclass(frozen=True)
@@ -158,7 +201,7 @@ def events(m, prices, dates):
 
 def event_returns(evts, prices, mkt, dates, entry_off, exit_off):
     """Market-adjusted log return per event, cost charged once per round trip."""
-    cost = ROUND_TRIP_BPS / 10_000
+    cost = _round_trip() / 10_000
     out = []
     for d0, ticker, i in evts:
         a, b = i + entry_off, i + exit_off
@@ -209,6 +252,7 @@ def run(recorded_on: str) -> int:
     dates = sorted({d for s in prices.values() for d in s})
     dates = [d for d in dates if WINDOW_START <= d <= "2026-08-21"]
     mkt = market_series(prices, m, dates)
+    _price_cost(dates)
     evts = events(m, prices, dates)
     if len(evts) < 30:
         raise InputAbsent(f"only {len(evts)} usable addition events")
@@ -216,7 +260,7 @@ def run(recorded_on: str) -> int:
     print(f"S210  S&P 500 addition flows")
     print(f"  window {dates[0]} .. {dates[-1]}   usable events {len(evts)}")
     print(f"  benchmark: equal-weight POINT-IN-TIME universe, same bars")
-    print(f"  returns are MARKET-ADJUSTED; cost {ROUND_TRIP_BPS}bp round trip\n")
+    print(f"  returns are MARKET-ADJUSTED; cost {_round_trip():.2f}bp round trip\n")
 
     evaluated = {}
     print(f"  {'entry':>6}{'exit':>6}{'n':>6}{'mean abn':>11}{'median':>10}"
@@ -295,7 +339,7 @@ def run(recorded_on: str) -> int:
         })
     result, path = mr.run_and_record(
         out, recorded_on=recorded_on, window_start=dates[0],
-        window_end=dates[-1], cost_model_version=COST_MODEL_VERSION,
+        window_end=dates[-1], cost_model_version=_COST_BASIS.summary(),
         benchmark_version="equal-weight point-in-time S&P 500, market-adjusted",
         data_snapshot_hash=snapshot_hash(evts), code_hash=code_hash())
     print(f"\n  recorded -> {path}")

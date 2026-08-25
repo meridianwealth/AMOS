@@ -377,4 +377,10 @@ def test_s023s_two_superseded_rows_are_marked_as_superseded():
 
     # The STANDING result is the last row, so `backtest_evidence` reads the
     # measurement and not the retraction.
-    assert rows[-1]["run_id"] == "S023-breadth-pit-vs-bh-2026-08-24"
+    #
+    # **Matched by PREFIX, not by exact date.** Re-running S023 is legitimate
+    # and expected — it was re-run on 2026-08-25 when cost moved from a
+    # hardcoded constant to a registry resolution. What must hold is that the
+    # last row is a corrected run and not the supersession marker; pinning the
+    # date made an ordinary re-run look like a regression.
+    assert rows[-1]["run_id"].startswith("S023-breadth-pit-vs-bh-")
