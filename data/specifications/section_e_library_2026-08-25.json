@@ -3274,7 +3274,11 @@
    "E_INSTRUMENT": {
     "value": null,
     "precedence": "SPEC_SILENT",
-    "basis": "a ratio names a RELATIONSHIP between two assets and what to rotate into; neither leg is given as a tradeable and no destination is named. Choosing would pick between materially different strategies"
+    "basis": "A RELATIONSHIP with no legs named at all: 'the cheap leg of a cointegrated pair' states a selection RULE for finding a pair, not a pair. Two things are missing, not one \u2014 which universe to search, and what to hold once a pair is found.",
+    "superseded_basis_2026_08_25": {
+     "was": "a ratio names a RELATIONSHIP between two assets and what to rotate into; neither leg is given as a tradeable and no destination is named. Choosing would pick between materially different strategies",
+     "why": "boilerplate \u2014 described a ratio between two assets, which this strategy is not. The VERDICT was correct; only the stated reason was wrong. R1: a basis that describes the wrong thing is worse than a blank one, because a blank invites a question and a confident wrong sentence closes it."
+    }
    }
   },
   {
@@ -3641,7 +3645,11 @@
    "E_INSTRUMENT": {
     "value": null,
     "precedence": "SPEC_SILENT",
-    "basis": "a ratio names a RELATIONSHIP between two assets and what to rotate into; neither leg is given as a tradeable and no destination is named. Choosing would pick between materially different strategies"
+    "basis": "NOT A RATIO BETWEEN TRADEABLES. Up/down volume is a market INTERNAL \u2014 a breadth reading computed across an exchange, not an asset anyone holds. The signal is specified; the instrument it would be traded ON is never named.",
+    "superseded_basis_2026_08_25": {
+     "was": "a ratio names a RELATIONSHIP between two assets and what to rotate into; neither leg is given as a tradeable and no destination is named. Choosing would pick between materially different strategies",
+     "why": "boilerplate \u2014 described a ratio between two assets, which this strategy is not. The VERDICT was correct; only the stated reason was wrong. R1: a basis that describes the wrong thing is worse than a blank one, because a blank invites a question and a confident wrong sentence closes it."
+    }
    }
   },
   {
@@ -3894,7 +3902,11 @@
    "E_INSTRUMENT": {
     "value": null,
     "precedence": "SPEC_SILENT",
-    "basis": "a ratio names a RELATIONSHIP between two assets and what to rotate into; neither leg is given as a tradeable and no destination is named. Choosing would pick between materially different strategies"
+    "basis": "NOT A RATIO \u2014 L2 order-book depth is EXECUTION microstructure. It describes how to time an entry, not what to enter. Needs a venue, an instrument and L2 data, none of which is given.",
+    "superseded_basis_2026_08_25": {
+     "was": "a ratio names a RELATIONSHIP between two assets and what to rotate into; neither leg is given as a tradeable and no destination is named. Choosing would pick between materially different strategies",
+     "why": "boilerplate \u2014 described a ratio between two assets, which this strategy is not. The VERDICT was correct; only the stated reason was wrong. R1: a basis that describes the wrong thing is worse than a blank one, because a blank invites a question and a confident wrong sentence closes it."
+    }
    }
   },
   {
@@ -3994,7 +4006,11 @@
    "E_INSTRUMENT": {
     "value": null,
     "precedence": "SPEC_SILENT",
-    "basis": "a ratio names a RELATIONSHIP between two assets and what to rotate into; neither leg is given as a tradeable and no destination is named. Choosing would pick between materially different strategies"
+    "basis": "TRUE RATIO, both legs named: BTC-USD and gold (GLD), and the estate holds both. What is missing is the DESTINATION \u2014 the prose says 'rotate between the two' without saying which side an extreme reading puts you on. E15a carries NO convention for the `ratio` family, deliberately, so filling it is an amendment to a ratified ruling and not a specification decision.",
+    "superseded_basis_2026_08_25": {
+     "was": "a ratio names a RELATIONSHIP between two assets and what to rotate into; neither leg is given as a tradeable and no destination is named. Choosing would pick between materially different strategies",
+     "why": "boilerplate \u2014 described a ratio between two assets, which this strategy is not. The VERDICT was correct; only the stated reason was wrong. R1: a basis that describes the wrong thing is worse than a blank one, because a blank invites a question and a confident wrong sentence closes it."
+    }
    }
   },
   {
@@ -4247,7 +4263,11 @@
    "E_INSTRUMENT": {
     "value": null,
     "precedence": "SPEC_SILENT",
-    "basis": "a ratio names a RELATIONSHIP between two assets and what to rotate into; neither leg is given as a tradeable and no destination is named. Choosing would pick between materially different strategies"
+    "basis": "NOT A RATIO \u2014 aggregate network gas spend is an ON-CHAIN measure. The spec says surging fees signal demand and does not say WHICH token to hold; 'the token' names no token.",
+    "superseded_basis_2026_08_25": {
+     "was": "a ratio names a RELATIONSHIP between two assets and what to rotate into; neither leg is given as a tradeable and no destination is named. Choosing would pick between materially different strategies",
+     "why": "boilerplate \u2014 described a ratio between two assets, which this strategy is not. The VERDICT was correct; only the stated reason was wrong. R1: a basis that describes the wrong thing is worse than a blank one, because a blank invites a question and a confident wrong sentence closes it."
+    }
    }
   },
   {
@@ -5336,7 +5356,11 @@
    "E_INSTRUMENT": {
     "value": null,
     "precedence": "SPEC_SILENT",
-    "basis": "a ratio names a RELATIONSHIP between two assets and what to rotate into; neither leg is given as a tradeable and no destination is named. Choosing would pick between materially different strategies"
+    "basis": "NOT A RATIO \u2014 an ESG tilt is a SCREEN over a universe. It says how to rank names and never says which universe is being ranked or what the resulting basket is.",
+    "superseded_basis_2026_08_25": {
+     "was": "a ratio names a RELATIONSHIP between two assets and what to rotate into; neither leg is given as a tradeable and no destination is named. Choosing would pick between materially different strategies",
+     "why": "boilerplate \u2014 described a ratio between two assets, which this strategy is not. The VERDICT was correct; only the stated reason was wrong. R1: a basis that describes the wrong thing is worse than a blank one, because a blank invites a question and a confident wrong sentence closes it."
+    }
    }
   },
   {
@@ -5436,7 +5460,11 @@
    "E_INSTRUMENT": {
     "value": null,
     "precedence": "SPEC_SILENT",
-    "basis": "a ratio names a RELATIONSHIP between two assets and what to rotate into; neither leg is given as a tradeable and no destination is named. Choosing would pick between materially different strategies"
+    "basis": "NOT A RATIO AT ALL \u2014 a Gartley harmonic pattern, which is a geometric PATTERN detected on some price series. The spec names the pattern and never names the series.",
+    "superseded_basis_2026_08_25": {
+     "was": "a ratio names a RELATIONSHIP between two assets and what to rotate into; neither leg is given as a tradeable and no destination is named. Choosing would pick between materially different strategies",
+     "why": "boilerplate \u2014 described a ratio between two assets, which this strategy is not. The VERDICT was correct; only the stated reason was wrong. R1: a basis that describes the wrong thing is worse than a blank one, because a blank invites a question and a confident wrong sentence closes it."
+    }
    }
   },
   {
@@ -5536,7 +5564,11 @@
    "E_INSTRUMENT": {
     "value": null,
     "precedence": "SPEC_SILENT",
-    "basis": "a ratio names a RELATIONSHIP between two assets and what to rotate into; neither leg is given as a tradeable and no destination is named. Choosing would pick between materially different strategies"
+    "basis": "NOT A RATIO \u2014 duration timing shifts along a bond CURVE. It names 'long vs short-duration ETFs' as a category; the estate holds IEF and TLT, which could serve, but choosing them would be picking the strategy's instruments on its behalf.",
+    "superseded_basis_2026_08_25": {
+     "was": "a ratio names a RELATIONSHIP between two assets and what to rotate into; neither leg is given as a tradeable and no destination is named. Choosing would pick between materially different strategies",
+     "why": "boilerplate \u2014 described a ratio between two assets, which this strategy is not. The VERDICT was correct; only the stated reason was wrong. R1: a basis that describes the wrong thing is worse than a blank one, because a blank invites a question and a confident wrong sentence closes it."
+    }
    }
   },
   {
@@ -5742,7 +5774,11 @@
    "E_INSTRUMENT": {
     "value": null,
     "precedence": "SPEC_SILENT",
-    "basis": "a ratio names a RELATIONSHIP between two assets and what to rotate into; neither leg is given as a tradeable and no destination is named. Choosing would pick between materially different strategies"
+    "basis": "NOT A RATIO \u2014 protocol burn rate is an ON-CHAIN measure. Same gap: a signal with a destination that is described but never named.",
+    "superseded_basis_2026_08_25": {
+     "was": "a ratio names a RELATIONSHIP between two assets and what to rotate into; neither leg is given as a tradeable and no destination is named. Choosing would pick between materially different strategies",
+     "why": "boilerplate \u2014 described a ratio between two assets, which this strategy is not. The VERDICT was correct; only the stated reason was wrong. R1: a basis that describes the wrong thing is worse than a blank one, because a blank invites a question and a confident wrong sentence closes it."
+    }
    }
   },
   {
@@ -5944,7 +5980,11 @@
    "E_INSTRUMENT": {
     "value": null,
     "precedence": "SPEC_SILENT",
-    "basis": "a ratio names a RELATIONSHIP between two assets and what to rotate into; neither leg is given as a tradeable and no destination is named. Choosing would pick between materially different strategies"
+    "basis": "NOT A RATIO \u2014 a sovereign-crisis hedge is a BASKET described by its purpose ('safe-haven bonds/gold') rather than its members. Gold is resolvable to GLD; 'safe-haven bonds' is not one instrument, and the mix is the strategy.",
+    "superseded_basis_2026_08_25": {
+     "was": "a ratio names a RELATIONSHIP between two assets and what to rotate into; neither leg is given as a tradeable and no destination is named. Choosing would pick between materially different strategies",
+     "why": "boilerplate \u2014 described a ratio between two assets, which this strategy is not. The VERDICT was correct; only the stated reason was wrong. R1: a basis that describes the wrong thing is worse than a blank one, because a blank invites a question and a confident wrong sentence closes it."
+    }
    }
   },
   {
@@ -6166,7 +6206,11 @@
    "E_INSTRUMENT": {
     "value": null,
     "precedence": "SPEC_SILENT",
-    "basis": "a ratio names a RELATIONSHIP between two assets and what to rotate into; neither leg is given as a tradeable and no destination is named. Choosing would pick between materially different strategies"
+    "basis": "NOT A RATIO \u2014 volume-profile point-of-control is a MICROSTRUCTURE construct built from intraday volume at price. Needs both an instrument and intraday data; neither is given.",
+    "superseded_basis_2026_08_25": {
+     "was": "a ratio names a RELATIONSHIP between two assets and what to rotate into; neither leg is given as a tradeable and no destination is named. Choosing would pick between materially different strategies",
+     "why": "boilerplate \u2014 described a ratio between two assets, which this strategy is not. The VERDICT was correct; only the stated reason was wrong. R1: a basis that describes the wrong thing is worse than a blank one, because a blank invites a question and a confident wrong sentence closes it."
+    }
    }
   },
   {
@@ -7503,7 +7547,11 @@
    "E_INSTRUMENT": {
     "value": null,
     "precedence": "SPEC_SILENT",
-    "basis": "a ratio names a RELATIONSHIP between two assets and what to rotate into; neither leg is given as a tradeable and no destination is named. Choosing would pick between materially different strategies"
+    "basis": "NOT A RATIO BETWEEN TRADEABLES. New-high/new-low is a breadth INTERNAL, not a pair of assets. The strategy says what the reading means and never says what to buy when it fires.",
+    "superseded_basis_2026_08_25": {
+     "was": "a ratio names a RELATIONSHIP between two assets and what to rotate into; neither leg is given as a tradeable and no destination is named. Choosing would pick between materially different strategies",
+     "why": "boilerplate \u2014 described a ratio between two assets, which this strategy is not. The VERDICT was correct; only the stated reason was wrong. R1: a basis that describes the wrong thing is worse than a blank one, because a blank invites a question and a confident wrong sentence closes it."
+    }
    }
   },
   {
@@ -7777,7 +7825,11 @@
    "E_INSTRUMENT": {
     "value": null,
     "precedence": "SPEC_SILENT",
-    "basis": "a ratio names a RELATIONSHIP between two assets and what to rotate into; neither leg is given as a tradeable and no destination is named. Choosing would pick between materially different strategies"
+    "basis": "NOT A RATIO \u2014 a cup-and-handle base is a chart PATTERN. Applies to whatever it is run on, and the spec says nothing about what that is.",
+    "superseded_basis_2026_08_25": {
+     "was": "a ratio names a RELATIONSHIP between two assets and what to rotate into; neither leg is given as a tradeable and no destination is named. Choosing would pick between materially different strategies",
+     "why": "boilerplate \u2014 described a ratio between two assets, which this strategy is not. The VERDICT was correct; only the stated reason was wrong. R1: a basis that describes the wrong thing is worse than a blank one, because a blank invites a question and a confident wrong sentence closes it."
+    }
    }
   },
   {
@@ -7989,7 +8041,7 @@
   {
    "strategy_id": "S172",
    "conviction": "0.58  [raw 0.427 \u00b7 fam n=49]",
-   "family": "ma_cross",
+   "family": "ma_crossover",
    "data_verdict": "RUNNABLE",
    "data_blocker": "",
    "spec_text": "Momentum MA cross 50/200: Slow MA cross 50/200 (golden/death cross) trend entry | Params: SMA 50x200 cross",
@@ -8029,20 +8081,31 @@
    "E15_candidate_and_sweep": {
     "value": {
      "candidate": {
-      "N": 200
+      "fast": 50,
+      "slow": 200,
+      "mode": "sma"
      },
      "sweep": {
-      "N": [
+      "fast": [
+       10,
+       20,
        50,
-       100,
-       150,
+       9
+      ],
+      "slow": [
+       30,
+       50,
        200,
-       250
+       21
+      ],
+      "mode": [
+       "sma",
+       "ema"
       ]
      }
     },
     "precedence": "SPEC",
-    "basis": "Faber (2007) uses a 10-MONTH SMA on monthly data; the 200-day daily figure is the conventional analogue and is NOT Faber's parameter (chosen a priori) \u2014 but the spec states {'entry_period': 'SMA 50'}, which OVERRIDES the candidate's corresponding value"
+    "basis": "spec: 'Slow MA cross 50/200 (golden/death cross)'. Two moving averages crossing, not price against one."
    },
    "E_INSTRUMENT": {
     "value": [
@@ -8054,12 +8117,18 @@
     ],
     "precedence": "A_PRIORI_CLASS",
     "basis": "the spec names no specific asset; the structured asset_class column says 'Multi', so SPY/EFA/IEF/GSG/VNQ is the class default. A weaker claim than a named asset and stated as such"
+   },
+   "reclassified_2026_08_25": {
+    "from_family": "ma_cross",
+    "to_family": "ma_crossover",
+    "why": "spec: 'Slow MA cross 50/200 (golden/death cross)'. Two moving averages crossing, not price against one.",
+    "ruling": "MAF05 \u2014 a strategy tested as something else is not a weak result; it is not a result."
    }
   },
   {
    "strategy_id": "S242",
    "conviction": "0.52  [raw 0.410 \u00b7 fam n=49]",
-   "family": "ma_cross",
+   "family": "ma_crossover",
    "data_verdict": "RUNNABLE",
    "data_blocker": "",
    "spec_text": "Triple-EMA Trend: Triple-EMA alignment confirms trend; enter long | Params: EMA 9/21/55 alignment",
@@ -8099,20 +8168,31 @@
    "E15_candidate_and_sweep": {
     "value": {
      "candidate": {
-      "N": 200
+      "fast": 9,
+      "slow": 21,
+      "mode": "ema"
      },
      "sweep": {
-      "N": [
+      "fast": [
+       10,
+       20,
        50,
-       100,
-       150,
+       9
+      ],
+      "slow": [
+       30,
+       50,
        200,
-       250
+       21
+      ],
+      "mode": [
+       "sma",
+       "ema"
       ]
      }
     },
     "precedence": "SPEC",
-    "basis": "Faber (2007) uses a 10-MONTH SMA on monthly data; the 200-day daily figure is the conventional analogue and is NOT Faber's parameter (chosen a priori) \u2014 but the spec states {'entry_period': 'EMA 9'}, which OVERRIDES the candidate's corresponding value"
+    "basis": "spec: 'Triple-EMA alignment confirms trend | EMA 9/21/55'. **THE 55 IS NOT CARRIED.** The grid sweeps pairs, so this runs as the 9/21 leg of a three-line rule and is a WEAKER test than the spec describes. Stated rather than silently approximated."
    },
    "E_INSTRUMENT": {
     "value": [
@@ -8124,6 +8204,12 @@
     ],
     "precedence": "A_PRIORI_CLASS",
     "basis": "the spec names no specific asset; the structured asset_class column says 'Multi', so SPY/EFA/IEF/GSG/VNQ is the class default. A weaker claim than a named asset and stated as such"
+   },
+   "reclassified_2026_08_25": {
+    "from_family": "ma_cross",
+    "to_family": "ma_crossover",
+    "why": "spec: 'Triple-EMA alignment confirms trend | EMA 9/21/55'. **THE 55 IS NOT CARRIED.** The grid sweeps pairs, so this runs as the 9/21 leg of a three-line rule and is a WEAKER test than the spec describes. Stated rather than silently approximated.",
+    "ruling": "MAF05 \u2014 a strategy tested as something else is not a weak result; it is not a result."
    }
   },
   {
@@ -8185,13 +8271,17 @@
    "E_INSTRUMENT": {
     "value": null,
     "precedence": "SPEC_SILENT",
-    "basis": "a ratio names a RELATIONSHIP between two assets and what to rotate into; neither leg is given as a tradeable and no destination is named. Choosing would pick between materially different strategies"
+    "basis": "NOT A RATIO \u2014 Hull MA velocity is an INDICATOR. It computes on any series; the spec names no series.",
+    "superseded_basis_2026_08_25": {
+     "was": "a ratio names a RELATIONSHIP between two assets and what to rotate into; neither leg is given as a tradeable and no destination is named. Choosing would pick between materially different strategies",
+     "why": "boilerplate \u2014 described a ratio between two assets, which this strategy is not. The VERDICT was correct; only the stated reason was wrong. R1: a basis that describes the wrong thing is worse than a blank one, because a blank invites a question and a confident wrong sentence closes it."
+    }
    }
   },
   {
    "strategy_id": "S171",
    "conviction": "0.44  [raw 0.383 \u00b7 fam n=49]",
-   "family": "ma_cross",
+   "family": "ma_crossover",
    "data_verdict": "RUNNABLE",
    "data_blocker": "",
    "spec_text": "Momentum MA cross 10/30: Fast MA cross 10/30 trend entry | Params: SMA/EMA 10x30 cross",
@@ -8231,20 +8321,31 @@
    "E15_candidate_and_sweep": {
     "value": {
      "candidate": {
-      "N": 200
+      "fast": 10,
+      "slow": 30,
+      "mode": "sma"
      },
      "sweep": {
-      "N": [
+      "fast": [
+       10,
+       20,
        50,
-       100,
-       150,
+       9
+      ],
+      "slow": [
+       30,
+       50,
        200,
-       250
+       21
+      ],
+      "mode": [
+       "sma",
+       "ema"
       ]
      }
     },
     "precedence": "SPEC",
-    "basis": "Faber (2007) uses a 10-MONTH SMA on monthly data; the 200-day daily figure is the conventional analogue and is NOT Faber's parameter (chosen a priori) \u2014 but the spec states {'entry_period': 'EMA 10'}, which OVERRIDES the candidate's corresponding value"
+    "basis": "spec: 'Fast MA cross 10/30 trend entry | SMA/EMA 10x30 cross'."
    },
    "E_INSTRUMENT": {
     "value": [
@@ -8256,6 +8357,12 @@
     ],
     "precedence": "A_PRIORI_CLASS",
     "basis": "the spec names no specific asset; the structured asset_class column says 'Multi', so SPY/EFA/IEF/GSG/VNQ is the class default. A weaker claim than a named asset and stated as such"
+   },
+   "reclassified_2026_08_25": {
+    "from_family": "ma_cross",
+    "to_family": "ma_crossover",
+    "why": "spec: 'Fast MA cross 10/30 trend entry | SMA/EMA 10x30 cross'.",
+    "ruling": "MAF05 \u2014 a strategy tested as something else is not a weak result; it is not a result."
    }
   },
   {
@@ -8370,7 +8477,11 @@
    "E_INSTRUMENT": {
     "value": null,
     "precedence": "SPEC_SILENT",
-    "basis": "a ratio names a RELATIONSHIP between two assets and what to rotate into; neither leg is given as a tradeable and no destination is named. Choosing would pick between materially different strategies"
+    "basis": "TRUE RATIO, both legs named \u2014 copper and gold \u2014 but the estate holds NO copper series (CPER absent). Blocked on DATA as well as on the missing destination, so a ratio convention alone would not make it runnable.",
+    "superseded_basis_2026_08_25": {
+     "was": "a ratio names a RELATIONSHIP between two assets and what to rotate into; neither leg is given as a tradeable and no destination is named. Choosing would pick between materially different strategies",
+     "why": "boilerplate \u2014 described a ratio between two assets, which this strategy is not. The VERDICT was correct; only the stated reason was wrong. R1: a basis that describes the wrong thing is worse than a blank one, because a blank invites a question and a confident wrong sentence closes it."
+    }
    }
   },
   {
@@ -8419,13 +8530,17 @@
    "E_INSTRUMENT": {
     "value": null,
     "precedence": "SPEC_SILENT",
-    "basis": "a ratio names a RELATIONSHIP between two assets and what to rotate into; neither leg is given as a tradeable and no destination is named. Choosing would pick between materially different strategies"
+    "basis": "TRUE RATIO, both legs named: gold (GLD) and silver (SLV), and the estate holds both. Missing the DESTINATION only \u2014 'trade the extremes' does not say long which leg. `ratio` has no E15a convention by ruling.",
+    "superseded_basis_2026_08_25": {
+     "was": "a ratio names a RELATIONSHIP between two assets and what to rotate into; neither leg is given as a tradeable and no destination is named. Choosing would pick between materially different strategies",
+     "why": "boilerplate \u2014 described a ratio between two assets, which this strategy is not. The VERDICT was correct; only the stated reason was wrong. R1: a basis that describes the wrong thing is worse than a blank one, because a blank invites a question and a confident wrong sentence closes it."
+    }
    }
   },
   {
    "strategy_id": "S226",
    "conviction": "0.90  [raw 0.406 \u00b7 fam n=31]",
-   "family": "rsi_reversion",
+   "family": "stoch_rsi",
    "data_verdict": "RUNNABLE",
    "data_blocker": "",
    "spec_text": "Stochastic RSI: Stochastic-RSI oversold cross in cyclical pullbacks | Params: StochRSI(14); oversold cross-up",
@@ -8466,33 +8581,26 @@
     "value": {
      "candidate": {
       "n": 14,
-      "lower": 30,
-      "upper": 70
+      "lower": 0.2,
+      "upper": 0.8
      },
      "sweep": {
       "n": [
-       7,
        14,
        21
       ],
-      "bands": [
-       [
-        20,
-        80
-       ],
-       [
-        30,
-        70
-       ],
-       [
-        35,
-        65
-       ]
+      "lower": [
+       0.2,
+       0.1
+      ],
+      "upper": [
+       0.8,
+       0.9
       ]
      }
     },
     "precedence": "SPEC",
-    "basis": "Wilder (1978), RSI 14-period default with 30/70 lines \u2014 but the spec states {'rsi_period': 'RSI(14'}, which OVERRIDES the candidate's corresponding value"
+    "basis": "spec: 'Stochastic-RSI oversold cross | StochRSI(14)'. StochRSI rescales RSI against its own recent range and spans 0-1 by construction; plain RSI rarely reaches its extremes. A 30/70 band and a 0.2/0.8 band are not the same threshold in different units."
    },
    "E_INSTRUMENT": {
     "value": [
@@ -8504,6 +8612,12 @@
     ],
     "precedence": "A_PRIORI_CLASS",
     "basis": "the spec names no specific asset; the structured asset_class column says 'Multi', so SPY/EFA/IEF/GSG/VNQ is the class default. A weaker claim than a named asset and stated as such"
+   },
+   "reclassified_2026_08_25": {
+    "from_family": "rsi_reversion",
+    "to_family": "stoch_rsi",
+    "why": "spec: 'Stochastic-RSI oversold cross | StochRSI(14)'. StochRSI rescales RSI against its own recent range and spans 0-1 by construction; plain RSI rarely reaches its extremes. A 30/70 band and a 0.2/0.8 band are not the same threshold in different units.",
+    "ruling": "MAF05 \u2014 a strategy tested as something else is not a weak result; it is not a result."
    }
   },
   {
@@ -9253,7 +9367,11 @@
    "E_INSTRUMENT": {
     "value": null,
     "precedence": "SPEC_SILENT",
-    "basis": "a ratio names a RELATIONSHIP between two assets and what to rotate into; neither leg is given as a tradeable and no destination is named. Choosing would pick between materially different strategies"
+    "basis": "TRUE RATIO, both legs named \u2014 platinum and palladium \u2014 and the estate holds NEITHER (PPLT, PALL absent). Blocked on DATA first.",
+    "superseded_basis_2026_08_25": {
+     "was": "a ratio names a RELATIONSHIP between two assets and what to rotate into; neither leg is given as a tradeable and no destination is named. Choosing would pick between materially different strategies",
+     "why": "boilerplate \u2014 described a ratio between two assets, which this strategy is not. The VERDICT was correct; only the stated reason was wrong. R1: a basis that describes the wrong thing is worse than a blank one, because a blank invites a question and a confident wrong sentence closes it."
+    }
    }
   },
   {
@@ -9391,7 +9509,11 @@
    "E_INSTRUMENT": {
     "value": null,
     "precedence": "SPEC_SILENT",
-    "basis": "a ratio names a RELATIONSHIP between two assets and what to rotate into; neither leg is given as a tradeable and no destination is named. Choosing would pick between materially different strategies"
+    "basis": "TRUE RATIO, legs resolvable to GLD and SLV, both held. Missing the DESTINATION only. `ratio` has no E15a convention by ruling.",
+    "superseded_basis_2026_08_25": {
+     "was": "a ratio names a RELATIONSHIP between two assets and what to rotate into; neither leg is given as a tradeable and no destination is named. Choosing would pick between materially different strategies",
+     "why": "boilerplate \u2014 described a ratio between two assets, which this strategy is not. The VERDICT was correct; only the stated reason was wrong. R1: a basis that describes the wrong thing is worse than a blank one, because a blank invites a question and a confident wrong sentence closes it."
+    }
    }
   },
   {
@@ -10331,7 +10453,7 @@
   {
    "strategy_id": "S211",
    "conviction": "0.76  [raw 0.448 \u00b7 fam n=49]",
-   "family": "ts_momentum",
+   "family": "ma_cross",
    "data_verdict": "RUNNABLE",
    "data_blocker": "",
    "spec_text": "SPY trend 200dma: Hold SPY only when above its 200dma (trend filter strategy) | Params: SPY vs 200dma",
@@ -10371,19 +10493,20 @@
    "E15_candidate_and_sweep": {
     "value": {
      "candidate": {
-      "N": 252
+      "N": 200
      },
      "sweep": {
       "N": [
-       63,
-       126,
-       189,
-       252
+       50,
+       100,
+       150,
+       200,
+       250
       ]
      }
     },
     "precedence": "SPEC",
-    "basis": "Moskowitz, Ooi & Pedersen (2012), 12-month lookback \u2014 but the spec states {'entry_period': '200dma'}, which OVERRIDES the candidate's corresponding value"
+    "basis": "spec: 'Hold SPY only when above its 200dma (trend filter)'. That is price-versus-average, which is what ma_cross implements. It was in ts_momentum, a TRAILING-RETURN rule, and was run at N=252 \u2014 a lookback it never mentions."
    },
    "E_INSTRUMENT": {
     "value": [
@@ -10391,6 +10514,12 @@
     ],
     "precedence": "A_PRIORI_SPECIFIC",
     "basis": "the spec names a specific asset (matched '\\\\bs&p 500\\\\b|\\\\bspy\\\\b|us large.?cap'); SPY is the most liquid plain-long US-listed proxy. AN ETF IS NOT THE ASSET. Not a Sharia clearance (0b separate)"
+   },
+   "reclassified_2026_08_25": {
+    "from_family": "ts_momentum",
+    "to_family": "ma_cross",
+    "why": "spec: 'Hold SPY only when above its 200dma (trend filter)'. That is price-versus-average, which is what ma_cross implements. It was in ts_momentum, a TRAILING-RETURN rule, and was run at N=252 \u2014 a lookback it never mentions.",
+    "ruling": "MAF05 \u2014 a strategy tested as something else is not a weak result; it is not a result."
    }
   },
   {
@@ -10459,7 +10588,7 @@
   {
    "strategy_id": "S168",
    "conviction": "0.70  [raw 0.441 \u00b7 fam n=49]",
-   "family": "ts_momentum",
+   "family": "breakout",
    "data_verdict": "RUNNABLE",
    "data_blocker": "",
    "spec_text": "Momentum 20d high: 20-day-high momentum (dedup variant) | Params: 20d high",
@@ -10499,19 +10628,25 @@
    "E15_candidate_and_sweep": {
     "value": {
      "candidate": {
-      "N": 252
+      "N": 20,
+      "M": 10
      },
      "sweep": {
       "N": [
-       63,
-       126,
-       189,
-       252
+       20,
+       40,
+       55,
+       100
+      ],
+      "M": [
+       10,
+       20,
+       40
       ]
      }
     },
     "precedence": "SPEC",
-    "basis": "Moskowitz, Ooi & Pedersen (2012), 12-month lookback \u2014 but the spec states {'entry_period': '20d high'}, which OVERRIDES the candidate's corresponding value"
+    "basis": "spec: 'Momentum 20d high: 20-day-high momentum'. A 20-day HIGH is a Donchian breakout. It was in ts_momentum and run at N=252."
    },
    "E_INSTRUMENT": {
     "value": [
@@ -10523,6 +10658,12 @@
     ],
     "precedence": "A_PRIORI_CLASS",
     "basis": "the spec names no specific asset; the structured asset_class column says 'Multi', so SPY/EFA/IEF/GSG/VNQ is the class default. A weaker claim than a named asset and stated as such"
+   },
+   "reclassified_2026_08_25": {
+    "from_family": "ts_momentum",
+    "to_family": "breakout",
+    "why": "spec: 'Momentum 20d high: 20-day-high momentum'. A 20-day HIGH is a Donchian breakout. It was in ts_momentum and run at N=252.",
+    "ruling": "MAF05 \u2014 a strategy tested as something else is not a weak result; it is not a result."
    }
   },
   {
@@ -11686,7 +11827,11 @@
    "E_INSTRUMENT": {
     "value": null,
     "precedence": "SPEC_SILENT",
-    "basis": "a ratio names a RELATIONSHIP between two assets and what to rotate into; neither leg is given as a tradeable and no destination is named. Choosing would pick between materially different strategies"
+    "basis": "NOT A RATIO \u2014 market-profile TPO is a MICROSTRUCTURE construct requiring intraday time-at-price. No instrument, and the data is not held either.",
+    "superseded_basis_2026_08_25": {
+     "was": "a ratio names a RELATIONSHIP between two assets and what to rotate into; neither leg is given as a tradeable and no destination is named. Choosing would pick between materially different strategies",
+     "why": "boilerplate \u2014 described a ratio between two assets, which this strategy is not. The VERDICT was correct; only the stated reason was wrong. R1: a basis that describes the wrong thing is worse than a blank one, because a blank invites a question and a confident wrong sentence closes it."
+    }
    }
   },
   {
@@ -12762,7 +12907,7 @@
   {
    "strategy_id": "S167",
    "conviction": "0.65  [raw 0.434 \u00b7 fam n=49]",
-   "family": "xs_momentum",
+   "family": "breakout",
    "data_verdict": "RUNNABLE",
    "data_blocker": "",
    "spec_text": "Momentum 20D High Break: Buy on a 20-day high breakout (short-term momentum) | Params: 20d high trigger; ATR stop",
@@ -12802,23 +12947,25 @@
    "E15_candidate_and_sweep": {
     "value": {
      "candidate": {
-      "lookback": "12-1",
-      "K": "top third"
+      "N": 20,
+      "M": 10
      },
      "sweep": {
-      "lookback": [
-       "6-1",
-       "12-1"
+      "N": [
+       20,
+       40,
+       55,
+       100
       ],
-      "K": [
-       1,
-       2,
-       "top third"
+      "M": [
+       10,
+       20,
+       40
       ]
      }
     },
     "precedence": "SPEC",
-    "basis": "Jegadeesh & Titman (1993). The one-month SKIP is part of the convention: omitting it tests a different effect \u2014 but the spec states {'entry_period': '20D High'}, which OVERRIDES the candidate's corresponding value"
+    "basis": "spec: 'Buy on a 20-day high breakout'. It was in xs_momentum, a CROSS-SECTIONAL ranking rule, which needs a universe to rank and has no 20-day high in it at all."
    },
    "E_INSTRUMENT": {
     "value": [
@@ -12830,6 +12977,12 @@
     ],
     "precedence": "A_PRIORI_CLASS",
     "basis": "the spec names no specific asset; the structured asset_class column says 'Multi', so SPY/EFA/IEF/GSG/VNQ is the class default. A weaker claim than a named asset and stated as such"
+   },
+   "reclassified_2026_08_25": {
+    "from_family": "xs_momentum",
+    "to_family": "breakout",
+    "why": "spec: 'Buy on a 20-day high breakout'. It was in xs_momentum, a CROSS-SECTIONAL ranking rule, which needs a universe to rank and has no 20-day high in it at all.",
+    "ruling": "MAF05 \u2014 a strategy tested as something else is not a weak result; it is not a result."
    }
   },
   {

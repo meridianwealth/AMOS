@@ -84,6 +84,9 @@ def main() -> int:
         "implementation_shortfall": "net_vs_gross_cost_gap",
         "pbo": "deflated_t_and_pbo",
         "deflated_t_stat": "deflated_t_and_pbo",
+        # Ratified columns, 2026-08-25. Apex-added, not workbook columns.
+        "kc3_episode_robustness": "episode_robustness",
+        "kc5_cross_asset": "cross_asset_majority",
         "factor_residual_alpha": "factor_residual_alpha",
         "correlation_to_book": "correlation_to_book",
     }

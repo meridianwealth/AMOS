@@ -162,6 +162,114 @@ def r_stretch(s, i, p, pos):
     return pos
 
 
+def _ema(s, i, n, cache={}):
+    """EMA at bar `i`. Seeded on the first `n` bars' SMA, then recursive.
+
+    **Seeding matters and is stated.** An EMA seeded on the first CLOSE
+    instead of the first `n` closes carries that single price forward with
+    weight (1-alpha)^k forever; on a 9-period EMA the difference is gone
+    within a few dozen bars, on a 200-period one it is still visible hundreds
+    of bars later. Seeded on the SMA, which is the convention Wilder and every
+    charting package use.
+    """
+    key = (id(s), n)
+    got = cache.get(key)
+    if got is None or len(got) <= i:
+        vals = [None] * len(s)
+        if len(s) >= n:
+            sma = sum(v for _, v in s[:n]) / n
+            vals[n - 1] = sma
+            a = 2.0 / (n + 1.0)
+            for j in range(n, len(s)):
+                vals[j] = a * s[j][1] + (1 - a) * vals[j - 1]
+        cache[key] = vals
+        got = vals
+    return got[i] if i < len(got) else None
+
+
+def r_ma_crossover(s, i, p, pos):
+    """**FAST MA ABOVE SLOW MA — two lines, not price against one.**
+
+    THE GAP THIS CLOSES. `r_ma_cross` (above) implements `close > SMA(N)`, a
+    price-versus-average TREND FILTER. Four strategies in the library specify
+    an actual CROSSOVER — S172 "50/200 golden cross", S171 "10x30",
+    S242 "triple-EMA 9/21/55" — and all were run through the filter because
+    the family classifier put them in `ma_cross` on the strength of the words
+    "MA cross".
+
+    A parameter fix would have made this worse, not better: setting S171's
+    N to 10 gives `close > SMA(10)`, a clean number for a rule nobody wrote,
+    and the record would then LOOK correct on inspection. That is MAF05's
+    ruling in its subtler form — tested not as another strategy but as another
+    KIND of rule.
+
+    `mode` selects SMA or EMA because the specs do: S172 says SMA, S171 says
+    "SMA/EMA", S242 says EMA. `third` supports the triple-EMA alignment, where
+    the entry needs fast > mid > slow rather than one crossing.
+    """
+    fast, slow = p["fast"], p["slow"]
+    third, mode = p.get("third"), p.get("mode", "sma")
+    if i < max(slow, third or 0):
+        return 0
+
+    def line(n):
+        if mode == "ema":
+            return _ema(s, i, n)
+        return sum(v for _, v in s[i - n:i]) / n
+
+    f, sl = line(fast), line(slow)
+    if f is None or sl is None:
+        return 0
+    if third:
+        m = line(third)
+        if m is None:
+            return 0
+        # Alignment, not a single cross: all three stacked in order.
+        return 1 if (f > m > sl) else 0
+    return 1 if f > sl else 0
+
+
+def r_stoch_rsi(s, i, p, pos):
+    """**STOCHASTIC RSI — the stochastic OF the RSI, not the RSI.**
+
+    THE GAP THIS CLOSES. S226 specifies "StochRSI(14), oversold cross-up" and
+    was run through `r_rsi`, plain Wilder RSI. They are different indicators
+    with different distributions: RSI rarely reaches its extremes, while
+    StochRSI ranges over the full 0-1 by construction because it rescales RSI
+    against ITS OWN recent range. A 30/70 band on RSI and a 0.2/0.8 band on
+    StochRSI are not the same threshold in different units — one fires a
+    handful of times a year, the other constantly.
+
+    Chande & Kroll (1994). Computed from the same Wilder RSI as `r_rsi` so the
+    two share one definition rather than drifting apart.
+    """
+    n, lo, hi = p["n"], p["lower"], p["upper"]
+    if i < 2 * n + 1:
+        return 0
+
+    def rsi_at(k):
+        gains = losses = 0.0
+        for j in range(k - n + 1, k + 1):
+            d = s[j][1] - s[j - 1][1]
+            gains += max(d, 0.0)
+            losses += max(-d, 0.0)
+        ag, al = gains / n, losses / n
+        return 100.0 if al == 0 else 100.0 - 100.0 / (1.0 + ag / al)
+
+    window = [rsi_at(k) for k in range(i - n + 1, i + 1)]
+    lowest, highest = min(window), max(window)
+    if highest - lowest < 1e-12:
+        # A flat RSI window makes the rescaling undefined. Held, not guessed:
+        # defaulting to 0.5 would invent a mid-range reading.
+        return pos
+    k_val = (window[-1] - lowest) / (highest - lowest)
+    if not pos and k_val < lo:
+        return 1
+    if pos and k_val > hi:
+        return 0
+    return pos
+
+
 def r_rsi(s, i, p, pos):
     """**Wilder's RSI, and the smoothing is the point.** A simple average of
     gains and losses is a different indicator that happens to share a name;
@@ -198,7 +306,11 @@ def r_seasonality(s, i, p, pos):
 
 SINGLE = {"breakout": r_breakout, "ma_cross": r_ma_cross,
           "ts_momentum": r_ts_momentum, "stretch_reversion": r_stretch,
-          "rsi_reversion": r_rsi, "seasonality": r_seasonality}
+          "rsi_reversion": r_rsi, "seasonality": r_seasonality,
+          # Added 2026-08-25. `ma_cross` is a price-versus-average FILTER and
+          # had been carrying four strategies that specify an actual
+          # CROSSOVER; `rsi_reversion` had been carrying a StochRSI spec.
+          "ma_crossover": r_ma_crossover, "stoch_rsi": r_stoch_rsi}
 
 #: Grids, keyed to E15a's sweep. Each entry is a list of param dicts and the
 #: PRE-REGISTERED candidate index.
@@ -214,6 +326,24 @@ GRIDS = {
                        for lo, hi in ((20, 80), (30, 70), (35, 65))],
                       {"n": 14, "lower": 30, "upper": 70}),
     "seasonality": ([{"d": d} for d in (1, 3, 5)], {"d": 3}),
+    # **THE CANDIDATE IS THE SPEC'S OWN PAIR, NOT A FAMILY DEFAULT.** These
+    # families exist because four strategies stated a crossover and were run
+    # through a filter; substituting a family default here would repeat the
+    # defect one layer down. The sweep spans the pairs the library actually
+    # names — 10/30, 50/200, 9/21 — so each strategy's own values are IN the
+    # grid, and R-KILL-4's k counts every one of them.
+    "ma_crossover": ([{"fast": f, "slow": s, "mode": m}
+                      for f, s in ((10, 30), (20, 50), (50, 200), (9, 21))
+                      for m in ("sma", "ema")],
+                     {"fast": 50, "slow": 200, "mode": "sma"}),
+    "stoch_rsi": ([{"n": n, "lower": lo, "upper": hi}
+                   for n in (14, 21)
+                   for lo, hi in ((0.2, 0.8), (0.1, 0.9))],
+                  # R1 — BASIS: primary source cited. Chande & Kroll (1994)
+                  # use 14 and the 0.2/0.8 bands; NOT the 30/70 that plain
+                  # RSI uses, which is the substitution this family exists to
+                  # stop.
+                  {"n": 14, "lower": 0.2, "upper": 0.8}),
     "xs_momentum": ([{"look": l, "K": k} for l in (126, 252)
                      for k in (1, 2, 3)], {"look": 252, "K": 2}),
     "vol_target": ([{"N": n} for n in (20, 60, 120, 250)], {"N": 60}),
@@ -642,13 +772,50 @@ def record_measurements(*, members, family, tickers, per, base, ev, bh,
     return result
 
 
+def candidate_for(spec):
+    """The parameters this strategy will actually be run with.
+
+    **THE SPEC'S OWN VALUES WIN.** `E15_candidate_and_sweep` carries a
+    precedence; where it is SPEC, the strategy stated its parameters and they
+    govern. Where it is anything else, E15a's family convention filled the gap
+    and the family grid governs — which is the ratified behaviour, not a
+    fallback.
+    """
+    e15 = spec.get("E15_candidate_and_sweep") or {}
+    fam = spec["family"]
+    grid_list, fam_candidate = GRIDS[fam]
+    if e15.get("precedence") != "SPEC":
+        return grid_list, fam_candidate
+    cand = (e15.get("value") or {}).get("candidate")
+    if not isinstance(cand, dict) or not cand:
+        return grid_list, fam_candidate
+    # The stated candidate must be REACHABLE in the swept grid, or R-KILL-4's
+    # k would not count the configuration that was actually chosen.
+    if cand not in grid_list:
+        grid_list = grid_list + [cand]
+    return grid_list, cand
+
+
 def signature(spec) -> tuple:
     """**What makes two specifications the SAME TEST.** Family, the params
     that will actually be swept, and the instruments. Two strategies matching
-    on all three are one test however differently their prose reads."""
+    on all three are one test however differently their prose reads.
+
+    **THE PARAMS WERE NOT IN HERE UNTIL 2026-08-25, AND THIS DOCSTRING SAID
+    THEY WERE.** It returned `(family, instruments)`, so strategies were
+    grouped on family and universe alone and every member of a group ran with
+    the FAMILY's candidate. Nine tested strategies state their own entry value
+    and all nine were run with something else — S171 asked for a 10-period
+    line and was tested at 252.
+
+    Found by Hussain asking whether each strategy had been checked for rules
+    of its own before being grouped. The answer was no, and the docstring had
+    been asserting yes.
+    """
     inst = spec["E_INSTRUMENT"]["value"]
     inst = tuple(sorted(inst)) if isinstance(inst, list) else (inst,)
-    return (spec["family"], inst)
+    _, cand = candidate_for(spec)
+    return (spec["family"], inst, tuple(sorted(cand.items(), key=str)))
 
 
 def code_hash():
@@ -736,7 +903,7 @@ def main() -> int:
           f"  strategies")
     ran, failures, coverage = 0, [], []
     for sig, members in todo:
-        family, tickers = sig
+        family, tickers = sig[0], sig[1]
         per = series_for(prices, tickers)
         per = {t: s for t, s in per.items() if len(s) > WARMUP + 60}
         if not per or (family == "xs_momentum" and len(per) < 3):
@@ -744,7 +911,10 @@ def main() -> int:
                 reg.record(m["strategy_id"], Outcome.NOT_TESTED,
                            reason=f"universe {tickers} unusable for {family}")
             continue
-        grid_list, candidate = GRIDS[family]
+        # **THE GROUP'S OWN CANDIDATE, NOT THE FAMILY'S.** Every member of a
+        # group shares a signature, and the signature now includes the
+        # candidate, so members[0] speaks for all of them by construction.
+        grid_list, candidate = candidate_for(members[0])
         grid = {f"g{i}": p for i, p in enumerate(grid_list)}
         ev = {k: evaluate(per, family, p, cost) for k, p in grid.items()}
         base_key = next(k for k, p in grid.items() if p == candidate)

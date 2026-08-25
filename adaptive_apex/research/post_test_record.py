@@ -53,6 +53,28 @@ FILENAME = "post_test.jsonl"
 #: library already reserved.
 VALIDATION_FIELDS = ("oos_split", "n_trials", "deflated_t_and_pbo")
 
+#: **APEX-ADDED, NOT WORKBOOK COLUMNS. Ratified by Hussain 2026-08-25.**
+#:
+#: Every other name in `MEASURED_FIELDS` is read off the library workbook's
+#: `Post-test outcomes` sheet. These two are not — the workbook has twelve
+#: columns and reserves nothing for KC3 or KC5.
+#:
+#: THE DEFECT THAT PRODUCED THEM. Both criteria were computed by
+#: `measurement_runner.run()` on every run whose inputs allowed it, and both
+#: were dropped for want of a destination: instances 5 and 6 of a defect found
+#: six times on 2026-08-25, where a measurement is taken and then lost between
+#: the runner and the record. They were routed through `stated_gaps` as an
+#: interim so the figure survived, and the schema question was surfaced rather
+#: than answered, because adding a column to a schema that mirrors a published
+#: sheet is a governance act and not a measurement's to take.
+#:
+#: **THE CONSEQUENCE THAT MUST TRAVEL WITH THEM.** The code schema and the
+#: workbook sheet now differ by two columns. A reader who assumes
+#: `MEASURED_FIELDS` still mirrors the sheet will be wrong about exactly these
+#: two, so the divergence is named here rather than left to be discovered.
+#: The sheet is the owner's to update; nothing in this repo can do it.
+APEX_ADDED_FIELDS = ("episode_robustness", "cross_asset_majority")
+
 #: Every measured field, closed. A field absent from a row is a schema break,
 #: not a missing measurement — missing measurements are `None`.
 MEASURED_FIELDS = (
@@ -68,6 +90,13 @@ MEASURED_FIELDS = (
     "subperiod_edge_decay",
     "factor_residual_alpha",
     "counterparty_observed",
+    # KC3 — the run re-scored with its single largest drawdown-avoidance
+    # episode forced long. Asks whether the result rests on ONE well-timed
+    # absence from the market.
+    "episode_robustness",
+    # KC5 — whether a majority of a cross-asset universe cleared KC1, weighted
+    # so correlated assets do not each vote as an independent witness.
+    "cross_asset_majority",
 )
 
 

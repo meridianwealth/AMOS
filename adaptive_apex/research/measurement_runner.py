@@ -119,7 +119,15 @@ STRUCTURALLY_BLOCKED = {
 #: So the values travel in `stated_gaps`, which is a required field of every
 #: record, and the schema question is SURFACED rather than resolved. When a
 #: column is ruled, these move into it and this list shrinks.
-MEASURED_BUT_UNRESERVED = ("kc3_episode_robustness", "kc5_cross_asset")
+#: ~~("kc3_episode_robustness", "kc5_cross_asset")~~ **EMPTIED 2026-08-25**,
+#: when Hussain ratified columns for both. They are now mapped like every
+#: other measure; see `APEX_ADDED_FIELDS` in `post_test_record`, which records
+#: that the code schema and the workbook sheet now differ by exactly these
+#: two. The tuple stays because the mechanism is still needed: the next
+#: measure added without a column has somewhere honest to go, and
+#: `test_every_measure_the_runner_takes_has_somewhere_to_land` still enforces
+#: that it is either mapped or listed here.
+MEASURED_BUT_UNRESERVED = ()
 
 
 #: Carried alongside every deflated_t_stat figure.
@@ -420,7 +428,14 @@ def run_and_record(output: BacktestOutput, *, recorded_on: str,
                             # the runner and the record. Both were invisible
                             # because a null field and an unrun measurement
                             # look the same from the outside.
-                            ("oos_split", "walk_forward")):
+                            ("oos_split", "walk_forward"),
+                            # **RATIFIED COLUMNS, 2026-08-25.** Both were
+                            # computed and dropped until today, and both are
+                            # kill criteria — the two measures most likely to
+                            # be read as "not evaluated" when they were merely
+                            # unmapped.
+                            ("episode_robustness", "kc3_episode_robustness"),
+                            ("cross_asset_majority", "kc5_cross_asset")):
         if key in result.measured:
             payload[field_name] = result.measured[key]
 

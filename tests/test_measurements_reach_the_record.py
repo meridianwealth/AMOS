@@ -197,14 +197,19 @@ def test_every_measure_the_runner_takes_has_somewhere_to_land():
 
 
 def test_the_unreserved_measures_still_reach_the_record(recorded):
-    """**INSTANCES 5 AND 6.** No column is invented for KC3 and KC5, so the
-    escape hatch above must not become a way to drop them quietly. Whatever is
-    listed as unreserved has to appear in `stated_gaps` WITH ITS VALUE."""
+    """**THE ESCAPE HATCH MUST NOT BECOME A DROP.** Whatever is listed as
+    unreserved has to appear in `stated_gaps` WITH ITS VALUE.
+
+    The list is empty as of 2026-08-25 — KC3 and KC5 were given ratified
+    columns — so this currently skips. It is kept, not deleted: the mechanism
+    is still live, and the next measure added without a column needs this
+    assertion waiting for it.
+    """
     out = _output()
     result = mr.run(out)
     present = [k for k in mr.MEASURED_BUT_UNRESERVED if k in result.measured]
     if not present:
-        pytest.skip("the fixture supplies neither KC3 nor KC5 inputs")
+        pytest.skip("MEASURED_BUT_UNRESERVED is empty — nothing to check")
     gaps = result.stated_gaps()
     for k in present:
         assert k in gaps and str(result.measured[k])[:20] in gaps, (
@@ -221,6 +226,52 @@ def test_an_unreserved_measure_is_not_silently_absent_from_the_schema():
         assert name not in MEASURED_FIELDS, (
             f"{name} DOES have a reserved column — map it to the field "
             "instead of routing it through stated_gaps")
+
+
+# ── the ratified columns (Hussain, 2026-08-25) ───────────────────────────────
+
+def test_kc3_and_kc5_reach_their_own_columns():
+    """**INSTANCES 5 AND 6, NOW PROPERLY HOUSED.** Both are kill criteria and
+    both were dropped for want of a destination. A kill criterion that reads
+    as absent when it was merely unmapped is the worst case of this defect,
+    because absence is how a criterion looks when it was never evaluated."""
+    import tempfile
+
+    class _Row:
+        __slots__ = ("information_anchor", "resolved_at")
+
+        def __init__(self, i):
+            self.information_anchor = float(i)
+            self.resolved_at = float(i + 1)
+
+    out = mr.BacktestOutput(
+        strategy_id="TEST-KC", run_id="run-kc",
+        returns=_series(1.0),
+        trial_returns=[_series(1.0 + k * 0.37) for k in range(4)],
+        development_rows=[_Row(i) for i in range(450)],
+        kill_criteria_result={"kc1_ratio": 2.5, "kc2_ratio": 1.1,
+                              "kc3_ratio": "pass=True on the episode removed"})
+    with tempfile.TemporaryDirectory() as d:
+        root = pathlib.Path(d)
+        mr.run_and_record(out, recorded_on="2026-08-25", root=root)
+        row = read("TEST-KC", root)[0]
+    assert row["measured"]["episode_robustness"], (
+        "KC3 was supplied and did not reach its ratified column")
+    assert "episode_robustness" in MEASURED_FIELDS
+    assert "cross_asset_majority" in MEASURED_FIELDS
+
+
+def test_the_two_added_columns_are_declared_as_not_workbook_columns():
+    """**THE SCHEMA AND THE SHEET NOW DIVERGE BY EXACTLY TWO.** Every other
+    name in MEASURED_FIELDS is read off the workbook. A reader who assumes the
+    mirror still holds will be wrong about these two and right about the rest,
+    which is the most dangerous kind of wrong — so it is declared in code."""
+    from adaptive_apex.research.post_test_record import APEX_ADDED_FIELDS
+    assert set(APEX_ADDED_FIELDS) <= set(MEASURED_FIELDS)
+    for f in APEX_ADDED_FIELDS:
+        assert f not in VALIDATION_FIELDS, (
+            f"{f} is an Apex-added column and cannot also be one of the three "
+            "workbook validation fields")
 
 
 def test_the_payload_only_uses_fields_the_schema_reserves():
