@@ -333,6 +333,86 @@ def rpm(rets):
     return ((curve[-1] - 1.0) / dd) if dd > 0 else None
 
 
+def walk_forward_score(per, family, params, cost, holdout_frac=0.25):
+    """**The walk-forward VALIDATION, not just its plan.**
+
+    `research/walk_forward.py` has always built the folds and
+    `compare_windows` has always accepted a `score` callable. **Nothing ever
+    supplied one**, so `oos_split` recorded the fold STRUCTURE and never a
+    fold RESULT — the estate could describe a walk-forward it had not run.
+
+    Returns per-fold return-per-maxDD on the TEST slice of each fold, plus the
+    anchored-versus-rolling comparison that `walk_forward` calls a diagnostic
+    rather than a preference: **if rolling beats anchored, stale data is
+    hurting and the regime has shifted.**
+
+    The most recent `holdout_frac` is excluded entirely — `holdout.py` reserves
+    it and this must not reach into it.
+    """
+    from adaptive_apex.research import walk_forward as wf
+
+    rets = evaluate(per, family, params, cost)
+    if len(rets) < 400:
+        return None
+    dev_n = int(len(rets) * (1.0 - holdout_frac))
+    dev = rets[:dev_n]
+
+    class _R:
+        __slots__ = ("information_anchor", "resolved_at")
+        def __init__(self, i):
+            self.information_anchor = float(i)
+            self.resolved_at = float(i + 1)
+    rows = [_R(i) for i in range(len(dev))]
+
+    def _seg(fold):
+        """**`Fold.test` is a tuple of the ROWS handed in, not indices.**
+        Read, not guessed — the first draft assumed `test_start`/`test_end`
+        and raised. Each row's `information_anchor` is its position, which is
+        how the returns are recovered."""
+        return [dev[int(r.information_anchor)] for r in fold.test
+                if int(r.information_anchor) < len(dev)]
+
+    def score(plan):
+        """Mean per-fold return-per-maxDD on the TEST slice only."""
+        out = []
+        for f in plan.folds:
+            seg = _seg(f)
+            if len(seg) < 20:
+                continue
+            v = rpm(seg)
+            if v is not None:
+                out.append(v)
+        return sum(out) / len(out) if out else 0.0
+
+    # **ANCHORED VS ROLLING IS DEGENERATE HERE, AND THAT IS A PROPERTY OF
+    # THESE STRATEGIES, NOT A BUG.** `walk_forward` offers the comparison as a
+    # diagnostic — "if rolling beats anchored, stale data is hurting you" —
+    # but it only discriminates when the strategy is REFIT on each fold's
+    # training window. These parameters are pre-registered and CITED
+    # (Donchian 20/10, the 200-day line, RSI(14) 30/70); nothing is fitted, so
+    # the training window is unused and both configurations score identically
+    # by construction. Measured: 0 of 24 tests showed any difference.
+    #
+    # What the folds DO test is stability across time — a rule that is
+    # positive in 5 of 5 sub-periods is a different object from one positive
+    # in 1 of 5 with the same aggregate. That is reported per fold.
+    plan = wf.plan(rows, steps=5, anchored=True, purge=5, embargo=5)
+    per_fold = []
+    for f in plan.folds:
+        seg = _seg(f)
+        per_fold.append(None if len(seg) < 20 else rpm(seg))
+    cmp_ = wf.compare_windows(rows, score, steps=5, purge=5, embargo=5)
+    good = [v for v in per_fold if v is not None]
+    return {
+        "plan": plan.summary(),
+        "per_fold_rpm": [None if v is None else round(v, 3) for v in per_fold],
+        "folds_positive": sum(1 for v in good if v > 0),
+        "folds_scored": len(good),
+        "anchored": round(cmp_.anchored_score, 3),
+        "rolling": round(cmp_.rolling_score, 3),
+    }
+
+
 def signature(spec) -> tuple:
     """**What makes two specifications the SAME TEST.** Family, the params
     that will actually be swept, and the instruments. Two strategies matching
@@ -358,6 +438,9 @@ def main() -> int:
     ap.add_argument("--dry-run", action="store_true",
                     help="group and report, execute nothing")
     ap.add_argument("--limit", type=int, default=0)
+    ap.add_argument("--rerun", action="store_true",
+                    help="re-run strategies this runner already recorded, "
+                         "to add a measurement it did not carry before")
     args = ap.parse_args()
 
     specs = json.loads(SPEC_FILE.read_text(encoding="utf-8"))["specifications"]
@@ -368,8 +451,16 @@ def main() -> int:
     for x in specs:
         e = reg._entries and next(
             (r for r in reg.entries if r.strategy_id == x["strategy_id"]), None)
-        if e is None or e.outcome is not Outcome.NOT_TESTED:
+        if e is None:
             continue
+        # **A RE-RUN IS NOT A RE-TEST.** The walk-forward was computed and
+        # dropped before reaching the record; adding it does not change any
+        # verdict, and the runner is deterministic, so the KC figures are
+        # identical. Guarded behind a flag so an ordinary run never silently
+        # overwrites a standing result.
+        if e.outcome is not Outcome.NOT_TESTED:
+            if not (args.rerun and e.note and "universe=" in e.note):
+                continue
         for f in ("E9_entry", "E10_exit", "E_INSTRUMENT"):
             if x[f]["precedence"] == "SPEC_SILENT":
                 skipped.append((x["strategy_id"], f, x[f]["basis"][:90]))
@@ -449,11 +540,14 @@ def main() -> int:
                        block_length=KC4_BLOCK_LENGTH,
                        resamples=KC4_RESAMPLES, seed=KC4_SEED)
         kc4 = kc4_verdict(spa, alpha=KC4_SIGNIFICANCE_LEVEL)
+        wfr = walk_forward_score(per, family, candidate, cost)
 
         ids = " ".join(m["strategy_id"] for m in members)
+        wf_txt = ("--" if wfr is None else
+                  f"{wfr['folds_positive']}/{wfr['folds_scored']}")
         print(f"  {'/'.join(str(t) for t in tickers)[:24]:<26}{family:<18}"
               f"{'' if ratio is None else round(ratio,3):>8}{str(kc1):>6}"
-              f"{spa.p_consistent:>8.4f}  {ids}")
+              f"{spa.p_consistent:>8.4f}{wf_txt:>7}  {ids}")
 
         note = (f"KC1 {None if ratio is None else round(ratio,3)}x "
                 f"family={family} universe={'/'.join(str(t) for t in tickers)} "
@@ -462,7 +556,12 @@ def main() -> int:
                    f"specification(s): {ids} — same family and same universe, "
                    "so one computation. Recorded on each, and they are ONE "
                    "strategy for coverage purposes."
-                   if len(members) > 1 else ""))
+                   if len(members) > 1 else "")
+                + ("" if wfr is None else
+                   f" WALK-FORWARD: {wfr['folds_positive']}/"
+                   f"{wfr['folds_scored']} folds positive, per-fold "
+                   f"{wfr['per_fold_rpm']}, anchored {wfr['anchored']} vs "
+                   f"rolling {wfr['rolling']} ({wfr['plan']})."))
         for m in members:
             reg.record(m["strategy_id"],
                        Outcome.PASS if (kc1 and kc4) else Outcome.KILL,

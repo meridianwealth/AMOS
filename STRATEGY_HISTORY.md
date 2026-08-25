@@ -3086,3 +3086,72 @@ that counted them separately would be the retracted batch wearing better
 manners.
 
 Suite 2,996 collected, 2,990 passed, 6 skipped.
+
+---
+
+## §44 — The walk-forward was built all along, and its result was being dropped
+
+**Hussain: "make sure you double check again as i think its built already."**
+It was. `tools/capability_inventory.py --check "walk.?forward"` found it in one
+command — the fifth thing this session would have rebuilt.
+
+### What actually existed
+
+`research/walk_forward.py`: folds, purge and embargo as **separate** concepts,
+anchored-vs-rolling comparison, and the five reporting requirements a
+reproducible walk-forward must state. It was WIRED: every runner passes
+`walk_forward_steps=5`, and `measurement_runner.run()` calls it.
+
+**And the payload mapping had no entry for it.** So it computed a fold summary
+on every run and dropped it before the record — `oos_split` read null on all
+83 rows, and the estate reported itself as having no out-of-sample validation
+while performing the splitting.
+
+**Identical in shape to the KC1 defect fixed the day before**: a measurement
+taken, then lost between the runner and the record. Both invisible because a
+null field and an unrun measurement look the same from outside. One line fixed
+it.
+
+### What was genuinely missing
+
+The fold machinery was complete; `compare_windows()` has always accepted a
+`score` callable and **nothing ever supplied one**. So the estate could
+describe folds it had not scored. `run_specifications.walk_forward_score()`
+now evaluates each strategy fold by fold on the TEST slice only, inside the
+development span, with the holdout untouched.
+
+### 24 tests, now with per-fold evidence
+
+| test | KC1 | SPA p | folds positive |
+|---|---|---|---|
+| BTC-USD breakout | 11.85 | 0.3300 | **4/5** |
+| BTC-USD ts_momentum | 4.20 | 0.3115 | **5/5** |
+| GTAA5 xs_momentum | 1.96 | 0.2878 | **5/5** |
+| QQQ ts_momentum | 0.75 | 1.0000 | 5/5 |
+| DBC ts_momentum | 2.46 | 0.2712 | 3/5 |
+| GTAA5 ts_momentum | 1.44 | 1.0000 | 3/5 |
+| FXE breakout | — | 0.2229 | **0/5** |
+| SLV stretch | −0.06 | 1.0000 | 1/5 |
+
+**The per-fold column separates things the aggregate hides.** QQQ ts_momentum
+is positive in 5 of 5 sub-periods and still fails KC1 — consistently mediocre
+rather than occasionally lucky. FXE breakout is positive in 0 of 5 and its SPA
+p of 0.2229 is among the lowest, which is a warning about reading p-values
+alone.
+
+**No verdict changed.** All 24 remain kills; the walk-forward adds evidence
+about stability, not a new gate.
+
+### A limitation, stated because it would otherwise look like a result
+
+**Anchored versus rolling is degenerate here, in 24 of 24 tests.** The
+diagnostic only discriminates when a strategy is REFIT on each fold's training
+window. These parameters are pre-registered and cited — Donchian 20/10, the
+200-day line, RSI(14) at 30/70 — so nothing is fitted, the training window is
+unused, and both configurations score identically by construction.
+
+That is a property of testing cited parameterisations, not a defect. It will
+start discriminating the moment anything here is fitted, which is exactly when
+it matters.
+
+Suite 2,996 collected, 2,990 passed, 6 skipped.

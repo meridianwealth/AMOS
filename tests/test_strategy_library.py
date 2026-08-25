@@ -212,10 +212,10 @@ def test_backtested_is_not_one_thing():
     out-of-sample split, which is exactly the distinction one word would
     hide.)*
 
-    `research/holdout.py` is explicit that it *"makes the reservation; it does
-    not build the walk-forward"*. The reservation is now made, so a deflated
-    statistic exists — and the walk-forward still is not built, so the IS/OOS
-    split and the trial count do not.
+    *(Updated again 2026-08-26: the walk-forward WAS built — `walk_forward.py`
+    existed and was wired — and its result was being dropped between the
+    runner and the record. `oos_split` is populated now. `n_trials` still is
+    not.)*
     """
     e = sl.backtest_evidence("S023")
     assert e.has_repo_artifacts is True
@@ -223,10 +223,15 @@ def test_backtested_is_not_one_thing():
     # Read from the REPO record now, not from the workbook's empty sheet.
     assert e.is_in_sample_only is False
     assert e.deflated_t_and_pbo is not None and "PBO" in e.deflated_t_and_pbo
-    # **STILL ABSENT, and that is the half of the point that did not move.**
-    # A reserved holdout is not a walk-forward, and a PBO figure is not an
-    # out-of-sample result.
-    assert e.is_oos_split is None
+    # **`oos_split` IS NOW POPULATED, and that is the half that moved.**
+    # `research/walk_forward.py` had existed and been wired all along — every
+    # runner passed `walk_forward_steps=5` and `measurement_runner` called it
+    # — but the payload mapping had no entry for it, so a computed fold
+    # summary was dropped before the record. Fixed 2026-08-26; identical in
+    # shape to the KC1 defect fixed the day before.
+    assert e.is_oos_split is not None and "steps" in e.is_oos_split
+    # **`n_trials` is STILL absent**, and that is the half that has not
+    # moved: KC4's k is recorded in the run's own note, not in this column.
     assert e.n_trials is None
     assert any("has not imported" in n for n in e.notes)
     # And the record STATES its gaps rather than leaving them inferred.

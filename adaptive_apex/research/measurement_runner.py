@@ -355,6 +355,21 @@ def run_and_record(output: BacktestOutput, *, recorded_on: str,
                             ("regime_conditional", "regime_conditional"),
                             ("net_vs_gross_cost_gap", "implementation_shortfall"),
                             ("subperiod_edge_decay", "edge_decay"),
+                            # **THE WALK-FORWARD WAS COMPUTED AND DROPPED.**
+                            # `research/walk_forward.py` has existed and been
+                            # wired since before 2026-08-25: every runner
+                            # passes `walk_forward_steps=5`, `run()` calls it,
+                            # and it returns a fold summary. It had no entry
+                            # here, so `oos_split` read null on all 83 records
+                            # and the estate reported itself as having no
+                            # out-of-sample validation while performing it.
+                            #
+                            # Identical in shape to the KC1 defect fixed the
+                            # same day: a measurement taken, then lost between
+                            # the runner and the record. Both were invisible
+                            # because a null field and an unrun measurement
+                            # look the same from the outside.
+                            ("oos_split", "walk_forward"),
                             ("deflated_t_and_pbo", "pbo")):
         if key in result.measured:
             payload[field_name] = result.measured[key]

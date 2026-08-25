@@ -219,7 +219,7 @@
    "conviction_raw": 0.412,
    "outcome": "KILL",
    "reason": "",
-   "note": "KC1 0.211x family=stretch_reversion universe=EFA/GSG/IEF/SPY/VNQ SPA p=1.0000 kc4=False. IDENTICAL TEST shared with 2 other specification(s): S258 S231 S250 \u2014 same family and same universe, so one computation. Recorded on each, and they are ONE strategy for coverage purposes.",
+   "note": "KC1 0.211x family=stretch_reversion universe=EFA/GSG/IEF/SPY/VNQ SPA p=1.0000 kc4=False. IDENTICAL TEST shared with 2 other specification(s): S258 S231 S250 \u2014 same family and same universe, so one computation. Recorded on each, and they are ONE strategy for coverage purposes. WALK-FORWARD: 4/5 folds positive, per-fold [0.96, 1.415, 0.271, 0.27, -0.119], anchored 0.559 vs rolling 0.559 (5 steps \u00b7 ANCHORED \u00b7 train~617 test~617 \u00b7 purge=5 embargo=5).",
    "known_at_registration": false
   },
   {
@@ -229,7 +229,7 @@
    "conviction_raw": 0.527,
    "outcome": "KILL",
    "reason": "",
-   "note": "KC1 -0.19x family=breakout universe=INDA SPA p=1.0000 kc4=False. ",
+   "note": "KC1 -0.19x family=breakout universe=INDA SPA p=1.0000 kc4=False.  WALK-FORWARD: 2/5 folds positive, per-fold [-0.519, 2.076, -0.913, 1.46, -0.3], anchored 0.361 vs rolling 0.361 (5 steps \u00b7 ANCHORED \u00b7 train~422 test~422 \u00b7 purge=5 embargo=5).",
    "known_at_registration": false
   },
   {
@@ -259,7 +259,7 @@
    "conviction_raw": 0.468,
    "outcome": "KILL",
    "reason": "",
-   "note": "KC1 1.718x family=ma_cross universe=EFA/GSG/IEF/SPY/VNQ SPA p=1.0000 kc4=False. IDENTICAL TEST shared with 4 other specification(s): MAF01 S155 S172 S242 S171 \u2014 same family and same universe, so one computation. Recorded on each, and they are ONE strategy for coverage purposes.",
+   "note": "KC1 1.718x family=ma_cross universe=EFA/GSG/IEF/SPY/VNQ SPA p=1.0000 kc4=False. IDENTICAL TEST shared with 4 other specification(s): MAF01 S155 S172 S242 S171 \u2014 same family and same universe, so one computation. Recorded on each, and they are ONE strategy for coverage purposes. WALK-FORWARD: 4/5 folds positive, per-fold [1.554, 1.825, -0.489, 1.533, 5.268], anchored 1.938 vs rolling 1.938 (5 steps \u00b7 ANCHORED \u00b7 train~617 test~617 \u00b7 purge=5 embargo=5).",
    "known_at_registration": false
   },
   {
@@ -289,7 +289,7 @@
    "conviction_raw": 0.406,
    "outcome": "KILL",
    "reason": "",
-   "note": "KC1 0.117x family=rsi_reversion universe=EFA/GSG/IEF/SPY/VNQ SPA p=1.0000 kc4=False. ",
+   "note": "KC1 0.117x family=rsi_reversion universe=EFA/GSG/IEF/SPY/VNQ SPA p=1.0000 kc4=False.  WALK-FORWARD: 5/5 folds positive, per-fold [2.978, 3.046, 0.314, 0.584, 0.064], anchored 1.397 vs rolling 1.397 (5 steps \u00b7 ANCHORED \u00b7 train~617 test~617 \u00b7 purge=5 embargo=5).",
    "known_at_registration": false
   },
   {
@@ -359,7 +359,7 @@
    "conviction_raw": 0.48,
    "outcome": "KILL",
    "reason": "",
-   "note": "KC1 0.796x family=breakout universe=EFA/GSG/IEF/SPY/VNQ SPA p=1.0000 kc4=False. IDENTICAL TEST shared with 4 other specification(s): S143 S148 S127 S192 S206 \u2014 same family and same universe, so one computation. Recorded on each, and they are ONE strategy for coverage purposes.",
+   "note": "KC1 0.796x family=breakout universe=EFA/GSG/IEF/SPY/VNQ SPA p=1.0000 kc4=False. IDENTICAL TEST shared with 4 other specification(s): S143 S148 S127 S192 S206 \u2014 same family and same universe, so one computation. Recorded on each, and they are ONE strategy for coverage purposes. WALK-FORWARD: 4/5 folds positive, per-fold [0.017, 1.51, -0.523, 2.051, 3.987], anchored 1.409 vs rolling 1.409 (5 steps \u00b7 ANCHORED \u00b7 train~617 test~617 \u00b7 purge=5 embargo=5).",
    "known_at_registration": false
   },
   {
@@ -499,7 +499,7 @@
    "conviction_raw": 0.452,
    "outcome": "KILL",
    "reason": "",
-   "note": "KC1 1.341x family=vol_target universe=EFA/GSG/IEF/SPY/VNQ SPA p=1.0000 kc4=False. ",
+   "note": "KC1 1.341x family=vol_target universe=EFA/GSG/IEF/SPY/VNQ SPA p=1.0000 kc4=False.  WALK-FORWARD: 4/5 folds positive, per-fold [3.406, 2.938, -0.293, 1.843, 0.684], anchored 1.716 vs rolling 1.716 (5 steps \u00b7 ANCHORED \u00b7 train~617 test~617 \u00b7 purge=5 embargo=5).",
    "known_at_registration": false
   },
   {
@@ -519,7 +519,7 @@
    "conviction_raw": 0.378,
    "outcome": "KILL",
    "reason": "",
-   "note": "KC1 0.211x family=stretch_reversion universe=EFA/GSG/IEF/SPY/VNQ SPA p=1.0000 kc4=False. IDENTICAL TEST shared with 2 other specification(s): S258 S231 S250 \u2014 same family and same universe, so one computation. Recorded on each, and they are ONE strategy for coverage purposes.",
+   "note": "KC1 0.211x family=stretch_reversion universe=EFA/GSG/IEF/SPY/VNQ SPA p=1.0000 kc4=False. IDENTICAL TEST shared with 2 other specification(s): S258 S231 S250 \u2014 same family and same universe, so one computation. Recorded on each, and they are ONE strategy for coverage purposes. WALK-FORWARD: 4/5 folds positive, per-fold [0.96, 1.415, 0.271, 0.27, -0.119], anchored 0.559 vs rolling 0.559 (5 steps \u00b7 ANCHORED \u00b7 train~617 test~617 \u00b7 purge=5 embargo=5).",
    "known_at_registration": false
   },
   {
@@ -539,7 +539,7 @@
    "conviction_raw": 0.449,
    "outcome": "KILL",
    "reason": "",
-   "note": "KC1 1.443x family=ts_momentum universe=EFA/GSG/IEF/SPY/VNQ SPA p=1.0000 kc4=False. IDENTICAL TEST shared with 9 other specification(s): S198 S168 S156 S227 S204 S188 S144 S236 S232 S090 \u2014 same family and same universe, so one computation. Recorded on each, and they are ONE strategy for coverage purposes.",
+   "note": "KC1 1.443x family=ts_momentum universe=EFA/GSG/IEF/SPY/VNQ SPA p=1.0000 kc4=False. IDENTICAL TEST shared with 9 other specification(s): S198 S168 S156 S227 S204 S188 S144 S236 S232 S090 \u2014 same family and same universe, so one computation. Recorded on each, and they are ONE strategy for coverage purposes. WALK-FORWARD: 3/5 folds positive, per-fold [-0.004, 3.193, -0.149, 0.892, 1.63], anchored 1.112 vs rolling 1.112 (5 steps \u00b7 ANCHORED \u00b7 train~617 test~617 \u00b7 purge=5 embargo=5).",
    "known_at_registration": false
   },
   {
@@ -579,7 +579,7 @@
    "conviction_raw": 0.376,
    "outcome": "KILL",
    "reason": "",
-   "note": "KC1 0.211x family=stretch_reversion universe=EFA/GSG/IEF/SPY/VNQ SPA p=1.0000 kc4=False. IDENTICAL TEST shared with 2 other specification(s): S258 S231 S250 \u2014 same family and same universe, so one computation. Recorded on each, and they are ONE strategy for coverage purposes.",
+   "note": "KC1 0.211x family=stretch_reversion universe=EFA/GSG/IEF/SPY/VNQ SPA p=1.0000 kc4=False. IDENTICAL TEST shared with 2 other specification(s): S258 S231 S250 \u2014 same family and same universe, so one computation. Recorded on each, and they are ONE strategy for coverage purposes. WALK-FORWARD: 4/5 folds positive, per-fold [0.96, 1.415, 0.271, 0.27, -0.119], anchored 0.559 vs rolling 0.559 (5 steps \u00b7 ANCHORED \u00b7 train~617 test~617 \u00b7 purge=5 embargo=5).",
    "known_at_registration": false
   },
   {
@@ -599,7 +599,7 @@
    "conviction_raw": 0.448,
    "outcome": "KILL",
    "reason": "",
-   "note": "KC1 1.718x family=ma_cross universe=EFA/GSG/IEF/SPY/VNQ SPA p=1.0000 kc4=False. IDENTICAL TEST shared with 4 other specification(s): MAF01 S155 S172 S242 S171 \u2014 same family and same universe, so one computation. Recorded on each, and they are ONE strategy for coverage purposes.",
+   "note": "KC1 1.718x family=ma_cross universe=EFA/GSG/IEF/SPY/VNQ SPA p=1.0000 kc4=False. IDENTICAL TEST shared with 4 other specification(s): MAF01 S155 S172 S242 S171 \u2014 same family and same universe, so one computation. Recorded on each, and they are ONE strategy for coverage purposes. WALK-FORWARD: 4/5 folds positive, per-fold [1.554, 1.825, -0.489, 1.533, 5.268], anchored 1.938 vs rolling 1.938 (5 steps \u00b7 ANCHORED \u00b7 train~617 test~617 \u00b7 purge=5 embargo=5).",
    "known_at_registration": false
   },
   {
@@ -619,7 +619,7 @@
    "conviction_raw": 0.448,
    "outcome": "KILL",
    "reason": "",
-   "note": "KC1 0.916x family=ts_momentum universe=SPY SPA p=1.0000 kc4=False. IDENTICAL TEST shared with 1 other specification(s): S211 S006 \u2014 same family and same universe, so one computation. Recorded on each, and they are ONE strategy for coverage purposes.",
+   "note": "KC1 0.916x family=ts_momentum universe=SPY SPA p=1.0000 kc4=False. IDENTICAL TEST shared with 1 other specification(s): S211 S006 \u2014 same family and same universe, so one computation. Recorded on each, and they are ONE strategy for coverage purposes. WALK-FORWARD: 4/5 folds positive, per-fold [0.798, 5.177, -0.215, 2.957, 0.958], anchored 1.935 vs rolling 1.935 (5 steps \u00b7 ANCHORED \u00b7 train~617 test~617 \u00b7 purge=5 embargo=5).",
    "known_at_registration": false
   },
   {
@@ -639,7 +639,7 @@
    "conviction_raw": 0.429,
    "outcome": "KILL",
    "reason": "",
-   "note": "KC1 -0.009x family=seasonality universe=SPY SPA p=1.0000 kc4=False. IDENTICAL TEST shared with 1 other specification(s): S031 S095 \u2014 same family and same universe, so one computation. Recorded on each, and they are ONE strategy for coverage purposes.",
+   "note": "KC1 -0.009x family=seasonality universe=SPY SPA p=1.0000 kc4=False. IDENTICAL TEST shared with 1 other specification(s): S031 S095 \u2014 same family and same universe, so one computation. Recorded on each, and they are ONE strategy for coverage purposes. WALK-FORWARD: 3/5 folds positive, per-fold [0.059, 0.963, -0.403, -0.047, 5.381], anchored 1.191 vs rolling 1.191 (5 steps \u00b7 ANCHORED \u00b7 train~617 test~617 \u00b7 purge=5 embargo=5).",
    "known_at_registration": false
   },
   {
@@ -649,7 +649,7 @@
    "conviction_raw": 0.444,
    "outcome": "KILL",
    "reason": "",
-   "note": "KC1 1.957x family=xs_momentum universe=EFA/GSG/IEF/SPY/VNQ SPA p=0.2878 kc4=False. IDENTICAL TEST shared with 2 other specification(s): S212 S167 S157 \u2014 same family and same universe, so one computation. Recorded on each, and they are ONE strategy for coverage purposes.",
+   "note": "KC1 1.957x family=xs_momentum universe=EFA/GSG/IEF/SPY/VNQ SPA p=0.2878 kc4=False. IDENTICAL TEST shared with 2 other specification(s): S212 S167 S157 \u2014 same family and same universe, so one computation. Recorded on each, and they are ONE strategy for coverage purposes. WALK-FORWARD: 5/5 folds positive, per-fold [1.715, 4.368, 0.14, 0.93, 0.65], anchored 1.561 vs rolling 1.561 (5 steps \u00b7 ANCHORED \u00b7 train~617 test~617 \u00b7 purge=5 embargo=5).",
    "known_at_registration": false
   },
   {
@@ -659,7 +659,7 @@
    "conviction_raw": 0.447,
    "outcome": "KILL",
    "reason": "",
-   "note": "KC1 0.75x family=ts_momentum universe=QQQ SPA p=1.0000 kc4=False. ",
+   "note": "KC1 0.75x family=ts_momentum universe=QQQ SPA p=1.0000 kc4=False.  WALK-FORWARD: 5/5 folds positive, per-fold [2.204, 5.227, 0.987, 1.608, 2.421], anchored 2.489 vs rolling 2.489 (5 steps \u00b7 ANCHORED \u00b7 train~617 test~617 \u00b7 purge=5 embargo=5).",
    "known_at_registration": false
   },
   {
@@ -739,7 +739,7 @@
    "conviction_raw": 0.345,
    "outcome": "KILL",
    "reason": "",
-   "note": "KC1 0.796x family=breakout universe=EFA/GSG/IEF/SPY/VNQ SPA p=1.0000 kc4=False. IDENTICAL TEST shared with 4 other specification(s): S143 S148 S127 S192 S206 \u2014 same family and same universe, so one computation. Recorded on each, and they are ONE strategy for coverage purposes.",
+   "note": "KC1 0.796x family=breakout universe=EFA/GSG/IEF/SPY/VNQ SPA p=1.0000 kc4=False. IDENTICAL TEST shared with 4 other specification(s): S143 S148 S127 S192 S206 \u2014 same family and same universe, so one computation. Recorded on each, and they are ONE strategy for coverage purposes. WALK-FORWARD: 4/5 folds positive, per-fold [0.017, 1.51, -0.523, 2.051, 3.987], anchored 1.409 vs rolling 1.409 (5 steps \u00b7 ANCHORED \u00b7 train~617 test~617 \u00b7 purge=5 embargo=5).",
    "known_at_registration": false
   },
   {
@@ -749,7 +749,7 @@
    "conviction_raw": 0.441,
    "outcome": "KILL",
    "reason": "",
-   "note": "KC1 1.443x family=ts_momentum universe=EFA/GSG/IEF/SPY/VNQ SPA p=1.0000 kc4=False. IDENTICAL TEST shared with 9 other specification(s): S198 S168 S156 S227 S204 S188 S144 S236 S232 S090 \u2014 same family and same universe, so one computation. Recorded on each, and they are ONE strategy for coverage purposes.",
+   "note": "KC1 1.443x family=ts_momentum universe=EFA/GSG/IEF/SPY/VNQ SPA p=1.0000 kc4=False. IDENTICAL TEST shared with 9 other specification(s): S198 S168 S156 S227 S204 S188 S144 S236 S232 S090 \u2014 same family and same universe, so one computation. Recorded on each, and they are ONE strategy for coverage purposes. WALK-FORWARD: 3/5 folds positive, per-fold [-0.004, 3.193, -0.149, 0.892, 1.63], anchored 1.112 vs rolling 1.112 (5 steps \u00b7 ANCHORED \u00b7 train~617 test~617 \u00b7 purge=5 embargo=5).",
    "known_at_registration": false
   },
   {
@@ -799,7 +799,7 @@
    "conviction_raw": 0.437,
    "outcome": "KILL",
    "reason": "",
-   "note": "KC1 0.796x family=breakout universe=EFA/GSG/IEF/SPY/VNQ SPA p=1.0000 kc4=False. IDENTICAL TEST shared with 4 other specification(s): S143 S148 S127 S192 S206 \u2014 same family and same universe, so one computation. Recorded on each, and they are ONE strategy for coverage purposes.",
+   "note": "KC1 0.796x family=breakout universe=EFA/GSG/IEF/SPY/VNQ SPA p=1.0000 kc4=False. IDENTICAL TEST shared with 4 other specification(s): S143 S148 S127 S192 S206 \u2014 same family and same universe, so one computation. Recorded on each, and they are ONE strategy for coverage purposes. WALK-FORWARD: 4/5 folds positive, per-fold [0.017, 1.51, -0.523, 2.051, 3.987], anchored 1.409 vs rolling 1.409 (5 steps \u00b7 ANCHORED \u00b7 train~617 test~617 \u00b7 purge=5 embargo=5).",
    "known_at_registration": false
   },
   {
@@ -849,7 +849,7 @@
    "conviction_raw": 0.434,
    "outcome": "KILL",
    "reason": "",
-   "note": "KC1 1.957x family=xs_momentum universe=EFA/GSG/IEF/SPY/VNQ SPA p=0.2878 kc4=False. IDENTICAL TEST shared with 2 other specification(s): S212 S167 S157 \u2014 same family and same universe, so one computation. Recorded on each, and they are ONE strategy for coverage purposes.",
+   "note": "KC1 1.957x family=xs_momentum universe=EFA/GSG/IEF/SPY/VNQ SPA p=0.2878 kc4=False. IDENTICAL TEST shared with 2 other specification(s): S212 S167 S157 \u2014 same family and same universe, so one computation. Recorded on each, and they are ONE strategy for coverage purposes. WALK-FORWARD: 5/5 folds positive, per-fold [1.715, 4.368, 0.14, 0.93, 0.65], anchored 1.561 vs rolling 1.561 (5 steps \u00b7 ANCHORED \u00b7 train~617 test~617 \u00b7 purge=5 embargo=5).",
    "known_at_registration": false
   },
   {
@@ -869,7 +869,7 @@
    "conviction_raw": 0.321,
    "outcome": "KILL",
    "reason": "",
-   "note": "KC1 -0.0x family=rsi_reversion universe=BTC-USD SPA p=1.0000 kc4=False. IDENTICAL TEST shared with 1 other specification(s): S055 S199 \u2014 same family and same universe, so one computation. Recorded on each, and they are ONE strategy for coverage purposes.",
+   "note": "KC1 -0.0x family=rsi_reversion universe=BTC-USD SPA p=1.0000 kc4=False. IDENTICAL TEST shared with 1 other specification(s): S055 S199 \u2014 same family and same universe, so one computation. Recorded on each, and they are ONE strategy for coverage purposes. WALK-FORWARD: 2/5 folds positive, per-fold [-0.749, 1.869, 0.034, -0.384, -0.847], anchored -0.015 vs rolling -0.015 (5 steps \u00b7 ANCHORED \u00b7 train~704 test~704 \u00b7 purge=5 embargo=5).",
    "known_at_registration": false
   },
   {
@@ -899,7 +899,7 @@
    "conviction_raw": 0.431,
    "outcome": "KILL",
    "reason": "",
-   "note": "KC1 0.916x family=ts_momentum universe=SPY SPA p=1.0000 kc4=False. IDENTICAL TEST shared with 1 other specification(s): S211 S006 \u2014 same family and same universe, so one computation. Recorded on each, and they are ONE strategy for coverage purposes.",
+   "note": "KC1 0.916x family=ts_momentum universe=SPY SPA p=1.0000 kc4=False. IDENTICAL TEST shared with 1 other specification(s): S211 S006 \u2014 same family and same universe, so one computation. Recorded on each, and they are ONE strategy for coverage purposes. WALK-FORWARD: 4/5 folds positive, per-fold [0.798, 5.177, -0.215, 2.957, 0.958], anchored 1.935 vs rolling 1.935 (5 steps \u00b7 ANCHORED \u00b7 train~617 test~617 \u00b7 purge=5 embargo=5).",
    "known_at_registration": false
   },
   {
@@ -909,7 +909,7 @@
    "conviction_raw": 0.433,
    "outcome": "KILL",
    "reason": "",
-   "note": "KC1 1.443x family=ts_momentum universe=EFA/GSG/IEF/SPY/VNQ SPA p=1.0000 kc4=False. IDENTICAL TEST shared with 9 other specification(s): S198 S168 S156 S227 S204 S188 S144 S236 S232 S090 \u2014 same family and same universe, so one computation. Recorded on each, and they are ONE strategy for coverage purposes.",
+   "note": "KC1 1.443x family=ts_momentum universe=EFA/GSG/IEF/SPY/VNQ SPA p=1.0000 kc4=False. IDENTICAL TEST shared with 9 other specification(s): S198 S168 S156 S227 S204 S188 S144 S236 S232 S090 \u2014 same family and same universe, so one computation. Recorded on each, and they are ONE strategy for coverage purposes. WALK-FORWARD: 3/5 folds positive, per-fold [-0.004, 3.193, -0.149, 0.892, 1.63], anchored 1.112 vs rolling 1.112 (5 steps \u00b7 ANCHORED \u00b7 train~617 test~617 \u00b7 purge=5 embargo=5).",
    "known_at_registration": false
   },
   {
@@ -969,7 +969,7 @@
    "conviction_raw": 0.316,
    "outcome": "KILL",
    "reason": "",
-   "note": "KC1 -0.063x family=stretch_reversion universe=SLV SPA p=1.0000 kc4=False. ",
+   "note": "KC1 -0.063x family=stretch_reversion universe=SLV SPA p=1.0000 kc4=False.  WALK-FORWARD: 1/5 folds positive, per-fold [0.46, -0.764, -0.052, -0.176, -0.119], anchored -0.13 vs rolling -0.13 (5 steps \u00b7 ANCHORED \u00b7 train~607 test~607 \u00b7 purge=5 embargo=5).",
    "known_at_registration": false
   },
   {
@@ -979,7 +979,7 @@
    "conviction_raw": 0.43,
    "outcome": "KILL",
    "reason": "",
-   "note": "KC1 1.443x family=ts_momentum universe=EFA/GSG/IEF/SPY/VNQ SPA p=1.0000 kc4=False. IDENTICAL TEST shared with 9 other specification(s): S198 S168 S156 S227 S204 S188 S144 S236 S232 S090 \u2014 same family and same universe, so one computation. Recorded on each, and they are ONE strategy for coverage purposes.",
+   "note": "KC1 1.443x family=ts_momentum universe=EFA/GSG/IEF/SPY/VNQ SPA p=1.0000 kc4=False. IDENTICAL TEST shared with 9 other specification(s): S198 S168 S156 S227 S204 S188 S144 S236 S232 S090 \u2014 same family and same universe, so one computation. Recorded on each, and they are ONE strategy for coverage purposes. WALK-FORWARD: 3/5 folds positive, per-fold [-0.004, 3.193, -0.149, 0.892, 1.63], anchored 1.112 vs rolling 1.112 (5 steps \u00b7 ANCHORED \u00b7 train~617 test~617 \u00b7 purge=5 embargo=5).",
    "known_at_registration": false
   },
   {
@@ -1009,7 +1009,7 @@
    "conviction_raw": 0.427,
    "outcome": "KILL",
    "reason": "",
-   "note": "KC1 1.718x family=ma_cross universe=EFA/GSG/IEF/SPY/VNQ SPA p=1.0000 kc4=False. IDENTICAL TEST shared with 4 other specification(s): MAF01 S155 S172 S242 S171 \u2014 same family and same universe, so one computation. Recorded on each, and they are ONE strategy for coverage purposes.",
+   "note": "KC1 1.718x family=ma_cross universe=EFA/GSG/IEF/SPY/VNQ SPA p=1.0000 kc4=False. IDENTICAL TEST shared with 4 other specification(s): MAF01 S155 S172 S242 S171 \u2014 same family and same universe, so one computation. Recorded on each, and they are ONE strategy for coverage purposes. WALK-FORWARD: 4/5 folds positive, per-fold [1.554, 1.825, -0.489, 1.533, 5.268], anchored 1.938 vs rolling 1.938 (5 steps \u00b7 ANCHORED \u00b7 train~617 test~617 \u00b7 purge=5 embargo=5).",
    "known_at_registration": false
   },
   {
@@ -1069,7 +1069,7 @@
    "conviction_raw": 0.45,
    "outcome": "KILL",
    "reason": "",
-   "note": "KC1 1.443x family=ts_momentum universe=EFA/GSG/IEF/SPY/VNQ SPA p=1.0000 kc4=False. IDENTICAL TEST shared with 9 other specification(s): S198 S168 S156 S227 S204 S188 S144 S236 S232 S090 \u2014 same family and same universe, so one computation. Recorded on each, and they are ONE strategy for coverage purposes.",
+   "note": "KC1 1.443x family=ts_momentum universe=EFA/GSG/IEF/SPY/VNQ SPA p=1.0000 kc4=False. IDENTICAL TEST shared with 9 other specification(s): S198 S168 S156 S227 S204 S188 S144 S236 S232 S090 \u2014 same family and same universe, so one computation. Recorded on each, and they are ONE strategy for coverage purposes. WALK-FORWARD: 3/5 folds positive, per-fold [-0.004, 3.193, -0.149, 0.892, 1.63], anchored 1.112 vs rolling 1.112 (5 steps \u00b7 ANCHORED \u00b7 train~617 test~617 \u00b7 purge=5 embargo=5).",
    "known_at_registration": false
   },
   {
@@ -1099,7 +1099,7 @@
    "conviction_raw": 0.414,
    "outcome": "KILL",
    "reason": "",
-   "note": "KC1 2.46x family=ts_momentum universe=DBC SPA p=0.2712 kc4=False. IDENTICAL TEST shared with 2 other specification(s): S220 S044 S033 \u2014 same family and same universe, so one computation. Recorded on each, and they are ONE strategy for coverage purposes.",
+   "note": "KC1 2.46x family=ts_momentum universe=DBC SPA p=0.2712 kc4=False. IDENTICAL TEST shared with 2 other specification(s): S220 S044 S033 \u2014 same family and same universe, so one computation. Recorded on each, and they are ONE strategy for coverage purposes. WALK-FORWARD: 3/5 folds positive, per-fold [0.143, -0.851, -0.692, 0.959, 3.43], anchored 0.598 vs rolling 0.598 (5 steps \u00b7 ANCHORED \u00b7 train~614 test~614 \u00b7 purge=5 embargo=5).",
    "known_at_registration": false
   },
   {
@@ -1109,7 +1109,7 @@
    "conviction_raw": 0.376,
    "outcome": "KILL",
    "reason": "",
-   "note": "KC1 2.46x family=ts_momentum universe=DBC SPA p=0.2712 kc4=False. IDENTICAL TEST shared with 2 other specification(s): S220 S044 S033 \u2014 same family and same universe, so one computation. Recorded on each, and they are ONE strategy for coverage purposes.",
+   "note": "KC1 2.46x family=ts_momentum universe=DBC SPA p=0.2712 kc4=False. IDENTICAL TEST shared with 2 other specification(s): S220 S044 S033 \u2014 same family and same universe, so one computation. Recorded on each, and they are ONE strategy for coverage purposes. WALK-FORWARD: 3/5 folds positive, per-fold [0.143, -0.851, -0.692, 0.959, 3.43], anchored 0.598 vs rolling 0.598 (5 steps \u00b7 ANCHORED \u00b7 train~614 test~614 \u00b7 purge=5 embargo=5).",
    "known_at_registration": false
   },
   {
@@ -1159,7 +1159,7 @@
    "conviction_raw": 0.41,
    "outcome": "KILL",
    "reason": "",
-   "note": "KC1 1.718x family=ma_cross universe=EFA/GSG/IEF/SPY/VNQ SPA p=1.0000 kc4=False. IDENTICAL TEST shared with 4 other specification(s): MAF01 S155 S172 S242 S171 \u2014 same family and same universe, so one computation. Recorded on each, and they are ONE strategy for coverage purposes.",
+   "note": "KC1 1.718x family=ma_cross universe=EFA/GSG/IEF/SPY/VNQ SPA p=1.0000 kc4=False. IDENTICAL TEST shared with 4 other specification(s): MAF01 S155 S172 S242 S171 \u2014 same family and same universe, so one computation. Recorded on each, and they are ONE strategy for coverage purposes. WALK-FORWARD: 4/5 folds positive, per-fold [1.554, 1.825, -0.489, 1.533, 5.268], anchored 1.938 vs rolling 1.938 (5 steps \u00b7 ANCHORED \u00b7 train~617 test~617 \u00b7 purge=5 embargo=5).",
    "known_at_registration": false
   },
   {
@@ -1169,7 +1169,7 @@
    "conviction_raw": 0.298,
    "outcome": "KILL",
    "reason": "",
-   "note": "KC1 -0.0x family=stretch_reversion universe=BTC-USD SPA p=1.0000 kc4=False. IDENTICAL TEST shared with 4 other specification(s): S030 S021 S223 S002 S123 \u2014 same family and same universe, so one computation. Recorded on each, and they are ONE strategy for coverage purposes.",
+   "note": "KC1 -0.0x family=stretch_reversion universe=BTC-USD SPA p=1.0000 kc4=False. IDENTICAL TEST shared with 4 other specification(s): S030 S021 S223 S002 S123 \u2014 same family and same universe, so one computation. Recorded on each, and they are ONE strategy for coverage purposes. WALK-FORWARD: 1/5 folds positive, per-fold [-0.815, 0.148, -0.679, -0.281, -0.619], anchored -0.449 vs rolling -0.449 (5 steps \u00b7 ANCHORED \u00b7 train~704 test~704 \u00b7 purge=5 embargo=5).",
    "known_at_registration": false
   },
   {
@@ -1209,7 +1209,7 @@
    "conviction_raw": 0.423,
    "outcome": "KILL",
    "reason": "",
-   "note": "KC1 0.531x family=breakout universe=SPY SPA p=1.0000 kc4=False. ",
+   "note": "KC1 0.531x family=breakout universe=SPY SPA p=1.0000 kc4=False.  WALK-FORWARD: 5/5 folds positive, per-fold [1.685, 1.831, 0.189, 3.166, 3.039], anchored 1.982 vs rolling 1.982 (5 steps \u00b7 ANCHORED \u00b7 train~617 test~617 \u00b7 purge=5 embargo=5).",
    "known_at_registration": false
   },
   {
@@ -1219,7 +1219,7 @@
    "conviction_raw": 0.402,
    "outcome": "KILL",
    "reason": "",
-   "note": "KC1 Nonex family=breakout universe=USO SPA p=0.0875 kc4=False. ",
+   "note": "KC1 Nonex family=breakout universe=USO SPA p=0.0875 kc4=False.  WALK-FORWARD: 2/5 folds positive, per-fold [-0.65, -0.417, -0.127, 0.577, 2.725], anchored 0.422 vs rolling 0.422 (5 steps \u00b7 ANCHORED \u00b7 train~609 test~609 \u00b7 purge=5 embargo=5).",
    "known_at_registration": false
   },
   {
@@ -1269,7 +1269,7 @@
    "conviction_raw": 0.385,
    "outcome": "KILL",
    "reason": "",
-   "note": "KC1 1.443x family=ts_momentum universe=EFA/GSG/IEF/SPY/VNQ SPA p=1.0000 kc4=False. IDENTICAL TEST shared with 9 other specification(s): S198 S168 S156 S227 S204 S188 S144 S236 S232 S090 \u2014 same family and same universe, so one computation. Recorded on each, and they are ONE strategy for coverage purposes.",
+   "note": "KC1 1.443x family=ts_momentum universe=EFA/GSG/IEF/SPY/VNQ SPA p=1.0000 kc4=False. IDENTICAL TEST shared with 9 other specification(s): S198 S168 S156 S227 S204 S188 S144 S236 S232 S090 \u2014 same family and same universe, so one computation. Recorded on each, and they are ONE strategy for coverage purposes. WALK-FORWARD: 3/5 folds positive, per-fold [-0.004, 3.193, -0.149, 0.892, 1.63], anchored 1.112 vs rolling 1.112 (5 steps \u00b7 ANCHORED \u00b7 train~617 test~617 \u00b7 purge=5 embargo=5).",
    "known_at_registration": false
   },
   {
@@ -1329,7 +1329,7 @@
    "conviction_raw": 0.383,
    "outcome": "KILL",
    "reason": "",
-   "note": "KC1 1.718x family=ma_cross universe=EFA/GSG/IEF/SPY/VNQ SPA p=1.0000 kc4=False. IDENTICAL TEST shared with 4 other specification(s): MAF01 S155 S172 S242 S171 \u2014 same family and same universe, so one computation. Recorded on each, and they are ONE strategy for coverage purposes.",
+   "note": "KC1 1.718x family=ma_cross universe=EFA/GSG/IEF/SPY/VNQ SPA p=1.0000 kc4=False. IDENTICAL TEST shared with 4 other specification(s): MAF01 S155 S172 S242 S171 \u2014 same family and same universe, so one computation. Recorded on each, and they are ONE strategy for coverage purposes. WALK-FORWARD: 4/5 folds positive, per-fold [1.554, 1.825, -0.489, 1.533, 5.268], anchored 1.938 vs rolling 1.938 (5 steps \u00b7 ANCHORED \u00b7 train~617 test~617 \u00b7 purge=5 embargo=5).",
    "known_at_registration": false
   },
   {
@@ -1389,7 +1389,7 @@
    "conviction_raw": 0.374,
    "outcome": "KILL",
    "reason": "",
-   "note": "KC1 2.095x family=breakout universe=DBC SPA p=0.3830 kc4=False. IDENTICAL TEST shared with 1 other specification(s): S045 S034 \u2014 same family and same universe, so one computation. Recorded on each, and they are ONE strategy for coverage purposes.",
+   "note": "KC1 2.095x family=breakout universe=DBC SPA p=0.3830 kc4=False. IDENTICAL TEST shared with 1 other specification(s): S045 S034 \u2014 same family and same universe, so one computation. Recorded on each, and they are ONE strategy for coverage purposes. WALK-FORWARD: 3/5 folds positive, per-fold [-0.618, 0.432, -0.014, 0.256, 1.979], anchored 0.407 vs rolling 0.407 (5 steps \u00b7 ANCHORED \u00b7 train~614 test~614 \u00b7 purge=5 embargo=5).",
    "known_at_registration": false
   },
   {
@@ -1429,7 +1429,7 @@
    "conviction_raw": 0.361,
    "outcome": "KILL",
    "reason": "",
-   "note": "KC1 Nonex family=breakout universe=FXE SPA p=0.2229 kc4=False. ",
+   "note": "KC1 Nonex family=breakout universe=FXE SPA p=0.2229 kc4=False.  WALK-FORWARD: 0/5 folds positive, per-fold [-0.359, -0.708, -0.597, -0.346, -0.454], anchored -0.493 vs rolling -0.493 (5 steps \u00b7 ANCHORED \u00b7 train~617 test~617 \u00b7 purge=5 embargo=5).",
    "known_at_registration": false
   },
   {
@@ -1479,7 +1479,7 @@
    "conviction_raw": 0.286,
    "outcome": "KILL",
    "reason": "",
-   "note": "KC1 -0.0x family=stretch_reversion universe=BTC-USD SPA p=1.0000 kc4=False. IDENTICAL TEST shared with 4 other specification(s): S030 S021 S223 S002 S123 \u2014 same family and same universe, so one computation. Recorded on each, and they are ONE strategy for coverage purposes.",
+   "note": "KC1 -0.0x family=stretch_reversion universe=BTC-USD SPA p=1.0000 kc4=False. IDENTICAL TEST shared with 4 other specification(s): S030 S021 S223 S002 S123 \u2014 same family and same universe, so one computation. Recorded on each, and they are ONE strategy for coverage purposes. WALK-FORWARD: 1/5 folds positive, per-fold [-0.815, 0.148, -0.679, -0.281, -0.619], anchored -0.449 vs rolling -0.449 (5 steps \u00b7 ANCHORED \u00b7 train~704 test~704 \u00b7 purge=5 embargo=5).",
    "known_at_registration": false
   },
   {
@@ -1499,7 +1499,7 @@
    "conviction_raw": 0.286,
    "outcome": "KILL",
    "reason": "",
-   "note": "KC1 -0.0x family=rsi_reversion universe=BTC-USD SPA p=1.0000 kc4=False. IDENTICAL TEST shared with 1 other specification(s): S055 S199 \u2014 same family and same universe, so one computation. Recorded on each, and they are ONE strategy for coverage purposes.",
+   "note": "KC1 -0.0x family=rsi_reversion universe=BTC-USD SPA p=1.0000 kc4=False. IDENTICAL TEST shared with 1 other specification(s): S055 S199 \u2014 same family and same universe, so one computation. Recorded on each, and they are ONE strategy for coverage purposes. WALK-FORWARD: 2/5 folds positive, per-fold [-0.749, 1.869, 0.034, -0.384, -0.847], anchored -0.015 vs rolling -0.015 (5 steps \u00b7 ANCHORED \u00b7 train~704 test~704 \u00b7 purge=5 embargo=5).",
    "known_at_registration": false
   },
   {
@@ -1569,7 +1569,7 @@
    "conviction_raw": 0.339,
    "outcome": "KILL",
    "reason": "",
-   "note": "KC1 0.481x family=ts_momentum universe=TLT SPA p=1.0000 kc4=False. ",
+   "note": "KC1 0.481x family=ts_momentum universe=TLT SPA p=1.0000 kc4=False.  WALK-FORWARD: 4/5 folds positive, per-fold [1.769, 0.102, 0.635, -0.804, 1.287], anchored 0.598 vs rolling 0.598 (5 steps \u00b7 ANCHORED \u00b7 train~617 test~617 \u00b7 purge=5 embargo=5).",
    "known_at_registration": false
   },
   {
@@ -1589,7 +1589,7 @@
    "conviction_raw": 0.332,
    "outcome": "KILL",
    "reason": "",
-   "note": "KC1 -0.018x family=ts_momentum universe=UUP SPA p=0.6064 kc4=False. ",
+   "note": "KC1 -0.018x family=ts_momentum universe=UUP SPA p=0.6064 kc4=False.  WALK-FORWARD: 2/5 folds positive, per-fold [-0.973, 2.196, -0.4, 2.431, -0.222], anchored 0.607 vs rolling 0.607 (5 steps \u00b7 ANCHORED \u00b7 train~581 test~581 \u00b7 purge=5 embargo=5).",
    "known_at_registration": false
   },
   {
@@ -1649,7 +1649,7 @@
    "conviction_raw": 0.335,
    "outcome": "KILL",
    "reason": "",
-   "note": "KC1 1.443x family=ts_momentum universe=EFA/GSG/IEF/SPY/VNQ SPA p=1.0000 kc4=False. IDENTICAL TEST shared with 9 other specification(s): S198 S168 S156 S227 S204 S188 S144 S236 S232 S090 \u2014 same family and same universe, so one computation. Recorded on each, and they are ONE strategy for coverage purposes.",
+   "note": "KC1 1.443x family=ts_momentum universe=EFA/GSG/IEF/SPY/VNQ SPA p=1.0000 kc4=False. IDENTICAL TEST shared with 9 other specification(s): S198 S168 S156 S227 S204 S188 S144 S236 S232 S090 \u2014 same family and same universe, so one computation. Recorded on each, and they are ONE strategy for coverage purposes. WALK-FORWARD: 3/5 folds positive, per-fold [-0.004, 3.193, -0.149, 0.892, 1.63], anchored 1.112 vs rolling 1.112 (5 steps \u00b7 ANCHORED \u00b7 train~617 test~617 \u00b7 purge=5 embargo=5).",
    "known_at_registration": false
   },
   {
@@ -1659,7 +1659,7 @@
    "conviction_raw": 0.274,
    "outcome": "KILL",
    "reason": "",
-   "note": "KC1 -0.0x family=stretch_reversion universe=BTC-USD SPA p=1.0000 kc4=False. IDENTICAL TEST shared with 4 other specification(s): S030 S021 S223 S002 S123 \u2014 same family and same universe, so one computation. Recorded on each, and they are ONE strategy for coverage purposes.",
+   "note": "KC1 -0.0x family=stretch_reversion universe=BTC-USD SPA p=1.0000 kc4=False. IDENTICAL TEST shared with 4 other specification(s): S030 S021 S223 S002 S123 \u2014 same family and same universe, so one computation. Recorded on each, and they are ONE strategy for coverage purposes. WALK-FORWARD: 1/5 folds positive, per-fold [-0.815, 0.148, -0.679, -0.281, -0.619], anchored -0.449 vs rolling -0.449 (5 steps \u00b7 ANCHORED \u00b7 train~704 test~704 \u00b7 purge=5 embargo=5).",
    "known_at_registration": false
   },
   {
@@ -1669,7 +1669,7 @@
    "conviction_raw": 0.328,
    "outcome": "KILL",
    "reason": "",
-   "note": "KC1 0.796x family=breakout universe=EFA/GSG/IEF/SPY/VNQ SPA p=1.0000 kc4=False. IDENTICAL TEST shared with 4 other specification(s): S143 S148 S127 S192 S206 \u2014 same family and same universe, so one computation. Recorded on each, and they are ONE strategy for coverage purposes.",
+   "note": "KC1 0.796x family=breakout universe=EFA/GSG/IEF/SPY/VNQ SPA p=1.0000 kc4=False. IDENTICAL TEST shared with 4 other specification(s): S143 S148 S127 S192 S206 \u2014 same family and same universe, so one computation. Recorded on each, and they are ONE strategy for coverage purposes. WALK-FORWARD: 4/5 folds positive, per-fold [0.017, 1.51, -0.523, 2.051, 3.987], anchored 1.409 vs rolling 1.409 (5 steps \u00b7 ANCHORED \u00b7 train~617 test~617 \u00b7 purge=5 embargo=5).",
    "known_at_registration": false
   },
   {
@@ -1689,7 +1689,7 @@
    "conviction_raw": 0.327,
    "outcome": "KILL",
    "reason": "",
-   "note": "KC1 -0.0x family=stretch_reversion universe=BTC-USD SPA p=1.0000 kc4=False. IDENTICAL TEST shared with 4 other specification(s): S030 S021 S223 S002 S123 \u2014 same family and same universe, so one computation. Recorded on each, and they are ONE strategy for coverage purposes.",
+   "note": "KC1 -0.0x family=stretch_reversion universe=BTC-USD SPA p=1.0000 kc4=False. IDENTICAL TEST shared with 4 other specification(s): S030 S021 S223 S002 S123 \u2014 same family and same universe, so one computation. Recorded on each, and they are ONE strategy for coverage purposes. WALK-FORWARD: 1/5 folds positive, per-fold [-0.815, 0.148, -0.679, -0.281, -0.619], anchored -0.449 vs rolling -0.449 (5 steps \u00b7 ANCHORED \u00b7 train~704 test~704 \u00b7 purge=5 embargo=5).",
    "known_at_registration": false
   },
   {
@@ -1759,7 +1759,7 @@
    "conviction_raw": 0.272,
    "outcome": "KILL",
    "reason": "",
-   "note": "KC1 4.2x family=ts_momentum universe=BTC-USD SPA p=0.3115 kc4=False. IDENTICAL TEST shared with 3 other specification(s): S140 S013 S001 S163 \u2014 same family and same universe, so one computation. Recorded on each, and they are ONE strategy for coverage purposes.",
+   "note": "KC1 4.2x family=ts_momentum universe=BTC-USD SPA p=0.3115 kc4=False. IDENTICAL TEST shared with 3 other specification(s): S140 S013 S001 S163 \u2014 same family and same universe, so one computation. Recorded on each, and they are ONE strategy for coverage purposes. WALK-FORWARD: 5/5 folds positive, per-fold [24.629, 11.592, 8.42, 1.249, 3.936], anchored 9.965 vs rolling 9.965 (5 steps \u00b7 ANCHORED \u00b7 train~704 test~704 \u00b7 purge=5 embargo=5).",
    "known_at_registration": false
   },
   {
@@ -1819,7 +1819,7 @@
    "conviction_raw": 0.323,
    "outcome": "KILL",
    "reason": "",
-   "note": "KC1 0.796x family=breakout universe=EFA/GSG/IEF/SPY/VNQ SPA p=1.0000 kc4=False. IDENTICAL TEST shared with 4 other specification(s): S143 S148 S127 S192 S206 \u2014 same family and same universe, so one computation. Recorded on each, and they are ONE strategy for coverage purposes.",
+   "note": "KC1 0.796x family=breakout universe=EFA/GSG/IEF/SPY/VNQ SPA p=1.0000 kc4=False. IDENTICAL TEST shared with 4 other specification(s): S143 S148 S127 S192 S206 \u2014 same family and same universe, so one computation. Recorded on each, and they are ONE strategy for coverage purposes. WALK-FORWARD: 4/5 folds positive, per-fold [0.017, 1.51, -0.523, 2.051, 3.987], anchored 1.409 vs rolling 1.409 (5 steps \u00b7 ANCHORED \u00b7 train~617 test~617 \u00b7 purge=5 embargo=5).",
    "known_at_registration": false
   },
   {
@@ -1829,7 +1829,7 @@
    "conviction_raw": 0.313,
    "outcome": "KILL",
    "reason": "",
-   "note": "KC1 11.851x family=breakout universe=BTC-USD SPA p=0.3300 kc4=False. IDENTICAL TEST shared with 1 other specification(s): S025 S122 \u2014 same family and same universe, so one computation. Recorded on each, and they are ONE strategy for coverage purposes.",
+   "note": "KC1 11.851x family=breakout universe=BTC-USD SPA p=0.3300 kc4=False. IDENTICAL TEST shared with 1 other specification(s): S025 S122 \u2014 same family and same universe, so one computation. Recorded on each, and they are ONE strategy for coverage purposes. WALK-FORWARD: 4/5 folds positive, per-fold [25.911, 7.892, 10.631, 11.277, -0.114], anchored 11.119 vs rolling 11.119 (5 steps \u00b7 ANCHORED \u00b7 train~704 test~704 \u00b7 purge=5 embargo=5).",
    "known_at_registration": false
   },
   {
@@ -1839,7 +1839,7 @@
    "conviction_raw": 0.269,
    "outcome": "KILL",
    "reason": "",
-   "note": "KC1 -0.0x family=stretch_reversion universe=BTC-USD SPA p=1.0000 kc4=False. IDENTICAL TEST shared with 4 other specification(s): S030 S021 S223 S002 S123 \u2014 same family and same universe, so one computation. Recorded on each, and they are ONE strategy for coverage purposes.",
+   "note": "KC1 -0.0x family=stretch_reversion universe=BTC-USD SPA p=1.0000 kc4=False. IDENTICAL TEST shared with 4 other specification(s): S030 S021 S223 S002 S123 \u2014 same family and same universe, so one computation. Recorded on each, and they are ONE strategy for coverage purposes. WALK-FORWARD: 1/5 folds positive, per-fold [-0.815, 0.148, -0.679, -0.281, -0.619], anchored -0.449 vs rolling -0.449 (5 steps \u00b7 ANCHORED \u00b7 train~704 test~704 \u00b7 purge=5 embargo=5).",
    "known_at_registration": false
   },
   {
@@ -1879,7 +1879,7 @@
    "conviction_raw": 0.305,
    "outcome": "KILL",
    "reason": "",
-   "note": "KC1 1.957x family=xs_momentum universe=EFA/GSG/IEF/SPY/VNQ SPA p=0.2878 kc4=False. IDENTICAL TEST shared with 2 other specification(s): S212 S167 S157 \u2014 same family and same universe, so one computation. Recorded on each, and they are ONE strategy for coverage purposes.",
+   "note": "KC1 1.957x family=xs_momentum universe=EFA/GSG/IEF/SPY/VNQ SPA p=0.2878 kc4=False. IDENTICAL TEST shared with 2 other specification(s): S212 S167 S157 \u2014 same family and same universe, so one computation. Recorded on each, and they are ONE strategy for coverage purposes. WALK-FORWARD: 5/5 folds positive, per-fold [1.715, 4.368, 0.14, 0.93, 0.65], anchored 1.561 vs rolling 1.561 (5 steps \u00b7 ANCHORED \u00b7 train~617 test~617 \u00b7 purge=5 embargo=5).",
    "known_at_registration": false
   },
   {
@@ -1929,7 +1929,7 @@
    "conviction_raw": 0.303,
    "outcome": "KILL",
    "reason": "",
-   "note": "KC1 1.443x family=ts_momentum universe=EFA/GSG/IEF/SPY/VNQ SPA p=1.0000 kc4=False. IDENTICAL TEST shared with 9 other specification(s): S198 S168 S156 S227 S204 S188 S144 S236 S232 S090 \u2014 same family and same universe, so one computation. Recorded on each, and they are ONE strategy for coverage purposes.",
+   "note": "KC1 1.443x family=ts_momentum universe=EFA/GSG/IEF/SPY/VNQ SPA p=1.0000 kc4=False. IDENTICAL TEST shared with 9 other specification(s): S198 S168 S156 S227 S204 S188 S144 S236 S232 S090 \u2014 same family and same universe, so one computation. Recorded on each, and they are ONE strategy for coverage purposes. WALK-FORWARD: 3/5 folds positive, per-fold [-0.004, 3.193, -0.149, 0.892, 1.63], anchored 1.112 vs rolling 1.112 (5 steps \u00b7 ANCHORED \u00b7 train~617 test~617 \u00b7 purge=5 embargo=5).",
    "known_at_registration": false
   },
   {
@@ -1959,7 +1959,7 @@
    "conviction_raw": 0.277,
    "outcome": "KILL",
    "reason": "",
-   "note": "KC1 4.2x family=ts_momentum universe=BTC-USD SPA p=0.3115 kc4=False. IDENTICAL TEST shared with 3 other specification(s): S140 S013 S001 S163 \u2014 same family and same universe, so one computation. Recorded on each, and they are ONE strategy for coverage purposes.",
+   "note": "KC1 4.2x family=ts_momentum universe=BTC-USD SPA p=0.3115 kc4=False. IDENTICAL TEST shared with 3 other specification(s): S140 S013 S001 S163 \u2014 same family and same universe, so one computation. Recorded on each, and they are ONE strategy for coverage purposes. WALK-FORWARD: 5/5 folds positive, per-fold [24.629, 11.592, 8.42, 1.249, 3.936], anchored 9.965 vs rolling 9.965 (5 steps \u00b7 ANCHORED \u00b7 train~704 test~704 \u00b7 purge=5 embargo=5).",
    "known_at_registration": false
   },
   {
@@ -1989,7 +1989,7 @@
    "conviction_raw": 0.274,
    "outcome": "KILL",
    "reason": "",
-   "note": "KC1 2.095x family=breakout universe=DBC SPA p=0.3830 kc4=False. IDENTICAL TEST shared with 1 other specification(s): S045 S034 \u2014 same family and same universe, so one computation. Recorded on each, and they are ONE strategy for coverage purposes.",
+   "note": "KC1 2.095x family=breakout universe=DBC SPA p=0.3830 kc4=False. IDENTICAL TEST shared with 1 other specification(s): S045 S034 \u2014 same family and same universe, so one computation. Recorded on each, and they are ONE strategy for coverage purposes. WALK-FORWARD: 3/5 folds positive, per-fold [-0.618, 0.432, -0.014, 0.256, 1.979], anchored 0.407 vs rolling 0.407 (5 steps \u00b7 ANCHORED \u00b7 train~614 test~614 \u00b7 purge=5 embargo=5).",
    "known_at_registration": false
   },
   {
@@ -2029,7 +2029,7 @@
    "conviction_raw": 0.261,
    "outcome": "KILL",
    "reason": "",
-   "note": "KC1 2.46x family=ts_momentum universe=DBC SPA p=0.2712 kc4=False. IDENTICAL TEST shared with 2 other specification(s): S220 S044 S033 \u2014 same family and same universe, so one computation. Recorded on each, and they are ONE strategy for coverage purposes.",
+   "note": "KC1 2.46x family=ts_momentum universe=DBC SPA p=0.2712 kc4=False. IDENTICAL TEST shared with 2 other specification(s): S220 S044 S033 \u2014 same family and same universe, so one computation. Recorded on each, and they are ONE strategy for coverage purposes. WALK-FORWARD: 3/5 folds positive, per-fold [0.143, -0.851, -0.692, 0.959, 3.43], anchored 0.598 vs rolling 0.598 (5 steps \u00b7 ANCHORED \u00b7 train~614 test~614 \u00b7 purge=5 embargo=5).",
    "known_at_registration": false
   },
   {
@@ -2049,7 +2049,7 @@
    "conviction_raw": 0.273,
    "outcome": "KILL",
    "reason": "",
-   "note": "KC1 4.2x family=ts_momentum universe=BTC-USD SPA p=0.3115 kc4=False. IDENTICAL TEST shared with 3 other specification(s): S140 S013 S001 S163 \u2014 same family and same universe, so one computation. Recorded on each, and they are ONE strategy for coverage purposes.",
+   "note": "KC1 4.2x family=ts_momentum universe=BTC-USD SPA p=0.3115 kc4=False. IDENTICAL TEST shared with 3 other specification(s): S140 S013 S001 S163 \u2014 same family and same universe, so one computation. Recorded on each, and they are ONE strategy for coverage purposes. WALK-FORWARD: 5/5 folds positive, per-fold [24.629, 11.592, 8.42, 1.249, 3.936], anchored 9.965 vs rolling 9.965 (5 steps \u00b7 ANCHORED \u00b7 train~704 test~704 \u00b7 purge=5 embargo=5).",
    "known_at_registration": false
   },
   {
@@ -2059,7 +2059,7 @@
    "conviction_raw": 0.382,
    "outcome": "KILL",
    "reason": "",
-   "note": "KC1 1.443x family=ts_momentum universe=EFA/GSG/IEF/SPY/VNQ SPA p=1.0000 kc4=False. IDENTICAL TEST shared with 9 other specification(s): S198 S168 S156 S227 S204 S188 S144 S236 S232 S090 \u2014 same family and same universe, so one computation. Recorded on each, and they are ONE strategy for coverage purposes.",
+   "note": "KC1 1.443x family=ts_momentum universe=EFA/GSG/IEF/SPY/VNQ SPA p=1.0000 kc4=False. IDENTICAL TEST shared with 9 other specification(s): S198 S168 S156 S227 S204 S188 S144 S236 S232 S090 \u2014 same family and same universe, so one computation. Recorded on each, and they are ONE strategy for coverage purposes. WALK-FORWARD: 3/5 folds positive, per-fold [-0.004, 3.193, -0.149, 0.892, 1.63], anchored 1.112 vs rolling 1.112 (5 steps \u00b7 ANCHORED \u00b7 train~617 test~617 \u00b7 purge=5 embargo=5).",
    "known_at_registration": false
   },
   {
@@ -2239,7 +2239,7 @@
    "conviction_raw": 0.413,
    "outcome": "KILL",
    "reason": "",
-   "note": "KC1 -0.009x family=seasonality universe=SPY SPA p=1.0000 kc4=False. IDENTICAL TEST shared with 1 other specification(s): S031 S095 \u2014 same family and same universe, so one computation. Recorded on each, and they are ONE strategy for coverage purposes.",
+   "note": "KC1 -0.009x family=seasonality universe=SPY SPA p=1.0000 kc4=False. IDENTICAL TEST shared with 1 other specification(s): S031 S095 \u2014 same family and same universe, so one computation. Recorded on each, and they are ONE strategy for coverage purposes. WALK-FORWARD: 3/5 folds positive, per-fold [0.059, 0.963, -0.403, -0.047, 5.381], anchored 1.191 vs rolling 1.191 (5 steps \u00b7 ANCHORED \u00b7 train~617 test~617 \u00b7 purge=5 embargo=5).",
    "known_at_registration": false
   },
   {
@@ -2249,7 +2249,7 @@
    "conviction_raw": 0.251,
    "outcome": "KILL",
    "reason": "",
-   "note": "KC1 11.851x family=breakout universe=BTC-USD SPA p=0.3300 kc4=False. IDENTICAL TEST shared with 1 other specification(s): S025 S122 \u2014 same family and same universe, so one computation. Recorded on each, and they are ONE strategy for coverage purposes.",
+   "note": "KC1 11.851x family=breakout universe=BTC-USD SPA p=0.3300 kc4=False. IDENTICAL TEST shared with 1 other specification(s): S025 S122 \u2014 same family and same universe, so one computation. Recorded on each, and they are ONE strategy for coverage purposes. WALK-FORWARD: 4/5 folds positive, per-fold [25.911, 7.892, 10.631, 11.277, -0.114], anchored 11.119 vs rolling 11.119 (5 steps \u00b7 ANCHORED \u00b7 train~704 test~704 \u00b7 purge=5 embargo=5).",
    "known_at_registration": false
   },
   {
@@ -2329,7 +2329,7 @@
    "conviction_raw": 0.305,
    "outcome": "KILL",
    "reason": "",
-   "note": "KC1 -0.373x family=seasonality universe=UUP SPA p=1.0000 kc4=False. ",
+   "note": "KC1 -0.373x family=seasonality universe=UUP SPA p=1.0000 kc4=False.  WALK-FORWARD: 1/5 folds positive, per-fold [-0.053, 0.293, -0.984, -0.995, -0.453], anchored -0.438 vs rolling -0.438 (5 steps \u00b7 ANCHORED \u00b7 train~581 test~581 \u00b7 purge=5 embargo=5).",
    "known_at_registration": false
   },
   {
@@ -2369,7 +2369,7 @@
    "conviction_raw": 0.206,
    "outcome": "KILL",
    "reason": "",
-   "note": "KC1 1.443x family=ts_momentum universe=EFA/GSG/IEF/SPY/VNQ SPA p=1.0000 kc4=False. IDENTICAL TEST shared with 9 other specification(s): S198 S168 S156 S227 S204 S188 S144 S236 S232 S090 \u2014 same family and same universe, so one computation. Recorded on each, and they are ONE strategy for coverage purposes.",
+   "note": "KC1 1.443x family=ts_momentum universe=EFA/GSG/IEF/SPY/VNQ SPA p=1.0000 kc4=False. IDENTICAL TEST shared with 9 other specification(s): S198 S168 S156 S227 S204 S188 S144 S236 S232 S090 \u2014 same family and same universe, so one computation. Recorded on each, and they are ONE strategy for coverage purposes. WALK-FORWARD: 3/5 folds positive, per-fold [-0.004, 3.193, -0.149, 0.892, 1.63], anchored 1.112 vs rolling 1.112 (5 steps \u00b7 ANCHORED \u00b7 train~617 test~617 \u00b7 purge=5 embargo=5).",
    "known_at_registration": false
   },
   {
@@ -2389,7 +2389,7 @@
    "conviction_raw": 0.215,
    "outcome": "KILL",
    "reason": "",
-   "note": "KC1 4.2x family=ts_momentum universe=BTC-USD SPA p=0.3115 kc4=False. IDENTICAL TEST shared with 3 other specification(s): S140 S013 S001 S163 \u2014 same family and same universe, so one computation. Recorded on each, and they are ONE strategy for coverage purposes.",
+   "note": "KC1 4.2x family=ts_momentum universe=BTC-USD SPA p=0.3115 kc4=False. IDENTICAL TEST shared with 3 other specification(s): S140 S013 S001 S163 \u2014 same family and same universe, so one computation. Recorded on each, and they are ONE strategy for coverage purposes. WALK-FORWARD: 5/5 folds positive, per-fold [24.629, 11.592, 8.42, 1.249, 3.936], anchored 9.965 vs rolling 9.965 (5 steps \u00b7 ANCHORED \u00b7 train~704 test~704 \u00b7 purge=5 embargo=5).",
    "known_at_registration": false
   },
   {
