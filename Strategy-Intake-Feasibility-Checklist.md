@@ -438,36 +438,17 @@ its pool cannot be deflated at all.
 
 ---
 
-## E15a — Family conventions (companion ruling — NOT YET MADE)
+## E15a — Family conventions
 
-**STATUS: OUTSTANDING. Section E is ratified; E15a is not.** Until the
-conventions exist, E10 and E15 fall through precedence level 3 and land on
-`SPEC SILENT` for most strategies — which is the correct behaviour and is
-the ruling list this section is meant to produce.
+**RATIFIED by Hussain, 2026-08-25.** Ten families, set out in full at the
+end of this file. Two of the ten — `ratio` and `threshold_macro` — carry NO
+convention and return `SPEC SILENT` by default, because the field has no
+published standard for them and inventing one would be a specification act
+wearing a citation's clothes.
 
-To be ratified once, separately, and cited by E10 and E15 rather than
-re-decided per strategy. Roughly nine entries, each the published form of its
-family — Donchian 20/10, the 200-day line, 12-month absolute momentum, RSI(14)
-at 30/70, 2σ Bollinger, and so on.
-
-**Two rules govern their use, and the second is the one that was learned the
-hard way:**
-
-1. **A convention supplies only what the spec OMITS.** Where the spec states a
-   value, the spec wins. 51 of 244 name their own indicator and periods.
-2. **A convention is cited on the run, never absorbed into it.** A strategy
-   tested on its family's convention has been tested as *the canonical form of
-   its family* — a real test of the family and a weaker test of the specific
-   idea. Every such run states which fields came from the convention.
-
-**Why rule 1 is stated explicitly.** On 2026-08-25 an automated pass applied
-family defaults *over* values the specs had already written. S198 (`ROC(n)`),
-S211 (`SPY vs 200dma`) and S168 (`20-day high`) were all mapped to one 252-bar
-momentum rule; 74 strategies produced **19 distinct results**, 63 sharing an
-answer with another. All 72 runs were retracted under MAF05's ruling — *a
-strategy tested as something else is not a weak result, it is not a result.*
-
----
+The two rules governing their use are stated there and are load-bearing:
+a convention supplies only what the spec OMITS, and it is CITED on the run
+rather than absorbed into it.
 
 ## E16 — Duplicate detection (consequence, not a field)
 
@@ -503,3 +484,211 @@ roughly 244 × 7 fields, of which the conventions in E15a would supply the
 majority. **It is not proposed here**, because how much of the library is
 worth specifying is a judgement about where effort goes, not a fact about the
 checklist.
+
+---
+---
+
+# E15a — Family conventions
+
+**Status: RATIFIED by Hussain, 2026-08-25.** Companion ruling to Section E.
+The record of ratification is the dated entry in `MILESTONE_LEDGER.md`.
+
+---
+
+## What this is, and the two rules that govern its use
+
+Ten families. Each supplies the **entry form, the exit rule, the
+pre-registered candidate and the sweep grid** for strategies whose own spec
+omits them. Ratified once and cited, so the decision is made ten times rather
+than 244.
+
+**RULE 1 — A convention supplies ONLY what the spec omits.** Where the spec
+states a value, the spec wins. 51 of 244 name their own indicator and periods;
+S168 says "20-day high" and gets 20, not this table's number.
+
+*Why this is stated first: on 2026-08-25 an automated pass applied family
+defaults OVER values the specs already carried. 74 strategies produced 19
+distinct results, 63 sharing an answer with another, and all 72 runs were
+retracted under MAF05's ruling.*
+
+**RULE 2 — A convention is CITED on the run, never absorbed into it.** A
+strategy tested on its family's convention has been tested as *the canonical
+form of its family* — a real test of the family and a weaker test of the
+specific idea. Every run states which fields came from here.
+
+---
+
+## The ten families
+
+Every entry carries its provenance under R1. **Where no published convention
+exists, that is stated — a fabricated citation would be worse than an honest
+a-priori.**
+
+### 1. `breakout` — channel breakout
+
+| | |
+|---|---|
+| entry | close ≥ highest close of the prior **N** bars |
+| exit | close ≤ lowest close of the prior **M** bars |
+| candidate | **N=20, M=10** |
+| sweep | N ∈ {20, 40, 55, 100} × M ∈ {10, 20, 40}, M ≤ N |
+
+**R1 — primary source cited:** Donchian channels as operationalised by the
+Turtle trading rules (Dennis & Eckhardt, 1983), System 1 = 20-day entry /
+10-day exit, System 2 = 55/20. *Verification status: the 20/10 and 55/20 pairs
+are consistently reported across secondary sources; the original private
+training document has not been read directly.*
+
+### 2. `ma_cross` — price versus a moving average
+
+| | |
+|---|---|
+| entry | close > SMA(**N**) |
+| exit | close ≤ SMA(**N**) — the same line, no separate stop |
+| candidate | **N=200** (daily) |
+| sweep | N ∈ {50, 100, 150, 200, 250} |
+
+**R1 — primary source cited:** Faber, *A Quantitative Approach to Tactical
+Asset Allocation* (2007), which uses a **10-month** SMA on monthly data. The
+200-day daily figure is the conventional daily analogue, **not Faber's own
+parameter** — that substitution is `chosen a priori` and is stated wherever
+this convention is cited.
+
+### 3. `ts_momentum` — absolute / time-series momentum
+
+| | |
+|---|---|
+| entry | trailing **N**-bar return > 0 |
+| exit | trailing **N**-bar return ≤ 0 |
+| candidate | **N=252** (12 months) |
+| sweep | N ∈ {63, 126, 189, 252} |
+
+**R1 — primary source cited:** Moskowitz, Ooi & Pedersen, *Time Series
+Momentum*, Journal of Financial Economics (2012) — 12-month lookback.
+Antonacci, *Dual Momentum Investing* (2014), uses the same horizon for
+absolute momentum.
+
+### 4. `xs_momentum` — cross-sectional momentum
+
+| | |
+|---|---|
+| entry | rank the universe on trailing return **skipping the most recent month**; hold the top **K** |
+| exit | rebalance monthly; fall out of the top K → out |
+| candidate | **12-1 lookback, K = top third** |
+| sweep | lookback ∈ {6-1, 12-1} × K ∈ {top 1, top 2, top third} |
+
+**R1 — primary source cited:** Jegadeesh & Titman, *Returns to Buying Winners
+and Selling Losers*, Journal of Finance (1993). **The one-month skip is part
+of the convention, not an embellishment** — it exists to avoid the short-term
+reversal that contaminates the most recent month, and omitting it tests a
+different effect.
+
+### 5. `stretch_reversion` — overextension fade
+
+| | |
+|---|---|
+| entry | close < SMA(**N**) − **k**σ, σ over the same N |
+| exit | close ≥ SMA(N) — revert to the mean, no separate target |
+| candidate | **N=20, k=2.0** |
+| sweep | N ∈ {20, 50, 100} × k ∈ {1.5, 2.0, 2.5} |
+
+**R1 — primary source cited:** Bollinger Bands (John Bollinger), standard
+parameterisation 20-period SMA ± 2σ. *Verification status: the 20/2 default is
+universal across charting platforms and Bollinger's own writing; no page
+citation held.*
+
+### 6. `rsi_reversion` — RSI extreme
+
+| | |
+|---|---|
+| entry | RSI(**n**) < **lower** |
+| exit | RSI(n) > **upper** |
+| candidate | **n=14, lower=30, upper=70** |
+| sweep | n ∈ {7, 14, 21} × (lower, upper) ∈ {(20,80), (30,70), (35,65)} |
+
+**R1 — primary source cited:** Wilder, *New Concepts in Technical Trading
+Systems* (1978), which defines RSI with a 14-period default and the 30/70
+lines. **Given its own family** because 34 of 244 specs name RSI explicitly —
+folding it into `stretch_reversion` would apply a Bollinger parameterisation
+to a Wilder indicator.
+
+### 7. `vol_target` — inverse-volatility weighting
+
+| | |
+|---|---|
+| weights | proportional to 1/σ over a trailing **N** bars, normalised |
+| rebalance | monthly, on the month turn |
+| candidate | **N=60** |
+| sweep | N ∈ {20, 60, 120, 250} |
+
+**R1 — chosen a priori.** Inverse-vol weighting is standard practice and the
+60-day trailing window is common, but **there is no single canonical published
+parameterisation** the way there is for Donchian or RSI. 60 bars is roughly a
+quarter — long enough to be stable, short enough to respond to a volatility
+regime change. Stated as a choice, not a citation.
+
+### 8. `seasonality` — turn of the month
+
+| | |
+|---|---|
+| entry | the last trading day of a month |
+| exit | after **d** trading days of the new month |
+| candidate | **d=3** |
+| sweep | d ∈ {1, 3, 5} |
+
+**R1 — primary source cited:** Ariel, *A Monthly Effect in Stock Returns*,
+Journal of Financial Economics (1987); Lakonishok & Smidt, *Are Seasonal
+Anomalies Real?*, Review of Financial Studies (1988). The last-day-plus-first-
+three window is the form these report. *Verification status: the window is
+consistently reported in secondary literature; original papers not read
+directly.*
+
+### 9. `ratio` — cross-asset ratio signal
+
+**NO CONVENTION. `SPEC SILENT` by default.**
+
+There is no canonical parameterisation for "trade on the copper/gold ratio."
+The signal could be a level, a moving-average cross of the ratio, a z-score or
+a rate of change; each is a different strategy, and choosing between them is
+a specification act, not a default.
+
+**A strategy in this family is not runnable until its own spec names the
+form.** S049 is the standing example: scored, ranked, and given a data vendor
+before anyone checked what its trigger actually was.
+
+### 10. `threshold_macro` — macro level trigger
+
+**NO CONVENTION. `SPEC SILENT` by default.**
+
+"VIX > 30" and "VIX > 40" are different strategies and neither is a published
+standard. Where a spec names the level (S054's ruling names VIX > 40, HY OAS >
+800bps), that level is `from spec` at precedence level 1. Where it does not,
+there is nothing to inherit.
+
+---
+
+## What is deliberately NOT in this table
+
+**Position sizing beyond E13's `full`.** Sizing is a capital decision and the
+2026-08-19 regime-sizing ruling's multipliers remain unmade. A convention here
+would take that decision by the back door.
+
+**Stop-losses.** Only `breakout` and `rsi_reversion` carry an exit that is not
+simply the entry condition ceasing. A stop multiplier is the most tunable knob
+in systematic trading and there is no canonical value; where a spec names one
+(S167's ATR stop), it is `from spec` with the multiplier stated separately.
+
+**Any threshold that decides a pass.** These set what is TESTED, never what
+counts as success. KC1–KC5 are untouched.
+
+---
+
+## Two families out of ten have no convention, and that is the point
+
+`ratio` and `threshold_macro` return `SPEC SILENT`. That is not a gap in this
+ruling — it is the ruling correctly declining to invent a standard where the
+field has none, and it routes those strategies to a specification decision
+instead of a silent default.
+
+Eight families with a convention, two without, and every citation's
+verification status stated.

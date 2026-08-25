@@ -20021,3 +20021,84 @@ ratification rather than kept beside the ratified text — two copies of one
 rule is R-002. Git history holds it.
 
 Status: **M14 BLOCKED, unchanged.**
+
+---
+
+## Addendum 92 — E15a ratified: ten family conventions, two of which decline to exist
+
+**Date:** 2026-08-25
+**Ruled by:** Hussain
+**Suite:** 2,985 collected, 2,979 passed, 6 skipped (no code changed).
+
+### What was ratified
+
+Ten family conventions, set out in full in
+`Strategy-Intake-Feasibility-Checklist.md`. Each supplies the entry form, exit
+rule, pre-registered candidate and sweep grid for strategies whose own spec
+omits them — the decision made ten times rather than 244.
+
+**Eight carry a convention. Two decline to.**
+
+| family | candidate | basis |
+|---|---|---|
+| `breakout` | Donchian 20/10 | Turtle rules (Dennis & Eckhardt, 1983) |
+| `ma_cross` | SMA(200) | Faber (2007), with the daily/monthly substitution STATED |
+| `ts_momentum` | 252-bar | Moskowitz, Ooi & Pedersen (2012) |
+| `xs_momentum` | 12-1, top third | Jegadeesh & Titman (1993) |
+| `stretch_reversion` | SMA(20) − 2σ | Bollinger |
+| `rsi_reversion` | RSI(14), 30/70 | Wilder (1978) |
+| `vol_target` | 60-bar inverse vol | **chosen a priori — no canonical exists** |
+| `seasonality` | last day + 3 | Ariel (1987), Lakonishok & Smidt (1988) |
+| `ratio` | **NO CONVENTION** | the field has no standard |
+| `threshold_macro` | **NO CONVENTION** | "VIX > 30" and "VIX > 40" are different strategies |
+
+### Three things done deliberately
+
+**1. `ratio` and `threshold_macro` return `SPEC SILENT`.** There is no
+canonical parameterisation for "trade the copper/gold ratio" — the signal
+could be a level, an MA cross of the ratio, a z-score or a rate of change, and
+each is a different strategy. Inventing one would be a specification act
+wearing a citation's clothes. **S049 is the standing example**: scored, ranked
+and given a data vendor before anyone checked what its trigger was.
+
+**2. Verification status is stated per citation.** Where the parameterisation
+is consistently reported in secondary sources but the original has not been
+read directly — the Turtle 20/10, Bollinger's 20/2, the turn-of-month window
+— that is recorded rather than implied. A citation nobody has opened is still
+better than a fabrication, and saying which it is costs nothing.
+
+**3. `ma_cross` records a substitution.** Faber (2007) uses a **10-month** SMA
+on monthly data; the 200-day daily figure is the conventional analogue and is
+**not Faber's own parameter**. That is `chosen a priori` and travels with
+every citation of the convention.
+
+**4. `rsi_reversion` was split out** rather than folded into
+`stretch_reversion`, because 34 of 244 specs name RSI explicitly and folding
+it in would apply a Bollinger parameterisation to a Wilder indicator.
+
+### What is deliberately absent
+
+**Position sizing beyond `full`** — sizing is a capital decision and the
+2026-08-19 regime-sizing multipliers remain unmade; a convention here would
+take that by the back door.
+
+**Stop-losses** — the most tunable knob in systematic trading, with no
+canonical value. Only `breakout` and `rsi_reversion` carry an exit that is not
+simply the entry condition ceasing.
+
+**Anything that decides a pass** — these set what is TESTED, never what counts
+as success. KC1–KC5 untouched.
+
+### What this now unblocks
+
+Section E can be run across the library and will return real specifications
+rather than `SPEC SILENT` for the eight covered families. The two uncovered
+ones route to a specification decision, which is the correct destination.
+
+The recommended next act is **not** specifying all 244: it is a stratified
+sample — three per family, spread across the conviction range — run properly,
+to answer whether any family survives before spending ~65 hours on coverage.
+Nine strategies have been tested and nine died; that prior should govern the
+spend.
+
+Status: **M14 BLOCKED, unchanged.**
