@@ -89,20 +89,99 @@ def test_no_two_strategies_claim_an_identical_kc1():
 
 def test_the_batch_rows_are_all_retracted():
     """The 72 that already happened stay retracted. If a later act revives
-    one without giving it its own mechanism, this fails."""
+    one without giving it its own mechanism, this fails.
+
+    **REPAIRED 2026-08-25 (§46.3), ruled by Hussain. The INTENT is unchanged;
+    the MECHANISM was wrong.**
+
+    ~~`if not RETRACTED.search(ids[-1])` — the retraction had to be the LAST
+    row in the file.~~ Struck. That asked *"is the retraction the last line?"*
+    where the docstring above asks *"has a later act REVIVED one?"*. The two
+    were indistinguishable for exactly as long as nothing new was ever
+    recorded.
+
+    `post_test.jsonl` is append-only. So the first legitimate new run for a
+    batch strategy appends after the retraction, the retraction stops being
+    last, and the check reports a revival that did not happen:
+
+        S132-runnable-2026-08-25          <- the collapsed batch run
+        S132-runnable-2026-08-25
+        S132-BATCH-RETRACTION-2026-08-25  <- retracts the two above
+        spec-5a8ac006e33b                 <- a NEW run, its own mechanism
+
+    Nothing is revived there. The fourth row comes from a runner that reads
+    each strategy's own Section E specification instead of inferring a family
+    — which is the mechanism MAF05's ruling demanded before anything could be
+    recorded again.
+
+    **WHAT IT COST WHILE IT STOOD.** 73 strategies carry a batch row, and 75
+    specifications are runnable. As written, satisfying the check and
+    recording a result were mutually exclusive, permanently — not just for
+    this runner and not just today. It embargoed a set of STRATEGIES where the
+    ruling retracted a set of RESULTS.
+
+    **WHAT THE REPAIR GIVES UP.** The struck version incidentally guaranteed
+    that no batch strategy had ANY post-retraction row — a stronger property
+    than this docstring claims or the ruling requires. It arrived as a side
+    effect of `[-1]` rather than as a decision. If that property is wanted, it
+    needs its own rule and its own name.
+
+    Found by the failure itself, not by review: the repair was ruled
+    separately from the build that exposed it, on R3's requirement that a
+    check is never changed in the same act as a build.
+    """
     revived = []
     for path in sorted(BACKTESTS.glob("*/post_test.jsonl")):
         rows = [json.loads(line) for line in
                 path.read_text(encoding="utf-8").splitlines() if line.strip()]
         ids = [r.get("run_id") or "" for r in rows]
-        if not any("-runnable-2026-08-25" in i for i in ids):
+        batch = [i for i, x in enumerate(ids) if "-runnable-2026-08-25" in x]
+        if not batch:
             continue
-        if not RETRACTED.search(ids[-1]):
+        # **EVERY BATCH ROW MUST BE FOLLOWED BY A RETRACTION.** Anchored on
+        # the LAST batch row, so appending a fresh batch row after an existing
+        # retraction — an actual revival — still fails.
+        if not any(RETRACTED.search(x) for x in ids[batch[-1] + 1:]):
             revived.append(path.parent.name)
     assert not revived, (
-        f"{revived} carry a `-runnable-2026-08-25` row that is no longer "
-        "superseded by its retraction. Those runs collapsed 74 strategies "
-        "onto 19 results; reviving one needs its own mechanism first.")
+        f"{revived} carry a `-runnable-2026-08-25` row with no retraction "
+        "after it. Those runs collapsed 74 strategies onto 19 results; "
+        "reviving one needs its own mechanism first.")
+
+
+def test_the_repair_still_catches_an_actual_revival(tmp_path):
+    """**THE ANTI-VACUITY PROBE FOR THE REPAIR ABOVE** (R-COV-14).
+
+    A repair that made the check stop failing on everything would satisfy the
+    suite and protect nothing. This builds the shape the check exists to
+    catch — a batch row appended AFTER a retraction — and asserts the repaired
+    logic still rejects it, then that it accepts the legitimate shape.
+
+    Operates on fixtures in `tmp_path`, never on `data/backtests/`.
+    """
+    def verdict(run_ids):
+        batch = [i for i, x in enumerate(run_ids)
+                 if "-runnable-2026-08-25" in x]
+        if not batch:
+            return "not a batch strategy"
+        return ("clean" if any(RETRACTED.search(x)
+                               for x in run_ids[batch[-1] + 1:]) else "REVIVED")
+
+    # The legitimate shape — what the struck version wrongly rejected.
+    assert verdict(["S1-runnable-2026-08-25",
+                    "S1-BATCH-RETRACTION-2026-08-25",
+                    "spec-abc123"]) == "clean"
+
+    # An actual revival — a batch row re-appended after the retraction.
+    assert verdict(["S1-runnable-2026-08-25",
+                    "S1-BATCH-RETRACTION-2026-08-25",
+                    "S1-runnable-2026-08-25"]) == "REVIVED"
+
+    # Never retracted at all.
+    assert verdict(["S1-runnable-2026-08-25"]) == "REVIVED"
+
+    # Untouched by the batch, so out of scope either way.
+    assert verdict(["spec-abc123"]) == "not a batch strategy"
 
 
 def test_the_retraction_names_the_defect_not_just_the_fact():
