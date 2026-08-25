@@ -19685,3 +19685,106 @@ decision and nobody has ruled them.** Not chosen here.
 
 Status: **M14 BLOCKED, unchanged** — and unchanged deliberately: the honest
 outcome of this act is a coverage figure that did not move.
+
+---
+
+## Addendum 88 — decay and prediction, built separately; one passes and one fails
+
+**Date:** 2026-08-25
+**Suite:** 2,967 collected, 2,961 passed, 6 skipped (2,951 before; +16 tests).
+
+### Three components, deliberately not one
+
+Ruled by Hussain 2026-08-25: detection, prediction and decay must be callable
+individually as well as together.
+
+| Question | Module |
+|---|---|
+| Which regime is this? | `regime_estimator.py`, `cross_asset_regime.py` |
+| How fragile is it? | **`regime_exit.py`** — new |
+| Which regime at t+k? | **`regime_forecast.py`** — new |
+
+The seams are arguments, not constructor-wired collaborators: a caller holding
+only a state string can use the forecaster, and a caller holding the whole
+stack can too. **A forecaster given no decay monitor degrades to persistence
+and records that it did** — never treating the absence as zero exit
+probability, which would be a confident claim manufactured from a missing
+input.
+
+### The decay monitor PASSES
+
+Fitted on the first third of the cross-asset panel, scored on the rest:
+
+| state | n | basis | AUC | base rate |
+|---|---|---|---|---|
+| RISK_ON_TREND | 1,830 | MODEL | **0.846** | 16.1% |
+| RISK_OFF_TREND | 733 | MODEL | **0.753** | 36.4% |
+| HIGH_VOLATILITY_DISLOCATION | 55 | BASE_RATE | — | 98.2% |
+
+**AUC, not accuracy, and the choice matters.** RISK_ON_TREND ends within the
+horizon 16% of the time, so a monitor that always answered "it will not end"
+scores 84% accuracy and is worthless. AUC asks whether the scores RANK the
+exits above the survivals, which is the only question a fragility number is
+used for.
+
+**It refused to fit dislocation, and that is the build working.** 55
+observations with one persisting case is no variation to separate; the state
+gets its measured base rate and a stated reason, not a coefficient with the
+authority of a fit and the content of a single day.
+
+### The forecaster FAILS, and is recorded as failing
+
+| | |
+|---|---|
+| accuracy, 5 bars ahead | 81.9% |
+| **persistence baseline** | **85.3%** |
+| lift | **−3.41%** |
+| turns | 383, of which 42.8% called correctly |
+
+Persistence scores **zero** on turns by construction, so the forecaster
+genuinely wins ~164 of them — and loses more than that on the quiet bars.
+A bad trade at this decision rule.
+
+**It has NOT been tuned against the number that failed it.** Adjusting the
+decision rule until it clears 85.3% would be fitting to the out-of-sample
+result, which is the overfit this entire apparatus exists to catch. The
+baseline is implemented as `PersistenceOnly`, an object rather than a
+docstring, so no future forecaster can be reported without it.
+
+### Two findings that correct earlier readings in this ledger
+
+**The age effect runs backwards.** I recorded the naive hazard assumption in
+conversation — that regimes grow fragile with age. Measured, they grow more
+STABLE: regimes that end soon are young (11 days in risk-off against 34 for
+those that persist), and it holds within each state, so it is not an artefact
+of calm runs being long.
+
+**The same covariate points opposite ways per state.** Leaving RISK_ON_TREND
+is predicted by RISING VIX (+1.30σ); leaving RISK_OFF_TREND by FALLING VIX
+(−0.48σ), because risk-off ends by calming down. **A single pooled hazard
+averages those to nothing**, which is why there is one model per state and not
+one model with a state dummy.
+
+### The decline register, 27th re-verification — NIL
+
+Both modules entered the watched surface. C1/C4 no longer rest on regime
+capability at all: they rest on the exposure limb, which is vacuous while Apex
+opens no position (#54). **A better regime signal cannot move a check that is
+vacuous on the other side.** The decay monitor IS an input to the sizing rule
+that would move it — but an input is not the rule, and the multipliers remain
+a capital decision nobody has made.
+
+`VERIFIED_SURFACE` was also sorted and deduplicated; its own conformance test
+caught the unsorted insert.
+
+### Vault
+
+`06-reference/regime-components.md` created and indexed from `00-MAP.md`. **It
+is a POINTER note carrying no measurement, no verdict and no count** — every
+figure stays here, in the repo, which is the source of truth for evidence.
+Duplicating them into the vault is R-002's exact shape.
+
+`S32-service-catalogue` was NOT edited: amending an ARCH-06 section is a §51
+act, not a build's to take.
+
+Status: **M14 BLOCKED, unchanged.**

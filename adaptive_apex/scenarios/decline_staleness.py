@@ -538,7 +538,24 @@ def surface() -> tuple:
 #: evaluation changes what every other scenario sees, so it carries a
 #: re-score of the whole register and belongs in its own act — R3: re-scoring
 #: gates the stage, not the build.
-VERIFIED_ON = "2026-08-24"
+#: **27th re-verification, 2026-08-25 — the decay monitor and forecaster.**
+#: `runtime/regime_exit.py`, `runtime/regime_forecast.py`.
+#: Harvest: **NIL, and the reason is unchanged from addendum 87.**
+#:
+#:   * Both are REGIME components, and C1/C4 no longer rest on regime
+#:     capability at all. They rest on the EXPOSURE limb: `c1_1_oracle` and
+#:     `c4_1_oracle` both fail only where the system ACTED (exposure rose,
+#:     orders were sent), and Apex opens no position (#54), so both return
+#:     ok() on inaction. A better regime signal cannot move a check that is
+#:     vacuous on the other side.
+#:   * **The decay monitor IS an input to the thing that would move it** —
+#:     the 2026-08-19 sizing ruling's unruled half — but an input is not the
+#:     rule, and the multipliers remain a capital decision nobody has made.
+#:   * Scored before being recorded, per the same discipline the estimators
+#:     were held to: decay AUC 0.846 (RISK_ON) and 0.753 (RISK_OFF) out of
+#:     sample; the FORECASTER FAILS its baseline at -3.4% against persistence
+#:     and is recorded as failing rather than tuned until it passes.
+VERIFIED_ON = "2026-08-25"
 VERIFIED_SURFACE = (
     #: ═══════ `data_vendors/` ENTERS THE SURFACE, 2026-08-21 ═══════
     #: Twelve modules become visible at once because the DIRECTORY was added,
@@ -589,37 +606,10 @@ VERIFIED_SURFACE = (
     "execution/live_ibkr_adapter.py",
     "execution/live_kraken_adapter.py",
     "execution/live_order_router.py",
-    #: ARRIVED 2026-08-21, Act 3. The F7 declines WERE re-read against it
-    #: before this line was added — the guard's own instruction — and the
-    #: outcome is recorded on F7-1: its first clause (§21 D7 built) is
-    #: discharged and struck, its other two (produced, mapped) stand, and the
-    #: family stays BLOCKED. **Nothing became scoreable**, which is the
-    #: harvest result rather than the absence of one.
     "runtime/adaptive_proposal.py",
     "runtime/ambiguity.py",
     "runtime/approval_ledger.py",
     "runtime/attribution.py",
-    #: ARRIVED 2026-08-21. The declines WERE re-read against it, and this is
-    #: the entry where the re-read did NOT end in "nothing moved".
-    #:
-    #: **C3-2 and C3-4's unblocker is now MET on its engineering terms.** This
-    #: module produces `DEPTH_REDUCED` and `ONE_SIDED_BOOK`, both of which had
-    #: no producer anywhere; with `data_vendors/order_book.py` and the
-    #: pipeline's `book_observer`, `depth_available_gbp` reaches the record.
-    #: Builders exist for both scenarios and both oracles PASS on real
-    #: monitor-produced verdicts.
-    #:
-    #: **HARVEST IS NIL ANYWAY, BY A GOVERNANCE DECISION AND NOT AN ABSENCE.**
-    #: Scoring them moved 28 checks, and `test_c3_reclassification.py` and
-    #: `test_domain_c_rulings.py` pin the disposition Domain C's rulings gave
-    #: these two: BLOCKED, raised to architecture, each carrying a named owner.
-    #: Leaving that state is a ruling and the operator takes it. The full
-    #: reasoning, and the two facts the ruling needs, are recorded at the
-    #: entries themselves in `apex_harness_m11._C3_BLOCKED`.
-    #:
-    #: G4-1 was re-read too and is NOT harvested: its class-3 limb reads
-    #: `depth_available_gbp`, which is now producible, but no G4 builder wires
-    #: an observer and its other limb is order-gated on #54.
     "runtime/book_monitor.py",
     "runtime/call_store.py",
     "runtime/candidate_values.py",
@@ -644,15 +634,6 @@ VERIFIED_SURFACE = (
     "runtime/kill_switch.py",
     "runtime/latency_monitor.py",
     "runtime/lesson_ledger.py",
-    #: ARRIVED 2026-08-21. The declines WERE re-read against it before this
-    #: line was added. **B2-2 was harvested** — its entry named the missing
-    #: per-name liquid/thin split exactly, this module supplies it, and the
-    #: scenario now scores (kind NOT_APPLICABLE -> APPLICABLE, out-of-scope
-    #: ceiling 2 -> 1 in the same act per R-COV-16). G4-3 was re-read and NOT
-    #: harvested: its blocker is #54, which this does not touch. C3-1..C3-4
-    #: were re-read and are unaffected — this module is the CROSS-SECTIONAL
-    #: axis and C3 declines on the temporal one, which is
-    #: `liquidity_regime.py`'s subject.
     "runtime/liquidity_profile.py",
     "runtime/liquidity_regime.py",
     "runtime/live_bot.py",
@@ -682,7 +663,9 @@ VERIFIED_SURFACE = (
     "runtime/regime_assess.py",
     "runtime/regime_estimator.py",   # arrived 2026-08-24, harvest NIL
     "runtime/regime_events.py",
+    "runtime/regime_exit.py",        # arrived 2026-08-25, harvest NIL
     "runtime/regime_filter.py",
+    "runtime/regime_forecast.py",    # arrived 2026-08-25, harvest NIL
     "runtime/regime_parameters.py",
     "runtime/regime_recorder.py",
     "runtime/restart_recovery.py",

@@ -1,0 +1,317 @@
+"""The DECAY MONITOR: how fragile is the regime we are in?
+
+**THE GAP, NAMED BEFORE THE BUILD (R3).** Detection answers *"what regime is
+this?"* and stops. Nothing in the estate answers *"is it about to end?"* —
+`liquidity_regime`'s `persistence` counter is a debounce, `regime_events`
+reports a change AFTER it happens, and `score_agreement`'s persistence figure
+is one backward-looking diagnostic that nothing consumes.
+
+**What Apex does in its absence:** it treats day 1 of a dislocation and day 25
+of a calm stretch as the same claim, because a declared state carries no
+fragility. A sizing rule keyed on the state alone would size those identically.
+
+WHY THIS IS ITS OWN MODULE
+===========================
+Three questions, three components, each usable alone:
+
+  * **Detection** — `regime_assess` + an estimator. Which state is it?
+  * **DECAY (here)** — given the state and its covariates, how likely is it to
+    END within the horizon? Answers fragility, names no successor.
+  * **Prediction** — `regime_forecast`. Composes the two and adds a
+    transition matrix to say WHICH state comes next.
+
+A caller wanting only fragility does not need a forecaster; a caller wanting a
+forecast can supply no monitor and get persistence. The seams are separate
+because the questions are.
+
+WHAT THIS DOES THAT NO CHECK REQUIRES
+======================================
+**IT IS STATE-CONDITIONAL, AND THAT IS THE WHOLE FINDING.** Measured out of
+sample, the same covariate points OPPOSITE ways depending on the state:
+leaving RISK_ON_TREND is predicted by RISKING VIX (+1.30σ); leaving
+RISK_OFF_TREND by FALLING VIX (−0.48σ), because risk-off ends by calming down.
+A single pooled hazard averages those to nothing. One model per state.
+
+**IT REFUSES A STATE IT CANNOT FIT.** HIGH_VOLATILITY_DISLOCATION ends within
+five days 98.2% of the time across 55 observations — one persisting case.
+There is no variation to fit, and a model trained on it would report a
+coefficient with the authority of a fit and the content of a single day. The
+state gets its measured BASE RATE and a stated reason, not a model.
+
+**AGE IS A COVARIATE AND ITS SIGN IS THE OPPOSITE OF THE OBVIOUS ONE.** The
+naive hazard assumption is that regimes get more fragile as they age. Measured:
+they get MORE STABLE. Regimes that end soon are young (11 days in risk-off
+against 34 for those that persist), in both fittable states. Recorded here
+because the first reading of this file will assume otherwise.
+
+DETERMINISM
+===========
+No clock, no randomness. The fit is gradient descent with a fixed iteration
+count from a fixed zero start, so one input gives one answer.
+"""
+
+from __future__ import annotations
+
+import math
+from dataclasses import dataclass
+from typing import Mapping, Optional, Sequence
+
+from adaptive_apex.runtime.parameter_store import ParameterSet, ParameterStore
+
+FAMILY = "regime.exit.logistic"
+MODEL_VERSION = "EXIT-1"
+
+#: **PRE-REGISTERED.** The horizon the monitor answers for, fixed before any
+#: coefficient was fitted. R1 — BASIS: chosen a priori. Five trading days is
+#: one week; it is short enough that an answer is actionable and long enough
+#: that a one-day flicker does not dominate the label.
+HORIZON_BARS = 5
+
+#: **PRE-REGISTERED**, in this order, before fitting. Age and margin are
+#: state-agnostic; the rest are the panel's own columns and their five-bar
+#: changes, because a level and a move are different evidence.
+COVARIATES = ("age", "margin", "vix", "term_ratio", "participation",
+              "rho_proxy", "d_vix", "d_term_ratio")
+
+#: Observations a state needs before it gets a fitted model rather than a base
+#: rate. R1 — BASIS: chosen a priori, and stated because it decides whether a
+#: model exists. Eight covariates against fewer than 200 observations is a fit
+#: with more freedom than evidence.
+MIN_OBSERVATIONS = 200
+
+#: Minority-class share a state needs before a fit is attempted. At 98.2%
+#: one way there is nothing to separate. R1 — BASIS: chosen a priori.
+MIN_MINORITY_SHARE = 0.05
+
+#: Deterministic optimiser settings. Fixed count, fixed start, no tolerance
+#: test — a convergence criterion would make the answer depend on floating
+#: point ordering.
+_ITERATIONS = 400
+_LEARNING_RATE = 0.35
+
+
+class ExitMonitorError(ValueError):
+    """The monitor was asked for something it cannot honestly answer."""
+
+
+@dataclass(frozen=True)
+class ExitAssessment:
+    """How fragile the current regime is. **Names no successor.**"""
+
+    state: str
+    #: P(this regime ends within HORIZON_BARS). None where neither a model
+    #: nor a base rate exists for the state.
+    probability: Optional[float]
+    #: MODEL or BASE_RATE. A caller sizing on this must be able to tell a
+    #: fitted answer from a frequency, and one field is cheaper than a
+    #: convention nobody reads.
+    basis: str
+    horizon_bars: int
+    #: Present only where `basis == "BASE_RATE"`, naming why no model exists.
+    reason: str = ""
+    #: The covariate contributions, for a reader asking WHY it is fragile.
+    #: Empty for a base rate, which has no covariates by definition.
+    contributions: Mapping[str, float] = None
+
+    @property
+    def is_fragile(self) -> bool:
+        """**Deliberately NOT a threshold on `probability`.** Where the line
+        sits is a sizing decision, and this object refuses to make it: a
+        caller that wants a boolean states its own threshold."""
+        raise ExitMonitorError(
+            "there is no ruled fragility threshold. `probability` is the "
+            "answer; where to cut is a capital decision (the 2026-08-19 "
+            "sizing ruling's unruled half), and baking one in here would "
+            "make a governance choice inside a measurement.")
+
+
+def features_from(row: Mapping, *, age: int, margin: float,
+                  prior: Optional[Mapping]) -> dict:
+    """One observation's covariates. **`prior` is the bar HORIZON ago.**
+
+    Returns deltas of 0.0 where no prior exists rather than dropping the row:
+    the start of a series is not evidence of a flat market, and a monitor that
+    silently skipped its own first bars would be least available exactly when
+    a regime has just begun — which is when it is most fragile.
+    """
+    return {
+        "age": float(age),
+        "margin": float(margin),
+        "vix": float(row.get("vix", 0.0)),
+        "term_ratio": float(row.get("term_ratio", 0.0)),
+        "participation": float(row.get("participation", 0.0)),
+        "rho_proxy": float(row.get("rho_proxy", 0.0)),
+        "d_vix": float(row.get("vix", 0.0)) - float(prior.get("vix", 0.0))
+                 if prior else 0.0,
+        "d_term_ratio": (float(row.get("term_ratio", 0.0))
+                         - float(prior.get("term_ratio", 0.0))) if prior else 0.0,
+    }
+
+
+def _standardise(rows: Sequence[Mapping]) -> tuple:
+    """Per-covariate mean and stdev. **Fitted, so they travel with the set.**
+
+    Standardising with statistics computed at PREDICT time would let the
+    live distribution move the coefficients' meaning without anything
+    changing in the model.
+    """
+    stats = {}
+    for c in COVARIATES:
+        vals = [r[c] for r in rows]
+        m = sum(vals) / len(vals)
+        sd = (sum((v - m) ** 2 for v in vals) / max(len(vals) - 1, 1)) ** 0.5
+        stats[c] = (m, sd if sd > 1e-12 else 1.0)
+    return stats
+
+
+def _z(features: Mapping, stats: Mapping) -> list:
+    return [(features[c] - stats[c][0]) / stats[c][1] for c in COVARIATES]
+
+
+def _sigmoid(x: float) -> float:
+    x = max(-60.0, min(60.0, x))
+    return 1.0 / (1.0 + math.exp(-x))
+
+
+def _fit_logistic(xs: Sequence, ys: Sequence) -> tuple:
+    """Deterministic gradient descent from zero. Returns (weights, bias)."""
+    n, k = len(xs), len(COVARIATES)
+    w, b = [0.0] * k, 0.0
+    for _ in range(_ITERATIONS):
+        gw, gb = [0.0] * k, 0.0
+        for x, y in zip(xs, ys):
+            p = _sigmoid(sum(wi * xi for wi, xi in zip(w, x)) + b)
+            e = p - y
+            for j in range(k):
+                gw[j] += e * x[j]
+            gb += e
+        w = [wi - _LEARNING_RATE * gj / n for wi, gj in zip(w, gw)]
+        b -= _LEARNING_RATE * gb / n
+    return w, b
+
+
+def fit(observations: Sequence[Mapping], *, fit_input_span_end: str,
+        recorded_at: str, effective_from: str, decided_by: str = "",
+        decision_basis: str = "") -> ParameterSet:
+    """Fit one model PER STATE. Refuses states it cannot honestly fit.
+
+    Each observation is `{"ts", "state", "ends", **covariates}`. Only rows at
+    or before `fit_input_span_end` are read — selection, not trust.
+    """
+    rows = [o for o in observations if str(o["ts"]) <= fit_input_span_end]
+    if not rows:
+        raise ExitMonitorError(
+            f"no observations at or before {fit_input_span_end}")
+
+    per_state, refused = {}, {}
+    by_state = {}
+    for r in rows:
+        by_state.setdefault(r["state"], []).append(r)
+
+    for state, obs in sorted(by_state.items()):
+        minority = min(sum(1 for o in obs if o["ends"]),
+                       sum(1 for o in obs if not o["ends"])) / len(obs)
+        base = sum(1 for o in obs if o["ends"]) / len(obs)
+        if len(obs) < MIN_OBSERVATIONS:
+            refused[state] = (
+                f"{len(obs)} observations against a floor of "
+                f"{MIN_OBSERVATIONS}; base rate {base:.3f} recorded instead")
+            per_state[state] = {"base_rate": base, "n": len(obs)}
+            continue
+        if minority < MIN_MINORITY_SHARE:
+            refused[state] = (
+                f"minority class is {minority:.1%} of {len(obs)} observations "
+                f"— there is no variation to separate; base rate {base:.3f} "
+                "recorded instead")
+            per_state[state] = {"base_rate": base, "n": len(obs)}
+            continue
+        stats = _standardise(obs)
+        xs = [_z(o, stats) for o in obs]
+        ys = [1.0 if o["ends"] else 0.0 for o in obs]
+        w, b = _fit_logistic(xs, ys)
+        per_state[state] = {
+            "weights": dict(zip(COVARIATES, w)), "bias": b,
+            "standardisation": {c: list(v) for c, v in stats.items()},
+            "base_rate": base, "n": len(obs),
+        }
+
+    return ParameterSet(
+        family=FAMILY, instance_id=f"{FAMILY}@{fit_input_span_end}",
+        model_version=MODEL_VERSION, recorded_at=recorded_at,
+        fit_input_span_end=fit_input_span_end, effective_from=effective_from,
+        effective_from_decided_by=decided_by,
+        effective_from_decision_basis=decision_basis,
+        window_depth_bars=len(rows), rng_seed=0,
+        parameters={"per_state": per_state, "horizon_bars": HORIZON_BARS,
+                    "covariates": list(COVARIATES), "refused": refused},
+        stated_gaps=tuple(
+            [f"{s}: NO MODEL — {why}" for s, why in sorted(refused.items())]
+            + ["Horizon is fixed at 5 bars; a monitor answering several "
+               "horizons would need a fit per horizon.",
+               "Logistic on standardised covariates, not a survival model: "
+               "it answers P(ends within horizon), not a full hazard curve."]))
+
+
+class ExitMonitor:
+    """**Standalone.** Give it a state and covariates; it answers fragility."""
+
+    def __init__(self, store: ParameterStore):
+        self._store = store
+        self._resolved: Optional[ParameterSet] = None
+
+    @property
+    def model_version(self) -> str:
+        if self._resolved is None:
+            return MODEL_VERSION
+        return (f"{MODEL_VERSION}@{self._resolved.instance_id}"
+                f"/known={self._resolved.recorded_at}")
+
+    def assess(self, *, state: str, features: Mapping,
+               computed_at: str) -> ExitAssessment:
+        self._resolved = self._store.resolve(effective_at=computed_at,
+                                             family=FAMILY)
+        per_state = self._resolved.parameters["per_state"]
+        horizon = self._resolved.parameters["horizon_bars"]
+        entry = per_state.get(state)
+        if entry is None:
+            return ExitAssessment(
+                state=state, probability=None, basis="BASE_RATE",
+                horizon_bars=horizon, contributions={},
+                reason=(f"{state} was not present in the fit window, so "
+                        "neither a model nor a base rate exists for it"))
+        if "weights" not in entry:
+            return ExitAssessment(
+                state=state, probability=entry["base_rate"],
+                basis="BASE_RATE", horizon_bars=horizon, contributions={},
+                reason=self._resolved.parameters["refused"].get(state, ""))
+
+        stats = {c: tuple(v) for c, v in entry["standardisation"].items()}
+        z = _z(features, stats)
+        w = [entry["weights"][c] for c in COVARIATES]
+        contributions = {c: wi * zi for c, wi, zi in zip(COVARIATES, w, z)}
+        p = _sigmoid(sum(contributions.values()) + entry["bias"])
+        return ExitAssessment(state=state, probability=p, basis="MODEL",
+                              horizon_bars=horizon,
+                              contributions=contributions)
+
+
+def auc(scores: Sequence[float], labels: Sequence[bool]) -> Optional[float]:
+    """Rank-based AUC. **The metric, because accuracy lies here.**
+
+    RISK_ON_TREND ends within the horizon 16% of the time, so a monitor that
+    always answered "it will not end" scores 84% accuracy and is worthless.
+    AUC asks whether the scores RANK the exits above the survivals, which is
+    the only question a fragility number is used for.
+    """
+    pos = [s for s, y in zip(scores, labels) if y]
+    neg = [s for s, y in zip(scores, labels) if not y]
+    if not pos or not neg:
+        return None
+    wins = ties = 0
+    for p in pos:
+        for n in neg:
+            if p > n:
+                wins += 1
+            elif p == n:
+                ties += 1
+    return (wins + 0.5 * ties) / (len(pos) * len(neg))
