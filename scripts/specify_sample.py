@@ -155,45 +155,56 @@ SPEC_VALUE = [
 #: **NOT A SHARIA CLEARANCE.** Checklist item 0b is a separate gate and none
 #: of these has been screened; naming a tradeable instrument is not asserting
 #: it is permissible.
-ASSET_CLASS_INSTRUMENT = {
-    # **WORD BOUNDARIES ARE LOAD-BEARING.** A first draft lost them in
-    # transcription and left bare `fx`, `value`, `growth` and `tips`, each of
-    # which matches inside ordinary prose ("valuation", "earnings growth")
-    # and would have assigned an instrument on a word the spec never meant.
-    r"india|nifty":                    "INDA",
-    r"healthcare|health care|pharma":      "XLV",
-    r"commodit":                           "DBC",
-    r"oil|crude|wti|brent":        "USO",
-    r"gold":                           "GLD",
-    r"silver|precious metal":              "SLV",
-    r"copper":                             "CPER",
-    r"treasur|govern(?:ment)? bond|bonds?": "TLT",
-    r"china|hang seng|csi":         "FXI",
-    r"japan|nikkei|topix":             "EWJ",
-    r"emerging market":                    "EEM",
+#: **TIER 1 — a SPECIFIC asset the prose names.** Beats the class default,
+#: because "rotate into CHF" is a claim about CHF and not about FX generally.
+SPECIFIC_INSTRUMENT = {
+    r"india|nifty": "INDA",     r"healthcare|health care|pharma": "XLV",
+    r"oil|crude|wti|brent": "USO",
+    r"gold": "GLD",             r"silver": "SLV",
+    r"platinum|palladium": "PPLT",  r"copper": "CPER",
+    r"lithium|battery metal": "LIT", r"rare.?earth": "REMX",
+    r"uranium": "URA",              r"coal": "KOL",
+    r"china|hang seng|csi": "FXI",
+    r"japan|nikkei|topix": "EWJ",
+    r"emerging market(?!.*fx)": "EEM",
     r"europe|euro stoxx|dax|ftse": "VGK",
-    r"real estate|reit":               "VNQ",
-    r"infrastructur":                      "IGF",
-    r"utilit":                             "XLU",
-    r"financial|bank":                 "XLF",
-    r"technolog|semiconduct|nasdaq":       "QQQ",
-    r"consumer staple":                    "XLP",
-    r"small.?cap|russell 2000":            "IWM",
-    r"vix|volatility":                 "VXX",
-    r"dollar|fx|currenc":          "UUP",
-    r"inflation|tips|breakeven":       "TIP",
-    r"dividend":                       "VYM",
-    r"low.?vol":                           "USMV",
-    r"value":                          "VTV",
-    r"growth":                         "VUG",
-    r"energy sector":                      "XLE",
-    r"spy|s&p 500|us large.?cap":      "SPY",
+    r"real estate|reit": "VNQ", r"infrastructur": "IGF",
+    r"utilit": "XLU",               r"financial|bank": "XLF",
+    r"technolog|semiconduct|nasdaq": "QQQ",
+    r"consumer staple": "XLP",      r"small.?cap|russell 2000": "IWM",
+    r"vix|volatility": "VXX",
+    r"swiss|chf": "FXF",         r"yen|jpy": "FXY",
+    r"euro|eur(?!o)": "FXE", r"sterling|gbp": "FXB",
+    r"em.?fx|emerging.*currenc": "CEW",
+    r"inflation|tips|breakeven": "TIP",
+    r"dividend": "VYM",         r"low.?vol": "USMV",
+    r"value": "VTV",            r"growth": "VUG",
+    r"energy sector": "XLE",        r"ipo": "IPO",
+    r"biotech": "XBI",              r"agricultur|wheat|corn": "DBA",
+    r"natural gas": "UNG",          r"s&p 500|spy|us large.?cap": "SPY",
 }
 
+#: **TIER 2 — the STRUCTURED `asset_class` column.** Present on all 244 and
+#: previously unused: the first draft regex-matched prose and reported 179
+#: strategies as having "no asset class", while a column naming it sat beside
+#: them. Multi 61, Eq 47, Crypto 22, Comm 18 covers most of the library.
+#:
+#: R1 — BASIS: chosen a priori. The most liquid, longest-history plain-long
+#: US-listed proxy for the class, and for `Multi` the GTAA5 basket already
+#: ruled for S096 on 2026-07-31.
 #: Classes that are real and have NO plain-long listed proxy. Refused, not
-#: redirected — sending them to a default basket would test something else
-#: under this strategy's name.
+#: redirected: a substitute would test something else under this name.
 NO_PROXY = r"music|royalt|private equity|bdc|litigation|farmland|timber"
+
+CLASS_DEFAULT = [
+    (r"^multi", ["SPY", "EFA", "IEF", "GSG", "VNQ"]),
+    (r"crypto", ["BTC-USD"]),
+    (r"^comm|commodit", ["DBC"]),
+    (r"^rates|bond|treasur", ["TLT"]),
+    (r"^fx|currenc", ["UUP"]),
+    (r"^vol", ["VXX"]),
+    (r"^eq|equit|etf|index", ["SPY"]),
+]
 
 PER_FAMILY = 3
 
@@ -223,51 +234,62 @@ def family_is_ratio(strategy) -> bool:
 
 
 def instrument_for(strategy) -> dict:
-    """A1's required field, specified rather than escalated.
+    """A1's required field. **Specified, never escalated.**
 
-    Precedence, same as every other field: a ruled cell wins, then the asset
-    class the spec names, then SPEC SILENT.
+    Precedence: a RULED cell, then a SPECIFIC asset the prose names, then the
+    structured `asset_class` column, then SPEC SILENT.
+
+    **SPEC SILENT is reserved for choices that pick between materially
+    DIFFERENT strategies** — a ratio with neither leg tradeable, a class with
+    no plain-long proxy. It is not for choices that are merely unstated: a
+    defensible default with its basis recorded is what Section E's
+    `chosen a priori` exists for, and refusing there makes nothing testable.
     """
     ruled = str(strategy.instruments or "")
     if ruled.strip().upper().startswith(("RESOLVED", "REVISED")):
         return {"value": ruled[:200], "precedence": "SPEC",
                 "basis": "the strategy's own RULED instrument cell"}
+
     text = rule_text(strategy)
-    # **A RATIO NAMES A RELATIONSHIP, NOT A TRADEABLE.** "Copper/gold ratio
-    # signals growth-vs-fear; rotate accordingly" needs BOTH legs to compute
-    # the signal AND a third thing to rotate INTO. Matching the first asset
-    # word and returning one ticker gave S049 "CPER", which is not a
-    # specification of S049 — it is a specification of something else.
     if family_is_ratio(strategy):
         return {"value": None, "precedence": "SPEC_SILENT",
-                "basis": ("a ratio strategy names a RELATIONSHIP between two "
-                          "assets and what to rotate into; the spec supplies "
-                          "neither leg as a tradeable nor the destination. "
-                          "A1 requires an exact instrument or an unambiguous "
-                          "selection rule and this supplies neither")}
+                "basis": ("a ratio names a RELATIONSHIP between two assets "
+                          "and what to rotate into; neither leg is given as a "
+                          "tradeable and no destination is named. Choosing "
+                          "would pick between materially different "
+                          "strategies")}
     if re.search(NO_PROXY, text, re.I):
         return {"value": None, "precedence": "SPEC_SILENT",
-                "basis": ("the spec names an asset class with no plain-long "
-                          "listed proxy; redirecting it to a default would "
-                          "test a different strategy under this one's name")}
-    for pattern, ticker in ASSET_CLASS_INSTRUMENT.items():
+                "basis": ("names an asset class with no plain-long listed "
+                          "proxy; a substitute would test something else")}
+
+    for pattern, ticker in SPECIFIC_INSTRUMENT.items():
         if re.search(pattern, text, re.I):
-            return {"value": ticker, "precedence": "A_PRIORI",
-                    "basis": (f"the spec names an asset class (matched "
-                              f"{pattern!r}); {ticker} is the most liquid, "
-                              "longest-history plain-long US-listed proxy. "
-                              "AN ETF IS NOT THE ASSET — this is a claim "
-                              f"about {ticker}. Not a Sharia clearance (0b "
-                              "is a separate gate).")}
+            return {"value": [ticker], "precedence": "A_PRIORI_SPECIFIC",
+                    "basis": (f"the spec names a specific asset (matched "
+                              f"{pattern!r}); {ticker} is the most liquid "
+                              "plain-long US-listed proxy. AN ETF IS NOT THE "
+                              "ASSET. Not a Sharia clearance (0b separate)")}
+
+    ac = str(strategy.asset_class or "")
+    for pattern, tickers in CLASS_DEFAULT:
+        if re.search(pattern, ac, re.I):
+            return {"value": tickers, "precedence": "A_PRIORI_CLASS",
+                    "basis": (f"the spec names no specific asset; the "
+                              f"structured asset_class column says {ac!r}, "
+                              f"so {'/'.join(tickers)} is the class default. "
+                              "A weaker claim than a named asset and stated "
+                              "as such")}
+
     return {"value": None, "precedence": "SPEC_SILENT",
-            "basis": ("the spec names no asset class this map recognises; "
-                      "A1 requires an exact instrument or an unambiguous "
-                      "selection rule and this spec supplies neither")}
+            "basis": (f"asset_class is {ac!r}, which matches no class "
+                      "default, and the prose names no specific asset")}
 
 
 def specify(strategy, family) -> dict:
     """Section E for one strategy. **Reads no data.**"""
     conv = E15A.get(family)
+    blocked = classify(strategy)
     stated = stated_values(strategy)
     spec_txt = rule_text(strategy)
 
@@ -302,6 +324,8 @@ def specify(strategy, family) -> dict:
         "strategy_id": strategy.strategy_id,
         "conviction": strategy.conviction,
         "family": family,
+        "data_verdict": blocked["verdict"],
+        "data_blocker": blocked["why"],
         "spec_text": spec_txt.strip(),
         "stated_in_spec": stated,
         "E9_entry": e9,
@@ -333,6 +357,9 @@ def specify(strategy, family) -> dict:
 def main() -> int:
     ap = argparse.ArgumentParser()
     ap.add_argument("--specified-on", required=True)
+    ap.add_argument("--all", action="store_true",
+                    help="specify the WHOLE library, not a "
+                         "stratified sample")
     args = ap.parse_args()
 
     reg = load_register()
@@ -343,7 +370,13 @@ def main() -> int:
             continue
         s = lib[e.strategy_id]
         c = classify(s)
-        if c["verdict"] != "RUNNABLE":
+        # **NO PRE-FILTER WHEN SPECIFYING THE LIBRARY.** Specification is free
+        # and does not depend on the data existing: a data-blocked strategy
+        # that is fully specified is ready the day its vendor gap closes, and
+        # one with no mechanism records E9 = SPEC SILENT, which is a valid
+        # output rather than a reason to skip it. Filtering here is what kept
+        # reporting 82 and then 25 and then 4 when the library has 244.
+        if not args.all and c["verdict"] != "RUNNABLE":
             continue
         fam = next((f for f in ("vol_target", "ratio", "seasonality",
                                 "threshold_macro", "xs_momentum", "breakout",
@@ -352,8 +385,7 @@ def main() -> int:
                     if f in c["mechanisms"]), None)
         if re.search(r"\brsi\b", rule_text(s), re.I):
             fam = "rsi_reversion"
-        if fam:
-            by_family.setdefault(fam, []).append((e, s))
+        by_family.setdefault(fam or "(no mechanism named)", []).append((e, s))
 
     OUT.mkdir(parents=True, exist_ok=True)
     print(f"{'family':<20}{'pool':>5}  sampled (spread across conviction)")
@@ -362,7 +394,8 @@ def main() -> int:
         members.sort(key=lambda x: -(x[0].conviction or 0.0))
         n = len(members)
         # **SPREAD, NOT TOP-DOWN**: highest, median and lowest conviction.
-        picks = [members[0], members[n // 2], members[-1]][:PER_FAMILY]
+        picks = members if args.all else [members[0], members[n // 2],
+                                          members[-1]][:PER_FAMILY]
         seen, chosen = set(), []
         for e, s in picks:
             if e.strategy_id not in seen:
@@ -373,7 +406,8 @@ def main() -> int:
         for e, s in chosen:
             sample.append(specify(s, fam))
 
-    path = OUT / f"section_e_sample_{args.specified_on}.json"
+    path = OUT / (f"section_e_{'library' if args.all else 'sample'}"
+                  f"_{args.specified_on}.json")
     path.write_text(json.dumps({
         "specified_on": args.specified_on,
         "ruling": "Section E + E15a, ratified by Hussain 2026-08-25",

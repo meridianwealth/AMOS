@@ -63,9 +63,11 @@
     "basis": "Turtle rules (Dennis & Eckhardt, 1983), System 1 = 20/10"
    },
    "E_INSTRUMENT": {
-    "value": "INDA",
-    "precedence": "A_PRIORI",
-    "basis": "the spec names an asset class (matched '\\x08india\\x08|nifty'); INDA is the most liquid, longest-history plain-long US-listed proxy. AN ETF IS NOT THE ASSET \u2014 this is a claim about INDA. Not a Sharia clearance (0b is a separate gate)."
+    "value": [
+     "INDA"
+    ],
+    "precedence": "A_PRIORI_SPECIFIC",
+    "basis": "the spec names a specific asset (matched '\\x08india\\x08|nifty'); INDA is the most liquid plain-long US-listed proxy. AN ETF IS NOT THE ASSET. Not a Sharia clearance (0b separate)"
    }
   },
   {
@@ -130,7 +132,7 @@
    "E_INSTRUMENT": {
     "value": null,
     "precedence": "SPEC_SILENT",
-    "basis": "the spec names no asset class this map recognises; A1 requires an exact instrument or an unambiguous selection rule and this spec supplies neither"
+    "basis": "asset_class is 'FX', which matches no class default, and the prose names no specific asset"
    }
   },
   {
@@ -195,7 +197,7 @@
    "E_INSTRUMENT": {
     "value": null,
     "precedence": "SPEC_SILENT",
-    "basis": "a ratio strategy names a RELATIONSHIP between two assets and what to rotate into; the spec supplies neither leg as a tradeable nor the destination. A1 requires an exact instrument or an unambiguous selection rule and this supplies neither"
+    "basis": "a ratio names a RELATIONSHIP between two assets and what to rotate into; neither leg is given as a tradeable and no destination is named. Choosing would pick between materially different strategies"
    }
   },
   {
@@ -253,9 +255,15 @@
     "basis": "Faber (2007) uses a 10-MONTH SMA on monthly data; the 200-day daily figure is the conventional analogue and is NOT Faber's parameter (chosen a priori)"
    },
    "E_INSTRUMENT": {
-    "value": null,
-    "precedence": "SPEC_SILENT",
-    "basis": "the spec names no asset class this map recognises; A1 requires an exact instrument or an unambiguous selection rule and this spec supplies neither"
+    "value": [
+     "SPY",
+     "EFA",
+     "IEF",
+     "GSG",
+     "VNQ"
+    ],
+    "precedence": "A_PRIORI_CLASS",
+    "basis": "the spec names no specific asset; the structured asset_class column says 'Multi', so SPY/EFA/IEF/GSG/VNQ is the class default. A weaker claim than a named asset and stated as such"
    }
   },
   {
@@ -315,9 +323,15 @@
     "basis": "Faber (2007) uses a 10-MONTH SMA on monthly data; the 200-day daily figure is the conventional analogue and is NOT Faber's parameter (chosen a priori) \u2014 but the spec states {'entry_period': 'SMA 50'}, which OVERRIDES the candidate's corresponding value"
    },
    "E_INSTRUMENT": {
-    "value": null,
-    "precedence": "SPEC_SILENT",
-    "basis": "the spec names no asset class this map recognises; A1 requires an exact instrument or an unambiguous selection rule and this spec supplies neither"
+    "value": [
+     "SPY",
+     "EFA",
+     "IEF",
+     "GSG",
+     "VNQ"
+    ],
+    "precedence": "A_PRIORI_CLASS",
+    "basis": "the spec names no specific asset; the structured asset_class column says 'Multi', so SPY/EFA/IEF/GSG/VNQ is the class default. A weaker claim than a named asset and stated as such"
    }
   },
   {
@@ -377,9 +391,15 @@
     "basis": "Faber (2007) uses a 10-MONTH SMA on monthly data; the 200-day daily figure is the conventional analogue and is NOT Faber's parameter (chosen a priori) \u2014 but the spec states {'entry_period': 'EMA 10'}, which OVERRIDES the candidate's corresponding value"
    },
    "E_INSTRUMENT": {
-    "value": null,
-    "precedence": "SPEC_SILENT",
-    "basis": "the spec names no asset class this map recognises; A1 requires an exact instrument or an unambiguous selection rule and this spec supplies neither"
+    "value": [
+     "SPY",
+     "EFA",
+     "IEF",
+     "GSG",
+     "VNQ"
+    ],
+    "precedence": "A_PRIORI_CLASS",
+    "basis": "the spec names no specific asset; the structured asset_class column says 'Multi', so SPY/EFA/IEF/GSG/VNQ is the class default. A weaker claim than a named asset and stated as such"
    }
   },
   {
@@ -426,7 +446,7 @@
    "E_INSTRUMENT": {
     "value": null,
     "precedence": "SPEC_SILENT",
-    "basis": "a ratio strategy names a RELATIONSHIP between two assets and what to rotate into; the spec supplies neither leg as a tradeable nor the destination. A1 requires an exact instrument or an unambiguous selection rule and this supplies neither"
+    "basis": "a ratio names a RELATIONSHIP between two assets and what to rotate into; neither leg is given as a tradeable and no destination is named. Choosing would pick between materially different strategies"
    }
   },
   {
@@ -473,7 +493,7 @@
    "E_INSTRUMENT": {
     "value": null,
     "precedence": "SPEC_SILENT",
-    "basis": "a ratio strategy names a RELATIONSHIP between two assets and what to rotate into; the spec supplies neither leg as a tradeable nor the destination. A1 requires an exact instrument or an unambiguous selection rule and this supplies neither"
+    "basis": "a ratio names a RELATIONSHIP between two assets and what to rotate into; neither leg is given as a tradeable and no destination is named. Choosing would pick between materially different strategies"
    }
   },
   {
@@ -547,9 +567,15 @@
     "basis": "Wilder (1978), RSI 14-period default with 30/70 lines \u2014 but the spec states {'rsi_period': 'RSI(14'}, which OVERRIDES the candidate's corresponding value"
    },
    "E_INSTRUMENT": {
-    "value": null,
-    "precedence": "SPEC_SILENT",
-    "basis": "the spec names no asset class this map recognises; A1 requires an exact instrument or an unambiguous selection rule and this spec supplies neither"
+    "value": [
+     "SPY",
+     "EFA",
+     "IEF",
+     "GSG",
+     "VNQ"
+    ],
+    "precedence": "A_PRIORI_CLASS",
+    "basis": "the spec names no specific asset; the structured asset_class column says 'Multi', so SPY/EFA/IEF/GSG/VNQ is the class default. A weaker claim than a named asset and stated as such"
    }
   },
   {
@@ -621,9 +647,11 @@
     "basis": "Wilder (1978), RSI 14-period default with 30/70 lines"
    },
    "E_INSTRUMENT": {
-    "value": null,
-    "precedence": "SPEC_SILENT",
-    "basis": "the spec names no asset class this map recognises; A1 requires an exact instrument or an unambiguous selection rule and this spec supplies neither"
+    "value": [
+     "BTC-USD"
+    ],
+    "precedence": "A_PRIORI_CLASS",
+    "basis": "the spec names no specific asset; the structured asset_class column says 'Crypto/Eq', so BTC-USD is the class default. A weaker claim than a named asset and stated as such"
    }
   },
   {
@@ -697,9 +725,11 @@
     "basis": "Wilder (1978), RSI 14-period default with 30/70 lines \u2014 but the spec states {'rsi_period': 'RSI(14'}, which OVERRIDES the candidate's corresponding value"
    },
    "E_INSTRUMENT": {
-    "value": null,
-    "precedence": "SPEC_SILENT",
-    "basis": "the spec names no asset class this map recognises; A1 requires an exact instrument or an unambiguous selection rule and this spec supplies neither"
+    "value": [
+     "BTC-USD"
+    ],
+    "precedence": "A_PRIORI_CLASS",
+    "basis": "the spec names no specific asset; the structured asset_class column says 'Crypto/Eq', so BTC-USD is the class default. A weaker claim than a named asset and stated as such"
    }
   },
   {
@@ -755,9 +785,11 @@
     "basis": "Ariel (1987); Lakonishok & Smidt (1988)"
    },
    "E_INSTRUMENT": {
-    "value": null,
-    "precedence": "SPEC_SILENT",
-    "basis": "the spec names no asset class this map recognises; A1 requires an exact instrument or an unambiguous selection rule and this spec supplies neither"
+    "value": [
+     "SPY"
+    ],
+    "precedence": "A_PRIORI_CLASS",
+    "basis": "the spec names no specific asset; the structured asset_class column says 'Eq/ETF', so SPY is the class default. A weaker claim than a named asset and stated as such"
    }
   },
   {
@@ -813,9 +845,11 @@
     "basis": "Ariel (1987); Lakonishok & Smidt (1988)"
    },
    "E_INSTRUMENT": {
-    "value": null,
-    "precedence": "SPEC_SILENT",
-    "basis": "the spec names no asset class this map recognises; A1 requires an exact instrument or an unambiguous selection rule and this spec supplies neither"
+    "value": [
+     "SPY"
+    ],
+    "precedence": "A_PRIORI_CLASS",
+    "basis": "the spec names no specific asset; the structured asset_class column says 'Eq', so SPY is the class default. A weaker claim than a named asset and stated as such"
    }
   },
   {
@@ -873,7 +907,7 @@
    "E_INSTRUMENT": {
     "value": null,
     "precedence": "SPEC_SILENT",
-    "basis": "the spec names no asset class this map recognises; A1 requires an exact instrument or an unambiguous selection rule and this spec supplies neither"
+    "basis": "asset_class is 'FX/Eq', which matches no class default, and the prose names no specific asset"
    }
   },
   {
@@ -935,9 +969,15 @@
     "basis": "Bollinger Bands, standard 20-period / 2-sigma"
    },
    "E_INSTRUMENT": {
-    "value": null,
-    "precedence": "SPEC_SILENT",
-    "basis": "the spec names no asset class this map recognises; A1 requires an exact instrument or an unambiguous selection rule and this spec supplies neither"
+    "value": [
+     "SPY",
+     "EFA",
+     "IEF",
+     "GSG",
+     "VNQ"
+    ],
+    "precedence": "A_PRIORI_CLASS",
+    "basis": "the spec names no specific asset; the structured asset_class column says 'Multi', so SPY/EFA/IEF/GSG/VNQ is the class default. A weaker claim than a named asset and stated as such"
    }
   },
   {
@@ -999,9 +1039,11 @@
     "basis": "Bollinger Bands, standard 20-period / 2-sigma"
    },
    "E_INSTRUMENT": {
-    "value": "SLV",
-    "precedence": "A_PRIORI",
-    "basis": "the spec names an asset class (matched 'silver|precious metal'); SLV is the most liquid, longest-history plain-long US-listed proxy. AN ETF IS NOT THE ASSET \u2014 this is a claim about SLV. Not a Sharia clearance (0b is a separate gate)."
+    "value": [
+     "SLV"
+    ],
+    "precedence": "A_PRIORI_SPECIFIC",
+    "basis": "the spec names a specific asset (matched 'silver'); SLV is the most liquid plain-long US-listed proxy. AN ETF IS NOT THE ASSET. Not a Sharia clearance (0b separate)"
    }
   },
   {
@@ -1063,9 +1105,11 @@
     "basis": "Bollinger Bands, standard 20-period / 2-sigma"
    },
    "E_INSTRUMENT": {
-    "value": null,
-    "precedence": "SPEC_SILENT",
-    "basis": "the spec names no asset class this map recognises; A1 requires an exact instrument or an unambiguous selection rule and this spec supplies neither"
+    "value": [
+     "BTC-USD"
+    ],
+    "precedence": "A_PRIORI_CLASS",
+    "basis": "the spec names no specific asset; the structured asset_class column says 'Crypto', so BTC-USD is the class default. A weaker claim than a named asset and stated as such"
    }
   },
   {
@@ -1110,9 +1154,11 @@
     "basis": "family 'threshold_macro' has NO E15a convention \u2014 the field has no published standard and inventing one would be a specification act wearing a citation's clothes"
    },
    "E_INSTRUMENT": {
-    "value": null,
-    "precedence": "SPEC_SILENT",
-    "basis": "the spec names no asset class this map recognises; A1 requires an exact instrument or an unambiguous selection rule and this spec supplies neither"
+    "value": [
+     "SPY"
+    ],
+    "precedence": "A_PRIORI_CLASS",
+    "basis": "the spec names no specific asset; the structured asset_class column says 'Eq index/ETF', so SPY is the class default. A weaker claim than a named asset and stated as such"
    }
   },
   {
@@ -1169,9 +1215,15 @@
     "basis": "Moskowitz, Ooi & Pedersen (2012), 12-month lookback"
    },
    "E_INSTRUMENT": {
-    "value": null,
-    "precedence": "SPEC_SILENT",
-    "basis": "the spec names no asset class this map recognises; A1 requires an exact instrument or an unambiguous selection rule and this spec supplies neither"
+    "value": [
+     "SPY",
+     "EFA",
+     "IEF",
+     "GSG",
+     "VNQ"
+    ],
+    "precedence": "A_PRIORI_CLASS",
+    "basis": "the spec names no specific asset; the structured asset_class column says 'Multi', so SPY/EFA/IEF/GSG/VNQ is the class default. A weaker claim than a named asset and stated as such"
    }
   },
   {
@@ -1228,9 +1280,11 @@
     "basis": "Moskowitz, Ooi & Pedersen (2012), 12-month lookback"
    },
    "E_INSTRUMENT": {
-    "value": "TLT",
-    "precedence": "A_PRIORI",
-    "basis": "the spec names an asset class (matched 'treasur|govern(?:ment)? bond|\\x08bonds?\\x08'); TLT is the most liquid, longest-history plain-long US-listed proxy. AN ETF IS NOT THE ASSET \u2014 this is a claim about TLT. Not a Sharia clearance (0b is a separate gate)."
+    "value": [
+     "TLT"
+    ],
+    "precedence": "A_PRIORI_CLASS",
+    "basis": "the spec names no specific asset; the structured asset_class column says 'Rates', so TLT is the class default. A weaker claim than a named asset and stated as such"
    }
   },
   {
@@ -1287,9 +1341,11 @@
     "basis": "Moskowitz, Ooi & Pedersen (2012), 12-month lookback"
    },
    "E_INSTRUMENT": {
-    "value": null,
-    "precedence": "SPEC_SILENT",
-    "basis": "the spec names no asset class this map recognises; A1 requires an exact instrument or an unambiguous selection rule and this spec supplies neither"
+    "value": [
+     "BTC-USD"
+    ],
+    "precedence": "A_PRIORI_CLASS",
+    "basis": "the spec names no specific asset; the structured asset_class column says 'Crypto', so BTC-USD is the class default. A weaker claim than a named asset and stated as such"
    }
   },
   {
@@ -1346,9 +1402,15 @@
     "basis": "CHOSEN A PRIORI \u2014 no canonical published parameterisation"
    },
    "E_INSTRUMENT": {
-    "value": null,
-    "precedence": "SPEC_SILENT",
-    "basis": "the spec names no asset class this map recognises; A1 requires an exact instrument or an unambiguous selection rule and this spec supplies neither"
+    "value": [
+     "SPY",
+     "EFA",
+     "IEF",
+     "GSG",
+     "VNQ"
+    ],
+    "precedence": "A_PRIORI_CLASS",
+    "basis": "the spec names no specific asset; the structured asset_class column says 'Multi', so SPY/EFA/IEF/GSG/VNQ is the class default. A weaker claim than a named asset and stated as such"
    }
   },
   {
@@ -1409,9 +1471,11 @@
     "basis": "Jegadeesh & Titman (1993). The one-month SKIP is part of the convention: omitting it tests a different effect"
    },
    "E_INSTRUMENT": {
-    "value": "XLV",
-    "precedence": "A_PRIORI",
-    "basis": "the spec names an asset class (matched 'healthcare|health care|pharma'); XLV is the most liquid, longest-history plain-long US-listed proxy. AN ETF IS NOT THE ASSET \u2014 this is a claim about XLV. Not a Sharia clearance (0b is a separate gate)."
+    "value": [
+     "XLV"
+    ],
+    "precedence": "A_PRIORI_SPECIFIC",
+    "basis": "the spec names a specific asset (matched 'healthcare|health care|pharma'); XLV is the most liquid plain-long US-listed proxy. AN ETF IS NOT THE ASSET. Not a Sharia clearance (0b separate)"
    }
   },
   {
@@ -1472,9 +1536,11 @@
     "basis": "Jegadeesh & Titman (1993). The one-month SKIP is part of the convention: omitting it tests a different effect"
    },
    "E_INSTRUMENT": {
-    "value": null,
-    "precedence": "SPEC_SILENT",
-    "basis": "the spec names no asset class this map recognises; A1 requires an exact instrument or an unambiguous selection rule and this spec supplies neither"
+    "value": [
+     "SPY"
+    ],
+    "precedence": "A_PRIORI_CLASS",
+    "basis": "the spec names no specific asset; the structured asset_class column says 'Eq', so SPY is the class default. A weaker claim than a named asset and stated as such"
    }
   },
   {
@@ -1535,9 +1601,11 @@
     "basis": "Jegadeesh & Titman (1993). The one-month SKIP is part of the convention: omitting it tests a different effect"
    },
    "E_INSTRUMENT": {
-    "value": null,
-    "precedence": "SPEC_SILENT",
-    "basis": "the spec names no asset class this map recognises; A1 requires an exact instrument or an unambiguous selection rule and this spec supplies neither"
+    "value": [
+     "BTC-USD"
+    ],
+    "precedence": "A_PRIORI_CLASS",
+    "basis": "the spec names no specific asset; the structured asset_class column says 'Crypto/Eq', so BTC-USD is the class default. A weaker claim than a named asset and stated as such"
    }
   }
  ]
