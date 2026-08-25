@@ -158,30 +158,30 @@ SPEC_VALUE = [
 #: **TIER 1 — a SPECIFIC asset the prose names.** Beats the class default,
 #: because "rotate into CHF" is a claim about CHF and not about FX generally.
 SPECIFIC_INSTRUMENT = {
-    r"india|nifty": "INDA",     r"healthcare|health care|pharma": "XLV",
-    r"oil|crude|wti|brent": "USO",
-    r"gold": "GLD",             r"silver": "SLV",
+    r"\bindia\b|nifty": "INDA",     r"healthcare|health care|pharma": "XLV",
+    r"\boil\b|crude|\bwti\b|brent": "USO",
+    r"\bgold\b": "GLD",             r"silver": "SLV",
     r"platinum|palladium": "PPLT",  r"copper": "CPER",
     r"lithium|battery metal": "LIT", r"rare.?earth": "REMX",
-    r"uranium": "URA",              r"coal": "KOL",
-    r"china|hang seng|csi": "FXI",
-    r"japan|nikkei|topix": "EWJ",
-    r"emerging market(?!.*fx)": "EEM",
-    r"europe|euro stoxx|dax|ftse": "VGK",
-    r"real estate|reit": "VNQ", r"infrastructur": "IGF",
-    r"utilit": "XLU",               r"financial|bank": "XLF",
+    r"uranium": "URA",              r"\bcoal\b": "KOL",
+    r"\bchina\b|hang seng|\bcsi\b": "FXI",
+    r"\bjapan\b|nikkei|topix": "EWJ",
+    r"emerging market(?!.*\bfx\b)": "EEM",
+    r"\beurope\b|euro stoxx|\bdax\b|\bftse\b": "VGK",
+    r"real estate|\breit\b": "VNQ", r"infrastructur": "IGF",
+    r"utilit": "XLU",               r"financial|\bbank\b": "XLF",
     r"technolog|semiconduct|nasdaq": "QQQ",
     r"consumer staple": "XLP",      r"small.?cap|russell 2000": "IWM",
-    r"vix|volatility": "VXX",
-    r"swiss|chf": "FXF",         r"yen|jpy": "FXY",
-    r"euro|eur(?!o)": "FXE", r"sterling|gbp": "FXB",
-    r"em.?fx|emerging.*currenc": "CEW",
-    r"inflation|tips|breakeven": "TIP",
-    r"dividend": "VYM",         r"low.?vol": "USMV",
-    r"value": "VTV",            r"growth": "VUG",
-    r"energy sector": "XLE",        r"ipo": "IPO",
-    r"biotech": "XBI",              r"agricultur|wheat|corn": "DBA",
-    r"natural gas": "UNG",          r"s&p 500|spy|us large.?cap": "SPY",
+    r"\bvix\b|volatility": "VXX",
+    r"swiss|\bchf\b": "FXF",         r"\byen\b|\bjpy\b": "FXY",
+    r"\beuro\b|\beur\b(?!o)": "FXE", r"sterling|\bgbp\b": "FXB",
+    r"\bem\b.?fx|emerging.*currenc": "CEW",
+    r"inflation|\btips\b|breakeven": "TIP",
+    r"\bdividend\b": "VYM",         r"low.?vol": "USMV",
+    r"\bvalue\b": "VTV",            r"\bgrowth\b": "VUG",
+    r"energy sector": "XLE",        r"\bipo\b": "IPO",
+    r"biotech": "XBI",              r"\bagricultur|\bwheat\b|\bcorn\b": "DBA",
+    r"natural gas": "UNG",          r"\bs&p 500\b|\bspy\b|us large.?cap": "SPY",
 }
 
 #: **TIER 2 — the STRUCTURED `asset_class` column.** Present on all 244 and
@@ -194,15 +194,15 @@ SPECIFIC_INSTRUMENT = {
 #: ruled for S096 on 2026-07-31.
 #: Classes that are real and have NO plain-long listed proxy. Refused, not
 #: redirected: a substitute would test something else under this name.
-NO_PROXY = r"music|royalt|private equity|bdc|litigation|farmland|timber"
+NO_PROXY = r"music|royalt|private equity|\bbdc\b|litigation|farmland|timber"
 
 CLASS_DEFAULT = [
     (r"^multi", ["SPY", "EFA", "IEF", "GSG", "VNQ"]),
     (r"crypto", ["BTC-USD"]),
     (r"^comm|commodit", ["DBC"]),
     (r"^rates|bond|treasur", ["TLT"]),
-    (r"^fx|currenc", ["UUP"]),
-    (r"^vol", ["VXX"]),
+    (r"^fx\b|currenc", ["UUP"]),
+    (r"^vol\b", ["VXX"]),
     (r"^eq|equit|etf|index", ["SPY"]),
 ]
 
@@ -230,7 +230,7 @@ def stated_values(strategy) -> dict:
 def family_is_ratio(strategy) -> bool:
     """A ratio spec compares two assets rather than naming one to hold."""
     return bool(re.search(r"ratio|/\s*gold|gold\s*/|relative price|"
-                          r"spread between", rule_text(strategy), re.I))
+                          r"\bspread between\b", rule_text(strategy), re.I))
 
 
 def instrument_for(strategy) -> dict:

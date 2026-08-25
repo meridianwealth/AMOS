@@ -208,7 +208,7 @@
      "TIP"
     ],
     "precedence": "A_PRIORI_SPECIFIC",
-    "basis": "the spec names a specific asset (matched 'inflation|\\x08tips\\x08|breakeven'); TIP is the most liquid plain-long US-listed proxy. AN ETF IS NOT THE ASSET. Not a Sharia clearance (0b separate)"
+    "basis": "the spec names a specific asset (matched 'inflation|\\\\btips\\\\b|breakeven'); TIP is the most liquid plain-long US-listed proxy. AN ETF IS NOT THE ASSET. Not a Sharia clearance (0b separate)"
    }
   },
   {
@@ -404,9 +404,11 @@
     "basis": "family '(no mechanism named)' has NO E15a convention \u2014 the field has no published standard and inventing one would be a specification act wearing a citation's clothes"
    },
    "E_INSTRUMENT": {
-    "value": null,
-    "precedence": "SPEC_SILENT",
-    "basis": "asset_class is 'FX/Comm', which matches no class default, and the prose names no specific asset"
+    "value": [
+     "UUP"
+    ],
+    "precedence": "A_PRIORI_CLASS",
+    "basis": "the spec names no specific asset; the structured asset_class column says 'FX/Comm', so UUP is the class default. A weaker claim than a named asset and stated as such"
    }
   },
   {
@@ -559,7 +561,7 @@
      "USO"
     ],
     "precedence": "A_PRIORI_SPECIFIC",
-    "basis": "the spec names a specific asset (matched '\\x08oil\\x08|crude|\\x08wti\\x08|brent'); USO is the most liquid plain-long US-listed proxy. AN ETF IS NOT THE ASSET. Not a Sharia clearance (0b separate)"
+    "basis": "the spec names a specific asset (matched '\\\\boil\\\\b|crude|\\\\bwti\\\\b|brent'); USO is the most liquid plain-long US-listed proxy. AN ETF IS NOT THE ASSET. Not a Sharia clearance (0b separate)"
    }
   },
   {
@@ -809,10 +811,10 @@
    },
    "E_INSTRUMENT": {
     "value": [
-     "VXX"
+     "USO"
     ],
     "precedence": "A_PRIORI_SPECIFIC",
-    "basis": "the spec names a specific asset (matched '\\x08vix\\x08|volatility'); VXX is the most liquid plain-long US-listed proxy. AN ETF IS NOT THE ASSET. Not a Sharia clearance (0b separate)"
+    "basis": "the spec names a specific asset (matched '\\\\boil\\\\b|crude|\\\\bwti\\\\b|brent'); USO is the most liquid plain-long US-listed proxy. AN ETF IS NOT THE ASSET. Not a Sharia clearance (0b separate)"
    }
   },
   {
@@ -1121,14 +1123,10 @@
    },
    "E_INSTRUMENT": {
     "value": [
-     "SPY",
-     "EFA",
-     "IEF",
-     "GSG",
-     "VNQ"
+     "GLD"
     ],
-    "precedence": "A_PRIORI_CLASS",
-    "basis": "the spec names no specific asset; the structured asset_class column says 'Multi', so SPY/EFA/IEF/GSG/VNQ is the class default. A weaker claim than a named asset and stated as such"
+    "precedence": "A_PRIORI_SPECIFIC",
+    "basis": "the spec names a specific asset (matched '\\\\bgold\\\\b'); GLD is the most liquid plain-long US-listed proxy. AN ETF IS NOT THE ASSET. Not a Sharia clearance (0b separate)"
    }
   },
   {
@@ -1278,10 +1276,10 @@
    },
    "E_INSTRUMENT": {
     "value": [
-     "DBC"
+     "GLD"
     ],
-    "precedence": "A_PRIORI_CLASS",
-    "basis": "the spec names no specific asset; the structured asset_class column says 'Comm', so DBC is the class default. A weaker claim than a named asset and stated as such"
+    "precedence": "A_PRIORI_SPECIFIC",
+    "basis": "the spec names a specific asset (matched '\\\\bgold\\\\b'); GLD is the most liquid plain-long US-listed proxy. AN ETF IS NOT THE ASSET. Not a Sharia clearance (0b separate)"
    }
   },
   {
@@ -1430,9 +1428,11 @@
     "basis": "family '(no mechanism named)' has NO E15a convention \u2014 the field has no published standard and inventing one would be a specification act wearing a citation's clothes"
    },
    "E_INSTRUMENT": {
-    "value": null,
-    "precedence": "SPEC_SILENT",
-    "basis": "asset_class is 'FX/Comm', which matches no class default, and the prose names no specific asset"
+    "value": [
+     "UUP"
+    ],
+    "precedence": "A_PRIORI_CLASS",
+    "basis": "the spec names no specific asset; the structured asset_class column says 'FX/Comm', so UUP is the class default. A weaker claim than a named asset and stated as such"
    }
   },
   {
@@ -2247,10 +2247,10 @@
    },
    "E_INSTRUMENT": {
     "value": [
-     "SPY"
+     "VYM"
     ],
-    "precedence": "A_PRIORI_CLASS",
-    "basis": "the spec names no specific asset; the structured asset_class column says 'Eq', so SPY is the class default. A weaker claim than a named asset and stated as such"
+    "precedence": "A_PRIORI_SPECIFIC",
+    "basis": "the spec names a specific asset (matched '\\\\bdividend\\\\b'); VYM is the most liquid plain-long US-listed proxy. AN ETF IS NOT THE ASSET. Not a Sharia clearance (0b separate)"
    }
   },
   {
@@ -2350,7 +2350,7 @@
      "TIP"
     ],
     "precedence": "A_PRIORI_SPECIFIC",
-    "basis": "the spec names a specific asset (matched 'inflation|\\x08tips\\x08|breakeven'); TIP is the most liquid plain-long US-listed proxy. AN ETF IS NOT THE ASSET. Not a Sharia clearance (0b separate)"
+    "basis": "the spec names a specific asset (matched 'inflation|\\\\btips\\\\b|breakeven'); TIP is the most liquid plain-long US-listed proxy. AN ETF IS NOT THE ASSET. Not a Sharia clearance (0b separate)"
    }
   },
   {
@@ -2456,7 +2456,7 @@
      "VXX"
     ],
     "precedence": "A_PRIORI_SPECIFIC",
-    "basis": "the spec names a specific asset (matched '\\x08vix\\x08|volatility'); VXX is the most liquid plain-long US-listed proxy. AN ETF IS NOT THE ASSET. Not a Sharia clearance (0b separate)"
+    "basis": "the spec names a specific asset (matched '\\\\bvix\\\\b|volatility'); VXX is the most liquid plain-long US-listed proxy. AN ETF IS NOT THE ASSET. Not a Sharia clearance (0b separate)"
    }
   },
   {
@@ -2609,7 +2609,7 @@
      "FXF"
     ],
     "precedence": "A_PRIORI_SPECIFIC",
-    "basis": "the spec names a specific asset (matched 'swiss|\\x08chf\\x08'); FXF is the most liquid plain-long US-listed proxy. AN ETF IS NOT THE ASSET. Not a Sharia clearance (0b separate)"
+    "basis": "the spec names a specific asset (matched 'swiss|\\\\bchf\\\\b'); FXF is the most liquid plain-long US-listed proxy. AN ETF IS NOT THE ASSET. Not a Sharia clearance (0b separate)"
    }
   },
   {
@@ -2861,10 +2861,10 @@
    },
    "E_INSTRUMENT": {
     "value": [
-     "SPY"
+     "IPO"
     ],
-    "precedence": "A_PRIORI_CLASS",
-    "basis": "the spec names no specific asset; the structured asset_class column says 'Eq', so SPY is the class default. A weaker claim than a named asset and stated as such"
+    "precedence": "A_PRIORI_SPECIFIC",
+    "basis": "the spec names a specific asset (matched '\\\\bipo\\\\b'); IPO is the most liquid plain-long US-listed proxy. AN ETF IS NOT THE ASSET. Not a Sharia clearance (0b separate)"
    }
   },
   {
@@ -3119,9 +3119,11 @@
     "basis": "family '(no mechanism named)' has NO E15a convention \u2014 the field has no published standard and inventing one would be a specification act wearing a citation's clothes"
    },
    "E_INSTRUMENT": {
-    "value": null,
-    "precedence": "SPEC_SILENT",
-    "basis": "asset_class is 'FX', which matches no class default, and the prose names no specific asset"
+    "value": [
+     "FXY"
+    ],
+    "precedence": "A_PRIORI_SPECIFIC",
+    "basis": "the spec names a specific asset (matched '\\\\byen\\\\b|\\\\bjpy\\\\b'); FXY is the most liquid plain-long US-listed proxy. AN ETF IS NOT THE ASSET. Not a Sharia clearance (0b separate)"
    }
   },
   {
@@ -3320,14 +3322,10 @@
    },
    "E_INSTRUMENT": {
     "value": [
-     "SPY",
-     "EFA",
-     "IEF",
-     "GSG",
-     "VNQ"
+     "VTV"
     ],
-    "precedence": "A_PRIORI_CLASS",
-    "basis": "the spec names no specific asset; the structured asset_class column says 'Multi', so SPY/EFA/IEF/GSG/VNQ is the class default. A weaker claim than a named asset and stated as such"
+    "precedence": "A_PRIORI_SPECIFIC",
+    "basis": "the spec names a specific asset (matched '\\\\bvalue\\\\b'); VTV is the most liquid plain-long US-listed proxy. AN ETF IS NOT THE ASSET. Not a Sharia clearance (0b separate)"
    }
   },
   {
@@ -3481,10 +3479,10 @@
    },
    "E_INSTRUMENT": {
     "value": [
-     "SPY"
+     "VTV"
     ],
-    "precedence": "A_PRIORI_CLASS",
-    "basis": "the spec names no specific asset; the structured asset_class column says 'Eq', so SPY is the class default. A weaker claim than a named asset and stated as such"
+    "precedence": "A_PRIORI_SPECIFIC",
+    "basis": "the spec names a specific asset (matched '\\\\bvalue\\\\b'); VTV is the most liquid plain-long US-listed proxy. AN ETF IS NOT THE ASSET. Not a Sharia clearance (0b separate)"
    }
   },
   {
@@ -3693,10 +3691,10 @@
    },
    "E_INSTRUMENT": {
     "value": [
-     "BTC-USD"
+     "GLD"
     ],
-    "precedence": "A_PRIORI_CLASS",
-    "basis": "the spec names no specific asset; the structured asset_class column says 'Crypto', so BTC-USD is the class default. A weaker claim than a named asset and stated as such"
+    "precedence": "A_PRIORI_SPECIFIC",
+    "basis": "the spec names a specific asset (matched '\\\\bgold\\\\b'); GLD is the most liquid plain-long US-listed proxy. AN ETF IS NOT THE ASSET. Not a Sharia clearance (0b separate)"
    }
   },
   {
@@ -3844,10 +3842,10 @@
    },
    "E_INSTRUMENT": {
     "value": [
-     "DBC"
+     "GLD"
     ],
-    "precedence": "A_PRIORI_CLASS",
-    "basis": "the spec names no specific asset; the structured asset_class column says 'Comm', so DBC is the class default. A weaker claim than a named asset and stated as such"
+    "precedence": "A_PRIORI_SPECIFIC",
+    "basis": "the spec names a specific asset (matched '\\\\bgold\\\\b'); GLD is the most liquid plain-long US-listed proxy. AN ETF IS NOT THE ASSET. Not a Sharia clearance (0b separate)"
    }
   },
   {
@@ -4095,10 +4093,10 @@
    },
    "E_INSTRUMENT": {
     "value": [
-     "BTC-USD"
+     "VTV"
     ],
-    "precedence": "A_PRIORI_CLASS",
-    "basis": "the spec names no specific asset; the structured asset_class column says 'Crypto', so BTC-USD is the class default. A weaker claim than a named asset and stated as such"
+    "precedence": "A_PRIORI_SPECIFIC",
+    "basis": "the spec names a specific asset (matched '\\\\bvalue\\\\b'); VTV is the most liquid plain-long US-listed proxy. AN ETF IS NOT THE ASSET. Not a Sharia clearance (0b separate)"
    }
   },
   {
@@ -4347,9 +4345,11 @@
     "basis": "family '(no mechanism named)' has NO E15a convention \u2014 the field has no published standard and inventing one would be a specification act wearing a citation's clothes"
    },
    "E_INSTRUMENT": {
-    "value": null,
-    "precedence": "SPEC_SILENT",
-    "basis": "asset_class is 'Vol', which matches no class default, and the prose names no specific asset"
+    "value": [
+     "VXX"
+    ],
+    "precedence": "A_PRIORI_SPECIFIC",
+    "basis": "the spec names a specific asset (matched '\\\\bvix\\\\b|volatility'); VXX is the most liquid plain-long US-listed proxy. AN ETF IS NOT THE ASSET. Not a Sharia clearance (0b separate)"
    }
   },
   {
@@ -4707,10 +4707,10 @@
    },
    "E_INSTRUMENT": {
     "value": [
-     "SPY"
+     "VTV"
     ],
-    "precedence": "A_PRIORI_CLASS",
-    "basis": "the spec names no specific asset; the structured asset_class column says 'Eq', so SPY is the class default. A weaker claim than a named asset and stated as such"
+    "precedence": "A_PRIORI_SPECIFIC",
+    "basis": "the spec names a specific asset (matched '\\\\bvalue\\\\b'); VTV is the most liquid plain-long US-listed proxy. AN ETF IS NOT THE ASSET. Not a Sharia clearance (0b separate)"
    }
   },
   {
@@ -4914,9 +4914,11 @@
     "basis": "family '(no mechanism named)' has NO E15a convention \u2014 the field has no published standard and inventing one would be a specification act wearing a citation's clothes"
    },
    "E_INSTRUMENT": {
-    "value": null,
-    "precedence": "SPEC_SILENT",
-    "basis": "asset_class is 'FX/Rates', which matches no class default, and the prose names no specific asset"
+    "value": [
+     "XLF"
+    ],
+    "precedence": "A_PRIORI_SPECIFIC",
+    "basis": "the spec names a specific asset (matched 'financial|\\\\bbank\\\\b'); XLF is the most liquid plain-long US-listed proxy. AN ETF IS NOT THE ASSET. Not a Sharia clearance (0b separate)"
    }
   },
   {
@@ -5688,14 +5690,10 @@
    },
    "E_INSTRUMENT": {
     "value": [
-     "SPY",
-     "EFA",
-     "IEF",
-     "GSG",
-     "VNQ"
+     "VTV"
     ],
-    "precedence": "A_PRIORI_CLASS",
-    "basis": "the spec names no specific asset; the structured asset_class column says 'Multi', so SPY/EFA/IEF/GSG/VNQ is the class default. A weaker claim than a named asset and stated as such"
+    "precedence": "A_PRIORI_SPECIFIC",
+    "basis": "the spec names a specific asset (matched '\\\\bvalue\\\\b'); VTV is the most liquid plain-long US-listed proxy. AN ETF IS NOT THE ASSET. Not a Sharia clearance (0b separate)"
    }
   },
   {
@@ -6237,7 +6235,7 @@
      "INDA"
     ],
     "precedence": "A_PRIORI_SPECIFIC",
-    "basis": "the spec names a specific asset (matched '\\x08india\\x08|nifty'); INDA is the most liquid plain-long US-listed proxy. AN ETF IS NOT THE ASSET. Not a Sharia clearance (0b separate)"
+    "basis": "the spec names a specific asset (matched '\\\\bindia\\\\b|nifty'); INDA is the most liquid plain-long US-listed proxy. AN ETF IS NOT THE ASSET. Not a Sharia clearance (0b separate)"
    }
   },
   {
@@ -6598,7 +6596,7 @@
      "VXX"
     ],
     "precedence": "A_PRIORI_SPECIFIC",
-    "basis": "the spec names a specific asset (matched '\\x08vix\\x08|volatility'); VXX is the most liquid plain-long US-listed proxy. AN ETF IS NOT THE ASSET. Not a Sharia clearance (0b separate)"
+    "basis": "the spec names a specific asset (matched '\\\\bvix\\\\b|volatility'); VXX is the most liquid plain-long US-listed proxy. AN ETF IS NOT THE ASSET. Not a Sharia clearance (0b separate)"
    }
   },
   {
@@ -6806,10 +6804,10 @@
    },
    "E_INSTRUMENT": {
     "value": [
-     "DBC"
+     "USO"
     ],
-    "precedence": "A_PRIORI_CLASS",
-    "basis": "the spec names no specific asset; the structured asset_class column says 'Comm', so DBC is the class default. A weaker claim than a named asset and stated as such"
+    "precedence": "A_PRIORI_SPECIFIC",
+    "basis": "the spec names a specific asset (matched '\\\\boil\\\\b|crude|\\\\bwti\\\\b|brent'); USO is the most liquid plain-long US-listed proxy. AN ETF IS NOT THE ASSET. Not a Sharia clearance (0b separate)"
    }
   },
   {
@@ -6943,9 +6941,11 @@
     "basis": "Turtle rules (Dennis & Eckhardt, 1983), System 1 = 20/10"
    },
    "E_INSTRUMENT": {
-    "value": null,
-    "precedence": "SPEC_SILENT",
-    "basis": "asset_class is 'FX', which matches no class default, and the prose names no specific asset"
+    "value": [
+     "FXE"
+    ],
+    "precedence": "A_PRIORI_SPECIFIC",
+    "basis": "the spec names a specific asset (matched '\\\\beuro\\\\b|\\\\beur\\\\b(?!o)'); FXE is the most liquid plain-long US-listed proxy. AN ETF IS NOT THE ASSET. Not a Sharia clearance (0b separate)"
    }
   },
   {
@@ -7011,10 +7011,10 @@
    },
    "E_INSTRUMENT": {
     "value": [
-     "SPY"
+     "IPO"
     ],
-    "precedence": "A_PRIORI_CLASS",
-    "basis": "the spec names no specific asset; the structured asset_class column says 'Eq', so SPY is the class default. A weaker claim than a named asset and stated as such"
+    "precedence": "A_PRIORI_SPECIFIC",
+    "basis": "the spec names a specific asset (matched '\\\\bipo\\\\b'); IPO is the most liquid plain-long US-listed proxy. AN ETF IS NOT THE ASSET. Not a Sharia clearance (0b separate)"
    }
   },
   {
@@ -7572,7 +7572,7 @@
      "VXX"
     ],
     "precedence": "A_PRIORI_SPECIFIC",
-    "basis": "the spec names a specific asset (matched '\\x08vix\\x08|volatility'); VXX is the most liquid plain-long US-listed proxy. AN ETF IS NOT THE ASSET. Not a Sharia clearance (0b separate)"
+    "basis": "the spec names a specific asset (matched '\\\\bvix\\\\b|volatility'); VXX is the most liquid plain-long US-listed proxy. AN ETF IS NOT THE ASSET. Not a Sharia clearance (0b separate)"
    }
   },
   {
@@ -8967,9 +8967,11 @@
     "basis": "Ariel (1987); Lakonishok & Smidt (1988)"
    },
    "E_INSTRUMENT": {
-    "value": null,
-    "precedence": "SPEC_SILENT",
-    "basis": "asset_class is 'FX/Eq', which matches no class default, and the prose names no specific asset"
+    "value": [
+     "UUP"
+    ],
+    "precedence": "A_PRIORI_CLASS",
+    "basis": "the spec names no specific asset; the structured asset_class column says 'FX/Eq', so UUP is the class default. A weaker claim than a named asset and stated as such"
    }
   },
   {
@@ -9729,7 +9731,7 @@
      "VXX"
     ],
     "precedence": "A_PRIORI_SPECIFIC",
-    "basis": "the spec names a specific asset (matched '\\x08vix\\x08|volatility'); VXX is the most liquid plain-long US-listed proxy. AN ETF IS NOT THE ASSET. Not a Sharia clearance (0b separate)"
+    "basis": "the spec names a specific asset (matched '\\\\bvix\\\\b|volatility'); VXX is the most liquid plain-long US-listed proxy. AN ETF IS NOT THE ASSET. Not a Sharia clearance (0b separate)"
    }
   },
   {
@@ -9998,10 +10000,10 @@
    },
    "E_INSTRUMENT": {
     "value": [
-     "SPY"
+     "GLD"
     ],
-    "precedence": "A_PRIORI_CLASS",
-    "basis": "the spec names no specific asset; the structured asset_class column says 'Eq/Comm', so SPY is the class default. A weaker claim than a named asset and stated as such"
+    "precedence": "A_PRIORI_SPECIFIC",
+    "basis": "the spec names a specific asset (matched '\\\\bgold\\\\b'); GLD is the most liquid plain-long US-listed proxy. AN ETF IS NOT THE ASSET. Not a Sharia clearance (0b separate)"
    }
   },
   {
@@ -10205,7 +10207,7 @@
      "EEM"
     ],
     "precedence": "A_PRIORI_SPECIFIC",
-    "basis": "the spec names a specific asset (matched 'emerging market(?!.*\\x08fx\\x08)'); EEM is the most liquid plain-long US-listed proxy. AN ETF IS NOT THE ASSET. Not a Sharia clearance (0b separate)"
+    "basis": "the spec names a specific asset (matched 'emerging market(?!.*\\\\bfx\\\\b)'); EEM is the most liquid plain-long US-listed proxy. AN ETF IS NOT THE ASSET. Not a Sharia clearance (0b separate)"
    }
   },
   {
@@ -10253,10 +10255,10 @@
    },
    "E_INSTRUMENT": {
     "value": [
-     "SPY"
+     "VXX"
     ],
-    "precedence": "A_PRIORI_CLASS",
-    "basis": "the spec names no specific asset; the structured asset_class column says 'Eq index/ETF', so SPY is the class default. A weaker claim than a named asset and stated as such"
+    "precedence": "A_PRIORI_SPECIFIC",
+    "basis": "the spec names a specific asset (matched '\\\\bvix\\\\b|volatility'); VXX is the most liquid plain-long US-listed proxy. AN ETF IS NOT THE ASSET. Not a Sharia clearance (0b separate)"
    }
   },
   {
@@ -10387,8 +10389,8 @@
     "value": [
      "SPY"
     ],
-    "precedence": "A_PRIORI_CLASS",
-    "basis": "the spec names no specific asset; the structured asset_class column says 'ETF', so SPY is the class default. A weaker claim than a named asset and stated as such"
+    "precedence": "A_PRIORI_SPECIFIC",
+    "basis": "the spec names a specific asset (matched '\\\\bs&p 500\\\\b|\\\\bspy\\\\b|us large.?cap'); SPY is the most liquid plain-long US-listed proxy. AN ETF IS NOT THE ASSET. Not a Sharia clearance (0b separate)"
    }
   },
   {
@@ -11164,9 +11166,11 @@
     "basis": "Moskowitz, Ooi & Pedersen (2012), 12-month lookback"
    },
    "E_INSTRUMENT": {
-    "value": null,
-    "precedence": "SPEC_SILENT",
-    "basis": "asset_class is 'FX', which matches no class default, and the prose names no specific asset"
+    "value": [
+     "UUP"
+    ],
+    "precedence": "A_PRIORI_CLASS",
+    "basis": "the spec names no specific asset; the structured asset_class column says 'FX', so UUP is the class default. A weaker claim than a named asset and stated as such"
    }
   },
   {
@@ -11946,7 +11950,7 @@
      "VXX"
     ],
     "precedence": "A_PRIORI_SPECIFIC",
-    "basis": "the spec names a specific asset (matched '\\x08vix\\x08|volatility'); VXX is the most liquid plain-long US-listed proxy. AN ETF IS NOT THE ASSET. Not a Sharia clearance (0b separate)"
+    "basis": "the spec names a specific asset (matched '\\\\bvix\\\\b|volatility'); VXX is the most liquid plain-long US-listed proxy. AN ETF IS NOT THE ASSET. Not a Sharia clearance (0b separate)"
    }
   },
   {
@@ -12214,7 +12218,7 @@
      "VXX"
     ],
     "precedence": "A_PRIORI_SPECIFIC",
-    "basis": "the spec names a specific asset (matched '\\x08vix\\x08|volatility'); VXX is the most liquid plain-long US-listed proxy. AN ETF IS NOT THE ASSET. Not a Sharia clearance (0b separate)"
+    "basis": "the spec names a specific asset (matched '\\\\bvix\\\\b|volatility'); VXX is the most liquid plain-long US-listed proxy. AN ETF IS NOT THE ASSET. Not a Sharia clearance (0b separate)"
    }
   },
   {
@@ -12956,10 +12960,10 @@
    },
    "E_INSTRUMENT": {
     "value": [
-     "SPY"
+     "VUG"
     ],
-    "precedence": "A_PRIORI_CLASS",
-    "basis": "the spec names no specific asset; the structured asset_class column says 'Eq', so SPY is the class default. A weaker claim than a named asset and stated as such"
+    "precedence": "A_PRIORI_SPECIFIC",
+    "basis": "the spec names a specific asset (matched '\\\\bgrowth\\\\b'); VUG is the most liquid plain-long US-listed proxy. AN ETF IS NOT THE ASSET. Not a Sharia clearance (0b separate)"
    }
   },
   {
@@ -13023,10 +13027,10 @@
    },
    "E_INSTRUMENT": {
     "value": [
-     "SPY"
+     "VNQ"
     ],
-    "precedence": "A_PRIORI_CLASS",
-    "basis": "the spec names no specific asset; the structured asset_class column says 'Eq/Rates', so SPY is the class default. A weaker claim than a named asset and stated as such"
+    "precedence": "A_PRIORI_SPECIFIC",
+    "basis": "the spec names a specific asset (matched 'real estate|\\\\breit\\\\b'); VNQ is the most liquid plain-long US-listed proxy. AN ETF IS NOT THE ASSET. Not a Sharia clearance (0b separate)"
    }
   },
   {
@@ -13089,9 +13093,11 @@
     "basis": "Jegadeesh & Titman (1993). The one-month SKIP is part of the convention: omitting it tests a different effect"
    },
    "E_INSTRUMENT": {
-    "value": null,
-    "precedence": "SPEC_SILENT",
-    "basis": "asset_class is 'FX', which matches no class default, and the prose names no specific asset"
+    "value": [
+     "CEW"
+    ],
+    "precedence": "A_PRIORI_SPECIFIC",
+    "basis": "the spec names a specific asset (matched '\\\\bem\\\\b.?fx|emerging.*currenc'); CEW is the most liquid plain-long US-listed proxy. AN ETF IS NOT THE ASSET. Not a Sharia clearance (0b separate)"
    }
   },
   {
@@ -13356,10 +13362,10 @@
    },
    "E_INSTRUMENT": {
     "value": [
-     "SPY"
+     "VTV"
     ],
-    "precedence": "A_PRIORI_CLASS",
-    "basis": "the spec names no specific asset; the structured asset_class column says 'Eq', so SPY is the class default. A weaker claim than a named asset and stated as such"
+    "precedence": "A_PRIORI_SPECIFIC",
+    "basis": "the spec names a specific asset (matched '\\\\bvalue\\\\b'); VTV is the most liquid plain-long US-listed proxy. AN ETF IS NOT THE ASSET. Not a Sharia clearance (0b separate)"
    }
   },
   {
