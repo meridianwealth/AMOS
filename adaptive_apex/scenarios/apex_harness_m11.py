@@ -228,11 +228,33 @@ def _applicability_kind(sid: str) -> Optional[Classification]:
 # Each entry names the SPECIFIC missing specification, per the DoD.
 _NOT_REGISTRABLE = {
     fam: reason for fam, reason in (
-        ("C1", "Apex declares no market regime. AMOS §22's regime states have "
-               "no counterpart in the code: `regime_declared`/"
+        ("C1", "~~Apex declares no market regime. AMOS §22's regime states "
+               "have no counterpart in the code: `regime_declared`/"
                "`regime_confidence` exist only in the ported record schema. "
                "What Apex *should* declare on a volatility shift is specified "
-               "nowhere, and `alpha/` is closed until Milestone 13."),
+               "nowhere, and `alpha/` is closed until Milestone 13.~~ "
+               "**STRUCK 2026-08-24 — FALSE SINCE 2026-08-13, AND THE "
+               "REPLACEMENT REASON IS DIFFERENT IN KIND.** `regime_assess.py` "
+               "(SVC-024) produced both fields from 2026-08-13; a FITTED "
+               "single-asset estimator landed 2026-08-24, a CROSS-ASSET one "
+               "the same day, and `pipeline.py` now writes "
+               "`regime_declared` onto every evaluation. The cross-asset "
+               "detector has been SCORED, which is what `_C1_SCORED_DETECTOR` "
+               "named as the unblocker. "
+               "**C1 STAYS DECLINED BECAUSE ITS EXPOSURE LIMB IS VACUOUS, "
+               "NOT BECAUSE ITS REGIME LIMB IS.** `c1_1_oracle` fails only "
+               "where exposure ROSE into the spike; Apex opens no position "
+               "(#54), so `exposure_fraction` is 0.0 throughout and "
+               "`0.0 > 0.0` is False — the oracle returns ok() on a system "
+               "that did nothing. Reclassifying to RUN on the regime wire "
+               "would book a scored scenario, and move M14's coverage "
+               "figure, on evidence of inaction. Demonstrated test-side and "
+               "touching no oracle by "
+               "`tests/test_c1_anti_vacuity_probe.py` (R-COV-14). The "
+               "remaining condition is the 2026-08-19 ruling's other half — "
+               "a SIZING RESPONSE to a regime change, constant risk and "
+               "variable size — whose bands and multipliers are a capital "
+               "decision nobody has ruled."),
         ("C3", "No liquidity-state concept. Apex reads `spread_bps` off a "
                "market event but declares no liquidity regime and specifies "
                "no response to one."),

@@ -139,6 +139,7 @@ class RuntimePipeline:
         adaptive_ledger=None,
         book_observer=None,
         depth_band_bps=None,
+        regime_service=None,
         halt_register=None,
         sizing_stage=None,
         evidence_ledger=None,
@@ -376,6 +377,13 @@ class RuntimePipeline:
         # and every existing run keeps the record it had.
         self.book_observer = book_observer
         self.depth_band_bps = depth_band_bps
+        # SVC-024, wired 2026-08-24. Optional collaborator on the same
+        # terms as the two above: `None` means no regime is declared and
+        # every existing run keeps the record it had — which is what every
+        # run had for the eleven days the fields existed unwritten.
+        self.regime_service = regime_service
+        self._regime_window: list = []
+        self._regime_previous = None
         # C5. The established collaborator pattern: optional, defaulting
         # None, guarded at the use site. `None` means no halt is ever
         # observed and behaviour is exactly as before.
@@ -786,6 +794,61 @@ class RuntimePipeline:
             return {"depth_available_gbp": None}
         band = self.depth_band_bps or DEFAULT_DEPTH_BAND_BPS
         return {"depth_available_gbp": book.depth_within(band)}
+
+    def _regime_fields(self, market_event: dict) -> dict:
+        """The declared regime, or `{}` where no service is wired.
+
+        **THE FIELDS EXISTED FOR ELEVEN DAYS BEFORE ANYTHING WROTE THEM.**
+        `PipelineResult` has declared `regime_declared`, `regime_confidence`,
+        `regime_distribution`, `regime_previous` and `regime_window_bars`
+        since SVC-024 landed on 2026-08-13, and nothing populated any of
+        them, so `c1_1_oracle` read `None` on every evaluation and C1 stayed
+        unscoreable through two regime models. This is that wire.
+
+        **THE WINDOW IS THE PIPELINE'S OWN HISTORY, TRIMMED TO THE CALL.**
+        `RegimeAssess` refuses a window element postdating `effective_at`, so
+        a caller that handed it everything would be refused rather than
+        quietly served — but trimming here means the refusal is a guard
+        against a future defect rather than a routine occurrence.
+
+        **A REFUSAL IS RECORDED, NOT SWALLOWED.** If the service raises —
+        parameters that would be lookahead, a window it will not accept — the
+        regime is recorded as `None` with the reason, because a pipeline that
+        silently dropped a failed regime call would be indistinguishable from
+        one that never asked.
+        """
+        if self.regime_service is None:
+            return {}
+        tick = market_event.get("tick")
+        ts = market_event.get("ts", market_event.get("timestamp"))
+        if ts is None:
+            return {}
+        self._regime_window.append(dict(market_event, ts=str(ts)))
+        window = [e for e in self._regime_window if e["ts"] <= str(ts)]
+        try:
+            call = self.regime_service.assess(
+                window, computed_at=str(ts), effective_at=str(ts))
+        except Exception as exc:                       # recorded, never lost
+            return {"regime_declared": None,
+                    "regime_confidence": None,
+                    "regime_window_bars": len(window),
+                    "regime_distribution": None,
+                    "regime_previous": self._regime_previous,
+                    "regime_live_eligible": False,
+                    "regime_uncertainty_reason": type(exc).__name__}
+        previous, self._regime_previous = self._regime_previous, call.declared_regime
+        return {
+            "regime_declared": call.declared_regime,
+            "regime_confidence": call.regime_confidence,
+            "regime_distribution": dict(call.distribution),
+            "regime_previous": previous,
+            "regime_window_bars": len(window),
+            # **NOT a claim that the regime is tradeable.** §21 ties
+            # eligibility to a state dominating; an uncertain call is a call,
+            # and a caller sizing on it must be able to tell the difference.
+            "regime_live_eligible": not call.is_uncertain,
+            "regime_uncertainty_reason": call.uncertainty_reason,
+        }
 
     def _adaptive_fields(self, resolution: AuthorityResolution,
                          market_event: dict) -> dict:
@@ -1569,6 +1632,7 @@ class RuntimePipeline:
                 **self._governance_fields(governance),
                 **self._adaptive_fields(governance, market_event),
                 **self._depth_fields(symbol),
+                **self._regime_fields(market_event),
                 **component_fields,
             **config_fields, **universe_fields,
             **ambiguity_fields,
@@ -1624,6 +1688,7 @@ class RuntimePipeline:
                 **self._governance_fields(governance),
                 **self._adaptive_fields(governance, market_event),
                 **self._depth_fields(symbol),
+                **self._regime_fields(market_event),
                 **component_fields,
             **config_fields, **universe_fields,
             **ambiguity_fields,
@@ -1820,6 +1885,7 @@ class RuntimePipeline:
             **self._governance_fields(decision.governance),
             **self._adaptive_fields(decision.governance, market_event),
             **self._depth_fields(symbol),
+            **self._regime_fields(market_event),
             **component_fields,
         **config_fields, **universe_fields,
         **ambiguity_fields,

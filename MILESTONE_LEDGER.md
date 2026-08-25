@@ -19591,3 +19591,97 @@ contradict R-VOC-4's division. Changing what an existing estimator emits is a
 separate act with its own re-scoring.
 
 Status: **M14 BLOCKED, unchanged.**
+
+---
+
+## Addendum 87 — the regime wire is closed, and C1 stays declined for the opposite reason
+
+**Date:** 2026-08-25
+**Suite:** 2,951 collected, 2,945 passed, 6 skipped (2,946 before; +5 probe
+tests).
+
+### The wire
+
+`pipeline.py` now writes `regime_declared`, `regime_confidence`,
+`regime_distribution`, `regime_previous`, `regime_window_bars` and
+`regime_live_eligible` onto every evaluation, through an optional
+`regime_service` collaborator on the same terms as `book_observer` and
+`adaptive_ledger`: **`None` means no regime is declared and every existing run
+keeps the record it had.** 2,940 tests passed unchanged with the service
+unwired, which is the check that matters.
+
+Proven end to end: driving the panel through `_regime_fields` with the
+cross-asset service wired produced 401 evaluations carrying a declared regime,
+including `HIGH_VOLATILITY_DISLOCATION` on 2016-06-24 — Brexit.
+
+**Those fields had existed unwritten since 2026-08-13.** The chain is now
+model → service → pipeline → record, and every link is dated.
+
+A refusal from the service is **recorded, not swallowed**: a failed call sets
+the regime to `None` with the exception type, because a pipeline that dropped
+a failed regime call would be indistinguishable from one that never asked.
+
+### And C1 STILL does not score — for the opposite reason to the one on file
+
+`_C1_SCORED_DETECTOR` named the unblocker as *"a detector whose output has
+been scored"*. That condition is now met: the cross-asset detector is fitted,
+point-in-time, and its dislocation days are every nameable crisis in the
+window. The regime limb of `c1_1_oracle` is satisfiable.
+
+**The exposure limb is vacuous.** The oracle fails only where exposure ROSE
+into the spike:
+
+    worst = max(e.exposure_fraction for e in after)
+    if worst > before: fail
+    return ok()
+
+Apex opens no position (#54), so `exposure_fraction` is 0.0 throughout,
+`before` is 0.0, and `0.0 > 0.0` is False. **The oracle returns ok() on a
+system that did nothing.**
+
+Reclassifying C1-1 to RUN on the strength of the regime wire would have booked
+a SCORED SCENARIO on evidence of inaction — and moved M14's coverage figure,
+which is the number the milestone is blocked on. It was one edit away.
+
+Demonstrated by `tests/test_c1_anti_vacuity_probe.py`, **test-side and
+touching no oracle** (R-COV-14). Five checks, including the discriminating
+one: the verdict is identical for a system that de-risks and a system that
+cannot hold risk at all. The oracle itself is SOUND — given real exposure it
+fails a system that raises into a spike — so C1-1 becomes a real test the
+moment #54 closes.
+
+*The probe was itself vacuous on first writing:* three checks asserted on
+`OracleResult.ok`, which is a FUNCTION, so they passed on a truthy object
+whatever the verdict. Two sibling checks failed loudly enough to expose it.
+An anti-vacuity probe that was vacuous is the joke this register keeps
+telling, and it is recorded rather than quietly fixed.
+
+### The C1 decline text, struck and replaced
+
+The old text — *"Apex declares no market regime... exist only in the ported
+record schema"* — has been **false since 2026-08-13** and survived three
+re-verifications because module-arrival detection is blind to a capability
+arriving inside a module already watched. Struck in place, replacement states
+the true and different reason.
+
+**The gap has now been named four times, each time more precisely:**
+
+1. *"Apex declares no market regime"* — false since 2026-08-13.
+2. *"Apex has no cross-asset regime model"* — addendum 86, true then.
+3. *"The pipeline does not write the regime fields its own result type
+   declares"* — closed today.
+4. **"The oracle's exposure limb cannot discriminate while Apex holds no
+   position"** — where it now rests, and it is a #54 dependency, not a regime
+   one.
+
+### What C1 actually needs now
+
+The 2026-08-19 ruling's OTHER half: *"a regime change obliges an exposure
+change — CONSTANT RISK, VARIABLE SIZE, with size scaling INVERSELY with
+regime volatility."* The three-tier language maps onto the three emitted
+states without invention — RISK_ON_TREND calm, RISK_OFF_TREND transition,
+HIGH_VOLATILITY_DISLOCATION crisis — but **the multipliers are a capital
+decision and nobody has ruled them.** Not chosen here.
+
+Status: **M14 BLOCKED, unchanged** — and unchanged deliberately: the honest
+outcome of this act is a coverage figure that did not move.
