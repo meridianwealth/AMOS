@@ -19788,3 +19788,64 @@ Duplicating them into the vault is R-002's exact shape.
 act, not a build's to take.
 
 Status: **M14 BLOCKED, unchanged.**
+
+---
+
+## Addendum 89 — the forecaster's failure is the published result, not a bad build
+
+**Date:** 2026-08-25. No code changed; this is a literature check on
+addendum 88's failing forecaster.
+
+**Dacco & Satchell (1999), *Why do regime-switching models forecast so badly?*,
+Journal of Forecasting 18(1)** — two claims, and the second decides it:
+
+> Regime misclassification can lead to a nonlinear model having inferior
+> forecast performance to a linear model **even when the nonlinear model is
+> TRUE and all parameters but the threshold are known.**
+
+> **It requires only a SMALL misclassification, when forecasting which regime
+> the world will be in, to lose any advantage from knowing the correct model
+> specification.**
+
+That is analytical, not empirical: **a perfect model of the regime dynamics
+still loses to a random walk if it misclassifies slightly at forecast time.**
+Our forecaster called 42.8% of turns and lost 3.4% net. That is the theorem,
+observed.
+
+**The literature does not report the number we computed.** Reviewed papers
+evaluate regime forecasting by Sharpe ratio, absolute return or R² against a
+historical average — not by forecast accuracy against persistence. arXiv
+2406.09578 reports Sharpe improvements and no classification accuracy at all,
+and concedes *"the comparison to the JM approach might not be fair enough —
+given the lack of fine-tuning."*
+
+**Consequence for reading competitors:** a "regime-aware outperformance" claim
+has probably never separated DETECTION from FORECASTING. Sharpe gains can come
+entirely from sizing down in a correctly-IDENTIFIED crisis while the forecast
+half contributes nothing. Those are separable and almost nobody separates them.
+
+**Where positive evidence exists it is FX, long horizons, and time-varying
+transition probabilities** — and one recurring phrase, *"improves as the
+forecast window converges to the end of the full sample"*, is the shape a
+look-ahead artefact makes whether or not one is present.
+
+### Decisions this settles
+
+1. **Stop trying to beat persistence at state forecasting.** Further attempts
+   would tune against the same out-of-sample window.
+2. **The decay monitor does not fall under the critique** and stays. It scores
+   FRAGILITY, not the next state; nothing applies "the next regime's
+   parameters" to its output, so the asymmetry Dacco & Satchell identify does
+   not bite. AUC 0.846 / 0.753.
+3. **`PersistenceOnly` stays an implemented object** precisely because the
+   field's convention is to omit the baseline.
+
+### Stated gap
+
+**Dacco & Satchell's full text was not obtained** — Wiley and Semantic Scholar
+returned no body. Both quoted claims are second-hand, restated consistently
+across several citing papers, and they are load-bearing here.
+
+Full review, with sources: `artifacts/regime_forecast_literature_2026-08-25.md`.
+
+Status: **M14 BLOCKED, unchanged.**
