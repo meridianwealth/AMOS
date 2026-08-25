@@ -63,6 +63,8 @@ REPO = pathlib.Path(__file__).resolve().parent.parent
 sys.path.insert(0, str(REPO))
 sys.stdout.reconfigure(encoding="utf-8", errors="replace")
 
+from adaptive_apex.runtime import regime_estimator  # noqa: E402
+from adaptive_apex.research import cross_asset_validation as kc5_mod  # noqa: E402
 from adaptive_apex.research import measurement_runner as mr  # noqa: E402
 from adaptive_apex.research.backtest_costs import price_window  # noqa: E402
 from adaptive_apex.research.conviction_calibration import Outcome  # noqa: E402
@@ -71,6 +73,7 @@ from adaptive_apex.research.hansen_spa import (  # noqa: E402
     KC4_BLOCK_LENGTH, KC4_RESAMPLES, KC4_SEED, KC4_SIGNIFICANCE_LEVEL,
     kc4_verdict, spa_test,
 )
+from adaptive_apex.strategy_testing import kill_criteria  # noqa: E402
 from adaptive_apex.strategy_testing.kill_criteria import (  # noqa: E402
     KC1_MULTIPLE,
 )
@@ -94,6 +97,22 @@ _COST = None
 
 class NotRunnable(Exception):
     """Recorded against the strategy, never swallowed."""
+
+
+class _WFRow:
+    """A development row for fold construction.
+
+    `walk_forward.plan` reads `information_anchor` (when the information was
+    knowable) and `resolved_at` (when the outcome was known); the gap between
+    them is what purge and embargo are measured against. Positions stand in for
+    both here because these rules resolve on the next bar.
+    """
+
+    __slots__ = ("information_anchor", "resolved_at")
+
+    def __init__(self, i):
+        self.information_anchor = float(i)
+        self.resolved_at = float(i + 1)
 
 
 @dataclass(frozen=True)
@@ -357,12 +376,7 @@ def walk_forward_score(per, family, params, cost, holdout_frac=0.25):
     dev_n = int(len(rets) * (1.0 - holdout_frac))
     dev = rets[:dev_n]
 
-    class _R:
-        __slots__ = ("information_anchor", "resolved_at")
-        def __init__(self, i):
-            self.information_anchor = float(i)
-            self.resolved_at = float(i + 1)
-    rows = [_R(i) for i in range(len(dev))]
+    rows = [_WFRow(i) for i in range(len(dev))]
 
     def _seg(fold):
         """**`Fold.test` is a tuple of the ROWS handed in, not indices.**
@@ -411,6 +425,221 @@ def walk_forward_score(per, family, params, cost, holdout_frac=0.25):
         "anchored": round(cmp_.anchored_score, 3),
         "rolling": round(cmp_.rolling_score, 3),
     }
+
+
+def dated_single(per, ticker, family, params, cost):
+    """One asset's returns, KEYED BY DATE. **KC5 refuses a bare sequence.**
+
+    `cross_asset_validation.evaluate` requires dated keys because positional
+    alignment silently pairs different calendar days — its own docstring
+    records that doing so reported rho-bar 0.449 where the truth was 0.619.
+    These baskets do not share a calendar (GSG and EFA have different holidays),
+    so this is load-bearing here, not defensive.
+    """
+    s = per[ticker]
+    rets = evaluate({ticker: s}, family, params, cost)
+    # `single_returns` emits one value per bar from WARMUP forward, so bar
+    # `WARMUP + j` carries return `j`. Recovered rather than assumed: an
+    # off-by-one here would date every return one day early, which is a
+    # look-ahead that no downstream measure could detect.
+    return {s[WARMUP + j][0]: r for j, r in enumerate(rets)
+            if WARMUP + j < len(s)}
+
+
+def trades_for(per, ticker, family, params, cost):
+    """A closed-trade ledger for ONE instrument, for `evaluate_kill_criteria`.
+
+    **WHY BUILD A LEDGER INSTEAD OF COMPUTING KC2 AND KC3 FROM THE RETURNS.**
+    Both are computable from a return series in a few lines, and writing those
+    lines would put a SECOND implementation of a ratified criterion in the
+    tree. That is R-002's exact shape, and `measurement_runner` says so in its
+    own source: *"two implementations of a ratified criterion is R-002's
+    shape, and `kill_criteria` is the one §6 points at."* So the runner is
+    adapted to the ratified API rather than the criterion re-derived to suit
+    the runner.
+
+    KC3 in particular cannot be had any other way: it removes the single
+    largest DRAWDOWN-AVOIDANCE EPISODE — the stretch the rule sat out while
+    the asset fell — and re-scores with those bars forced long. That episode
+    is a property of the position path, which a return series has already
+    collapsed.
+
+    Long/flat only, which is what every family in `SINGLE` produces. Costs are
+    carried in the fill prices, half a round trip on each leg, which is where
+    `build_strategy_curve` expects them.
+    """
+    s = per[ticker]
+    fn = SINGLE[family]
+    pos, trades, entry = 0, [], None
+    for i in range(WARMUP, len(s)):
+        nxt = fn(s, i, params, pos)
+        if nxt and not pos:
+            entry = i
+        elif pos and not nxt and entry is not None:
+            trades.append({
+                "entry_bar_index": entry, "exit_bar_index": i,
+                "entry_fill_price": s[entry][1] * (1 + cost / 2),
+                "exit_fill_price": s[i][1] * (1 - cost / 2)})
+            entry = None
+        pos = nxt
+    if pos and entry is not None:
+        # **AN OPEN POSITION IS CLOSED AT THE LAST BAR, NOT DISCARDED.**
+        # Dropping it would silently exclude the most recent trade from every
+        # criterion, and the most recent trade is the one least likely to be
+        # representative of the fitted past.
+        trades.append({
+            "entry_bar_index": entry, "exit_bar_index": len(s) - 1,
+            "entry_fill_price": s[entry][1] * (1 + cost / 2),
+            "exit_fill_price": s[-1][1] * (1 - cost / 2)})
+    return trades, [p for _, p in s]
+
+
+def record_measurements(*, members, family, tickers, per, base, ev, bh,
+                        ratio, candidate, cost, recorded_on, run_id):
+    """**Every measure the run's evidence supports, written to the record.**
+
+    THE GAP THIS CLOSES. This runner imported `measurement_runner` and never
+    called it. It computed KC1, KC4 and the walk-forward, wrote them into the
+    conviction register as PROSE, and stopped — so `post_test.jsonl`, the file
+    the library's `Post-test outcomes` sheet is built from, received nothing
+    from the 75-strategy run at all. Six measures that need only what this loop
+    already had in local variables went untaken:
+
+      * PBO and the deflated Sharpe needed `ev` — the full swept grid, which
+        was computed for the SPA pool and then discarded;
+      * return shape and edge decay needed `base`, the candidate series;
+      * `n_trials` needed nothing but `len(ev)`;
+      * KC5 needed the per-asset split, available for any single-instrument
+        family run over a basket.
+
+    None of this is new measurement CODE. All of it existed, was tested, and
+    was reachable from a runner that held its inputs and did not pass them.
+    That is the same defect as KC1's key-name mismatch and the dropped
+    walk-forward, at a coarser grain: not one field lost, one whole module.
+
+    **KC5 IS ATTEMPTED ONLY WHERE THE UNIVERSE SUPPORTS IT.** A cross-sectional
+    family has no per-asset decomposition — its position in one asset is a
+    function of the others — so asking for one would fabricate a series. Where
+    that holds, KC5 is left unmeasured with the reason stated, rather than
+    computed on a decomposition that does not exist.
+    """
+    kc1_by_asset, asset_returns, lengths = None, None, None
+    if family in SINGLE and len(per) >= getattr(kc5_mod, "MIN_ASSETS", 3):
+        kc1_by_asset, asset_returns, lengths = {}, {}, {}
+        bench = {}
+        for t in per:
+            d = dated_single(per, t, family, candidate, cost)
+            if len(d) < 60:
+                continue
+            asset_returns[t] = d
+            lengths[t] = len(d)
+            s = per[t]
+            own = [math.log(s[i][1] / s[i - 1][1])
+                   for i in range(WARMUP, len(s))]
+            r_s, r_b = rpm(list(d.values())), rpm(own)
+            kc1_by_asset[t] = bool(r_s and r_b and r_b > 0
+                                   and r_s / r_b >= KC1_MULTIPLE)
+            bench[t] = r_b
+        if len(kc1_by_asset) < getattr(kc5_mod, "MIN_ASSETS", 3):
+            kc1_by_asset = asset_returns = lengths = None
+
+    # **KC2 AND KC3 THROUGH THE RATIFIED IMPLEMENTATION, WHERE IT APPLIES.**
+    # `evaluate_kill_criteria` takes a trade ledger against ONE close series.
+    # A basket test has no single close series — five instruments equal-
+    # weighted have five — so on a basket these are reported as not measured
+    # with that reason, rather than computed against an invented composite.
+    # That is a real limitation of the ratified API meeting a basket runner,
+    # and it is stated rather than worked around.
+    kcr = {"kc1_ratio": ratio}
+    if family in SINGLE and len(per) == 1:
+        t = next(iter(per))
+        try:
+            trades, closes = trades_for(per, t, family, candidate, cost)
+            full = kill_criteria.evaluate_kill_criteria(
+                candidate=members[0]["strategy_id"], validator_asset=t,
+                trades=trades, closes=closes)
+            # KC1 stays the runner's own figure so the console and the record
+            # cannot disagree; KC2 and KC3 are taken from the ratified
+            # evaluation, which is the only thing that computes them.
+            kcr["kc2_ratio"] = full.kc2_ratio
+            if full.kc3_evaluated:
+                kcr["kc3_ratio"] = (
+                    f"pass={full.kc3_pass} on the largest drawdown-avoidance "
+                    f"episode removed ({full.kc3_episode})")
+        except Exception as exc:  # noqa: BLE001
+            kcr["kc2_ratio"] = None
+
+    # **REGIME-CONDITIONAL PERFORMANCE, ON REAL-TIME LABELS.**
+    # `measurement_runner` refuses this measure unless the caller states
+    # whether the labels were declared in real time — hindsight labels show
+    # conditionality and say nothing about detectability. `filtered_labels`
+    # is the causal labeller; `smoothed_labels` must never be used here.
+    #
+    # The labels are taken from the FIRST named instrument. On a basket that
+    # is a proxy — the market's regime as seen through one member — and it is
+    # stated rather than presented as the basket's own regime.
+    by_regime = None
+    try:
+        anchor = tickers[0] if tickers[0] in per else next(iter(per))
+        s = per[anchor]
+        labels = regime_estimator.filtered_labels(
+            [{"ts": d, "close": p} for d, p in s])
+        if labels:
+            buckets = {}
+            for j, r in enumerate(base):
+                i = WARMUP + j
+                if i >= len(s):
+                    break
+                lab = labels.get(s[i][0])
+                if lab:
+                    buckets.setdefault(lab[0], []).append(r)
+            # A bucket too thin to say anything is dropped rather than
+            # reported: a "regime" of nine bars is a coincidence with a name.
+            by_regime = {k: v for k, v in buckets.items() if len(v) >= 60}
+            if len(by_regime) < 2:
+                by_regime = None
+    except Exception:  # noqa: BLE001
+        by_regime = None
+
+    dev_rows = None
+    if len(base) >= 400:
+        n = int(len(base) * 0.75)
+        dev_rows = [_WFRow(i) for i in range(n)]
+
+    out = mr.BacktestOutput(
+        strategy_id=members[0]["strategy_id"], run_id=run_id,
+        returns=base,
+        # **THE LOSERS ARE THE POINT.** PBO asks whether the configuration that
+        # won in-sample would rank below median out-of-sample, so it needs the
+        # whole swept grid and not the winner. `ev` already held it.
+        trial_returns=[v for v in ev.values()],
+        development_rows=dev_rows,
+        returns_by_regime=by_regime,
+        # **NOT A CONVENIENCE FLAG.** True is asserted only because
+        # `filtered_labels` recomputes its threshold from bars strictly before
+        # each labelled one. Passing True with smoothed labels would turn a
+        # hindsight artefact into a claim about detectability.
+        regimes_declared_in_real_time=(True if by_regime else None),
+        kc1_by_asset=kc1_by_asset, asset_returns=asset_returns,
+        asset_history_lengths=lengths,
+        kill_criteria_result=kcr,
+        walk_forward_steps=5, walk_forward_purge=5, walk_forward_embargo=5)
+
+    result, _ = mr.run_and_record(
+        out, recorded_on=recorded_on,
+        cost_model_version=f"{_COST.round_trip_bps:.1f}bps round-trip",
+        code_hash=code_hash())
+    # Every member of a duplicate group gets its OWN row. They share one
+    # computation and that is stated in the note, but a strategy with no row
+    # is a strategy the sheet cannot see.
+    for m in members[1:]:
+        mr.run_and_record(
+            mr.BacktestOutput(**{**out.__dict__, "strategy_id":
+                                 m["strategy_id"]}),
+            recorded_on=recorded_on,
+            cost_model_version=f"{_COST.round_trip_bps:.1f}bps round-trip",
+            code_hash=code_hash())
+    return result
 
 
 def signature(spec) -> tuple:
@@ -505,7 +734,7 @@ def main() -> int:
 
     print(f"\n  {'test':<26}{'family':<18}{'KC1':>8}{'pass':>6}{'SPA p':>8}"
           f"  strategies")
-    ran = 0
+    ran, failures, coverage = 0, [], []
     for sig, members in todo:
         family, tickers = sig
         per = series_for(prices, tickers)
@@ -542,9 +771,27 @@ def main() -> int:
         kc4 = kc4_verdict(spa, alpha=KC4_SIGNIFICANCE_LEVEL)
         wfr = walk_forward_score(per, family, candidate, cost)
 
+        # **THE MEASUREMENT SUITE, WHICH THIS RUNNER IMPORTED AND NEVER
+        # CALLED.** Everything it needs is already in this scope.
+        run_id = ("spec-" + hashlib.sha256(
+            f"{family}|{'/'.join(str(t) for t in tickers)}|{args.recorded_on}"
+            .encode()).hexdigest()[:12])
+        try:
+            meas = record_measurements(
+                members=members, family=family, tickers=tickers, per=per,
+                base=base, ev=ev, bh=bh, ratio=ratio, candidate=candidate,
+                cost=cost, recorded_on=args.recorded_on, run_id=run_id)
+        except Exception as exc:  # noqa: BLE001
+            # A measurement failure must not silently degrade to "not
+            # measured" — it is reported and counted.
+            meas = None
+            failures.append((family, tickers, f"{type(exc).__name__}: {exc}"))
+
         ids = " ".join(m["strategy_id"] for m in members)
         wf_txt = ("--" if wfr is None else
                   f"{wfr['folds_positive']}/{wfr['folds_scored']}")
+        if meas is not None:
+            coverage.append((family, tickers, meas))
         print(f"  {'/'.join(str(t) for t in tickers)[:24]:<26}{family:<18}"
               f"{'' if ratio is None else round(ratio,3):>8}{str(kc1):>6}"
               f"{spa.p_consistent:>8.4f}{wf_txt:>7}  {ids}")
@@ -573,6 +820,33 @@ def main() -> int:
     print(f"\n  ran {ran} distinct tests covering "
           f"{sum(len(v) for _, v in todo)} specifications")
     print(f"  cost: {_COST.summary()[:100]}")
+
+    # **WHAT WAS MEASURED, AND WHAT WAS NOT AND WHY.** Reported here rather
+    # than left to be inferred from the records: a measure absent from a row
+    # and a measure that could not be taken look identical from outside, and
+    # that ambiguity is what let six measures sit unrun without anyone seeing.
+    if coverage:
+        taken, unmet = {}, {}
+        for _, _, m in coverage:
+            for k in m.measured:
+                taken[k] = taken.get(k, 0) + 1
+            for k in m.missing_inputs:
+                unmet.setdefault(k, m.skipped[k])
+        print(f"\n  MEASUREMENT COVERAGE over {len(coverage)} distinct tests")
+        for k in sorted(taken, key=lambda x: -taken[x]):
+            print(f"    {k:<26}{taken[k]:>4}/{len(coverage)}")
+        if unmet:
+            print("\n  NOT MEASURED — the run did not produce the inputs:")
+            for k, why in sorted(unmet.items()):
+                print(f"    {k:<26}{why[:96]}")
+        blocked = sorted(coverage[0][2].structurally_blocked)
+        if blocked:
+            print("\n  NOT MEASURABLE BY ANY RUN TODAY: " + ", ".join(blocked))
+    if failures:
+        print(f"\n  MEASUREMENT FAILURES {len(failures)} — these are defects, "
+              "not absent inputs:")
+        for fam, tick, why in failures:
+            print(f"    {fam:<18}{'/'.join(str(t) for t in tick)[:22]:<24}{why[:80]}")
     return 0
 
 

@@ -96,6 +96,32 @@ STRUCTURALLY_BLOCKED = {
 }
 
 
+#: **MEASURED, AND THE SHEET RESERVES NO COLUMN FOR THEM.**
+#:
+#: Found 2026-08-25 by the general guard in
+#: `tests/test_measurements_reach_the_record.py`, written after four separate
+#: instances of one defect — a measurement computed and then lost between the
+#: runner and the record. The guard asked the obvious next question, "is there
+#: a fifth?", and there were two: **both of them kill criteria.**
+#:
+#: KC3 (episode robustness) and KC5 (cross-asset majority) are computed by
+#: `run()` whenever their inputs exist, and `MEASURED_FIELDS` — which mirrors
+#: the library workbook's `Post-test outcomes` columns — has no column for
+#: either. So they were dropped as silently as the other four.
+#:
+#: **WHY NO COLUMN IS INVENTED HERE.** `MEASURED_FIELDS` is closed on purpose
+#: and its members are read off the sheet the library already publishes.
+#: Adding a thirteenth column is a change to that schema, which is a
+#: governance decision and not a measurement's to take (R3: build the gap, and
+#: never change the check to accommodate the build). The gap is that the VALUE
+#: does not reach the record — not that a column is missing.
+#:
+#: So the values travel in `stated_gaps`, which is a required field of every
+#: record, and the schema question is SURFACED rather than resolved. When a
+#: column is ruled, these move into it and this list shrinks.
+MEASURED_BUT_UNRESERVED = ("kc3_episode_robustness", "kc5_cross_asset")
+
+
 #: Carried alongside every deflated_t_stat figure.
 #:
 #: R1 — BASIS: **primary source cited** for the 95% convention (Bailey &
@@ -177,6 +203,18 @@ class MeasurementRun:
         cannot describe a run that did not occur.
         """
         parts = [f"MEASUREMENT COVERAGE: {self.coverage}."]
+        # **THE SHEET RESERVES NO COLUMN FOR THESE, SO THEY TRAVEL HERE.**
+        # Two kill criteria, KC3 and KC5, were computed and dropped for want
+        # of a destination. Carrying the VALUE in the record's required
+        # free-text field keeps the measurement while leaving the schema
+        # question open — see MEASURED_BUT_UNRESERVED.
+        unreserved = [k for k in MEASURED_BUT_UNRESERVED if k in self.measured]
+        if unreserved:
+            parts.append(
+                "MEASURED, NO RESERVED COLUMN — carried here so the figure is "
+                "not lost; a column for these is unruled: "
+                + "; ".join(f"{k}={self.measured[k]}" for k in unreserved)
+                + ".")
         if self.missing_inputs:
             parts.append(
                 "NOT MEASURED — the run did not produce the inputs: "
@@ -228,8 +266,21 @@ def run(output: BacktestOutput) -> MeasurementRun:
                         ("kc3_episode_robustness", "kc3_ratio")):
         if source in kc and kc[source] is not None:
             measured[key] = kc[source]
-        else:
+        elif not kc:
             skipped[key] = "no kill_criteria result supplied for this run"
+        else:
+            # **THE TWO CASES ARE DIFFERENT AND READ THE SAME.** A run that
+            # never evaluated the criteria and a run that evaluated some of
+            # them both said "no kill_criteria result supplied", so a basket
+            # test — where KC2 and KC3 genuinely cannot be taken, because the
+            # ratified evaluator scores a trade ledger against ONE close
+            # series and a basket has several — was indistinguishable from a
+            # runner that had simply forgotten to pass them.
+            skipped[key] = (
+                f"a kill_criteria result WAS supplied and carries "
+                f"{sorted(k for k, v in kc.items() if v is not None)}, but "
+                f"not {source}. This criterion was not evaluated for this "
+                "run; it was not lost in transit.")
 
     if output.returns:
         _try("return_shape",
@@ -369,10 +420,45 @@ def run_and_record(output: BacktestOutput, *, recorded_on: str,
                             # the runner and the record. Both were invisible
                             # because a null field and an unrun measurement
                             # look the same from the outside.
-                            ("oos_split", "walk_forward"),
-                            ("deflated_t_and_pbo", "pbo")):
+                            ("oos_split", "walk_forward")):
         if key in result.measured:
             payload[field_name] = result.measured[key]
+
+    # **THE FIELD IS NAMED FOR BOTH AND CARRIED ONE.** The workbook column is
+    # `OOS / deflated t-stat + PBO`; the mapping above read `("deflated_t_and_
+    # pbo", "pbo")`, so the DEFLATED SHARPE — computed at every run with
+    # trials, right here in this module — never reached a single record. The
+    # third instance of one defect found on 2026-08-25, after KC1 (key-name
+    # mismatch) and the walk-forward (no entry at all): a measurement taken and
+    # then lost between the runner and the record.
+    #
+    # They are joined rather than one overwriting the other, because they
+    # answer DIFFERENT questions and the column asks both. PBO asks whether the
+    # SELECTION was overfit — would the configuration that won in-sample rank
+    # below median out-of-sample. DSR asks whether the WINNER'S Sharpe survives
+    # correcting for how many configurations were tried. A strategy can pass
+    # one and fail the other, and reporting either alone under a name that
+    # promises both is how a partial answer reads as a complete one.
+    both = [result.measured[k] for k in ("deflated_t_stat", "pbo")
+            if k in result.measured]
+    if both:
+        payload["deflated_t_and_pbo"] = " · ".join(both)
+
+    # **`n_trials` IS A RESERVED VALIDATION FIELD AND WAS NULL ON ALL 231
+    # ROWS.** It is not a measurement — it is a COUNT of the configurations
+    # compared, and it is the k that both the Bonferroni column and R-KILL-4
+    # ("k = every configuration compared") refer to. Leaving it blank while
+    # reporting a deflated statistic that corrects for k states the correction
+    # without stating what was corrected for.
+    #
+    # Derived from the trials the run actually supplied, never from a count
+    # typed by whoever remembered: a k that can be edited independently of the
+    # grid is a k that will eventually disagree with it.
+    if output.trial_returns:
+        payload["n_trials"] = (
+            f"{len(output.trial_returns)} configurations compared (k for "
+            "R-KILL-4 and for the deflation above; counted from the trial "
+            "series this run supplied, not declared)")
 
     record = PostTestRecord(
         strategy_id=output.strategy_id, run_id=output.run_id,

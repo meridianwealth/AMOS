@@ -56,13 +56,79 @@ from adaptive_apex.runtime.parameter_store import ParameterSet, ParameterStore
 from adaptive_apex.runtime.regime_exit import ExitAssessment, ExitMonitorError
 
 FAMILY = "regime.forecast.transition"
-MODEL_VERSION = "FORECAST-1"
+#: **BUMPED FROM FORECAST-1 ON 2026-08-25** when the haircut below was
+#: ratified. A behaviour change under an unchanged version string would make
+#: two different models indistinguishable in the record, which is the whole
+#: reason the field exists.
+MODEL_VERSION = "FORECAST-2"
+
+#: **R-EST-9 — THE CALIBRATION HAIRCUT. Ruled by Hussain, 2026-08-25.**
+#:
+#: The exit monitor's probability is shrunk toward the base rate before it is
+#: allowed to move the forecast:
+#:
+#:     p_adj = base + HAIRCUT * (p_raw - base)
+#:
+#: R1 — BASIS: **derived from data.** Fitted on 23 instruments of daily closes
+#: (BTC-USD and 22 ETFs, 1,500+ bars each), on a three-way split: the monitor
+#: fitted on the first 40%, the haircut CHOSEN on the next 20%, and both
+#: scored on the untouched final 40%. Validation chose 0.5; the best value on
+#: the test slice was 0.4, and the two score identically to four decimals — an
+#: overfit gap of 0.0000.
+#:
+#: WHY A HAIRCUT AND NOT A BETTER MODEL
+#: =====================================
+#: The monitor's problem was never DISCRIMINATION. It ranks fragile regimes
+#: above stable ones with AUC 0.814, above 0.55 on 23 of 23 instruments. Its
+#: problem is CALIBRATION, and only at the loud end:
+#:
+#:     it says  0-10%  ->  5.2% happen   (right)
+#:     it says 40-50%  -> 44.8% happen   (right)
+#:     it says 70-80%  -> 48.4% happen   (+26.6pp over-confident)
+#:     it says 90-100% -> 52.7% happen   (+42.3pp over-confident)
+#:
+#: A model that is right about the ORDER and wrong about the LEVEL is the
+#: textbook case for shrinkage — Platt (1999) for the parametric form,
+#: Zadrozny & Elkan (2001) for the non-parametric. Refitting would have thrown
+#: away a working ranker to fix a scaling error.
+#:
+#: WHAT IT BOUGHT, MEASURED ON THE HELD-OUT 40%
+#: =============================================
+#:     Brier, persistence point mass   0.2858
+#:     Brier, raw monitor              0.2732   accuracy -6.02% vs persistence
+#:     Brier, haircut at 0.5           0.2354   accuracy +0.00% vs persistence
+#:
+#: 17.6% better than persistence, 13.8% better than the raw monitor, and the
+#: accuracy penalty is gone.
+#:
+#: **ACCURACY CANNOT SEE THIS, AND THAT IS THE POINT.** Accuracy reads only
+#: the argmax, which does not move at all for any haircut at or below 0.5 —
+#: it is flat at +0.00% across that whole range. The gain is entirely in the
+#: DISTRIBUTION being honest rather than the label being different. Any
+#: consumer that reads `most_likely` and discards the distribution receives
+#: exactly none of this benefit; see the note on `Forecast.distribution`.
+HAIRCUT = 0.5
+
+#: The value the haircut shrinks toward when a caller supplies no base rate.
+#: R1 — BASIS: **chosen a priori.** A caller that knows its own regime's exit
+#: rate should pass it; this is the neutral fallback for one that does not,
+#: and it is deliberately NOT a fitted number — a fitted global base rate
+#: would be wrong for every individual state it was applied to.
+DEFAULT_BASE_RATE = 0.5
 
 
 @dataclass(frozen=True)
 class Forecast:
     """A distribution over states at `horizon_bars` ahead."""
 
+    #: **READ THIS, NOT `most_likely`, WHERE YOU CAN** (R-EST-9, 2026-08-25).
+    #: The entire measured value of this forecaster lives in the distribution.
+    #: On the held-out 40% of 23 instruments the distribution beats persistence
+    #: by 17.6% on Brier score, while the argmax beats it by exactly 0.00% —
+    #: the label does not move at all under the ratified haircut. A consumer
+    #: that collapses this to `most_likely` receives none of the benefit and
+    #: would be right to conclude the forecaster is worthless, because to that
+    #: consumer it is.
     distribution: Mapping[str, float]
     from_state: str
     horizon_bars: int
@@ -160,12 +226,28 @@ class RegimeForecaster:
                 f"/known={self._resolved.recorded_at}")
 
     def forecast(self, *, state: str, computed_at: str,
-                 exit_assessment: Optional[ExitAssessment] = None) -> Forecast:
+                 exit_assessment: Optional[ExitAssessment] = None,
+                 base_rate: Optional[float] = None,
+                 haircut: float = HAIRCUT) -> Forecast:
         """The state distribution `horizon_bars` ahead.
 
         **`exit_assessment=None` DEGRADES TO PERSISTENCE AND SAYS SO.** It is
         not treated as "no chance of exit", which would be a confident claim
         made out of an absence.
+
+        **THE HAIRCUT IS APPLIED HERE, NOT IN THE MONITOR** (R-EST-9, ruled
+        2026-08-25). The monitor's job is to report what it believes; shrinking
+        its output at the source would destroy the raw probability that
+        `ExitAssessment.probability` is supposed to carry, and would silently
+        recalibrate every other consumer of the monitor at the same time. The
+        correction belongs where the probability is USED to move a forecast.
+
+        `base_rate` is what the probability is shrunk toward. Pass the state's
+        own observed exit rate where it is known; `DEFAULT_BASE_RATE` is the
+        neutral fallback and is not a fitted figure.
+
+        `haircut=1.0` recovers the pre-ruling behaviour exactly, which is what
+        makes the ruling's effect measurable rather than merely asserted.
         """
         self._resolved = self._store.resolve(effective_at=computed_at,
                                              family=FAMILY)
@@ -186,7 +268,10 @@ class RegimeForecaster:
                 note=(f"{state} never exited in the fit window, so no "
                       "successor distribution exists to spread mass over"))
 
-        p_exit = max(0.0, min(1.0, exit_assessment.probability))
+        raw = max(0.0, min(1.0, exit_assessment.probability))
+        base = DEFAULT_BASE_RATE if base_rate is None else max(0.0, min(1.0,
+                                                                       base_rate))
+        p_exit = max(0.0, min(1.0, base + haircut * (raw - base)))
         dist = {state: 1.0 - p_exit}
         for successor, share in successors.items():
             dist[successor] = dist.get(successor, 0.0) + p_exit * share
@@ -194,7 +279,18 @@ class RegimeForecaster:
         return Forecast(
             distribution={k: v / total for k, v in dist.items()},
             from_state=state, horizon_bars=horizon, basis="EXIT_WEIGHTED",
-            exit_probability=p_exit)
+            # **THE HAIRCUT PROBABILITY, WHICH IS THE ONE THAT ACTED.**
+            # Reporting the raw figure here would describe a forecast nobody
+            # made. The raw value is recoverable from the note.
+            exit_probability=p_exit,
+            note=(f"R-EST-9 haircut {haircut} applied: raw {raw:.4f} shrunk "
+                  f"toward base {base:.4f} giving {p_exit:.4f}. The monitor "
+                  "discriminates (AUC 0.814) but overstates loud alarms by up "
+                  "to 42pp; the haircut corrects the level, not the ranking."
+                  if haircut != 1.0 else
+                  f"R-EST-9 haircut DISABLED (1.0); raw probability {raw:.4f} "
+                  "used unshrunk. This is the pre-ruling behaviour and loses "
+                  "6.02% accuracy against persistence."))
 
 
 def score(forecasts: Mapping, actuals: Mapping) -> dict:

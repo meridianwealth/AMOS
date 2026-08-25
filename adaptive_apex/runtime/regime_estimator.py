@@ -71,6 +71,7 @@ statistics, so a refit on one input gives one answer.
 
 from __future__ import annotations
 
+import bisect
 import math
 from dataclasses import dataclass
 from typing import Mapping, Optional, Sequence
@@ -367,6 +368,64 @@ def smoothed_labels(window: Sequence[Mapping], *,
             state = ("VOLATILE_DRAWDOWN" if f.trailing_return < 0
                      else "VOLATILE_ADVANCE")
         out[closes[i][0]] = (state, "SMOOTHED")
+    return out
+
+
+def filtered_labels(window: Sequence[Mapping], *,
+                    vol_quantile: float = 0.70,
+                    min_history: int = 252) -> dict:
+    """Causal labels. **THE SIGNAL, and the only kind a backtest may condition
+    on.**
+
+    THE GAP THIS CLOSES, added 2026-08-25. `smoothed_labels` above existed and
+    is explicitly disqualified as a signal; there was no public causal
+    counterpart, so a backtest that wanted regime-conditional performance had
+    only the hindsight labeller to reach for. `measurement_runner` guards
+    against exactly that — it refuses to compute `regime_conditional` unless
+    the caller states whether the labels were declared in real time, because
+    *"hindsight labels show conditionality and say nothing about
+    detectability, and the two support opposite conclusions."* The guard was
+    right and there was nothing to hand it. This is the missing input, not a
+    relaxation of the guard.
+
+    **WHAT MAKES IT CAUSAL.** `features_at` already reads only bars at or
+    before its index. The remaining leak was the THRESHOLD: `smoothed_labels`
+    takes the volatility quantile over the whole series, so a bar's label
+    depends on volatility that had not happened yet. Here the threshold is
+    recomputed from the volatilities observed strictly BEFORE each bar, so
+    every label could have been declared on the day it applies.
+
+    The first `min_history` usable bars are returned UNLABELLED rather than
+    labelled against a thin sample. A quantile over twenty observations is not
+    the same estimator as one over two thousand, and letting the early bars
+    through would put the least reliable labels on the oldest data, where a
+    backtest has the most of them.
+
+    Returns {ts: (state, "FILTERED")} — the `information_set` §35 reserves for
+    calls made in real time, which is what lets `score_agreement` tell the two
+    apart.
+    """
+    closes = _closes(window)
+    usable = [(i, f) for i, f in
+              ((i, features_at(closes, i)) for i in range(len(closes)))
+              if f is not None]
+    if len(usable) <= min_history:
+        return {}
+    seen, out = [], {}
+    for n, (i, f) in enumerate(usable):
+        if n >= min_history:
+            # Threshold from the PAST only. `seen` holds every volatility
+            # observed strictly before this bar, kept sorted so the quantile
+            # is the same order statistic `smoothed_labels` takes — the two
+            # differ in their SAMPLE, deliberately, and in nothing else.
+            threshold = _quantile(seen, vol_quantile)
+            if f.volatility <= threshold:
+                state = "LOW_VOLATILITY_RANGE"
+            else:
+                state = ("VOLATILE_DRAWDOWN" if f.trailing_return < 0
+                         else "VOLATILE_ADVANCE")
+            out[closes[i][0]] = (state, "FILTERED")
+        bisect.insort(seen, f.volatility)
     return out
 
 

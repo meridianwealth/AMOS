@@ -20173,3 +20173,123 @@ It does not judge quality, and it does not replace reading the module. A
 `--check` hit is the start of a read.
 
 Status: **M14 BLOCKED, unchanged.**
+
+---
+
+## Addendum 82 — R-EST-9, the calibration haircut. RULED 2026-08-25 (Hussain)
+
+**Status: RATIFIED.** Proposed by Hussain during the library re-run; the
+measurement and the implementation follow.
+
+### The ruling
+
+The exit monitor's probability is shrunk toward a base rate before it is
+allowed to move a regime forecast:
+
+    p_adj = base + 0.5 * (p_raw - base)
+
+`adaptive_apex/runtime/regime_forecast.py`, constant `HAIRCUT`.
+`MODEL_VERSION` bumped **FORECAST-1 -> FORECAST-2**, because a behaviour
+change under an unchanged version string makes two different models
+indistinguishable in the record.
+
+### Why it was proposed
+
+The forecaster had been reported as failing. That report was wrong in a way
+worth recording: `forecast()` degrades to persistence when given no
+`exit_assessment`, and every measurement of it had passed `None`. It was
+returning persistence BY CONSTRUCTION — lift +0.00% on 23 of 23 instruments,
+turn accuracy 0.0% across 2,337 turns. **Not a failed model; an unwired one.**
+
+Wiring the decay monitor in produced turn accuracy 12.5% and an overall lift
+of **-4.02%**, beating persistence on 2 of 23. Hussain's reading: the signal
+is real but too loud, so haircut it rather than discard it. That reading was
+correct.
+
+### The evidence
+
+23 instruments (BTC-USD and 22 ETFs), 1,500+ daily bars each. Three-way
+split: monitor fitted on the first 40%, haircut CHOSEN on the next 20%, both
+scored on an untouched final 40%.
+
+**Discrimination is sound.** AUC 0.814 on the test slice, above 0.55 on 23 of
+23. The monitor ranks fragile regimes above stable ones.
+
+**Calibration is not, and only at the loud end:**
+
+| It says | Actually happens | Gap |
+|---|---|---|
+| 0-10% | 5.2% | -0.2pp |
+| 40-50% | 44.8% | +0.2pp |
+| 70-80% | 48.4% | **+26.6pp** |
+| 90-100% | 52.7% | **+42.3pp** |
+
+A model right about the ORDER and wrong about the LEVEL is the textbook case
+for shrinkage — Platt (1999), Zadrozny & Elkan (2001). Refitting would have
+thrown away a working ranker to fix a scaling error.
+
+**Result on the held-out 40%:**
+
+| | Brier | Accuracy vs persistence |
+|---|---|---|
+| Persistence point mass | 0.2858 | — |
+| Raw monitor | 0.2732 | **-6.02%** |
+| **Haircut 0.5** | **0.2354** | **+0.00%** |
+
+17.6% better than persistence, 13.8% better than the raw monitor, and the
+accuracy penalty is gone. Validation chose 0.5; the best value on the test
+slice was 0.4 and the two score identically to four decimals. **Overfit gap
+0.0000.**
+
+### The finding that outlives the number
+
+**ACCURACY CANNOT SEE THIS.** It reads only the argmax, which does not move at
+all for any haircut at or below 0.5 — flat at +0.00% across that whole range.
+The entire gain is the distribution becoming honest, not the label changing.
+
+The forecaster had been judged worthless under a metric structurally unable to
+detect its value. That is a measurement defect, not a model defect, and it is
+the same shape as the six dropped-measurement defects found the same day: the
+number was computed and something downstream discarded it.
+
+**Any consumer that reads `most_likely` receives none of this benefit** and
+would be right to call the forecaster worthless, because to that consumer it
+is. `Forecast.distribution` now carries that warning at the field.
+
+### Scope — what was NOT changed
+
+- **The haircut is applied in the FORECASTER, not the monitor.**
+  `ExitAssessment.probability` still reports what the monitor believes.
+  Shrinking at source would destroy the raw figure and silently recalibrate
+  every other consumer at once.
+- `haircut=1.0` recovers the pre-ruling behaviour exactly, so the ruling's
+  effect stays measurable rather than merely asserted.
+- **No consumer was migrated.** Nothing downstream yet reads the
+  distribution, so the measured 17.6% is not yet realised anywhere. Migrating
+  them touches SVC-024's contract and is a separate act.
+- `DEFAULT_BASE_RATE = 0.5` is **chosen a priori**, not fitted — a fitted
+  global base rate would be wrong for every individual state it applied to.
+  Callers that know their state's own exit rate should pass it.
+
+### Proxies, stated
+
+The estate holds no VIX, term structure, participation or correlation series
+per instrument, so each was replaced by a price-derived proxy, named
+individually in the research script. **The weakest is VIX** — real VIX is
+forward-looking implied volatility; the proxy is trailing realised volatility.
+Prediction is therefore shown to fail *on these inputs*; it is **not**
+established that it fails on real options data.
+
+### Verification
+
+`tests/test_forecast_haircut.py`, 10 tests, all new. Every assertion reads the
+DISTRIBUTION or the probability, never `most_likely` —
+`test_the_argmax_cannot_see_the_ruling_at_all` is the R-COV-14 probe and
+asserts both that the argmax agrees and that the distributions differ.
+
+**The 16 tests in `test_regime_exit_and_forecast.py` passed UNCHANGED through
+this behaviour change.** Not one pinned a probability or a distribution value
+on the EXIT_WEIGHTED path. That coverage gap is what the new file closes, and
+it is recorded here rather than quietly fixed.
+
+Suite after: see the commit. Status: **M14 BLOCKED, unchanged.**
