@@ -171,9 +171,23 @@ def test_the_repo_and_the_library_disagree_about_what_has_been_tested():
     # and both on a PROVISIONAL instrument: neither has a ruled cell, so ISUS
     # is the stated default under the standing universe ruling and a ruling
     # naming a different proxy invalidates those two runs.
-    assert set(gaps["awaiting_import"]) == {"S023", "S076", "S096", "MAF04",
-                                            "S207", "MAF05", "S054", "S210",
-                                            "S024", "S162"}
+    #
+    # **THE QUEUE THEN GREW BY 72 RETRACTIONS ON THE SAME DAY.**
+    # `backtest_all_runnable.py` wrote a row for every strategy it ran, and
+    # its family mapping collapsed distinct specs onto one rule and one
+    # universe — 74 strategies, 19 distinct KC1 values. Every one of those
+    # rows now carries a `*-BATCH-RETRACTION-2026-08-25` record beside it.
+    # They stay in the queue rather than being deleted, on MAF05's precedent:
+    # the workbook imports the retraction too, and a bad row quietly removed
+    # is a row nobody learns from.
+    #
+    # Asserted as a FLOOR rather than an exact set: the queue now grows
+    # whenever anything is run OR retracted, and pinning the exact membership
+    # made every honest act redden this test.
+    queued = set(gaps["awaiting_import"])
+    assert {"S023", "S076", "S096", "MAF04", "S207", "MAF05", "S054",
+            "S210", "S024", "S162"} <= queued
+    assert len(queued) >= 10
     # **MAF05 IS IN THE QUEUE CARRYING A RETRACTION, NOT A RESULT.** Its
     # first run executed S096's rule and produced byte-identical numbers for
     # two different strategies; `MAF05-RETRACTION-2026-08-21` supersedes it

@@ -2893,3 +2893,107 @@ unchanged and still severe: tested mean conviction 0.941 against untested
 0.476.
 
 Suite 2,981 collected, 2,975 passed, 6 skipped.
+
+---
+
+## §42 — I reproduced MAF05's defect 74 times. All 72 batch results retracted.
+
+**Asked to classify and test everything testable. The classification is
+sound; the testing was not, and I caught it in my own output rather than
+shipping it.**
+
+### The classification (this part stands)
+
+`scripts/classify_testability.py` splits the 234 untested strategies on two
+gates — does the estate hold the DATA, and does the spec name a computable
+MECHANISM:
+
+| | n |
+|---|---|
+| **RUNNABLE** | **82** |
+| BLOCKED_DATA | 78 |
+| NOT_SPECIFIED | 74 |
+
+Blocked by cause: fundamentals 33, on-chain/crypto-alt 25, insider 10,
+intraday 8, earnings dates 8, options 7, analyst estimates 5, PIT volume 2,
+credit spreads 1.
+
+Not specified: 62 name no computable trigger; 12 name an intention rather
+than a trigger (*"hold X for stable income"*).
+
+### What I then did wrong
+
+`backtest_all_runnable.py` ran 72 of the 82 and recorded a verdict for each.
+**74 strategies produced 19 DISTINCT KC1 values. 63 shared a result with at
+least one other.**
+
+- 17 strategies returned KC1 **1.443** — S198 *ROC Momentum*, S211 *SPY trend
+  200dma*, S168 *Momentum 20d high* among them.
+- 13 returned **−0.038**. 12 returned **0.796**. 10 returned **1.419**.
+
+The family classifier mapped every one of those specs to `ts_momentum` and ran
+a single 252-bar rule on a single basket. **They agreed to the decimal because
+they were the same computation.**
+
+This is exactly what MAF05 was retracted for on 2026-08-21 — *"a strategy
+tested as something else is not a weak result; it is not a result"* — and I
+did it 74 times, four days later, having written that ruling into two other
+files in between.
+
+**All 72 rows are retracted.** Each carries a `*-BATCH-RETRACTION-2026-08-25`
+record naming the defect, not merely the fact, and the register moves them
+back to NOT_TESTED rather than KILL: they were not killed, they were not
+tested.
+
+### A second defect, found and fixed mid-run
+
+The runner recorded `PASS` on **KC1 alone**. Thirty-five strategies were
+marked PASS while **every one of them failed KC4 at p=1.0000**.
+
+That p is not a bug and the finding inside it survives the retraction: these
+are long/flat rules, so sitting out a bull market **improves return-per-
+drawdown while lowering mean return**. KC1 and KC4 answer different questions
+and both were answered honestly; recording only the first would have promoted
+strategies that earn less than holding. A pass now requires both.
+
+### What the batch did establish, and it is not nothing
+
+**The selection bias closed.** Before: tested mean conviction 0.963 against
+untested 0.480 — we were only ever testing the top of the ranking. The batch
+swept the whole range, and had the results been valid the calibration would
+have had 75 rows against a floor of 20.
+
+**And it showed the calibration's shape.** Every scoreable outcome was a KILL,
+so the outcome column had NO VARIANCE. A rank correlation against a constant
+is undefined, not zero — and reporting 0.0 would have read as *"conviction
+predicts nothing"* when the truth is *"nothing has succeeded yet to
+predict"*. `achievable_maximum` returning None is that distinction working.
+
+### Pinned so it cannot recur silently
+
+`tests/test_no_shared_backtest_results.py` fails when two strategies claim an
+identical KC1. It forbids IDENTICAL, not similar — two genuinely different
+rules can land close, and a tolerance would be a guess; a shared code path
+agrees to every decimal.
+
+**The rule already existed and I broke it anyway.** MAF05's retraction states
+it plainly. A failing test is not more virtuous, only harder to walk past.
+
+*(The test's own first run reported every strategy as a clash: its extractor
+matched `1.25x floor` instead of the ratio. Fixed, and recorded here because
+a guard that fires on everything is a guard nobody keeps.)*
+
+### Where the tally actually stands
+
+**9 strategies validly tested of 244.** 7 kills, 1 KC1-pass that is not
+tradeable (S207), 1 not-scoreable (S054), 1 retracted (MAF05). **3 count
+toward the conviction calibration**, against 20 needed.
+
+### What testing the 82 properly requires
+
+Each needs its mechanism read from its OWN spec — S198's ROC threshold,
+S211's 200-day line, S168's 20-day high are three different rules — and its
+universe from its own instrument cell, which 82 of 82 lack. That is 82 small
+builds, not one classifier, and the classifier is what produced the defect.
+
+Suite 2,985 collected, 2,979 passed, 6 skipped.
