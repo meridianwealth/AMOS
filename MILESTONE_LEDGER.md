@@ -19930,3 +19930,94 @@ of a valid alpha (`trend_breakout_v1` is ruled INVALID under R-BV-1), so
 routing backtests through the runtime today would produce zero trades.
 
 Status: **M14 BLOCKED, unchanged.**
+
+---
+
+## Addendum 91 — Section E ratified: the checklist now asks what the rule IS
+
+**Date:** 2026-08-25
+**Ruled by:** Hussain
+**Suite:** 2,985 collected, 2,979 passed, 6 skipped (no code changed).
+
+### What was ratified
+
+**Section E — Mechanism specification**, added to
+`Strategy-Intake-Feasibility-Checklist.md`. Seven required fields, each
+R1-provenanced: entry trigger with values, exit rule with values, holding
+period, lookback/warm-up, sizing, benchmark, and the pre-registered candidate
+with its sweep grid.
+
+**This dated entry is the record of ratification**, per the standing rule that
+a decision is ratified by the ledger and never by a draft.
+
+### The gap it closes, measured
+
+Sections A–D establish whether a strategy CAN be executed and data-supported.
+Nothing in them asked WHAT THE RULE IS. Against the current library:
+
+| | of 244 |
+|---|---|
+| carry a `Params:` field | 244 |
+| name a concrete **value** | **14** |
+| mention an **exit** | **48** |
+
+`Params: ROC(n); threshold` passed A1 cleanly with both values blank, and 196
+strategies named no exit — so the exit arrived at test time as an invention by
+whoever was running the test.
+
+**The checklist already diagnosed this and could not act on it.** Item 0
+justifies R1 with S023's exits recorded as *"an engineering choice with no
+basis recorded at all"*. R1 governs the provenance of fields that exist; it
+cannot compel a field nobody defined.
+
+### Three clauses that carry this session's findings
+
+1. **`SPEC SILENT` is a fourth R1 disposition, and recording one is a
+   SUCCESSFUL outcome.** Without it the fields get filled by inference, which
+   is how MAF05 died.
+2. **A family convention supplies only what the spec OMITS.** On 2026-08-25 an
+   automated pass applied defaults OVER stated values: 74 strategies, 19
+   distinct results, 63 sharing an answer, all 72 runs retracted.
+3. **Section E is completed BEFORE the strategy's data is examined.** The
+   evidence it costs something: S024 and S162's pre-registered candidates
+   scored 11.33 and 7.30 where their grids' best scored 20.08 and 19.77.
+
+### Why this does not reintroduce the withdrawn admissibility bars
+
+The parent checklist states it *"must never include anything
+performance-related"*. Every Section E field is a fact about the rule — a
+trigger, a threshold, an exit, a horizon. None refers to an outcome, so none
+can be tuned toward a candidate's result. Section E is the same kind of object
+as A1's "exact instruments": a description that must exist before anything
+downstream means anything.
+
+### Still outstanding, and it bites immediately
+
+**E15a — the family conventions — is NOT ratified and does not yet exist.**
+Until it does, E10 (exit) and E15 (candidate) fall through to `SPEC SILENT`
+for most strategies. That is the correct behaviour and it produces the ruling
+list, but it means Section E alone does not make the library runnable.
+
+E15a is roughly nine entries, each the published form of its family. It is the
+decision that turns ~700 per-strategy choices into ~34 reusable ones.
+
+**Retro-fitting the existing 244 is deliberately NOT ratified here.** The
+parent checklist applies *"to strategies populated from this point forward"*,
+the 244 predate it, and how much of the library is worth specifying is a
+judgement about where effort goes.
+
+### Companion artefact
+
+`artifacts/master_prompt_library_specification.md` — the prompt for running
+Section E across the library. Written to resist the specific failure modes
+above: explicit precedence (spec > literature > convention > SPEC SILENT), a
+prohibition on batching by family, a prohibition on looking at any performance
+figure while specifying, and a stated judging criterion that 60 honest
+specifications with 184 `SPEC SILENT` is a success while 244 by inference is a
+failure.
+
+The draft file `Strategy-Intake-Section-E-DRAFT.md` was REMOVED on
+ratification rather than kept beside the ratified text — two copies of one
+rule is R-002. Git history holds it.
+
+Status: **M14 BLOCKED, unchanged.**
