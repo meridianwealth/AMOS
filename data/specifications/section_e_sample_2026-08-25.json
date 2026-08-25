@@ -1,0 +1,1544 @@
+{
+ "specified_on": "2026-08-25",
+ "ruling": "Section E + E15a, ratified by Hussain 2026-08-25",
+ "note": "WRITTEN BEFORE ANY DATA WAS EXAMINED. This script reads no price series; execution is a separate act on a separate script, and this file is committed first.",
+ "specifications": [
+  {
+   "strategy_id": "S132",
+   "conviction": "0.92  [raw 0.527 \u00b7 fam n=49]",
+   "family": "breakout",
+   "spec_text": "Indian Nifty 50 Trend: Trend-follow India Nifty 50 | Params: Nifty ETF; MA/breakout",
+   "stated_in_spec": {},
+   "E9_entry": {
+    "value": "close >= highest close of the prior N bars",
+    "precedence": "CONVENTION",
+    "basis": "Turtle rules (Dennis & Eckhardt, 1983), System 1 = 20/10"
+   },
+   "E10_exit": {
+    "value": "close <= lowest close of the prior M bars",
+    "precedence": "CONVENTION",
+    "basis": "Turtle rules (Dennis & Eckhardt, 1983), System 1 = 20/10"
+   },
+   "E11_horizon": {
+    "value": "none \u2014 the exit is conditional",
+    "precedence": "CONVENTION",
+    "basis": "no E15a family carries a time stop; where a spec names one it is level 1 and none in this sample does"
+   },
+   "E12_warmup": {
+    "value": "the longest period in E9/E10, plus 252 bars",
+    "precedence": "A_PRIORI",
+    "basis": "252 bars beyond the indicator's own lookback, so every configuration in the sweep is scored over identical bars \u2014 pbo's own precondition"
+   },
+   "E13_sizing": {
+    "value": "full, single position",
+    "precedence": "A_PRIORI",
+    "basis": "the spec names no scaling; sizing is a capital decision and the 2026-08-19 regime-sizing multipliers remain unmade"
+   },
+   "E14_benchmark": {
+    "value": "buy-and-hold the same universe, equal-weight if multi-asset",
+    "precedence": "A_PRIORI",
+    "basis": "a long/flat timing rule is decided against HOLDING; KC1 is a ratio and this is its denominator"
+   },
+   "E15_candidate_and_sweep": {
+    "value": {
+     "candidate": {
+      "N": 20,
+      "M": 10
+     },
+     "sweep": {
+      "N": [
+       20,
+       40,
+       55,
+       100
+      ],
+      "M": [
+       10,
+       20,
+       40
+      ]
+     }
+    },
+    "precedence": "CONVENTION",
+    "basis": "Turtle rules (Dennis & Eckhardt, 1983), System 1 = 20/10"
+   },
+   "E_INSTRUMENT": {
+    "value": null,
+    "precedence": "SPEC_SILENT",
+    "basis": "no ruled instrument cell. The universe is a separate ruling (one per asset class) and is NOT taken here"
+   }
+  },
+  {
+   "strategy_id": "S083",
+   "conviction": "0.40  [raw 0.361 \u00b7 fam n=49]",
+   "family": "breakout",
+   "spec_text": "EUR/USD Spot Trend: Trend-follow EUR/USD spot | Params: EMA/breakout on EURUSD; ATR stop",
+   "stated_in_spec": {},
+   "E9_entry": {
+    "value": "close >= highest close of the prior N bars",
+    "precedence": "CONVENTION",
+    "basis": "Turtle rules (Dennis & Eckhardt, 1983), System 1 = 20/10"
+   },
+   "E10_exit": {
+    "value": "close <= lowest close of the prior M bars",
+    "precedence": "CONVENTION",
+    "basis": "Turtle rules (Dennis & Eckhardt, 1983), System 1 = 20/10"
+   },
+   "E11_horizon": {
+    "value": "none \u2014 the exit is conditional",
+    "precedence": "CONVENTION",
+    "basis": "no E15a family carries a time stop; where a spec names one it is level 1 and none in this sample does"
+   },
+   "E12_warmup": {
+    "value": "the longest period in E9/E10, plus 252 bars",
+    "precedence": "A_PRIORI",
+    "basis": "252 bars beyond the indicator's own lookback, so every configuration in the sweep is scored over identical bars \u2014 pbo's own precondition"
+   },
+   "E13_sizing": {
+    "value": "full, single position",
+    "precedence": "A_PRIORI",
+    "basis": "the spec names no scaling; sizing is a capital decision and the 2026-08-19 regime-sizing multipliers remain unmade"
+   },
+   "E14_benchmark": {
+    "value": "buy-and-hold the same universe, equal-weight if multi-asset",
+    "precedence": "A_PRIORI",
+    "basis": "a long/flat timing rule is decided against HOLDING; KC1 is a ratio and this is its denominator"
+   },
+   "E15_candidate_and_sweep": {
+    "value": {
+     "candidate": {
+      "N": 20,
+      "M": 10
+     },
+     "sweep": {
+      "N": [
+       20,
+       40,
+       55,
+       100
+      ],
+      "M": [
+       10,
+       20,
+       40
+      ]
+     }
+    },
+    "precedence": "CONVENTION",
+    "basis": "Turtle rules (Dennis & Eckhardt, 1983), System 1 = 20/10"
+   },
+   "E_INSTRUMENT": {
+    "value": null,
+    "precedence": "SPEC_SILENT",
+    "basis": "no ruled instrument cell. The universe is a separate ruling (one per asset class) and is NOT taken here"
+   }
+  },
+  {
+   "strategy_id": "S061",
+   "conviction": "0.02  [raw 0.214 \u00b7 fam n=49]",
+   "family": "breakout",
+   "spec_text": "Cup and Handle Breakout: Cup-and-handle base completion breakout (accumulation then continuation) | Params: Cup depth/duration; handle; breakout trigger",
+   "stated_in_spec": {},
+   "E9_entry": {
+    "value": "close >= highest close of the prior N bars",
+    "precedence": "CONVENTION",
+    "basis": "Turtle rules (Dennis & Eckhardt, 1983), System 1 = 20/10"
+   },
+   "E10_exit": {
+    "value": "close <= lowest close of the prior M bars",
+    "precedence": "CONVENTION",
+    "basis": "Turtle rules (Dennis & Eckhardt, 1983), System 1 = 20/10"
+   },
+   "E11_horizon": {
+    "value": "none \u2014 the exit is conditional",
+    "precedence": "CONVENTION",
+    "basis": "no E15a family carries a time stop; where a spec names one it is level 1 and none in this sample does"
+   },
+   "E12_warmup": {
+    "value": "the longest period in E9/E10, plus 252 bars",
+    "precedence": "A_PRIORI",
+    "basis": "252 bars beyond the indicator's own lookback, so every configuration in the sweep is scored over identical bars \u2014 pbo's own precondition"
+   },
+   "E13_sizing": {
+    "value": "full, single position",
+    "precedence": "A_PRIORI",
+    "basis": "the spec names no scaling; sizing is a capital decision and the 2026-08-19 regime-sizing multipliers remain unmade"
+   },
+   "E14_benchmark": {
+    "value": "buy-and-hold the same universe, equal-weight if multi-asset",
+    "precedence": "A_PRIORI",
+    "basis": "a long/flat timing rule is decided against HOLDING; KC1 is a ratio and this is its denominator"
+   },
+   "E15_candidate_and_sweep": {
+    "value": {
+     "candidate": {
+      "N": 20,
+      "M": 10
+     },
+     "sweep": {
+      "N": [
+       20,
+       40,
+       55,
+       100
+      ],
+      "M": [
+       10,
+       20,
+       40
+      ]
+     }
+    },
+    "precedence": "CONVENTION",
+    "basis": "Turtle rules (Dennis & Eckhardt, 1983), System 1 = 20/10"
+   },
+   "E_INSTRUMENT": {
+    "value": null,
+    "precedence": "SPEC_SILENT",
+    "basis": "no ruled instrument cell. The universe is a separate ruling (one per asset class) and is NOT taken here"
+   }
+  },
+  {
+   "strategy_id": "MAF01",
+   "conviction": "0.91  [raw 0.468 \u00b7 fam n=12]",
+   "family": "ma_cross",
+   "spec_text": "Price-vs-MA Regime Gate (crash-protection): Hold only when price is above the MA (crash-protection regime gate) | Params: Price vs MA (e.g. 200d); long-above only",
+   "stated_in_spec": {},
+   "E9_entry": {
+    "value": "close > SMA(N)",
+    "precedence": "CONVENTION",
+    "basis": "Faber (2007) uses a 10-MONTH SMA on monthly data; the 200-day daily figure is the conventional analogue and is NOT Faber's parameter (chosen a priori)"
+   },
+   "E10_exit": {
+    "value": "close <= SMA(N)",
+    "precedence": "CONVENTION",
+    "basis": "Faber (2007) uses a 10-MONTH SMA on monthly data; the 200-day daily figure is the conventional analogue and is NOT Faber's parameter (chosen a priori)"
+   },
+   "E11_horizon": {
+    "value": "none \u2014 the exit is conditional",
+    "precedence": "CONVENTION",
+    "basis": "no E15a family carries a time stop; where a spec names one it is level 1 and none in this sample does"
+   },
+   "E12_warmup": {
+    "value": "the longest period in E9/E10, plus 252 bars",
+    "precedence": "A_PRIORI",
+    "basis": "252 bars beyond the indicator's own lookback, so every configuration in the sweep is scored over identical bars \u2014 pbo's own precondition"
+   },
+   "E13_sizing": {
+    "value": "full, single position",
+    "precedence": "A_PRIORI",
+    "basis": "the spec names no scaling; sizing is a capital decision and the 2026-08-19 regime-sizing multipliers remain unmade"
+   },
+   "E14_benchmark": {
+    "value": "buy-and-hold the same universe, equal-weight if multi-asset",
+    "precedence": "A_PRIORI",
+    "basis": "a long/flat timing rule is decided against HOLDING; KC1 is a ratio and this is its denominator"
+   },
+   "E15_candidate_and_sweep": {
+    "value": {
+     "candidate": {
+      "N": 200
+     },
+     "sweep": {
+      "N": [
+       50,
+       100,
+       150,
+       200,
+       250
+      ]
+     }
+    },
+    "precedence": "CONVENTION",
+    "basis": "Faber (2007) uses a 10-MONTH SMA on monthly data; the 200-day daily figure is the conventional analogue and is NOT Faber's parameter (chosen a priori)"
+   },
+   "E_INSTRUMENT": {
+    "value": null,
+    "precedence": "SPEC_SILENT",
+    "basis": "no ruled instrument cell. The universe is a separate ruling (one per asset class) and is NOT taken here"
+   }
+  },
+  {
+   "strategy_id": "S172",
+   "conviction": "0.58  [raw 0.427 \u00b7 fam n=49]",
+   "family": "ma_cross",
+   "spec_text": "Momentum MA cross 50/200: Slow MA cross 50/200 (golden/death cross) trend entry | Params: SMA 50x200 cross",
+   "stated_in_spec": {
+    "entry_period": "SMA 50"
+   },
+   "E9_entry": {
+    "value": "close > SMA(N) with the period the spec states: SMA 50",
+    "precedence": "SPEC",
+    "basis": "the strategy's own words; the convention supplies the FORM, the spec supplies the VALUE"
+   },
+   "E10_exit": {
+    "value": "close <= SMA(N)",
+    "precedence": "CONVENTION",
+    "basis": "Faber (2007) uses a 10-MONTH SMA on monthly data; the 200-day daily figure is the conventional analogue and is NOT Faber's parameter (chosen a priori)"
+   },
+   "E11_horizon": {
+    "value": "none \u2014 the exit is conditional",
+    "precedence": "CONVENTION",
+    "basis": "no E15a family carries a time stop; where a spec names one it is level 1 and none in this sample does"
+   },
+   "E12_warmup": {
+    "value": "the longest period in E9/E10, plus 252 bars",
+    "precedence": "A_PRIORI",
+    "basis": "252 bars beyond the indicator's own lookback, so every configuration in the sweep is scored over identical bars \u2014 pbo's own precondition"
+   },
+   "E13_sizing": {
+    "value": "full, single position",
+    "precedence": "A_PRIORI",
+    "basis": "the spec names no scaling; sizing is a capital decision and the 2026-08-19 regime-sizing multipliers remain unmade"
+   },
+   "E14_benchmark": {
+    "value": "buy-and-hold the same universe, equal-weight if multi-asset",
+    "precedence": "A_PRIORI",
+    "basis": "a long/flat timing rule is decided against HOLDING; KC1 is a ratio and this is its denominator"
+   },
+   "E15_candidate_and_sweep": {
+    "value": {
+     "candidate": {
+      "N": 200
+     },
+     "sweep": {
+      "N": [
+       50,
+       100,
+       150,
+       200,
+       250
+      ]
+     }
+    },
+    "precedence": "SPEC",
+    "basis": "Faber (2007) uses a 10-MONTH SMA on monthly data; the 200-day daily figure is the conventional analogue and is NOT Faber's parameter (chosen a priori) \u2014 but the spec states {'entry_period': 'SMA 50'}, which OVERRIDES the candidate's corresponding value"
+   },
+   "E_INSTRUMENT": {
+    "value": null,
+    "precedence": "SPEC_SILENT",
+    "basis": "no ruled instrument cell. The universe is a separate ruling (one per asset class) and is NOT taken here"
+   }
+  },
+  {
+   "strategy_id": "S171",
+   "conviction": "0.44  [raw 0.383 \u00b7 fam n=49]",
+   "family": "ma_cross",
+   "spec_text": "Momentum MA cross 10/30: Fast MA cross 10/30 trend entry | Params: SMA/EMA 10x30 cross",
+   "stated_in_spec": {
+    "entry_period": "EMA 10"
+   },
+   "E9_entry": {
+    "value": "close > SMA(N) with the period the spec states: EMA 10",
+    "precedence": "SPEC",
+    "basis": "the strategy's own words; the convention supplies the FORM, the spec supplies the VALUE"
+   },
+   "E10_exit": {
+    "value": "close <= SMA(N)",
+    "precedence": "CONVENTION",
+    "basis": "Faber (2007) uses a 10-MONTH SMA on monthly data; the 200-day daily figure is the conventional analogue and is NOT Faber's parameter (chosen a priori)"
+   },
+   "E11_horizon": {
+    "value": "none \u2014 the exit is conditional",
+    "precedence": "CONVENTION",
+    "basis": "no E15a family carries a time stop; where a spec names one it is level 1 and none in this sample does"
+   },
+   "E12_warmup": {
+    "value": "the longest period in E9/E10, plus 252 bars",
+    "precedence": "A_PRIORI",
+    "basis": "252 bars beyond the indicator's own lookback, so every configuration in the sweep is scored over identical bars \u2014 pbo's own precondition"
+   },
+   "E13_sizing": {
+    "value": "full, single position",
+    "precedence": "A_PRIORI",
+    "basis": "the spec names no scaling; sizing is a capital decision and the 2026-08-19 regime-sizing multipliers remain unmade"
+   },
+   "E14_benchmark": {
+    "value": "buy-and-hold the same universe, equal-weight if multi-asset",
+    "precedence": "A_PRIORI",
+    "basis": "a long/flat timing rule is decided against HOLDING; KC1 is a ratio and this is its denominator"
+   },
+   "E15_candidate_and_sweep": {
+    "value": {
+     "candidate": {
+      "N": 200
+     },
+     "sweep": {
+      "N": [
+       50,
+       100,
+       150,
+       200,
+       250
+      ]
+     }
+    },
+    "precedence": "SPEC",
+    "basis": "Faber (2007) uses a 10-MONTH SMA on monthly data; the 200-day daily figure is the conventional analogue and is NOT Faber's parameter (chosen a priori) \u2014 but the spec states {'entry_period': 'EMA 10'}, which OVERRIDES the candidate's corresponding value"
+   },
+   "E_INSTRUMENT": {
+    "value": null,
+    "precedence": "SPEC_SILENT",
+    "basis": "no ruled instrument cell. The universe is a separate ruling (one per asset class) and is NOT taken here"
+   }
+  },
+  {
+   "strategy_id": "S049",
+   "conviction": "1.00  [raw 0.470 \u00b7 fam n=20]",
+   "family": "ratio",
+   "spec_text": "Copper/Gold Ratio Macro: Copper/Gold ratio signals growth-vs-fear regime; rotate accordingly | Params: Copper/Gold ratio; threshold/momentum",
+   "stated_in_spec": {},
+   "E9_entry": {
+    "value": null,
+    "precedence": "SPEC_SILENT",
+    "basis": "family 'ratio' has NO E15a convention \u2014 the field has no published standard and inventing one would be a specification act wearing a citation's clothes"
+   },
+   "E10_exit": {
+    "value": null,
+    "precedence": "SPEC_SILENT",
+    "basis": "family 'ratio' has NO E15a convention \u2014 the field has no published standard and inventing one would be a specification act wearing a citation's clothes"
+   },
+   "E11_horizon": {
+    "value": "none \u2014 the exit is conditional",
+    "precedence": "CONVENTION",
+    "basis": "no E15a family carries a time stop; where a spec names one it is level 1 and none in this sample does"
+   },
+   "E12_warmup": {
+    "value": "the longest period in E9/E10, plus 252 bars",
+    "precedence": "A_PRIORI",
+    "basis": "252 bars beyond the indicator's own lookback, so every configuration in the sweep is scored over identical bars \u2014 pbo's own precondition"
+   },
+   "E13_sizing": {
+    "value": "full, single position",
+    "precedence": "A_PRIORI",
+    "basis": "the spec names no scaling; sizing is a capital decision and the 2026-08-19 regime-sizing multipliers remain unmade"
+   },
+   "E14_benchmark": {
+    "value": "buy-and-hold the same universe, equal-weight if multi-asset",
+    "precedence": "A_PRIORI",
+    "basis": "a long/flat timing rule is decided against HOLDING; KC1 is a ratio and this is its denominator"
+   },
+   "E15_candidate_and_sweep": {
+    "value": null,
+    "precedence": "SPEC_SILENT",
+    "basis": "family 'ratio' has NO E15a convention \u2014 the field has no published standard and inventing one would be a specification act wearing a citation's clothes"
+   },
+   "E_INSTRUMENT": {
+    "value": null,
+    "precedence": "SPEC_SILENT",
+    "basis": "no ruled instrument cell. The universe is a separate ruling (one per asset class) and is NOT taken here"
+   }
+  },
+  {
+   "strategy_id": "S115",
+   "conviction": "0.21  [raw 0.327 \u00b7 fam n=20]",
+   "family": "ratio",
+   "spec_text": "Gold/Silver Ratio Trade: Trade gold/silver ratio extremes (mean-reversion between metals) | Params: Au/Ag ratio bands; rotate",
+   "stated_in_spec": {},
+   "E9_entry": {
+    "value": null,
+    "precedence": "SPEC_SILENT",
+    "basis": "family 'ratio' has NO E15a convention \u2014 the field has no published standard and inventing one would be a specification act wearing a citation's clothes"
+   },
+   "E10_exit": {
+    "value": null,
+    "precedence": "SPEC_SILENT",
+    "basis": "family 'ratio' has NO E15a convention \u2014 the field has no published standard and inventing one would be a specification act wearing a citation's clothes"
+   },
+   "E11_horizon": {
+    "value": "none \u2014 the exit is conditional",
+    "precedence": "CONVENTION",
+    "basis": "no E15a family carries a time stop; where a spec names one it is level 1 and none in this sample does"
+   },
+   "E12_warmup": {
+    "value": "the longest period in E9/E10, plus 252 bars",
+    "precedence": "A_PRIORI",
+    "basis": "252 bars beyond the indicator's own lookback, so every configuration in the sweep is scored over identical bars \u2014 pbo's own precondition"
+   },
+   "E13_sizing": {
+    "value": "full, single position",
+    "precedence": "A_PRIORI",
+    "basis": "the spec names no scaling; sizing is a capital decision and the 2026-08-19 regime-sizing multipliers remain unmade"
+   },
+   "E14_benchmark": {
+    "value": "buy-and-hold the same universe, equal-weight if multi-asset",
+    "precedence": "A_PRIORI",
+    "basis": "a long/flat timing rule is decided against HOLDING; KC1 is a ratio and this is its denominator"
+   },
+   "E15_candidate_and_sweep": {
+    "value": null,
+    "precedence": "SPEC_SILENT",
+    "basis": "family 'ratio' has NO E15a convention \u2014 the field has no published standard and inventing one would be a specification act wearing a citation's clothes"
+   },
+   "E_INSTRUMENT": {
+    "value": null,
+    "precedence": "SPEC_SILENT",
+    "basis": "no ruled instrument cell. The universe is a separate ruling (one per asset class) and is NOT taken here"
+   }
+  },
+  {
+   "strategy_id": "S226",
+   "conviction": "0.90  [raw 0.406 \u00b7 fam n=31]",
+   "family": "rsi_reversion",
+   "spec_text": "Stochastic RSI: Stochastic-RSI oversold cross in cyclical pullbacks | Params: StochRSI(14); oversold cross-up",
+   "stated_in_spec": {
+    "rsi_period": "RSI(14"
+   },
+   "E9_entry": {
+    "value": "RSI(n) < lower with RSI(14",
+    "precedence": "SPEC",
+    "basis": "the strategy's own words"
+   },
+   "E10_exit": {
+    "value": "RSI(n) > upper",
+    "precedence": "CONVENTION",
+    "basis": "Wilder (1978), RSI 14-period default with 30/70 lines"
+   },
+   "E11_horizon": {
+    "value": "none \u2014 the exit is conditional",
+    "precedence": "CONVENTION",
+    "basis": "no E15a family carries a time stop; where a spec names one it is level 1 and none in this sample does"
+   },
+   "E12_warmup": {
+    "value": "the longest period in E9/E10, plus 252 bars",
+    "precedence": "A_PRIORI",
+    "basis": "252 bars beyond the indicator's own lookback, so every configuration in the sweep is scored over identical bars \u2014 pbo's own precondition"
+   },
+   "E13_sizing": {
+    "value": "full, single position",
+    "precedence": "A_PRIORI",
+    "basis": "the spec names no scaling; sizing is a capital decision and the 2026-08-19 regime-sizing multipliers remain unmade"
+   },
+   "E14_benchmark": {
+    "value": "buy-and-hold the same universe, equal-weight if multi-asset",
+    "precedence": "A_PRIORI",
+    "basis": "a long/flat timing rule is decided against HOLDING; KC1 is a ratio and this is its denominator"
+   },
+   "E15_candidate_and_sweep": {
+    "value": {
+     "candidate": {
+      "n": 14,
+      "lower": 30,
+      "upper": 70
+     },
+     "sweep": {
+      "n": [
+       7,
+       14,
+       21
+      ],
+      "bands": [
+       [
+        20,
+        80
+       ],
+       [
+        30,
+        70
+       ],
+       [
+        35,
+        65
+       ]
+      ]
+     }
+    },
+    "precedence": "SPEC",
+    "basis": "Wilder (1978), RSI 14-period default with 30/70 lines \u2014 but the spec states {'rsi_period': 'RSI(14'}, which OVERRIDES the candidate's corresponding value"
+   },
+   "E_INSTRUMENT": {
+    "value": null,
+    "precedence": "SPEC_SILENT",
+    "basis": "no ruled instrument cell. The universe is a separate ruling (one per asset class) and is NOT taken here"
+   }
+  },
+  {
+   "strategy_id": "S055",
+   "conviction": "0.63  [raw 0.321 \u00b7 fam n=31]",
+   "family": "rsi_reversion",
+   "spec_text": "Crisis/Capitulation Reversal: Buy panic capitulation expecting sharp mean-reversion bounce | Params: Cascade/RSI extreme; staged entry; reversion exit",
+   "stated_in_spec": {},
+   "E9_entry": {
+    "value": "RSI(n) < lower",
+    "precedence": "CONVENTION",
+    "basis": "Wilder (1978), RSI 14-period default with 30/70 lines"
+   },
+   "E10_exit": {
+    "value": "RSI(n) > upper",
+    "precedence": "CONVENTION",
+    "basis": "Wilder (1978), RSI 14-period default with 30/70 lines"
+   },
+   "E11_horizon": {
+    "value": "none \u2014 the exit is conditional",
+    "precedence": "CONVENTION",
+    "basis": "no E15a family carries a time stop; where a spec names one it is level 1 and none in this sample does"
+   },
+   "E12_warmup": {
+    "value": "the longest period in E9/E10, plus 252 bars",
+    "precedence": "A_PRIORI",
+    "basis": "252 bars beyond the indicator's own lookback, so every configuration in the sweep is scored over identical bars \u2014 pbo's own precondition"
+   },
+   "E13_sizing": {
+    "value": "full, single position",
+    "precedence": "A_PRIORI",
+    "basis": "the spec names no scaling; sizing is a capital decision and the 2026-08-19 regime-sizing multipliers remain unmade"
+   },
+   "E14_benchmark": {
+    "value": "buy-and-hold the same universe, equal-weight if multi-asset",
+    "precedence": "A_PRIORI",
+    "basis": "a long/flat timing rule is decided against HOLDING; KC1 is a ratio and this is its denominator"
+   },
+   "E15_candidate_and_sweep": {
+    "value": {
+     "candidate": {
+      "n": 14,
+      "lower": 30,
+      "upper": 70
+     },
+     "sweep": {
+      "n": [
+       7,
+       14,
+       21
+      ],
+      "bands": [
+       [
+        20,
+        80
+       ],
+       [
+        30,
+        70
+       ],
+       [
+        35,
+        65
+       ]
+      ]
+     }
+    },
+    "precedence": "CONVENTION",
+    "basis": "Wilder (1978), RSI 14-period default with 30/70 lines"
+   },
+   "E_INSTRUMENT": {
+    "value": null,
+    "precedence": "SPEC_SILENT",
+    "basis": "no ruled instrument cell. The universe is a separate ruling (one per asset class) and is NOT taken here"
+   }
+  },
+  {
+   "strategy_id": "S199",
+   "conviction": "0.38  [raw 0.286 \u00b7 fam n=31]",
+   "family": "rsi_reversion",
+   "spec_text": "RSI Mean Reversion: RSI oversold reversion (buy <30, exit toward mid) | Params: RSI(14); enter<30; exit 50/70 or N bars",
+   "stated_in_spec": {
+    "rsi_period": "RSI(14"
+   },
+   "E9_entry": {
+    "value": "RSI(n) < lower with RSI(14",
+    "precedence": "SPEC",
+    "basis": "the strategy's own words"
+   },
+   "E10_exit": {
+    "value": "RSI(n) > upper",
+    "precedence": "CONVENTION",
+    "basis": "Wilder (1978), RSI 14-period default with 30/70 lines"
+   },
+   "E11_horizon": {
+    "value": "none \u2014 the exit is conditional",
+    "precedence": "CONVENTION",
+    "basis": "no E15a family carries a time stop; where a spec names one it is level 1 and none in this sample does"
+   },
+   "E12_warmup": {
+    "value": "the longest period in E9/E10, plus 252 bars",
+    "precedence": "A_PRIORI",
+    "basis": "252 bars beyond the indicator's own lookback, so every configuration in the sweep is scored over identical bars \u2014 pbo's own precondition"
+   },
+   "E13_sizing": {
+    "value": "full, single position",
+    "precedence": "A_PRIORI",
+    "basis": "the spec names no scaling; sizing is a capital decision and the 2026-08-19 regime-sizing multipliers remain unmade"
+   },
+   "E14_benchmark": {
+    "value": "buy-and-hold the same universe, equal-weight if multi-asset",
+    "precedence": "A_PRIORI",
+    "basis": "a long/flat timing rule is decided against HOLDING; KC1 is a ratio and this is its denominator"
+   },
+   "E15_candidate_and_sweep": {
+    "value": {
+     "candidate": {
+      "n": 14,
+      "lower": 30,
+      "upper": 70
+     },
+     "sweep": {
+      "n": [
+       7,
+       14,
+       21
+      ],
+      "bands": [
+       [
+        20,
+        80
+       ],
+       [
+        30,
+        70
+       ],
+       [
+        35,
+        65
+       ]
+      ]
+     }
+    },
+    "precedence": "SPEC",
+    "basis": "Wilder (1978), RSI 14-period default with 30/70 lines \u2014 but the spec states {'rsi_period': 'RSI(14'}, which OVERRIDES the candidate's corresponding value"
+   },
+   "E_INSTRUMENT": {
+    "value": null,
+    "precedence": "SPEC_SILENT",
+    "basis": "no ruled instrument cell. The universe is a separate ruling (one per asset class) and is NOT taken here"
+   }
+  },
+  {
+   "strategy_id": "S031",
+   "conviction": "0.74  [raw 0.429 \u00b7 fam n=20]",
+   "family": "seasonality",
+   "spec_text": "Calendar / Seasonality Effect: Calendar/seasonality effects (turn-of-month, sell-in-May) tilt long exposure | Params: Seasonal windows; long-only tilt",
+   "stated_in_spec": {},
+   "E9_entry": {
+    "value": "the last trading day of a month",
+    "precedence": "CONVENTION",
+    "basis": "Ariel (1987); Lakonishok & Smidt (1988)"
+   },
+   "E10_exit": {
+    "value": "after d trading days of the new month",
+    "precedence": "CONVENTION",
+    "basis": "Ariel (1987); Lakonishok & Smidt (1988)"
+   },
+   "E11_horizon": {
+    "value": "none \u2014 the exit is conditional",
+    "precedence": "CONVENTION",
+    "basis": "no E15a family carries a time stop; where a spec names one it is level 1 and none in this sample does"
+   },
+   "E12_warmup": {
+    "value": "the longest period in E9/E10, plus 252 bars",
+    "precedence": "A_PRIORI",
+    "basis": "252 bars beyond the indicator's own lookback, so every configuration in the sweep is scored over identical bars \u2014 pbo's own precondition"
+   },
+   "E13_sizing": {
+    "value": "full, single position",
+    "precedence": "A_PRIORI",
+    "basis": "the spec names no scaling; sizing is a capital decision and the 2026-08-19 regime-sizing multipliers remain unmade"
+   },
+   "E14_benchmark": {
+    "value": "buy-and-hold the same universe, equal-weight if multi-asset",
+    "precedence": "A_PRIORI",
+    "basis": "a long/flat timing rule is decided against HOLDING; KC1 is a ratio and this is its denominator"
+   },
+   "E15_candidate_and_sweep": {
+    "value": {
+     "candidate": {
+      "d": 3
+     },
+     "sweep": {
+      "d": [
+       1,
+       3,
+       5
+      ]
+     }
+    },
+    "precedence": "CONVENTION",
+    "basis": "Ariel (1987); Lakonishok & Smidt (1988)"
+   },
+   "E_INSTRUMENT": {
+    "value": null,
+    "precedence": "SPEC_SILENT",
+    "basis": "no ruled instrument cell. The universe is a separate ruling (one per asset class) and is NOT taken here"
+   }
+  },
+  {
+   "strategy_id": "S095",
+   "conviction": "0.06  [raw 0.413 \u00b7 fam n=19]",
+   "family": "seasonality",
+   "spec_text": "FDA/Clinical Trial Catalyst Entry: Position into FDA/clinical-trial catalysts long-only | Params: Catalyst calendar; sizing for binary",
+   "stated_in_spec": {},
+   "E9_entry": {
+    "value": "the last trading day of a month",
+    "precedence": "CONVENTION",
+    "basis": "Ariel (1987); Lakonishok & Smidt (1988)"
+   },
+   "E10_exit": {
+    "value": "after d trading days of the new month",
+    "precedence": "CONVENTION",
+    "basis": "Ariel (1987); Lakonishok & Smidt (1988)"
+   },
+   "E11_horizon": {
+    "value": "none \u2014 the exit is conditional",
+    "precedence": "CONVENTION",
+    "basis": "no E15a family carries a time stop; where a spec names one it is level 1 and none in this sample does"
+   },
+   "E12_warmup": {
+    "value": "the longest period in E9/E10, plus 252 bars",
+    "precedence": "A_PRIORI",
+    "basis": "252 bars beyond the indicator's own lookback, so every configuration in the sweep is scored over identical bars \u2014 pbo's own precondition"
+   },
+   "E13_sizing": {
+    "value": "full, single position",
+    "precedence": "A_PRIORI",
+    "basis": "the spec names no scaling; sizing is a capital decision and the 2026-08-19 regime-sizing multipliers remain unmade"
+   },
+   "E14_benchmark": {
+    "value": "buy-and-hold the same universe, equal-weight if multi-asset",
+    "precedence": "A_PRIORI",
+    "basis": "a long/flat timing rule is decided against HOLDING; KC1 is a ratio and this is its denominator"
+   },
+   "E15_candidate_and_sweep": {
+    "value": {
+     "candidate": {
+      "d": 3
+     },
+     "sweep": {
+      "d": [
+       1,
+       3,
+       5
+      ]
+     }
+    },
+    "precedence": "CONVENTION",
+    "basis": "Ariel (1987); Lakonishok & Smidt (1988)"
+   },
+   "E_INSTRUMENT": {
+    "value": null,
+    "precedence": "SPEC_SILENT",
+    "basis": "no ruled instrument cell. The universe is a separate ruling (one per asset class) and is NOT taken here"
+   }
+  },
+  {
+   "strategy_id": "S026",
+   "conviction": "0.00  [raw 0.305 \u00b7 fam n=19]",
+   "family": "seasonality",
+   "spec_text": "Brexit/Event Risk Arbitrage: Position around discrete event-risk (Brexit-style) mispricings long-only | Params: Event calendar; pre/post positioning; spot only",
+   "stated_in_spec": {},
+   "E9_entry": {
+    "value": "the last trading day of a month",
+    "precedence": "CONVENTION",
+    "basis": "Ariel (1987); Lakonishok & Smidt (1988)"
+   },
+   "E10_exit": {
+    "value": "after d trading days of the new month",
+    "precedence": "CONVENTION",
+    "basis": "Ariel (1987); Lakonishok & Smidt (1988)"
+   },
+   "E11_horizon": {
+    "value": "none \u2014 the exit is conditional",
+    "precedence": "CONVENTION",
+    "basis": "no E15a family carries a time stop; where a spec names one it is level 1 and none in this sample does"
+   },
+   "E12_warmup": {
+    "value": "the longest period in E9/E10, plus 252 bars",
+    "precedence": "A_PRIORI",
+    "basis": "252 bars beyond the indicator's own lookback, so every configuration in the sweep is scored over identical bars \u2014 pbo's own precondition"
+   },
+   "E13_sizing": {
+    "value": "full, single position",
+    "precedence": "A_PRIORI",
+    "basis": "the spec names no scaling; sizing is a capital decision and the 2026-08-19 regime-sizing multipliers remain unmade"
+   },
+   "E14_benchmark": {
+    "value": "buy-and-hold the same universe, equal-weight if multi-asset",
+    "precedence": "A_PRIORI",
+    "basis": "a long/flat timing rule is decided against HOLDING; KC1 is a ratio and this is its denominator"
+   },
+   "E15_candidate_and_sweep": {
+    "value": {
+     "candidate": {
+      "d": 3
+     },
+     "sweep": {
+      "d": [
+       1,
+       3,
+       5
+      ]
+     }
+    },
+    "precedence": "CONVENTION",
+    "basis": "Ariel (1987); Lakonishok & Smidt (1988)"
+   },
+   "E_INSTRUMENT": {
+    "value": null,
+    "precedence": "SPEC_SILENT",
+    "basis": "no ruled instrument cell. The universe is a separate ruling (one per asset class) and is NOT taken here"
+   }
+  },
+  {
+   "strategy_id": "S258",
+   "conviction": "0.93  [raw 0.412 \u00b7 fam n=31]",
+   "family": "stretch_reversion",
+   "spec_text": "Williams %R Oversold Cross: Williams %R oversold cross-up signals a bounce | Params: %R(14); oversold cross",
+   "stated_in_spec": {},
+   "E9_entry": {
+    "value": "close < SMA(N) - k*sigma over the same N",
+    "precedence": "CONVENTION",
+    "basis": "Bollinger Bands, standard 20-period / 2-sigma"
+   },
+   "E10_exit": {
+    "value": "close >= SMA(N)",
+    "precedence": "CONVENTION",
+    "basis": "Bollinger Bands, standard 20-period / 2-sigma"
+   },
+   "E11_horizon": {
+    "value": "none \u2014 the exit is conditional",
+    "precedence": "CONVENTION",
+    "basis": "no E15a family carries a time stop; where a spec names one it is level 1 and none in this sample does"
+   },
+   "E12_warmup": {
+    "value": "the longest period in E9/E10, plus 252 bars",
+    "precedence": "A_PRIORI",
+    "basis": "252 bars beyond the indicator's own lookback, so every configuration in the sweep is scored over identical bars \u2014 pbo's own precondition"
+   },
+   "E13_sizing": {
+    "value": "full, single position",
+    "precedence": "A_PRIORI",
+    "basis": "the spec names no scaling; sizing is a capital decision and the 2026-08-19 regime-sizing multipliers remain unmade"
+   },
+   "E14_benchmark": {
+    "value": "buy-and-hold the same universe, equal-weight if multi-asset",
+    "precedence": "A_PRIORI",
+    "basis": "a long/flat timing rule is decided against HOLDING; KC1 is a ratio and this is its denominator"
+   },
+   "E15_candidate_and_sweep": {
+    "value": {
+     "candidate": {
+      "N": 20,
+      "k": 2.0
+     },
+     "sweep": {
+      "N": [
+       20,
+       50,
+       100
+      ],
+      "k": [
+       1.5,
+       2.0,
+       2.5
+      ]
+     }
+    },
+    "precedence": "CONVENTION",
+    "basis": "Bollinger Bands, standard 20-period / 2-sigma"
+   },
+   "E_INSTRUMENT": {
+    "value": null,
+    "precedence": "SPEC_SILENT",
+    "basis": "no ruled instrument cell. The universe is a separate ruling (one per asset class) and is NOT taken here"
+   }
+  },
+  {
+   "strategy_id": "S218",
+   "conviction": "0.60  [raw 0.316 \u00b7 fam n=31]",
+   "family": "stretch_reversion",
+   "spec_text": "Silver Volatility Trade: Trade silver-vol extremes (mean-reversion) | Params: Silver vol bands",
+   "stated_in_spec": {},
+   "E9_entry": {
+    "value": "close < SMA(N) - k*sigma over the same N",
+    "precedence": "CONVENTION",
+    "basis": "Bollinger Bands, standard 20-period / 2-sigma"
+   },
+   "E10_exit": {
+    "value": "close >= SMA(N)",
+    "precedence": "CONVENTION",
+    "basis": "Bollinger Bands, standard 20-period / 2-sigma"
+   },
+   "E11_horizon": {
+    "value": "none \u2014 the exit is conditional",
+    "precedence": "CONVENTION",
+    "basis": "no E15a family carries a time stop; where a spec names one it is level 1 and none in this sample does"
+   },
+   "E12_warmup": {
+    "value": "the longest period in E9/E10, plus 252 bars",
+    "precedence": "A_PRIORI",
+    "basis": "252 bars beyond the indicator's own lookback, so every configuration in the sweep is scored over identical bars \u2014 pbo's own precondition"
+   },
+   "E13_sizing": {
+    "value": "full, single position",
+    "precedence": "A_PRIORI",
+    "basis": "the spec names no scaling; sizing is a capital decision and the 2026-08-19 regime-sizing multipliers remain unmade"
+   },
+   "E14_benchmark": {
+    "value": "buy-and-hold the same universe, equal-weight if multi-asset",
+    "precedence": "A_PRIORI",
+    "basis": "a long/flat timing rule is decided against HOLDING; KC1 is a ratio and this is its denominator"
+   },
+   "E15_candidate_and_sweep": {
+    "value": {
+     "candidate": {
+      "N": 20,
+      "k": 2.0
+     },
+     "sweep": {
+      "N": [
+       20,
+       50,
+       100
+      ],
+      "k": [
+       1.5,
+       2.0,
+       2.5
+      ]
+     }
+    },
+    "precedence": "CONVENTION",
+    "basis": "Bollinger Bands, standard 20-period / 2-sigma"
+   },
+   "E_INSTRUMENT": {
+    "value": null,
+    "precedence": "SPEC_SILENT",
+    "basis": "no ruled instrument cell. The universe is a separate ruling (one per asset class) and is NOT taken here"
+   }
+  },
+  {
+   "strategy_id": "S123",
+   "conviction": "0.23  [raw 0.269 \u00b7 fam n=31]",
+   "family": "stretch_reversion",
+   "spec_text": "High-Beta Altcoin Rebalancing Index: Rebalance a high-beta altcoin index to harvest dispersion/rebalancing premium | Params: Alt index; rebalance bands",
+   "stated_in_spec": {},
+   "E9_entry": {
+    "value": "close < SMA(N) - k*sigma over the same N",
+    "precedence": "CONVENTION",
+    "basis": "Bollinger Bands, standard 20-period / 2-sigma"
+   },
+   "E10_exit": {
+    "value": "close >= SMA(N)",
+    "precedence": "CONVENTION",
+    "basis": "Bollinger Bands, standard 20-period / 2-sigma"
+   },
+   "E11_horizon": {
+    "value": "none \u2014 the exit is conditional",
+    "precedence": "CONVENTION",
+    "basis": "no E15a family carries a time stop; where a spec names one it is level 1 and none in this sample does"
+   },
+   "E12_warmup": {
+    "value": "the longest period in E9/E10, plus 252 bars",
+    "precedence": "A_PRIORI",
+    "basis": "252 bars beyond the indicator's own lookback, so every configuration in the sweep is scored over identical bars \u2014 pbo's own precondition"
+   },
+   "E13_sizing": {
+    "value": "full, single position",
+    "precedence": "A_PRIORI",
+    "basis": "the spec names no scaling; sizing is a capital decision and the 2026-08-19 regime-sizing multipliers remain unmade"
+   },
+   "E14_benchmark": {
+    "value": "buy-and-hold the same universe, equal-weight if multi-asset",
+    "precedence": "A_PRIORI",
+    "basis": "a long/flat timing rule is decided against HOLDING; KC1 is a ratio and this is its denominator"
+   },
+   "E15_candidate_and_sweep": {
+    "value": {
+     "candidate": {
+      "N": 20,
+      "k": 2.0
+     },
+     "sweep": {
+      "N": [
+       20,
+       50,
+       100
+      ],
+      "k": [
+       1.5,
+       2.0,
+       2.5
+      ]
+     }
+    },
+    "precedence": "CONVENTION",
+    "basis": "Bollinger Bands, standard 20-period / 2-sigma"
+   },
+   "E_INSTRUMENT": {
+    "value": null,
+    "precedence": "SPEC_SILENT",
+    "basis": "no ruled instrument cell. The universe is a separate ruling (one per asset class) and is NOT taken here"
+   }
+  },
+  {
+   "strategy_id": "S248",
+   "conviction": "0.18  [raw 0.335 \u00b7 fam n=12]",
+   "family": "threshold_macro",
+   "spec_text": "VIX >30 high vol: VIX > 30 fear spike signals oversold equities; buy the index | Params: VIX threshold > 30; index proxy",
+   "stated_in_spec": {},
+   "E9_entry": {
+    "value": null,
+    "precedence": "SPEC_SILENT",
+    "basis": "family 'threshold_macro' has NO E15a convention \u2014 the field has no published standard and inventing one would be a specification act wearing a citation's clothes"
+   },
+   "E10_exit": {
+    "value": null,
+    "precedence": "SPEC_SILENT",
+    "basis": "family 'threshold_macro' has NO E15a convention \u2014 the field has no published standard and inventing one would be a specification act wearing a citation's clothes"
+   },
+   "E11_horizon": {
+    "value": "none \u2014 the exit is conditional",
+    "precedence": "CONVENTION",
+    "basis": "no E15a family carries a time stop; where a spec names one it is level 1 and none in this sample does"
+   },
+   "E12_warmup": {
+    "value": "the longest period in E9/E10, plus 252 bars",
+    "precedence": "A_PRIORI",
+    "basis": "252 bars beyond the indicator's own lookback, so every configuration in the sweep is scored over identical bars \u2014 pbo's own precondition"
+   },
+   "E13_sizing": {
+    "value": "full, single position",
+    "precedence": "A_PRIORI",
+    "basis": "the spec names no scaling; sizing is a capital decision and the 2026-08-19 regime-sizing multipliers remain unmade"
+   },
+   "E14_benchmark": {
+    "value": "buy-and-hold the same universe, equal-weight if multi-asset",
+    "precedence": "A_PRIORI",
+    "basis": "a long/flat timing rule is decided against HOLDING; KC1 is a ratio and this is its denominator"
+   },
+   "E15_candidate_and_sweep": {
+    "value": null,
+    "precedence": "SPEC_SILENT",
+    "basis": "family 'threshold_macro' has NO E15a convention \u2014 the field has no published standard and inventing one would be a specification act wearing a citation's clothes"
+   },
+   "E_INSTRUMENT": {
+    "value": null,
+    "precedence": "SPEC_SILENT",
+    "basis": "no ruled instrument cell. The universe is a separate ruling (one per asset class) and is NOT taken here"
+   }
+  },
+  {
+   "strategy_id": "S198",
+   "conviction": "0.79  [raw 0.449 \u00b7 fam n=49]",
+   "family": "ts_momentum",
+   "spec_text": "ROC Momentum: Rate-of-change momentum entry above threshold | Params: ROC(n); threshold",
+   "stated_in_spec": {},
+   "E9_entry": {
+    "value": "trailing N-bar return > 0",
+    "precedence": "CONVENTION",
+    "basis": "Moskowitz, Ooi & Pedersen (2012), 12-month lookback"
+   },
+   "E10_exit": {
+    "value": "trailing N-bar return <= 0",
+    "precedence": "CONVENTION",
+    "basis": "Moskowitz, Ooi & Pedersen (2012), 12-month lookback"
+   },
+   "E11_horizon": {
+    "value": "none \u2014 the exit is conditional",
+    "precedence": "CONVENTION",
+    "basis": "no E15a family carries a time stop; where a spec names one it is level 1 and none in this sample does"
+   },
+   "E12_warmup": {
+    "value": "the longest period in E9/E10, plus 252 bars",
+    "precedence": "A_PRIORI",
+    "basis": "252 bars beyond the indicator's own lookback, so every configuration in the sweep is scored over identical bars \u2014 pbo's own precondition"
+   },
+   "E13_sizing": {
+    "value": "full, single position",
+    "precedence": "A_PRIORI",
+    "basis": "the spec names no scaling; sizing is a capital decision and the 2026-08-19 regime-sizing multipliers remain unmade"
+   },
+   "E14_benchmark": {
+    "value": "buy-and-hold the same universe, equal-weight if multi-asset",
+    "precedence": "A_PRIORI",
+    "basis": "a long/flat timing rule is decided against HOLDING; KC1 is a ratio and this is its denominator"
+   },
+   "E15_candidate_and_sweep": {
+    "value": {
+     "candidate": {
+      "N": 252
+     },
+     "sweep": {
+      "N": [
+       63,
+       126,
+       189,
+       252
+      ]
+     }
+    },
+    "precedence": "CONVENTION",
+    "basis": "Moskowitz, Ooi & Pedersen (2012), 12-month lookback"
+   },
+   "E_INSTRUMENT": {
+    "value": null,
+    "precedence": "SPEC_SILENT",
+    "basis": "no ruled instrument cell. The universe is a separate ruling (one per asset class) and is NOT taken here"
+   }
+  },
+  {
+   "strategy_id": "S238",
+   "conviction": "0.35  [raw 0.339 \u00b7 fam n=49]",
+   "family": "ts_momentum",
+   "spec_text": "Treasury Bond Momentum: Trend-follow Treasury bonds (rate-driven) | Params: Treasury ETF; momentum",
+   "stated_in_spec": {},
+   "E9_entry": {
+    "value": "trailing N-bar return > 0",
+    "precedence": "CONVENTION",
+    "basis": "Moskowitz, Ooi & Pedersen (2012), 12-month lookback"
+   },
+   "E10_exit": {
+    "value": "trailing N-bar return <= 0",
+    "precedence": "CONVENTION",
+    "basis": "Moskowitz, Ooi & Pedersen (2012), 12-month lookback"
+   },
+   "E11_horizon": {
+    "value": "none \u2014 the exit is conditional",
+    "precedence": "CONVENTION",
+    "basis": "no E15a family carries a time stop; where a spec names one it is level 1 and none in this sample does"
+   },
+   "E12_warmup": {
+    "value": "the longest period in E9/E10, plus 252 bars",
+    "precedence": "A_PRIORI",
+    "basis": "252 bars beyond the indicator's own lookback, so every configuration in the sweep is scored over identical bars \u2014 pbo's own precondition"
+   },
+   "E13_sizing": {
+    "value": "full, single position",
+    "precedence": "A_PRIORI",
+    "basis": "the spec names no scaling; sizing is a capital decision and the 2026-08-19 regime-sizing multipliers remain unmade"
+   },
+   "E14_benchmark": {
+    "value": "buy-and-hold the same universe, equal-weight if multi-asset",
+    "precedence": "A_PRIORI",
+    "basis": "a long/flat timing rule is decided against HOLDING; KC1 is a ratio and this is its denominator"
+   },
+   "E15_candidate_and_sweep": {
+    "value": {
+     "candidate": {
+      "N": 252
+     },
+     "sweep": {
+      "N": [
+       63,
+       126,
+       189,
+       252
+      ]
+     }
+    },
+    "precedence": "CONVENTION",
+    "basis": "Moskowitz, Ooi & Pedersen (2012), 12-month lookback"
+   },
+   "E_INSTRUMENT": {
+    "value": null,
+    "precedence": "SPEC_SILENT",
+    "basis": "no ruled instrument cell. The universe is a separate ruling (one per asset class) and is NOT taken here"
+   }
+  },
+  {
+   "strategy_id": "S163",
+   "conviction": "0.00  [raw 0.215 \u00b7 fam n=19]",
+   "family": "ts_momentum",
+   "spec_text": "Meme Coin Momentum: Meme-coin momentum: ride social-driven momentum bursts | Params: Social/volume momentum; tight risk",
+   "stated_in_spec": {},
+   "E9_entry": {
+    "value": "trailing N-bar return > 0",
+    "precedence": "CONVENTION",
+    "basis": "Moskowitz, Ooi & Pedersen (2012), 12-month lookback"
+   },
+   "E10_exit": {
+    "value": "trailing N-bar return <= 0",
+    "precedence": "CONVENTION",
+    "basis": "Moskowitz, Ooi & Pedersen (2012), 12-month lookback"
+   },
+   "E11_horizon": {
+    "value": "none \u2014 the exit is conditional",
+    "precedence": "CONVENTION",
+    "basis": "no E15a family carries a time stop; where a spec names one it is level 1 and none in this sample does"
+   },
+   "E12_warmup": {
+    "value": "the longest period in E9/E10, plus 252 bars",
+    "precedence": "A_PRIORI",
+    "basis": "252 bars beyond the indicator's own lookback, so every configuration in the sweep is scored over identical bars \u2014 pbo's own precondition"
+   },
+   "E13_sizing": {
+    "value": "full, single position",
+    "precedence": "A_PRIORI",
+    "basis": "the spec names no scaling; sizing is a capital decision and the 2026-08-19 regime-sizing multipliers remain unmade"
+   },
+   "E14_benchmark": {
+    "value": "buy-and-hold the same universe, equal-weight if multi-asset",
+    "precedence": "A_PRIORI",
+    "basis": "a long/flat timing rule is decided against HOLDING; KC1 is a ratio and this is its denominator"
+   },
+   "E15_candidate_and_sweep": {
+    "value": {
+     "candidate": {
+      "N": 252
+     },
+     "sweep": {
+      "N": [
+       63,
+       126,
+       189,
+       252
+      ]
+     }
+    },
+    "precedence": "CONVENTION",
+    "basis": "Moskowitz, Ooi & Pedersen (2012), 12-month lookback"
+   },
+   "E_INSTRUMENT": {
+    "value": null,
+    "precedence": "SPEC_SILENT",
+    "basis": "no ruled instrument cell. The universe is a separate ruling (one per asset class) and is NOT taken here"
+   }
+  },
+  {
+   "strategy_id": "S240",
+   "conviction": "0.81  [raw 0.452 \u00b7 fam n=49]",
+   "family": "vol_target",
+   "spec_text": "Trend-Following (MA/CTA): Classic CTA trend-following across a diversified basket | Params: MA/breakout; vol-scaled; diversified",
+   "stated_in_spec": {},
+   "E9_entry": {
+    "value": "weights proportional to 1/sigma over trailing N, normalised",
+    "precedence": "CONVENTION",
+    "basis": "CHOSEN A PRIORI \u2014 no canonical published parameterisation"
+   },
+   "E10_exit": {
+    "value": "monthly rebalance",
+    "precedence": "CONVENTION",
+    "basis": "CHOSEN A PRIORI \u2014 no canonical published parameterisation"
+   },
+   "E11_horizon": {
+    "value": "none \u2014 the exit is conditional",
+    "precedence": "CONVENTION",
+    "basis": "no E15a family carries a time stop; where a spec names one it is level 1 and none in this sample does"
+   },
+   "E12_warmup": {
+    "value": "the longest period in E9/E10, plus 252 bars",
+    "precedence": "A_PRIORI",
+    "basis": "252 bars beyond the indicator's own lookback, so every configuration in the sweep is scored over identical bars \u2014 pbo's own precondition"
+   },
+   "E13_sizing": {
+    "value": "full, single position",
+    "precedence": "A_PRIORI",
+    "basis": "the spec names no scaling; sizing is a capital decision and the 2026-08-19 regime-sizing multipliers remain unmade"
+   },
+   "E14_benchmark": {
+    "value": "buy-and-hold the same universe, equal-weight if multi-asset",
+    "precedence": "A_PRIORI",
+    "basis": "a long/flat timing rule is decided against HOLDING; KC1 is a ratio and this is its denominator"
+   },
+   "E15_candidate_and_sweep": {
+    "value": {
+     "candidate": {
+      "N": 60
+     },
+     "sweep": {
+      "N": [
+       20,
+       60,
+       120,
+       250
+      ]
+     }
+    },
+    "precedence": "CONVENTION",
+    "basis": "CHOSEN A PRIORI \u2014 no canonical published parameterisation"
+   },
+   "E_INSTRUMENT": {
+    "value": null,
+    "precedence": "SPEC_SILENT",
+    "basis": "no ruled instrument cell. The universe is a separate ruling (one per asset class) and is NOT taken here"
+   }
+  },
+  {
+   "strategy_id": "S120",
+   "conviction": "1.00  [raw 0.552 \u00b7 fam n=49]",
+   "family": "xs_momentum",
+   "spec_text": "Healthcare Sector Trend: Trend-follow healthcare-sector relative strength | Params: Healthcare ETF; rel-strength",
+   "stated_in_spec": {},
+   "E9_entry": {
+    "value": "rank on trailing return SKIPPING the most recent month; hold the top K",
+    "precedence": "CONVENTION",
+    "basis": "Jegadeesh & Titman (1993). The one-month SKIP is part of the convention: omitting it tests a different effect"
+   },
+   "E10_exit": {
+    "value": "monthly rebalance; out of the top K -> out",
+    "precedence": "CONVENTION",
+    "basis": "Jegadeesh & Titman (1993). The one-month SKIP is part of the convention: omitting it tests a different effect"
+   },
+   "E11_horizon": {
+    "value": "none \u2014 the exit is conditional",
+    "precedence": "CONVENTION",
+    "basis": "no E15a family carries a time stop; where a spec names one it is level 1 and none in this sample does"
+   },
+   "E12_warmup": {
+    "value": "the longest period in E9/E10, plus 252 bars",
+    "precedence": "A_PRIORI",
+    "basis": "252 bars beyond the indicator's own lookback, so every configuration in the sweep is scored over identical bars \u2014 pbo's own precondition"
+   },
+   "E13_sizing": {
+    "value": "full, single position",
+    "precedence": "A_PRIORI",
+    "basis": "the spec names no scaling; sizing is a capital decision and the 2026-08-19 regime-sizing multipliers remain unmade"
+   },
+   "E14_benchmark": {
+    "value": "buy-and-hold the same universe, equal-weight if multi-asset",
+    "precedence": "A_PRIORI",
+    "basis": "a long/flat timing rule is decided against HOLDING; KC1 is a ratio and this is its denominator"
+   },
+   "E15_candidate_and_sweep": {
+    "value": {
+     "candidate": {
+      "lookback": "12-1",
+      "K": "top third"
+     },
+     "sweep": {
+      "lookback": [
+       "6-1",
+       "12-1"
+      ],
+      "K": [
+       1,
+       2,
+       "top third"
+      ]
+     }
+    },
+    "precedence": "CONVENTION",
+    "basis": "Jegadeesh & Titman (1993). The one-month SKIP is part of the convention: omitting it tests a different effect"
+   },
+   "E_INSTRUMENT": {
+    "value": null,
+    "precedence": "SPEC_SILENT",
+    "basis": "no ruled instrument cell. The universe is a separate ruling (one per asset class) and is NOT taken here"
+   }
+  },
+  {
+   "strategy_id": "S029",
+   "conviction": "0.44  [raw 0.374 \u00b7 fam n=19]",
+   "family": "xs_momentum",
+   "spec_text": "CANSLIM Growth: CANSLIM growth screen: earnings/leadership/supply-demand to pick momentum leaders | Params: CANSLIM criteria; relative strength; base breakout",
+   "stated_in_spec": {},
+   "E9_entry": {
+    "value": "rank on trailing return SKIPPING the most recent month; hold the top K",
+    "precedence": "CONVENTION",
+    "basis": "Jegadeesh & Titman (1993). The one-month SKIP is part of the convention: omitting it tests a different effect"
+   },
+   "E10_exit": {
+    "value": "monthly rebalance; out of the top K -> out",
+    "precedence": "CONVENTION",
+    "basis": "Jegadeesh & Titman (1993). The one-month SKIP is part of the convention: omitting it tests a different effect"
+   },
+   "E11_horizon": {
+    "value": "none \u2014 the exit is conditional",
+    "precedence": "CONVENTION",
+    "basis": "no E15a family carries a time stop; where a spec names one it is level 1 and none in this sample does"
+   },
+   "E12_warmup": {
+    "value": "the longest period in E9/E10, plus 252 bars",
+    "precedence": "A_PRIORI",
+    "basis": "252 bars beyond the indicator's own lookback, so every configuration in the sweep is scored over identical bars \u2014 pbo's own precondition"
+   },
+   "E13_sizing": {
+    "value": "full, single position",
+    "precedence": "A_PRIORI",
+    "basis": "the spec names no scaling; sizing is a capital decision and the 2026-08-19 regime-sizing multipliers remain unmade"
+   },
+   "E14_benchmark": {
+    "value": "buy-and-hold the same universe, equal-weight if multi-asset",
+    "precedence": "A_PRIORI",
+    "basis": "a long/flat timing rule is decided against HOLDING; KC1 is a ratio and this is its denominator"
+   },
+   "E15_candidate_and_sweep": {
+    "value": {
+     "candidate": {
+      "lookback": "12-1",
+      "K": "top third"
+     },
+     "sweep": {
+      "lookback": [
+       "6-1",
+       "12-1"
+      ],
+      "K": [
+       1,
+       2,
+       "top third"
+      ]
+     }
+    },
+    "precedence": "CONVENTION",
+    "basis": "Jegadeesh & Titman (1993). The one-month SKIP is part of the convention: omitting it tests a different effect"
+   },
+   "E_INSTRUMENT": {
+    "value": null,
+    "precedence": "SPEC_SILENT",
+    "basis": "no ruled instrument cell. The universe is a separate ruling (one per asset class) and is NOT taken here"
+   }
+  },
+  {
+   "strategy_id": "S011",
+   "conviction": "0.10  [raw 0.265 \u00b7 fam n=49]",
+   "family": "xs_momentum",
+   "spec_text": "Anti-Martingale Momentum Scale-In: Scale into winners (anti-martingale) as a confirmed bull trend extends | Params: Add increments on new highs; risk cap per add; trail stop",
+   "stated_in_spec": {},
+   "E9_entry": {
+    "value": "rank on trailing return SKIPPING the most recent month; hold the top K",
+    "precedence": "CONVENTION",
+    "basis": "Jegadeesh & Titman (1993). The one-month SKIP is part of the convention: omitting it tests a different effect"
+   },
+   "E10_exit": {
+    "value": "monthly rebalance; out of the top K -> out",
+    "precedence": "CONVENTION",
+    "basis": "Jegadeesh & Titman (1993). The one-month SKIP is part of the convention: omitting it tests a different effect"
+   },
+   "E11_horizon": {
+    "value": "none \u2014 the exit is conditional",
+    "precedence": "CONVENTION",
+    "basis": "no E15a family carries a time stop; where a spec names one it is level 1 and none in this sample does"
+   },
+   "E12_warmup": {
+    "value": "the longest period in E9/E10, plus 252 bars",
+    "precedence": "A_PRIORI",
+    "basis": "252 bars beyond the indicator's own lookback, so every configuration in the sweep is scored over identical bars \u2014 pbo's own precondition"
+   },
+   "E13_sizing": {
+    "value": "full, single position",
+    "precedence": "A_PRIORI",
+    "basis": "the spec names no scaling; sizing is a capital decision and the 2026-08-19 regime-sizing multipliers remain unmade"
+   },
+   "E14_benchmark": {
+    "value": "buy-and-hold the same universe, equal-weight if multi-asset",
+    "precedence": "A_PRIORI",
+    "basis": "a long/flat timing rule is decided against HOLDING; KC1 is a ratio and this is its denominator"
+   },
+   "E15_candidate_and_sweep": {
+    "value": {
+     "candidate": {
+      "lookback": "12-1",
+      "K": "top third"
+     },
+     "sweep": {
+      "lookback": [
+       "6-1",
+       "12-1"
+      ],
+      "K": [
+       1,
+       2,
+       "top third"
+      ]
+     }
+    },
+    "precedence": "CONVENTION",
+    "basis": "Jegadeesh & Titman (1993). The one-month SKIP is part of the convention: omitting it tests a different effect"
+   },
+   "E_INSTRUMENT": {
+    "value": null,
+    "precedence": "SPEC_SILENT",
+    "basis": "no ruled instrument cell. The universe is a separate ruling (one per asset class) and is NOT taken here"
+   }
+  }
+ ]
+}
