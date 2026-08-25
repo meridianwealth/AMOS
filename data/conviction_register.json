@@ -17,9 +17,9 @@
    "test_rank": 2,
    "conviction": 1.0,
    "conviction_raw": 0.516,
-   "outcome": "NOT_TESTED",
-   "reason": "verdict is `review`; no ruled instrument cell",
-   "note": "",
+   "outcome": "KILL",
+   "reason": "",
+   "note": "KC1 0.576x (11.33 vs buy-and-hold ISUS 19.67), KC2 0.407 over 6 trades, KC4 p=0.2655. NO GRID CONFIGURATION CLEARS THE FLOOR: the best (0.05/63) reaches 20.08, a 1.02x ratio against a 1.25x floor. Instrument PROVISIONAL (ISUS, not ruled for this strategy).",
    "known_at_registration": false
   },
   {
@@ -627,9 +627,9 @@
    "test_rank": 63,
    "conviction": 0.75,
    "conviction_raw": 0.433,
-   "outcome": "NOT_TESTED",
-   "reason": "no ruled instrument cell",
-   "note": "",
+   "outcome": "KILL",
+   "reason": "",
+   "note": "KC1 0.371x (7.30 vs 19.67), KC2 0.325 over 15 trades, KC3 FAIL, KC4 p=0.6989. Best config (-50/63) reaches 19.77, still 1.01x. Instrument PROVISIONAL.",
    "known_at_registration": false
   },
   {

@@ -2823,3 +2823,73 @@ unchanged and still severe:** tested mean conviction 0.963 against untested
 0.480. No coefficient reported, and none should be until 20 outcomes exist.
 
 Suite 2,912 collected, 2,906 passed, 6 skipped.
+
+---
+
+## §41 — S024 and S162 KILLED. The breadth family, and the pre-registration doing its job.
+
+Two strategies, one runner, both dead. First tests under the conviction order
+after S210.
+
+| | S024 new 52w highs | S162 McClellan oversold |
+|---|---|---|
+| conviction | 1.00 | 0.75 |
+| KC1 | **0.576x** (11.33 vs 19.67) | **0.371x** (7.30 vs 19.67) |
+| KC2 | 0.407 over 6 trades | 0.325 over 15 trades |
+| KC3 | not evaluated | **FAIL** |
+| KC4 vs buy-and-hold | p=0.2655 | p=0.6989 |
+
+**NO CONFIGURATION IN EITHER GRID CLEARS THE FLOOR.** S024's best (5% / 63
+bars) reaches 20.08 against buy-and-hold's 19.67 — a 1.02x ratio against a
+1.25x floor. S162's best (-50 / 63) reaches 19.77, a 1.01x. Twelve and nine
+configurations swept respectively; the ceiling is buy-and-hold, not the
+parameterisation.
+
+### The pre-registration earned its place here
+
+**Neither pre-registered candidate was the best configuration.** S024's
+candidate (10% / 63) scored 11.33 where the grid's best scored 20.08; S162's
+(-100 / 63) scored 7.30 against 19.77. Had either been chosen after the sweep,
+the reported KC1 would have been roughly double.
+
+This is the first run in the programme where pre-registration visibly COST
+something — and it is the run that most demonstrates why it is there. S210's
+candidate happened to top its sweep, which proved the pre-registration was not
+fitted; these two prove it was not free.
+
+### What was and was not the literature's
+
+- **S024** — "new 52-week highs" is the standard measure; the THRESHOLD is
+  not, and 10% was pre-registered as the round number the indicator is usually
+  discussed at. Constructed, and stated as constructed.
+- **S162** — the McClellan Oscillator is defined (McClellan, 1969) as EMA-19
+  minus EMA-39 of advances minus declines. Implemented **ratio-adjusted**,
+  because the raw form scales with the number of issues and the conventional
+  −100 line is NYSE-wide while this universe is the S&P 500. The line is swept
+  around the convention rather than trusted.
+
+### The instrument is PROVISIONAL and every record says so
+
+Neither strategy has a ruled instrument cell; both say only *"index proxy"*.
+ISUS is implemented as the stated default on the 2026-07-31 precedent that put
+S054 on ISUS *"same vehicle as S023, for batch consistency"*, under the
+standing universe ruling. **A ruling naming a different proxy invalidates
+these two runs and nothing else** — recorded in each `kc1_ratio` string, not
+just here.
+
+### Two siblings NOT built, and the reason is data
+
+**S012 (TRIN)** and **S245 (up/down volume ratio)** share the family's shape
+and need advancing/declining VOLUME. The point-in-time cache stores
+`adjusted_close` only. Named in the runner at the site where it bites rather
+than omitted, so the gap is visible to whoever asks why the family has two
+members and not four.
+
+### Calibration
+
+**3 of 244 now count** toward the conviction calibration (S210, S024, S162 —
+all kills). Twenty are needed before a coefficient is reported. Selection bias
+unchanged and still severe: tested mean conviction 0.941 against untested
+0.476.
+
+Suite 2,981 collected, 2,975 passed, 6 skipped.

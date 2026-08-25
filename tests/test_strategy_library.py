@@ -167,8 +167,13 @@ def test_the_repo_and_the_library_disagree_about_what_has_been_tested():
     # conviction-order ruling, and the first with a sample that can carry a
     # verdict: 261 index-addition events against the 2-to-9 trades every
     # earlier run rested on.
+    # **S024 and S162 JOINED 2026-08-25** — the breadth family, both killed,
+    # and both on a PROVISIONAL instrument: neither has a ruled cell, so ISUS
+    # is the stated default under the standing universe ruling and a ruling
+    # naming a different proxy invalidates those two runs.
     assert set(gaps["awaiting_import"]) == {"S023", "S076", "S096", "MAF04",
-                                            "S207", "MAF05", "S054", "S210"}
+                                            "S207", "MAF05", "S054", "S210",
+                                            "S024", "S162"}
     # **MAF05 IS IN THE QUEUE CARRYING A RETRACTION, NOT A RESULT.** Its
     # first run executed S096's rule and produced byte-identical numbers for
     # two different strategies; `MAF05-RETRACTION-2026-08-21` supersedes it
