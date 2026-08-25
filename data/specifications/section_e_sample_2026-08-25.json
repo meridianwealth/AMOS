@@ -63,9 +63,9 @@
     "basis": "Turtle rules (Dennis & Eckhardt, 1983), System 1 = 20/10"
    },
    "E_INSTRUMENT": {
-    "value": null,
-    "precedence": "SPEC_SILENT",
-    "basis": "no ruled instrument cell. The universe is a separate ruling (one per asset class) and is NOT taken here"
+    "value": "INDA",
+    "precedence": "A_PRIORI",
+    "basis": "the spec names an asset class (matched '\\x08india\\x08|nifty'); INDA is the most liquid, longest-history plain-long US-listed proxy. AN ETF IS NOT THE ASSET \u2014 this is a claim about INDA. Not a Sharia clearance (0b is a separate gate)."
    }
   },
   {
@@ -130,7 +130,7 @@
    "E_INSTRUMENT": {
     "value": null,
     "precedence": "SPEC_SILENT",
-    "basis": "no ruled instrument cell. The universe is a separate ruling (one per asset class) and is NOT taken here"
+    "basis": "the spec names no asset class this map recognises; A1 requires an exact instrument or an unambiguous selection rule and this spec supplies neither"
    }
   },
   {
@@ -195,7 +195,7 @@
    "E_INSTRUMENT": {
     "value": null,
     "precedence": "SPEC_SILENT",
-    "basis": "no ruled instrument cell. The universe is a separate ruling (one per asset class) and is NOT taken here"
+    "basis": "a ratio strategy names a RELATIONSHIP between two assets and what to rotate into; the spec supplies neither leg as a tradeable nor the destination. A1 requires an exact instrument or an unambiguous selection rule and this supplies neither"
    }
   },
   {
@@ -255,7 +255,7 @@
    "E_INSTRUMENT": {
     "value": null,
     "precedence": "SPEC_SILENT",
-    "basis": "no ruled instrument cell. The universe is a separate ruling (one per asset class) and is NOT taken here"
+    "basis": "the spec names no asset class this map recognises; A1 requires an exact instrument or an unambiguous selection rule and this spec supplies neither"
    }
   },
   {
@@ -317,7 +317,7 @@
    "E_INSTRUMENT": {
     "value": null,
     "precedence": "SPEC_SILENT",
-    "basis": "no ruled instrument cell. The universe is a separate ruling (one per asset class) and is NOT taken here"
+    "basis": "the spec names no asset class this map recognises; A1 requires an exact instrument or an unambiguous selection rule and this spec supplies neither"
    }
   },
   {
@@ -379,7 +379,7 @@
    "E_INSTRUMENT": {
     "value": null,
     "precedence": "SPEC_SILENT",
-    "basis": "no ruled instrument cell. The universe is a separate ruling (one per asset class) and is NOT taken here"
+    "basis": "the spec names no asset class this map recognises; A1 requires an exact instrument or an unambiguous selection rule and this spec supplies neither"
    }
   },
   {
@@ -426,7 +426,7 @@
    "E_INSTRUMENT": {
     "value": null,
     "precedence": "SPEC_SILENT",
-    "basis": "no ruled instrument cell. The universe is a separate ruling (one per asset class) and is NOT taken here"
+    "basis": "a ratio strategy names a RELATIONSHIP between two assets and what to rotate into; the spec supplies neither leg as a tradeable nor the destination. A1 requires an exact instrument or an unambiguous selection rule and this supplies neither"
    }
   },
   {
@@ -473,7 +473,7 @@
    "E_INSTRUMENT": {
     "value": null,
     "precedence": "SPEC_SILENT",
-    "basis": "no ruled instrument cell. The universe is a separate ruling (one per asset class) and is NOT taken here"
+    "basis": "a ratio strategy names a RELATIONSHIP between two assets and what to rotate into; the spec supplies neither leg as a tradeable nor the destination. A1 requires an exact instrument or an unambiguous selection rule and this supplies neither"
    }
   },
   {
@@ -549,7 +549,7 @@
    "E_INSTRUMENT": {
     "value": null,
     "precedence": "SPEC_SILENT",
-    "basis": "no ruled instrument cell. The universe is a separate ruling (one per asset class) and is NOT taken here"
+    "basis": "the spec names no asset class this map recognises; A1 requires an exact instrument or an unambiguous selection rule and this spec supplies neither"
    }
   },
   {
@@ -623,7 +623,7 @@
    "E_INSTRUMENT": {
     "value": null,
     "precedence": "SPEC_SILENT",
-    "basis": "no ruled instrument cell. The universe is a separate ruling (one per asset class) and is NOT taken here"
+    "basis": "the spec names no asset class this map recognises; A1 requires an exact instrument or an unambiguous selection rule and this spec supplies neither"
    }
   },
   {
@@ -699,7 +699,7 @@
    "E_INSTRUMENT": {
     "value": null,
     "precedence": "SPEC_SILENT",
-    "basis": "no ruled instrument cell. The universe is a separate ruling (one per asset class) and is NOT taken here"
+    "basis": "the spec names no asset class this map recognises; A1 requires an exact instrument or an unambiguous selection rule and this spec supplies neither"
    }
   },
   {
@@ -757,7 +757,7 @@
    "E_INSTRUMENT": {
     "value": null,
     "precedence": "SPEC_SILENT",
-    "basis": "no ruled instrument cell. The universe is a separate ruling (one per asset class) and is NOT taken here"
+    "basis": "the spec names no asset class this map recognises; A1 requires an exact instrument or an unambiguous selection rule and this spec supplies neither"
    }
   },
   {
@@ -815,7 +815,7 @@
    "E_INSTRUMENT": {
     "value": null,
     "precedence": "SPEC_SILENT",
-    "basis": "no ruled instrument cell. The universe is a separate ruling (one per asset class) and is NOT taken here"
+    "basis": "the spec names no asset class this map recognises; A1 requires an exact instrument or an unambiguous selection rule and this spec supplies neither"
    }
   },
   {
@@ -873,7 +873,7 @@
    "E_INSTRUMENT": {
     "value": null,
     "precedence": "SPEC_SILENT",
-    "basis": "no ruled instrument cell. The universe is a separate ruling (one per asset class) and is NOT taken here"
+    "basis": "the spec names no asset class this map recognises; A1 requires an exact instrument or an unambiguous selection rule and this spec supplies neither"
    }
   },
   {
@@ -937,7 +937,7 @@
    "E_INSTRUMENT": {
     "value": null,
     "precedence": "SPEC_SILENT",
-    "basis": "no ruled instrument cell. The universe is a separate ruling (one per asset class) and is NOT taken here"
+    "basis": "the spec names no asset class this map recognises; A1 requires an exact instrument or an unambiguous selection rule and this spec supplies neither"
    }
   },
   {
@@ -999,9 +999,9 @@
     "basis": "Bollinger Bands, standard 20-period / 2-sigma"
    },
    "E_INSTRUMENT": {
-    "value": null,
-    "precedence": "SPEC_SILENT",
-    "basis": "no ruled instrument cell. The universe is a separate ruling (one per asset class) and is NOT taken here"
+    "value": "SLV",
+    "precedence": "A_PRIORI",
+    "basis": "the spec names an asset class (matched 'silver|precious metal'); SLV is the most liquid, longest-history plain-long US-listed proxy. AN ETF IS NOT THE ASSET \u2014 this is a claim about SLV. Not a Sharia clearance (0b is a separate gate)."
    }
   },
   {
@@ -1065,7 +1065,7 @@
    "E_INSTRUMENT": {
     "value": null,
     "precedence": "SPEC_SILENT",
-    "basis": "no ruled instrument cell. The universe is a separate ruling (one per asset class) and is NOT taken here"
+    "basis": "the spec names no asset class this map recognises; A1 requires an exact instrument or an unambiguous selection rule and this spec supplies neither"
    }
   },
   {
@@ -1112,7 +1112,7 @@
    "E_INSTRUMENT": {
     "value": null,
     "precedence": "SPEC_SILENT",
-    "basis": "no ruled instrument cell. The universe is a separate ruling (one per asset class) and is NOT taken here"
+    "basis": "the spec names no asset class this map recognises; A1 requires an exact instrument or an unambiguous selection rule and this spec supplies neither"
    }
   },
   {
@@ -1171,7 +1171,7 @@
    "E_INSTRUMENT": {
     "value": null,
     "precedence": "SPEC_SILENT",
-    "basis": "no ruled instrument cell. The universe is a separate ruling (one per asset class) and is NOT taken here"
+    "basis": "the spec names no asset class this map recognises; A1 requires an exact instrument or an unambiguous selection rule and this spec supplies neither"
    }
   },
   {
@@ -1228,9 +1228,9 @@
     "basis": "Moskowitz, Ooi & Pedersen (2012), 12-month lookback"
    },
    "E_INSTRUMENT": {
-    "value": null,
-    "precedence": "SPEC_SILENT",
-    "basis": "no ruled instrument cell. The universe is a separate ruling (one per asset class) and is NOT taken here"
+    "value": "TLT",
+    "precedence": "A_PRIORI",
+    "basis": "the spec names an asset class (matched 'treasur|govern(?:ment)? bond|\\x08bonds?\\x08'); TLT is the most liquid, longest-history plain-long US-listed proxy. AN ETF IS NOT THE ASSET \u2014 this is a claim about TLT. Not a Sharia clearance (0b is a separate gate)."
    }
   },
   {
@@ -1289,7 +1289,7 @@
    "E_INSTRUMENT": {
     "value": null,
     "precedence": "SPEC_SILENT",
-    "basis": "no ruled instrument cell. The universe is a separate ruling (one per asset class) and is NOT taken here"
+    "basis": "the spec names no asset class this map recognises; A1 requires an exact instrument or an unambiguous selection rule and this spec supplies neither"
    }
   },
   {
@@ -1348,7 +1348,7 @@
    "E_INSTRUMENT": {
     "value": null,
     "precedence": "SPEC_SILENT",
-    "basis": "no ruled instrument cell. The universe is a separate ruling (one per asset class) and is NOT taken here"
+    "basis": "the spec names no asset class this map recognises; A1 requires an exact instrument or an unambiguous selection rule and this spec supplies neither"
    }
   },
   {
@@ -1409,9 +1409,9 @@
     "basis": "Jegadeesh & Titman (1993). The one-month SKIP is part of the convention: omitting it tests a different effect"
    },
    "E_INSTRUMENT": {
-    "value": null,
-    "precedence": "SPEC_SILENT",
-    "basis": "no ruled instrument cell. The universe is a separate ruling (one per asset class) and is NOT taken here"
+    "value": "XLV",
+    "precedence": "A_PRIORI",
+    "basis": "the spec names an asset class (matched 'healthcare|health care|pharma'); XLV is the most liquid, longest-history plain-long US-listed proxy. AN ETF IS NOT THE ASSET \u2014 this is a claim about XLV. Not a Sharia clearance (0b is a separate gate)."
    }
   },
   {
@@ -1474,7 +1474,7 @@
    "E_INSTRUMENT": {
     "value": null,
     "precedence": "SPEC_SILENT",
-    "basis": "no ruled instrument cell. The universe is a separate ruling (one per asset class) and is NOT taken here"
+    "basis": "the spec names no asset class this map recognises; A1 requires an exact instrument or an unambiguous selection rule and this spec supplies neither"
    }
   },
   {
@@ -1537,7 +1537,7 @@
    "E_INSTRUMENT": {
     "value": null,
     "precedence": "SPEC_SILENT",
-    "basis": "no ruled instrument cell. The universe is a separate ruling (one per asset class) and is NOT taken here"
+    "basis": "the spec names no asset class this map recognises; A1 requires an exact instrument or an unambiguous selection rule and this spec supplies neither"
    }
   }
  ]

@@ -134,6 +134,67 @@ SPEC_VALUE = [
     (r"(\d+(?:\.\d+)?)\s*%", "pct_threshold"),
 ]
 
+#: **E_INSTRUMENT IS THE STRATEGY'S FIELD, NOT A GOVERNANCE RULING.** A1 of
+#: the checklist already requires it — *"Exact instrument(s), or an explicit,
+#: unambiguous selection rule. (Required field — nothing downstream can be
+#: assessed without this.)"* — so a missing instrument is a SPECIFICATION gap
+#: of exactly the same kind as a missing exit, and filling it is a
+#: specification act carrying an R1 basis. It is not escalated.
+#:
+#: R1 — BASIS: chosen a priori. For each asset class the most liquid,
+#: longest-history US-listed ETF that is a plain long holding of the class.
+#: Liquidity because a thin proxy measures the proxy's spread rather than the
+#: strategy; longest history because the test window is the binding
+#: constraint; plain-long because AMOS is long-only spot with
+#: PROHIBITED_INSTRUMENT_TYPES excluding leveraged and derivative wrappers.
+#:
+#: **AN ETF IS NOT THE ASSET.** "Indian equities via INDA" is a claim about
+#: INDA — its tracking, its fees, its currency exposure. Every run states the
+#: proxy rather than the class.
+#:
+#: **NOT A SHARIA CLEARANCE.** Checklist item 0b is a separate gate and none
+#: of these has been screened; naming a tradeable instrument is not asserting
+#: it is permissible.
+ASSET_CLASS_INSTRUMENT = {
+    # **WORD BOUNDARIES ARE LOAD-BEARING.** A first draft lost them in
+    # transcription and left bare `fx`, `value`, `growth` and `tips`, each of
+    # which matches inside ordinary prose ("valuation", "earnings growth")
+    # and would have assigned an instrument on a word the spec never meant.
+    r"india|nifty":                    "INDA",
+    r"healthcare|health care|pharma":      "XLV",
+    r"commodit":                           "DBC",
+    r"oil|crude|wti|brent":        "USO",
+    r"gold":                           "GLD",
+    r"silver|precious metal":              "SLV",
+    r"copper":                             "CPER",
+    r"treasur|govern(?:ment)? bond|bonds?": "TLT",
+    r"china|hang seng|csi":         "FXI",
+    r"japan|nikkei|topix":             "EWJ",
+    r"emerging market":                    "EEM",
+    r"europe|euro stoxx|dax|ftse": "VGK",
+    r"real estate|reit":               "VNQ",
+    r"infrastructur":                      "IGF",
+    r"utilit":                             "XLU",
+    r"financial|bank":                 "XLF",
+    r"technolog|semiconduct|nasdaq":       "QQQ",
+    r"consumer staple":                    "XLP",
+    r"small.?cap|russell 2000":            "IWM",
+    r"vix|volatility":                 "VXX",
+    r"dollar|fx|currenc":          "UUP",
+    r"inflation|tips|breakeven":       "TIP",
+    r"dividend":                       "VYM",
+    r"low.?vol":                           "USMV",
+    r"value":                          "VTV",
+    r"growth":                         "VUG",
+    r"energy sector":                      "XLE",
+    r"spy|s&p 500|us large.?cap":      "SPY",
+}
+
+#: Classes that are real and have NO plain-long listed proxy. Refused, not
+#: redirected — sending them to a default basket would test something else
+#: under this strategy's name.
+NO_PROXY = r"music|royalt|private equity|bdc|litigation|farmland|timber"
+
 PER_FAMILY = 3
 
 
@@ -153,6 +214,55 @@ def stated_values(strategy) -> dict:
         if m and field not in found:
             found[field] = m.group(0).strip()
     return found
+
+
+def family_is_ratio(strategy) -> bool:
+    """A ratio spec compares two assets rather than naming one to hold."""
+    return bool(re.search(r"ratio|/\s*gold|gold\s*/|relative price|"
+                          r"spread between", rule_text(strategy), re.I))
+
+
+def instrument_for(strategy) -> dict:
+    """A1's required field, specified rather than escalated.
+
+    Precedence, same as every other field: a ruled cell wins, then the asset
+    class the spec names, then SPEC SILENT.
+    """
+    ruled = str(strategy.instruments or "")
+    if ruled.strip().upper().startswith(("RESOLVED", "REVISED")):
+        return {"value": ruled[:200], "precedence": "SPEC",
+                "basis": "the strategy's own RULED instrument cell"}
+    text = rule_text(strategy)
+    # **A RATIO NAMES A RELATIONSHIP, NOT A TRADEABLE.** "Copper/gold ratio
+    # signals growth-vs-fear; rotate accordingly" needs BOTH legs to compute
+    # the signal AND a third thing to rotate INTO. Matching the first asset
+    # word and returning one ticker gave S049 "CPER", which is not a
+    # specification of S049 — it is a specification of something else.
+    if family_is_ratio(strategy):
+        return {"value": None, "precedence": "SPEC_SILENT",
+                "basis": ("a ratio strategy names a RELATIONSHIP between two "
+                          "assets and what to rotate into; the spec supplies "
+                          "neither leg as a tradeable nor the destination. "
+                          "A1 requires an exact instrument or an unambiguous "
+                          "selection rule and this supplies neither")}
+    if re.search(NO_PROXY, text, re.I):
+        return {"value": None, "precedence": "SPEC_SILENT",
+                "basis": ("the spec names an asset class with no plain-long "
+                          "listed proxy; redirecting it to a default would "
+                          "test a different strategy under this one's name")}
+    for pattern, ticker in ASSET_CLASS_INSTRUMENT.items():
+        if re.search(pattern, text, re.I):
+            return {"value": ticker, "precedence": "A_PRIORI",
+                    "basis": (f"the spec names an asset class (matched "
+                              f"{pattern!r}); {ticker} is the most liquid, "
+                              "longest-history plain-long US-listed proxy. "
+                              "AN ETF IS NOT THE ASSET — this is a claim "
+                              f"about {ticker}. Not a Sharia clearance (0b "
+                              "is a separate gate).")}
+    return {"value": None, "precedence": "SPEC_SILENT",
+            "basis": ("the spec names no asset class this map recognises; "
+                      "A1 requires an exact instrument or an unambiguous "
+                      "selection rule and this spec supplies neither")}
 
 
 def specify(strategy, family) -> dict:
@@ -216,10 +326,7 @@ def specify(strategy, family) -> dict:
             "a long/flat timing rule is decided against HOLDING; KC1 is a "
             "ratio and this is its denominator"),
         "E15_candidate_and_sweep": e15,
-        "E_INSTRUMENT": field(
-            None, "SPEC_SILENT",
-            "no ruled instrument cell. The universe is a separate ruling "
-            "(one per asset class) and is NOT taken here"),
+        "E_INSTRUMENT": instrument_for(strategy),
     }
 
 
@@ -284,8 +391,14 @@ def main() -> int:
     print(f"  E9 from an E15a convention      : "
           f"{len(sample) - from_spec - silent}")
     print(f"  E9 SPEC SILENT                  : {silent}")
-    print("\n  EVERY ONE carries E_INSTRUMENT = SPEC SILENT: the universe is "
-          "a separate ruling and is not taken here.")
+    inst = {}
+    for x in sample:
+        k = x["E_INSTRUMENT"]["precedence"]
+        inst[k] = inst.get(k, 0) + 1
+    print("")
+    print("  E_INSTRUMENT by precedence: " + str(inst))
+    print("  A1 makes this the STRATEGY's field, not a ruling;")
+    print("  specified here with an R1 basis, not escalated.")
     return 0
 
 
