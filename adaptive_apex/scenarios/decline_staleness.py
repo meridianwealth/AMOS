@@ -509,6 +509,35 @@ def surface() -> tuple:
 #:     the build. C1/C4 must be re-scored against a cross-asset estimator
 #:     when one exists; today's build does not move their verdict and this
 #:     entry records that rather than implying progress.
+#: **26th re-verification, 2026-08-24 — the CROSS-ASSET regime estimator.**
+#: `runtime/cross_asset_regime.py`.
+#: Harvest: **NIL, and the gap is now ONE WIRE.**
+#:
+#:   * **THE STATE C1 NEEDS IS NOW EMITTABLE.** `c1_1_oracle` requires
+#:     `regime_declared == "HIGH_VOLATILITY_DISLOCATION"`. Addendum 86 found
+#:     the single-asset model may not emit it by R-VOC-4; this model may, and
+#:     does. Out of sample it fires on 54 of 2,618 days, and every episode is
+#:     a nameable event — Brexit, Volmageddon, Q4-2018, COVID, the 2021
+#:     squeeze, the 2024 yen-carry unwind, the 2025 tariff shock.
+#:   * **`PipelineResult` ALREADY CARRIES THE FIELD.** `regime_declared`,
+#:     `regime_confidence`, `regime_distribution`, `regime_previous`,
+#:     `regime_window_bars` and `regime_live_eligible` are all declared on the
+#:     result type.
+#:   * **AND NOTHING POPULATES ANY OF THEM.** `runtime/pipeline.py` never
+#:     writes a regime field, so `c1_1_oracle` reads `None` on every
+#:     evaluation and the scenario is still not scoreable.
+#:
+#: **The gap has now been narrowed three times and named exactly once each
+#: time**, which is the useful part of this entry: it began as *"Apex declares
+#: no market regime"* (false since 2026-08-13), became *"Apex has no
+#: cross-asset regime model"* (addendum 86, true then), and is now *"the
+#: pipeline does not write the regime fields its own result type declares."*
+#: That is a wiring task with a known start and end, not a modelling one.
+#:
+#: **NOT DONE HERE, DELIBERATELY.** Writing regime onto every pipeline
+#: evaluation changes what every other scenario sees, so it carries a
+#: re-score of the whole register and belongs in its own act — R3: re-scoring
+#: gates the stage, not the build.
 VERIFIED_ON = "2026-08-24"
 VERIFIED_SURFACE = (
     #: ═══════ `data_vendors/` ENTERS THE SURFACE, 2026-08-21 ═══════
@@ -599,6 +628,7 @@ VERIFIED_SURFACE = (
     "runtime/config_resolution.py",
     "runtime/corporate_actions.py",
     "runtime/cost_divergence.py",
+    "runtime/cross_asset_regime.py",   # arrived 2026-08-24, harvest NIL
     "runtime/cross_class.py",
     "runtime/cross_sectional.py",
     "runtime/data_integrity.py",
