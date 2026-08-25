@@ -58,7 +58,7 @@
    "conviction": 1.0,
    "conviction_raw": 0.552,
    "outcome": "NOT_TESTED",
-   "reason": "cross-sectional momentum needs a cross-section; the spec's universe resolves to 1 instrument(s)",
+   "reason": "universe ('XLV',) unusable for xs_momentum",
    "note": "",
    "known_at_registration": false
   },
@@ -217,9 +217,9 @@
    "test_rank": 22,
    "conviction": 0.93,
    "conviction_raw": 0.412,
-   "outcome": "NOT_TESTED",
-   "reason": "RETRACTED 2026-08-25: run by scripts/backtest_all_runnable.py, whose family mapping collapsed distinct specs onto one rule and one universe. 74 strategies produced 19 DISTINCT KC1 values; 63 shared a result with another. S198 (ROC momentum), S211 (SPY 200dma) and S168 (20-day high) all ran as one 252-bar ts_momentum rule. This is MAF05s defect at scale - a strategy tested as something else is not a weak result, it is not a result - so these are NOT_TESTED, not kills.",
-   "note": "",
+   "outcome": "KILL",
+   "reason": "",
+   "note": "KC1 0.211x family=stretch_reversion universe=EFA/GSG/IEF/SPY/VNQ SPA p=1.0000 kc4=False. IDENTICAL TEST shared with 2 other specification(s): S258 S231 S250 \u2014 same family and same universe, so one computation. Recorded on each, and they are ONE strategy for coverage purposes.",
    "known_at_registration": false
   },
   {
@@ -227,9 +227,9 @@
    "test_rank": 23,
    "conviction": 0.92,
    "conviction_raw": 0.527,
-   "outcome": "NOT_TESTED",
-   "reason": "RETRACTED 2026-08-25: run by scripts/backtest_all_runnable.py, whose family mapping collapsed distinct specs onto one rule and one universe. 74 strategies produced 19 DISTINCT KC1 values; 63 shared a result with another. S198 (ROC momentum), S211 (SPY 200dma) and S168 (20-day high) all ran as one 252-bar ts_momentum rule. This is MAF05s defect at scale - a strategy tested as something else is not a weak result, it is not a result - so these are NOT_TESTED, not kills.",
-   "note": "",
+   "outcome": "KILL",
+   "reason": "",
+   "note": "KC1 -0.19x family=breakout universe=INDA SPA p=1.0000 kc4=False. ",
    "known_at_registration": false
   },
   {
@@ -257,9 +257,9 @@
    "test_rank": 26,
    "conviction": 0.91,
    "conviction_raw": 0.468,
-   "outcome": "NOT_TESTED",
-   "reason": "RETRACTED 2026-08-25: run by scripts/backtest_all_runnable.py, whose family mapping collapsed distinct specs onto one rule and one universe. 74 strategies produced 19 DISTINCT KC1 values; 63 shared a result with another. S198 (ROC momentum), S211 (SPY 200dma) and S168 (20-day high) all ran as one 252-bar ts_momentum rule. This is MAF05s defect at scale - a strategy tested as something else is not a weak result, it is not a result - so these are NOT_TESTED, not kills.",
-   "note": "",
+   "outcome": "KILL",
+   "reason": "",
+   "note": "KC1 1.718x family=ma_cross universe=EFA/GSG/IEF/SPY/VNQ SPA p=1.0000 kc4=False. IDENTICAL TEST shared with 4 other specification(s): MAF01 S155 S172 S242 S171 \u2014 same family and same universe, so one computation. Recorded on each, and they are ONE strategy for coverage purposes.",
    "known_at_registration": false
   },
   {
@@ -278,7 +278,7 @@
    "conviction": 0.9,
    "conviction_raw": 0.626,
    "outcome": "NOT_TESTED",
-   "reason": "cross-sectional momentum needs a cross-section; the spec's universe resolves to 1 instrument(s)",
+   "reason": "universe ('VXX',) unusable for xs_momentum",
    "note": "",
    "known_at_registration": false
   },
@@ -287,9 +287,9 @@
    "test_rank": 29,
    "conviction": 0.9,
    "conviction_raw": 0.406,
-   "outcome": "NOT_TESTED",
-   "reason": "RETRACTED 2026-08-25: run by scripts/backtest_all_runnable.py, whose family mapping collapsed distinct specs onto one rule and one universe. 74 strategies produced 19 DISTINCT KC1 values; 63 shared a result with another. S198 (ROC momentum), S211 (SPY 200dma) and S168 (20-day high) all ran as one 252-bar ts_momentum rule. This is MAF05s defect at scale - a strategy tested as something else is not a weak result, it is not a result - so these are NOT_TESTED, not kills.",
-   "note": "",
+   "outcome": "KILL",
+   "reason": "",
+   "note": "KC1 0.117x family=rsi_reversion universe=EFA/GSG/IEF/SPY/VNQ SPA p=1.0000 kc4=False. ",
    "known_at_registration": false
   },
   {
@@ -357,9 +357,9 @@
    "test_rank": 36,
    "conviction": 0.88,
    "conviction_raw": 0.48,
-   "outcome": "NOT_TESTED",
-   "reason": "RETRACTED 2026-08-25: run by scripts/backtest_all_runnable.py, whose family mapping collapsed distinct specs onto one rule and one universe. 74 strategies produced 19 DISTINCT KC1 values; 63 shared a result with another. S198 (ROC momentum), S211 (SPY 200dma) and S168 (20-day high) all ran as one 252-bar ts_momentum rule. This is MAF05s defect at scale - a strategy tested as something else is not a weak result, it is not a result - so these are NOT_TESTED, not kills.",
-   "note": "",
+   "outcome": "KILL",
+   "reason": "",
+   "note": "KC1 0.796x family=breakout universe=EFA/GSG/IEF/SPY/VNQ SPA p=1.0000 kc4=False. IDENTICAL TEST shared with 4 other specification(s): S143 S148 S127 S192 S206 \u2014 same family and same universe, so one computation. Recorded on each, and they are ONE strategy for coverage purposes.",
    "known_at_registration": false
   },
   {
@@ -398,7 +398,7 @@
    "conviction": 0.85,
    "conviction_raw": 0.474,
    "outcome": "NOT_TESTED",
-   "reason": "cross-sectional momentum needs a cross-section; the spec's universe resolves to 1 instrument(s)",
+   "reason": "universe ('SPY',) unusable for xs_momentum",
    "note": "",
    "known_at_registration": false
   },
@@ -438,7 +438,7 @@
    "conviction": 0.83,
    "conviction_raw": 0.57,
    "outcome": "NOT_TESTED",
-   "reason": "cross-sectional momentum needs a cross-section; the spec's universe resolves to 1 instrument(s)",
+   "reason": "universe ('XLP',) unusable for xs_momentum",
    "note": "",
    "known_at_registration": false
   },
@@ -497,9 +497,9 @@
    "test_rank": 50,
    "conviction": 0.81,
    "conviction_raw": 0.452,
-   "outcome": "NOT_TESTED",
-   "reason": "RETRACTED 2026-08-25: run by scripts/backtest_all_runnable.py, whose family mapping collapsed distinct specs onto one rule and one universe. 74 strategies produced 19 DISTINCT KC1 values; 63 shared a result with another. S198 (ROC momentum), S211 (SPY 200dma) and S168 (20-day high) all ran as one 252-bar ts_momentum rule. This is MAF05s defect at scale - a strategy tested as something else is not a weak result, it is not a result - so these are NOT_TESTED, not kills.",
-   "note": "",
+   "outcome": "KILL",
+   "reason": "",
+   "note": "KC1 1.341x family=vol_target universe=EFA/GSG/IEF/SPY/VNQ SPA p=1.0000 kc4=False. ",
    "known_at_registration": false
   },
   {
@@ -517,9 +517,9 @@
    "test_rank": 52,
    "conviction": 0.8,
    "conviction_raw": 0.378,
-   "outcome": "NOT_TESTED",
-   "reason": "RETRACTED 2026-08-25: run by scripts/backtest_all_runnable.py, whose family mapping collapsed distinct specs onto one rule and one universe. 74 strategies produced 19 DISTINCT KC1 values; 63 shared a result with another. S198 (ROC momentum), S211 (SPY 200dma) and S168 (20-day high) all ran as one 252-bar ts_momentum rule. This is MAF05s defect at scale - a strategy tested as something else is not a weak result, it is not a result - so these are NOT_TESTED, not kills.",
-   "note": "",
+   "outcome": "KILL",
+   "reason": "",
+   "note": "KC1 0.211x family=stretch_reversion universe=EFA/GSG/IEF/SPY/VNQ SPA p=1.0000 kc4=False. IDENTICAL TEST shared with 2 other specification(s): S258 S231 S250 \u2014 same family and same universe, so one computation. Recorded on each, and they are ONE strategy for coverage purposes.",
    "known_at_registration": false
   },
   {
@@ -537,9 +537,9 @@
    "test_rank": 54,
    "conviction": 0.79,
    "conviction_raw": 0.449,
-   "outcome": "NOT_TESTED",
-   "reason": "RETRACTED 2026-08-25: run by scripts/backtest_all_runnable.py, whose family mapping collapsed distinct specs onto one rule and one universe. 74 strategies produced 19 DISTINCT KC1 values; 63 shared a result with another. S198 (ROC momentum), S211 (SPY 200dma) and S168 (20-day high) all ran as one 252-bar ts_momentum rule. This is MAF05s defect at scale - a strategy tested as something else is not a weak result, it is not a result - so these are NOT_TESTED, not kills.",
-   "note": "",
+   "outcome": "KILL",
+   "reason": "",
+   "note": "KC1 1.443x family=ts_momentum universe=EFA/GSG/IEF/SPY/VNQ SPA p=1.0000 kc4=False. IDENTICAL TEST shared with 9 other specification(s): S198 S168 S156 S227 S204 S188 S144 S236 S232 S090 \u2014 same family and same universe, so one computation. Recorded on each, and they are ONE strategy for coverage purposes.",
    "known_at_registration": false
   },
   {
@@ -577,9 +577,9 @@
    "test_rank": 58,
    "conviction": 0.77,
    "conviction_raw": 0.376,
-   "outcome": "NOT_TESTED",
-   "reason": "RETRACTED 2026-08-25: run by scripts/backtest_all_runnable.py, whose family mapping collapsed distinct specs onto one rule and one universe. 74 strategies produced 19 DISTINCT KC1 values; 63 shared a result with another. S198 (ROC momentum), S211 (SPY 200dma) and S168 (20-day high) all ran as one 252-bar ts_momentum rule. This is MAF05s defect at scale - a strategy tested as something else is not a weak result, it is not a result - so these are NOT_TESTED, not kills.",
-   "note": "",
+   "outcome": "KILL",
+   "reason": "",
+   "note": "KC1 0.211x family=stretch_reversion universe=EFA/GSG/IEF/SPY/VNQ SPA p=1.0000 kc4=False. IDENTICAL TEST shared with 2 other specification(s): S258 S231 S250 \u2014 same family and same universe, so one computation. Recorded on each, and they are ONE strategy for coverage purposes.",
    "known_at_registration": false
   },
   {
@@ -597,9 +597,9 @@
    "test_rank": 60,
    "conviction": 0.76,
    "conviction_raw": 0.448,
-   "outcome": "NOT_TESTED",
-   "reason": "RETRACTED 2026-08-25: run by scripts/backtest_all_runnable.py, whose family mapping collapsed distinct specs onto one rule and one universe. 74 strategies produced 19 DISTINCT KC1 values; 63 shared a result with another. S198 (ROC momentum), S211 (SPY 200dma) and S168 (20-day high) all ran as one 252-bar ts_momentum rule. This is MAF05s defect at scale - a strategy tested as something else is not a weak result, it is not a result - so these are NOT_TESTED, not kills.",
-   "note": "",
+   "outcome": "KILL",
+   "reason": "",
+   "note": "KC1 1.718x family=ma_cross universe=EFA/GSG/IEF/SPY/VNQ SPA p=1.0000 kc4=False. IDENTICAL TEST shared with 4 other specification(s): MAF01 S155 S172 S242 S171 \u2014 same family and same universe, so one computation. Recorded on each, and they are ONE strategy for coverage purposes.",
    "known_at_registration": false
   },
   {
@@ -617,9 +617,9 @@
    "test_rank": 62,
    "conviction": 0.76,
    "conviction_raw": 0.448,
-   "outcome": "NOT_TESTED",
-   "reason": "RETRACTED 2026-08-25: run by scripts/backtest_all_runnable.py, whose family mapping collapsed distinct specs onto one rule and one universe. 74 strategies produced 19 DISTINCT KC1 values; 63 shared a result with another. S198 (ROC momentum), S211 (SPY 200dma) and S168 (20-day high) all ran as one 252-bar ts_momentum rule. This is MAF05s defect at scale - a strategy tested as something else is not a weak result, it is not a result - so these are NOT_TESTED, not kills.",
-   "note": "",
+   "outcome": "KILL",
+   "reason": "",
+   "note": "KC1 0.916x family=ts_momentum universe=SPY SPA p=1.0000 kc4=False. IDENTICAL TEST shared with 1 other specification(s): S211 S006 \u2014 same family and same universe, so one computation. Recorded on each, and they are ONE strategy for coverage purposes.",
    "known_at_registration": false
   },
   {
@@ -637,9 +637,9 @@
    "test_rank": 64,
    "conviction": 0.74,
    "conviction_raw": 0.429,
-   "outcome": "NOT_TESTED",
-   "reason": "RETRACTED 2026-08-25: run by scripts/backtest_all_runnable.py, whose family mapping collapsed distinct specs onto one rule and one universe. 74 strategies produced 19 DISTINCT KC1 values; 63 shared a result with another. S198 (ROC momentum), S211 (SPY 200dma) and S168 (20-day high) all ran as one 252-bar ts_momentum rule. This is MAF05s defect at scale - a strategy tested as something else is not a weak result, it is not a result - so these are NOT_TESTED, not kills.",
-   "note": "",
+   "outcome": "KILL",
+   "reason": "",
+   "note": "KC1 -0.009x family=seasonality universe=SPY SPA p=1.0000 kc4=False. IDENTICAL TEST shared with 1 other specification(s): S031 S095 \u2014 same family and same universe, so one computation. Recorded on each, and they are ONE strategy for coverage purposes.",
    "known_at_registration": false
   },
   {
@@ -647,9 +647,9 @@
    "test_rank": 65,
    "conviction": 0.73,
    "conviction_raw": 0.444,
-   "outcome": "NOT_TESTED",
-   "reason": "RETRACTED 2026-08-25: run by scripts/backtest_all_runnable.py, whose family mapping collapsed distinct specs onto one rule and one universe. 74 strategies produced 19 DISTINCT KC1 values; 63 shared a result with another. S198 (ROC momentum), S211 (SPY 200dma) and S168 (20-day high) all ran as one 252-bar ts_momentum rule. This is MAF05s defect at scale - a strategy tested as something else is not a weak result, it is not a result - so these are NOT_TESTED, not kills.",
-   "note": "",
+   "outcome": "KILL",
+   "reason": "",
+   "note": "KC1 1.957x family=xs_momentum universe=EFA/GSG/IEF/SPY/VNQ SPA p=0.2878 kc4=False. IDENTICAL TEST shared with 2 other specification(s): S212 S167 S157 \u2014 same family and same universe, so one computation. Recorded on each, and they are ONE strategy for coverage purposes.",
    "known_at_registration": false
   },
   {
@@ -657,9 +657,9 @@
    "test_rank": 66,
    "conviction": 0.73,
    "conviction_raw": 0.447,
-   "outcome": "NOT_TESTED",
-   "reason": "RETRACTED 2026-08-25: run by scripts/backtest_all_runnable.py, whose family mapping collapsed distinct specs onto one rule and one universe. 74 strategies produced 19 DISTINCT KC1 values; 63 shared a result with another. S198 (ROC momentum), S211 (SPY 200dma) and S168 (20-day high) all ran as one 252-bar ts_momentum rule. This is MAF05s defect at scale - a strategy tested as something else is not a weak result, it is not a result - so these are NOT_TESTED, not kills.",
-   "note": "",
+   "outcome": "KILL",
+   "reason": "",
+   "note": "KC1 0.75x family=ts_momentum universe=QQQ SPA p=1.0000 kc4=False. ",
    "known_at_registration": false
   },
   {
@@ -698,7 +698,7 @@
    "conviction": 0.72,
    "conviction_raw": 0.532,
    "outcome": "NOT_TESTED",
-   "reason": "RETRACTED 2026-08-25: run by scripts/backtest_all_runnable.py, whose family mapping collapsed distinct specs onto one rule and one universe. 74 strategies produced 19 DISTINCT KC1 values; 63 shared a result with another. S198 (ROC momentum), S211 (SPY 200dma) and S168 (20-day high) all ran as one 252-bar ts_momentum rule. This is MAF05s defect at scale - a strategy tested as something else is not a weak result, it is not a result - so these are NOT_TESTED, not kills.",
+   "reason": "universe ('SPY',) unusable for xs_momentum",
    "note": "",
    "known_at_registration": false
   },
@@ -737,9 +737,9 @@
    "test_rank": 74,
    "conviction": 0.7,
    "conviction_raw": 0.345,
-   "outcome": "NOT_TESTED",
-   "reason": "RETRACTED 2026-08-25: run by scripts/backtest_all_runnable.py, whose family mapping collapsed distinct specs onto one rule and one universe. 74 strategies produced 19 DISTINCT KC1 values; 63 shared a result with another. S198 (ROC momentum), S211 (SPY 200dma) and S168 (20-day high) all ran as one 252-bar ts_momentum rule. This is MAF05s defect at scale - a strategy tested as something else is not a weak result, it is not a result - so these are NOT_TESTED, not kills.",
-   "note": "",
+   "outcome": "KILL",
+   "reason": "",
+   "note": "KC1 0.796x family=breakout universe=EFA/GSG/IEF/SPY/VNQ SPA p=1.0000 kc4=False. IDENTICAL TEST shared with 4 other specification(s): S143 S148 S127 S192 S206 \u2014 same family and same universe, so one computation. Recorded on each, and they are ONE strategy for coverage purposes.",
    "known_at_registration": false
   },
   {
@@ -747,9 +747,9 @@
    "test_rank": 75,
    "conviction": 0.7,
    "conviction_raw": 0.441,
-   "outcome": "NOT_TESTED",
-   "reason": "RETRACTED 2026-08-25: run by scripts/backtest_all_runnable.py, whose family mapping collapsed distinct specs onto one rule and one universe. 74 strategies produced 19 DISTINCT KC1 values; 63 shared a result with another. S198 (ROC momentum), S211 (SPY 200dma) and S168 (20-day high) all ran as one 252-bar ts_momentum rule. This is MAF05s defect at scale - a strategy tested as something else is not a weak result, it is not a result - so these are NOT_TESTED, not kills.",
-   "note": "",
+   "outcome": "KILL",
+   "reason": "",
+   "note": "KC1 1.443x family=ts_momentum universe=EFA/GSG/IEF/SPY/VNQ SPA p=1.0000 kc4=False. IDENTICAL TEST shared with 9 other specification(s): S198 S168 S156 S227 S204 S188 S144 S236 S232 S090 \u2014 same family and same universe, so one computation. Recorded on each, and they are ONE strategy for coverage purposes.",
    "known_at_registration": false
   },
   {
@@ -797,9 +797,9 @@
    "test_rank": 80,
    "conviction": 0.67,
    "conviction_raw": 0.437,
-   "outcome": "NOT_TESTED",
-   "reason": "RETRACTED 2026-08-25: run by scripts/backtest_all_runnable.py, whose family mapping collapsed distinct specs onto one rule and one universe. 74 strategies produced 19 DISTINCT KC1 values; 63 shared a result with another. S198 (ROC momentum), S211 (SPY 200dma) and S168 (20-day high) all ran as one 252-bar ts_momentum rule. This is MAF05s defect at scale - a strategy tested as something else is not a weak result, it is not a result - so these are NOT_TESTED, not kills.",
-   "note": "",
+   "outcome": "KILL",
+   "reason": "",
+   "note": "KC1 0.796x family=breakout universe=EFA/GSG/IEF/SPY/VNQ SPA p=1.0000 kc4=False. IDENTICAL TEST shared with 4 other specification(s): S143 S148 S127 S192 S206 \u2014 same family and same universe, so one computation. Recorded on each, and they are ONE strategy for coverage purposes.",
    "known_at_registration": false
   },
   {
@@ -828,7 +828,7 @@
    "conviction": 0.67,
    "conviction_raw": 0.506,
    "outcome": "NOT_TESTED",
-   "reason": "RETRACTED 2026-08-25: run by scripts/backtest_all_runnable.py, whose family mapping collapsed distinct specs onto one rule and one universe. 74 strategies produced 19 DISTINCT KC1 values; 63 shared a result with another. S198 (ROC momentum), S211 (SPY 200dma) and S168 (20-day high) all ran as one 252-bar ts_momentum rule. This is MAF05s defect at scale - a strategy tested as something else is not a weak result, it is not a result - so these are NOT_TESTED, not kills.",
+   "reason": "universe ('SPY',) unusable for xs_momentum",
    "note": "",
    "known_at_registration": false
   },
@@ -847,9 +847,9 @@
    "test_rank": 85,
    "conviction": 0.65,
    "conviction_raw": 0.434,
-   "outcome": "NOT_TESTED",
-   "reason": "RETRACTED 2026-08-25: run by scripts/backtest_all_runnable.py, whose family mapping collapsed distinct specs onto one rule and one universe. 74 strategies produced 19 DISTINCT KC1 values; 63 shared a result with another. S198 (ROC momentum), S211 (SPY 200dma) and S168 (20-day high) all ran as one 252-bar ts_momentum rule. This is MAF05s defect at scale - a strategy tested as something else is not a weak result, it is not a result - so these are NOT_TESTED, not kills.",
-   "note": "",
+   "outcome": "KILL",
+   "reason": "",
+   "note": "KC1 1.957x family=xs_momentum universe=EFA/GSG/IEF/SPY/VNQ SPA p=0.2878 kc4=False. IDENTICAL TEST shared with 2 other specification(s): S212 S167 S157 \u2014 same family and same universe, so one computation. Recorded on each, and they are ONE strategy for coverage purposes.",
    "known_at_registration": false
   },
   {
@@ -858,7 +858,7 @@
    "conviction": 0.64,
    "conviction_raw": 0.419,
    "outcome": "NOT_TESTED",
-   "reason": "cross-sectional momentum needs a cross-section; the spec's universe resolves to 1 instrument(s)",
+   "reason": "universe ('SPY',) unusable for xs_momentum",
    "note": "",
    "known_at_registration": false
   },
@@ -867,9 +867,9 @@
    "test_rank": 87,
    "conviction": 0.63,
    "conviction_raw": 0.321,
-   "outcome": "NOT_TESTED",
-   "reason": "RETRACTED 2026-08-25: run by scripts/backtest_all_runnable.py, whose family mapping collapsed distinct specs onto one rule and one universe. 74 strategies produced 19 DISTINCT KC1 values; 63 shared a result with another. S198 (ROC momentum), S211 (SPY 200dma) and S168 (20-day high) all ran as one 252-bar ts_momentum rule. This is MAF05s defect at scale - a strategy tested as something else is not a weak result, it is not a result - so these are NOT_TESTED, not kills.",
-   "note": "",
+   "outcome": "KILL",
+   "reason": "",
+   "note": "KC1 -0.0x family=rsi_reversion universe=BTC-USD SPA p=1.0000 kc4=False. IDENTICAL TEST shared with 1 other specification(s): S055 S199 \u2014 same family and same universe, so one computation. Recorded on each, and they are ONE strategy for coverage purposes.",
    "known_at_registration": false
   },
   {
@@ -897,9 +897,9 @@
    "test_rank": 90,
    "conviction": 0.62,
    "conviction_raw": 0.431,
-   "outcome": "NOT_TESTED",
-   "reason": "RETRACTED 2026-08-25: run by scripts/backtest_all_runnable.py, whose family mapping collapsed distinct specs onto one rule and one universe. 74 strategies produced 19 DISTINCT KC1 values; 63 shared a result with another. S198 (ROC momentum), S211 (SPY 200dma) and S168 (20-day high) all ran as one 252-bar ts_momentum rule. This is MAF05s defect at scale - a strategy tested as something else is not a weak result, it is not a result - so these are NOT_TESTED, not kills.",
-   "note": "",
+   "outcome": "KILL",
+   "reason": "",
+   "note": "KC1 0.916x family=ts_momentum universe=SPY SPA p=1.0000 kc4=False. IDENTICAL TEST shared with 1 other specification(s): S211 S006 \u2014 same family and same universe, so one computation. Recorded on each, and they are ONE strategy for coverage purposes.",
    "known_at_registration": false
   },
   {
@@ -907,9 +907,9 @@
    "test_rank": 91,
    "conviction": 0.62,
    "conviction_raw": 0.433,
-   "outcome": "NOT_TESTED",
-   "reason": "RETRACTED 2026-08-25: run by scripts/backtest_all_runnable.py, whose family mapping collapsed distinct specs onto one rule and one universe. 74 strategies produced 19 DISTINCT KC1 values; 63 shared a result with another. S198 (ROC momentum), S211 (SPY 200dma) and S168 (20-day high) all ran as one 252-bar ts_momentum rule. This is MAF05s defect at scale - a strategy tested as something else is not a weak result, it is not a result - so these are NOT_TESTED, not kills.",
-   "note": "",
+   "outcome": "KILL",
+   "reason": "",
+   "note": "KC1 1.443x family=ts_momentum universe=EFA/GSG/IEF/SPY/VNQ SPA p=1.0000 kc4=False. IDENTICAL TEST shared with 9 other specification(s): S198 S168 S156 S227 S204 S188 S144 S236 S232 S090 \u2014 same family and same universe, so one computation. Recorded on each, and they are ONE strategy for coverage purposes.",
    "known_at_registration": false
   },
   {
@@ -967,9 +967,9 @@
    "test_rank": 97,
    "conviction": 0.6,
    "conviction_raw": 0.316,
-   "outcome": "NOT_TESTED",
-   "reason": "RETRACTED 2026-08-25: run by scripts/backtest_all_runnable.py, whose family mapping collapsed distinct specs onto one rule and one universe. 74 strategies produced 19 DISTINCT KC1 values; 63 shared a result with another. S198 (ROC momentum), S211 (SPY 200dma) and S168 (20-day high) all ran as one 252-bar ts_momentum rule. This is MAF05s defect at scale - a strategy tested as something else is not a weak result, it is not a result - so these are NOT_TESTED, not kills.",
-   "note": "",
+   "outcome": "KILL",
+   "reason": "",
+   "note": "KC1 -0.063x family=stretch_reversion universe=SLV SPA p=1.0000 kc4=False. ",
    "known_at_registration": false
   },
   {
@@ -977,9 +977,9 @@
    "test_rank": 98,
    "conviction": 0.6,
    "conviction_raw": 0.43,
-   "outcome": "NOT_TESTED",
-   "reason": "RETRACTED 2026-08-25: run by scripts/backtest_all_runnable.py, whose family mapping collapsed distinct specs onto one rule and one universe. 74 strategies produced 19 DISTINCT KC1 values; 63 shared a result with another. S198 (ROC momentum), S211 (SPY 200dma) and S168 (20-day high) all ran as one 252-bar ts_momentum rule. This is MAF05s defect at scale - a strategy tested as something else is not a weak result, it is not a result - so these are NOT_TESTED, not kills.",
-   "note": "",
+   "outcome": "KILL",
+   "reason": "",
+   "note": "KC1 1.443x family=ts_momentum universe=EFA/GSG/IEF/SPY/VNQ SPA p=1.0000 kc4=False. IDENTICAL TEST shared with 9 other specification(s): S198 S168 S156 S227 S204 S188 S144 S236 S232 S090 \u2014 same family and same universe, so one computation. Recorded on each, and they are ONE strategy for coverage purposes.",
    "known_at_registration": false
   },
   {
@@ -1007,9 +1007,9 @@
    "test_rank": 101,
    "conviction": 0.58,
    "conviction_raw": 0.427,
-   "outcome": "NOT_TESTED",
-   "reason": "RETRACTED 2026-08-25: run by scripts/backtest_all_runnable.py, whose family mapping collapsed distinct specs onto one rule and one universe. 74 strategies produced 19 DISTINCT KC1 values; 63 shared a result with another. S198 (ROC momentum), S211 (SPY 200dma) and S168 (20-day high) all ran as one 252-bar ts_momentum rule. This is MAF05s defect at scale - a strategy tested as something else is not a weak result, it is not a result - so these are NOT_TESTED, not kills.",
-   "note": "",
+   "outcome": "KILL",
+   "reason": "",
+   "note": "KC1 1.718x family=ma_cross universe=EFA/GSG/IEF/SPY/VNQ SPA p=1.0000 kc4=False. IDENTICAL TEST shared with 4 other specification(s): MAF01 S155 S172 S242 S171 \u2014 same family and same universe, so one computation. Recorded on each, and they are ONE strategy for coverage purposes.",
    "known_at_registration": false
   },
   {
@@ -1067,9 +1067,9 @@
    "test_rank": 107,
    "conviction": 0.56,
    "conviction_raw": 0.45,
-   "outcome": "NOT_TESTED",
-   "reason": "RETRACTED 2026-08-25: run by scripts/backtest_all_runnable.py, whose family mapping collapsed distinct specs onto one rule and one universe. 74 strategies produced 19 DISTINCT KC1 values; 63 shared a result with another. S198 (ROC momentum), S211 (SPY 200dma) and S168 (20-day high) all ran as one 252-bar ts_momentum rule. This is MAF05s defect at scale - a strategy tested as something else is not a weak result, it is not a result - so these are NOT_TESTED, not kills.",
-   "note": "",
+   "outcome": "KILL",
+   "reason": "",
+   "note": "KC1 1.443x family=ts_momentum universe=EFA/GSG/IEF/SPY/VNQ SPA p=1.0000 kc4=False. IDENTICAL TEST shared with 9 other specification(s): S198 S168 S156 S227 S204 S188 S144 S236 S232 S090 \u2014 same family and same universe, so one computation. Recorded on each, and they are ONE strategy for coverage purposes.",
    "known_at_registration": false
   },
   {
@@ -1097,9 +1097,9 @@
    "test_rank": 110,
    "conviction": 0.54,
    "conviction_raw": 0.414,
-   "outcome": "NOT_TESTED",
-   "reason": "RETRACTED 2026-08-25: run by scripts/backtest_all_runnable.py, whose family mapping collapsed distinct specs onto one rule and one universe. 74 strategies produced 19 DISTINCT KC1 values; 63 shared a result with another. S198 (ROC momentum), S211 (SPY 200dma) and S168 (20-day high) all ran as one 252-bar ts_momentum rule. This is MAF05s defect at scale - a strategy tested as something else is not a weak result, it is not a result - so these are NOT_TESTED, not kills.",
-   "note": "",
+   "outcome": "KILL",
+   "reason": "",
+   "note": "KC1 2.46x family=ts_momentum universe=DBC SPA p=0.2712 kc4=False. IDENTICAL TEST shared with 2 other specification(s): S220 S044 S033 \u2014 same family and same universe, so one computation. Recorded on each, and they are ONE strategy for coverage purposes.",
    "known_at_registration": false
   },
   {
@@ -1107,9 +1107,9 @@
    "test_rank": 111,
    "conviction": 0.53,
    "conviction_raw": 0.376,
-   "outcome": "NOT_TESTED",
-   "reason": "RETRACTED 2026-08-25: run by scripts/backtest_all_runnable.py, whose family mapping collapsed distinct specs onto one rule and one universe. 74 strategies produced 19 DISTINCT KC1 values; 63 shared a result with another. S198 (ROC momentum), S211 (SPY 200dma) and S168 (20-day high) all ran as one 252-bar ts_momentum rule. This is MAF05s defect at scale - a strategy tested as something else is not a weak result, it is not a result - so these are NOT_TESTED, not kills.",
-   "note": "",
+   "outcome": "KILL",
+   "reason": "",
+   "note": "KC1 2.46x family=ts_momentum universe=DBC SPA p=0.2712 kc4=False. IDENTICAL TEST shared with 2 other specification(s): S220 S044 S033 \u2014 same family and same universe, so one computation. Recorded on each, and they are ONE strategy for coverage purposes.",
    "known_at_registration": false
   },
   {
@@ -1157,9 +1157,9 @@
    "test_rank": 116,
    "conviction": 0.52,
    "conviction_raw": 0.41,
-   "outcome": "NOT_TESTED",
-   "reason": "RETRACTED 2026-08-25: run by scripts/backtest_all_runnable.py, whose family mapping collapsed distinct specs onto one rule and one universe. 74 strategies produced 19 DISTINCT KC1 values; 63 shared a result with another. S198 (ROC momentum), S211 (SPY 200dma) and S168 (20-day high) all ran as one 252-bar ts_momentum rule. This is MAF05s defect at scale - a strategy tested as something else is not a weak result, it is not a result - so these are NOT_TESTED, not kills.",
-   "note": "",
+   "outcome": "KILL",
+   "reason": "",
+   "note": "KC1 1.718x family=ma_cross universe=EFA/GSG/IEF/SPY/VNQ SPA p=1.0000 kc4=False. IDENTICAL TEST shared with 4 other specification(s): MAF01 S155 S172 S242 S171 \u2014 same family and same universe, so one computation. Recorded on each, and they are ONE strategy for coverage purposes.",
    "known_at_registration": false
   },
   {
@@ -1167,9 +1167,9 @@
    "test_rank": 117,
    "conviction": 0.5,
    "conviction_raw": 0.298,
-   "outcome": "NOT_TESTED",
-   "reason": "RETRACTED 2026-08-25: run by scripts/backtest_all_runnable.py, whose family mapping collapsed distinct specs onto one rule and one universe. 74 strategies produced 19 DISTINCT KC1 values; 63 shared a result with another. S198 (ROC momentum), S211 (SPY 200dma) and S168 (20-day high) all ran as one 252-bar ts_momentum rule. This is MAF05s defect at scale - a strategy tested as something else is not a weak result, it is not a result - so these are NOT_TESTED, not kills.",
-   "note": "",
+   "outcome": "KILL",
+   "reason": "",
+   "note": "KC1 -0.0x family=stretch_reversion universe=BTC-USD SPA p=1.0000 kc4=False. IDENTICAL TEST shared with 4 other specification(s): S030 S021 S223 S002 S123 \u2014 same family and same universe, so one computation. Recorded on each, and they are ONE strategy for coverage purposes.",
    "known_at_registration": false
   },
   {
@@ -1207,9 +1207,9 @@
    "test_rank": 121,
    "conviction": 0.5,
    "conviction_raw": 0.423,
-   "outcome": "NOT_TESTED",
-   "reason": "RETRACTED 2026-08-25: run by scripts/backtest_all_runnable.py, whose family mapping collapsed distinct specs onto one rule and one universe. 74 strategies produced 19 DISTINCT KC1 values; 63 shared a result with another. S198 (ROC momentum), S211 (SPY 200dma) and S168 (20-day high) all ran as one 252-bar ts_momentum rule. This is MAF05s defect at scale - a strategy tested as something else is not a weak result, it is not a result - so these are NOT_TESTED, not kills.",
-   "note": "",
+   "outcome": "KILL",
+   "reason": "",
+   "note": "KC1 0.531x family=breakout universe=SPY SPA p=1.0000 kc4=False. ",
    "known_at_registration": false
   },
   {
@@ -1217,9 +1217,9 @@
    "test_rank": 122,
    "conviction": 0.5,
    "conviction_raw": 0.402,
-   "outcome": "NOT_TESTED",
-   "reason": "RETRACTED 2026-08-25: run by scripts/backtest_all_runnable.py, whose family mapping collapsed distinct specs onto one rule and one universe. 74 strategies produced 19 DISTINCT KC1 values; 63 shared a result with another. S198 (ROC momentum), S211 (SPY 200dma) and S168 (20-day high) all ran as one 252-bar ts_momentum rule. This is MAF05s defect at scale - a strategy tested as something else is not a weak result, it is not a result - so these are NOT_TESTED, not kills.",
-   "note": "",
+   "outcome": "KILL",
+   "reason": "",
+   "note": "KC1 Nonex family=breakout universe=USO SPA p=0.0875 kc4=False. ",
    "known_at_registration": false
   },
   {
@@ -1267,9 +1267,9 @@
    "test_rank": 127,
    "conviction": 0.46,
    "conviction_raw": 0.385,
-   "outcome": "NOT_TESTED",
-   "reason": "RETRACTED 2026-08-25: run by scripts/backtest_all_runnable.py, whose family mapping collapsed distinct specs onto one rule and one universe. 74 strategies produced 19 DISTINCT KC1 values; 63 shared a result with another. S198 (ROC momentum), S211 (SPY 200dma) and S168 (20-day high) all ran as one 252-bar ts_momentum rule. This is MAF05s defect at scale - a strategy tested as something else is not a weak result, it is not a result - so these are NOT_TESTED, not kills.",
-   "note": "",
+   "outcome": "KILL",
+   "reason": "",
+   "note": "KC1 1.443x family=ts_momentum universe=EFA/GSG/IEF/SPY/VNQ SPA p=1.0000 kc4=False. IDENTICAL TEST shared with 9 other specification(s): S198 S168 S156 S227 S204 S188 S144 S236 S232 S090 \u2014 same family and same universe, so one computation. Recorded on each, and they are ONE strategy for coverage purposes.",
    "known_at_registration": false
   },
   {
@@ -1298,7 +1298,7 @@
    "conviction": 0.44,
    "conviction_raw": 0.374,
    "outcome": "NOT_TESTED",
-   "reason": "cross-sectional momentum needs a cross-section; the spec's universe resolves to 1 instrument(s)",
+   "reason": "universe ('VUG',) unusable for xs_momentum",
    "note": "",
    "known_at_registration": false
   },
@@ -1327,9 +1327,9 @@
    "test_rank": 133,
    "conviction": 0.44,
    "conviction_raw": 0.383,
-   "outcome": "NOT_TESTED",
-   "reason": "RETRACTED 2026-08-25: run by scripts/backtest_all_runnable.py, whose family mapping collapsed distinct specs onto one rule and one universe. 74 strategies produced 19 DISTINCT KC1 values; 63 shared a result with another. S198 (ROC momentum), S211 (SPY 200dma) and S168 (20-day high) all ran as one 252-bar ts_momentum rule. This is MAF05s defect at scale - a strategy tested as something else is not a weak result, it is not a result - so these are NOT_TESTED, not kills.",
-   "note": "",
+   "outcome": "KILL",
+   "reason": "",
+   "note": "KC1 1.718x family=ma_cross universe=EFA/GSG/IEF/SPY/VNQ SPA p=1.0000 kc4=False. IDENTICAL TEST shared with 4 other specification(s): MAF01 S155 S172 S242 S171 \u2014 same family and same universe, so one computation. Recorded on each, and they are ONE strategy for coverage purposes.",
    "known_at_registration": false
   },
   {
@@ -1387,9 +1387,9 @@
    "test_rank": 139,
    "conviction": 0.42,
    "conviction_raw": 0.374,
-   "outcome": "NOT_TESTED",
-   "reason": "RETRACTED 2026-08-25: run by scripts/backtest_all_runnable.py, whose family mapping collapsed distinct specs onto one rule and one universe. 74 strategies produced 19 DISTINCT KC1 values; 63 shared a result with another. S198 (ROC momentum), S211 (SPY 200dma) and S168 (20-day high) all ran as one 252-bar ts_momentum rule. This is MAF05s defect at scale - a strategy tested as something else is not a weak result, it is not a result - so these are NOT_TESTED, not kills.",
-   "note": "",
+   "outcome": "KILL",
+   "reason": "",
+   "note": "KC1 2.095x family=breakout universe=DBC SPA p=0.3830 kc4=False. IDENTICAL TEST shared with 1 other specification(s): S045 S034 \u2014 same family and same universe, so one computation. Recorded on each, and they are ONE strategy for coverage purposes.",
    "known_at_registration": false
   },
   {
@@ -1408,7 +1408,7 @@
    "conviction": 0.42,
    "conviction_raw": 0.355,
    "outcome": "NOT_TESTED",
-   "reason": "cross-sectional momentum needs a cross-section; the spec's universe resolves to 1 instrument(s)",
+   "reason": "universe ('VNQ',) unusable for xs_momentum",
    "note": "",
    "known_at_registration": false
   },
@@ -1427,9 +1427,9 @@
    "test_rank": 143,
    "conviction": 0.4,
    "conviction_raw": 0.361,
-   "outcome": "NOT_TESTED",
-   "reason": "RETRACTED 2026-08-25: run by scripts/backtest_all_runnable.py, whose family mapping collapsed distinct specs onto one rule and one universe. 74 strategies produced 19 DISTINCT KC1 values; 63 shared a result with another. S198 (ROC momentum), S211 (SPY 200dma) and S168 (20-day high) all ran as one 252-bar ts_momentum rule. This is MAF05s defect at scale - a strategy tested as something else is not a weak result, it is not a result - so these are NOT_TESTED, not kills.",
-   "note": "",
+   "outcome": "KILL",
+   "reason": "",
+   "note": "KC1 Nonex family=breakout universe=FXE SPA p=0.2229 kc4=False. ",
    "known_at_registration": false
   },
   {
@@ -1448,7 +1448,7 @@
    "conviction": 0.39,
    "conviction_raw": 0.337,
    "outcome": "NOT_TESTED",
-   "reason": "RETRACTED 2026-08-25: run by scripts/backtest_all_runnable.py, whose family mapping collapsed distinct specs onto one rule and one universe. 74 strategies produced 19 DISTINCT KC1 values; 63 shared a result with another. S198 (ROC momentum), S211 (SPY 200dma) and S168 (20-day high) all ran as one 252-bar ts_momentum rule. This is MAF05s defect at scale - a strategy tested as something else is not a weak result, it is not a result - so these are NOT_TESTED, not kills.",
+   "reason": "universe ('CEW',) unusable for xs_momentum",
    "note": "",
    "known_at_registration": false
   },
@@ -1477,9 +1477,9 @@
    "test_rank": 148,
    "conviction": 0.38,
    "conviction_raw": 0.286,
-   "outcome": "NOT_TESTED",
-   "reason": "RETRACTED 2026-08-25: run by scripts/backtest_all_runnable.py, whose family mapping collapsed distinct specs onto one rule and one universe. 74 strategies produced 19 DISTINCT KC1 values; 63 shared a result with another. S198 (ROC momentum), S211 (SPY 200dma) and S168 (20-day high) all ran as one 252-bar ts_momentum rule. This is MAF05s defect at scale - a strategy tested as something else is not a weak result, it is not a result - so these are NOT_TESTED, not kills.",
-   "note": "",
+   "outcome": "KILL",
+   "reason": "",
+   "note": "KC1 -0.0x family=stretch_reversion universe=BTC-USD SPA p=1.0000 kc4=False. IDENTICAL TEST shared with 4 other specification(s): S030 S021 S223 S002 S123 \u2014 same family and same universe, so one computation. Recorded on each, and they are ONE strategy for coverage purposes.",
    "known_at_registration": false
   },
   {
@@ -1497,9 +1497,9 @@
    "test_rank": 150,
    "conviction": 0.38,
    "conviction_raw": 0.286,
-   "outcome": "NOT_TESTED",
-   "reason": "RETRACTED 2026-08-25: run by scripts/backtest_all_runnable.py, whose family mapping collapsed distinct specs onto one rule and one universe. 74 strategies produced 19 DISTINCT KC1 values; 63 shared a result with another. S198 (ROC momentum), S211 (SPY 200dma) and S168 (20-day high) all ran as one 252-bar ts_momentum rule. This is MAF05s defect at scale - a strategy tested as something else is not a weak result, it is not a result - so these are NOT_TESTED, not kills.",
-   "note": "",
+   "outcome": "KILL",
+   "reason": "",
+   "note": "KC1 -0.0x family=rsi_reversion universe=BTC-USD SPA p=1.0000 kc4=False. IDENTICAL TEST shared with 1 other specification(s): S055 S199 \u2014 same family and same universe, so one computation. Recorded on each, and they are ONE strategy for coverage purposes.",
    "known_at_registration": false
   },
   {
@@ -1567,9 +1567,9 @@
    "test_rank": 157,
    "conviction": 0.35,
    "conviction_raw": 0.339,
-   "outcome": "NOT_TESTED",
-   "reason": "RETRACTED 2026-08-25: run by scripts/backtest_all_runnable.py, whose family mapping collapsed distinct specs onto one rule and one universe. 74 strategies produced 19 DISTINCT KC1 values; 63 shared a result with another. S198 (ROC momentum), S211 (SPY 200dma) and S168 (20-day high) all ran as one 252-bar ts_momentum rule. This is MAF05s defect at scale - a strategy tested as something else is not a weak result, it is not a result - so these are NOT_TESTED, not kills.",
-   "note": "",
+   "outcome": "KILL",
+   "reason": "",
+   "note": "KC1 0.481x family=ts_momentum universe=TLT SPA p=1.0000 kc4=False. ",
    "known_at_registration": false
   },
   {
@@ -1587,9 +1587,9 @@
    "test_rank": 159,
    "conviction": 0.33,
    "conviction_raw": 0.332,
-   "outcome": "NOT_TESTED",
-   "reason": "RETRACTED 2026-08-25: run by scripts/backtest_all_runnable.py, whose family mapping collapsed distinct specs onto one rule and one universe. 74 strategies produced 19 DISTINCT KC1 values; 63 shared a result with another. S198 (ROC momentum), S211 (SPY 200dma) and S168 (20-day high) all ran as one 252-bar ts_momentum rule. This is MAF05s defect at scale - a strategy tested as something else is not a weak result, it is not a result - so these are NOT_TESTED, not kills.",
-   "note": "",
+   "outcome": "KILL",
+   "reason": "",
+   "note": "KC1 -0.018x family=ts_momentum universe=UUP SPA p=0.6064 kc4=False. ",
    "known_at_registration": false
   },
   {
@@ -1647,9 +1647,9 @@
    "test_rank": 165,
    "conviction": 0.32,
    "conviction_raw": 0.335,
-   "outcome": "NOT_TESTED",
-   "reason": "RETRACTED 2026-08-25: run by scripts/backtest_all_runnable.py, whose family mapping collapsed distinct specs onto one rule and one universe. 74 strategies produced 19 DISTINCT KC1 values; 63 shared a result with another. S198 (ROC momentum), S211 (SPY 200dma) and S168 (20-day high) all ran as one 252-bar ts_momentum rule. This is MAF05s defect at scale - a strategy tested as something else is not a weak result, it is not a result - so these are NOT_TESTED, not kills.",
-   "note": "",
+   "outcome": "KILL",
+   "reason": "",
+   "note": "KC1 1.443x family=ts_momentum universe=EFA/GSG/IEF/SPY/VNQ SPA p=1.0000 kc4=False. IDENTICAL TEST shared with 9 other specification(s): S198 S168 S156 S227 S204 S188 S144 S236 S232 S090 \u2014 same family and same universe, so one computation. Recorded on each, and they are ONE strategy for coverage purposes.",
    "known_at_registration": false
   },
   {
@@ -1657,9 +1657,9 @@
    "test_rank": 166,
    "conviction": 0.32,
    "conviction_raw": 0.274,
-   "outcome": "NOT_TESTED",
-   "reason": "RETRACTED 2026-08-25: run by scripts/backtest_all_runnable.py, whose family mapping collapsed distinct specs onto one rule and one universe. 74 strategies produced 19 DISTINCT KC1 values; 63 shared a result with another. S198 (ROC momentum), S211 (SPY 200dma) and S168 (20-day high) all ran as one 252-bar ts_momentum rule. This is MAF05s defect at scale - a strategy tested as something else is not a weak result, it is not a result - so these are NOT_TESTED, not kills.",
-   "note": "",
+   "outcome": "KILL",
+   "reason": "",
+   "note": "KC1 -0.0x family=stretch_reversion universe=BTC-USD SPA p=1.0000 kc4=False. IDENTICAL TEST shared with 4 other specification(s): S030 S021 S223 S002 S123 \u2014 same family and same universe, so one computation. Recorded on each, and they are ONE strategy for coverage purposes.",
    "known_at_registration": false
   },
   {
@@ -1667,9 +1667,9 @@
    "test_rank": 167,
    "conviction": 0.31,
    "conviction_raw": 0.328,
-   "outcome": "NOT_TESTED",
-   "reason": "RETRACTED 2026-08-25: run by scripts/backtest_all_runnable.py, whose family mapping collapsed distinct specs onto one rule and one universe. 74 strategies produced 19 DISTINCT KC1 values; 63 shared a result with another. S198 (ROC momentum), S211 (SPY 200dma) and S168 (20-day high) all ran as one 252-bar ts_momentum rule. This is MAF05s defect at scale - a strategy tested as something else is not a weak result, it is not a result - so these are NOT_TESTED, not kills.",
-   "note": "",
+   "outcome": "KILL",
+   "reason": "",
+   "note": "KC1 0.796x family=breakout universe=EFA/GSG/IEF/SPY/VNQ SPA p=1.0000 kc4=False. IDENTICAL TEST shared with 4 other specification(s): S143 S148 S127 S192 S206 \u2014 same family and same universe, so one computation. Recorded on each, and they are ONE strategy for coverage purposes.",
    "known_at_registration": false
   },
   {
@@ -1678,7 +1678,7 @@
    "conviction": 0.3,
    "conviction_raw": 0.465,
    "outcome": "NOT_TESTED",
-   "reason": "cross-sectional momentum needs a cross-section; the spec's universe resolves to 1 instrument(s)",
+   "reason": "universe ('IWM',) unusable for xs_momentum",
    "note": "",
    "known_at_registration": false
   },
@@ -1687,9 +1687,9 @@
    "test_rank": 169,
    "conviction": 0.29,
    "conviction_raw": 0.327,
-   "outcome": "NOT_TESTED",
-   "reason": "RETRACTED 2026-08-25: run by scripts/backtest_all_runnable.py, whose family mapping collapsed distinct specs onto one rule and one universe. 74 strategies produced 19 DISTINCT KC1 values; 63 shared a result with another. S198 (ROC momentum), S211 (SPY 200dma) and S168 (20-day high) all ran as one 252-bar ts_momentum rule. This is MAF05s defect at scale - a strategy tested as something else is not a weak result, it is not a result - so these are NOT_TESTED, not kills.",
-   "note": "",
+   "outcome": "KILL",
+   "reason": "",
+   "note": "KC1 -0.0x family=stretch_reversion universe=BTC-USD SPA p=1.0000 kc4=False. IDENTICAL TEST shared with 4 other specification(s): S030 S021 S223 S002 S123 \u2014 same family and same universe, so one computation. Recorded on each, and they are ONE strategy for coverage purposes.",
    "known_at_registration": false
   },
   {
@@ -1718,7 +1718,7 @@
    "conviction": 0.28,
    "conviction_raw": 0.278,
    "outcome": "NOT_TESTED",
-   "reason": "RETRACTED 2026-08-25: run by scripts/backtest_all_runnable.py, whose family mapping collapsed distinct specs onto one rule and one universe. 74 strategies produced 19 DISTINCT KC1 values; 63 shared a result with another. S198 (ROC momentum), S211 (SPY 200dma) and S168 (20-day high) all ran as one 252-bar ts_momentum rule. This is MAF05s defect at scale - a strategy tested as something else is not a weak result, it is not a result - so these are NOT_TESTED, not kills.",
+   "reason": "universe ('BTC-USD',) unusable for xs_momentum",
    "note": "",
    "known_at_registration": false
   },
@@ -1757,9 +1757,9 @@
    "test_rank": 176,
    "conviction": 0.27,
    "conviction_raw": 0.272,
-   "outcome": "NOT_TESTED",
-   "reason": "RETRACTED 2026-08-25: run by scripts/backtest_all_runnable.py, whose family mapping collapsed distinct specs onto one rule and one universe. 74 strategies produced 19 DISTINCT KC1 values; 63 shared a result with another. S198 (ROC momentum), S211 (SPY 200dma) and S168 (20-day high) all ran as one 252-bar ts_momentum rule. This is MAF05s defect at scale - a strategy tested as something else is not a weak result, it is not a result - so these are NOT_TESTED, not kills.",
-   "note": "",
+   "outcome": "KILL",
+   "reason": "",
+   "note": "KC1 4.2x family=ts_momentum universe=BTC-USD SPA p=0.3115 kc4=False. IDENTICAL TEST shared with 3 other specification(s): S140 S013 S001 S163 \u2014 same family and same universe, so one computation. Recorded on each, and they are ONE strategy for coverage purposes.",
    "known_at_registration": false
   },
   {
@@ -1817,9 +1817,9 @@
    "test_rank": 182,
    "conviction": 0.25,
    "conviction_raw": 0.323,
-   "outcome": "NOT_TESTED",
-   "reason": "RETRACTED 2026-08-25: run by scripts/backtest_all_runnable.py, whose family mapping collapsed distinct specs onto one rule and one universe. 74 strategies produced 19 DISTINCT KC1 values; 63 shared a result with another. S198 (ROC momentum), S211 (SPY 200dma) and S168 (20-day high) all ran as one 252-bar ts_momentum rule. This is MAF05s defect at scale - a strategy tested as something else is not a weak result, it is not a result - so these are NOT_TESTED, not kills.",
-   "note": "",
+   "outcome": "KILL",
+   "reason": "",
+   "note": "KC1 0.796x family=breakout universe=EFA/GSG/IEF/SPY/VNQ SPA p=1.0000 kc4=False. IDENTICAL TEST shared with 4 other specification(s): S143 S148 S127 S192 S206 \u2014 same family and same universe, so one computation. Recorded on each, and they are ONE strategy for coverage purposes.",
    "known_at_registration": false
   },
   {
@@ -1827,9 +1827,9 @@
    "test_rank": 183,
    "conviction": 0.23,
    "conviction_raw": 0.313,
-   "outcome": "NOT_TESTED",
-   "reason": "RETRACTED 2026-08-25: run by scripts/backtest_all_runnable.py, whose family mapping collapsed distinct specs onto one rule and one universe. 74 strategies produced 19 DISTINCT KC1 values; 63 shared a result with another. S198 (ROC momentum), S211 (SPY 200dma) and S168 (20-day high) all ran as one 252-bar ts_momentum rule. This is MAF05s defect at scale - a strategy tested as something else is not a weak result, it is not a result - so these are NOT_TESTED, not kills.",
-   "note": "",
+   "outcome": "KILL",
+   "reason": "",
+   "note": "KC1 11.851x family=breakout universe=BTC-USD SPA p=0.3300 kc4=False. IDENTICAL TEST shared with 1 other specification(s): S025 S122 \u2014 same family and same universe, so one computation. Recorded on each, and they are ONE strategy for coverage purposes.",
    "known_at_registration": false
   },
   {
@@ -1837,9 +1837,9 @@
    "test_rank": 184,
    "conviction": 0.23,
    "conviction_raw": 0.269,
-   "outcome": "NOT_TESTED",
-   "reason": "RETRACTED 2026-08-25: run by scripts/backtest_all_runnable.py, whose family mapping collapsed distinct specs onto one rule and one universe. 74 strategies produced 19 DISTINCT KC1 values; 63 shared a result with another. S198 (ROC momentum), S211 (SPY 200dma) and S168 (20-day high) all ran as one 252-bar ts_momentum rule. This is MAF05s defect at scale - a strategy tested as something else is not a weak result, it is not a result - so these are NOT_TESTED, not kills.",
-   "note": "",
+   "outcome": "KILL",
+   "reason": "",
+   "note": "KC1 -0.0x family=stretch_reversion universe=BTC-USD SPA p=1.0000 kc4=False. IDENTICAL TEST shared with 4 other specification(s): S030 S021 S223 S002 S123 \u2014 same family and same universe, so one computation. Recorded on each, and they are ONE strategy for coverage purposes.",
    "known_at_registration": false
   },
   {
@@ -1877,9 +1877,9 @@
    "test_rank": 188,
    "conviction": 0.22,
    "conviction_raw": 0.305,
-   "outcome": "NOT_TESTED",
-   "reason": "RETRACTED 2026-08-25: run by scripts/backtest_all_runnable.py, whose family mapping collapsed distinct specs onto one rule and one universe. 74 strategies produced 19 DISTINCT KC1 values; 63 shared a result with another. S198 (ROC momentum), S211 (SPY 200dma) and S168 (20-day high) all ran as one 252-bar ts_momentum rule. This is MAF05s defect at scale - a strategy tested as something else is not a weak result, it is not a result - so these are NOT_TESTED, not kills.",
-   "note": "",
+   "outcome": "KILL",
+   "reason": "",
+   "note": "KC1 1.957x family=xs_momentum universe=EFA/GSG/IEF/SPY/VNQ SPA p=0.2878 kc4=False. IDENTICAL TEST shared with 2 other specification(s): S212 S167 S157 \u2014 same family and same universe, so one computation. Recorded on each, and they are ONE strategy for coverage purposes.",
    "known_at_registration": false
   },
   {
@@ -1927,9 +1927,9 @@
    "test_rank": 193,
    "conviction": 0.21,
    "conviction_raw": 0.303,
-   "outcome": "NOT_TESTED",
-   "reason": "RETRACTED 2026-08-25: run by scripts/backtest_all_runnable.py, whose family mapping collapsed distinct specs onto one rule and one universe. 74 strategies produced 19 DISTINCT KC1 values; 63 shared a result with another. S198 (ROC momentum), S211 (SPY 200dma) and S168 (20-day high) all ran as one 252-bar ts_momentum rule. This is MAF05s defect at scale - a strategy tested as something else is not a weak result, it is not a result - so these are NOT_TESTED, not kills.",
-   "note": "",
+   "outcome": "KILL",
+   "reason": "",
+   "note": "KC1 1.443x family=ts_momentum universe=EFA/GSG/IEF/SPY/VNQ SPA p=1.0000 kc4=False. IDENTICAL TEST shared with 9 other specification(s): S198 S168 S156 S227 S204 S188 S144 S236 S232 S090 \u2014 same family and same universe, so one computation. Recorded on each, and they are ONE strategy for coverage purposes.",
    "known_at_registration": false
   },
   {
@@ -1957,9 +1957,9 @@
    "test_rank": 196,
    "conviction": 0.19,
    "conviction_raw": 0.277,
-   "outcome": "NOT_TESTED",
-   "reason": "RETRACTED 2026-08-25: run by scripts/backtest_all_runnable.py, whose family mapping collapsed distinct specs onto one rule and one universe. 74 strategies produced 19 DISTINCT KC1 values; 63 shared a result with another. S198 (ROC momentum), S211 (SPY 200dma) and S168 (20-day high) all ran as one 252-bar ts_momentum rule. This is MAF05s defect at scale - a strategy tested as something else is not a weak result, it is not a result - so these are NOT_TESTED, not kills.",
-   "note": "",
+   "outcome": "KILL",
+   "reason": "",
+   "note": "KC1 4.2x family=ts_momentum universe=BTC-USD SPA p=0.3115 kc4=False. IDENTICAL TEST shared with 3 other specification(s): S140 S013 S001 S163 \u2014 same family and same universe, so one computation. Recorded on each, and they are ONE strategy for coverage purposes.",
    "known_at_registration": false
   },
   {
@@ -1987,9 +1987,9 @@
    "test_rank": 199,
    "conviction": 0.17,
    "conviction_raw": 0.274,
-   "outcome": "NOT_TESTED",
-   "reason": "RETRACTED 2026-08-25: run by scripts/backtest_all_runnable.py, whose family mapping collapsed distinct specs onto one rule and one universe. 74 strategies produced 19 DISTINCT KC1 values; 63 shared a result with another. S198 (ROC momentum), S211 (SPY 200dma) and S168 (20-day high) all ran as one 252-bar ts_momentum rule. This is MAF05s defect at scale - a strategy tested as something else is not a weak result, it is not a result - so these are NOT_TESTED, not kills.",
-   "note": "",
+   "outcome": "KILL",
+   "reason": "",
+   "note": "KC1 2.095x family=breakout universe=DBC SPA p=0.3830 kc4=False. IDENTICAL TEST shared with 1 other specification(s): S045 S034 \u2014 same family and same universe, so one computation. Recorded on each, and they are ONE strategy for coverage purposes.",
    "known_at_registration": false
   },
   {
@@ -1998,7 +1998,7 @@
    "conviction": 0.17,
    "conviction_raw": 0.257,
    "outcome": "NOT_TESTED",
-   "reason": "RETRACTED 2026-08-25: run by scripts/backtest_all_runnable.py, whose family mapping collapsed distinct specs onto one rule and one universe. 74 strategies produced 19 DISTINCT KC1 values; 63 shared a result with another. S198 (ROC momentum), S211 (SPY 200dma) and S168 (20-day high) all ran as one 252-bar ts_momentum rule. This is MAF05s defect at scale - a strategy tested as something else is not a weak result, it is not a result - so these are NOT_TESTED, not kills.",
+   "reason": "universe ('BTC-USD',) unusable for xs_momentum",
    "note": "",
    "known_at_registration": false
   },
@@ -2027,9 +2027,9 @@
    "test_rank": 203,
    "conviction": 0.16,
    "conviction_raw": 0.261,
-   "outcome": "NOT_TESTED",
-   "reason": "RETRACTED 2026-08-25: run by scripts/backtest_all_runnable.py, whose family mapping collapsed distinct specs onto one rule and one universe. 74 strategies produced 19 DISTINCT KC1 values; 63 shared a result with another. S198 (ROC momentum), S211 (SPY 200dma) and S168 (20-day high) all ran as one 252-bar ts_momentum rule. This is MAF05s defect at scale - a strategy tested as something else is not a weak result, it is not a result - so these are NOT_TESTED, not kills.",
-   "note": "",
+   "outcome": "KILL",
+   "reason": "",
+   "note": "KC1 2.46x family=ts_momentum universe=DBC SPA p=0.2712 kc4=False. IDENTICAL TEST shared with 2 other specification(s): S220 S044 S033 \u2014 same family and same universe, so one computation. Recorded on each, and they are ONE strategy for coverage purposes.",
    "known_at_registration": false
   },
   {
@@ -2047,9 +2047,9 @@
    "test_rank": 205,
    "conviction": 0.15,
    "conviction_raw": 0.273,
-   "outcome": "NOT_TESTED",
-   "reason": "RETRACTED 2026-08-25: run by scripts/backtest_all_runnable.py, whose family mapping collapsed distinct specs onto one rule and one universe. 74 strategies produced 19 DISTINCT KC1 values; 63 shared a result with another. S198 (ROC momentum), S211 (SPY 200dma) and S168 (20-day high) all ran as one 252-bar ts_momentum rule. This is MAF05s defect at scale - a strategy tested as something else is not a weak result, it is not a result - so these are NOT_TESTED, not kills.",
-   "note": "",
+   "outcome": "KILL",
+   "reason": "",
+   "note": "KC1 4.2x family=ts_momentum universe=BTC-USD SPA p=0.3115 kc4=False. IDENTICAL TEST shared with 3 other specification(s): S140 S013 S001 S163 \u2014 same family and same universe, so one computation. Recorded on each, and they are ONE strategy for coverage purposes.",
    "known_at_registration": false
   },
   {
@@ -2057,9 +2057,9 @@
    "test_rank": 206,
    "conviction": 0.14,
    "conviction_raw": 0.382,
-   "outcome": "NOT_TESTED",
-   "reason": "RETRACTED 2026-08-25: run by scripts/backtest_all_runnable.py, whose family mapping collapsed distinct specs onto one rule and one universe. 74 strategies produced 19 DISTINCT KC1 values; 63 shared a result with another. S198 (ROC momentum), S211 (SPY 200dma) and S168 (20-day high) all ran as one 252-bar ts_momentum rule. This is MAF05s defect at scale - a strategy tested as something else is not a weak result, it is not a result - so these are NOT_TESTED, not kills.",
-   "note": "",
+   "outcome": "KILL",
+   "reason": "",
+   "note": "KC1 1.443x family=ts_momentum universe=EFA/GSG/IEF/SPY/VNQ SPA p=1.0000 kc4=False. IDENTICAL TEST shared with 9 other specification(s): S198 S168 S156 S227 S204 S188 S144 S236 S232 S090 \u2014 same family and same universe, so one computation. Recorded on each, and they are ONE strategy for coverage purposes.",
    "known_at_registration": false
   },
   {
@@ -2108,7 +2108,7 @@
    "conviction": 0.11,
    "conviction_raw": 0.22,
    "outcome": "NOT_TESTED",
-   "reason": "the spec names an asset class with no liquid listed proxy in this map (matched 'music|royalt|private equity|\\x08bdc\\x08|niche|thematic'); redirecting it to the default basket would",
+   "reason": "universe ('BTC-USD',) unusable for xs_momentum",
    "note": "",
    "known_at_registration": false
   },
@@ -2118,7 +2118,7 @@
    "conviction": 0.11,
    "conviction_raw": 0.249,
    "outcome": "NOT_TESTED",
-   "reason": "RETRACTED 2026-08-25: run by scripts/backtest_all_runnable.py, whose family mapping collapsed distinct specs onto one rule and one universe. 74 strategies produced 19 DISTINCT KC1 values; 63 shared a result with another. S198 (ROC momentum), S211 (SPY 200dma) and S168 (20-day high) all ran as one 252-bar ts_momentum rule. This is MAF05s defect at scale - a strategy tested as something else is not a weak result, it is not a result - so these are NOT_TESTED, not kills.",
+   "reason": "universe ('BTC-USD',) unusable for xs_momentum",
    "note": "",
    "known_at_registration": false
   },
@@ -2178,7 +2178,7 @@
    "conviction": 0.1,
    "conviction_raw": 0.265,
    "outcome": "NOT_TESTED",
-   "reason": "RETRACTED 2026-08-25: run by scripts/backtest_all_runnable.py, whose family mapping collapsed distinct specs onto one rule and one universe. 74 strategies produced 19 DISTINCT KC1 values; 63 shared a result with another. S198 (ROC momentum), S211 (SPY 200dma) and S168 (20-day high) all ran as one 252-bar ts_momentum rule. This is MAF05s defect at scale - a strategy tested as something else is not a weak result, it is not a result - so these are NOT_TESTED, not kills.",
+   "reason": "universe ('BTC-USD',) unusable for xs_momentum",
    "note": "",
    "known_at_registration": false
   },
@@ -2237,9 +2237,9 @@
    "test_rank": 224,
    "conviction": 0.06,
    "conviction_raw": 0.413,
-   "outcome": "NOT_TESTED",
-   "reason": "RETRACTED 2026-08-25: run by scripts/backtest_all_runnable.py, whose family mapping collapsed distinct specs onto one rule and one universe. 74 strategies produced 19 DISTINCT KC1 values; 63 shared a result with another. S198 (ROC momentum), S211 (SPY 200dma) and S168 (20-day high) all ran as one 252-bar ts_momentum rule. This is MAF05s defect at scale - a strategy tested as something else is not a weak result, it is not a result - so these are NOT_TESTED, not kills.",
-   "note": "",
+   "outcome": "KILL",
+   "reason": "",
+   "note": "KC1 -0.009x family=seasonality universe=SPY SPA p=1.0000 kc4=False. IDENTICAL TEST shared with 1 other specification(s): S031 S095 \u2014 same family and same universe, so one computation. Recorded on each, and they are ONE strategy for coverage purposes.",
    "known_at_registration": false
   },
   {
@@ -2247,9 +2247,9 @@
    "test_rank": 225,
    "conviction": 0.06,
    "conviction_raw": 0.251,
-   "outcome": "NOT_TESTED",
-   "reason": "RETRACTED 2026-08-25: run by scripts/backtest_all_runnable.py, whose family mapping collapsed distinct specs onto one rule and one universe. 74 strategies produced 19 DISTINCT KC1 values; 63 shared a result with another. S198 (ROC momentum), S211 (SPY 200dma) and S168 (20-day high) all ran as one 252-bar ts_momentum rule. This is MAF05s defect at scale - a strategy tested as something else is not a weak result, it is not a result - so these are NOT_TESTED, not kills.",
-   "note": "",
+   "outcome": "KILL",
+   "reason": "",
+   "note": "KC1 11.851x family=breakout universe=BTC-USD SPA p=0.3300 kc4=False. IDENTICAL TEST shared with 1 other specification(s): S025 S122 \u2014 same family and same universe, so one computation. Recorded on each, and they are ONE strategy for coverage purposes.",
    "known_at_registration": false
   },
   {
@@ -2327,9 +2327,9 @@
    "test_rank": 233,
    "conviction": 0.0,
    "conviction_raw": 0.305,
-   "outcome": "NOT_TESTED",
-   "reason": "RETRACTED 2026-08-25: run by scripts/backtest_all_runnable.py, whose family mapping collapsed distinct specs onto one rule and one universe. 74 strategies produced 19 DISTINCT KC1 values; 63 shared a result with another. S198 (ROC momentum), S211 (SPY 200dma) and S168 (20-day high) all ran as one 252-bar ts_momentum rule. This is MAF05s defect at scale - a strategy tested as something else is not a weak result, it is not a result - so these are NOT_TESTED, not kills.",
-   "note": "",
+   "outcome": "KILL",
+   "reason": "",
+   "note": "KC1 -0.373x family=seasonality universe=UUP SPA p=1.0000 kc4=False. ",
    "known_at_registration": false
   },
   {
@@ -2367,9 +2367,9 @@
    "test_rank": 237,
    "conviction": 0.0,
    "conviction_raw": 0.206,
-   "outcome": "NOT_TESTED",
-   "reason": "RETRACTED 2026-08-25: run by scripts/backtest_all_runnable.py, whose family mapping collapsed distinct specs onto one rule and one universe. 74 strategies produced 19 DISTINCT KC1 values; 63 shared a result with another. S198 (ROC momentum), S211 (SPY 200dma) and S168 (20-day high) all ran as one 252-bar ts_momentum rule. This is MAF05s defect at scale - a strategy tested as something else is not a weak result, it is not a result - so these are NOT_TESTED, not kills.",
-   "note": "",
+   "outcome": "KILL",
+   "reason": "",
+   "note": "KC1 1.443x family=ts_momentum universe=EFA/GSG/IEF/SPY/VNQ SPA p=1.0000 kc4=False. IDENTICAL TEST shared with 9 other specification(s): S198 S168 S156 S227 S204 S188 S144 S236 S232 S090 \u2014 same family and same universe, so one computation. Recorded on each, and they are ONE strategy for coverage purposes.",
    "known_at_registration": false
   },
   {
@@ -2387,9 +2387,9 @@
    "test_rank": 239,
    "conviction": 0.0,
    "conviction_raw": 0.215,
-   "outcome": "NOT_TESTED",
-   "reason": "RETRACTED 2026-08-25: run by scripts/backtest_all_runnable.py, whose family mapping collapsed distinct specs onto one rule and one universe. 74 strategies produced 19 DISTINCT KC1 values; 63 shared a result with another. S198 (ROC momentum), S211 (SPY 200dma) and S168 (20-day high) all ran as one 252-bar ts_momentum rule. This is MAF05s defect at scale - a strategy tested as something else is not a weak result, it is not a result - so these are NOT_TESTED, not kills.",
-   "note": "",
+   "outcome": "KILL",
+   "reason": "",
+   "note": "KC1 4.2x family=ts_momentum universe=BTC-USD SPA p=0.3115 kc4=False. IDENTICAL TEST shared with 3 other specification(s): S140 S013 S001 S163 \u2014 same family and same universe, so one computation. Recorded on each, and they are ONE strategy for coverage purposes.",
    "known_at_registration": false
   },
   {

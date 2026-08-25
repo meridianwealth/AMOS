@@ -2997,3 +2997,92 @@ universe from its own instrument cell, which 82 of 82 lack. That is 82 small
 builds, not one classifier, and the classifier is what produced the defect.
 
 Suite 2,985 collected, 2,979 passed, 6 skipped.
+
+---
+
+## §43 — The weaponry, and what it found: 75 specifications are 33 tests, and none survives
+
+**Built before testing, at Hussain's direction — "make sure we have all the
+tools in our weaponry before we go around testing strategies."** Four gaps
+closed, and closing them changed the answer.
+
+### What was missing, and is not now
+
+| gap | closed by |
+|---|---|
+| nothing read the specification file | `scripts/run_specifications.py` — reads Section E, obeys it |
+| `rsi_reversion` unimplemented | Wilder's RSI, with the smoothing that makes 30/70 mean anything |
+| 4 price series absent | USO, FXE, CEW, BTC-USD fetched |
+| duplicates found only in the OUTPUT | a **pre-flight** signature check |
+
+### The pre-flight check is the finding
+
+**75 specifications describe 33 distinct tests.** Detected before a single
+computation, by grouping on (family, instrument) — what actually determines
+the answer.
+
+    ts_momentum   GTAA5 basket   x10   S198 S168 S156 S227 S204 S188 ...
+    breakout      GTAA5 basket   x5    S143 S148 S127 S192 S206
+    ma_cross      GTAA5 basket   x5    MAF01 S155 S172 S242 S171
+    stretch       BTC-USD        x5    S030 S021 S223 S002 S123
+
+Ten strategies are all *"252-bar momentum on a five-asset basket"*. They are
+one test. **The retracted batch of 2026-08-25 discovered this in its results
+and reported it as 74 findings; this discovers it in the specifications and
+reports it as 33.** Same fact, caught two steps earlier and at no compute cost.
+
+9 of the 33 were degenerate — cross-sectional momentum on a single instrument
+has no cross-section — and were refused rather than run.
+
+### 24 tests, 75 specifications, ZERO survivors
+
+Seven cleared KC1. **None cleared KC4.** The closest to significance:
+
+| test | KC1 | SPA p |
+|---|---|---|
+| BTC-USD breakout | **11.85** | 0.3300 |
+| DBC ts_momentum | 2.46 | 0.2712 |
+| GTAA5 xs_momentum | 1.96 | 0.2878 |
+| USO breakout | — | **0.0875** |
+| GTAA5 ma_cross | 1.72 | 1.0000 |
+
+BTC breakout at 11.85× return-per-drawdown is the largest KC1 this programme
+has measured, and it is **not significant after deflating for the twelve
+configurations swept**. That is what deflation is for: the number is real, the
+edge is not distinguishable from the search that found it.
+
+### The calibration now has 62 rows and still cannot be computed
+
+62 scoreable outcomes against a floor of 20 — the sample size problem is
+solved. **Every one is a KILL**, so the outcome column has no variance and a
+rank correlation against a constant is undefined, not zero.
+
+The selection bias has also closed: tested mean conviction 0.533 against
+untested 0.476, where it was 0.963 against 0.480 three days ago.
+
+**So conviction remains unmeasurable, and the reason has changed** — it was
+"we have only tested the top"; it is now "nothing has survived to correlate
+against."
+
+### Where the library stands
+
+| | n |
+|---|---|
+| tested | **69** |
+| runnable, not yet run | 0 |
+| specified, blocked on data | 30 |
+| no mechanism in the spec | 122 |
+| rule but no instrument | 7 |
+
+**69 of 244 tested — 68 kills, 1 KC1-pass that is not tradeable.** The 69
+covers 24 genuinely distinct tests; the rest are strategies sharing one.
+
+### Recorded, not hidden
+
+Every strategy sharing a test carries that in its note: *"IDENTICAL TEST
+shared with N other specification(s) — same family and same universe, so one
+computation. They are ONE strategy for coverage purposes."* A coverage figure
+that counted them separately would be the retracted batch wearing better
+manners.
+
+Suite 2,996 collected, 2,990 passed, 6 skipped.
