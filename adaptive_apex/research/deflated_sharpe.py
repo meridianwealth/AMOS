@@ -306,6 +306,24 @@ def from_trials(returns, trial_returns):
 def effective_trials(trial_returns: dict) -> float:
     """`N` for trials that are NOT independent — the paper's Appendix 3 case.
 
+    **NOT THE ROUTE THE CREATION SCORE TAKES. Read this before wiring it to
+    g2.** *(Note added 2026-08-27.)* R-CL-23 rules the creation score
+    *"deflated against the CLUSTERED effective trial count from the trial
+    registry"*, and R-CL-17 rules that clustering uses LOWER-TAIL correlation.
+    This function does neither: it is Kish's design effect on FULL-SAMPLE
+    correlation, which is a continuous shrinkage of the nominal count rather
+    than a count of blocs.
+
+    The two disagree. On EFA/GSG/IEF/SPY/VNQ this route gives 1.86 while
+    `research/trial_clustering.cluster_trials` gives 2 by ONC and 3 by the
+    ruled hierarchical fallback. **Fewer effective trials is a LOWER deflation
+    hurdle**, so wiring the wrong one here is generous in the direction that
+    lets a result through.
+
+    This function is kept, unwired and correct for what it is — the general
+    Appendix-3 approximation, useful wherever a design effect is genuinely
+    what is wanted. It has no production caller today.
+
     A sweep over 45 correlated parameter settings is not 45 independent
     trials, and passing 45 would OVER-deflate. This applies the estate's own
     `shortlist.effective_count`, which is §18's `n/(1+(n-1)*rho-bar)` — the

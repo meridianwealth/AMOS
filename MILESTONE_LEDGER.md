@@ -21526,3 +21526,120 @@ next, and it is smaller than the build order assumed:
 approximation of Bailey & López de Prado's Appendix 3, and uses FULL-SAMPLE
 correlation where R-CL-17 rules lower-tail. A wiring job with a ruling
 attached, not a build.
+
+---
+
+## Addendum 103 — effective trials by clustering, and three methods that disagree
+
+**Date:** 2026-08-27
+**Suite:** 3,162 collected, 3,155 passed, 0 failed, 7 skipped (3,149 / 3,142
+before; **+13 collected, +13 passed** — the new module's tests and nothing
+else).
+
+Creation-loop Phase 2, item 3, and the last of the accounting spine.
+
+### Five existing implementations, read first as the spec requires
+
+The v23 spec names three and warns against a fourth copy. There are five:
+
+  * `scenarios/gate_scorer.effective_n(nominal, m, icc)`
+  * `scenarios/gate_review.effective_n_on_planning_basis(nominal, m=4)`
+  * `alpha/breadth_thrust_sizing.effective_n(events, universe, icc)`
+  * `compliance/shortlist.effective_count(n, rho_bar)`
+  * `research/deflated_sharpe.effective_trials(trial_returns)`
+
+**All five are ONE formula** — Kish's design effect, `n / (1 + (m-1)*rho)` —
+differing only in where rho comes from and what m means. None of them is what
+the loop asks for, and the reasons are three separate departures.
+
+### What the new module does that those five do not
+
+**1. It counts CLUSTERS, not a shrunken nominal.** R-CL-17 rules effective N
+*"computed by ONE pre-registered clustering method ... NOT BY RAW COUNT"*. The
+design effect returns a continuous shrinkage; clustering returns how many
+distinct bets are present. **These are different objects**, and on
+EFA/GSG/IEF/SPY/VNQ they disagree.
+
+**2. It correlates on the LOWER TAIL.** R-CL-17 and R-CL-18 both rule downside
+correlation for clustering; all five use full-sample, where the tail figure
+runs roughly double on the same universe.
+
+**3. It uses ONC**, R-CL-18's pre-registered default, with hierarchical
+single-linkage as the ruled fallback and **the choice recorded on the result**
+— because a method chosen per run and not written down is a researcher degree
+of freedom wearing a method's clothes.
+
+Nothing here replaces the five. They answer §46.2's scenario-coverage question
+and §18's breadth question, which are not this question.
+
+### ONC was built rather than fallen back on
+
+López de Prado's Optimal Number of Clusters, from *Machine Learning for Asset
+Managers*. **Grade A.** Two stages: base clustering evaluates each candidate K
+by the **t-statistic of its silhouette scores** across seeded K-means restarts;
+recursive refinement re-clusters the below-average clusters and keeps the
+result only if average quality improves.
+
+**The fallback would have been defensible** — R-CL-18 permits hierarchical
+provided the choice is logged, and `shortlist.clusters` already implements it.
+It was not taken because scikit-learn is present and `KMeans` accepts
+`random_state`, so the pre-registered default was buildable AND deterministic.
+
+**Every K-means is seeded from a module constant.** An unseeded clustering
+would make the effective trial count — and therefore the deflation hurdle every
+creation score clears — a function of when it was computed. The recursion depth
+is capped at 2 and the cap is declared, because refinement on noise can
+continue until every element is its own cluster, which would report maximum
+independence exactly when the evidence is weakest.
+
+### THE THREE METHODS DISAGREE, AND THE DEFAULT IS THE MOST PERMISSIVE
+
+Measured on EFA/GSG/IEF/SPY/VNQ, nominal 5:
+
+| method | effective trials | clusters |
+|---|---|---|
+| ONC (pre-registered default) | **2** | (EFA, GSG, SPY, VNQ) · (IEF) |
+| hierarchical at 0.70 (ruled fallback) | **3** | (EFA, SPY, VNQ) · (GSG) · (IEF) |
+| design effect (what the five give) | **1.86** | — |
+
+**ONC merges GSG into the equity bloc and the fallback does not.** GSG/SPY
+lower-tail correlation is +0.589 — real, and under the 0.70 linkage that was
+calibrated against full-sample correlation. So ONC is catching tail co-movement
+the threshold misses.
+
+**And that makes the pre-registered default the MOST PERMISSIVE of the three.**
+Fewer effective trials is a LOWER deflation hurdle. A reader assuming the more
+sophisticated method is the stricter one would have it backwards here, which is
+why `ClusteredTrials` carries the design-effect figure and a signed
+`disagreement` beside the answer rather than reporting one number.
+
+### The wiring, which turned out to be a pointer
+
+`deflated_sharpe.effective_trials()` **has no production caller** — only its own
+test. So nothing was mis-wired; nothing was wired at all.
+
+It is left unchanged and correct for what it is, with a dated note stating that
+R-CL-23 routes the creation score through the CLUSTERED count instead, that the
+two disagree (1.86 against 2 or 3), and that **fewer effective trials is the
+generous direction**. The note exists so the next builder reaching for an
+"effective trials" function finds the right one.
+
+### Refusals worth naming
+
+* A third method is refused; only ONC and hierarchical are pre-registered.
+* Hierarchical **refuses to default its linkage** — 0.70 was calibrated against
+  full-sample correlation.
+* Below four trials, or with no measurable pair, the pool is reported at its
+  **nominal count with a stated reason** rather than with an invented
+  partition, which would claim independence nothing measured.
+* An unmeasured pair sits at the UNCORRELATED distance, never at zero — absent
+  evidence must not read as evidence of similarity.
+
+### Phase 2 is complete
+
+2.1 lower-tail correlation, 2.2 the KC4 trial pool, 2.3 effective trials by
+clustering. The accounting spine exists: a trial has an id, a pool has a count,
+and a count has a defensible effective size. **Phase 3 — wiring the judge and
+running it over the 136 — is next.**
+
+Status: **M14 BLOCKED, unchanged.**
