@@ -20607,3 +20607,138 @@ in this act was read from v22.
 
 Status: **M14 BLOCKED, unchanged** — coverage, ground truth, Sharia authority.
 Creation-loop Phase 0 continues.
+
+---
+
+## Addendum 95 — eleven families, a convention that had been ruled and not written, and a spec that had never parsed
+
+**Date:** 2026-08-27
+**Suite:** 3,100 collected, 3,065 passed, 16 failed, 12 errors, 7 skipped
+(3,092 / 3,057 before; **+8 collected, +8 passed**, which is exactly the new
+conformance module and no other movement). The 28 non-passing remain the known
+scorecard set.
+
+Creation-loop Phase 0, item B. Three documents disagreed with the ledger and
+with the code, in the same place, for a day.
+
+### What was stale, and for how long
+
+| claim | where | actual |
+|---|---|---|
+| "E15a's ten" | loop spec, `family_conventions.rule` | **eleven** — `event` ratified 2026-08-26 |
+| `no_convention_families: [ratio, threshold_macro]` | loop spec | **`[threshold_macro]`** — `ratio` ruled 2026-08-26 |
+| "## The ten families", no `event` section | checklist | both |
+| "Two of the ten — `ratio` and `threshold_macro` — carry NO convention" | checklist E15a summary | both |
+
+**The code had both all along.** `run_specifications.GRIDS` carries `event`
+(candidate `kind=add, offset=-5, hold=10`; sweep 2 x 3 x 3 = 18) and `ratio`
+(candidate `look=252, entry=2.0`; sweep 3 x 3 = 9), and both grids match their
+rulings exactly. The ledger had both, in addenda 83 and 84. Only the governing
+documents were behind.
+
+### `ratio` — the convention that had been ruled and never written down
+
+Ledger addendum 83 ruled it on 2026-08-26: log ratio of the two legs, z-scored
+on a strictly trailing window, enter at 2.0 sd, exit on reversion, sweep
+1.5/2.0/2.5 over 126/252/504 bars. **R1 — primary source cited:** Gatev,
+Goetzmann & Rouwenhorst (2006), the distance method; 2.0 sd is that
+literature's most-cited default and 252 bars is Gatev's formation period.
+
+The checklist still read **"NO CONVENTION. `SPEC SILENT` by default."** The
+original blank was a deliberate decision and its reasoning is retained above
+the new table, because it is still why the convention had to be ruled rather
+than assumed.
+
+Addendum 83's three surfaced limitations are carried onto the family rather
+than left in the ledger: the published Sharpes are for a LONG-SHORT spread and
+this estate is long-only, so a result here is not evidence about pairs
+trading; 2021-2024 out-of-sample for this family is **-2.15%/yr with -20.63%
+worst drawdown** against a frequently-quoted ~11% that spans 1962-2024; and
+S115, S194 and S049 are **one shared trade, not three** (gold/silver 0.83,
+silver/copper 0.72, gold/copper 0.61) which the duplicate detector cannot see
+because it groups on (family, tickers, params).
+
+### `event` — the eleventh family, and the citation the literature has overturned
+
+Written into the checklist as family 11 with its convention and provenance.
+**R1 — primary source cited:** Shleifer (1986). `offset=-5` is not chosen here
+— it is the front-run S128 and S129 name in their own titles, so the candidate
+is read from the specs rather than set for them.
+
+**THE FOUNDATIONAL EFFECT HAS BEEN MEASURED TO ZERO, AND THAT IS NOW RECORDED
+ON THE FAMILY.** Greenwood & Sammon, *"The Disappearing Index Effect"*,
+Journal of Finance (2025): S&P 500 addition abnormal return **7.4% in the
+1990s to 5.2% in the 2000s to 0.8% in the last decade, statistically
+indistinguishable from zero**, while indexation continued to rise; deletions
+**-16.6% to -0.6%**. Bennett, Stulz & Wang (NBER w27593) find the positive
+announcement effect gone and the long-run impact of inclusion negative. Both
+peer-reviewed and replicated — **grade A**, and four decades later than
+Shleifer.
+
+**This is consistent with what the estate already measured.** S210 was tested
+2026-08-24 on 261 events with a candidate pre-registered from Shleifer and
+died at KC4 (p=0.1453) — at the criterion, not at the framework. **The null is
+the EXPECTED result for this family; a pass would be the surprising one.** A
+convention may be built on a decayed effect — that is a pre-registered
+experiment and the loop grades it E — but carrying the 1986 citation without
+the 2025 one would read as a confirmation, and it is not one.
+
+Addendum 84's three limitations are carried onto the family (index-level proxy;
+effective dates rather than announcement dates; add and remove nearly the same
+test), and so is its fourth, which is a **sign error rather than a limitation**:
+S129 and S131 say *"avoid"*, the rule tests holding THROUGH the deletion
+window, so any result on those two reads backwards and they are not runnable
+in this family as specified.
+
+### The spec had never parsed, and that is why nothing noticed
+
+`amos_creation_loop_v21.yaml` — which calls itself *"the authoritative
+structure"* — **could not be loaded by any YAML parser, and had not been
+loadable since v22.** Five values were bare scalars containing a colon-space,
+which YAML reads as a nested mapping. Verified against the committed version:
+it fails at the identical position, so this was not introduced by today's
+edits.
+
+The five are now folded block scalars (`>-`). **No wording was changed, only
+the quoting.** The file now loads: 16 nodes, 27 edges, 23 rulings, 8 build
+steps.
+
+**This is the root cause of the drift, not a side finding.** A specification
+that no tool can read cannot be checked against anything, so a document
+claiming ten families beside a ledger ratifying eleven was invisible by
+construction.
+
+### The mechanism, not the check (R3)
+
+`tests/test_creation_loop_spec_conformance.py`, 8 tests. It parses the spec,
+asserts every node carries an id and a label, asserts every edge names a node
+that exists, and checks the family claims **against the checklist as the
+authority** — asserting the direction rather than mere equality, so that a
+wrong number in the authoritative document cannot be "confirmed" by a matching
+wrong number in the derived one.
+
+**What it does that a careful re-reading would not:** it fails the moment
+either side moves, which is when the drift is cheap. A reading catches a
+disagreement on the day someone looks.
+
+**It found one immediately.** `judge` had no canonical label in
+`amos_creation_loop_glossary.md`, against that file's own closing rule that a
+component is named there BEFORE it appears in any other file. Added, along
+with the four `status_*` values that were missing beside the `status_shadow`
+entry that already existed — `retired` in particular carries a real rule (never
+reactivated; returns only as a new spawn).
+
+**What it deliberately does not check:** that a convention is correct or that
+its citation supports it — R1 questions no mechanism reaches. And it does not
+compare the spec to `run_specifications.GRIDS`, which holds **26 rule
+implementations** against E15a's **eleven conventions**. Those are different
+sets and asserting a relationship between them would invent one.
+
+### Trials
+
+The grid inspections behind this entry read existing `GRIDS` definitions and
+ran no strategy, so no trial was consumed. Recorded here because "no trial" is
+a claim that should be made explicitly rather than by silence.
+
+Status: **M14 BLOCKED, unchanged** — coverage, ground truth, Sharia authority.
+Creation-loop Phase 0 continues; items C and D remain.

@@ -1,0 +1,195 @@
+"""The creation-loop spec must parse, and its family claims must match the checklist.
+
+**THE GAP THIS CLOSES, NAMED BEFORE THE BUILD (R3).** On 2026-08-27 the spec
+said `E15a's ten` and listed `[ratio, threshold_macro]` as carrying no
+convention. Both were false and had been for a day:
+
+* `event` was ratified as the ELEVENTH family on 2026-08-26 (ledger addendum
+  84, "E15a eleventh family, `event`") and implemented the same day as
+  `run_specifications.event_window`.
+* `ratio`'s convention was ruled on 2026-08-26 (ledger addendum 83) from
+  Gatev, Goetzmann & Rouwenhorst (2006), so it is no longer `SPEC SILENT`.
+
+The code had both. The ledger had both. The spec and the checklist's own
+summary paragraph had neither. **Nothing noticed, because nothing read the
+spec** — it could not even be parsed (five bare scalars carried a colon-space,
+which YAML reads as a nested mapping), so no tool could have checked it.
+
+**WHAT THIS DOES THAT A READING WOULD NOT.** A human comparing the two
+documents catches a disagreement on the day they look. This fails the moment
+either side moves, which is when the drift is cheap. That is the difference
+between a check and a mechanism, and it is why the gap is closed here rather
+than by re-reading the spec more carefully.
+
+**WHY THE CHECKLIST IS THE AUTHORITY AND THE SPEC IS NOT.** The checklist's
+family section carries each convention's parameters and its R1 provenance;
+E15a was ratified there. The spec's `family_count` exists only so that a change
+to the number is visible in the spec's own history. Where they disagree the
+checklist wins, and this module asserts that direction rather than merely
+asserting equality — an equality check would let a wrong number in the
+authoritative document be "confirmed" by a matching wrong number in the
+derived one.
+
+**WHAT THIS DOES NOT CHECK.** That a convention is *correct*, or that its
+citation supports it. Those are R1 questions for a reader; nothing mechanical
+reaches them. It also does not check the spec against the CODE's family
+grids — `run_specifications.GRIDS` holds 26 rule implementations, which is a
+different and larger set than E15a's eleven CONVENTIONS, and conflating them
+would assert a relationship that does not exist.
+"""
+
+from __future__ import annotations
+
+import re
+from pathlib import Path
+
+import pytest
+
+yaml = pytest.importorskip("yaml")
+
+REPO = Path(__file__).resolve().parents[1]
+SPEC = REPO / "amos_creation_loop_v21.yaml"
+CHECKLIST = REPO / "Strategy-Intake-Feasibility-Checklist.md"
+GLOSSARY = REPO / "amos_creation_loop_glossary.md"
+
+#: `### 7. `vol_target` — inverse-volatility weighting` and its ten siblings.
+#: Anchored on the numbered heading because the checklist uses that form for
+#: the family sections and nowhere else.
+FAMILY_HEADING = re.compile(r"^### (\d+)\.\s+`([a-z_]+)`", re.MULTILINE)
+
+#: A family section that declines to carry a convention says so in these words.
+NO_CONVENTION = "**NO CONVENTION."
+
+
+def _spec() -> dict:
+    return yaml.safe_load(SPEC.read_text(encoding="utf-8"))
+
+
+def _family_sections() -> dict[str, str]:
+    """Each family's name mapped to its section body, in checklist order."""
+    text = CHECKLIST.read_text(encoding="utf-8")
+    hits = list(FAMILY_HEADING.finditer(text))
+    assert hits, "no numbered family headings found in the checklist"
+    out = {}
+    for n, hit in enumerate(hits):
+        end = hits[n + 1].start() if n + 1 < len(hits) else len(text)
+        out[hit.group(2)] = text[hit.start():end]
+    return out
+
+
+def _conventions_node() -> dict:
+    return next(n for n in _spec()["nodes"] if n["id"] == "family_conventions")
+
+
+# ------------------------------------------------------------------ it parses
+
+def test_the_spec_parses_at_all():
+    """**The check that had to come first.** Every other assertion here is
+    unreachable while the file cannot be loaded, and it could not be loaded
+    for the whole of v22's life."""
+    spec = _spec()
+    assert isinstance(spec, dict), "the spec did not load as a mapping"
+    for required in ("meta", "nodes", "edges"):
+        assert required in spec, f"the spec lost its {required!r} section"
+
+
+def test_every_node_carries_an_id_and_a_label():
+    missing = [n for n in _spec()["nodes"] if not n.get("id") or not n.get("label")]
+    assert not missing, f"nodes without an id or a label: {missing}"
+
+
+def test_every_edge_names_nodes_that_exist():
+    """An edge to a node that does not exist is a diagram that cannot be drawn.
+
+    `judge.g4`, `judge.g3` and `judge.g5` address a gate inside the judge, so
+    the node part is taken before the dot.
+    """
+    spec = _spec()
+    ids = {n["id"] for n in spec["nodes"]}
+    dangling = []
+    for edge in spec["edges"]:
+        for endpoint in edge[:2]:
+            if str(endpoint).split(".")[0] not in ids:
+                dangling.append((endpoint, edge))
+    assert not dangling, f"edges naming unknown nodes: {dangling}"
+
+
+# ------------------------------------------------- the family count and its list
+
+def test_the_family_count_matches_the_checklist():
+    """The checklist is the authority; the spec's number must follow it."""
+    ratified = _family_sections()
+    claimed = _conventions_node()["family_count"]
+    assert claimed == len(ratified), (
+        f"the spec claims {claimed} families and the checklist ratifies "
+        f"{len(ratified)}: {sorted(ratified)}. The checklist is the "
+        "authority — E15a was ratified there and each entry carries its own "
+        "R1 provenance. Correct the spec, not the checklist.")
+
+
+def test_the_families_without_a_convention_are_exactly_those_the_checklist_marks():
+    """`SPEC SILENT` is a governance state, and the spec re-routes budget on it.
+
+    A family wrongly listed here has its exploration budget re-routed away for
+    no reason; a family wrongly absent gets spawned with no convention to
+    supply the gaps.
+    """
+    silent = {name for name, body in _family_sections().items()
+              if NO_CONVENTION in body}
+    claimed = set(_conventions_node()["no_convention_families"])
+    assert claimed == silent, (
+        f"the spec lists {sorted(claimed)} as carrying no convention; the "
+        f"checklist marks {sorted(silent)}. `ratio` moved out of this set on "
+        "2026-08-26 when its convention was ruled, and the spec did not "
+        "follow for a day.")
+
+
+def test_every_family_named_as_silent_actually_exists():
+    """A re-route target that is not a family is a budget share going nowhere."""
+    families = set(_family_sections())
+    claimed = set(_conventions_node()["no_convention_families"])
+    assert claimed <= families, (
+        f"the spec names {sorted(claimed - families)} as families without a "
+        f"convention, and the checklist has no such family: {sorted(families)}")
+
+
+def test_the_event_family_is_present_and_records_that_its_effect_has_decayed():
+    """**The one family whose citation the literature has since overturned.**
+
+    `event` cites Shleifer (1986) for downward-sloping demand curves. Greenwood
+    & Sammon, *The Disappearing Index Effect*, Journal of Finance (2025),
+    measure the S&P addition abnormal return falling 7.4% in the 1990s to 0.8%
+    in the last decade — statistically indistinguishable from zero. The estate
+    has already reproduced that null: S210 died at KC4 with p=0.1453.
+
+    A convention may absolutely be built on a decayed effect — that is a
+    pre-registered experiment, and the loop grades it E. What is not
+    acceptable is carrying the 1986 citation without the 2025 one, because a
+    reader would take the family for a confirmation rather than a test.
+    """
+    sections = _family_sections()
+    assert "event" in sections, (
+        "the `event` family was ratified 2026-08-26 (ledger addendum 84) and "
+        "is implemented as run_specifications.event_window, but the checklist "
+        "carries no section for it")
+    body = sections["event"]
+    assert "Shleifer" in body, "the event convention lost its primary source"
+    assert "Greenwood" in body or "Disappearing Index" in body, (
+        "the event family cites Shleifer (1986) without the replication that "
+        "measured the effect to zero. The counter-evidence is what makes this "
+        "family grade E rather than a confirmation.")
+
+
+# ------------------------------------------------------------------- glossary
+
+def test_every_node_has_a_canonical_label_in_the_glossary():
+    """The glossary's own closing rule: a component is named there BEFORE it
+    appears anywhere else. `controls`, `holdout`, `embargo` and friends are
+    glossary entries without being nodes, which is the allowed direction."""
+    glossary = GLOSSARY.read_text(encoding="utf-8")
+    missing = [n["id"] for n in _spec()["nodes"]
+               if f"`{n['id']}`" not in glossary]
+    assert not missing, (
+        f"nodes with no canonical label in the glossary: {missing}. The "
+        "glossary's last line requires the label to exist before the "
+        "component appears in any other file.")

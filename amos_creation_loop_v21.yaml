@@ -1,6 +1,15 @@
 # AMOS — Strategy Creation Loop, spec v22 (2026-08-27) — final draft; comprehension-check fixes Q1/Q2/Q3/Q5/Q7 applied
 # Companion to amos_creation_loop_v22.svg. This file is the authoritative structure; the SVG is for humans.
 # Status: PLAN ONLY. No build authorised. Every "ruling" below is from the in-chat running list, batched for ledger addendum.
+#
+# 2026-08-27 — THIS FILE NOW PARSES. It did not before, and had not since v22:
+#   five values were bare scalars containing a colon-space, which YAML reads as
+#   a nested mapping. A file that calls itself "the authoritative structure"
+#   while being unreadable by any tool is authoritative only to humans, and the
+#   build has to consume it. The five are now folded block scalars (`>-`);
+#   NO WORDING WAS CHANGED, only the quoting. Guarded by
+#   tests/test_creation_loop_spec_conformance.py, which parses it and checks its
+#   family claims against the ratified checklist.
 # Evidence grades: A = peer-reviewed, replicated · B = practitioner-measured, self-published · E = pre-registered experiment, unproven · "" = design decision
 
 meta:
@@ -87,7 +96,11 @@ nodes:
   - id: known_knowns_inventory
     label: Published-effect inventory (known-knowns queue)
     grade: A
-    rule: a maintained list of published, replicated effects with citations (trend, carry, value, low-vol, seasonality, short-term reversal, volatility risk premium, breakout); feeds edge_screen's known-known tier. The archived 244 v1.7 rows are an IDEA inventory, not a queue: they re-enter only as new spawns citing their v1.7 id (R-EST-3s; comprehension Q3)
+    rule: >-
+      a maintained list of published, replicated effects with citations (trend, carry, value, low-
+      vol, seasonality, short-term reversal, volatility risk premium, breakout); feeds edge_screen's
+      known-known tier. The archived 244 v1.7 rows are an IDEA inventory, not a queue: they re-enter
+      only as new spawns citing their v1.7 id (R-EST-3s; comprehension Q3)
 
   - id: tier_budget
     label: Research budget allocation by prior strength
@@ -116,8 +129,33 @@ nodes:
   - id: family_conventions
     label: Strategy-class conventions (pre-cutoff validation)
     grade: E
-    rule: per family (E15a's ten): fixed entry, hold, exit, candidate + small variant set; exits in volatility units
-    no_convention_families: [ratio, threshold_macro] — spawn returns SPEC SILENT; the exploration budget share that lands on these shapes re-routes automatically to the other tiers/families and is reported per phase, until a convention is authored by ruling (fix 5)
+    rule: >-
+      per family (E15a's ELEVEN — corrected 2026-08-27, see below): fixed entry, hold, exit,
+      candidate + small variant set; exits in volatility units
+    family_count: 11
+    family_count_note: >-
+      Corrected from ten 2026-08-27. `event` was ratified as the eleventh on 2026-08-26 (ledger
+      addendum 84, "E15a eleventh family, event") because the other ten all read a CONTINUOUS PRICE
+      SERIES and derive a position per bar, while dated-event strategies have no per-bar signal at
+      all. Wedging index-add front-running into `breakout` is what produced the 74-collapse. THE
+      COUNT IS AUTHORITATIVE IN Strategy-Intake-Feasibility-Checklist.md's family section AND
+      NOWHERE ELSE — this key carries the number only so that a change to it is visible here.
+    no_convention_families: [threshold_macro]
+    no_convention_note: >-
+      Spawn returns SPEC SILENT for these shapes; the exploration budget share that lands on them
+      re-routes automatically to the other tiers/families and is reported per phase, until a
+      convention is authored by ruling (fix 5). `ratio` was REMOVED from this list 2026-08-27 — its
+      convention was ruled 2026-08-26 (ledger addendum 83) as a log ratio z-scored on a strictly
+      trailing window, entry at 2.0 sd, sweep 1.5/2.0/2.5 over 126/252/504 bars, sourced to Gatev,
+      Goetzmann & Rouwenhorst (2006). It is no longer SPEC SILENT and its budget share no longer
+      re-routes.
+    event_family_is_grade_E: >-
+      the `event` convention cites Shleifer (1986), and the effect has since been measured to zero —
+      Greenwood & Sammon, "The Disappearing Index Effect", Journal of Finance (2025): S&P addition
+      abnormal return 7.4% (1990s) -> 5.2% (2000s) -> 0.8% (last decade, indistinguishable from
+      zero); deletions -16.6% -> -0.6%. Consistent with the estate's own S210 death at KC4
+      (p=0.1453). The null is the EXPECTED result for this family; a pass would be the surprising
+      one.
     fit: pooled across instruments (Carver) — EXPERIMENT E1 with kill criterion; Davey's per-market view is the counter-hypothesis
     validate: on data BEFORE a recorded cutoff (never on future held-outs); re-validation uses only data after the convention's last use; cutoff recorded in F19 (2nd-test fix 2)
     forward_feedback: running scores grouped by family; whole-family fade → re-validate convention
@@ -191,7 +229,9 @@ nodes:
             - parameter_plateau: pre-registered candidate sits on a plateau; fail if score turns negative one step away in any parameter   # A/B
             - regime_lag: measured filtered-label lag < median holding period   # design
             - drawdown_envelope: 95th-pct drawdown from trade-order resampling <= drawdown limit (see drawdown_limit)   # B
-            - cost_speed_limit: expected cost in Sharpe units <= family cost ceiling (Carver: ~1/3 of pre-cost SR; his speed limit 0.13 SR/yr)   # B
+            - cost_speed_limit: >-
+                expected cost in Sharpe units <= family cost ceiling (Carver: ~1/3 of pre-cost SR;
+                his speed limit 0.13 SR/yr)
           drawdown_limit:   # Drawdown stop-out quantile (triple penance) — R-EST-3o — calculated, never chosen
             loss_quantile: strategy's own maximum-loss quantile at 95%, from mean, volatility AND serial correlation (Bailey & López de Prado stop-out framework)
             time_quantile: triple-penance rule — time under water > 3x the time to accumulate the quantile loss at 95% => falsified, not unlucky
@@ -282,7 +322,8 @@ rulings_in_chat_running_list:
   - R-EST-3e: exit sweep at detection consumed as ensemble, never a pick
   - R-EST-3f: arm labels = Meta-labelled unconditional signal / Regime-switching rule selection / Conditional forecast combination
   - R-EST-3g: research-keyword labels for all boxes (applied v10)
-  - R-EST-3h: arms collapsed into one nested test: position = signal × w(regime)
+  - R-EST-3h: >-
+      arms collapsed into one nested test: position = signal × w(regime)
   - R-EST-3i: Section F (F17–F26, F27) ratified; E10/E13 amended
   - R-EST-3j: Monte Carlo placed — stationary-bootstrap null as placebo beside regime-weight test; trade-resampling drawdown as g1 door and at sizing; bar-permutation optional
   - R-EST-3k: five-dial break-point profile at g1, recorded as F28; decay monitor attributes failures to the first dial crossed and routes the lesson

@@ -439,11 +439,19 @@ its pool cannot be deflated at all.
 
 ## E15a — Family conventions
 
-**RATIFIED by Hussain, 2026-08-25.** Ten families, set out in full at the
-end of this file. Two of the ten — `ratio` and `threshold_macro` — carry NO
-convention and return `SPEC SILENT` by default, because the field has no
-published standard for them and inventing one would be a specification act
-wearing a citation's clothes.
+**RATIFIED by Hussain, 2026-08-25. Amended twice since — read the count from
+the section at the end of this file, not from here.** ~~Ten families~~
+**Eleven** families, set out in full at the end of this file. ~~Two of the
+ten — `ratio` and `threshold_macro` — carry NO convention~~ **One of the
+eleven — `threshold_macro` — carries NO convention** and returns `SPEC SILENT`
+by default, because the field has no published standard for it and inventing
+one would be a specification act wearing a citation's clothes.
+
+*(Amendments, both applied here 2026-08-27: `event` ratified as the eleventh
+family 2026-08-26, ledger addendum 84; `ratio`'s convention ruled 2026-08-26,
+ledger addendum 83, so it is no longer `SPEC SILENT`. Both were in force and
+in code for a day while this paragraph said otherwise — which is the drift a
+restated count always produces, and why the count now lives in one place.)*
 
 The two rules governing their use are stated there and are load-bearing:
 a convention supplies only what the spec OMITS, and it is CITED on the run
@@ -636,11 +644,18 @@ specific idea. Every run states which fields came from here.
 
 ---
 
-## The ten families
+## The eleven families
+
+*(Read "ten" until 2026-08-27. `event` was ratified as the eleventh on
+2026-08-26 and implemented the same day; this heading and the section it names
+had not caught up. The count is now stated in one place only — here — because
+two places is how it drifted.)*
 
 Every entry carries its provenance under R1. **Where no published convention
 exists, that is stated — a fabricated citation would be worse than an honest
-a-priori.**
+a-priori.** Of the eleven, **one still declines to exist**: `threshold_macro`
+returns `SPEC SILENT`. `ratio` did too until its convention was ruled on
+2026-08-26.
 
 ### 1. `breakout` — channel breakout
 
@@ -763,16 +778,44 @@ directly.*
 
 ### 9. `ratio` — cross-asset ratio signal
 
-**NO CONVENTION. `SPEC SILENT` by default.**
+*(This entry read **"NO CONVENTION. `SPEC SILENT` by default"** until
+2026-08-27. That blank was the original ratification's deliberate decision,
+not an oversight — four strategies name both legs and none names a
+destination, and "rotate accordingly" was as specific as they got. A
+convention was subsequently **ruled by Hussain 2026-08-26**, ledger addendum
+83 "E15a `ratio` convention", and this section had not caught up. The
+reasoning for the original blank is retained above because it is still why
+the convention had to be ruled rather than assumed.)*
 
-There is no canonical parameterisation for "trade on the copper/gold ratio."
-The signal could be a level, a moving-average cross of the ratio, a z-score or
-a rate of change; each is a different strategy, and choosing between them is
-a specification act, not a default.
+| | |
+|---|---|
+| entry | log ratio of the two legs, z-scored on a strictly trailing window of **L** bars, enter at **Z** standard deviations |
+| exit | reversion of the z-score |
+| candidate | **L=252, Z=2.0** |
+| sweep | Z ∈ {1.5, 2.0, 2.5} × L ∈ {126, 252, 504} |
 
-**A strategy in this family is not runnable until its own spec names the
-form.** S049 is the standing example: scored, ranked, and given a data vendor
-before anyone checked what its trigger actually was.
+**R1 — primary source cited:** Gatev, Goetzmann & Rouwenhorst (2006), the
+distance method. 1.5/2.0/2.5 sd is the conventional threshold grid across that
+literature and 2.0 the most-cited default; 252 bars is Gatev's one-year
+formation period.
+
+Two implementation choices, both deliberate: the ratio is taken in **logs**,
+because a raw price ratio is bounded below by zero and skewed, so "cheap" and
+"rich" are not symmetric; and the window is **strictly backward**, the same
+causality rule as `filtered_labels`.
+
+**THREE LIMITATIONS SURFACED BEFORE THE RULING, NOT AFTER — carry them onto
+every row in this family.** *(a)* Gatev's published Sharpes are for a
+**long-short spread** and this estate is long-only; what is testable here is a
+rotation carrying full directional exposure to whichever leg it holds, so the
+return is dominated by the commodity's own trend rather than by convergence,
+and **a result here is not evidence for or against pairs trading in these
+assets.** *(b)* Recent evidence is far worse than the foundational paper —
+2021–2024 out-of-sample is **−2.15%/yr with a −20.63% worst drawdown**; the
+frequently-quoted ~11% spans 1962–2024. *(c)* **S115, S194 and S049 are one
+shared trade, not three** — six-month correlations gold/silver 0.83,
+silver/copper 0.72, gold/copper 0.61 — and the duplicate detector groups on
+(family, tickers, params) so it cannot see economic equivalence.
 
 ### 10. `threshold_macro` — macro level trigger
 
@@ -782,6 +825,69 @@ before anyone checked what its trigger actually was.
 standard. Where a spec names the level (S054's ruling names VIX > 40, HY OAS >
 800bps), that level is `from spec` at precedence level 1. Where it does not,
 there is nothing to inherit.
+
+### 11. `event` — dated-event window
+
+**RATIFIED by Hussain 2026-08-26** (ledger addendum 84, "E15a eleventh family,
+`event`"); implemented as `run_specifications.event_window`. *(Added to this
+section 2026-08-27. The section heading read "The ten families" and carried no
+entry for this family for a day after the ruling — the code and the ledger had
+it, the governing document did not.)*
+
+**WHY IT IS A FAMILY AND NOT A VARIATION.** The other ten all read a
+CONTINUOUS PRICE SERIES and derive a position per bar. Strategies that trade
+around dated events — index additions and deletions, rebalance flows, new
+listings — have no per-bar signal at all; the position is a function of
+distance from an event date. **Wedging index-add front-running into `breakout`
+is precisely what produced the 74-collapse**, which is why the amendment was
+taken rather than worked around.
+
+| | |
+|---|---|
+| entry | enter **O** bars from each event date of kind **K** |
+| exit | exit after **H** bars held (time barrier only) |
+| candidate | **K=add, O=−5, H=10** |
+| sweep | K ∈ {add, remove} × O ∈ {−5, −1, 0} × H ∈ {5, 10, 21} |
+
+**R1 — primary source cited:** Shleifer (1986), downward-sloping demand curves
+for stocks. **O=−5 is not chosen here** — it is the front-run that S128 and
+S129 name in their own titles, so the candidate is read from the specs rather
+than set for them.
+
+**THE FOUNDATIONAL EFFECT HAS BEEN MEASURED TO ZERO IN THE MODERN SAMPLE, AND
+THIS FAMILY IS THEREFORE GRADE E — A PRE-REGISTERED EXPERIMENT, NOT A
+CONFIRMATION.** Greenwood & Sammon, *"The Disappearing Index Effect"*, Journal
+of Finance (2025): the abnormal return on S&P 500 addition falls **7.4% in the
+1990s → 5.2% in the 2000s → 0.8% in the last decade, statistically
+indistinguishable from zero**, while indexation continued to rise. Deletions
+follow the same path, **−16.6% in the 1990s → −0.6% in 2010–2020**. Bennett,
+Stulz & Wang (NBER w27593) find the positive announcement effect gone and the
+long-run impact of inclusion negative. *Both peer-reviewed and replicated —
+grade A, and they postdate Shleifer by four decades.*
+
+**This is consistent with what the estate has already measured**: S210 was
+tested 2026-08-24 on 261 events with a candidate pre-registered from Shleifer
+and **died at KC4 (p=0.1453)** — at the criterion, not at the framework. The
+literature predicts exactly that outcome, so the null is the expected result
+here and a pass would be the surprising one.
+
+**THREE LIMITATIONS, RECORDED ON EVERY ROW IN THIS FAMILY.** *(a)*
+**Index-level proxy, and this is the central one** — the strategies are about
+the ADDED NAME, the stock forced into index portfolios, and the estate prices
+the INDEX. This measures whether SPY moves around membership changes, a weaker
+and different claim. *(b)* **Effective dates, not announcement dates** —
+front-running "T−5 ahead of forced demand" needs the ANNOUNCEMENT, which
+precedes the effective date and is absent from the source. *(c)* **Add and
+remove are nearly the same test here** — most index changes pair an addition
+with a deletion on the same date, measured 47.2% vs 47.0% in-market, so
+S128/S130 and S129/S131 land near-identically for reasons of construction and
+the duplicate detector cannot see it because their params differ.
+
+**A FOURTH, AND IT IS A SIGN ERROR NOT A LIMITATION.** S129 and S131 say
+*"avoid"*, and being flat is the null position of a long-only estate. The rule
+as implemented tests holding THROUGH the deletion window — the inverse of the
+stated trade — so **any result on those two reads backwards.** They are not
+runnable in this family as specified.
 
 ---
 
