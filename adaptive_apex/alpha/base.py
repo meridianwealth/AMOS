@@ -9,7 +9,9 @@ from adaptive_apex.features.combine import FeatureBundle
 #: A model whose scorecard row has NOT been established.
 #:
 #: **Recorded, never inferred.** The library
-#: (`Adaptive_Apex_Strategy_Scorecard_Final_3.xlsx`, 244 rows) and the
+#: (`ARCHIVE_Strategy_Scorecard_v1.7_LLM_panel.xlsx`, 244 rows — archived
+#: 2026-08-27; the live file of the old name is now the creation loop's
+#: F-series template and holds no v1.7 rows) and the
 #: implemented models drifted apart because nothing linked them: `ema_regime_v3`
 #: was ruled into `strategy.active` and only afterwards found to have no slotted
 #: row, its four nearest analogues all rejected by the panel. Nothing surfaced

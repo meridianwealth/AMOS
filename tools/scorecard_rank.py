@@ -50,9 +50,30 @@ from pathlib import Path
 from typing import Any
 
 REPO_ROOT = Path(__file__).resolve().parent.parent
-WORKBOOK = REPO_ROOT / "Adaptive_Apex_Strategy_Scorecard_Final_3.xlsx"
 
-SHEET_SCORECARD = "Strategy scorecard"
+#: **REPOINTED AT THE ARCHIVE, 2026-08-27.** This module computes R, V, T and U
+#: — the panel-derived quantities of the v1.7 scorecard. The live workbook was
+#: replaced the same day by the creation loop's F-series template, which
+#: produces none of them: nothing in loop spec v22 yields a conviction score or
+#: an EVoI rank, and the seven panel columns have no counterpart there.
+#:
+#: **THIS IS NOT A CHECK BEING RELAXED TO PASS (R3).** The 244 rows and the
+#: 1,220-row judgment log were not deleted; they were archived intact, with
+#: every id keeping its `v1.7` suffix. The assertions are unchanged and run
+#: against the same data — the data moved and this constant follows it. What is
+#: guarded is now stated exactly: **the ARCHIVE's integrity**, which is
+#: load-bearing rather than historical, because `known_knowns_inventory`
+#: (R-EST-3s) routes those 244 rows back into the loop as new spawns citing
+#: their v1.7 id. A corrupted archive breaks that citation route.
+#:
+#: The alternative was retiring ~28 tests. That would have discarded live
+#: guarantees — item #25's averaged-rank rule, #32's V inversions, #34's
+#: entropy correction — to avoid changing one path.
+WORKBOOK = REPO_ROOT / "ARCHIVE_Strategy_Scorecard_v1.7_LLM_panel.xlsx"
+
+#: The archive names the sheet for what it holds rather than for its former
+#: role; the judgment log kept its name.
+SHEET_SCORECARD = "v1.7 scorecard — all 244 rows"
 SHEET_JUDGMENTS = "LLM judgments (per model)"
 
 FAMILY_FLOOR = 8          # families below this rank on the global percentile

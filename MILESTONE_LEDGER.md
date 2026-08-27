@@ -20835,3 +20835,105 @@ was run and no parameter swept.
 
 Status: **M14 BLOCKED, unchanged.** Creation-loop Phase 0 continues; item D
 (the scorecard and its 28 tests) is the last before Phase 1.
+
+---
+
+## Addendum 97 — the suite is green, and the archive was missing the rules its data is judged against
+
+**Date:** 2026-08-27
+**Suite:** **3,102 collected, 3,095 passed, 0 failed, 0 errors, 7 skipped.**
+Before this act: 3,102 collected, 3,067 passed, 16 failed, 12 errors. **The 28
+non-passing are gone and not one assertion was weakened to do it.**
+
+Creation-loop Phase 0, item D — the last before Phase 1.
+
+### The choice, and why relocation beat retirement
+
+The emptied live workbook had been held uncommitted all day because 28 tests
+read the 244-row v1.7 book. Two routes: retire them as superseded, or follow
+the data.
+
+**The data had not been deleted.** It was archived intact that morning. Every
+one of the 28 tests guards a property of a dataset that still exists, so the
+route was relocation: `tools/scorecard_rank.WORKBOOK` and
+`research/strategy_library.WORKBOOK` now name
+`ARCHIVE_Strategy_Scorecard_v1.7_LLM_panel.xlsx`, with the sheet name the
+archive actually uses.
+
+**THIS IS NOT A CHECK RELAXED TO PASS (R3).** The assertions are unchanged and
+run against the same rows. What is guarded is now stated exactly: **the
+archive's integrity** — which is load-bearing rather than historical, because
+`known_knowns_inventory` (R-EST-3s) routes those 244 rows back into the loop as
+new spawns citing their `v1.7` id.
+
+**Every consumer was checked before repointing.** `scorecard_rank` is imported
+by tests only. `strategy_library` is imported by ten scripts, all v1.7-era
+library runners; the current runner `run_specifications.py` does not import it —
+it reads `data/specifications/section_e_library_2026-08-25.json`. No live path
+changed.
+
+**Retiring the 28 would have discarded live guarantees** — item #25's
+averaged-rank rule, #32's 21 V-inversions, #34's entropy correction — to avoid
+changing two constants.
+
+Twenty-one of the 28 went green on the repoint alone. The remaining seven found
+something.
+
+### THE ARCHIVE HAD LOST EVERY CELL COMMENT — 65 OF THEM
+
+**The comments are not decoration; they are the pre-registered rules.** The
+audits recorded in open items #25, #26, #32 and #34 are all audits *against*
+them:
+
+* the **R1 header comment** specifies *"ties = averaged rank"* — item #25 is
+  entirely that rule;
+* the **V1 header comment** specifies `V = rank of [R_raw_normalised × (0.5 +
+  0.5 × U_testable)]` — items #26 and #32;
+* the **U1 header comment** specifies *"U_verdict = normalised Shannon entropy
+  over {slot, review, reject}"* — item #34;
+* the counterparty header comment states *"NOT AN INPUT TO R, V, T OR U"*,
+  which is the whole claim its test exists to prove.
+
+**26 header comments on the scorecard sheet and 65 in total were absent from
+the archive.** The values had been preserved and the specification they are
+judged against had not. An archive that keeps the answers and drops the rules
+cannot support a re-audit, and re-audit is exactly what those four open items
+would need.
+
+Restored from the committed original, matched by header name: 26 to the
+scorecard sheet, 45 across the judgment log.
+
+### AND THE SCHEMA SHEET HAD BEEN DROPPED FOR BEING EMPTY
+
+`Post-test outcomes` was headers-only — 20 columns, no rows — so the archiving
+pass treated it as empty. **All 20 headers carry comments, and
+`n_trials (Bonferroni)` is the column KC4's `k` is read from.** A schema is
+provenance. Copied back with every comment intact; five tests had been failing
+on its absence and were right to.
+
+### What this says about the archiving act itself
+
+The archive was written the same morning and read as complete: 244 rows, 1,220
+judgments, the removed panel columns preserved separately, a README stating the
+disposition. It was complete in *rows* and incomplete in *rules*, and nothing
+about looking at it would have shown that — the sheets are all there and the
+data is all there.
+
+**It was the tests that found it, by failing for a reason nobody predicted.**
+Had they been retired as superseded, the archive would have kept its gap and
+the loss would have surfaced whenever someone next tried to re-audit an R or V
+value — with no way to tell whether the rule had ever been recorded.
+
+### The live workbook
+
+Now committed. Nothing reads it: the two constants point at the archive, and
+the three remaining prose references to its old filename have been corrected —
+they described it as holding 244 rows, which stopped being true this morning.
+
+### Trials
+
+None consumed. Every step read or copied existing files; no strategy was run.
+
+Status: **M14 BLOCKED, unchanged** — coverage, ground truth, Sharia authority.
+**Creation-loop Phase 0 is COMPLETE.** Items A through D are closed, the suite
+is green, and Phase 1 — the six read-only measurements — is next.

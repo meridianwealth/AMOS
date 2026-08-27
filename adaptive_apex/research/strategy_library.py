@@ -1,7 +1,8 @@
 """The 244-strategy scorecard, read rather than copied.
 
 **THE GAP, NAMED BEFORE THE BUILD (R3).** `alpha/registry.py` holds THREE
-strategies. `Adaptive_Apex_Strategy_Scorecard_Final_3.xlsx` holds **244
+strategies. `ARCHIVE_Strategy_Scorecard_v1.7_LLM_panel.xlsx` (archived
+2026-08-27, was `Adaptive_Apex_Strategy_Scorecard_Final_3.xlsx`) holds **244
 screened candidates, 56 slotted, 19 ranked for testing by EVoI**, with a
 five-judge blind panel behind every one. Nothing in `adaptive_apex/` could
 see it.
@@ -54,11 +55,37 @@ from typing import Optional
 #: The workbook, at the repo root where it lives. Named rather than searched:
 #: a module that hunted for a spreadsheet could silently bind to a copy in a
 #: downloads folder and answer from the wrong version of the library.
+#:
+#: **REPOINTED AT THE v1.7 ARCHIVE, 2026-08-27.** This module reads the
+#: 244-row panel-scored library. That library was archived intact on 2026-08-27
+#: — all 244 rows at 39 columns, the full 1,220-row judgment log, and the seven
+#: panel columns that have no counterpart under the creation loop — and the
+#: live workbook became the loop's F-series template, which holds none of it.
+#:
+#: **EVERY CONSUMER OF THIS MODULE IS v1.7-ERA AND WAS CHECKED BEFORE THE
+#: REPOINT.** Ten scripts import it, all of them library-era runners. The
+#: current runner, `scripts/run_specifications.py`, does not: it reads
+#: `data/specifications/section_e_library_2026-08-25.json`. So this points at
+#: the data its readers actually mean, and no live path changes.
+#:
+#: The 244 remain load-bearing rather than merely historical:
+#: `known_knowns_inventory` (R-EST-3s) routes them back into the loop as new
+#: spawns citing their `v1.7` id, which every archived row still carries.
 WORKBOOK = (pathlib.Path(__file__).resolve().parent.parent.parent
-            / "Adaptive_Apex_Strategy_Scorecard_Final_3.xlsx")
+            / "ARCHIVE_Strategy_Scorecard_v1.7_LLM_panel.xlsx")
 
-SHEET_SCORECARD = "Strategy scorecard"
+SHEET_SCORECARD = "v1.7 scorecard — all 244 rows"
 SHEET_JUDGMENTS = "LLM judgments (per model)"
+#: **RESTORED INTO THE ARCHIVE 2026-08-27, having been left out of it.** This
+#: sheet was headers-only — 20 columns, no rows — so the first archiving pass
+#: treated it as empty and dropped it. **A schema is provenance**: all 20
+#: headers carry cell comments, and `n_trials (Bonferroni)` is the column KC4's
+#: `k` is read from. Three tests failed on its absence and were right to.
+#: Copied back from the committed original with every comment intact.
+#:
+#: Its forward role is superseded by the loop's `Judge record (F23-F28)` and
+#: `Forward record` sheets; it is kept because the v1.7 evidence is read
+#: against it.
 SHEET_POST_TEST = "Post-test outcomes"
 
 #: Column indices in `Strategy scorecard`, by the workbook's own header order.

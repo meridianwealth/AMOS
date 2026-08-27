@@ -2,7 +2,8 @@
 does not know.
 
 **THE GAP THIS CLOSES (2026-08-19).** The estate holds a governed 244-strategy
-library — `Adaptive_Apex_Strategy_Scorecard_Final_3.xlsx`, read by
+library — `ARCHIVE_Strategy_Scorecard_v1.7_LLM_panel.xlsx` (archived
+2026-08-27, was `Adaptive_Apex_Strategy_Scorecard_Final_3.xlsx`), read by
 `tools/scorecard_rank.py` under an owner-signed ranking spec — and five
 implemented alpha models. Exactly ONE link existed between them: a comment in
 `breadth_thrust_v1.py` naming S023. For the other four the link was human
