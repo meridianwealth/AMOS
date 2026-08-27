@@ -21202,3 +21202,139 @@ loop can proceed into Phase 2 — the accounting spine needs neither — but gat
 
 Status: **M14 BLOCKED, unchanged.** Creation-loop **Phase 1 complete**; Phase 2,
 the accounting spine, is next.
+
+---
+
+## Addendum 100 — lower-tail correlation, and bonds that stop diversifying exactly when it matters
+
+**Date:** 2026-08-27
+**Suite:** 3,120 collected, 3,113 passed, 0 failed, 7 skipped (3,102 / 3,095
+before; **+18 collected, +18 passed** — the new module's tests and no other
+movement).
+
+Creation-loop Phase 2, item 1. R-CL-17 and R-CL-18 both rule that g4 and the
+trial registry's clustering use DOWNSIDE correlation. Neither had an
+implementation: `capability_inventory --check` returned nothing for
+`exceedance`, `tail dependence` or `downside`, and the estate's only estimator
+was full-sample Pearson.
+
+### The literature, graded
+
+**Longin & Solnik (2001), Journal of Finance** define exceedance correlation as
+the correlation of realisations jointly beyond a threshold, and find that
+correlation between large NEGATIVE returns does not converge to zero but rises
+with the threshold, while correlation between large positive returns decays
+toward zero. **Ang & Chen (2002), Journal of Financial Economics** find the
+same asymmetry between US stocks and the market. **Both grade A — peer-reviewed
+and replicated.** The stated limitation in that literature is that the statistic
+depends on the threshold chosen, which is why the threshold here was measured
+rather than picked.
+
+### It reproduces on our own data
+
+EFA/GSG/IEF/SPY/VNQ daily log returns, 4,800 bars: mean pairwise full-sample
+rho **0.246**, mean pairwise lower-tail rho **0.452 unshrunk / 0.422 as
+reported**. **The tail figure is roughly double the average one.**
+
+Per pair, and this is where it becomes concrete:
+
+| pair | full | tail | premium | joint n | shrunk |
+|---|---|---|---|---|---|
+| EFA SPY | +0.886 | +0.857 | −0.029 | 331 | no |
+| SPY VNQ | +0.750 | +0.674 | −0.076 | 276 | no |
+| GSG SPY | +0.388 | +0.589 | +0.201 | 161 | no |
+| IEF VNQ | −0.153 | +0.263 | **+0.416** | 78 | no |
+| EFA IEF | −0.264 | +0.316 | **+0.580** | 47 | YES |
+| IEF SPY | −0.297 | +0.222 | **+0.519** | 47 | YES |
+| GSG IEF | −0.220 | −0.045 | +0.175 | 37 | YES |
+
+**Bonds diversify equities on the average and stop diversifying them in the
+joint tail — the correlation changes SIGN.** That is the Longin-Solnik
+asymmetry in its starkest form, and it is precisely the case an
+average-correlation diversification test gets wrong. The equity names, already
+obviously one bet, carry a NEGATIVE premium: the tail measure adds nothing
+where the answer was never in doubt and everything where two streams look
+independent.
+
+### The threshold is derived, not chosen
+
+R1 — BASIS: **derived from data.** Lower-tail rho by quantile on that universe:
+
+    q     0.02   0.05   0.10   0.15   0.20   0.25   0.30   0.40   0.50
+    rho   0.247  0.391  0.452  0.452  0.474  0.477  0.479  0.473  0.463
+    min n     3     12     37     77    147    226    319    600    979
+
+Flat from 0.10 through 0.50, collapsing below it as the joint count collapses.
+**0.10 is the smallest — most extreme, most tail-relevant — quantile at which
+the estimate is stable**, and nothing is bought by relaxing it: the figures
+above 0.10 are the same number with more non-tail data mixed in.
+
+The floor is `MIN_TAIL_OBSERVATIONS = 60`, **deliberately the same figure as
+`shortlist.MIN_OVERLAP` and for the same reason**, because inventing a second
+floor for the same kind of question is how two floors drift apart. It counts a
+different population — joint exceedances, not shared dates — and it genuinely
+bites: median 161 per pair against 4,800 shared dates, thinnest at 37.
+
+### A CLAIM THIS ENTRY MADE AND THE MEASUREMENT REVERSED
+
+The module's first docstring argued that a thin tail means a tail-INDEPENDENT
+pair, so full-sample would sit ABOVE it and R-CL-18's shrinkage would tighten
+g4 while loosening clustering. **The measurement says the opposite on both
+counts.**
+
+Every shrunk pair is an IEF pair with a large POSITIVE premium, so full-sample
+sits well BELOW the tail and shrinkage pulls the estimate DOWN:
+
+* **g4 LOOSENS** — a candidate reads as less correlated to the held book than
+  the tail says, so it is easier to pass. **Anti-conservative, and it is the
+  diversification gate.**
+* **clustering TIGHTENS** — less merging, more blocs, higher effective trial
+  count, higher deflation hurdle at g2. Conservative.
+
+Recorded rather than resolved. **R-CL-18 is in force and is implemented as
+written** — a fix that contradicts an in-force ruling is not a fix. What the
+module adds is that `shrunk_toward_full_sample` is returned on the result
+rather than buried, so a g4 caller can see that a flagged pair is an estimate
+biased toward passing. Pinned by
+`test_shrinking_a_thin_pair_whose_tail_exceeds_full_sample_pulls_it_DOWN`, so
+the reasoning cannot silently revert.
+
+### It quantifies Phase 1's own caveat
+
+Addendum 99 reported within-family bloc counts from full-sample Pearson and
+warned they bound splitting from ABOVE, because tail correlations are
+typically higher. **Now measured: 0.452 against 0.246, about 1.8x on this
+universe.** The Phase 1 finding that "one family is one cluster" held for only
+10 of 20 families must be re-measured under this estimator before it is
+believed.
+
+On this universe the bloc structure happens to be identical under both
+measures — (EFA, SPY, VNQ) / (GSG) / (IEF) — so the choice of measure does not
+move clustering here. It moves g4's correlation-to-book substantially for
+anything bond-like.
+
+### No duplication, and the alignment was extracted rather than rewritten
+
+`aligned_observations` and `pearson` were extracted from
+`shortlist._aligned_pairs`, which now composes them. The tail estimator needs
+the aligned OBSERVATIONS rather than the coefficient, because an exceedance
+correlation is taken over a subset of the aligned pairs. Writing that
+alignment again would have been R-002's shape and specifically a third chance
+to reintroduce the positional-pairing bug that once reported rho-bar 0.449
+where the date-aligned truth was 0.619. 110 existing tests confirm the
+extraction is behaviour-preserving.
+
+`tail_clusters` **refuses to default its linkage**. `CLUSTER_LINKAGE = 0.70`
+was calibrated against full-sample correlation and the tail figure runs
+roughly double on the same universe, so silently reusing it would apply a
+threshold from one distribution to another. The tail linkage is an unmeasured
+ruling and the caller must state it.
+
+### Trials
+
+The quantile sweep read existing price series and ran no strategy; no
+selection occurred and no candidate or threshold moved as a result. To be
+migrated into the KC4 registry when Phase 2.2 builds it.
+
+Status: **M14 BLOCKED, unchanged.** Phase 2.1 complete; 2.2 (the trial
+registry) and 2.3 (effective N) follow.

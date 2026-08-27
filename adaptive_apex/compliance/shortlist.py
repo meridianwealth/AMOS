@@ -226,14 +226,30 @@ def mean_pairwise_correlation(series: dict) -> float:
 CLUSTER_LINKAGE = 0.70
 
 
-def _aligned_pairs(series: dict):
-    """Yield (sym_a, sym_b, correlation) for every measurable pair.
+def aligned_observations(series: dict, *, min_overlap: int = MIN_OVERLAP):
+    """Yield (sym_a, sym_b, dates, a_values, b_values) for every measurable pair.
 
-    Extracted 2026-08-20 when `cluster_count` needed the same date-aligned
-    pairwise correlation `mean_pairwise_correlation` computes. A second
-    implementation of it is R-002's shape — and specifically it would have
-    been a second chance to reintroduce the positional-alignment bug that
-    docstring exists to describe.
+    **EXTRACTED FROM `_aligned_pairs` ON 2026-08-27, AND THE REASON IS THE SAME
+    ONE THAT CREATED `_aligned_pairs`.** `research/tail_correlation` needs the
+    date-aligned OBSERVATIONS rather than the correlation computed from them,
+    because an exceedance correlation is taken over a SUBSET of the aligned
+    pairs — those where both legs are below a threshold — and a function that
+    returns only rho has already thrown away what the subsetting needs.
+
+    Writing that alignment a second time in the new module is precisely
+    R-002's shape, and specifically it would have been a third chance to
+    reintroduce the positional-alignment bug that `mean_pairwise_correlation`
+    exists to describe: on the real screened universe, positional pairing
+    reported rho-bar 0.449 where the date-aligned figure was 0.619.
+
+    `min_overlap` is a parameter rather than a constant read here because the
+    tail estimator counts a DIFFERENT population — joint exceedances, not
+    shared dates — and must be able to apply its own floor to that count
+    without silently reusing a figure chosen for another quantity. It is not a
+    way to lower this module's floor: callers here do not pass it.
+
+    Behaviour is otherwise unchanged. Pairs sharing fewer than `min_overlap`
+    dated observations, or with zero variance in either leg, are skipped.
     """
     keys = sorted(series)
     for sym, obs in series.items():
@@ -247,18 +263,53 @@ def _aligned_pairs(series: dict):
         for j in range(i + 1, len(keys)):
             a_all, b_all = series[keys[i]], series[keys[j]]
             shared = sorted(set(a_all) & set(b_all))
-            if len(shared) < MIN_OVERLAP:
+            if len(shared) < min_overlap:
                 continue
             a = [float(a_all[d]) for d in shared]
             b = [float(b_all[d]) for d in shared]
-            n = len(shared)
-            ma, mb = sum(a) / n, sum(b) / n
-            va = sum((x - ma) ** 2 for x in a)
-            vb = sum((x - mb) ** 2 for x in b)
-            if va <= 0 or vb <= 0:
-                continue
-            cov = sum((x - ma) * (y - mb) for x, y in zip(a, b))
-            yield keys[i], keys[j], cov / math.sqrt(va * vb)
+            yield keys[i], keys[j], shared, a, b
+
+
+def pearson(a, b) -> Optional[float]:
+    """Pearson correlation of two equal-length sequences, or None.
+
+    None where either leg has zero variance — 'not measured', which must never
+    be reported as a correlation of zero. Extracted with
+    `aligned_observations` so the full-sample and tail estimators share ONE
+    definition of the coefficient and cannot drift apart on, say, the
+    denominator's degrees of freedom.
+    """
+    n = len(a)
+    if n < 2:
+        return None
+    ma, mb = sum(a) / n, sum(b) / n
+    va = sum((x - ma) ** 2 for x in a)
+    vb = sum((x - mb) ** 2 for x in b)
+    if va <= 0 or vb <= 0:
+        return None
+    cov = sum((x - ma) * (y - mb) for x, y in zip(a, b))
+    return cov / math.sqrt(va * vb)
+
+
+def _aligned_pairs(series: dict):
+    """Yield (sym_a, sym_b, correlation) for every measurable pair.
+
+    Extracted 2026-08-20 when `cluster_count` needed the same date-aligned
+    pairwise correlation `mean_pairwise_correlation` computes. A second
+    implementation of it is R-002's shape — and specifically it would have
+    been a second chance to reintroduce the positional-alignment bug that
+    docstring exists to describe.
+
+    *(2026-08-27: the alignment and the coefficient moved into
+    `aligned_observations` and `pearson`. This function is now their
+    composition and keeps its name, because `mean_pairwise_correlation` and
+    `clusters` both call it and neither should have to know that the tail
+    estimator exists.)*
+    """
+    for a_sym, b_sym, _dates, a, b in aligned_observations(series):
+        rho = pearson(a, b)
+        if rho is not None:
+            yield a_sym, b_sym, rho
 
 
 def clusters(series: dict, *, linkage: float = CLUSTER_LINKAGE) -> tuple:
