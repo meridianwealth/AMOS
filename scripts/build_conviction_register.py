@@ -82,7 +82,79 @@ def build(registered_on: str) -> CalibrationRegister:
                                ruling=RULING)
 
 
-def save(reg: CalibrationRegister) -> None:
+def save(reg: CalibrationRegister, *, touched: set | None = None) -> None:
+    """Write the register, MERGING over whatever is on disk now.
+
+    **THE DEFECT THIS FIXES — a lost update, observed 2026-08-25.** A
+    `run_specifications` pass loads the register at start, runs for forty
+    minutes, and saves at the end. Anything recorded by another process in
+    between was silently overwritten by the runner's stale snapshot. Six
+    Sharia screening dispositions — S105, S133, S175, S201 and two more —
+    reverted to NOT_TESTED with their pre-screening reasons, and the only
+    reason it was caught is that a count came out at 3 where 7 was expected.
+
+    A count that comes out wrong is luck. The next one might not.
+
+    **THE MERGE RULE.** An entry the caller did not touch is taken from DISK,
+    not from the caller's snapshot. `touched` names what this caller actually
+    changed; where it is None, every entry whose outcome differs from the
+    on-disk value is treated as touched, which is the conservative reading for
+    callers that have not been updated yet.
+    """
+    REGISTER.parent.mkdir(parents=True, exist_ok=True)
+    on_disk = {}
+    if REGISTER.exists():
+        try:
+            on_disk = {r["strategy_id"]: r for r in
+                       json.loads(REGISTER.read_text(encoding="utf-8"))["entries"]}
+        except Exception:  # noqa: BLE001 — a corrupt file must not lose the run
+            on_disk = {}
+
+    merged = []
+    for e in reg.entries:
+        disk = on_disk.get(e.strategy_id)
+        mine = {
+            "strategy_id": e.strategy_id, "test_rank": e.test_rank,
+            "conviction": e.conviction, "conviction_raw": e.conviction_raw,
+            "outcome": e.outcome.value, "reason": e.reason, "note": e.note,
+            "known_at_registration": e.known_at_registration,
+        }
+        if disk is None:
+            merged.append(mine)
+            continue
+        if touched is not None:
+            merged.append(mine if e.strategy_id in touched else disk)
+            continue
+        # **NO `touched` SUPPLIED: COMPARE AGAINST WHAT THIS CALLER LOADED.**
+        #
+        # The first attempt compared `mine` against DISK and wrote `mine`
+        # wherever they differed. That is backwards, and its own test caught
+        # it: a difference between my snapshot and disk means EITHER I changed
+        # the entry OR somebody else did, and comparing the two cannot tell
+        # those apart. It reverted exactly the concurrent write it was built
+        # to protect.
+        #
+        # `load()` stamps the snapshot on the register, so "did I change
+        # this?" is answerable without asking the caller to track it.
+        loaded = getattr(reg, "_loaded_snapshot", None)
+        was = (loaded or {}).get(e.strategy_id)
+        if was is None:
+            merged.append(mine)
+        elif (mine["outcome"], mine["note"], mine["reason"]) != was:
+            merged.append(mine)          # I changed it — mine wins
+        else:
+            merged.append(disk)          # I did not — whatever is on disk wins
+
+    REGISTER.write_text(json.dumps({
+        "registered_on": reg.registered_on,
+        "ruling": reg.ruling,
+        "entries": merged,
+    }, indent=1), encoding="utf-8")
+
+
+def _save_wholesale(reg: CalibrationRegister) -> None:
+    """The old unconditional write. Kept only so the merge above can be
+    compared against it in a test."""
     REGISTER.parent.mkdir(parents=True, exist_ok=True)
     REGISTER.write_text(json.dumps({
         "registered_on": reg.registered_on,
@@ -104,8 +176,18 @@ def load() -> CalibrationRegister:
                      note=r["note"],
                      known_at_registration=r["known_at_registration"])
                for r in d["entries"]]
-    return CalibrationRegister(entries, registered_on=d["registered_on"],
-                               ruling=d["ruling"])
+    reg = CalibrationRegister(entries, registered_on=d["registered_on"],
+                              ruling=d["ruling"])
+    # **THE SNAPSHOT AT LOAD TIME**, so `save` can answer "did THIS caller
+    # change this entry?" without the caller having to track it. Without it,
+    # save can only compare its own state against disk, and that cannot
+    # distinguish a change this process made from one another process made —
+    # which is how the first version of the merge reverted the very writes it
+    # existed to protect.
+    reg._loaded_snapshot = {r["strategy_id"]:
+                            (r["outcome"], r["note"], r["reason"])
+                            for r in d["entries"]}
+    return reg
 
 
 def main() -> int:

@@ -272,3 +272,125 @@ def spa_test(*, candidate: str,
         p_consistent=counts["consistent"] / resamples,
         p_upper=counts["upper"] / resamples,
         block_length=block_length, resamples=resamples, seed=seed)
+
+
+# ─────────────────────── where the verdict came from ────────────────────────
+
+@dataclass(frozen=True)
+class SPADecomposition:
+    """**WHY a KC4 verdict came out as it did, and what passing would take.**
+
+    THE GAP THIS CLOSES, found 2026-08-26. `spa_test` returns three p-values
+    and nothing else. Across 244 strategies, 47 cleared KC1 and 0 cleared KC4,
+    and there was no way to say WHICH configuration beat the candidate, by how
+    much, or how far short of significance the whole sweep fell. "Everything
+    failed" and "the bar is unreachable" are different findings and the
+    p-value alone cannot distinguish them.
+
+    **THE FINDING THIS SURFACED IMMEDIATELY.** Hansen's statistic is a maximum
+    over the WHOLE model set, candidate and pool together, so the null being
+    tested is *"no model in this sweep beats the benchmark"* — NOT *"the
+    candidate beats the benchmark"*. Where `argmax` is a pool member rather
+    than the candidate, a rejection would not have validated the candidate at
+    all. That is sound as a KILL gate (if nothing in the sweep beats the
+    benchmark, the candidate certainly does not) and it is NOT a test of the
+    candidate in isolation. The distinction was never recorded anywhere.
+    """
+
+    candidate: str
+    #: Studentised mean loss differential, per model. Higher is better.
+    studentised: dict
+    #: The model achieving the maximum — **the candidate, or a pool member.**
+    argmax: str
+    #: The test statistic actually used (the max above, floored at zero).
+    statistic: float
+    #: 95th percentile of the bootstrapped null distribution of that maximum.
+    #: **THE BAR.** The p-value says whether it was cleared; this says by how
+    #: much it was missed.
+    critical_value_95: float
+
+    @property
+    def candidate_is_argmax(self) -> bool:
+        return self.argmax == self.candidate
+
+    @property
+    def shortfall(self) -> float:
+        """How far the statistic fell short. Negative means it cleared."""
+        return self.critical_value_95 - self.statistic
+
+    @property
+    def candidate_rank(self) -> int:
+        """1 = best in the sweep."""
+        order = sorted(self.studentised, key=lambda k: -self.studentised[k])
+        return order.index(self.candidate) + 1 if self.candidate in order else -1
+
+    def summary(self) -> str:
+        who = ("the CANDIDATE" if self.candidate_is_argmax
+               else f"a POOL MEMBER ({self.argmax})")
+        return (f"{self.candidate}: statistic {self.statistic:.3f} vs the 95% "
+                f"critical value {self.critical_value_95:.3f} "
+                f"(shortfall {self.shortfall:+.3f}); the maximum was achieved "
+                f"by {who}; candidate ranks {self.candidate_rank} of "
+                f"{len(self.studentised)} in the sweep.")
+
+
+def spa_decompose(*, candidate: str,
+                  candidate_returns: Sequence[float],
+                  pool_returns: Mapping[str, Sequence[float]],
+                  benchmark_returns: Optional[Sequence[float]] = None,
+                  block_length: float, resamples: int,
+                  seed: int) -> SPADecomposition:
+    """Re-derive `spa_test`'s intermediates and report them.
+
+    **THIS RECOMPUTES RATHER THAN SHARING STATE, AND THAT IS A KNOWN COST.**
+    `spa_test` returns only p-values, so the intermediates are not reachable
+    without either refactoring it or repeating the arithmetic. Repeating it is
+    R-002's shape — two implementations of one ratified computation — so the
+    agreement is PINNED BY A TEST rather than assumed: see
+    `test_spa_decomposition.py`, which asserts the statistic recomputed here
+    equals the one `spa_test` used on the same inputs and seed.
+
+    If the two ever diverge, that test fails and this function is wrong, not
+    `spa_test`.
+    """
+    n = len(candidate_returns)
+    bench = list(benchmark_returns) if benchmark_returns is not None         else [0.0] * n
+    models = {candidate: list(candidate_returns)}
+    models.update({k: list(v) for k, v in pool_returns.items()})
+    diffs = {k: [r - b for r, b in zip(v, bench)] for k, v in models.items()}
+    names = sorted(diffs)
+    means = {k: st.mean(diffs[k]) for k in names}
+
+    rng = random.Random(seed)
+    boot = {k: [] for k in names}
+    for _ in range(resamples):
+        idx = _stationary_bootstrap_indices(n, block_length, rng)
+        for k in names:
+            d = diffs[k]
+            boot[k].append(sum(d[i] for i in idx) / n)
+
+    omega = {}
+    for k in names:
+        var = st.pvariance([b - means[k] for b in boot[k]])
+        omega[k] = math.sqrt(n * var) if var > 0 else 0.0
+
+    def stud(m, k):
+        return (math.sqrt(n) * m / omega[k]) if omega[k] > 0 else 0.0
+
+    studentised = {k: stud(means[k], k) for k in names}
+    statistic = max([0.0] + list(studentised.values()))
+
+    # `consistent` is the rule KC4 reads (R-KILL-1), so the null distribution
+    # is built under that same recentring — a critical value from a different
+    # rule would not be the bar this gate applies.
+    thr = {k: -(0.25 * n ** -0.25) * omega[k] for k in names}
+    g = {k: (means[k] if means[k] >= thr[k] else 0.0) for k in names}
+    null_max = sorted(
+        max([0.0] + [stud(boot[k][b] - g[k], k) for k in names])
+        for b in range(resamples))
+    crit = null_max[min(int(len(null_max) * 0.95), len(null_max) - 1)]
+
+    return SPADecomposition(
+        candidate=candidate, studentised=studentised,
+        argmax=max(names, key=lambda k: studentised[k]),
+        statistic=statistic, critical_value_95=crit)

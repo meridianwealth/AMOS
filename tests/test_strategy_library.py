@@ -230,9 +230,26 @@ def test_backtested_is_not_one_thing():
     # summary was dropped before the record. Fixed 2026-08-26; identical in
     # shape to the KC1 defect fixed the day before.
     assert e.is_oos_split is not None and "steps" in e.is_oos_split
-    # **`n_trials` is STILL absent**, and that is the half that has not
-    # moved: KC4's k is recorded in the run's own note, not in this column.
-    assert e.n_trials is None
+    # ~~**`n_trials` is STILL absent**, and that is the half that has not
+    # moved: KC4's k is recorded in the run's own note, not in this column.~~
+    #
+    # **STRUCK 2026-08-26 — IT MOVED, AND THIS TEST IS HOW WE KNOW.** `n_trials`
+    # was the fourth of six instances of one defect found on 2026-08-25: a
+    # measurement computed and then lost between the runner and the record.
+    # It was null on all 231 rows while the count sat in
+    # `len(output.trial_returns)` the whole time.
+    #
+    # It is now COUNTED from the trial series a run actually supplied, never
+    # declared — a k that can be edited independently of the grid is a k that
+    # will eventually disagree with it. R-KILL-4 defines k as every
+    # configuration compared, and the deflated Sharpe reported beside it
+    # corrects for exactly that number, so leaving it blank stated the
+    # correction without stating what was corrected for.
+    assert e.n_trials is not None, (
+        "n_trials has gone absent again — the count is computed at every run "
+        "with trials, so a null here means it is being dropped between the "
+        "runner and the record, which is the defect this line used to record")
+    assert "configurations compared" in e.n_trials
     assert any("has not imported" in n for n in e.notes)
     # And the record STATES its gaps rather than leaving them inferred.
     assert any("NOT MEASURED" in n or "walk-forward" in n for n in e.notes)
@@ -402,9 +419,28 @@ def test_s023s_two_superseded_rows_are_marked_as_superseded():
     # The STANDING result is the last row, so `backtest_evidence` reads the
     # measurement and not the retraction.
     #
-    # **Matched by PREFIX, not by exact date.** Re-running S023 is legitimate
-    # and expected — it was re-run on 2026-08-25 when cost moved from a
-    # hardcoded constant to a registry resolution. What must hold is that the
-    # last row is a corrected run and not the supersession marker; pinning the
-    # date made an ordinary re-run look like a regression.
-    assert rows[-1]["run_id"].startswith("S023-breadth-pit-vs-bh-")
+    # ~~`assert rows[-1]["run_id"].startswith("S023-breadth-pit-vs-bh-")`~~
+    #
+    # **STRUCK 2026-08-26. THE PREFIX WAS PINNED TWICE AND BROKE TWICE.** The
+    # comment above records the first repair — the exact DATE was pinned, and
+    # an ordinary re-run looked like a regression — and the fix was to pin the
+    # PREFIX instead. That is the same mistake one step weaker: it assumes the
+    # last row will always come from that particular runner.
+    #
+    # It broke when consolidation appended a `S023-CONSOLIDATED-*` row, which
+    # is a legitimate later row carrying the union of every measurement since
+    # the last retraction. Pinning a naming convention cannot survive a new
+    # kind of row, and new kinds of row are exactly what an append-only ledger
+    # accumulates.
+    #
+    # **THE PROPERTY, NOT THE NAME.** What must hold is that the standing
+    # result is a MEASUREMENT and not a retraction or supersession marker —
+    # that is what makes `backtest_evidence` read a figure rather than a
+    # withdrawal.
+    last = rows[-1]
+    assert not any(w in last["run_id"].upper()
+                   for w in ("SUPERSESSION", "RETRACTION")), (
+        f"S023's standing row is {last['run_id']}, a withdrawal rather than a "
+        "measurement; `backtest_evidence` would read no figure at all")
+    assert any(v is not None for v in (last.get("measured") or {}).values()), (
+        f"S023's standing row {last['run_id']} carries no measurement")

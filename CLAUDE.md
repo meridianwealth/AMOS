@@ -45,6 +45,13 @@ survives any change to its target is a pointer that tells you nothing.
 | **Does this capability already exist?** | **`tools/capability_inventory.py`** — run it with `--check <term>` BEFORE building |
 | What must be true before backtest, paper or live | vault `06-reference/strategy-run-order.md` |
 | What IS a strategy's rule, and what fills the gaps | `Strategy-Intake-Feasibility-Checklist.md` §E and §E15a |
+| **How do I run the library backtest?** | `scripts/run_specifications.py` — pass a `--recorded-on` date; add `--dry-run` to group without executing |
+| **What did a strategy measure, and when?** | the `post_test.jsonl` under that strategy's folder in `data/backtests/`, **last row**. Append-only, so earlier rows are history |
+| **What regime is it, right now?** | `scripts/regime_loop.py` (per-asset, live) and `scripts/cross_asset_loop.py` (one joint view) |
+| **Is a crypto asset tradeable under §8?** | `compliance/crypto_screening.py` — Group A is spot-route, Group B is research-only |
+| **What could this strategy have DONE?** | `research/monte_carlo.py` — drawdown distribution, not the one realised drawdown |
+| **Why did KC4 kill it?** | `adaptive_apex/research/hansen_spa.py`, its `spa_decompose` — which model won, and how far short the bar was |
+| **What IS edge, formally?** | ARCH-06 **§43 G6-2**: lower 95% bound on realised NET Sharpe, after registry costs and modelled impact, over a **pre-registered** window |
 
 The vault is granted to the session via `--add-dir` at `~/Documents/AMOS-vault/`;
 the reference implementations at `C:\dev\AdaptiveApex\meridian-reference\`.
@@ -85,6 +92,14 @@ removed: the facts went stale while the rules stayed true, every time.
   existed). None was a process failure; all four were not knowing what was
   there. The inventory is GENERATED, so unlike a written list it cannot go
   stale and tell you the opposite.
+  *Extended 2026-08-26:* it now scans **`scripts/` and `tools/` as well as
+  `adaptive_apex/`**. It did not before, so every RUNNER and PIPELINE was
+  invisible to it — `scripts/run_specifications.py`, both regime loops, the breadth
+  builder, the vendor fetchers. A session asking "do we have a regime loop?"
+  got no hits and would have built a second one, which is this tool's own
+  failure mode reappearing inside the tool. **A library module says a
+  capability exists; a script says how it is INVOKED, with what inputs, and
+  what it writes.** Both matter before building.
 - **A self-declared placeholder is a SEAM, not an absence.**
   `PlaceholderEstimator` says of itself *"not fitted, not calibrated, not an
   HMM"* — that module is where the implementation goes, not something to

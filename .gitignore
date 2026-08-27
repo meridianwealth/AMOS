@@ -19,3 +19,26 @@ artifacts/paper_test/
 # series (`data/backtests/s023/sp500_breadth_daily_pit.csv`) and its sidecar
 # are tracked — those are the evidence. This is the scratch it was built from.
 artifacts/breadth_pit_cache/
+
+# Console captures from interactive runs. The RECORD of any run is its
+# post_test.jsonl row and its conviction-register note, both tracked; these
+# are the terminal scrollback that produced them. Nothing here is evidence,
+# and a stale one is worse than none — `_spec_run.log` describes a 33-test
+# run superseded within hours by a 62-test one.
+artifacts/_*.log
+
+# Live loop output. `regime_loop_calls.jsonl` and `cross_asset_regime_calls
+# .jsonl` grow every 60 seconds while a loop runs, so committing them means
+# committing a moving file. The loops are re-runnable and their FITTED
+# parameters are what would need pinning, not their tick-by-tick output.
+artifacts/regime_loop_calls.jsonl
+artifacts/cross_asset_regime_calls.jsonl
+
+# Raw constituent volume, 2.8M rows / 90MB, fetched by
+# `scripts/fetch_constituent_volume.py` from a plan we hold. It is SCRATCH:
+# the evidence is the DERIVED breadth series it produces
+# (`artifacts/breadth_series_raw.csv`, 4,183 days, tracked), exactly as
+# `breadth_pit_cache/` is scratch behind the S023 series above. Re-fetchable
+# in one command; the failure list beside it IS tracked, because which four
+# tickers did not arrive changes what the derived series means.
+artifacts/constituent_volume_raw.csv

@@ -72,7 +72,18 @@ def test_a_convention_filled_spec_still_uses_the_family_grid(runner, specs):
     it."""
     conv = [s for s in specs.values()
             if s.get("E15_candidate_and_sweep", {}).get("precedence") != "SPEC"
-            and s["family"] in runner.GRIDS]
+            and s["family"] in runner.GRIDS
+            # **STRUCTURAL PARAMETERS ARE NEVER TAKEN FROM THE GRID**, so a
+            # spec carrying one is not a test of the convention default.
+            # Added 2026-08-26: without this, the first match was S020, whose
+            # `legs` are BTC/GLD — its OWN — against a family default of
+            # GLD/SLV, the example the grid happens to carry. Asserting they
+            # match would have demanded the runner substitute one strategy's
+            # legs for another's, which is the defect the structural carve-out
+            # exists to prevent.
+            and not (set(s.get("E15_candidate_and_sweep", {})
+                         .get("value", {}).get("candidate", {}))
+                     & {"legs", "ticker", "leader", "series", "map", "kind"})]
     assert conv, "no convention-filled specs left to check"
     s = conv[0]
     grid, cand = runner.candidate_for(s)

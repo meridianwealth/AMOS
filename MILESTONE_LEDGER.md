@@ -20293,3 +20293,105 @@ on the EXIT_WEIGHTED path. That coverage gap is what the new file closes, and
 it is recorded here rather than quietly fixed.
 
 Suite after: see the commit. Status: **M14 BLOCKED, unchanged.**
+
+
+---
+
+## Addendum 83 — E15a `ratio` convention. RULED 2026-08-26 (Hussain)
+
+**Status: RATIFIED.** E15a shipped with ten families and `ratio` deliberately
+carried NO convention — that blank was the original ratification's decision,
+not an oversight. Four strategies (S020 BTC/gold, S049 copper/gold, S115
+gold/silver, S194 precious metals) name both legs and none names a
+DESTINATION: "rotate accordingly" is as specific as they get.
+
+### The ruling
+
+Log ratio of the two legs, z-scored on a strictly trailing window, enter at
+**2.0 standard deviations**, exit on reversion. Sweep 1.5/2.0/2.5 over
+126/252/504 bars.
+
+R1 — BASIS: **primary source cited.** Gatev, Goetzmann & Rouwenhorst (2006),
+the distance method. 1.5/2.0/2.5 sd is the conventional threshold grid across
+that literature and 2.0 is the most-cited default; 252 bars is Gatev's
+one-year formation period.
+
+Two implementation choices, both deliberate: the ratio is taken in **logs**,
+because a raw price ratio is bounded below by zero and skewed so "cheap" and
+"rich" are not symmetric; and the window is **strictly backward**, the same
+causality rule as `filtered_labels`.
+
+### What was surfaced before the ruling, not after
+
+**The published Sharpes are for a LONG-SHORT SPREAD and this estate is
+long-only.** Gatev's rule shorts the rich leg; the spread is the return and is
+close to market-neutral. What is testable here is a ROTATION carrying full
+directional exposure to whichever leg it holds, so the return is dominated by
+the commodity's own trend rather than by convergence. **A result here is not
+evidence for or against pairs trading in these assets.**
+
+**Recent evidence is much worse than the foundational paper.** Out-of-sample
+2021-2024 performance for this family is **-2.15% per year** with a -20.63%
+worst drawdown; the 2026 assessment is that the strategy is not dead but *"the
+data-mined version of it is"*. The frequently-quoted ~11% figure spans
+1962-2024. The one encouraging recent gold/silver result used ML regime
+filters, not the plain distance rule implemented here.
+
+**S115, S194 and S049 are ONE SHARED TRADE, NOT THREE.** Six-month
+correlations: gold/silver 0.83, silver/copper 0.72, gold/copper 0.61. The
+pre-flight duplicate detector groups on (family, tickers, params) and CANNOT
+see economic equivalence — it reports them as three distinct tests. Recorded
+on each row.
+
+Status: **M14 BLOCKED, unchanged.**
+
+---
+
+## Addendum 84 — E15a eleventh family, `event`. RULED 2026-08-26 (Hussain)
+
+**Status: RATIFIED.** An amendment to a ratified ruling, taken deliberately.
+
+### The gap
+
+E15a's ten families all read a CONTINUOUS PRICE SERIES and derive a position
+per bar. Six strategies trade around DATED EVENTS — index additions and
+deletions, rebalance flows, new listings — and that is a different shape, not
+a variation on the ten. Wedging index-add front-running into `breakout` is
+precisely what produced the 74-collapse.
+
+### Why the amendment was taken rather than worked around
+
+**The evidence already existed.** S210 was tested 2026-08-24 with 261 events
+and a candidate pre-registered from Shleifer (1986), and died at KC4
+(p=0.1453) — at the criterion, not at the framework. A framework that cannot
+express a strategy it has already measured is the thing that needs changing.
+
+### The shape
+
+Hold the instrument for `hold` bars starting `offset` bars from each event
+date. `offset=-5` is the front-run S128 and S129 name in their own titles.
+Event dates come from the index change log (407 changes, 388 with an added
+ticker). Unblocked S128, S129, S130, S131 and S210.
+
+### Three limitations, recorded on every row
+
+**INDEX-LEVEL PROXY, AND THIS IS THE CENTRAL ONE.** The strategies are about
+the ADDED NAME — the stock forced into index portfolios — and the estate
+prices the INDEX. This measures whether SPY moves around membership changes,
+a weaker and different claim.
+
+**EFFECTIVE DATES, NOT ANNOUNCEMENT DATES.** Front-running "T-5 ahead of
+forced demand" needs the ANNOUNCEMENT, which precedes the effective date and
+is absent from this source.
+
+**ADD AND REMOVE ARE NEARLY THE SAME TEST HERE.** Most index changes pair an
+addition with a deletion on the same date, so the event sets almost coincide —
+measured 47.2% vs 47.0% in-market. S128/S130 and S129/S131 will land
+near-identically for reasons of construction, and the duplicate detector
+cannot see it because their params differ.
+
+**S129 AND S131 SAY "AVOID", AND BEING FLAT IS THE NULL POSITION OF A
+LONG-ONLY ESTATE.** The rule tests holding THROUGH the deletion window — the
+inverse of the stated trade. Any result reads backwards.
+
+Status: **M14 BLOCKED, unchanged.**

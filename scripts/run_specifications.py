@@ -81,7 +81,31 @@ from scripts.build_conviction_register import load as load_register, save
 
 SPEC_FILE = REPO / "data" / "specifications" / "section_e_library_2026-08-25.json"
 PRICES = (REPO / "artifacts" / "gtaa5_basket_prices_raw.csv",
-          REPO / "artifacts" / "asset_class_proxies.csv")
+          REPO / "artifacts" / "asset_class_proxies.csv",
+          # **INSTRUMENTS THE LIBRARY NAMES, FETCHED 2026-08-25.** Sixteen
+          # tickers had been treated as permanent blocks while EODHD_API_KEY
+          # sat in `.env`. Three of them screened clean (CPER, PPLT, PALL);
+          # three failed structurally because their return IS interest (TIP,
+          # MUB, FLOT) and the strategies needing those are NOT_SCOREABLE
+          # rather than killed on evidence. The rest are undecidable without
+          # holdings data, and **undecidable is not a pass** — a ticker being
+          # present in this file does NOT make it eligible. Eligibility is
+          # `compliance/eligibility_registry`, and nothing here changes it.
+          REPO / "artifacts" / "named_instruments_prices_raw.csv",
+          # **FREE, AND I HAD BEEN CALLING THEM PURCHASES.** KRBN is an
+          # ordinary US-listed carbon-allowance ETF and ETH/SOL are §8 Group A
+          # spot assets; all three were one EODHD call away while being
+          # described as blocked on data that had to be bought.
+          REPO / "artifacts" / "extra_instruments_prices_raw.csv",
+          # Currency trusts for the lead-lag pairs. **A CURRENCY HOLDING IS
+          # PERMISSIBLE; AN INTEREST-BEARING DEPOSIT IS NOT** — these carry
+          # the same unresolved deposit-interest question recorded on
+          # FXY/FXF, so being priced here does NOT make them eligible.
+          REPO / "artifacts" / "fx_instruments_raw.csv",
+          # The §8 GROUP A spot-route assets. All ten assess CONDITIONAL via
+          # `crypto_screening`; being priced here does NOT change that — the
+          # eligibility record is `compliance/eligibility_registry`.
+          REPO / "artifacts" / "crypto_group_a_prices_raw.csv")
 
 INTERIM_PER_SIDE_BPS = 5.51
 INTERIM_BASIS = ("IBKR_US_EQUITY@interim-2026-08-21: median half-spread 0.51bp "
@@ -160,6 +184,777 @@ def r_stretch(s, i, p, pos):
     if pos and px >= ma:
         return 0
     return pos
+
+
+#: Non-price series a rule may condition on, keyed as the CSV names them.
+#: Loaded once; empty where the file is absent, so nothing here is required.
+AUX_FILES = (REPO / "artifacts" / "onchain_series_raw.csv",
+             # Breadth computed from the survivorship-free PIT roster.
+             REPO / "artifacts" / "breadth_series_raw.csv",
+             # ETF volume — S257's rule IS a volume threshold.
+             REPO / "artifacts" / "etf_volume_raw.csv",
+             # Leader prices for lead-lag, written as px.<TICKER>.
+             REPO / "artifacts" / "leader_prices_raw.csv")
+_AUX: dict = {}
+
+
+def load_aux() -> dict:
+    """Auxiliary (non-price) series — hash rate, chain TVL.
+
+    **THESE ARE REVISED SERIES AND THE RECORD MUST SAY SO.** Neither
+    blockchain.info nor DefiLlama publishes vintages: today's value for a past
+    date is partly determined after the fact. `onchain_adapter` marks every
+    series `is_revised=True` and refuses to pretend otherwise; a strategy
+    conditioning on one carries that as a stated gap, on the same footing as
+    a regime label whose provenance is unstated.
+    """
+    global _AUX
+    if _AUX:
+        return _AUX
+    for path in AUX_FILES:
+        if not path.exists():
+            continue
+        with path.open(encoding="utf-8") as fh:
+            reader = csv.reader(fh)
+            cols = next(reader)[1:]
+            for row in reader:
+                if not row or not row[0]:
+                    continue
+                for name, v in zip(cols, row[1:]):
+                    if v not in (None, ""):
+                        try:
+                            _AUX.setdefault(name, {})[row[0]] = float(v)
+                        except ValueError:
+                            pass
+    return _AUX
+
+
+def _aux_at(name, d, aux):
+    """Most recent value AT OR BEFORE `d`. **Never a later one.** The series
+    are daily but not aligned to market days, and reaching forward for the
+    next available point is the look-ahead this lookup exists to prevent."""
+    ser = aux.get(name)
+    if not ser:
+        return None
+    v = ser.get(d)
+    if v is not None:
+        return v
+    keys = sorted(k for k in ser if k <= d)
+    return ser[keys[-1]] if keys else None
+
+
+def r_aux_trend(s, i, p, pos):
+    """Hold while an AUXILIARY series is expanding. **The signal is not the
+    price.**
+
+    THE GAP THIS CLOSES. S276 tracks PoW hash rate and shifts weight toward
+    protocols with expanding hash security. No implemented rule could read a
+    non-price series at all, so it was recorded as blocked on data that is in
+    fact published free.
+
+    **STATED GAP: ONE PROTOCOL, SO NO ROTATION.** blockchain.info serves
+    BITCOIN hash rate; the estate holds no hash-rate series for a second PoW
+    chain. This therefore tests the TIMING half of the strategy — hold while
+    hash rate expands — and not the CROSS-PROTOCOL rotation the spec
+    describes. A weaker test, and a different one.
+    """
+    aux = load_aux()
+    name, n = p["series"], p["N"]
+    d = s[i][0]
+    now = _aux_at(name, d, aux)
+    past = _aux_at(name, s[i - n][0], aux) if i >= n else None
+    if now is None or past is None or past <= 0:
+        return 0
+    return 1 if now > past else 0
+
+
+def r_volume_spike(s, i, p, pos):
+    """Enter on a volume spike confirming a move. **THE THRESHOLD IS THE
+    STRATEGY.**
+
+    THE GAP THIS CLOSES. S257 states its mechanism completely — "3x volume
+    spike confirms conviction behind a move; enter with it" — and was recorded
+    as having no entry rule, because no implemented rule could read volume at
+    all. The multiple is the spec's own; only the EXIT is supplied here, which
+    is the same act E15a already performs for every stated family.
+
+    R1 — BASIS: the 3x multiple is **stated in the spec**. The exit is
+    **CONVENTION**: a fixed holding horizon, because the spec names no exit
+    and a volume spike is a point event with no natural end condition.
+    """
+    aux = load_aux()
+    mult, look, hold = p["mult"], p["look"], p["hold"]
+    vol = aux.get(f"vol.{p['ticker']}")
+    if not vol or i < look + 1:
+        return 0
+    d = s[i][0]
+    v = vol.get(d)
+    if v is None:
+        return pos
+    hist = [vol[s[j][0]] for j in range(i - look, i) if vol.get(s[j][0])]
+    if len(hist) < look // 2:
+        return 0
+    avg = sum(hist) / len(hist)
+    # **THE MOVE'S DIRECTION MATTERS.** "Confirms conviction behind a move"
+    # is directional; a spike on a down day confirms selling. Entering on
+    # either would test volume alone, which is a different strategy.
+    up = s[i][1] > s[i - 1][1]
+    if not pos and up and avg > 0 and v >= mult * avg:
+        return hold
+    if pos:
+        return pos - 1 if pos > 1 else 0
+    return 0
+
+
+def r_lead_lag(s, i, p, pos):
+    """Enter this asset after a LEADING asset has moved. **The signal is
+    another instrument's price, not this one's.**
+
+    THE GAP THIS CLOSES. S147 exploits BTC -> ETH -> alt propagation. No
+    implemented rule could read a second instrument, so a strategy whose whole
+    content is the relationship between two series had nowhere to live.
+
+    **STATED GAP: TWO LINKS, NOT THREE.** The spec names a BTC -> ETH -> alt
+    chain; the estate prices BTC, ETH and SOL, so the chain is tested one hop
+    at a time rather than as a propagating sequence.
+    """
+    aux = load_aux()
+    lead = aux.get(f"px.{p['leader']}")
+    n, thr = p["N"], p["threshold"]
+    if not lead or i < n:
+        return 0
+    d, then = s[i][0], s[i - n][0]
+    a, b = lead.get(d), lead.get(then)
+    if a is None or b is None or b <= 0:
+        return pos
+    move = a / b - 1.0
+    if not pos and move >= thr:
+        return 1
+    if pos and move <= 0:
+        return 0
+    return pos
+
+
+def r_divergence(s, i, p, pos):
+    """Price at a local low while VOLATILITY is falling — seller exhaustion.
+
+    THE GAP THIS CLOSES. S266 flags exhaustion when price prints new local
+    lows on falling volatility. Its stated mechanism is a DIVERGENCE between
+    two series computed from one price history, which no implemented rule
+    expressed: `stretch_reversion` reads distance from a mean and is blind to
+    whether volatility is confirming or contradicting the move.
+    """
+    n, v = p["N"], p["vol_window"]
+    if i < n + v + 1:
+        return 0
+    lows = [x for _, x in s[i - n:i]]
+    at_low = s[i][1] <= min(lows)
+    now = _sd(s, i, v)
+    before = _sd(s, i - v, v)
+    if now is None or before is None:
+        return 0
+    falling = now < before
+    if not pos and at_low and falling:
+        return 1
+    if pos and s[i][1] >= sum(x for _, x in s[i - n:i]) / n:
+        return 0
+    return pos
+
+
+def r_dead_cat(s, i, p, pos):
+    """A sharp decline, then a partial bounce — and the bounce is FADED.
+
+    THE GAP THIS CLOSES. S068 states its mechanism completely: 'fade a
+    dead-cat bounce after a sharp decline (continuation down)'. It was
+    recorded as having no mechanism because no implemented rule expressed a
+    SEQUENCE — decline, then bounce, then act — and `stretch_reversion` buys
+    the dip rather than fading the recovery from it.
+
+    **THIS IS A LONG-ONLY ESTATE, AND FADING IS SHORTING.** The stated trade
+    cannot be taken. What is testable is the position the fade implies: BE
+    FLAT, and specifically be flat where a naive dip-buyer would be long. So
+    the rule returns 0 through the bounce and 1 only once price has recovered
+    past its pre-decline level — the continuation-down thesis failing.
+
+    **That is a WEAKER and DIFFERENT test than the spec describes**, and it is
+    stated rather than presented as the strategy. A short-enabled estate would
+    test the fade directly.
+    """
+    n, drop, bounce = p["N"], p["drop"], p["bounce"]
+    if i < 2 * n:
+        return 0
+    peak = max(v for _, v in s[i - 2 * n:i - n])
+    trough = min(v for _, v in s[i - n:i])
+    if peak <= 0 or trough <= 0:
+        return 0
+    fell = (peak - trough) / peak
+    px = s[i][1]
+    if fell < drop:
+        return pos
+    recovered = (px - trough) / max(peak - trough, 1e-9)
+    if not pos and recovered >= 1.0:
+        return 1                      # the decline was undone; thesis failed
+    if pos and px < trough:
+        return 0
+    if recovered >= bounce and recovered < 1.0:
+        return 0                      # inside the bounce — the fade zone
+    return pos
+
+
+def r_martingale_dca(s, i, p, pos):
+    """Baseline buy, then larger buys at successively deeper drawdowns.
+
+    THE GAP THIS CLOSES. S268 states its mechanism completely — 'after a
+    baseline buy, set successively larger safety-order limits' — and had no
+    implemented home because every rule in this runner is LONG/FLAT and this
+    one SCALES.
+
+    **THE SCALING IS THE STRATEGY AND THIS RUNNER CANNOT EXPRESS IT.** E13
+    sizing is `full, single position` because the regime-sizing multipliers
+    are unmade (2026-08-19). So the position returned is binary: in once the
+    baseline triggers, out at the take-profit. **The martingale ladder — the
+    thing that makes it a martingale — is NOT TESTED.**
+
+    Recorded as an approximation, and a severe one. The risk profile of a
+    martingale is dominated by the ladder, so a binary version says almost
+    nothing about the strategy's actual drawdown behaviour. It is run because
+    the entry and exit ARE specified; the sizing is what is missing.
+    """
+    step, take = p["step"], p["take"]
+    if i < 1:
+        return 0
+    px = s[i][1]
+    if not pos:
+        return 1
+    # Entry price is unavailable in this interface, so the take-profit is
+    # measured against the recent trough — a proxy, and named as one.
+    look = p.get("look", 63)
+    if i < look:
+        return pos
+    trough = min(v for _, v in s[i - look:i + 1])
+    if trough > 0 and (px - trough) / trough >= take:
+        return 0
+    return pos
+
+
+def r_aux_extreme(s, i, p, pos):
+    """Enter when an AUXILIARY series hits a panic extreme; exit on reversion.
+
+    THE GAP THIS CLOSES. S012 is the Arms Index (TRIN) at a panic extreme
+    signalling oversold internals. TRIN is a ratio of four market-internal
+    numbers and no price series supplies any of them; the strategy had been
+    labelled as waiting on data that turned out to be a fetch away.
+
+    **THE THRESHOLD IS A PERCENTILE OF THE SERIES' OWN TRAILING HISTORY, NOT
+    AN ABSOLUTE.** A fixed TRIN of 2.0 means different things in different
+    volatility eras, and an absolute cut would be a parameter chosen with
+    hindsight about which eras mattered. The percentile is computed from bars
+    strictly BEFORE the current one — the same causality rule as
+    `filtered_labels`, and for the same reason.
+    """
+    aux = load_aux()
+    name, look, pct = p["series"], p["look"], p["pct"]
+    ser = aux.get(name)
+    if not ser or i < 1:
+        return 0
+    d, prev = s[i][0], s[i - 1][0]
+    now = ser.get(d)
+    if now is None:
+        return pos
+    hist = sorted(v for k, v in ser.items() if k < d)[-look:] \
+        if look else sorted(v for k, v in ser.items() if k < d)
+    if len(hist) < 100:
+        return 0
+    hist.sort()
+    high = hist[min(int(len(hist) * pct), len(hist) - 1)]
+    med = hist[len(hist) // 2]
+    if not pos and now >= high:
+        return 1
+    if pos and now <= med:
+        return 0
+    return pos
+
+
+_EVENT_CHANGES = None
+
+
+def _event_changes():
+    """The index change log, fetched once per process."""
+    global _EVENT_CHANGES
+    if _EVENT_CHANGES is None:
+        from adaptive_apex.data_vendors import index_membership as _M
+        try:
+            _EVENT_CHANGES = _M.fetch_changes()
+        except Exception:  # noqa: BLE001
+            _EVENT_CHANGES = []
+    return _EVENT_CHANGES
+
+
+def event_window(per, params, cost) -> list:
+    """**THE ELEVENTH FAMILY. Ruled by Hussain, 2026-08-25.**
+
+    E15a carried ten families and every one of them reads a CONTINUOUS PRICE
+    SERIES and derives a position per bar. Six strategies trade around DATED
+    EVENTS — index additions and deletions, rebalance flows, new listings —
+    and that is a different shape, not a variation on the ten. Wedging
+    index-add front-running into `breakout` is precisely what produced the
+    74-collapse.
+
+    The amendment was taken rather than worked around because the evidence
+    already existed: **S210 was tested on 2026-08-24 with 261 events and a
+    candidate pre-registered from Shleifer (1986)**, and died at KC4
+    (p=0.1453) rather than at the framework. A framework that cannot express
+    a strategy it has already measured is the thing that needs changing.
+
+    THE SHAPE
+    =========
+    Hold the traded instrument for `hold` bars starting `offset` bars from
+    each event date. `offset=-5` is the front-run the specs name in their own
+    titles; `offset=0` enters on the event.
+
+    **THIS IS AN INDEX-LEVEL PROXY AND THAT IS THE CENTRAL LIMITATION.** The
+    strategies are about the ADDED NAME — the stock being forced into index
+    portfolios — and the estate prices the INDEX, not each added constituent
+    on its own event window. So this measures whether the index moves around
+    membership changes, which is a far weaker claim than the strategies make
+    and is a different question. Stated, not approximated silently.
+
+    **EFFECTIVE DATES, NOT ANNOUNCEMENT DATES.** `index_membership` supplies
+    the date a change took effect. Front-running "T-5 ahead of forced demand"
+    needs the ANNOUNCEMENT, which typically precedes the effective date by
+    days and is not in this source. An offset measured from the effective date
+    is therefore NOT the front-run the spec describes.
+    """
+    kind, offset, hold = params["kind"], params["offset"], params["hold"]
+    ticker = next(iter(per))
+    s = per[ticker]
+    pos_of = {d: i for i, (d, _) in enumerate(s)}
+    dates = sorted(pos_of)
+
+    # **FETCHED ONCE, NOT ONCE PER CONFIGURATION.** The first version called
+    # the vendor inside every grid evaluation — eighteen network round-trips
+    # for one sweep — and the later calls came back empty under rate limiting.
+    # That produced ZERO-LENGTH series for some configurations and non-zero
+    # for others, which is the same misalignment `hansen_spa` refuses: a
+    # comparison across configurations that do not span the same periods.
+    changes = _event_changes()
+    if not changes:
+        return []
+    events = []
+    for c in changes:
+        if kind == "add" and not getattr(c, "added", None):
+            continue
+        if kind == "remove" and not getattr(c, "removed", None):
+            continue
+        eff = getattr(c, "effective", None)
+        if not eff:
+            continue
+        # Nearest TRADING day at or after the effective date. Never before —
+        # that would enter on information not yet effective.
+        nxt = [d for d in dates if d >= eff]
+        if nxt:
+            events.append(pos_of[nxt[0]])
+    if not events:
+        return []
+
+    inside = set()
+    for e in events:
+        start = e + offset
+        for k in range(start, start + hold):
+            if 0 <= k < len(s):
+                inside.add(k)
+
+    out, held = [], False
+    for i in range(WARMUP, len(s)):
+        now = i in inside
+        day = math.log(s[i][1] / s[i - 1][1]) if held else 0.0
+        if now != held:
+            day -= cost / 2
+        held = now
+        out.append(day)
+    return out
+
+
+def ratio_rotation(per, params, cost) -> list:
+    """E15a's `ratio` convention. **Ruled by Hussain, 2026-08-25.**
+
+    THE GAP THIS CLOSES. Four strategies name both legs of a ratio and none
+    names a DESTINATION — "rotate accordingly" is as specific as they get.
+    E15a deliberately left `ratio` without a convention on ratification, so
+    the field was blank and the strategies unrunnable.
+
+    THE METHOD, AND WHERE IT COMES FROM
+    ====================================
+    R1 — BASIS: **primary source cited.** Gatev, Goetzmann & Rouwenhorst
+    (2006), *Pairs Trading: Performance of a Relative-Value Arbitrage Rule* —
+    the distance method, which standardises the spread and trades its
+    extremes. Entry thresholds of 1.5, 2.0 and 2.5 standard deviations are the
+    conventional grid across that literature; 2.0 is the most-cited default
+    and is the candidate here. Exit on reversion toward the mean is Gatev's
+    own rule.
+
+    **THE RATIO IS TAKEN IN LOGS.** A price ratio is bounded below by zero and
+    unbounded above, so its distribution is skewed and a z-score computed on
+    the raw ratio is not symmetric between "A is cheap" and "A is rich". The
+    log ratio is.
+
+    **THE WINDOW IS TRAILING AND STRICTLY BACKWARD.** The mean and standard
+    deviation come from bars before the current one — the same causality rule
+    as `filtered_labels`, and for the same reason.
+
+    THE SUBSTITUTION, WHICH IS NOT SMALL
+    =====================================
+    **PAIRS TRADING IS LONG-SHORT AND THIS ESTATE IS LONG-ONLY.** Gatev's rule
+    opens a long in the cheap leg and a SHORT in the rich one; the spread is
+    the return, and it is close to market-neutral. The published Sharpe ratios
+    for this family — 0.4 to 0.6 for equity pairs, and 0.68 to 0.73 in the
+    recent gold/silver work — are for that spread.
+
+    What is testable here is a ROTATION: hold the cheap leg, and hold the
+    other leg when the ratio inverts. That is a different object. It carries
+    full directional exposure to whichever metal it holds, so its return is
+    dominated by the commodity's own trend rather than by the convergence the
+    strategy is about. **A result here is not evidence for or against pairs
+    trading in these assets.**
+
+    Hysteresis is deliberate: between the thresholds the last leg is held
+    rather than flipping at the mean. Flipping at z=0 in a long-only rotation
+    doubles the turnover and captures none of the convergence, because there
+    is no short leg for the convergence to accrue to.
+    """
+    a, b = params["legs"]
+    look, entry = params["look"], params["entry"]
+    idx = {t: {d: i for i, (d, _) in enumerate(s)} for t, s in per.items()}
+    if a not in per or b not in per:
+        return []
+    bars = sorted(set(idx[a]) & set(idx[b]))
+    out, held = [], None
+    for j in range(WARMUP, len(bars)):
+        d, prev = bars[j], bars[j - 1]
+        # **EVERY CONFIGURATION MUST COVER THE SAME PERIODS.** Skipping a bar
+        # when the lookback is unavailable makes the series LENGTH depend on
+        # `look`, so a 504-bar config and a 126-bar config span different
+        # windows and Hansen's SPA is then comparing windows rather than
+        # models. `hansen_spa` refuses that outright — it caught this on the
+        # 2026-08-25 run. Flat is emitted instead: no signal, no position.
+        if j < look:
+            out.append(0.0)
+            continue
+        hist = []
+        for k in range(j - look, j):          # strictly before today
+            dk = bars[k]
+            pa, pb = per[a][idx[a][dk]][1], per[b][idx[b][dk]][1]
+            if pa > 0 and pb > 0:
+                hist.append(math.log(pa / pb))
+        if len(hist) < look // 2:
+            out.append(0.0)
+            continue
+        mu = sum(hist) / len(hist)
+        sd = (sum((x - mu) ** 2 for x in hist) / (len(hist) - 1)) ** 0.5
+        pa, pb = per[a][idx[a][d]][1], per[b][idx[b][d]][1]
+        if sd <= 0 or pa <= 0 or pb <= 0:
+            out.append(0.0)
+            continue
+        z = (math.log(pa / pb) - mu) / sd
+        new = held
+        if z <= -entry:
+            new = a          # A cheap relative to B
+        elif z >= entry:
+            new = b          # A rich; B is the cheap leg
+        day = 0.0
+        if held is not None:
+            i0, i1 = idx[held].get(prev), idx[held].get(d)
+            if i0 is not None and i1 is not None:
+                day = math.log(per[held][i1][1] / per[held][i0][1])
+        if new != held and held is not None:
+            day -= cost / 2
+        held = new
+        out.append(day)
+    return out
+
+
+def xs_aux_momentum(per, params, cost) -> list:
+    """Rotate into the asset whose AUXILIARY series is growing fastest.
+
+    THE GAP THIS CLOSES. S146 rotates into the Layer-1 currency seeing
+    liquidity inflows — TVL momentum, not price momentum. Ranking on price
+    would be a different strategy that happens to trade the same assets.
+
+    **STATED GAP: TWO CHAINS.** DefiLlama serves TVL for Ethereum and Solana
+    here; bitcoin has no meaningful TVL and is excluded rather than given a
+    zero, which would rank it last by construction. "Rotate among Layer-1
+    tokens" over two candidates is a thin cross-section and is a weaker test
+    than the spec describes.
+    """
+    aux = load_aux()
+    n, k = params["N"], params["K"]
+    tvl_of = params["map"]
+    idx = {t: {d: i for i, (d, _) in enumerate(s)} for t, s in per.items()}
+    bars = sorted({d for s in per.values() for d, _ in s})
+    out, held = [], set()
+    for j in range(WARMUP, len(bars)):
+        d, prev = bars[j], bars[j - 1]
+        scored = []
+        for t in per:
+            name = tvl_of.get(t)
+            if not name or j < n:
+                continue
+            now = _aux_at(name, d, aux)
+            was = _aux_at(name, bars[j - n], aux)
+            if now is None or was is None or was <= 0:
+                continue
+            scored.append((now / was - 1.0, t))
+        if not scored:
+            out.append(0.0)      # same alignment rule as ratio_rotation
+            continue
+        scored.sort(reverse=True)
+        new = {t for _, t in scored[:k]}
+        day = 0.0
+        for t in held:
+            a, b = idx[t].get(d), idx[t].get(prev)
+            if a is not None and b is not None:
+                day += math.log(per[t][a][1] / per[t][b][1]) / max(len(held), 1)
+        day -= (len(new ^ held) / max(len(new | held), 1)) * cost / 2
+        held = new
+        out.append(day)
+    return out
+
+
+def _sd(s, i, n):
+    """Sample standard deviation of the last `n` closes. None where short."""
+    if i < n:
+        return None
+    w = [v for _, v in s[i - n + 1:i + 1]]
+    m = sum(w) / len(w)
+    return (sum((x - m) ** 2 for x in w) / (len(w) - 1)) ** 0.5
+
+
+def r_bollinger_squeeze(s, i, p, pos):
+    """**A SQUEEZE IS THE CONTRACTION, NOT THE BREAKOUT.**
+
+    THE GAP THIS CLOSES. S022 specifies 'volatility squeeze (narrow bands)
+    PRECEDES expansion; trade the breakout direction' and was blocked on
+    'options' — a label naming data it never reads. Its convention-filled rule
+    was Donchian, which detects the breakout and is blind to the contraction
+    that qualifies it. Every N-bar high would have counted, squeeze or not.
+
+    Band width is `2k*sd(N)/SMA(N)`, normalised so it is comparable across
+    price levels. The squeeze condition is that width sits in the lowest
+    `pct` of its own trailing year — a percentile of itself rather than an
+    absolute threshold, because a fixed width means different things on BTC
+    and on IEF.
+    """
+    n, k, pct = p["N"], p["k"], p["pct"]
+    if i < n + 252:
+        return 0
+    sd = _sd(s, i, n)
+    if sd is None:
+        return 0
+    ma = sum(v for _, v in s[i - n + 1:i + 1]) / n
+    if ma <= 0:
+        return 0
+    width = 2 * k * sd / ma
+    hist = []
+    for j in range(i - 252, i):
+        d = _sd(s, j, n)
+        m2 = sum(v for _, v in s[j - n + 1:j + 1]) / n if j >= n else 0
+        if d is not None and m2 > 0:
+            hist.append(2 * k * d / m2)
+    if len(hist) < 100:
+        return 0
+    hist.sort()
+    squeezed = width <= hist[int(len(hist) * pct)]
+    upper = ma + k * sd
+    if not pos and squeezed and s[i][1] > upper:
+        return 1
+    if pos and s[i][1] < ma:
+        return 0
+    return pos
+
+
+def r_macd(s, i, p, pos):
+    """MACD line above its signal line. **A DIFFERENCE OF TWO EMAs, NOT A
+    TRAILING RETURN.**
+
+    THE GAP THIS CLOSES. S166 was blocked on 'options' and its convention rule
+    was `rank on trailing return`. MACD is a momentum OSCILLATOR — it turns on
+    the fast EMA pulling away from the slow one, which can happen while the
+    trailing return is negative, and can fail to happen while it is positive.
+    """
+    f, sl, sig = p["fast"], p["slow"], p["signal"]
+    if i < sl + sig + 1:
+        return 0
+    ef, es = _ema(s, i, f), _ema(s, i, sl)
+    if ef is None or es is None:
+        return 0
+    macd_now = ef - es
+    hist = []
+    for j in range(i - sig + 1, i + 1):
+        a, b = _ema(s, j, f), _ema(s, j, sl)
+        if a is None or b is None:
+            return 0
+        hist.append(a - b)
+    signal = sum(hist) / len(hist)
+    return 1 if macd_now > signal else 0
+
+
+def r_hull_ma(s, i, p, pos):
+    """Hull MA slope positive. **THE HULL IS A SPECIFIC CONSTRUCTION.**
+
+    THE GAP THIS CLOSES. S125 was blocked on 'fundamentals' and reads none.
+    HMA(n) = WMA(2*WMA(n/2) - WMA(n), sqrt(n)) — Hull (2005). Its whole point
+    is reduced lag, so approximating it with an SMA would remove the property
+    the strategy is named for.
+    """
+    n = p["N"]
+    half, root = max(int(n / 2), 1), max(int(n ** 0.5), 1)
+    if i < n + root + 2:
+        return 0
+
+    def wma(idx, w):
+        if idx < w - 1:
+            return None
+        vals = [v for _, v in s[idx - w + 1:idx + 1]]
+        den = w * (w + 1) / 2
+        return sum((j + 1) * v for j, v in enumerate(vals)) / den
+
+    def hma(idx):
+        a, b = wma(idx, half), wma(idx, n)
+        if a is None or b is None:
+            return None
+        raw = [None] * root
+        for t in range(root):
+            aa, bb = wma(idx - root + 1 + t, half), wma(idx - root + 1 + t, n)
+            if aa is None or bb is None:
+                return None
+            raw[t] = 2 * aa - bb
+        den = root * (root + 1) / 2
+        return sum((j + 1) * v for j, v in enumerate(raw)) / den
+
+    now, prev = hma(i), hma(i - 1)
+    if now is None or prev is None:
+        return 0
+    return 1 if now > prev else 0
+
+
+def r_log_corridor(s, i, p, pos):
+    """Position within a fitted LOG-LINEAR regression channel.
+
+    THE GAP THIS CLOSES. S271 specifies 'logarithmic-regression corridors ...
+    scaling down buying near the top of the log channel' and was blocked on
+    'fundamentals; on-chain'. It reads neither. A log corridor is an
+    ordinary-least-squares fit of log(price) on time, with bands at a multiple
+    of the residual standard deviation — a fundamentally different object from
+    the N-bar extreme its convention rule used.
+
+    **LONG/FLAT, NOT SCALED.** The spec scales buying by corridor position;
+    E13 sizing is `full, single position` because the regime-sizing
+    multipliers are unmade (2026-08-19). So this enters below the lower band
+    and exits above the upper — the direction of the stated rule at a sizing
+    granularity the estate has not ruled. Stated, not silently simplified.
+    """
+    n, k = p["N"], p["k"]
+    if i < n:
+        return 0
+    ys = []
+    for j in range(i - n + 1, i + 1):
+        v = s[j][1]
+        if v <= 0:
+            return 0
+        ys.append(math.log(v))
+    xs = list(range(len(ys)))
+    mx = sum(xs) / len(xs)
+    my = sum(ys) / len(ys)
+    den = sum((x - mx) ** 2 for x in xs)
+    if den <= 0:
+        return 0
+    beta = sum((x - mx) * (y - my) for x, y in zip(xs, ys)) / den
+    alpha = my - beta * mx
+    resid = [y - (alpha + beta * x) for x, y in zip(xs, ys)]
+    sd = (sum(r * r for r in resid) / (len(resid) - 2)) ** 0.5
+    if sd <= 0:
+        return 0
+    z = resid[-1] / sd
+    if not pos and z <= -k:
+        return 1
+    if pos and z >= k:
+        return 0
+    return pos
+
+
+def r_vcp(s, i, p, pos):
+    """Volatility contraction, then breakout. **VOLUME IS MISSING AND SAID.**
+
+    THE GAP THIS CLOSES. S252 (Minervini VCP) was blocked on 'on-chain', which
+    a 1990s equity chart technique does not read. Its convention rule was
+    Donchian, blind to the contraction.
+
+    **STATED GAP: Minervini's VCP requires VOLUME DRY-UP through each
+    contraction, and the estate holds closes only.** This tests the price half
+    — successively tighter ranges followed by a breakout — and is therefore a
+    WEAKER test than the specification describes. It is not the same rule.
+    """
+    n, c = p["N"], p["contractions"]
+    if i < n * (c + 1) + 1:
+        return 0
+    ranges = []
+    for b in range(c):
+        seg = s[i - n * (b + 1) + 1:i - n * b + 1]
+        vals = [v for _, v in seg]
+        ranges.append((max(vals) - min(vals)) / max(min(vals), 1e-9))
+    # ranges[0] is the most recent block; each must be tighter than the one
+    # before it in time, i.e. strictly increasing as we look further back.
+    if not all(ranges[j] < ranges[j + 1] for j in range(len(ranges) - 1)):
+        return 0
+    hi = max(v for _, v in s[i - n + 1:i])
+    if not pos and s[i][1] > hi:
+        return 1
+    if pos and s[i][1] < min(v for _, v in s[i - n + 1:i]):
+        return 0
+    return pos
+
+
+def xs_low_vol(per, params, cost) -> list:
+    """Hold the LOWEST-volatility names in the universe. Long/flat, equal
+    weight, rebalanced when membership changes.
+
+    THE GAP THIS CLOSES. S098 was blocked on 'options' and assigned VXX — a
+    single volatility ETN, which is not a universe to rank. The low-volatility
+    anomaly ranks a CROSS-SECTION by realised volatility and holds the calmest
+    decile; it needs breadth, and the estate now holds 39 series.
+    """
+    n, k = params["N"], params["K"]
+    idx = {t: {d: i for i, (d, _) in enumerate(s)} for t, s in per.items()}
+    bars = sorted({d for s in per.values() for d, _ in s})
+    out, held = [], set()
+    for j in range(WARMUP, len(bars)):
+        d, prev = bars[j], bars[j - 1]
+        scored = []
+        for t, s in per.items():
+            i = idx[t].get(d)
+            if i is None or i < n:
+                continue
+            rets = [math.log(s[m][1] / s[m - 1][1])
+                    for m in range(i - n + 1, i + 1) if s[m - 1][1] > 0]
+            if len(rets) < n // 2:
+                continue
+            mu = sum(rets) / len(rets)
+            sd = (sum((r - mu) ** 2 for r in rets) / (len(rets) - 1)) ** 0.5
+            scored.append((sd, t))
+        if not scored:
+            out.append(0.0)      # same alignment rule as ratio_rotation
+            continue
+        scored.sort()                      # lowest volatility first
+        new = {t for _, t in scored[:k]}
+        day = 0.0
+        for t in held:
+            i, q = idx[t].get(d), idx[t].get(prev)
+            if i is not None and q is not None:
+                day += math.log(per[t][i][1] / per[t][q][1]) / max(len(held), 1)
+        day -= (len(new ^ held) / max(len(new | held), 1)) * cost / 2
+        held = new
+        out.append(day)
+    return out
 
 
 def _ema(s, i, n, cache={}):
@@ -310,7 +1105,19 @@ SINGLE = {"breakout": r_breakout, "ma_cross": r_ma_cross,
           # Added 2026-08-25. `ma_cross` is a price-versus-average FILTER and
           # had been carrying four strategies that specify an actual
           # CROSSOVER; `rsi_reversion` had been carrying a StochRSI spec.
-          "ma_crossover": r_ma_crossover, "stoch_rsi": r_stoch_rsi}
+          "ma_crossover": r_ma_crossover, "stoch_rsi": r_stoch_rsi,
+          # Added 2026-08-25 for the seven strategies whose blockers named
+          # data they never read. Each is a rule form that did not exist, not
+          # a series that had to be bought.
+          "bollinger_squeeze": r_bollinger_squeeze, "macd": r_macd,
+          "hull_ma": r_hull_ma, "log_corridor": r_log_corridor, "vcp": r_vcp,
+          # Reads a NON-PRICE series. No rule could before 2026-08-25, which
+          # is why two strategies were recorded as blocked on data that is
+          # in fact published free.
+          "aux_trend": r_aux_trend, "aux_extreme": r_aux_extreme,
+          "volume_spike": r_volume_spike, "lead_lag": r_lead_lag,
+          "divergence": r_divergence, "dead_cat": r_dead_cat,
+          "martingale_dca": r_martingale_dca}
 
 #: Grids, keyed to E15a's sweep. Each entry is a list of param dicts and the
 #: PRE-REGISTERED candidate index.
@@ -336,6 +1143,85 @@ GRIDS = {
                       for f, s in ((10, 30), (20, 50), (50, 200), (9, 21))
                       for m in ("sma", "ema")],
                      {"fast": 50, "slow": 200, "mode": "sma"}),
+    # R1 — BASIS: primary source cited for each candidate.
+    # Bollinger (1980s) uses 20 periods at 2 standard deviations; the squeeze
+    # percentile is CHOSEN A PRIORI at the lowest quintile, since Bollinger
+    # states no threshold for "narrow".
+    "bollinger_squeeze": ([{"N": n, "k": k, "pct": p}
+                           for n in (20, 50) for k in (2.0, 2.5)
+                           for p in (0.10, 0.20)],
+                          {"N": 20, "k": 2.0, "pct": 0.20}),
+    # Appel's original MACD is 12/26/9.
+    "macd": ([{"fast": f, "slow": s, "signal": g}
+              for f, s in ((12, 26), (5, 35)) for g in (9, 5)],
+             {"fast": 12, "slow": 26, "signal": 9}),
+    # Hull (2005) publishes no canonical period; 20 is the common default and
+    # is CHOSEN A PRIORI.
+    "hull_ma": ([{"N": n} for n in (9, 16, 20, 49)], {"N": 20}),
+    # The log-regression corridor's window and band multiple are both CHOSEN
+    # A PRIORI: the "power law" literature is informal and publishes no
+    # standard. 504 bars is two years, 2 sd is the conventional band.
+    "log_corridor": ([{"N": n, "k": k} for n in (252, 504, 756)
+                      for k in (1.5, 2.0)], {"N": 504, "k": 2.0}),
+    # Minervini describes 2-4 contractions; 3 is his typical illustration.
+    "vcp": ([{"N": n, "contractions": c} for n in (10, 20)
+             for c in (2, 3)], {"N": 20, "contractions": 3}),
+    "low_vol": ([{"N": n, "K": k} for n in (63, 126, 252)
+                 for k in (3, 5, 8)], {"N": 252, "K": 5}),
+    # Hash-rate trend. Windows CHOSEN A PRIORI: hash rate is slow-moving and
+    # a sub-quarterly window would read mining noise rather than security.
+    "aux_trend": ([{"series": "hash-rate", "N": n} for n in (63, 126, 252)],
+                  {"series": "hash-rate", "N": 126}),
+    # TVL momentum across the two chains DefiLlama covers here.
+    # TRIN panic extreme. Percentiles CHOSEN A PRIORI: TRIN above its own
+    # 95th percentile is the conventional "panic" reading, and the 90th is
+    # the looser variant. `look` None means the whole trailing history.
+    # The 3x multiple is the SPEC'S OWN. `hold` is CONVENTION: a volume
+    # spike is a point event with no natural exit, so a fixed horizon is
+    # supplied the way E15a supplies exits for every stated family.
+    "volume_spike": ([{"mult": m, "look": 63, "hold": h, "ticker": "SPY"}
+                      for m in (2.0, 3.0) for h in (5, 10, 21)],
+                     {"mult": 3.0, "look": 63, "hold": 10, "ticker": "SPY"}),
+    "lead_lag": ([{"leader": "BTC-USD", "N": n, "threshold": t}
+                  for n in (5, 10, 21) for t in (0.05, 0.10)],
+                 {"leader": "BTC-USD", "N": 10, "threshold": 0.05}),
+    # A sharp decline is CHOSEN A PRIORI at 15% over 20 bars; "sharp" is
+    # not quantified anywhere in the spec.
+    "dead_cat": ([{"N": n, "drop": d, "bounce": 0.5} for n in (20, 40)
+                  for d in (0.10, 0.15)], {"N": 20, "drop": 0.15,
+                                            "bounce": 0.5}),
+    # Take-profit CHOSEN A PRIORI. The martingale LADDER is not expressible
+    # here (E13 sizing is full-or-flat) and is the strategy's whole risk
+    # character — see the rule's own docstring.
+    "martingale_dca": ([{"step": st, "take": tk, "look": 63}
+                        for st in (0.05, 0.10) for tk in (0.05, 0.10)],
+                       {"step": 0.05, "take": 0.10, "look": 63}),
+    "divergence": ([{"N": n, "vol_window": v} for n in (20, 40)
+                    for v in (10, 21)], {"N": 20, "vol_window": 21}),
+    "aux_extreme": ([{"series": "trin", "look": lk, "pct": pc}
+                     for lk in (252, 756) for pc in (0.90, 0.95, 0.98)],
+                    {"series": "trin", "look": 756, "pct": 0.95}),
+    # E15a's `ratio` convention, ruled 2026-08-25.
+    # R1 — BASIS: primary source cited. Gatev, Goetzmann & Rouwenhorst
+    # (2006) distance method; 1.5/2.0/2.5 sd is the conventional threshold
+    # grid across that literature and 2.0 is the most-cited default. The
+    # 252-bar window is one year, Gatev's formation period.
+    # **THE ELEVENTH FAMILY**, ruled 2026-08-25. Offsets are the specs' own:
+    # S128 and S129 name "T-5d" in their titles. R1 — BASIS: primary source
+    # cited, Shleifer (1986) for the index-inclusion demand effect, which is
+    # what S210's prior run pre-registered against.
+    "event": ([{"kind": k, "offset": o, "hold": h}
+               for k in ("add", "remove") for o in (-5, -1, 0)
+               for h in (5, 10, 21)],
+              {"kind": "add", "offset": -5, "hold": 10}),
+    "ratio": ([{"look": lk, "entry": e, "legs": ("GLD", "SLV")}
+               for lk in (126, 252, 504) for e in (1.5, 2.0, 2.5)],
+              {"look": 252, "entry": 2.0, "legs": ("GLD", "SLV")}),
+    "aux_xs": ([{"N": n, "K": 1, "map": {"ETH-USD": "tvl.Ethereum",
+                                          "SOL-USD": "tvl.Solana"}}
+                for n in (63, 126, 252)],
+               {"N": 126, "K": 1, "map": {"ETH-USD": "tvl.Ethereum",
+                                          "SOL-USD": "tvl.Solana"}}),
     "stoch_rsi": ([{"n": n, "lower": lo, "upper": hi}
                    for n in (14, 21)
                    for lo, hi in ((0.2, 0.8), (0.1, 0.9))],
@@ -369,7 +1255,36 @@ def load_prices() -> dict:
 
 
 def series_for(prices, tickers) -> dict:
-    return {t: sorted(prices[t].items()) for t in tickers if t in prices}
+    """Per-ticker (date, price) series, **ALIGNED TO A SHARED CALENDAR**.
+
+    **THE DEFECT THIS FIXES, FOUND 2026-08-25.** This returned each ticker's
+    own sorted series, of its own length. Every basket rule then indexed them
+    POSITIONALLY — `s[i]` for each ticker in turn — and the tickers do not
+    start on the same day. In the GTAA5 basket, GSG begins 2006-07-21 while
+    SPY begins 2006-01-03, so index 300 is **2007-10-01 for GSG and
+    2007-03-15 for SPY**: a seven-month offset, silently paired as one bar.
+
+    That is the exact failure `cross_asset_validation` records in its own
+    docstring — *"a positional alignment silently pairs different calendar
+    days and reported rho-bar 0.449 where the truth was 0.619"* — reappearing
+    one layer down, in the code that prepares the series rather than the code
+    that consumes them.
+
+    **IT AFFECTED EVERY MULTI-ASSET RESULT.** The GTAA5 tests, the low-vol
+    universe, the ratio pairs. Single-instrument tests are untouched: with one
+    ticker there is nothing to misalign.
+
+    **THE FIX TRUNCATES RATHER THAN FILLS.** The shared calendar is the
+    INTERSECTION of the tickers' dates, so the basket starts when its last
+    constituent starts — 138 bars later for GTAA5. Forward-filling the missing
+    ticker would invent prices; equal-weighting an asset that did not yet
+    trade is not a portfolio anyone could have held.
+    """
+    got = {t: prices[t] for t in tickers if t in prices}
+    if len(got) <= 1:
+        return {t: sorted(v.items()) for t, v in got.items()}
+    common = set.intersection(*[set(v) for v in got.values()])
+    return {t: [(d, v[d]) for d in sorted(common)] for t, v in got.items()}
 
 
 def single_returns(per, family, params, cost) -> list:
@@ -467,6 +1382,17 @@ def evaluate(per, family, params, cost):
         return xs_returns(per, params, cost)
     if family == "vol_target":
         return vol_returns(per, params, cost)
+    # **CROSS-SECTIONAL, LIKE xs_momentum — IT RANKS A UNIVERSE.** Routing it
+    # through `single_returns` would run the rank independently per asset,
+    # which is not a ranking at all.
+    if family == "low_vol":
+        return xs_low_vol(per, params, cost)
+    if family == "aux_xs":
+        return xs_aux_momentum(per, params, cost)
+    if family == "ratio":
+        return ratio_rotation(per, params, cost)
+    if family == "event":
+        return event_window(per, params, cost)
     return single_returns(per, family, params, cost)
 
 
@@ -772,6 +1698,13 @@ def record_measurements(*, members, family, tickers, per, base, ev, bh,
     return result
 
 
+#: Strategies whose stated candidate the rule could not read, so the family
+#: default was used instead. Reported at the end of every run — a silent
+#: substitution here is how nine strategies came to be tested with
+#: parameters they never specified.
+_CANDIDATE_FALLBACKS: list = []
+
+
 def candidate_for(spec):
     """The parameters this strategy will actually be run with.
 
@@ -784,11 +1717,68 @@ def candidate_for(spec):
     e15 = spec.get("E15_candidate_and_sweep") or {}
     fam = spec["family"]
     grid_list, fam_candidate = GRIDS[fam]
-    if e15.get("precedence") != "SPEC":
-        return grid_list, fam_candidate
+    # **PRECEDENCE RECORDS WHO DECIDED, NOT WHETHER TO USE IT.**
+    #
+    # This read `if precedence != "SPEC": return the family default`, so a
+    # candidate recorded as CONVENTION was DISCARDED. The ratio strategies
+    # were written that way on purpose — the METHOD is E15a's convention — but
+    # their LEGS are the strategy's own, and throwing the whole candidate away
+    # replaced S020's BTC/gold pair with the family's GLD/SLV example. It then
+    # produced an empty series, because S020's `per` holds no silver.
+    #
+    # Found 2026-08-25 when S020 raised `no return series to test`. An
+    # explicit candidate is used wherever one exists; `precedence` remains the
+    # provenance record R1 requires, and is not a switch.
     cand = (e15.get("value") or {}).get("candidate")
     if not isinstance(cand, dict) or not cand:
         return grid_list, fam_candidate
+
+    # **A CANDIDATE THE RULE CANNOT READ IS REFUSED LOUDLY, NOT SILENTLY.**
+    #
+    # E15a records some candidates in HUMAN notation — `lookback: "12-1"`,
+    # `K: "top third"` — which states Jegadeesh & Titman's convention
+    # precisely and is not what the rule's signature takes (`look: 252`,
+    # `K: 2`). Passing it through raises KeyError; discarding it quietly
+    # substitutes the family default for the strategy's own parameters, which
+    # is the exact defect found this morning on nine strategies.
+    #
+    # So the fallback happens AND IS RECORDED. `_CANDIDATE_FALLBACKS` is
+    # reported at the end of a run: a strategy running on family defaults when
+    # its spec states something else is a finding, not a detail.
+    missing = set(fam_candidate) - set(cand)
+    if missing:
+        _CANDIDATE_FALLBACKS.append(
+            (spec["strategy_id"], fam, sorted(missing), dict(cand)))
+        return grid_list, fam_candidate
+    # **STRUCTURAL PARAMETERS COME FROM THE SPEC, NOT FROM THE GRID.**
+    #
+    # A grid entry like `{"leader": "BTC-USD", "N": 10}` mixes two kinds of
+    # parameter: N is a KNOB to sweep, and `leader` says WHICH STRATEGY this
+    # is. The grids were written with one example's structural values baked
+    # in, so S048 — copper leading equities — was swept against configurations
+    # led by BITCOIN, and S020's copper/gold ratio was swept against GLD/SLV
+    # legs it does not hold, which returned an empty series and stopped the
+    # run outright.
+    #
+    # That is worse than a crash where it does NOT crash: Hansen's SPA prices
+    # a candidate against its pool, and a pool of different strategies makes
+    # the p-value meaningless rather than merely wrong. R-KILL-4 defines k as
+    # every configuration compared, and they must be configurations OF THIS
+    # STRATEGY.
+    #
+    # Found 2026-08-25 when S020 raised `no return series to test`.
+    STRUCTURAL = ("legs", "ticker", "leader", "series", "map", "kind")
+    fixed = {k: v for k, v in cand.items() if k in STRUCTURAL}
+    if fixed:
+        grid_list = [{**g, **fixed} for g in grid_list]
+        seen, uniq = set(), []
+        for g in grid_list:
+            key = json.dumps(g, sort_keys=True, default=str)
+            if key not in seen:
+                seen.add(key)
+                uniq.append(g)
+        grid_list = uniq
+
     # The stated candidate must be REACHABLE in the swept grid, or R-KILL-4's
     # k would not count the configuration that was actually chosen.
     if cand not in grid_list:
@@ -815,7 +1805,14 @@ def signature(spec) -> tuple:
     inst = spec["E_INSTRUMENT"]["value"]
     inst = tuple(sorted(inst)) if isinstance(inst, list) else (inst,)
     _, cand = candidate_for(spec)
-    return (spec["family"], inst, tuple(sorted(cand.items(), key=str)))
+    # **VALUES ARE STRINGIFIED, NOT USED RAW.** `aux_xs` carries a `map` of
+    # ticker -> series name, and a dict is unhashable, so the raw tuple raised
+    # the moment a family with a nested parameter existed. Stringifying keeps
+    # the discrimination — two different maps still produce two different
+    # signatures — without requiring every parameter to be a scalar forever.
+    return (spec["family"], inst,
+            tuple(sorted((k, json.dumps(v, sort_keys=True))
+                         for k, v in cand.items())))
 
 
 def code_hash():
@@ -920,14 +1917,40 @@ def main() -> int:
         base_key = next(k for k, p in grid.items() if p == candidate)
         base = ev[base_key]
 
-        bh, n_bars = [], max(len(s) for s in per.values())
-        for i in range(WARMUP, n_bars):
+        # **THE BENCHMARK MUST SPAN THE BARS THE STRATEGY ACTUALLY TRADED.**
+        #
+        # This indexed positionally over the LONGEST series. `ratio_rotation`
+        # and `xs_aux_momentum` trade the INTERSECTION of their legs' dates —
+        # CPER starts in 2011 and GLD in 2004 — so the strategy series and the
+        # benchmark covered different windows and `hansen_spa` refused the
+        # comparison outright. It was right to: KC1 is a ratio, and a ratio
+        # whose numerator and denominator span different periods is not a
+        # comparison between a strategy and its benchmark, it is a comparison
+        # between two calendars.
+        #
+        # Built from the shared date set instead, positional indexing dropped.
+        # Found 2026-08-25, after the same guard caught the same class of
+        # defect twice already in this run.
+        common = sorted(set.intersection(*[{d for d, _ in s}
+                                           for s in per.values()])) \
+            if len(per) > 1 else sorted(d for d, _ in next(iter(per.values())))
+        at = {t: {d: i for i, (d, _) in enumerate(s)} for t, s in per.items()}
+        bh = []
+        for j in range(WARMUP, len(common)):
+            d, prev = common[j], common[j - 1]
             day, k = 0.0, 0
             for t, s in per.items():
-                if 0 < i < len(s):
-                    day += math.log(s[i][1] / s[i - 1][1]); k += 1
+                i0, i1 = at[t].get(prev), at[t].get(d)
+                if i0 is not None and i1 is not None and s[i0][1] > 0:
+                    day += math.log(s[i1][1] / s[i0][1]); k += 1
             if k:
                 bh.append(day / k)
+        # A residual length difference means the strategy family emits on a
+        # different cadence again. Aligned from the END, where both series
+        # finish on the most recent shared bar, and never padded.
+        if len(bh) != len(base) and bh and base:
+            n = min(len(bh), len(base))
+            bh, base = bh[-n:], base[-n:]
         a, b = rpm(base), rpm(bh)
         ratio = (a / b) if (a and b and b > 0) else None
         kc1 = bool(ratio and ratio >= KC1_MULTIPLE)

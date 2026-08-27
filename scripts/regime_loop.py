@@ -1,0 +1,219 @@
+"""A live regime loop — detect, monitor decay, record every call.
+
+**WHAT THIS IS.** The detection half of the regime estate, running continuously
+against a live feed instead of a batch. Each tick it appends a live price,
+recomputes the causal regime label, and writes the call to a durable log. It
+runs until stopped and the log is the simulation record.
+
+**WHY THE DETECTION HALF ONLY.** The forecasting half is not wired in, and
+that is deliberate: measured 2026-08-25, the forecaster reproduces persistence
+exactly (lift +0.00%, turn accuracy 0.0% across 2,337 turns) unless the decay
+monitor feeds it, and even wired it loses 4.02% to persistence. R-EST-9's
+haircut recovers that on Brier score but the gain lives in the DISTRIBUTION,
+and nothing downstream reads distributions yet. So this records what the
+market IS, not what it will be.
+
+WHAT IT REFUSES TO DO
+======================
+**IT DOES NOT INVENT BARS.** A poll is a price at a moment, not a daily bar.
+Ticks are accumulated and only CLOSED into a bar when the UTC date rolls over,
+so the regime label is computed on the same kind of series it was fitted on.
+Between rolls the loop reports the label from the last closed bar and says the
+tick count behind it.
+
+**IT DOES NOT MIX THE FEEDS SILENTLY.** History is EOD adjusted closes from
+EODHD; live ticks are Kraken last-trade prices. Those are different series —
+different venue, different adjustment, no dividend treatment. Every live bar
+is flagged `source=kraken-live` so a reader can see where the seam is.
+
+**IT USES THE CAUSAL LABELLER.** `filtered_labels`, never `smoothed_labels`.
+The threshold is recomputed from bars strictly before each labelled one, so a
+call could have been made on the day it applies to. A loop using the hindsight
+labeller would look excellent and be worthless.
+
+DETERMINISM
+===========
+The clock is read here, at the edge, and threaded into the record — never
+inside a decision. Labels depend only on the price series.
+"""
+from __future__ import annotations
+
+import json
+import pathlib
+import sys
+import time
+import urllib.request
+from datetime import datetime, timezone
+
+REPO = pathlib.Path(__file__).resolve().parent.parent
+sys.path.insert(0, str(REPO))
+sys.stdout.reconfigure(encoding="utf-8", errors="replace", line_buffering=True)
+
+from adaptive_apex.runtime import regime_estimator as re_  # noqa: E402
+
+#: **THE FULL §8 GROUP A SPOT-ROUTE UNIVERSE.** All ten assess CONDITIONAL
+#: via `crypto_screening`. Group B (DOGE, ICP, RENDER, SUI) is RESEARCH-ONLY
+#: under §8 and is deliberately absent: a regime call on an asset that
+#: cannot be traded through the spot route would be a call nobody may act
+#: on, and recording it beside actionable ones invites exactly that.
+PAIRS = {
+    "XXBTZUSD": "BTC-USD", "XETHZUSD": "ETH-USD", "ADAUSD": "ADA-USD",
+    "ATOMUSD": "ATOM-USD", "AVAXUSD": "AVAX-USD", "DOTUSD": "DOT-USD",
+    "LINKUSD": "LINK-USD", "SOLUSD": "SOL-USD", "XXLMZUSD": "XLM-USD",
+    "XXRPZUSD": "XRP-USD",
+}
+TICKER = ("https://api.kraken.com/0/public/Ticker?pair="
+          "XBTUSD,ETHUSD,ADAUSD,ATOMUSD,AVAXUSD,DOTUSD,LINKUSD,SOLUSD,"
+          "XLMUSD,XRPUSD")
+LOG = REPO / "artifacts" / "regime_loop_calls.jsonl"
+POLL_SECONDS = 60
+
+
+#: The dollar leg to divide out. UUP is the estate's dollar-index ETF.
+DEFLATOR = "UUP"
+
+
+def seed_history():
+    """Prime each instrument, RAW and DOLLAR-DEFLATED.
+
+    **A USD-QUOTED PRICE IS A RATE BETWEEN TWO ASSETS.** `BTC-USD` moves when
+    bitcoin moves and when the DOLLAR moves, and the estimator cannot tell
+    which — a dollar rally reads as bitcoin weakness. Dividing by a dollar
+    index gives bitcoin measured against everything else, which is what a
+    regime call on *the asset* means.
+
+    Both series are kept and both are labelled. The divergence is the point:
+    where the raw and deflated calls disagree, the move was the DOLLAR.
+
+    **THE DEFLATOR IS FORWARD-FILLED ACROSS WEEKENDS, AND THAT IS A REAL
+    LIMITATION.** UUP is an ETF and trades weekdays; crypto trades every day.
+    So a Saturday bitcoin move is deflated by FRIDAY's dollar — the dollar leg
+    is stale for two days in seven. Every deflated row carries
+    `deflator_bar` so the staleness is visible per row rather than averaged
+    away. UUP is also a FUND tracking a dollar basket, not the dollar itself:
+    it carries an expense ratio and its own tracking error.
+    """
+    import scripts.run_specifications as R
+    prices = R.load_prices()
+    usd = prices.get(DEFLATOR) or {}
+    usd_days = sorted(usd)
+
+    def dollar_at(d):
+        """Most recent dollar close AT OR BEFORE `d`. Never a later one."""
+        import bisect
+        i = bisect.bisect_right(usd_days, d) - 1
+        return (usd_days[i], usd[usd_days[i]]) if i >= 0 else (None, None)
+
+    out = {}
+    for sym in PAIRS.values():
+        if sym not in prices:
+            continue
+        raw = [{"ts": d, "close": p, "source": "eodhd-eod"}
+               for d, p in sorted(prices[sym].items())]
+        out[sym] = raw
+        if not usd:
+            continue
+        deflated = []
+        for r in raw:
+            day, lvl = dollar_at(r["ts"])
+            if lvl:
+                deflated.append({"ts": r["ts"], "close": r["close"] / lvl,
+                                 "source": "eodhd-eod", "deflator_bar": day})
+        if deflated:
+            out[f"{sym}/USD-DEFLATED"] = deflated
+    return out
+
+
+def poll():
+    with urllib.request.urlopen(TICKER, timeout=30) as r:
+        d = json.load(r)
+    got = {}
+    for k, v in (d.get("result") or {}).items():
+        if k in PAIRS:
+            got[PAIRS[k]] = float(v["c"][0])
+    return got
+
+
+def main() -> int:
+    hist = seed_history()
+    if not hist:
+        print("no seed history; nothing to label")
+        return 1
+    for sym, rows in hist.items():
+        print(f"  seeded {sym:<9}{len(rows)} bars, last {rows[-1]['ts']}")
+
+    LOG.parent.mkdir(parents=True, exist_ok=True)
+    pending: dict = {}          # sym -> (utc_date, [ticks])
+    last_state: dict = {}
+    polls = 0
+    print(f"  polling every {POLL_SECONDS}s -> {LOG.name}\n", flush=True)
+
+    while True:
+        try:
+            live = poll()
+        except Exception as exc:  # noqa: BLE001
+            # A dead poll must not end the loop or silently vanish.
+            print(f"  poll failed: {type(exc).__name__}: {str(exc)[:70]}",
+                  flush=True)
+            time.sleep(POLL_SECONDS)
+            continue
+        polls += 1
+        now = datetime.now(timezone.utc)
+        today = now.date().isoformat()
+
+        # Deflated twins get the same live tick, divided by the last dollar
+        # close. The dollar leg is EOD-only, so intraday it is by definition
+        # stale — stated, not hidden.
+        import scripts.run_specifications as _R
+        _usd = _R.load_prices().get(DEFLATOR) or {}
+        _last_usd = _usd[max(_usd)] if _usd else None
+        for sym in list(live):
+            twin = f"{sym}/USD-DEFLATED"
+            if twin in hist and _last_usd:
+                live[twin] = live[sym] / _last_usd
+
+        for sym, px in live.items():
+            if sym not in hist:
+                continue
+            day, ticks = pending.get(sym, (today, []))
+            if day != today and ticks:
+                # **THE BAR CLOSES ON THE DATE ROLL, NOT ON A POLL.** Its
+                # close is the last tick of that UTC day.
+                hist[sym].append({"ts": day, "close": ticks[-1],
+                                  "source": "kraken-live"})
+                day, ticks = today, []
+            ticks.append(px)
+            pending[sym] = (day, ticks)
+
+            labels = re_.filtered_labels(hist[sym])
+            if not labels:
+                continue
+            last_ts = max(labels)
+            state, info_set = labels[last_ts]
+            changed = last_state.get(sym) != state
+            last_state[sym] = state
+
+            rec = {
+                "recorded_at": now.isoformat(),
+                "instrument": sym,
+                "declared_regime": state,
+                "information_set": info_set,
+                "as_of_bar": last_ts,
+                "live_price": px,
+                "ticks_since_bar_close": len(ticks),
+                "bars": len(hist[sym]),
+                "changed": changed,
+                # The seam between the two feeds, on every row.
+                "bar_source": hist[sym][-1]["source"],
+            }
+            with LOG.open("a", encoding="utf-8") as fh:
+                fh.write(json.dumps(rec) + "\n")
+            if changed or polls == 1:
+                print(f"  {now.strftime('%H:%M:%S')}  {sym:<9}{state:<22}"
+                      f"px={px:<12.2f} as_of={last_ts}", flush=True)
+
+        time.sleep(POLL_SECONDS)
+
+
+if __name__ == "__main__":
+    raise SystemExit(main())

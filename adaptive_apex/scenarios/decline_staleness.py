@@ -555,7 +555,20 @@ def surface() -> tuple:
 #:     were held to: decay AUC 0.846 (RISK_ON) and 0.753 (RISK_OFF) out of
 #:     sample; the FORECASTER FAILS its baseline at -3.4% against persistence
 #:     and is recorded as failing rather than tuned until it passes.
-VERIFIED_ON = "2026-08-25"
+# **RE-VERIFIED 2026-08-26**, and the re-reading is the point of the date.
+# `data_vendors/onchain_adapter.py` arrived: free hash-rate and chain-TVL
+# series from blockchain.info and DefiLlama.
+#
+# The M11 declines were re-read against it. **NONE turns on on-chain data.**
+# The data-vendor declines in that harness concern ORDER-BOOK DEPTH, and were
+# already unblocked and re-scored on 2026-08-21 when the Kraken depth adapter
+# arrived. Hash rate and TVL are inputs to STRATEGY research, not to any
+# runtime channel a scenario declines on.
+#
+# So nothing became scoreable and the surface is updated with that stated,
+# rather than bumped to silence the guard — which its own failure message
+# names as the failure mode it was built to replace.
+VERIFIED_ON = "2026-08-26"
 VERIFIED_SURFACE = (
     #: ═══════ `data_vendors/` ENTERS THE SURFACE, 2026-08-21 ═══════
     #: Twelve modules become visible at once because the DIRECTORY was added,
@@ -590,6 +603,7 @@ VERIFIED_SURFACE = (
     "data_vendors/http_client.py",
     "data_vendors/index_membership.py",      # arrived 2026-08-24, harvest NIL
     "data_vendors/kraken_depth_adapter.py",
+    "data_vendors/onchain_adapter.py",
     "data_vendors/order_book.py",
     "data_vendors/pit_reconstructor.py",
     "data_vendors/quality_checks.py",

@@ -56,6 +56,21 @@ PACKAGES = ("runtime", "execution", "data_vendors", "research", "governance",
             "compliance", "contracts", "strategy_testing", "replay",
             "connectors", "features", "alpha")
 
+#: **`scripts/` IS SCANNED TOO, AND WAS NOT UNTIL 2026-08-26.**
+#:
+#: The inventory covered `adaptive_apex/` only, so every RUNNER and every
+#: PIPELINE was invisible to it: `run_specifications.py` (the library
+#: backtester), `regime_loop.py` and `cross_asset_loop.py` (the live
+#: detectors), `build_breadth_series.py`, the vendor fetchers, the audit
+#: scripts. A session asking "do we have a regime loop?" got no hits and would
+#: have built a second one — the exact failure this tool exists to prevent,
+#: reappearing in the tool itself.
+#:
+#: Scripts are where the WIRING lives. A library module says a capability
+#: exists; a script says how it is actually invoked, with which inputs, and
+#: what it writes. Both matter to somebody deciding whether to build.
+SCRIPT_DIRS = ("scripts", "tools")
+
 #: A ruled figure is one whose value was decided by a ruling rather than by
 #: whoever last edited the file. Finding one means: do not re-derive it.
 RULING_ID = re.compile(r"\b(R-[A-Z]{1,6}-\d+|SVC-\d+|§\d+(?:\.\d+)?)\b")
@@ -111,6 +126,14 @@ def scan() -> dict:
             if path.name == "__init__.py":
                 continue
             out[f"{pkg}/{path.name}"] = _module_facts(path)
+    for d in SCRIPT_DIRS:
+        directory = REPO / d
+        if not directory.is_dir():
+            continue
+        for path in sorted(directory.glob("*.py")):
+            if path.name == "__init__.py":
+                continue
+            out[f"{d}/{path.name}"] = _module_facts(path)
     return out
 
 

@@ -73,7 +73,8 @@ VALIDATION_FIELDS = ("oos_split", "n_trials", "deflated_t_and_pbo")
 #: `MEASURED_FIELDS` still mirrors the sheet will be wrong about exactly these
 #: two, so the divergence is named here rather than left to be discovered.
 #: The sheet is the owner's to update; nothing in this repo can do it.
-APEX_ADDED_FIELDS = ("episode_robustness", "cross_asset_majority")
+APEX_ADDED_FIELDS = ("episode_robustness", "cross_asset_majority",
+                     "spa_decomposition")
 
 #: Every measured field, closed. A field absent from a row is a schema break,
 #: not a missing measurement — missing measurements are `None`.
@@ -97,6 +98,21 @@ MEASURED_FIELDS = (
     # KC5 — whether a majority of a cross-asset universe cleared KC1, weighted
     # so correlated assets do not each vote as an independent witness.
     "cross_asset_majority",
+    # **KC4, DECOMPOSED. Added 2026-08-26.**
+    #
+    # The record carried only a p-value, and a p-value cannot say WHICH
+    # configuration beat the candidate, by how much, or how far short of the
+    # bar the sweep fell. Across 244 strategies 47 cleared KC1 and 0 cleared
+    # KC4, and "everything failed" and "the bar is unreachable" are different
+    # findings that the record could not distinguish.
+    #
+    # The decomposition surfaced one fact immediately that nothing had
+    # recorded: **on 13 of 19 measured strategies the candidate was not even
+    # the best model in its own sweep.** Hansen's statistic is a maximum over
+    # the whole model set, so the null is "no model in this sweep beats the
+    # benchmark", NOT "the candidate beats it". Sound as a kill gate; not a
+    # validation of the candidate.
+    "spa_decomposition",
 )
 
 
