@@ -102,11 +102,18 @@ biased toward passing, and the flag is the only warning it gets.**
 
 DETERMINISM
 ===========
-No clock, no randomness, no I/O. Alignment and the coefficient both come from
-`compliance/shortlist` — `aligned_observations` and `pearson` — imported
-rather than reimplemented. A second alignment here would be R-002's shape and
-specifically a third chance to reintroduce the positional-pairing bug that
-reported rho-bar 0.449 where the truth was 0.619.
+No clock, no randomness, no I/O. Alignment, the coefficient and the quantile
+all come from `adaptive_apex.stats.alignment`, imported rather than
+reimplemented. A second alignment here would be R-002's shape and specifically
+a third chance to reintroduce the positional-pairing bug that reported rho-bar
+0.449 where the truth was 0.619.
+
+*(They lived in `compliance/shortlist` until 2026-08-27. Five modules across
+`research/` and `runtime/` were importing arithmetic from a COMPLIANCE module;
+`stats/` is the leaf they should have been reaching for. What is still
+imported from `shortlist` is what carries an architecture opinion —
+`MIN_OVERLAP`, and `ShortlistMisuse` for the "not measured" refusal that §46
+words.)*
 """
 
 from __future__ import annotations
@@ -114,8 +121,8 @@ from __future__ import annotations
 from dataclasses import dataclass
 from typing import Optional, Sequence
 
-from adaptive_apex.compliance.shortlist import (
-    ShortlistMisuse, aligned_observations, pearson)
+from adaptive_apex.stats.alignment import (
+    aligned_observations, pearson, quantile)
 
 #: The quantile defining "the lower tail", applied to EACH leg separately.
 #:
@@ -140,6 +147,22 @@ LOWER_TAIL_QUANTILE = 0.10
 #: bites first on the tail-independent pairs, which is where the evidence
 #: really is thinnest.
 MIN_TAIL_OBSERVATIONS = 60
+
+#: Fewest SHARED DATES a pair may have before it is considered at all.
+#:
+#: R1 — BASIS: **chosen a priori**, at the same figure as
+#: `shortlist.MIN_OVERLAP` and for the same reason — one quarter of a trading
+#: year, short enough not to exclude a young instrument and long enough that a
+#: handful of shared observations cannot produce a confident-looking number.
+#:
+#: **It is declared here rather than imported from `shortlist`**, which is
+#: where the identical figure also lives. Importing it would have made a
+#: research module depend on a compliance one for a constant, which is the
+#: coupling the 2026-08-27 move to `stats/` existed to remove — and it would
+#: have meant that changing a shortlist threshold silently changed a
+#: diversification gate. Two constants that happen to share a value are not one
+#: constant.
+MIN_ALIGNED_OBSERVATIONS = 60
 
 
 class TailCorrelationMisuse(ValueError):
@@ -178,19 +201,6 @@ class TailCorrelation:
         return self.tail_correlation - self.full_sample_correlation
 
 
-def quantile(values: Sequence[float], q: float) -> float:
-    """Linear-interpolated quantile. Deterministic; no numpy dependency."""
-    if not values:
-        raise TailCorrelationMisuse("no values to take a quantile of")
-    ordered = sorted(values)
-    if len(ordered) == 1:
-        return ordered[0]
-    k = (len(ordered) - 1) * q
-    low = int(k)
-    high = min(low + 1, len(ordered) - 1)
-    return ordered[low] + (ordered[high] - ordered[low]) * (k - low)
-
-
 def _shrink(tail: Optional[float], full: float, n: int) -> tuple:
     """R-CL-18's shrinkage. Returns (reported, was_shrunk).
 
@@ -224,7 +234,8 @@ def tail_correlations(series: dict, *,
             f"quantile {q} is not in (0, 1); a tail needs a threshold inside "
             "the distribution")
     out = []
-    for a_sym, b_sym, _dates, a, b in aligned_observations(series):
+    for a_sym, b_sym, _dates, a, b in aligned_observations(
+            series, min_overlap=MIN_ALIGNED_OBSERVATIONS):
         full = pearson(a, b)
         if full is None:
             continue
@@ -247,7 +258,7 @@ def mean_lower_tail_correlation(series: dict, *,
     `shortlist.mean_pairwise_correlation`, and directly comparable to it."""
     pairs = tail_correlations(series, q=q)
     if not pairs:
-        raise ShortlistMisuse(
+        raise TailCorrelationMisuse(
             "no usable pairs — every pair shared too few dated observations, "
             "or had zero variance. That is 'not measured', which must not be "
             "reported as a correlation.")
@@ -268,7 +279,7 @@ def tail_clusters(series: dict, *, linkage: float,
     """
     keys = sorted(series)
     if not keys:
-        raise ShortlistMisuse(
+        raise TailCorrelationMisuse(
             "an empty universe has no cluster structure. Zero is not a bloc "
             "count — it is the absence of a universe.")
     parent = {k: k for k in keys}

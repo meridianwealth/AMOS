@@ -11,8 +11,8 @@ import math
 
 import pytest
 
-from adaptive_apex.compliance.shortlist import (
-    ShortlistMisuse, mean_pairwise_correlation)
+from adaptive_apex.compliance.shortlist import mean_pairwise_correlation
+from adaptive_apex.stats.alignment import SeriesMisaligned
 from adaptive_apex.research.tail_correlation import (
     LOWER_TAIL_QUANTILE, MIN_TAIL_OBSERVATIONS, TailCorrelationMisuse,
     mean_lower_tail_correlation, quantile, tail_clusters, tail_correlations)
@@ -152,9 +152,14 @@ def test_a_pair_with_no_joint_tail_reports_full_sample_and_is_flagged():
 # ------------------------------------------------------------- the refusals
 
 def test_a_bare_sequence_is_refused_because_it_can_only_be_aligned_by_position():
-    """Inherited from `aligned_observations`, and asserted here so a future
-    private alignment in this module would be caught."""
-    with pytest.raises(ShortlistMisuse, match="mapping of date"):
+    """Inherited from `stats.alignment.aligned_observations`, and asserted
+    here so a future private alignment in this module would be caught.
+
+    It raises `SeriesMisaligned` rather than `ShortlistMisuse`, which is the
+    point of the 2026-08-27 move: a research module refusing a bad series
+    should not be reporting a COMPLIANCE error.
+    """
+    with pytest.raises(SeriesMisaligned, match="mapping of date"):
         tail_correlations({"A": [0.1, 0.2, 0.3], "B": [0.1, 0.2, 0.3]})
 
 
@@ -165,12 +170,12 @@ def test_a_quantile_outside_the_distribution_is_refused(bad):
 
 
 def test_an_empty_universe_has_no_clusters_and_says_so_rather_than_returning_zero():
-    with pytest.raises(ShortlistMisuse, match="absence of a universe"):
+    with pytest.raises(TailCorrelationMisuse, match="absence of a universe"):
         tail_clusters({}, linkage=0.7)
 
 
 def test_no_measurable_pair_is_not_a_correlation_of_zero():
-    with pytest.raises(ShortlistMisuse, match="not measured"):
+    with pytest.raises(TailCorrelationMisuse, match="not measured"):
         mean_lower_tail_correlation({"A": _sym([0.1] * 10), "B": _sym([0.2] * 10)})
 
 

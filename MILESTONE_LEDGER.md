@@ -21338,3 +21338,73 @@ migrated into the KC4 registry when Phase 2.2 builds it.
 
 Status: **M14 BLOCKED, unchanged.** Phase 2.1 complete; 2.2 (the trial
 registry) and 2.3 (effective N) follow.
+
+---
+
+## Addendum 101 — the correlation primitives leave compliance, and stats/ becomes a leaf
+
+**Date:** 2026-08-27
+**Suite:** 3,124 collected, 3,117 passed, 0 failed, 7 skipped (3,120 / 3,113
+before; **+4 collected, +4 passed** — the leaf guard and nothing else).
+
+Asked directly whether Phase 2 was being built modularly. The honest answer was
+"yes, with one exception", and the exception turned out to be older and wider
+than the module that surfaced it.
+
+### What was measured
+
+`compliance/shortlist.py` had become the estate's shared correlation library by
+accident of history. Imported by **five modules across three packages**:
+`research/cross_asset_validation`, `research/deflated_sharpe`,
+`research/tail_correlation`, `runtime/parameter_store`,
+`runtime/universe_state`.
+
+**Research and runtime were reaching sideways into COMPLIANCE for date
+alignment and a Pearson coefficient.** Nothing there was wrong — the functions
+are correct and well tested — but neither has anything to do with compliance,
+and `tail_correlation` had simply joined an existing pattern rather than
+creating one.
+
+### The fix, and the line it draws
+
+New package `adaptive_apex/stats/`, holding only primitives that would be
+identical in any estate: `aligned_observations`, `pearson`, `quantile`.
+
+**The test of what belongs there:** could it move to a different trading system
+unchanged, and would that system's architecture have no opinion about it?
+Alignment yes. A 0.70 linkage no. So `mean_pairwise_correlation`,
+`CLUSTER_LINKAGE` and `MIN_OVERLAP` all STAYED in `shortlist` — the first
+because an architecture section selects the mean-of-pairwise reading, the other
+two because they are a-priori choices this estate made and another would make
+differently.
+
+`shortlist._aligned_pairs` now composes the moved primitives and re-raises
+`SeriesMisaligned` as `ShortlistMisuse`, so every existing caller's `except`
+clause still catches what it always caught. Behaviour is unchanged and the 110
+tests that guarded it confirm so.
+
+### The guard, and it caught its own author twice
+
+`tests/test_stats_is_a_leaf.py` asserts by AST that no module under `stats/`
+imports from `adaptive_apex` — a docstring saying "keep this dependency-free"
+is advice, and advice survives until someone needs one import.
+
+It also asserts that nothing there cites a section number or a ruling id, and
+**that check failed on its first run against this package's own docstrings**,
+which explained why sections do not belong in `stats/` while citing three of
+them. Rewritten rather than the check weakened.
+
+A third failure came from the same review: after the move, `tail_correlation`
+still imported `MIN_OVERLAP` and `ShortlistMisuse` from compliance — the weaker
+coupling of a constant and an error type, but the same direction. It now
+declares `MIN_ALIGNED_OBSERVATIONS = 60` itself, documented as deliberately the
+same value as `shortlist.MIN_OVERLAP` and deliberately not imported, because
+changing a shortlist threshold should not silently change a diversification
+gate. **Two constants that happen to share a value are not one constant** — the
+same reasoning `CLUSTER_LINKAGE` already carries against
+`SIGNAL_CORR_ALARM`.
+
+Verified after the fact: `stats` imports nothing from `adaptive_apex`;
+`research/tail_correlation` imports no compliance module.
+
+Status: **M14 BLOCKED, unchanged.** Phase 2.1 closed properly; 2.2 next.
