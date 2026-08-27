@@ -87,7 +87,7 @@ gradable, not subject to architecture amendment, hardcoded to reject:
 swaps.** These are hardcoded rejects, full stop, regardless of how
 promising a strategy's thesis is — not something that becomes negotiable
 if the candidate looks good enough. This isn't a new rule being invented
-here: `PROHIBITED_INSTRUMENT_TYPES = {future, option, cfd, perpetual, swap}`
+here: `PROHIBITED_INSTRUMENT_TYPES = {option, cfd, perpetual, swap}`
 already exists as a runtime compliance gate, and shorting/leverage/margin
 sit alongside it as the same category of hard boundary. This checklist item
 enforces that exact same boundary at intake, before any backtesting effort
@@ -134,14 +134,13 @@ level, not a verdict:**
 natural instrument for this mechanism require shorting, margin, or a
 prohibited instrument type (the exact set already coded in
 `PROHIBITED_INSTRUMENT_TYPES`)? If a spot-equivalent, unlevered
-implementation exists (e.g., a commodity ETF standing in for a futures
-contract), there's no conflict at all — the candidate is redefined onto the
+implementation exists, there's no conflict at all — the candidate is redefined onto the
 compliant instrument and proceeds at Level 0. If no such equivalent exists,
 the candidate is rejected on this mechanism as specified — hardcoded,
 applied uniformly, not negotiated case-by-case per strategy.
 
-**Futures and options sit outside this hardcoded set, treated as pending,
-not rejected.** Unlike the items above, futures and options carry genuine,
+**options sit outside this hardcoded set, treated as pending,
+not rejected.** Unlike the items above, options carry genuine,
 unresolved differences of opinion on permissibility rather than a settled
 exclusion. A candidate requiring them proceeds into the scorecard normally,
 carrying an explicit "instrument-type permissibility pending" flag —
@@ -406,7 +405,7 @@ the indicator is `from spec`, the value is `chosen a priori` or
 **10. Exit rule, with its values.** *(Required field.)* What closes the
 position — the condition, and its values. **The default must be stated, not
 assumed.** Where a family convention supplies it (see E15), that convention is
-cited by name; where nothing does, `SPEC SILENT`.
+cited by name; where nothing does, `SPEC SILENT`. Where the family convention states the exit in volatility units (k × recent volatility, plus a time barrier), the volatility estimator and its window are named alongside the multiplier. A fixed-bps exit is not wrong, but the basis must say why it is fixed. *(Amended 2026-08-27, R-EST-3i.)*
 
 **11. Holding period or horizon.** Maximum bars held, or `none` where the exit
 is purely conditional. S023's 90-day horizon is the worked example of this
@@ -418,7 +417,7 @@ remains — a 252-bar warm-up on a 500-bar series leaves half a test.
 
 **13. Sizing / weighting.** For a single-instrument rule, `full` or the
 fraction. For a portfolio rule, the weighting scheme. **Not a risk limit** —
-those live elsewhere and are not a property of the mechanism.
+those live elsewhere and are not a property of the mechanism. Sizing is the base fraction only; any regime-dependent scaling is NOT recorded here — it is recorded in F20. *(Amended 2026-08-27, R-EST-3i.)*
 
 **14. Benchmark.** What the strategy is measured against. **KC1 is a ratio and
 a ratio needs a denominator**: buy-and-hold of the same instrument, an
@@ -484,6 +483,125 @@ roughly 244 × 7 fields, of which the conventions in E15a would supply the
 majority. **It is not proposed here**, because how much of the library is
 worth specifying is a judgement about where effort goes, not a fact about the
 checklist.
+
+# Section F — Provenance, judgement and running state
+
+**Status: RATIFIED by Hussain, 2026-08-27 (R-EST-3i).** Companion to Sections A–E; record of ratification is the dated entry in `MILESTONE_LEDGER.md`. Sections A–D establish that a strategy *can be traded*; Section E establishes *what the rule is*. Section F records **where the strategy came from, how it was judged, and how it is doing now.** R1 provenance and `SPEC SILENT` apply exactly as in Section E.
+
+---
+
+**Instrument-scope amendment (R-EST-3t, 2026-08-27).** Futures are an eligible instrument class for the Apex trading model, subject to three conditions: fully funded notional with no margin leverage; physically deliverable or council-listed Shariah-compliant contract on a halal underlying; and contract-level confirmation by the appointed Sharia authority before real money. The Mandate gate's "no leverage" is read as *no borrowed exposure*, not *spot only*. The Sharia gate is instrument-agnostic (spot, sukuk, screened ETFs/funds, commodity-backed structures, futures). This departs from the AAOIFI majority default and is recorded as an Apex ruling. 
+---
+
+## F — Provenance, judgement and running state (required)
+
+**17. Origin.** *(Required.)* Exactly one of:
+- `mechanism-cited` — the edge is a published, replicated effect; cite it.
+- `lab-found` — the edge was found by the loop; the trial registry id is
+  cited instead of a paper.
+Basis is always `derived from data` (the registry) or `primary source cited`.
+Never blank; a strategy with no origin is a strategy nobody can defend.
+
+**18. Tier.** *(Required.)* `known_known`, `known_unknown` or
+`unknown_unknown`, assigned at Spawn from origin and mechanism status:
+mechanism-cited → known_known; lab-found with a stated mechanism →
+known_unknown; lab-found without one → unknown_unknown. Tier sets the
+deflation hurdle at gate 2 and, later, the capital cap. It cannot be raised
+after Spawn except by a ruling that cites new evidence.
+
+**19. Shape → family binding.** *(Required.)* The observed shape of the edge
+(breakout / stretch / threshold / calendar / ratio / …) and the family it was
+mapped to, citing the pre-registered shape→family map by version, and the validation cutoff date of the family convention used (R-EST-3q). Where the
+map has no entry for the shape, `SPEC SILENT` — the strategy waits for a
+ruling, it is not assigned by judgement on the day.
+
+**20. Regime-weight specification, w(regime).** *(Required.)* The formula
+`position = signal × w(regime)`, written before any test:
+- the regime label source and its version;
+- the form of w: `flat` (default), `volatility-scaled`, `extremes-only`, or
+  `{0,1}`;
+- the numeric values of w per regime state;
+- confirmation that the label is *filtered* (real-time), never smoothed.
+Basis: `chosen a priori` with reasoning, or `primary source cited`. A w that
+was tuned after seeing results voids the row.
+
+**21. Cluster id and effective-trial group.** *(Required.)* The downside-correlation
+cluster this strategy belongs to, as assigned in the trial registry, and the
+effective number of trials used to deflate it. Two strategies in one cluster
+are one bet for diversification and one trial for deflation, whatever their
+names say.
+
+**22. Pilot-test record.** The pilot window actually used (instrument, bar size, start, end, embargo gap
+size, start, end), the family's minimum trade count it was sized to, the
+number of regime labels it spanned, and the outcome. Adjustments made during
+the pilot are listed and each is a counted trial. `not run` is a valid value
+only for strategies that predate this section.
+
+**23. Judge record.** *(Required.)* The held-out window used (start, end, and its roll-forward batch id — R-EST-3p), then one line per gate, in order, each with its
+number and verdict:
+- G1 Robustness health gate — `pass` / `fail: <reason>`
+- G2 Deflated Sharpe ratio with clustered effective trials — the KC1 value, the deflation applied, the effective N
+  it was deflated against, and the resulting **creation score**
+- G3 Walk-forward efficiency (predicted vs realised retention) — the ratio and the threshold applied (the
+  threshold is a ruling; until ruled, record the ratio and `threshold: unruled`)
+- G4 Marginal diversification test — the **lower-tail (downside) correlation** to the held book (all passed strategies, weighted by running score), the tail count it rests on and whether shrinkage was applied, the line
+  applied (ruling; until ruled, `line: unruled`), and the verdict
+- G5 Alpha decay watch — the historical fade rate recorded for this edge class and
+  the monitor it was handed to. **No haircut is applied here.**
+Only G2 produces a number. G1, G3, G4 are doors. G5 annotates.
+
+**24. Creation score.** *(Required.)* The G2 number, frozen at the time of
+judgement. It is never recomputed on the same data. A change to this field is
+a new strategy, not an edit.
+
+**25. Running score.** Starts equal to the creation score. Updated only from
+forward results, by two exchange rates — paper below live, both above backtest
+(`unruled` until then). This is the field the decay
+monitor watches and the only field on the row that is expected to move.
+
+**26. Status and reason.** *(Required.)* Exactly one of:
+- `shadow` (Incubation status) — spawned and paper-trading; no capital, no learning weight; awaits the next batch (R-EST-3r)
+- `passed` — all doors passed; eligible for capital under the deployment spec
+- `failed: G<n> — <reason>` — kept, never re-tested on the same data, usable
+  as a placebo control
+- `parked: <shortfall>` — turned away at the data gate; the remedy route taken
+  (pool / source / rebar / park) and what would re-open it
+- `retired: <date> — <decay evidence> — <F28 dial crossed | none>` — never reactivated; may return only as a new spawn citing this row (R-EST-3s); removed from the held book by the
+  decay monitor; recipe untouched
+
+---
+
+**28. Stress-sensitivity break-point profile.** *(Required, R-EST-3k.)* Five values recorded at gate 1, each the setting at which the deflated score reaches zero: cost per trade (bps); execution delay (bars); parameter shift (± steps to sign flip, per parameter); regime-label lag (bars); and the 95th/99th-percentile drawdown from trade-order resampling. These are annotations, not scores. The decay monitor compares live cost, delay, lag and drawdown against them and names the first dial crossed as the cause of any fade; that attribution routes the lesson (cost → feasibility grade; lag → regime detection; parameter → family convention; regime → edge map; bad luck → none) and never edits the recipe.
+
+---
+
+## F27 — Duplicate detection, extended (consequence, not a field)
+
+E16 treats two strategies with identical E9, E10 and E14 as one. Section F
+adds: two strategies in the **same cluster (F21)** with the **same w(regime)
+(F20)** are one *bet* even if their recipes differ. They may both exist in
+the library; they are counted once for breadth, and the second must pass G4
+against the first.
+
+---
+
+## What completing Section F does NOT establish
+
+- **Not that the strategy is deployable.** Sizing caps, M14 and the Sharia
+  authority govern that, in the deployment spec.
+- **Not that the judge was right.** It records what each gate found, so a
+  later reader can disagree with a specific gate rather than with a number.
+- **Not that the origin is true.** A `mechanism-cited` origin cites a paper;
+  whether the effect still exists is what G2–G5 and the running score say.
+
+---
+
+## Scope
+
+Applies to strategies spawned by the loop from the date of ratification. The
+existing 244 receive F17–F18 only where origin and tier are already knowable
+from their record; every other F field is `not run` for them, which is
+information, not a defect.
 
 ---
 ---
