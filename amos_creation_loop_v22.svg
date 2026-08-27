@@ -1,0 +1,156 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1000" height="1500" viewBox="0 0 1000 1500" font-family="Arial, Helvetica, sans-serif"><title>AMOS creation loop v16</title><defs><marker id="a" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="7" markerHeight="7" orient="auto"><path d="M2 1L8 5L2 9" fill="none" stroke="context-stroke" stroke-width="1.5" stroke-linecap="round"/></marker></defs><rect width="1000" height="1500" fill="#fff"/>
+<text x="500" y="30" text-anchor="middle" font-size="17" fill="#2C2C2A">AMOS — strategy creation loop v22 (final draft)</text>
+<text x="500" y="48" text-anchor="middle" font-size="10.5" fill="#888780">Read top to bottom. Solid = main flow. Purple dashed = next edge. Blue badges ①–⑦ = where forward learning is injected (see panel and key).</text>
+<rect x="290" y="70" width="300" height="58" rx="8" fill="#F1EFE8" stroke="#5F5E5A" stroke-width="1.2"/>
+<text x="440.0" y="93" text-anchor="middle" font-size="13.5" font-weight="bold" fill="#2C2C2A">Point-in-time data integrity &amp; sample-size gate</text>
+<text x="440.0" y="112" text-anchor="middle" font-size="11" fill="#5F5E5A">PIT fields · survivorship · one bar size · N per regime cell · tradeable</text>
+<circle cx="302" cy="82" r="9" fill="#185FA5"/><text x="302" y="85.5" text-anchor="middle" font-size="10" font-weight="bold" fill="#fff">⑥</text>
+<rect x="690" y="70" width="280" height="58" rx="8" fill="#F1EFE8" stroke="#5F5E5A" stroke-width="1.2"/>
+<text x="830.0" y="93" text-anchor="middle" font-size="13.5" font-weight="bold" fill="#2C2C2A">Data-shortfall remedy branch</text>
+<text x="830.0" y="112" text-anchor="middle" font-size="11" fill="#5F5E5A">① pool instruments ② source history ③ re-bar ④ park</text>
+<path d="M590 99 L688 99" fill="none" stroke="#5F5E5A" stroke-width="1.6" marker-end="url(#a)"/>
+<text x="640" y="93" text-anchor="middle" font-size="9" fill="#993C1D">short by N</text>
+<path d="M830 128 L830 150 L440 150 L440 130" fill="none" stroke="#888780" stroke-width="1.6" stroke-dasharray="3 3" marker-end="url(#a)"/>
+<text x="640" y="146" text-anchor="middle" font-size="9" fill="#888780">knock again</text>
+<line x1="440" y1="128" x2="440" y2="198" stroke="#5F5E5A" stroke-width="1.6" marker-end="url(#a)"/>
+<rect x="40" y="200" width="220" height="58" rx="8" fill="#EEEDFE" stroke="#534AB7" stroke-width="1.2"/>
+<text x="150.0" y="223" text-anchor="middle" font-size="13.5" font-weight="bold" fill="#26215C">Real-time regime detection</text>
+<text x="150.0" y="242" text-anchor="middle" font-size="11" fill="#534AB7">Filtered labels · one config, changes counted</text>
+<text x="252" y="213" text-anchor="end" font-size="10" font-weight="bold" fill="#0F6E56">A</text>
+<circle cx="52" cy="212" r="9" fill="#185FA5"/><text x="52" y="215.5" text-anchor="middle" font-size="10" font-weight="bold" fill="#fff">①</text>
+<path d="M440 128 L440 150 L150 150 L150 198" fill="none" stroke="#5F5E5A" stroke-width="1.6" marker-end="url(#a)"/>
+<rect x="290" y="200" width="300" height="58" rx="8" fill="#EEEDFE" stroke="#534AB7" stroke-width="1.2"/>
+<text x="440.0" y="223" text-anchor="middle" font-size="13.5" font-weight="bold" fill="#26215C">Conditional return predictability screening</text>
+<text x="440.0" y="242" text-anchor="middle" font-size="11" fill="#534AB7">Where, when, shape · tiers KK / KU / UU</text>
+<rect x="690" y="200" width="280" height="58" rx="8" fill="#FAEEDA" stroke="#BA7517" stroke-width="1.2"/>
+<text x="830.0" y="223" text-anchor="middle" font-size="13.5" font-weight="bold" fill="#633806">Research budget by prior strength</text>
+<text x="830.0" y="242" text-anchor="middle" font-size="11" fill="#BA7517">KK/KU/UU split · feature-importance discovery</text>
+<text x="962" y="213" text-anchor="end" font-size="10" font-weight="bold" fill="#534AB7">B</text>
+<circle cx="702" cy="212" r="9" fill="#185FA5"/><text x="702" y="215.5" text-anchor="middle" font-size="10" font-weight="bold" fill="#fff">②</text>
+<path d="M690 229 L592 229" fill="none" stroke="#5F5E5A" stroke-width="1.6" marker-end="url(#a)"/>
+<line x1="440" y1="258" x2="440" y2="298" stroke="#5F5E5A" stroke-width="1.6" marker-end="url(#a)"/>
+<path d="M150 258 L150 327 L288 327" fill="none" stroke="#5F5E5A" stroke-width="1.6" marker-end="url(#a)"/>
+<text x="160" y="315" text-anchor="middle" font-size="9" fill="#5F5E5A">label joins episode</text>
+<rect x="290" y="300" width="300" height="58" rx="8" fill="#EEEDFE" stroke="#534AB7" stroke-width="1.2"/>
+<text x="440.0" y="323" text-anchor="middle" font-size="13.5" font-weight="bold" fill="#26215C">Multiple-testing trial registry</text>
+<text x="440.0" y="342" text-anchor="middle" font-size="11" fill="#534AB7">Every episode + phase re-ruling counted · clusters by downside ρ</text>
+<text x="582" y="313" text-anchor="end" font-size="10" font-weight="bold" fill="#0F6E56">A</text>
+<line x1="440" y1="358" x2="440" y2="398" stroke="#5F5E5A" stroke-width="1.6" marker-end="url(#a)"/>
+<rect x="290" y="400" width="300" height="58" rx="8" fill="#EEEDFE" stroke="#534AB7" stroke-width="1.2"/>
+<text x="440.0" y="423" text-anchor="middle" font-size="13.5" font-weight="bold" fill="#26215C">Regime-conditional edge probability map</text>
+<text x="440.0" y="442" text-anchor="middle" font-size="11" fill="#534AB7">Concentration weights + novelty vs held book</text>
+<text x="582" y="413" text-anchor="end" font-size="10" font-weight="bold" fill="#0F6E56">A</text>
+<circle cx="302" cy="412" r="9" fill="#185FA5"/><text x="302" y="415.5" text-anchor="middle" font-size="10" font-weight="bold" fill="#fff">③</text>
+<line x1="440" y1="458" x2="440" y2="498" stroke="#5F5E5A" stroke-width="1.6" marker-end="url(#a)"/>
+<rect x="40" y="500" width="220" height="58" rx="8" fill="#EEEDFE" stroke="#534AB7" stroke-width="1.2"/>
+<text x="150.0" y="523" text-anchor="middle" font-size="13.5" font-weight="bold" fill="#26215C">Strategy-class conventions (pre-cutoff)</text>
+<text x="150.0" y="542" text-anchor="middle" font-size="11" fill="#534AB7">Entry·hold·exit per family · validated pre-cutoff</text>
+<text x="252" y="513" text-anchor="end" font-size="10" font-weight="bold" fill="#BA7517">E</text>
+<circle cx="52" cy="512" r="9" fill="#185FA5"/><text x="52" y="515.5" text-anchor="middle" font-size="10" font-weight="bold" fill="#fff">④</text>
+<path d="M260 529 L288 529" fill="none" stroke="#5F5E5A" stroke-width="1.6" marker-end="url(#a)"/>
+<rect x="290" y="500" width="300" height="58" rx="8" fill="#FAECE7" stroke="#993C1D" stroke-width="1.2"/>
+<text x="440.0" y="523" text-anchor="middle" font-size="13.5" font-weight="bold" fill="#4A1B0C">Pre-registered strategy specification (Spawn)</text>
+<text x="440.0" y="542" text-anchor="middle" font-size="11" fill="#993C1D">Shape → family · frozen · origin + tier</text>
+<line x1="440" y1="558" x2="440" y2="598" stroke="#5F5E5A" stroke-width="1.6" marker-end="url(#a)"/>
+<rect x="290" y="600" width="300" height="58" rx="8" fill="#F1EFE8" stroke="#5F5E5A" stroke-width="1.2"/>
+<text x="440.0" y="623" text-anchor="middle" font-size="13.5" font-weight="bold" fill="#2C2C2A">Limited-sample pilot test</text>
+<text x="440.0" y="642" text-anchor="middle" font-size="11" fill="#5F5E5A">Min trade count · ≥2 regimes · one counted trial</text>
+<text x="582" y="613" text-anchor="end" font-size="10" font-weight="bold" fill="#BA7517">E</text>
+<circle cx="302" cy="612" r="9" fill="#185FA5"/><text x="302" y="615.5" text-anchor="middle" font-size="10" font-weight="bold" fill="#fff">⑦</text>
+<line x1="440" y1="658" x2="440" y2="698" stroke="#5F5E5A" stroke-width="1.6" marker-end="url(#a)"/>
+<rect x="290" y="700" width="300" height="58" rx="8" fill="#EEEDFE" stroke="#534AB7" stroke-width="1.2"/>
+<text x="440.0" y="723" text-anchor="middle" font-size="13.5" font-weight="bold" fill="#26215C">Specification ensemble, volatility-scaled barriers</text>
+<text x="440.0" y="742" text-anchor="middle" font-size="11" fill="#534AB7">Family variants averaged · triple-barrier exits</text>
+<text x="582" y="713" text-anchor="end" font-size="10" font-weight="bold" fill="#0F6E56">A</text>
+<line x1="440" y1="758" x2="440" y2="798" stroke="#5F5E5A" stroke-width="1.6" marker-end="url(#a)"/>
+<rect x="290" y="800" width="300" height="76" rx="8" fill="#E1F5EE" stroke="#0F6E56" stroke-width="1.2"/>
+<text x="440.0" y="823" text-anchor="middle" font-size="13.5" font-weight="bold" fill="#04342C">Nested regime-conditioning test</text>
+<text x="440.0" y="842" text-anchor="middle" font-size="11" fill="#0F6E56">position = signal × w(regime), w fixed in advance</text>
+<text x="582" y="813" text-anchor="end" font-size="10" font-weight="bold" fill="#0F6E56">A</text>
+<text x="440" y="861" text-anchor="middle" font-size="9.5" fill="#0F6E56">flat w = default · extremes-only = challenger · 0/1 = switching, net of costs</text>
+<text x="440" y="890" text-anchor="middle" font-size="9.5" fill="#5F5E5A">vs buy-and-hold · placebo = stationary-bootstrap null · regime label passed lag test</text>
+<line x1="440" y1="896" x2="440" y2="918" stroke="#5F5E5A" stroke-width="1.6" marker-end="url(#a)"/>
+<rect x="250" y="920" width="380" height="266" rx="12" fill="none" stroke="#5F5E5A" stroke-width="1.2"/>
+<text x="265" y="940" text-anchor="start" font-size="12" fill="#2C2C2A">JUDGE — five gates in order; only gate 2 scores</text>
+<rect x="262" y="950" width="356" height="36" rx="6" fill="#F1EFE8" stroke="#5F5E5A"/><text x="276" y="973" font-size="11.5" fill="#2C2C2A">1  Robustness health gate → stress-sensitivity profile (F28)</text>
+<rect x="262" y="994" width="356" height="36" rx="6" fill="#F1EFE8" stroke="#5F5E5A"/><text x="276" y="1017" font-size="11.5" fill="#2C2C2A">2  Deflated Sharpe, clustered effective trials — the score</text>
+<text x="608" y="1017" text-anchor="end" font-size="10" font-weight="bold" fill="#0F6E56">A</text>
+<rect x="262" y="1038" width="356" height="36" rx="6" fill="#F1EFE8" stroke="#5F5E5A"/><text x="276" y="1061" font-size="11.5" fill="#2C2C2A">3  Walk-forward retention, predicted vs live</text>
+<text x="608" y="1061" text-anchor="end" font-size="10" font-weight="bold" fill="#BA7517">E</text>
+<circle cx="588" cy="1056" r="9" fill="#185FA5"/><text x="588" y="1059.5" text-anchor="middle" font-size="10" font-weight="bold" fill="#fff">⑤</text>
+<rect x="262" y="1082" width="356" height="36" rx="6" fill="#F1EFE8" stroke="#5F5E5A"/><text x="276" y="1105" font-size="11.5" fill="#2C2C2A">4  Marginal diversification — downside correlation</text>
+<text x="608" y="1105" text-anchor="end" font-size="10" font-weight="bold" fill="#0F6E56">A</text>
+<circle cx="588" cy="1100" r="9" fill="#185FA5"/><text x="588" y="1103.5" text-anchor="middle" font-size="10" font-weight="bold" fill="#fff">⑤</text>
+<rect x="262" y="1126" width="356" height="36" rx="6" fill="#F1EFE8" stroke="#5F5E5A"/><text x="276" y="1149" font-size="11.5" fill="#2C2C2A">5  Alpha decay watch → monitor (no haircut)</text>
+<text x="608" y="1149" text-anchor="end" font-size="10" font-weight="bold" fill="#0F6E56">A</text>
+<circle cx="588" cy="1144" r="9" fill="#185FA5"/><text x="588" y="1147.5" text-anchor="middle" font-size="10" font-weight="bold" fill="#fff">⑤</text>
+<line x1="440" y1="1186" x2="440" y2="1208" stroke="#5F5E5A" stroke-width="1.6" marker-end="url(#a)"/>
+<rect x="290" y="1210" width="300" height="58" rx="8" fill="#FAECE7" stroke="#993C1D" stroke-width="1.2"/>
+<text x="440.0" y="1233" text-anchor="middle" font-size="13.5" font-weight="bold" fill="#4A1B0C">Strategy registry with provenance (Scorecard)</text>
+<text x="440.0" y="1252" text-anchor="middle" font-size="11" fill="#993C1D">Recipe · gates · F28 · scores · status: shadow / passed / failed / parked / retired</text>
+<path d="M290 1239 L18 1239 L18 99 L288 99" fill="none" stroke="#534AB7" stroke-width="1.8" stroke-dasharray="7 5" marker-end="url(#a)"/>
+<text x="12" y="660" text-anchor="middle" font-size="10" fill="#534AB7" transform="rotate(-90 12 660)">next edge → loop again</text>
+<rect x="690" y="1210" width="280" height="58" rx="8" fill="#E6F1FB" stroke="#185FA5" stroke-width="1.2"/>
+<text x="830.0" y="1233" text-anchor="middle" font-size="13.5" font-weight="bold" fill="#0C3D6E">Forward-results feedback with attribution</text>
+<text x="830.0" y="1252" text-anchor="middle" font-size="11" fill="#185FA5">separate spec · forward trades outweigh backtest</text>
+<path d="M690 1239 L592 1239" fill="none" stroke="#185FA5" stroke-width="1.6" marker-end="url(#a)"/>
+<rect x="690" y="330" width="280" height="850" rx="12" fill="#F4F8FC" stroke="#185FA5" stroke-width="1.2" stroke-dasharray="6 4"/>
+<path d="M830 1208 L830 1182" fill="none" stroke="#185FA5" stroke-width="1.6" stroke-dasharray="6 4" marker-end="url(#a)"/>
+<text x="830" y="352" text-anchor="middle" font-size="12" fill="#0C3D6E">FORWARD LEARNING</text>
+<text x="830" y="368" text-anchor="middle" font-size="9.5" fill="#185FA5">decay monitor compares live vs F28 dials and G3 prediction</text>
+<circle cx="712" cy="395" r="9" fill="#185FA5"/><text x="712" y="398.5" text-anchor="middle" font-size="10" font-weight="bold" fill="#fff">①</text>
+<text x="730" y="393" font-size="11" font-weight="bold" fill="#0C3D6E">Regime detection</text><text x="730" y="407" font-size="9.5" fill="#185FA5">live regime lag vs F28 lag dial</text>
+<circle cx="712" cy="447" r="9" fill="#185FA5"/><text x="712" y="450.5" text-anchor="middle" font-size="10" font-weight="bold" fill="#fff">②</text>
+<text x="730" y="445" font-size="11" font-weight="bold" fill="#0C3D6E">Tier budget</text><text x="730" y="459" font-size="9.5" fill="#185FA5">hit-rate per tier → re-rule split</text>
+<circle cx="712" cy="499" r="9" fill="#185FA5"/><text x="712" y="502.5" text-anchor="middle" font-size="10" font-weight="bold" fill="#fff">③</text>
+<text x="730" y="497" font-size="11" font-weight="bold" fill="#0C3D6E">Edge map</text><text x="730" y="511" font-size="9.5" fill="#185FA5">regime weights from forward data only</text>
+<circle cx="712" cy="551" r="9" fill="#185FA5"/><text x="712" y="554.5" text-anchor="middle" font-size="10" font-weight="bold" fill="#fff">④</text>
+<text x="730" y="549" font-size="11" font-weight="bold" fill="#0C3D6E">Family conventions</text><text x="730" y="563" font-size="9.5" fill="#185FA5">running scores by family; parameter dial crossed</text>
+<circle cx="712" cy="603" r="9" fill="#185FA5"/><text x="712" y="606.5" text-anchor="middle" font-size="10" font-weight="bold" fill="#fff">⑤</text>
+<text x="730" y="601" font-size="11" font-weight="bold" fill="#0C3D6E">Judge gates 3–5</text><text x="730" y="615" font-size="9.5" fill="#185FA5">live retention vs G3; held book for G4; fade rates → G5</text>
+<circle cx="712" cy="655" r="9" fill="#185FA5"/><text x="712" y="658.5" text-anchor="middle" font-size="10" font-weight="bold" fill="#fff">⑥</text>
+<text x="730" y="653" font-size="11" font-weight="bold" fill="#0C3D6E">Data gate / feasibility</text><text x="730" y="667" font-size="9.5" fill="#185FA5">cost dial crossed → grade or venue wrong</text>
+<circle cx="712" cy="707" r="9" fill="#185FA5"/><text x="712" y="710.5" text-anchor="middle" font-size="10" font-weight="bold" fill="#fff">⑦</text>
+<text x="730" y="705" font-size="11" font-weight="bold" fill="#0C3D6E">Pilot test</text><text x="730" y="719" font-size="9.5" fill="#185FA5">retention shortfall → min trade count / windows</text>
+<text x="830" y="770" text-anchor="middle" font-size="10" fill="#0C3D6E">Failure attribution = first F28 dial crossed:</text>
+<text x="830" y="790" text-anchor="middle" font-size="9.5" fill="#185FA5">cost → ⑥ feasibility / venue</text>
+<text x="830" y="806" text-anchor="middle" font-size="9.5" fill="#185FA5">delay → execution latency</text>
+<text x="830" y="822" text-anchor="middle" font-size="9.5" fill="#185FA5">parameter → ④ convention</text>
+<text x="830" y="838" text-anchor="middle" font-size="9.5" fill="#185FA5">regime lag → ① detector</text>
+<text x="830" y="854" text-anchor="middle" font-size="9.5" fill="#185FA5">regime edge faded → ③ map</text>
+<text x="830" y="870" text-anchor="middle" font-size="9.5" fill="#185FA5">bad luck (inside envelope) → nothing</text>
+<text x="830" y="886" text-anchor="middle" font-size="9.5" fill="#185FA5">none crossed, score fell → real decay → retire, ⑤ priors</text>
+<text x="830" y="915" text-anchor="middle" font-size="10" fill="#0C3D6E">Two learning rules:</text>
+<text x="830" y="932" text-anchor="middle" font-size="9.5" fill="#185FA5">Monte Carlo learns about LUCK (drawdown envelope)</text>
+<text x="830" y="948" text-anchor="middle" font-size="9.5" fill="#185FA5">Walk-forward learns about OPTIMISM (retention)</text>
+<text x="830" y="985" text-anchor="middle" font-size="10.5" fill="#993C1D">Never edits a stored recipe.</text>
+<text x="830" y="1005" text-anchor="middle" font-size="9.5" fill="#185FA5">Changes budgets, priors, thresholds, the held book.</text>
+<rect x="30" y="1290" width="940" height="190" rx="10" fill="#FAFAF8" stroke="#888780"/>
+<text x="45" y="1310" text-anchor="start" font-size="12" fill="#2C2C2A">KEY</text>
+<rect x="45" y="1322" width="14" height="14" rx="3" fill="#EEEDFE" stroke="#534AB7"/>
+<text x="65" y="1333" text-anchor="start" font-size="10.5" fill="#2C2C2A">Research loop</text>
+<rect x="195" y="1322" width="14" height="14" rx="3" fill="#FAECE7" stroke="#993C1D"/>
+<text x="215" y="1333" text-anchor="start" font-size="10.5" fill="#2C2C2A">Registry / spawn</text>
+<rect x="345" y="1322" width="14" height="14" rx="3" fill="#E1F5EE" stroke="#0F6E56"/>
+<text x="365" y="1333" text-anchor="start" font-size="10.5" fill="#2C2C2A">Test</text>
+<rect x="495" y="1322" width="14" height="14" rx="3" fill="#F1EFE8" stroke="#5F5E5A"/>
+<text x="515" y="1333" text-anchor="start" font-size="10.5" fill="#2C2C2A">Gate / door</text>
+<rect x="645" y="1322" width="14" height="14" rx="3" fill="#FAEEDA" stroke="#BA7517"/>
+<text x="665" y="1333" text-anchor="start" font-size="10.5" fill="#2C2C2A">Experiment (budget)</text>
+<rect x="795" y="1322" width="14" height="14" rx="3" fill="#E6F1FB" stroke="#185FA5"/>
+<text x="815" y="1333" text-anchor="start" font-size="10.5" fill="#2C2C2A">Forward learning</text>
+<line x1="45" y1="1358" x2="95" y2="1358" stroke="#5F5E5A" stroke-width="1.6" marker-end="url(#a)"/>
+<text x="102" y="1362" text-anchor="start" font-size="10.5" fill="#2C2C2A">main flow (forward)</text>
+<line x1="245" y1="1358" x2="295" y2="1358" stroke="#534AB7" stroke-width="1.8" stroke-dasharray="7 5"/>
+<text x="302" y="1362" text-anchor="start" font-size="10.5" fill="#2C2C2A">next edge → back to data gate</text>
+<line x1="500" y1="1358" x2="550" y2="1358" stroke="#888780" stroke-width="1.6" stroke-dasharray="3 3"/>
+<text x="557" y="1362" text-anchor="start" font-size="10.5" fill="#2C2C2A">not ready → remedy → knock again</text>
+<line x1="760" y1="1358" x2="810" y2="1358" stroke="#185FA5" stroke-width="1.6" stroke-dasharray="6 4"/>
+<text x="817" y="1362" text-anchor="start" font-size="10.5" fill="#2C2C2A">forward learning</text>
+<circle cx="52" cy="1385" r="9" fill="#185FA5"/><text x="52" y="1388.5" text-anchor="middle" font-size="10" font-weight="bold" fill="#fff">①</text>
+<text x="68" y="1389" text-anchor="start" font-size="10.5" fill="#2C2C2A">blue badge on a box = that box receives forward learning; the number matches the panel</text>
+<text x="45" y="1412" text-anchor="start" font-size="10.5" fill="#2C2C2A">A = peer-reviewed, replicated   B = practitioner-measured, self-published   E = pre-registered experiment, unproven</text>
+<text x="45" y="1432" text-anchor="start" font-size="10" fill="#5F5E5A">Standing rules: every try counted · frozen before data · average, never select · no rotation on P&amp;L · filtered labels only · batched judging · held-out ROLLS FORWARD per batch (MinTRL-sized) · embargo = one max hold between windows</text>
+<text x="45" y="1450" text-anchor="start" font-size="10" fill="#5F5E5A">Scope: creation only — ends at the Scorecard. Scorecard → paper → size → M14 → live is a separate chart. Goal: more independent bets, not more variants.</text>
+<text x="45" y="1468" text-anchor="start" font-size="10" fill="#888780">Companion spec: amos_creation_loop_v22.yaml · glossary: amos_creation_loop_glossary.md · Rulings R-EST-3 … 3u applied.</text>
+</svg>
