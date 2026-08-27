@@ -21826,3 +21826,89 @@ Status: **M14 BLOCKED, unchanged.** Phase 3: doors 1 and 2 of 8 complete.
 Next, in order: regime-lag (wiring from `regime_filter`), drawdown envelope
 (wiring from `monte_carlo` plus the triple-penance quantile), the three KC
 doors, and the cost door's cannot-evaluate disposition.
+
+---
+
+## Addendum 106 — doors 3 and 4: a lag nothing measured, and a limit that is calculated, never chosen
+
+**Date:** 2026-08-27
+**Suite:** 3,217 collected, 3,210 passed, 0 failed, 7 skipped (3,199 / 3,192
+before; **+18 collected, +18 passed**).
+
+Creation-loop Phase 3, items 3 and 4. Both were scoped by the build order as
+wiring jobs; one was, one was not.
+
+### Door 3 — regime lag: scoped as wiring, and there was nothing to wire
+
+R-CL-15's third door is *"measured filtered-label lag < median holding
+period"*. The build order assumed this wires from the regime estate's health
+metrics. **Read first, and it does not:** `score_agreement` reports agreement,
+persistence and calibration, and none of those is a lag — a filter that
+catches every regime change twenty bars late still scores high AGREEMENT on a
+long sample, and twenty bars late is precisely what the door exists to catch.
+Detection quality existed as a RATE; the loop needs it as a DELAY.
+
+`research/regime_lag.measure_lag` counts, for each transition in the smoothed
+(hindsight) sequence, the bars until the filtered sequence first declares the
+same state. Design decisions that carry weight:
+
+* **Median, not mean.** A missed regime produces an unbounded "lag"; a mean is
+  dominated by the one miss while the median says what the TYPICAL delay is.
+  Misses are not dropped — they are reported as `unresolved`, because "never
+  caught up" is worse than any lag number and must not be averaged into one.
+* **An unmeasurable lag FAILS the door.** No caught transition means the
+  filter's delay is unknown or unbounded, and a door that passed on missing
+  evidence would wave through exactly the estimator the check exists to stop.
+* **More misses than catches fails even with a flattering median** — pinned by
+  a test whose first construction was itself wrong in an instructive way: a
+  filter stuck on state A "catches" every return to A at zero lag, so its
+  median is perfect while it sleeps through every departure.
+* **The same marking refusals as `score_agreement`, inherited deliberately** —
+  lag against a filtered "truth" flatters the filter by however much the truth
+  itself lags.
+
+### Door 4 — the drawdown limit: R-CL-16 implemented in full
+
+*"Calculated, never chosen."* Bailey & López de Prado's stop-out framework
+(**grade A**, "Drawdown-Based Stop-Outs and the Triple Penance Rule", 2014):
+model returns as AR(1) — mean, innovation sd, lag-1 autocorrelation — and
+trace the 95% quantile of cumulative performance; its minimum is the maximum
+quantile loss (MaxQL), its argmin the time to accumulate it, and the
+triple-penance rule bounds time under water at 3x that.
+
+**The moments are computed recursively, not transcribed.** The paper's closed
+forms risk a sign or an index in transcription, and a wrong closed form looks
+exactly like a right one. The mean recursion and the stationary AR(1)
+covariance sum ARE the model's definition — nothing to mistranscribe — and the
+IID special case is pinned against the analytic result
+(`t* = (z*sigma/2mu)^2`, `MaxQL = z^2 sigma^2 / 4mu`), where **the exact
+recovery horizon lands at 4x t*, which IS the triple penance** emerging from
+the recursion rather than being asserted by it.
+
+**Why serial correlation is not optional, measured:** phi = 0.3 deepens the
+loss quantile visibly versus IID. An IID limit on autocorrelated returns
+under-forecasts the drawdown a healthy strategy can produce, then retires
+healthy strategies for ordinary luck — the unsafe direction.
+
+**The worse-of rule (R-CL-19):** the binding limit is the DEEPER of the closed
+form and `path_risk`'s bootstrap p95, so a thin-tailed model cannot loosen
+what the data already showed. The bootstrap number is SUPPLIED by the caller
+rather than computed here — this module owns no seed, and the caller cannot
+accidentally run two different resampling schemes for the two halves of one
+rule. **Broker margin binds only when TIGHTER** — R-CL-16 calls it a fact, not
+a rule, and a calculation cannot relax what the broker will actually do.
+
+**Refusals:** a non-positive mean is refused as "never", not reported as a
+deep limit — the quantile path never recovers, so no maximum loss exists short
+of everything. Under 100 observations is refused on `path_risk`'s own floor: a
+phi from thirty points is noise wearing a parameter's name.
+
+### Trials
+
+None consumed. Both modules are pure functions of supplied series; no strategy
+was run, nothing selected, no threshold moved.
+
+Status: **M14 BLOCKED, unchanged.** Phase 3: doors 1-4 of 8 complete. The
+remaining four are the KC doors (wiring from `kill_criteria` with a stated
+cannot-evaluate disposition for basket shapes) and the cost door's
+cannot-evaluate disposition against the empty registry.

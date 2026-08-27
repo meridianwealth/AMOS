@@ -1,0 +1,176 @@
+"""How many bars the real-time regime label runs behind the truth.
+
+**THE GAP, NAMED BEFORE THE BUILD (R3).** R-CL-15 makes regime lag gate 1's
+third door — *"measured filtered-label lag < median holding period"* — and
+R-CL-12 makes the same number F28's regime-lag dial. **Nothing measured it.**
+`regime_estimator.score_agreement` reports agreement, persistence and
+calibration between the filtered calls and the smoothed labels, and none of
+those is a lag: a filter that catches every regime change twenty bars late can
+still score high agreement on a long sample, and twenty bars late is precisely
+what the door exists to catch.
+
+**What the system does in its absence:** treats detection quality as a rate
+when the loop needs it as a DELAY. A strategy holding for ten bars conditioned
+on a label that arrives fifteen bars late is trading yesterday's regime for
+its whole holding period — the door's comparison against the median hold is
+the entire point.
+
+HOW LAG IS MEASURED
+====================
+For each regime TRANSITION in the smoothed (hindsight) sequence — the scoring
+target `smoothed_labels` already produces — count the bars until the filtered
+sequence first declares the same state at or after the transition bar. The
+per-transition counts are the sample; the door reads their median.
+
+**Median, not mean, and the choice is load-bearing.** A filter that misses one
+regime change entirely produces an unresolved transition of unbounded length;
+a mean over such a sample is dominated by the one miss, while the median says
+what the TYPICAL delay is. The misses are not dropped — they are reported
+separately as `unresolved`, because "never caught up" is worse than any lag
+number and must not be averaged into one.
+
+**The same refusal discipline as `score_agreement`, inherited deliberately.**
+The target must be marked SMOOTHED and the calls must NOT be — measuring lag
+between two filtered sequences would measure two guesses drifting, and lag
+against a filtered "truth" would flatter the filter by however much the truth
+itself lags. §35 reserves the marking to make exactly this checkable.
+
+DETERMINISM
+===========
+No clock, no randomness, no I/O. Timestamps are compared by sort order, which
+is what the estate's `{ts: (state, marking)}` mappings already guarantee.
+"""
+
+from __future__ import annotations
+
+from dataclasses import dataclass
+from typing import Mapping, Optional
+
+
+class RegimeLagMisuse(Exception):
+    """The lag was asked for in a way that could not measure it."""
+
+
+@dataclass(frozen=True)
+class LagMeasurement:
+    """The filtered label's delay behind the smoothed truth, in bars."""
+
+    #: Bars of delay per caught transition, in chronological order.
+    lags: tuple
+    #: Transitions the filtered sequence NEVER caught — worse than any lag,
+    #: and reported apart rather than averaged in.
+    unresolved: int
+    #: How many transitions the smoothed sequence contains at all.
+    transitions: int
+    #: **The door's number.** None where no transition was caught.
+    median_lag: Optional[float]
+    mean_lag: Optional[float]
+    worst_lag: Optional[int]
+
+    def door_passes(self, *, median_holding_period_bars: float) -> bool:
+        """Gate 1's third door: measured lag under the median hold.
+
+        **An unmeasurable lag FAILS the door rather than passing it.** No
+        caught transition means the filter's delay is unknown or unbounded,
+        and a door that passed on missing evidence would wave through exactly
+        the estimator the check exists to stop.
+        """
+        if median_holding_period_bars <= 0:
+            raise RegimeLagMisuse(
+                f"a median holding period of {median_holding_period_bars} bars "
+                "cannot anchor the comparison; the door would pass or fail on "
+                "a strategy that never holds")
+        if self.median_lag is None:
+            return False
+        if self.unresolved > len(self.lags):
+            # More misses than catches: the median of the caught ones no
+            # longer describes the filter. Fail on the evidence of the misses.
+            return False
+        return self.median_lag < median_holding_period_bars
+
+
+def _sequence(labels: Mapping, *, expected_marking: str, forbid: str,
+              role: str) -> list:
+    ordered = []
+    for ts in sorted(labels):
+        value = labels[ts]
+        if not (isinstance(value, tuple) and len(value) == 2):
+            raise RegimeLagMisuse(
+                f"{role} at {ts} is not a (state, marking) pair. The marking "
+                "is what makes filtered-versus-smoothed checkable at all.")
+        state, marking = value
+        if marking == forbid:
+            raise RegimeLagMisuse(
+                f"{role} at {ts} is marked {forbid}. Lag measured against the "
+                "wrong information set flatters the filter by however much "
+                "the 'truth' itself lags — the same refusal score_agreement "
+                "makes, for the same reason.")
+        if marking != expected_marking:
+            raise RegimeLagMisuse(
+                f"{role} at {ts} carries marking {marking!r}, not "
+                f"{expected_marking!r}; §35 admits no third condition.")
+        ordered.append((ts, state))
+    return ordered
+
+
+def measure_lag(filtered: Mapping, smoothed: Mapping) -> LagMeasurement:
+    """Bars between each smoothed transition and the filter catching it.
+
+    `filtered` — {ts: (state, "FILTERED")}, the real-time calls.
+    `smoothed` — {ts: (state, "SMOOTHED")}, the hindsight labels.
+    Only timestamps present in BOTH are compared, so a warm-up gap at the
+    start of the filtered series shortens the sample rather than counting as
+    lag.
+    """
+    calls = _sequence(filtered, expected_marking="FILTERED",
+                      forbid="SMOOTHED", role="filtered call")
+    truth = _sequence(smoothed, expected_marking="SMOOTHED",
+                      forbid="FILTERED", role="smoothed label")
+    if not calls or not truth:
+        raise RegimeLagMisuse(
+            "an empty sequence has no lag. 'Not measured' must not be "
+            "reported as a delay of zero.")
+
+    shared = sorted(set(dict(calls)) & set(dict(truth)))
+    if len(shared) < 2:
+        raise RegimeLagMisuse(
+            f"{len(shared)} shared timestamp(s) between the filtered and "
+            "smoothed sequences — lag needs an overlapping span to count "
+            "bars in.")
+    call_at = dict(calls)
+    truth_at = dict(truth)
+
+    lags = []
+    unresolved = 0
+    transitions = 0
+    previous_state = truth_at[shared[0]]
+    for i in range(1, len(shared)):
+        ts = shared[i]
+        state = truth_at[ts]
+        if state == previous_state:
+            continue
+        transitions += 1
+        caught = None
+        for j in range(i, len(shared)):
+            if call_at[shared[j]] == state:
+                caught = j - i
+                break
+            if truth_at[shared[j]] != state:
+                break  # the regime ended before the filter arrived
+        if caught is None:
+            unresolved += 1
+        else:
+            lags.append(caught)
+        previous_state = state
+
+    ordered = sorted(lags)
+    median = None
+    if ordered:
+        mid = len(ordered) // 2
+        median = (float(ordered[mid]) if len(ordered) % 2
+                  else (ordered[mid - 1] + ordered[mid]) / 2.0)
+    return LagMeasurement(
+        lags=tuple(lags), unresolved=unresolved, transitions=transitions,
+        median_lag=median,
+        mean_lag=(sum(lags) / len(lags)) if lags else None,
+        worst_lag=max(lags) if lags else None)
