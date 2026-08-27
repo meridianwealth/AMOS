@@ -211,6 +211,71 @@ def probabilistic_sharpe(*, sharpe: float, threshold: float,
                      / math.sqrt(denom_sq))
 
 
+#: Confidence for the minimum track record length.
+#:
+#: R1 — BASIS: **primary source cited**, and it is not a new choice. R-CL-16
+#: states in terms that *"the 95% confidence is the same level used for MinTRL
+#: and PSR; nothing new is chosen"*, and the drawdown stop-out quantile uses
+#: the same level. Picking a different one here would put two confidence
+#: levels in one gate.
+MINTRL_CONFIDENCE = 0.95
+
+
+def minimum_track_record_length(*, sharpe: float, threshold: float,
+                                skewness: float, kurtosis: float,
+                                confidence: float = MINTRL_CONFIDENCE) -> float:
+    """How many observations are needed before this Sharpe means anything.
+
+    **GATE 1'S FIRST DOOR (R-CL-15).** Bailey & López de Prado's Minimum Track
+    Record Length: the fewest observed returns required to be `confidence`
+    sure the true Sharpe exceeds `threshold`, given the sample's skewness and
+    kurtosis. **Grade A — peer-reviewed and replicated.**
+
+    **DERIVED AS THE EXACT INVERSE OF `probabilistic_sharpe` ABOVE, NOT
+    TRANSCRIBED FROM THE PAPER.** PSR is
+
+        PSR = Phi( (SR - c) * sqrt(T-1) / sqrt(V) ),
+        V = 1 - skew*SR + ((kurt-1)/4) * SR^2
+
+    so setting PSR = `confidence` and solving for T gives
+
+        T = 1 + V * ( z_confidence / (SR - c) )^2
+
+    Writing the published closed form independently would have been a second
+    implementation of `V` — R-002's shape — and the two could then disagree
+    about, say, whether kurtosis is excess. They cannot disagree if one is the
+    other's inverse, and `test_mintrl_and_psr_are_exact_inverses` asserts the
+    round trip rather than trusting this docstring.
+
+    `kurtosis` is NON-EXCESS, as elsewhere in this module: a Normal is 3.0.
+
+    **REFUSES rather than returning a large number where the Sharpe does not
+    beat the threshold.** No track record length whatsoever makes a SR at or
+    below `c` significant against `c`; the honest answer is that the question
+    has no solution, and returning `inf` would let a caller compare it against
+    a sample size and read "not yet" where the truth is "never".
+    """
+    if not 0.0 < confidence < 1.0:
+        raise DeflatedSharpeMisuse(
+            f"confidence {confidence} is not a probability in (0, 1)")
+    if sharpe <= threshold:
+        raise DeflatedSharpeMisuse(
+            f"Sharpe {sharpe:.4f} does not exceed the threshold {threshold:.4f}, "
+            "so NO track record length makes it significant against that "
+            "threshold. This is 'never', not 'not yet', and returning a large "
+            "number would let a caller read it as the latter.")
+    variance_term = (1.0 - skewness * sharpe
+                     + ((kurtosis - 1.0) / 4.0) * sharpe ** 2)
+    if variance_term <= 0:
+        raise DeflatedSharpeMisuse(
+            f"the PSR variance term is {variance_term:.4f}, which is not "
+            "positive. The moment estimates and the Sharpe are mutually "
+            "inconsistent — a track record length derived from a negative "
+            "variance would be a number with no meaning.")
+    z = _norm_ppf(confidence)
+    return 1.0 + variance_term * (z / (sharpe - threshold)) ** 2
+
+
 def deflate(*, sharpe: float, observations: int, skewness: float,
             kurtosis: float, trials: int, trial_sr_variance: float,
             kurtosis_is_excess: bool) -> DeflatedSharpeResult:

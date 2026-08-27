@@ -21643,3 +21643,98 @@ and a count has a defensible effective size. **Phase 3 — wiring the judge and
 running it over the 136 — is next.**
 
 Status: **M14 BLOCKED, unchanged.**
+
+---
+
+## Addendum 104 — MinTRL: gate 1's first door, and a strategy that can never clear it
+
+**Date:** 2026-08-27
+**Suite:** 3,184 collected, 3,177 passed, 0 failed, 7 skipped (3,162 / 3,155
+before; **+22 collected, +22 passed** — the new tests and nothing else).
+
+Creation-loop Phase 3, item 1. R-CL-15 names MinTRL as gate 1's first door and
+it existed nowhere in code — only in the register's ruling text.
+
+### Built as PSR's inverse, not transcribed from the paper
+
+`probabilistic_sharpe` already carried the exact variance term MinTRL needs:
+
+    PSR = Phi( (SR - c) * sqrt(T-1) / sqrt(V) ),
+    V = 1 - skew*SR + ((kurt-1)/4) * SR^2
+
+Setting PSR to the confidence and solving for T gives
+`T = 1 + V * (z / (SR - c))^2` — Bailey & López de Prado's MinTRL, **grade A**,
+and the estate's own PSR turned inside out.
+
+**Writing the published closed form independently would have been a second
+implementation of `V`** — R-002's shape — and the two could then have disagreed
+about whether kurtosis is excess. They cannot disagree if one is the other's
+inverse, and `test_mintrl_and_psr_are_exact_inverses` asserts the round trip
+across four return shapes rather than trusting a docstring.
+
+So MinTRL lives IN `deflated_sharpe.py` beside PSR rather than in a module of
+its own. Same paper, same moments, same variance term.
+
+### A TEST OF MINE WAS WRONG AND THE CODE WAS RIGHT
+
+`test_a_normal_sample_reduces_to_the_textbook_length` first asserted that with
+no skew and Normal kurtosis the variance term collapses to 1, so MinTRL would
+be `1 + (z/SR)^2`. It failed: 272.91 against an expected 271.55.
+
+**The implementation was correct.** With NON-EXCESS kurtosis of 3.0 the term is
+`1 - 0*SR + ((3-1)/4)*SR^2 = 1 + SR^2/2` — the standard result that the Sharpe
+estimator's variance is `(1 + SR^2/2)/T` under normality. The expectation was
+corrected rather than the code loosened to meet it, and a second test now pins
+the trap directly: **a reader simplifying the Normal variance term to 1 would
+shorten every required track record** and admit strategies on less evidence
+than the paper demands.
+
+### WHAT IT DEMANDS ON THIS ESTATE'S SCALES
+
+MinTRL at 95%, threshold 0, in daily observations:
+
+| daily SR | Normal | left-skew, fat | strongly left, very fat |
+|---|---|---|---|
+| 0.02 | 6,766 | 6,836 | **6,975** |
+| 0.05 | 1,085 | 1,114 | 1,172 |
+| 0.10 | 273 | 288 | 320 |
+| 0.20 | 70 | 79 | 96 |
+
+**The working universe holds 4,800 bars per asset.**
+
+**So the door genuinely bites.** A strategy with a daily Sharpe of 0.02 —
+roughly 0.32 annualised, not an implausible figure for a real edge — **can
+never clear MinTRL on the history available**, at any skew. That is the
+sample-sufficiency guarantee gate 1 exists to give, and it is doing work rather
+than passing everything.
+
+The moment adjustments are second-order but real: fat left tails add about 3%
+to the requirement at SR 0.02 and about 37% at SR 0.20.
+
+### It answers Phase 1's open question
+
+Addendum 99 recorded the pilot test's minimum trade count as unmeasured,
+observed that its literature is grade B and C — the "30 trades" rule sits on
+vendor pages selling backtesting tools and rests on the central limit theorem
+rather than on any measurement of strategies — and recommended MinTRL instead
+while noting it was not implemented. **It is now.**
+
+The comparison is stark. At daily SR 0.02, MinTRL requires ~6,800 observations
+and a flat 30-trade rule would have admitted the strategy on roughly **0.4% of
+the evidence** the paper demands. The requirement is data-dependent by design:
+70 bars for a strong strategy, 6,800 for a weak one, and no single number
+serves both.
+
+**Not adopted as the pilot rule here** — that is a change to `pilot_test`'s
+window rule and belongs in Phase 4 with its own act. Recorded so the Phase 4
+build has the measurement rather than the recommendation.
+
+### The refusal worth naming
+
+**A Sharpe at or below the threshold is refused, not returned as a large
+number.** No track record length whatsoever makes such a Sharpe significant
+against that threshold — the honest answer is that the question has no
+solution. Returning infinity would let a caller compare it against a sample
+size and read **"not yet"** where the truth is **"never"**.
+
+Status: **M14 BLOCKED, unchanged.** Phase 3 door 1 of 8 complete.
