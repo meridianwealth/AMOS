@@ -20742,3 +20742,96 @@ a claim that should be made explicitly rather than by silence.
 
 Status: **M14 BLOCKED, unchanged** — coverage, ground truth, Sharia authority.
 Creation-loop Phase 0 continues; items C and D remain.
+
+---
+
+## Addendum 96 — R-EST-3 names two different rulings, and the register cannot hold the loop's chain
+
+**Date:** 2026-08-27
+**Suite:** 3,102 collected, 3,067 passed, 16 failed, 12 errors, 7 skipped
+(3,100 / 3,065 before; **+2 collected, +2 passed** — the two new conformance
+tests and nothing else). The 28 remain the known scorecard set.
+
+Creation-loop Phase 0, item C. It was scoped as "register the loop's 21
+rulings and correct one stale line". Neither half survived contact.
+
+### The loop's rulings CANNOT be registered, and refusing them is correct
+
+`RULING_ID` is `^R-[A-Z]{2,4}-\d+$`. The loop's chain is **`R-EST-3a` through
+`R-EST-3u`** — suffixed, and refused by the schema.
+
+Measured before deciding: **21 distinct suffixed ids, 38 occurrences across the
+estate, and every one of them an `R-EST-3` suffix.** No other ruling uses the
+form. They are therefore the amendment chain of ONE ruling, not 21 rulings, and
+registering them separately would misrepresent clauses as decisions.
+
+It would also have broken `test_the_register_does_not_claim_to_be_exhaustive`,
+which had **five slots of headroom** — 79 distinct conforming ids in the ledger
+against 74 registered. Twenty-one more would have put the register above the
+ledger and fired a guard whose whole purpose is to stop the register being read
+as the full record.
+
+**The pattern was NOT widened.** Widening a check to admit what a build wants
+is what R3 forbids. The constraint's stated purpose — *"a typo'd id is a ruling
+nothing can find"* — is served as written. What was wrong is the pattern's
+comment, which claimed it *"matches every ruling id in the estate"*. That claim
+is struck in place with a dated note; the regex is unchanged.
+
+### R-EST-3 IS TWO DIFFERENT RULINGS
+
+The registered, in-force, code-implemented `R-EST-3` (ratified 2026-08-14) is
+**"state count by diagnostic, not fiat"** — fit two- and three-state
+specifications and select three only if all four conjuncts hold, failing to two.
+`research/regime_fit.py` implements it. **R-EST-10 and R-EST-11 are ratified as
+its conjunct-3 and conjunct-4 thresholds.**
+
+The creation loop's running list opens with `R-EST-3: three approaches to
+regime use (originally arms A/B/C)` — an entirely different subject — and
+builds 21 amendments on it.
+
+**THE HARM IS BOUNDED, AND THAT WAS MEASURED BEFORE ANYTHING WAS WRITTEN.**
+Every citation of `R-EST-3` in code resolves to the state-count meaning; the
+loop's meaning appears only in `amos_creation_loop_v21.yaml`, a document marked
+PLAN ONLY, and in the Section F checklist entries that cite `R-EST-3i`. Nothing
+executable depends on it.
+
+**NOT RENUMBERED.** Renaming a ratified chain is a governance act, and it
+cannot be done as a rewrite: ledger addenda 94 and 95 are append-only and
+already cite the suffixed ids. Any renumbering must be a forward mapping.
+**A ruling is owed on whether the loop's chain takes a new family id.** Until
+then the registered meaning binds, and both places where the ids are used now
+say so — the register entry for R-EST-3, and a comment block at the head of the
+spec's running list.
+
+### The stale line that was the original scope
+
+`meta.unverified_in_code` listed *"definitions of KC2, KC3, KC5 (only KC1 and
+KC4 are known here)"*. **Struck, verified against the code rather than
+assumed.** All five are in `strategy_testing/kill_criteria.py` sourced to §6:
+`KC1_MULTIPLE = 1.25`, `KC2_FLOOR = 0.50`, KC3 removes the single largest
+drawdown-avoidance episode and re-tests. KC4's method is Hansen SPA (R-KILL-1)
+at alpha = 0.05 (R-KILL-4); KC5's is `cross_asset_validation` (R-KILL-6) with
+its electorate from asset returns (R-KILL-7); placement is R-KILL-5.
+
+**Nothing about the kill criteria is unverified in code any longer** — which is
+CLAUDE.md's own rule applied: check the code before treating a document claim
+as fact about it.
+
+### The mechanism (R3)
+
+Two tests added to `tests/test_creation_loop_spec_conformance.py`:
+
+* **an id the register owns must be flagged where the spec reuses it.** It does
+  not demand a renumbering — that is the governance call — only that the
+  collision is declared where the ids are used. It fails if a future edit
+  removes the warning while the collision stands.
+* **the spec may not still call the kill criteria unverified.** Pins the
+  direction so the struck claim cannot return.
+
+### Trials
+
+None consumed. Every measurement in this entry read existing files; no strategy
+was run and no parameter swept.
+
+Status: **M14 BLOCKED, unchanged.** Creation-loop Phase 0 continues; item D
+(the scorecard and its 28 tests) is the last before Phase 1.

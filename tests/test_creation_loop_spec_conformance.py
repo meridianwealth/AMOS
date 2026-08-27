@@ -180,6 +180,57 @@ def test_the_event_family_is_present_and_records_that_its_effect_has_decayed():
         "family grade E rather than a confirmation.")
 
 
+# ------------------------------------------------------- ids and stale claims
+
+def test_an_id_the_register_owns_is_flagged_where_the_spec_reuses_it():
+    """**A PLAN MAY NOT QUIETLY REUSE A RATIFIED RULING'S ID.**
+
+    Found 2026-08-27: the spec's running list opens with `R-EST-3: three
+    approaches to regime use`, and `R-EST-3` is already ratified, in force and
+    implemented as something else entirely — the four-conjunct state-count
+    diagnostic, with R-EST-10 and R-EST-11 ratified as two of its thresholds.
+
+    The harm today is bounded, because every citation of R-EST-3 in CODE
+    resolves to the registered meaning. The harm tomorrow is not bounded, which
+    is why this fails rather than merely being noted: a reader resolving the
+    id lands on the wrong ruling, and the register is the thing that is
+    supposed to make a ruling findable.
+
+    This does not demand a renumbering — that is a governance act, and two
+    append-only addenda already cite the suffixed ids. It demands only that the
+    collision be declared where the ids are used.
+    """
+    from adaptive_apex.governance.ruling_register import RULINGS
+
+    registered = {r.ruling_id for r in RULINGS}
+    text = SPEC.read_text(encoding="utf-8")
+    listed = set(re.findall(r"\bR-[A-Z]{2,4}-\d+\b",
+                            text.split("rulings_in_chat_running_list:")[-1]))
+    collisions = listed & registered
+    if not collisions:
+        return
+    assert "id_collision_warning" in text or "ID COLLISION" in text, (
+        f"the spec's running list reuses registered ruling ids {sorted(collisions)} "
+        "and carries no collision warning. The registered meaning binds; a "
+        "plan that reuses the id must say so where the id is used.")
+
+
+def test_the_spec_does_not_still_call_the_kill_criteria_unverified():
+    """The spec listed KC2, KC3 and KC5 as having unknown definitions.
+
+    All five are in `strategy_testing/kill_criteria.py` sourced to §6, and KC4
+    and KC5 now carry ratified methods (R-KILL-1/4 and R-KILL-6/7). CLAUDE.md's
+    own rule is to check the code before treating a document claim as fact
+    about it; this pins the direction so the claim cannot come back.
+    """
+    unverified = " ".join(str(x) for x in _spec()["meta"]["unverified_in_code"])
+    assert "kill_criteria.py" in unverified or "KC" not in unverified, (
+        "the spec still lists the kill criteria as unverified in code. They "
+        "are defined in strategy_testing/kill_criteria.py and their methods "
+        "are ratified — R-KILL-1 and R-KILL-4 for KC4, R-KILL-6 and R-KILL-7 "
+        "for KC5.")
+
+
 # ------------------------------------------------------------------- glossary
 
 def test_every_node_has_a_canonical_label_in_the_glossary():

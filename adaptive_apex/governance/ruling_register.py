@@ -107,7 +107,24 @@ TEXT_PROVENANCE = ("OPERATOR_VERBATIM", "LEDGER_FORMULATION")
 #: like a decision.
 BINDING = (RulingStatus.IN_FORCE, RulingStatus.PENDING_RECORD)
 
-#: `R-` then a family then a number. Matches every ruling id in the estate.
+#: `R-` then a family then a number.
+#:
+#: ~~Matches every ruling id in the estate.~~ **It does not, and that claim was
+#: struck 2026-08-27 rather than the pattern widened.** The creation-loop plan
+#: carries 21 SUFFIXED ids — `R-EST-3a` through `R-EST-3u` — which this refuses.
+#:
+#: **REFUSING THEM IS CORRECT AND THE PATTERN IS UNCHANGED.** All 21 attach to
+#: one parent and to no other ruling in the estate (measured: 21 distinct, 38
+#: occurrences, every one an `R-EST-3` suffix). They are the amendment chain of
+#: a single ruling, not 21 rulings, and minting 21 register entries would
+#: misrepresent clauses as decisions — while also breaking
+#: `test_the_register_does_not_claim_to_be_exhaustive`, which had 5 slots of
+#: headroom at the time (79 ledger ids against 74 registered).
+#:
+#: Widening the pattern to admit them would be changing a check to accommodate
+#: a build, which R3 forbids. The constraint's purpose — stated in
+#: `__post_init__` — is that a typo'd id is a ruling nothing can find, and that
+#: purpose is served.
 RULING_ID = re.compile(r"^R-[A-Z]{2,4}-\d+$")
 
 
@@ -904,7 +921,25 @@ RULINGS: tuple = (
         basis=("Registered by the 2026-08-14 backfill (R-GOV-1). Its "
                "ledger record was located by word-boundary search "
                "BEFORE registration, and the kind of text stored is "
-               "declared in `text_provenance` rather than assumed."),
+               "declared in `text_provenance` rather than assumed. "
+               "**THE ID IS REUSED IN A PLAN DOCUMENT FOR A DIFFERENT "
+               "RULING, AND THIS ENTRY IS THE BINDING ONE.** Found "
+               "2026-08-27. `amos_creation_loop_v21.yaml`'s "
+               "`rulings_in_chat_running_list` opens with 'R-EST-3: three "
+               "approaches to regime use (originally arms A/B/C)' and builds "
+               "21 amendments on it, R-EST-3a through R-EST-3u. That is a "
+               "different subject from the state-count diagnostic recorded "
+               "here. **The harm is bounded and was measured before this note "
+               "was written:** every citation of R-EST-3 in code uses THIS "
+               "meaning — `research/regime_fit.py` implements its four "
+               "conjuncts, and R-EST-10 and R-EST-11 are ratified as its "
+               "conjunct-3 and conjunct-4 thresholds — so nothing executable "
+               "resolves to the loop's meaning. The collision is confined to "
+               "a document marked PLAN ONLY. **Not renumbered here.** "
+               "Renaming a ratified chain is a governance act, and two "
+               "append-only ledger addenda (94, 95) already cite the loop's "
+               "suffixed ids, so a renumbering must be a forward mapping "
+               "rather than a rewrite. Recorded and surfaced instead."),
     ),
     Ruling(
         ruling_id="R-EST-4",
