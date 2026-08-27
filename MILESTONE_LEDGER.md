@@ -21019,3 +21019,186 @@ touching append-only records.
 
 Status: **M14 BLOCKED, unchanged.** Creation-loop Phase 0 reopened briefly for
 this act, then closed again; Phase 1 follows.
+
+---
+
+## Addendum 99 — Phase 1: four of the six numbers answered, two blocked, and one measured claim does not hold
+
+**Date:** 2026-08-27
+**Suite:** 3,102 collected, 3,095 passed, 0 failed, 7 skipped — **unchanged**.
+`scripts/phase1_measurements.py` is a measurement runner and not a test, so it
+adds nothing to the suite. No module changed behaviour: Phase 1 is read-only by
+construction, and an unchanged suite is the expected result rather than a
+disappointing one.
+
+The loop's build order names six things that must be known before batch 1 can
+be judged. All six were investigated; nothing was assumed.
+
+### 1.1 — Does `RegimeCall` distinguish filtered from smoothed? YES, and more strongly than the spec supposed
+
+`information_set` is a field of the OBJECT, validated at construction to be
+`FILTERED` or `SMOOTHED`, with §21 admitting no third condition. Two separate
+producers exist: `filtered_labels()` returns `{ts: (state, "FILTERED")}` and
+`smoothed_labels()` returns `SMOOTHED` and describes itself as *"THE SCORING
+TARGET, NEVER AN INPUT"*. **`score_agreement` refuses a target not marked
+SMOOTHED.**
+
+So the standing rule *"smoothed labels void any result"* is already enforced in
+code, by construction rather than by convention.
+
+**ONE RESIDUAL RISK, RECORDED NOT FIXED.** The field DEFAULTS to `"FILTERED"`.
+A producer that computes a smoothed label and omits the marking passes
+silently as real-time. Every known producer sets it explicitly
+(`regime_recorder`, `family_regime_builders`, `call_store` round-trips it), so
+the risk is latent rather than live. **Making it a required argument belongs to
+Phase 3** — Phase 1 changes nothing.
+
+### 1.2 — Is `PredictionLedger` fit as the shadow / running-score ledger? NO — and the right substrate is one layer down
+
+Its unit is a PREDICTION with a resolution event, and its own docstring states
+the disqualifying property: **"A prediction never resolved leaves NO ROW."**
+F25 must exist from spawn, initialised equal to the creation score, before any
+forward trade has happened. A store with no row until resolution cannot hold
+it. `prediction_scored` is also a resolution-only stamp with no retroactive
+path, so registration is ledger state and never record state.
+
+**But the PATTERN is right and already established.** `CandidateLedger` is the
+estate's bitemporal value ledger, and `BackfillLedger`, `EvidenceLedger`,
+`PredictionLedger` and `capital_state` all WRAP it rather than replacing it —
+*"every value still goes through offer/supersede, so there is exactly one place
+a value can enter the record and exactly one supersession rule."*
+
+**The running-score ledger is therefore a fifth wrapper, not a new store.**
+Recorded here so Phase 3 does not build a parallel one.
+
+### 1.3 — Which volatility estimator is in use, and does it consume all four OHLC fields? CLOSE ONLY
+
+`research/regime_features._rolling_std` — the sample standard deviation of log
+returns over `RV_LOOKBACK = 20` bars, inclusive of the end bar and nothing
+after it (the R-TB-3 boundary).
+
+`RV_LOOKBACK`'s R1 basis is recorded in the module: **chosen a priori** at the
+conventional monthly window, on the ground that the relative standard error of
+a standard-deviation estimate is about `1/sqrt(2(n-1))` — roughly 16% at n=20
+against 24% at n=10 — so shorter windows are mostly estimation noise and much
+longer ones smooth away the regime changes the model exists to find.
+
+**It consumes ONE of the four fields.** `research/bar_io` carries open, high
+and low, and nothing in the volatility path reads them.
+
+**AND THE ESTIMATORS THE LOOP SPECIFIES DO NOT EXIST.** `spec_ensemble` calls
+for **Yang-Zhang** on OHLC with **Rogers-Satchell** for 24/7 markets. Neither
+appears anywhere in the repo, nor do Parkinson or Garman-Klass. That is a
+Phase 4 build, not a wiring job, and it is the one place Phase 1 found a
+specified component with no seam at all.
+
+### 1.4 — Per-family turnover: MEASURED, and it spans 390x
+
+Measured on EFA/GSG/IEF/SPY/VNQ, 4,800 bars per asset after warm-up, running
+each family's PRE-REGISTERED CANDIDATE. Reproducible:
+`scripts/phase1_measurements.py`.
+
+| family | trips/bar | in-market | family | trips/bar | in-market |
+|---|---|---|---|---|---|
+| martingale_dca | 0.1480 | 85.0% | ts_momentum | 0.0176 | 66.1% |
+| hull_ma | 0.0574 | 55.0% | vcp | 0.0136 | 6.3% |
+| seasonality | 0.0483 | 14.2% | rsi_reversion | 0.0125 | 37.4% |
+| macd | 0.0458 | 50.4% | aux_extreme | 0.0107 | 1.8% |
+| stoch_rsi | 0.0404 | 50.1% | bollinger_squeeze | 0.0095 | 12.4% |
+| aux_trend | 0.0367 | 77.4% | ma_crossover | 0.0078 | 66.1% |
+| lead_lag | 0.0336 | 38.4% | log_corridor | 0.0050 | 55.3% |
+| breakout | 0.0271 | 45.4% | volume_spike | 0.0014 | 1.4% |
+| ma_cross | 0.0221 | 66.3% | dead_cat | 0.0004 | 4.2% |
+| stretch_reversion | 0.0207 | 24.8% | | | |
+
+**THE CONSEQUENCE IS STRUCTURAL, NOT COSMETIC.** The pilot window is *"the
+shortest span yielding the family's minimum completed-trade count"*. At a
+30-trade minimum that span is 203 bars for `martingale_dca` and **80,000 bars
+for `dead_cat`** — against 4,800 available per asset. Across the whole
+universe and history `dead_cat` produces **9** round trips and `volume_spike`
+**34**. Several families are structurally unreachable here, and the data gate
+will correctly mark them "cannot test" rather than test them thinly.
+
+**THE MINIMUM TRADE COUNT ITSELF STAYS UNMEASURED, DELIBERATELY.** The
+practitioner literature for it is grade B and C — the "30 trades" rule of thumb
+appears mainly on vendor pages selling backtesting tools, resting on the
+central limit theorem rather than on any measurement of trading strategies.
+**The estate already has a grade-A answer to the same question**: Minimum Track
+Record Length (Bailey & López de Prado 2012), already ratified as gate 1's
+first door under R-CL-15, and derived from the strategy's own skew and kurtosis
+rather than fixed. A flat count would be a second, weaker answer to a question
+already ruled.
+
+**Recommendation, not adopted here: size the pilot by MinTRL.** It cannot be
+adopted yet because **MinTRL is not implemented** — it appears in the register's
+ruling text and nowhere in code. Phase 3.
+
+### 1.5 — Family cost ceilings: BLOCKED, and the block is a known open item
+
+`CostRegistry` holds exactly **three** schedules: BTC-USD/kraken v1 (40bps) and
+v2 (80bps), and ISUS/ibkr interim (5bps commission + 20bps spread, unmeasured).
+The account class is `retail_spot`.
+
+**Every instrument in the working universe raises `CostScheduleAbsent`** —
+SPY, EFA, IEF, GSG, VNQ. That is open item #36 confirmed live, not a new
+finding, and it means cost per trade is unavailable for every instrument the
+loop currently runs on.
+
+**The conservative disposition, which does not depend on the missing number:**
+gate 1's `cost_speed_limit` door reports **cannot evaluate** for these
+instruments. It does not pass, and no ceiling is invented to let it. Carver's
+0.13 SR/yr speed limit is *his* measurement and cannot stand in for a schedule
+this estate has not taken.
+
+### 1.6 — Within-family correlation: MEASURED, and it does NOT support what the spec expects
+
+Each family's pre-registered VARIANT SET run on SPY; correlation via
+`shortlist.mean_pairwise_correlation`, the same primitive KC5's electorate uses
+rather than a second implementation.
+
+**Within-family rho-bar: min 0.304, median 0.729, max 0.909.** Carver's figure,
+on his data, is ~0.55. **Ours are materially MORE internally correlated than
+his** — so adopting 0.55 would have understated redundancy and inflated
+effective N, which is the unsafe direction.
+
+**"One family is approximately one cluster" holds for 10 of 20 families.** The
+other ten split at the 0.70 linkage: `bollinger_squeeze` into 5 blocs from 8
+variants, `divergence` and `vcp` into 4 from 4 — every variant its own bloc —
+and `dead_cat` into 3 from 3.
+
+**Why that matters:** effective N is the denominator g2's deflation divides by.
+A family holding four genuinely independent bets but counted as one cluster
+understates the hurdle by up to 4x, inflating the creation score. The loop's
+`effective_N` METHOD is unaffected — it computes clusters rather than assuming
+them — but the stated expectation beside it is not supported here.
+
+**ONE CAVEAT, AND IT CUTS AGAINST THIS FINDING.** The measurement is
+full-sample Pearson because **lower-tail correlation does not exist yet**
+(Phase 2.1). The ruled measure is lower-tail, and tail correlations in
+financial returns are typically HIGHER, so families would merge at least as
+much under it and probably more. **The bloc counts above therefore bound
+splitting from ABOVE**; the honest statement is that the one-cluster
+expectation is untested under the ruled measure, not that it is refuted. It
+must be re-measured when Phase 2.1 lands.
+
+### Trials
+
+The turnover pass ran pre-registered candidates and the correlation pass ran
+pre-registered variant sets. **No selection occurred** — no variant was
+preferred, kept or ranked, and no candidate or threshold changed as a result.
+They are calibration measurements of ruled rules, recorded here and to be
+migrated into the KC4 registry when Phase 2 builds it.
+
+### Where Phase 1 leaves the build
+
+**Answered:** 1.1, 1.2, 1.3, 1.6. **Measured:** 1.4's turnover. **Blocked:**
+1.5 entirely, and 1.4's minimum trade count pending MinTRL.
+
+The build order claimed 1.4 and 1.5 were both required before batch 1 could be
+judged. **Neither can be completed now**, and the reasons are different: 1.5
+waits on a cost measurement nobody has taken, 1.4 waits on a Phase 3 build. The
+loop can proceed into Phase 2 — the accounting spine needs neither — but gate
+1's cost door and the pilot's sizing arrive later than the build order assumed.
+
+Status: **M14 BLOCKED, unchanged.** Creation-loop **Phase 1 complete**; Phase 2,
+the accounting spine, is next.
