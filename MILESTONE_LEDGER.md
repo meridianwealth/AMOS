@@ -21408,3 +21408,121 @@ Verified after the fact: `stats` imports nothing from `adaptive_apex`;
 `research/tail_correlation` imports no compliance module.
 
 Status: **M14 BLOCKED, unchanged.** Phase 2.1 closed properly; 2.2 next.
+
+---
+
+## Addendum 102 — the KC4 trial pool exists, and the estate had been deflating against 5
+
+**Date:** 2026-08-27
+**Suite:** 3,149 collected, 3,142 passed, 0 failed, 7 skipped (3,124 / 3,117
+before; **+25 collected, +25 passed** — the new module's tests and nothing
+else).
+
+Creation-loop Phase 2, item 2. The loop's FIRST standing rule is *"every try is
+counted in the KC4 trial pool"*, and the pool did not exist.
+
+### What was there instead
+
+`kill_criteria.MULTIPLE_COMPARISONS_LEDGER` — a hardcoded tuple of **four**
+historical comparisons, with `comparisons_count()` returning **5**. Against an
+estate that has since produced 136 recorded measurements, two dozen ratified
+rulings, and parameter sweeps of up to 18 variants per family.
+
+**Every deflation computed on that number was generous by more than an order
+of magnitude, and generous in the direction that lets a result through.**
+
+### The research, and what it changed about the design
+
+The clinical-trials literature settled this question and then measured its own
+enforcement, which is the more useful half.
+
+**ICMJE, since 2005:** registration BEFORE enrolment is a precondition of
+publication, on the ground that recording the primary outcome and duration
+before the trial starts is what prevents post-hoc data dredging and selective
+reporting. Inadequate registration includes fields *"containing uninformative
+information"*. **Grade A.**
+
+**And prospective registration alone does not close it.** An observational
+study across five psychiatry journals that MANDATE it still found **28.3% of
+trials showing selective outcome reporting** and 26.7% changing participant
+counts by 20% or more. **Grade A.**
+
+**So this module is not a log.** A registry that only records is the thing that
+was measured and found to leak. Three refusals carry the enforcement:
+
+* **a registration may not arrive carrying its own result** — there is no
+  parameter to override it, because a trial whose answer is known is a result
+  being announced, not a question being asked;
+* **a resolution may not name an unregistered trial** — no path creates a row
+  and fills it in one act;
+* **a trial may not be resolved twice** — a second run of the same question is
+  a new trial with its own id, and it costs one.
+
+Plus the ICMJE's own failure mode: a `basis` under 20 characters is refused, so
+"test" and "n/a" cannot pass as provenance. A floor on EFFORT, not on
+truthfulness — nothing mechanical reaches that, and the constant says so.
+
+### Four of the six countable kinds are not backtests
+
+episode, sweep variant, pilot adjustment, **estimator config**, **phase
+re-ruling**, **held-out batch** — from the scorecard's own ratified enum.
+
+R-CL-17 counts re-rulings, R-CL-19 counts each estimator config, R-CL-18 counts
+a held-out batch as one roll. **A registry that counted only backtests would
+let the system tune its own thresholds for free**, and the deflation would be
+measuring the wrong search.
+
+### THE BACKFILL, AND THE TENSION IT EXPOSED
+
+136 completed measurements had to enter the pool — and the registry refuses a
+registration carrying a result, which is exactly what they are.
+
+Resolving that by relaxing the refusal would have destroyed the mechanism on
+its first use. **The clinical literature has the category already:** trials
+predating the 2005 requirement are accepted as RETROSPECTIVELY registered and
+must be declared as such, never presented as prospective.
+
+So `register_retrospectively` is the only path that accepts a result at
+registration, it brands the row `REGISTERED_RETROSPECTIVELY`, and
+`prospective_fraction()` reports what share of the pool was registered before
+its answer was known.
+
+**That figure is currently 0.0%**, and it is the honest headline: the pool is
+complete about COUNT and silent about SELECTION. Every trial in it predates the
+mechanism.
+
+### The pool today
+
+    episode            136      (one per recorded measurement)
+    estimator config     2      (this session's own; see below)
+    ----------------------------
+    total              138      against the 5 the estate was deflating on
+
+**IT IS A FLOOR, NOT A TOTAL, AND THE SCRIPT SAYS SO ON EVERY RUN.** One
+episode is written per measurement; the sweeps INSIDE them are not counted.
+**107 of the 136 report a comparison count of their own** — several say "5
+configurations compared" — which the post-test record keeps as a number
+without the identity of each comparison, so it cannot be decomposed into
+individual trials. The true figure is materially above 138.
+
+`scripts/backfill_trial_registry.py` is idempotent: a second run wrote 0 and
+skipped 136.
+
+### This session's own trials, registered as promised
+
+Addendum 99 committed to migrating them once the registry existed. Two qualify
+as `estimator config` under R-CL-19: the **nine-point quantile sweep** that
+grounded `LOWER_TAIL_QUANTILE` at 0.10, and the **KC5 electorate comparison**
+that ruled R-KILL-7.
+
+The Phase 1 turnover and within-family passes are NOT registered: they ran
+pre-registered candidates and variant sets, selected nothing, and moved no
+candidate or threshold. Recorded here so the omission is a decision rather
+than an oversight.
+
+Status: **M14 BLOCKED, unchanged.** Phase 2.2 complete. 2.3 — effective N — is
+next, and it is smaller than the build order assumed:
+`deflated_sharpe.effective_trials()` already exists, declares itself an
+approximation of Bailey & López de Prado's Appendix 3, and uses FULL-SAMPLE
+correlation where R-CL-17 rules lower-tail. A wiring job with a ruling
+attached, not a build.
