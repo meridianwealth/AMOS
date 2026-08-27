@@ -21738,3 +21738,91 @@ solution. Returning infinity would let a caller compare it against a sample
 size and read **"not yet"** where the truth is **"never"**.
 
 Status: **M14 BLOCKED, unchanged.** Phase 3 door 1 of 8 complete.
+
+---
+
+## Addendum 105 — the plateau door and the F28 dial, and four families wearing the robustness costume
+
+**Date:** 2026-08-27
+**Suite:** 3,199 collected, 3,192 passed, 0 failed, 7 skipped (3,184 / 3,177
+before; **+15 collected, +15 passed** — the new tests and nothing else).
+
+Creation-loop Phase 3, item 2. R-CL-15 makes the parameter plateau gate 1's
+second door — *"fail if score turns negative one step away in any parameter"*
+— and R-CL-12 makes the same sweep F28's parameter dial — *"± steps per
+parameter before sign flip"*. Neither existed. **They are ONE sweep** and are
+built together in `research/parameter_plateau`: the dial is how many steps
+before the sign flips, and the door is the immediate neighbour not being
+negative.
+
+### The steps come from the registered grid, and nothing else
+
+The module never evaluates a parameter combination that was not
+pre-registered: it reads scores for points the family's own grid contains and
+looks up neighbours within it. **A plateau test that synthesised its own
+perturbations would be running trials nobody registered, at the exact moment
+the system is establishing how many trials it has run** — the failure the KC4
+pool exists to catch, committed by the check meant to catch it.
+
+Consequences carried as facts rather than smoothed over:
+
+* A candidate at the **edge of its grid** has no neighbour in that direction.
+  Reported as `None` — **untested is not robust** — never invented.
+* An **unscored** grid point is reported by index, not assumed passed.
+* `breakout`'s grid omits (N=20, M=40) under its M<=N constraint; the missing
+  point is simply absent from the axis line, not fabricated.
+
+### THE COLLINEARITY TRAP, PREDICTED BY THE LITERATURE AND FOUND IN THE ESTATE
+
+The practitioner literature on parameter stability warns that observed
+flatness *"can be collinearity wearing a robustness costume rather than true
+stability"* — **grade B** throughout (several sources sell optimisation
+tooling), which under the protocol may SHAPE a design but not decide one.
+
+**So it was measured rather than believed, and the estate has the trap four
+times over.** Axes are DISCOVERED from the grid: parameters that co-vary
+perfectly across every registered point collapse into one axis. Swept across
+all 26 family grids:
+
+| family | params | axes | collapsed |
+|---|---|---|---|
+| ma_crossover | 3 | 2 | **fast/slow** |
+| macd | 3 | 2 | **fast/slow** |
+| rsi_reversion | 3 | 2 | **lower/upper** |
+| stoch_rsi | 3 | 2 | **lower/upper** |
+
+A plateau reported across `fast` and `slow` as two dimensions would be a
+plateau across ONE dimension counted twice. The verdict carries
+`parameter_count` and `axis_count` side by side so the shortfall is visible,
+and `collapsed_axes` names the groups.
+
+### TWO DEFECTS OF THIS BUILD'S OWN, CAUGHT AND CORRECTED IN THE ACT
+
+**1. Anti-collinearity was missed on the first pass.** The first signature
+matched only IDENTICAL rank patterns — and `rsi_reversion`'s band is (20,80),
+(30,70), (35,65): `lower` RISES as `upper` FALLS. Reflections, not copies, and
+still one motion. The first implementation reported them as two axes; the
+estate's own grid was the counterexample. Patterns now canonicalise against
+their reflection, and the regression test pins the real band shape.
+
+**2. The test suite carried two contradictory dial conventions.** One test
+asserted the dial reads the safe-step count; another asserted it reads the
+index of the flipping step. Both cannot hold. **R-CL-12's wording decides it**
+— *"steps ... BEFORE sign flip"* — so the safe-step count is the convention,
+and the test asserting the other was corrected with a note rather than
+silently aligned.
+
+Also hardened in passing: `aux_xs` carries a dict-valued parameter, which the
+first `_hashable` could not key on. Nested structures now recurse.
+
+### Trials
+
+None consumed. The axis sweep across the 26 grids used constant dummy scores —
+it exercises grid STRUCTURE, not strategy performance; no rule was run, no
+result observed, nothing selected. Recorded so the omission from the KC4 pool
+is a decision rather than an oversight.
+
+Status: **M14 BLOCKED, unchanged.** Phase 3: doors 1 and 2 of 8 complete.
+Next, in order: regime-lag (wiring from `regime_filter`), drawdown envelope
+(wiring from `monte_carlo` plus the triple-penance quantile), the three KC
+doors, and the cost door's cannot-evaluate disposition.
