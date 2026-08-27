@@ -1484,7 +1484,15 @@ def walk_forward_score(per, family, params, cost, holdout_frac=0.25):
 
 
 def dated_single(per, ticker, family, params, cost):
-    """One asset's returns, KEYED BY DATE. **KC5 refuses a bare sequence.**
+    """The STRATEGY's returns on one asset, KEYED BY DATE.
+
+    *(Corrected 2026-08-27. This line read "One asset's returns", which names
+    the asset's own series — a different object, and the one KC5's electorate
+    now takes. The mismatch between this sentence and what the function
+    returns is how the electorate came to be set from strategy returns; the
+    caller at `record_measurements` builds `own_dated` for that instead.)*
+
+    **KC5 refuses a bare sequence.**
 
     `cross_asset_validation.evaluate` requires dated keys because positional
     alignment silently pairs different calendar days — its own docstring
@@ -1587,11 +1595,42 @@ def record_measurements(*, members, family, tickers, per, base, ev, bh,
             d = dated_single(per, t, family, candidate, cost)
             if len(d) < 60:
                 continue
-            asset_returns[t] = d
-            lengths[t] = len(d)
             s = per[t]
-            own = [math.log(s[i][1] / s[i - 1][1])
-                   for i in range(WARMUP, len(s))]
+            own_dated = {s[i][0]: math.log(s[i][1] / s[i - 1][1])
+                         for i in range(WARMUP, len(s))}
+            own = list(own_dated.values())
+            # **THE ELECTORATE IS SET BY ASSET RETURNS, NOT STRATEGY RETURNS.**
+            # Ruled 2026-08-27 (Hussain delegated the choice; adopted on the
+            # measurement below). This line previously passed `d` — the
+            # STRATEGY's returns on t — and that is a units mismatch against
+            # the 0.70 linkage threshold, which `shortlist` states governs
+            # RETURN correlation.
+            #
+            # MEASURED ON EFA/GSG/IEF/SPY/VNQ, breakout 20/10: the strategy is
+            # in-market 39.8%-53.3% of bars, so two legs are simultaneously
+            # active on roughly a fifth of days and the shared-zero bars
+            # dilute Pearson. Every pair shrinks in the SAME rank order —
+            # EFA/SPY 0.885 -> 0.645, SPY/VNQ 0.748 -> 0.478, IEF/SPY -0.294
+            # -> -0.064 — so the dependence is ordered correctly and only its
+            # SCALE is wrong. Because 0.70 is a threshold on MAGNITUDE, that
+            # shrinkage is exactly what stopped EFA/SPY merging: 5 blocs from
+            # 5 names in 22 of 31 evaluations, which is the state
+            # `effective_electorate_is_blocs` reports.
+            #
+            # It fails in ONE direction only — always under-merging — so it
+            # inflates the electorate and raises the bar above what a
+            # diversified universe can independently supply. On asset returns
+            # the same universe gives 3 blocs (EFA/SPY/VNQ | GSG | IEF) and a
+            # bar of 1.50 against 2.50.
+            #
+            # **NOT A CHANGE TO THE CHECK (R3).** Rank order is preserved, so
+            # nothing is reordered; this restores the units the threshold was
+            # specified in. And it changes NO standing verdict: of the 31
+            # measured, 16 clear KC1 on zero assets and 15 on exactly one, so
+            # the most any can cast is 1.00 against the 1.50 bar. Adopted with
+            # that already known, which is why it is not selection on results.
+            asset_returns[t] = own_dated
+            lengths[t] = len(own_dated)
             r_s, r_b = rpm(list(d.values())), rpm(own)
             kc1_by_asset[t] = bool(r_s and r_b and r_b > 0
                                    and r_s / r_b >= KC1_MULTIPLE)

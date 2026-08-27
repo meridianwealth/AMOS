@@ -1398,11 +1398,21 @@ RULINGS: tuple = (
         ruling_id="R-KILL-4",
         ratified_on="2026-08-22",
         ratified_by="Hussain",
-        status=RulingStatus.PENDING_RECORD,
-        pending_reason=(
-            "The MILESTONE_LEDGER.md addendum for this act is not yet "
-            "written. The parameters are ratified and in use; the ledger "
-            "entry recording the two studies behind them is owed."),
+        # ~~PENDING_RECORD~~ -> **IN_FORCE, promoted 2026-08-27.** The debt
+        # its `pending_reason` named was the ledger entry recording the two
+        # studies behind these parameters. Addendum 94 records both: the null
+        # calibration (120 replications of block-shuffled DEMEANED series, 0%
+        # rejection at every level and pool size, so SPA is conservative here)
+        # and the pool sensitivity (S207 0.0140 -> 0.0190 growing from 3
+        # configurations to 30).
+        #
+        # **DISCHARGED AS A BY-PRODUCT, AND THAT IS WORTH SAYING.** Addendum 94
+        # is R-KILL-5/6/7's entry; it records these studies because R-KILL-5
+        # cites alpha = 0.05 and had to show where the level comes from. The
+        # two-way conformance check is what noticed — it fired the moment the
+        # ledger gained the id, which is the failure mode it exists for and
+        # the reason the debt did not simply persist unseen.
+        status=RulingStatus.IN_FORCE,
         text_provenance="LEDGER_FORMULATION",
         text=("KC4'S REMAINING PARAMETERS ARE SET, ANSWERING R-KILL-2. "
               "Significance level ALPHA = 0.05. The comparison pool `k` is "
@@ -1435,6 +1445,153 @@ RULINGS: tuple = (
                "That read as a broken test and was a broken null.** "
                "S207 clears 0.05 under every pool definition tested, so this "
                "ruling does not turn on the k choice."),
+    ),
+    Ruling(
+        ruling_id="R-KILL-5",
+        ratified_on="2026-08-27",
+        ratified_by="Hussain",
+        status=RulingStatus.IN_FORCE,
+        # LEDGER_FORMULATION and not OPERATOR_VERBATIM, deliberately. The
+        # ruling was given in the operator's own words and then ONE clause was
+        # amended on proposal and accepted, so no single quotable original
+        # exists. Recording the amended composite under OPERATOR_VERBATIM
+        # would be addendum 61's defect exactly.
+        text_provenance="LEDGER_FORMULATION",
+        text=("THE CREATION SCORE IS THE DEFLATED SHARPE RATIO of the "
+              "per-period return series on the held-out window, deflated "
+              "against the clustered effective trial count from the trial "
+              "registry; the haircut Sharpe is recorded alongside it. KC1 "
+              "(return-per-maxDD >= 1.25x comparator), KC2 and KC3 are "
+              "gate-1 doors. KC4 is the Hansen SPA p-value on the same "
+              "registered pool, a door at alpha = 0.05 (R-KILL-4). PBO is "
+              "recorded, not gated. KC1 is NEVER deflated (R-KILL-3 upheld). "
+              "White's Reality Check is removed (R-KILL-2 upheld). "
+              "**The clause on KC5 as given at ratification — 'KC5 remains a "
+              "pre-registered criterion, not a computation' — is SUPERSEDED "
+              "the same day by R-KILL-6.** The rest of this ruling stands."),
+        basis=("**IT ANSWERS A HALT, AND THE HALT WAS R-KILL-3.** The creation "
+               "loop spec defined gate 2 as 'Deflated Sharpe ratio (KC1 "
+               "deflated per KC4)', which R-KILL-3 forbids in terms. This "
+               "ruling separates the roles rather than amending KC1: the "
+               "score is a Sharpe statistic with a stable sampling "
+               "distribution, and KC1 stays a risk gate measured in "
+               "return-per-maxDD. "
+               "**THE AMENDED CLAUSE.** As first stated, KC4's level was 'the "
+               "level ruled in R-KILL-1'. R-KILL-1 rules the METHOD and "
+               "carries no level; alpha = 0.05 is R-KILL-4's, ruled on "
+               "measurement (120 replications of block-shuffled demeaned "
+               "series, 0% rejection at every level and pool size, so SPA is "
+               "conservative here and a stricter alpha would stack "
+               "conservatism on conservatism). The pool is widened from "
+               "R-KILL-4's per-run definition to the registered pool on that "
+               "ruling's own measured ground that pool size is nearly free: "
+               "S207's p-value moved 0.0140 -> 0.0190 when its pool grew from "
+               "3 configurations to 30. "
+               "**CONSEQUENCE NAMED, NOT BUILT.** Gate 1 grows from R-EST-3n's "
+               "five doors to eight. KC2 and KC3 cannot be taken on every "
+               "shape — `kill_criteria` reports 'KC3 not evaluated: no closed-"
+               "trade ledger' for basket and portfolio rules, because the "
+               "ratified evaluator scores a trade ledger against ONE close "
+               "series. Those doors need a stated disposition when "
+               "unevaluable, on the pattern the data gate uses for a regime "
+               "cell it cannot test. Recorded here so a later build cannot "
+               "mistake silence for a pass. "
+               "Ledger: addendum 94."),
+    ),
+    Ruling(
+        ruling_id="R-KILL-6",
+        ratified_on="2026-08-27",
+        ratified_by="Hussain",
+        status=RulingStatus.IN_FORCE,
+        text_provenance="LEDGER_FORMULATION",
+        text=("KC5'S METHOD IS `research/cross_asset_validation`: a majority "
+              "of the EFFECTIVE electorate, where each asset's vote weight is "
+              "1 / the size of its own correlation bloc and the bar is half "
+              "the effective electorate. This ratifies the METHOD for SS6's "
+              "already-ratified CRITERION. It supersedes R-KILL-5's clause "
+              "that KC5 remains a criterion without a computation; that "
+              "clause was true of `kill_criteria.KC5_MISSING` and false of "
+              "the estate. It does NOT repair SS8's universe qualifier, "
+              "which stays open as a SS46.3/SS51 act."),
+        basis=("**THE METHOD PREDATES THE RESULTS BY THREE DAYS, WHICH IS WHY "
+               "RATIFYING IT NOW IS NOT SELECTION ON AN OBSERVED RESULT.** "
+               "`cross_asset_validation` was committed in 8eecb96 on "
+               "2026-08-24; the 31 KC5 verdicts on disk carry recorded_on "
+               "2026-08-27b. The standing rule that a threshold set with a "
+               "batch's results in view is itself an adaptive trial is "
+               "therefore not engaged. "
+               "**THE QUESTION WAS GENUINELY OPEN.** The ledger states in "
+               "three places that KC5 was not ruled 'in any part', and no KC5 "
+               "entry existed in this register. "
+               "**THE BUILD'S OWN DISCIPLINE IS PART OF THE GROUND.** It names "
+               "its gap before building (R3), quotes SS6 KC5 verbatim, and "
+               "IMPORTS `shortlist.effective_count` rather than "
+               "reimplementing SS18 — citing R-002. It records a failed first "
+               "attempt: a uniform weight scales votes and electorate "
+               "identically, so it cannot disagree with a name count and "
+               "implements nothing. It raises SS8's length-comparability "
+               "defect and declines to fix it. "
+               "**WHAT STAYS OPEN.** SS8 qualifies assets as 'top-10 by "
+               "HISTORY LENGTH' while maximum drawdown is monotonically "
+               "non-decreasing in history length, so the qualifier penalises "
+               "the assets it selects on the metric KC1 measures. "
+               "`length_comparability_warning()` reports it every evaluation. "
+               "Ledger: addendum 94."),
+    ),
+    Ruling(
+        ruling_id="R-KILL-7",
+        ratified_on="2026-08-27",
+        ratified_by="Hussain (delegated to research; adopted by the build)",
+        status=RulingStatus.IN_FORCE,
+        text_provenance="LEDGER_FORMULATION",
+        text=("KC5'S ELECTORATE IS SET FROM ASSET RETURNS, NOT STRATEGY "
+              "RETURNS. The correlation that decides bloc membership is "
+              "computed on each asset's own return series. The strategy's "
+              "returns on an asset continue to drive that asset's KC1 "
+              "verdict; they do not set the electorate."),
+        basis=("**A UNITS MISMATCH, MEASURED.** The 0.70 bloc linkage is a "
+               "threshold on MAGNITUDE and `shortlist` states it governs "
+               "RETURN correlation. Strategy returns are the asset returns "
+               "masked by an in/out indicator, and these rules are in-market "
+               "only 39.8%-53.3% of bars, so two legs are simultaneously "
+               "active on roughly a fifth of days and the shared zeros dilute "
+               "Pearson. MEASURED on EFA/GSG/IEF/SPY/VNQ, breakout 20/10, "
+               "4800 bars: EFA/SPY 0.885 -> 0.645, SPY/VNQ 0.748 -> 0.478, "
+               "EFA/VNQ 0.689 -> 0.423, IEF/SPY -0.294 -> -0.064. EVERY pair "
+               "shrinks in the SAME rank order, so the dependence is ordered "
+               "correctly and only its scale is wrong — and scale is what the "
+               "threshold reads. Consequence: EFA/SPY at 0.885 are one bet "
+               "and never merged, giving 5 blocs from 5 names in 22 of 31 "
+               "evaluations. On asset returns the same universe gives 3 blocs "
+               "(EFA/SPY/VNQ | GSG | IEF) and a bar of 1.50 against 2.50. "
+               "**IT FAILS IN ONE DIRECTION ONLY** — always under-merging — so "
+               "it inflates the electorate and raises the bar above what a "
+               "diversified universe can independently supply. "
+               "**ONE LINE:** the shrinkage tracks how often the rule trades, "
+               "and how often you trade is not evidence about whether two "
+               "markets are the same bet. "
+               "**RESEARCH.** n/(1+(n-1)rho) is Kish's design effect inverted "
+               "— grade A, though derived for equal cluster sizes, which this "
+               "weighting is not. Li & Ji (2005) and Nyholt take the "
+               "effective test count from the PREDICTORS' correlation matrix "
+               "(linkage disequilibrium) because it induces test-statistic "
+               "correlation while escaping the masking noise — grade A, and "
+               "the closer analogy. AGAINST: Harvey & Liu's haircut uses "
+               "correlation among TRIALS, favouring strategy returns — grade "
+               "A, but their trials are different strategies on the same "
+               "data with no in/out masking, so it does not transfer. "
+               "**NOT SELECTION ON RESULTS**, established before adopting: of "
+               "the 31, 16 clear KC1 on zero assets and 15 on exactly one, so "
+               "the most any can cast is 1.00 against the 1.50 bar and no "
+               "standing verdict changes. It bites on future candidates "
+               "clearing two or more. "
+               "**NOT A CHANGE TO THE CHECK (R3):** rank order is preserved, "
+               "so nothing is reordered; this restores the units the "
+               "threshold was specified in. "
+               "**UNMEASURED:** whether five assets is a sufficient "
+               "electorate at all, measurable against `power_gate`. The "
+               "conservative reading is retained meanwhile and no floor is "
+               "lowered. Ledger: addendum 94."),
     ),
     Ruling(
         ruling_id="R-KILL-2",

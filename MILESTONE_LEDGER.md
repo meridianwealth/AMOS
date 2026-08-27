@@ -20395,3 +20395,215 @@ LONG-ONLY ESTATE.** The rule tests holding THROUGH the deletion window — the
 inverse of the stated trade. Any result reads backwards.
 
 Status: **M14 BLOCKED, unchanged.**
+
+---
+
+## Addendum 94 — the creation score ruled, KC5's method ratified, and its electorate corrected
+
+**Date:** 2026-08-27
+**Suite:** 3,092 collected, 3,057 passed, 16 failed, 12 errors, 7 skipped —
+**identical before and after the code change in this act.** The 28 non-passing
+are the known scorecard set (the emptied workbook, held uncommitted since
+earlier today); none is new and none was repaired here.
+
+Three rulings reached the record in one act because they were made in one
+sitting and each depends on the one before it. All three are registered in
+`governance/ruling_register.py` as R-KILL-5, R-KILL-6 and R-KILL-7.
+
+### R-KILL-5 — the creation score, and where KC1-KC5 sit
+
+Ruled by Hussain 2026-08-27, answering the HALT raised against gate 2 of the
+creation loop. The loop spec defined g2 as *"Deflated Sharpe ratio (KC1
+deflated per KC4)"*, and **R-KILL-3 forbids that reading in terms**: *"KC1 IS
+NOT DEFLATED."* The gate could not be built as written.
+
+The ruling resolves it by separating the roles rather than amending KC1:
+
+* The **creation score** is the Deflated Sharpe Ratio of the per-period return
+  series on the held-out window, deflated against the clustered effective
+  trial count from the trial registry. The haircut Sharpe is recorded beside
+  it.
+* **KC1** (return-per-maxDD >= 1.25x comparator), **KC2** and **KC3** are
+  gate-1 doors.
+* **KC4** is the Hansen SPA p-value on the same registered pool, a door at
+  **alpha = 0.05**.
+* **PBO** is recorded, not gated.
+* **KC1 is never deflated** — R-KILL-3 upheld. **White's Reality Check is
+  removed** — R-KILL-2 upheld.
+
+**One clause was amended before ratification, and the amendment is why the
+entry is `LEDGER_FORMULATION` rather than `OPERATOR_VERBATIM`.** The ruling as
+first stated placed KC4's level "at the level ruled in R-KILL-1". R-KILL-1
+rules the METHOD (Hansen's SPA) and carries no level; the level is R-KILL-4's
+**alpha = 0.05**, ruled 2026-08-22 on measurement — 120 replications of
+block-shuffled demeaned series produced 0% rejection at every level and pool
+size tested, so SPA is strongly conservative here and a stricter alpha would
+stack conservatism on conservatism. The amendment also widens KC4's pool from
+R-KILL-4's *"every configuration compared in the run"* to the registered pool,
+on R-KILL-4's own measured ground that pool size is nearly free: growing
+S207's pool from 3 configurations to all 30 moved its p-value 0.0140 to 0.0190.
+Hussain accepted the amendment as proposed. There is therefore no single
+quotable original, which is exactly the condition `LEDGER_FORMULATION` names.
+
+**Gate 1 grows from five doors to eight.** R-EST-3n specified five (MinTRL,
+plateau, regime lag, drawdown envelope, cost speed limit); KC1, KC2 and KC3
+join them. **KC2 and KC3 cannot be taken on every strategy shape** —
+`kill_criteria.py` reports *"KC3 not evaluated: no closed-trade ledger"* for
+portfolio and basket rules, because the ratified evaluator scores a trade
+ledger against ONE close series and a basket has several. Those doors
+therefore need a stated disposition when unevaluable, on the pattern the data
+gate already uses for a regime cell it cannot test. **Not built here** — named
+so the Phase 3 build cannot mistake silence for a pass.
+
+### R-KILL-6 — KC5's method is ratified
+
+R-KILL-5 carried a clause reading *"KC5 remains a pre-registered criterion,
+not a computation, as kill_criteria.py states."* That clause was true of
+`kill_criteria.py` and false of the estate, and it is **superseded within the
+same day by this ruling.** R-KILL-5 is otherwise unaffected and stays
+IN_FORCE; only the KC5 clause moves.
+
+**What was found.** `research/cross_asset_validation.py` implements KC5 and
+has since commit `8eecb96` (2026-08-24). It is an R3 build that names its gap
+before building, quotes SS6 KC5 verbatim, and **imports**
+`compliance/shortlist.effective_count` rather than reimplementing SS18 —
+citing R-002 as the reason. It records a first attempt that failed (a uniform
+weight, which scales votes and electorate identically and therefore cannot
+disagree with a name count), and it raises a defect in KC5's own universe rule
+that it declines to fix. It emits verdicts through `measurement_runner`, and
+31 sit in `data/backtests/**/post_test.jsonl` today.
+
+**Why it could be ratified without selecting on results.** The ledger states in
+three places that KC5 was not ruled *"in any part"*, so the question was
+genuinely open, and the standing rule is that a threshold set with a batch's
+results in view is itself an adaptive trial. It is not violated here: the
+method was committed **2026-08-24** and the verdicts carry `recorded_on:
+2026-08-27b`. The method predates the results by three days.
+
+**What this ruling does NOT do.** It does not repair SS8's universe qualifier.
+KC5 selects *"top-10 by HISTORY LENGTH"* while maximum drawdown is
+monotonically non-decreasing in history length, so the qualifier systematically
+penalises the assets it selects on the very metric KC1 measures.
+`length_comparability_warning()` reports it on every evaluation. That is a
+SS46.3/SS51 act and stays open.
+
+### R-KILL-7 — KC5's electorate is set from ASSET returns
+
+The question: when KC5 decides whether two assets are too alike to cast
+separate votes, does it correlate the assets' own returns or the strategy's
+returns on each asset? Hussain delegated it to research and adoption rather
+than ruling it directly.
+
+**The code and the docstring disagreed, and that is how the defect arose.**
+`run_specifications.dated_single` returns the STRATEGY's returns on one asset
+while its docstring read *"One asset's returns"*. The caller passed that to
+`kc5.evaluate` as the electorate's correlation input. The docstring is
+corrected in this act.
+
+**MEASURED, on EFA/GSG/IEF/SPY/VNQ — the universe all 31 evaluations used,
+recovered from the conviction register's own `universe=` notes.** Breakout
+20/10, 4,800 bars:
+
+| pair | asset returns | strategy returns |
+|---|---|---|
+| EFA/SPY | +0.885 | +0.645 |
+| SPY/VNQ | +0.748 | +0.478 |
+| EFA/VNQ | +0.689 | +0.423 |
+| EFA/GSG | +0.410 | +0.219 |
+| IEF/SPY | -0.294 | -0.064 |
+
+**Every pair shrinks, in the same rank order.** The strategies are in-market
+39.8%-53.3% of bars, so two legs are simultaneously active on roughly a fifth
+of days and the shared-zero bars dilute Pearson. The dependence is ordered
+correctly; only its SCALE is wrong.
+
+**And scale is what the check reads.** The 0.70 bloc linkage is a threshold on
+MAGNITUDE, and `shortlist` states in terms that it governs RETURN correlation.
+Feeding a systematically shrunk series into it is a units mismatch that fails
+in ONE direction only — always under-merging, never over-merging. Measured
+consequence: EFA/SPY at 0.885 are unambiguously one bet and never merged, so
+the universe reported **5 blocs from 5 names in 22 of 31 evaluations** — the
+state `KC5Result.effective_electorate_is_blocs` exists to report. On asset
+returns the same universe gives **3 blocs** — (EFA, SPY, VNQ) / (GSG) / (IEF)
+— and a bar of **1.50** against 2.50.
+
+**Why asset returns won, in one line:** the shrinkage tracks how often the rule
+trades, and how often you trade is not evidence about whether two markets are
+the same bet.
+
+**RESEARCH, GRADED.** `n/(1+(n-1)rho-bar)` is the standard effective sample
+size, the inverse of Kish's design effect — **grade A**, survey-sampling
+standard, though derived for equal cluster sizes which this weighting is not.
+Li & Ji (2005) and Nyholt compute the effective number of tests from the
+correlation matrix of the underlying PREDICTORS (linkage disequilibrium),
+because it induces the test-statistic correlation while being estimable
+without the masking noise — **grade A**, and the closer analogy: assets are the
+LD matrix here. **The source that argues the other way:** Harvey & Liu's
+backtesting haircut takes the correlation among the TRIALS, which would favour
+strategy returns — **grade A**, but it does not transfer, because their trials
+are different strategies on the same data with no in/out masking to dilute the
+estimate, where here it is one strategy across assets and the masking
+dominates. A vendor correlation source consulted early was **grade B and
+discarded as inapplicable** — it reports top-10 crypto correlations of
+0.6-0.95, and this universe is a five-asset-class ETF basket, not crypto.
+
+**A CORRECTION TO THIS SESSION'S OWN ANALYSIS, recorded because the wrong
+reasoning was load-bearing for a recommendation.** The first pass reported
+that rho-bar was *"3-5x below both the literature and this estate's own
+measurement"* and recommended against ratifying on that basis. It was wrong:
+it benchmarked a five-asset-class ETF basket against crypto correlations,
+having assumed the universe from SS8's qualifier rather than reading it.
+Measured, asset-return rho-bar is **0.246** against a recorded strategy-return
+median of 0.188 — the same magnitude. **rho-bar was never the defect; the bloc
+structure was**, and the mean correlation is not what the vote weighting uses.
+
+**NOT SELECTION ON RESULTS, and this was established before adopting.** Of the
+31 measured, **16 clear KC1 on zero assets and 15 on exactly one**, so the most
+any can cast is 1.00 against the corrected 1.50 bar. No standing verdict
+changes. The correction bites on future candidates clearing two or more
+assets, where 2 of 5 scores 2.00 against 1.50 (pass) versus 2.50 (fail).
+
+**BREAK TESTS RUN.** Reused holdout — not applicable, the comparison is
+cross-sectional. Uncounted trials — the sweep behind this act is one trial and
+is recorded as such. Duplicated module — none; the fix feeds an existing
+primitive rather than adding a second. Re-opened ruling — none; R-KILL-3 and
+R-KILL-2 are upheld, and rank order is preserved so nothing is reordered,
+which keeps it clear of R3: this restores the units the threshold was
+specified in rather than altering the check.
+
+**STAYS UNMEASURED.** Whether five assets is a sufficient electorate for a
+majority test at all. Measurable against the existing `power_gate`; not
+attempted here, and the conservative reading is retained meanwhile — the bar
+is not lowered to admit anything.
+
+### The 31 records are now stale against the method
+
+The recorded `rho-bar` and `blocs` strings were produced by the superseded
+input. Re-running requires `--rerun` and would overwrite standing results, so
+it is deliberately **not** done in this act. No verdict changes, so the
+evidence is not wrong; it is out of date in its stated reasoning.
+
+### A defect in this ledger, found while writing this entry
+
+**Addendum numbers 82, 83 and 84 are each used twice.** 82 is both "the breadth
+series was survivorship-biased" and "R-EST-9, the calibration haircut"; 83 is
+both "S023 killed on clean data" and "E15a `ratio` convention"; 84 is both "the
+reconstruction was reintroducing survivorship" and "E15a eleventh family,
+`event`". A citation by number therefore cannot resolve, and this session
+already made one — citing "addendum 84" for the eleventh family, correct in
+substance and ambiguous as a reference.
+
+**Not renumbered.** This file is append-only and renumbering would invalidate
+every existing citation to repair some of them. The convention from here:
+**cite an addendum by number AND title**, and this entry is numbered 94 on the
+highest number present rather than on the count.
+
+### One pointer that does not resolve
+
+Work was directed against `amos_creation_loop_v23.yaml`. No such file exists;
+the authoritative structure is `amos_creation_loop_v21.yaml`, which contains
+spec **v22**. The filename/version mismatch is known and accepted. Everything
+in this act was read from v22.
+
+Status: **M14 BLOCKED, unchanged** — coverage, ground truth, Sharia authority.
+Creation-loop Phase 0 continues.
