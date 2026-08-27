@@ -1482,10 +1482,535 @@ RULINGS: tuple = (
                "ruling does not turn on the k choice."),
     ),
     Ruling(
-        ruling_id="R-KILL-5",
+        ruling_id="R-CL-01",
         ratified_on="2026-08-27",
         ratified_by="Hussain",
         status=RulingStatus.IN_FORCE,
+        text_provenance="LEDGER_FORMULATION",
+        text=(
+              "Three approaches to regime use; the comparison is "
+              "pre-registered; arms B and C use filtered labels only. This is "
+              "the creation-loop parent ruling."),
+        basis=(
+               "Creation-loop ruling, ratified as part of the R-CL family "
+               "mapping (ledger addendum 98, 2026-08-27). Alias: R-EST-3, which "
+               "remains valid wherever already cited - the mapping is FORWARD, "
+               "not a rewrite, because ledger addenda 94 and 95 are append-only "
+               "and carry the old id. The family exists because R-EST-3 already "
+               "named an in-force ruling on Markov state-count selection; a new "
+               "family was taken rather than widening the register pattern to "
+               "admit suffixed ids."),
+    ),
+    Ruling(
+        ruling_id="R-CL-02",
+        ratified_on="2026-08-27",
+        ratified_by="Hussain",
+        status=RulingStatus.IN_FORCE,
+        text_provenance="LEDGER_FORMULATION",
+        text=(
+              "The comparison table uses the deflated score on the same sample "
+              "and windows; ties go to the simplest arm; where no arm dominates "
+              "the arms are blended; the table is locked before the held-out "
+              "window is opened."),
+        basis=(
+               "Creation-loop ruling, ratified as part of the R-CL family "
+               "mapping (ledger addendum 98, 2026-08-27). Alias: R-EST-3a, which "
+               "remains valid wherever already cited - the mapping is FORWARD, "
+               "not a rewrite, because ledger addenda 94 and 95 are append-only "
+               "and carry the old id. The family exists because R-EST-3 already "
+               "named an in-force ruling on Markov state-count selection; a new "
+               "family was taken rather than widening the register pattern to "
+               "admit suffixed ids."),
+    ),
+    Ruling(
+        ruling_id="R-CL-03",
+        ratified_on="2026-08-27",
+        ratified_by="Hussain",
+        status=RulingStatus.IN_FORCE,
+        text_provenance="LEDGER_FORMULATION",
+        text=(
+              "One verdict judge. Arm-specific health checks DISQUALIFY and "
+              "never rank - a check that ranked would let a failing arm place "
+              "ahead of a passing one."),
+        basis=(
+               "Creation-loop ruling, ratified as part of the R-CL family "
+               "mapping (ledger addendum 98, 2026-08-27). Alias: R-EST-3b, which "
+               "remains valid wherever already cited - the mapping is FORWARD, "
+               "not a rewrite, because ledger addenda 94 and 95 are append-only "
+               "and carry the old id. The family exists because R-EST-3 already "
+               "named an in-force ruling on Markov state-count selection; a new "
+               "family was taken rather than widening the register pattern to "
+               "admit suffixed ids."),
+    ),
+    Ruling(
+        ruling_id="R-CL-04",
+        ratified_on="2026-08-27",
+        ratified_by="Hussain",
+        status=RulingStatus.IN_FORCE,
+        text_provenance="LEDGER_FORMULATION",
+        text=(
+              "The two doors are collapsed into one Spawn carrying an origin "
+              "field. Lab output is a hypothesis, never a strategy, and "
+              "strategies are judged on data the lab has not seen."),
+        basis=(
+               "Creation-loop ruling, ratified as part of the R-CL family "
+               "mapping (ledger addendum 98, 2026-08-27). Alias: R-EST-3c, which "
+               "remains valid wherever already cited - the mapping is FORWARD, "
+               "not a rewrite, because ledger addenda 94 and 95 are append-only "
+               "and carry the old id. The family exists because R-EST-3 already "
+               "named an in-force ruling on Markov state-count selection; a new "
+               "family was taken rather than widening the register pattern to "
+               "admit suffixed ids."),
+    ),
+    Ruling(
+        ruling_id="R-CL-05",
+        ratified_on="2026-08-27",
+        ratified_by="Hussain",
+        status=RulingStatus.IN_FORCE,
+        text_provenance="LEDGER_FORMULATION",
+        text=(
+              "Three tiers, known_known / known_unknown / unknown_unknown. "
+              "Sizer weights come from tier multiplied by regime weight; the "
+              "rule is pre-registered and the caps are ruled later."),
+        basis=(
+               "Creation-loop ruling, ratified as part of the R-CL family "
+               "mapping (ledger addendum 98, 2026-08-27). Alias: R-EST-3d, which "
+               "remains valid wherever already cited - the mapping is FORWARD, "
+               "not a rewrite, because ledger addenda 94 and 95 are append-only "
+               "and carry the old id. The family exists because R-EST-3 already "
+               "named an in-force ruling on Markov state-count selection; a new "
+               "family was taken rather than widening the register pattern to "
+               "admit suffixed ids."),
+    ),
+    Ruling(
+        ruling_id="R-CL-06",
+        ratified_on="2026-08-27",
+        ratified_by="Hussain",
+        status=RulingStatus.IN_FORCE,
+        text_provenance="LEDGER_FORMULATION",
+        text=(
+              "The exit sweep taken at detection is consumed as an ensemble and "
+              "never as a pick."),
+        basis=(
+               "Creation-loop ruling, ratified as part of the R-CL family "
+               "mapping (ledger addendum 98, 2026-08-27). Alias: R-EST-3e, which "
+               "remains valid wherever already cited - the mapping is FORWARD, "
+               "not a rewrite, because ledger addenda 94 and 95 are append-only "
+               "and carry the old id. The family exists because R-EST-3 already "
+               "named an in-force ruling on Markov state-count selection; a new "
+               "family was taken rather than widening the register pattern to "
+               "admit suffixed ids."),
+    ),
+    Ruling(
+        ruling_id="R-CL-07",
+        ratified_on="2026-08-27",
+        ratified_by="Hussain",
+        status=RulingStatus.IN_FORCE,
+        text_provenance="LEDGER_FORMULATION",
+        text=(
+              "Arm labels are Meta-labelled unconditional signal, "
+              "Regime-switching rule selection, and Conditional forecast "
+              "combination."),
+        basis=(
+               "Creation-loop ruling, ratified as part of the R-CL family "
+               "mapping (ledger addendum 98, 2026-08-27). Alias: R-EST-3f, which "
+               "remains valid wherever already cited - the mapping is FORWARD, "
+               "not a rewrite, because ledger addenda 94 and 95 are append-only "
+               "and carry the old id. The family exists because R-EST-3 already "
+               "named an in-force ruling on Markov state-count selection; a new "
+               "family was taken rather than widening the register pattern to "
+               "admit suffixed ids."),
+    ),
+    Ruling(
+        ruling_id="R-CL-08",
+        ratified_on="2026-08-27",
+        ratified_by="Hussain",
+        status=RulingStatus.IN_FORCE,
+        text_provenance="LEDGER_FORMULATION",
+        text=(
+              "Every component carries a research-keyword canonical label, and "
+              "the glossary is normative: a component is named there before it "
+              "appears in any other file."),
+        basis=(
+               "Creation-loop ruling, ratified as part of the R-CL family "
+               "mapping (ledger addendum 98, 2026-08-27). Alias: R-EST-3g, which "
+               "remains valid wherever already cited - the mapping is FORWARD, "
+               "not a rewrite, because ledger addenda 94 and 95 are append-only "
+               "and carry the old id. The family exists because R-EST-3 already "
+               "named an in-force ruling on Markov state-count selection; a new "
+               "family was taken rather than widening the register pattern to "
+               "admit suffixed ids."),
+    ),
+    Ruling(
+        ruling_id="R-CL-09",
+        ratified_on="2026-08-27",
+        ratified_by="Hussain",
+        status=RulingStatus.IN_FORCE,
+        text_provenance="LEDGER_FORMULATION",
+        text=(
+              "The arms collapse into ONE nested test, position = signal x "
+              "w(regime), with flat w as the default case. Nested means one "
+              "trial in the KC4 pool, not three."),
+        basis=(
+               "Creation-loop ruling, ratified as part of the R-CL family "
+               "mapping (ledger addendum 98, 2026-08-27). Alias: R-EST-3h, which "
+               "remains valid wherever already cited - the mapping is FORWARD, "
+               "not a rewrite, because ledger addenda 94 and 95 are append-only "
+               "and carry the old id. The family exists because R-EST-3 already "
+               "named an in-force ruling on Markov state-count selection; a new "
+               "family was taken rather than widening the register pattern to "
+               "admit suffixed ids."),
+    ),
+    Ruling(
+        ruling_id="R-CL-10",
+        ratified_on="2026-08-27",
+        ratified_by="Hussain",
+        status=RulingStatus.IN_FORCE,
+        text_provenance="LEDGER_FORMULATION",
+        text=(
+              "Checklist Section F, fields F17 through F27, is ratified. E10 "
+              "and E13 are amended: E10 names the volatility estimator and "
+              "window where the exit is vol-scaled, and E13 is the base "
+              "fraction only, with regime scaling moved to F20."),
+        basis=(
+               "Creation-loop ruling, ratified as part of the R-CL family "
+               "mapping (ledger addendum 98, 2026-08-27). Alias: R-EST-3i, which "
+               "remains valid wherever already cited - the mapping is FORWARD, "
+               "not a rewrite, because ledger addenda 94 and 95 are append-only "
+               "and carry the old id. The family exists because R-EST-3 already "
+               "named an in-force ruling on Markov state-count selection; a new "
+               "family was taken rather than widening the register pattern to "
+               "admit suffixed ids."),
+    ),
+    Ruling(
+        ruling_id="R-CL-11",
+        ratified_on="2026-08-27",
+        ratified_by="Hussain",
+        status=RulingStatus.IN_FORCE,
+        text_provenance="LEDGER_FORMULATION",
+        text=(
+              "Monte Carlo is placed: the Hansen SPA bootstrap null stands as "
+              "the placebo beside the regime-weight test, and trade-order "
+              "resampling drawdown is a gate-1 door and is used again at "
+              "sizing."),
+        basis=(
+               "Creation-loop ruling, ratified as part of the R-CL family "
+               "mapping (ledger addendum 98, 2026-08-27). Alias: R-EST-3j, which "
+               "remains valid wherever already cited - the mapping is FORWARD, "
+               "not a rewrite, because ledger addenda 94 and 95 are append-only "
+               "and carry the old id. The family exists because R-EST-3 already "
+               "named an in-force ruling on Markov state-count selection; a new "
+               "family was taken rather than widening the register pattern to "
+               "admit suffixed ids."),
+    ),
+    Ruling(
+        ruling_id="R-CL-12",
+        ratified_on="2026-08-27",
+        ratified_by="Hussain",
+        status=RulingStatus.IN_FORCE,
+        text_provenance="LEDGER_FORMULATION",
+        text=(
+              "A five-dial stress-sensitivity break-point profile is recorded "
+              "at gate 1 and written to F28. Live failures are attributed to "
+              "the FIRST dial crossed, and that attribution routes the lesson "
+              "without editing the recipe."),
+        basis=(
+               "Creation-loop ruling, ratified as part of the R-CL family "
+               "mapping (ledger addendum 98, 2026-08-27). Alias: R-EST-3k, which "
+               "remains valid wherever already cited - the mapping is FORWARD, "
+               "not a rewrite, because ledger addenda 94 and 95 are append-only "
+               "and carry the old id. The family exists because R-EST-3 already "
+               "named an in-force ruling on Markov state-count selection; a new "
+               "family was taken rather than widening the register pattern to "
+               "admit suffixed ids."),
+    ),
+    Ruling(
+        ruling_id="R-CL-13",
+        ratified_on="2026-08-27",
+        ratified_by="Hussain",
+        status=RulingStatus.IN_FORCE,
+        text_provenance="LEDGER_FORMULATION",
+        text=(
+              "Walk-forward predicted retention is recorded at g3 and compared "
+              "to live retention. A shortfall is evidence for the g3 threshold "
+              "ruling and revisits pilot sizing for that family."),
+        basis=(
+               "Creation-loop ruling, ratified as part of the R-CL family "
+               "mapping (ledger addendum 98, 2026-08-27). Alias: R-EST-3l, which "
+               "remains valid wherever already cited - the mapping is FORWARD, "
+               "not a rewrite, because ledger addenda 94 and 95 are append-only "
+               "and carry the old id. The family exists because R-EST-3 already "
+               "named an in-force ruling on Markov state-count selection; a new "
+               "family was taken rather than widening the register pattern to "
+               "admit suffixed ids."),
+    ),
+    Ruling(
+        ruling_id="R-CL-14",
+        ratified_on="2026-08-27",
+        ratified_by="Hussain",
+        status=RulingStatus.IN_FORCE,
+        text_provenance="LEDGER_FORMULATION",
+        text=(
+              "The opening trial-budget split is 50/35/15 across KK/KU/UU, "
+              "re-ruled each phase from realised forward SURVIVAL COUNTS and "
+              "never from returns or P&L."),
+        basis=(
+               "Creation-loop ruling, ratified as part of the R-CL family "
+               "mapping (ledger addendum 98, 2026-08-27). Alias: R-EST-3m, which "
+               "remains valid wherever already cited - the mapping is FORWARD, "
+               "not a rewrite, because ledger addenda 94 and 95 are append-only "
+               "and carry the old id. The family exists because R-EST-3 already "
+               "named an in-force ruling on Markov state-count selection; a new "
+               "family was taken rather than widening the register pattern to "
+               "admit suffixed ids."),
+    ),
+    Ruling(
+        ruling_id="R-CL-15",
+        ratified_on="2026-08-27",
+        ratified_by="Hussain",
+        status=RulingStatus.IN_FORCE,
+        text_provenance="LEDGER_FORMULATION",
+        text=(
+              "Gate 1 doors are MinTRL, parameter plateau, regime lag, drawdown "
+              "envelope and cost speed limit; pass/fail only, with values "
+              "written to F28. R-CL-23 adds KC1, KC2 and KC3, taking the count "
+              "to eight."),
+        basis=(
+               "Creation-loop ruling, ratified as part of the R-CL family "
+               "mapping (ledger addendum 98, 2026-08-27). Alias: R-EST-3n, which "
+               "remains valid wherever already cited - the mapping is FORWARD, "
+               "not a rewrite, because ledger addenda 94 and 95 are append-only "
+               "and carry the old id. The family exists because R-EST-3 already "
+               "named an in-force ruling on Markov state-count selection; a new "
+               "family was taken rather than widening the register pattern to "
+               "admit suffixed ids."),
+    ),
+    Ruling(
+        ruling_id="R-CL-16",
+        ratified_on="2026-08-27",
+        ratified_by="Hussain",
+        status=RulingStatus.IN_FORCE,
+        text_provenance="LEDGER_FORMULATION",
+        text=(
+              "The drawdown limit is CALCULATED, never chosen: the strategy own "
+              "loss quantile plus the triple-penance time quantile, recomputed "
+              "with every running-score update. Broker margin is a hard floor "
+              "and a fact, not a rule."),
+        basis=(
+               "Creation-loop ruling, ratified as part of the R-CL family "
+               "mapping (ledger addendum 98, 2026-08-27). Alias: R-EST-3o, which "
+               "remains valid wherever already cited - the mapping is FORWARD, "
+               "not a rewrite, because ledger addenda 94 and 95 are append-only "
+               "and carry the old id. The family exists because R-EST-3 already "
+               "named an in-force ruling on Markov state-count selection; a new "
+               "family was taken rather than widening the register pattern to "
+               "admit suffixed ids."),
+    ),
+    Ruling(
+        ruling_id="R-CL-17",
+        ratified_on="2026-08-27",
+        ratified_by="Hussain",
+        status=RulingStatus.IN_FORCE,
+        text_provenance="LEDGER_FORMULATION",
+        text=(
+              "Break-test 1 fixes: the held-out window rolls forward; "
+              "re-rulings are logged as trials; downside correlation is used "
+              "for g4 and for clustering; an embargo of one maximum holding "
+              "period separates adjacent windows; one estimator config is "
+              "counted per change; shapes with no convention re-route their "
+              "budget; the held book is ALL passed strategies; the regime map "
+              "is fitted on in-sample only."),
+        basis=(
+               "Creation-loop ruling, ratified as part of the R-CL family "
+               "mapping (ledger addendum 98, 2026-08-27). Alias: R-EST-3p, which "
+               "remains valid wherever already cited - the mapping is FORWARD, "
+               "not a rewrite, because ledger addenda 94 and 95 are append-only "
+               "and carry the old id. The family exists because R-EST-3 already "
+               "named an in-force ruling on Markov state-count selection; a new "
+               "family was taken rather than widening the register pattern to "
+               "admit suffixed ids."),
+    ),
+    Ruling(
+        ruling_id="R-CL-18",
+        ratified_on="2026-08-27",
+        ratified_by="Hussain",
+        status=RulingStatus.IN_FORCE,
+        text_provenance="LEDGER_FORMULATION",
+        text=(
+              "Break-test 2 fixes: judging is batched against a MinTRL-sized "
+              "rolling held-out; conventions are validated before a recorded "
+              "cutoff; the downside-correlation estimate requires a minimum "
+              "tail count and shrinks below it; tier re-ruling is shrunk toward "
+              "the opening prior; paper trades weigh less than live; the "
+              "extreme percentiles, the clustering method and the g2 window are "
+              "all pre-registered."),
+        basis=(
+               "Creation-loop ruling, ratified as part of the R-CL family "
+               "mapping (ledger addendum 98, 2026-08-27). Alias: R-EST-3q, which "
+               "remains valid wherever already cited - the mapping is FORWARD, "
+               "not a rewrite, because ledger addenda 94 and 95 are append-only "
+               "and carry the old id. The family exists because R-EST-3 already "
+               "named an in-force ruling on Markov state-count selection; a new "
+               "family was taken rather than widening the register pattern to "
+               "admit suffixed ids."),
+    ),
+    Ruling(
+        ruling_id="R-CL-19",
+        ratified_on="2026-08-27",
+        ratified_by="Hussain",
+        status=RulingStatus.IN_FORCE,
+        text_provenance="LEDGER_FORMULATION",
+        text=(
+              "Break-test 3 fixes: shadow status is paper from spawn with no "
+              "capital and no learning weight; closed-form quantiles are "
+              "cross-checked against block-bootstrap quantiles and the WORSE is "
+              "used; every threshold is ruled before the batch that uses it; "
+              "the estimator config is per instrument class and each is "
+              "counted; at low effective N the challenger arms cannot win by "
+              "construction and that is the honest outcome."),
+        basis=(
+               "Creation-loop ruling, ratified as part of the R-CL family "
+               "mapping (ledger addendum 98, 2026-08-27). Alias: R-EST-3r, which "
+               "remains valid wherever already cited - the mapping is FORWARD, "
+               "not a rewrite, because ledger addenda 94 and 95 are append-only "
+               "and carry the old id. The family exists because R-EST-3 already "
+               "named an in-force ruling on Markov state-count selection; a new "
+               "family was taken rather than widening the register pattern to "
+               "admit suffixed ids."),
+    ),
+    Ruling(
+        ruling_id="R-CL-20",
+        ratified_on="2026-08-27",
+        ratified_by="Hussain",
+        status=RulingStatus.IN_FORCE,
+        text_provenance="LEDGER_FORMULATION",
+        text=(
+              "Break-test 4 fixes: shadow trades falling inside the held-out "
+              "window count ONCE, as the exam; the data gate N is in-sample "
+              "only; a retired strategy returns only as a NEW spawn citing the "
+              "old row; tier re-ruling uses survival counts and not P&L; live "
+              "telemetry is recorded as a deployment-spec dependency; canonical "
+              "labels are adopted per the glossary."),
+        basis=(
+               "Creation-loop ruling, ratified as part of the R-CL family "
+               "mapping (ledger addendum 98, 2026-08-27). Alias: R-EST-3s, which "
+               "remains valid wherever already cited - the mapping is FORWARD, "
+               "not a rewrite, because ledger addenda 94 and 95 are append-only "
+               "and carry the old id. The family exists because R-EST-3 already "
+               "named an in-force ruling on Markov state-count selection; a new "
+               "family was taken rather than widening the register pattern to "
+               "admit suffixed ids."),
+    ),
+    Ruling(
+        ruling_id="R-CL-21",
+        ratified_on="2026-08-27",
+        ratified_by="Hussain",
+        status=RulingStatus.IN_FORCE,
+        text_provenance="LEDGER_FORMULATION",
+        text=(
+              "Futures are eligible for the Apex model under three conditions: "
+              "fully funded notional with no borrowed exposure; a deliverable "
+              "or council-listed compliant contract on a halal underlying; and "
+              "contract-level confirmation by the appointed Sharia authority "
+              "before real money. The Mandate gate no-leverage clause is read "
+              "as no BORROWED EXPOSURE rather than spot-only, and the Sharia "
+              "gate is instrument-agnostic. The PROHIBITED_INSTRUMENT_TYPES "
+              "code change is a separate act."),
+        basis=(
+               "Creation-loop ruling, ratified as part of the R-CL family "
+               "mapping (ledger addendum 98, 2026-08-27). Alias: R-EST-3t, which "
+               "remains valid wherever already cited - the mapping is FORWARD, "
+               "not a rewrite, because ledger addenda 94 and 95 are append-only "
+               "and carry the old id. The family exists because R-EST-3 already "
+               "named an in-force ruling on Markov state-count selection; a new "
+               "family was taken rather than widening the register pattern to "
+               "admit suffixed ids."),
+    ),
+    Ruling(
+        ruling_id="R-CL-22",
+        ratified_on="2026-08-27",
+        ratified_by="Hussain",
+        status=RulingStatus.IN_FORCE,
+        text_provenance="LEDGER_FORMULATION",
+        text=(
+              "Comprehension-check fixes: the data gate ESTIMATES trades as "
+              "bars x family turnover because no rule is bound at that station; "
+              "the pilot permits no parameter change and its only outcomes are "
+              "continue or kill; a known-knowns inventory is added as a node; "
+              "the edge map fit is distinguished from the regime detector own "
+              "fit; gate 1 is flattened as one gate with two outputs."),
+        basis=(
+               "Creation-loop ruling, ratified as part of the R-CL family "
+               "mapping (ledger addendum 98, 2026-08-27). Alias: R-EST-3u, which "
+               "remains valid wherever already cited - the mapping is FORWARD, "
+               "not a rewrite, because ledger addenda 94 and 95 are append-only "
+               "and carry the old id. The family exists because R-EST-3 already "
+               "named an in-force ruling on Markov state-count selection; a new "
+               "family was taken rather than widening the register pattern to "
+               "admit suffixed ids."),
+    ),
+    Ruling(
+        ruling_id="R-CL-23",
+        ratified_on="2026-08-27",
+        ratified_by="Hussain",
+        status=RulingStatus.IN_FORCE,
+        text_provenance="LEDGER_FORMULATION",
+        text=(
+              "The creation score is the DEFLATED SHARPE RATIO of the "
+              "per-period return series on the held-out window, deflated "
+              "against the clustered effective trial count from the trial "
+              "registry; the haircut Sharpe is recorded alongside it. KC1, KC2 "
+              "and KC3 are gate-1 doors. KC4 is the Hansen SPA p-value on the "
+              "same registered pool, a door. PBO is recorded, not gated. KC1 is "
+              "NEVER deflated (R-KILL-3 upheld) and White Reality Check is "
+              "removed (R-KILL-2 upheld). The KC5 clause as ratified is "
+              "superseded by R-KILL-6, which ruled its method."),
+        basis=(
+               "Creation-loop ruling, ratified as part of the R-CL family "
+               "mapping (ledger addendum 98, 2026-08-27). Alias: R-EST-3v, which "
+               "remains valid wherever already cited - the mapping is FORWARD, "
+               "not a rewrite, because ledger addenda 94 and 95 are append-only "
+               "and carry the old id. The family exists because R-EST-3 already "
+               "named an in-force ruling on Markov state-count selection; a new "
+               "family was taken rather than widening the register pattern to "
+               "admit suffixed ids."),
+    ),
+    Ruling(
+        ruling_id="R-CL-24",
+        ratified_on="2026-08-27",
+        ratified_by="Hussain",
+        status=RulingStatus.IN_FORCE,
+        text_provenance="LEDGER_FORMULATION",
+        text=(
+              "Checklist enforcement: a strategy cannot leave a station until "
+              "every checklist field owned by that station is written - either "
+              "a concrete value with R1 provenance, or SPEC SILENT. The runner "
+              "refuses to advance on a blank, and a strategy carrying a silent "
+              "E field cannot reach status passed."),
+        basis=(
+               "Creation-loop ruling, ratified as part of the R-CL family "
+               "mapping (ledger addendum 98, 2026-08-27). Alias: R-EST-3w, which "
+               "remains valid wherever already cited - the mapping is FORWARD, "
+               "not a rewrite, because ledger addenda 94 and 95 are append-only "
+               "and carry the old id. The family exists because R-EST-3 already "
+               "named an in-force ruling on Markov state-count selection; a new "
+               "family was taken rather than widening the register pattern to "
+               "admit suffixed ids."),
+    ),
+    Ruling(
+        ruling_id="R-KILL-5",
+        ratified_on="2026-08-27",
+        ratified_by="Hussain",
+        # ~~IN_FORCE~~ -> **SUPERSEDED by R-CL-23, 2026-08-27.** Same decision,
+        # two ids. This entry was written in the morning, before the R-CL
+        # family existed, when the R1 resolution had no creation-loop home.
+        # Ledger addendum 98 assigns it R-CL-23.
+        #
+        # RETAINED IN FULL and never rewritten, on the posture R-KILL-2 already
+        # received from R-KILL-4: the earlier id stays followable, and a reader
+        # arriving here is sent forward rather than finding nothing.
+        status=RulingStatus.SUPERSEDED,
+        superseded_by="R-CL-23",
         # LEDGER_FORMULATION and not OPERATOR_VERBATIM, deliberately. The
         # ruling was given in the operator's own words and then ONE clause was
         # amended on proposal and accepted, so no single quotable original

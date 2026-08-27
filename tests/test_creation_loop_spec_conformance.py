@@ -199,20 +199,50 @@ def test_an_id_the_register_owns_is_flagged_where_the_spec_reuses_it():
     This does not demand a renumbering — that is a governance act, and two
     append-only addenda already cite the suffixed ids. It demands only that the
     collision be declared where the ids are used.
+
+    **RESOLVED PROPERLY 2026-08-27, and the test relaxes to match — deliberately
+    and in one direction only.** Hussain ratified a forward mapping (ledger
+    addendum 98): the chain takes its own family, `R-CL`, and the old ids remain
+    valid AS DECLARED ALIASES. So an id appearing in the form `R-CL-nn (alias
+    R-EST-3x)` is no longer an undeclared reuse — it is the ratified
+    relationship, stated at the point of use, which is exactly what this test
+    demanded. A bare reuse with no `alias` marker and no warning block still
+    fails.
     """
     from adaptive_apex.governance.ruling_register import RULINGS
 
     registered = {r.ruling_id for r in RULINGS}
     text = SPEC.read_text(encoding="utf-8")
-    listed = set(re.findall(r"\bR-[A-Z]{2,4}-\d+\b",
-                            text.split("rulings_in_chat_running_list:")[-1]))
-    collisions = listed & registered
-    if not collisions:
+    running = text.split("rulings_in_chat_running_list:")[-1]
+
+    # **ONLY THE SUBJECT OF AN ENTRY COUNTS, NOT EVERY MENTION.** An entry that
+    # CITES `R-KILL-3` is doing the right thing — the spec should name in-force
+    # rulings by their real ids, and a test that flagged citations would push
+    # the spec toward naming none. The defect is an id standing AS THE SUBJECT
+    # of a loop entry while the register owns it for something else, which is
+    # precisely what `R-EST-3: three approaches to regime use` was.
+    subjects = set(re.findall(r"^\s*-\s+\"?(R-[A-Z]{2,4}-\d+)\b", running, re.MULTILINE))
+
+    # A subject id is legitimate when the REGISTER'S OWN ENTRY for it is a
+    # creation-loop ruling — that is, the register and the spec agree on what
+    # the id names. The R-CL entries all carry that in their basis, written by
+    # the addendum-98 mapping. `R-EST-3`'s entry does not: it is the
+    # state-count diagnostic, and a spec entry claiming that id would be the
+    # exact defect this test was built for.
+    by_id = {r.ruling_id: r for r in RULINGS}
+    undeclared = {
+        rid for rid in subjects & registered
+        if "Creation-loop ruling" not in by_id[rid].basis
+        and not re.search(rf"alias {re.escape(rid)}\b", running)
+    }
+    if not undeclared:
         return
     assert "id_collision_warning" in text or "ID COLLISION" in text, (
-        f"the spec's running list reuses registered ruling ids {sorted(collisions)} "
-        "and carries no collision warning. The registered meaning binds; a "
-        "plan that reuses the id must say so where the id is used.")
+        f"the spec's running list reuses registered ruling ids {sorted(undeclared)} "
+        "without declaring them as aliases and without a collision warning. The "
+        "registered meaning binds; a plan that reuses an id must say so where "
+        "the id is used — either `R-CL-nn (alias R-OLD-n)` per ledger addendum "
+        "98, or an explicit warning block.")
 
 
 def test_the_spec_does_not_still_call_the_kill_criteria_unverified():

@@ -20937,3 +20937,85 @@ None consumed. Every step read or copied existing files; no strategy was run.
 Status: **M14 BLOCKED, unchanged** — coverage, ground truth, Sharia authority.
 **Creation-loop Phase 0 is COMPLETE.** Items A through D are closed, the suite
 is green, and Phase 1 — the six read-only measurements — is next.
+
+---
+
+## Addendum 98 — the creation-loop ruling chain takes its own family: R-EST-3x → R-CL-nn
+
+**Ratified by Hussain, 2026-08-27.**
+
+**Reason.** The id `R-EST-3` already names an in-force ruling — *"state count by
+diagnostic, not fiat"*, implemented in `research/regime_fit.py`, with R-EST-10
+and R-EST-11 ratified as two of its thresholds. The creation-loop chain
+therefore takes its own family, **R-CL**, one id per decision.
+
+**Old suffixed ids remain valid as ALIASES wherever already cited** — addenda
+94 and 95, and the spec's own comment blocks. This is a forward mapping, not a
+rewrite: those two addenda are append-only and cite the old ids, so nothing is
+edited backwards.
+
+**The register receives R-CL-01 … R-CL-24 as separate entries. No register
+pattern is widened** — the ids conform to `^R-[A-Z]{2,4}-\d+$` as written,
+which is why a new family was the right answer to a schema that correctly
+refused `R-EST-3a`.
+
+| Old id (alias) | New id | Decision |
+|---|---|---|
+| R-EST-3 | **R-CL-01** | Three approaches to regime use; comparison pre-registered; filtered labels only (loop parent) |
+| R-EST-3a | **R-CL-02** | Comparison table: deflated score, same sample/windows, ties → simplest, blend if no winner, locked before held-out |
+| R-EST-3b | **R-CL-03** | One verdict judge; arm-specific health checks disqualify, never rank |
+| R-EST-3c | **R-CL-04** | Doors collapsed into one Spawn with origin field; lab output is hypothesis; judged on lab-unseen data |
+| R-EST-3d | **R-CL-05** | Three tiers KK/KU/UU; sizer weights tier × regime weight; caps ruled later |
+| R-EST-3e | **R-CL-06** | Exit variants consumed as ensemble, never a pick |
+| R-EST-3f | **R-CL-07** | Arm labels: Meta-labelled unconditional signal / Regime-switching rule selection / Conditional forecast combination |
+| R-EST-3g | **R-CL-08** | Research-keyword (canonical) labels for every component; glossary normative |
+| R-EST-3h | **R-CL-09** | Arms collapsed into one nested test: position = signal × w(regime), flat w default |
+| R-EST-3i | **R-CL-10** | Checklist Section F (F17–F27) ratified; E10/E13 amended |
+| R-EST-3j | **R-CL-11** | Monte Carlo placed: Hansen SPA bootstrap null as placebo; trade-resampling drawdown as gate-1 door and at sizing |
+| R-EST-3k | **R-CL-12** | Five-dial stress-sensitivity break-point profile at gate 1 → F28; failures attributed to first dial crossed |
+| R-EST-3l | **R-CL-13** | Walk-forward predicted retention recorded at g3, compared to live; shortfall feeds g3 threshold and pilot sizing |
+| R-EST-3m | **R-CL-14** | Opening trial-budget split 50/35/15, re-ruled per phase from survival counts |
+| R-EST-3n | **R-CL-15** | Gate 1 doors: MinTRL, plateau, regime lag, drawdown envelope, cost speed limit (+ KC1–KC3 per R-CL-23) |
+| R-EST-3o | **R-CL-16** | Drawdown limit calculated: loss quantile + triple-penance time quantile, recomputed with running score; margin hard floor |
+| R-EST-3p | **R-CL-17** | Break-test 1 fixes: rolling held-out; re-rulings as trials; downside correlation; embargo; one estimator config counted; no-convention shapes re-route; held book = all passed; regime map in-sample only |
+| R-EST-3q | **R-CL-18** | Break-test 2 fixes: batched judging MinTRL-sized; conventions pre-cutoff; downside-ρ tail minimum with shrinkage; tier re-ruling shrunk; paper < live rates; extreme/clustering/g2 window pre-registered |
+| R-EST-3r | **R-CL-19** | Break-test 3 fixes: shadow status; closed-form vs bootstrap quantiles, worse wins; thresholds ruled before batch; estimator config per instrument class; low-N challenger note |
+| R-EST-3s | **R-CL-20** | Break-test 4 fixes: shadow trades count once; data-gate N in-sample only; retired returns only as new spawn; tier re-ruling by survival counts; live telemetry dependency; canonical labels |
+| R-EST-3t | **R-CL-21** | Futures eligible: fully funded, deliverable/council-listed compliant, authority confirms contract before real money; Mandate = no borrowed exposure; Sharia gate instrument-agnostic |
+| R-EST-3u | **R-CL-22** | Comprehension-check fixes: data gate estimates trades; pilot continue/kill only; known-knowns inventory node; edge-map vs detector fit; gate 1 one gate two outputs |
+| R-EST-3v | **R-CL-23** | R1: creation score = Deflated Sharpe Ratio on held-out returns vs clustered effective trials; KC1–KC3 gate-1 doors; KC4 = Hansen SPA door on same pool; PBO recorded; KC5 pre-registered criterion; KC1 never deflated; White removed |
+| R-EST-3w | **R-CL-24** | Checklist enforcement: station-owned fields must be written (value with provenance or SPEC SILENT) before advancing; silent E field bars status passed |
+
+R-CL-23 is the build-order R1 resolution; R-CL-24 is the station-gated
+checklist rule. Both ratified 2026-08-27.
+
+### Reconciliation with the entries written earlier today
+
+**R-CL-23 and R-KILL-5 are the same decision under two ids.** R-KILL-5 was
+registered this morning, before this mapping existed, when the R1 resolution
+had no loop-family home. The mapping assigns it R-CL-23.
+
+**R-KILL-5 is therefore marked SUPERSEDED by R-CL-23 and retained in full** —
+never deleted, on §15's posture and the same treatment R-KILL-2 received from
+R-KILL-4. One binding entry per decision; the earlier id stays followable.
+
+**R-KILL-6 and R-KILL-7 stay IN_FORCE and take no R-CL id.** They rule KC5's
+method and KC5's electorate input — kill-criteria questions that belong in the
+R-KILL family and are not creation-loop design decisions. The mapping does not
+assign them, correctly.
+
+### What this closes, and what it leaves
+
+**Closed:** the id collision recorded in addendum 96. The chain no longer
+shares a namespace with a ruling about Markov state counts, and the register
+can hold every entry without its pattern being widened — which is the outcome
+addendum 96 argued for and could not itself deliver, because renaming a
+ratified chain was not the build's call to make.
+
+**Left standing deliberately:** the aliases. `R-EST-3i` in the checklist's
+Section F, and the suffixed ids in addenda 94 and 95, are not edited. A forward
+mapping means the old citation still resolves; a rewrite would have meant
+touching append-only records.
+
+Status: **M14 BLOCKED, unchanged.** Creation-loop Phase 0 reopened briefly for
+this act, then closed again; Phase 1 follows.

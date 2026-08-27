@@ -1,15 +1,7 @@
-# AMOS — Strategy Creation Loop, spec v22 (2026-08-27) — final draft; comprehension-check fixes Q1/Q2/Q3/Q5/Q7 applied
-# Companion to amos_creation_loop_v22.svg. This file is the authoritative structure; the SVG is for humans.
+# AMOS — Strategy Creation Loop, spec v23 (2026-08-27) — build-order reconciliation applied; ruling family R-CL (see LEDGER_ADDENDUM_R-CL_mapping.md)
+# Canonical labels: amos_creation_loop_glossary.md (normative). Human chart: amos_creation_loop_v23.svg. Idea inventory: ARCHIVE_Strategy_Scorecard_v1.7_LLM_panel.xlsx (all 244 v1.7 rows, status failed: pre-loop).
+# Companion to amos_creation_loop_v23.svg. This file is the authoritative structure; the SVG is for humans.
 # Status: PLAN ONLY. No build authorised. Every "ruling" below is from the in-chat running list, batched for ledger addendum.
-#
-# 2026-08-27 — THIS FILE NOW PARSES. It did not before, and had not since v22:
-#   five values were bare scalars containing a colon-space, which YAML reads as
-#   a nested mapping. A file that calls itself "the authoritative structure"
-#   while being unreadable by any tool is authoritative only to humans, and the
-#   build has to consume it. The five are now folded block scalars (`>-`);
-#   NO WORDING WAS CHANGED, only the quoting. Guarded by
-#   tests/test_creation_loop_spec_conformance.py, which parses it and checks its
-#   family claims against the ratified checklist.
 # Evidence grades: A = peer-reviewed, replicated · B = practitioner-measured, self-published · E = pre-registered experiment, unproven · "" = design decision
 
 meta:
@@ -25,29 +17,22 @@ meta:
     - no rotation or reweighting on recent P&L
     - regime labels are real-time (filtered) only; smoothed labels void any result
     - forward feedback changes budgets, priors and the held book — never a stored recipe
-    - held-out window ROLLS FORWARD: once a window has judged a batch it becomes in-sample; the next unseen period is the new held-out (R-EST-3p, fix 1)
-    - judging is BATCHED: many strategies judged per held-out window, one roll per batch; window length sized by MinTRL; new held-out comes only from calendar time, never re-rolled backwards (R-EST-3q, 2nd-test fix 1)
+    - "CHECKLIST ENFORCEMENT (R-EST-3w): a strategy cannot leave a station until every checklist field owned by that station is written — a concrete value with R1 provenance, or `SPEC SILENT`. The runner refuses to advance on a blank. Ownership per station is in checklist_fields_by_station"
+    - "held-out window ROLLS FORWARD: once a window has judged a batch it becomes in-sample; the next unseen period is the new held-out (R-EST-3p, fix 1)"
+    - "judging is BATCHED: many strategies judged per held-out window, one roll per batch; window length sized by MinTRL; new held-out comes only from calendar time, never re-rolled backwards (R-EST-3q, 2nd-test fix 1)"
     - every phase-level re-ruling (budget split, convention, threshold) is logged as a trial in the KC4 pool (fix 1)
     - every threshold is ruled BEFORE the batch that uses it; a threshold set with a batch's results in view is itself an adaptive trial (3rd-test fix 3)
-    - embargo of one maximum holding period between any two adjacent windows: pilot / in-sample / out-of-sample / held-out (fix 3)
+    - "embargo of one maximum holding period between any two adjacent windows: pilot / in-sample / out-of-sample / held-out (fix 3)"
     - the regime map is fitted on in-sample only; held-out data never enters it (fix 7)
   unverified_in_code:
     - RegimeCall emits filtered vs smoothed probabilities
     - PredictionLedger suitability as shadow/running-score ledger
     - which volatility estimator is used and whether it consumes all four OHLC fields consistently
-    - >-
-      ~~definitions of KC2, KC3, KC5 (only KC1 = ratio needing benchmark, KC4 = deflation are known
-      here)~~ STRUCK 2026-08-27, verified against the code rather than assumed. All five are
-      defined in adaptive_apex/strategy_testing/kill_criteria.py, sourced to SS6: KC1_MULTIPLE =
-      1.25 (return-per-maxDD vs comparator), KC2_FLOOR = 0.50 (net total return vs comparator), KC3
-      removes the single largest drawdown-avoidance episode and re-tests. KC4's method is Hansen SPA
-      (R-KILL-1) at alpha = 0.05 (R-KILL-4). KC5's method is cross_asset_validation, ratified
-      R-KILL-6, with its electorate set from ASSET returns (R-KILL-7). Placement is R-KILL-5. Nothing
-      about the kill criteria is unverified in code any longer.
+    # STRUCK 2026-08-27 (build-order R3): KC1–KC5 live in strategy_testing/kill_criteria.py (§6). KC1 = return-per-maxDD ≥ 1.25× comparator (risk gate, R-KILL-3: NEVER deflated); KC2 = net total return ≥ 0.50× comparator; KC3 = remove single largest drawdown-avoidance episode and re-test; KC4 = luck criterion, method ruled as Hansen SPA (R-KILL-2); KC5 = pre-registered criterion, placement per the module, not this spec
   dependencies_on_deployment_spec:
     - live per-trade cost, execution delay and regime-lag telemetry from the venue adapter — required for failure attribution against F28 (4th-test item 5)
   deferred:
-    - capacity / market-impact model (gap 8): feasibility C covers cost per trade only; revisit when the capital envelope is large enough for size-dependent impact to matter
+    - "capacity / market-impact model (gap 8): feasibility C covers cost per trade only; revisit when the capital envelope is large enough for size-dependent impact to matter"
   unmeasured_numbers:
     - within-family correlation on our data (Carver's ~0.55 is his data)
     - minimum trade count for the pilot test, per family and bar size
@@ -58,8 +43,22 @@ meta:
     - forward-vs-backtest trade exchange rate for the running score
     - family cost ceilings (cost registry × family turnover, in SR units)
     - minimum tail count for downside correlation
-    - minimum forward count per tier before re-ruling
+    - "minimum forward count per tier before re-ruling (hence: number of phases before the first tier re-ruling — comprehension Q4)"
     - volatility percentiles defining 'extreme' for the challenger w
+
+checklist_fields_by_station:   # R-EST-3w — what each station must write before the strategy may advance
+  data_gate: "[A1–A4 mandate & instrument, B5–B8 data feasibility, D-level and reasoning, Feasibility 0a–8, check date]   # per instrument, inherited by every strategy on it"
+  regime_detect:    [F20.label_source_and_version, F20.filtered_confirmation]
+  edge_screen: "[shape, position, window, direction, tier candidate]   # into trial_registry, not the row yet"
+  trial_registry:   [F21.cluster_id (provisional), trial ids consumed so far]
+  edge_map:         [F20.regime_weight_values (recorded, not acted on), novelty score]
+  spawn: "[E9–E16 complete, E15a convention cited, F17 origin, F18 tier, F19 shape→family + map version + convention cutoff, F20 w(regime) form, timestamp]   # frozen here"
+  pilot_test:       [F22 pilot record: window, min trade count, regimes spanned, embargo, outcome]
+  spec_ensemble:    [E10 exit with volatility estimator and window named, variant set and averaged rule]
+  regime_weight_test: [controls used, w cases run, net-of-cost results per case]
+  judge:            [F23 judge record incl. held-out batch id, F21 final cluster id and effective N, F24 creation score, F28 five dials, G1–G5 verdicts]
+  scorecard:        [F25 running score initialised = F24, F26 status + reason, F27 duplicate-bet check]
+  rule: blank = refuse to advance; `SPEC SILENT` = allowed to advance but recorded as silent and cannot reach status passed while any E field is silent
 
 nodes:
   - id: data_gate
@@ -69,7 +68,7 @@ nodes:
       - completeness: history length, gaps, all four OHLC fields on one price basis
       - point_in_time: no look-ahead, no survivor-only universes
       - single_bar_size per strategy (no _d + _4h mixing; ref R-BV-1)
-      - N per regime cell: IN-SAMPLE bars per regime label (current held-out excluded), and an ESTIMATED trade count = bars × family a-priori turnover (no rule is bound yet at this station); the exact completed-trade count is verified later by pilot_test. Cell marked "cannot test" if either falls short (4th-test fix 2; comprehension Q1)
+      - "N per regime cell: IN-SAMPLE bars per regime label (current held-out excluded), and an ESTIMATED trade count = bars × family a-priori turnover (no rule is bound yet at this station); the exact completed-trade count is verified later by pilot_test. Cell marked \"cannot test\" if either falls short (4th-test fix 2; comprehension Q1)"
       - tradeable: instrument on feasibility/eligibility lists (futures eligible under R-EST-3t conditions; code exclusion pending a separate act)
     output: per-instrument ready / not-ready with reason and shortfall ("short by N trades in regime X")
 
@@ -104,11 +103,8 @@ nodes:
   - id: known_knowns_inventory
     label: Published-effect inventory (known-knowns queue)
     grade: A
-    rule: >-
-      a maintained list of published, replicated effects with citations (trend, carry, value, low-
-      vol, seasonality, short-term reversal, volatility risk premium, breakout); feeds edge_screen's
-      known-known tier. The archived 244 v1.7 rows are an IDEA inventory, not a queue: they re-enter
-      only as new spawns citing their v1.7 id (R-EST-3s; comprehension Q3)
+    idea_inventory_file: ARCHIVE_Strategy_Scorecard_v1.7_LLM_panel.xlsx (sheet 'v1.7 scorecard — all 244 rows')
+    rule: "a maintained list of published, replicated effects with citations (trend, carry, value, low-vol, seasonality, short-term reversal, volatility risk premium, breakout); feeds edge_screen's known-known tier. The archived 244 v1.7 rows are an IDEA inventory, not a queue: they re-enter only as new spawns citing their v1.7 id (R-EST-3s; comprehension Q3)"
 
   - id: tier_budget
     label: Research budget allocation by prior strength
@@ -122,6 +118,7 @@ nodes:
     label: Multiple-testing trial registry (Edge lab)
     grade: A
     rule: every episode written as one trial; regime label joined to episode here; cluster id assigned
+    effective_N_existing: three ICC design-effect implementations already exist (scenarios/gate_scorer.py:170, scenarios/gate_review.py:111, alpha/breadth_thrust_sizing.py:96); the clustering module must read all three and state in its docstring what it does that they do not — no fourth copy
     effective_N: computed by ONE pre-registered clustering method (ONC by default; hierarchical as fallback, choice logged) on LOWER-TAIL correlation, not by raw count; one family ≈ one cluster (2nd-test fix 6)
     keywords: [multiple hypothesis testing, FWER, FDR, probability of backtest overfitting, optimal number of clusters]
 
@@ -137,33 +134,23 @@ nodes:
   - id: family_conventions
     label: Strategy-class conventions (pre-cutoff validation)
     grade: E
-    rule: >-
-      per family (E15a's ELEVEN — corrected 2026-08-27, see below): fixed entry, hold, exit,
-      candidate + small variant set; exits in volatility units
+    rule: "per family (E15a's ELEVEN — ten price-series families + the event family added by ledger addendum 84, 2026-08-26, for strategies that trade around dated events): fixed entry, hold, exit, candidate + small variant set; exits in volatility units"
     family_count: 11
     family_count_note: >-
-      Corrected from ten 2026-08-27. `event` was ratified as the eleventh on 2026-08-26 (ledger
-      addendum 84, "E15a eleventh family, event") because the other ten all read a CONTINUOUS PRICE
-      SERIES and derive a position per bar, while dated-event strategies have no per-bar signal at
-      all. Wedging index-add front-running into `breakout` is what produced the 74-collapse. THE
-      COUNT IS AUTHORITATIVE IN Strategy-Intake-Feasibility-Checklist.md's family section AND
-      NOWHERE ELSE — this key carries the number only so that a change to it is visible here.
+      Authoritative in Strategy-Intake-Feasibility-Checklist.md's family section and NOWHERE ELSE;
+      this key carries the number only so a change to it is visible here. Guarded by
+      tests/test_creation_loop_spec_conformance.py, which asserts the checklist as the authority
+      rather than mere equality.
     no_convention_families: [threshold_macro]
     no_convention_note: >-
-      Spawn returns SPEC SILENT for these shapes; the exploration budget share that lands on them
-      re-routes automatically to the other tiers/families and is reported per phase, until a
-      convention is authored by ruling (fix 5). `ratio` was REMOVED from this list 2026-08-27 — its
-      convention was ruled 2026-08-26 (ledger addendum 83) as a log ratio z-scored on a strictly
+      Spawn returns SPEC SILENT for these shapes and their exploration budget share re-routes to
+      the other tiers/families, reported per phase, until a convention is authored by ruling (fix
+      5). `ratio` was REMOVED from this list 2026-08-27: its convention was ruled 2026-08-26
+      (ledger addendum 83, "E15a `ratio` convention") as a log ratio z-scored on a strictly
       trailing window, entry at 2.0 sd, sweep 1.5/2.0/2.5 over 126/252/504 bars, sourced to Gatev,
-      Goetzmann & Rouwenhorst (2006). It is no longer SPEC SILENT and its budget share no longer
-      re-routes.
-    event_family_is_grade_E: >-
-      the `event` convention cites Shleifer (1986), and the effect has since been measured to zero —
-      Greenwood & Sammon, "The Disappearing Index Effect", Journal of Finance (2025): S&P addition
-      abnormal return 7.4% (1990s) -> 5.2% (2000s) -> 0.8% (last decade, indistinguishable from
-      zero); deletions -16.6% -> -0.6%. Consistent with the estate's own S210 death at KC4
-      (p=0.1453). The null is the EXPECTED result for this family; a pass would be the surprising
-      one.
+      Goetzmann & Rouwenhorst (2006). It is no longer SPEC SILENT and its budget no longer
+      re-routes. `event` DOES carry a convention (candidate kind=add, offset=-5, hold=10; sweep 2
+      x 3 x 3) and has never belonged on this list.
     fit: pooled across instruments (Carver) — EXPERIMENT E1 with kill criterion; Davey's per-market view is the counter-hypothesis
     validate: on data BEFORE a recorded cutoff (never on future held-outs); re-validation uses only data after the convention's last use; cutoff recorded in F19 (2nd-test fix 2)
     forward_feedback: running scores grouped by family; whole-family fade → re-validate convention
@@ -172,7 +159,7 @@ nodes:
   - id: spawn
     label: Pre-registered strategy specification
     grade: ""
-    rule: shape → family via pre-registered shape→family map (mechanism decides, never score, never regime)
+    rule: shape → family via pre-registered shape→family map with ELEVEN slots incl. event (mechanism decides, never score, never regime); wedging event-driven shapes into breakout is the documented cause of the 74-collapse (addendum 84)
     binds: family convention + instrument + bar size + regime weights (recorded, not acted on here)
     stamps: origin (mechanism-cited | lab-found), tier (KK|KU|UU), timestamp; one KC4 trial entry
     frozen: yes — no parameter changes after spawn
@@ -208,7 +195,7 @@ nodes:
     counts_as: ONE trial in KC4 (nested), not three
     controls:
       null_benchmark: buy-and-hold of same instrument / basket
-      placebo_null: stationary block-bootstrap of the benchmark/return series (White Reality Check / Hansen SPA), dependence preserved   # grade A
+      placebo_null: stationary block-bootstrap, Hansen SPA (R-KILL-2 ruled Hansen over White — White's lets hopeless candidates drag the null; Benjamini-Hochberg rejected as wrong shape). White DELETED from this spec.   # grade A
       placebo_strategies: rejected candidates (control_flag) run unlabelled — secondary check only; biased because rejected on the same data (gap 9)
       not_primary: iid bar-shuffle permutation (Masters) — destroys serial structure; optional supplementary at g1
     precondition: regime label has passed the real-time lag test
@@ -221,7 +208,7 @@ nodes:
     gates:
       - g1_outputs_note: gate 1 is ONE gate with TWO outputs — five pass/fail doors (below) and the five-dial stress-sensitivity break-point profile (annotation, F28). Listed separately for readability only (comprehension Q7)
       - g1_breakpoint_profile:
-          label: Stress-sensitivity break-point profile (output 2 of gate 1)
+          label: "Stress-sensitivity break-point profile (output 2 of gate 1)"
           purpose: record how far each dial turns before the deflated score reaches zero; written to scorecard F28
           dials:
             cost: slippage+fees per trade at which score = 0 (bps)
@@ -231,15 +218,16 @@ nodes:
             bad_luck: 95th / 99th percentile drawdown from trade-order resampling
           note: g1 still returns pass/fail only; the five numbers are annotations, not scores
       - g1:
-          name: Robustness health gate (five doors, pass/fail only; values written to F28)   # R-EST-3n
+          name: Robustness health gate (eight doors, pass/fail only; values written to F28)   # R-EST-3n + build-order R3
           doors:
             - sample_sufficiency: observed returns >= Minimum Track Record Length (Bailey & López de Prado 2012; skew/kurtosis-adjusted, 95%)   # A
             - parameter_plateau: pre-registered candidate sits on a plateau; fail if score turns negative one step away in any parameter   # A/B
             - regime_lag: measured filtered-label lag < median holding period   # design
             - drawdown_envelope: 95th-pct drawdown from trade-order resampling <= drawdown limit (see drawdown_limit)   # B
-            - cost_speed_limit: >-
-                expected cost in Sharpe units <= family cost ceiling (Carver: ~1/3 of pre-cost SR;
-                his speed limit 0.13 SR/yr)
+            - cost_speed_limit: "expected cost in Sharpe units <= family cost ceiling (Carver: ~1/3 of pre-cost SR; his speed limit 0.13 SR/yr)   # B"
+            - kc1_risk_gate: return-per-maxDD >= 1.25× comparator (kill_criteria.py; R-KILL-3 — a door, never deflated)   # build-order R3
+            - kc2_return_floor: net total return >= 0.50× comparator (kill_criteria.py)
+            - kc3_fragility: remove the single largest drawdown-avoidance episode and re-test; fail if the verdict flips (kill_criteria.py)
           drawdown_limit:   # Drawdown stop-out quantile (triple penance) — R-EST-3o — calculated, never chosen
             loss_quantile: strategy's own maximum-loss quantile at 95%, from mean, volatility AND serial correlation (Bailey & López de Prado stop-out framework)
             time_quantile: triple-penance rule — time under water > 3x the time to accumulate the quantile loss at 95% => falsified, not unlucky
@@ -247,7 +235,20 @@ nodes:
             hard_floor: broker margin / ruin level (a fact, not a rule)
             note: the 95% confidence is the same level used for MinTRL and PSR; nothing new is chosen
             tail_safety: every closed-form quantile (MinTRL, PSR, loss and time quantiles) is cross-checked against a block-bootstrap quantile from the strategy's own trades; the WORSE of the two is used (3rd-test fix 2)
-      - g2: {name: Deflated Sharpe ratio (KC1 deflated per KC4), type: score, scores: true, effective_N: clustered, hurdle_UU: t>3 class}
+      - g2:
+          name: Deflated Sharpe ratio with clustered effective trials
+          # ~~"Deflated Sharpe ratio (KC1 deflated per KC4)"~~ CORRECTED 2026-08-27.
+          # R-KILL-3 forbids that reading in terms: "KC1 IS NOT DEFLATED. It
+          # remains a RISK GATE, measured in return-per-maxDD." R-CL-23 resolves
+          # it by separating the roles - the score is a Sharpe statistic with a
+          # stable sampling distribution, and KC1 stays a gate-1 door.
+          statistic: Deflated Sharpe Ratio of the per-period return series on the held-out window
+          deflated_against: clustered effective trial count from the trial registry
+          recorded_alongside: haircut Sharpe
+          type: score
+          scores: true
+          hurdle_UU: t>3 class
+          ruling: R-CL-23 (alias R-EST-3v); KC1 never deflated per R-KILL-3
       - g3: {name: Walk-forward efficiency (predicted vs realised retention), type: pass_fail, scores: false, grade: E, threshold: unmeasured (heuristic 0.5–0.6), IS_window: 4–6× OOS, records: predicted_retention = OOS/IS ratio, compared later to live_retention}
       - g4: {name: Marginal diversification test (downside correlation), type: pass_fail, scores: false, correlation_measure: lower-tail (downside / exceedance) correlation, not average (fix 2); requires a minimum tail count (unmeasured, ruling) — below it, shrink toward full-sample correlation and flag the row (2nd-test fix 3), compared_against: held book = ALL passed strategies weighted by running score, not only currently-performing ones (fix 6)}
       - g5: {name: Alpha decay watch, type: annotate, scores: false, action: record historical fade rate for this edge class → decay monitor; NO haircut; strategy runs at full weight until live numbers slip}
@@ -322,53 +323,52 @@ edges:
   - [forward_results, data_gate, "cost/feasibility grade update for instrument", feedback]
 
 rulings_in_chat_running_list:
-  # **ID COLLISION, FOUND 2026-08-27. READ THIS BEFORE CITING ANY ID BELOW.**
-  #
-  # `R-EST-3` is ALREADY a ratified, in-force, code-implemented ruling with a
-  # DIFFERENT subject: "state count by diagnostic, not fiat" — the four-conjunct
-  # rule for choosing between two- and three-state Markov specifications,
-  # ratified 2026-08-14, registered in governance/ruling_register.py, and
-  # implemented in research/regime_fit.py. R-EST-10 and R-EST-11 are ratified as
-  # ITS conjunct-3 and conjunct-4 thresholds.
-  #
-  # The chain below reuses that id for "three approaches to regime use" and
-  # builds 21 amendments on it (3a-3u). **The registered meaning is the binding
-  # one.** Measured before this note was written: every citation of R-EST-3 in
-  # code resolves to the state-count ruling, so nothing executable depends on
-  # the meaning below and the collision is confined to this PLAN-ONLY file.
-  #
-  # NOT RENUMBERED HERE. Renaming a ratified chain is a governance act, and
-  # ledger addenda 94 and 95 — append-only — already cite the suffixed ids, so
-  # any renumbering must be a forward mapping rather than a rewrite. A ruling is
-  # owed on whether this chain takes a new family id.
-  - id_collision_warning: see the comment block above; R-EST-3 below is NOT the registered R-EST-3
-  - R-EST-3:  three approaches to regime use (originally arms A/B/C); comparison pre-registered; B/C filtered labels only
-  - R-EST-3a: comparison table — deflated KC1, same sample/windows, ties → default, blend if none dominant, locked before held-out
-  - R-EST-3b: one verdict judge; arm-specific health checks disqualify, never rank
-  - R-EST-3c: two doors collapsed into one Spawn with origin field; lab output is hypothesis only; strategies judged on lab-unseen data
-  - R-EST-3d: three tiers (KK/KU/UU) with sizer weights from tier + regime weight; rule pre-registered; caps later
-  - R-EST-3e: exit sweep at detection consumed as ensemble, never a pick
-  - R-EST-3f: arm labels = Meta-labelled unconditional signal / Regime-switching rule selection / Conditional forecast combination
-  - R-EST-3g: research-keyword labels for all boxes (applied v10)
-  - R-EST-3h: >-
-      arms collapsed into one nested test: position = signal × w(regime)
-  - R-EST-3i: Section F (F17–F26, F27) ratified; E10/E13 amended
-  - R-EST-3j: Monte Carlo placed — stationary-bootstrap null as placebo beside regime-weight test; trade-resampling drawdown as g1 door and at sizing; bar-permutation optional
-  - R-EST-3k: five-dial break-point profile at g1, recorded as F28; decay monitor attributes failures to the first dial crossed and routes the lesson
-  - R-EST-3l: walk-forward predicted retention recorded at g3 and compared to live retention; shortfall feeds g3 threshold and pilot-test sizing per family
-  - R-EST-3m: opening trial-budget split 50/35/15 (KK/KU/UU), re-ruled each phase from realised survival per tier
-  - R-EST-3n: gate 1 = five doors (MinTRL, plateau, regime lag, drawdown envelope, cost speed limit); pass/fail; values to F28
-  - R-EST-3o: drawdown limit calculated from the strategy's own loss quantile + triple-penance time quantile, recomputed with running score; margin is hard floor
-  - R-EST-3p: break-test fixes 1–7 applied (rolling held-out; re-rulings logged as trials; downside correlation for g4 and clusters; embargo between windows; one estimator config counted; no-convention shapes re-route budget; held book = all passed; regime map in-sample only); gap 8 deferred
-  - R-EST-3q: 2nd break-test fixes — batched judging with MinTRL-sized rolling held-out; conventions validated pre-cutoff; downside-ρ minimum tail count with shrinkage; tier re-ruling shrunk to prior with minimum count; paper < live exchange rates; 'extreme', clustering method and g2 window pre-registered
-  - R-EST-3r: 3rd break-test — `shadow` status (paper from spawn, no capital, no learning weight, judged next batch); closed-form quantiles cross-checked vs block-bootstrap, worse wins; thresholds ruled before the batch that uses them; estimator config per instrument class, each counted; low-N challenger note
-  - R-EST-3s: 4th break-test — shadow trades in the held-out count once; data-gate N is in-sample only; retired strategies return only as new spawns; tier re-ruling uses survival counts not P&L; live telemetry recorded as a deployment-spec dependency; canonical labels adopted per glossary
-  - R-EST-3t: futures eligible for the Apex model — fully funded (no borrowed exposure), deliverable or council-listed compliant on halal underlying, authority confirms contract before real money; Mandate 'no leverage' = no borrowed exposure; Sharia gate instrument-agnostic; PROHIBITED_INSTRUMENT_TYPES code change is a separate act
-  - R-EST-3u: comprehension-check fixes — data gate estimates trades from bars × turnover; pilot permits no parameter change (continue/kill only); known-knowns inventory added as a node; edge map fit vs detector fit distinguished; gate 1 flattened as one gate with two outputs; grade-E/feedback design property stated
-  - pending (code pack first): KC2/3/5 placement; g3 threshold (after forward data); g4 correlation line (measure within-family ρ); family cost ceilings (cost registry × turnover)
+  - R-CL-01 (alias R-EST-3):  three approaches to regime use (originally arms A/B/C); comparison pre-registered; B/C filtered labels only
+  - R-CL-02 (alias R-EST-3a): comparison table — deflated KC1, same sample/windows, ties → default, blend if none dominant, locked before held-out
+  - R-CL-03 (alias R-EST-3b): one verdict judge; arm-specific health checks disqualify, never rank
+  - R-CL-04 (alias R-EST-3c): two doors collapsed into one Spawn with origin field; lab output is hypothesis only; strategies judged on lab-unseen data
+  - R-CL-05 (alias R-EST-3d): three tiers (KK/KU/UU) with sizer weights from tier + regime weight; rule pre-registered; caps later
+  - R-CL-06 (alias R-EST-3e): exit sweep at detection consumed as ensemble, never a pick
+  - R-CL-07 (alias R-EST-3f): arm labels = Meta-labelled unconditional signal / Regime-switching rule selection / Conditional forecast combination
+  - R-CL-08 (alias R-EST-3g): research-keyword labels for all boxes (applied v10)
+  - R-CL-09 (alias R-EST-3h): "arms collapsed into one nested test: position = signal × w(regime)"
+  - R-CL-10 (alias R-EST-3i): Section F (F17–F26, F27) ratified; E10/E13 amended
+  - R-CL-11 (alias R-EST-3j): Monte Carlo placed — stationary-bootstrap null as placebo beside regime-weight test; trade-resampling drawdown as g1 door and at sizing; bar-permutation optional
+  - R-CL-12 (alias R-EST-3k): five-dial break-point profile at g1, recorded as F28; decay monitor attributes failures to the first dial crossed and routes the lesson
+  - R-CL-13 (alias R-EST-3l): walk-forward predicted retention recorded at g3 and compared to live retention; shortfall feeds g3 threshold and pilot-test sizing per family
+  - R-CL-14 (alias R-EST-3m): opening trial-budget split 50/35/15 (KK/KU/UU), re-ruled each phase from realised survival per tier
+  - "R-CL-15 (alias R-EST-3n): gate 1 doors = MinTRL, plateau, regime lag, drawdown envelope, cost speed limit; pass/fail; values to F28. R-CL-23 ADDS KC1, KC2 and KC3, so the gate now has EIGHT doors - the `five` in the original wording is superseded, and the judge node above lists all eight"
+  - R-CL-16 (alias R-EST-3o): drawdown limit calculated from the strategy's own loss quantile + triple-penance time quantile, recomputed with running score; margin is hard floor
+  - R-CL-17 (alias R-EST-3p): break-test fixes 1–7 applied (rolling held-out; re-rulings logged as trials; downside correlation for g4 and clusters; embargo between windows; one estimator config counted; no-convention shapes re-route budget; held book = all passed; regime map in-sample only); gap 8 deferred
+  - R-CL-18 (alias R-EST-3q): 2nd break-test fixes — batched judging with MinTRL-sized rolling held-out; conventions validated pre-cutoff; downside-ρ minimum tail count with shrinkage; tier re-ruling shrunk to prior with minimum count; paper < live exchange rates; 'extreme', clustering method and g2 window pre-registered
+  - R-CL-19 (alias R-EST-3r): 3rd break-test — `shadow` status (paper from spawn, no capital, no learning weight, judged next batch); closed-form quantiles cross-checked vs block-bootstrap, worse wins; thresholds ruled before the batch that uses them; estimator config per instrument class, each counted; low-N challenger note
+  - R-CL-20 (alias R-EST-3s): 4th break-test — shadow trades in the held-out count once; data-gate N is in-sample only; retired strategies return only as new spawns; tier re-ruling uses survival counts not P&L; live telemetry recorded as a deployment-spec dependency; canonical labels adopted per glossary
+  - R-CL-21 (alias R-EST-3t): futures eligible for the Apex model — fully funded (no borrowed exposure), deliverable or council-listed compliant on halal underlying, authority confirms contract before real money; Mandate 'no leverage' = no borrowed exposure; Sharia gate instrument-agnostic; PROHIBITED_INSTRUMENT_TYPES code change is a separate act
+  - R-CL-22 (alias R-EST-3u): comprehension-check fixes — data gate estimates trades from bars × turnover; pilot permits no parameter change (continue/kill only); known-knowns inventory added as a node; edge map fit vs detector fit distinguished; gate 1 flattened as one gate with two outputs; grade-E/feedback design property stated
+  - R-CL-24 (alias R-EST-3w): checklist enforcement — a strategy cannot leave a station until that station's checklist fields are written (value with provenance, or SPEC SILENT); blanks block; a silent E field blocks status passed
+  - >-
+      R-CL-23 (alias R-EST-3v): creation score = Deflated Sharpe Ratio of the per-period return
+      series on the held-out window, deflated against the clustered effective trial count; haircut
+      Sharpe recorded alongside. KC1, KC2, KC3 are gate-1 doors. KC4 = Hansen SPA at alpha 0.05
+      (R-KILL-4) on the registered pool, a door. PBO recorded, not gated. KC1 NEVER deflated
+      (R-KILL-3). White removed (R-KILL-2). The KC5 clause is superseded by R-KILL-6.
+  # ~~PENDING RULING R1~~ RESOLVED 2026-08-27 as R-CL-23 above (ledger addendum 94).
+  # ~~PENDING RULING R4~~ RESOLVED 2026-08-27, but NOT as stated: R-EST-3a..3u could not be
+  #   registered, because RULING_ID is ^R-[A-Z]{2,4}-\d+$ and refuses a suffixed id. All 21
+  #   attached to one parent, so they were an amendment chain rather than 21 rulings. The answer
+  #   was a NEW FAMILY, not a widened pattern - see ledger addendum 98. R-CL-01..24 are registered.
+  # ~~PENDING RULING R5~~ RESOLVED 2026-08-27, and earlier than Phase 5: the 28 tests were
+  #   REPOINTED at ARCHIVE_Strategy_Scorecard_v1.7_LLM_panel.xlsx rather than retired, because the
+  #   data had not been deleted. None was retired. Suite green. Ledger addendum 97.
+  - "pending (code pack first): KC2/3/5 placement; g3 threshold (after forward data); g4 correlation line (measure within-family ρ); family cost ceilings (cost registry × turnover)"
 
-build_order_when_authorised:
-  - 0 read-only: RegimeCall filtered vs smoothed; PredictionLedger fitness; volatility estimator in use; per-family turnover (→ minimum completed-trade count) and cost registry × turnover (→ family cost ceilings) — both required before batch 1 can be judged (comprehension Q6)
+calibration_run_before_spawner:
+  what: run the full judge over the 136 strategies already measured (each carries code_hash, data_snapshot_hash, cost_model_version, benchmark_version, window bounds)
+  status_rule: CALIBRATION, not a batch — survivors become re-spawn candidates under new ids (R-EST-3s); none receives status passed from this run
+  yields: judge validated on known outcomes; first honest survival rate; the deflation hurdle the loop actually faces
+
+build_order_when_authorised:   # superseded in detail by the Phase 0–6 plan (Creation_Loop_Build_Order, 2026-08-27); kept for lineage
+  - "0 read-only: RegimeCall filtered vs smoothed; PredictionLedger fitness; volatility estimator in use; per-family turnover (→ minimum completed-trade count) and cost registry × turnover (→ family cost ceilings) — both required before batch 1 can be judged (comprehension Q6)"
   - 1 E1-3 builder independence → multi-instrument universe (existing critical path)
   - 2 data_gate (incl. N per regime cell and shortfall report)
   - 3 trial_registry write + cluster id + effective-N
