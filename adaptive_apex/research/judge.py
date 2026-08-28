@@ -1,0 +1,239 @@
+"""The judge — five gates in fixed order, one score, one verdict.
+
+**THE GAP, NAMED BEFORE THE BUILD (R3).** Every gate now exists as a module —
+g1 `robustness_gate.assemble`, g2 `creation_score.compute`, g3's inputs from
+`walk_forward.plan`, g4's estimator from `tail_correlation` — and nothing ran
+them IN ORDER with ONE verdict. R-CL-03 rules exactly that shape: *"one
+verdict judge; arm-specific health checks disqualify, never rank."* A caller
+free to run g2 before g1, or to skip g4 when the book is empty, is a caller
+choosing its own gate order per strategy, which is a researcher degree of
+freedom wearing a workflow's clothes.
+
+THE GATES, AND WHO OWNS WHAT
+=============================
+* **g1** — `robustness_gate.GateVerdict`, supplied. Its three-state verdict is
+  respected: FAILED disqualifies, CANNOT_EVALUATE leaves the judgement
+  CANNOT_EVALUATE (never silently passed), only PASSED proceeds.
+* **g2** — `creation_score.CreationScore`, supplied. **The only gate that
+  scores.** Its DSR is the creation score, frozen by the caller that records
+  it.
+* **g3** — computed here: predicted retention = OOS score / IS score over a
+  supplied fold evaluation. **`threshold: unruled`** — the spec's own state
+  for it (heuristic 0.5-0.6, unmeasured, awaiting forward data per R-CL-13).
+  The ratio is RECORDED and the gate does not fail on it, because failing on
+  an unruled threshold would be ruling it here, and a threshold set by a
+  build is the thing R3 forbids. The gate CAN fail on an unmeasurable ratio —
+  an IS score of zero has no retention to predict.
+* **g4** — computed here: mean LOWER-TAIL correlation of the candidate's
+  held-out returns to each held-book member, weighted by running score
+  (R-CL-17: *"held book = ALL passed strategies weighted by running score"*).
+  **`line: unruled`** — same posture as g3, recorded not gated, because the
+  correlation line needs within-family rho measured on our data first
+  (unmeasured_numbers, and the pending item in the spec's own list).
+* **g5** — annotates. The historical fade rate for the edge class rides
+  through untouched; NO haircut is applied (the spec: *"strategy runs at full
+  weight until live numbers slip"*).
+
+**AN EMPTY HELD BOOK IS A RECORDED TRIVIALITY, NOT A RESULT.** On a cold start
+g4 has nothing to correlate against; the spec's build order says record that
+rather than treat it as diversification evidence. `g4.trivially_passed` is
+True in exactly that case and the note says why.
+
+WHY g3 AND g4 RECORD RATHER THAN GATE, IN ONE LINE
+===================================================
+Their thresholds are unruled; a judge that failed strategies on thresholds
+nobody ruled would be making governance decisions per candidate, silently.
+The judgement they feed is therefore: g1 disqualifies, g2 scores, g3/g4
+record their numbers with `unruled` stamped on them, g5 annotates — which is
+the spec's own `composite_weights: none` row rendered as control flow.
+
+DETERMINISM
+===========
+Pure assembly and arithmetic over supplied values. No clock, no randomness,
+no I/O, no trials consumed.
+"""
+
+from __future__ import annotations
+
+from dataclasses import dataclass
+from typing import Optional, Sequence
+
+from adaptive_apex.research.creation_score import CreationScore
+from adaptive_apex.research.robustness_gate import DoorState, GateVerdict
+from adaptive_apex.research.tail_correlation import tail_correlations
+
+
+class JudgeMisuse(Exception):
+    """The judge was asked to rule on something it cannot see honestly."""
+
+
+@dataclass(frozen=True)
+class G3Record:
+    """Walk-forward efficiency: recorded, threshold unruled."""
+
+    predicted_retention: Optional[float]
+    in_sample_score: float
+    out_of_sample_score: float
+    threshold: str = "unruled"
+    #: Set where the ratio itself is unmeasurable.
+    reason: str = ""
+
+
+@dataclass(frozen=True)
+class G4Record:
+    """Downside correlation to the held book: recorded, line unruled."""
+
+    correlation_to_book: Optional[float]
+    book_size: int
+    #: True where the book was empty — a cold-start triviality, recorded as
+    #: such rather than read as diversification evidence.
+    trivially_passed: bool
+    line: str = "unruled"
+    #: Pairs whose tail estimate was shrunk toward full-sample — the
+    #: bias-toward-passing flag from tail_correlation, surfaced not buried.
+    shrunk_pairs: int = 0
+    reason: str = ""
+
+
+@dataclass(frozen=True)
+class G5Annotation:
+    """Alpha decay watch. No haircut — annotation only."""
+
+    edge_class: str
+    historical_fade_rate: Optional[float]
+    note: str = ("no haircut applied; the strategy runs at full weight until "
+                 "live numbers slip")
+
+
+@dataclass(frozen=True)
+class Judgement:
+    """One verdict, per R-CL-03. Only g2 scores; nothing here is a composite.
+
+    Like `GateVerdict`, this exposes no boolean shortcut: `state` is one of
+    PASSED / FAILED / CANNOT_EVALUATE and must be read as such.
+    """
+
+    state: DoorState
+    g1: GateVerdict
+    g2: Optional[CreationScore]
+    g3: Optional[G3Record]
+    g4: Optional[G4Record]
+    g5: Optional[G5Annotation]
+    #: Which gate decided the verdict, for the scorecard's "failed: G<n>".
+    decided_by: str
+    reason: str
+
+
+def g3_predicted_retention(*, in_sample_score: float,
+                           out_of_sample_score: float) -> G3Record:
+    """OOS/IS — how much of the in-sample edge the walk-forward retained.
+
+    Scores arrive from the caller's evaluation over `walk_forward.plan`'s
+    folds; this module does not choose the fold count or the embargo, which
+    R-CL-18 pre-registers elsewhere.
+    """
+    if in_sample_score <= 0:
+        return G3Record(predicted_retention=None,
+                        in_sample_score=in_sample_score,
+                        out_of_sample_score=out_of_sample_score,
+                        reason=("in-sample score is not positive: there is no "
+                                "edge to retain, so retention is undefined "
+                                "rather than zero"))
+    return G3Record(
+        predicted_retention=out_of_sample_score / in_sample_score,
+        in_sample_score=in_sample_score,
+        out_of_sample_score=out_of_sample_score)
+
+
+def g4_correlation_to_book(candidate_returns: dict, *,
+                           held_book: Sequence[tuple]) -> G4Record:
+    """Mean lower-tail correlation to the held book, running-score weighted.
+
+    `candidate_returns` maps date -> return. `held_book` is a sequence of
+    (name, returns_mapping, running_score) for EVERY passed strategy —
+    R-CL-17's fix 6: all passed, weighted by running score, not only the
+    currently-performing ones.
+    """
+    if not held_book:
+        return G4Record(
+            correlation_to_book=None, book_size=0, trivially_passed=True,
+            reason=("held book is empty (cold start): nothing to correlate "
+                    "against. Recorded as a triviality, not as evidence of "
+                    "diversification."))
+    weights = [w for _, _, w in held_book]
+    if any(w < 0 for w in weights):
+        raise JudgeMisuse("a negative running score is not a weight")
+    if sum(weights) == 0:
+        raise JudgeMisuse(
+            "every held-book weight is zero — a book nobody scores cannot "
+            "anchor a correlation, and equal-weighting it here would invent "
+            "a weighting nobody ruled")
+
+    total_w = 0.0
+    acc = 0.0
+    shrunk = 0
+    measured = 0
+    for name, returns, weight in held_book:
+        pairs = tail_correlations({"candidate": dict(candidate_returns),
+                                   name: dict(returns)})
+        if not pairs:
+            continue
+        (pair,) = pairs
+        acc += weight * pair.correlation
+        total_w += weight
+        measured += 1
+        if pair.shrunk_toward_full_sample:
+            shrunk += 1
+    if measured == 0:
+        return G4Record(
+            correlation_to_book=None, book_size=len(held_book),
+            trivially_passed=False,
+            reason=("no member of the held book shared enough dated "
+                    "observations with the candidate to measure a tail "
+                    "correlation — unmeasured, which is not zero"))
+    return G4Record(
+        correlation_to_book=acc / total_w, book_size=len(held_book),
+        trivially_passed=False, shrunk_pairs=shrunk)
+
+
+def judge(*, g1: GateVerdict,
+          g2: Optional[CreationScore],
+          g3: Optional[G3Record],
+          g4: Optional[G4Record],
+          g5: Optional[G5Annotation]) -> Judgement:
+    """Five gates in fixed order. g1 disqualifies; g2 scores; g3/g4 record;
+    g5 annotates. The order is the ruling's, not the caller's.
+    """
+    # Gate 1 first, always. A failed g1 short-circuits: the spec's health
+    # checks "disqualify, never rank", and scoring a disqualified strategy
+    # would put a creation score on a row that must not carry one.
+    if g1.state is DoorState.FAILED:
+        return Judgement(state=DoorState.FAILED, g1=g1, g2=None, g3=None,
+                         g4=None, g5=g5, decided_by="G1",
+                         reason=f"failed: G1 — {g1.reason}")
+    if g1.state is DoorState.CANNOT_EVALUATE:
+        return Judgement(state=DoorState.CANNOT_EVALUATE, g1=g1, g2=None,
+                         g3=None, g4=None, g5=g5, decided_by="G1",
+                         reason=f"cannot evaluate: G1 — {g1.reason}")
+
+    if g2 is None:
+        raise JudgeMisuse(
+            "g1 passed and no creation score was supplied. The judge does "
+            "not compute g2 — creation_score.compute does — but it will not "
+            "record a pass without one, because a passed row with no score "
+            "is a scorecard row that cannot be ranked, decayed or compared.")
+
+    # g3 and g4 record; their unruled thresholds cannot fail anything. But an
+    # ABSENT record is not the same as a recorded-unruled one, and the spec
+    # requires the numbers written.
+    if g3 is None or g4 is None:
+        raise JudgeMisuse(
+            "g3 and g4 must be RECORDS, even where their values are "
+            "unmeasurable — an absent record is indistinguishable from a "
+            "question never asked, and F23 reserves their columns.")
+
+    return Judgement(state=DoorState.PASSED, g1=g1, g2=g2, g3=g3, g4=g4,
+                     g5=g5, decided_by="G2",
+                     reason=(f"passed: creation score {g2.deflated_sharpe:.4f} "
+                             f"against {g2.effective_trials} effective trials; "
+                             "g3/g4 recorded (thresholds unruled); g5 annotated"))

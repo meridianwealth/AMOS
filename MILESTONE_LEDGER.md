@@ -22056,3 +22056,67 @@ Status: **M14 BLOCKED, unchanged.** Phase 3: gate 1 complete, g2 complete.
 Next: g3 (wire `walk_forward` predicted retention), g4 (lower-tail correlation
 to the held book — the estimator exists from Phase 2.1), g5 (annotate), then
 the judge assembly and the calibration run over the 136.
+
+---
+
+## Addendum 109 — the judge: five gates in fixed order, and records that outlive their unruled thresholds
+
+**Date:** 2026-08-28
+**Suite:** 3,257 collected, 3,250 passed, 0 failed, 7 skipped (3,243 / 3,236
+before; **+14 collected, +14 passed**).
+
+Creation-loop Phase 3, item 10 — g3, g4, g5 and the assembly, one act because
+g3 and g4 are each a thin computation and the assembly is what R-CL-03
+actually rules: *"one verdict judge; arm-specific health checks disqualify,
+never rank."*
+
+### `research/judge` — who owns what
+
+* **g1** arrives as `robustness_gate.GateVerdict` and its three states are
+  respected: FAILED disqualifies and SHORT-CIRCUITS — a disqualified row must
+  not carry a creation score, so g2 is never computed for it; CANNOT_EVALUATE
+  propagates; only PASSED proceeds.
+* **g2** arrives as `creation_score.CreationScore` — the only gate that
+  scores. **A passed g1 with no score is REFUSED**: a passed row with no score
+  cannot be ranked, decayed or compared.
+* **g3** is computed here: predicted retention = OOS/IS over the caller's
+  fold evaluation (`walk_forward.plan` owns the folds; R-CL-18 pre-registers
+  the windows). **`threshold: unruled`** — the ratio is recorded and the gate
+  does not fail on it, because failing on an unruled threshold would be ruling
+  it here, and a threshold set by a build is what R3 forbids. A 10% retention
+  passes THE JUDGE while being recorded as 10% — pinned by test. An IS score
+  of zero yields `None` with "undefined rather than zero".
+* **g4** is computed here: mean LOWER-TAIL correlation of the candidate to
+  each held-book member, weighted by running score — R-CL-17's fix 6 verbatim,
+  ALL passed strategies, not only the currently performing. **`line:
+  unruled`**, same posture as g3. `tail_correlation`'s
+  shrunk-toward-full-sample flag RIDES THROUGH as `shrunk_pairs` — addendum
+  100 promised a g4 caller exactly that warning, and burying it here would
+  have broken the promise one module later.
+* **g5** annotates. No haircut; the note carries the spec's own words.
+
+### The cold start is a recorded triviality
+
+An empty held book yields `trivially_passed=True` with "cold start" in the
+reason — the build order's own requirement: record it rather than treat it as
+diversification evidence. An all-zero-weight book is REFUSED instead:
+equal-weighting it silently would invent a weighting nobody ruled.
+
+### What the assembly refuses
+
+Missing g3 or g4 RECORDS (an absent record is indistinguishable from a
+question never asked, and F23 reserves their columns); a passed g1 without a
+score; negative running-score weights. And like `GateVerdict`, `Judgement`
+exposes **no boolean shortcut** — `state` must be read as one of three.
+
+### Trials
+
+None consumed — pure assembly and arithmetic over supplied values.
+
+Status: **M14 BLOCKED, unchanged.** Phase 3 build items complete: gate 1
+(eight doors), g2, g3, g4, g5, and the judge. What remains of Phase 3 is its
+deliverable: **the calibration run over the 136** (`calibration_run_before_
+spawner` in the spec: judge validated on known outcomes, the first honest
+survival rate, the deflation hurdle the loop actually faces — CALIBRATION, not
+a batch; survivors become re-spawn candidates under new ids and none receives
+status passed).
