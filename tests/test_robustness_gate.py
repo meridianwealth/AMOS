@@ -142,7 +142,10 @@ def test_f28_values_ride_on_the_doors():
     assert by_name["sample_sufficiency"].value == 1000.0
     assert by_name["drawdown_envelope"].value == 0.10
     assert by_name["kc1_risk_gate"].value == 1.5
-    assert by_name["kc1_risk_gate"].threshold == 1.25
+    # AMENDED 2026-08-28 (operator ruling, addendum 130): the door's bar is
+    # "any better than buy-and-hold"; §6's 1.25x lives on as the RECORDED
+    # benchmark (kill_criteria.kc1_benchmark_met), not as this threshold.
+    assert by_name["kc1_risk_gate"].threshold == 1.0
     assert by_name["kc2_return_floor"].threshold == 0.50
 
 

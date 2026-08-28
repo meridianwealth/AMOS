@@ -580,6 +580,14 @@ def main() -> None:
                   f"judge={state}  FINAL={'PASS' if final else 'no'}")
 
     n_pass = sum(1 for v in verdicts.values() if v[2])
+    batch_row = next(t for t in read(POOL) if t.trial_id == batch_id)
+    if batch_row.is_resolved:
+        print(f"\nbatch {batch_id} already resolved; re-run under the "
+              "2026-08-28 KC1 amendment recomputes the rows only — the "
+              "pool's first answer stands as history")
+        print(f"{n_pass}/{len(rows)} final pass under the amended rule; "
+              f"written: {OUT.relative_to(REPO)}")
+        return
     resolve(POOL, batch_id, date=run_on,
             result_summary=(f"{len(rows)} judged: "
                             + ", ".join(f"{s}={v[0]}/spa-{'p' if v[1] else 'f'}"

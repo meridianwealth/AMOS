@@ -23617,3 +23617,85 @@ margin 1.098/1.25 on KC1.**
 
 Status: **M14 BLOCKED, unchanged.** Scorecard carries every batch row
 with its real status; the pool prices every look this arc took.
+
+---
+
+## Addendum 130 — three rulings implemented, and THE FIRST PASS: BH-ISUS-001
+
+**Date:** 2026-08-28
+**Suite:** 3,466 collected, 3,459 passed, 0 failed, 7 skipped (after the
+one deliberate threshold-test update below).
+**Ruled by Hussain, in session:**
+
+1. **KC1 amended** — repaired AND re-purposed: the gate is "ANY better
+   than buy-and-hold" (strictly above 1.0); §6's 1.25x multiple survives
+   as a RECORDED BENCHMARK (`kc1_benchmark_met` on every row), so the
+   strategy stays accountable against it without it deciding survival.
+   The negative-comparator defect (addendum 128) is repaired in the same
+   act with KC2's own ratified posture: a losing comparator is compared
+   by difference. A tie still fails. Four new tests pin the band between
+   gate and benchmark, the tie, and both sides of the sign branch; one
+   existing gate test's threshold assertion updated citing this ruling
+   (the one deliberate test change — by function identity, recorded).
+2. **Where a timing idea does not beat holding, HOLDING ITSELF is a
+   candidate** — "whatever ratification is needed is ratified."
+   Buy-and-hold enters by its own path (no shape binding, no E-field
+   machinery — it has no parameters), with vacuous doors passing WITH
+   THE REASON (plateau: nothing to be fragile in; lag: no label
+   consumed; KC1/KC3: the candidate IS the comparator and holds through
+   every drawdown) and the real doors kept real: MinTRL, drawdown
+   envelope, cost, SPA against the instrument's swept timing pool, g2.
+3. **Screening is a loop station** — `compliance/instrument_screening.py`
+   + `data/compliance/screening_register.jsonl` (append-only; the first
+   verdict stands; the REJECTED BUCKET is the FAIL rows, each with its
+   basis and screened equivalent). v1: certified-fund whitelist (issuer
+   Sharia boards, cited), AAOIFI physical-metal rule, structural fails
+   (riba portfolios, futures forms, unscreened index baskets), and
+   NEEDS_LOOKTHROUGH for bare equities pending fundamentals. It is a
+   SCREEN, never a certificate: it writes nothing to the eligibility
+   registry, pinned by test. Register populated: PASS = SPUS, SPSK,
+   SPRE, ISDW, SGLN; rejected = SPY, EFA, IEF, GSG, VNQ, ISUS (each
+   with its equivalent named).
+
+### The amended re-judgment (batches 4-5 recomputed; pool history stands)
+
+S-CL-056 (Faber N=200, S&P 1993-2026) now stands at **seven of eight
+doors** — KC1 passes at 1.098 under the amended gate — blocked only by
+KC3's fragility door (its edge concentrates in 2008; the door is
+reading the mechanism correctly and was not amended). The batch-4 rows
+keep failing on their own sub-1.0 margins. 0 passes from re-judgment:
+the amendment moved no verdict by itself, exactly as addendum 128
+predicted for the repair half.
+
+### BATCH-006 — buy-and-hold candidates, and the pass
+
+| candidate | doors | SPA vs its timing pool | judge | FINAL |
+|---|---|---|---|---|
+| **BH-ISUS-001** | **8/8 PASS** | **p=0.0064 pass** | **PASSED** | **PASS** |
+| BH-EFA-001 | 8/8 | p=0.2517 fail | PASSED | no |
+| BH-IEF-001 | MinTRL fail | p=0.0027 | FAILED | no |
+| BH-VNQ-001 | MinTRL fail | p=0.3342 | FAILED | no |
+| BH-BTC-USD-001 | MinTRL fail | p=0.0363 | FAILED | no |
+
+**BH-ISUS-001 — buy and hold the S&P 500 — is the estate's first
+strategy to pass every test.** MinTRL clears on the 2,113-bar extended
+holdout; the drawdown envelope, cost and the vacuous doors hold;
+Hansen's SPA at the ruled level says the hold genuinely beats all 26
+swept timing variants on its development window; creation score 0.9414
+against the clustered pool. The row carries: the holdout caveat
+(2021-2026 slice previously revealed — selection-free for a hold, which
+has no fitted parameters, but stated), the trade route (ISUS,
+eligibility CONDITIONAL, new exposure permitted — tradeable today), and
+the screening register's nomination of SPUS as the screened equivalent.
+
+The other four are the doors working: EFA's hold could not beat its own
+timing pool decisively; IEF, VNQ and BTC holdouts do not clear MinTRL
+at their realised Sharpes.
+
+### What "passed" means, and what it does not
+
+Passed the creation loop's judge — stage 1 of the run-order. Stages 2
+and 3 (paper, live) follow their own gates; nothing here moves money.
+
+Status: **M14 BLOCKED, unchanged.** The scorecard render waits only on
+the Excel file lock; the records are the source.

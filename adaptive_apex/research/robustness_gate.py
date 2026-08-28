@@ -227,8 +227,11 @@ def assemble(*,
 
     # 6/7/8 — the KC doors, from the ratified evaluator. None is the basket
     # disposition: no closed-trade ledger against one close series.
+    # AMENDED 2026-08-28 (operator ruling, addendum 130): the gate is "any
+    # better than buy-and-hold" (>1.0); §6's 1.25x survives as a recorded
+    # benchmark on the KC row, not as this door's bar.
     doors.append(_door("kc1_risk_gate", passed=kc1_pass, value=kc1_ratio,
-                       threshold=1.25,
+                       threshold=1.0,
                        reason=kc_reason or "KC1 not evaluated"))
     doors.append(_door("kc2_return_floor", passed=kc2_pass, value=kc2_ratio,
                        threshold=0.50,

@@ -61,6 +61,11 @@ class KillCriteriaResult:
 
     kc1_ratio: float | None          # strategy_rmd / bh_rmd
     kc1_pass: bool
+    #: Whether §6's ORIGINAL 1.25x multiple would have been met — recorded
+    #: since the 2026-08-28 amendment so the benchmark survives the gate's
+    #: change; None where the ratio cannot carry the multiple (undefined,
+    #: or sign-crossed against a losing comparator).
+    kc1_benchmark_met: bool | None
     kc2_ratio: float | None          # strategy_total_return / bh_total_return
     kc2_pass: bool
 
@@ -94,7 +99,16 @@ class KillCriteriaResult:
         return "PASS" if all(evaluated) else "FAIL"
 
 
-KC1_MULTIPLE = 1.25      # §6 KC1: >= 1.25x the comparator's return-per-maxDD
+#: §6's original 1.25x multiple. **AMENDED 2026-08-28 (operator ruling,
+#: ledger addendum 130): no longer the gate.** It stays as the RECORDED
+#: BENCHMARK — every row still says whether the old bar would have been met
+#: (`kc1_benchmark_met`), so the strategy is held accountable against it
+#: without it deciding survival.
+KC1_MULTIPLE = 1.25
+#: The amended gate: ANY better than buy-and-hold, strictly. A tie fails.
+#: R1 — primary source: the operator's ruling of 2026-08-28 ("if an idea
+#: proves any better than buying and holding, we pursue that idea").
+KC1_GATE = 1.0
 KC2_FLOOR = 0.50         # §6 KC2: >= 50% of the comparator's net total return
 
 # ---------------------------------------------------------------- KC4 and KC5
@@ -345,15 +359,33 @@ def evaluate_kill_criteria(
     strategy = _curve_stats(strategy_curve, n_in_market)
     bh = _curve_stats(bh_curve, len(bh_curve) - 1)
 
-    # KC1 — return-per-maxDD vs 1.25x comparator. A tie is a fail (§6).
+    # KC1 — return-per-maxDD vs the comparator. AMENDED 2026-08-28 (operator
+    # ruling, addendum 130): the gate is "ANY better than buy-and-hold"
+    # (strictly above KC1_GATE), while the original 1.25x multiple stays
+    # RECORDED as `kc1_benchmark_met` so accountability against it survives
+    # the amendment. Two repairs travel with the same ruling:
+    # (a) the negative-comparator branch (addendum 128's measured finding:
+    #     +0.619 / -0.716 read as a FAIL) — a comparator with non-positive
+    #     return-per-maxDD is compared by DIFFERENCE, the identical posture
+    #     KC2's ratified negative branch has always taken;
+    # (b) a tie remains a fail — "any better" is strict.
     if strategy.return_over_max_dd is None or bh.return_over_max_dd is None:
         kc1_ratio = None
         # No drawdown at all on either leg makes the ratio undefined, not
         # passing. Reported, never defaulted to a pass.
         kc1_pass = False
+        kc1_benchmark_met = None
+    elif bh.return_over_max_dd <= 0:
+        # Sign-crossed: the ratio is recorded for the ledger but cannot
+        # gate (dividing by a negative inverts the comparison), and the
+        # 1.25x multiple is meaningless across signs.
+        kc1_ratio = strategy.return_over_max_dd / bh.return_over_max_dd
+        kc1_pass = strategy.return_over_max_dd > bh.return_over_max_dd
+        kc1_benchmark_met = None
     else:
         kc1_ratio = strategy.return_over_max_dd / bh.return_over_max_dd
-        kc1_pass = kc1_ratio >= KC1_MULTIPLE
+        kc1_pass = kc1_ratio > KC1_GATE
+        kc1_benchmark_met = kc1_ratio >= KC1_MULTIPLE
 
     # KC2 — net total return floor vs comparator.
     if bh.total_return == 0.0:
@@ -391,6 +423,7 @@ def evaluate_kill_criteria(
         buy_and_hold=bh,
         kc1_ratio=kc1_ratio,
         kc1_pass=kc1_pass,
+        kc1_benchmark_met=kc1_benchmark_met,
         kc2_ratio=kc2_ratio,
         kc2_pass=kc2_pass,
         kc3_evaluated=kc3_evaluated,

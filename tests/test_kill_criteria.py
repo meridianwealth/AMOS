@@ -131,3 +131,73 @@ def test_no_drawdown_avoidance_episode_leaves_kc3_unevaluated():
     )
     assert result.kc3_evaluated is False
     assert result.kc3_pass is None
+
+
+# ---- the 2026-08-28 KC1 amendment (operator ruling, ledger addendum 130) ----
+# The gate became "ANY better than buy-and-hold" (strict); the original
+# 1.25x multiple survives as a RECORDED benchmark; and the negative-
+# comparator branch repairs addendum 128's measured defect (+0.619/-0.716
+# read as a fail because dividing by a negative inverts the comparison).
+
+def _flat_then(closes):
+    """A one-trade ledger holding the whole window, priced at the closes."""
+    return [{"entry_bar_index": 0, "exit_bar_index": len(closes) - 1,
+             "entry_fill_price": closes[0], "exit_fill_price": closes[-1]}]
+
+
+def test_kc1_amendment_the_band_between_gate_and_benchmark():
+    """A ratio in (1.0, 1.25) now PASSES the gate and FAILS the benchmark —
+    the two verdicts must be separable or the amendment lost its point."""
+    from adaptive_apex.strategy_testing.kill_criteria import (
+        evaluate_kill_criteria)
+    # comparator: up 10% with a 10% mid-way drawdown -> rmd = 1.0
+    closes = [100.0, 110.0, 99.0, 110.0]
+    # strategy: same window, up 12% with the same 10% drawdown -> rmd = 1.2
+    trades = [{"entry_bar_index": 0, "exit_bar_index": 3,
+               "entry_fill_price": 100.0, "exit_fill_price": 112.0}]
+    r = evaluate_kill_criteria(candidate="band", validator_asset="X",
+                               trades=trades, closes=closes)
+    assert r.kc1_ratio is not None and 1.0 < r.kc1_ratio < 1.25
+    assert r.kc1_pass is True
+    assert r.kc1_benchmark_met is False
+
+
+def test_kc1_amendment_a_tie_still_fails():
+    from adaptive_apex.strategy_testing.kill_criteria import (
+        evaluate_kill_criteria)
+    closes = [100.0, 110.0, 99.0, 110.0]
+    r = evaluate_kill_criteria(candidate="tie", validator_asset="X",
+                               trades=_flat_then(closes), closes=closes)
+    assert abs(r.kc1_ratio - 1.0) < 1e-9
+    assert r.kc1_pass is False
+
+
+def test_kc1_amendment_beating_a_losing_comparator_passes():
+    """Addendum 128's defect, repaired: a positive strategy against a
+    comparator that LOST money per unit of drawdown passes the gate, and
+    the benchmark is None because a multiple across signs means nothing."""
+    from adaptive_apex.strategy_testing.kill_criteria import (
+        evaluate_kill_criteria)
+    closes = [100.0, 60.0, 55.0, 70.0, 65.0]  # buy-and-hold loses 35%
+    # the strategy's in-market path dips 60 -> 55 -> 70, so its own
+    # drawdown is real and its return-per-maxDD is defined
+    trades = [{"entry_bar_index": 1, "exit_bar_index": 3,
+               "entry_fill_price": 60.0, "exit_fill_price": 70.0}]
+    r = evaluate_kill_criteria(candidate="winner", validator_asset="X",
+                               trades=trades, closes=closes)
+    assert r.buy_and_hold.return_over_max_dd < 0
+    assert r.strategy.return_over_max_dd > 0
+    assert r.kc1_pass is True
+    assert r.kc1_benchmark_met is None
+
+
+def test_kc1_amendment_losing_more_than_a_losing_comparator_fails():
+    from adaptive_apex.strategy_testing.kill_criteria import (
+        evaluate_kill_criteria)
+    closes = [100.0, 60.0, 70.0, 65.0]
+    # strategy rides the crash AND misses the bounce: strictly worse
+    trades = [{"entry_bar_index": 0, "exit_bar_index": 1,
+               "entry_fill_price": 100.0, "exit_fill_price": 60.0}]
+    r = evaluate_kill_criteria(candidate="worse", validator_asset="X",
+                               trades=trades, closes=closes)
+    assert r.kc1_pass is False
