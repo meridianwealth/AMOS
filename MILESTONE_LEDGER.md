@@ -22804,3 +22804,68 @@ Status: **M14 BLOCKED, unchanged.** The venue leg is connected: fills flow
 from both adapters, unattributed history is held as evidence, and the first
 tagged order the deployment spec places will become the loop's first REAL
 telemetry row with zero further build.
+
+---
+
+## Addendum 119 — the last buildables: the order tag's round trip, delay measured off it, and lessons that close honestly
+
+**Date:** 2026-08-28
+**Suite:** 3,379 collected, 3,372 passed, 0 failed, 7 skipped (3,365 / 3,358
+before; **+14 collected, +14 passed**).
+
+The operator's direction: build all of the buildable; rulings gathered at the
+end. Three builds, each removing an item from Phase 6's remainder.
+
+### `contracts/order_tagging` — the contract the deployment spec implements
+
+`AMOS1-<strategy_id>-<signal_at>-<sequence>`, defined in `contracts/` per
+R-PS-2's line (definitions without state), BEFORE the deployment spec exists —
+because when that spec is written it needs this on day one, or its first order
+produces another unattributable fill.
+
+The tag carries the two things only the loop knows: whose signal, and WHEN it
+fired — which is what finally makes `observed_delay` measurable, since the
+venue knows the fill time and only the tag knows the signal time. A foreign id
+parses as NOT OURS (None, never an error): venues carry other systems' ids
+and a mixed account is the normal case. A separator inside a strategy id is
+refused at MAKE time, because it would shift every later field on parse.
+
+**Venue constraints stated, not hidden:** IBKR's `cOID` takes this string;
+Kraken's classic `userref` is int32 and CANNOT — the deployment spec must use
+Kraken's `cl_ord_id` string field, recorded so the constraint is discovered
+at design time rather than at the first live fill.
+
+### Attribution and delay, wired through the contract
+
+`attribute_fill` parses the venue's echoed client-order ref: an AMOS1 tag
+attributes the fill AND recovers the signal timestamp; anything else leaves
+it held. The normalisers now carry each venue's echoed ref (Kraken
+`cl_ord_id`, IBKR `order_ref`). `delay_bars` = fill time minus signal time
+over the bar length — and **a fill before its own signal yields None, not
+zero**: it means clock skew or a mis-tagged order, and zero would hide
+either. The round trip is pinned end to end by test: make the id, parse it
+off a fill, measure 1800s on 900s bars as exactly 2.0.
+
+### Lesson closure — the recording mechanism for a governance act
+
+`resolve_lesson` on `lesson_ledger`'s own semantics: IMPLEMENTED and REJECTED
+are the only closes, **rejection is first-class** (declining with a reason
+closes a lesson as honestly as doing it), a close without a reason is refused
+as indistinguishable from clearing the list, an unknown lesson cannot be
+resolved, the first resolution stands, and the resolution is an APPENDED row
+— the original filing stays readable, because a closed lesson whose filing
+vanished would be a clean state nobody could audit.
+
+### What this leaves in Phase 6, exactly
+
+**Nothing buildable.** The remainder is: the deployment spec implementing
+order placement WITH the tag (money-moving, outside this spec's scope by its
+own words); forward trades; and the rulings — which are being put to the
+operator in the same act as this entry.
+
+### Trials
+
+None consumed — pure contracts, conversions and file mechanics.
+
+Status: **M14 BLOCKED, unchanged.** Creation-loop: every phase's in-repo work
+is complete, through to the contract the next spec builds against.

@@ -182,21 +182,77 @@ def run_monitor(*, intake_path, processed_path, lessons_path,
     return tuple(results)
 
 
-def open_lessons(lessons_path, *, include_placeholders: bool = True) -> tuple:
-    """The backlog Phase 6's lanes will work through."""
+def _fold_lessons(lessons_path) -> dict:
+    """The lessons file folded forward: resolutions land as later rows."""
     p = Path(lessons_path)
+    folded: dict = {}
     if not p.exists():
-        return ()
-    out = []
+        return folded
     for line in p.read_text(encoding="utf-8").splitlines():
         if not line.strip():
             continue
         row = json.loads(line)
+        if row.get("event") == "RESOLUTION":
+            base = folded.get(row["lesson_id"])
+            if base is not None:
+                base.update(resolved=True,
+                            resolution=row["resolution"],
+                            resolution_reason=row["reason"],
+                            resolved_on=row["resolved_on"])
+        else:
+            folded[row["lesson_id"]] = dict(row)
+    return folded
+
+
+def open_lessons(lessons_path, *, include_placeholders: bool = True) -> tuple:
+    """The backlog Phase 6's lanes will work through."""
+    out = []
+    for row in _fold_lessons(lessons_path).values():
         if not include_placeholders and row["kind"] != "REAL":
             continue
         if not row.get("resolved"):
             out.append(row)
     return tuple(out)
+
+
+#: The two honest closes, on lesson_ledger's own semantics: implementing a
+#: lesson closes it, and DECLINING it closes it just as well — provided the
+#: reason is stated. There is no expiry and no default.
+RESOLUTIONS = ("IMPLEMENTED", "REJECTED")
+
+
+def resolve_lesson(lessons_path, *, lesson_id: str, resolution: str,
+                   reason: str, resolved_on: str) -> None:
+    """Close one lesson, by doing it or by declining it with a reason.
+
+    Append-only: the resolution is a new row, and the original filing stays
+    readable — a closed lesson whose filing vanished would be a clean state
+    nobody could audit. Refuses an unknown lesson (a ledger that accepts
+    answers to questions it never asked reports a state it did not earn), a
+    double close (the first resolution stands), a free-text resolution kind,
+    and an empty reason (a close without a reason is indistinguishable from a
+    lesson cleared to shorten the list).
+    """
+    if resolution not in RESOLUTIONS:
+        raise DecayMonitorMisuse(
+            f"resolution {resolution!r} is not one of {RESOLUTIONS}; a free "
+            "string can name an outcome that does not exist")
+    if not (reason or "").strip():
+        raise DecayMonitorMisuse(
+            f"{lesson_id}: a resolution with no reason is indistinguishable "
+            "from a lesson closed to clear the list")
+    folded = _fold_lessons(lessons_path)
+    if lesson_id not in folded:
+        raise DecayMonitorMisuse(
+            f"{lesson_id} was never filed, so it cannot be resolved")
+    if folded[lesson_id].get("resolved"):
+        raise DecayMonitorMisuse(
+            f"{lesson_id} is already resolved "
+            f"({folded[lesson_id].get('resolution')}); the first resolution "
+            "stands, and a second opinion is a new lesson")
+    _append(lessons_path, {"event": "RESOLUTION", "lesson_id": lesson_id,
+                           "resolution": resolution, "reason": reason,
+                           "resolved_on": resolved_on})
 
 
 def _append(path, row) -> None:

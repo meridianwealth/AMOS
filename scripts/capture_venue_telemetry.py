@@ -20,8 +20,8 @@ import sys
 sys.path.insert(0, str(pathlib.Path(__file__).resolve().parents[1]))
 
 from adaptive_apex.connectors.venue_telemetry import (   # noqa: E402
-    VenueTelemetryMisuse, fetch_ibkr_fills, fetch_kraken_fills,
-    fill_to_telemetry_row, hold_unattributed)
+    VenueTelemetryMisuse, attribute_fill, fetch_ibkr_fills,
+    fetch_kraken_fills, fill_to_telemetry_row, hold_unattributed)
 
 REPO = pathlib.Path(__file__).resolve().parents[1]
 TELEMETRY = REPO / "data" / "forward" / "telemetry.jsonl"
@@ -71,6 +71,7 @@ def main() -> None:
         report.append(f"ibkr: unreachable — {type(exc).__name__}: "
                       f"{str(exc)[:120]} (is the local gateway running?)")
 
+    all_fills = [attribute_fill(f) for f in all_fills]
     attributed = [f for f in all_fills if f.strategy_id]
     telemetry_written = 0
     with TELEMETRY.open("a", encoding="utf-8") as fh:

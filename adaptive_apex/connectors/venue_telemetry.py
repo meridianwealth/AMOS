@@ -15,11 +15,14 @@ ATTRIBUTION, OR HOLDING — NEVER GUESSING
 =========================================
 A fill becomes telemetry only when it can be ATTRIBUTED to a loop strategy,
 because `Telemetry.strategy_id` is what the router keys the F28 profile on.
-Nothing in the loop has traded yet, so today every venue fill is historical
-and unattributed — and those are captured to a HOLDING file as evidence,
-never converted: a fill assigned to a strategy by guesswork would be forward
-evidence manufactured at the seam. Attribution arrives with the deployment
-spec's order tagging (client order ids carrying the strategy id).
+**Attribution is mechanical, through `contracts/order_tagging`:** where the
+venue echoes back a client order id, `attribute_fill` parses it, and a tag of
+the AMOS1 scheme yields the strategy id AND the signal timestamp — which is
+what finally makes `observed_delay` measurable. A ref that is not ours, or no
+ref at all, leaves the fill unattributed and HELD as evidence, never
+converted: a fill assigned by guesswork would be forward evidence
+manufactured at the seam. Nothing in the loop has traded yet, so today every
+venue fill is historical and held — the correct outcome, not a failure.
 
 WHAT A FILL CAN AND CANNOT MEASURE, STATED PER FIELD
 =====================================================
@@ -27,9 +30,11 @@ WHAT A FILL CAN AND CANNOT MEASURE, STATED PER FIELD
   (`fee / cost`, in bps). For IBKR, commission appears per execution where
   the account reports it; absent, the field is None, not zero — the ISUS
   schedule's own lesson (unmeasured components are exclusions, never zero).
-* `observed_delay_bars` — NOT measurable from fills alone: it needs the
-  signal timestamp, which lives with the loop's order submission, not the
-  venue. None until the deployment spec tags orders.
+* `observed_delay_bars` — measurable ONLY where the fill carries an AMOS1
+  tag, whose `signal_at` travels the round trip: delay = fill time minus
+  signal time, converted to bars by the caller's bar length. An untagged
+  fill's delay is None — the venue knows when it filled; only the tag knows
+  when the signal fired.
 * `observed_drawdown`, regime fields — the loop's own accounting, not the
   venue's. None here always.
 
@@ -77,6 +82,11 @@ class VenueFill:
     fee: Optional[float]
     #: The strategy this fill belongs to, from order tagging. None = held.
     strategy_id: Optional[str] = None
+    #: The client order id the venue echoed back, where it did. Attribution
+    #: parses THIS, through contracts/order_tagging — never guesswork.
+    client_order_ref: Optional[str] = None
+    #: The signal timestamp recovered from the tag, compact form.
+    signal_at_compact: Optional[str] = None
 
     @property
     def fee_bps(self) -> Optional[float]:
@@ -136,7 +146,9 @@ def normalise_kraken(trades: Mapping) -> tuple:
             symbol=str(t.get("pair", "")), side=str(t.get("type", "")),
             executed_at=str(t.get("time", "")),
             quantity=_f(t.get("vol")), price=_f(t.get("price")),
-            notional=cost, fee=_f(t.get("fee"))))
+            notional=cost, fee=_f(t.get("fee")),
+            client_order_ref=(str(t["cl_ord_id"]) if t.get("cl_ord_id")
+                              else None)))
     return tuple(fills)
 
 
@@ -153,8 +165,52 @@ def normalise_ibkr(trades: Sequence[Mapping]) -> tuple:
             executed_at=str(t.get("trade_time", "")),
             quantity=qty, price=px,
             notional=(qty * px) if qty and px else None,
-            fee=_f(t.get("commission"))))
+            fee=_f(t.get("commission")),
+            client_order_ref=(str(t["order_ref"]) if t.get("order_ref")
+                              else None)))
     return tuple(fills)
+
+
+def attribute_fill(fill: VenueFill) -> VenueFill:
+    """Attribution through the contract — mechanical, never guessed.
+
+    Parses the fill's echoed client order id via `contracts/order_tagging`.
+    An AMOS1 tag attributes the fill and recovers the signal timestamp; any
+    other ref (or none) returns the fill unchanged, to be held.
+    """
+    from dataclasses import replace as _replace
+
+    from adaptive_apex.contracts.order_tagging import parse_client_order_id
+
+    tag = parse_client_order_id(fill.client_order_ref)
+    if tag is None:
+        return fill
+    return _replace(fill, strategy_id=tag.strategy_id,
+                    signal_at_compact=tag.signal_at_compact)
+
+
+def delay_bars(*, signal_at_compact: str, executed_at_epoch: float,
+               bar_seconds: float) -> Optional[float]:
+    """Fill time minus signal time, in bars. None where it cannot be told.
+
+    A NEGATIVE delay — a fill before its own signal — returns None with the
+    strong smell it deserves left to the caller's logs: it means clock skew
+    or a mis-tagged order, and reporting it as zero would hide either.
+    """
+    import calendar
+    import time as _time
+
+    if bar_seconds <= 0:
+        raise VenueTelemetryMisuse(f"bar_seconds {bar_seconds} is not a bar")
+    try:
+        signal_epoch = calendar.timegm(
+            _time.strptime(signal_at_compact, "%Y%m%dT%H%M%S"))
+    except (TypeError, ValueError):
+        return None
+    delta = executed_at_epoch - signal_epoch
+    if delta < 0:
+        return None
+    return delta / bar_seconds
 
 
 def _f(value) -> Optional[float]:
@@ -166,7 +222,9 @@ def _f(value) -> Optional[float]:
 
 # ------------------------------------------------------- telemetry conversion
 
-def fill_to_telemetry_row(fill: VenueFill, *, telemetry_id: str) -> dict:
+def fill_to_telemetry_row(fill: VenueFill, *, telemetry_id: str,
+                          bar_seconds: Optional[float] = None,
+                          executed_at_epoch: Optional[float] = None) -> dict:
     """One ATTRIBUTED fill into one `kind: REAL` intake row.
 
     Refuses an unattributed fill: assigning a strategy by guesswork would be
@@ -182,7 +240,12 @@ def fill_to_telemetry_row(fill: VenueFill, *, telemetry_id: str) -> dict:
         "telemetry_id": telemetry_id, "kind": "REAL",
         "date": fill.executed_at, "strategy_id": fill.strategy_id,
         "observed_cost_bps": fill.fee_bps,
-        "observed_delay_bars": None,       # needs the loop's signal timestamp
+        "observed_delay_bars": (
+            delay_bars(signal_at_compact=fill.signal_at_compact,
+                       executed_at_epoch=executed_at_epoch,
+                       bar_seconds=bar_seconds)
+            if (fill.signal_at_compact and bar_seconds
+                and executed_at_epoch is not None) else None),
         "observed_parameter_drift_steps": None,
         "observed_regime_lag_bars": None,
         "observed_drawdown": None,          # the loop's accounting, not the venue's
