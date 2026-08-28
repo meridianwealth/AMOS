@@ -1,0 +1,183 @@
+{
+  "run_on": "2026-08-28",
+  "effects": {
+    "carry": {
+      "ISUS/BTC-USD": {
+        "screen": {
+          "trial_id": "SCREEN-ISUS/BTC-USD 1D (PROXIES SPY, BTCUSDT)-RATIO-2026-08-28-01",
+          "result": "edge absent: chosen leg 11.08 bps/day vs unchosen 13.56 over 1320 held dev bars; measured turnover 0.00227 trips/bar (measured inside this trial); long-only rotation, NOT evidence about published carry (the entry's own caveat)",
+          "measured_trips_per_bar": 0.0022727272727272726
+        }
+      }
+    },
+    "value": {
+      "ISUS": {
+        "gate": {
+          "ready": true,
+          "cannot_test": [
+            "VOLATILE_ADVANCE",
+            "VOLATILE_DRAWDOWN"
+          ]
+        },
+        "screen": {
+          "trial_id": "SCREEN-ISUS 1D (PROXY SPY)-STRETCH-2026-08-28-01",
+          "result": "edge present in the published direction: on-signal 6.96 bps/day (n=742) vs off-signal 3.05 (n=2946), Welch t=0.50; dev window only; sign decides, no threshold is ruled"
+        },
+        "spawn": {
+          "strategy_id": "S-CL-003"
+        },
+        "pilot": {
+          "outcome": "kill",
+          "completed_trades": 25,
+          "regimes_spanned": 3,
+          "window_bars": 1450,
+          "pilot_sharpe": 0.01834546558931141,
+          "pilot_net_return": 0.1931006929839607
+        }
+      },
+      "BTC-USD": {
+        "gate": {
+          "ready": true,
+          "cannot_test": [
+            "VOLATILE_ADVANCE",
+            "VOLATILE_DRAWDOWN"
+          ]
+        },
+        "screen": {
+          "trial_id": "SCREEN-BTC-USD 1D (PROXY BTCUSDT)-STRETCH-2026-08-28-01",
+          "result": "edge absent in the published direction: on-signal -8.95 bps/day (n=580) vs off-signal 15.87 (n=1601), Welch t=-1.23; dev window only; sign decides, no threshold is ruled"
+        }
+      }
+    },
+    "low_volatility": {
+      "skipped": "single-instrument long-only vol scaling never goes flat: no off-sample for the presence screen, zero round trips for the pilot \u2014 the published effect is cross-sectional and waits for a wider eligible universe; no trial spent"
+    },
+    "seasonality": {
+      "ISUS": {
+        "gate": {
+          "ready": true,
+          "cannot_test": [
+            "VOLATILE_ADVANCE"
+          ]
+        },
+        "screen": {
+          "trial_id": "SCREEN-ISUS 1D (PROXY SPY)-CALENDAR-2026-08-28-01",
+          "result": "edge present in the published direction: on-signal 5.38 bps/day (n=528) vs off-signal 3.58 (n=3160), Welch t=0.31; dev window only; sign decides, no threshold is ruled"
+        },
+        "spawn": {
+          "strategy_id": "S-CL-004"
+        },
+        "pilot": {
+          "outcome": "kill",
+          "completed_trades": 29,
+          "regimes_spanned": 3,
+          "window_bars": 622,
+          "pilot_sharpe": 0.07489594248819846,
+          "pilot_net_return": 0.27091896566190043
+        }
+      },
+      "BTC-USD": {
+        "gate": {
+          "ready": true,
+          "cannot_test": [
+            "VOLATILE_ADVANCE",
+            "VOLATILE_DRAWDOWN"
+          ]
+        },
+        "screen": {
+          "trial_id": "SCREEN-BTC-USD 1D (PROXY BTCUSDT)-CALENDAR-2026-08-28-01",
+          "result": "edge present in the published direction: on-signal 13.00 bps/day (n=216) vs off-signal 8.86 (n=1965), Welch t=0.18; dev window only; sign decides, no threshold is ruled"
+        },
+        "spawn": {
+          "strategy_id": "S-CL-005"
+        },
+        "pilot": {
+          "outcome": "kill",
+          "completed_trades": 21,
+          "regimes_spanned": 3,
+          "window_bars": 622,
+          "pilot_sharpe": -0.018263952117005586,
+          "pilot_net_return": -0.09154676966748065
+        }
+      }
+    },
+    "short_term_reversal": {
+      "ISUS": {
+        "gate": {
+          "ready": true,
+          "cannot_test": [
+            "VOLATILE_ADVANCE",
+            "VOLATILE_DRAWDOWN"
+          ]
+        },
+        "screen": {
+          "trial_id": "SCREEN-ISUS 1D (PROXY SPY)-OSCILLATOR_EXTREME-2026-08-28-01",
+          "result": "edge present in the published direction: on-signal 7.90 bps/day (n=1166) vs off-signal 1.96 (n=2522), Welch t=1.03; dev window only; sign decides, no threshold is ruled"
+        },
+        "spawn": {
+          "strategy_id": "S-CL-006"
+        },
+        "pilot": {
+          "outcome": "kill",
+          "completed_trades": 28,
+          "regimes_spanned": 3,
+          "window_bars": 2400,
+          "pilot_sharpe": 0.046263178043516255,
+          "pilot_net_return": 1.2279841531327755
+        }
+      },
+      "BTC-USD": {
+        "gate": {
+          "ready": true,
+          "cannot_test": [
+            "VOLATILE_ADVANCE",
+            "VOLATILE_DRAWDOWN"
+          ]
+        },
+        "skipped": "pilot window infeasible: 2400 bars needed before the holdout, 2181 held \u2014 derivable ex ante, so neither screen nor spawn is spent; remedy routes are the data gate's"
+      }
+    },
+    "volatility_risk_premium": {
+      "skipped": "SPEC SILENT: threshold_macro carries no convention; a screen that cannot spawn is a look bought for nothing \u2014 no trial spent"
+    },
+    "breakout": {
+      "ISUS": {
+        "gate": {
+          "ready": true,
+          "cannot_test": [
+            "VOLATILE_ADVANCE",
+            "VOLATILE_DRAWDOWN"
+          ]
+        },
+        "screen": {
+          "trial_id": "SCREEN-ISUS 1D (PROXY SPY)-BREAKOUT-2026-08-28-01",
+          "result": "edge absent in the published direction: on-signal 3.68 bps/day (n=1968) vs off-signal 4.02 (n=1720), Welch t=-0.08; dev window only; sign decides, no threshold is ruled"
+        }
+      },
+      "BTC-USD": {
+        "gate": {
+          "ready": true,
+          "cannot_test": [
+            "VOLATILE_ADVANCE",
+            "VOLATILE_DRAWDOWN"
+          ]
+        },
+        "screen": {
+          "trial_id": "SCREEN-BTC-USD 1D (PROXY BTCUSDT)-BREAKOUT-2026-08-28-01",
+          "result": "edge present in the published direction: on-signal 25.03 bps/day (n=896) vs off-signal -1.72 (n=1285), Welch t=1.75; dev window only; sign decides, no threshold is ruled"
+        },
+        "spawn": {
+          "strategy_id": "S-CL-007"
+        },
+        "pilot": {
+          "outcome": "kill",
+          "completed_trades": 24,
+          "regimes_spanned": 3,
+          "window_bars": 1108,
+          "pilot_sharpe": 0.002885214490762672,
+          "pilot_net_return": -0.13769678364358928
+        }
+      }
+    }
+  }
+}

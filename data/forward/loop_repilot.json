@@ -1,0 +1,75 @@
+{
+  "run_on": "2026-08-28",
+  "respawns": {
+    "S-CL-008": {
+      "respawn_of": "S-CL-003",
+      "family": "stretch_reversion",
+      "instrument": "ISUS",
+      "measured_trips_per_bar": 0.01724,
+      "pilot": {
+        "outcome": "continue",
+        "window_bars": 1740,
+        "completed_trades": 32,
+        "regimes_spanned": 3,
+        "pilot_sharpe": 0.02413720981903838,
+        "pilot_net_return": 0.3364869648109541
+      }
+    },
+    "S-CL-009": {
+      "respawn_of": "S-CL-004",
+      "family": "seasonality",
+      "instrument": "ISUS",
+      "measured_trips_per_bar": 0.04662,
+      "pilot": {
+        "outcome": "continue",
+        "window_bars": 644,
+        "completed_trades": 30,
+        "regimes_spanned": 3,
+        "pilot_sharpe": 0.07465979788456999,
+        "pilot_net_return": 0.27551062672072746
+      }
+    },
+    "S-CL-010": {
+      "respawn_of": "S-CL-005",
+      "family": "seasonality",
+      "instrument": "BTC-USD",
+      "measured_trips_per_bar": 0.03376,
+      "pilot": {
+        "outcome": "continue",
+        "window_bars": 889,
+        "completed_trades": 30,
+        "regimes_spanned": 3,
+        "pilot_sharpe": -0.0515003925805947,
+        "pilot_net_return": -0.3604334715971592
+      }
+    },
+    "S-CL-011": {
+      "respawn_of": "S-CL-006",
+      "family": "rsi_reversion",
+      "instrument": "ISUS",
+      "measured_trips_per_bar": 0.01167,
+      "pilot": {
+        "outcome": "continue",
+        "window_bars": 2572,
+        "completed_trades": 30,
+        "regimes_spanned": 3,
+        "pilot_sharpe": 0.0466161035765554,
+        "pilot_net_return": 1.5045179374775883
+      }
+    },
+    "S-CL-012": {
+      "respawn_of": "S-CL-007",
+      "family": "breakout",
+      "instrument": "BTC-USD",
+      "measured_trips_per_bar": 0.02166,
+      "pilot": {
+        "outcome": "continue",
+        "window_bars": 1385,
+        "completed_trades": 31,
+        "regimes_spanned": 3,
+        "pilot_sharpe": 0.029746196631191022,
+        "pilot_net_return": 0.776260210070602
+      }
+    }
+  }
+}

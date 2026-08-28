@@ -23236,3 +23236,85 @@ queue's second entry (carry → ratio family) against the same eligible
 universe, and the parked shortfall waits on data, not on code.
 
 Status: **M14 BLOCKED, unchanged.**
+
+---
+
+## Addendum 125 — the KK queue walked to the end; the turnover finding; five candidates pass their pilots
+
+**Date:** 2026-08-28
+**Suite:** 3,450 collected, 3,443 passed, 0 failed, 7 skipped — unchanged;
+the loop operated.
+**Pool:** 174 folded trials (+28 this act: 8 screens, 10 spawns, 10
+pilots), one deliberately unresolved (`CALIBRATION-2026-08-28`).
+
+The operator authorised the queue to run without per-idea approval. Effects
+2–8 of the known-knowns inventory were walked in queue order over the
+eligible universe (`scripts/loop_kk_queue.py`), then one respawn round
+(`scripts/loop_repilot.py`) acted on the pass's own systematic finding.
+
+### Where no look was spent, and why
+
+* **volatility_risk_premium** — SPEC SILENT (`threshold_macro`, no
+  convention): a screen that cannot spawn is a look bought for nothing.
+* **low_volatility** — on a single long-only instrument the vol-scaled
+  position never goes flat: no off-sample for the screen, zero round trips
+  for the pilot. The published effect is cross-sectional; waits on a wider
+  eligible universe.
+* **short_term_reversal on BTC-USD** — pilot window infeasible ex ante
+  (2,400 bars needed, 2,181 held): neither screen nor spawn spent.
+
+### What the screens said (dev window only, sign decides, no ruled threshold)
+
+* **carry** (the one eligible pair, as the ratio-rotation the long-only
+  mandate permits): **absent** — chosen leg 11.08 bps/day vs unchosen
+  13.56 over 1,320 held bars. Its turnover (0.00227 trips/bar) was measured
+  inside the registered screen trial, as the family postdates Phase 1.
+* **value/stretch**: ISUS present (6.96 vs 3.05); BTC absent — dip-buying
+  BTC was negative (−8.95 on-signal), recorded.
+* **seasonality**: present on BOTH (ISUS 5.38 vs 3.58; BTC 13.00 vs 8.86).
+* **short_term_reversal**: ISUS present, strongly (7.90 vs 1.96).
+* **breakout** (grade B): ISUS absent (3.68 vs 4.02); BTC present,
+  strongly (25.03 vs −1.72).
+
+### THE FINDING: the family turnover mis-sizes every pilot window
+
+S-CL-003…007 all died on the trade-count door, most by a hair (29/30,
+28/30, 25/30, 24/30, 21/30). The cause is systematic: the window rule
+sizes from the SESSION-UNIVERSE family turnover (Phase 1), and every pilot
+measured this instrument's actual turnover LOWER — so every window came
+out a few trades short. The pilots did exactly their job: each kill
+produced an instrument-level turnover measurement.
+
+### The respawn round: the loop feeding on its own measurements
+
+R-CL-22 counts a window change as a new spawn, and the pilot window
+derives from the turnover estimate — so the corrected estimates arrived as
+respawns citing their predecessors (R-CL-20), each turnover cited to the
+pilot trial that measured it, the park rule stated before any pilot ran.
+The measured estimate centres the expected count exactly on the minimum,
+so these could have died again; the rule decided, not a chosen number.
+
+**All five CONTINUE:**
+
+| id | re: | family / instrument | trades | window | regimes |
+|---|---|---|---|---|---|
+| S-CL-008 | 003 | stretch_reversion / ISUS | 32 | 1,740 | 3 |
+| S-CL-009 | 004 | seasonality / ISUS | 30 | 644 | 3 |
+| S-CL-010 | 005 | seasonality / BTC-USD | 30 | 889 | 3 |
+| S-CL-011 | 006 | rsi_reversion / ISUS | 30 | 2,572 | 3 |
+| S-CL-012 | 007 | breakout / BTC-USD | 31 | 1,385 | 3 |
+
+Pilot performance is on the record with `threshold: unruled`, consulted by
+nothing.
+
+### Where the loop stands
+
+The KK tier's queue is exhausted for the eligible universe: two effects
+structurally waiting (VRP on a convention, low-vol on universe width), one
+parked (ts_momentum on BTC), several honest absences, **five candidates
+through their pilots**. The next station is the judgment: sweeps (every
+variant a counted trial), gate 1's eight doors, the creation score on the
+held-out window — the estate's one honest look, spent deliberately, batch
+registered before it is seen.
+
+Status: **M14 BLOCKED, unchanged.**
