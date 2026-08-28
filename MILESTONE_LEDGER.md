@@ -22950,3 +22950,88 @@ prospective row in the pool's history.
 Status: **M14 BLOCKED, unchanged.** Nothing queued, nothing deferred: the
 creation loop's in-repo surface is complete, its pending decisions are taken
 and traced, and the pool records what each cost.
+
+---
+
+## Addendum 121 — the three entry stations built: data gate, tier budget, known-knowns inventory
+
+**Date:** 2026-08-28
+**Suite:** 3,420 collected, 3,413 passed, 0 failed, 7 skipped — up from
+3,379/3,372; the delta is exactly the 41 tests added
+(`test_data_gate.py` 19, `test_tier_budget_and_known_knowns.py` 22).
+
+The unturned-stones sweep found the loop's ENTRY stations existed only as
+YAML nodes: every module built so far sits from the spawn onward, and
+nothing implemented the gate a lead passes to reach the spawn. Three
+modules close that, each gap named before its build (R3).
+
+### `research/data_gate.py` — station 1
+
+Hard kills (history < 504 bars — chosen a priori, one trading year plus the
+estate's standard warm-up; tradeable None-or-False, absence of an
+eligibility record is NOT eligibility, M5's design; a declared point-in-time
+defect), waivers with stated consequences on `shortlist`'s §46 pattern
+(close-only panels — Yang-Zhang unavailable, close-to-close fallback;
+interior gaps over 7 calendar days — the BTC missing-November precedent),
+and per-cell CANNOT-TEST at `bars × family a-priori turnover` against a
+provenance-carrying minimum — R-CL-22's wording literally: no rule bound at
+this station, the pilot verifies the estimate later. FILTERED labels only;
+blank provenance, bar size or minimum-provenance refused; **no parameter
+lowers a floor** (pinned by signature inspection) — the remedy branch's four
+routes ride verbatim on every not-ready verdict.
+
+**A property of the estate, recorded because the gate found it on its first
+real look:** the working ETF panel (`gtaa5_basket_prices_raw.csv` and
+siblings) is CLOSE-ONLY — date plus one price per instrument. That is a
+standing OHLC waiver on every current instrument; the remedy is data
+sourcing (route 2), not code.
+
+### `research/tier_budget.py` — R-CL-14 implemented
+
+`OPENING_SPLIT` 50/35/15 carried as a RULING (primary source: R-CL-14),
+never a tunable. `re_rule` admits only survival COUNTS — no argument is
+named for returns, P&L, Sharpe or score, pinned by signature test, the same
+unrepresentable-temptation construction as the shape map. Minimum forward
+count and shrinkage weight both REQUIRED with provenance (both on the
+spec's unmeasured list; R-CL-18's pattern — the ruling names the shrinkage
+DIRECTION and no figure). One tier below the minimum refuses the WHOLE
+re-ruling — moving budget between tiers on asymmetric evidence is the
+rotation the ruling forbids. All-tiers-dead holds the prior with the forced
+weight stated rather than silently applied. Rates, not raw counts: a tier
+given more tries wins nothing by the tries (pinned).
+
+### `research/known_knowns.py` — R-CL-22's inventory node
+
+The spec's eight effects verbatim — trend, carry, value, low-vol,
+seasonality, short-term reversal, VRP, breakout — each with a primary
+citation and the research protocol's grade. **Seven grade A; `breakout` is
+grade B** (Turtle rules: practitioner-published, informally replicated,
+widely sold) and the grade is pinned by test so promotion to A is a
+deliberate deletion, not a drift. Every entry names its shape in the map's
+closed vocabulary, asserted by test against `SHAPE_TO_FAMILY` — a queue
+entry outside the vocabulary would feed SPEC SILENT forever. VRP's entry
+carries its own warning: it maps to `threshold_macro`, which has NO
+convention, so it feeds SPEC SILENT today and its budget share re-routes
+under fix 5 — listed anyway, because the queue records what is KNOWN.
+Long-only caveats ride on carry and value where the classic construction
+needs a short leg. `by_name` refuses unknown effects with the KU route
+named: an effect not on the list enters as known_unknown, not by editing
+the list mid-screen.
+
+### Trials
+
+**None consumed.** Nothing here computed a statistic over returns: the gate
+is admission criteria, the budget is arithmetic over counts, the inventory
+is a cited list.
+
+### Still pending outside this repo's reach
+
+The scorecard regeneration still refuses on the Excel file lock
+(`Adaptive_Apex_Strategy_Scorecard_Final_3.xlsx` open in Excel); re-run
+`python scripts/regenerate_scorecard.py --generated-on 2026-08-28` once
+closed — nothing is lost, the JSONL records are the source.
+
+Status: **M14 BLOCKED, unchanged.** The loop's in-repo surface now runs
+station 1 through the forward feedback: gate → tier budget → inventory →
+edge screen → bind → spawn → pilot → gates → judge → telemetry → attribution
+→ lessons.
