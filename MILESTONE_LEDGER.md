@@ -23035,3 +23035,64 @@ Status: **M14 BLOCKED, unchanged.** The loop's in-repo surface now runs
 station 1 through the forward feedback: gate → tier budget → inventory →
 edge screen → bind → spawn → pilot → gates → judge → telemetry → attribution
 → lessons.
+
+---
+
+## Addendum 122 — the edge-screen record: the question, registered before the look
+
+**Date:** 2026-08-28
+**Suite:** 3,438 collected, 3,431 passed, 0 failed, 7 skipped — up from
+3,420/3,413; the delta is exactly the 18 tests added (`test_edge_screen.py`).
+
+The last unwired seam between the entry stations and the registry: the
+spec's `edge_screen` node has the graph edge
+`[edge_screen, trial_registry, episode]`, and no record shape existed — a
+screen run without one produces a finding nobody registered, the exact
+uncounted-trial defect KC4 prices.
+
+### `research/edge_screen.py` — the contract, not the screen
+
+The screening statistics themselves (predictive regression, event study,
+anomaly search) each consume a look at the data and are the loop's
+OPERATION; what is buildable without spending a look is the shape of the
+question and the guarantee it is registered before it is answered.
+
+**`ScreenRecord`** — the spec's five fields, closed where it counts:
+
+* **Tier semantics enforced at construction.** known_known must name an
+  inventory effect AND match that entry's recorded shape — confirming
+  Jegadeesh with a breakout screen confirms nothing, it is a known_unknown
+  hypothesis about a known name. known_unknown requires the mechanism in
+  enough words to be wrong. unknown_unknown is hypothesis-free by
+  definition, its record is a LEAD (`spawnable` False, the spec's words:
+  "output is a lead, never a strategy") — and a UU record citing an
+  inventory effect is refused as tier-shopping, because a known effect
+  screened from the exploratory tier would deflate against the smaller
+  exploratory pool.
+* **Regime is not an input — unrepresentable.** The spec: "regime label is
+  NOT an input here (joins later at trial_registry)". No field admits one,
+  pinned by field-name inspection; likewise no result/score/pnl field.
+* **Shape refused outside the map's closed vocabulary** at the screen,
+  where the question is still cheap to restate, rather than at bind.
+* **`direction` ∈ {positive, negative}** — R1: chosen a priori; the spec
+  names the field and no vocabulary. It is the SIGN of the detected
+  conditional return, not a position side: a long-only estate turns a
+  negative edge into avoidance, never a short.
+
+**`open_screen`** registers one prospective EPISODE trial per screen and is
+the only path to a `ScreenRecord` with a counted id — the registry refuses
+a registration arriving with a result, so the ordering guarantee is
+structural. Resolution goes through `trial_registry.resolve`, whatever the
+screen found ("no measurable edge" is an answer).
+
+### Trials
+
+**None consumed** — the contract computes no statistic; the first EPISODE
+row it writes will be the first actual screen.
+
+Status: **M14 BLOCKED, unchanged.** The station chain is now closed
+end-to-end: gate → tier budget → inventory → **edge screen → registry
+(episode)** → bind → spawn → pilot → gates → judge → telemetry →
+attribution → lessons. The scorecard regeneration still refuses on the
+Excel file lock; re-run `python scripts/regenerate_scorecard.py
+--generated-on 2026-08-28` once the workbook is closed.
