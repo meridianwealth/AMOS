@@ -22564,3 +22564,91 @@ telemetry — the loop's own recorded dependency, not a gap in this build. The
 strategy creation loop engine is built: accounting spine, five-gate judge
 calibrated on known outcomes, manufacturing line walkable end to end, and the
 scorecard as generated output.
+
+---
+
+## Addendum 116 — Phase 6's receiving half: the pipeline is ready, the tap is governance
+
+**Date:** 2026-08-28
+**Suite:** 3,347 collected, 3,340 passed, 0 failed, 7 skipped (3,334 / 3,327
+before; **+13 collected, +13 passed**).
+
+The operator's direction: the forward pipeline should be READY, with one
+strategy threaded through to prove every joint holds — without manufacturing
+forward evidence. `research/forward_feedback` and
+`scripts/phase6_pipeline_check.py`.
+
+### What was built
+
+**The attribution router (R-CL-12).** The spec's failure_attribution table as
+pure routing: first causal dial crossed (cost, delay, parameter, regime lag —
+the F28 order resolves "first", since one snapshot has no time axis between
+dials) names the cause and routes the lesson, never editing the recipe. An
+unmeasured dial is SKIPPED with a reason — never crossed, never safe — and an
+entirely empty profile REFUSES: attribution over missing instrumentation
+would route every fade to genuine decay and retire strategies on absent
+sensors.
+
+**The running-score ledger (F25)** — the fifth `CandidateLedger` wrapper,
+exactly as addendum 99 recorded it should be. `initialise()` sets F25 = the
+creation score, the ONE evidence-free write, because the spec defines it as a
+statement about the creation record. `update_from_forward()` REFUSES an
+update without its trade-evidence reference (forward evidence must never be
+manufactured here) and REFUSES any exchange rate without a ruling reference —
+**R-CL-18 leaves the paper/live rates unruled until first forward data, so
+today the forward path refuses everything. The pipe exists; the tap is
+governance.**
+
+### THE PIPELINE CHECK CAUGHT A CONFORMANCE BUG ON ITS FIRST RUN
+
+The first router draft treated the bad-luck dial as a fifth cause and routed
+its breach to "no action". **The spec's `monte_carlo_learning` table separates
+three states the draft conflated:** drawdown INSIDE the envelope is luck (no
+action); outside it WITH a causal dial crossed attributes to that dial;
+outside it with NOTHING crossed is *"falsified, not unlucky"* — genuine
+decay, retire. The synthetic snapshot (drawdown 0.31 against an envelope of
+0.25, nothing else crossed) came back "no action" where the spec demands
+retirement.
+
+Corrected: the bad-luck dial left the causal order — it is an ENVELOPE, not a
+cause — and the three-way is now explicit, with the caught case pinned by
+`test_drawdown_outside_the_envelope_with_nothing_crossed_is_decay_not_luck`.
+**This is precisely what the operator's "populate one field and check" was
+for: the bug cost nothing today and would have mis-routed the first real
+retirement decision.**
+
+### The check itself, and what was and was not real
+
+`phase6_pipeline_check.py` threads the top calibration scorer (S064, breakout
+on BTC-USD, creation score 0.7911) through the pipeline:
+
+1. **REAL:** F25 initialised at 0.7911 — evidence-free by the spec's own
+   definition.
+2. **REAL refusal:** the forward update path refused its unruled exchange
+   rate, as it must.
+3. **SYNTHETIC, marked in every line:** one telemetry snapshot through the
+   router — cost dial honestly None (registry empty), drawdown breaching —
+   routed to genuine decay.
+4. **DRY:** the Forward-record row printed, `kind: PIPELINE_CHECK —
+   SYNTHETIC, NOT EVIDENCE`, and written NOWHERE.
+
+No file was written; no store carries the synthetic record; the KC4 pool is
+untouched.
+
+### What Phase 6 still waits for, precisely
+
+Live telemetry from the venue adapter (deployment spec), forward trades, and
+two rulings the structures now actively demand: the paper/live exchange rates
+(R-CL-18) and — when real telemetry first arrives — the F28 dials the
+calibration could not measure (cost above all, blocked on open item #36).
+Connecting a lane is now "supply the input and cite the ruling"; every
+refusal message says which.
+
+### Trials
+
+None consumed. The synthetic snapshot never entered any evidence store.
+
+Status: **M14 BLOCKED, unchanged.** The creation loop engine stands complete:
+Phases 0-5 built and calibrated, Phase 6's receiving half built and
+smoke-tested end to end. The loop is ready for its first spawned batch and,
+separately, for its first real telemetry.
