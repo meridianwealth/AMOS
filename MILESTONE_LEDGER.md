@@ -22120,3 +22120,99 @@ spawner` in the spec: judge validated on known outcomes, the first honest
 survival rate, the deflation hurdle the loop actually faces — CALIBRATION, not
 a batch; survivors become re-spawn candidates under new ids and none receives
 status passed).
+
+---
+
+## Addendum 110 — the calibration run: 83 judged, 0 would pass, and the judge's verdict agrees with history
+
+**Date:** 2026-08-28
+**Suite unchanged** (3,257 / 3,250) — the runner is a script, not a test.
+
+Creation-loop Phase 3's deliverable: `calibration_run_before_spawner`, the
+full judge over the already-measured strategies. **CALIBRATION, not a batch:**
+every row carries `kind: CALIBRATION` and the note that no status is minted —
+a survivor would be a re-spawn candidate under a new id (R-CL-20), and none
+survived.
+
+### The run, and its own registration
+
+`scripts/calibration_run.py` reconstructs each strategy from the same sources
+the measurement runner used — family, universe and candidate from the
+conviction register's note; returns from `run_specifications`' own rules on
+the same price panel; the held-out window as the most-recent 25% by the
+runner's own `walk_forward_score` convention. `holdout.partition` was read
+first and deliberately NOT used: its contract is the scenario corpus, and
+wrapping price dates to fit it would be using a module against its own
+refusals.
+
+**The run registered ITSELF in the KC4 pool before computing any verdict** —
+`CALIBRATION-2026-08-28`, type `held-out batch`, the pool's first PROSPECTIVE
+row (prospective share was 0.0%). The batch's question genuinely preceded its
+answer. Pool: 139.
+
+### The numbers
+
+**83 judged · 24 skipped with reasons · 74 FAILED · 9 CANNOT_EVALUATE · 0
+passed.**
+
+* **Effective trials: 16 by ONC, against 83 nominal.** The deflation hurdle
+  the loop actually faces, measured for the first time: the 83 reconstructed
+  holdout streams are, by lower-tail clustering, about sixteen independent
+  bets. Trial SR variance 0.000515, measured from the pool.
+* **Creation scores: min 0.0003, median 0.32, max 0.79.** ZERO of 83 clear
+  0.95. The best strategy in the estate reaches a 79% probability that its
+  held-out Sharpe beats the expected maximum of 16 random tries.
+* **What failed them:** sample_sufficiency 66 of 74 — MinTRL is the estate's
+  binding constraint, exactly as addendum 104's table predicted (a daily-SR
+  0.02 strategy needs ~6,800 bars; the holdout slices hold ~1,100) — and
+  parameter_plateau 19, which means **19 strategies sit beside a
+  negative-scoring neighbour in their own pre-registered grid**.
+* **g3 median retention 0.94** — the surviving edges hold up out-of-sample
+  remarkably well as a POPULATION (survivorship within the register noted:
+  these are the 83 that were runnable at all).
+* **g4 median correlation-to-book 0.28, max 0.42** — no candidate is
+  disqualifyingly redundant against an equal-weighted book of its peers.
+* The 9 CANNOT_EVALUATE split two ways, both honest: 5 blocked on the
+  regime-lag door (no per-strategy filtered/smoothed label run — an estimator
+  config would be a counted trial, deliberately not spent in calibration),
+  and 4 blocked on MinTRL's "never" (negative held-out Sharpe: no track
+  record length exists at which those edges become significant).
+
+### What the calibration validates
+
+**The judge agrees with the estate's own history without having read it.**
+The measurement campaign's standing conclusion (addendum "the weaponry, then
+the test") was that none of the testable specifications survives; the judge,
+built this week from rulings and literature, reaches the same conclusion
+through entirely different machinery — MinTRL and the plateau rather than KC1
+and SPA. Two independent instruments pointing the same way is the calibration
+the spec wanted.
+
+**And the run demonstrates the loop's central claim concretely:** deflating
+against the CLUSTERED 16 rather than the nominal 83 is a ~5x difference in
+the hurdle's input, and deflating against the old ledger's 5 would have been
+generous by another factor of three.
+
+### Honest limits, on every row
+
+`holdout_is_lab_unseen: false` — the 25% was reserved by convention, but
+these strategies' full histories were visible to the sessions that specified
+them. The first TRUE holdout arrives with the first spawned batch. The cost
+and KC doors are CANNOT_EVALUATE by standing disposition; the KC verdicts in
+`post_test.jsonl` remain the record for those.
+
+24 skips are all one cause: cross-sectional or data-dependent families
+(`xs_momentum`, `ratio`, `low_vol`, `vol_target`, `event`) whose rules need
+inputs beyond the per-asset price panel. Reported, never approximated.
+
+### Trials
+
+One consumed: the batch itself, registered prospectively. The per-strategy
+grid recomputations re-run pre-registered sweeps already counted via the
+measurements' own comparison counts; nothing was selected from them.
+
+Status: **M14 BLOCKED, unchanged.** Phase 3 COMPLETE — the judge is built,
+validated on known outcomes, and the loop's first honest numbers exist:
+survival rate 0/83, effective trials 16, and MinTRL as the binding constraint.
+Phase 4 — the manufacturing line (shape→family map, spawn, pilot, ensemble,
+nested test) — is next.
