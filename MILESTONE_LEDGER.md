@@ -22728,3 +22728,79 @@ Status: **M14 BLOCKED, unchanged.** Phase 6's in-repo work is COMPLETE: the
 receiving structures, the carrying loop, and a declared placeholder proving
 the path end to end. The creation loop engine has no unbuilt leg left inside
 this repository.
+
+---
+
+## Addendum 118 — the venue leg: both adapters connected read-only, and the fills corroborate the registry
+
+**Date:** 2026-08-28
+**Suite:** 3,365 collected, 3,358 passed, 0 failed, 7 skipped (3,356 / 3,349
+before; **+9 collected, +9 passed**).
+
+The operator's direction: connect to the venue adapters.
+`connectors/venue_telemetry` and `scripts/capture_venue_telemetry.py`.
+
+### What existed and what did not
+
+The adapters existed for MARKET DATA and ORDERS: `kraken_adapter` carried its
+private API base URL marked *"for future use"* with no implementation, and
+`ibkr_state_provider._fills_recent` read executions nobody converted. The
+telemetry leg — fills back out, measured, into the Phase 6 seam — did not
+exist. Built as one module.
+
+**READ-ONLY BY CONSTRUCTION.** The two endpoints are Kraken `TradesHistory`
+(implemented here with HMAC-SHA512 signing, the venue's own scheme) and
+IBKR's `/iserver/account/trades` via the existing provider — both queries,
+neither able to place, amend or cancel. The module imports no order path.
+Credentials are read by the estate's own variable names and **never printed**;
+error messages name the variable, not the value.
+
+### BOTH VENUES ANSWERED
+
+* **Kraken: authenticated, 7 fills read** — the account's real trading
+  history.
+* **IBKR: the local gateway responded** (0 current-day executions — nothing
+  traded today, which is the true state).
+
+### The fills corroborate the cost registry, independently
+
+The captured Kraken history contains, at matching notionals:
+
+| fills | fee | registry schedule |
+|---|---|---|
+| XBTUSD pair at ~$13.48 notional | **80.0 bps** | **v2 (80bps/side)** — this IS the 2026-07-31 measurement pair the ledger records at "$13.48 notional" |
+| XBTUSD pair at ~$7.16 notional | **40.0 bps** | **v1 (40bps/side)** — the original measurement |
+
+**The venue's own records, read through the new leg, reproduce both
+registered schedules exactly.** A second, independent path to the same two
+numbers the registry carries — the kind of cross-validation open item #37's
+governance-clean re-measurement wants, arrived as a by-product.
+
+### Attribution, or holding — never guessing
+
+A fill becomes `kind: REAL` telemetry only when ATTRIBUTED to a loop strategy
+(the router keys the F28 profile on `strategy_id`). **Nothing the loop has
+spawned has traded, so all 7 fills are held** in
+`data/forward/fills_unattributed.jsonl` with the reason on every row — a fill
+assigned by guesswork would be forward evidence manufactured at the seam.
+Attribution arrives with the deployment spec's order tagging (client order
+ids carrying the strategy id). Holding is idempotent by (venue, fill_id):
+the second capture run held 0.
+
+Per-field honesty is pinned by test: `observed_cost_bps` is measurable from
+the fill (fee/notional); `observed_delay_bars` is NOT (it needs the loop's
+signal timestamp, which lives with order submission); drawdown and regime
+fields are the loop's accounting, not the venue's. An IBKR execution without
+a commission field yields None, never zero — the ISUS schedule's own lesson.
+And the REAL-row schema is asserted equal to the intake schema, so the
+monitor cannot refuse a real row on arrival.
+
+### Trials
+
+None consumed — read-only queries of standing account history; nothing run,
+nothing selected.
+
+Status: **M14 BLOCKED, unchanged.** The venue leg is connected: fills flow
+from both adapters, unattributed history is held as evidence, and the first
+tagged order the deployment spec places will become the loop's first REAL
+telemetry row with zero further build.
