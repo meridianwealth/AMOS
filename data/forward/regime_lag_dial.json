@@ -1,0 +1,53 @@
+{
+  "measured_on": "2026-08-28",
+  "trial_id": "ESTIMATOR-CONFIG-SESSION-DAILY-2026-08-28",
+  "instrument_class": "session-market, 1d",
+  "config": {
+    "vol_quantile": 0.7,
+    "min_history": 252
+  },
+  "per_instrument": {
+    "EFA": {
+      "median_lag_bars": 0.0,
+      "mean_lag_bars": 0.3248730964467005,
+      "worst_lag_bars": 13,
+      "transitions": 278,
+      "unresolved": 81,
+      "caught": 197
+    },
+    "GSG": {
+      "median_lag_bars": 0.0,
+      "mean_lag_bars": 0.38181818181818183,
+      "worst_lag_bars": 22,
+      "transitions": 272,
+      "unresolved": 52,
+      "caught": 220
+    },
+    "IEF": {
+      "median_lag_bars": 0.0,
+      "mean_lag_bars": 0.22580645161290322,
+      "worst_lag_bars": 8,
+      "transitions": 296,
+      "unresolved": 48,
+      "caught": 248
+    },
+    "SPY": {
+      "median_lag_bars": 0.0,
+      "mean_lag_bars": 0.18614718614718614,
+      "worst_lag_bars": 10,
+      "transitions": 279,
+      "unresolved": 48,
+      "caught": 231
+    },
+    "VNQ": {
+      "median_lag_bars": 0.0,
+      "mean_lag_bars": 0.34673366834170855,
+      "worst_lag_bars": 13,
+      "transitions": 275,
+      "unresolved": 76,
+      "caught": 199
+    }
+  },
+  "regime_lag_dial_bars": 0.0,
+  "aggregation": "worst median across instruments \u2014 a dial set to the friendliest instrument would pass the precondition on markets where the label runs slower than the strategy holds"
+}

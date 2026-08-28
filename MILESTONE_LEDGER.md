@@ -22869,3 +22869,84 @@ None consumed — pure contracts, conversions and file mechanics.
 
 Status: **M14 BLOCKED, unchanged.** Creation-loop: every phase's in-repo work
 is complete, through to the contract the next spec builds against.
+
+---
+
+## Addendum 120 — the three pending decisions, taken under the protocol; the regime-lag dial measured at the cost of one counted trial
+
+**Date:** 2026-08-28
+**Suite:** 3,379 collected, 3,372 passed, 0 failed, 7 skipped — unchanged;
+this act is a measurement, a lesson closure and a design adoption, none of
+which is a test.
+
+The operator directed that pending decisions be taken through the research
+protocol rather than queued as rulings. Three were open from addendum 119.
+
+### A — the order-tag scheme: ADOPTED as built
+
+`AMOS1-<strategy_id>-<signal_at>-<sequence>` (contracts/order_tagging,
+addendum 119). **Grade "" — a design decision**, chosen a priori, with its
+constraints stated (Kraken must use `cl_ord_id`; classic `userref` is int32)
+and its round trip pinned by test. Nothing in the register conflicts; no
+literature bears on an ID format. Binding on the deployment spec by being the
+contract that spec's orders must satisfy — a later amendment is a new scheme
+version (`AMOS2`), never an edit, because fills tagged under the old scheme
+must stay parseable forever.
+
+### B — the placeholder lesson: CLOSED BY REASONED REJECTION
+
+`LESSON-PLACEHOLDER-0001` rejected with the reason on the record: the
+pipeline exercise it existed for is complete, the standing marker is the
+telemetry seam row itself (which remains), and an open placeholder would
+pollute the real-backlog count. **Rejection is first-class** — declined with
+a reason, not implemented — which is precisely the close `lesson_ledger`'s
+semantics exist to make honest. Open lessons now: **0 total, 0 REAL.**
+
+### C — the regime-lag dial: MEASURED NOW, one counted trial
+
+**The decision:** the dial gates a PRECONDITION — the nested test refuses to
+run until the label passes the lag test — so deferring the measurement means
+the first spawned strategy stalls exactly when the loop is meant to start.
+Spending the trial converts a future stall into a present, priced
+measurement. R-CL-19 binding as written: one `estimator config` per
+instrument class, counted — **registered PROSPECTIVELY as
+`ESTIMATOR-CONFIG-SESSION-DAILY-2026-08-28` before any label was computed**,
+resolved with the measurement. Pool: 141.
+
+**Config:** the estimator's registered defaults (vol_quantile 0.70,
+min_history 252), daily bars, session-market class (EFA/GSG/IEF/SPY/VNQ).
+Changing any number would have been a second config and a second counted
+trial; none was changed.
+
+**The measurement:**
+
+| instrument | median lag | mean | worst | caught / transitions | unresolved |
+|---|---|---|---|---|---|
+| EFA | 0 | 0.3 | 13 | 197 / 278 | 81 |
+| GSG | 0 | 0.4 | 22 | 220 / 272 | 52 |
+| IEF | 0 | 0.2 | 8 | 248 / 296 | 48 |
+| SPY | 0 | 0.2 | 10 | 231 / 279 | 48 |
+| VNQ | 0 | 0.3 | 13 | 199 / 275 | 76 |
+
+**Dial = 0 bars** (worst median across instruments — the conservative
+aggregation, since a dial set to the friendliest instrument would pass the
+precondition on markets where the label runs slower than the strategy holds).
+
+**The honest reading, recorded with the number:** the filtered label
+typically catches a regime ON the transition bar — but **17-29% of
+transitions are UNRESOLVED**: brief regimes end before the filter ever
+declares them, with worst-case catches at 8-22 bars. The estimator's failure
+mode is MISSED SHORT REGIMES, not late catches. `LagMeasurement`'s own door
+already prices this (more misses than catches fails regardless of the
+median), and the per-instrument unresolved counts ride in
+`data/forward/regime_lag_dial.json` beside the dial so no consumer sees the
+zero without the caveat.
+
+### Trials
+
+**One consumed** — the estimator config, prospective, resolved. The second
+prospective row in the pool's history.
+
+Status: **M14 BLOCKED, unchanged.** Nothing queued, nothing deferred: the
+creation loop's in-repo surface is complete, its pending decisions are taken
+and traced, and the pool records what each cost.
