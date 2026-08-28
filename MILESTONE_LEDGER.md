@@ -22494,3 +22494,73 @@ Status: **M14 BLOCKED, unchanged.** Phases 0-4 of the creation loop are
 complete. Phase 5 (the scorecard as generated output) and Phase 6 (forward
 feedback lanes, blocked on the deployment spec's telemetry) remain per the
 build order.
+
+---
+
+## Addendum 115 — Phase 5: the workbook becomes a report, and the writer refuses moved headers
+
+**Date:** 2026-08-28
+**Suite:** 3,334 collected, 3,327 passed, 0 failed, 7 skipped (3,324 / 3,317
+before; **+10 collected, +10 passed**).
+
+Creation-loop Phase 5 — `reporting/scorecard_writer` and
+`scripts/regenerate_scorecard.py`.
+
+### The direction of truth
+
+The F-series workbook is the loop's data model and had ZERO writers — the
+exact failure `post_test_record` diagnosed for the v1.7 book: *"the cause is
+not a format, it is a WRITER."* Its `Post-test outcomes` sheet sat empty for a
+month beside complete runs on disk, because filling it meant a human typing
+hashes into Excel.
+
+**The records are the source; the workbook is a REPORT.** `kc4_pool.jsonl`
+and the calibration records render into the template's sheets. Regeneration
+is idempotent — pinned by test — and **a hand edit typed into a generated
+sheet is LOST on the next run, deliberately and also pinned by test**: making
+hand edits survive would re-create the two-source drift (R-002's shape) the
+archive/live split just resolved.
+
+### The header contract
+
+Headers are NEVER written; they carry the ratified schema and its provenance
+comments. The writer verifies each expected header's leading token and
+**REFUSES on a mismatch** — a value under a moved column is worse than no
+value, and a template whose schema has drifted should stop the report, not
+receive it.
+
+### R-CL-24 at the write boundary
+
+`scorecard_row` refuses `status='passed'` for a strategy whose
+`has_silent_e_field` flag is set — the ruling's bar, enforced at the last
+gate before the record becomes what operators read. The status vocabulary is
+closed (shadow / passed / failed:… / parked:… / retired:… / calibration);
+`calibration` admits silent fields because it certifies nothing, and **no
+calibration row may ever read `passed`** (R-CL-20) — the regeneration script
+hard-codes `calibration` for the judged 83.
+
+### What is deliberately not written
+
+The **Forward record** sheet keeps its headers and stays EMPTY: Phase 6's
+lanes are blocked on the deployment spec's telemetry, and placeholder rows
+would manufacture forward evidence.
+
+### The first real regeneration was REFUSED, correctly
+
+The live workbook is locked by Excel on the operator's machine, and the
+script's refusal fired as designed: *"the book is generated output; close it
+and re-run — nothing is lost, the records are the source."* The regeneration
+is one command once the file closes; the records it would render — 139 trial
+rows, 83 judge rows, 83 calibration-status card rows, 0 forward rows — are
+all committed.
+
+### Trials
+
+None consumed.
+
+Status: **M14 BLOCKED, unchanged.** Creation-loop Phases 0-5 COMPLETE. Phase
+6 (forward feedback lanes) remains blocked on the deployment spec's live
+telemetry — the loop's own recorded dependency, not a gap in this build. The
+strategy creation loop engine is built: accounting spine, five-gate judge
+calibrated on known outcomes, manufacturing line walkable end to end, and the
+scorecard as generated output.
