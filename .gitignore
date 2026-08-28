@@ -42,3 +42,4 @@ artifacts/cross_asset_regime_calls.jsonl
 # in one command; the failure list beside it IS tracked, because which four
 # tickers did not arrive changes what the derived series means.
 artifacts/constituent_volume_raw.csv
+data/cache/

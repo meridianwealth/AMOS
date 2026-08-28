@@ -1,0 +1,65 @@
+# The instrument universe — where the creation loop looks for edge.
+#
+# THE CONTRACT (operator ruling 2026-08-28, ledger addendum 132):
+# * Every series is fetched via the APIs through
+#   adaptive_apex/data_vendors/market_data.py — disk is a disposable cache.
+# * The loop walks this file in WRITTEN ORDER within each class, classes in
+#   written order — a fixed, result-blind sequence, so instrument choice
+#   never leans on a result.
+# * `screening` states each entry's standing under the Sharia screen
+#   (compliance/instrument_screening.py + the §8 crypto table). research_proxy
+#   entries are TESTED for edge but TRADED only via their screened
+#   equivalent, with the substitution risk stated on any nomination.
+# * Adding an entry is an edit with a basis, reviewed like one. An entry
+#   found unscreenable lands in the screening register's rejected bucket
+#   and is not re-asked.
+
+crypto:                       # §8 Group A spot-route — screened, ratified
+  - {symbol: BTC-USD.CC,  source: eodhd, trade_via: "BTC-USD @ kraken",  screening: PASS-section8-groupA}
+  - {symbol: ETH-USD.CC,  source: eodhd, trade_via: "ETH-USD @ kraken",  screening: PASS-section8-groupA}
+  - {symbol: XRP-USD.CC,  source: eodhd, trade_via: "XRP-USD @ kraken",  screening: PASS-section8-groupA}
+  - {symbol: SOL-USD.CC,  source: eodhd, trade_via: "SOL-USD @ kraken",  screening: PASS-section8-groupA}
+  - {symbol: ADA-USD.CC,  source: eodhd, trade_via: "ADA-USD @ kraken",  screening: PASS-section8-groupA}
+  - {symbol: LINK-USD.CC, source: eodhd, trade_via: "LINK-USD @ kraken", screening: PASS-section8-groupA}
+  - {symbol: AVAX-USD.CC, source: eodhd, trade_via: "AVAX-USD @ kraken", screening: PASS-section8-groupA}
+  - {symbol: DOT-USD.CC,  source: eodhd, trade_via: "DOT-USD @ kraken",  screening: PASS-section8-groupA}
+  - {symbol: ATOM-USD.CC, source: eodhd, trade_via: "ATOM-USD @ kraken", screening: PASS-section8-groupA}
+  - {symbol: XLM-USD.CC,  source: eodhd, trade_via: "XLM-USD @ kraken",  screening: PASS-section8-groupA}
+
+equities_screened:            # issuer-certified Sharia funds — tradeable as themselves
+  - {symbol: SPUS.US, source: eodhd, screening: PASS-certified, note: "S&P 500 Sharia (Raqaba board)"}
+  - {symbol: HLAL.US, source: eodhd, screening: PASS-certified, note: "FTSE USA Shariah (Wahed)"}
+  - {symbol: UMMA.US, source: eodhd, screening: PASS-certified, note: "DJ Islamic World (Wahed)"}
+  - {symbol: ISDW.L,  source: eodhd, screening: PASS-certified, note: "MSCI World Islamic UCITS"}
+  - {symbol: ISDE.L,  source: eodhd, screening: PASS-certified, note: "MSCI EM Islamic UCITS"}
+
+equities_research_proxies:    # long unscreened histories; trade via equivalent only
+  - {symbol: SPY.US, source: eodhd, screening: FAIL-as-fund, equivalent: SPUS.US, field: adjusted_close}
+  - {symbol: EFA.US, source: eodhd, screening: FAIL-as-fund, equivalent: ISDW.L, field: adjusted_close}
+  - {symbol: QQQ.US, source: eodhd, screening: FAIL-as-fund, equivalent: HLAL.US, field: adjusted_close}
+  - {symbol: EEM.US, source: eodhd, screening: FAIL-as-fund, equivalent: ISDE.L, field: adjusted_close}
+
+commodities:                  # physical/allocated forms pass; futures forms are rejected
+  - {symbol: GLD.US,  source: eodhd, screening: PASS-physical-metal, note: "allocated gold trust; AAOIFI No.57", field: adjusted_close}
+  - {symbol: SLV.US,  source: eodhd, screening: PASS-physical-metal, note: "allocated silver trust", field: adjusted_close}
+  - {symbol: SGLN.L,  source: eodhd, screening: PASS-physical-metal, note: "iShares physical gold ETC (UCITS trade route)"}
+  - {symbol: GSG.US,  source: eodhd, screening: FAIL-futures-form, equivalent: SGLN.L, field: adjusted_close}
+
+fixed_income:                 # sukuk pass; interest portfolios are rejected structurally
+  - {symbol: SPSK.US, source: eodhd, screening: PASS-certified, note: "DJ Global Sukuk (Raqaba board)"}
+  - {symbol: IEF.US,  source: eodhd, screening: FAIL-riba, equivalent: SPSK.US, field: adjusted_close}
+
+real_estate:
+  - {symbol: SPRE.US, source: eodhd, screening: PASS-certified, note: "S&P Global REIT Sharia"}
+  - {symbol: VNQ.US,  source: eodhd, screening: FAIL-as-fund, equivalent: SPRE.US, field: adjusted_close}
+
+forex:                        # SPOT pairs; permissibility is conditional on the
+                              # contract form at the venue (no leverage, no
+                              # rollover interest / swap-free) — class rule
+                              # recorded, per-venue contract review before any
+                              # trade route is claimed
+  - {symbol: EURUSD.FOREX, source: eodhd, screening: CONDITIONAL-spot-form}
+  - {symbol: GBPUSD.FOREX, source: eodhd, screening: CONDITIONAL-spot-form}
+  - {symbol: USDJPY.FOREX, source: eodhd, screening: CONDITIONAL-spot-form}
+  - {symbol: AUDUSD.FOREX, source: eodhd, screening: CONDITIONAL-spot-form}
+  - {symbol: USDCHF.FOREX, source: eodhd, screening: CONDITIONAL-spot-form}

@@ -23732,3 +23732,51 @@ Nothing was screened, spawned or judged on the new data in this act —
 the fetch is preparation, the looks are counted when the loop runs.
 
 Status: **M14 BLOCKED, unchanged.**
+
+---
+
+## Addendum 132 — API-only data, the instrument universe file, and what stayed on disk and why
+
+**Date:** 2026-08-28
+**Suite:** 3,466 collected, 3,459 passed, 0 failed, 7 skipped.
+**Ruled by Hussain, in session:** on-disk price data is retired as a
+source — the loop fetches via the APIs only; and the loop's search space
+is a written instrument universe, divided by asset class, for background
+creation-loop runs.
+
+### `data_vendors/market_data.py` — the one door to price data
+
+`get_daily(spec)` fetches through EODHD into `data/cache/` — GITIGNORED
+and DISPOSABLE: delete the directory wholesale and everything refetches
+on demand. Kraken is deliberately refused as a history source (public
+OHLC caps at 720 candles — it would silently truncate); it remains the
+trading venue. `to_weekly` derives weekly bars locally — a resample is
+not a fetch; a bar-size change stays a counted new hypothesis when
+tested. Smoke-verified across classes: BTC composite 5,891 bars from
+2010, EURUSD 8,154 bars from 2002 (forex endpoint live), GLD 5,477 from
+2004; cache hit 4ms.
+
+### `config/instrument_universe.yaml` — where the loop looks, by class
+
+crypto (the ten §8 Group A, trade via Kraken) · equities_screened
+(SPUS/HLAL/UMMA/ISDW/ISDE, issuer-certified) · equities_research_proxies
+(SPY/EFA/QQQ/EEM — FAIL-as-fund, each with its screened equivalent) ·
+commodities (GLD/SLV/SGLN physical-metal PASS; GSG rejected,
+futures form) · fixed_income (SPSK sukuk; IEF rejected, riba) ·
+real_estate (SPRE; VNQ rejected) · forex (five spot majors,
+CONDITIONAL-spot-form: permissibility rides on the venue's contract
+form — no leverage, no rollover interest — reviewed per venue before
+any trade route is claimed). The loop walks the file in WRITTEN order —
+a fixed, result-blind sequence.
+
+### What was deleted, and the one thing that was not
+
+Deleted (git history preserves reproducibility of the recorded batches):
+`data/panel_extended/`, `data/crypto_extended/` — this session's fetch
+caches, superseded by the cache-through layer. **Restored after 9 tests
+failed:** `BTCUSDT_1d_full.csv` and sidecars — they are FIXTURES pinning
+the ratified provenance/replay machinery, and "never regress a passing
+test" outranks tidiness; they are no longer any loop path's data source.
+`artifacts/` untouched (append-only standing rule).
+
+Status: **M14 BLOCKED, unchanged.**
