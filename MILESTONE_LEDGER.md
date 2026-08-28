@@ -23160,3 +23160,79 @@ on real cells will ride on trials the registry already counts.
 
 Status: **M14 BLOCKED, unchanged.** Every node in the creation-loop spec
 now has an implementation, a seam, or a dated record of where it lives.
+
+---
+
+## Addendum 124 — the loop's first live pass: two screens, two spawns, two honest kills, and a parked family
+
+**Date:** 2026-08-28
+**Suite:** 3,450 collected, 3,443 passed, 0 failed, 7 skipped — unchanged;
+this act is the loop OPERATING, not being built.
+**Scorecard:** regenerated (workbook unlocked): 140 trial rows, 83 judge
+rows, 83 calibration card rows, forward sheet empty by design.
+
+The operator's word to begin. The pass ran gate → budget → known-knowns →
+screen → spawn → pilot through the loop's own modules
+(`scripts/loop_first_pass.py`, `scripts/loop_second_try.py` — dates
+threaded, no clock, no randomness, idempotent against the pool).
+
+### The order was fixed before any result
+
+Effect: the KK queue's FIRST entry in queue order — trend (MOP 2012, grade
+A). Instruments: the eligibility registry's records in registry order —
+ISUS, SPUS, BTC-USD, the only three permitting new exposure. Progression:
+the effect's published direction as a SIGN check (no significance threshold
+is ruled, so none was invented).
+
+### What each station said
+
+* **ISUS** (proxy SPY, gate ready with the OHLC waiver): screen
+  `SCREEN-ISUS…-TREND-2026-08-28-01` — **edge absent in the published
+  direction**: on-signal 3.52 bps/day (n=3,089) vs off-signal 5.44
+  (n=599), Welch t=−0.20, development window only. No spawn. One trial,
+  honestly spent. (On re-run the pool answer stands — not re-asked.)
+* **SPUS**: gate **NOT READY — 0 bars of history**; the provenance declares
+  the absence (no vendor feed sourced), remedy route 2 on the record,
+  nothing counted.
+* **BTC-USD** (Binance proxy, gate ready; the 31-day hole surfaced as the
+  interior-gaps waiver, exactly the precedent the check was built on):
+  screen — **edge present**: on-signal +16.61 bps/day (n=1,404) vs
+  off-signal −4.00 (n=777), t=1.24, dev window only. **S-CL-001 spawned**
+  (trend → ts_momentum, tier known_known, E15a candidate N=252, one counted
+  trial). **Pilot: KILL — 11 completed trades against the 30 minimum** over
+  the 1,705-bar window. The a-priori family turnover (0.0176 trips/bar,
+  measured on the session universe, declared as an estimate for BTC)
+  over-estimated; the pilot verified the actual count — R-CL-22's division
+  of labour doing precisely its job.
+
+### The respawn, and the park
+
+The kill consulted the trade count only. The one change that answers a
+count shortfall is the pre-registered sweep's shortest (highest-turnover)
+lookback: **S-CL-002 respawned at N=63** under a new id citing S-CL-001
+(R-CL-20/22), with the park rule STATED IN THE SCRIPT BEFORE the pilot ran.
+**Pilot: KILL — 21 trades against 30.** The two remaining sweep members
+(126, 189) have lower turnover than 63, so the shortfall is structural —
+derivable without spending further trials. **ts_momentum PARKS on BTC-USD
+(remedy route 4)**; both spawn trials resolved with their fates.
+
+### Trials
+
+**Six consumed, all prospective:** two screens (episode), two spawns
+(episode), two pilots (pilot-adjustment). Pool: **146 folded trials**, one
+deliberately unresolved (`CALIBRATION-2026-08-28`, the held-out batch).
+Every count-kill tightens nothing and loosens nothing — but every spawn
+raises the deflation hurdle the next candidate must clear, which is the
+pool pricing exactly what this pass cost.
+
+### What the first pass proved
+
+The machine refuses in every direction it was built to refuse: an absent
+edge did not spawn; a missing series did not pass silently; a real edge
+spawned and was still killed on verifiability; a parameter change cost a
+new id and a new trial; a structural shortfall parked the family instead of
+shrinking a window. The loop's next moves, in its own order: the KK
+queue's second entry (carry → ratio family) against the same eligible
+universe, and the parked shortfall waits on data, not on code.
+
+Status: **M14 BLOCKED, unchanged.**

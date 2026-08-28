@@ -1,0 +1,80 @@
+{
+  "run_on": "2026-08-28",
+  "instruments": {
+    "ISUS": {
+      "data_gate": {
+        "ready": true,
+        "waivers": [
+          "ohlc_fields"
+        ],
+        "untestable_cells": [
+          "VOLATILE_ADVANCE",
+          "VOLATILE_DRAWDOWN"
+        ]
+      },
+      "edge_screen": {
+        "trial_id": "SCREEN-ISUS 1D (PROXY SPY)-TREND-2026-08-28-01",
+        "result": "edge absent in the published direction: on-signal mean 3.52 bps/day (n=3089), off-signal 5.44 bps/day (n=599), Welch t=-0.20; development window only, 3688 bars; no significance threshold is ruled, the sign decides progression",
+        "reused": true
+      }
+    },
+    "SPUS": {
+      "data_gate": {
+        "ready": false,
+        "waivers": [
+          "ohlc_fields"
+        ],
+        "untestable_cells": [],
+        "hard_failures": [
+          "history_length: 0 bars"
+        ],
+        "remedy_routes": [
+          "1 pool the family rule across more instruments (width instead of length)",
+          "2 source more history (a costed feasibility task)",
+          "3 change bar size \u2014 treated as a NEW hypothesis, costs rise",
+          "4 park; record shortfall; budget goes elsewhere"
+        ]
+      }
+    },
+    "BTC-USD": {
+      "data_gate": {
+        "ready": true,
+        "waivers": [
+          "interior_gaps"
+        ],
+        "untestable_cells": [
+          "VOLATILE_ADVANCE",
+          "VOLATILE_DRAWDOWN"
+        ]
+      },
+      "edge_screen": {
+        "trial_id": "SCREEN-BTC-USD 1D (PROXY BTCUSDT)-TREND-2026-08-28-01",
+        "result": "edge present in the published direction: on-signal mean 16.61 bps/day (n=1404), off-signal -4.00 bps/day (n=777), Welch t=1.24; development window only, 2181 bars; no significance threshold is ruled, the sign decides progression"
+      },
+      "spawn": {
+        "strategy_id": "S-CL-001",
+        "family": "ts_momentum",
+        "tier": "known_known"
+      },
+      "pilot": {
+        "outcome": "kill",
+        "window_bars": 1705,
+        "completed_trades": 11,
+        "regimes_spanned": 3,
+        "pilot_sharpe": 0.041285574842233115,
+        "pilot_net_return": 2.6590064778049967,
+        "cost_summary": "BTC-USD/kraken/retail_spot: 159.97bps round trip over 3180 bars \u2014 1 RESOLVED from cost_registry (0.0%), 3179 ASSUMED at a declared interim of 80.0bps/side (most conservative registered Kraken schedule (v2, 80 bps/side taker) applied as declared interim to pre-schedule history the registry deliberately refuses to price; R1's rule for the unmeasured is the conservative option). Registry refusal, first of 3179: No cost schedule for BTC-USD/kraken/retail_spot as of 2017-08-17 known by 2017-08-17. No default is applied and no nearest match is substituted."
+      }
+    }
+  },
+  "tier_budget": {
+    "known_known": 0.5,
+    "known_unknown": 0.35,
+    "unknown_unknown": 0.15
+  },
+  "effect": {
+    "name": "trend",
+    "grade": "A",
+    "citation": "Moskowitz, Ooi & Pedersen (2012), 'Time Series Momentum', JFE; replicated across 58 instruments and later out-of-sample"
+  }
+}

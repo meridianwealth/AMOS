@@ -1,0 +1,15 @@
+{
+  "run_on": "2026-08-28",
+  "strategy_id": "S-CL-002",
+  "respawn_of": "S-CL-001",
+  "lookback": 63,
+  "pilot": {
+    "outcome": "kill",
+    "window_bars": 1705,
+    "completed_trades": 21,
+    "regimes_spanned": 3,
+    "pilot_sharpe": 0.040213439002608244,
+    "pilot_net_return": 2.214270253165773,
+    "cost_summary": "BTC-USD/kraken/retail_spot: 159.97bps round trip over 3180 bars \u2014 1 RESOLVED from cost_registry (0.0%), 3179 ASSUMED at a declared interim of 80.0bps/side (most conservative registered Kraken schedule (v2, 80 bps/side taker) applied as declared interim to pre-schedule history the registry deliberately refuses to price; R1's rule for the unmeasured is the conservative option). Registry refusal, first of 3179: No cost schedule for BTC-USD/kraken/retail_spot as of 2017-08-17 known by 2017-08-17. No default is applied and no nearest match is substituted."
+  }
+}
