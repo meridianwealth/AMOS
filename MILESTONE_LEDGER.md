@@ -22288,3 +22288,71 @@ Status: **M14 BLOCKED, unchanged.** Phase 4: 4.1 and 4.2 complete. Next 4.3
 (pilot: window derived from family turnover, continue-or-kill only), then 4.4
 (spec ensemble — needs Yang-Zhang and Rogers-Satchell built, the one specified
 component with no seam), then 4.5 (nested test, default w only).
+
+---
+
+## Addendum 112 — the pilot: two outcomes, a window nobody chooses, and floors nobody lowers
+
+**Date:** 2026-08-28
+**Suite:** 3,292 collected, 3,285 passed, 0 failed, 7 skipped (3,279 / 3,272
+before; **+13 collected, +13 passed**).
+
+Creation-loop Phase 4, item 3 — `research/pilot_test`.
+
+### What it kills on, and what it only records
+
+The spec states the window rule precisely and the pass criterion not at all;
+an unstated threshold is not invented. **The pilot kills only on defined
+violations of its own window rule, verified ex post:** fewer ACTUAL completed
+trades than the family minimum (the a-priori sizing was bars x turnover;
+the pilot is where the real count is verified — R-CL-22's division of
+labour), or fewer than two distinct regime labels spanned.
+
+**Performance is recorded with `threshold: unruled`** — a losing pilot
+CONTINUES, pinned by test, because killing on a number nobody ruled would be a
+threshold set by a build. When R-CL-13's forward evidence routes a floor here,
+the field is already on the record waiting for it.
+
+### The window rule as implemented
+
+Length = ceil(minimum trades / trips-per-bar) from the Phase 1 turnover
+measurement — the calendar falls out; nobody chooses it. Position: the block
+immediately before the holdout start. **Too little history REFUSES rather than
+shrinks** — the remedy routes are the data gate's (pool wider, source longer,
+park), and a smaller window would be lowering a coverage floor to fit
+available data. A refused pilot consumes NO trial.
+
+**The minimum trade count is required with stated provenance, never
+defaulted:** it sits on the spec's own `unmeasured_numbers` list per family
+and bar size, and a default here would be the unmeasured number silently
+measured by this module (R1).
+
+### The enum reading, recorded
+
+The window rule says the pilot *"counts as one trial"*. The registry's closed
+enum carries `pilot adjustment`, whose original referent — mid-pilot parameter
+adjustment — **R-CL-22 abolished** (continue or kill only). The member would
+otherwise be dead vocabulary. The pilot's own run is registered under it, and
+the module docstring records that reading in full; widening a ratified enum to
+avoid writing a paragraph would have been the worse trade. The trial is
+registered PROSPECTIVELY and resolved with the verdict in the same act, so the
+pool shows the question preceding the answer.
+
+### Regime coverage is FILTERED-only
+
+A SMOOTHED label is refused — a pilot whose breadth rests on hindsight labels
+claims coverage the live loop will not have, the same refusal `regime_lag`
+makes. Labels must cover the in-sample series bar for bar, or the two-regime
+condition would be counted over the wrong window.
+
+Two test fixtures had the regime boundary outside the pilot window; the data
+was corrected, not the module.
+
+### Trials
+
+None consumed by the build; the pilot tests write to throwaway pools.
+
+Status: **M14 BLOCKED, unchanged.** Phase 4: 4.1-4.3 complete. Next 4.4, the
+specification ensemble — which requires Yang-Zhang and Rogers-Satchell
+volatility estimators, the one specified component Phase 1 found with no seam
+at all.
