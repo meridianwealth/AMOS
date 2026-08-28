@@ -22652,3 +22652,79 @@ Status: **M14 BLOCKED, unchanged.** The creation loop engine stands complete:
 Phases 0-5 built and calibrated, Phase 6's receiving half built and
 smoke-tested end to end. The loop is ready for its first spawned batch and,
 separately, for its first real telemetry.
+
+---
+
+## Addendum 117 — the last leg of Phase 6: a placeholder input that keeps the pipeline honest and running
+
+**Date:** 2026-08-28
+**Suite:** 3,356 collected, 3,349 passed, 0 failed, 7 skipped (3,347 / 3,340
+before; **+9 collected, +9 passed**).
+
+The operator's direction, verbatim in effect: put a placeholder input in
+place so the pipeline is BUILT, and when the real input comes we can take it.
+`research/decay_monitor`, `scripts/run_decay_monitor.py`, and the declared
+seam at `data/forward/telemetry.jsonl`.
+
+### The seam, on the estate's own standing rule
+
+*"A self-declared placeholder is a SEAM, not an absence."* Every intake row
+carries `kind: REAL | PLACEHOLDER`, the field is REQUIRED — an unmarked input
+is REFUSED, because an unmarked input is how synthetic data becomes real by
+sitting still — and the kind PROPAGATES to every lesson the row produces,
+readable in the statement text itself, not only in a field a reader might not
+check. `open_lessons(include_placeholders=False)` separates the real backlog
+at any time; today it is **0**.
+
+The placed row: S064, drawdown 0.31, cost dial honestly null, and a `source`
+field that states in prose what it is, why it exists, and what replaces it
+(the venue adapter writes rows of kind REAL to the same file).
+
+### What a lane consumer actually does today
+
+The router names destinations — re-validation, re-estimation, retirement —
+and every one is a GOVERNANCE or BUILD act a later actor performs. The honest
+automatic act is to FILE THE LESSON, and `runtime/lesson_ledger`'s design is
+exactly right for it: a lesson stays open until somebody resolves it or
+REJECTS it with a reason, and cannot be closed by silence. So each actionable
+route records one lesson naming its required response; the open count IS the
+backlog Phase 6's lanes will work through. **"No action" routes file no
+lesson** — a lesson that says "nothing to learn" would bury the real ones —
+but the processing is recorded, so a quiet snapshot is distinguishable from
+an unprocessed one.
+
+### The loop's properties, each pinned by test
+
+* **Idempotent by telemetry id** — verified in tests AND on disk: the second
+  real pass processed 0 and double-filed nothing. The monitor can run on a
+  schedule; a crash mid-run resumes rather than repeats.
+* **A strategy with no F28 profile is HELD, not routed** — the router refuses
+  empty profiles, and the monitor surfaces the refusal rather than swallowing
+  it.
+* **A missing intake field is refused** — null is an answer, absence is not.
+
+### The end-to-end state, demonstrated
+
+    telemetry.jsonl (PLACEHOLDER row)
+      -> read_intake (schema + kind enforced)
+      -> attribute() against the calibration F28 profile
+         (cost dial skipped BY NAME: never measured, open item #36)
+      -> "drawdown outside envelope, no dial crossed" -> genuine decay route
+      -> LESSON-PLACEHOLDER-0001 filed, open, kind=PLACEHOLDER
+      -> second pass: 0 processed. Idempotent.
+
+**When real telemetry arrives, nothing is built — a row of kind REAL lands in
+the same file and takes the same path**, and its lessons join the real
+backlog. What remains outside the code is unchanged and precisely known: the
+venue adapter (deployment spec), forward trades, and the rulings the
+structures actively demand (exchange rates per R-CL-18; the unmeasured dials).
+
+### Trials
+
+None consumed. The placeholder row exists only in the forward seam, marked in
+every derived record; no evidence store carries it.
+
+Status: **M14 BLOCKED, unchanged.** Phase 6's in-repo work is COMPLETE: the
+receiving structures, the carrying loop, and a declared placeholder proving
+the path end to end. The creation loop engine has no unbuilt leg left inside
+this repository.
