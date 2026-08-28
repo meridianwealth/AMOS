@@ -22216,3 +22216,75 @@ validated on known outcomes, and the loop's first honest numbers exist:
 survival rate 0/83, effective trials 16, and MinTRL as the binding constraint.
 Phase 4 — the manufacturing line (shape→family map, spawn, pilot, ensemble,
 nested test) — is next.
+
+---
+
+## Addendum 111 — the shape map that refuses to guess, and the freeze that costs a trial to undo
+
+**Date:** 2026-08-28
+**Suite:** 3,279 collected, 3,272 passed, 0 failed, 7 skipped (3,257 / 3,250
+before; **+22 collected, +22 passed**).
+
+Creation-loop Phase 4, items 1 and 2 — the shape→family map and spawn, one act
+because spawn is the map's only consumer and the freeze is what the binding is
+for.
+
+### `research/shape_family_map` — data, not logic
+
+A FROZEN dictionary with a version string (`shape-family-map-1`), eleven
+targets exactly matching the checklist's authoritative family list, and a
+closed shape vocabulary. **A function that inferred the family from a
+strategy's text would be a classifier, and a classifier's boundary moves with
+its author** — which is how index-add front-running got wedged into
+`breakout` and produced the 74-collapse. Changing an entry is a new map
+version, a governance act; F19 pins each strategy to the version that bound
+it, so a later map cannot silently re-file an old strategy.
+
+**Mechanism decides — never score, never regime — made unrepresentable:**
+`bind()` takes a shape string and a cutoff and nothing else, and a test pins
+the signature.
+
+**One refusal type for both silences.** An unknown shape and a shape landing
+on a no-convention family (`threshold_macro`) both raise `SpecSilent`, so no
+caller can treat one as softer than the other and file the strategy anyway.
+The unknown-shape message cites the 74-collapse by name. A binding without a
+convention cutoff is also refused — F19 records the cutoff, and a binding
+without one cannot be checked against R-CL-18's pre-cutoff validation later.
+
+R1 provenance of the entries: **chosen a priori** on the checklist's own
+family definitions, written while the calibration verdicts stood at 74
+FAILED / 0 passed — there is no score in the estate to select on even if one
+wanted to.
+
+### `research/spawn` — bind, stamp, freeze, one trial
+
+* **The tier is DERIVED and cannot be supplied.** R-CL-05's derivation is
+  computed from origin and mechanism (mechanism-cited → known_known;
+  lab-found with a mechanism → known_unknown; without → unknown_unknown). A
+  caller who could pass `tier=` would upgrade its own deflation hurdle; the
+  parameter does not exist, and a test pins the signature.
+* **R-CL-24 enforced at the station.** A blank E-field refuses the spawn; a
+  `SPEC SILENT` value advances but sets `has_silent_e_field`, the flag that
+  bars `passed` at the scorecard. Blank and silent are different states and
+  the tests hold them apart.
+* **Exactly one PROSPECTIVE trial per spawn**, whose id IS the strategy id, so
+  the pool and the scorecard can never disagree about which act a row belongs
+  to. The registry's own refusal of result-carrying registrations makes the
+  ordering enforced rather than promised. **A SpecSilent shape fails BEFORE
+  the trial is written** — the pool carries nothing for a strategy that was
+  never admitted.
+* **`respawn` is the only change path** (R-CL-22): a new id is required, the
+  predecessor is cited in the trial's basis (R-CL-20), and the change costs a
+  counted trial. A respawn under the same id is refused as "an amendment
+  wearing a spawn's clothes".
+* **w(regime) is recorded, not acted on** — R-CL-09's four forms, closed;
+  application belongs to the nested test.
+
+### Trials
+
+None consumed by the build; the spawn tests write to throwaway pools.
+
+Status: **M14 BLOCKED, unchanged.** Phase 4: 4.1 and 4.2 complete. Next 4.3
+(pilot: window derived from family turnover, continue-or-kill only), then 4.4
+(spec ensemble — needs Yang-Zhang and Rogers-Satchell built, the one specified
+component with no seam), then 4.5 (nested test, default w only).
