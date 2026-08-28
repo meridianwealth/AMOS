@@ -1,0 +1,12 @@
+{
+  "asset": "BTC",
+  "vendor": "EODHD BTC-USD.CC",
+  "field": "close (spot composite)",
+  "fetched_on": "2026-08-28",
+  "bars": 5890,
+  "first": "2010-07-13",
+  "last": "2026-08-27",
+  "sharia_screening": "\u00a78 Group A spot-route (crypto_screening.py, ratified)",
+  "overlap_note": "overlap vs Binance file: 3180 shared dates, worst 0.3900% on the last 500",
+  "note": "single asset, survivorship-free; fetched under the demand-driven data rule (addendum 131)"
+}

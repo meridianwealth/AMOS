@@ -1,0 +1,12 @@
+{
+  "asset": "ADA",
+  "vendor": "EODHD ADA-USD.CC",
+  "field": "close (spot composite)",
+  "fetched_on": "2026-08-28",
+  "bars": 3252,
+  "first": "2017-10-02",
+  "last": "2026-08-27",
+  "sharia_screening": "\u00a78 Group A spot-route (crypto_screening.py, ratified)",
+  "overlap_note": "no prior series to verify against",
+  "note": "single asset, survivorship-free; fetched under the demand-driven data rule (addendum 131)"
+}

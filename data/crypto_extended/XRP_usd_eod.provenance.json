@@ -1,0 +1,12 @@
+{
+  "asset": "XRP",
+  "vendor": "EODHD XRP-USD.CC",
+  "field": "close (spot composite)",
+  "fetched_on": "2026-08-28",
+  "bars": 4771,
+  "first": "2013-08-05",
+  "last": "2026-08-27",
+  "sharia_screening": "\u00a78 Group A spot-route (crypto_screening.py, ratified)",
+  "overlap_note": "no prior series to verify against",
+  "note": "single asset, survivorship-free; fetched under the demand-driven data rule (addendum 131)"
+}

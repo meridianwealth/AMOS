@@ -23699,3 +23699,36 @@ and 3 (paper, live) follow their own gates; nothing here moves money.
 
 Status: **M14 BLOCKED, unchanged.** The scorecard render waits only on
 the Excel file lock; the records are the source.
+
+---
+
+## Addendum 131 — the demand-driven data rule, and the ten Group A cryptos fetched to inception
+
+**Date:** 2026-08-28
+
+The operator asked the question that named the habit: *"if you have the
+API why aren't you fetching whatever data you require?"* The loop had
+been treating on-disk data as the universe — BTC's one Binance file, one
+bar size — when FETCHING COSTS NOTHING against the trial pool: only a
+computed statistic is a counted look. Recorded as the standing rule:
+**data acquisition is demand-driven — the loop fetches what a question
+needs before concluding the question cannot be asked.** Bar-size changes
+remain new hypotheses (route 3), counted when TESTED, free to prepare;
+deep intraday history is recorded as unavailable at the vendors (EODHD
+EOD is daily-and-up; Kraken's public OHLC caps at 720 candles/interval),
+so weekly derives locally from daily and 4h/1h waits on a data source,
+not on a decision.
+
+`scripts/fetch_crypto_universe.py` fetched all ten §8 Group A spot-route
+assets (EODHD composites, daily, provenance sidecars,
+`data/crypto_extended/`): BTC 5,890 bars from **2010-07** (the old file
+began 2017-08 — seven more years, three more bear cycles; overlap vs
+the Binance file 0.39% worst on the last 500 shared dates, within the
+declared cross-venue tolerance), ETH 4,039 from 2015, XRP 4,771 from
+2013, XLM 4,405 from 2014, ADA/LINK ~3,250 from 2017, ATOM 2,723,
+SOL/AVAX/DOT ~2,200-2,300. All ten clear the data gate's 504-bar floor.
+
+Nothing was screened, spawned or judged on the new data in this act —
+the fetch is preparation, the looks are counted when the loop runs.
+
+Status: **M14 BLOCKED, unchanged.**
