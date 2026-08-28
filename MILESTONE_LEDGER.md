@@ -22356,3 +22356,72 @@ Status: **M14 BLOCKED, unchanged.** Phase 4: 4.1-4.3 complete. Next 4.4, the
 specification ensemble — which requires Yang-Zhang and Rogers-Satchell
 volatility estimators, the one specified component Phase 1 found with no seam
 at all.
+
+---
+
+## Addendum 113 — the estimators that read all four fields, and the ensemble that cannot pick
+
+**Date:** 2026-08-28
+**Suite:** 3,314 collected, 3,307 passed, 0 failed, 7 skipped (3,292 / 3,285
+before; **+22 collected, +22 passed**).
+
+Creation-loop Phase 4, item 4 — closing the one specified component Phase 1
+found with NO seam at all.
+
+### `stats/volatility` — Yang-Zhang and Rogers-Satchell
+
+Both **grade A** (Rogers & Satchell 1991; Yang & Zhang 2000), both absent from
+the estate, whose only estimator consumed one of four OHLC fields.
+
+* **Rogers-Satchell**: per-bar `ln(H/O)ln(H/C) + ln(L/O)ln(L/C)`, averaged.
+  Drift-independent — pinned by test: a 1%/bar trend that balloons
+  close-to-close variance leaves RS in place. Blind to overnight gaps, which
+  is correct for a market that never closes.
+* **Yang-Zhang**: overnight + k*(open-close) + (1-k)*RS, with
+  `k = 0.34/(1.34 + (N+1)/(N-1))` — the authors' minimum-variance weighting,
+  whose own proof that k reaches neither 0 nor 1 is the proof that neither
+  close-to-close nor RS alone is minimum-variance. The division of labour is
+  pinned by test: a planted overnight gap lands in YZ's overnight term and is
+  invisible to RS.
+
+Placed in `stats/` because the arithmetic would be identical in any estate —
+and the leaf guard passed on first run, including its section-citation check.
+**Which estimator a market gets is policy** (session → YZ, 24/7 → RS, the
+ensemble's own rule) **and policy does not live in the leaf.** Estimates are
+per-bar variance; annualising at the leaf would bake a bars-per-year constant
+into every caller.
+
+### `research/spec_ensemble` — average, never pick
+
+R-CL-06 rules the sweep *"consumed as ensemble, never a pick"*, and addendum
+99's measurement says why averaging is cheap: median within-family
+correlation 0.729 — the variants are mostly one bet, so the average keeps the
+family's signal while timing luck partially cancels.
+
+**"Never pick the best" is made mechanical, not exhorted:** `ensemble()` has
+NO parameter for weights, ranks or scores — a test pins the signature —
+because any performance-aware weighting is the pick re-entering through
+arithmetic. One variant with nothing omitted is REFUSED as a pre-pick; one
+variant WITH stated omission reasons is an honest gap, because an omission
+with a reason is a fact and a quiet drop is a selection. Partial dates are
+averaged over the present variants and counted.
+
+### The triple barrier
+
+`triple_barrier_exit`: upper/lower at `entry * (1 +/- k*sigma*sqrt(held))`,
+plus the time barrier — the widening-with-age scaling pinned by test (a 2.5%
+move breaches a 2-sigma barrier at held=1 and must NOT breach it at held=9).
+Barriers are checked against the bar's HIGH and LOW, because checking closes
+only would miss precisely the moves the barrier exists to catch. **A bar
+breaching both barriers resolves LOWER and is flagged ambiguous** — the
+conservative reading; resolving optimistically would flatter every backtest
+containing a volatile bar. A series ending before any barrier returns None —
+an OPEN trade, which the caller must not count as completed.
+
+### Trials
+
+None consumed — synthetic series only; no strategy run, nothing selected.
+
+Status: **M14 BLOCKED, unchanged.** Phase 4: 4.1-4.4 complete. Next 4.5, the
+nested regime test with default w only — the last station before the
+manufacturing line is walkable end to end.
