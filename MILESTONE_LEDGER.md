@@ -21993,3 +21993,66 @@ produces), g2's recorder at `unruled`... corrected: g2's statistic IS ruled
 (R-CL-23, Deflated Sharpe on held-out returns against the clustered count) —
 next is the g2 computation wired to `trial_clustering`, then g3/g4/g5 wiring,
 then the judge assembly and the calibration run over the 136.
+
+---
+
+## Addendum 108 — g2 wired: the creation score composed, and one N answering one question
+
+**Date:** 2026-08-28
+**Suite:** 3,243 collected, 3,236 passed, 0 failed, 7 skipped (3,231 / 3,224
+before; **+12 collected, +12 passed**).
+
+Creation-loop Phase 3, item 9. R-CL-23's number existed as parts and nothing
+composed them: `deflate` (requiring trials and the kurtosis convention
+explicitly), `return_shape.measure` (Fisher/EXCESS), and
+`trial_clustering.cluster_trials` (the clustered count).
+`research/creation_score` is the composition, making once and stating the two
+decisions a judge would otherwise re-make inline: which kurtosis convention
+crosses the boundary, and which multiple-testing adjustment the haircut uses.
+
+### The haircut Sharpe, built because the ruling records it alongside
+
+Harvey & Liu, *"Backtesting"* (JPM 2015) — **grade A**: adjust the observed
+Sharpe's p-value for the number of trials and map it back; the difference is
+the haircut. Their central finding is carried as an ASSERTION rather than a
+citation — `test_the_haircut_is_nonlinear_marginal_sharpes_lose_most` pins
+that the marginal Sharpe loses a larger fraction than the strong one, which is
+why their own words call a flat 50% haircut a serious mistake.
+
+**Bonferroni alone, by the protocol's conservative-option rule.** Holm and BHY
+need the full ordered p-value ladder of every trial in the pool — per-trial
+statistics the registry's backfill does not carry (one episode per
+measurement, no per-trial Sharpes) — and inventing a ladder would be
+fabricating data. Bonferroni needs only the count and is the most conservative
+of the three. **When per-trial statistics exist in the pool, moving to the
+blend is a LOOSENING and takes a ruling.**
+
+### One N for both numbers
+
+The haircut uses the SAME clustered effective count the DSR deflates against.
+Nominal for one and effective for the other would make two records of one act
+disagree about how much searching happened. Pinned:
+`test_the_score_and_the_haircut_use_the_same_effective_count` asserts both
+move in the conservative direction as N grows.
+
+### Refusals
+
+Zero effective trials — a pool that contains this strategy holds at least one,
+and zero would claim no search happened, which recording a score itself
+contradicts. Negative trial variance. A degenerate held-out series — a DSR on
+defaulted moments is a number wearing a method's name; `return_shape`'s own
+floors govern. And **no default pool size**: supplying it in the module would
+be the governance act `deflate`'s own docstring forbids at the call site.
+
+One test tolerance corrected in the act: the one-trial no-haircut case came
+back 1e-9 off zero — the norm cdf/ppf round trip's float noise. Tolerance
+widened to 1e-6, code untouched.
+
+### Trials
+
+None consumed — pure composition over supplied series and counts.
+
+Status: **M14 BLOCKED, unchanged.** Phase 3: gate 1 complete, g2 complete.
+Next: g3 (wire `walk_forward` predicted retention), g4 (lower-tail correlation
+to the held book — the estimator exists from Phase 2.1), g5 (annotate), then
+the judge assembly and the calibration run over the 136.
