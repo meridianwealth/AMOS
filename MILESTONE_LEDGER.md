@@ -23096,3 +23096,67 @@ end-to-end: gate → tier budget → inventory → **edge screen → registry
 attribution → lessons. The scorecard regeneration still refuses on the
 Excel file lock; re-run `python scripts/regenerate_scorecard.py
 --generated-on 2026-08-28` once the workbook is closed.
+
+---
+
+## Addendum 123 — the edge map built: the node two modules routed to and nothing implemented
+
+**Date:** 2026-08-28
+**Suite:** 3,450 collected, 3,443 passed, 0 failed, 7 skipped — up from
+3,438/3,431; the delta is exactly the 12 tests added (`test_edge_map.py`).
+
+The final cross-check of the spec's sixteen node ids against the estate
+found one more: `edge_map` was cited as a ROUTE by `forward_feedback`
+(regime-edge dial → "edge_map — regime weights re-estimated from forward
+data only") and by the decay monitor's lesson vocabulary — and implemented
+by nothing. The router could prescribe re-estimating a map that did not
+exist.
+
+### `research/edge_map.py`
+
+**The estimator is the estate's own PSR, per regime cell — not a new
+invention.** "Edge probability per regime" = `probabilistic_sharpe`
+(Bailey & López de Prado 2012, grade A, already trusted for MinTRL and the
+creation score) of the cell's return series against a zero-Sharpe
+threshold. Zero is not a choice among alternatives: "has edge" means
+positive true SR, and any higher bar is a performance hurdle — the judge's
+business. A second edge-probability formula would have been R-002's shape.
+
+* **Continuous, structurally.** The weight IS the probability; no
+  threshold/cutoff/switch parameter exists anywhere in the signature,
+  pinned by inspection — a map binarisable at the source hands every
+  consumer an on/off switch in a continuous costume, and the spec says
+  "never on/off switches".
+* **Three states per cell.** Below the (provenance-carrying, no-default)
+  minimum: `edge_probability=None` with the reason — not 0.5 (a claim of
+  measured indifference), not 0 (a claim of measured absence). Zero
+  variance likewise None. The `weights` view exposes only estimable cells,
+  so a consumer wanting every regime must face the Nones.
+* **`held_out` refused BY NAME.** Initial fits are in-sample only;
+  re-estimation forward only (comprehension Q5). A map fitted on the
+  judge's window would spend the loop's one honest look twice — the
+  holdout-reuse trap on the protocol's own break-your-fix list.
+* **FILTERED labels only**, the same marking refusal as the gate and the
+  lag test; monotonicity pinned (more evidence moves the weight, not the
+  sign).
+* **The novelty score is NOT here** — the node's "correlation of the
+  edge's returns to the held book" is `judge.g4_correlation_to_book`,
+  already built; pointed to, not duplicated.
+
+### The sixteen nodes, accounted for
+
+data_gate ✓(121) · not_ready_remedy ✓(rides on GateVerdict) ·
+regime_detect ✓(SVC-024 + lag dial, add. 120) · edge_screen ✓(122) ·
+known_knowns_inventory ✓(121) · tier_budget ✓(121) · trial_registry ✓ ·
+**edge_map ✓(this)** · family_conventions ✓(checklist §E15a + bind's
+cutoff) · spawn ✓ · pilot_test ✓ · spec_ensemble ✓ · regime_weight_test ✓ ·
+judge ✓ · scorecard ✓(writer; workbook regeneration pending the Excel
+lock) · forward_results ✓(feedback + monitor + venue telemetry).
+
+### Trials
+
+**None consumed** — the module is an estimator definition; its first fit
+on real cells will ride on trials the registry already counts.
+
+Status: **M14 BLOCKED, unchanged.** Every node in the creation-loop spec
+now has an implementation, a seam, or a dated record of where it lives.
