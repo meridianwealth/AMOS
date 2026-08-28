@@ -22425,3 +22425,72 @@ None consumed — synthetic series only; no strategy run, nothing selected.
 Status: **M14 BLOCKED, unchanged.** Phase 4: 4.1-4.4 complete. Next 4.5, the
 nested regime test with default w only — the last station before the
 manufacturing line is walkable end to end.
+
+---
+
+## Addendum 114 — the nested test closes Phase 4: the manufacturing line is walkable end to end
+
+**Date:** 2026-08-28
+**Suite:** 3,324 collected, 3,317 passed, 0 failed, 7 skipped (3,314 / 3,307
+before; **+10 collected, +10 passed**).
+
+Creation-loop Phase 4, item 5 — `research/regime_weight_test`, the last
+station.
+
+### Default-only is the whole build, not a shortcut
+
+R-CL-09's nested test, `position = signal x w(regime)`, in its default case
+only (w flat or volatility-scaled). **The challenger and binary cases are
+refused BY NAME with the spec's own arithmetic in the message:** measured
+effective N is 16 (addendum 110) against §46.2's floor of 80, and the spec's
+low-N note says the challengers cannot win by construction below the floor —
+running them would burn counted trials on a foregone conclusion. Admitting
+them later is one edit at one site, and a ruling (the 'extreme' percentiles
+are pre-registered values, R-CL-18).
+
+### What the station enforces
+
+* **The precondition is code, not prose:** the test takes a `LagMeasurement`
+  and REFUSES to run where the lag door fails — conditioning on a label that
+  arrives after the holding period trades yesterday's regime, and the result
+  would measure the label's lag rather than the strategy's edge. A refused
+  test consumes NO trial.
+* **w is applied here and only here** — spawn records the form; this station
+  acts on it. Volatility scaling is `min(1, target/realised)` — **capped at 1
+  because the Mandate gate forbids borrowed exposure**, so the scaling only
+  ever de-risks; an unmeasurable sigma runs at full size rather than at an
+  invented weight. The sigma series and target are the caller's
+  pre-registered policy; this module chooses neither an estimator nor a
+  target.
+* **ONE trial, nested** (R-CL-09) — registered prospectively before the
+  curves are computed, resolved with the summary in the same act. Its basis
+  says "ONE trial per R-CL-09" so the pool itself records why three cases
+  cost one.
+* **The controls carry their rulings:** buy-and-hold null threaded in; SPA
+  wired from `hansen_spa` at R-KILL-4's parameters (alpha 0.05, block 5.0,
+  10,000 resamples, seeded), never reimplemented; rejected-candidate placebos
+  are a NOTE and never a verdict — gap 9 records they are biased, having been
+  rejected on the same data, and the result object has no field a verdict
+  could hide in.
+
+Two test fixtures were corrected in the act (a mismatched pool length; a
+reused spawn pool); the module was not touched for either.
+
+### Phase 4 complete — the line, end to end
+
+    shape --bind--> spawn --freeze, 1 trial--> pilot --continue/kill, 1 trial-->
+    ensemble --average, never pick--> nested test --1 trial, controls-->
+    judge --g1..g5, one verdict--> (calibrated on the 136)
+
+Every station refuses rather than defaults, every counted act lands in the
+KC4 pool prospectively, and every unruled threshold is recorded as unruled
+rather than invented.
+
+### Trials
+
+None consumed by the build; the tests write to throwaway pools.
+
+Status: **M14 BLOCKED, unchanged.** Phases 0-4 of the creation loop are
+complete. Phase 5 (the scorecard as generated output) and Phase 6 (forward
+feedback lanes, blocked on the deployment spec's telemetry) remain per the
+build order.
