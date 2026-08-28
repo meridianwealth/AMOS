@@ -23318,3 +23318,102 @@ held-out window — the estate's one honest look, spent deliberately, batch
 registered before it is seen.
 
 Status: **M14 BLOCKED, unchanged.**
+
+---
+
+## Addendum 126 — BATCH-001 and BATCH-002: the one honest look spent, 0/7 pass, and the finding that stops the loop
+
+**Date:** 2026-08-28
+**Suite:** 3,450 collected, 3,443 passed, 0 failed, 7 skipped — unchanged.
+**Pool:** 229 folded trials; the only open row is the standing
+`CALIBRATION-2026-08-28` batch.
+**Scorecard:** 90 card rows — 83 calibration, **7 batch rows with real
+statuses (all `failed`)**; 90 judge-record rows; forward sheet empty by
+design.
+
+The operator directed the loop to continue unattended until a strategy
+passed all tests. Two held-out batches ran, each registered prospectively
+before any holdout statistic existed.
+
+### BATCH-001 (S-CL-008..012, the KK survivors): 0/5
+
+First readers of their held-out windows (BTC rows lab-unseen; ISUS rows
+flagged — proxy history overlapped earlier full-sample measurements, the
+loop's own process never read the slice). Sweeps: 30 counted SWEEP_VARIANT
+trials, dev window only; the 24/7-class regime-lag dial measured as one
+counted estimator-config trial (0 bars median, 67 unresolved of 164 —
+same shape as the session class). Effective trials 2 (ONC over 35 variant
+series). Every strategy failed g1 on the same two door families:
+**sample_sufficiency** (MinTRL exceeds the holdout length at these
+Sharpes) and **KC1–KC3** (no long/flat rule cleared 1.25× buy-and-hold on
+return-per-maxDD or 0.5× on total return). Doors that PASSED for most:
+plateau, regime-lag, drawdown envelope, and — for the first time in the
+estate's history — **the cost door, evaluable at last** because both
+instruments carry registered schedules (ceiling = pre-cost dev SR/3, the
+spec's own door text, Carver grade B, declared). `breakout/BTC-USD`
+passed its SPA door (p=0.026) and still failed the gate.
+
+### The KU tier (Faber SMA timing): the mechanism aimed at KC1's metric
+
+Hypothesis written before the test: crash avoidance via slow trend — the
+edge SHAPE KC1 rewards. Screens: present on both instruments (BTC:
++20.28 vs −2.99 bps/day above/below the line — the strongest split the
+loop has measured). The pilot chains surfaced a structural finding: at
+N=200 the measured turnover derives windows LONGER than the development
+window on both instruments (ISUS by sixteen bars; BTC by a factor of two)
+— the pilots REFUSED rather than shrank, and both cells re-parameterised
+to the sweep's shortest member N=50 on count feasibility (the
+addendum-125 rule read in the direction where shorter lookbacks trade
+MORE). S-CL-015 (ISUS) and S-CL-019 (BTC) passed their pilots; S-CL-014
+and S-CL-017 resolved as refusals on the record.
+
+### BATCH-002 (S-CL-015, S-CL-019): 0/2 — and the margins, measured
+
+Both passed plateau, lag, drawdown, cost AND their SPA doors (p=0.010,
+p=0.029 — each genuinely beats its own swept family). Both failed the
+same two families:
+
+* **MinTRL:** S-CL-015 holds 1,230 holdout observations against a MinTRL
+  of 2,300; S-CL-019's holdout Sharpe is non-positive (MinTRL "never",
+  reported as a FAIL, not smuggled through CANNOT_EVALUATE).
+* **KC1/KC2/KC3:** measured, not vibes — S-CL-015 return-per-maxDD ratio
+  **0.275** against the 1.25 bar and KC2 **0.191** against 0.50;
+  S-CL-019 **0.623** and **0.48**. (The doors' default reason text reads
+  "not evaluated" when the caller passes no reason — cosmetic; the
+  ratios above are the evaluations.)
+
+### THE FINDING, per R3's own rule
+
+*"Where a build does not move the verdict, that is the finding."* Across
+the calibration (0/83) and the loop's two live batches (0/7), **nothing
+has ever cleared §6's KC1 bar on this estate**: on instruments in secular
+bull markets with fast recoveries (the S&P proxy 2007-2021; BTC
+2017-2023), a long-only timing rule does not beat 1.25× buy-and-hold per
+unit drawdown, and a ~900-1,230-bar holdout cannot satisfy a 95% MinTRL
+at the net Sharpes these rules produce. The KK queue is exhausted; the
+strongest KU mechanism aimed precisely at KC1's metric posted the best
+margins yet seen and still failed by 2× on KC1. Continuing to spend
+trials on the same two instruments against the same comparator is
+building again on the same reading, which R3 forbids.
+
+### What unlocks a pass, and whose call each is
+
+1. **Widen the eligible universe** — instruments whose comparator is
+   beatable (sideways/mean-reverting assets). Needs eligibility records
+   and cost schedules: operator + measurement (open item #36's shape).
+2. **More holdout** — MinTRL binds on length; longer histories (route 2)
+   or a batch design with longer reserved windows raises the ceiling.
+3. **KC thresholds** — ratified in §6; any re-examination is §51's
+   amendment route with its own evidence and ruling. **Not taken here,
+   and nothing about the checks was changed to accommodate any build.**
+
+### Trials
+
+This act consumed: 1 held-out batch (BATCH-001), 1 estimator config
+(24/7 dial), 30 sweep variants, 2 KU screens, 7 spawns/respawns
+(S-CL-013..019), 5 pilots, 1 held-out batch (BATCH-002), 8 further sweep
+variants — all prospective, all resolved.
+
+Status: **M14 BLOCKED, unchanged.** The loop stops here by its own rules,
+not by fatigue: the machine is complete and honest, and its answer so far
+is "nothing on this universe clears the ratified bar."

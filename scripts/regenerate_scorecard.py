@@ -35,6 +35,7 @@ REPO = pathlib.Path(__file__).resolve().parents[1]
 BOOK = REPO / "Adaptive_Apex_Strategy_Scorecard_Final_3.xlsx"
 POOL = REPO / "data" / "trials" / "kc4_pool.jsonl"
 CALIBRATION = REPO / "data" / "calibration" / "judge_calibration.jsonl"
+BATCH_DIR = REPO / "data" / "batches"
 
 
 def main() -> None:
@@ -48,10 +49,21 @@ def main() -> None:
         records = [json.loads(l) for l in
                    CALIBRATION.read_text(encoding="utf-8").splitlines()
                    if l.strip()]
+    # Batch rows — the loop's own spawned strategies, judged on the one
+    # honest holdout look. Unlike calibration rows these MAY mint a status:
+    # `passed` where the judge passed AND the SPA door held (final_pass),
+    # `failed` otherwise, with the deciding gate in the reason.
+    batch_records = []
+    if BATCH_DIR.exists():
+        for f in sorted(BATCH_DIR.glob("batch_*.jsonl")):
+            batch_records += [json.loads(l) for l in
+                              f.read_text(encoding="utf-8").splitlines()
+                              if l.strip()]
 
     wb = openpyxl.load_workbook(BOOK)
     n_trials = write_trial_registry(wb[SHEET_TRIALS], trials)
-    n_judge = write_judge_records(wb[SHEET_JUDGE], records,
+    n_judge = write_judge_records(wb[SHEET_JUDGE],
+                                  records + batch_records,
                                   generated_on=args.generated_on)
 
     # Strategy-scorecard rows for the judged set, at status `calibration` —
@@ -89,6 +101,24 @@ def main() -> None:
                         f"{r.get('batch_id')}; no status minted from "
                         "calibration (R-CL-20)"))
         written += 1
+    n_batch_rows = 0
+    for r in sorted(batch_records,
+                    key=lambda x: str(x.get("strategy_id"))):
+        status = "passed" if r.get("final_pass") else "failed"
+        row_obj = scorecard_row(
+            strategy_id=str(r.get("strategy_id")), status=status,
+            has_silent_e_field=False)
+        row = written + 2
+        if c_id:
+            sheet.cell(row, c_id, row_obj.strategy_id)
+        if c_status:
+            sheet.cell(row, c_status, row_obj.status)
+        if c_reason:
+            sheet.cell(row, c_reason,
+                       (f"{r.get('judgement')} in {r.get('batch_id')}: "
+                        f"{str(r.get('judgement_reason'))[:180]}"))
+        written += 1
+        n_batch_rows += 1
 
     try:
         wb.save(BOOK)
@@ -101,7 +131,8 @@ def main() -> None:
     print("scorecard regenerated")
     print(f"  trial rows   {n_trials}")
     print(f"  judge rows   {n_judge}")
-    print(f"  card rows    {written} (status=calibration)")
+    print(f"  card rows    {written} "
+          f"({written - n_batch_rows} calibration, {n_batch_rows} batch)")
     print(f"  forward rows 0 (Phase 6, deliberately)")
 
 

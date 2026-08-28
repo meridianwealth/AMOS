@@ -1,0 +1,17 @@
+{
+  "chain": [
+    {
+      "strategy_id": "S-CL-018",
+      "outcome": "kill",
+      "trades": 24,
+      "window": 1358
+    },
+    {
+      "strategy_id": "S-CL-019",
+      "outcome": "continue",
+      "trades": 30,
+      "window": 1698
+    }
+  ],
+  "survivor": "S-CL-019"
+}

@@ -1,0 +1,40 @@
+{
+  "run_on": "2026-08-28",
+  "instruments": {
+    "ISUS": {
+      "chain": [
+        {
+          "strategy_id": "S-CL-015",
+          "outcome": "continue",
+          "trades": 33,
+          "window": 1358
+        }
+      ]
+    },
+    "BTC-USD": {
+      "screen": {
+        "trial_id": "SCREEN-BTC-USD 1D (PROXY BTCUSDT)-MA_CROSS-2026-08-28-01",
+        "result": "edge present in the hypothesised direction: above-SMA mean 20.28 bps/day (n=1149) vs below -2.99 (n=1032), Welch t=1.51; dev window only"
+      },
+      "chain": [
+        {
+          "strategy_id": "S-CL-016",
+          "outcome": "kill",
+          "trades": 9,
+          "window": 1358
+        },
+        {
+          "strategy_id": "S-CL-017",
+          "outcome": "refused"
+        }
+      ]
+    }
+  },
+  "survivors": [
+    {
+      "strategy_id": "S-CL-015",
+      "instrument": "ISUS",
+      "N": 50
+    }
+  ]
+}
