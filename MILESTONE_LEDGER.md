@@ -21912,3 +21912,84 @@ Status: **M14 BLOCKED, unchanged.** Phase 3: doors 1-4 of 8 complete. The
 remaining four are the KC doors (wiring from `kill_criteria` with a stated
 cannot-evaluate disposition for basket shapes) and the cost door's
 cannot-evaluate disposition against the empty registry.
+
+---
+
+## Addendum 107 — gate 1 assembled: eight doors, one verdict, and a third state no door may hide in
+
+**Date:** 2026-08-27
+**Suite:** 3,231 collected, 3,224 passed, 0 failed, 7 skipped (3,217 / 3,210
+before; **+14 collected, +14 passed**).
+
+Creation-loop Phase 3, items 5 through 8, closed in one act because they are
+one act: the three KC doors and the cost door are dispositions, not
+computations, and the module that carries a disposition is the assembly.
+
+### What was read before anything was written
+
+`strategy_testing/kill_criteria.evaluate_kill_criteria` — the ratified KC1-KC3
+evaluator: a trade ledger against ONE close series, KC1_MULTIPLE 1.25,
+KC2_FLOOR 0.50, and its own refusal to treat an unevaluated criterion as
+passed. `execution/cost_registry` — `RegistryCostEstimate.total_bps` and the
+three registered schedules. And a sweep for any existing speed-limit constant:
+Carver's 0.13 SR/yr appears only inside R-CL-15's ruling text, nowhere as
+code.
+
+### `research/robustness_gate` — the assembly
+
+Every door reports **PASSED, FAILED, or CANNOT_EVALUATE with a stated
+reason**. The aggregation:
+
+* any FAILED door fails the gate;
+* otherwise any CANNOT_EVALUATE leaves the gate **CANNOT_EVALUATE** — seven
+  passes and one unknown is UNKNOWN;
+* only eight evaluated passes pass.
+
+**Both halves of the third state carry obligations already recorded:**
+addendum 94 — *"the Phase 3 build cannot mistake silence for a pass"* — and
+the complement, that an unevaluable door must not FAIL the gate either,
+because that would kill every basket strategy for its shape rather than its
+evidence. The same pattern the data gate uses for a regime cell it cannot
+test.
+
+`GateVerdict` deliberately exposes **no `passed` property**: `if gate.passed`
+would collapse the third state by accident, so `state` must be inspected, and
+a test pins the absence.
+
+### The dispositions, each with its provenance
+
+* **KC2/KC3 on basket shapes** — CANNOT_EVALUATE, "no closed-trade ledger".
+  The ratified evaluator's own limitation, already reported in those words by
+  `run_specifications` for portfolio rules.
+* **The cost door, today, for every instrument in the working universe** —
+  CANNOT_EVALUATE. Three schedules exist; SPY/EFA/IEF/GSG/VNQ all raise
+  `CostScheduleAbsent`; the family ceilings are unmeasured (open item #36).
+  **Carver's 0.13 SR/yr is grade B — his own book, his own data — and may
+  shape the design but not stand in for a schedule this estate has not
+  taken.** The door's reason says "a ceiling is not invented to let the door
+  pass", which is addendum 99's disposition verbatim.
+* **A MinTRL refusal ("never significant against this threshold") threads as
+  CANNOT_EVALUATE with the reason**, not as a fail: "never" is a property of
+  the EDGE, and g2 is where the edge is judged. Gate 1 judges the sample.
+* **The lag door defers to `LagMeasurement`'s own rule** — the assembly does
+  not re-decide more-misses-than-catches; a supplied verdict binds.
+
+### What the assembly deliberately is
+
+Pure. Every threshold lives in the door module that owns it; every computed
+number arrives as an input; `None` always means "the caller could not supply
+this" and never "skip silently". It runs no backtest, owns no seed, and
+consumes no trials — the trial accounting stays with the callers that produce
+the inputs.
+
+### Trials
+
+None consumed.
+
+Status: **M14 BLOCKED, unchanged.** Phase 3: gate 1 complete — all eight doors
+built or wired, assembled, and green. Next: the F28 profile writer (cost,
+delay and regime-lag dials from sweeps the measurement runner already
+produces), g2's recorder at `unruled`... corrected: g2's statistic IS ruled
+(R-CL-23, Deflated Sharpe on held-out returns against the clustered count) —
+next is the g2 computation wired to `trial_clustering`, then g3/g4/g5 wiring,
+then the judge assembly and the calibration run over the 136.
