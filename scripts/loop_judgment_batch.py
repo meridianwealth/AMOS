@@ -113,14 +113,33 @@ CANDIDATES_2 = (
     ("S-CL-019", "ma_cross", "BTC-USD", 30 / 1698, {"N": 50}),
 )
 
-#: For BATCH-002 the R-CL-23 denominator clusters over EVERY variant series
-#: the loop's search has computed — batch 1's thirty-five and batch 2's ten
-#: — because the search that produced batch 2 continued from batch 1, and a
-#: denominator that forgot the earlier looks would understate the hurdle.
+#: BATCH-003 — the open-universe pilot survivors (addendum 127's ruling).
+#: Measured turnovers from each strategy's own pilot trial.
+CANDIDATES_3 = (
+    ("S-CL-022", "stretch_reversion", "EFA", 33 / 1450, None),
+    ("S-CL-024", "seasonality", "GSG", 31 / 622, None),
+    ("S-CL-026", "rsi_reversion", "EFA", 33 / 2400, None),
+    ("S-CL-028", "breakout", "GSG", 37 / 1108, None),
+    ("S-CL-031", "ma_cross", "GSG", 41 / 1358, None),
+    ("S-CL-034", "ts_momentum", "IEF", 33 / 3197, None),
+    ("S-CL-035", "stretch_reversion", "VNQ", 33 / 1612, None),
+    ("S-CL-036", "seasonality", "VNQ", 30 / 644, None),
+    ("S-CL-037", "rsi_reversion", "VNQ", 30 / 2572, None),
+    ("S-CL-038", "breakout", "IEF", 31 / 1385, None),
+    ("S-CL-040", "ma_cross", "IEF", 33 / 1940, None),
+)
+
+#: For later batches the R-CL-23 denominator clusters over EVERY variant
+#: series the loop's search has computed — the search continued across
+#: batches, and a denominator that forgot the earlier looks would
+#: understate the hurdle.
+_BATCH1_KEYS = (("stretch_reversion", "ISUS"), ("seasonality", "ISUS"),
+                ("seasonality", "BTC-USD"), ("rsi_reversion", "ISUS"),
+                ("breakout", "BTC-USD"))
+_BATCH2_KEYS = (("ma_cross", "ISUS"), ("ma_cross", "BTC-USD"))
 CLUSTER_ALSO = {
-    "2": (("stretch_reversion", "ISUS"), ("seasonality", "ISUS"),
-          ("seasonality", "BTC-USD"), ("rsi_reversion", "ISUS"),
-          ("breakout", "BTC-USD")),
+    "2": _BATCH1_KEYS,
+    "3": _BATCH1_KEYS + _BATCH2_KEYS,
 }
 
 
@@ -152,10 +171,11 @@ def _moments(xs):
 def main() -> None:
     ap = argparse.ArgumentParser()
     ap.add_argument("--run-on", required=True)
-    ap.add_argument("--batch", default="1", choices=("1", "2"))
+    ap.add_argument("--batch", default="1", choices=("1", "2", "3"))
     args = ap.parse_args()
     run_on = args.run_on
-    candidates = CANDIDATES if args.batch == "1" else CANDIDATES_2
+    candidates = {"1": CANDIDATES, "2": CANDIDATES_2,
+                  "3": CANDIDATES_3}[args.batch]
     global OUT
     OUT = REPO / "data" / "batches" / f"batch_00{args.batch}.jsonl"
     pool_ids = {t.trial_id for t in read(POOL)}
@@ -166,11 +186,16 @@ def main() -> None:
         register(POOL, Trial(
             trial_id=batch_id, date=run_on,
             trial_type=TrialType.HELD_OUT_BATCH,
-            basis=(("the loop's first spawned batch: S-CL-008..012 face "
-                    "the full judge." if args.batch == "1" else
-                    "the KU tier's pilot survivors (S-CL-015, S-CL-019, "
-                    "Faber SMA timing at the sweep's N=50) face the full "
-                    "judge.")
+            basis=({"1": "the loop's first spawned batch: S-CL-008..012 "
+                         "face the full judge.",
+                    "2": "the KU tier's pilot survivors (S-CL-015, "
+                         "S-CL-019, Faber SMA timing at the sweep's N=50) "
+                         "face the full judge.",
+                    "3": "the open-universe pilot survivors (addendum 127 "
+                         "ruling): eleven candidates across EFA/GSG/IEF/"
+                         "VNQ face the full judge; trading contingent on "
+                         "Sharia screening of each nominated equivalent."
+                    }[args.batch]
                    + " Screens and pilots saw the dev window only; this "
                    "batch reads the held-out 25%. Registered before any "
                    "holdout statistic was computed."),
@@ -178,8 +203,12 @@ def main() -> None:
         pool_ids.add(batch_id)
 
     # ---- instrument prep --------------------------------------------------
-    cfgs = {c["instrument"]: c for c in fp.INSTRUMENTS
-            if c["instrument"] in ("ISUS", "BTC-USD")}
+    import scripts.loop_open_universe as ou
+    needed = ({inst for _, _, inst, _, _ in candidates}
+              | {i for _, i in CLUSTER_ALSO.get(args.batch, ())})
+    all_cfgs = list(fp.INSTRUMENTS) + list(ou.INSTRUMENTS)
+    cfgs = {c["instrument"]: c for c in all_cfgs
+            if c["instrument"] in needed}
     data = {}
     for name, cfg in cfgs.items():
         series = cfg["load"]()
@@ -191,8 +220,13 @@ def main() -> None:
 
     # ---- the 24/7 regime-lag dial: one counted estimator-config trial ----
     dial = json.loads(DIAL_FILE.read_text(encoding="utf-8"))
-    dial_247_id = f"ESTIMATOR-CONFIG-247-DAILY-{run_on}"
-    if dial_247_id not in pool_ids:
+    session_dial = dial["regime_lag_dial_bars"]
+    class_dial = {inst: session_dial for inst in cfgs}
+    if "BTC-USD" not in cfgs:
+        dial_247_id = None
+    else:
+        dial_247_id = f"ESTIMATOR-CONFIG-247-DAILY-{run_on}"
+    if dial_247_id and dial_247_id not in pool_ids:
         register(POOL, Trial(
             trial_id=dial_247_id, date=run_on,
             trial_type=TrialType.ESTIMATOR_CONFIG,
@@ -204,19 +238,22 @@ def main() -> None:
                    "(addendum 120). Registered before any label was "
                    "computed for this measurement.")))
         pool_ids.add(dial_247_id)
-    btc_window = [{"ts": d, "close": p} for d, p in data["BTC-USD"]["series"]]
-    lag_m = measure_lag(filtered_labels(btc_window),
-                        smoothed_labels(btc_window))
-    dial_247 = lag_m.median_lag
-    dial_row = next(t for t in read(POOL) if t.trial_id == dial_247_id)
-    if not dial_row.is_resolved:
-        resolve(POOL, dial_247_id, date=run_on,
-                result_summary=(f"24/7-class dial = {dial_247} bars median "
-                                f"(mean {lag_m.mean_lag:.2f}, worst "
-                                f"{lag_m.worst_lag}, {lag_m.unresolved} "
-                                f"unresolved of {lag_m.transitions} "
-                                "transitions) on BTC-USD daily"))
-    class_dial = {"ISUS": dial["regime_lag_dial_bars"], "BTC-USD": dial_247}
+    if dial_247_id:
+        btc_window = [{"ts": d, "close": p}
+                      for d, p in data["BTC-USD"]["series"]]
+        lag_m = measure_lag(filtered_labels(btc_window),
+                            smoothed_labels(btc_window))
+        dial_247 = lag_m.median_lag
+        dial_row = next(t for t in read(POOL) if t.trial_id == dial_247_id)
+        if not dial_row.is_resolved:
+            resolve(POOL, dial_247_id, date=run_on,
+                    result_summary=(f"24/7-class dial = {dial_247} bars "
+                                    f"median (mean {lag_m.mean_lag:.2f}, "
+                                    f"worst {lag_m.worst_lag}, "
+                                    f"{lag_m.unresolved} unresolved of "
+                                    f"{lag_m.transitions} transitions) on "
+                                    "BTC-USD daily"))
+        class_dial["BTC-USD"] = dial_247
 
     # ---- sweeps: dev window only, every non-candidate variant counted ----
     resolved_ids = {t.trial_id for t in read(POOL) if t.is_resolved}

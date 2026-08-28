@@ -23417,3 +23417,125 @@ variants — all prospective, all resolved.
 Status: **M14 BLOCKED, unchanged.** The loop stops here by its own rules,
 not by fatigue: the machine is complete and honest, and its answer so far
 is "nothing on this universe clears the ratified bar."
+
+---
+
+## Addendum 127 — OPERATOR RULING: the research universe opens; screening moves to nomination time
+
+**Date:** 2026-08-28
+**Ruled by Hussain, in session, recorded verbatim in substance:** the loop
+may trade any market the estate's data allows — not limited to ETFs or
+Bitcoin — provided the contracts and assets are Sharia-screened. The
+choice is NOT limited to already-screened assets: an instrument the loop
+wants to test and trade that is not yet screened can be fetched and put
+through screening; if it passes, proceed; if it fails, choose an
+equivalent alternative or drop the idea.
+
+### What this changes, precisely
+
+The data gate's tradeable door asks "is there a route to trade this if it
+wins" — previously answered only by an existing eligibility record
+(absence is not eligibility, M5). This ruling supplies a second route:
+**nomination → fetch → screening → record**. Edge-finding now PRECEDES
+screening; trading still strictly follows it. Every batch row on a
+research instrument carries "trading contingent on screening of the
+nominated instrument", and no order path exists regardless until a record
+is written (G1-CERT and the eligibility registry are untouched).
+
+### The research universe this admits today, with each instrument's
+### Sharia pre-assessment and nominated screened equivalent (R1: each
+### assessment is a research note for the operator's screen, NOT a ruling)
+
+| research series | asset | pre-assessment | nominated screened equivalent |
+|---|---|---|---|
+| EFA | developed-mkt equities ex-US | unscreened index (holds banks); will fail as-is | iShares MSCI World Islamic (ISDW) or equivalent screened world-equity UCITS |
+| IEF | 7-10y US Treasuries | interest-bearing debt; STRUCTURALLY un-screenable | SP Funds Dow Jones Global Sukuk (SPSK) or equivalent sukuk fund |
+| GSG | broad commodity FUTURES index | futures contracts typically fail; the EXPOSURE (commodities) is screenable in spot form | physically-backed precious-metal ETCs (e.g. allocated gold SGLN/PHAU) |
+| VNQ | US REITs | screenable in principle; debt-ratio screens decide per fund | SP Funds S&P Global REIT Sharia (SPRE) |
+
+The loop TESTS on the research series (the data the estate holds, 2006-
+2026 daily closes) and, where an edge survives the judge, NOMINATES the
+screened equivalent for fetching and screening. An edge that does not
+transfer from the research series to its screened equivalent is a risk
+the nomination note must state (different holdings, different costs).
+
+### Cost basis for research instruments
+
+The library runner's own established convention (calibration, addendum
+110s): `price_window` with the measured IBKR equity interim
+(5.51 bps/side, measured live 2026-08-21) as the declared interim for
+ETF-shaped instruments. Declared on every row; replaced per instrument
+when a real schedule is measured (item #36's route).
+
+Status: **M14 BLOCKED, unchanged.** The loop resumes on the widened
+universe.
+
+---
+
+## Addendum 128 — the open universe swept: eleven pilot survivors, 0/11 at the judge, one evaluator defect found, and the bind narrowed to MinTRL
+
+**Date:** 2026-08-28
+**Suite:** unchanged (no module edited).
+**Pool:** grew by the sweep's screens/spawns/pilots and BATCH-003's 66
+sweep variants — every row prospective and resolved.
+
+### The sweep (addendum 127's universe: EFA, GSG, IEF, VNQ)
+
+Six effect families per instrument (five KK confirmations + the Faber KU
+hypothesis; carry deferred until the singles say which instruments hold
+any edge; low-vol and VRP skipped for their standing reasons). Screens
+present on 12 of 24 cells; **eleven candidates passed their pilots**
+(S-CL-022/024/026/028/031/034/035/036/037/038/040) after the
+measured-turnover respawn rule converted six near-miss count-kills.
+
+### BATCH-003: 0/11 — but the door pattern moved exactly as the
+### comparator thesis predicted
+
+On the bull-market instruments nothing had passed KC2/KC3; on the widened
+universe **KC2 passes on five rows and KC3 on two**, and **three rows
+beat their SPA pools** (ts_momentum/IEF p=0.0028, ma_cross/IEF p=0.0236,
+breakout/IEF p=0.0448). The failures concentrate in two places:
+
+* **sample_sufficiency — ALL ELEVEN.** MinTRL at 95% exceeds the ~920-bar
+  holdout at every candidate's net holdout Sharpe. This is now the
+  universal binding constraint, ahead of every other door.
+* **kc1_risk_gate — ALL ELEVEN**, and for the GSG rows the failure is a
+  DEFECT OF THE EVALUATOR, not of the strategies (next section).
+
+### FINDING — KC1's arithmetic is wrong against a losing comparator
+
+Measured, not argued: `breakout/GSG` earned **+24.8%** total (return-per-
+maxDD **+0.619**) over a dev window in which buy-and-hold GSG **lost
+64.2%** (return-per-maxDD **−0.716**). KC1 computes
+`strategy.return_over_max_dd / bh.return_over_max_dd` = **−0.864** and
+fails the 1.25 bar — dividing by a negative flips the comparison's
+meaning, so a strategy that beat its comparator by every reading fails.
+**KC2's own ratified implementation handles the identical case with a
+sign branch** (`if bh.total_return > 0 else strategy.total_return >=
+0.0`), so the intent is documented in the sibling criterion and simply
+never carried to KC1. KC1 is §6-ratified: per R3, **nothing was changed**
+— this is §46.3's repair route, put to the operator with this evidence.
+**Stated per R3's own requirement: repairing it flips no current verdict**
+(the affected GSG rows independently fail sample_sufficiency, and
+`ma_cross/GSG` also the cost door), so the repair matters to FUTURE
+candidates on falling comparators, not to this batch's outcome.
+
+### Where the bind now is, and the route being taken
+
+MinTRL binds everything: a ~920-bar holdout needs ~0.85+ annualised net
+holdout Sharpe, and nothing tested reaches it. The remedy branch's route
+2 — SOURCE LONGER HISTORY — is actionable now: the panel starts 2006 by
+construction, while SPY lists from 1993, EFA 2001, IEF 2002, VNQ 2004
+(GSG and BTC have no earlier data; their candidates gain nothing and are
+excluded from the re-test for that stated reason, not by selection). The
+EODHD adapter and key exist. **The honesty cost is stated in advance:**
+any longer holdout ending 2026 contains the 2021-2026 slice ALREADY
+REVEALED by batches 1-3, so extended-data rows will carry
+`holdout_is_lab_unseen: false` with the seen fraction named, ALL eligible
+candidates will be re-tested (none selected on seen results), and any
+pass will be reported to the operator as pass-with-stated-caveat for
+ruling, not minted clean.
+
+Status: **M14 BLOCKED, unchanged.** Two operator items now open from this
+act: the KC1 negative-comparator repair (§46.3), and the screening of the
+addendum-127 nominated equivalents.
