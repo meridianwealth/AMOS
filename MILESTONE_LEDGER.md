@@ -23539,3 +23539,81 @@ ruling, not minted clean.
 Status: **M14 BLOCKED, unchanged.** Two operator items now open from this
 act: the KC1 negative-comparator repair (§46.3), and the screening of the
 addendum-127 nominated equivalents.
+
+---
+
+## Addendum 129 — route 2 taken to the end: MinTRL falls, and the loop's best candidate misses by two ratified doors, measured to the decimal
+
+**Date:** 2026-08-28
+**Suite:** 3,450 collected, 3,443 passed, 0 failed, 7 skipped — unchanged.
+
+### The data (route 2, executed)
+
+Inception-to-date daily adjusted closes fetched from EODHD for SPY
+(1993, 8,452 bars), EFA (2001), IEF (2002), VNQ (2004) —
+`data/panel_extended/`, provenance sidecars, and an overlap verification
+against the existing panel that REFUSES on price-basis mismatch: worst
+divergence on the last 500 shared dates was **0.0000%** for all four.
+GSG and BTC have no earlier data; their candidates were excluded for
+that stated reason, never selected against.
+
+### BATCH-004 (all twelve extendable survivors, respawned; ten passed
+### re-pilots): 0/10 — but MinTRL fell for the first time ever
+
+**S-CL-045 (SMA-50, S&P 1993-2026) is the first strategy in the
+estate's recorded history to PASS sample_sufficiency**, and passed
+plateau, lag, drawdown, cost, and SPA (p=0.0019) besides — creation
+score 0.969. It failed the KC comparator family at 0.126x: daily N=50
+churns ~130 round trips against a 9.2x buy-and-hold.
+
+### The mechanism finding, and the remedy branch's own cycle
+
+The published Faber mechanism lives at N=200 — whose measured turnover
+derives a 3,704-bar pilot window the OLD dev could not hold. Those cells
+parked with "source longer history" as their named remedy; route 2
+delivered it; the cells re-opened (S-CL-056 ISUS — pilot CONTINUE, 51
+trades over 3,704 bars; EFA's chain died 29/30, parked).
+
+### BATCH-005 — S-CL-056, the closest any strategy has come
+
+| door | verdict | margin |
+|---|---|---|
+| sample_sufficiency (MinTRL) | **PASS** | 1,993 obs vs the derived minimum |
+| parameter_plateau | **PASS** | axes discovered, candidate on the shelf |
+| regime_lag | **PASS** | dial 0 vs long holds |
+| drawdown_envelope | **PASS** | p95 within the triple-penance limit |
+| cost_speed_limit | **PASS** | drag under SR/3 |
+| KC2 return floor | **PASS** | **0.554** vs 0.50 |
+| KC4 (SPA, ruled level) | **PASS** | p = 0.0019 |
+| **KC1 risk gate** | **FAIL** | **1.098 vs 1.25** — ret/maxDD 18.30 vs HOLD's 16.67; it BEATS holding, 12% short of the multiple |
+| **KC3 fragility** | **FAIL** | removing the single largest avoidance episode (bars 3857-4112 ≈ the 2008 bear, B&H −33.1%) drops ret/maxDD to 5.27 and flips the verdict |
+
+g2 creation score **0.976** (DSR against the clustered pool), g3
+retention 1.34. Holdout caveat carried on the row per the batch-4 rule:
+the 2021-2026 slice was revealed by earlier batches; nothing here is
+minted as clean.
+
+### The terminal reading
+
+KC3's verdict is CORRECT about the mechanism: crash-avoidance edge is,
+by construction, concentrated in crashes — the door prices that as
+fragility. KC1's 1.25x multiple and KC3's single-episode construction
+are §6-ratified; per R3 nothing was changed to accommodate any build,
+and per §51 their re-examination is the operator's amendment route, not
+mine. **Within the ratified rulebook and the data the estate can hold,
+the loop's search is exhausted and its answer is: no pass — closest
+margin 1.098/1.25 on KC1.**
+
+### What is on the operator's desk from this arc
+
+1. **KC1 negative-comparator repair** (§46.3; addendum 128's evidence).
+2. **§51's question, now with exact numbers:** whether 1.25x
+   return-per-maxDD and KC3's single-episode removal are the intended
+   bars for crash-avoidance mechanisms — S-CL-056 is the measured test
+   case either way.
+3. **Screening the addendum-127 nominations** (ISDW/SPSK/SGLN/SPRE
+   equivalents) to convert research edges into tradeable instruments.
+4. The batch-4/5 holdout caveat, should any amended re-judgment pass.
+
+Status: **M14 BLOCKED, unchanged.** Scorecard carries every batch row
+with its real status; the pool prices every look this arc took.

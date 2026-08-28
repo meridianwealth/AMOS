@@ -1,0 +1,246 @@
+{
+  "run_on": "2026-08-28",
+  "cases": {
+    "S-CL-041": {
+      "respawn_of": "S-CL-008",
+      "family": "stretch_reversion",
+      "instrument": "ISUS",
+      "first": {
+        "outcome": "continue",
+        "trades": 35,
+        "window": 1632
+      }
+    },
+    "S-CL-042": {
+      "respawn_of": "S-CL-009",
+      "family": "seasonality",
+      "instrument": "ISUS",
+      "first": {
+        "outcome": "continue",
+        "trades": 31,
+        "window": 644
+      }
+    },
+    "S-CL-043": {
+      "respawn_of": "S-CL-011",
+      "family": "rsi_reversion",
+      "instrument": "ISUS",
+      "first": {
+        "outcome": "kill",
+        "trades": 29,
+        "window": 2572
+      },
+      "measured": {
+        "outcome": "continue",
+        "trades": 31,
+        "window": 2661
+      }
+    },
+    "S-CL-045": {
+      "respawn_of": "S-CL-015",
+      "family": "ma_cross",
+      "instrument": "ISUS",
+      "first": {
+        "outcome": "continue",
+        "trades": 43,
+        "window": 1235
+      }
+    },
+    "S-CL-046": {
+      "respawn_of": "S-CL-022",
+      "family": "stretch_reversion",
+      "instrument": "EFA",
+      "first": {
+        "outcome": "continue",
+        "trades": 31,
+        "window": 1319
+      }
+    },
+    "S-CL-047": {
+      "respawn_of": "S-CL-026",
+      "family": "rsi_reversion",
+      "instrument": "EFA",
+      "first": {
+        "outcome": "continue",
+        "trades": 33,
+        "window": 2182
+      }
+    },
+    "S-CL-048": {
+      "respawn_of": "S-CL-034",
+      "family": "ts_momentum",
+      "instrument": "IEF",
+      "first": {
+        "outcome": "continue",
+        "trades": 32,
+        "window": 2907
+      }
+    },
+    "S-CL-049": {
+      "respawn_of": "S-CL-038",
+      "family": "breakout",
+      "instrument": "IEF",
+      "first": {
+        "outcome": "continue",
+        "trades": 36,
+        "window": 1341
+      }
+    },
+    "S-CL-050": {
+      "respawn_of": "S-CL-040",
+      "family": "ma_cross",
+      "instrument": "IEF",
+      "first": {
+        "outcome": "kill",
+        "trades": 29,
+        "window": 1764
+      },
+      "measured": {
+        "outcome": "kill",
+        "trades": 29,
+        "window": 1825
+      }
+    },
+    "S-CL-052": {
+      "respawn_of": "S-CL-035",
+      "family": "stretch_reversion",
+      "instrument": "VNQ",
+      "first": {
+        "outcome": "continue",
+        "trades": 30,
+        "window": 1466
+      }
+    },
+    "S-CL-053": {
+      "respawn_of": "S-CL-036",
+      "family": "seasonality",
+      "instrument": "VNQ",
+      "first": {
+        "outcome": "continue",
+        "trades": 31,
+        "window": 644
+      }
+    },
+    "S-CL-054": {
+      "respawn_of": "S-CL-037",
+      "family": "rsi_reversion",
+      "instrument": "VNQ",
+      "first": {
+        "outcome": "kill",
+        "trades": 29,
+        "window": 2572
+      },
+      "measured": {
+        "outcome": "kill",
+        "trades": 29,
+        "window": 2661
+      }
+    }
+  },
+  "survivors": [
+    {
+      "strategy_id": "S-CL-041",
+      "family": "stretch_reversion",
+      "instrument": "ISUS",
+      "measured_trips_per_bar": 0.021446,
+      "params": {
+        "N": 20,
+        "k": 2.0
+      }
+    },
+    {
+      "strategy_id": "S-CL-042",
+      "family": "seasonality",
+      "instrument": "ISUS",
+      "measured_trips_per_bar": 0.048137,
+      "params": {
+        "d": 3
+      }
+    },
+    {
+      "strategy_id": "S-CL-044",
+      "family": "rsi_reversion",
+      "instrument": "ISUS",
+      "measured_trips_per_bar": 0.01165,
+      "params": {
+        "n": 14,
+        "lower": 30,
+        "upper": 70
+      }
+    },
+    {
+      "strategy_id": "S-CL-045",
+      "family": "ma_cross",
+      "instrument": "ISUS",
+      "measured_trips_per_bar": 0.034818,
+      "params": {
+        "N": 50
+      }
+    },
+    {
+      "strategy_id": "S-CL-046",
+      "family": "stretch_reversion",
+      "instrument": "EFA",
+      "measured_trips_per_bar": 0.023503,
+      "params": {
+        "N": 20,
+        "k": 2.0
+      }
+    },
+    {
+      "strategy_id": "S-CL-047",
+      "family": "rsi_reversion",
+      "instrument": "EFA",
+      "measured_trips_per_bar": 0.015124,
+      "params": {
+        "n": 14,
+        "lower": 30,
+        "upper": 70
+      }
+    },
+    {
+      "strategy_id": "S-CL-048",
+      "family": "ts_momentum",
+      "instrument": "IEF",
+      "measured_trips_per_bar": 0.011008,
+      "params": {
+        "N": 252
+      }
+    },
+    {
+      "strategy_id": "S-CL-049",
+      "family": "breakout",
+      "instrument": "IEF",
+      "measured_trips_per_bar": 0.026846,
+      "params": {
+        "N": 20,
+        "M": 10
+      }
+    },
+    {
+      "strategy_id": "S-CL-052",
+      "family": "stretch_reversion",
+      "instrument": "VNQ",
+      "measured_trips_per_bar": 0.020464,
+      "params": {
+        "N": 20,
+        "k": 2.0
+      }
+    },
+    {
+      "strategy_id": "S-CL-053",
+      "family": "seasonality",
+      "instrument": "VNQ",
+      "measured_trips_per_bar": 0.048137,
+      "params": {
+        "d": 3
+      }
+    }
+  ],
+  "holdout_notes": {
+    "ISUS": "extended series 1993-01-29..2026-08-27; holdout = most recent 25% of 8180 label-covered bars; the 2021-2026 slice inside it was revealed by batches 1-3 (holdout_is_lab_unseen false, fraction stated in batch 4)",
+    "EFA": "extended series 2001-08-17..2026-08-27; holdout = most recent 25% of 6021 label-covered bars; the 2021-2026 slice inside it was revealed by batches 1-3 (holdout_is_lab_unseen false, fraction stated in batch 4)",
+    "VNQ": "extended series 2004-09-29..2026-08-27; holdout = most recent 25% of 5241 label-covered bars; the 2021-2026 slice inside it was revealed by batches 1-3 (holdout_is_lab_unseen false, fraction stated in batch 4)",
+    "IEF": "extended series 2002-07-26..2026-08-27; holdout = most recent 25% of 5789 label-covered bars; the 2021-2026 slice inside it was revealed by batches 1-3 (holdout_is_lab_unseen false, fraction stated in batch 4)"
+  }
+}

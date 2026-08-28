@@ -1,0 +1,19 @@
+{
+  "ticker": "SPY",
+  "vendor": "EODHD",
+  "field": "adjusted_close (dividend- and split-adjusted)",
+  "fetched_on": "2026-08-28",
+  "window": [
+    "1993-01-01",
+    "2026-08-27"
+  ],
+  "bars": 8452,
+  "first": "1993-01-29",
+  "last": "2026-08-27",
+  "overlap_check": {
+    "shared_dates": 5190,
+    "worst_relative_divergence_last_500": 0.0,
+    "tolerance": 0.005
+  },
+  "note": "single continuously-listed instrument, survivorship-free; extends the 2006+ panel backward to inception for the MinTRL remedy (addendum 128, route 2)"
+}

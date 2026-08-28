@@ -1,0 +1,35 @@
+{
+  "run_on": "2026-08-28",
+  "cases": {
+    "S-CL-056": {
+      "respawn_of": "S-CL-014",
+      "instrument": "ISUS",
+      "first": {
+        "outcome": "continue",
+        "trades": 51,
+        "window": 3704
+      }
+    },
+    "S-CL-057": {
+      "respawn_of": "S-CL-039",
+      "instrument": "EFA",
+      "first": {
+        "outcome": "kill",
+        "trades": 27,
+        "window": 1455
+      },
+      "measured": {
+        "outcome": "kill",
+        "trades": 29,
+        "window": 1617
+      }
+    }
+  },
+  "survivors": [
+    {
+      "strategy_id": "S-CL-056",
+      "instrument": "ISUS",
+      "measured_trips_per_bar": 0.01376889848812095
+    }
+  ]
+}

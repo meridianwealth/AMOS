@@ -129,6 +129,29 @@ CANDIDATES_3 = (
     ("S-CL-040", "ma_cross", "IEF", 33 / 1940, None),
 )
 
+#: BATCH-004 — the extended-window respawns (route 2, addendum 128). All
+#: holdouts contain the already-revealed 2021-2026 slice; every row is
+#: flagged holdout_is_lab_unseen: false with the note, and any pass is a
+#: pass-with-stated-caveat for the operator's ruling, minted nowhere.
+CANDIDATES_4 = (
+    ("S-CL-041", "stretch_reversion", "ISUS", 0.021446, None),
+    ("S-CL-042", "seasonality", "ISUS", 0.048137, None),
+    ("S-CL-044", "rsi_reversion", "ISUS", 0.01165, None),
+    ("S-CL-045", "ma_cross", "ISUS", 0.034818, {"N": 50}),
+    ("S-CL-046", "stretch_reversion", "EFA", 0.023503, None),
+    ("S-CL-047", "rsi_reversion", "EFA", 0.015124, None),
+    ("S-CL-048", "ts_momentum", "IEF", 0.011008, None),
+    ("S-CL-049", "breakout", "IEF", 0.026846, None),
+    ("S-CL-052", "stretch_reversion", "VNQ", 0.020464, None),
+    ("S-CL-053", "seasonality", "VNQ", 0.048137, None),
+)
+
+#: BATCH-005 — the re-opened N=200 cell (route 2 removed its parking
+#: reason): Faber's convention candidate on the inception-to-date S&P.
+CANDIDATES_5 = (
+    ("S-CL-056", "ma_cross", "ISUS", 51 / 3704, None),
+)
+
 #: For later batches the R-CL-23 denominator clusters over EVERY variant
 #: series the loop's search has computed — the search continued across
 #: batches, and a denominator that forgot the earlier looks would
@@ -140,6 +163,11 @@ _BATCH2_KEYS = (("ma_cross", "ISUS"), ("ma_cross", "BTC-USD"))
 CLUSTER_ALSO = {
     "2": _BATCH1_KEYS,
     "3": _BATCH1_KEYS + _BATCH2_KEYS,
+    "5": (("stretch_reversion", "ISUS"), ("seasonality", "ISUS"),
+          ("rsi_reversion", "ISUS"), ("stretch_reversion", "EFA"),
+          ("rsi_reversion", "EFA"), ("ts_momentum", "IEF"),
+          ("breakout", "IEF"), ("stretch_reversion", "VNQ"),
+          ("seasonality", "VNQ")),
 }
 
 
@@ -171,11 +199,12 @@ def _moments(xs):
 def main() -> None:
     ap = argparse.ArgumentParser()
     ap.add_argument("--run-on", required=True)
-    ap.add_argument("--batch", default="1", choices=("1", "2", "3"))
+    ap.add_argument("--batch", default="1", choices=("1", "2", "3", "4", "5"))
     args = ap.parse_args()
     run_on = args.run_on
     candidates = {"1": CANDIDATES, "2": CANDIDATES_2,
-                  "3": CANDIDATES_3}[args.batch]
+                  "3": CANDIDATES_3, "4": CANDIDATES_4,
+                  "5": CANDIDATES_5}[args.batch]
     global OUT
     OUT = REPO / "data" / "batches" / f"batch_00{args.batch}.jsonl"
     pool_ids = {t.trial_id for t in read(POOL)}
@@ -194,7 +223,18 @@ def main() -> None:
                     "3": "the open-universe pilot survivors (addendum 127 "
                          "ruling): eleven candidates across EFA/GSG/IEF/"
                          "VNQ face the full judge; trading contingent on "
-                         "Sharia screening of each nominated equivalent."
+                         "Sharia screening of each nominated equivalent.",
+                    "4": "the extended-window respawns (route 2, addendum "
+                         "128): ten candidates on inception-to-date "
+                         "series. EVERY holdout contains the 2021-2026 "
+                         "slice batches 1-3 revealed; no row claims a "
+                         "lab-unseen holdout, and any pass is put to the "
+                         "operator with that caveat, minted nowhere.",
+                    "5": "the re-opened N=200 cell: Faber's convention "
+                         "candidate on the inception-to-date S&P, whose "
+                         "pilot the short window once refused (route 2 "
+                         "removed the parking reason). Same holdout "
+                         "caveat as batch 4."
                     }[args.batch]
                    + " Screens and pilots saw the dev window only; this "
                    "batch reads the held-out 25%. Registered before any "
@@ -206,9 +246,18 @@ def main() -> None:
     import scripts.loop_open_universe as ou
     needed = ({inst for _, _, inst, _, _ in candidates}
               | {i for _, i in CLUSTER_ALSO.get(args.batch, ())})
-    all_cfgs = list(fp.INSTRUMENTS) + list(ou.INSTRUMENTS)
-    cfgs = {c["instrument"]: c for c in all_cfgs
-            if c["instrument"] in needed}
+    if args.batch in ("4", "5"):
+        # extended inception-to-date series (route 2, addendum 128)
+        import scripts.loop_extended_pilots as ep
+        cfgs = {inst: {
+            "instrument": inst, "bar_size": "1d",
+            "load": (lambda i=inst: ep.load_extended(i)),
+            "cost": (lambda dates, i=inst: ep.ext_cost(i, dates)),
+        } for inst in needed}
+    else:
+        all_cfgs = list(fp.INSTRUMENTS) + list(ou.INSTRUMENTS)
+        cfgs = {c["instrument"]: c for c in all_cfgs
+                if c["instrument"] in needed}
     data = {}
     for name, cfg in cfgs.items():
         series = cfg["load"]()
@@ -274,6 +323,7 @@ def main() -> None:
         for params in grid:
             vid = (f"SWEEP-{family}-{inst}-"
                    + "-".join(f"{k}{v}" for k, v in sorted(params.items()))
+                   + ("-EXT" if args.batch in ("4", "5") else "")
                    + f"-{run_on}").upper()
             is_candidate = params == candidate
             if not is_candidate and vid not in pool_ids:
@@ -482,12 +532,18 @@ def main() -> None:
             record = {
                 "kind": "BATCH", "batch_id": batch_id, "recorded_on": run_on,
                 "strategy_id": sid, "family": family, "universe": inst,
-                "holdout_is_lab_unseen": inst == "BTC-USD",
-                "holdout_note": ("BTC-USD never entered the calibration "
-                                 "panel" if inst == "BTC-USD" else
-                                 "ISUS proxy price history overlapped "
-                                 "earlier full-sample measurements; the "
-                                 "loop's own process never read this slice"),
+                "holdout_is_lab_unseen": (inst == "BTC-USD"
+                                          and args.batch not in ("4", "5")),
+                "holdout_note": (
+                    "EXTENDED WINDOW (route 2): the holdout's 2021-2026 "
+                    "slice was revealed by batches 1-3; any pass carries "
+                    "this caveat to the operator"
+                    if args.batch in ("4", "5")
+                    else "BTC-USD never entered the calibration panel"
+                    if inst == "BTC-USD" else
+                    "ISUS proxy price history overlapped earlier "
+                    "full-sample measurements; the loop's own process "
+                    "never read this slice"),
                 "effective_trials": effective_n,
                 "clustering_method": clustered.method,
                 "trial_sr_variance": trial_sr_variance,
