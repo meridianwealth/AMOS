@@ -568,7 +568,19 @@ def surface() -> tuple:
 # So nothing became scoreable and the surface is updated with that stated,
 # rather than bumped to silence the guard — which its own failure message
 # names as the failure mode it was built to replace.
-VERIFIED_ON = "2026-08-26"
+#
+# ═══════ `market_data.py` ARRIVED 2026-08-28, re-read 2026-08-30 ═══════
+# The API-only HISTORY layer (addendum 132): EOD closes fetched through
+# EODHD into a disposable cache, for RESEARCH — the creation loop's
+# backtests. The declines were re-read against it: the data-source
+# declines in the M11 harness turn on LIVE runtime channels — order-book
+# depth (`depth_available_gbp`, still populated by nothing on any live
+# path), an estimator's live `source_series`, paper fills, order gating.
+# A historical-close fetcher feeds none of those channels; a detector
+# written today would still observe nothing at runtime. **Harvest: NIL,
+# stated rather than assumed** — the same verdict, for the same reason,
+# as the on-chain adapter's arrival above.
+VERIFIED_ON = "2026-08-30"
 VERIFIED_SURFACE = (
     #: ═══════ `data_vendors/` ENTERS THE SURFACE, 2026-08-21 ═══════
     #: Twelve modules become visible at once because the DIRECTORY was added,
@@ -603,6 +615,7 @@ VERIFIED_SURFACE = (
     "data_vendors/http_client.py",
     "data_vendors/index_membership.py",      # arrived 2026-08-24, harvest NIL
     "data_vendors/kraken_depth_adapter.py",
+    "data_vendors/market_data.py",           # arrived 2026-08-28, harvest NIL
     "data_vendors/onchain_adapter.py",
     "data_vendors/order_book.py",
     "data_vendors/pit_reconstructor.py",
