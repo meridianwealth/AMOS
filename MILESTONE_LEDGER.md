@@ -24451,3 +24451,55 @@ P5's DoD met in full under the fixes. Next: P6 — the live order path,
 built and gated behind the authority, with the dossier deliverable.
 
 Status: **M14 BLOCKED, unchanged.**
+
+---
+
+## Addendum 149 — tester P6 COMPLETE, and with it THE TESTING LOOP BUILD: the gated live path and the dossiers
+
+**Date:** 2026-08-30
+**Suite:** 3,537 collected, 3,530 passed, 0 failed, 7 skipped — the
+delta is the 10 live-gate tests.
+
+### `testing/t2_live_gate.py` — built, tested, and refused
+
+Every function that could lead to a real order passes through
+`require_authority`, which READS the operator-written sign-off record
+and raises while it is absent, incomplete, or silent on the
+instrument's class — coverage is per class (R-CL-21), a crypto sign-off
+opens nothing for equities, and there is no bypass argument. Behind the
+gate, each ruling is real and pinned: **T-R4** (unmeasured impact
+refuses; impact beyond 10% of the dial refuses), **T-R6** (a ramp step
+needs precision held + no dial crossed + capacity re-measured; an
+alarm blocks a step — "that is the demotion lane's business"),
+**T-R9** (the BOOK going net short refuses; a buy beyond cash refuses —
+two compliant strategies cannot sum to a non-compliant book), and
+**T-R2** (live-minus-twin in the four Perold parts, with the unfilled
+remainder marked at the close — a measured opportunity cost).
+
+### The dossiers — correction 3 DELIVERED, not deferred
+
+`scripts/build_authority_dossiers.py` assembled five contract-level
+dossiers (`data/compliance/dossiers/`), one per envelope class, each
+addressing R-CL-21's three conditions with the named contracts drawn
+from the screening register's own bases: spot_equity 55 · spot_crypto
+50 · physical_metal 10 · sukuk_fund 1 · screened_fund 1 — **117 named
+contracts awaiting the authority's signature, so approval day is go
+day.** Standing gaps stated inside each dossier, not smoothed.
+
+### THE SIX-PHASE BUILD IS COMPLETE
+
+P1 verified intake + decision-time store + grey writer (addenda
+139/143/144) · P2 shadow parity, live (145) · P3 pessimistic paper
+with the admission boundary (146) · P4 the promotion judge and
+dial-CUSUM (147) · P5 the measurement-lane scheduler with inactive
+hysteresis (148) · P6 the gated live path and the dossiers (this).
+Three strategies live at `passed:T1` with paper starting on the next
+new bar; the creation daemon sweeps continuously beside it; the
+first deliverable — T0/T1/twin over every VERIFIED pass — is running.
+
+What waits, and on whom: the slot envelope's counts (operator) · the
+authority appointment (operator; the dossiers are ready) · the three
+companion YAMLs (pending vault commit) · the hysteresis margin (T2's
+churn measurement, by its own rule).
+
+Status: **M14 BLOCKED, unchanged.**
