@@ -59,6 +59,31 @@ def main() -> None:
             batch_records += [json.loads(l) for l in
                               f.read_text(encoding="utf-8").splitlines()
                               if l.strip()]
+    # The background daemon's pass rows are batch records too — the same
+    # judge, one candidate per batch. A pass whose (family, instrument)
+    # already passed in an EARLIER row is a duplicate re-ask (the
+    # addendum-141 weekend defect): it enters as `parked`, never as a
+    # second `passed` — same spec, same data, same verdict is one
+    # strategy, and the tester's intake must see exactly one.
+    bg_passes = REPO / "data" / "loop_state" / "bg_passes.jsonl"
+    seen_specs = set()
+    if bg_passes.exists():
+        for l in bg_passes.read_text(encoding="utf-8").splitlines():
+            if not l.strip():
+                continue
+            r = json.loads(l)
+            key = (r.get("family"), r.get("universe") or
+                   r.get("instrument"))
+            if key in seen_specs:
+                r["final_pass"] = False
+                r["judgement_reason"] = (
+                    "duplicate re-ask of an identical spec on identical "
+                    "data (addendum 141); parked, not passed")
+                r["_parked_duplicate"] = True
+            else:
+                seen_specs.add(key)
+            r.setdefault("universe", r.get("instrument"))
+            batch_records.append(r)
 
     wb = openpyxl.load_workbook(BOOK)
     n_trials = write_trial_registry(wb[SHEET_TRIALS], trials)
@@ -104,7 +129,8 @@ def main() -> None:
     n_batch_rows = 0
     for r in sorted(batch_records,
                     key=lambda x: str(x.get("strategy_id"))):
-        status = "passed" if r.get("final_pass") else "failed"
+        status = ("passed" if r.get("final_pass") else
+                  "parked" if r.get("_parked_duplicate") else "failed")
         row_obj = scorecard_row(
             strategy_id=str(r.get("strategy_id")), status=status,
             has_silent_e_field=False)

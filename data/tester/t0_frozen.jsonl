@@ -1,0 +1,3 @@
+{"strategy_id": "S-BG-0238", "family": "breakout", "instrument": "AMD.US", "params": {"N": 20, "M": 10}, "spec_hash": "24d45dc343fbaa04"}
+{"strategy_id": "S-BG-0239", "family": "ma_cross", "instrument": "AMD.US", "params": {"N": 200}, "spec_hash": "1b4b0c47f7b374db"}
+{"strategy_id": "BH-ISUS-001", "family": "buy_and_hold", "instrument": "ISUS", "params": {}, "spec_hash": "343840193780263c"}

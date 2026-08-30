@@ -24274,3 +24274,49 @@ carry the daemon-batch records).
 
 Status: **M14 BLOCKED, unchanged.** The continuous creation daemon runs
 alongside; the pass monitor stays armed.
+
+---
+
+## Addendum 145 — tester P2 COMPLETE: the T0 shadow parity runner, live over the estate's three passes
+
+**Date:** 2026-08-30
+**Suite:** 3,498 collected, 3,491 passed, 0 failed, 7 skipped — the
+delta is exactly the 4 parity tests.
+
+### Act A — the passes reach the authority, and intake proves itself
+
+`regenerate_scorecard.py` now carries the daemon's pass rows as batch
+records, with the addendum-141 duplicates PARKED by rule (same family +
+instrument in an earlier row → "duplicate re-ask of an identical spec
+on identical data; parked, not passed"). Scorecard: 121 rows. The full
+P1 chain then ran END-TO-END on real data: **S-BG-0238, S-BG-0239 and
+BH-ISUS-001 verified against the authority, admitted with frozen spec
+hashes, grey status → `passed:T0`** — and **S-BG-0835/0836 HALTED by
+intake** ("the authority wins"), lessons filed. The duplicate defence
+built this morning caught the duplicates this evening.
+
+### Act B — T0 parity (`testing/t0_parity.py`, R-CL-19 binding)
+
+Design choice, traced in the docstring: the estate shares one rule
+implementation between creation and runtime, so "recompute both paths"
+would compare a function with itself. The REAL parity risks are drift,
+and those are what the runner checks: (1) **recipe drift** — spec hash
+and params frozen at first sight; a later convention edit becomes a
+REFUSAL, never a silent re-parameterisation; (2) **data revision** —
+the last 30 bars' signals (window chosen a priori, reasoning in the
+module) recomputed each run and diffed against the recorded history; a
+flip is DEFECT_DATA_REVISION with the lesson filed against the runner
+and the data, NEVER the recipe; (3) the new bar's signal extends the
+streak. No running score, no fills — a parity streak is a correctness
+record, not a track record.
+
+**First live run:** all three strategies PARITY_OK at 2026-08-28 data
+(S-BG-0238 flat, S-BG-0239 long, BH-ISUS-001 long), streak 1 each.
+Cadence: once per data day (`scripts/t0_parity_run.py`), idempotent on
+re-runs.
+
+**P2's Definition of Done met:** every passed strategy shows a parity
+streak; the injected off-by-one is caught on its first bar (pinned).
+Next: P3 — the pessimistic paper engine and the twin.
+
+Status: **M14 BLOCKED, unchanged.**
