@@ -1,0 +1,19 @@
+{"cell": "BTC-USD.CC|trend", "outcome": "pilot: refused"}
+{"cell": "BTC-USD.CC|value", "outcome": "screen: absent"}
+{"cell": "BTC-USD.CC|seasonality", "outcome": "judged: FAILED"}
+{"cell": "BTC-USD.CC|short_term_reversal", "outcome": "screen: absent"}
+{"cell": "BTC-USD.CC|breakout", "outcome": "pilot: killed"}
+{"cell": "BTC-USD.CC|faber_sma", "outcome": "pilot: killed"}
+{"cell": "SPUS.US|trend", "outcome": "infeasible window ex ante"}
+{"cell": "SPUS.US|value", "outcome": "infeasible window ex ante"}
+{"cell": "SPUS.US|seasonality", "outcome": "screen: absent"}
+{"cell": "SPUS.US|short_term_reversal", "outcome": "infeasible window ex ante"}
+{"cell": "SPUS.US|breakout", "outcome": "infeasible window ex ante"}
+{"cell": "SPUS.US|faber_sma", "outcome": "infeasible window ex ante"}
+{"cell": "SPY.US|trend", "outcome": "pilot: killed"}
+{"cell": "SPY.US|value", "outcome": "judged: FAILED"}
+{"cell": "SPY.US|seasonality", "outcome": "judged: FAILED"}
+{"cell": "SPY.US|short_term_reversal", "outcome": "pilot: killed"}
+{"cell": "SPY.US|breakout", "outcome": "screen: absent"}
+{"cell": "SPY.US|faber_sma", "outcome": "judged: FAILED"}
+{"cell": "XAUUSD.FOREX|trend", "outcome": "pilot: killed"}

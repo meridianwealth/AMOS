@@ -1,0 +1,623 @@
+"""The background creation loop — the full station chain over the whole
+screened universe, round-robin by class, exiting to report on every pass.
+
+Operator-directed 2026-08-30: "run the strategy creation loop in the
+background. pause and report when you get a pass and continue running
+again."
+
+HOW IT RUNS
+============
+* Universe from `config/instrument_universe.yaml`, classes visited
+  ROUND-ROBIN (research_only as a peer — tradability gates deployment,
+  never discovery). Per instrument visit: the effect queue (five KK
+  confirmations + the Faber KU hypothesis), each cell = screen -> spawn
+  -> pilot (a-priori turnover, one measured respawn on a count-kill,
+  park after). Every pilot survivor faces the FULL judge immediately as
+  its own one-candidate batch: dev-window sweeps (counted), eight doors
+  under the amended KC1, Hansen SPA at the ruled level, creation score.
+* ON A FINAL PASS the daemon writes the row to
+  `data/loop_state/bg_passes.jsonl` and EXITS(0) — the pause. The
+  operator's session reports and relaunches; the pool, the screening
+  register and `data/loop_state/bg_progress.jsonl` make every step
+  idempotent, so the relaunch resumes at the next unfinished cell.
+* A completed full sweep with no pass exits(2) with the tally.
+
+EVERY NUMBER'S BASIS RIDES WHERE IT ALWAYS HAS: minimum trades 30 (a
+priori, addendum 99's grading), family turnovers from Phase 1 as
+a-priori estimates the pilots verify, holdout 25% by count, FILTERED
+labels only, costs as DECLARED per-class interims (crypto 80bps/side —
+the conservative registered Kraken figure; equity/ETF forms 5.51bps/side
+— the measured IBKR interim; forex 2bps/side chosen a priori
+conservative for retail spot). Regime-lag dials are measured ONCE per
+instrument class as counted estimator-config trials (R-CL-19), cached.
+The three data-warned crypto series (TON/APT/ARB) are TRUNCATED to their
+chains' launches per their warnings.
+
+Usage:
+    python scripts/loop_background.py --run-on 2026-08-30
+"""
+
+from __future__ import annotations
+
+import argparse
+import json
+import math
+import pathlib
+import sys
+
+REPO = pathlib.Path(__file__).resolve().parents[1]
+sys.path.insert(0, str(REPO))
+
+import yaml                                                   # noqa: E402
+
+import scripts.run_specifications as rs                       # noqa: E402
+from adaptive_apex.data_vendors.market_data import get_daily  # noqa: E402
+from adaptive_apex.research import known_knowns               # noqa: E402
+from adaptive_apex.research.creation_score import (           # noqa: E402
+    CreationScoreMisuse, compute)
+from adaptive_apex.research.deflated_sharpe import (          # noqa: E402
+    minimum_track_record_length)
+from adaptive_apex.research.drawdown_limit import calculate   # noqa: E402
+from adaptive_apex.research.edge_screen import (              # noqa: E402
+    ScreenRecord, open_screen)
+from adaptive_apex.research.judge import (                    # noqa: E402
+    G5Annotation, g3_predicted_retention, g4_correlation_to_book, judge)
+from adaptive_apex.research.monte_carlo import path_risk      # noqa: E402
+from adaptive_apex.research.parameter_plateau import (        # noqa: E402
+    ParameterPlateauMisuse)
+from adaptive_apex.research.parameter_plateau import evaluate as plateau_eval  # noqa: E402
+from adaptive_apex.research.pilot_test import (               # noqa: E402
+    PilotRefused, run_pilot, window_bars_for)
+from adaptive_apex.research.regime_lag import measure_lag     # noqa: E402
+from adaptive_apex.research.robustness_gate import assemble   # noqa: E402
+from adaptive_apex.research.spawn import respawn, spawn       # noqa: E402
+from adaptive_apex.research.trial_clustering import cluster_trials  # noqa: E402
+from adaptive_apex.research.trial_registry import (           # noqa: E402
+    Trial, TrialType, read, register, resolve)
+from adaptive_apex.runtime.regime_estimator import (          # noqa: E402
+    filtered_labels, smoothed_labels)
+from adaptive_apex.strategy_testing.kill_criteria import (    # noqa: E402
+    evaluate_kill_criteria)
+
+POOL = REPO / "data" / "trials" / "kc4_pool.jsonl"
+STATE = REPO / "data" / "loop_state"
+PROGRESS = STATE / "bg_progress.jsonl"
+PASSES = STATE / "bg_passes.jsonl"
+DIALS = STATE / "bg_regime_dials.json"
+SEED = 20260830
+MIN_TRADES = 30
+MIN_TRADES_BASIS = ("chosen a priori: the 30-trade CLT rule of thumb "
+                    "(grade B/C, addendum 99); MinTRL binds at gate 1")
+
+EFFECTS = (("trend", "ts_momentum"), ("value", "stretch_reversion"),
+           ("seasonality", "seasonality"),
+           ("short_term_reversal", "rsi_reversion"),
+           ("breakout", "breakout"), ("faber_sma", "ma_cross"))
+TURNOVER = {"ts_momentum": 0.0176, "stretch_reversion": 0.0207,
+            "seasonality": 0.0483, "rsi_reversion": 0.0125,
+            "breakout": 0.0271, "ma_cross": 0.0221}
+#: per-class declared cost interims, round-trip fraction
+CLASS_COST = {"crypto": 2 * 80.0 / 1e4, "forex": 2 * 2.0 / 1e4}
+DEFAULT_COST = 2 * 5.51 / 1e4
+#: instrument-class for the regime-lag dial (R-CL-19: one config each)
+CLASS_OF = {"crypto": "24-7", "forex": "24-5"}
+TRUNCATE = {"TON-USD.CC": "2021-08-01", "APT-USD.CC": "2022-10-19",
+            "ARB-USD.CC": "2023-03-23"}
+FABER_HYP = ("Faber (2007): a slow moving-average filter sidesteps "
+             "prolonged drawdowns; crash avoidance, the edge shape KC1 "
+             "rewards")
+
+E_FIELDS = {
+    "ts_momentum": {"E9_entry": "trailing 252-bar return > 0 (E15a)",
+                    "E10_exit": "trailing 252-bar return <= 0",
+                    "E12_lookback": "N=252, the convention candidate"},
+    "stretch_reversion": {"E9_entry": "close < SMA(20) - 2sd (E15a)",
+                          "E10_exit": "close >= SMA(20)",
+                          "E12_lookback": "N=20 k=2.0 candidate"},
+    "seasonality": {"E9_entry": "first 3 trading days of month (E15a)",
+                    "E10_exit": "after day 3",
+                    "E12_lookback": "d=3 candidate"},
+    "rsi_reversion": {"E9_entry": "Wilder RSI(14) < 30 (E15a)",
+                      "E10_exit": "Wilder RSI(14) > 70",
+                      "E12_lookback": "n=14 30/70 candidate"},
+    "breakout": {"E9_entry": "close >= 20-bar high (E15a)",
+                 "E10_exit": "close <= 10-bar low",
+                 "E12_lookback": "N=20 M=10 candidate"},
+    "ma_cross": {"E9_entry": "close > SMA(200) (E15a; Faber daily "
+                             "analogue)",
+                 "E10_exit": "close <= SMA(200)",
+                 "E12_lookback": "N=200 candidate"},
+}
+E_COMMON = {"E11_holding": "while entry holds, re-evaluated each bar",
+            "E13_sizing": "full notional long/flat (w_form flat)",
+            "E14_benchmark": "holding the instrument, never cash"}
+
+
+def log(msg):
+    print(msg, flush=True)
+
+
+def sharpe(xs):
+    m = sum(xs) / len(xs)
+    v = sum((x - m) ** 2 for x in xs) / (len(xs) - 1)
+    return m / math.sqrt(v) if v > 0 else 0.0
+
+
+def moments(xs):
+    n = len(xs)
+    m = sum(xs) / n
+    v = sum((x - m) ** 2 for x in xs) / n
+    if v == 0:
+        return 0.0, 3.0
+    sd = math.sqrt(v)
+    return (sum((x - m) ** 3 for x in xs) / n / sd ** 3,
+            sum((x - m) ** 4 for x in xs) / n / sd ** 4)
+
+
+def median(xs):
+    s = sorted(xs)
+    return None if not s else (s[len(s) // 2] if len(s) % 2 else
+                               (s[len(s) // 2 - 1] + s[len(s) // 2]) / 2)
+
+
+def progress_done():
+    done = set()
+    if PROGRESS.exists():
+        for line in PROGRESS.read_text(encoding="utf-8").splitlines():
+            if line.strip():
+                done.add(json.loads(line)["cell"])
+    return done
+
+
+def mark(cell, outcome):
+    STATE.mkdir(parents=True, exist_ok=True)
+    with PROGRESS.open("a", encoding="utf-8") as fh:
+        fh.write(json.dumps({"cell": cell, "outcome": outcome},
+                            ensure_ascii=False) + "\n")
+
+
+def class_dial(cls, series, run_on, pool_ids):
+    """The class's regime-lag dial: measured once, counted (R-CL-19)."""
+    dials = json.loads(DIALS.read_text(encoding="utf-8")) \
+        if DIALS.exists() else {}
+    if cls in dials:
+        return dials[cls]
+    if cls == "session":
+        base = json.loads((REPO / "data" / "forward" /
+                           "regime_lag_dial.json").read_text(
+            encoding="utf-8"))["regime_lag_dial_bars"]
+        dials[cls] = base
+    else:
+        tid = f"ESTIMATOR-CONFIG-{cls.upper()}-DAILY-{run_on}"
+        if tid not in pool_ids:
+            register(POOL, Trial(
+                trial_id=tid, date=run_on,
+                trial_type=TrialType.ESTIMATOR_CONFIG,
+                basis=("R-CL-19: one estimator config per instrument "
+                       f"class, counted. Class {cls}, registered "
+                       "defaults, daily bars; measured on the class's "
+                       "first instrument in the background sweep, before "
+                       "any label was computed for it.")))
+            pool_ids.add(tid)
+        window = [{"ts": d, "close": p} for d, p in series]
+        m = measure_lag(filtered_labels(window), smoothed_labels(window))
+        dials[cls] = m.median_lag
+        row = next(t for t in read(POOL) if t.trial_id == tid)
+        if not row.is_resolved:
+            resolve(POOL, tid, date=run_on,
+                    result_summary=(f"{cls} dial = {m.median_lag} bars "
+                                    f"median ({m.unresolved} unresolved "
+                                    f"of {m.transitions})"))
+    DIALS.write_text(json.dumps(dials, indent=1), encoding="utf-8")
+    return dials[cls]
+
+
+def judge_survivor(sid, family, inst_key, series, labels, cost, trips,
+                   candidate, run_on, pool_ids, screening_note):
+    """One-candidate held-out batch: sweeps, eight doors, SPA, g2."""
+    batch_id = f"BG-{sid}"
+    if batch_id not in pool_ids:
+        register(POOL, Trial(
+            trial_id=batch_id, date=run_on,
+            trial_type=TrialType.HELD_OUT_BATCH,
+            basis=(f"background sweep: {sid} ({family} on {inst_key}) "
+                   "faces the full judge; registered before any holdout "
+                   "statistic was computed"),
+            held_out_batch_id=batch_id))
+        pool_ids.add(batch_id)
+
+    grid, _ = rs.GRIDS[family]
+    resolved = {t.trial_id for t in read(POOL) if t.is_resolved}
+    variants = []
+    for params in grid:
+        vid = (f"SWEEP-{family}-{inst_key}-"
+               + "-".join(f"{k}{v}" for k, v in sorted(params.items()))
+               + f"-BG-{run_on}").upper()[:120]
+        is_cand = params == candidate
+        if not is_cand and vid not in pool_ids:
+            register(POOL, Trial(
+                trial_id=vid, date=run_on,
+                trial_type=TrialType.SWEEP_VARIANT, family=family,
+                instrument_bar_size=f"{inst_key} 1d",
+                basis=(f"pre-registered sweep member {params}, dev window "
+                       f"only, for {batch_id}; registered before scoring")))
+            pool_ids.add(vid)
+        net = rs.single_returns({inst_key: series}, family, params, cost)
+        dated = [(series[i][0], net[i - rs.WARMUP])
+                 for i in range(rs.WARMUP, len(series))]
+        dated = [(d, r) for d, r in dated if d in labels]
+        dev_n = int(len(dated) * 0.75)
+        if not is_cand and vid not in resolved:
+            vals = [r for _, r in dated[:dev_n]]
+            resolve(POOL, vid, date=run_on,
+                    result_summary=(f"dev Sharpe {sharpe(vals):.4f} over "
+                                    f"{len(vals)} bars"))
+        variants.append((params, dated, dev_n))
+
+    cl_in, dev_sh = {}, []
+    for params, dated, dev_n in variants:
+        key = ",".join(f"{k}={v}" for k, v in sorted(params.items()))
+        dev_map = dict(dated[:dev_n])
+        cl_in[key] = dev_map
+        dev_sh.append(sharpe(list(dev_map.values())))
+    clustered = cluster_trials(cl_in)
+    eff_n = max(clustered.effective_trials, 2)
+    ms = sum(dev_sh) / len(dev_sh)
+    var_sh = (sum((s - ms) ** 2 for s in dev_sh) / (len(dev_sh) - 1)
+              if len(dev_sh) > 1 else 0.0)
+
+    _, dated, dev_n = next(v for v in variants if v[0] == candidate)
+    dev = [r for _, r in dated[:dev_n]]
+    held = [r for _, r in dated[dev_n:]]
+    held_map = dict(dated[dev_n:])
+
+    sr_h = sharpe(held)
+    if sr_h <= 0:
+        mintrl, why = float("inf"), "holdout Sharpe <= 0"
+    else:
+        sk, ku = moments(held)
+        try:
+            mintrl, why = minimum_track_record_length(
+                sharpe=sr_h, threshold=0.0, skewness=sk, kurtosis=ku), ""
+        except Exception as exc:
+            mintrl, why = None, str(exc)
+
+    plateau_ok, plateau_why = None, ""
+    try:
+        scores = [(p, sum(r for _, r in d[:n]) / n)
+                  for p, d, n in variants if n >= 60]
+        pv = plateau_eval(grid, candidate, scores)
+        plateau_ok, plateau_why = pv.passed, pv.reason or "evaluated"
+    except ParameterPlateauMisuse as exc:
+        plateau_why = str(exc)
+
+    fn = rs.SINGLE[family]
+    pos, episodes, run = 0, [], 0
+    dev_end = dated[dev_n - 1][0]
+    for i in range(rs.WARMUP, len(series)):
+        if series[i][0] > dev_end:
+            break
+        nxt = fn(series, i, candidate, pos)
+        if nxt:
+            run += 1
+        elif run:
+            episodes.append(run)
+            run = 0
+        pos = nxt
+    if run:
+        episodes.append(run)
+
+    p95, dd_lim, dd_why = None, None, ""
+    try:
+        p95 = path_risk(dev, seed=SEED).maxdd_p95
+        dd_lim = calculate(dev, bootstrap_p95=p95).binding_loss
+    except Exception as exc:
+        dd_why = f"{type(exc).__name__}: {exc}"
+
+    m_dev = sum(dev) / len(dev)
+    v_dev = sum((x - m_dev) ** 2 for x in dev) / (len(dev) - 1)
+    vol_ann = math.sqrt(v_dev) * math.sqrt(252)
+    gross = rs.single_returns({inst_key: series}, family, candidate, 0.0)
+    gdated = [(series[i][0], gross[i - rs.WARMUP])
+              for i in range(rs.WARMUP, len(series))]
+    gdev = [r for d, r in gdated if d in labels][:dev_n]
+    sr_g = sharpe(gdev) * math.sqrt(252)
+    cost_sr = (trips * 252 * cost) / vol_ann if vol_ann > 0 else None
+    ceiling = sr_g / 3.0 if sr_g > 0 else 0.0
+
+    dev_end_i = next(i for i, (d, _) in enumerate(series)
+                     if d == dev_end) + 1
+    trades, closes = rs.trades_for({inst_key: series[:dev_end_i]},
+                                   inst_key, family, candidate, cost)
+    kc = evaluate_kill_criteria(candidate=sid, validator_asset=inst_key,
+                                trades=trades, closes=closes)
+
+    cls = "24-7" if inst_key.endswith(".CC") else \
+          "24-5" if inst_key.endswith(".FOREX") else "session"
+    dial = class_dial(cls, series, run_on, pool_ids)
+
+    g1 = assemble(
+        observations=len(held), min_track_record=mintrl,
+        mintrl_reason=why, plateau_passed=plateau_ok,
+        plateau_reason=plateau_why, median_lag_bars=dial,
+        median_hold_bars=median(episodes), lag_reason="",
+        resampled_p95_drawdown=p95, drawdown_limit=dd_lim,
+        drawdown_reason=dd_why, cost_sr_per_year=cost_sr,
+        family_cost_ceiling=ceiling,
+        cost_reason="declared per-class interim; ceiling = pre-cost SR/3",
+        kc1_pass=kc.kc1_pass, kc1_ratio=kc.kc1_ratio,
+        kc2_pass=kc.kc2_pass, kc2_ratio=kc.kc2_ratio,
+        kc3_pass=kc.kc3_pass if kc.kc3_evaluated else None,
+        kc_reason="" if kc.kc3_evaluated else "no closed-trade ledger")
+
+    pool_rets = {",".join(f"{k}={v}" for k, v in sorted(p.items())):
+                 [r for _, r in d[:n]]
+                 for p, d, n in variants if p != candidate}
+    spa = rs.spa_test(candidate=sid, candidate_returns=dev,
+                      pool_returns=pool_rets,
+                      block_length=rs.KC4_BLOCK_LENGTH,
+                      resamples=rs.KC4_RESAMPLES, seed=rs.KC4_SEED)
+    kc4 = rs.kc4_verdict(spa, alpha=rs.KC4_SIGNIFICANCE_LEVEL)
+
+    g2, g2_why = None, ""
+    try:
+        g2 = compute(held, effective_trials=eff_n,
+                     trial_sr_variance=var_sh)
+    except CreationScoreMisuse as exc:
+        g2_why = str(exc)
+    g3 = g3_predicted_retention(in_sample_score=m_dev,
+                                out_of_sample_score=sum(held) / len(held))
+    g4 = g4_correlation_to_book(held_map, held_book=())
+    from adaptive_apex.research.robustness_gate import DoorState
+    verdict = None
+    if g2 is not None or g1.state is not DoorState.PASSED:
+        verdict = judge(g1=g1, g2=g2, g3=g3, g4=g4,
+                        g5=G5Annotation(edge_class=family,
+                                        historical_fade_rate=None))
+    state = verdict.state.value if verdict else "CANNOT_EVALUATE"
+    final = state == "PASSED" and kc4
+    row = {
+        "batch_id": batch_id, "strategy_id": sid, "family": family,
+        "instrument": inst_key, "run_on": run_on,
+        "g1_state": g1.state.value,
+        "g1_doors": {d.name: d.state.value for d in g1.doors},
+        "kc1_ratio": kc.kc1_ratio,
+        "kc1_benchmark_met": kc.kc1_benchmark_met,
+        "kc4_spa_p": spa.p_consistent, "kc4_pass": kc4,
+        "g2_creation_score": g2.deflated_sharpe if g2 else None,
+        "g3": g3.predicted_retention, "judgement": state,
+        "final_pass": final, "effective_trials": eff_n,
+        "holdout_note": "background sweep; holdout read once, here",
+        "screening_note": screening_note,
+    }
+    resolve(POOL, batch_id, date=run_on,
+            result_summary=(f"{state}; SPA p={spa.p_consistent:.4f} "
+                            f"({'p' if kc4 else 'f'}); "
+                            f"g2={row['g2_creation_score']}; "
+                            f"final {'PASS' if final else 'no'}")[:600])
+    return final, row
+
+
+def main() -> None:
+    ap = argparse.ArgumentParser()
+    ap.add_argument("--run-on", required=True)
+    args = ap.parse_args()
+    run_on = args.run_on
+    universe = yaml.safe_load(
+        (REPO / "config" / "instrument_universe.yaml").read_text(
+            encoding="utf-8"))
+    done = progress_done()
+    pool_ids = {t.trial_id for t in read(POOL)}
+    n_next = 1 + sum(1 for t in pool_ids
+                     if t.startswith("S-BG-") and "-PILOT" not in t)
+
+    classes = list(universe)
+    queues = {c: list(universe[c]) for c in classes}
+    idx = {c: 0 for c in classes}
+    cells_run = 0
+
+    while any(idx[c] < len(queues[c]) for c in classes):
+        for cls in classes:
+            if idx[cls] >= len(queues[cls]):
+                continue
+            spec = queues[cls][idx[cls]]
+            idx[cls] += 1
+            sym = spec["symbol"]
+            cost = CLASS_COST.get(cls, DEFAULT_COST)
+            screening_note = str(spec.get("screening", "")) + \
+                ("; trade route: " + str(spec.get("trade_via", ""))
+                 if spec.get("trade_via") else "") + \
+                ("; RESEARCH-ONLY: " + str(spec.get("nearest_halal", ""))
+                 if cls == "research_only" else "")
+            try:
+                series = get_daily(spec, fetched_on=run_on)
+            except Exception as exc:
+                mark(f"{sym}", f"no data: {type(exc).__name__}")
+                continue
+            if sym in TRUNCATE:
+                series = [(d, p) for d, p in series
+                          if d >= TRUNCATE[sym]]
+            if len(series) < 504:
+                mark(f"{sym}", f"gate: {len(series)} bars < 504")
+                continue
+            labels = filtered_labels(
+                [{"ts": d, "close": p} for d, p in series])
+            if not labels:
+                mark(f"{sym}", "gate: no labels")
+                continue
+
+            for eff_name, family in EFFECTS:
+                cell = f"{sym}|{eff_name}"
+                if cell in done:
+                    continue
+                cells_run += 1
+                candidate = rs.GRIDS[family][1]
+                net = rs.single_returns({sym: series}, family, candidate,
+                                        cost)
+                dated = [(series[i][0], net[i - rs.WARMUP])
+                         for i in range(rs.WARMUP, len(series))]
+                dated = [(d, r) for d, r in dated if d in labels]
+                dev_n = int(len(dated) * 0.75)
+                need = window_bars_for(minimum_trades=MIN_TRADES,
+                                       trips_per_bar=TURNOVER[family])
+                if need > dev_n:
+                    mark(cell, "infeasible window ex ante")
+                    continue
+
+                # screen (registered, then computed; idempotent)
+                if eff_name == "faber_sma":
+                    srec = ScreenRecord(
+                        instrument=f"{sym} 1d", position="close > SMA(200)",
+                        window_bars=200, direction="positive",
+                        shape="ma_cross", tier="known_unknown",
+                        hypothesis=FABER_HYP)
+                else:
+                    effect = known_knowns.by_name(eff_name)
+                    srec = ScreenRecord(
+                        instrument=f"{sym} 1d",
+                        position=E_FIELDS[family]["E9_entry"],
+                        window_bars=int(candidate.get("N")
+                                        or candidate.get("n")
+                                        or candidate.get("d") or 1),
+                        direction="positive", shape=effect.shape,
+                        tier="known_known", effect=effect.name)
+                probe = (f"SCREEN-{srec.instrument}-{srec.shape}-"
+                         f"{run_on}-01").upper()
+                if probe in pool_ids:
+                    row = next(t for t in read(POOL)
+                               if t.trial_id == probe)
+                    present = "edge present" in (row.result_summary or "")
+                else:
+                    trial = open_screen(POOL, srec, date=run_on)
+                    pool_ids.add(trial.trial_id)
+                    seq, on_r, off_r = 0, [], []
+                    fn = rs.SINGLE[family]
+                    pos = 0
+                    posmap = {}
+                    for i in range(rs.WARMUP, len(series)):
+                        pos = fn(series, i, candidate, pos)
+                        posmap[i] = pos
+                    iidx = {d: i for i, (d, _) in enumerate(series)}
+                    for d, _ in dated[:dev_n]:
+                        i = iidx[d]
+                        if i <= rs.WARMUP:
+                            continue
+                        r = math.log(series[i][1] / series[i - 1][1])
+                        (on_r if posmap.get(i - 1) else off_r).append(r)
+                    if len(on_r) < 2 or len(off_r) < 2:
+                        present = False
+                        result = "undecidable: one side has no sample"
+                    else:
+                        m_on = sum(on_r) / len(on_r)
+                        m_off = sum(off_r) / len(off_r)
+                        present = m_on > m_off
+                        result = (f"{'edge present' if present else 'edge absent'}: "
+                                  f"on {m_on*1e4:.2f} vs off "
+                                  f"{m_off*1e4:.2f} bps/day, dev only")
+                    resolve(POOL, trial.trial_id, result_summary=result,
+                            date=run_on)
+                if not present:
+                    mark(cell, "screen: absent")
+                    continue
+
+                sid = f"S-BG-{n_next:04d}"
+                n_next += 1
+                tier = ("known_unknown" if eff_name == "faber_sma"
+                        else "known_known")
+                shape = srec.shape
+                strategy = spawn(
+                    POOL, strategy_id=sid, spawned_on=run_on, shape=shape,
+                    convention_cutoff="2026-08-25", instrument=sym,
+                    bar_size="1d", origin="mechanism-cited",
+                    origin_reference=(f"background sweep; screen {probe}; "
+                                      + (FABER_HYP if tier ==
+                                         "known_unknown" else
+                                         known_knowns.by_name(
+                                             eff_name).citation)),
+                    mechanism_stated=True,
+                    e_fields={**E_COMMON, **E_FIELDS[family]})
+                pool_ids.add(sid)
+
+                in_sample = dated[:dev_n]
+                plabels = {d: labels[d] for d, _ in in_sample}
+                trips = TURNOVER[family]
+                outcome = None
+                for attempt in ("apriori", "measured"):
+                    try:
+                        pilot = run_pilot(
+                            POOL, strategy=strategy,
+                            in_sample_returns=[r for _, r in in_sample],
+                            holdout_start_index=dev_n,
+                            minimum_trades=MIN_TRADES,
+                            minimum_trades_provenance=MIN_TRADES_BASIS,
+                            trips_per_bar=trips, regime_labels=plabels,
+                            run_on=run_on)
+                    except PilotRefused as exc:
+                        resolve(POOL, strategy.strategy_id,
+                                result_summary=f"pilot REFUSED: {exc}"[:400],
+                                date=run_on)
+                        outcome = "refused"
+                        break
+                    if pilot.outcome == "continue":
+                        resolve(POOL, strategy.strategy_id,
+                                result_summary=("pilot continue: "
+                                                + pilot.reason)[:400],
+                                date=run_on)
+                        outcome = "continue"
+                        trips = pilot.completed_trades / pilot.window_bars
+                        break
+                    if (attempt == "measured"
+                            or pilot.regimes_spanned < 2
+                            or pilot.completed_trades == 0):
+                        resolve(POOL, strategy.strategy_id,
+                                result_summary=("pilot kill: "
+                                                + pilot.reason
+                                                + ". PARKS.")[:400],
+                                date=run_on)
+                        outcome = "killed"
+                        break
+                    measured = pilot.completed_trades / pilot.window_bars
+                    resolve(POOL, strategy.strategy_id,
+                            result_summary=(f"pilot kill: {pilot.reason}."
+                                            f" measured respawn "
+                                            f"{measured:.5f}")[:400],
+                            date=run_on)
+                    sid2 = f"S-BG-{n_next:04d}"
+                    n_next += 1
+                    strategy = respawn(
+                        POOL, predecessor=strategy, new_strategy_id=sid2,
+                        spawned_on=run_on,
+                        origin_reference=(strategy.origin_reference
+                                          + f"; measured respawn "
+                                            f"{measured:.5f}"))
+                    pool_ids.add(sid2)
+                    trips = measured
+                if outcome != "continue":
+                    mark(cell, f"pilot: {outcome}")
+                    continue
+
+                log(f"  [{sym}|{eff_name}] pilot survivor "
+                    f"{strategy.strategy_id} — judging")
+                final, row = judge_survivor(
+                    strategy.strategy_id, family, sym, series, labels,
+                    cost, trips, candidate, run_on, pool_ids,
+                    screening_note)
+                mark(cell, f"judged: {row['judgement']}"
+                           + (" FINAL PASS" if final else ""))
+                if final:
+                    STATE.mkdir(parents=True, exist_ok=True)
+                    with PASSES.open("a", encoding="utf-8") as fh:
+                        fh.write(json.dumps(row, ensure_ascii=False)
+                                 + "\n")
+                    log(f"\n*** FINAL PASS: {strategy.strategy_id} "
+                        f"({family} on {sym}) — pausing to report ***")
+                    sys.exit(0)
+            done.add(f"{sym}|*")
+
+    log(f"\nsweep complete: {cells_run} cells run this pass, no further "
+        "pass found")
+    sys.exit(2)
+
+
+if __name__ == "__main__":
+    main()
