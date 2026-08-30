@@ -135,14 +135,47 @@ class ScreeningVerdict:
 
 
 def _read(path) -> dict:
-    out = {}
+    """First SCREEN verdict stands; a RATIFICATION row supersedes it.
+
+    Two kinds, two rules, both append-only: an ordinary screen is never
+    re-asked (the first answer stands), while a `kind: "ratification"`
+    row is an OPERATOR RULING — a different event, recorded by `ratify`,
+    which overrides the screen's verdict without erasing it (the screen
+    row stays in the file; the fold prefers the ratification)."""
+    out, ratified = {}, {}
     p = pathlib.Path(path)
     if p.exists():
         for line in p.read_text(encoding="utf-8").splitlines():
             if line.strip():
                 row = json.loads(line)
-                out.setdefault(row["instrument"], row)  # first stands
+                if row.get("kind") == "ratification":
+                    ratified.setdefault(row["instrument"], row)
+                else:
+                    out.setdefault(row["instrument"], row)  # first stands
+    out.update(ratified)
     return out
+
+
+def ratify(path, instrument: str, *, verdict: str, basis: str,
+           ratified_on: str) -> ScreeningVerdict:
+    """Record an operator ratification over an instrument's standing
+    verdict. Appends — the original screen row stays diagnosable."""
+    inst = (instrument or "").strip().upper()
+    if verdict not in VERDICTS:
+        raise ScreeningMisuse(f"verdict {verdict!r} is not in {VERDICTS}")
+    if not (basis or "").strip():
+        raise ScreeningMisuse(
+            "a ratification without a basis is a ruling nobody can cite; "
+            "name the operator's ruling and its date (R1)")
+    v = ScreeningVerdict(instrument=inst, verdict=verdict, basis=basis,
+                         screened_on=ratified_on)
+    p = pathlib.Path(path)
+    p.parent.mkdir(parents=True, exist_ok=True)
+    with p.open("a", encoding="utf-8") as fh:
+        row = asdict(v)
+        row["kind"] = "ratification"
+        fh.write(json.dumps(row, ensure_ascii=False) + "\n")
+    return v
 
 
 def screen(path, instrument: str, *, screened_on: str) -> ScreeningVerdict:

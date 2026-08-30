@@ -23965,3 +23965,55 @@ every instrument carrying its screening verdict and basis in the
 append-only register.
 
 Status: **M14 BLOCKED, unchanged.**
+
+---
+
+## Addendum 137 — the pass quotas met: 50 crypto, 50 equities, 10 forex, 10 commodities, and research-only as its own list
+
+**Date:** 2026-08-30
+**Suite:** 3,469 collected, 3,462 passed, 0 failed, 7 skipped (+3: the
+ratification mechanism's pinning tests).
+**Ruled by Hussain:** the research-only series keep their own list, and
+each class carries the stated number of Sharia-PASS instruments.
+
+### The ratification mechanism (built for this ruling, general after it)
+
+`instrument_screening.ratify()` — an operator ruling recorded as a
+`kind: "ratification"` row that SUPERSEDES the screen's verdict without
+erasing it: the original row stays in the file, the fold prefers the
+ratification, ordinary screens still never re-ask. Three tests pin it.
+
+### Forex — ten PASS, by ratification
+
+All ten pairs ratified PASS with the conditions BINDING in the basis:
+spot form (bay al-sarf), swap-free, no leverage, no rollover interest —
+the venue contract must satisfy these at deployment, verified before any
+order path. USDZAR's row carries its own clause verbatim: spot price
+strategies only; rollover-carry monetisation fails by construction.
+
+### Commodities — ten PASS, all allocated-physical
+
+The one commodity form a Muslim can hold: four spot research series to
+1990 (gold, silver, platinum, palladium) riding with ten
+allocated-physical trade instruments — GLD, SLV, SGLN, PPLT, PALL and
+the five newly screened: PHYS (Sprott gold), PSLV (Sprott silver), SPPP
+(Sprott plat+pall), CEF (Sprott gold+silver, series to 1990), GLTR
+(abrdn precious basket). Every basis cites allocated physical backing on
+the AAOIFI No. 57 posture.
+
+### `research_only` — now a first-class universe section
+
+Seven series the loop may STUDY but never trade as-is: WTI, natural gas,
+copper, wheat, corn, sugar, and the GSG broad basket — each with its
+reason (futures form) and its nearest halal exposure named. An edge
+found there routes via producer equities or waits for a compliant
+vehicle.
+
+### The scoreboard the ruling asked for
+
+**PASS instruments by class: crypto 50 · single equities 50 · forex 10 ·
+commodities 10** — plus 5 screened equity funds, sukuk, and the Sharia
+REIT. Research-only: 7 commodity series + 4 equity index proxies.
+Rejected bucket: 30+ instruments, each with its reason, never re-asked.
+
+Status: **M14 BLOCKED, unchanged.**

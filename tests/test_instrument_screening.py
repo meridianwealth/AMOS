@@ -19,7 +19,7 @@ import json
 import pytest
 
 from adaptive_apex.compliance.instrument_screening import (
-    ScreeningMisuse, ScreeningVerdict, rejected, passed, screen,
+    ScreeningMisuse, ScreeningVerdict, ratify, rejected, passed, screen,
 )
 
 
@@ -100,3 +100,30 @@ class TestBoundary:
         src = inspect.getsource(m)
         assert "eligibility_registry" not in src.replace(
             "the eligibility registry", "")  # prose mentions allowed
+
+
+class TestRatification:
+    def test_a_ratification_supersedes_the_screen_without_erasing_it(self, tmp_path):
+        """The operator's ruling overrides; the original screen row stays
+        in the file so the history is diagnosable."""
+        reg = tmp_path / "reg.jsonl"
+        first = screen(reg, "EURUSD.FOREX", screened_on="2026-08-28")
+        assert first.verdict == "NEEDS_LOOKTHROUGH"
+        ratify(reg, "EURUSD.FOREX", verdict="PASS",
+               basis="operator ratification 2026-08-30: spot form, "
+                     "swap-free, no leverage", ratified_on="2026-08-30")
+        now = screen(reg, "EURUSD.FOREX", screened_on="2026-12-01")
+        assert now.verdict == "PASS"
+        assert "ratification" in now.basis
+        assert len(reg.read_text().splitlines()) == 2  # both rows kept
+
+    def test_an_ordinary_screen_still_never_re_asks(self, tmp_path):
+        reg = tmp_path / "reg.jsonl"
+        screen(reg, "IEF", screened_on="2026-08-28")
+        screen(reg, "IEF", screened_on="2026-12-01")
+        assert len(reg.read_text().splitlines()) == 1
+
+    def test_a_ratification_needs_a_basis(self, tmp_path):
+        with pytest.raises(ScreeningMisuse, match="basis"):
+            ratify(tmp_path / "r.jsonl", "X", verdict="PASS", basis=" ",
+                   ratified_on="2026-08-30")
