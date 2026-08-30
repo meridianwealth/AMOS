@@ -3,9 +3,13 @@
 # THE CONTRACT (operator ruling 2026-08-28, ledger addendum 132):
 # * Every series is fetched via the APIs through
 #   adaptive_apex/data_vendors/market_data.py — disk is a disposable cache.
-# * The loop walks this file in WRITTEN ORDER within each class, classes in
-#   written order — a fixed, result-blind sequence, so instrument choice
-#   never leans on a result.
+# * The loop walks this file in WRITTEN ORDER within each class, but the
+#   classes themselves are visited ROUND-ROBIN (one entry per class per
+#   cycle, research_only included as a peer) — a fixed, result-blind
+#   sequence in which TRADABILITY NEVER DELAYS DISCOVERY: tradability
+#   gates deployment, not edge detection, and a research series with a
+#   transferable edge is found as early as any tradeable one
+#   (operator concern, 2026-08-30).
 # * `screening` states each entry's standing under the Sharia screen
 #   (compliance/instrument_screening.py + the §8 crypto table). research_proxy
 #   entries are TESTED for edge but TRADED only via their screened
