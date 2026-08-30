@@ -609,9 +609,10 @@ def main() -> None:
                     with PASSES.open("a", encoding="utf-8") as fh:
                         fh.write(json.dumps(row, ensure_ascii=False)
                                  + "\n")
+                    # NEVER STOP THE LOOP (operator, 2026-08-30): the
+                    # pass is on the file for the monitor; continue.
                     log(f"\n*** FINAL PASS: {strategy.strategy_id} "
-                        f"({family} on {sym}) — pausing to report ***")
-                    sys.exit(0)
+                        f"({family} on {sym}) — recorded, continuing ***")
             done.add(f"{sym}|*")
 
     log(f"\nsweep complete: {cells_run} cells run this pass, no further "
