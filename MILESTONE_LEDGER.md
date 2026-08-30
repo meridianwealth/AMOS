@@ -24074,3 +24074,38 @@ ratified-with-corrections.
 
 Status: **M14 BLOCKED, unchanged.** Build begins at P1 on the corrected
 order; the three companion YAMLs are awaited on disk.
+
+---
+
+## Addendum 139 — tester P1, first act: the verified intake (correction 4, executed)
+
+**Date:** 2026-08-30
+**Suite:** 3,476 collected, 3,469 passed, 0 failed, 7 skipped — the
+delta is exactly the 7 intake tests.
+
+`adaptive_apex/testing/` opens with `intake.py` — the door between the
+creation loop's passes and the T0/T1 tier, built to correction 4's
+letter: **the scorecard is the single authority; `bg_passes.jsonl` is a
+derived cache.** Before a strategy's first T0 run, its feed entry is
+verified — scorecard row exists with status `passed`, and the spec hash
+is computed from the POOL's spawn registration (the one frozen,
+append-only record of what the strategy IS; resolution fields
+deliberately excluded). **A mismatch halts THAT strategy's intake,
+files a REAL lesson on the decay monitor's own ledger (visible backlog,
+never a silent skip), and is never reconciled by trusting the feed.**
+Admission to the tester registry is idempotent — the first admission
+stands, the screening register's own rule.
+
+Pinned by test: authority-silence beats the cache's claim; a `failed`
+authority status beats a `final_pass` feed claim; no spawn record means
+nothing frozen to test; the hash is stable and moves with the spec; no
+duplicate admissions. Raw verification: `git status --short` showed only
+the new package, the new test file and the live daemon's state files;
+`git diff --numstat` confirmed additions only.
+
+Next act (P1 continues): the decision-time telemetry store with the
+verdict-ledger fields (correction 2), then the grey-field writer with
+the single-writer boundary pinned.
+
+Status: **M14 BLOCKED, unchanged.** The background creation daemon ran
+throughout; its passes queue for verified intake.

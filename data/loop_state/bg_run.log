@@ -206,3 +206,112 @@ C:\Users\info\AppData\Local\Python\pythoncore-3.14-64\Lib\site-packages\sklearn\
 
 *** FINAL PASS: S-BG-0238 (breakout on AMD.US) — pausing to report ***
   [AMD.US|faber_sma] pilot survivor S-BG-0239 — judging
+
+*** FINAL PASS: S-BG-0239 (ma_cross on AMD.US) — recorded, continuing ***
+  [PALL.US|value] pilot survivor S-BG-0243 — judging
+  [PALL.US|short_term_reversal] pilot survivor S-BG-0244 — judging
+  [EURGBP.FOREX|trend] pilot survivor S-BG-0246 — judging
+  [EURGBP.FOREX|value] pilot survivor S-BG-0248 — judging
+  [EURGBP.FOREX|seasonality] pilot survivor S-BG-0250 — judging
+  [EURGBP.FOREX|short_term_reversal] pilot survivor S-BG-0251 — judging
+  [EURGBP.FOREX|faber_sma] pilot survivor S-BG-0253 — judging
+  [QCOM.US|seasonality] pilot survivor S-BG-0255 — judging
+  [ATOM-USD.CC|seasonality] pilot survivor S-BG-0257 — judging
+  [ATOM-USD.CC|breakout] pilot survivor S-BG-0259 — judging
+  [PHYS.US|value] pilot survivor S-BG-0260 — judging
+C:\Users\info\AppData\Local\Python\pythoncore-3.14-64\Lib\site-packages\sklearn\base.py:1336: ConvergenceWarning: Number of distinct clusters (1) found smaller than n_clusters (2). Possibly due to duplicate points in X.
+  return fit_method(estimator, *args, **kwargs)
+C:\Users\info\AppData\Local\Python\pythoncore-3.14-64\Lib\site-packages\sklearn\base.py:1336: ConvergenceWarning: Number of distinct clusters (1) found smaller than n_clusters (3). Possibly due to duplicate points in X.
+  return fit_method(estimator, *args, **kwargs)
+C:\Users\info\AppData\Local\Python\pythoncore-3.14-64\Lib\site-packages\sklearn\base.py:1336: ConvergenceWarning: Number of distinct clusters (1) found smaller than n_clusters (4). Possibly due to duplicate points in X.
+  return fit_method(estimator, *args, **kwargs)
+C:\Users\info\AppData\Local\Python\pythoncore-3.14-64\Lib\site-packages\sklearn\base.py:1336: ConvergenceWarning: Number of distinct clusters (1) found smaller than n_clusters (5). Possibly due to duplicate points in X.
+  return fit_method(estimator, *args, **kwargs)
+C:\Users\info\AppData\Local\Python\pythoncore-3.14-64\Lib\site-packages\sklearn\base.py:1336: ConvergenceWarning: Number of distinct clusters (1) found smaller than n_clusters (6). Possibly due to duplicate points in X.
+  return fit_method(estimator, *args, **kwargs)
+C:\Users\info\AppData\Local\Python\pythoncore-3.14-64\Lib\site-packages\sklearn\base.py:1336: ConvergenceWarning: Number of distinct clusters (1) found smaller than n_clusters (7). Possibly due to duplicate points in X.
+  return fit_method(estimator, *args, **kwargs)
+C:\Users\info\AppData\Local\Python\pythoncore-3.14-64\Lib\site-packages\sklearn\base.py:1336: ConvergenceWarning: Number of distinct clusters (1) found smaller than n_clusters (8). Possibly due to duplicate points in X.
+  return fit_method(estimator, *args, **kwargs)
+  [PHYS.US|seasonality] pilot survivor S-BG-0261 — judging
+  [PHYS.US|short_term_reversal] pilot survivor S-BG-0262 — judging
+  [PHYS.US|breakout] pilot survivor S-BG-0263 — judging
+  [PHYS.US|faber_sma] pilot survivor S-BG-0264 — judging
+  [USDSGD.FOREX|seasonality] pilot survivor S-BG-0267 — judging
+  [USDSGD.FOREX|breakout] pilot survivor S-BG-0269 — judging
+  [USDSGD.FOREX|faber_sma] pilot survivor S-BG-0271 — judging
+  [TXN.US|value] pilot survivor S-BG-0272 — judging
+  [TXN.US|seasonality] pilot survivor S-BG-0274 — judging
+  [TXN.US|short_term_reversal] pilot survivor S-BG-0275 — judging
+  [TXN.US|faber_sma] pilot survivor S-BG-0277 — judging
+  [XLM-USD.CC|breakout] pilot survivor S-BG-0281 — judging
+  [CEF.US|value] pilot survivor S-BG-0284 — judging
+  [CEF.US|short_term_reversal] pilot survivor S-BG-0286 — judging
+  [USDZAR.FOREX|trend] pilot survivor S-BG-0288 — judging
+  [USDZAR.FOREX|value] pilot survivor S-BG-0289 — judging
+  [USDZAR.FOREX|seasonality] pilot survivor S-BG-0291 — judging
+  [USDZAR.FOREX|faber_sma] pilot survivor S-BG-0295 — judging
+  [AVGO.US|value] pilot survivor S-BG-0297 — judging
+  [AVGO.US|seasonality] pilot survivor S-BG-0299 — judging
+  [AVGO.US|short_term_reversal] pilot survivor S-BG-0301 — judging
+  [AMAT.US|short_term_reversal] pilot survivor S-BG-0306 — judging
+  [JNJ.US|value] pilot survivor S-BG-0309 — judging
+  [JNJ.US|short_term_reversal] pilot survivor S-BG-0310 — judging
+  [LTC-USD.CC|faber_sma] pilot survivor S-BG-0318 — judging
+  [LLY.US|trend] pilot survivor S-BG-0320 — judging
+  [LLY.US|value] pilot survivor S-BG-0322 — judging
+  [LLY.US|short_term_reversal] pilot survivor S-BG-0323 — judging
+  [BCH-USD.CC|seasonality] pilot survivor S-BG-0327 — judging
+  [BCH-USD.CC|breakout] pilot survivor S-BG-0329 — judging
+  [MRK.US|value] pilot survivor S-BG-0334 — judging
+  [MRK.US|short_term_reversal] pilot survivor S-BG-0335 — judging
+  [MRK.US|breakout] pilot survivor S-BG-0336 — judging
+  [MRK.US|faber_sma] pilot survivor S-BG-0338 — judging
+  [ABBV.US|value] pilot survivor S-BG-0346 — judging
+  [ABBV.US|seasonality] pilot survivor S-BG-0347 — judging
+  [ABBV.US|breakout] pilot survivor S-BG-0349 — judging
+  [TMO.US|value] pilot survivor S-BG-0351 — judging
+  [TMO.US|seasonality] pilot survivor S-BG-0353 — judging
+  [TMO.US|short_term_reversal] pilot survivor S-BG-0355 — judging
+  [ETC-USD.CC|seasonality] pilot survivor S-BG-0357 — judging
+  [ETC-USD.CC|breakout] pilot survivor S-BG-0359 — judging
+  [ISRG.US|value] pilot survivor S-BG-0363 — judging
+  [ISRG.US|short_term_reversal] pilot survivor S-BG-0365 — judging
+  [PG.US|trend] pilot survivor S-BG-0369 — judging
+  [PG.US|value] pilot survivor S-BG-0370 — judging
+  [PG.US|seasonality] pilot survivor S-BG-0371 — judging
+  [PG.US|short_term_reversal] pilot survivor S-BG-0372 — judging
+  [KO.US|value] pilot survivor S-BG-0373 — judging
+  [KO.US|short_term_reversal] pilot survivor S-BG-0374 — judging
+  [ALGO-USD.CC|breakout] pilot survivor S-BG-0378 — judging
+  [PEP.US|value] pilot survivor S-BG-0381 — judging
+  [PEP.US|short_term_reversal] pilot survivor S-BG-0382 — judging
+  [VET-USD.CC|value] pilot survivor S-BG-0384 — judging
+  [VET-USD.CC|breakout] pilot survivor S-BG-0386 — judging
+  [CL.US|value] pilot survivor S-BG-0389 — judging
+  [CL.US|short_term_reversal] pilot survivor S-BG-0390 — judging
+  [COST.US|short_term_reversal] pilot survivor S-BG-0396 — judging
+  [HD.US|trend] pilot survivor S-BG-0398 — judging
+  [HD.US|value] pilot survivor S-BG-0400 — judging
+  [HD.US|faber_sma] pilot survivor S-BG-0404 — judging
+  [FIL-USD.CC|seasonality] pilot survivor S-BG-0408 — judging
+  [TJX.US|value] pilot survivor S-BG-0409 — judging
+  [TJX.US|seasonality] pilot survivor S-BG-0411 — judging
+  [TJX.US|short_term_reversal] pilot survivor S-BG-0413 — judging
+  [HBAR-USD.CC|breakout] pilot survivor S-BG-0415 — judging
+  [TSLA.US|trend] pilot survivor S-BG-0419 — judging
+  [TSLA.US|value] pilot survivor S-BG-0421 — judging
+  [TSLA.US|breakout] pilot survivor S-BG-0423 — judging
+  [XOM.US|trend] pilot survivor S-BG-0425 — judging
+  [XOM.US|value] pilot survivor S-BG-0426 — judging
+  [XOM.US|seasonality] pilot survivor S-BG-0427 — judging
+  [XOM.US|short_term_reversal] pilot survivor S-BG-0429 — judging
+  [CVX.US|value] pilot survivor S-BG-0437 — judging
+  [CVX.US|short_term_reversal] pilot survivor S-BG-0439 — judging
+  [COP.US|value] pilot survivor S-BG-0441 — judging
+  [COP.US|short_term_reversal] pilot survivor S-BG-0443 — judging
+  [LIN.US|seasonality] pilot survivor S-BG-0446 — judging
+  [LIN.US|short_term_reversal] pilot survivor S-BG-0447 — judging
+  [THETA-USD.CC|breakout] pilot survivor S-BG-0453 — judging
+  [FCX.US|seasonality] pilot survivor S-BG-0456 — judging
+  [FCX.US|breakout] pilot survivor S-BG-0458 — judging
