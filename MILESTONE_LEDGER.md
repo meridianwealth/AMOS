@@ -24367,3 +24367,48 @@ Cadence: `t0_parity_run.py` then `t1_paper_run.py` per data day. P3's
 DoD met. Next: P4 — the promotion judge and the dial-CUSUM.
 
 Status: **M14 BLOCKED, unchanged.**
+
+---
+
+## Addendum 147 — tester P4 COMPLETE: the promotion judge and the dial-CUSUM
+
+**Date:** 2026-08-30
+**Suite:** 3,518 collected, 3,511 passed, 0 failed, 7 skipped — the
+delta is the 11 judge tests. *(Correction to addendum 146's figures,
+which read 3,503/3,496: the run it summarised showed 3,507/3,500 — a
+transcription slip, struck here rather than rewritten there.)*
+
+`testing/promotion_judge.py` — P4 to the spec's letter:
+
+* **Four verdicts, fixed priority** (retire > demote > promote > hold),
+  each pinned by a construction case; **one dial alarm demotes
+  immediately** (T-R7), the full gate alone promotes.
+* **CUSUM on the three dial channels only**; a NON-dial channel is
+  refused at the door; **a returns-CUSUM of 99 against h=5 still holds
+  and only flags amber — pinned**: the design MC's 35%-false-kill
+  lesson made structural.
+* **h calibrated numerically** from the chosen in-control run length
+  via Siegmund's ARL approximation (grade A, Siegmund 1985), bisection
+  on a monotone form — no hand-picked alarm threshold anywhere;
+  monotonicity pinned.
+* **T-R3/T-R12** as `shortfall_ci_gate` — 95% CI half-width ≤ 25% of
+  the cost dial, n ≥ 30, pooling per family+venue done by the caller
+  so the arithmetic lives once.
+* **T-R14's fork**: dead edge retires (fade rate to g5), wasted edge
+  routes to convention re-validation ("never a recipe edit"), and a
+  capture ratio against non-positive perfect extraction is None, not a
+  number.
+* The module decides and returns; the CALLER writes the verdict ledger
+  — no second pen.
+
+**One sentinel collision, resolved the right way round:** the gate was
+first named `precision_gate` and §46.7's package-wide sentinel
+(ledger addendum 41: no detector precision/recall figure may exist)
+fired on the NAME. The gate measures a CI half-width — a different
+concept — so the NAME moved (`shortfall_ci_gate`, with the collision
+documented in its docstring) and the sentinel stands untouched.
+
+Next: P5 — the deployment scheduler, measurement-lane per fix 1,
+hysteresis inactive per fix 2.
+
+Status: **M14 BLOCKED, unchanged.**

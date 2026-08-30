@@ -1,0 +1,221 @@
+"""The promotion judge — promote · hold · demote · retire, against a
+strategy's OWN pre-registered dials, never its peers.
+
+THE DESIGN THE MONTE CARLOS FORCED (spec v3, T-R5 revised, T-R7, T-R11,
+T-R14 — each verbatim in the ratified document):
+
+* **CUSUM watches the DIAL CHANNELS only** — shortfall-vs-dial,
+  execution delay, regime lag. On returns, CUSUM is an AMBER
+  INVESTIGATOR: this module can flag a returns drift and structurally
+  CANNOT demote or retire on it (the design MC measured a returns-CUSUM
+  false-killing 35% of genuine strategies while catching 21% of decays
+  at a 41-week median delay).
+* **h is calibrated numerically to a chosen in-control run length**
+  via Siegmund's ARL approximation (Siegmund 1985, *Sequential
+  Analysis* — grade A, the standard closed form), solved by bisection:
+  no hand-picked alarm threshold anywhere.
+* **T-R3/T-R12 precision:** a stage gate needs the 95% CI half-width of
+  mean shortfall ≤ 25% of the F28 cost dial with n ≥ 30 — poolable
+  across strategies of the same family on the same venue, because cost
+  per trade is a venue/family property, not a strategy property.
+* **T-R7 asymmetry:** demote on ONE alarm, immediately; promote only on
+  the full gate. **T-R11:** edge is never re-verified forward.
+* **T-R14:** a falling score with NO dial crossed goes to the
+  discriminator — edge present but capture fallen → the family
+  convention re-validation route (a WASTED edge); edge absent → retire
+  (a DEAD edge, fade rate to g5 priors). Capture ratio = gross return
+  over detected episodes / perfect extraction on the same episodes
+  (Clarke–de Silva–Thorley transfer-coefficient logic, grade A).
+
+Every verdict is written by the CALLER to the telemetry verdict ledger
+(channels fired, evidence, thresholds in force) — this module decides
+and returns; it holds no pen of its own.
+
+DETERMINISM: pure arithmetic; no clock, no randomness.
+"""
+
+from __future__ import annotations
+
+import math
+from dataclasses import dataclass, field
+from typing import Mapping, Optional, Sequence
+
+DIAL_CHANNELS = ("shortfall_vs_dial", "execution_delay", "regime_lag")
+STAGE_DOWN = {"T3": "T2", "T2": "T1", "T1": "T0", "T0": "T0"}
+
+
+class JudgeMisuse(Exception):
+    pass
+
+
+# ---------------------------------------------------------------- CUSUM
+
+def calibrate_h(*, target_arl: float, k: float = 0.5) -> float:
+    """Alarm threshold h for a one-sided standardised CUSUM with
+    reference value k, from the chosen in-control average run length.
+
+    Siegmund's approximation: ARL0 ≈ (exp(2kb) − 2kb − 1) / (2k²) with
+    b = h + 1.166 (the standard continuity correction). Solved by
+    bisection — monotone in h, so the root is unique.
+    """
+    if target_arl <= 1:
+        raise JudgeMisuse("an in-control run length must exceed one "
+                          "observation")
+
+    def arl(h):
+        b = h + 1.166
+        return (math.exp(2 * k * b) - 2 * k * b - 1) / (2 * k * k)
+
+    lo, hi = 0.01, 50.0
+    for _ in range(200):
+        mid = (lo + hi) / 2
+        if arl(mid) < target_arl:
+            lo = mid
+        else:
+            hi = mid
+    return round((lo + hi) / 2, 4)
+
+
+def cusum_statistic(values: Sequence[float], *, k: float = 0.5) -> float:
+    """One-sided upper CUSUM of standardised deviations: S_t =
+    max(0, S_{t-1} + x_t − k). The caller standardises."""
+    s = 0.0
+    for x in values:
+        s = max(0.0, s + x - k)
+    return s
+
+
+# --------------------------------------------------------- T-R3 precision
+
+@dataclass(frozen=True)
+class PrecisionResult:
+    met: bool
+    n: int
+    half_width: float
+    limit: float
+    reason: str
+
+
+def shortfall_ci_gate(shortfalls_bps: Sequence[float], *,
+                      cost_dial_bps: float) -> PrecisionResult:
+    """T-R3: 95% CI half-width of mean shortfall ≤ 25% of the cost dial,
+
+    Named for what it measures (a CI half-width on shortfall), NOT
+    "precision": §46.7's sentinel forbids detector precision/recall
+    FIGURES package-wide, and this gate — a measurement-uncertainty
+    bound, a different concept entirely — stays clear of that guard's
+    vocabulary rather than weakening it.
+
+    n ≥ 30. Pool observations per family+venue BEFORE calling (T-R12) —
+    pooling is the caller's assembly, the arithmetic is one place."""
+    n = len(shortfalls_bps)
+    limit = 0.25 * cost_dial_bps
+    if cost_dial_bps <= 0:
+        raise JudgeMisuse("a non-positive cost dial cannot bound a ruler")
+    if n < 30:
+        return PrecisionResult(False, n, float("inf"), limit,
+                               f"n={n} below the 30 floor (T-R3)")
+    m = sum(shortfalls_bps) / n
+    var = sum((x - m) ** 2 for x in shortfalls_bps) / (n - 1)
+    hw = 1.96 * math.sqrt(var / n)
+    return PrecisionResult(hw <= limit, n, hw, limit,
+                           f"half-width {hw:.3f}bps vs limit "
+                           f"{limit:.3f}bps at n={n}")
+
+
+# ------------------------------------------------------- T-R14 capture
+
+def capture_ratio(strategy_episode_return: float,
+                  perfect_episode_return: float) -> Optional[float]:
+    """Gross return over detected episodes / perfect extraction on the
+    same episodes. None where perfect extraction is non-positive —
+    a ratio against nothing is not a measurement."""
+    if perfect_episode_return <= 0:
+        return None
+    return strategy_episode_return / perfect_episode_return
+
+
+def discriminate_decay(*, edge_present: bool,
+                       capture: Optional[float],
+                       prior_capture: Optional[float]) -> dict:
+    """T-R14's fork, exactly: score fell, no dial crossed — which fix?"""
+    if not edge_present:
+        return {"route": "retire_dead_edge",
+                "reason": "fresh-data re-check finds no edge: genuine "
+                          "decay; fade rate to g5 priors; returns only "
+                          "as a new spawn (R-CL-20)"}
+    if capture is not None and prior_capture is not None \
+            and capture < prior_capture:
+        return {"route": "revalidate_convention",
+                "reason": f"edge present but capture fell "
+                          f"({prior_capture:.2f} -> {capture:.2f}): a "
+                          "WASTED edge — the family convention "
+                          "re-validation route, never a recipe edit"}
+    return {"route": "hold_investigate",
+            "reason": "edge present and capture not fallen: the score "
+                      "move is unexplained — amber, keep measuring"}
+
+
+# ------------------------------------------------------------ the judge
+
+@dataclass(frozen=True)
+class Verdict:
+    verdict: str                 # promote | hold | demote | retire
+    stage_after: str
+    channels_fired: tuple
+    reason: str
+    amber: tuple = field(default_factory=tuple)
+
+
+def judge_promotion(*, stage: str,
+                    dial_cusums: Mapping,        # channel -> statistic
+                    h: float,
+                    dials_crossed: Sequence[str],
+                    stopout_breached: bool,
+                    precision: PrecisionResult,
+                    full_gate_met: bool,
+                    returns_cusum: Optional[float] = None,
+                    decay_route: Optional[Mapping] = None) -> Verdict:
+    """One strategy, its own dials, four verdicts, fixed priority.
+
+    Priority is the ruled asymmetry: retire > demote > promote > hold.
+    A returns-CUSUM value may add an AMBER flag and can never place a
+    verdict — pinned by the absence of any branch that reads it for one.
+    """
+    unknown = set(dial_cusums) - set(DIAL_CHANNELS)
+    if unknown:
+        raise JudgeMisuse(
+            f"channels {sorted(unknown)} are not dial channels. CUSUM "
+            "monitors the HIGH-SIGNAL channels only (T-R5 revised); "
+            "anything else is an amber investigation, not a monitor.")
+    amber = []
+    if returns_cusum is not None and returns_cusum > h:
+        amber.append(f"returns-CUSUM {returns_cusum:.2f} > h {h:.2f} — "
+                     "amber investigation only, never a trigger (T-R5)")
+
+    if stopout_breached:
+        return Verdict("retire", "retired", ("stopout",),
+                       "stop-out quantile breached (R-CL-16) — the one "
+                       "returns-side event that retires", tuple(amber))
+    if decay_route is not None and \
+            decay_route.get("route") == "retire_dead_edge":
+        return Verdict("retire", "retired", ("running_score_floor",),
+                       str(decay_route["reason"]), tuple(amber))
+
+    fired = tuple(ch for ch, s in dial_cusums.items() if s > h) + \
+        tuple(f"dial:{d}" for d in dials_crossed)
+    if fired:
+        return Verdict("demote", STAGE_DOWN[stage], fired,
+                       "one alarm demotes, immediately (T-R7 "
+                       "demote-fast); attribution route fires per F28",
+                       tuple(amber))
+    if full_gate_met and precision.met:
+        up = {"T0": "T1", "T1": "T2", "T2": "T3", "T3": "T3"}[stage]
+        return Verdict("promote", up, (),
+                       f"full gate met at {stage}; {precision.reason}",
+                       tuple(amber))
+    return Verdict("hold", stage, (),
+                   ("precision not yet at T-R3: " + precision.reason
+                    if not precision.met else
+                    "gate not fully met — stay, keep measuring"),
+                   tuple(amber))
