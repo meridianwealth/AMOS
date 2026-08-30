@@ -15,11 +15,11 @@ HOW IT RUNS
   park after). Every pilot survivor faces the FULL judge immediately as
   its own one-candidate batch: dev-window sweeps (counted), eight doors
   under the amended KC1, Hansen SPA at the ruled level, creation score.
-* ON A FINAL PASS the daemon writes the row to
-  `data/loop_state/bg_passes.jsonl` and EXITS(0) — the pause. The
-  operator's session reports and relaunches; the pool, the screening
-  register and `data/loop_state/bg_progress.jsonl` make every step
-  idempotent, so the relaunch resumes at the next unfinished cell.
+* ON A FINAL PASS the daemon APPENDS the row to
+  `data/loop_state/bg_passes.jsonl` and KEEPS RUNNING (operator,
+  2026-08-30: never stop the loop) — the monitoring agent watches that
+  file and reports each pass. The pool, the screening register and
+  `bg_progress.jsonl` keep every step idempotent for any relaunch.
 * A completed full sweep with no pass exits(2) with the tally.
 
 EVERY NUMBER'S BASIS RIDES WHERE IT ALWAYS HAS: minimum trades 30 (a

@@ -17,3 +17,32 @@
 {"cell": "SPY.US|breakout", "outcome": "screen: absent"}
 {"cell": "SPY.US|faber_sma", "outcome": "judged: FAILED"}
 {"cell": "XAUUSD.FOREX|trend", "outcome": "pilot: killed"}
+{"cell": "XAUUSD.FOREX|value", "outcome": "judged: FAILED"}
+{"cell": "XAUUSD.FOREX|seasonality", "outcome": "judged: FAILED"}
+{"cell": "XAUUSD.FOREX|short_term_reversal", "outcome": "screen: absent"}
+{"cell": "XAUUSD.FOREX|breakout", "outcome": "pilot: killed"}
+{"cell": "XAUUSD.FOREX|faber_sma", "outcome": "pilot: killed"}
+{"cell": "USO.US|trend", "outcome": "judged: FAILED"}
+{"cell": "USO.US|value", "outcome": "screen: absent"}
+{"cell": "USO.US|seasonality", "outcome": "judged: FAILED"}
+{"cell": "USO.US|short_term_reversal", "outcome": "screen: absent"}
+{"cell": "USO.US|breakout", "outcome": "judged: FAILED"}
+{"cell": "USO.US|faber_sma", "outcome": "judged: FAILED"}
+{"cell": "SPSK.US|trend", "outcome": "infeasible window ex ante"}
+{"cell": "SPSK.US|value", "outcome": "infeasible window ex ante"}
+{"cell": "SPSK.US|seasonality", "outcome": "screen: absent"}
+{"cell": "SPSK.US|short_term_reversal", "outcome": "infeasible window ex ante"}
+{"cell": "SPSK.US|breakout", "outcome": "infeasible window ex ante"}
+{"cell": "SPSK.US|faber_sma", "outcome": "infeasible window ex ante"}
+{"cell": "SPRE.US|trend", "outcome": "infeasible window ex ante"}
+{"cell": "SPRE.US|value", "outcome": "infeasible window ex ante"}
+{"cell": "SPRE.US|seasonality", "outcome": "screen: absent"}
+{"cell": "SPRE.US|short_term_reversal", "outcome": "infeasible window ex ante"}
+{"cell": "SPRE.US|breakout", "outcome": "infeasible window ex ante"}
+{"cell": "SPRE.US|faber_sma", "outcome": "infeasible window ex ante"}
+{"cell": "EURUSD.FOREX|trend", "outcome": "judged: FAILED"}
+{"cell": "EURUSD.FOREX|value", "outcome": "judged: FAILED"}
+{"cell": "EURUSD.FOREX|seasonality", "outcome": "screen: absent"}
+{"cell": "EURUSD.FOREX|short_term_reversal", "outcome": "screen: absent"}
+{"cell": "EURUSD.FOREX|breakout", "outcome": "pilot: killed"}
+{"cell": "EURUSD.FOREX|faber_sma", "outcome": "pilot: killed"}
