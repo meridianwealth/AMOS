@@ -24320,3 +24320,50 @@ streak; the injected off-by-one is caught on its first bar (pinned).
 Next: P3 — the pessimistic paper engine and the twin.
 
 Status: **M14 BLOCKED, unchanged.**
+
+---
+
+## Addendum 146 — tester P3 COMPLETE: the pessimistic paper engine, and the backfill it refused to commit
+
+**Date:** 2026-08-30
+**Suite:** 3,503 collected, 3,496 passed, 0 failed, 7 skipped — the
+delta is exactly the 9 paper-engine tests.
+
+### The engine (`testing/t1_paper.py`, T-R1 structural)
+
+Three pessimisms, none a parameter: ONE BAR OF DELAY always (decision
+at close t, execution at close t+1); the fill worsened by the full
+declared side cost (equity 5.51bps/side measured interim, crypto
+80bps/side registered) — a buy fills ABOVE the close, a sell BELOW,
+and a non-positive cost is refused, so an optimistic fill is
+UNREPRESENTABLE (pinned); depth is a DECLARED SEAM (partial fills wire
+in where the Kraken book exists; elsewhere the whole size fills at the
+worsened price and the telemetry's opportunity part says so). Every
+trade writes all four Perold parts at decision time. The running score
+is FORWARD ONLY (F25's header): 0.5 × annualised paper Sharpe (T-R8's
+provisional weight, not a knob — pinned), floored at 20 points (chosen
+a priori: a score on a handful of bars is noise wearing a number), and
+reaches the scorecard through the grey writer alone.
+
+### THE DEFECT THE FIRST RUN EXPOSED, fixed before commit
+
+The first live run replayed each strategy's ENTIRE HISTORY as "paper"
+— 30 years of reconstructed trades into a decision-time store (equity
+948x on the AMD breakout), which is precisely the violation the
+store's contract names AND a backtest dressed as forward evidence.
+Repair: `start_after` (the admission date) is now a MANDATORY argument
+— paper life begins at the first bar AFTER admission, history feeds
+only the rule's warm-up, a blank admission date is refused, and both
+behaviours are pinned by test. The polluted state/telemetry files were
+deleted UNCOMMITTED (nothing rewritten — they never reached the
+record) and the premature grey scores cleared.
+
+**The honest opening position:** all three strategies at equity 1.0000,
+zero trades, score None — admission 2026-08-30 against Friday's last
+bar. Paper life begins with the next new bar, which is exactly what
+"forward evidence" means.
+
+Cadence: `t0_parity_run.py` then `t1_paper_run.py` per data day. P3's
+DoD met. Next: P4 — the promotion judge and the dial-CUSUM.
+
+Status: **M14 BLOCKED, unchanged.**

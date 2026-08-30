@@ -1,0 +1,214 @@
+"""T1 — the pessimistic-fill paper engine, and the future twin.
+
+**T-R1, MADE STRUCTURAL:** the engine may never grant a better fill
+than the market showed. Three pessimisms are built in and none is a
+parameter a caller can soften:
+
+1. **One bar of delay, always.** A signal computed at bar t's close
+   executes at bar t+1's close — never the same bar. (Basis: the
+   decision cannot precede the information; grade-A queue evidence says
+   real fills sit at the back, −0.775bp vs −0.058bp front.)
+2. **The fill is worsened by the full declared side cost** — spread
+   plus taker fee as the class interim (equity 5.51bps/side, the
+   measured IBKR interim; crypto 80bps/side, the conservative
+   registered Kraken figure). A buy fills ABOVE the close, a sell
+   BELOW, and `cost_side <= 0` is refused — an optimistic fill is
+   unrepresentable because no argument exists through which one could
+   arrive.
+3. **Depth is a declared seam.** Partial fills against visible depth
+   activate where a book exists (the Kraken depth adapter, crypto
+   only); elsewhere the whole size fills at the worsened price and the
+   telemetry's opportunity part says so as a stated gap — pessimism by
+   charge, not by silence. SEAM: not fitted, not calibrated, this is
+   where the depth wiring goes.
+
+Every executed trade is written to the telemetry store at decision time
+(all four Perold parts: delay measured, explicit charged, implicit and
+opportunity declared not_applicable with their reasons until a book and
+a live twin exist). The running score is FORWARD ONLY (the F25 header's
+own words): the annualised Sharpe of the paper equity curve, weighted
+by T-R8's provisional 0.5 paper rate, recorded through
+`RunningScoreLedger` (wired, not duplicated) with the ruling reference
+the ledger's refusal gate demands, and written to the scorecard through
+the grey writer alone.
+
+R-CL-19 stops applying the moment this module runs: T1 is the first
+stage that EARNS evidence.
+
+DETERMINISM: dates from the data; no clock; identical series produce
+identical trades, equity and score.
+"""
+
+from __future__ import annotations
+
+import json
+import pathlib
+from typing import Mapping, Optional, Sequence
+
+from adaptive_apex.testing.t0_parity import _rule_signals
+from adaptive_apex.testing.telemetry_store import write_trade
+
+#: declared per-side costs by instrument class (fraction, not bps).
+#: R1 — equity: the measured IBKR interim (5.51bps/side, live
+#: 2026-08-21); crypto: the conservative registered Kraken schedule
+#: (80bps/side taker, v2).
+SIDE_COST = {"equity": 5.51 / 1e4, "crypto": 80.0 / 1e4}
+
+#: T-R8's ruling reference, verbatim — what the ledger's gate demands.
+EXCHANGE_RATE_RULING = ("T-R8, amos_testing_loop_v3 (ratified with "
+                        "corrections 2026-08-30, addendum 142): paper "
+                        "provisionally 0.5 of live until the first "
+                        "pilot measures the ratio")
+PAPER_WEIGHT = 0.5
+
+
+class PaperMisuse(Exception):
+    pass
+
+
+def _read_state(path, strategy_id) -> Optional[dict]:
+    p = pathlib.Path(path)
+    latest = None
+    if p.exists():
+        for line in p.read_text(encoding="utf-8").splitlines():
+            if line.strip():
+                row = json.loads(line)
+                if row["strategy_id"] == strategy_id:
+                    latest = row      # append-only; last snapshot wins
+    return latest
+
+
+def _append(path, row) -> None:
+    p = pathlib.Path(path)
+    p.parent.mkdir(parents=True, exist_ok=True)
+    with p.open("a", encoding="utf-8") as fh:
+        fh.write(json.dumps(row, ensure_ascii=False) + "\n")
+
+
+def step_paper(state_path, telemetry_path, *, strategy_id: str,
+               family: str, instrument: str, params: Mapping,
+               series: Sequence, cost_side: float,
+               start_after: str) -> dict:
+    """Advance one strategy's paper life over any new bars.
+
+    **`start_after` is the admission date and it is MANDATORY: paper
+    life begins at the first bar AFTER it.** History before admission
+    is the backtest — already judged, already priced into the creation
+    score — and replaying it here would write reconstructed trades
+    into a decision-time store (the exact violation the store's
+    contract names) and dress a backtest up as forward evidence. The
+    full series still feeds the RULE (warm-up needs it); only
+    execution and equity begin after admission.
+
+    Idempotent: bars at or before the last processed date are skipped.
+    """
+    if not (start_after or "").strip():
+        raise PaperMisuse(
+            "start_after (the admission date) is mandatory: without it "
+            "the engine would replay history as forward evidence")
+    if cost_side <= 0:
+        raise PaperMisuse(
+            "cost_side must be positive: a zero or negative side cost is "
+            "an optimistic fill, and T-R1 makes those unrepresentable")
+    signals = _rule_signals(family, params, series)
+    dates = [d for d, _ in series]
+    closes = dict(series)
+    prior = _read_state(state_path, strategy_id)
+    held = bool(prior["held"]) if prior else False
+    equity = float(prior["equity"]) if prior else 1.0
+    hold_px = prior.get("hold_px") if prior else None
+    last = prior["last_date"] if prior else None
+    pending: Optional[str] = prior.get("pending") if prior else None
+
+    trades, rets = [], []
+    for i, d in enumerate(dates):
+        if d <= start_after:
+            continue
+        if last is not None and d <= last:
+            continue
+        px = closes[d]
+        # 1) execute yesterday's decision at TODAY's close, worsened
+        if pending == "enter" and not held:
+            fill = px * (1.0 + cost_side)          # buy ABOVE the close
+            decision_d = dates[i - 1] if i > 0 else d
+            write_trade(
+                telemetry_path, strategy_id=strategy_id, decided_on=d,
+                stage="T1", decision_price=closes.get(decision_d, px),
+                order_route="paper-pessimistic-v1",
+                fills=[{"px": fill, "qty": 1.0, "date": d}],
+                shortfall={
+                    "delay": (px / closes.get(decision_d, px) - 1) * 1e4,
+                    "explicit": cost_side * 1e4,
+                    "implicit": {"not_applicable":
+                                 "paper: no impact simulated; the "
+                                 "pessimistic charge stands in"},
+                    "opportunity": {"not_applicable":
+                                    "no depth book on this class yet "
+                                    "(declared seam); whole size fills "
+                                    "at the worsened price"}},
+                execution_delay_bars=1.0,
+                regime_at_decision="unlabelled-T1",
+                regime_realised="unlabelled-T1",
+                venue_fees_bps=cost_side * 1e4)
+            held, hold_px = True, fill
+            equity *= px / fill                    # the entry charge
+            trades.append({"date": d, "side": "buy", "fill": fill})
+        elif pending == "exit" and held:
+            fill = px * (1.0 - cost_side)          # sell BELOW the close
+            prev_px = closes.get(dates[i - 1], px) if i > 0 else px
+            equity *= fill / prev_px               # exit day at the fill
+            write_trade(
+                telemetry_path, strategy_id=strategy_id, decided_on=d,
+                stage="T1", decision_price=prev_px,
+                order_route="paper-pessimistic-v1",
+                fills=[{"px": fill, "qty": 1.0, "date": d}],
+                shortfall={
+                    "delay": (px / prev_px - 1) * 1e4,
+                    "explicit": cost_side * 1e4,
+                    "implicit": {"not_applicable":
+                                 "paper: no impact simulated"},
+                    "opportunity": {"not_applicable":
+                                    "no depth book (declared seam)"}},
+                execution_delay_bars=1.0,
+                regime_at_decision="unlabelled-T1",
+                regime_realised="unlabelled-T1",
+                venue_fees_bps=cost_side * 1e4)
+            held, hold_px = False, None
+            trades.append({"date": d, "side": "sell", "fill": fill})
+        elif held and i > 0:
+            prev_px = closes.get(dates[i - 1], px)
+            equity *= px / prev_px                 # mark to close
+        pending = None
+        # 2) today's decision, for TOMORROW's execution
+        sig = signals.get(d)
+        if sig is not None:
+            if sig and not held:
+                pending = "enter"
+            elif not sig and held:
+                pending = "exit"
+        rets.append({"date": d, "equity": equity})
+        last = d
+
+    snapshot = {"strategy_id": strategy_id, "held": held,
+                "hold_px": hold_px, "equity": equity,
+                "last_date": last, "pending": pending,
+                "trades_this_step": len(trades)}
+    _append(state_path, snapshot)
+    return {**snapshot, "trades": trades, "equity_points": rets}
+
+
+def paper_running_score(equity_points: Sequence[Mapping]) -> Optional[float]:
+    """FORWARD ONLY (F25's header): annualised Sharpe of the paper
+    equity curve, weighted by T-R8's provisional 0.5. None below 20
+    points — a score on a handful of bars is noise wearing a number
+    (floor chosen a priori; MinTRL governs anything that gates)."""
+    import math
+    if len(equity_points) < 20:
+        return None
+    eq = [p["equity"] for p in equity_points]
+    rets = [eq[i] / eq[i - 1] - 1 for i in range(1, len(eq))]
+    m = sum(rets) / len(rets)
+    var = sum((x - m) ** 2 for x in rets) / (len(rets) - 1)
+    if var <= 0:
+        return None
+    return PAPER_WEIGHT * (m / math.sqrt(var)) * math.sqrt(252)
