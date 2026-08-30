@@ -24109,3 +24109,39 @@ the single-writer boundary pinned.
 
 Status: **M14 BLOCKED, unchanged.** The background creation daemon ran
 throughout; its passes queue for verified intake.
+
+---
+
+## Addendum 140 — the first full universe sweep COMPLETE: 827 cells, two passes, the pool at 4,055
+
+**Date:** 2026-08-30
+The background daemon finished its sweep of the entire screened universe
+(exit 2, its designed completion signal). The tally, from
+`bg_progress.jsonl`:
+
+| outcome | cells |
+|---|---|
+| screen: edge absent (honestly, one counted look each) | 310 |
+| judged: FAILED at the full eight-door judge | 250 |
+| infeasible ex ante (pilot window > dev bars — no look spent) | 144 |
+| pilot killed or refused | 116 |
+| no data / gate refusals | 5 |
+| **FINAL PASS** | **2** |
+
+**The two passes: S-BG-0238 (Donchian breakout on AMD, g2 0.995, SPA
+p=0.0061, KC1 55.0x) and S-BG-0239 (Faber SMA-200 on AMD, g2 0.949,
+SPA p=0.0091, KC1 21.1x)** — both on the instrument whose −90%-class
+crash history makes crash-avoidance rules dominate holding per unit of
+drawdown; largely ONE bet, which the tester's diversification factor
+will price. The KC4 pool now holds **4,055 trials** — every screen,
+spawn, pilot, sweep variant and batch of the sweep, so every future
+creation score deflates against the full breadth of this search.
+
+A structural note recorded for the next sweep's design: progress cells
+are keyed `symbol|effect` without a date, so a plain relaunch finds
+everything done and exits — re-asking the same questions on LONGER data
+later is a new act keyed by date, deliberately, not an accident of a
+restart. The daemon stays down until then; the tester (P1 underway)
+takes the two passes through verified intake.
+
+Status: **M14 BLOCKED, unchanged.**
