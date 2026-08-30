@@ -107,3 +107,58 @@ forex:                        # SPOT pairs; permissibility is conditional on the
   - {symbol: USDJPY.FOREX, source: eodhd, screening: CONDITIONAL-spot-form}
   - {symbol: AUDUSD.FOREX, source: eodhd, screening: CONDITIONAL-spot-form}
   - {symbol: USDCHF.FOREX, source: eodhd, screening: CONDITIONAL-spot-form}
+
+equities_singles:   # fifty diverse single equities, screened 2026-08-30 (addendum 135);
+                    # business-activity screen + certified-index membership (grade B, dated snapshot);
+                    # RATIO SCREENS NOT COMPUTED IN-HOUSE — fundamentals feed 403 on this subscription;
+                    # every pass rests on the certifying board's own ratio screens, verify on rebalance
+  - {symbol: AAPL.US, source: eodhd, field: adjusted_close, region: US, sector: tech, screening: PASS-business+index, bars: 9232, from: '1990-01-02'}
+  - {symbol: MSFT.US, source: eodhd, field: adjusted_close, region: US, sector: tech, screening: PASS-business+index, bars: 9232, from: '1990-01-02'}
+  - {symbol: GOOGL.US, source: eodhd, field: adjusted_close, region: US, sector: tech, screening: PASS-business+index, bars: 5542, from: '2004-08-19'}
+  - {symbol: META.US, source: eodhd, field: adjusted_close, region: US, sector: tech, screening: PASS-business+index, bars: 3590, from: '2012-05-18'}
+  - {symbol: ADBE.US, source: eodhd, field: adjusted_close, region: US, sector: tech, screening: PASS-business+index, bars: 9232, from: '1990-01-02'}
+  - {symbol: NVDA.US, source: eodhd, field: adjusted_close, region: US, sector: semis, screening: PASS-business+index, bars: 6943, from: '1999-01-22'}
+  - {symbol: AMD.US, source: eodhd, field: adjusted_close, region: US, sector: semis, screening: PASS-business+index, bars: 9232, from: '1990-01-02'}
+  - {symbol: QCOM.US, source: eodhd, field: adjusted_close, region: US, sector: semis, screening: PASS-business+index, bars: 8738, from: '1991-12-13'}
+  - {symbol: TXN.US, source: eodhd, field: adjusted_close, region: US, sector: semis, screening: PASS-business+index, bars: 9232, from: '1990-01-02'}
+  - {symbol: AVGO.US, source: eodhd, field: adjusted_close, region: US, sector: semis, screening: PASS-business+index, bars: 4292, from: '2009-08-06'}
+  - {symbol: AMAT.US, source: eodhd, field: adjusted_close, region: US, sector: semis, screening: PASS-business+index, bars: 9232, from: '1990-01-02'}
+  - {symbol: JNJ.US, source: eodhd, field: adjusted_close, region: US, sector: health, screening: PASS-business+index, bars: 9233, from: '1990-01-02'}
+  - {symbol: LLY.US, source: eodhd, field: adjusted_close, region: US, sector: health, screening: PASS-business+index, bars: 9232, from: '1990-01-02'}
+  - {symbol: MRK.US, source: eodhd, field: adjusted_close, region: US, sector: health, screening: PASS-business+index, bars: 9232, from: '1990-01-02'}
+  - {symbol: ABBV.US, source: eodhd, field: adjusted_close, region: US, sector: health, screening: PASS-business+index, bars: 3450, from: '2012-12-10'}
+  - {symbol: TMO.US, source: eodhd, field: adjusted_close, region: US, sector: health, screening: PASS-business+index, bars: 9232, from: '1990-01-02'}
+  - {symbol: ISRG.US, source: eodhd, field: adjusted_close, region: US, sector: health, screening: PASS-business+index, bars: 6592, from: '2000-06-13'}
+  - {symbol: PG.US, source: eodhd, field: adjusted_close, region: US, sector: staples, screening: PASS-business+index, bars: 9232, from: '1990-01-02'}
+  - {symbol: KO.US, source: eodhd, field: adjusted_close, region: US, sector: staples, screening: PASS-business+index, bars: 9232, from: '1990-01-02'}
+  - {symbol: PEP.US, source: eodhd, field: adjusted_close, region: US, sector: staples, screening: PASS-business+index, bars: 9232, from: '1990-01-02'}
+  - {symbol: CL.US, source: eodhd, field: adjusted_close, region: US, sector: staples, screening: PASS-business+index, bars: 9232, from: '1990-01-02'}
+  - {symbol: COST.US, source: eodhd, field: adjusted_close, region: US, sector: staples, screening: PASS-business+index, bars: 9232, from: '1990-01-02'}
+  - {symbol: HD.US, source: eodhd, field: adjusted_close, region: US, sector: discretionary, screening: PASS-business+index, bars: 9232, from: '1990-01-02'}
+  - {symbol: NKE.US, source: eodhd, field: adjusted_close, region: US, sector: discretionary, screening: PASS-business+index, bars: 9232, from: '1990-01-02'}
+  - {symbol: TJX.US, source: eodhd, field: adjusted_close, region: US, sector: discretionary, screening: PASS-business+index, bars: 9232, from: '1990-01-02'}
+  - {symbol: TSLA.US, source: eodhd, field: adjusted_close, region: US, sector: discretionary, screening: PASS-business+index, bars: 4067, from: '2010-06-29'}
+  - {symbol: XOM.US, source: eodhd, field: adjusted_close, region: US, sector: energy, screening: PASS-business+index, bars: 9232, from: '1990-01-02'}
+  - {symbol: CVX.US, source: eodhd, field: adjusted_close, region: US, sector: energy, screening: PASS-business+index, bars: 9232, from: '1990-01-02'}
+  - {symbol: COP.US, source: eodhd, field: adjusted_close, region: US, sector: energy, screening: PASS-business+index, bars: 9232, from: '1990-01-02'}
+  - {symbol: LIN.US, source: eodhd, field: adjusted_close, region: US, sector: materials, screening: PASS-business+index, bars: 8610, from: '1992-06-17'}
+  - {symbol: FCX.US, source: eodhd, field: adjusted_close, region: US, sector: materials, screening: PASS-business+index, bars: 7837, from: '1995-07-10'}
+  - {symbol: CAT.US, source: eodhd, field: adjusted_close, region: US, sector: industrials, screening: PASS-business+index, bars: 9232, from: '1990-01-02'}
+  - {symbol: DE.US, source: eodhd, field: adjusted_close, region: US, sector: industrials, screening: PASS-business+index, bars: 9232, from: '1990-01-02'}
+  - {symbol: HON.US, source: eodhd, field: adjusted_close, region: US, sector: industrials, screening: PASS-business+index, bars: 9232, from: '1990-01-02'}
+  - {symbol: ASML.US, source: eodhd, field: adjusted_close, region: EU, sector: semis, screening: PASS-business+index, bars: 7917, from: '1995-03-15'}
+  - {symbol: SAP.US, source: eodhd, field: adjusted_close, region: EU, sector: tech, screening: PASS-business+index, bars: 7788, from: '1995-09-18'}
+  - {symbol: NVO.US, source: eodhd, field: adjusted_close, region: EU, sector: health, screening: PASS-business+index, bars: 9232, from: '1990-01-02'}
+  - {symbol: AZN.US, source: eodhd, field: adjusted_close, region: UK, sector: health, screening: PASS-business+index, bars: 8382, from: '1993-05-12'}
+  - {symbol: NVS.US, source: eodhd, field: adjusted_close, region: EU, sector: health, screening: PASS-business+index, bars: 7498, from: '1996-11-07'}
+  - {symbol: SIEGY.US, source: eodhd, field: adjusted_close, region: EU, sector: industrials, screening: PASS-business+index, bars: 6404, from: '2001-03-12'}
+  - {symbol: TTE.US, source: eodhd, field: adjusted_close, region: EU, sector: energy, screening: PASS-business+index, bars: 8772, from: '1991-10-25'}
+  - {symbol: SHEL.US, source: eodhd, field: adjusted_close, region: UK, sector: energy, screening: PASS-business+index, bars: 9232, from: '1990-01-02'}
+  - {symbol: UL.US, source: eodhd, field: adjusted_close, region: UK, sector: staples, screening: PASS-business+index, bars: 9232, from: '1990-01-02'}
+  - {symbol: LRLCY.US, source: eodhd, field: adjusted_close, region: EU, sector: staples, screening: PASS-business+index, bars: 6310, from: '2001-07-11'}
+  - {symbol: TM.US, source: eodhd, field: adjusted_close, region: JP, sector: discretionary, screening: PASS-business+index, bars: 9232, from: '1990-01-02'}
+  - {symbol: SONY.US, source: eodhd, field: adjusted_close, region: JP, sector: tech, screening: PASS-business+index, bars: 9232, from: '1990-01-02'}
+  - {symbol: NTDOY.US, source: eodhd, field: adjusted_close, region: JP, sector: discretionary, screening: PASS-business+index, bars: 7491, from: '1996-11-18'}
+  - {symbol: TSM.US, source: eodhd, field: adjusted_close, region: TW, sector: semis, screening: PASS-business+index, bars: 7267, from: '1997-10-08'}
+  - {symbol: INFY.US, source: eodhd, field: adjusted_close, region: IN, sector: tech, screening: PASS-business+index, bars: 6910, from: '1999-03-11'}
+  - {symbol: WIT.US, source: eodhd, field: adjusted_close, region: IN, sector: tech, screening: PASS-business+index, bars: 6502, from: '2000-10-19'}

@@ -23867,3 +23867,49 @@ a vault note).
 **Suite:** 3,466 collected, 3,459 passed, 0 failed, 7 skipped.
 
 Status: **M14 BLOCKED, unchanged.**
+
+---
+
+## Addendum 135 — fifty diverse single equities screened and registered, with the ratio gap stated on every row
+
+**Date:** 2026-08-30
+**Suite:** 3,466 collected, 3,459 passed, 0 failed, 7 skipped.
+**Operator-directed:** screen 50 diverse equities — geography, industry,
+volatility.
+
+### The boundary found first, and recorded
+
+The AAOIFI ratio screens (debt/mcap < 33%, cash-and-interest/mcap < 33%,
+5% impermissible income) need balance sheets; **EODHD's fundamentals
+endpoint returned 403 on this subscription** (probed live). v1 therefore
+rests on two named legs (`compliance/equity_screen.py`): the
+business-activity exclusion screen (DJIM-style category rules), and
+**certified-index membership** — a company inside DJIM/S&P Shariah
+passed a real board's ratio screens, the same defer-to-certification
+posture as the fund whitelist. Membership is a dated knowledge snapshot,
+grade B/C, and EVERY pass carries the verbatim gap note: verify on
+rebalance or when the fundamentals feed arrives. Upgrading the EODHD
+plan to include fundamentals converts this to an in-house computed
+screen — operator option, not assumed.
+
+### The run (`scripts/screen_equity_universe.py`)
+
+73 candidates, composed for diversity BEFORE any price was consulted:
+**50 PASS selected** (US capped at 34 by a mechanical trim — AMGN, CRM —
+dropping from the largest US sectors), **16 FAIL to the rejected
+bucket** (banks JPM/BAC/HSBC/GS, insurance UNH, defense LMT/RTX/BA,
+tobacco MO/PM, alcohol BUD/DEO/LVMUY, casinos LVS, entertainment
+NFLX/DIS), **7 NEEDS_LOOKTHROUGH** (BABA/TCEHY fintech arms, V/MA
+interchange mechanics, MCD's 5% test, SBUX/VALE membership
+unconfirmed — decided by neither default).
+
+**The fifty:** 34 US + 7 EU + 3 UK + 3 JP + 1 TW + 2 IN, across tech 9,
+health 9, semis 8, staples 7, discretionary 6, energy 5, industrials 4,
+materials 2 — volatility spanning staples/pharma to semis and TSLA.
+Every one data-probed through the API layer: 3,450 to 9,233 daily bars,
+written to `config/instrument_universe.yaml` under `equities_singles`.
+
+Trade-route note: single equities have no eligibility records yet;
+research-first, per the addendum-127 flow.
+
+Status: **M14 BLOCKED, unchanged.**
