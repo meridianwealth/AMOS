@@ -116,8 +116,18 @@ def test_the_group_lists_match_section_8_verbatim():
     """A drifted list would silently widen or narrow what §8 covers."""
     assert GROUP_A_SPOT_ROUTE == ("BTC", "ETH", "XRP", "SOL", "ADA",
                                   "LINK", "AVAX", "DOT", "ATOM", "XLM")
+    # The 2026-08-30 operator ratification (ledger addendum 134) added a
+    # SECOND spot-route tuple with its own primary source; §8's verbatim
+    # mirror above is unchanged and must stay diffable against the
+    # Approval Pack. Same treatment, separate citation.
+    from adaptive_apex.compliance.crypto_screening import (
+        RATIFIED_EXTENSION_2026_08_30)
+    assert len(RATIFIED_EXTENSION_2026_08_30) == 40
+    assert not (set(RATIFIED_EXTENSION_2026_08_30)
+                & set(GROUP_A_SPOT_ROUTE))
+    assert not (set(RATIFIED_EXTENSION_2026_08_30)
+                & set(GROUP_B_RESEARCH_ONLY))
     assert GROUP_B_RESEARCH_ONLY == ("ICP", "SUI", "RENDER", "DOGE")
-
 
 # ------------------------------------------------------- venue code mapping
 

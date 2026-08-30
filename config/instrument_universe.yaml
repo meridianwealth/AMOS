@@ -14,17 +14,61 @@
 #   found unscreenable lands in the screening register's rejected bucket
 #   and is not re-asked.
 
-crypto:                       # §8 Group A spot-route — screened, ratified
-  - {symbol: BTC-USD.CC,  source: eodhd, trade_via: "BTC-USD @ kraken",  screening: PASS-section8-groupA}
-  - {symbol: ETH-USD.CC,  source: eodhd, trade_via: "ETH-USD @ kraken",  screening: PASS-section8-groupA}
-  - {symbol: XRP-USD.CC,  source: eodhd, trade_via: "XRP-USD @ kraken",  screening: PASS-section8-groupA}
-  - {symbol: SOL-USD.CC,  source: eodhd, trade_via: "SOL-USD @ kraken",  screening: PASS-section8-groupA}
-  - {symbol: ADA-USD.CC,  source: eodhd, trade_via: "ADA-USD @ kraken",  screening: PASS-section8-groupA}
-  - {symbol: LINK-USD.CC, source: eodhd, trade_via: "LINK-USD @ kraken", screening: PASS-section8-groupA}
-  - {symbol: AVAX-USD.CC, source: eodhd, trade_via: "AVAX-USD @ kraken", screening: PASS-section8-groupA}
-  - {symbol: DOT-USD.CC,  source: eodhd, trade_via: "DOT-USD @ kraken",  screening: PASS-section8-groupA}
-  - {symbol: ATOM-USD.CC, source: eodhd, trade_via: "ATOM-USD @ kraken", screening: PASS-section8-groupA}
-  - {symbol: XLM-USD.CC,  source: eodhd, trade_via: "XLM-USD @ kraken",  screening: PASS-section8-groupA}
+crypto:   # ALL FIFTY RATIFIED by operator, 2026-08-30 (ledger addendum 134):
+          # one group, one standing — same treatment for every row. Provenance
+          # stays per-row (R1): basis section8-groupA is the Approval Pack table;
+          # basis ratified-2026-08-30 is the operator's ratification over the
+          # addendum-133 category screen. Provenance is citation, not preference.
+  - {symbol: BTC-USD.CC, source: eodhd, screening: PASS-ratified, basis: section8-groupA, trade_via: "BTC-USD @ kraken"}
+  - {symbol: ETH-USD.CC, source: eodhd, screening: PASS-ratified, basis: section8-groupA, trade_via: "ETH-USD @ kraken"}
+  - {symbol: XRP-USD.CC, source: eodhd, screening: PASS-ratified, basis: section8-groupA, trade_via: "XRP-USD @ kraken"}
+  - {symbol: SOL-USD.CC, source: eodhd, screening: PASS-ratified, basis: section8-groupA, trade_via: "SOL-USD @ kraken"}
+  - {symbol: ADA-USD.CC, source: eodhd, screening: PASS-ratified, basis: section8-groupA, trade_via: "ADA-USD @ kraken"}
+  - {symbol: LINK-USD.CC, source: eodhd, screening: PASS-ratified, basis: section8-groupA, trade_via: "LINK-USD @ kraken"}
+  - {symbol: AVAX-USD.CC, source: eodhd, screening: PASS-ratified, basis: section8-groupA, trade_via: "AVAX-USD @ kraken"}
+  - {symbol: DOT-USD.CC, source: eodhd, screening: PASS-ratified, basis: section8-groupA, trade_via: "DOT-USD @ kraken"}
+  - {symbol: ATOM-USD.CC, source: eodhd, screening: PASS-ratified, basis: section8-groupA, trade_via: "ATOM-USD @ kraken"}
+  - {symbol: XLM-USD.CC, source: eodhd, screening: PASS-ratified, basis: section8-groupA, trade_via: "XLM-USD @ kraken"}
+  - {symbol: TRX-USD.CC, source: eodhd, screening: PASS-ratified, basis: ratified-2026-08-30-L1, trade_via: "TRX-USD @ kraken", bars: 3272, from: '2017-09-14'}
+  - {symbol: TON-USD.CC, source: eodhd, screening: PASS-ratified, basis: ratified-2026-08-30-L1, trade_via: "TON-USD @ kraken", bars: 443, from: '2020-10-13', data_warning: "inception predates the chain (Toncoin listed ~2021) — vendor symbol collision suspected; VERIFY the series before any screen, or truncate to launch"}
+  - {symbol: LTC-USD.CC, source: eodhd, screening: PASS-ratified, basis: ratified-2026-08-30-PAYMENT, trade_via: "LTC-USD @ kraken", bars: 5435, from: '2011-10-13'}
+  - {symbol: BCH-USD.CC, source: eodhd, screening: PASS-ratified, basis: ratified-2026-08-30-PAYMENT, trade_via: "BCH-USD @ kraken", bars: 3324, from: '2017-07-24'}
+  - {symbol: NEAR-USD.CC, source: eodhd, screening: PASS-ratified, basis: ratified-2026-08-30-L1, trade_via: "NEAR-USD @ kraken", bars: 2146, from: '2020-10-14'}
+  - {symbol: APT-USD.CC, source: eodhd, screening: PASS-ratified, basis: ratified-2026-08-30-L1, trade_via: "APT-USD @ kraken", bars: 1308, from: '2021-11-20', data_warning: "inception predates the chain (Aptos launched 2022-10) — vendor symbol collision suspected; VERIFY the series before any screen, or truncate to launch"}
+  - {symbol: ETC-USD.CC, source: eodhd, screening: PASS-ratified, basis: ratified-2026-08-30-L1, trade_via: "ETC-USD @ kraken", bars: 3688, from: '2016-07-25'}
+  - {symbol: POL-USD.CC, source: eodhd, screening: PASS-ratified, basis: ratified-2026-08-30-L2, trade_via: "POL-USD @ kraken", bars: 1181, from: '2020-08-07'}
+  - {symbol: KAS-USD.CC, source: eodhd, screening: PASS-ratified, basis: ratified-2026-08-30-L1, trade_via: "KAS-USD @ kraken", bars: 1551, from: '2022-06-01'}
+  - {symbol: ALGO-USD.CC, source: eodhd, screening: PASS-ratified, basis: ratified-2026-08-30-L1, trade_via: "ALGO-USD @ kraken", bars: 2626, from: '2019-06-22'}
+  - {symbol: VET-USD.CC, source: eodhd, screening: PASS-ratified, basis: ratified-2026-08-30-IOT, trade_via: "VET-USD @ kraken", bars: 3295, from: '2017-08-22'}
+  - {symbol: STX-USD.CC, source: eodhd, screening: PASS-ratified, basis: ratified-2026-08-30-L2, trade_via: "STX-USD @ kraken", bars: 1443, from: '2017-08-06'}
+  - {symbol: ARB-USD.CC, source: eodhd, screening: PASS-ratified, basis: ratified-2026-08-30-L2, trade_via: "ARB-USD @ kraken", bars: 4047, from: '2015-05-21', data_warning: "inception predates the chain (Arbitrum launched 2023-03) — vendor symbol collision suspected; VERIFY the series before any screen, or truncate to launch"}
+  - {symbol: OP-USD.CC, source: eodhd, screening: PASS-ratified, basis: ratified-2026-08-30-L2, trade_via: "OP-USD @ kraken", bars: 1551, from: '2022-06-01'}
+  - {symbol: FIL-USD.CC, source: eodhd, screening: PASS-ratified, basis: ratified-2026-08-30-STORAGE, trade_via: "FIL-USD @ kraken", bars: 3182, from: '2017-12-13'}
+  - {symbol: HBAR-USD.CC, source: eodhd, screening: PASS-ratified, basis: ratified-2026-08-30-L1, trade_via: "HBAR-USD @ kraken", bars: 2539, from: '2019-09-17'}
+  - {symbol: TAO-USD.CC, source: eodhd, screening: PASS-ratified, basis: ratified-2026-08-30-COMPUTE, trade_via: "TAO-USD @ kraken", bars: 1274, from: '2023-03-05'}
+  - {symbol: FET-USD.CC, source: eodhd, screening: PASS-ratified, basis: ratified-2026-08-30-COMPUTE, trade_via: "FET-USD @ kraken", bars: 2740, from: '2019-02-28'}
+  - {symbol: SEI-USD.CC, source: eodhd, screening: PASS-ratified, basis: ratified-2026-08-30-L1, trade_via: "SEI-USD @ kraken", bars: 1111, from: '2023-08-15'}
+  - {symbol: TIA-USD.CC, source: eodhd, screening: PASS-ratified, basis: ratified-2026-08-30-L1, trade_via: "TIA-USD @ kraken", bars: 1033, from: '2023-11-01'}
+  - {symbol: THETA-USD.CC, source: eodhd, screening: PASS-ratified, basis: ratified-2026-08-30-L1, trade_via: "NOT LISTED on kraken USD spot — research until a venue route exists", bars: 3147, from: '2018-01-17'}
+  - {symbol: PYTH-USD.CC, source: eodhd, screening: PASS-ratified, basis: ratified-2026-08-30-ORACLE, trade_via: "PYTH-USD @ kraken", bars: 1015, from: '2023-11-20'}
+  - {symbol: AR-USD.CC, source: eodhd, screening: PASS-ratified, basis: ratified-2026-08-30-STORAGE, trade_via: "AR-USD @ kraken", bars: 2285, from: '2020-05-28'}
+  - {symbol: EOS-USD.CC, source: eodhd, screening: PASS-ratified, basis: ratified-2026-08-30-L1, trade_via: "NOT LISTED on kraken USD spot — research until a venue route exists", bars: 3346, from: '2017-07-02'}
+  - {symbol: FLOW-USD.CC, source: eodhd, screening: PASS-ratified, basis: ratified-2026-08-30-L1, trade_via: "FLOW-USD @ kraken", bars: 2041, from: '2021-01-27'}
+  - {symbol: EGLD-USD.CC, source: eodhd, screening: PASS-ratified, basis: ratified-2026-08-30-L1, trade_via: "EGLD-USD @ kraken", bars: 2185, from: '2020-09-05'}
+  - {symbol: XTZ-USD.CC, source: eodhd, screening: PASS-ratified, basis: ratified-2026-08-30-L1, trade_via: "XTZ-USD @ kraken", bars: 3254, from: '2017-10-02'}
+  - {symbol: QNT-USD.CC, source: eodhd, screening: PASS-ratified, basis: ratified-2026-08-30-INTEROP, trade_via: "QNT-USD @ kraken", bars: 2942, from: '2018-08-10'}
+  - {symbol: HNT-USD.CC, source: eodhd, screening: PASS-ratified, basis: ratified-2026-08-30-DEPIN, trade_via: "HNT-USD @ kraken", bars: 2273, from: '2020-06-09'}
+  - {symbol: ENS-USD.CC, source: eodhd, screening: PASS-ratified, basis: ratified-2026-08-30-IDENTITY, trade_via: "ENS-USD @ kraken", bars: 1754, from: '2021-11-10'}
+  - {symbol: IOTA-USD.CC, source: eodhd, screening: PASS-ratified, basis: ratified-2026-08-30-IOT, trade_via: "NOT LISTED on kraken USD spot — research until a venue route exists", bars: 3365, from: '2017-06-13'}
+  - {symbol: MINA-USD.CC, source: eodhd, screening: PASS-ratified, basis: ratified-2026-08-30-L1, trade_via: "MINA-USD @ kraken", bars: 1916, from: '2021-06-01'}
+  - {symbol: XDC-USD.CC, source: eodhd, screening: PASS-ratified, basis: ratified-2026-08-30-L1, trade_via: "XDC-USD @ kraken", bars: 3060, from: '2018-04-14'}
+  - {symbol: DASH-USD.CC, source: eodhd, screening: PASS-ratified, basis: ratified-2026-08-30-PAYMENT, trade_via: "DASH-USD @ kraken", bars: 4579, from: '2014-02-15'}
+  - {symbol: CFX-USD.CC, source: eodhd, screening: PASS-ratified, basis: ratified-2026-08-30-L1, trade_via: "CFX-USD @ kraken", bars: 2118, from: '2020-11-11'}
+  - {symbol: AKT-USD.CC, source: eodhd, screening: PASS-ratified, basis: ratified-2026-08-30-COMPUTE, trade_via: "AKT-USD @ kraken", bars: 2140, from: '2020-10-20'}
+  - {symbol: CKB-USD.CC, source: eodhd, screening: PASS-ratified, basis: ratified-2026-08-30-L1, trade_via: "NOT LISTED on kraken USD spot — research until a venue route exists", bars: 2475, from: '2019-11-20'}
+  - {symbol: ASTR-USD.CC, source: eodhd, screening: PASS-ratified, basis: ratified-2026-08-30-L1, trade_via: "ASTR-USD @ kraken", bars: 1686, from: '2022-01-18'}
+  - {symbol: GLMR-USD.CC, source: eodhd, screening: PASS-ratified, basis: ratified-2026-08-30-L1, trade_via: "GLMR-USD @ kraken", bars: 1692, from: '2022-01-11'}
+  - {symbol: CELO-USD.CC, source: eodhd, screening: PASS-ratified, basis: ratified-2026-08-30-L1, trade_via: "CELO-USD @ kraken", bars: 2290, from: '2020-05-23'}
 
 equities_screened:            # issuer-certified Sharia funds — tradeable as themselves
   - {symbol: SPUS.US, source: eodhd, screening: PASS-certified, note: "S&P 500 Sharia (Raqaba board)"}
@@ -63,47 +107,3 @@ forex:                        # SPOT pairs; permissibility is conditional on the
   - {symbol: USDJPY.FOREX, source: eodhd, screening: CONDITIONAL-spot-form}
   - {symbol: AUDUSD.FOREX, source: eodhd, screening: CONDITIONAL-spot-form}
   - {symbol: USDCHF.FOREX, source: eodhd, screening: CONDITIONAL-spot-form}
-
-crypto_extension:   # AAOIFI-style category screen v1 (operator-directed 2026-08-30, addendum 133);
-                    # grade-B practitioner framework — token FUNCTION, not balance sheets;
-                    # §8's Group A stays the ratified core, Group B stays research-only
-  - {symbol: TRX-USD.CC, source: eodhd, screening: PASS-category-v1-L1, trade_via: "TRX-USD @ kraken", bars: 3272, from: '2017-09-14'}
-  - {symbol: TON-USD.CC, source: eodhd, data_warning: "inception predates the chain (Toncoin listed ~2021) — vendor symbol collision suspected; VERIFY the series before any screen, or truncate to launch", screening: PASS-category-v1-L1, trade_via: "TON-USD @ kraken", bars: 443, from: '2020-10-13'}
-  - {symbol: LTC-USD.CC, source: eodhd, screening: PASS-category-v1-PAYMENT, trade_via: "LTC-USD @ kraken", bars: 5435, from: '2011-10-13'}
-  - {symbol: BCH-USD.CC, source: eodhd, screening: PASS-category-v1-PAYMENT, trade_via: "BCH-USD @ kraken", bars: 3324, from: '2017-07-24'}
-  - {symbol: NEAR-USD.CC, source: eodhd, screening: PASS-category-v1-L1, trade_via: "NEAR-USD @ kraken", bars: 2146, from: '2020-10-14'}
-  - {symbol: APT-USD.CC, source: eodhd, data_warning: "inception predates the chain (Aptos launched 2022-10) — vendor symbol collision suspected; VERIFY the series before any screen, or truncate to launch", screening: PASS-category-v1-L1, trade_via: "APT-USD @ kraken", bars: 1308, from: '2021-11-20'}
-  - {symbol: ETC-USD.CC, source: eodhd, screening: PASS-category-v1-L1, trade_via: "ETC-USD @ kraken", bars: 3688, from: '2016-07-25'}
-  - {symbol: POL-USD.CC, source: eodhd, screening: PASS-category-v1-L2, trade_via: "POL-USD @ kraken", bars: 1181, from: '2020-08-07'}
-  - {symbol: KAS-USD.CC, source: eodhd, screening: PASS-category-v1-L1, trade_via: "KAS-USD @ kraken", bars: 1551, from: '2022-06-01'}
-  - {symbol: ALGO-USD.CC, source: eodhd, screening: PASS-category-v1-L1, trade_via: "ALGO-USD @ kraken", bars: 2626, from: '2019-06-22'}
-  - {symbol: VET-USD.CC, source: eodhd, screening: PASS-category-v1-IOT, trade_via: "VET-USD @ kraken", bars: 3295, from: '2017-08-22'}
-  - {symbol: STX-USD.CC, source: eodhd, screening: PASS-category-v1-L2, trade_via: "STX-USD @ kraken", bars: 1443, from: '2017-08-06'}
-  - {symbol: ARB-USD.CC, source: eodhd, data_warning: "inception predates the chain (Arbitrum launched 2023-03) — vendor symbol collision suspected; VERIFY the series before any screen, or truncate to launch", screening: PASS-category-v1-L2, trade_via: "ARB-USD @ kraken", bars: 4047, from: '2015-05-21'}
-  - {symbol: OP-USD.CC, source: eodhd, screening: PASS-category-v1-L2, trade_via: "OP-USD @ kraken", bars: 1551, from: '2022-06-01'}
-  - {symbol: FIL-USD.CC, source: eodhd, screening: PASS-category-v1-STORAGE, trade_via: "FIL-USD @ kraken", bars: 3182, from: '2017-12-13'}
-  - {symbol: HBAR-USD.CC, source: eodhd, screening: PASS-category-v1-L1, trade_via: "HBAR-USD @ kraken", bars: 2539, from: '2019-09-17'}
-  - {symbol: TAO-USD.CC, source: eodhd, screening: PASS-category-v1-COMPUTE, trade_via: "TAO-USD @ kraken", bars: 1274, from: '2023-03-05'}
-  - {symbol: FET-USD.CC, source: eodhd, screening: PASS-category-v1-COMPUTE, trade_via: "FET-USD @ kraken", bars: 2740, from: '2019-02-28'}
-  - {symbol: SEI-USD.CC, source: eodhd, screening: PASS-category-v1-L1, trade_via: "SEI-USD @ kraken", bars: 1111, from: '2023-08-15'}
-  - {symbol: TIA-USD.CC, source: eodhd, screening: PASS-category-v1-L1, trade_via: "TIA-USD @ kraken", bars: 1033, from: '2023-11-01'}
-  - {symbol: THETA-USD.CC, source: eodhd, screening: PASS-category-v1-L1, trade_via: "NOT LISTED on kraken USD spot — research until a venue route exists", bars: 3147, from: '2018-01-17'}
-  - {symbol: PYTH-USD.CC, source: eodhd, screening: PASS-category-v1-ORACLE, trade_via: "PYTH-USD @ kraken", bars: 1015, from: '2023-11-20'}
-  - {symbol: AR-USD.CC, source: eodhd, screening: PASS-category-v1-STORAGE, trade_via: "AR-USD @ kraken", bars: 2285, from: '2020-05-28'}
-  - {symbol: EOS-USD.CC, source: eodhd, screening: PASS-category-v1-L1, trade_via: "NOT LISTED on kraken USD spot — research until a venue route exists", bars: 3346, from: '2017-07-02'}
-  - {symbol: FLOW-USD.CC, source: eodhd, screening: PASS-category-v1-L1, trade_via: "FLOW-USD @ kraken", bars: 2041, from: '2021-01-27'}
-  - {symbol: EGLD-USD.CC, source: eodhd, screening: PASS-category-v1-L1, trade_via: "EGLD-USD @ kraken", bars: 2185, from: '2020-09-05'}
-  - {symbol: XTZ-USD.CC, source: eodhd, screening: PASS-category-v1-L1, trade_via: "XTZ-USD @ kraken", bars: 3254, from: '2017-10-02'}
-  - {symbol: QNT-USD.CC, source: eodhd, screening: PASS-category-v1-INTEROP, trade_via: "QNT-USD @ kraken", bars: 2942, from: '2018-08-10'}
-  - {symbol: HNT-USD.CC, source: eodhd, screening: PASS-category-v1-DEPIN, trade_via: "HNT-USD @ kraken", bars: 2273, from: '2020-06-09'}
-  - {symbol: ENS-USD.CC, source: eodhd, screening: PASS-category-v1-IDENTITY, trade_via: "ENS-USD @ kraken", bars: 1754, from: '2021-11-10'}
-  - {symbol: IOTA-USD.CC, source: eodhd, screening: PASS-category-v1-IOT, trade_via: "NOT LISTED on kraken USD spot — research until a venue route exists", bars: 3365, from: '2017-06-13'}
-  - {symbol: MINA-USD.CC, source: eodhd, screening: PASS-category-v1-L1, trade_via: "MINA-USD @ kraken", bars: 1916, from: '2021-06-01'}
-  - {symbol: XDC-USD.CC, source: eodhd, screening: PASS-category-v1-L1, trade_via: "XDC-USD @ kraken", bars: 3060, from: '2018-04-14'}
-  - {symbol: DASH-USD.CC, source: eodhd, screening: PASS-category-v1-PAYMENT, trade_via: "DASH-USD @ kraken", bars: 4579, from: '2014-02-15'}
-  - {symbol: CFX-USD.CC, source: eodhd, screening: PASS-category-v1-L1, trade_via: "CFX-USD @ kraken", bars: 2118, from: '2020-11-11'}
-  - {symbol: AKT-USD.CC, source: eodhd, screening: PASS-category-v1-COMPUTE, trade_via: "AKT-USD @ kraken", bars: 2140, from: '2020-10-20'}
-  - {symbol: CKB-USD.CC, source: eodhd, screening: PASS-category-v1-L1, trade_via: "NOT LISTED on kraken USD spot — research until a venue route exists", bars: 2475, from: '2019-11-20'}
-  - {symbol: ASTR-USD.CC, source: eodhd, screening: PASS-category-v1-L1, trade_via: "ASTR-USD @ kraken", bars: 1686, from: '2022-01-18'}
-  - {symbol: GLMR-USD.CC, source: eodhd, screening: PASS-category-v1-L1, trade_via: "GLMR-USD @ kraken", bars: 1692, from: '2022-01-11'}
-  - {symbol: CELO-USD.CC, source: eodhd, screening: PASS-category-v1-L1, trade_via: "CELO-USD @ kraken", bars: 2290, from: '2020-05-23'}

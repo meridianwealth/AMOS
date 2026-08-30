@@ -23834,3 +23834,36 @@ truncate to launch before any screen runs, or the loop would test the
 wrong instrument — the 74-collapse's lesson applied to a data feed.
 
 Status: **M14 BLOCKED, unchanged.**
+
+---
+
+## Addendum 134 — RATIFICATION: all fifty crypto assets, one group, one standing
+
+**Date:** 2026-08-30
+**Ruled by Hussain, in session:** *"ratify all 50 and put them together
+to remove any bias against each group."* This dated entry is the record
+of ratification (per the standing Sharia-status rule: the ledger, never
+a vault note).
+
+### What changed
+
+* `compliance/crypto_screening.py` gains
+  `RATIFIED_EXTENSION_2026_08_30` — the forty assets of addendum 133 —
+  and `group_of` resolves them "A" with the SAME standing as §8's row.
+  A separate tuple, deliberately: `GROUP_A_SPOT_ROUTE` is a verbatim
+  mirror of the Approval Pack §8 table and stays diffable against that
+  document; the forty carry today's ratification as their own primary
+  source. Same treatment, honest provenance — provenance is citation,
+  not preference, and erasing it would break R1, not remove bias.
+* `config/instrument_universe.yaml`: the two crypto sections merged
+  into ONE fifty-row group, uniform `screening: PASS-ratified`, per-row
+  `basis` retained (section8-groupA / ratified-2026-08-30-<category>),
+  venue notes and the three data warnings (TON/APT/ARB symbol
+  collisions) carried unchanged.
+* The pinning test extended: §8's mirror asserted unchanged, the
+  extension asserted disjoint from both §8 groups, forty strong.
+* **Group B untouched:** ICP, SUI, RENDER, DOGE remain research-only.
+
+**Suite:** 3,466 collected, 3,459 passed, 0 failed, 7 skipped.
+
+Status: **M14 BLOCKED, unchanged.**

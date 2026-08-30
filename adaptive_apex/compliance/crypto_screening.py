@@ -80,6 +80,28 @@ GROUP_A_SPOT_ROUTE = ("BTC", "ETH", "XRP", "SOL", "ADA",
 #: determination." R1 — BASIS: **primary source cited**, as above.
 GROUP_B_RESEARCH_ONLY = ("ICP", "SUI", "RENDER", "DOGE")
 
+#: The 2026-08-30 ratified extension — forty further spot-route assets.
+#:
+#: R1 — BASIS: **primary source cited** — the operator's ratification of
+#: 2026-08-30 ("ratify all 50"), recorded as MILESTONE_LEDGER.md addendum
+#: 134, over the category-screen verdicts of addendum 133
+#: (`crypto_category_screen.py`, grade-B practitioner framework, each
+#: verdict in the screening register with its basis).
+#:
+#: **A SEPARATE TUPLE, DELIBERATELY, WITH EQUAL STANDING.** `GROUP_A_SPOT_
+#: ROUTE` above is a VERBATIM mirror of the Approval Pack §8 table and
+#: must stay diffable against that document; these forty have a different
+#: primary source — today's ratification — so they carry their own
+#: constant and citation. `group_of` treats both as "A": same treatment,
+#: honest provenance. Group B is untouched: ICP/SUI/RENDER/DOGE remain
+#: research-only and are not in this tuple.
+RATIFIED_EXTENSION_2026_08_30 = (
+    "TRX", "TON", "LTC", "BCH", "NEAR", "APT", "ETC", "POL", "KAS",
+    "ALGO", "VET", "STX", "ARB", "OP", "FIL", "HBAR", "TAO", "FET",
+    "SEI", "TIA", "THETA", "PYTH", "AR", "EOS", "FLOW", "EGLD", "XTZ",
+    "QNT", "HNT", "ENS", "IOTA", "MINA", "XDC", "DASH", "CFX", "AKT",
+    "CKB", "ASTR", "GLMR", "CELO")
+
 #: §8 table, rows 3 and 4 — what spot approval does NOT reach.
 #: R1 — BASIS: **primary source cited**, as above.
 NOT_COVERED_BY_SPOT = ("staking", "delegation", "lending", "Earn")
@@ -151,17 +173,24 @@ def normalise(venue_code: str) -> str:
 
 
 def group_of(asset: str) -> str:
-    """"A", "B", or raise. No default branch."""
+    """"A", "B", or raise. No default branch.
+
+    The 2026-08-30 ratified extension resolves "A" with the same standing
+    as §8's own row — same treatment, different primary source, each
+    tuple carrying its own citation.
+    """
     name = normalise(asset)
-    if name in GROUP_A_SPOT_ROUTE:
+    if name in GROUP_A_SPOT_ROUTE or name in RATIFIED_EXTENSION_2026_08_30:
         return "A"
     if name in GROUP_B_RESEARCH_ONLY:
         return "B"
     raise AssetNotCoveredBySection8(
-        f"{asset!r} (normalised {name!r}) appears in neither §8 asset group. "
-        f"§8 names {len(GROUP_A_SPOT_ROUTE)} spot-route assets and "
-        f"{len(GROUP_B_RESEARCH_ONLY)} research-only assets; anything else has "
-        "no interim treatment and must not be screened until one is ruled."
+        f"{asset!r} (normalised {name!r}) appears in neither §8 asset group "
+        "nor the 2026-08-30 ratified extension. "
+        f"{len(GROUP_A_SPOT_ROUTE) + len(RATIFIED_EXTENSION_2026_08_30)} "
+        f"spot-route assets and {len(GROUP_B_RESEARCH_ONLY)} research-only "
+        "assets are named; anything else has no interim treatment and must "
+        "not be screened until one is ruled."
     )
 
 
