@@ -23780,3 +23780,57 @@ test" outranks tidiness; they are no longer any loop path's data source.
 `artifacts/` untouched (append-only standing rule).
 
 Status: **M14 BLOCKED, unchanged.**
+
+---
+
+## Addendum 133 — the crypto universe screened to fifty, by category, with the standard named honestly
+
+**Date:** 2026-08-30
+**Suite:** 3,466 collected, 3,459 passed, 0 failed, 7 skipped.
+**Operator-directed:** screen coins by AAOIFI and register the top 50
+Sharia-screened coins to the tradeable universe.
+
+### The standard, stated before the screen (R1)
+
+AAOIFI has issued no token standard (No. 57 is gold). What was built is
+the practitioner Sharia-board framework — screening by TOKEN FUNCTION,
+because tokens have no balance sheets for equity ratio screens — grade B
+and labelled so on every verdict
+(`compliance/crypto_category_screen.py`). PASS: payment, L1/L2,
+interop, oracle, storage, compute, indexing, identity, IoT, gaming
+INFRASTRUCTURE, DePIN. FAIL: interest-lending, CDP, derivatives
+platforms, exchange tokens, memecoins (gharar). NEEDS_LOOKTHROUGH:
+spot-AMM DEX tokens, privacy coins, liquid-staking derivatives,
+stablecoins — recorded open, decided by neither default.
+
+**§8 stayed sovereign:** Group A's ten are the ratified core, not
+re-screened; Group B's four are research-only by ruling and were NOT
+promoted — ICP/SUI/RENDER's category verdicts are recorded on their
+rows, the ruling governs.
+
+### The run (`scripts/screen_crypto_universe.py`)
+
+70 candidates screened → **44 category-pass, 15 FAIL to the rejected
+bucket** (BNB/CRO/OKB, AAVE/COMP/CRV, MKR, INJ/GMX/DYDX,
+SHIB/PEPE/WIF/BONK/FLOKI), **9 lookthrough** (UNI/JUP/SUSHI/CAKE,
+XMR/ZEC, LDO, USDT/USDC). Every passing coin probed for vendor data (a
+fetch is free) and checked against Kraken's public AssetPairs (661 USD
+spot pairs; read-only, no order path). Two candidates had no vendor
+series (IMX, GRT) — excluded with the reason, next-ranked filled in.
+
+**The tradeable crypto universe: 10 ratified core + 40 extension = 50**,
+written to `config/instrument_universe.yaml` under `crypto_extension`,
+each row carrying its screening basis, bar count, inception and venue
+status (36/40 Kraken-listed; THETA/EOS/IOTA/CKB marked no-venue,
+research until a route exists).
+
+### The data-integrity catch, made before anything screens on it
+
+Three fetched series claim inceptions that PREDATE their chains — ARB
+"from 2015" (Arbitrum launched 2023), APT "from 2021" (Aptos 2022-10),
+TON "from 2020" — vendor composite symbol collisions with older tokens
+of the same ticker. Each row now carries a `data_warning`: VERIFY or
+truncate to launch before any screen runs, or the loop would test the
+wrong instrument — the 74-collapse's lesson applied to a data feed.
+
+Status: **M14 BLOCKED, unchanged.**
