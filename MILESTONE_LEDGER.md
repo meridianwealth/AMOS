@@ -24412,3 +24412,42 @@ Next: P5 — the deployment scheduler, measurement-lane per fix 1,
 hysteresis inactive per fix 2.
 
 Status: **M14 BLOCKED, unchanged.**
+
+---
+
+## Addendum 148 — tester P5 COMPLETE: the deployment scheduler, measurement-lane, hysteresis inactive
+
+**Date:** 2026-08-30
+**Suite:** 3,527 collected, 3,520 passed, 0 failed, 7 skipped — the
+delta is the 9 scheduler tests.
+
+`testing/scheduler.py` + `config/slot_envelope.yaml`, built to the two
+ratified P5 fixes:
+
+* **Fix 1 structural:** `allocate` runs only on a NAMED measured
+  trigger (t2_gate_met · slot_freed · eligibility_change · pin ·
+  park) — "envelope_change" as a trigger is refused with the
+  research-lane reason; envelope, weights and thresholds arrive as
+  FILE VERSIONS recorded on every batch row. Every run writes the FULL
+  candidate table, winners and losers, to the telemetry store — the
+  hysteresis holds land in their own field for the margin's future
+  calibration, the counterfactual named.
+* **Fix 2 structural:** hysteresis is INACTIVE — a challenger meeting
+  a full class triggers NO contest (pinned: incumbents absolutely
+  protected at any challenger score); slots fill only when VACANT.
+* **T-R16's score** E×W×D÷F with **D recomputed after every fill** —
+  pinned by the clone test: once B fills, a near-duplicate of B scores
+  near zero and loses the second slot to the previously-worse
+  diversifier. The worked example reproduces exactly (0.216 beats
+  0.108). A non-positive footprint is refused.
+* **T-R18:** pins beat any score and parks remove incumbents — both
+  REQUIRE a one-line reason; the envelope is Hussain's logged input,
+  shipped at ZERO slots everywhere (`envelope-v0-zero`) — the
+  conservative default that allocates nothing until ruled, while
+  T-R15 keeps every passed strategy earning at T0+T1 (pinned: zero
+  envelope → everyone in the remainder, nobody stops).
+
+P5's DoD met in full under the fixes. Next: P6 — the live order path,
+built and gated behind the authority, with the dossier deliverable.
+
+Status: **M14 BLOCKED, unchanged.**

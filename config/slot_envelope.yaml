@@ -1,0 +1,19 @@
+# The live-slot envelope — HUSSAIN'S LOGGED INPUT (T-R18), never a
+# scheduler decision. Slot counts per Sharia-approved class; changing
+# them is a RESEARCH-LANE act (batch/phase boundaries only, P5 fix 1).
+#
+# ZERO EVERYWHERE UNTIL RULED: an empty envelope is the conservative
+# default — no live capital allocates until the operator writes counts,
+# and nothing can fill before the Sharia authority signs (R-CL-21)
+# regardless. Every passed strategy still runs T0+T1+twin (T-R15).
+#
+# The example configuration from the spec ("futures 40-50 / spot 30-40")
+# is one shape, not the schema: any permissible class can be a line.
+
+version: envelope-v0-zero
+classes:
+  spot_equity:   {slots: 0}
+  spot_crypto:   {slots: 0}
+  physical_metal: {slots: 0}
+  sukuk_fund:    {slots: 0}
+  screened_fund: {slots: 0}

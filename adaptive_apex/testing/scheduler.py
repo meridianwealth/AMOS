@@ -1,0 +1,198 @@
+"""The deployment scheduler — live slots by evidence, existence for free.
+
+**THE TWO LANES (correction 1 + P5 fix 1, ratified 2026-08-30):** the
+six-step allocation below IS the measurement lane — it runs ANY DAY a
+measured trigger occurs (a strategy newly meets the T2 gate, an alarm
+frees a slot, an eligibility fact changes, a pin arrives), and every
+run writes the FULL candidate table — winners and losers — to the
+telemetry store. Only research-lane changes wait for boundaries:
+envelope and slot counts, slot-score weights, the hysteresis margin,
+exchange-rate and threshold rulings. Those arrive as FILE VERSIONS this
+module reads and records, never as arguments a run can vary.
+
+**HYSTERESIS IS INACTIVE (P5 fix 2):** until T2 measures the cost of
+churn, incumbents are ABSOLUTELY protected — no replacement contest
+occurs at all; a challenger meets a full class and is recorded
+"no vacancy" in the table. Slots fill only when VACANT: a freed slot,
+an unfilled envelope line, or a pin. "Refused-if-blank" binds from the
+first real replacement contest onward, once a measured churn cost
+exists to set the margin from.
+
+**THE SLOT SCORE (T-R16):** E × W × D ÷ F — running-score edge (forward
+evidence, NEVER recent P&L) × current regime weight (edge map,
+filtered) × marginal diversification (1 − downside-ρ to the CURRENTLY
+LIVE book, recomputed after every fill because each filled slot changes
+what diversifies) ÷ capital-plus-margin footprint. Each factor is an
+already-ruled object; the composite adds no estimator, only a product.
+The worked example is the allocator's personality: 0.3 × 0.8 × 0.9 ÷ 1
+= 0.216 beats 0.4 × 0.9 × 0.3 ÷ 1 = 0.108 — the book buys bets it does
+not already have.
+
+**THE ENVELOPE IS HUSSAIN'S** (`config/slot_envelope.yaml`, T-R18):
+zero everywhere until ruled, which allocates nothing while every passed
+strategy keeps earning at T0+T1 (T-R15 — nobody stops running).
+
+DETERMINISM: pure; the trigger and date are threaded; identical inputs
+produce identical allocations and identical tables.
+"""
+
+from __future__ import annotations
+
+from dataclasses import dataclass, field
+from typing import Mapping, Optional, Sequence
+
+from adaptive_apex.testing.telemetry_store import write_batch
+
+MEASUREMENT_TRIGGERS = ("t2_gate_met", "slot_freed",
+                        "eligibility_change", "pin", "park")
+
+
+class SchedulerMisuse(Exception):
+    pass
+
+
+@dataclass(frozen=True)
+class Candidate:
+    strategy_id: str
+    slot_class: str
+    edge: float                  # E: running-score edge, forward only
+    regime_weight: float         # W: edge map, filtered
+    downside_rho: float          # to the CURRENT live book
+    footprint: float             # F: capital + margin
+    eligible: bool = True
+    ineligibility: str = ""
+
+    def score(self, rho_now: Optional[float] = None) -> float:
+        rho = self.downside_rho if rho_now is None else rho_now
+        d = 1.0 - max(0.0, min(1.0, rho))
+        if self.footprint <= 0:
+            raise SchedulerMisuse(
+                f"{self.strategy_id}: a non-positive footprint makes the "
+                "opportunity-cost denominator meaningless")
+        return self.edge * self.regime_weight * d / self.footprint
+
+
+@dataclass(frozen=True)
+class Allocation:
+    filled: tuple                # (strategy_id, slot_class, score, why)
+    remainder: tuple             # stays at T1, earning
+    table: tuple                 # the full candidate table, all rows
+
+
+def allocate(telemetry_path, *, trigger: str, decided_on: str,
+             envelope: Mapping, envelope_version: str,
+             candidates: Sequence[Candidate],
+             incumbents: Mapping,          # slot_class -> [strategy_id]
+             pins: Sequence[Mapping] = (),
+             parks: Sequence[Mapping] = (),
+             rho_after_fill=None,
+             thresholds_version: str = "thresholds-v0") -> Allocation:
+    """The six-step procedure, measurement-lane. Every run writes the
+    full table; `rho_after_fill(candidate, filled_ids)` lets the caller
+    recompute D as the book grows (defaults to the candidate's own rho).
+    """
+    if trigger not in MEASUREMENT_TRIGGERS:
+        raise SchedulerMisuse(
+            f"trigger {trigger!r} is not a measured event "
+            f"{MEASUREMENT_TRIGGERS}. Envelope, weight, hysteresis and "
+            "threshold CHANGES are research-lane file versions, not "
+            "run triggers (P5 fix 1).")
+    for p in list(pins) + list(parks):
+        if not str(p.get("reason", "")).strip():
+            raise SchedulerMisuse(
+                "a pin or park without a one-line reason is an input "
+                "nobody can audit (T-R18)")
+
+    filled, table = [], []
+    live = {cls: list(ids) for cls, ids in incumbents.items()}
+    parked_ids = {p["strategy_id"] for p in parks}
+
+    # 1 — pins first; parked incumbents leave (both logged in the table)
+    for p in pins:
+        cls = p["slot_class"]
+        live.setdefault(cls, []).append(p["strategy_id"])
+        filled.append((p["strategy_id"], cls, None,
+                       f"PIN: {p['reason']}"))
+        table.append({"strategy_id": p["strategy_id"], "slot_class": cls,
+                      "outcome": "pinned", "reason": p["reason"]})
+    for cls in live:
+        for sid in list(live[cls]):
+            if sid in parked_ids:
+                live[cls].remove(sid)
+                table.append({"strategy_id": sid, "slot_class": cls,
+                              "outcome": "parked",
+                              "reason": next(p["reason"] for p in parks
+                                             if p["strategy_id"] == sid)})
+
+    # 2/3/4 — eligibility, score, fill by class into VACANT slots only
+    by_class: dict = {}
+    for c in candidates:
+        by_class.setdefault(c.slot_class, []).append(c)
+    for cls, cands in by_class.items():
+        cap = int(envelope.get(cls, {}).get("slots", 0))
+        occupied = len(live.get(cls, []))
+        vacancies = max(0, cap - occupied)
+        scored = []
+        for c in cands:
+            if not c.eligible:
+                table.append({"strategy_id": c.strategy_id,
+                              "slot_class": cls, "outcome": "ineligible",
+                              "reason": c.ineligibility or "unspecified"})
+                continue
+            scored.append(c)
+        # greedy fill with D recomputed after each addition
+        chosen_ids: list = []
+        while vacancies > 0 and scored:
+            best, best_score = None, None
+            for c in scored:
+                rho = (rho_after_fill(c, tuple(chosen_ids))
+                       if rho_after_fill else None)
+                s = c.score(rho)
+                if best_score is None or s > best_score:
+                    best, best_score = c, s
+            scored.remove(best)
+            chosen_ids.append(best.strategy_id)
+            live.setdefault(cls, []).append(best.strategy_id)
+            filled.append((best.strategy_id, cls, round(best_score, 6),
+                           "vacant slot, top score"))
+            table.append({"strategy_id": best.strategy_id,
+                          "slot_class": cls, "outcome": "filled",
+                          "score": round(best_score, 6)})
+            vacancies -= 1
+        # 5 — hysteresis INACTIVE (fix 2): full class = no contest
+        for c in scored:
+            rho = (rho_after_fill(c, tuple(chosen_ids))
+                   if rho_after_fill else None)
+            s = c.score(rho)
+            why = ("no vacancy; hysteresis inactive until T2 measures "
+                   "churn cost (P5 fix 2) — incumbents absolutely "
+                   "protected, no replacement contest occurs"
+                   if cap and occupied else
+                   f"class cap {cap}, occupied {occupied}: no vacancy")
+            table.append({"strategy_id": c.strategy_id,
+                          "slot_class": cls, "outcome": "remainder_T1",
+                          "score": round(s, 6), "reason": why})
+
+    remainder = tuple(r["strategy_id"] for r in table
+                      if r["outcome"] in ("remainder_T1", "ineligible"))
+
+    # 6 — the full table, winners and losers, on EVERY run (fix 1)
+    write_batch(telemetry_path,
+                batch_id=f"ALLOC-{decided_on}-{trigger}",
+                decided_on=decided_on, candidate_table=table or
+                [{"outcome": "empty-run", "trigger": trigger}],
+                pins=list(pins), parks=list(parks),
+                counterfactual_allocation=(
+                    "hysteresis inactive: with contests enabled the "
+                    "top remainder scores would have challenged the "
+                    "incumbents — recorded for the margin's future "
+                    "calibration"),
+                hysteresis_holds=[r for r in table
+                                  if r["outcome"] == "remainder_T1"
+                                  and "no vacancy; hysteresis" in
+                                  str(r.get("reason", ""))],
+                near_miss_dials=[], channel_silence=[],
+                envelope_version=envelope_version,
+                thresholds_version=thresholds_version)
+    return Allocation(filled=tuple(filled), remainder=remainder,
+                      table=tuple(table))
