@@ -659,9 +659,12 @@ def main() -> None:
                         f"({family} on {sym}) — recorded, continuing ***")
             done.add(f"{sym}|*")
 
-    log(f"\nsweep complete: {cells_run} cells run this pass, no further "
-        "pass found")
-    sys.exit(2)
+    if not args.continuous:
+        log(f"\nsweep complete: {cells_run} cells run this pass, no "
+            "further pass found")
+        sys.exit(2)
+    log(f"\nsweep pass complete: {cells_run} cells run; sleeping, then "
+        "sweeping again on whatever new data days have arrived")
 
 
 if __name__ == "__main__":
