@@ -24145,3 +24145,35 @@ restart. The daemon stays down until then; the tester (P1 underway)
 takes the two passes through verified intake.
 
 Status: **M14 BLOCKED, unchanged.**
+
+---
+
+## Addendum 141 — DEFECT, caught and repaired: the continuous daemon re-asked settled questions on unchanged data
+
+**Date:** 2026-08-30
+The continuous mode's first pass re-keyed cells by data date without
+crediting the first sweep's undated legacy cells — so on a WEEKEND, with
+no new bars anywhere, it began re-running the entire universe against
+byte-identical data. **The monitor caught it on the first duplicated
+verdicts:** S-BG-0835/0836 reproduced S-BG-0238/0239's numbers to twelve
+decimals (kc1 54.961061203786954), which is the signature of the same
+question re-asked — the exact failure the screening register's
+never-ask-twice rule exists to prevent.
+
+**Repair (before the second pass):** the daemon was stopped mid-pass; a
+cell now runs only when its data date is STRICTLY past every date
+already asked for that (instrument, effect); legacy undated cells are
+SEEDED at their current data date on first sight, marked
+"credited, not re-asked". Relaunched.
+
+**What stays on the record:** the duplicated pass's trials (screens,
+spawns S-BG-0604 onward, pilots, two duplicate pass rows) remain in the
+append-only pool — they are looks the machine really took, and excising
+them would be the silent-rewrite defect. Their effect is conservative:
+the pool's deflation hurdle rises. The two duplicate pass rows are NOT
+new strategies: same spec, same data, same verdict — the tester's
+intake, which hashes the frozen spawn record, will admit the spec once.
+
+Status: **M14 BLOCKED, unchanged.** Daemon running (re-ask guard in
+force); it now sleeps through unchanged data and wakes to genuinely new
+bars only.

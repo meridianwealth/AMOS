@@ -466,8 +466,31 @@ def main() -> None:
             data_date = series[-1][0]
             cell_run_on = data_date if args.continuous else run_on
             for eff_name, family in EFFECTS:
-                cell = (f"{sym}|{eff_name}|{data_date}"
-                        if args.continuous else f"{sym}|{eff_name}")
+                base = f"{sym}|{eff_name}"
+                cell = (f"{base}|{data_date}" if args.continuous
+                        else base)
+                if args.continuous:
+                    # A cell re-runs ONLY when its data has genuinely
+                    # advanced past every date already asked — including
+                    # the first sweep's undated legacy cells, which are
+                    # SEEDED at the current data date on first sight
+                    # rather than re-asked. Same data = same question =
+                    # the register rule: never search the same
+                    # instrument over and over. (Defect caught by the
+                    # monitor 2026-08-30: a weekend pass duplicated the
+                    # AMD verdicts to twelve decimals; addendum 141.)
+                    prior = [d for d in done
+                             if d == base or d.startswith(base + "|")]
+                    dated = sorted(d.rsplit("|", 1)[1] for d in prior
+                                   if "|" in d[len(base):] and
+                                   d != base)
+                    if base in done and not dated:
+                        mark(cell, "seeded: legacy cell credited at "
+                                   "this data date, not re-asked")
+                        done.add(cell)
+                        continue
+                    if dated and dated[-1] >= data_date:
+                        continue
                 if cell in done:
                     continue
                 cells_run += 1

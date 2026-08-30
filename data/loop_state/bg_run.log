@@ -375,3 +375,216 @@ C:\Users\info\AppData\Local\Python\pythoncore-3.14-64\Lib\site-packages\sklearn\
   [WIT.US|seasonality] pilot survivor S-BG-0600 — judging
 
 sweep complete: 547 cells run this pass, no further pass found
+  [BTC-USD.CC|seasonality] pilot survivor S-BG-0604 — judging
+  [SPY.US|value] pilot survivor S-BG-0611 — judging
+  [SPY.US|seasonality] pilot survivor S-BG-0612 — judging
+  [SPY.US|faber_sma] pilot survivor S-BG-0616 — judging
+  [XAUUSD.FOREX|value] pilot survivor S-BG-0619 — judging
+  [XAUUSD.FOREX|seasonality] pilot survivor S-BG-0621 — judging
+  [USO.US|trend] pilot survivor S-BG-0627 — judging
+  [USO.US|seasonality] pilot survivor S-BG-0629 — judging
+  [USO.US|breakout] pilot survivor S-BG-0631 — judging
+  [USO.US|faber_sma] pilot survivor S-BG-0632 — judging
+  [EURUSD.FOREX|trend] pilot survivor S-BG-0634 — judging
+  [EURUSD.FOREX|value] pilot survivor S-BG-0635 — judging
+C:\Users\info\AppData\Local\Python\pythoncore-3.14-64\Lib\site-packages\sklearn\base.py:1336: ConvergenceWarning: Number of distinct clusters (1) found smaller than n_clusters (2). Possibly due to duplicate points in X.
+  return fit_method(estimator, *args, **kwargs)
+C:\Users\info\AppData\Local\Python\pythoncore-3.14-64\Lib\site-packages\sklearn\base.py:1336: ConvergenceWarning: Number of distinct clusters (1) found smaller than n_clusters (3). Possibly due to duplicate points in X.
+  return fit_method(estimator, *args, **kwargs)
+C:\Users\info\AppData\Local\Python\pythoncore-3.14-64\Lib\site-packages\sklearn\base.py:1336: ConvergenceWarning: Number of distinct clusters (1) found smaller than n_clusters (4). Possibly due to duplicate points in X.
+  return fit_method(estimator, *args, **kwargs)
+C:\Users\info\AppData\Local\Python\pythoncore-3.14-64\Lib\site-packages\sklearn\base.py:1336: ConvergenceWarning: Number of distinct clusters (1) found smaller than n_clusters (5). Possibly due to duplicate points in X.
+  return fit_method(estimator, *args, **kwargs)
+C:\Users\info\AppData\Local\Python\pythoncore-3.14-64\Lib\site-packages\sklearn\base.py:1336: ConvergenceWarning: Number of distinct clusters (1) found smaller than n_clusters (6). Possibly due to duplicate points in X.
+  return fit_method(estimator, *args, **kwargs)
+C:\Users\info\AppData\Local\Python\pythoncore-3.14-64\Lib\site-packages\sklearn\base.py:1336: ConvergenceWarning: Number of distinct clusters (1) found smaller than n_clusters (7). Possibly due to duplicate points in X.
+  return fit_method(estimator, *args, **kwargs)
+C:\Users\info\AppData\Local\Python\pythoncore-3.14-64\Lib\site-packages\sklearn\base.py:1336: ConvergenceWarning: Number of distinct clusters (1) found smaller than n_clusters (8). Possibly due to duplicate points in X.
+  return fit_method(estimator, *args, **kwargs)
+  [AAPL.US|trend] pilot survivor S-BG-0641 — judging
+  [AAPL.US|seasonality] pilot survivor S-BG-0643 — judging
+  [AAPL.US|faber_sma] pilot survivor S-BG-0647 — judging
+  [ETH-USD.CC|seasonality] pilot survivor S-BG-0651 — judging
+  [ETH-USD.CC|breakout] pilot survivor S-BG-0653 — judging
+  [HLAL.US|breakout] pilot survivor S-BG-0656 — judging
+  [EFA.US|value] pilot survivor S-BG-0657 — judging
+  [XAGUSD.FOREX|trend] pilot survivor S-BG-0660 — judging
+  [XAGUSD.FOREX|seasonality] pilot survivor S-BG-0662 — judging
+  [XAGUSD.FOREX|short_term_reversal] pilot survivor S-BG-0663 — judging
+  [XAGUSD.FOREX|breakout] pilot survivor S-BG-0665 — judging
+  [UNG.US|value] pilot survivor S-BG-0668 — judging
+C:\Users\info\AppData\Local\Python\pythoncore-3.14-64\Lib\site-packages\sklearn\base.py:1336: ConvergenceWarning: Number of distinct clusters (1) found smaller than n_clusters (2). Possibly due to duplicate points in X.
+  return fit_method(estimator, *args, **kwargs)
+C:\Users\info\AppData\Local\Python\pythoncore-3.14-64\Lib\site-packages\sklearn\base.py:1336: ConvergenceWarning: Number of distinct clusters (1) found smaller than n_clusters (3). Possibly due to duplicate points in X.
+  return fit_method(estimator, *args, **kwargs)
+C:\Users\info\AppData\Local\Python\pythoncore-3.14-64\Lib\site-packages\sklearn\base.py:1336: ConvergenceWarning: Number of distinct clusters (1) found smaller than n_clusters (4). Possibly due to duplicate points in X.
+  return fit_method(estimator, *args, **kwargs)
+C:\Users\info\AppData\Local\Python\pythoncore-3.14-64\Lib\site-packages\sklearn\base.py:1336: ConvergenceWarning: Number of distinct clusters (1) found smaller than n_clusters (5). Possibly due to duplicate points in X.
+  return fit_method(estimator, *args, **kwargs)
+C:\Users\info\AppData\Local\Python\pythoncore-3.14-64\Lib\site-packages\sklearn\base.py:1336: ConvergenceWarning: Number of distinct clusters (1) found smaller than n_clusters (6). Possibly due to duplicate points in X.
+  return fit_method(estimator, *args, **kwargs)
+C:\Users\info\AppData\Local\Python\pythoncore-3.14-64\Lib\site-packages\sklearn\base.py:1336: ConvergenceWarning: Number of distinct clusters (1) found smaller than n_clusters (7). Possibly due to duplicate points in X.
+  return fit_method(estimator, *args, **kwargs)
+C:\Users\info\AppData\Local\Python\pythoncore-3.14-64\Lib\site-packages\sklearn\base.py:1336: ConvergenceWarning: Number of distinct clusters (1) found smaller than n_clusters (8). Possibly due to duplicate points in X.
+  return fit_method(estimator, *args, **kwargs)
+  [UNG.US|short_term_reversal] pilot survivor S-BG-0669 — judging
+  [VNQ.US|value] pilot survivor S-BG-0674 — judging
+  [VNQ.US|seasonality] pilot survivor S-BG-0675 — judging
+  [GBPUSD.FOREX|trend] pilot survivor S-BG-0678 — judging
+  [GBPUSD.FOREX|value] pilot survivor S-BG-0679 — judging
+C:\Users\info\AppData\Local\Python\pythoncore-3.14-64\Lib\site-packages\sklearn\base.py:1336: ConvergenceWarning: Number of distinct clusters (1) found smaller than n_clusters (2). Possibly due to duplicate points in X.
+  return fit_method(estimator, *args, **kwargs)
+C:\Users\info\AppData\Local\Python\pythoncore-3.14-64\Lib\site-packages\sklearn\base.py:1336: ConvergenceWarning: Number of distinct clusters (1) found smaller than n_clusters (3). Possibly due to duplicate points in X.
+  return fit_method(estimator, *args, **kwargs)
+C:\Users\info\AppData\Local\Python\pythoncore-3.14-64\Lib\site-packages\sklearn\base.py:1336: ConvergenceWarning: Number of distinct clusters (1) found smaller than n_clusters (4). Possibly due to duplicate points in X.
+  return fit_method(estimator, *args, **kwargs)
+C:\Users\info\AppData\Local\Python\pythoncore-3.14-64\Lib\site-packages\sklearn\base.py:1336: ConvergenceWarning: Number of distinct clusters (1) found smaller than n_clusters (5). Possibly due to duplicate points in X.
+  return fit_method(estimator, *args, **kwargs)
+C:\Users\info\AppData\Local\Python\pythoncore-3.14-64\Lib\site-packages\sklearn\base.py:1336: ConvergenceWarning: Number of distinct clusters (1) found smaller than n_clusters (6). Possibly due to duplicate points in X.
+  return fit_method(estimator, *args, **kwargs)
+C:\Users\info\AppData\Local\Python\pythoncore-3.14-64\Lib\site-packages\sklearn\base.py:1336: ConvergenceWarning: Number of distinct clusters (1) found smaller than n_clusters (7). Possibly due to duplicate points in X.
+  return fit_method(estimator, *args, **kwargs)
+C:\Users\info\AppData\Local\Python\pythoncore-3.14-64\Lib\site-packages\sklearn\base.py:1336: ConvergenceWarning: Number of distinct clusters (1) found smaller than n_clusters (8). Possibly due to duplicate points in X.
+  return fit_method(estimator, *args, **kwargs)
+  [GBPUSD.FOREX|short_term_reversal] pilot survivor S-BG-0680 — judging
+  [GBPUSD.FOREX|faber_sma] pilot survivor S-BG-0681 — judging
+  [MSFT.US|trend] pilot survivor S-BG-0683 — judging
+  [MSFT.US|value] pilot survivor S-BG-0685 — judging
+  [MSFT.US|short_term_reversal] pilot survivor S-BG-0686 — judging
+  [MSFT.US|breakout] pilot survivor S-BG-0687 — judging
+  [XRP-USD.CC|seasonality] pilot survivor S-BG-0691 — judging
+  [XRP-USD.CC|breakout] pilot survivor S-BG-0693 — judging
+  [UMMA.US|seasonality] pilot survivor S-BG-0696 — judging
+  [QQQ.US|trend] pilot survivor S-BG-0698 — judging
+  [QQQ.US|value] pilot survivor S-BG-0700 — judging
+  [QQQ.US|seasonality] pilot survivor S-BG-0701 — judging
+  [QQQ.US|breakout] pilot survivor S-BG-0702 — judging
+  [QQQ.US|faber_sma] pilot survivor S-BG-0704 — judging
+  [XPTUSD.FOREX|seasonality] pilot survivor S-BG-0708 — judging
+  [XPTUSD.FOREX|short_term_reversal] pilot survivor S-BG-0709 — judging
+  [XPTUSD.FOREX|faber_sma] pilot survivor S-BG-0711 — judging
+  [CPER.US|trend] pilot survivor S-BG-0712 — judging
+  [CPER.US|value] pilot survivor S-BG-0713 — judging
+  [CPER.US|seasonality] pilot survivor S-BG-0714 — judging
+  [CPER.US|short_term_reversal] pilot survivor S-BG-0715 — judging
+  [CPER.US|faber_sma] pilot survivor S-BG-0717 — judging
+  [USDJPY.FOREX|value] pilot survivor S-BG-0720 — judging
+C:\Users\info\AppData\Local\Python\pythoncore-3.14-64\Lib\site-packages\sklearn\base.py:1336: ConvergenceWarning: Number of distinct clusters (1) found smaller than n_clusters (2). Possibly due to duplicate points in X.
+  return fit_method(estimator, *args, **kwargs)
+C:\Users\info\AppData\Local\Python\pythoncore-3.14-64\Lib\site-packages\sklearn\base.py:1336: ConvergenceWarning: Number of distinct clusters (1) found smaller than n_clusters (3). Possibly due to duplicate points in X.
+  return fit_method(estimator, *args, **kwargs)
+C:\Users\info\AppData\Local\Python\pythoncore-3.14-64\Lib\site-packages\sklearn\base.py:1336: ConvergenceWarning: Number of distinct clusters (1) found smaller than n_clusters (4). Possibly due to duplicate points in X.
+  return fit_method(estimator, *args, **kwargs)
+C:\Users\info\AppData\Local\Python\pythoncore-3.14-64\Lib\site-packages\sklearn\base.py:1336: ConvergenceWarning: Number of distinct clusters (1) found smaller than n_clusters (5). Possibly due to duplicate points in X.
+  return fit_method(estimator, *args, **kwargs)
+C:\Users\info\AppData\Local\Python\pythoncore-3.14-64\Lib\site-packages\sklearn\base.py:1336: ConvergenceWarning: Number of distinct clusters (1) found smaller than n_clusters (6). Possibly due to duplicate points in X.
+  return fit_method(estimator, *args, **kwargs)
+C:\Users\info\AppData\Local\Python\pythoncore-3.14-64\Lib\site-packages\sklearn\base.py:1336: ConvergenceWarning: Number of distinct clusters (1) found smaller than n_clusters (7). Possibly due to duplicate points in X.
+  return fit_method(estimator, *args, **kwargs)
+C:\Users\info\AppData\Local\Python\pythoncore-3.14-64\Lib\site-packages\sklearn\base.py:1336: ConvergenceWarning: Number of distinct clusters (1) found smaller than n_clusters (8). Possibly due to duplicate points in X.
+  return fit_method(estimator, *args, **kwargs)
+  [USDJPY.FOREX|seasonality] pilot survivor S-BG-0722 — judging
+  [USDJPY.FOREX|faber_sma] pilot survivor S-BG-0726 — judging
+  [GOOGL.US|seasonality] pilot survivor S-BG-0728 — judging
+  [GOOGL.US|breakout] pilot survivor S-BG-0729 — judging
+  [SOL-USD.CC|seasonality] pilot survivor S-BG-0731 — judging
+  [EEM.US|trend] pilot survivor S-BG-0736 — judging
+  [EEM.US|value] pilot survivor S-BG-0737 — judging
+  [EEM.US|breakout] pilot survivor S-BG-0738 — judging
+  [XPDUSD.FOREX|trend] pilot survivor S-BG-0740 — judging
+  [XPDUSD.FOREX|seasonality] pilot survivor S-BG-0742 — judging
+  [XPDUSD.FOREX|short_term_reversal] pilot survivor S-BG-0743 — judging
+  [XPDUSD.FOREX|breakout] pilot survivor S-BG-0744 — judging
+  [XPDUSD.FOREX|faber_sma] pilot survivor S-BG-0746 — judging
+  [WEAT.US|trend] pilot survivor S-BG-0747 — judging
+  [WEAT.US|value] pilot survivor S-BG-0748 — judging
+C:\Users\info\AppData\Local\Python\pythoncore-3.14-64\Lib\site-packages\sklearn\base.py:1336: ConvergenceWarning: Number of distinct clusters (1) found smaller than n_clusters (2). Possibly due to duplicate points in X.
+  return fit_method(estimator, *args, **kwargs)
+C:\Users\info\AppData\Local\Python\pythoncore-3.14-64\Lib\site-packages\sklearn\base.py:1336: ConvergenceWarning: Number of distinct clusters (1) found smaller than n_clusters (3). Possibly due to duplicate points in X.
+  return fit_method(estimator, *args, **kwargs)
+C:\Users\info\AppData\Local\Python\pythoncore-3.14-64\Lib\site-packages\sklearn\base.py:1336: ConvergenceWarning: Number of distinct clusters (1) found smaller than n_clusters (4). Possibly due to duplicate points in X.
+  return fit_method(estimator, *args, **kwargs)
+C:\Users\info\AppData\Local\Python\pythoncore-3.14-64\Lib\site-packages\sklearn\base.py:1336: ConvergenceWarning: Number of distinct clusters (1) found smaller than n_clusters (5). Possibly due to duplicate points in X.
+  return fit_method(estimator, *args, **kwargs)
+C:\Users\info\AppData\Local\Python\pythoncore-3.14-64\Lib\site-packages\sklearn\base.py:1336: ConvergenceWarning: Number of distinct clusters (1) found smaller than n_clusters (6). Possibly due to duplicate points in X.
+  return fit_method(estimator, *args, **kwargs)
+C:\Users\info\AppData\Local\Python\pythoncore-3.14-64\Lib\site-packages\sklearn\base.py:1336: ConvergenceWarning: Number of distinct clusters (1) found smaller than n_clusters (7). Possibly due to duplicate points in X.
+  return fit_method(estimator, *args, **kwargs)
+C:\Users\info\AppData\Local\Python\pythoncore-3.14-64\Lib\site-packages\sklearn\base.py:1336: ConvergenceWarning: Number of distinct clusters (1) found smaller than n_clusters (8). Possibly due to duplicate points in X.
+  return fit_method(estimator, *args, **kwargs)
+  [WEAT.US|seasonality] pilot survivor S-BG-0749 — judging
+  [WEAT.US|short_term_reversal] pilot survivor S-BG-0750 — judging
+  [WEAT.US|breakout] pilot survivor S-BG-0751 — judging
+  [USDCHF.FOREX|trend] pilot survivor S-BG-0752 — judging
+  [USDCHF.FOREX|value] pilot survivor S-BG-0753 — judging
+C:\Users\info\AppData\Local\Python\pythoncore-3.14-64\Lib\site-packages\sklearn\base.py:1336: ConvergenceWarning: Number of distinct clusters (1) found smaller than n_clusters (2). Possibly due to duplicate points in X.
+  return fit_method(estimator, *args, **kwargs)
+C:\Users\info\AppData\Local\Python\pythoncore-3.14-64\Lib\site-packages\sklearn\base.py:1336: ConvergenceWarning: Number of distinct clusters (1) found smaller than n_clusters (3). Possibly due to duplicate points in X.
+  return fit_method(estimator, *args, **kwargs)
+C:\Users\info\AppData\Local\Python\pythoncore-3.14-64\Lib\site-packages\sklearn\base.py:1336: ConvergenceWarning: Number of distinct clusters (1) found smaller than n_clusters (4). Possibly due to duplicate points in X.
+  return fit_method(estimator, *args, **kwargs)
+C:\Users\info\AppData\Local\Python\pythoncore-3.14-64\Lib\site-packages\sklearn\base.py:1336: ConvergenceWarning: Number of distinct clusters (1) found smaller than n_clusters (5). Possibly due to duplicate points in X.
+  return fit_method(estimator, *args, **kwargs)
+C:\Users\info\AppData\Local\Python\pythoncore-3.14-64\Lib\site-packages\sklearn\base.py:1336: ConvergenceWarning: Number of distinct clusters (1) found smaller than n_clusters (6). Possibly due to duplicate points in X.
+  return fit_method(estimator, *args, **kwargs)
+C:\Users\info\AppData\Local\Python\pythoncore-3.14-64\Lib\site-packages\sklearn\base.py:1336: ConvergenceWarning: Number of distinct clusters (1) found smaller than n_clusters (7). Possibly due to duplicate points in X.
+  return fit_method(estimator, *args, **kwargs)
+C:\Users\info\AppData\Local\Python\pythoncore-3.14-64\Lib\site-packages\sklearn\base.py:1336: ConvergenceWarning: Number of distinct clusters (1) found smaller than n_clusters (8). Possibly due to duplicate points in X.
+  return fit_method(estimator, *args, **kwargs)
+  [USDCHF.FOREX|seasonality] pilot survivor S-BG-0755 — judging
+  [META.US|seasonality] pilot survivor S-BG-0758 — judging
+  [ADA-USD.CC|breakout] pilot survivor S-BG-0764 — judging
+  [GLD.US|value] pilot survivor S-BG-0769 — judging
+  [GLD.US|seasonality] pilot survivor S-BG-0770 — judging
+  [GLD.US|faber_sma] pilot survivor S-BG-0774 — judging
+  [CORN.US|seasonality] pilot survivor S-BG-0777 — judging
+  [CORN.US|short_term_reversal] pilot survivor S-BG-0778 — judging
+  [CORN.US|breakout] pilot survivor S-BG-0779 — judging
+  [CORN.US|faber_sma] pilot survivor S-BG-0781 — judging
+  [AUDUSD.FOREX|trend] pilot survivor S-BG-0782 — judging
+  [AUDUSD.FOREX|seasonality] pilot survivor S-BG-0783 — judging
+  [AUDUSD.FOREX|faber_sma] pilot survivor S-BG-0785 — judging
+  [ADBE.US|value] pilot survivor S-BG-0787 — judging
+  [ADBE.US|short_term_reversal] pilot survivor S-BG-0788 — judging
+  [SLV.US|trend] pilot survivor S-BG-0794 — judging
+  [SLV.US|seasonality] pilot survivor S-BG-0795 — judging
+  [SLV.US|breakout] pilot survivor S-BG-0796 — judging
+  [SLV.US|faber_sma] pilot survivor S-BG-0797 — judging
+  [CANE.US|value] pilot survivor S-BG-0800 — judging
+C:\Users\info\AppData\Local\Python\pythoncore-3.14-64\Lib\site-packages\sklearn\base.py:1336: ConvergenceWarning: Number of distinct clusters (1) found smaller than n_clusters (2). Possibly due to duplicate points in X.
+  return fit_method(estimator, *args, **kwargs)
+C:\Users\info\AppData\Local\Python\pythoncore-3.14-64\Lib\site-packages\sklearn\base.py:1336: ConvergenceWarning: Number of distinct clusters (1) found smaller than n_clusters (3). Possibly due to duplicate points in X.
+  return fit_method(estimator, *args, **kwargs)
+C:\Users\info\AppData\Local\Python\pythoncore-3.14-64\Lib\site-packages\sklearn\base.py:1336: ConvergenceWarning: Number of distinct clusters (1) found smaller than n_clusters (4). Possibly due to duplicate points in X.
+  return fit_method(estimator, *args, **kwargs)
+C:\Users\info\AppData\Local\Python\pythoncore-3.14-64\Lib\site-packages\sklearn\base.py:1336: ConvergenceWarning: Number of distinct clusters (1) found smaller than n_clusters (5). Possibly due to duplicate points in X.
+  return fit_method(estimator, *args, **kwargs)
+C:\Users\info\AppData\Local\Python\pythoncore-3.14-64\Lib\site-packages\sklearn\base.py:1336: ConvergenceWarning: Number of distinct clusters (1) found smaller than n_clusters (6). Possibly due to duplicate points in X.
+  return fit_method(estimator, *args, **kwargs)
+C:\Users\info\AppData\Local\Python\pythoncore-3.14-64\Lib\site-packages\sklearn\base.py:1336: ConvergenceWarning: Number of distinct clusters (1) found smaller than n_clusters (7). Possibly due to duplicate points in X.
+  return fit_method(estimator, *args, **kwargs)
+C:\Users\info\AppData\Local\Python\pythoncore-3.14-64\Lib\site-packages\sklearn\base.py:1336: ConvergenceWarning: Number of distinct clusters (1) found smaller than n_clusters (8). Possibly due to duplicate points in X.
+  return fit_method(estimator, *args, **kwargs)
+  [CANE.US|seasonality] pilot survivor S-BG-0801 — judging
+  [CANE.US|breakout] pilot survivor S-BG-0802 — judging
+  [NZDUSD.FOREX|trend] pilot survivor S-BG-0805 — judging
+  [NZDUSD.FOREX|faber_sma] pilot survivor S-BG-0809 — judging
+  [NVDA.US|trend] pilot survivor S-BG-0811 — judging
+  [NVDA.US|seasonality] pilot survivor S-BG-0812 — judging
+  [NVDA.US|faber_sma] pilot survivor S-BG-0816 — judging
+  [AVAX-USD.CC|seasonality] pilot survivor S-BG-0818 — judging
+  [PPLT.US|seasonality] pilot survivor S-BG-0823 — judging
+  [PPLT.US|short_term_reversal] pilot survivor S-BG-0824 — judging
+  [GSG.US|trend] pilot survivor S-BG-0825 — judging
+  [GSG.US|seasonality] pilot survivor S-BG-0826 — judging
+  [GSG.US|breakout] pilot survivor S-BG-0827 — judging
+  [GSG.US|faber_sma] pilot survivor S-BG-0828 — judging
+  [USDCAD.FOREX|short_term_reversal] pilot survivor S-BG-0831 — judging
+  [USDCAD.FOREX|breakout] pilot survivor S-BG-0833 — judging
+  [AMD.US|seasonality] pilot survivor S-BG-0834 — judging
+  [AMD.US|breakout] pilot survivor S-BG-0835 — judging
+
+*** FINAL PASS: S-BG-0835 (breakout on AMD.US) — recorded, continuing ***
+  [AMD.US|faber_sma] pilot survivor S-BG-0836 — judging
+
+*** FINAL PASS: S-BG-0836 (ma_cross on AMD.US) — recorded, continuing ***
