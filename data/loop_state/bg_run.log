@@ -588,3 +588,7 @@ C:\Users\info\AppData\Local\Python\pythoncore-3.14-64\Lib\site-packages\sklearn\
   [AMD.US|faber_sma] pilot survivor S-BG-0836 — judging
 
 *** FINAL PASS: S-BG-0836 (ma_cross on AMD.US) — recorded, continuing ***
+
+sweep complete: 0 cells run this pass, no further pass found
+
+sweep pass complete: 0 cells run; sleeping, then sweeping again on whatever new data days have arrived

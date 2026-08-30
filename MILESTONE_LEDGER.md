@@ -24177,3 +24177,35 @@ intake, which hashes the frozen spawn record, will admit the spec once.
 Status: **M14 BLOCKED, unchanged.** Daemon running (re-ask guard in
 force); it now sleeps through unchanged data and wakes to genuinely new
 bars only.
+
+---
+
+## Addendum 142 — BUILD ORDER APPROVED TO EXECUTE, with two P5 fixes
+
+**Date:** 2026-08-30
+**Ruled by Hussain:** the six-phase Testing Loop Build Order is ratified
+and executable as written, subject to:
+
+* **P5 fix 1 — the six-step allocation is MEASUREMENT-LANE.** It runs
+  ANY DAY a measured trigger occurs (a strategy newly meets the T2
+  gate, an alarm frees a slot, an eligibility fact changes), writing
+  the full candidate table — winners and losers — on every run. Only
+  envelope/slot-count changes, slot-score weights, hysteresis-margin
+  changes, and exchange-rate/threshold rulings wait for batch
+  boundaries. A boundary-only allocator gives back part of T-R6's
+  measured recovery (46.4%→76.5%, ramp MC seed 11).
+* **P5 fix 2 — hysteresis must not stall the scheduler.** Until T2
+  measures churn cost, the hysteresis clause is INACTIVE with
+  incumbents ABSOLUTELY protected: no replacement contests occur at
+  all; slots fill only when VACANT (a freed slot, an unfilled envelope
+  line, or a pin). "Refused-if-blank" binds from the first real
+  replacement contest onward — once a measured churn cost exists to
+  set the margin from. Nothing is lost meanwhile: live slots cannot
+  fill before the authority signs.
+
+Both artifact pages updated and republished with the fixes verbatim.
+P1 is underway (intake shipped, addendum 139; the telemetry store is
+the in-flight act). Discipline unchanged: one act per change, full
+suite per file, raw git verification per act.
+
+Status: **M14 BLOCKED, unchanged.**

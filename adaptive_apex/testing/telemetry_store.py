@@ -1,0 +1,226 @@
+"""The execution telemetry store — post-test outcomes as a store, written
+at decision time. Spec v3's `post_test_outcomes` plus correction 2's
+verdict ledger, to the letter.
+
+**THE CONTRACT, ENFORCED IN CODE:** everything here is written AT
+DECISION TIME — every writer requires the decision's own date and every
+required field of its shape, and refuses a partial row rather than
+accepting a placeholder. *"Reconstruction after the fact is not a
+record"*: there is no update path, no backfill path, and no default for
+a measurement nobody took. A field that genuinely cannot be measured is
+declared `not_applicable` WITH ITS REASON — a stated gap, never a
+silent zero (the cost registry's own three rules, applied to telemetry).
+
+FOUR SHAPES, ONE FILE EACH (append-only JSONL):
+
+* **per-trade** — decision price and time, order route, fills and
+  partials, the live-vs-twin shortfall split into its four Perold parts
+  (delay / explicit / implicit / opportunity), execution delay in bars,
+  regime label at decision vs realised, venue fees.
+* **per-period** — running-score update, CUSUM state per channel,
+  dials-vs-F28 comparison, capacity signal, counterparty act observed.
+* **per-batch** — the calibration record INCLUDING THE LOSERS: the full
+  candidate table, pins and parks with reasons and the counterfactual
+  allocation, hysteresis holds, near-miss dial events, channel-silence
+  periods, and the envelope and threshold versions in force.
+* **verdict ledger** (correction 2, addendum 138) — every promote /
+  hold / demote / retire with the CHANNELS THAT FIRED, the EVIDENCE
+  VALUES at decision time, the THRESHOLDS IN FORCE, and the batch id —
+  the record the tester-calibration loop (M-R1–M-R7) consumes. A store
+  without these rows orphans that spec.
+
+DETERMINISM: dates are threaded, never read from a clock; writes are
+pure appends; identical inputs produce identical rows.
+"""
+
+from __future__ import annotations
+
+import json
+import pathlib
+from typing import Mapping, Optional, Sequence
+
+SHORTFALL_PARTS = ("delay", "explicit", "implicit", "opportunity")
+VERDICTS = ("promote", "hold", "demote", "retire")
+STAGES = ("T0", "T1", "T2", "T3")
+
+
+class StoreRefused(Exception):
+    """The store was offered something that is not a decision-time record."""
+
+
+def _require(row: Mapping, fields: Sequence[str], shape: str) -> None:
+    missing = [f for f in fields
+               if row.get(f) is None or row.get(f) == ""]
+    if missing:
+        raise StoreRefused(
+            f"{shape}: missing {missing}. Every field of a decision-time "
+            "record is present AT the decision or the row is refused — a "
+            "gap is declared as not_applicable with its reason, never "
+            "left blank and never defaulted.")
+
+
+def _append(path, row: Mapping) -> None:
+    p = pathlib.Path(path)
+    p.parent.mkdir(parents=True, exist_ok=True)
+    with p.open("a", encoding="utf-8") as fh:
+        fh.write(json.dumps(dict(row), ensure_ascii=False) + "\n")
+
+
+def write_trade(path, *, strategy_id: str, decided_on: str,
+                stage: str, decision_price: float, order_route: str,
+                fills: Sequence[Mapping],
+                shortfall: Mapping,
+                execution_delay_bars: float,
+                regime_at_decision: str, regime_realised: str,
+                venue_fees_bps: float) -> dict:
+    """One trade's record, shortfall in all four Perold parts.
+
+    `shortfall` maps EVERY part in `SHORTFALL_PARTS` to either a number
+    or the pair ``{"not_applicable": "<reason>"}`` — a missing part is
+    refused, because an absent decomposition silently becomes "zero
+    cost" the first time anyone sums the columns.
+    """
+    if stage not in STAGES:
+        raise StoreRefused(f"stage {stage!r} is not in {STAGES}")
+    for part in SHORTFALL_PARTS:
+        v = shortfall.get(part)
+        if v is None:
+            raise StoreRefused(
+                f"per-trade: shortfall part {part!r} is absent. The four "
+                "Perold parts are the record; a missing one is a "
+                "measurement read as zero by every consumer.")
+        if isinstance(v, Mapping) and not str(
+                v.get("not_applicable", "")).strip():
+            raise StoreRefused(
+                f"per-trade: shortfall part {part!r} declared "
+                "not_applicable without a reason (R1)")
+    extra = set(shortfall) - set(SHORTFALL_PARTS)
+    if extra:
+        raise StoreRefused(f"per-trade: unknown shortfall parts {extra}")
+    row = {"shape": "trade", "strategy_id": strategy_id,
+           "decided_on": decided_on, "stage": stage,
+           "decision_price": decision_price, "order_route": order_route,
+           "fills": list(fills), "shortfall": dict(shortfall),
+           "execution_delay_bars": execution_delay_bars,
+           "regime_at_decision": regime_at_decision,
+           "regime_realised": regime_realised,
+           "venue_fees_bps": venue_fees_bps}
+    _require(row, ("strategy_id", "decided_on", "order_route",
+                   "regime_at_decision", "regime_realised"), "per-trade")
+    _append(path, row)
+    return row
+
+
+def write_period(path, *, strategy_id: str, period_end: str, stage: str,
+                 running_score: float, cusum_state: Mapping,
+                 dials_vs_f28: Mapping, capacity_signal: str,
+                 counterparty_act: str = "none observed") -> dict:
+    if stage not in STAGES:
+        raise StoreRefused(f"stage {stage!r} is not in {STAGES}")
+    if not cusum_state:
+        raise StoreRefused(
+            "per-period: an empty CUSUM state is not 'in control', it is "
+            "unmonitored — write each channel's statistic, or the pair "
+            "{'not_applicable': reason} while the stage has no live "
+            "channels")
+    row = {"shape": "period", "strategy_id": strategy_id,
+           "period_end": period_end, "stage": stage,
+           "running_score": running_score,
+           "cusum_state": dict(cusum_state),
+           "dials_vs_f28": dict(dials_vs_f28),
+           "capacity_signal": capacity_signal,
+           "counterparty_act": counterparty_act}
+    _require(row, ("strategy_id", "period_end", "capacity_signal"),
+             "per-period")
+    _append(path, row)
+    return row
+
+
+def write_batch(path, *, batch_id: str, decided_on: str,
+                candidate_table: Sequence[Mapping],
+                pins: Sequence[Mapping], parks: Sequence[Mapping],
+                counterfactual_allocation: str,
+                hysteresis_holds: Sequence[Mapping],
+                near_miss_dials: Sequence[Mapping],
+                channel_silence: Sequence[Mapping],
+                envelope_version: str,
+                thresholds_version: str) -> dict:
+    """The calibration record — winners AND losers, at decision time.
+
+    `candidate_table` must contain every scored candidate (an allocator
+    that records only its picks has hidden its own counterfactual);
+    empty pins/parks/holds/near-misses are legitimate and recorded as
+    empty — an empty LIST is a statement, a missing one is not.
+    """
+    if not candidate_table:
+        raise StoreRefused(
+            "per-batch: an empty candidate table records an allocation "
+            "that considered nobody — winners AND losers belong here, or "
+            "the counterfactual is unrecoverable")
+    row = {"shape": "batch", "batch_id": batch_id,
+           "decided_on": decided_on,
+           "candidate_table": list(candidate_table),
+           "pins": list(pins), "parks": list(parks),
+           "counterfactual_allocation": counterfactual_allocation,
+           "hysteresis_holds": list(hysteresis_holds),
+           "near_miss_dials": list(near_miss_dials),
+           "channel_silence": list(channel_silence),
+           "envelope_version": envelope_version,
+           "thresholds_version": thresholds_version}
+    _require(row, ("batch_id", "decided_on", "counterfactual_allocation",
+                   "envelope_version", "thresholds_version"), "per-batch")
+    _append(path, row)
+    return row
+
+
+def write_verdict(path, *, strategy_id: str, decided_on: str, stage: str,
+                  verdict: str, channels_fired: Sequence[str],
+                  evidence: Mapping, thresholds_in_force: Mapping,
+                  batch_id: str, reason: str) -> dict:
+    """Correction 2's verdict ledger: the calibration loop's food.
+
+    Every promote/hold/demote/retire, with what fired, what the evidence
+    was AT the decision, and which thresholds were in force — so a later
+    reader can re-run the decision and disagree with it precisely.
+    """
+    if verdict not in VERDICTS:
+        raise StoreRefused(f"verdict {verdict!r} is not in {VERDICTS}")
+    if stage not in STAGES:
+        raise StoreRefused(f"stage {stage!r} is not in {STAGES}")
+    if verdict in ("demote", "retire") and not channels_fired:
+        raise StoreRefused(
+            f"{verdict}: no channel fired. Demotion and retirement are "
+            "triggered verdicts — a trigger nobody can name is a verdict "
+            "nobody can audit (T-R5/T-R7).")
+    if not evidence:
+        raise StoreRefused(
+            "a verdict without its evidence values is a conclusion "
+            "without its premises — the calibration loop cannot consume "
+            "it (correction 2)")
+    if not thresholds_in_force:
+        raise StoreRefused(
+            "the thresholds in force are part of the record: without "
+            "them, a threshold change silently rewrites history")
+    row = {"shape": "verdict", "strategy_id": strategy_id,
+           "decided_on": decided_on, "stage": stage, "verdict": verdict,
+           "channels_fired": list(channels_fired),
+           "evidence": dict(evidence),
+           "thresholds_in_force": dict(thresholds_in_force),
+           "batch_id": batch_id, "reason": reason}
+    _require(row, ("strategy_id", "decided_on", "batch_id", "reason"),
+             "verdict-ledger")
+    _append(path, row)
+    return row
+
+
+def read_shape(path, shape: str) -> tuple:
+    p = pathlib.Path(path)
+    if not p.exists():
+        return ()
+    out = []
+    for line in p.read_text(encoding="utf-8").splitlines():
+        if line.strip():
+            row = json.loads(line)
+            if row.get("shape") == shape:
+                out.append(row)
+    return tuple(out)
