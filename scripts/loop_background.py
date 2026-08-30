@@ -401,6 +401,11 @@ def judge_survivor(sid, family, inst_key, series, labels, cost, trips,
 def main() -> None:
     ap = argparse.ArgumentParser()
     ap.add_argument("--run-on", required=True)
+    ap.add_argument("--continuous", action="store_true",
+                    help="never exit: sweep, sleep, sweep again; cells "
+                         "re-key by each instrument's latest bar date, so "
+                         "a new data day is a NEW dated question and a "
+                         "same-day relaunch re-asks nothing")
     args = ap.parse_args()
     run_on = args.run_on
     universe = yaml.safe_load(
@@ -430,7 +435,19 @@ def main() -> None:
                 ("; RESEARCH-ONLY: " + str(spec.get("nearest_halal", ""))
                  if cls == "research_only" else "")
             try:
-                series = get_daily(spec, fetched_on=run_on)
+                # In continuous mode the cache refreshes when its last
+                # bar is older than the wall-clock day — clock use is
+                # ORCHESTRATION (when to ask the vendor), never a
+                # decision input: every trial below is dated by the
+                # DATA's own last bar, deterministically.
+                refresh = False
+                if args.continuous:
+                    import datetime as _dt
+                    cached = get_daily(spec, fetched_on=run_on)
+                    today = _dt.date.today().isoformat()
+                    refresh = cached and cached[-1][0] < today
+                series = get_daily(spec, fetched_on=run_on,
+                                   refresh=refresh)
             except Exception as exc:
                 mark(f"{sym}", f"no data: {type(exc).__name__}")
                 continue
@@ -446,8 +463,11 @@ def main() -> None:
                 mark(f"{sym}", "gate: no labels")
                 continue
 
+            data_date = series[-1][0]
+            cell_run_on = data_date if args.continuous else run_on
             for eff_name, family in EFFECTS:
-                cell = f"{sym}|{eff_name}"
+                cell = (f"{sym}|{eff_name}|{data_date}"
+                        if args.continuous else f"{sym}|{eff_name}")
                 if cell in done:
                     continue
                 cells_run += 1
@@ -465,6 +485,7 @@ def main() -> None:
                     continue
 
                 # screen (registered, then computed; idempotent)
+                use_run_on = cell_run_on if args.continuous else run_on
                 if eff_name == "faber_sma":
                     srec = ScreenRecord(
                         instrument=f"{sym} 1d", position="close > SMA(200)",
@@ -482,13 +503,13 @@ def main() -> None:
                         direction="positive", shape=effect.shape,
                         tier="known_known", effect=effect.name)
                 probe = (f"SCREEN-{srec.instrument}-{srec.shape}-"
-                         f"{run_on}-01").upper()
+                         f"{use_run_on}-01").upper()
                 if probe in pool_ids:
                     row = next(t for t in read(POOL)
                                if t.trial_id == probe)
                     present = "edge present" in (row.result_summary or "")
                 else:
-                    trial = open_screen(POOL, srec, date=run_on)
+                    trial = open_screen(POOL, srec, date=use_run_on)
                     pool_ids.add(trial.trial_id)
                     seq, on_r, off_r = 0, [], []
                     fn = rs.SINGLE[family]
@@ -515,7 +536,7 @@ def main() -> None:
                                   f"on {m_on*1e4:.2f} vs off "
                                   f"{m_off*1e4:.2f} bps/day, dev only")
                     resolve(POOL, trial.trial_id, result_summary=result,
-                            date=run_on)
+                            date=use_run_on)
                 if not present:
                     mark(cell, "screen: absent")
                     continue
@@ -526,7 +547,7 @@ def main() -> None:
                         else "known_known")
                 shape = srec.shape
                 strategy = spawn(
-                    POOL, strategy_id=sid, spawned_on=run_on, shape=shape,
+                    POOL, strategy_id=sid, spawned_on=use_run_on, shape=shape,
                     convention_cutoff="2026-08-25", instrument=sym,
                     bar_size="1d", origin="mechanism-cited",
                     origin_reference=(f"background sweep; screen {probe}; "
@@ -551,7 +572,7 @@ def main() -> None:
                             minimum_trades=MIN_TRADES,
                             minimum_trades_provenance=MIN_TRADES_BASIS,
                             trips_per_bar=trips, regime_labels=plabels,
-                            run_on=run_on)
+                            run_on=use_run_on)
                     except PilotRefused as exc:
                         resolve(POOL, strategy.strategy_id,
                                 result_summary=f"pilot REFUSED: {exc}"[:400],
@@ -600,7 +621,7 @@ def main() -> None:
                     f"{strategy.strategy_id} — judging")
                 final, row = judge_survivor(
                     strategy.strategy_id, family, sym, series, labels,
-                    cost, trips, candidate, run_on, pool_ids,
+                    cost, trips, candidate, use_run_on, pool_ids,
                     screening_note)
                 mark(cell, f"judged: {row['judgement']}"
                            + (" FINAL PASS" if final else ""))
@@ -621,4 +642,11 @@ def main() -> None:
 
 
 if __name__ == "__main__":
-    main()
+    import time
+    ap_probe = "--continuous" in sys.argv
+    if not ap_probe:
+        main()
+    else:
+        while True:   # runs until the operator stops the task
+            main()
+            time.sleep(3600)
