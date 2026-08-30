@@ -24209,3 +24209,40 @@ the in-flight act). Discipline unchanged: one act per change, full
 suite per file, raw git verification per act.
 
 Status: **M14 BLOCKED, unchanged.**
+
+---
+
+## Addendum 143 — tester P1, second act: the decision-time telemetry store with the verdict ledger
+
+**Date:** 2026-08-30
+**Suite:** 3,489 collected, 3,482 passed, 0 failed, 7 skipped — the
+delta is exactly the 13 store tests.
+
+`testing/telemetry_store.py` — spec v3's `post_test_outcomes` as a
+store, plus correction 2's verdict ledger, contract enforced in code:
+**written at decision time or refused** — no update path, no backfill,
+no default for a measurement nobody took. Four append-only shapes:
+
+* **per-trade** — all four Perold shortfall parts MANDATORY (a missing
+  part is refused, because absence sums as zero); `not_applicable`
+  admitted only WITH its reason (the cost registry's stated-gap
+  posture, applied to telemetry).
+* **per-period** — running score, per-channel CUSUM state (an EMPTY
+  state is refused as "unmonitored", never read as "in control"),
+  dials-vs-F28, capacity, counterparty act.
+* **per-batch** — the calibration record INCLUDING THE LOSERS: an empty
+  candidate table is refused ("an allocation that considered nobody"),
+  while empty pins/parks/holds are legitimate statements; envelope and
+  threshold VERSIONS ride on every row.
+* **verdict ledger** — every promote/hold/demote/retire with channels
+  fired, evidence values, thresholds in force, batch id. A demotion or
+  retirement without a fired channel is refused ("a trigger nobody can
+  name is a verdict nobody can audit", T-R5/T-R7); evidence and
+  thresholds are mandatory so a later reader can re-run the decision
+  and disagree with it precisely — M-R1–M-R7's food.
+
+Raw verification: only the new test file and the live daemon's log in
+`git status --short`; additions only in `--numstat`. P1's remaining
+piece: the grey-field writer with the single-writer boundary pinned.
+
+Status: **M14 BLOCKED, unchanged.**
