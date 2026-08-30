@@ -277,3 +277,270 @@
 {"cell": "AMD.US|breakout", "outcome": "judged: PASSED FINAL PASS"}
 {"cell": "ISDW.L", "outcome": "no data: MalformedVendorResponseError"}
 {"cell": "ISDE.L", "outcome": "no data: MalformedVendorResponseError"}
+{"cell": "AMD.US|faber_sma", "outcome": "judged: PASSED FINAL PASS"}
+{"cell": "DOT-USD.CC|trend", "outcome": "infeasible window ex ante"}
+{"cell": "DOT-USD.CC|value", "outcome": "infeasible window ex ante"}
+{"cell": "DOT-USD.CC|seasonality", "outcome": "screen: absent"}
+{"cell": "DOT-USD.CC|short_term_reversal", "outcome": "infeasible window ex ante"}
+{"cell": "DOT-USD.CC|breakout", "outcome": "pilot: refused"}
+{"cell": "DOT-USD.CC|faber_sma", "outcome": "screen: absent"}
+{"cell": "PALL.US|trend", "outcome": "screen: absent"}
+{"cell": "PALL.US|value", "outcome": "judged: FAILED"}
+{"cell": "PALL.US|seasonality", "outcome": "screen: absent"}
+{"cell": "PALL.US|short_term_reversal", "outcome": "judged: FAILED"}
+{"cell": "PALL.US|breakout", "outcome": "screen: absent"}
+{"cell": "PALL.US|faber_sma", "outcome": "screen: absent"}
+{"cell": "EURGBP.FOREX|trend", "outcome": "judged: FAILED"}
+{"cell": "EURGBP.FOREX|value", "outcome": "judged: FAILED"}
+{"cell": "EURGBP.FOREX|seasonality", "outcome": "judged: FAILED"}
+{"cell": "EURGBP.FOREX|short_term_reversal", "outcome": "judged: FAILED"}
+{"cell": "EURGBP.FOREX|breakout", "outcome": "screen: absent"}
+{"cell": "EURGBP.FOREX|faber_sma", "outcome": "judged: FAILED"}
+{"cell": "QCOM.US|trend", "outcome": "screen: absent"}
+{"cell": "QCOM.US|value", "outcome": "screen: absent"}
+{"cell": "QCOM.US|seasonality", "outcome": "judged: FAILED"}
+{"cell": "QCOM.US|short_term_reversal", "outcome": "screen: absent"}
+{"cell": "QCOM.US|breakout", "outcome": "screen: absent"}
+{"cell": "QCOM.US|faber_sma", "outcome": "screen: absent"}
+{"cell": "ATOM-USD.CC|trend", "outcome": "screen: absent"}
+{"cell": "ATOM-USD.CC|value", "outcome": "screen: absent"}
+{"cell": "ATOM-USD.CC|seasonality", "outcome": "judged: FAILED"}
+{"cell": "ATOM-USD.CC|short_term_reversal", "outcome": "infeasible window ex ante"}
+{"cell": "ATOM-USD.CC|breakout", "outcome": "judged: FAILED"}
+{"cell": "ATOM-USD.CC|faber_sma", "outcome": "screen: absent"}
+{"cell": "PHYS.US|trend", "outcome": "screen: absent"}
+{"cell": "PHYS.US|value", "outcome": "judged: FAILED"}
+{"cell": "PHYS.US|seasonality", "outcome": "judged: FAILED"}
+{"cell": "PHYS.US|short_term_reversal", "outcome": "judged: FAILED"}
+{"cell": "PHYS.US|breakout", "outcome": "judged: FAILED"}
+{"cell": "PHYS.US|faber_sma", "outcome": "judged: FAILED"}
+{"cell": "USDSGD.FOREX|trend", "outcome": "pilot: killed"}
+{"cell": "USDSGD.FOREX|value", "outcome": "screen: absent"}
+{"cell": "USDSGD.FOREX|seasonality", "outcome": "judged: FAILED"}
+{"cell": "USDSGD.FOREX|short_term_reversal", "outcome": "screen: absent"}
+{"cell": "USDSGD.FOREX|breakout", "outcome": "judged: FAILED"}
+{"cell": "USDSGD.FOREX|faber_sma", "outcome": "judged: FAILED"}
+{"cell": "TXN.US|trend", "outcome": "screen: absent"}
+{"cell": "TXN.US|value", "outcome": "judged: FAILED"}
+{"cell": "TXN.US|seasonality", "outcome": "judged: FAILED"}
+{"cell": "TXN.US|short_term_reversal", "outcome": "judged: FAILED"}
+{"cell": "TXN.US|breakout", "outcome": "screen: absent"}
+{"cell": "TXN.US|faber_sma", "outcome": "judged: FAILED"}
+{"cell": "XLM-USD.CC|trend", "outcome": "pilot: refused"}
+{"cell": "XLM-USD.CC|value", "outcome": "screen: absent"}
+{"cell": "XLM-USD.CC|seasonality", "outcome": "screen: absent"}
+{"cell": "XLM-USD.CC|short_term_reversal", "outcome": "screen: absent"}
+{"cell": "XLM-USD.CC|breakout", "outcome": "judged: FAILED"}
+{"cell": "XLM-USD.CC|faber_sma", "outcome": "pilot: killed"}
+{"cell": "CEF.US|trend", "outcome": "screen: absent"}
+{"cell": "CEF.US|value", "outcome": "judged: FAILED"}
+{"cell": "CEF.US|seasonality", "outcome": "pilot: killed"}
+{"cell": "CEF.US|short_term_reversal", "outcome": "judged: FAILED"}
+{"cell": "CEF.US|breakout", "outcome": "screen: absent"}
+{"cell": "CEF.US|faber_sma", "outcome": "screen: absent"}
+{"cell": "USDZAR.FOREX|trend", "outcome": "judged: FAILED"}
+{"cell": "USDZAR.FOREX|value", "outcome": "judged: FAILED"}
+{"cell": "USDZAR.FOREX|seasonality", "outcome": "judged: FAILED"}
+{"cell": "USDZAR.FOREX|short_term_reversal", "outcome": "screen: absent"}
+{"cell": "USDZAR.FOREX|breakout", "outcome": "pilot: killed"}
+{"cell": "USDZAR.FOREX|faber_sma", "outcome": "judged: FAILED"}
+{"cell": "AVGO.US|trend", "outcome": "screen: absent"}
+{"cell": "AVGO.US|value", "outcome": "judged: FAILED"}
+{"cell": "AVGO.US|seasonality", "outcome": "judged: FAILED"}
+{"cell": "AVGO.US|short_term_reversal", "outcome": "judged: FAILED"}
+{"cell": "AVGO.US|breakout", "outcome": "screen: absent"}
+{"cell": "AVGO.US|faber_sma", "outcome": "screen: absent"}
+{"cell": "TRX-USD.CC|trend", "outcome": "screen: absent"}
+{"cell": "TRX-USD.CC|value", "outcome": "screen: absent"}
+{"cell": "TRX-USD.CC|seasonality", "outcome": "pilot: killed"}
+{"cell": "TRX-USD.CC|short_term_reversal", "outcome": "infeasible window ex ante"}
+{"cell": "TRX-USD.CC|breakout", "outcome": "screen: absent"}
+{"cell": "TRX-USD.CC|faber_sma", "outcome": "screen: absent"}
+{"cell": "AMAT.US|trend", "outcome": "pilot: killed"}
+{"cell": "AMAT.US|value", "outcome": "pilot: killed"}
+{"cell": "AMAT.US|seasonality", "outcome": "pilot: killed"}
+{"cell": "AMAT.US|short_term_reversal", "outcome": "judged: FAILED"}
+{"cell": "AMAT.US|breakout", "outcome": "screen: absent"}
+{"cell": "AMAT.US|faber_sma", "outcome": "pilot: killed"}
+{"cell": "TON-USD.CC", "outcome": "gate: 151 bars < 504"}
+{"cell": "JNJ.US|trend", "outcome": "screen: absent"}
+{"cell": "JNJ.US|value", "outcome": "judged: FAILED"}
+{"cell": "JNJ.US|seasonality", "outcome": "screen: absent"}
+{"cell": "JNJ.US|short_term_reversal", "outcome": "judged: FAILED"}
+{"cell": "JNJ.US|breakout", "outcome": "screen: absent"}
+{"cell": "JNJ.US|faber_sma", "outcome": "screen: absent"}
+{"cell": "LTC-USD.CC|trend", "outcome": "pilot: refused"}
+{"cell": "LTC-USD.CC|value", "outcome": "screen: absent"}
+{"cell": "LTC-USD.CC|seasonality", "outcome": "pilot: killed"}
+{"cell": "LTC-USD.CC|short_term_reversal", "outcome": "screen: absent"}
+{"cell": "LTC-USD.CC|breakout", "outcome": "pilot: killed"}
+{"cell": "LTC-USD.CC|faber_sma", "outcome": "judged: FAILED"}
+{"cell": "LLY.US|trend", "outcome": "judged: FAILED"}
+{"cell": "LLY.US|value", "outcome": "judged: FAILED"}
+{"cell": "LLY.US|seasonality", "outcome": "screen: absent"}
+{"cell": "LLY.US|short_term_reversal", "outcome": "judged: FAILED"}
+{"cell": "LLY.US|breakout", "outcome": "screen: absent"}
+{"cell": "LLY.US|faber_sma", "outcome": "screen: absent"}
+{"cell": "BCH-USD.CC|trend", "outcome": "pilot: refused"}
+{"cell": "BCH-USD.CC|value", "outcome": "screen: absent"}
+{"cell": "BCH-USD.CC|seasonality", "outcome": "judged: FAILED"}
+{"cell": "BCH-USD.CC|short_term_reversal", "outcome": "infeasible window ex ante"}
+{"cell": "BCH-USD.CC|breakout", "outcome": "judged: FAILED"}
+{"cell": "BCH-USD.CC|faber_sma", "outcome": "pilot: refused"}
+{"cell": "MRK.US|trend", "outcome": "pilot: killed"}
+{"cell": "MRK.US|value", "outcome": "judged: FAILED"}
+{"cell": "MRK.US|seasonality", "outcome": "screen: absent"}
+{"cell": "MRK.US|short_term_reversal", "outcome": "judged: FAILED"}
+{"cell": "MRK.US|breakout", "outcome": "judged: FAILED"}
+{"cell": "MRK.US|faber_sma", "outcome": "judged: FAILED"}
+{"cell": "NEAR-USD.CC|trend", "outcome": "infeasible window ex ante"}
+{"cell": "NEAR-USD.CC|value", "outcome": "infeasible window ex ante"}
+{"cell": "NEAR-USD.CC|seasonality", "outcome": "pilot: killed"}
+{"cell": "NEAR-USD.CC|short_term_reversal", "outcome": "infeasible window ex ante"}
+{"cell": "NEAR-USD.CC|breakout", "outcome": "pilot: refused"}
+{"cell": "NEAR-USD.CC|faber_sma", "outcome": "pilot: refused"}
+{"cell": "ABBV.US|trend", "outcome": "screen: absent"}
+{"cell": "ABBV.US|value", "outcome": "judged: FAILED"}
+{"cell": "ABBV.US|seasonality", "outcome": "judged: FAILED"}
+{"cell": "ABBV.US|short_term_reversal", "outcome": "infeasible window ex ante"}
+{"cell": "ABBV.US|breakout", "outcome": "judged: FAILED"}
+{"cell": "ABBV.US|faber_sma", "outcome": "screen: absent"}
+{"cell": "APT-USD.CC|trend", "outcome": "infeasible window ex ante"}
+{"cell": "APT-USD.CC|value", "outcome": "infeasible window ex ante"}
+{"cell": "APT-USD.CC|seasonality", "outcome": "infeasible window ex ante"}
+{"cell": "APT-USD.CC|short_term_reversal", "outcome": "infeasible window ex ante"}
+{"cell": "APT-USD.CC|breakout", "outcome": "infeasible window ex ante"}
+{"cell": "APT-USD.CC|faber_sma", "outcome": "infeasible window ex ante"}
+{"cell": "TMO.US|trend", "outcome": "screen: absent"}
+{"cell": "TMO.US|value", "outcome": "judged: FAILED"}
+{"cell": "TMO.US|seasonality", "outcome": "judged: FAILED"}
+{"cell": "TMO.US|short_term_reversal", "outcome": "judged: FAILED"}
+{"cell": "TMO.US|breakout", "outcome": "screen: absent"}
+{"cell": "TMO.US|faber_sma", "outcome": "screen: absent"}
+{"cell": "ETC-USD.CC|trend", "outcome": "screen: absent"}
+{"cell": "ETC-USD.CC|value", "outcome": "screen: absent"}
+{"cell": "ETC-USD.CC|seasonality", "outcome": "judged: FAILED"}
+{"cell": "ETC-USD.CC|short_term_reversal", "outcome": "screen: absent"}
+{"cell": "ETC-USD.CC|breakout", "outcome": "judged: FAILED"}
+{"cell": "ETC-USD.CC|faber_sma", "outcome": "screen: absent"}
+{"cell": "ISRG.US|trend", "outcome": "pilot: killed"}
+{"cell": "ISRG.US|value", "outcome": "judged: FAILED"}
+{"cell": "ISRG.US|seasonality", "outcome": "screen: absent"}
+{"cell": "ISRG.US|short_term_reversal", "outcome": "judged: FAILED"}
+{"cell": "ISRG.US|breakout", "outcome": "screen: absent"}
+{"cell": "ISRG.US|faber_sma", "outcome": "screen: absent"}
+{"cell": "POL-USD.CC|trend", "outcome": "infeasible window ex ante"}
+{"cell": "POL-USD.CC|value", "outcome": "infeasible window ex ante"}
+{"cell": "POL-USD.CC|seasonality", "outcome": "pilot: refused"}
+{"cell": "POL-USD.CC|short_term_reversal", "outcome": "infeasible window ex ante"}
+{"cell": "POL-USD.CC|breakout", "outcome": "infeasible window ex ante"}
+{"cell": "POL-USD.CC|faber_sma", "outcome": "infeasible window ex ante"}
+{"cell": "PG.US|trend", "outcome": "judged: FAILED"}
+{"cell": "PG.US|value", "outcome": "judged: FAILED"}
+{"cell": "PG.US|seasonality", "outcome": "judged: FAILED"}
+{"cell": "PG.US|short_term_reversal", "outcome": "judged: FAILED"}
+{"cell": "PG.US|breakout", "outcome": "screen: absent"}
+{"cell": "PG.US|faber_sma", "outcome": "screen: absent"}
+{"cell": "KAS-USD.CC|trend", "outcome": "infeasible window ex ante"}
+{"cell": "KAS-USD.CC|value", "outcome": "infeasible window ex ante"}
+{"cell": "KAS-USD.CC|seasonality", "outcome": "screen: absent"}
+{"cell": "KAS-USD.CC|short_term_reversal", "outcome": "infeasible window ex ante"}
+{"cell": "KAS-USD.CC|breakout", "outcome": "infeasible window ex ante"}
+{"cell": "KAS-USD.CC|faber_sma", "outcome": "infeasible window ex ante"}
+{"cell": "KO.US|trend", "outcome": "screen: absent"}
+{"cell": "KO.US|value", "outcome": "judged: FAILED"}
+{"cell": "KO.US|seasonality", "outcome": "screen: absent"}
+{"cell": "KO.US|short_term_reversal", "outcome": "judged: FAILED"}
+{"cell": "KO.US|breakout", "outcome": "screen: absent"}
+{"cell": "KO.US|faber_sma", "outcome": "screen: absent"}
+{"cell": "ALGO-USD.CC|trend", "outcome": "pilot: refused"}
+{"cell": "ALGO-USD.CC|value", "outcome": "screen: absent"}
+{"cell": "ALGO-USD.CC|seasonality", "outcome": "screen: absent"}
+{"cell": "ALGO-USD.CC|short_term_reversal", "outcome": "infeasible window ex ante"}
+{"cell": "ALGO-USD.CC|breakout", "outcome": "judged: FAILED"}
+{"cell": "ALGO-USD.CC|faber_sma", "outcome": "pilot: refused"}
+{"cell": "PEP.US|trend", "outcome": "screen: absent"}
+{"cell": "PEP.US|value", "outcome": "judged: FAILED"}
+{"cell": "PEP.US|seasonality", "outcome": "screen: absent"}
+{"cell": "PEP.US|short_term_reversal", "outcome": "judged: FAILED"}
+{"cell": "PEP.US|breakout", "outcome": "screen: absent"}
+{"cell": "PEP.US|faber_sma", "outcome": "screen: absent"}
+{"cell": "VET-USD.CC|trend", "outcome": "screen: absent"}
+{"cell": "VET-USD.CC|value", "outcome": "judged: FAILED"}
+{"cell": "VET-USD.CC|seasonality", "outcome": "screen: absent"}
+{"cell": "VET-USD.CC|short_term_reversal", "outcome": "infeasible window ex ante"}
+{"cell": "VET-USD.CC|breakout", "outcome": "judged: FAILED"}
+{"cell": "VET-USD.CC|faber_sma", "outcome": "pilot: refused"}
+{"cell": "CL.US|trend", "outcome": "screen: absent"}
+{"cell": "CL.US|value", "outcome": "judged: FAILED"}
+{"cell": "CL.US|seasonality", "outcome": "screen: absent"}
+{"cell": "CL.US|short_term_reversal", "outcome": "judged: FAILED"}
+{"cell": "CL.US|breakout", "outcome": "screen: absent"}
+{"cell": "CL.US|faber_sma", "outcome": "screen: absent"}
+{"cell": "STX-USD.CC|trend", "outcome": "infeasible window ex ante"}
+{"cell": "STX-USD.CC|value", "outcome": "infeasible window ex ante"}
+{"cell": "STX-USD.CC|seasonality", "outcome": "pilot: refused"}
+{"cell": "STX-USD.CC|short_term_reversal", "outcome": "infeasible window ex ante"}
+{"cell": "STX-USD.CC|breakout", "outcome": "infeasible window ex ante"}
+{"cell": "STX-USD.CC|faber_sma", "outcome": "infeasible window ex ante"}
+{"cell": "COST.US|trend", "outcome": "pilot: killed"}
+{"cell": "COST.US|value", "outcome": "pilot: killed"}
+{"cell": "COST.US|seasonality", "outcome": "screen: absent"}
+{"cell": "COST.US|short_term_reversal", "outcome": "judged: FAILED"}
+{"cell": "COST.US|breakout", "outcome": "screen: absent"}
+{"cell": "COST.US|faber_sma", "outcome": "screen: absent"}
+{"cell": "ARB-USD.CC|trend", "outcome": "infeasible window ex ante"}
+{"cell": "ARB-USD.CC|value", "outcome": "infeasible window ex ante"}
+{"cell": "ARB-USD.CC|seasonality", "outcome": "screen: absent"}
+{"cell": "ARB-USD.CC|short_term_reversal", "outcome": "infeasible window ex ante"}
+{"cell": "ARB-USD.CC|breakout", "outcome": "infeasible window ex ante"}
+{"cell": "ARB-USD.CC|faber_sma", "outcome": "infeasible window ex ante"}
+{"cell": "HD.US|trend", "outcome": "judged: FAILED"}
+{"cell": "HD.US|value", "outcome": "judged: FAILED"}
+{"cell": "HD.US|seasonality", "outcome": "screen: absent"}
+{"cell": "HD.US|short_term_reversal", "outcome": "pilot: killed"}
+{"cell": "HD.US|breakout", "outcome": "screen: absent"}
+{"cell": "HD.US|faber_sma", "outcome": "judged: FAILED"}
+{"cell": "OP-USD.CC|trend", "outcome": "infeasible window ex ante"}
+{"cell": "OP-USD.CC|value", "outcome": "infeasible window ex ante"}
+{"cell": "OP-USD.CC|seasonality", "outcome": "screen: absent"}
+{"cell": "OP-USD.CC|short_term_reversal", "outcome": "infeasible window ex ante"}
+{"cell": "OP-USD.CC|breakout", "outcome": "infeasible window ex ante"}
+{"cell": "OP-USD.CC|faber_sma", "outcome": "infeasible window ex ante"}
+{"cell": "NKE.US|trend", "outcome": "screen: absent"}
+{"cell": "NKE.US|value", "outcome": "screen: absent"}
+{"cell": "NKE.US|seasonality", "outcome": "screen: absent"}
+{"cell": "NKE.US|short_term_reversal", "outcome": "screen: absent"}
+{"cell": "NKE.US|breakout", "outcome": "screen: absent"}
+{"cell": "NKE.US|faber_sma", "outcome": "screen: absent"}
+{"cell": "FIL-USD.CC|trend", "outcome": "screen: absent"}
+{"cell": "FIL-USD.CC|value", "outcome": "pilot: killed"}
+{"cell": "FIL-USD.CC|seasonality", "outcome": "judged: FAILED"}
+{"cell": "FIL-USD.CC|short_term_reversal", "outcome": "infeasible window ex ante"}
+{"cell": "FIL-USD.CC|breakout", "outcome": "screen: absent"}
+{"cell": "FIL-USD.CC|faber_sma", "outcome": "screen: absent"}
+{"cell": "TJX.US|trend", "outcome": "screen: absent"}
+{"cell": "TJX.US|value", "outcome": "judged: FAILED"}
+{"cell": "TJX.US|seasonality", "outcome": "judged: FAILED"}
+{"cell": "TJX.US|short_term_reversal", "outcome": "judged: FAILED"}
+{"cell": "TJX.US|breakout", "outcome": "screen: absent"}
+{"cell": "TJX.US|faber_sma", "outcome": "screen: absent"}
+{"cell": "HBAR-USD.CC|trend", "outcome": "infeasible window ex ante"}
+{"cell": "HBAR-USD.CC|value", "outcome": "screen: absent"}
+{"cell": "HBAR-USD.CC|seasonality", "outcome": "screen: absent"}
+{"cell": "HBAR-USD.CC|short_term_reversal", "outcome": "infeasible window ex ante"}
+{"cell": "HBAR-USD.CC|breakout", "outcome": "judged: FAILED"}
+{"cell": "HBAR-USD.CC|faber_sma", "outcome": "pilot: refused"}
+{"cell": "TSLA.US|trend", "outcome": "judged: FAILED"}
+{"cell": "TSLA.US|value", "outcome": "judged: FAILED"}
+{"cell": "TSLA.US|seasonality", "outcome": "screen: absent"}
+{"cell": "TSLA.US|short_term_reversal", "outcome": "screen: absent"}
+{"cell": "TSLA.US|breakout", "outcome": "judged: FAILED"}
+{"cell": "TSLA.US|faber_sma", "outcome": "screen: absent"}
+{"cell": "TAO-USD.CC|trend", "outcome": "infeasible window ex ante"}
+{"cell": "TAO-USD.CC|value", "outcome": "infeasible window ex ante"}
+{"cell": "TAO-USD.CC|seasonality", "outcome": "screen: absent"}
+{"cell": "TAO-USD.CC|short_term_reversal", "outcome": "infeasible window ex ante"}
+{"cell": "TAO-USD.CC|breakout", "outcome": "infeasible window ex ante"}
+{"cell": "TAO-USD.CC|faber_sma", "outcome": "infeasible window ex ante"}
+{"cell": "XOM.US|trend", "outcome": "judged: FAILED"}

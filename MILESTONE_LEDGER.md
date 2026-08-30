@@ -24017,3 +24017,60 @@ REIT. Research-only: 7 commodity series + 4 equity index proxies.
 Rejected bucket: 30+ instruments, each with its reason, never re-asked.
 
 Status: **M14 BLOCKED, unchanged.**
+
+---
+
+## Addendum 138 — the tester read-back RATIFIED, with four binding corrections
+
+**Date:** 2026-08-30
+**Ruled by Hussain (instruction note dated 2026-08-28, received in
+session):** the testing-loop understanding is ratified as correct, with
+four corrections to apply before any build act. Named authoritative:
+`amos_testing_loop_v3.yaml` plus three companions —
+`amos_tester_calibration_v1.yaml`, `amos_streamlining_doctrine_v1.yaml`,
+`amos_shared_truth_layer_v1.yaml` — **pending vault commit and NOT yet
+on disk**: searched repo, vault and Downloads; only an SVG of the
+calibration spec exists. Per the no-unopened-citations rule, nothing
+from their internals is implemented until the files land; the
+corrections below are implemented from the note's own text, which
+carries them in full.
+
+### The four corrections (folded into both reference artifacts)
+
+1. **Two-lane scheduler cadence.** Slot fills within the ruled envelope,
+   demotions (one alarm), and sizing steps (monthly, T-R6) are
+   MEASUREMENT-LANE — any day, immediately, on measured evidence.
+   RESEARCH-LANE (batch boundaries only): envelope/slot-count changes,
+   slot-score weights, hysteresis margin, exchange-rate and threshold
+   rulings. A boundary-only scheduler gives back part of T-R6's
+   46.4%→76.5% alpha recovery.
+2. **Verdict ledger in the telemetry store.** Every
+   promote/hold/demote/retire written at decision time with channels
+   fired, evidence values, thresholds in force, batch id — the record
+   the calibration loop (M-R1–M-R7) consumes; omitting it orphans that
+   spec.
+3. **Sharia dossiers are a T1-phase deliverable.** Contract-level
+   dossiers per R-CL-21's three conditions (fully funded ·
+   deliverable/council-listed compliant · named-contract confirmation)
+   prepared for every envelope class while the ladder runs to T1 —
+   approval day is go day.
+4. **`bg_passes.jsonl` is cache, never truth.** The scorecard is the
+   single authority; before any strategy's first T0 run its feed entry
+   is verified (id + status=passed + spec hash); mismatch = defect,
+   halt that strategy's intake, report, never reconcile by trusting the
+   feed; verification logged through the attribution interface.
+
+Unchanged and ratified as stated: T-R1/2/3/4/5rev/6rev/7/8/9/11/12/
+14/15/16/17/18, and T2/T3 built-but-gated behind the authority. First
+deliverable stands: T0/T1/twin running continuously over every VERIFIED
+pass. Execution: one act per change, raw `git status --short` and
+`git diff --numstat` per act.
+
+Both artifact pages updated: "AMOS Testing Loop" (corrections section,
+two-lane scheduler) and "Testing Loop Build Order" (P1 DoD carries the
+verification and verdict-ledger requirements; P6 carries the dossier
+deliverable). Status banners moved from pending-approval to
+ratified-with-corrections.
+
+Status: **M14 BLOCKED, unchanged.** Build begins at P1 on the corrected
+order; the three companion YAMLs are awaited on disk.
