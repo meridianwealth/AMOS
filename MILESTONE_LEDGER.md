@@ -24246,3 +24246,31 @@ Raw verification: only the new test file and the live daemon's log in
 piece: the grey-field writer with the single-writer boundary pinned.
 
 Status: **M14 BLOCKED, unchanged.**
+
+---
+
+## Addendum 144 — tester P1 COMPLETE: the grey-field writer, and the single-writer boundary proven on the sheet
+
+**Date:** 2026-08-30
+**Suite:** 3,494 collected, 3,487 passed, 0 failed, 7 skipped — the
+delta is exactly the 5 grey-writer tests.
+
+`testing/grey_writer.py` closes P1. Grey is EXACTLY four columns, named
+by header — F26 Status, F26 Status reason, F25 Running score, and the
+observed counterparty act — and the module exposes no (row, column) API
+through which a fifth could travel. Pinned on the sheet, not in prose:
+after a full grey update, E9, F24 and F23 are byte-identical; a
+non-grey field is refused BY NAME as "the creation loop's ink"; status
+runs through `scorecard_row`'s own ratified-vocabulary check (reused,
+not re-implemented — R-002); and the tester NEVER creates rows — a
+missing row routes back through intake verification, not around it.
+
+**P1's Definition of Done is met in full:** verified intake (addendum
+139) · the decision-time telemetry store with all four shapes and the
+verdict ledger (143) · the grey writer with the boundary pinned (this).
+Next: P2, the T0 shadow parity runner, over the estate's passed rows
+(BH-ISUS-001 and the two AMD strategies once their scorecard rows
+carry the daemon-batch records).
+
+Status: **M14 BLOCKED, unchanged.** The continuous creation daemon runs
+alongside; the pass monitor stays armed.
