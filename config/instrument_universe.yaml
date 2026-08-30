@@ -83,11 +83,26 @@ equities_research_proxies:    # long unscreened histories; trade via equivalent 
   - {symbol: QQQ.US, source: eodhd, screening: FAIL-as-fund, equivalent: HLAL.US, field: adjusted_close}
   - {symbol: EEM.US, source: eodhd, screening: FAIL-as-fund, equivalent: ISDE.L, field: adjusted_close}
 
-commodities:                  # physical/allocated forms pass; futures forms are rejected
-  - {symbol: GLD.US,  source: eodhd, screening: PASS-physical-metal, note: "allocated gold trust; AAOIFI No.57", field: adjusted_close}
-  - {symbol: SLV.US,  source: eodhd, screening: PASS-physical-metal, note: "allocated silver trust", field: adjusted_close}
-  - {symbol: SGLN.L,  source: eodhd, screening: PASS-physical-metal, note: "iShares physical gold ETC (UCITS trade route)"}
-  - {symbol: GSG.US,  source: eodhd, screening: FAIL-futures-form, equivalent: SGLN.L, field: adjusted_close}
+commodities:   # ten, diverse (addendum 136): four precious metals with PHYSICAL
+               # trade routes (AAOIFI No.57 posture) and SPOT research series to 1990;
+               # six futures-form commodities held RESEARCH-ONLY — the contract form
+               # fails and no physical equivalent exists; nearest halal exposure is
+               # producer equities (already in equities_singles)
+  - {symbol: XAUUSD.FOREX, source: eodhd, commodity: gold, screening: PASS-physical-route, trade_via: "GLD.US / SGLN.L (allocated physical)", bars: 9954, from: '1990-01-02'}
+  - {symbol: XAGUSD.FOREX, source: eodhd, commodity: silver, screening: PASS-physical-route, trade_via: "SLV.US (allocated physical)", bars: 10504, from: '1990-01-02'}
+  - {symbol: XPTUSD.FOREX, source: eodhd, commodity: platinum, screening: PASS-physical-route, trade_via: "PPLT.US (allocated physical)", bars: 9606, from: '1990-01-02'}
+  - {symbol: XPDUSD.FOREX, source: eodhd, commodity: palladium, screening: PASS-physical-route, trade_via: "PALL.US (allocated physical)", bars: 9599, from: '1990-01-02'}
+  - {symbol: USO.US, source: eodhd, field: adjusted_close, commodity: wti_crude, screening: RESEARCH-ONLY-futures-form, trade_via: "none — producer equities are the nearest halal exposure", bars: 5129, from: '2006-04-10'}
+  - {symbol: UNG.US, source: eodhd, field: adjusted_close, commodity: natural_gas, screening: RESEARCH-ONLY-futures-form, trade_via: "none", bars: 4873, from: '2007-04-18'}
+  - {symbol: CPER.US, source: eodhd, field: adjusted_close, commodity: copper, screening: RESEARCH-ONLY-futures-form, trade_via: "none — FCX is the nearest producer exposure", bars: 3717, from: '2011-11-15'}
+  - {symbol: WEAT.US, source: eodhd, field: adjusted_close, commodity: wheat, screening: RESEARCH-ONLY-futures-form, trade_via: "none", bars: 3751, from: '2011-09-19'}
+  - {symbol: CORN.US, source: eodhd, field: adjusted_close, commodity: corn, screening: RESEARCH-ONLY-futures-form, trade_via: "none", bars: 4081, from: '2010-06-09'}
+  - {symbol: CANE.US, source: eodhd, field: adjusted_close, commodity: sugar, screening: RESEARCH-ONLY-futures-form, trade_via: "none", bars: 3611, from: '2011-09-19'}
+  # retired research proxies superseded by the spot series above:
+  - {symbol: GLD.US, source: eodhd, screening: PASS-physical-metal, note: "trade instrument for gold; research series is XAUUSD", field: adjusted_close}
+  - {symbol: SLV.US, source: eodhd, screening: PASS-physical-metal, note: "trade instrument for silver", field: adjusted_close}
+  - {symbol: SGLN.L, source: eodhd, screening: PASS-physical-metal, note: "UCITS gold trade route"}
+  - {symbol: GSG.US, source: eodhd, screening: FAIL-futures-form, equivalent: SGLN.L, field: adjusted_close}
 
 fixed_income:                 # sukuk pass; interest portfolios are rejected structurally
   - {symbol: SPSK.US, source: eodhd, screening: PASS-certified, note: "DJ Global Sukuk (Raqaba board)"}
@@ -97,16 +112,22 @@ real_estate:
   - {symbol: SPRE.US, source: eodhd, screening: PASS-certified, note: "S&P Global REIT Sharia"}
   - {symbol: VNQ.US,  source: eodhd, screening: FAIL-as-fund, equivalent: SPRE.US, field: adjusted_close}
 
-forex:                        # SPOT pairs; permissibility is conditional on the
-                              # contract form at the venue (no leverage, no
-                              # rollover interest / swap-free) — class rule
-                              # recorded, per-venue contract review before any
-                              # trade route is claimed
-  - {symbol: EURUSD.FOREX, source: eodhd, screening: CONDITIONAL-spot-form}
-  - {symbol: GBPUSD.FOREX, source: eodhd, screening: CONDITIONAL-spot-form}
-  - {symbol: USDJPY.FOREX, source: eodhd, screening: CONDITIONAL-spot-form}
-  - {symbol: AUDUSD.FOREX, source: eodhd, screening: CONDITIONAL-spot-form}
-  - {symbol: USDCHF.FOREX, source: eodhd, screening: CONDITIONAL-spot-form}
+forex:   # ten, diverse (addendum 136): reserve/safe-haven majors, commodity
+         # currencies, a European cross, the Asian hub, one EM pair. Class rule:
+         # bay al-sarf — SPOT currency exchange is permissible with immediate
+         # settlement; conditions at the venue (no leverage, no rollover
+         # interest / swap-free) finalise per venue contract review before any
+         # trade route is claimed. All series to 1990.
+  - {symbol: EURUSD.FOREX, source: eodhd, screening: CONDITIONAL-spot-form, role: reserve-major}
+  - {symbol: GBPUSD.FOREX, source: eodhd, screening: CONDITIONAL-spot-form, role: reserve-major}
+  - {symbol: USDJPY.FOREX, source: eodhd, screening: CONDITIONAL-spot-form, role: safe-haven}
+  - {symbol: USDCHF.FOREX, source: eodhd, screening: CONDITIONAL-spot-form, role: safe-haven}
+  - {symbol: AUDUSD.FOREX, source: eodhd, screening: CONDITIONAL-spot-form, role: commodity-currency}
+  - {symbol: NZDUSD.FOREX, source: eodhd, screening: CONDITIONAL-spot-form, role: commodity-currency}
+  - {symbol: USDCAD.FOREX, source: eodhd, screening: CONDITIONAL-spot-form, role: commodity-currency}
+  - {symbol: EURGBP.FOREX, source: eodhd, screening: CONDITIONAL-spot-form, role: european-cross}
+  - {symbol: USDSGD.FOREX, source: eodhd, screening: CONDITIONAL-spot-form, role: asian-hub}
+  - {symbol: USDZAR.FOREX, source: eodhd, screening: CONDITIONAL-spot-form, role: EM, note: "the interest differential is riba — spot price strategies only; any rollover-carry monetisation fails"}
 
 equities_singles:   # fifty diverse single equities, screened 2026-08-30 (addendum 135);
                     # business-activity screen + certified-index membership (grade B, dated snapshot);

@@ -23913,3 +23913,55 @@ Trade-route note: single equities have no eligibility records yet;
 research-first, per the addendum-127 flow.
 
 Status: **M14 BLOCKED, unchanged.**
+
+---
+
+## Addendum 136 — ten diverse forex pairs and ten diverse commodities, screened and registered
+
+**Date:** 2026-08-30
+**Suite:** 3,466 collected, 3,459 passed, 0 failed, 7 skipped.
+**Operator-directed:** ten forex, ten commodities — same diversity and
+screening exercise.
+
+### Forex — ten pairs, all series to 1990 (~9,600-9,900 bars each)
+
+Reserve majors (EURUSD, GBPUSD), safe-havens (USDJPY, USDCHF), commodity
+currencies (AUDUSD, NZDUSD, USDCAD), a European cross (EURGBP), the
+Asian hub (USDSGD), one EM pair (USDZAR). Screening is the CLASS RULE,
+registered per pair: **bay al-sarf** — spot currency exchange is
+permissible with immediate settlement; the conditions (no leverage, no
+rollover interest / swap-free) finalise per VENUE CONTRACT REVIEW before
+any trade route is claimed, so every pair sits at
+CONDITIONAL/NEEDS_LOOKTHROUGH in the register, decided by neither
+default. USDZAR carries its own warning verbatim: the interest
+differential IS riba — spot price strategies only; any strategy
+monetising rollover carry fails by construction.
+
+### Commodities — ten, split honestly by what a Muslim can actually hold
+
+**Four precious metals, fully tradeable** (AAOIFI No. 57 posture):
+gold, silver, platinum, palladium — SPOT research series to 1990
+(9,600-10,500 bars, far deeper than any ETF) with allocated-physical
+trade routes (GLD/SGLN, SLV, PPLT, PALL; PPLT and PALL newly registered
+PASS). **Six research-only**: WTI crude (USO), natural gas (UNG),
+copper (CPER), wheat (WEAT), corn (CORN), sugar (CANE) — each a
+futures-form fund registered FAIL as a trade instrument (the
+deferred-exchange contract), held as RESEARCH series because no
+physically-backed equivalent exists for these commodities; the nearest
+halal exposure is producer equities, already in `equities_singles`.
+Coffee (JO) was probed and excluded — delisted 2023, series dead.
+
+Two vendor boundaries recorded: the `.COMM` futures feed is
+subscription-gated (same shape as the fundamentals 403), and WTI has no
+spot series at the vendor — both routes exist if the operator upgrades
+the plan.
+
+### The universe now stands at
+
+50 crypto + 50 single equities + 5 screened equity funds + 4 equity
+research proxies + 10 commodities (+4 metal trade instruments) + 2
+fixed income + 2 real estate + 10 forex — every series API-fetched,
+every instrument carrying its screening verdict and basis in the
+append-only register.
+
+Status: **M14 BLOCKED, unchanged.**
