@@ -24503,3 +24503,24 @@ companion YAMLs (pending vault commit) · the hysteresis margin (T2's
 churn measurement, by its own rule).
 
 Status: **M14 BLOCKED, unchanged.**
+
+---
+
+## Addendum 150 — RULING: the Sharia authority is Hussain, interim, until the next update
+
+**Date:** 2026-08-31
+**Ruled by Hussain:** the Sharia authority is the operator himself, as
+an interim self-appointment "till the next update". Recorded at
+`data/compliance/authority_signoff.json` with the interim status
+explicit and supersession noted.
+
+**The distinction kept:** appointment and SIGN-OFF are two acts. The
+live gate (`require_authority`) opens per class only when the
+authority's review of that class's dossier is recorded in
+`classes_covered` with a dated signature — R-CL-21's contract-level
+condition. Five dossiers (117 named contracts) await that review; the
+record ships with `classes_covered: []`, so no order path opens from
+the appointment alone. Even with classes signed, no capital allocates
+while the slot envelope reads zero — the envelope is the second key.
+
+Status: **M14 BLOCKED, unchanged.**

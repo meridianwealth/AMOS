@@ -1,0 +1,7 @@
+{
+  "authority": "Hussain (operator) \u2014 INTERIM self-appointment until the next update; an external authority supersedes this record when appointed",
+  "appointed_on": "2026-08-31",
+  "signed_on": "",
+  "classes_covered": [],
+  "note": "Appointment recorded per operator instruction 2026-08-31. SIGN-OFF IS A SEPARATE ACT: the gate opens per class only when the authority reviews that class's dossier (data/compliance/dossiers/) and its name is added to classes_covered with signed_on dated. R-CL-21's contract-level condition is per class, never assumed."
+}

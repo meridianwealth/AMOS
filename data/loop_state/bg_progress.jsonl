@@ -1667,3 +1667,384 @@
 {"cell": "ISDW.L", "outcome": "no data: MalformedVendorResponseError"}
 {"cell": "ISDE.L", "outcome": "no data: MalformedVendorResponseError"}
 {"cell": "TON-USD.CC", "outcome": "gate: 151 bars < 504"}
+{"cell": "USDJPY.FOREX|trend|2026-08-30", "outcome": "pilot: killed"}
+{"cell": "USDJPY.FOREX|value|2026-08-30", "outcome": "judged: FAILED"}
+{"cell": "USDJPY.FOREX|seasonality|2026-08-30", "outcome": "judged: FAILED"}
+{"cell": "USDJPY.FOREX|short_term_reversal|2026-08-30", "outcome": "screen: absent"}
+{"cell": "USDJPY.FOREX|breakout|2026-08-30", "outcome": "pilot: killed"}
+{"cell": "USDJPY.FOREX|faber_sma|2026-08-30", "outcome": "judged: FAILED"}
+{"cell": "ISDW.L", "outcome": "no data: MalformedVendorResponseError"}
+{"cell": "ISDE.L", "outcome": "no data: MalformedVendorResponseError"}
+{"cell": "NZDUSD.FOREX|trend|2026-08-30", "outcome": "judged: FAILED"}
+{"cell": "NZDUSD.FOREX|value|2026-08-30", "outcome": "screen: absent"}
+{"cell": "NZDUSD.FOREX|seasonality|2026-08-30", "outcome": "screen: absent"}
+{"cell": "NZDUSD.FOREX|short_term_reversal|2026-08-30", "outcome": "screen: absent"}
+{"cell": "NZDUSD.FOREX|breakout|2026-08-30", "outcome": "pilot: killed"}
+{"cell": "NZDUSD.FOREX|faber_sma|2026-08-30", "outcome": "judged: FAILED"}
+{"cell": "USDCAD.FOREX|trend|2026-08-30", "outcome": "pilot: killed"}
+{"cell": "USDCAD.FOREX|value|2026-08-30", "outcome": "screen: absent"}
+{"cell": "USDCAD.FOREX|seasonality|2026-08-30", "outcome": "screen: absent"}
+{"cell": "USDCAD.FOREX|short_term_reversal|2026-08-30", "outcome": "judged: FAILED"}
+{"cell": "USDCAD.FOREX|breakout|2026-08-30", "outcome": "judged: FAILED"}
+{"cell": "USDCAD.FOREX|faber_sma|2026-08-30", "outcome": "screen: absent"}
+{"cell": "EURGBP.FOREX|trend|2026-08-30", "outcome": "judged: FAILED"}
+{"cell": "EURGBP.FOREX|value|2026-08-30", "outcome": "judged: FAILED"}
+{"cell": "EURGBP.FOREX|seasonality|2026-08-30", "outcome": "judged: FAILED"}
+{"cell": "EURGBP.FOREX|short_term_reversal|2026-08-30", "outcome": "judged: FAILED"}
+{"cell": "EURGBP.FOREX|breakout|2026-08-30", "outcome": "screen: absent"}
+{"cell": "EURGBP.FOREX|faber_sma|2026-08-30", "outcome": "judged: FAILED"}
+{"cell": "USDSGD.FOREX|trend|2026-08-30", "outcome": "pilot: killed"}
+{"cell": "USDSGD.FOREX|value|2026-08-30", "outcome": "screen: absent"}
+{"cell": "USDSGD.FOREX|seasonality|2026-08-30", "outcome": "judged: FAILED"}
+{"cell": "USDSGD.FOREX|short_term_reversal|2026-08-30", "outcome": "screen: absent"}
+{"cell": "USDSGD.FOREX|breakout|2026-08-30", "outcome": "judged: FAILED"}
+{"cell": "USDSGD.FOREX|faber_sma|2026-08-30", "outcome": "judged: FAILED"}
+{"cell": "TON-USD.CC", "outcome": "gate: 151 bars < 504"}
+{"cell": "ISDW.L", "outcome": "no data: MalformedVendorResponseError"}
+{"cell": "ISDE.L", "outcome": "no data: MalformedVendorResponseError"}
+{"cell": "TON-USD.CC", "outcome": "gate: 151 bars < 504"}
+{"cell": "ISDW.L", "outcome": "no data: MalformedVendorResponseError"}
+{"cell": "XPDUSD.FOREX|trend|2026-08-30", "outcome": "judged: FAILED"}
+{"cell": "XPDUSD.FOREX|value|2026-08-30", "outcome": "screen: absent"}
+{"cell": "XPDUSD.FOREX|seasonality|2026-08-30", "outcome": "judged: FAILED"}
+{"cell": "XPDUSD.FOREX|short_term_reversal|2026-08-30", "outcome": "judged: FAILED"}
+{"cell": "XPDUSD.FOREX|breakout|2026-08-30", "outcome": "judged: FAILED"}
+{"cell": "XPDUSD.FOREX|faber_sma|2026-08-30", "outcome": "judged: FAILED"}
+{"cell": "USDCHF.FOREX|trend|2026-08-30", "outcome": "judged: FAILED"}
+{"cell": "USDCHF.FOREX|value|2026-08-30", "outcome": "judged: FAILED"}
+{"cell": "USDCHF.FOREX|seasonality|2026-08-30", "outcome": "judged: FAILED"}
+{"cell": "USDCHF.FOREX|short_term_reversal|2026-08-30", "outcome": "screen: absent"}
+{"cell": "USDCHF.FOREX|breakout|2026-08-30", "outcome": "screen: absent"}
+{"cell": "USDCHF.FOREX|faber_sma|2026-08-30", "outcome": "screen: absent"}
+{"cell": "ISDE.L", "outcome": "no data: MalformedVendorResponseError"}
+{"cell": "AUDUSD.FOREX|trend|2026-08-30", "outcome": "judged: FAILED"}
+{"cell": "AUDUSD.FOREX|value|2026-08-30", "outcome": "screen: absent"}
+{"cell": "AUDUSD.FOREX|seasonality|2026-08-30", "outcome": "judged: FAILED"}
+{"cell": "AUDUSD.FOREX|short_term_reversal|2026-08-30", "outcome": "screen: absent"}
+{"cell": "AUDUSD.FOREX|breakout|2026-08-30", "outcome": "screen: absent"}
+{"cell": "AUDUSD.FOREX|faber_sma|2026-08-30", "outcome": "judged: FAILED"}
+{"cell": "TON-USD.CC", "outcome": "gate: 151 bars < 504"}
+{"cell": "ISDW.L", "outcome": "no data: MalformedVendorResponseError"}
+{"cell": "ISDE.L", "outcome": "no data: MalformedVendorResponseError"}
+{"cell": "TON-USD.CC", "outcome": "gate: 151 bars < 504"}
+{"cell": "XPTUSD.FOREX|trend|2026-08-30", "outcome": "pilot: killed"}
+{"cell": "XPTUSD.FOREX|value|2026-08-30", "outcome": "screen: absent"}
+{"cell": "XPTUSD.FOREX|seasonality|2026-08-30", "outcome": "judged: FAILED"}
+{"cell": "XPTUSD.FOREX|short_term_reversal|2026-08-30", "outcome": "judged: FAILED"}
+{"cell": "XPTUSD.FOREX|breakout|2026-08-30", "outcome": "screen: absent"}
+{"cell": "XPTUSD.FOREX|faber_sma|2026-08-30", "outcome": "judged: FAILED"}
+{"cell": "ISDW.L", "outcome": "no data: MalformedVendorResponseError"}
+{"cell": "ISDE.L", "outcome": "no data: MalformedVendorResponseError"}
+{"cell": "TON-USD.CC", "outcome": "gate: 151 bars < 504"}
+{"cell": "XRP-USD.CC|trend|2026-08-30", "outcome": "pilot: refused"}
+{"cell": "XRP-USD.CC|value|2026-08-30", "outcome": "screen: absent"}
+{"cell": "XRP-USD.CC|seasonality|2026-08-30", "outcome": "judged: FAILED"}
+{"cell": "XRP-USD.CC|short_term_reversal|2026-08-30", "outcome": "screen: absent"}
+{"cell": "XRP-USD.CC|breakout|2026-08-30", "outcome": "judged: FAILED"}
+{"cell": "XRP-USD.CC|faber_sma|2026-08-30", "outcome": "pilot: killed"}
+{"cell": "SOL-USD.CC|trend|2026-08-30", "outcome": "infeasible window ex ante"}
+{"cell": "SOL-USD.CC|value|2026-08-30", "outcome": "screen: absent"}
+{"cell": "SOL-USD.CC|seasonality|2026-08-30", "outcome": "judged: FAILED"}
+{"cell": "SOL-USD.CC|short_term_reversal|2026-08-30", "outcome": "infeasible window ex ante"}
+{"cell": "SOL-USD.CC|breakout|2026-08-30", "outcome": "pilot: killed"}
+{"cell": "SOL-USD.CC|faber_sma|2026-08-30", "outcome": "pilot: refused"}
+{"cell": "ISDW.L", "outcome": "no data: MalformedVendorResponseError"}
+{"cell": "ADA-USD.CC|trend|2026-08-30", "outcome": "pilot: refused"}
+{"cell": "ADA-USD.CC|value|2026-08-30", "outcome": "screen: absent"}
+{"cell": "ADA-USD.CC|seasonality|2026-08-30", "outcome": "screen: absent"}
+{"cell": "ADA-USD.CC|short_term_reversal|2026-08-30", "outcome": "infeasible window ex ante"}
+{"cell": "ADA-USD.CC|breakout|2026-08-30", "outcome": "judged: FAILED"}
+{"cell": "ADA-USD.CC|faber_sma|2026-08-30", "outcome": "pilot: refused"}
+{"cell": "ISDE.L", "outcome": "no data: MalformedVendorResponseError"}
+{"cell": "LINK-USD.CC|trend|2026-08-30", "outcome": "pilot: refused"}
+{"cell": "LINK-USD.CC|value|2026-08-30", "outcome": "screen: absent"}
+{"cell": "LINK-USD.CC|seasonality|2026-08-30", "outcome": "screen: absent"}
+{"cell": "LINK-USD.CC|short_term_reversal|2026-08-30", "outcome": "infeasible window ex ante"}
+{"cell": "LINK-USD.CC|breakout|2026-08-30", "outcome": "pilot: killed"}
+{"cell": "LINK-USD.CC|faber_sma|2026-08-30", "outcome": "screen: absent"}
+{"cell": "AVAX-USD.CC|trend|2026-08-30", "outcome": "infeasible window ex ante"}
+{"cell": "AVAX-USD.CC|value|2026-08-30", "outcome": "screen: absent"}
+{"cell": "AVAX-USD.CC|seasonality|2026-08-30", "outcome": "judged: FAILED"}
+{"cell": "AVAX-USD.CC|short_term_reversal|2026-08-30", "outcome": "infeasible window ex ante"}
+{"cell": "AVAX-USD.CC|breakout|2026-08-30", "outcome": "pilot: refused"}
+{"cell": "AVAX-USD.CC|faber_sma|2026-08-30", "outcome": "pilot: refused"}
+{"cell": "DOT-USD.CC|trend|2026-08-30", "outcome": "infeasible window ex ante"}
+{"cell": "DOT-USD.CC|value|2026-08-30", "outcome": "infeasible window ex ante"}
+{"cell": "DOT-USD.CC|seasonality|2026-08-30", "outcome": "screen: absent"}
+{"cell": "DOT-USD.CC|short_term_reversal|2026-08-30", "outcome": "infeasible window ex ante"}
+{"cell": "DOT-USD.CC|breakout|2026-08-30", "outcome": "pilot: refused"}
+{"cell": "DOT-USD.CC|faber_sma|2026-08-30", "outcome": "screen: absent"}
+{"cell": "ATOM-USD.CC|trend|2026-08-30", "outcome": "screen: absent"}
+{"cell": "ATOM-USD.CC|value|2026-08-30", "outcome": "screen: absent"}
+{"cell": "ATOM-USD.CC|seasonality|2026-08-30", "outcome": "judged: FAILED"}
+{"cell": "ATOM-USD.CC|short_term_reversal|2026-08-30", "outcome": "infeasible window ex ante"}
+{"cell": "ATOM-USD.CC|breakout|2026-08-30", "outcome": "judged: FAILED"}
+{"cell": "ATOM-USD.CC|faber_sma|2026-08-30", "outcome": "screen: absent"}
+{"cell": "XLM-USD.CC|trend|2026-08-30", "outcome": "pilot: refused"}
+{"cell": "XLM-USD.CC|value|2026-08-30", "outcome": "screen: absent"}
+{"cell": "XLM-USD.CC|seasonality|2026-08-30", "outcome": "screen: absent"}
+{"cell": "XLM-USD.CC|short_term_reversal|2026-08-30", "outcome": "screen: absent"}
+{"cell": "XLM-USD.CC|breakout|2026-08-30", "outcome": "judged: FAILED"}
+{"cell": "XLM-USD.CC|faber_sma|2026-08-30", "outcome": "pilot: killed"}
+{"cell": "TRX-USD.CC|trend|2026-08-30", "outcome": "screen: absent"}
+{"cell": "TRX-USD.CC|value|2026-08-30", "outcome": "screen: absent"}
+{"cell": "TRX-USD.CC|seasonality|2026-08-30", "outcome": "pilot: killed"}
+{"cell": "TRX-USD.CC|short_term_reversal|2026-08-30", "outcome": "infeasible window ex ante"}
+{"cell": "TRX-USD.CC|breakout|2026-08-30", "outcome": "screen: absent"}
+{"cell": "TRX-USD.CC|faber_sma|2026-08-30", "outcome": "screen: absent"}
+{"cell": "TON-USD.CC", "outcome": "gate: 151 bars < 504"}
+{"cell": "LTC-USD.CC|trend|2026-08-30", "outcome": "pilot: refused"}
+{"cell": "LTC-USD.CC|value|2026-08-30", "outcome": "screen: absent"}
+{"cell": "LTC-USD.CC|seasonality|2026-08-30", "outcome": "judged: FAILED"}
+{"cell": "LTC-USD.CC|short_term_reversal|2026-08-30", "outcome": "screen: absent"}
+{"cell": "LTC-USD.CC|breakout|2026-08-30", "outcome": "pilot: killed"}
+{"cell": "LTC-USD.CC|faber_sma|2026-08-30", "outcome": "judged: FAILED"}
+{"cell": "BCH-USD.CC|trend|2026-08-30", "outcome": "pilot: refused"}
+{"cell": "BCH-USD.CC|value|2026-08-30", "outcome": "screen: absent"}
+{"cell": "BCH-USD.CC|seasonality|2026-08-30", "outcome": "judged: FAILED"}
+{"cell": "BCH-USD.CC|short_term_reversal|2026-08-30", "outcome": "infeasible window ex ante"}
+{"cell": "BCH-USD.CC|breakout|2026-08-30", "outcome": "judged: FAILED"}
+{"cell": "BCH-USD.CC|faber_sma|2026-08-30", "outcome": "pilot: refused"}
+{"cell": "NEAR-USD.CC|trend|2026-08-30", "outcome": "infeasible window ex ante"}
+{"cell": "NEAR-USD.CC|value|2026-08-30", "outcome": "infeasible window ex ante"}
+{"cell": "NEAR-USD.CC|seasonality|2026-08-30", "outcome": "judged: FAILED"}
+{"cell": "NEAR-USD.CC|short_term_reversal|2026-08-30", "outcome": "infeasible window ex ante"}
+{"cell": "NEAR-USD.CC|breakout|2026-08-30", "outcome": "pilot: refused"}
+{"cell": "NEAR-USD.CC|faber_sma|2026-08-30", "outcome": "pilot: refused"}
+{"cell": "ETC-USD.CC|trend|2026-08-30", "outcome": "screen: absent"}
+{"cell": "ETC-USD.CC|value|2026-08-30", "outcome": "screen: absent"}
+{"cell": "ETC-USD.CC|seasonality|2026-08-30", "outcome": "judged: FAILED"}
+{"cell": "ETC-USD.CC|short_term_reversal|2026-08-30", "outcome": "screen: absent"}
+{"cell": "ETC-USD.CC|breakout|2026-08-30", "outcome": "judged: FAILED"}
+{"cell": "ETC-USD.CC|faber_sma|2026-08-30", "outcome": "screen: absent"}
+{"cell": "KAS-USD.CC|trend|2026-08-30", "outcome": "infeasible window ex ante"}
+{"cell": "KAS-USD.CC|value|2026-08-30", "outcome": "infeasible window ex ante"}
+{"cell": "KAS-USD.CC|seasonality|2026-08-30", "outcome": "screen: absent"}
+{"cell": "KAS-USD.CC|short_term_reversal|2026-08-30", "outcome": "infeasible window ex ante"}
+{"cell": "KAS-USD.CC|breakout|2026-08-30", "outcome": "infeasible window ex ante"}
+{"cell": "KAS-USD.CC|faber_sma|2026-08-30", "outcome": "infeasible window ex ante"}
+{"cell": "ALGO-USD.CC|trend|2026-08-30", "outcome": "pilot: refused"}
+{"cell": "ALGO-USD.CC|value|2026-08-30", "outcome": "screen: absent"}
+{"cell": "ALGO-USD.CC|seasonality|2026-08-30", "outcome": "screen: absent"}
+{"cell": "ALGO-USD.CC|short_term_reversal|2026-08-30", "outcome": "infeasible window ex ante"}
+{"cell": "ALGO-USD.CC|breakout|2026-08-30", "outcome": "judged: FAILED"}
+{"cell": "ALGO-USD.CC|faber_sma|2026-08-30", "outcome": "pilot: refused"}
+{"cell": "VET-USD.CC|trend|2026-08-30", "outcome": "screen: absent"}
+{"cell": "VET-USD.CC|value|2026-08-30", "outcome": "judged: FAILED"}
+{"cell": "VET-USD.CC|seasonality|2026-08-30", "outcome": "screen: absent"}
+{"cell": "VET-USD.CC|short_term_reversal|2026-08-30", "outcome": "infeasible window ex ante"}
+{"cell": "VET-USD.CC|breakout|2026-08-30", "outcome": "judged: FAILED"}
+{"cell": "VET-USD.CC|faber_sma|2026-08-30", "outcome": "pilot: refused"}
+{"cell": "ARB-USD.CC|trend|2026-08-30", "outcome": "infeasible window ex ante"}
+{"cell": "ARB-USD.CC|value|2026-08-30", "outcome": "infeasible window ex ante"}
+{"cell": "ARB-USD.CC|seasonality|2026-08-30", "outcome": "screen: absent"}
+{"cell": "ARB-USD.CC|short_term_reversal|2026-08-30", "outcome": "infeasible window ex ante"}
+{"cell": "ARB-USD.CC|breakout|2026-08-30", "outcome": "infeasible window ex ante"}
+{"cell": "ARB-USD.CC|faber_sma|2026-08-30", "outcome": "infeasible window ex ante"}
+{"cell": "OP-USD.CC|trend|2026-08-30", "outcome": "infeasible window ex ante"}
+{"cell": "OP-USD.CC|value|2026-08-30", "outcome": "infeasible window ex ante"}
+{"cell": "OP-USD.CC|seasonality|2026-08-30", "outcome": "screen: absent"}
+{"cell": "OP-USD.CC|short_term_reversal|2026-08-30", "outcome": "infeasible window ex ante"}
+{"cell": "OP-USD.CC|breakout|2026-08-30", "outcome": "infeasible window ex ante"}
+{"cell": "OP-USD.CC|faber_sma|2026-08-30", "outcome": "infeasible window ex ante"}
+{"cell": "FIL-USD.CC|trend|2026-08-30", "outcome": "screen: absent"}
+{"cell": "FIL-USD.CC|value|2026-08-30", "outcome": "pilot: killed"}
+{"cell": "FIL-USD.CC|seasonality|2026-08-30", "outcome": "judged: FAILED"}
+{"cell": "FIL-USD.CC|short_term_reversal|2026-08-30", "outcome": "infeasible window ex ante"}
+{"cell": "FIL-USD.CC|breakout|2026-08-30", "outcome": "screen: absent"}
+{"cell": "FIL-USD.CC|faber_sma|2026-08-30", "outcome": "screen: absent"}
+{"cell": "HBAR-USD.CC|trend|2026-08-30", "outcome": "infeasible window ex ante"}
+{"cell": "HBAR-USD.CC|value|2026-08-30", "outcome": "screen: absent"}
+{"cell": "HBAR-USD.CC|seasonality|2026-08-30", "outcome": "screen: absent"}
+{"cell": "HBAR-USD.CC|short_term_reversal|2026-08-30", "outcome": "infeasible window ex ante"}
+{"cell": "HBAR-USD.CC|breakout|2026-08-30", "outcome": "judged: FAILED"}
+{"cell": "HBAR-USD.CC|faber_sma|2026-08-30", "outcome": "pilot: refused"}
+{"cell": "TAO-USD.CC|trend|2026-08-30", "outcome": "infeasible window ex ante"}
+{"cell": "TAO-USD.CC|value|2026-08-30", "outcome": "infeasible window ex ante"}
+{"cell": "TAO-USD.CC|seasonality|2026-08-30", "outcome": "screen: absent"}
+{"cell": "TAO-USD.CC|short_term_reversal|2026-08-30", "outcome": "infeasible window ex ante"}
+{"cell": "TAO-USD.CC|breakout|2026-08-30", "outcome": "infeasible window ex ante"}
+{"cell": "TAO-USD.CC|faber_sma|2026-08-30", "outcome": "infeasible window ex ante"}
+{"cell": "FET-USD.CC|trend|2026-08-30", "outcome": "pilot: refused"}
+{"cell": "FET-USD.CC|value|2026-08-30", "outcome": "screen: absent"}
+{"cell": "FET-USD.CC|seasonality|2026-08-30", "outcome": "screen: absent"}
+{"cell": "FET-USD.CC|short_term_reversal|2026-08-30", "outcome": "infeasible window ex ante"}
+{"cell": "FET-USD.CC|breakout|2026-08-30", "outcome": "pilot: killed"}
+{"cell": "FET-USD.CC|faber_sma|2026-08-30", "outcome": "pilot: refused"}
+{"cell": "SEI-USD.CC|trend|2026-08-30", "outcome": "infeasible window ex ante"}
+{"cell": "SEI-USD.CC|value|2026-08-30", "outcome": "infeasible window ex ante"}
+{"cell": "SEI-USD.CC|seasonality|2026-08-30", "outcome": "screen: absent"}
+{"cell": "SEI-USD.CC|short_term_reversal|2026-08-30", "outcome": "infeasible window ex ante"}
+{"cell": "SEI-USD.CC|breakout|2026-08-30", "outcome": "infeasible window ex ante"}
+{"cell": "SEI-USD.CC|faber_sma|2026-08-30", "outcome": "infeasible window ex ante"}
+{"cell": "TIA-USD.CC|trend|2026-08-30", "outcome": "infeasible window ex ante"}
+{"cell": "TIA-USD.CC|value|2026-08-30", "outcome": "infeasible window ex ante"}
+{"cell": "TIA-USD.CC|seasonality|2026-08-30", "outcome": "infeasible window ex ante"}
+{"cell": "TIA-USD.CC|short_term_reversal|2026-08-30", "outcome": "infeasible window ex ante"}
+{"cell": "TIA-USD.CC|breakout|2026-08-30", "outcome": "infeasible window ex ante"}
+{"cell": "TIA-USD.CC|faber_sma|2026-08-30", "outcome": "infeasible window ex ante"}
+{"cell": "THETA-USD.CC|trend|2026-08-30", "outcome": "pilot: refused"}
+{"cell": "THETA-USD.CC|value|2026-08-30", "outcome": "screen: absent"}
+{"cell": "THETA-USD.CC|seasonality|2026-08-30", "outcome": "pilot: killed"}
+{"cell": "THETA-USD.CC|short_term_reversal|2026-08-30", "outcome": "infeasible window ex ante"}
+{"cell": "THETA-USD.CC|breakout|2026-08-30", "outcome": "judged: FAILED"}
+{"cell": "THETA-USD.CC|faber_sma|2026-08-30", "outcome": "pilot: refused"}
+{"cell": "AR-USD.CC|trend|2026-08-30", "outcome": "infeasible window ex ante"}
+{"cell": "AR-USD.CC|value|2026-08-30", "outcome": "screen: absent"}
+{"cell": "AR-USD.CC|seasonality|2026-08-30", "outcome": "screen: absent"}
+{"cell": "AR-USD.CC|short_term_reversal|2026-08-30", "outcome": "infeasible window ex ante"}
+{"cell": "AR-USD.CC|breakout|2026-08-30", "outcome": "pilot: refused"}
+{"cell": "AR-USD.CC|faber_sma|2026-08-30", "outcome": "pilot: refused"}
+{"cell": "EOS-USD.CC|trend|2026-08-30", "outcome": "screen: absent"}
+{"cell": "EOS-USD.CC|value|2026-08-30", "outcome": "screen: absent"}
+{"cell": "EOS-USD.CC|seasonality|2026-08-30", "outcome": "screen: absent"}
+{"cell": "EOS-USD.CC|short_term_reversal|2026-08-30", "outcome": "infeasible window ex ante"}
+{"cell": "EOS-USD.CC|breakout|2026-08-30", "outcome": "judged: FAILED"}
+{"cell": "EOS-USD.CC|faber_sma|2026-08-30", "outcome": "screen: absent"}
+{"cell": "FLOW-USD.CC|trend|2026-08-30", "outcome": "infeasible window ex ante"}
+{"cell": "FLOW-USD.CC|value|2026-08-30", "outcome": "infeasible window ex ante"}
+{"cell": "FLOW-USD.CC|seasonality|2026-08-30", "outcome": "screen: absent"}
+{"cell": "FLOW-USD.CC|short_term_reversal|2026-08-30", "outcome": "infeasible window ex ante"}
+{"cell": "FLOW-USD.CC|breakout|2026-08-30", "outcome": "pilot: refused"}
+{"cell": "FLOW-USD.CC|faber_sma|2026-08-30", "outcome": "infeasible window ex ante"}
+{"cell": "EGLD-USD.CC|trend|2026-08-30", "outcome": "infeasible window ex ante"}
+{"cell": "EGLD-USD.CC|value|2026-08-30", "outcome": "infeasible window ex ante"}
+{"cell": "EGLD-USD.CC|seasonality|2026-08-30", "outcome": "screen: absent"}
+{"cell": "EGLD-USD.CC|short_term_reversal|2026-08-30", "outcome": "infeasible window ex ante"}
+{"cell": "EGLD-USD.CC|breakout|2026-08-30", "outcome": "pilot: refused"}
+{"cell": "EGLD-USD.CC|faber_sma|2026-08-30", "outcome": "pilot: refused"}
+{"cell": "XTZ-USD.CC|trend|2026-08-30", "outcome": "screen: absent"}
+{"cell": "XTZ-USD.CC|value|2026-08-30", "outcome": "screen: absent"}
+{"cell": "XTZ-USD.CC|seasonality|2026-08-30", "outcome": "screen: absent"}
+{"cell": "XTZ-USD.CC|short_term_reversal|2026-08-30", "outcome": "infeasible window ex ante"}
+{"cell": "XTZ-USD.CC|breakout|2026-08-30", "outcome": "pilot: killed"}
+{"cell": "XTZ-USD.CC|faber_sma|2026-08-30", "outcome": "screen: absent"}
+{"cell": "QNT-USD.CC|trend|2026-08-30", "outcome": "screen: absent"}
+{"cell": "QNT-USD.CC|value|2026-08-30", "outcome": "screen: absent"}
+{"cell": "QNT-USD.CC|seasonality|2026-08-30", "outcome": "screen: absent"}
+{"cell": "QNT-USD.CC|short_term_reversal|2026-08-30", "outcome": "infeasible window ex ante"}
+{"cell": "QNT-USD.CC|breakout|2026-08-30", "outcome": "judged: FAILED"}
+{"cell": "QNT-USD.CC|faber_sma|2026-08-30", "outcome": "pilot: killed"}
+{"cell": "HNT-USD.CC|trend|2026-08-30", "outcome": "infeasible window ex ante"}
+{"cell": "HNT-USD.CC|value|2026-08-30", "outcome": "screen: absent"}
+{"cell": "HNT-USD.CC|seasonality|2026-08-30", "outcome": "pilot: killed"}
+{"cell": "HNT-USD.CC|short_term_reversal|2026-08-30", "outcome": "infeasible window ex ante"}
+{"cell": "HNT-USD.CC|breakout|2026-08-30", "outcome": "pilot: refused"}
+{"cell": "HNT-USD.CC|faber_sma|2026-08-30", "outcome": "pilot: refused"}
+{"cell": "ENS-USD.CC|trend|2026-08-30", "outcome": "infeasible window ex ante"}
+{"cell": "ENS-USD.CC|value|2026-08-30", "outcome": "infeasible window ex ante"}
+{"cell": "ENS-USD.CC|seasonality|2026-08-30", "outcome": "screen: absent"}
+{"cell": "ENS-USD.CC|short_term_reversal|2026-08-30", "outcome": "infeasible window ex ante"}
+{"cell": "ENS-USD.CC|breakout|2026-08-30", "outcome": "pilot: refused"}
+{"cell": "ENS-USD.CC|faber_sma|2026-08-30", "outcome": "infeasible window ex ante"}
+{"cell": "IOTA-USD.CC|trend|2026-08-30", "outcome": "pilot: refused"}
+{"cell": "IOTA-USD.CC|value|2026-08-30", "outcome": "screen: absent"}
+{"cell": "IOTA-USD.CC|seasonality|2026-08-30", "outcome": "pilot: killed"}
+{"cell": "IOTA-USD.CC|short_term_reversal|2026-08-30", "outcome": "infeasible window ex ante"}
+{"cell": "IOTA-USD.CC|breakout|2026-08-30", "outcome": "judged: FAILED"}
+{"cell": "IOTA-USD.CC|faber_sma|2026-08-30", "outcome": "screen: absent"}
+{"cell": "MINA-USD.CC|trend|2026-08-30", "outcome": "infeasible window ex ante"}
+{"cell": "MINA-USD.CC|value|2026-08-30", "outcome": "infeasible window ex ante"}
+{"cell": "MINA-USD.CC|seasonality|2026-08-30", "outcome": "screen: absent"}
+{"cell": "MINA-USD.CC|short_term_reversal|2026-08-30", "outcome": "infeasible window ex ante"}
+{"cell": "MINA-USD.CC|breakout|2026-08-30", "outcome": "pilot: refused"}
+{"cell": "MINA-USD.CC|faber_sma|2026-08-30", "outcome": "infeasible window ex ante"}
+{"cell": "XDC-USD.CC|trend|2026-08-30", "outcome": "pilot: refused"}
+{"cell": "XDC-USD.CC|value|2026-08-30", "outcome": "pilot: killed"}
+{"cell": "XDC-USD.CC|seasonality|2026-08-30", "outcome": "screen: absent"}
+{"cell": "XDC-USD.CC|short_term_reversal|2026-08-30", "outcome": "infeasible window ex ante"}
+{"cell": "XDC-USD.CC|breakout|2026-08-30", "outcome": "judged: FAILED"}
+{"cell": "XDC-USD.CC|faber_sma|2026-08-30", "outcome": "pilot: refused"}
+{"cell": "DASH-USD.CC|trend|2026-08-30", "outcome": "pilot: killed"}
+{"cell": "DASH-USD.CC|value|2026-08-30", "outcome": "screen: absent"}
+{"cell": "DASH-USD.CC|seasonality|2026-08-30", "outcome": "judged: FAILED"}
+{"cell": "DASH-USD.CC|short_term_reversal|2026-08-30", "outcome": "screen: absent"}
+{"cell": "DASH-USD.CC|breakout|2026-08-30", "outcome": "pilot: killed"}
+{"cell": "DASH-USD.CC|faber_sma|2026-08-30", "outcome": "pilot: killed"}
+{"cell": "CFX-USD.CC|trend|2026-08-30", "outcome": "infeasible window ex ante"}
+{"cell": "CFX-USD.CC|value|2026-08-30", "outcome": "infeasible window ex ante"}
+{"cell": "CFX-USD.CC|seasonality|2026-08-30", "outcome": "screen: absent"}
+{"cell": "CFX-USD.CC|short_term_reversal|2026-08-30", "outcome": "infeasible window ex ante"}
+{"cell": "CFX-USD.CC|breakout|2026-08-30", "outcome": "screen: absent"}
+{"cell": "CFX-USD.CC|faber_sma|2026-08-30", "outcome": "pilot: refused"}
+{"cell": "AKT-USD.CC|trend|2026-08-30", "outcome": "infeasible window ex ante"}
+{"cell": "AKT-USD.CC|value|2026-08-30", "outcome": "infeasible window ex ante"}
+{"cell": "AKT-USD.CC|seasonality|2026-08-30", "outcome": "screen: absent"}
+{"cell": "AKT-USD.CC|short_term_reversal|2026-08-30", "outcome": "infeasible window ex ante"}
+{"cell": "AKT-USD.CC|breakout|2026-08-30", "outcome": "pilot: killed"}
+{"cell": "AKT-USD.CC|faber_sma|2026-08-30", "outcome": "pilot: refused"}
+{"cell": "CKB-USD.CC|trend|2026-08-30", "outcome": "infeasible window ex ante"}
+{"cell": "CKB-USD.CC|value|2026-08-30", "outcome": "screen: absent"}
+{"cell": "CKB-USD.CC|seasonality|2026-08-30", "outcome": "screen: absent"}
+{"cell": "CKB-USD.CC|short_term_reversal|2026-08-30", "outcome": "infeasible window ex ante"}
+{"cell": "CKB-USD.CC|breakout|2026-08-30", "outcome": "pilot: killed"}
+{"cell": "CKB-USD.CC|faber_sma|2026-08-30", "outcome": "screen: absent"}
+{"cell": "GLMR-USD.CC|trend|2026-08-30", "outcome": "infeasible window ex ante"}
+{"cell": "GLMR-USD.CC|value|2026-08-30", "outcome": "infeasible window ex ante"}
+{"cell": "GLMR-USD.CC|seasonality|2026-08-30", "outcome": "screen: absent"}
+{"cell": "GLMR-USD.CC|short_term_reversal|2026-08-30", "outcome": "infeasible window ex ante"}
+{"cell": "GLMR-USD.CC|breakout|2026-08-30", "outcome": "infeasible window ex ante"}
+{"cell": "GLMR-USD.CC|faber_sma|2026-08-30", "outcome": "infeasible window ex ante"}
+{"cell": "CELO-USD.CC|trend|2026-08-30", "outcome": "infeasible window ex ante"}
+{"cell": "CELO-USD.CC|value|2026-08-30", "outcome": "judged: FAILED"}
+{"cell": "CELO-USD.CC|seasonality|2026-08-30", "outcome": "pilot: killed"}
+{"cell": "CELO-USD.CC|short_term_reversal|2026-08-30", "outcome": "infeasible window ex ante"}
+{"cell": "CELO-USD.CC|breakout|2026-08-30", "outcome": "screen: absent"}
+{"cell": "CELO-USD.CC|faber_sma|2026-08-30", "outcome": "screen: absent"}
+{"cell": "XAUUSD.FOREX|trend|2026-08-30", "outcome": "pilot: killed"}
+{"cell": "XAUUSD.FOREX|value|2026-08-30", "outcome": "judged: FAILED"}
+{"cell": "XAUUSD.FOREX|seasonality|2026-08-30", "outcome": "judged: FAILED"}
+{"cell": "XAUUSD.FOREX|short_term_reversal|2026-08-30", "outcome": "screen: absent"}
+{"cell": "XAUUSD.FOREX|breakout|2026-08-30", "outcome": "pilot: killed"}
+{"cell": "XAUUSD.FOREX|faber_sma|2026-08-30", "outcome": "pilot: killed"}
+{"cell": "XAGUSD.FOREX|trend|2026-08-30", "outcome": "judged: FAILED"}
+{"cell": "XAGUSD.FOREX|value|2026-08-30", "outcome": "screen: absent"}
+{"cell": "XAGUSD.FOREX|seasonality|2026-08-30", "outcome": "judged: FAILED"}
+{"cell": "XAGUSD.FOREX|short_term_reversal|2026-08-30", "outcome": "judged: FAILED"}
+{"cell": "XAGUSD.FOREX|breakout|2026-08-30", "outcome": "judged: FAILED"}
+{"cell": "XAGUSD.FOREX|faber_sma|2026-08-30", "outcome": "screen: absent"}
+{"cell": "ISDW.L", "outcome": "no data: MalformedVendorResponseError"}
+{"cell": "ISDE.L", "outcome": "no data: MalformedVendorResponseError"}
+{"cell": "TON-USD.CC", "outcome": "gate: 151 bars < 504"}
+{"cell": "ISDW.L", "outcome": "no data: MalformedVendorResponseError"}
+{"cell": "ISDE.L", "outcome": "no data: MalformedVendorResponseError"}
+{"cell": "TON-USD.CC", "outcome": "gate: 151 bars < 504"}
+{"cell": "ISDW.L", "outcome": "no data: MalformedVendorResponseError"}
+{"cell": "ISDE.L", "outcome": "no data: MalformedVendorResponseError"}
+{"cell": "TON-USD.CC", "outcome": "gate: 151 bars < 504"}
+{"cell": "ISDW.L", "outcome": "no data: MalformedVendorResponseError"}
+{"cell": "ISDE.L", "outcome": "no data: MalformedVendorResponseError"}
+{"cell": "TON-USD.CC", "outcome": "gate: 151 bars < 504"}
+{"cell": "ISDW.L", "outcome": "no data: MalformedVendorResponseError"}
+{"cell": "ISDE.L", "outcome": "no data: MalformedVendorResponseError"}
+{"cell": "TON-USD.CC", "outcome": "gate: 151 bars < 504"}
+{"cell": "ISDW.L", "outcome": "no data: MalformedVendorResponseError"}
+{"cell": "ISDE.L", "outcome": "no data: MalformedVendorResponseError"}
+{"cell": "TON-USD.CC", "outcome": "gate: 151 bars < 504"}
+{"cell": "ISDW.L", "outcome": "no data: MalformedVendorResponseError"}
+{"cell": "ISDE.L", "outcome": "no data: MalformedVendorResponseError"}
+{"cell": "TON-USD.CC", "outcome": "gate: 151 bars < 504"}
+{"cell": "ISDW.L", "outcome": "no data: MalformedVendorResponseError"}
+{"cell": "ISDE.L", "outcome": "no data: MalformedVendorResponseError"}
+{"cell": "TON-USD.CC", "outcome": "gate: 151 bars < 504"}
+{"cell": "ISDW.L", "outcome": "no data: MalformedVendorResponseError"}
+{"cell": "ISDE.L", "outcome": "no data: MalformedVendorResponseError"}
+{"cell": "TON-USD.CC", "outcome": "gate: 151 bars < 504"}
+{"cell": "ISDW.L", "outcome": "no data: MalformedVendorResponseError"}
+{"cell": "ISDE.L", "outcome": "no data: MalformedVendorResponseError"}
+{"cell": "TON-USD.CC", "outcome": "gate: 151 bars < 504"}
+{"cell": "ISDW.L", "outcome": "no data: MalformedVendorResponseError"}
+{"cell": "ISDE.L", "outcome": "no data: MalformedVendorResponseError"}
+{"cell": "TON-USD.CC", "outcome": "gate: 151 bars < 504"}
+{"cell": "ISDW.L", "outcome": "no data: MalformedVendorResponseError"}
+{"cell": "ISDE.L", "outcome": "no data: MalformedVendorResponseError"}
+{"cell": "TON-USD.CC", "outcome": "gate: 151 bars < 504"}
+{"cell": "ISDW.L", "outcome": "no data: MalformedVendorResponseError"}
+{"cell": "ISDE.L", "outcome": "no data: MalformedVendorResponseError"}
+{"cell": "TON-USD.CC", "outcome": "gate: 151 bars < 504"}
+{"cell": "ISDW.L", "outcome": "no data: MalformedVendorResponseError"}
+{"cell": "ISDE.L", "outcome": "no data: MalformedVendorResponseError"}
+{"cell": "TON-USD.CC", "outcome": "gate: 151 bars < 504"}
+{"cell": "ISDW.L", "outcome": "no data: MalformedVendorResponseError"}
+{"cell": "ISDE.L", "outcome": "no data: MalformedVendorResponseError"}
+{"cell": "TON-USD.CC", "outcome": "gate: 151 bars < 504"}
