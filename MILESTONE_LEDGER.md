@@ -24557,3 +24557,45 @@ terms, awaiting an explicit yes; until then the engine publishes
 recommendations under a zero ceiling.
 
 Status: **M14 BLOCKED, unchanged.**
+
+---
+
+## Addendum 152 — the dynamic envelope engine and the graduated kill switches, BUILT
+
+**Date:** 2026-08-31
+**Suite:** 3,547 collected, 3,540 passed, 0 failed, 7 skipped — the
+delta is the 10 engine/switch tests.
+
+`testing/dynamic_envelope.py` implements the ratified four layers:
+the live ES budget derived by INVERTING the R-CL-16 stop-out through
+seeded `path_risk` bisection (same limit, same 95% confidence, no new
+threshold — pinned: thin history gives ZERO, the conservative floor);
+quarter-Kelly from forward evidence only, floored at the ruled 30
+observations, melting to zero at the stop-out via Grossman–Zhou
+(pinned at 0.5x half-way and 0.0x at the limit); ERC class budgets
+(pinned: the quieter class earns the bigger budget); slot counts
+EMERGE from marginal-ES capacity (the 2% granularity chosen a priori,
+raisable-only, stated); and the §21 ladder BINDS — the engine's output
+clamps to the action-level ceiling and publishes itself as a
+RECOMMENDATION at Research's zero (pinned). Unsized strategies keep
+earning at T1, every publication is a versioned append-only row.
+
+`testing/risk_switches.py` implements the three tiers: **Tier 1
+operational-binary** wires the estate's EXISTING kill_switch.json and
+REFUSES a returns-shaped fault by name ("bad_performance" raises with
+T-R5's Monte Carlo cited — pinned); **Tier 2 graduated** de-risks at
+½ (0.5x) and ¾ (0.25x) of the RULED stop-out reaching zero AT it, and
+halves on an ES-budget breach — returns pain de-risks, never flips a
+switch; **Tier 3** halts new orders on a five-sigma day (a priori,
+stated blunt) and FAILS CLOSED until the operator's review is
+recorded. The combined multiplier is the MINIMUM across tiers — the
+most cautious voice always wins (pinned).
+
+Raw verification: three new files plus the live daemon's progress in
+`git status --short`; additions only. Pending: the Micro
+measurement-budget amendment (explained; awaiting the operator's
+explicit yes) and the scheduler's consumption of the computed envelope
+in place of the static YAML (the wiring act that follows any Micro
+ruling).
+
+Status: **M14 BLOCKED, unchanged.**

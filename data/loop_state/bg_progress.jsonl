@@ -2048,3 +2048,6 @@
 {"cell": "ISDW.L", "outcome": "no data: MalformedVendorResponseError"}
 {"cell": "ISDE.L", "outcome": "no data: MalformedVendorResponseError"}
 {"cell": "TON-USD.CC", "outcome": "gate: 151 bars < 504"}
+{"cell": "ISDW.L", "outcome": "no data: MalformedVendorResponseError"}
+{"cell": "ISDE.L", "outcome": "no data: MalformedVendorResponseError"}
+{"cell": "TON-USD.CC", "outcome": "gate: 151 bars < 504"}
