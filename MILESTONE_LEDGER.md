@@ -24524,3 +24524,36 @@ the appointment alone. Even with classes signed, no capital allocates
 while the slot envelope reads zero — the envelope is the second key.
 
 Status: **M14 BLOCKED, unchanged.**
+
+---
+
+## Addendum 151 — RULING: the slot envelope becomes DYNAMIC — the design ratified as a whole
+
+**Date:** 2026-08-31
+**Ruled by Hussain:** slots derive from statistics and algorithms
+rather than operator counts, with proper risk management and kill
+switches — the four-layer proposal (this session, research graded A/B
+with counter-sources read) is RATIFIED AS A WHOLE. T-R18 is amended by
+this ruling: the envelope's COUNTS are computed; the operator retains
+pins/parks and the Tier-3 review; envelope-engine parameter changes
+remain research-lane.
+
+The four layers as ratified: (1) live ES budget derived by inverting
+the R-CL-16 stop-out through seeded path_risk — no new threshold;
+(2) sizes = quarter-Kelly (MacLean-Thorp-Ziemba, A; Samuelson's
+critique read, A) x Grossman-Zhou drawdown multiplier (A), capped by
+vol-target which may only ever scale DOWN (Cederburg et al. 2020, A,
+the counter-case); class budgets by ERC (A); slot counts EMERGE as
+what fits the budget; (3) kill switches graduated by cause —
+operational binary (wires the existing kill_switch.json), risk
+graduated at 1/2 and 3/4 of the ruled stop-out, book circuit breaker
+at 5x target daily vol (a priori, stated blunt) with operator review;
+(4) effective envelope = min(engine, SS21 ladder ceiling) — the ladder
+BINDS, and at Research level allocation stays zero.
+
+**PENDING SEPARATELY:** the Micro-ceiling-as-measurement-budget
+amendment (SS21/SS51-shaped) — explained to the operator in plain
+terms, awaiting an explicit yes; until then the engine publishes
+recommendations under a zero ceiling.
+
+Status: **M14 BLOCKED, unchanged.**
