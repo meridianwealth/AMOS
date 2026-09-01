@@ -1,0 +1,94 @@
+{
+ "seed_base": 20260901,
+ "seeds": 10,
+ "days": 504,
+ "textures": {
+  "amd": "AMD_US_daily.csv",
+  "aapl": "AAPL_US_daily.csv",
+  "btc": "BTC-USD_CC_daily.csv"
+ },
+ "cost_per_side": {
+  "equity": 0.0025,
+  "crypto": 0.008
+ },
+ "t_r13": "semi-empirical design campaign; zero KC4 cost; distributions and directions only; ladder lifted in-sim; oracle gross and frictionless",
+ "results": {
+  "golden": {
+   "final_median": 1136.7,
+   "final_p10": 851.76,
+   "maxdd_median": 0.1565,
+   "maxdd_worst": 0.1891,
+   "capture_median": 0.27,
+   "deployed_median": 0.706,
+   "costs_median_gbp": 52.19,
+   "t2_median": 128.0,
+   "t3_any": true
+  },
+  "bull_grind": {
+   "final_median": 1134.23,
+   "final_p10": 880.24,
+   "maxdd_median": 0.1216,
+   "maxdd_worst": 0.1664,
+   "capture_median": 0.424,
+   "deployed_median": 0.707,
+   "costs_median_gbp": 51.04,
+   "t2_median": 51.5,
+   "t3_any": false
+  },
+  "choppy": {
+   "final_median": 1084.51,
+   "final_p10": 799.05,
+   "maxdd_median": 0.201,
+   "maxdd_worst": 0.2088,
+   "capture_median": 0.004,
+   "deployed_median": 0.299,
+   "costs_median_gbp": 56.32,
+   "t2_median": 339.0,
+   "t3_any": true
+  },
+  "hostile": {
+   "final_median": 1176.74,
+   "final_p10": 874.7,
+   "maxdd_median": 0.1662,
+   "maxdd_worst": 0.2008,
+   "capture_median": 0.104,
+   "deployed_median": 0.757,
+   "costs_median_gbp": 47.23,
+   "t2_median": 171.5,
+   "t3_any": true
+  },
+  "crash_prone": {
+   "final_median": 1081.88,
+   "final_p10": 805.28,
+   "maxdd_median": 0.2034,
+   "maxdd_worst": 0.2194,
+   "capture_median": 0.004,
+   "deployed_median": 0.166,
+   "costs_median_gbp": 42.72,
+   "t2_median": 366.5,
+   "t3_any": true
+  },
+  "all_dead": {
+   "final_median": 939.87,
+   "final_p10": 870.93,
+   "maxdd_median": 0.1568,
+   "maxdd_worst": 0.2013,
+   "capture_median": null,
+   "deployed_median": 0.662,
+   "costs_median_gbp": 30.77,
+   "t2_median": 159.5,
+   "t3_any": true
+  },
+  "regime_flip": {
+   "final_median": 1019.85,
+   "final_p10": 856.91,
+   "maxdd_median": 0.1548,
+   "maxdd_worst": 0.1826,
+   "capture_median": 0.201,
+   "deployed_median": 0.643,
+   "costs_median_gbp": 46.69,
+   "t2_median": 198.5,
+   "t3_any": true
+  }
+ }
+}

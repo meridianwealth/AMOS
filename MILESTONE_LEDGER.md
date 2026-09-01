@@ -24828,3 +24828,53 @@ Daemon restarted on the widened code (--run-on 2026-09-01
 --continuous); first new candidate under judgement within a minute.
 
 Status: **M14 BLOCKED, unchanged.**
+
+---
+
+## Addendum 159 — the semi-empirical campaign: what realism costs, and the one new hole it found
+
+**Date:** 2026-09-01
+Item 4 of the operator's needs-list, run to completion.
+`scripts/sim_envelope_campaign2.py` (committed 4cadaf6): the seven
+scenarios re-run with markets bootstrap-resampled from REAL cached
+series (demeaned AMD/AAPL/BTC — fat tails and clustering carried in),
+a 50/50 common factor so crashes hit the book together, and registry
+costs charged on every size change (25bps/side equity texture, 80
+crypto). Ten seeds each, engine unchanged. Results in
+`data/loop_state/sim_envelope_campaign2.json`; synthetic control is
+addendum 155.
+
+| scenario | median £ (was) | capture (was) | worst DD (was) | costs £ |
+|---|---|---|---|---|
+| golden | 1136.70 (1227.75) | 0.27 (0.77) | 18.9% (11.5%) | 52.19 |
+| bull_grind | 1134.23 (1202.44) | 0.42 (0.75) | 16.6% (6.2%) | 51.04 |
+| choppy | 1084.51 (1034.09) | 0.00 (0.07) | 20.9% (16.7%) | 56.32 |
+| hostile | 1176.74 (1021.50) | 0.10 (0.22) | 20.1% (15.3%) | 47.23 |
+| crash_prone | 1081.88 (969.42) | 0.00 (0.0) | 21.9% (14.1%) | 42.72 |
+| all_dead | **939.87** (1000.00) | — | 20.1% (13.4%) | 30.77 |
+| regime_flip | 1019.85 (1087.32) | 0.20 (0.54) | 18.3% (13.9%) | 46.69 |
+
+**Directions.** (1) SAFETY HOLDS under real texture: worst drawdown
+across 70 runs rose 16.7% → 21.9% and never approached the 30% ruin
+floor; every real-edge scenario still ends positive at the median.
+(2) CAPTURE is the casualty: roughly half to two-thirds of the
+synthetic capture is gone, split between costs (£31–56 per £1,000 over
+two years — a 3–5.6% drag at these turnover levels) and fat-tail
+defunding. (3) **The one NEW hole: all_dead funded 66% of days and
+lost 6% median** where the Gaussian control held exactly £1,000 —
+block-resampled real texture produces positive-looking evidence
+windows from NOTHING, and the engine's sum>0 / n>=30 checks pass them.
+Mitigation that is already true: the envelope never meets an unjudged
+strategy — the creation loop's SPA/doors gate entry, and T1 paper
+evidence is cost-charged in the real estate while the sim's paper book
+was gross (stated gap in the script header). Mitigation that is NOT
+yet true: nothing in the ENGINE itself distinguishes lucky texture
+from edge; it relies on upstream judgement plus Tier 2. Recorded as a
+measured limitation, not repaired in this act (R3: the gap needs
+naming and a ruling on where the fix belongs — engine, evidence feed,
+or nowhere because the upstream gate is the design).
+
+Levels do not transfer (T-R13); the capture-vs-safety numbers item 5's
+ruling needs are now HONEST ones.
+
+Status: **M14 BLOCKED, unchanged.**
