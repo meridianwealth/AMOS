@@ -121,5 +121,8 @@ def evaluate_circuit_breaker(*, day_return: float,
 
 def combined_multiplier(states: Sequence[SwitchState]) -> float:
     """The book's exposure multiplier is the MINIMUM across tiers —
-    the most cautious voice wins, always."""
-    return min((s.multiplier for s in states), default=1.0)
+    the most cautious voice wins, always. An EMPTY evaluation is 0.0:
+    a caller that evaluated no tiers has not earned exposure — fail
+    closed, never open (found in the break-test: the earlier default
+    of 1.0 handed full exposure to a forgotten call)."""
+    return min((s.multiplier for s in states), default=0.0)

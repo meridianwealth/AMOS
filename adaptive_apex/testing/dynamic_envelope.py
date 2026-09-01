@@ -88,7 +88,11 @@ def kelly_fraction(returns: Sequence[float]) -> Optional[float]:
     var = sum((x - m) ** 2 for x in returns) / (n - 1)
     if var <= 0 or m <= 0:
         return 0.0
-    return KELLY_FRACTION * (m / var)
+    # capped at 1.0: a noisy mean over a tiny variance can spit out
+    # Kelly multiples that no sizing model claims to know (found in the
+    # zero-edge break-test); the cap is an a-priori sanity bound, and
+    # real inputs are judge-passed (MinTRL-gated) upstream besides.
+    return min(1.0, KELLY_FRACTION * (m / var))
 
 
 def drawdown_multiplier(*, current_drawdown: float,
@@ -102,28 +106,39 @@ def drawdown_multiplier(*, current_drawdown: float,
 
 def es_budget_fraction(book_returns: Sequence[float], *,
                        seed: int = SEED) -> float:
-    """Layer 1: invert the ruled stop-out through the seeded resampler.
+    """Layer 1, twice-repaired by its own break session (addendum 153).
 
-    Finds, by bisection on the exposure fraction f, the largest f for
-    which the p95 resampled drawdown of f-scaled book returns stays
-    inside the triple-penance limit computed ON THE SAME returns. Both
-    sides use the ruled 95% confidence — no number is new."""
+    Attempt 1 inverted the triple-penance limit and was VACUOUS (the
+    limit is worse-of on the same distribution — unreachable by
+    construction). Attempt 2 bisected on prob_ruin over the observed
+    window and failed two ways: a short window understates lifetime
+    ruin, and a negative-drift book could slip through on a lucky
+    sample. The standing form is the conservative closed inversion:
+
+        f = min(1, ruin_floor / p99_maxDD(book))
+
+    — size the book so that even its 99th-percentile resampled drawdown
+    (the estate's own, seeded, more extreme than the ruled 95th —
+    conservative by choice) cannot breach `path_risk`'s stated 30%
+    ruin floor. Monotone in risk: a wilder book earns a smaller
+    fraction; a calm book may earn 1.0 and that is a REAL verdict —
+    the §21 ladder still clamps whatever this returns. Hard zeros,
+    checked directly: observed mean <= 0 (no lucky-sample lottery),
+    history below the ruled 30-observation floor, or the triple-penance
+    machinery refusing."""
     if len(book_returns) < MIN_FORWARD_OBS:
         return 0.0                 # unmeasured -> the conservative floor
-    limit = calculate(list(book_returns),
-                      bootstrap_p95=path_risk(
-                          list(book_returns), seed=seed).maxdd_p95
-                      ).binding_loss
-    lo, hi = 0.0, 1.0
-    for _ in range(20):
-        mid = (lo + hi) / 2
-        scaled = [r * mid for r in book_returns]
-        p95 = path_risk(scaled, seed=seed).maxdd_p95
-        if p95 <= limit:
-            lo = mid
-        else:
-            hi = mid
-    return round(lo, 4)
+    if sum(book_returns) <= 0:
+        return 0.0     # a non-positive book funds nothing, directly
+    from adaptive_apex.research.drawdown_limit import DrawdownLimitMisuse
+    try:
+        risk = path_risk(list(book_returns), seed=seed)
+        calculate(list(book_returns), bootstrap_p95=risk.maxdd_p95)
+    except DrawdownLimitMisuse:
+        return 0.0     # the ruled machinery says "never": no live budget
+    if risk.maxdd_p99 <= 0:
+        return 0.0
+    return round(min(1.0, risk.ruin_threshold / risk.maxdd_p99), 4)
 
 
 def erc_class_budgets(class_vols: Mapping) -> dict:

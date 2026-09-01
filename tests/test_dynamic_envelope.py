@@ -123,3 +123,41 @@ class TestSwitches:
                   SwitchState(3, "none", 1.0, "", "fine"),
                   SwitchState(1, "halt_all", 0.0, "fault", "stop")]
         assert combined_multiplier(states) == 0.0
+
+    def test_an_empty_evaluation_fails_closed(self):
+        """The break-test's find: no tiers evaluated must never mean
+        full exposure."""
+        assert combined_multiplier([]) == 0.0
+
+
+class TestBreakSession:
+    def test_the_budget_is_monotone_in_risk_and_binds_the_wild_book(self):
+        """The vacuity break, pinned properly: a wilder book earns a
+        STRICTLY smaller fraction, and f x p99 never breaches the 30%
+        floor. (A calm book earning 1.0 is a real verdict — the ladder
+        clamps it — so the pin is monotonicity, not f < 1 everywhere.)"""
+        import random
+        random.seed(7)
+        calm = [random.gauss(0.0006, 0.008) for _ in range(250)]
+        random.seed(7)
+        wild = [random.gauss(0.0006, 0.045) for _ in range(250)]
+        f_calm, f_wild = es_budget_fraction(calm), es_budget_fraction(wild)
+        assert f_wild < f_calm
+        assert 0.0 < f_wild < 1.0
+        from adaptive_apex.research.monte_carlo import path_risk
+        risk = path_risk(wild, seed=20260831)
+        assert f_wild * risk.maxdd_p99 <= risk.ruin_threshold + 1e-6
+
+    def test_a_non_positive_book_gets_zero_with_no_sample_lottery(self):
+        """The direct mean check: zero regardless of what a lucky
+        resample might have said."""
+        import random
+        random.seed(7)
+        rets = [random.gauss(-0.0004, 0.012) for _ in range(250)]
+        rets[0] -= sum(rets)          # force the observed sum <= 0
+        assert es_budget_fraction(rets) == 0.0
+
+    def test_noisy_kelly_is_capped_at_one(self):
+        rets = [0.002 + (0.0001 if i % 2 else -0.0001)
+                for i in range(60)]        # tiny var, big mean ratio
+        assert kelly_fraction(rets) == 1.0

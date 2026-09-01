@@ -24599,3 +24599,47 @@ in place of the static YAML (the wiring act that follows any Micro
 ruling).
 
 Status: **M14 BLOCKED, unchanged.**
+
+---
+
+## Addendum 153 — the break session the operator asked for, and the three holes it found
+
+**Date:** 2026-09-01
+**Suite:** 3,551 collected, 3,544 passed, 0 failed, 7 skipped.
+
+The operator asked whether the dynamic envelope had been break-tested.
+Honest answer: at design level only. The adversarial session on the
+BUILT code ran immediately and found three real holes plus one cleared
+suspicion:
+
+1. **CLEARED — kill-switch semantics.** `enabled: false` is fail-closed
+   (LiveRiskManager refuses to submit); Tier 1's write is correct.
+2. **BROKEN — the budget inversion was VACUOUS.** The first form
+   compared the scaled p95 against the triple-penance limit computed on
+   the same distribution — worse-of by construction, unreachable by
+   construction: a calm book got budget 1.0 as an artefact. A second
+   form (prob_ruin over the observed window) failed its own re-test
+   two ways: short windows understate lifetime ruin, and a
+   negative-drift book slipped through on a lucky resample. **The
+   standing form is the conservative closed inversion
+   f = min(1, ruin_floor / p99_maxDD)** — the estate's own stated 30%
+   floor over its own seeded p99 (more extreme than the ruled 95th,
+   chosen deliberately), with HARD zeros checked directly: observed
+   sum <= 0, history below the ruled floor, or the triple-penance
+   machinery refusing. Pinned: monotone in risk (the wild book earns
+   strictly less), f x p99 never breaches the floor, and a calm book's
+   1.0 is recorded as a REAL verdict the §21 ladder still clamps.
+3. **BROKEN — noisy Kelly unbounded.** A tiny-variance sample could
+   emit Kelly multiples; capped at 1.0 (a-priori sanity; real inputs
+   are judge-passed and MinTRL-gated upstream besides). Pinned.
+4. **BROKEN — the combined multiplier failed OPEN.** An empty tier
+   evaluation returned 1.0: a caller that forgot to evaluate earned
+   full exposure. Now 0.0 — no evaluation, no exposure. Pinned.
+
+The zero-edge measurement that motivated the cap: at the n=30 floor,
+symmetric noise sizes a zero-edge strategy in roughly half of samples —
+inherent to the estimator, contained by the quartering, the cap, the
+drawdown melt, the ES budget, and the fact that only judge-passed
+strategies are ever sized. Recorded as the measured residual it is.
+
+Status: **M14 BLOCKED, unchanged.**
