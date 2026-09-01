@@ -24724,3 +24724,45 @@ capture on fat tails) and now it is MEASURED, which is where any
 future capture-vs-safety ruling starts.
 
 Status: **M14 BLOCKED, unchanged.**
+
+---
+
+## Addendum 156 — how accurate is the campaign sim? Measured, not argued
+
+**Date:** 2026-09-01
+Operator asked for research on the accuracy of the addendum-155
+campaign. The decisive check was run LOCALLY against our own cached
+real markets rather than quoted (R1: derived from data, named below —
+log returns of the EODHD daily caches):
+
+| series | excess kurtosis | vol clustering (abs-ret ac1) | worst day |
+|---|---|---|---|
+| AMD (9,231 d) | 9.8 | 0.146 | −12.4 sd |
+| BTC (5,892 d) | 23.2 | 0.358 | −14.4 sd |
+| AAPL (9,231 d) | 65.8 | 0.210 | −27.2 sd |
+| **campaign generator (Gaussian iid)** | **−0.0** | **−0.007** | **−3.6 sd** |
+
+The campaign's markets are far too tame: no fat tails, no volatility
+clustering — the same flaw `monte_carlo.py`'s own docstring refuses at
+the resampling level ("the flattering direction"), reproduced one level
+up in the market GENERATOR. Grade-A stylized facts (Mandelbrot 1963;
+Cont 2001) say real markets are the left column; ours were the bottom
+row. Error directions, stated: safety numbers FLATTERED (real drawdowns
+cluster; 16.7% worst-of-70 understates reality), capture numbers
+FLATTERED (zero costs by T-R13; planted constant edges vs McLean–
+Pontiff 2016 (A) post-discovery decay; independent strategies vs
+Longin–Solnik 2001 (A) crisis correlations), levels carry 10-seed
+sampling error besides. What IS accurate: the engine's decision logic
+(the sim runs the shipped modules, no second implementation) and the
+DIRECTIONS — funds evidence, defunds decay, refuses no-edge books —
+which is precisely the boundary T-R13 drew in advance ("distributions
+and directions only; levels do not transfer").
+
+Graded upgrade path (E — worth pre-registering, not yet built): drive
+the market generator from stationary-bootstrap resamples of the cached
+REAL series (machinery already in `hansen_spa`/`monte_carlo` — reuse,
+not a rewrite) with planted edge overlaid; charge registry costs; add
+cross-strategy correlation. That converts the campaign from synthetic
+to semi-empirical.
+
+Status: **M14 BLOCKED, unchanged.**
