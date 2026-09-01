@@ -24766,3 +24766,31 @@ cross-strategy correlation. That converts the campaign from synthetic
 to semi-empirical.
 
 Status: **M14 BLOCKED, unchanged.**
+
+---
+
+## Addendum 157 — the regime estimator, scored on real history
+
+**Date:** 2026-09-01
+Operator asked whether the estimator itself had been measured. The
+machinery already existed inside `regime_estimator.py` (checked before
+building): causal `filtered_labels` scored against hindsight
+`smoothed_labels` through `score_agreement`, whose majority-class
+baseline is the control. `scripts/regime_estimator_accuracy.py` wires
+them across eight real cached series — no synthetic data, no new
+implementation. Results (`data/loop_state/regime_estimator_accuracy.json`):
+
+agreement 84.1%–96.1% against hindsight, edge over the majority-class
+baseline +8.2% to +26.2% on every instrument (equities ~+18 to +26,
+crypto ~+8 to +12 — crypto is harder and its calm base rate higher),
+persistence 92.7%–98.7% (calls do not flip-flop).
+
+**Read the claim precisely:** the target is the estimator's OWN
+hindsight labelling, so this measures real-time DETECTABILITY of the
+regime definition — how little is lost by only knowing the past — not
+whether the regime definition itself makes money (that is the
+regime-lag dial's and the judges' business). Detectability is the
+question §35's FILTERED/SMOOTHED split exists to ask, and the answer
+is: very little is lost, consistently, across asset classes.
+
+Status: **M14 BLOCKED, unchanged.**
