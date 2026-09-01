@@ -24878,3 +24878,54 @@ Levels do not transfer (T-R13); the capture-vs-safety numbers item 5's
 ruling needs are now HONEST ones.
 
 Status: **M14 BLOCKED, unchanged.**
+
+---
+
+## Addendum 160 — three operator rulings: Micro ratified, three classes signed, crash posture closed
+
+**Date:** 2026-09-01. All three ruled by Hussain in-session, recorded
+with dated dispositions (R2).
+
+**1 · MICRO CEILING RATIFIED.** §21's Micro level ("smallest useful
+real-world exposure"; A3, G4 then G5) receives its figure:
+`ladder_ceiling_fraction: 0.02` of account equity
+(`config/slot_envelope.yaml`, version envelope-v1-micro-dynamic).
+R1 — BASIS: chosen a priori, REUSING addendum 152's ratified 2%
+per-strategy marginal-ES granularity — the whole Micro budget lost at
+once is a 2% account event, inside every ruled limit. Raisable only by
+a new ruling. The wiring act that follows (addendum 152 named it):
+`dynamic_envelope.scheduler_envelope` derives the scheduler's slot
+mapping from the ENGINE's published output — zeroed while the
+effective budget is zero, hard-capped by the YAML's per-class lines,
+with unsigned classes capped at 0. Two pinning tests; suite 3,546
+passed / 7 skipped (delta = the 2 new tests). STATED GAP carried in
+the YAML: order-level minimum-notional enforcement (flat commissions
+dominate small notionals, §32's measured finding) does not exist yet
+and is T2 go-live wiring; nothing can go live before it regardless —
+promotion evidence, T2 gate and R-CL-21 all still bind.
+
+**2 · SHARIA SIGN-OFF: spot_equity, spot_crypto, physical_metal**
+(`data/compliance/authority_signoff.json`, signed_on 2026-09-01).
+Operator selected "equity, crypto, forex + commodity"; the record
+follows the DOSSIERS that exist, and two gaps are recorded rather
+than papered over: **currency-pair forex has NO dossier** (bay
+al-sarf passed at the register level but no R-CL-21 dossier was
+prepared; nothing forex may go live until one exists and is signed
+— the physical_metal dossier's .FOREX tickers are metals, not
+currencies), and **screened_fund / sukuk_fund stay unsigned** (not
+selected). Corrected en route: this session's own question text
+claimed the equity dossier covers ISUS — FALSE. ISUS is in no
+dossier and is a register-level screening FAIL held CONDITIONAL by
+operator ruling (equivalent named: SPUS). BH-ISUS-001 continues
+testing under T-R15; its instrument cannot reach live under this
+record.
+
+**3 · CRASH-PRONE POSTURE: KEEP SAFETY-FIRST — ruled, closed.**
+Item 5 of the needs-list. The synthetic campaign (addendum 155) had
+suggested defunding fat-tailed markets cost 3%; the semi-empirical
+campaign (addendum 159) showed it EARNED +8.2% median on real
+texture. Operator ruled: keep the designed posture. Disposition
+dated 2026-09-01; no engine change; the finding stands as the
+measured base any future revisit starts from.
+
+Status: **M14 BLOCKED, unchanged.**

@@ -168,6 +168,30 @@ def erc_class_budgets(class_vols: Mapping) -> dict:
     return {c: round(x / total, 4) for c, x in inv.items()}
 
 
+def scheduler_envelope(output: EnvelopeOutput,
+                       class_caps: Mapping) -> tuple:
+    """The wiring act that followed the Micro ruling (addendum 160):
+    derive the SCHEDULER'S envelope mapping from a published engine
+    output, in place of hand-counted YAML slots.
+
+    Returns ({slot_class: {"slots": n}}, version). Counts are the
+    engine's EMERGENT slots clamped by the YAML's hard per-class caps
+    and zeroed entirely while the effective (ladder-clamped) budget is
+    zero — a Research-level ceiling still allocates nothing, and an
+    unsigned class's cap of 0 in the YAML holds regardless of what the
+    engine computed (R-CL-21 is not this function's to waive, but a
+    zero cap enforces it structurally).
+    """
+    if output.effective_budget_fraction <= 0.0:
+        return ({cls: {"slots": 0} for cls in class_caps},
+                output.version + "+zero-effective")
+    out = {}
+    for cls, cap in class_caps.items():
+        engine_n = int(output.slots.get(cls, 0))
+        out[cls] = {"slots": min(engine_n, int(cap))}
+    return out, output.version
+
+
 def compute_envelope(out_path, *, computed_on: str,
                      book_returns: Sequence[float],
                      ladder_ceiling_fraction: float,

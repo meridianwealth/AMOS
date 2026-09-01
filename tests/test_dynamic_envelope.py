@@ -21,7 +21,8 @@ import pytest
 
 from adaptive_apex.testing.dynamic_envelope import (
     EnvelopeMisuse, compute_envelope, drawdown_multiplier,
-    erc_class_budgets, es_budget_fraction, kelly_fraction)
+    erc_class_budgets, es_budget_fraction, kelly_fraction,
+    scheduler_envelope)
 from adaptive_apex.testing.risk_switches import (
     SwitchMisuse, SwitchState, combined_multiplier,
     evaluate_circuit_breaker, evaluate_risk_tier, trip_operational)
@@ -79,6 +80,41 @@ class TestEngine:
             ruled_dd_limit=0.2)
         s = out.sizings[0]
         assert s.size_fraction == 0.0 and "T1" in s.reason
+
+
+class TestMicroWiring:
+    """Addendum 160: the scheduler's envelope derives from the engine,
+    zeroed while the effective budget is zero, hard-capped per class."""
+
+    def _out(self, tmp_path, ceiling):
+        return compute_envelope(
+            tmp_path / "env.jsonl", computed_on="2026-09-01",
+            book_returns=_rets(200), ladder_ceiling_fraction=ceiling,
+            class_vols={"spot_equity": 0.01},
+            strategies=[{"strategy_id": f"S-{i}",
+                         "slot_class": "spot_equity",
+                         "forward_returns": _rets(120),
+                         "current_drawdown": 0.0} for i in range(3)],
+            ruled_dd_limit=0.2)
+
+    def test_zero_effective_budget_zeroes_every_class(self, tmp_path):
+        out = self._out(tmp_path, 0.0)
+        env, version = scheduler_envelope(
+            out, {"spot_equity": 50, "screened_fund": 0})
+        assert env == {"spot_equity": {"slots": 0},
+                       "screened_fund": {"slots": 0}}
+        assert version.endswith("+zero-effective")
+
+    def test_engine_slots_flow_and_the_unsigned_cap_holds(self, tmp_path):
+        out = self._out(tmp_path, 0.02)
+        env, version = scheduler_envelope(
+            out, {"spot_equity": 50, "screened_fund": 0})
+        assert env["spot_equity"]["slots"] == out.slots["spot_equity"]
+        assert env["spot_equity"]["slots"] > 0
+        # a class capped at zero in the ruled YAML stays zero even if
+        # the engine computed room for it
+        assert env["screened_fund"]["slots"] == 0
+        assert version == out.version
 
 
 class TestSwitches:
