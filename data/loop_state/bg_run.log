@@ -610,3 +610,183 @@ C:\Users\info\AppData\Local\Python\pythoncore-3.14-64\Lib\site-packages\sklearn\
   return fit_method(estimator, *args, **kwargs)
 
 sweep pass complete: 6 cells run; sleeping, then sweeping again on whatever new data days have arrived
+
+sweep pass complete: 0 cells run; sleeping, then sweeping again on whatever new data days have arrived
+  [USDJPY.FOREX|value] pilot survivor S-BG-0850 — judging
+C:\Users\info\AppData\Local\Python\pythoncore-3.14-64\Lib\site-packages\sklearn\base.py:1336: ConvergenceWarning: Number of distinct clusters (1) found smaller than n_clusters (2). Possibly due to duplicate points in X.
+  return fit_method(estimator, *args, **kwargs)
+C:\Users\info\AppData\Local\Python\pythoncore-3.14-64\Lib\site-packages\sklearn\base.py:1336: ConvergenceWarning: Number of distinct clusters (1) found smaller than n_clusters (3). Possibly due to duplicate points in X.
+  return fit_method(estimator, *args, **kwargs)
+C:\Users\info\AppData\Local\Python\pythoncore-3.14-64\Lib\site-packages\sklearn\base.py:1336: ConvergenceWarning: Number of distinct clusters (1) found smaller than n_clusters (4). Possibly due to duplicate points in X.
+  return fit_method(estimator, *args, **kwargs)
+C:\Users\info\AppData\Local\Python\pythoncore-3.14-64\Lib\site-packages\sklearn\base.py:1336: ConvergenceWarning: Number of distinct clusters (1) found smaller than n_clusters (5). Possibly due to duplicate points in X.
+  return fit_method(estimator, *args, **kwargs)
+C:\Users\info\AppData\Local\Python\pythoncore-3.14-64\Lib\site-packages\sklearn\base.py:1336: ConvergenceWarning: Number of distinct clusters (1) found smaller than n_clusters (6). Possibly due to duplicate points in X.
+  return fit_method(estimator, *args, **kwargs)
+C:\Users\info\AppData\Local\Python\pythoncore-3.14-64\Lib\site-packages\sklearn\base.py:1336: ConvergenceWarning: Number of distinct clusters (1) found smaller than n_clusters (7). Possibly due to duplicate points in X.
+  return fit_method(estimator, *args, **kwargs)
+C:\Users\info\AppData\Local\Python\pythoncore-3.14-64\Lib\site-packages\sklearn\base.py:1336: ConvergenceWarning: Number of distinct clusters (1) found smaller than n_clusters (8). Possibly due to duplicate points in X.
+  return fit_method(estimator, *args, **kwargs)
+  [USDJPY.FOREX|seasonality] pilot survivor S-BG-0852 — judging
+  [USDJPY.FOREX|faber_sma] pilot survivor S-BG-0856 — judging
+  [NZDUSD.FOREX|trend] pilot survivor S-BG-0857 — judging
+  [NZDUSD.FOREX|faber_sma] pilot survivor S-BG-0861 — judging
+  [USDCAD.FOREX|short_term_reversal] pilot survivor S-BG-0864 — judging
+  [USDCAD.FOREX|breakout] pilot survivor S-BG-0866 — judging
+  [EURGBP.FOREX|trend] pilot survivor S-BG-0868 — judging
+  [EURGBP.FOREX|value] pilot survivor S-BG-0870 — judging
+  [EURGBP.FOREX|seasonality] pilot survivor S-BG-0872 — judging
+  [EURGBP.FOREX|short_term_reversal] pilot survivor S-BG-0873 — judging
+  [EURGBP.FOREX|faber_sma] pilot survivor S-BG-0875 — judging
+  [USDSGD.FOREX|seasonality] pilot survivor S-BG-0878 — judging
+  [USDSGD.FOREX|breakout] pilot survivor S-BG-0880 — judging
+  [USDSGD.FOREX|faber_sma] pilot survivor S-BG-0882 — judging
+
+sweep pass complete: 30 cells run; sleeping, then sweeping again on whatever new data days have arrived
+
+sweep pass complete: 0 cells run; sleeping, then sweeping again on whatever new data days have arrived
+  [XPDUSD.FOREX|trend] pilot survivor S-BG-0884 — judging
+  [XPDUSD.FOREX|seasonality] pilot survivor S-BG-0886 — judging
+  [XPDUSD.FOREX|short_term_reversal] pilot survivor S-BG-0887 — judging
+  [XPDUSD.FOREX|breakout] pilot survivor S-BG-0888 — judging
+  [XPDUSD.FOREX|faber_sma] pilot survivor S-BG-0890 — judging
+  [USDCHF.FOREX|trend] pilot survivor S-BG-0891 — judging
+  [USDCHF.FOREX|value] pilot survivor S-BG-0892 — judging
+C:\Users\info\AppData\Local\Python\pythoncore-3.14-64\Lib\site-packages\sklearn\base.py:1336: ConvergenceWarning: Number of distinct clusters (1) found smaller than n_clusters (2). Possibly due to duplicate points in X.
+  return fit_method(estimator, *args, **kwargs)
+C:\Users\info\AppData\Local\Python\pythoncore-3.14-64\Lib\site-packages\sklearn\base.py:1336: ConvergenceWarning: Number of distinct clusters (1) found smaller than n_clusters (3). Possibly due to duplicate points in X.
+  return fit_method(estimator, *args, **kwargs)
+C:\Users\info\AppData\Local\Python\pythoncore-3.14-64\Lib\site-packages\sklearn\base.py:1336: ConvergenceWarning: Number of distinct clusters (1) found smaller than n_clusters (4). Possibly due to duplicate points in X.
+  return fit_method(estimator, *args, **kwargs)
+C:\Users\info\AppData\Local\Python\pythoncore-3.14-64\Lib\site-packages\sklearn\base.py:1336: ConvergenceWarning: Number of distinct clusters (1) found smaller than n_clusters (5). Possibly due to duplicate points in X.
+  return fit_method(estimator, *args, **kwargs)
+C:\Users\info\AppData\Local\Python\pythoncore-3.14-64\Lib\site-packages\sklearn\base.py:1336: ConvergenceWarning: Number of distinct clusters (1) found smaller than n_clusters (6). Possibly due to duplicate points in X.
+  return fit_method(estimator, *args, **kwargs)
+C:\Users\info\AppData\Local\Python\pythoncore-3.14-64\Lib\site-packages\sklearn\base.py:1336: ConvergenceWarning: Number of distinct clusters (1) found smaller than n_clusters (7). Possibly due to duplicate points in X.
+  return fit_method(estimator, *args, **kwargs)
+C:\Users\info\AppData\Local\Python\pythoncore-3.14-64\Lib\site-packages\sklearn\base.py:1336: ConvergenceWarning: Number of distinct clusters (1) found smaller than n_clusters (8). Possibly due to duplicate points in X.
+  return fit_method(estimator, *args, **kwargs)
+  [USDCHF.FOREX|seasonality] pilot survivor S-BG-0894 — judging
+  [AUDUSD.FOREX|trend] pilot survivor S-BG-0895 — judging
+  [AUDUSD.FOREX|seasonality] pilot survivor S-BG-0896 — judging
+  [AUDUSD.FOREX|faber_sma] pilot survivor S-BG-0898 — judging
+
+sweep pass complete: 18 cells run; sleeping, then sweeping again on whatever new data days have arrived
+
+sweep pass complete: 0 cells run; sleeping, then sweeping again on whatever new data days have arrived
+  [XPTUSD.FOREX|seasonality] pilot survivor S-BG-0902 — judging
+  [XPTUSD.FOREX|short_term_reversal] pilot survivor S-BG-0903 — judging
+  [XPTUSD.FOREX|faber_sma] pilot survivor S-BG-0905 — judging
+
+sweep pass complete: 6 cells run; sleeping, then sweeping again on whatever new data days have arrived
+  [XRP-USD.CC|seasonality] pilot survivor S-BG-0909 — judging
+  [XRP-USD.CC|breakout] pilot survivor S-BG-0911 — judging
+  [SOL-USD.CC|seasonality] pilot survivor S-BG-0915 — judging
+  [ADA-USD.CC|breakout] pilot survivor S-BG-0923 — judging
+  [AVAX-USD.CC|seasonality] pilot survivor S-BG-0931 — judging
+  [ATOM-USD.CC|seasonality] pilot survivor S-BG-0939 — judging
+  [ATOM-USD.CC|breakout] pilot survivor S-BG-0941 — judging
+  [XLM-USD.CC|breakout] pilot survivor S-BG-0945 — judging
+  [LTC-USD.CC|seasonality] pilot survivor S-BG-0952 — judging
+  [LTC-USD.CC|faber_sma] pilot survivor S-BG-0956 — judging
+  [BCH-USD.CC|seasonality] pilot survivor S-BG-0960 — judging
+  [BCH-USD.CC|breakout] pilot survivor S-BG-0962 — judging
+  [NEAR-USD.CC|seasonality] pilot survivor S-BG-0966 — judging
+  [ETC-USD.CC|seasonality] pilot survivor S-BG-0972 — judging
+  [ETC-USD.CC|breakout] pilot survivor S-BG-0974 — judging
+  [ALGO-USD.CC|breakout] pilot survivor S-BG-0978 — judging
+  [VET-USD.CC|value] pilot survivor S-BG-0982 — judging
+  [VET-USD.CC|breakout] pilot survivor S-BG-0984 — judging
+  [FIL-USD.CC|seasonality] pilot survivor S-BG-0990 — judging
+  [HBAR-USD.CC|breakout] pilot survivor S-BG-0992 — judging
+  [THETA-USD.CC|breakout] pilot survivor S-BG-1006 — judging
+  [EOS-USD.CC|breakout] pilot survivor S-BG-1014 — judging
+  [QNT-USD.CC|breakout] pilot survivor S-BG-1024 — judging
+  [IOTA-USD.CC|breakout] pilot survivor S-BG-1040 — judging
+  [XDC-USD.CC|breakout] pilot survivor S-BG-1048 — judging
+  [DASH-USD.CC|seasonality] pilot survivor S-BG-1054 — judging
+  [CELO-USD.CC|value] pilot survivor S-BG-1067 — judging
+C:\Users\info\AppData\Local\Python\pythoncore-3.14-64\Lib\site-packages\sklearn\base.py:1336: ConvergenceWarning: Number of distinct clusters (3) found smaller than n_clusters (4). Possibly due to duplicate points in X.
+  return fit_method(estimator, *args, **kwargs)
+C:\Users\info\AppData\Local\Python\pythoncore-3.14-64\Lib\site-packages\sklearn\base.py:1336: ConvergenceWarning: Number of distinct clusters (3) found smaller than n_clusters (5). Possibly due to duplicate points in X.
+  return fit_method(estimator, *args, **kwargs)
+C:\Users\info\AppData\Local\Python\pythoncore-3.14-64\Lib\site-packages\sklearn\base.py:1336: ConvergenceWarning: Number of distinct clusters (3) found smaller than n_clusters (6). Possibly due to duplicate points in X.
+  return fit_method(estimator, *args, **kwargs)
+C:\Users\info\AppData\Local\Python\pythoncore-3.14-64\Lib\site-packages\sklearn\base.py:1336: ConvergenceWarning: Number of distinct clusters (3) found smaller than n_clusters (7). Possibly due to duplicate points in X.
+  return fit_method(estimator, *args, **kwargs)
+C:\Users\info\AppData\Local\Python\pythoncore-3.14-64\Lib\site-packages\sklearn\base.py:1336: ConvergenceWarning: Number of distinct clusters (3) found smaller than n_clusters (8). Possibly due to duplicate points in X.
+  return fit_method(estimator, *args, **kwargs)
+
+sweep pass complete: 252 cells run; sleeping, then sweeping again on whatever new data days have arrived
+  [XAUUSD.FOREX|value] pilot survivor S-BG-1072 — judging
+  [XAUUSD.FOREX|seasonality] pilot survivor S-BG-1074 — judging
+  [XAGUSD.FOREX|trend] pilot survivor S-BG-1079 — judging
+  [XAGUSD.FOREX|seasonality] pilot survivor S-BG-1081 — judging
+  [XAGUSD.FOREX|short_term_reversal] pilot survivor S-BG-1082 — judging
+  [XAGUSD.FOREX|breakout] pilot survivor S-BG-1084 — judging
+
+sweep pass complete: 12 cells run; sleeping, then sweeping again on whatever new data days have arrived
+
+sweep pass complete: 0 cells run; sleeping, then sweeping again on whatever new data days have arrived
+
+sweep pass complete: 0 cells run; sleeping, then sweeping again on whatever new data days have arrived
+
+sweep pass complete: 0 cells run; sleeping, then sweeping again on whatever new data days have arrived
+
+sweep pass complete: 0 cells run; sleeping, then sweeping again on whatever new data days have arrived
+
+sweep pass complete: 0 cells run; sleeping, then sweeping again on whatever new data days have arrived
+
+sweep pass complete: 0 cells run; sleeping, then sweeping again on whatever new data days have arrived
+
+sweep pass complete: 0 cells run; sleeping, then sweeping again on whatever new data days have arrived
+
+sweep pass complete: 0 cells run; sleeping, then sweeping again on whatever new data days have arrived
+
+sweep pass complete: 0 cells run; sleeping, then sweeping again on whatever new data days have arrived
+
+sweep pass complete: 0 cells run; sleeping, then sweeping again on whatever new data days have arrived
+
+sweep pass complete: 0 cells run; sleeping, then sweeping again on whatever new data days have arrived
+
+sweep pass complete: 0 cells run; sleeping, then sweeping again on whatever new data days have arrived
+
+sweep pass complete: 0 cells run; sleeping, then sweeping again on whatever new data days have arrived
+
+sweep pass complete: 0 cells run; sleeping, then sweeping again on whatever new data days have arrived
+
+sweep pass complete: 0 cells run; sleeping, then sweeping again on whatever new data days have arrived
+
+sweep pass complete: 0 cells run; sleeping, then sweeping again on whatever new data days have arrived
+
+sweep pass complete: 0 cells run; sleeping, then sweeping again on whatever new data days have arrived
+
+sweep pass complete: 0 cells run; sleeping, then sweeping again on whatever new data days have arrived
+
+sweep pass complete: 0 cells run; sleeping, then sweeping again on whatever new data days have arrived
+
+sweep pass complete: 0 cells run; sleeping, then sweeping again on whatever new data days have arrived
+
+sweep pass complete: 0 cells run; sleeping, then sweeping again on whatever new data days have arrived
+
+sweep pass complete: 0 cells run; sleeping, then sweeping again on whatever new data days have arrived
+
+sweep pass complete: 0 cells run; sleeping, then sweeping again on whatever new data days have arrived
+
+sweep pass complete: 0 cells run; sleeping, then sweeping again on whatever new data days have arrived
+
+sweep pass complete: 0 cells run; sleeping, then sweeping again on whatever new data days have arrived
+
+sweep pass complete: 0 cells run; sleeping, then sweeping again on whatever new data days have arrived
+
+sweep pass complete: 0 cells run; sleeping, then sweeping again on whatever new data days have arrived
+
+sweep pass complete: 0 cells run; sleeping, then sweeping again on whatever new data days have arrived
+
+sweep pass complete: 0 cells run; sleeping, then sweeping again on whatever new data days have arrived
+
+sweep pass complete: 0 cells run; sleeping, then sweeping again on whatever new data days have arrived
+
+sweep pass complete: 0 cells run; sleeping, then sweeping again on whatever new data days have arrived
+
+sweep pass complete: 0 cells run; sleeping, then sweeping again on whatever new data days have arrived
