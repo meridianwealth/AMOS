@@ -27,7 +27,14 @@ protocol; counter-sources read and shaping the design):
    amendment is pending separately and nothing here assumes it.
 
 Kill-switch tiers live in `risk_switches.py`; this module computes and
-publishes. Every published envelope is a versioned, logged output —
+publishes.
+
+**WIRING NOTE (found by the GBP-1,000 design sim, addendum 154):**
+`book_returns` must be the FORWARD-EVIDENCE book — the T1 paper/twin
+returns at T-R8's weight until live returns exist, then the blend. A
+caller feeding only LIVE returns deadlocks at zero forever: no budget →
+no live returns → no budget. Paper earns evidence precisely so sizing
+can start. Every published envelope is a versioned, logged output —
 auditable, reproducible, never a knob.
 
 DETERMINISM: seeded resampling; dates threaded; identical inputs give
@@ -131,11 +138,17 @@ def es_budget_fraction(book_returns: Sequence[float], *,
     if sum(book_returns) <= 0:
         return 0.0     # a non-positive book funds nothing, directly
     from adaptive_apex.research.drawdown_limit import DrawdownLimitMisuse
+    from adaptive_apex.research.monte_carlo import MonteCarloMisuse
     try:
         risk = path_risk(list(book_returns), seed=seed)
         calculate(list(book_returns), bootstrap_p95=risk.maxdd_p95)
-    except DrawdownLimitMisuse:
-        return 0.0     # the ruled machinery says "never": no live budget
+    except (DrawdownLimitMisuse, MonteCarloMisuse):
+        # EITHER ruled machine refusing IS the answer: the drawdown
+        # limit's "never", or the resampler's too-few-periods floor
+        # (found by the GBP-1,000 sim at exactly n=30 — the resampler's
+        # own floor is stricter than the Kelly floor, and its refusal
+        # zeroes the budget rather than crashing the engine).
+        return 0.0
     if risk.maxdd_p99 <= 0:
         return 0.0
     return round(min(1.0, risk.ruin_threshold / risk.maxdd_p99), 4)

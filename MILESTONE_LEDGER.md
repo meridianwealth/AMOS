@@ -24643,3 +24643,41 @@ drawdown melt, the ES budget, and the fact that only judge-passed
 strategies are ever sized. Recorded as the measured residual it is.
 
 Status: **M14 BLOCKED, unchanged.**
+
+---
+
+## Addendum 154 — the GBP-1,000 design simulation (T-R13), and the two engine holes it found
+
+**Date:** 2026-09-01
+`scripts/sim_envelope_1000.py`, seed 20260901, 504 days, three planted
+strategies (genuine edge, zero edge, decaying edge with a −6% crash day
+and an injected parity fault). T-R13 verbatim: zero KC4 cost, levels do
+not transfer, ladder lifted in-sim only. Two REAL engine findings:
+
+1. **The bootstrap deadlock.** Feeding the budget from LIVE book
+   returns can never start: no budget → no live returns → no budget.
+   The evidence feed must be the T1 PAPER book (T-R8-weighted) until
+   live returns exist — recorded as a wiring note in the engine's
+   docstring.
+2. **The resampler's own floor crashes the engine** below its
+   minimum periods; now wrapped like the drawdown refusal — a ruled
+   machine refusing IS the answer (budget 0), never an exception.
+
+**The staged result (final GBP 1,017.30):** admission at zero; the
+zero-edge strategy drew the LARGEST size at the n=30 floor (the
+false-sizing residual on open display) before its own drawdown melted
+it; Tier 2 halved exposure five times through a mid-year drawdown; the
+budget rode the good year to GBP 1,084 — and then the most instructive
+beat: **the evidence-driven defunding beat the circuit breaker to the
+crash.** Once the decayer's dead months entered the paper book, the
+ruin inversion cut the budget to ZERO — so the planted −6% crash day
+hit paper, not money, and Tier 3 never needed to fire. The Tier-1
+parity fault flipped the kill switch on an already-flat book.
+
+Directions (not levels): the envelope is strongly safety-biased — the
+genuine edge spent most of the sim melted to zero by its own tight
+calculated limit — which is the correct posture for this estate and a
+measured place the future capture-vs-safety trade-off ruling can start
+from.
+
+Status: **M14 BLOCKED, unchanged.**

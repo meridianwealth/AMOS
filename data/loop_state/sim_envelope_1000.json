@@ -1,0 +1,100 @@
+{
+ "seed": 20260901,
+ "params": {
+  "start_gbp": 1000.0,
+  "days": 504,
+  "ruled_dd_limit": "R-CL-16 calculated per strategy; 0.20 fallback below n=60",
+  "target_daily_vol": 0.01
+ },
+ "t_r13": "design simulation; zero KC4 cost; levels do not transfer \u2014 directions only; ladder lifted in-sim",
+ "stages": [
+  {
+   "day": 0,
+   "label": "Stage 0 \u2014 admission: no forward history",
+   "equity_gbp": 1000.0,
+   "budget_fraction": 0.0,
+   "sizes": {
+    "GENUINE": null,
+    "NOISE": null,
+    "DECAYER": null
+   }
+  },
+  {
+   "day": 30,
+   "label": "Stage 1 \u2014 the evidence floor (day 30)",
+   "equity_gbp": 1000.0,
+   "budget_fraction": 0.0,
+   "sizes": {
+    "GENUINE": 0.625,
+    "NOISE": 0.934,
+    "DECAYER": 0.928
+   }
+  },
+  {
+   "day": 101,
+   "label": "Stage 2 \u2014 normal operation",
+   "equity_gbp": 1000.0,
+   "budget_fraction": 0.0,
+   "sizes": {
+    "GENUINE": 0.0,
+    "NOISE": 0.0,
+    "DECAYER": 0.87
+   }
+  },
+  {
+   "day": 261,
+   "label": "Stage 3 \u2014 the decayer's edge has died",
+   "equity_gbp": 1084.06,
+   "budget_fraction": 1.0,
+   "sizes": {
+    "GENUINE": 0.0,
+    "NOISE": 0.0,
+    "DECAYER": 0.945
+   }
+  },
+  {
+   "day": 386,
+   "label": "Stage 4 \u2014 after the planted crash day",
+   "equity_gbp": 1017.3,
+   "budget_fraction": 0.0,
+   "sizes": {
+    "GENUINE": 0.0,
+    "NOISE": 0.0,
+    "DECAYER": 0.504
+   }
+  }
+ ],
+ "events": [
+  {
+   "day": 174,
+   "tier": 2,
+   "reason": "drawdown at 50% of the ruled stop-out: exposure halved"
+  },
+  {
+   "day": 176,
+   "tier": 2,
+   "reason": "drawdown at 51% of the ruled stop-out: exposure halved"
+  },
+  {
+   "day": 183,
+   "tier": 2,
+   "reason": "drawdown at 53% of the ruled stop-out: exposure halved"
+  },
+  {
+   "day": 185,
+   "tier": 2,
+   "reason": "drawdown at 51% of the ruled stop-out: exposure halved"
+  },
+  {
+   "day": 186,
+   "tier": 2,
+   "reason": "drawdown at 53% of the ruled stop-out: exposure halved"
+  },
+  {
+   "day": 469,
+   "tier": 1,
+   "reason": "operational fault: planted: a signal flipped on recomputation"
+  }
+ ],
+ "final_equity_gbp": 1017.3
+}
