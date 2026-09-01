@@ -24794,3 +24794,37 @@ question §35's FILTERED/SMOOTHED split exists to ask, and the answer
 is: very little is lost, consistently, across asset classes.
 
 Status: **M14 BLOCKED, unchanged.**
+
+---
+
+## Addendum 158 — the daemon widened: sixteen families, and failures now leave evidence
+
+**Date:** 2026-09-01
+Operator directed the needs-list be worked in order; item 2 is "widen
+families, not lower bars." Diagnosis first: 2,104 progress rows, 427
+judged, 4 passes — and ALL passes from 2 of the 6 spawned families,
+while the library runner carries grids and rules for ~20. Two changes
+to `scripts/loop_background.py`, suite green before and after
+(3,544 passed, 7 skipped, no test files touched):
+
+1. **Ten close-only families added to the spawn set** — ma_crossover,
+   stoch_rsi, bollinger_squeeze, macd, hull_ma, log_corridor, vcp,
+   divergence, dead_cat, martingale_dca — all entering as
+   known_unknown with stated mechanisms and stated grades (none is A;
+   each hypothesis says so). E-fields transcribed from each rule's own
+   implementation, approximations included where the rule states them
+   (vcp's missing volume leg, dead_cat's long-only inversion,
+   martingale's unexpressible ladder). Turnovers MEASURED (R1: derived
+   from data — position flips per bar of each GRID candidate over six
+   cached series; method validated by re-measuring ma_cross at 0.0246
+   on this basket vs addendum 99's 0.0221). The bars did not move: same
+   doors, same SPA, same judge.
+2. **`bg_failures.jsonl`** — a failed candidate's full evidence row
+   (door states, KC1 ratio, SPA p, g2) was being DROPPED; only the
+   word "FAILED" survived. 103 SPA-passing candidates died with no
+   record of which door killed them. Append-only, wired at the judge.
+
+Daemon restarted on the widened code (--run-on 2026-09-01
+--continuous); first new candidate under judgement within a minute.
+
+Status: **M14 BLOCKED, unchanged.**

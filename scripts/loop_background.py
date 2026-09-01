@@ -83,6 +83,12 @@ POOL = REPO / "data" / "trials" / "kc4_pool.jsonl"
 STATE = REPO / "data" / "loop_state"
 PROGRESS = STATE / "bg_progress.jsonl"
 PASSES = STATE / "bg_passes.jsonl"
+#: Failure evidence, kept 2026-09-01. Before this, a failed candidate's
+#: full row — WHICH door failed, KC1 ratio, SPA p, g2 — was dropped and
+#: only the word "FAILED" survived: 103 SPA-passing candidates died with
+#: no record of what killed them. Same defect shape as "a measurement
+#: got lost" (commit b0bfc7f); append-only like every evidence file.
+FAILURES = STATE / "bg_failures.jsonl"
 DIALS = STATE / "bg_regime_dials.json"
 SEED = 20260830
 MIN_TRADES = 30
@@ -92,10 +98,29 @@ MIN_TRADES_BASIS = ("chosen a priori: the 30-trade CLT rule of thumb "
 EFFECTS = (("trend", "ts_momentum"), ("value", "stretch_reversion"),
            ("seasonality", "seasonality"),
            ("short_term_reversal", "rsi_reversion"),
-           ("breakout", "breakout"), ("faber_sma", "ma_cross"))
+           ("breakout", "breakout"), ("faber_sma", "ma_cross"),
+           # WIDENED 2026-09-01 (operator: "widen families, not lower
+           # bars" — 4 passes in 2,104 cells, all from 2 of 6 families).
+           # Ten close-only library families the daemon never spawned;
+           # all enter as known_unknown with stated mechanisms below.
+           ("ma_crossover", "ma_crossover"), ("stoch_rsi", "stoch_rsi"),
+           ("bollinger_squeeze", "bollinger_squeeze"), ("macd", "macd"),
+           ("hull_ma", "hull_ma"), ("log_corridor", "log_corridor"),
+           ("vcp", "vcp"), ("divergence", "divergence"),
+           ("dead_cat", "dead_cat"), ("martingale_dca", "martingale_dca"))
+# R1 — BASIS for every figure: derived from data. Trips/bar measured
+# 2026-09-01 as position flips per bar of each family's GRID candidate
+# over six cached series (AMD, AAPL, MSFT, XOM, BTC, ETH), the same
+# definition as addendum 99's Phase-1 measurement (validated: ma_cross
+# re-measures 0.0246 on this basket vs the 0.0221 recorded then).
 TURNOVER = {"ts_momentum": 0.0176, "stretch_reversion": 0.0207,
             "seasonality": 0.0483, "rsi_reversion": 0.0125,
-            "breakout": 0.0271, "ma_cross": 0.0221}
+            "breakout": 0.0271, "ma_cross": 0.0221,
+            "ma_crossover": 0.0054, "stoch_rsi": 0.0743,
+            "bollinger_squeeze": 0.0153, "macd": 0.0827,
+            "hull_ma": 0.1079, "log_corridor": 0.0024,
+            "vcp": 0.0215, "divergence": 0.0334, "dead_cat": 0.0084,
+            "martingale_dca": 0.6464}
 #: per-class declared cost interims, round-trip fraction
 CLASS_COST = {"crypto": 2 * 80.0 / 1e4, "forex": 2 * 2.0 / 1e4}
 DEFAULT_COST = 2 * 5.51 / 1e4
@@ -106,6 +131,55 @@ TRUNCATE = {"TON-USD.CC": "2021-08-01", "APT-USD.CC": "2022-10-19",
 FABER_HYP = ("Faber (2007): a slow moving-average filter sidesteps "
              "prolonged drawdowns; crash avoidance, the edge shape KC1 "
              "rewards")
+
+#: The widened known-unknown effects: eff_name -> (shape from the map's
+#: closed vocabulary, screen window bars, stated hypothesis WITH its
+#: source grade — none is grade A, and each says so rather than
+#: laundering. The judges hold the bar; this list only widens the search.
+KU_HYPS = {
+    "ma_crossover": ("ma_cross", 200,
+                     "Dual-MA golden cross (practitioner convention, "
+                     "grade C): fast average above slow confirms trend "
+                     "with fewer whipsaws than price-vs-average"),
+    "stoch_rsi": ("oscillator_extreme", 14,
+                  "Chande & Kroll 1994 (grade B, authors sell "
+                  "indicators): stochastic of Wilder RSI reaches real "
+                  "extremes routinely; oversold cross-up as short-term "
+                  "reversal"),
+    "bollinger_squeeze": ("breakout", 20,
+                          "Bollinger (grade B, sells books): band-width "
+                          "contraction to its own lowest quintile "
+                          "precedes expansion; trade the upper-band "
+                          "break"),
+    "macd": ("ma_cross", 26,
+             "Appel's MACD (grade B/C practitioner): fast-slow EMA "
+             "differential above its signal marks momentum inflection"),
+    "hull_ma": ("ma_cross", 20,
+                "Hull 2005 (grade B, sells the indicator): reduced-lag "
+                "weighted MA; positive slope as trend state"),
+    "log_corridor": ("stretch", 504,
+                     "Informal log-regression corridor literature "
+                     "(grade C): enter below -k sd of the fitted "
+                     "channel, exit above +k sd"),
+    "vcp": ("breakout", 20,
+            "Minervini VCP (grade B, sells books): successively "
+            "tighter ranges then breakout; the volume half is "
+            "untestable on closes and stated in the rule"),
+    "divergence": ("stretch", 20,
+                   "Practitioner exhaustion divergence (grade C): "
+                   "local low on falling volatility as seller "
+                   "exhaustion; exit at the mean"),
+    "dead_cat": ("stretch", 40,
+                 "Practitioner dead-cat fade (grade C), long-only "
+                 "inversion per the rule's own docstring: flat through "
+                 "the bounce, long only when full recovery voids the "
+                 "continuation-down thesis"),
+    "martingale_dca": ("stretch", 63,
+                       "S268's martingale as DCA-with-take-profit "
+                       "(grade C); the sizing ladder is unexpressible "
+                       "under E13 full-or-flat — a severe approximation, "
+                       "stated in the rule itself"),
+}
 
 E_FIELDS = {
     "ts_momentum": {"E9_entry": "trailing 252-bar return > 0 (E15a)",
@@ -127,6 +201,51 @@ E_FIELDS = {
                              "analogue)",
                  "E10_exit": "close <= SMA(200)",
                  "E12_lookback": "N=200 candidate"},
+    # The widened families, 2026-09-01 — entries transcribed from each
+    # rule's own implementation in run_specifications.py, approximations
+    # included where the rule states them.
+    "ma_crossover": {"E9_entry": "SMA(50) > SMA(200) (golden cross)",
+                     "E10_exit": "SMA(50) <= SMA(200)",
+                     "E12_lookback": "fast=50 slow=200 sma candidate"},
+    "stoch_rsi": {"E9_entry": "StochRSI(14) K < 0.2 (oversold)",
+                  "E10_exit": "StochRSI(14) K > 0.8",
+                  "E12_lookback": "n=14 0.2/0.8 candidate"},
+    "bollinger_squeeze": {"E9_entry": "band width in lowest quintile "
+                                      "of its trailing year AND close "
+                                      "> upper band",
+                          "E10_exit": "close < SMA(20)",
+                          "E12_lookback": "N=20 k=2.0 pct=0.20 "
+                                          "candidate"},
+    "macd": {"E9_entry": "MACD(12,26) above signal(9)",
+             "E10_exit": "MACD(12,26) at or below signal(9)",
+             "E12_lookback": "12/26/9 candidate"},
+    "hull_ma": {"E9_entry": "HMA(20) slope positive",
+                "E10_exit": "HMA(20) slope non-positive",
+                "E12_lookback": "N=20 candidate"},
+    "log_corridor": {"E9_entry": "log-OLS residual z <= -2.0 over 504 "
+                                 "bars",
+                     "E10_exit": "log-OLS residual z >= +2.0",
+                     "E12_lookback": "N=504 k=2.0 candidate"},
+    "vcp": {"E9_entry": "3 successively tighter 20-bar ranges then "
+                        "close > 20-bar high (volume leg untestable "
+                        "on closes, stated)",
+            "E10_exit": "close < 20-bar low",
+            "E12_lookback": "N=20 contractions=3 candidate"},
+    "divergence": {"E9_entry": "close at 20-bar low with sd(21) "
+                               "falling vs prior window",
+                   "E10_exit": "close >= SMA(20)",
+                   "E12_lookback": "N=20 vol_window=21 candidate"},
+    "dead_cat": {"E9_entry": "after a >=15% 20-bar decline, long only "
+                             "on FULL recovery (thesis-void re-entry; "
+                             "long-only inversion of the fade)",
+                 "E10_exit": "close below the decline's trough",
+                 "E12_lookback": "N=20 drop=0.15 bounce=0.5 candidate"},
+    "martingale_dca": {"E9_entry": "enter when flat (baseline buy, "
+                                   "immediate)",
+                       "E10_exit": "take-profit +10% above the 63-bar "
+                                   "trough (entry-price proxy, stated)",
+                       "E12_lookback": "step=0.05 take=0.10 look=63 "
+                                       "candidate"},
 }
 E_COMMON = {"E11_holding": "while entry holds, re-evaluated each bar",
             "E13_sizing": "full notional long/flat (w_form flat)",
@@ -515,6 +634,14 @@ def main() -> None:
                         window_bars=200, direction="positive",
                         shape="ma_cross", tier="known_unknown",
                         hypothesis=FABER_HYP)
+                elif eff_name in KU_HYPS:
+                    ku_shape, ku_window, ku_hyp = KU_HYPS[eff_name]
+                    srec = ScreenRecord(
+                        instrument=f"{sym} 1d",
+                        position=E_FIELDS[family]["E9_entry"],
+                        window_bars=ku_window, direction="positive",
+                        shape=ku_shape, tier="known_unknown",
+                        hypothesis=ku_hyp)
                 else:
                     effect = known_knowns.by_name(eff_name)
                     srec = ScreenRecord(
@@ -566,7 +693,9 @@ def main() -> None:
 
                 sid = f"S-BG-{n_next:04d}"
                 n_next += 1
-                tier = ("known_unknown" if eff_name == "faber_sma"
+                tier = ("known_unknown"
+                        if (eff_name == "faber_sma"
+                            or eff_name in KU_HYPS)
                         else "known_known")
                 shape = srec.shape
                 strategy = spawn(
@@ -648,6 +777,11 @@ def main() -> None:
                     screening_note)
                 mark(cell, f"judged: {row['judgement']}"
                            + (" FINAL PASS" if final else ""))
+                if not final:
+                    STATE.mkdir(parents=True, exist_ok=True)
+                    with FAILURES.open("a", encoding="utf-8") as fh:
+                        fh.write(json.dumps(row, ensure_ascii=False)
+                                 + "\n")
                 if final:
                     STATE.mkdir(parents=True, exist_ok=True)
                     with PASSES.open("a", encoding="utf-8") as fh:
