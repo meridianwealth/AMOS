@@ -107,6 +107,107 @@ def get_daily(spec: dict, *, fetched_on: str, end: Optional[date] = None,
     return series
 
 
+#: Intervals the bar layer accepts. "1d" routes to `get_daily`;
+#: intraday routes per source below. Weekly stays a LOCAL resample.
+INTERVALS = ("15m", "1h", "4h", "8h", "1d")
+
+#: Binance kline interval names for the fetchable grains; 4h/8h derive
+#: locally from 1h (a resample is not a fetch — same rule as weekly).
+_BINANCE_NATIVE = {"15m": "15m", "1h": "1h"}
+_RESAMPLE_FROM_1H = {"4h": 4, "8h": 8}
+
+
+class IntradayUnavailable(MarketDataMisuse):
+    """The interval exists; the vendor path for this instrument does not
+    (yet). Carries WHICH upgrade unlocks it, so a caller can record a
+    cell as vendor-blocked rather than absent."""
+
+
+def get_bars(spec: dict, *, interval: str, fetched_on: str,
+             refresh: bool = False) -> list:
+    """Bars at any supported interval — the timeframe-agnostic entry
+    point (operator directive 2026-09-01: the pipeline hunts all
+    timeframes for all approved contracts).
+
+    * ``1d`` — `get_daily`, unchanged (EODHD).
+    * intraday, crypto (``*.CC``) — Binance PUBLIC klines, paginated
+      full history, into the same disposable cache with provenance.
+      RESEARCH DATA ONLY: the execution venue remains Kraken and every
+      cost resolves against the registry's Kraken schedule; a Binance
+      close is a price observation, never a fee assumption.
+    * intraday, everything else — `IntradayUnavailable` until the EODHD
+      intraday plan is active (their endpoint 403s on the current
+      tier, measured 2026-09-01, addendum 161). When the plan lands,
+      this branch is the ONE place that changes.
+    """
+    if interval not in INTERVALS:
+        raise MarketDataMisuse(
+            f"interval {interval!r} not in {INTERVALS}")
+    if interval == "1d":
+        return get_daily(spec, fetched_on=fetched_on, refresh=refresh)
+
+    symbol = (spec.get("symbol") or "").strip()
+    if not symbol.upper().endswith(".CC"):
+        raise IntradayUnavailable(
+            f"{symbol}: intraday bars need the EODHD intraday plan "
+            "(403 on current tier, addendum 161); daily only until the "
+            "upgrade lands")
+
+    if interval in _RESAMPLE_FROM_1H:
+        hourly = get_bars(spec, interval="1h", fetched_on=fetched_on,
+                          refresh=refresh)
+        k = _RESAMPLE_FROM_1H[interval]
+        return hourly[k - 1::k]
+
+    safe = symbol.replace("/", "-").replace(".", "_")
+    path = CACHE / f"{safe}_{interval}.csv"
+    if path.exists() and not refresh:
+        rows = list(csv.DictReader(path.open(encoding="utf-8")))
+        return [(r["date"], float(r["value"])) for r in rows]
+
+    import time as _time
+    import urllib.request
+    from datetime import datetime, timezone
+    base = symbol.replace("-USD.CC", "USDT")
+    series, start = [], 0
+    while True:
+        url = ("https://api.binance.com/api/v3/klines?symbol="
+               f"{base}&interval={_BINANCE_NATIVE[interval]}"
+               f"&startTime={start}&limit=1000")
+        req = urllib.request.Request(
+            url, headers={"User-Agent": "apex-data-layer"})
+        with urllib.request.urlopen(req, timeout=30) as r:
+            batch = json.loads(r.read())
+        if not isinstance(batch, list) or not batch:
+            break
+        for b in batch:
+            ts = datetime.fromtimestamp(
+                b[0] / 1000, timezone.utc).strftime("%Y-%m-%d %H:%M")
+            series.append((ts, float(b[4])))
+        if len(batch) < 1000:
+            break
+        start = batch[-1][0] + 1
+        _time.sleep(0.12)
+    if not series:
+        raise IntradayUnavailable(
+            f"{symbol}: no {interval} bars from the public source "
+            f"(pair {base} may not be listed)")
+    CACHE.mkdir(parents=True, exist_ok=True)
+    path.write_text("date,value\n"
+                    + "\n".join(f"{d},{v}" for d, v in series),
+                    encoding="utf-8")
+    path.with_suffix(".provenance.json").write_text(json.dumps({
+        "symbol": symbol, "vendor": "binance-public-klines",
+        "interval": interval, "fetched_on": fetched_on,
+        "bars": len(series), "first": series[0][0],
+        "last": series[-1][0],
+        "note": "disposable cache of an API fetch (addendum 132); "
+                "RESEARCH data only — execution venue and costs stay "
+                "on the registry's Kraken schedule",
+    }, indent=2), encoding="utf-8")
+    return series
+
+
 def to_weekly(daily: list) -> list:
     """Last close of each ISO week — a local resample, not a fetch."""
     out, current_week, last = [], None, None

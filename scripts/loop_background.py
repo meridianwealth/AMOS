@@ -51,7 +51,8 @@ sys.path.insert(0, str(REPO))
 import yaml                                                   # noqa: E402
 
 import scripts.run_specifications as rs                       # noqa: E402
-from adaptive_apex.data_vendors.market_data import get_daily  # noqa: E402
+from adaptive_apex.data_vendors.market_data import (          # noqa: E402
+    IntradayUnavailable, get_bars, get_daily)
 from adaptive_apex.research import known_knowns               # noqa: E402
 from adaptive_apex.research.creation_score import (           # noqa: E402
     CreationScoreMisuse, compute)
@@ -123,6 +124,17 @@ TURNOVER = {"ts_momentum": 0.0176, "stretch_reversion": 0.0207,
             "martingale_dca": 0.6464}
 #: per-class declared cost interims, round-trip fraction
 CLASS_COST = {"crypto": 2 * 80.0 / 1e4, "forex": 2 * 2.0 / 1e4}
+#: Bars per year for annualisation, per hunted interval. "1d" keeps the
+#: 252 every existing verdict was judged at (session convention, and
+#: consistency beats precision for crypto's 365); intraday crypto is
+#: 24/7 so its grains count real hours. R1: arithmetic, stated.
+BARS_PER_YEAR = {"15m": 4 * 24 * 365, "1h": 24 * 365,
+                 "4h": 6 * 365, "8h": 3 * 365, "1d": 252}
+#: The hunt configuration — WHAT to search (intervals per class, the
+#: toll gate multiple, the frequency cap). Research-lane file the
+#: future UI writes; read once per sweep (operator directive
+#: 2026-09-01, addendum 162).
+HUNT_CONFIG = REPO / "config" / "hunt_config.yaml"
 DEFAULT_COST = 2 * 5.51 / 1e4
 #: instrument-class for the regime-lag dial (R-CL-19: one config each)
 CLASS_OF = {"crypto": "24-7", "forex": "24-5"}
@@ -332,7 +344,8 @@ def class_dial(cls, series, run_on, pool_ids):
 
 
 def judge_survivor(sid, family, inst_key, series, labels, cost, trips,
-                   candidate, run_on, pool_ids, screening_note):
+                   candidate, run_on, pool_ids, screening_note,
+                   interval="1d", bars_per_year=252):
     """One-candidate held-out batch: sweeps, eight doors, SPA, g2."""
     batch_id = f"BG-{sid}"
     if batch_id not in pool_ids:
@@ -357,7 +370,7 @@ def judge_survivor(sid, family, inst_key, series, labels, cost, trips,
             register(POOL, Trial(
                 trial_id=vid, date=run_on,
                 trial_type=TrialType.SWEEP_VARIANT, family=family,
-                instrument_bar_size=f"{inst_key} 1d",
+                instrument_bar_size=f"{inst_key} {interval}",
                 basis=(f"pre-registered sweep member {params}, dev window "
                        f"only, for {batch_id}; registered before scoring")))
             pool_ids.add(vid)
@@ -440,8 +453,8 @@ def judge_survivor(sid, family, inst_key, series, labels, cost, trips,
     gdated = [(series[i][0], gross[i - rs.WARMUP])
               for i in range(rs.WARMUP, len(series))]
     gdev = [r for d, r in gdated if d in labels][:dev_n]
-    sr_g = sharpe(gdev) * math.sqrt(252)
-    cost_sr = (trips * 252 * cost) / vol_ann if vol_ann > 0 else None
+    sr_g = sharpe(gdev) * math.sqrt(bars_per_year)
+    cost_sr = (trips * bars_per_year * cost) / vol_ann if vol_ann > 0 else None
     ceiling = sr_g / 3.0 if sr_g > 0 else 0.0
 
     dev_end_i = next(i for i, (d, _) in enumerate(series)
@@ -453,7 +466,8 @@ def judge_survivor(sid, family, inst_key, series, labels, cost, trips,
 
     cls = "24-7" if inst_key.endswith(".CC") else \
           "24-5" if inst_key.endswith(".FOREX") else "session"
-    dial = class_dial(cls, series, run_on, pool_ids)
+    dial = class_dial(cls if interval == "1d" else
+                      f"{cls}@{interval}", series, run_on, pool_ids)
 
     g1 = assemble(
         observations=len(held), min_track_record=mintrl,
@@ -497,7 +511,8 @@ def judge_survivor(sid, family, inst_key, series, labels, cost, trips,
     final = state == "PASSED" and kc4
     row = {
         "batch_id": batch_id, "strategy_id": sid, "family": family,
-        "instrument": inst_key, "run_on": run_on,
+        "instrument": inst_key, "interval": interval,
+        "run_on": run_on,
         "g1_state": g1.state.value,
         "g1_doors": {d.name: d.state.value for d in g1.doors},
         "kc1_ratio": kc.kc1_ratio,
@@ -535,8 +550,19 @@ def main() -> None:
     n_next = 1 + sum(1 for t in pool_ids
                      if t.startswith("S-BG-") and "-PILOT" not in t)
 
+    hunt = yaml.safe_load(HUNT_CONFIG.read_text(encoding="utf-8")) \
+        if HUNT_CONFIG.exists() else {}
+    hunt_ivs = hunt.get("intervals", {})
+    toll_multiple = float(hunt.get("min_capture_toll_multiple") or 1.0)
+    max_trips_yr = hunt.get("max_trips_per_year")
     classes = list(universe)
-    queues = {c: list(universe[c]) for c in classes}
+    # every (instrument, interval) pair is its own round-robin cell —
+    # the walk interleaves timeframes the same way it interleaves
+    # classes (operator directive 2026-09-01: hunt ALL timeframes)
+    queues = {c: [dict(spec, _iv=iv)
+                  for spec in universe[c]
+                  for iv in hunt_ivs.get(c, ["1d"])]
+              for c in classes}
     idx = {c: 0 for c in classes}
     cells_run = 0
 
@@ -547,6 +573,8 @@ def main() -> None:
             spec = queues[cls][idx[cls]]
             idx[cls] += 1
             sym = spec["symbol"]
+            hunt_iv = spec.get("_iv", "1d")
+            iv_key = sym if hunt_iv == "1d" else f"{sym}@{hunt_iv}"
             cost = CLASS_COST.get(cls, DEFAULT_COST)
             screening_note = str(spec.get("screening", "")) + \
                 ("; trade route: " + str(spec.get("trade_via", ""))
@@ -562,30 +590,35 @@ def main() -> None:
                 refresh = False
                 if args.continuous:
                     import datetime as _dt
-                    cached = get_daily(spec, fetched_on=run_on)
+                    cached = get_bars(spec, interval=hunt_iv,
+                                      fetched_on=run_on)
                     today = _dt.date.today().isoformat()
-                    refresh = cached and cached[-1][0] < today
-                series = get_daily(spec, fetched_on=run_on,
-                                   refresh=refresh)
+                    refresh = cached and cached[-1][0][:10] < today
+                series = get_bars(spec, interval=hunt_iv,
+                                  fetched_on=run_on, refresh=refresh)
+            except IntradayUnavailable as exc:
+                mark(iv_key, f"vendor-blocked: {str(exc)[:90]}")
+                continue
             except Exception as exc:
-                mark(f"{sym}", f"no data: {type(exc).__name__}")
+                mark(iv_key, f"no data: {type(exc).__name__}")
                 continue
             if sym in TRUNCATE:
                 series = [(d, p) for d, p in series
                           if d >= TRUNCATE[sym]]
             if len(series) < 504:
-                mark(f"{sym}", f"gate: {len(series)} bars < 504")
+                mark(iv_key, f"gate: {len(series)} bars < 504")
                 continue
             labels = filtered_labels(
                 [{"ts": d, "close": p} for d, p in series])
             if not labels:
-                mark(f"{sym}", "gate: no labels")
+                mark(iv_key, "gate: no labels")
                 continue
 
             data_date = series[-1][0]
             cell_run_on = data_date if args.continuous else run_on
             for eff_name, family in EFFECTS:
-                base = f"{sym}|{eff_name}"
+                base = (f"{sym}|{eff_name}" if hunt_iv == "1d"
+                        else f"{sym}|{eff_name}|@{hunt_iv}")
                 cell = (f"{base}|{data_date}" if args.continuous
                         else base)
                 if args.continuous:
@@ -620,24 +653,60 @@ def main() -> None:
                          for i in range(rs.WARMUP, len(series))]
                 dated = [(d, r) for d, r in dated if d in labels]
                 dev_n = int(len(dated) * 0.75)
+                # positions ONCE per cell: turnover and per-trip capture
+                # are MEASURED on this instrument at this interval, not
+                # read from a global constant (addendum 162's toll rule)
+                fn = rs.SINGLE[family]
+                pos, posmap, flips = 0, {}, 0
+                for i in range(rs.WARMUP, len(series)):
+                    nxt = fn(series, i, candidate, pos)
+                    if nxt != pos:
+                        flips += 1
+                    pos = nxt
+                    posmap[i] = pos
+                trips_bar = (flips / len(posmap)) if posmap else 0.0
+                trips_bar = trips_bar or TURNOVER.get(family, 0.02)
                 need = window_bars_for(minimum_trades=MIN_TRADES,
-                                       trips_per_bar=TURNOVER[family])
+                                       trips_per_bar=trips_bar)
                 if need > dev_n:
                     mark(cell, "infeasible window ex ante")
+                    continue
+                bpy = BARS_PER_YEAR[hunt_iv]
+                trips_yr = trips_bar / 2 * bpy
+                if max_trips_yr and trips_yr > float(max_trips_yr):
+                    mark(cell, f"hunt-config: {trips_yr:.0f} trips/yr "
+                               f"over the {max_trips_yr} cap")
+                    continue
+                # the toll gate: dev GROSS capture per round trip must
+                # clear the registry round-trip cost x the ruled multiple
+                iidx = {d: i for i, (d, _) in enumerate(series)}
+                gross_dev = 0.0
+                for d, _ in dated[:dev_n]:
+                    i = iidx[d]
+                    if i > rs.WARMUP and posmap.get(i - 1):
+                        gross_dev += math.log(series[i][1]
+                                              / series[i - 1][1])
+                trips_dev = max(trips_bar * max(dev_n, 1) / 2, 1e-9)
+                capture_per_trip = gross_dev / trips_dev
+                if capture_per_trip < toll_multiple * cost:
+                    mark(cell, f"toll gate: {capture_per_trip*1e4:.1f}bps"
+                               f"/trip < {toll_multiple:.1f}x cost "
+                               f"{cost*1e4:.0f}bps")
                     continue
 
                 # screen (registered, then computed; idempotent)
                 use_run_on = cell_run_on if args.continuous else run_on
                 if eff_name == "faber_sma":
                     srec = ScreenRecord(
-                        instrument=f"{sym} 1d", position="close > SMA(200)",
+                        instrument=f"{sym} {hunt_iv}",
+                        position="close > SMA(200)",
                         window_bars=200, direction="positive",
                         shape="ma_cross", tier="known_unknown",
                         hypothesis=FABER_HYP)
                 elif eff_name in KU_HYPS:
                     ku_shape, ku_window, ku_hyp = KU_HYPS[eff_name]
                     srec = ScreenRecord(
-                        instrument=f"{sym} 1d",
+                        instrument=f"{sym} {hunt_iv}",
                         position=E_FIELDS[family]["E9_entry"],
                         window_bars=ku_window, direction="positive",
                         shape=ku_shape, tier="known_unknown",
@@ -645,7 +714,7 @@ def main() -> None:
                 else:
                     effect = known_knowns.by_name(eff_name)
                     srec = ScreenRecord(
-                        instrument=f"{sym} 1d",
+                        instrument=f"{sym} {hunt_iv}",
                         position=E_FIELDS[family]["E9_entry"],
                         window_bars=int(candidate.get("N")
                                         or candidate.get("n")
@@ -661,14 +730,9 @@ def main() -> None:
                 else:
                     trial = open_screen(POOL, srec, date=use_run_on)
                     pool_ids.add(trial.trial_id)
-                    seq, on_r, off_r = 0, [], []
-                    fn = rs.SINGLE[family]
-                    pos = 0
-                    posmap = {}
-                    for i in range(rs.WARMUP, len(series)):
-                        pos = fn(series, i, candidate, pos)
-                        posmap[i] = pos
-                    iidx = {d: i for i, (d, _) in enumerate(series)}
+                    on_r, off_r = [], []
+                    # posmap and iidx already computed for this cell's
+                    # toll gate — one position pass per cell, reused
                     for d, _ in dated[:dev_n]:
                         i = iidx[d]
                         if i <= rs.WARMUP:
@@ -701,7 +765,7 @@ def main() -> None:
                 strategy = spawn(
                     POOL, strategy_id=sid, spawned_on=use_run_on, shape=shape,
                     convention_cutoff="2026-08-25", instrument=sym,
-                    bar_size="1d", origin="mechanism-cited",
+                    bar_size=hunt_iv, origin="mechanism-cited",
                     origin_reference=(f"background sweep; screen {probe}; "
                                       + (FABER_HYP if tier ==
                                          "known_unknown" else
@@ -713,7 +777,7 @@ def main() -> None:
 
                 in_sample = dated[:dev_n]
                 plabels = {d: labels[d] for d, _ in in_sample}
-                trips = TURNOVER[family]
+                trips = trips_bar          # measured on THIS cell
                 outcome = None
                 for attempt in ("apriori", "measured"):
                     try:
@@ -774,7 +838,8 @@ def main() -> None:
                 final, row = judge_survivor(
                     strategy.strategy_id, family, sym, series, labels,
                     cost, trips, candidate, use_run_on, pool_ids,
-                    screening_note)
+                    screening_note, interval=hunt_iv,
+                    bars_per_year=BARS_PER_YEAR[hunt_iv])
                 mark(cell, f"judged: {row['judgement']}"
                            + (" FINAL PASS" if final else ""))
                 if not final:

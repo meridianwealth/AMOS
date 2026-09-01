@@ -1,0 +1,46 @@
+# The hunt configuration — WHAT the creation loop searches, ruled by
+# the operator (2026-09-01 directive: hunt all timeframes for all
+# approved contracts; a future UI writes this file with non-technical
+# inputs). RESEARCH-LANE FILE: the daemon reads it at sweep start;
+# changing it is a logged act (git), never a runtime knob.
+#
+# THE TOLL PRINCIPLE (operator's correction, addendum 162): bar size is
+# never the wall — the round-trip cost is. Every (instrument, family,
+# interval) cell is gated ex ante on its MEASURED capture-per-trip
+# against the registry's round-trip cost times `min_capture_toll_multiple`.
+# A cell that cannot pay its own toll on the development window is
+# infeasible before it wastes a trial.
+
+version: hunt-v1-all-timeframes
+
+# Intervals hunted per class. Crypto has free full-history intraday
+# (Binance public klines, research data only); every other class is
+# daily until the EODHD intraday plan is active — the data layer
+# raises IntradayUnavailable and the daemon records the cell as
+# vendor-blocked, so enabling them later is a config edit, not code.
+intervals:
+  crypto: ["1d", "8h", "4h", "1h", "15m"]
+  equity: ["1d"]
+  etf: ["1d"]
+  forex: ["1d"]
+  commodity: ["1d"]
+  research_only: ["1d"]
+
+# ---- future UI knobs (non-technical inputs), consumed today ----
+
+# "How frequently are we planning to trade?" — cells whose measured
+# turnover exceeds this are skipped before spawning. null = no cap;
+# the toll gate below already prices frequency honestly.
+max_trips_per_year: null
+
+# "How much edge must a trade capture against its cost?" — the ex-ante
+# toll gate: dev-window capture-per-trip must be at least this multiple
+# of the registry round-trip cost. 1.0 = break-even bar; raising it
+# demands fatter trades. R1 — BASIS: chosen a priori at 1.0, the
+# arithmetic floor; anything below funds the venue, not the estate.
+min_capture_toll_multiple: 1.0
+
+# "How much risk on capital?" — NOT a dial here, deliberately. Risk
+# appetite lives in RULED machinery: path_risk's 30% ruin floor,
+# R-CL-16 stop-outs, the 2% Micro ceiling (addendum 160). Changing
+# those is a governance act with its own evidence, never a config edit.

@@ -24973,3 +24973,58 @@ schedule (R-002''s fix), and no maker schedule is measured. Slower
 intraday (4h) fails the same arithmetic at ~/4 turnover. No build.
 
 Status: **M14 BLOCKED, unchanged.**
+
+---
+
+## Addendum 162 — the pipeline goes timeframe-agnostic: the toll rule, the hunt config, and measured-per-cell turnover
+
+**Date:** 2026-09-01
+Operator directive: ready the pipeline to hunt strategies in ALL
+timeframes for all approved contracts, with a future UI supplying
+non-technical inputs (trade frequency, risk appetite vs capture). The
+operator''s framing correction is the design''s spine: **bar size is
+never the wall — the toll per trade is** (the 50-coin feasibility
+probe v2 runs on exactly that basis, separately, in the background).
+
+Built, suite green before and after (3,546 passed / 7 skipped, no new
+tests required by DoD — the pinning is the toll gate''s own progress
+marks; a dedicated test lands with the first intraday spawn evidence):
+
+1. **`market_data.get_bars(spec, interval, ...)`** — the timeframe-
+   agnostic data layer. "1d" delegates to `get_daily` unchanged;
+   crypto intraday (15m/1h native, 4h/8h resampled locally from 1h —
+   a resample is not a fetch) comes from Binance PUBLIC klines into
+   the same disposable cache with provenance sidecars stamped
+   "RESEARCH data only — execution venue and costs stay on the
+   registry''s Kraken schedule". Non-crypto intraday raises
+   `IntradayUnavailable` naming the EODHD plan upgrade as the unlock —
+   ONE branch changes when that plan lands. Smoke: BTC 4h = 19,783
+   bars 2017→now; AMD 1h correctly refused; AMD 1d delegates.
+2. **`config/hunt_config.yaml`** (hunt-v1-all-timeframes) — the
+   research-lane file the future UI writes: intervals per class
+   (crypto: 1d/8h/4h/1h/15m; all else 1d until the vendor upgrade),
+   `max_trips_per_year` (frequency preference; null = uncapped) and
+   `min_capture_toll_multiple` (1.0 a priori — the break-even floor).
+   Risk appetite is deliberately NOT a knob here: it lives in ruled
+   machinery (30% ruin floor, R-CL-16, the 2% Micro ceiling) and says
+   so in the file.
+3. **The daemon walks (instrument × interval) cells round-robin** —
+   timeframes interleave exactly as classes do; 1d cell keys stay
+   byte-compatible so nothing already asked is re-asked. Turnover and
+   capture-per-trip are now MEASURED per cell from one position pass
+   (the global TURNOVER dict demotes to fallback), the **toll gate**
+   refuses any cell whose dev capture-per-trip cannot pay
+   `min_capture_toll_multiple ×` the class round-trip cost — the
+   arithmetic that addendum 161 ran by hand is now a station — and
+   annualisation threads per interval (24/7 hours for crypto grains;
+   1d keeps the 252 every existing verdict used). `judge_survivor`
+   carries the interval through the sample-sufficiency record, the
+   regime-dial cache key and the evidence row.
+
+Daemon restarted on the new code. Stated gaps: seasonality''s calendar
+convention is a daily concept and will mostly toll-gate out at
+intraday (the doors judge, not a hardcode); the event-shaped
+observe-fast/trade-rarely family the operator''s correction pointed at
+is a SEPARATE design, not smuggled in here.
+
+Status: **M14 BLOCKED, unchanged.**
