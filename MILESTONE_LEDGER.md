@@ -24929,3 +24929,47 @@ dated 2026-09-01; no engine change; the finding stands as the
 measured base any future revisit starts from.
 
 Status: **M14 BLOCKED, unchanged.**
+
+---
+
+## Addendum 161 — intraday creation: scoped, measured, and refused by the cost registry
+
+**Date:** 2026-09-01
+Operator asked to look at intraday strategies in the creation loop.
+Scoped before building (the inventory first): the estate holds intraday
+SPREAD measurements (wrong venue, deliberately non-pricing) and no
+intraday bars. Findings, each checked live today:
+
+**Data:** EODHD intraday API returns 403 on our plan (same tier wall as
+fundamentals). Kraken public OHLC caps at 720 candles (~30 days of 1h).
+Binance public klines: full free history, BTC 1h from 2017-08, current
+to the hour — data is NOT the blocker for crypto; an EODHD plan
+upgrade would be needed for equities.
+
+**Cost — the decisive measurement (R1: derived from data, 26,320 real
+Binance BTCUSDT 1h bars 2023-09→2026-09; costs from the registry''s
+Kraken v2 schedule, 80bps/side):** all ten close-only families run at
+1h bars with their GRID candidates:
+
+| family | trips/yr | gross %/yr | cost %/yr | net %/yr |
+|---|---|---|---|---|
+| ma_cross | 284 | 29.2 | 227.4 | −198.2 |
+| ts_momentum | 232 | 17.8 | 185.5 | −167.7 |
+| rsi_reversion | 210 | 24.4 | 168.3 | −143.9 |
+| bollinger_squeeze | 116 | 1.8 | 92.5 | −90.7 |
+| (six more) | 311–979 | −2.1–26.2 | 249–783 | −247 to −761 |
+
+Buy-and-hold gross over the same window: 36.4%/yr. **No family comes
+within an order of magnitude of covering the venue cost.** The creation
+loop''s cost/speed door would kill 100% of these — this probe reached
+the same verdict in an afternoon without building a pipeline.
+
+**The ruled trigger for revisiting** (recorded so the door stays shut
+for a reason, not a habit): a REGISTERED, MEASURED schedule at or below
+~10–20bps/side — at 10bps RT the best family''s arithmetic turns
+positive (ma_cross: 29.2 gross vs ~14 cost). A maker-fee assumption is
+NOT that trigger — liquidity_role is a property of the resolved
+schedule (R-002''s fix), and no maker schedule is measured. Slower
+intraday (4h) fails the same arithmetic at ~/4 turnover. No build.
+
+Status: **M14 BLOCKED, unchanged.**
