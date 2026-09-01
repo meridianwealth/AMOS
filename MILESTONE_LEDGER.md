@@ -24681,3 +24681,46 @@ measured place the future capture-vs-safety trade-off ruling can start
 from.
 
 Status: **M14 BLOCKED, unchanged.**
+
+---
+
+## Addendum 155 — the seven-regime campaign: the capture question, answered with distributions
+
+**Date:** 2026-09-01
+Operator-directed extension of addendum 154: "not just in noisy markets
+but in all sorts of markets... it's also important that it's able to
+deploy strategies to capture the edge it's designed to capture."
+`scripts/sim_envelope_campaign.py` — SEVEN scenarios × TEN seeds each,
+504 days, base seed 20260901, engine and switches the SHIPPED modules,
+ruled limits recomputed monthly through the real R-CL-16 machinery.
+T-R13 verbatim: zero KC4 cost, distributions and directions only,
+ladder lifted in-sim. Capture ratio = envelope profit ÷ a
+perfect-foresight oracle fully invested in the truly-edged strategies —
+an upper bound nothing real attains. Results in
+`data/loop_state/sim_envelope_campaign.json`:
+
+| scenario | median £ | p10 £ | maxDD med (worst) | capture | deployed |
+|---|---|---|---|---|---|
+| golden | 1227.75 | 1131.37 | 8.0% (11.5%) | 0.774 | 77% |
+| bull_grind | 1202.44 | 1107.65 | 4.5% (6.2%) | 0.746 | 79% |
+| choppy | 1034.09 | 897.28 | 13.6% (16.7%) | 0.066 | 42% |
+| hostile (control) | 1021.50 | 954.14 | 10.5% (15.3%) | 0.222 | 50% |
+| crash_prone | 969.42 | 919.66 | 8.2% (14.1%) | 0.0 | 10% |
+| all_dead | 1000.00 | 940.15 | 5.2% (13.4%) | — | 8% |
+| regime_flip | 1087.32 | 985.96 | 10.8% (13.9%) | 0.538 | 73% |
+
+**Directions.** (1) The addendum-154 worry does NOT generalise: where
+edges are real and vol is ordinary, the envelope deploys ~78% of days
+and captures ~75% of the oracle — the safety bias was the hostile
+MARKET, not a frozen engine. (2) It re-funds after regimes turn back on
+(capture 0.538 under alternating half-years). (3) It correctly funds
+~nothing when no edge exists (all_dead median exactly £1000).
+(4) Worst drawdown across all 70 runs: 16.7% — never near the 30%
+ruin floor; Tier 3 fired only in choppy. (5) The honest weak cell is
+**crash_prone**: real edges laced with repeated −5% shock days are
+left ~unfunded (median −3.1%) — the fat-tailed evidence book zeroes
+the ruin inversion. That is the designed trade (safety outranks
+capture on fat tails) and now it is MEASURED, which is where any
+future capture-vs-safety ruling starts.
+
+Status: **M14 BLOCKED, unchanged.**

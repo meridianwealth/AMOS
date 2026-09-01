@@ -1,0 +1,78 @@
+{
+ "seed_base": 20260901,
+ "seeds": 10,
+ "days": 504,
+ "t_r13": "design campaign; zero KC4 cost; distributions and directions only; ladder lifted in-sim",
+ "results": {
+  "golden": {
+   "final_median": 1227.75,
+   "final_p10": 1131.37,
+   "maxdd_median": 0.0795,
+   "maxdd_worst": 0.1149,
+   "capture_median": 0.774,
+   "deployed_median": 0.771,
+   "t2_median": 0.0,
+   "t3_any": false
+  },
+  "bull_grind": {
+   "final_median": 1202.44,
+   "final_p10": 1107.65,
+   "maxdd_median": 0.045,
+   "maxdd_worst": 0.0624,
+   "capture_median": 0.746,
+   "deployed_median": 0.792,
+   "t2_median": 0.0,
+   "t3_any": false
+  },
+  "choppy": {
+   "final_median": 1034.09,
+   "final_p10": 897.28,
+   "maxdd_median": 0.1362,
+   "maxdd_worst": 0.1674,
+   "capture_median": 0.066,
+   "deployed_median": 0.417,
+   "t2_median": 139.0,
+   "t3_any": true
+  },
+  "hostile": {
+   "final_median": 1021.5,
+   "final_p10": 954.14,
+   "maxdd_median": 0.1053,
+   "maxdd_worst": 0.1527,
+   "capture_median": 0.222,
+   "deployed_median": 0.5,
+   "t2_median": 6.0,
+   "t3_any": false
+  },
+  "crash_prone": {
+   "final_median": 969.42,
+   "final_p10": 919.66,
+   "maxdd_median": 0.0825,
+   "maxdd_worst": 0.1408,
+   "capture_median": 0.0,
+   "deployed_median": 0.104,
+   "t2_median": 0.0,
+   "t3_any": false
+  },
+  "all_dead": {
+   "final_median": 1000.0,
+   "final_p10": 940.15,
+   "maxdd_median": 0.0525,
+   "maxdd_worst": 0.1344,
+   "capture_median": null,
+   "deployed_median": 0.08,
+   "t2_median": 0.0,
+   "t3_any": false
+  },
+  "regime_flip": {
+   "final_median": 1087.32,
+   "final_p10": 985.96,
+   "maxdd_median": 0.1077,
+   "maxdd_worst": 0.1392,
+   "capture_median": 0.538,
+   "deployed_median": 0.729,
+   "t2_median": 19.0,
+   "t3_any": false
+  }
+ }
+}
