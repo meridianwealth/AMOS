@@ -20,6 +20,8 @@ sys.path.insert(0, str(REPO))
 
 import scripts.run_specifications as rs                       # noqa: E402
 from adaptive_apex.data_vendors.market_data import get_daily  # noqa: E402
+from adaptive_apex.testing.asset_access import (              # noqa: E402
+    Blocked, leg_key, legs_of, resolve_access)
 from adaptive_apex.testing.grey_writer import (               # noqa: E402
     GreyBoundary, write_grey)
 from adaptive_apex.testing.t0_parity import SERIES_SPEC       # noqa: E402
@@ -41,30 +43,66 @@ def main() -> None:
     strategies = [json.loads(l) for l in
                   REG.read_text(encoding="utf-8").splitlines()
                   if l.strip()]
+    # T-R20: bucket id + membership version ride per-instrument telemetry.
+    bucket_of, bucket_version = {}, "none"
+    cut_path = REPO / "data" / "prospecting" / "bucket_cut_v1.json"
+    if cut_path.exists():
+        cut = json.loads(cut_path.read_text(encoding="utf-8"))
+        bucket_of = cut.get("bucket_of", {})
+        bucket_version = cut.get("version", "none")
+    blocked: dict = {}
     for s in strategies:
-        sid, family, inst = (s["strategy_id"], s["family"],
-                             s["instrument"])
+        sid, family = s["strategy_id"], s["family"]
+        interval = s.get("interval") or "1d"
+        legs = legs_of(s)
         params = ({} if family == "buy_and_hold"
                   else rs.GRIDS[family][1])
-        cls = "crypto" if inst.endswith(".CC") else "equity"
-        spec = SERIES_SPEC.get(inst, {"symbol": inst})
-        series = get_daily(dict(spec, source="eodhd"),
-                           fetched_on=args.fetched_on)
-        # paper life begins at ADMISSION (verified_on) — history is
-        # the backtest, already judged; replaying it here would write
-        # reconstructed trades into a decision-time store. Caught on
-        # the first live run and repaired before commit (addendum 146).
-        r = step_paper(STATE, TELEMETRY, strategy_id=sid,
-                       family=family, instrument=inst, params=params,
-                       series=series, cost_side=SIDE_COST[cls],
-                       start_after=s["verified_on"])
-        # equity history for the score: fold all snapshots' points is
-        # heavy; recompute score from the full recorded equity path
+        leg_results = []
+        for inst in legs:
+            if interval == "1d" and inst in SERIES_SPEC:
+                cls = "crypto" if inst.endswith(".CC") else "equity"
+                access = (cls, SIDE_COST[cls], get_daily(
+                    dict(SERIES_SPEC[inst], source="eodhd"),
+                    fetched_on=args.fetched_on))
+            else:
+                access = resolve_access(inst, interval,
+                                        fetched_on=args.fetched_on)
+            if isinstance(access, Blocked):
+                blocked[f"{sid}|{inst}|{interval}"] = access.reason
+                print(f"{sid:<14} {inst} BLOCKED: {access.reason[:100]}")
+                continue
+            _cls, cost_side, series = access
+            key = leg_key(sid, inst, legs)
+            # paper life begins at ADMISSION (verified_on) — history is
+            # the backtest, already judged; replaying it here would write
+            # reconstructed trades into a decision-time store (addendum
+            # 146).
+            r = step_paper(STATE, TELEMETRY, strategy_id=key,
+                           family=family, instrument=inst, params=params,
+                           series=series, cost_side=cost_side,
+                           start_after=s["verified_on"])
+            leg_results.append((key, r))
+            with TELEMETRY.open("a", encoding="utf-8") as fh:
+                fh.write(json.dumps({
+                    "shape": "bucket_fields", "strategy_id": key,
+                    "instrument": inst,
+                    "bucket_id": bucket_of.get(inst),
+                    "membership_version": bucket_version,
+                    "as_of": args.fetched_on,
+                    "basis": "T-R20: documentation contract",
+                }) + "\n")
+        if not leg_results:
+            continue  # every leg blocked: held in the snapshot, not lost
+        # R-CL-26: per-leg rows stand on their own keys; the strategy's
+        # AGGREGATE is the equal-weight mean of leg equities (a priori),
+        # scored beside them so a dead leg cannot hide in the average.
+        r = leg_results[-1][1]
         eq_rows = [json.loads(l) for l in
                    STATE.read_text(encoding="utf-8").splitlines()
                    if l.strip()]
+        leg_keys = {k for k, _ in leg_results}
         eq_points = [{"equity": row["equity"]} for row in eq_rows
-                     if row["strategy_id"] == sid]
+                     if row["strategy_id"] in leg_keys]
         score = paper_running_score(eq_points)
         write_period(TELEMETRY, strategy_id=sid,
                      period_end=r["last_date"] or args.fetched_on,
@@ -95,7 +133,13 @@ def main() -> None:
             note = f"grey deferred: {str(e)[:60]}"
         print(f"{sid:<14} {r['last_date']}  held={r['held']}  "
               f"equity={r['equity']:.4f}  trades+={r['trades_this_step']}"
-              f"  score={grey.get('running_score')}  [{note}]")
+              f"  score={grey.get('running_score')}  [{note}]"
+              + (f"  legs={len(leg_results)}" if len(legs) > 1 else ""))
+
+    (REPO / "data" / "tester" / "blocked_snapshot_t1.json").write_text(
+        json.dumps({"as_of": args.fetched_on, "station": "T1",
+                    "blocked": blocked}, indent=2, sort_keys=True),
+        encoding="utf-8")
 
 
 if __name__ == "__main__":

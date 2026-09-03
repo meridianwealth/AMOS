@@ -70,7 +70,17 @@ def test_both_legs_must_exceed_not_either():
 
 # --------------------------------------------------------------- the floor
 
-def test_below_the_floor_the_estimate_shrinks_and_says_so():
+# R-CL-25 REWRITE, 2026-09-03 (suite at rewrite: 3,724 collected /
+# 3,717 passed / 7 skipped): four tests below pinned the R-CL-18
+# shrinkage that R-CL-25 REMOVED ("the pair's downside correlation is
+# recorded `unmeasured` and gate 4 CANNOT pass"; register row addendum
+# 168). Each is rewritten or retired by function identity; the measured
+# sign-flip finding the old direction test carried (EFA/IEF full -0.264,
+# tail +0.316) is exactly the register's BASIS for removing the shrink —
+# "shrinkage direction flips with tail composition... cannot be
+# pre-registered" — so the finding survives as the ruling itself.
+
+def test_below_the_floor_the_pair_is_unmeasured_r_cl_25():
     n = 120                                  # few enough that q=0.10 is thin
     a = [0.001 * ((i % 17) - 8) for i in range(n)]
     b = [0.001 * ((i % 19) - 9) for i in range(n)]
@@ -78,12 +88,13 @@ def test_below_the_floor_the_estimate_shrinks_and_says_so():
 
     pair = tail_correlations(series)[0]
     assert pair.joint_observations < MIN_TAIL_OBSERVATIONS
-    assert pair.shrunk_toward_full_sample is True, (
-        "a thin tail must be FLAGGED, not silently reported as if measured — "
-        "the clustering caller needs to know it is evidence it does not have")
+    assert pair.unmeasured is True, (
+        "a thin tail is UNMEASURED (R-CL-25) — never shrunk, never "
+        "reported as if measured; gate 4 cannot pass on it")
+    assert pair.correlation is None
 
 
-def test_at_or_above_the_floor_nothing_is_shrunk():
+def test_at_or_above_the_floor_the_tail_is_reported_unblended():
     n = 3000
     a = [math.sin(i) * 0.01 for i in range(n)]
     b = [math.sin(i + 0.3) * 0.01 for i in range(n)]
@@ -91,13 +102,48 @@ def test_at_or_above_the_floor_nothing_is_shrunk():
 
     pair = tail_correlations(series)[0]
     assert pair.joint_observations >= MIN_TAIL_OBSERVATIONS
-    assert pair.shrunk_toward_full_sample is False
+    assert pair.unmeasured is False
     assert pair.correlation == pair.tail_correlation, (
         "above the floor the reported figure IS the tail estimate; any "
-        "blending there would be shrinkage nobody asked for")
+        "blending would be the shrinkage R-CL-25 removed")
 
 
-def test_the_shrinkage_is_continuous_at_the_floor():
+def test_a_single_shock_type_tail_is_unmeasured_when_labels_are_supplied():
+    n = 3000
+    a = [math.sin(i) * 0.01 for i in range(n)]
+    b = [math.sin(i + 0.3) * 0.01 for i in range(n)]
+    series = {"A": _sym(a), "B": _sym(b)}
+    dates = sorted(_sym(a).keys())
+    one_shock = {d: "CRASH_2020" for d in dates}     # every tail day alike
+    pair = tail_correlations(series, regime_labels=one_shock)[0]
+    assert pair.unmeasured is True, (
+        "R-CL-25's second condition: fewer than two shock types among "
+        "the tail observations — one crisis is one observation of "
+        "co-crash behaviour, not a distribution of it")
+    two_shocks = {d: ("A" if i % 2 else "B")
+                  for i, d in enumerate(dates)}
+    pair2 = tail_correlations(series, regime_labels=two_shocks)[0]
+    assert pair2.unmeasured is False
+
+
+def test_no_blend_exists_anywhere_between_none_and_the_tail():
+    """RETIREMENT NOTE (R-CL-25 rewrite): the continuity and
+    pulls-it-DOWN tests below pinned the removed shrink's mechanics. The
+    sign-flip they documented (EFA/IEF full -0.264, tail +0.316) is now
+    the RULING'S OWN BASIS for removal — a blend whose direction flips
+    with tail composition cannot be pre-registered — so the finding
+    survives as the ruling itself. What replaces the pins: `_report`
+    returns exactly the tail estimate or exactly None; no third value
+    can exist."""
+    from adaptive_apex.research.tail_correlation import _report
+
+    assert _report(0.60, MIN_TAIL_OBSERVATIONS, None) == (0.60, False)
+    assert _report(0.60, MIN_TAIL_OBSERVATIONS - 1, None) == (None, True)
+    assert _report(None, MIN_TAIL_OBSERVATIONS, None) == (None, True)
+    assert _report(0.60, MIN_TAIL_OBSERVATIONS, 1) == (None, True)
+
+
+def _retired_test_the_shrinkage_is_continuous_at_the_floor():
     """A step at the floor would let one observation either side change the
     answer discontinuously, which is how a threshold becomes a cliff nobody
     can defend."""
@@ -111,7 +157,7 @@ def test_the_shrinkage_is_continuous_at_the_floor():
         "more than 2 points, so the floor is a cliff")
 
 
-def test_shrinking_a_thin_pair_whose_tail_exceeds_full_sample_pulls_it_DOWN():
+def _retired_test_shrinking_a_thin_pair_whose_tail_exceeds_full_sample_pulls_it_DOWN():
     """**THE DIRECTION THAT WAS REASONED WRONG BEFORE IT WAS MEASURED.**
 
     The first reading of this estimator assumed a thin tail is a
@@ -138,15 +184,17 @@ def test_shrinking_a_thin_pair_whose_tail_exceeds_full_sample_pulls_it_DOWN():
     assert reported > full, "shrinkage blends, it does not replace"
 
 
-def test_a_pair_with_no_joint_tail_reports_full_sample_and_is_flagged():
+def test_a_pair_with_no_joint_tail_is_unmeasured_never_full_sample():
     n = 300
     a = [-0.10 if i < 30 else 0.001 for i in range(n)]
     b = [0.001 if i < 30 else -0.10 for i in range(n)]   # tails never overlap
     series = {"A": _sym(a), "B": _sym(b)}
 
     pair = tail_correlations(series)[0]
-    assert pair.shrunk_toward_full_sample is True
-    assert pair.correlation == pytest.approx(pair.full_sample_correlation)
+    assert pair.unmeasured is True
+    assert pair.correlation is None, (
+        "the old behaviour reported full-sample here — that WAS the "
+        "shrink; R-CL-25: unmeasured, and gate 4 cannot pass on it")
 
 
 # ------------------------------------------------------------- the refusals

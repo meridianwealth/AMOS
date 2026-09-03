@@ -250,13 +250,13 @@ nodes:
           hurdle_UU: t>3 class
           ruling: R-CL-23 (alias R-EST-3v); KC1 never deflated per R-KILL-3
       - g3: {name: Walk-forward efficiency (predicted vs realised retention), type: pass_fail, scores: false, grade: E, threshold: unmeasured (heuristic 0.5–0.6), IS_window: 4–6× OOS, records: predicted_retention = OOS/IS ratio, compared later to live_retention}
-      - g4: {name: Marginal diversification test (downside correlation), type: pass_fail, scores: false, correlation_measure: lower-tail (downside / exceedance) correlation, not average (fix 2); requires a minimum tail count (unmeasured, ruling) — below it, shrink toward full-sample correlation and flag the row (2nd-test fix 3), compared_against: held book = ALL passed strategies weighted by running score, not only currently-performing ones (fix 6)}
+      - g4: {name: Marginal diversification test (downside correlation), type: pass_fail, scores: false, correlation_measure: lower-tail (downside / exceedance) correlation, not average (fix 2); requires a minimum tail count; below it, OR where the tail window holds a single shock type, the pair is recorded `unmeasured` and gate 4 CANNOT pass on it — the shrink-toward-full-sample clause is REMOVED (R-CL-25, ratified 2026-08-28, folded 2026-09-03; the old clause struck here because its direction flips with tail composition and cannot be pre-registered), compared_against: held book = ALL passed strategies weighted by running score, not only currently-performing ones (fix 6)}
       - g5: {name: Alpha decay watch, type: annotate, scores: false, action: record historical fade rate for this edge class → decay monitor; NO haircut; strategy runs at full weight until live numbers slip}
     tie_rule: within deflation noise → default w (flat)
     no_dominant_rule: equal-weight blend becomes the candidate
     score_semantics:
       creation_score: set at g2, frozen forever
-      running_score: starts at creation score, updated by forward trades only
+      running_score: starts at creation score, updated by forward trades only; a multi-instrument strategy carries a running score and F28-dial comparison PER INSTRUMENT beside the aggregate — decay attribution per instrument, decayed member flagged on the bucket scoreboard and dropped from spawning/pooling/convention citation until cleared (R-CL-26, folded 2026-09-03)
       breakdown: every gate's numbers and pass/fail stored on the scorecard row
       composite_weights: none — only g2 scores; g1/g3/g4 are doors; g5 annotates
 
@@ -376,3 +376,40 @@ build_order_when_authorised:   # superseded in detail by the Phase 0–6 plan (C
   - 5 M14 rulings (C1/C3/C4)
   - 6 spawn + pilot_test + spec_ensemble; challenger w; g3; family_conventions experiment E1
   - 7 forward feedback lanes (needs forward results spec)
+
+# =========================================================================
+# AMENDMENT 2026-09-03 — v24 overlay adopted (amos_creation_loop_v24_overlay.yaml,
+# in repo). NOTE: the overlay names v23 as its base; this repo's governing
+# file is v21 — the version skew is recorded (v22/v23 never landed on this
+# disk), and the overlay's content is applied to the file that governs.
+# Gap-check items C and D (R-CL-30 wording, family mechanism attribute)
+# folded in from the operator's 2026-09-03 instruction.
+# =========================================================================
+amendment_2026_09_03_v24:
+  single_first_rule:   # R-CL-27 -> node spawn
+    default: "single-instrument versions of a rule spawn first for any bucket"
+    multi_permitted_only_if: ["family mechanism == cross_sectional (ranking/selection within a set)", "pooled conventions ruled for this bucket version"]
+    membership: "frozen at spawn and versioned; a membership change is a new spawn; decayed member (R-CL-26) dropped from sizing, never re-selected"
+  mechanism_attribute: "each family carries mechanism: time_series | cross_sectional | event — ruled once per family, versioned; R-CL-27 reads this flag and nothing else (gap-check D)"
+  stamp_consumption:   # R-CL-30 -> node spawn
+    rule: "the spawner uses P-R38 stamps and P-R34 timeframe labels to set family x bar priors and eligibility for the spawn queue — they decide what is TRIED, never what PASSES; the judge cannot read them"
+    dependency: "P-R34 in force (self-resolved 2026-09-03 in the prospecting spec, flagged for review; validated by the bucket Monte Carlo: +25% good spawns, -83% wrongly refused)"
+  simplicity_gate:   # R-CL-28 -> node judge — canonical: creation.simplicity_gate
+    applies_to: "any multi-instrument strategy M on bucket B"
+    references_on_same_heldout_same_costs:
+      BH_B: "1/N buy-and-hold of the bucket (existing benchmark generalised)"
+      S_B: "1/N basket of the single-instrument versions of the same rule on ALL bucket members, failed singles included (no survivorship)"
+    test: "Ledoit-Wolf studentized time-series bootstrap for the difference of two Sharpe ratios, one-sided, alpha = 0.05 (the judge's alpha), block length by Politis-White automatic selection; reuse the existing stationary-bootstrap machinery"
+    rule: "M admitted only if it passes every gate AND beats BH_B AND beats S_B under the test; else singles proceed and M is retired 'no incremental edge over 1/N'; if M passes and singles do not, M stands"
+    trials: "each member cell is a trial for M and for its single; each comparison is a trial; deflated over the bucket cluster"
+    basis: "Ledoit-Wolf 2008 (A); DeMiguel-Garlappi-Uppal 2009 (A); own sim: rejects multi at 1% with no cross-sectional info, accepts 98-100% with it"
+  net_exposure_decomposition:   # R-CL-29 -> node judge — canonical: creation.net_exposure_decomposition
+    fields: {passive: "BH_B return", diversification: "S_B - BH_B", selection: "M - S_B"}
+    use: "lesson card names which part was delivered; router credits the bucket for selection only"
+    basis: "Goyal-Jegadeesh RFS 2018 (A): TS-vs-CS difference is largely time-varying net-long exposure"
+  analytics_fields: [single_vs_multi_count, family_coverage_cell, bucket_of_origin, membership_version]
+  rulings_running_list:
+    - "R-CL-27 single-first spawn; frozen versioned membership"
+    - "R-CL-28 simplicity gate via Ledoit-Wolf vs BH(B) and S(B)"
+    - "R-CL-29 net-exposure decomposition recorded"
+    - "R-CL-30 stamps and labels set what is tried, never what passes"

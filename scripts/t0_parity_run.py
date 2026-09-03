@@ -28,6 +28,8 @@ sys.path.insert(0, str(REPO))
 
 import scripts.run_specifications as rs                       # noqa: E402
 from adaptive_apex.data_vendors.market_data import get_daily  # noqa: E402
+from adaptive_apex.testing.asset_access import (              # noqa: E402
+    Blocked, leg_key, legs_of, resolve_access)
 from adaptive_apex.testing.t0_parity import (                 # noqa: E402
     SERIES_SPEC, ParityDefect, run_parity)
 
@@ -35,6 +37,7 @@ REG = REPO / "data" / "tester" / "registry.jsonl"
 PARITY = REPO / "data" / "tester" / "t0_parity.jsonl"
 FROZEN = REPO / "data" / "tester" / "t0_frozen.jsonl"
 LESSONS = REPO / "data" / "forward" / "lessons.jsonl"
+BLOCKED = REPO / "data" / "tester" / "blocked_snapshot.json"
 
 
 def main() -> None:
@@ -45,23 +48,41 @@ def main() -> None:
     strategies = [json.loads(l) for l in
                   REG.read_text(encoding="utf-8").splitlines()
                   if l.strip()]
+    blocked: dict = {}
     for s in strategies:
-        sid, family, inst = (s["strategy_id"], s["family"],
-                             s["instrument"])
+        sid, family = s["strategy_id"], s["family"]
+        interval = s.get("interval") or "1d"
         params = ({} if family == "buy_and_hold"
                   else rs.GRIDS[family][1])
-        spec = SERIES_SPEC.get(inst, {"symbol": inst})
-        series = get_daily(dict(spec, source="eodhd"),
-                           fetched_on=args.fetched_on)
-        try:
-            r = run_parity(PARITY, FROZEN, strategy_id=sid,
-                           family=family, instrument=inst,
-                           params=params, spec_hash=s["spec_hash"],
-                           series=series, lessons_path=LESSONS)
-            print(f"{sid:<14} {r['data_date']}  signal={r['signal']}  "
-                  f"{r['verdict']}  streak={r['parity_streak']}")
-        except ParityDefect as exc:
-            print(f"{sid:<14} DEFECT: {str(exc)[:120]}")
+        for inst in legs_of(s):
+            # SERIES_SPEC carries per-instrument field overrides for the
+            # daily path — kept for 1d so the running book's series is
+            # byte-identical to every prior run.
+            if interval == "1d" and inst in SERIES_SPEC:
+                access = ("known", None, get_daily(
+                    dict(SERIES_SPEC[inst], source="eodhd"),
+                    fetched_on=args.fetched_on))
+            else:
+                access = resolve_access(inst, interval,
+                                        fetched_on=args.fetched_on)
+            if isinstance(access, Blocked):
+                blocked[f"{sid}|{inst}|{interval}"] = access.reason
+                print(f"{sid:<14} {inst} BLOCKED: {access.reason[:100]}")
+                continue
+            _cls, _cost, series = access
+            key = leg_key(sid, inst, legs_of(s))
+            try:
+                r = run_parity(PARITY, FROZEN, strategy_id=key,
+                               family=family, instrument=inst,
+                               params=params, spec_hash=s["spec_hash"],
+                               series=series, lessons_path=LESSONS)
+                print(f"{key:<14} {r['data_date']}  signal={r['signal']}  "
+                      f"{r['verdict']}  streak={r['parity_streak']}")
+            except ParityDefect as exc:
+                print(f"{key:<14} DEFECT: {str(exc)[:120]}")
+    BLOCKED.write_text(json.dumps(
+        {"as_of": args.fetched_on, "station": "T0", "blocked": blocked},
+        indent=2, sort_keys=True), encoding="utf-8")
 
 
 if __name__ == "__main__":

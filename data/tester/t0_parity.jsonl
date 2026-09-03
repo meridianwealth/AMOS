@@ -1,3 +1,6 @@
 {"strategy_id": "S-BG-0238", "data_date": "2026-08-28", "signal": 0, "spec_hash": "24d45dc343fbaa04", "verdict": "PARITY_OK", "flips": []}
 {"strategy_id": "S-BG-0239", "data_date": "2026-08-28", "signal": 1, "spec_hash": "1b4b0c47f7b374db", "verdict": "PARITY_OK", "flips": []}
 {"strategy_id": "BH-ISUS-001", "data_date": "2026-08-28", "signal": 1, "spec_hash": "343840193780263c", "verdict": "PARITY_OK", "flips": []}
+{"strategy_id": "S-BG-0238", "data_date": "2026-09-01", "signal": 0, "spec_hash": "24d45dc343fbaa04", "verdict": "PARITY_OK", "flips": []}
+{"strategy_id": "S-BG-0239", "data_date": "2026-09-01", "signal": 1, "spec_hash": "1b4b0c47f7b374db", "verdict": "PARITY_OK", "flips": []}
+{"strategy_id": "BH-ISUS-001", "data_date": "2026-09-01", "signal": 1, "spec_hash": "343840193780263c", "verdict": "PARITY_OK", "flips": []}

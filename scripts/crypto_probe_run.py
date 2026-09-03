@@ -1,0 +1,184 @@
+"""GBP10 crypto round-trip probe — the ratified probe sequence on the
+Kraken GBP pair. Operator-approved 2026-09-03 ("its approved by me.
+trade with 10£"); the standing probe authorization (2026-08-07, three
+probes, GBP100 bound each, enforced below) covers the shape.
+
+THE SEQUENCE (runtime/execution_probe's ratified pattern, adapted to a
+fractional-quantity venue — the original is IBKR-shaped with pence
+prices and integer shares, stated there):
+  preflight (kill switch ENABLED -> proceed; authority covers
+  spot_crypto; balance covers notional; bound <= GBP100; validate-only
+  AddOrder passes) -> market BUY -> poll to closed -> market SELL of the
+  EXACT filled quantity -> poll to closed -> record everything.
+
+A probe is an EXPERIMENT, not a trading decision: no signal, no kernel,
+no edge claim. The
+§32 stranding hazard is handled the ratified way:
+the sell is attempted up to 3 times and a failure leaves a LOUD record
+naming the open position, never a silent exit.
+
+Usage:  python scripts/crypto_probe_run.py --as-of 2026-09-03 --live
+        (without --live: preflight + validate-only, no order)
+"""
+
+from __future__ import annotations
+
+import argparse
+import json
+import pathlib
+import sys
+import time
+
+REPO = pathlib.Path(__file__).resolve().parents[1]
+sys.path.insert(0, str(REPO))
+
+from adaptive_apex.execution.live_kraken_adapter import LiveKrakenAdapter  # noqa: E402
+
+NOTIONAL_GBP = 10.0
+AUTHORISED_BOUND_GBP = 100.0
+SYMBOL = "BTC-GBP"
+OUT = REPO / "data" / "tester"
+
+
+def _env() -> dict:
+    env = {}
+    for line in (REPO / ".env").read_text(encoding="utf-8").splitlines():
+        if "=" in line and not line.strip().startswith("#"):
+            k, v = line.split("=", 1)
+            env[k.strip()] = v.strip()
+    return env
+
+
+def _record(payload: dict) -> None:
+    with (OUT / "live_orders.jsonl").open("a", encoding="utf-8") as fh:
+        fh.write(json.dumps(payload, ensure_ascii=False) + "\n")
+
+
+def _wait_closed(adapter, order_id: str, tries: int = 20) -> dict:
+    for _ in range(tries):
+        st = adapter.get_order_status(order_id)
+        if str(st.get("status", "")).upper() in ("CLOSED", "FILLED",
+                                                 "CANCELED"):
+            return st
+        time.sleep(1.5)
+    return st
+
+
+def main() -> int:
+    ap = argparse.ArgumentParser()
+    ap.add_argument("--as-of", required=True)
+    ap.add_argument("--live", action="store_true")
+    args = ap.parse_args()
+
+    # -- preflight, every check loud -------------------------------------
+    ks = json.loads((REPO / "data" / "kill_switch.json"
+                     ).read_text(encoding="utf-8"))
+    assert ks.get("enabled") is True, "kill switch DISABLED — halt"
+    signoff = json.loads((REPO / "data" / "compliance" /
+                          "authority_signoff.json").read_text(encoding="utf-8"))
+    assert "spot_crypto" in signoff.get("classes_covered", []), \
+        "authority sign-off does not cover spot_crypto — halt"
+    assert NOTIONAL_GBP <= AUTHORISED_BOUND_GBP
+
+    env = _env()
+    adapter = LiveKrakenAdapter({"api_key": env["KRAKEN_API_KEY"],
+                                 "api_secret": env["KRAKEN_API_SECRET"]})
+    adapter.connect()
+    bal = adapter.verify_credentials()
+    gbp = float(bal.get("ZGBP", 0))
+    assert gbp >= NOTIONAL_GBP * 1.1, f"GBP balance {gbp} too thin — halt"
+
+    ev = adapter.get_latest_market_event(SYMBOL)
+    ask, bid = float(ev["ask"]), float(ev["bid"])
+    decision_price = ask                      # the price the buy assumes
+    qty = round(NOTIONAL_GBP / ask, 8)
+    print(f"preflight: GBP {gbp:.2f} · {SYMBOL} ask {ask:.1f} bid {bid:.1f} "
+          f"spread {(ask-bid)/ask*1e4:.1f}bps · qty {qty:.8f} "
+          f"(~GBP{qty*ask:.2f})")
+
+    validated = adapter.submit_order({"symbol": SYMBOL, "side": "BUY",
+                                      "quantity": qty, "order_type": "MKT",
+                                      "validate": True})
+    print("validate-only:", validated["status"])
+    if not args.live:
+        print("dry run complete — rerun with --live to trade")
+        return 0
+
+    # -- the round trip ---------------------------------------------------
+    t0 = time.time()
+    buy = adapter.submit_order({"symbol": SYMBOL, "side": "BUY",
+                                "quantity": qty, "order_type": "MKT"})
+    buy_status = _wait_closed(adapter, buy["order_id"])
+    buy_fills = adapter.get_order_fills(buy["order_id"])
+    _record({"as_of": args.as_of, "probe": "GBP10-roundtrip", "leg": "BUY",
+             "decision_price": decision_price, "order": buy,
+             "status": buy_status, "fills": buy_fills})
+    filled_qty = float(buy_status.get("filled_quantity") or
+                       sum(float(f.get("qty", f.get("vol", 0)))
+                           for f in buy_fills) or qty)
+    print(f"BUY closed: qty {filled_qty:.8f} status "
+          f"{buy_status.get('status')}")
+
+    sell = sell_status = sell_fills = None
+    for attempt in range(3):                  # the §32 stranding guard
+        try:
+            sell = adapter.submit_order({"symbol": SYMBOL, "side": "SELL",
+                                         "quantity": filled_qty,
+                                         "order_type": "MKT"})
+            sell_status = _wait_closed(adapter, sell["order_id"])
+            sell_fills = adapter.get_order_fills(sell["order_id"])
+            break
+        except Exception as exc:
+            print(f"SELL attempt {attempt + 1} failed: {exc}")
+            time.sleep(3)
+    if sell is None:
+        _record({"as_of": args.as_of, "probe": "GBP10-roundtrip",
+                 "leg": "SELL", "status": "FAILED-OPEN-POSITION",
+                 "open_qty": filled_qty,
+                 "action_required": "manual close on Kraken"})
+        print(f"!! SELL FAILED — OPEN POSITION {filled_qty:.8f} BTC — "
+              "manual close required")
+        return 1
+    _record({"as_of": args.as_of, "probe": "GBP10-roundtrip", "leg": "SELL",
+             "decision_price": bid, "order": sell, "status": sell_status,
+             "fills": sell_fills})
+
+    # -- the measurement (the probe's whole point) ------------------------
+    def _avg_price(status, fills):
+        px = status.get("avg_fill_price") or status.get("price")
+        if px:
+            return float(px)
+        tot = sum(float(f.get("qty", f.get("vol", 0))) for f in fills)
+        if tot > 0:
+            return sum(float(f.get("px", f.get("price", 0))) *
+                       float(f.get("qty", f.get("vol", 0)))
+                       for f in fills) / tot
+        return None
+
+    buy_px = _avg_price(buy_status, buy_fills)
+    sell_px = _avg_price(sell_status, sell_fills)
+    fees = 0.0
+    for st in (buy_status, sell_status):
+        fees += float(st.get("fee") or 0)
+    report = {
+        "as_of": args.as_of, "probe": "GBP10-roundtrip",
+        "elapsed_s": round(time.time() - t0, 1),
+        "qty": filled_qty, "decision_ask": decision_price,
+        "buy_fill": buy_px, "sell_fill": sell_px, "fees_gbp": fees,
+        "buy_slippage_bps": (None if buy_px is None else
+                             round((buy_px - decision_price)
+                                   / decision_price * 1e4, 2)),
+        "round_trip_cost_bps": (None if None in (buy_px, sell_px) else
+                                round((buy_px - sell_px) / buy_px * 1e4
+                                      + fees / (filled_qty * buy_px) * 1e4,
+                                      2)),
+        "model_round_trip_bps": 160.0,
+    }
+    (OUT / "probe_gbp10_result.json").write_text(
+        json.dumps(report, indent=2), encoding="utf-8")
+    print(json.dumps(report, indent=2))
+    return 0
+
+
+if __name__ == "__main__":
+    raise SystemExit(main())

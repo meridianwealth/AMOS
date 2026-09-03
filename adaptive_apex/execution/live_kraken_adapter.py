@@ -146,7 +146,10 @@ class LiveKrakenAdapter:
     # =========================
     # Allowlist of symbols this adapter is permitted to trade.
     # Only BTC-USD has been validated. Any other symbol is a bug.
-    _ALLOWED_SYMBOLS = {"BTC-USD"}
+    # BTC-GBP added deliberately 2026-09-03 (the route this docstring
+    # prescribes) for the operator-approved GBP10 round-trip probe: the
+    # account's cash is ZGBP, so the native GBP pair avoids an FX leg.
+    _ALLOWED_SYMBOLS = {"BTC-USD", "BTC-GBP"}
 
     def _to_kraken_pair(self, symbol: str) -> str:
         if symbol not in self._ALLOWED_SYMBOLS:
@@ -157,6 +160,8 @@ class LiveKrakenAdapter:
             )
         if symbol == "BTC-USD":
             return "XBTUSD"
+        if symbol == "BTC-GBP":
+            return "XBTGBP"
         return symbol.replace("-", "")
     
     def verify_credentials(self) -> dict:
@@ -248,6 +253,24 @@ class LiveKrakenAdapter:
     # =========================
     def get_order_status(self, order_id: str) -> dict:
         raw = self._private_request("QueryOrders", {"txid": order_id})
+        if not raw:
+            # DEFECT FOUND BY THE GBP10 PROBES (2026-09-03, twice): a
+            # market order that fills instantly can return an EMPTY
+            # QueryOrders result in the first seconds — and probe #2
+            # showed ClosedOrders can be silent in that same instant, so
+            # a fallback alone still raised mid-flight between a filled
+            # buy and its liquidating sell (the exact §32 hazard, twice).
+            # The eventual-consistency window is the VENUE'S; the honest
+            # answer during it is PENDING, never an exception — the
+            # caller's poll loop exists precisely to retry.
+            closed = self._private_request("ClosedOrders", {})
+            raw = {k: v for k, v in (closed.get("closed") or {}).items()
+                   if k == order_id}
+            if not raw:
+                return {"order_id": order_id, "status": "PENDING_LOOKUP",
+                        "note": ("venue eventual-consistency window — "
+                                 "neither QueryOrders nor ClosedOrders "
+                                 "lists the txid yet; poll again")}
 
         order_data = raw.get(order_id)
         if not order_data:

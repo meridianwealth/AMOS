@@ -1,0 +1,34 @@
+{
+  "probe2_sell": "OC2CFL-NP2WF-F4TOPQ",
+  "detail": {
+    "refid": null,
+    "userref": 0,
+    "status": "closed",
+    "opentm": 1788461725.79254,
+    "starttm": 0,
+    "expiretm": 0,
+    "descr": {
+      "pair": "XBTGBP",
+      "aclass": "forex",
+      "type": "sell",
+      "ordertype": "market",
+      "price": "0",
+      "price2": "0",
+      "leverage": "none",
+      "order": "sell 0.00016677 XBTGBP @ market",
+      "close": ""
+    },
+    "vol": "0.00016677",
+    "vol_exec": "0.00016677",
+    "cost": "10.00160",
+    "fee": "0.08001",
+    "price": "59972.4",
+    "stopprice": "0.00000",
+    "limitprice": "0.00000",
+    "misc": "",
+    "oflags": "fciq",
+    "time_in_force": "gtc",
+    "reason": null,
+    "closetm": 1788461725.79254
+  }
+}

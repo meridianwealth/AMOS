@@ -1,0 +1,34 @@
+{
+  "sell_order": "OFKB3I-P4OQX-7N2X4S",
+  "sell": {
+    "refid": null,
+    "userref": 0,
+    "status": "closed",
+    "opentm": 1788451799.228138,
+    "starttm": 0,
+    "expiretm": 0,
+    "descr": {
+      "pair": "XBTGBP",
+      "aclass": "forex",
+      "type": "sell",
+      "ordertype": "market",
+      "price": "0",
+      "price2": "0",
+      "leverage": "none",
+      "order": "sell 0.00016725 XBTGBP @ market",
+      "close": ""
+    },
+    "vol": "0.00016725",
+    "vol_exec": "0.00016725",
+    "cost": "10.00869",
+    "fee": "0.08007",
+    "price": "59842.6",
+    "stopprice": "0.00000",
+    "limitprice": "0.00000",
+    "misc": "",
+    "oflags": "fciq",
+    "time_in_force": "gtc",
+    "reason": null,
+    "closetm": 1788451799.228138
+  }
+}

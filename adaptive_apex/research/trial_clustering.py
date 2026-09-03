@@ -266,7 +266,12 @@ def cluster_trials(series: dict, *, method: str = "ONC",
     ids = sorted(series)
     nominal = len(ids)
     pairs = tail_correlations(series, q=q) if nominal >= 2 else ()
-    rho = {(p.symbol_a, p.symbol_b): p.correlation for p in pairs}
+    # R-CL-25 (folded 2026-09-03): an UNMEASURED pair joins the same path
+    # a never-aligned pair always took — absent from rho, so the fallback
+    # below reports the NOMINAL count (more trials, harsher deflation:
+    # the conservative direction) rather than a mean over invented rhos.
+    rho = {(p.symbol_a, p.symbol_b): p.correlation for p in pairs
+           if not p.unmeasured}
     mean_rho = (sum(rho.values()) / len(rho)) if rho else None
 
     deff_trials = None

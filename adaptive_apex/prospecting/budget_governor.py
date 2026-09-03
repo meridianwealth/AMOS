@@ -1,0 +1,243 @@
+"""The budget-vector governor — bandits-with-knapsacks, fail-closed.
+
+**THE GAP, NAMED BEFORE THE BUILD (R3).** The fabric spends seven budget
+types and nothing enforces Hussain's outer envelope: a runaway loop could
+spend without limit and no code would refuse it. What the system does in its
+absence: stage 1 ran cache-only precisely BECAUSE no governor existed to
+authorise a costed act — the absence was worked around, not closed.
+
+DESIGN, WITH BASES (R1)
+========================
+* **Outer envelope is the operator's logged input and the governor may NEVER
+  raise it** (P-R4, grade A: bandits-with-knapsacks for multi-resource
+  limits; the outer/inner split makes a runaway impossible by construction).
+  The operative envelope is `data/prospecting/envelope_phase1.json`; a
+  ceiling of null means METERED, UNBOUND this phase — Hussain, 2026-09-02.
+* **Breach halts new looks, fail-closed** (spec `outer_envelope`, verbatim).
+  The refusal names the budget type and the arithmetic.
+* **Reserve price = dual price** (P-R11, derived from data: the design Monte
+  Carlo showed 57% of unguarded deep looks landing on barren patches; a
+  fixed reserve cut looks 39% for 7% fewer finds). A look proceeds only if
+  expected gain per unit cost exceeds the current dual price for every
+  budget type it spends.
+* **Dual updates are smoothed and rate-limited** (P-R18, grade A: BwK dual
+  dynamics oscillate; smoothing is the standard remedy). Step size is
+  research-lane: changing it mid-phase is a re-ruling, and the constants
+  say so beside their values.
+* **Spend is computed from the fabric ledger's cost vectors, never tracked
+  in a second store** — the ledger is the single source (R-002's lesson).
+* **Pilot capital carries R-CL-21's futures condition**: the in-force text
+  conditions futures on contract-level confirmation by the appointed Sharia
+  authority before real money. Spot/cash pilot spend binds at the logged
+  £1,000; a futures commitment without an authority confirmation reference
+  is refused regardless of remaining budget. (Reconciliation recorded in
+  envelope_draft_2026-09-01.md, 2026-09-02.)
+
+DETERMINISM: no clock. Phase progress (`phase_elapsed` in [0,1]) is supplied
+by the caller; dual prices update only when asked, by supplied observations.
+"""
+
+from __future__ import annotations
+
+import json
+from dataclasses import dataclass, field
+from pathlib import Path
+from typing import Mapping, Optional, Tuple
+
+from adaptive_apex.prospecting.fabric_ledger import BUDGET_TYPES, FabricLedger
+
+ENVELOPE_VERSION = 1
+
+#: Dual-price update constants — RESEARCH LANE (P-R18): a mid-phase change
+#: is a phase re-ruling, countable under R-CL-17. Chosen a priori.
+DUAL_STEP = 0.25        #: smoothing weight toward the raw utilisation signal
+DUAL_MAX_MOVE = 0.5     #: hard cap on one update's absolute price move
+
+#: The evidence-density floor (spec node `evidence_density_floor`,
+#: operator-ratified 2026-09-02): provisional 30 looks per active patch per
+#: evaluation window, grade E, from the bucket Monte Carlo's scale (seed 99).
+GRID_FLOOR_LOOKS_PER_PATCH = 30.0
+
+
+class GovernorMisuse(Exception):
+    """The governor was asked to do something the envelope forbids."""
+
+
+class EnvelopeBreach(GovernorMisuse):
+    """Fail-closed: the look would cross Hussain's outer envelope."""
+
+
+@dataclass(frozen=True)
+class BudgetLine:
+    ceiling: Optional[float]
+    unit: str
+    basis: str
+    futures_require_authority_confirmation: bool = False
+
+
+@dataclass
+class Envelope:
+    phase: str
+    logged_on: str
+    lines: Mapping[str, BudgetLine]
+
+    @classmethod
+    def load(cls, path) -> "Envelope":
+        p = Path(path)
+        if not p.exists():
+            raise GovernorMisuse(
+                f"{p}: no envelope on disk. The governor does not start "
+                "without the operator's logged values — blank = HALT "
+                "(Q1, addendum 163)."
+            )
+        payload = json.loads(p.read_text(encoding="utf-8"))
+        if payload.get("envelope_version") != ENVELOPE_VERSION:
+            raise GovernorMisuse(
+                f"{p}: envelope_version {payload.get('envelope_version')!r}, "
+                f"this reader handles {ENVELOPE_VERSION}"
+            )
+        budgets = payload.get("budgets", {})
+        missing = set(BUDGET_TYPES) - set(budgets)
+        if missing:
+            raise GovernorMisuse(
+                f"{p}: budget types missing from the envelope: {sorted(missing)}. "
+                "A type not in the envelope is a blank bracket — HALT."
+            )
+        lines = {
+            k: BudgetLine(
+                ceiling=v.get("ceiling"),
+                unit=v.get("unit", ""),
+                basis=v.get("basis", ""),
+                futures_require_authority_confirmation=bool(
+                    v.get("futures_require_authority_confirmation", False)),
+            ) for k, v in budgets.items()
+        }
+        for k, line in lines.items():
+            if not line.basis.strip():
+                raise GovernorMisuse(f"{p}: budget {k!r} has no basis (R1)")
+        return cls(phase=payload.get("phase", ""),
+                   logged_on=payload.get("logged_on", ""), lines=lines)
+
+
+class BudgetGovernor:
+    def __init__(self, envelope: Envelope):
+        self.envelope = envelope
+        #: Dual (shadow) prices per budget type, all starting at zero: with
+        #: nothing binding, the reserve is zero and looks are gated by their
+        #: own expected gain — "when finds bind it falls toward zero" (spec).
+        self.dual_prices = {k: 0.0 for k in BUDGET_TYPES}
+
+    # -- spend: read from the single source ------------------------------
+
+    @staticmethod
+    def spend_from_ledger(ledger_path) -> Mapping[str, float]:
+        totals = {k: 0.0 for k in BUDGET_TYPES}
+        for e in FabricLedger.read_all(ledger_path):
+            if e.cost_vector:
+                for k, v in e.cost_vector.items():
+                    totals[k] += float(v)
+        return totals
+
+    # -- the two gates every look passes ---------------------------------
+
+    def authorise_look(self, *, cost_vector: Mapping[str, float],
+                       expected_gain: float,
+                       spend_so_far: Mapping[str, float]
+                       ) -> Tuple[bool, str]:
+        """Fail-closed envelope check, then the reserve-price check.
+        Returns (authorised, reason) — refusal is a routing event for the
+        allocator, so this returns rather than raises for the reserve; only
+        an envelope BREACH raises, because breach halts ALL new looks."""
+        for k, cost in cost_vector.items():
+            line = self.envelope.lines[k]
+            if line.ceiling is not None and cost > 0:
+                if spend_so_far.get(k, 0.0) + cost > line.ceiling:
+                    raise EnvelopeBreach(
+                        f"{k}: {spend_so_far.get(k, 0.0)} spent + {cost} "
+                        f"asked > ceiling {line.ceiling} {line.unit}. "
+                        "Fail-closed: new looks halt and this is reported "
+                        "(P-R4). The governor cannot raise its own allowance."
+                    )
+        for k, cost in cost_vector.items():
+            if cost > 0 and self.dual_prices[k] > 0:
+                if expected_gain / cost <= self.dual_prices[k]:
+                    return (False,
+                            f"reserve: expected gain {expected_gain} per "
+                            f"unit {k} cost {cost} does not clear the dual "
+                            f"price {self.dual_prices[k]:.4f} (P-R11) — "
+                            "the look is banked, not spent")
+        return (True, "authorised")
+
+    def authorise_pilot_commitment(self, *, amount_gbp: float,
+                                   instrument_type: str,
+                                   spend_so_far: Mapping[str, float],
+                                   authority_confirmation_ref: Optional[str] = None
+                                   ) -> Tuple[bool, str]:
+        """Pilot capital is its own gate: the R-CL-21 futures condition rides
+        here, ahead of any budget arithmetic."""
+        line = self.envelope.lines["pilot_capital"]
+        if (instrument_type == "futures"
+                and line.futures_require_authority_confirmation
+                and not (authority_confirmation_ref or "").strip()):
+            return (False,
+                    "R-CL-21: a futures contract needs contract-level "
+                    "confirmation by the appointed Sharia authority before "
+                    "real money; no confirmation reference was supplied. "
+                    "Refused regardless of remaining budget.")
+        if line.ceiling is not None:
+            spent = spend_so_far.get("pilot_capital", 0.0)
+            if spent + amount_gbp > line.ceiling:
+                raise EnvelopeBreach(
+                    f"pilot_capital: {spent} committed + {amount_gbp} asked "
+                    f"> ceiling {line.ceiling} {line.unit} (fail-closed)")
+        return (True, "authorised")
+
+    # -- the evidence-density floor (grid expansion gate) -----------------
+
+    def authorise_grid_expansion(self, *, active_patches: int,
+                                 looks_in_window: float) -> Tuple[bool, str]:
+        """The spec's `evidence_density_floor` node (added 2026-09-02,
+        operator-ratified): the active grid may expand only while trailing
+        looks-per-active-patch clears the floor. Governor-side and
+        fail-closed like every envelope line; a refused expansion is the
+        CALLER'S to queue on the frontier — refusal is a routing event."""
+        if active_patches < 1:
+            raise GovernorMisuse(
+                f"active_patches {active_patches}: an empty grid has no "
+                "density — seed it before asking to expand it")
+        density = looks_in_window / active_patches
+        if density < GRID_FLOOR_LOOKS_PER_PATCH:
+            return (False,
+                    f"evidence density {density:.1f} looks/active patch < "
+                    f"floor {GRID_FLOOR_LOOKS_PER_PATCH} (provisional, grade "
+                    "E, bucket MC seed 99: false-discovery share doubled as "
+                    "looks-per-patch halved). Expansion refused and queued "
+                    "on the frontier; re-ruled from measurement at the "
+                    "first boundary after tier-3 begins.")
+        return (True, f"density {density:.1f} clears the floor "
+                      f"{GRID_FLOOR_LOOKS_PER_PATCH}")
+
+    # -- dual-price dynamics ---------------------------------------------
+
+    def update_dual_price(self, budget_type: str, *, spend: float,
+                          phase_elapsed: float) -> float:
+        """Anytime-average-cost signal: utilisation of the phase-prorated
+        ceiling. Smoothed (DUAL_STEP) and rate-limited (DUAL_MAX_MOVE) per
+        P-R18. Unbound budgets keep price zero — with no scarcity there is
+        no shadow price."""
+        if not (0.0 < phase_elapsed <= 1.0):
+            raise GovernorMisuse(
+                f"phase_elapsed {phase_elapsed} outside (0, 1] — supplied, "
+                "never derived from a clock")
+        line = self.envelope.lines[budget_type]
+        if line.ceiling is None:
+            self.dual_prices[budget_type] = 0.0
+            return 0.0
+        allowed_so_far = line.ceiling * phase_elapsed
+        utilisation = spend / allowed_so_far if allowed_so_far > 0 else 0.0
+        raw = max(0.0, utilisation - 1.0)
+        current = self.dual_prices[budget_type]
+        target = (1 - DUAL_STEP) * current + DUAL_STEP * raw
+        move = max(-DUAL_MAX_MOVE, min(DUAL_MAX_MOVE, target - current))
+        self.dual_prices[budget_type] = max(0.0, current + move)
+        return self.dual_prices[budget_type]

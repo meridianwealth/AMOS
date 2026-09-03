@@ -175,22 +175,26 @@ class TailCorrelation:
 
     symbol_a: str
     symbol_b: str
-    #: The reported figure: the tail estimate, shrunk toward full-sample where
-    #: the joint count fell below the floor.
-    correlation: float
-    #: The unshrunk tail estimate. None where too few joint exceedances
+    #: The reported figure: the tail estimate where measured, None where
+    #: UNMEASURED (R-CL-25: below the tail-count floor, or single shock
+    #: type where labels were supplied). The former shrink-toward-full-
+    #: sample blend is REMOVED — its direction flips with tail
+    #: composition (the register's own basis) and cannot be pre-registered.
+    correlation: Optional[float]
+    #: The raw tail estimate. None where too few joint exceedances
     #: existed to compute one at all.
     tail_correlation: Optional[float]
-    #: Full-sample Pearson on the same aligned dates — the shrink target, and
-    #: the comparison that shows whether the tail is doing any work.
+    #: Full-sample Pearson on the same aligned dates — the comparison
+    #: that shows whether the tail is doing any work.
     full_sample_correlation: float
     #: How many observations had BOTH legs at or below their own quantile.
     joint_observations: int
     #: Shared dated observations before the tail condition.
     aligned_observations: int
-    #: True where `joint_observations < MIN_TAIL_OBSERVATIONS`. **Load-bearing
-    #: for the clustering caller** — see the module docstring's asymmetry note.
-    shrunk_toward_full_sample: bool
+    #: True where the pair is UNMEASURED (R-CL-25). **Load-bearing for
+    #: gate 4 — a gate cannot pass on an unmeasured pair — and for every
+    #: clustering caller: an unmeasured pair asserts no link.**
+    unmeasured: bool
 
     @property
     def tail_premium(self) -> Optional[float]:
@@ -201,29 +205,32 @@ class TailCorrelation:
         return self.tail_correlation - self.full_sample_correlation
 
 
-def _shrink(tail: Optional[float], full: float, n: int) -> tuple:
-    """R-CL-18's shrinkage. Returns (reported, was_shrunk).
+def _report(tail: Optional[float], n: int,
+            distinct_shocks: Optional[int]) -> tuple:
+    """R-CL-25 (ratified 2026-08-28, registered addendum 168; this module
+    brought into force 2026-09-03): below the ruled minimum tail count,
+    OR when the tail window holds only a single shock type, the pair's
+    downside correlation is recorded UNMEASURED and gate 4 cannot pass on
+    it. **The R-CL-18 shrinkage-toward-full-sample clause is REMOVED** —
+    the register's own basis: the shrinkage direction flips with tail
+    composition (measured on our data, P2.1), so it cannot be
+    pre-registered, and unmeasured-cannot-pass is direction-agnostic.
+    Returns (reported_or_None, unmeasured).
 
-    Linear in the observation count: weight `n / MIN_TAIL_OBSERVATIONS`, so a
-    pair at the floor is reported unshrunk and a pair with nothing is reported
-    as the full-sample figure.
-
-    R1 — BASIS: **chosen a priori.** R-CL-18 names the DIRECTION ("shrink
-    toward full-sample correlation") and no weight. Linear is the weakest
-    assumption that satisfies the ruling and is continuous at the floor — a
-    step function would make one observation either side of the floor change
-    the answer discontinuously.
-    """
-    if tail is None:
-        return full, True
-    if n >= MIN_TAIL_OBSERVATIONS:
-        return tail, False
-    w = n / MIN_TAIL_OBSERVATIONS
-    return w * tail + (1.0 - w) * full, True
+    `distinct_shocks` is the count of distinct regime labels among the
+    joint tail observations; None means labels were not supplied and the
+    shock-type condition is NOT evaluated (declared — the count floor
+    still binds; callers thread labels as they gain them)."""
+    if tail is None or n < MIN_TAIL_OBSERVATIONS:
+        return None, True
+    if distinct_shocks is not None and distinct_shocks < 2:
+        return None, True
+    return tail, False
 
 
 def tail_correlations(series: dict, *,
-                      q: float = LOWER_TAIL_QUANTILE) -> tuple:
+                      q: float = LOWER_TAIL_QUANTILE,
+                      regime_labels: Optional[dict] = None) -> tuple:
     """Lower-tail correlation for every measurable pair.
 
     `series` maps symbol -> {date: return}. Dated keys are required and the
@@ -242,13 +249,17 @@ def tail_correlations(series: dict, *,
         ta, tb = quantile(a, q), quantile(b, q)
         idx = [i for i in range(len(a)) if a[i] <= ta and b[i] <= tb]
         tail = pearson([a[i] for i in idx], [b[i] for i in idx]) if len(idx) >= 2 else None
-        reported, shrunk = _shrink(tail, full, len(idx))
+        distinct = None
+        if regime_labels is not None:
+            distinct = len({regime_labels.get(_dates[i]) for i in idx
+                            if regime_labels.get(_dates[i]) is not None})
+        reported, unmeasured = _report(tail, len(idx), distinct)
         out.append(TailCorrelation(
             symbol_a=a_sym, symbol_b=b_sym,
             correlation=reported, tail_correlation=tail,
             full_sample_correlation=full,
             joint_observations=len(idx), aligned_observations=len(a),
-            shrunk_toward_full_sample=shrunk))
+            unmeasured=unmeasured))
     return tuple(out)
 
 
@@ -256,11 +267,12 @@ def mean_lower_tail_correlation(series: dict, *,
                                 q: float = LOWER_TAIL_QUANTILE) -> float:
     """rho-bar over the lower tail — the downside twin of
     `shortlist.mean_pairwise_correlation`, and directly comparable to it."""
-    pairs = tail_correlations(series, q=q)
+    pairs = [p for p in tail_correlations(series, q=q) if not p.unmeasured]
     if not pairs:
         raise TailCorrelationMisuse(
-            "no usable pairs — every pair shared too few dated observations, "
-            "or had zero variance. That is 'not measured', which must not be "
+            "no MEASURED pairs — every pair was unmeasured (R-CL-25: thin "
+            "tail or single shock type) or shared too few dated "
+            "observations. That is 'not measured', which must not be "
             "reported as a correlation.")
     return sum(p.correlation for p in pairs) / len(pairs)
 
@@ -291,7 +303,9 @@ def tail_clusters(series: dict, *, linkage: float,
         return x
 
     for pair in tail_correlations(series, q=q):
-        if abs(pair.correlation) >= linkage:
+        # R-CL-25: an unmeasured pair asserts NO link — never assumed
+        # similar; each member stays in its own bloc unless measured in.
+        if pair.correlation is not None and abs(pair.correlation) >= linkage:
             ra, rb = find(pair.symbol_a), find(pair.symbol_b)
             if ra != rb:
                 parent[ra] = rb

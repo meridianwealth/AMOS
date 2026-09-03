@@ -1998,6 +1998,55 @@ RULINGS: tuple = (
                "admit suffixed ids."),
     ),
     Ruling(
+        ruling_id="R-CL-25",
+        ratified_on="2026-08-28",
+        ratified_by="Hussain",
+        status=RulingStatus.IN_FORCE,
+        text_provenance="OPERATOR_VERBATIM",
+        text=(
+              "Gate 4 downside correlation: when the lower-tail joint sample "
+              "for a pair is below the ruled minimum tail count, OR the tail "
+              "window contains only a single shock type (fewer than two "
+              "regime labels among tail observations), the pair's downside "
+              "correlation is recorded `unmeasured` and gate 4 CANNOT pass on "
+              "that pair. The R-CL-18 shrinkage-toward-full-sample clause is "
+              "removed. Basis: shrinkage direction flips with tail "
+              "composition (measured on our data, P2.1; regime-dependent "
+              "stock-bond correlation, grade A), so it cannot be "
+              "pre-registered; unmeasured-cannot-pass is direction-agnostic."),
+        basis=(
+               "Operator formulation supplied verbatim 2026-09-02 for the "
+               "ledger-addendum -> register act (MILESTONE_LEDGER.md addendum "
+               "168). Amends ONE clause of R-CL-18, which otherwise stands in "
+               "force unchanged; the amendment lives in this entry's text — "
+               "the register carries no partial-amendment field by design, so "
+               "a reader resolving R-CL-18 finds the removal here."),
+    ),
+    Ruling(
+        ruling_id="R-CL-26",
+        ratified_on="2026-09-02",
+        ratified_by="Hussain",
+        status=RulingStatus.IN_FORCE,
+        text_provenance="OPERATOR_VERBATIM",
+        text=(
+              "A multi-instrument strategy carries, beside its aggregate, a "
+              "running score and F28-dial comparison PER INSTRUMENT. Decay "
+              "attribution runs per instrument; a member whose edge is "
+              "attributed decayed is flagged on the bucket scoreboard, "
+              "whereupon spawning, pooling and convention fits stop citing "
+              "that member until fresh evidence clears the flag. The "
+              "strategy's remaining members continue under their own scores. "
+              "Basis: an aggregate verdict lets a dead market hide inside a "
+              "live average; single-writer and attribution rules unchanged."),
+        basis=(
+               "Operator formulation supplied verbatim 2026-09-02 for the "
+               "ledger-addendum -> register act (MILESTONE_LEDGER.md addendum "
+               "168). Cited by the prospecting spec's return_router node "
+               "(decayed_member_flag) — this entry closes the "
+               "register-lag finding F1 of the outstanding-build-order "
+               "review, same day."),
+    ),
+    Ruling(
         ruling_id="R-KILL-5",
         ratified_on="2026-08-27",
         ratified_by="Hussain",

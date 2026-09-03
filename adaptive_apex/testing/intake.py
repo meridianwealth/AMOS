@@ -58,6 +58,21 @@ class VerifiedStrategy:
     scorecard_status: str
     verified_on: str
     source_batch: str
+    #: Added 2026-09-03 (all-timeframes/all-classes directive, addendum
+    #: 181): the bar size the strategy was judged on — a pass stepped on
+    #: any other series would be a different strategy. Older feed rows
+    #: carry no interval; "1d" records what was already true of them.
+    interval: str = "1d"
+    #: Multi-asset strategies: every leg, order preserved. Empty tuple =
+    #: single-instrument (the `instrument` field), which every current
+    #: row is. R-CL-26 scores each leg beside the aggregate downstream.
+    instruments: tuple = ()
+    #: Gap-check E (2026-09-03): the documentation contract's analytics
+    #: fields — which bucket the strategy came from and under which
+    #: membership version. "unbucketed"/"none" record what was true of
+    #: rows admitted before the P-R33 cut existed.
+    bucket_of_origin: str = "unbucketed"
+    membership_version: str = "none"
 
 
 def spec_hash_from_pool(pool_path, strategy_id: str) -> str:
@@ -167,7 +182,9 @@ def verify(feed_row: dict, *, pool_path, book_path, verified_on: str,
         instrument=str(feed_row.get("instrument") or ""),
         spec_hash=spec_hash, scorecard_status=str(status),
         verified_on=verified_on,
-        source_batch=str(feed_row.get("batch_id") or ""))
+        source_batch=str(feed_row.get("batch_id") or ""),
+        interval=str(feed_row.get("interval") or "1d"),
+        instruments=tuple(feed_row.get("instruments") or ()))
 
 
 def admit(registry_path, strategy: VerifiedStrategy) -> bool:

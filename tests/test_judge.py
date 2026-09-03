@@ -126,12 +126,18 @@ def _dates(n):
 
 
 def test_g4_weights_the_book_by_running_score():
+    """Fixture extended 2026-09-03: under R-CL-25 the old stranger's thin
+    joint tail became UNMEASURED and rightly fell out of the mean, so the
+    weighting property had nothing to act on. Shared crash days give both
+    pairs MEASURED tails; the assertion is unchanged."""
     import math
     n = 900
     d = _dates(n)
-    candidate = {d[i]: math.sin(i / 7) * 0.02 for i in range(n)}
+    candidate = {d[i]: (-0.05 - 0.01 * math.sin(i) if i % 12 == 0
+                        else math.sin(i / 7) * 0.02) for i in range(n)}
     twin = dict(candidate)                                   # correlation ~1
-    stranger = {d[i]: math.cos(i / 3) * 0.02 for i in range(n)}
+    stranger = {d[i]: (-0.05 - 0.01 * math.cos(i) if i % 12 == 0
+                       else math.cos(i / 3) * 0.02) for i in range(n)}
 
     heavy_twin = g4_correlation_to_book(
         candidate, held_book=[("twin", twin, 10.0), ("s", stranger, 0.1)])
@@ -141,15 +147,18 @@ def test_g4_weights_the_book_by_running_score():
         "weighting by running score must pull the mean toward the heavy member")
 
 
-def test_g4_surfaces_the_shrunk_pair_count():
-    """tail_correlation's bias-toward-passing flag must ride through, not be
-    buried — a g4 caller was promised exactly this warning."""
-    n = 200                                    # short enough to shrink
+def test_g4_records_thin_pairs_as_unmeasured_and_cannot_pass_on_them():
+    """R-CL-25 rewrite (2026-09-03; was test_g4_surfaces_the_shrunk_pair_
+    count): a thin pair is UNMEASURED — excluded from the mean, counted,
+    and the record says gate 4 cannot pass on it. The shrink is gone."""
+    n = 200                                    # short enough to be thin
     d = _dates(n)
     candidate = {d[i]: 0.001 * ((i % 11) - 5) for i in range(n)}
     other = {d[i]: 0.001 * ((i % 13) - 6) for i in range(n)}
     record = g4_correlation_to_book(candidate, held_book=[("o", other, 1.0)])
-    assert record.shrunk_pairs >= 1
+    assert record.unmeasured_pairs >= 1
+    assert record.correlation_to_book is None  # nothing measured remains
+    assert "R-CL-25" in record.reason and "cannot pass" in record.reason
 
 
 def test_an_all_zero_weight_book_is_refused():

@@ -1,0 +1,1038 @@
+{
+  "store_version": 1,
+  "verdict_count": 129,
+  "verdicts": [
+    {
+      "basis": "equity_screen v1: DJIM/S&P Shariah member",
+      "bucket": "approved",
+      "instrument": "AAPL.US",
+      "screened_on": "2026-09-01",
+      "valid_until": "2026-09-30",
+      "venue": "ibkr"
+    },
+    {
+      "basis": "equity_screen v1: DJIM member",
+      "bucket": "approved",
+      "instrument": "ABBV.US",
+      "screened_on": "2026-09-01",
+      "valid_until": "2026-09-30",
+      "venue": "ibkr"
+    },
+    {
+      "basis": "\u00a78 Group A spot-route (ADA)",
+      "bucket": "approved",
+      "instrument": "ADA-USD",
+      "screened_on": "2026-09-01",
+      "valid_until": "2026-09-30",
+      "venue": "kraken"
+    },
+    {
+      "basis": "equity_screen v1: DJIM member",
+      "bucket": "approved",
+      "instrument": "ADBE.US",
+      "screened_on": "2026-09-01",
+      "valid_until": "2026-09-30",
+      "venue": "ibkr"
+    },
+    {
+      "basis": "\u00a78 Group A spot-route (AKT)",
+      "bucket": "approved",
+      "instrument": "AKT-USD",
+      "screened_on": "2026-09-01",
+      "valid_until": "2026-09-30",
+      "venue": "kraken"
+    },
+    {
+      "basis": "\u00a78 Group A spot-route (ALGO)",
+      "bucket": "approved",
+      "instrument": "ALGO-USD",
+      "screened_on": "2026-09-01",
+      "valid_until": "2026-09-30",
+      "venue": "kraken"
+    },
+    {
+      "basis": "equity_screen v1: DJIM member",
+      "bucket": "approved",
+      "instrument": "AMAT.US",
+      "screened_on": "2026-09-01",
+      "valid_until": "2026-09-30",
+      "venue": "ibkr"
+    },
+    {
+      "basis": "equity_screen v1: DJIM member",
+      "bucket": "approved",
+      "instrument": "AMD.US",
+      "screened_on": "2026-09-01",
+      "valid_until": "2026-09-30",
+      "venue": "ibkr"
+    },
+    {
+      "basis": "equity_screen v1: DJIM member",
+      "bucket": "approved",
+      "instrument": "AMGN.US",
+      "screened_on": "2026-09-01",
+      "valid_until": "2026-09-30",
+      "venue": "ibkr"
+    },
+    {
+      "basis": "\u00a78 Group A spot-route (APT)",
+      "bucket": "approved",
+      "instrument": "APT-USD",
+      "screened_on": "2026-09-01",
+      "valid_until": "2026-09-30",
+      "venue": "kraken"
+    },
+    {
+      "basis": "\u00a78 Group A spot-route (AR)",
+      "bucket": "approved",
+      "instrument": "AR-USD",
+      "screened_on": "2026-09-01",
+      "valid_until": "2026-09-30",
+      "venue": "kraken"
+    },
+    {
+      "basis": "\u00a78 Group A spot-route (ARB)",
+      "bucket": "approved",
+      "instrument": "ARB-USD",
+      "screened_on": "2026-09-01",
+      "valid_until": "2026-09-30",
+      "venue": "kraken"
+    },
+    {
+      "basis": "equity_screen v1: DJIM World member (Netherlands)",
+      "bucket": "approved",
+      "instrument": "ASML.US",
+      "screened_on": "2026-09-01",
+      "valid_until": "2026-09-30",
+      "venue": "ibkr"
+    },
+    {
+      "basis": "\u00a78 Group A spot-route (ASTR)",
+      "bucket": "approved",
+      "instrument": "ASTR-USD",
+      "screened_on": "2026-09-01",
+      "valid_until": "2026-09-30",
+      "venue": "kraken"
+    },
+    {
+      "basis": "\u00a78 Group A spot-route (ATOM)",
+      "bucket": "approved",
+      "instrument": "ATOM-USD",
+      "screened_on": "2026-09-01",
+      "valid_until": "2026-09-30",
+      "venue": "kraken"
+    },
+    {
+      "basis": "\u00a78 Group A spot-route (AVAX)",
+      "bucket": "approved",
+      "instrument": "AVAX-USD",
+      "screened_on": "2026-09-01",
+      "valid_until": "2026-09-30",
+      "venue": "kraken"
+    },
+    {
+      "basis": "equity_screen v1: S&P 500 Shariah member",
+      "bucket": "approved",
+      "instrument": "AVGO.US",
+      "screened_on": "2026-09-01",
+      "valid_until": "2026-09-30",
+      "venue": "ibkr"
+    },
+    {
+      "basis": "equity_screen v1: DJIM World member",
+      "bucket": "approved",
+      "instrument": "AZN.US",
+      "screened_on": "2026-09-01",
+      "valid_until": "2026-09-30",
+      "venue": "ibkr"
+    },
+    {
+      "basis": "equity_screen v1 activity screen: material defense segment (DJIM exclusion)",
+      "bucket": "rejected_permanent",
+      "instrument": "BA.US",
+      "screened_on": "2026-09-01",
+      "valid_until": null,
+      "venue": "ibkr"
+    },
+    {
+      "basis": "equity_screen v1 LOOK: core commerce clean; Ant financial affiliate needs segmentation; ratio screens (debt/mcap, cash/mcap, 5% impermissible income) NOT computed in-house: EODHD fundamentals returned 403 on this subscription (2026-08-30). PASS rests on the certified index board's own screens; verify membership on rebalance or when the fundamentals feed arrives.",
+      "bucket": "pending_screen",
+      "instrument": "BABA.US",
+      "screened_on": "2026-09-03",
+      "valid_until": null,
+      "venue": "ibkr"
+    },
+    {
+      "basis": "equity_screen v1 activity screen: conventional bank (riba)",
+      "bucket": "rejected_permanent",
+      "instrument": "BAC.US",
+      "screened_on": "2026-09-01",
+      "valid_until": null,
+      "venue": "ibkr"
+    },
+    {
+      "basis": "\u00a78 Group A spot-route (BCH)",
+      "bucket": "approved",
+      "instrument": "BCH-USD",
+      "screened_on": "2026-09-01",
+      "valid_until": "2026-09-30",
+      "venue": "kraken"
+    },
+    {
+      "basis": "\u00a78 Group A spot-route (BTC)",
+      "bucket": "approved",
+      "instrument": "BTC-USD",
+      "screened_on": "2026-09-01",
+      "valid_until": "2026-09-30",
+      "venue": "kraken"
+    },
+    {
+      "basis": "equity_screen v1 activity screen: alcohol",
+      "bucket": "rejected_permanent",
+      "instrument": "BUD.US",
+      "screened_on": "2026-09-01",
+      "valid_until": null,
+      "venue": "ibkr"
+    },
+    {
+      "basis": "equity_screen v1: DJIM member",
+      "bucket": "approved",
+      "instrument": "CAT.US",
+      "screened_on": "2026-09-01",
+      "valid_until": "2026-09-30",
+      "venue": "ibkr"
+    },
+    {
+      "basis": "\u00a78 Group A spot-route (CELO)",
+      "bucket": "approved",
+      "instrument": "CELO-USD",
+      "screened_on": "2026-09-01",
+      "valid_until": "2026-09-30",
+      "venue": "kraken"
+    },
+    {
+      "basis": "\u00a78 Group A spot-route (CFX)",
+      "bucket": "approved",
+      "instrument": "CFX-USD",
+      "screened_on": "2026-09-01",
+      "valid_until": "2026-09-30",
+      "venue": "kraken"
+    },
+    {
+      "basis": "\u00a78 Group A spot-route (CKB)",
+      "bucket": "approved",
+      "instrument": "CKB-USD",
+      "screened_on": "2026-09-01",
+      "valid_until": "2026-09-30",
+      "venue": "kraken"
+    },
+    {
+      "basis": "equity_screen v1: DJIM member",
+      "bucket": "approved",
+      "instrument": "CL.US",
+      "screened_on": "2026-09-01",
+      "valid_until": "2026-09-30",
+      "venue": "ibkr"
+    },
+    {
+      "basis": "equity_screen v1: S&P 500 Shariah member",
+      "bucket": "approved",
+      "instrument": "COP.US",
+      "screened_on": "2026-09-01",
+      "valid_until": "2026-09-30",
+      "venue": "ibkr"
+    },
+    {
+      "basis": "equity_screen v1: S&P 500 Shariah member",
+      "bucket": "approved",
+      "instrument": "COST.US",
+      "screened_on": "2026-09-01",
+      "valid_until": "2026-09-30",
+      "venue": "ibkr"
+    },
+    {
+      "basis": "equity_screen v1: DJIM member",
+      "bucket": "approved",
+      "instrument": "CRM.US",
+      "screened_on": "2026-09-01",
+      "valid_until": "2026-09-30",
+      "venue": "ibkr"
+    },
+    {
+      "basis": "equity_screen v1: S&P 500 Shariah member",
+      "bucket": "approved",
+      "instrument": "CVX.US",
+      "screened_on": "2026-09-01",
+      "valid_until": "2026-09-30",
+      "venue": "ibkr"
+    },
+    {
+      "basis": "\u00a78 Group A spot-route (DASH)",
+      "bucket": "approved",
+      "instrument": "DASH-USD",
+      "screened_on": "2026-09-01",
+      "valid_until": "2026-09-30",
+      "venue": "kraken"
+    },
+    {
+      "basis": "equity_screen v1: DJIM member",
+      "bucket": "approved",
+      "instrument": "DE.US",
+      "screened_on": "2026-09-01",
+      "valid_until": "2026-09-30",
+      "venue": "ibkr"
+    },
+    {
+      "basis": "equity_screen v1 activity screen: alcohol",
+      "bucket": "rejected_permanent",
+      "instrument": "DEO.US",
+      "screened_on": "2026-09-01",
+      "valid_until": null,
+      "venue": "ibkr"
+    },
+    {
+      "basis": "equity_screen v1 activity screen: entertainment production (DJIM exclusion)",
+      "bucket": "rejected_permanent",
+      "instrument": "DIS.US",
+      "screened_on": "2026-09-01",
+      "valid_until": null,
+      "venue": "ibkr"
+    },
+    {
+      "basis": "\u00a78 Group B: research-only \u2014 statistics allowed, table hand-over refused",
+      "bucket": "pending_screen",
+      "instrument": "DOGE-USD",
+      "screened_on": "2026-09-03",
+      "valid_until": null,
+      "venue": "kraken"
+    },
+    {
+      "basis": "\u00a78 Group A spot-route (DOT)",
+      "bucket": "approved",
+      "instrument": "DOT-USD",
+      "screened_on": "2026-09-01",
+      "valid_until": "2026-09-30",
+      "venue": "kraken"
+    },
+    {
+      "basis": "\u00a78 Group A spot-route (EGLD)",
+      "bucket": "approved",
+      "instrument": "EGLD-USD",
+      "screened_on": "2026-09-01",
+      "valid_until": "2026-09-30",
+      "venue": "kraken"
+    },
+    {
+      "basis": "\u00a78 Group A spot-route (ENS)",
+      "bucket": "approved",
+      "instrument": "ENS-USD",
+      "screened_on": "2026-09-01",
+      "valid_until": "2026-09-30",
+      "venue": "kraken"
+    },
+    {
+      "basis": "\u00a78 Group A spot-route (EOS)",
+      "bucket": "approved",
+      "instrument": "EOS-USD",
+      "screened_on": "2026-09-01",
+      "valid_until": "2026-09-30",
+      "venue": "kraken"
+    },
+    {
+      "basis": "\u00a78 Group A spot-route (ETC)",
+      "bucket": "approved",
+      "instrument": "ETC-USD",
+      "screened_on": "2026-09-01",
+      "valid_until": "2026-09-30",
+      "venue": "kraken"
+    },
+    {
+      "basis": "\u00a78 Group A spot-route (ETH)",
+      "bucket": "approved",
+      "instrument": "ETH-USD",
+      "screened_on": "2026-09-01",
+      "valid_until": "2026-09-30",
+      "venue": "kraken"
+    },
+    {
+      "basis": "equity_screen v1: copper miner; DJIM member",
+      "bucket": "approved",
+      "instrument": "FCX.US",
+      "screened_on": "2026-09-01",
+      "valid_until": "2026-09-30",
+      "venue": "ibkr"
+    },
+    {
+      "basis": "\u00a78 Group A spot-route (FET)",
+      "bucket": "approved",
+      "instrument": "FET-USD",
+      "screened_on": "2026-09-01",
+      "valid_until": "2026-09-30",
+      "venue": "kraken"
+    },
+    {
+      "basis": "\u00a78 Group A spot-route (FIL)",
+      "bucket": "approved",
+      "instrument": "FIL-USD",
+      "screened_on": "2026-09-01",
+      "valid_until": "2026-09-30",
+      "venue": "kraken"
+    },
+    {
+      "basis": "\u00a78 Group A spot-route (FLOW)",
+      "bucket": "approved",
+      "instrument": "FLOW-USD",
+      "screened_on": "2026-09-01",
+      "valid_until": "2026-09-30",
+      "venue": "kraken"
+    },
+    {
+      "basis": "\u00a78 Group A spot-route (GLMR)",
+      "bucket": "approved",
+      "instrument": "GLMR-USD",
+      "screened_on": "2026-09-01",
+      "valid_until": "2026-09-30",
+      "venue": "kraken"
+    },
+    {
+      "basis": "equity_screen v1: DJIM/S&P Shariah member",
+      "bucket": "approved",
+      "instrument": "GOOGL.US",
+      "screened_on": "2026-09-01",
+      "valid_until": "2026-09-30",
+      "venue": "ibkr"
+    },
+    {
+      "basis": "equity_screen v1 activity screen: conventional bank (riba)",
+      "bucket": "rejected_permanent",
+      "instrument": "GS.US",
+      "screened_on": "2026-09-01",
+      "valid_until": null,
+      "venue": "ibkr"
+    },
+    {
+      "basis": "\u00a78 Group A spot-route (HBAR)",
+      "bucket": "approved",
+      "instrument": "HBAR-USD",
+      "screened_on": "2026-09-01",
+      "valid_until": "2026-09-30",
+      "venue": "kraken"
+    },
+    {
+      "basis": "equity_screen v1: DJIM member",
+      "bucket": "approved",
+      "instrument": "HD.US",
+      "screened_on": "2026-09-01",
+      "valid_until": "2026-09-30",
+      "venue": "ibkr"
+    },
+    {
+      "basis": "\u00a78 Group A spot-route (HNT)",
+      "bucket": "approved",
+      "instrument": "HNT-USD",
+      "screened_on": "2026-09-01",
+      "valid_until": "2026-09-30",
+      "venue": "kraken"
+    },
+    {
+      "basis": "equity_screen v1: DJIM member",
+      "bucket": "approved",
+      "instrument": "HON.US",
+      "screened_on": "2026-09-01",
+      "valid_until": "2026-09-30",
+      "venue": "ibkr"
+    },
+    {
+      "basis": "equity_screen v1 activity screen: conventional bank (riba)",
+      "bucket": "rejected_permanent",
+      "instrument": "HSBC.US",
+      "screened_on": "2026-09-01",
+      "valid_until": null,
+      "venue": "ibkr"
+    },
+    {
+      "basis": "\u00a78 Group B: research-only \u2014 statistics allowed, table hand-over refused",
+      "bucket": "pending_screen",
+      "instrument": "ICP-USD",
+      "screened_on": "2026-09-03",
+      "valid_until": null,
+      "venue": "kraken"
+    },
+    {
+      "basis": "equity_screen v1: DJIM World member",
+      "bucket": "approved",
+      "instrument": "INFY.US",
+      "screened_on": "2026-09-01",
+      "valid_until": "2026-09-30",
+      "venue": "ibkr"
+    },
+    {
+      "basis": "\u00a78 Group A spot-route (IOTA)",
+      "bucket": "approved",
+      "instrument": "IOTA-USD",
+      "screened_on": "2026-09-01",
+      "valid_until": "2026-09-30",
+      "venue": "kraken"
+    },
+    {
+      "basis": "equity_screen v1: DJIM member",
+      "bucket": "approved",
+      "instrument": "ISRG.US",
+      "screened_on": "2026-09-01",
+      "valid_until": "2026-09-30",
+      "venue": "ibkr"
+    },
+    {
+      "basis": "equity_screen v1: DJIM member",
+      "bucket": "approved",
+      "instrument": "JNJ.US",
+      "screened_on": "2026-09-01",
+      "valid_until": "2026-09-30",
+      "venue": "ibkr"
+    },
+    {
+      "basis": "equity_screen v1 activity screen: conventional bank (riba)",
+      "bucket": "rejected_permanent",
+      "instrument": "JPM.US",
+      "screened_on": "2026-09-01",
+      "valid_until": null,
+      "venue": "ibkr"
+    },
+    {
+      "basis": "\u00a78 Group A spot-route (KAS)",
+      "bucket": "approved",
+      "instrument": "KAS-USD",
+      "screened_on": "2026-09-01",
+      "valid_until": "2026-09-30",
+      "venue": "kraken"
+    },
+    {
+      "basis": "equity_screen v1: DJIM member",
+      "bucket": "approved",
+      "instrument": "KO.US",
+      "screened_on": "2026-09-01",
+      "valid_until": "2026-09-30",
+      "venue": "ibkr"
+    },
+    {
+      "basis": "equity_screen v1: DJIM member",
+      "bucket": "approved",
+      "instrument": "LIN.US",
+      "screened_on": "2026-09-01",
+      "valid_until": "2026-09-30",
+      "venue": "ibkr"
+    },
+    {
+      "basis": "\u00a78 Group A spot-route (LINK)",
+      "bucket": "approved",
+      "instrument": "LINK-USD",
+      "screened_on": "2026-09-01",
+      "valid_until": "2026-09-30",
+      "venue": "kraken"
+    },
+    {
+      "basis": "equity_screen v1: DJIM member",
+      "bucket": "approved",
+      "instrument": "LLY.US",
+      "screened_on": "2026-09-01",
+      "valid_until": "2026-09-30",
+      "venue": "ibkr"
+    },
+    {
+      "basis": "equity_screen v1 activity screen: weapons/defense",
+      "bucket": "rejected_permanent",
+      "instrument": "LMT.US",
+      "screened_on": "2026-09-01",
+      "valid_until": null,
+      "venue": "ibkr"
+    },
+    {
+      "basis": "equity_screen v1: L'Oreal ADR; DJIM World member (France)",
+      "bucket": "approved",
+      "instrument": "LRLCY.US",
+      "screened_on": "2026-09-01",
+      "valid_until": "2026-09-30",
+      "venue": "ibkr"
+    },
+    {
+      "basis": "\u00a78 Group A spot-route (LTC)",
+      "bucket": "approved",
+      "instrument": "LTC-USD",
+      "screened_on": "2026-09-01",
+      "valid_until": "2026-09-30",
+      "venue": "kraken"
+    },
+    {
+      "basis": "equity_screen v1 activity screen: Moet Hennessy: material alcohol revenue",
+      "bucket": "rejected_permanent",
+      "instrument": "LVMUY.US",
+      "screened_on": "2026-09-01",
+      "valid_until": null,
+      "venue": "ibkr"
+    },
+    {
+      "basis": "equity_screen v1 activity screen: casinos",
+      "bucket": "rejected_permanent",
+      "instrument": "LVS.US",
+      "screened_on": "2026-09-01",
+      "valid_until": null,
+      "venue": "ibkr"
+    },
+    {
+      "basis": "equity_screen v1 LOOK: as V; ratio screens (debt/mcap, cash/mcap, 5% impermissible income) NOT computed in-house: EODHD fundamentals returned 403 on this subscription (2026-08-30). PASS rests on the certified index board's own screens; verify membership on rebalance or when the fundamentals feed arrives.",
+      "bucket": "pending_screen",
+      "instrument": "MA.US",
+      "screened_on": "2026-09-03",
+      "valid_until": null,
+      "venue": "ibkr"
+    },
+    {
+      "basis": "equity_screen v1 LOOK: pork/alcohol revenue share needs the 5% test the data cannot run; ratio screens (debt/mcap, cash/mcap, 5% impermissible income) NOT computed in-house: EODHD fundamentals returned 403 on this subscription (2026-08-30). PASS rests on the certified index board's own screens; verify membership on rebalance or when the fundamentals feed arrives.",
+      "bucket": "pending_screen",
+      "instrument": "MCD.US",
+      "screened_on": "2026-09-03",
+      "valid_until": null,
+      "venue": "ibkr"
+    },
+    {
+      "basis": "equity_screen v1: S&P 500 Shariah member",
+      "bucket": "approved",
+      "instrument": "META.US",
+      "screened_on": "2026-09-01",
+      "valid_until": "2026-09-30",
+      "venue": "ibkr"
+    },
+    {
+      "basis": "\u00a78 Group A spot-route (MINA)",
+      "bucket": "approved",
+      "instrument": "MINA-USD",
+      "screened_on": "2026-09-01",
+      "valid_until": "2026-09-30",
+      "venue": "kraken"
+    },
+    {
+      "basis": "equity_screen v1 activity screen: tobacco",
+      "bucket": "rejected_permanent",
+      "instrument": "MO.US",
+      "screened_on": "2026-09-01",
+      "valid_until": null,
+      "venue": "ibkr"
+    },
+    {
+      "basis": "equity_screen v1: DJIM member",
+      "bucket": "approved",
+      "instrument": "MRK.US",
+      "screened_on": "2026-09-01",
+      "valid_until": "2026-09-30",
+      "venue": "ibkr"
+    },
+    {
+      "basis": "equity_screen v1: DJIM/S&P Shariah member",
+      "bucket": "approved",
+      "instrument": "MSFT.US",
+      "screened_on": "2026-09-01",
+      "valid_until": "2026-09-30",
+      "venue": "ibkr"
+    },
+    {
+      "basis": "\u00a78 Group A spot-route (NEAR)",
+      "bucket": "approved",
+      "instrument": "NEAR-USD",
+      "screened_on": "2026-09-01",
+      "valid_until": "2026-09-30",
+      "venue": "kraken"
+    },
+    {
+      "basis": "equity_screen v1 activity screen: entertainment production (DJIM exclusion)",
+      "bucket": "rejected_permanent",
+      "instrument": "NFLX.US",
+      "screened_on": "2026-09-01",
+      "valid_until": null,
+      "venue": "ibkr"
+    },
+    {
+      "basis": "equity_screen v1: DJIM member",
+      "bucket": "approved",
+      "instrument": "NKE.US",
+      "screened_on": "2026-09-01",
+      "valid_until": "2026-09-30",
+      "venue": "ibkr"
+    },
+    {
+      "basis": "equity_screen v1: Nintendo ADR; games are not gambling; DJIM World member",
+      "bucket": "approved",
+      "instrument": "NTDOY.US",
+      "screened_on": "2026-09-01",
+      "valid_until": "2026-09-30",
+      "venue": "ibkr"
+    },
+    {
+      "basis": "equity_screen v1: DJIM/S&P Shariah member",
+      "bucket": "approved",
+      "instrument": "NVDA.US",
+      "screened_on": "2026-09-01",
+      "valid_until": "2026-09-30",
+      "venue": "ibkr"
+    },
+    {
+      "basis": "equity_screen v1: DJIM World member (Denmark)",
+      "bucket": "approved",
+      "instrument": "NVO.US",
+      "screened_on": "2026-09-01",
+      "valid_until": "2026-09-30",
+      "venue": "ibkr"
+    },
+    {
+      "basis": "equity_screen v1: DJIM World member (Switzerland)",
+      "bucket": "approved",
+      "instrument": "NVS.US",
+      "screened_on": "2026-09-01",
+      "valid_until": "2026-09-30",
+      "venue": "ibkr"
+    },
+    {
+      "basis": "\u00a78 Group A spot-route (OP)",
+      "bucket": "approved",
+      "instrument": "OP-USD",
+      "screened_on": "2026-09-01",
+      "valid_until": "2026-09-30",
+      "venue": "kraken"
+    },
+    {
+      "basis": "equity_screen v1: DJIM member",
+      "bucket": "approved",
+      "instrument": "PEP.US",
+      "screened_on": "2026-09-01",
+      "valid_until": "2026-09-30",
+      "venue": "ibkr"
+    },
+    {
+      "basis": "equity_screen v1: DJIM member",
+      "bucket": "approved",
+      "instrument": "PG.US",
+      "screened_on": "2026-09-01",
+      "valid_until": "2026-09-30",
+      "venue": "ibkr"
+    },
+    {
+      "basis": "equity_screen v1 activity screen: tobacco",
+      "bucket": "rejected_permanent",
+      "instrument": "PM.US",
+      "screened_on": "2026-09-01",
+      "valid_until": null,
+      "venue": "ibkr"
+    },
+    {
+      "basis": "\u00a78 Group A spot-route (POL)",
+      "bucket": "approved",
+      "instrument": "POL-USD",
+      "screened_on": "2026-09-01",
+      "valid_until": "2026-09-30",
+      "venue": "kraken"
+    },
+    {
+      "basis": "\u00a78 Group A spot-route (PYTH)",
+      "bucket": "approved",
+      "instrument": "PYTH-USD",
+      "screened_on": "2026-09-01",
+      "valid_until": "2026-09-30",
+      "venue": "kraken"
+    },
+    {
+      "basis": "equity_screen v1: DJIM member",
+      "bucket": "approved",
+      "instrument": "QCOM.US",
+      "screened_on": "2026-09-01",
+      "valid_until": "2026-09-30",
+      "venue": "ibkr"
+    },
+    {
+      "basis": "\u00a78 Group A spot-route (QNT)",
+      "bucket": "approved",
+      "instrument": "QNT-USD",
+      "screened_on": "2026-09-01",
+      "valid_until": "2026-09-30",
+      "venue": "kraken"
+    },
+    {
+      "basis": "\u00a78 Group B: research-only \u2014 statistics allowed, table hand-over refused",
+      "bucket": "pending_screen",
+      "instrument": "RENDER-USD",
+      "screened_on": "2026-09-03",
+      "valid_until": null,
+      "venue": "kraken"
+    },
+    {
+      "basis": "equity_screen v1 activity screen: weapons/defense",
+      "bucket": "rejected_permanent",
+      "instrument": "RTX.US",
+      "screened_on": "2026-09-01",
+      "valid_until": null,
+      "venue": "ibkr"
+    },
+    {
+      "basis": "equity_screen v1: DJIM World member (Germany)",
+      "bucket": "approved",
+      "instrument": "SAP.US",
+      "screened_on": "2026-09-01",
+      "valid_until": "2026-09-30",
+      "venue": "ibkr"
+    },
+    {
+      "basis": "equity_screen v1 LOOK: membership not confirmed with confidence at snapshot; ratio screens (debt/mcap, cash/mcap, 5% impermissible income) NOT computed in-house: EODHD fundamentals returned 403 on this subscription (2026-08-30). PASS rests on the certified index board's own screens; verify membership on rebalance or when the fundamentals feed arrives.",
+      "bucket": "pending_screen",
+      "instrument": "SBUX.US",
+      "screened_on": "2026-09-03",
+      "valid_until": null,
+      "venue": "ibkr"
+    },
+    {
+      "basis": "\u00a78 Group A spot-route (SEI)",
+      "bucket": "approved",
+      "instrument": "SEI-USD",
+      "screened_on": "2026-09-01",
+      "valid_until": "2026-09-30",
+      "venue": "kraken"
+    },
+    {
+      "basis": "equity_screen v1: DJIM World member",
+      "bucket": "approved",
+      "instrument": "SHEL.US",
+      "screened_on": "2026-09-01",
+      "valid_until": "2026-09-30",
+      "venue": "ibkr"
+    },
+    {
+      "basis": "equity_screen v1: DJIM World member (Germany)",
+      "bucket": "approved",
+      "instrument": "SIEGY.US",
+      "screened_on": "2026-09-01",
+      "valid_until": "2026-09-30",
+      "venue": "ibkr"
+    },
+    {
+      "basis": "\u00a78 Group A spot-route (SOL)",
+      "bucket": "approved",
+      "instrument": "SOL-USD",
+      "screened_on": "2026-09-01",
+      "valid_until": "2026-09-30",
+      "venue": "kraken"
+    },
+    {
+      "basis": "equity_screen v1: DJIM World member",
+      "bucket": "approved",
+      "instrument": "SONY.US",
+      "screened_on": "2026-09-01",
+      "valid_until": "2026-09-30",
+      "venue": "ibkr"
+    },
+    {
+      "basis": "\u00a78 Group A spot-route (STX)",
+      "bucket": "approved",
+      "instrument": "STX-USD",
+      "screened_on": "2026-09-01",
+      "valid_until": "2026-09-30",
+      "venue": "kraken"
+    },
+    {
+      "basis": "\u00a78 Group B: research-only \u2014 statistics allowed, table hand-over refused",
+      "bucket": "pending_screen",
+      "instrument": "SUI-USD",
+      "screened_on": "2026-09-03",
+      "valid_until": null,
+      "venue": "kraken"
+    },
+    {
+      "basis": "\u00a78 Group A spot-route (TAO)",
+      "bucket": "approved",
+      "instrument": "TAO-USD",
+      "screened_on": "2026-09-01",
+      "valid_until": "2026-09-30",
+      "venue": "kraken"
+    },
+    {
+      "basis": "equity_screen v1 LOOK: games clean; fintech arm needs segmentation; ratio screens (debt/mcap, cash/mcap, 5% impermissible income) NOT computed in-house: EODHD fundamentals returned 403 on this subscription (2026-08-30). PASS rests on the certified index board's own screens; verify membership on rebalance or when the fundamentals feed arrives.",
+      "bucket": "pending_screen",
+      "instrument": "TCEHY.US",
+      "screened_on": "2026-09-03",
+      "valid_until": null,
+      "venue": "ibkr"
+    },
+    {
+      "basis": "\u00a78 Group A spot-route (THETA)",
+      "bucket": "approved",
+      "instrument": "THETA-USD",
+      "screened_on": "2026-09-01",
+      "valid_until": "2026-09-30",
+      "venue": "kraken"
+    },
+    {
+      "basis": "\u00a78 Group A spot-route (TIA)",
+      "bucket": "approved",
+      "instrument": "TIA-USD",
+      "screened_on": "2026-09-01",
+      "valid_until": "2026-09-30",
+      "venue": "kraken"
+    },
+    {
+      "basis": "equity_screen v1: S&P 500 Shariah member",
+      "bucket": "approved",
+      "instrument": "TJX.US",
+      "screened_on": "2026-09-01",
+      "valid_until": "2026-09-30",
+      "venue": "ibkr"
+    },
+    {
+      "basis": "equity_screen v1: DJIM World member (Toyota)",
+      "bucket": "approved",
+      "instrument": "TM.US",
+      "screened_on": "2026-09-01",
+      "valid_until": "2026-09-30",
+      "venue": "ibkr"
+    },
+    {
+      "basis": "equity_screen v1: DJIM member",
+      "bucket": "approved",
+      "instrument": "TMO.US",
+      "screened_on": "2026-09-01",
+      "valid_until": "2026-09-30",
+      "venue": "ibkr"
+    },
+    {
+      "basis": "\u00a78 Group A spot-route (TON)",
+      "bucket": "approved",
+      "instrument": "TON-USD",
+      "screened_on": "2026-09-01",
+      "valid_until": "2026-09-30",
+      "venue": "kraken"
+    },
+    {
+      "basis": "\u00a78 Group A spot-route (TRX)",
+      "bucket": "approved",
+      "instrument": "TRX-USD",
+      "screened_on": "2026-09-01",
+      "valid_until": "2026-09-30",
+      "venue": "kraken"
+    },
+    {
+      "basis": "equity_screen v1: S&P 500 Shariah member (high-volatility end, deliberately)",
+      "bucket": "approved",
+      "instrument": "TSLA.US",
+      "screened_on": "2026-09-01",
+      "valid_until": "2026-09-30",
+      "venue": "ibkr"
+    },
+    {
+      "basis": "equity_screen v1: DJIM World member",
+      "bucket": "approved",
+      "instrument": "TSM.US",
+      "screened_on": "2026-09-01",
+      "valid_until": "2026-09-30",
+      "venue": "ibkr"
+    },
+    {
+      "basis": "equity_screen v1: DJIM World member (France)",
+      "bucket": "approved",
+      "instrument": "TTE.US",
+      "screened_on": "2026-09-01",
+      "valid_until": "2026-09-30",
+      "venue": "ibkr"
+    },
+    {
+      "basis": "equity_screen v1: DJIM member",
+      "bucket": "approved",
+      "instrument": "TXN.US",
+      "screened_on": "2026-09-01",
+      "valid_until": "2026-09-30",
+      "venue": "ibkr"
+    },
+    {
+      "basis": "equity_screen v1: DJIM World member",
+      "bucket": "approved",
+      "instrument": "UL.US",
+      "screened_on": "2026-09-01",
+      "valid_until": "2026-09-30",
+      "venue": "ibkr"
+    },
+    {
+      "basis": "equity_screen v1 activity screen: conventional insurance",
+      "bucket": "rejected_permanent",
+      "instrument": "UNH.US",
+      "screened_on": "2026-09-01",
+      "valid_until": null,
+      "venue": "ibkr"
+    },
+    {
+      "basis": "equity_screen v1 LOOK: payment network, not a lender \u2014 boards split on interchange mechanics; ratio screens (debt/mcap, cash/mcap, 5% impermissible income) NOT computed in-house: EODHD fundamentals returned 403 on this subscription (2026-08-30). PASS rests on the certified index board's own screens; verify membership on rebalance or when the fundamentals feed arrives.",
+      "bucket": "pending_screen",
+      "instrument": "V.US",
+      "screened_on": "2026-09-03",
+      "valid_until": null,
+      "venue": "ibkr"
+    },
+    {
+      "basis": "equity_screen v1 LOOK: membership not confirmed with confidence at snapshot; ratio screens (debt/mcap, cash/mcap, 5% impermissible income) NOT computed in-house: EODHD fundamentals returned 403 on this subscription (2026-08-30). PASS rests on the certified index board's own screens; verify membership on rebalance or when the fundamentals feed arrives.",
+      "bucket": "pending_screen",
+      "instrument": "VALE.US",
+      "screened_on": "2026-09-03",
+      "valid_until": null,
+      "venue": "ibkr"
+    },
+    {
+      "basis": "\u00a78 Group A spot-route (VET)",
+      "bucket": "approved",
+      "instrument": "VET-USD",
+      "screened_on": "2026-09-01",
+      "valid_until": "2026-09-30",
+      "venue": "kraken"
+    },
+    {
+      "basis": "equity_screen v1: Wipro ADR; DJIM World member",
+      "bucket": "approved",
+      "instrument": "WIT.US",
+      "screened_on": "2026-09-01",
+      "valid_until": "2026-09-30",
+      "venue": "ibkr"
+    },
+    {
+      "basis": "\u00a78 Group A spot-route (XDC)",
+      "bucket": "approved",
+      "instrument": "XDC-USD",
+      "screened_on": "2026-09-01",
+      "valid_until": "2026-09-30",
+      "venue": "kraken"
+    },
+    {
+      "basis": "\u00a78 Group A spot-route (XLM)",
+      "bucket": "approved",
+      "instrument": "XLM-USD",
+      "screened_on": "2026-09-01",
+      "valid_until": "2026-09-30",
+      "venue": "kraken"
+    },
+    {
+      "basis": "equity_screen v1: S&P 500 Shariah member",
+      "bucket": "approved",
+      "instrument": "XOM.US",
+      "screened_on": "2026-09-01",
+      "valid_until": "2026-09-30",
+      "venue": "ibkr"
+    },
+    {
+      "basis": "\u00a78 Group A spot-route (XRP)",
+      "bucket": "approved",
+      "instrument": "XRP-USD",
+      "screened_on": "2026-09-01",
+      "valid_until": "2026-09-30",
+      "venue": "kraken"
+    },
+    {
+      "basis": "\u00a78 Group A spot-route (XTZ)",
+      "bucket": "approved",
+      "instrument": "XTZ-USD",
+      "screened_on": "2026-09-01",
+      "valid_until": "2026-09-30",
+      "venue": "kraken"
+    }
+  ]
+}

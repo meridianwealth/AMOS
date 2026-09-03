@@ -107,6 +107,64 @@ def get_daily(spec: dict, *, fetched_on: str, end: Optional[date] = None,
     return series
 
 
+def get_daily_ohlcv(spec: dict, *, fetched_on: str, end: Optional[date] = None,
+                    refresh: bool = False) -> list:
+    """Full daily OHLCV for one universe entry, API-first, cache-through.
+
+    Added 2026-09-02 (prospecting stage 8, capability-register B2): the
+    vendor has ALWAYS returned open/high/low/close/volume and `get_daily`'s
+    cache discards everything but one close per bar — so capacity, Amihud
+    illiquidity and range-based volatility were blocked by our own cache
+    schema, not by the vendor. This is the additive fix: a parallel
+    `{sym}_ohlcv.csv` cache; `get_daily` and its close-only cache are
+    UNCHANGED, so every existing consumer keeps its exact contract.
+
+    Returns [(iso_date, open, high, low, close, adjusted_close, volume)].
+    """
+    symbol = (spec.get("symbol") or "").strip()
+    source = (spec.get("source") or "eodhd").strip().lower()
+    if not symbol:
+        raise MarketDataMisuse("a universe entry needs a symbol")
+    if source != "eodhd":
+        raise MarketDataMisuse(
+            f"get_daily_ohlcv: source {source!r} unsupported — eodhd only "
+            "(kraken remains the trading venue, not the data vendor)")
+
+    safe = symbol.replace("/", "-").replace(".", "_")
+    path = CACHE / f"{safe}_ohlcv.csv"
+    if path.exists() and not refresh:
+        rows = list(csv.DictReader(path.open(encoding="utf-8")))
+        return [(r["date"], float(r["open"]), float(r["high"]),
+                 float(r["low"]), float(r["close"]),
+                 float(r["adjusted_close"]), float(r["volume"]))
+                for r in rows]
+
+    from adaptive_apex.data_vendors.eodhd_adapter import EodhdAdapter
+    adapter = EodhdAdapter(api_key=_api_key(),
+                           bypass_verification_gate=True)
+    bars = adapter.fetch_ohlcv(symbol, DEFAULT_START,
+                               end or date.fromisoformat(fetched_on),
+                               expect_delisting=True)
+    series = [(str(b.date), float(b.open), float(b.high), float(b.low),
+               float(b.close), float(b.adjusted_close), float(b.volume))
+              for b in bars if b.close]
+    if not series:
+        raise MarketDataMisuse(f"{symbol}: the vendor returned nothing")
+    CACHE.mkdir(parents=True, exist_ok=True)
+    header = "date,open,high,low,close,adjusted_close,volume\n"
+    path.write_text(header + "\n".join(",".join(str(v) for v in row)
+                                       for row in series),
+                    encoding="utf-8")
+    path.with_suffix(".provenance.json").write_text(json.dumps({
+        "symbol": symbol, "vendor": "EODHD", "fields": "ohlcv+adj",
+        "fetched_on": fetched_on, "bars": len(series),
+        "first": series[0][0], "last": series[-1][0],
+        "note": "disposable OHLCV cache (stage 8 act 1, addendum 173); "
+                "delete freely, it refetches on demand",
+    }, indent=2), encoding="utf-8")
+    return series
+
+
 #: Intervals the bar layer accepts. "1d" routes to `get_daily`;
 #: intraday routes per source below. Weekly stays a LOCAL resample.
 INTERVALS = ("15m", "1h", "4h", "8h", "1d")

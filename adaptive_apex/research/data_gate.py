@@ -217,6 +217,35 @@ def evaluate(*, instrument: str,
         measured=f"declared: {provenance[:120]}",
         consequence="a declared PIT defect is not admissible at any length"))
 
+    # splice seam — WAIVER, added 2026-09-02. The prospecting sentinel's
+    # first live tick found four .CC series carrying ticker-collision
+    # splices (ARB's +-8.0 log-return seam; VET's 2018 VEN->VET swap) that
+    # nothing at this gate could see — the checks read length, gaps, fields
+    # and declarations, never discontinuity scale. Recorded as a waiver,
+    # not a kill: hardening `ready` would silently change verdicts on
+    # series the creation loop has already ruled on, which is §46.3's
+    # repair route, not this act's. The seam is on the record either way;
+    # the fabric's own L0 probe hard-fails it upstream
+    # (prospecting/sentinel.SPLICE_LOG_RETURN, same 3.0 bound, a priori).
+    worst_jump = 0.0
+    closes_in_order = [float(dated_closes[d]) for d in dates]
+    if len(closes_in_order) >= 2:
+        try:
+            import math as _math
+            worst_jump = max(
+                abs(_math.log(b / a))
+                for a, b in zip(closes_in_order, closes_in_order[1:])
+                if a > 0 and b > 0)
+        except ValueError:
+            worst_jump = 0.0
+    checks.append(Check(
+        name="splice_seam", met=worst_jump <= 3.0,
+        measured=f"largest single-bar |log return| {worst_jump:.2f}",
+        consequence=("a >e^3 (~20x) single-bar move is a data error — a "
+                     "series splice or ticker collision, not a market "
+                     "event; every statistic over the seam is false"),
+        waiver=True))
+
     # tradeable — HARD, and None is NOT eligible (M5).
     checks.append(Check(
         name="tradeable", met=bool(tradeable),
@@ -260,3 +289,59 @@ def evaluate(*, instrument: str,
         instrument=instrument, ready=ready,
         checks=tuple(checks), cells=tuple(cells),
         remedy_routes=REMEDY_ROUTES if not ready else ())
+
+
+# ---------------------------------------------------------------------------
+# READ-ONLY ESTIMATE MODE — the prospecting fabric's availability probe.
+# Same module, two callers, no fourth copy (spec `availability_probe`,
+# ratified build order addendum 163, stage 3). Added 2026-09-02.
+# ---------------------------------------------------------------------------
+
+@dataclass(frozen=True)
+class AvailabilityEstimate:
+    """What the fabric learns about a patch candidate WITHOUT ingesting it:
+    the same checks the hard gate runs (minus regime cells, which need a
+    fitted regime map the probe deliberately does not have), plus the
+    whole-series trade estimate and the fetch cost the caller supplies.
+    The hard gate still runs unchanged when the creation loop ingests —
+    this estimate never substitutes for it, and says so on every result."""
+
+    instrument: str
+    would_be_ready: bool
+    bars_available: int
+    estimated_trades: float
+    fetch_cost: float
+    checks: tuple
+    caveat: str = ("ESTIMATE ONLY: the hard gate runs unchanged at "
+                   "ingestion; regime cells were not evaluated (no fitted "
+                   "map at probe time)")
+
+
+def estimate(*, instrument: str,
+             dated_closes: Mapping,
+             fields_present: Sequence[str],
+             bar_size: str,
+             provenance: str,
+             tradeable: Optional[bool],
+             family_trips_per_bar: float,
+             fetch_cost: float) -> AvailabilityEstimate:
+    """The probe: `evaluate` with no regime labels, wrapped read-only.
+    Trade count estimated as bars x family turnover per R-CL-22's in-force
+    wording ('the data gate ESTIMATES trades as bars x family turnover
+    because no rule is bound at that station')."""
+    verdict = evaluate(
+        instrument=instrument, dated_closes=dated_closes,
+        fields_present=fields_present, bar_size=bar_size,
+        provenance=provenance, tradeable=tradeable,
+        regime_labels={}, family_trips_per_bar=family_trips_per_bar,
+        minimum_trades_per_cell=1,
+        minimum_trades_provenance=(
+            "probe: cells not evaluated; the minimum is the hard gate's "
+            "question, asked at ingestion"))
+    n = len(dated_closes)
+    return AvailabilityEstimate(
+        instrument=instrument, would_be_ready=verdict.ready,
+        bars_available=n,
+        estimated_trades=round(n * family_trips_per_bar, 1),
+        fetch_cost=float(fetch_cost),
+        checks=verdict.checks)

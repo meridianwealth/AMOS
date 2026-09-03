@@ -346,3 +346,14 @@ that list.)*
 
 
 
+
+---
+
+*Dated addition, 2026-09-03 (append, not a table edit):* two pointers the
+2026-09-01..03 session paid for by their absence, added under this file's
+own rules (a pointer naming the question, not the answer's contents):
+
+| Question | Where the answer lives |
+|---|---|
+| **Which runner is CURRENT for each loop, and is it alive?** | the three standing loops — `scripts/loop_background.py` (creation), `scripts/loop_tester.py` (testing: intake → T0 → T1 → T2), `scripts/loop_fabric.py` (prospecting) — and their own progress ledgers under `data/loop_state/`, `data/tester/`, `data/prospecting/`. A file named like an old runner is not evidence about the current one; the NEWEST mtimes in those directories are. |
+| **Before claiming anything is MISSING or NOT RUNNING** | the same inventory rule that governs building: `tools/capability_inventory.py` with `--check`, then Glob across `adaptive_apex/`, `scripts/`, and the data dirs by newest mtime. This session asserted two absences that were presences (paper trading "not running"; the broker transport "not built" — ledger addendum 184, 190); an absence claim without the search on record is not ready to be said. |

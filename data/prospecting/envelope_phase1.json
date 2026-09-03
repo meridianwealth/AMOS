@@ -1,0 +1,16 @@
+{
+  "envelope_version": 1,
+  "phase": "fabric-phase-1",
+  "logged_on": "2026-09-02",
+  "logged_by": "Hussain (operator instructions 2026-09-02, recorded in envelope_draft_2026-09-01.md and MILESTONE_LEDGER.md addendum 166)",
+  "note": "Operative machine-readable form of envelope_draft_2026-09-01.md; the draft narrates, this binds. First-phase posture: measure everything, bind only the EODHD daily quota and pilot capital.",
+  "budgets": {
+    "tokens": {"ceiling": null, "unit": "tokens", "basis": "Hussain 2026-09-02: no ceiling this phase; metered from zero"},
+    "data_fetch_cost": {"ceiling": 100000.0, "unit": "eodhd_api_calls_per_day", "basis": "Hussain 2026-09-02: the EODHD plan's own daily quota adopted as the ceiling; Binance public unmetered at zero cost"},
+    "compute": {"ceiling": null, "unit": "unmetered_units", "basis": "Hussain 2026-09-02: no ceiling this phase; metered from zero"},
+    "test_budget_trials": {"ceiling": null, "unit": "kc4_registrations", "basis": "Hussain 2026-09-02: no ceiling this phase; metered (pool cadence measured ~12,573/7d)"},
+    "calendar_time": {"ceiling": 1.0, "unit": "phases", "basis": "Q1 ruling, addendum 163"},
+    "pilot_capital": {"ceiling": 1000.0, "unit": "GBP_across_ibkr_and_kraken", "basis": "Hussain 2026-09-02, reconciled against in-force R-CL-21: the register text conditions FUTURES on authority confirmation before real money; spot crypto and cash equities are not futures, so 1000 GBP binds for non-futures spend and any futures contract still requires contract-level authority confirmation", "futures_require_authority_confirmation": true},
+    "human_attention": {"ceiling": null, "unit": "hours", "basis": "Hussain 2026-09-02: no ceiling this phase; metered at decision time"}
+  }
+}

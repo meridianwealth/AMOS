@@ -89,9 +89,12 @@ class G4Record:
     #: such rather than read as diversification evidence.
     trivially_passed: bool
     line: str = "unruled"
-    #: Pairs whose tail estimate was shrunk toward full-sample — the
-    #: bias-toward-passing flag from tail_correlation, surfaced not buried.
-    shrunk_pairs: int = 0
+    #: Pairs recorded UNMEASURED (R-CL-25, in force from 2026-09-03:
+    #: thin tail or single shock type — the former shrink is removed).
+    #: Gate 4 CANNOT pass on an unmeasured pair: they are excluded from
+    #: the mean AND counted here, so the door's caller sees exactly what
+    #: the correlation rests on.
+    unmeasured_pairs: int = 0
     reason: str = ""
 
 
@@ -171,7 +174,7 @@ def g4_correlation_to_book(candidate_returns: dict, *,
 
     total_w = 0.0
     acc = 0.0
-    shrunk = 0
+    unmeasured = 0
     measured = 0
     for name, returns, weight in held_book:
         pairs = tail_correlations({"candidate": dict(candidate_returns),
@@ -179,21 +182,28 @@ def g4_correlation_to_book(candidate_returns: dict, *,
         if not pairs:
             continue
         (pair,) = pairs
+        if pair.unmeasured:
+            # R-CL-25: gate 4 cannot pass on this pair — never averaged
+            # in, never blended toward full-sample; counted and surfaced.
+            unmeasured += 1
+            continue
         acc += weight * pair.correlation
         total_w += weight
         measured += 1
-        if pair.shrunk_toward_full_sample:
-            shrunk += 1
     if measured == 0:
         return G4Record(
             correlation_to_book=None, book_size=len(held_book),
-            trivially_passed=False,
-            reason=("no member of the held book shared enough dated "
-                    "observations with the candidate to measure a tail "
-                    "correlation — unmeasured, which is not zero"))
+            trivially_passed=False, unmeasured_pairs=unmeasured,
+            reason=("no member of the held book yielded a MEASURED tail "
+                    "correlation (R-CL-25: thin tails are unmeasured, "
+                    "never shrunk) — unmeasured, which is not zero and "
+                    "on which gate 4 cannot pass"))
     return G4Record(
         correlation_to_book=acc / total_w, book_size=len(held_book),
-        trivially_passed=False, shrunk_pairs=shrunk)
+        trivially_passed=False, unmeasured_pairs=unmeasured,
+        reason=("" if unmeasured == 0 else
+                f"{unmeasured} pair(s) unmeasured (R-CL-25) — excluded "
+                "from the mean; gate 4 cannot pass on them"))
 
 
 def judge(*, g1: GateVerdict,

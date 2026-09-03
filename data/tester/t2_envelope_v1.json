@@ -1,0 +1,9 @@
+{
+  "envelope_version": "t2-envelope-v1",
+  "ruled_on": "2026-09-03",
+  "basis": "operator's resolved task 2 (MILESTONE_LEDGER addendum 183): pilot notional per strategy = max(venue minimum order, GBP 25); concurrent pilots <= floor(1000/25) = 40, chosen by the slot allocator in T2-gate order (measurement lane), netted per instrument (T-R9). Research-lane file: changing a value here is a boundary ruling, never a runner argument.",
+  "pilot_notional_gbp": 25.0,
+  "max_concurrent_pilots": 40,
+  "pilot_capital_ceiling_gbp": 1000.0,
+  "impact_label": "pilot shortfall is IMPACT-FREE (size too small to move the book); impact is measured at each T-R6 ramp step (25/50/100%), never assumed from the pilot"
+}

@@ -1,0 +1,88 @@
+{
+  "factor_set": "market + segment (two-factor rolling OLS)",
+  "gate": "crowding-v2 planted worlds",
+  "n_seeds": 60,
+  "passed": true,
+  "reference_sim_note": "/home/claude/crowdsim.py absent from this machine; bands reproduced from the ratified instruction's table",
+  "residual_method": "Lewellen-Nagel rolling 52-week OLS, strictly trailing",
+  "run_on": "2026-09-02",
+  "seed_base": 60021,
+  "windows": {
+    "beta": 52,
+    "comomentum": 52
+  },
+  "worlds": {
+    "A": {
+      "band": [
+        -0.06,
+        0.06
+      ],
+      "fixed_beta_mean": -0.0007,
+      "mean": -0.0007,
+      "no_benchmark_mean": -0.0026,
+      "ok": true,
+      "raw_v1_mean": 0.5996,
+      "sd": 0.021
+    },
+    "B": {
+      "band": [
+        0.11,
+        0.41
+      ],
+      "fixed_beta_mean": 0.2666,
+      "mean": 0.2677,
+      "no_benchmark_mean": 0.2655,
+      "ok": true,
+      "raw_v1_mean": 0.6422,
+      "sd": 0.0545
+    },
+    "C": {
+      "band": [
+        -0.06,
+        0.06
+      ],
+      "fixed_beta_mean": 0.0013,
+      "mean": 0.0012,
+      "no_benchmark_mean": -0.0015,
+      "ok": true,
+      "raw_v1_mean": -0.001,
+      "sd": 0.0182
+    },
+    "D": {
+      "band": [
+        0.11,
+        0.41
+      ],
+      "fixed_beta_mean": 0.2655,
+      "mean": 0.2659,
+      "no_benchmark_mean": 0.2651,
+      "ok": true,
+      "raw_v1_mean": 0.2651,
+      "sd": 0.0527
+    },
+    "E": {
+      "band": [
+        -0.06,
+        0.06
+      ],
+      "fixed_beta_mean": 0.066,
+      "mean": -0.0002,
+      "no_benchmark_mean": -0.0016,
+      "ok": true,
+      "raw_v1_mean": 0.7593,
+      "sd": 0.0176
+    },
+    "F": {
+      "band": [
+        -0.13,
+        0.11
+      ],
+      "fixed_beta_mean": 0.004,
+      "mean": 0.0053,
+      "no_benchmark_mean": 0.3603,
+      "ok": true,
+      "raw_v1_mean": 0.6825,
+      "sd": 0.0383
+    }
+  }
+}

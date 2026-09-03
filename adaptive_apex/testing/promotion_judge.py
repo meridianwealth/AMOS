@@ -219,3 +219,77 @@ def judge_promotion(*, stage: str,
                     if not precision.met else
                     "gate not fully met — stay, keep measuring"),
                    tuple(amber))
+
+
+# ------------------------------------------- T1 -> T2 gate (2026-09-03)
+# The operator's resolved task 1 (addendum 183): T-R3 as ruled, no new
+# rule. Four conditions, every one measured-cost or parity — T-R11
+# forbids any returns-based criterion, and none appears below.
+
+@dataclass(frozen=True)
+class T2GateResult:
+    passed: bool
+    conditions: Mapping
+    reason: str
+
+
+def t2_promotion_gate(*, parity_streak_unbroken: bool,
+                      paper_trade_count: int,
+                      expected_trade_range: Sequence,
+                      paper_shortfall_mean_bps: Optional[float],
+                      cost_dial_bps: float,
+                      pooled_shortfalls_bps: Sequence) -> T2GateResult:
+    """(a) T0 parity streak unbroken through T1; (b) paper trade count
+    within the spec's expected range; (c) paper shortfall mean inside
+    the F28 cost dial; (d) T-R3/T-R12 CI gate on the pooled family x
+    venue shortfalls. Pool BEFORE calling, per shortfall_ci_gate's own
+    contract. No returns anywhere (T-R11)."""
+    lo, hi = expected_trade_range
+    ci = shortfall_ci_gate(list(pooled_shortfalls_bps),
+                           cost_dial_bps=cost_dial_bps)
+    conditions = {
+        "a_parity_streak_unbroken": bool(parity_streak_unbroken),
+        "b_trade_count_in_range": bool(lo <= paper_trade_count <= hi),
+        "c_shortfall_mean_inside_dial": bool(
+            paper_shortfall_mean_bps is not None
+            and abs(paper_shortfall_mean_bps) <= cost_dial_bps),
+        "d_ci_gate": ci.met,
+    }
+    passed = all(conditions.values())
+    failing = [k for k, v in conditions.items() if not v]
+    return T2GateResult(
+        passed=passed, conditions=conditions,
+        reason=("T2 gate met on measured costs and parity alone (T-R3, "
+                "T-R11, T-R12)" if passed else
+                f"holding at T1: {', '.join(failing)}; {ci.reason}"))
+
+
+def exchange_rate_from_measurement(*, paper_shortfalls_bps: Sequence,
+                                   live_shortfalls_bps: Sequence,
+                                   cost_dial_bps: float,
+                                   family: str, venue: str,
+                                   measured_on: str) -> Mapping:
+    """T-R8 (resolved task 3, addendum 183): the measured paper/live
+    shortfall ratio replaces the provisional 0.5 exchange rate the FIRST
+    time T-R3 precision is met on a family x venue — both sides must
+    clear the CI gate, and the record carries its provenance."""
+    paper_ci = shortfall_ci_gate(list(paper_shortfalls_bps),
+                                 cost_dial_bps=cost_dial_bps)
+    live_ci = shortfall_ci_gate(list(live_shortfalls_bps),
+                                cost_dial_bps=cost_dial_bps)
+    if not (paper_ci.met and live_ci.met):
+        return {"replaced": False, "rate": 0.5,
+                "basis": ("provisional 0.5 stands (T-R8): paper CI "
+                          f"{paper_ci.reason}; live CI {live_ci.reason}")}
+    paper_mean = sum(paper_shortfalls_bps) / len(paper_shortfalls_bps)
+    live_mean = sum(live_shortfalls_bps) / len(live_shortfalls_bps)
+    if live_mean <= 0:
+        raise JudgeMisuse("a non-positive live shortfall mean cannot "
+                          "denominate an exchange rate")
+    rate = paper_mean / live_mean
+    return {"replaced": True, "rate": rate,
+            "family": family, "venue": venue, "measured_on": measured_on,
+            "basis": (f"measured paper/live = {paper_mean:.2f}/"
+                      f"{live_mean:.2f}bps at n={paper_ci.n}/{live_ci.n}, "
+                      "both sides clearing T-R3 precision; replaces the "
+                      "provisional 0.5 (T-R8), provenance this record")}

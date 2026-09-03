@@ -1,0 +1,6 @@
+{"cycle_on": "2026-09-03", "full_tick": false, "tick_rc": 1, "tick_tail": "py\"\u001b[0m, line \u001b[35m234\u001b[0m, in \u001b[35mappend\u001b[0m\n    raise FabricLedgerMisuse(\n    ...<2 lines>...\n    )\n\u001b[1;35madaptive_apex.prospecting.fabric_ledger.FabricLedgerMisuse\u001b[0m: \u001b[35m2026-09-03-sentinel-BTC-USD@kraken: already in the ledger. A correction is a new row with a new id, never a rewrite.\u001b[0m\n", "presence_records": 1814}
+{"cycle_on": "2026-09-03", "full_tick": false, "presence_records": 1814}
+{"cycle_on": "2026-09-03", "full_tick": false, "presence_records": 1814}
+{"cycle_on": "2026-09-03", "full_tick": false, "presence_records": 1814}
+{"cycle_on": "2026-09-03", "full_tick": false, "presence_records": 1814}
+{"cycle_on": "2026-09-03", "full_tick": false, "presence_records": 1814}

@@ -1,0 +1,217 @@
+{
+  "cell_count": 30,
+  "cut_version": "ebkt-v1",
+  "odds": {
+    "bollinger_squeeze|ebkt-000": {
+      "a": 1.0,
+      "b": 1.75,
+      "basis": "Beta(1.0,1.0) uniform prior + 1 presence record(s); k/(k+2)-weighted hit-count fold, grade E; bucket assignment caller-supplied per P-R33 (ratified 2026-09-02)",
+      "mean": 0.3636,
+      "n_records": 1
+    },
+    "bollinger_squeeze|ebkt-001": {
+      "a": 71.44350649350649,
+      "b": 51.885714285714286,
+      "basis": "Beta(1.0,1.0) uniform prior + 106 presence record(s); k/(k+2)-weighted hit-count fold, grade E; bucket assignment caller-supplied per P-R33 (ratified 2026-09-02)",
+      "mean": 0.5793,
+      "n_records": 106
+    },
+    "breakout|ebkt-000": {
+      "a": 1.0,
+      "b": 4.0,
+      "basis": "Beta(1.0,1.0) uniform prior + 1 presence record(s); k/(k+2)-weighted hit-count fold, grade E; bucket assignment caller-supplied per P-R33 (ratified 2026-09-02)",
+      "mean": 0.2,
+      "n_records": 1
+    },
+    "breakout|ebkt-001": {
+      "a": 186.03593073593075,
+      "b": 111.00714285714284,
+      "basis": "Beta(1.0,1.0) uniform prior + 119 presence record(s); k/(k+2)-weighted hit-count fold, grade E; bucket assignment caller-supplied per P-R33 (ratified 2026-09-02)",
+      "mean": 0.6263,
+      "n_records": 119
+    },
+    "dead_cat|ebkt-000": {
+      "a": 1.0,
+      "b": 1.75,
+      "basis": "Beta(1.0,1.0) uniform prior + 1 presence record(s); k/(k+2)-weighted hit-count fold, grade E; bucket assignment caller-supplied per P-R33 (ratified 2026-09-02)",
+      "mean": 0.3636,
+      "n_records": 1
+    },
+    "dead_cat|ebkt-001": {
+      "a": 74.85288600288601,
+      "b": 19.36428571428571,
+      "basis": "Beta(1.0,1.0) uniform prior + 93 presence record(s); k/(k+2)-weighted hit-count fold, grade E; bucket assignment caller-supplied per P-R33 (ratified 2026-09-02)",
+      "mean": 0.7945,
+      "n_records": 93
+    },
+    "divergence|ebkt-000": {
+      "a": 1.0,
+      "b": 2.5,
+      "basis": "Beta(1.0,1.0) uniform prior + 1 presence record(s); k/(k+2)-weighted hit-count fold, grade E; bucket assignment caller-supplied per P-R33 (ratified 2026-09-02)",
+      "mean": 0.2857,
+      "n_records": 1
+    },
+    "divergence|ebkt-001": {
+      "a": 83.32301587301589,
+      "b": 44.00230880230881,
+      "basis": "Beta(1.0,1.0) uniform prior + 119 presence record(s); k/(k+2)-weighted hit-count fold, grade E; bucket assignment caller-supplied per P-R33 (ratified 2026-09-02)",
+      "mean": 0.6544,
+      "n_records": 119
+    },
+    "faber_sma|ebkt-000": {
+      "a": 1.0,
+      "b": 4.0,
+      "basis": "Beta(1.0,1.0) uniform prior + 1 presence record(s); k/(k+2)-weighted hit-count fold, grade E; bucket assignment caller-supplied per P-R33 (ratified 2026-09-02)",
+      "mean": 0.2,
+      "n_records": 1
+    },
+    "faber_sma|ebkt-001": {
+      "a": 186.3692640692641,
+      "b": 123.5,
+      "basis": "Beta(1.0,1.0) uniform prior + 117 presence record(s); k/(k+2)-weighted hit-count fold, grade E; bucket assignment caller-supplied per P-R33 (ratified 2026-09-02)",
+      "mean": 0.6014,
+      "n_records": 117
+    },
+    "hull_ma|ebkt-000": {
+      "a": 1.0,
+      "b": 2.5,
+      "basis": "Beta(1.0,1.0) uniform prior + 1 presence record(s); k/(k+2)-weighted hit-count fold, grade E; bucket assignment caller-supplied per P-R33 (ratified 2026-09-02)",
+      "mean": 0.2857,
+      "n_records": 1
+    },
+    "hull_ma|ebkt-001": {
+      "a": 61.02770562770564,
+      "b": 57.55396825396826,
+      "basis": "Beta(1.0,1.0) uniform prior + 120 presence record(s); k/(k+2)-weighted hit-count fold, grade E; bucket assignment caller-supplied per P-R33 (ratified 2026-09-02)",
+      "mean": 0.5146,
+      "n_records": 120
+    },
+    "log_corridor|ebkt-001": {
+      "a": 10.909523809523808,
+      "b": 6.128571428571429,
+      "basis": "Beta(1.0,1.0) uniform prior + 10 presence record(s); k/(k+2)-weighted hit-count fold, grade E; bucket assignment caller-supplied per P-R33 (ratified 2026-09-02)",
+      "mean": 0.6403,
+      "n_records": 10
+    },
+    "ma_crossover|ebkt-001": {
+      "a": 77.18225108225108,
+      "b": 48.05952380952382,
+      "basis": "Beta(1.0,1.0) uniform prior + 82 presence record(s); k/(k+2)-weighted hit-count fold, grade E; bucket assignment caller-supplied per P-R33 (ratified 2026-09-02)",
+      "mean": 0.6163,
+      "n_records": 82
+    },
+    "macd|ebkt-000": {
+      "a": 1.0,
+      "b": 2.5,
+      "basis": "Beta(1.0,1.0) uniform prior + 1 presence record(s); k/(k+2)-weighted hit-count fold, grade E; bucket assignment caller-supplied per P-R33 (ratified 2026-09-02)",
+      "mean": 0.2857,
+      "n_records": 1
+    },
+    "macd|ebkt-001": {
+      "a": 64.728354978355,
+      "b": 59.582539682539675,
+      "basis": "Beta(1.0,1.0) uniform prior + 120 presence record(s); k/(k+2)-weighted hit-count fold, grade E; bucket assignment caller-supplied per P-R33 (ratified 2026-09-02)",
+      "mean": 0.5207,
+      "n_records": 120
+    },
+    "martingale_dca|ebkt-000": {
+      "a": 1.0,
+      "b": 2.5,
+      "basis": "Beta(1.0,1.0) uniform prior + 1 presence record(s); k/(k+2)-weighted hit-count fold, grade E; bucket assignment caller-supplied per P-R33 (ratified 2026-09-02)",
+      "mean": 0.2857,
+      "n_records": 1
+    },
+    "martingale_dca|ebkt-001": {
+      "a": 75.59523809523812,
+      "b": 45.352308802308805,
+      "basis": "Beta(1.0,1.0) uniform prior + 120 presence record(s); k/(k+2)-weighted hit-count fold, grade E; bucket assignment caller-supplied per P-R33 (ratified 2026-09-02)",
+      "mean": 0.625,
+      "n_records": 120
+    },
+    "seasonality|ebkt-000": {
+      "a": 1.0,
+      "b": 3.25,
+      "basis": "Beta(1.0,1.0) uniform prior + 1 presence record(s); k/(k+2)-weighted hit-count fold, grade E; bucket assignment caller-supplied per P-R33 (ratified 2026-09-02)",
+      "mean": 0.2353,
+      "n_records": 1
+    },
+    "seasonality|ebkt-001": {
+      "a": 163.95526695526692,
+      "b": 100.44285714285712,
+      "basis": "Beta(1.0,1.0) uniform prior + 120 presence record(s); k/(k+2)-weighted hit-count fold, grade E; bucket assignment caller-supplied per P-R33 (ratified 2026-09-02)",
+      "mean": 0.6201,
+      "n_records": 120
+    },
+    "short_term_reversal|ebkt-000": {
+      "a": 1.0,
+      "b": 4.0,
+      "basis": "Beta(1.0,1.0) uniform prior + 1 presence record(s); k/(k+2)-weighted hit-count fold, grade E; bucket assignment caller-supplied per P-R33 (ratified 2026-09-02)",
+      "mean": 0.2,
+      "n_records": 1
+    },
+    "short_term_reversal|ebkt-001": {
+      "a": 117.21428571428572,
+      "b": 94.33730158730158,
+      "basis": "Beta(1.0,1.0) uniform prior + 91 presence record(s); k/(k+2)-weighted hit-count fold, grade E; bucket assignment caller-supplied per P-R33 (ratified 2026-09-02)",
+      "mean": 0.5541,
+      "n_records": 91
+    },
+    "stoch_rsi|ebkt-000": {
+      "a": 1.0,
+      "b": 2.5,
+      "basis": "Beta(1.0,1.0) uniform prior + 1 presence record(s); k/(k+2)-weighted hit-count fold, grade E; bucket assignment caller-supplied per P-R33 (ratified 2026-09-02)",
+      "mean": 0.2857,
+      "n_records": 1
+    },
+    "stoch_rsi|ebkt-001": {
+      "a": 77.22380952380955,
+      "b": 53.75707070707073,
+      "basis": "Beta(1.0,1.0) uniform prior + 120 presence record(s); k/(k+2)-weighted hit-count fold, grade E; bucket assignment caller-supplied per P-R33 (ratified 2026-09-02)",
+      "mean": 0.5896,
+      "n_records": 120
+    },
+    "trend|ebkt-000": {
+      "a": 4.0,
+      "b": 1.0,
+      "basis": "Beta(1.0,1.0) uniform prior + 1 presence record(s); k/(k+2)-weighted hit-count fold, grade E; bucket assignment caller-supplied per P-R33 (ratified 2026-09-02)",
+      "mean": 0.8,
+      "n_records": 1
+    },
+    "trend|ebkt-001": {
+      "a": 186.6830447330447,
+      "b": 97.87857142857142,
+      "basis": "Beta(1.0,1.0) uniform prior + 112 presence record(s); k/(k+2)-weighted hit-count fold, grade E; bucket assignment caller-supplied per P-R33 (ratified 2026-09-02)",
+      "mean": 0.656,
+      "n_records": 112
+    },
+    "value|ebkt-000": {
+      "a": 1.0,
+      "b": 3.25,
+      "basis": "Beta(1.0,1.0) uniform prior + 1 presence record(s); k/(k+2)-weighted hit-count fold, grade E; bucket assignment caller-supplied per P-R33 (ratified 2026-09-02)",
+      "mean": 0.2353,
+      "n_records": 1
+    },
+    "value|ebkt-001": {
+      "a": 148.29999999999998,
+      "b": 114.26002886002884,
+      "basis": "Beta(1.0,1.0) uniform prior + 113 presence record(s); k/(k+2)-weighted hit-count fold, grade E; bucket assignment caller-supplied per P-R33 (ratified 2026-09-02)",
+      "mean": 0.5648,
+      "n_records": 113
+    },
+    "vcp|ebkt-000": {
+      "a": 1.0,
+      "b": 1.75,
+      "basis": "Beta(1.0,1.0) uniform prior + 1 presence record(s); k/(k+2)-weighted hit-count fold, grade E; bucket assignment caller-supplied per P-R33 (ratified 2026-09-02)",
+      "mean": 0.3636,
+      "n_records": 1
+    },
+    "vcp|ebkt-001": {
+      "a": 62.501370851370865,
+      "b": 50.61904761904763,
+      "basis": "Beta(1.0,1.0) uniform prior + 114 presence record(s); k/(k+2)-weighted hit-count fold, grade E; bucket assignment caller-supplied per P-R33 (ratified 2026-09-02)",
+      "mean": 0.5525,
+      "n_records": 114
+    }
+  },
+  "store_version": 1
+}

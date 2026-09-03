@@ -1,0 +1,36 @@
+{
+  "probe": "GBP10-roundtrip",
+  "as_of": "2026-09-03",
+  "authorisation": "operator, this session ('its approved by me. trade with 10GBP'); standing probe authorization 2026-08-07 (GBP100 bound) covers the shape",
+  "venue": "kraken",
+  "pair": "XBTGBP",
+  "buy": {
+    "txid": "ODSGS7-NNLXL-GVC6W7",
+    "qty": 0.00016725,
+    "price": 59789.4,
+    "cost_gbp": 9.99979,
+    "fee_gbp": 0.08
+  },
+  "sell": {
+    "txid": "OFKB3I-P4OQX-7N2X4S",
+    "qty": 0.00016725,
+    "price": 59842.6,
+    "cost_gbp": 10.00869,
+    "fee_gbp": 0.08007
+  },
+  "balance_path_gbp": [
+    48.9574,
+    38.8776,
+    48.8062
+  ],
+  "flat_after": true,
+  "measured": {
+    "explicit_fees_bps": 160.1,
+    "buy_slippage_vs_ask_bps": -0.02,
+    "price_drift_between_legs_bps": 8.9,
+    "net_round_trip_cost_bps": 151.2,
+    "model_round_trip_bps": 160.0
+  },
+  "verdict": "the registry's 80bps/side taker model is measured LIVE at 160.1bps round trip (delta 0.1bps); implicit cost ~0 at this size (fill at the quoted ask, 0.5bps book); net -151bps only because drift between legs ran +8.9bps in our favour. IMPACT-FREE label confirmed at GBP10.",
+  "defect_found_and_fixed": "adapter get_order_status raised on the empty QueryOrders a just-filled market order returns; ClosedOrders fallback added \u2014 found live, the probe's whole purpose"
+}

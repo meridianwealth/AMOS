@@ -156,7 +156,11 @@ def write_judge_records(sheet, records: Sequence[Mapping], *,
         sheet.cell(row, 28, r.get("g3_threshold", "unruled"))
         sheet.cell(row, 29, r.get("g3_verdict", "recorded"))
         sheet.cell(row, 30, r.get("g4_correlation_to_book"))
-        sheet.cell(row, 31, r.get("g4_shrunk_pairs"))
+        # R-CL-25 (2026-09-03): the shrink is removed; the cell now
+        # carries the unmeasured-pair count, reading the old key only on
+        # historical rows written before the change.
+        sheet.cell(row, 31, r.get("g4_unmeasured_pairs",
+                                  r.get("g4_shrunk_pairs")))
         sheet.cell(row, 32, r.get("g4_line", "unruled"))
         sheet.cell(row, 33, r.get("g4_verdict", "recorded"))
         sheet.cell(row, 34, r.get("g5_fade_rate"))

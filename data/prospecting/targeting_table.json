@@ -1,0 +1,761 @@
+{
+  "cutover_ref": null,
+  "generated_on": "2026-09-03",
+  "ledger_ref": "C:\\dev\\AdaptiveApex\\Adaptive_Apex_OneClick_Prod\\data\\prospecting\\fabric_ledger.jsonl",
+  "mode": "shadow",
+  "row_count": 25,
+  "rows": [
+    {
+      "asset_class": "equity",
+      "bucket_id": "ebkt-001",
+      "bucket_weight": 0.7142857142857143,
+      "index_value": 0.029900364835260443,
+      "instrument": "ISRG.US",
+      "patch_id": "equity/US/health",
+      "pin_reason": null,
+      "pinned": false,
+      "rank_basis": "L0 sentinel v1 rank 1/25: daily vol 0.02990 over 6594 bars; allocator focus order across patches (attention index v1, grade E), vol tie-break within a patch",
+      "recorded_on": "2026-09-03",
+      "screen_ref": "approved:equity_screen v1: DJIM member (2026-09-01)",
+      "screen_status": "approved",
+      "stamps": {
+        "liquidity_tier": "tier1",
+        "movement": 0.011504,
+        "movement_basis": "median |log return| share; ATR upgrade when OHLC threads to the sentinel (gap named)",
+        "spread_tier": "unmeasured (no quote data at L0, declared)",
+        "stamped_on": "2026-09-03",
+        "timeframe_labels": {
+          "1d": {
+            "basis": "median range 0.0115 >= 1.0x toll 0.0011",
+            "label": "SUITABLE"
+          }
+        },
+        "use": "P-R38: priors and routing hints for the spawner (R-CL-30); NEVER gates; the judge has no access",
+        "vol_regime_label": "mid"
+      },
+      "venue": "ibkr"
+    },
+    {
+      "asset_class": "equity",
+      "bucket_id": "ebkt-001",
+      "bucket_weight": 0.75,
+      "index_value": 0.01814437306752407,
+      "instrument": "TMO.US",
+      "patch_id": "equity/US/health",
+      "pin_reason": null,
+      "pinned": false,
+      "rank_basis": "L0 sentinel v1 rank 2/25: daily vol 0.01814 over 9234 bars; allocator focus order across patches (attention index v1, grade E), vol tie-break within a patch",
+      "recorded_on": "2026-09-03",
+      "screen_ref": "approved:equity_screen v1: DJIM member (2026-09-01)",
+      "screen_status": "approved",
+      "stamps": {
+        "liquidity_tier": "tier3",
+        "movement": 0.008993,
+        "movement_basis": "median |log return| share; ATR upgrade when OHLC threads to the sentinel (gap named)",
+        "spread_tier": "unmeasured (no quote data at L0, declared)",
+        "stamped_on": "2026-09-03",
+        "timeframe_labels": {
+          "1d": {
+            "basis": "median range 0.0090 >= 1.0x toll 0.0011",
+            "label": "SUITABLE"
+          }
+        },
+        "use": "P-R38: priors and routing hints for the spawner (R-CL-30); NEVER gates; the judge has no access",
+        "vol_regime_label": "low"
+      },
+      "venue": "ibkr"
+    },
+    {
+      "asset_class": "equity",
+      "bucket_id": "ebkt-001",
+      "bucket_weight": 0.7142857142857143,
+      "index_value": 0.018040886642039605,
+      "instrument": "LLY.US",
+      "patch_id": "equity/US/health",
+      "pin_reason": null,
+      "pinned": false,
+      "rank_basis": "L0 sentinel v1 rank 3/25: daily vol 0.01804 over 9234 bars; allocator focus order across patches (attention index v1, grade E), vol tie-break within a patch",
+      "recorded_on": "2026-09-03",
+      "screen_ref": "approved:equity_screen v1: DJIM member (2026-09-01)",
+      "screen_status": "approved",
+      "stamps": {
+        "liquidity_tier": "tier2",
+        "movement": 0.008827,
+        "movement_basis": "median |log return| share; ATR upgrade when OHLC threads to the sentinel (gap named)",
+        "spread_tier": "unmeasured (no quote data at L0, declared)",
+        "stamped_on": "2026-09-03",
+        "timeframe_labels": {
+          "1d": {
+            "basis": "median range 0.0088 >= 1.0x toll 0.0011",
+            "label": "SUITABLE"
+          }
+        },
+        "use": "P-R38: priors and routing hints for the spawner (R-CL-30); NEVER gates; the judge has no access",
+        "vol_regime_label": "low"
+      },
+      "venue": "ibkr"
+    },
+    {
+      "asset_class": "equity",
+      "bucket_id": "ebkt-001",
+      "bucket_weight": 0.7142857142857143,
+      "index_value": 0.01676116878633363,
+      "instrument": "MRK.US",
+      "patch_id": "equity/US/health",
+      "pin_reason": null,
+      "pinned": false,
+      "rank_basis": "L0 sentinel v1 rank 4/25: daily vol 0.01676 over 9234 bars; allocator focus order across patches (attention index v1, grade E), vol tie-break within a patch",
+      "recorded_on": "2026-09-03",
+      "screen_ref": "approved:equity_screen v1: DJIM member (2026-09-01)",
+      "screen_status": "approved",
+      "stamps": {
+        "liquidity_tier": "tier2",
+        "movement": 0.008392,
+        "movement_basis": "median |log return| share; ATR upgrade when OHLC threads to the sentinel (gap named)",
+        "spread_tier": "unmeasured (no quote data at L0, declared)",
+        "stamped_on": "2026-09-03",
+        "timeframe_labels": {
+          "1d": {
+            "basis": "median range 0.0084 >= 1.0x toll 0.0011",
+            "label": "SUITABLE"
+          }
+        },
+        "use": "P-R38: priors and routing hints for the spawner (R-CL-30); NEVER gates; the judge has no access",
+        "vol_regime_label": "low"
+      },
+      "venue": "ibkr"
+    },
+    {
+      "asset_class": "equity",
+      "bucket_id": "ebkt-001",
+      "bucket_weight": 0.7142857142857143,
+      "index_value": 0.016729106152011636,
+      "instrument": "ABBV.US",
+      "patch_id": "equity/US/health",
+      "pin_reason": null,
+      "pinned": false,
+      "rank_basis": "L0 sentinel v1 rank 5/25: daily vol 0.01673 over 3452 bars; allocator focus order across patches (attention index v1, grade E), vol tie-break within a patch",
+      "recorded_on": "2026-09-03",
+      "screen_ref": "approved:equity_screen v1: DJIM member (2026-09-01)",
+      "screen_status": "approved",
+      "stamps": {
+        "liquidity_tier": "tier1",
+        "movement": 0.008223,
+        "movement_basis": "median |log return| share; ATR upgrade when OHLC threads to the sentinel (gap named)",
+        "spread_tier": "unmeasured (no quote data at L0, declared)",
+        "stamped_on": "2026-09-03",
+        "timeframe_labels": {
+          "1d": {
+            "basis": "median range 0.0082 >= 1.0x toll 0.0011",
+            "label": "SUITABLE"
+          }
+        },
+        "use": "P-R38: priors and routing hints for the spawner (R-CL-30); NEVER gates; the judge has no access",
+        "vol_regime_label": "low"
+      },
+      "venue": "ibkr"
+    },
+    {
+      "asset_class": "equity",
+      "bucket_id": "ebkt-001",
+      "bucket_weight": 0.7142857142857143,
+      "index_value": 0.013195887224037589,
+      "instrument": "JNJ.US",
+      "patch_id": "equity/US/health",
+      "pin_reason": null,
+      "pinned": false,
+      "rank_basis": "L0 sentinel v1 rank 6/25: daily vol 0.01320 over 9234 bars; allocator focus order across patches (attention index v1, grade E), vol tie-break within a patch",
+      "recorded_on": "2026-09-03",
+      "screen_ref": "approved:equity_screen v1: DJIM member (2026-09-01)",
+      "screen_status": "approved",
+      "stamps": {
+        "liquidity_tier": "tier1",
+        "movement": 0.006574,
+        "movement_basis": "median |log return| share; ATR upgrade when OHLC threads to the sentinel (gap named)",
+        "spread_tier": "unmeasured (no quote data at L0, declared)",
+        "stamped_on": "2026-09-03",
+        "timeframe_labels": {
+          "1d": {
+            "basis": "median range 0.0066 >= 1.0x toll 0.0011",
+            "label": "SUITABLE"
+          }
+        },
+        "use": "P-R38: priors and routing hints for the spawner (R-CL-30); NEVER gates; the judge has no access",
+        "vol_regime_label": "low"
+      },
+      "venue": "ibkr"
+    },
+    {
+      "asset_class": "equity",
+      "bucket_id": "ebkt-001",
+      "bucket_weight": 0.75,
+      "index_value": 0.03860274774231234,
+      "instrument": "AMD.US",
+      "patch_id": "equity/US/semis",
+      "pin_reason": null,
+      "pinned": false,
+      "rank_basis": "L0 sentinel v1 rank 7/25: daily vol 0.03860 over 9234 bars; allocator focus order across patches (attention index v1, grade E), vol tie-break within a patch",
+      "recorded_on": "2026-09-03",
+      "screen_ref": "approved:equity_screen v1: DJIM member (2026-09-01)",
+      "screen_status": "approved",
+      "stamps": {
+        "liquidity_tier": "tier3",
+        "movement": 0.019125,
+        "movement_basis": "median |log return| share; ATR upgrade when OHLC threads to the sentinel (gap named)",
+        "spread_tier": "unmeasured (no quote data at L0, declared)",
+        "stamped_on": "2026-09-03",
+        "timeframe_labels": {
+          "1d": {
+            "basis": "median range 0.0191 >= 1.0x toll 0.0011",
+            "label": "SUITABLE"
+          }
+        },
+        "use": "P-R38: priors and routing hints for the spawner (R-CL-30); NEVER gates; the judge has no access",
+        "vol_regime_label": "mid"
+      },
+      "venue": "ibkr"
+    },
+    {
+      "asset_class": "equity",
+      "bucket_id": "ebkt-001",
+      "bucket_weight": 0.75,
+      "index_value": 0.03715126558408169,
+      "instrument": "NVDA.US",
+      "patch_id": "equity/US/semis",
+      "pin_reason": null,
+      "pinned": false,
+      "rank_basis": "L0 sentinel v1 rank 8/25: daily vol 0.03715 over 6945 bars; allocator focus order across patches (attention index v1, grade E), vol tie-break within a patch",
+      "recorded_on": "2026-09-03",
+      "screen_ref": "approved:equity_screen v1: DJIM/S&P Shariah member (2026-09-01)",
+      "screen_status": "approved",
+      "stamps": {
+        "liquidity_tier": "tier1",
+        "movement": 0.017146,
+        "movement_basis": "median |log return| share; ATR upgrade when OHLC threads to the sentinel (gap named)",
+        "spread_tier": "unmeasured (no quote data at L0, declared)",
+        "stamped_on": "2026-09-03",
+        "timeframe_labels": {
+          "1d": {
+            "basis": "median range 0.0171 >= 1.0x toll 0.0011",
+            "label": "SUITABLE"
+          }
+        },
+        "use": "P-R38: priors and routing hints for the spawner (R-CL-30); NEVER gates; the judge has no access",
+        "vol_regime_label": "mid"
+      },
+      "venue": "ibkr"
+    },
+    {
+      "asset_class": "equity",
+      "bucket_id": "ebkt-001",
+      "bucket_weight": 0.75,
+      "index_value": 0.03021344082694704,
+      "instrument": "QCOM.US",
+      "patch_id": "equity/US/semis",
+      "pin_reason": null,
+      "pinned": false,
+      "rank_basis": "L0 sentinel v1 rank 9/25: daily vol 0.03021 over 8740 bars; allocator focus order across patches (attention index v1, grade E), vol tie-break within a patch",
+      "recorded_on": "2026-09-03",
+      "screen_ref": "approved:equity_screen v1: DJIM member (2026-09-01)",
+      "screen_status": "approved",
+      "stamps": {
+        "liquidity_tier": "tier2",
+        "movement": 0.013478,
+        "movement_basis": "median |log return| share; ATR upgrade when OHLC threads to the sentinel (gap named)",
+        "spread_tier": "unmeasured (no quote data at L0, declared)",
+        "stamped_on": "2026-09-03",
+        "timeframe_labels": {
+          "1d": {
+            "basis": "median range 0.0135 >= 1.0x toll 0.0011",
+            "label": "SUITABLE"
+          }
+        },
+        "use": "P-R38: priors and routing hints for the spawner (R-CL-30); NEVER gates; the judge has no access",
+        "vol_regime_label": "mid"
+      },
+      "venue": "ibkr"
+    },
+    {
+      "asset_class": "equity",
+      "bucket_id": "ebkt-001",
+      "bucket_weight": 0.7142857142857143,
+      "index_value": 0.03015415740111632,
+      "instrument": "AMAT.US",
+      "patch_id": "equity/US/semis",
+      "pin_reason": null,
+      "pinned": false,
+      "rank_basis": "L0 sentinel v1 rank 10/25: daily vol 0.03015 over 9234 bars; allocator focus order across patches (attention index v1, grade E), vol tie-break within a patch",
+      "recorded_on": "2026-09-03",
+      "screen_ref": "approved:equity_screen v1: DJIM member (2026-09-01)",
+      "screen_status": "approved",
+      "stamps": {
+        "liquidity_tier": "tier2",
+        "movement": 0.015613,
+        "movement_basis": "median |log return| share; ATR upgrade when OHLC threads to the sentinel (gap named)",
+        "spread_tier": "unmeasured (no quote data at L0, declared)",
+        "stamped_on": "2026-09-03",
+        "timeframe_labels": {
+          "1d": {
+            "basis": "median range 0.0156 >= 1.0x toll 0.0011",
+            "label": "SUITABLE"
+          }
+        },
+        "use": "P-R38: priors and routing hints for the spawner (R-CL-30); NEVER gates; the judge has no access",
+        "vol_regime_label": "mid"
+      },
+      "venue": "ibkr"
+    },
+    {
+      "asset_class": "equity",
+      "bucket_id": "ebkt-001",
+      "bucket_weight": 0.75,
+      "index_value": 0.02495079675844597,
+      "instrument": "TXN.US",
+      "patch_id": "equity/US/semis",
+      "pin_reason": null,
+      "pinned": false,
+      "rank_basis": "L0 sentinel v1 rank 11/25: daily vol 0.02495 over 9234 bars; allocator focus order across patches (attention index v1, grade E), vol tie-break within a patch",
+      "recorded_on": "2026-09-03",
+      "screen_ref": "approved:equity_screen v1: DJIM member (2026-09-01)",
+      "screen_status": "approved",
+      "stamps": {
+        "liquidity_tier": "tier2",
+        "movement": 0.012518,
+        "movement_basis": "median |log return| share; ATR upgrade when OHLC threads to the sentinel (gap named)",
+        "spread_tier": "unmeasured (no quote data at L0, declared)",
+        "stamped_on": "2026-09-03",
+        "timeframe_labels": {
+          "1d": {
+            "basis": "median range 0.0125 >= 1.0x toll 0.0011",
+            "label": "SUITABLE"
+          }
+        },
+        "use": "P-R38: priors and routing hints for the spawner (R-CL-30); NEVER gates; the judge has no access",
+        "vol_regime_label": "mid"
+      },
+      "venue": "ibkr"
+    },
+    {
+      "asset_class": "equity",
+      "bucket_id": "ebkt-001",
+      "bucket_weight": 0.75,
+      "index_value": 0.02403536661007825,
+      "instrument": "AVGO.US",
+      "patch_id": "equity/US/semis",
+      "pin_reason": null,
+      "pinned": false,
+      "rank_basis": "L0 sentinel v1 rank 12/25: daily vol 0.02404 over 4294 bars; allocator focus order across patches (attention index v1, grade E), vol tie-break within a patch",
+      "recorded_on": "2026-09-03",
+      "screen_ref": "approved:equity_screen v1: S&P 500 Shariah member (2026-09-01)",
+      "screen_status": "approved",
+      "stamps": {
+        "liquidity_tier": "tier1",
+        "movement": 0.012188,
+        "movement_basis": "median |log return| share; ATR upgrade when OHLC threads to the sentinel (gap named)",
+        "spread_tier": "unmeasured (no quote data at L0, declared)",
+        "stamped_on": "2026-09-03",
+        "timeframe_labels": {
+          "1d": {
+            "basis": "median range 0.0122 >= 1.0x toll 0.0011",
+            "label": "SUITABLE"
+          }
+        },
+        "use": "P-R38: priors and routing hints for the spawner (R-CL-30); NEVER gates; the judge has no access",
+        "vol_regime_label": "mid"
+      },
+      "venue": "ibkr"
+    },
+    {
+      "asset_class": "equity",
+      "bucket_id": "ebkt-001",
+      "bucket_weight": 0.6666666666666666,
+      "index_value": 0.0194253809896224,
+      "instrument": "COST.US",
+      "patch_id": "equity/US/staples",
+      "pin_reason": null,
+      "pinned": false,
+      "rank_basis": "L0 sentinel v1 rank 13/25: daily vol 0.01943 over 9234 bars; allocator focus order across patches (attention index v1, grade E), vol tie-break within a patch",
+      "recorded_on": "2026-09-03",
+      "screen_ref": "approved:equity_screen v1: S&P 500 Shariah member (2026-09-01)",
+      "screen_status": "approved",
+      "stamps": {
+        "liquidity_tier": "tier2",
+        "movement": 0.009168,
+        "movement_basis": "median |log return| share; ATR upgrade when OHLC threads to the sentinel (gap named)",
+        "spread_tier": "unmeasured (no quote data at L0, declared)",
+        "stamped_on": "2026-09-03",
+        "timeframe_labels": {
+          "1d": {
+            "basis": "median range 0.0092 >= 1.0x toll 0.0011",
+            "label": "SUITABLE"
+          }
+        },
+        "use": "P-R38: priors and routing hints for the spawner (R-CL-30); NEVER gates; the judge has no access",
+        "vol_regime_label": "low"
+      },
+      "venue": "ibkr"
+    },
+    {
+      "asset_class": "equity",
+      "bucket_id": "ebkt-001",
+      "bucket_weight": 0.6666666666666666,
+      "index_value": 0.01435303310877435,
+      "instrument": "PEP.US",
+      "patch_id": "equity/US/staples",
+      "pin_reason": null,
+      "pinned": false,
+      "rank_basis": "L0 sentinel v1 rank 14/25: daily vol 0.01435 over 9234 bars; allocator focus order across patches (attention index v1, grade E), vol tie-break within a patch",
+      "recorded_on": "2026-09-03",
+      "screen_ref": "approved:equity_screen v1: DJIM member (2026-09-01)",
+      "screen_status": "approved",
+      "stamps": {
+        "liquidity_tier": "tier2",
+        "movement": 0.006969,
+        "movement_basis": "median |log return| share; ATR upgrade when OHLC threads to the sentinel (gap named)",
+        "spread_tier": "unmeasured (no quote data at L0, declared)",
+        "stamped_on": "2026-09-03",
+        "timeframe_labels": {
+          "1d": {
+            "basis": "median range 0.0070 >= 1.0x toll 0.0011",
+            "label": "SUITABLE"
+          }
+        },
+        "use": "P-R38: priors and routing hints for the spawner (R-CL-30); NEVER gates; the judge has no access",
+        "vol_regime_label": "low"
+      },
+      "venue": "ibkr"
+    },
+    {
+      "asset_class": "equity",
+      "bucket_id": "ebkt-001",
+      "bucket_weight": 0.6666666666666666,
+      "index_value": 0.014222355064655906,
+      "instrument": "CL.US",
+      "patch_id": "equity/US/staples",
+      "pin_reason": null,
+      "pinned": false,
+      "rank_basis": "L0 sentinel v1 rank 15/25: daily vol 0.01422 over 9234 bars; allocator focus order across patches (attention index v1, grade E), vol tie-break within a patch",
+      "recorded_on": "2026-09-03",
+      "screen_ref": "approved:equity_screen v1: DJIM member (2026-09-01)",
+      "screen_status": "approved",
+      "stamps": {
+        "liquidity_tier": "tier2",
+        "movement": 0.007072,
+        "movement_basis": "median |log return| share; ATR upgrade when OHLC threads to the sentinel (gap named)",
+        "spread_tier": "unmeasured (no quote data at L0, declared)",
+        "stamped_on": "2026-09-03",
+        "timeframe_labels": {
+          "1d": {
+            "basis": "median range 0.0071 >= 1.0x toll 0.0011",
+            "label": "SUITABLE"
+          }
+        },
+        "use": "P-R38: priors and routing hints for the spawner (R-CL-30); NEVER gates; the judge has no access",
+        "vol_regime_label": "low"
+      },
+      "venue": "ibkr"
+    },
+    {
+      "asset_class": "equity",
+      "bucket_id": "ebkt-001",
+      "bucket_weight": 0.75,
+      "index_value": 0.013821152660329992,
+      "instrument": "PG.US",
+      "patch_id": "equity/US/staples",
+      "pin_reason": null,
+      "pinned": false,
+      "rank_basis": "L0 sentinel v1 rank 16/25: daily vol 0.01382 over 9234 bars; allocator focus order across patches (attention index v1, grade E), vol tie-break within a patch",
+      "recorded_on": "2026-09-03",
+      "screen_ref": "approved:equity_screen v1: DJIM member (2026-09-01)",
+      "screen_status": "approved",
+      "stamps": {
+        "liquidity_tier": "tier1",
+        "movement": 0.006632,
+        "movement_basis": "median |log return| share; ATR upgrade when OHLC threads to the sentinel (gap named)",
+        "spread_tier": "unmeasured (no quote data at L0, declared)",
+        "stamped_on": "2026-09-03",
+        "timeframe_labels": {
+          "1d": {
+            "basis": "median range 0.0066 >= 1.0x toll 0.0011",
+            "label": "SUITABLE"
+          }
+        },
+        "use": "P-R38: priors and routing hints for the spawner (R-CL-30); NEVER gates; the judge has no access",
+        "vol_regime_label": "low"
+      },
+      "venue": "ibkr"
+    },
+    {
+      "asset_class": "equity",
+      "bucket_id": "ebkt-001",
+      "bucket_weight": 0.6666666666666666,
+      "index_value": 0.013668888835049964,
+      "instrument": "KO.US",
+      "patch_id": "equity/US/staples",
+      "pin_reason": null,
+      "pinned": false,
+      "rank_basis": "L0 sentinel v1 rank 17/25: daily vol 0.01367 over 9234 bars; allocator focus order across patches (attention index v1, grade E), vol tie-break within a patch",
+      "recorded_on": "2026-09-03",
+      "screen_ref": "approved:equity_screen v1: DJIM member (2026-09-01)",
+      "screen_status": "approved",
+      "stamps": {
+        "liquidity_tier": "tier1",
+        "movement": 0.006626,
+        "movement_basis": "median |log return| share; ATR upgrade when OHLC threads to the sentinel (gap named)",
+        "spread_tier": "unmeasured (no quote data at L0, declared)",
+        "stamped_on": "2026-09-03",
+        "timeframe_labels": {
+          "1d": {
+            "basis": "median range 0.0066 >= 1.0x toll 0.0011",
+            "label": "SUITABLE"
+          }
+        },
+        "use": "P-R38: priors and routing hints for the spawner (R-CL-30); NEVER gates; the judge has no access",
+        "vol_regime_label": "low"
+      },
+      "venue": "ibkr"
+    },
+    {
+      "asset_class": "equity",
+      "bucket_id": "ebkt-001",
+      "bucket_weight": 0.75,
+      "index_value": 0.029197123696386447,
+      "instrument": "ADBE.US",
+      "patch_id": "equity/US/tech",
+      "pin_reason": null,
+      "pinned": false,
+      "rank_basis": "L0 sentinel v1 rank 18/25: daily vol 0.02920 over 9234 bars; allocator focus order across patches (attention index v1, grade E), vol tie-break within a patch",
+      "recorded_on": "2026-09-03",
+      "screen_ref": "approved:equity_screen v1: DJIM member (2026-09-01)",
+      "screen_status": "approved",
+      "stamps": {
+        "liquidity_tier": "tier2",
+        "movement": 0.013388,
+        "movement_basis": "median |log return| share; ATR upgrade when OHLC threads to the sentinel (gap named)",
+        "spread_tier": "unmeasured (no quote data at L0, declared)",
+        "stamped_on": "2026-09-03",
+        "timeframe_labels": {
+          "1d": {
+            "basis": "median range 0.0134 >= 1.0x toll 0.0011",
+            "label": "SUITABLE"
+          }
+        },
+        "use": "P-R38: priors and routing hints for the spawner (R-CL-30); NEVER gates; the judge has no access",
+        "vol_regime_label": "mid"
+      },
+      "venue": "ibkr"
+    },
+    {
+      "asset_class": "equity",
+      "bucket_id": "ebkt-001",
+      "bucket_weight": 0.75,
+      "index_value": 0.026904112618084956,
+      "instrument": "AAPL.US",
+      "patch_id": "equity/US/tech",
+      "pin_reason": null,
+      "pinned": false,
+      "rank_basis": "L0 sentinel v1 rank 19/25: daily vol 0.02690 over 9234 bars; allocator focus order across patches (attention index v1, grade E), vol tie-break within a patch",
+      "recorded_on": "2026-09-03",
+      "screen_ref": "approved:equity_screen v1: DJIM/S&P Shariah member (2026-09-01)",
+      "screen_status": "approved",
+      "stamps": {
+        "liquidity_tier": "tier1",
+        "movement": 0.012468,
+        "movement_basis": "median |log return| share; ATR upgrade when OHLC threads to the sentinel (gap named)",
+        "spread_tier": "unmeasured (no quote data at L0, declared)",
+        "stamped_on": "2026-09-03",
+        "timeframe_labels": {
+          "1d": {
+            "basis": "median range 0.0125 >= 1.0x toll 0.0011",
+            "label": "SUITABLE"
+          }
+        },
+        "use": "P-R38: priors and routing hints for the spawner (R-CL-30); NEVER gates; the judge has no access",
+        "vol_regime_label": "mid"
+      },
+      "venue": "ibkr"
+    },
+    {
+      "asset_class": "equity",
+      "bucket_id": "ebkt-001",
+      "bucket_weight": 0.75,
+      "index_value": 0.025103051667928332,
+      "instrument": "META.US",
+      "patch_id": "equity/US/tech",
+      "pin_reason": null,
+      "pinned": false,
+      "rank_basis": "L0 sentinel v1 rank 20/25: daily vol 0.02510 over 3592 bars; allocator focus order across patches (attention index v1, grade E), vol tie-break within a patch",
+      "recorded_on": "2026-09-03",
+      "screen_ref": "approved:equity_screen v1: S&P 500 Shariah member (2026-09-01)",
+      "screen_status": "approved",
+      "stamps": {
+        "liquidity_tier": "tier1",
+        "movement": 0.011569,
+        "movement_basis": "median |log return| share; ATR upgrade when OHLC threads to the sentinel (gap named)",
+        "spread_tier": "unmeasured (no quote data at L0, declared)",
+        "stamped_on": "2026-09-03",
+        "timeframe_labels": {
+          "1d": {
+            "basis": "median range 0.0116 >= 1.0x toll 0.0011",
+            "label": "SUITABLE"
+          }
+        },
+        "use": "P-R38: priors and routing hints for the spawner (R-CL-30); NEVER gates; the judge has no access",
+        "vol_regime_label": "mid"
+      },
+      "venue": "ibkr"
+    },
+    {
+      "asset_class": "equity",
+      "bucket_id": "ebkt-001",
+      "bucket_weight": 0.75,
+      "index_value": 0.019749108157589925,
+      "instrument": "MSFT.US",
+      "patch_id": "equity/US/tech",
+      "pin_reason": null,
+      "pinned": false,
+      "rank_basis": "L0 sentinel v1 rank 21/25: daily vol 0.01975 over 9234 bars; allocator focus order across patches (attention index v1, grade E), vol tie-break within a patch",
+      "recorded_on": "2026-09-03",
+      "screen_ref": "approved:equity_screen v1: DJIM/S&P Shariah member (2026-09-01)",
+      "screen_status": "approved",
+      "stamps": {
+        "liquidity_tier": "tier1",
+        "movement": 0.009752,
+        "movement_basis": "median |log return| share; ATR upgrade when OHLC threads to the sentinel (gap named)",
+        "spread_tier": "unmeasured (no quote data at L0, declared)",
+        "stamped_on": "2026-09-03",
+        "timeframe_labels": {
+          "1d": {
+            "basis": "median range 0.0098 >= 1.0x toll 0.0011",
+            "label": "SUITABLE"
+          }
+        },
+        "use": "P-R38: priors and routing hints for the spawner (R-CL-30); NEVER gates; the judge has no access",
+        "vol_regime_label": "low"
+      },
+      "venue": "ibkr"
+    },
+    {
+      "asset_class": "equity",
+      "bucket_id": "ebkt-001",
+      "bucket_weight": 0.75,
+      "index_value": 0.019268759600525216,
+      "instrument": "GOOGL.US",
+      "patch_id": "equity/US/tech",
+      "pin_reason": null,
+      "pinned": false,
+      "rank_basis": "L0 sentinel v1 rank 22/25: daily vol 0.01927 over 5544 bars; allocator focus order across patches (attention index v1, grade E), vol tie-break within a patch",
+      "recorded_on": "2026-09-03",
+      "screen_ref": "approved:equity_screen v1: DJIM/S&P Shariah member (2026-09-01)",
+      "screen_status": "approved",
+      "stamps": {
+        "liquidity_tier": "tier1",
+        "movement": 0.009212,
+        "movement_basis": "median |log return| share; ATR upgrade when OHLC threads to the sentinel (gap named)",
+        "spread_tier": "unmeasured (no quote data at L0, declared)",
+        "stamped_on": "2026-09-03",
+        "timeframe_labels": {
+          "1d": {
+            "basis": "median range 0.0092 >= 1.0x toll 0.0011",
+            "label": "SUITABLE"
+          }
+        },
+        "use": "P-R38: priors and routing hints for the spawner (R-CL-30); NEVER gates; the judge has no access",
+        "vol_regime_label": "low"
+      },
+      "venue": "ibkr"
+    },
+    {
+      "asset_class": "equity",
+      "bucket_id": "ebkt-001",
+      "bucket_weight": 0.75,
+      "index_value": 0.03599196468603846,
+      "instrument": "TSLA.US",
+      "patch_id": "equity/US/discretionary",
+      "pin_reason": null,
+      "pinned": false,
+      "rank_basis": "L0 sentinel v1 rank 23/25: daily vol 0.03599 over 4069 bars; allocator focus order across patches (attention index v1, grade E), vol tie-break within a patch",
+      "recorded_on": "2026-09-03",
+      "screen_ref": "approved:equity_screen v1: S&P 500 Shariah member (high-volatility end, deliberately) (2026-09-01)",
+      "screen_status": "approved",
+      "stamps": {
+        "liquidity_tier": "tier1",
+        "movement": 0.018066,
+        "movement_basis": "median |log return| share; ATR upgrade when OHLC threads to the sentinel (gap named)",
+        "spread_tier": "unmeasured (no quote data at L0, declared)",
+        "stamped_on": "2026-09-03",
+        "timeframe_labels": {
+          "1d": {
+            "basis": "median range 0.0181 >= 1.0x toll 0.0011",
+            "label": "SUITABLE"
+          }
+        },
+        "use": "P-R38: priors and routing hints for the spawner (R-CL-30); NEVER gates; the judge has no access",
+        "vol_regime_label": "mid"
+      },
+      "venue": "ibkr"
+    },
+    {
+      "asset_class": "equity",
+      "bucket_id": "ebkt-001",
+      "bucket_weight": 0.7142857142857143,
+      "index_value": 0.02101408211099029,
+      "instrument": "TJX.US",
+      "patch_id": "equity/US/discretionary",
+      "pin_reason": null,
+      "pinned": false,
+      "rank_basis": "L0 sentinel v1 rank 24/25: daily vol 0.02101 over 9234 bars; allocator focus order across patches (attention index v1, grade E), vol tie-break within a patch",
+      "recorded_on": "2026-09-03",
+      "screen_ref": "approved:equity_screen v1: S&P 500 Shariah member (2026-09-01)",
+      "screen_status": "approved",
+      "stamps": {
+        "liquidity_tier": "tier2",
+        "movement": 0.010012,
+        "movement_basis": "median |log return| share; ATR upgrade when OHLC threads to the sentinel (gap named)",
+        "spread_tier": "unmeasured (no quote data at L0, declared)",
+        "stamped_on": "2026-09-03",
+        "timeframe_labels": {
+          "1d": {
+            "basis": "median range 0.0100 >= 1.0x toll 0.0011",
+            "label": "SUITABLE"
+          }
+        },
+        "use": "P-R38: priors and routing hints for the spawner (R-CL-30); NEVER gates; the judge has no access",
+        "vol_regime_label": "low"
+      },
+      "venue": "ibkr"
+    },
+    {
+      "asset_class": "equity",
+      "bucket_id": "ebkt-001",
+      "bucket_weight": 0.7142857142857143,
+      "index_value": 0.0207636003528035,
+      "instrument": "NKE.US",
+      "patch_id": "equity/US/discretionary",
+      "pin_reason": null,
+      "pinned": false,
+      "rank_basis": "L0 sentinel v1 rank 25/25: daily vol 0.02076 over 9234 bars; allocator focus order across patches (attention index v1, grade E), vol tie-break within a patch",
+      "recorded_on": "2026-09-03",
+      "screen_ref": "approved:equity_screen v1: DJIM member (2026-09-01)",
+      "screen_status": "approved",
+      "stamps": {
+        "liquidity_tier": "tier1",
+        "movement": 0.009775,
+        "movement_basis": "median |log return| share; ATR upgrade when OHLC threads to the sentinel (gap named)",
+        "spread_tier": "unmeasured (no quote data at L0, declared)",
+        "stamped_on": "2026-09-03",
+        "timeframe_labels": {
+          "1d": {
+            "basis": "median range 0.0098 >= 1.0x toll 0.0011",
+            "label": "SUITABLE"
+          }
+        },
+        "use": "P-R38: priors and routing hints for the spawner (R-CL-30); NEVER gates; the judge has no access",
+        "vol_regime_label": "low"
+      },
+      "venue": "ibkr"
+    }
+  ],
+  "spec_version": "amos_edge_prospecting_v4",
+  "store_version": 1
+}
