@@ -29,32 +29,239 @@ commodities:
   symbol: PLTM.US
 equities_singles:
 - field: adjusted_close
+  note: Dow Jones Islamic Market via Wahed UMMA; holdings snapshot(s) verified ['2026-09-09']
+    (certified-index route; catalogue discovery 231/235/236 under delegated admission
+    229; the board certifies the company — the native listing is only the data route)
+  region: KR
+  screening: PASS-business+index
+  sector: unclassified
+  source: eodhd
+  symbol: 000660.KO
+- field: adjusted_close
+  note: Dow Jones Islamic Market via Wahed UMMA; holdings snapshot(s) verified ['2026-09-09']
+    (certified-index route; catalogue discovery 231/235/236 under delegated admission
+    229; the board certifies the company — the native listing is only the data route)
+  region: KR
+  screening: PASS-business+index
+  sector: unclassified
+  source: eodhd
+  symbol: 005930.KO
+- field: adjusted_close
+  note: Dow Jones Islamic Market via Wahed UMMA; holdings snapshot(s) verified ['2026-09-09']
+    (certified-index route; catalogue discovery 231/235/236 under delegated admission
+    229; the board certifies the company — the native listing is only the data route)
+  region: JP
+  screening: PASS-business+index
+  sector: unclassified
+  source: eodhd
+  symbol: 6098.TSE
+- field: adjusted_close
+  note: Dow Jones Islamic Market via Wahed UMMA; holdings snapshot(s) verified ['2026-09-09']
+    (certified-index route; catalogue discovery 231/235/236 under delegated admission
+    229; the board certifies the company — the native listing is only the data route)
+  region: JP
+  screening: PASS-business+index
+  sector: unclassified
+  source: eodhd
+  symbol: 6501.TSE
+- field: adjusted_close
+  note: Dow Jones Islamic Market via Wahed UMMA; holdings snapshot(s) verified ['2026-09-09']
+    (certified-index route; catalogue discovery 231/235/236 under delegated admission
+    229; the board certifies the company — the native listing is only the data route)
+  region: JP
+  screening: PASS-business+index
+  sector: unclassified
+  source: eodhd
+  symbol: 6857.TSE
+- field: adjusted_close
+  note: Dow Jones Islamic Market via Wahed UMMA; holdings snapshot(s) verified ['2026-09-09']
+    (certified-index route; catalogue discovery 231/235/236 under delegated admission
+    229; the board certifies the company — the native listing is only the data route)
+  region: JP
+  screening: PASS-business+index
+  sector: unclassified
+  source: eodhd
+  symbol: 6981.TSE
+- field: adjusted_close
+  note: Dow Jones Islamic Market via Wahed UMMA; holdings snapshot(s) verified ['2026-09-09']
+    (certified-index route; catalogue discovery 231/235/236 under delegated admission
+    229; the board certifies the company — the native listing is only the data route)
+  region: JP
+  screening: PASS-business+index
+  sector: unclassified
+  source: eodhd
+  symbol: 8035.TSE
+- field: adjusted_close
+  note: Dow Jones Islamic Market via Wahed UMMA; holdings snapshot(s) verified ['2026-09-09']
+    (certified-index route; catalogue discovery 231/235/236 under delegated admission
+    229; the board certifies the company — the native listing is only the data route)
+  region: CH
+  screening: PASS-business+index
+  sector: unclassified
+  source: eodhd
+  symbol: ABBN.SW
+- field: adjusted_close
+  note: Dow Jones Islamic Market via Wahed UMMA; holdings snapshot(s) verified ['2026-09-09']
+    (certified-index route; catalogue discovery 231/235/236 under delegated admission
+    229; the board certifies the company — the native listing is only the data route)
+  region: FR
+  screening: PASS-business+index
+  sector: unclassified
+  source: eodhd
+  symbol: AI.PA
+- field: adjusted_close
+  note: Dow Jones Islamic Market via Wahed UMMA; holdings snapshot(s) verified ['2026-09-09']
+    (certified-index route; catalogue discovery 231/235/236 under delegated admission
+    229; the board certifies the company — the native listing is only the data route)
+  region: NL
+  screening: PASS-business+index
+  sector: unclassified
+  source: eodhd
+  symbol: ASML.AS
+- field: adjusted_close
+  note: Dow Jones Islamic Market via Wahed UMMA; holdings snapshot(s) verified ['2026-09-09']
+    (certified-index route; catalogue discovery 231/235/236 under delegated admission
+    229; the board certifies the company — the native listing is only the data route)
+  region: UK
+  screening: PASS-business+index
+  sector: unclassified
+  source: eodhd
+  symbol: AZN.LSE
+- field: adjusted_close
+  note: Dow Jones Islamic Market via Wahed UMMA; holdings snapshot(s) verified ['2026-09-09']
+    (certified-index route; catalogue discovery 231/235/236 under delegated admission
+    229; the board certifies the company — the native listing is only the data route)
+  region: AU
+  screening: PASS-business+index
+  sector: unclassified
+  source: eodhd
+  symbol: BHP.AU
+- field: adjusted_close
+  note: Dow Jones Islamic Market via Wahed UMMA; holdings snapshot(s) verified ['2026-09-09']
+    (certified-index route; catalogue discovery 231/235/236 under delegated admission
+    229; the board certifies the company — the native listing is only the data route)
+  region: CH
+  screening: PASS-business+index
+  sector: unclassified
+  source: eodhd
+  symbol: CFR.SW
+- field: adjusted_close
+  note: Dow Jones Islamic Market via Wahed UMMA; holdings snapshot(s) verified ['2026-09-09']
+    (certified-index route; catalogue discovery 231/235/236 under delegated admission
+    229; the board certifies the company — the native listing is only the data route)
+  region: CA
+  screening: PASS-business+index
+  sector: unclassified
+  source: eodhd
+  symbol: CSU.TO
+- field: adjusted_close
   note: FTSE Shariah (Yasaar) via Wahed HLAL; holdings snapshot(s) verified ['2026-09-09']
-    (certified-index route; catalogue discovery 231/235 under delegated admission
-    229)
+    (certified-index route; catalogue discovery 231/235/236 under delegated admission
+    229; the board certifies the company — the native listing is only the data route)
   region: US
   screening: PASS-business+index
   sector: unclassified
   source: eodhd
   symbol: GOOG.US
 - field: adjusted_close
+  note: Dow Jones Islamic Market via Wahed UMMA; holdings snapshot(s) verified ['2026-09-09']
+    (certified-index route; catalogue discovery 231/235/236 under delegated admission
+    229; the board certifies the company — the native listing is only the data route)
+  region: DE
+  screening: PASS-business+index
+  sector: unclassified
+  source: eodhd
+  symbol: IFX.XETRA
+- field: adjusted_close
   note: FTSE Shariah (Yasaar) via Wahed HLAL; holdings snapshot(s) verified ['2026-09-09']
-    (certified-index route; catalogue discovery 231/235 under delegated admission
-    229)
+    (certified-index route; catalogue discovery 231/235/236 under delegated admission
+    229; the board certifies the company — the native listing is only the data route)
   region: US
   screening: PASS-business+index
   sector: unclassified
   source: eodhd
   symbol: INTC.US
 - field: adjusted_close
+  note: Dow Jones Islamic Market via Wahed UMMA; holdings snapshot(s) verified ['2026-09-09']
+    (certified-index route; catalogue discovery 231/235/236 under delegated admission
+    229; the board certifies the company — the native listing is only the data route)
+  region: CH
+  screening: PASS-business+index
+  sector: unclassified
+  source: eodhd
+  symbol: NESN.SW
+- field: adjusted_close
+  note: Dow Jones Islamic Market via Wahed UMMA; holdings snapshot(s) verified ['2026-09-09']
+    (certified-index route; catalogue discovery 231/235/236 under delegated admission
+    229; the board certifies the company — the native listing is only the data route)
+  region: CH
+  screening: PASS-business+index
+  sector: unclassified
+  source: eodhd
+  symbol: NOVN.SW
+- field: adjusted_close
+  note: Dow Jones Islamic Market via Wahed UMMA; holdings snapshot(s) verified ['2026-09-09']
+    (certified-index route; catalogue discovery 231/235/236 under delegated admission
+    229; the board certifies the company — the native listing is only the data route)
+  region: DK
+  screening: PASS-business+index
+  sector: unclassified
+  source: eodhd
+  symbol: NOVO-B.CO
+- field: adjusted_close
+  note: Dow Jones Islamic Market via Wahed UMMA; holdings snapshot(s) verified ['2026-09-09']
+    (certified-index route; catalogue discovery 231/235/236 under delegated admission
+    229; the board certifies the company — the native listing is only the data route)
+  region: CH
+  screening: PASS-business+index
+  sector: unclassified
+  source: eodhd
+  symbol: ROP.SW
+- field: adjusted_close
+  note: Dow Jones Islamic Market via Wahed UMMA; holdings snapshot(s) verified ['2026-09-09']
+    (certified-index route; catalogue discovery 231/235/236 under delegated admission
+    229; the board certifies the company — the native listing is only the data route)
+  region: DE
+  screening: PASS-business+index
+  sector: unclassified
+  source: eodhd
+  symbol: SAP.XETRA
+- field: adjusted_close
   note: FTSE Shariah (Yasaar) via Wahed HLAL; holdings snapshot(s) verified ['2026-09-09']
-    (certified-index route; catalogue discovery 231/235 under delegated admission
-    229)
+    (certified-index route; catalogue discovery 231/235/236 under delegated admission
+    229; the board certifies the company — the native listing is only the data route)
   region: US
   screening: PASS-business+index
   sector: unclassified
   source: eodhd
   symbol: SNDK.US
+- field: adjusted_close
+  note: Dow Jones Islamic Market via Wahed UMMA; holdings snapshot(s) verified ['2026-09-09']
+    (certified-index route; catalogue discovery 231/235/236 under delegated admission
+    229; the board certifies the company — the native listing is only the data route)
+  region: FR
+  screening: PASS-business+index
+  sector: unclassified
+  source: eodhd
+  symbol: SU.PA
+- field: adjusted_close
+  note: Dow Jones Islamic Market via Wahed UMMA; holdings snapshot(s) verified ['2026-09-09']
+    (certified-index route; catalogue discovery 231/235/236 under delegated admission
+    229; the board certifies the company — the native listing is only the data route)
+  region: CA
+  screening: PASS-business+index
+  sector: unclassified
+  source: eodhd
+  symbol: SU.TO
+- field: adjusted_close
+  note: Dow Jones Islamic Market via Wahed UMMA; holdings snapshot(s) verified ['2026-09-09']
+    (certified-index route; catalogue discovery 231/235/236 under delegated admission
+    229; the board certifies the company — the native listing is only the data route)
+  region: UK
+  screening: PASS-business+index
+  sector: unclassified
+  source: eodhd
+  symbol: ULVR.LSE
 forex:
 - note: catalogue discovery 231 under delegated admission 229; ruled currency set
     (snapshot 2026-09-09); spot price strategies only — carry monetisation fails

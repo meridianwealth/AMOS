@@ -44,6 +44,34 @@ DISCOVERED_BASENAME = "instrument_universe_discovered.yaml"
 FOREX_CATALOGUE = "data/cache/catalogue_forex.json"
 SPUS_CATALOGUE = "data/cache/catalogue_spus.json"
 
+#: Non-US exchange routes (added 2026-09-09, addendum 236, operator:
+#: "get international equities as well"): snapshot prefix -> (EODHD
+#: suffix, region). The certifying board certifies the COMPANY; the
+#: listing venue only decides the data route. A prefix not in this map
+#: waits NAMED — a route is added here deliberately, never guessed.
+#: Share-class dots become dashes in the vendor's convention
+#: (CPH:NOVO.B -> NOVO-B.CO).
+EXCHANGE_ROUTES: Dict[str, Tuple[str, str]] = {
+    "LON": (".LSE", "UK"), "ETR": (".XETRA", "DE"), "EPA": (".PA", "FR"),
+    "AMS": (".AS", "NL"), "SWX": (".SW", "CH"), "TYO": (".TSE", "JP"),
+    "KRX": (".KO", "KR"), "TSX": (".TO", "CA"), "ASX": (".AU", "AU"),
+    "CPH": (".CO", "DK"), "HKG": (".HK", "HK"), "SGX": (".SG", "SG"),
+}
+
+
+def route_listing(raw: str) -> Optional[Tuple[str, str]]:
+    """'KRX:005930' -> ('005930.KO', 'KR'); plain US ticker -> None
+    (handled by the US path); unmapped prefix -> None (waits named)."""
+    if ":" not in raw:
+        return None
+    prefix, _, local = raw.partition(":")
+    route = EXCHANGE_ROUTES.get(prefix.strip().upper())
+    if not route or not local.strip():
+        return None
+    suffix, region = route
+    return local.strip().replace(".", "-") + suffix, region
+
+
 #: Physically-backed metal funds, curated (structural facts are not in
 #: any API — each line is a research entry with its basis). Additions are
 #: dated; removals are struck, never deleted.
@@ -159,35 +187,45 @@ def discover(hand: Mapping, root: str = ".",
             "verification-dated holdings fetch")
     else:
         plain = _re.compile(r"^[A-Z]{1,6}$")
+        regions: Dict[str, str] = {}
+        unrouted = []
         for board, s in snaps:
             snap_dates.append(str(s.get("verified_on")))
             for t in set(map(str, s.get("tickers", []))):
                 if plain.match(t):
-                    boards_of.setdefault(t, []).append(board)
+                    sym = f"{t}.US"
+                    boards_of.setdefault(sym, []).append(board)
+                    regions[sym] = "US"
+                    continue
+                routed = route_listing(t)   # addendum 236: native routes
+                if routed:
+                    sym, region = routed
+                    boards_of.setdefault(sym, []).append(board)
+                    regions[sym] = region
+                else:
+                    unrouted.append(t)
         added = []
-        skipped_non_us = sum(
-            1 for _b, s in snaps for t in s.get("tickers", [])
-            if not plain.match(str(t)))
-        for t in sorted(boards_of):
-            sym = f"{t}.US"
+        for sym in sorted(boards_of):
             if sym in have or sym in table:
                 continue
-            boards = sorted(set(boards_of[t]))
+            boards = sorted(set(boards_of[sym]))
             certif = ("DUAL-CERTIFIED: " if len(boards) > 1 else "") \
                 + " + ".join(boards)
             out["equities_singles"].append({
                 "symbol": sym, "source": "eodhd",
-                "field": "adjusted_close", "region": "US",
+                "field": "adjusted_close", "region": regions[sym],
                 "sector": "unclassified",
                 "screening": "PASS-business+index",
                 "note": (f"{certif}; holdings snapshot(s) verified "
                          f"{sorted(set(snap_dates))} (certified-index "
-                         "route; catalogue discovery 231/235 under "
-                         "delegated admission 229)")})
+                         "route; catalogue discovery 231/235/236 under "
+                         "delegated admission 229; the board certifies "
+                         "the company — the native listing is only the "
+                         "data route)")})
             added.append(sym)
         report["equities_added"] = added
         report["equities_boards"] = len(snaps)
-        report["equities_non_us_waiting"] = skipped_non_us
+        report["equities_unrouted_waiting"] = sorted(set(unrouted))
 
     added = []
     for sym, basis in COMMODITY_WATCHLIST:

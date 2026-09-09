@@ -1262,3 +1262,29 @@ C:\Users\info\AppData\Local\Python\pythoncore-3.14-64\Lib\site-packages\sklearn\
   [USDMXN.FOREX|macd] pilot survivor S-BG-7420 — judging
   [USDMXN.FOREX|hull_ma] pilot survivor S-BG-7422 — judging
   [USDMXN.FOREX|vcp] pilot survivor S-BG-7424 — judging
+  [AAAU.US|value] pilot survivor S-BG-7434 — judging
+  [AAAU.US|divergence] pilot survivor S-BG-7440 — judging
+  [AUDCHF.FOREX|vcp] pilot survivor S-BG-7444 — judging
+  [AUDEUR.FOREX|ma_crossover] pilot survivor S-BG-7445 — judging
+  [AUDEUR.FOREX|bollinger_squeeze] pilot survivor S-BG-7447 — judging
+  [AUDEUR.FOREX|vcp] pilot survivor S-BG-7449 — judging
+  [AUDGBP.FOREX|short_term_reversal] pilot survivor S-BG-7451 — judging
+  [AUDGBP.FOREX|breakout] pilot survivor S-BG-7453 — judging
+  [AUDGBP.FOREX|ma_crossover] pilot survivor S-BG-7454 — judging
+  [AUDGBP.FOREX|macd] pilot survivor S-BG-7456 — judging
+  [AUDGBP.FOREX|vcp] pilot survivor S-BG-7458 — judging
+  [AUDMXN.FOREX|short_term_reversal] pilot survivor S-BG-7462 — judging
+  [AUDMXN.FOREX|faber_sma] pilot survivor S-BG-7464 — judging
+  [AUDMXN.FOREX|ma_crossover] pilot survivor S-BG-7465 — judging
+  [AUDNOK.FOREX|value] pilot survivor S-BG-7473 — judging
+  [AUDNOK.FOREX|bollinger_squeeze] pilot survivor S-BG-7475 — judging
+  [AUDNOK.FOREX|vcp] pilot survivor S-BG-7477 — judging
+  [AUDNOK.FOREX|divergence] pilot survivor S-BG-7479 — judging
+  [AUDSEK.FOREX|value] pilot survivor S-BG-7482 — judging
+  [AUDSEK.FOREX|short_term_reversal] pilot survivor S-BG-7484 — judging
+  [AUDZAR.FOREX|value] pilot survivor S-BG-7495 — judging
+  [AUDZAR.FOREX|seasonality] pilot survivor S-BG-7497 — judging
+  [AUDZAR.FOREX|short_term_reversal] pilot survivor S-BG-7499 — judging
+  [AUDZAR.FOREX|breakout] pilot survivor S-BG-7501 — judging
+  [AUDZAR.FOREX|divergence] pilot survivor S-BG-7505 — judging
+  [CADAUD.FOREX|ma_crossover] pilot survivor S-BG-7508 — judging

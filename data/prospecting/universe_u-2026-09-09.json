@@ -1,6 +1,216 @@
 {
-  "node_count": 742,
+  "node_count": 765,
   "nodes": [
+    {
+      "asset_class": "equity",
+      "catalogue": {
+        "bar_sizes": [
+          "1d"
+        ],
+        "research_symbol": "000660.KO",
+        "source": "eodhd"
+      },
+      "instrument": "000660.KO",
+      "market": "KR",
+      "segment": "unclassified",
+      "status": "listed",
+      "venue": "ibkr"
+    },
+    {
+      "asset_class": "equity",
+      "catalogue": {
+        "bar_sizes": [
+          "1d"
+        ],
+        "research_symbol": "005930.KO",
+        "source": "eodhd"
+      },
+      "instrument": "005930.KO",
+      "market": "KR",
+      "segment": "unclassified",
+      "status": "listed",
+      "venue": "ibkr"
+    },
+    {
+      "asset_class": "equity",
+      "catalogue": {
+        "bar_sizes": [
+          "1d"
+        ],
+        "research_symbol": "6098.TSE",
+        "source": "eodhd"
+      },
+      "instrument": "6098.TSE",
+      "market": "JP",
+      "segment": "unclassified",
+      "status": "listed",
+      "venue": "ibkr"
+    },
+    {
+      "asset_class": "equity",
+      "catalogue": {
+        "bar_sizes": [
+          "1d"
+        ],
+        "research_symbol": "6501.TSE",
+        "source": "eodhd"
+      },
+      "instrument": "6501.TSE",
+      "market": "JP",
+      "segment": "unclassified",
+      "status": "listed",
+      "venue": "ibkr"
+    },
+    {
+      "asset_class": "equity",
+      "catalogue": {
+        "bar_sizes": [
+          "1d"
+        ],
+        "research_symbol": "6857.TSE",
+        "source": "eodhd"
+      },
+      "instrument": "6857.TSE",
+      "market": "JP",
+      "segment": "unclassified",
+      "status": "listed",
+      "venue": "ibkr"
+    },
+    {
+      "asset_class": "equity",
+      "catalogue": {
+        "bar_sizes": [
+          "1d"
+        ],
+        "research_symbol": "6981.TSE",
+        "source": "eodhd"
+      },
+      "instrument": "6981.TSE",
+      "market": "JP",
+      "segment": "unclassified",
+      "status": "listed",
+      "venue": "ibkr"
+    },
+    {
+      "asset_class": "equity",
+      "catalogue": {
+        "bar_sizes": [
+          "1d"
+        ],
+        "research_symbol": "8035.TSE",
+        "source": "eodhd"
+      },
+      "instrument": "8035.TSE",
+      "market": "JP",
+      "segment": "unclassified",
+      "status": "listed",
+      "venue": "ibkr"
+    },
+    {
+      "asset_class": "equity",
+      "catalogue": {
+        "bar_sizes": [
+          "1d"
+        ],
+        "research_symbol": "ABBN.SW",
+        "source": "eodhd"
+      },
+      "instrument": "ABBN.SW",
+      "market": "CH",
+      "segment": "unclassified",
+      "status": "listed",
+      "venue": "ibkr"
+    },
+    {
+      "asset_class": "equity",
+      "catalogue": {
+        "bar_sizes": [
+          "1d"
+        ],
+        "research_symbol": "AI.PA",
+        "source": "eodhd"
+      },
+      "instrument": "AI.PA",
+      "market": "FR",
+      "segment": "unclassified",
+      "status": "listed",
+      "venue": "ibkr"
+    },
+    {
+      "asset_class": "equity",
+      "catalogue": {
+        "bar_sizes": [
+          "1d"
+        ],
+        "research_symbol": "ASML.AS",
+        "source": "eodhd"
+      },
+      "instrument": "ASML.AS",
+      "market": "NL",
+      "segment": "unclassified",
+      "status": "listed",
+      "venue": "ibkr"
+    },
+    {
+      "asset_class": "equity",
+      "catalogue": {
+        "bar_sizes": [
+          "1d"
+        ],
+        "research_symbol": "AZN.LSE",
+        "source": "eodhd"
+      },
+      "instrument": "AZN.LSE",
+      "market": "UK",
+      "segment": "unclassified",
+      "status": "listed",
+      "venue": "ibkr"
+    },
+    {
+      "asset_class": "equity",
+      "catalogue": {
+        "bar_sizes": [
+          "1d"
+        ],
+        "research_symbol": "BHP.AU",
+        "source": "eodhd"
+      },
+      "instrument": "BHP.AU",
+      "market": "AU",
+      "segment": "unclassified",
+      "status": "listed",
+      "venue": "ibkr"
+    },
+    {
+      "asset_class": "equity",
+      "catalogue": {
+        "bar_sizes": [
+          "1d"
+        ],
+        "research_symbol": "CFR.SW",
+        "source": "eodhd"
+      },
+      "instrument": "CFR.SW",
+      "market": "CH",
+      "segment": "unclassified",
+      "status": "listed",
+      "venue": "ibkr"
+    },
+    {
+      "asset_class": "equity",
+      "catalogue": {
+        "bar_sizes": [
+          "1d"
+        ],
+        "research_symbol": "CSU.TO",
+        "source": "eodhd"
+      },
+      "instrument": "CSU.TO",
+      "market": "CA",
+      "segment": "unclassified",
+      "status": "listed",
+      "venue": "ibkr"
+    },
     {
       "asset_class": "equity",
       "catalogue": {
@@ -12,6 +222,21 @@
       },
       "instrument": "GOOG.US",
       "market": "US",
+      "segment": "unclassified",
+      "status": "listed",
+      "venue": "ibkr"
+    },
+    {
+      "asset_class": "equity",
+      "catalogue": {
+        "bar_sizes": [
+          "1d"
+        ],
+        "research_symbol": "IFX.XETRA",
+        "source": "eodhd"
+      },
+      "instrument": "IFX.XETRA",
+      "market": "DE",
       "segment": "unclassified",
       "status": "listed",
       "venue": "ibkr"
@@ -37,11 +262,131 @@
         "bar_sizes": [
           "1d"
         ],
+        "research_symbol": "NESN.SW",
+        "source": "eodhd"
+      },
+      "instrument": "NESN.SW",
+      "market": "CH",
+      "segment": "unclassified",
+      "status": "listed",
+      "venue": "ibkr"
+    },
+    {
+      "asset_class": "equity",
+      "catalogue": {
+        "bar_sizes": [
+          "1d"
+        ],
+        "research_symbol": "NOVN.SW",
+        "source": "eodhd"
+      },
+      "instrument": "NOVN.SW",
+      "market": "CH",
+      "segment": "unclassified",
+      "status": "listed",
+      "venue": "ibkr"
+    },
+    {
+      "asset_class": "equity",
+      "catalogue": {
+        "bar_sizes": [
+          "1d"
+        ],
+        "research_symbol": "NOVO-B.CO",
+        "source": "eodhd"
+      },
+      "instrument": "NOVO-B.CO",
+      "market": "DK",
+      "segment": "unclassified",
+      "status": "listed",
+      "venue": "ibkr"
+    },
+    {
+      "asset_class": "equity",
+      "catalogue": {
+        "bar_sizes": [
+          "1d"
+        ],
+        "research_symbol": "ROP.SW",
+        "source": "eodhd"
+      },
+      "instrument": "ROP.SW",
+      "market": "CH",
+      "segment": "unclassified",
+      "status": "listed",
+      "venue": "ibkr"
+    },
+    {
+      "asset_class": "equity",
+      "catalogue": {
+        "bar_sizes": [
+          "1d"
+        ],
+        "research_symbol": "SAP.XETRA",
+        "source": "eodhd"
+      },
+      "instrument": "SAP.XETRA",
+      "market": "DE",
+      "segment": "unclassified",
+      "status": "listed",
+      "venue": "ibkr"
+    },
+    {
+      "asset_class": "equity",
+      "catalogue": {
+        "bar_sizes": [
+          "1d"
+        ],
         "research_symbol": "SNDK.US",
         "source": "eodhd"
       },
       "instrument": "SNDK.US",
       "market": "US",
+      "segment": "unclassified",
+      "status": "listed",
+      "venue": "ibkr"
+    },
+    {
+      "asset_class": "equity",
+      "catalogue": {
+        "bar_sizes": [
+          "1d"
+        ],
+        "research_symbol": "SU.PA",
+        "source": "eodhd"
+      },
+      "instrument": "SU.PA",
+      "market": "FR",
+      "segment": "unclassified",
+      "status": "listed",
+      "venue": "ibkr"
+    },
+    {
+      "asset_class": "equity",
+      "catalogue": {
+        "bar_sizes": [
+          "1d"
+        ],
+        "research_symbol": "SU.TO",
+        "source": "eodhd"
+      },
+      "instrument": "SU.TO",
+      "market": "CA",
+      "segment": "unclassified",
+      "status": "listed",
+      "venue": "ibkr"
+    },
+    {
+      "asset_class": "equity",
+      "catalogue": {
+        "bar_sizes": [
+          "1d"
+        ],
+        "research_symbol": "ULVR.LSE",
+        "source": "eodhd"
+      },
+      "instrument": "ULVR.LSE",
+      "market": "UK",
       "segment": "unclassified",
       "status": "listed",
       "venue": "ibkr"

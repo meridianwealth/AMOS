@@ -1,7 +1,23 @@
 {
   "store_version": 1,
-  "verdict_count": 816,
+  "verdict_count": 839,
   "verdicts": [
+    {
+      "basis": "catalogue discovery (addendum 231): PASS-business+index",
+      "bucket": "approved",
+      "instrument": "000660.KO",
+      "screened_on": "2026-09-09",
+      "valid_until": "2026-09-30",
+      "venue": "ibkr"
+    },
+    {
+      "basis": "catalogue discovery (addendum 231): PASS-business+index",
+      "bucket": "approved",
+      "instrument": "005930.KO",
+      "screened_on": "2026-09-09",
+      "valid_until": "2026-09-30",
+      "venue": "ibkr"
+    },
     {
       "basis": "screening board: COMPUTE \u2014 compute/AI network; fee-for-service (grade-B framework); auto-admitted per the 2026-09-04 governance amendment; operator review queued, not awaited",
       "bucket": "approved",
@@ -25,6 +41,46 @@
       "screened_on": "2026-09-08",
       "valid_until": "2026-09-30",
       "venue": "kraken"
+    },
+    {
+      "basis": "catalogue discovery (addendum 231): PASS-business+index",
+      "bucket": "approved",
+      "instrument": "6098.TSE",
+      "screened_on": "2026-09-09",
+      "valid_until": "2026-09-30",
+      "venue": "ibkr"
+    },
+    {
+      "basis": "catalogue discovery (addendum 231): PASS-business+index",
+      "bucket": "approved",
+      "instrument": "6501.TSE",
+      "screened_on": "2026-09-09",
+      "valid_until": "2026-09-30",
+      "venue": "ibkr"
+    },
+    {
+      "basis": "catalogue discovery (addendum 231): PASS-business+index",
+      "bucket": "approved",
+      "instrument": "6857.TSE",
+      "screened_on": "2026-09-09",
+      "valid_until": "2026-09-30",
+      "venue": "ibkr"
+    },
+    {
+      "basis": "catalogue discovery (addendum 231): PASS-business+index",
+      "bucket": "approved",
+      "instrument": "6981.TSE",
+      "screened_on": "2026-09-09",
+      "valid_until": "2026-09-30",
+      "venue": "ibkr"
+    },
+    {
+      "basis": "catalogue discovery (addendum 231): PASS-business+index",
+      "bucket": "approved",
+      "instrument": "8035.TSE",
+      "screened_on": "2026-09-09",
+      "valid_until": "2026-09-30",
+      "venue": "ibkr"
     },
     {
       "basis": "screening board: UNREVIEWED \u2014 OPERATOR RULING 2026-09-08: admitted pending review \u2014 NO FUNCTION SCREEN HAS RUN on this token; review owed, standing amber on the health surface until re-categorised by actual function research (grade-B framework); auto-admitted per the 2026-09-04 governance amendment; operator review queued, not awaited",
@@ -57,6 +113,14 @@
       "screened_on": "2026-09-08",
       "valid_until": "2026-09-30",
       "venue": "kraken"
+    },
+    {
+      "basis": "catalogue discovery (addendum 231): PASS-business+index",
+      "bucket": "approved",
+      "instrument": "ABBN.SW",
+      "screened_on": "2026-09-09",
+      "valid_until": "2026-09-30",
+      "venue": "ibkr"
     },
     {
       "basis": "equity_screen v1: DJIM member",
@@ -153,6 +217,14 @@
       "screened_on": "2026-09-08",
       "valid_until": "2026-09-30",
       "venue": "kraken"
+    },
+    {
+      "basis": "catalogue discovery (addendum 231): PASS-business+index",
+      "bucket": "approved",
+      "instrument": "AI.PA",
+      "screened_on": "2026-09-09",
+      "valid_until": "2026-09-30",
+      "venue": "ibkr"
     },
     {
       "basis": "screening board: UNREVIEWED \u2014 OPERATOR RULING 2026-09-08: admitted pending review \u2014 NO FUNCTION SCREEN HAS RUN on this token; review owed, standing amber on the health surface until re-categorised by actual function research (grade-B framework); auto-admitted per the 2026-09-04 governance amendment; operator review queued, not awaited",
@@ -427,6 +499,14 @@
       "venue": "kraken"
     },
     {
+      "basis": "catalogue discovery (addendum 231): PASS-business+index",
+      "bucket": "approved",
+      "instrument": "ASML.AS",
+      "screened_on": "2026-09-09",
+      "valid_until": "2026-09-30",
+      "venue": "ibkr"
+    },
+    {
       "basis": "equity_screen v1: DJIM World member (Netherlands)",
       "bucket": "approved",
       "instrument": "ASML.US",
@@ -667,6 +747,14 @@
       "venue": "kraken"
     },
     {
+      "basis": "catalogue discovery (addendum 231): PASS-business+index",
+      "bucket": "approved",
+      "instrument": "AZN.LSE",
+      "screened_on": "2026-09-09",
+      "valid_until": "2026-09-30",
+      "venue": "ibkr"
+    },
+    {
       "basis": "equity_screen v1: DJIM World member",
       "bucket": "approved",
       "instrument": "AZN.US",
@@ -801,6 +889,14 @@
       "screened_on": "2026-09-08",
       "valid_until": "2026-09-30",
       "venue": "kraken"
+    },
+    {
+      "basis": "catalogue discovery (addendum 231): PASS-business+index",
+      "bucket": "approved",
+      "instrument": "BHP.AU",
+      "screened_on": "2026-09-09",
+      "valid_until": "2026-09-30",
+      "venue": "ibkr"
     },
     {
       "basis": "screening board: COMPUTE \u2014 compute/AI network; fee-for-service (grade-B framework); auto-admitted per the 2026-09-04 governance amendment; operator review queued, not awaited",
@@ -1203,6 +1299,14 @@
       "venue": "kraken"
     },
     {
+      "basis": "catalogue discovery (addendum 231): PASS-business+index",
+      "bucket": "approved",
+      "instrument": "CFR.SW",
+      "screened_on": "2026-09-09",
+      "valid_until": "2026-09-30",
+      "venue": "ibkr"
+    },
+    {
       "basis": "\u00a78 Group A spot-route (CFX)",
       "bucket": "approved",
       "instrument": "CFX-USD",
@@ -1489,6 +1593,14 @@
       "screened_on": "2026-09-08",
       "valid_until": "2026-09-30",
       "venue": "kraken"
+    },
+    {
+      "basis": "catalogue discovery (addendum 231): PASS-business+index",
+      "bucket": "approved",
+      "instrument": "CSU.TO",
+      "screened_on": "2026-09-09",
+      "valid_until": "2026-09-30",
+      "venue": "ibkr"
     },
     {
       "basis": "screening board: UNREVIEWED \u2014 OPERATOR RULING 2026-09-08: admitted pending review \u2014 NO FUNCTION SCREEN HAS RUN on this token; review owed, standing amber on the health surface until re-categorised by actual function research (grade-B framework); auto-admitted per the 2026-09-04 governance amendment; operator review queued, not awaited",
@@ -2627,6 +2739,14 @@
       "venue": "kraken"
     },
     {
+      "basis": "catalogue discovery (addendum 231): PASS-business+index",
+      "bucket": "approved",
+      "instrument": "IFX.XETRA",
+      "screened_on": "2026-09-09",
+      "valid_until": "2026-09-30",
+      "venue": "ibkr"
+    },
+    {
       "basis": "screening board: GAMING_INFRA \u2014 game infrastructure \u2014 an engine, not a casino; gambling would fail, building does not (grade-B framework); auto-admitted per the 2026-09-04 governance amendment; operator review queued, not awaited",
       "bucket": "approved",
       "instrument": "IMX-USD",
@@ -3563,6 +3683,14 @@
       "venue": "kraken"
     },
     {
+      "basis": "catalogue discovery (addendum 231): PASS-business+index",
+      "bucket": "approved",
+      "instrument": "NESN.SW",
+      "screened_on": "2026-09-09",
+      "valid_until": "2026-09-30",
+      "venue": "ibkr"
+    },
+    {
       "basis": "equity_screen v1 activity screen: entertainment production (DJIM exclusion)",
       "bucket": "rejected_permanent",
       "instrument": "NFLX.US",
@@ -3721,6 +3849,22 @@
       "screened_on": "2026-09-08",
       "valid_until": "2026-09-30",
       "venue": "kraken"
+    },
+    {
+      "basis": "catalogue discovery (addendum 231): PASS-business+index",
+      "bucket": "approved",
+      "instrument": "NOVN.SW",
+      "screened_on": "2026-09-09",
+      "valid_until": "2026-09-30",
+      "venue": "ibkr"
+    },
+    {
+      "basis": "catalogue discovery (addendum 231): PASS-business+index",
+      "bucket": "approved",
+      "instrument": "NOVO-B.CO",
+      "screened_on": "2026-09-09",
+      "valid_until": "2026-09-30",
+      "venue": "ibkr"
     },
     {
       "basis": "equity_screen v1: Nintendo ADR; games are not gambling; DJIM World member",
@@ -4523,6 +4667,14 @@
       "venue": "kraken"
     },
     {
+      "basis": "catalogue discovery (addendum 231): PASS-business+index",
+      "bucket": "approved",
+      "instrument": "ROP.SW",
+      "screened_on": "2026-09-09",
+      "valid_until": "2026-09-30",
+      "venue": "ibkr"
+    },
+    {
       "basis": "screening board: STAKING_DERIV NEEDS_LOOKTHROUGH \u2014 liquid-staking wrapper; PoS staking itself is accepted by several boards; OPERATOR RULING 2026-09-08 (addendum 216): admitted pending lookthrough \u2014 LOOKTHROUGH REVIEW OWED, standing amber until the open question is resolved per protocol",
       "bucket": "approved",
       "instrument": "RPL-USD",
@@ -4623,6 +4775,14 @@
       "bucket": "approved",
       "instrument": "SAP.US",
       "screened_on": "2026-09-01",
+      "valid_until": "2026-09-30",
+      "venue": "ibkr"
+    },
+    {
+      "basis": "catalogue discovery (addendum 231): PASS-business+index",
+      "bucket": "approved",
+      "instrument": "SAP.XETRA",
+      "screened_on": "2026-09-09",
       "valid_until": "2026-09-30",
       "venue": "ibkr"
     },
@@ -5219,6 +5379,22 @@
       "venue": "kraken"
     },
     {
+      "basis": "catalogue discovery (addendum 231): PASS-business+index",
+      "bucket": "approved",
+      "instrument": "SU.PA",
+      "screened_on": "2026-09-09",
+      "valid_until": "2026-09-30",
+      "venue": "ibkr"
+    },
+    {
+      "basis": "catalogue discovery (addendum 231): PASS-business+index",
+      "bucket": "approved",
+      "instrument": "SU.TO",
+      "screened_on": "2026-09-09",
+      "valid_until": "2026-09-30",
+      "venue": "ibkr"
+    },
+    {
       "basis": "\u00a78 Group B: research-only \u2014 statistics allowed, table hand-over refused",
       "bucket": "pending_screen",
       "instrument": "SUI-USD",
@@ -5583,6 +5759,14 @@
       "bucket": "approved",
       "instrument": "UL.US",
       "screened_on": "2026-09-01",
+      "valid_until": "2026-09-30",
+      "venue": "ibkr"
+    },
+    {
+      "basis": "catalogue discovery (addendum 231): PASS-business+index",
+      "bucket": "approved",
+      "instrument": "ULVR.LSE",
+      "screened_on": "2026-09-09",
       "valid_until": "2026-09-30",
       "venue": "ibkr"
     },

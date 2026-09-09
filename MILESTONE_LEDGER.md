@@ -28335,3 +28335,40 @@ Pins: multi-board aggregation + dual-certified marking + non-US
 refusal in tests/test_catalogue_discovery.py; one prior pin updated to
 the multi-snapshot note format with this dated record. Suite recorded
 below.
+
+## Addendum 236 — International equities enter on native exchange routes: the certified boards'' non-US names stop waiting (2026-09-09)
+
+OPERATOR INSTRUCTION: "get international equities as well." The
+addendum-235 refusal ("no non-US data route") is closed by building the
+route, not loosening the refusal: EXCHANGE_ROUTES maps snapshot
+prefixes to EODHD suffixes and regions (LON->.LSE/UK, ETR->.XETRA/DE,
+EPA->.PA/FR, AMS->.AS/NL, SWX->.SW/CH, TYO->.TSE/JP, KRX->.KO/KR,
+TSX->.TO/CA, ASX->.AU/AU, CPH->.CO/DK, HKG->.HK, SGX->.SG); share-class
+dots become dashes per the vendor convention (CPH:NOVO.B -> NOVO-B.CO).
+The BOARD certifies the COMPANY — the native listing is only the data
+route, and the admission notes say so. An UNMAPPED prefix still waits,
+named, in the discovery report: routes are added deliberately, never
+guessed.
+
+LIVE (tick 2026-09-09k): 26 equities discovered, 23 on native routes —
+Samsung (005930.KO) and SK Hynix; Tokyo Electron, Keyence, Hitachi,
+Murata, Recruit (.TSE); Nestle, Novartis, ABB, Richemont (.SW); ASML
+native (.AS); Novo-B (.CO); SAP, Infineon (.XETRA); Unilever, AZN
+(.LSE); BHP (.AU); Constellation (.TO); Schneider, Air Liquide (.PA).
+Universe: equity 86 -> 109; 765 instruments across 16 equity markets.
+Research is currency-agnostic (log returns); the governed fetch
+acquires each series on touch under the envelope.
+
+KNOWN OVERLAPS AND LIMITS, stated: (a) ADR-native pairs now coexist
+(ASML.AS beside ASML.US; AZN.LSE beside AZN.US) — same company, two
+instruments; the taxonomy''s return-clusters and gate 4''s duplicate
+rule are the ruled machinery that prices that correlation, not a
+reason to exclude either listing; (b) snapshot exchange tags are the
+listing page''s (one known mistag: SWX:ROP) — a wrong route yields an
+honest no-data/quality-fail at the sentinel, self-limiting; (c) TRADE
+routes for non-US venues need cost-registry schedules before any
+non-research act — research-only until then, by the cost registry''s
+own fail-closed design (CostScheduleAbsent).
+
+Pins updated in tests/test_catalogue_discovery.py (routing, regions,
+share-class dashes, unmapped-prefix waiting). Suite recorded below.
