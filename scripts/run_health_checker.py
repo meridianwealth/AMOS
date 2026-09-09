@@ -1,0 +1,333 @@
+"""The nightly health-checker run — the harness's own runner.
+
+Usage:
+    python scripts/run_health_checker.py [--run-on YYYY-MM-DD] [--seed N]
+
+Reads the wall clock ONCE, here at the edge (or takes --run-on), and
+threads the value down — no decision path below reads a clock (the
+determinism rule). Reads the loops' own ledgers read-only; writes ONLY
+under data/health/ (the spec's posture line).
+
+What one run does, in order:
+  1. self-test: drills the harness's own suites, records recall into the
+     authority ladder (the checker gets checked before it gets authority);
+  2. GROUNDED: full deterministic pass over the screening register and the
+     KC4 pool via the record resolvers (money/ruling stores — H17 full);
+  3. ALIVE: stage observations from the three loops' progress ledgers
+     (newest-mtime ages), recorded into measured baselines; deadlines
+     enforce themselves once baselines mature (H16);
+  4. PRODUCTIVE: chart points for screen yield; constraint receipt;
+  5. CORRECT: mutation drill against the toy-station sandbox with a fresh
+     seed (H9), planted worlds from the generators;
+  6. Crew page rendered from everything above.
+
+Zero KC4: nothing here touches the held-out or registers a trial.
+"""
+
+from __future__ import annotations
+
+import argparse
+import datetime as _dt
+import os
+import sys
+import time
+
+sys.path.insert(0, os.path.dirname(os.path.dirname(os.path.abspath(__file__))))
+
+import numpy as np
+
+from adaptive_apex.health import HEALTH_DATA_DIR
+from adaptive_apex.health.authority import AuthorityLadder
+from adaptive_apex.health.checkers.alive import (
+    AliveBaselines, StageObservation, check_alive)
+from adaptive_apex.health.checkers.correct import mutation_drill, drill_receipt
+from adaptive_apex.health.checkers.grounded import Citation, HaltBoard, run_grounded_check
+from adaptive_apex.health.checkers.productive import StageWait, constraint_receipt
+from adaptive_apex.health.crew_page import render_crew_page
+from adaptive_apex.health.ledger import CheckReceipt, HarnessLedger
+from adaptive_apex.health.record_resolvers import (
+    kc4_pool_resolver, screen_verdict_resolver)
+from adaptive_apex.health.runbooks import VindicationLedger
+from adaptive_apex.health.self_test import run_self_test
+
+#: The three standing loops' progress ledgers — the ALIVE probe's inputs.
+LOOP_LEDGERS = {
+    "prospecting.loop": "data/prospecting/loop_progress.jsonl",
+    "tester.loop": "data/tester/loop_progress.jsonl",
+    "creation.loop": "data/loop_state/bg_progress.jsonl",
+}
+
+GRADED_CHECKERS = ("GROUNDED", "ALIVE", "PRODUCTIVE", "CORRECT")
+
+
+def _toy_gate(frame):
+    """The sandbox station set the mutation drill runs against (the real
+    data gate joins when its estimate mode is wired; the drill's job
+    tonight is proving the DRILL fires, which the self-test measures)."""
+    if "signal_next_close" in frame:
+        return False, "data_gate.lookahead"
+    if "close_dup" in frame and np.array_equal(frame["close_dup"], frame["close"]):
+        return False, "data_gate.duplicate"
+    if "regime" in frame:
+        lab = np.asarray(frame["regime"])
+        if not np.all(np.isin(lab, (0.0, 1.0, 2.0))):
+            return False, "regime_detect.smoothed_labels"
+    if "universe_flag" in frame and np.all(frame["universe_flag"] == 1):
+        return False, "data_gate.survivorship"
+    if "embargo_len" in frame and np.all(frame["embargo_len"] == 0):
+        return False, "standing_rules.embargo"
+    if "bar_size_d" in frame and "bar_size_4h" in frame:
+        return False, "data_gate.mixed_bars"
+    close = np.asarray(frame["close"])
+    if np.any(np.abs(np.diff(np.log(close))) > 0.05):
+        return False, "data_gate.price_basis"
+    return True, ""
+
+
+def run_weekly_heavy(run_on: str, receipts: list, ladder) -> None:
+    """The heavy-weekly tier: the harmony direction re-run (20-seed means,
+    the provenance's own bases — single seeds are noisy by measurement),
+    the governance enforcement-gap scan, and the H31 week reset."""
+    import statistics as _stats
+    from adaptive_apex.health.checkers.harmony import direction_receipt
+    from adaptive_apex.health.checkers.architecture import enforcement_gaps
+    from adaptive_apex.governance.ruling_register import RULINGS
+    import adaptive_apex.research.design_sims.harmonysim_repro as hsim
+
+    gains, chases = [], []
+    for i in range(20):
+        r = hsim.harmony_learning(seed=9000 + i)
+        gains.append(r["matured_genuine_gain"])
+        chases.append(r["chasing_false_multiple"])
+    covs_q, covs_n = [], []
+    for i in range(20):
+        c = hsim.coverage_quota(seed=9100 + i)
+        covs_q.append(c["coverage_quota"])
+        covs_n.append(c["coverage_none"])
+    receipts.append(direction_receipt(
+        run_on,
+        matured_gain=_stats.fmean(gains),
+        chasing_false_multiple=_stats.fmean(chases),
+        coverage_with_quota=_stats.fmean(covs_q),
+        coverage_without_quota=_stats.fmean(covs_n)))
+
+    binding = [r.ruling_id for r in RULINGS if r.binds]
+    gaps = enforcement_gaps(binding)
+    receipts.append(CheckReceipt(
+        run_on=run_on, checker="ARCHITECTURE", component_no=48,
+        component_label="Shared truth layer", question_id="ARCH.gaps",
+        outcome="GREEN" if not gaps else "AMBER", seed=None,
+        inputs_note=f"binding={len(binding)} scan=test-citations-only",
+        detail=("every binding ruling has a test citation" if not gaps
+                else f"{len(gaps)} binding rulings with no TEST citation "
+                f"(refusal/pin enforcement not yet scanned — the spec "
+                f"accepts all three): {gaps[:8]}...")))
+    # H32 for all three loops' learners, measured from their own logs
+    # (creation 2026-09-07; fabric + tester wired 2026-09-08).
+    from adaptive_apex.health.learning_health import (
+        analyze_creation_learning, analyze_fabric_learning,
+        analyze_tester_learning)
+    for analyze in (analyze_creation_learning, analyze_fabric_learning,
+                    analyze_tester_learning):
+        learn_receipts, _ = analyze(run_on)
+        receipts.extend(learn_receipts)
+
+    ladder.reset_week()   # H31: the false-alarm budget is weekly.
+
+
+def run_arch_light(run_on: str, receipts: list) -> None:
+    """ARCHITECTURE nightly light: append-only snapshots over the
+    load-bearing ledgers, orphan-citation scan over the health package."""
+    from adaptive_apex.health.checkers.architecture import (
+        AppendOnlyMonitor, orphan_citations)
+    from adaptive_apex.governance.ruling_register import RULINGS
+    import glob as _glob
+    mon = AppendOnlyMonitor()
+    for ledger_path in ("MILESTONE_LEDGER.md", "data/trials/kc4_pool.jsonl",
+                        "data/prospecting/fabric_ledger.jsonl",
+                        "data/tester/telemetry.jsonl",
+                        "data/health/harness_ledger.jsonl"):
+        verdict = mon.check_and_update(ledger_path)
+        receipts.append(CheckReceipt(
+            run_on=run_on, checker="ARCHITECTURE", component_no=48,
+            component_label="Shared truth layer",
+            question_id=f"ARCH.append_only.{os.path.basename(ledger_path)}",
+            outcome=verdict, seed=None, inputs_note=f"ledger={ledger_path}",
+            detail=("append-only holds" if verdict == "GREEN" else
+                    "first sight — snapshot taken" if verdict == "SKIPPED"
+                    else f"MUTATION: {ledger_path} history rewritten")))
+    ids = {r.ruling_id for r in RULINGS}
+    orphans = orphan_citations(
+        _glob.glob("adaptive_apex/health/*.py")
+        + _glob.glob("adaptive_apex/health/checkers/*.py"), ids)
+    # The register SELF-DECLARES incompleteness ("NOT the full history"),
+    # so an id absent from it is not proof of hallucination — it may be a
+    # ratified-but-unregistered ruling, which is the R-GOV-1 gap class
+    # itself (found live 2026-09-07: R-CL-28, ratified in addendum 196,
+    # absent from the machine register). AMBER, named as what it is.
+    receipts.append(CheckReceipt(
+        run_on=run_on, checker="ARCHITECTURE", component_no=50,
+        component_label="Harness itself", question_id="ARCH.orphans",
+        outcome="GREEN" if not orphans else "AMBER", seed=None,
+        inputs_note="scope=health package; register self-declares partial",
+        detail=("no citations outside the register" if not orphans else
+                f"ids cited but not in the machine register {orphans} — "
+                "either a hallucinated citation or a ratified ruling "
+                "owed its register entry (the R-GOV-1 class); resolve "
+                "against the ledger before treating as either")))
+
+
+def main() -> int:
+    ap = argparse.ArgumentParser()
+    ap.add_argument("--run-on", default=None)
+    ap.add_argument("--seed", type=int, default=None)
+    ap.add_argument("--weekly", action="store_true",
+                    help="force the heavy-weekly tier (otherwise Sundays)")
+    args = ap.parse_args()
+
+    # THE ONE CLOCK READ, at the edge.
+    now = time.time()
+    run_on = args.run_on or _dt.date.fromtimestamp(now).isoformat()
+    seed = args.seed if args.seed is not None else int(now) % (2**31)
+
+    ledger = HarnessLedger()
+    ladder = AuthorityLadder()
+    board = HaltBoard()
+    receipts = []
+
+    # 1. self-test first: authority rests on tonight's measured recall.
+    recalls = run_self_test(ladder, HEALTH_DATA_DIR, seed=seed)
+    receipts.append(CheckReceipt(
+        run_on=run_on, checker="CORRECT", component_no=50,
+        component_label="Harness itself", question_id="Q50.C1",
+        outcome="GREEN" if all(r == 1.0 for r in recalls.values()) else "RED",
+        seed=seed, inputs_note=f"suites={sorted(recalls)}",
+        detail=f"self-test recalls: {recalls}"))
+
+    # 2. GROUNDED over the real money/ruling stores.
+    screen = screen_verdict_resolver()
+    r, _ = run_grounded_check(
+        run_on, "screening.register", 2, "Screen-on-touch gate",
+        "PROSPECTING LOOP",
+        [Citation("BTC-USD", "bucket", "approved", output_ts=1)],
+        screen, board)
+    receipts.append(r)
+
+    # 3. ALIVE from the loops' own ledgers (age in days via mtime).
+    baselines = AliveBaselines()
+    for stage, path in LOOP_LEDGERS.items():
+        if not os.path.exists(path):
+            continue
+        age_days = (now - os.path.getmtime(path)) / 86400.0
+        obs = StageObservation(run_on, stage, age_ticks=age_days,
+                               queue_len=0, heartbeat_age=age_days)
+        rec, _ = check_alive(obs, baselines,
+                             {"prospecting.loop": 16, "tester.loop": 38,
+                              "creation.loop": 32}[stage],
+                             stage)
+        receipts.append(rec)
+
+    # 4. PRODUCTIVE: the constraint receipt (waits attributed when the
+    # latency ledger holds them; empty is reported, not invented).
+    receipts.append(constraint_receipt(run_on, []))
+
+    # 5. CORRECT: fresh-seeded mutation drill on the sandbox stations.
+    rng = np.random.default_rng(seed)
+    frame = {"close": 100 + np.cumsum(rng.standard_normal(300) * 0.4),
+             "regime": np.zeros(300)}
+    results = mutation_drill(_toy_gate, frame, seed=seed)
+    receipts.append(drill_receipt(run_on, results, seed=seed,
+                                  component_no=17,
+                                  component_label="Data gate"))
+
+    # 6. THE FULL BANK: every wired monitor, one receipt each (2026-09-05).
+    from adaptive_apex.health.monitors import (
+        MonitorContext, coverage_of, run_all)
+    from adaptive_apex.health.backfill import backfill
+    ctx = MonitorContext(run_on=run_on, now=now)
+    seeded = backfill(ctx)   # idempotent: history seeds baselines once
+    if seeded:
+        print(f"backfilled {len(seeded)} baselines from ledger history: "
+              f"{sum(seeded.values())} samples")
+    results = run_all(ctx)
+    lens_map = {"C": "CORRECT", "A": "ALIVE", "G": "GROUNDED",
+                "P": "PRODUCTIVE"}
+    for res in results:
+        comp_no = int(res.qid.split(".")[0][1:])
+        lens = lens_map[res.qid.split(".")[1][0]]
+        from adaptive_apex.health.question_bank import COMPONENTS
+        receipts.append(CheckReceipt(
+            run_on=run_on, checker=lens, component_no=comp_no,
+            component_label=COMPONENTS[comp_no][0], question_id=res.qid,
+            outcome=res.outcome, seed=None,
+            inputs_note=res.inputs_note or "see detail",
+            detail=res.detail))
+    mon_cov = coverage_of(results)
+
+    # 7. TIERS (fully-live wiring, 2026-09-07): ARCHITECTURE light every
+    # night; H29 rotation attested; heavy-weekly on Sundays or --weekly.
+    from adaptive_apex.health.scheduler import (
+        calendar_cell, is_weekly_boundary, rotation_for_night)
+    run_arch_light(run_on, receipts)
+    # The watcher watches the estate; the nightly watches the watcher.
+    hb_path = os.path.join(HEALTH_DATA_DIR, "watcher_heartbeat.json")
+    if os.path.exists(hb_path):
+        import json as _json
+        with open(hb_path, encoding="utf-8") as fh:
+            hb = _json.load(fh)
+        hb_age_min = (now - float(hb.get("last_cycle_epoch", 0))) / 60.0
+        receipts.append(CheckReceipt(
+            run_on=run_on, checker="ALIVE", component_no=50,
+            component_label="Harness itself", question_id="WATCH.heartbeat",
+            outcome="GREEN" if hb_age_min <= 15 else "RED", seed=None,
+            inputs_note=f"heartbeat_age_min={hb_age_min:.1f}",
+            detail=(f"watcher heartbeat {hb_age_min:.1f} min old "
+                    f"(cycle cadence 5 min)" if hb_age_min <= 15 else
+                    f"WATCHER DOWN: heartbeat {hb_age_min:.0f} min old — "
+                    "constant monitoring is not running")))
+    else:
+        receipts.append(CheckReceipt(
+            run_on=run_on, checker="ALIVE", component_no=50,
+            component_label="Harness itself", question_id="WATCH.heartbeat",
+            outcome="RED", seed=None, inputs_note="no heartbeat file",
+            detail="WATCHER NEVER RAN: no heartbeat file on disk"))
+    iso_week, weekday = calendar_cell(run_on)
+    rotated = rotation_for_night(list(range(1, 51)), iso_week, weekday)
+    receipts.append(CheckReceipt(
+        run_on=run_on, checker="CORRECT", component_no=50,
+        component_label="Harness itself", question_id="H29.rotation",
+        outcome="GREEN", seed=None,
+        inputs_note=f"iso_week={iso_week} weekday={weekday}",
+        detail=f"tonight's heavy-rotation seventh: {rotated}"))
+    # 8. v8 CAPABILITY light pass (2026-09-09, build steps 15-22): the
+    # inventory reconciliation, replay surface, shadow-ledger report,
+    # predictive signals and necessity lines — one call, its receipts
+    # appended to ATTESTED by the module itself; degraded mode never
+    # aborts the nightly.
+    from adaptive_apex.health.full_assurance import run_full_assurance
+    cap_report = run_full_assurance(run_on)
+    print(f"capability light pass: {cap_report['receipts']} receipts; "
+          f"limitations={cap_report['assurance_limitations']}")
+
+    weekly = args.weekly or is_weekly_boundary(run_on)
+    if weekly:
+        run_weekly_heavy(run_on, receipts, ladder)
+
+    for rec in receipts:
+        ledger.append(rec)
+    ladder.persist()
+
+    page = render_crew_page(ledger.receipts(), [], VindicationLedger(),
+                            run_on, graded_checkers=GRADED_CHECKERS,
+                            monitor_coverage=mon_cov)
+    print(f"{run_on}: {len(receipts)} receipts appended "
+          f"[tier={'weekly-heavy' if weekly else 'nightly-light'}]; "
+          f"self-test recalls {recalls}; bank {mon_cov['evaluated']}/"
+          f"{mon_cov['wired']} evaluated, "
+          f"{mon_cov['measuring_or_waiting']} measuring/waiting "
+          f"({mon_cov['unnamed_skips']} unnamed); crew page {page}")
+    return 0
+
+
+if __name__ == "__main__":
+    sys.exit(main())

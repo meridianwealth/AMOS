@@ -1,0 +1,375 @@
+{
+ "rows": [
+  {
+   "consumed_by": [],
+   "implementation_refs": [
+    "adaptive_apex/health/authority.py",
+    "adaptive_apex/health/backfill.py",
+    "adaptive_apex/health/ledger.py",
+    "adaptive_apex/prospecting/emission.py",
+    "adaptive_apex/prospecting/fabric_ledger.py",
+    "adaptive_apex/prospecting/frontier.py",
+    "adaptive_apex/prospecting/ledger_folds.py",
+    "adaptive_apex/research/forward_feedback.py",
+    "adaptive_apex/runtime/ambiguity.py",
+    "adaptive_apex/runtime/approval_ledger.py",
+    "adaptive_apex/runtime/evidence_ledger.py",
+    "adaptive_apex/runtime/lesson_ledger.py",
+    "adaptive_apex/runtime/prediction_ledger.py"
+   ],
+   "name": "health.ledger",
+   "owners": [
+    "fabric.loop"
+   ],
+   "requirement_refs": [
+    "health.ledger"
+   ],
+   "status": "current"
+  },
+  {
+   "consumed_by": [],
+   "implementation_refs": [
+    "adaptive_apex/health/finding.py"
+   ],
+   "name": "health.finding",
+   "owners": [],
+   "requirement_refs": [
+    "health.finding"
+   ],
+   "status": "current"
+  },
+  {
+   "consumed_by": [],
+   "implementation_refs": [
+    "adaptive_apex/health/graphs.py",
+    "adaptive_apex/health/lineage_probe.py"
+   ],
+   "name": "health.graphs",
+   "owners": [],
+   "requirement_refs": [
+    "health.graphs"
+   ],
+   "status": "current"
+  },
+  {
+   "consumed_by": [],
+   "implementation_refs": [
+    "adaptive_apex/health/finding.py",
+    "adaptive_apex/health/work_orders.py"
+   ],
+   "name": "health.work_orders",
+   "owners": [],
+   "requirement_refs": [
+    "health.work_orders"
+   ],
+   "status": "current"
+  },
+  {
+   "consumed_by": [],
+   "implementation_refs": [
+    "adaptive_apex/health/__init__.py",
+    "adaptive_apex/health/capability.py",
+    "adaptive_apex/health/checkers/__init__.py",
+    "adaptive_apex/health/checkers/alive.py",
+    "adaptive_apex/health/checkers/architecture.py",
+    "adaptive_apex/health/checkers/correct.py",
+    "adaptive_apex/health/checkers/double_loop.py",
+    "adaptive_apex/health/checkers/grounded.py",
+    "adaptive_apex/health/checkers/harmony.py",
+    "adaptive_apex/health/checkers/productive.py",
+    "adaptive_apex/health/crew_page.py",
+    "adaptive_apex/health/self_test.py",
+    "adaptive_apex/research/design_sims/checker_v6_ext.py",
+    "adaptive_apex/research/design_sims/checker_v6_sim.py",
+    "adaptive_apex/research/design_sims/checker_v8_sim.py",
+    "adaptive_apex/research/design_sims/checkersim.py"
+   ],
+   "name": "health.checkers",
+   "owners": [],
+   "requirement_refs": [
+    "health.checkers"
+   ],
+   "status": "current"
+  },
+  {
+   "consumed_by": [],
+   "implementation_refs": [
+    "adaptive_apex/health/question_bank.py"
+   ],
+   "name": "health.question_bank",
+   "owners": [],
+   "requirement_refs": [
+    "health.question_bank"
+   ],
+   "status": "current"
+  },
+  {
+   "consumed_by": [],
+   "implementation_refs": [
+    "adaptive_apex/health/monitors.py",
+    "adaptive_apex/health/watcher.py",
+    "adaptive_apex/research/decay_monitor.py",
+    "adaptive_apex/runtime/book_monitor.py",
+    "adaptive_apex/runtime/kill_conditions.py",
+    "adaptive_apex/runtime/latency_monitor.py",
+    "adaptive_apex/runtime/regime_exit.py",
+    "adaptive_apex/runtime/spread_monitor.py"
+   ],
+   "name": "health.monitors",
+   "owners": [],
+   "requirement_refs": [
+    "health.monitors"
+   ],
+   "status": "current"
+  },
+  {
+   "consumed_by": [],
+   "implementation_refs": [
+    "adaptive_apex/health/runbooks.py"
+   ],
+   "name": "health.runbooks",
+   "owners": [],
+   "requirement_refs": [
+    "health.runbooks"
+   ],
+   "status": "current"
+  },
+  {
+   "consumed_by": [],
+   "implementation_refs": [
+    "adaptive_apex/governance/authority.py",
+    "adaptive_apex/health/authority.py",
+    "adaptive_apex/research/design_sims/remediation_authority_sim.py",
+    "adaptive_apex/scenarios/family_f.py"
+   ],
+   "name": "health.authority",
+   "owners": [],
+   "requirement_refs": [
+    "health.authority"
+   ],
+   "status": "current"
+  },
+  {
+   "consumed_by": [],
+   "implementation_refs": [
+    "adaptive_apex/health/scheduler.py",
+    "adaptive_apex/health/watcher.py"
+   ],
+   "name": "health.scheduler",
+   "owners": [],
+   "requirement_refs": [
+    "health.scheduler"
+   ],
+   "status": "current"
+  },
+  {
+   "consumed_by": [],
+   "implementation_refs": [
+    "adaptive_apex/health/crew_page.py"
+   ],
+   "name": "health.crew_page",
+   "owners": [],
+   "requirement_refs": [
+    "health.crew_page"
+   ],
+   "status": "current"
+  },
+  {
+   "consumed_by": [],
+   "implementation_refs": [
+    "adaptive_apex/health/self_test.py"
+   ],
+   "name": "health.self_test",
+   "owners": [],
+   "requirement_refs": [
+    "health.self_test"
+   ],
+   "status": "current"
+  },
+  {
+   "consumed_by": [],
+   "implementation_refs": [
+    "adaptive_apex/health/tester_scoring.py"
+   ],
+   "name": "health.tester_scoring",
+   "owners": [],
+   "requirement_refs": [
+    "health.tester_scoring"
+   ],
+   "status": "current"
+  },
+  {
+   "consumed_by": [],
+   "implementation_refs": [
+    "adaptive_apex/health/learning_health.py",
+    "adaptive_apex/scenarios/family_k3_builders.py"
+   ],
+   "name": "health.learning_health",
+   "owners": [],
+   "requirement_refs": [
+    "health.learning_health"
+   ],
+   "status": "current"
+  },
+  {
+   "consumed_by": [],
+   "implementation_refs": [
+    "adaptive_apex/health/record_resolvers.py"
+   ],
+   "name": "health.record_resolvers",
+   "owners": [],
+   "requirement_refs": [
+    "health.record_resolvers"
+   ],
+   "status": "current"
+  },
+  {
+   "consumed_by": [],
+   "implementation_refs": [
+    "adaptive_apex/health/backfill.py"
+   ],
+   "name": "health.backfill",
+   "owners": [],
+   "requirement_refs": [
+    "health.backfill"
+   ],
+   "status": "current"
+  },
+  {
+   "consumed_by": [],
+   "implementation_refs": [
+    "adaptive_apex/health/watcher.py"
+   ],
+   "name": "health.watcher",
+   "owners": [],
+   "requirement_refs": [
+    "health.watcher"
+   ],
+   "status": "current"
+  },
+  {
+   "consumed_by": [],
+   "implementation_refs": [
+    "adaptive_apex/health/experiment_gate.py"
+   ],
+   "name": "health.experiment_gate",
+   "owners": [],
+   "requirement_refs": [
+    "health.experiment_gate"
+   ],
+   "status": "current"
+  },
+  {
+   "consumed_by": [],
+   "implementation_refs": [
+    "adaptive_apex/health/lineage_probe.py"
+   ],
+   "name": "health.lineage_probe",
+   "owners": [],
+   "requirement_refs": [
+    "health.lineage_probe"
+   ],
+   "status": "current"
+  },
+  {
+   "consumed_by": [],
+   "implementation_refs": [
+    "adaptive_apex/health/capability.py",
+    "adaptive_apex/scenarios/decline_staleness.py"
+   ],
+   "name": "health.capability",
+   "owners": [],
+   "requirement_refs": [
+    "health.capability"
+   ],
+   "status": "current"
+  },
+  {
+   "consumed_by": [],
+   "implementation_refs": [
+    "adaptive_apex/health/opportunity_replay.py",
+    "adaptive_apex/health/stage_probers.py"
+   ],
+   "name": "health.opportunity_replay",
+   "owners": [],
+   "requirement_refs": [
+    "health.opportunity_replay"
+   ],
+   "status": "current"
+  },
+  {
+   "consumed_by": [],
+   "implementation_refs": [
+    "adaptive_apex/health/remediation_controller.py",
+    "adaptive_apex/research/design_sims/remediation_authority_sim.py"
+   ],
+   "name": "health.remediation_controller",
+   "owners": [],
+   "requirement_refs": [
+    "health.remediation_controller"
+   ],
+   "status": "current"
+  },
+  {
+   "consumed_by": [],
+   "implementation_refs": [
+    "adaptive_apex/health/interface_questions.py",
+    "adaptive_apex/runtime/exposure_ladder.py",
+    "adaptive_apex/testing/composition.py"
+   ],
+   "name": "health.interface_questions",
+   "owners": [],
+   "requirement_refs": [
+    "health.interface_questions"
+   ],
+   "status": "current"
+  },
+  {
+   "consumed_by": [],
+   "implementation_refs": [
+    "adaptive_apex/health/predictive_signals.py"
+   ],
+   "name": "health.predictive_signals",
+   "owners": [],
+   "requirement_refs": [
+    "health.predictive_signals"
+   ],
+   "status": "current"
+  },
+  {
+   "consumed_by": [],
+   "implementation_refs": [
+    "adaptive_apex/health/gate_measurement.py"
+   ],
+   "name": "health.gate_measurement",
+   "owners": [],
+   "requirement_refs": [
+    "health.gate_measurement"
+   ],
+   "status": "current"
+  },
+  {
+   "consumed_by": [],
+   "implementation_refs": [
+    "adaptive_apex/health/full_assurance.py"
+   ],
+   "name": "health.full_assurance",
+   "owners": [],
+   "requirement_refs": [
+    "health.full_assurance"
+   ],
+   "status": "current"
+  }
+ ],
+ "statuses": [
+  "current",
+  "proposed",
+  "shadow",
+  "deprecated",
+  "missing",
+  "required",
+  "optional",
+  "experimental"
+ ],
+ "unheld_statuses_note": "v2.1 s5 cites fifteen lifecycle statuses; the seven beyond the ruled eight are unheld until the v2.1 document lands (I-class ask on record)"
+}

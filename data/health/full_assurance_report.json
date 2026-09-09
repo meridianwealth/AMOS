@@ -1,0 +1,21 @@
+{
+ "assurance_limitations": [
+  "none"
+ ],
+ "checker_words": {
+  "ALIVE": "not graded",
+  "ARCHITECTURE": "not graded",
+  "CAPABILITY": "watch",
+  "CORRECT": "not graded",
+  "DOUBLE_LOOP": "not graded",
+  "GROUNDED": "not graded",
+  "HARMONY": "not graded",
+  "PRODUCTIVE": "not graded"
+ },
+ "domain_percentages_reporting_only": {
+  "Harness itself": 22.2
+ },
+ "no_overall_number": "by ruling (2026-09-08; H19 upheld): no overall assurance number exists anywhere",
+ "receipts": 36,
+ "run_on": "2026-09-09"
+}

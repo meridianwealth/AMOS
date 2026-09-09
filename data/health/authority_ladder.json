@@ -1,0 +1,38 @@
+{
+ "alive.deadlines": {
+  "consecutive_false_alarms": 0,
+  "false_alarms": 0,
+  "mutation_recall": 1.0,
+  "quarantine_note": null,
+  "rung": "AMBER_ONLY",
+  "runs": 0,
+  "suite": "alive.deadlines"
+ },
+ "correct.mutation_drill": {
+  "consecutive_false_alarms": 0,
+  "false_alarms": 0,
+  "mutation_recall": 1.0,
+  "quarantine_note": null,
+  "rung": "AMBER_ONLY",
+  "runs": 0,
+  "suite": "correct.mutation_drill"
+ },
+ "grounded.deterministic": {
+  "consecutive_false_alarms": 0,
+  "false_alarms": 0,
+  "mutation_recall": 1.0,
+  "quarantine_note": null,
+  "rung": "AMBER_ONLY",
+  "runs": 0,
+  "suite": "grounded.deterministic"
+ },
+ "productive.charts": {
+  "consecutive_false_alarms": 0,
+  "false_alarms": 0,
+  "mutation_recall": 1.0,
+  "quarantine_note": null,
+  "rung": "AMBER_ONLY",
+  "runs": 0,
+  "suite": "productive.charts"
+ }
+}

@@ -1,0 +1,185 @@
+"""Authority: earned RED, the false-alarm ledger, quarantine, storm mode.
+Build step 8 — until this module grants it, every checker is AMBER-only,
+which is the ladder operating, not a gap.
+
+H12: only suites with 100% mutation recall AND a false-alarm rate under the
+ruled floor may raise RED. The ladder is the same one the testing loop
+rules for channels (M-R2/M-R3): one step per phase, at boundaries, shrunk
+toward initial.
+
+THE RULED FLOOR — this was the one blank value in the spec, resolved by
+research 2026-09-04 (operator instruction: resolve rulings by research):
+
+  FALSE_ALARM_FLOOR = 1/370 runs (ARL0 >= 370).
+
+* Basis, grade A: the Shewhart 3-sigma convention — an in-control process
+  false-alarms once per 1/0.0027 ~ 370 points. H8 already adopts exactly
+  this convention for the dashboard, so nothing new is chosen; the same
+  95%-family logic as R-CL-16.
+* Break-test, grade D (our arithmetic, stated): ~50 authorized nightly
+  suites x 7 nights / 370 ~ 0.95 expected false alarms/week, inside H31's
+  estate budget of 3/week. A floor of 1/100 would blow the budget at scale.
+* Honesty about small N: 1/370 cannot be CERTIFIED from a short history.
+  Authority therefore requires zero false alarms over >= MIN_RUNS_FOR_RED
+  recorded runs (the observable), while the floor governs REVOCATION as
+  history accumulates. Provisional under H16's pattern: re-ruled from
+  measurement.
+
+H10: two false alarms from one suite = QUARANTINED with a dated note until
+repaired and its mutation recall re-measured.
+
+H31 STORM MODE: an estate-wide false-alarm budget per week (initial 3 —
+the spec's stated initial, re-ruled from measurement). Over budget, ALL
+freeze authority is suspended (amber only) and any red requires
+corroboration by a second checker or a repeat.
+"""
+
+from __future__ import annotations
+
+import json
+import os
+from dataclasses import dataclass, field
+from typing import Dict, List, Optional, Tuple
+
+from . import HEALTH_DATA_DIR
+
+#: See module docstring. Grade A basis (Shewhart ARL0), provisional.
+FALSE_ALARM_FLOOR = 1.0 / 370.0
+
+#: Minimum recorded runs (with zero false alarms) before RED can be earned.
+#: Chosen a priori: three times the estate's matured-N floor of 20 — enough
+#: history that "zero false alarms" is evidence rather than absence of
+#: opportunity, small enough to be reachable in a phase of nightly runs.
+MIN_RUNS_FOR_RED = 60
+
+#: H31's stated initial estate budget, re-ruled from measurement.
+STORM_BUDGET_PER_WEEK = 3
+
+#: H10: two strikes and the suite is quarantined.
+QUARANTINE_STRIKES = 2
+
+LADDER_BASENAME = "authority_ladder.json"
+
+#: Ladder rungs, from the spec's authority_ladder (shared with channels).
+RED_TRIGGER = "RED_TRIGGER"
+AMBER_ONLY = "AMBER_ONLY"
+QUARANTINED = "QUARANTINED"
+
+
+@dataclass
+class SuiteRecord:
+    """One suite's earned standing. All counts are appended by runs; the
+    rung moves only at boundaries (one step per phase)."""
+
+    suite: str
+    rung: str = AMBER_ONLY
+    runs: int = 0
+    false_alarms: int = 0
+    consecutive_false_alarms: int = 0
+    mutation_recall: Optional[float] = None   #: Last measured, 0..1.
+    quarantine_note: Optional[str] = None
+
+    def record_run(self, false_alarm: bool, run_on: str) -> None:
+        self.runs += 1
+        if false_alarm:
+            self.false_alarms += 1
+            self.consecutive_false_alarms += 1
+            if self.consecutive_false_alarms >= QUARANTINE_STRIKES:
+                self.rung = QUARANTINED
+                self.quarantine_note = (
+                    f"{run_on}: {QUARANTINE_STRIKES} consecutive false "
+                    "alarms (H10); repair and re-measure mutation recall "
+                    "before any rung above QUARANTINED")
+        else:
+            self.consecutive_false_alarms = 0
+
+    @property
+    def false_alarm_rate(self) -> Optional[float]:
+        return (self.false_alarms / self.runs) if self.runs else None
+
+    def eligible_for_red(self) -> Tuple[bool, str]:
+        """The H12 gate, both conditions, with the small-N honesty rule."""
+        if self.rung == QUARANTINED:
+            return False, "quarantined (H10)"
+        if self.mutation_recall is None:
+            return False, "mutation recall unmeasured"
+        if self.mutation_recall < 1.0:
+            return False, (f"mutation recall {self.mutation_recall:.2f} < "
+                           "1.00 on planted breaks")
+        if self.runs < MIN_RUNS_FOR_RED:
+            return False, (f"history too short: {self.runs}/"
+                           f"{MIN_RUNS_FOR_RED} runs")
+        if self.false_alarms > 0 and self.false_alarm_rate > FALSE_ALARM_FLOOR:
+            return False, (f"false-alarm rate {self.false_alarm_rate:.4f} "
+                           f"over the ruled floor {FALSE_ALARM_FLOOR:.4f}")
+        return True, "100% planted recall, rate under floor"
+
+    def step_at_boundary(self) -> str:
+        """One step per phase, at boundaries only (M-R2/M-R3 pattern).
+        Demotion is immediate via quarantine; promotion is stepped."""
+        if self.rung == QUARANTINED:
+            # Repair path: recall re-measured at 1.0 lifts to AMBER_ONLY.
+            if self.mutation_recall == 1.0 and self.consecutive_false_alarms == 0:
+                self.rung = AMBER_ONLY
+                self.quarantine_note = None
+            return self.rung
+        ok, _ = self.eligible_for_red()
+        if self.rung == AMBER_ONLY and ok:
+            self.rung = RED_TRIGGER
+        elif self.rung == RED_TRIGGER and not ok:
+            self.rung = AMBER_ONLY
+        return self.rung
+
+    def effective_outcome(self, raw_outcome: str) -> str:
+        """What the estate sees: a RED from an unauthorized suite is AMBER.
+        The raw verdict is still on the receipt — authority shapes action,
+        never the record."""
+        if raw_outcome == "RED" and self.rung != RED_TRIGGER:
+            return "AMBER"
+        return raw_outcome
+
+
+class AuthorityLadder:
+    """All suites' standings, persisted. Storm mode lives here because it
+    is an authority question, not a scheduling one."""
+
+    def __init__(self, root: str = HEALTH_DATA_DIR) -> None:
+        self.root = root
+        self.path = os.path.join(root, LADDER_BASENAME)
+        self.suites: Dict[str, SuiteRecord] = {}
+        if os.path.exists(self.path):
+            with open(self.path, encoding="utf-8") as fh:
+                for name, raw in json.load(fh).items():
+                    self.suites[name] = SuiteRecord(**raw)
+        self.week_false_alarms: int = 0
+
+    def suite(self, name: str) -> SuiteRecord:
+        return self.suites.setdefault(name, SuiteRecord(suite=name))
+
+    def persist(self) -> None:
+        os.makedirs(self.root, exist_ok=True)
+        with open(self.path, "w", encoding="utf-8") as fh:
+            json.dump({k: vars(v) for k, v in self.suites.items()}, fh,
+                      sort_keys=True, indent=1)
+
+    # ---- H31 storm mode --------------------------------------------------
+
+    def record_week_false_alarm(self) -> None:
+        self.week_false_alarms += 1
+
+    def reset_week(self) -> None:
+        self.week_false_alarms = 0
+
+    @property
+    def storm(self) -> bool:
+        return self.week_false_alarms > STORM_BUDGET_PER_WEEK
+
+    def estate_outcome(self, suite_name: str, raw_outcome: str,
+                       corroborated: bool = False) -> str:
+        """The final verdict the freeze board acts on. In storm mode every
+        red needs corroboration by a second checker or a repeat; without
+        it, amber."""
+        eff = self.suite(suite_name).effective_outcome(raw_outcome)
+        if eff == "RED" and self.storm and not corroborated:
+            return "AMBER"
+        return eff

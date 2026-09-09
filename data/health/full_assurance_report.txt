@@ -1,0 +1,15 @@
+AMOS FULL ASSURANCE — 2026-09-09
+
+  CORRECT        not graded
+  ALIVE          not graded
+  GROUNDED       not graded
+  PRODUCTIVE     not graded
+  ARCHITECTURE   not graded
+  DOUBLE_LOOP    not graded
+  HARMONY        not graded
+  CAPABILITY     watch
+
+per-domain green shares (REPORTING ONLY — verdicts are the words above):
+  Harness itself                   22.2%
+
+by ruling (2026-09-08; H19 upheld): no overall assurance number exists anywhere

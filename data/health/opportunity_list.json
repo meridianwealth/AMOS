@@ -1,0 +1,178 @@
+{
+ "definition": {
+  "ruled_by": "Hussain, 2026-09-09 (session; ledger addendum 223)",
+  "criterion": "top 3 daily gainers per day, past week (2026-09-02..08), Kraken spot, Sharia-screened tradeable universe only (spot-route + lookthrough-admitted + board-admitted; research-only excluded)",
+  "method": "close vs previous close, UTC daily OHLC from Kraken public API; fetched 2026-09-09 by a script kept OUTSIDE the repo (H37: the checker never self-scrapes; the fetch was operator-directed)",
+  "universe_snapshot": "universe_u-2026-09-08.json (547 USD pairs matched)"
+ },
+ "opportunities": [
+  {
+   "opportunity_id": "OPP-2026-09-02-1",
+   "date": "2026-09-02",
+   "asset": "AKE-USD",
+   "move_type": "daily_top_gainer",
+   "size_bps": 8838.3,
+   "duration_days": 1.0
+  },
+  {
+   "opportunity_id": "OPP-2026-09-02-2",
+   "date": "2026-09-02",
+   "asset": "KEEP-USD",
+   "move_type": "daily_top_gainer",
+   "size_bps": 5222.0,
+   "duration_days": 1.0
+  },
+  {
+   "opportunity_id": "OPP-2026-09-02-3",
+   "date": "2026-09-02",
+   "asset": "T-USD",
+   "move_type": "daily_top_gainer",
+   "size_bps": 4779.0,
+   "duration_days": 1.0
+  },
+  {
+   "opportunity_id": "OPP-2026-09-03-1",
+   "date": "2026-09-03",
+   "asset": "IDOS-USD",
+   "move_type": "daily_top_gainer",
+   "size_bps": 6086.1,
+   "duration_days": 1.0
+  },
+  {
+   "opportunity_id": "OPP-2026-09-03-2",
+   "date": "2026-09-03",
+   "asset": "EDGEX-USD",
+   "move_type": "daily_top_gainer",
+   "size_bps": 3975.5,
+   "duration_days": 1.0
+  },
+  {
+   "opportunity_id": "OPP-2026-09-03-3",
+   "date": "2026-09-03",
+   "asset": "HNT-USD",
+   "move_type": "daily_top_gainer",
+   "size_bps": 3785.6,
+   "duration_days": 1.0
+  },
+  {
+   "opportunity_id": "OPP-2026-09-04-1",
+   "date": "2026-09-04",
+   "asset": "BDXN-USD",
+   "move_type": "daily_top_gainer",
+   "size_bps": 27567.6,
+   "duration_days": 1.0
+  },
+  {
+   "opportunity_id": "OPP-2026-09-04-2",
+   "date": "2026-09-04",
+   "asset": "BLZ-USD",
+   "move_type": "daily_top_gainer",
+   "size_bps": 6809.0,
+   "duration_days": 1.0
+  },
+  {
+   "opportunity_id": "OPP-2026-09-04-3",
+   "date": "2026-09-04",
+   "asset": "UAI-USD",
+   "move_type": "daily_top_gainer",
+   "size_bps": 3416.1,
+   "duration_days": 1.0
+  },
+  {
+   "opportunity_id": "OPP-2026-09-05-1",
+   "date": "2026-09-05",
+   "asset": "AKE-USD",
+   "move_type": "daily_top_gainer",
+   "size_bps": 4052.1,
+   "duration_days": 1.0
+  },
+  {
+   "opportunity_id": "OPP-2026-09-05-2",
+   "date": "2026-09-05",
+   "asset": "ARB-USD",
+   "move_type": "daily_top_gainer",
+   "size_bps": 3434.4,
+   "duration_days": 1.0
+  },
+  {
+   "opportunity_id": "OPP-2026-09-05-3",
+   "date": "2026-09-05",
+   "asset": "SUSHI-USD",
+   "move_type": "daily_top_gainer",
+   "size_bps": 3410.5,
+   "duration_days": 1.0
+  },
+  {
+   "opportunity_id": "OPP-2026-09-06-1",
+   "date": "2026-09-06",
+   "asset": "NOCK-USD",
+   "move_type": "daily_top_gainer",
+   "size_bps": 5867.9,
+   "duration_days": 1.0
+  },
+  {
+   "opportunity_id": "OPP-2026-09-06-2",
+   "date": "2026-09-06",
+   "asset": "RAY-USD",
+   "move_type": "daily_top_gainer",
+   "size_bps": 4105.4,
+   "duration_days": 1.0
+  },
+  {
+   "opportunity_id": "OPP-2026-09-06-3",
+   "date": "2026-09-06",
+   "asset": "RNBW-USD",
+   "move_type": "daily_top_gainer",
+   "size_bps": 3972.7,
+   "duration_days": 1.0
+  },
+  {
+   "opportunity_id": "OPP-2026-09-07-1",
+   "date": "2026-09-07",
+   "asset": "DENT-USD",
+   "move_type": "daily_top_gainer",
+   "size_bps": 2594.3,
+   "duration_days": 1.0
+  },
+  {
+   "opportunity_id": "OPP-2026-09-07-2",
+   "date": "2026-09-07",
+   "asset": "UAI-USD",
+   "move_type": "daily_top_gainer",
+   "size_bps": 2193.0,
+   "duration_days": 1.0
+  },
+  {
+   "opportunity_id": "OPP-2026-09-07-3",
+   "date": "2026-09-07",
+   "asset": "PIEVERSE-USD",
+   "move_type": "daily_top_gainer",
+   "size_bps": 2174.9,
+   "duration_days": 1.0
+  },
+  {
+   "opportunity_id": "OPP-2026-09-08-1",
+   "date": "2026-09-08",
+   "asset": "BKS-USD",
+   "move_type": "daily_top_gainer",
+   "size_bps": 4388.9,
+   "duration_days": 1.0
+  },
+  {
+   "opportunity_id": "OPP-2026-09-08-2",
+   "date": "2026-09-08",
+   "asset": "VVV-USD",
+   "move_type": "daily_top_gainer",
+   "size_bps": 3212.0,
+   "duration_days": 1.0
+  },
+  {
+   "opportunity_id": "OPP-2026-09-08-3",
+   "date": "2026-09-08",
+   "asset": "SODA-USD",
+   "move_type": "daily_top_gainer",
+   "size_bps": 2295.5,
+   "duration_days": 1.0
+  }
+ ]
+}
