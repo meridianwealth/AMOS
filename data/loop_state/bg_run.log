@@ -1288,3 +1288,27 @@ C:\Users\info\AppData\Local\Python\pythoncore-3.14-64\Lib\site-packages\sklearn\
   [AUDZAR.FOREX|breakout] pilot survivor S-BG-7501 — judging
   [AUDZAR.FOREX|divergence] pilot survivor S-BG-7505 — judging
   [CADAUD.FOREX|ma_crossover] pilot survivor S-BG-7508 — judging
+  [CADEUR.FOREX|short_term_reversal] pilot survivor S-BG-7513 — judging
+  [CADEUR.FOREX|vcp] pilot survivor S-BG-7515 — judging
+  [CADGBP.FOREX|seasonality] pilot survivor S-BG-7517 — judging
+  [CADGBP.FOREX|vcp] pilot survivor S-BG-7521 — judging
+  [CADGBP.FOREX|divergence] pilot survivor S-BG-7523 — judging
+  [CADGBP.FOREX|martingale_dca] pilot survivor S-BG-7525 — judging
+C:\Users\info\AppData\Local\Python\pythoncore-3.14-64\Lib\site-packages\sklearn\base.py:1336: ConvergenceWarning: Number of distinct clusters (2) found smaller than n_clusters (3). Possibly due to duplicate points in X.
+  return fit_method(estimator, *args, **kwargs)
+  [CADMXN.FOREX|value] pilot survivor S-BG-7527 — judging
+  [CADMXN.FOREX|divergence] pilot survivor S-BG-7529 — judging
+  [CADSEK.FOREX|value] pilot survivor S-BG-7547 — judging
+  [CADSEK.FOREX|short_term_reversal] pilot survivor S-BG-7549 — judging
+  [CADSEK.FOREX|divergence] pilot survivor S-BG-7553 — judging
+  [CADUSD.FOREX|ma_crossover] pilot survivor S-BG-7560 — judging
+  [CADUSD.FOREX|vcp] pilot survivor S-BG-7562 — judging
+  [CADZAR.FOREX|seasonality] pilot survivor S-BG-7566 — judging
+  [CADZAR.FOREX|short_term_reversal] pilot survivor S-BG-7568 — judging
+  [CADZAR.FOREX|breakout] pilot survivor S-BG-7570 — judging
+  [CADZAR.FOREX|stoch_rsi] pilot survivor S-BG-7572 — judging
+  [CADZAR.FOREX|bollinger_squeeze] pilot survivor S-BG-7574 — judging
+  [CADZAR.FOREX|vcp] pilot survivor S-BG-7576 — judging
+  [CADZAR.FOREX|divergence] pilot survivor S-BG-7578 — judging
+  [CHFAUD.FOREX|value] pilot survivor S-BG-7582 — judging
+  [CHFAUD.FOREX|short_term_reversal] pilot survivor S-BG-7584 — judging

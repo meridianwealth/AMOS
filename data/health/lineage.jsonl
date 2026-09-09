@@ -475,3 +475,13 @@
 {"action": "write", "fact_type": "screen_buckets", "task": "fabric.loop", "tick": 20260909}
 {"action": "write", "fact_type": "presence_records", "task": "fabric.loop", "tick": 20260909}
 {"action": "write", "fact_type": "instrument_universe_synced", "task": "fabric.loop", "tick": 20260909}
+{"action": "read", "fact_type": "bg_passes", "task": "tester.loop", "tick": 20260909}
+{"action": "read", "fact_type": "scorecard", "task": "tester.loop", "tick": 20260909}
+{"action": "read", "fact_type": "kc4_pool", "task": "tester.loop", "tick": 20260909}
+{"action": "read", "fact_type": "tester_registry", "task": "tester.loop", "tick": 20260909}
+{"action": "write", "fact_type": "tester_registry", "task": "tester.loop", "tick": 20260909}
+{"action": "write", "fact_type": "t0_parity", "task": "tester.loop", "tick": 20260909}
+{"action": "write", "fact_type": "t1_state", "task": "tester.loop", "tick": 20260909}
+{"action": "write", "fact_type": "telemetry", "task": "tester.loop", "tick": 20260909}
+{"action": "write", "fact_type": "t2_status", "task": "tester.loop", "tick": 20260909}
+{"action": "write", "fact_type": "tester_progress", "task": "tester.loop", "tick": 20260909}
