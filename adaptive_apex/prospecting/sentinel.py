@@ -94,17 +94,74 @@ class SentinelReading:
             )
 
 
+#: STALENESS floor (2026-09-09, ledger addendum 226). A listed crypto
+#: asset trades 24/7 — a vendor printing no daily bar for a month is a
+#: data defect, not thin trading (the Lo-MacKinlay/Lesmond caveat is
+#: about missing returns WITHIN a live series, and is answered by never
+#: auto-delisting: staleness fails QUALITY, which parks, never removes).
+#: Threshold basis, grade D (own cache, 353 series, measured 2026-09-09):
+#: the last-bar age distribution is bimodal — 260 series <=10d, 83 >365d,
+#: TEN in the whole 11-365d band — so any value in the gap is robust;
+#: 30 sits at the gap's near edge to catch decay early.
+STALE_MAX_AGE_DAYS = 30
+
+#: IDENTITY ratio ceiling (same addendum). The vendor's series must be
+#: about the SAME ASSET the venue lists: cached-last vs venue reference
+#: price beyond 3x fails quality as a probable ticker collision. Basis,
+#: grade D: fresh series' median drift measured 1.04x while the 15 live
+#: collisions sat at 3.1x-1,697x (JUP, ARB, CYBER, LAYER...); 3x is
+#: generous to real drift and an order of magnitude under every measured
+#: collision. Ince-Porter 2006 (grade A) is the screen precedent;
+#: Alexander-Dakos 2020 (grade A) the crypto-vendor-identity precedent.
+IDENTITY_MAX_RATIO = 3.0
+
+
+def _age_days(last_date: str, as_of: str) -> Optional[int]:
+    try:
+        import datetime as _dt
+        d0 = _dt.date.fromisoformat(str(last_date)[:10])
+        d1 = _dt.date.fromisoformat(str(as_of)[:10])
+        return (d1 - d0).days
+    except (ValueError, TypeError):
+        return None
+
+
 def compute_sentinel(series: Sequence[Tuple[str, float]], *, instrument: str,
                      venue: str, computed_on: str,
                      min_bars: int = MIN_BARS,
-                     dollar_volumes: Optional[Sequence[float]] = None
+                     dollar_volumes: Optional[Sequence[float]] = None,
+                     reference_price: Optional[float] = None
                      ) -> SentinelReading:
     """Quality probe first, then moments. Never raises on bad data — a bad
-    series is a finding, and it comes back as a failed-quality reading."""
+    series is a finding, and it comes back as a failed-quality reading.
+
+    ``reference_price`` is the venue's own current price (an edge-fetched
+    snapshot, threaded in — never fetched here): supplied, it powers the
+    identity check; absent, identity is a NAMED gap, never a silent pass.
+    """
     reasons = []
     n = len(series)
     if n < min_bars:
         reasons.append(f"{n} bars < {min_bars} minimum")
+    if series:
+        age = _age_days(series[-1][0], computed_on)
+        if age is not None and age > STALE_MAX_AGE_DAYS:
+            reasons.append(
+                f"stale series: last bar {series[-1][0]} is {age}d old "
+                f"(> {STALE_MAX_AGE_DAYS}d; a listed 24/7 asset without a "
+                "month of bars is a data defect — dead or wrong-entity "
+                "vendor series, the AUSD/USDS class)")
+        if (reference_price is not None and reference_price > 0
+                and series[-1][1] and series[-1][1] > 0):
+            ratio = abs(math.log(series[-1][1] / reference_price))
+            if ratio > math.log(IDENTITY_MAX_RATIO):
+                reasons.append(
+                    f"identity mismatch: cached last {series[-1][1]:.6g} "
+                    f"vs venue reference {reference_price:.6g} "
+                    f"({math.exp(ratio):.1f}x apart, ceiling "
+                    f"{IDENTITY_MAX_RATIO}x) — probable ticker collision, "
+                    "the vendor series is about a different asset "
+                    "(the JUP/ARB class)")
     bad_values = sum(1 for _, c in series
                      if c is None or not math.isfinite(c) or c <= 0)
     if bad_values:

@@ -24,6 +24,12 @@ Grade B throughout, and labelled so. The category rules:
   genuinely split), liquid-staking derivatives, fiat stablecoins (a
   payment instrument, but a zero-return asset is no strategy candidate
   either way). Recorded open, decided by neither default.
+  *(2026-09-08, operator ruling, addendum 216: NL names are now ADMITTED
+  pending lookthrough — the category verdict stays NL, the gate admits
+  with "LOOKTHROUGH REVIEW OWED" on the row and a standing amber;
+  ~~STABLE stays held out, on strategy grounds, not Sharia grounds.~~
+  Overruled same day, addendum 217: nothing is left out of the universe
+  on strategy grounds — stables admit like every other lookthrough.)*
 
 **§8 REMAINS SOVEREIGN.** The ratified Group A ten are the core of the
 tradeable set and are not re-screened here; the ratified Group B four
@@ -72,6 +78,24 @@ CATEGORY_RULES = {
     "STABLE": ("NEEDS_LOOKTHROUGH", "payment instrument to several "
                "boards, but a zero-return asset is no strategy "
                "candidate regardless"),
+    # Added 2026-09-08 (operator ruling, addendum 215):
+    "GAMBLING": ("FAIL", "maisir — games of chance / prediction "
+                         "wagering platforms; the framework's own "
+                         "casino line, given its category"),
+    "GOLD_ALLOCATED": ("PASS", "AAOIFI Shari'ah Standard No. 57: fully "
+                               "allocated serial-numbered Good Delivery "
+                               "bars, constructive possession via "
+                               "documented per-bar ownership moving with "
+                               "the token, spot settlement at venue; "
+                               "screened 2026-09-08 (addendum 218), "
+                               "grade-B evidence — issuer docs plus "
+                               "third-party attestations, no formal "
+                               "board certification"),
+    "UNREVIEWED": ("PASS", "OPERATOR RULING 2026-09-08: admitted "
+                           "pending review — NO FUNCTION SCREEN HAS "
+                           "RUN on this token; review owed, standing "
+                           "amber on the health surface until "
+                           "re-categorised by actual function research"),
 }
 
 #: (symbol, category, approx market-cap rank snapshot).
@@ -105,6 +129,25 @@ CANDIDATES = (
     ("CRO", "EXCHANGE_TOKEN", 77), ("OKB", "EXCHANGE_TOKEN", 78),
     ("USDT", "STABLE", 79), ("USDC", "STABLE", 80),
 )
+
+# Kraken full-book batch, operator-ruled 2026-09-08 (addendum 214): the
+# listings feed offered 587 never-seen symbols; every one whose protocol
+# function could be grounded is categorised in the batch module (same
+# grade-B framework, claims auditable per row); the rest stay queued
+# AWAITING_CATEGORY, fail-closed. The original table above is untouched.
+from adaptive_apex.compliance.kraken_batch_2026_09_08 import (  # noqa: E402
+    BATCH_2026_09_08)
+# Unreviewed admissions + gambling fails, operator-ruled 2026-09-08
+# (addendum 215) — see the module's own header for the honesty terms.
+from adaptive_apex.compliance.kraken_unreviewed_2026_09_08 import (  # noqa: E402
+    UNREVIEWED_2026_09_08)
+# Gold tokens screened under AAOIFI No. 57, operator-ruled 2026-09-08
+# (addendum 218) — the screen's evidence and stated gaps live in the
+# module's own header.
+from adaptive_apex.compliance.kraken_gold_2026_09_08 import (  # noqa: E402
+    GOLD_2026_09_08)
+CANDIDATES = CANDIDATES + tuple(BATCH_2026_09_08) \
+    + tuple(UNREVIEWED_2026_09_08) + tuple(GOLD_2026_09_08)
 
 
 def classify(symbol: str):

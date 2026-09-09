@@ -359,6 +359,320 @@
     "health.full_assurance"
    ],
    "status": "current"
+  },
+  {
+   "consumed_by": [
+    "fabric.loop"
+   ],
+   "implementation_refs": [
+    "adaptive_apex/prospecting/universe_graph.py"
+   ],
+   "name": "prospecting.universe_graph",
+   "owners": [],
+   "requirement_refs": [
+    "prospecting.universe_graph"
+   ],
+   "status": "current"
+  },
+  {
+   "consumed_by": [],
+   "implementation_refs": [
+    "adaptive_apex/prospecting/screening_gate.py"
+   ],
+   "name": "prospecting.screen_on_touch",
+   "owners": [],
+   "requirement_refs": [
+    "prospecting.screen_on_touch"
+   ],
+   "status": "current"
+  },
+  {
+   "consumed_by": [],
+   "implementation_refs": [
+    "adaptive_apex/prospecting/focus_allocator.py",
+    "adaptive_apex/prospecting/light_scan.py"
+   ],
+   "name": "prospecting.attention_ladder",
+   "owners": [],
+   "requirement_refs": [
+    "prospecting.attention_ladder"
+   ],
+   "status": "current"
+  },
+  {
+   "consumed_by": [],
+   "implementation_refs": [
+    "adaptive_apex/prospecting/attention_index.py"
+   ],
+   "name": "prospecting.attention_index",
+   "owners": [],
+   "requirement_refs": [
+    "prospecting.attention_index"
+   ],
+   "status": "current"
+  },
+  {
+   "consumed_by": [],
+   "implementation_refs": [
+    "adaptive_apex/prospecting/budget_governor.py"
+   ],
+   "name": "prospecting.budget_governor",
+   "owners": [],
+   "requirement_refs": [
+    "prospecting.budget_governor"
+   ],
+   "status": "current"
+  },
+  {
+   "consumed_by": [],
+   "implementation_refs": [
+    "adaptive_apex/prospecting/frontier.py"
+   ],
+   "name": "prospecting.frontier_ledger",
+   "owners": [
+    "fabric.loop"
+   ],
+   "requirement_refs": [
+    "prospecting.frontier_ledger"
+   ],
+   "status": "current"
+  },
+  {
+   "consumed_by": [],
+   "implementation_refs": [
+    "adaptive_apex/prospecting/fabric_ledger.py",
+    "adaptive_apex/prospecting/ledger_folds.py"
+   ],
+   "name": "prospecting.fabric_ledger",
+   "owners": [
+    "fabric.loop"
+   ],
+   "requirement_refs": [
+    "prospecting.fabric_ledger"
+   ],
+   "status": "current"
+  },
+  {
+   "consumed_by": [],
+   "implementation_refs": [
+    "adaptive_apex/prospecting/return_router.py"
+   ],
+   "name": "prospecting.attribution_router",
+   "owners": [],
+   "requirement_refs": [
+    "prospecting.attribution_router"
+   ],
+   "status": "current"
+  },
+  {
+   "consumed_by": [],
+   "implementation_refs": [
+    "adaptive_apex/prospecting/emission.py",
+    "adaptive_apex/prospecting/sentinel.py"
+   ],
+   "name": "prospecting.sentinel",
+   "owners": [],
+   "requirement_refs": [
+    "prospecting.sentinel"
+   ],
+   "status": "current"
+  },
+  {
+   "consumed_by": [],
+   "implementation_refs": [
+    "adaptive_apex/prospecting/catalogue_discovery.py"
+   ],
+   "name": "prospecting.catalogue_discovery",
+   "owners": [],
+   "requirement_refs": [
+    "prospecting.catalogue_discovery"
+   ],
+   "status": "current"
+  },
+  {
+   "consumed_by": [],
+   "implementation_refs": [
+    "adaptive_apex/prospecting/targeting_table.py"
+   ],
+   "name": "prospecting.targeting_table",
+   "owners": [
+    "fabric.loop"
+   ],
+   "requirement_refs": [
+    "prospecting.targeting_table"
+   ],
+   "status": "current"
+  },
+  {
+   "consumed_by": [],
+   "implementation_refs": [
+    "adaptive_apex/prospecting/pre_screener.py"
+   ],
+   "name": "prospecting.pre_screener",
+   "owners": [],
+   "requirement_refs": [
+    "prospecting.pre_screener"
+   ],
+   "status": "current"
+  },
+  {
+   "consumed_by": [],
+   "implementation_refs": [
+    "adaptive_apex/prospecting/crowding.py",
+    "adaptive_apex/prospecting/crowding_harness.py"
+   ],
+   "name": "prospecting.crowding_meter",
+   "owners": [],
+   "requirement_refs": [
+    "prospecting.crowding_meter"
+   ],
+   "status": "current"
+  },
+  {
+   "consumed_by": [
+    "fabric.loop"
+   ],
+   "implementation_refs": [
+    "adaptive_apex/prospecting/bucket_admission.py",
+    "adaptive_apex/prospecting/fresh_screen.py",
+    "adaptive_apex/prospecting/presence.py",
+    "adaptive_apex/prospecting/presence_seeding.py"
+   ],
+   "name": "prospecting.presence_buckets",
+   "owners": [
+    "fabric.loop"
+   ],
+   "requirement_refs": [
+    "prospecting.presence_buckets"
+   ],
+   "status": "current"
+  },
+  {
+   "consumed_by": [],
+   "implementation_refs": [
+    "adaptive_apex/prospecting/timeframe_labels.py",
+    "adaptive_apex/series/__init__.py",
+    "adaptive_apex/series/alignment.py"
+   ],
+   "name": "prospecting.timeframe_labels",
+   "owners": [],
+   "requirement_refs": [
+    "prospecting.timeframe_labels"
+   ],
+   "status": "current"
+  },
+  {
+   "consumed_by": [],
+   "implementation_refs": [
+    "adaptive_apex/prospecting/condition_stamps.py",
+    "adaptive_apex/research/spawn_priors.py"
+   ],
+   "name": "prospecting.condition_stamps",
+   "owners": [],
+   "requirement_refs": [
+    "prospecting.condition_stamps"
+   ],
+   "status": "current"
+  },
+  {
+   "consumed_by": [],
+   "implementation_refs": [
+    "adaptive_apex/prospecting/kraken_listing_feed.py"
+   ],
+   "name": "prospecting.listing_feed",
+   "owners": [],
+   "requirement_refs": [
+    "prospecting.listing_feed"
+   ],
+   "status": "current"
+  },
+  {
+   "consumed_by": [
+    "creation.loop"
+   ],
+   "implementation_refs": [
+    "adaptive_apex/prospecting/creation_universe_sync.py"
+   ],
+   "name": "prospecting.universe_bridge",
+   "owners": [
+    "fabric.loop"
+   ],
+   "requirement_refs": [
+    "prospecting.universe_bridge"
+   ],
+   "status": "current"
+  },
+  {
+   "consumed_by": [],
+   "implementation_refs": [
+    "adaptive_apex/prospecting/exploration_slice.py"
+   ],
+   "name": "prospecting.exploration_slice",
+   "owners": [],
+   "requirement_refs": [
+    "prospecting.exploration_slice"
+   ],
+   "status": "current"
+  },
+  {
+   "consumed_by": [],
+   "implementation_refs": [
+    "adaptive_apex/prospecting/emission.py"
+   ],
+   "name": "prospecting.emission_tick",
+   "owners": [],
+   "requirement_refs": [
+    "prospecting.emission_tick"
+   ],
+   "status": "current"
+  },
+  {
+   "consumed_by": [],
+   "implementation_refs": [
+    "adaptive_apex/prospecting/change_detector.py"
+   ],
+   "name": "prospecting.change_detector",
+   "owners": [],
+   "requirement_refs": [
+    "prospecting.change_detector"
+   ],
+   "status": "current"
+  },
+  {
+   "consumed_by": [],
+   "implementation_refs": [
+    "adaptive_apex/prospecting/cold_start.py"
+   ],
+   "name": "prospecting.cold_start",
+   "owners": [],
+   "requirement_refs": [
+    "prospecting.cold_start"
+   ],
+   "status": "current"
+  },
+  {
+   "consumed_by": [],
+   "implementation_refs": [
+    "adaptive_apex/prospecting/family_coverage.py"
+   ],
+   "name": "prospecting.family_coverage",
+   "owners": [],
+   "requirement_refs": [
+    "prospecting.family_coverage"
+   ],
+   "status": "current"
+  },
+  {
+   "consumed_by": [],
+   "implementation_refs": [
+    "adaptive_apex/prospecting/taxonomy.py"
+   ],
+   "name": "prospecting.taxonomy",
+   "owners": [],
+   "requirement_refs": [
+    "prospecting.taxonomy"
+   ],
+   "status": "current"
   }
  ],
  "statuses": [

@@ -57,11 +57,88 @@ def _bucket_handover() -> dict:
             "bucket_weight": dict(cut.membership_weight)}
 
 
+def measure_table_k(pool_path, state_path, on: str) -> int:
+    """The boundary-ruled dynamic table size (addendum 233).
+
+    DECLARED CROSS-LOOP READ (H40): the Look side reads the Make side's
+    trial pool to measure CONSUMPTION — distinct instruments per day,
+    last 7 recorded days — because the table is the buffer between them
+    and a buffer is sized by its consumer (Little's law; tablesim revs
+    1-2). k = clamp(round(1.15 * p75), 20, 120); recomputed only when
+    the ISO week changes (boundary cadence, H16), held and persisted
+    with its basis between boundaries. Unreadable pool -> the ruled
+    static 40 (addendum 232), stated in the persisted basis.
+    """
+    import datetime as _dt
+    import json as _json
+    week = "%d-W%02d" % _dt.date.fromisoformat(on).isocalendar()[:2]
+    if state_path.exists():
+        try:
+            st = _json.loads(state_path.read_text(encoding="utf-8"))
+            if st.get("week") == week:
+                return int(st["k"])
+        except (OSError, ValueError, KeyError):
+            pass
+    per_day = {}
+    k, basis = 40, "fallback: consumption ledger unreadable -> ruled static 40"
+    try:
+        with open(pool_path, encoding="utf-8") as fh:
+            for line in fh:
+                if '"REGISTERED"' not in line:
+                    continue
+                r = _json.loads(line)
+                day = str(r.get("date", ""))[:10]
+                ibs = str(r.get("instrument_bar_size") or "")
+                inst = ibs.split(".", 1)[0].split(" ", 1)[0]
+                if day and inst:
+                    per_day.setdefault(day, set()).add(inst)
+        window = [len(v) for d, v in sorted(per_day.items())[-7:]]
+        if window:
+            p75 = sorted(window)[min(len(window) - 1,
+                                     (3 * len(window)) // 4)]
+            k = max(20, min(120, round(1.15 * p75)))
+            basis = (f"p75 of last {len(window)} recorded days' distinct "
+                     f"instruments {sorted(window)} -> {p75}; x1.15, "
+                     "clamp [20,120] (tablesim rev 2)")
+    except OSError:
+        pass
+    state_path.write_text(_json.dumps(
+        {"week": week, "k": k, "ruled_on": on, "basis": basis},
+        indent=1), encoding="utf-8")
+    return k
+
+
+def _load_reference_prices() -> dict:
+    """The venue reference snapshot (edge-fetched by
+    scripts/fetch_kraken_reference.py), loaded at the RUNNER's edge and
+    threaded into run_tick — emission never reads files implicitly
+    (addendum 226; the H40 undeclared-read lesson). Absent -> {} and the
+    identity check is a named gap."""
+    import json as _json
+    p = REPO / "data" / "cache" / "kraken_reference_prices.json"
+    if not p.exists():
+        return {}
+    try:
+        return dict(_json.loads(
+            p.read_text(encoding="utf-8")).get("prices") or {})
+    except (OSError, ValueError):
+        return {}
+
+
 def main() -> int:
     ap = argparse.ArgumentParser(description=__doc__)
     ap.add_argument("--as-of", required=True,
                     help="ISO date of this tick; no clock is read")
-    ap.add_argument("--top-n", type=int, default=25)
+    # Table size: DYNAMIC AT BOUNDARY CADENCE (addendum 233; tablesim
+    # rev 2, pre-registered rule: dynamic adopted iff no stationary loss
+    # and >=2pt non-stationary gain — measured +2.1 stationary, +6.0
+    # speedup, +7.8 trend; boundary within 1pt of daily everywhere, so
+    # the H16-lawful cadence wins). k = clamp(1.15 * p75(last 7 days'
+    # measured creation consumption), 20, 120), re-ruled once per ISO
+    # week, held between boundaries, persisted with its basis. Explicit
+    # --top-n overrides (operator hand). Fallback when the consumption
+    # ledger is unreadable: the rev-1 ruled static 40 (addendum 232).
+    ap.add_argument("--top-n", type=int, default=None)
     ap.add_argument("--tick", default=None,
                     help="tick id for the ledger entry namespace; defaults "
                          "to --as-of. Supply a distinct id only for a "
@@ -93,12 +170,50 @@ def main() -> int:
     buckets_path = OUT / "screen_buckets.json"
     buckets = (ScreeningBuckets.load(buckets_path) if buckets_path.exists()
                else ScreeningBuckets())
+    # Hand-ruled classes (addendum 228) + catalogue DISCOVERY (addendum
+    # 231): the operator's file is the senior membership source; the
+    # machine-discovered file merges UNDER it (hand wins collisions).
+    # Discovery itself runs here, at the runner's edge, from snapshots —
+    # a pure pass, then the tick proceeds on the merged view.
+    import yaml as _yaml
+    _hand = _yaml.safe_load((REPO / "config" / "instrument_universe.yaml"
+                             ).read_text(encoding="utf-8")) or {}
+    from adaptive_apex.compliance.equity_screen import TABLE as _ETABLE
+    from adaptive_apex.prospecting.catalogue_discovery import (
+        DISCOVERED_BASENAME, discover, write_discovered)
+    from adaptive_apex.prospecting.creation_universe_sync import (
+        merge_universes as _merge)
+    _discovered, _disc_report = discover(
+        _hand, root=str(REPO),
+        equity_table_symbols={row[0] for row in _ETABLE})
+    _disc_path = REPO / "config" / DISCOVERED_BASENAME
+    write_discovered(_discovered, str(_disc_path), on=on)
+    _merged = _merge(_hand, _discovered)
+    if _disc_report.get("gaps"):
+        print("discovery gaps:", "; ".join(_disc_report["gaps"]))
+    print("discovery:",
+          {k: len(v) for k, v in _discovered.items() if v} or "none new")
+
+    _notes = {str(s.get("symbol")): str(s.get("screening", ""))
+              for cls in ("commodities", "forex", "equities_singles")
+              for s in _merged.get(cls, [])}
+    from adaptive_apex.prospecting.screening_gate import (
+        discovered_aware, hand_ruled_screener)
     gate = ScreenOnTouchGate(buckets, {
-        "equity": equity_screener_v1(pass_valid_until=valid_until),
-        "crypto": crypto_screener_v1(pass_valid_until=valid_until),
+        "equity": discovered_aware(
+            equity_screener_v1(pass_valid_until=valid_until), _notes,
+            pass_valid_until=valid_until),
+        "crypto": crypto_screener_v1(pass_valid_until=valid_until,
+                                     review_queue_path=REPO / "data" /
+                                     "compliance" / "review_queue.jsonl"),
+        "commodity": hand_ruled_screener(_notes,
+                                         pass_valid_until=valid_until),
+        "forex": hand_ruled_screener(_notes,
+                                     pass_valid_until=valid_until),
     })
 
-    snapshot = build_universe_v1(version=f"u-{on}", taken_on=on)
+    snapshot = build_universe_v1(version=f"u-{on}", taken_on=on,
+                                 hand_universe=_merged)
     save_universe(snapshot, OUT / f"universe_u-{on}.json")
 
     allocator = None
@@ -157,11 +272,49 @@ def main() -> int:
             capacity_of = {
                 p: sorted(vals)[len(vals) // 2]
                 for p, vals in patch_capacity.items()}
+            # THE PROXY LADDER'S EARLY RUNGS (P-R1), wired 2026-09-04
+            # after the operator caught their absence: the creation
+            # loop's screen-station outcomes flow into patch evidence —
+            # presence HITS are "edge concentration found" (rung 1) and
+            # every attempt is spend, so a patch whose instruments keep
+            # failing screens sees its yield FALL; and the patch's own
+            # KC4 attempts feed P-R24's depletion, so heavily-mined
+            # patches drain instead of coasting on their seed. Presence
+            # counts are structural (P-R35-clean: gate outcomes and
+            # survival counts, never returns).
+            import json as _json
+            inst_patch = {n.instrument: n.patch_id
+                          for n in snapshot.all_nodes}
+            research_to_inst = {
+                str(n.catalogue.get("research_symbol") or n.instrument):
+                n.instrument for n in snapshot.all_nodes}
+            patch_att: dict = {}
+            patch_hits: dict = {}
+            try:
+                pr = _json.loads((OUT / "presence_records.json"
+                                  ).read_text(encoding="utf-8"))
+                for r in pr.get("records", []):
+                    if r.get("tier") != "recut":
+                        continue
+                    inst = research_to_inst.get(r["instrument"])
+                    patch = inst_patch.get(inst)
+                    if patch is None:
+                        continue
+                    patch_att[patch] = patch_att.get(patch, 0) \
+                        + r["n_attempts"]
+                    patch_hits[patch] = patch_hits.get(patch, 0) \
+                        + r["n_hits"]
+            except FileNotFoundError:
+                pass  # first phase before any seeding: declared by absence
             from adaptive_apex.prospecting.cold_start import seeded
             evidence = seeded([
-                PatchEvidence(patch_id=p, looks=looks, finds=float(finds),
-                              spend=float(looks), trials_in_cluster=0,
-                              capacity=capacity_of.get(p))
+                PatchEvidence(
+                    patch_id=p,
+                    looks=looks + patch_att.get(p, 0),
+                    finds=float(finds + patch_hits.get(p, 0)),
+                    spend=float(looks + patch_att.get(p, 0)),
+                    trials_in_cluster=patch_att.get(p, 0),
+                    capacity=capacity_of.get(p))
                 for p, (looks, finds) in sorted(per_patch.items())])
             gov = BudgetGovernor(Envelope.load(OUT / "envelope_phase1.json"))
             spend = BudgetGovernor.spend_from_ledger(ledger.path)
@@ -179,18 +332,32 @@ def main() -> int:
             focus_ranks.update(ranks)
             return ranks
 
+    # Envelope Q1 executed (ruled 2026-09-02 addendum 166, ratified
+    # verbatim 2026-09-07 addendum 209): acquisition fetches run GOVERNED
+    # — EODHD metered against the per-day line, Binance-public unmetered
+    # — instead of parking every uncached instrument as a proposal.
+    from adaptive_apex.prospecting.budget_governor import (
+        BudgetGovernor as _AcqGov, Envelope as _AcqEnv)
+    from adaptive_apex.prospecting.emission import governed_series_provider
+    _acq_ledger = FabricLedger(OUT / "fabric_ledger.jsonl")
     summary = run_tick(
         snapshot=snapshot,
         gate=gate,
         ledger=FabricLedger(OUT / "fabric_ledger.jsonl"),
-        provider=cache_only_series_provider(REPO / "data" / "cache"),
+        provider=governed_series_provider(
+            REPO / "data" / "cache",
+            governor=_AcqGov(_AcqEnv.load(OUT / "envelope_phase1.json")),
+            ledger=_acq_ledger, on=on, tick_id=(args.tick or on)),
         on=on,
         table_path=OUT / "targeting_table.json",
-        top_n=args.top_n,
+        top_n=(args.top_n if args.top_n is not None else
+               measure_table_k(REPO / "data" / "trials" / "kc4_pool.jsonl",
+                               OUT / "table_k.json", on)),
         tick_id=args.tick,
         allocator=allocator,
         volume_provider=cache_only_dollar_volume_provider(
             REPO / "data" / "cache"),
+        reference_prices=_load_reference_prices(),
         **_bucket_handover(),
     )
     # P-R36: the background pre-screener runs LAST — after every look is
@@ -206,7 +373,40 @@ def main() -> int:
         spend_so_far=_Gov.spend_from_ledger(_ledger.path),
         ledger=_ledger, on=on, tick_id=(args.tick or on),
         patch_rank=focus_ranks)
+    # Kraken listings feed (addendum 213): the venue proposes, the board
+    # rules — fail-closed for uncategorised names. Guarded: a vendor
+    # outage must never break the tick.
+    try:
+        from adaptive_apex.prospecting.kraken_listing_feed import run_feed
+        feed = run_feed(on)
+        if feed.get("newly_queued"):
+            print(f"kraken listing feed: {feed}")
+    except Exception as exc:
+        print(f"kraken listing feed skipped ({type(exc).__name__}: "
+              f"{str(exc)[:80]})")
+    # Lineage probe (addendum 210) — guarded, never breaks the tick.
+    try:
+        from adaptive_apex.health.lineage_probe import (
+            FABRIC_READS, FABRIC_WRITES, record_cycle)
+        record_cycle("fabric.loop", on, FABRIC_READS, FABRIC_WRITES)
+    except Exception:
+        pass
     buckets.save(buckets_path)
+
+    # The Look->Make universe bridge (addendum 210): derive the creation
+    # loop's synced universe from the screened graph — AFTER buckets.save,
+    # because the sync reads the verdicts from DISK (ordering bug caught
+    # live by Q1.C2 on the batch tick, 2026-09-08: the sync ran against
+    # the pre-tick file and left 149 fresh approvals unhuntable until the
+    # next tick). The fabric is the SINGLE WRITER of the synced file; the
+    # operator's hand file is never touched and wins on collision.
+    from adaptive_apex.prospecting.creation_universe_sync import (
+        sync_and_report)
+    changed, counts = sync_and_report(
+        str(OUT / "screen_buckets.json"),
+        str(REPO / "config" / "instrument_universe_synced.yaml"), on=on)
+    if changed:
+        print(f"universe bridge: synced file updated {counts}")
 
     summary.pop("readings", None)  # in-memory hand-off, not for the report
     summary["prescreen"] = prescreen

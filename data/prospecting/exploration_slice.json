@@ -1,0 +1,14 @@
+{
+  "as_of": "2026-09-04",
+  "slice_fraction": 0.0404,
+  "n_floor": 384,
+  "phase_days": 21,
+  "measured": {
+    "visits_per_day": 771.5,
+    "screen_reach": 0.587
+  },
+  "instruments": [],
+  "attribution": "table arm by construction \u2014 these instruments are not in the incumbent universe",
+  "refusal": "boundary comparison DEFERS as UNMEASURED below 384 table-arm attempts",
+  "basis": "ratified formula 2026-09-04; inputs measured from the daemon's own ledger; yield never enters"
+}

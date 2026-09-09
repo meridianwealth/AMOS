@@ -790,3 +790,99 @@ sweep pass complete: 0 cells run; sleeping, then sweeping again on whatever new 
 sweep pass complete: 0 cells run; sleeping, then sweeping again on whatever new data days have arrived
 
 sweep pass complete: 0 cells run; sleeping, then sweeping again on whatever new data days have arrived
+  [AVAX-USD.CC|ma_crossover] pilot survivor S-BG-5914 — judging
+  [TRX-USD.CC|log_corridor] pilot survivor S-BG-5915 — judging
+  [NEAR-USD.CC|ma_crossover] pilot survivor S-BG-5916 — judging
+  [VET-USD.CC|ma_crossover] pilot survivor S-BG-5917 — judging
+  [FET-USD.CC|ma_crossover] pilot survivor S-BG-5918 — judging
+  [FET-USD.CC|log_corridor] pilot survivor S-BG-5919 — judging
+  [THETA-USD.CC|ma_crossover] pilot survivor S-BG-5922 — judging
+
+sweep pass complete: 904 cells run; sleeping, then sweeping again on whatever new data days have arrived
+  [ADA-USD.CC|ma_crossover] pilot survivor S-BG-5925 — judging
+  [LINK-USD.CC|ma_crossover] pilot survivor S-BG-5926 — judging
+  [LINK-USD.CC|log_corridor] pilot survivor S-BG-5927 — judging
+  [STX-USD.CC|log_corridor] pilot survivor S-BG-5928 — judging
+  [HBAR-USD.CC|ma_crossover] pilot survivor S-BG-5929 — judging
+  [HBAR-USD.CC|log_corridor] pilot survivor S-BG-5930 — judging
+
+sweep pass complete: 160 cells run; sleeping, then sweeping again on whatever new data days have arrived
+
+sweep pass complete: 0 cells run; sleeping, then sweeping again on whatever new data days have arrived
+
+sweep pass complete: 0 cells run; sleeping, then sweeping again on whatever new data days have arrived
+
+sweep pass complete: 0 cells run; sleeping, then sweeping again on whatever new data days have arrived
+
+sweep pass complete: 0 cells run; sleeping, then sweeping again on whatever new data days have arrived
+
+sweep pass complete: 0 cells run; sleeping, then sweeping again on whatever new data days have arrived
+
+sweep pass complete: 0 cells run; sleeping, then sweeping again on whatever new data days have arrived
+
+sweep pass complete: 0 cells run; sleeping, then sweeping again on whatever new data days have arrived
+
+sweep pass complete: 0 cells run; sleeping, then sweeping again on whatever new data days have arrived
+
+sweep pass complete: 0 cells run; sleeping, then sweeping again on whatever new data days have arrived
+
+sweep pass complete: 0 cells run; sleeping, then sweeping again on whatever new data days have arrived
+  [SOL-USD.CC|ma_crossover] pilot survivor S-BG-5932 — judging
+  [AVAX-USD.CC|ma_crossover] pilot survivor S-BG-5933 — judging
+  [TRX-USD.CC|log_corridor] pilot survivor S-BG-5934 — judging
+  [NEAR-USD.CC|ma_crossover] pilot survivor S-BG-5935 — judging
+  [VET-USD.CC|ma_crossover] pilot survivor S-BG-5936 — judging
+  [FET-USD.CC|ma_crossover] pilot survivor S-BG-5937 — judging
+  [FET-USD.CC|log_corridor] pilot survivor S-BG-5938 — judging
+  [THETA-USD.CC|ma_crossover] pilot survivor S-BG-5941 — judging
+  [EGLD-USD.CC|ma_crossover] pilot survivor S-BG-5942 — judging
+
+sweep pass complete: 1248 cells run; sleeping, then sweeping again on whatever new data days have arrived
+  [ADA-USD.CC|ma_crossover] pilot survivor S-BG-5945 — judging
+  [LINK-USD.CC|ma_crossover] pilot survivor S-BG-5946 — judging
+  [LINK-USD.CC|log_corridor] pilot survivor S-BG-5947 — judging
+  [STX-USD.CC|log_corridor] pilot survivor S-BG-5948 — judging
+  [HBAR-USD.CC|ma_crossover] pilot survivor S-BG-5949 — judging
+  [HBAR-USD.CC|log_corridor] pilot survivor S-BG-5950 — judging
+
+sweep pass complete: 224 cells run; sleeping, then sweeping again on whatever new data days have arrived
+  [DOGE-USD.CC|seasonality] pilot survivor S-BG-5954 — judging
+  [DOGE-USD.CC|breakout] pilot survivor S-BG-5956 — judging
+  [DOGE-USD.CC|faber_sma] pilot survivor S-BG-5958 — judging
+  [DOGE-USD.CC|hull_ma] pilot survivor S-BG-5964 — judging
+  [RENDER-USD.CC|macd] pilot survivor S-BG-5976 — judging
+  [RENDER-USD.CC|hull_ma] pilot survivor S-BG-5978 — judging
+  [AMGN.US|breakout] pilot survivor S-BG-5986 — judging
+  [AMGN.US|divergence] pilot survivor S-BG-5988 — judging
+  [AMGN.US|dead_cat] pilot survivor S-BG-5990 — judging
+  [CRM.US|value] pilot survivor S-BG-5993 — judging
+  [CRM.US|seasonality] pilot survivor S-BG-5995 — judging
+  [CRM.US|stoch_rsi] pilot survivor S-BG-5999 — judging
+  [CRM.US|divergence] pilot survivor S-BG-6001 — judging
+  [GRT-USD.CC|ma_crossover] pilot survivor S-BG-6003 — judging
+  [IMX-USD.CC|faber_sma] pilot survivor S-BG-6005 — judging
+  [KSM-USD.CC|ma_crossover] pilot survivor S-BG-6018 — judging
+  [ONE-USD.CC|value] pilot survivor S-BG-6020 — judging
+  [ONE-USD.CC|ma_crossover] pilot survivor S-BG-6027 — judging
+  [ONE-USD.CC|bollinger_squeeze] pilot survivor S-BG-6029 — judging
+  [ONE-USD.CC|trend] pilot survivor S-BG-6032 — judging
+  [ONE-USD.CC|faber_sma] pilot survivor S-BG-6034 — judging
+  [ONE-USD.CC|ma_crossover] pilot survivor S-BG-6035 — judging
+  [ONE-USD.CC|ma_crossover] pilot survivor S-BG-6036 — judging
+
+sweep pass complete: 368 cells run; sleeping, then sweeping again on whatever new data days have arrived
+
+sweep pass complete: 0 cells run; sleeping, then sweeping again on whatever new data days have arrived
+
+sweep pass complete: 0 cells run; sleeping, then sweeping again on whatever new data days have arrived
+  [A-USD.CC|stoch_rsi] pilot survivor S-BG-6044 — judging
+  [ACH-USD.CC|hull_ma] pilot survivor S-BG-6054 — judging
+  [ACH-USD.CC|ma_crossover] pilot survivor S-BG-6057 — judging
+  [ADI-USD.CC|stoch_rsi] pilot survivor S-BG-6063 — judging
+  [ADX-USD.CC|stoch_rsi] pilot survivor S-BG-6067 — judging
+  [ADX-USD.CC|divergence] pilot survivor S-BG-6071 — judging
+  [AIOZ-USD.CC|macd] pilot survivor S-BG-6075 — judging
+  [AIOZ-USD.CC|hull_ma] pilot survivor S-BG-6077 — judging
+  [ALLO-USD.CC|macd] pilot survivor S-BG-6089 — judging
+  [ALLO-USD.CC|hull_ma] pilot survivor S-BG-6091 — judging
+  [ALLO-USD.CC|log_corridor] pilot survivor S-BG-6092 — judging

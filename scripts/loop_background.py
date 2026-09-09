@@ -291,6 +291,21 @@ def median(xs):
                                (s[len(s) // 2 - 1] + s[len(s) // 2]) / 2)
 
 
+def needs_reask(prior_ask_dates, series_dates, floor):
+    """The information-increment floor (hunt_config.reask_min_new_bars,
+    2026-09-07): a cell whose data advanced is a new question ONLY when
+    it advanced by at least `floor` bars of its own interval since the
+    last asked date. One new bar re-answering a >=504-bar verdict is
+    numerical noise wearing a new date. Pure: dates in, bool out."""
+    if not prior_ask_dates:
+        return True
+    last = sorted(prior_ask_dates)[-1]
+    if series_dates and series_dates[-1] <= last:
+        return False                      # data has not advanced at all
+    new_bars = sum(1 for d in series_dates if d > last)
+    return new_bars >= floor
+
+
 def progress_done():
     done = set()
     if PROGRESS.exists():
@@ -298,6 +313,29 @@ def progress_done():
             if line.strip():
                 done.add(json.loads(line)["cell"])
     return done
+
+
+_REF_CACHE = {}
+
+
+def _reference_prices():
+    """The venue reference snapshot (edge-fetched by
+    scripts/fetch_kraken_reference.py) — loaded once per process,
+    instrument -> price; empty dict when absent (identity gate then
+    skips, a named gap, not a verdict)."""
+    if "prices" not in _REF_CACHE:
+        _REF_CACHE["prices"] = {}
+        p = REPO / "data" / "cache" / "kraken_reference_prices.json"
+        if p.exists():
+            try:
+                import json as _json
+                raw = _json.loads(p.read_text(encoding="utf-8"))
+                # Keys stay full instruments ("AUSD-USD") — the gate
+                # looks up sym with its vendor suffix stripped.
+                _REF_CACHE["prices"] = dict(raw.get("prices") or {})
+            except (OSError, ValueError):
+                pass
+    return _REF_CACHE["prices"]
 
 
 def mark(cell, outcome):
@@ -545,6 +583,28 @@ def main() -> None:
     universe = yaml.safe_load(
         (REPO / "config" / "instrument_universe.yaml").read_text(
             encoding="utf-8"))
+    # The Look->Make bridge (addendum 210): merge the fabric's synced
+    # universe — derived from the screened graph — with the operator's
+    # hand-ruled file. Hand entries win on any symbol collision; a
+    # missing synced file just means the fabric has not written one yet.
+    synced_path = REPO / "config" / "instrument_universe_synced.yaml"
+    if synced_path.exists():
+        from adaptive_apex.prospecting.creation_universe_sync import (
+            merge_universes)
+        synced = yaml.safe_load(synced_path.read_text(encoding="utf-8"))
+        if synced:
+            universe = merge_universes(universe, synced)
+    # Catalogue-discovered instruments (addendum 231) merge UNDER both:
+    # hand file wins, then the crypto sync, then discovery — the same
+    # precedence the fabric applies.
+    discovered_path = REPO / "config" / "instrument_universe_discovered.yaml"
+    if discovered_path.exists():
+        from adaptive_apex.prospecting.creation_universe_sync import (
+            merge_universes as _mu)
+        discovered = yaml.safe_load(
+            discovered_path.read_text(encoding="utf-8"))
+        if discovered:
+            universe = _mu(universe, discovered)
     done = progress_done()
     pool_ids = {t.trial_id for t in read(POOL)}
     n_next = 1 + sum(1 for t in pool_ids
@@ -555,6 +615,7 @@ def main() -> None:
     hunt_ivs = hunt.get("intervals", {})
     toll_multiple = float(hunt.get("min_capture_toll_multiple") or 1.0)
     max_trips_yr = hunt.get("max_trips_per_year")
+    reask_floor = int(hunt.get("reask_min_new_bars") or 21)
     classes = list(universe)
     # every (instrument, interval) pair is its own round-robin cell —
     # the walk interleaves timeframes the same way it interleaves
@@ -563,6 +624,27 @@ def main() -> None:
                   for spec in universe[c]
                   for iv in hunt_ivs.get(c, ["1d"])]
               for c in classes}
+    # The ATTENTION half of Look->Make (addendum 225): cells whose
+    # instrument sits in the fabric's CURRENT targeting table move to
+    # the front of their class queue, ranked by the table's own index —
+    # a reordering, never a filter (coverage, timeframes, reask floors
+    # and every gate untouched). Re-read each pass, so attention follows
+    # the fabric. Before this, the table had no consumer on the Make
+    # side: 2 of 86 instruments tried in four days were table rows
+    # (measured 2026-09-09; the health replay's 20-of-21 finding).
+    from adaptive_apex.prospecting.creation_universe_sync import (
+        attention_order, load_targeting_rows)
+    _trows = load_targeting_rows(
+        str(REPO / "data" / "prospecting" / "targeting_table.json"))
+    _fronted = {}
+    for c in classes:
+        queues[c], _n = attention_order(queues[c], _trows)
+        if _n:
+            _fronted[c] = _n
+    if _fronted:
+        log(f"attention handoff: {sum(_fronted.values())} cell(s) "
+            f"front-loaded from the targeting table ({len(_trows)} rows) "
+            f"across {sorted(_fronted)}")
     idx = {c: 0 for c in classes}
     cells_run = 0
 
@@ -608,6 +690,32 @@ def main() -> None:
             if len(series) < 504:
                 mark(iv_key, f"gate: {len(series)} bars < 504")
                 continue
+            # Series-quality gate (addendum 226): the sentinel's stale /
+            # identity checks, applied where the HUNT reads the same
+            # cache — 91 of 353 cached series were dead-token history
+            # and 15 fresh ones tracked the wrong asset (JUP/ARB class);
+            # trials on those series measure nothing about the listed
+            # instrument. Reference snapshot is edge-fetched; absent, the
+            # identity half is a named gap and only staleness gates.
+            from adaptive_apex.prospecting.sentinel import (
+                IDENTITY_MAX_RATIO, STALE_MAX_AGE_DAYS, _age_days)
+            _age = _age_days(series[-1][0], run_on)
+            if _age is not None and _age > STALE_MAX_AGE_DAYS:
+                mark(iv_key, f"gate: stale series — last bar "
+                             f"{series[-1][0]} is {_age}d old "
+                             f"(dead/wrong-entity vendor data)")
+                continue
+            _ref = _reference_prices().get(f"{sym.split('.')[0]}")
+            if _ref and series[-1][1] and series[-1][1] > 0:
+                import math as _math
+                _ratio = abs(_math.log(series[-1][1] / _ref))
+                if _ratio > _math.log(IDENTITY_MAX_RATIO):
+                    mark(iv_key, f"gate: identity mismatch — cached "
+                                 f"{series[-1][1]:.6g} vs venue "
+                                 f"{_ref:.6g} "
+                                 f"({_math.exp(_ratio):.0f}x apart): "
+                                 "probable ticker collision")
+                    continue
             labels = filtered_labels(
                 [{"ts": d, "close": p} for d, p in series])
             if not labels:
@@ -641,8 +749,10 @@ def main() -> None:
                                    "this data date, not re-asked")
                         done.add(cell)
                         continue
-                    if dated and dated[-1] >= data_date:
-                        continue
+                    if dated and not needs_reask(
+                            dated, [d for d, _ in series], reask_floor):
+                        continue    # same question until the data has
+                        # moved by >= reask_min_new_bars (hunt config)
                 if cell in done:
                     continue
                 cells_run += 1
@@ -857,6 +967,17 @@ def main() -> None:
                     log(f"\n*** FINAL PASS: {strategy.strategy_id} "
                         f"({family} on {sym}) — recorded, continuing ***")
             done.add(f"{sym}|*")
+
+    # Lineage probe (addendum 210): one coarse record per sweep so the
+    # S-R5 measured graph sees this loop's reads and writes. Guarded —
+    # can never break the sweep.
+    try:
+        from adaptive_apex.health.lineage_probe import (
+            CREATION_READS, CREATION_WRITES, record_cycle)
+        record_cycle("creation.loop", run_on, CREATION_READS,
+                     CREATION_WRITES)
+    except Exception:
+        pass
 
     if not args.continuous:
         log(f"\nsweep complete: {cells_run} cells run this pass, no "

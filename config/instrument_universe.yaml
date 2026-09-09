@@ -101,7 +101,18 @@ commodities:   # TEN Sharia-PASS instruments (addendum 137): allocated-physical
   - {symbol: PALL.US, source: eodhd, field: adjusted_close, screening: PASS-physical, note: "abrdn Physical Palladium", bars: 4185, from: '2010-01-08'}
   - {symbol: PHYS.US, source: eodhd, field: adjusted_close, screening: PASS-physical, note: "Sprott Physical Gold Trust", bars: 4152, from: '2010-02-26'}
   - {symbol: CEF.US,  source: eodhd, field: adjusted_close, screening: PASS-physical, note: "Sprott Gold+Silver — allocated; series to 1990", bars: 9226, from: '1990-01-02'}
-  # further pass instruments held in the register: PSLV, SPPP, GLTR, SGLN
+  # ~~further pass instruments held in the register: PSLV, SPPP, GLTR, SGLN~~
+  # ADMITTED 2026-09-09 under delegated admissions (addendum 229): the three
+  # US-listed register names plus four more of the identical structural class
+  # (physically-backed/allocated metal funds — the AAOIFI No. 57 posture the
+  # ten above carry). SGLN stays shelved pending an LSE data route.
+  - {symbol: PSLV.US, source: eodhd, field: adjusted_close, screening: PASS-physical, note: "Sprott Physical Silver Trust — allocated, redeemable (register-named; delegated admission 229)"}
+  - {symbol: SPPP.US, source: eodhd, field: adjusted_close, screening: PASS-physical, note: "Sprott Physical Platinum & Palladium — allocated (register-named; delegated admission 229)"}
+  - {symbol: GLTR.US, source: eodhd, field: adjusted_close, screening: PASS-physical, note: "abrdn Physical Precious Metals Basket — allocated (register-named; delegated admission 229)"}
+  - {symbol: SGOL.US, source: eodhd, field: adjusted_close, screening: PASS-physical, note: "abrdn Physical Gold — allocated, bar list published (delegated admission 229)"}
+  - {symbol: SIVR.US, source: eodhd, field: adjusted_close, screening: PASS-physical, note: "abrdn Physical Silver — allocated (delegated admission 229)"}
+  - {symbol: OUNZ.US, source: eodhd, field: adjusted_close, screening: PASS-physical, note: "VanEck Merk Gold — physical, investor-redeemable for coins/bars (delegated admission 229)"}
+  - {symbol: BAR.US,  source: eodhd, field: adjusted_close, screening: PASS-physical, note: "GraniteShares Physical Gold — allocated, vaulted (delegated admission 229)"}
 
 research_only:   # series the loop may STUDY but for which no Sharia-compliant
                  # trade instrument exists (futures form fails; no physical fund).
@@ -142,11 +153,45 @@ forex:   # ten, diverse (addendum 136): reserve/safe-haven majors, commodity
   - {symbol: EURGBP.FOREX, source: eodhd, screening: PASS-ratified-spot-conditions, role: european-cross}
   - {symbol: USDSGD.FOREX, source: eodhd, screening: PASS-ratified-spot-conditions, role: asian-hub}
   - {symbol: USDZAR.FOREX, source: eodhd, screening: PASS-ratified-spot-conditions, role: EM, note: "the interest differential is riba — spot price strategies only; any rollover-carry monetisation fails"}
+  # EXTENDED 2026-09-09 under delegated admissions (addendum 229): eighteen
+  # further pairs under the IDENTICAL class rule ratified at addendum 137 —
+  # bay al-sarf spot conditions, swap-free, no leverage, no rollover interest,
+  # binding at any venue before an order path is claimed. The USDZAR riba
+  # note applies to EVERY pair: spot price strategies only; carry
+  # monetisation fails the screen by construction.
+  - {symbol: EURJPY.FOREX, source: eodhd, screening: PASS-ratified-spot-conditions, role: cross}
+  - {symbol: GBPJPY.FOREX, source: eodhd, screening: PASS-ratified-spot-conditions, role: cross}
+  - {symbol: EURCHF.FOREX, source: eodhd, screening: PASS-ratified-spot-conditions, role: cross}
+  - {symbol: AUDJPY.FOREX, source: eodhd, screening: PASS-ratified-spot-conditions, role: cross}
+  - {symbol: CADJPY.FOREX, source: eodhd, screening: PASS-ratified-spot-conditions, role: cross}
+  - {symbol: CHFJPY.FOREX, source: eodhd, screening: PASS-ratified-spot-conditions, role: cross}
+  - {symbol: EURAUD.FOREX, source: eodhd, screening: PASS-ratified-spot-conditions, role: cross}
+  - {symbol: EURCAD.FOREX, source: eodhd, screening: PASS-ratified-spot-conditions, role: cross}
+  - {symbol: EURNZD.FOREX, source: eodhd, screening: PASS-ratified-spot-conditions, role: cross}
+  - {symbol: GBPAUD.FOREX, source: eodhd, screening: PASS-ratified-spot-conditions, role: cross}
+  - {symbol: GBPCAD.FOREX, source: eodhd, screening: PASS-ratified-spot-conditions, role: cross}
+  - {symbol: GBPCHF.FOREX, source: eodhd, screening: PASS-ratified-spot-conditions, role: cross}
+  - {symbol: AUDCAD.FOREX, source: eodhd, screening: PASS-ratified-spot-conditions, role: cross}
+  - {symbol: AUDNZD.FOREX, source: eodhd, screening: PASS-ratified-spot-conditions, role: cross}
+  - {symbol: NZDJPY.FOREX, source: eodhd, screening: PASS-ratified-spot-conditions, role: cross}
+  - {symbol: USDSEK.FOREX, source: eodhd, screening: PASS-ratified-spot-conditions, role: scandi}
+  - {symbol: USDNOK.FOREX, source: eodhd, screening: PASS-ratified-spot-conditions, role: scandi}
+  - {symbol: USDMXN.FOREX, source: eodhd, screening: PASS-ratified-spot-conditions, role: EM, note: "high carry differential — the USDZAR riba note applies with force"}
 
 equities_singles:   # fifty diverse single equities, screened 2026-08-30 (addendum 135);
                     # business-activity screen + certified-index membership (grade B, dated snapshot);
                     # RATIO SCREENS NOT COMPUTED IN-HOUSE — fundamentals feed 403 on this subscription;
                     # every pass rests on the certifying board's own ratio screens, verify on rebalance
+  # +8 delegated admissions 2026-09-09 (addendum 229): SPUS constituency
+  # verified same day; same business+certified-index basis as the fifty.
+  - {symbol: MU.US, source: eodhd, field: adjusted_close, region: US, sector: semis, screening: PASS-business+index}
+  - {symbol: CSCO.US, source: eodhd, field: adjusted_close, region: US, sector: tech, screening: PASS-business+index}
+  - {symbol: LRCX.US, source: eodhd, field: adjusted_close, region: US, sector: semis, screening: PASS-business+index}
+  - {symbol: PANW.US, source: eodhd, field: adjusted_close, region: US, sector: tech, screening: PASS-business+index}
+  - {symbol: ORCL.US, source: eodhd, field: adjusted_close, region: US, sector: tech, screening: PASS-business+index}
+  - {symbol: GEV.US, source: eodhd, field: adjusted_close, region: US, sector: energy, screening: PASS-business+index}
+  - {symbol: KLAC.US, source: eodhd, field: adjusted_close, region: US, sector: semis, screening: PASS-business+index}
+  - {symbol: CRWD.US, source: eodhd, field: adjusted_close, region: US, sector: tech, screening: PASS-business+index}
   - {symbol: AAPL.US, source: eodhd, field: adjusted_close, region: US, sector: tech, screening: PASS-business+index, bars: 9232, from: '1990-01-02'}
   - {symbol: MSFT.US, source: eodhd, field: adjusted_close, region: US, sector: tech, screening: PASS-business+index, bars: 9232, from: '1990-01-02'}
   - {symbol: GOOGL.US, source: eodhd, field: adjusted_close, region: US, sector: tech, screening: PASS-business+index, bars: 5542, from: '2004-08-19'}

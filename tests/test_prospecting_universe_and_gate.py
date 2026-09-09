@@ -91,9 +91,21 @@ def test_group_a_crypto_is_approved_and_group_b_is_pending_not_failed():
     assert "research-only" in doge.basis
 
 
-def test_uncovered_crypto_is_pending_fail_closed_never_an_error():
-    v = _gate().route("PEPE-USD", "kraken", "crypto", on="2026-09-01")
-    assert v.bucket == PENDING and "not covered by §8" in v.basis
+def test_uncovered_crypto_routes_to_the_screening_board_2026_09_04():
+    """Rewritten under the 2026-09-04 governance amendment (was: PEPE ->
+    pending 'not covered by §8'): assets §8 does not name now go to the
+    screening board — PEPE is a MEME and FAILS permanently; a name known
+    to neither §8 nor the board stays pending, fail-closed."""
+    pepe = _gate().route("PEPE-USD", "kraken", "crypto", on="2026-09-04")
+    assert pepe.bucket == "rejected_permanent" and "MEME" in pepe.basis
+    unknown = _gate().route("ZZZCOIN-USD", "kraken", "crypto",
+                            on="2026-09-04")
+    assert unknown.bucket == PENDING
+    assert "neither §8 nor the screening board" in unknown.basis
+    # Board PASS auto-admits — approval not awaited (the amendment).
+    imx = _gate().route("IMX-USD", "kraken", "crypto", on="2026-09-04")
+    assert imx.bucket == "approved"
+    assert "auto-admitted" in imx.basis and "review queued" in imx.basis
 
 
 def test_certified_equity_passes_and_core_haram_is_permanent():

@@ -235,8 +235,51 @@ def run_full_assurance(run_on: str, root: str = ".",
             ("gate_measurement", ("gate adaptability",)),
             ("full_assurance", ("full assurance", "one touch")),
         )]
+        # Requirements from the estate's OTHER governing specs — added
+        # 2026-09-09 after the vendor-catalogue discovery layer sat
+        # ABSENT for weeks with nothing watching (operator feedback,
+        # addendum 231): an inventory that reconciles a package only
+        # against its own spec cannot see a designed-but-unbuilt node in
+        # anyone else's. The prospecting spec's canonical modules and
+        # its universe-layer catalogue node join the requirement set;
+        # scope widens to the whole estate so orphans/misses surface
+        # anywhere. (Creation/testing spec nodes join as their canonical
+        # module lists are wired — named, not silently absent.)
+        reqs += [SpecRequirement(f"prospecting.{name}", terms)
+                 for name, terms in (
+            ("universe_graph", ("universe graph", "universe_graph")),
+            ("screen_on_touch", ("screening gate", "screen-on-touch")),
+            # The ladder shipped as the staged L0->L1->focus chain (the
+            # spec's own F4 resolution, ruled 2026-09-02) — the terms
+            # name the implementing stages, not a module that was never
+            # meant to exist standalone.
+            ("attention_ladder", ("light scan", "focus allocator")),
+            ("attention_index", ("attention index", "restless")),
+            ("budget_governor", ("budget governor", "knapsack")),
+            ("frontier_ledger", ("frontier",)),
+            ("fabric_ledger", ("fabric ledger", "fabric_ledger")),
+            ("attribution_router", ("attribution router", "return router")),
+            ("sentinel", ("sentinel",)),
+            ("catalogue_discovery", ("catalogue discovery",
+                                     "catalogue_discovery")),
+            ("targeting_table", ("targeting table", "targeting_table")),
+            ("pre_screener", ("pre-screener", "pre_screener")),
+            ("crowding_meter", ("crowding",)),
+            ("presence_buckets", ("presence",)),
+            ("timeframe_labels", ("timeframe",)),
+            ("condition_stamps", ("condition stamp", "stamps")),
+            ("listing_feed", ("listing feed", "listing_feed")),
+            ("universe_bridge", ("universe bridge", "universe_sync")),
+            ("exploration_slice", ("exploration",)),
+            ("emission_tick", ("measurement-lane tick", "emission")),
+            ("change_detector", ("change detector",)),
+            ("cold_start", ("cold start",)),
+            ("family_coverage", ("family-coverage", "family coverage")),
+            ("taxonomy", ("taxonomy", "return-based clusters")),
+        )]
         inv = derive_inventory(matrix, reqs, graph,
-                               module_scope="adaptive_apex/health/")
+                               module_scope=("adaptive_apex/health/",
+                                             "adaptive_apex/prospecting/"))
         write_matrix(inv, root=health_root)
         rs, _ = reconcile(run_on, inv, graph)
         return rs

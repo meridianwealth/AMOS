@@ -40,10 +40,17 @@ COST = {k: 0.0 for k in BUDGET_TYPES}
 
 
 def _series(n=300):
+    # Dates end at the tick date the tests use (2026-09-02): the original
+    # synthetic 2025 dates were ~a year stale against the tick, which the
+    # sentinel's staleness check (addendum 226) rightly fails; the tests'
+    # subject (volume terms) never depended on stale dates.
+    import datetime as _dt
+    end = _dt.date(2026, 9, 2)
     out, price = [], 100.0
     for i in range(n):
         price *= 1.001 if i % 2 else 0.999
-        out.append((f"2025-{(i // 28) + 1:02d}-{(i % 28) + 1:02d}", price))
+        out.append(((end - _dt.timedelta(days=n - 1 - i)).isoformat(),
+                    price))
     return out
 
 

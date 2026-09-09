@@ -357,3 +357,18 @@ own rules (a pointer naming the question, not the answer's contents):
 |---|---|
 | **Which runner is CURRENT for each loop, and is it alive?** | the three standing loops — `scripts/loop_background.py` (creation), `scripts/loop_tester.py` (testing: intake → T0 → T1 → T2), `scripts/loop_fabric.py` (prospecting) — and their own progress ledgers under `data/loop_state/`, `data/tester/`, `data/prospecting/`. A file named like an old runner is not evidence about the current one; the NEWEST mtimes in those directories are. |
 | **Before claiming anything is MISSING or NOT RUNNING** | the same inventory rule that governs building: `tools/capability_inventory.py` with `--check`, then Glob across `adaptive_apex/`, `scripts/`, and the data dirs by newest mtime. This session asserted two absences that were presences (paper trading "not running"; the broker transport "not built" — ledger addendum 184, 190); an absence claim without the search on record is not ready to be said. |
+
+*Dated addition, 2026-09-09 (append, not a table edit): pointers the
+health-checker-v8 and universe-expansion session created — questions and
+their owners, per this file's rules; state lives in the ledger addenda
+219–233, deliberately not here:*
+
+| Question | Where the answer lives |
+|---|---|
+| **What governs the health checker, and how is it built?** | `amos_health_checker_v8.yaml` (v7 superseded, marked, kept on disk); the build MD is DERIVED — regenerate via `tools/gen_health_build_md.py`, never hand-edit |
+| **Is the estate healthy right now, one touch?** | run `scripts/run_full_assurance.py` (flag --acceptance also runs the planted acceptance cases); words-on-top report under `data/health/`; no overall number exists anywhere, by ruling |
+| **Which ruled opportunities did the pipeline miss, and at which stage?** | `data/health/opportunity_list.json` (fix class I — Hussain's list, never self-scraped) replayed by `adaptive_apex/health/stage_probers.py`; REPLAY receipts in the ATTESTED ledger |
+| **May the checker fix things itself?** | H38a/H38b in the v8 spec: orchestrate-only; the shadow ledger earns future D/R-only authority; C and I diagnostic-only in perpetuity |
+| **How do instruments enter the universe now?** | delegated admissions (ledger addendum 229 — screens still decide, fail-closed) + `adaptive_apex/prospecting/catalogue_discovery.py` (machine file merges UNDER `config/instrument_universe.yaml`; the hand file is senior everywhere) |
+| **How big is the targeting table, and why?** | `data/prospecting/table_k.json` — dynamic, re-ruled weekly from measured creation consumption, basis persisted with the value (tablesim revs 1–2) |
+| **Is a cached series about the RIGHT asset, and current?** | the sentinel's staleness + identity checks (`adaptive_apex/prospecting/sentinel.py`; venue reference snapshot via `scripts/fetch_kraken_reference.py`) — a failed series parks, it is never silently ranked |

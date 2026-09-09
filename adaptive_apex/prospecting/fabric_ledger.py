@@ -81,6 +81,12 @@ class FabricEvent(str, Enum):
     PIN = "PIN"
     PARK = "PARK"
     ACQUISITION_PROPOSAL = "ACQUISITION_PROPOSAL"
+    #: A proposal EXECUTED: a governed data fetch under envelope Q1
+    #: (ruled 2026-09-02 addendum 166, ratified 2026-09-07 addendum 209).
+    #: Carries the fetch's true cost_vector so spend_from_ledger meters
+    #: it; distinct from LOOK because a fetch is an acquisition act, not
+    #: a scan stage (Q4's latency joins must not see it).
+    ACQUISITION_FETCH = "ACQUISITION_FETCH"
 
 
 #: The seven ruled budget types, verbatim from the spec's `budget_vector`.
@@ -160,6 +166,17 @@ class FabricEntry:
                 f"{self.entry_id}: a shadow promotion must name the displaced "
                 "patch — the spec's own wording"
             )
+        if self.event is FabricEvent.ACQUISITION_FETCH:
+            if self.patch_id is None:
+                raise FabricLedgerMisuse(
+                    f"{self.entry_id}: an ACQUISITION_FETCH must name its "
+                    "patch — spend without a patch cannot be attributed")
+            cv = self.cost_vector
+            if cv is None or set(cv.keys()) != set(BUDGET_TYPES):
+                raise FabricLedgerMisuse(
+                    f"{self.entry_id}: an ACQUISITION_FETCH cost_vector "
+                    f"must carry exactly the seven ruled budget types — a "
+                    "missing type would read as a measurement of zero")
         if self.event in (FabricEvent.PIN, FabricEvent.PARK) and not (self.reason or "").strip():
             raise FabricLedgerMisuse(
                 f"{self.entry_id}: {self.event.value} without a reason — P-R29 "

@@ -23,7 +23,10 @@ from __future__ import annotations
 
 from typing import Tuple
 
-MECHANISM_VERSION = "mech-v1"
+MECHANISM_VERSION = "mech-v2"  # v2 2026-09-04: cs_momentum added,
+# ratified by Hussain ("ratified", on the stated one-line convention);
+# the cross_sectional shelf is no longer empty. v1's seventeen
+# time_series entries unchanged.
 
 #: Ruled once per family (gap-check D). Unlisted family -> no mechanism
 #: ruled -> multi refused, never guessed.
@@ -37,6 +40,16 @@ FAMILY_MECHANISM = {
     "value": "time_series", "low_volatility": "time_series",
     "martingale_dca": "time_series", "divergence": "time_series",
     "buy_and_hold": "time_series",
+    #: Ratified 2026-09-04 — the first cross-sectional family. Pooled
+    #: convention (frozen; a change is a new version): rank the bucket's
+    #: members by trailing 12-BAR return skipping the most recent bar,
+    #: hold the top third equal-weight, rebalance every 21 bars. The
+    #: single-instrument version (R-CL-28's S(B) legs): long the member
+    #: when its own 12-bar trailing return (same skip) is positive, same
+    #: rebalance. FLAG on the record: the ratified 12-bar formation is
+    #: far shorter than Jegadeesh-Titman's 12-month (grade A) and sits
+    #: near reversal territory — run as ratified, judged by the gate.
+    "cs_momentum": "cross_sectional",
 }
 
 

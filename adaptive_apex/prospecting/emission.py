@@ -48,6 +48,7 @@ from adaptive_apex.compliance.crypto_screening import (
     RATIFIED_EXTENSION_2026_08_30,
 )
 from adaptive_apex.compliance.equity_screen import TABLE as EQUITY_TABLE
+from adaptive_apex.prospecting.budget_governor import EnvelopeBreach
 from adaptive_apex.prospecting.fabric_ledger import (
     BUDGET_TYPES,
     FabricEntry,
@@ -77,17 +78,101 @@ _ZERO_COST = {k: 0.0 for k in BUDGET_TYPES}
 SeriesProvider = Callable[[InstrumentNode], Optional[Sequence[Tuple[str, float]]]]
 
 
-def build_universe_v1(*, version: str, taken_on: str) -> UniverseSnapshot:
+def build_universe_v1(*, version: str, taken_on: str,
+                      hand_universe: Optional[Mapping] = None
+                      ) -> UniverseSnapshot:
     """Current vendor scope: §8 crypto (Groups A and B — B enters the graph
     and stalls at the gate, which is the ruled posture, not an exclusion)
-    plus the certified-equity v1 table. FX and commodities enter when their
-    envelope slice is ruled (the spec's near-term working set)."""
+    plus the certified-equity v1 table.
+
+    ~~FX and commodities enter when their envelope slice is ruled~~ —
+    ENTERED 2026-09-09 (addendum 228, operator ruling): when
+    ``hand_universe`` (the operator's config/instrument_universe.yaml,
+    threaded in by the runner — never read implicitly here, the H40
+    lesson) carries ``commodities``/``forex`` classes, their instruments
+    join the graph. The twenty were screened and ratified at addenda
+    136-137; membership stays SINGLE-SOURCED in the hand file — this
+    builder copies nothing, it reads what the runner hands it."""
     nodes = []
+    seen_instruments = set()
+    # Hand/discovered SINGLE EQUITIES beyond the certified table (the
+    # catalogue-discovery lane, addendum 231): they enter the graph and
+    # route through the equity screen; a discovered-aware screener
+    # resolves their certified-index notes, else they stall PENDING.
+    _table_syms = {row[0] for row in EQUITY_TABLE}
+    for spec in (hand_universe or {}).get("equities_singles", []):
+        sym = str(spec.get("symbol", ""))
+        if not sym or sym in seen_instruments or sym in _table_syms:
+            continue     # certified-table rows keep their own route below
+        seen_instruments.add(sym)
+        nodes.append(InstrumentNode(
+            instrument=sym, venue="ibkr", asset_class="equity",
+            market=str(spec.get("region", "US")),
+            segment=str(spec.get("sector", "unclassified")),
+            catalogue={"research_symbol": sym, "bar_sizes": ["1d"],
+                       "source": "eodhd"}))
+    for cls_key, asset_class in (("commodities", "commodity"),
+                                 ("forex", "forex")):
+        for spec in (hand_universe or {}).get(cls_key, []):
+            sym = str(spec.get("symbol", ""))
+            if not sym:
+                continue
+            if asset_class == "commodity":
+                segment = ("physical-etf" if sym.endswith(".US")
+                           else "spot-metals")
+            else:
+                segment = "majors"
+            nodes.append(InstrumentNode(
+                instrument=sym, venue="ibkr", asset_class=asset_class,
+                market="global", segment=segment,
+                catalogue={"research_symbol": sym, "bar_sizes": ["1d"],
+                           "source": "eodhd"}))
     for asset in GROUP_A_SPOT_ROUTE + RATIFIED_EXTENSION_2026_08_30:
         nodes.append(InstrumentNode(
             instrument=f"{asset}-USD", venue="kraken", asset_class="crypto",
             market="global", segment="spot-route",
             catalogue={"research_symbol": f"{asset}-USD.CC",
+                       "bar_sizes": ["1d", "1h", "15m"],
+                       "source": "eodhd/binance-public"}))
+    # 2026-09-04 governance amendment: the screening board's PASS
+    # verdicts admit assets §8 does not name — the universe grows by
+    # board verdict, operator review queued, never awaited. Group A and
+    # the extension stay first; Group B's standing ruling is untouched.
+    from adaptive_apex.compliance.crypto_category_screen import (
+        CANDIDATES, CATEGORY_RULES)
+    ratified = set(GROUP_A_SPOT_ROUTE + RATIFIED_EXTENSION_2026_08_30
+                   + GROUP_B_RESEARCH_ONLY)
+    # 2026-09-08 operator ruling (addendum 216): only FAIL is barred.
+    # NEEDS_LOOKTHROUGH names enter the graph admitted-pending-lookthrough.
+    # Addendum 217 (same day): the STABLE carve-out was overruled — the
+    # operator ruled nothing may be left out of the universe on strategy
+    # grounds; stables enter like every other lookthrough, and if their
+    # cells never clear the gate, that is the gate's arithmetic speaking,
+    # not an exclusion.
+    for sym, cat, _rank in CANDIDATES:
+        verdict = CATEGORY_RULES[cat][0]
+        if sym in ratified or verdict == "FAIL":
+            continue
+        if verdict not in ("PASS", "NEEDS_LOOKTHROUGH"):
+            continue
+        segment = ("board-admitted" if verdict == "PASS"
+                   else "lookthrough-admitted")
+        # 2026-09-09 operator ruling (addendum 227): commodities enter
+        # the fabric as their own patch. The permitted commodity
+        # instruments are the AAOIFI No. 57 gold tokens (addendum 218);
+        # they keep asset_class "crypto" — their SCREENING route is the
+        # crypto category screen and must not silently change — and the
+        # commodity nature lives in the segment, so the fabric's patch
+        # machinery (ladder, coverage quota, focus) sees a commodities
+        # corner: crypto/global/commodity-gold. Further commodity
+        # admissions (silver tokens, allocated-metal ETCs) are new
+        # screen acts, never a reclassification here.
+        if cat == "GOLD_ALLOCATED":
+            segment = "commodity-gold"
+        nodes.append(InstrumentNode(
+            instrument=f"{sym}-USD", venue="kraken", asset_class="crypto",
+            market="global", segment=segment,
+            catalogue={"research_symbol": f"{sym}-USD.CC",
                        "bar_sizes": ["1d", "1h", "15m"],
                        "source": "eodhd/binance-public"}))
     for asset in GROUP_B_RESEARCH_ONLY:
@@ -122,6 +207,135 @@ def cache_only_series_provider(cache_dir) -> SeriesProvider:
         rows = list(csv.DictReader(path.open(encoding="utf-8")))
         return [(r["date"], float(r["value"])) for r in rows]
 
+    return provide
+
+
+def governed_series_provider(cache_dir, *, governor, ledger, on,
+                             tick_id=None, fetch_fn=None) -> SeriesProvider:
+    """Cache first; on a miss, a GOVERNED fetch — envelope Q1 executed.
+
+    Q1 was ruled 2026-09-02 (addendum 166) and ratified verbatim by the
+    operator 2026-09-07: EODHD fetches meter against the 100,000
+    calls-PER-DAY line; Binance-public klines are uncapped at zero cost.
+    Metering is BY VENDOR, faithful to the ruling's own mechanism: daily
+    bars — crypto included — route via EODHD (get_daily) and cost one
+    call; only Binance kline paths are the zero-cost lane.
+
+    PER-DAY SEMANTICS: the envelope line's own unit is
+    eodhd_api_calls_per_day, so the fetch authorisation compares against
+    TODAY's ledgered spend (entries occurred_at == on), not lifetime —
+    the governor's lifetime spend_from_ledger stays untouched for the
+    lines whose units are lifetime quantities.
+
+    Every executed fetch is LEDGERED as a LOOK with stage
+    "acquisition_fetch" carrying its true cost vector, so
+    spend_from_ledger and the audit trail see it; a ceiling refusal is
+    ledgered once per (instrument, day) rather than silently absorbed.
+    ``fetch_fn`` is injectable for tests; production default is the data
+    layer's get_daily."""
+    cache_read = cache_only_series_provider(cache_dir)
+
+    def _fetch(node: InstrumentNode):
+        if fetch_fn is not None:
+            return fetch_fn(node)
+        from adaptive_apex.data_vendors.market_data import get_daily
+        sym = str(node.catalogue.get("research_symbol") or node.instrument)
+        # get_daily returns [(iso_date, close)] and writes the same
+        # {safe}_daily.csv the cache-only provider reads — one format,
+        # no translation (verified against market_data.py 2026-09-07).
+        return get_daily({"symbol": sym}, fetched_on=on, refresh=False)
+
+    import threading
+
+    # Entry ids key by TICK, not date (2026-09-08: a second same-day
+    # tick collided on the date-keyed ids — the ledger's own once-only
+    # rule catching this provider's first convention miss).
+    tick = tick_id or on
+
+    # THREAD DISCIPLINE: run_tick calls providers from a worker pool, and
+    # the parallel-tick contract is byte-identical ledgers across runs
+    # (results commit in node order). So this provider NEVER appends from
+    # a worker: fetch entries queue in `pending` under a lock, and
+    # run_tick drains them serially in node order via drain_pending().
+    lock = threading.Lock()
+    pending: dict = {}
+    spent_state = {"today": None}
+
+    def _spend_today_base() -> float:
+        total = 0.0
+        for e in FabricLedger.read_all(ledger.path):
+            if e.occurred_at == on and e.cost_vector:
+                total += float(e.cost_vector.get("data_fetch_cost", 0.0))
+        return total
+
+    def _queue(node, entry: FabricEntry) -> None:
+        with lock:
+            pending.setdefault(f"{node.instrument}@{node.venue}",
+                               []).append(entry)
+
+    def provide(node: InstrumentNode):
+        series = cache_read(node)
+        if series is not None:
+            return series
+        cost = dict(_ZERO_COST)
+        cost["data_fetch_cost"] = 1.0     # one EODHD call per daily fetch
+        with lock:
+            if spent_state["today"] is None:
+                spent_state["today"] = _spend_today_base()
+            spend_snapshot = spent_state["today"]
+        try:
+            ok, why = governor.authorise_look(
+                cost_vector=cost,
+                # Expected gain of an acquisition is UNMEASURED; 1.0 a
+                # priori lets the fresh governor's zero dual prices pass
+                # (the ceiling check is what binds here), and the reserve
+                # re-prices it once finds data exists.
+                expected_gain=1.0,
+                spend_so_far={"data_fetch_cost": spend_snapshot})
+        except EnvelopeBreach as exc:
+            _queue(node, FabricEntry(
+                entry_id=f"{tick}-acqfetch-refused-"
+                         f"{node.instrument}@{node.venue}",
+                event=FabricEvent.ACQUISITION_FETCH, recorded_on=on,
+                occurred_at=on, patch_id=node.patch_id,
+                cost_vector=dict(_ZERO_COST),
+                findings=(f"{node.instrument}: fetch REFUSED — "
+                          f"{str(exc)[:200]}")))
+            return None
+        if not ok:
+            return None
+        try:
+            series = _fetch(node)
+        except Exception as exc:
+            _queue(node, FabricEntry(
+                entry_id=f"{tick}-acqfetch-failed-"
+                         f"{node.instrument}@{node.venue}",
+                event=FabricEvent.ACQUISITION_FETCH, recorded_on=on,
+                occurred_at=on, patch_id=node.patch_id,
+                cost_vector=dict(_ZERO_COST),
+                findings=(f"{node.instrument}: fetch FAILED "
+                          f"({type(exc).__name__}: {str(exc)[:150]}) — "
+                          "vendor error, not an envelope refusal")))
+            return None
+        with lock:
+            spent_state["today"] += cost["data_fetch_cost"]
+        _queue(node, FabricEntry(
+            entry_id=f"{tick}-acqfetch-{node.instrument}@{node.venue}",
+            event=FabricEvent.ACQUISITION_FETCH, recorded_on=on,
+            occurred_at=on, patch_id=node.patch_id,
+            cost_vector=cost,
+            findings=(f"{node.instrument}: fetched "
+                      f"{len(series) if series else 0} daily bars under "
+                      "envelope Q1 (ruled 2026-09-02, ratified "
+                      "2026-09-07): EODHD metered per day, Binance-public "
+                      "unmetered")))
+        return series
+
+    def drain_pending(node: InstrumentNode):
+        with lock:
+            return pending.pop(f"{node.instrument}@{node.venue}", [])
+
+    provide.drain_pending = drain_pending
     return provide
 
 
@@ -164,7 +378,8 @@ def run_tick(*, snapshot: UniverseSnapshot, gate: ScreenOnTouchGate,
              volume_provider: Optional[Callable[[InstrumentNode],
                                                 Optional[Sequence[float]]]] = None,
              bucket_of: Optional[Mapping[str, str]] = None,
-             bucket_weight: Optional[Mapping[str, float]] = None
+             bucket_weight: Optional[Mapping[str, float]] = None,
+             reference_prices: Optional[Mapping[str, float]] = None
              ) -> dict:
     """`tick_id` defaults to `on` — one tick per day is the cadence. A
     second same-day tick (a re-run after a mechanism fix) supplies its own
@@ -176,13 +391,56 @@ def run_tick(*, snapshot: UniverseSnapshot, gate: ScreenOnTouchGate,
     readings: list = []
     unfetched: list = []
 
+    # PARALLEL COMPUTE, ORDERED COMMIT (operator directive 2026-09-04:
+    # the fabric's tasks run simultaneously, not linearly). Screening
+    # verdicts stay serial (the bucket store is one shared shelf and the
+    # lookup order is ruled); the EXPENSIVE per-node work — cache reads
+    # and sentinel statistics — fans out across a thread pool; then
+    # results commit to the ledger in node order, so two runs of the
+    # same tick produce byte-identical ledgers. Parallelism changes the
+    # wall clock, never the record.
+    routed = []
     for node in snapshot.all_nodes:
         verdict = gate.route(node.instrument, node.venue, node.asset_class,
                              on=on)
         buckets_seen.setdefault(verdict.bucket, []).append(node.node_id)
-        if verdict.bucket not in (APPROVED, PENDING):
-            continue  # a FAIL routes on; the loop continues (P-R6)
+        if verdict.bucket in (APPROVED, PENDING):
+            routed.append((node, verdict))
+
+    from concurrent.futures import ThreadPoolExecutor
+
+    # Identity-check reference: the venue's own prices, edge-fetched by
+    # scripts/fetch_kraken_reference.py and THREADED IN by the runner
+    # (addendum 226). Deliberately a parameter, never an implicit cwd
+    # read — the first wiring read the file here and the live snapshot
+    # leaked into planted test worlds, which is the H40 undeclared-read
+    # class caught by this module's own tests the same hour. Absent ->
+    # the sentinel's identity check is a named gap, never a verdict.
+    _ref_prices = dict(reference_prices or {})
+
+    def _compute(pair):
+        node, verdict = pair
         series = provider(node)
+        if series is None:
+            return (node, verdict, None, None)
+        volumes = volume_provider(node) if volume_provider else None
+        reading = compute_sentinel(series, instrument=node.instrument,
+                                   venue=node.venue, computed_on=on,
+                                   dollar_volumes=volumes,
+                                   reference_price=_ref_prices.get(
+                                       node.instrument))
+        return (node, verdict, series, reading)
+
+    with ThreadPoolExecutor(max_workers=8) as pool:
+        computed = list(pool.map(_compute, routed))
+
+    for node, verdict, series, reading in computed:
+        # Governed-fetch entries (queued thread-safe by the provider)
+        # commit HERE, serially, in node order — the parallel-tick
+        # contract's byte-identical-ledger rule.
+        if hasattr(provider, "drain_pending"):
+            for entry in provider.drain_pending(node):
+                ledger.append(entry)
         if series is None:
             unfetched.append(node.node_id)
             ledger.append(FabricEntry(
@@ -190,16 +448,14 @@ def run_tick(*, snapshot: UniverseSnapshot, gate: ScreenOnTouchGate,
                 event=FabricEvent.ACQUISITION_PROPOSAL,
                 recorded_on=on, occurred_at=on,
                 patch_id=node.patch_id,
-                findings=(f"{node.instrument}: no cached daily series; a "
-                          "fetch is a costed act and the envelope is not "
-                          "yet ruled (Q1 draft pending). P-R9: reported, "
-                          "not silently skipped."),
+                findings=(f"{node.instrument}: no cached daily series and "
+                          "no governed fetch succeeded this tick — see "
+                          "the acquisition_fetch entries for the refusal "
+                          "or failure (envelope Q1 ruled 2026-09-02, "
+                          "ratified 2026-09-07). P-R9: reported, not "
+                          "silently skipped."),
                 reason="data absent without a costed fetch"))
             continue
-        volumes = volume_provider(node) if volume_provider else None
-        reading = compute_sentinel(series, instrument=node.instrument,
-                                   venue=node.venue, computed_on=on,
-                                   dollar_volumes=volumes)
         readings.append((node, verdict, reading))
         ledger.append(FabricEntry(
             entry_id=f"{tick}-sentinel-{node.instrument}@{node.venue}",

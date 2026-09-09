@@ -66,29 +66,46 @@ def _ticked(on: str) -> bool:
 
 
 def one_cycle(on: str) -> dict:
+    """The cycle's independent tasks run in PARALLEL (operator directive
+    2026-09-04): the daily tick (its own subprocess, its own files) and
+    the presence refresh (reads the daemon's ledger, writes its own
+    store) share nothing, so they run simultaneously; each still commits
+    to its own file deterministically."""
+    from concurrent.futures import ThreadPoolExecutor
     row = {"cycle_on": on, "full_tick": False}
-    if not _ticked(on):
-        proc = subprocess.run(
+
+    def _tick():
+        if _ticked(on):
+            return None
+        return subprocess.run(
             [sys.executable, str(REPO / "scripts" / "run_prospecting.py"),
              "--as-of", on, "--allocate"],
             capture_output=True, text=True, cwd=str(REPO))
-        row["full_tick"] = proc.returncode == 0
-        row["tick_rc"] = proc.returncode
-        row["tick_tail"] = (proc.stdout or proc.stderr)[-300:]
-    # presence refresh — derived store, zero trials, keeps odds learning
-    try:
+
+    def _presence():
         from adaptive_apex.prospecting.presence import save_records
         from adaptive_apex.prospecting.presence_seeding import (
             documented_from_inventory, recut_from_bg_progress)
         recut = recut_from_bg_progress(
             REPO / "data" / "loop_state" / "bg_progress.jsonl", recut_on=on)
         doc = documented_from_inventory(recorded_on=on)
-        n = save_records(list(recut) + list(doc),
-                         REPO / "data" / "prospecting" /
-                         "presence_records.json")
-        row["presence_records"] = n
-    except Exception as exc:  # refresh failure is loud, never fatal
-        row["presence_refresh_error"] = f"{type(exc).__name__}: {exc}"[:200]
+        return save_records(list(recut) + list(doc),
+                            REPO / "data" / "prospecting" /
+                            "presence_records.json")
+
+    with ThreadPoolExecutor(max_workers=2) as pool:
+        tick_f = pool.submit(_tick)
+        presence_f = pool.submit(_presence)
+        proc = tick_f.result()
+        if proc is not None:
+            row["full_tick"] = proc.returncode == 0
+            row["tick_rc"] = proc.returncode
+            row["tick_tail"] = (proc.stdout or proc.stderr)[-300:]
+        try:
+            row["presence_records"] = presence_f.result()
+        except Exception as exc:  # refresh failure is loud, never fatal
+            row["presence_refresh_error"] = \
+                f"{type(exc).__name__}: {exc}"[:200]
     PROGRESS.parent.mkdir(parents=True, exist_ok=True)
     with PROGRESS.open("a", encoding="utf-8") as fh:
         fh.write(json.dumps(row, ensure_ascii=False) + "\n")

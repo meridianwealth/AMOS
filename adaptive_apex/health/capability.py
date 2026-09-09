@@ -135,6 +135,9 @@ def derive_inventory(matrix: TraceabilityMatrix,
     for mod in matrix.modules():
         if not mod.startswith(module_scope) or mod in matched_modules:
             continue
+        if mod.endswith("__init__.py"):
+            continue    # a package marker is not a capability (refined
+            # 2026-09-09 when the prospecting scope joined the scan)
         caps.append(Capability(
             name=mod, status="current",
             requirement_refs=[],           # orphan: nothing demands it

@@ -38,12 +38,20 @@ from adaptive_apex.prospecting.targeting_table import load as load_table
 
 
 def _series(n=300, jump_at=None):
+    # Dates count back from the tick date the tests use (2026-09-01) so
+    # the planted world is date-coherent: the original synthetic dates
+    # ended ~10 months before the tick, which the sentinel's staleness
+    # check (addendum 226) rightly fails — the tests' intent (moments,
+    # anomaly sigma, tick emission) never depended on stale dates.
+    import datetime as _dt
+    end = _dt.date(2026, 9, 1)
     out, price = [], 100.0
     for i in range(n):
         price *= 1.001 if i % 2 else 0.999
         if jump_at is not None and i == jump_at:
             price *= 2.0  # an 8+ sigma print against this quiet series
-        out.append((f"2025-{(i // 28) + 1:02d}-{(i % 28) + 1:02d}", price))
+        out.append(((end - _dt.timedelta(days=n - 1 - i)).isoformat(),
+                    price))
     return out
 
 

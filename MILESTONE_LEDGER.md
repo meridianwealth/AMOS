@@ -27919,3 +27919,344 @@ carries the standing caveat: a detection loss on a top gainer is a
 FINDING, never automatic gate or targeting pressure — the fabric''s
 budget governor and reserve price are ruled machinery; what the owner
 does with 20 G7 work orders is the owner''s call.
+
+## Addendum 225 — The ATTENTION half of Look->Make: creation''s sweep now front-loads the fabric''s targeting table (2026-09-09)
+
+THE GAP (R3, named before the build): addendum 210''s universe bridge
+carried MEMBERSHIP only — the targeting table, the fabric''s entire
+output, had no consumer on the Make side. Creation walked the synced
+universe in catalogue order. Measured cost, on record: 2 of 86
+instruments tried over four days were table rows (fabric_intel check,
+this session); 20 of the week''s 21 top movers never tried (health
+replay, addendum 224). The spec''s Look->Make joint — "targeting rows
+become spawns within one batch" — cannot hold in catalogue order.
+
+THE MECHANISM (built where the joint lives,
+adaptive_apex/prospecting/creation_universe_sync.py): attention_order()
+— a stable partition of each class''s hunt-cell queue: cells whose
+instrument is in the CURRENT targeting table move to the front, ranked
+by the table''s own index_value (the fabric''s ranking, never a new
+one); everything else keeps its order behind. A REORDERING, NEVER A
+FILTER: coverage quotas, the all-timeframes walk, reask floors, toll
+gates and every evidence rule untouched; with no table the order is
+byte-identical to before. Beyond the check''s requirement: the table is
+re-read EVERY sweep pass, so attention follows the fabric tick by tick.
+The sweep logs how many cells the handoff moved (an unlogged handoff
+would be unfalsifiable). Wired in scripts/loop_background.py at queue
+build; vendor-symbol suffixes (.CC) matched to table instruments.
+
+Pins: tests/test_look_make_attention_handoff.py (7 tests — fabric-rank
+ordering, never-filters, empty-table identity, suffix matching,
+malformed index tolerance, per-timeframe fronting, loader tolerance).
+Suite 4020 passed / 7 skipped — delta exactly the 7; bridge tests
+untouched and green. NOTE: the RUNNING creation daemon holds the old
+code in memory; the handoff takes effect on its next process restart —
+surfaced to the operator rather than restarting a live loop unasked.
+KNOWN INTERACTION, on record: the table currently ranks two stablecoins
+near the top (the joint-2 index question, still open) — front-loading
+them costs a few cells that the toll gate will dispose of; the
+reordering does not amplify the index defect, it exposes it in
+bg_run.log where it can be seen.
+
+## Addendum 226 — Fix B: staleness + identity quality checks land after a graded research pass; the dead tokens fall out of the targeting table the same day (2026-09-09)
+
+THE DEFECT (diagnosed this session, fix ruled "extensive research first"):
+the targeting table ranked stablecoins #2/#5 because EODHD ticker
+collisions fed the sentinel dead tokens'' histories — Kraken''s AUSD
+(Agora 2024) resolved to a 2021 token that died to $0.02 in 2022;
+Kraken''s USDS (Sky) to Stably USD, dead 2023. Measured scale: 91 of 353
+cached daily series end before 2026-06; 15 MORE are fresh but track the
+wrong asset entirely (JUP 748x off, ARB 270x, CYBER 1,697x, LAYER 75x —
+the class a staleness filter cannot catch). The splice guard misses both
+shapes: gradual death never trips a single-bar threshold.
+
+RESEARCH, GRADED (decide on A and D; contrary source read):
+* A, decide: Ince & Porter 2006 (J. Financial Research) — vendor equity
+  data requires systematic dead/stale/padded screens; screened inferences
+  match CRSP. The screen-precedent for this class.
+* A, decide: Alexander & Dakos 2020 (Quantitative Finance) — crypto data
+  sources carry pervasive inconsistencies; use traded venue data as the
+  reference for tradeable claims. The identity-check precedent.
+* B, shapes: Schwenkler et al. 2023 (SSRN) — vendor audit documenting
+  mislabeling and identifier instability in crypto data.
+* A, CONTRARY: Lo & MacKinlay 1990; Lesmond-Ogden-Trzcinka 1999 — thin
+  markets legitimately print stale-looking/zero returns. Answered in the
+  design: staleness keys on the vendor''s last BAR date (a listed 24/7
+  asset missing a month of bars is a vendor defect, not thin trading);
+  checks FAIL QUALITY (park), never delist; and the thin-but-alive
+  planted case pins that a zero-return-heavy but current, price-matching
+  series PASSES.
+* D, decide (own cache, 353 series + one Kraken Ticker snapshot,
+  2026-09-09): last-bar age is bimodal (260 <=10d, TEN in 11-365d, 83
+  >365d) — STALE_MAX_AGE_DAYS=30 sits in a near-empty band, robust not
+  tuned; identity |log(cached/venue)|: fresh median 1.04x vs measured
+  collisions 3.1x-1,697x — IDENTITY_MAX_RATIO=3.0 is generous to drift
+  and an order of magnitude under every observed collision.
+
+THE MECHANISM: sentinel.compute_sentinel gains the two quality reasons
+(stale series; identity mismatch), constants with bases in the module;
+reference prices are EDGE-FETCHED (scripts/fetch_kraken_reference.py,
+one public Ticker call -> data/cache/kraken_reference_prices.json) and
+THREADED into run_tick as a parameter — the first wiring read the file
+implicitly inside emission and the live snapshot leaked into planted
+test worlds (the H40 undeclared-read class, caught by the module''s own
+tests within the hour; corrected to explicit threading). The creation
+loop applies the same two gates where the hunt reads the same cache.
+Absent reference -> identity is a NAMED gap, never a verdict.
+
+LIVE PROOF (tick 2026-09-09b): AUSD/USDS/HFT/LAYER/SRM all out of the
+targeting table; KEEP-USD (+52.2% on 09-02, the replay''s
+targeted-never-tried case) now ranks in the top crypto rows; table
+overlap with the week''s ruled gainers moved from {RAY,SUSHI} to
+{DENT,KEEP}. Two planted-date incoherences in older tests (synthetic
+series ending ~a year before their own tick date) repaired with dated
+notes — the tests'' subjects never depended on stale dates.
+
+VERIFICATION: suite 4027 passed / 7 skipped (delta: +7
+tests/test_series_quality_gates.py); the fabric loop picks the fix up
+automatically (each tick is a fresh subprocess); the CREATION daemon
+still runs pre-fix code in memory — restart owed, together with the
+addendum-225 attention handoff, at the operator''s word.
+
+## Addendum 227 — Commodities enter the fabric as their own patch: crypto/global/commodity-gold, live in the universe and the targeting table the same tick (2026-09-09)
+
+OPERATOR RULING (this conversation): "add commodities into the fabric."
+Implemented inside the mandate: the only commodity instruments the
+estate is PERMITTED to trade are the AAOIFI No. 57 gold tokens (PAXG,
+XAUT — ratified addendum 218), and the universe builder''s own docstring
+had reserved the slot ("FX and commodities enter when their envelope
+slice is ruled"). The GOLD_ALLOCATED category now maps to segment
+commodity-gold in build_universe_v1: asset_class stays "crypto" —
+DELIBERATELY, so the screening route (crypto category screen) does not
+silently change — and the commodity nature lives in the segment, which
+is what the fabric''s patch machinery keys on. The fabric therefore now
+has a commodities corner (crypto/global/commodity-gold) with its own
+attention, ladder position, coverage-quota cell and focus decisions.
+
+LIVE (tick 2026-09-09c): universe_u-2026-09-09.json carries the patch
+(2 instruments); BOTH gold tokens entered the targeting table under
+crypto/global/commodity-gold on the first tick. Pin updated with a
+dated note: test_gold_aaoifi57_screen.py now asserts the commodity
+segment, the intact crypto screen route, and the patch id. Suite 4027
+passed / 7 skipped — zero regressions.
+
+FURTHER COMMODITY ADMISSIONS ARE SCREEN ACTS, NOT RECLASSIFICATIONS
+(surfaced as the standing path): silver or other allocated-metal tokens
+and physically-backed ETCs each need their own screening module in the
+kraken_gold pattern (allocated bars, constructive possession, spot) —
+Kraken lists no such silver token today; an IBKR ETC route would be a
+new certified-equity-table act. Both are I-class/G-class asks when the
+operator wants them.
+
+## Addendum 228 — Commodities and forex enter the FABRIC: the twenty ratified instruments join the graph with their own patches and a hand-ruled screen route (2026-09-09)
+
+THE GAP (found answering the operator''s "have we added 10 commodities
+and 10 forex?"): the two-universes defect (addendum 209) mirrored.
+Addenda 136-137 screened and RATIFIED ten commodities (XAU/XAG/XPT/XPD
+spot + GLD/SLV/PPLT/PALL/PHYS/CEF physical) and ten forex majors; the
+hand universe file carried them; the CREATION loop hunted them — but
+build_universe_v1 never gave them to the fabric, so the Look side could
+not prospect, screen-on-touch, or target what the Make side was already
+hunting.
+
+THE MECHANISM: build_universe_v1 gains hand_universe (threaded by the
+runner from config/instrument_universe.yaml — membership stays
+SINGLE-SOURCED in the operator''s file, the builder copies nothing and
+reads no file itself, the H40 lesson); commodity instruments join as
+asset_class "commodity" (patches commodity/global/spot-metals and
+/physical-etf), forex as "forex" (forex/global/majors). The gate gains
+hand_ruled_screener for both classes: a hand note beginning PASS
+approves citing addenda 136-137; anything else — including symbols
+absent from the hand file — stays PENDING, fail-closed (same deference
+pattern as the certified-equity route: the ruled record IS the screen).
+
+LIVE (tick 2026-09-09d): universe classes now commodity 10 / forex 10 /
+crypto 556 / equity 75; ALL twenty passed screen-on-touch via the
+hand-ruled route and received sentinel readings — quality PASS on
+fresh caches (gold vol 0.99%/day, palladium 2.1%; series 4,154-10,507
+bars). Not in the top-25 table tonight: crypto small-caps out-vol
+metals/FX ~10x, which is the ranking speaking, not an exclusion — the
+coverage machinery now owns visiting the three new patches. This
+completes the intent of addendum 227 (the gold-token patch) at the
+asset-class level the operator actually meant.
+
+Pins: tests/test_commodity_forex_universe.py (4 tests — patches,
+no-hand-universe identity, PASS/fail-closed screener, gate routing).
+Suite 4031 passed / 7 skipped (delta exactly the 4); zero regressions.
+
+## Addendum 229 — RULED: delegated admissions. Operator, verbatim (this conversation, 2026-09-09): "you don''t need a review or a ruling from me before adding any instruments in the universe. add as much as you please."
+
+READING, recorded before use: the delegation removes the PER-INSTRUMENT
+operator review from universe additions. It does NOT waive the screens —
+screen-on-touch is a mandate anchor and every admission below routes
+through a ruled screen basis; anything without one stays PENDING,
+fail-closed, exactly as before. Admissions executed under this ruling
+carry "delegated admission (addendum 229)" in their basis so the record
+shows which entries entered this way.
+
+## Addendum 230 — First delegated admissions executed: +7 commodities, +18 forex, +8 equities; the universe is 684 instruments across four classes, and the quality screen caught a data defect on arrival (2026-09-09)
+
+Under addendum 229''s delegation, screens deciding throughout:
+
+* COMMODITIES 10 -> 17: PSLV, SPPP, GLTR (the hand file''s own
+  register-named shelf — "further pass instruments held in the
+  register" — now admitted) plus SGOL, SIVR, OUNZ, BAR — all
+  physically-backed/allocated metal funds, the identical structural
+  class as the ruled six (AAOIFI No. 57 posture; issuer-doc basis,
+  grade B, per-row notes). SGLN stays shelved: no LSE data route.
+* FOREX 10 -> 28: eighteen crosses/scandis/EM pairs under the IDENTICAL
+  class rule ratified at addendum 137 (bay al-sarf spot conditions,
+  swap-free, no leverage, no rollover interest). The USDZAR riba note
+  now stated for the class: spot price strategies only, carry
+  monetisation fails by construction; USDMXN carries it doubled.
+* EQUITIES 75 -> 83 (certified table): MU, CSCO, LRCX, PANW, ORCL, GEV,
+  KLAC, CRWD — S&P 500 Shariah members, constituency VERIFIED
+  2026-09-09 against the live SPUS holdings list (top-25 by weight;
+  grade B, fund-published via aggregator), same certified-index basis
+  as the fifty; in-house ratio screens still await B1.
+
+LIVE (tick 2026-09-09e): universe commodity 17 / forex 28 / crypto 556
+/ equity 83; 231 governed fetches acquired the new series under the
+envelope without an operator touch; sentinel quality PASS with real
+vols (EURJPY 0.71%/day over 9,637 bars; PSLV 2.1%; MU 3.7%). AND THE
+SCREEN WORKED ON DAY ONE: USDMXN failed quality — probable splice, an
+8+ log-return print consistent with the 1993 nuevo-peso 1000:1
+redenomination in a series from 1990 — so it sits failed-quality,
+honestly, instead of feeding a spurious 1000x return anywhere. Remedy
+(D-class): re-fetch post-1994 window; until then the row is the record.
+
+Suite 4031 passed / 7 skipped — zero regressions (membership is config
++ the certified table; the machinery was already pinned). Every
+admission row carries "delegated admission 229" in its basis, so the
+register shows which entries entered under the delegation.
+
+## Addendum 231 — The universe layer''s designed-but-unbuilt node closed: vendor-catalogue discovery for forex, equities and commodities; the CAPABILITY inventory now reads the prospecting spec and its first sweep came back clean (2026-09-09)
+
+THE GAP (named by the operator''s question "was this not part of the
+fabric''s original design?" — it was): amos_edge_prospecting_v4.yaml''s
+universe_layer designs a graph populated "from the vendor catalogue
+WITHOUT fetching data"; v1 shipped a narrowed slice; crypto later got
+kraken_listing_feed; forex/equities/commodities never got their feed.
+WHY THE MACHINE MISSED IT (operator feedback, raised and adopted): the
+CAPABILITY inventory derived requirements only from the health
+package''s own surfaces — it never read the estate''s OTHER governing
+specs, so a designed-but-unbuilt node in the prospecting spec was
+invisible. Both halves fixed in this act.
+
+THE DISCOVERY LAYER (catalogue_discovery.py, runs inside every
+prospecting tick): forex candidates from the vendor pair catalogue
+snapshot (942 pairs, edge-fetched by scripts/fetch_catalogues.py),
+BOUNDED to pairs whose both currencies the ruled set already covers (a
+new currency is a new admission act) and CANONICALIZED to one
+orientation per pair (the vendor lists AUDEUR and EURAUD — the same
+question mirrored; caught on the first live run, pinned); equities from
+the verification-dated certified-index snapshot (SPUS holdings; no
+snapshot = named gap, never a guess); commodities from a curated
+structural watchlist (no API answers "allocated and physically-backed"
+— IAU, IAUM, AAAU, PLTM, each with issuer-doc basis, grade B). Output
+is a MACHINE file merged UNDER the hand file everywhere (hand wins,
+the 210 precedent); discovered equities route through a
+discovered-aware wrapper on the equity screener (PENDING + ruled note
+-> APPROVED; FAILs never overridden).
+
+LIVE (ticks 2026-09-09f/g): discovery admitted 51 canonical forex
+crosses and the 4 watchlist commodities; universe now commodity 21 /
+forex 79 / crypto 556 / equity 83 = 739 instruments, every admission
+screened, all data acquisition governed by the envelope. ALL FOUR
+CLASSES NOW SELF-EXPAND: crypto via the listing feed, the rest via
+catalogue discovery, with the operator''s hand file senior everywhere.
+
+THE INVENTORY HALF: full_assurance''s requirement set now derives from
+the prospecting spec (canonical modules + the universe-layer catalogue
+node + the P-R component modules); orphan scan widened to
+adaptive_apex/prospecting/ (package markers excluded — a __init__.py is
+not a capability). First sweep after wiring: ZERO orphans, ZERO missing
+across both scopes — every prospecting module traces to a spec node and
+every spec node to a module, machine-checked nightly from here on.
+Creation/testing specs join the requirement set as named future acts.
+
+Suite recorded below with the act''s verification.
+
+VERIFICATION FOR ADDENDUM 231 (same act): final suite 4037 passed / 7
+skipped — delta exactly the six discovery tests (incl. the
+mirrored-orientation pin); zero regressions. Act footprint:
+adaptive_apex/prospecting/catalogue_discovery.py (new),
+scripts/fetch_catalogues.py (new edge fetch), catalogue snapshots
+(data/cache/catalogue_forex.json 942 pairs, catalogue_spus.json
+verification-dated), config/instrument_universe_discovered.yaml
+(machine file, hand-wins), discovered_aware wrapper + equities_singles
+handling in emission/screening_gate/run_prospecting/loop_background,
+full_assurance requirement set + tuple orphan scope + __init__
+exclusion in capability.py. The operator''s feedback line that drove
+the inventory half is on record in addendum 231''s WHY paragraph.
+
+## Addendum 232 — The targeting-table size is RULED FROM MEASUREMENT AND SIMULATION: 40 rows, was an unruled default of 25 (2026-09-09)
+
+THE QUESTION (operator: "how did we choose 25?" — answer: nobody did;
+a bare CLI default with no spec node, no basis — an R1 finding on a
+surface the addendum-225 handoff had just made load-bearing).
+
+MEASURED (grade D, datasets named): creation consumes 12-94 distinct
+instruments/day, median 35, mean 40 (kc4_pool REGISTERED, last 7 days);
+the table refreshes ~once/day organically (fabric ledger tick ids);
+335-462 quality-passed instruments compete per tick.
+
+RESEARCH FRAME: Little''s law (grade A, standard) — a producer-consumer
+buffer covers one refresh cycle of consumption (~35-40) with headroom;
+CONTRARY pressure named: the attention ranking is noisy (sentinel vol
+proxy), so deep-tail slots prioritise noise, and k near supply (~400)
+is no selection at all. Key wiring fact: the handoff REORDERS, never
+filters (addendum 225), so k changes prioritisation speed only — trial
+counts and the deflation hurdle are untouched by this ruling.
+
+SIMULATED (tablesim.py, design_sims; 200 seeds base 20260910, CRN,
+decision rule PRE-REGISTERED before first run): 1-day mover capture vs
+k across three attention-noise worlds, consumption drawn from the
+measured triangle. Result: capture climbs steeply to k=40, is within
+2 points of the k=400 ceiling in EVERY world at 40 (gaps 1.6/1.1/0.6
+points), and is FLAT beyond 60 — rows past the day''s consumption are
+never reached before the next refresh. k* = 40 by the pre-registered
+rule; k=25 fails it in two of three worlds (7.1/4.4 point gaps).
+
+RULED IN: --top-n default 40 with the basis in the code comment; live
+tick 2026-09-09h produced the first 40-row table (37 crypto / 3 equity
+by patch). Suite 4037 passed / 7 skipped — zero regressions. RE-RULE
+TRIGGER, stated: when measured consumption or refresh cadence moves
+materially (the same two numbers, re-measured), the same sim re-runs —
+absolute capture rates are world-priors; the SHAPE (saturation at
+consumption-scale k) is the transferable finding.
+
+## Addendum 233 — The table size goes DYNAMIC at boundary cadence: the static-vs-dynamic sim ruled it, and the live table is 53 rows on tonight''s measured consumption (2026-09-09)
+
+THE QUESTION (operator: "shouldn''t it be dynamic?"): tablesim rev 2,
+decision rule PRE-REGISTERED before first run — adopt dynamic iff (1)
+no loss beyond 1pt vs static-40 in the stationary world it was tuned
+for, and (2) a >=2pt gain in at least one non-stationary world; prefer
+BOUNDARY cadence over daily when within 1pt (H16: re-rule from
+measurement at boundaries; k is a WAITING parameter under the
+streamlining doctrine, never evidence).
+
+RESULT (200 seeds, CRN, noise=1.0): stationary static 0.224 vs dynamic
+0.243-0.245 (+2.1pts — p75-tracking covers the measured consumption
+SPREAD where one constant covers its middle); speedup +6.0pts; growth
+trend +7.8pts; slowdown +0.9pts (oversizing is cheap — the rev-1
+saturation shape). Boundary within 1pt of daily in every world ->
+ADOPT dyn_boundary, by the pre-registered rule.
+
+THE MECHANISM (scripts/run_prospecting.py measure_table_k): k =
+clamp(round(1.15 x p75(last 7 recorded days'' distinct-instrument
+consumption from the kc4 pool)), 20, 120), recomputed only when the
+ISO week changes, HELD between boundaries, persisted with its full
+basis (data/prospecting/table_k.json). The Look->Make pool read is a
+DECLARED cross-loop need (H40): a buffer is sized by its consumer.
+Explicit --top-n remains the operator''s hand; an unreadable pool
+falls back to the rev-1 ruled static 40 (addendum 232), stated in the
+persisted basis. Margin/window/floor/cap are declared priors (grade
+E) — the SHAPE is what the sim ruled; the constants re-rule from the
+same measurement.
+
+LIVE (tick 2026-09-09i): k ruled 53 for 2026-W37 — p75 of [12, 27, 35,
+35, 35, 46, 94] = 46, x1.15 -> 53 — and the table wrote 53 rows.
+Pins: tests/test_table_k_dynamic.py (4 — p75 arithmetic, boundary
+hold-then-move, floor/cap clamps, static-40 fallback with basis).
+Suite 4041 passed / 7 skipped — delta exactly the 4; zero regressions.

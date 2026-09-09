@@ -50,11 +50,13 @@ sys.path.insert(0, str(REPO))
 
 from adaptive_apex.testing.intake import (  # noqa: E402
     IntakeHalted,
+    IntakeParked,
     admit,
     verify,
 )
 
 PASSES = REPO / "data" / "loop_state" / "bg_passes.jsonl"
+SETTLED_PARKS = REPO / "data" / "tester" / "settled_parks.jsonl"
 POOL = REPO / "data" / "trials" / "kc4_pool.jsonl"
 BOOK = REPO / "Adaptive_Apex_Strategy_Scorecard_Final_3.xlsx"
 REGISTRY = REPO / "data" / "tester" / "registry.jsonl"
@@ -84,10 +86,30 @@ def _registry_keys() -> set:
             if l.strip()}
 
 
+def _settled_park_ids() -> set:
+    if not SETTLED_PARKS.exists():
+        return set()
+    return {json.loads(l)["strategy_id"]
+            for l in SETTLED_PARKS.read_text(encoding="utf-8").splitlines()
+            if l.strip()}
+
+
+def _settle_park(sid: str, on: str, why: str) -> None:
+    """Record a decided park ONCE; thereafter the sweep skips it quietly.
+    The park lifts only via the scorecard saying passed — at which point
+    the id is gone from this file's gate (see intake_sweep: settled ids
+    are re-checked against the scorecard before skipping)."""
+    SETTLED_PARKS.parent.mkdir(parents=True, exist_ok=True)
+    with SETTLED_PARKS.open("a", encoding="utf-8") as fh:
+        fh.write(json.dumps({"strategy_id": sid, "settled_on": on,
+                             "why": why[:300]}, ensure_ascii=False) + "\n")
+
+
 def intake_sweep(on: str) -> dict:
-    admitted, halted, duplicates = [], [], []
+    admitted, halted, duplicates, parked_new = [], [], [], []
     known = _registry_ids()
     keys = _registry_keys()
+    settled = _settled_park_ids()
     if PASSES.exists():
         for line in PASSES.read_text(encoding="utf-8").splitlines():
             if not line.strip():
@@ -96,12 +118,28 @@ def intake_sweep(on: str) -> dict:
             sid = row.get("strategy_id")
             if not sid or sid in known:
                 continue
-            try:
-                strategy = verify(row, pool_path=POOL, book_path=BOOK,
-                                  verified_on=on, lessons_path=LESSONS)
-            except IntakeHalted as exc:
-                halted.append(f"{sid}: {exc}")
-                continue
+            if sid in settled:
+                # A recorded, decided park: quiet skip. The park lifts
+                # the day the scorecard says passed — verify() is the
+                # authority check, so re-run it cheaply once per sweep
+                # only when the feed row still claims a pass; if it now
+                # verifies, admission proceeds below.
+                try:
+                    strategy = verify(row, pool_path=POOL, book_path=BOOK,
+                                      verified_on=on, lessons_path=None)
+                except IntakeHalted:
+                    continue      # still parked (or otherwise refused)
+            else:
+                try:
+                    strategy = verify(row, pool_path=POOL, book_path=BOOK,
+                                      verified_on=on, lessons_path=LESSONS)
+                except IntakeParked as exc:
+                    _settle_park(sid, on, str(exc))
+                    parked_new.append(f"{sid}: settled park recorded once")
+                    continue
+                except IntakeHalted as exc:
+                    halted.append(f"{sid}: {exc}")
+                    continue
             key = (strategy.family, strategy.instrument)
             if key in keys:
                 duplicates.append(
@@ -112,7 +150,8 @@ def intake_sweep(on: str) -> dict:
                 known.add(sid)
                 keys.add(key)
     return {"admitted": admitted, "halted": halted,
-            "duplicates_surfaced": duplicates}
+            "duplicates_surfaced": duplicates,
+            "parked_settled": parked_new}
 
 
 def run_stations(fetched_on: str) -> dict:
@@ -131,6 +170,13 @@ def run_stations(fetched_on: str) -> dict:
 
 def one_cycle(on: str) -> dict:
     sweep = intake_sweep(on)
+    # Lineage probe (addendum 210) — guarded, never breaks the cycle.
+    try:
+        from adaptive_apex.health.lineage_probe import (
+            TESTER_READS, TESTER_WRITES, record_cycle)
+        record_cycle("tester.loop", on, TESTER_READS, TESTER_WRITES)
+    except Exception:
+        pass
     stations = run_stations(on)
     row = {"cycle_on": on, "intake": sweep,
            "t0_rc": stations["t0_parity_run.py"]["rc"],

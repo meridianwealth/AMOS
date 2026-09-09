@@ -43,6 +43,27 @@ from __future__ import annotations
 #: FAIL (core business excluded), LOOK (clean business, membership
 #: unconfirmed or mixed segments).
 TABLE = (
+    # ---- delegated admissions 2026-09-09 (addendum 229): eight further
+    # S&P 500 Shariah members, constituency VERIFIED same day against the
+    # SPUS holdings list (top-25 by weight; grade B, fund-published data
+    # via aggregator). Same certified-index basis as every PASS below;
+    # ratio screens remain the certifying board's until B1 lands.
+    ("MU.US", "US", "semis", "PASS",
+     "S&P 500 Shariah via SPUS holdings, verified 2026-09-09"),
+    ("CSCO.US", "US", "tech", "PASS",
+     "S&P 500 Shariah via SPUS holdings, verified 2026-09-09"),
+    ("LRCX.US", "US", "semis", "PASS",
+     "S&P 500 Shariah via SPUS holdings, verified 2026-09-09"),
+    ("PANW.US", "US", "tech", "PASS",
+     "S&P 500 Shariah via SPUS holdings, verified 2026-09-09"),
+    ("ORCL.US", "US", "tech", "PASS",
+     "S&P 500 Shariah via SPUS holdings, verified 2026-09-09"),
+    ("GEV.US", "US", "energy", "PASS",
+     "S&P 500 Shariah via SPUS holdings, verified 2026-09-09"),
+    ("KLAC.US", "US", "semis", "PASS",
+     "S&P 500 Shariah via SPUS holdings, verified 2026-09-09"),
+    ("CRWD.US", "US", "tech", "PASS",
+     "S&P 500 Shariah via SPUS holdings, verified 2026-09-09"),
     # ---- US technology / communication
     ("AAPL.US", "US", "tech", "PASS", "DJIM/S&P Shariah member"),
     ("MSFT.US", "US", "tech", "PASS", "DJIM/S&P Shariah member"),

@@ -47,6 +47,14 @@ class IntakeHalted(Exception):
     """The feed and the authority disagree. The strategy does not enter."""
 
 
+class IntakeParked(IntakeHalted):
+    """The authority's answer is a SETTLED park, not a defect: the
+    scorecard row carries the park's recorded reason. Subclasses
+    IntakeHalted so any caller that does not distinguish still refuses
+    admission; a caller that does may record the park once and stop
+    re-asking (2026-09-07, the watcher's intake-starvation finding)."""
+
+
 @dataclass(frozen=True)
 class VerifiedStrategy:
     """One strategy admitted to the tester, with its frozen identity."""
@@ -171,6 +179,20 @@ def verify(feed_row: dict, *, pool_path, book_path, verified_on: str,
               "the authority has no record of this strategy, so it does "
               "not enter. Regenerate the scorecard from the records and "
               "re-verify — never reconcile by trusting the feed.")
+    if str(status).startswith("parked"):
+        # A DECIDED park is not a defect (2026-09-07, watcher finding
+        # WATCH.funnel_intake): the scorecard's park carries its own
+        # recorded reason (e.g. "duplicate re-ask ... addendum 141") and
+        # re-reporting a settled decision every cycle both spams the
+        # lessons ledger and masks any genuinely new candidate's halt.
+        # The authority still wins — nothing admits — but the caller may
+        # record the park ONCE and stop re-asking. No lesson row: a
+        # settled decision is not a defect to file.
+        raise IntakeParked(
+            f"{sid}: scorecard status is 'parked' — a settled decision "
+            "with its reason on the scorecard row; recorded once, not "
+            "re-reported. The park lifts only when the scorecard says "
+            "passed.")
     if not str(status).startswith("passed"):
         _halt(f"scorecard status is {status!r}, not passed. The feed and "
               "the authority disagree; the authority wins; intake halts "

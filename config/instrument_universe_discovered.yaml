@@ -1,0 +1,286 @@
+# MACHINE-WRITTEN by catalogue discovery (addendum 231).
+# Merged UNDER config/instrument_universe.yaml — the hand
+# file WINS any symbol collision. Do not hand-edit; edit
+# the hand file or the watchlist/snapshots instead.
+commodities:
+- field: adjusted_close
+  note: iShares Gold Trust — allocated bars, bar list published (issuer docs, grade
+    B; watchlist 2026-09-09); catalogue discovery 231 under delegated admission 229
+  screening: PASS-physical
+  source: eodhd
+  symbol: IAU.US
+- field: adjusted_close
+  note: iShares Gold Trust Micro — same trust structure as IAU (issuer docs, grade
+    B; watchlist 2026-09-09); catalogue discovery 231 under delegated admission 229
+  screening: PASS-physical
+  source: eodhd
+  symbol: IAUM.US
+- field: adjusted_close
+  note: Goldman Sachs Physical Gold — allocated, London vaulted (issuer docs, grade
+    B; watchlist 2026-09-09); catalogue discovery 231 under delegated admission 229
+  screening: PASS-physical
+  source: eodhd
+  symbol: AAAU.US
+- field: adjusted_close
+  note: GraniteShares Platinum — physical, allocated (issuer docs, grade B; watchlist
+    2026-09-09); catalogue discovery 231 under delegated admission 229
+  screening: PASS-physical
+  source: eodhd
+  symbol: PLTM.US
+forex:
+- note: catalogue discovery 231 under delegated admission 229; ruled currency set
+    (snapshot 2026-09-09); spot price strategies only — carry monetisation fails
+  screening: PASS-ratified-spot-conditions
+  source: eodhd
+  symbol: AUDCHF.FOREX
+- note: catalogue discovery 231 under delegated admission 229; ruled currency set
+    (snapshot 2026-09-09); spot price strategies only — carry monetisation fails
+  screening: PASS-ratified-spot-conditions
+  source: eodhd
+  symbol: AUDMXN.FOREX
+- note: catalogue discovery 231 under delegated admission 229; ruled currency set
+    (snapshot 2026-09-09); spot price strategies only — carry monetisation fails
+  screening: PASS-ratified-spot-conditions
+  source: eodhd
+  symbol: AUDNOK.FOREX
+- note: catalogue discovery 231 under delegated admission 229; ruled currency set
+    (snapshot 2026-09-09); spot price strategies only — carry monetisation fails
+  screening: PASS-ratified-spot-conditions
+  source: eodhd
+  symbol: AUDSEK.FOREX
+- note: catalogue discovery 231 under delegated admission 229; ruled currency set
+    (snapshot 2026-09-09); spot price strategies only — carry monetisation fails
+  screening: PASS-ratified-spot-conditions
+  source: eodhd
+  symbol: AUDSGD.FOREX
+- note: catalogue discovery 231 under delegated admission 229; ruled currency set
+    (snapshot 2026-09-09); spot price strategies only — carry monetisation fails
+  screening: PASS-ratified-spot-conditions
+  source: eodhd
+  symbol: AUDZAR.FOREX
+- note: catalogue discovery 231 under delegated admission 229; ruled currency set
+    (snapshot 2026-09-09); spot price strategies only — carry monetisation fails
+  screening: PASS-ratified-spot-conditions
+  source: eodhd
+  symbol: CADCHF.FOREX
+- note: catalogue discovery 231 under delegated admission 229; ruled currency set
+    (snapshot 2026-09-09); spot price strategies only — carry monetisation fails
+  screening: PASS-ratified-spot-conditions
+  source: eodhd
+  symbol: CADMXN.FOREX
+- note: catalogue discovery 231 under delegated admission 229; ruled currency set
+    (snapshot 2026-09-09); spot price strategies only — carry monetisation fails
+  screening: PASS-ratified-spot-conditions
+  source: eodhd
+  symbol: CADNOK.FOREX
+- note: catalogue discovery 231 under delegated admission 229; ruled currency set
+    (snapshot 2026-09-09); spot price strategies only — carry monetisation fails
+  screening: PASS-ratified-spot-conditions
+  source: eodhd
+  symbol: CADNZD.FOREX
+- note: catalogue discovery 231 under delegated admission 229; ruled currency set
+    (snapshot 2026-09-09); spot price strategies only — carry monetisation fails
+  screening: PASS-ratified-spot-conditions
+  source: eodhd
+  symbol: CADSEK.FOREX
+- note: catalogue discovery 231 under delegated admission 229; ruled currency set
+    (snapshot 2026-09-09); spot price strategies only — carry monetisation fails
+  screening: PASS-ratified-spot-conditions
+  source: eodhd
+  symbol: CADSGD.FOREX
+- note: catalogue discovery 231 under delegated admission 229; ruled currency set
+    (snapshot 2026-09-09); spot price strategies only — carry monetisation fails
+  screening: PASS-ratified-spot-conditions
+  source: eodhd
+  symbol: CADZAR.FOREX
+- note: catalogue discovery 231 under delegated admission 229; ruled currency set
+    (snapshot 2026-09-09); spot price strategies only — carry monetisation fails
+  screening: PASS-ratified-spot-conditions
+  source: eodhd
+  symbol: CHFMXN.FOREX
+- note: catalogue discovery 231 under delegated admission 229; ruled currency set
+    (snapshot 2026-09-09); spot price strategies only — carry monetisation fails
+  screening: PASS-ratified-spot-conditions
+  source: eodhd
+  symbol: CHFNOK.FOREX
+- note: catalogue discovery 231 under delegated admission 229; ruled currency set
+    (snapshot 2026-09-09); spot price strategies only — carry monetisation fails
+  screening: PASS-ratified-spot-conditions
+  source: eodhd
+  symbol: CHFNZD.FOREX
+- note: catalogue discovery 231 under delegated admission 229; ruled currency set
+    (snapshot 2026-09-09); spot price strategies only — carry monetisation fails
+  screening: PASS-ratified-spot-conditions
+  source: eodhd
+  symbol: CHFSEK.FOREX
+- note: catalogue discovery 231 under delegated admission 229; ruled currency set
+    (snapshot 2026-09-09); spot price strategies only — carry monetisation fails
+  screening: PASS-ratified-spot-conditions
+  source: eodhd
+  symbol: CHFSGD.FOREX
+- note: catalogue discovery 231 under delegated admission 229; ruled currency set
+    (snapshot 2026-09-09); spot price strategies only — carry monetisation fails
+  screening: PASS-ratified-spot-conditions
+  source: eodhd
+  symbol: CHFZAR.FOREX
+- note: catalogue discovery 231 under delegated admission 229; ruled currency set
+    (snapshot 2026-09-09); spot price strategies only — carry monetisation fails
+  screening: PASS-ratified-spot-conditions
+  source: eodhd
+  symbol: EUREUR.FOREX
+- note: catalogue discovery 231 under delegated admission 229; ruled currency set
+    (snapshot 2026-09-09); spot price strategies only — carry monetisation fails
+  screening: PASS-ratified-spot-conditions
+  source: eodhd
+  symbol: EURMXN.FOREX
+- note: catalogue discovery 231 under delegated admission 229; ruled currency set
+    (snapshot 2026-09-09); spot price strategies only — carry monetisation fails
+  screening: PASS-ratified-spot-conditions
+  source: eodhd
+  symbol: EURNOK.FOREX
+- note: catalogue discovery 231 under delegated admission 229; ruled currency set
+    (snapshot 2026-09-09); spot price strategies only — carry monetisation fails
+  screening: PASS-ratified-spot-conditions
+  source: eodhd
+  symbol: EURSEK.FOREX
+- note: catalogue discovery 231 under delegated admission 229; ruled currency set
+    (snapshot 2026-09-09); spot price strategies only — carry monetisation fails
+  screening: PASS-ratified-spot-conditions
+  source: eodhd
+  symbol: EURSGD.FOREX
+- note: catalogue discovery 231 under delegated admission 229; ruled currency set
+    (snapshot 2026-09-09); spot price strategies only — carry monetisation fails
+  screening: PASS-ratified-spot-conditions
+  source: eodhd
+  symbol: EURZAR.FOREX
+- note: catalogue discovery 231 under delegated admission 229; ruled currency set
+    (snapshot 2026-09-09); spot price strategies only — carry monetisation fails
+  screening: PASS-ratified-spot-conditions
+  source: eodhd
+  symbol: GBPGBP.FOREX
+- note: catalogue discovery 231 under delegated admission 229; ruled currency set
+    (snapshot 2026-09-09); spot price strategies only — carry monetisation fails
+  screening: PASS-ratified-spot-conditions
+  source: eodhd
+  symbol: GBPMXN.FOREX
+- note: catalogue discovery 231 under delegated admission 229; ruled currency set
+    (snapshot 2026-09-09); spot price strategies only — carry monetisation fails
+  screening: PASS-ratified-spot-conditions
+  source: eodhd
+  symbol: GBPNOK.FOREX
+- note: catalogue discovery 231 under delegated admission 229; ruled currency set
+    (snapshot 2026-09-09); spot price strategies only — carry monetisation fails
+  screening: PASS-ratified-spot-conditions
+  source: eodhd
+  symbol: GBPNZD.FOREX
+- note: catalogue discovery 231 under delegated admission 229; ruled currency set
+    (snapshot 2026-09-09); spot price strategies only — carry monetisation fails
+  screening: PASS-ratified-spot-conditions
+  source: eodhd
+  symbol: GBPSEK.FOREX
+- note: catalogue discovery 231 under delegated admission 229; ruled currency set
+    (snapshot 2026-09-09); spot price strategies only — carry monetisation fails
+  screening: PASS-ratified-spot-conditions
+  source: eodhd
+  symbol: GBPSGD.FOREX
+- note: catalogue discovery 231 under delegated admission 229; ruled currency set
+    (snapshot 2026-09-09); spot price strategies only — carry monetisation fails
+  screening: PASS-ratified-spot-conditions
+  source: eodhd
+  symbol: GBPZAR.FOREX
+- note: catalogue discovery 231 under delegated admission 229; ruled currency set
+    (snapshot 2026-09-09); spot price strategies only — carry monetisation fails
+  screening: PASS-ratified-spot-conditions
+  source: eodhd
+  symbol: JPYMXN.FOREX
+- note: catalogue discovery 231 under delegated admission 229; ruled currency set
+    (snapshot 2026-09-09); spot price strategies only — carry monetisation fails
+  screening: PASS-ratified-spot-conditions
+  source: eodhd
+  symbol: JPYNOK.FOREX
+- note: catalogue discovery 231 under delegated admission 229; ruled currency set
+    (snapshot 2026-09-09); spot price strategies only — carry monetisation fails
+  screening: PASS-ratified-spot-conditions
+  source: eodhd
+  symbol: JPYSEK.FOREX
+- note: catalogue discovery 231 under delegated admission 229; ruled currency set
+    (snapshot 2026-09-09); spot price strategies only — carry monetisation fails
+  screening: PASS-ratified-spot-conditions
+  source: eodhd
+  symbol: JPYSGD.FOREX
+- note: catalogue discovery 231 under delegated admission 229; ruled currency set
+    (snapshot 2026-09-09); spot price strategies only — carry monetisation fails
+  screening: PASS-ratified-spot-conditions
+  source: eodhd
+  symbol: JPYZAR.FOREX
+- note: catalogue discovery 231 under delegated admission 229; ruled currency set
+    (snapshot 2026-09-09); spot price strategies only — carry monetisation fails
+  screening: PASS-ratified-spot-conditions
+  source: eodhd
+  symbol: MXNSGD.FOREX
+- note: catalogue discovery 231 under delegated admission 229; ruled currency set
+    (snapshot 2026-09-09); spot price strategies only — carry monetisation fails
+  screening: PASS-ratified-spot-conditions
+  source: eodhd
+  symbol: MXNZAR.FOREX
+- note: catalogue discovery 231 under delegated admission 229; ruled currency set
+    (snapshot 2026-09-09); spot price strategies only — carry monetisation fails
+  screening: PASS-ratified-spot-conditions
+  source: eodhd
+  symbol: NOKNZD.FOREX
+- note: catalogue discovery 231 under delegated admission 229; ruled currency set
+    (snapshot 2026-09-09); spot price strategies only — carry monetisation fails
+  screening: PASS-ratified-spot-conditions
+  source: eodhd
+  symbol: NOKSEK.FOREX
+- note: catalogue discovery 231 under delegated admission 229; ruled currency set
+    (snapshot 2026-09-09); spot price strategies only — carry monetisation fails
+  screening: PASS-ratified-spot-conditions
+  source: eodhd
+  symbol: NOKSGD.FOREX
+- note: catalogue discovery 231 under delegated admission 229; ruled currency set
+    (snapshot 2026-09-09); spot price strategies only — carry monetisation fails
+  screening: PASS-ratified-spot-conditions
+  source: eodhd
+  symbol: NOKZAR.FOREX
+- note: catalogue discovery 231 under delegated admission 229; ruled currency set
+    (snapshot 2026-09-09); spot price strategies only — carry monetisation fails
+  screening: PASS-ratified-spot-conditions
+  source: eodhd
+  symbol: NZDMXN.FOREX
+- note: catalogue discovery 231 under delegated admission 229; ruled currency set
+    (snapshot 2026-09-09); spot price strategies only — carry monetisation fails
+  screening: PASS-ratified-spot-conditions
+  source: eodhd
+  symbol: NZDSEK.FOREX
+- note: catalogue discovery 231 under delegated admission 229; ruled currency set
+    (snapshot 2026-09-09); spot price strategies only — carry monetisation fails
+  screening: PASS-ratified-spot-conditions
+  source: eodhd
+  symbol: NZDSGD.FOREX
+- note: catalogue discovery 231 under delegated admission 229; ruled currency set
+    (snapshot 2026-09-09); spot price strategies only — carry monetisation fails
+  screening: PASS-ratified-spot-conditions
+  source: eodhd
+  symbol: NZDZAR.FOREX
+- note: catalogue discovery 231 under delegated admission 229; ruled currency set
+    (snapshot 2026-09-09); spot price strategies only — carry monetisation fails
+  screening: PASS-ratified-spot-conditions
+  source: eodhd
+  symbol: SEKSGD.FOREX
+- note: catalogue discovery 231 under delegated admission 229; ruled currency set
+    (snapshot 2026-09-09); spot price strategies only — carry monetisation fails
+  screening: PASS-ratified-spot-conditions
+  source: eodhd
+  symbol: SEKZAR.FOREX
+- note: catalogue discovery 231 under delegated admission 229; ruled currency set
+    (snapshot 2026-09-09); spot price strategies only — carry monetisation fails
+  screening: PASS-ratified-spot-conditions
+  source: eodhd
+  symbol: SGDZAR.FOREX
+- note: catalogue discovery 231 under delegated admission 229; ruled currency set
+    (snapshot 2026-09-09); spot price strategies only — carry monetisation fails
+  screening: PASS-ratified-spot-conditions
+  source: eodhd
+  symbol: USDUSD.FOREX
+# discovered_on: 2026-09-09

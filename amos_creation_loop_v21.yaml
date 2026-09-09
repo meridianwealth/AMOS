@@ -413,3 +413,8 @@ amendment_2026_09_03_v24:
     - "R-CL-28 simplicity gate via Ledoit-Wolf vs BH(B) and S(B)"
     - "R-CL-29 net-exposure decomposition recorded"
     - "R-CL-30 stamps and labels set what is tried, never what passes"
+
+# AMENDMENT 2026-09-04 — first cross-sectional family ratified and judged
+amendment_2026_09_04_cs_momentum:
+  convention: "cs_momentum (mech-v2, cross_sectional): rank bucket members by trailing 12-bar return skipping the most recent, hold top third equal-weight, rebalance 21 bars; single version = member long-or-flat on own 12-bar sign; ratified by Hussain 2026-09-04"
+  first_spawn: "CSMOM-EBKT001-2026-09-04 over ebkt-001 (88 members frozen, data-absent declared): RETIRED by R-CL-28 — beats neither BH(B) (diff -0.040, p=0.83) nor S(B) (p=0.076) at alpha 0.05; R-CL-29 selection NEGATIVE (-6.6bps/bar) — the pre-run flag (12-bar formation sits in reversal territory vs Jegadeesh-Titman's 12-month, grade A) is now MEASURED; a longer formation is a boundary re-ruling candidate, never an edit"

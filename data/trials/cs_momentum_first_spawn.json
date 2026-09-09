@@ -1,0 +1,55 @@
+{
+  "strategy_id": "CSMOM-EBKT001-2026-09-04",
+  "admitted": false,
+  "retired_reason": "no incremental edge over 1/N",
+  "members_frozen": 88,
+  "dropped_data_absent": [
+    "AUDUSD.FOREX",
+    "CANE.US",
+    "CEF.US",
+    "CORN.US",
+    "CPER.US",
+    "EEM.US",
+    "EFA.US",
+    "EURGBP.FOREX",
+    "EURUSD.FOREX",
+    "GBPUSD.FOREX",
+    "GLD.US",
+    "GSG.US",
+    "HLAL.US",
+    "NZDUSD.FOREX",
+    "PALL.US",
+    "PHYS.US",
+    "PPLT.US",
+    "QQQ.US",
+    "SLV.US",
+    "SPY.US",
+    "UNG.US",
+    "USDCAD.FOREX",
+    "USDCHF.FOREX",
+    "USDJPY.FOREX",
+    "USDSGD.FOREX",
+    "USO.US",
+    "VNQ.US",
+    "WEAT.US",
+    "XAGUSD.FOREX",
+    "XAUUSD.FOREX",
+    "XPDUSD.FOREX",
+    "XPTUSD.FOREX"
+  ],
+  "vs_BH": {
+    "diff": -0.03967487572872938,
+    "p": 0.828
+  },
+  "vs_S": {
+    "diff": 0.02525721367587471,
+    "p": 0.076
+  },
+  "decomposition": {
+    "passive": -0.0005211366092909088,
+    "diversification": -0.00039682037442627166,
+    "selection": -0.000662687411122469
+  },
+  "basis": "R-CL-28 on 88 members (failed singles included); admitted iff beats BH_B AND S_B at alpha=0.05; R-CL-29 decomposition recorded \u2014 the router credits SELECTION only",
+  "streams_basis": "cs_momentum as ratified: 12-bar formation skip 1, top 29/88 equal weight, 21-bar rebalance; costs charged on |dw| per member per rebalance, same panel and costs for M, S(B), BH(B)"
+}

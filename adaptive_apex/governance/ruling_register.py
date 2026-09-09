@@ -2414,6 +2414,39 @@ RULINGS: tuple = (
                "the mapping — at which point the two could disagree silently, "
                "and `kw.update(extra)`'s last-write-wins would decide it."),
     ),
+    Ruling(
+        # Registered 2026-09-08 by the health checker's own finding
+        # (ARCH.orphans, addendum 211): ratified in the v24 creation
+        # overlay adoption and cited by code, the ledger and the health
+        # monitors ever since, but absent from this register — the exact
+        # R-GOV-1 gap class this register exists to close.
+        ruling_id="R-CL-28",
+        ratified_on="2026-09-03",
+        ratified_by="Hussain",
+        text=("The simplicity gate: a multi-instrument strategy M on "
+              "bucket B is admitted only if it passes every gate AND "
+              "beats BH(B) — the 1/N buy-and-hold of the bucket — AND "
+              "beats S(B) — the 1/N basket of single-instrument versions "
+              "of the same rule on ALL bucket members, failed singles "
+              "included — under the Ledoit-Wolf studentized time-series "
+              "bootstrap for the difference of two Sharpe ratios, "
+              "one-sided, alpha = 0.05, block length by Politis-White "
+              "automatic selection, on the same held-out with the same "
+              "costs; else singles proceed and M is retired 'no "
+              "incremental edge over 1/N'. Each member cell and each "
+              "comparison is a counted trial, deflated over the bucket "
+              "cluster."),
+        text_provenance="LEDGER_FORMULATION",
+        basis=("Creation-loop ruling: the simplicity gate, canonical "
+               "creation.simplicity_gate. Ledoit-Wolf 2008 (grade A); "
+               "DeMiguel-Garlappi-Uppal 2009 (grade A); own simulation "
+               "(multisim): rejects a multi at 1% with no cross-sectional "
+               "information, accepts 98-100% with it. Ratified with the "
+               "creation v24 overlay (addendum 186, 2026-09-03); first "
+               "enforcement in the field: cs_momentum retired by exactly "
+               "this rule (addendum 196). Enforced by "
+               "research/simplicity_gate.py."),
+    ),
 
 )
 

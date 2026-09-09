@@ -40,6 +40,23 @@ max_trips_per_year: null
 # arithmetic floor; anything below funds the venue, not the estate.
 min_capture_toll_multiple: 1.0
 
+# "How often may the SAME question be re-asked?" — the information-
+# increment floor (2026-09-07, health-checker finding H32: 19% of the
+# trial budget re-answered full grids after single-bar advances). A
+# hunted cell re-runs only when its data has advanced by at least this
+# many NEW BARS of its own interval since the cell's last asked date.
+# R1 — BASIS: 21 bars, chosen a priori on three graded grounds:
+# (A) the estate's two-lane doctrine — research questions land at
+# boundaries, not every tick; (B, shapes) walk-forward practice re-fits
+# monthly, not daily; (D, derived from this loop's own windows) 21 new
+# bars against the >=504-bar minimum window moves an estimate by
+# ~sqrt(21/504) ~ 20% of one standard error — the smallest increment
+# where a verdict flip is plausible rather than numerical noise.
+# WAITING-class re-timing (streamlining doctrine): touches no evidence
+# parameter — held-out, gates and maturation unchanged. Set to 1 to
+# restore per-bar re-asks.
+reask_min_new_bars: 21
+
 # "How much risk on capital?" — NOT a dial here, deliberately. Risk
 # appetite lives in RULED machinery: path_risk's 30% ruin floor,
 # R-CL-16 stop-outs, the 2% Micro ceiling (addendum 160). Changing
