@@ -27,6 +27,34 @@ commodities:
   screening: PASS-physical
   source: eodhd
   symbol: PLTM.US
+equities_singles:
+- field: adjusted_close
+  note: FTSE Shariah (Yasaar) via Wahed HLAL; holdings snapshot(s) verified ['2026-09-09']
+    (certified-index route; catalogue discovery 231/235 under delegated admission
+    229)
+  region: US
+  screening: PASS-business+index
+  sector: unclassified
+  source: eodhd
+  symbol: GOOG.US
+- field: adjusted_close
+  note: FTSE Shariah (Yasaar) via Wahed HLAL; holdings snapshot(s) verified ['2026-09-09']
+    (certified-index route; catalogue discovery 231/235 under delegated admission
+    229)
+  region: US
+  screening: PASS-business+index
+  sector: unclassified
+  source: eodhd
+  symbol: INTC.US
+- field: adjusted_close
+  note: FTSE Shariah (Yasaar) via Wahed HLAL; holdings snapshot(s) verified ['2026-09-09']
+    (certified-index route; catalogue discovery 231/235 under delegated admission
+    229)
+  region: US
+  screening: PASS-business+index
+  sector: unclassified
+  source: eodhd
+  symbol: SNDK.US
 forex:
 - note: catalogue discovery 231 under delegated admission 229; ruled currency set
     (snapshot 2026-09-09); spot price strategies only — carry monetisation fails

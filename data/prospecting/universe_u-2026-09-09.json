@@ -1,6 +1,51 @@
 {
-  "node_count": 739,
+  "node_count": 742,
   "nodes": [
+    {
+      "asset_class": "equity",
+      "catalogue": {
+        "bar_sizes": [
+          "1d"
+        ],
+        "research_symbol": "GOOG.US",
+        "source": "eodhd"
+      },
+      "instrument": "GOOG.US",
+      "market": "US",
+      "segment": "unclassified",
+      "status": "listed",
+      "venue": "ibkr"
+    },
+    {
+      "asset_class": "equity",
+      "catalogue": {
+        "bar_sizes": [
+          "1d"
+        ],
+        "research_symbol": "INTC.US",
+        "source": "eodhd"
+      },
+      "instrument": "INTC.US",
+      "market": "US",
+      "segment": "unclassified",
+      "status": "listed",
+      "venue": "ibkr"
+    },
+    {
+      "asset_class": "equity",
+      "catalogue": {
+        "bar_sizes": [
+          "1d"
+        ],
+        "research_symbol": "SNDK.US",
+        "source": "eodhd"
+      },
+      "instrument": "SNDK.US",
+      "market": "US",
+      "segment": "unclassified",
+      "status": "listed",
+      "venue": "ibkr"
+    },
     {
       "asset_class": "commodity",
       "catalogue": {

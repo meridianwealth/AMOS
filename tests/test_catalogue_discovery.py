@@ -71,7 +71,25 @@ def test_equity_discovery_uses_the_verification_dated_snapshot(tmp_path):
                       equity_table_symbols={"NVDA.US"})
     syms = [e["symbol"] for e in out["equities_singles"]]
     assert syms == ["APP.US"]
-    assert "verified 2026-09-09" in out["equities_singles"][0]["note"]
+    assert "verified ['2026-09-09']" in out["equities_singles"][0]["note"]
+
+
+def test_multi_board_snapshots_aggregate_and_mark_dual_certified(tmp_path):
+    """A ticker named by two boards carries the dual-certified basis;
+    non-US exchange listings (KRX:.., TYO:..) are stored but never
+    admitted — they wait, named, on a non-US data route (addendum 235)."""
+    _snap(tmp_path, SPUS_CATALOGUE, {
+        "verified_on": "2026-09-09", "tickers": ["INTC", "KO"]})
+    _snap(tmp_path, "data/cache/catalogue_certified_hlal.json", {
+        "board": "FTSE Shariah via HLAL", "verified_on": "2026-09-09",
+        "tickers": ["INTC", "SNDK", "KRX:005930"]})
+    out, report = discover(HAND, root=str(tmp_path))
+    by_sym = {e["symbol"]: e for e in out["equities_singles"]}
+    assert set(by_sym) == {"INTC.US", "KO.US", "SNDK.US"}
+    assert "DUAL-CERTIFIED" in by_sym["INTC.US"]["note"]
+    assert "DUAL-CERTIFIED" not in by_sym["SNDK.US"]["note"]
+    assert report["equities_non_us_waiting"] == 1
+    assert "005930" not in str(by_sym)
 
 
 def test_missing_snapshots_are_named_gaps_not_guesses(tmp_path):

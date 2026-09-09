@@ -28304,3 +28304,34 @@ self-expands via catalogue discovery regardless.
 Control Standard v2.1 exists only with the operator; the estate needs
 the file itself (unlocks the s56 acceptance-matrix mapping and the
 seven unheld lifecycle statuses). The ask stands, unchanged.
+
+## Addendum 235 — Equity discovery goes MULTI-BOARD: certified halal ETF holdings feed the catalogue lane; HLAL joins SPUS, dual-certification recorded, non-US listings wait NAMED (2026-09-09)
+
+OPERATOR INSTRUCTION: "look at what equities the ETFs hold which are
+certified as halal so we can add those equities into our universe."
+Executed through the existing catalogue lane (231) under delegated
+admissions (229), screens deciding:
+
+* SNAPSHOTS: HLAL (FTSE Shariah / Yasaar board via Wahed; top-25
+  live-verified 2026-09-09) and UMMA (Dow Jones Islamic Market via
+  Wahed; top-25 verified same day — mostly non-US listings, stored
+  VERBATIM) join the SPUS snapshot. Discovery now reads
+  catalogue_certified_*.json generically: each snapshot names its
+  BOARD and verification date.
+* DUAL-CERTIFICATION recorded: a ticker named by two-plus boards
+  carries the stronger combined basis in its admission note (the
+  SPUS-HLAL overlap set); single-board names carry their one board.
+* NON-US DISCIPLINE: exchange-prefixed listings (KRX/TYO/SWX/LON...)
+  are stored visibly in their snapshot and NEVER admitted — they wait,
+  counted in the discovery report, on a non-US equity data route
+  (a named future act, like the SGLN shelf). TSM rides as the US ADR.
+* LIVE (tick 2026-09-09j): three new admissions — GOOG.US, INTC.US,
+  SNDK.US (HLAL names; KO/CVX/TSM were already certified rows) —
+  universe equity 83 -> 86; total 742 instruments across four classes.
+  Future snapshots named, not built: ISUS-underlying (MSCI Islamic),
+  SPWO/SPTE, and the Malaysian SC list when non-US routes exist.
+
+Pins: multi-board aggregation + dual-certified marking + non-US
+refusal in tests/test_catalogue_discovery.py; one prior pin updated to
+the multi-snapshot note format with this dated record. Suite recorded
+below.

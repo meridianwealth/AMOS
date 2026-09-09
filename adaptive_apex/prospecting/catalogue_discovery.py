@@ -131,28 +131,63 @@ def discover(hand: Mapping, root: str = ".",
         report["forex_added"] = added
         report["forex_currency_set"] = sorted(ccys)
 
+    # Certified-index snapshots, MULTI-BOARD (extended 2026-09-09,
+    # operator instruction: admit what the certified halal ETFs hold):
+    # catalogue_spus.json plus every data/cache/catalogue_certified_*.json
+    # — each names its BOARD and verification date. A ticker named by
+    # two-plus boards carries the stronger dual-certified basis. Only
+    # plain US-route tickers admit (a "KRX:005930"-style listing is
+    # stored visibly in its snapshot and waits, NAMED, on a non-US
+    # equity data route — never guessed into a .US symbol).
+    import glob as _glob
+    import re as _re
+    boards_of: Dict[str, List[str]] = {}
+    snap_dates: List[str] = []
+    snaps = []
     spus = _load_json(root, SPUS_CATALOGUE)
-    if spus is None:
+    if spus is not None:
+        snaps.append(("S&P 500 Shariah via SPUS", spus))
+    for p in sorted(_glob.glob(os.path.join(
+            root, "data", "cache", "catalogue_certified_*.json"))):
+        s = _load_json(root, os.path.relpath(p, root))
+        if s is not None:
+            snaps.append((str(s.get("board", os.path.basename(p))), s))
+    if not snaps:
         report["gaps"].append(
-            f"equities: no certified-index snapshot at {SPUS_CATALOGUE} — "
-            "discovery waiting on a verification-dated holdings fetch")
+            f"equities: no certified-index snapshot at {SPUS_CATALOGUE} "
+            "or catalogue_certified_*.json — discovery waiting on a "
+            "verification-dated holdings fetch")
     else:
+        plain = _re.compile(r"^[A-Z]{1,6}$")
+        for board, s in snaps:
+            snap_dates.append(str(s.get("verified_on")))
+            for t in set(map(str, s.get("tickers", []))):
+                if plain.match(t):
+                    boards_of.setdefault(t, []).append(board)
         added = []
-        for t in sorted(set(map(str, spus.get("tickers", [])))):
+        skipped_non_us = sum(
+            1 for _b, s in snaps for t in s.get("tickers", [])
+            if not plain.match(str(t)))
+        for t in sorted(boards_of):
             sym = f"{t}.US"
             if sym in have or sym in table:
                 continue
+            boards = sorted(set(boards_of[t]))
+            certif = ("DUAL-CERTIFIED: " if len(boards) > 1 else "") \
+                + " + ".join(boards)
             out["equities_singles"].append({
                 "symbol": sym, "source": "eodhd",
                 "field": "adjusted_close", "region": "US",
                 "sector": "unclassified",
                 "screening": "PASS-business+index",
-                "note": (f"S&P 500 Shariah via SPUS holdings snapshot "
-                         f"verified {spus.get('verified_on')} "
-                         "(certified-index route; catalogue discovery "
-                         "231 under delegated admission 229)")})
+                "note": (f"{certif}; holdings snapshot(s) verified "
+                         f"{sorted(set(snap_dates))} (certified-index "
+                         "route; catalogue discovery 231/235 under "
+                         "delegated admission 229)")})
             added.append(sym)
         report["equities_added"] = added
+        report["equities_boards"] = len(snaps)
+        report["equities_non_us_waiting"] = skipped_non_us
 
     added = []
     for sym, basis in COMMODITY_WATCHLIST:

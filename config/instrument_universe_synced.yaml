@@ -4736,6 +4736,11 @@ equities_singles:
   symbol: GLTR.US
   synced: fabric universe bridge (addendum 210)
 - field: adjusted_close
+  screening: 'catalogue discovery (addendum 231): PASS-business+index'
+  source: eodhd
+  symbol: GOOG.US
+  synced: fabric universe bridge (addendum 210)
+- field: adjusted_close
   screening: 'equity_screen v1: DJIM/S&P Shariah member'
   source: eodhd
   symbol: GOOGL.US
@@ -4764,6 +4769,11 @@ equities_singles:
   screening: 'equity_screen v1: DJIM World member'
   source: eodhd
   symbol: INFY.US
+  synced: fabric universe bridge (addendum 210)
+- field: adjusted_close
+  screening: 'catalogue discovery (addendum 231): PASS-business+index'
+  source: eodhd
+  symbol: INTC.US
   synced: fabric universe bridge (addendum 210)
 - field: adjusted_close
   screening: 'equity_screen v1: DJIM member'
@@ -5264,6 +5274,11 @@ equities_singles:
   screening: 'hand-ruled screening (addenda 136-137, ratified): PASS-physical'
   source: eodhd
   symbol: SLV.US
+  synced: fabric universe bridge (addendum 210)
+- field: adjusted_close
+  screening: 'catalogue discovery (addendum 231): PASS-business+index'
+  source: eodhd
+  symbol: SNDK.US
   synced: fabric universe bridge (addendum 210)
 - field: adjusted_close
   screening: 'equity_screen v1: DJIM World member'

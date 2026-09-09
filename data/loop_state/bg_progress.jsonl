@@ -39938,3 +39938,585 @@
 {"cell": "KLAC.US|seasonality|2026-09-01", "outcome": "pilot: killed"}
 {"cell": "KLAC.US|short_term_reversal|2026-09-01", "outcome": "screen: absent"}
 {"cell": "KLAC.US|breakout|2026-09-01", "outcome": "toll gate: -94.2bps/trip < 1.0x cost 11bps"}
+{"cell": "KLAC.US|faber_sma|2026-09-01", "outcome": "judged: FAILED"}
+{"cell": "KLAC.US|ma_crossover|2026-09-01", "outcome": "judged: FAILED"}
+{"cell": "KLAC.US|stoch_rsi|2026-09-01", "outcome": "screen: absent"}
+{"cell": "KLAC.US|bollinger_squeeze|2026-09-01", "outcome": "toll gate: 2.3bps/trip < 1.0x cost 11bps"}
+{"cell": "KLAC.US|macd|2026-09-01", "outcome": "toll gate: -66.4bps/trip < 1.0x cost 11bps"}
+{"cell": "KLAC.US|hull_ma|2026-09-01", "outcome": "toll gate: -81.0bps/trip < 1.0x cost 11bps"}
+{"cell": "KLAC.US|log_corridor|2026-09-01", "outcome": "infeasible window ex ante"}
+{"cell": "KLAC.US|vcp|2026-09-01", "outcome": "toll gate: -168.5bps/trip < 1.0x cost 11bps"}
+{"cell": "KLAC.US|divergence|2026-09-01", "outcome": "judged: FAILED"}
+{"cell": "KLAC.US|dead_cat|2026-09-01", "outcome": "pilot: refused"}
+{"cell": "KLAC.US|martingale_dca|2026-09-01", "outcome": "toll gate: 10.9bps/trip < 1.0x cost 11bps"}
+{"cell": "BLESS-USD.CC@4h", "outcome": "no data: HTTPError"}
+{"cell": "CRWD.US|trend|2026-09-01", "outcome": "infeasible window ex ante"}
+{"cell": "CRWD.US|value|2026-09-01", "outcome": "toll gate: -73.9bps/trip < 1.0x cost 11bps"}
+{"cell": "CRWD.US|seasonality|2026-09-01", "outcome": "toll gate: -44.5bps/trip < 1.0x cost 11bps"}
+{"cell": "CRWD.US|short_term_reversal|2026-09-01", "outcome": "infeasible window ex ante"}
+{"cell": "CRWD.US|breakout|2026-09-01", "outcome": "screen: absent"}
+{"cell": "CRWD.US|faber_sma|2026-09-01", "outcome": "infeasible window ex ante"}
+{"cell": "CRWD.US|ma_crossover|2026-09-01", "outcome": "infeasible window ex ante"}
+{"cell": "CRWD.US|stoch_rsi|2026-09-01", "outcome": "judged: FAILED"}
+{"cell": "CRWD.US|bollinger_squeeze|2026-09-01", "outcome": "infeasible window ex ante"}
+{"cell": "CRWD.US|macd|2026-09-01", "outcome": "toll gate: -0.1bps/trip < 1.0x cost 11bps"}
+{"cell": "CRWD.US|hull_ma|2026-09-01", "outcome": "screen: absent"}
+{"cell": "CRWD.US|log_corridor|2026-09-01", "outcome": "infeasible window ex ante"}
+{"cell": "CRWD.US|vcp|2026-09-01", "outcome": "screen: absent"}
+{"cell": "CRWD.US|divergence|2026-09-01", "outcome": "toll gate: -179.4bps/trip < 1.0x cost 11bps"}
+{"cell": "CRWD.US|dead_cat|2026-09-01", "outcome": "infeasible window ex ante"}
+{"cell": "CRWD.US|martingale_dca|2026-09-01", "outcome": "screen: absent"}
+{"cell": "BLESS-USD.CC@1h", "outcome": "no data: HTTPError"}
+{"cell": "BLESS-USD.CC@15m", "outcome": "no data: HTTPError"}
+{"cell": "PSLV.US|trend|2026-09-01", "outcome": "judged: FAILED"}
+{"cell": "PSLV.US|value|2026-09-01", "outcome": "toll gate: -106.7bps/trip < 1.0x cost 11bps"}
+{"cell": "PSLV.US|seasonality|2026-09-01", "outcome": "pilot: killed"}
+{"cell": "PSLV.US|short_term_reversal|2026-09-01", "outcome": "toll gate: -101.6bps/trip < 1.0x cost 11bps"}
+{"cell": "PSLV.US|breakout|2026-09-01", "outcome": "toll gate: -36.6bps/trip < 1.0x cost 11bps"}
+{"cell": "PSLV.US|faber_sma|2026-09-01", "outcome": "toll gate: -15.8bps/trip < 1.0x cost 11bps"}
+{"cell": "PSLV.US|ma_crossover|2026-09-01", "outcome": "infeasible window ex ante"}
+{"cell": "PSLV.US|stoch_rsi|2026-09-01", "outcome": "toll gate: -63.6bps/trip < 1.0x cost 11bps"}
+{"cell": "PSLV.US|bollinger_squeeze|2026-09-01", "outcome": "toll gate: -26.2bps/trip < 1.0x cost 11bps"}
+{"cell": "PSLV.US|macd|2026-09-01", "outcome": "toll gate: -13.7bps/trip < 1.0x cost 11bps"}
+{"cell": "PSLV.US|hull_ma|2026-09-01", "outcome": "pilot: killed"}
+{"cell": "PSLV.US|log_corridor|2026-09-01", "outcome": "infeasible window ex ante"}
+{"cell": "PSLV.US|vcp|2026-09-01", "outcome": "toll gate: -41.6bps/trip < 1.0x cost 11bps"}
+{"cell": "PSLV.US|divergence|2026-09-01", "outcome": "toll gate: -123.5bps/trip < 1.0x cost 11bps"}
+{"cell": "PSLV.US|dead_cat|2026-09-01", "outcome": "infeasible window ex ante"}
+{"cell": "PSLV.US|martingale_dca|2026-09-01", "outcome": "toll gate: -10.2bps/trip < 1.0x cost 11bps"}
+{"cell": "SUI-USD.CC", "outcome": "no data: MalformedVendorResponseError"}
+{"cell": "EURJPY.FOREX|trend|2026-09-09", "outcome": "toll gate: 2.4bps/trip < 1.0x cost 4bps"}
+{"cell": "EURJPY.FOREX|value|2026-09-09", "outcome": "toll gate: -16.1bps/trip < 1.0x cost 4bps"}
+{"cell": "EURJPY.FOREX|seasonality|2026-09-09", "outcome": "toll gate: 0.7bps/trip < 1.0x cost 4bps"}
+{"cell": "EURJPY.FOREX|short_term_reversal|2026-09-09", "outcome": "pilot: killed"}
+{"cell": "EURJPY.FOREX|breakout|2026-09-09", "outcome": "judged: FAILED"}
+{"cell": "EURJPY.FOREX|faber_sma|2026-09-09", "outcome": "judged: FAILED"}
+{"cell": "EURJPY.FOREX|ma_crossover|2026-09-09", "outcome": "judged: FAILED"}
+{"cell": "EURJPY.FOREX|stoch_rsi|2026-09-09", "outcome": "toll gate: -17.8bps/trip < 1.0x cost 4bps"}
+{"cell": "EURJPY.FOREX|bollinger_squeeze|2026-09-09", "outcome": "toll gate: -1.3bps/trip < 1.0x cost 4bps"}
+{"cell": "EURJPY.FOREX|macd|2026-09-09", "outcome": "toll gate: 3.1bps/trip < 1.0x cost 4bps"}
+{"cell": "EURJPY.FOREX|hull_ma|2026-09-09", "outcome": "toll gate: -0.2bps/trip < 1.0x cost 4bps"}
+{"cell": "EURJPY.FOREX|log_corridor|2026-09-09", "outcome": "infeasible window ex ante"}
+{"cell": "EURJPY.FOREX|vcp|2026-09-09", "outcome": "toll gate: 1.2bps/trip < 1.0x cost 4bps"}
+{"cell": "EURJPY.FOREX|divergence|2026-09-09", "outcome": "toll gate: -18.8bps/trip < 1.0x cost 4bps"}
+{"cell": "EURJPY.FOREX|dead_cat|2026-09-09", "outcome": "toll gate: 0.0bps/trip < 1.0x cost 4bps"}
+{"cell": "EURJPY.FOREX|martingale_dca|2026-09-09", "outcome": "toll gate: -11.5bps/trip < 1.0x cost 4bps"}
+{"cell": "KEEP-USD.CC@8h", "outcome": "gate: stale series — last bar 2022-02-16 03:00 is 1658d old (dead/wrong-entity vendor data)"}
+{"cell": "SPPP.US|trend|2026-09-01", "outcome": "judged: FAILED"}
+{"cell": "SPPP.US|value|2026-09-01", "outcome": "toll gate: -17.5bps/trip < 1.0x cost 11bps"}
+{"cell": "SPPP.US|seasonality|2026-09-01", "outcome": "pilot: killed"}
+{"cell": "SPPP.US|short_term_reversal|2026-09-01", "outcome": "judged: FAILED"}
+{"cell": "SPPP.US|breakout|2026-09-01", "outcome": "judged: FAILED"}
+{"cell": "SPPP.US|faber_sma|2026-09-01", "outcome": "judged: FAILED"}
+{"cell": "SPPP.US|ma_crossover|2026-09-01", "outcome": "infeasible window ex ante"}
+{"cell": "SPPP.US|stoch_rsi|2026-09-01", "outcome": "judged: FAILED"}
+{"cell": "SPPP.US|bollinger_squeeze|2026-09-01", "outcome": "pilot: refused"}
+{"cell": "SPPP.US|macd|2026-09-01", "outcome": "toll gate: -35.2bps/trip < 1.0x cost 11bps"}
+{"cell": "SPPP.US|hull_ma|2026-09-01", "outcome": "toll gate: 9.2bps/trip < 1.0x cost 11bps"}
+{"cell": "SPPP.US|log_corridor|2026-09-01", "outcome": "infeasible window ex ante"}
+{"cell": "SPPP.US|vcp|2026-09-01", "outcome": "pilot: refused"}
+{"cell": "SPPP.US|divergence|2026-09-01", "outcome": "pilot: killed"}
+{"cell": "SPPP.US|dead_cat|2026-09-01", "outcome": "infeasible window ex ante"}
+{"cell": "SPPP.US|martingale_dca|2026-09-01", "outcome": "toll gate: 0.7bps/trip < 1.0x cost 11bps"}
+{"cell": "GBPJPY.FOREX|trend|2026-09-09", "outcome": "pilot: refused"}
+{"cell": "GBPJPY.FOREX|value|2026-09-09", "outcome": "toll gate: -33.9bps/trip < 1.0x cost 4bps"}
+{"cell": "GBPJPY.FOREX|seasonality|2026-09-09", "outcome": "toll gate: -9.1bps/trip < 1.0x cost 4bps"}
+{"cell": "GBPJPY.FOREX|short_term_reversal|2026-09-09", "outcome": "toll gate: -4.6bps/trip < 1.0x cost 4bps"}
+{"cell": "GBPJPY.FOREX|breakout|2026-09-09", "outcome": "judged: FAILED"}
+{"cell": "GBPJPY.FOREX|faber_sma|2026-09-09", "outcome": "pilot: killed"}
+{"cell": "GBPJPY.FOREX|ma_crossover|2026-09-09", "outcome": "pilot: refused"}
+{"cell": "GBPJPY.FOREX|stoch_rsi|2026-09-09", "outcome": "toll gate: -36.9bps/trip < 1.0x cost 4bps"}
+{"cell": "GBPJPY.FOREX|bollinger_squeeze|2026-09-09", "outcome": "judged: FAILED"}
+{"cell": "GBPJPY.FOREX|macd|2026-09-09", "outcome": "pilot: killed"}
+{"cell": "GBPJPY.FOREX|hull_ma|2026-09-09", "outcome": "toll gate: 1.9bps/trip < 1.0x cost 4bps"}
+{"cell": "GBPJPY.FOREX|log_corridor|2026-09-09", "outcome": "infeasible window ex ante"}
+{"cell": "GBPJPY.FOREX|vcp|2026-09-09", "outcome": "toll gate: -3.4bps/trip < 1.0x cost 4bps"}
+{"cell": "GBPJPY.FOREX|divergence|2026-09-09", "outcome": "toll gate: -64.1bps/trip < 1.0x cost 4bps"}
+{"cell": "GBPJPY.FOREX|dead_cat|2026-09-09", "outcome": "toll gate: 0.0bps/trip < 1.0x cost 4bps"}
+{"cell": "GBPJPY.FOREX|martingale_dca|2026-09-09", "outcome": "toll gate: -16.5bps/trip < 1.0x cost 4bps"}
+{"cell": "KEEP-USD.CC@4h", "outcome": "gate: stale series — last bar 2022-02-16 03:00 is 1658d old (dead/wrong-entity vendor data)"}
+{"cell": "GLTR.US|trend|2026-09-01", "outcome": "judged: FAILED"}
+{"cell": "GLTR.US|value|2026-09-01", "outcome": "toll gate: 0.8bps/trip < 1.0x cost 11bps"}
+{"cell": "GLTR.US|seasonality|2026-09-01", "outcome": "toll gate: 9.0bps/trip < 1.0x cost 11bps"}
+{"cell": "GLTR.US|short_term_reversal|2026-09-01", "outcome": "toll gate: -18.5bps/trip < 1.0x cost 11bps"}
+{"cell": "GLTR.US|breakout|2026-09-01", "outcome": "judged: FAILED"}
+{"cell": "GLTR.US|faber_sma|2026-09-01", "outcome": "toll gate: -18.3bps/trip < 1.0x cost 11bps"}
+{"cell": "GLTR.US|ma_crossover|2026-09-01", "outcome": "infeasible window ex ante"}
+{"cell": "GLTR.US|stoch_rsi|2026-09-01", "outcome": "toll gate: -45.4bps/trip < 1.0x cost 11bps"}
+{"cell": "GLTR.US|bollinger_squeeze|2026-09-01", "outcome": "pilot: refused"}
+{"cell": "GLTR.US|macd|2026-09-01", "outcome": "pilot: killed"}
+{"cell": "GLTR.US|hull_ma|2026-09-01", "outcome": "judged: FAILED"}
+{"cell": "GLTR.US|log_corridor|2026-09-01", "outcome": "infeasible window ex ante"}
+{"cell": "GLTR.US|vcp|2026-09-01", "outcome": "toll gate: -39.3bps/trip < 1.0x cost 11bps"}
+{"cell": "GLTR.US|divergence|2026-09-01", "outcome": "toll gate: -8.3bps/trip < 1.0x cost 11bps"}
+{"cell": "GLTR.US|dead_cat|2026-09-01", "outcome": "infeasible window ex ante"}
+{"cell": "GLTR.US|martingale_dca|2026-09-01", "outcome": "toll gate: -2.5bps/trip < 1.0x cost 11bps"}
+{"cell": "EURCHF.FOREX|trend|2026-09-09", "outcome": "toll gate: 2.6bps/trip < 1.0x cost 4bps"}
+{"cell": "EURCHF.FOREX|value|2026-09-09", "outcome": "judged: FAILED"}
+{"cell": "EURCHF.FOREX|seasonality|2026-09-09", "outcome": "toll gate: 0.1bps/trip < 1.0x cost 4bps"}
+{"cell": "EURCHF.FOREX|short_term_reversal|2026-09-09", "outcome": "toll gate: -24.5bps/trip < 1.0x cost 4bps"}
+{"cell": "EURCHF.FOREX|breakout|2026-09-09", "outcome": "toll gate: -23.6bps/trip < 1.0x cost 4bps"}
+{"cell": "EURCHF.FOREX|faber_sma|2026-09-09", "outcome": "toll gate: -5.8bps/trip < 1.0x cost 4bps"}
+{"cell": "EURCHF.FOREX|ma_crossover|2026-09-09", "outcome": "judged: FAILED"}
+{"cell": "EURCHF.FOREX|stoch_rsi|2026-09-09", "outcome": "toll gate: -11.2bps/trip < 1.0x cost 4bps"}
+{"cell": "EURCHF.FOREX|bollinger_squeeze|2026-09-09", "outcome": "toll gate: -10.4bps/trip < 1.0x cost 4bps"}
+{"cell": "EURCHF.FOREX|macd|2026-09-09", "outcome": "toll gate: -11.9bps/trip < 1.0x cost 4bps"}
+{"cell": "EURCHF.FOREX|hull_ma|2026-09-09", "outcome": "toll gate: -6.5bps/trip < 1.0x cost 4bps"}
+{"cell": "EURCHF.FOREX|log_corridor|2026-09-09", "outcome": "infeasible window ex ante"}
+{"cell": "EURCHF.FOREX|vcp|2026-09-09", "outcome": "toll gate: -16.0bps/trip < 1.0x cost 4bps"}
+{"cell": "EURCHF.FOREX|divergence|2026-09-09", "outcome": "judged: FAILED"}
+{"cell": "EURCHF.FOREX|dead_cat|2026-09-09", "outcome": "toll gate: 0.0bps/trip < 1.0x cost 4bps"}
+{"cell": "EURCHF.FOREX|martingale_dca|2026-09-09", "outcome": "toll gate: -131.6bps/trip < 1.0x cost 4bps"}
+{"cell": "KEEP-USD.CC@1h", "outcome": "gate: stale series — last bar 2022-02-16 03:00 is 1658d old (dead/wrong-entity vendor data)"}
+{"cell": "SGOL.US|trend|2026-09-01", "outcome": "judged: FAILED"}
+{"cell": "SGOL.US|value|2026-09-01", "outcome": "pilot: killed"}
+{"cell": "SGOL.US|seasonality|2026-09-01", "outcome": "judged: FAILED"}
+{"cell": "SGOL.US|short_term_reversal|2026-09-01", "outcome": "judged: FAILED"}
+{"cell": "SGOL.US|breakout|2026-09-01", "outcome": "toll gate: 8.6bps/trip < 1.0x cost 11bps"}
+{"cell": "SGOL.US|faber_sma|2026-09-01", "outcome": "pilot: killed"}
+{"cell": "SGOL.US|ma_crossover|2026-09-01", "outcome": "infeasible window ex ante"}
+{"cell": "SGOL.US|stoch_rsi|2026-09-01", "outcome": "toll gate: -26.0bps/trip < 1.0x cost 11bps"}
+{"cell": "SGOL.US|bollinger_squeeze|2026-09-01", "outcome": "toll gate: -36.3bps/trip < 1.0x cost 11bps"}
+{"cell": "SGOL.US|macd|2026-09-01", "outcome": "pilot: killed"}
+{"cell": "SGOL.US|hull_ma|2026-09-01", "outcome": "judged: FAILED"}
+{"cell": "SGOL.US|log_corridor|2026-09-01", "outcome": "infeasible window ex ante"}
+{"cell": "SGOL.US|vcp|2026-09-01", "outcome": "toll gate: -21.4bps/trip < 1.0x cost 11bps"}
+{"cell": "SGOL.US|divergence|2026-09-01", "outcome": "toll gate: 1.7bps/trip < 1.0x cost 11bps"}
+{"cell": "SGOL.US|dead_cat|2026-09-01", "outcome": "infeasible window ex ante"}
+{"cell": "SGOL.US|martingale_dca|2026-09-01", "outcome": "pilot: killed"}
+{"cell": "AUDJPY.FOREX|trend|2026-09-09", "outcome": "toll gate: -16.1bps/trip < 1.0x cost 4bps"}
+{"cell": "AUDJPY.FOREX|value|2026-09-09", "outcome": "toll gate: -4.4bps/trip < 1.0x cost 4bps"}
+{"cell": "AUDJPY.FOREX|seasonality|2026-09-09", "outcome": "toll gate: 2.5bps/trip < 1.0x cost 4bps"}
+{"cell": "AUDJPY.FOREX|short_term_reversal|2026-09-09", "outcome": "toll gate: 3.8bps/trip < 1.0x cost 4bps"}
+{"cell": "AUDJPY.FOREX|breakout|2026-09-09", "outcome": "pilot: killed"}
+{"cell": "AUDJPY.FOREX|faber_sma|2026-09-09", "outcome": "toll gate: -18.2bps/trip < 1.0x cost 4bps"}
+{"cell": "AUDJPY.FOREX|ma_crossover|2026-09-09", "outcome": "toll gate: -241.8bps/trip < 1.0x cost 4bps"}
+{"cell": "AUDJPY.FOREX|stoch_rsi|2026-09-09", "outcome": "toll gate: 1.5bps/trip < 1.0x cost 4bps"}
+{"cell": "AUDJPY.FOREX|bollinger_squeeze|2026-09-09", "outcome": "pilot: killed"}
+{"cell": "AUDJPY.FOREX|macd|2026-09-09", "outcome": "toll gate: -8.0bps/trip < 1.0x cost 4bps"}
+{"cell": "AUDJPY.FOREX|hull_ma|2026-09-09", "outcome": "pilot: killed"}
+{"cell": "AUDJPY.FOREX|log_corridor|2026-09-09", "outcome": "infeasible window ex ante"}
+{"cell": "AUDJPY.FOREX|vcp|2026-09-09", "outcome": "judged: FAILED"}
+{"cell": "AUDJPY.FOREX|divergence|2026-09-09", "outcome": "toll gate: -1.6bps/trip < 1.0x cost 4bps"}
+{"cell": "AUDJPY.FOREX|dead_cat|2026-09-09", "outcome": "toll gate: 0.0bps/trip < 1.0x cost 4bps"}
+{"cell": "AUDJPY.FOREX|martingale_dca|2026-09-09", "outcome": "toll gate: 1.8bps/trip < 1.0x cost 4bps"}
+{"cell": "KEEP-USD.CC@15m", "outcome": "gate: stale series — last bar 2022-02-16 03:45 is 1658d old (dead/wrong-entity vendor data)"}
+{"cell": "SIVR.US|trend|2026-09-01", "outcome": "pilot: killed"}
+{"cell": "SIVR.US|value|2026-09-01", "outcome": "toll gate: -89.7bps/trip < 1.0x cost 11bps"}
+{"cell": "SIVR.US|seasonality|2026-09-01", "outcome": "toll gate: 10.3bps/trip < 1.0x cost 11bps"}
+{"cell": "SIVR.US|short_term_reversal|2026-09-01", "outcome": "toll gate: -134.4bps/trip < 1.0x cost 11bps"}
+{"cell": "SIVR.US|breakout|2026-09-01", "outcome": "pilot: killed"}
+{"cell": "SIVR.US|faber_sma|2026-09-01", "outcome": "judged: FAILED"}
+{"cell": "SIVR.US|ma_crossover|2026-09-01", "outcome": "infeasible window ex ante"}
+{"cell": "SIVR.US|stoch_rsi|2026-09-01", "outcome": "toll gate: -87.6bps/trip < 1.0x cost 11bps"}
+{"cell": "SIVR.US|bollinger_squeeze|2026-09-01", "outcome": "pilot: refused"}
+{"cell": "SIVR.US|macd|2026-09-01", "outcome": "judged: FAILED"}
+{"cell": "SIVR.US|hull_ma|2026-09-01", "outcome": "judged: FAILED"}
+{"cell": "SIVR.US|log_corridor|2026-09-01", "outcome": "infeasible window ex ante"}
+{"cell": "SIVR.US|vcp|2026-09-01", "outcome": "toll gate: 3.3bps/trip < 1.0x cost 11bps"}
+{"cell": "SIVR.US|divergence|2026-09-01", "outcome": "toll gate: -126.6bps/trip < 1.0x cost 11bps"}
+{"cell": "SIVR.US|dead_cat|2026-09-01", "outcome": "infeasible window ex ante"}
+{"cell": "SIVR.US|martingale_dca|2026-09-01", "outcome": "toll gate: -12.9bps/trip < 1.0x cost 11bps"}
+{"cell": "CADJPY.FOREX|trend|2026-09-09", "outcome": "pilot: killed"}
+{"cell": "CADJPY.FOREX|value|2026-09-09", "outcome": "toll gate: 0.7bps/trip < 1.0x cost 4bps"}
+{"cell": "CADJPY.FOREX|seasonality|2026-09-09", "outcome": "pilot: killed"}
+{"cell": "CADJPY.FOREX|short_term_reversal|2026-09-09", "outcome": "toll gate: 2.5bps/trip < 1.0x cost 4bps"}
+{"cell": "CADJPY.FOREX|breakout|2026-09-09", "outcome": "judged: FAILED"}
+{"cell": "CADJPY.FOREX|faber_sma|2026-09-09", "outcome": "toll gate: -9.6bps/trip < 1.0x cost 4bps"}
+{"cell": "CADJPY.FOREX|ma_crossover|2026-09-09", "outcome": "toll gate: -60.0bps/trip < 1.0x cost 4bps"}
+{"cell": "CADJPY.FOREX|stoch_rsi|2026-09-09", "outcome": "toll gate: 2.0bps/trip < 1.0x cost 4bps"}
+{"cell": "CADJPY.FOREX|bollinger_squeeze|2026-09-09", "outcome": "toll gate: -3.6bps/trip < 1.0x cost 4bps"}
+{"cell": "CADJPY.FOREX|macd|2026-09-09", "outcome": "toll gate: -0.9bps/trip < 1.0x cost 4bps"}
+{"cell": "CADJPY.FOREX|hull_ma|2026-09-09", "outcome": "toll gate: -5.8bps/trip < 1.0x cost 4bps"}
+{"cell": "CADJPY.FOREX|log_corridor|2026-09-09", "outcome": "infeasible window ex ante"}
+{"cell": "CADJPY.FOREX|vcp|2026-09-09", "outcome": "toll gate: -8.6bps/trip < 1.0x cost 4bps"}
+{"cell": "CADJPY.FOREX|divergence|2026-09-09", "outcome": "toll gate: 0.1bps/trip < 1.0x cost 4bps"}
+{"cell": "CADJPY.FOREX|dead_cat|2026-09-09", "outcome": "toll gate: 0.0bps/trip < 1.0x cost 4bps"}
+{"cell": "CADJPY.FOREX|martingale_dca|2026-09-09", "outcome": "toll gate: -0.2bps/trip < 1.0x cost 4bps"}
+{"cell": "VELVET-USD.CC", "outcome": "gate: 419 bars < 504"}
+{"cell": "OUNZ.US|trend|2026-09-01", "outcome": "toll gate: 7.1bps/trip < 1.0x cost 11bps"}
+{"cell": "OUNZ.US|value|2026-09-01", "outcome": "pilot: killed"}
+{"cell": "OUNZ.US|seasonality|2026-09-01", "outcome": "judged: FAILED"}
+{"cell": "OUNZ.US|short_term_reversal|2026-09-01", "outcome": "screen: absent"}
+{"cell": "OUNZ.US|breakout|2026-09-01", "outcome": "screen: absent"}
+{"cell": "OUNZ.US|faber_sma|2026-09-01", "outcome": "screen: absent"}
+{"cell": "OUNZ.US|ma_crossover|2026-09-01", "outcome": "infeasible window ex ante"}
+{"cell": "OUNZ.US|stoch_rsi|2026-09-01", "outcome": "screen: absent"}
+{"cell": "OUNZ.US|bollinger_squeeze|2026-09-01", "outcome": "toll gate: -94.7bps/trip < 1.0x cost 11bps"}
+{"cell": "OUNZ.US|macd|2026-09-01", "outcome": "screen: absent"}
+{"cell": "OUNZ.US|hull_ma|2026-09-01", "outcome": "screen: absent"}
+{"cell": "OUNZ.US|log_corridor|2026-09-01", "outcome": "infeasible window ex ante"}
+{"cell": "OUNZ.US|vcp|2026-09-01", "outcome": "toll gate: 3.0bps/trip < 1.0x cost 11bps"}
+{"cell": "OUNZ.US|divergence|2026-09-01", "outcome": "pilot: killed"}
+{"cell": "OUNZ.US|dead_cat|2026-09-01", "outcome": "infeasible window ex ante"}
+{"cell": "OUNZ.US|martingale_dca|2026-09-01", "outcome": "pilot: killed"}
+{"cell": "CHFJPY.FOREX|trend|2026-09-09", "outcome": "judged: FAILED"}
+{"cell": "CHFJPY.FOREX|value|2026-09-09", "outcome": "pilot: killed"}
+{"cell": "CHFJPY.FOREX|seasonality|2026-09-09", "outcome": "toll gate: -0.7bps/trip < 1.0x cost 4bps"}
+{"cell": "CHFJPY.FOREX|short_term_reversal|2026-09-09", "outcome": "pilot: killed"}
+{"cell": "CHFJPY.FOREX|breakout|2026-09-09", "outcome": "pilot: killed"}
+{"cell": "CHFJPY.FOREX|faber_sma|2026-09-09", "outcome": "judged: FAILED"}
+{"cell": "CHFJPY.FOREX|ma_crossover|2026-09-09", "outcome": "judged: FAILED"}
+{"cell": "CHFJPY.FOREX|stoch_rsi|2026-09-09", "outcome": "judged: FAILED"}
+{"cell": "CHFJPY.FOREX|bollinger_squeeze|2026-09-09", "outcome": "judged: FAILED"}
+{"cell": "CHFJPY.FOREX|macd|2026-09-09", "outcome": "toll gate: 1.8bps/trip < 1.0x cost 4bps"}
+{"cell": "CHFJPY.FOREX|hull_ma|2026-09-09", "outcome": "toll gate: -4.0bps/trip < 1.0x cost 4bps"}
+{"cell": "CHFJPY.FOREX|log_corridor|2026-09-09", "outcome": "infeasible window ex ante"}
+{"cell": "CHFJPY.FOREX|vcp|2026-09-09", "outcome": "judged: FAILED"}
+{"cell": "CHFJPY.FOREX|divergence|2026-09-09", "outcome": "pilot: killed"}
+{"cell": "CHFJPY.FOREX|dead_cat|2026-09-09", "outcome": "toll gate: 0.0bps/trip < 1.0x cost 4bps"}
+{"cell": "CHFJPY.FOREX|martingale_dca|2026-09-09", "outcome": "pilot: killed"}
+{"cell": "VELVET-USD.CC@8h", "outcome": "no data: HTTPError"}
+{"cell": "BAR.US|trend|2026-09-01", "outcome": "infeasible window ex ante"}
+{"cell": "BAR.US|value|2026-09-01", "outcome": "pilot: killed"}
+{"cell": "BAR.US|seasonality|2026-09-01", "outcome": "pilot: killed"}
+{"cell": "BAR.US|short_term_reversal|2026-09-01", "outcome": "judged: FAILED"}
+{"cell": "BAR.US|breakout|2026-09-01", "outcome": "screen: absent"}
+{"cell": "BAR.US|faber_sma|2026-09-01", "outcome": "screen: absent"}
+{"cell": "BAR.US|ma_crossover|2026-09-01", "outcome": "infeasible window ex ante"}
+{"cell": "BAR.US|stoch_rsi|2026-09-01", "outcome": "pilot: killed"}
+{"cell": "BAR.US|bollinger_squeeze|2026-09-01", "outcome": "infeasible window ex ante"}
+{"cell": "BAR.US|macd|2026-09-01", "outcome": "screen: absent"}
+{"cell": "BAR.US|hull_ma|2026-09-01", "outcome": "screen: absent"}
+{"cell": "BAR.US|log_corridor|2026-09-01", "outcome": "infeasible window ex ante"}
+{"cell": "BAR.US|vcp|2026-09-01", "outcome": "infeasible window ex ante"}
+{"cell": "BAR.US|divergence|2026-09-01", "outcome": "pilot: killed"}
+{"cell": "BAR.US|dead_cat|2026-09-01", "outcome": "infeasible window ex ante"}
+{"cell": "BAR.US|martingale_dca|2026-09-01", "outcome": "pilot: refused"}
+{"cell": "EURAUD.FOREX|trend|2026-09-09", "outcome": "toll gate: -30.3bps/trip < 1.0x cost 4bps"}
+{"cell": "EURAUD.FOREX|value|2026-09-09", "outcome": "toll gate: -11.3bps/trip < 1.0x cost 4bps"}
+{"cell": "EURAUD.FOREX|seasonality|2026-09-09", "outcome": "toll gate: -9.0bps/trip < 1.0x cost 4bps"}
+{"cell": "EURAUD.FOREX|short_term_reversal|2026-09-09", "outcome": "toll gate: -1.3bps/trip < 1.0x cost 4bps"}
+{"cell": "EURAUD.FOREX|breakout|2026-09-09", "outcome": "toll gate: -0.4bps/trip < 1.0x cost 4bps"}
+{"cell": "EURAUD.FOREX|faber_sma|2026-09-09", "outcome": "pilot: killed"}
+{"cell": "EURAUD.FOREX|ma_crossover|2026-09-09", "outcome": "infeasible window ex ante"}
+{"cell": "EURAUD.FOREX|stoch_rsi|2026-09-09", "outcome": "toll gate: -0.2bps/trip < 1.0x cost 4bps"}
+{"cell": "EURAUD.FOREX|bollinger_squeeze|2026-09-09", "outcome": "toll gate: -30.3bps/trip < 1.0x cost 4bps"}
+{"cell": "EURAUD.FOREX|macd|2026-09-09", "outcome": "toll gate: -8.2bps/trip < 1.0x cost 4bps"}
+{"cell": "EURAUD.FOREX|hull_ma|2026-09-09", "outcome": "pilot: killed"}
+{"cell": "EURAUD.FOREX|log_corridor|2026-09-09", "outcome": "infeasible window ex ante"}
+{"cell": "EURAUD.FOREX|vcp|2026-09-09", "outcome": "toll gate: -12.9bps/trip < 1.0x cost 4bps"}
+{"cell": "EURAUD.FOREX|divergence|2026-09-09", "outcome": "toll gate: -9.3bps/trip < 1.0x cost 4bps"}
+{"cell": "EURAUD.FOREX|dead_cat|2026-09-09", "outcome": "toll gate: 0.0bps/trip < 1.0x cost 4bps"}
+{"cell": "EURAUD.FOREX|martingale_dca|2026-09-09", "outcome": "toll gate: -17.1bps/trip < 1.0x cost 4bps"}
+{"cell": "VELVET-USD.CC@4h", "outcome": "no data: HTTPError"}
+{"cell": "EURCAD.FOREX|trend|2026-09-09", "outcome": "toll gate: -46.6bps/trip < 1.0x cost 4bps"}
+{"cell": "EURCAD.FOREX|value|2026-09-09", "outcome": "judged: FAILED"}
+{"cell": "EURCAD.FOREX|seasonality|2026-09-09", "outcome": "toll gate: -6.2bps/trip < 1.0x cost 4bps"}
+{"cell": "EURCAD.FOREX|short_term_reversal|2026-09-09", "outcome": "pilot: killed"}
+{"cell": "EURCAD.FOREX|breakout|2026-09-09", "outcome": "judged: FAILED"}
+{"cell": "EURCAD.FOREX|faber_sma|2026-09-09", "outcome": "toll gate: -6.2bps/trip < 1.0x cost 4bps"}
+{"cell": "EURCAD.FOREX|ma_crossover|2026-09-09", "outcome": "toll gate: -119.2bps/trip < 1.0x cost 4bps"}
+{"cell": "EURCAD.FOREX|stoch_rsi|2026-09-09", "outcome": "toll gate: 2.5bps/trip < 1.0x cost 4bps"}
+{"cell": "EURCAD.FOREX|bollinger_squeeze|2026-09-09", "outcome": "toll gate: -2.8bps/trip < 1.0x cost 4bps"}
+{"cell": "EURCAD.FOREX|macd|2026-09-09", "outcome": "toll gate: 0.7bps/trip < 1.0x cost 4bps"}
+{"cell": "EURCAD.FOREX|hull_ma|2026-09-09", "outcome": "toll gate: 1.8bps/trip < 1.0x cost 4bps"}
+{"cell": "EURCAD.FOREX|log_corridor|2026-09-09", "outcome": "infeasible window ex ante"}
+{"cell": "EURCAD.FOREX|vcp|2026-09-09", "outcome": "judged: FAILED"}
+{"cell": "EURCAD.FOREX|divergence|2026-09-09", "outcome": "toll gate: -4.8bps/trip < 1.0x cost 4bps"}
+{"cell": "EURCAD.FOREX|dead_cat|2026-09-09", "outcome": "toll gate: 0.0bps/trip < 1.0x cost 4bps"}
+{"cell": "EURCAD.FOREX|martingale_dca|2026-09-09", "outcome": "toll gate: -1.1bps/trip < 1.0x cost 4bps"}
+{"cell": "VELVET-USD.CC@1h", "outcome": "no data: HTTPError"}
+{"cell": "EURNZD.FOREX|trend|2026-09-09", "outcome": "toll gate: -31.4bps/trip < 1.0x cost 4bps"}
+{"cell": "EURNZD.FOREX|value|2026-09-09", "outcome": "pilot: killed"}
+{"cell": "EURNZD.FOREX|seasonality|2026-09-09", "outcome": "toll gate: -2.1bps/trip < 1.0x cost 4bps"}
+{"cell": "EURNZD.FOREX|short_term_reversal|2026-09-09", "outcome": "toll gate: -38.8bps/trip < 1.0x cost 4bps"}
+{"cell": "EURNZD.FOREX|breakout|2026-09-09", "outcome": "toll gate: -18.3bps/trip < 1.0x cost 4bps"}
+{"cell": "EURNZD.FOREX|faber_sma|2026-09-09", "outcome": "toll gate: -19.9bps/trip < 1.0x cost 4bps"}
+{"cell": "EURNZD.FOREX|ma_crossover|2026-09-09", "outcome": "toll gate: -92.8bps/trip < 1.0x cost 4bps"}
+{"cell": "EURNZD.FOREX|stoch_rsi|2026-09-09", "outcome": "toll gate: -12.7bps/trip < 1.0x cost 4bps"}
+{"cell": "EURNZD.FOREX|bollinger_squeeze|2026-09-09", "outcome": "toll gate: -34.6bps/trip < 1.0x cost 4bps"}
+{"cell": "EURNZD.FOREX|macd|2026-09-09", "outcome": "toll gate: 0.1bps/trip < 1.0x cost 4bps"}
+{"cell": "EURNZD.FOREX|hull_ma|2026-09-09", "outcome": "toll gate: -6.5bps/trip < 1.0x cost 4bps"}
+{"cell": "EURNZD.FOREX|log_corridor|2026-09-09", "outcome": "infeasible window ex ante"}
+{"cell": "EURNZD.FOREX|vcp|2026-09-09", "outcome": "toll gate: -3.2bps/trip < 1.0x cost 4bps"}
+{"cell": "EURNZD.FOREX|divergence|2026-09-09", "outcome": "toll gate: -0.8bps/trip < 1.0x cost 4bps"}
+{"cell": "EURNZD.FOREX|dead_cat|2026-09-09", "outcome": "toll gate: 0.0bps/trip < 1.0x cost 4bps"}
+{"cell": "EURNZD.FOREX|martingale_dca|2026-09-09", "outcome": "toll gate: -19.0bps/trip < 1.0x cost 4bps"}
+{"cell": "VELVET-USD.CC@15m", "outcome": "no data: HTTPError"}
+{"cell": "GBPAUD.FOREX|trend|2026-09-09", "outcome": "toll gate: -50.3bps/trip < 1.0x cost 4bps"}
+{"cell": "GBPAUD.FOREX|value|2026-09-09", "outcome": "toll gate: -0.1bps/trip < 1.0x cost 4bps"}
+{"cell": "GBPAUD.FOREX|seasonality|2026-09-09", "outcome": "toll gate: -11.2bps/trip < 1.0x cost 4bps"}
+{"cell": "GBPAUD.FOREX|short_term_reversal|2026-09-09", "outcome": "judged: FAILED"}
+{"cell": "GBPAUD.FOREX|breakout|2026-09-09", "outcome": "judged: FAILED"}
+{"cell": "GBPAUD.FOREX|faber_sma|2026-09-09", "outcome": "toll gate: -27.7bps/trip < 1.0x cost 4bps"}
+{"cell": "GBPAUD.FOREX|ma_crossover|2026-09-09", "outcome": "pilot: killed"}
+{"cell": "GBPAUD.FOREX|stoch_rsi|2026-09-09", "outcome": "toll gate: -20.2bps/trip < 1.0x cost 4bps"}
+{"cell": "GBPAUD.FOREX|bollinger_squeeze|2026-09-09", "outcome": "pilot: killed"}
+{"cell": "GBPAUD.FOREX|macd|2026-09-09", "outcome": "toll gate: 3.5bps/trip < 1.0x cost 4bps"}
+{"cell": "GBPAUD.FOREX|hull_ma|2026-09-09", "outcome": "toll gate: 0.6bps/trip < 1.0x cost 4bps"}
+{"cell": "GBPAUD.FOREX|log_corridor|2026-09-09", "outcome": "infeasible window ex ante"}
+{"cell": "GBPAUD.FOREX|vcp|2026-09-09", "outcome": "toll gate: -4.4bps/trip < 1.0x cost 4bps"}
+{"cell": "GBPAUD.FOREX|divergence|2026-09-09", "outcome": "toll gate: -11.7bps/trip < 1.0x cost 4bps"}
+{"cell": "GBPAUD.FOREX|dead_cat|2026-09-09", "outcome": "toll gate: 0.0bps/trip < 1.0x cost 4bps"}
+{"cell": "GBPAUD.FOREX|martingale_dca|2026-09-09", "outcome": "toll gate: -10.9bps/trip < 1.0x cost 4bps"}
+{"cell": "RIVER-USD.CC", "outcome": "gate: 345 bars < 504"}
+{"cell": "GBPCAD.FOREX|trend|2026-09-09", "outcome": "toll gate: -42.0bps/trip < 1.0x cost 4bps"}
+{"cell": "GBPCAD.FOREX|value|2026-09-09", "outcome": "toll gate: -13.2bps/trip < 1.0x cost 4bps"}
+{"cell": "GBPCAD.FOREX|seasonality|2026-09-09", "outcome": "toll gate: -15.8bps/trip < 1.0x cost 4bps"}
+{"cell": "GBPCAD.FOREX|short_term_reversal|2026-09-09", "outcome": "toll gate: 1.6bps/trip < 1.0x cost 4bps"}
+{"cell": "GBPCAD.FOREX|breakout|2026-09-09", "outcome": "toll gate: -15.8bps/trip < 1.0x cost 4bps"}
+{"cell": "GBPCAD.FOREX|faber_sma|2026-09-09", "outcome": "toll gate: -8.3bps/trip < 1.0x cost 4bps"}
+{"cell": "GBPCAD.FOREX|ma_crossover|2026-09-09", "outcome": "toll gate: -114.9bps/trip < 1.0x cost 4bps"}
+{"cell": "GBPCAD.FOREX|stoch_rsi|2026-09-09", "outcome": "toll gate: -13.9bps/trip < 1.0x cost 4bps"}
+{"cell": "GBPCAD.FOREX|bollinger_squeeze|2026-09-09", "outcome": "pilot: killed"}
+{"cell": "GBPCAD.FOREX|macd|2026-09-09", "outcome": "toll gate: -0.7bps/trip < 1.0x cost 4bps"}
+{"cell": "GBPCAD.FOREX|hull_ma|2026-09-09", "outcome": "pilot: killed"}
+{"cell": "GBPCAD.FOREX|log_corridor|2026-09-09", "outcome": "infeasible window ex ante"}
+{"cell": "GBPCAD.FOREX|vcp|2026-09-09", "outcome": "toll gate: -15.7bps/trip < 1.0x cost 4bps"}
+{"cell": "GBPCAD.FOREX|divergence|2026-09-09", "outcome": "toll gate: 0.2bps/trip < 1.0x cost 4bps"}
+{"cell": "GBPCAD.FOREX|dead_cat|2026-09-09", "outcome": "toll gate: 0.0bps/trip < 1.0x cost 4bps"}
+{"cell": "GBPCAD.FOREX|martingale_dca|2026-09-09", "outcome": "toll gate: -43.6bps/trip < 1.0x cost 4bps"}
+{"cell": "RIVER-USD.CC@8h", "outcome": "no data: HTTPError"}
+{"cell": "GBPCHF.FOREX|trend|2026-09-09", "outcome": "toll gate: -16.8bps/trip < 1.0x cost 4bps"}
+{"cell": "GBPCHF.FOREX|value|2026-09-09", "outcome": "judged: FAILED"}
+{"cell": "GBPCHF.FOREX|seasonality|2026-09-09", "outcome": "toll gate: -7.9bps/trip < 1.0x cost 4bps"}
+{"cell": "GBPCHF.FOREX|short_term_reversal|2026-09-09", "outcome": "pilot: killed"}
+{"cell": "GBPCHF.FOREX|breakout|2026-09-09", "outcome": "toll gate: -40.2bps/trip < 1.0x cost 4bps"}
+{"cell": "GBPCHF.FOREX|faber_sma|2026-09-09", "outcome": "toll gate: -25.0bps/trip < 1.0x cost 4bps"}
+{"cell": "GBPCHF.FOREX|ma_crossover|2026-09-09", "outcome": "toll gate: -18.4bps/trip < 1.0x cost 4bps"}
+{"cell": "GBPCHF.FOREX|stoch_rsi|2026-09-09", "outcome": "toll gate: -7.0bps/trip < 1.0x cost 4bps"}
+{"cell": "GBPCHF.FOREX|bollinger_squeeze|2026-09-09", "outcome": "toll gate: -6.9bps/trip < 1.0x cost 4bps"}
+{"cell": "GBPCHF.FOREX|macd|2026-09-09", "outcome": "toll gate: -20.6bps/trip < 1.0x cost 4bps"}
+{"cell": "GBPCHF.FOREX|hull_ma|2026-09-09", "outcome": "toll gate: -15.4bps/trip < 1.0x cost 4bps"}
+{"cell": "GBPCHF.FOREX|log_corridor|2026-09-09", "outcome": "infeasible window ex ante"}
+{"cell": "GBPCHF.FOREX|vcp|2026-09-09", "outcome": "toll gate: -25.5bps/trip < 1.0x cost 4bps"}
+{"cell": "GBPCHF.FOREX|divergence|2026-09-09", "outcome": "toll gate: -21.1bps/trip < 1.0x cost 4bps"}
+{"cell": "GBPCHF.FOREX|dead_cat|2026-09-09", "outcome": "toll gate: 0.0bps/trip < 1.0x cost 4bps"}
+{"cell": "GBPCHF.FOREX|martingale_dca|2026-09-09", "outcome": "toll gate: -65.5bps/trip < 1.0x cost 4bps"}
+{"cell": "RIVER-USD.CC@4h", "outcome": "no data: HTTPError"}
+{"cell": "AUDCAD.FOREX|trend|2026-09-09", "outcome": "toll gate: -45.6bps/trip < 1.0x cost 4bps"}
+{"cell": "AUDCAD.FOREX|value|2026-09-09", "outcome": "pilot: killed"}
+{"cell": "AUDCAD.FOREX|seasonality|2026-09-09", "outcome": "toll gate: -4.4bps/trip < 1.0x cost 4bps"}
+{"cell": "AUDCAD.FOREX|short_term_reversal|2026-09-09", "outcome": "pilot: killed"}
+{"cell": "AUDCAD.FOREX|breakout|2026-09-09", "outcome": "toll gate: -0.6bps/trip < 1.0x cost 4bps"}
+{"cell": "AUDCAD.FOREX|faber_sma|2026-09-09", "outcome": "toll gate: -6.6bps/trip < 1.0x cost 4bps"}
+{"cell": "AUDCAD.FOREX|ma_crossover|2026-09-09", "outcome": "judged: FAILED"}
+{"cell": "AUDCAD.FOREX|stoch_rsi|2026-09-09", "outcome": "pilot: killed"}
+{"cell": "AUDCAD.FOREX|bollinger_squeeze|2026-09-09", "outcome": "judged: FAILED"}
+{"cell": "AUDCAD.FOREX|macd|2026-09-09", "outcome": "toll gate: -11.1bps/trip < 1.0x cost 4bps"}
+{"cell": "AUDCAD.FOREX|hull_ma|2026-09-09", "outcome": "toll gate: -12.0bps/trip < 1.0x cost 4bps"}
+{"cell": "AUDCAD.FOREX|log_corridor|2026-09-09", "outcome": "infeasible window ex ante"}
+{"cell": "AUDCAD.FOREX|vcp|2026-09-09", "outcome": "judged: FAILED"}
+{"cell": "AUDCAD.FOREX|divergence|2026-09-09", "outcome": "pilot: killed"}
+{"cell": "AUDCAD.FOREX|dead_cat|2026-09-09", "outcome": "toll gate: 0.0bps/trip < 1.0x cost 4bps"}
+{"cell": "AUDCAD.FOREX|martingale_dca|2026-09-09", "outcome": "pilot: killed"}
+{"cell": "RIVER-USD.CC@1h", "outcome": "no data: HTTPError"}
+{"cell": "AUDNZD.FOREX|trend|2026-09-09", "outcome": "toll gate: -23.1bps/trip < 1.0x cost 4bps"}
+{"cell": "AUDNZD.FOREX|value|2026-09-09", "outcome": "toll gate: -17.0bps/trip < 1.0x cost 4bps"}
+{"cell": "AUDNZD.FOREX|seasonality|2026-09-09", "outcome": "toll gate: -0.5bps/trip < 1.0x cost 4bps"}
+{"cell": "AUDNZD.FOREX|short_term_reversal|2026-09-09", "outcome": "toll gate: -25.8bps/trip < 1.0x cost 4bps"}
+{"cell": "AUDNZD.FOREX|breakout|2026-09-09", "outcome": "pilot: killed"}
+{"cell": "AUDNZD.FOREX|faber_sma|2026-09-09", "outcome": "toll gate: -25.5bps/trip < 1.0x cost 4bps"}
+{"cell": "AUDNZD.FOREX|ma_crossover|2026-09-09", "outcome": "toll gate: -209.3bps/trip < 1.0x cost 4bps"}
+{"cell": "AUDNZD.FOREX|stoch_rsi|2026-09-09", "outcome": "toll gate: -4.0bps/trip < 1.0x cost 4bps"}
+{"cell": "AUDNZD.FOREX|bollinger_squeeze|2026-09-09", "outcome": "toll gate: 0.2bps/trip < 1.0x cost 4bps"}
+{"cell": "AUDNZD.FOREX|macd|2026-09-09", "outcome": "toll gate: 3.8bps/trip < 1.0x cost 4bps"}
+{"cell": "AUDNZD.FOREX|hull_ma|2026-09-09", "outcome": "toll gate: 3.2bps/trip < 1.0x cost 4bps"}
+{"cell": "AUDNZD.FOREX|log_corridor|2026-09-09", "outcome": "infeasible window ex ante"}
+{"cell": "AUDNZD.FOREX|vcp|2026-09-09", "outcome": "judged: FAILED"}
+{"cell": "AUDNZD.FOREX|divergence|2026-09-09", "outcome": "toll gate: -7.2bps/trip < 1.0x cost 4bps"}
+{"cell": "AUDNZD.FOREX|dead_cat|2026-09-09", "outcome": "toll gate: 0.0bps/trip < 1.0x cost 4bps"}
+{"cell": "AUDNZD.FOREX|martingale_dca|2026-09-09", "outcome": "toll gate: -57.3bps/trip < 1.0x cost 4bps"}
+{"cell": "RIVER-USD.CC@15m", "outcome": "no data: HTTPError"}
+{"cell": "NZDJPY.FOREX|trend|2026-09-09", "outcome": "judged: FAILED"}
+{"cell": "NZDJPY.FOREX|value|2026-09-09", "outcome": "judged: FAILED"}
+{"cell": "NZDJPY.FOREX|seasonality|2026-09-09", "outcome": "toll gate: 2.8bps/trip < 1.0x cost 4bps"}
+{"cell": "NZDJPY.FOREX|short_term_reversal|2026-09-09", "outcome": "toll gate: -20.4bps/trip < 1.0x cost 4bps"}
+{"cell": "NZDJPY.FOREX|breakout|2026-09-09", "outcome": "judged: FAILED"}
+{"cell": "NZDJPY.FOREX|faber_sma|2026-09-09", "outcome": "pilot: killed"}
+{"cell": "NZDJPY.FOREX|ma_crossover|2026-09-09", "outcome": "toll gate: -47.6bps/trip < 1.0x cost 4bps"}
+{"cell": "NZDJPY.FOREX|stoch_rsi|2026-09-09", "outcome": "toll gate: -7.2bps/trip < 1.0x cost 4bps"}
+{"cell": "NZDJPY.FOREX|bollinger_squeeze|2026-09-09", "outcome": "pilot: killed"}
+{"cell": "NZDJPY.FOREX|macd|2026-09-09", "outcome": "pilot: killed"}
+{"cell": "NZDJPY.FOREX|hull_ma|2026-09-09", "outcome": "toll gate: 0.6bps/trip < 1.0x cost 4bps"}
+{"cell": "NZDJPY.FOREX|log_corridor|2026-09-09", "outcome": "infeasible window ex ante"}
+{"cell": "NZDJPY.FOREX|vcp|2026-09-09", "outcome": "pilot: killed"}
+{"cell": "NZDJPY.FOREX|divergence|2026-09-09", "outcome": "judged: FAILED"}
+{"cell": "NZDJPY.FOREX|dead_cat|2026-09-09", "outcome": "toll gate: 0.0bps/trip < 1.0x cost 4bps"}
+{"cell": "NZDJPY.FOREX|martingale_dca|2026-09-09", "outcome": "pilot: killed"}
+{"cell": "SWEAT-USD.CC|trend|2026-09-01", "outcome": "infeasible window ex ante"}
+{"cell": "SWEAT-USD.CC|value|2026-09-01", "outcome": "infeasible window ex ante"}
+{"cell": "SWEAT-USD.CC|seasonality|2026-09-01", "outcome": "toll gate: -307.8bps/trip < 1.0x cost 160bps"}
+{"cell": "SWEAT-USD.CC|short_term_reversal|2026-09-01", "outcome": "infeasible window ex ante"}
+{"cell": "SWEAT-USD.CC|breakout|2026-09-01", "outcome": "toll gate: -804.7bps/trip < 1.0x cost 160bps"}
+{"cell": "SWEAT-USD.CC|faber_sma|2026-09-01", "outcome": "infeasible window ex ante"}
+{"cell": "SWEAT-USD.CC|ma_crossover|2026-09-01", "outcome": "infeasible window ex ante"}
+{"cell": "SWEAT-USD.CC|stoch_rsi|2026-09-01", "outcome": "toll gate: 23.5bps/trip < 1.0x cost 160bps"}
+{"cell": "SWEAT-USD.CC|bollinger_squeeze|2026-09-01", "outcome": "infeasible window ex ante"}
+{"cell": "SWEAT-USD.CC|macd|2026-09-01", "outcome": "toll gate: -452.9bps/trip < 1.0x cost 160bps"}
+{"cell": "SWEAT-USD.CC|hull_ma|2026-09-01", "outcome": "toll gate: -339.5bps/trip < 1.0x cost 160bps"}
+{"cell": "SWEAT-USD.CC|log_corridor|2026-09-01", "outcome": "infeasible window ex ante"}
+{"cell": "SWEAT-USD.CC|vcp|2026-09-01", "outcome": "infeasible window ex ante"}
+{"cell": "SWEAT-USD.CC|divergence|2026-09-01", "outcome": "judged: FAILED"}
+{"cell": "SWEAT-USD.CC|dead_cat|2026-09-01", "outcome": "infeasible window ex ante"}
+{"cell": "SWEAT-USD.CC|martingale_dca|2026-09-01", "outcome": "toll gate: 7.7bps/trip < 1.0x cost 160bps"}
+{"cell": "USDSEK.FOREX|trend|2026-09-09", "outcome": "pilot: killed"}
+{"cell": "USDSEK.FOREX|value|2026-09-09", "outcome": "toll gate: 2.9bps/trip < 1.0x cost 4bps"}
+{"cell": "USDSEK.FOREX|seasonality|2026-09-09", "outcome": "toll gate: -2.3bps/trip < 1.0x cost 4bps"}
+{"cell": "USDSEK.FOREX|short_term_reversal|2026-09-09", "outcome": "toll gate: -21.8bps/trip < 1.0x cost 4bps"}
+{"cell": "USDSEK.FOREX|breakout|2026-09-09", "outcome": "judged: FAILED"}
+{"cell": "USDSEK.FOREX|faber_sma|2026-09-09", "outcome": "judged: FAILED"}
+{"cell": "USDSEK.FOREX|ma_crossover|2026-09-09", "outcome": "pilot: refused"}
+{"cell": "USDSEK.FOREX|stoch_rsi|2026-09-09", "outcome": "pilot: killed"}
+{"cell": "USDSEK.FOREX|bollinger_squeeze|2026-09-09", "outcome": "pilot: killed"}
+{"cell": "USDSEK.FOREX|macd|2026-09-09", "outcome": "toll gate: -3.6bps/trip < 1.0x cost 4bps"}
+{"cell": "USDSEK.FOREX|hull_ma|2026-09-09", "outcome": "pilot: killed"}
+{"cell": "USDSEK.FOREX|log_corridor|2026-09-09", "outcome": "infeasible window ex ante"}
+{"cell": "USDSEK.FOREX|vcp|2026-09-09", "outcome": "pilot: killed"}
+{"cell": "USDSEK.FOREX|divergence|2026-09-09", "outcome": "screen: absent"}
+{"cell": "USDSEK.FOREX|dead_cat|2026-09-09", "outcome": "toll gate: 0.0bps/trip < 1.0x cost 4bps"}
+{"cell": "USDSEK.FOREX|martingale_dca|2026-09-09", "outcome": "screen: absent"}
+{"cell": "SWEAT-USD.CC@8h", "outcome": "no data: HTTPError"}
+{"cell": "USDNOK.FOREX|trend|2026-09-09", "outcome": "judged: FAILED"}
+{"cell": "USDNOK.FOREX|value|2026-09-09", "outcome": "judged: FAILED"}
+{"cell": "USDNOK.FOREX|seasonality|2026-09-09", "outcome": "toll gate: -2.8bps/trip < 1.0x cost 4bps"}
+{"cell": "USDNOK.FOREX|short_term_reversal|2026-09-09", "outcome": "screen: absent"}
+{"cell": "USDNOK.FOREX|breakout|2026-09-09", "outcome": "toll gate: -11.2bps/trip < 1.0x cost 4bps"}
+{"cell": "USDNOK.FOREX|faber_sma|2026-09-09", "outcome": "pilot: killed"}
+{"cell": "USDNOK.FOREX|ma_crossover|2026-09-09", "outcome": "pilot: refused"}
+{"cell": "USDNOK.FOREX|stoch_rsi|2026-09-09", "outcome": "screen: absent"}
+{"cell": "USDNOK.FOREX|bollinger_squeeze|2026-09-09", "outcome": "toll gate: 0.7bps/trip < 1.0x cost 4bps"}
+{"cell": "USDNOK.FOREX|macd|2026-09-09", "outcome": "toll gate: 3.1bps/trip < 1.0x cost 4bps"}
+{"cell": "USDNOK.FOREX|hull_ma|2026-09-09", "outcome": "toll gate: 1.2bps/trip < 1.0x cost 4bps"}
+{"cell": "USDNOK.FOREX|log_corridor|2026-09-09", "outcome": "infeasible window ex ante"}
+{"cell": "USDNOK.FOREX|vcp|2026-09-09", "outcome": "pilot: killed"}
+{"cell": "USDNOK.FOREX|divergence|2026-09-09", "outcome": "judged: FAILED"}
+{"cell": "USDNOK.FOREX|dead_cat|2026-09-09", "outcome": "toll gate: 0.0bps/trip < 1.0x cost 4bps"}
+{"cell": "USDNOK.FOREX|martingale_dca|2026-09-09", "outcome": "pilot: refused"}
+{"cell": "SWEAT-USD.CC@4h", "outcome": "no data: HTTPError"}
+{"cell": "USDMXN.FOREX|trend|2026-09-09", "outcome": "judged: FAILED"}
+{"cell": "USDMXN.FOREX|value|2026-09-09", "outcome": "screen: absent"}
+{"cell": "USDMXN.FOREX|seasonality|2026-09-09", "outcome": "judged: FAILED"}
+{"cell": "USDMXN.FOREX|short_term_reversal|2026-09-09", "outcome": "screen: absent"}
+{"cell": "USDMXN.FOREX|breakout|2026-09-09", "outcome": "pilot: killed"}
+{"cell": "USDMXN.FOREX|faber_sma|2026-09-09", "outcome": "judged: FAILED"}
+{"cell": "USDMXN.FOREX|ma_crossover|2026-09-09", "outcome": "judged: FAILED"}
+{"cell": "USDMXN.FOREX|stoch_rsi|2026-09-09", "outcome": "screen: absent"}
+{"cell": "USDMXN.FOREX|bollinger_squeeze|2026-09-09", "outcome": "judged: FAILED"}
+{"cell": "USDMXN.FOREX|macd|2026-09-09", "outcome": "judged: FAILED"}
+{"cell": "USDMXN.FOREX|hull_ma|2026-09-09", "outcome": "judged: FAILED"}
+{"cell": "USDMXN.FOREX|log_corridor|2026-09-09", "outcome": "infeasible window ex ante"}
+{"cell": "USDMXN.FOREX|vcp|2026-09-09", "outcome": "judged: FAILED"}
+{"cell": "USDMXN.FOREX|divergence|2026-09-09", "outcome": "screen: absent"}
+{"cell": "USDMXN.FOREX|dead_cat|2026-09-09", "outcome": "infeasible window ex ante"}
+{"cell": "USDMXN.FOREX|martingale_dca|2026-09-09", "outcome": "screen: absent"}
+{"cell": "SWEAT-USD.CC@1h", "outcome": "no data: HTTPError"}
+{"cell": "SWEAT-USD.CC@15m", "outcome": "no data: HTTPError"}
+{"cell": "MSOL-USD.CC@8h", "outcome": "no data: HTTPError"}
+{"cell": "MSOL-USD.CC@4h", "outcome": "no data: HTTPError"}
+{"cell": "MSOL-USD.CC@1h", "outcome": "no data: HTTPError"}
+{"cell": "MSOL-USD.CC@15m", "outcome": "no data: HTTPError"}
+{"cell": "RBC-USD.CC|trend|2026-09-01", "outcome": "toll gate: -995.3bps/trip < 1.0x cost 160bps"}
+{"cell": "RBC-USD.CC|value|2026-09-01", "outcome": "pilot: refused"}
+{"cell": "RBC-USD.CC|seasonality|2026-09-01", "outcome": "toll gate: -160.9bps/trip < 1.0x cost 160bps"}
+{"cell": "RBC-USD.CC|short_term_reversal|2026-09-01", "outcome": "infeasible window ex ante"}
+{"cell": "RBC-USD.CC|breakout|2026-09-01", "outcome": "toll gate: 29.6bps/trip < 1.0x cost 160bps"}
+{"cell": "RBC-USD.CC|faber_sma|2026-09-01", "outcome": "infeasible window ex ante"}
+{"cell": "RBC-USD.CC|ma_crossover|2026-09-01", "outcome": "infeasible window ex ante"}
+{"cell": "RBC-USD.CC|stoch_rsi|2026-09-01", "outcome": "toll gate: -408.5bps/trip < 1.0x cost 160bps"}
+{"cell": "RBC-USD.CC|bollinger_squeeze|2026-09-01", "outcome": "infeasible window ex ante"}
+{"cell": "RBC-USD.CC|macd|2026-09-01", "outcome": "toll gate: 46.6bps/trip < 1.0x cost 160bps"}
+{"cell": "RBC-USD.CC|hull_ma|2026-09-01", "outcome": "toll gate: -4.9bps/trip < 1.0x cost 160bps"}
+{"cell": "RBC-USD.CC|log_corridor|2026-09-01", "outcome": "infeasible window ex ante"}
+{"cell": "RBC-USD.CC|vcp|2026-09-01", "outcome": "infeasible window ex ante"}
+{"cell": "RBC-USD.CC|divergence|2026-09-01", "outcome": "toll gate: -240.0bps/trip < 1.0x cost 160bps"}
+{"cell": "RBC-USD.CC|dead_cat|2026-09-01", "outcome": "toll gate: 49.9bps/trip < 1.0x cost 160bps"}
+{"cell": "RBC-USD.CC|martingale_dca|2026-09-01", "outcome": "toll gate: 4.6bps/trip < 1.0x cost 160bps"}
+{"cell": "RBC-USD.CC@8h", "outcome": "no data: HTTPError"}
+{"cell": "RBC-USD.CC@4h", "outcome": "no data: HTTPError"}
+{"cell": "RBC-USD.CC@1h", "outcome": "no data: HTTPError"}
+{"cell": "RBC-USD.CC@15m", "outcome": "no data: HTTPError"}
+{"cell": "UXLINK-USD.CC|trend|2026-09-01", "outcome": "infeasible window ex ante"}
+{"cell": "UXLINK-USD.CC|value|2026-09-01", "outcome": "infeasible window ex ante"}
+{"cell": "UXLINK-USD.CC|seasonality|2026-09-01", "outcome": "infeasible window ex ante"}
+{"cell": "UXLINK-USD.CC|short_term_reversal|2026-09-01", "outcome": "infeasible window ex ante"}
+{"cell": "UXLINK-USD.CC|breakout|2026-09-01", "outcome": "infeasible window ex ante"}
+{"cell": "UXLINK-USD.CC|faber_sma|2026-09-01", "outcome": "infeasible window ex ante"}
+{"cell": "UXLINK-USD.CC|ma_crossover|2026-09-01", "outcome": "infeasible window ex ante"}
+{"cell": "UXLINK-USD.CC|stoch_rsi|2026-09-01", "outcome": "infeasible window ex ante"}
+{"cell": "UXLINK-USD.CC|bollinger_squeeze|2026-09-01", "outcome": "infeasible window ex ante"}
+{"cell": "UXLINK-USD.CC|macd|2026-09-01", "outcome": "infeasible window ex ante"}
+{"cell": "UXLINK-USD.CC|hull_ma|2026-09-01", "outcome": "toll gate: -1410.2bps/trip < 1.0x cost 160bps"}
+{"cell": "UXLINK-USD.CC|log_corridor|2026-09-01", "outcome": "infeasible window ex ante"}
+{"cell": "UXLINK-USD.CC|vcp|2026-09-01", "outcome": "infeasible window ex ante"}
+{"cell": "UXLINK-USD.CC|divergence|2026-09-01", "outcome": "infeasible window ex ante"}
+{"cell": "UXLINK-USD.CC|dead_cat|2026-09-01", "outcome": "infeasible window ex ante"}
+{"cell": "UXLINK-USD.CC|martingale_dca|2026-09-01", "outcome": "toll gate: -288.0bps/trip < 1.0x cost 160bps"}
+{"cell": "UXLINK-USD.CC@8h", "outcome": "no data: HTTPError"}
+{"cell": "UXLINK-USD.CC@4h", "outcome": "no data: HTTPError"}
+{"cell": "UXLINK-USD.CC@1h", "outcome": "no data: HTTPError"}
+{"cell": "UXLINK-USD.CC@15m", "outcome": "no data: HTTPError"}
+{"cell": "ZBCN-USD.CC|trend|2026-09-01", "outcome": "infeasible window ex ante"}
+{"cell": "ZBCN-USD.CC|value|2026-09-01", "outcome": "infeasible window ex ante"}
+{"cell": "ZBCN-USD.CC|seasonality|2026-09-01", "outcome": "infeasible window ex ante"}
+{"cell": "ZBCN-USD.CC|short_term_reversal|2026-09-01", "outcome": "infeasible window ex ante"}
+{"cell": "ZBCN-USD.CC|breakout|2026-09-01", "outcome": "infeasible window ex ante"}
+{"cell": "ZBCN-USD.CC|faber_sma|2026-09-01", "outcome": "infeasible window ex ante"}
+{"cell": "ZBCN-USD.CC|ma_crossover|2026-09-01", "outcome": "infeasible window ex ante"}
+{"cell": "ZBCN-USD.CC|stoch_rsi|2026-09-01", "outcome": "pilot: refused"}
+{"cell": "ZBCN-USD.CC|bollinger_squeeze|2026-09-01", "outcome": "infeasible window ex ante"}
+{"cell": "ZBCN-USD.CC|macd|2026-09-01", "outcome": "pilot: refused"}
+{"cell": "ZBCN-USD.CC|hull_ma|2026-09-01", "outcome": "toll gate: -22.6bps/trip < 1.0x cost 160bps"}
+{"cell": "ZBCN-USD.CC|log_corridor|2026-09-01", "outcome": "infeasible window ex ante"}
+{"cell": "ZBCN-USD.CC|vcp|2026-09-01", "outcome": "infeasible window ex ante"}
+{"cell": "ZBCN-USD.CC|divergence|2026-09-01", "outcome": "infeasible window ex ante"}
+{"cell": "ZBCN-USD.CC|dead_cat|2026-09-01", "outcome": "infeasible window ex ante"}
+{"cell": "ZBCN-USD.CC|martingale_dca|2026-09-01", "outcome": "toll gate: -22.6bps/trip < 1.0x cost 160bps"}
+{"cell": "ZBCN-USD.CC@8h", "outcome": "no data: HTTPError"}
+{"cell": "ZBCN-USD.CC@4h", "outcome": "no data: HTTPError"}
+{"cell": "ZBCN-USD.CC@1h", "outcome": "no data: HTTPError"}
+{"cell": "ZBCN-USD.CC@15m", "outcome": "no data: HTTPError"}
+{"cell": "UNFI-USD.CC|trend|2026-09-01", "outcome": "toll gate: -1519.5bps/trip < 1.0x cost 160bps"}
+{"cell": "UNFI-USD.CC|value|2026-09-01", "outcome": "toll gate: -219.3bps/trip < 1.0x cost 160bps"}
+{"cell": "UNFI-USD.CC|seasonality|2026-09-01", "outcome": "toll gate: -154.1bps/trip < 1.0x cost 160bps"}
+{"cell": "UNFI-USD.CC|short_term_reversal|2026-09-01", "outcome": "pilot: refused"}
+{"cell": "UNFI-USD.CC|breakout|2026-09-01", "outcome": "toll gate: -970.0bps/trip < 1.0x cost 160bps"}
+{"cell": "UNFI-USD.CC|faber_sma|2026-09-01", "outcome": "toll gate: -1412.1bps/trip < 1.0x cost 160bps"}
+{"cell": "UNFI-USD.CC|ma_crossover|2026-09-01", "outcome": "infeasible window ex ante"}
+{"cell": "UNFI-USD.CC|stoch_rsi|2026-09-01", "outcome": "toll gate: -363.3bps/trip < 1.0x cost 160bps"}
+{"cell": "UNFI-USD.CC|bollinger_squeeze|2026-09-01", "outcome": "infeasible window ex ante"}
+{"cell": "UNFI-USD.CC|macd|2026-09-01", "outcome": "toll gate: -399.7bps/trip < 1.0x cost 160bps"}
+{"cell": "UNFI-USD.CC|hull_ma|2026-09-01", "outcome": "toll gate: -383.3bps/trip < 1.0x cost 160bps"}
+{"cell": "UNFI-USD.CC|log_corridor|2026-09-01", "outcome": "infeasible window ex ante"}
+{"cell": "UNFI-USD.CC|vcp|2026-09-01", "outcome": "infeasible window ex ante"}
+{"cell": "UNFI-USD.CC|divergence|2026-09-01", "outcome": "toll gate: -153.1bps/trip < 1.0x cost 160bps"}
+{"cell": "UNFI-USD.CC|dead_cat|2026-09-01", "outcome": "toll gate: -880.5bps/trip < 1.0x cost 160bps"}
+{"cell": "UNFI-USD.CC|martingale_dca|2026-09-01", "outcome": "toll gate: -18.1bps/trip < 1.0x cost 160bps"}
+{"cell": "UNFI-USD.CC@8h", "outcome": "gate: stale series — last bar 2024-11-06 01:00 is 664d old (dead/wrong-entity vendor data)"}
+{"cell": "UNFI-USD.CC@4h", "outcome": "gate: stale series — last bar 2024-11-06 01:00 is 664d old (dead/wrong-entity vendor data)"}
+{"cell": "UNFI-USD.CC@1h", "outcome": "gate: stale series — last bar 2024-11-06 02:00 is 664d old (dead/wrong-entity vendor data)"}
+{"cell": "UNFI-USD.CC@15m", "outcome": "gate: stale series — last bar 2024-11-06 02:45 is 664d old (dead/wrong-entity vendor data)"}
+{"cell": "LCX-USD.CC@8h", "outcome": "no data: HTTPError"}
+{"cell": "LCX-USD.CC@4h", "outcome": "no data: HTTPError"}
+{"cell": "LCX-USD.CC@1h", "outcome": "no data: HTTPError"}
+{"cell": "AAAU.US|trend|2026-09-01", "outcome": "infeasible window ex ante"}
+{"cell": "AAAU.US|value|2026-09-01", "outcome": "judged: FAILED"}
+{"cell": "AAAU.US|seasonality|2026-09-01", "outcome": "pilot: killed"}
+{"cell": "AAAU.US|short_term_reversal|2026-09-01", "outcome": "infeasible window ex ante"}
+{"cell": "AAAU.US|breakout|2026-09-01", "outcome": "toll gate: 9.1bps/trip < 1.0x cost 11bps"}
+{"cell": "AAAU.US|faber_sma|2026-09-01", "outcome": "screen: absent"}
+{"cell": "AAAU.US|ma_crossover|2026-09-01", "outcome": "infeasible window ex ante"}
+{"cell": "AAAU.US|stoch_rsi|2026-09-01", "outcome": "pilot: killed"}
+{"cell": "AAAU.US|bollinger_squeeze|2026-09-01", "outcome": "infeasible window ex ante"}
+{"cell": "AAAU.US|macd|2026-09-01", "outcome": "screen: absent"}
+{"cell": "AAAU.US|hull_ma|2026-09-01", "outcome": "screen: absent"}
+{"cell": "AAAU.US|log_corridor|2026-09-01", "outcome": "infeasible window ex ante"}
+{"cell": "AAAU.US|vcp|2026-09-01", "outcome": "toll gate: 5.6bps/trip < 1.0x cost 11bps"}
+{"cell": "AAAU.US|divergence|2026-09-01", "outcome": "judged: FAILED"}
+{"cell": "AAAU.US|dead_cat|2026-09-01", "outcome": "infeasible window ex ante"}
+{"cell": "AAAU.US|martingale_dca|2026-09-01", "outcome": "pilot: killed"}
+{"cell": "LCX-USD.CC@15m", "outcome": "no data: HTTPError"}
+{"cell": "EPT-USD.CC", "outcome": "gate: 500 bars < 504"}
+{"cell": "AUDCHF.FOREX|trend|2026-09-09", "outcome": "toll gate: -57.9bps/trip < 1.0x cost 11bps"}
+{"cell": "AUDCHF.FOREX|value|2026-09-09", "outcome": "toll gate: -13.4bps/trip < 1.0x cost 11bps"}
+{"cell": "AUDCHF.FOREX|seasonality|2026-09-09", "outcome": "toll gate: 3.4bps/trip < 1.0x cost 11bps"}
+{"cell": "AUDCHF.FOREX|short_term_reversal|2026-09-09", "outcome": "toll gate: -7.0bps/trip < 1.0x cost 11bps"}
+{"cell": "AUDCHF.FOREX|breakout|2026-09-09", "outcome": "toll gate: -38.9bps/trip < 1.0x cost 11bps"}
+{"cell": "AUDCHF.FOREX|faber_sma|2026-09-09", "outcome": "toll gate: -32.7bps/trip < 1.0x cost 11bps"}
+{"cell": "AUDCHF.FOREX|ma_crossover|2026-09-09", "outcome": "toll gate: -124.5bps/trip < 1.0x cost 11bps"}
+{"cell": "AUDCHF.FOREX|stoch_rsi|2026-09-09", "outcome": "toll gate: -2.0bps/trip < 1.0x cost 11bps"}
+{"cell": "AUDCHF.FOREX|bollinger_squeeze|2026-09-09", "outcome": "toll gate: 8.0bps/trip < 1.0x cost 11bps"}
+{"cell": "AUDCHF.FOREX|macd|2026-09-09", "outcome": "toll gate: -6.8bps/trip < 1.0x cost 11bps"}
+{"cell": "AUDCHF.FOREX|hull_ma|2026-09-09", "outcome": "toll gate: -13.4bps/trip < 1.0x cost 11bps"}
+{"cell": "AUDCHF.FOREX|log_corridor|2026-09-09", "outcome": "infeasible window ex ante"}
