@@ -1,0 +1,64 @@
+[
+ {
+  "lines": [
+   {
+    "done_measure": "measured false-pass binomial interval inside cap; mandate incident count zero; evidence-parameter mutation drills green",
+    "line_id": "P1.constraints",
+    "ratified": true,
+    "text": "Lexicographic priority 1 (H19, ruled): false-pass share <= the alpha-derived cap; zero mandate incidents; evidence parameters untouched."
+   },
+   {
+    "done_measure": "matured net Sharpe lower bound (ARCH-06 s43 G6-2) trending on its control chart",
+    "line_id": "P2.matured_alpha",
+    "ratified": true,
+    "text": "Lexicographic priority 2 (H19, ruled): maximise MATURED net alpha toward the capital milestone."
+   },
+   {
+    "done_measure": "cost registry totals per phase on chart; design choices record their simpler-alternative comparison",
+    "line_id": "P3.cost",
+    "ratified": true,
+    "text": "Lexicographic priority 3 (H19, ruled): minimise cost; ties resolve to the simpler design."
+   },
+   {
+    "done_measure": "DONE on the ledger record: GBP10 live-proven twice (addenda 163-193 evidence)",
+    "line_id": "M1.first_real_fill",
+    "ratified": true,
+    "text": "Milestone: first real fill."
+   },
+   {
+    "done_measure": "",
+    "line_id": "M2.100k",
+    "ratified": false,
+    "text": "Milestone: GBP 100k (spec goal_contract line)."
+   },
+   {
+    "done_measure": "",
+    "line_id": "M3.living_book",
+    "ratified": false,
+    "text": "Milestone: a living book (spec goal_contract line)."
+   },
+   {
+    "done_measure": "",
+    "line_id": "M4.multi_user",
+    "ratified": false,
+    "text": "Milestone: multi-user (spec goal_contract line)."
+   },
+   {
+    "done_measure": "gated by the real-money gate: signed go per class, per-contract confirmation for futures (ruled, Q47)",
+    "line_id": "T1.paper_to_live",
+    "ratified": true,
+    "text": "Transition in progress: paper -> live."
+   },
+   {
+    "done_measure": "gated by the simplicity gate + netting exclusivity (R-CL-28, ruled)",
+    "line_id": "T2.single_to_multi",
+    "ratified": true,
+    "text": "Transition in progress: single -> multi."
+   }
+  ],
+  "provisional": true,
+  "ratified_by": null,
+  "version": 1,
+  "version_date": "2026-09-09"
+ }
+]

@@ -28260,3 +28260,47 @@ LIVE (tick 2026-09-09i): k ruled 53 for 2026-W37 — p75 of [12, 27, 35,
 Pins: tests/test_table_k_dynamic.py (4 — p75 arithmetic, boundary
 hold-then-move, floor/cap clamps, static-40 fallback with basis).
 Suite 4041 passed / 7 skipped — delta exactly the 4; zero regressions.
+
+## Addendum 234 — The open items closed or driven to one confirm each (2026-09-09, operator: "close the open items")
+
+1. CREATION DAEMON RESTART — CLOSED, executed: loop_background restarted
+via the guarded starter; its first pass logged "attention handoff: 250
+cell(s) front-loaded from the targeting table (53 rows)" and it was
+judging pilot survivors on MU.US (a same-day delegated admission)
+within seconds. Addenda 225/226/233 machinery is now LIVE in the
+running process; fabric and tester were already current (subprocess-
+per-tick) and were skipped by the starter''s one-daemon guard.
+
+2. H12a FALSE-ALARM-FLOOR CONFIRMATION — CLOSED under the delegated-
+research ruling chain (2026-09-04 instruction, renewed this session):
+the 1/370 floor stands CONFIRMED on its grade-A basis (Shewhart ARL0;
+H8''s own convention; estate budget arithmetic). Closing it exposed a
+wiring gap: record_run had NO CALLER, so the revocation observable
+("zero false alarms over N runs") could never accumulate — fixed in
+the nightly (each self-test drill records a run; false alarms are
+recorded only where adjudicated, the H10 path, never presumed).
+Verified live: run counters accumulating.
+
+3. GOAL CONTRACT (step 13 content) — DRIVEN TO ONE CONFIRM: v1
+installed at data/health/goal_contract.json, PROVISIONAL
+(ratified_by=None), assembled STRICTLY from the ruled record — the
+H19 lexicographic priorities (ruled), first-real-fill milestone
+(DONE on ledger evidence), the paper->live and single->multi
+transition gates (ruled) — with the three unruled done-measures
+(GBP100k basis, living book, multi-user) carried as VISIBLE BLANK
+BRACKETS, ratified=False, per the blank-bracket-means-HALT rule.
+Ratification = Hussain confirms the text verbatim or amends it; the
+DOUBLE_LOOP checker reads the contract as provisional until then.
+
+4. B1 FUNDAMENTALS FEED — PRICED, DECISION READY (spending is the
+owner''s wallet, not closable by delegation): EODHD Fundamentals
+$59.99/month standalone or $99.99/month all-in-one (vendor pricing
+page, checked 2026-09-09). Buying it unlocks in-house AAOIFI ratio
+screens and equity discovery beyond certified indices; not buying it
+leaves the certified-index route as the equity ceiling, which now
+self-expands via catalogue discovery regardless.
+
+5. v2.1 DOCUMENT — NOT CLOSABLE FROM HERE: the Master Architectural
+Control Standard v2.1 exists only with the operator; the estate needs
+the file itself (unlocks the s56 acceptance-matrix mapping and the
+seven unheld lifecycle statuses). The ask stands, unchanged.

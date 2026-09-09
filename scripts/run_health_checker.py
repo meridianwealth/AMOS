@@ -197,6 +197,17 @@ def main() -> int:
 
     # 1. self-test first: authority rests on tonight's measured recall.
     recalls = run_self_test(ladder, HEALTH_DATA_DIR, seed=seed)
+    # H12a run-history feed (2026-09-09, addendum 234): the floor's
+    # revocation observable was never accumulating — record_run had no
+    # caller, so "zero false alarms over N runs" could never be earned
+    # OR revoked. Each self-test drill records one run; false_alarm is
+    # False here because a drill raises no ESTATE alarm — real false
+    # alarms are recorded where they are adjudicated (the H10 quarantine
+    # path), never presumed at run time.
+    for _suite_name, _recall in recalls.items():
+        _rec = ladder.suite(_suite_name)
+        _rec.mutation_recall = _recall
+        _rec.record_run(false_alarm=False, run_on=run_on)
     receipts.append(CheckReceipt(
         run_on=run_on, checker="CORRECT", component_no=50,
         component_label="Harness itself", question_id="Q50.C1",
