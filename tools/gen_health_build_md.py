@@ -3,7 +3,9 @@
 The MD is DERIVED, never hand-edited: steps render verbatim from the YAML list and the
 header carries sha256 over the canonical JSON of that list, so any divergence between the
 two orderings (the v21->v23 skew class) is detectable by re-running this script and
-comparing the hash. Landed 2026-09-08 with the v8 fold-in (its 4.10 act).
+comparing the hash. Landed 2026-09-08 with the v8 fold-in (its 4.10 act); re-pointed at the
+v9 master 2026-09-09 with the v9 fold-in landing act (the SPEC constant is the version pin —
+a bump is a deliberate governance act, same rule as CLAUDE.md's ARCH-06 pin).
 
 Usage: python tools/gen_health_build_md.py
 """
@@ -16,7 +18,7 @@ from pathlib import Path
 import yaml
 
 REPO = Path(__file__).resolve().parent.parent
-SPEC = REPO / "amos_health_checker_v8.yaml"
+SPEC = REPO / "amos_health_checker_v10.yaml"
 OUT = REPO / "CLAUDE_CODE_HEALTH_CHECKER_BUILD.md"
 
 
@@ -27,24 +29,26 @@ def main() -> None:
         json.dumps(steps, ensure_ascii=False).encode("utf-8")).hexdigest()
 
     lines = [
-        "# INSTRUCTION — Build the Health Checker v8 (2026-09-08) — regenerated from the spec's build_order",
+        "# INSTRUCTION — Build the Health Checker v10 (2026-09-11) — regenerated from the spec's build_order",
         "",
-        "REGENERATED, NOT HAND-WRITTEN: this file is derived from `amos_health_checker_v8.yaml` -> `build_order`",
+        "REGENERATED, NOT HAND-WRITTEN: this file is derived from `amos_health_checker_v10.yaml` -> `build_order`",
         "by `tools/gen_health_build_md.py` (the fold-in's 4.10 act; the standing two-orderings lesson). To verify",
         "or regenerate, re-run that script; the hash below must match sha256 of the canonical JSON of the YAML's",
         "build_order list.",
         "",
         f"build_order sha256: `{digest}`",
         "",
-        "Supersedes the v7 build MD (2026-09-04, archived as CLAUDE_CODE_HEALTH_CHECKER_BUILD_v7_superseded.md).",
-        "Steps 1-14 are byte-untouched from v7's ratified rev-3 order; steps 15-22 land the v8 fold-in (Master",
-        "Architectural Control Standard v2.1 implementation: CAPABILITY checker, known-opportunity replay,",
-        "Remediation Controller v0 + shadow ledger, interface/boundary questions, escalation L3/L4, predictive",
-        "signals, necessity assessments, one-touch run).",
+        "Supersedes the v9 build MD (2026-09-09; git-tracked, text in history — no verbatim archive needed).",
+        "Steps 1-30 are byte-untouched from v9's order (the v9 fold-in's authority: dated ledger ratifications,",
+        "addenda 237-251, with the reconstructed ACS/SAS standards ratified addendum 251); steps 31-35 land the",
+        "v10 fold-in (ratified 2026-09-09, sim reproduced before landing: observability states and debt,",
+        "detector-change gate, decision quality apart from outcome, migration re-search with bounded residual,",
+        "base-rate-capped prediction pipeline, class maturity + traversal + compounding).",
         "",
-        "Authoritative input (read before any act): `amos_health_checker_v8.yaml` — ONE consolidated file:",
-        "structure, eight checkers, rulings H1-H21 + H27-H45 + S-R5 (H22-H26 reserved), the 50-component question",
-        "bank plus the 2026-09-08 additions, the 21 runbooks, simulation provenance, and build order 1-22.",
+        "Authoritative input (read before any act): `amos_health_checker_v10.yaml` — ONE consolidated file:",
+        "structure, eight checkers, rulings H1-H21 + H27-H45 (with H35a) + H46-H75 + S-R5 (H22-H26 reserved), the",
+        "50-component question bank plus the 2026-09-08 additions, the 21 runbooks, simulation provenance, and",
+        "build order 1-35.",
         "",
         "Work the way the design was reached: read the source before reasoning; grep for existing machinery and",
         "wire it — no fourth copy; grade every number you introduce or write `unmeasured`; try to break each",

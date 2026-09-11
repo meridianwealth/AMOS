@@ -5,7 +5,7 @@
   "mutation_recall": 1.0,
   "quarantine_note": null,
   "rung": "AMBER_ONLY",
-  "runs": 1,
+  "runs": 3,
   "suite": "alive.deadlines"
  },
  "correct.mutation_drill": {
@@ -14,7 +14,7 @@
   "mutation_recall": 1.0,
   "quarantine_note": null,
   "rung": "AMBER_ONLY",
-  "runs": 1,
+  "runs": 3,
   "suite": "correct.mutation_drill"
  },
  "grounded.deterministic": {
@@ -23,7 +23,7 @@
   "mutation_recall": 1.0,
   "quarantine_note": null,
   "rung": "AMBER_ONLY",
-  "runs": 1,
+  "runs": 3,
   "suite": "grounded.deterministic"
  },
  "productive.charts": {
@@ -32,7 +32,7 @@
   "mutation_recall": 1.0,
   "quarantine_note": null,
   "rung": "AMBER_ONLY",
-  "runs": 1,
+  "runs": 3,
   "suite": "productive.charts"
  }
 }

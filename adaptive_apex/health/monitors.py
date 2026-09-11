@@ -19,8 +19,9 @@ with an "UNMEASURED/waiting on" detail, so scoring stays honest (a skip is
 never a pass).
 
 Provenance of the checks: each C-lens invariant restates a clause of the
-component's question in the spec (amos_health_checker_v7.yaml
-question_bank); G-lens checks are field-presence over the store's own
+component's question in the spec (amos_health_checker_v9.yaml
+question_bank — cite updated from v7, 2026-09-10, addendum 244; the bank
+is byte-carried through v8/v9); G-lens checks are field-presence over the store's own
 rows; A-lens is artifact freshness against measured baselines (H16);
 P-lens is a real metric fed to a control chart (H8) — measuring until the
 baseline floor, like everything else.

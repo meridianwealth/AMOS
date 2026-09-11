@@ -45,6 +45,10 @@ class LearnerObservation:
     planted_live_gap_widening: Optional[bool]  #: None = unmeasured.
     phases_unchanged_with_evidence: int     #: 2+ with evidence pending = frozen.
     forgetting_inside_band: Optional[bool]  #: None = unmeasured.
+    #: H58 (v9, 2026-09-09, amend-forward with default): can this
+    #: learner's promoted updates be reversed? None = unmeasured;
+    #: False is a finding in itself, not merely a bad grade.
+    revocable: Optional[bool] = None
 
 
 def learner_receipts(obs: LearnerObservation) -> List[CheckReceipt]:
@@ -100,6 +104,18 @@ def learner_receipts(obs: LearnerObservation) -> List[CheckReceipt]:
         r("forgets_correctly",
           "GREEN" if obs.forgetting_inside_band else "AMBER",
           "forgetting rate vs measured input rotation")
+
+    # REVOCABLE column (H58, v9 step 27): a learner whose updates cannot
+    # be reversed is a finding in itself — AMBER here, and the caller
+    # raises the H58 finding line beside it.
+    if obs.revocable is None:
+        r("revocable", "SKIPPED", "revocation path unmeasured")
+    else:
+        r("revocable", "GREEN" if obs.revocable else "AMBER",
+          "promoted updates reversible per H58"
+          if obs.revocable else
+          "updates CANNOT be reversed — irrevocable learning is a "
+          "finding in itself (H58)")
     return rs
 
 

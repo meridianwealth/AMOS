@@ -1,21 +1,23 @@
-# INSTRUCTION — Build the Health Checker v8 (2026-09-08) — regenerated from the spec's build_order
+# INSTRUCTION — Build the Health Checker v10 (2026-09-11) — regenerated from the spec's build_order
 
-REGENERATED, NOT HAND-WRITTEN: this file is derived from `amos_health_checker_v8.yaml` -> `build_order`
+REGENERATED, NOT HAND-WRITTEN: this file is derived from `amos_health_checker_v10.yaml` -> `build_order`
 by `tools/gen_health_build_md.py` (the fold-in's 4.10 act; the standing two-orderings lesson). To verify
 or regenerate, re-run that script; the hash below must match sha256 of the canonical JSON of the YAML's
 build_order list.
 
-build_order sha256: `e4ee7154911ea70d703462c03756971310c6bb39e8e495ab46c210b6f369cddf`
+build_order sha256: `b5054676206b8b13bb7398f3b4a983043624f0dc3421b580cfd01ddc72d16188`
 
-Supersedes the v7 build MD (2026-09-04, archived as CLAUDE_CODE_HEALTH_CHECKER_BUILD_v7_superseded.md).
-Steps 1-14 are byte-untouched from v7's ratified rev-3 order; steps 15-22 land the v8 fold-in (Master
-Architectural Control Standard v2.1 implementation: CAPABILITY checker, known-opportunity replay,
-Remediation Controller v0 + shadow ledger, interface/boundary questions, escalation L3/L4, predictive
-signals, necessity assessments, one-touch run).
+Supersedes the v9 build MD (2026-09-09; git-tracked, text in history — no verbatim archive needed).
+Steps 1-30 are byte-untouched from v9's order (the v9 fold-in's authority: dated ledger ratifications,
+addenda 237-251, with the reconstructed ACS/SAS standards ratified addendum 251); steps 31-35 land the
+v10 fold-in (ratified 2026-09-09, sim reproduced before landing: observability states and debt,
+detector-change gate, decision quality apart from outcome, migration re-search with bounded residual,
+base-rate-capped prediction pipeline, class maturity + traversal + compounding).
 
-Authoritative input (read before any act): `amos_health_checker_v8.yaml` — ONE consolidated file:
-structure, eight checkers, rulings H1-H21 + H27-H45 + S-R5 (H22-H26 reserved), the 50-component question
-bank plus the 2026-09-08 additions, the 21 runbooks, simulation provenance, and build order 1-22.
+Authoritative input (read before any act): `amos_health_checker_v10.yaml` — ONE consolidated file:
+structure, eight checkers, rulings H1-H21 + H27-H45 (with H35a) + H46-H75 + S-R5 (H22-H26 reserved), the
+50-component question bank plus the 2026-09-08 additions, the 21 runbooks, simulation provenance, and
+build order 1-35.
 
 Work the way the design was reached: read the source before reasoning; grep for existing machinery and
 wire it — no fourth copy; grade every number you introduce or write `unmeasured`; try to break each
@@ -51,3 +53,16 @@ Controller in perpetuity (H38a).
 - 20 PREDICTIVE SIGNALS IN MEASURING MODE (H42): dependency growth, interface complexity, unverified components, knowledge gaps recorded nightly; XmR per the existing convention. DoD: baselines accumulating with correct unmeasured labels; nothing above AMBER emitted.
 - 21 NECESSITY ASSESSMENTS + DECISION TAXONOMY (H43): MetaBrain and Remediation Engine standing lines; s49 decision mandatory on CAPABILITY findings; malformed-finding rejection wired into the Grounded pass. DoD: report emits both necessity statuses with evidence lines; a planted review-required finding without what-why-how-next-test is rejected.
 - 22 ONE-TOUCH + SCORECARD + ACCEPTANCE MATRIX (H44): RUN FULL ASSURANCE command; words-on-top report with reporting-only percentages and no overall number; the twenty s56 tests as planted cases, each mapped to a DoD or built, SKIP-with-named-dependency where unsupported; degraded-mode reporting. DoD: one command produces the full report; all twenty tests runnable or honestly SKIPped.
+- 23 EVIDENCE AND CLAIM VOCABULARY LAYER (H46-H49): the eleven truth levels as the inventory's existence axis, the eleven claim statuses, four-way non-event classification, unknown objects with mandatory next-best-test; promotion rejection wired into the GROUNDED pass (same halt path as H13). DoD: a claim promoted without its level's evidence is rejected by the Grounded pass; a planted non-event is correctly classified into one of the four classes; a SKIP renders as a complete unknown object.
+- 24 MATERIALITY, QUORUM, INDEPENDENCE (H50-H51): M0-M4 on every finding (factor mapping, provisional), evidence fingerprints, the tested-independence rule, quorum scaling with materiality on top of the existing verification floor. DoD: a planted M3 change with two same-source confirmations fails quorum; the same change with three independent confirmations including adversarial passes.
+- 25 DIAGNOSTIC ENGINE UPGRADE (H52-H53), research-gated on Direction 1: the ranked look-here list (the SHIPPED ranking function is what fault_localisation_sim.py imports and validates), the Level-2/3 human package, causal evidence grading, the falsification governor. DoD: a planted multi-candidate fault yields a ranked look-here list whose top entry is the true cause in the sim-validated share; every emitted root cause carries a falsification line.
+- 26 ADVERSARIAL JUDGE AND THREE-LOOP CONFIRMATION (H54-H55): the independent challenger (H51 fingerprint disjointness enforced on the judge itself), forward/reverse/adversarial examination, disagreement objects as findings, the no-sole-authority rule. DoD: a planted wrong diagnosis with plausible evidence is overturned by the judge; a planted forward/reverse conflict yields a disagreement object, not a forced verdict.
+- 27 REMEDIATION UPGRADES (H56-H59): counterfactual lines mandatory on material remediations, tested rollback blocking M2+ quorum, learning revocation with propagation stop, closure certificates with reopen triggers and explicit DO_NOTHING; layered over the H38/H39 chain (wire, do not duplicate - the chain is untouched). DoD: a planted fix without counterfactual lines is rejected; an untested rollback blocks M2 quorum; a planted invalidated learning is revoked with propagation stopped; a closure without certificate is FALSE-CLOSED; a reopen trigger fires on planted regression.
+- 28 TEMPORAL INTELLIGENCE (H60): the TTC ledger with H16 floors (P50/10, P80/25, P95/100, else UNMEASURED with N), prediction calibration tracking (Brier + timing error), foresight generation from the predictive-signal boards with every entry registered as a tracked prediction. DoD: TTC ledger accumulating per finding with floors honoured; a planted prediction is calibration-scored against actual; a foresight list generates with every entry tracked.
+- 29 ARCHITECTURE HONESTY (H61-H63): blind-spot register, observability ledger, complexity-debt ledger feeding H36's quarterly pass with over-simplification symmetric, external-discovery penalty with the standing self-vs-external ratio (entry one seeded: the H35a vendor-catalogue miss). DoD: blind-spot and observability ledgers render with owners and next tests; a planted low-value high-complexity component surfaces as a simplification candidate; a planted external discovery creates an assurance-failure record naming the miss cause.
+- 30 COVERAGE CLOSURE (H64-H65): the missed-opportunity cause taxonomy layered over H37 traces with veto causes routed to WASNT_ALLOWED, the PROVISIONAL layer map derived from the inventory (G9 AMBER-only until ratified), per-API eight-way status questions, the six ownership questions, crossing metadata on H40 joints, the human ask template unified with H52. DoD: a planted missed opportunity is classified into the taxonomy with fix class; the layer map consumed by G9 checks; a planted two-owner function answers all six ownership questions; a planted unauthorised crossing is flagged on the new metadata.
+- 31 OBSERVABILITY LAYER (H66-H67): the four observability states with routes, the H49 unknown-object extension (why-unobservable taxonomy, proxies, route), instrument proposals cost-gated with owner and retirement condition, H61 register debt fields, CRITICAL debt blocking sufficiency claims. DoD: a planted unobservable state carries its four-state classification and a route; a planted critical debt item blocks a sufficiency claim until closed; a proposed instrument without a cost line and retirement condition is refused.
+- 32 DETECTOR-CHANGE GATE + DECISION QUALITY (H68, H71): the five-check fence for the checker's own senses; the two-axis decision/outcome classification with luck a finding and unlucky-but-right not a failure; the ten no-action classes with Sharia vetoes never missed opportunities and correct no-trades preserved as evidence. DoD: a planted detector change that explains only its inspiring event is rejected at the gate; a planted lucky outcome classifies as wrong-decision-good-outcome; a planted correct no-trade is preserved as evidence, not flagged.
+- 33 CLOSURE UPGRADES (H70): migration re-search on the causal path at every close; residual search bounded (original fresh-seed + adjacent same-class + named non-events) with the full adversarial sweep scheduled at the weekly heavy tier. DoD: a planted migrated fault is caught by the path re-search; the residual set runs bounded with the weekly sweep separately scheduled.
+- 34 PREDICTION PIPELINE, CAPPED (H69): the staged pipeline with base-rate admission arithmetic at the door, PREDICTION_INADMISSIBLE recorded with the math shown, per-phase caps, shadow-first, H60 calibration tracking, degradation demotion. DoD: a planted low-base-rate class is refused admission with the arithmetic shown; an admitted predictor runs shadow-first and is calibration-tracked; a planted degrading predictor demotes to shadow.
+- 35 CLASS MATURITY + TRAVERSAL + COMPOUNDING (H72-H75): five maturity labels on the H33 charts; twelve sufficiency questions at class creation and H41 escalation only; blind-space fields + the quarterly never-looked question (active search DEFERRED, evidence-triggered); the two traversal rules with the H27/H52 field extensions; the compounding check flagging no-gain investigation processes. DoD: maturity labels render on class charts; a planted front-end question traverses past a healthy component to the true divergence and does not adopt the planted wrong user diagnosis; a planted no-gain investigation series flags the process.

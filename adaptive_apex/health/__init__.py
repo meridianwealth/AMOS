@@ -1,5 +1,6 @@
-"""The health checker — AMOS Health Checker v8 (amos_health_checker_v8.yaml;
-v7 superseded 2026-09-08, this docstring updated with the v8 build).
+"""The health checker — AMOS Health Checker v9 (amos_health_checker_v9.yaml;
+v8 superseded 2026-09-09, this docstring updated with the v9 build; v7
+superseded 2026-09-08).
 
 Eight independent checkers over the estate's loops, one append-only harness
 ledger (ATTESTED), findings that are work orders. DIAGNOSE AND REPORT only:

@@ -66,10 +66,22 @@ class GroundednessVerdict:
 
 
 def check_citations(emitter: str, citations: Sequence[Citation],
-                    resolve: Resolver) -> GroundednessVerdict:
+                    resolve: Resolver,
+                    promotions: Sequence[object] = ()) -> GroundednessVerdict:
     """The deterministic-first pass. Pure: same citations + same resolver
-    view -> same verdict."""
+    view -> same verdict.
+
+    ``promotions`` (added 2026-09-09, v9 step 23, H46 — amend-forward with a
+    default so every existing caller is untouched): truth-level promotion
+    requests (``vocabulary.Promotion``) this emitter is making alongside its
+    citations. A promotion without its level's required evidence joins
+    ``failures`` and drives the SAME RED/halt path as a manufactured
+    citation — representing a lower truth level as a higher one is
+    hallucination-shaped, so it travels the hallucination route."""
+    from ..vocabulary import promotion_failures   # local: avoids cycle
     failures: List[str] = []
+    for p in promotions:
+        failures.extend(promotion_failures(p))
     for c in citations:
         rec = resolve(c.record_id)
         if not rec.exists:

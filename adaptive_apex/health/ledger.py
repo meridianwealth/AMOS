@@ -1,8 +1,9 @@
 """ATTESTED — the one append-only harness ledger. Build step 1.
 
-Spec: amos_health_checker_v7.yaml ``meta.ledger``: *"ATTESTED is not a
-checker — it is the one append-only harness ledger every checker writes to;
-every check leaves a receipt."*
+Spec: amos_health_checker_v9.yaml ``meta.ledger`` (cite updated from v7,
+2026-09-10, addendum 244 — the clause is verbatim-carried through v8 and
+v9): *"ATTESTED is not a checker — it is the one append-only harness
+ledger every checker writes to; every check leaves a receipt."*
 
 THE GAP (R3): before this, a health claim ("checked", "green", "alive") had
 no receipt. The estate's own history shows what that costs: absence claims

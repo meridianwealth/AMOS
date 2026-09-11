@@ -308,16 +308,40 @@ def reconcile(run_on: str, inventory: Sequence[Capability],
     return receipts, findings
 
 
+def truth_level_of(cap: Capability) -> str:
+    """H46 (v9, 2026-09-09): the inventory's EXISTENCE AXIS, derived —
+    never asserted. From inventory evidence alone a capability can be
+    shown DESIGNED (a requirement with no implementation), IMPLEMENTED
+    (code at a named path), or CONNECTED (lineage shows owners/readers);
+    every higher level needs run/outcome evidence the inventory does not
+    hold, so the derivation STOPS here rather than flattering (no lower
+    level silently represented as higher — H46's own rule applied to
+    this function)."""
+    if cap.status == "missing" or not cap.implementation_refs:
+        return "DESIGNED"
+    if cap.owners or cap.consumed_by:
+        return "CONNECTED"
+    return "IMPLEMENTED"
+
+
 def write_matrix(inventory: Sequence[Capability],
                  root: str = HEALTH_DATA_DIR) -> str:
     """The capability matrix (v2.1 s48) as a REPORTING surface generated
-    from the inventory — a projection, rebuilt each run, never edited."""
+    from the inventory — a projection, rebuilt each run, never edited.
+    Rows carry the H46 existence axis beside the lifecycle status (the
+    two axes of H35/H46), derived per row at write time."""
     os.makedirs(root, exist_ok=True)
     path = os.path.join(root, MATRIX_BASENAME)
     with open(path, "w", encoding="utf-8") as fh:
         json.dump({"statuses": LIFECYCLE_STATUSES,
                    "unheld_statuses_note": UNHELD_STATUSES_NOTE,
-                   "rows": [asdict(c) for c in inventory]},
+                   "existence_axis_note": (
+                       "truth_level per H46 (v9): derived from inventory "
+                       "evidence only, capped at CONNECTED — levels above "
+                       "need run/outcome evidence the inventory does not "
+                       "hold"),
+                   "rows": [{**asdict(c), "truth_level": truth_level_of(c)}
+                            for c in inventory]},
                   fh, sort_keys=True, indent=1)
     return path
 

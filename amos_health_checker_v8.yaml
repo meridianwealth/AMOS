@@ -1,3 +1,6 @@
+# SUPERSEDED 2026-09-09 by amos_health_checker_v9.yaml (v9 fold-in landing act; Master Sovereign End-to-End
+# Assurance Standard implementation, carried amendment H35a, rulings H46-H65, build steps 23-30). Kept on disk as
+# evidence per the supersession pattern — do not build from this file. See the MILESTONE_LEDGER.md addendum of the same date.
 meta:
   title: 'AMOS Health Checker v8 — consolidated design (2026-09-08); v7 rev 2 folded together with the v8 fold-in
     (Master Architectural Control Standard v2.1 implementation): eighth checker CAPABILITY, rulings H34–H45, build

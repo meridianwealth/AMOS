@@ -13,9 +13,62 @@
   "PRODUCTIVE": "not graded"
  },
  "domain_percentages_reporting_only": {
-  "Harness itself": 22.2
+  "Harness itself": 21.6
  },
  "no_overall_number": "by ruling (2026-09-08; H19 upheld): no overall assurance number exists anywhere",
- "receipts": 36,
- "run_on": "2026-09-09"
+ "receipts": 37,
+ "run_on": "2026-09-11",
+ "v9_surfaces": {
+  "designed_absent": [],
+  "discovery_ratio": {
+   "externally_discovered": 1,
+   "self_detected": 29,
+   "self_detected_share_reporting_only": 0.967
+  },
+  "findings_persisted_new": 0,
+  "findings_seen_total": 32,
+  "g9_questions": [],
+  "h35a_scope": "specs read 7 of 7 in force",
+  "honesty_surfaces": [
+   "no blind spots or observability entries recorded yet \u2014 an EMPTY register is a claim of completeness nobody has made; entries accrue from the assurance-of-assurance pass"
+  ],
+  "layer_map_status": "Status: RATIFIED 2026-09-09 by Hussain (ledger addendum 239) \u2014 rules and span dispositions ratified; rows derived nightly, never hand-maintained (H35a)",
+  "open_predictions": [],
+  "packages_unclaimed": [],
+  "sufficiency_claim": "no critical observability debt open",
+  "ttc_reporting_only": {
+   "decision_to_remediation": {
+    "n": 0,
+    "p50_days": "unmeasured (N=0, floor 10)",
+    "p80_days": "unmeasured (N=0, floor 25)",
+    "p95_days": "unmeasured (N=0, floor 100)"
+   },
+   "detection_to_diagnosis": {
+    "n": 0,
+    "p50_days": "unmeasured (N=0, floor 10)",
+    "p80_days": "unmeasured (N=0, floor 25)",
+    "p95_days": "unmeasured (N=0, floor 100)"
+   },
+   "detection_to_verification": {
+    "n": 0,
+    "p50_days": "unmeasured (N=0, floor 10)",
+    "p80_days": "unmeasured (N=0, floor 25)",
+    "p95_days": "unmeasured (N=0, floor 100)"
+   },
+   "diagnosis_to_decision": {
+    "n": 0,
+    "p50_days": "unmeasured (N=0, floor 10)",
+    "p80_days": "unmeasured (N=0, floor 25)",
+    "p95_days": "unmeasured (N=0, floor 100)"
+   },
+   "remediation_to_verification": {
+    "n": 0,
+    "p50_days": "unmeasured (N=0, floor 10)",
+    "p80_days": "unmeasured (N=0, floor 25)",
+    "p95_days": "unmeasured (N=0, floor 100)"
+   }
+  },
+  "vault_line": "vault docs in force 79 (+2 draft, +0 superseded); citation issues 0; decision orphans 0; stale 0",
+  "work_orders": "none new this run"
+ }
 }

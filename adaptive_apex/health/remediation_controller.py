@@ -146,6 +146,14 @@ class ChainedOrder:
               ) -> Tuple[str, List[CheckReceipt]]:
         """H39 in full. Returns (final_state, receipts). ``reprobe`` runs
         the ORIGINAL failing probe with the given seed and returns True
+
+        v9 note (2026-09-09, H59 — behaviour unchanged, never retro-edit
+        a built act): MATERIAL closes route through
+        ``remediation_v9.close_with_certificate``, which requires the
+        closure certificate and counterfactual before reaching this
+        method. Calling this directly is the v8 route; it stays valid for
+        v8 flows and is visible in the chain ledger by its missing
+        certificate — closure without one is FALSE-CLOSED by ruling.
         when the failure is GONE (probe green)."""
         receipts: List[CheckReceipt] = []
         if self.state != CHAIN[-1]:

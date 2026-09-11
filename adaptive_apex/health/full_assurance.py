@@ -187,6 +187,10 @@ def run_full_assurance(run_on: str, root: str = ".",
     words and continues (H44)."""
     receipts: List[CheckReceipt] = []
     limitations: List[str] = []
+    # v9 (2026-09-09): shared state the v9 sections surface into the
+    # report — meta-lines, not receipts; the ledger stays receipt-only.
+    v9_lines: Dict[str, object] = {}
+    section_state: Dict[str, object] = {}
 
     def guarded(section: str, fn) -> None:
         try:
@@ -234,6 +238,29 @@ def run_full_assurance(run_on: str, root: str = ".",
             ("predictive_signals", ("predictive signal",)),
             ("gate_measurement", ("gate adaptability",)),
             ("full_assurance", ("full assurance", "one touch")),
+            # v9 modules (2026-09-10, addendum 247): the live work-order
+            # inlet's FIRST run flagged all nine as G8 orphans — built in
+            # the v9 act, never added to this requirement list. The
+            # finding was correct; this is its I-class connect.
+            ("vocabulary", ("claim vocabulary",)),
+            ("materiality", ("materiality", "evidence quorum")),
+            ("diagnostics", ("diagnostic search tree",)),
+            ("adversarial_judge", ("adversarial judge",
+                                   "disagreement object")),
+            ("remediation_v9", ("closure certificate", "tested rollback")),
+            ("temporal", ("time-to-correctness", "calibration ledger")),
+            ("honesty", ("blind spot", "external discovery")),
+            ("coverage_closure", ("missed-opportunity taxonomy",)),
+            ("spec_scope", ("derivation scope", "governing spec")),
+            # v10 modules (2026-09-11, addendum 252): terms match each
+            # module's docstring FIRST LINE (the matcher's scope — the
+            # v9 lesson, learned once, applied at birth this time).
+            ("observability", ("observability states",)),
+            ("detector_gate", ("detector-change gate",)),
+            ("decision_quality", ("decision quality apart",)),
+            ("closure_migration", ("problem migration",)),
+            ("prediction_pipeline", ("hindsight-to-prediction",)),
+            ("class_maturity", ("class maturity",)),
         )]
         # Requirements from the estate's OTHER governing specs — added
         # 2026-09-09 after the vendor-catalogue discovery layer sat
@@ -281,7 +308,13 @@ def run_full_assurance(run_on: str, root: str = ".",
                                module_scope=("adaptive_apex/health/",
                                              "adaptive_apex/prospecting/"))
         write_matrix(inv, root=health_root)
-        rs, _ = reconcile(run_on, inv, graph)
+        section_state["inventory"] = inv     # v9: layer map derives from it
+        rs, fs = reconcile(run_on, inv, graph)
+        # 2026-09-10 (addendum 247): findings were RETURNED AND DROPPED
+        # here since step 22 — produced, never persisted, so no work
+        # order was ever cut from a live run. Stashed for the work-order
+        # machine section below.
+        section_state.setdefault("findings", []).extend(fs)
         return rs
 
     def _replay():
@@ -291,8 +324,9 @@ def run_full_assurance(run_on: str, root: str = ".",
         # All ten stages probed from the loops' own records (wired
         # 2026-09-09); stages the records cannot separate answer
         # UNMEASURED with the waiting input named — never a pass.
-        rs, _, _ = OpportunityReplay(root=health_root).run(
+        rs, fs, _ = OpportunityReplay(root=health_root).run(
             run_on, EstateStageProber(root=root))
+        section_state.setdefault("findings", []).extend(fs)
         return rs
 
     def _shadow():
@@ -314,11 +348,111 @@ def run_full_assurance(run_on: str, root: str = ".",
         from .capability import necessity_receipts, standing_necessity_lines
         return necessity_receipts(run_on, standing_necessity_lines(run_on))
 
+    # -- v9 sections (steps 0, 28, 29, 30), each guarded like the rest --
+
+    def _spec_scope():
+        from .spec_scope import VAULT_DEFAULT, scope_report
+        rs, fs, meta = scope_report(run_on, root,
+                                    vault_root=VAULT_DEFAULT)
+        section_state.setdefault("findings", []).extend(fs)
+        v9_lines["h35a_scope"] = meta["line"]
+        v9_lines["designed_absent"] = meta["designed_absent"]
+        v9_lines["packages_unclaimed"] = meta["packages_unclaimed"]
+        v9_lines["vault_line"] = meta.get("vault_line", "vault: n/a")
+        return rs
+
+    def _layer_map():
+        from .coverage_closure import (derive_layer_map,
+                                       g9_placement_questions,
+                                       ratification_state,
+                                       write_layer_map)
+        inv = section_state.get("inventory")
+        if inv is None:
+            raise RuntimeError("capability inventory unavailable — layer "
+                               "map cannot derive this run")
+        lm = derive_layer_map(inv, ratification=ratification_state(root))
+        write_layer_map(lm, root=health_root)
+        v9_lines["layer_map_status"] = lm["status"]
+        v9_lines["g9_questions"] = g9_placement_questions(lm)
+        return []
+
+    def _temporal_and_honesty():
+        from .honesty import HonestyLedgers, discovery_ratio
+        from .temporal import CalibrationLedger, TTCLedger, ttc_report
+        led = HonestyLedgers(root=health_root)
+        v9_lines["honesty_surfaces"] = led.render() or [
+            "no blind spots or observability entries recorded yet — an "
+            "EMPTY register is a claim of completeness nobody has made; "
+            "entries accrue from the assurance-of-assurance pass"]
+        raised_here = sum(1 for r in receipts
+                          if r.outcome in ("AMBER", "RED"))
+        v9_lines["discovery_ratio"] = discovery_ratio(
+            self_detected=raised_here, root=health_root)
+        v9_lines["ttc_reporting_only"] = ttc_report(
+            TTCLedger(root=health_root).records())
+        v9_lines["open_predictions"] = CalibrationLedger(
+            root=health_root).open_predictions()
+        # v10 (2026-09-11, H67): the sufficiency-claim line — CRITICAL
+        # observability debt blocks it, and the report SAYS so.
+        from .observability import sufficiency_claim
+        allowed, words = sufficiency_claim(root=health_root)
+        v9_lines["sufficiency_claim"] = words
+        return []
+
+    def _work_order_machine():
+        # 2026-09-10 (addendum 247) — THE GAP, NAMED: every live finding
+        # was produced and dropped; findings.jsonl, work_orders.jsonl
+        # and the shadow ledger existed only in planted worlds, so the
+        # find -> order -> close -> graduate chain the estate ratified
+        # (H38b, A3 mapping, addendum 246) had no live inlet. This
+        # section is the inlet: persist NEW findings (deduped by
+        # finding_id — same-day re-runs append nothing twice), cut work
+        # orders via the H30 grouper, persist the queue. Shadow scoring
+        # stays CLOSE-gated by design: counterfactual correctness exists
+        # only when a fix lands, so day-one shadow rows would be
+        # fabricated evidence (H47).
+        from .finding import FindingStore
+        from .graphs import LineageRecorder, MeasuredDependencyGraph
+        from .work_orders import WorkOrderQueue, group_by_origin
+        found = section_state.get("findings", [])
+        store = FindingStore(root=health_root)
+        known = {f.finding_id for f in store.findings()}
+        fresh = [f for f in found if f.finding_id not in known]
+        for f in fresh:
+            store.append(f)
+        v9_lines["findings_persisted_new"] = len(fresh)
+        v9_lines["findings_seen_total"] = len(found)
+        if not fresh:
+            v9_lines["work_orders"] = "none new this run"
+            return []
+        graph = MeasuredDependencyGraph(
+            LineageRecorder(root=health_root).events())
+        # component_tasks {} is the honest start: the canonical
+        # component->task mapping is unmeasured for these lens findings,
+        # so each finding stands as its own order at blast radius 0 —
+        # severity underestimates rather than fabricates (H16 posture).
+        orders = group_by_origin(fresh, graph, component_tasks={},
+                                 head_commit="full-assurance")
+        queue = WorkOrderQueue(orders, head_commit="full-assurance")
+        queue.persist(root=health_root)
+        v9_lines["work_orders"] = {
+            "cut": len(orders),
+            "open_in_wip": len(queue.open_slots()),
+            "waiting_visible": len(queue.waiting()),
+            "blocked_stale": len(queue.blocked())}
+        return []
+
     guarded("capability reconciliation", _capability)
     guarded("known-opportunity replay", _replay)
     guarded("shadow ledger", _shadow)
     guarded("predictive signals", _signals)
     guarded("necessity assessments", _necessity)
+    guarded("derivation scope (H35a)", _spec_scope)
+    guarded("layer map (provisional, H65)", _layer_map)
+    guarded("temporal + honesty surfaces (H60/H61/H63)",
+            _temporal_and_honesty)
+    guarded("work-order machine (live inlet, H27/H30)",
+            _work_order_machine)
 
     # ATTESTED (H34): every check leaves a receipt in the ONE harness
     # ledger — report files are projections, the ledger is the record.
@@ -333,6 +467,7 @@ def run_full_assurance(run_on: str, root: str = ".",
         **body,
         "assurance_limitations": limitations or ["none"],
         "receipts": len(receipts),
+        "v9_surfaces": v9_lines,
     }
     if with_acceptance:
         acc = run_acceptance(acceptance_runner)
@@ -355,6 +490,21 @@ def run_full_assurance(run_on: str, root: str = ".",
         lines.append(f"  {d:<32} {p}%")
     lines.append("")
     lines.append(str(body["no_overall_number"]))
+    if "h35a_scope" in v9_lines:
+        lines.append("")
+        lines.append(f"H35a: {v9_lines['h35a_scope']}; designed-absent "
+                     f"{len(v9_lines.get('designed_absent', []))}; "
+                     f"unclaimed packages "
+                     f"{len(v9_lines.get('packages_unclaimed', []))}")
+    if "vault_line" in v9_lines:
+        lines.append(f"VAULT (H35a v10b): {v9_lines['vault_line']}")
+    if "layer_map_status" in v9_lines:
+        lines.append(f"LAYER MAP: {v9_lines['layer_map_status']}")
+    if "findings_persisted_new" in v9_lines:
+        lines.append(f"WORK ORDERS: {v9_lines['findings_persisted_new']} "
+                     f"new finding(s) persisted of "
+                     f"{v9_lines.get('findings_seen_total', 0)} seen; "
+                     f"queue: {v9_lines.get('work_orders')}")
     for lim in limitations:
         lines.append(f"LIMITATION: {lim}")
     with open(os.path.join(health_root, REPORT_PAGE_BASENAME), "w",

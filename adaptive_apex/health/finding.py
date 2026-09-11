@@ -116,6 +116,14 @@ class Finding:
     money_path: bool = False  #: Severity input: does this touch a money path?
     gap_class: Optional[str] = None    #: H35 G0-G12; mandatory for CAPABILITY.
     decision: Optional[dict] = None    #: H43 {choice, what, why, how, next_test}; mandatory for CAPABILITY.
+    #: H74 (v10 step 35, 2026-09-11, amend-forward with defaults so every
+    #: existing row replays): organism-traversal fields — external reality,
+    #: point-in-time information context, expected-vs-actual per transition,
+    #: candidate causes with evidence both ways. Optional on every finding.
+    external_reality: Optional[str] = None
+    pit_context: Optional[str] = None
+    expected_vs_actual: Optional[list] = None
+    candidate_causes: Optional[list] = None
 
     def __post_init__(self) -> None:
         if self.lens not in CHECKERS:

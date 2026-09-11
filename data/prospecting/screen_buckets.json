@@ -798,7 +798,7 @@
       "basis": "equity_screen v1 LOOK: core commerce clean; Ant financial affiliate needs segmentation; ratio screens (debt/mcap, cash/mcap, 5% impermissible income) NOT computed in-house: EODHD fundamentals returned 403 on this subscription (2026-08-30). PASS rests on the certified index board's own screens; verify membership on rebalance or when the fundamentals feed arrives.",
       "bucket": "pending_screen",
       "instrument": "BABA.US",
-      "screened_on": "2026-09-09",
+      "screened_on": "2026-09-11",
       "valid_until": null,
       "venue": "ibkr"
     },
@@ -1750,7 +1750,7 @@
       "basis": "\u00a78 Group B: research-only \u2014 statistics allowed, table hand-over refused",
       "bucket": "pending_screen",
       "instrument": "DOGE-USD",
-      "screened_on": "2026-09-09",
+      "screened_on": "2026-09-11",
       "valid_until": null,
       "venue": "kraken"
     },
@@ -2718,7 +2718,7 @@
       "basis": "\u00a78 Group B: research-only \u2014 statistics allowed, table hand-over refused",
       "bucket": "pending_screen",
       "instrument": "ICP-USD",
-      "screened_on": "2026-09-09",
+      "screened_on": "2026-09-11",
       "valid_until": null,
       "venue": "kraken"
     },
@@ -3350,7 +3350,7 @@
       "basis": "equity_screen v1 LOOK: as V; ratio screens (debt/mcap, cash/mcap, 5% impermissible income) NOT computed in-house: EODHD fundamentals returned 403 on this subscription (2026-08-30). PASS rests on the certified index board's own screens; verify membership on rebalance or when the fundamentals feed arrives.",
       "bucket": "pending_screen",
       "instrument": "MA.US",
-      "screened_on": "2026-09-09",
+      "screened_on": "2026-09-11",
       "valid_until": null,
       "venue": "ibkr"
     },
@@ -3390,7 +3390,7 @@
       "basis": "equity_screen v1 LOOK: pork/alcohol revenue share needs the 5% test the data cannot run; ratio screens (debt/mcap, cash/mcap, 5% impermissible income) NOT computed in-house: EODHD fundamentals returned 403 on this subscription (2026-08-30). PASS rests on the certified index board's own screens; verify membership on rebalance or when the fundamentals feed arrives.",
       "bucket": "pending_screen",
       "instrument": "MCD.US",
-      "screened_on": "2026-09-09",
+      "screened_on": "2026-09-11",
       "valid_until": null,
       "venue": "ibkr"
     },
@@ -4574,7 +4574,7 @@
       "basis": "\u00a78 Group B: research-only \u2014 statistics allowed, table hand-over refused",
       "bucket": "pending_screen",
       "instrument": "RENDER-USD",
-      "screened_on": "2026-09-09",
+      "screened_on": "2026-09-11",
       "valid_until": null,
       "venue": "kraken"
     },
@@ -4814,7 +4814,7 @@
       "basis": "equity_screen v1 LOOK: membership not confirmed with confidence at snapshot; ratio screens (debt/mcap, cash/mcap, 5% impermissible income) NOT computed in-house: EODHD fundamentals returned 403 on this subscription (2026-08-30). PASS rests on the certified index board's own screens; verify membership on rebalance or when the fundamentals feed arrives.",
       "bucket": "pending_screen",
       "instrument": "SBUX.US",
-      "screened_on": "2026-09-09",
+      "screened_on": "2026-09-11",
       "valid_until": null,
       "venue": "ibkr"
     },
@@ -5398,7 +5398,7 @@
       "basis": "\u00a78 Group B: research-only \u2014 statistics allowed, table hand-over refused",
       "bucket": "pending_screen",
       "instrument": "SUI-USD",
-      "screened_on": "2026-09-09",
+      "screened_on": "2026-09-11",
       "valid_until": null,
       "venue": "kraken"
     },
@@ -5534,7 +5534,7 @@
       "basis": "equity_screen v1 LOOK: games clean; fintech arm needs segmentation; ratio screens (debt/mcap, cash/mcap, 5% impermissible income) NOT computed in-house: EODHD fundamentals returned 403 on this subscription (2026-08-30). PASS rests on the certified index board's own screens; verify membership on rebalance or when the fundamentals feed arrives.",
       "bucket": "pending_screen",
       "instrument": "TCEHY.US",
-      "screened_on": "2026-09-09",
+      "screened_on": "2026-09-11",
       "valid_until": null,
       "venue": "ibkr"
     },
@@ -6070,7 +6070,7 @@
       "basis": "equity_screen v1 LOOK: payment network, not a lender \u2014 boards split on interchange mechanics; ratio screens (debt/mcap, cash/mcap, 5% impermissible income) NOT computed in-house: EODHD fundamentals returned 403 on this subscription (2026-08-30). PASS rests on the certified index board's own screens; verify membership on rebalance or when the fundamentals feed arrives.",
       "bucket": "pending_screen",
       "instrument": "V.US",
-      "screened_on": "2026-09-09",
+      "screened_on": "2026-09-11",
       "valid_until": null,
       "venue": "ibkr"
     },
@@ -6078,7 +6078,7 @@
       "basis": "equity_screen v1 LOOK: membership not confirmed with confidence at snapshot; ratio screens (debt/mcap, cash/mcap, 5% impermissible income) NOT computed in-house: EODHD fundamentals returned 403 on this subscription (2026-08-30). PASS rests on the certified index board's own screens; verify membership on rebalance or when the fundamentals feed arrives.",
       "bucket": "pending_screen",
       "instrument": "VALE.US",
-      "screened_on": "2026-09-09",
+      "screened_on": "2026-09-11",
       "valid_until": null,
       "venue": "ibkr"
     },

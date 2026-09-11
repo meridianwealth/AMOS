@@ -165,3 +165,54 @@ def owner_ask_triggers(*, ambiguity_score: float, vision_gap_share: float,
     if transition_stalled_full_phase:
         triggers.append("a transition stalled a full phase")
     return triggers
+
+
+# --------------------------------------------------------------------------
+# v10b (2026-09-11, addendum 254) — done-measure governance, Goodhart-
+# hardened (the ratified four-property template; b-revision, grade A
+# bases carried in the v10 master's goal_contract_governance block).
+# --------------------------------------------------------------------------
+
+#: Milestone line ids the template binds (M*-prefixed; priority and
+#: transition lines carry their own ruled measures).
+def _is_milestone(line_id: str) -> bool:
+    return line_id.startswith("M")
+
+
+def done_measure_findings(version_payload: dict) -> List[str]:
+    """The template validator over one contract version (raw dict, as
+    persisted). Four properties per milestone line: PLURAL (>= 2
+    measures), NEGATIVE CLAUSE (what must NOT have been gamed, non-
+    blank), FIREWALLED (the flag, and the pin below proves no learner
+    reads it), A-PRIORI (measures on an unratified version are visible
+    as provisional — ratification is the governance route). Plain-words
+    findings, empty when conformant."""
+    out: List[str] = []
+    for line in version_payload.get("lines", []):
+        lid = str(line.get("line_id", ""))
+        if not _is_milestone(lid):
+            continue
+        if line.get("scope") == "horizon":
+            # s40 (v4, addendum 261): horizon outcomes' milestone plans
+            # are drafted at their stage's transition - an undrafted
+            # plan is their LAWFUL state, not a template violation; the
+            # attached measures are pre-registered candidates.
+            continue
+        if line.get("completed") is True:
+            # a milestone completed before the template existed is
+            # historical: the a-priori property binds measures BEFORE
+            # scoring begins; marked explicitly, never retro-measured.
+            continue
+        measures = line.get("done_measures") or []
+        if len(measures) < 2:
+            out.append(f"{lid}: PLURAL violated — a milestone resting on "
+                       f"{len(measures)} measure(s) is a single proxy "
+                       "(Goodhart; the template requires >= 2)")
+        if not str(line.get("negative_clause", "")).strip():
+            out.append(f"{lid}: NEGATIVE CLAUSE missing — the measure "
+                       "never names what must NOT have been gamed")
+        if line.get("firewalled") is not True:
+            out.append(f"{lid}: FIREWALLED flag absent — a done-measure "
+                       "outside the claim/measurement firewall is a "
+                       "reward surface waiting to be optimised")
+    return out

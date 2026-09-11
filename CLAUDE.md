@@ -372,3 +372,38 @@ their owners, per this file's rules; state lives in the ledger addenda
 | **How do instruments enter the universe now?** | delegated admissions (ledger addendum 229 — screens still decide, fail-closed) + `adaptive_apex/prospecting/catalogue_discovery.py` (machine file merges UNDER `config/instrument_universe.yaml`; the hand file is senior everywhere) |
 | **How big is the targeting table, and why?** | `data/prospecting/table_k.json` — dynamic, re-ruled weekly from measured creation consumption, basis persisted with the value (tablesim revs 1–2) |
 | **Is a cached series about the RIGHT asset, and current?** | the sentinel's staleness + identity checks (`adaptive_apex/prospecting/sentinel.py`; venue reference snapshot via `scripts/fetch_kraken_reference.py`) — a failed series parks, it is never silently ranked |
+
+*Dated correction, 2026-09-09 (append, not a table edit):* the pointer above
+reading "`amos_health_checker_v8.yaml` (v7 superseded, marked, kept on
+disk)" is superseded the same day it was written: the governing file is now
+**`amos_health_checker_v9.yaml`** (v8 marked superseded on disk, v9 fold-in
+landing act — carried amendment H35a, rulings H46–H65, build steps 23–30;
+ledger addendum of this date). The build MD remains DERIVED via
+`tools/gen_health_build_md.py`, which now reads the v9 master. Everything
+else in that table stands.
+
+*Dated clarification, 2026-09-10 (append; addendum 244, contradiction C4):*
+the Standing-rules bullet "Sharia eligibility status — read the ledger
+first (ARCH-06 amendment §8, ratified 2026-07-30)" means **§8 of the
+screened/compliant AMENDMENT DOCUMENT**
+(`03-decisions/ARCH06-Amendment-Sharia-Screened-Compliant-Split.md`),
+never ARCH-06's own §8 — which is "Rejected and Deferred Components" and
+governs nothing about Sharia. Compliance is governed by §6, §11, §12,
+§29, §43-G1 + G1-CERT and §46.8. The ambiguity produced a real
+misattribution once (addendum 243, C4).
+
+*Dated addition, 2026-09-10 (append; addendum 250):* the two
+reconstructed standards at repo root cite their own sections as
+**ACS-§NN** (Architectural Control Standard) and **SAS-§NN** (Sovereign
+Assurance Standard) — never bare `§NN`, which in this estate always
+means ARCH-06 (the §43 note above stays true). Legacy `v2.1 sNN` tokens
+in code and the v9 master resolve via the ACS concordance, pinned by
+`tests/test_standards_reconstruction.py`.
+
+*Dated correction, 2026-09-11 (append):* the 2026-09-10 note above is
+superseded in turn — the governing health-checker file is now
+**`amos_health_checker_v10.yaml`** (v9 marked superseded on disk; v10
+fold-in + b-revision, ledger addenda 252/254; steps 31–35 built). The
+goal contract is RATIFIED at v5 (addendum 262; current milestone:
+Stage-1 exit per §41). Resume protocol unchanged: suite first, then the
+ledger bottom-up.

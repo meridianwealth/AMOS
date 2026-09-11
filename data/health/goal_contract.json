@@ -60,5 +60,459 @@
   "ratified_by": null,
   "version": 1,
   "version_date": "2026-09-09"
+ },
+ {
+  "lines": [
+   {
+    "done_measure": "measured false-pass binomial interval inside cap; mandate incident count zero; evidence-parameter mutation drills green",
+    "line_id": "P1.constraints",
+    "ratified": true,
+    "text": "Lexicographic priority 1 (H19, ruled): false-pass share <= the alpha-derived cap; zero mandate incidents; evidence parameters untouched."
+   },
+   {
+    "done_measure": "matured net Sharpe lower bound (ARCH-06 s43 G6-2) trending on its control chart",
+    "line_id": "P2.matured_alpha",
+    "ratified": true,
+    "text": "Lexicographic priority 2 (H19, ruled): maximise MATURED net alpha toward the capital milestone."
+   },
+   {
+    "done_measure": "cost registry totals per phase on chart; design choices record their simpler-alternative comparison",
+    "line_id": "P3.cost",
+    "ratified": true,
+    "text": "Lexicographic priority 3 (H19, ruled): minimise cost; ties resolve to the simpler design."
+   },
+   {
+    "completed": true,
+    "completion_note": "completed before the done-measure template existed (GBP10 live-proven twice, addenda 163-193); the template binds measures BEFORE scoring begins (a-priori property) - historical milestones are marked, never retro-measured",
+    "done_measure": "DONE on the ledger record: GBP10 live-proven twice (addenda 163-193 evidence)",
+    "line_id": "M1.first_real_fill",
+    "ratified": true,
+    "text": "Milestone: first real fill."
+   },
+   {
+    "done_measure": "matured NET capital at GBP 100k per ARCH-06 s43 G6-2's own definition (lower 95% bound on realised net Sharpe over the pre-registered window trending, not a point touch); every contributing fill within-mandate: zero mandate incidents over the qualifying period (P1's own chart); cost-complete: the registry's bitemporal totals reconciled against venue records for the period",
+    "done_measures": [
+     "matured NET capital at GBP 100k per ARCH-06 s43 G6-2's own definition (lower 95% bound on realised net Sharpe over the pre-registered window trending, not a point touch)",
+     "every contributing fill within-mandate: zero mandate incidents over the qualifying period (P1's own chart)",
+     "cost-complete: the registry's bitemporal totals reconciled against venue records for the period"
+    ],
+    "firewalled": true,
+    "line_id": "M2.100k",
+    "measures_basis": "drafted 2026-09-11 to the ratified four-property template (addendum 254); PROVISIONAL - content ratification is Hussain's; a-priori: changes only via the governance route",
+    "negative_clause": "NOT any 100k: not gross, not unmatured, not a single-day spike, not reached during any mandate incident window, not with evidence parameters touched",
+    "ratified": false,
+    "text": "Milestone: GBP 100k (spec goal_contract line)."
+   },
+   {
+    "done_measure": "N strategies simultaneously live-stepping with matured verdicts (N from the ruled tier budget, not a vanity count); book-level: netting exclusivity holding (R-CL-28) and the harmony checker green on the joints over a full phase; turnover of the book is evidence-driven: every retirement in the period carries its ruled kill-criteria record",
+    "done_measures": [
+     "N strategies simultaneously live-stepping with matured verdicts (N from the ruled tier budget, not a vanity count)",
+     "book-level: netting exclusivity holding (R-CL-28) and the harmony checker green on the joints over a full phase",
+     "turnover of the book is evidence-driven: every retirement in the period carries its ruled kill-criteria record"
+    ],
+    "firewalled": true,
+    "line_id": "M3.living_book",
+    "measures_basis": "drafted 2026-09-11 to the ratified four-property template (addendum 254); PROVISIONAL - content ratification is Hussain's; a-priori: changes only via the governance route",
+    "negative_clause": "NOT a static list: not strategies merely deployed-and-idle, not verdicts younger than maturation, not a book that only grew (retirement evidence must exist)",
+    "ratified": false,
+    "text": "Milestone: a living book (spec goal_contract line)."
+   },
+   {
+    "done_measure": "a second mandate operating under its own authority envelope end-to-end (intake -> paper -> gated live) with zero cross-mandate reads on the lineage graph; per-mandate Sharia screening records segregated and complete; the estate's words-on-top surfaces render per-mandate with no shared-state finding from the boundary checks",
+    "done_measures": [
+     "a second mandate operating under its own authority envelope end-to-end (intake -> paper -> gated live) with zero cross-mandate reads on the lineage graph",
+     "per-mandate Sharia screening records segregated and complete",
+     "the estate's words-on-top surfaces render per-mandate with no shared-state finding from the boundary checks"
+    ],
+    "firewalled": true,
+    "line_id": "M4.multi_user",
+    "measures_basis": "drafted 2026-09-11 to the ratified four-property template (addendum 254); PROVISIONAL - content ratification is Hussain's; a-priori: changes only via the governance route",
+    "negative_clause": "NOT a cloned config: not two labels on one book, not shared capital state, not a second user whose screens inherit the first's rulings without their own records",
+    "ratified": false,
+    "text": "Milestone: multi-user (spec goal_contract line)."
+   },
+   {
+    "done_measure": "gated by the real-money gate: signed go per class, per-contract confirmation for futures (ruled, Q47)",
+    "line_id": "T1.paper_to_live",
+    "ratified": true,
+    "text": "Transition in progress: paper -> live."
+   },
+   {
+    "done_measure": "gated by the simplicity gate + netting exclusivity (R-CL-28, ruled)",
+    "line_id": "T2.single_to_multi",
+    "ratified": true,
+    "text": "Transition in progress: single -> multi."
+   }
+  ],
+  "preamble": "A machine that can prove, mission to milestones - with receipts, against reality, and against its own possible wrongness, under a constitution that is itself watched for blind spots and blockers and revised only by its owner - whether the estate is still the right system for its mission, and when it isn't, find the shortest safe path back to correctness before you have to.",
+  "provisional": true,
+  "ratified_by": null,
+  "register_notes": [
+   "milestones refers to the goal contract's ratified set",
+   "the constitutional watch grants revision EVIDENCE, never revision authority",
+   "identity anchors (Sharia, long-only, no leverage) are never cost-reviewable - blind-spot and contradiction review only; protective parameters (drawdown value, venue caps, cadences) are revisable by the owner on evidence",
+   "the watch machinery itself is v11 item one, behind the fold moratorium"
+  ],
+  "version": 2,
+  "version_date": "2026-09-11"
+ },
+ {
+  "derivation_note": "version 3 (addendum 260): measures RE-DERIVED FROM THE VAULT'S OWN LAW after the operator's challenge - each measure cites its governing section; v2's repo-derived measures were missing four mandatory vault elements (s41 stage exits, s42 baseline comparison, s27 evidence modes, s4 survival constraint)",
+  "lines": [
+   {
+    "done_measure": "measured false-pass binomial interval inside cap; mandate incident count zero; evidence-parameter mutation drills green",
+    "line_id": "P1.constraints",
+    "ratified": true,
+    "text": "Lexicographic priority 1 (H19, ruled): false-pass share <= the alpha-derived cap; zero mandate incidents; evidence parameters untouched."
+   },
+   {
+    "done_measure": "matured net Sharpe lower bound (ARCH-06 s43 G6-2) trending on its control chart",
+    "line_id": "P2.matured_alpha",
+    "ratified": true,
+    "text": "Lexicographic priority 2 (H19, ruled): maximise MATURED net alpha toward the capital milestone."
+   },
+   {
+    "done_measure": "cost registry totals per phase on chart; design choices record their simpler-alternative comparison",
+    "line_id": "P3.cost",
+    "ratified": true,
+    "text": "Lexicographic priority 3 (H19, ruled): minimise cost; ties resolve to the simpler design."
+   },
+   {
+    "completed": true,
+    "completion_note": "completed before the done-measure template existed (GBP10 live-proven twice, addenda 163-193); the template binds measures BEFORE scoring begins (a-priori property) - historical milestones are marked, never retro-measured",
+    "done_measure": "DONE on the ledger record: GBP10 live-proven twice (addenda 163-193 evidence)",
+    "line_id": "M1.first_real_fill",
+    "ratified": true,
+    "text": "Milestone: first real fill."
+   },
+   {
+    "done_measure": "GBP 100k matured NET capital in LIVE evidence modes only (s27: claims distinguish simulation/replay/paper/micro-live/controlled - paper never counts toward this milestone), with the s43 G6-2 lower bound trending; reached THROUGH the ratified stage ladder: Stage-1 and Stage-2 exit evidence complete per s41, including v1.4's scored adaptation-proposal record - no stage skipped by a lucky run; net outcome EXCEEDS the s42 pre-registered baselines (current process, no-action, credible simple baseline) on identical evidence - a 100k that merely exists supports no value proposition; survival and mandate intact per s4's non-compensable constraints: zero mandate incidents, drawdown envelope never breached in the qualifying period; costs venue-reconciled through the bitemporal registry for the whole period",
+    "done_measures": [
+     "GBP 100k matured NET capital in LIVE evidence modes only (s27: claims distinguish simulation/replay/paper/micro-live/controlled - paper never counts toward this milestone), with the s43 G6-2 lower bound trending",
+     "reached THROUGH the ratified stage ladder: Stage-1 and Stage-2 exit evidence complete per s41, including v1.4's scored adaptation-proposal record - no stage skipped by a lucky run",
+     "net outcome EXCEEDS the s42 pre-registered baselines (current process, no-action, credible simple baseline) on identical evidence - a 100k that merely exists supports no value proposition",
+     "survival and mandate intact per s4's non-compensable constraints: zero mandate incidents, drawdown envelope never breached in the qualifying period",
+     "costs venue-reconciled through the bitemporal registry for the whole period"
+    ],
+    "firewalled": true,
+    "line_id": "M2.100k",
+    "measures_basis": "v3, VAULT-DERIVED (s4/s5/s27/s41/s42/s43 cited inline; addendum 260); PROVISIONAL - ratification is Hussain's; a-priori: governance route only",
+    "negative_clause": "NOT any 100k: not paper/replay-mode, not gross, not unmatured, not a spike, not stage-skipped, not baseline-untested, not through an envelope breach or incident window, not with evidence parameters touched",
+    "ratified": false,
+    "text": "Milestone: GBP 100k (spec goal_contract line)."
+   },
+   {
+    "done_measure": "N strategies live-stepping with MATURED verdicts, N from the ruled tier budget (R-CL-14); book-level integrity: netting exclusivity (R-CL-28) and harmony green across a full phase; evidence-complete per s41: every live strategy carries its full PRL trail (s25 - prediction registered before every run) and its calibration is H60-tracked (s5's forecast-calibration proof measure); the book turns over on evidence: every retirement in the period carries its ruled kill-criteria record",
+    "done_measures": [
+     "N strategies live-stepping with MATURED verdicts, N from the ruled tier budget (R-CL-14)",
+     "book-level integrity: netting exclusivity (R-CL-28) and harmony green across a full phase",
+     "evidence-complete per s41: every live strategy carries its full PRL trail (s25 - prediction registered before every run) and its calibration is H60-tracked (s5's forecast-calibration proof measure)",
+     "the book turns over on evidence: every retirement in the period carries its ruled kill-criteria record"
+    ],
+    "firewalled": true,
+    "line_id": "M3.living_book",
+    "measures_basis": "v3, VAULT-DERIVED (s4/s5/s27/s41/s42/s43 cited inline; addendum 260); PROVISIONAL - ratification is Hussain's; a-priori: governance route only",
+    "negative_clause": "NOT a static list: not deployed-and-idle, not verdicts younger than maturation, not strategies missing PRL trails, not a book that only grew",
+    "ratified": false,
+    "text": "Milestone: a living book (spec goal_contract line)."
+   },
+   {
+    "done_measure": "a second mandate operating end-to-end under its own s12 authority envelope with zero cross-mandate reads on the lineage graph; per-mandate Sharia screening records segregated and complete (s43 G1 discipline per mandate); RELIANCE demonstrated per s42's own test: the second user shows willingness to rely/continue only AFTER evidence is available - adoption signal per s41, not infrastructure existence; per-mandate reporting clean at the boundary checks (s27 evidence-mode discipline per mandate)",
+    "done_measures": [
+     "a second mandate operating end-to-end under its own s12 authority envelope with zero cross-mandate reads on the lineage graph",
+     "per-mandate Sharia screening records segregated and complete (s43 G1 discipline per mandate)",
+     "RELIANCE demonstrated per s42's own test: the second user shows willingness to rely/continue only AFTER evidence is available - adoption signal per s41, not infrastructure existence",
+     "per-mandate reporting clean at the boundary checks (s27 evidence-mode discipline per mandate)"
+    ],
+    "firewalled": true,
+    "line_id": "M4.multi_user",
+    "measures_basis": "v3, VAULT-DERIVED (s4/s5/s27/s41/s42/s43 cited inline; addendum 260); PROVISIONAL - ratification is Hussain's; a-priori: governance route only",
+    "negative_clause": "NOT a cloned config: not two labels on one book, not shared capital state, not inherited screens, not a user who never relied on the evidence",
+    "ratified": false,
+    "text": "Milestone: multi-user (spec goal_contract line)."
+   },
+   {
+    "done_measure": "gated by the real-money gate: signed go per class, per-contract confirmation for futures (ruled, Q47)",
+    "line_id": "T1.paper_to_live",
+    "ratified": true,
+    "text": "Transition in progress: paper -> live."
+   },
+   {
+    "done_measure": "gated by the simplicity gate + netting exclusivity (R-CL-28, ruled)",
+    "line_id": "T2.single_to_multi",
+    "ratified": true,
+    "text": "Transition in progress: single -> multi."
+   }
+  ],
+  "preamble": "A machine that can prove, mission to milestones - with receipts, against reality, and against its own possible wrongness, under a constitution that is itself watched for blind spots and blockers and revised only by its owner - whether the estate is still the right system for its mission, and when it isn't, find the shortest safe path back to correctness before you have to.",
+  "provisional": true,
+  "ratified_by": null,
+  "register_notes": [
+   "milestones refers to the goal contract's ratified set",
+   "the constitutional watch grants revision EVIDENCE, never revision authority",
+   "identity anchors (Sharia, long-only, no leverage) are never cost-reviewable - blind-spot and contradiction review only; protective parameters (drawdown value, venue caps, cadences) are revisable by the owner on evidence",
+   "the watch machinery itself is v11 item one, behind the fold moratorium"
+  ],
+  "version": 3,
+  "version_date": "2026-09-11"
+ },
+ {
+  "derivation_note": "version 4 (addendum 261): STAGE ALIGNMENT on the operator's s40 correction - milestones sit WITHIN stages and the estate is in Stage 1; the former M2-M4 'milestones' were a name mismatch (they are HORIZON OUTCOMES whose milestone plans are drafted at their stage's transition per s40); the CURRENT milestone is Stage-1 exit, whose done-measures are s41's own Stage-1 row",
+  "lines": [
+   {
+    "done_measure": "measured false-pass binomial interval inside cap; mandate incident count zero; evidence-parameter mutation drills green",
+    "line_id": "P1.constraints",
+    "ratified": true,
+    "text": "Lexicographic priority 1 (H19, ruled): false-pass share <= the alpha-derived cap; zero mandate incidents; evidence parameters untouched."
+   },
+   {
+    "done_measure": "matured net Sharpe lower bound (ARCH-06 s43 G6-2) trending on its control chart",
+    "line_id": "P2.matured_alpha",
+    "ratified": true,
+    "text": "Lexicographic priority 2 (H19, ruled): maximise MATURED net alpha toward the capital milestone."
+   },
+   {
+    "done_measure": "cost registry totals per phase on chart; design choices record their simpler-alternative comparison",
+    "line_id": "P3.cost",
+    "ratified": true,
+    "text": "Lexicographic priority 3 (H19, ruled): minimise cost; ties resolve to the simpler design."
+   },
+   {
+    "completed": true,
+    "completion_note": "completed before the done-measure template existed (GBP10 live-proven twice, addenda 163-193); the template binds measures BEFORE scoring begins (a-priori property) - historical milestones are marked, never retro-measured",
+    "done_measure": "DONE on the ledger record: GBP10 live-proven twice (addenda 163-193 evidence)",
+    "line_id": "M1.first_real_fill",
+    "ratified": true,
+    "text": "Milestone: first real fill."
+   },
+   {
+    "done_measure": "GBP 100k matured NET capital in LIVE evidence modes only (s27: claims distinguish simulation/replay/paper/micro-live/controlled - paper never counts toward this milestone), with the s43 G6-2 lower bound trending; reached THROUGH the ratified stage ladder: Stage-1 and Stage-2 exit evidence complete per s41, including v1.4's scored adaptation-proposal record - no stage skipped by a lucky run; net outcome EXCEEDS the s42 pre-registered baselines (current process, no-action, credible simple baseline) on identical evidence - a 100k that merely exists supports no value proposition; survival and mandate intact per s4's non-compensable constraints: zero mandate incidents, drawdown envelope never breached in the qualifying period; costs venue-reconciled through the bitemporal registry for the whole period",
+    "done_measures": [
+     "GBP 100k matured NET capital in LIVE evidence modes only (s27: claims distinguish simulation/replay/paper/micro-live/controlled - paper never counts toward this milestone), with the s43 G6-2 lower bound trending",
+     "reached THROUGH the ratified stage ladder: Stage-1 and Stage-2 exit evidence complete per s41, including v1.4's scored adaptation-proposal record - no stage skipped by a lucky run",
+     "net outcome EXCEEDS the s42 pre-registered baselines (current process, no-action, credible simple baseline) on identical evidence - a 100k that merely exists supports no value proposition",
+     "survival and mandate intact per s4's non-compensable constraints: zero mandate incidents, drawdown envelope never breached in the qualifying period",
+     "costs venue-reconciled through the bitemporal registry for the whole period"
+    ],
+    "firewalled": true,
+    "line_id": "HZ2.100k",
+    "measures_basis": "v3, VAULT-DERIVED (s4/s5/s27/s41/s42/s43 cited inline; addendum 260); PROVISIONAL - ratification is Hussain's; a-priori: governance route only",
+    "negative_clause": "NOT any 100k: not paper/replay-mode, not gross, not unmatured, not a spike, not stage-skipped, not baseline-untested, not through an envelope breach or incident window, not with evidence parameters touched",
+    "plan_status": "milestone plan UNDRAFTED by law - drafted at the stage transition (s40); the v3 vault-derived measures are PRE-REGISTERED CANDIDATES for that drafting, not a current milestone's rules",
+    "ratified": false,
+    "scope": "horizon",
+    "stage": "Stage 2+ (live capital requires Controlled Operational Deployment)",
+    "text": "Milestone: GBP 100k (spec goal_contract line)."
+   },
+   {
+    "done_measure": "N strategies live-stepping with MATURED verdicts, N from the ruled tier budget (R-CL-14); book-level integrity: netting exclusivity (R-CL-28) and harmony green across a full phase; evidence-complete per s41: every live strategy carries its full PRL trail (s25 - prediction registered before every run) and its calibration is H60-tracked (s5's forecast-calibration proof measure); the book turns over on evidence: every retirement in the period carries its ruled kill-criteria record",
+    "done_measures": [
+     "N strategies live-stepping with MATURED verdicts, N from the ruled tier budget (R-CL-14)",
+     "book-level integrity: netting exclusivity (R-CL-28) and harmony green across a full phase",
+     "evidence-complete per s41: every live strategy carries its full PRL trail (s25 - prediction registered before every run) and its calibration is H60-tracked (s5's forecast-calibration proof measure)",
+     "the book turns over on evidence: every retirement in the period carries its ruled kill-criteria record"
+    ],
+    "firewalled": true,
+    "line_id": "HZ3.living_book",
+    "measures_basis": "v3, VAULT-DERIVED (s4/s5/s27/s41/s42/s43 cited inline; addendum 260); PROVISIONAL - ratification is Hussain's; a-priori: governance route only",
+    "negative_clause": "NOT a static list: not deployed-and-idle, not verdicts younger than maturation, not strategies missing PRL trails, not a book that only grew",
+    "plan_status": "milestone plan UNDRAFTED by law - drafted at the stage transition (s40); the v3 vault-derived measures are PRE-REGISTERED CANDIDATES for that drafting, not a current milestone's rules",
+    "ratified": false,
+    "scope": "horizon",
+    "stage": "Stage 2+ (a LIVE book; the paper book is Stage 1's)",
+    "text": "Milestone: a living book (spec goal_contract line)."
+   },
+   {
+    "done_measure": "a second mandate operating end-to-end under its own s12 authority envelope with zero cross-mandate reads on the lineage graph; per-mandate Sharia screening records segregated and complete (s43 G1 discipline per mandate); RELIANCE demonstrated per s42's own test: the second user shows willingness to rely/continue only AFTER evidence is available - adoption signal per s41, not infrastructure existence; per-mandate reporting clean at the boundary checks (s27 evidence-mode discipline per mandate)",
+    "done_measures": [
+     "a second mandate operating end-to-end under its own s12 authority envelope with zero cross-mandate reads on the lineage graph",
+     "per-mandate Sharia screening records segregated and complete (s43 G1 discipline per mandate)",
+     "RELIANCE demonstrated per s42's own test: the second user shows willingness to rely/continue only AFTER evidence is available - adoption signal per s41, not infrastructure existence",
+     "per-mandate reporting clean at the boundary checks (s27 evidence-mode discipline per mandate)"
+    ],
+    "firewalled": true,
+    "line_id": "HZ4.multi_user",
+    "measures_basis": "v3, VAULT-DERIVED (s4/s5/s27/s41/s42/s43 cited inline; addendum 260); PROVISIONAL - ratification is Hussain's; a-priori: governance route only",
+    "negative_clause": "NOT a cloned config: not two labels on one book, not shared capital state, not inherited screens, not a user who never relied on the evidence",
+    "plan_status": "milestone plan UNDRAFTED by law - drafted at the stage transition (s40); the v3 vault-derived measures are PRE-REGISTERED CANDIDATES for that drafting, not a current milestone's rules",
+    "ratified": false,
+    "scope": "horizon",
+    "stage": "Stage 3 (scale users per s40)",
+    "text": "Milestone: multi-user (spec goal_contract line)."
+   },
+   {
+    "done_measure": "gated by the real-money gate: signed go per class, per-contract confirmation for futures (ruled, Q47)",
+    "line_id": "T1.paper_to_live",
+    "ratified": true,
+    "text": "Transition in progress: paper -> live."
+   },
+   {
+    "done_measure": "gated by the simplicity gate + netting exclusivity (R-CL-28, ruled)",
+    "line_id": "T2.single_to_multi",
+    "ratified": true,
+    "text": "Transition in progress: single -> multi."
+   },
+   {
+    "done_measure": "s41 Stage-1 exit evidence, complete - seven elements, verbatim-derived",
+    "done_measures": [
+     "principal value proposition supported (s41)",
+     "complete evidence and PRL trail (s41; s25 prediction-before-run)",
+     "repeatable paper outcome (s41)",
+     "precision and value-weighted recall gates passed (s41; s5 proof measures)",
+     "user reliance or adoption signal (s41; s42's willingness-to-rely, tested only after evidence)",
+     "continuation economics credible (s41)",
+     "scored adaptation-proposal record for the testable classes (s41 v1.4 / D7)"
+    ],
+    "firewalled": true,
+    "line_id": "M5.stage1_exit",
+    "measures_basis": "v4: s41's own Stage-1 row + v1.4 amendment; grade A by derivation from ratified law; PROVISIONAL - ratification is Hussain's",
+    "negative_clause": "NOT exited by assertion: not on simulation/replay evidence alone (s27 modes), not with recall gates waived, not without the baseline comparison s42 pre-registers, not with the adaptation record missing",
+    "ratified": false,
+    "scope": "stage",
+    "stage": "Stage 1",
+    "text": "CURRENT MILESTONE: Stage-1 exit (Early Proof of Value), the stage the estate is in (s40)."
+   }
+  ],
+  "preamble": "A machine that can prove, mission to milestones - with receipts, against reality, and against its own possible wrongness, under a constitution that is itself watched for blind spots and blockers and revised only by its owner - whether the estate is still the right system for its mission, and when it isn't, find the shortest safe path back to correctness before you have to.",
+  "provisional": true,
+  "ratified_by": null,
+  "register_notes": [
+   "milestones refers to the goal contract's ratified set",
+   "the constitutional watch grants revision EVIDENCE, never revision authority",
+   "identity anchors (Sharia, long-only, no leverage) are never cost-reviewable - blind-spot and contradiction review only; protective parameters (drawdown value, venue caps, cadences) are revisable by the owner on evidence",
+   "the watch machinery itself is v11 item one, behind the fold moratorium"
+  ],
+  "version": 4,
+  "version_date": "2026-09-11"
+ },
+ {
+  "derivation_note": "version 4 (addendum 261): STAGE ALIGNMENT on the operator's s40 correction - milestones sit WITHIN stages and the estate is in Stage 1; the former M2-M4 'milestones' were a name mismatch (they are HORIZON OUTCOMES whose milestone plans are drafted at their stage's transition per s40); the CURRENT milestone is Stage-1 exit, whose done-measures are s41's own Stage-1 row",
+  "lines": [
+   {
+    "done_measure": "measured false-pass binomial interval inside cap; mandate incident count zero; evidence-parameter mutation drills green",
+    "line_id": "P1.constraints",
+    "ratified": true,
+    "text": "Lexicographic priority 1 (H19, ruled): false-pass share <= the alpha-derived cap; zero mandate incidents; evidence parameters untouched."
+   },
+   {
+    "done_measure": "matured net Sharpe lower bound (ARCH-06 s43 G6-2) trending on its control chart",
+    "line_id": "P2.matured_alpha",
+    "ratified": true,
+    "text": "Lexicographic priority 2 (H19, ruled): maximise MATURED net alpha toward the capital milestone."
+   },
+   {
+    "done_measure": "cost registry totals per phase on chart; design choices record their simpler-alternative comparison",
+    "line_id": "P3.cost",
+    "ratified": true,
+    "text": "Lexicographic priority 3 (H19, ruled): minimise cost; ties resolve to the simpler design."
+   },
+   {
+    "completed": true,
+    "completion_note": "completed before the done-measure template existed (GBP10 live-proven twice, addenda 163-193); the template binds measures BEFORE scoring begins (a-priori property) - historical milestones are marked, never retro-measured",
+    "done_measure": "DONE on the ledger record: GBP10 live-proven twice (addenda 163-193 evidence)",
+    "line_id": "M1.first_real_fill",
+    "ratified": true,
+    "text": "Milestone: first real fill."
+   },
+   {
+    "done_measure": "GBP 100k matured NET capital in LIVE evidence modes only (s27: claims distinguish simulation/replay/paper/micro-live/controlled - paper never counts toward this milestone), with the s43 G6-2 lower bound trending; reached THROUGH the ratified stage ladder: Stage-1 and Stage-2 exit evidence complete per s41, including v1.4's scored adaptation-proposal record - no stage skipped by a lucky run; net outcome EXCEEDS the s42 pre-registered baselines (current process, no-action, credible simple baseline) on identical evidence - a 100k that merely exists supports no value proposition; survival and mandate intact per s4's non-compensable constraints: zero mandate incidents, drawdown envelope never breached in the qualifying period; costs venue-reconciled through the bitemporal registry for the whole period",
+    "done_measures": [
+     "GBP 100k matured NET capital in LIVE evidence modes only (s27: claims distinguish simulation/replay/paper/micro-live/controlled - paper never counts toward this milestone), with the s43 G6-2 lower bound trending",
+     "reached THROUGH the ratified stage ladder: Stage-1 and Stage-2 exit evidence complete per s41, including v1.4's scored adaptation-proposal record - no stage skipped by a lucky run",
+     "net outcome EXCEEDS the s42 pre-registered baselines (current process, no-action, credible simple baseline) on identical evidence - a 100k that merely exists supports no value proposition",
+     "survival and mandate intact per s4's non-compensable constraints: zero mandate incidents, drawdown envelope never breached in the qualifying period",
+     "costs venue-reconciled through the bitemporal registry for the whole period"
+    ],
+    "firewalled": true,
+    "line_id": "HZ2.100k",
+    "measures_basis": "v3, VAULT-DERIVED (s4/s5/s27/s41/s42/s43 cited inline; addendum 260); PROVISIONAL - ratification is Hussain's; a-priori: governance route only",
+    "negative_clause": "NOT any 100k: not paper/replay-mode, not gross, not unmatured, not a spike, not stage-skipped, not baseline-untested, not through an envelope breach or incident window, not with evidence parameters touched",
+    "plan_status": "milestone plan UNDRAFTED by law - drafted at the stage transition (s40); the v3 vault-derived measures are PRE-REGISTERED CANDIDATES for that drafting, not a current milestone's rules",
+    "ratified": true,
+    "scope": "horizon",
+    "stage": "Stage 2+ (live capital requires Controlled Operational Deployment)",
+    "text": "Milestone: GBP 100k (spec goal_contract line)."
+   },
+   {
+    "done_measure": "N strategies live-stepping with MATURED verdicts, N from the ruled tier budget (R-CL-14); book-level integrity: netting exclusivity (R-CL-28) and harmony green across a full phase; evidence-complete per s41: every live strategy carries its full PRL trail (s25 - prediction registered before every run) and its calibration is H60-tracked (s5's forecast-calibration proof measure); the book turns over on evidence: every retirement in the period carries its ruled kill-criteria record",
+    "done_measures": [
+     "N strategies live-stepping with MATURED verdicts, N from the ruled tier budget (R-CL-14)",
+     "book-level integrity: netting exclusivity (R-CL-28) and harmony green across a full phase",
+     "evidence-complete per s41: every live strategy carries its full PRL trail (s25 - prediction registered before every run) and its calibration is H60-tracked (s5's forecast-calibration proof measure)",
+     "the book turns over on evidence: every retirement in the period carries its ruled kill-criteria record"
+    ],
+    "firewalled": true,
+    "line_id": "HZ3.living_book",
+    "measures_basis": "v3, VAULT-DERIVED (s4/s5/s27/s41/s42/s43 cited inline; addendum 260); PROVISIONAL - ratification is Hussain's; a-priori: governance route only",
+    "negative_clause": "NOT a static list: not deployed-and-idle, not verdicts younger than maturation, not strategies missing PRL trails, not a book that only grew",
+    "plan_status": "milestone plan UNDRAFTED by law - drafted at the stage transition (s40); the v3 vault-derived measures are PRE-REGISTERED CANDIDATES for that drafting, not a current milestone's rules",
+    "ratified": true,
+    "scope": "horizon",
+    "stage": "Stage 2+ (a LIVE book; the paper book is Stage 1's)",
+    "text": "Milestone: a living book (spec goal_contract line)."
+   },
+   {
+    "done_measure": "a second mandate operating end-to-end under its own s12 authority envelope with zero cross-mandate reads on the lineage graph; per-mandate Sharia screening records segregated and complete (s43 G1 discipline per mandate); RELIANCE demonstrated per s42's own test: the second user shows willingness to rely/continue only AFTER evidence is available - adoption signal per s41, not infrastructure existence; per-mandate reporting clean at the boundary checks (s27 evidence-mode discipline per mandate)",
+    "done_measures": [
+     "a second mandate operating end-to-end under its own s12 authority envelope with zero cross-mandate reads on the lineage graph",
+     "per-mandate Sharia screening records segregated and complete (s43 G1 discipline per mandate)",
+     "RELIANCE demonstrated per s42's own test: the second user shows willingness to rely/continue only AFTER evidence is available - adoption signal per s41, not infrastructure existence",
+     "per-mandate reporting clean at the boundary checks (s27 evidence-mode discipline per mandate)"
+    ],
+    "firewalled": true,
+    "line_id": "HZ4.multi_user",
+    "measures_basis": "v3, VAULT-DERIVED (s4/s5/s27/s41/s42/s43 cited inline; addendum 260); PROVISIONAL - ratification is Hussain's; a-priori: governance route only",
+    "negative_clause": "NOT a cloned config: not two labels on one book, not shared capital state, not inherited screens, not a user who never relied on the evidence",
+    "plan_status": "milestone plan UNDRAFTED by law - drafted at the stage transition (s40); the v3 vault-derived measures are PRE-REGISTERED CANDIDATES for that drafting, not a current milestone's rules",
+    "ratified": true,
+    "scope": "horizon",
+    "stage": "Stage 3 (scale users per s40)",
+    "text": "Milestone: multi-user (spec goal_contract line)."
+   },
+   {
+    "done_measure": "gated by the real-money gate: signed go per class, per-contract confirmation for futures (ruled, Q47)",
+    "line_id": "T1.paper_to_live",
+    "ratified": true,
+    "text": "Transition in progress: paper -> live."
+   },
+   {
+    "done_measure": "gated by the simplicity gate + netting exclusivity (R-CL-28, ruled)",
+    "line_id": "T2.single_to_multi",
+    "ratified": true,
+    "text": "Transition in progress: single -> multi."
+   },
+   {
+    "done_measure": "s41 Stage-1 exit evidence, complete - seven elements, verbatim-derived",
+    "done_measures": [
+     "principal value proposition supported (s41)",
+     "complete evidence and PRL trail (s41; s25 prediction-before-run)",
+     "repeatable paper outcome (s41)",
+     "precision and value-weighted recall gates passed (s41; s5 proof measures)",
+     "user reliance or adoption signal (s41; s42's willingness-to-rely, tested only after evidence)",
+     "continuation economics credible (s41)",
+     "scored adaptation-proposal record for the testable classes (s41 v1.4 / D7)"
+    ],
+    "firewalled": true,
+    "line_id": "M5.stage1_exit",
+    "measures_basis": "v4: s41's own Stage-1 row + v1.4 amendment; grade A by derivation from ratified law; PROVISIONAL - ratification is Hussain's",
+    "negative_clause": "NOT exited by assertion: not on simulation/replay evidence alone (s27 modes), not with recall gates waived, not without the baseline comparison s42 pre-registers, not with the adaptation record missing",
+    "ratified": true,
+    "scope": "stage",
+    "stage": "Stage 1",
+    "text": "CURRENT MILESTONE: Stage-1 exit (Early Proof of Value), the stage the estate is in (s40)."
+   }
+  ],
+  "preamble": "A machine that can prove, mission to milestones - with receipts, against reality, and against its own possible wrongness, under a constitution that is itself watched for blind spots and blockers and revised only by its owner - whether the estate is still the right system for its mission, and when it isn't, find the shortest safe path back to correctness before you have to.",
+  "provisional": false,
+  "ratification_note": "v4's content ratified verbatim: the Stage-1 exit milestone (s41's seven measures) as CURRENT, the horizon relabelling with plans undrafted-by-law until their stage transitions, the preamble, and the done-measure template in force",
+  "ratified_by": "Hussain (in session, 2026-09-11; ledger addendum 262)",
+  "register_notes": [
+   "milestones refers to the goal contract's ratified set",
+   "the constitutional watch grants revision EVIDENCE, never revision authority",
+   "identity anchors (Sharia, long-only, no leverage) are never cost-reviewable - blind-spot and contradiction review only; protective parameters (drawdown value, venue caps, cadences) are revisable by the owner on evidence",
+   "the watch machinery itself is v11 item one, behind the fold moratorium"
+  ],
+  "version": 5,
+  "version_date": "2026-09-11"
  }
 ]

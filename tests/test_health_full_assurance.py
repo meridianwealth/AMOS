@@ -89,6 +89,47 @@ def test_degraded_mode_states_the_limitation_and_continues(tmp_path):
 
 
 # ---------------------------------------------------------------------------
+# The live work-order inlet (2026-09-10, addendum 247): findings persist,
+# orders are cut, re-runs are idempotent.
+# ---------------------------------------------------------------------------
+
+def test_live_findings_persist_and_cut_work_orders(tmp_path):
+    """The gap this section closed: findings were produced and DROPPED.
+    Against the real repo root the run raises real findings (at minimum
+    the stats package is register-unclaimed); they must land in
+    findings.jsonl and produce a persisted work-order queue."""
+    report = run_full_assurance("2026-09-10", root=".",
+                                health_root=str(tmp_path))
+    v9 = report["v9_surfaces"]
+    assert v9["findings_persisted_new"] > 0
+    assert os.path.exists(os.path.join(str(tmp_path), "findings.jsonl"))
+    assert os.path.exists(os.path.join(str(tmp_path),
+                                       "work_orders.jsonl"))
+    assert v9["work_orders"]["cut"] >= 1
+
+
+def test_same_day_rerun_appends_no_duplicate_findings(tmp_path):
+    """Idempotency: the second run of the same day sees the same
+    findings, recognises every finding_id, persists zero new rows and
+    cuts zero new orders — an append-only ledger must not grow by
+    repetition."""
+    first = run_full_assurance("2026-09-10", root=".",
+                               health_root=str(tmp_path))
+    n_first = first["v9_surfaces"]["findings_persisted_new"]
+    assert n_first > 0
+    with open(os.path.join(str(tmp_path), "work_orders.jsonl"),
+              encoding="utf-8") as fh:
+        orders_after_first = len(fh.readlines())
+    second = run_full_assurance("2026-09-10", root=".",
+                                health_root=str(tmp_path))
+    assert second["v9_surfaces"]["findings_persisted_new"] == 0
+    assert second["v9_surfaces"]["work_orders"] == "none new this run"
+    with open(os.path.join(str(tmp_path), "work_orders.jsonl"),
+              encoding="utf-8") as fh:
+        assert len(fh.readlines()) == orders_after_first
+
+
+# ---------------------------------------------------------------------------
 # DoD: the twenty acceptance cases — runnable or honestly SKIPped.
 # ---------------------------------------------------------------------------
 

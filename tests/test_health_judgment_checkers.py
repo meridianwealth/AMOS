@@ -233,9 +233,13 @@ def test_dod_off_boundary_update_is_red_chasing():
 
 
 def test_unmeasured_learner_questions_skip_never_pass():
+    # 2026-09-09 (v9 step 27, H58): the report cards gained a REVOCABLE
+    # column, so a fully-unmeasured learner now carries FOUR honest
+    # SKIPs, not three. Pin updated to follow the ruled spec, not
+    # silently — the dated note is this comment (addendum-221 precedent).
     obs = LearnerObservation(LEARNERS[1], "2026-09-04", None, 0, None, 0, None)
     rs = learner_receipts(obs)
-    assert sum(1 for r in rs if r.outcome == "SKIPPED") == 3
+    assert sum(1 for r in rs if r.outcome == "SKIPPED") == 4
     assert lesson_word(rs) == "fine"  # disciplined+not_frozen graded green
 
 

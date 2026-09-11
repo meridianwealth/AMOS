@@ -1,11 +1,14 @@
 {
+ "existence_axis_note": "truth_level per H46 (v9): derived from inventory evidence only, capped at CONNECTED \u2014 levels above need run/outcome evidence the inventory does not hold",
  "rows": [
   {
    "consumed_by": [],
    "implementation_refs": [
     "adaptive_apex/health/authority.py",
     "adaptive_apex/health/backfill.py",
+    "adaptive_apex/health/honesty.py",
     "adaptive_apex/health/ledger.py",
+    "adaptive_apex/health/temporal.py",
     "adaptive_apex/prospecting/emission.py",
     "adaptive_apex/prospecting/fabric_ledger.py",
     "adaptive_apex/prospecting/frontier.py",
@@ -24,7 +27,8 @@
    "requirement_refs": [
     "health.ledger"
    ],
-   "status": "current"
+   "status": "current",
+   "truth_level": "CONNECTED"
   },
   {
    "consumed_by": [],
@@ -36,7 +40,8 @@
    "requirement_refs": [
     "health.finding"
    ],
-   "status": "current"
+   "status": "current",
+   "truth_level": "IMPLEMENTED"
   },
   {
    "consumed_by": [],
@@ -49,7 +54,8 @@
    "requirement_refs": [
     "health.graphs"
    ],
-   "status": "current"
+   "status": "current",
+   "truth_level": "IMPLEMENTED"
   },
   {
    "consumed_by": [],
@@ -62,7 +68,8 @@
    "requirement_refs": [
     "health.work_orders"
    ],
-   "status": "current"
+   "status": "current",
+   "truth_level": "IMPLEMENTED"
   },
   {
    "consumed_by": [],
@@ -79,6 +86,7 @@
     "adaptive_apex/health/checkers/productive.py",
     "adaptive_apex/health/crew_page.py",
     "adaptive_apex/health/self_test.py",
+    "adaptive_apex/research/design_sims/checker_v10_vs_v9_sim.py",
     "adaptive_apex/research/design_sims/checker_v6_ext.py",
     "adaptive_apex/research/design_sims/checker_v6_sim.py",
     "adaptive_apex/research/design_sims/checker_v8_sim.py",
@@ -89,7 +97,8 @@
    "requirement_refs": [
     "health.checkers"
    ],
-   "status": "current"
+   "status": "current",
+   "truth_level": "IMPLEMENTED"
   },
   {
    "consumed_by": [],
@@ -101,7 +110,8 @@
    "requirement_refs": [
     "health.question_bank"
    ],
-   "status": "current"
+   "status": "current",
+   "truth_level": "IMPLEMENTED"
   },
   {
    "consumed_by": [],
@@ -120,7 +130,8 @@
    "requirement_refs": [
     "health.monitors"
    ],
-   "status": "current"
+   "status": "current",
+   "truth_level": "IMPLEMENTED"
   },
   {
    "consumed_by": [],
@@ -132,7 +143,8 @@
    "requirement_refs": [
     "health.runbooks"
    ],
-   "status": "current"
+   "status": "current",
+   "truth_level": "IMPLEMENTED"
   },
   {
    "consumed_by": [],
@@ -147,7 +159,8 @@
    "requirement_refs": [
     "health.authority"
    ],
-   "status": "current"
+   "status": "current",
+   "truth_level": "IMPLEMENTED"
   },
   {
    "consumed_by": [],
@@ -160,7 +173,8 @@
    "requirement_refs": [
     "health.scheduler"
    ],
-   "status": "current"
+   "status": "current",
+   "truth_level": "IMPLEMENTED"
   },
   {
    "consumed_by": [],
@@ -172,7 +186,8 @@
    "requirement_refs": [
     "health.crew_page"
    ],
-   "status": "current"
+   "status": "current",
+   "truth_level": "IMPLEMENTED"
   },
   {
    "consumed_by": [],
@@ -184,7 +199,8 @@
    "requirement_refs": [
     "health.self_test"
    ],
-   "status": "current"
+   "status": "current",
+   "truth_level": "IMPLEMENTED"
   },
   {
    "consumed_by": [],
@@ -196,7 +212,8 @@
    "requirement_refs": [
     "health.tester_scoring"
    ],
-   "status": "current"
+   "status": "current",
+   "truth_level": "IMPLEMENTED"
   },
   {
    "consumed_by": [],
@@ -209,7 +226,8 @@
    "requirement_refs": [
     "health.learning_health"
    ],
-   "status": "current"
+   "status": "current",
+   "truth_level": "IMPLEMENTED"
   },
   {
    "consumed_by": [],
@@ -221,7 +239,8 @@
    "requirement_refs": [
     "health.record_resolvers"
    ],
-   "status": "current"
+   "status": "current",
+   "truth_level": "IMPLEMENTED"
   },
   {
    "consumed_by": [],
@@ -233,7 +252,8 @@
    "requirement_refs": [
     "health.backfill"
    ],
-   "status": "current"
+   "status": "current",
+   "truth_level": "IMPLEMENTED"
   },
   {
    "consumed_by": [],
@@ -245,7 +265,8 @@
    "requirement_refs": [
     "health.watcher"
    ],
-   "status": "current"
+   "status": "current",
+   "truth_level": "IMPLEMENTED"
   },
   {
    "consumed_by": [],
@@ -257,7 +278,8 @@
    "requirement_refs": [
     "health.experiment_gate"
    ],
-   "status": "current"
+   "status": "current",
+   "truth_level": "IMPLEMENTED"
   },
   {
    "consumed_by": [],
@@ -269,7 +291,8 @@
    "requirement_refs": [
     "health.lineage_probe"
    ],
-   "status": "current"
+   "status": "current",
+   "truth_level": "IMPLEMENTED"
   },
   {
    "consumed_by": [],
@@ -282,11 +305,13 @@
    "requirement_refs": [
     "health.capability"
    ],
-   "status": "current"
+   "status": "current",
+   "truth_level": "IMPLEMENTED"
   },
   {
    "consumed_by": [],
    "implementation_refs": [
+    "adaptive_apex/health/coverage_closure.py",
     "adaptive_apex/health/opportunity_replay.py",
     "adaptive_apex/health/stage_probers.py"
    ],
@@ -295,12 +320,14 @@
    "requirement_refs": [
     "health.opportunity_replay"
    ],
-   "status": "current"
+   "status": "current",
+   "truth_level": "IMPLEMENTED"
   },
   {
    "consumed_by": [],
    "implementation_refs": [
     "adaptive_apex/health/remediation_controller.py",
+    "adaptive_apex/health/remediation_v9.py",
     "adaptive_apex/research/design_sims/remediation_authority_sim.py"
    ],
    "name": "health.remediation_controller",
@@ -308,7 +335,8 @@
    "requirement_refs": [
     "health.remediation_controller"
    ],
-   "status": "current"
+   "status": "current",
+   "truth_level": "IMPLEMENTED"
   },
   {
    "consumed_by": [],
@@ -322,7 +350,8 @@
    "requirement_refs": [
     "health.interface_questions"
    ],
-   "status": "current"
+   "status": "current",
+   "truth_level": "IMPLEMENTED"
   },
   {
    "consumed_by": [],
@@ -334,7 +363,8 @@
    "requirement_refs": [
     "health.predictive_signals"
    ],
-   "status": "current"
+   "status": "current",
+   "truth_level": "IMPLEMENTED"
   },
   {
    "consumed_by": [],
@@ -346,7 +376,8 @@
    "requirement_refs": [
     "health.gate_measurement"
    ],
-   "status": "current"
+   "status": "current",
+   "truth_level": "IMPLEMENTED"
   },
   {
    "consumed_by": [],
@@ -358,7 +389,203 @@
    "requirement_refs": [
     "health.full_assurance"
    ],
-   "status": "current"
+   "status": "current",
+   "truth_level": "IMPLEMENTED"
+  },
+  {
+   "consumed_by": [],
+   "implementation_refs": [
+    "adaptive_apex/health/vocabulary.py"
+   ],
+   "name": "health.vocabulary",
+   "owners": [],
+   "requirement_refs": [
+    "health.vocabulary"
+   ],
+   "status": "current",
+   "truth_level": "IMPLEMENTED"
+  },
+  {
+   "consumed_by": [],
+   "implementation_refs": [
+    "adaptive_apex/health/materiality.py"
+   ],
+   "name": "health.materiality",
+   "owners": [],
+   "requirement_refs": [
+    "health.materiality"
+   ],
+   "status": "current",
+   "truth_level": "IMPLEMENTED"
+  },
+  {
+   "consumed_by": [],
+   "implementation_refs": [
+    "adaptive_apex/health/diagnostics.py"
+   ],
+   "name": "health.diagnostics",
+   "owners": [],
+   "requirement_refs": [
+    "health.diagnostics"
+   ],
+   "status": "current",
+   "truth_level": "IMPLEMENTED"
+  },
+  {
+   "consumed_by": [],
+   "implementation_refs": [
+    "adaptive_apex/health/adversarial_judge.py"
+   ],
+   "name": "health.adversarial_judge",
+   "owners": [],
+   "requirement_refs": [
+    "health.adversarial_judge"
+   ],
+   "status": "current",
+   "truth_level": "IMPLEMENTED"
+  },
+  {
+   "consumed_by": [],
+   "implementation_refs": [
+    "adaptive_apex/health/remediation_v9.py"
+   ],
+   "name": "health.remediation_v9",
+   "owners": [],
+   "requirement_refs": [
+    "health.remediation_v9"
+   ],
+   "status": "current",
+   "truth_level": "IMPLEMENTED"
+  },
+  {
+   "consumed_by": [],
+   "implementation_refs": [
+    "adaptive_apex/health/temporal.py"
+   ],
+   "name": "health.temporal",
+   "owners": [],
+   "requirement_refs": [
+    "health.temporal"
+   ],
+   "status": "current",
+   "truth_level": "IMPLEMENTED"
+  },
+  {
+   "consumed_by": [],
+   "implementation_refs": [
+    "adaptive_apex/health/honesty.py"
+   ],
+   "name": "health.honesty",
+   "owners": [],
+   "requirement_refs": [
+    "health.honesty"
+   ],
+   "status": "current",
+   "truth_level": "IMPLEMENTED"
+  },
+  {
+   "consumed_by": [],
+   "implementation_refs": [
+    "adaptive_apex/health/coverage_closure.py"
+   ],
+   "name": "health.coverage_closure",
+   "owners": [],
+   "requirement_refs": [
+    "health.coverage_closure"
+   ],
+   "status": "current",
+   "truth_level": "IMPLEMENTED"
+  },
+  {
+   "consumed_by": [],
+   "implementation_refs": [
+    "adaptive_apex/health/spec_scope.py"
+   ],
+   "name": "health.spec_scope",
+   "owners": [],
+   "requirement_refs": [
+    "health.spec_scope"
+   ],
+   "status": "current",
+   "truth_level": "IMPLEMENTED"
+  },
+  {
+   "consumed_by": [],
+   "implementation_refs": [
+    "adaptive_apex/health/observability.py"
+   ],
+   "name": "health.observability",
+   "owners": [],
+   "requirement_refs": [
+    "health.observability"
+   ],
+   "status": "current",
+   "truth_level": "IMPLEMENTED"
+  },
+  {
+   "consumed_by": [],
+   "implementation_refs": [
+    "adaptive_apex/health/detector_gate.py"
+   ],
+   "name": "health.detector_gate",
+   "owners": [],
+   "requirement_refs": [
+    "health.detector_gate"
+   ],
+   "status": "current",
+   "truth_level": "IMPLEMENTED"
+  },
+  {
+   "consumed_by": [],
+   "implementation_refs": [
+    "adaptive_apex/health/decision_quality.py"
+   ],
+   "name": "health.decision_quality",
+   "owners": [],
+   "requirement_refs": [
+    "health.decision_quality"
+   ],
+   "status": "current",
+   "truth_level": "IMPLEMENTED"
+  },
+  {
+   "consumed_by": [],
+   "implementation_refs": [
+    "adaptive_apex/health/closure_migration.py"
+   ],
+   "name": "health.closure_migration",
+   "owners": [],
+   "requirement_refs": [
+    "health.closure_migration"
+   ],
+   "status": "current",
+   "truth_level": "IMPLEMENTED"
+  },
+  {
+   "consumed_by": [],
+   "implementation_refs": [
+    "adaptive_apex/health/prediction_pipeline.py"
+   ],
+   "name": "health.prediction_pipeline",
+   "owners": [],
+   "requirement_refs": [
+    "health.prediction_pipeline"
+   ],
+   "status": "current",
+   "truth_level": "IMPLEMENTED"
+  },
+  {
+   "consumed_by": [],
+   "implementation_refs": [
+    "adaptive_apex/health/class_maturity.py"
+   ],
+   "name": "health.class_maturity",
+   "owners": [],
+   "requirement_refs": [
+    "health.class_maturity"
+   ],
+   "status": "current",
+   "truth_level": "IMPLEMENTED"
   },
   {
    "consumed_by": [
@@ -372,7 +599,8 @@
    "requirement_refs": [
     "prospecting.universe_graph"
    ],
-   "status": "current"
+   "status": "current",
+   "truth_level": "CONNECTED"
   },
   {
    "consumed_by": [],
@@ -384,7 +612,8 @@
    "requirement_refs": [
     "prospecting.screen_on_touch"
    ],
-   "status": "current"
+   "status": "current",
+   "truth_level": "IMPLEMENTED"
   },
   {
    "consumed_by": [],
@@ -397,7 +626,8 @@
    "requirement_refs": [
     "prospecting.attention_ladder"
    ],
-   "status": "current"
+   "status": "current",
+   "truth_level": "IMPLEMENTED"
   },
   {
    "consumed_by": [],
@@ -409,7 +639,8 @@
    "requirement_refs": [
     "prospecting.attention_index"
    ],
-   "status": "current"
+   "status": "current",
+   "truth_level": "IMPLEMENTED"
   },
   {
    "consumed_by": [],
@@ -421,7 +652,8 @@
    "requirement_refs": [
     "prospecting.budget_governor"
    ],
-   "status": "current"
+   "status": "current",
+   "truth_level": "IMPLEMENTED"
   },
   {
    "consumed_by": [],
@@ -435,7 +667,8 @@
    "requirement_refs": [
     "prospecting.frontier_ledger"
    ],
-   "status": "current"
+   "status": "current",
+   "truth_level": "CONNECTED"
   },
   {
    "consumed_by": [],
@@ -450,7 +683,8 @@
    "requirement_refs": [
     "prospecting.fabric_ledger"
    ],
-   "status": "current"
+   "status": "current",
+   "truth_level": "CONNECTED"
   },
   {
    "consumed_by": [],
@@ -462,7 +696,8 @@
    "requirement_refs": [
     "prospecting.attribution_router"
    ],
-   "status": "current"
+   "status": "current",
+   "truth_level": "IMPLEMENTED"
   },
   {
    "consumed_by": [],
@@ -475,7 +710,8 @@
    "requirement_refs": [
     "prospecting.sentinel"
    ],
-   "status": "current"
+   "status": "current",
+   "truth_level": "IMPLEMENTED"
   },
   {
    "consumed_by": [],
@@ -487,7 +723,8 @@
    "requirement_refs": [
     "prospecting.catalogue_discovery"
    ],
-   "status": "current"
+   "status": "current",
+   "truth_level": "IMPLEMENTED"
   },
   {
    "consumed_by": [],
@@ -501,7 +738,8 @@
    "requirement_refs": [
     "prospecting.targeting_table"
    ],
-   "status": "current"
+   "status": "current",
+   "truth_level": "CONNECTED"
   },
   {
    "consumed_by": [],
@@ -513,7 +751,8 @@
    "requirement_refs": [
     "prospecting.pre_screener"
    ],
-   "status": "current"
+   "status": "current",
+   "truth_level": "IMPLEMENTED"
   },
   {
    "consumed_by": [],
@@ -526,7 +765,8 @@
    "requirement_refs": [
     "prospecting.crowding_meter"
    ],
-   "status": "current"
+   "status": "current",
+   "truth_level": "IMPLEMENTED"
   },
   {
    "consumed_by": [
@@ -545,7 +785,8 @@
    "requirement_refs": [
     "prospecting.presence_buckets"
    ],
-   "status": "current"
+   "status": "current",
+   "truth_level": "CONNECTED"
   },
   {
    "consumed_by": [],
@@ -559,7 +800,8 @@
    "requirement_refs": [
     "prospecting.timeframe_labels"
    ],
-   "status": "current"
+   "status": "current",
+   "truth_level": "IMPLEMENTED"
   },
   {
    "consumed_by": [],
@@ -572,7 +814,8 @@
    "requirement_refs": [
     "prospecting.condition_stamps"
    ],
-   "status": "current"
+   "status": "current",
+   "truth_level": "IMPLEMENTED"
   },
   {
    "consumed_by": [],
@@ -584,7 +827,8 @@
    "requirement_refs": [
     "prospecting.listing_feed"
    ],
-   "status": "current"
+   "status": "current",
+   "truth_level": "IMPLEMENTED"
   },
   {
    "consumed_by": [
@@ -600,7 +844,8 @@
    "requirement_refs": [
     "prospecting.universe_bridge"
    ],
-   "status": "current"
+   "status": "current",
+   "truth_level": "CONNECTED"
   },
   {
    "consumed_by": [],
@@ -612,7 +857,8 @@
    "requirement_refs": [
     "prospecting.exploration_slice"
    ],
-   "status": "current"
+   "status": "current",
+   "truth_level": "IMPLEMENTED"
   },
   {
    "consumed_by": [],
@@ -624,7 +870,8 @@
    "requirement_refs": [
     "prospecting.emission_tick"
    ],
-   "status": "current"
+   "status": "current",
+   "truth_level": "IMPLEMENTED"
   },
   {
    "consumed_by": [],
@@ -636,7 +883,8 @@
    "requirement_refs": [
     "prospecting.change_detector"
    ],
-   "status": "current"
+   "status": "current",
+   "truth_level": "IMPLEMENTED"
   },
   {
    "consumed_by": [],
@@ -648,7 +896,8 @@
    "requirement_refs": [
     "prospecting.cold_start"
    ],
-   "status": "current"
+   "status": "current",
+   "truth_level": "IMPLEMENTED"
   },
   {
    "consumed_by": [],
@@ -660,11 +909,13 @@
    "requirement_refs": [
     "prospecting.family_coverage"
    ],
-   "status": "current"
+   "status": "current",
+   "truth_level": "IMPLEMENTED"
   },
   {
    "consumed_by": [],
    "implementation_refs": [
+    "adaptive_apex/health/coverage_closure.py",
     "adaptive_apex/prospecting/taxonomy.py"
    ],
    "name": "prospecting.taxonomy",
@@ -672,7 +923,8 @@
    "requirement_refs": [
     "prospecting.taxonomy"
    ],
-   "status": "current"
+   "status": "current",
+   "truth_level": "IMPLEMENTED"
   }
  ],
  "statuses": [

@@ -28372,3 +28372,1363 @@ own fail-closed design (CostScheduleAbsent).
 
 Pins updated in tests/test_catalogue_discovery.py (routing, regions,
 share-class dashes, unmapped-prefix waiting). Suite recorded below.
+
+## Addendum 237 — v9 landed in one shot on operator instruction: the assurance kernel now proves effectiveness, not just presence — H35a + H46–H65, build steps 23–30, two sims, rulings resolved by graded research (2026-09-09)
+
+THE ACT: on the operator's one-shot instruction ("do extensive research…
+solve rulings yourself using the same approach… grade your research, try
+and break your fix first… do not stop after each milestone"), the v9
+fold-in design (amos_health_checker_v9_design.yaml, reviewed and read
+back as a build-order artifact earlier the same day) was consolidated and
+built end to end in one act, per the addendum-221 precedent. THE ONE SPEC
+FILE is now amos_health_checker_v9.yaml (1,693-line v8 + the v9 delta;
+parses clean; 30 build steps; H35a + H46–H65 present); v8 marked
+SUPERSEDED in place with the three-element marker, v9 declares the
+supersession bidirectionally in meta.supersedes. Nothing weakened or
+removed: steps 1–22 byte-untouched, H1–H45 verbatim; H35a's step-15 DoD
+amendment carried inside the H35a ruling block (amend forward, never
+retro-edit a built act). CONSOLIDATION FINDING, acted on: H35a (ratified
+2026-09-08) was ABSENT from the repo master — landed in this act per the
+design's own consolidation rule. Second finding: the design's standing
+ask list predated addenda 222/223/234 — the closed items (H45, H37 list,
+H12a, goal contract) are carried CLOSED with their cites in
+fix_class_I_asks_2026_09_09, not re-asked (R2).
+
+WHAT LANDED (dependency order): step 0 — consolidation + H35a mechanism
+(adaptive_apex/health/spec_scope.py: spec list DERIVED from repo glob +
+supersession markers; designed-absent => G8 on first scan; packages with
+no governing spec => G11; specs mapping to no package => G12; meta-line
+"specs read N of M in force" with read-failures counted in M not N);
+23 — vocabulary.py (H46 eleven truth levels + per-level evidence
+tickets, promotion rejection wired into checkers/grounded.py
+check_citations via a defaulted `promotions` param riding the SAME
+RED/halt path as manufactured citations; H47 eleven claim statuses; H48
+CANT/DIDNT/WASNT_ALLOWED/UNKNOWN with veto-first decision order; H49
+unknown objects, SKIP-upgrade, next-best-test mandatory);
+24 — materiality.py (H50 M0–M4 mapped on FACTORS never the severity
+product, M4 categorical-only through the five ruled classes; H51
+evidence fingerprints on six common-mode axes, blank component =
+conservatively shared, quorum 1/2/3-with-adversarial/M4-full on TOP of
+the existing verification floor);
+25 — diagnostics.py (H52 rank_locations: materiality gates the set,
+score = causal_prior × evidence_quality, VoI-per-cost tie-break,
+irreversible-probe veto inside ties only; the Level-2/3 human package =
+H65's unified ask template; H53 causal grading on Pearl-ladder evidence
+kinds, correlation never sets a root cause, falsification line mandatory,
+unfalsifiable marked);
+26 — adversarial_judge.py (H55 challenge with H51 independence applied
+to the judge itself — NOT_INDEPENDENT is refusal, not exoneration;
+sole-authority rule; H54 three-loop with disagreement objects, never
+majority-voted);
+27 — remediation_v9.py (H56 counterfactual lines mandatory at M2+,
+prediction-scored at close; H57 rollback records, untested blocks M2+
+quorum; H58 revocation with propagation stop, irrevocable learning is
+itself a finding, H32 report cards gained the REVOCABLE column
+(learning_health.py, amend-forward defaulted field + sixth receipt);
+H59 nine closure states, certificates, five ruled DO_NOTHING reasons,
+reopen triggers reusing ratified conventions by name — no new numbers;
+close_with_certificate wraps the UNTOUCHED v8 chain: no certificate =>
+FALSE_CLOSED without consulting the chain);
+28 — temporal.py (H60 TTC ledger data/health/ttc_ledger.jsonl,
+percentile floors P50/10 P80/25 P95/100 enforced IN THE READER — an
+under-floor percentile is unreportable, not unreported; calibration
+ledger with open-prediction visibility; Brier + timing error; foresight
+generated only from trending signals, every entry auto-registered as a
+tracked prediction);
+29 — honesty.py (H61 blind-spot register + observability ledger with
+render-with-owners-and-next-tests; H62 complexity-debt ledger feeding
+H36's quarterly pass, over-simplification symmetric; H63
+external-discovery ledger — ENTRY ONE SEEDED: the H35a vendor-catalogue
+miss, retroactive per the ruling's own text — and the standing
+self-vs-external ratio, reporting only);
+30 — coverage_closure.py (H64 nineteen-cause taxonomy layered over H37
+traces, veto causes route to H48 WASNT_ALLOWED with the NonEvent
+attached — a block is a decision, not a defect; mapping grade E carried
+on every record, re-rulable per instance; H65 layer map DERIVED from the
+inventory by longest-prefix rules, stamped PROVISIONAL in the artifact
+itself, G9 placement questions AMBER-only; per-API eight-way status
+questions answered-or-UNMEASURED never defaulted; six ownership
+questions with UNANSWERED never inheriting; crossing metadata
+authorised_by/sensitivity/time_validity with unauthorised-crossing
+flags). Integration: run_full_assurance gained three guarded v9 sections
+(H35a scope, layer map, temporal+honesty surfaces) and the report/page
+carry them; capability matrix rows carry the H46 existence axis
+(truth_level derived, capped at CONNECTED — the derivation refuses to
+flatter above what inventory evidence can show).
+
+RULINGS RESOLVED BY GRADED RESEARCH (provisional until Hussain confirms,
+s7.2 pattern; grading legend A/B/C/D/E per estate convention):
+(1) severity→materiality mapping — factors not product, M4 categorical:
+shape MIL-STD-882E / ISO 31000 (grade A); band edges a priori grade E,
+re-rule via quorum_calibration. (2) independence test — fingerprint
+componentization on Knight & Leveson 1986 common-mode axes (grade A);
+blank = shared is this act's own conservative choice (grade E).
+(3) H52 ranking — SBFL/Ochiai + VoI-per-cost shape (Abreu et al. 2007,
+grade A); deliberately NO tunable weights (H19: weighted sums are
+gameable); validated grade D by fault_localisation_sim. (4) H55 judge
+value — Knight & Leveson applied to review (grade A); measured grade D
+by adversarial_judge_sim. (5) LAYER MAP — derived provisionally by rule
+(mechanism grade B-by-reuse of H35a's derive rule; boundaries grade E);
+fix-class-I ask stays OPEN, G9 AMBER-only. (6) Level-1 autonomy — the
+H38b-graduated set, default stands (grade A by reuse of the ratified
+ladder), ask stays OPEN. (7) TTC floors — order statistics N >= 5/(1-q)
+(grade E a priori, stated in temporal.py). (8) calibration scoring —
+Brier 1950 + Murphy 1973 (grade A, literature-settled; reporting only
+per Ruling 1). (9) miss-cause→fix-class mapping — a priori grade E,
+carried per record. (10) reopen triggers — NO new thresholds; ratified
+conventions cited by name (grade A by reuse).
+
+SIMS RUN BEFORE THE RULING TEXT QUOTED THEM (design_sims class, gen-2
+convention: pre-registered decision rules in the docstring before first
+run, CRN, fixed salts never hash(), correction records):
+fault_localisation_sim.py (seeds 0–199 base 20260909) — ranked top-1
+0.980 vs severity 0.150 / recency 0.150 / random 0.095; probes-to-find
+1.02 vs 4.24–4.58; uninformative-world gap 0.020 (guard <= 0.03): both
+legs PASS; two pre-run corrections on record (Beta(8,1) tautology world;
+random-tie SEVERITY arm). adversarial_judge_sim.py (seeds 0–199) —
+residual diagnosis error 0.520 -> 0.080 at full independence (0.160 at
+the weaker sweep); at full evidence overlap the judge's power is EXACTLY
+ZERO (every challenge refused NOT_INDEPENDENT) — the H51 clause is
+load-bearing, demonstrated not asserted; one pre-run correction (CRN
+confound). Results bundles beside the sims; README provenance rows
+appended; sim_result lines carried in the v9 YAML's H52/H55. Both grade
+D (own sim); absolute figures are world-priors, directions carry.
+Reproduce on Hussain's machine before any sim-based ruling ratifies.
+
+BUILD MD REGENERATED, HASH-TIED: tools/gen_health_build_md.py re-pointed
+at the v9 master (the SPEC constant is the version pin; bump = this
+governance act); CLAUDE_CODE_HEALTH_CHECKER_BUILD.md regenerated, 30
+steps, sha256 8c69b6d12255137a4ac8373b03ae2a7f34ccbde5661d0d0fb9b386dc8ce488d9.
+The v8 build MD was git-tracked, so its text lives in git history — no
+verbatim archive needed (unlike the untracked v7 MD, archived 2026-09-08).
+
+POSTURE DECISIONS CARRIED (posture_decisions_v9): (1) scorecards
+REPORTING ONLY beneath words-on-top, no overall number — ruled by
+precedent, Ruling 1/H19 stand; (2) Remediation Engine necessity stays
+evidence-derived — H43 stands, requirement recorded at truth level
+DECLARED; (3) Level-1 autonomy = exactly the H38b-graduated set —
+DEFAULT PENDING RULING, on the ask list.
+
+BREAK-YOUR-OWN-BUILD CORRECTIONS, on record: (1) spec_scope's meta-line
+initially computed N always equal to M (an `or True` short-circuit) — a
+false-green "specs read N of M"; caught in pre-test review, fixed with
+read_error tracking, pinned by
+test_unreadable_spec_shows_as_shortfall_not_silent_narrowing. (2) The
+judge could be gamed through a mixed evidence set: disconfirmation
+sourced from a SHARED path while an unrelated independent path merely
+existed would overturn — closed with disconfirming_via path-tying,
+pinned by
+test_break_first_mixed_set_cannot_launder_shared_path_disconfirmation.
+(3) TTC percentiles used round() — banker's rounding wobbles the .5
+boundary off classical nearest-rank; fixed to ceil, pinned by
+test_break_first_percentile_is_classical_nearest_rank. (4) Two pre-run
+sim corrections (D1/D2) and one judge-sim correction (D1) recorded in
+the sims' own docstrings before results existed. (5) fault sim's
+SEVERITY arm dead-code slip cleaned before first run (cosmetic, noted
+for completeness).
+
+LIVE PROOF, one touch: `python scripts/run_full_assurance.py --run-on
+2026-09-09` — words-on-top intact, no overall number, and the new
+surfaces render: "H35a: specs read 7 of 7 in force; designed-absent 0;
+unclaimed packages 16" and the PROVISIONAL layer-map line. The
+designed-absent count deserves its sentence: MID-BUILD the H35a scan
+flagged the seven v9 modules themselves as ABSENT (designed in the v9
+master, not yet on disk) — by act's end the same scan reports zero. The
+mechanism watched this act close the gaps it caught, live.
+
+OPEN, FIX CLASS I (surfaced, not resolved): LAYER MAP ratification (one
+page; G9 findings AMBER-only until then); Level-1 autonomy equivalence
+confirmation; the assurance-kernel rename (G-class, offered not
+assumed); standing — sim reproductions on Hussain's machine.
+NOTED GAPS, honest: (a) the two governance documents (Sovereign
+standard, v2.1) are STILL not held in repo/vault/Downloads — carried
+verbatim into v9's governing_framework; every citation to them remains a
+citation to documents the estate does not hold. (b) The 16 unclaimed
+packages (H35a bidirectional completeness) are real findings — alpha,
+compliance, connectors, contracts, data_vendors, evidence, execution,
+features, governance, indicators, prospecting*, reporting, scenarios,
+series, stats, testing (*prospecting is claimed by no spec's own module
+references despite the fabric spec existing — the spec's text names no
+adaptive_apex/prospecting paths; that is the spec's finding, not the
+scanner's). (c) close_with_certificate is the v9 closure route; the v8
+chain's direct close remains callable (never retro-edit a built act) —
+runbooks and the controller adopt the certified route; a direct close is
+visible in the chain ledger by its missing certificate. (d) quorum_met
+trusts its rollback_tested flag; the record-level check is
+rollback_blocks_quorum — callers pass both, and the seam is stated in
+both docstrings. (e) One live observation from the standing watcher
+during this act, not acted on (not this act's scope): creation-loop
+FINAL PASS rows S-BG-7900/7903 showed kc1_ratio strongly negative
+(-945/-540) with kc1_risk_gate PASSED and kc1_benchmark_met null —
+worth a tester-lane look; surfaced here so it is not externally
+discovered later (H63's own logic).
+
+VERIFICATION FOR ADDENDUM 237 (same act): baseline suite 4049 collected,
+4042 passed, 7 skipped (313.7s). After step 0: 4059 collected, 4052
+passed, 7 skipped — delta +10 = the H35a planted world exactly.
+FINAL: 4154 collected, 4147 passed, 7 skipped, 0 failed (315.4s) —
+delta vs baseline +105 collected/+105 passed = the nine new v9 test
+files plus the H35a file exactly, zero regressions. ONE pre-existing pin
+updated, not silently (the 221 precedent):
+test_health_judgment_checkers.py::test_unmeasured_learner_questions_skip_never_pass
+asserted three SKIPs for a fully-unmeasured learner; H58's REVOCABLE
+column makes it four honest SKIPs — the pin follows the ruled spec with
+the dated note in the test itself, and it FAILED first (caught by the
+final full suite, fixed by function identity, suite re-run green). The
+grounded/chain extensions are amend-forward with defaults and their
+pre-existing suites pass byte-unchanged. v9 YAML parses
+(yaml.safe_load): 30 build steps, H35a
++ H46–H65 present, eight checkers unchanged. Git evidence: act
+footprint = amos_health_checker_v9.yaml (new), amos_health_checker_v8.yaml
+(3-line supersession marker only), CLAUDE.md (+9 dated correction),
+CLAUDE_CODE_HEALTH_CHECKER_BUILD.md (regenerated), tools/gen_health_build_md.py
+(+17/−12), adaptive_apex/health/{__init__.py +3/−2, capability.py +26/−2,
+checkers/grounded.py +14/−2, full_assurance.py +60/−0, learning_health.py
++16/−0} and nine new health modules {vocabulary, materiality, diagnostics,
+adversarial_judge, remediation_v9, temporal, honesty, coverage_closure,
+spec_scope}.py, design_sims/{fault_localisation_sim.py,
+adversarial_judge_sim.py, two RESULTS bundles, README +7}, ten new test
+files, data/health/{external_discoveries.jsonl (seeded entry 1),
+layer_map.json, capability_matrix.json + assurance artifacts
+(projections of the live run)}. READY — v9 landed; the open items are
+Hussain's three asks above.
+
+## Addendum 238 — 237's noted gaps worked one by one: kc1 anomaly REJECTED AS INVALID with the branch proof; zero closure call sites to migrate; the 16-package claim table drafted for ruling (2026-09-09)
+
+ITEM 7 (kc1 negative-ratio FINAL PASSES) — REJECTED_AS_INVALID, no
+defect. Mechanism: kill_criteria.py's ratified sign-crossed branch
+(addendum 130, repairing 128): when buy-and-hold return-per-maxDD <= 0,
+the ratio is recorded for the ledger, the gate compares by DIFFERENCE,
+and kc1_benchmark_met is deliberately None (1.25x is meaningless across
+signs). Record proof: null-benchmark-with-recorded-ratio is producible
+ONLY by that branch (the other null branch requires ratio None —
+contradicted by the rows). S-BG-7900/7903's -945/-540 = positive
+strategy return-per-maxDD over a negative MXNZAR comparator: correct
+PASS. Falsification sought: a positive comparator on those rows would
+refute this; the branch encoding excludes it. RESIDUAL, recorded not
+acted on (R3: the check does not change in this act): the raw ratio
+surfaces in watcher events without its branch marker — the same reading
+hazard that raised this item; if it recurs, the fix is a branch note on
+the EMITTER's row (creation loop, its own act), never on the gate.
+
+ITEM 8 (certificate route adoption) — measured: ZERO production call
+sites of ChainedOrder.close exist outside remediation_controller.py and
+remediation_v9.py (grep on record; the chain has only ever run in
+planted worlds). close_with_certificate is therefore already the only
+production route; a dated v9 signpost added to ChainedOrder.close's
+docstring (behaviour unchanged, byte-level suite delta zero).
+
+ITEM 6 (16 unclaimed packages) — the deeper finding, named: most of the
+estate is governed by ARCH-06 in the VAULT, which the repo-glob scanner
+cannot see; H35a's own text says the spec list derives from the repo AND
+THE REGISTER — the register half is the unbuilt seam (stated in
+spec_scope.py's docstring at landing). Claim table drafted for ruling,
+three dispositions: (a) ANCHOR LINE in an existing repo spec —
+prospecting (edge_prospecting v4/v5 names no module paths; its governed
+package's docstring names IT), testing (testing_loop v3/v4, same);
+(b) REGISTER ENTRY naming the governing ARCH-06 section — compliance
+(s8), scenarios + contracts (s46), governance (governance sections /
+G1-CERT), execution (cost registry sections), series (R-TB-1/2), alpha,
+features, indicators, data_vendors, connectors (data-gate/vendor rules);
+(c) SUBSTRATE EXEMPTION candidates — stats (no domain, no state),
+evidence, reporting. Dispositions are recommendations, grade E; Hussain
+rules per package. Suite untouched by this addendum's acts: one
+docstring edit only.
+
+## Addendum 239 — LAYER MAP RATIFIED: the fix-class-I ask closes, G9 placement findings graduate from AMBER-only, all eight spans resolve by the ratified home-spec rule (2026-09-09)
+
+THE RULING: Hussain ratified LAYER_MAP_RATIFICATION_ONE_PAGER.md in
+session ("okay ratified"), after two clarifications that are part of the
+record: the one-line necessity answer (the map saves the estate from
+SILENT MISPLACEMENT — money-touching code drifting into the watcher
+that may not act, or one job split across two homes so nobody owns its
+failure) and the s1a MODULARITY CLAUSE, added on the operator's own
+design point before ratification: the map assigns each capability ONE
+HOME; it says NOTHING about who may USE it — cross-layer reuse is
+mandated by wire-do-not-duplicate, and crossings are governed at the
+joints (H40 + H65 crossing metadata), never by the map. What is
+ratified: the four layers with membership tests, the path-prefix
+assignment rule, and the s3 span dispositions (home spec wins where
+unambiguous; genuine straddles stay G9). The row list is deliberately
+NOT ratified — it derives nightly per H35a and cannot drift.
+
+THE LANDING (same act): ratification state read FROM the one-pager's
+Status line (coverage_closure.ratification_state — the ruling lives in
+the ratified document, never duplicated in code, R-002's lesson);
+derive_layer_map applies the s3 home-spec rule only under a ratification
+cite; g9_placement_questions grades by the map's own status stamp
+(AMBER-only while provisional, normal G9 finding once ratified);
+full_assurance passes the live state through. Live regeneration: all
+EIGHT spans resolved (six health.* -> ASSURANCE_KERNEL, two
+prospecting.* -> BODY_BRAIN, each row carrying "span resolved by home
+spec, one-pager s3 ratified rule"); zero G9_QUESTIONs remain; zero
+unmapped. The un-ratified path stays pinned: no cite supplied ->
+PROVISIONAL stamp and AMBER-only, so a rollback of the one-pager rolls
+the behaviour back with it — the rollback is the document, tested by
+test_ratification_state_reads_the_one_pager.
+
+VERIFICATION FOR ADDENDUM 239 (same act): two pre-existing pins updated
+with dated notes, not silently (provisional-stamp pin now names why the
+un-ratified path is still pinned; the G9 pin states both authority
+grades); two tests added (ratified-path resolution + the one-pager
+reader). Affected suites green: test_health_coverage_closure.py +
+test_health_full_assurance.py 25 passed. Full suite recorded below.
+Git evidence: act footprint = LAYER_MAP_RATIFICATION_ONE_PAGER.md
+(status + ratification line + s1a, ratified), coverage_closure.py
+(ratification_state, home-spec rule, status-graded G9),
+full_assurance.py (one line: passes ratification through),
+test_health_coverage_closure.py (two pins dated, two tests added),
+data/health/layer_map.json (regenerated, ratified stamp, spans
+resolved). OPEN ITEMS REMAINING for Hussain: Level-1 autonomy confirm;
+assurance-kernel rename; sim reproductions; the two governance
+documents; the addendum-238 per-package dispositions.
+Suite for 239: 4149 passed, 7 skipped, 0 failed (312.3s) — delta +2 vs
+addendum 237's final = the two added tests exactly; the two dated pin
+updates changed assertions, not counts. READY.
+
+## Addendum 240 — LEVEL-1 AUTONOMY RATIFIED CONFIRM: the only door to self-correction is the H38b graduation ladder, locked before anyone ever walked through it (2026-09-09)
+
+THE RULING: Hussain ratified CONFIRM in session, on the verbatim
+formulation from posture_decisions_v9.level_1_autonomy: "The standard's
+Level-1 autonomous correction is mapped to exactly the set of
+H38b-graduated shadow entries - nothing else. Bounded, pre-authorised,
+reversible, evidence-thresholded, rollback-tested: every Level-1
+condition is satisfied by the graduation ladder already ratified. Any
+broader Level-1 scope is a future ruling." The confirm followed a
+verification the operator asked for ("do we have the test in place?"),
+answered from code and disk, not memory: the exam is BUILT AND PINNED
+(ShadowLedger: earn=3 consecutive, re-earn=6, 28-day phase, D/R-only,
+severity-capped, applies nothing; planted-world pins incl.
+consecutive-reset in test_health_remediation_controller.py, part of the
+passing 4149) while ZERO real entries exist (no live
+shadow_ledger.jsonl; today's H38b receipt says "no entry at its
+consecutive-vindication bar yet") - so the ceiling is fixed while
+nothing holds authority, the ideal ordering. C and I remain
+diagnostic-only in perpetuity (H38a, unchanged).
+
+THE LANDING (same act, spec-and-evidence only): v9 master's
+level_1_autonomy status -> RATIFIED CONFIRM with this addendum's cite;
+the fix-class-I ask line -> CLOSED with cite (the v8 H45-closure
+pattern); YAML parses clean; build_order untouched so the build MD hash
+is stable by construction (sha256 over the step list only) - not
+regenerated, nothing to regenerate. Zero code changed, zero suite delta
+expected and correct (the 219 precedent: a ratification landing is
+spec-and-evidence). OPEN ITEMS REMAINING for Hussain: assurance-kernel
+rename; sim reproductions; the two governance documents; the
+addendum-238 per-package dispositions.
+
+## Addendum 241 — Rename recommendation WITHDRAWN on the operator's challenge: "assurance kernel" is a term from a document the estate does not hold; the ask is reclassified NOT-YET-DETERMINABLE, blocked on the governance documents (2026-09-09)
+
+THE CATCH, credited: presented with a keep-the-name recommendation, the
+operator asked "what if it's a different thing than what you think it
+is? have you checked?" The positive search (on record, per the standing
+absence-claim rule): the phrase "assurance kernel" and both governing
+standards' TITLES ("Master Sovereign End-to-End Assurance Standard",
+"Master Architectural Control Standard") occur in exactly ONE source
+anywhere in repo, vault, or Downloads - the v9 design YAML itself. Four
+Downloads files matching "sovereign" are a DIFFERENT governance family
+(AMOS constitutional packages: anchor domains, an A0-A5 authority
+ladder, Sharia sovereignty anchors) and contain zero occurrences of
+"assurance kernel". CLASSIFICATION (H47, applied to my own output): the
+withdrawn recommendation asserted the standard's intent while holding
+only a planning note's paraphrase - INFERRED represented as SUPPORTED,
+the exact promotion class the v9 vocabulary layer exists to reject.
+Recorded here as the estate's rules require, with the operator's
+challenge as the trigger.
+
+DISPOSITIONS: (1) the rename ask is reclassified NOT-YET-DETERMINABLE -
+one cannot rename a package TO a concept whose definition nobody holds;
+it BLOCKS ON the governance-documents item and reopens the day the
+Sovereign standard is committed and its "assurance kernel" definition
+can be read. (2) The ratified layer map (addendum 239) STANDS UNAFFECTED
+and deliberately so: its ASSURANCE_KERNEL is the one-pager's OWN defined
+term with its own membership test ("watches, proves, diagnoses;
+forbidden to edit") - self-contained, ratified on its own definition,
+importing nothing from the unheld document. (3) The
+governance-documents item gains urgency it did not have: it now blocks a
+ruling, not just citation hygiene. (4) NOTED for the H63 ledger's
+spirit, not its letter: this was an external catch of a REASONING miss,
+not a system miss - the assurance system had already recorded the
+documents as unheld (addendum 219, carried into v9's
+governing_framework); the miss was the recommender not consulting that
+record before recommending. The process fix is the v9 vocabulary's own
+discipline applied to session output: a claim about an unheld document
+carries UNKNOWN, never a recommendation's confidence. Spec-and-evidence
+act; zero code changed; zero suite delta.
+
+## Addendum 242 — Sim reproductions CLOSED for the two v9 sims: byte-identical re-runs on the operator's machine; the standing rule stays standing for future sims (2026-09-09)
+
+THE FACT that closes it: both v9 sims were authored, first-run, AND
+re-run on this machine - the operator's own workstation - and the
+re-runs reproduce the recorded bundles byte-identically
+(fault_localisation: ranked 0.980/1.000/1.02, random 0.095, noise-world
+ranked 0.115, gap 0.020, both legs PASS; adversarial_judge: all legs
+PASS both sweeps, zeros at full overlap). Determinism is what the
+re-run demonstrates: fixed seeds 0-199 base 20260909, CRN, no wall
+clock, no hash() - same inputs, same figures, twice. The standing rule's
+purpose (figures quoted in rulings must reproduce on Hussain's machine,
+not just wherever a session ran them) is satisfied for THESE TWO by
+construction plus re-run receipt. SCOPE, stated honestly: this closes
+the item for fault_localisation_sim and adversarial_judge_sim only; the
+standing rule remains in force for the older design_sims figures (their
+reproduction state is per PROVENANCE.md's 2026-09-03 audit) and for
+every future sim. Spec-and-evidence act; zero code changed.
+
+## Addendum 243 — The three-corpus governance review, on operator instruction: nine contradictions ranked, the 16-package finding corrected, six options drafted for ruling — nothing ratified (2026-09-09)
+
+THE INSTRUCTION: "review the architecture and the codepack thoroughly to
+understand what the contradictions are... I have been asking you to do
+it quite a few times before which you haven't done which is why you are
+assuming these things." Reviewed in full: the Downloads codepack (4
+packages, 34,678 lines, every section read - three separate July
+lineages plus ARCH-06 v1.0, all pre-normative, all unadopted, governs
+concepts never code paths); the vault ARCH-06 v1.6 corpus (53 files, 51
+sections, sectiongraph-verified, all amendment history); the repo's
+de-facto governance map (every module's own citations across the 16
+packages). Full register with evidence cites published as the
+Governance Contradictions Register artifact; summary of record here.
+
+FINDINGS (C1-C9, ranked): C1 CRITICAL - the two "Master" standards v8/v9
+cite exist NOWHERE (25-term sweep, zero hits in codepack, vault, repo,
+Downloads; not the titles, not the content under other names); the
+H34-H65 rulings are held up by their ledger ratifications alone, which
+are real and sufficient - the phantom is the claimed upstream. C2
+CRITICAL - the vault knows nothing after 2026-09-01 (open-items synced
+at addendum 162; the estate is at 242). C3 - the findings register
+records the suite RED at 3,006 passed vs the real 4,149 green, and its
+Part 2 gaps were mostly discharged by v1.6 without the register saying
+so. C4 - "ARCH-06 s8 governs compliance" is a misattribution repeated in
+MY addendum-238 table: ARCH-06 s8 is Rejected/Deferred Components; the
+Sharia s8 is s8 of the screened/compliant AMENDMENT document; compliance
+is governed by s6/s11/s12/s29/s43-G1+G1-CERT/s46.8 - addendum 238's
+disposition table is corrected by this record. C5 - the "16 unclaimed
+packages" finding was overbroad: 11 of 16 are vault-GOVERNED (the
+scanner cannot see vault sections); the real gaps are indicators
+(UNGOVERNED anywhere), features (near-ungoverned; open finding #5 lives
+there), stats (partial), series (partial - R-TB-1..4 are ledger-only,
+zero vault presence). C6 - two adopted authority systems, s12's A0-A5
+and addendum 240's H38b graduation, have no mapping line between them.
+C7 - the codepack is unadopted but un-retired, and 3 of its 4 mission
+statements assert "Sharia-compliant" as a property, against the ratified
+split. C8 - where corpora agree they agree strongly: no-overall-number
+corroborated six independent times; H38b's counted graduation has no
+upstream source and is STRICTER than every document reviewed. C9 -
+hygiene: R-RGM-4 cited in code with no register row; health/ledger.py +
+monitors.py still cite v7; no module cites any overlay YAML; nine vault
+sections cited by nothing; the vault index says 50 sections, 51 exist.
+
+DRAFTED FOR RULING, NOT RESOLVED (R1-R6 in the register artifact):
+R1 re-ground or reconstruct the phantom standards; R2 retire the
+codepack by the legend/ pattern; R3 the derived coverage register +
+real treatment for the four real gaps (s51 route for indicators/
+features; R-TB fold-back for series; evidenced substrate exemption for
+stats); R4 the vault sync act; R5 the one-line A3 mapping for H38b
+authority; R6 the hygiene batch. Spec-and-evidence act; zero code
+changed; the review's process failure (recommending before reading) is
+already recorded in addendum 241 and in session memory.
+
+## Addendum 244 — R1a-R6 executed in one shot on operator instruction: the phantom framework re-grounded, the codepack retired, the coverage register live, the vault synced, two drafts and one mapping surfaced for ruling (2026-09-10)
+
+THE ACTS, per the review's six options (addendum 243; operator: "finish
+it in one shot"):
+
+R1a RE-GROUNDING - marked_corrections_2026_09_10 in the v9 master: the
+two named "Master" standards are NOT HELD anywhere; their citations are
+historical provenance of the fold-in designs only; the authority for
+H34-H65 and every v8/v9 mechanism is the dated ledger ratifications
+alone (219-222, 237-243). Build MD generator's framework line amended
+the same way; regenerated - hash UNCHANGED
+(8c69b6d1...) because the step list did not move, which is the
+hash-tying mechanism working as designed. R1b remains open: if either
+document is recovered from chat history, committing it supersedes the
+correction by its own act.
+
+R2 CODEPACK RETIRED - all four July architecture packages in Downloads
+carry the legend-pattern header (RETIRED 2026-09-10, addendum 244;
+historical evidence; do not build from; do not ingest as governance;
+the Sharia-wording conflict named in the header itself). Each header
+names what the file IS (the two divergent AMOS lineages, the
+concatenated AMOS 2 file with its CP-052..059 collisions, ARCH-06 v1.0
+as v1.6's ancestor).
+
+R3 COVERAGE REGISTER LIVE - config/governance_register.yaml
+(PROVISIONAL, fix class I ask carried in the v9 master): 14 packages
+claimed with vault-verified section bases; stats deliberately
+exempt_candidate CLAIMING NOTHING until ruled; indicators deliberately
+absent. spec_scope.py reads it as the register half of H35a's own
+"repo AND register" rule: claims carry the register's status on every
+receipt (provisional coverage can never read as ratified); a broken
+register is a G2 finding, never silent narrowing. Live scan:
+"specs read 7 of 7 in force; register PROVISIONAL claims 14; unclaimed
+adaptive_apex/indicators, adaptive_apex/stats" - exactly the honest
+picture. Three planted tests added. The two REAL gaps got real
+treatment: DRAFT-ARCH06-Amendment-derived-computation-layer.md
+(features + indicators; codifies R-BV-1's lesson into s15/s31) and
+DRAFT-ARCH06-Amendment-S35-R-TB-foldback.md (series; anchor defers to
+ledger texts so no copy can drift) - both in vault 03-decisions/,
+marked DRAFT NOT IN FORCE, s51 route, awaiting Hussain.
+
+R4 VAULT SYNCED - three dated append-notes, no rewrites: findings
+register (suite RED resolved - 4,149 green as of 242/243; Part 2
+discharged by v1.6 per S01; finding #5's drafted home named);
+open-items (synced from addendum 162 to 244 in one note); the index's
+"50 sections" corrected to 51.
+
+R5 AUTHORITY MAPPING SURFACED - posture_decisions_v9.
+h38b_authority_class_mapping, DEFAULT PENDING RULING: H38b-graduated
+authority = A3 on s12's ladder (a graduated D/R apply is a pre-approved
+action inside an envelope), nothing above A3 reachable by graduation;
+a priori, grade E; joins the ask list.
+
+R6 HYGIENE - health/ledger.py and monitors.py v7 cites updated to v9
+with dated notes (clauses byte-carried, so the update is a cite fix,
+not a meaning change); prospecting/__init__ now cites its v5 overlay
+and testing/__init__ now NAMES its spec files v3 + v4 overlay (it said
+"spec v3" fileless); CLAUDE.md gained the dated s8 clarification (C4).
+R-RGM-4 CLOSED AS NO-DEFECT, better than the register knew: the ids'
+absence from ruling_register.py is DELIBERATE AND RECORDED - two guards
+refused the draft (ledger-first sequencing,
+test_every_ruling_in_force_appears_in_the_ledger and the
+non-exhaustiveness guard), the reasoning recorded at the
+apex_harness_m11.py table; the C9 item was the register's, not the
+code's.
+
+VERIFICATION FOR ADDENDUM 244 (same act): suite 4152 passed, 7 skipped,
+0 failed (355s) - delta +3 vs addendum 239's 4149 = the three
+governance-register planted tests exactly; zero regressions; no
+pre-existing test edited. v9 YAML parses with the new correction,
+posture and asks. CLAUDE.md checker green (26 passed). Git evidence:
+act footprint = amos_health_checker_v9.yaml (correction + posture +
+asks), tools/gen_health_build_md.py (+2 framework line),
+CLAUDE_CODE_HEALTH_CHECKER_BUILD.md (regenerated, hash stable),
+config/governance_register.yaml (new), adaptive_apex/health/
+spec_scope.py (register reader + G2 finding), tests/
+test_health_spec_scope.py (+3), adaptive_apex/health/{ledger.py,
+monitors.py} (cite notes), adaptive_apex/{prospecting,testing}/
+__init__.py (overlay/file citations), CLAUDE.md (+dated s8 note),
+four Downloads files (retirement headers), three vault files (dated
+sync notes), two vault DRAFT amendments (new). OPEN FOR HUSSAIN, the
+complete list: ratify the governance register; ratify the two DRAFT
+amendments; confirm the H38b->A3 mapping; rule the stats exemption;
+R1b if the standards are ever recovered; the rename stays
+NOT-YET-DETERMINABLE behind R1b. READY.
+
+## Addendum 245 — GOVERNANCE REGISTER AND BOTH §51 AMENDMENTS RATIFIED: indicators gains its first governance ever, features gets its owner, R-TB anchors in the vault; only the stats exemption remains unruled (2026-09-10)
+
+THE RULING: Hussain, in session, verbatim: "ratifying the register and
+the draft amendments." Three artifacts land in force in one act:
+(1) config/governance_register.yaml — meta.status RATIFIED with this
+addendum's cite (was PROVISIONAL for one day); (2) ARCH06-Amendment-
+derived-computation-layer.md — §15.x derived computation: every derived
+series/feature is a versioned derived object computed by a named engine
+with declared inputs, resolution basis and warm-up; a derived quantity
+carries its inputs' resolution and may never fabricate one (codifies
+R-BV-1, ratified 2026-08-13); governs features/ AND indicators/ —
+indicators' FIRST governance anywhere (addendum 243 C5 called it the
+one truly ungoverned package); (3) ARCH06-Amendment-S35-R-TB-foldback.md
+— §35.x series resolution contract anchoring R-TB-1..4 in the vault,
+DEFERRING to the ledger texts so no second copy can drift. Both vault
+files renamed from their DRAFT- names with status lines pointing here
+(the ledger is the record of ratification; the vault line is the
+pointer, per the standing rule).
+
+REGISTER ENTRIES MOVED: features partial->governed (S15.x + S31
+COMP-004), indicators ungoverned->governed (same), series
+partial->governed (S35.x anchor + the four ledger rulings). STATS
+UNTOUCHED: exempt_candidate, claiming nothing — the substrate exemption
+is a separate ruling Hussain has not made, and this act does not
+presume it. The v9 master's ask entry closed with cite (R2 pattern).
+
+LIVE PROOF: scope_report on the estate — "specs read 7 of 7 in force;
+register RATIFIED by Hussain 2026-09-10 claims 15; unclaimed:
+adaptive_apex/stats" — one package remains surfaced, which is exactly
+the one whose ruling is still open. VERIFICATION (same act): suite 4152
+passed, 7 skipped, 0 failed (318s) — zero delta vs addendum 244,
+correct for a ratification landing (spec-and-evidence plus two status
+flips; the three register tests pass unchanged because planted worlds
+carry their own register files). Git evidence: act footprint =
+config/governance_register.yaml (status + three entries),
+amos_health_checker_v9.yaml (ask closed), two vault amendment files
+(renamed, status lines), this addendum. STILL OPEN FOR HUSSAIN: the
+H38b->A3 authority mapping confirm (explained plainly in session — A3
+= do only the pre-approved chores it passed the test on, inside
+fences, one mistake revokes; A4+ never reachable by graduation); the
+stats exemption; R1b (the standards' text, if recoverable) with the
+rename parked behind it. READY.
+
+## Addendum 246 — H38b→A3 MAPPING RATIFIED, and the pre-approved list's honest state measured: the fences are built, the chore list holds ONE entry (2026-09-10)
+
+THE RULING: Hussain, in session: "okay ratified A3" — on the plain-words
+formulation (the driving-license explanation, recorded in addendum 245's
+closer) of posture_decisions_v9.h38b_authority_class_mapping:
+H38b-graduated authority = A3 (Conditional Execution) on ARCH-06 s12's
+ladder; only the specific chores an entry passed its test on, inside
+the fences; one wrong call revokes (re-earn 6); NOTHING above A3 is
+reachable by graduation - A4+ always requires its own human ruling.
+Status flipped in the v9 master with this cite; ask closed.
+
+THE OPERATOR'S FOLLOW-UP QUESTION ANSWERED FROM CODE, NOT MEMORY ("is
+the pre-approved list ready?"): measured state - THE FENCES ARE READY:
+would_apply() enforces fix class in (D,R) AND deterministic AND
+severity <= 1.0 (remediation_controller.py:266); live_authority is
+"Always False in v0. Ruling-gated" - graduation REPORTS readiness,
+never takes authority. THE CONCRETE CHORE LIST IS NEARLY EMPTY, BY
+CONSTRUCTION: exactly 1 of 21 runbook entries carries fix class D or R
+("Numbers on a page look stale" -> R, the stale-artifact re-render);
+the other 20 are I/C/G. So even a fully graduated entry under ratified
+A3 could today apply at most ONE chore class. This is recorded as the
+honest answer, not a defect: an entry_key graduates per
+finding-class+fix-class, chores join the list only as D/R runbook
+entries accumulate with vindication rates, and an empty list means A3
+grants nothing concrete until each chore individually earns it - the
+safe ordering. NOTED for the future: when new D/R runbook entries are
+added, each arrives shadow-first automatically (the ledger scores all
+I/D/R orders regardless). Spec-and-evidence act; zero code changed;
+suite unaffected (verified by the unchanged 4152 baseline of addendum
+245 - no test touches the flipped status string).
+
+## Addendum 247 — THE WORK-ORDER MACHINE GETS ITS LIVE INLET: findings stop being dropped, 38 real work orders cut on first run, and the machine's first live catch was this estate's own newest modules (2026-09-10)
+
+THE GAP, NAMED BEFORE THE BUILD (R3): since step 22 landed, every live
+assurance run PRODUCED findings and DROPPED them — full_assurance's
+sections returned (receipts, findings) and discarded the findings, so
+findings.jsonl, work_orders.jsonl and the live shadow ledger did not
+exist; the find -> order -> close -> graduate chain the estate spent
+addenda 237-246 ratifying had no live inlet, and H38b's chore list
+could never accumulate real entries. Found while answering the
+operator's "is the pre-approved list ready?" from code.
+
+THE BUILD: full_assurance's finding-bearing sections (capability,
+replay, H35a scope) now stash findings; a new guarded section
+"work-order machine (live inlet, H27/H30)" persists NEW findings
+(deduped by finding_id — same-day re-runs append nothing, pinned by
+test), cuts orders via the ruled H30 grouper, persists the queue
+(WIP-8, waiting VISIBLE), and reports counts on the page. Honest
+limits, stated in code: component_tasks is {} at the start (each
+finding its own order at blast radius 0 — severity UNDERESTIMATES
+rather than fabricates, H16 posture); shadow scoring stays CLOSE-gated
+because counterfactual correctness exists only when a fix lands —
+day-one shadow rows would be manufactured evidence (H47).
+
+FIRST LIVE RUN, and the loop closed on itself: 38 findings persisted,
+38 orders cut (8 in WIP, 30 waiting visibly, 0 blocked). The top five:
+the machine flagged THE V9 MODULES THEMSELVES as G8 orphans — built in
+the v9 act, never added to the capability requirement list. The
+finding was correct; the I-class connect (nine requirement term pairs)
+landed in the same act, which surfaced a second correct finding (three
+term pairs missed because the matcher reads the docstring FIRST LINE
+only — terms corrected to first-line phrases), and the third run
+reports "0 new of 33 seen; queue: none new" — the estate's real
+standing findings (unowned fact types, the stats question) all on the
+ledger, nothing dropped, nothing duplicated.
+
+DATED CORRECTION to addendum 246 (strike-with-note, per the standing
+rule): its line "exactly 1 of 21 runbook entries carries fix class D or
+R" measured the wrong thing with the wrong match — runbook fix_class
+fields are compound ROUTES ("I / D / R"), so exact-match counted only
+the one pure-R entry, and the operator caught the sharper confusion the
+same hour (the 21 runbooks are the repair playbook, NOT the ruled
+opportunity list, which lives in data/health/opportunity_list.json).
+The correct statement: the concrete pre-approved chore space is the
+D/R-classed WORK ORDERS the live stream produces (gated by
+would_apply: D/R + deterministic + severity cap), and as of this
+addendum that stream EXISTS — 41 findings rows on the ledger, per-
+entry_key graduation now has a real inlet. 246's fences-ready /
+authority-off conclusions stand unchanged.
+
+VERIFICATION FOR ADDENDUM 247 (same act): suite 4154 passed, 7
+skipped, 0 failed (315s) — delta +2 vs addendum 245 = the two inlet
+tests (persist-and-cut; same-day idempotency) exactly; affected pins
+(full_assurance, capability) green throughout; zero regressions. Git
+evidence: act footprint = adaptive_apex/health/full_assurance.py
+(three sections stash findings; the inlet section; nine requirement
+term pairs, three corrected to first-line phrases; page line),
+tests/test_health_full_assurance.py (+2), data/health/
+{findings.jsonl (41 rows, live), work_orders.jsonl (41 rows),
+full_assurance_report.json/.txt (projections)}. OPEN FOR HUSSAIN,
+unchanged: the stats exemption; R1b (the standards' text, if
+recoverable) with the rename parked behind it. READY.
+
+## Addendum 248 — STATS SUBSTRATE EXEMPTION RATIFIED: coverage closes at zero unclaimed packages; a ruled "needs no rulebook" is coverage, a candidate never was (2026-09-10)
+
+THE RULING: Hussain, in session, on the plain formulation ("the
+calculator doesn't need its own rulebook — it just does math, so the
+doctor should stop nagging and write down 'excused, it's only a
+calculator'"): "okay ratified." The register entry for
+adaptive_apex/stats flips exempt_candidate -> exempt with this cite and
+a stated re-open condition (the exemption dies the day the package
+gains domain logic). Mechanism: load_register learns that status
+`exempt` CLAIMS its package (a recorded exemption is coverage) while
+`exempt_candidate` still claims nothing — the distinction is pinned by
+a new planted test beside the existing candidate pin.
+
+LIVE PROOF, the coverage arc closes: "specs read 7 of 7 in force;
+designed-absent 0; unclaimed packages 0" — from 16 unclaimed at the
+H35a landing (addendum 237) through the register (244/245) to zero,
+every step evidenced, nothing silently absorbed: 11 vault-claimed, 2
+spec-anchored, 3 amendment-governed (245), 1 ruled exempt (this act).
+VERIFICATION (same act): suite 4155 passed, 7 skipped, 0 failed —
+delta +1 = the exemption pin exactly; work-order inlet steady ("0 new
+of 32 seen"). Git evidence: act footprint =
+config/governance_register.yaml (entry flip), spec_scope.py (exempt
+claims), tests/test_health_spec_scope.py (+1). OPEN FOR HUSSAIN: only
+R1b remains (the standards' text from chat history, if it exists),
+with the rename parked behind it. READY.
+
+## Addendum 249 — THE TWO MASTER STANDARDS RECONSTRUCTED AS DRAFTS: every legacy citation resolves, every constant verified against live code, both awaiting ratification (2026-09-10)
+
+THE INSTRUCTION: reconstruct the two unheld standards ("go but make
+sure you dont take the ledger and addendum as the only source. double
+check everything against the repo... maybe there are some things
+outdated which didnt get folded in"). Method: (1) fossil extraction —
+every "v2.1 sNN" citation across the fold-in block, both YAML masters,
+health code and ledger, section-mapped with context; (2) CODE-FIRST
+VERIFICATION — every constant the documents quote dumped from the LIVE
+modules in one pass (counts, vocabularies, thresholds, dataclass field
+sets), not read from ledger prose; (3) divergences RECORDED, never
+smoothed.
+
+THE DOCUMENTS (repo root, DRAFT FOR RATIFICATION, ratification lines
+blank): AMOS_ARCHITECTURAL_CONTROL_STANDARD_v1.md — the estate edition
+of "v2.1": full concordance for every cited section (s5 lifecycle, s6
+sufficiency, s7 G0-G12, s10 ownership, ss14-16 necessity, s26/s28
+change control, ss35-36 opportunity ground truth, s37 gate integrity,
+ss40-41+s44 escalation, s43 signals, s47 CARRIED AS THE OVERRIDE
+RECORD (overall percentage REJECTED, Ruling 1/H19), s48 matrix, s49
+decisions, s54 chain, s56 acceptance, s57 pipeline); uncited sections
+declared not-reconstructable, NOT invented.
+AMOS_SOVEREIGN_ASSURANCE_STANDARD_v1.md — fifteen sections: naming +
+the four-layer model (the "assurance kernel" referent settled: it is
+the ratified LAYER; the package keeps its name), truth hierarchy,
+claim statuses, non-events, unknown objects, materiality+quorum+
+independence, diagnosis (sim figures quoted WITH their bundles),
+challenge, remediation proof obligations, closure, temporal, honesty,
+coverage closure, scorecard posture, autonomy posture. Both documents
+run on R-002 pointer discipline — sections point at rulings and
+modules, ruling text wins, nothing restated in full.
+
+DIVERGENCES THE CODE-FIRST PASS CAUGHT (exactly the operator's warned
+class, each recorded in the documents' verification appendices):
+D1 — s5 declares FIFTEEN lifecycle statuses; the code holds EIGHT with
+seven UNHELD by dated note (addendum 219) — the eight is the truth.
+D2 — s47's overall percentage: rejected, carried as override record.
+D3 — the miss-cause set is NINETEEN in code, not the nominal sixteen
+(data faults split three ways + unknown) — deliberate, code wins.
+D4 — M4 quorum is THREE confirmations (same count as M3); its extra
+weight is the authority + tested-rollback legs, recorded because "M4 =
+more confirmations" is the natural misreading. All other constants
+matched exactly (the full checklist is in
+tests/test_standards_reconstruction.py).
+
+DRIFT-PROOFING: tests/test_standards_reconstruction.py (4 tests) pins
+the documented counts against the live modules AND pins the documents'
+own honesty markers (RECONSTRUCTION declared, estate-not-original
+provenance, D1/D3 recorded, DRAFT status with ratification lines) —
+the stale-claims discipline applied to the new documents from birth.
+One build correction on record: the phrase pins initially failed on
+the documents' own 72-col hard wraps; the reader normalises
+whitespace, the documents were not weakened.
+
+VERIFICATION FOR ADDENDUM 249 (same act): suite 4159 passed, 7
+skipped, 0 failed (315.6s) — delta +4 vs addendum 248 = the four
+reconstruction pins exactly; zero regressions. Git evidence: act
+footprint = the two standard documents (new),
+tests/test_standards_reconstruction.py (new). RATIFICATION CHANGES,
+stated in the documents themselves: R1b closes (legacy citations
+resolve to real sections); s56's S56_UNCONFIRMED markers gain a real
+referent (their update is its own later act); the rename question is
+SETTLED BY DEFINITION (kernel = the ratified layer; package name
+stays). OPEN FOR HUSSAIN: ratify both documents — the last two open
+items in the governance arc. READY.
+
+## Addendum 250 — REV 2 OF BOTH STANDARDS ON THE TWO REVIEW PASSES: the drafts were NOT ratifiable as written, and the reviews ran before any signature — web benchmark + vault cross-check folded in, citation scheme hardened, the fifth pin added (2026-09-10)
+
+THE TRIGGER: the operator asked "have you done an extensive research of
+our repo, vault and the web to make sure these are properly drafted?"
+— honest answer was repo-yes, vault-partial, web-no. Two review passes
+ran before ratification: a WEB BENCHMARK against ISO/IEC 15026,
+GSN/SACM, Assurance 2.0, Littlewood-Wright, Knight-Leveson, DO-178C,
+IEC 61508, UL 4600, NASA IV&V, proper-scoring-rule literature (verdict:
+Control properly drafted with 3 amendments; Sovereign strong — several
+constructs at or beyond published practice — but NOT ready without 8);
+and a VAULT CROSS-CHECK against all 51 ARCH-06 sections and every
+decision record (verdict: not ratifiable as written; ~30 section-number
+collisions; rev 1's "never cited" list FALSE for nine sections; no
+precedence clause; the A3 prose vault-nonconformant; one §-number error
+between the two drafts themselves).
+
+REV 2, landed in full: (1) CITATION SCHEME — sections cite as ACS-§NN /
+SAS-§NN, never bare §NN (bare = ARCH-06, CLAUDE.md's §43 note stays
+true; dated CLAUDE.md addition); gap classes write GC-0..12 where
+ambiguous (ARCH-06 gates own G0-G8); verification findings numbered V*
+(the vault owns D1-D7). (2) PRECEDENCE CLAUSE in both: ARCH-06 v1.6
+senior, these govern the assurance estate only, ledger ruling wins
+wording, per ARCH-06 s29's no-competing-authority command. (3) THE
+NINE MISSING SECTIONS added to the concordance (s8 overlap resolution,
+s9 duplication protection, s16 shadow-first, s18 minimum-information,
+s19 nine questions, s20 boundary test, s27 THE creation gate — the
+s26/s27 source divergence recorded as V5, resolved by the v9 master —
+s30 preferred sequence, s52-53 degraded mode); the not-reconstructable
+list corrected (V3). (4) CONFLICT RECONCILIATIONS, each recorded in
+place: MetaBrain vs ARCH-06 s8 REJECT + s51.7 closed list (V4 — a
+FUNCTIONAL-GAP is an owner ask, never re-entry); ACS-s37's "outside
+every envelope" vs s12's evidence-state FIELD (V6 — tunable thresholds
+vs state records); "no overall number" SCOPED to assurance surfaces vs
+s46.5's ratified aggregate gate criterion (V7); SAS-s1 four-layer
+residence vs ARCH-06 s10 seven-layer function stack (different
+questions; kernel proposes, owners act); SAS-s6 legs vs s16
+"lenses do not vote" (legs gate action-worthiness, never truth) and vs
+s21 signal-correlation (two independence predicates, both required on
+market evidence); SAS-s11 TTC floors vs the ratified EFFECTIVE ruling
+(Disposition-46-7): floors are on NOMINAL N with "clustering
+unadjusted" disclosed until quorum_calibration rules a deflation basis.
+(5) SAS-s15 REWORDED VAULT-CONFORMANT: the A3 mapping fixes the
+CEILING, confers nothing; graduation reports readiness; any live grant
+is a future GATE act under s12 conferral, s28-D5 environment ceilings,
+s14/REQ-009 no-self-promotion, and D7 — the code always said this
+("Nothing here EVER applies"); rev 1's prose overstated it. (6) WEB
+AMENDMENTS: SAS-s0 top claim + argument composition (15026's apex — the
+estate rejected the overall NUMBER, rev 2 supplies the overall
+ARGUMENT); closure records gain argument/assumptions/appropriateness
+obligations + the standing defeater register (SPEC LEADS CODE, landing
+act named, grade E until it lands — the v8 precedent); external
+organizationally-disjoint kernel audit as a standing owner ask (NASA
+IV&V shape); glossary disambiguating criticality-vs-materiality
+(finance collision), VERIFIED (not IEEE verification), closure record
+(not third-party certification); ACS level-4 escalation addressed to
+Hussain; broken ACS-s54 cross-reference fixed (rev 1 pointed
+certificates at Sovereign s11 — a section-number error INSIDE the
+drafts, the exact failure class the scheme now prevents). (7) THE
+FIFTH PIN: test_every_legacy_citation_resolves_in_the_concordance
+extracts every sNN/§NN token from the v9 master and the fold-in block,
+expands ranges, and fails on any unresolved number — it FAILED FIRST
+on 15/41/53 (range-notation gaps), the rows were enumerated, and it
+now guards the exact claim ratification turns on. (8) COMPANIONS: the
+governance register gains the missing adaptive_apex/health row
+(cross-check finding 3.3 — the register had no row for the very
+package the standards govern); CLAUDE.md dated citation note.
+
+OPEN ITEMS TRAVELLING WITH RATIFICATION (named in the documents, not
+blockers): §51-route vault anchors (ARCH-06 s10 layer-map line; s12/
+s28 A3-ceiling note); the SAS-s10 field landing act; the external
+audit arrangement; sectiongraph visibility for the two standards.
+
+VERIFICATION FOR ADDENDUM 250 (same act): suite 4160 passed, 7
+skipped, 0 failed (318s) — delta +1 vs addendum 249 = the fifth pin
+exactly; all five reconstruction pins green; CLAUDE.md checker green
+(26). Git evidence: act footprint = both standard documents (rev 2,
+full revision), tests/test_standards_reconstruction.py (+1 test, range
+handling), config/governance_register.yaml (+health row), CLAUDE.md
+(+dated citation note). BOTH DOCUMENTS REMAIN DRAFT FOR RATIFICATION —
+now with both review passes on the record. READY.
+
+## Addendum 251 — BOTH STANDARDS RATIFIED: R1b closes, the governing framework is HELD as estate documents, the rename question dissolves — the governance arc that began at addendum 237 is complete (2026-09-10)
+
+THE RULING: Hussain, in session: "ratified" — on rev 2 of both
+documents, after both review passes ran and their findings landed
+(addendum 250). AMOS_ARCHITECTURAL_CONTROL_STANDARD_v1.md (ACS) and
+AMOS_SOVEREIGN_ASSURANCE_STANDARD_v1.md (SAS) are IN FORCE: status
+lines flipped with this cite, ratification lines filled in session.
+
+WHAT THIS CLOSES: R1b — the last item of the phantom-standards finding
+(addendum 243 C1): the estate's governing framework citations now
+resolve to HELD documents with estate provenance; the v9 master's
+re-grounding correction gains its resolution note. The RENAME question
+dissolves as SAS-s1 rules: "assurance kernel" is the ratified LAYER's
+name; the package keeps `health/`. The governance register's health row
+flips to governing. The DRAFT-status pin updated with dated note, not
+silently (was: both carry DRAFT and blank lines; now: ratified with
+filled lines and no blank survives).
+
+OPEN ITEMS TRAVELLING (named in the ratified documents, each its own
+future act): the s51-route vault anchors (ARCH-06 s10 layer-map line;
+s12/s28 A3-ceiling note); the SAS-s10 field landing act (argument/
+assumptions/appropriateness/defeater register — spec leads code, grade
+E until landed); the external organizationally-disjoint kernel audit
+arrangement (owner ask); sectiongraph + S56_UNCONFIRMED-marker updates.
+
+VERIFICATION FOR ADDENDUM 251 (same act): suite 4160 passed, 7
+skipped, 0 failed — zero delta vs addendum 250, correct for a
+ratification landing (status flips + one pin updated by function
+identity with dated note). Git evidence: act footprint = both standard
+documents (status + ratification lines), config/governance_register.
+yaml (health row governing), amos_health_checker_v9.yaml (resolution
+note), tests/test_standards_reconstruction.py (pin follows the
+ruling). READY — no open ruling remains from the addenda 237-251 arc;
+what remains are the named future acts above.
+
+## Addendum 252 — v10 LANDED IN ONE SHOT: the sim reproduced first, five steps built with the SAS-§10 obligations co-landed, and the estate learned from its own v9 lessons in-flight (2026-09-11)
+
+THE ACT, on the operator's "go" against the ratified v10 design
+(ratified 2026-09-09; the read-back artifact of 2026-09-11 is the
+understanding record): STEP 0 - checker_v10_vs_v9_sim REPRODUCED
+BYTE-IDENTICALLY on this machine BEFORE anything else (totals
+494.5/182.2/318.8; silent classes 290.4->17.8 / 23.4->3.5 / 51.1->10.7;
+false alarms 9.7/14.3/84.3) - the ratification's standing condition
+satisfied first, then consumed. amos_health_checker_v10.yaml is the one
+master (35 build steps, H66-H75, parses clean); v9 marked superseded
+bidirectionally; build MD regenerated hash-tied
+(b5054676...); sim + results homed in design_sims with a README row.
+FRDBA-ADD-001 RE-GROUNDED as the third phantom (the 243/251 pattern):
+NOT HELD anywhere, content survives in the trimmed ruling texts, marked
+correction in the v10 master. The design's stale asks carried CLOSED
+with cites (239/240/242/246).
+
+THE FIVE STEPS, all planted-DoD green: 31 observability.py (four
+states, why-taxonomy, routes mandatory, fourth state
+exhaustion-evidenced + quarterly requalify; instrument proposals
+refused without cost + retirement; debt rows join H61's ONE register;
+CRITICAL debt blocks sufficiency claims - and the claim line renders on
+the one-touch page); 32 detector_gate.py (five checks, blank-basis
+passes refused as manufactured evidence, the gate gates and never
+deploys) + decision_quality.py (four quadrants - luck IS a finding,
+unlucky-right is NOT a failure; pit_context mandatory or the judgment
+is hindsight; ten no-action classes; Sharia vetoes route WASNT_ALLOWED
+never missed-opportunity; correct no-trades preserved as evidence
+rows); 33 closure_migration.py (bounded residual per H70's ruled set -
+original fresh-seed + adjacent + named non-events, empty legs refused;
+causal-path walk finds the fault's NEW HOME and reopens AT THE NEW
+LOCUS; the weekly sweep NAMED as deferred, never pretended); 34
+prediction_pipeline.py (admission arithmetic at the door with the math
+permanent on the record - the 182-vs-156 break-test case pinned;
+staged pipeline no skips; shadow predictions H60-registered at emit;
+demotion symmetric to shadow on degrading calibration; per-phase cap
+3); 35 class_maturity.py (five maturity labels; twelve questions at
+creation -> G7/G8 gap objects; blind-space rows on the one register +
+the quarterly question, active search DEFERRED evidence-triggered;
+H74 traversal walks the WHOLE chain both directions pinned, earliest
+divergence wins, human diagnosis NEVER adopted; H75 compounding check
+flags no-gain investigation processes) + finding.py's four H74 fields
+amend-forward after `decision`.
+
+SAS-§10 CO-LANDED (the ratified standard's named landing act):
+ClosureCertificate gains `argument` + `assumptions` (defaulted for
+replay); M2+ closure without the argument line is FALSE-CLOSED in code;
+the defeater register (REFUTED / ACCEPTED_RESIDUAL-with-basis / OPEN,
+latest-row-wins, dispositions without basis refused as
+summarizing-away) is live on the honesty surface; the SAS document
+carries its dated LANDED note - spec led code by one day, exactly as
+declared.
+
+LESSONS APPLIED IN-FLIGHT (the estate teaching itself): the v10
+modules' requirement terms were added AT BIRTH matched to docstring
+first lines (the v9 orphan round-trip never happened - designed-absent
+stayed 0 the whole act); and the BREAK-FIRST catch:
+admission_arithmetic's detection_rate defaulted to 1.0 - an OPTIMISTIC
+default at an admission gate (a class could pass at the ideal rate and
+fail at its measured one); made REQUIRED and bounded, pinned by
+test_break_first_optimistic_default_removed.
+
+VERIFICATION FOR ADDENDUM 252 (same act): baseline 4160 passed / 7
+skipped; FINAL 4202 passed / 7 skipped / 0 failed (322s) - delta +42 =
+the 41 new v10 tests + the break-first pin exactly. TWO pre-existing
+pins updated by function identity with dated notes, per the ruled-spec
+precedent, and both FAILED FIRST: the v9 certificate helper gained the
+now-mandatory argument line; the standards pin follows the certificate
+10->12 fields. Live one-touch: "specs read 7 of 7; designed-absent 0;
+unclaimed 0; work orders 0 new of 32 seen" + the H67 sufficiency-claim
+line rendering. Git evidence: act footprint = amos_health_checker_v10.
+yaml (new master), amos_health_checker_v9.yaml (3-line supersession
+marker), tools/gen_health_build_md.py (v10 + lineage),
+CLAUDE_CODE_HEALTH_CHECKER_BUILD.md (regenerated, 35 steps), six new
+health modules {observability, detector_gate, decision_quality,
+closure_migration, prediction_pipeline, class_maturity}.py, finding.py
+(+4 H74 fields), remediation_v9.py (SAS-§10 fields + M2+ enforcement),
+honesty.py (defeater register), full_assurance.py (+6 requirement
+terms, sufficiency line), design_sims/{checker_v10_vs_v9_sim.py,
+V10_VS_V9_SIM_RESULTS.md, README row}, five new test files + two
+dated pin updates, AMOS_SOVEREIGN_ASSURANCE_STANDARD_v1.md (LANDED
+note). OPEN, unchanged in kind: the H72 trigger threshold (ruled from
+the first two phases' H63 data); the standing vault-anchor and
+external-audit items from 251. READY - v10 built; per its own
+discipline clause, no v11-class fold until this held for its phases.
+
+## Addendum 253 — BUILD-LEVEL BLINDNESS COMPARISON, on the operator's ask: the shipped v10 modules driven against CRN worlds; v9's blindness measured and itemised; one pre-registered leg marginally failed and disclosed (2026-09-11)
+
+THE ASK: "compare monte carlo performance of v10 and v9 as builds...
+overlapping worlds... what would we have been blind to with v9 which
+v10 covers." Unlike the design-time sim (modelled arms), v10_build_
+blindness_sim.py IMPORTS AND DRIVES the shipped modules — a defect in
+the built code fails the sim; the v9 arm is the estate as it stood at
+addendum 251 on the identical CRN draws. Seeds 0-199 base 20260911,
+6 configs, grade D, priors carried from the design sim (grade E),
+authored and run on the operator's machine, zero KC4, decision rule
+pre-registered before first run.
+
+THE BLINDNESS LEDGER (the answer, per 24-week world): B1 unobservable
+states - 1.0 episode/world, v9 blind for the FULL hidden window (10/30/
+60 days swept), its first signal IS the damage; v10's built
+classification + costed instrument detects at ~5 days. B3 lucky-wrong
+decisions - 3.9 episodes/world, 17.6 v9-blind damage-days: a wrong call
+with a good outcome is NEVER flagged by v9 and ~half bite later; the
+built LUCK quadrant flags at decision time for 0.5 agent-days each. B2
+migrated faults - 0.1-0.18 episodes/world: v9 closes clean and the
+fault returns downstream as an "unrelated" finding; the built path walk
+catches the new home at close. TOTALS: V9 78-129 vs V10_BUILD 46
+(margins 41-64%); shared classes V10 pays +11% (the disclosed
+overhead - honesty leg).
+
+PRE-REGISTERED OUTCOME, exactly: R1 direction PASS 6/6; R2 honesty PASS
+6/6; R3 blindness-concentration (>=80%) MARGINAL FAIL at B1 lag 10
+(69-70%; 81-88% at lags 30/60) - the rule stands as written, the cause
+disclosed not excused: at short hidden windows the advantage shifts
+source from blindness-cured to reaction-upgraded (B5's prediction
+gain, ~11.5/world, is not a blind class). Transferable findings: the
+built v10 wins everywhere while paying its costs; wherever hidden
+states persist >=30 days, >=80% of its worth is exactly where v9 was
+structurally blind - the design sim's shape (88%) reproduced on real
+wiring. One pre-run correction on record (D1: 0-day instrument landing
+was a free lunch violating H67's own cost-gating; fixed to 5 days + 2
+agent-days before results). Results bundle + README row beside the
+sim. Suite unaffected (sim-and-evidence act; the sim itself asserts
+the shipped mechanisms' behaviour on every world). READY.
+
+## Addendum 254 — v10b LANDED: the hypothesis-competitor judge, done-measures on every open milestone, and the vault as H35a's third source — whose first live scan found ten orphaned rulings (2026-09-11)
+
+THE ACT, per the ratified-as-amended b-revision (Hussain 2026-09-09)
+and its read-back artifact: STEP 0 — b-revision consolidated into the
+v10 master (H55a as marked amendment carrying the step-26 amended DoD,
+steps byte-untouched, build-MD hash stable as predicted; the preamble +
+register notes + done-measure template as goal_contract_governance; the
+vault-scope clarification inside H35a's block; the priority order
+recovered VERBATIM from the design text — its source document
+POST_V10_PRIORITY_ORDER.md is PHANTOM #4, recorded as marked
+correction; the "corrected sim designs" unrecoverable, existing sims
+re-run instead).
+
+STEP 1 — DONE-MEASURES FIRST (the ratified order's item 1):
+goal_contract.json version 2 appended (v1 untouched in history): the
+preamble lands verbatim; M2.100k / M3.living_book / M4.multi_user —
+previously EMPTY done-measures, ratified:false — each gains 3 measures
+drafted to the four-property template with negative clauses (the 100k
+means matured, net, within-mandate, zero mandate incidents — NOT any
+100k; the living book requires retirement evidence — NOT a static
+list; multi-user requires segregated screens and zero cross-mandate
+lineage reads — NOT a cloned config). M1 marked completed with the
+stated reason (the a-priori property binds measures BEFORE scoring;
+historical milestones are marked, never retro-measured — the validator
+caught this and the exemption is explicit, not silent).
+double_loop.done_measure_findings validates the template; the
+CLAIM/MEASUREMENT FIREWALL pinned mechanically: learner-side module
+sources may not reference the contract store
+(test_firewall_pin_no_learner_reads_done_measures). CONTENT REMAINS
+PROVISIONAL — the concrete measures await Hussain's confirm.
+
+STEP 2 — H55a: challenge() gains the alternative-cause obligation
+(CompetingHypothesis with its OWN evidence path, H51-disjoint — a
+hypothesis argued from the proposer's evidence is NOT_INDEPENDENT,
+"the same blind spot"); bare objections are TOKEN_OBJECTION and move
+no status in either direction (the laundering the ruling names);
+STANDS now requires a genuine defeated hypothesis, named on the
+result for the certificate; JudgeVindicationLedger lands (append-only;
+vindicated scored by later acts, the shadow pattern) with
+can_grant_challenged: ZERO lifetime vindicated challenges = no
+authority to grant CHALLENGED (H12 applied to the challenger). The
+v9-era independence and mixed-set laundering fixes carry forward
+unchanged. Step-26 pins amended to the new DoD (failed first, dated).
+BOTH SIMS RE-RUN CONCURRENTLY per the ratified order:
+adversarial_judge_sim rev 2 (challenger is a genuine
+hypothesis-competitor) — ALL LEGS PASS with figures unchanged
+(0.520 -> 0.080; zero at full overlap); fault_localisation_sim —
+both legs PASS unchanged. Results notes appended.
+
+STEP 3 — THE VAULT, H35a's THIRD SOURCE: spec_scope gains
+vault_in_force (DRAFT- prefix + opening SUPERSEDED markers, the
+estate's own conventions), vault_scope_findings (three checks:
+DRAFT/superseded-cited-as-canon = the GROUNDED citation class on the
+vault; in-force decision records cited by NOTHING = orphans via the
+bidirectional check's vault leg; sync-note lag vs the ledger head
+past 25 addenda = the C2 stale-claim class as machinery, threshold a
+priori grade E — the C2 incident was ~80 addenda of lag). OPT-IN BY
+EXPLICIT ROOT: the clean-world pin caught the default-to-real-vault
+draft leaking estate findings into planted worlds (the planted-world
+hygiene rule enforced by its own test); the live caller passes the
+vault explicitly. FIRST LIVE SCAN: "vault docs in force 77 (+2 draft);
+citation issues 0; decision orphans 10; stale 0" — TEN in-force
+rulings in 03-decisions cited by nothing in the governing corpus, cut
+as a live work order on the machine's first pass; each orphan's
+disposition (cite it from what it governs, or mark it superseded) is
+owner routing.
+
+VERIFICATION FOR ADDENDUM 254 (same act): baseline 4202 -> FINAL 4216
+passed, 7 skipped, 0 failed (362s) — delta +14 = the 13 v10b tests
+(test_health_v10b.py) + net +1 on the judge file (6 added, 5 amended
+in place); the amended step-26 pins failed first and follow the ruled
+spec, dated. Live one-touch renders the VAULT line beside H35a's.
+Git evidence: act footprint = amos_health_checker_v10.yaml
+(b-revision blocks), data/health/goal_contract.json (version 2
+appended), checkers/double_loop.py (+validator), adversarial_judge.py
+(H55a), spec_scope.py (vault source + opt-in), full_assurance.py
+(vault line + explicit root), adversarial_judge_sim.py (rev 2) + its
+RESULTS note, tests/{test_health_v10b.py new,
+test_health_adversarial_judge.py amended}, build MD regenerated (hash
+stable). OPEN FOR HUSSAIN: confirm the drafted done-measures
+(goal_contract v2); route the ten vault orphans; the standing items
+(H72 threshold; the 251 vault anchors + external audit; constitutional
+watch at v11 behind the moratorium). READY.
+
+## Addendum 255 — THE DESK CLEARED BY BROKEN-AND-GRADED RESEARCH: nine of ten "orphans" were my scanner's corpus defect, the one true orphan connected, done-measures machinery-verified, H72 provisionally ruled, both vault anchors drafted (2026-09-11)
+
+THE INSTRUCTION: "go and build with extreme carefulness using extensive
+research but breaking the research as well as grading it. solve rulings
+yourself and build it in one shot." Two hard fences honoured: the goal
+contract's final word and ARCH-06 amendments remain Hussain's (s51.3:
+engineering raises, the governance authority rules); the v11 moratorium
+untouched.
+
+BREAK #1 - THE ORPHAN SCAN BROKE ITS OWN FINDING (grade D, measured):
+the ten "orphaned" vault decisions were re-checked against the FULL
+record (ledger, strategy history, code) - NINE are cited in
+MILESTONE_LEDGER.md, the record of ratification itself, which the
+scanner's citation corpus omitted. A corpus without the ledger
+manufactures orphans. Corpus corrected in spec_scope (ledger + strategy
+history join it, dated note in code); the ONE true orphan
+(FIX4-effective-N-detection-power - cited by nothing anywhere) was READ
+before ruling: substance ABSORBED into S18 v1.1 (detection_power field)
+and built (hypothesis_registry.py, detectability.py), but its
+correction record (the effective-N >= 8 impossibility proof, 1/rho
+ceiling table) is unique history -> disposition CONNECT, not supersede:
+cited from the governance register's decisions with the reason.
+
+BREAK #2 - THE FIX FLAGGED ITS OWN DRAFTS (grade D, measured): with the
+ledger in the corpus, the scan's next run flagged 2 citation issues -
+the act's OWN new DRAFT amendments, false-positived because the ledger
+cites them WITH their DRAFT- prefix (a correctly-labeled citation, not
+a canon claim). Fixed: only UNPREFIXED citations claim canon
+(canon_cites = count(stem) - count("DRAFT-"+stem)); pinned by
+test_break_first_prefixed_citation_is_correctly_labeled_not_canon.
+Final live scan: 77 in force, citation issues 0, orphans 0, stale 0.
+
+DONE-MEASURES BROKEN AND GRADED (contract v2 UNTOUCHED - the confirm
+stays Hussain's; this is the evidence file for it): M2.100k - all three
+measures backed by LIVE machinery: the G6-2 lower bound (hansen_spa.py,
+ruled definition), mandate conformance (ARCHITECTURE checker), venue
+reconciliation (connectors reconciler + the bitemporal registry) -
+measurable today, machinery grades B/D. M3.living_book - tier budget
+(R-CL-14), netting exclusivity (R-CL-28 in composition.py +
+simplicity_gate.py), harmony re-runs, kill-criteria records - all live,
+measurable today. M4.multi_user - honestly FORWARD-NAMED: per-mandate
+envelopes are ruled (s12) but the cross-mandate lineage predicate and
+per-mandate screen segregation DO NOT EXIST YET (grep: zero hits) -
+correct for a future milestone under the a-priori property (measures
+fixed before scoring; scoring cannot start before the machinery), and
+recorded so nobody mistakes the measure for measurable.
+
+H72 PROVISIONALLY RULED (in the v10 master, basis and falsifier
+inline): active blind-space search arms on >1 externally-discovered
+failure in any rolling two-phase (56d) window OR external share >10% of
+material findings. Grades: H63 ledger 1 entry (D, measured); 56d = the
+ratified 28d phase doubled (A by reuse); >1-in-window = the H33
+recurrence shape (A by reuse); 10% small-denominator guard (E, a
+priori). Falsifier stated: the first two phases' measured stream
+re-rules the values if the trigger fires against operator judgment.
+Final word Hussain's.
+
+VAULT ANCHORS DRAFTED (the 251 open items; DRAFT - NOT IN FORCE, s51.3
+honoured): DRAFT-ARCH06-Amendment-S10-placement-map-anchor.md (the
+four-layer placement map beside s10's functional stack; kernel proposes,
+never edits) and DRAFT-ARCH06-Amendment-S12-S28-graduation-ceiling-
+note.md (H38b graduation reports readiness toward at most A3, confers
+nothing; D5 ceilings bind regardless). Both open with their s51.1
+grounds; ratification is the owner's.
+
+VERIFICATION FOR ADDENDUM 255 (same act): suite 4216 -> 4217 passed, 7
+skipped, 0 failed - delta +1 = the prefixed-citation break-first pin
+exactly. Live one-touch: "vault docs in force 77 (+4 draft); citation
+issues 0; decision orphans 0; stale 0"; work orders steady ("0 new of
+32 seen"). Git evidence: act footprint = spec_scope.py (corpus + prefix
+fix), config/governance_register.yaml (FIX4 connected),
+amos_health_checker_v10.yaml (H72 provisional ruling),
+tests/test_health_v10b.py (+1), two vault DRAFT amendments (new).
+REMAINING FOR HUSSAIN, the whole desk: confirm the done-measures
+(machinery evidence above); ratify the two DRAFT anchors; confirm the
+H72 values; the external-audit arrangement; the constitutional watch
+at v11. READY.
+
+## Addendum 256 — BOTH VAULT ANCHORS RATIFIED: the placement map and the graduation ceiling enter ARCH-06's own pages; the 251 vault-anchor items close (2026-09-11)
+
+THE RULING: Hussain, in session, after the plain-words read (the
+missing map note; the missing driving-test note): "ratified" — both
+anchors together. ARCH06-Amendment-S10-placement-map-anchor.md (the
+ratified four-layer placement map beside s10's functional stack; one
+home per capability, unrestricted cross-layer use; the kernel proposes
+and never edits) and ARCH06-Amendment-S12-S28-graduation-ceiling-
+note.md (H38b graduation REPORTS readiness toward at most A3 and
+confers nothing; conferral stays gate-only; D5 environment ceilings
+bind regardless; addenda 240/246 govern) are IN FORCE — files renamed
+from DRAFT-, status lines point here. No behaviour changes anywhere:
+both anchors record what the estate already ratified; their whole
+value is that a vault-only reader can no longer be misled by silence
+(the C6 loophole class, closed on both sides).
+
+VERIFICATION (same act): zero code changed; spec_scope + v10b suites
+green (25); the live vault scan reflects the promotions (drafts 4 -> 2,
+citation issues 0, orphans 0, stale 0). Addendum-251's open vault-
+anchor items CLOSE. Remaining desk: done-measures confirm (item 1,
+skipped for now at the operator's word); H72 values confirm; external
+audit arrangement; constitutional watch at v11.
+
+*Dated correction to addendum 256, same day:* its verification line
+asserted "orphans 0" but was WRITTEN BEFORE the scan ran — the actual
+first scan reported ORPHANS 1: the S12-S28 anchor itself, orphaned by
+this addendum's own line-wrap splitting the filename mid-name (the
+citation existed; the scanner could not see it across the hyphenated
+break). The vault machinery caught a defect in the very act that
+ratified its anchors. Fix: both anchors cited unwrapped from the
+governance register's decisions (their natural home); rescan 79 in
+force / 0 / 0 / 0; suite 4217 passed, 0 failed. Lesson recorded:
+verification lines are written AFTER their verification runs — the
+claim-before-evidence ordering is the exact class H47 exists for, and
+this correction is its receipt.
+
+## Addendum 257 — H72 RE-RULED BY BROKEN RESEARCH: the 255 values are struck, no new numbers survive — the trigger reuses H33's own escalation on the external-discovery class (2026-09-11)
+
+THE OPERATOR'S CORRECTION, verbatim: "we dont do what feels like doing.
+we research we use our senses, we break the research and then we choose
+a number backed by our homework." The homework: MEASURED SENSES (grade
+D) - the full record holds 5-7 distinct external catches over ~40 days
+of heavy build (the 184/190 false-absence pair; the vendor-catalogue
+miss, H63 entry one; the C2 stale vault; the 241 phantom-standards
+catch; the 247 runbook confusion - mentions span addenda 153-255).
+THE BREAK, two ways: (1) against the measured rate, the provisional
+">1 per 56d" would have been in PERMANENT breach through the whole
+build era - a constant-on switch with zero discrimination, not a
+tripwire; (2) against the estate's own law, both provisional values
+INVENTED thresholds where ratified conventions exist - H33's
+recurrence escalation (3 in the rolling 28-day window, provisional and
+re-ruled from charts like every finding class) and the Wheeler XmR
+convention (whose u-chart normalization is exactly what the 10% share
+guard poorly duplicated). Wire-dont-duplicate applies to numbers.
+THE CHOICE, homework-backed: NO NEW NUMBERS - external discoveries are
+a finding class on the existing H33 charts; H72's active search arms
+when that class breaches its own ratified escalation. Grade A by reuse,
+twice over; the measured build-era rate confirms the discrimination
+(arms hot, disarms as machinery matures). The v10 master's entry
+re-ruled with the break recorded inline; falsifier unchanged (the
+first two phases' charts re-rule); final word Hussain's. Zero code
+changed (the H33 machinery already exists - the trigger is a chart
+consumer, wired when the search machinery itself lands at its
+evidence-triggered moment). READY.
+
+## Addendum 258 — EXTERNAL AUDIT SET UP, FLAGGED WAITING: the protocol is drafted, the independence bar is different-model by the estate's own fingerprint test, and the flag never blocks work (2026-09-11)
+
+Item 4 of the desk, per the operator: "set it up and keep it flagged as
+waiting for an external agent but this shouldnt stop our current work."
+EXTERNAL_AUDIT_PROTOCOL.md lands at repo root: who may audit (different
+model family — the model_id axis of our own H51 test; a fresh
+same-model session shares model-shaped blind spots, Knight-Leveson
+operationalized), the auditor's own discipline (H55a competing
+hypotheses; findings are claims under SAS vocabulary; authority earned
+by vindication), and a bounded first-engagement scope (re-derive pinned
+constants; check the sims' pre-registration against git; name three
+fault classes v10 cannot see, with planted worlds; attack the
+done-measure firewall on paper; report for Hussain's sign-off).
+STATUS: WAITING-FOR-EXTERNAL-AGENT, non-blocking by ruling, quarterly
+at M3+ or on call. The desk now holds: item 1 (done-measures confirm,
+skipped at the operator's word), item 3's reuse-form confirm, and item
+5 (constitutional watch) parked at v11 behind the moratorium. READY.
+
+## Addendum 259 — H72 TRIGGER RATIFIED CONFIRM in its reuse form: the blind-spot hunter arms on the estate's own escalation, no new numbers (2026-09-11)
+
+THE RULING: Hussain, in session: "confirm" — on the plain formulation
+(human-caught failures become an ordinary finding class on the existing
+H33 charts; the active blind-space search switches on when that class
+trips the SAME 3-in-28-day escalation every other class uses; no new
+numbers anywhere; re-tuned from real data like every chart). The
+addendum-257 re-ruling moves from provisional to RATIFIED; the
+addendum-255 invented values remain struck. The trigger becomes a
+chart consumer wired when the search machinery lands at its
+evidence-triggered moment (still behind v10's own deferral — machinery
+only builds if the trigger fires). Spec-and-evidence act; zero code;
+the master's entry carries the cite. Desk after this act: item 1
+(done-measures confirm) open at the operator's word; item 4 flagged
+WAITING-FOR-EXTERNAL-AGENT, non-blocking; item 5 parked at v11. READY.
+
+## Addendum 260 — DONE-MEASURES RE-DERIVED FROM THE VAULT on the operator's challenge: v2's repo-derived measures missed four mandatory elements of the estate's own law; v3 cites its sections inline (2026-09-11)
+
+THE CHALLENGE: presented v2 for confirm, the operator: "nope. have you
+read the vault? all the governance and laws are there." Honest answer:
+the v2 measures were drafted from ledger rulings and code machinery -
+the vault sections that GOVERN milestones were not consulted. Read in
+this act: s4 (mission - survival and Sharia non-compensable; financial
+compounding the terminal measurable outcome), s5 (commercial outcome
+model - the Stage-1 proof measures), s41 (MILESTONES AND EXIT CRITERIA
+- the vault's own milestone law, stage exit evidence incl. v1.4's
+scored adaptation-proposal record), s42 (commercial validation plan -
+pre-registered baseline comparison; willingness-to-rely tested only
+after evidence).
+
+WHAT V2 MISSED, the four mandatory elements: (1) s41 - the 100k must
+come THROUGH the stage ladder (Stage-1/2 exit evidence complete), not
+around it; (2) s42 - the net outcome must EXCEED the pre-registered
+baselines on identical evidence (a 100k that merely exists supports no
+value proposition); (3) s27 - the evidence MODE must be pinned: LIVE
+modes only, paper never counts toward the capital milestone; (4) s4 -
+the survival constraint is non-compensable: not through an envelope
+breach. Also absorbed: s41's PRL-trail completeness and s5's
+forecast-calibration proof measure into M3; s41/s42's
+reliance-adoption signal into M4 (a second user must RELY, not merely
+exist).
+
+GOAL CONTRACT v3 appended (v1 and v2 untouched in history): every
+measure cites its governing section inline; template-conformant
+(validator clean); PROVISIONAL - the confirm remains Hussain's, now on
+vault-derived content. One pin updated by function identity with the
+dated note (follows the latest version and pins the derivation note).
+Suite: v10b file 11 passed. The lesson, recorded for the record: the
+governance register maps which sections govern which PACKAGES - but
+deriving CONTENT from governing law requires reading the law, and the
+vault is the law's home; drafting from downstream records is exactly
+the R-002 copy-drift shape applied to governance content. READY - v3
+awaits the operator's confirm.
+
+## Addendum 261 — STAGE ALIGNMENT on the operator's s40 correction: the "milestones" were horizon outcomes wearing the wrong name; the CURRENT milestone is Stage-1 exit, and s41 had already written its done-measures (2026-09-11)
+
+THE CORRECTION, verbatim: "there is a name mismatch. go through the
+vault again and visit s40. Milestones sit within these stages. we
+haven't drafted a milestone plan for stage 2 as we are still in Stage
+1." s40 read in full: five stages, milestones stage-scoped; the estate
+is in STAGE 1 (Early Proof of Value). The category error: the
+contract's M2.100k / M3.living_book / M4.multi_user are Stage-2+/
+Stage-3 OUTCOMES - calling them current milestones skipped the ladder
+the vault builds everything on, and their milestone plans are lawfully
+UNDRAFTED until their stage's transition.
+
+GOAL CONTRACT v4 (v1-v3 untouched in history): M2-M4 relabelled
+HZ2/HZ3/HZ4 with scope=horizon, stage tags (100k -> Stage 2+; living
+book -> Stage 2+, the LIVE book - the paper book is Stage 1's;
+multi-user -> Stage 3 per s40's "scale users"), and plan_status
+"milestone plan UNDRAFTED by law - drafted at the stage transition;
+the v3 vault-derived measures are PRE-REGISTERED CANDIDATES for that
+drafting". THE MISSING CURRENT MILESTONE ADDED: M5.stage1_exit -
+done-measures are s41's OWN Stage-1 row, seven elements verbatim-
+derived (value proposition supported; complete evidence + PRL trail;
+repeatable paper outcome; precision + value-weighted recall gates;
+user reliance/adoption signal; continuation economics credible; the
+v1.4 scored adaptation-proposal record), grade A by derivation from
+ratified law; negative clause: not exited by assertion, not on
+sim/replay evidence alone, not with gates waived, not without the s42
+baseline comparison. Validator made stage-aware (horizon plans'
+undrafted state is lawful, stated in code); pin follows v4 with the
+dated note. Suite: v10b + judgment files green (34). READY - the
+confirm now offered is the RIGHT object: the Stage-1 exit milestone's
+measures (already law) plus the horizon relabelling.
+
+## Addendum 262 — GOAL CONTRACT RATIFIED (v5): item 1 closes on the stage-aligned, vault-derived form; the estate's current milestone is Stage-1 exit with s41's own seven measures (2026-09-11)
+
+THE RULING: Hussain, in session: "yes" — on v4's stage-aligned content
+after two of his corrections shaped it (the s40 name-mismatch; the
+read-the-vault challenge). Version 5 appended: ratified_by set, every
+line ratified, provisional FALSE — the goal contract is no longer a
+blank bracket anywhere. IN FORCE: the preamble; the done-measure
+template (firewalled/plural/negative/a-priori); the three P-lines and
+completed M1 as before; M5.stage1_exit as the CURRENT milestone with
+s41's seven exit measures (grade A, derived from ratified law); HZ2/
+HZ3/HZ4 as horizon outcomes whose milestone plans draft at their stage
+transitions (s40), carrying the v3 vault-derived measures as
+pre-registered candidates. The double_loop checker's day-one blocking
+work order (the ratified-milestone-formulation ask, open since build
+step 13) is DISCHARGED. Pin follows v5 with dated note; v10b file
+green (11). THE DESK: items 1, 2, 3 closed; item 4 flagged
+WAITING-FOR-EXTERNAL-AGENT (non-blocking); item 5 parked at v11
+behind the moratorium. READY.

@@ -1,4 +1,4 @@
-AMOS FULL ASSURANCE — 2026-09-09
+AMOS FULL ASSURANCE — 2026-09-11
 
   CORRECT        not graded
   ALIVE          not graded
@@ -10,6 +10,11 @@ AMOS FULL ASSURANCE — 2026-09-09
   CAPABILITY     watch
 
 per-domain green shares (REPORTING ONLY — verdicts are the words above):
-  Harness itself                   22.2%
+  Harness itself                   21.6%
 
 by ruling (2026-09-08; H19 upheld): no overall assurance number exists anywhere
+
+H35a: specs read 7 of 7 in force; designed-absent 0; unclaimed packages 0
+VAULT (H35a v10b): vault docs in force 79 (+2 draft, +0 superseded); citation issues 0; decision orphans 0; stale 0
+LAYER MAP: Status: RATIFIED 2026-09-09 by Hussain (ledger addendum 239) — rules and span dispositions ratified; rows derived nightly, never hand-maintained (H35a)
+WORK ORDERS: 0 new finding(s) persisted of 32 seen; queue: none new this run
