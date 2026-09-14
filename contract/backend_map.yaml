@@ -1,0 +1,492 @@
+# backend_map.yaml — Session 0 backend discovery of Adaptive_Apex_OneClick_Prod.
+# v3 of this file (restored + re-joined 2026-09-11 against charter v41 / contract 1.9.0):
+# v1 was written blind (design YAML absent), v2 joined against 1.8.0 in the v39 drop,
+# which was replaced wholesale by v41 — v41 resolved CR-015 (lq defined → derivable)
+# and applied CR-019 (envelopes contract moved to the basis-carrying object shape →
+# derivable). Facts only; solutions are Session 1's job.
+
+meta:
+  repo: Adaptive_Apex_OneClick_Prod
+  commit: b0ee3059569b23ab4944d123a427f1a25cd69aa4   # dirty working tree: session addenda 263-268 work, uncommitted
+  language: Python 3.14.3
+  read_at: "2026-09-11T21:30:00+01:00"
+  design_yaml_version: 1.9.0        # matches charter v41 design/apex_design.yaml (spec v107)
+
+runtime:
+  entry_points:
+    - {path: scripts/loop_background.py, kind: daemon, does: "creation loop — round-robin (instrument, interval) cells over the merged universe: screen -> spawn -> pilot -> judge; passes to bg_passes.jsonl; re-enters main() hourly; launched `--run-on 2026-09-11 --continuous` (PID live)"}
+    - {path: scripts/loop_tester.py, kind: daemon, does: "tester loop — intake sweep (feed vs scorecard authority) then subprocess stations t0_parity_run.py -> t1_paper_run.py -> t2_live_run.py; one row per cycle to loop_progress.jsonl; hourly, data date advances with the calendar"}
+    - {path: scripts/loop_fabric.py, kind: daemon, does: "prospecting fabric — screened-graph universe sync + targeting table for the creation loop's attention ordering; hourly"}
+    - {path: scripts/run_health_watcher.py, kind: job, does: "one constant-watcher cycle: money-path invariants, funnel starvation/stall, data freshness (H76); spawned every 5 min by scheduled task 'AMOS Health Watcher'; quiet cycles write only the heartbeat"}
+    - {path: scripts/run_full_assurance.py, kind: job, does: "the one-touch estate assurance run (words-on-top report, no overall number by ruling H19); nightly runner evidence at 02:30 in data/health/runner.log; also runnable by hand"}
+  start: "python scripts/loop_background.py --run-on <ISO> --continuous  (equivalently loop_tester.py / loop_fabric.py; each daemon is started independently, stdout appended to its log under data/loop_state|data/tester)"
+  tests: "python -m pytest tests/ -q   (4235 passed / 7 skipped at read_at; ~5m15s)"
+  http_surface: {exists: false, path: null, framework: null}   # no flask/fastapi/uvicorn/http.server anywhere in adaptive_apex/, scripts/, runtime/ — bridge/serve.py would be the first HTTP surface
+
+tick:
+  unit: loop-pass                    # hourly daemon passes over daily-bar data; the DATA tick is bar-close (D-1 daily bars), the PROCESS tick is the hourly loop
+  defined_in: {file: scripts/loop_tester.py, symbol: one_cycle}
+  collection_point: {file: scripts/loop_tester.py, symbol: one_cycle, currently_holds: "row dict {cycle_on, intake:{admitted,halted,duplicates_surfaced,parked_settled}, t0_rc, t1_rc, t2_rc, station_tails} appended to data/tester/loop_progress.jsonl — the natural render_pages attach point for the tester; the creation loop's equivalent is its per-cell mark() rows in data/loop_state/bg_progress.jsonl"}
+  wall_clock: "~3600s per tester/creation/fabric pass (creation pass duration varies with cell count); watcher 300s; nightly 02:30; daily bars land D-1 (equities/fx) or same-day (crypto intraday)"
+
+stores:
+  - {name: tester_registry, path: data/tester/registry.jsonl, format: jsonl, writer: adaptive_apex/testing/intake.py (admit), reader: "t0/t1/t2 runners, watcher", append_only: true, retention: unbounded, holds: "admitted strategies: id, family, instrument, spec_hash, scorecard_status, verified_on"}
+  - {name: t1_paper_book, path: data/tester/t1_state.jsonl, format: jsonl, writer: adaptive_apex/testing/t1_paper.py (step_paper), reader: "t1/t2 runners", append_only: false, retention: current-state, holds: "one row per strategy leg: held, hold_px, equity, last_date, pending — the paper positions book"}
+  - {name: tester_telemetry, path: data/tester/telemetry.jsonl, format: jsonl, writer: t1_paper_run.py via telemetry_store, reader: t2/health, append_only: true, retention: unbounded, holds: "per-period running score, cusum state, dials, bucket fields (T-R20); paper trades via write_trade"}
+  - {name: t0_parity, path: data/tester/t0_parity.jsonl, format: jsonl, writer: t0_parity_run.py, reader: watcher/health, append_only: true, retention: unbounded, holds: "per-day parity receipts (a bar recorded once)"}
+  - {name: t2_status, path: data/tester/t2_status.json, format: json, writer: t2_live_run.py, reader: watcher/health, append_only: false, retention: snapshot, holds: "per-strategy gate state (HOLDING_AT_T1 | READY | REFUSED), n_fills, budget viability with basis"}
+  - {name: blocked_snapshots, path: "data/tester/blocked_snapshot{,_t1}.json", format: json, writer: t0/t1 runners, reader: operator/health, append_only: false, retention: snapshot, holds: "classified data/cost blockers per (strategy, instrument, interval)"}
+  - {name: settled_parks, path: data/tester/settled_parks.jsonl, format: jsonl, writer: loop_tester.py, reader: intake sweep, append_only: true, retention: unbounded, holds: "decided parks recorded once (duplicate re-asks etc.)"}
+  - {name: tester_cycles, path: data/tester/loop_progress.jsonl, format: jsonl, writer: loop_tester.py, reader: watcher backfill/health, append_only: true, retention: unbounded, holds: one row per tester cycle}
+  - {name: creation_ledgers, path: "data/loop_state/bg_{passes,failures,progress}.jsonl + bg_run.log", format: jsonl/log, writer: loop_background.py, reader: "scorecard regeneration, intake, monitors", append_only: true, retention: unbounded, holds: "final passes (12 to date), judged failures, per-cell progress marks"}
+  - {name: trial_registry, path: data/trials/kc4_pool.jsonl, format: jsonl, writer: adaptive_apex/research/trial_registry.py, reader: "judge, scorecard regeneration, health", append_only: true, retention: unbounded, holds: "every try registered BEFORE its answer is known (R-CL-17..19); 39,861 rows at read_at"}
+  - {name: batches, path: data/batches/batch_*.jsonl, format: jsonl, writer: batch builds, reader: scorecard regeneration, append_only: true, retention: unbounded, holds: judged batch records (final_pass minting)}
+  - {name: scorecard_workbook, path: Adaptive_Apex_Strategy_Scorecard_Final_3.xlsx, format: xlsx, writer: "scripts/regenerate_scorecard.py (full regen; the book is a REPORT — records are the source) + grey_writer (T1 running-score cells)", reader: intake (scorecard_status = the ADMISSION AUTHORITY), append_only: false, retention: regenerated, holds: "trial registry, judge records, strategy scorecard rows (F-series)"}
+  - {name: harness_ledger, path: data/health/harness_ledger.jsonl, format: jsonl, writer: "all eight checkers + watcher (CheckReceipt)", reader: assurance report/crew page, append_only: true, retention: unbounded, holds: "dated check receipts: checker, component, question_id, outcome, inputs, detail"}
+  - {name: health_state, path: "data/health/{findings,work_orders,funnel_history,lineage,opportunity_traces,external_discoveries}.jsonl + {watcher_state,watcher_heartbeat,alive_baselines,alive_last_on,authority_ladder,layer_map,capability_matrix,goal_contract,predictive_signals,append_only_snapshots}.json + full_assurance_report.{txt,json} + crew_page.html + runbooks via adaptive_apex/health/runbooks.py", format: jsonl/json/txt/html, writer: health checkers/watcher/nightly runner, reader: nightly runner/operator, append_only: mixed, retention: unbounded, holds: "findings, work orders (76 OPEN), funnel days, lineage graph, baselines, authority ladder rungs, ratified goal contract v5, per-checker verdict words"}
+  - {name: market_cache, path: "data/cache/*_daily.csv, *_ohlcv.csv, *_15m.csv, *_1h.csv (+ .provenance.json each)", format: csv, writer: adaptive_apex/data_vendors/market_data.py (cache-through), reader: "all loops and stations", append_only: false, retention: "disposable by design — 'delete freely, it refetches on demand' (addendum 132)", holds: EODHD series per symbol/interval with fetch provenance}
+  - {name: live_state, path: "data/live_state.json + data/kill_switch.json + data/forward/fills_unattributed.jsonl + data/conviction_register.json + decisions.jsonl (133 records, defective ids — open-items #30)", format: json/jsonl, writer: runtime/live path, reader: watcher (money-path invariants)/T2, append_only: "fills yes; state no", retention: unbounded, holds: "live bot state, kill switch enabled flag, fills awaiting attribution, recorded decisions"}
+  - {name: compliance, path: "data/compliance/authority_signoff.json + screening records via compliance/crypto_screening.py + adaptive_apex/compliance/g1_cert.py", format: json, writer: operator ruling acts + screening runs, reader: T2 live gate/watcher/pipeline, append_only: false, retention: superseded-in-place with notes, holds: "authority sign-off (classes covered, dated, supersession note), Sharia screening state, screened-vs-compliant claim gate"}
+  - {name: prospecting, path: "data/prospecting/{table_k,targeting_table,bucket_cut_v1}.json", format: json, writer: loop_fabric/tablesim, reader: creation loop attention ordering, append_only: false, retention: re-ruled weekly (basis persisted with value), holds: targeting table + capacity K + bucket membership}
+  - {name: governance_ledgers, path: "MILESTONE_LEDGER.md, STRATEGY_HISTORY.md, artifacts/, vault at ~/Documents/AMOS-vault (architecture, scenarios, decisions, findings, open-items)", format: markdown/files, writer: session acts, reader: humans + tests (stale-claims test) + tools/sectiongraph.py, append_only: "true BY STANDING RULE (strike-with-dated-note, never rewrite)", retention: permanent, holds: "the verification record; Sharia ratification record; 268 addenda; ARCH-06 v1.6 + ACS/SAS standards"}
+  - {name: backtest_measurements, path: data/backtests/<strategy>/post_test.jsonl, format: jsonl, writer: scripts/run_specifications.py, reader: history/judgement, append_only: true, retention: unbounded, holds: "what each strategy measured, last row current (earlier rows are history)"}
+  - {name: cost_registry, path: adaptive_apex/execution/cost_registry.py (build_default_registry — schedules are CODE, registered with provenance), format: python, writer: ruled registration acts, reader: "CostModel, T2 budget, paper side-costs", append_only: "superseded-not-overwritten (bitemporal)", retention: permanent, holds: "6 dated fee schedules (Kraken v1/v2, ISUS, 3 fx crosses) with stated gaps"}
+
+ledger:   # one entry per key in design/apex_design.yaml (1.9.0), same order; re-joined 2026-09-11
+  alive:
+    source: "data/health/alive_baselines.json + alive_last_on.json + data/health/watcher_heartbeat.json (ALIVE checker, deadlines from measured first-phase distributions per H16)"
+    shape_today: "per-suite baselines + last-on dates + heartbeat epoch; no single {deadline,median,worst} rollup"
+    matches_design: close
+    status: derivable
+    note: "the three summary figures are an aggregation over stores that exist"
+  alloc:
+    source: null
+    shape_today: "no allocator store; nearest is t2_live_run's slot allocation + budget_estimator outputs inside t2_status.json"
+    matches_design: no
+    status: missing
+    note: "no allocation sample ledger exists; H71 names 'allocator counterfactuals' as a wire-point but no store was found (CR-014: exists-uncollected)"
+  appgrid:
+    source: null
+    shape_today: "nothing named appetite; equities fundamentals feed (B1) is priced but not purchased (ledger addendum 234)"
+    matches_design: no
+    status: missing
+    note: "consistent with MX-12 defer — 'wakes: B1 feed exists' (CR-011)"
+  arch:
+    source: "vault 01-architecture/ + 05-build/open-items.md (blockers) + tools/sectiongraph.py (governance graph) + data/health/layer_map.json (RATIFIED, rows derived nightly)"
+    shape_today: "markdown vault + a §-reference graph CLI + a ratified layer map JSON"
+    matches_design: close
+    status: derivable
+    note: "drift/gov/props/blockers each have a real owner; the object is an assembly"
+  asOf:
+    source: "every cycle row carries cycle_on/as_of; loop_progress.jsonl last row is the estate's asOf"
+    shape_today: ISO date string on every record
+    matches_design: yes
+    status: exists
+  attest:
+    source: "data/health/opportunity_traces.jsonl + the REPLAY receipts in the harness ledger (ATTESTED rows) + data/health/append_only_snapshots.json"
+    shape_today: "replay receipts + append-only snapshot state; no one-line attestation summary"
+    matches_design: close
+    status: derivable
+    note: "line/gap is a summarisation of receipts that exist"
+  authority:
+    source: "data/health/authority_ladder.json"
+    shape_today: "object keyed by suite: {rung, mutation_recall, false_alarms, consecutive_false_alarms, runs, quarantine_note} — precisely object{suites}"
+    matches_design: yes
+    status: exists
+  buckets:
+    source: "data/prospecting/bucket_cut_v1.json (bucket_of, version) + hunt config intervals + universe census"
+    shape_today: "bucket membership map + per-class interval lists"
+    matches_design: close
+    status: derivable
+  cal:
+    source: null
+    shape_today: "no calendar store; dated events live in ledgers and logs, not as a calendar"
+    matches_design: no
+    status: missing
+    note: "exists-uncollected (CR-012): the G5 expiry 2026-11-30, weekly table_k re-rulings, quarterly drill cadence all have owners; nothing collects them"
+  changes:
+    source: "MILESTONE_LEDGER.md dated addenda (268 to date) + git log"
+    shape_today: "prose addenda with dates and subjects; git commits"
+    matches_design: close
+    status: derivable
+    note: "t/tags/when requires parsing addendum headers — headers are consistently '## Addendum N — TITLE (date)'"
+  checkers:
+    source: "data/health/full_assurance_report.json (per-checker verdict words) + harness_ledger.jsonl"
+    shape_today: "eight checkers each with a words-on-top verdict (e.g. CAPABILITY: watch)"
+    matches_design: yes
+    status: exists
+  compliance:
+    source: "compliance/crypto_screening.py results (Group A spot-route / Group B research-only) + cost registry PURIFICATION_UNRESOLVED component + adaptive_apex/compliance/g1_cert.py + vault 03-decisions Sharia amendment"
+    shape_today: "screening groups + an explicitly unresolved purification component + the screened/compliant claim gate; no dossier store"
+    matches_design: close
+    status: derivable
+    note: "held/pending/purification map to real records; dossiers are an assembly; the C-2.1 emitter obligation matches pipeline.py's per-decision gate"
+  components:
+    source: "data/health/capability_matrix.json + layer_map.json + crew_page.html + harness ledger component receipts"
+    shape_today: "capability matrix + component-numbered receipts (components 33-49 seen in watcher alone)"
+    matches_design: close
+    status: derivable
+    note: "total/graded/watch/notGraded are counts over receipts that exist; a single 50-part registry table is an assembly"
+  dataNeeds:
+    source: "scripts/library_data_requirements.py (what data each of 244 library strategies needs — derived, auditable) + blocked snapshots (live data blockers) + vault open-items #38 (IBKR market data unpriced)"
+    shape_today: "derivable report + live blocker records"
+    matches_design: close
+    status: derivable
+  drift:
+    source: "data/health/layer_map.json (governance rules -> spans, ratified, derived nightly) + H35a spec-scope scans (specs in force, citation issues, orphans) + tests/test_standards_reconstruction.py (ACS concordance)"
+    shape_today: "backend lane of the three-lane chain exists (clause -> repo artefact, with tests); the contract-field middle lane is net-new by definition"
+    matches_design: close
+    status: derivable
+    note: "surveyed/by are real (nightly scan timestamps); chain rows joining to L-fields cannot exist until the bridge does"
+  edge:
+    source: "data/health/predictive_signals.json + data/health/opportunity_list.json replay (ruled missed opportunities per stage, fix class I) + ARCH-06 §43 G6-2 (edge defined as lower 95% bound on realised NET Sharpe)"
+    shape_today: "predictive signal state + missed-opportunity traces; no unified pred/missed/gaps object"
+    matches_design: close
+    status: derivable
+  effects:
+    source: "scripts/loop_background.py EFFECTS list (effect -> family pairs) + bg pass/failure records carrying effect names"
+    shape_today: "in-code list + per-cell judged records"
+    matches_design: yes
+    status: exists
+  envelopes:
+    source: "data/tester/t2_envelope_v1.json + budget_estimator floor/ceiling/viable/basis objects in t2_status.json + authority_signoff.json classes_covered (gated classes) + T-R15..18 slot allocation"
+    shape_today: "per-strategy budget objects carrying floor_gbp, ceiling_gbp, viable and a BASIS sentence; class gating in the sign-off; slots in the T2 runner — the CR-019 shape {cls,slots,floor,ceiling,used,headroom,st,basis,sim} is a per-class rollup of records that exist"
+    matches_design: close
+    status: derivable
+    note: "was wrong-shape under 1.8.0; CR-019 SIGNED+APPLIED (1.9.0) moved the contract to the basis-carrying object — the backend's basis sentences are exactly what st/basis want; used/headroom are 0/ceiling until live spend exists (sim per law 11)"
+  escal:
+    source: "H33 recurrence machinery over data/health/findings.jsonl (3-in-28-day escalation, the estate's one ratified escalation convention) + adaptive_apex/health/remediation_v9.py"
+    shape_today: "finding-class charts + remediation records"
+    matches_design: close
+    status: derivable
+  exams:
+    source: "Strategy-Intake-Feasibility-Checklist.md (§E/§E15a — the checklist itself) + judge records in the scorecard workbook + batch records"
+    shape_today: "checklist doc + judged records; no exam-object store"
+    matches_design: close
+    status: derivable
+  fabric:
+    source: "config/instrument_universe{,_synced,_discovered}.yaml (hand file senior) + data/prospecting/targeting_table.json + table_k.json + sentinel park records"
+    shape_today: "merged universe + targeting rows + capacity K with persisted basis"
+    matches_design: close
+    status: derivable
+  fills:
+    source: "paper: data/tester/telemetry.jsonl trade rows; live: data/forward/fills_unattributed.jsonl + Kraken TradesHistory (venue-side) + STRATEGY_HISTORY §§23-32 (the handful of real fills)"
+    shape_today: "paper fills complete; live fills sparse (single-digit lifetime count), unattributed store exists, NO rcp (receipt) field anywhere"
+    matches_design: no
+    status: wrong-shape
+    note: "CR-017: shape lacks rcp and per-fill fee decomposition; live volume is near-zero by stage (Stage 1); MX-07"
+  gaps:
+    source: "cost registry stated_gaps (on every resolve) + blocked snapshots + H61 blind-space register fields + full_assurance report exclusions"
+    shape_today: "gap strings scattered across their owning stores — which is by rule (a gap is declared where it applies)"
+    matches_design: close
+    status: derivable
+  goal:
+    source: "data/health/goal_contract.json — v5 RATIFIED 2026-09-11 (addendum 262)"
+    shape_today: "versioned contract: current milestone M5.stage1_exit (s41's seven measures), horizons HZ2/HZ3/HZ4 with stage transitions, ratified_by set"
+    matches_design: yes
+    status: exists
+  harmony:
+    source: "data/health/full_assurance_report.json HARMONY checker verdict word"
+    shape_today: string verdict
+    matches_design: yes
+    status: exists
+  heartbeats:
+    source: "data/health/watcher_heartbeat.json (5-min cadence) + nightly staleness alarm + ALIVE checker heartbeat questions"
+    shape_today: "current heartbeat + alarm-on-stale; total/missed/lastIncident is a count over harness receipts"
+    matches_design: close
+    status: derivable
+  inbox:
+    source: null
+    shape_today: "no operator inbox; nearest are work_orders.jsonl (76 OPEN) and the ledger's desk items"
+    matches_design: no
+    status: missing
+    note: "exists-uncollected (CR-013): nothing resembling a triaged feed with states s1/s2/s3 exists"
+  joints:
+    source: "data/health/lineage.jsonl (record_cycle per loop: reads/writes — the measured hand-off graph, S-R5)"
+    shape_today: "per-cycle lineage records naming each loop's reads and writes"
+    matches_design: close
+    status: derivable
+    note: "joint counts/medians are aggregations over lineage rows that exist"
+  kk:
+    source: "data/prospecting/table_k.json (dynamic targeting capacity K, re-ruled weekly, basis persisted)"
+    shape_today: "K value + basis; consumed_by look matches the fabric surface"
+    matches_design: close
+    status: derivable
+    note: "LOW CONFIDENCE join — the design does not expand 'kk' (CR-021 asks; CR-015's answer covered lq only)"
+  latency:
+    source: "two-lane cadence receipts (component 49) + H28 WIP cap 8 + work order queue"
+    shape_today: "cadence receipts + a ruled WIP cap"
+    matches_design: close
+    status: derivable
+  learned:
+    source: "lessons rows (INTAKE-DEFECT-*, kind REAL, statement+cause) + trial-registry respawn rows ('measured respawn <rate>' evidence) + data/health/external_discoveries.jsonl + learning_health.py (H75 compounding check)"
+    shape_today: "evidence and named effects EXIST per mechanism; there is NO unified record and NO rcp (receipt) field — CR-007's emit bar (ev+eff+rcp) is not met by any single store"
+    matches_design: no
+    status: wrong-shape
+    note: "CR-018; under law 10 the key emits EMPTY until receipts exist; MX-07"
+  learners:
+    source: "adaptive_apex/health/learning_health.py (which components change parameters, checked)"
+    shape_today: "checker-derived inventory of learning components"
+    matches_design: close
+    status: derivable
+    note: "CR-015's answer binds learners positionally to lq's five questions — order is contract, not presentation"
+  loops:
+    source: "data/tester/loop_progress.jsonl + data/loop_state/bg_progress.jsonl + data/prospecting (fabric) + the three daemons' liveness (process table + newest mtimes)"
+    shape_today: "per-loop progress ledgers; a one-line rollup is an assembly"
+    matches_design: close
+    status: derivable
+  lq:
+    source: "adaptive_apex/health/learning_health.py (H32's five learner questions)"
+    shape_today: "the five questions — ['improving','disciplined','not overfitting','not frozen','forgets correctly'] — answered per learner; CR-015 (ANSWERED, CLOSED) fixed the semantics and the positional pairing with learners[]"
+    matches_design: yes
+    status: derivable
+    note: "was missing under 1.8.0 solely for want of a definition; emitter must hold CR-015's invariants (stable order, length match, questions-not-verdicts)"
+  money:
+    source: null
+    shape_today: "no money book exists — live trading has not started (Stage 1); paper equity lives in t1_state.jsonl; capital ceiling GBP1,000 appears in budget bases; the 100k goal is goal_contract HZ2"
+    matches_design: no
+    status: missing
+    note: "does-not-exist (CR-009): total/month/pace need a real P&L ledger that has no rows yet; goal exists in the goal contract"
+  nearmiss:
+    source: "adaptive_apex/health/tester_scoring.py (alarm precision-recall, empirical coverage) + detector_gate.py + the v10 build-blindness sims"
+    shape_today: "tester calibration records + silence probes"
+    matches_design: close
+    status: derivable
+  orders:
+    source: "T2 dry-run order prints (the order it WOULD place) + decisions.jsonl (133 records) + LiveOrder in runtime"
+    shape_today: "decisions.jsonl has NO stable id and trade_id collides across records (backend vault open-items #30); LiveIBKRAdapter.get_order_status never matches a real order (wrong field, #40) — server-owned VERIFIED state does not exist"
+    matches_design: no
+    status: wrong-shape
+    note: "CR-016; the emitter obligation (VERIFIED only from venue confirmation) is exactly what #40 currently breaks; MX-07/MX-08"
+  parts:
+    source: "data/health/capability_matrix.json + layer_map.json + crew_page.html"
+    shape_today: "component census with grades"
+    matches_design: close
+    status: derivable
+  perf:
+    source: "paper running scores (telemetry period rows) + BH-ISUS-001 benchmark twin (the bench, by design) + research/monte_carlo.py (drawdown distribution = worst) + budget ceilings"
+    shape_today: "per-strategy paper scores + a live benchmark twin + simulated drawdown distributions"
+    matches_design: close
+    status: derivable
+  positions:
+    source: "data/tester/t1_state.jsonl (paper book: held, hold_px, equity per leg) + data/live_state.json"
+    shape_today: "paper positions real; qty/cost real, MARKS are vendor-cached single-witness prices (design says [SIM] until witnessed, MX-10)"
+    matches_design: close
+    status: derivable
+  recon:
+    source: "runtime LiveReconciler (count-comparison only, vault open-items #12) + richer runtime/reconcile.py UNWIRED (#14) + secrets/ handling + no backup story found"
+    shape_today: "MVP-shallow reconciliation; per-order resolution unwired; corp-actions and backup have no owner"
+    matches_design: no
+    status: wrong-shape
+    note: "CR-020"
+  remedy:
+    source: "adaptive_apex/health/remediation_v9.py + work orders + sentinel parks (failed series park, never silently ranked)"
+    shape_today: "remediation and park records per mechanism"
+    matches_design: close
+    status: derivable
+  runbooks:
+    source: "adaptive_apex/health/runbooks.py — with vindication rates (H15: hand-written diagnoses measured like everything else)"
+    shape_today: "runbook records incl. vindication — matches {sym,checks,cause,cls,vind,act} closely"
+    matches_design: yes
+    status: exists
+  sched:
+    source: "adaptive_apex/testing/scheduler.py + the daemons' cadence config (interval-seconds, scheduled tasks)"
+    shape_today: "scheduling code + task cadences; no schedule table"
+    matches_design: close
+    status: derivable
+  schedules:
+    source: null
+    shape_today: "no recurring-plan/DCA machinery exists anywhere — no store, no executor, no bounds object"
+    matches_design: no
+    status: missing
+    note: "does-not-exist (CR-010): CR-006's bounded shape has precedents (class-scoped dated sign-off; G5 expiry) but nothing executes a recurring buy; MX-20/MX-08/MX-07"
+  sharia:
+    source: "compliance/crypto_screening.py (steps, Group A/B shelves) + g1_cert.py (claim gate) + cost registry purification (UNRESOLVED, awaiting ruling) + vault ARCH06 Sharia amendment + MILESTONE_LEDGER ratification records"
+    shape_today: "screening pipeline + claim gate + an explicitly unresolved purification rate + the ratified amendment; no override or transfer store"
+    matches_design: close
+    status: derivable
+    note: "override: no sharia-override object exists (input_record names one); the ledger's ruling addenda are the nearest record"
+  status:
+    source: "data/health/full_assurance_report.txt words-on-top + the ledger's READY/BLOCKED convention"
+    shape_today: "verdict words per checker; a single home status word is a rollup the estate deliberately refuses to numerify (H19) but a WORD rollup is derivable"
+    matches_design: close
+    status: derivable
+  strategies:
+    source: "data/tester/registry.jsonl + scorecard workbook rows + t2_status.json (stations/verdicts) + telemetry (metrics) + judge/batch records + data/backtests/*/post_test.jsonl"
+    shape_today: "all fifteen sub-fields have real owners, scattered across five stores; the central join object is net-new"
+    matches_design: close
+    status: derivable
+  stress:
+    source: "research/monte_carlo.py (drawdown distribution — what a strategy COULD have done) + the 136-scenario oracle suite (adaptive_apex/scenarios/)"
+    shape_today: "distributional results + scenario scores"
+    matches_design: close
+    status: derivable
+  targeting:
+    source: "data/prospecting/targeting_table.json (53 rows at read_at, consumed by the creation loop's attention ordering)"
+    shape_today: "ranked instrument rows"
+    matches_design: yes
+    status: exists
+  tasks:
+    source: "data/health/work_orders.jsonl (76 OPEN) + vault 05-build/open-items.md + the ledger's desk"
+    shape_today: "work orders carry {order_id, finding_ids, lenses, severity, status, ...} not {do,wy,t}"
+    matches_design: close
+    status: derivable
+  tick:
+    source: "loop_progress.jsonl last row cycle_on (tester) / per-instrument data_date (creation)"
+    shape_today: ISO date string
+    matches_design: yes
+    status: exists
+  tiers:
+    source: "registry (admitted) + t2_status states (HOLDING_AT_T1/READY/REFUSED) + funnel_history.jsonl (survival through stations)"
+    shape_today: "per-station states + funnel days"
+    matches_design: close
+    status: derivable
+  trials:
+    source: "data/trials/kc4_pool.jsonl (raw, 39,861) + adaptive_apex/research/hansen_spa.py spa_decompose (kc4) + gate_scorer.effective_n (eff) + bucket_cut (clusters)"
+    shape_today: "every sub-field has a real, ruled owner — KC4/SPA is the estate's own machinery"
+    matches_design: close
+    status: derivable
+  universe:
+    source: "config/instrument_universe{,_synced,_discovered}.yaml (hand senior) + crypto_screening Group A/B (tradable) + asset_access.asset_class_of (cls) + data/cache/*_ohlcv.csv (px, cap proxies)"
+    shape_today: "merged universe with screening verdicts and classes; px/cap from single-witness vendor cache ([SIM] under MX-10 until witness diversity)"
+    matches_design: close
+    status: derivable
+    note: "the emitter obligation (tradable from class admission; screen fail => no order path) matches the backend's own fail-closed rules"
+  verdicts:
+    source: "adaptive_apex/testing/promotion_judge.py + judge records + detector_gate.py channels + t2_status why-strings"
+    shape_today: "judgements recorded per strategy/batch; due/maturation tracking not found"
+    matches_design: close
+    status: derivable
+  wip:
+    source: "H28 ruled WIP cap (8) + work_orders.jsonl open count"
+    shape_today: "cap is a ruled figure; open is a count over an existing store"
+    matches_design: yes
+    status: exists
+  workorders:
+    source: "data/health/work_orders.jsonl"
+    shape_today: "rows carry {closed_by, finding_ids, lenses, locator_commit, money_path, order_id, origin_component_no, severity, status} — near-isomorphic to the design's {id,c,lens,sev,ev,loc,ver,cls,origin}"
+    matches_design: yes
+    status: exists
+
+obligations:
+  envelope_kill:
+    exists: partial
+    where: "kill: adaptive_apex/runtime/kill_switch.py (KillSwitch) + kill_conditions.py (KillSwitchMonitor) + data/kill_switch.json, watched every 5 min by the constant watcher (RED if absent/unparseable). envelope: sizing is server-side only — there is no UI anywhere; t2_live_run.py refuses non-viable budgets via adaptive_apex/testing/budget_estimator.py (floor-vs-ceiling with basis) and data/tester/t2_envelope_v1.json bounds the live envelope"
+    drilled: "partially — a real buy+confirm+sell sequence was executed under operator authorisation (STRATEGY_HISTORY §32; sell-leg dry-test first), and sell-path probes exist (data/tester/probe2_sell_leg.json, 2026-09-03); a full kill-switch FLATTEN drill (kill fires -> pot flattened) has no recorded exercise found — MX-08's quarterly drill would be new"
+    gap: "kill-switch SCOPES beyond GLOBAL are built but unwired (vault open-items #13); no recorded flatten drill; envelope enforcement stops at the order edge — the broker transport is injected and default DRY"
+  screen_on_touch:
+    exists: true
+    call_site: "adaptive_apex/runtime/pipeline.py — ShariaComplianceGate threaded into RuntimePipeline (constructor ~line 197; screening_as_of threaded per decision, lookahead-guarded ~lines 250-265); intake-side: compliance/crypto_screening.py (Group A spot-route / Group B research-only) and delegated admissions merge fail-closed under config/instrument_universe.yaml"
+    per: order
+    gap: "the pipeline path is exercised mainly in backtest/scenario harnesses today; the T2 live path enforces sign-off class coverage (REFUSED when silent) but a per-live-order screen invocation at the transport has not been demonstrated with a live fill (only one governance-clean live fill exists, BTC 2026-07-31)"
+  class_admission:
+    exists: true
+    where: "adaptive_apex/testing/asset_access.py (asset_class_of — vendor-suffix classes; unresolvable = BLOCKED, 'a guessed class is a guessed fee'); config/instrument_universe.yaml (hand file senior) merged over synced + discovered universes; compliance/crypto_screening.py Group A/B decides spot-route vs research-only; authority_signoff.json classes_covered gates T2 per class. CA-001's line (leverage, not instrument type) is ALREADY the backend's law: cost_registry.resolve refuses any side but BUY/SELL_TO_CLOSE — 'Long-only spot: there is no short side'"
+    gap: "class 'commodity' has no cost schedule (deliberately blocked); ISUS resolves to class 'unknown' at the T2 cost-dial (live defect, REFUSED); the per-class admission CHECKLIST (venue adapter + three witnesses + kill path + signed CR) has no formal object — admissions are ruled acts in the ledger"
+  bounded_authorisation:
+    exists: partial
+    where: "scheduled repetition: the three daemons + 'AMOS Health Watcher' (5-min) + nightly 02:30 runner. Bounds: the authority sign-off is class-scoped and dated with an explicit supersession note; the G5 unverified-hold interim acceptance EXPIRES 2026-11-30 (gate refuses after, GATE_PRECONDITION_EXPIRED_G5); checker self-authority is earned/withdrawn by measured recall (H12 ladder, H38a/b orchestrate-only)"
+    bounds: "class coverage + dated expiry (G5) + authority ladder; the daemons themselves have NO standing bound other than the kill switch and fail-closed gates; nothing has per-execution cap + count + expiry in one object (CR-006's shape)"
+    on_failure: "gates refuse (REFUSED states carry the failing precondition verbatim); watcher alarms; nothing auto-revokes a daemon"
+    gap: "no single standing-authorisation object; CR-006's pause-on-screen-fail semantics would be net-new"
+  learning_events:
+    exists: true
+    where: "respawn with measured rates: adaptive_apex/research/spawn.py + trial registry rows carrying 'measured respawn <rate>' evidence; regime parameters deployed as fitted data (runtime/regime_parameters.py, R-EST-6, ruled figures cited); table_k re-ruled weekly from measured consumption with basis persisted; intake defects filed as lesson rows (INTAKE-DEFECT-*, kind REAL, with statement + cause); H33 recurrence charts escalate finding classes; H75 checks investigations compound"
+    has_evidence: yes
+    has_effect: yes
+    gap: "no unified learning-event record and NO receipts (rcp) — CR-007's three-part bar (evidence + named effect + receipt) is met two-thirds, per-mechanism"
+
+identity:
+  attribution: "operator rulings recorded verbatim in MILESTONE_LEDGER.md dated addenda ('Hussain, in session: ...'); data/compliance/authority_signoff.json names the authority (interim self-appointment, dated, with supersession note); git commits carry the author"
+  hashing: "spec_hash on every registry/scorecard strategy row; data_snapshot_hash on presence records (checked by health c11); NO hash chaining on any ledger — harness_ledger.jsonl rows are unchained JSON lines. input_record.step2 (prev_hash chain + passkey) is entirely net-new"
+  passkey: none
+  tamper_evidence: "data/health/append_only_snapshots.json — the health estate snapshots append-only files and alarms if history is rewritten; the append-only STANDING RULE (strike-with-dated-note) plus tests/test_claude_md_makes_no_stale_claims.py; git history. An offline edit that preserves prefixes would NOT be noticed cryptographically"
+
+feeds:
+  - {name: EODHD, provides: "daily close + daily OHLCV all classes; 15m/1h crypto (non-crypto intraday 403 on current tier, addendum 161)", fetch: "adaptive_apex/data_vendors/eodhd_adapter.py via market_data.get_daily/get_bars, API key in secrets", cache: "data/cache/*.csv cache-through, disposable; refreshed by the creation loop when last bar < today", witnesses: 1, keys_it_could_make_real: [universe, positions, perf, stress, trials, buckets, fabric, targeting, edge]}
+  - {name: kraken_public, provides: "venue reference prices (sentinel identity check), venue fill history + fee tiers (TradesHistory/TradeVolume — the measured 40/80bps schedules)", fetch: scripts/fetch_kraken_reference.py + read-only API, cache: reference snapshot on disk, witnesses: 1, keys_it_could_make_real: [fills, orders, envelopes]}
+  - {name: IBKR, provides: "broker order path (equity; one real ISUS fill 2026-08-05); NO market data subscription (unpriced, open-items #38)", fetch: adaptive_apex/connectors + runtime LiveIBKRAdapter, cache: none, witnesses: 1, keys_it_could_make_real: [orders, fills, positions, recon, money]}
+  - {name: certified_halal_etf_holdings, provides: "catalogue instrument discovery (addendum 235)", fetch: adaptive_apex/prospecting/catalogue_discovery.py, cache: config/instrument_universe_discovered.yaml, witnesses: 1, keys_it_could_make_real: [universe]}
+  # cross-provider witnessing exists in ONE place today: crypto series identity is
+  # checked EODHD-cache vs Kraken-reference (sentinel IDENTITY_MAX_RATIO) — two
+  # independent providers witnessing one fact. No PRICE is dual-sourced; nothing
+  # reaches MX-10's three-witness bar.
+
+sim_split:
+  # Split rule applied: "real" = the value is the estate's own record (a ruling,
+  # a receipt, a measured result, a registered figure) — real regardless of
+  # market feeds. "sim-until-feeds" = the value prices something against the
+  # market; today every market price is single-witness EODHD cache, and MX-10
+  # requires witnessed feeds before the [SIM] mark drops.
+  real_today: [asOf, tick, status, goal, checkers, harmony, authority, workorders, wip, tasks, targeting, trials, effects, runbooks, heartbeats, joints, loops, learners, lq, learned, escal, nearmiss, attest, gaps, changes, tiers, strategies, exams, sched, buckets, fabric, compliance, sharia, dataNeeds, remedy, components, parts, arch, drift, edge, verdicts, latency, kk, alive]
+  sim_until_feeds: [positions, universe, perf, money, fills, orders, envelopes, stress, appgrid, cal, alloc, inbox, recon, schedules]
+  # note: the second list mixes two causes — market-priced keys awaiting witnessed
+  # feeds (positions marks, universe px/cap, perf, money, fills, orders, envelopes
+  # sim-flag per CR-019, stress marks) and keys that are missing/wrong-shape
+  # outright (appgrid, cal, alloc, inbox, recon, schedules) which are [SIM]
+  # a fortiori until their CRs land.
+
+enforcement:   # the 12 hard gates, in the design's order -> nearest backend test
+  - {gate: "UI is never authority: every consequential command server-validated", test: none, file: null}
+    # backend equivalent exists (T2 gate refusals, fail-closed accesses) but the click-refusal path is bridge net-new
+  - {gate: "Screen-on-touch + bounded standing authorisation only", test: test_screening_as_of, file: tests/test_screening_as_of.py}
+    # per-decision dated screening is pinned; the BOUNDED-standing-authorisation half has no object and no test (schedules: missing)
+  - {gate: "Content is not command", test: none, file: null}
+    # nearest pin: tests/test_tester_intake.py — the feed is cache, never truth; no ingested-data-to-instruction path exists to test
+  - {gate: "No fabricated data: gaps disclosed, [SIM] marked", test: test_t7_unmeasured_components_are_declared_as_stated_gaps, file: tests/test_cost_registry_conformance.py}
+    # the backend's own form of this law: unmeasured components are stated gaps, never silent zeros
+  - {gate: "Nothing scrubbed: corrections file as reversals beside originals", test: test_claude_md_makes_no_stale_claims (mechanical half), file: tests/test_claude_md_makes_no_stale_claims.py}
+    # plus the append-only snapshot monitor (tests/test_health_monitor_break_tests.py); strike-with-dated-note is the estate's standing rule
+  - {gate: "Red = loss/fail/kill only", test: none, file: null}                      # UI-only
+  - {gate: "FE-R4: adapts from choices only, no attention telemetry", test: none, file: null}
+    # vacuously satisfied — the backend collects no attention/dwell telemetry anywhere; nothing to test against
+  - {gate: "One truth: the UI never computes it; contract/ read-only", test: test_the_undated_config_scalar_cannot_match_a_superseded_schedule, file: tests/test_cost_registry_pipeline_integration.py}
+    # R-002's fix IS the backend's one-truth law; this test pins the one known copy-drift limitation
+  - {gate: "Local-only: 127.0.0.1, telemetry off, no vendor calls", test: none, file: null}
+    # bridge-scoped; the backend necessarily calls its data vendor — the gate governs the UI surface, which does not exist yet
+  - {gate: "NO LEVERAGE (CA-001) / no shorting (CA-002)", test: "cost-registry side validation ('side must be BUY or SELL_TO_CLOSE... no short side')", file: tests/test_cost_registry_conformance.py}
+    # long-only spot is enforced in code at the cost layer; no margin/borrow field exists anywhere in the estate (deliberately — 'no borrow or financing fields' in cost_registry.py)
+  - {gate: "Wide surfaces render full width (masonry rule)", test: none, file: null}  # UI-only, sweep-enforced
+  - {gate: "Weight follows importance", test: none, file: null}                       # UI-only, sweep-enforced
+
+orphans:   # backend capabilities with no design surface, computable against v107
+  - {capability: "bitemporal cost registry (dated fee schedules, supersede-not-overwrite, stated gaps)", where: adaptive_apex/execution/cost_registry.py, produces: decision, note: "envelopes now carry the registry's BASIS sentences (CR-019) but no L-key renders schedule HISTORY or the stated gaps; the no-default refusal is load-bearing for every cost figure the UI will show"}
+  - {capability: "136-scenario oracle suite + gate scorer (G-gate scoring, effective-N)", where: adaptive_apex/scenarios/ + gate_scorer, produces: record, note: "partially visible through stress/exams; the per-domain scenario verdicts have no surface"}
+  - {capability: "regime estimation loops (per-asset + cross-asset joint view)", where: scripts/regime_loop.py + scripts/cross_asset_loop.py + runtime/regime_parameters.py, produces: input, note: "MX-02 names regime as future bus fields; the standing loops and the fitted estimator have no key today"}
+  - {capability: "G1-CERT screened-vs-compliant claim gate", where: adaptive_apex/compliance/g1_cert.py, produces: decision, note: "gates what may be ASSERTED about Sharia status outside engineering — the sharia surface shows screening state but not the claim gate itself"}
+  - {capability: "vault §-reference graph tooling (sectiongraph backlinks/report)", where: tools/sectiongraph.py, produces: record, note: "feeds what MX-27's governance graph needs, but the tool and its edge counts have no key"}
+  - {capability: "capability inventory (generated does-this-exist check)", where: tools/capability_inventory.py, produces: none, note: "session tooling by design; listed so it is not mistaken for missing"}
+  - {capability: "health opportunity replay (fix class I — Hussain's ruled list replayed through stage probers)", where: adaptive_apex/health/stage_probers.py + data/health/opportunity_list.json, produces: health, note: "edge.missed is the nearest key; the replay receipts and per-stage attribution are richer than the key's shape"}
+
+findings:
+  - looked_for: "design/apex_design.yaml, CHARTER.md, BACKEND_DISCOVERY.md, contract/, apex-contract skill"
+    searched: "repo root; find over C:/dev (all of AdaptiveApex incl. sibling repos); AMOS-vault; user+project .claude/skills; the session's available-skills list"
+    conclusion: "NONE existed on this machine at first write. RESOLVED: the operator provided the design YAML, then the full charter (v39 zip, superseded same day by v41 at C:/dev/AdaptiveApex/apex_wiring_charter_v41). NOTE: the v39 working copy was deleted in the v41 swap and this file plus the Session-1 outputs were restored from session context — the backend was NOT re-read; commit b0ee305 facts stand"
+  - looked_for: "an HTTP surface"
+    searched: "grep flask/fastapi/uvicorn/http.server/HTTPServer over adaptive_apex/, scripts/, runtime/"
+    conclusion: "none — bridge/serve.py would be the repo's first HTTP surface (charter D1/D3 answer: no existing surface)"
+  - looked_for: "CI / hooks"
+    searched: ".github/, .git/hooks/"
+    conclusion: "no CI, no active hooks; enforcement is the local pytest suite run under the estate's standing rules"
+  - looked_for: "bugs noticed in passing (NOT fixed, per session rules)"
+    searched: "data/tester/t2_status.json; vault open-items"
+    conclusion: "live defect: BH-ISUS-001 REFUSED at T2 with `no cost dial for class 'unknown'`; decisions.jsonl has no stable id and trade_id collides (open-items #30) — both land directly on the orders key's wrong-shape status; LiveIBKRAdapter.get_order_status field bug (#40) breaks the VERIFIED-from-venue obligation"
+  - looked_for: "record chaining / signatures"
+    searched: "adaptive_apex/health/ledger.py, harness ledger rows"
+    conclusion: "no hashing or chaining on any ledger; tamper evidence is the append-only snapshot monitor + git, not cryptography — input_record.step2 (hash chain + passkey, MX-07) is entirely net-new backend work"
+  - looked_for: "expansions of the ledger keys 'kk' and 'lq'"
+    searched: "the design YAML full text; backend stores by association (table_k.json; learning/liquidity candidates)"
+    conclusion: "lq RESOLVED by CR-015 (H32's five learner questions; learning_health.py; derivable). kk remains unexpanded in 1.9.0 — joined to table_k.json on the look-page association (LOW confidence), CR-021 asks"
+
+summary:
+  counts: {exists: 11, derivable: 37, missing: 6, wrong_shape: 4}
+  # exists: asOf, authority, checkers, effects, goal, harmony, runbooks, targeting, tick, wip, workorders
+  # missing: alloc, appgrid, cal, inbox, money, schedules   (lq resolved -> derivable by CR-015)
+  # wrong-shape: fills, learned, orders, recon              (envelopes resolved -> derivable by CR-019)
+  least_certain:
+    - "kk: still undefined in 1.9.0 — joined to table_k.json by page association only (CR-021 asks for the one-line definition)"
+    - "orders/fills at the venue: the VERIFIED-from-venue obligation collides with known defects (#30 no stable ids, #40 status-field bug) — how much of the orders key is wrong-shape vs missing depends on whether decisions.jsonl is the intended store at all"
+    - "learned vs CR-007: evidence and effects are real but receipts do not exist anywhere; whether Session 3 emits an empty ledger or waits for MX-07 changes the Overview slice"
+    - "the money key: nothing real exists until live trading starts — Stage-1 exit (goal contract M5) gates it, so its timeline is governance, not engineering"
+    - "scheduled-task inventory: the 5-min watcher task is confirmed; the 02:30 nightly is inferred from runner.log timestamps only"
+  no_place_in_design: [bitemporal cost schedule history + stated gaps, per-domain scenario verdicts, regime loops + fitted estimator, G1-CERT claim gate, sectiongraph governance-graph tooling, opportunity replay receipts]

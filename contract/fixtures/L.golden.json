@@ -1,0 +1,2182 @@
+{
+ "asOf": "Tue 3 Sep, 09:52",
+ "money": {
+  "total": 13420,
+  "goal": 100000,
+  "month": 980,
+  "pace": 18
+ },
+ "status": "on-track",
+ "heartbeats": {
+  "total": 10,
+  "missed": 0,
+  "lastIncident": "yesterday 14:10 · resolved · cause: config flag — now under ruling"
+ },
+ "tasks": [
+  {
+   "do": "Name 10 currencies and 10 commodities",
+   "wy": "The paperwork is stuck without them. Only you may choose money scope.",
+   "t": "2 min"
+  },
+  {
+   "do": "Approve the speed-label rule",
+   "wy": "One tap. Reports get sharper.",
+   "t": "1 tap"
+  },
+  {
+   "do": "Set money limits — or accept ours",
+   "wy": "Two papers wait on these numbers.",
+   "t": "1 tap"
+  },
+  {
+   "do": "Do 2 practice rounds",
+   "wy": "Your weakest skill is up next in a real decision.",
+   "t": "1 min"
+  }
+ ],
+ "changes": [
+  {
+   "t": "Config flag moved under ruling — needs signature",
+   "tags": [
+    "eng"
+   ],
+   "when": "yesterday"
+  },
+  {
+   "t": "2 instruments entered the screen queue",
+   "tags": [
+    "sch"
+   ],
+   "when": "Mon"
+  },
+  {
+   "t": "Cost model: one family re-prices Friday",
+   "tags": [
+    "eng",
+    "inv"
+   ],
+   "when": "Mon"
+  },
+  {
+   "t": "First test verdicts mature Sep 16",
+   "tags": [
+    "inv",
+    "own"
+   ],
+   "when": "dated"
+  }
+ ],
+ "compliance": {
+  "held": 3,
+  "pending": 2,
+  "purification": "none due",
+  "dossiers": "7 of 10"
+ },
+ "perf": {
+  "ret": "+9.8%",
+  "bench": "+2.1%",
+  "worst": "−4.2%",
+  "ceiling": "−8%"
+ },
+ "gaps": [
+  "Crowding unmeasured — sizing stays capped",
+  "6 of 11 strategy types untried",
+  "Live execution untested until pilot"
+ ],
+ "parts": [
+  [
+   "Paper trader",
+   "≤15 min",
+   "09:52",
+   "live"
+  ],
+  [
+   "Price feed",
+   "≤60 s",
+   "09:52",
+   "live"
+  ],
+  [
+   "Sharia screen",
+   "on touch",
+   "09:51",
+   "live"
+  ],
+  [
+   "Sprint engine",
+   "≤5 min",
+   "09:50",
+   "live"
+  ],
+  [
+   "Receipts pipeline",
+   "≤15 s",
+   "09:52",
+   "live"
+  ],
+  [
+   "Health tester",
+   "nightly 03:30",
+   "03:04",
+   "live"
+  ],
+  [
+   "Watchdog itself",
+   "drilled nightly",
+   "03:04",
+   "live"
+  ]
+ ],
+ "tick": "render_pages · 09:52:04 · ledgers → L · 26 sections · one file, re-read each tick",
+ "alive": {
+  "deadline": "15 min — record ALV-D1",
+  "median": "6 m 40 s",
+  "worst": "11 m 12 s (2 Sep)"
+ },
+ "goal": {
+  "version": "GC-3",
+  "visionGaps": 1,
+  "deskQ": "Milestone 3 has no done-measure date — is £25k a target or a consequence?",
+  "milestones": [
+   [
+    "First matured verdicts",
+    "Sep 16",
+    "done-measure: 41 verdicts scored, channel precision on file"
+   ],
+   [
+    "First live pilot",
+    "on T2 gate",
+    "done-measure: one class live · reconciliation clean 5 days"
+   ],
+   [
+    "£25k in book",
+    "undated — vision gap",
+    "done-measure: money ledger crosses, after fees"
+   ]
+  ],
+  "transitions": [
+   [
+    "Paper → Pilot",
+    "gate: scholar per-class sign-off + drill pass"
+   ],
+   [
+    "Pilot → Ramp",
+    "gate: 30 clean reconciliation days + ramp review"
+   ]
+  ]
+ },
+ "checkers": [
+  [
+   "Alive",
+   "fine"
+  ],
+  [
+   "Correct",
+   "fine"
+  ],
+  [
+   "Productive",
+   "watch"
+  ],
+  [
+   "Aligned",
+   "fine"
+  ],
+  [
+   "Improving",
+   "fine"
+  ],
+  [
+   "In-harmony",
+   "fine"
+  ],
+  [
+   "Goal-true",
+   "watch"
+  ]
+ ],
+ "components": {
+  "total": 50,
+  "graded": 44,
+  "watch": 4,
+  "notGraded": 2,
+  "sample": [
+   [
+    "Universe map",
+    "fine",
+    "Correct · authority EARNED"
+   ],
+   [
+    "Cost model",
+    "watch",
+    "failing lens: Productive — one family at 1.3×"
+   ],
+   [
+    "Sharia screen",
+    "fine",
+    "Aligned · authority EARNED"
+   ],
+   [
+    "Fabric ranker",
+    "not graded",
+    "test absent — gap WO-018, filed the day it appeared"
+   ]
+  ]
+ },
+ "learners": [
+  [
+   "Regime reader",
+   [
+    1,
+    1,
+    1,
+    1,
+    1
+   ]
+  ],
+  [
+   "Edge finder",
+   [
+    1,
+    1,
+    0,
+    1,
+    1
+   ]
+  ],
+  [
+   "Cost forecaster",
+   [
+    1,
+    1,
+    1,
+    1,
+    1
+   ]
+  ],
+  [
+   "Attention allocator",
+   [
+    1,
+    0,
+    1,
+    1,
+    1
+   ]
+  ],
+  [
+   "Crowding proxy",
+   [
+    0,
+    0,
+    0,
+    1,
+    0
+   ]
+  ],
+  [
+   "Sizing model",
+   [
+    1,
+    1,
+    1,
+    0,
+    1
+   ]
+  ],
+  [
+   "Exit tuner",
+   [
+    1,
+    1,
+    1,
+    1,
+    1
+   ]
+  ],
+  [
+   "Calibration coach",
+   [
+    1,
+    1,
+    1,
+    1,
+    0
+   ]
+  ],
+  [
+   "Adaptive nav (preference — forgettable)",
+   [
+    1,
+    1,
+    1,
+    1,
+    1
+   ]
+  ]
+ ],
+ "lq": [
+  "improving",
+  "disciplined",
+  "not overfitting",
+  "not frozen",
+  "forgets correctly"
+ ],
+ "joints": [
+  [
+   "Look → Make",
+   "12 hand-offs · median 1.8 h · reconciled 12/12"
+  ],
+  [
+   "Make → Prove",
+   "8 hand-offs · median 0.4 h · reconciled 8/8"
+  ],
+  [
+   "Prove → allocator",
+   "5 decisions · median 2 m · reconciled 5/5"
+  ],
+  [
+   "Health → all",
+   "9 findings → 9 work orders · 0 orphaned"
+  ]
+ ],
+ "harmony": "GREEN — all four joints fired each other this week",
+ "workorders": [
+  {
+   "id": "WO-014",
+   "c": "Cost model",
+   "lens": "Productive",
+   "sev": "high",
+   "sym": "one family re-prices at 1.3× budget",
+   "ev": "fills 12 Jun–2 Sep",
+   "loc": "cost/model.py · spec §C4 · R-CL-13 · 3 dependents · paper lane",
+   "env": "re-fit within ±20% of priors · no schema change",
+   "ver": "re-run fills vs budget · pass ≤ 1.05×",
+   "dont": "do not touch the fee schedule",
+   "cls": "C",
+   "origin": "H27"
+  },
+  {
+   "id": "WO-018",
+   "c": "Fabric ranker",
+   "lens": "Correct",
+   "sev": "high",
+   "sym": "no attestation test — completeness rule fails",
+   "ev": "harness ledger: 0 runs",
+   "loc": "fabric/rank.py · spec §P-R33 · no ruling cited (orphan)",
+   "env": "add test only · behaviour frozen",
+   "ver": "harness run at seed 7 green",
+   "dont": "no refactor in the same change",
+   "cls": "C",
+   "origin": "H30"
+  },
+  {
+   "id": "WO-021",
+   "c": "Envelope table",
+   "lens": "Aligned",
+   "sev": "med",
+   "sym": "money limits are defaults, not choices",
+   "ev": "preference record absent",
+   "loc": "governor/envelope · T-R18",
+   "env": "input only",
+   "ver": "signed input lands",
+   "dont": "—",
+   "cls": "I",
+   "origin": "H28"
+  },
+  {
+   "id": "WO-009",
+   "c": "Volume cache",
+   "lens": "Productive",
+   "sev": "med",
+   "sym": "B2 — volume discarded at the cache",
+   "ev": "gap register",
+   "loc": "data/cache.py · capability B2",
+   "env": "one config line",
+   "ver": "volume series non-null for 24 h",
+   "dont": "no backfill fabrication",
+   "cls": "D",
+   "origin": "H27"
+  }
+ ],
+ "wip": {
+  "cap": 8,
+  "open": 4
+ },
+ "runbooks": [
+  {
+   "sym": "Heartbeat missed",
+   "checks": "process up? · clock skew? · queue depth?",
+   "cause": "enable flag (61% of history)",
+   "cls": "R",
+   "vind": "11 of 13 vindicated",
+   "act": "Re-run within rules"
+  },
+  {
+   "sym": "Cost overrun on a family",
+   "checks": "venue fees changed? · spread regime? · fill sizes?",
+   "cause": "spread regime (55%)",
+   "cls": "D",
+   "vind": "6 of 8 vindicated",
+   "act": "Request the data refresh"
+  },
+  {
+   "sym": "Exam pass-rate collapse in a batch",
+   "checks": "data revision? · seed drift? · bar gaps?",
+   "cause": "data revision (70%)",
+   "cls": "C",
+   "vind": "hand-off",
+   "act": "Hand to Claude Code"
+  }
+ ],
+ "envelopes": [
+  {
+   "cls": "Spot crypto majors",
+   "slots": 3,
+   "floor": null,
+   "ceiling": 450,
+   "used": 412,
+   "headroom": 38,
+   "st": "open",
+   "basis": "measured last-phase spend £412 — pre-filled from the fill journal",
+   "sim": true
+  },
+  {
+   "cls": "Equities (screened)",
+   "slots": 2,
+   "floor": 5445,
+   "ceiling": 1000,
+   "used": 0,
+   "headroom": 0,
+   "st": "not-viable",
+   "basis": "NOT VIABLE: cost floor £5,445 (flat fee vs 5.51bps model at ibkr) exceeds the ceiling £1,000 — the class cannot be traded economically at this size",
+   "sim": true
+  },
+  {
+   "cls": "Gold-backed tokens",
+   "slots": 1,
+   "floor": null,
+   "ceiling": 150,
+   "used": 150,
+   "headroom": 0,
+   "st": "open",
+   "basis": "measured last-phase spend £150 — fully deployed",
+   "sim": true
+  },
+  {
+   "cls": "Futures",
+   "slots": null,
+   "floor": null,
+   "ceiling": null,
+   "used": 0,
+   "headroom": 0,
+   "st": "gated",
+   "basis": "no envelope until per-contract sign-off — the Sharia conveyor decides the class first (CA-002)",
+   "sim": true
+  }
+ ],
+ "targeting": [
+  [
+   "SOL-USD · fast trend",
+   "stamp LO-2214",
+   "ranked 1 — activity × extractability · crowding read: low"
+  ],
+  [
+   "BTC-USD · slow trend",
+   "stamp LO-2199",
+   "ranked 2 — long-leg share 0.7 · crowding read: med"
+  ],
+  [
+   "ETH-USD · watch",
+   "stamp LO-2231",
+   "ranked 5 — trend unclean · PINNED by you 22 Aug: “staking ruling watch” — shown on the row, as ruled"
+  ]
+ ],
+ "buckets": {
+  "fams": [
+   [
+    "Trend",
+    "3 members",
+    "plateau verdict · pooled cells 12 · convention v4 · time_series"
+   ],
+   [
+    "Breakout",
+    "2 members",
+    "cliff at 4 h · convention v3 · time_series"
+   ],
+   [
+    "Carry",
+    "1 member",
+    "decayed member G-07b at weight 0 — flagged, kept for the record"
+   ]
+  ],
+  "tfs": [
+   [
+    "1 h",
+    "vetted volume ✓"
+   ],
+   [
+    "4 h",
+    "conditional — B7 blocks non-crypto"
+   ],
+   [
+    "1 d",
+    "vetted ✓"
+   ]
+  ],
+  "census": "screen census: 340 listings · 12 through first screen · 4 on the book"
+ },
+ "exams": {
+  "sample": [
+   {
+    "s": "M12-3 · fast trend",
+    "gates": "gates 1–5 ✓✓✓✓✓",
+    "dsr": "DSR 0.31",
+    "n": "effective N 41 (58 raw · 3 clusters)",
+    "pbo": "PBO 12%",
+    "kc": "doors KC1–KC5 all open",
+    "f28": "F28 break-points: cost 1.6× · vol ½ · gap 2.2σ · regime flip · crowding 3×"
+   },
+   {
+    "s": "B-7 · breakout variant",
+    "gates": "gates ✓✓✗ — stopped at gate 3",
+    "dsr": "DSR −0.04",
+    "n": "effective N 22",
+    "pbo": "PBO 61%",
+    "kc": "KC2 ✗ — door closed, exam ends there",
+    "f28": "— (no profile for the dead)"
+   }
+  ],
+  "multi": {
+   "name": "M-3 · multi-asset",
+   "verdict": "retired — no incremental edge",
+   "parts": "decomposition: passive 62% · diversification 31% · selection 7% — the singles-twin matched it"
+  },
+  "checklist": [
+   [
+    "Data window",
+    "filled · station 2"
+   ],
+   [
+    "Cost assumption",
+    "filled · station 3"
+   ],
+   [
+    "Crowding treatment",
+    "SPEC SILENT — advancement blocked: the spec names no treatment, so no station may assume one"
+   ],
+   [
+    "Regime labels",
+    "filled · station 4"
+   ]
+  ]
+ },
+ "trials": {
+  "raw": 58,
+  "eff": 41,
+  "clusters": 3,
+  "kc4": "adaptive queries (KC4): 9 of 40 consumed",
+  "zero": [
+   "Fabric ranker",
+   "new PAXG carry variant"
+  ]
+ },
+ "kk": [
+  [
+   "Momentum (12-1)",
+   "Jegadeesh & Titman 1993 · long-leg share 0.7",
+   "on screen — citation travels with it"
+  ],
+  [
+   "Post-earnings drift",
+   "Ball & Brown 1968",
+   "blocked by B1 — no fundamentals feed"
+  ],
+  [
+   "Carry",
+   "Koijen et al. 2018",
+   "live as G-07 · citation intact end-to-end"
+  ]
+ ],
+ "remedy": [
+  [
+   "4 h trend, non-crypto",
+   "shortfall N 26",
+   "remedy: parked + P-R9 acquisition proposal (B7 unlock)"
+  ],
+  [
+   "FX carry",
+   "shortfall N 40",
+   "remedy: parked — B3 names await Hussain"
+  ]
+ ],
+ "tiers": {
+  "split": "tier budget 50 / 35 / 15",
+  "survival": "T1: 8 of 20 survive · T2: 3 of 9 · T3: 1 of 4",
+  "next": "re-ruling 27 Sep — expect shrinkage in T3"
+ },
+ "sched": [
+  [
+   "M12-3",
+   "E 0.9 × W 0.8 × D 0.6 ÷ F 2 = 0.216",
+   "slot 1 · filled"
+  ],
+  [
+   "G-07",
+   "E 0.6 × W 0.9 × D 0.8 ÷ F 4 = 0.108",
+   "slot 2 · filled"
+  ],
+  [
+   "B-4",
+   "0.084 — held by hysteresis: would need +15% to displace",
+   "loser, kept on the table"
+  ],
+  [
+   "ETH watch",
+   "pinned by you · counterfactual: would rank 5",
+   "pin · reason on the row"
+  ]
+ ],
+ "nearmiss": {
+  "tester": "cost dial approached breach ×3 this month (peak 0.94 of limit) · drawdown dial quiet 41 days",
+  "silences": "no alarm from the crowding channel in 60 days — an unproven channel, not a calm one"
+ },
+ "verdicts": {
+  "due": "Sep 16 · 41 maturing",
+  "sample": [
+   [
+    "V-102 · M12-3 · matured 12 Aug",
+    "VINDICATED — flagged before the fade"
+   ],
+   [
+    "V-98 · B-2 · matured 30 Jul",
+    "WRONG — flagged, no fade · precision debited in the open"
+   ]
+  ],
+  "channels": "exam channel: precision 0.71 · recall 0.55 · coverage 0.8 — authority PROVISIONAL until Sep 16"
+ },
+ "alloc": {
+  "sample": "slot decision 22 Aug (M12-3 over B-4) vs paper counterfactual: +0.6% net — vindicated"
+ },
+ "stress": [
+  [
+   "M12-3",
+   "flash-crash margin −2.1% ✓ · liquidity-drought +0.4% AMBER — watch, never retire on stress · fee-shock ✓"
+  ],
+  [
+   "G-07",
+   "all adversarial classes ✓ · worst margin +1.9%"
+  ]
+ ],
+ "latency": {
+  "constraint": "binding constraint this phase: signature latency — 9 days lost (papers waiting)",
+  "wip": "WIP 4 of 8 — cap holding",
+  "lanes": "fast lane 12 decisions · median 3.1 s — slow lane 5 · median 2.2 days"
+ },
+ "fabric": {
+  "universe": "snapshot U-44 · 340 listings · version 12",
+  "frontier": "frontier ledger: 7 patches open · reserve price 0.3 · banked budget 11 units",
+  "density": "evidence-density floor 0.2 — 2 patches below, excluded and named",
+  "coverage": "coverage matrix: 18 of 33 family × clock cells touched"
+ },
+ "appgrid": {
+  "rows": [
+   [
+    "Spot crypto × 1 h",
+    "max DD 8% · time-under-water 11 d",
+    "ok"
+   ],
+   [
+    "Spot crypto × 1 d",
+    "max DD 6% · TUW 24 d",
+    "ok"
+   ],
+   [
+    "Equities × 1 d",
+    "data-gated (B1) — greyed until the feed exists",
+    "gated"
+   ],
+   [
+    "Gold × 1 d",
+    "max DD 3% · TUW 9 d",
+    "ok"
+   ]
+  ],
+  "whatif": "what-if: raise BTC-1d +5% → stop-out likelihood 4.1% → 5.3% · sizing ceiling +£38 — adopt files an input at the batch boundary"
+ },
+ "inbox": [
+  {
+   "t": "Why the exam deflates its bar",
+   "st": "unread",
+   "s1": "The more you try, the higher the bar — so luck can’t sneak through.",
+   "s2": "41 effective trials lift the pass bar by ~0.1 Sharpe per doubling.",
+   "s3": "Deflated Sharpe ratio per Bailey & López de Prado; effective N from cluster correction; the bar is recomputed at each batch boundary."
+  },
+  {
+   "t": "What a reversal really is",
+   "st": "unread",
+   "s1": "A correction filed beside the original — both stay forever.",
+   "s2": "3 reversals on file · 0 scrubbed · append-only verified nightly.",
+   "s3": "Reversal records carry rev:true and cite the original id; the ledger hash chain makes deletion detectable."
+  },
+  {
+   "t": "Costs: the pessimism budget",
+   "st": "read",
+   "s1": "Practice fills are priced at the worse side on purpose.",
+   "s2": "Measured 0.096% vs 0.10% budget — pessimism holding.",
+   "s3": "Fees + spread + slippage budget, reconciled daily against real venue fills."
+  },
+  {
+   "t": "Crowding — the unmeasured risk",
+   "st": "saved",
+   "s1": "We can’t see who trades beside us, so size stays capped.",
+   "s2": "Cap costs an estimated 0.4%/yr — the Mirror prices it weekly.",
+   "s3": "Two vendor quotes on the Data page; the crowding read on targeting rows is a proxy, graded C."
+  }
+ ],
+ "dataNeeds": {
+  "status": [
+   [
+    "B1 · fundamentals",
+    "absent"
+   ],
+   [
+    "B2 · volume",
+    "free fix queued"
+   ],
+   [
+    "B3 · FX names",
+    "awaits Hussain"
+   ],
+   [
+    "B4 · depth",
+    "absent"
+   ],
+   [
+    "B5 · news",
+    "absent"
+   ],
+   [
+    "B6 · on-chain",
+    "partial"
+   ],
+   [
+    "B7 · intraday non-crypto",
+    "blocked"
+   ],
+   [
+    "B8 · corporate actions",
+    "vendor quoted"
+   ]
+  ],
+  "ranked": "ranked: free first (B2 config line) → yours (B3 names · B7 ranking) → paid (B1 ~£9/mo · B8 quote in) → last (B5 news)"
+ },
+ "sharia": {
+  "steps": [
+   [
+    "1 · Activity",
+    "what the asset is and does — fails here can never pass"
+   ],
+   [
+    "2 · Structure",
+    "no interest, no impermissible contract"
+   ],
+   [
+    "3 · Ratios",
+    "screened thresholds where applicable"
+   ],
+   [
+    "4 · Ongoing",
+    "re-screened at the moment of every touch"
+   ],
+   [
+    "5 · Purification",
+    "incidental income computed and given away"
+   ]
+  ],
+  "shelves": [
+   [
+    "Compliant — held",
+    "3"
+   ],
+   [
+    "Compliant — watchlist",
+    "9"
+   ],
+   [
+    "Pending dossier",
+    "2"
+   ],
+   [
+    "Failed — never expressible",
+    "9 this week"
+   ]
+  ],
+  "override": "Stricter: any time, one tap, no reference needed. Passing an item: requires a scholar or council reference on file. Activity fails: can never be overridden — by construction.",
+  "dossiers": "spot & equity: signed per-class (on file) · futures: per-contract conveyor — 2 contracts queued, each awaiting the three R-CL-21 conditions and a one-word confirmation",
+  "purif": [
+   [
+    "Q2",
+    "£0.00 — none due"
+   ],
+   [
+    "Q3",
+    "accrues with first income · method per your R-CL-19 note"
+   ]
+  ],
+  "transfer": "gate holder today: Hussain — transfers to an external authority when appointed (T2+ resolution)"
+ },
+ "recon": {
+  "broker": "daily broker reconciliation 03:20 — clean 34 days · a break halts orders automatically, then tells you",
+  "corp": "corporate-action adjustment layer current · next known action: none",
+  "keys": "trade-only API keys — no withdrawal scope · verified 1 Sep",
+  "backup": "last restore drill 12 Aug ✓ · next due 12 Oct",
+  "bind": "console bound to 127.0.0.1 · telemetry off · zero vendor calls from this page"
+ },
+ "loops": {
+  "line": "single-instrument 38 · multi 3 · family coverage 5 of 11 tried (6 untried) · pass by bar: 1 h 22% · 4 h 31% · 1 d 18% · pilot-ready 2",
+  "recs": [
+   [
+    "Try 4 h trend, non-crypto",
+    "evidence 0.7 × appetite fit 0.9 — blocked by B7; accepting files the P-R9 proposal"
+   ],
+   [
+    "Retire the B-7 breakout variant",
+    "evidence 0.8 — three clean kills on unseen data"
+   ]
+  ]
+ },
+ "edge": {
+  "pred": "fabric predictor: rank-IC 0.11 vs target 0.10 — vindication P-R40 on file",
+  "missed": [
+   [
+    "4 h trend family",
+    "passed the exam · never flagged — the attention budget ran out first"
+   ],
+   [
+    "M-3 twin",
+    "passed · data-blocked (B7) — the data gap and the edge gap are the same gap"
+   ]
+  ],
+  "gaps": [
+   "crowding term unmeasured — today’s read is a proxy, graded C",
+   "event family (news) entirely dark — B5"
+  ]
+ },
+ "cal": [
+  [
+   "Fri 6 Sep",
+   "batch 13 boundary · checkpoint"
+  ],
+  [
+   "Mon 9 Sep",
+   "weekly re-screen sweep"
+  ],
+  [
+   "Fri 13 Sep",
+   "checkpoint · envelope review"
+  ],
+  [
+   "Mon 16 Sep",
+   "41 verdicts mature — channel scoring begins"
+  ],
+  [
+   "Fri 27 Sep",
+   "tier re-ruling"
+  ],
+  [
+   "Oct",
+   "ramp review — only if the pilot opens"
+  ]
+ ],
+ "escal": {
+  "chart": "finding-class control charts — silent-stop class: 1 → 0 since W-R02 · config-drift class: 3 in 30 d, above the control line → escalated to a process fix",
+  "fixes": [
+   "unified change template adopted (H33 escalation)",
+   "all enable flags under ruling (W-R02)"
+  ]
+ },
+ "effects": [
+  [
+   "inp-0448 · kill drill",
+   "effect at maturity: time-to-flat 2.1 s measured — ruling target met"
+  ],
+  [
+   "inp-0451 · R-CL-26 ratified",
+   "effect: 2 instruments entered the screen queue within the week"
+  ]
+ ],
+ "arch": {
+  "drift": "spec↔code drift: 46 convergent · 3 divergent · 1 absent (fabric ranker test)",
+  "gov": "governance gaps: 1 orphan citation (fabric/rank.py cites no ruling) · 0 rules without code",
+  "props": [
+   [
+    "Unify the change template",
+    "WAITING · value 8 ÷ cost 2",
+    "owner: Claude Code"
+   ],
+   [
+    "Fold near-miss density into the tester word",
+    "WAITING · value 6 ÷ cost 3",
+    "owner: Claude Code"
+   ],
+   [
+    "Auto-file remedy branches from shortfall N",
+    "WAITING · value 5 ÷ cost 3",
+    "owner: Claude Code"
+   ]
+  ],
+  "blockers": [
+   [
+    "Signature latency",
+    "value 9 ÷ cost 1 — owner: Hussain"
+   ],
+   [
+    "B7 intraday non-crypto",
+    "value 7 ÷ cost 4 — owner: Hussain (rank it)"
+   ],
+   [
+    "Crowding data decision",
+    "value 6 ÷ cost 5 — owner: Hussain"
+   ]
+  ]
+ },
+ "attest": {
+  "line": "harness ledger: 142 checks at 03:04 · seeds recorded · completeness: 48 of 50 components, 9 of 9 learners, 4 of 4 joints, all rulings questioned",
+  "gap": "2 components without a test — both shown as gaps on their own cards (WO-018 files one)"
+ },
+ "authority": {
+  "suites": [
+   [
+    "Alive suite",
+    "mutation recall 0.96 · false alarms 0.02 · EARNED"
+   ],
+   [
+    "Correct suite",
+    "recall 0.91 · EARNED"
+   ],
+   [
+    "Productive suite",
+    "recall 0.78 — below floor · AMBER-only until it recovers"
+   ],
+   [
+    "Storm mode",
+    "off — last on 2 Sep (incident), auto-reverted"
+   ]
+  ]
+ },
+ "strategies": [
+  {
+   "id": "M12-3",
+   "n": "M12-3 · fast trend",
+   "fam": "Trend",
+   "tf": "1h",
+   "sym": "SOL-USD",
+   "st": "allocated",
+   "w": "slot 1 · live paper",
+   "rec": "rcp-8f2a91 · sealed at spawn",
+   "stations": [
+    [
+     "Data window",
+     "filled"
+    ],
+    [
+     "Cost assumption",
+     "filled"
+    ],
+    [
+     "Crowding treatment",
+     "filled"
+    ],
+    [
+     "Regime labels",
+     "filled"
+    ]
+   ],
+   "exam": {
+    "g": [
+     1,
+     1,
+     1,
+     1,
+     1
+    ],
+    "dsr": "0.31",
+    "n": "41 eff (58 raw · 3 clusters)",
+    "pbo": "12%",
+    "kc": "KC1–KC5 open",
+    "f28": [
+     "cost 1.6×",
+     "vol ½",
+     "gap 2.2σ",
+     "regime flip",
+     "crowding 3×"
+    ]
+   },
+   "trust": {
+    "cons": "0.81 — steady across thirds",
+    "dd": "−4.1% worst, inside profile",
+    "stag": "none — still learning at the edges",
+    "wig": "wiggle 0.9 — parameters not knife-edge"
+   },
+   "stress": [
+    "flash-crash −2.1% ✓",
+    "liquidity-drought +0.4% AMBER — size capped",
+    "fee-shock ✓"
+   ],
+   "alloc": "E 0.9 × W 0.8 × D 0.6 ÷ F 2 = 0.216 · slot 1",
+   "verdicts": [
+    [
+     "V-102 · matured 12 Aug",
+     "VINDICATED — flagged before the fade"
+    ]
+   ],
+   "metrics": {
+    "net": "+£412",
+    "cagr": "21.4%",
+    "pf": "1.62",
+    "retdd": "3.1",
+    "maxdd": "-4.1%",
+    "trades": 58,
+    "win": "54%",
+    "stab": "0.81",
+    "cc": "6/6",
+    "fit": 78
+   }
+  },
+  {
+   "id": "G-07",
+   "n": "G-07 · carry",
+   "fam": "Carry",
+   "tf": "1d",
+   "sym": "PAXG-USD",
+   "st": "allocated",
+   "w": "slot 2 · live paper",
+   "rec": "rcp-2c77e0",
+   "stations": [
+    [
+     "All stations",
+     "filled"
+    ]
+   ],
+   "exam": {
+    "g": [
+     1,
+     1,
+     1,
+     1,
+     1
+    ],
+    "dsr": "0.24",
+    "n": "36 eff",
+    "pbo": "18%",
+    "kc": "open",
+    "f28": [
+     "cost 1.4×",
+     "vol ⅔",
+     "gap 1.8σ",
+     "regime flip",
+     "crowding 2×"
+    ]
+   },
+   "trust": {
+    "cons": "0.77",
+    "dd": "−2.9% worst",
+    "stag": "watch — flat six weeks",
+    "wig": "0.8"
+   },
+   "stress": [
+    "all classes ✓ · worst margin +1.9%"
+   ],
+   "alloc": "E 0.6 × W 0.9 × D 0.8 ÷ F 4 = 0.108 · slot 2",
+   "verdicts": [
+    [
+     "V-98 · matured 30 Jul",
+     "WRONG — flagged, no fade · precision debited"
+    ]
+   ],
+   "metrics": {
+    "net": "+£238",
+    "cagr": "12.9%",
+    "pf": "1.48",
+    "retdd": "2.6",
+    "maxdd": "-2.9%",
+    "trades": 44,
+    "win": "61%",
+    "stab": "0.77",
+    "cc": "6/6",
+    "fit": 71
+   }
+  },
+  {
+   "id": "B-4",
+   "n": "B-4 · breakout",
+   "fam": "Breakout",
+   "tf": "4h",
+   "sym": "BTC-USD",
+   "st": "passed",
+   "w": "held by hysteresis — needs +15%",
+   "rec": "rcp-51b3aa",
+   "stations": [
+    [
+     "All stations",
+     "filled"
+    ]
+   ],
+   "exam": {
+    "g": [
+     1,
+     1,
+     1,
+     1,
+     1
+    ],
+    "dsr": "0.19",
+    "n": "29 eff",
+    "pbo": "22%",
+    "kc": "open",
+    "f28": [
+     "cost 1.3×",
+     "vol ½",
+     "gap 2.0σ",
+     "regime flip",
+     "crowding 2×"
+    ]
+   },
+   "trust": {
+    "cons": "0.72",
+    "dd": "−5.0% worst",
+    "stag": "none",
+    "wig": "0.7 — watch the knife-edge"
+   },
+   "stress": [
+    "fee-shock +0.2% AMBER"
+   ],
+   "alloc": "0.084 — loser kept on the table, counterfactual shown",
+   "verdicts": [],
+   "metrics": {
+    "net": "+£101",
+    "cagr": "9.8%",
+    "pf": "1.31",
+    "retdd": "1.9",
+    "maxdd": "-5.0%",
+    "trades": 36,
+    "win": "49%",
+    "stab": "0.72",
+    "cc": "5/6",
+    "fit": 63
+   }
+  },
+  {
+   "id": "C-3",
+   "n": "C-3 · slow trend",
+   "fam": "Trend",
+   "tf": "1d",
+   "sym": "BTC-USD",
+   "st": "pilot-ready",
+   "w": "awaits envelope signature",
+   "rec": "rcp-90d1f4",
+   "stations": [
+    [
+     "All stations",
+     "filled"
+    ]
+   ],
+   "exam": {
+    "g": [
+     1,
+     1,
+     1,
+     1,
+     1
+    ],
+    "dsr": "0.27",
+    "n": "33 eff",
+    "pbo": "15%",
+    "kc": "open",
+    "f28": [
+     "cost 1.5×",
+     "vol ½",
+     "gap 2.1σ",
+     "regime flip",
+     "crowding 2×"
+    ]
+   },
+   "trust": {
+    "cons": "0.79",
+    "dd": "−3.3%",
+    "stag": "none",
+    "wig": "0.85"
+   },
+   "stress": [
+    "all ✓"
+   ],
+   "alloc": "queued — enters the table on pilot",
+   "verdicts": [],
+   "metrics": {
+    "net": "+£187",
+    "cagr": "11.2%",
+    "pf": "1.44",
+    "retdd": "2.8",
+    "maxdd": "-3.3%",
+    "trades": 39,
+    "win": "57%",
+    "stab": "0.79",
+    "cc": "6/6",
+    "fit": 69
+   }
+  },
+  {
+   "id": "S-2",
+   "n": "S-2 · trend, non-crypto",
+   "fam": "Trend",
+   "tf": "4h",
+   "sym": "—",
+   "st": "under exam",
+   "w": "gate 2 of 5 · data thin (B7)",
+   "rec": "rcp-aa1093",
+   "stations": [
+    [
+     "Data window",
+     "filled"
+    ],
+    [
+     "Cost assumption",
+     "filled"
+    ]
+   ],
+   "exam": {
+    "g": [
+     1,
+     1,
+     0,
+     0,
+     0
+    ],
+    "dsr": "—",
+    "n": "26 eff — shortfall, remedy filed",
+    "pbo": "—",
+    "kc": "at door 2",
+    "f28": []
+   },
+   "verdicts": [],
+   "metrics": {
+    "net": "—",
+    "cagr": "—",
+    "pf": "—",
+    "retdd": "—",
+    "maxdd": "—",
+    "trades": 26,
+    "win": "—",
+    "stab": "—",
+    "cc": "2/6",
+    "fit": 0
+   }
+  },
+  {
+   "id": "N-9",
+   "n": "N-9 · vol-breakout",
+   "fam": "Breakout",
+   "tf": "1h",
+   "sym": "ETH-USD",
+   "st": "at station",
+   "w": "BLOCKED — SPEC SILENT",
+   "rec": "rcp-3e8c12",
+   "stations": [
+    [
+     "Data window",
+     "filled"
+    ],
+    [
+     "Cost assumption",
+     "filled"
+    ],
+    [
+     "Crowding treatment",
+     "SPEC SILENT — advancement blocked: the spec names no treatment, so no station may assume one"
+    ],
+    [
+     "Regime labels",
+     "waiting"
+    ]
+   ],
+   "exam": null,
+   "verdicts": [],
+   "metrics": {
+    "net": "—",
+    "cagr": "—",
+    "pf": "—",
+    "retdd": "—",
+    "maxdd": "—",
+    "trades": 0,
+    "win": "—",
+    "stab": "—",
+    "cc": "0/6",
+    "fit": 0
+   }
+  },
+  {
+   "id": "E-1",
+   "n": "E-1 · your belief spawn",
+   "fam": "Trend",
+   "tf": "1h",
+   "sym": "SOL-USD",
+   "st": "spawned",
+   "w": "[shadow] · queued for the batch",
+   "rec": "rcp-shadow-77",
+   "stations": [
+    [
+     "Registered via the trial registry",
+     "counted"
+    ]
+   ],
+   "exam": null,
+   "verdicts": [],
+   "metrics": {
+    "net": "—",
+    "cagr": "—",
+    "pf": "—",
+    "retdd": "—",
+    "maxdd": "—",
+    "trades": 0,
+    "win": "—",
+    "stab": "—",
+    "cc": "0/6",
+    "fit": 0
+   }
+  },
+  {
+   "id": "B-7",
+   "n": "B-7 · breakout variant",
+   "fam": "Breakout",
+   "tf": "1h",
+   "sym": "BTC-USD",
+   "st": "retired",
+   "w": "died at door KC2",
+   "rec": "rcp-1f0be2",
+   "stations": [
+    [
+     "All stations",
+     "filled"
+    ]
+   ],
+   "exam": {
+    "g": [
+     1,
+     1,
+     0,
+     0,
+     0
+    ],
+    "dsr": "−0.04",
+    "n": "22 eff",
+    "pbo": "61%",
+    "kc": "KC2 ✗ — the exam ends there",
+    "f28": []
+   },
+   "death": "Cause of death: knowledge-check 2 — the effect vanished on unseen data. A clean kill outranks a weak pass; the trial was counted, the bar rose for everyone after.",
+   "verdicts": [],
+   "metrics": {
+    "net": "-£38",
+    "cagr": "-2.1%",
+    "pf": "0.94",
+    "retdd": "-0.3",
+    "maxdd": "-7.2%",
+    "trades": 22,
+    "win": "41%",
+    "stab": "0.44",
+    "cc": "2/6",
+    "fit": 11
+   }
+  },
+  {
+   "id": "M-3",
+   "n": "M-3 · multi-asset",
+   "fam": "Multi",
+   "tf": "1d",
+   "sym": "—",
+   "st": "retired",
+   "w": "no incremental edge",
+   "rec": "rcp-c4519d",
+   "stations": [
+    [
+     "All stations",
+     "filled"
+    ]
+   ],
+   "exam": {
+    "g": [
+     1,
+     1,
+     1,
+     1,
+     0
+    ],
+    "dsr": "0.11",
+    "n": "31 eff",
+    "pbo": "34%",
+    "kc": "open",
+    "f28": []
+   },
+   "death": "Cause of death: the simplicity gate. Decomposition — passive 62% · diversification 31% · selection 7%. The singles-twin matched it; a multi keeps its slot only for edge the twin cannot replicate (R-CL-28/29).",
+   "verdicts": [],
+   "metrics": {
+    "net": "+£64",
+    "cagr": "4.0%",
+    "pf": "1.12",
+    "retdd": "0.9",
+    "maxdd": "-4.6%",
+    "trades": 31,
+    "win": "52%",
+    "stab": "0.61",
+    "cc": "4/6",
+    "fit": 28
+   }
+  },
+  {
+   "id": "K-2",
+   "n": "K-2 · mean-revert",
+   "fam": "Mean-revert",
+   "tf": "1h",
+   "sym": "SOL-USD",
+   "st": "retired",
+   "w": "three clean kills",
+   "rec": "rcp-77aa08",
+   "stations": [
+    [
+     "All stations",
+     "filled"
+    ]
+   ],
+   "exam": {
+    "g": [
+     1,
+     1,
+     1,
+     0,
+     0
+    ],
+    "dsr": "0.02",
+    "n": "24 eff",
+    "pbo": "48%",
+    "kc": "stopped at 3",
+    "f28": []
+   },
+   "death": "Cause of death: three clean kills on unseen data, retirement accepted from the agent’s recommendation — signed inp-0451.",
+   "verdicts": [],
+   "metrics": {
+    "net": "-£12",
+    "cagr": "-0.8%",
+    "pf": "0.98",
+    "retdd": "-0.1",
+    "maxdd": "-3.8%",
+    "trades": 24,
+    "win": "47%",
+    "stab": "0.51",
+    "cc": "3/6",
+    "fit": 16
+   }
+  }
+ ],
+ "positions": [
+  {
+   "sym": "SOL-USD",
+   "qty": "2.84",
+   "cost": 1610,
+   "mark": 1742,
+   "pl": "+£132",
+   "plv": 132,
+   "by": "M12-3 · slot 1"
+  },
+  {
+   "sym": "PAXG-USD",
+   "qty": "0.42",
+   "cost": 980,
+   "mark": 1004,
+   "pl": "+£24",
+   "plv": 24,
+   "by": "G-07 · slot 2"
+  }
+ ],
+ "orders": [
+  {
+   "id": "ord-0007",
+   "sym": "SOL-USD",
+   "side": "exit · protect",
+   "type": "stop",
+   "px": "£128.40",
+   "qty": "2.84",
+   "st": "resting [SIM]"
+  }
+ ],
+ "fills": [
+  {
+   "t": "02 Sep 14:12",
+   "sym": "SOL-USD",
+   "side": "buy",
+   "qty": "1.12",
+   "px": "£131.20",
+   "fee": "£0.42",
+   "rcp": "inp-0449"
+  },
+  {
+   "t": "28 Aug 09:31",
+   "sym": "PAXG-USD",
+   "side": "buy",
+   "qty": "0.42",
+   "px": "£2,333",
+   "fee": "£0.61",
+   "rcp": "inp-0447"
+  },
+  {
+   "t": "27 Aug 11:02",
+   "sym": "SOL-USD",
+   "side": "buy",
+   "qty": "1.72",
+   "px": "£129.9",
+   "fee": "£0.55",
+   "rcp": "inp-0446"
+  }
+ ],
+ "schedules": [
+  {
+   "id": "plan-001",
+   "sym": "SOL-USD",
+   "amt": 50,
+   "freq": "weekly",
+   "day": "Mon",
+   "left": 9,
+   "of": 12,
+   "next": "Mon 08 Sep",
+   "st": "active [SIM]",
+   "spent": 150
+  }
+ ],
+ "universe": [
+  {
+   "sym": "BTC",
+   "name": "Bitcoin",
+   "cls": "crypto",
+   "tradable": true,
+   "px": 64200,
+   "cap": 1240000000000
+  },
+  {
+   "sym": "ETH",
+   "name": "Ethereum",
+   "cls": "crypto",
+   "tradable": true,
+   "px": 3410,
+   "cap": 410000000000
+  },
+  {
+   "sym": "SOL",
+   "name": "Solana",
+   "cls": "crypto",
+   "tradable": true,
+   "px": 145.2,
+   "cap": 67000000000
+  },
+  {
+   "sym": "XRP",
+   "name": "XRP",
+   "cls": "crypto",
+   "tradable": true,
+   "px": 0.62,
+   "cap": 34000000000
+  },
+  {
+   "sym": "ADA",
+   "name": "Cardano",
+   "cls": "crypto",
+   "tradable": true,
+   "px": 0.47,
+   "cap": 17000000000
+  },
+  {
+   "sym": "AVAX",
+   "name": "Avalanche",
+   "cls": "crypto",
+   "tradable": true,
+   "px": 34.1,
+   "cap": 13000000000
+  },
+  {
+   "sym": "LINK",
+   "name": "Chainlink",
+   "cls": "crypto",
+   "tradable": true,
+   "px": 17.4,
+   "cap": 10000000000
+  },
+  {
+   "sym": "DOT",
+   "name": "Polkadot",
+   "cls": "crypto",
+   "tradable": true,
+   "px": 6.9,
+   "cap": 9400000000
+  },
+  {
+   "sym": "MATIC",
+   "name": "Polygon",
+   "cls": "crypto",
+   "tradable": true,
+   "px": 0.71,
+   "cap": 7100000000
+  },
+  {
+   "sym": "ATOM",
+   "name": "Cosmos",
+   "cls": "crypto",
+   "tradable": true,
+   "px": 9.2,
+   "cap": 3600000000
+  },
+  {
+   "sym": "LTC",
+   "name": "Litecoin",
+   "cls": "crypto",
+   "tradable": true,
+   "px": 86.3,
+   "cap": 6400000000
+  },
+  {
+   "sym": "NEAR",
+   "name": "NEAR",
+   "cls": "crypto",
+   "tradable": true,
+   "px": 5.8,
+   "cap": 6200000000
+  },
+  {
+   "sym": "ICP",
+   "name": "Internet Computer",
+   "cls": "crypto",
+   "tradable": true,
+   "px": 11.7,
+   "cap": 5400000000
+  },
+  {
+   "sym": "FIL",
+   "name": "Filecoin",
+   "cls": "crypto",
+   "tradable": true,
+   "px": 5.1,
+   "cap": 2900000000
+  },
+  {
+   "sym": "ALGO",
+   "name": "Algorand",
+   "cls": "crypto",
+   "tradable": true,
+   "px": 0.19,
+   "cap": 1500000000
+  },
+  {
+   "sym": "XLM",
+   "name": "Stellar",
+   "cls": "crypto",
+   "tradable": true,
+   "px": 0.11,
+   "cap": 3200000000
+  },
+  {
+   "sym": "HBAR",
+   "name": "Hedera",
+   "cls": "crypto",
+   "tradable": true,
+   "px": 0.08,
+   "cap": 2900000000
+  },
+  {
+   "sym": "VET",
+   "name": "VeChain",
+   "cls": "crypto",
+   "tradable": true,
+   "px": 0.035,
+   "cap": 2500000000
+  },
+  {
+   "sym": "INJ",
+   "name": "Injective",
+   "cls": "crypto",
+   "tradable": true,
+   "px": 24.6,
+   "cap": 2400000000
+  },
+  {
+   "sym": "TIA",
+   "name": "Celestia",
+   "cls": "crypto",
+   "tradable": true,
+   "px": 7.4,
+   "cap": 1400000000
+  },
+  {
+   "sym": "PAXG",
+   "name": "PAX Gold",
+   "cls": "commodity",
+   "tradable": true,
+   "px": 2402,
+   "cap": 610000000
+  },
+  {
+   "sym": "XAU",
+   "name": "Gold (cash ETP)",
+   "cls": "commodity",
+   "tradable": false,
+   "px": 2398,
+   "cap": 0
+  },
+  {
+   "sym": "XAG",
+   "name": "Silver (cash ETP)",
+   "cls": "commodity",
+   "tradable": false,
+   "px": 28.4,
+   "cap": 0
+  },
+  {
+   "sym": "WTI",
+   "name": "Crude oil (ETP)",
+   "cls": "commodity",
+   "tradable": false,
+   "px": 78.9,
+   "cap": 0
+  },
+  {
+   "sym": "NG",
+   "name": "Natural gas (ETP)",
+   "cls": "commodity",
+   "tradable": false,
+   "px": 2.61,
+   "cap": 0
+  },
+  {
+   "sym": "HG",
+   "name": "Copper (ETP)",
+   "cls": "commodity",
+   "tradable": false,
+   "px": 4.32,
+   "cap": 0
+  },
+  {
+   "sym": "AAPL",
+   "name": "Apple",
+   "cls": "equity",
+   "tradable": false,
+   "px": 224.1,
+   "cap": 3400000000000
+  },
+  {
+   "sym": "MSFT",
+   "name": "Microsoft",
+   "cls": "equity",
+   "tradable": false,
+   "px": 421.3,
+   "cap": 3100000000000
+  },
+  {
+   "sym": "NVDA",
+   "name": "NVIDIA",
+   "cls": "equity",
+   "tradable": false,
+   "px": 118.4,
+   "cap": 2900000000000
+  },
+  {
+   "sym": "GOOGL",
+   "name": "Alphabet",
+   "cls": "equity",
+   "tradable": false,
+   "px": 166.2,
+   "cap": 2000000000000
+  },
+  {
+   "sym": "AMZN",
+   "name": "Amazon",
+   "cls": "equity",
+   "tradable": false,
+   "px": 182.9,
+   "cap": 1900000000000
+  },
+  {
+   "sym": "META",
+   "name": "Meta",
+   "cls": "equity",
+   "tradable": false,
+   "px": 512.4,
+   "cap": 1300000000000
+  },
+  {
+   "sym": "TSM",
+   "name": "TSMC",
+   "cls": "equity",
+   "tradable": false,
+   "px": 171.6,
+   "cap": 890000000000
+  },
+  {
+   "sym": "AVGO",
+   "name": "Broadcom",
+   "cls": "equity",
+   "tradable": false,
+   "px": 163.2,
+   "cap": 760000000000
+  },
+  {
+   "sym": "ASML",
+   "name": "ASML",
+   "cls": "equity",
+   "tradable": false,
+   "px": 842.1,
+   "cap": 340000000000
+  },
+  {
+   "sym": "UNH",
+   "name": "UnitedHealth",
+   "cls": "equity",
+   "tradable": false,
+   "px": 586.3,
+   "cap": 540000000000
+  },
+  {
+   "sym": "XOM",
+   "name": "Exxon",
+   "cls": "equity",
+   "tradable": false,
+   "px": 117.8,
+   "cap": 520000000000
+  },
+  {
+   "sym": "SHEL",
+   "name": "Shell",
+   "cls": "equity",
+   "tradable": false,
+   "px": 71.4,
+   "cap": 220000000000
+  },
+  {
+   "sym": "NESN",
+   "name": "Nestlé",
+   "cls": "equity",
+   "tradable": false,
+   "px": 92.6,
+   "cap": 240000000000
+  },
+  {
+   "sym": "ROG",
+   "name": "Roche",
+   "cls": "equity",
+   "tradable": false,
+   "px": 268.4,
+   "cap": 230000000000
+  },
+  {
+   "sym": "SAP",
+   "name": "SAP",
+   "cls": "equity",
+   "tradable": false,
+   "px": 196.7,
+   "cap": 230000000000
+  },
+  {
+   "sym": "AZN",
+   "name": "AstraZeneca",
+   "cls": "equity",
+   "tradable": false,
+   "px": 124.2,
+   "cap": 190000000000
+  },
+  {
+   "sym": "BHP",
+   "name": "BHP",
+   "cls": "equity",
+   "tradable": false,
+   "px": 41.7,
+   "cap": 140000000000
+  },
+  {
+   "sym": "RIO",
+   "name": "Rio Tinto",
+   "cls": "equity",
+   "tradable": false,
+   "px": 62.8,
+   "cap": 100000000000
+  },
+  {
+   "sym": "TM",
+   "name": "Toyota",
+   "cls": "equity",
+   "tradable": false,
+   "px": 178.3,
+   "cap": 230000000000
+  },
+  {
+   "sym": "SONY",
+   "name": "Sony",
+   "cls": "equity",
+   "tradable": false,
+   "px": 86.4,
+   "cap": 110000000000
+  },
+  {
+   "sym": "TSLA",
+   "name": "Tesla",
+   "cls": "equity",
+   "tradable": false,
+   "px": 241.7,
+   "cap": 770000000000
+  },
+  {
+   "sym": "EURUSD",
+   "name": "Euro / Dollar",
+   "cls": "fx",
+   "tradable": false,
+   "px": 1.086,
+   "cap": 0
+  },
+  {
+   "sym": "GBPUSD",
+   "name": "Sterling / Dollar",
+   "cls": "fx",
+   "tradable": false,
+   "px": 1.271,
+   "cap": 0
+  },
+  {
+   "sym": "USDJPY",
+   "name": "Dollar / Yen",
+   "cls": "fx",
+   "tradable": false,
+   "px": 148.2,
+   "cap": 0
+  },
+  {
+   "sym": "USDCHF",
+   "name": "Dollar / Franc",
+   "cls": "fx",
+   "tradable": false,
+   "px": 0.881,
+   "cap": 0
+  },
+  {
+   "sym": "AUDUSD",
+   "name": "Aussie / Dollar",
+   "cls": "fx",
+   "tradable": false,
+   "px": 0.664,
+   "cap": 0
+  },
+  {
+   "sym": "USDCAD",
+   "name": "Dollar / Loonie",
+   "cls": "fx",
+   "tradable": false,
+   "px": 1.361,
+   "cap": 0
+  },
+  {
+   "sym": "GBPEUR",
+   "name": "Sterling / Euro",
+   "cls": "fx",
+   "tradable": false,
+   "px": 1.171,
+   "cap": 0
+  },
+  {
+   "sym": "USDSGD",
+   "name": "Dollar / Singapore",
+   "cls": "fx",
+   "tradable": false,
+   "px": 1.312,
+   "cap": 0
+  }
+ ],
+ "learned": [
+  {
+   "t": "2h",
+   "crew": "Prove",
+   "who": "Cost forecaster",
+   "what": "raised its estimate for one family to 1.3× budget",
+   "ev": "12 fills, 12 Jun – 2 Sep",
+   "eff": "sizing on that family tightened before the next order",
+   "rcp": "inp-0448"
+  },
+  {
+   "t": "yesterday",
+   "crew": "Make",
+   "who": "Regime reader",
+   "what": "re-labelled a two-week stretch as chop, not trend",
+   "ev": "held-out window, 41 bars",
+   "eff": "two candidate rules stopped citing it as trend evidence",
+   "rcp": "inp-0446"
+  },
+  {
+   "t": "2d",
+   "crew": "Health",
+   "who": "Calibration coach",
+   "what": "found your weakest skill is reading cost drag",
+   "ev": "6 practice rounds",
+   "eff": "the next lesson queue reordered",
+   "rcp": "inp-0444"
+  },
+  {
+   "t": "4d",
+   "crew": "Look",
+   "who": "Crowding proxy",
+   "what": "widened its uncertainty band on one venue",
+   "ev": "venue depth vs fills, 3 weeks",
+   "eff": "that venue’s patches ranked lower until witnessed data arrives",
+   "rcp": "inp-0441"
+  }
+ ],
+ "drift": {
+  "surveyed": "today 03:04",
+  "by": "Drift surveyor · nightly",
+  "chain": [
+   {
+    "cl": "C-1.1",
+    "f": "envelopes",
+    "repo": "governor/envelope.py",
+    "test": "sweep: gate leverage",
+    "st": "aligned"
+   },
+   {
+    "cl": "C-1.2",
+    "f": "orders",
+    "repo": "router/side_guard.py",
+    "test": "sweep: exit types only",
+    "st": "aligned"
+   },
+   {
+    "cl": "C-1.3",
+    "f": "envelopes",
+    "repo": "governor/envelope.py",
+    "test": "sweep: headroom on ticket",
+    "st": "aligned"
+   },
+   {
+    "cl": "C-2.1",
+    "f": "compliance",
+    "repo": "screen/touch.py",
+    "test": "sweep: failing instrument never routes",
+    "st": "aligned"
+   },
+   {
+    "cl": "C-2.2",
+    "f": "universe",
+    "repo": null,
+    "test": "sweep: FX view-only",
+    "st": "no-emitter",
+    "why": "class admission is decided in the UI fixture today; no backend owns `tradable` yet",
+    "wo": "WO-031"
+   },
+   {
+    "cl": "C-2.3",
+    "f": "orders",
+    "repo": "router/sign_gate.py",
+    "test": "sweep: lifecycle to VERIFIED",
+    "st": "aligned"
+   },
+   {
+    "cl": "C-2.4",
+    "f": "schedules",
+    "repo": null,
+    "test": "sweep: bounded standing authorisation",
+    "st": "no-emitter",
+    "why": "plans exist in the oracle only — the pause-and-ask behaviour (law 9) has no implementation",
+    "wo": "WO-032"
+   },
+   {
+    "cl": "C-3.1",
+    "f": "tick",
+    "repo": "render_pages.py",
+    "test": "charter law 1",
+    "st": "aligned"
+   },
+   {
+    "cl": "C-3.2",
+    "f": "fills",
+    "repo": "ledger/append.py",
+    "test": "sweep: stopping keeps the record",
+    "st": "aligned"
+   },
+   {
+    "cl": "C-3.3",
+    "f": "universe",
+    "repo": "feeds/marker.py",
+    "test": "sweep: board figures [SIM]",
+    "st": "version-skew",
+    "why": "marker emits sim:true per row; contract 1.5.0 moved the flag into screen{} — shapes disagree",
+    "wo": "WO-033"
+   },
+   {
+    "cl": "C-4.1",
+    "f": "strategies",
+    "repo": "judge/gates.py",
+    "test": "sweep: strategy dossier trust block",
+    "st": "aligned"
+   },
+   {
+    "cl": "C-4.2",
+    "f": "trials",
+    "repo": "registry/trials.py",
+    "test": "sweep: databank ranks by fitness",
+    "st": "aligned"
+   },
+   {
+    "cl": "C-5.1",
+    "f": null,
+    "repo": null,
+    "test": "coverage MX-14 refused",
+    "st": "no-field",
+    "why": "a permanent refusal needs no field — recorded so its absence is deliberate, not drift"
+   },
+   {
+    "cl": "C-5.2",
+    "f": null,
+    "repo": null,
+    "test": "sweep: weighted hero",
+    "st": "ui-only",
+    "why": "an interface law, enforced by the sweep alone — correctly has no backend side"
+   },
+   {
+    "cl": "C-5.3",
+    "f": null,
+    "repo": null,
+    "test": "sweep: refusals name their ground",
+    "st": "ui-only"
+   },
+   {
+    "cl": "C-6.1",
+    "f": null,
+    "repo": ".claude/settings.json hook",
+    "test": "hook blocks contract/ writes",
+    "st": "aligned"
+   },
+   {
+    "cl": null,
+    "f": null,
+    "repo": "fabric/rank.py",
+    "test": null,
+    "st": "orphan-code",
+    "why": "code that cites no ruling — either it implements an unwritten rule, or it should not exist",
+    "wo": "WO-034"
+   },
+   {
+    "cl": null,
+    "f": "learned",
+    "repo": null,
+    "test": "sweep: learning ledger",
+    "st": "no-emitter",
+    "why": "CR-007 emission rule (evidence + effect + receipt) has no backend owner yet",
+    "wo": "WO-035"
+   }
+  ]
+ },
+ "meta": {
+  "contract_version": "1.9.0"
+ }
+}

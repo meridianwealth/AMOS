@@ -1,0 +1,106 @@
+# APEX WIRING CHARTER · v1
+The constitution for folding the AMOS/APEX backend into the v71 UI.
+Owner and only signature on contract changes: Hussain. Implementer: Claude Code. Design authority: the claude.ai project (this charter is its delegate in the repo).
+
+## The laws
+1. **One truth.** The UI never computes truth. Every fact it shows arrives through `/l.json`, emitted by the backend's `render_pages` step each tick. The page re-projects; it never re-derives.
+2. **The contract is read-only during implementation.** `contract/` may be *proposed against*, never edited mid-task. A schema change is a versioned event signed by Hussain — file a `contract/changes/CR-###.md`, stop, and wait. (Enforced by hook — see `settings.example.json`.)
+3. **Fields ship versioned, never renamed silently.** `L.meta.contract_version` accompanies every emit. The UI and validator check it.
+4. **Word-formulas must be computable.** Any signage word the UI derives (counts, dates, states) must be derivable from emitted fields alone. If a word needs a fact, the fact is a field.
+5. **SPEC SILENT blocks here too.** If a section's meaning is ambiguous and the charter doesn't say, do not assume — file the question in `contract/changes/` and move to the next section.
+6. **Inputs are attribution records.** `POST /input` appends to an append-only JSONL ledger. Nothing is ever rewritten; corrections are reversal records citing the original id.
+7. **Local-only.** The bridge binds 127.0.0.1. No vendor calls, no telemetry, from bridge or page.
+8. **Permission is derived, never displayed-into-existence.** Tradability follows class admission and
+   the live screen (CA-001, CA-002). Visibility on a board is not permission; a refused row must have
+   no order path in any view.
+9. **Standing authority is bounded or refused.** A recurring plan is signed once against a cap, a
+   count and an expiry; each execution re-screens and files its own receipt; any failure pauses it and
+   asks (CR-006). Open-ended standing authority is refused outright.
+10. **A learning event must show what changed.** Evidence, named downstream effect, receipt — or it is
+    not emitted (CR-007). A learner that cannot show what changed has only moved.
+11. **Synthetic is always marked.** Every unwitnessed value carries its [SIM] flag to the UI; VERIFIED
+    originates only from venue confirmation.
+
+## Definition of done — per L section
+A section is DONE when, and only when:
+- the emitter writes it into `state/L.json` atomically (temp file + rename) each tick;
+- `python scripts/check_contract.py` passes (schema + completeness);
+- the UI renders it with the bridge running (spot-check the owning chapter);
+- `node scripts/sweep.js` is green (a red sweep blocks the section like a red schema);
+- the worksheet row is updated: actual source filled, status `exists` or `derivable`.
+`missing` and `wrong-shape` rows are never "fixed" by bending the schema — they become CRs.
+
+## Roles
+- **Claude Code**: extractor, bridge, validator, emitters, worksheet + orphan register, tests. Uses plan mode for all mapping sessions; a fresh-context subagent reviews each section's diff against this charter before it counts as done.
+- **claude.ai (design side)**: rules on CRs, updates schema + fixture + UI on accepted changes, designs surfaces for triaged orphans.
+- **Hussain**: signs CRs, sets tick cadence, answers SPEC-SILENT questions. Nothing else is asked of him.
+
+## Amendments already on file (read before proposing one)
+- **CA-001** · leverage is the hard line, not spot-only; the universe widens by class admission.
+- **CA-002** · shorting refused permanently; unleveraged derivatives admissible only on Sharia
+  approval of the class itself.
+- CR-001 components registry · CR-002 strategy metrics · CR-003 positions/orders/fills ·
+  CR-004 universe · CR-005 screen verdicts · CR-006 schedules (bounded authorisation) ·
+  CR-007 learned (learning events) · CR-008 drift (spec↔code survey) · **CR-019 envelopes carry their
+  basis (open | gated | not-viable)** · CR-015 lq answered and closed, no schema change.
+  Contract is at **1.9.0**.
+- **SIGNED (Hussain, in session, 2026-09-14 — "sign what needs signing"; contract shapes
+  unchanged, backend work authorised):** CR-009 money · CR-010 schedules source · CR-011 appgrid ·
+  CR-012 cal · CR-013 inbox · CR-014 alloc · CR-016 orders · CR-017 fills · CR-018 learned source ·
+  CR-020 recon. **CR-021 kk answered by owner adoption** (the K-table reading; provisional against
+  the design side).
+
+
+## Backend obligations carried by the spec, not by any field
+These are `st: "spec"` rows in `#apex-spec`. They have no L field, so a section-by-section wiring pass
+will never encounter them — which is exactly why they are listed here. None may be quietly skipped;
+each is either implemented or filed as a CR with a date.
+
+- **MX-07 · Hash-chained receipts + passkey signatures (S2).** `state/inputs.jsonl` gains `prev_hash`
+  and `hash`; signatures move from an assumed identity to a passkey. Recovery ceremony documented,
+  no backdoor. Until this lands, every receipt is *attributable but not tamper-evident* — say so.
+- **MX-08 · Server-enforced envelope and kill (S4).** The envelope and the kill switch must hold in
+  the backend, not only on the ticket; plus an out-of-band venue kill path, drilled quarterly. A
+  UI-side envelope is a suggestion, and law 8 forbids suggestions standing in for permission.
+- **MX-09 · Push channel (S1.5).** The machine must be able to reach an absent human: a verdict
+  matures, an envelope breaches, a plan pauses. Check-in windows are the seed; without this the
+  system is silent precisely when it most needs you.
+- **MX-10 · Three-witness feeds and provenance diversity (S3).** Until feeds are witnessed, every
+  price, mark, depth and volume stays `[SIM]` (law 11). Volume (B2) is the first to land.
+- **MX-20 · Instrument-class admission (CA-001/CA-002).** Per class: venue adapter, three witnesses,
+  kill path, Sharia screen on the class itself, signed CR. `tradable` is derived from this and from
+  nothing else (law 8).
+
+Each carries a stage marker (S1.5, S2, S3, S4). Claude Code does not implement these during section
+wiring; it reports, in each session summary, whether the section it just wired depends on one.
+
+## Change control
+`contract/changes/CR-###.md`: what field/section, current contract shape, proposed shape, reason, blast radius (which chapters read it). Status: PROPOSED → SIGNED (Hussain) → APPLIED (design side bumps `contract_version`, updates schema+fixture+UI) → WIRED (emitter updated). No other path exists.
+
+## Build order (updated for contract 1.7.0)
+1. Extractor + bridge + validator green against the golden fixture (no backend yet).
+2. **Home**: money · status · goal · tasks · changes · heartbeats · alive · asOf · tick.
+3. **Crew & parts**: components (50-row registry) · checkers · joints · harmony · learners · lq ·
+   attest · authority. Then `learned` — but only once its emission rule (law 10) is implemented.
+4. **Work**: workorders · wip · runbooks · escal.
+5. **Trade**: envelopes · appgrid · positions · orders · fills · compliance. `schedules` last in this
+   group, because law 9 is a backend behaviour, not a field.
+6. **Strategies**: strategies (nested records + metrics) · trials · verdicts · sched · stress · tiers.
+7. **Markets**: universe (with derived `tradable` per law 8) · targeting · buckets · fabric · edge.
+8. The rest, fan-out: recon · cal · effects · dataNeeds · remedy · kk · nearmiss · analytics · inbox.
+
+## Session run order (prompts in FIRST_SESSIONS.md)
+S1 plan-mode: repo survey → fill WORKSHEET.md + ORPHANS.md (no code).
+S2: implement extractor per scripts/extract_contract.spec.md → schema + fixture; implement bridge + validator; all green on fixture alone.
+S3+: one section per task, definition-of-done above, subagent review, commit per section.
+
+## Open decisions (Hussain — answer in this file, then commit)
+- D1 · Repo layout: `ui/` inside the backend repo (default) or sibling repo? → **Sibling repo — charter
+  beside the backend; two append-only regimes stay separate.** (Hussain, 2026-09-11)
+- D2 · "Each tick" means: per bar close / per loop pass / fixed interval (e.g. 60s)? → **Loop-pass (one
+  emit per tester cycle, hourly today) PLUS an immediate emit on any bus event — kill.engaged,
+  envelope.breach, receipt.filed, correction.filed, verdict.matured, run.\*. Hourly alone would break
+  the ≤2s material-transition acceptance line.** (Hussain, 2026-09-11)
+- D3 · Existing per-cycle emit file to shape L around (path), or render_pages is net-new? →
+  **render_pages attaches at loop_tester.one_cycle; the per-cycle row dict is the seed. Net-new as an
+  emitter, not as a collection point.** (Hussain, 2026-09-11)

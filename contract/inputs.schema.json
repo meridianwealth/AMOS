@@ -1,0 +1,58 @@
+{
+ "$schema": "http://json-schema.org/draft-07/schema#",
+ "title": "APEX input record",
+ "contract_version": "1.9.0",
+ "type": "object",
+ "properties": {
+  "id": {
+   "type": "string"
+  },
+  "requester": {
+   "type": "string"
+  },
+  "purpose": {
+   "type": "string"
+  },
+  "object": {
+   "type": "string",
+   "enum": [
+    "appetite/envelope",
+    "command",
+    "component-lab",
+    "data-need",
+    "goal-contract",
+    "order",
+    "preference",
+    "recommendation",
+    "recurring-plan",
+    "ruling",
+    "shadow-trial",
+    "sharia-override",
+    "work-order"
+   ]
+  },
+  "payload": {
+   "type": "string"
+  },
+  "ts": {
+   "type": "string"
+  },
+  "rev": {
+   "type": "boolean"
+  },
+  "sim": {
+   "type": "boolean"
+  }
+ },
+ "required": [
+  "id",
+  "requester",
+  "purpose",
+  "object",
+  "payload",
+  "ts",
+  "rev",
+  "sim"
+ ],
+ "additionalProperties": false
+}

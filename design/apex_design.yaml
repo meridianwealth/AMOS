@@ -1,0 +1,582 @@
+# APEX design contract — GENERATED, do not hand-edit.
+# Source: apex_v107.html · regenerate: node scripts/gen_design_yaml.js > design/apex_design.yaml
+meta:
+  spec_version: v107
+  contract_version: 1.9.0
+  generated_from: apex_v107.html
+  l_keys: 58
+  coverage_rows: 31
+  hard_gates: 12
+
+transport:
+  poll: {method: GET, path: /l.json, cadence: "each tick (see charter D2)", merge: whole-object}
+  input: {method: POST, path: /input, appends: state/inputs.jsonl, returns: "{id, state: queued}"}
+  bind: 127.0.0.1
+  atomic_write: "state/L.json.tmp then os.replace()"
+  topics:
+    - l.tick
+    - run.started
+    - run.finished
+    - run.failed
+    - receipt.filed
+    - verdict.matured
+    - envelope.breach
+    - kill.engaged
+    - correction.filed
+    - health.heartbeat
+
+hard_gates:
+  - "UI is never authority: every consequential command server-validated; a button click alone must be refusable"
+  - "Screen-on-touch: no state-changing run without Hussain's signature. A recurring plan satisfies this only as a BOUNDED standing authorisation (per-execution cap + count + expiry, re-screened at every execution, auto-paused on screen fail or envelope breach); unbounded standing authority is refused"
+  - "Content is not command: ingested data can never become executable instructions"
+  - "No fabricated data: unavailable data renders as a disclosed gap; demo figures carry [SIM]"
+  - "Nothing scrubbed: corrections file as reversals beside originals"
+  - "Red = loss/fail/kill only"
+  - "FE-R4: the interface adapts from choices only - no attention, dwell or eye telemetry, ever"
+  - "One truth: the UI never computes it; contract/ is read-only during implementation"
+  - "Local-only: 127.0.0.1, telemetry off, no vendor calls"
+  - "NO LEVERAGE (CA-001, owner-signed, supersedes the earlier spot-only gate): exposure may never exceed the capital committed - no margin, no borrowed exposure, no leveraged or inverse wrappers, ever. The instrument universe is NOT restricted to spot; any cash class may be admitted through the checklist (venue adapter + three witnesses + kill path + Sharia screen + signed CR). CLOSED by CA-002: shorting is REFUSED permanently (no borrowed exposure of any kind, in any wrapper - the sell side is exits only, by constitution); unleveraged derivatives are ADMISSIBLE per class only where the Sharia screen approves that class, at 1x exposure, through the same admission checklist"
+  - "A layout that owns its width is never packed into the masonry flow (v100): wide surfaces - vault, terminal, tape, databank, registry, board, workbench - render full width. Enforced structurally by the sweep, not page by page"
+  - "Weight follows importance: a page's primary subject visually presides over its landing; conveniences and suggestions never outweigh verdicts, money, or anything that needs the owner (owner ruling, v81)"
+
+ledger:   # every key the UI reads, its shape, the chapter that consumes it, and any emitter obligation
+  alive:
+    shape: "object{deadline,median,worst}"
+    consumed_by: home
+    source: null        # FILL: file/ledger in the backend that owns this
+    status: unknown     # FILL: exists | derivable | missing | wrong-shape
+  alloc:
+    shape: "object{sample}"
+    consumed_by: analytics
+    source: null        # FILL: file/ledger in the backend that owns this
+    status: unknown     # FILL: exists | derivable | missing | wrong-shape
+  appgrid:
+    shape: "object{rows,whatif}"
+    consumed_by: money
+    source: null        # FILL: file/ledger in the backend that owns this
+    status: unknown     # FILL: exists | derivable | missing | wrong-shape
+  arch:
+    shape: "object{drift,gov,props,blockers}"
+    consumed_by: crew
+    source: null        # FILL: file/ledger in the backend that owns this
+    status: unknown     # FILL: exists | derivable | missing | wrong-shape
+  asOf:
+    shape: string
+    consumed_by: all
+    source: null        # FILL: file/ledger in the backend that owns this
+    status: unknown     # FILL: exists | derivable | missing | wrong-shape
+  attest:
+    shape: "object{line,gap}"
+    consumed_by: crew
+    source: null        # FILL: file/ledger in the backend that owns this
+    status: unknown     # FILL: exists | derivable | missing | wrong-shape
+  authority:
+    shape: "object{suites}"
+    consumed_by: crew
+    source: null        # FILL: file/ledger in the backend that owns this
+    status: unknown     # FILL: exists | derivable | missing | wrong-shape
+  buckets:
+    shape: "object{fams,tfs,census}"
+    consumed_by: look
+    source: null        # FILL: file/ledger in the backend that owns this
+    status: unknown     # FILL: exists | derivable | missing | wrong-shape
+  cal:
+    shape: "array<tuple[2]>"
+    consumed_by: calendar
+    source: null        # FILL: file/ledger in the backend that owns this
+    status: unknown     # FILL: exists | derivable | missing | wrong-shape
+  changes:
+    shape: "array<object{t,tags,when}>"
+    consumed_by: home
+    source: null        # FILL: file/ledger in the backend that owns this
+    status: unknown     # FILL: exists | derivable | missing | wrong-shape
+  checkers:
+    shape: "array<tuple[2]>"
+    consumed_by: crew
+    source: null        # FILL: file/ledger in the backend that owns this
+    status: unknown     # FILL: exists | derivable | missing | wrong-shape
+  compliance:
+    shape: "object{held,pending,purification,dossiers}"
+    consumed_by: trade+sharia
+    emitter_obligation: "cached verdicts are advisory; the live screen decides at order time (C-2.1)"
+    source: null        # FILL: file/ledger in the backend that owns this
+    status: unknown     # FILL: exists | derivable | missing | wrong-shape
+  components:
+    shape: "object{total,graded,watch,notGraded,sample,registry}"
+    consumed_by: parts
+    source: null        # FILL: file/ledger in the backend that owns this
+    status: unknown     # FILL: exists | derivable | missing | wrong-shape
+  dataNeeds:
+    shape: "object{status,ranked}"
+    consumed_by: data
+    source: null        # FILL: file/ledger in the backend that owns this
+    status: unknown     # FILL: exists | derivable | missing | wrong-shape
+  drift:
+    shape: "object{surveyed,by,chain}"
+    consumed_by: home+crew
+    emitter_obligation: "non-aligned rows carry a reason and a filed work order; surveyed is a real walk timestamp (CR-008)"
+    source: null        # FILL: file/ledger in the backend that owns this
+    status: unknown     # FILL: exists | derivable | missing | wrong-shape
+  edge:
+    shape: "object{pred,missed,gaps}"
+    consumed_by: edge
+    source: null        # FILL: file/ledger in the backend that owns this
+    status: unknown     # FILL: exists | derivable | missing | wrong-shape
+  effects:
+    shape: "array<tuple[2]>"
+    consumed_by: rules
+    source: null        # FILL: file/ledger in the backend that owns this
+    status: unknown     # FILL: exists | derivable | missing | wrong-shape
+  envelopes:
+    shape: "array<object{cls,slots,floor,ceiling,used,headroom,st,basis,sim}>"
+    consumed_by: trade+money
+    emitter_obligation: "server-enforced, not UI-enforced (MX-08); a UI-side envelope is a suggestion"
+    source: null        # FILL: file/ledger in the backend that owns this
+    status: unknown     # FILL: exists | derivable | missing | wrong-shape
+  escal:
+    shape: "object{chart,fixes}"
+    consumed_by: rules
+    source: null        # FILL: file/ledger in the backend that owns this
+    status: unknown     # FILL: exists | derivable | missing | wrong-shape
+  exams:
+    shape: "object{sample,multi,checklist}"
+    consumed_by: strat(shim)
+    source: null        # FILL: file/ledger in the backend that owns this
+    status: unknown     # FILL: exists | derivable | missing | wrong-shape
+  fabric:
+    shape: "object{universe,frontier,density,coverage}"
+    consumed_by: look
+    source: null        # FILL: file/ledger in the backend that owns this
+    status: unknown     # FILL: exists | derivable | missing | wrong-shape
+  fills:
+    shape: "array<object{t,sym,side,qty,px,fee,rcp}>"
+    consumed_by: trade
+    source: null        # FILL: file/ledger in the backend that owns this
+    status: unknown     # FILL: exists | derivable | missing | wrong-shape
+  gaps:
+    shape: "array<string>"
+    consumed_by: gaps
+    source: null        # FILL: file/ledger in the backend that owns this
+    status: unknown     # FILL: exists | derivable | missing | wrong-shape
+  goal:
+    shape: "object{version,visionGaps,deskQ,milestones,transitions}"
+    consumed_by: home
+    source: null        # FILL: file/ledger in the backend that owns this
+    status: unknown     # FILL: exists | derivable | missing | wrong-shape
+  harmony:
+    shape: string
+    consumed_by: crew
+    source: null        # FILL: file/ledger in the backend that owns this
+    status: unknown     # FILL: exists | derivable | missing | wrong-shape
+  heartbeats:
+    shape: "object{total,missed,lastIncident}"
+    consumed_by: home
+    source: null        # FILL: file/ledger in the backend that owns this
+    status: unknown     # FILL: exists | derivable | missing | wrong-shape
+  inbox:
+    shape: "array<object{t,st,s1,s2,s3}>"
+    consumed_by: feed
+    source: null        # FILL: file/ledger in the backend that owns this
+    status: unknown     # FILL: exists | derivable | missing | wrong-shape
+  joints:
+    shape: "array<tuple[2]>"
+    consumed_by: crew+home
+    source: null        # FILL: file/ledger in the backend that owns this
+    status: unknown     # FILL: exists | derivable | missing | wrong-shape
+  kk:
+    shape: "array<tuple[3]>"
+    consumed_by: look
+    source: null        # FILL: file/ledger in the backend that owns this
+    status: unknown     # FILL: exists | derivable | missing | wrong-shape
+  latency:
+    shape: "object{constraint,wip,lanes}"
+    consumed_by: analytics
+    source: null        # FILL: file/ledger in the backend that owns this
+    status: unknown     # FILL: exists | derivable | missing | wrong-shape
+  learned:
+    shape: "array<object{t,crew,who,what,ev,eff,rcp}>"
+    consumed_by: home+parts
+    emitter_obligation: emit only with evidence, named downstream effect and receipt (CR-007)
+    source: null        # FILL: file/ledger in the backend that owns this
+    status: unknown     # FILL: exists | derivable | missing | wrong-shape
+  learners:
+    shape: "array<tuple[2]>"
+    consumed_by: parts
+    source: null        # FILL: file/ledger in the backend that owns this
+    status: unknown     # FILL: exists | derivable | missing | wrong-shape
+  loops:
+    shape: "object{line,recs}"
+    consumed_by: analytics
+    source: null        # FILL: file/ledger in the backend that owns this
+    status: unknown     # FILL: exists | derivable | missing | wrong-shape
+  lq:
+    shape: "array<string>"
+    consumed_by: parts
+    source: null        # FILL: file/ledger in the backend that owns this
+    status: unknown     # FILL: exists | derivable | missing | wrong-shape
+  money:
+    shape: "object{total,goal,month,pace}"
+    consumed_by: home
+    source: null        # FILL: file/ledger in the backend that owns this
+    status: unknown     # FILL: exists | derivable | missing | wrong-shape
+  nearmiss:
+    shape: "object{tester,silences}"
+    consumed_by: crew
+    source: null        # FILL: file/ledger in the backend that owns this
+    status: unknown     # FILL: exists | derivable | missing | wrong-shape
+  orders:
+    shape: "array<object{id,sym,side,type,px,qty,st}>"
+    consumed_by: trade
+    emitter_obligation: "state is server-owned; VERIFIED only from venue confirmation"
+    source: null        # FILL: file/ledger in the backend that owns this
+    status: unknown     # FILL: exists | derivable | missing | wrong-shape
+  parts:
+    shape: "array<tuple[4]>"
+    consumed_by: parts
+    source: null        # FILL: file/ledger in the backend that owns this
+    status: unknown     # FILL: exists | derivable | missing | wrong-shape
+  perf:
+    shape: "object{ret,bench,worst,ceiling}"
+    consumed_by: analytics
+    source: null        # FILL: file/ledger in the backend that owns this
+    status: unknown     # FILL: exists | derivable | missing | wrong-shape
+  positions:
+    shape: "array<object{sym,qty,cost,mark,pl,plv,by}>"
+    consumed_by: trade
+    emitter_obligation: "mark values carry [SIM] until witnessed feeds (MX-10)"
+    source: null        # FILL: file/ledger in the backend that owns this
+    status: unknown     # FILL: exists | derivable | missing | wrong-shape
+  recon:
+    shape: "object{broker,corp,keys,backup,bind}"
+    consumed_by: settings
+    source: null        # FILL: file/ledger in the backend that owns this
+    status: unknown     # FILL: exists | derivable | missing | wrong-shape
+  remedy:
+    shape: "array<tuple[3]>"
+    consumed_by: data
+    source: null        # FILL: file/ledger in the backend that owns this
+    status: unknown     # FILL: exists | derivable | missing | wrong-shape
+  runbooks:
+    shape: "array<object{sym,checks,cause,cls,vind,act}>"
+    consumed_by: work
+    source: null        # FILL: file/ledger in the backend that owns this
+    status: unknown     # FILL: exists | derivable | missing | wrong-shape
+  sched:
+    shape: "array<tuple[3]>"
+    consumed_by: strat
+    source: null        # FILL: file/ledger in the backend that owns this
+    status: unknown     # FILL: exists | derivable | missing | wrong-shape
+  schedules:
+    shape: "array<object{id,sym,amt,freq,day,left,of,next,st,spent}>"
+    consumed_by: trade
+    emitter_obligation: "bounded standing authorisation: cap + count + expiry; re-screen each execution; pause-and-ask on screen fail or envelope breach (CR-006)"
+    source: null        # FILL: file/ledger in the backend that owns this
+    status: unknown     # FILL: exists | derivable | missing | wrong-shape
+  sharia:
+    shape: "object{steps,shelves,override,dossiers,purif,transfer}"
+    consumed_by: sharia
+    source: null        # FILL: file/ledger in the backend that owns this
+    status: unknown     # FILL: exists | derivable | missing | wrong-shape
+  status:
+    shape: string
+    consumed_by: home
+    source: null        # FILL: file/ledger in the backend that owns this
+    status: unknown     # FILL: exists | derivable | missing | wrong-shape
+  strategies:
+    shape: "array<object{id,n,fam,tf,sym,st,w,rec,stations,exam,trust,stress,alloc,verdicts,metrics}>"
+    consumed_by: strat
+    source: null        # FILL: file/ledger in the backend that owns this
+    status: unknown     # FILL: exists | derivable | missing | wrong-shape
+  stress:
+    shape: "array<tuple[2]>"
+    consumed_by: strat
+    source: null        # FILL: file/ledger in the backend that owns this
+    status: unknown     # FILL: exists | derivable | missing | wrong-shape
+  targeting:
+    shape: "array<tuple[3]>"
+    consumed_by: look
+    source: null        # FILL: file/ledger in the backend that owns this
+    status: unknown     # FILL: exists | derivable | missing | wrong-shape
+  tasks:
+    shape: "array<object{do,wy,t}>"
+    consumed_by: home
+    source: null        # FILL: file/ledger in the backend that owns this
+    status: unknown     # FILL: exists | derivable | missing | wrong-shape
+  tick:
+    shape: string
+    consumed_by: all
+    source: null        # FILL: file/ledger in the backend that owns this
+    status: unknown     # FILL: exists | derivable | missing | wrong-shape
+  tiers:
+    shape: "object{split,survival,next}"
+    consumed_by: strat
+    source: null        # FILL: file/ledger in the backend that owns this
+    status: unknown     # FILL: exists | derivable | missing | wrong-shape
+  trials:
+    shape: "object{raw,eff,clusters,kc4,zero}"
+    consumed_by: rules
+    source: null        # FILL: file/ledger in the backend that owns this
+    status: unknown     # FILL: exists | derivable | missing | wrong-shape
+  universe:
+    shape: "array<object{sym,name,cls,tradable,px,cap}>"
+    consumed_by: trade+look
+    emitter_obligation: "tradable derives from class admission (CA-001/CA-002); screen.pass===false ⇒ no order path in any view"
+    source: null        # FILL: file/ledger in the backend that owns this
+    status: unknown     # FILL: exists | derivable | missing | wrong-shape
+  verdicts:
+    shape: "object{due,sample,channels}"
+    consumed_by: crew
+    source: null        # FILL: file/ledger in the backend that owns this
+    status: unknown     # FILL: exists | derivable | missing | wrong-shape
+  wip:
+    shape: "object{cap,open}"
+    consumed_by: work
+    source: null        # FILL: file/ledger in the backend that owns this
+    status: unknown     # FILL: exists | derivable | missing | wrong-shape
+  workorders:
+    shape: "array<object{id,c,lens,sev,sym,ev,loc,env,ver,dont,cls,origin}>"
+    consumed_by: work
+    source: null        # FILL: file/ledger in the backend that owns this
+    status: unknown     # FILL: exists | derivable | missing | wrong-shape
+
+input_record:
+  fields: {id: string, requester: string, purpose: string, object: enum, payload: string, ts: iso8601, rev: bool, sim: bool}
+  objects:
+    - appetite
+    - command
+    - envelope
+    - goal-contract
+    - order
+    - preference
+    - recommendation
+    - recurring-plan
+    - runbook
+    - sharia-override
+  step2: "hash chain (prev_hash, hash) + passkey signatures — MX-07"
+
+coverage:
+  - id: MX-01
+    status: ui
+    mechanism: Syllabus chapters 01-08 + module anatomy
+    map: "MOD registry; now-words are contract fields"
+  - id: MX-02
+    status: ui
+    mechanism: "Chart room: ladder, overlays, fills, decision records"
+    map: "draws only what the machine can cite; fills+regime become bus fields"
+  - id: MX-03
+    status: ui
+    mechanism: Order book / trades panel
+    map: "synthetic demo [SIM]; live L2 lands with witnessed feeds, zero template change; pattern from a perps venue, their leverage refused - CA-001: leverage is the line, not the instrument type"
+  - id: MX-04
+    status: ui
+    mechanism: "Run room: command envelopes CMD-001..006"
+    map: "stage-sign-execute-verify; replaces manual PowerShell runs; server-owned states at S4"
+  - id: MX-05
+    status: ui
+    mechanism: Completeness verify + dormancy register
+    map: "reconciles this coverage table mechanically; silent loss is the only failure"
+  - id: MX-06
+    status: ui
+    mechanism: "Live L over /l.json + [SIM] marking"
+    map: "LSRC discloses fixture vs live; receipts carry sim until bridge"
+  - id: MX-07
+    status: spec
+    mechanism: Hash-chained receipts + passkey signatures
+    map: "S2 backend obligation; recovery ceremony, no backdoor"
+  - id: MX-08
+    status: spec
+    mechanism: "Server-enforced envelope + kill; out-of-band venue kill"
+    map: "S4; quarterly drill"
+  - id: MX-09
+    status: spec
+    mechanism: Push channel (machine reaches an absent human)
+    map: "S1.5; check-in windows are the seed"
+  - id: MX-10
+    status: spec
+    mechanism: Three-witness feeds + provenance diversity
+    map: "S3; volume B2 first"
+  - id: MX-11
+    status: defer
+    mechanism: Play aisle (campaigns, arena, evidence points)
+    map: "wakes: game layer build; evidence points already flow from lessons"
+  - id: MX-12
+    status: defer
+    mechanism: Equities appetite cells + fundamentals screens
+    map: "wakes: B1 feed exists; cells render gated until then"
+  - id: MX-13
+    status: defer
+    mechanism: Sub-pane oscillators beyond RSI (MACD, Stoch)
+    map: "wakes: componentized rebuild; disabled entries never draw"
+  - id: MX-14
+    status: refused
+    mechanism: Attention/dwell/engagement adaptation
+    map: FE-R4/FE-R1 - choices and verified outcomes only, permanently
+  - id: MX-15
+    status: refused
+    mechanism: Leverage in any form - margin, borrowed exposure, leveraged or inverse wrappers
+    map: "constitutional (CA-001): exposure never exceeds committed capital; 0 leveraged instruments representable in the order path"
+  - id: MX-20
+    status: spec
+    mechanism: Instrument-class admission beyond spot, incl. unleveraged derivatives
+    map: "CA-001 + CA-002: per-class admission - venue adapter, three witnesses, kill path, signed CR - AND, for any derivative class, prior Sharia-screen approval of the class itself (not just the underlying), at 1x exposure. No open questions remain"
+  - id: MX-31
+    status: ui
+    mechanism: "Envelope rows carry their basis: open | gated | not-viable, each with the sentence that justifies it"
+    map: "L.envelopes[] {cls,slots,floor,ceiling,used,headroom,st,basis,sim} - contract 1.9.0 (CR-019). Three refusals are NOT the same no: gated is a missing signature, not-viable is an economic finding (cost floor exceeds ceiling at this size). A non-open class has no order path and the ticket states the basis - law 8 applied to money rather than instruments. headroom is emitted, never computed UI-side (law 1); the server enforces the envelope (MX-08) and the UI only renders it"
+  - id: MX-30
+    status: ui
+    mechanism: "Drift graph: governance clause -> contract field -> repo artefact in three lanes, owned by the drift surveyor; breaks drawn as breaks, each with a reason and a work order"
+    map: "Rendered on Overview (owner ruling, v106) beneath the verdict and the money, and on Ch06 where the surveyor lives. L.drift {surveyed,by,chain[{cl,f,repo,test,st,why,wo}]} - contract 1.8.0. States: aligned | no-emitter (rule written and tested but nothing in the repo carries it - graded BROKEN, not warned) | version-skew (emitter and contract disagree on shape - fixed by CR, never a silent edit) | orphan-code (repo artefact citing no rule) | no-field / ui-only (absence by design, recorded so it is not mistaken for drift). Rules: a line is drawn only where the chain is complete; every divergence carries a work order because drift tracked as a warning decays; the panel states the survey age and declares itself untrustworthy when stale"
+  - id: MX-29
+    status: ui
+    mechanism: "The learning loop: the four crews drawn as one closed circuit; a fading ring on any crew that learned; a 5px mark beside a part that learned; a learning ledger with evidence, effect and receipt per entry"
+    map: "L.learned[] {t,crew,who,what,ev,eff,rcp} - contract 1.7.0. Rules: a lesson without evidence, a named downstream effect and a receipt is not filed at all (a learner that cannot show what changed has only moved); indicators FADE with age rather than accumulating; the circuit only animates while a recent lesson exists, so motion cannot imply learning that did not happen; all motion stops in low-strain mode"
+  - id: MX-28
+    status: ui
+    mechanism: "Crew graph on Overview: four crews, typed joint edges, hand-off pulses at the measured cadence, crew highlighting, findings in words"
+    map: "v103: exactly ONE animation loop may exist (guarded) - a per-render loop stacks and makes a toggle appear dead; a control that cannot act must say why rather than flip silently; motion state persists as a preference. Parses L.joints (counts, medians, reconciliation) and L.checkers/L.wip/L.tasks/L.components for findings. Rules: pulse rate IS the joint median - a joint with no hand-offs never pulses, so motion can never imply work that did not happen; motion stops entirely in low-strain mode and can be switched off; every visual claim is written beneath as a graded finding. Sits BELOW the money hero (weight follows importance)"
+  - id: MX-27
+    status: ui
+    mechanism: "Governance graph: local (depth 1-3) and global views, typed edges (rests-on, teaches, amends), status colouring, node size = dependents, click-to-open"
+    map: "Adopted from Obsidian graph view (nodes/edges, local view with depth, grouping, filtering) with the graph-theatre objection answered structurally: the panel must COMPUTE findings and print them as sentences beside the picture - load-bearing clauses, unenforced rules, untaught rules, orphans, deepest chain - each graded ok|gap. Rule: no visual claim without a written finding; if a finding disappears the graph stops claiming it. Deterministic seeded layout so the same governance always draws the same picture"
+  - id: MX-26
+    status: ui
+    mechanism: "Governance vault + curriculum: three-pane explorer/note/backlinks chrome, search across all governance documents, three learning tracks with objectives, prerequisites, per-module checks and persisted progress"
+    map: "UI-side. Obsidian LAYOUT adopted (explorer, note, linked-mentions rail, wiki links); its palette explicitly NOT adopted - the vault declares no colours and inherits the active theme, so it re-skins with the rest of the app. Curriculum rule: every module states objectives before content, cites the clauses it teaches, and ends with a checked question; a clause with no module is a visible gap. Progress is a stored preference (choice-driven, FE-R4), never an inference"
+  - id: MX-25
+    status: ui
+    mechanism: "Chapter 09 Constitution: clauses as addressable components with status, provenance, enforcement test, bidirectional links, point-in-time views, and a handbook of reading paths above them"
+    map: "UI-side register (no contract change). Researched patterns: legislation.gov.uk (addressable provisions, point-in-time as-enacted vs as-amended, amendment annotations, explicit status); ADR practice incl. the Compliance section (every clause names the test that enforces it - a rule with no test is a wish); Obsidian (bidirectional links + backlinks panel). Graph canvas deliberately REFUSED: dense link pictures read as understanding while recording link density (graph theatre). Rule: no clause ships without a why, an alternatives-ruled-out, and a named enforcing check"
+  - id: MX-24
+    status: ui
+    mechanism: "The explainer: ranked metric register (why this, why not that), popovers beside anything material, four depth levels, ctrl+scroll interface sizing"
+    map: "UI-side; no contract change. Rule: any measure the system relies on must appear in the register with a rank, a status (primary|context|available|refused) and a reason - including measures never shown on screen. Silence about an alternative is not an argument. Depth level is a preference record (choice-driven, FE-R4), not an inference about the owner"
+  - id: MX-23
+    status: ui
+    mechanism: "Recurring plans (DCA) + trigger buys: full entry coverage - market, limit, trigger, recurring"
+    map: "L.schedules[] {id,sym,amt,freq,day,left,of,next,st,spent} - contract 1.6.0. GOVERNANCE: a plan is a BOUNDED standing authorisation - one signature covers a series defined by per-execution cap + count + expiry, and nothing outside it. Each execution re-screens on touch, files its own receipt, and PAUSES the plan on screen fail or envelope breach rather than continuing. This preserves the screen-on-touch gate; an unbounded standing authorisation would not and is refused"
+  - id: MX-22
+    status: ui
+    mechanism: "Market screener: top gainers/losers + full board across crypto, equities, commodities, FX with sort by change/cap/volume/price and 10/50/100 depth"
+    map: "L.universe[] {sym,name,cls,tradable,px,cap,vol,chg,screen{pass,reason}} - contract 1.5.0; the board has TWO views - unscreened (the market as it is, failures shown WITH their reason) and screened (what passes). A pass is not permission: class admission and screen-on-touch still gate the order path; figures [SIM] until witnessed feeds (S3); non-admitted classes render view-only with their admission gate named, never with an order path"
+  - id: MX-21
+    status: refused
+    mechanism: Shorting / borrowed exposure in any wrapper
+    map: "constitutional (CA-002): permanently refused - the sell side is exits only; reduce-only is law, not a placeholder"
+  - id: MX-16
+    status: ui
+    mechanism: "Component registry: one flat table, crew as an attribute on the row, tap for the dossier"
+    map: "L.components.registry - full 50-part census; hiding parts behind crews is a completeness violation"
+  - id: MX-19
+    status: ui
+    mechanism: "Terminal venue skin: the Trade page looks like Hyperliquid - mint/ink palette, dense rows, underline tabs, segmented Buy/Exit, size slider, TIF/post-only, depth view, balances"
+    map: "scoped supersession of the one-tonality rule, owner-signed, Trade surface only (.hlskin); v90: the venue turquoise is replaced by Meridian gold at owner ruling - the anatomy is theirs, the colour is ours; watch moved to orange so no hue carries two meanings; pairs measured >=4.5:1 - every other page keeps Meridian tokens; reduce-only maps to the constitution and renders permanently ON; no external fonts or CDN (A8)"
+  - id: MX-18
+    status: ui
+    mechanism: "Trade terminal (Hyperliquid anatomy): pair-stats strip, chart+book+ticket grid, positions/open-orders/fills tabs - no leverage (CA-001) and no shorting (CA-002); exits only on the sell side"
+    map: "L.positions[], L.orders[], L.fills[] - contract 1.3.0; benchmarks on record: Hyperliquid (terminal usability) and TradingView (indicator/tool availability - full catalogue is rebuild scope); leverage/margin/shorting controls constitutionally absent, stated on the ticket"
+  - id: MX-17
+    status: ui
+    mechanism: "Strategy databank (StrategyQuant anatomy): sortable multi-metric table, switchable views, computed Fitness, row-tap detailed results, portfolio merge, CSV export - dossiers/funnel/graveyard retained"
+    map: "L.strategies[].metrics {net,cagr,pf,dsr,retdd,maxdd,trades,win,stab,cc,fit} - contract 1.2.0; fitness weights configurable at rebuild; eviction differs from SQ: our databank caps the VIEW, never the ledger - nothing scrubbed"
+
+constitution:   # clause -> enforcing test; the drift graph joins these to repo artefacts
+  - id: C-1.1
+    title: No leverage
+    state: in force
+    made_by: CA-001
+    enforced_by: "sweep: \"gate: leverage is the line\" + \"no perp controls anywhere\""
+  - id: C-1.2
+    title: No shorting
+    state: in force
+    made_by: CA-002
+    enforced_by: "sweep: \"gate: shorting refused permanently\" + \"exit side: exit types only\""
+    rests_on: [C-1.1]
+  - id: C-1.3
+    title: The envelope governs size
+    state: in force
+    made_by: T-R18
+    enforced_by: "sweep: \"envelope headroom on the ticket\" + ledger reconciliation"
+    rests_on: [C-1.1]
+  - id: C-2.1
+    title: Screen on touch
+    state: in force
+    made_by: P-R6
+    enforced_by: "sweep: \"a failing instrument never routes to an order path\""
+  - id: C-2.2
+    title: Class admission
+    state: in force
+    made_by: CA-001
+    enforced_by: "sweep: \"FX rows are all view-only\" + \"MX-20 class-level screen approval required\""
+    rests_on: [C-2.1]
+  - id: C-2.3
+    title: Signature before consequence
+    state: in force
+    made_by: H10
+    enforced_by: "sweep: \"command lifecycle to VERIFIED, receipt filed\""
+  - id: C-2.4
+    title: Bounded standing authorisation
+    state: in force
+    made_by: CR-006
+    enforced_by: "sweep: \"gate: bounded standing authorisation only\" + \"the plan files a receipt\""
+    rests_on: [C-2.3, C-2.1]
+  - id: C-3.1
+    title: One ledger, one truth
+    state: in force
+    made_by: R-001
+    enforced_by: "charter law 1 + sweep: contract fixtures and completeness reconciliation"
+  - id: C-3.2
+    title: Nothing is scrubbed
+    state: in force
+    made_by: R-003
+    enforced_by: "sweep: \"stopping keeps the record\" + reversal receipts"
+    rests_on: [C-3.1]
+  - id: C-3.3
+    title: No fabricated data
+    state: in force
+    made_by: A2
+    enforced_by: "sweep: \"board figures disclosed as [SIM]\" + \"fixture receipts marked [SIM]\""
+    rests_on: [C-3.1]
+  - id: C-4.1
+    title: The judge is not the judged
+    state: in force
+    made_by: R-002
+    enforced_by: "sweep: \"strategy dossier\" trust block + charter R-002 note"
+  - id: C-4.2
+    title: Count every trial
+    state: in force
+    made_by: KC4
+    enforced_by: "sweep: \"databank ranks by fitness\" + registry counts in the exam"
+    rests_on: [C-4.1]
+  - id: C-5.1
+    title: The interface adapts from choices only
+    state: in force
+    made_by: FE-R4
+    enforced_by: "coverage MX-14 status \"refused\" + sweep: no telemetry paths"
+  - id: C-5.2
+    title: Weight follows importance
+    state: in force
+    made_by: v81 ruling
+    enforced_by: "sweep: \"weighted hero, money presiding\""
+  - id: C-5.3
+    title: Refuse with a reason
+    state: in force
+    made_by: A6
+    enforced_by: "sweep: \"no-position stop refused with words\" + \"disabled entries carry wake state\""
+  - id: C-6.1
+    title: Amendment by signed record
+    state: in force
+    made_by: charter
+    enforced_by: "charter change control + hook; CA-001, CA-002, CR-001…006 on file"
+  - id: X-1
+    title: Long-only spot
+    state: superseded
+    made_by: CA-001
+    enforced_by: "sweep: \"the spot-only gate is gone from the constitution\""
+
+acceptance:
+  operational_truth: "displayed state = verified state; VERIFIED only from venue confirmation"
+  latency: "input ack <=100ms; common interaction <=1s; material transition <=2s"
+  accessibility: "contrast pairs >=4.5:1; targets >=38px; meaning never colour-only; WCAG 2.2 AA failures block ship"
+  unauthorised_consequential_action: 0
+  silent_stale_state: 0

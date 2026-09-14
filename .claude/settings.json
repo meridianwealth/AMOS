@@ -1,0 +1,12 @@
+{
+  "hooks": {
+    "PreToolUse": [{
+      "matcher": "Edit|Write",
+      "hooks": [{"type": "command",
+        "command": "python3 -c \"import json,sys;d=json.load(sys.stdin);p=d.get('tool_input',{}).get('file_path','');sys.exit(2 if '/contract/' in p and '/contract/changes/' not in p else 0)\""}]
+    }],
+    "Stop": [{
+      "hooks": [{"type": "command", "command": "python scripts/check_contract.py --if-present"}]
+    }]
+  }
+}

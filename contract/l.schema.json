@@ -1,0 +1,1663 @@
+{
+ "$schema": "http://json-schema.org/draft-07/schema#",
+ "title": "APEX L contract",
+ "contract_version": "1.9.0",
+ "type": "object",
+ "properties": {
+  "asOf": {
+   "type": "string"
+  },
+  "money": {
+   "type": "object",
+   "properties": {
+    "total": {
+     "type": "number"
+    },
+    "goal": {
+     "type": "number"
+    },
+    "month": {
+     "type": "number"
+    },
+    "pace": {
+     "type": "number"
+    }
+   },
+   "required": [
+    "total",
+    "goal",
+    "month",
+    "pace"
+   ],
+   "additionalProperties": false
+  },
+  "status": {
+   "type": "string"
+  },
+  "heartbeats": {
+   "type": "object",
+   "properties": {
+    "total": {
+     "type": "number"
+    },
+    "missed": {
+     "type": "number"
+    },
+    "lastIncident": {
+     "type": "string"
+    }
+   },
+   "required": [
+    "total",
+    "missed",
+    "lastIncident"
+   ],
+   "additionalProperties": false
+  },
+  "tasks": {
+   "type": "array",
+   "items": {
+    "type": "object",
+    "properties": {
+     "do": {
+      "type": "string"
+     },
+     "wy": {
+      "type": "string"
+     },
+     "t": {
+      "type": "string"
+     }
+    },
+    "required": [
+     "do",
+     "wy",
+     "t"
+    ],
+    "additionalProperties": false
+   }
+  },
+  "changes": {
+   "type": "array",
+   "items": {
+    "type": "object",
+    "properties": {
+     "t": {
+      "type": "string"
+     },
+     "tags": {
+      "type": "array",
+      "items": {
+       "type": "string"
+      }
+     },
+     "when": {
+      "type": "string"
+     }
+    },
+    "required": [
+     "t",
+     "tags",
+     "when"
+    ],
+    "additionalProperties": false
+   }
+  },
+  "compliance": {
+   "type": "object",
+   "properties": {
+    "held": {
+     "type": "number"
+    },
+    "pending": {
+     "type": "number"
+    },
+    "purification": {
+     "type": "string"
+    },
+    "dossiers": {
+     "type": "string"
+    }
+   },
+   "required": [
+    "held",
+    "pending",
+    "purification",
+    "dossiers"
+   ],
+   "additionalProperties": false
+  },
+  "perf": {
+   "type": "object",
+   "properties": {
+    "ret": {
+     "type": "string"
+    },
+    "bench": {
+     "type": "string"
+    },
+    "worst": {
+     "type": "string"
+    },
+    "ceiling": {
+     "type": "string"
+    }
+   },
+   "required": [
+    "ret",
+    "bench",
+    "worst",
+    "ceiling"
+   ],
+   "additionalProperties": false
+  },
+  "gaps": {
+   "type": "array",
+   "items": {
+    "type": "string"
+   }
+  },
+  "parts": {
+   "type": "array",
+   "items": {
+    "type": "array",
+    "items": {
+     "type": "string"
+    }
+   }
+  },
+  "tick": {
+   "type": "string"
+  },
+  "alive": {
+   "type": "object",
+   "properties": {
+    "deadline": {
+     "type": "string"
+    },
+    "median": {
+     "type": "string"
+    },
+    "worst": {
+     "type": "string"
+    }
+   },
+   "required": [
+    "deadline",
+    "median",
+    "worst"
+   ],
+   "additionalProperties": false
+  },
+  "goal": {
+   "type": "object",
+   "properties": {
+    "version": {
+     "type": "string"
+    },
+    "visionGaps": {
+     "type": "number"
+    },
+    "deskQ": {
+     "type": "string"
+    },
+    "milestones": {
+     "type": "array",
+     "items": {
+      "type": "array",
+      "items": {
+       "type": "string"
+      }
+     }
+    },
+    "transitions": {
+     "type": "array",
+     "items": {
+      "type": "array",
+      "items": {
+       "type": "string"
+      }
+     }
+    }
+   },
+   "required": [
+    "version",
+    "visionGaps",
+    "deskQ",
+    "milestones",
+    "transitions"
+   ],
+   "additionalProperties": false
+  },
+  "checkers": {
+   "type": "array",
+   "items": {
+    "type": "array",
+    "items": {
+     "type": "string"
+    }
+   }
+  },
+  "components": {
+   "type": "object",
+   "properties": {
+    "total": {
+     "type": "number"
+    },
+    "graded": {
+     "type": "number"
+    },
+    "watch": {
+     "type": "number"
+    },
+    "notGraded": {
+     "type": "number"
+    },
+    "sample": {
+     "type": "array",
+     "items": {
+      "type": "array",
+      "items": {
+       "type": "string"
+      }
+     }
+    }
+   },
+   "required": [
+    "total",
+    "graded",
+    "watch",
+    "notGraded",
+    "sample"
+   ],
+   "additionalProperties": false
+  },
+  "learners": {
+   "type": "array",
+   "items": {
+    "type": "array",
+    "items": {
+     "type": [
+      "array",
+      "string"
+     ],
+     "items": {
+      "type": "number"
+     }
+    }
+   }
+  },
+  "lq": {
+   "type": "array",
+   "items": {
+    "type": "string"
+   }
+  },
+  "joints": {
+   "type": "array",
+   "items": {
+    "type": "array",
+    "items": {
+     "type": "string"
+    }
+   }
+  },
+  "harmony": {
+   "type": "string"
+  },
+  "workorders": {
+   "type": "array",
+   "items": {
+    "type": "object",
+    "properties": {
+     "id": {
+      "type": "string"
+     },
+     "c": {
+      "type": "string"
+     },
+     "lens": {
+      "type": "string"
+     },
+     "sev": {
+      "type": "string"
+     },
+     "sym": {
+      "type": "string"
+     },
+     "ev": {
+      "type": "string"
+     },
+     "loc": {
+      "type": "string"
+     },
+     "env": {
+      "type": "string"
+     },
+     "ver": {
+      "type": "string"
+     },
+     "dont": {
+      "type": "string"
+     },
+     "cls": {
+      "type": "string"
+     },
+     "origin": {
+      "type": "string"
+     }
+    },
+    "required": [
+     "id",
+     "c",
+     "lens",
+     "sev",
+     "sym",
+     "ev",
+     "loc",
+     "env",
+     "ver",
+     "dont",
+     "cls",
+     "origin"
+    ],
+    "additionalProperties": false
+   }
+  },
+  "wip": {
+   "type": "object",
+   "properties": {
+    "cap": {
+     "type": "number"
+    },
+    "open": {
+     "type": "number"
+    }
+   },
+   "required": [
+    "cap",
+    "open"
+   ],
+   "additionalProperties": false
+  },
+  "runbooks": {
+   "type": "array",
+   "items": {
+    "type": "object",
+    "properties": {
+     "sym": {
+      "type": "string"
+     },
+     "checks": {
+      "type": "string"
+     },
+     "cause": {
+      "type": "string"
+     },
+     "cls": {
+      "type": "string"
+     },
+     "vind": {
+      "type": "string"
+     },
+     "act": {
+      "type": "string"
+     }
+    },
+    "required": [
+     "sym",
+     "checks",
+     "cause",
+     "cls",
+     "vind",
+     "act"
+    ],
+    "additionalProperties": false
+   }
+  },
+  "envelopes": {
+   "type": "array",
+   "items": {
+    "type": "object",
+    "properties": {
+     "cls": {
+      "type": "string"
+     },
+     "slots": {
+      "type": [
+       "null",
+       "number"
+      ]
+     },
+     "floor": {
+      "type": [
+       "null",
+       "number"
+      ]
+     },
+     "ceiling": {
+      "type": [
+       "null",
+       "number"
+      ]
+     },
+     "used": {
+      "type": "number"
+     },
+     "headroom": {
+      "type": "number"
+     },
+     "st": {
+      "type": "string"
+     },
+     "basis": {
+      "type": "string"
+     },
+     "sim": {
+      "type": "boolean"
+     }
+    },
+    "required": [
+     "cls",
+     "slots",
+     "floor",
+     "ceiling",
+     "used",
+     "headroom",
+     "st",
+     "basis",
+     "sim"
+    ],
+    "additionalProperties": false
+   }
+  },
+  "targeting": {
+   "type": "array",
+   "items": {
+    "type": "array",
+    "items": {
+     "type": "string"
+    }
+   }
+  },
+  "buckets": {
+   "type": "object",
+   "properties": {
+    "fams": {
+     "type": "array",
+     "items": {
+      "type": "array",
+      "items": {
+       "type": "string"
+      }
+     }
+    },
+    "tfs": {
+     "type": "array",
+     "items": {
+      "type": "array",
+      "items": {
+       "type": "string"
+      }
+     }
+    },
+    "census": {
+     "type": "string"
+    }
+   },
+   "required": [
+    "fams",
+    "tfs",
+    "census"
+   ],
+   "additionalProperties": false
+  },
+  "exams": {
+   "type": "object",
+   "properties": {
+    "sample": {
+     "type": "array",
+     "items": {
+      "type": "object",
+      "properties": {
+       "s": {
+        "type": "string"
+       },
+       "gates": {
+        "type": "string"
+       },
+       "dsr": {
+        "type": "string"
+       },
+       "n": {
+        "type": "string"
+       },
+       "pbo": {
+        "type": "string"
+       },
+       "kc": {
+        "type": "string"
+       },
+       "f28": {
+        "type": "string"
+       }
+      },
+      "required": [
+       "s",
+       "gates",
+       "dsr",
+       "n",
+       "pbo",
+       "kc",
+       "f28"
+      ],
+      "additionalProperties": false
+     }
+    },
+    "multi": {
+     "type": "object",
+     "properties": {
+      "name": {
+       "type": "string"
+      },
+      "verdict": {
+       "type": "string"
+      },
+      "parts": {
+       "type": "string"
+      }
+     },
+     "required": [
+      "name",
+      "verdict",
+      "parts"
+     ],
+     "additionalProperties": false
+    },
+    "checklist": {
+     "type": "array",
+     "items": {
+      "type": "array",
+      "items": {
+       "type": "string"
+      }
+     }
+    }
+   },
+   "required": [
+    "sample",
+    "multi",
+    "checklist"
+   ],
+   "additionalProperties": false
+  },
+  "trials": {
+   "type": "object",
+   "properties": {
+    "raw": {
+     "type": "number"
+    },
+    "eff": {
+     "type": "number"
+    },
+    "clusters": {
+     "type": "number"
+    },
+    "kc4": {
+     "type": "string"
+    },
+    "zero": {
+     "type": "array",
+     "items": {
+      "type": "string"
+     }
+    }
+   },
+   "required": [
+    "raw",
+    "eff",
+    "clusters",
+    "kc4",
+    "zero"
+   ],
+   "additionalProperties": false
+  },
+  "kk": {
+   "type": "array",
+   "items": {
+    "type": "array",
+    "items": {
+     "type": "string"
+    }
+   }
+  },
+  "remedy": {
+   "type": "array",
+   "items": {
+    "type": "array",
+    "items": {
+     "type": "string"
+    }
+   }
+  },
+  "tiers": {
+   "type": "object",
+   "properties": {
+    "split": {
+     "type": "string"
+    },
+    "survival": {
+     "type": "string"
+    },
+    "next": {
+     "type": "string"
+    }
+   },
+   "required": [
+    "split",
+    "survival",
+    "next"
+   ],
+   "additionalProperties": false
+  },
+  "sched": {
+   "type": "array",
+   "items": {
+    "type": "array",
+    "items": {
+     "type": "string"
+    }
+   }
+  },
+  "nearmiss": {
+   "type": "object",
+   "properties": {
+    "tester": {
+     "type": "string"
+    },
+    "silences": {
+     "type": "string"
+    }
+   },
+   "required": [
+    "tester",
+    "silences"
+   ],
+   "additionalProperties": false
+  },
+  "verdicts": {
+   "type": "object",
+   "properties": {
+    "due": {
+     "type": "string"
+    },
+    "sample": {
+     "type": "array",
+     "items": {
+      "type": "array",
+      "items": {
+       "type": "string"
+      }
+     }
+    },
+    "channels": {
+     "type": "string"
+    }
+   },
+   "required": [
+    "due",
+    "sample",
+    "channels"
+   ],
+   "additionalProperties": false
+  },
+  "alloc": {
+   "type": "object",
+   "properties": {
+    "sample": {
+     "type": "string"
+    }
+   },
+   "required": [
+    "sample"
+   ],
+   "additionalProperties": false
+  },
+  "stress": {
+   "type": "array",
+   "items": {
+    "type": "array",
+    "items": {
+     "type": "string"
+    }
+   }
+  },
+  "latency": {
+   "type": "object",
+   "properties": {
+    "constraint": {
+     "type": "string"
+    },
+    "wip": {
+     "type": "string"
+    },
+    "lanes": {
+     "type": "string"
+    }
+   },
+   "required": [
+    "constraint",
+    "wip",
+    "lanes"
+   ],
+   "additionalProperties": false
+  },
+  "fabric": {
+   "type": "object",
+   "properties": {
+    "universe": {
+     "type": "string"
+    },
+    "frontier": {
+     "type": "string"
+    },
+    "density": {
+     "type": "string"
+    },
+    "coverage": {
+     "type": "string"
+    }
+   },
+   "required": [
+    "universe",
+    "frontier",
+    "density",
+    "coverage"
+   ],
+   "additionalProperties": false
+  },
+  "appgrid": {
+   "type": "object",
+   "properties": {
+    "rows": {
+     "type": "array",
+     "items": {
+      "type": "array",
+      "items": {
+       "type": "string"
+      }
+     }
+    },
+    "whatif": {
+     "type": "string"
+    }
+   },
+   "required": [
+    "rows",
+    "whatif"
+   ],
+   "additionalProperties": false
+  },
+  "inbox": {
+   "type": "array",
+   "items": {
+    "type": "object",
+    "properties": {
+     "t": {
+      "type": "string"
+     },
+     "st": {
+      "type": "string"
+     },
+     "s1": {
+      "type": "string"
+     },
+     "s2": {
+      "type": "string"
+     },
+     "s3": {
+      "type": "string"
+     }
+    },
+    "required": [
+     "t",
+     "st",
+     "s1",
+     "s2",
+     "s3"
+    ],
+    "additionalProperties": false
+   }
+  },
+  "dataNeeds": {
+   "type": "object",
+   "properties": {
+    "status": {
+     "type": "array",
+     "items": {
+      "type": "array",
+      "items": {
+       "type": "string"
+      }
+     }
+    },
+    "ranked": {
+     "type": "string"
+    }
+   },
+   "required": [
+    "status",
+    "ranked"
+   ],
+   "additionalProperties": false
+  },
+  "sharia": {
+   "type": "object",
+   "properties": {
+    "steps": {
+     "type": "array",
+     "items": {
+      "type": "array",
+      "items": {
+       "type": "string"
+      }
+     }
+    },
+    "shelves": {
+     "type": "array",
+     "items": {
+      "type": "array",
+      "items": {
+       "type": "string"
+      }
+     }
+    },
+    "override": {
+     "type": "string"
+    },
+    "dossiers": {
+     "type": "string"
+    },
+    "purif": {
+     "type": "array",
+     "items": {
+      "type": "array",
+      "items": {
+       "type": "string"
+      }
+     }
+    },
+    "transfer": {
+     "type": "string"
+    }
+   },
+   "required": [
+    "steps",
+    "shelves",
+    "override",
+    "dossiers",
+    "purif",
+    "transfer"
+   ],
+   "additionalProperties": false
+  },
+  "recon": {
+   "type": "object",
+   "properties": {
+    "broker": {
+     "type": "string"
+    },
+    "corp": {
+     "type": "string"
+    },
+    "keys": {
+     "type": "string"
+    },
+    "backup": {
+     "type": "string"
+    },
+    "bind": {
+     "type": "string"
+    }
+   },
+   "required": [
+    "broker",
+    "corp",
+    "keys",
+    "backup",
+    "bind"
+   ],
+   "additionalProperties": false
+  },
+  "loops": {
+   "type": "object",
+   "properties": {
+    "line": {
+     "type": "string"
+    },
+    "recs": {
+     "type": "array",
+     "items": {
+      "type": "array",
+      "items": {
+       "type": "string"
+      }
+     }
+    }
+   },
+   "required": [
+    "line",
+    "recs"
+   ],
+   "additionalProperties": false
+  },
+  "edge": {
+   "type": "object",
+   "properties": {
+    "pred": {
+     "type": "string"
+    },
+    "missed": {
+     "type": "array",
+     "items": {
+      "type": "array",
+      "items": {
+       "type": "string"
+      }
+     }
+    },
+    "gaps": {
+     "type": "array",
+     "items": {
+      "type": "string"
+     }
+    }
+   },
+   "required": [
+    "pred",
+    "missed",
+    "gaps"
+   ],
+   "additionalProperties": false
+  },
+  "cal": {
+   "type": "array",
+   "items": {
+    "type": "array",
+    "items": {
+     "type": "string"
+    }
+   }
+  },
+  "escal": {
+   "type": "object",
+   "properties": {
+    "chart": {
+     "type": "string"
+    },
+    "fixes": {
+     "type": "array",
+     "items": {
+      "type": "string"
+     }
+    }
+   },
+   "required": [
+    "chart",
+    "fixes"
+   ],
+   "additionalProperties": false
+  },
+  "effects": {
+   "type": "array",
+   "items": {
+    "type": "array",
+    "items": {
+     "type": "string"
+    }
+   }
+  },
+  "arch": {
+   "type": "object",
+   "properties": {
+    "drift": {
+     "type": "string"
+    },
+    "gov": {
+     "type": "string"
+    },
+    "props": {
+     "type": "array",
+     "items": {
+      "type": "array",
+      "items": {
+       "type": "string"
+      }
+     }
+    },
+    "blockers": {
+     "type": "array",
+     "items": {
+      "type": "array",
+      "items": {
+       "type": "string"
+      }
+     }
+    }
+   },
+   "required": [
+    "drift",
+    "gov",
+    "props",
+    "blockers"
+   ],
+   "additionalProperties": false
+  },
+  "attest": {
+   "type": "object",
+   "properties": {
+    "line": {
+     "type": "string"
+    },
+    "gap": {
+     "type": "string"
+    }
+   },
+   "required": [
+    "line",
+    "gap"
+   ],
+   "additionalProperties": false
+  },
+  "authority": {
+   "type": "object",
+   "properties": {
+    "suites": {
+     "type": "array",
+     "items": {
+      "type": "array",
+      "items": {
+       "type": "string"
+      }
+     }
+    }
+   },
+   "required": [
+    "suites"
+   ],
+   "additionalProperties": false
+  },
+  "strategies": {
+   "type": "array",
+   "items": {
+    "type": "object",
+    "properties": {
+     "id": {
+      "type": "string"
+     },
+     "n": {
+      "type": "string"
+     },
+     "fam": {
+      "type": "string"
+     },
+     "tf": {
+      "type": "string"
+     },
+     "sym": {
+      "type": "string"
+     },
+     "st": {
+      "type": "string"
+     },
+     "w": {
+      "type": "string"
+     },
+     "rec": {
+      "type": "string"
+     },
+     "stations": {
+      "type": "array",
+      "items": {
+       "type": "array",
+       "items": {
+        "type": "string"
+       }
+      }
+     },
+     "exam": {
+      "type": [
+       "null",
+       "object"
+      ],
+      "properties": {
+       "g": {
+        "type": "array",
+        "items": {
+         "type": "number"
+        }
+       },
+       "dsr": {
+        "type": "string"
+       },
+       "n": {
+        "type": "string"
+       },
+       "pbo": {
+        "type": "string"
+       },
+       "kc": {
+        "type": "string"
+       },
+       "f28": {
+        "type": "array",
+        "items": {
+         "type": "string"
+        }
+       }
+      },
+      "required": [
+       "g",
+       "dsr",
+       "n",
+       "pbo",
+       "kc",
+       "f28"
+      ],
+      "additionalProperties": false
+     },
+     "trust": {
+      "type": "object",
+      "properties": {
+       "cons": {
+        "type": "string"
+       },
+       "dd": {
+        "type": "string"
+       },
+       "stag": {
+        "type": "string"
+       },
+       "wig": {
+        "type": "string"
+       }
+      },
+      "required": [
+       "cons",
+       "dd",
+       "stag",
+       "wig"
+      ],
+      "additionalProperties": false
+     },
+     "stress": {
+      "type": "array",
+      "items": {
+       "type": "string"
+      }
+     },
+     "alloc": {
+      "type": "string"
+     },
+     "verdicts": {
+      "type": "array",
+      "items": {
+       "type": "array",
+       "items": {
+        "type": "string"
+       }
+      }
+     },
+     "metrics": {
+      "type": "object",
+      "properties": {
+       "net": {
+        "type": "string"
+       },
+       "cagr": {
+        "type": "string"
+       },
+       "pf": {
+        "type": "string"
+       },
+       "retdd": {
+        "type": "string"
+       },
+       "maxdd": {
+        "type": "string"
+       },
+       "trades": {
+        "type": "number"
+       },
+       "win": {
+        "type": "string"
+       },
+       "stab": {
+        "type": "string"
+       },
+       "cc": {
+        "type": "string"
+       },
+       "fit": {
+        "type": "number"
+       }
+      },
+      "required": [
+       "net",
+       "cagr",
+       "pf",
+       "retdd",
+       "maxdd",
+       "trades",
+       "win",
+       "stab",
+       "cc",
+       "fit"
+      ],
+      "additionalProperties": false
+     },
+     "death": {
+      "type": "string"
+     }
+    },
+    "required": [
+     "id",
+     "n",
+     "fam",
+     "tf",
+     "sym",
+     "st",
+     "w",
+     "rec",
+     "stations",
+     "exam",
+     "verdicts",
+     "metrics"
+    ],
+    "additionalProperties": false
+   }
+  },
+  "positions": {
+   "type": "array",
+   "items": {
+    "type": "object",
+    "properties": {
+     "sym": {
+      "type": "string"
+     },
+     "qty": {
+      "type": "string"
+     },
+     "cost": {
+      "type": "number"
+     },
+     "mark": {
+      "type": "number"
+     },
+     "pl": {
+      "type": "string"
+     },
+     "plv": {
+      "type": "number"
+     },
+     "by": {
+      "type": "string"
+     }
+    },
+    "required": [
+     "sym",
+     "qty",
+     "cost",
+     "mark",
+     "pl",
+     "plv",
+     "by"
+    ],
+    "additionalProperties": false
+   }
+  },
+  "orders": {
+   "type": "array",
+   "items": {
+    "type": "object",
+    "properties": {
+     "id": {
+      "type": "string"
+     },
+     "sym": {
+      "type": "string"
+     },
+     "side": {
+      "type": "string"
+     },
+     "type": {
+      "type": "string"
+     },
+     "px": {
+      "type": "string"
+     },
+     "qty": {
+      "type": "string"
+     },
+     "st": {
+      "type": "string"
+     }
+    },
+    "required": [
+     "id",
+     "sym",
+     "side",
+     "type",
+     "px",
+     "qty",
+     "st"
+    ],
+    "additionalProperties": false
+   }
+  },
+  "fills": {
+   "type": "array",
+   "items": {
+    "type": "object",
+    "properties": {
+     "t": {
+      "type": "string"
+     },
+     "sym": {
+      "type": "string"
+     },
+     "side": {
+      "type": "string"
+     },
+     "qty": {
+      "type": "string"
+     },
+     "px": {
+      "type": "string"
+     },
+     "fee": {
+      "type": "string"
+     },
+     "rcp": {
+      "type": "string"
+     }
+    },
+    "required": [
+     "t",
+     "sym",
+     "side",
+     "qty",
+     "px",
+     "fee",
+     "rcp"
+    ],
+    "additionalProperties": false
+   }
+  },
+  "schedules": {
+   "type": "array",
+   "items": {
+    "type": "object",
+    "properties": {
+     "id": {
+      "type": "string"
+     },
+     "sym": {
+      "type": "string"
+     },
+     "amt": {
+      "type": "number"
+     },
+     "freq": {
+      "type": "string"
+     },
+     "day": {
+      "type": "string"
+     },
+     "left": {
+      "type": "number"
+     },
+     "of": {
+      "type": "number"
+     },
+     "next": {
+      "type": "string"
+     },
+     "st": {
+      "type": "string"
+     },
+     "spent": {
+      "type": "number"
+     }
+    },
+    "required": [
+     "id",
+     "sym",
+     "amt",
+     "freq",
+     "day",
+     "left",
+     "of",
+     "next",
+     "st",
+     "spent"
+    ],
+    "additionalProperties": false
+   }
+  },
+  "universe": {
+   "type": "array",
+   "items": {
+    "type": "object",
+    "properties": {
+     "sym": {
+      "type": "string"
+     },
+     "name": {
+      "type": "string"
+     },
+     "cls": {
+      "type": "string"
+     },
+     "tradable": {
+      "type": "boolean"
+     },
+     "px": {
+      "type": "number"
+     },
+     "cap": {
+      "type": "number"
+     }
+    },
+    "required": [
+     "sym",
+     "name",
+     "cls",
+     "tradable",
+     "px",
+     "cap"
+    ],
+    "additionalProperties": false
+   }
+  },
+  "learned": {
+   "type": "array",
+   "items": {
+    "type": "object",
+    "properties": {
+     "t": {
+      "type": "string"
+     },
+     "crew": {
+      "type": "string"
+     },
+     "who": {
+      "type": "string"
+     },
+     "what": {
+      "type": "string"
+     },
+     "ev": {
+      "type": "string"
+     },
+     "eff": {
+      "type": "string"
+     },
+     "rcp": {
+      "type": "string"
+     }
+    },
+    "required": [
+     "t",
+     "crew",
+     "who",
+     "what",
+     "ev",
+     "eff",
+     "rcp"
+    ],
+    "additionalProperties": false
+   }
+  },
+  "drift": {
+   "type": "object",
+   "properties": {
+    "surveyed": {
+     "type": "string"
+    },
+    "by": {
+     "type": "string"
+    },
+    "chain": {
+     "type": "array",
+     "items": {
+      "type": "object",
+      "properties": {
+       "cl": {
+        "type": [
+         "null",
+         "string"
+        ]
+       },
+       "f": {
+        "type": [
+         "null",
+         "string"
+        ]
+       },
+       "repo": {
+        "type": [
+         "null",
+         "string"
+        ]
+       },
+       "test": {
+        "type": [
+         "null",
+         "string"
+        ]
+       },
+       "st": {
+        "type": "string"
+       },
+       "why": {
+        "type": "string"
+       },
+       "wo": {
+        "type": "string"
+       }
+      },
+      "required": [
+       "cl",
+       "f",
+       "repo",
+       "test",
+       "st"
+      ],
+      "additionalProperties": false
+     }
+    }
+   },
+   "required": [
+    "surveyed",
+    "by",
+    "chain"
+   ],
+   "additionalProperties": false
+  },
+  "meta": {
+   "type": "object",
+   "properties": {
+    "contract_version": {
+     "type": "string"
+    }
+   },
+   "required": [
+    "contract_version"
+   ],
+   "additionalProperties": true
+  }
+ },
+ "required": [
+  "alive",
+  "alloc",
+  "appgrid",
+  "arch",
+  "asOf",
+  "attest",
+  "authority",
+  "buckets",
+  "cal",
+  "changes",
+  "checkers",
+  "compliance",
+  "components",
+  "dataNeeds",
+  "drift",
+  "edge",
+  "effects",
+  "envelopes",
+  "escal",
+  "exams",
+  "fabric",
+  "fills",
+  "gaps",
+  "goal",
+  "harmony",
+  "heartbeats",
+  "inbox",
+  "joints",
+  "kk",
+  "latency",
+  "learned",
+  "learners",
+  "loops",
+  "lq",
+  "meta",
+  "money",
+  "nearmiss",
+  "orders",
+  "parts",
+  "perf",
+  "positions",
+  "recon",
+  "remedy",
+  "runbooks",
+  "sched",
+  "schedules",
+  "sharia",
+  "status",
+  "strategies",
+  "stress",
+  "targeting",
+  "tasks",
+  "tick",
+  "tiers",
+  "trials",
+  "universe",
+  "verdicts",
+  "wip",
+  "workorders"
+ ],
+ "additionalProperties": true
+}
