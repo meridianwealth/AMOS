@@ -20,10 +20,14 @@ const L = liveL();
 
 test.beforeAll(async () => {
   frozenDir = fs.mkdtempSync(path.join(os.tmpdir(), "apex-gate4-"));
-  for (const f of ["L.json", "page_keys.json"]) {
-    const src = path.join(__dirname, "..", "state", f);
-    if (fs.existsSync(src))
-      fs.copyFileSync(src, path.join(frozenDir, f));
+  // the frozen state IS the committed reference emit — baselines and
+  // assertions share one signed truth (page_keys still from live design).
+  for (const [f, from] of [["L.json", "reference-state"],
+                           ["page_keys.json", "reference-state"]]) {
+    const src = path.join(__dirname, from, f);
+    const fall = path.join(__dirname, "..", "state", f);
+    fs.copyFileSync(fs.existsSync(src) ? src : fall,
+                    path.join(frozenDir, f));
   }
   bridge = spawn("python",
     [path.join(__dirname, "..", "bridge", "serve.py")],

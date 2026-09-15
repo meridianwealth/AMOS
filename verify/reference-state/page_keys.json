@@ -1,0 +1,104 @@
+{
+ "all": [
+  "asOf",
+  "tick"
+ ],
+ "analytics": [
+  "alloc",
+  "latency",
+  "loops",
+  "perf"
+ ],
+ "calendar": [
+  "cal"
+ ],
+ "crew": [
+  "arch",
+  "attest",
+  "authority",
+  "checkers",
+  "drift",
+  "harmony",
+  "joints",
+  "nearmiss",
+  "verdicts"
+ ],
+ "data": [
+  "dataNeeds",
+  "remedy"
+ ],
+ "edge": [
+  "edge"
+ ],
+ "feed": [
+  "inbox"
+ ],
+ "gaps": [
+  "gaps"
+ ],
+ "home": [
+  "alive",
+  "changes",
+  "drift",
+  "goal",
+  "heartbeats",
+  "joints",
+  "learned",
+  "money",
+  "status",
+  "tasks"
+ ],
+ "look": [
+  "buckets",
+  "fabric",
+  "kk",
+  "targeting",
+  "universe"
+ ],
+ "money": [
+  "appgrid",
+  "envelopes"
+ ],
+ "parts": [
+  "components",
+  "learned",
+  "learners",
+  "lq",
+  "parts"
+ ],
+ "rules": [
+  "effects",
+  "escal",
+  "trials"
+ ],
+ "settings": [
+  "recon"
+ ],
+ "sharia": [
+  "compliance",
+  "sharia"
+ ],
+ "strat": [
+  "sched",
+  "strategies",
+  "stress",
+  "tiers"
+ ],
+ "strat(shim)": [
+  "exams"
+ ],
+ "trade": [
+  "compliance",
+  "envelopes",
+  "fills",
+  "orders",
+  "positions",
+  "schedules",
+  "universe"
+ ],
+ "work": [
+  "runbooks",
+  "wip",
+  "workorders"
+ ]
+}

@@ -30,6 +30,17 @@ A section is DONE when, and only when:
 - the worksheet row is updated: actual source filled, status `exists` or `derivable`.
 `missing` and `wrong-shape` rows are never "fixed" by bending the schema — they become CRs.
 
+**The five gates (CR-022, SIGNED 2026-09-15 — method rewrite applied; superseded history
+kept per append-only):** gate 1 `node scripts/sweep.js` · gate 2 `node scripts/charter_audit.js`
+· gate 3 `python scripts/check_contract.py` + the backend chaos drill · gate 4
+`cd verify && npx playwright test gate4.spec.js` · gate 5
+`cd verify && npx playwright test gate5_dead.spec.js`. *(Gate 4's superseded forms, kept:
+`chrome --headless=new --virtual-time-budget=8000 --dump-dom` grep, then
+`node scripts/chrome_verify.js` — the CDP script stays on disk as the zero-dependency
+fallback.)* Baseline updates are a signature event; masks carry reasons in
+`verify/MASKS.md`; `retries: 0`, `maxDiffPixels: 0`; Playwright is the ruled packages
+exception, `verify/` only.
+
 ## Roles
 - **Claude Code**: extractor, bridge, validator, emitters, worksheet + orphan register, tests. Uses plan mode for all mapping sessions; a fresh-context subagent reviews each section's diff against this charter before it counts as done.
 - **claude.ai (design side)**: rules on CRs, updates schema + fixture + UI on accepted changes, designs surfaces for triaged orphans.
@@ -49,6 +60,11 @@ A section is DONE when, and only when:
   CR-012 cal · CR-013 inbox · CR-014 alloc · CR-016 orders · CR-017 fills · CR-018 learned source ·
   CR-020 recon. **CR-021 kk answered by owner adoption** (the K-table reading; provisional against
   the design side).
+- **CR-022 SIGNED, CR-023 SIGNED** (2026-09-15, GAP CLOSURE order): the Playwright
+  method rewrite (five gates, applied above) and the bounded oracle-repair mandate +
+  staleness ruling (LIVE/STALE/DEAD/INTEGRITY posture from emitted meta.seq/
+  emitted_at/cadence_s; CR-023 carries a reconstruction notice — the canonical chat
+  text wins if it differs).
 
 
 ## Backend obligations carried by the spec, not by any field

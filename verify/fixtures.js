@@ -40,7 +40,11 @@ exports.test = base.test.extend({
 exports.liveL = function () {
   // The emit the page is being served right now — assertions use EXACT
   // strings from it, never a looser pattern a stub would satisfy.
-  const p = path.join(__dirname, "..", "state", "L.json");
+  // gate 4 asserts against the COMMITTED REFERENCE EMIT (updated only as
+  // a signature event, CR-022 rule) — never the live churning state.
+  const ref = path.join(__dirname, "reference-state", "L.json");
+  const p = require("fs").existsSync(ref) ? ref
+    : path.join(__dirname, "..", "state", "L.json");
   return JSON.parse(fs.readFileSync(p, "utf-8"));
 };
 

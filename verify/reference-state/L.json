@@ -1,0 +1,1549 @@
+{
+ "meta": {
+  "contract_version": "1.9.0",
+  "seq": 1,
+  "emitted_at": "2026-09-15T15:03:15",
+  "cadence_s": 3600
+ },
+ "heartbeats": {
+  "total": 5,
+  "missed": 0,
+  "lastIncident": "none on record"
+ },
+ "alive": {
+  "deadline": "5 min — 'AMOS Health Watcher' scheduled task; H76 data-freshness live",
+  "median": "not reporting — cadence history not yet stored",
+  "worst": "not reporting — cadence history not yet stored"
+ },
+ "checkers": [
+  [
+   "Alive",
+   "not graded"
+  ],
+  [
+   "Architecture",
+   "not graded"
+  ],
+  [
+   "Capability",
+   "watch"
+  ],
+  [
+   "Correct",
+   "not graded"
+  ],
+  [
+   "Double Loop",
+   "not graded"
+  ],
+  [
+   "Grounded",
+   "not graded"
+  ],
+  [
+   "Harmony",
+   "not graded"
+  ],
+  [
+   "Productive",
+   "not graded"
+  ]
+ ],
+ "joints": [
+  [
+   "Look → Make",
+   "64 targeting rows feed the creation queue · no cadence history — not pulsing"
+  ],
+  [
+   "Make → Prove",
+   "12 passes → 8 admitted · reconciled via the scorecard authority · no cadence history — not pulsing"
+  ],
+  [
+   "Prove → gate",
+   "8 strategies at the T2 gate · 0 promoted"
+  ],
+  [
+   "Health → work",
+   "212 findings → 212 work-order rows"
+  ]
+ ],
+ "harmony": "not graded — the harmony checker's own word from the last assurance run (2026-09-15)",
+ "wip": {
+  "cap": 8,
+  "open": 211
+ },
+ "tasks": [],
+ "learned": [],
+ "components": {
+  "total": 65,
+  "graded": 0,
+  "watch": 0,
+  "notGraded": 65,
+  "sample": [
+   [
+    "health.ledger",
+    "not graded",
+    "inventory-derived · truth level CONNECTED (H46) — per-component grading not yet stored"
+   ],
+   [
+    "health.finding",
+    "not graded",
+    "inventory-derived · truth level IMPLEMENTED (H46) — per-component grading not yet stored"
+   ],
+   [
+    "health.graphs",
+    "not graded",
+    "inventory-derived · truth level IMPLEMENTED (H46) — per-component grading not yet stored"
+   ],
+   [
+    "health.work_orders",
+    "not graded",
+    "inventory-derived · truth level IMPLEMENTED (H46) — per-component grading not yet stored"
+   ]
+  ]
+ },
+ "drift": {
+  "surveyed": "2026-09-15 02:30",
+  "by": "surveyed: layer map's own nightly derivation (H35a); chain: backend enforcement joins re-verified on disk at each emit (existence, not pass state — the suite owns pass state)",
+  "chain": [
+   {
+    "cl": "C-1.1",
+    "f": "envelopes",
+    "repo": "adaptive_apex/execution/cost_registry.py",
+    "test": "tests/test_cost_registry_conformance.py (side validation: no short side)",
+    "st": "aligned"
+   },
+   {
+    "cl": "C-1.2",
+    "f": "orders",
+    "repo": "adaptive_apex/execution/cost_registry.py",
+    "test": "tests/test_cost_registry_conformance.py (BUY|SELL_TO_CLOSE only)",
+    "st": "aligned"
+   },
+   {
+    "cl": "C-2.1",
+    "f": "compliance",
+    "repo": "adaptive_apex/runtime/pipeline.py",
+    "test": "tests/test_screening_as_of.py",
+    "st": "aligned"
+   },
+   {
+    "cl": "C-3.1",
+    "f": "money",
+    "repo": "adaptive_apex/execution/cost_registry.py",
+    "test": "tests/test_cost_registry_pipeline_integration.py",
+    "st": "aligned"
+   },
+   {
+    "cl": "C-3.2",
+    "f": "changes",
+    "repo": "MILESTONE_LEDGER.md (append-only, strike-with-note)",
+    "test": "tests/test_claude_md_makes_no_stale_claims.py",
+    "st": "aligned"
+   },
+   {
+    "cl": "C-3.3",
+    "f": "gaps",
+    "repo": "adaptive_apex/execution/cost_registry.py (stated_gaps)",
+    "test": "tests/test_cost_registry_conformance.py (t7: gaps declared, never zero)",
+    "st": "aligned"
+   }
+  ]
+ },
+ "money": {
+  "total": 0,
+  "goal": 100000,
+  "month": 0,
+  "pace": 0
+ },
+ "status": "attention",
+ "goal": {
+  "version": "GC-5",
+  "visionGaps": 0,
+  "deskQ": "none open — every line ratified (ratified_by: Hussain (in session, 2026-09-11; ledger addendum 262))",
+  "milestones": [
+   [
+    "P1.constraints",
+    "ratified",
+    "measured false-pass binomial interval inside cap; mandate incident count zero; evidence-parameter mutation drills green"
+   ],
+   [
+    "P2.matured_alpha",
+    "ratified",
+    "matured net Sharpe lower bound (ARCH-06 s43 G6-2) trending on its control chart"
+   ],
+   [
+    "P3.cost",
+    "ratified",
+    "cost registry totals per phase on chart; design choices record their simpler-alternative comparison"
+   ],
+   [
+    "M1.first_real_fill",
+    "ratified",
+    "DONE on the ledger record: GBP10 live-proven twice (addenda 163-193 evidence)"
+   ],
+   [
+    "M5.stage1_exit",
+    "ratified",
+    "s41 Stage-1 exit evidence, complete - seven elements, verbatim-derived"
+   ]
+  ],
+  "transitions": [
+   [
+    "HZ2.100k",
+    "Milestone: GBP 100k (spec goal_contract line)."
+   ],
+   [
+    "HZ3.living_book",
+    "Milestone: a living book (spec goal_contract line)."
+   ],
+   [
+    "HZ4.multi_user",
+    "Milestone: multi-user (spec goal_contract line)."
+   ]
+  ]
+ },
+ "changes": [
+  {
+   "t": "Addendum 279: THE ORACLE REPAIR ORDER: the tour's five defects become a graded-research build order, not a defect report",
+   "tags": [
+    "ledger"
+   ],
+   "when": "2026-09-15"
+  },
+  {
+   "t": "Addendum 278: SESSION PW: the verification gate becomes Playwright; five gates; the new gate catches an oracle law-1 defect ",
+   "tags": [
+    "ledger"
+   ],
+   "when": "2026-09-14"
+  },
+  {
+   "t": "Addendum 277: THE TEN METRICS MEASURED: strategies goes live; 57 of 58, and the last key's price is a purchase, not a build",
+   "tags": [
+    "ledger"
+   ],
+   "when": "2026-09-14"
+  },
+  {
+   "t": "Addendum 276: MICRO LIVENESS: section-level dots inside every page, located by value fingerprinting — no curated DOM map to ",
+   "tags": [
+    "ledger"
+   ],
+   "when": "2026-09-14"
+  }
+ ],
+ "perf": {
+  "ret": "+0.6% mean paper equity (8 legs) — PAPER, no live book",
+  "bench": "-0.2% ISUS benchmark twin (paper)",
+  "worst": "-2.1% worst paper leg",
+  "ceiling": "no ruled drawdown ceiling on the paper book — T2's budget gate is the money bound"
+ },
+ "lq": [
+  "improving",
+  "disciplined",
+  "not overfitting",
+  "not frozen",
+  "forgets correctly"
+ ],
+ "attest": {
+  "line": "harness ledger: 253 receipts dated 2026-09-15 (tail window) · append-only snapshots tracked · 2/253 receipts carry seeds (counted, not asserted)",
+  "gap": "per-component grading not yet stored (components card reads not-graded); learner observations not yet stored (report cards fixture-fed)"
+ },
+ "authority": {
+  "suites": [
+   [
+    "alive.deadlines",
+    "mutation recall 1.0 · false alarms 0 · rung AMBER_ONLY"
+   ],
+   [
+    "correct.mutation_drill",
+    "mutation recall 1.0 · false alarms 0 · rung AMBER_ONLY"
+   ],
+   [
+    "grounded.deterministic",
+    "mutation recall 1.0 · false alarms 0 · rung AMBER_ONLY"
+   ],
+   [
+    "productive.charts",
+    "mutation recall 1.0 · false alarms 0 · rung AMBER_ONLY"
+   ]
+  ]
+ },
+ "arch": {
+  "drift": "specs read 7 of 7 in force · layer map RATIFIED, rows derived nightly (H35a)",
+  "gov": "vault scan (last run): vault docs in force 79 (+2 draft, +0 superseded); citation issues 0; decision orphans 0; stale 2",
+  "props": [
+   [
+    "none waiting",
+    "—",
+    "—"
+   ]
+  ],
+  "blockers": [
+   [
+    "G5 interim hold acceptance",
+    "lapses 2026-11-30; gate then refuses (GATE_PRECONDITION_EXPIRED_G5) — dated clause, vault open-items"
+   ]
+  ]
+ },
+ "nearmiss": {
+  "tester": "no watcher alarms in the ledger tail window — quiet, as measured",
+  "silences": "no silence register exists — a channel without alarms is an UNPROVEN channel, not a calm one (store not built; honest absence)"
+ },
+ "verdicts": {
+  "due": "none scheduled — no verdict-maturation store exists yet (backend_map: due/maturation tracking not found)",
+  "sample": [],
+  "channels": "not reporting — channel precision/recall begins with the first matured verdicts"
+ },
+ "workorders": [
+  {
+   "id": "WO-2026-09-10-0002",
+   "c": "component 50",
+   "lens": "CAPABILITY",
+   "sev": "2.0",
+   "sym": "F-2026-09-10-CAP-adaptive_apex_health_diagnostics.py",
+   "ev": "see finding row",
+   "loc": "full-assurance",
+   "env": "per finding do-nots",
+   "ver": "full verification mandatory (H28)",
+   "dont": "not recorded",
+   "cls": "?",
+   "origin": "health"
+  },
+  {
+   "id": "WO-2026-09-10-0003",
+   "c": "component 50",
+   "lens": "CAPABILITY",
+   "sev": "2.0",
+   "sym": "F-2026-09-10-CAP-adaptive_apex_health_materiality.py",
+   "ev": "see finding row",
+   "loc": "full-assurance",
+   "env": "per finding do-nots",
+   "ver": "full verification mandatory (H28)",
+   "dont": "not recorded",
+   "cls": "?",
+   "origin": "health"
+  },
+  {
+   "id": "WO-2026-09-10-0004",
+   "c": "component 50",
+   "lens": "CAPABILITY",
+   "sev": "2.0",
+   "sym": "F-2026-09-10-CAP-adaptive_apex_health_spec_scope.py",
+   "ev": "see finding row",
+   "loc": "full-assurance",
+   "env": "per finding do-nots",
+   "ver": "full verification mandatory (H28)",
+   "dont": "not recorded",
+   "cls": "?",
+   "origin": "health"
+  },
+  {
+   "id": "WO-2026-09-10-0005",
+   "c": "component 50",
+   "lens": "CAPABILITY",
+   "sev": "2.0",
+   "sym": "F-2026-09-10-CAP-adaptive_apex_health_vocabulary.py",
+   "ev": "see finding row",
+   "loc": "full-assurance",
+   "env": "per finding do-nots",
+   "ver": "full verification mandatory (H28)",
+   "dont": "not recorded",
+   "cls": "?",
+   "origin": "health"
+  },
+  {
+   "id": "WO-2026-09-10-0006",
+   "c": "component 50",
+   "lens": "CAPABILITY",
+   "sev": "2.0",
+   "sym": "F-2026-09-10-CAP-fact:instrument_universe",
+   "ev": "see finding row",
+   "loc": "full-assurance",
+   "env": "per finding do-nots",
+   "ver": "full verification mandatory (H28)",
+   "dont": "not recorded",
+   "cls": "?",
+   "origin": "health"
+  },
+  {
+   "id": "WO-2026-09-10-0007",
+   "c": "component 50",
+   "lens": "CAPABILITY",
+   "sev": "2.0",
+   "sym": "F-2026-09-10-CAP-fact:hunt_config",
+   "ev": "see finding row",
+   "loc": "full-assurance",
+   "env": "per finding do-nots",
+   "ver": "full verification mandatory (H28)",
+   "dont": "not recorded",
+   "cls": "?",
+   "origin": "health"
+  },
+  {
+   "id": "WO-2026-09-10-0008",
+   "c": "component 50",
+   "lens": "CAPABILITY",
+   "sev": "2.0",
+   "sym": "F-2026-09-10-CAP-fact:market_cache",
+   "ev": "see finding row",
+   "loc": "full-assurance",
+   "env": "per finding do-nots",
+   "ver": "full verification mandatory (H28)",
+   "dont": "not recorded",
+   "cls": "?",
+   "origin": "health"
+  },
+  {
+   "id": "WO-2026-09-10-0009",
+   "c": "component 50",
+   "lens": "CAPABILITY",
+   "sev": "2.0",
+   "sym": "F-2026-09-10-CAP-fact:regime_dials",
+   "ev": "see finding row",
+   "loc": "full-assurance",
+   "env": "per finding do-nots",
+   "ver": "full verification mandatory (H28)",
+   "dont": "not recorded",
+   "cls": "?",
+   "origin": "health"
+  },
+  {
+   "id": "WO-2026-09-10-0010",
+   "c": "component 50",
+   "lens": "CAPABILITY",
+   "sev": "2.0",
+   "sym": "F-2026-09-10-CAP-fact:universe_graph",
+   "ev": "see finding row",
+   "loc": "full-assurance",
+   "env": "per finding do-nots",
+   "ver": "full verification mandatory (H28)",
+   "dont": "not recorded",
+   "cls": "?",
+   "origin": "health"
+  },
+  {
+   "id": "WO-2026-09-10-0011",
+   "c": "component 50",
+   "lens": "CAPABILITY",
+   "sev": "2.0",
+   "sym": "F-2026-09-10-CAP-fact:envelope",
+   "ev": "see finding row",
+   "loc": "full-assurance",
+   "env": "per finding do-nots",
+   "ver": "full verification mandatory (H28)",
+   "dont": "not recorded",
+   "cls": "?",
+   "origin": "health"
+  },
+  {
+   "id": "WO-2026-09-10-0012",
+   "c": "component 50",
+   "lens": "CAPABILITY",
+   "sev": "2.0",
+   "sym": "F-2026-09-10-CAP-replay-OPP-2026-09-02-1",
+   "ev": "see finding row",
+   "loc": "full-assurance",
+   "env": "per finding do-nots",
+   "ver": "full verification mandatory (H28)",
+   "dont": "not recorded",
+   "cls": "?",
+   "origin": "health"
+  },
+  {
+   "id": "WO-2026-09-10-0013",
+   "c": "component 50",
+   "lens": "CAPABILITY",
+   "sev": "2.0",
+   "sym": "F-2026-09-10-CAP-replay-OPP-2026-09-02-2",
+   "ev": "see finding row",
+   "loc": "full-assurance",
+   "env": "per finding do-nots",
+   "ver": "full verification mandatory (H28)",
+   "dont": "not recorded",
+   "cls": "?",
+   "origin": "health"
+  }
+ ],
+ "escal": {
+  "chart": "finding-class counts (H33; 3-in-28-days escalates): G7: 79 · G12: 20 · G5: 18 · escalated this window: G7, G12, G2, G5",
+  "fixes": [
+   "G7: 79 findings in 28d — over the escalation line",
+   "G12: 20 findings in 28d — over the escalation line",
+   "G2: 8 findings in 28d — over the escalation line",
+   "G5: 18 findings in 28d — over the escalation line"
+  ]
+ },
+ "trials": {
+  "raw": 86848,
+  "eff": 11,
+  "clusters": 2,
+  "kc4": "KC4/SPA is the judge's own door (hansen_spa.spa_decompose); every registered trial counts against it",
+  "zero": []
+ },
+ "tiers": {
+  "split": "stations T0 parity -> T1 paper -> T2 gate (the ruled tester ladder)",
+  "survival": "admitted 8 · holding at T1 3 · promoted past T2 0",
+  "next": "n>=30 fill floor (T-R3) gates promotion — weeks of paper accrual remain"
+ },
+ "exams": {
+  "sample": [
+   {
+    "s": "S-BG-7900 · stretch_reversion on MXNZAR.FOREX",
+    "gates": "G1 doors 8/8 passed",
+    "dsr": "DSR not scored at the judge (KC4/SPA is the door)",
+    "n": "effective trials 2",
+    "pbo": "PBO not scored at the judge",
+    "kc": "KC1 ratio -945.15 · KC4 SPA p=0.0",
+    "f28": "F28 break-points registered at admission, not at the judge"
+   },
+   {
+    "s": "S-BG-7903 · stoch_rsi on MXNZAR.FOREX",
+    "gates": "G1 doors 8/8 passed",
+    "dsr": "DSR not scored at the judge (KC4/SPA is the door)",
+    "n": "effective trials 2",
+    "pbo": "PBO not scored at the judge",
+    "kc": "KC1 ratio -540.2 · KC4 SPA p=0.0003",
+    "f28": "F28 break-points registered at admission, not at the judge"
+   },
+   {
+    "s": "S-BG-8878 · ma_cross on ABBN.SW",
+    "gates": "G1 doors 8/8 passed",
+    "dsr": "DSR not scored at the judge (KC4/SPA is the door)",
+    "n": "effective trials 2",
+    "pbo": "PBO not scored at the judge",
+    "kc": "KC1 ratio 19.51 · KC4 SPA p=0.0322",
+    "f28": "F28 break-points registered at admission, not at the judge"
+   }
+  ],
+  "multi": {
+   "name": "none",
+   "verdict": "no multi-asset strategy admitted",
+   "parts": "the singles book is the whole book today"
+  },
+  "checklist": [
+   [
+    "Rule identity",
+    "governed — checklist §E (what IS the rule, what fills gaps §E15a)"
+   ],
+   [
+    "Provenance",
+    "governed — R1: basis in the same breath as the figure"
+   ],
+   [
+    "Cost assumption",
+    "governed — registry no-default rule reaches paper"
+   ]
+  ]
+ },
+ "targeting": [
+  [
+   "PAXG-USD · crypto",
+   "generated 2026-09-15",
+   "ranked 1 — index 0.0108 · mode shadow"
+  ],
+  [
+   "XAUT-USD · crypto",
+   "generated 2026-09-15",
+   "ranked 2 — index 0.0097 · mode shadow"
+  ],
+  [
+   "ASML.AS · equity",
+   "generated 2026-09-15",
+   "ranked 3 — index 0.0288 · mode shadow"
+  ],
+  [
+   "SU.PA · equity",
+   "generated 2026-09-15",
+   "ranked 4 — index 0.0236 · mode shadow"
+  ],
+  [
+   "AI.PA · equity",
+   "generated 2026-09-15",
+   "ranked 5 — index 0.0152 · mode shadow"
+  ],
+  [
+   "BHP.AU · equity",
+   "generated 2026-09-15",
+   "ranked 6 — index 0.0173 · mode shadow"
+  ],
+  [
+   "MULTI-USD · crypto",
+   "generated 2026-09-15",
+   "ranked 7 — index 0.2448 · mode shadow"
+  ],
+  [
+   "BLESS-USD · crypto",
+   "generated 2026-09-15",
+   "ranked 8 — index 0.184 · mode shadow"
+  ]
+ ],
+ "buckets": {
+  "fams": [
+   [
+    "ebkt-001",
+    "120 members",
+    "membership ebkt-v1"
+   ],
+   [
+    "ebkt-000",
+    "1 members",
+    "membership ebkt-v1"
+   ]
+  ],
+  "tfs": [
+   [
+    "1d",
+    "hunted, all classes"
+   ],
+   [
+    "15m/1h",
+    "hunted, crypto only (vendor tier blocks non-crypto intraday, addendum 161)"
+   ]
+  ],
+  "census": "121 instruments in the bucket cut"
+ },
+ "fabric": {
+  "universe": "hand file senior · synced + discovered merge under it (fail-closed screens decide)",
+  "frontier": "targeting table: 64 rows, generated 2026-09-15, mode shadow",
+  "density": "K=64 (2026-W38): p75 of last 7 recorded days' distinct instruments [12, 46, 50, 51, 55, 56, 169] -> 56; x1.15, clamp [20,120] (tablesim rev 2)",
+  "coverage": "creation hunts every (instrument, interval) cell round-robin; attention front-loads table rows"
+ },
+ "edge": {
+  "pred": "no fabric rank-IC measurement on record — the predictor vindication ledger is not built",
+  "missed": [
+   [
+    "ruled opportunity list",
+    "21 entries replayed through stage probers (fix class I) — per-stage receipts in the harness ledger"
+   ]
+  ],
+  "gaps": [
+   "crowding unmeasured",
+   "edge is G6-2's lower-bound NET Sharpe — nothing matured to score it yet"
+  ]
+ },
+ "gaps": [
+  "4 cost schedules interim/UNMEASURED — stated gaps carried on every resolve",
+  "3 T2 budget(s) NOT VIABLE — e.g. NOT VIABLE: cost floor GBP5,445 (flat fee vs 5.51bps model at ibkr) exceeds the ceiling GBP1,000 (min of capital and 1% ",
+  "no per-component grade store; no learner-observation store; no verdict-maturation store (honest absences)"
+ ],
+ "dataNeeds": {
+  "status": [
+   [
+    "B1 · fundamentals",
+    "priced, not purchased (addendum 234) — appetite grid waits"
+   ],
+   [
+    "B2 · volume",
+    "OHLCV cached; venue volume single-witness"
+   ],
+   [
+    "B7 · intraday non-crypto",
+    "vendor 403 on current tier (addendum 161)"
+   ],
+   [
+    "B8 · corporate actions",
+    "no owner (recon gap, CR-020)"
+   ]
+  ],
+  "ranked": "ranked: B1 unlocks the appetite grid (MX-12 wake); B7 unlocks non-crypto intraday hunting"
+ },
+ "remedy": [
+  [
+   "fx crosses at T1 (2026-09-11)",
+   "cost schedule was absent (registry no-default rule)",
+   "remedy APPLIED 2026-09-11: interim schedules registered + ratified (addenda 266-267)"
+  ],
+  [
+   "T1 data freeze (2026-09-01..11)",
+   "pinned run_on froze every daily cache",
+   "remedy APPLIED 2026-09-11: calendar-advance fix + H76 freshness sensor (addenda 264, 268)"
+  ]
+ ],
+ "effects": [
+  [
+   "addendum 264 (2026-09-11) · freeze fix",
+   "effect that day: T1 stepped 2026-09-01 -> 09-10 in one catch-up pass (t1_state rows are the evidence)"
+  ],
+  [
+   "addendum 265 (2026-09-11) · scorecard regeneration",
+   "effect that day: the 5 halted strategies admitted; intake starvation cleared on the next funnel day"
+  ],
+  [
+   "addenda 266-267 (2026-09-11) · fx schedules ratified",
+   "effect that day: 4 forex strategies entered paper; the blocked snapshot emptied"
+  ]
+ ],
+ "loops": {
+  "line": "2/3 loops with fresh progress (<3h) · 12 final passes / 2645 judged failures · 8 admitted to paper · 0 promoted to live",
+  "recs": []
+ },
+ "latency": {
+  "constraint": "no CR drafts waiting — constraint is paper accrual toward the T-R3 fill floor",
+  "wip": "work orders OPEN 211 vs cap 8 — OVER CAP",
+  "lanes": "tester hourly · watcher 5 min · nightly 02:30 · emits per cycle + on alarms"
+ },
+ "envelopes": [
+  {
+   "cls": "crypto (0 at gate)",
+   "slots": null,
+   "floor": null,
+   "ceiling": null,
+   "used": 0,
+   "headroom": 0,
+   "st": "gated",
+   "basis": "class signed (spot_crypto) but no strategy of class 'crypto' is at the T2 gate — envelope unallocated",
+   "sim": true
+  },
+  {
+   "cls": "equity (2 at gate)",
+   "slots": null,
+   "floor": 5444.65,
+   "ceiling": 1000.0,
+   "used": 0,
+   "headroom": 0,
+   "st": "not-viable",
+   "basis": "NOT VIABLE: cost floor GBP5,445 (flat fee vs 5.51bps model at ibkr) exceeds the ceiling GBP1,000 (min of capital and 1% ADV)",
+   "sim": true
+  },
+  {
+   "cls": "fx (4 at gate)",
+   "slots": null,
+   "floor": null,
+   "ceiling": null,
+   "used": 0,
+   "headroom": 0,
+   "st": "gated",
+   "basis": "sign-off does not cover 'spot_fx' — a signature is missing, not a price (classes_covered: physical_metal, spot_crypto, spot_equity)",
+   "sim": true
+  },
+  {
+   "cls": "unknown (2 at gate)",
+   "slots": null,
+   "floor": 5444.65,
+   "ceiling": 1000.0,
+   "used": 0,
+   "headroom": 0,
+   "st": "gated",
+   "basis": "sign-off does not cover 'unknown' — a signature is missing, not a price (classes_covered: physical_metal, spot_crypto, spot_equity)",
+   "sim": true
+  }
+ ],
+ "parts": [
+  [
+   "Tester loop (T0/T1/T2)",
+   "hourly",
+   "14:08",
+   "live"
+  ],
+  [
+   "Creation loop",
+   "hourly",
+   "15:02",
+   "live"
+  ],
+  [
+   "Prospecting fabric",
+   "hourly",
+   "00:28",
+   "live"
+  ],
+  [
+   "Constant watcher",
+   "5 min",
+   "15:01",
+   "live"
+  ],
+  [
+   "Nightly assurance",
+   "02:30 nightly",
+   "02:30",
+   "live"
+  ],
+  [
+   "L emitter",
+   "per cycle + on alarms",
+   "14:08",
+   "live"
+  ]
+ ],
+ "sharia": {
+  "steps": [
+   [
+    "1 · Universe admission",
+    "screens decide, fail-closed — hand file senior; Group B is research-only by ruling"
+   ],
+   [
+    "2 · Screen on touch",
+    "ShariaComplianceGate per decision, dated (screening_as_of), lookahead-guarded — C-2.1's call site is real"
+   ],
+   [
+    "3 · Claim gate",
+    "G1-CERT: AMOS is Sharia-SCREENED, not compliant — asserting more is gated in code"
+   ],
+   [
+    "4 · Purification",
+    "explicitly UNRESOLVED in the cost registry — a gap disclosure, never a zero (Fix 2 §7)"
+   ]
+  ],
+  "shelves": [
+   [
+    "Group A — spot route (ruled)",
+    "10"
+   ],
+   [
+    "Ratified extension 2026-08-30",
+    "40"
+   ],
+   [
+    "Group B — research-only, never traded",
+    "4"
+   ]
+  ],
+  "override": "no sharia-override object exists — the input record names one (net-new); today a ruling changes only via a dated ledger addendum signed in session",
+  "dossiers": "no dossier store — the ratification record is the dated ledger entry (amendment §8 rule: the ledger, never a vault note, is the record)",
+  "purif": [
+   [
+    "rate",
+    "UNRESOLVED — awaiting Sharia ruling; contributes nothing to totals, always a line to exclusions (cost registry PURIFICATION_UNRESOLVED)"
+   ],
+   [
+    "accrued",
+    "£0.00 — no live income exists to purify (Stage 1, no live book)"
+   ]
+  ],
+  "transfer": "Levels do not transfer between instruments (T-R13, ruled)"
+ },
+ "cal": [
+  [
+   "2026-11-30",
+   "G5 interim hold acceptance lapses — gate then refuses (GATE_PRECONDITION_EXPIRED_G5); renew or obtain the ruling before this date"
+  ],
+  [
+   "weekly (2026-W38 ruled 2026-09-14)",
+   "targeting-capacity K re-rules from measured consumption"
+  ],
+  [
+   "nightly 02:30",
+   "full assurance run rewrites the checker words and the layer map"
+  ],
+  [
+   "quarterly (never yet run)",
+   "MX-08 kill drill — owed, no drill on record"
+  ]
+ ],
+ "inbox": [
+  {
+   "t": "WO-2026-09-10-0002 · severity 2.0",
+   "st": "unread",
+   "s1": "lens: CAPABILITY",
+   "s2": "finding: F-2026-09-10-CAP-adaptive_apex_health_diagnostics.py",
+   "s3": "one of 211 OPEN vs the H28 cap of 8 — triage is the ask"
+  },
+  {
+   "t": "WO-2026-09-10-0003 · severity 2.0",
+   "st": "unread",
+   "s1": "lens: CAPABILITY",
+   "s2": "finding: F-2026-09-10-CAP-adaptive_apex_health_materiality.py",
+   "s3": "one of 211 OPEN vs the H28 cap of 8 — triage is the ask"
+  },
+  {
+   "t": "WO-2026-09-10-0004 · severity 2.0",
+   "st": "unread",
+   "s1": "lens: CAPABILITY",
+   "s2": "finding: F-2026-09-10-CAP-adaptive_apex_health_spec_scope.py",
+   "s3": "one of 211 OPEN vs the H28 cap of 8 — triage is the ask"
+  },
+  {
+   "t": "WO-2026-09-10-0005 · severity 2.0",
+   "st": "unread",
+   "s1": "lens: CAPABILITY",
+   "s2": "finding: F-2026-09-10-CAP-adaptive_apex_health_vocabulary.py",
+   "s3": "one of 211 OPEN vs the H28 cap of 8 — triage is the ask"
+  },
+  {
+   "t": "WO-2026-09-10-0006 · severity 2.0",
+   "st": "unread",
+   "s1": "lens: CAPABILITY",
+   "s2": "finding: F-2026-09-10-CAP-fact:instrument_universe",
+   "s3": "one of 211 OPEN vs the H28 cap of 8 — triage is the ask"
+  }
+ ],
+ "alloc": {
+  "sample": "latest T2 sizing decisions — S-BG-0238: NOT VIABLE (floor £5444.65 vs ceiling £1000.0); S-BG-0239: NOT VIABLE (floor £5444.65 vs ceiling £1000.0); S-BG-8878: NOT VIABLE (floor £5444.65 vs ceiling £1000.0) · counterfactuals begin with the first allocation that differs from the gate's default"
+ },
+ "kk": [
+  [
+   "trend",
+   "creation EFFECTS register · judged per (instrument, interval) cell",
+   "hunted — no survivor yet"
+  ],
+  [
+   "ma_crossover",
+   "creation EFFECTS register · judged per (instrument, interval) cell",
+   "hunted — no survivor yet"
+  ],
+  [
+   "ma_cross",
+   "creation EFFECTS register · judged per (instrument, interval) cell",
+   "5 final pass(es) through KC4/SPA"
+  ],
+  [
+   "breakout",
+   "creation EFFECTS register · judged per (instrument, interval) cell",
+   "2 final pass(es) through KC4/SPA"
+  ],
+  [
+   "faber_sma",
+   "creation EFFECTS register · judged per (instrument, interval) cell",
+   "hunted — no survivor yet"
+  ],
+  [
+   "log_corridor",
+   "creation EFFECTS register · judged per (instrument, interval) cell",
+   "hunted — no survivor yet"
+  ],
+  [
+   "stoch_rsi",
+   "creation EFFECTS register · judged per (instrument, interval) cell",
+   "1 final pass(es) through KC4/SPA"
+  ],
+  [
+   "stretch_reversion",
+   "creation EFFECTS register · judged per (instrument, interval) cell",
+   "3 final pass(es) through KC4/SPA"
+  ],
+  [
+   "all families",
+   "2645 judged failures on record",
+   "the graveyard is the evidence the passes are earned"
+  ]
+ ],
+ "runbooks": [
+  {
+   "sym": "No new spawns this batch",
+   "checks": "Q13 quota, Q15 governor halt, Q17 backlog, Q26 queue",
+   "cause": "Envelope blank or exhausted; targeting table empty; data gate backlog",
+   "cls": "I / D / R",
+   "vind": "likely cause (vindication unmeasured)",
+   "act": "resolve per fix class — I/D/R from the page; C and G travel with their do-nots (H30)"
+  },
+  {
+   "sym": "Pass rate collapsed",
+   "checks": "Q30 α check, Q23 effective N, Q20 screen→exam agreement, Q19 regime lag",
+   "cause": "Deflation hurdle rose (many trials in one cluster); screens pointing at noise; regime shift",
+   "cls": "R (rebalance quota) / G",
+   "vind": "likely cause (vindication unmeasured)",
+   "act": "resolve per fix class — I/D/R from the page; C and G travel with their do-nots (H30)"
+  },
+  {
+   "sym": "Everything passing (too good)",
+   "checks": "Q30 false-pass interval, Q48 held-out access, Q23 counting",
+   "cause": "Held-out leakage; uncounted trials",
+   "cls": "**C** (stop, investigate)",
+   "vind": "likely cause (vindication unmeasured)",
+   "act": "resolve per fix class — I/D/R from the page; C and G travel with their do-nots (H30)"
+  },
+  {
+   "sym": "Strategies demoted en masse",
+   "checks": "Q40 CUSUM ARL, Q37 shortfall, Q35 paper engine",
+   "cause": "Cost model wrong for a venue; CUSUM h miscalibrated",
+   "cls": "D / R / C",
+   "vind": "likely cause (vindication unmeasured)",
+   "act": "resolve per fix class — I/D/R from the page; C and G travel with their do-nots (H30)"
+  },
+  {
+   "sym": "Nothing moves up from paper",
+   "checks": "Q39 precision, Q47 gate, Q44 pilot count",
+   "cause": "n ≥ 30 not reached (slow families); sign-off missing; pilots full",
+   "cls": "R (pool) / I",
+   "vind": "likely cause (vindication unmeasured)",
+   "act": "resolve per fix class — I/D/R from the page; C and G travel with their do-nots (H30)"
+  },
+  {
+   "sym": "Wallet drifting down on paper",
+   "checks": "Q37 shortfall vs dial, Q42 dead members, Q46 stop-outs",
+   "cause": "Costs above dial on a family; dead member inside a multi",
+   "cls": "R / G",
+   "vind": "likely cause (vindication unmeasured)",
+   "act": "resolve per fix class — I/D/R from the page; C and G travel with their do-nots (H30)"
+  },
+  {
+   "sym": "Fabric stuck on one corner",
+   "checks": "Q8 forgetting, Q7 ladder leave rule, Q16 credits",
+   "cause": "Forgetting rate stale; depletion curve not firing",
+   "cls": "R (re-rule at boundary) / G",
+   "vind": "likely cause (vindication unmeasured)",
+   "act": "resolve per fix class — I/D/R from the page; C and G travel with their do-nots (H30)"
+  },
+  {
+   "sym": "Fabric roaming aimlessly",
+   "checks": "Q13 quota too large, Q15 reserve price 0, Q5 features",
+   "cause": "Reserve price collapsed; quota crowding out index",
+   "cls": "I (envelope) / R",
+   "vind": "likely cause (vindication unmeasured)",
+   "act": "resolve per fix class — I/D/R from the page; C and G travel with their do-nots (H30)"
+  },
+  {
+   "sym": "Screen pending pile growing",
+   "checks": "Q2 queue age, Q3 pre-screener spend, B1 status",
+   "cause": "No fundamentals feed; pre-screener starved of banked budget",
+   "cls": "I (buy feed) / D",
+   "vind": "likely cause (vindication unmeasured)",
+   "act": "resolve per fix class — I/D/R from the page; C and G travel with their do-nots (H30)"
+  },
+  {
+   "sym": "Output cites a record that doesn't exist",
+   "checks": "Q50 groundedness, lineage traversal",
+   "cause": "Fabricated or stale projection",
+   "cls": "**C** (defect) — halt the emitter",
+   "vind": "likely cause (vindication unmeasured)",
+   "act": "resolve per fix class — I/D/R from the page; C and G travel with their do-nots (H30)"
+  },
+  {
+   "sym": "Harness red overnight",
+   "checks": "station attribution, Q50 false-alarm ledger",
+   "cause": "Real break or flaky suite",
+   "cls": "R (quarantine) / C",
+   "vind": "likely cause (vindication unmeasured)",
+   "act": "resolve per fix class — I/D/R from the page; C and G travel with their do-nots (H30)"
+  },
+  {
+   "sym": "Same action repeating every tick",
+   "checks": "system-level loop check, Q7, Q43",
+   "cause": "Two rules oscillating (e.g. promote/demote around a line)",
+   "cls": "G (hysteresis) / C",
+   "vind": "likely cause (vindication unmeasured)",
+   "act": "resolve per fix class — I/D/R from the page; C and G travel with their do-nots (H30)"
+  },
+  {
+   "sym": "Verdict ledger empty at boundary",
+   "checks": "Q41, Q38, Q49",
+   "cause": "Judge not running; boundary event missed",
+   "cls": "R / C",
+   "vind": "likely cause (vindication unmeasured)",
+   "act": "resolve per fix class — I/D/R from the page; C and G travel with their do-nots (H30)"
+  },
+  {
+   "sym": "Live orders refused",
+   "checks": "Q47 gate, Q45 netting, Q2 screen",
+   "cause": "No signed go; netting breach; instrument failed screen",
+   "cls": "I",
+   "vind": "likely cause (vindication unmeasured)",
+   "act": "resolve per fix class — I/D/R from the page; C and G travel with their do-nots (H30)"
+  },
+  {
+   "sym": "Numbers on a page look stale",
+   "checks": "N2 stale banner, Q48 replica lag",
+   "cause": "Projection not regenerated",
+   "cls": "R",
+   "vind": "likely cause (vindication unmeasured)",
+   "act": "resolve per fix class — I/D/R from the page; C and G travel with their do-nots (H30)"
+  },
+  {
+   "sym": "A family never tried",
+   "checks": "Q13 coverage matrix",
+   "cause": "Quota disabled or floor binding",
+   "cls": "I (raise floor) / R",
+   "vind": "likely cause (vindication unmeasured)",
+   "act": "resolve per fix class — I/D/R from the page; C and G travel with their do-nots (H30)"
+  },
+  {
+   "sym": "Multi strategies all rejected",
+   "checks": "Q31 gate worlds, Q11 buckets",
+   "cause": "No cross-sectional edge (correct!) or bucket mis-built",
+   "cls": "none / R",
+   "vind": "likely cause (vindication unmeasured)",
+   "act": "resolve per fix class — I/D/R from the page; C and G travel with their do-nots (H30)"
+  },
+  {
+   "sym": "Crowding meter reads high everywhere",
+   "checks": "Q10 worlds A/C/F",
+   "cause": "Residualisation broken (raw returns)",
+   "cls": "C",
+   "vind": "likely cause (vindication unmeasured)",
+   "act": "resolve per fix class — I/D/R from the page; C and G travel with their do-nots (H30)"
+  },
+  {
+   "sym": "Known-opportunity replay names first-lost stage X",
+   "checks": "per-stage checks for stage X; quantified state per transition",
+   "cause": "Cause classes G1-G10 by stage; classify per H35 before cutting the work order",
+   "cls": "by gap class (G1 R / G2 D / G3-G4 C / G5-G12 G or I)",
+   "vind": "likely cause (vindication unmeasured)",
+   "act": "resolve per fix class — I/D/R from the page; C and G travel with their do-nots (H30)"
+  },
+  {
+   "sym": "Closed order's probe re-fails on fresh seed",
+   "checks": "H39 false-closure check; the closure record's recurrence-risk line",
+   "cause": "Plausible-but-wrong fix (APR majority class) — symptom silenced, fault alive",
+   "cls": "**C** (stop and investigate — joins runbooks 3 and 10 as the third hard stop)",
+   "vind": "likely cause (vindication unmeasured)",
+   "act": "resolve per fix class — I/D/R from the page; C and G travel with their do-nots (H30)"
+  },
+  {
+   "sym": "Undeclared read detected in lineage",
+   "checks": "H40 boundary questions over the lineage records; declared-need register for the reading component",
+   "cause": "Knowledge boundary violation (G3)",
+   "cls": "C or G by whether the read is code or ruling",
+   "vind": "likely cause (vindication unmeasured)",
+   "act": "resolve per fix class — I/D/R from the page; C and G travel with their do-nots (H30)"
+  }
+ ],
+ "compliance": {
+  "held": 4,
+  "pending": 0,
+  "purification": "none due — no live income exists (Stage 1)",
+  "dossiers": "held = the 4 Group-B research-only instruments (ruled, never traded); pending = 0 because no dossier process exists — the dated ledger addendum is the ratification record"
+ },
+ "recon": {
+  "broker": "count-only reconciler wired (LiveReconciler); richer per-symbol reconciler built, UNWIRED (open-items #12/#14) · 7 venue fills held unattributed · no live book to reconcile (Stage 1)",
+  "corp": "corporate actions have NO owner — named gap (CR-020); nothing adjusts, and that is recorded rather than assumed harmless",
+  "keys": "vendor + venue keys on file under secrets/ — existence checked only, contents never read or logged (standing rule)",
+  "backup": "no backup/restore drill on record — a named gap, not a passed one",
+  "bind": "bridge 127.0.0.1:8787 · local-only · no telemetry (charter law 7)"
+ },
+ "orders": [],
+ "schedules": [],
+ "fills": [
+  {
+   "t": "2026-07-31",
+   "sym": "BTC/USD",
+   "side": "sell",
+   "qty": "0.00021378",
+   "px": "63051.5",
+   "fee": "0.10783 (80.0bps, venue-measured)",
+   "rcp": "none — receipt chain pending (MX-07); venue id TAZSVM-LIP3L-OIV4WQ"
+  },
+  {
+   "t": "2026-07-31",
+   "sym": "BTC/USD",
+   "side": "buy",
+   "qty": "0.00021378",
+   "px": "63054.6",
+   "fee": "0.10784 (80.0bps, venue-measured)",
+   "rcp": "none — receipt chain pending (MX-07); venue id THXNLU-XYMQJ-MWAMEF"
+  },
+  {
+   "t": "2026-06-01",
+   "sym": "BTC/USD",
+   "side": "sell",
+   "qty": "0.0001",
+   "px": "71619.1",
+   "fee": "0.02865 (40.0bps, venue-measured)",
+   "rcp": "none — receipt chain pending (MX-07); venue id TMPU2L-6C2PI-QI4JUG"
+  },
+  {
+   "t": "2026-06-01",
+   "sym": "BTC/USD",
+   "side": "buy",
+   "qty": "0.0001",
+   "px": "71614.9",
+   "fee": "0.02865 (40.0bps, venue-measured)",
+   "rcp": "none — receipt chain pending (MX-07); venue id TRT4YR-4AEYU-IULWGU"
+  },
+  {
+   "t": "2026-06-06",
+   "sym": "XLM/GBP",
+   "side": "sell",
+   "qty": "69.4214876",
+   "px": "0.15312",
+   "fee": "0.02657455 (25.0bps, venue-measured)",
+   "rcp": "none — receipt chain pending (MX-07); venue id TUMGBU-EM3OI-4BB3MV"
+  },
+  {
+   "t": "2026-05-31",
+   "sym": "USDTZUSD",
+   "side": "sell",
+   "qty": "19.7226",
+   "px": "0.99856",
+   "fee": "0.0393884 (20.0bps, venue-measured)",
+   "rcp": "none — receipt chain pending (MX-07); venue id TZP5C3-P26RV-LW4G2G"
+  }
+ ],
+ "appgrid": {
+  "rows": [
+   [
+    "Equities × fundamentals",
+    "data-gated (B1) — priced, not purchased (addendum 234)",
+    "gated"
+   ]
+  ],
+  "whatif": "no appetite modelling until B1 lands — the grid wakes with the feed (MX-12)"
+ },
+ "positions": [
+  {
+   "sym": "S-BG-0238",
+   "qty": "1 paper unit",
+   "cost": 503.8774836,
+   "mark": 503.8774836,
+   "pl": "-2.08% (paper equity)",
+   "plv": -2.08,
+   "by": "S-BG-0238 · paper book (T1) — no live capital"
+  },
+  {
+   "sym": "AMD.US",
+   "qty": "1 paper unit",
+   "cost": 459.86324511,
+   "mark": 459.86324511,
+   "pl": "+7.29% (paper equity)",
+   "plv": 7.29,
+   "by": "S-BG-0239 · paper book (T1) — no live capital"
+  },
+  {
+   "sym": "ISUS",
+   "qty": "1 paper unit",
+   "cost": 762.19974078,
+   "mark": 762.19974078,
+   "pl": "-0.17% (paper equity)",
+   "plv": -0.17,
+   "by": "BH-ISUS-001 · paper book (T1) — no live capital"
+  },
+  {
+   "sym": "ABBN.SW",
+   "qty": "flat",
+   "cost": 0,
+   "mark": 0,
+   "pl": "+0.00% (paper equity)",
+   "plv": 0.0,
+   "by": "S-BG-8878 · paper book (T1) — no live capital"
+  },
+  {
+   "sym": "CHFSGD.FOREX",
+   "qty": "1 paper unit",
+   "cost": 1.5560691675,
+   "mark": 1.5560691675,
+   "pl": "-0.08% (paper equity)",
+   "plv": -0.08,
+   "by": "S-BG-7669 · paper book (T1) — no live capital"
+  },
+  {
+   "sym": "CHFZAR.FOREX",
+   "qty": "flat",
+   "cost": 0,
+   "mark": 0,
+   "pl": "+0.00% (paper equity)",
+   "plv": 0.0,
+   "by": "S-BG-7685 · paper book (T1) — no live capital"
+  },
+  {
+   "sym": "MXNZAR.FOREX",
+   "qty": "flat",
+   "cost": 0,
+   "mark": 0,
+   "pl": "+0.00% (paper equity)",
+   "plv": 0.0,
+   "by": "S-BG-7900 · paper book (T1) — no live capital"
+  },
+  {
+   "sym": "MXNZAR.FOREX",
+   "qty": "flat",
+   "cost": 0,
+   "mark": 0,
+   "pl": "+0.00% (paper equity)",
+   "plv": 0.0,
+   "by": "S-BG-7903 · paper book (T1) — no live capital"
+  }
+ ],
+ "learners": [],
+ "sched": [],
+ "stress": [],
+ "strategies": [
+  {
+   "id": "S-BG-0239",
+   "n": "S-BG-0239 · ma_cross on AMD.US",
+   "fam": "ma_cross",
+   "tf": "1d",
+   "sym": "AMD.US",
+   "st": "HOLDING_AT_T1",
+   "w": "paper equity 1.0729",
+   "rec": "spec 1b4b0c47f7b374db sealed at admission 2026-08-30",
+   "stations": [
+    [
+     "intake",
+     "passed (scorecard authority)"
+    ],
+    [
+     "T0 parity",
+     "streak running"
+    ],
+    [
+     "T1 paper",
+     "held=True"
+    ],
+    [
+     "T2 gate",
+     "HOLDING_AT_T1"
+    ]
+   ],
+   "exam": null,
+   "verdicts": [],
+   "metrics": {
+    "net": "+48502.5% (full-history replay)",
+    "cagr": "18.38%",
+    "pf": "3.79",
+    "retdd": "669.22",
+    "maxdd": "-72.5%",
+    "trades": 112,
+    "win": "17.9%",
+    "stab": "0.667",
+    "cc": "0.694 vs underlying",
+    "fit": 0.949
+   }
+  },
+  {
+   "id": "BH-ISUS-001",
+   "n": "BH-ISUS-001 · buy_and_hold on ISUS",
+   "fam": "buy_and_hold",
+   "tf": "1d",
+   "sym": "ISUS",
+   "st": "REFUSED",
+   "w": "paper equity 0.9983",
+   "rec": "spec 343840193780263c sealed at admission 2026-08-30",
+   "stations": [
+    [
+     "intake",
+     "passed (scorecard authority)"
+    ],
+    [
+     "T0 parity",
+     "streak running"
+    ],
+    [
+     "T1 paper",
+     "held=True"
+    ],
+    [
+     "T2 gate",
+     "REFUSED"
+    ]
+   ],
+   "exam": null,
+   "verdicts": [],
+   "metrics": {
+    "net": "+3067.4% (full-history replay)",
+    "cagr": "10.84%",
+    "pf": "0.00",
+    "retdd": "55.58",
+    "maxdd": "-55.2%",
+    "trades": 0,
+    "win": "0.0%",
+    "stab": "0.844",
+    "cc": "1.000 vs underlying",
+    "fit": 0.0
+   }
+  },
+  {
+   "id": "S-BG-7669",
+   "n": "S-BG-7669 · stretch_reversion on CHFSGD.FOREX",
+   "fam": "stretch_reversion",
+   "tf": "1d",
+   "sym": "CHFSGD.FOREX",
+   "st": "REFUSED",
+   "w": "paper equity 0.9992",
+   "rec": "spec 9f43eb784bcdee54 sealed at admission 2026-09-11",
+   "stations": [
+    [
+     "intake",
+     "passed (scorecard authority)"
+    ],
+    [
+     "T0 parity",
+     "streak running"
+    ],
+    [
+     "T1 paper",
+     "held=True"
+    ],
+    [
+     "T2 gate",
+     "REFUSED"
+    ]
+   ],
+   "exam": null,
+   "verdicts": [],
+   "metrics": {
+    "net": "-9.6% (full-history replay)",
+    "cagr": "-0.35%",
+    "pf": "1.56",
+    "retdd": "-0.45",
+    "maxdd": "-21.2%",
+    "trades": 146,
+    "win": "63.7%",
+    "stab": "-0.546",
+    "cc": "0.596 vs underlying",
+    "fit": 0.934
+   }
+  },
+  {
+   "id": "S-BG-7685",
+   "n": "S-BG-7685 · stretch_reversion on CHFZAR.FOREX",
+   "fam": "stretch_reversion",
+   "tf": "1d",
+   "sym": "CHFZAR.FOREX",
+   "st": "REFUSED",
+   "w": "paper equity 1.0000",
+   "rec": "spec 6238037913865163 sealed at admission 2026-09-11",
+   "stations": [
+    [
+     "intake",
+     "passed (scorecard authority)"
+    ],
+    [
+     "T0 parity",
+     "streak running"
+    ],
+    [
+     "T1 paper",
+     "held=False"
+    ],
+    [
+     "T2 gate",
+     "REFUSED"
+    ]
+   ],
+   "exam": null,
+   "verdicts": [],
+   "metrics": {
+    "net": "+132.4% (full-history replay)",
+    "cagr": "3.43%",
+    "pf": "3.09",
+    "retdd": "8.47",
+    "maxdd": "-15.6%",
+    "trades": 135,
+    "win": "74.8%",
+    "stab": "0.942",
+    "cc": "0.492 vs underlying",
+    "fit": 0.934
+   }
+  },
+  {
+   "id": "S-BG-7900",
+   "n": "S-BG-7900 · stretch_reversion on MXNZAR.FOREX",
+   "fam": "stretch_reversion",
+   "tf": "1d",
+   "sym": "MXNZAR.FOREX",
+   "st": "REFUSED",
+   "w": "paper equity 1.0000",
+   "rec": "spec e2edcd2ab08f43c7 sealed at admission 2026-09-11",
+   "stations": [
+    [
+     "intake",
+     "passed (scorecard authority)"
+    ],
+    [
+     "T0 parity",
+     "streak running"
+    ],
+    [
+     "T1 paper",
+     "held=False"
+    ],
+    [
+     "T2 gate",
+     "REFUSED"
+    ]
+   ],
+   "exam": null,
+   "verdicts": [],
+   "metrics": {
+    "net": "+43222.0% (full-history replay)",
+    "cagr": "17.35%",
+    "pf": "19.64",
+    "retdd": "1289.07",
+    "maxdd": "-33.5%",
+    "trades": 77,
+    "win": "72.7%",
+    "stab": "0.828",
+    "cc": "0.001 vs underlying",
+    "fit": 1.0
+   }
+  },
+  {
+   "id": "S-BG-7903",
+   "n": "S-BG-7903 · stoch_rsi on MXNZAR.FOREX",
+   "fam": "stoch_rsi",
+   "tf": "1d",
+   "sym": "MXNZAR.FOREX",
+   "st": "REFUSED",
+   "w": "paper equity 1.0000",
+   "rec": "spec d3461924fae51ac7 sealed at admission 2026-09-11",
+   "stations": [
+    [
+     "intake",
+     "passed (scorecard authority)"
+    ],
+    [
+     "T0 parity",
+     "streak running"
+    ],
+    [
+     "T1 paper",
+     "held=False"
+    ],
+    [
+     "T2 gate",
+     "REFUSED"
+    ]
+   ],
+   "exam": null,
+   "verdicts": [],
+   "metrics": {
+    "net": "+30128317.0% (full-history replay)",
+    "cagr": "39.44%",
+    "pf": "99.00",
+    "retdd": "732063.75",
+    "maxdd": "-41.2%",
+    "trades": 173,
+    "win": "36.4%",
+    "stab": "0.372",
+    "cc": "1.000 vs underlying",
+    "fit": 0.999
+   }
+  },
+  {
+   "id": "S-BG-8878",
+   "n": "S-BG-8878 · ma_cross on ABBN.SW",
+   "fam": "ma_cross",
+   "tf": "1d",
+   "sym": "ABBN.SW",
+   "st": "HOLDING_AT_T1",
+   "w": "paper equity 1.0000",
+   "rec": "spec ff15b08706c2d843 sealed at admission 2026-09-11",
+   "stations": [
+    [
+     "intake",
+     "passed (scorecard authority)"
+    ],
+    [
+     "T0 parity",
+     "streak running"
+    ],
+    [
+     "T1 paper",
+     "held=False"
+    ],
+    [
+     "T2 gate",
+     "HOLDING_AT_T1"
+    ]
+   ],
+   "exam": null,
+   "verdicts": [],
+   "metrics": {
+    "net": "+2919.5% (full-history replay)",
+    "cagr": "11.61%",
+    "pf": "3.78",
+    "retdd": "60.49",
+    "maxdd": "-48.3%",
+    "trades": 101,
+    "win": "18.8%",
+    "stab": "0.874",
+    "cc": "0.537 vs underlying",
+    "fit": 0.975
+   }
+  }
+ ],
+ "asOf": "Tue 15 Sep, 15:03 · tester cycle 2026-09-15",
+ "tick": "render_pages · 15:03:15 · ledgers → L · 58 sections live · one file, re-read each tick"
+}

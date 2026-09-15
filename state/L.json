@@ -61,13 +61,13 @@
   ],
   [
    "Health → work",
-   "178 findings → 178 work-order rows"
+   "212 findings → 212 work-order rows"
   ]
  ],
- "harmony": "not graded — the harmony checker's own word from the last assurance run (2026-09-14)",
+ "harmony": "not graded — the harmony checker's own word from the last assurance run (2026-09-15)",
  "wip": {
   "cap": 8,
-  "open": 177
+  "open": 211
  },
  "tasks": [],
  "learned": [],
@@ -100,7 +100,7 @@
   ]
  },
  "drift": {
-  "surveyed": "2026-09-14 02:30",
+  "surveyed": "2026-09-15 02:30",
   "by": "surveyed: layer map's own nightly derivation (H35a); chain: backend enforcement joins re-verified on disk at each emit (existence, not pass state — the suite owns pass state)",
   "chain": [
    {
@@ -202,6 +202,20 @@
  },
  "changes": [
   {
+   "t": "Addendum 279: THE ORACLE REPAIR ORDER: the tour's five defects become a graded-research build order, not a defect report",
+   "tags": [
+    "ledger"
+   ],
+   "when": "2026-09-15"
+  },
+  {
+   "t": "Addendum 278: SESSION PW: the verification gate becomes Playwright; five gates; the new gate catches an oracle law-1 defect ",
+   "tags": [
+    "ledger"
+   ],
+   "when": "2026-09-14"
+  },
+  {
    "t": "Addendum 277: THE TEN METRICS MEASURED: strategies goes live; 57 of 58, and the last key's price is a purchase, not a build",
    "tags": [
     "ledger"
@@ -214,26 +228,12 @@
     "ledger"
    ],
    "when": "2026-09-14"
-  },
-  {
-   "t": "Addendum 275: THE LIVENESS DOTS: every nav entry now carries its own dynamic/static indicator, injected by the bridge, deriv",
-   "tags": [
-    "ledger"
-   ],
-   "when": "2026-09-14"
-  },
-  {
-   "t": "Addendum 274: THE ONE-SHOT: 41 -> 56 live keys, eleven CRs signed, every page Chrome-verified rendering live values; two key",
-   "tags": [
-    "ledger"
-   ],
-   "when": "2026-09-14"
   }
  ],
  "perf": {
-  "ret": "+1.8% mean paper equity (8 legs) — PAPER, no live book",
-  "bench": "+0.3% ISUS benchmark twin (paper)",
-  "worst": "-0.3% worst paper leg",
+  "ret": "+0.6% mean paper equity (8 legs) — PAPER, no live book",
+  "bench": "-0.2% ISUS benchmark twin (paper)",
+  "worst": "-2.1% worst paper leg",
   "ceiling": "no ruled drawdown ceiling on the paper book — T2's budget gate is the money bound"
  },
  "lq": [
@@ -244,7 +244,7 @@
   "forgets correctly"
  ],
  "attest": {
-  "line": "harness ledger: 253 receipts dated 2026-09-14 (tail window) · append-only snapshots tracked · 2/253 receipts carry seeds (counted, not asserted)",
+  "line": "harness ledger: 253 receipts dated 2026-09-15 (tail window) · append-only snapshots tracked · 2/253 receipts carry seeds (counted, not asserted)",
   "gap": "per-component grading not yet stored (components card reads not-graded); learner observations not yet stored (report cards fixture-fed)"
  },
  "authority": {
@@ -464,17 +464,16 @@
   }
  ],
  "escal": {
-  "chart": "finding-class counts (H33; 3-in-28-days escalates): G7: 79 · G12: 20 · G5: 18 · escalated this window: G7, G12, G11, G5, G2",
+  "chart": "finding-class counts (H33; 3-in-28-days escalates): G7: 79 · G12: 20 · G5: 18 · escalated this window: G7, G12, G2, G5",
   "fixes": [
    "G7: 79 findings in 28d — over the escalation line",
    "G12: 20 findings in 28d — over the escalation line",
-   "G11: 3 findings in 28d — over the escalation line",
-   "G5: 18 findings in 28d — over the escalation line",
-   "G2: 6 findings in 28d — over the escalation line"
+   "G2: 8 findings in 28d — over the escalation line",
+   "G5: 18 findings in 28d — over the escalation line"
   ]
  },
  "trials": {
-  "raw": 85280,
+  "raw": 86869,
   "eff": 11,
   "clusters": 2,
   "kc4": "KC4/SPA is the judge's own door (hansen_spa.spa_decompose); every registered trial counts against it",
@@ -538,42 +537,42 @@
  "targeting": [
   [
    "PAXG-USD · crypto",
-   "generated 2026-09-14",
+   "generated 2026-09-15",
    "ranked 1 — index 0.0108 · mode shadow"
   ],
   [
    "XAUT-USD · crypto",
-   "generated 2026-09-14",
+   "generated 2026-09-15",
    "ranked 2 — index 0.0097 · mode shadow"
   ],
   [
    "ASML.AS · equity",
-   "generated 2026-09-14",
+   "generated 2026-09-15",
    "ranked 3 — index 0.0288 · mode shadow"
   ],
   [
    "SU.PA · equity",
-   "generated 2026-09-14",
+   "generated 2026-09-15",
    "ranked 4 — index 0.0236 · mode shadow"
   ],
   [
    "AI.PA · equity",
-   "generated 2026-09-14",
+   "generated 2026-09-15",
    "ranked 5 — index 0.0152 · mode shadow"
   ],
   [
    "BHP.AU · equity",
-   "generated 2026-09-14",
+   "generated 2026-09-15",
    "ranked 6 — index 0.0173 · mode shadow"
   ],
   [
    "MULTI-USD · crypto",
-   "generated 2026-09-14",
+   "generated 2026-09-15",
    "ranked 7 — index 0.2448 · mode shadow"
   ],
   [
    "BLESS-USD · crypto",
-   "generated 2026-09-14",
+   "generated 2026-09-15",
    "ranked 8 — index 0.184 · mode shadow"
   ]
  ],
@@ -604,7 +603,7 @@
  },
  "fabric": {
   "universe": "hand file senior · synced + discovered merge under it (fail-closed screens decide)",
-  "frontier": "targeting table: 64 rows, generated 2026-09-14, mode shadow",
+  "frontier": "targeting table: 64 rows, generated 2026-09-15, mode shadow",
   "density": "K=64 (2026-W38): p75 of last 7 recorded days' distinct instruments [12, 46, 50, 51, 55, 56, 169] -> 56; x1.15, clamp [20,120] (tablesim rev 2)",
   "coverage": "creation hunts every (instrument, interval) cell round-robin; attention front-loads table rows"
  },
@@ -674,12 +673,12 @@
   ]
  ],
  "loops": {
-  "line": "2/3 loops with fresh progress (<3h) · 12 final passes / 2580 judged failures · 8 admitted to paper · 0 promoted to live",
+  "line": "2/3 loops with fresh progress (<3h) · 12 final passes / 2645 judged failures · 8 admitted to paper · 0 promoted to live",
   "recs": []
  },
  "latency": {
   "constraint": "no CR drafts waiting — constraint is paper accrual toward the T-R3 fill floor",
-  "wip": "work orders OPEN 177 vs cap 8 — OVER CAP",
+  "wip": "work orders OPEN 211 vs cap 8 — OVER CAP",
   "lanes": "tester hourly · watcher 5 min · nightly 02:30 · emits per cycle + on alarms"
  },
  "envelopes": [
@@ -732,13 +731,13 @@
   [
    "Tester loop (T0/T1/T2)",
    "hourly",
-   "19:58",
+   "15:09",
    "live"
   ],
   [
    "Creation loop",
    "hourly",
-   "19:58",
+   "15:04",
    "live"
   ],
   [
@@ -750,7 +749,7 @@
   [
    "Constant watcher",
    "5 min",
-   "19:56",
+   "15:06",
    "live"
   ],
   [
@@ -762,7 +761,7 @@
   [
    "L emitter",
    "per cycle + on alarms",
-   "19:52",
+   "15:03",
    "live"
   ]
  ],
@@ -837,35 +836,35 @@
    "st": "unread",
    "s1": "lens: CAPABILITY",
    "s2": "finding: F-2026-09-10-CAP-adaptive_apex_health_diagnostics.py",
-   "s3": "one of 177 OPEN vs the H28 cap of 8 — triage is the ask"
+   "s3": "one of 211 OPEN vs the H28 cap of 8 — triage is the ask"
   },
   {
    "t": "WO-2026-09-10-0003 · severity 2.0",
    "st": "unread",
    "s1": "lens: CAPABILITY",
    "s2": "finding: F-2026-09-10-CAP-adaptive_apex_health_materiality.py",
-   "s3": "one of 177 OPEN vs the H28 cap of 8 — triage is the ask"
+   "s3": "one of 211 OPEN vs the H28 cap of 8 — triage is the ask"
   },
   {
    "t": "WO-2026-09-10-0004 · severity 2.0",
    "st": "unread",
    "s1": "lens: CAPABILITY",
    "s2": "finding: F-2026-09-10-CAP-adaptive_apex_health_spec_scope.py",
-   "s3": "one of 177 OPEN vs the H28 cap of 8 — triage is the ask"
+   "s3": "one of 211 OPEN vs the H28 cap of 8 — triage is the ask"
   },
   {
    "t": "WO-2026-09-10-0005 · severity 2.0",
    "st": "unread",
    "s1": "lens: CAPABILITY",
    "s2": "finding: F-2026-09-10-CAP-adaptive_apex_health_vocabulary.py",
-   "s3": "one of 177 OPEN vs the H28 cap of 8 — triage is the ask"
+   "s3": "one of 211 OPEN vs the H28 cap of 8 — triage is the ask"
   },
   {
    "t": "WO-2026-09-10-0006 · severity 2.0",
    "st": "unread",
    "s1": "lens: CAPABILITY",
    "s2": "finding: F-2026-09-10-CAP-fact:instrument_universe",
-   "s3": "one of 177 OPEN vs the H28 cap of 8 — triage is the ask"
+   "s3": "one of 211 OPEN vs the H28 cap of 8 — triage is the ask"
   }
  ],
  "alloc": {
@@ -914,7 +913,7 @@
   ],
   [
    "all families",
-   "2580 judged failures on record",
+   "2645 judged failures on record",
    "the graveyard is the evidence the passes are earned"
   ]
  ],
@@ -1175,8 +1174,8 @@
    "qty": "1 paper unit",
    "cost": 503.8774836,
    "mark": 503.8774836,
-   "pl": "+2.43% (paper equity)",
-   "plv": 2.43,
+   "pl": "-2.08% (paper equity)",
+   "plv": -2.08,
    "by": "S-BG-0238 · paper book (T1) — no live capital"
   },
   {
@@ -1184,8 +1183,8 @@
    "qty": "1 paper unit",
    "cost": 459.86324511,
    "mark": 459.86324511,
-   "pl": "+12.24% (paper equity)",
-   "plv": 12.24,
+   "pl": "+7.29% (paper equity)",
+   "plv": 7.29,
    "by": "S-BG-0239 · paper book (T1) — no live capital"
   },
   {
@@ -1193,8 +1192,8 @@
    "qty": "1 paper unit",
    "cost": 762.19974078,
    "mark": 762.19974078,
-   "pl": "+0.27% (paper equity)",
-   "plv": 0.27,
+   "pl": "-0.17% (paper equity)",
+   "plv": -0.17,
    "by": "BH-ISUS-001 · paper book (T1) — no live capital"
   },
   {
@@ -1211,8 +1210,8 @@
    "qty": "1 paper unit",
    "cost": 1.5560691675,
    "mark": 1.5560691675,
-   "pl": "-0.29% (paper equity)",
-   "plv": -0.29,
+   "pl": "-0.08% (paper equity)",
+   "plv": -0.08,
    "by": "S-BG-7669 · paper book (T1) — no live capital"
   },
   {
@@ -1254,7 +1253,7 @@
    "tf": "1d",
    "sym": "AMD.US",
    "st": "HOLDING_AT_T1",
-   "w": "paper equity 1.1224",
+   "w": "paper equity 1.0729",
    "rec": "spec 1b4b0c47f7b374db sealed at admission 2026-08-30",
    "stations": [
     [
@@ -1296,7 +1295,7 @@
    "tf": "1d",
    "sym": "ISUS",
    "st": "REFUSED",
-   "w": "paper equity 1.0027",
+   "w": "paper equity 0.9983",
    "rec": "spec 343840193780263c sealed at admission 2026-08-30",
    "stations": [
     [
@@ -1338,7 +1337,7 @@
    "tf": "1d",
    "sym": "CHFSGD.FOREX",
    "st": "REFUSED",
-   "w": "paper equity 0.9971",
+   "w": "paper equity 0.9992",
    "rec": "spec 9f43eb784bcdee54 sealed at admission 2026-09-11",
    "stations": [
     [
@@ -1542,6 +1541,6 @@
    }
   }
  ],
- "asOf": "Mon 14 Sep, 19:58 · tester cycle 2026-09-14",
- "tick": "render_pages · 19:58:16 · ledgers → L · 58 sections live · one file, re-read each tick"
+ "asOf": "Tue 15 Sep, 15:09 · tester cycle 2026-09-15",
+ "tick": "render_pages · 15:09:03 · ledgers → L · 58 sections live · one file, re-read each tick"
 }

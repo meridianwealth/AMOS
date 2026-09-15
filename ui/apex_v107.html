@@ -2639,7 +2639,7 @@ function vCal67(){return `
 function vSettings(){const r=L.recon;return `
  ${B67('<b>Settings</b> · the local-only posture, made visible — security you can read, not trust')}
  ${GH('Local-only posture (item 24)')}
- <div class="grp">${row('L feed',LSRC==='live'?'live — /l.json from the bridge, merged each tick ('+LTICKN+' ticks this session)':'fixture — the embedded synthetic L; start bridge/serve.py to go live','' ,LSRC==='live'?'up':'wa')}${row('Binding & telemetry',r.bind,'✓','up')}${row('Key posture',r.keys,'trade-only','up')}${row('Backup / restore',r.backup,'drilled','up')}</div>
+ <div class="grp">${row('L feed',LSRC==='live'?LWORD()+' — /l.json from the bridge, merged each tick ('+LTICKN+' ticks this session)':'fixture — the embedded synthetic L; start bridge/serve.py to go live','' ,LSRC==='live'?'up':'wa')}${row('Binding & telemetry',r.bind,'✓','up')}${row('Key posture',r.keys,'trade-only','up')}${row('Backup / restore',r.backup,'drilled','up')}</div>
  ${GH('Reconciliation & corporate actions (item 49)')}
  <div class="grp">${row('Broker reconciliation',r.broker,'clean 34 d','up')}${row('Corporate actions',r.corp,'current','up')}
  ${NOTE('A reconciliation break halts orders automatically — the halt would render here, on the Trade ticket, and on the kill board, before anything else moves.')}</div>
@@ -3017,7 +3017,7 @@ vSettings=function(){const r=L.recon;
   PREF.checkins.map(c=>row(c[0],c[1],'set')).join('')
   +`<div style="padding:0 16px 12px"><button class="btn t s" onclick="const id=sign('Check-in added: 13:00 — verdict distance only','preference');PREF.checkins.push(['13:00','verdict distance only']);render();moment('Added — receipts will time themselves to it · '+id)">Add 13:00 — verdict distance only</button></div>`)}
  ${GH('Posture — security you can read (unchanged, rendered from the ledgers)')}
- <div class="grp">${row('L feed',LSRC==='live'?'live — /l.json from the bridge, merged each tick ('+LTICKN+' ticks this session)':'fixture — the embedded synthetic L; start bridge/serve.py to go live','' ,LSRC==='live'?'up':'wa')}${row('Binding & telemetry',r.bind,'✓','up')}${row('Key posture',r.keys,'trade-only','up')}${row('Backup / restore',r.backup,'drilled','up')}
+ <div class="grp">${row('L feed',LSRC==='live'?LWORD()+' — /l.json from the bridge, merged each tick ('+LTICKN+' ticks this session)':'fixture — the embedded synthetic L; start bridge/serve.py to go live','' ,LSRC==='live'?'up':'wa')}${row('Binding & telemetry',r.bind,'✓','up')}${row('Key posture',r.keys,'trade-only','up')}${row('Backup / restore',r.backup,'drilled','up')}
  ${row('Broker reconciliation',r.broker,'clean 34 d','up')}${row('Corporate actions',r.corp,'current','up')}</div>
  ${GH('Reset to system defaults')}
  <div class="grp"><div style="padding:12px 16px"><button class="btn t" onclick="const id=sign('Reset to system defaults — appetite, scope, pins, check-ins','preference');navReset();moment('Preferences reset and signed '+id+' — the notebook is untouched, as ruled')">Reset appetite · scope · pins · check-ins</button>
@@ -3258,6 +3258,12 @@ window.addEventListener('resize',()=>{railSync();if(PG==='chart')requestAnimatio
    each tick and is merged whole; without it, the embedded synthetic fixture stands in, and the page
    says so. Signed inputs POST to /input best-effort (Step 2 upgrades receipts to server transitions). */
 let LSRC='fixture',LHASH67='',LTICKN=0;
+/* CR-023 (signed 2026-09-15, oracle-repair mandate): posture states derived
+   from EMITTED meta only — LIVE · STALE (emit older than 2x its own declared
+   cadence) · DEAD (3 poll misses) · INTEGRITY (seq regressed; the replayed
+   emit is NEVER merged). Only LIVE reads as live. */
+let LSTATE='fixture',LSEQ=-1,LMISS=0;
+function LWORD(){return LSTATE==='live'?'live':LSTATE==='fixture'?'demo · [SIM]':LSTATE.toUpperCase();}
 function uiBusy71(){const ae=document.activeElement;
  if(ae&&(ae.tagName==='INPUT'||ae.tagName==='TEXTAREA'))return true;
  for(const id of ['srco','modesheet','stratsheet'])
@@ -3266,11 +3272,18 @@ function uiBusy71(){const ae=document.activeElement;
  return false;}
 async function pullL(){try{
  const r=await fetch('/l.json',{cache:'no-store'});if(!r.ok)throw 0;
- const j=await r.json();LSRC='live';LTICKN++;
+ const j=await r.json();LSRC='live';LTICKN++;LMISS=0;
+ const _m=j.meta||{};const _sq=(typeof _m.seq==='number')?_m.seq:null;
+ if(_sq!==null&&LSEQ>=0&&_sq<LSEQ){LSTATE='integrity';if(!uiBusy71())render();return;}
+ if(_sq!==null)LSEQ=_sq;
+ const _age=_m.emitted_at?(Date.now()-Date.parse(_m.emitted_at))/1000:null;
+ const _cad=(typeof _m.cadence_s==='number')?_m.cadence_s:3600;
+ LSTATE=(_age!==null&&_age>2*_cad)?'stale':'live';
  const h=JSON.stringify(Object.keys(j).sort().map(k=>k==='tick'?'':j[k]));
  Object.assign(L,j);
  if(h!==LHASH67){LHASH67=h;if(!uiBusy71())render();}
-}catch(e){if(LSRC!=='fixture'){LSRC='fixture';if(!uiBusy71())render();}}}
+}catch(e){LMISS++;if(LMISS>=3&&LSTATE!=='fixture'&&LSTATE!=='dead'){LSTATE='dead';if(!uiBusy71())render();}
+ else if(LSRC!=='fixture'&&LSTATE==='fixture'){LSRC='fixture';if(!uiBusy71())render();}}}
 setInterval(pullL,2000);pullL();
 /* signed inputs travel: append-only ledger over POST /input, fire-and-forget while offline-safe */
 sign=(f=>function(what,purpose){const id=f(what,purpose);const r=RCP[0];
@@ -3327,7 +3340,7 @@ function chTicker(){const el=document.getElementById('chticker');if(!el)return;
  const c=T[T.length-1].c;const dd0=(c/m-1)*100;const dd=(dd0>=0?'+':'')+dd0.toFixed(2)+'%';
  const up=T.length>1&&m>((T[T.length-2].c+m)/2);
  const focus=Math.abs(dd0)<0.4?'the 20-bar anchor — the rule decides here':(dd0>0?'the distance above the anchor':'the exit line beneath');
- el.innerHTML=`system \u00b7 ${dd0>0.2?'up':dd0<-0.2?'down':'quiet'} tape \u00b7 watching close vs 20-bar anchor (${dd}) \u00b7 nothing staged — stillness is a logged position \u00b7 focus: ${focus}${CBH?' \u00b7 colour-safe palette on (Settings reverts)':''}<span class="tkb">${LSRC==='live'?'live':'demo \u00b7 [SIM]'}</span>`;}
+ el.innerHTML=`system \u00b7 ${dd0>0.2?'up':dd0<-0.2?'down':'quiet'} tape \u00b7 watching close vs 20-bar anchor (${dd}) \u00b7 nothing staged — stillness is a logged position \u00b7 focus: ${focus}${CBH?' \u00b7 colour-safe palette on (Settings reverts)':''}<span class="tkb">${LWORD()}</span>`;}
 function obTab(t){OBTAB=t;render();if(t==='depth')requestAnimationFrame(obDepth);}
 function obLim(px){if(PG!=='trade')return;if(TSIDE!=='buy')TSIDE='buy';TQTAB='limit';TLPX=+px.toFixed?+px.toFixed(2):+px;TSTG=null;render();
  moment('Limit price taken from the book \u2014 \u00a3'+TLPX+'. The venue\u2019s tap-the-ladder gesture, adopted.');}
