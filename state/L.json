@@ -69,7 +69,13 @@
   "cap": 8,
   "open": 211
  },
- "tasks": [],
+ "tasks": [
+  {
+   "do": "Sign or amend 2 draft CR(s): CR-024 CR-025",
+   "wy": "missing and wrong-shape rows stay unwired until signed; change control is owner-only (charter law 2).",
+   "t": "4 min"
+  }
+ ],
  "learned": [],
  "components": {
   "total": 65,
@@ -272,12 +278,16 @@
   "gov": "vault scan (last run): vault docs in force 79 (+2 draft, +0 superseded); citation issues 0; decision orphans 0; stale 2",
   "props": [
    [
-    "none waiting",
-    "—",
-    "—"
+    "Sign the 2 open CR draft(s)",
+    "WAITING · unblocks missing/wrong-shape keys",
+    "owner: Hussain"
    ]
   ],
   "blockers": [
+   [
+    "CR signatures (2)",
+    "CR-024 CR-025 — owner: Hussain"
+   ],
    [
     "G5 interim hold acceptance",
     "lapses 2026-11-30; gate then refuses (GATE_PRECONDITION_EXPIRED_G5) — dated clause, vault open-items"
@@ -473,7 +483,7 @@
   ]
  },
  "trials": {
-  "raw": 86869,
+  "raw": 87016,
   "eff": 11,
   "clusters": 2,
   "kc4": "KC4/SPA is the judge's own door (hansen_spa.spa_decompose); every registered trial counts against it",
@@ -673,11 +683,11 @@
   ]
  ],
  "loops": {
-  "line": "2/3 loops with fresh progress (<3h) · 12 final passes / 2645 judged failures · 8 admitted to paper · 0 promoted to live",
+  "line": "2/3 loops with fresh progress (<3h) · 12 final passes / 2651 judged failures · 8 admitted to paper · 0 promoted to live",
   "recs": []
  },
  "latency": {
-  "constraint": "no CR drafts waiting — constraint is paper accrual toward the T-R3 fill floor",
+  "constraint": "binding constraint: 2 CR draft(s) await the owner's signature (charter change control)",
   "wip": "work orders OPEN 211 vs cap 8 — OVER CAP",
   "lanes": "tester hourly · watcher 5 min · nightly 02:30 · emits per cycle + on alarms"
  },
@@ -731,13 +741,13 @@
   [
    "Tester loop (T0/T1/T2)",
    "hourly",
-   "15:09",
+   "16:09",
    "live"
   ],
   [
    "Creation loop",
    "hourly",
-   "15:04",
+   "16:09",
    "live"
   ],
   [
@@ -749,7 +759,7 @@
   [
    "Constant watcher",
    "5 min",
-   "15:06",
+   "16:06",
    "live"
   ],
   [
@@ -761,7 +771,7 @@
   [
    "L emitter",
    "per cycle + on alarms",
-   "15:03",
+   "15:51",
    "live"
   ]
  ],
@@ -913,7 +923,7 @@
   ],
   [
    "all families",
-   "2645 judged failures on record",
+   "2651 judged failures on record",
    "the graveyard is the evidence the passes are earned"
   ]
  ],
@@ -1541,6 +1551,6 @@
    }
   }
  ],
- "asOf": "Tue 15 Sep, 15:09 · tester cycle 2026-09-15",
- "tick": "render_pages · 15:09:03 · ledgers → L · 58 sections live · one file, re-read each tick"
+ "asOf": "Tue 15 Sep, 16:09 · tester cycle 2026-09-15",
+ "tick": "render_pages · 16:09:38 · ledgers → L · 58 sections live · one file, re-read each tick"
 }

@@ -65,6 +65,7 @@ exception, `verify/` only.
   staleness ruling (LIVE/STALE/DEAD/INTEGRITY posture from emitted meta.seq/
   emitted_at/cadence_s; CR-023 carries a reconstruction notice — the canonical chat
   text wins if it differs).
+- **CR-024 (PROPOSED), CR-025 (PROPOSED)** — page vitals (status.vitals, PerformanceObserver + black-box buffer, lineage page-measured) and the seeded test-mode PRNG that unmasks the tape/status/L2 pixels + in-surface [SIM]. Both await Hussain's signature; nothing built behind them.
 
 
 ## Backend obligations carried by the spec, not by any field

@@ -1,3 +1,6 @@
 verify/node_modules/
 verify/test-results/
 verify/playwright-report/
+verify/soak-runs/
+dist/
+verify/dist/

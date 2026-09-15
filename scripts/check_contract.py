@@ -189,6 +189,34 @@ def main() -> int:
         for f in fails[:60]:
             print("  FAIL " + f)
         return 1
+
+    # Phase 1 (GAP CLOSURE): the invariant checker is REGENERATED here from
+    # IDENTITIES.md (never hand-edited) and runs after the shape checks.
+    import subprocess
+    here = os.path.dirname(os.path.abspath(__file__))
+    gen = subprocess.run([sys.executable,
+                          os.path.join(here, "gen_invariants.py")],
+                         capture_output=True, text=True)
+    if gen.returncode != 0:
+        print("CHECK RED — invariant generation failed:\n" + gen.stderr[:500])
+        return 1
+    inv = subprocess.run([sys.executable,
+                          os.path.join(here, "check_invariants.py"), target],
+                         capture_output=True, text=True)
+    sys.stdout.write(inv.stdout)
+    if inv.returncode != 0:
+        return 1
+
+    # Phase 2 (GAP CLOSURE): the clean adversarial replay is BLOCKING —
+    # recorded inputs must replay deterministically. (Mutation cases run
+    # as the chaos-suite extension, non-blocking here.)
+    rp = os.path.join(os.path.dirname(here), "verify", "replay.py")
+    if os.path.exists(rp):
+        rep = subprocess.run([sys.executable, rp, "--clean"],
+                             capture_output=True, text=True)
+        sys.stdout.write(rep.stdout)
+        if rep.returncode != 0:
+            return 1
     print(f"CHECK GREEN — {target} matches contract {sv} "
           f"({len(schema.get('required', []))} required keys)")
     return 0
