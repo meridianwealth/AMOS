@@ -30525,3 +30525,29 @@ the moment Hussain signs. Backend suite: see the commit for the count.
 UNCHANGED, BY THE ORDER'S OWN RULES: G-17/G-02/G-19/G-06 blocked on
 rulings 1-4; G-13 external; G-14/15/16 Tier 4 without a per-gap go.
 The five open rulings and R-G03's three questions stand in chat.
+
+## Addendum 284 — THE EXHAUSTIVE UI AUDIT: 21 pages, ~600 controls clicked, every line classified; the terminal's deadness has a map (2026-09-16)
+
+On Hussain's instruction ("test every button, read every text, visit
+each page"). Method and full findings: charter repo
+research/UI_LIVENESS_AUDIT.md; element-level JSON in session scratch.
+POSTs intercepted — the real inputs ledger took no audit writes.
+
+The headline structure: TWO fixture overwrites stomp live keys at load
+(L.strategies=STR73, L.components.registry=CATALOG50); THREE fabricated
+motion sources (crew verb ticker, synthetic market ticker, synthetic
+order-book animation); the sign pipeline is HALF-real (25 buttons post
+real ledger rows while displaying fictional receipt ids against a
+fixture counter); a raw uninterpolated template string renders as the
+header knowledge-dial chip on every page; the crew graph's parser
+expects fixture phrasing so live joint counts read n=0 and pulses can
+never fire (no cadence store) while the toggle pretends otherwise; and
+today's G-10 compliance fields are ORPHANS — emitted, bound by no
+surface, while the sharia panel still claims "no dossier store".
+
+Dead controls confirmed: const clause cross-links (vopen), gaps eta
+LINES/BARS, crew canvas click, view-only screener taps. Static-by-
+design and correctly so: constitution/curriculum text, gap-ladder
+arithmetic prose. Coverage stated: 60-element cap left 42 of trade's
+102 controls unclicked (ticker churn also broke 7 mid-click), parts 9,
+const 2.
