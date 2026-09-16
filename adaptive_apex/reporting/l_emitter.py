@@ -193,7 +193,10 @@ SECTION_SOURCES = {
     "wip": ["data/health/work_orders.jsonl"],
     "tasks": ["<charter>/contract/changes"],
     "learned": ["data/receipts/chain.jsonl"],   # via the gate (CR-007)
-    "components": ["data/health/capability_matrix.json"],
+    "components": [],   # code-derived: scans the adaptive_apex tree +
+                        # test-import index, not a killable data store
+                        # (was capability_matrix.json; completeness
+                        # replaced it with the full census, 2026-09-16)
     "drift": ["data/health/drift_surveys.jsonl",
               "data/health/layer_map.json"],
     "money": [],                         # ruled constants (HZ2) + true zeros
