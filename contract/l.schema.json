@@ -63,7 +63,39 @@
       }
      },
      "exam": {
-      "type": "null"
+      "type": "object",
+      "properties": {
+       "g": {
+        "type": "array",
+        "items": {
+         "type": "number"
+        }
+       },
+       "dsr": {
+        "type": "string"
+       },
+       "n": {
+        "type": "string"
+       },
+       "pbo": {
+        "type": "string"
+       },
+       "kc": {
+        "type": "string"
+       },
+       "f28": {
+        "type": "array"
+       }
+      },
+      "required": [
+       "g",
+       "dsr",
+       "n",
+       "pbo",
+       "kc",
+       "f28"
+      ],
+      "additionalProperties": false
      },
      "verdicts": {
       "type": "array"

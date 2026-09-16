@@ -20,7 +20,20 @@
      "passed"
     ]
    ],
-   "exam": null,
+   "exam": {
+    "g": [
+     1,
+     1,
+     1,
+     1,
+     1
+    ],
+    "dsr": "fixture",
+    "n": "0 effective trials",
+    "pbo": "fixture",
+    "kc": "fixture",
+    "f28": []
+   },
    "verdicts": [],
    "metrics": {
     "net": "+0.0%",

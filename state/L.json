@@ -1,8 +1,8 @@
 {
  "meta": {
   "contract_version": "1.10.0",
-  "seq": 990,
-  "emitted_at": "2026-09-16T16:27:09",
+  "seq": 1128,
+  "emitted_at": "2026-09-16T16:51:01",
   "cadence_s": 3600
  },
  "heartbeats": {
@@ -52,7 +52,7 @@
  "joints": [
   [
    "Look → Make",
-   "64 targeting rows feed the creation queue · no cadence history — not pulsing"
+   "64 targeting rows feed the creation queue · median 48.0 h"
   ],
   [
    "Make → Prove",
@@ -60,11 +60,11 @@
   ],
   [
    "Prove → gate",
-   "8 strategies at the T2 gate · 0 promoted"
+   "8 strategies at the T2 gate · 0 promoted · no cadence history — not pulsing (T2 is a snapshot store)"
   ],
   [
    "Health → work",
-   "246 findings → 249 work-order rows"
+   "246 findings → 249 work-order rows · no cadence history — not pulsing"
   ]
  ],
  "harmony": "not graded — the harmony checker's own word from the last assurance run (2026-09-16)",
@@ -76,29 +76,29 @@
  "learned": [],
  "components": {
   "total": 65,
-  "graded": 0,
-  "watch": 0,
-  "notGraded": 65,
+  "graded": 63,
+  "watch": 2,
+  "notGraded": 0,
   "sample": [
    [
     "health.ledger",
-    "not graded",
-    "inventory-derived · truth level CONNECTED (H46) — per-component grading not yet stored"
+    "ok",
+    "15 ref(s) present, imported by a test"
    ],
    [
     "health.finding",
-    "not graded",
-    "inventory-derived · truth level IMPLEMENTED (H46) — per-component grading not yet stored"
+    "ok",
+    "1 ref(s) present, imported by a test"
    ],
    [
     "health.graphs",
-    "not graded",
-    "inventory-derived · truth level IMPLEMENTED (H46) — per-component grading not yet stored"
+    "ok",
+    "2 ref(s) present, imported by a test"
    ],
    [
     "health.work_orders",
-    "not graded",
-    "inventory-derived · truth level IMPLEMENTED (H46) — per-component grading not yet stored"
+    "ok",
+    "2 ref(s) present, imported by a test"
    ]
   ]
  },
@@ -477,7 +477,7 @@
   ]
  },
  "trials": {
-  "raw": 88728,
+  "raw": 88750,
   "eff": 12,
   "clusters": 2,
   "kc4": "KC4/SPA is the judge's own door (hansen_spa.spa_decompose); every registered trial counts against it",
@@ -677,7 +677,7 @@
   ]
  ],
  "loops": {
-  "line": "2/3 loops with fresh progress (<3h) · 12 final passes / 2712 judged failures · 8 admitted to paper · 0 promoted to live",
+  "line": "2/3 loops with fresh progress (<3h) · 12 final passes / 2713 judged failures · 8 admitted to paper · 0 promoted to live",
   "recs": []
  },
  "latency": {
@@ -741,7 +741,7 @@
   [
    "Creation loop",
    "hourly",
-   "16:21",
+   "16:50",
    "live"
   ],
   [
@@ -753,7 +753,7 @@
   [
    "Constant watcher",
    "5 min",
-   "16:26",
+   "16:51",
    "live"
   ],
   [
@@ -765,7 +765,7 @@
   [
    "L emitter",
    "per cycle + on alarms",
-   "16:23",
+   "16:50",
    "live"
   ]
  ],
@@ -938,7 +938,7 @@
   ],
   [
    "all families",
-   "2712 judged failures on record",
+   "2713 judged failures on record",
    "the graveyard is the evidence the passes are earned"
   ]
  ],
@@ -1318,7 +1318,20 @@
      "HOLDING_AT_T1"
     ]
    ],
-   "exam": null,
+   "exam": {
+    "g": [
+     1,
+     1,
+     1,
+     1,
+     1
+    ],
+    "dsr": "not in the judge record (SPA p-value is the held-out gate below)",
+    "n": "2 effective trials",
+    "pbo": "not in the judge record",
+    "kc": "KC4 SPA p=0.0061 (PASS); KC1 ratio 55.0",
+    "f28": []
+   },
    "verdicts": [],
    "metrics": {
     "net": "UNRELIABLE — 54 of 9234 bars implausible (0.6%); series likely mis-scaled or glitchy (R-A1). Net not trustworthy.",
@@ -1392,7 +1405,20 @@
      "HOLDING_AT_T1"
     ]
    ],
-   "exam": null,
+   "exam": {
+    "g": [
+     1,
+     1,
+     1,
+     1,
+     1
+    ],
+    "dsr": "not in the judge record (SPA p-value is the held-out gate below)",
+    "n": "2 effective trials",
+    "pbo": "not in the judge record",
+    "kc": "KC4 SPA p=0.0091 (PASS); KC1 ratio 21.1",
+    "f28": []
+   },
    "verdicts": [],
    "metrics": {
     "net": "+48080.7% since inception (18.5%/yr, 9180 bars)",
@@ -1466,7 +1492,14 @@
      "REFUSED"
     ]
    ],
-   "exam": null,
+   "exam": {
+    "g": [],
+    "dsr": "no judge record",
+    "n": "no creation-judge pass row for this strategy",
+    "pbo": "no judge record",
+    "kc": "no judge record",
+    "f28": []
+   },
    "verdicts": [],
    "metrics": {
     "net": "+3038.8% since inception (10.9%/yr, 8382 bars)",
@@ -1540,7 +1573,20 @@
      "REFUSED"
     ]
    ],
-   "exam": null,
+   "exam": {
+    "g": [
+     1,
+     1,
+     1,
+     1,
+     1
+    ],
+    "dsr": "not in the judge record (SPA p-value is the held-out gate below)",
+    "n": "5 effective trials",
+    "pbo": "not in the judge record",
+    "kc": "KC4 SPA p=0.0467 (PASS); KC1 ratio 3.9",
+    "f28": []
+   },
    "verdicts": [],
    "metrics": {
     "net": "-18.4% since inception (-0.7%/yr, 7289 bars)",
@@ -1614,7 +1660,20 @@
      "REFUSED"
     ]
    ],
-   "exam": null,
+   "exam": {
+    "g": [
+     1,
+     1,
+     1,
+     1,
+     1
+    ],
+    "dsr": "not in the judge record (SPA p-value is the held-out gate below)",
+    "n": "2 effective trials",
+    "pbo": "not in the judge record",
+    "kc": "KC4 SPA p=0.0009 (PASS); KC1 ratio 3.6",
+    "f28": []
+   },
    "verdicts": [],
    "metrics": {
     "net": "+108.0% since inception (3.0%/yr, 6275 bars)",
@@ -1688,7 +1747,20 @@
      "REFUSED"
     ]
    ],
-   "exam": null,
+   "exam": {
+    "g": [
+     1,
+     1,
+     1,
+     1,
+     1
+    ],
+    "dsr": "not in the judge record (SPA p-value is the held-out gate below)",
+    "n": "2 effective trials",
+    "pbo": "not in the judge record",
+    "kc": "KC4 SPA p=0.0 (PASS); KC1 ratio -945.1",
+    "f28": []
+   },
    "verdicts": [],
    "metrics": {
     "net": "UNRELIABLE — 866 of 9561 bars implausible (9.1%); series likely mis-scaled or glitchy (R-A1). Net not trustworthy.",
@@ -1762,7 +1834,20 @@
      "REFUSED"
     ]
    ],
-   "exam": null,
+   "exam": {
+    "g": [
+     1,
+     1,
+     1,
+     1,
+     1
+    ],
+    "dsr": "not in the judge record (SPA p-value is the held-out gate below)",
+    "n": "2 effective trials",
+    "pbo": "not in the judge record",
+    "kc": "KC4 SPA p=0.0003 (PASS); KC1 ratio -540.2",
+    "f28": []
+   },
    "verdicts": [],
    "metrics": {
     "net": "UNRELIABLE — 866 of 9561 bars implausible (9.1%); series likely mis-scaled or glitchy (R-A1). Net not trustworthy.",
@@ -1836,7 +1921,20 @@
      "HOLDING_AT_T1"
     ]
    ],
-   "exam": null,
+   "exam": {
+    "g": [
+     1,
+     1,
+     1,
+     1,
+     1
+    ],
+    "dsr": "not in the judge record (SPA p-value is the held-out gate below)",
+    "n": "2 effective trials",
+    "pbo": "not in the judge record",
+    "kc": "KC4 SPA p=0.0322 (PASS); KC1 ratio 19.5",
+    "f28": []
+   },
    "verdicts": [],
    "metrics": {
     "net": "+3203.9% since inception (12.1%/yr, 7708 bars)",
@@ -1920,6 +2018,6 @@
    }
   ]
  },
- "asOf": "Wed 16 Sep, 16:27 · tester cycle 2026-09-16",
- "tick": "render_pages · 16:27:09 · ledgers → L · 59 sections live · one file, re-read each tick"
+ "asOf": "Wed 16 Sep, 16:51 · tester cycle 2026-09-16",
+ "tick": "render_pages · 16:51:01 · ledgers → L · 59 sections live · one file, re-read each tick"
 }
