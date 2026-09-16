@@ -1781,6 +1781,53 @@ def _stress(root: str) -> list:
     return out
 
 
+def _strategy_exam(root: str, sid: str) -> Optional[dict]:
+    """C10 (2026-09-16): the dossier exam from the REAL judge record
+    (data/loop_state/bg_passes.jsonl g1_doors + kc fields). The 5 gates
+    map DATA/COSTS/EDGE/ROBUST/HELD-OUT to the judge's own doors; n and
+    kc are real; dsr and pbo are NOT in the judge record and are declared
+    absent, never invented. A strategy with no pass row -> None (the
+    dossier shows its honest gate)."""
+    rows = _tail_jsonl(os.path.join(root,
+                                    "data/loop_state/bg_passes.jsonl"),
+                       n=5000) or []
+    rec = None
+    for r in rows:
+        if isinstance(r, dict) and r.get("strategy_id") == sid:
+            rec = r                          # last pass wins
+    if rec is None:
+        # honest-absent OBJECT (uniform shape): the dossier renders the
+        # gate as "no judge record", never fabricated pass marks.
+        return {"g": [], "dsr": "no judge record",
+                "n": "no creation-judge pass row for this strategy",
+                "pbo": "no judge record", "kc": "no judge record",
+                "f28": []}
+    d = rec.get("g1_doors") or {}
+
+    def ok(*keys):
+        return 1 if all(d.get(k) == "PASSED" for k in keys) and keys \
+            else 0
+    gates = [
+        ok("sample_sufficiency"),                              # DATA
+        ok("cost_speed_limit"),                                # COSTS
+        ok("kc2_return_floor"),                                # EDGE
+        ok("parameter_plateau", "regime_lag",
+           "drawdown_envelope", "kc3_fragility"),              # ROBUST
+        1 if rec.get("kc4_pass") else 0,                       # HELD-OUT
+    ]
+    return {
+        "g": gates,
+        "dsr": "not in the judge record (SPA p-value is the held-out "
+               "gate below)",
+        "n": f"{rec.get('effective_trials', '?')} effective trials",
+        "pbo": "not in the judge record",
+        "kc": (f"KC4 SPA p={rec.get('kc4_spa_p', '?')} "
+               f"({'PASS' if rec.get('kc4_pass') else 'FAIL'}); "
+               f"KC1 ratio {round(rec.get('kc1_ratio', 0), 1)}"),
+        "f28": [],   # F28 fragility grid is not in this record
+    }
+
+
 def _strategies(root: str) -> Optional[list]:
     """The databank, all-real: identity from the registry, station state
     from T2, paper weight from the book, and the TEN MEASURED metrics
@@ -1854,7 +1901,7 @@ def _strategies(root: str) -> Optional[list]:
                          ["T0 parity", "streak running"],
                          ["T1 paper", f"held={leg.get('held')}"],
                          ["T2 gate", str(st)]],
-            "exam": None,
+            "exam": _strategy_exam(root, sid),   # C10: real judge record
             "verdicts": [],
             "metrics": metrics,
             # CR-026: [] when a strategy has no history rows yet — an

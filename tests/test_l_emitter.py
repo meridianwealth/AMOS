@@ -160,3 +160,25 @@ def test_absent_stores_read_absent_not_zero(charter, tmp_path):
     assert "wip" not in obj                      # omitted, not open:0
     assert "components" not in obj               # matrix absent -> omitted
     assert all("not reporting" in text for _, text in obj["joints"])
+
+
+def test_strategy_exam_maps_judge_doors_not_invents(charter):
+    """C10 (2026-09-16): the dossier exam is the REAL judge record —
+    g1_doors -> the 5 gates, kc4 -> held-out — with dsr/pbo declared
+    absent (not in the record), never invented. A strategy with no pass
+    row gets an honest-absent object, never fabricated pass marks."""
+    rec = {"strategy_id": "S-T", "g1_doors": {
+        "sample_sufficiency": "PASSED", "cost_speed_limit": "PASSED",
+        "kc2_return_floor": "FAILED", "parameter_plateau": "PASSED",
+        "regime_lag": "PASSED", "drawdown_envelope": "PASSED",
+        "kc3_fragility": "PASSED"}, "kc4_pass": True,
+        "kc4_spa_p": 0.01, "kc1_ratio": 5.0, "effective_trials": 3}
+    import json as _j, os as _o
+    d = charter / "data" / "loop_state"
+    d.mkdir(parents=True, exist_ok=True)
+    (d / "bg_passes.jsonl").write_text(_j.dumps(rec) + "\n",
+                                       encoding="utf-8")
+    ex = l_emitter._strategy_exam(str(charter), "S-T")
+    assert ex["g"] == [1, 1, 0, 1, 1]           # EDGE gate FAILED -> 0
+    assert "not in the judge record" in ex["dsr"]   # never invented
+    assert l_emitter._strategy_exam(str(charter), "NOPE")["g"] == []  # absent
