@@ -342,10 +342,53 @@ def _harmony(root: str) -> str:
             f"assurance run ({(report or {}).get('run_on', 'undated')})")
 
 
+#: C8 (2026-09-16): the minimum distinct dates before a cadence median is
+#: trustworthy — a priori, so clustering cannot manufacture a fast pulse.
+_CADENCE_MIN_DATES = 5
+
+
+def _median_cadence_h(dates) -> Optional[float]:
+    """Median inter-event interval in HOURS from a list of ISO date
+    strings (day granularity). Returns None where there are fewer than
+    _CADENCE_MIN_DATES distinct dates — an honest 'no cadence', never a
+    fabricated 0. Deterministic; malformed dates are skipped."""
+    import datetime as _d
+    days = set()
+    for s in dates or []:
+        try:
+            days.add(_d.date.fromisoformat(str(s)[:10]))
+        except (ValueError, TypeError):
+            continue
+    if len(days) < _CADENCE_MIN_DATES:
+        return None
+    ordered = sorted(days)
+    gaps = [(ordered[i] - ordered[i - 1]).days
+            for i in range(1, len(ordered))]
+    gaps = [g for g in gaps if g > 0]
+    if not gaps:
+        return None
+    gaps.sort()
+    med_days = gaps[len(gaps) // 2]
+    return round(med_days * 24.0, 1)
+
+
+def _cadence_note(h) -> str:
+    return (f"median {h} h" if h is not None
+            else "no cadence history — not pulsing")
+
+
+def _dates_from(root, path, field):
+    rows = _tail_jsonl(os.path.join(root, path), n=20_000)
+    if rows is None:
+        return []
+    return [r.get(field) for r in rows if isinstance(r, dict)]
+
+
 def _joints(root: str) -> list:
-    """Real hand-off counts from the stores each joint writes/reads. NO
-    medians anywhere: cadence history per joint is not yet stored, and a
-    joint that cannot show a measured median must not pulse."""
+    """Real hand-off counts from the stores each joint writes/reads. C8:
+    medians are DERIVED from the dated events already in those ledgers
+    (bg_passes.run_on, registry.verified_on, findings dates); a joint with
+    fewer than 5 distinct dates stays honestly pulse-less."""
     passes = _count_lines(os.path.join(root,
                                        "data/loop_state/bg_passes.jsonl"))
     admitted = _count_lines(os.path.join(root,
@@ -372,20 +415,29 @@ def _joints(root: str) -> list:
             return "store absent — not reporting"
         return text
 
+    # C8: derive each joint's cadence from its own dated event stream.
+    cad_make = _median_cadence_h(
+        _dates_from(root, "data/loop_state/bg_passes.jsonl", "run_on"))
+    cad_prove = _median_cadence_h(
+        _dates_from(root, "data/tester/registry.jsonl", "verified_on"))
+    cad_work = _median_cadence_h(
+        _dates_from(root, "data/health/findings.jsonl", "run_on")
+        or _dates_from(root, "data/health/findings.jsonl", "date"))
     return [
         ["Look → Make", line(
-         f"{t_rows} targeting rows feed the creation queue · no cadence "
-         "history — not pulsing", t_rows)],
+         f"{t_rows} targeting rows feed the creation queue · "
+         + _cadence_note(cad_make), t_rows)],
         ["Make → Prove", line(
          f"{passes} passes → {admitted} admitted · reconciled via the "
-         "scorecard authority · no cadence history — not pulsing",
+         "scorecard authority · " + _cadence_note(cad_prove),
          passes, admitted)],
         ["Prove → gate", line(
-         f"{n_t2} strategies at the T2 gate · {promoted} promoted",
+         f"{n_t2} strategies at the T2 gate · {promoted} promoted · "
+         "no cadence history — not pulsing (T2 is a snapshot store)",
          n_t2, promoted)],
         ["Health → work", line(
-         f"{findings} findings → {orders} work-order rows",
-         findings, orders)],
+         f"{findings} findings → {orders} work-order rows · "
+         + _cadence_note(cad_work), findings, orders)],
     ]
 
 
