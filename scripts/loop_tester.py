@@ -184,6 +184,14 @@ def one_cycle(on: str) -> dict:
            "t2_rc": stations["t2_live_run.py"]["rc"],
            "station_tails": stations}
     _progress(row)
+    # The L emitter (charter D2/D3, ledger addendum 269): one emit per loop
+    # pass at the collection point. Guarded — reporting never breaks the
+    # cycle, and an absent charter repo is simply no emit.
+    try:
+        from adaptive_apex.reporting.l_emitter import render_l
+        render_l()
+    except Exception:
+        pass
     return row
 
 

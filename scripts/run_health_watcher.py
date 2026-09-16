@@ -49,6 +49,15 @@ def main() -> int:
                  else ""))
         for r in receipts:
             print(f"  {r.outcome} {r.question_id}: {r.detail[:140]}")
+    if receipts:
+        # Immediate L emit on filed alarms — the estate's nearest thing to
+        # the charter's receipt.filed/kill.engaged bus events (D2). Guarded;
+        # the watcher's own work is already durably written above.
+        try:
+            from adaptive_apex.reporting.l_emitter import render_l
+            render_l()
+        except Exception:
+            pass
     return 0
 
 

@@ -13,20 +13,20 @@
   "PRODUCTIVE": "not graded"
  },
  "domain_percentages_reporting_only": {
-  "Harness itself": 21.6
+  "Harness itself": 18.9
  },
  "no_overall_number": "by ruling (2026-09-08; H19 upheld): no overall assurance number exists anywhere",
  "receipts": 37,
- "run_on": "2026-09-11",
+ "run_on": "2026-09-16",
  "v9_surfaces": {
   "designed_absent": [],
   "discovery_ratio": {
    "externally_discovered": 1,
-   "self_detected": 29,
-   "self_detected_share_reporting_only": 0.967
+   "self_detected": 30,
+   "self_detected_share_reporting_only": 0.968
   },
-  "findings_persisted_new": 0,
-  "findings_seen_total": 32,
+  "findings_persisted_new": 34,
+  "findings_seen_total": 34,
   "g9_questions": [],
   "h35a_scope": "specs read 7 of 7 in force",
   "honesty_surfaces": [
@@ -68,7 +68,12 @@
     "p95_days": "unmeasured (N=0, floor 100)"
    }
   },
-  "vault_line": "vault docs in force 79 (+2 draft, +0 superseded); citation issues 0; decision orphans 0; stale 0",
-  "work_orders": "none new this run"
+  "vault_line": "vault docs in force 79 (+2 draft, +0 superseded); citation issues 0; decision orphans 0; stale 2",
+  "work_orders": {
+   "blocked_stale": 0,
+   "cut": 34,
+   "open_in_wip": 8,
+   "waiting_visible": 26
+  }
  }
 }

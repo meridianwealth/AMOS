@@ -32,9 +32,16 @@ def test_class_resolution_never_guesses():
     assert asset_class_of("NOSUFFIX") is None
 
 
-def test_fx_blocks_on_absent_cost_schedule_not_a_default():
-    assert "fx" not in SIDE_COST_BY_CLASS  # no registered schedule
-    access = resolve_access("EURUSD.FOREX", "1d", fetched_on="2026-09-03")
+def test_absent_cost_schedule_blocks_not_defaults():
+    """Re-pointed 2026-09-11 (was test_fx_blocks_on_absent_cost_schedule_
+    not_a_default): fx gained registered interim schedules that day
+    (addendum 266, test_cost_registry_fx_conformance.py), so fx no longer
+    demonstrates absence. The MECHANISM this pins is unchanged — a class
+    with no registered schedule blocks, never defaults — demonstrated by
+    commodity, which still has none."""
+    assert "fx" in SIDE_COST_BY_CLASS       # registered 2026-09-11
+    assert "commodity" not in SIDE_COST_BY_CLASS  # still no schedule
+    access = resolve_access("GC.COMM", "1d", fetched_on="2026-09-11")
     assert isinstance(access, Blocked)
     assert "cost schedule absent" in access.reason
     assert "no-default" in access.reason  # the registry's rule, named

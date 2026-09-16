@@ -16,11 +16,12 @@ THREE RESOLUTIONS, EACH FAIL-CLOSED
   unresolvable suffix is BLOCKED("class unresolved"), never guessed —
   the class picks the cost schedule, and a guessed class is a guessed
   fee.
-* **Cost** per class from the tester's DECLARED side costs. Only equity
-  and crypto carry measured/registered interims today; fx and commodity
-  are BLOCKED("cost schedule absent") — the cost registry's own rule (no
-  default, no nearest match, no silent zero) applied to paper: a paper
-  fill charged an invented fee is an invented result.
+* **Cost** per class from the tester's DECLARED side costs. Equity,
+  crypto and fx (2026-09-11, the registered fx-cross interims) carry
+  measured/registered interims today; commodity is BLOCKED("cost
+  schedule absent") — the cost registry's own rule (no default, no
+  nearest match, no silent zero) applied to paper: a paper fill charged
+  an invented fee is an invented result.
 * **Series** via the timeframe-agnostic `get_bars` (addendum 162): 1d
   everywhere; intraday native for crypto; non-crypto intraday is
   BLOCKED("vendor: EODHD intraday plan") — the same one-branch unlock
@@ -46,9 +47,15 @@ from adaptive_apex.data_vendors.market_data import (
 
 #: Declared side costs per class — R1: equity 5.51bps/side is the
 #: measured IBKR interim (t1_paper's own constant); crypto 80bps/side the
-#: registered Kraken figure. fx/commodity carry NONE: no registered
-#: schedule exists, and the registry's no-silent-zero rule reaches paper.
-SIDE_COST_BY_CLASS = {"equity": 5.51 / 1e4, "crypto": 80.0 / 1e4}
+#: registered Kraken figure; fx 29.45bps/side is the WIDEST of the three
+#: registered fx-cross interim schedules (MXNZAR: 0.20 commission + 29.25
+#: Corwin-Schultz spread, cost_registry.FX_CROSS_SPREADS, 2026-09-11) —
+#: class-wide conservative, deliberately overstating the tighter crosses;
+#: the per-cross truth lives in the registry. commodity carries NONE: no
+#: registered schedule exists, and the registry's no-silent-zero rule
+#: reaches paper.
+SIDE_COST_BY_CLASS = {"equity": 5.51 / 1e4, "crypto": 80.0 / 1e4,
+                      "fx": 29.45 / 1e4}
 
 INTERVALS_OK = ("15m", "1h", "4h", "8h", "1d")
 

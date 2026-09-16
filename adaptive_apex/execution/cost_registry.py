@@ -599,6 +599,81 @@ def isus_ibkr_interim() -> CostSchedule:
     )
 
 
+# FX crosses / ibkr: interim schedules registered 2026-09-11 so the four
+# admitted forex strategies (S-BG-7669/7685/7900/7903, ledger addendum 265)
+# can enter T1 paper — the tester blocked them on this registry's own
+# no-default rule, which is the correct route in: register, never default.
+#
+# Componentized, provenance per R1 stated in the same breath:
+#   commission_bps=0.20, commission_flat_usd=2.00
+#       — PRIMARY SOURCE: IBKR's published tiered forex commission
+#         (0.20 bps of trade value at the <=USD 1bn monthly tier, USD 2.00
+#         minimum per order; ibkr.com pricing, read 2026-09-11). The flat
+#         minimum dominates below ~USD 100k notional — the same
+#         flat-fee-vs-bps distortion recorded for ISUS and Kraken #37.
+#   spread_bps (per cross)
+#       — DERIVED FROM DATA: Corwin-Schultz (2012) high-low estimator over
+#         each cross's own EODHD daily OHLC, 2024-09-11..2026-09-11
+#         (~607-626 bars, negative two-day estimates floored at zero,
+#         standard CS practice). Full estimated spread charged PER SIDE —
+#         deliberately conservative, same convention as ISUS's entry.
+#         Computed 2026-09-11: CHFSGD 11.51, CHFZAR 20.37, MXNZAR 29.25.
+FX_CROSS_SCHEDULES_RECORDED = date(2026, 9, 11)
+
+#: (instrument_id, cs_spread_bps) — the CS figures above, pinned by
+#: tests/test_cost_registry_fx_conformance.py.
+FX_CROSS_SPREADS = (
+    ("CHFSGD.FOREX", 11.51),
+    ("CHFZAR.FOREX", 20.37),
+    ("MXNZAR.FOREX", 29.25),
+)
+
+_FX_STATED_GAPS = (
+    "Interim, unmeasured schedule — no live IBKR forex fill exists for any "
+    "of these crosses. commission is IBKR's published tier (primary source); "
+    "spread is a Corwin-Schultz estimate from daily OHLC (derived from "
+    "data), not a quoted or filled spread; slippage, market_impact and "
+    "custody are not modelled (0.0, not measured at zero).",
+    "The USD 2.00 per-order commission minimum dominates below ~USD 100k "
+    "notional, so the resolved bps understate small-ticket cost — the same "
+    "flat-fee distortion recorded for ISUS and Kraken open item #37.",
+    "Routing gap, stated not guessed: IBKR may execute an exotic cross "
+    "synthetically as two USD legs, which would roughly double commission "
+    "and change the effective spread. Modelled here as a single direct "
+    "pair; a real fill's decomposition replaces this.",
+)
+
+
+def fx_cross_ibkr_interim(instrument_id: str,
+                          spread_bps: float) -> CostSchedule:
+    """One fx cross's interim IBKR schedule — see the block comment above
+    for componentization and provenance. Registered per cross so each
+    carries its own measured-from-data spread rather than a class blur."""
+    return CostSchedule(
+        schedule_id=f"FX_{instrument_id.split('.')[0]}_IBKR_INTERIM_UNMEASURED",
+        version="1",
+        venue="ibkr",
+        account_class="retail_spot",
+        instrument_id=instrument_id,
+        liquidity_role="taker",
+        effective_from=FX_CROSS_SCHEDULES_RECORDED,
+        effective_to=None,
+        recorded_at=FX_CROSS_SCHEDULES_RECORDED,
+        commission_bps=0.20,
+        commission_flat_usd=2.00,
+        spread_bps=spread_bps,
+        spread_spread_bps=0.0,
+        slippage_bps=0.0,
+        slippage_spread_bps=0.0,
+        impact_coefficient=0.0,
+        transaction_tax_bps=0.0,
+        fx_conversion_bps=0.0,
+        custody_annual_bps=0.0,
+        typical_hold_days=0.0,
+        stated_gaps=_FX_STATED_GAPS,
+    )
+
+
 def build_default_registry() -> CostRegistry:
     """The production registry.
 
@@ -606,12 +681,15 @@ def build_default_registry() -> CostRegistry:
     2026-05-31 .. 2026-07-31) and v2 (80bps, 2026-07-31 onward). The fee
     genuinely changed; both are true of their own period, so a dated lookup
     resolves to whichever actually applied. Plus ISUS/ibkr's interim
-    unmeasured schedule (2026-07-31, S023 build).
+    unmeasured schedule (2026-07-31, S023 build) and the three fx-cross
+    interim schedules (2026-09-11, addendum 266).
     """
     reg = CostRegistry()
     reg.register(kraken_btc_usd_spot_taker())
     reg.register(kraken_btc_usd_spot_taker_v2())
     reg.register(isus_ibkr_interim())
+    for inst, spread in FX_CROSS_SPREADS:
+        reg.register(fx_cross_ibkr_interim(inst, spread))
     return reg
 
 

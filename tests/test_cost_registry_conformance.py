@@ -460,18 +460,27 @@ def test_t6_production_registry_has_kraken_and_isus_schedules():
     what makes that day visible. Kraken's is measured (real fills); ISUS's
     is explicitly interim and unmeasured (execution/cost_registry.py's own
     isus_ibkr_interim() docstring) — this test only asserts both exist, not
-    that either figure is correct."""
+    that either figure is correct.
+
+    Re-pointed again 2026-09-11 (addendum 266): three fx-cross interim
+    schedules registered so the admitted forex strategies can enter T1
+    paper — same interim/unmeasured character as ISUS's, pinned in their
+    own file (test_cost_registry_fx_conformance.py)."""
     schedules = build_default_registry().schedules
     # Three, not two, as of 2026-08-05: Kraken BTC-USD carries two dated,
     # non-overlapping schedules because its taker fee genuinely changed
     # (v1 40bps to 2026-07-31, v2 80bps after). Both are true of their own
     # period — see cost_registry.py and STRATEGY_HISTORY.md §29.
-    assert len(schedules) == 3
+    # Six as of 2026-09-11: the three fx-cross interims joined.
+    assert len(schedules) == 6
     versioned = {(s.schedule_id, s.version) for s in schedules}
     assert versioned == {
         ("KRAKEN_BTC_USD_SPOT_TAKER", "1"),
         ("KRAKEN_BTC_USD_SPOT_TAKER", "2"),
         ("ISUS_IBKR_INTERIM_UNMEASURED", "1"),
+        ("FX_CHFSGD_IBKR_INTERIM_UNMEASURED", "1"),
+        ("FX_CHFZAR_IBKR_INTERIM_UNMEASURED", "1"),
+        ("FX_MXNZAR_IBKR_INTERIM_UNMEASURED", "1"),
     }
 
 

@@ -1,5 +1,5 @@
 {
-  "as_of": "2026-09-11",
+  "as_of": "2026-09-03",
   "status": {
     "BH-ISUS-001": {
       "state": "REFUSED",
@@ -15,9 +15,9 @@
         "strategy_id": "S-BG-0238",
         "viable": false
       },
-      "n_fills": 0,
+      "n_fills": 1,
       "state": "HOLDING_AT_T1",
-      "why": "holding at T1: b_trade_count_in_range, c_shortfall_mean_inside_dial, d_ci_gate; n=0 below the 30 floor (T-R3)"
+      "why": "holding at T1: d_ci_gate; n=1 below the 30 floor (T-R3)"
     },
     "S-BG-0239": {
       "budget": {
@@ -32,6 +32,36 @@
       "n_fills": 1,
       "state": "HOLDING_AT_T1",
       "why": "holding at T1: d_ci_gate; n=1 below the 30 floor (T-R3)"
+    },
+    "S-BG-7669": {
+      "state": "REFUSED",
+      "why": "no cost dial for class 'fx'"
+    },
+    "S-BG-7685": {
+      "state": "REFUSED",
+      "why": "no cost dial for class 'fx'"
+    },
+    "S-BG-7900": {
+      "state": "REFUSED",
+      "why": "no cost dial for class 'fx'"
+    },
+    "S-BG-7903": {
+      "state": "REFUSED",
+      "why": "no cost dial for class 'fx'"
+    },
+    "S-BG-8878": {
+      "budget": {
+        "basis": "NOT VIABLE: cost floor GBP5,445 (flat fee vs 5.51bps model at ibkr) exceeds the ceiling GBP1,000 (min of capital and 1% ADV); capacity unmeasured (no dollar volume) \u2014 ceiling falls back to capital alone",
+        "ceiling_gbp": 1000.0,
+        "floor_gbp": 5444.65,
+        "recommended_gbp": null,
+        "sizing_fraction": null,
+        "strategy_id": "S-BG-8878",
+        "viable": false
+      },
+      "n_fills": 0,
+      "state": "HOLDING_AT_T1",
+      "why": "holding at T1: b_trade_count_in_range, c_shortfall_mean_inside_dial, d_ci_gate; n=0 below the 30 floor (T-R3)"
     }
   }
 }

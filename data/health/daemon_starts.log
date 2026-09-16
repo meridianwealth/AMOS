@@ -1,3 +1,6 @@
 2026-09-07T12:26:02 loop_fabric: already running - skipped
 2026-09-07T12:26:03 loop_background: already running - skipped
 2026-09-07T12:26:03 loop_tester: already running - skipped
+2026-09-16T10:18:57 loop_fabric: STARTED headless, log data\prospecting\fabric_run.log
+2026-09-16T10:18:58 loop_background: STARTED headless, log data\loop_state\bg_run.log
+2026-09-16T10:18:58 loop_tester: STARTED headless, log data\tester\loop_run.log

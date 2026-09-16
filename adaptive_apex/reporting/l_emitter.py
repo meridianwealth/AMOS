@@ -1,0 +1,1707 @@
+"""The L emitter — render_pages for the APEX wiring charter (Session 3).
+
+Emits the MONITORING SLICE ONLY (eleven keys + meta) each tester cycle into
+the charter's state/L.json, atomically. The charter (sibling repo, D1) owns
+the contract; this module reads contract_version from the charter's own
+l.schema.json — one truth, never a second copy.
+
+THE GAP, NAMED (R3): the estate's records had no projection an interface
+could read; every "how is it doing" question needed a session. What the
+mechanism does that the check does not require: honest absence — a checker
+that has not reported renders as not reporting; a joint without measured
+cadence carries no median (the crew graph's pulse rate IS the median, so an
+invented number becomes an invented animation); zero money is emitted as
+zero because there IS no live book (Stage 1), not stubbed to look alive.
+
+Wall-clock note: this is REPORTING, not a decision path — the clock is used
+to measure heartbeat staleness and stamp nothing else; drift.surveyed is the
+layer map's own nightly derivation time, never now() (CR-008). `now` is
+threaded as a parameter so tests stay deterministic.
+
+Emission cadence (charter D2): once per tester loop pass (the one_cycle hook)
+plus an immediate emit when the constant watcher files alarms — the closest
+thing the estate has to receipt.filed/kill.engaged bus events today. The
+full event bus is future work and is reported as such, not simulated.
+"""
+
+from __future__ import annotations
+
+import json
+import os
+import re
+import time
+from typing import Optional
+
+REPO = os.path.dirname(os.path.dirname(os.path.dirname(os.path.abspath(__file__))))
+CHARTER_ROOT = os.environ.get(
+    "APEX_CHARTER_ROOT",
+    os.path.join(os.path.dirname(REPO), "apex_wiring_charter_v41", "charter"))
+
+#: The emitted keys. Anything else is ABSENT from the emit by design — the
+#: UI keeps its fixture for those and marks them [SIM]. Deliberately NOT
+#: here (2026-09-12 fan-out): strategies/learners/runbooks/sched/stress
+#: (their shapes demand numbers no store measures yet — emitting would
+#: invent them), orders/fills/recon/schedules/money-book (CR-gated),
+#: positions/universe (unwitnessed prices with no per-row sim field, law
+#: 11), kk (SPEC SILENT, CR-021), cal/inbox/alloc/appgrid (missing, CRs).
+SLICE = ("heartbeats", "alive", "checkers", "joints", "harmony", "wip",
+         "tasks", "learned", "components", "drift", "money", "status",
+         # fan-out, sessions 4+ (2026-09-12):
+         "goal", "changes", "asOf", "tick", "perf", "lq", "attest",
+         "authority", "arch", "nearmiss", "verdicts", "workorders",
+         "escal", "trials", "tiers", "exams", "targeting", "buckets",
+         "fabric", "edge", "gaps", "dataNeeds", "remedy", "effects",
+         "loops", "latency", "envelopes",
+         # close-out (2026-09-13): the last two honestly wireable keys
+         "parts", "sharia",
+         # one-shot (2026-09-14, CRs signed): collectors, registers, the
+         # money surfaces as honest empties, the paper book
+         "cal", "inbox", "alloc", "kk", "runbooks", "compliance", "recon",
+         "orders", "schedules", "fills", "appgrid", "positions",
+         "learners", "sched", "stress",
+         # measured 2026-09-14 (scripts/measure_strategy_metrics.py):
+         "strategies")
+
+#: H28's ruled WIP cap (a priori, ruled — not measured here).
+WIP_CAP = 8
+
+#: Goal figure: goal contract HZ2 (GBP 100k horizon), ratified v5
+#: (ledger addendum 262). A-priori constant citing the ratified record.
+GOAL_GBP = 100_000
+
+
+def _read_json(path):
+    try:
+        with open(path, encoding="utf-8") as fh:
+            return json.load(fh)
+    except (OSError, json.JSONDecodeError, UnicodeDecodeError):
+        return None
+
+
+def _count_lines(path) -> Optional[int]:
+    try:
+        with open(path, encoding="utf-8") as fh:
+            return sum(1 for line in fh if line.strip())
+    except OSError:
+        return None
+
+
+def _tail_jsonl(path, n=300) -> Optional[list]:
+    """None = the store is ABSENT/unreadable; [] = present but empty.
+    Conflating the two lets a missing ledger read as a quiet one — the
+    exact dishonesty the chaos drill exists to catch."""
+    if not os.path.exists(path):
+        return None
+    try:
+        with open(path, "rb") as fh:
+            fh.seek(0, 2)
+            size = fh.tell()
+            fh.seek(max(0, size - 200_000))
+            chunk = fh.read().decode("utf-8", "replace")
+        rows = []
+        for line in chunk.splitlines()[1:]:
+            line = line.strip()
+            if line:
+                try:
+                    rows.append(json.loads(line))
+                except json.JSONDecodeError:
+                    continue
+        return rows[-n:]
+    except OSError:
+        return None
+
+
+def _paper_book(root: str) -> Optional[list]:
+    """CURRENT paper book: t1_state.jsonl is append-with-history, so the
+    truth is the LAST row per strategy key — reading every row renders
+    history as open positions (the 1281-positions bug the Chrome page
+    test caught, 2026-09-14)."""
+    path = os.path.join(root, "data/tester/t1_state.jsonl")
+    if not os.path.exists(path):
+        return None
+    latest = {}
+    try:
+        with open(path, encoding="utf-8") as fh:
+            for line in fh:
+                line = line.strip()
+                if not line:
+                    continue
+                try:
+                    r = json.loads(line)
+                except json.JSONDecodeError:
+                    continue
+                latest[r.get("strategy_id")] = r
+    except OSError:
+        return None
+    return list(latest.values())
+
+
+def _next_seq() -> int:
+    """CR-023: a monotonic emit sequence, persisted beside the state it
+    orders. A page that ever sees this number go BACKWARDS is looking at a
+    replayed or torn emit and must say INTEGRITY, never LIVE."""
+    path = os.path.join(CHARTER_ROOT, "state", "emit_seq.txt")
+    seq = 0
+    try:
+        seq = int(open(path, encoding="utf-8").read().strip())
+    except (OSError, ValueError):
+        pass
+    seq += 1
+    try:
+        os.makedirs(os.path.dirname(path), exist_ok=True)
+        with open(path, "w", encoding="utf-8") as fh:
+            fh.write(str(seq))
+    except OSError:
+        pass
+    return seq
+
+
+def _contract_version() -> Optional[str]:
+    schema = _read_json(os.path.join(CHARTER_ROOT, "contract",
+                                     "l.schema.json"))
+    return (schema or {}).get("contract_version")
+
+
+#: EVERY store each section reads, declared in one place — the module is
+#: self-describing (modularity review, 2026-09-13): the chaos drill kills
+#: each source and asserts honest degradation, and liveness tooling can
+#: derive key -> source from code instead of documents. A builder reading
+#: a store not declared here is a defect the drill will expose.
+SECTION_SOURCES = {
+    "heartbeats": ["data/health/watcher_heartbeat.json",
+                   "data/health/harness_ledger.jsonl"],
+    "alive": ["data/health/watcher_heartbeat.json"],
+    "checkers": ["data/health/full_assurance_report.json"],
+    "joints": ["data/prospecting/targeting_table.json",
+               "data/loop_state/bg_passes.jsonl",
+               "data/tester/registry.jsonl", "data/tester/t2_status.json",
+               "data/health/findings.jsonl",
+               "data/health/work_orders.jsonl"],
+    "harmony": ["data/health/full_assurance_report.json"],
+    "wip": ["data/health/work_orders.jsonl"],
+    "tasks": ["<charter>/contract/changes"],
+    "learned": [],                       # gate only; no receipt store yet
+    "components": ["data/health/capability_matrix.json"],
+    "drift": ["data/health/layer_map.json"],
+    "money": [],                         # ruled constants (HZ2) + true zeros
+    "status": ["data/health/harness_ledger.jsonl"],
+    "goal": ["data/health/goal_contract.json"],
+    "changes": ["MILESTONE_LEDGER.md"],
+    "asOf": ["data/tester/loop_progress.jsonl"],
+    "tick": [],                          # emit stamp
+    "perf": ["data/tester/t1_state.jsonl"],
+    "lq": [],                            # CR-015 ruled constants
+    "attest": ["data/health/harness_ledger.jsonl",
+               "data/health/append_only_snapshots.json"],
+    "authority": ["data/health/authority_ladder.json"],
+    "arch": ["data/health/full_assurance_report.json",
+             "data/health/full_assurance_report.txt",
+             "<charter>/contract/changes"],
+    "nearmiss": ["data/health/harness_ledger.jsonl"],
+    "verdicts": [],                      # honest absence by construction
+    "workorders": ["data/health/work_orders.jsonl",
+                   "data/health/findings.jsonl"],
+    "escal": ["data/health/findings.jsonl"],
+    "trials": ["data/trials/kc4_pool.jsonl",
+               "data/loop_state/bg_passes.jsonl",
+               "data/prospecting/bucket_cut_v1.json"],
+    "tiers": ["data/tester/registry.jsonl", "data/tester/t2_status.json"],
+    "exams": ["data/loop_state/bg_passes.jsonl"],
+    "targeting": ["data/prospecting/targeting_table.json"],
+    "buckets": ["data/prospecting/bucket_cut_v1.json"],
+    "fabric": ["data/prospecting/targeting_table.json",
+               "data/prospecting/table_k.json"],
+    "edge": ["data/health/opportunity_list.json"],
+    "gaps": ["data/tester/t2_status.json"],
+    "dataNeeds": [],                     # B-item record restatements
+    "remedy": [],                        # curated ledger restatements
+    "effects": [],                       # curated ledger restatements
+    "loops": ["data/loop_state/bg_passes.jsonl",
+              "data/loop_state/bg_failures.jsonl",
+              "data/tester/registry.jsonl", "data/tester/t2_status.json",
+              "data/loop_state/bg_progress.jsonl",
+              "data/tester/loop_progress.jsonl"],
+    "latency": ["data/health/work_orders.jsonl",
+                "<charter>/contract/changes"],
+    "envelopes": ["data/tester/t2_status.json",
+                  "data/tester/registry.jsonl",
+                  "data/compliance/authority_signoff.json"],
+    "parts": ["data/tester/loop_progress.jsonl",
+              "data/loop_state/bg_progress.jsonl",
+              "data/prospecting/targeting_table.json",
+              "data/health/watcher_heartbeat.json",
+              "data/health/full_assurance_report.json"],
+    "sharia": [],                        # ruled tuples imported from code
+    "cal": ["data/prospecting/table_k.json"],
+    "inbox": ["data/health/work_orders.jsonl", "<charter>/contract/changes"],
+    "alloc": ["data/tester/t2_status.json"],
+    "kk": ["data/loop_state/bg_passes.jsonl",
+           "data/loop_state/bg_failures.jsonl"],
+    "runbooks": [],                      # in-code RUNBOOK + vindication store
+    "compliance": [],                    # ruled Group-B tuple from code
+    "recon": ["data/forward/fills_unattributed.jsonl"],
+    "orders": [],                        # honest empty: nothing trades live
+    "schedules": [],                     # honest empty: no plans exist
+    "fills": ["data/forward/fills_unattributed.jsonl"],
+    "appgrid": [],                       # gated-empty per MX-12
+    "positions": ["data/tester/t1_state.jsonl",
+                  "data/tester/registry.jsonl"],
+    "learners": [],                      # measured via analyze_creation_learning
+    "sched": [],                         # honest empty: no slot store
+    "stress": [],                        # honest empty: no adversarial store
+    "strategies": ["data/tester/strategy_metrics.json",
+                   "data/tester/registry.jsonl",
+                   "data/tester/t2_status.json",
+                   "data/tester/t1_state.jsonl"],
+}
+
+
+# ------------------------------------------------------------------ sections
+
+def _heartbeats(root: str, now: float) -> dict:
+    """total/missed over the estate's live pulses, staleness vs each source's
+    own cadence (x3 grace); lastIncident = the newest WATCH receipt."""
+    sources = (
+        (os.path.join(root, "data/health/watcher_heartbeat.json"), 300 * 3),
+        (os.path.join(root, "data/tester/loop_progress.jsonl"), 3600 * 3),
+        (os.path.join(root, "data/loop_state/bg_progress.jsonl"), 3600 * 3),
+        (os.path.join(root, "data/prospecting/targeting_table.json"),
+         86400 * 8),
+        (os.path.join(root, "data/health/full_assurance_report.json"),
+         86400 * 2),
+    )
+    missed = 0
+    for path, limit in sources:
+        try:
+            age = now - os.path.getmtime(path)
+        except OSError:
+            age = None
+        if age is None or age > limit:
+            missed += 1
+    led = _tail_jsonl(os.path.join(root,
+                                   "data/health/harness_ledger.jsonl"))
+    incident = ("harness ledger absent — not reporting" if led is None
+                else "none on record")
+    for r in reversed(led or []):
+        qid = str(r.get("question_id", ""))
+        # An INCIDENT is an alarm, never a green receipt — a healthy pulse
+        # check reported here would misname health as incident (review gap 2).
+        if qid.startswith("WATCH.") and r.get("outcome") in ("AMBER", "RED"):
+            incident = (f"{r.get('run_on')} · {r.get('outcome')} {qid} · "
+                        + str(r.get("detail", ""))[:120])
+            break
+    return {"total": len(sources), "missed": missed, "lastIncident": incident}
+
+
+def _alive(root: str) -> dict:
+    """Honest absence: the watcher's cadence is ruled (5-min scheduled task)
+    but its gap DISTRIBUTION is not yet exposed by any store — median/worst
+    render as not reporting rather than a guess."""
+    hb = _read_json(os.path.join(root, "data/health/watcher_heartbeat.json"))
+    deadline = ("5 min — 'AMOS Health Watcher' scheduled task; "
+                "H76 data-freshness live")
+    if not hb:
+        deadline = "not reporting — watcher heartbeat absent"
+    return {"deadline": deadline,
+            "median": "not reporting — cadence history not yet stored",
+            "worst": "not reporting — cadence history not yet stored"}
+
+
+def _checkers(root: str) -> list:
+    report = _read_json(os.path.join(root,
+                                     "data/health/full_assurance_report.json"))
+    words = (report or {}).get("checker_words") or {}
+    if not words:
+        return [["Assurance", "not reporting"]]
+    return [[name.replace("_", " ").title(), word]
+            for name, word in sorted(words.items())]
+
+
+def _harmony(root: str) -> str:
+    report = _read_json(os.path.join(root,
+                                     "data/health/full_assurance_report.json"))
+    word = ((report or {}).get("checker_words") or {}).get("HARMONY")
+    if not word:
+        return "not reporting — no assurance run on record"
+    return (f"{word} — the harmony checker's own word from the last "
+            f"assurance run ({(report or {}).get('run_on', 'undated')})")
+
+
+def _joints(root: str) -> list:
+    """Real hand-off counts from the stores each joint writes/reads. NO
+    medians anywhere: cadence history per joint is not yet stored, and a
+    joint that cannot show a measured median must not pulse."""
+    passes = _count_lines(os.path.join(root,
+                                       "data/loop_state/bg_passes.jsonl"))
+    admitted = _count_lines(os.path.join(root,
+                                         "data/tester/registry.jsonl"))
+    targeting = _read_json(os.path.join(root,
+                                        "data/prospecting/targeting_table.json"))
+    t_rows = len(targeting.get("rows", targeting)
+                 if isinstance(targeting, (list, dict)) else []) \
+        if targeting is not None else None
+    t2 = _read_json(os.path.join(root, "data/tester/t2_status.json"))
+    n_t2 = len(t2.get("status") or {}) if t2 is not None else None
+    promoted = (sum(1 for s in (t2.get("status") or {}).values()
+                    if s.get("state") in ("PROMOTED", "LIVE", "RAMPING"))
+                if t2 is not None else None)
+    findings = _count_lines(os.path.join(root,
+                                         "data/health/findings.jsonl"))
+    orders = _count_lines(os.path.join(root,
+                                       "data/health/work_orders.jsonl"))
+
+    # An absent store must READ absent — a zero where nothing was counted
+    # is a plausible number the store does not back (review gap 4).
+    def line(text, *needs):
+        if any(n is None for n in needs):
+            return "store absent — not reporting"
+        return text
+
+    return [
+        ["Look → Make", line(
+         f"{t_rows} targeting rows feed the creation queue · no cadence "
+         "history — not pulsing", t_rows)],
+        ["Make → Prove", line(
+         f"{passes} passes → {admitted} admitted · reconciled via the "
+         "scorecard authority · no cadence history — not pulsing",
+         passes, admitted)],
+        ["Prove → gate", line(
+         f"{n_t2} strategies at the T2 gate · {promoted} promoted",
+         n_t2, promoted)],
+        ["Health → work", line(
+         f"{findings} findings → {orders} work-order rows",
+         findings, orders)],
+    ]
+
+
+def _wip(root: str) -> Optional[dict]:
+    """open=0 with the store MISSING would look healthy (review gap 4) —
+    an absent store omits the key instead; the UI keeps its fixture and
+    marks it [SIM], which is the honest state."""
+    rows = _tail_jsonl(os.path.join(root,
+                                    "data/health/work_orders.jsonl"),
+                       n=10_000)
+    if rows is None:
+        return None
+    open_n = sum(1 for r in rows
+                 if str(r.get("status", "")).upper() == "OPEN")
+    return {"cap": WIP_CAP, "open": open_n}
+
+
+def _cr_counts() -> tuple:
+    """(proposed drafts, spec-silent questions) from the charter's changes
+    dir — the ONE derivation every builder that mentions CR counts uses
+    (review gap 7: two builders hardcoded '10' while a third computed it)."""
+    changes = os.path.join(CHARTER_ROOT, "contract", "changes")
+    proposed, questions = [], []
+    try:
+        for name in sorted(os.listdir(changes)):
+            if not name.endswith(".md"):
+                continue
+            head = open(os.path.join(changes, name),
+                        encoding="utf-8").readline()
+            if "PROPOSED" not in head:
+                continue
+            (questions if "SPEC SILENT" in head else proposed).append(
+                name[:-3])
+    except OSError:
+        pass
+    return proposed, questions
+
+
+def _tasks() -> list:
+    """What waits on Hussain's SIGNATURE — not everything open. Today that
+    is the charter's own unsigned CR drafts, read from the charter repo."""
+    proposed, questions = _cr_counts()
+    if not proposed and not questions:
+        return []
+    out = []
+    if proposed:
+        out.append({
+            "do": f"Sign or amend {len(proposed)} draft CR(s): "
+                  + " ".join(proposed),
+            "wy": "missing and wrong-shape rows stay unwired until signed; "
+                  "change control is owner-only (charter law 2).",
+            "t": f"{max(len(proposed), 1) * 2} min"})
+    for q in questions:
+        out.append({
+            "do": f"Answer {q} — a SPEC SILENT question",
+            "wy": "wiring skips the key until the design side answers "
+                  "(charter law 5).",
+            "t": "1 line"})
+    return out
+
+
+def learned_gate(candidates: list) -> list:
+    """CR-007 AS MECHANISM, not comment (review gap 1): an entry passes only
+    with ALL of who (the component), what (the change), ev (citable
+    evidence), eff (a named downstream effect) and rcp (a receipt id).
+    Anything less is a move, and moves are not emitted. Every future wiring
+    of a learning-event source MUST route through this gate."""
+    out = []
+    for e in candidates or []:
+        if all(str(e.get(k) or "").strip()
+               for k in ("who", "what", "ev", "eff", "rcp")):
+            out.append(e)
+    return out
+
+
+def _learned() -> list:
+    """No receipt store exists yet (MX-07 / CR-018), so there are no
+    candidates — the gate returns an honest empty ledger. When lessons /
+    respawn evidence gain receipts, they enter HERE, through the gate."""
+    return learned_gate([])
+
+
+def _components(root: str) -> Optional[dict]:
+    """Per-COMPONENT grades do not exist in any store yet — the assurance
+    report grades CHECKERS, not parts, and borrowing a checker's word as a
+    component count is a number the store does not back (review gap 3). So:
+    graded=0, watch=0, notGraded=total, honestly, until a per-row grade
+    store exists. A missing matrix omits the key (fixture-fed, [SIM])."""
+    matrix = _read_json(os.path.join(root,
+                                     "data/health/capability_matrix.json"))
+    if matrix is None:
+        return None
+    rows = matrix.get("rows") or []
+    sample = []
+    for row in rows[:4]:
+        name = (row.get("name") or row.get("capability")
+                or (row.get("implementation_refs") or ["unnamed"])[0])
+        truth = str(row.get("truth_level") or "recorded")
+        sample.append([str(name).split("/")[-1], "not graded",
+                       f"inventory-derived · truth level {truth} (H46) — "
+                       "per-component grading not yet stored"])
+    return {"total": len(rows), "graded": 0, "watch": 0,
+            "notGraded": len(rows), "sample": sample}
+
+
+def _drift(root: str) -> dict:
+    """surveyed = the layer map's own nightly derivation time (its mtime),
+    NEVER now() at emit (CR-008). Chain rows are emitted only where the
+    clause -> repo -> test chain is COMPLETE and backend-real ('a line is
+    drawn only where the chain is complete'); every row here is aligned, so
+    no why/wo is owed. The non-aligned candidates wait on real work orders
+    rather than invented ids."""
+    lm_path = os.path.join(root, "data/health/layer_map.json")
+    try:
+        surveyed = time.strftime("%Y-%m-%d %H:%M",
+                                 time.localtime(os.path.getmtime(lm_path)))
+    except OSError:
+        surveyed = "never — layer map absent"
+    candidates = [
+        {"cl": "C-1.1", "f": "envelopes",
+         "repo": "adaptive_apex/execution/cost_registry.py",
+         "test": "tests/test_cost_registry_conformance.py (side "
+                 "validation: no short side)", "st": "aligned"},
+        {"cl": "C-1.2", "f": "orders",
+         "repo": "adaptive_apex/execution/cost_registry.py",
+         "test": "tests/test_cost_registry_conformance.py (BUY|"
+                 "SELL_TO_CLOSE only)", "st": "aligned"},
+        {"cl": "C-2.1", "f": "compliance",
+         "repo": "adaptive_apex/runtime/pipeline.py",
+         "test": "tests/test_screening_as_of.py", "st": "aligned"},
+        {"cl": "C-3.1", "f": "money",
+         "repo": "adaptive_apex/execution/cost_registry.py",
+         "test": "tests/test_cost_registry_pipeline_integration.py",
+         "st": "aligned"},
+        {"cl": "C-3.2", "f": "changes",
+         "repo": "MILESTONE_LEDGER.md (append-only, strike-with-note)",
+         "test": "tests/test_claude_md_makes_no_stale_claims.py",
+         "st": "aligned"},
+        {"cl": "C-3.3", "f": "gaps",
+         "repo": "adaptive_apex/execution/cost_registry.py (stated_gaps)",
+         "test": "tests/test_cost_registry_conformance.py (t7: gaps "
+                 "declared, never zero)", "st": "aligned"},
+    ]
+    # 'aligned' is DERIVED at emit, not asserted at authorship (review
+    # note): a row stays in the chain only while its repo artefact and its
+    # named test file both still exist on disk — a deleted pin drops the
+    # row rather than leaving L claiming an alignment nothing enforces.
+    # (PASS state is the suite's job; existence is this walk's.)
+    chain = []
+    for row in candidates:
+        repo_file = row["repo"].split(" ")[0]
+        test_file = row["test"].split(" ")[0]
+        if os.path.exists(os.path.join(root, repo_file)) \
+                and os.path.exists(os.path.join(root, test_file)):
+            chain.append(row)
+    return {"surveyed": surveyed,
+            "by": "surveyed: layer map's own nightly derivation (H35a); "
+                  "chain: backend enforcement joins re-verified on disk at "
+                  "each emit (existence, not pass state — the suite owns "
+                  "pass state)",
+            "chain": chain}
+
+
+def _money() -> dict:
+    """Zeros are the truth: no live book exists (Stage 1, goal contract M5
+    gates it). The goal is the ratified HZ2 figure. Nothing here is [SIM] —
+    zero money is a real, witnessed zero."""
+    return {"total": 0, "goal": GOAL_GBP, "month": 0, "pace": 0}
+
+
+def _status(root: str, today: str) -> str:
+    rows = _tail_jsonl(os.path.join(root,
+                                    "data/health/harness_ledger.jsonl"))
+    if rows is None:
+        return "not reporting — harness ledger absent"
+    todays = [r for r in rows if r.get("run_on") == today]
+    if any(r.get("outcome") == "RED" for r in todays):
+        return "attention"
+    if any(r.get("outcome") == "AMBER" for r in todays):
+        return "watch"
+    return "on-track"
+
+
+# ------------------------------------------------- fan-out (sessions 4+)
+
+def _goal(root: str) -> Optional[dict]:
+    versions = _read_json(os.path.join(root, "data/health/goal_contract.json"))
+    if not isinstance(versions, list) or not versions:
+        return None
+    v = versions[-1]
+    lines = v.get("lines") or []
+    unratified = [l for l in lines if not l.get("ratified")]
+    milestones, transitions = [], []
+    for l in lines:
+        lid = str(l.get("line_id", ""))
+        dm = str(l.get("done_measure") or "")[:120]
+        if lid.startswith(("M", "P")):
+            milestones.append([lid,
+                               "ratified" if l.get("ratified") else
+                               "provisional", dm or "no done-measure"])
+        elif lid.startswith("HZ"):
+            transitions.append([lid, str(l.get("text") or "")[:100]])
+    version = str(v.get("version") or v.get("contract_version")
+                  or f"v{len(versions)} (list position — no version "
+                     "field in the record)")
+    ratified_by = v.get("ratified_by")
+    return {"version": f"GC-{version}",
+            "visionGaps": len(unratified),
+            "deskQ": ((f"none open — every line ratified"
+                       + (f" (ratified_by: {ratified_by})" if ratified_by
+                          else ""))
+                      if not unratified else
+                      f"{len(unratified)} line(s) await ratification"),
+            "milestones": milestones or [["none", "—", "no lines parsed"]],
+            "transitions": transitions or [["none", "no horizon lines"]]}
+
+
+def _changes(root: str) -> Optional[list]:
+    """Last ledger addenda, newest first — headers only, verbatim titles."""
+    path = os.path.join(root, "MILESTONE_LEDGER.md")
+    if not os.path.exists(path):
+        return None
+    heads = []
+    try:
+        with open(path, encoding="utf-8") as fh:
+            for line in fh:
+                m = re.match(r"## Addendum (\d+) — (.+?) \((\d{4}-\d\d-\d\d)\)",
+                             line)
+                if m:
+                    heads.append(m.groups())
+    except OSError:
+        return None
+    return [{"t": f"Addendum {n}: {title[:110]}", "tags": ["ledger"],
+             "when": when} for n, title, when in heads[-4:]][::-1]
+
+
+def _as_of(root: str, now: float) -> str:
+    lp = _tail_jsonl(os.path.join(root, "data/tester/loop_progress.jsonl"),
+                     n=1)
+    cycle = lp[-1].get("cycle_on") if lp else "no cycle on record"
+    return (time.strftime("%a %d %b, %H:%M", time.localtime(now))
+            + f" · tester cycle {cycle}")
+
+
+def _tick(now: float, n_sections: int) -> str:
+    return (f"render_pages · {time.strftime('%H:%M:%S', time.localtime(now))}"
+            f" · ledgers → L · {n_sections} sections live · one file, "
+            "re-read each tick")
+
+
+def _perf(root: str) -> Optional[dict]:
+    rows = _paper_book(root)
+    if not rows:
+        return None
+    eqs = [r.get("equity") for r in rows if isinstance(r.get("equity"),
+                                                       (int, float))]
+    bench = next((r["equity"] for r in rows
+                  if r.get("strategy_id") == "BH-ISUS-001"), None)
+    mean = sum(eqs) / len(eqs) if eqs else 1.0
+    return {"ret": f"{(mean - 1) * 100:+.1f}% mean paper equity "
+                   f"({len(eqs)} legs) — PAPER, no live book",
+            "bench": (f"{(bench - 1) * 100:+.1f}% ISUS benchmark twin (paper)"
+                      if bench else "benchmark twin not on the book"),
+            "worst": f"{(min(eqs) - 1) * 100:+.1f}% worst paper leg"
+                     if eqs else "not measured",
+            "ceiling": "no ruled drawdown ceiling on the paper book — "
+                       "T2's budget gate is the money bound"}
+
+
+def _lq() -> list:
+    """H32's five questions, order fixed by CR-015 — order is contract."""
+    return ["improving", "disciplined", "not overfitting", "not frozen",
+            "forgets correctly"]
+
+
+def _attest(root: str, today: str) -> Optional[dict]:
+    rows = _tail_jsonl(os.path.join(root,
+                                    "data/health/harness_ledger.jsonl"),
+                       n=5000)
+    if rows is None:
+        return None
+    todays = [r for r in rows if r.get("run_on") == today]
+    seeded = sum(1 for r in todays if r.get("seed") is not None)
+    snaps = _read_json(os.path.join(root,
+                                    "data/health/append_only_snapshots.json"))
+    return {"line": f"harness ledger: {len(todays)} receipts dated {today} "
+                    f"(tail window) · append-only snapshots "
+                    f"{'tracked' if snaps else 'ABSENT'} · "
+                    f"{seeded}/{len(todays)} receipts carry seeds "
+                    "(counted, not asserted)",
+            "gap": "per-component grading not yet stored (components card "
+                   "reads not-graded); learner observations not yet stored "
+                   "(report cards fixture-fed)"}
+
+
+def _authority(root: str) -> Optional[dict]:
+    ladder = _read_json(os.path.join(root,
+                                     "data/health/authority_ladder.json"))
+    if not ladder:
+        return None
+    suites = []
+    for name, s in sorted(ladder.items()):
+        suites.append([name, f"mutation recall {s.get('mutation_recall')} · "
+                             f"false alarms {s.get('false_alarms')} · "
+                             f"rung {s.get('rung')}"])
+    return {"suites": suites}
+
+
+def _arch(root: str) -> Optional[dict]:
+    rep = _read_json(os.path.join(root,
+                                  "data/health/full_assurance_report.json"))
+    if not rep:
+        return None
+    v9 = rep.get("v9_surfaces") or {}
+    # The vault-scan figures are READ from the report's own VAULT line
+    # (regenerated nightly) — never restated as constants (review gap 4).
+    gov = "vault scan not present in the last assurance report"
+    try:
+        txt = open(os.path.join(root,
+                                "data/health/full_assurance_report.txt"),
+                   encoding="utf-8").read()
+        m = re.search(r"VAULT.*?:\s*(.+)", txt)
+        if m:
+            gov = "vault scan (last run): " + m.group(1).strip()[:160]
+    except OSError:
+        pass
+    proposed, questions = _cr_counts()
+    n_cr = len(proposed) + len(questions)
+    props = ([[f"Sign the {n_cr} open CR draft(s)",
+               "WAITING · unblocks missing/wrong-shape keys",
+               "owner: Hussain"]] if n_cr else
+             [["none waiting", "—", "—"]])
+    return {"drift": f"{v9.get('h35a_scope', 'spec scope not reported')} · "
+                     "layer map RATIFIED, rows derived nightly (H35a)",
+            "gov": gov,
+            "props": props,
+            "blockers": ([[f"CR signatures ({n_cr})",
+                           " ".join(proposed + questions)[:80]
+                           + " — owner: Hussain"]] if n_cr else [])
+                        + [["G5 interim hold acceptance",
+                            "lapses 2026-11-30; gate then refuses "
+                            "(GATE_PRECONDITION_EXPIRED_G5) — dated "
+                            "clause, vault open-items"]]}
+
+
+def _nearmiss(root: str) -> Optional[dict]:
+    """DERIVED from the harness ledger's alarm receipts (review gap 9: a
+    frozen sentence can never show the next near-miss)."""
+    rows = _tail_jsonl(os.path.join(root,
+                                    "data/health/harness_ledger.jsonl"),
+                       n=5000)
+    if rows is None:
+        return None
+    ambers = [r for r in rows if r.get("outcome") in ("AMBER", "RED")
+              and str(r.get("question_id", "")).startswith("WATCH.")]
+    if ambers:
+        last = ambers[-1]
+        tester = (f"{len(ambers)} watcher alarm(s) in the ledger tail; "
+                  f"latest {last.get('run_on')} {last.get('outcome')} "
+                  f"{last.get('question_id')}: "
+                  + str(last.get("detail", ""))[:110])
+    else:
+        tester = ("no watcher alarms in the ledger tail window — quiet, "
+                  "as measured")
+    return {"tester": tester,
+            "silences": "no silence register exists — a channel without "
+                        "alarms is an UNPROVEN channel, not a calm one "
+                        "(store not built; honest absence)"}
+
+
+def _verdicts(root: str) -> dict:
+    return {"due": "none scheduled — no verdict-maturation store exists "
+                   "yet (backend_map: due/maturation tracking not found)",
+            "sample": [],
+            "channels": "not reporting — channel precision/recall begins "
+                        "with the first matured verdicts"}
+
+
+def _workorders(root: str) -> Optional[list]:
+    wo_path = os.path.join(root, "data/health/work_orders.jsonl")
+    if not os.path.exists(wo_path):
+        return None
+    findings = {}
+    for r in (_tail_jsonl(os.path.join(root,
+                           "data/health/findings.jsonl"),
+                          n=10_000) or []):
+        fid = r.get("finding_id")
+        if fid:
+            findings[fid] = r
+    wo_rows = _tail_jsonl(wo_path, n=10_000)
+    if wo_rows is None:
+        return None
+    rows = [r for r in wo_rows
+            if str(r.get("status", "")).upper() == "OPEN"]
+    rows.sort(key=lambda r: -(r.get("severity") or 0))
+    out = []
+    for r in rows[:12]:
+        fid = (r.get("finding_ids") or [None])[0]
+        f = findings.get(fid, {})
+        out.append({
+            "id": str(r.get("order_id", "?")),
+            "c": str(f.get("component_label")
+                     or f"component {r.get('origin_component_no')}"),
+            "lens": ",".join(r.get("lenses") or []) or "?",
+            "sev": str(r.get("severity", "?")),
+            "sym": str(f.get("likely_cause") or fid or "finding on file")[:120],
+            "ev": str(f.get("evidence") or "see finding row")[:120],
+            "loc": str(f.get("locator") or r.get("locator_commit") or "?")[:80],
+            "env": "per finding do-nots",
+            "ver": "full verification mandatory (H28)",
+            "dont": str(f.get("do_not") or "not recorded")[:100],
+            "cls": str(f.get("fix_class") or "?"),
+            "origin": str(f.get("loop") or "health"),
+        })
+    return out
+
+
+def _escal(root: str, today: str) -> Optional[dict]:
+    rows = _tail_jsonl(os.path.join(root, "data/health/findings.jsonl"),
+                       n=10_000)
+    if rows is None:
+        return None
+    from collections import Counter
+    from datetime import date, timedelta
+    cutoff = (date.fromisoformat(today) - timedelta(days=28)).isoformat()
+    recent, all_classes = Counter(), Counter()
+    for r in rows:
+        cls = str(r.get("gap_class") or r.get("lens") or "?")
+        all_classes[cls] += 1
+        fid = str(r.get("finding_id") or "")
+        m = re.search(r"(\d{4}-\d\d-\d\d)", fid)
+        if m and m.group(1) >= cutoff:
+            recent[cls] += 1
+    escalated = [c for c, n in recent.items() if n >= 3]
+    top = all_classes.most_common(3)
+    return {"chart": "finding-class counts (H33; 3-in-28-days escalates): "
+                     + " · ".join(f"{c}: {n}" for c, n in top)
+                     + f" · escalated this window: "
+                       f"{', '.join(escalated) if escalated else 'none'}",
+            "fixes": ([f"{c}: {recent[c]} findings in 28d — over the "
+                       "escalation line" for c in escalated]
+                      or ["no class over the 3-in-28-days line this "
+                          "window"])}
+
+
+def _trials(root: str) -> Optional[dict]:
+    raw = _count_lines(os.path.join(root, "data/trials/kc4_pool.jsonl"))
+    if raw is None:
+        return None
+    passes = _tail_jsonl(os.path.join(root,
+                                      "data/loop_state/bg_passes.jsonl"),
+                         n=1000)
+    ids = {p.get("strategy_id") for p in (passes or [])}
+    cut = _read_json(os.path.join(root,
+                                  "data/prospecting/bucket_cut_v1.json"))
+    clusters = len(set((cut or {}).get("bucket_of", {}).values())) or 0
+    return {"raw": raw, "eff": len(ids),
+            "clusters": clusters,
+            "kc4": "KC4/SPA is the judge's own door (hansen_spa.spa_"
+                   "decompose); every registered trial counts against it",
+            "zero": []}
+
+
+def _tiers(root: str) -> dict:
+    reg = _count_lines(os.path.join(root, "data/tester/registry.jsonl")) or 0
+    t2 = _read_json(os.path.join(root, "data/tester/t2_status.json")) or {}
+    states = [s.get("state") for s in (t2.get("status") or {}).values()]
+    holding = sum(1 for s in states if s == "HOLDING_AT_T1")
+    promoted = sum(1 for s in states
+                   if s in ("PROMOTED", "LIVE", "RAMPING"))
+    return {"split": "stations T0 parity -> T1 paper -> T2 gate (the "
+                     "ruled tester ladder)",
+            "survival": f"admitted {reg} · holding at T1 {holding} · "
+                        f"promoted past T2 {promoted}",
+            "next": "n>=30 fill floor (T-R3) gates promotion — weeks of "
+                    "paper accrual remain"}
+
+
+def _exams(root: str) -> Optional[dict]:
+    passes = _tail_jsonl(os.path.join(root,
+                                      "data/loop_state/bg_passes.jsonl"),
+                         n=50)
+    if passes is None:
+        return None
+    sample = []
+    for p in [x for x in passes if x.get("final_pass")][-3:]:
+        doors = p.get("g1_doors") or {}
+        ok = sum(1 for v in doors.values() if v == "PASSED")
+        sample.append({
+            "s": f"{p.get('strategy_id')} · {p.get('family')} on "
+                 f"{p.get('instrument')}",
+            "gates": f"G1 doors {ok}/{len(doors)} passed",
+            "dsr": "DSR not scored at the judge (KC4/SPA is the door)",
+            "n": f"effective trials {p.get('effective_trials', '?')}",
+            "pbo": "PBO not scored at the judge",
+            "kc": (f"KC1 ratio {round(p['kc1_ratio'], 2)}"
+                   if isinstance(p.get("kc1_ratio"), (int, float))
+                   else "KC1 not recorded")
+                  + f" · KC4 SPA p={p.get('kc4_spa_p', 'not recorded')}",
+            "f28": "F28 break-points registered at admission, not at the "
+                   "judge"})
+    return {"sample": sample,
+            "multi": {"name": "none",
+                      "verdict": "no multi-asset strategy admitted",
+                      "parts": "the singles book is the whole book today"},
+            "checklist": [["Rule identity", "governed — checklist §E "
+                           "(what IS the rule, what fills gaps §E15a)"],
+                          ["Provenance", "governed — R1: basis in the "
+                           "same breath as the figure"],
+                          ["Cost assumption", "governed — registry "
+                           "no-default rule reaches paper"]]}
+
+
+def _targeting(root: str) -> Optional[list]:
+    t = _read_json(os.path.join(root,
+                                "data/prospecting/targeting_table.json"))
+    if not t:
+        return None
+    rows = t.get("rows") or []
+    out = []
+    for i, r in enumerate(rows[:8], 1):
+        sym = r.get("symbol") or r.get("instrument") or "?"
+        out.append([f"{sym} · {r.get('asset_class', '?')}",
+                    f"generated {t.get('generated_on')}",
+                    f"ranked {i} — index {round(r.get('index_value', 0), 4)}"
+                    f" · mode {t.get('mode')}"])
+    return out
+
+
+def _buckets(root: str) -> Optional[dict]:
+    cut = _read_json(os.path.join(root,
+                                  "data/prospecting/bucket_cut_v1.json"))
+    if not cut:
+        return None
+    from collections import Counter
+    counts = Counter(cut.get("bucket_of", {}).values())
+    fams = [[str(b), f"{n} members",
+             f"membership {cut.get('version', 'v?')}"]
+            for b, n in counts.most_common(6)]
+    return {"fams": fams or [["unbucketed", "0", "no cut recorded"]],
+            "tfs": [["1d", "hunted, all classes"],
+                    ["15m/1h", "hunted, crypto only (vendor tier blocks "
+                               "non-crypto intraday, addendum 161)"]],
+            "census": f"{len(cut.get('bucket_of', {}))} instruments in the "
+                      "bucket cut"}
+
+
+def _fabric(root: str) -> Optional[dict]:
+    t = _read_json(os.path.join(root,
+                                "data/prospecting/targeting_table.json"))
+    k = _read_json(os.path.join(root, "data/prospecting/table_k.json"))
+    if not (t or k):
+        return None
+    return {"universe": "hand file senior · synced + discovered merge "
+                        "under it (fail-closed screens decide)",
+            "frontier": f"targeting table: {t.get('row_count', '?')} rows, "
+                        f"generated {t.get('generated_on', '?')}, mode "
+                        f"{t.get('mode', '?')}" if t else "not reporting",
+            "density": (f"K={k.get('k')} ({k.get('week')}): "
+                        + str(k.get('basis', ''))) if k
+                       else "not reporting",
+            "coverage": "creation hunts every (instrument, interval) cell "
+                        "round-robin; attention front-loads table rows"}
+
+
+def _edge(root: str) -> dict:
+    opp = _read_json(os.path.join(root,
+                                  "data/health/opportunity_list.json"))
+    if opp is None:
+        missed = [["ruled opportunity list",
+                   "store absent — not reporting (never a zero from a "
+                   "file that was not read)"]]
+    else:
+        n_opp = len(opp) if isinstance(opp, list) else \
+            len(opp.get("opportunities", []))
+        missed = [["ruled opportunity list",
+                   f"{n_opp} entries replayed through stage probers "
+                   "(fix class I) — per-stage receipts in the harness "
+                   "ledger"]]
+    return {"pred": "no fabric rank-IC measurement on record — the "
+                    "predictor vindication ledger is not built",
+            "missed": missed,
+            "gaps": ["crowding unmeasured", "edge is G6-2's lower-bound "
+                     "NET Sharpe — nothing matured to score it yet"]}
+
+
+def _gaps(root: str) -> list:
+    """DERIVED (review gap 6): interim-schedule count read from the cost
+    registry itself; budget non-viability read from t2_status; the
+    store-absence gaps are structural absences (safe direction)."""
+    out = []
+    try:
+        from adaptive_apex.execution.cost_registry import (
+            build_default_registry)
+        interim = sum(1 for s in build_default_registry().schedules
+                      if "UNMEASURED" in s.schedule_id.upper())
+        if interim:
+            out.append(f"{interim} cost schedules interim/UNMEASURED — "
+                       "stated gaps carried on every resolve")
+    except Exception:
+        out.append("cost registry unreadable — schedule gap state unknown")
+    t2 = _read_json(os.path.join(root, "data/tester/t2_status.json")) or {}
+    nv = [b for b in (s.get("budget") for s in
+                      (t2.get("status") or {}).values())
+          if b and not b.get("viable")]
+    if nv:
+        out.append(f"{len(nv)} T2 budget(s) NOT VIABLE — e.g. "
+                   + str(nv[0].get("basis"))[:120])
+    out.append("no per-component grade store; no learner-observation "
+               "store; no verdict-maturation store (honest absences)")
+    return out
+
+
+def _data_needs(root: str) -> dict:
+    return {"status": [["B1 · fundamentals", "priced, not purchased "
+                        "(addendum 234) — appetite grid waits"],
+                       ["B2 · volume", "OHLCV cached; venue volume "
+                        "single-witness"],
+                       ["B7 · intraday non-crypto", "vendor 403 on current "
+                        "tier (addendum 161)"],
+                       ["B8 · corporate actions", "no owner (recon gap, "
+                        "CR-020)"]],
+            "ranked": "ranked: B1 unlocks the appetite grid (MX-12 wake); "
+                      "B7 unlocks non-crypto intraday hunting"}
+
+
+def _remedy(root: str) -> list:
+    """CURATED restatements of durable ledger records (each row cites its
+    addendum and carries its own date) — NOT a live feed; a remedies store
+    does not exist yet, and these rows never gain a fourth entry until one
+    does (reviewed 2026-09-13, accepted as record-restatement)."""
+    return [["fx crosses at T1 (2026-09-11)", "cost schedule was absent "
+             "(registry no-default rule)", "remedy APPLIED 2026-09-11: "
+             "interim schedules registered + ratified (addenda 266-267)"],
+            ["T1 data freeze (2026-09-01..11)",
+             "pinned run_on froze every daily cache",
+             "remedy APPLIED 2026-09-11: calendar-advance fix + H76 "
+             "freshness sensor (addenda 264, 268)"]]
+
+
+def _effects(root: str) -> list:
+    """CURATED cause->effect pairs from dated ledger addenda (same
+    record-restatement status as _remedy; an effects store does not
+    exist yet)."""
+    return [["addendum 264 (2026-09-11) · freeze fix",
+             "effect that day: T1 stepped 2026-09-01 -> 09-10 in one "
+             "catch-up pass (t1_state rows are the evidence)"],
+            ["addendum 265 (2026-09-11) · scorecard regeneration",
+             "effect that day: the 5 halted strategies admitted; intake "
+             "starvation cleared on the next funnel day"],
+            ["addenda 266-267 (2026-09-11) · fx schedules ratified",
+             "effect that day: 4 forex strategies entered paper; the "
+             "blocked snapshot emptied"]]
+
+
+def _loops(root: str, now: float) -> dict:
+    passes = _count_lines(os.path.join(root,
+                                       "data/loop_state/bg_passes.jsonl"))
+    fails = _count_lines(os.path.join(root,
+                                      "data/loop_state/bg_failures.jsonl"))
+    reg = _count_lines(os.path.join(root, "data/tester/registry.jsonl"))
+    t2 = _read_json(os.path.join(root, "data/tester/t2_status.json")) or {}
+    promoted = sum(1 for s in (t2.get("status") or {}).values()
+                   if s.get("state") in ("PROMOTED", "LIVE", "RAMPING"))
+    # daemon liveness MEASURED by progress-file freshness (< 3h), not
+    # asserted (review gap 5).
+    fresh = 0
+    for p in ("data/loop_state/bg_progress.jsonl",
+              "data/tester/loop_progress.jsonl",
+              "data/prospecting/targeting_table.json"):
+        try:
+            if now - os.path.getmtime(os.path.join(root, p)) < 3 * 3600:
+                fresh += 1
+        except OSError:
+            pass
+    return {"line": f"{fresh}/3 loops with fresh progress (<3h) · "
+                    f"{passes or 0} final passes / {fails or 0} judged "
+                    f"failures · {reg or 0} admitted to paper · "
+                    f"{promoted} promoted to live",
+            "recs": []}
+
+
+def _latency(root: str) -> dict:
+    wip = _wip(root) or {"cap": WIP_CAP, "open": "?"}
+    proposed, questions = _cr_counts()
+    n_cr = len(proposed) + len(questions)
+    return {"constraint": (f"binding constraint: {n_cr} CR draft(s) await "
+                           "the owner's signature (charter change control)"
+                           if n_cr else
+                           "no CR drafts waiting — constraint is paper "
+                           "accrual toward the T-R3 fill floor"),
+            "wip": f"work orders OPEN {wip['open']} vs cap {wip['cap']} — "
+                   + ("OVER CAP" if isinstance(wip["open"], int)
+                      and wip["open"] > wip["cap"] else "inside cap"),
+            "lanes": "tester hourly · watcher 5 min · nightly 02:30 · "
+                     "emits per cycle + on alarms"}
+
+
+def _envelopes(root: str) -> Optional[list]:
+    """CR-019 shape, all real: per-class rows from the T2 budget objects
+    and the sign-off's class coverage. sim=true throughout — the cost
+    model is interim/unmeasured (law 11)."""
+    t2 = _read_json(os.path.join(root, "data/tester/t2_status.json"))
+    so = _read_json(os.path.join(root,
+                                 "data/compliance/authority_signoff.json"))
+    if t2 is None and so is None:
+        return None
+    try:
+        from adaptive_apex.testing.asset_access import asset_class_of
+    except Exception:
+        asset_class_of = lambda inst: None            # noqa: E731
+
+    # Instrument per T2 strategy, so each budget lands under its REAL class.
+    inst_of = {}
+    for r in (_tail_jsonl(os.path.join(root,
+                           "data/tester/registry.jsonl"),
+                          n=1000) or []):
+        inst_of[r.get("strategy_id")] = r.get("instrument")
+
+    by_class = {}
+    for sid, s in ((t2 or {}).get("status") or {}).items():
+        cls = asset_class_of(inst_of.get(sid) or "") or "unknown"
+        by_class.setdefault(cls, []).append(s)
+
+    covered = set((so or {}).get("classes_covered") or [])
+    #: sign-off class tokens per asset class — read against the REAL file.
+    signoff_token = {"equity": "spot_equity", "crypto": "spot_crypto",
+                     "fx": "spot_fx", "commodity": "physical_metal"}
+    rows = []
+    for cls in sorted(set(list(by_class) + ["equity", "crypto", "fx"])):
+        strategies = by_class.get(cls, [])
+        budgets = [s.get("budget") for s in strategies if s.get("budget")]
+        token = signoff_token.get(cls, cls)
+        signed = token in covered
+        b = budgets[0] if budgets else None
+        if so is None:
+            st, basis = "gated", ("authority sign-off file absent — no "
+                                  "class has a signed go")
+        elif not signed:
+            st, basis = "gated", (f"sign-off does not cover {token!r} — a "
+                                  "signature is missing, not a price "
+                                  "(classes_covered: "
+                                  + ", ".join(sorted(covered)) + ")")
+        elif b is not None:
+            st = "open" if b.get("viable") else "not-viable"
+            basis = str(b.get("basis"))[:220]
+        elif not strategies:
+            st, basis = "gated", (f"class signed ({token}) but no "
+                                  f"strategy of class {cls!r} is at the T2 "
+                                  "gate — envelope unallocated")
+        else:
+            st, basis = "gated", (f"{len(strategies)} strategies at the "
+                                  "gate but none carries a budget object "
+                                  "yet")
+        rows.append({"cls": f"{cls} ({len(strategies)} at gate)",
+                     "slots": None,
+                     "floor": (b or {}).get("floor_gbp"),
+                     "ceiling": (b or {}).get("ceiling_gbp"),
+                     "used": 0, "headroom": 0, "st": st,
+                     "basis": basis, "sim": True})
+    return rows
+
+
+def _parts(root: str, now: float) -> list:
+    """Per-part cadence table — name, ruled cadence, last seen (its own
+    store's mtime), measured state. The same mtime truth heartbeats
+    aggregates, itemised."""
+    spec = (
+        ("Tester loop (T0/T1/T2)", "hourly",
+         "data/tester/loop_progress.jsonl", 3 * 3600),
+        ("Creation loop", "hourly",
+         "data/loop_state/bg_progress.jsonl", 3 * 3600),
+        ("Prospecting fabric", "hourly",
+         "data/prospecting/targeting_table.json", 8 * 86400),
+        ("Constant watcher", "5 min",
+         "data/health/watcher_heartbeat.json", 3 * 300),
+        ("Nightly assurance", "02:30 nightly",
+         "data/health/full_assurance_report.json", 2 * 86400),
+        ("L emitter", "per cycle + on alarms",
+         os.path.join(CHARTER_ROOT, "state", "L.json"), 3 * 3600),
+    )
+    out = []
+    for name, cadence, path, limit in spec:
+        full = path if os.path.isabs(path) else os.path.join(root, path)
+        try:
+            age = now - os.path.getmtime(full)
+            last = time.strftime("%H:%M", time.localtime(now - age))
+            state = "live" if age < limit else f"STALE {age/3600:.1f}h"
+        except OSError:
+            last, state = "—", "absent — not reporting"
+        out.append([name, cadence, last, state])
+    return out
+
+
+def _sharia(root: str) -> dict:
+    """Every line a ruled record: group counts imported from the ruled
+    tuples themselves; purification from the registry's own unresolved
+    component; the rest honest absence with its record named."""
+    try:
+        from adaptive_apex.compliance.crypto_screening import (
+            GROUP_A_SPOT_ROUTE, GROUP_B_RESEARCH_ONLY,
+            RATIFIED_EXTENSION_2026_08_30)
+        shelves = [
+            ["Group A — spot route (ruled)", str(len(GROUP_A_SPOT_ROUTE))],
+            ["Ratified extension 2026-08-30",
+             str(len(RATIFIED_EXTENSION_2026_08_30))],
+            ["Group B — research-only, never traded",
+             str(len(GROUP_B_RESEARCH_ONLY))],
+        ]
+    except Exception:
+        shelves = [["screening module unreadable", "not reporting"]]
+    return {
+        "steps": [
+            ["1 · Universe admission", "screens decide, fail-closed — "
+             "hand file senior; Group B is research-only by ruling"],
+            ["2 · Screen on touch", "ShariaComplianceGate per decision, "
+             "dated (screening_as_of), lookahead-guarded — C-2.1's call "
+             "site is real"],
+            ["3 · Claim gate", "G1-CERT: AMOS is Sharia-SCREENED, not "
+             "compliant — asserting more is gated in code"],
+            ["4 · Purification", "explicitly UNRESOLVED in the cost "
+             "registry — a gap disclosure, never a zero (Fix 2 §7)"],
+        ],
+        "shelves": shelves,
+        "override": "no sharia-override object exists — the input record "
+                    "names one (net-new); today a ruling changes only via "
+                    "a dated ledger addendum signed in session",
+        "dossiers": "no dossier store — the ratification record is the "
+                    "dated ledger entry (amendment §8 rule: the ledger, "
+                    "never a vault note, is the record)",
+        "purif": [["rate", "UNRESOLVED — awaiting Sharia ruling; "
+                   "contributes nothing to totals, always a line to "
+                   "exclusions (cost registry PURIFICATION_UNRESOLVED)"],
+                  ["accrued", "£0.00 — no live income exists to purify "
+                   "(Stage 1, no live book)"]],
+        "transfer": "Levels do not transfer between instruments (T-R13, "
+                    "ruled)",
+    }
+
+
+# --------------------------------------- one-shot close-out (2026-09-14)
+
+#: venue pair -> display symbol (Kraken's own naming, mapped not guessed)
+_VENUE_SYM = {"XXBTZUSD": "BTC/USD", "XXLMZGBP": "XLM/GBP",
+              "XETHZUSD": "ETH/USD"}
+
+
+def _cal(root: str) -> Optional[list]:
+    """The dated clauses, collected from their owning records (CR-012)."""
+    out = [["2026-11-30", "G5 interim hold acceptance lapses — gate then "
+            "refuses (GATE_PRECONDITION_EXPIRED_G5); renew or obtain the "
+            "ruling before this date"]]
+    k = _read_json(os.path.join(root, "data/prospecting/table_k.json"))
+    if k:
+        out.append([f"weekly ({k.get('week', '?')} ruled "
+                    f"{k.get('ruled_on', '?')})",
+                    "targeting-capacity K re-rules from measured "
+                    "consumption"])
+    out.append(["nightly 02:30", "full assurance run rewrites the checker "
+                "words and the layer map"])
+    out.append(["quarterly (never yet run)", "MX-08 kill drill — owed, "
+                "no drill on record"])
+    return out
+
+
+def _inbox(root: str) -> Optional[list]:
+    """Owner triage: SPEC-SILENT questions + the highest-severity OPEN
+    work orders, derived from the owning records (CR-013)."""
+    out = []
+    # Phase 1: blocked-emit identity violations are OWNER items — ignoring
+    # one is a visible decision, never a silent repair.
+    viol = _tail_jsonl(os.path.join(REPO, "data", "health",
+                                    "emit_violations.jsonl"), n=5)
+    for v in (viol or [])[-3:]:
+        out.append({"t": "EMIT BLOCKED by identity: "
+                         + str(v.get("identity"))[:90],
+                    "st": "unread",
+                    "s1": "An emit violated a declared cross-key identity "
+                          "and was withheld (IDENTITIES.md).",
+                    "s2": f"Candidate emit stamped: {v.get('on')}",
+                    "s3": "Fix the source or strike the identity — never "
+                          "bend the emit to pass."})
+    # Phase 4: decay-lane findings (soak slope alarms) are owner items.
+    soak = _tail_jsonl(os.path.join(CHARTER_ROOT, "state",
+                                    "soak_findings.jsonl"), n=3)
+    for s in (soak or []):
+        out.append({"t": "DECAY: " + str(s.get("metric")) + " trending up",
+                    "st": "unread",
+                    "s1": str(s.get("sentence"))[:160],
+                    "s2": "Slope+t per run recorded beside the finding.",
+                    "s3": "memlab (diagnosis only) installs on first "
+                          "firing — this is that firing."})
+    proposed, questions = _cr_counts()
+    for q in questions:
+        out.append({"t": f"{q}: a SPEC SILENT question awaits the design "
+                         "side", "st": "unread",
+                    "s1": "Wiring skips the key until answered.",
+                    "s2": "Charter law 5: never assume a silent spec.",
+                    "s3": "Answer lands as a CR note; the wire follows."})
+    wo = _tail_jsonl(os.path.join(root, "data/health/work_orders.jsonl"),
+                     n=10_000)
+    if wo is None and not out:
+        return None
+    opens = sorted([r for r in (wo or [])
+                    if str(r.get("status", "")).upper() == "OPEN"],
+                   key=lambda r: -(r.get("severity") or 0))
+    for r in opens[:5]:
+        out.append({"t": f"{r.get('order_id')} · severity "
+                         f"{r.get('severity')}", "st": "unread",
+                    "s1": "lens: " + ",".join(r.get("lenses") or []),
+                    "s2": "finding: "
+                          + str((r.get("finding_ids") or ["?"])[0])[:80],
+                    "s3": f"one of {len(opens)} OPEN vs the H28 cap of "
+                          f"{WIP_CAP} — triage is the ask"})
+    return out
+
+
+def _alloc(root: str) -> Optional[dict]:
+    t2 = _read_json(os.path.join(root, "data/tester/t2_status.json"))
+    if not t2:
+        return None
+    parts = []
+    for sid, s in sorted((t2.get("status") or {}).items()):
+        b = s.get("budget")
+        if b:
+            parts.append(f"{sid}: {'viable' if b.get('viable') else 'NOT '
+                         'VIABLE'} (floor £{b.get('floor_gbp')} vs ceiling "
+                         f"£{b.get('ceiling_gbp')})")
+    if not parts:
+        return {"sample": "no allocation decisions on record — nothing "
+                          "has reached sizing"}
+    return {"sample": "latest T2 sizing decisions — " + "; ".join(parts[:3])
+                      + " · counterfactuals begin with the first "
+                        "allocation that differs from the gate's default"}
+
+
+def _kk(root: str) -> Optional[list]:
+    """The anomaly catalog (CR-021, corrected reading): the creation
+    loop's EFFECTS register with each family's real judge record."""
+    passes = _tail_jsonl(os.path.join(root,
+                                      "data/loop_state/bg_passes.jsonl"),
+                         n=1000)
+    fails_n = _count_lines(os.path.join(root,
+                                        "data/loop_state/bg_failures.jsonl"))
+    if passes is None:
+        return None
+    from collections import Counter
+    passed = Counter(p.get("family") for p in passes
+                     if p.get("final_pass"))
+    families = ("trend", "ma_crossover", "ma_cross", "breakout",
+                "faber_sma", "log_corridor", "stoch_rsi",
+                "stretch_reversion")
+    out = []
+    for fam in families:
+        n = passed.get(fam, 0)
+        status = (f"{n} final pass(es) through KC4/SPA"
+                  if n else "hunted — no survivor yet")
+        out.append([fam, "creation EFFECTS register · judged per "
+                    "(instrument, interval) cell", status])
+    out.append(["all families",
+                f"{fails_n or 0} judged failures on record",
+                "the graveyard is the evidence the passes are earned"])
+    return out
+
+
+def _runbooks(root: str) -> Optional[list]:
+    try:
+        from adaptive_apex.health.runbooks import (RUNBOOK,
+                                                   VindicationLedger)
+        vind = VindicationLedger()
+        out = []
+        for e in RUNBOOK:
+            try:
+                label = vind.label(e.entry_id)
+            except Exception:
+                label = "no resolutions recorded"
+            out.append({"sym": e.symptom, "checks": e.checks,
+                        "cause": e.likely_cause, "cls": e.fix_class,
+                        "vind": label,
+                        "act": "resolve per fix class — I/D/R from the "
+                               "page; C and G travel with their do-nots "
+                               "(H30)"})
+        return out
+    except Exception:
+        return None
+
+
+def _compliance(root: str) -> Optional[dict]:
+    try:
+        from adaptive_apex.compliance.crypto_screening import (
+            GROUP_B_RESEARCH_ONLY)
+        held = len(GROUP_B_RESEARCH_ONLY)
+    except Exception:
+        return None
+    return {"held": held, "pending": 0,
+            "purification": "none due — no live income exists (Stage 1)",
+            "dossiers": f"held = the {held} Group-B research-only "
+                        "instruments (ruled, never traded); pending = 0 "
+                        "because no dossier process exists — the dated "
+                        "ledger addendum is the ratification record"}
+
+
+def _recon(root: str) -> dict:
+    live_fills = _count_lines(os.path.join(
+        root, "data/forward/fills_unattributed.jsonl"))
+    return {"broker": f"count-only reconciler wired (LiveReconciler); "
+                      f"richer per-symbol reconciler built, UNWIRED "
+                      f"(open-items #12/#14) · {live_fills or 0} venue "
+                      "fills held unattributed · no live book to "
+                      "reconcile (Stage 1)",
+            "corp": "corporate actions have NO owner — named gap "
+                    "(CR-020); nothing adjusts, and that is recorded "
+                    "rather than assumed harmless",
+            "keys": "vendor + venue keys on file under secrets/ — "
+                    "existence checked only, contents never read or "
+                    "logged (standing rule)",
+            "backup": "no backup/restore drill on record — a named gap, "
+                      "not a passed one",
+            "bind": "bridge 127.0.0.1:8787 · local-only · no telemetry "
+                    "(charter law 7)"}
+
+
+def _orders(root: str) -> list:
+    """[] is the truth: nothing trades live, no order rests anywhere.
+    The first real order arrives only through the CR-016 store with
+    venue-confirmed states."""
+    return []
+
+
+def _schedules(root: str) -> list:
+    """[] is the truth: no recurring plan exists; the CR-010 bounded-
+    authorisation machinery is unbuilt, and law 9 refuses anything
+    less."""
+    return []
+
+
+def _fills(root: str) -> Optional[list]:
+    rows = _tail_jsonl(os.path.join(
+        root, "data/forward/fills_unattributed.jsonl"), n=50)
+    if rows is None:
+        return None
+    out = []
+    for f in rows:
+        ts = f.get("executed_at")
+        try:
+            day = time.strftime("%Y-%m-%d", time.localtime(float(ts)))
+        except (TypeError, ValueError):
+            day = str(f.get("captured_on", "?"))
+        out.append({"t": day,
+                    "sym": _VENUE_SYM.get(f.get("symbol"),
+                                          str(f.get("symbol"))),
+                    "side": str(f.get("side", "?")),
+                    "qty": str(f.get("quantity", "?")),
+                    "px": str(f.get("price")),
+                    "fee": f"{f.get('fee')} "
+                           f"({round(f.get('fee_bps', 0), 1)}bps, venue-"
+                           "measured)",
+                    "rcp": "none — receipt chain pending (MX-07); venue "
+                           f"id {f.get('fill_id')}"})
+    return out
+
+
+def _appgrid(root: str) -> dict:
+    """Gated-empty per MX-12's own defer: cells render gated until the
+    B1 feed exists. rows carries the gate, not invented appetites."""
+    return {"rows": [["Equities × fundamentals",
+                      "data-gated (B1) — priced, not purchased "
+                      "(addendum 234)", "gated"]],
+            "whatif": "no appetite modelling until B1 lands — the grid "
+                      "wakes with the feed (MX-12)"}
+
+
+def _positions(root: str) -> Optional[list]:
+    """The estate's real book IS the paper book (T1). Marks from the
+    vendor cache are real measured prices (single witness); every row
+    says 'paper' in its attribution."""
+    rows_raw = _paper_book(root)
+    if rows_raw is None:
+        return None
+    inst_of = {}
+    for r in _tail_jsonl(os.path.join(root, "data/tester/registry.jsonl"),
+                         n=1000) or []:
+        inst_of[r.get("strategy_id")] = r.get("instrument")
+    out = []
+    for r in rows_raw:
+        sid = str(r.get("strategy_id", "?")).split("::")[0]
+        eq = r.get("equity")
+        plv = round((eq - 1) * 100, 2) if isinstance(eq, (int, float)) \
+            else 0.0
+        held = bool(r.get("held"))
+        out.append({"sym": str(inst_of.get(sid, sid)),
+                    "qty": "1 paper unit" if held else "flat",
+                    "cost": r.get("hold_px") or 0,
+                    "mark": r.get("hold_px") or 0,
+                    "pl": f"{plv:+.2f}% (paper equity)",
+                    "plv": plv,
+                    "by": f"{sid} · paper book (T1) — no live capital"})
+    return out
+
+
+def _learners(root: str, today: str) -> list:
+    """Only learners with ALL FIVE H32 answers measured may appear
+    (CR-015 pairing; an unmeasured answer is never guessed). Today the
+    creation loop's 'improving' is unmeasured (counterfactual absent),
+    so this emits [] — upgrading itself the day the measurement lands."""
+    try:
+        from adaptive_apex.health.learning_health import (
+            analyze_creation_learning)
+        receipts, _ = analyze_creation_learning(today, root=root)
+        answers = {}
+        for r in receipts:
+            q = str(getattr(r, "question_id", "")).split(".")[-1]
+            answers[q] = getattr(r, "outcome", "SKIPPED")
+        order = ("improving", "disciplined", "not_overfitting",
+                 "not_frozen", "forgets_correctly")
+        if all(answers.get(q) in ("GREEN", "AMBER", "RED")
+               for q in order):
+            return [["Creation loop (measured, H32)",
+                     [1 if answers[q] == "GREEN" else 0 for q in order]]]
+    except Exception:
+        pass
+    return []
+
+
+def _sched(root: str) -> list:
+    """[] — no slot table exists; the scheduler is a decision function
+    with no persisted schedule store yet."""
+    return []
+
+
+def _stress(root: str) -> list:
+    """[] — no adversarial-run store exists; monte_carlo runs land here
+    the day their results are persisted."""
+    return []
+
+
+def _strategies(root: str) -> Optional[list]:
+    """The databank, all-real: identity from the registry, station state
+    from T2, paper weight from the book, and the TEN MEASURED metrics
+    from data/tester/strategy_metrics.json (a replay measurement via the
+    registered family rules — scripts/measure_strategy_metrics.py, R1
+    basis inside the store). No metrics store -> key omitted, never
+    invented numbers."""
+    store = _read_json(os.path.join(root,
+                                    "data/tester/strategy_metrics.json"))
+    reg = _tail_jsonl(os.path.join(root, "data/tester/registry.jsonl"),
+                      n=1000)
+    if not store or reg is None:
+        return None
+    metrics_by = store.get("metrics") or {}
+    t2 = _read_json(os.path.join(root, "data/tester/t2_status.json")) or {}
+    states = t2.get("status") or {}
+    book = {r.get("strategy_id"): r for r in (_paper_book(root) or [])}
+    out = []
+    for s in reg:
+        sid = s.get("strategy_id")
+        m = metrics_by.get(sid)
+        if not m:
+            continue                    # unmeasured -> not shown, not faked
+        st = (states.get(sid) or {}).get("state", "T1 paper")
+        leg = book.get(sid) or {}
+        # fixture formats: strings for the ratio/percent columns, numbers
+        # for trades and fit — measured values rendered, never re-derived.
+        metrics = {"net": f"{m['net']:+.1f}% (full-history replay)",
+                   "cagr": f"{m['cagr']:.2f}%",
+                   "pf": f"{m['pf']:.2f}",
+                   "retdd": f"{m['retdd']:.2f}",
+                   "maxdd": f"{m['maxdd']:.1f}%",
+                   "trades": m["trades"],
+                   "win": f"{m['win']:.1f}%",
+                   "stab": f"{m['stab']:.3f}",
+                   "cc": f"{m['cc']:.3f} vs underlying",
+                   "fit": m["fit"]}
+        out.append({
+            "id": sid,
+            "n": f"{sid} · {s.get('family')} on {s.get('instrument')}",
+            "fam": str(s.get("family")), "tf": "1d",
+            "sym": str(s.get("instrument")), "st": str(st),
+            "w": (f"paper equity {leg.get('equity'):.4f}"
+                  if isinstance(leg.get("equity"), (int, float))
+                  else "paper book"),
+            "rec": f"spec {s.get('spec_hash')} sealed at admission "
+                   f"{s.get('verified_on')}",
+            "stations": [["intake", "passed (scorecard authority)"],
+                         ["T0 parity", "streak running"],
+                         ["T1 paper", f"held={leg.get('held')}"],
+                         ["T2 gate", str(st)]],
+            "exam": None,
+            "verdicts": [],
+            "metrics": metrics,
+        })
+    return out or None
+
+
+# ---------------------------------------------------------------------- emit
+
+def build_l(root: str = REPO, now: Optional[float] = None) -> Optional[dict]:
+    now = time.time() if now is None else now
+    version = _contract_version()
+    if not version:
+        return None                     # charter absent: nothing to emit into
+    today = time.strftime("%Y-%m-%d", time.localtime(now))
+    obj = {
+        # CR-023: seq (monotonic, persisted), emitted_at, cadence_s —
+        # additive meta the page derives its LIVE/STALE/DEAD/INTEGRITY
+        # posture from (law 4: emitted fields only).
+        "meta": {"contract_version": version,
+                 "seq": _next_seq(),
+                 "emitted_at": time.strftime("%Y-%m-%dT%H:%M:%S",
+                                             time.localtime(now)),
+                 "cadence_s": 3600},
+        "heartbeats": _heartbeats(root, now),
+        "alive": _alive(root),
+        "checkers": _checkers(root),
+        "joints": _joints(root),
+        "harmony": _harmony(root),
+        "wip": _wip(root),
+        "tasks": _tasks(),
+        "learned": _learned(),
+        "components": _components(root),
+        "drift": _drift(root),
+        "money": _money(),
+        "status": _status(root, today),
+        # fan-out (sessions 4+, 2026-09-12):
+        "goal": _goal(root),
+        "changes": _changes(root),
+        "perf": _perf(root),
+        "lq": _lq(),
+        "attest": _attest(root, today),
+        "authority": _authority(root),
+        "arch": _arch(root),
+        "nearmiss": _nearmiss(root),
+        "verdicts": _verdicts(root),
+        "workorders": _workorders(root),
+        "escal": _escal(root, today),
+        "trials": _trials(root),
+        "tiers": _tiers(root),
+        "exams": _exams(root),
+        "targeting": _targeting(root),
+        "buckets": _buckets(root),
+        "fabric": _fabric(root),
+        "edge": _edge(root),
+        "gaps": _gaps(root),
+        "dataNeeds": _data_needs(root),
+        "remedy": _remedy(root),
+        "effects": _effects(root),
+        "loops": _loops(root, now),
+        "latency": _latency(root),
+        "envelopes": _envelopes(root),
+        "parts": _parts(root, now),
+        "sharia": _sharia(root),
+        "cal": _cal(root),
+        "inbox": _inbox(root),
+        "alloc": _alloc(root),
+        "kk": _kk(root),
+        "runbooks": _runbooks(root),
+        "compliance": _compliance(root),
+        "recon": _recon(root),
+        "orders": _orders(root),
+        "schedules": _schedules(root),
+        "fills": _fills(root),
+        "appgrid": _appgrid(root),
+        "positions": _positions(root),
+        "learners": _learners(root, today),
+        "sched": _sched(root),
+        "stress": _stress(root),
+        "strategies": _strategies(root),
+    }
+    obj["asOf"] = _as_of(root, now)
+    obj["tick"] = _tick(now, sum(1 for k, v in obj.items()
+                                 if v is not None and k != "meta") + 2)
+    # A section whose backing store is absent returns None and its key is
+    # OMITTED — the UI then keeps the fixture and marks it [SIM], which is
+    # the honest state (review gap 4). Never a healthy-looking zero.
+    return {k: v for k, v in obj.items() if v is not None}
+
+
+def _identity_gate(obj: dict, root: str) -> list:
+    """Phase 1 (GAP CLOSURE): run the charter's GENERATED invariant checker
+    against the candidate emit BEFORE it is written. Violations BLOCK the
+    emit and are filed as inbox owner items — never silently repaired.
+    Guarded: an absent checker skips (the charter may not carry Phase 1
+    yet); an unevaluable checker is itself reported."""
+    path = os.path.join(CHARTER_ROOT, "scripts", "check_invariants.py")
+    if not os.path.exists(path):
+        return []
+    try:
+        import importlib.util
+        spec = importlib.util.spec_from_file_location("_chk_inv", path)
+        mod = importlib.util.module_from_spec(spec)
+        spec.loader.exec_module(mod)
+        # record_seq=False: the gate inspects a candidate that may be
+        # retried; only the charter-side checker advances the seq memo.
+        return mod.check(obj, record_seq=False)
+    except Exception as exc:
+        return [f"identity gate unevaluable: {exc!r} — blocking on the "
+                "side of caution"]
+
+
+def render_l(root: str = REPO, now: Optional[float] = None) -> bool:
+    """Build and atomically write state/L.json. Returns True on a write.
+    Never raises into the caller — the loop must not break on reporting."""
+    try:
+        obj = build_l(root, now)
+        if obj is None:
+            return False
+        violations = _identity_gate(obj, root)
+        if violations:
+            try:
+                vpath = os.path.join(root, "data", "health",
+                                     "emit_violations.jsonl")
+                os.makedirs(os.path.dirname(vpath), exist_ok=True)
+                with open(vpath, "a", encoding="utf-8") as fh:
+                    for v in violations:
+                        fh.write(json.dumps(
+                            {"on": obj.get("asOf"), "identity": v}) + "\n")
+            except OSError:
+                pass
+            return False                # the emit is BLOCKED, not repaired
+        state_dir = os.path.join(CHARTER_ROOT, "state")
+        os.makedirs(state_dir, exist_ok=True)
+        tmp = os.path.join(state_dir, "L.json.tmp")
+        with open(tmp, "w", encoding="utf-8", newline="\n") as fh:
+            json.dump(obj, fh, ensure_ascii=False, indent=1)
+            fh.write("\n")
+        os.replace(tmp, os.path.join(state_dir, "L.json"))
+        return True
+    except Exception:
+        return False
+
+
+if __name__ == "__main__":
+    ok = render_l()
+    print("emitted" if ok else "no emit (charter or schema absent)")

@@ -23,6 +23,15 @@ Python — no LLM anywhere in this path):
    days is a finding that names the station and the blocking reason from
    the records themselves.
 
+3. DATA FRESHNESS (H76, added 2026-09-11) — is the series under each
+   admitted tester leg CURRENT against the calendar? Nothing checked
+   this before, and the 2026-09-01..11 freeze ran ten days with every
+   loop green while the stall alarm blamed intake (addendum 263).
+   Newest cached daily bar per leg vs the threaded cycle day, class-
+   aware limits measured from the caches' own gap history; a breach
+   alarms AMBER per (instrument, day) and re-attributes any concurrent
+   stall finding to the data.
+
 STALL_DAYS = 3 — chosen a priori: one day is a pause, two a coincidence
 under watch, three a pattern (the same three-count the estate uses for
 consecutive-amber escalation and H33 recurrence). Provisional; re-ruled
@@ -52,6 +61,21 @@ FUNNEL_BASENAME = "funnel_history.jsonl"
 
 #: See module docstring. Provisional, a priori (the estate's three-count).
 STALL_DAYS = 3
+
+#: DATA FRESHNESS against the threaded cycle day (H76; addendum 263 gap 3:
+#: the 2026-09-01..11 freeze ran ten days with every loop green because
+#: nothing anywhere compared the newest daily bar to the calendar — the
+#: sentinel's 30d staleness gate is dead-token detection measured against
+#: run_on, the very date that was pinned). Thresholds per class, R1:
+#: DERIVED FROM DATA — max calendar gap between consecutive daily bars,
+#: measured 2026-09-11 over two years of the estate's own caches (crypto
+#: 1 day across BTC/DASH/CKB; fx 3 across the three crosses; equity 4 US
+#: / 6 Swiss holiday clusters) — plus 2 days margin, chosen a priori for
+#: holiday clusters longer than the sample showed. A breach is AMBER once
+#: per (instrument, day): a vendor outage is not an estate defect, and
+#: recurrence escalates on the H33 charts like every finding class.
+FRESHNESS_MAX_AGE_DAYS = {"crypto": 3, "fx": 5, "equity": 8}
+FRESHNESS_DEFAULT_MAX_AGE = 8   # widest measured class, for the unmapped
 
 _N_FLOOR = re.compile(r"n=(\d+)\s+below the 30 floor")
 
@@ -107,6 +131,79 @@ def _read_jsonl(path, limit=5000):
                         continue
     except OSError:
         return None
+    return out
+
+
+# --------------------------------------------------------------------------
+# Data freshness: is the series under each admitted leg CURRENT?
+# --------------------------------------------------------------------------
+
+def _age_vs_day(last_bar: str, day: str) -> Optional[int]:
+    import datetime as _dt
+    try:
+        return (_dt.date.fromisoformat(day[:10])
+                - _dt.date.fromisoformat(last_bar[:10])).days
+    except (ValueError, TypeError):
+        return None
+
+
+def _cache_last_bar(root: str, symbol: str) -> Optional[str]:
+    """Newest bar date in the daily cache the tester actually steps on —
+    the cache IS the decision input, so its last row is the fact."""
+    safe = symbol.replace("/", "-").replace(".", "_")
+    path = os.path.join(root, "data", "cache", f"{safe}_daily.csv")
+    last = None
+    try:
+        with open(path, encoding="utf-8") as fh:
+            next(fh)                       # header
+            for line in fh:
+                line = line.strip()
+                if line:
+                    last = line.split(",", 1)[0]
+    except OSError:
+        return None
+    return last
+
+
+def data_freshness(root: str, day: str) -> List[Dict[str, object]]:
+    """One row per admitted tester leg: instrument, class, newest cached
+    bar, age vs the THREADED cycle day (never the wall clock in here),
+    the class limit, and whether it breaches. A missing cache is a breach
+    with age None — a leg the tester steps on with no series at all is
+    staler than stale. Guarded imports, watcher-style: a resolution
+    failure skips the leg with a note rather than killing the cycle."""
+    reg = _read_jsonl(os.path.join(root, "data/tester/registry.jsonl"))
+    if not reg:
+        return []
+    try:
+        from adaptive_apex.testing.asset_access import asset_class_of
+    except Exception:
+        asset_class_of = lambda inst: None            # noqa: E731
+    try:
+        from adaptive_apex.testing.t0_parity import SERIES_SPEC
+    except Exception:
+        SERIES_SPEC = {}
+    out: List[Dict[str, object]] = []
+    seen = set()
+    for row in reg:
+        legs = row.get("instruments") or [row.get("instrument")]
+        for inst in legs:
+            if not inst or inst in seen:
+                continue
+            seen.add(inst)
+            spec = SERIES_SPEC.get(inst)
+            symbol = (spec or {}).get("symbol", inst)
+            cls = asset_class_of(inst) or ("equity" if spec else None)
+            limit = FRESHNESS_MAX_AGE_DAYS.get(
+                cls, FRESHNESS_DEFAULT_MAX_AGE)
+            last = _cache_last_bar(root, symbol)
+            age = _age_vs_day(last, day) if last else None
+            out.append({
+                "instrument": inst, "series_symbol": symbol,
+                "asset_class": cls, "last_bar": last, "age_days": age,
+                "limit_days": limit,
+                "breach": last is None or age is None or age > limit,
+            })
     return out
 
 
@@ -278,8 +375,34 @@ def run_cycle(day: str, now: float, root: str = ".",
                       f"{sid} is past T1 and {store} is OWED and absent",
                       f"t2_status + {store}")
 
-    # 3. The funnel.
+    # 3. Data freshness (H76) — BEFORE the stall rule, so a stall whose
+    # cause is frozen data is attributed to the data, not to whatever
+    # intake reason happens to sit first on the record (the 2026-09-01..11
+    # freeze ran ten days under exactly that misattribution).
+    fresh = data_freshness(root, day)
+    breaches = [f for f in fresh if f.get("breach")]
+    for f in breaches:
+        inst = f["instrument"]
+        if f.get("last_bar") is None:
+            what = "no cached daily series exists at all"
+        else:
+            what = (f"newest bar {f['last_bar']} is {f['age_days']}d old "
+                    f"(class {f['asset_class']!r} limit "
+                    f"{f['limit_days']}d)")
+        alarm(f"freshness.{inst}", "AMBER", 33, "Feed verification",
+              "WATCH.funnel_data_freshness",
+              f"DATA STALE under {inst}: {what} — the tester is stepping "
+              "on a frozen series; every downstream figure ages with it. "
+              "Vendor outage and pipeline defect look identical here, so "
+              "AMBER once per day; recurrence escalates on the H33 "
+              "charts.", f"data/cache ({f['series_symbol']}) vs cycle "
+              f"day {day}")
+
+    # 4. The funnel.
     snap = funnel_snapshot(root)
+    snap["data_stale_legs"] = len(breaches)
+    snap["data_newest_bar"] = max(
+        (f["last_bar"] for f in fresh if f.get("last_bar")), default=None)
     record_funnel_day(snap, day, state, root=health_root)
     starving = intake_starving(state, health_root=health_root)
     if starving:
@@ -301,6 +424,15 @@ def run_cycle(day: str, now: float, root: str = ".",
                   f"{snap.get('intake_halted')}, T1 n toward the 30 floor "
                   f"{ns[:5]}. The loops are RUNNING without CONVERGING on "
                   "a live-ready strategy.")
+        if breaches:
+            worst = max(breaches,
+                        key=lambda f: f.get("age_days") or 10**6)
+            detail += (f" LIKELY CAUSE — DATA STALE: {len(breaches)} "
+                       f"leg(s) on frozen series (worst "
+                       f"{worst['instrument']}: last bar "
+                       f"{worst.get('last_bar')}, age "
+                       f"{worst.get('age_days')}d) — a funnel cannot "
+                       "move on data that does not.")
         if reason:
             detail += f" First blocking reason on record: {reason}"
         alarm("funnel.stall", "AMBER", 49, "Two-lane cadence",

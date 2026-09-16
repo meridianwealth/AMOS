@@ -570,6 +570,23 @@ def judge_survivor(sid, family, inst_key, series, labels, cost, trips,
     return final, row
 
 
+def effective_run_on(flag_value: str, continuous: bool) -> str:
+    """The sweep's orchestration date. One-shot mode: the flag, verbatim
+    (reproducible reruns). Continuous mode: the wall-clock day — the same
+    carve-out as the refresh block (clock use is ORCHESTRATION: when to
+    ask the vendor, never a decision input; cells stay dated by the
+    DATA's own last bar). Without this, run_on stayed pinned to the
+    launch flag across every hourly re-entry of main(), so the refresh
+    refetched a window ENDING at the launch date and the sentinel
+    measured staleness against that same pinned day: every daily cache
+    froze at 2026-09-01 for ten days while the refresh burned a full
+    refetch per sweep (addendum 263)."""
+    if not continuous:
+        return flag_value
+    import datetime as _dt
+    return _dt.date.today().isoformat()
+
+
 def main() -> None:
     ap = argparse.ArgumentParser()
     ap.add_argument("--run-on", required=True)
@@ -579,7 +596,7 @@ def main() -> None:
                          "a new data day is a NEW dated question and a "
                          "same-day relaunch re-asks nothing")
     args = ap.parse_args()
-    run_on = args.run_on
+    run_on = effective_run_on(args.run_on, args.continuous)
     universe = yaml.safe_load(
         (REPO / "config" / "instrument_universe.yaml").read_text(
             encoding="utf-8"))

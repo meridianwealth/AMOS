@@ -2011,6 +2011,29 @@ rulings:
       (H33 escalation applies). One meta-question over existing charts -
       near-zero cost.
     provenance: ratified 2026-09-09; extends learning_health.py (v10 step 35)
+  H76:
+    title: DATA FRESHNESS AGAINST THE WALL CLOCK
+    text: >
+      The constant watcher's third question: is the series under each
+      admitted tester leg CURRENT against the calendar? Newest cached
+      daily bar per leg (series proxies resolved; a missing cache is
+      staler than stale) vs the THREADED cycle day, class-aware limits
+      DERIVED FROM DATA - max measured calendar gap over two years of the
+      estate's own caches (crypto 1d, fx 3d, equity 4-6d) plus 2 days
+      a-priori holiday margin: crypto 3 / fx 5 / equity 8. Breach is
+      AMBER once per (instrument, day) - a vendor outage and a pipeline
+      defect look identical at this sensor, and recurrence escalates on
+      the H33 charts like every finding class. A concurrent funnel-stall
+      finding is RE-ATTRIBUTED to the data ("a funnel cannot move on data
+      that does not"). The gap this closes: the 2026-09-01..11 freeze ran
+      ten days with every loop green - the sentinel's 30d staleness gate
+      is dead-token detection measured against run_on, the very date that
+      was pinned (addendum 263 gap 3; fixed cause addendum 264).
+    provenance: operator-instructed 2026-09-11 in session ("fix it now",
+      on addendum 263 gap 3); mechanism adaptive_apex/health/watcher.py
+      (data_freshness + stall re-attribution); pinned by
+      tests/test_health_watcher_data_freshness.py (9, incl. the replayed
+      September freeze)
 glossary_updates:
   retire:
   - meta.verdict_ledger

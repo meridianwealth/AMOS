@@ -1,29 +1,29 @@
 {
   "cutover_ref": null,
-  "generated_on": "2026-09-11",
+  "generated_on": "2026-09-16",
   "ledger_ref": "C:\\dev\\AdaptiveApex\\Adaptive_Apex_OneClick_Prod\\data\\prospecting\\fabric_ledger.jsonl",
   "mode": "shadow",
-  "row_count": 53,
+  "row_count": 64,
   "rows": [
     {
-      "asset_class": "equity",
+      "asset_class": "crypto",
       "bucket_id": null,
       "bucket_weight": null,
-      "index_value": 0.018931399977274242,
-      "instrument": "BHP.AU",
-      "patch_id": "equity/AU/unclassified",
+      "index_value": 0.010821654948655663,
+      "instrument": "PAXG-USD",
+      "patch_id": "crypto/global/commodity-gold",
       "pin_reason": null,
       "pinned": false,
-      "rank_basis": "L0 sentinel v1 rank 1/53: daily vol 0.01893 over 9404 bars; allocator focus order across patches (attention index v1, grade E), vol tie-break within a patch",
-      "recorded_on": "2026-09-11",
-      "screen_ref": "approved:catalogue discovery (addendum 231): PASS-business+index (2026-09-09)",
+      "rank_basis": "L0 sentinel v1 rank 1/64: daily vol 0.01082 over 2546 bars; allocator focus order across patches (attention index v1, grade E), vol tie-break within a patch",
+      "recorded_on": "2026-09-16",
+      "screen_ref": "approved:screening board: GOLD_ALLOCATED \u2014 AAOIFI Shari'ah Standard No. 57: fully allocated serial-numbered Good Delivery bars, constructive possession via documented per-bar ownership moving with the token, spot settlement at venue; screened 2026-09-08 (addendum 218), grade-B evidence \u2014 issuer docs plus third-party attestations, no formal board certification (grade-B framework); auto-admitted per the 2026-09-04 governance amendment; operator review queued, not awaited (2026-09-08)",
       "screen_status": "approved",
       "stamps": {
         "liquidity_tier": "unmeasured (no vetted volume)",
-        "movement": 0.006982,
+        "movement": 0.004333,
         "movement_basis": "median |log return| share; ATR upgrade when OHLC threads to the sentinel (gap named)",
         "spread_tier": "unmeasured (no quote data at L0, declared)",
-        "stamped_on": "2026-09-11",
+        "stamped_on": "2026-09-16",
         "timeframe_labels": {
           "1d": {
             "basis": "OHLC or vetted-venue volume absent \u2014 unmeasured, never guessed (P-R34)",
@@ -33,27 +33,27 @@
         "use": "P-R38: priors and routing hints for the spawner (R-CL-30); NEVER gates; the judge has no access",
         "vol_regime_label": "low"
       },
-      "venue": "ibkr"
+      "venue": "kraken"
     },
     {
-      "asset_class": "equity",
+      "asset_class": "crypto",
       "bucket_id": null,
       "bucket_weight": null,
-      "index_value": 0.02666560831798823,
-      "instrument": "NOVO-B.CO",
-      "patch_id": "equity/DK/unclassified",
+      "index_value": 0.0096917825435509,
+      "instrument": "XAUT-USD",
+      "patch_id": "crypto/global/commodity-gold",
       "pin_reason": null,
       "pinned": false,
-      "rank_basis": "L0 sentinel v1 rank 2/53: daily vol 0.02667 over 9180 bars; allocator focus order across patches (attention index v1, grade E), vol tie-break within a patch",
-      "recorded_on": "2026-09-11",
-      "screen_ref": "approved:catalogue discovery (addendum 231): PASS-business+index (2026-09-09)",
+      "rank_basis": "L0 sentinel v1 rank 2/64: daily vol 0.00969 over 2413 bars; allocator focus order across patches (attention index v1, grade E), vol tie-break within a patch",
+      "recorded_on": "2026-09-16",
+      "screen_ref": "approved:screening board: GOLD_ALLOCATED \u2014 AAOIFI Shari'ah Standard No. 57: fully allocated serial-numbered Good Delivery bars, constructive possession via documented per-bar ownership moving with the token, spot settlement at venue; screened 2026-09-08 (addendum 218), grade-B evidence \u2014 issuer docs plus third-party attestations, no formal board certification (grade-B framework); auto-admitted per the 2026-09-04 governance amendment; operator review queued, not awaited (2026-09-08)",
       "screen_status": "approved",
       "stamps": {
         "liquidity_tier": "unmeasured (no vetted volume)",
-        "movement": 0.008753,
+        "movement": 0.003664,
         "movement_basis": "median |log return| share; ATR upgrade when OHLC threads to the sentinel (gap named)",
         "spread_tier": "unmeasured (no quote data at L0, declared)",
-        "stamped_on": "2026-09-11",
+        "stamped_on": "2026-09-16",
         "timeframe_labels": {
           "1d": {
             "basis": "OHLC or vetted-venue volume absent \u2014 unmeasured, never guessed (P-R34)",
@@ -61,29 +61,29 @@
           }
         },
         "use": "P-R38: priors and routing hints for the spawner (R-CL-30); NEVER gates; the judge has no access",
-        "vol_regime_label": "mid"
+        "vol_regime_label": "low"
       },
-      "venue": "ibkr"
+      "venue": "kraken"
     },
     {
       "asset_class": "equity",
       "bucket_id": null,
       "bucket_weight": null,
-      "index_value": 0.03298916843704811,
+      "index_value": 0.028801817328725655,
       "instrument": "ASML.AS",
       "patch_id": "equity/NL/unclassified",
       "pin_reason": null,
       "pinned": false,
-      "rank_basis": "L0 sentinel v1 rank 3/53: daily vol 0.03299 over 8030 bars; allocator focus order across patches (attention index v1, grade E), vol tie-break within a patch",
-      "recorded_on": "2026-09-11",
+      "rank_basis": "L0 sentinel v1 rank 3/64: daily vol 0.02880 over 8034 bars; allocator focus order across patches (attention index v1, grade E), vol tie-break within a patch",
+      "recorded_on": "2026-09-16",
       "screen_ref": "approved:catalogue discovery (addendum 231): PASS-business+index (2026-09-09)",
       "screen_status": "approved",
       "stamps": {
         "liquidity_tier": "unmeasured (no vetted volume)",
-        "movement": 0.013579,
+        "movement": 0.013588,
         "movement_basis": "median |log return| share; ATR upgrade when OHLC threads to the sentinel (gap named)",
         "spread_tier": "unmeasured (no quote data at L0, declared)",
-        "stamped_on": "2026-09-11",
+        "stamped_on": "2026-09-16",
         "timeframe_labels": {
           "1d": {
             "basis": "OHLC or vetted-venue volume absent \u2014 unmeasured, never guessed (P-R34)",
@@ -99,141 +99,21 @@
       "asset_class": "equity",
       "bucket_id": null,
       "bucket_weight": null,
-      "index_value": 0.04223548530467441,
-      "instrument": "CSU.TO",
-      "patch_id": "equity/CA/unclassified",
-      "pin_reason": null,
-      "pinned": false,
-      "rank_basis": "L0 sentinel v1 rank 4/53: daily vol 0.04224 over 4992 bars; allocator focus order across patches (attention index v1, grade E), vol tie-break within a patch",
-      "recorded_on": "2026-09-11",
-      "screen_ref": "approved:catalogue discovery (addendum 231): PASS-business+index (2026-09-09)",
-      "screen_status": "approved",
-      "stamps": {
-        "liquidity_tier": "unmeasured (no vetted volume)",
-        "movement": 0.008473,
-        "movement_basis": "median |log return| share; ATR upgrade when OHLC threads to the sentinel (gap named)",
-        "spread_tier": "unmeasured (no quote data at L0, declared)",
-        "stamped_on": "2026-09-11",
-        "timeframe_labels": {
-          "1d": {
-            "basis": "OHLC or vetted-venue volume absent \u2014 unmeasured, never guessed (P-R34)",
-            "label": "UNMEASURED"
-          }
-        },
-        "use": "P-R38: priors and routing hints for the spawner (R-CL-30); NEVER gates; the judge has no access",
-        "vol_regime_label": "mid"
-      },
-      "venue": "ibkr"
-    },
-    {
-      "asset_class": "equity",
-      "bucket_id": null,
-      "bucket_weight": null,
-      "index_value": 0.026263073590336264,
-      "instrument": "SU.TO",
-      "patch_id": "equity/CA/unclassified",
-      "pin_reason": null,
-      "pinned": false,
-      "rank_basis": "L0 sentinel v1 rank 5/53: daily vol 0.02626 over 8374 bars; allocator focus order across patches (attention index v1, grade E), vol tie-break within a patch",
-      "recorded_on": "2026-09-11",
-      "screen_ref": "approved:catalogue discovery (addendum 231): PASS-business+index (2026-09-09)",
-      "screen_status": "approved",
-      "stamps": {
-        "liquidity_tier": "unmeasured (no vetted volume)",
-        "movement": 0.010134,
-        "movement_basis": "median |log return| share; ATR upgrade when OHLC threads to the sentinel (gap named)",
-        "spread_tier": "unmeasured (no quote data at L0, declared)",
-        "stamped_on": "2026-09-11",
-        "timeframe_labels": {
-          "1d": {
-            "basis": "OHLC or vetted-venue volume absent \u2014 unmeasured, never guessed (P-R34)",
-            "label": "UNMEASURED"
-          }
-        },
-        "use": "P-R38: priors and routing hints for the spawner (R-CL-30); NEVER gates; the judge has no access",
-        "vol_regime_label": "mid"
-      },
-      "venue": "ibkr"
-    },
-    {
-      "asset_class": "equity",
-      "bucket_id": null,
-      "bucket_weight": null,
-      "index_value": 0.039787249849363694,
-      "instrument": "SAP.XETRA",
-      "patch_id": "equity/DE/unclassified",
-      "pin_reason": null,
-      "pinned": false,
-      "rank_basis": "L0 sentinel v1 rank 6/53: daily vol 0.03979 over 7970 bars; allocator focus order across patches (attention index v1, grade E), vol tie-break within a patch",
-      "recorded_on": "2026-09-11",
-      "screen_ref": "approved:catalogue discovery (addendum 231): PASS-business+index (2026-09-09)",
-      "screen_status": "approved",
-      "stamps": {
-        "liquidity_tier": "unmeasured (no vetted volume)",
-        "movement": 0.009794,
-        "movement_basis": "median |log return| share; ATR upgrade when OHLC threads to the sentinel (gap named)",
-        "spread_tier": "unmeasured (no quote data at L0, declared)",
-        "stamped_on": "2026-09-11",
-        "timeframe_labels": {
-          "1d": {
-            "basis": "OHLC or vetted-venue volume absent \u2014 unmeasured, never guessed (P-R34)",
-            "label": "UNMEASURED"
-          }
-        },
-        "use": "P-R38: priors and routing hints for the spawner (R-CL-30); NEVER gates; the judge has no access",
-        "vol_regime_label": "mid"
-      },
-      "venue": "ibkr"
-    },
-    {
-      "asset_class": "equity",
-      "bucket_id": null,
-      "bucket_weight": null,
-      "index_value": 0.030683044853236526,
-      "instrument": "IFX.XETRA",
-      "patch_id": "equity/DE/unclassified",
-      "pin_reason": null,
-      "pinned": false,
-      "rank_basis": "L0 sentinel v1 rank 7/53: daily vol 0.03068 over 6729 bars; allocator focus order across patches (attention index v1, grade E), vol tie-break within a patch",
-      "recorded_on": "2026-09-11",
-      "screen_ref": "approved:catalogue discovery (addendum 231): PASS-business+index (2026-09-09)",
-      "screen_status": "approved",
-      "stamps": {
-        "liquidity_tier": "unmeasured (no vetted volume)",
-        "movement": 0.014755,
-        "movement_basis": "median |log return| share; ATR upgrade when OHLC threads to the sentinel (gap named)",
-        "spread_tier": "unmeasured (no quote data at L0, declared)",
-        "stamped_on": "2026-09-11",
-        "timeframe_labels": {
-          "1d": {
-            "basis": "OHLC or vetted-venue volume absent \u2014 unmeasured, never guessed (P-R34)",
-            "label": "UNMEASURED"
-          }
-        },
-        "use": "P-R38: priors and routing hints for the spawner (R-CL-30); NEVER gates; the judge has no access",
-        "vol_regime_label": "mid"
-      },
-      "venue": "ibkr"
-    },
-    {
-      "asset_class": "equity",
-      "bucket_id": null,
-      "bucket_weight": null,
-      "index_value": 0.025092665614138393,
+      "index_value": 0.023586689826093576,
       "instrument": "SU.PA",
       "patch_id": "equity/FR/unclassified",
       "pin_reason": null,
       "pinned": false,
-      "rank_basis": "L0 sentinel v1 rank 8/53: daily vol 0.02509 over 8833 bars; allocator focus order across patches (attention index v1, grade E), vol tie-break within a patch",
-      "recorded_on": "2026-09-11",
+      "rank_basis": "L0 sentinel v1 rank 4/64: daily vol 0.02359 over 8837 bars; allocator focus order across patches (attention index v1, grade E), vol tie-break within a patch",
+      "recorded_on": "2026-09-16",
       "screen_ref": "approved:catalogue discovery (addendum 231): PASS-business+index (2026-09-09)",
       "screen_status": "approved",
       "stamps": {
         "liquidity_tier": "unmeasured (no vetted volume)",
-        "movement": 0.010947,
+        "movement": 0.010937,
         "movement_basis": "median |log return| share; ATR upgrade when OHLC threads to the sentinel (gap named)",
         "spread_tier": "unmeasured (no quote data at L0, declared)",
-        "stamped_on": "2026-09-11",
+        "stamped_on": "2026-09-16",
         "timeframe_labels": {
           "1d": {
             "basis": "OHLC or vetted-venue volume absent \u2014 unmeasured, never guessed (P-R34)",
@@ -249,21 +129,51 @@
       "asset_class": "equity",
       "bucket_id": null,
       "bucket_weight": null,
-      "index_value": 0.017231837605568658,
+      "index_value": 0.015188447471007567,
       "instrument": "AI.PA",
       "patch_id": "equity/FR/unclassified",
       "pin_reason": null,
       "pinned": false,
-      "rank_basis": "L0 sentinel v1 rank 9/53: daily vol 0.01723 over 8863 bars; allocator focus order across patches (attention index v1, grade E), vol tie-break within a patch",
-      "recorded_on": "2026-09-11",
+      "rank_basis": "L0 sentinel v1 rank 5/64: daily vol 0.01519 over 8867 bars; allocator focus order across patches (attention index v1, grade E), vol tie-break within a patch",
+      "recorded_on": "2026-09-16",
       "screen_ref": "approved:catalogue discovery (addendum 231): PASS-business+index (2026-09-09)",
       "screen_status": "approved",
       "stamps": {
         "liquidity_tier": "unmeasured (no vetted volume)",
-        "movement": 0.008105,
+        "movement": 0.008068,
         "movement_basis": "median |log return| share; ATR upgrade when OHLC threads to the sentinel (gap named)",
         "spread_tier": "unmeasured (no quote data at L0, declared)",
-        "stamped_on": "2026-09-11",
+        "stamped_on": "2026-09-16",
+        "timeframe_labels": {
+          "1d": {
+            "basis": "OHLC or vetted-venue volume absent \u2014 unmeasured, never guessed (P-R34)",
+            "label": "UNMEASURED"
+          }
+        },
+        "use": "P-R38: priors and routing hints for the spawner (R-CL-30); NEVER gates; the judge has no access",
+        "vol_regime_label": "low"
+      },
+      "venue": "ibkr"
+    },
+    {
+      "asset_class": "equity",
+      "bucket_id": null,
+      "bucket_weight": null,
+      "index_value": 0.017279009039077368,
+      "instrument": "BHP.AU",
+      "patch_id": "equity/AU/unclassified",
+      "pin_reason": null,
+      "pinned": false,
+      "rank_basis": "L0 sentinel v1 rank 6/64: daily vol 0.01728 over 9407 bars; allocator focus order across patches (attention index v1, grade E), vol tie-break within a patch",
+      "recorded_on": "2026-09-16",
+      "screen_ref": "approved:catalogue discovery (addendum 231): PASS-business+index (2026-09-09)",
+      "screen_status": "approved",
+      "stamps": {
+        "liquidity_tier": "unmeasured (no vetted volume)",
+        "movement": 0.006999,
+        "movement_basis": "median |log return| share; ATR upgrade when OHLC threads to the sentinel (gap named)",
+        "spread_tier": "unmeasured (no quote data at L0, declared)",
+        "stamped_on": "2026-09-16",
         "timeframe_labels": {
           "1d": {
             "basis": "OHLC or vetted-venue volume absent \u2014 unmeasured, never guessed (P-R34)",
@@ -279,21 +189,21 @@
       "asset_class": "crypto",
       "bucket_id": null,
       "bucket_weight": null,
-      "index_value": 0.24549720061210506,
+      "index_value": 0.24470298111822467,
       "instrument": "MULTI-USD",
       "patch_id": "crypto/global/board-admitted",
       "pin_reason": null,
       "pinned": false,
-      "rank_basis": "L0 sentinel v1 rank 10/53: daily vol 0.24550 over 1696 bars; allocator focus order across patches (attention index v1, grade E), vol tie-break within a patch",
-      "recorded_on": "2026-09-11",
+      "rank_basis": "L0 sentinel v1 rank 7/64: daily vol 0.24470 over 1709 bars; allocator focus order across patches (attention index v1, grade E), vol tie-break within a patch",
+      "recorded_on": "2026-09-16",
       "screen_ref": "approved:screening board: INTEROP \u2014 cross-chain infrastructure (grade-B framework); auto-admitted per the 2026-09-04 governance amendment; operator review queued, not awaited (2026-09-08)",
       "screen_status": "approved",
       "stamps": {
         "liquidity_tier": "unmeasured (no vetted volume)",
-        "movement": 0.03513,
+        "movement": 0.035503,
         "movement_basis": "median |log return| share; ATR upgrade when OHLC threads to the sentinel (gap named)",
         "spread_tier": "unmeasured (no quote data at L0, declared)",
-        "stamped_on": "2026-09-11",
+        "stamped_on": "2026-09-16",
         "timeframe_labels": {
           "1d": {
             "basis": "OHLC or vetted-venue volume absent \u2014 unmeasured, never guessed (P-R34)",
@@ -309,21 +219,21 @@
       "asset_class": "crypto",
       "bucket_id": null,
       "bucket_weight": null,
-      "index_value": 0.18687240190386065,
+      "index_value": 0.1835256832087177,
       "instrument": "BLESS-USD",
       "patch_id": "crypto/global/board-admitted",
       "pin_reason": null,
       "pinned": false,
-      "rank_basis": "L0 sentinel v1 rank 11/53: daily vol 0.18687 over 344 bars; allocator focus order across patches (attention index v1, grade E), vol tie-break within a patch",
-      "recorded_on": "2026-09-11",
+      "rank_basis": "L0 sentinel v1 rank 8/64: daily vol 0.18353 over 358 bars; allocator focus order across patches (attention index v1, grade E), vol tie-break within a patch",
+      "recorded_on": "2026-09-16",
       "screen_ref": "approved:screening board: UNREVIEWED \u2014 OPERATOR RULING 2026-09-08: admitted pending review \u2014 NO FUNCTION SCREEN HAS RUN on this token; review owed, standing amber on the health surface until re-categorised by actual function research (grade-B framework); auto-admitted per the 2026-09-04 governance amendment; operator review queued, not awaited (2026-09-08)",
       "screen_status": "approved",
       "stamps": {
         "liquidity_tier": "unmeasured (no vetted volume)",
-        "movement": 0.053447,
+        "movement": 0.051024,
         "movement_basis": "median |log return| share; ATR upgrade when OHLC threads to the sentinel (gap named)",
         "spread_tier": "unmeasured (no quote data at L0, declared)",
-        "stamped_on": "2026-09-11",
+        "stamped_on": "2026-09-16",
         "timeframe_labels": {
           "1d": {
             "basis": "OHLC or vetted-venue volume absent \u2014 unmeasured, never guessed (P-R34)",
@@ -339,21 +249,21 @@
       "asset_class": "crypto",
       "bucket_id": null,
       "bucket_weight": null,
-      "index_value": 0.1636593746389162,
+      "index_value": 0.16348858408222372,
       "instrument": "KEEP-USD",
       "patch_id": "crypto/global/board-admitted",
       "pin_reason": null,
       "pinned": false,
-      "rank_basis": "L0 sentinel v1 rank 12/53: daily vol 0.16366 over 2303 bars; allocator focus order across patches (attention index v1, grade E), vol tie-break within a patch",
-      "recorded_on": "2026-09-11",
+      "rank_basis": "L0 sentinel v1 rank 9/64: daily vol 0.16349 over 2316 bars; allocator focus order across patches (attention index v1, grade E), vol tie-break within a patch",
+      "recorded_on": "2026-09-16",
       "screen_ref": "approved:screening board: UNREVIEWED \u2014 OPERATOR RULING 2026-09-08: admitted pending review \u2014 NO FUNCTION SCREEN HAS RUN on this token; review owed, standing amber on the health surface until re-categorised by actual function research (grade-B framework); auto-admitted per the 2026-09-04 governance amendment; operator review queued, not awaited (2026-09-08)",
       "screen_status": "approved",
       "stamps": {
         "liquidity_tier": "unmeasured (no vetted volume)",
-        "movement": 0.041422,
+        "movement": 0.041389,
         "movement_basis": "median |log return| share; ATR upgrade when OHLC threads to the sentinel (gap named)",
         "spread_tier": "unmeasured (no quote data at L0, declared)",
-        "stamped_on": "2026-09-11",
+        "stamped_on": "2026-09-16",
         "timeframe_labels": {
           "1d": {
             "basis": "OHLC or vetted-venue volume absent \u2014 unmeasured, never guessed (P-R34)",
@@ -369,21 +279,21 @@
       "asset_class": "crypto",
       "bucket_id": null,
       "bucket_weight": null,
-      "index_value": 0.1604652061557226,
+      "index_value": 0.1592825476815745,
       "instrument": "VELVET-USD",
       "patch_id": "crypto/global/board-admitted",
       "pin_reason": null,
       "pinned": false,
-      "rank_basis": "L0 sentinel v1 rank 13/53: daily vol 0.16047 over 419 bars; allocator focus order across patches (attention index v1, grade E), vol tie-break within a patch",
-      "recorded_on": "2026-09-11",
+      "rank_basis": "L0 sentinel v1 rank 10/64: daily vol 0.15928 over 433 bars; allocator focus order across patches (attention index v1, grade E), vol tie-break within a patch",
+      "recorded_on": "2026-09-16",
       "screen_ref": "approved:screening board: UNREVIEWED \u2014 OPERATOR RULING 2026-09-08: admitted pending review \u2014 NO FUNCTION SCREEN HAS RUN on this token; review owed, standing amber on the health surface until re-categorised by actual function research (grade-B framework); auto-admitted per the 2026-09-04 governance amendment; operator review queued, not awaited (2026-09-08)",
       "screen_status": "approved",
       "stamps": {
         "liquidity_tier": "unmeasured (no vetted volume)",
-        "movement": 0.041132,
+        "movement": 0.041313,
         "movement_basis": "median |log return| share; ATR upgrade when OHLC threads to the sentinel (gap named)",
         "spread_tier": "unmeasured (no quote data at L0, declared)",
-        "stamped_on": "2026-09-11",
+        "stamped_on": "2026-09-16",
         "timeframe_labels": {
           "1d": {
             "basis": "OHLC or vetted-venue volume absent \u2014 unmeasured, never guessed (P-R34)",
@@ -399,21 +309,21 @@
       "asset_class": "crypto",
       "bucket_id": null,
       "bucket_weight": null,
-      "index_value": 0.1391684484996759,
+      "index_value": 0.13774837565313644,
       "instrument": "RIVER-USD",
       "patch_id": "crypto/global/board-admitted",
       "pin_reason": null,
       "pinned": false,
-      "rank_basis": "L0 sentinel v1 rank 14/53: daily vol 0.13917 over 345 bars; allocator focus order across patches (attention index v1, grade E), vol tie-break within a patch",
-      "recorded_on": "2026-09-11",
+      "rank_basis": "L0 sentinel v1 rank 11/64: daily vol 0.13775 over 359 bars; allocator focus order across patches (attention index v1, grade E), vol tie-break within a patch",
+      "recorded_on": "2026-09-16",
       "screen_ref": "approved:screening board: UNREVIEWED \u2014 OPERATOR RULING 2026-09-08: admitted pending review \u2014 NO FUNCTION SCREEN HAS RUN on this token; review owed, standing amber on the health surface until re-categorised by actual function research (grade-B framework); auto-admitted per the 2026-09-04 governance amendment; operator review queued, not awaited (2026-09-08)",
       "screen_status": "approved",
       "stamps": {
         "liquidity_tier": "unmeasured (no vetted volume)",
-        "movement": 0.052683,
+        "movement": 0.05252,
         "movement_basis": "median |log return| share; ATR upgrade when OHLC threads to the sentinel (gap named)",
         "spread_tier": "unmeasured (no quote data at L0, declared)",
-        "stamped_on": "2026-09-11",
+        "stamped_on": "2026-09-16",
         "timeframe_labels": {
           "1d": {
             "basis": "OHLC or vetted-venue volume absent \u2014 unmeasured, never guessed (P-R34)",
@@ -429,21 +339,21 @@
       "asset_class": "crypto",
       "bucket_id": null,
       "bucket_weight": null,
-      "index_value": 0.11526919157208416,
+      "index_value": 0.11473985610641614,
       "instrument": "SWEAT-USD",
       "patch_id": "crypto/global/board-admitted",
       "pin_reason": null,
       "pinned": false,
-      "rank_basis": "L0 sentinel v1 rank 15/53: daily vol 0.11527 over 1451 bars; allocator focus order across patches (attention index v1, grade E), vol tie-break within a patch",
-      "recorded_on": "2026-09-11",
+      "rank_basis": "L0 sentinel v1 rank 12/64: daily vol 0.11474 over 1465 bars; allocator focus order across patches (attention index v1, grade E), vol tie-break within a patch",
+      "recorded_on": "2026-09-16",
       "screen_ref": "approved:screening board: GAMING_INFRA \u2014 game infrastructure \u2014 an engine, not a casino; gambling would fail, building does not (grade-B framework); auto-admitted per the 2026-09-04 governance amendment; operator review queued, not awaited (2026-09-08)",
       "screen_status": "approved",
       "stamps": {
         "liquidity_tier": "unmeasured (no vetted volume)",
-        "movement": 0.025156,
+        "movement": 0.025001,
         "movement_basis": "median |log return| share; ATR upgrade when OHLC threads to the sentinel (gap named)",
         "spread_tier": "unmeasured (no quote data at L0, declared)",
-        "stamped_on": "2026-09-11",
+        "stamped_on": "2026-09-16",
         "timeframe_labels": {
           "1d": {
             "basis": "OHLC or vetted-venue volume absent \u2014 unmeasured, never guessed (P-R34)",
@@ -459,21 +369,21 @@
       "asset_class": "crypto",
       "bucket_id": null,
       "bucket_weight": null,
-      "index_value": 0.11451211965634386,
+      "index_value": 0.11408236903185845,
       "instrument": "MSOL-USD",
       "patch_id": "crypto/global/lookthrough-admitted",
       "pin_reason": null,
       "pinned": false,
-      "rank_basis": "L0 sentinel v1 rank 16/53: daily vol 0.11451 over 1786 bars; allocator focus order across patches (attention index v1, grade E), vol tie-break within a patch",
-      "recorded_on": "2026-09-11",
+      "rank_basis": "L0 sentinel v1 rank 13/64: daily vol 0.11408 over 1800 bars; allocator focus order across patches (attention index v1, grade E), vol tie-break within a patch",
+      "recorded_on": "2026-09-16",
       "screen_ref": "approved:screening board: STAKING_DERIV NEEDS_LOOKTHROUGH \u2014 liquid-staking wrapper; PoS staking itself is accepted by several boards; OPERATOR RULING 2026-09-08 (addendum 216): admitted pending lookthrough \u2014 LOOKTHROUGH REVIEW OWED, standing amber until the open question is resolved per protocol (2026-09-08)",
       "screen_status": "approved",
       "stamps": {
         "liquidity_tier": "unmeasured (no vetted volume)",
-        "movement": 0.02606,
+        "movement": 0.02592,
         "movement_basis": "median |log return| share; ATR upgrade when OHLC threads to the sentinel (gap named)",
         "spread_tier": "unmeasured (no quote data at L0, declared)",
-        "stamped_on": "2026-09-11",
+        "stamped_on": "2026-09-16",
         "timeframe_labels": {
           "1d": {
             "basis": "OHLC or vetted-venue volume absent \u2014 unmeasured, never guessed (P-R34)",
@@ -489,13 +399,13 @@
       "asset_class": "crypto",
       "bucket_id": null,
       "bucket_weight": null,
-      "index_value": 0.11264260910496142,
+      "index_value": 0.11241016050281868,
       "instrument": "RBC-USD",
       "patch_id": "crypto/global/board-admitted",
       "pin_reason": null,
       "pinned": false,
-      "rank_basis": "L0 sentinel v1 rank 17/53: daily vol 0.11264 over 2150 bars; allocator focus order across patches (attention index v1, grade E), vol tie-break within a patch",
-      "recorded_on": "2026-09-11",
+      "rank_basis": "L0 sentinel v1 rank 14/64: daily vol 0.11241 over 2163 bars; allocator focus order across patches (attention index v1, grade E), vol tie-break within a patch",
+      "recorded_on": "2026-09-16",
       "screen_ref": "approved:screening board: UNREVIEWED \u2014 OPERATOR RULING 2026-09-08: admitted pending review \u2014 NO FUNCTION SCREEN HAS RUN on this token; review owed, standing amber on the health surface until re-categorised by actual function research (grade-B framework); auto-admitted per the 2026-09-04 governance amendment; operator review queued, not awaited (2026-09-08)",
       "screen_status": "approved",
       "stamps": {
@@ -503,7 +413,7 @@
         "movement": 0.033534,
         "movement_basis": "median |log return| share; ATR upgrade when OHLC threads to the sentinel (gap named)",
         "spread_tier": "unmeasured (no quote data at L0, declared)",
-        "stamped_on": "2026-09-11",
+        "stamped_on": "2026-09-16",
         "timeframe_labels": {
           "1d": {
             "basis": "OHLC or vetted-venue volume absent \u2014 unmeasured, never guessed (P-R34)",
@@ -519,13 +429,13 @@
       "asset_class": "crypto",
       "bucket_id": null,
       "bucket_weight": null,
-      "index_value": 0.11085141744061656,
+      "index_value": 0.11007474359143353,
       "instrument": "UXLINK-USD",
       "patch_id": "crypto/global/board-admitted",
       "pin_reason": null,
       "pinned": false,
-      "rank_basis": "L0 sentinel v1 rank 18/53: daily vol 0.11085 over 776 bars; allocator focus order across patches (attention index v1, grade E), vol tie-break within a patch",
-      "recorded_on": "2026-09-11",
+      "rank_basis": "L0 sentinel v1 rank 15/64: daily vol 0.11007 over 790 bars; allocator focus order across patches (attention index v1, grade E), vol tie-break within a patch",
+      "recorded_on": "2026-09-16",
       "screen_ref": "approved:screening board: UNREVIEWED \u2014 OPERATOR RULING 2026-09-08: admitted pending review \u2014 NO FUNCTION SCREEN HAS RUN on this token; review owed, standing amber on the health surface until re-categorised by actual function research (grade-B framework); auto-admitted per the 2026-09-04 governance amendment; operator review queued, not awaited (2026-09-08)",
       "screen_status": "approved",
       "stamps": {
@@ -533,7 +443,7 @@
         "movement": 0.034045,
         "movement_basis": "median |log return| share; ATR upgrade when OHLC threads to the sentinel (gap named)",
         "spread_tier": "unmeasured (no quote data at L0, declared)",
-        "stamped_on": "2026-09-11",
+        "stamped_on": "2026-09-16",
         "timeframe_labels": {
           "1d": {
             "basis": "OHLC or vetted-venue volume absent \u2014 unmeasured, never guessed (P-R34)",
@@ -549,21 +459,21 @@
       "asset_class": "crypto",
       "bucket_id": null,
       "bucket_weight": null,
-      "index_value": 0.10894444648667748,
+      "index_value": 0.10813095694125262,
       "instrument": "ZBCN-USD",
       "patch_id": "crypto/global/board-admitted",
       "pin_reason": null,
       "pinned": false,
-      "rank_basis": "L0 sentinel v1 rank 19/53: daily vol 0.10894 over 879 bars; allocator focus order across patches (attention index v1, grade E), vol tie-break within a patch",
-      "recorded_on": "2026-09-11",
+      "rank_basis": "L0 sentinel v1 rank 16/64: daily vol 0.10813 over 893 bars; allocator focus order across patches (attention index v1, grade E), vol tie-break within a patch",
+      "recorded_on": "2026-09-16",
       "screen_ref": "approved:screening board: UNREVIEWED \u2014 OPERATOR RULING 2026-09-08: admitted pending review \u2014 NO FUNCTION SCREEN HAS RUN on this token; review owed, standing amber on the health surface until re-categorised by actual function research (grade-B framework); auto-admitted per the 2026-09-04 governance amendment; operator review queued, not awaited (2026-09-08)",
       "screen_status": "approved",
       "stamps": {
         "liquidity_tier": "unmeasured (no vetted volume)",
-        "movement": 0.033665,
+        "movement": 0.032786,
         "movement_basis": "median |log return| share; ATR upgrade when OHLC threads to the sentinel (gap named)",
         "spread_tier": "unmeasured (no quote data at L0, declared)",
-        "stamped_on": "2026-09-11",
+        "stamped_on": "2026-09-16",
         "timeframe_labels": {
           "1d": {
             "basis": "OHLC or vetted-venue volume absent \u2014 unmeasured, never guessed (P-R34)",
@@ -579,21 +489,21 @@
       "asset_class": "crypto",
       "bucket_id": null,
       "bucket_weight": null,
-      "index_value": 0.10148150633870269,
+      "index_value": 0.10121248882540777,
       "instrument": "UNFI-USD",
       "patch_id": "crypto/global/board-admitted",
       "pin_reason": null,
       "pinned": false,
-      "rank_basis": "L0 sentinel v1 rank 20/53: daily vol 0.10148 over 2114 bars; allocator focus order across patches (attention index v1, grade E), vol tie-break within a patch",
-      "recorded_on": "2026-09-11",
+      "rank_basis": "L0 sentinel v1 rank 17/64: daily vol 0.10121 over 2127 bars; allocator focus order across patches (attention index v1, grade E), vol tie-break within a patch",
+      "recorded_on": "2026-09-16",
       "screen_ref": "approved:screening board: UNREVIEWED \u2014 OPERATOR RULING 2026-09-08: admitted pending review \u2014 NO FUNCTION SCREEN HAS RUN on this token; review owed, standing amber on the health surface until re-categorised by actual function research (grade-B framework); auto-admitted per the 2026-09-04 governance amendment; operator review queued, not awaited (2026-09-08)",
       "screen_status": "approved",
       "stamps": {
         "liquidity_tier": "unmeasured (no vetted volume)",
-        "movement": 0.034322,
+        "movement": 0.034217,
         "movement_basis": "median |log return| share; ATR upgrade when OHLC threads to the sentinel (gap named)",
         "spread_tier": "unmeasured (no quote data at L0, declared)",
-        "stamped_on": "2026-09-11",
+        "stamped_on": "2026-09-16",
         "timeframe_labels": {
           "1d": {
             "basis": "OHLC or vetted-venue volume absent \u2014 unmeasured, never guessed (P-R34)",
@@ -609,21 +519,21 @@
       "asset_class": "crypto",
       "bucket_id": null,
       "bucket_weight": null,
-      "index_value": 0.10039304806089405,
+      "index_value": 0.10015265005659751,
       "instrument": "LCX-USD",
       "patch_id": "crypto/global/board-admitted",
       "pin_reason": null,
       "pinned": false,
-      "rank_basis": "L0 sentinel v1 rank 21/53: daily vol 0.10039 over 2464 bars; allocator focus order across patches (attention index v1, grade E), vol tie-break within a patch",
-      "recorded_on": "2026-09-11",
+      "rank_basis": "L0 sentinel v1 rank 18/64: daily vol 0.10015 over 2477 bars; allocator focus order across patches (attention index v1, grade E), vol tie-break within a patch",
+      "recorded_on": "2026-09-16",
       "screen_ref": "approved:screening board: UNREVIEWED \u2014 OPERATOR RULING 2026-09-08: admitted pending review \u2014 NO FUNCTION SCREEN HAS RUN on this token; review owed, standing amber on the health surface until re-categorised by actual function research (grade-B framework); auto-admitted per the 2026-09-04 governance amendment; operator review queued, not awaited (2026-09-08)",
       "screen_status": "approved",
       "stamps": {
         "liquidity_tier": "unmeasured (no vetted volume)",
-        "movement": 0.037698,
+        "movement": 0.037457,
         "movement_basis": "median |log return| share; ATR upgrade when OHLC threads to the sentinel (gap named)",
         "spread_tier": "unmeasured (no quote data at L0, declared)",
-        "stamped_on": "2026-09-11",
+        "stamped_on": "2026-09-16",
         "timeframe_labels": {
           "1d": {
             "basis": "OHLC or vetted-venue volume absent \u2014 unmeasured, never guessed (P-R34)",
@@ -639,141 +549,21 @@
       "asset_class": "crypto",
       "bucket_id": null,
       "bucket_weight": null,
-      "index_value": 0.09876863120851184,
-      "instrument": "SAPIEN-USD",
-      "patch_id": "crypto/global/board-admitted",
-      "pin_reason": null,
-      "pinned": false,
-      "rank_basis": "L0 sentinel v1 rank 22/53: daily vol 0.09877 over 378 bars; allocator focus order across patches (attention index v1, grade E), vol tie-break within a patch",
-      "recorded_on": "2026-09-11",
-      "screen_ref": "approved:screening board: UNREVIEWED \u2014 OPERATOR RULING 2026-09-08: admitted pending review \u2014 NO FUNCTION SCREEN HAS RUN on this token; review owed, standing amber on the health surface until re-categorised by actual function research (grade-B framework); auto-admitted per the 2026-09-04 governance amendment; operator review queued, not awaited (2026-09-08)",
-      "screen_status": "approved",
-      "stamps": {
-        "liquidity_tier": "unmeasured (no vetted volume)",
-        "movement": 0.035197,
-        "movement_basis": "median |log return| share; ATR upgrade when OHLC threads to the sentinel (gap named)",
-        "spread_tier": "unmeasured (no quote data at L0, declared)",
-        "stamped_on": "2026-09-11",
-        "timeframe_labels": {
-          "1d": {
-            "basis": "OHLC or vetted-venue volume absent \u2014 unmeasured, never guessed (P-R34)",
-            "label": "UNMEASURED"
-          }
-        },
-        "use": "P-R38: priors and routing hints for the spawner (R-CL-30); NEVER gates; the judge has no access",
-        "vol_regime_label": "high"
-      },
-      "venue": "kraken"
-    },
-    {
-      "asset_class": "crypto",
-      "bucket_id": null,
-      "bucket_weight": null,
-      "index_value": 0.09859516898444501,
-      "instrument": "OOB-USD",
-      "patch_id": "crypto/global/board-admitted",
-      "pin_reason": null,
-      "pinned": false,
-      "rank_basis": "L0 sentinel v1 rank 23/53: daily vol 0.09860 over 294 bars; allocator focus order across patches (attention index v1, grade E), vol tie-break within a patch",
-      "recorded_on": "2026-09-11",
-      "screen_ref": "approved:screening board: UNREVIEWED \u2014 OPERATOR RULING 2026-09-08: admitted pending review \u2014 NO FUNCTION SCREEN HAS RUN on this token; review owed, standing amber on the health surface until re-categorised by actual function research (grade-B framework); auto-admitted per the 2026-09-04 governance amendment; operator review queued, not awaited (2026-09-08)",
-      "screen_status": "approved",
-      "stamps": {
-        "liquidity_tier": "unmeasured (no vetted volume)",
-        "movement": 0.024776,
-        "movement_basis": "median |log return| share; ATR upgrade when OHLC threads to the sentinel (gap named)",
-        "spread_tier": "unmeasured (no quote data at L0, declared)",
-        "stamped_on": "2026-09-11",
-        "timeframe_labels": {
-          "1d": {
-            "basis": "OHLC or vetted-venue volume absent \u2014 unmeasured, never guessed (P-R34)",
-            "label": "UNMEASURED"
-          }
-        },
-        "use": "P-R38: priors and routing hints for the spawner (R-CL-30); NEVER gates; the judge has no access",
-        "vol_regime_label": "high"
-      },
-      "venue": "kraken"
-    },
-    {
-      "asset_class": "crypto",
-      "bucket_id": null,
-      "bucket_weight": null,
-      "index_value": 0.09857473095882335,
-      "instrument": "EPT-USD",
-      "patch_id": "crypto/global/board-admitted",
-      "pin_reason": null,
-      "pinned": false,
-      "rank_basis": "L0 sentinel v1 rank 24/53: daily vol 0.09857 over 500 bars; allocator focus order across patches (attention index v1, grade E), vol tie-break within a patch",
-      "recorded_on": "2026-09-11",
-      "screen_ref": "approved:screening board: UNREVIEWED \u2014 OPERATOR RULING 2026-09-08: admitted pending review \u2014 NO FUNCTION SCREEN HAS RUN on this token; review owed, standing amber on the health surface until re-categorised by actual function research (grade-B framework); auto-admitted per the 2026-09-04 governance amendment; operator review queued, not awaited (2026-09-08)",
-      "screen_status": "approved",
-      "stamps": {
-        "liquidity_tier": "unmeasured (no vetted volume)",
-        "movement": 0.031955,
-        "movement_basis": "median |log return| share; ATR upgrade when OHLC threads to the sentinel (gap named)",
-        "spread_tier": "unmeasured (no quote data at L0, declared)",
-        "stamped_on": "2026-09-11",
-        "timeframe_labels": {
-          "1d": {
-            "basis": "OHLC or vetted-venue volume absent \u2014 unmeasured, never guessed (P-R34)",
-            "label": "UNMEASURED"
-          }
-        },
-        "use": "P-R38: priors and routing hints for the spawner (R-CL-30); NEVER gates; the judge has no access",
-        "vol_regime_label": "high"
-      },
-      "venue": "kraken"
-    },
-    {
-      "asset_class": "crypto",
-      "bucket_id": null,
-      "bucket_weight": null,
-      "index_value": 0.09703785488055544,
-      "instrument": "RPL-USD",
-      "patch_id": "crypto/global/lookthrough-admitted",
-      "pin_reason": null,
-      "pinned": false,
-      "rank_basis": "L0 sentinel v1 rank 25/53: daily vol 0.09704 over 2922 bars; allocator focus order across patches (attention index v1, grade E), vol tie-break within a patch",
-      "recorded_on": "2026-09-11",
-      "screen_ref": "approved:screening board: STAKING_DERIV NEEDS_LOOKTHROUGH \u2014 liquid-staking wrapper; PoS staking itself is accepted by several boards; OPERATOR RULING 2026-09-08 (addendum 216): admitted pending lookthrough \u2014 LOOKTHROUGH REVIEW OWED, standing amber until the open question is resolved per protocol (2026-09-08)",
-      "screen_status": "approved",
-      "stamps": {
-        "liquidity_tier": "unmeasured (no vetted volume)",
-        "movement": 0.030961,
-        "movement_basis": "median |log return| share; ATR upgrade when OHLC threads to the sentinel (gap named)",
-        "spread_tier": "unmeasured (no quote data at L0, declared)",
-        "stamped_on": "2026-09-11",
-        "timeframe_labels": {
-          "1d": {
-            "basis": "OHLC or vetted-venue volume absent \u2014 unmeasured, never guessed (P-R34)",
-            "label": "UNMEASURED"
-          }
-        },
-        "use": "P-R38: priors and routing hints for the spawner (R-CL-30); NEVER gates; the judge has no access",
-        "vol_regime_label": "high"
-      },
-      "venue": "kraken"
-    },
-    {
-      "asset_class": "crypto",
-      "bucket_id": null,
-      "bucket_weight": null,
-      "index_value": 0.09618058051112889,
+      "index_value": 0.09728728820885964,
       "instrument": "IDEX-USD",
       "patch_id": "crypto/global/lookthrough-admitted",
       "pin_reason": null,
       "pinned": false,
-      "rank_basis": "L0 sentinel v1 rank 26/53: daily vol 0.09618 over 2672 bars; allocator focus order across patches (attention index v1, grade E), vol tie-break within a patch",
-      "recorded_on": "2026-09-11",
+      "rank_basis": "L0 sentinel v1 rank 19/64: daily vol 0.09729 over 2685 bars; allocator focus order across patches (attention index v1, grade E), vol tie-break within a patch",
+      "recorded_on": "2026-09-16",
       "screen_ref": "approved:screening board: DEX_SPOT NEEDS_LOOKTHROUGH \u2014 spot AMM exchange is widely held permissible; attached lending arms vary by protocol; OPERATOR RULING 2026-09-08 (addendum 216): admitted pending lookthrough \u2014 LOOKTHROUGH REVIEW OWED, standing amber until the open question is resolved per protocol (2026-09-08)",
       "screen_status": "approved",
       "stamps": {
         "liquidity_tier": "unmeasured (no vetted volume)",
-        "movement": 0.032576,
+        "movement": 0.032491,
         "movement_basis": "median |log return| share; ATR upgrade when OHLC threads to the sentinel (gap named)",
         "spread_tier": "unmeasured (no quote data at L0, declared)",
-        "stamped_on": "2026-09-11",
+        "stamped_on": "2026-09-16",
         "timeframe_labels": {
           "1d": {
             "basis": "OHLC or vetted-venue volume absent \u2014 unmeasured, never guessed (P-R34)",
@@ -789,21 +579,21 @@
       "asset_class": "crypto",
       "bucket_id": null,
       "bucket_weight": null,
-      "index_value": 0.0956985472098957,
-      "instrument": "STBL-USD",
+      "index_value": 0.09728054070524286,
+      "instrument": "EPT-USD",
       "patch_id": "crypto/global/board-admitted",
       "pin_reason": null,
       "pinned": false,
-      "rank_basis": "L0 sentinel v1 rank 27/53: daily vol 0.09570 over 351 bars; allocator focus order across patches (attention index v1, grade E), vol tie-break within a patch",
-      "recorded_on": "2026-09-11",
+      "rank_basis": "L0 sentinel v1 rank 20/64: daily vol 0.09728 over 514 bars; allocator focus order across patches (attention index v1, grade E), vol tie-break within a patch",
+      "recorded_on": "2026-09-16",
       "screen_ref": "approved:screening board: UNREVIEWED \u2014 OPERATOR RULING 2026-09-08: admitted pending review \u2014 NO FUNCTION SCREEN HAS RUN on this token; review owed, standing amber on the health surface until re-categorised by actual function research (grade-B framework); auto-admitted per the 2026-09-04 governance amendment; operator review queued, not awaited (2026-09-08)",
       "screen_status": "approved",
       "stamps": {
         "liquidity_tier": "unmeasured (no vetted volume)",
-        "movement": 0.03582,
+        "movement": 0.031499,
         "movement_basis": "median |log return| share; ATR upgrade when OHLC threads to the sentinel (gap named)",
         "spread_tier": "unmeasured (no quote data at L0, declared)",
-        "stamped_on": "2026-09-11",
+        "stamped_on": "2026-09-16",
         "timeframe_labels": {
           "1d": {
             "basis": "OHLC or vetted-venue volume absent \u2014 unmeasured, never guessed (P-R34)",
@@ -819,21 +609,21 @@
       "asset_class": "crypto",
       "bucket_id": null,
       "bucket_weight": null,
-      "index_value": 0.09545098252982591,
-      "instrument": "KTA-USD",
+      "index_value": 0.0971321728449355,
+      "instrument": "SAPIEN-USD",
       "patch_id": "crypto/global/board-admitted",
       "pin_reason": null,
       "pinned": false,
-      "rank_basis": "L0 sentinel v1 rank 28/53: daily vol 0.09545 over 519 bars; allocator focus order across patches (attention index v1, grade E), vol tie-break within a patch",
-      "recorded_on": "2026-09-11",
+      "rank_basis": "L0 sentinel v1 rank 21/64: daily vol 0.09713 over 392 bars; allocator focus order across patches (attention index v1, grade E), vol tie-break within a patch",
+      "recorded_on": "2026-09-16",
       "screen_ref": "approved:screening board: UNREVIEWED \u2014 OPERATOR RULING 2026-09-08: admitted pending review \u2014 NO FUNCTION SCREEN HAS RUN on this token; review owed, standing amber on the health surface until re-categorised by actual function research (grade-B framework); auto-admitted per the 2026-09-04 governance amendment; operator review queued, not awaited (2026-09-08)",
       "screen_status": "approved",
       "stamps": {
         "liquidity_tier": "unmeasured (no vetted volume)",
-        "movement": 0.045906,
+        "movement": 0.034629,
         "movement_basis": "median |log return| share; ATR upgrade when OHLC threads to the sentinel (gap named)",
         "spread_tier": "unmeasured (no quote data at L0, declared)",
-        "stamped_on": "2026-09-11",
+        "stamped_on": "2026-09-16",
         "timeframe_labels": {
           "1d": {
             "basis": "OHLC or vetted-venue volume absent \u2014 unmeasured, never guessed (P-R34)",
@@ -849,141 +639,21 @@
       "asset_class": "crypto",
       "bucket_id": null,
       "bucket_weight": null,
-      "index_value": 0.0944482627954884,
-      "instrument": "DENT-USD",
-      "patch_id": "crypto/global/board-admitted",
+      "index_value": 0.09683733513415548,
+      "instrument": "RPL-USD",
+      "patch_id": "crypto/global/lookthrough-admitted",
       "pin_reason": null,
       "pinned": false,
-      "rank_basis": "L0 sentinel v1 rank 29/53: daily vol 0.09445 over 3308 bars; allocator focus order across patches (attention index v1, grade E), vol tie-break within a patch",
-      "recorded_on": "2026-09-11",
-      "screen_ref": "approved:screening board: DEPIN \u2014 physical-infrastructure network; fee-for-service (grade-B framework); auto-admitted per the 2026-09-04 governance amendment; operator review queued, not awaited (2026-09-08)",
-      "screen_status": "approved",
-      "stamps": {
-        "liquidity_tier": "unmeasured (no vetted volume)",
-        "movement": 0.033507,
-        "movement_basis": "median |log return| share; ATR upgrade when OHLC threads to the sentinel (gap named)",
-        "spread_tier": "unmeasured (no quote data at L0, declared)",
-        "stamped_on": "2026-09-11",
-        "timeframe_labels": {
-          "1d": {
-            "basis": "OHLC or vetted-venue volume absent \u2014 unmeasured, never guessed (P-R34)",
-            "label": "UNMEASURED"
-          }
-        },
-        "use": "P-R38: priors and routing hints for the spawner (R-CL-30); NEVER gates; the judge has no access",
-        "vol_regime_label": "high"
-      },
-      "venue": "kraken"
-    },
-    {
-      "asset_class": "crypto",
-      "bucket_id": null,
-      "bucket_weight": null,
-      "index_value": 0.09279594165196343,
-      "instrument": "EDGE-USD",
-      "patch_id": "crypto/global/board-admitted",
-      "pin_reason": null,
-      "pinned": false,
-      "rank_basis": "L0 sentinel v1 rank 30/53: daily vol 0.09280 over 2849 bars; allocator focus order across patches (attention index v1, grade E), vol tie-break within a patch",
-      "recorded_on": "2026-09-11",
-      "screen_ref": "approved:screening board: UNREVIEWED \u2014 OPERATOR RULING 2026-09-08: admitted pending review \u2014 NO FUNCTION SCREEN HAS RUN on this token; review owed, standing amber on the health surface until re-categorised by actual function research (grade-B framework); auto-admitted per the 2026-09-04 governance amendment; operator review queued, not awaited (2026-09-08)",
-      "screen_status": "approved",
-      "stamps": {
-        "liquidity_tier": "unmeasured (no vetted volume)",
-        "movement": 0.03533,
-        "movement_basis": "median |log return| share; ATR upgrade when OHLC threads to the sentinel (gap named)",
-        "spread_tier": "unmeasured (no quote data at L0, declared)",
-        "stamped_on": "2026-09-11",
-        "timeframe_labels": {
-          "1d": {
-            "basis": "OHLC or vetted-venue volume absent \u2014 unmeasured, never guessed (P-R34)",
-            "label": "UNMEASURED"
-          }
-        },
-        "use": "P-R38: priors and routing hints for the spawner (R-CL-30); NEVER gates; the judge has no access",
-        "vol_regime_label": "high"
-      },
-      "venue": "kraken"
-    },
-    {
-      "asset_class": "crypto",
-      "bucket_id": null,
-      "bucket_weight": null,
-      "index_value": 0.09154332724125193,
-      "instrument": "JASMY-USD",
-      "patch_id": "crypto/global/board-admitted",
-      "pin_reason": null,
-      "pinned": false,
-      "rank_basis": "L0 sentinel v1 rank 31/53: daily vol 0.09154 over 2029 bars; allocator focus order across patches (attention index v1, grade E), vol tie-break within a patch",
-      "recorded_on": "2026-09-11",
-      "screen_ref": "approved:screening board: IOT \u2014 machine-network infrastructure (grade-B framework); auto-admitted per the 2026-09-04 governance amendment; operator review queued, not awaited (2026-09-08)",
-      "screen_status": "approved",
-      "stamps": {
-        "liquidity_tier": "unmeasured (no vetted volume)",
-        "movement": 0.032462,
-        "movement_basis": "median |log return| share; ATR upgrade when OHLC threads to the sentinel (gap named)",
-        "spread_tier": "unmeasured (no quote data at L0, declared)",
-        "stamped_on": "2026-09-11",
-        "timeframe_labels": {
-          "1d": {
-            "basis": "OHLC or vetted-venue volume absent \u2014 unmeasured, never guessed (P-R34)",
-            "label": "UNMEASURED"
-          }
-        },
-        "use": "P-R38: priors and routing hints for the spawner (R-CL-30); NEVER gates; the judge has no access",
-        "vol_regime_label": "high"
-      },
-      "venue": "kraken"
-    },
-    {
-      "asset_class": "crypto",
-      "bucket_id": null,
-      "bucket_weight": null,
-      "index_value": 0.09013221727832511,
-      "instrument": "KIN-USD",
-      "patch_id": "crypto/global/board-admitted",
-      "pin_reason": null,
-      "pinned": false,
-      "rank_basis": "L0 sentinel v1 rank 32/53: daily vol 0.09013 over 3261 bars; allocator focus order across patches (attention index v1, grade E), vol tie-break within a patch",
-      "recorded_on": "2026-09-11",
-      "screen_ref": "approved:screening board: PAYMENT \u2014 medium of exchange; nothing intrinsic pays interest (grade-B framework); auto-admitted per the 2026-09-04 governance amendment; operator review queued, not awaited (2026-09-08)",
-      "screen_status": "approved",
-      "stamps": {
-        "liquidity_tier": "unmeasured (no vetted volume)",
-        "movement": 0.032977,
-        "movement_basis": "median |log return| share; ATR upgrade when OHLC threads to the sentinel (gap named)",
-        "spread_tier": "unmeasured (no quote data at L0, declared)",
-        "stamped_on": "2026-09-11",
-        "timeframe_labels": {
-          "1d": {
-            "basis": "OHLC or vetted-venue volume absent \u2014 unmeasured, never guessed (P-R34)",
-            "label": "UNMEASURED"
-          }
-        },
-        "use": "P-R38: priors and routing hints for the spawner (R-CL-30); NEVER gates; the judge has no access",
-        "vol_regime_label": "high"
-      },
-      "venue": "kraken"
-    },
-    {
-      "asset_class": "crypto",
-      "bucket_id": null,
-      "bucket_weight": null,
-      "index_value": 0.08885788354663472,
-      "instrument": "TLM-USD",
-      "patch_id": "crypto/global/board-admitted",
-      "pin_reason": null,
-      "pinned": false,
-      "rank_basis": "L0 sentinel v1 rank 33/53: daily vol 0.08886 over 1969 bars; allocator focus order across patches (attention index v1, grade E), vol tie-break within a patch",
-      "recorded_on": "2026-09-11",
-      "screen_ref": "approved:screening board: GAMING_INFRA \u2014 game infrastructure \u2014 an engine, not a casino; gambling would fail, building does not (grade-B framework); auto-admitted per the 2026-09-04 governance amendment; operator review queued, not awaited (2026-09-08)",
+      "rank_basis": "L0 sentinel v1 rank 22/64: daily vol 0.09684 over 2935 bars; allocator focus order across patches (attention index v1, grade E), vol tie-break within a patch",
+      "recorded_on": "2026-09-16",
+      "screen_ref": "approved:screening board: STAKING_DERIV NEEDS_LOOKTHROUGH \u2014 liquid-staking wrapper; PoS staking itself is accepted by several boards; OPERATOR RULING 2026-09-08 (addendum 216): admitted pending lookthrough \u2014 LOOKTHROUGH REVIEW OWED, standing amber until the open question is resolved per protocol (2026-09-08)",
       "screen_status": "approved",
       "stamps": {
         "liquidity_tier": "unmeasured (no vetted volume)",
         "movement": 0.030897,
         "movement_basis": "median |log return| share; ATR upgrade when OHLC threads to the sentinel (gap named)",
         "spread_tier": "unmeasured (no quote data at L0, declared)",
-        "stamped_on": "2026-09-11",
+        "stamped_on": "2026-09-16",
         "timeframe_labels": {
           "1d": {
             "basis": "OHLC or vetted-venue volume absent \u2014 unmeasured, never guessed (P-R34)",
@@ -999,51 +669,21 @@
       "asset_class": "crypto",
       "bucket_id": null,
       "bucket_weight": null,
-      "index_value": 0.08839044769709178,
-      "instrument": "VIRTUAL-USD",
+      "index_value": 0.09663076747028333,
+      "instrument": "OOB-USD",
       "patch_id": "crypto/global/board-admitted",
       "pin_reason": null,
       "pinned": false,
-      "rank_basis": "L0 sentinel v1 rank 34/53: daily vol 0.08839 over 930 bars; allocator focus order across patches (attention index v1, grade E), vol tie-break within a patch",
-      "recorded_on": "2026-09-11",
-      "screen_ref": "approved:screening board: COMPUTE \u2014 compute/AI network; fee-for-service (grade-B framework); auto-admitted per the 2026-09-04 governance amendment; operator review queued, not awaited (2026-09-08)",
-      "screen_status": "approved",
-      "stamps": {
-        "liquidity_tier": "unmeasured (no vetted volume)",
-        "movement": 0.04218,
-        "movement_basis": "median |log return| share; ATR upgrade when OHLC threads to the sentinel (gap named)",
-        "spread_tier": "unmeasured (no quote data at L0, declared)",
-        "stamped_on": "2026-09-11",
-        "timeframe_labels": {
-          "1d": {
-            "basis": "OHLC or vetted-venue volume absent \u2014 unmeasured, never guessed (P-R34)",
-            "label": "UNMEASURED"
-          }
-        },
-        "use": "P-R38: priors and routing hints for the spawner (R-CL-30); NEVER gates; the judge has no access",
-        "vol_regime_label": "high"
-      },
-      "venue": "kraken"
-    },
-    {
-      "asset_class": "crypto",
-      "bucket_id": null,
-      "bucket_weight": null,
-      "index_value": 0.0881355230349893,
-      "instrument": "RARI-USD",
-      "patch_id": "crypto/global/board-admitted",
-      "pin_reason": null,
-      "pinned": false,
-      "rank_basis": "L0 sentinel v1 rank 35/53: daily vol 0.08814 over 2235 bars; allocator focus order across patches (attention index v1, grade E), vol tie-break within a patch",
-      "recorded_on": "2026-09-11",
+      "rank_basis": "L0 sentinel v1 rank 23/64: daily vol 0.09663 over 308 bars; allocator focus order across patches (attention index v1, grade E), vol tie-break within a patch",
+      "recorded_on": "2026-09-16",
       "screen_ref": "approved:screening board: UNREVIEWED \u2014 OPERATOR RULING 2026-09-08: admitted pending review \u2014 NO FUNCTION SCREEN HAS RUN on this token; review owed, standing amber on the health surface until re-categorised by actual function research (grade-B framework); auto-admitted per the 2026-09-04 governance amendment; operator review queued, not awaited (2026-09-08)",
       "screen_status": "approved",
       "stamps": {
         "liquidity_tier": "unmeasured (no vetted volume)",
-        "movement": 0.0277,
+        "movement": 0.023089,
         "movement_basis": "median |log return| share; ATR upgrade when OHLC threads to the sentinel (gap named)",
         "spread_tier": "unmeasured (no quote data at L0, declared)",
-        "stamped_on": "2026-09-11",
+        "stamped_on": "2026-09-16",
         "timeframe_labels": {
           "1d": {
             "basis": "OHLC or vetted-venue volume absent \u2014 unmeasured, never guessed (P-R34)",
@@ -1059,21 +699,21 @@
       "asset_class": "crypto",
       "bucket_id": null,
       "bucket_weight": null,
-      "index_value": 0.08813105437670714,
-      "instrument": "ALPHA-USD",
+      "index_value": 0.09467300120474423,
+      "instrument": "KTA-USD",
       "patch_id": "crypto/global/board-admitted",
       "pin_reason": null,
       "pinned": false,
-      "rank_basis": "L0 sentinel v1 rank 36/53: daily vol 0.08813 over 2154 bars; allocator focus order across patches (attention index v1, grade E), vol tie-break within a patch",
-      "recorded_on": "2026-09-11",
+      "rank_basis": "L0 sentinel v1 rank 24/64: daily vol 0.09467 over 533 bars; allocator focus order across patches (attention index v1, grade E), vol tie-break within a patch",
+      "recorded_on": "2026-09-16",
       "screen_ref": "approved:screening board: UNREVIEWED \u2014 OPERATOR RULING 2026-09-08: admitted pending review \u2014 NO FUNCTION SCREEN HAS RUN on this token; review owed, standing amber on the health surface until re-categorised by actual function research (grade-B framework); auto-admitted per the 2026-09-04 governance amendment; operator review queued, not awaited (2026-09-08)",
       "screen_status": "approved",
       "stamps": {
         "liquidity_tier": "unmeasured (no vetted volume)",
-        "movement": 0.033523,
+        "movement": 0.045947,
         "movement_basis": "median |log return| share; ATR upgrade when OHLC threads to the sentinel (gap named)",
         "spread_tier": "unmeasured (no quote data at L0, declared)",
-        "stamped_on": "2026-09-11",
+        "stamped_on": "2026-09-16",
         "timeframe_labels": {
           "1d": {
             "basis": "OHLC or vetted-venue volume absent \u2014 unmeasured, never guessed (P-R34)",
@@ -1089,111 +729,21 @@
       "asset_class": "crypto",
       "bucket_id": null,
       "bucket_weight": null,
-      "index_value": 0.08691104505591807,
-      "instrument": "TNSR-USD",
+      "index_value": 0.09438750201439618,
+      "instrument": "DENT-USD",
       "patch_id": "crypto/global/board-admitted",
       "pin_reason": null,
       "pinned": false,
-      "rank_basis": "L0 sentinel v1 rank 37/53: daily vol 0.08691 over 877 bars; allocator focus order across patches (attention index v1, grade E), vol tie-break within a patch",
-      "recorded_on": "2026-09-11",
-      "screen_ref": "approved:screening board: UNREVIEWED \u2014 OPERATOR RULING 2026-09-08: admitted pending review \u2014 NO FUNCTION SCREEN HAS RUN on this token; review owed, standing amber on the health surface until re-categorised by actual function research (grade-B framework); auto-admitted per the 2026-09-04 governance amendment; operator review queued, not awaited (2026-09-08)",
-      "screen_status": "approved",
-      "stamps": {
-        "liquidity_tier": "unmeasured (no vetted volume)",
-        "movement": 0.032958,
-        "movement_basis": "median |log return| share; ATR upgrade when OHLC threads to the sentinel (gap named)",
-        "spread_tier": "unmeasured (no quote data at L0, declared)",
-        "stamped_on": "2026-09-11",
-        "timeframe_labels": {
-          "1d": {
-            "basis": "OHLC or vetted-venue volume absent \u2014 unmeasured, never guessed (P-R34)",
-            "label": "UNMEASURED"
-          }
-        },
-        "use": "P-R38: priors and routing hints for the spawner (R-CL-30); NEVER gates; the judge has no access",
-        "vol_regime_label": "high"
-      },
-      "venue": "kraken"
-    },
-    {
-      "asset_class": "crypto",
-      "bucket_id": null,
-      "bucket_weight": null,
-      "index_value": 0.08662467720249015,
-      "instrument": "AVNT-USD",
-      "patch_id": "crypto/global/board-admitted",
-      "pin_reason": null,
-      "pinned": false,
-      "rank_basis": "L0 sentinel v1 rank 38/53: daily vol 0.08662 over 358 bars; allocator focus order across patches (attention index v1, grade E), vol tie-break within a patch",
-      "recorded_on": "2026-09-11",
-      "screen_ref": "approved:screening board: UNREVIEWED \u2014 OPERATOR RULING 2026-09-08: admitted pending review \u2014 NO FUNCTION SCREEN HAS RUN on this token; review owed, standing amber on the health surface until re-categorised by actual function research (grade-B framework); auto-admitted per the 2026-09-04 governance amendment; operator review queued, not awaited (2026-09-08)",
-      "screen_status": "approved",
-      "stamps": {
-        "liquidity_tier": "unmeasured (no vetted volume)",
-        "movement": 0.033855,
-        "movement_basis": "median |log return| share; ATR upgrade when OHLC threads to the sentinel (gap named)",
-        "spread_tier": "unmeasured (no quote data at L0, declared)",
-        "stamped_on": "2026-09-11",
-        "timeframe_labels": {
-          "1d": {
-            "basis": "OHLC or vetted-venue volume absent \u2014 unmeasured, never guessed (P-R34)",
-            "label": "UNMEASURED"
-          }
-        },
-        "use": "P-R38: priors and routing hints for the spawner (R-CL-30); NEVER gates; the judge has no access",
-        "vol_regime_label": "high"
-      },
-      "venue": "kraken"
-    },
-    {
-      "asset_class": "crypto",
-      "bucket_id": null,
-      "bucket_weight": null,
-      "index_value": 0.08595769329415784,
-      "instrument": "PRO-USD",
-      "patch_id": "crypto/global/board-admitted",
-      "pin_reason": null,
-      "pinned": false,
-      "rank_basis": "L0 sentinel v1 rank 39/53: daily vol 0.08596 over 3270 bars; allocator focus order across patches (attention index v1, grade E), vol tie-break within a patch",
-      "recorded_on": "2026-09-11",
-      "screen_ref": "approved:screening board: UNREVIEWED \u2014 OPERATOR RULING 2026-09-08: admitted pending review \u2014 NO FUNCTION SCREEN HAS RUN on this token; review owed, standing amber on the health surface until re-categorised by actual function research (grade-B framework); auto-admitted per the 2026-09-04 governance amendment; operator review queued, not awaited (2026-09-08)",
-      "screen_status": "approved",
-      "stamps": {
-        "liquidity_tier": "unmeasured (no vetted volume)",
-        "movement": 0.031135,
-        "movement_basis": "median |log return| share; ATR upgrade when OHLC threads to the sentinel (gap named)",
-        "spread_tier": "unmeasured (no quote data at L0, declared)",
-        "stamped_on": "2026-09-11",
-        "timeframe_labels": {
-          "1d": {
-            "basis": "OHLC or vetted-venue volume absent \u2014 unmeasured, never guessed (P-R34)",
-            "label": "UNMEASURED"
-          }
-        },
-        "use": "P-R38: priors and routing hints for the spawner (R-CL-30); NEVER gates; the judge has no access",
-        "vol_regime_label": "high"
-      },
-      "venue": "kraken"
-    },
-    {
-      "asset_class": "crypto",
-      "bucket_id": null,
-      "bucket_weight": null,
-      "index_value": 0.08502695407637849,
-      "instrument": "XYO-USD",
-      "patch_id": "crypto/global/board-admitted",
-      "pin_reason": null,
-      "pinned": false,
-      "rank_basis": "L0 sentinel v1 rank 40/53: daily vol 0.08503 over 3025 bars; allocator focus order across patches (attention index v1, grade E), vol tie-break within a patch",
-      "recorded_on": "2026-09-11",
+      "rank_basis": "L0 sentinel v1 rank 25/64: daily vol 0.09439 over 3321 bars; allocator focus order across patches (attention index v1, grade E), vol tie-break within a patch",
+      "recorded_on": "2026-09-16",
       "screen_ref": "approved:screening board: DEPIN \u2014 physical-infrastructure network; fee-for-service (grade-B framework); auto-admitted per the 2026-09-04 governance amendment; operator review queued, not awaited (2026-09-08)",
       "screen_status": "approved",
       "stamps": {
         "liquidity_tier": "unmeasured (no vetted volume)",
-        "movement": 0.030311,
+        "movement": 0.033506,
         "movement_basis": "median |log return| share; ATR upgrade when OHLC threads to the sentinel (gap named)",
         "spread_tier": "unmeasured (no quote data at L0, declared)",
-        "stamped_on": "2026-09-11",
+        "stamped_on": "2026-09-16",
         "timeframe_labels": {
           "1d": {
             "basis": "OHLC or vetted-venue volume absent \u2014 unmeasured, never guessed (P-R34)",
@@ -1209,21 +759,21 @@
       "asset_class": "crypto",
       "bucket_id": null,
       "bucket_weight": null,
-      "index_value": 0.08472502332978472,
-      "instrument": "ENSO-USD",
+      "index_value": 0.09419005944604152,
+      "instrument": "STBL-USD",
       "patch_id": "crypto/global/board-admitted",
       "pin_reason": null,
       "pinned": false,
-      "rank_basis": "L0 sentinel v1 rank 41/53: daily vol 0.08473 over 323 bars; allocator focus order across patches (attention index v1, grade E), vol tie-break within a patch",
-      "recorded_on": "2026-09-11",
+      "rank_basis": "L0 sentinel v1 rank 26/64: daily vol 0.09419 over 365 bars; allocator focus order across patches (attention index v1, grade E), vol tie-break within a patch",
+      "recorded_on": "2026-09-16",
       "screen_ref": "approved:screening board: UNREVIEWED \u2014 OPERATOR RULING 2026-09-08: admitted pending review \u2014 NO FUNCTION SCREEN HAS RUN on this token; review owed, standing amber on the health surface until re-categorised by actual function research (grade-B framework); auto-admitted per the 2026-09-04 governance amendment; operator review queued, not awaited (2026-09-08)",
       "screen_status": "approved",
       "stamps": {
         "liquidity_tier": "unmeasured (no vetted volume)",
-        "movement": 0.031087,
+        "movement": 0.035437,
         "movement_basis": "median |log return| share; ATR upgrade when OHLC threads to the sentinel (gap named)",
         "spread_tier": "unmeasured (no quote data at L0, declared)",
-        "stamped_on": "2026-09-11",
+        "stamped_on": "2026-09-16",
         "timeframe_labels": {
           "1d": {
             "basis": "OHLC or vetted-venue volume absent \u2014 unmeasured, never guessed (P-R34)",
@@ -1239,21 +789,21 @@
       "asset_class": "crypto",
       "bucket_id": null,
       "bucket_weight": null,
-      "index_value": 0.08454370765768074,
-      "instrument": "SUKU-USD",
+      "index_value": 0.09260546376744505,
+      "instrument": "EDGE-USD",
       "patch_id": "crypto/global/board-admitted",
       "pin_reason": null,
       "pinned": false,
-      "rank_basis": "L0 sentinel v1 rank 42/53: daily vol 0.08454 over 2220 bars; allocator focus order across patches (attention index v1, grade E), vol tie-break within a patch",
-      "recorded_on": "2026-09-11",
+      "rank_basis": "L0 sentinel v1 rank 27/64: daily vol 0.09261 over 2862 bars; allocator focus order across patches (attention index v1, grade E), vol tie-break within a patch",
+      "recorded_on": "2026-09-16",
       "screen_ref": "approved:screening board: UNREVIEWED \u2014 OPERATOR RULING 2026-09-08: admitted pending review \u2014 NO FUNCTION SCREEN HAS RUN on this token; review owed, standing amber on the health surface until re-categorised by actual function research (grade-B framework); auto-admitted per the 2026-09-04 governance amendment; operator review queued, not awaited (2026-09-08)",
       "screen_status": "approved",
       "stamps": {
         "liquidity_tier": "unmeasured (no vetted volume)",
-        "movement": 0.02318,
+        "movement": 0.034956,
         "movement_basis": "median |log return| share; ATR upgrade when OHLC threads to the sentinel (gap named)",
         "spread_tier": "unmeasured (no quote data at L0, declared)",
-        "stamped_on": "2026-09-11",
+        "stamped_on": "2026-09-16",
         "timeframe_labels": {
           "1d": {
             "basis": "OHLC or vetted-venue volume absent \u2014 unmeasured, never guessed (P-R34)",
@@ -1269,21 +819,21 @@
       "asset_class": "crypto",
       "bucket_id": null,
       "bucket_weight": null,
-      "index_value": 0.0839276646629332,
-      "instrument": "KEY-USD",
+      "index_value": 0.09130300704307254,
+      "instrument": "JASMY-USD",
       "patch_id": "crypto/global/board-admitted",
       "pin_reason": null,
       "pinned": false,
-      "rank_basis": "L0 sentinel v1 rank 43/53: daily vol 0.08393 over 3152 bars; allocator focus order across patches (attention index v1, grade E), vol tie-break within a patch",
-      "recorded_on": "2026-09-11",
-      "screen_ref": "approved:screening board: UNREVIEWED \u2014 OPERATOR RULING 2026-09-08: admitted pending review \u2014 NO FUNCTION SCREEN HAS RUN on this token; review owed, standing amber on the health surface until re-categorised by actual function research (grade-B framework); auto-admitted per the 2026-09-04 governance amendment; operator review queued, not awaited (2026-09-08)",
+      "rank_basis": "L0 sentinel v1 rank 28/64: daily vol 0.09130 over 2042 bars; allocator focus order across patches (attention index v1, grade E), vol tie-break within a patch",
+      "recorded_on": "2026-09-16",
+      "screen_ref": "approved:screening board: IOT \u2014 machine-network infrastructure (grade-B framework); auto-admitted per the 2026-09-04 governance amendment; operator review queued, not awaited (2026-09-08)",
       "screen_status": "approved",
       "stamps": {
         "liquidity_tier": "unmeasured (no vetted volume)",
-        "movement": 0.032584,
+        "movement": 0.032382,
         "movement_basis": "median |log return| share; ATR upgrade when OHLC threads to the sentinel (gap named)",
         "spread_tier": "unmeasured (no quote data at L0, declared)",
-        "stamped_on": "2026-09-11",
+        "stamped_on": "2026-09-16",
         "timeframe_labels": {
           "1d": {
             "basis": "OHLC or vetted-venue volume absent \u2014 unmeasured, never guessed (P-R34)",
@@ -1299,231 +849,21 @@
       "asset_class": "crypto",
       "bucket_id": null,
       "bucket_weight": null,
-      "index_value": 0.08360438071021664,
-      "instrument": "GRIFFAIN-USD",
+      "index_value": 0.090056057360085,
+      "instrument": "KIN-USD",
       "patch_id": "crypto/global/board-admitted",
       "pin_reason": null,
       "pinned": false,
-      "rank_basis": "L0 sentinel v1 rank 44/53: daily vol 0.08360 over 565 bars; allocator focus order across patches (attention index v1, grade E), vol tie-break within a patch",
-      "recorded_on": "2026-09-11",
-      "screen_ref": "approved:screening board: UNREVIEWED \u2014 OPERATOR RULING 2026-09-08: admitted pending review \u2014 NO FUNCTION SCREEN HAS RUN on this token; review owed, standing amber on the health surface until re-categorised by actual function research (grade-B framework); auto-admitted per the 2026-09-04 governance amendment; operator review queued, not awaited (2026-09-08)",
-      "screen_status": "approved",
-      "stamps": {
-        "liquidity_tier": "unmeasured (no vetted volume)",
-        "movement": 0.042913,
-        "movement_basis": "median |log return| share; ATR upgrade when OHLC threads to the sentinel (gap named)",
-        "spread_tier": "unmeasured (no quote data at L0, declared)",
-        "stamped_on": "2026-09-11",
-        "timeframe_labels": {
-          "1d": {
-            "basis": "OHLC or vetted-venue volume absent \u2014 unmeasured, never guessed (P-R34)",
-            "label": "UNMEASURED"
-          }
-        },
-        "use": "P-R38: priors and routing hints for the spawner (R-CL-30); NEVER gates; the judge has no access",
-        "vol_regime_label": "high"
-      },
-      "venue": "kraken"
-    },
-    {
-      "asset_class": "crypto",
-      "bucket_id": null,
-      "bucket_weight": null,
-      "index_value": 0.0824072024019542,
-      "instrument": "PROMPT-USD",
-      "patch_id": "crypto/global/board-admitted",
-      "pin_reason": null,
-      "pinned": false,
-      "rank_basis": "L0 sentinel v1 rank 45/53: daily vol 0.08241 over 510 bars; allocator focus order across patches (attention index v1, grade E), vol tie-break within a patch",
-      "recorded_on": "2026-09-11",
-      "screen_ref": "approved:screening board: UNREVIEWED \u2014 OPERATOR RULING 2026-09-08: admitted pending review \u2014 NO FUNCTION SCREEN HAS RUN on this token; review owed, standing amber on the health surface until re-categorised by actual function research (grade-B framework); auto-admitted per the 2026-09-04 governance amendment; operator review queued, not awaited (2026-09-08)",
-      "screen_status": "approved",
-      "stamps": {
-        "liquidity_tier": "unmeasured (no vetted volume)",
-        "movement": 0.032795,
-        "movement_basis": "median |log return| share; ATR upgrade when OHLC threads to the sentinel (gap named)",
-        "spread_tier": "unmeasured (no quote data at L0, declared)",
-        "stamped_on": "2026-09-11",
-        "timeframe_labels": {
-          "1d": {
-            "basis": "OHLC or vetted-venue volume absent \u2014 unmeasured, never guessed (P-R34)",
-            "label": "UNMEASURED"
-          }
-        },
-        "use": "P-R38: priors and routing hints for the spawner (R-CL-30); NEVER gates; the judge has no access",
-        "vol_regime_label": "high"
-      },
-      "venue": "kraken"
-    },
-    {
-      "asset_class": "crypto",
-      "bucket_id": null,
-      "bucket_weight": null,
-      "index_value": 0.08208566897087904,
-      "instrument": "LSK-USD",
-      "patch_id": "crypto/global/board-admitted",
-      "pin_reason": null,
-      "pinned": false,
-      "rank_basis": "L0 sentinel v1 rank 46/53: daily vol 0.08209 over 3800 bars; allocator focus order across patches (attention index v1, grade E), vol tie-break within a patch",
-      "recorded_on": "2026-09-11",
-      "screen_ref": "approved:screening board: L2 \u2014 scaling infrastructure; utility token (grade-B framework); auto-admitted per the 2026-09-04 governance amendment; operator review queued, not awaited (2026-09-08)",
-      "screen_status": "approved",
-      "stamps": {
-        "liquidity_tier": "unmeasured (no vetted volume)",
-        "movement": 0.027302,
-        "movement_basis": "median |log return| share; ATR upgrade when OHLC threads to the sentinel (gap named)",
-        "spread_tier": "unmeasured (no quote data at L0, declared)",
-        "stamped_on": "2026-09-11",
-        "timeframe_labels": {
-          "1d": {
-            "basis": "OHLC or vetted-venue volume absent \u2014 unmeasured, never guessed (P-R34)",
-            "label": "UNMEASURED"
-          }
-        },
-        "use": "P-R38: priors and routing hints for the spawner (R-CL-30); NEVER gates; the judge has no access",
-        "vol_regime_label": "high"
-      },
-      "venue": "kraken"
-    },
-    {
-      "asset_class": "crypto",
-      "bucket_id": null,
-      "bucket_weight": null,
-      "index_value": 0.08138827523227223,
-      "instrument": "LPT-USD",
-      "patch_id": "crypto/global/board-admitted",
-      "pin_reason": null,
-      "pinned": false,
-      "rank_basis": "L0 sentinel v1 rank 47/53: daily vol 0.08139 over 2813 bars; allocator focus order across patches (attention index v1, grade E), vol tie-break within a patch",
-      "recorded_on": "2026-09-11",
-      "screen_ref": "approved:screening board: COMPUTE \u2014 compute/AI network; fee-for-service (grade-B framework); auto-admitted per the 2026-09-04 governance amendment; operator review queued, not awaited (2026-09-08)",
-      "screen_status": "approved",
-      "stamps": {
-        "liquidity_tier": "unmeasured (no vetted volume)",
-        "movement": 0.032305,
-        "movement_basis": "median |log return| share; ATR upgrade when OHLC threads to the sentinel (gap named)",
-        "spread_tier": "unmeasured (no quote data at L0, declared)",
-        "stamped_on": "2026-09-11",
-        "timeframe_labels": {
-          "1d": {
-            "basis": "OHLC or vetted-venue volume absent \u2014 unmeasured, never guessed (P-R34)",
-            "label": "UNMEASURED"
-          }
-        },
-        "use": "P-R38: priors and routing hints for the spawner (R-CL-30); NEVER gates; the judge has no access",
-        "vol_regime_label": "high"
-      },
-      "venue": "kraken"
-    },
-    {
-      "asset_class": "crypto",
-      "bucket_id": null,
-      "bucket_weight": null,
-      "index_value": 0.08128242156346455,
-      "instrument": "MERL-USD",
-      "patch_id": "crypto/global/board-admitted",
-      "pin_reason": null,
-      "pinned": false,
-      "rank_basis": "L0 sentinel v1 rank 48/53: daily vol 0.08128 over 866 bars; allocator focus order across patches (attention index v1, grade E), vol tie-break within a patch",
-      "recorded_on": "2026-09-11",
-      "screen_ref": "approved:screening board: L2 \u2014 scaling infrastructure; utility token (grade-B framework); auto-admitted per the 2026-09-04 governance amendment; operator review queued, not awaited (2026-09-08)",
-      "screen_status": "approved",
-      "stamps": {
-        "liquidity_tier": "unmeasured (no vetted volume)",
-        "movement": 0.040758,
-        "movement_basis": "median |log return| share; ATR upgrade when OHLC threads to the sentinel (gap named)",
-        "spread_tier": "unmeasured (no quote data at L0, declared)",
-        "stamped_on": "2026-09-11",
-        "timeframe_labels": {
-          "1d": {
-            "basis": "OHLC or vetted-venue volume absent \u2014 unmeasured, never guessed (P-R34)",
-            "label": "UNMEASURED"
-          }
-        },
-        "use": "P-R38: priors and routing hints for the spawner (R-CL-30); NEVER gates; the judge has no access",
-        "vol_regime_label": "high"
-      },
-      "venue": "kraken"
-    },
-    {
-      "asset_class": "crypto",
-      "bucket_id": null,
-      "bucket_weight": null,
-      "index_value": 0.08096826645493742,
-      "instrument": "NOS-USD",
-      "patch_id": "crypto/global/board-admitted",
-      "pin_reason": null,
-      "pinned": false,
-      "rank_basis": "L0 sentinel v1 rank 49/53: daily vol 0.08097 over 1689 bars; allocator focus order across patches (attention index v1, grade E), vol tie-break within a patch",
-      "recorded_on": "2026-09-11",
-      "screen_ref": "approved:screening board: COMPUTE \u2014 compute/AI network; fee-for-service (grade-B framework); auto-admitted per the 2026-09-04 governance amendment; operator review queued, not awaited (2026-09-08)",
-      "screen_status": "approved",
-      "stamps": {
-        "liquidity_tier": "unmeasured (no vetted volume)",
-        "movement": 0.022501,
-        "movement_basis": "median |log return| share; ATR upgrade when OHLC threads to the sentinel (gap named)",
-        "spread_tier": "unmeasured (no quote data at L0, declared)",
-        "stamped_on": "2026-09-11",
-        "timeframe_labels": {
-          "1d": {
-            "basis": "OHLC or vetted-venue volume absent \u2014 unmeasured, never guessed (P-R34)",
-            "label": "UNMEASURED"
-          }
-        },
-        "use": "P-R38: priors and routing hints for the spawner (R-CL-30); NEVER gates; the judge has no access",
-        "vol_regime_label": "high"
-      },
-      "venue": "kraken"
-    },
-    {
-      "asset_class": "crypto",
-      "bucket_id": null,
-      "bucket_weight": null,
-      "index_value": 0.08065117029596017,
-      "instrument": "WEMIX-USD",
-      "patch_id": "crypto/global/board-admitted",
-      "pin_reason": null,
-      "pinned": false,
-      "rank_basis": "L0 sentinel v1 rank 50/53: daily vol 0.08065 over 2134 bars; allocator focus order across patches (attention index v1, grade E), vol tie-break within a patch",
-      "recorded_on": "2026-09-11",
-      "screen_ref": "approved:screening board: GAMING_INFRA \u2014 game infrastructure \u2014 an engine, not a casino; gambling would fail, building does not (grade-B framework); auto-admitted per the 2026-09-04 governance amendment; operator review queued, not awaited (2026-09-08)",
-      "screen_status": "approved",
-      "stamps": {
-        "liquidity_tier": "unmeasured (no vetted volume)",
-        "movement": 0.023713,
-        "movement_basis": "median |log return| share; ATR upgrade when OHLC threads to the sentinel (gap named)",
-        "spread_tier": "unmeasured (no quote data at L0, declared)",
-        "stamped_on": "2026-09-11",
-        "timeframe_labels": {
-          "1d": {
-            "basis": "OHLC or vetted-venue volume absent \u2014 unmeasured, never guessed (P-R34)",
-            "label": "UNMEASURED"
-          }
-        },
-        "use": "P-R38: priors and routing hints for the spawner (R-CL-30); NEVER gates; the judge has no access",
-        "vol_regime_label": "high"
-      },
-      "venue": "kraken"
-    },
-    {
-      "asset_class": "crypto",
-      "bucket_id": null,
-      "bucket_weight": null,
-      "index_value": 0.07993928312145161,
-      "instrument": "ACH-USD",
-      "patch_id": "crypto/global/board-admitted",
-      "pin_reason": null,
-      "pinned": false,
-      "rank_basis": "L0 sentinel v1 rank 51/53: daily vol 0.07994 over 2184 bars; allocator focus order across patches (attention index v1, grade E), vol tie-break within a patch",
-      "recorded_on": "2026-09-11",
+      "rank_basis": "L0 sentinel v1 rank 29/64: daily vol 0.09006 over 3274 bars; allocator focus order across patches (attention index v1, grade E), vol tie-break within a patch",
+      "recorded_on": "2026-09-16",
       "screen_ref": "approved:screening board: PAYMENT \u2014 medium of exchange; nothing intrinsic pays interest (grade-B framework); auto-admitted per the 2026-09-04 governance amendment; operator review queued, not awaited (2026-09-08)",
       "screen_status": "approved",
       "stamps": {
         "liquidity_tier": "unmeasured (no vetted volume)",
-        "movement": 0.030254,
+        "movement": 0.032994,
         "movement_basis": "median |log return| share; ATR upgrade when OHLC threads to the sentinel (gap named)",
         "spread_tier": "unmeasured (no quote data at L0, declared)",
-        "stamped_on": "2026-09-11",
+        "stamped_on": "2026-09-16",
         "timeframe_labels": {
           "1d": {
             "basis": "OHLC or vetted-venue volume absent \u2014 unmeasured, never guessed (P-R34)",
@@ -1539,21 +879,21 @@
       "asset_class": "crypto",
       "bucket_id": null,
       "bucket_weight": null,
-      "index_value": 0.07987906656492379,
-      "instrument": "SOMI-USD",
+      "index_value": 0.08859156838674759,
+      "instrument": "TLM-USD",
       "patch_id": "crypto/global/board-admitted",
       "pin_reason": null,
       "pinned": false,
-      "rank_basis": "L0 sentinel v1 rank 52/53: daily vol 0.07988 over 365 bars; allocator focus order across patches (attention index v1, grade E), vol tie-break within a patch",
-      "recorded_on": "2026-09-11",
-      "screen_ref": "approved:screening board: L1 \u2014 base-layer infrastructure; utility token (grade-B framework); auto-admitted per the 2026-09-04 governance amendment; operator review queued, not awaited (2026-09-08)",
+      "rank_basis": "L0 sentinel v1 rank 30/64: daily vol 0.08859 over 1982 bars; allocator focus order across patches (attention index v1, grade E), vol tie-break within a patch",
+      "recorded_on": "2026-09-16",
+      "screen_ref": "approved:screening board: GAMING_INFRA \u2014 game infrastructure \u2014 an engine, not a casino; gambling would fail, building does not (grade-B framework); auto-admitted per the 2026-09-04 governance amendment; operator review queued, not awaited (2026-09-08)",
       "screen_status": "approved",
       "stamps": {
         "liquidity_tier": "unmeasured (no vetted volume)",
-        "movement": 0.027869,
+        "movement": 0.030838,
         "movement_basis": "median |log return| share; ATR upgrade when OHLC threads to the sentinel (gap named)",
         "spread_tier": "unmeasured (no quote data at L0, declared)",
-        "stamped_on": "2026-09-11",
+        "stamped_on": "2026-09-16",
         "timeframe_labels": {
           "1d": {
             "basis": "OHLC or vetted-venue volume absent \u2014 unmeasured, never guessed (P-R34)",
@@ -1569,25 +909,1015 @@
       "asset_class": "crypto",
       "bucket_id": null,
       "bucket_weight": null,
-      "index_value": 0.07935313270030007,
+      "index_value": 0.0879673474964918,
+      "instrument": "ALPHA-USD",
+      "patch_id": "crypto/global/board-admitted",
+      "pin_reason": null,
+      "pinned": false,
+      "rank_basis": "L0 sentinel v1 rank 31/64: daily vol 0.08797 over 2168 bars; allocator focus order across patches (attention index v1, grade E), vol tie-break within a patch",
+      "recorded_on": "2026-09-16",
+      "screen_ref": "approved:screening board: UNREVIEWED \u2014 OPERATOR RULING 2026-09-08: admitted pending review \u2014 NO FUNCTION SCREEN HAS RUN on this token; review owed, standing amber on the health surface until re-categorised by actual function research (grade-B framework); auto-admitted per the 2026-09-04 governance amendment; operator review queued, not awaited (2026-09-08)",
+      "screen_status": "approved",
+      "stamps": {
+        "liquidity_tier": "unmeasured (no vetted volume)",
+        "movement": 0.033623,
+        "movement_basis": "median |log return| share; ATR upgrade when OHLC threads to the sentinel (gap named)",
+        "spread_tier": "unmeasured (no quote data at L0, declared)",
+        "stamped_on": "2026-09-16",
+        "timeframe_labels": {
+          "1d": {
+            "basis": "OHLC or vetted-venue volume absent \u2014 unmeasured, never guessed (P-R34)",
+            "label": "UNMEASURED"
+          }
+        },
+        "use": "P-R38: priors and routing hints for the spawner (R-CL-30); NEVER gates; the judge has no access",
+        "vol_regime_label": "high"
+      },
+      "venue": "kraken"
+    },
+    {
+      "asset_class": "crypto",
+      "bucket_id": null,
+      "bucket_weight": null,
+      "index_value": 0.08791116669951315,
+      "instrument": "RARI-USD",
+      "patch_id": "crypto/global/board-admitted",
+      "pin_reason": null,
+      "pinned": false,
+      "rank_basis": "L0 sentinel v1 rank 32/64: daily vol 0.08791 over 2248 bars; allocator focus order across patches (attention index v1, grade E), vol tie-break within a patch",
+      "recorded_on": "2026-09-16",
+      "screen_ref": "approved:screening board: UNREVIEWED \u2014 OPERATOR RULING 2026-09-08: admitted pending review \u2014 NO FUNCTION SCREEN HAS RUN on this token; review owed, standing amber on the health surface until re-categorised by actual function research (grade-B framework); auto-admitted per the 2026-09-04 governance amendment; operator review queued, not awaited (2026-09-08)",
+      "screen_status": "approved",
+      "stamps": {
+        "liquidity_tier": "unmeasured (no vetted volume)",
+        "movement": 0.027681,
+        "movement_basis": "median |log return| share; ATR upgrade when OHLC threads to the sentinel (gap named)",
+        "spread_tier": "unmeasured (no quote data at L0, declared)",
+        "stamped_on": "2026-09-16",
+        "timeframe_labels": {
+          "1d": {
+            "basis": "OHLC or vetted-venue volume absent \u2014 unmeasured, never guessed (P-R34)",
+            "label": "UNMEASURED"
+          }
+        },
+        "use": "P-R38: priors and routing hints for the spawner (R-CL-30); NEVER gates; the judge has no access",
+        "vol_regime_label": "high"
+      },
+      "venue": "kraken"
+    },
+    {
+      "asset_class": "crypto",
+      "bucket_id": null,
+      "bucket_weight": null,
+      "index_value": 0.08785001236750843,
+      "instrument": "VIRTUAL-USD",
+      "patch_id": "crypto/global/board-admitted",
+      "pin_reason": null,
+      "pinned": false,
+      "rank_basis": "L0 sentinel v1 rank 33/64: daily vol 0.08785 over 944 bars; allocator focus order across patches (attention index v1, grade E), vol tie-break within a patch",
+      "recorded_on": "2026-09-16",
+      "screen_ref": "approved:screening board: COMPUTE \u2014 compute/AI network; fee-for-service (grade-B framework); auto-admitted per the 2026-09-04 governance amendment; operator review queued, not awaited (2026-09-08)",
+      "screen_status": "approved",
+      "stamps": {
+        "liquidity_tier": "unmeasured (no vetted volume)",
+        "movement": 0.041827,
+        "movement_basis": "median |log return| share; ATR upgrade when OHLC threads to the sentinel (gap named)",
+        "spread_tier": "unmeasured (no quote data at L0, declared)",
+        "stamped_on": "2026-09-16",
+        "timeframe_labels": {
+          "1d": {
+            "basis": "OHLC or vetted-venue volume absent \u2014 unmeasured, never guessed (P-R34)",
+            "label": "UNMEASURED"
+          }
+        },
+        "use": "P-R38: priors and routing hints for the spawner (R-CL-30); NEVER gates; the judge has no access",
+        "vol_regime_label": "high"
+      },
+      "venue": "kraken"
+    },
+    {
+      "asset_class": "crypto",
+      "bucket_id": null,
+      "bucket_weight": null,
+      "index_value": 0.08633630682689472,
+      "instrument": "TNSR-USD",
+      "patch_id": "crypto/global/board-admitted",
+      "pin_reason": null,
+      "pinned": false,
+      "rank_basis": "L0 sentinel v1 rank 34/64: daily vol 0.08634 over 890 bars; allocator focus order across patches (attention index v1, grade E), vol tie-break within a patch",
+      "recorded_on": "2026-09-16",
+      "screen_ref": "approved:screening board: UNREVIEWED \u2014 OPERATOR RULING 2026-09-08: admitted pending review \u2014 NO FUNCTION SCREEN HAS RUN on this token; review owed, standing amber on the health surface until re-categorised by actual function research (grade-B framework); auto-admitted per the 2026-09-04 governance amendment; operator review queued, not awaited (2026-09-08)",
+      "screen_status": "approved",
+      "stamps": {
+        "liquidity_tier": "unmeasured (no vetted volume)",
+        "movement": 0.032723,
+        "movement_basis": "median |log return| share; ATR upgrade when OHLC threads to the sentinel (gap named)",
+        "spread_tier": "unmeasured (no quote data at L0, declared)",
+        "stamped_on": "2026-09-16",
+        "timeframe_labels": {
+          "1d": {
+            "basis": "OHLC or vetted-venue volume absent \u2014 unmeasured, never guessed (P-R34)",
+            "label": "UNMEASURED"
+          }
+        },
+        "use": "P-R38: priors and routing hints for the spawner (R-CL-30); NEVER gates; the judge has no access",
+        "vol_regime_label": "high"
+      },
+      "venue": "kraken"
+    },
+    {
+      "asset_class": "crypto",
+      "bucket_id": null,
+      "bucket_weight": null,
+      "index_value": 0.08581184781532801,
+      "instrument": "PRO-USD",
+      "patch_id": "crypto/global/board-admitted",
+      "pin_reason": null,
+      "pinned": false,
+      "rank_basis": "L0 sentinel v1 rank 35/64: daily vol 0.08581 over 3283 bars; allocator focus order across patches (attention index v1, grade E), vol tie-break within a patch",
+      "recorded_on": "2026-09-16",
+      "screen_ref": "approved:screening board: UNREVIEWED \u2014 OPERATOR RULING 2026-09-08: admitted pending review \u2014 NO FUNCTION SCREEN HAS RUN on this token; review owed, standing amber on the health surface until re-categorised by actual function research (grade-B framework); auto-admitted per the 2026-09-04 governance amendment; operator review queued, not awaited (2026-09-08)",
+      "screen_status": "approved",
+      "stamps": {
+        "liquidity_tier": "unmeasured (no vetted volume)",
+        "movement": 0.03112,
+        "movement_basis": "median |log return| share; ATR upgrade when OHLC threads to the sentinel (gap named)",
+        "spread_tier": "unmeasured (no quote data at L0, declared)",
+        "stamped_on": "2026-09-16",
+        "timeframe_labels": {
+          "1d": {
+            "basis": "OHLC or vetted-venue volume absent \u2014 unmeasured, never guessed (P-R34)",
+            "label": "UNMEASURED"
+          }
+        },
+        "use": "P-R38: priors and routing hints for the spawner (R-CL-30); NEVER gates; the judge has no access",
+        "vol_regime_label": "high"
+      },
+      "venue": "kraken"
+    },
+    {
+      "asset_class": "crypto",
+      "bucket_id": null,
+      "bucket_weight": null,
+      "index_value": 0.08516186490010987,
+      "instrument": "AVNT-USD",
+      "patch_id": "crypto/global/board-admitted",
+      "pin_reason": null,
+      "pinned": false,
+      "rank_basis": "L0 sentinel v1 rank 36/64: daily vol 0.08516 over 372 bars; allocator focus order across patches (attention index v1, grade E), vol tie-break within a patch",
+      "recorded_on": "2026-09-16",
+      "screen_ref": "approved:screening board: UNREVIEWED \u2014 OPERATOR RULING 2026-09-08: admitted pending review \u2014 NO FUNCTION SCREEN HAS RUN on this token; review owed, standing amber on the health surface until re-categorised by actual function research (grade-B framework); auto-admitted per the 2026-09-04 governance amendment; operator review queued, not awaited (2026-09-08)",
+      "screen_status": "approved",
+      "stamps": {
+        "liquidity_tier": "unmeasured (no vetted volume)",
+        "movement": 0.033223,
+        "movement_basis": "median |log return| share; ATR upgrade when OHLC threads to the sentinel (gap named)",
+        "spread_tier": "unmeasured (no quote data at L0, declared)",
+        "stamped_on": "2026-09-16",
+        "timeframe_labels": {
+          "1d": {
+            "basis": "OHLC or vetted-venue volume absent \u2014 unmeasured, never guessed (P-R34)",
+            "label": "UNMEASURED"
+          }
+        },
+        "use": "P-R38: priors and routing hints for the spawner (R-CL-30); NEVER gates; the judge has no access",
+        "vol_regime_label": "high"
+      },
+      "venue": "kraken"
+    },
+    {
+      "asset_class": "crypto",
+      "bucket_id": null,
+      "bucket_weight": null,
+      "index_value": 0.08484973247221657,
+      "instrument": "XYO-USD",
+      "patch_id": "crypto/global/board-admitted",
+      "pin_reason": null,
+      "pinned": false,
+      "rank_basis": "L0 sentinel v1 rank 37/64: daily vol 0.08485 over 3038 bars; allocator focus order across patches (attention index v1, grade E), vol tie-break within a patch",
+      "recorded_on": "2026-09-16",
+      "screen_ref": "approved:screening board: DEPIN \u2014 physical-infrastructure network; fee-for-service (grade-B framework); auto-admitted per the 2026-09-04 governance amendment; operator review queued, not awaited (2026-09-08)",
+      "screen_status": "approved",
+      "stamps": {
+        "liquidity_tier": "unmeasured (no vetted volume)",
+        "movement": 0.030176,
+        "movement_basis": "median |log return| share; ATR upgrade when OHLC threads to the sentinel (gap named)",
+        "spread_tier": "unmeasured (no quote data at L0, declared)",
+        "stamped_on": "2026-09-16",
+        "timeframe_labels": {
+          "1d": {
+            "basis": "OHLC or vetted-venue volume absent \u2014 unmeasured, never guessed (P-R34)",
+            "label": "UNMEASURED"
+          }
+        },
+        "use": "P-R38: priors and routing hints for the spawner (R-CL-30); NEVER gates; the judge has no access",
+        "vol_regime_label": "high"
+      },
+      "venue": "kraken"
+    },
+    {
+      "asset_class": "crypto",
+      "bucket_id": null,
+      "bucket_weight": null,
+      "index_value": 0.08477442038566844,
+      "instrument": "GRIFFAIN-USD",
+      "patch_id": "crypto/global/board-admitted",
+      "pin_reason": null,
+      "pinned": false,
+      "rank_basis": "L0 sentinel v1 rank 38/64: daily vol 0.08477 over 579 bars; allocator focus order across patches (attention index v1, grade E), vol tie-break within a patch",
+      "recorded_on": "2026-09-16",
+      "screen_ref": "approved:screening board: UNREVIEWED \u2014 OPERATOR RULING 2026-09-08: admitted pending review \u2014 NO FUNCTION SCREEN HAS RUN on this token; review owed, standing amber on the health surface until re-categorised by actual function research (grade-B framework); auto-admitted per the 2026-09-04 governance amendment; operator review queued, not awaited (2026-09-08)",
+      "screen_status": "approved",
+      "stamps": {
+        "liquidity_tier": "unmeasured (no vetted volume)",
+        "movement": 0.042413,
+        "movement_basis": "median |log return| share; ATR upgrade when OHLC threads to the sentinel (gap named)",
+        "spread_tier": "unmeasured (no quote data at L0, declared)",
+        "stamped_on": "2026-09-16",
+        "timeframe_labels": {
+          "1d": {
+            "basis": "OHLC or vetted-venue volume absent \u2014 unmeasured, never guessed (P-R34)",
+            "label": "UNMEASURED"
+          }
+        },
+        "use": "P-R38: priors and routing hints for the spawner (R-CL-30); NEVER gates; the judge has no access",
+        "vol_regime_label": "high"
+      },
+      "venue": "kraken"
+    },
+    {
+      "asset_class": "crypto",
+      "bucket_id": null,
+      "bucket_weight": null,
+      "index_value": 0.08431611045790692,
+      "instrument": "SUKU-USD",
+      "patch_id": "crypto/global/board-admitted",
+      "pin_reason": null,
+      "pinned": false,
+      "rank_basis": "L0 sentinel v1 rank 39/64: daily vol 0.08432 over 2233 bars; allocator focus order across patches (attention index v1, grade E), vol tie-break within a patch",
+      "recorded_on": "2026-09-16",
+      "screen_ref": "approved:screening board: UNREVIEWED \u2014 OPERATOR RULING 2026-09-08: admitted pending review \u2014 NO FUNCTION SCREEN HAS RUN on this token; review owed, standing amber on the health surface until re-categorised by actual function research (grade-B framework); auto-admitted per the 2026-09-04 governance amendment; operator review queued, not awaited (2026-09-08)",
+      "screen_status": "approved",
+      "stamps": {
+        "liquidity_tier": "unmeasured (no vetted volume)",
+        "movement": 0.023126,
+        "movement_basis": "median |log return| share; ATR upgrade when OHLC threads to the sentinel (gap named)",
+        "spread_tier": "unmeasured (no quote data at L0, declared)",
+        "stamped_on": "2026-09-16",
+        "timeframe_labels": {
+          "1d": {
+            "basis": "OHLC or vetted-venue volume absent \u2014 unmeasured, never guessed (P-R34)",
+            "label": "UNMEASURED"
+          }
+        },
+        "use": "P-R38: priors and routing hints for the spawner (R-CL-30); NEVER gates; the judge has no access",
+        "vol_regime_label": "high"
+      },
+      "venue": "kraken"
+    },
+    {
+      "asset_class": "crypto",
+      "bucket_id": null,
+      "bucket_weight": null,
+      "index_value": 0.08384794673797147,
+      "instrument": "KEY-USD",
+      "patch_id": "crypto/global/board-admitted",
+      "pin_reason": null,
+      "pinned": false,
+      "rank_basis": "L0 sentinel v1 rank 40/64: daily vol 0.08385 over 3158 bars; allocator focus order across patches (attention index v1, grade E), vol tie-break within a patch",
+      "recorded_on": "2026-09-16",
+      "screen_ref": "approved:screening board: UNREVIEWED \u2014 OPERATOR RULING 2026-09-08: admitted pending review \u2014 NO FUNCTION SCREEN HAS RUN on this token; review owed, standing amber on the health surface until re-categorised by actual function research (grade-B framework); auto-admitted per the 2026-09-04 governance amendment; operator review queued, not awaited (2026-09-08)",
+      "screen_status": "approved",
+      "stamps": {
+        "liquidity_tier": "unmeasured (no vetted volume)",
+        "movement": 0.03245,
+        "movement_basis": "median |log return| share; ATR upgrade when OHLC threads to the sentinel (gap named)",
+        "spread_tier": "unmeasured (no quote data at L0, declared)",
+        "stamped_on": "2026-09-16",
+        "timeframe_labels": {
+          "1d": {
+            "basis": "OHLC or vetted-venue volume absent \u2014 unmeasured, never guessed (P-R34)",
+            "label": "UNMEASURED"
+          }
+        },
+        "use": "P-R38: priors and routing hints for the spawner (R-CL-30); NEVER gates; the judge has no access",
+        "vol_regime_label": "high"
+      },
+      "venue": "kraken"
+    },
+    {
+      "asset_class": "crypto",
+      "bucket_id": null,
+      "bucket_weight": null,
+      "index_value": 0.08322799899928544,
+      "instrument": "ENSO-USD",
+      "patch_id": "crypto/global/board-admitted",
+      "pin_reason": null,
+      "pinned": false,
+      "rank_basis": "L0 sentinel v1 rank 41/64: daily vol 0.08323 over 337 bars; allocator focus order across patches (attention index v1, grade E), vol tie-break within a patch",
+      "recorded_on": "2026-09-16",
+      "screen_ref": "approved:screening board: UNREVIEWED \u2014 OPERATOR RULING 2026-09-08: admitted pending review \u2014 NO FUNCTION SCREEN HAS RUN on this token; review owed, standing amber on the health surface until re-categorised by actual function research (grade-B framework); auto-admitted per the 2026-09-04 governance amendment; operator review queued, not awaited (2026-09-08)",
+      "screen_status": "approved",
+      "stamps": {
+        "liquidity_tier": "unmeasured (no vetted volume)",
+        "movement": 0.030213,
+        "movement_basis": "median |log return| share; ATR upgrade when OHLC threads to the sentinel (gap named)",
+        "spread_tier": "unmeasured (no quote data at L0, declared)",
+        "stamped_on": "2026-09-16",
+        "timeframe_labels": {
+          "1d": {
+            "basis": "OHLC or vetted-venue volume absent \u2014 unmeasured, never guessed (P-R34)",
+            "label": "UNMEASURED"
+          }
+        },
+        "use": "P-R38: priors and routing hints for the spawner (R-CL-30); NEVER gates; the judge has no access",
+        "vol_regime_label": "high"
+      },
+      "venue": "kraken"
+    },
+    {
+      "asset_class": "crypto",
+      "bucket_id": null,
+      "bucket_weight": null,
+      "index_value": 0.08144868121146849,
+      "instrument": "PROMPT-USD",
+      "patch_id": "crypto/global/board-admitted",
+      "pin_reason": null,
+      "pinned": false,
+      "rank_basis": "L0 sentinel v1 rank 42/64: daily vol 0.08145 over 524 bars; allocator focus order across patches (attention index v1, grade E), vol tie-break within a patch",
+      "recorded_on": "2026-09-16",
+      "screen_ref": "approved:screening board: UNREVIEWED \u2014 OPERATOR RULING 2026-09-08: admitted pending review \u2014 NO FUNCTION SCREEN HAS RUN on this token; review owed, standing amber on the health surface until re-categorised by actual function research (grade-B framework); auto-admitted per the 2026-09-04 governance amendment; operator review queued, not awaited (2026-09-08)",
+      "screen_status": "approved",
+      "stamps": {
+        "liquidity_tier": "unmeasured (no vetted volume)",
+        "movement": 0.032312,
+        "movement_basis": "median |log return| share; ATR upgrade when OHLC threads to the sentinel (gap named)",
+        "spread_tier": "unmeasured (no quote data at L0, declared)",
+        "stamped_on": "2026-09-16",
+        "timeframe_labels": {
+          "1d": {
+            "basis": "OHLC or vetted-venue volume absent \u2014 unmeasured, never guessed (P-R34)",
+            "label": "UNMEASURED"
+          }
+        },
+        "use": "P-R38: priors and routing hints for the spawner (R-CL-30); NEVER gates; the judge has no access",
+        "vol_regime_label": "high"
+      },
+      "venue": "kraken"
+    },
+    {
+      "asset_class": "crypto",
+      "bucket_id": null,
+      "bucket_weight": null,
+      "index_value": 0.08122915247391159,
+      "instrument": "LPT-USD",
+      "patch_id": "crypto/global/board-admitted",
+      "pin_reason": null,
+      "pinned": false,
+      "rank_basis": "L0 sentinel v1 rank 43/64: daily vol 0.08123 over 2826 bars; allocator focus order across patches (attention index v1, grade E), vol tie-break within a patch",
+      "recorded_on": "2026-09-16",
+      "screen_ref": "approved:screening board: COMPUTE \u2014 compute/AI network; fee-for-service (grade-B framework); auto-admitted per the 2026-09-04 governance amendment; operator review queued, not awaited (2026-09-08)",
+      "screen_status": "approved",
+      "stamps": {
+        "liquidity_tier": "unmeasured (no vetted volume)",
+        "movement": 0.032148,
+        "movement_basis": "median |log return| share; ATR upgrade when OHLC threads to the sentinel (gap named)",
+        "spread_tier": "unmeasured (no quote data at L0, declared)",
+        "stamped_on": "2026-09-16",
+        "timeframe_labels": {
+          "1d": {
+            "basis": "OHLC or vetted-venue volume absent \u2014 unmeasured, never guessed (P-R34)",
+            "label": "UNMEASURED"
+          }
+        },
+        "use": "P-R38: priors and routing hints for the spawner (R-CL-30); NEVER gates; the judge has no access",
+        "vol_regime_label": "high"
+      },
+      "venue": "kraken"
+    },
+    {
+      "asset_class": "crypto",
+      "bucket_id": null,
+      "bucket_weight": null,
+      "index_value": 0.08096534238162102,
+      "instrument": "MERL-USD",
+      "patch_id": "crypto/global/board-admitted",
+      "pin_reason": null,
+      "pinned": false,
+      "rank_basis": "L0 sentinel v1 rank 44/64: daily vol 0.08097 over 879 bars; allocator focus order across patches (attention index v1, grade E), vol tie-break within a patch",
+      "recorded_on": "2026-09-16",
+      "screen_ref": "approved:screening board: L2 \u2014 scaling infrastructure; utility token (grade-B framework); auto-admitted per the 2026-09-04 governance amendment; operator review queued, not awaited (2026-09-08)",
+      "screen_status": "approved",
+      "stamps": {
+        "liquidity_tier": "unmeasured (no vetted volume)",
+        "movement": 0.040185,
+        "movement_basis": "median |log return| share; ATR upgrade when OHLC threads to the sentinel (gap named)",
+        "spread_tier": "unmeasured (no quote data at L0, declared)",
+        "stamped_on": "2026-09-16",
+        "timeframe_labels": {
+          "1d": {
+            "basis": "OHLC or vetted-venue volume absent \u2014 unmeasured, never guessed (P-R34)",
+            "label": "UNMEASURED"
+          }
+        },
+        "use": "P-R38: priors and routing hints for the spawner (R-CL-30); NEVER gates; the judge has no access",
+        "vol_regime_label": "high"
+      },
+      "venue": "kraken"
+    },
+    {
+      "asset_class": "crypto",
+      "bucket_id": null,
+      "bucket_weight": null,
+      "index_value": 0.08070452449270965,
+      "instrument": "NOS-USD",
+      "patch_id": "crypto/global/board-admitted",
+      "pin_reason": null,
+      "pinned": false,
+      "rank_basis": "L0 sentinel v1 rank 45/64: daily vol 0.08070 over 1702 bars; allocator focus order across patches (attention index v1, grade E), vol tie-break within a patch",
+      "recorded_on": "2026-09-16",
+      "screen_ref": "approved:screening board: COMPUTE \u2014 compute/AI network; fee-for-service (grade-B framework); auto-admitted per the 2026-09-04 governance amendment; operator review queued, not awaited (2026-09-08)",
+      "screen_status": "approved",
+      "stamps": {
+        "liquidity_tier": "unmeasured (no vetted volume)",
+        "movement": 0.022484,
+        "movement_basis": "median |log return| share; ATR upgrade when OHLC threads to the sentinel (gap named)",
+        "spread_tier": "unmeasured (no quote data at L0, declared)",
+        "stamped_on": "2026-09-16",
+        "timeframe_labels": {
+          "1d": {
+            "basis": "OHLC or vetted-venue volume absent \u2014 unmeasured, never guessed (P-R34)",
+            "label": "UNMEASURED"
+          }
+        },
+        "use": "P-R38: priors and routing hints for the spawner (R-CL-30); NEVER gates; the judge has no access",
+        "vol_regime_label": "high"
+      },
+      "venue": "kraken"
+    },
+    {
+      "asset_class": "crypto",
+      "bucket_id": null,
+      "bucket_weight": null,
+      "index_value": 0.08041845628874973,
+      "instrument": "WEMIX-USD",
+      "patch_id": "crypto/global/board-admitted",
+      "pin_reason": null,
+      "pinned": false,
+      "rank_basis": "L0 sentinel v1 rank 46/64: daily vol 0.08042 over 2147 bars; allocator focus order across patches (attention index v1, grade E), vol tie-break within a patch",
+      "recorded_on": "2026-09-16",
+      "screen_ref": "approved:screening board: GAMING_INFRA \u2014 game infrastructure \u2014 an engine, not a casino; gambling would fail, building does not (grade-B framework); auto-admitted per the 2026-09-04 governance amendment; operator review queued, not awaited (2026-09-08)",
+      "screen_status": "approved",
+      "stamps": {
+        "liquidity_tier": "unmeasured (no vetted volume)",
+        "movement": 0.02353,
+        "movement_basis": "median |log return| share; ATR upgrade when OHLC threads to the sentinel (gap named)",
+        "spread_tier": "unmeasured (no quote data at L0, declared)",
+        "stamped_on": "2026-09-16",
+        "timeframe_labels": {
+          "1d": {
+            "basis": "OHLC or vetted-venue volume absent \u2014 unmeasured, never guessed (P-R34)",
+            "label": "UNMEASURED"
+          }
+        },
+        "use": "P-R38: priors and routing hints for the spawner (R-CL-30); NEVER gates; the judge has no access",
+        "vol_regime_label": "high"
+      },
+      "venue": "kraken"
+    },
+    {
+      "asset_class": "crypto",
+      "bucket_id": null,
+      "bucket_weight": null,
+      "index_value": 0.07974498816583074,
+      "instrument": "ACH-USD",
+      "patch_id": "crypto/global/board-admitted",
+      "pin_reason": null,
+      "pinned": false,
+      "rank_basis": "L0 sentinel v1 rank 47/64: daily vol 0.07974 over 2197 bars; allocator focus order across patches (attention index v1, grade E), vol tie-break within a patch",
+      "recorded_on": "2026-09-16",
+      "screen_ref": "approved:screening board: PAYMENT \u2014 medium of exchange; nothing intrinsic pays interest (grade-B framework); auto-admitted per the 2026-09-04 governance amendment; operator review queued, not awaited (2026-09-08)",
+      "screen_status": "approved",
+      "stamps": {
+        "liquidity_tier": "unmeasured (no vetted volume)",
+        "movement": 0.030186,
+        "movement_basis": "median |log return| share; ATR upgrade when OHLC threads to the sentinel (gap named)",
+        "spread_tier": "unmeasured (no quote data at L0, declared)",
+        "stamped_on": "2026-09-16",
+        "timeframe_labels": {
+          "1d": {
+            "basis": "OHLC or vetted-venue volume absent \u2014 unmeasured, never guessed (P-R34)",
+            "label": "UNMEASURED"
+          }
+        },
+        "use": "P-R38: priors and routing hints for the spawner (R-CL-30); NEVER gates; the judge has no access",
+        "vol_regime_label": "high"
+      },
+      "venue": "kraken"
+    },
+    {
+      "asset_class": "crypto",
+      "bucket_id": null,
+      "bucket_weight": null,
+      "index_value": 0.07927103355598941,
       "instrument": "FIL-USD",
       "patch_id": "crypto/global/spot-route",
       "pin_reason": null,
       "pinned": false,
-      "rank_basis": "L0 sentinel v1 rank 53/53: daily vol 0.07935 over 3185 bars; allocator focus order across patches (attention index v1, grade E), vol tie-break within a patch",
-      "recorded_on": "2026-09-11",
+      "rank_basis": "L0 sentinel v1 rank 48/64: daily vol 0.07927 over 3198 bars; allocator focus order across patches (attention index v1, grade E), vol tie-break within a patch",
+      "recorded_on": "2026-09-16",
       "screen_ref": "approved:\u00a78 Group A spot-route (FIL) (2026-09-01)",
       "screen_status": "approved",
       "stamps": {
         "liquidity_tier": "tier3",
-        "movement": 0.031033,
+        "movement": 0.031021,
         "movement_basis": "median |log return| share; ATR upgrade when OHLC threads to the sentinel (gap named)",
         "spread_tier": "unmeasured (no quote data at L0, declared)",
-        "stamped_on": "2026-09-11",
+        "stamped_on": "2026-09-16",
         "timeframe_labels": {
           "1d": {
             "basis": "median range 0.0310 >= 1.0x toll 0.0160",
             "label": "SUITABLE"
+          }
+        },
+        "use": "P-R38: priors and routing hints for the spawner (R-CL-30); NEVER gates; the judge has no access",
+        "vol_regime_label": "high"
+      },
+      "venue": "kraken"
+    },
+    {
+      "asset_class": "crypto",
+      "bucket_id": null,
+      "bucket_weight": null,
+      "index_value": 0.07898862562938783,
+      "instrument": "XION-USD",
+      "patch_id": "crypto/global/board-admitted",
+      "pin_reason": null,
+      "pinned": false,
+      "rank_basis": "L0 sentinel v1 rank 49/64: daily vol 0.07899 over 630 bars; allocator focus order across patches (attention index v1, grade E), vol tie-break within a patch",
+      "recorded_on": "2026-09-16",
+      "screen_ref": "approved:screening board: L1 \u2014 base-layer infrastructure; utility token (grade-B framework); auto-admitted per the 2026-09-04 governance amendment; operator review queued, not awaited (2026-09-08)",
+      "screen_status": "approved",
+      "stamps": {
+        "liquidity_tier": "unmeasured (no vetted volume)",
+        "movement": 0.031249,
+        "movement_basis": "median |log return| share; ATR upgrade when OHLC threads to the sentinel (gap named)",
+        "spread_tier": "unmeasured (no quote data at L0, declared)",
+        "stamped_on": "2026-09-16",
+        "timeframe_labels": {
+          "1d": {
+            "basis": "OHLC or vetted-venue volume absent \u2014 unmeasured, never guessed (P-R34)",
+            "label": "UNMEASURED"
+          }
+        },
+        "use": "P-R38: priors and routing hints for the spawner (R-CL-30); NEVER gates; the judge has no access",
+        "vol_regime_label": "high"
+      },
+      "venue": "kraken"
+    },
+    {
+      "asset_class": "crypto",
+      "bucket_id": null,
+      "bucket_weight": null,
+      "index_value": 0.07875123507727953,
+      "instrument": "SOMI-USD",
+      "patch_id": "crypto/global/board-admitted",
+      "pin_reason": null,
+      "pinned": false,
+      "rank_basis": "L0 sentinel v1 rank 50/64: daily vol 0.07875 over 379 bars; allocator focus order across patches (attention index v1, grade E), vol tie-break within a patch",
+      "recorded_on": "2026-09-16",
+      "screen_ref": "approved:screening board: L1 \u2014 base-layer infrastructure; utility token (grade-B framework); auto-admitted per the 2026-09-04 governance amendment; operator review queued, not awaited (2026-09-08)",
+      "screen_status": "approved",
+      "stamps": {
+        "liquidity_tier": "unmeasured (no vetted volume)",
+        "movement": 0.027527,
+        "movement_basis": "median |log return| share; ATR upgrade when OHLC threads to the sentinel (gap named)",
+        "spread_tier": "unmeasured (no quote data at L0, declared)",
+        "stamped_on": "2026-09-16",
+        "timeframe_labels": {
+          "1d": {
+            "basis": "OHLC or vetted-venue volume absent \u2014 unmeasured, never guessed (P-R34)",
+            "label": "UNMEASURED"
+          }
+        },
+        "use": "P-R38: priors and routing hints for the spawner (R-CL-30); NEVER gates; the judge has no access",
+        "vol_regime_label": "high"
+      },
+      "venue": "kraken"
+    },
+    {
+      "asset_class": "crypto",
+      "bucket_id": null,
+      "bucket_weight": null,
+      "index_value": 0.07869415422349033,
+      "instrument": "LDO-USD",
+      "patch_id": "crypto/global/lookthrough-admitted",
+      "pin_reason": null,
+      "pinned": false,
+      "rank_basis": "L0 sentinel v1 rank 51/64: daily vol 0.07869 over 2079 bars; allocator focus order across patches (attention index v1, grade E), vol tie-break within a patch",
+      "recorded_on": "2026-09-16",
+      "screen_ref": "approved:screening board: STAKING_DERIV NEEDS_LOOKTHROUGH \u2014 liquid-staking wrapper; PoS staking itself is accepted by several boards; OPERATOR RULING 2026-09-08 (addendum 216): admitted pending lookthrough \u2014 LOOKTHROUGH REVIEW OWED, standing amber until the open question is resolved per protocol (2026-09-08)",
+      "screen_status": "approved",
+      "stamps": {
+        "liquidity_tier": "unmeasured (no vetted volume)",
+        "movement": 0.035624,
+        "movement_basis": "median |log return| share; ATR upgrade when OHLC threads to the sentinel (gap named)",
+        "spread_tier": "unmeasured (no quote data at L0, declared)",
+        "stamped_on": "2026-09-16",
+        "timeframe_labels": {
+          "1d": {
+            "basis": "OHLC or vetted-venue volume absent \u2014 unmeasured, never guessed (P-R34)",
+            "label": "UNMEASURED"
+          }
+        },
+        "use": "P-R38: priors and routing hints for the spawner (R-CL-30); NEVER gates; the judge has no access",
+        "vol_regime_label": "high"
+      },
+      "venue": "kraken"
+    },
+    {
+      "asset_class": "crypto",
+      "bucket_id": null,
+      "bucket_weight": null,
+      "index_value": 0.07854378567822674,
+      "instrument": "POND-USD",
+      "patch_id": "crypto/global/board-admitted",
+      "pin_reason": null,
+      "pinned": false,
+      "rank_basis": "L0 sentinel v1 rank 52/64: daily vol 0.07854 over 2094 bars; allocator focus order across patches (attention index v1, grade E), vol tie-break within a patch",
+      "recorded_on": "2026-09-16",
+      "screen_ref": "approved:screening board: COMPUTE \u2014 compute/AI network; fee-for-service (grade-B framework); auto-admitted per the 2026-09-04 governance amendment; operator review queued, not awaited (2026-09-08)",
+      "screen_status": "approved",
+      "stamps": {
+        "liquidity_tier": "unmeasured (no vetted volume)",
+        "movement": 0.028053,
+        "movement_basis": "median |log return| share; ATR upgrade when OHLC threads to the sentinel (gap named)",
+        "spread_tier": "unmeasured (no quote data at L0, declared)",
+        "stamped_on": "2026-09-16",
+        "timeframe_labels": {
+          "1d": {
+            "basis": "OHLC or vetted-venue volume absent \u2014 unmeasured, never guessed (P-R34)",
+            "label": "UNMEASURED"
+          }
+        },
+        "use": "P-R38: priors and routing hints for the spawner (R-CL-30); NEVER gates; the judge has no access",
+        "vol_regime_label": "high"
+      },
+      "venue": "kraken"
+    },
+    {
+      "asset_class": "crypto",
+      "bucket_id": null,
+      "bucket_weight": null,
+      "index_value": 0.07780469312900586,
+      "instrument": "IP-USD",
+      "patch_id": "crypto/global/board-admitted",
+      "pin_reason": null,
+      "pinned": false,
+      "rank_basis": "L0 sentinel v1 rank 53/64: daily vol 0.07780 over 578 bars; allocator focus order across patches (attention index v1, grade E), vol tie-break within a patch",
+      "recorded_on": "2026-09-16",
+      "screen_ref": "approved:screening board: L1 \u2014 base-layer infrastructure; utility token (grade-B framework); auto-admitted per the 2026-09-04 governance amendment; operator review queued, not awaited (2026-09-08)",
+      "screen_status": "approved",
+      "stamps": {
+        "liquidity_tier": "unmeasured (no vetted volume)",
+        "movement": 0.030589,
+        "movement_basis": "median |log return| share; ATR upgrade when OHLC threads to the sentinel (gap named)",
+        "spread_tier": "unmeasured (no quote data at L0, declared)",
+        "stamped_on": "2026-09-16",
+        "timeframe_labels": {
+          "1d": {
+            "basis": "OHLC or vetted-venue volume absent \u2014 unmeasured, never guessed (P-R34)",
+            "label": "UNMEASURED"
+          }
+        },
+        "use": "P-R38: priors and routing hints for the spawner (R-CL-30); NEVER gates; the judge has no access",
+        "vol_regime_label": "high"
+      },
+      "venue": "kraken"
+    },
+    {
+      "asset_class": "crypto",
+      "bucket_id": null,
+      "bucket_weight": null,
+      "index_value": 0.07762239326297797,
+      "instrument": "ADX-USD",
+      "patch_id": "crypto/global/board-admitted",
+      "pin_reason": null,
+      "pinned": false,
+      "rank_basis": "L0 sentinel v1 rank 54/64: daily vol 0.07762 over 3362 bars; allocator focus order across patches (attention index v1, grade E), vol tie-break within a patch",
+      "recorded_on": "2026-09-16",
+      "screen_ref": "approved:screening board: UNREVIEWED \u2014 OPERATOR RULING 2026-09-08: admitted pending review \u2014 NO FUNCTION SCREEN HAS RUN on this token; review owed, standing amber on the health surface until re-categorised by actual function research (grade-B framework); auto-admitted per the 2026-09-04 governance amendment; operator review queued, not awaited (2026-09-08)",
+      "screen_status": "approved",
+      "stamps": {
+        "liquidity_tier": "unmeasured (no vetted volume)",
+        "movement": 0.028584,
+        "movement_basis": "median |log return| share; ATR upgrade when OHLC threads to the sentinel (gap named)",
+        "spread_tier": "unmeasured (no quote data at L0, declared)",
+        "stamped_on": "2026-09-16",
+        "timeframe_labels": {
+          "1d": {
+            "basis": "OHLC or vetted-venue volume absent \u2014 unmeasured, never guessed (P-R34)",
+            "label": "UNMEASURED"
+          }
+        },
+        "use": "P-R38: priors and routing hints for the spawner (R-CL-30); NEVER gates; the judge has no access",
+        "vol_regime_label": "high"
+      },
+      "venue": "kraken"
+    },
+    {
+      "asset_class": "crypto",
+      "bucket_id": null,
+      "bucket_weight": null,
+      "index_value": 0.0774205009489743,
+      "instrument": "DOLO-USD",
+      "patch_id": "crypto/global/board-admitted",
+      "pin_reason": null,
+      "pinned": false,
+      "rank_basis": "L0 sentinel v1 rank 55/64: daily vol 0.07742 over 510 bars; allocator focus order across patches (attention index v1, grade E), vol tie-break within a patch",
+      "recorded_on": "2026-09-16",
+      "screen_ref": "approved:screening board: UNREVIEWED \u2014 OPERATOR RULING 2026-09-08: admitted pending review \u2014 NO FUNCTION SCREEN HAS RUN on this token; review owed, standing amber on the health surface until re-categorised by actual function research (grade-B framework); auto-admitted per the 2026-09-04 governance amendment; operator review queued, not awaited (2026-09-08)",
+      "screen_status": "approved",
+      "stamps": {
+        "liquidity_tier": "unmeasured (no vetted volume)",
+        "movement": 0.035124,
+        "movement_basis": "median |log return| share; ATR upgrade when OHLC threads to the sentinel (gap named)",
+        "spread_tier": "unmeasured (no quote data at L0, declared)",
+        "stamped_on": "2026-09-16",
+        "timeframe_labels": {
+          "1d": {
+            "basis": "OHLC or vetted-venue volume absent \u2014 unmeasured, never guessed (P-R34)",
+            "label": "UNMEASURED"
+          }
+        },
+        "use": "P-R38: priors and routing hints for the spawner (R-CL-30); NEVER gates; the judge has no access",
+        "vol_regime_label": "high"
+      },
+      "venue": "kraken"
+    },
+    {
+      "asset_class": "crypto",
+      "bucket_id": null,
+      "bucket_weight": null,
+      "index_value": 0.07681145446469832,
+      "instrument": "VELO-USD",
+      "patch_id": "crypto/global/board-admitted",
+      "pin_reason": null,
+      "pinned": false,
+      "rank_basis": "L0 sentinel v1 rank 56/64: daily vol 0.07681 over 2185 bars; allocator focus order across patches (attention index v1, grade E), vol tie-break within a patch",
+      "recorded_on": "2026-09-16",
+      "screen_ref": "approved:screening board: PAYMENT \u2014 medium of exchange; nothing intrinsic pays interest (grade-B framework); auto-admitted per the 2026-09-04 governance amendment; operator review queued, not awaited (2026-09-08)",
+      "screen_status": "approved",
+      "stamps": {
+        "liquidity_tier": "unmeasured (no vetted volume)",
+        "movement": 0.03437,
+        "movement_basis": "median |log return| share; ATR upgrade when OHLC threads to the sentinel (gap named)",
+        "spread_tier": "unmeasured (no quote data at L0, declared)",
+        "stamped_on": "2026-09-16",
+        "timeframe_labels": {
+          "1d": {
+            "basis": "OHLC or vetted-venue volume absent \u2014 unmeasured, never guessed (P-R34)",
+            "label": "UNMEASURED"
+          }
+        },
+        "use": "P-R38: priors and routing hints for the spawner (R-CL-30); NEVER gates; the judge has no access",
+        "vol_regime_label": "high"
+      },
+      "venue": "kraken"
+    },
+    {
+      "asset_class": "crypto",
+      "bucket_id": null,
+      "bucket_weight": null,
+      "index_value": 0.0766231530961521,
+      "instrument": "KP3R-USD",
+      "patch_id": "crypto/global/board-admitted",
+      "pin_reason": null,
+      "pinned": false,
+      "rank_basis": "L0 sentinel v1 rank 57/64: daily vol 0.07662 over 2148 bars; allocator focus order across patches (attention index v1, grade E), vol tie-break within a patch",
+      "recorded_on": "2026-09-16",
+      "screen_ref": "approved:screening board: UNREVIEWED \u2014 OPERATOR RULING 2026-09-08: admitted pending review \u2014 NO FUNCTION SCREEN HAS RUN on this token; review owed, standing amber on the health surface until re-categorised by actual function research (grade-B framework); auto-admitted per the 2026-09-04 governance amendment; operator review queued, not awaited (2026-09-08)",
+      "screen_status": "approved",
+      "stamps": {
+        "liquidity_tier": "unmeasured (no vetted volume)",
+        "movement": 0.028249,
+        "movement_basis": "median |log return| share; ATR upgrade when OHLC threads to the sentinel (gap named)",
+        "spread_tier": "unmeasured (no quote data at L0, declared)",
+        "stamped_on": "2026-09-16",
+        "timeframe_labels": {
+          "1d": {
+            "basis": "OHLC or vetted-venue volume absent \u2014 unmeasured, never guessed (P-R34)",
+            "label": "UNMEASURED"
+          }
+        },
+        "use": "P-R38: priors and routing hints for the spawner (R-CL-30); NEVER gates; the judge has no access",
+        "vol_regime_label": "high"
+      },
+      "venue": "kraken"
+    },
+    {
+      "asset_class": "crypto",
+      "bucket_id": null,
+      "bucket_weight": null,
+      "index_value": 0.07657288260615809,
+      "instrument": "NMR-USD",
+      "patch_id": "crypto/global/board-admitted",
+      "pin_reason": null,
+      "pinned": false,
+      "rank_basis": "L0 sentinel v1 rank 58/64: daily vol 0.07657 over 3371 bars; allocator focus order across patches (attention index v1, grade E), vol tie-break within a patch",
+      "recorded_on": "2026-09-16",
+      "screen_ref": "approved:screening board: UNREVIEWED \u2014 OPERATOR RULING 2026-09-08: admitted pending review \u2014 NO FUNCTION SCREEN HAS RUN on this token; review owed, standing amber on the health surface until re-categorised by actual function research (grade-B framework); auto-admitted per the 2026-09-04 governance amendment; operator review queued, not awaited (2026-09-08)",
+      "screen_status": "approved",
+      "stamps": {
+        "liquidity_tier": "unmeasured (no vetted volume)",
+        "movement": 0.029237,
+        "movement_basis": "median |log return| share; ATR upgrade when OHLC threads to the sentinel (gap named)",
+        "spread_tier": "unmeasured (no quote data at L0, declared)",
+        "stamped_on": "2026-09-16",
+        "timeframe_labels": {
+          "1d": {
+            "basis": "OHLC or vetted-venue volume absent \u2014 unmeasured, never guessed (P-R34)",
+            "label": "UNMEASURED"
+          }
+        },
+        "use": "P-R38: priors and routing hints for the spawner (R-CL-30); NEVER gates; the judge has no access",
+        "vol_regime_label": "high"
+      },
+      "venue": "kraken"
+    },
+    {
+      "asset_class": "crypto",
+      "bucket_id": null,
+      "bucket_weight": null,
+      "index_value": 0.07647492431228994,
+      "instrument": "FIS-USD",
+      "patch_id": "crypto/global/lookthrough-admitted",
+      "pin_reason": null,
+      "pinned": false,
+      "rank_basis": "L0 sentinel v1 rank 59/64: daily vol 0.07647 over 2193 bars; allocator focus order across patches (attention index v1, grade E), vol tie-break within a patch",
+      "recorded_on": "2026-09-16",
+      "screen_ref": "approved:screening board: STAKING_DERIV NEEDS_LOOKTHROUGH \u2014 liquid-staking wrapper; PoS staking itself is accepted by several boards; OPERATOR RULING 2026-09-08 (addendum 216): admitted pending lookthrough \u2014 LOOKTHROUGH REVIEW OWED, standing amber until the open question is resolved per protocol (2026-09-08)",
+      "screen_status": "approved",
+      "stamps": {
+        "liquidity_tier": "unmeasured (no vetted volume)",
+        "movement": 0.030973,
+        "movement_basis": "median |log return| share; ATR upgrade when OHLC threads to the sentinel (gap named)",
+        "spread_tier": "unmeasured (no quote data at L0, declared)",
+        "stamped_on": "2026-09-16",
+        "timeframe_labels": {
+          "1d": {
+            "basis": "OHLC or vetted-venue volume absent \u2014 unmeasured, never guessed (P-R34)",
+            "label": "UNMEASURED"
+          }
+        },
+        "use": "P-R38: priors and routing hints for the spawner (R-CL-30); NEVER gates; the judge has no access",
+        "vol_regime_label": "high"
+      },
+      "venue": "kraken"
+    },
+    {
+      "asset_class": "crypto",
+      "bucket_id": null,
+      "bucket_weight": null,
+      "index_value": 0.07624401361255866,
+      "instrument": "AIOZ-USD",
+      "patch_id": "crypto/global/board-admitted",
+      "pin_reason": null,
+      "pinned": false,
+      "rank_basis": "L0 sentinel v1 rank 60/64: daily vol 0.07624 over 1993 bars; allocator focus order across patches (attention index v1, grade E), vol tie-break within a patch",
+      "recorded_on": "2026-09-16",
+      "screen_ref": "approved:screening board: DEPIN \u2014 physical-infrastructure network; fee-for-service (grade-B framework); auto-admitted per the 2026-09-04 governance amendment; operator review queued, not awaited (2026-09-08)",
+      "screen_status": "approved",
+      "stamps": {
+        "liquidity_tier": "unmeasured (no vetted volume)",
+        "movement": 0.03088,
+        "movement_basis": "median |log return| share; ATR upgrade when OHLC threads to the sentinel (gap named)",
+        "spread_tier": "unmeasured (no quote data at L0, declared)",
+        "stamped_on": "2026-09-16",
+        "timeframe_labels": {
+          "1d": {
+            "basis": "OHLC or vetted-venue volume absent \u2014 unmeasured, never guessed (P-R34)",
+            "label": "UNMEASURED"
+          }
+        },
+        "use": "P-R38: priors and routing hints for the spawner (R-CL-30); NEVER gates; the judge has no access",
+        "vol_regime_label": "high"
+      },
+      "venue": "kraken"
+    },
+    {
+      "asset_class": "crypto",
+      "bucket_id": null,
+      "bucket_weight": null,
+      "index_value": 0.07575703354911593,
+      "instrument": "BLZ-USD",
+      "patch_id": "crypto/global/board-admitted",
+      "pin_reason": null,
+      "pinned": false,
+      "rank_basis": "L0 sentinel v1 rank 61/64: daily vol 0.07576 over 3143 bars; allocator focus order across patches (attention index v1, grade E), vol tie-break within a patch",
+      "recorded_on": "2026-09-16",
+      "screen_ref": "approved:screening board: STORAGE \u2014 decentralised storage; fee-for-service (grade-B framework); auto-admitted per the 2026-09-04 governance amendment; operator review queued, not awaited (2026-09-08)",
+      "screen_status": "approved",
+      "stamps": {
+        "liquidity_tier": "unmeasured (no vetted volume)",
+        "movement": 0.032352,
+        "movement_basis": "median |log return| share; ATR upgrade when OHLC threads to the sentinel (gap named)",
+        "spread_tier": "unmeasured (no quote data at L0, declared)",
+        "stamped_on": "2026-09-16",
+        "timeframe_labels": {
+          "1d": {
+            "basis": "OHLC or vetted-venue volume absent \u2014 unmeasured, never guessed (P-R34)",
+            "label": "UNMEASURED"
+          }
+        },
+        "use": "P-R38: priors and routing hints for the spawner (R-CL-30); NEVER gates; the judge has no access",
+        "vol_regime_label": "high"
+      },
+      "venue": "kraken"
+    },
+    {
+      "asset_class": "crypto",
+      "bucket_id": null,
+      "bucket_weight": null,
+      "index_value": 0.07569444696445418,
+      "instrument": "XPL-USD",
+      "patch_id": "crypto/global/board-admitted",
+      "pin_reason": null,
+      "pinned": false,
+      "rank_basis": "L0 sentinel v1 rank 62/64: daily vol 0.07569 over 354 bars; allocator focus order across patches (attention index v1, grade E), vol tie-break within a patch",
+      "recorded_on": "2026-09-16",
+      "screen_ref": "approved:screening board: L1 \u2014 base-layer infrastructure; utility token (grade-B framework); auto-admitted per the 2026-09-04 governance amendment; operator review queued, not awaited (2026-09-08)",
+      "screen_status": "approved",
+      "stamps": {
+        "liquidity_tier": "unmeasured (no vetted volume)",
+        "movement": 0.042153,
+        "movement_basis": "median |log return| share; ATR upgrade when OHLC threads to the sentinel (gap named)",
+        "spread_tier": "unmeasured (no quote data at L0, declared)",
+        "stamped_on": "2026-09-16",
+        "timeframe_labels": {
+          "1d": {
+            "basis": "OHLC or vetted-venue volume absent \u2014 unmeasured, never guessed (P-R34)",
+            "label": "UNMEASURED"
+          }
+        },
+        "use": "P-R38: priors and routing hints for the spawner (R-CL-30); NEVER gates; the judge has no access",
+        "vol_regime_label": "high"
+      },
+      "venue": "kraken"
+    },
+    {
+      "asset_class": "crypto",
+      "bucket_id": null,
+      "bucket_weight": null,
+      "index_value": 0.07558469119958655,
+      "instrument": "TEL-USD",
+      "patch_id": "crypto/global/board-admitted",
+      "pin_reason": null,
+      "pinned": false,
+      "rank_basis": "L0 sentinel v1 rank 63/64: daily vol 0.07558 over 3165 bars; allocator focus order across patches (attention index v1, grade E), vol tie-break within a patch",
+      "recorded_on": "2026-09-16",
+      "screen_ref": "approved:screening board: PAYMENT \u2014 medium of exchange; nothing intrinsic pays interest (grade-B framework); auto-admitted per the 2026-09-04 governance amendment; operator review queued, not awaited (2026-09-08)",
+      "screen_status": "approved",
+      "stamps": {
+        "liquidity_tier": "unmeasured (no vetted volume)",
+        "movement": 0.035492,
+        "movement_basis": "median |log return| share; ATR upgrade when OHLC threads to the sentinel (gap named)",
+        "spread_tier": "unmeasured (no quote data at L0, declared)",
+        "stamped_on": "2026-09-16",
+        "timeframe_labels": {
+          "1d": {
+            "basis": "OHLC or vetted-venue volume absent \u2014 unmeasured, never guessed (P-R34)",
+            "label": "UNMEASURED"
+          }
+        },
+        "use": "P-R38: priors and routing hints for the spawner (R-CL-30); NEVER gates; the judge has no access",
+        "vol_regime_label": "high"
+      },
+      "venue": "kraken"
+    },
+    {
+      "asset_class": "crypto",
+      "bucket_id": null,
+      "bucket_weight": null,
+      "index_value": 0.07555336931369423,
+      "instrument": "LMWR-USD",
+      "patch_id": "crypto/global/board-admitted",
+      "pin_reason": null,
+      "pinned": false,
+      "rank_basis": "L0 sentinel v1 rank 64/64: daily vol 0.07555 over 1218 bars; allocator focus order across patches (attention index v1, grade E), vol tie-break within a patch",
+      "recorded_on": "2026-09-16",
+      "screen_ref": "approved:screening board: UNREVIEWED \u2014 OPERATOR RULING 2026-09-08: admitted pending review \u2014 NO FUNCTION SCREEN HAS RUN on this token; review owed, standing amber on the health surface until re-categorised by actual function research (grade-B framework); auto-admitted per the 2026-09-04 governance amendment; operator review queued, not awaited (2026-09-08)",
+      "screen_status": "approved",
+      "stamps": {
+        "liquidity_tier": "unmeasured (no vetted volume)",
+        "movement": 0.027399,
+        "movement_basis": "median |log return| share; ATR upgrade when OHLC threads to the sentinel (gap named)",
+        "spread_tier": "unmeasured (no quote data at L0, declared)",
+        "stamped_on": "2026-09-16",
+        "timeframe_labels": {
+          "1d": {
+            "basis": "OHLC or vetted-venue volume absent \u2014 unmeasured, never guessed (P-R34)",
+            "label": "UNMEASURED"
           }
         },
         "use": "P-R38: priors and routing hints for the spawner (R-CL-30); NEVER gates; the judge has no access",

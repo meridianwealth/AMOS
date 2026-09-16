@@ -29732,3 +29732,644 @@ step 13) is DISCHARGED. Pin follows v5 with dated note; v10b file
 green (11). THE DESK: items 1, 2, 3 closed; item 4 flagged
 WAITING-FOR-EXTERNAL-AGENT (non-blocking); item 5 parked at v11
 behind the moratorium. READY.
+
+## Addendum 263 — DIAGNOSIS: the T1 ten-day freeze is a pinned-date data defect, not a stepper defect; and the watcher DID alarm it (2026-09-11)
+
+THE FLAG (handed over 2026-09-11, in-conversation): T1 paper state
+last stepped 2026-09-01, both held positions frozen; "notably the
+watcher hasn't alarmed it." Investigated this session; no code
+changed, no daemon touched. Findings, each verified on disk:
+
+FINDING 1 — the stepper is innocent. loop_tester advances its data
+date with the calendar (loop_tester.py:209) and ran today with
+cycle_on 2026-09-11, all three stations rc=0. T0's own output shows
+it parity-checking AT 2026-09-01: the stations step to the end of
+the series they are given. The freeze is upstream, in the data.
+
+FINDING 2 — every DAILY cache estate-wide is pinned to 2026-09-01
+by two defects compounding:
+  (a) get_daily is cache-first and ignores fetched_on on a cache
+      hit — no staleness check (market_data.py:79-81). The tester
+      passes today's date and receives the stale cache anyway.
+  (b) The only refresher, loop_background's continuous-mode
+      staleness refresh (loop_background.py:672-680), refetches
+      with fetched_on=run_on, and run_on is the LAUNCH FLAG, never
+      advanced (line 582). The daemon now running was launched
+      2026-09-09 12:06 with --run-on 2026-09-01 (Win32_Process,
+      read this session), so get_daily's vendor window ends
+      2026-09-01 by `end or date.fromisoformat(fetched_on)`. Each
+      cycle it detects last-bar < today, refetches the SAME window,
+      rewrites the cache (AMD_US_daily.csv mtime 2026-09-11 03:34,
+      provenance fetched_on AND last both 2026-09-01), and detects
+      staleness again next cycle — a refetch treadmill that spends
+      vendor calls and can never catch up.
+  Intraday caches DO advance (CKB-USD.CC 15m last bar 2026-09-11
+  13:30 — that fetch path's end is not capped by fetched_on), which
+  is why the creation loop looks vigorously alive while the daily
+  layer under T0/T1/T2 is frozen. Consequence: both held T1
+  positions frozen at 09-01, n stuck at [1, 0] under the 30 floor.
+
+FINDING 3 — the watcher alarmed; the handover's premise is wrong.
+AMBER WATCH.funnel_stall receipts sit in harness_ledger.jsonl for
+2026-09-07, 2026-09-10 and 2026-09-11, and the last two print in
+full_assurance_report.txt. Quiet on 09-08/09-09 only because the
+three-identical-signatures window still contained 09-07's differing
+first-live-day signature; it re-fired from 09-10. Why it read as
+silence: (i) AMBER, once per day, tail of the report; (ii) the
+alarm's detail leads with the intake halt reason ("no scorecard row
+exists" — the feed/authority disagreement), so it MISATTRIBUTES the
+stall to intake starvation. Nothing in the estate compares the
+newest daily bar to the wall clock: the sentinel's staleness gate
+measures age against run_on (loop_background.py:702) — the same
+pinned date — so it reads the 09-01 bars as 0 days old and passes
+them. The staleness detector is blind for exactly the reason the
+data is stale.
+
+DISPOSITION — recorded as a finding; the fix is deliberately not
+built in the same act (R3 names the gap first; the restart is an
+operator act on a live daemon). The gap, named: (1) loop_background
+continuous mode must advance its data date with the calendar as
+loop_tester already does (or refetch with end=today under its own
+"clock is orchestration" carve-out, line 667-671); restart with a
+current --run-on applies it. (2) Decide whether get_daily should
+honour fetched_on beyond the cache's last bar — a design choice
+touching the determinism rule, so it carries its own ruling. (3)
+The watcher/sentinel gap — no freshness check against the wall
+clock anywhere — is a candidate H-item for the v10 checker, not
+patched here. Suite untouched this session; investigation only.
+
+## Addendum 264 — THE FREEZE FIXED AND PROVEN: continuous-mode run_on now advances with the calendar, the daemon restarted on the fixed code, and T1 stepped from 09-01 to 09-10 in one catch-up pass (2026-09-11)
+
+THE RULING: Hussain, in session: "for the tester, proceed with the
+fix" — on addendum 263's named gap (1). Scope kept to that ruling:
+gap (2), whether get_daily should honour fetched_on past the cache's
+last bar, and gap (3), the wall-clock freshness H-item, remain OPEN
+and unbuilt in this act.
+
+THE BUILD: `effective_run_on(flag_value, continuous)` in
+scripts/loop_background.py — one-shot mode returns the flag verbatim
+(reproducible reruns unchanged); continuous mode returns the
+wall-clock day, under the SAME orchestration carve-out the refresh
+block already documents (clock decides WHEN to ask the vendor, never
+a decision input; cells stay dated by the data's own last bar).
+main() now derives run_on through it. Pinned by
+tests/test_loop_background_run_on_advances.py (2 tests: the flag
+survives one-shot mode; a stale launch flag cannot survive into a
+continuous sweep — midnight-rollover-safe by sampling today before
+and after).
+
+SUITE: baseline 4217 passed / 7 skipped (5:27); after the change
+4219 passed / 7 skipped (5:13) — the +2 delta is exactly the two pin
+tests, zero regressions.
+
+THE RESTART (operator-authorised in the same ruling): PID 34536
+(--run-on 2026-09-01 --continuous, launched 2026-09-09 12:06)
+verified by command line then stopped 16:11; relaunched detached on
+the fixed code as --run-on 2026-09-11 --continuous, stdout appending
+to the same bg_run.log. First sweep confirmed live (attention
+handoff: 220 cells front-loaded, 53 targeting rows).
+
+THE PROOF, tester-side (stations run manually with --fetched-on
+2026-09-11, the loop's own idempotent calls): AMD.US and SPY.US
+caches refreshed through 2026-09-10 (yesterday's close — today's
+daily bar does not exist yet, correctly); T0 all three PARITY_OK at
+2026-09-10; T1 all three stepped 09-01 -> 09-10 in one pass:
+S-BG-0238 took a fill during catch-up (trades+=1, now held at
+503.88, n climbs toward the T-R3 floor), S-BG-0239's held position
+marked to 1.0951, BH-ISUS-001 to 0.9943. t1_state.jsonl carries the
+rows. Grey scorecard writes deferred at the GreyBoundary (workbook
+boundary, the designed defer-not-break path — pre-existing, noted
+not fixed here).
+
+RESIDUAL, named: the refresh policy refetches a daily cell on every
+hourly sweep of any day whose bar has not yet closed (last bar <
+today all day) — pre-existing design, now merely able to catch up;
+a once-per-day cap is an optimisation left unproposed. The intake
+starvation (5 halted, no scorecard row), the ISUS cost-dial refusal,
+and the T2 budget non-viability are untouched by this act and remain
+the funnel's next blockers.
+
+## Addendum 265 — INTAKE STARVATION CLEARED BY THE NAMED REMEDY: the scorecard regenerated from the records, all five halted strategies admitted; four forex crosses now wait on the fx cost schedule, deliberately (2026-09-11)
+
+THE ACT, on the operator pointing at the halted five: the halt's own
+remedy, executed with the tool that already existed
+(scripts/regenerate_scorecard.py — found via the inventory, nothing
+built). Pre-checks: BH-ISUS-001 holds a batch_006 record with
+final_pass true, so its row survives regeneration; S-BG-0238/0239
+carry no batch-file duplicates.
+
+THE LOCK, found and cleared on the way: Excel had held the workbook
+open since 2026-09-04 09:51 — a week — which is what every "grey
+deferred" in the T1 output was. Closed via COM, THAT WORKBOOK ONLY,
+SaveChanges false (saving would have overwritten newer on-disk grey
+state with Excel's week-old in-memory copy); Excel reported NO unsaved
+changes, so nothing was lost. Grey writes succeed again from this act
+onward ("grey written" on all three stepped strategies).
+
+REGENERATION (--generated-on 2026-09-11): 39861 trial rows, 129 judge
+rows, 129 card rows (83 calibration, 46 batch). Authority after:
+the five read `passed`; the addendum-141 duplicates (0835/0836/1673/
+1674/3634) stay `parked`; the three admitted stay `passed`.
+
+INTAKE (the loop's own sweep, run once by hand): admitted S-BG-7669,
+7685, 7900, 7903, 8878 — halted [], parked [], duplicates []. The
+watcher's WATCH.funnel_intake starvation clears on its next recorded
+day (admitted 5 > 0). All 12 creation passes are now dispositioned:
+2 + 5 admitted, 5 parked as settled duplicates.
+
+STATIONS: S-BG-8878 (ABBN.SW) T0 PARITY_OK, paper life open from
+admission (no bars after 2026-09-11 yet — correct by addendum 146,
+history is the backtest). THE FOUR FOREX CROSSES BLOCK at T0/T1:
+"cost schedule absent for class 'fx'" — the cost registry's own
+no-default rule reaching paper, exactly as R-002's fix intends. Held
+in the blocked snapshot, not lost; they enter paper the day an fx
+schedule is REGISTERED. Deliberately NOT registered here: the
+registry's rule is no default, no invention — an fx side-cost needs a
+measured or primary-sourced schedule (R1), and that is an operator-
+facing measurement item, surfaced not resolved.
+
+OPEN AFTER THIS ACT: (a) the fx cost schedule measurement +
+registration — the one gap between the forex four and paper; (b) the
+ISUS T2 cost-dial refusal and the AMD budget non-viability, unchanged
+from 263/264.
+
+## Addendum 266 — FX COST SCHEDULES REGISTERED (interim, PROVISIONAL): the forex four enter paper through the registry's own front door; every figure carries its provenance in the same breath (2026-09-11)
+
+THE RULING SOUGHT: Hussain, in session, on the offered form ("draft
+the interim fx schedule with full provenance per component, register
+it, pin it, mark it provisional"): "do it". Registered as PROVISIONAL
+— the figures are interim by construction and this addendum is the
+confirm surface.
+
+THE BUILD (execution/cost_registry.py): three per-cross interim
+schedules at ibkr/retail_spot/taker, effective+recorded 2026-09-11,
+superseding nothing. Componentization, R1 provenance inline:
+  commission 0.20bps + USD 2.00/order minimum — PRIMARY SOURCE:
+    IBKR's published tiered forex commission (<=USD 1bn tier), read
+    2026-09-11.
+  spread per cross — DERIVED FROM DATA: Corwin-Schultz (2012)
+    high-low estimator over each cross's own EODHD daily OHLC,
+    2024-09-11..2026-09-11 (607-626 bars, negative two-day estimates
+    floored, standard CS practice), full estimated spread charged per
+    side (conservative, ISUS's own convention):
+    CHFSGD 11.51 / CHFZAR 20.37 / MXNZAR 29.25 bps.
+  slippage, impact, custody 0.0 — NOT MEASURED AT ZERO; stated gaps.
+STATED GAPS carried on every resolve: no live fx fill exists; the
+USD 2 minimum dominates below ~USD 100k (the ISUS/Kraken-#37 flat-fee
+distortion, priced AND declared); possible synthetic two-leg routing
+at IBKR stated, not guessed. A real fill's decomposition supersedes —
+never overwrites — these rows.
+
+PAPER SIDE (adaptive_apex/testing/asset_access.py):
+SIDE_COST_BY_CLASS gains fx = 29.45bps/side — the WIDEST registered
+cross (MXNZAR commission+spread), class-wide conservative so paper
+never under-charges the tighter crosses; per-cross truth stays in the
+registry. Module docstring corrected in the same act (fx no longer
+listed as absent; commodity remains BLOCKED, deliberately).
+
+PINS: tests/test_cost_registry_fx_conformance.py (7 tests —
+componentization per cross, flat-minimum dominance priced and
+declared, gaps-not-zeros, bitemporal absence before 2026-09-11, the
+class figure tracks the widest cross). Two existing guards re-pointed
+by function identity with dated notes, exactly as designed: the T6
+registry census (3 -> 6 schedules) and the asset-access absence pin
+(fx demonstrated absence; the MECHANISM now pinned via commodity,
+which still has no schedule).
+
+SUITE: 4219 -> 4226 passed / 7 skipped; the +7 is exactly the new fx
+file; the two re-pointed guards green; zero regressions.
+
+LIVE PROOF: blocked_snapshot_t1 EMPTY. All 8 registered strategies
+T0 PARITY_OK (the forex four at 2026-09-11 data); all 8 hold open T1
+paper lives, grey written. The four start accruing from their first
+post-admission bar — paper life begins at admission (addendum 146),
+so equity 1.0 with no bars yet is the correct day-one state.
+
+PROVISIONAL AWAITING CONFIRM: the three CS spread figures and the
+class-wide 29.45. The falsifier is a real IBKR fx fill's measured
+decomposition; on its arrival the interim rows close their
+effective_to and a v2 takes over, ISUS/Kraken pattern.
+
+## Addendum 267 — FX SCHEDULES RATIFIED: addendum 266's provisional figures are confirmed (2026-09-11)
+
+THE RULING: Hussain, in session: "confirm" — on addendum 266 as
+presented: the three per-cross CS spread figures (CHFSGD 11.51 /
+CHFZAR 20.37 / MXNZAR 29.25 bps), the IBKR published commission
+component, and the class-wide 29.45bps/side paper figure. PROVISIONAL
+lifts; the schedules remain INTERIM by construction — that word
+describes their evidence grade (no live fill yet), not their
+authority, which this ruling settles. The falsifier stands unchanged:
+a real IBKR fx fill's measured decomposition arrives as v2,
+supersede-not-overwrite. No code changed in this act.
+
+## Addendum 268 — H76 BUILT: the watcher's third question is data freshness against the calendar; the stall alarm now names frozen data as the cause; thresholds measured from the caches' own gap history (2026-09-11)
+
+THE RULING: Hussain, in session: "fix it now. make sure you do proper
+research" — on addendum 263's gap (3), the checker blindness that let
+the ten-day freeze run with every loop green.
+
+THE RESEARCH, before a line was written: (a) the sentinel's
+STALE_MAX_AGE_DAYS=30 read and REJECTED for reuse — it is dead-token
+detection at a different altitude, and 30d would have slept through
+the entire incident; a new mechanism, not a rewire. (b) The v10
+master's H-entry form read (title/text/provenance) and followed.
+(c) THE HOMEWORK, grade D: max calendar gap between consecutive daily
+bars measured over two years of the estate's own caches — crypto 1d
+(BTC/DASH/CKB), fx 3d (all three crosses), equity 4d US / 6d Swiss
+holiday clusters. THE BREAK: a naive 1-day rule alarms every weekend;
+the chosen limits are measured-max + 2d a-priori holiday margin —
+crypto 3 / fx 5 / equity 8 — so weekends and holiday clusters stay
+quiet while the September freeze fires (equity on day 9; a crypto or
+fx leg on day 4/6).
+
+THE BUILD (adaptive_apex/health/watcher.py): data_freshness() — one
+row per admitted tester leg (multi-leg covered; ISUS-style series
+proxies resolved via SERIES_SPEC so the check judges the cache the
+tester ACTUALLY reads; a missing cache is staler than stale), age
+measured against the THREADED cycle day, never a clock read inside.
+Breach alarms AMBER per (instrument, day) at component 33 / checker
+ALIVE (WATCH.funnel_data_freshness) — vendor outage and pipeline
+defect look identical at this sensor; recurrence escalates on the H33
+charts. THE MISATTRIBUTION FIX: a concurrent funnel-stall finding now
+leads with "LIKELY CAUSE — DATA STALE" naming the worst frozen leg,
+before any intake reason — the exact wrong-blame the 09-07..11
+alarms carried. Freshness counts ride the funnel history rows but NOT
+the stall signature (a frozen age incrementing daily must never mask
+the stall it causes).
+
+SPEC: H76 folded into amos_health_checker_v10.yaml (provenance:
+operator-instructed this session); build MD regenerated via
+tools/gen_health_build_md.py (35 steps, new sha). PINS:
+tests/test_health_watcher_data_freshness.py — 9 break-tests including
+the REPLAYED SEPTEMBER FREEZE (two legs at 09-01, cycle day 09-11 —
+both fire), weekend/holiday quiet cases, class-aware discrimination,
+missing-cache, proxy resolution, multi-leg coverage, per-day dedupe
+with next-day refire, and the stall re-attribution.
+
+SUITE: 4226 -> 4235 passed / 7 skipped; +9 is exactly the new file;
+existing watcher tests untouched and green. LIVE: one hand cycle on
+the real estate — QUIET, correctly: all six admitted legs current
+(ages 0-1d vs limits 3-8d). The scheduled task spawns a fresh process
+each 5-minute tick, so the new code is live without a restart.
+
+R3 CLOSE-OUT, what the mechanism does that the finding did not
+require: proxy resolution, multi-leg coverage, missing-cache-as-
+breach, and stall re-attribution — the gap is closed wider than the
+incident that revealed it.
+
+## Addendum 269 — THE L EMITTER: the estate gains its first interface projection; twelve monitoring keys emitted per tester cycle into the wiring charter, every value real or honestly absent (2026-09-11)
+
+THE ACT (operator-directed: the APEX wiring charter's Session 3): a new
+module adaptive_apex/reporting/l_emitter.py renders the MONITORING
+SLICE of the charter's L contract — heartbeats, alive, checkers,
+joints, harmony, wip, tasks, learned, components, drift, money,
+status + meta — atomically (tmp + os.replace) into the sibling
+charter repo's state/L.json. Contract version is READ from the
+charter's own l.schema.json (one truth, R-002's rule applied across
+repos); an absent charter is no emit, never a crash.
+
+HOOKS, both guarded so reporting can never break a loop:
+loop_tester.one_cycle (one emit per cycle — the charter's D3
+collection point) and run_health_watcher (immediate emit when alarms
+file — the estate's nearest analogue to the charter's bus events).
+
+THE HONESTY RULES, pinned by tests/test_l_emitter.py (8 tests):
+learned emits EMPTY (evidence and effects exist per mechanism but no
+receipt store does — CR-007's three-part bar is not met, so nothing
+is emitted rather than something unreceipted); joints carry real
+store counts and NO medians (no cadence history store exists; an
+invented median becomes an invented animation); alive's median/worst
+say NOT REPORTING; money is real zeros + the ratified HZ2 goal
+(there IS no live book — Stage 1); drift.surveyed is the layer map's
+own nightly mtime, never emit-time; only complete clause->repo->test
+chains are drawn (six, all aligned, from backend_map's enforcement
+joins); components emits the real 65-row census, not padded to the
+fixture's 50.
+
+SUITE: 4235 -> 4243 passed / 7 skipped; +8 is exactly the emitter
+pins; zero regressions. LIVE PROOF: emit validated CHECK GREEN
+against contract 1.9.0 by the charter's own validator (12 live keys,
+46 fixture-fed and disclosed); the bridge serves the live L; charter
+AUDIT GREEN + SWEEP GREEN.
+
+KNOWN LIMIT, named not smoothed: the slice carries no emit timestamp
+key (asOf/tick are a later wiring group), so a dead emitter's
+staleness discloses only through the dated strings inside (drift.
+surveyed, incident dates) until those keys wire.
+
+## Addendum 270 — THE EMITTER SURVIVES ITS OWN REVIEW: a fresh-context reviewer found four honesty gaps; all four fixed and pinned the same act (2026-09-11)
+
+THE REVIEW (charter Session 3's required fresh-context pass, gaps
+only): (1) CR-007 was a comment, not a mechanism — fixed: 
+learned_gate() enforces who/what/ev/eff/rcp in code and every future
+learning source must route through it; (2) heartbeats.lastIncident
+carried a GREEN receipt as an "incident" — fixed: alarms only
+(AMBER/RED), else "none on record"; (3) components borrowed a
+CHECKER's word as a per-component count — fixed: watch=0, notGraded=
+total until a per-row grade store exists; (4) absent stores rendered
+healthy zeros — fixed: joints read "store absent — not reporting",
+and wip/components OMIT their key entirely so the UI falls back to
+its [SIM]-marked fixture. Borderline note also taken: drift's
+'aligned' is now DERIVED at emit (repo artefact + named test file
+re-verified on disk each walk; a deleted pin drops its row), and the
+'by' line no longer overstates the layer map's role.
+
+SUITE: 4243 -> 4247 passed / 7 skipped; +4 is exactly the review-gap
+pins. LIVE: re-emitted, charter validator CHECK GREEN (1.9.0), AUDIT
+GREEN, SWEEP GREEN. The reviewer's verified-passing list (atomic
+write, exact key set, median-free joints, empty learned, not-
+reporting alive, file-derived surveyed, zero money, guarded hooks)
+stands unchanged.
+
+## Addendum 271 — L EMITTER FAN-OUT: 12 -> 39 live keys; every new value real or honestly absent; five keys deliberately withheld because their shapes demand numbers no store measures (2026-09-12/13)
+
+THE ACT (operator: "wire the outstanding bits up"): 27 new builders in
+adaptive_apex/reporting/l_emitter.py — goal (ratified contract v5
+lines), changes (ledger addendum headers verbatim), asOf/tick (emit
+stamps — closes the staleness-disclosure gap named in addendum 269),
+perf (paper book figures LABELLED paper), lq (CR-015's five
+questions, order as contract), attest/authority/arch (assurance +
+ladder + vault-scan truths), nearmiss (the freeze near-miss, as
+recorded), verdicts (honest none — no maturation store), workorders
+(OPEN rows JOINED to findings: real evidence, locators, do-nots),
+escal (H33 class counts), trials (pool count 39,861+, judged ids,
+bucket clusters), tiers, exams (judge pass rows: G1 doors, KC1
+ratio, KC4 SPA p), targeting/buckets/fabric (prospecting stores),
+edge/gaps/dataNeeds/remedy/effects/loops/latency, envelopes (CR-019
+shape from the REAL t2 budget basis sentences + sign-off class
+coverage; fx row reads 'sign-off silent on class fx' from the
+actual classes_covered; sim:true throughout — the cost model is
+interim).
+
+WITHHELD, deliberately: strategies/learners/runbooks/sched/stress —
+their shapes demand per-item numbers (databank metrics, per-learner
+answers, vindication rates) that no store measures; emitting would
+invent them. positions/universe withheld on law 11 (unwitnessed
+prices, no per-row sim field). orders/fills/recon/schedules/money-
+book/cal/inbox/alloc/appgrid/kk stay CR-gated.
+
+VERIFIED: charter validator CHECK GREEN (39 live / 19 fixture-fed,
+CR-019 obligation checks passing on the envelope rows); AUDIT GREEN;
+SWEEP GREEN; backend suite 4247 unchanged green; tester daemon
+restarted on the new module; 20 worksheet rows flipped to exists.
+Fresh-context honesty review commissioned (result recorded in the
+next addendum).
+
+## Addendum 272 — THE EMITTER BROKEN ON PURPOSE AND HARDENED: 13 review gaps fixed, sources declared in code, and a chaos drill that kills every store one at a time (2026-09-13)
+
+THE REVIEW (fresh-context, fan-out honesty): 13 gaps, one disease —
+hardcoded prose and constants wearing a store's provenance. All
+fixed: envelopes rows now DERIVED per asset class from the real
+registry+t2 join, st from the budget's own viable field, the fx
+'sign-off silent' verdict read from classes_covered membership
+(changes when the sign-off changes); arch's vault figures read from
+the assurance report's own VAULT line, never restated; promoted
+counts computed everywhere (three places disagreed-by-constant);
+CR counts derived once (_cr_counts) and reused; goal version from
+the record's own field; nearmiss/escal now DERIVED from the harness
+ledger and findings dates (frozen sentences can never show the next
+near-miss); edge's absent store reads absent, not zero; attest
+counts seeds instead of asserting them; remedy/effects explicitly
+marked curated durable-record restatements with dates in-row.
+
+THE MODULARITY ACT (operator: "is everything modular?" / "do it"):
+SECTION_SOURCES — every emitted key declares the stores it reads,
+in code. THE CHAOS DRILL (tests/test_l_emitter_chaos.py) is driven
+by that declaration: kill each of the 19 distinct stores one at a
+time and assert honest degradation (key omitted -> fixture [SIM],
+or absence said out loud; never a healthy-looking value from a
+store that was not read). The drill found real rot on its FIRST
+run: _tail_jsonl conflated absent-with-empty, so a MISSING harness
+ledger would have read as 'quiet, as measured' — the accessor now
+returns None for absent vs [] for empty and every caller is
+hardened.
+
+SUITE: 4247 -> 4274 passed / 7 skipped (+27: chaos drill + review
+pins); CHECK GREEN (39 live / 19 fixture-fed); AUDIT GREEN; SWEEP
+GREEN; tester daemon restarted on the hardened module.
+
+## Addendum 273 — CLOSE-OUT OF THE WIREABLE SET: parts and sharia live; 41 of 58 keys real, every remaining static key static for a stated reason (2026-09-13/14)
+
+parts: per-part cadence table from each loop's own store mtime vs its
+ruled cadence (the heartbeat truth, itemised; a stale part says STALE
+with its age). sharia: shelves counted from the ruled screening
+tuples themselves (Group A spot-route + ratified extension + Group B
+research-only), the four real steps (fail-closed admission,
+per-decision gate, G1-CERT claim boundary, unresolved purification),
+purif as the registry's own UNRESOLVED component + a true £0.00 (no
+live income exists to purify), override/dossiers as honest absences
+citing the amendment-§8 rule. Both declared in SECTION_SOURCES; the
+chaos drill covers parts' five stores automatically. Suite 4274
+green; CHECK GREEN 41 live / 17 fixture-fed; AUDIT + SWEEP GREEN;
+daemon restarted. The 17 remaining: 9 CR-gated (owner), 6 lacking
+measurement stores, 2 barred by law 11 until witnessed feeds.
+
+## Addendum 274 — THE ONE-SHOT: 41 -> 56 live keys, eleven CRs signed, every page Chrome-verified rendering live values; two keys remain static with their unlock price on record (2026-09-14)
+
+THE RULING (Hussain, verbatim): "sign what needs signing. finish it
+off in one shot so everything we have created in the backend is fully
+reflective on the front end UI... use chrome to test each backend
+wiring... modular... research and create a build order for it
+properly as an artifact."
+
+THE BUILD ORDER: researched, published as an artifact (The Last
+Seventeen Keys) before execution; six phases, each step gated by
+CHECK + chaos drill + Chrome page verification.
+
+SIGNATURES: CR-009..014, 016..018, 020 SIGNED (shapes unchanged);
+CR-021 answered by owner adoption then CORRECTED SAME ACT on fixture
+evidence — kk is the anomaly catalog, wired from the creation
+EFFECTS register with real per-family judge outcomes, not the
+K-table.
+
+FIFTEEN KEYS WIRED, all real or honestly empty: cal (dated clauses
+incl. the G5 2026-11-30 lapse), inbox (SPEC-SILENT questions + top
+OPEN work orders), alloc (T2 sizing decisions with basis), kk,
+runbooks (in-code RUNBOOK + measured vindication labels), compliance
+(ruled Group-B count, semantics declared), recon (five honest
+strings), orders=[] and schedules=[] (nothing trades live, no plans
+exist — empty IS the truth), fills (the 6 real venue fills, rcp
+disclosing 'receipt chain pending (MX-07)' + the real venue id),
+appgrid (gated-empty per MX-12), positions (the CURRENT paper book),
+learners (measured-only gate — empty until 'improving' is
+measurable), sched=[] and stress=[] (no stores).
+
+CHROME VERIFICATION (scripts/chrome_verify.js — CDP over node's
+built-in WebSocket, zero deps): drives the real SPA headless, navs
+every page, asserts DOM markers + in-app L state. It caught TWO real
+bugs the JSON validator could not: (1) the 1281-POSITIONS BUG —
+t1_state.jsonl is append-with-history and the builder read every row
+as an open position; fixed with _paper_book() (last row per
+strategy), which also corrects backend_map's 'current-state'
+misdescription of that store; (2) the inbox rendered 'inbox zero'
+because the UI's state vocabulary is 'unread'. Final run: CHROME
+GREEN, 20/20 assertions across 8 pages, posture live. Also caught,
+reported not touched (never edit ui/): the oracle header renders a
+raw ${KLVN...} template literal — design-side defect.
+
+FINAL STATE: 56/58 live (only strategies — needs the ten-metric
+store — and universe — needs an mcap source — remain, unlock price
+on the artifact and worksheet); CHECK GREEN; AUDIT GREEN; SWEEP
+GREEN; CHROME GREEN; chaos drill 40 green; suite 4275 passed / 7
+skipped; 15 worksheet rows flipped; daemon restarted on the 56-key
+module.
+
+## Addendum 275 — THE LIVENESS DOTS: every nav entry now carries its own dynamic/static indicator, injected by the bridge, derived from the emit itself; the oracle file stays byte-identical (2026-09-14)
+
+Operator ask: "a small indicator next to every page so while using I
+know which pages are dynamic and which ones aren't." The charter
+forbids editing ui/, so the BRIDGE decorates the SERVED page: it
+injects bridge/liveness_overlay.js at response time (the on-disk
+oracle unchanged — sweep and extractor read the pristine file). The
+overlay derives each page's state from emitted fields alone (law 4):
+the live-key set from GET /l.json, the page->keys map from generated
+design data (scripts/liveness_map.py --emit-map ->
+state/page_keys.json, served as /page-keys.json). Green dot = every
+key live; amber = partial, tooltip NAMES the fixture-fed keys; grey =
+fixture only. Chrome-verified with the drawer open: 18 dots — 15
+green, 3 amber (trade 8/9: universe; the strategies and money pages),
+0 grey. AUDIT + SWEEP GREEN (ui/ hash unchanged).
+
+## Addendum 276 — MICRO LIVENESS: section-level dots inside every page, located by value fingerprinting — no curated DOM map to go stale (2026-09-14)
+
+Operator: "we need to go micro. sections within each component need
+to be marked as well." The overlay (bridge-injected; ui/ still
+byte-identical) now pins an 8px dot on each SECTION whose L key it
+can LOCATE ON THE RENDERED PAGE — by fingerprinting the app's own L
+values (leaf strings) and finding them in the DOM via text-node
+XPath. Green = that section's key is in the live emit; grey = the
+section is rendering fixture [SIM] content; tooltip names the key.
+Because location is by VALUE, the mapping maintains itself: a new
+key, a moved card, a reworded section — the dot follows the data.
+Two real defects found while building: XPath 1.0's contains(text())
+only sees an element's FIRST text node (switched to text()-node
+matching), and the section pass needed hit-caching to run per tick.
+Chrome-verified across five pages: overview 2, trade 2 (envelopes +
+positions), work 3, look 5 (universe correctly grey), settings 1;
+content behind taps gains its dot the moment it renders (click
+re-pass). Limits, stated: sections rendering only derived numbers
+(the money hero) or too-short words carry no dot — the nav-level dot
+still covers them; fingerprints need a 12+ char string leaf.
+
+## Addendum 277 — THE TEN METRICS MEASURED: strategies goes live; 57 of 58, and the last key's price is a purchase, not a build (2026-09-14)
+
+Operator: "why haven't we made the remaining two live?" Answer given
+by building the one that was a build: scripts/measure_strategy_
+metrics.py replays every ADMITTED strategy over its full cached
+series via the REGISTERED family rules (t0_parity._rule_signals —
+wired, not duplicated), charges the declared class side costs per
+leg, and measures the databank's ten figures with definitions
+declared in the script (R1). Store: data/tester/strategy_metrics.
+json (a MEASUREMENT file; nothing on the decision path reads it —
+addendum 146 respected). Measured: e.g. S-BG-0238 22.25% cagr /
+-71.9% maxdd / 186 trades over the 1990-2026 span; the twin carries
+fit 0.0 STATED as never-judged. The emitter's _strategies joins
+store + registry + T2 + paper book; unmeasured strategies are
+omitted, never faked; exam null and verdicts [] until their stores
+exist. universe REMAINS static on law: its rows require market cap
+and no feed provides one — the unlock is the B1 purchase or a
+design-side nullable-cap CR, priced on the worksheet. CHECK GREEN
+(57 live / 1 fixture-fed), CHROME GREEN, AUDIT + SWEEP GREEN, drill
+41 green, suite green; worksheet flipped; daemon restart follows.
+
+## Addendum 278 — SESSION PW: the verification gate becomes Playwright; five gates; the new gate catches an oracle law-1 defect and three nondeterminism classes on its first runs (2026-09-14)
+
+Design-side instruction executed in full. verify/ in the charter repo
+(now a git repo, first commit cc4a74d): @playwright/test + Chromium
+(the ruled packages exception — verification layer only; the oracle
+and bridge stay zero-dependency), deterministic config (retries 0,
+maxDiffPixels 0, fixed 1920x1080, animations frozen), gate4.spec.js
+(11 tests, GREEN x3 identical runs), gate5_dead.spec.js (the
+dead-emitter drill — own bridge on 8788, /__shutdown test hook,
+env-gated; staleness-rendering assertion test.fixme per the unruled
+design item), MASKS.md with a reason per mask, 9 committed baselines.
+Bridge gains APEX_BRIDGE_PORT / APEX_TEST_HOOKS / APEX_STATE_DIR
+(gate 4 serves a FROZEN state copy — the live hourly emit RACED the
+assertions on first runs, caught precisely because retries=0).
+
+FIRST-RUN CATCHES (per the instruction's own suspicion rule): (1)
+ORACLE LAW-1 DEFECT — the strategies databank binds its embedded
+STR73 const, not L.strategies: live rows reach the page's L but the
+view renders fixture "41 under exam"; fixme on record, design-side
+fix required. (2) Math.random NONDETERMINISM in the tape canvas, the
+tape status line, and the synthetic L2 book — masked with reasons +
+a design-side seeded-test-mode ask. (3) The emit race (fixed
+structurally). (4) The gate falsified two of its own assumptions
+(tasks honestly empty post-signing; 24-char probes vs cell
+truncation). Zero console/page errors estate-wide — stated with
+suspicion, listener verified live. CR-022 PROPOSED, deliberately
+UNSIGNED per this session's governance instruction — Hussain signs
+in chat.
+
+## Addendum 279 — THE ORACLE REPAIR ORDER: the tour's five defects become a graded-research build order, not a defect report (2026-09-15)
+
+Operator directive: research graded before implementation; the
+research BROKEN on purpose; any superior proposal of ours put through
+MONTE CARLO with the honesty metric fixed before the run; the winner
+cross-checked against every scenario the research covered; only then
+implementation, modular. Published as an artifact (The Oracle Repair
+Order). Six workstreams: W1 masthead tag repair (no candidate space,
+no MC), W2 edition-of-emit masthead (our proposal, MC over 10k
+freshness states, misleading-freshness metric), W3 graded-worst-of
+status rollup (breaks naive worst-of on honest absences; MC
+contradiction + honesty-penalty metrics), W4 databank rebind to
+L.strategies (contract-ruled; property test over 1k randomized rows
+in place of MC), W5 chips-from-truth (two candidates; MC measures
+the keyword-derivation failure rate as the CR's evidence for
+emitting chip words server-side), W6 polish (mine, no oracle edits).
+PHASE 0 GATES EVERYTHING: the charter forbids ui/ edits, so either
+the design side ships v108 from this order or CR-023 opens a bounded
+oracle-repair mandate (byte-identical contract extraction, all gates
+green, every patch diff-signed by Hussain). MC harnesses live in
+verify/research/, seeded and committed.
+
+## Addendum 280 — GAP CLOSURE (Playwright build order) executed Phases 0-6: truth harness, adversarial replay, page vitals + decay lane, seeded pixels, fragility spike (2026-09-15)
+
+Delivered against the GAP CLOSURE order. PHASE 0: CR-022/023 signing
+blocks executed — five-gates method into CHARTER; CR-023 reconstructed
+honestly (canonical chat text absent, reconstruction notice on the CR,
+canonical wins if delivered) and IMPLEMENTED: meta.seq/emitted_at/
+cadence_s (additive, oracle stays 1.9.0 until design regenerates),
+oracle posture LIVE/STALE/DEAD/INTEGRITY under the bounded repair
+mandate (extraction proven byte-identical), gate 5 un-fixme'd — the
+INTEGRITY replay-not-merged assertion passes.
+
+PHASE 1 truth harness: IDENTITIES.md declares 6 seed + 5 PROPOSED-
+IDENTITY cross-key identities (each with an honest applicability
+guard); gen_invariants.py EMITS check_invariants.py (header says
+edit-the-source; regenerated in gate 3); the identity gate runs in
+the EMIT PATH and BLOCKS a violating emit, filing an inbox owner item
+— never silently repairs; metamorphic pins (determinism except the
+monotonic seq; perturbing one fill moves exactly {fills, recon}).
+Docstring states the honest ceiling: 100% of shallow lies, 0% of
+deep ones.
+
+PHASE 2 replay.py: clean recorded-input replay is BLOCKING (joins
+gate 3, deterministic); five mutation cases degrade honestly. Real
+finding surfaced and recorded, not hidden: the inputs ledger has no
+integrity scan on READ — owed to MX-07.
+
+PHASE 3: CR-024 PROPOSED (status.vitals, page-measured lineage).
+PHASE 4 decay lane: soak.spec.js samples heap/DOM/listeners via CDP;
+soak_analyze.py alarms only on positive OLS slope t>2 in >=3 runs.
+It FIRED on nodes+listeners — and the DIFFERENTIAL run (overlay
+removed) reproduced the accretion byte-for-byte, EXONERATING our
+liveness overlay: the trend is the oracle's own warm-up retention,
+near-plateauing by cycle 3. memlab installed on first firing
+(diagnosis only). Named residual carried: canvas/GPU retention is
+invisible to heap sampling.
+
+PHASE 5: CR-025 PROPOSED (seeded mulberry32 test-PRNG + in-surface
+[SIM]). PHASE 6 fragility spike: Chapter 08 extracted to src/, built
+via vite-plugin-singlefile — byte-identical across two builds, zero
+external refs, +147 bytes, offline-openable, SWEEP GREEN under the
+oracle filename. TWO fragility findings, fixed at build: module-script
+-> classic (sweep + file:// refuse modules), and two-scripts -> one
+(sweep assumes a single classic block). R-gate verdict: the spike
+SUCCEEDS with every diff explained; the full-migration decision
+returns to chat with this evidence, no migration work beyond the one
+chapter.
+
+All five gates green; backend suite 4278 passed / 7 skipped; charter
+commits cc4a74d/e270373/cac0720. CRs 022/023 SIGNED-and-executed;
+024/025 PROPOSED, unsigned — signature is Hussain's.

@@ -2,145 +2,145 @@
  "method": "filtered_labels (causal) scored against smoothed_labels (hindsight) via score_agreement; real cached series, no synthetic data",
  "summary": {
   "instruments": 8,
-  "agreement_min": 0.8413,
-  "agreement_max": 0.9606,
-  "edge_min": 0.0825,
-  "edge_max": 0.2616
+  "agreement_min": 0.8407,
+  "agreement_max": 0.9605,
+  "edge_min": 0.082,
+  "edge_max": 0.2614
  },
  "per_instrument": {
   "AMD_US": {
-   "n": 8960,
-   "agreement": 0.9606,
-   "baseline": 0.699,
-   "edge_over_baseline": 0.2616,
+   "n": 8968,
+   "agreement": 0.9605,
+   "baseline": 0.6992,
+   "edge_over_baseline": 0.2614,
    "persistence": 0.9433,
    "declared": {
-    "LOW_VOLATILITY_RANGE": 6314,
+    "LOW_VOLATILITY_RANGE": 6322,
     "VOLATILE_ADVANCE": 1398,
     "VOLATILE_DRAWDOWN": 1248
    },
    "target": {
-    "LOW_VOLATILITY_RANGE": 6263,
+    "LOW_VOLATILITY_RANGE": 6270,
     "VOLATILE_ADVANCE": 1379,
-    "VOLATILE_DRAWDOWN": 1318
+    "VOLATILE_DRAWDOWN": 1319
    }
   },
   "AAPL_US": {
-   "n": 8960,
-   "agreement": 0.905,
+   "n": 8968,
+   "agreement": 0.9049,
    "baseline": 0.6998,
-   "edge_over_baseline": 0.2052,
+   "edge_over_baseline": 0.2051,
    "persistence": 0.9597,
    "declared": {
-    "LOW_VOLATILITY_RANGE": 7121,
+    "LOW_VOLATILITY_RANGE": 7129,
     "VOLATILE_DRAWDOWN": 975,
     "VOLATILE_ADVANCE": 864
    },
    "target": {
-    "LOW_VOLATILITY_RANGE": 6270,
-    "VOLATILE_ADVANCE": 1372,
-    "VOLATILE_DRAWDOWN": 1318
+    "LOW_VOLATILITY_RANGE": 6276,
+    "VOLATILE_ADVANCE": 1373,
+    "VOLATILE_DRAWDOWN": 1319
    }
   },
   "MSFT_US": {
-   "n": 8960,
-   "agreement": 0.9301,
-   "baseline": 0.7061,
-   "edge_over_baseline": 0.224,
-   "persistence": 0.9492,
+   "n": 8968,
+   "agreement": 0.93,
+   "baseline": 0.7062,
+   "edge_over_baseline": 0.2238,
+   "persistence": 0.9493,
    "declared": {
-    "LOW_VOLATILITY_RANGE": 6953,
+    "LOW_VOLATILITY_RANGE": 6961,
     "VOLATILE_DRAWDOWN": 1083,
     "VOLATILE_ADVANCE": 924
    },
    "target": {
-    "LOW_VOLATILITY_RANGE": 6327,
-    "VOLATILE_DRAWDOWN": 1386,
-    "VOLATILE_ADVANCE": 1247
+    "LOW_VOLATILITY_RANGE": 6333,
+    "VOLATILE_DRAWDOWN": 1387,
+    "VOLATILE_ADVANCE": 1248
    }
   },
   "JNJ_US": {
-   "n": 8961,
-   "agreement": 0.8949,
+   "n": 8968,
+   "agreement": 0.8954,
    "baseline": 0.7097,
-   "edge_over_baseline": 0.1851,
-   "persistence": 0.9585,
+   "edge_over_baseline": 0.1857,
+   "persistence": 0.9597,
    "declared": {
-    "LOW_VOLATILITY_RANGE": 7302,
-    "VOLATILE_DRAWDOWN": 837,
-    "VOLATILE_ADVANCE": 822
+    "LOW_VOLATILITY_RANGE": 7303,
+    "VOLATILE_DRAWDOWN": 842,
+    "VOLATILE_ADVANCE": 823
    },
    "target": {
-    "LOW_VOLATILITY_RANGE": 6360,
-    "VOLATILE_ADVANCE": 1346,
+    "LOW_VOLATILITY_RANGE": 6365,
+    "VOLATILE_ADVANCE": 1348,
     "VOLATILE_DRAWDOWN": 1255
    }
   },
   "XOM_US": {
-   "n": 8960,
-   "agreement": 0.9382,
-   "baseline": 0.6945,
-   "edge_over_baseline": 0.2436,
+   "n": 8968,
+   "agreement": 0.9379,
+   "baseline": 0.6946,
+   "edge_over_baseline": 0.2433,
    "persistence": 0.9274,
    "declared": {
-    "LOW_VOLATILITY_RANGE": 5669,
-    "VOLATILE_ADVANCE": 1717,
+    "LOW_VOLATILITY_RANGE": 5672,
+    "VOLATILE_ADVANCE": 1722,
     "VOLATILE_DRAWDOWN": 1574
    },
    "target": {
-    "LOW_VOLATILITY_RANGE": 6223,
-    "VOLATILE_ADVANCE": 1388,
-    "VOLATILE_DRAWDOWN": 1349
+    "LOW_VOLATILITY_RANGE": 6229,
+    "VOLATILE_ADVANCE": 1391,
+    "VOLATILE_DRAWDOWN": 1348
    }
   },
   "BTC-USD_CC": {
-   "n": 5621,
-   "agreement": 0.8472,
-   "baseline": 0.7237,
-   "edge_over_baseline": 0.1235,
-   "persistence": 0.9772,
+   "n": 5633,
+   "agreement": 0.8468,
+   "baseline": 0.7236,
+   "edge_over_baseline": 0.1232,
+   "persistence": 0.9773,
    "declared": {
-    "LOW_VOLATILITY_RANGE": 4927,
+    "LOW_VOLATILITY_RANGE": 4939,
     "VOLATILE_DRAWDOWN": 405,
     "VOLATILE_ADVANCE": 289
    },
    "target": {
-    "LOW_VOLATILITY_RANGE": 4068,
+    "LOW_VOLATILITY_RANGE": 4076,
     "VOLATILE_DRAWDOWN": 809,
-    "VOLATILE_ADVANCE": 744
+    "VOLATILE_ADVANCE": 748
    }
   },
   "ETH-USD_CC": {
-   "n": 3770,
-   "agreement": 0.8472,
-   "baseline": 0.7321,
-   "edge_over_baseline": 0.1151,
-   "persistence": 0.9764,
+   "n": 3782,
+   "agreement": 0.8469,
+   "baseline": 0.7322,
+   "edge_over_baseline": 0.1148,
+   "persistence": 0.9765,
    "declared": {
-    "LOW_VOLATILITY_RANGE": 3336,
+    "LOW_VOLATILITY_RANGE": 3348,
     "VOLATILE_DRAWDOWN": 256,
     "VOLATILE_ADVANCE": 178
    },
    "target": {
-    "LOW_VOLATILITY_RANGE": 2760,
-    "VOLATILE_DRAWDOWN": 509,
-    "VOLATILE_ADVANCE": 501
+    "LOW_VOLATILITY_RANGE": 2769,
+    "VOLATILE_DRAWDOWN": 510,
+    "VOLATILE_ADVANCE": 503
    }
   },
   "SOL-USD_CC": {
-   "n": 2061,
-   "agreement": 0.8413,
-   "baseline": 0.7589,
-   "edge_over_baseline": 0.0825,
+   "n": 2072,
+   "agreement": 0.8407,
+   "baseline": 0.7587,
+   "edge_over_baseline": 0.082,
    "persistence": 0.9874,
    "declared": {
-    "LOW_VOLATILITY_RANGE": 1891,
+    "LOW_VOLATILITY_RANGE": 1902,
     "VOLATILE_DRAWDOWN": 91,
     "VOLATILE_ADVANCE": 79
    },
    "target": {
-    "LOW_VOLATILITY_RANGE": 1564,
-    "VOLATILE_ADVANCE": 282,
+    "LOW_VOLATILITY_RANGE": 1572,
+    "VOLATILE_ADVANCE": 285,
     "VOLATILE_DRAWDOWN": 215
    }
   }

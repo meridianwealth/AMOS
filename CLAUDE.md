@@ -407,3 +407,18 @@ fold-in + b-revision, ledger addenda 252/254; steps 31–35 built). The
 goal contract is RATIFIED at v5 (addendum 262; current milestone:
 Stage-1 exit per §41). Resume protocol unchanged: suite first, then the
 ledger bottom-up.
+
+*Dated addition, 2026-09-11 (append, not a table edit — the Cost
+section's schedule table lists three rows and is now three short):*
+`build_default_registry()` additionally carries three fx-cross interim
+schedules — CHFSGD.FOREX / CHFZAR.FOREX / MXNZAR.FOREX at ibkr, v1,
+effective 2026-09-11 → open, ~0.2bps + USD2 min commission (IBKR
+published tier) + per-cross Corwin-Schultz spread (11.51 / 20.37 /
+29.25 bps, derived from each cross's own daily OHLC), interim,
+UNMEASURED, PROVISIONAL pending Hussain's confirm. Stated gaps and
+pins: `tests/test_cost_registry_fx_conformance.py`; ledger addendum
+266 is the record.
+
+*Dated note, 2026-09-11, same day:* the fx-cross schedules above are
+RATIFIED (Hussain, "confirm" — ledger addendum 267). Still interim/
+unmeasured by evidence grade; no longer provisional in authority.

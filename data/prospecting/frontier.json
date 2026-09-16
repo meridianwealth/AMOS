@@ -1,208 +1,208 @@
 {
-  "as_of": "2026-09-11",
+  "as_of": "2026-09-16",
   "entries": [
     {
-      "ev_note": "index 1.0899 at 2026-09-11; not focused (rank past top-8)",
-      "last_index": 1.089869463366113,
-      "last_look_on": "2026-09-11",
-      "patch_id": "equity/UK/unclassified"
+      "ev_note": "index 0.6699 at 2026-09-16; not focused (rank past top-8)",
+      "last_index": 0.6699017433823089,
+      "last_look_on": "2026-09-16",
+      "patch_id": "equity/DK/unclassified"
     },
     {
-      "ev_note": "index 1.0899 at 2026-09-11; not focused (rank past top-8)",
-      "last_index": 1.089869463366113,
-      "last_look_on": "2026-09-11",
-      "patch_id": "equity/US/payments"
+      "ev_note": "index 0.6547 at 2026-09-16; not focused (rank past top-8)",
+      "last_index": 0.6546692912640413,
+      "last_look_on": "2026-09-16",
+      "patch_id": "equity/DE/unclassified"
     },
     {
-      "ev_note": "index 1.0416 at 2026-09-11; not focused (rank past top-8)",
-      "last_index": 1.0415744387226287,
-      "last_look_on": "2026-09-11",
-      "patch_id": "equity/US/unclassified"
-    },
-    {
-      "ev_note": "index 0.9899 at 2026-09-11; not focused (rank past top-8)",
-      "last_index": 0.9898694633661129,
-      "last_look_on": "2026-09-11",
+      "ev_note": "index 0.6017 at 2026-09-16; not focused (rank past top-8)",
+      "last_index": 0.6017212844931961,
+      "last_look_on": "2026-09-16",
       "patch_id": "equity/KR/unclassified"
     },
     {
-      "ev_note": "index 0.9584 at 2026-09-11; not focused (rank past top-8)",
-      "last_index": 0.9583934263118652,
-      "last_look_on": "2026-09-11",
-      "patch_id": "equity/CH/unclassified"
+      "ev_note": "index 0.5390 at 2026-09-16; not focused (rank past top-8)",
+      "last_index": 0.5390210314374895,
+      "last_look_on": "2026-09-16",
+      "patch_id": "equity/US/unclassified"
     },
     {
-      "ev_note": "index 0.8899 at 2026-09-11; not focused (rank past top-8)",
-      "last_index": 0.8898694633661131,
-      "last_look_on": "2026-09-11",
-      "patch_id": "crypto/global/commodity-gold"
-    },
-    {
-      "ev_note": "index 0.6754 at 2026-09-11; not focused (rank past top-8)",
-      "last_index": 0.6753821662657746,
-      "last_look_on": "2026-09-11",
-      "patch_id": "crypto/global/research-only"
-    },
-    {
-      "ev_note": "index 0.5337 at 2026-09-11; not focused (rank past top-8)",
-      "last_index": 0.5337087717924593,
-      "last_look_on": "2026-09-11",
-      "patch_id": "equity/EU/semis"
-    },
-    {
-      "ev_note": "index 0.5336 at 2026-09-11; not focused (rank past top-8)",
-      "last_index": 0.5335991401740483,
-      "last_look_on": "2026-09-11",
+      "ev_note": "index 0.5364 at 2026-09-16; not focused (rank past top-8)",
+      "last_index": 0.5364177920148012,
+      "last_look_on": "2026-09-16",
       "patch_id": "equity/JP/tech"
     },
     {
-      "ev_note": "index 0.5135 at 2026-09-11; not focused (rank past top-8)",
-      "last_index": 0.5135145364396541,
-      "last_look_on": "2026-09-11",
+      "ev_note": "index 0.5363 at 2026-09-16; not focused (rank past top-8)",
+      "last_index": 0.5363344609908712,
+      "last_look_on": "2026-09-16",
+      "patch_id": "equity/EU/semis"
+    },
+    {
+      "ev_note": "index 0.5222 at 2026-09-16; not focused (rank past top-8)",
+      "last_index": 0.5221616626424851,
+      "last_look_on": "2026-09-16",
+      "patch_id": "equity/UK/unclassified"
+    },
+    {
+      "ev_note": "index 0.5166 at 2026-09-16; not focused (rank past top-8)",
+      "last_index": 0.5166433352659476,
+      "last_look_on": "2026-09-16",
       "patch_id": "equity/EU/staples"
     },
     {
-      "ev_note": "index 0.5014 at 2026-09-11; not focused (rank past top-8)",
-      "last_index": 0.5013922915123761,
-      "last_look_on": "2026-09-11",
+      "ev_note": "index 0.5043 at 2026-09-16; not focused (rank past top-8)",
+      "last_index": 0.504282237976959,
+      "last_look_on": "2026-09-16",
       "patch_id": "equity/UK/energy"
     },
     {
-      "ev_note": "index 0.4758 at 2026-09-11; not focused (rank past top-8)",
-      "last_index": 0.47578909184903306,
-      "last_look_on": "2026-09-11",
+      "ev_note": "index 0.5004 at 2026-09-16; not focused (rank past top-8)",
+      "last_index": 0.5003929551594919,
+      "last_look_on": "2026-09-16",
+      "patch_id": "equity/CA/unclassified"
+    },
+    {
+      "ev_note": "index 0.4785 at 2026-09-16; not focused (rank past top-8)",
+      "last_index": 0.47854010616715364,
+      "last_look_on": "2026-09-16",
       "patch_id": "equity/TW/semis"
     },
     {
-      "ev_note": "index 0.4701 at 2026-09-11; not focused (rank past top-8)",
-      "last_index": 0.4701070766819848,
-      "last_look_on": "2026-09-11",
+      "ev_note": "index 0.4729 at 2026-09-16; not focused (rank past top-8)",
+      "last_index": 0.47292572852273773,
+      "last_look_on": "2026-09-16",
       "patch_id": "equity/EU/energy"
     },
     {
-      "ev_note": "index 0.4527 at 2026-09-11; not focused (rank past top-8)",
-      "last_index": 0.452737111873431,
-      "last_look_on": "2026-09-11",
+      "ev_note": "index 0.4554 at 2026-09-16; not focused (rank past top-8)",
+      "last_index": 0.45536280107184285,
+      "last_look_on": "2026-09-16",
       "patch_id": "equity/UK/health"
     },
     {
-      "ev_note": "index 0.4284 at 2026-09-11; not focused (rank past top-8)",
-      "last_index": 0.42844561389772257,
-      "last_look_on": "2026-09-11",
+      "ev_note": "index 0.4430 at 2026-09-16; not focused (rank past top-8)",
+      "last_index": 0.4430232433476475,
+      "last_look_on": "2026-09-16",
+      "patch_id": "equity/CH/unclassified"
+    },
+    {
+      "ev_note": "index 0.4311 at 2026-09-16; not focused (rank past top-8)",
+      "last_index": 0.4310713030961344,
+      "last_look_on": "2026-09-16",
       "patch_id": "equity/UK/staples"
     },
     {
-      "ev_note": "index 0.4277 at 2026-09-11; not focused (rank past top-8)",
-      "last_index": 0.4276608431598958,
-      "last_look_on": "2026-09-11",
+      "ev_note": "index 0.4307 at 2026-09-16; not focused (rank past top-8)",
+      "last_index": 0.43070552949749835,
+      "last_look_on": "2026-09-16",
       "patch_id": "equity/EU/industrials"
     },
     {
-      "ev_note": "index 0.4244 at 2026-09-11; not focused (rank past top-8)",
-      "last_index": 0.42435901130398046,
-      "last_look_on": "2026-09-11",
+      "ev_note": "index 0.4269 at 2026-09-16; not focused (rank past top-8)",
+      "last_index": 0.4268711589792726,
+      "last_look_on": "2026-09-16",
       "patch_id": "equity/EU/tech"
     },
     {
-      "ev_note": "index 0.3562 at 2026-09-11; not focused (rank past top-8)",
-      "last_index": 0.3561596033366483,
-      "last_look_on": "2026-09-11",
+      "ev_note": "index 0.3578 at 2026-09-16; not focused (rank past top-8)",
+      "last_index": 0.35779329511589375,
+      "last_look_on": "2026-09-16",
       "patch_id": "equity/EU/health"
     },
     {
-      "ev_note": "index 0.3475 at 2026-09-11; not focused (rank past top-8)",
-      "last_index": 0.34754754276671307,
-      "last_look_on": "2026-09-11",
+      "ev_note": "index 0.3492 at 2026-09-16; not focused (rank past top-8)",
+      "last_index": 0.34920142507087115,
+      "last_look_on": "2026-09-16",
       "patch_id": "equity/US/materials"
     },
     {
-      "ev_note": "index 0.3223 at 2026-09-11; not focused (rank past top-8)",
-      "last_index": 0.3223240573109193,
-      "last_look_on": "2026-09-11",
+      "ev_note": "index 0.3240 at 2026-09-16; not focused (rank past top-8)",
+      "last_index": 0.3240423854333301,
+      "last_look_on": "2026-09-16",
       "patch_id": "equity/JP/discretionary"
     },
     {
-      "ev_note": "index 0.3175 at 2026-09-11; not focused (rank past top-8)",
-      "last_index": 0.317480748376049,
-      "last_look_on": "2026-09-11",
+      "ev_note": "index 0.3192 at 2026-09-16; not focused (rank past top-8)",
+      "last_index": 0.31917691886701394,
+      "last_look_on": "2026-09-16",
       "patch_id": "equity/IN/tech"
     },
     {
-      "ev_note": "index 0.2488 at 2026-09-11; not focused (rank past top-8)",
-      "last_index": 0.24876350478032536,
-      "last_look_on": "2026-09-11",
+      "ev_note": "index 0.2499 at 2026-09-16; not focused (rank past top-8)",
+      "last_index": 0.249945832624963,
+      "last_look_on": "2026-09-16",
       "patch_id": "equity/US/energy"
     },
     {
-      "ev_note": "index 0.2466 at 2026-09-11; not focused (rank past top-8)",
-      "last_index": 0.2466463582648442,
-      "last_look_on": "2026-09-11",
+      "ev_note": "index 0.2478 at 2026-09-16; not focused (rank past top-8)",
+      "last_index": 0.247793541094545,
+      "last_look_on": "2026-09-16",
       "patch_id": "equity/US/industrials"
     },
     {
-      "ev_note": "index 0.2286 at 2026-09-11; not focused (rank past top-8)",
-      "last_index": 0.22856171818823834,
-      "last_look_on": "2026-09-11",
-      "patch_id": "crypto/global/lookthrough-admitted"
-    },
-    {
-      "ev_note": "index 0.2083 at 2026-09-11; not focused (rank past top-8)",
-      "last_index": 0.20829750203370762,
-      "last_look_on": "2026-09-11",
+      "ev_note": "index 0.2092 at 2026-09-16; not focused (rank past top-8)",
+      "last_index": 0.2091564926994653,
+      "last_look_on": "2026-09-16",
       "patch_id": "commodity/global/spot-metals"
     },
     {
-      "ev_note": "index 0.1955 at 2026-09-11; not focused (rank past top-8)",
-      "last_index": 0.19550989192563228,
-      "last_look_on": "2026-09-11",
+      "ev_note": "index 0.1964 at 2026-09-16; not focused (rank past top-8)",
+      "last_index": 0.1964459372292727,
+      "last_look_on": "2026-09-16",
       "patch_id": "equity/US/discretionary"
     },
     {
-      "ev_note": "index 0.1870 at 2026-09-11; not focused (rank past top-8)",
-      "last_index": 0.18697848534558031,
-      "last_look_on": "2026-09-11",
+      "ev_note": "index 0.1878 at 2026-09-16; not focused (rank past top-8)",
+      "last_index": 0.18784523764521116,
+      "last_look_on": "2026-09-16",
       "patch_id": "equity/US/staples"
     },
     {
-      "ev_note": "index 0.1624 at 2026-09-11; not focused (rank past top-8)",
-      "last_index": 0.1624111331072787,
-      "last_look_on": "2026-09-11",
+      "ev_note": "index 0.1843 at 2026-09-16; not focused (rank past top-8)",
+      "last_index": 0.18425330788788846,
+      "last_look_on": "2026-09-16",
+      "patch_id": "crypto/global/lookthrough-admitted"
+    },
+    {
+      "ev_note": "index 0.1631 at 2026-09-16; not focused (rank past top-8)",
+      "last_index": 0.16313106337163122,
+      "last_look_on": "2026-09-16",
       "patch_id": "equity/US/health"
     },
     {
-      "ev_note": "index 0.1518 at 2026-09-11; not focused (rank past top-8)",
-      "last_index": 0.1518347489953259,
-      "last_look_on": "2026-09-11",
+      "ev_note": "index 0.1525 at 2026-09-16; not focused (rank past top-8)",
+      "last_index": 0.15249800689164086,
+      "last_look_on": "2026-09-16",
       "patch_id": "equity/US/semis"
     },
     {
-      "ev_note": "index 0.1468 at 2026-09-11; not focused (rank past top-8)",
-      "last_index": 0.14684573245498656,
-      "last_look_on": "2026-09-11",
+      "ev_note": "index 0.1475 at 2026-09-16; not focused (rank past top-8)",
+      "last_index": 0.14746213746360073,
+      "last_look_on": "2026-09-16",
       "patch_id": "commodity/global/physical-etf"
     },
     {
-      "ev_note": "index 0.1382 at 2026-09-11; not focused (rank past top-8)",
-      "last_index": 0.13822031779111651,
-      "last_look_on": "2026-09-11",
+      "ev_note": "index 0.1389 at 2026-09-16; not focused (rank past top-8)",
+      "last_index": 0.1388605541779142,
+      "last_look_on": "2026-09-16",
       "patch_id": "equity/US/tech"
     },
     {
-      "ev_note": "index 0.0781 at 2026-09-11; not focused (rank past top-8)",
-      "last_index": 0.07809313599204973,
-      "last_look_on": "2026-09-11",
+      "ev_note": "index 0.0784 at 2026-09-16; not focused (rank past top-8)",
+      "last_index": 0.07844822784295608,
+      "last_look_on": "2026-09-16",
       "patch_id": "forex/global/majors"
     },
     {
-      "ev_note": "index 0.0731 at 2026-09-11; not focused (rank past top-8)",
-      "last_index": 0.07310993916516742,
-      "last_look_on": "2026-09-11",
+      "ev_note": "index 0.0605 at 2026-09-16; not focused (rank past top-8)",
+      "last_index": 0.06053089499688527,
+      "last_look_on": "2026-09-16",
       "patch_id": "crypto/global/board-admitted"
     },
     {
-      "ev_note": "index 0.0381 at 2026-09-11; not focused (rank past top-8)",
-      "last_index": 0.038077837458673304,
-      "last_look_on": "2026-09-11",
+      "ev_note": "index 0.0361 at 2026-09-16; not focused (rank past top-8)",
+      "last_index": 0.036051195362315505,
+      "last_look_on": "2026-09-16",
       "patch_id": "crypto/global/spot-route"
     }
   ],

@@ -43,3 +43,6 @@ artifacts/cross_asset_regime_calls.jsonl
 # tickers did not arrive changes what the derived series means.
 artifacts/constituent_volume_raw.csv
 data/cache/
+
+# Playwright scratch (last-run pointer); the gate evidence lives in the charter repo
+test-results/

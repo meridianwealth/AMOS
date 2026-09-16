@@ -1,3 +1,8 @@
 {"strategy_id": "S-BG-0238", "family": "breakout", "instrument": "AMD.US", "params": {"N": 20, "M": 10}, "spec_hash": "24d45dc343fbaa04"}
 {"strategy_id": "S-BG-0239", "family": "ma_cross", "instrument": "AMD.US", "params": {"N": 200}, "spec_hash": "1b4b0c47f7b374db"}
 {"strategy_id": "BH-ISUS-001", "family": "buy_and_hold", "instrument": "ISUS", "params": {}, "spec_hash": "343840193780263c"}
+{"strategy_id": "S-BG-8878", "family": "ma_cross", "instrument": "ABBN.SW", "params": {"N": 200}, "spec_hash": "ff15b08706c2d843"}
+{"strategy_id": "S-BG-7669", "family": "stretch_reversion", "instrument": "CHFSGD.FOREX", "params": {"N": 20, "k": 2.0}, "spec_hash": "9f43eb784bcdee54"}
+{"strategy_id": "S-BG-7685", "family": "stretch_reversion", "instrument": "CHFZAR.FOREX", "params": {"N": 20, "k": 2.0}, "spec_hash": "6238037913865163"}
+{"strategy_id": "S-BG-7900", "family": "stretch_reversion", "instrument": "MXNZAR.FOREX", "params": {"N": 20, "k": 2.0}, "spec_hash": "e2edcd2ab08f43c7"}
+{"strategy_id": "S-BG-7903", "family": "stoch_rsi", "instrument": "MXNZAR.FOREX", "params": {"n": 14, "lower": 0.2, "upper": 0.8}, "spec_hash": "d3461924fae51ac7"}
