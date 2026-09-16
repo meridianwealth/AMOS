@@ -1712,7 +1712,15 @@ def _strategies(root: str) -> Optional[list]:
         leg = book.get(sid) or {}
         # fixture formats: strings for the ratio/percent columns, numbers
         # for trades and fit — measured values rendered, never re-derived.
-        metrics = {"net": f"{m['net']:+.1f}% (full-history replay)",
+        # A1 (2026-09-16): a net flagged unreliable by the metric (dirty
+        # or mis-scaled series) shows the GATE, never the fake digits;
+        # a reliable multi-decade net is labelled by its CAGR so a large
+        # since-inception total is not misread as a recent return.
+        _net = (m.get('net_basis', 'unreliable')
+                if m.get("net_reliable") is False
+                else f"{m['net']:+.1f}% since inception "
+                     f"({m.get('cagr', 0):.1f}%/yr, {m.get('n_bars','?')} bars)")
+        metrics = {"net": _net,
                    "cagr": f"{m['cagr']:.2f}%",
                    "pf": f"{m['pf']:.2f}",
                    "retdd": f"{m['retdd']:.2f}",

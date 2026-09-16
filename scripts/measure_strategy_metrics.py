@@ -55,13 +55,60 @@ def _series(instrument: str):
     spec = SERIES_SPEC.get(instrument)
     symbol = (spec or {}).get("symbol", instrument)
     safe = symbol.replace("/", "-").replace(".", "_")
+    import csv
+    # R-A1 (2026-09-16): PREFER adjusted_close (split-corrected) from the
+    # ohlcv file — the daily `value` column is RAW and turns a split into a
+    # fake return. Fall back to daily `value` only where no adjusted series
+    # exists (forex `value`-only files).
+    ohlcv = CACHE / f"{safe}_ohlcv.csv"
+    if ohlcv.exists():
+        rows = []
+        for r in csv.DictReader(open(ohlcv, encoding="utf-8")):
+            v = r.get("adjusted_close") or r.get("close")
+            if v not in (None, "", "None"):
+                rows.append((r["date"], float(v)))
+        if rows:
+            return rows
     path = CACHE / f"{safe}_daily.csv"
     rows = []
-    import csv
     for r in csv.DictReader(open(path, encoding="utf-8")):
         if r.get("value"):
             rows.append((r["date"], float(r["value"])))
     return rows
+
+
+#: R-A1: robust per-bar plausibility bound. k=8 MADs from the median log
+#: return — chosen a priori, robust to the very outliers being removed
+#: (a sigma bound is inflated by them). Reuses the plausibility IDEA ruled
+#: for the ingest gate (runtime/data_integrity.py, open item #47), applied
+#: to the historical replay series the live metric could not see.
+_MAD_K = 8.0
+
+
+def _clean_series(series):
+    """Return (clean_series, dropped_count). A bar whose log return is
+    beyond k·MAD of the median is a data error (split residue, vendor
+    glitch); it is dropped and counted, never compounded silently. Fully
+    deterministic."""
+    if len(series) < 5:
+        return series, 0
+    lrs = []
+    for i in range(1, len(series)):
+        p0, p1 = series[i - 1][1], series[i][1]
+        lrs.append(math.log(p1 / p0) if p0 > 0 and p1 > 0 else 0.0)
+    s = sorted(lrs)
+    med = s[len(s) // 2]
+    mad = sorted(abs(x - med) for x in lrs)[len(lrs) // 2] or 1e-9
+    bound = _MAD_K * mad
+    clean = [series[0]]
+    dropped = 0
+    for i in range(1, len(series)):
+        if abs(lrs[i - 1] - med) <= bound:
+            clean.append(series[i])
+        else:
+            dropped += 1                     # bar excised: its move is a
+                                             # data error, not a return
+    return clean, dropped
 
 
 def _corr(xs, ys):
@@ -78,6 +125,11 @@ def _corr(xs, ys):
 
 def measure(family: str, params: dict, series, cost_side: float,
             bars_per_year: int) -> dict:
+    # R-A1: measure on the plausibility-cleaned series; splits are already
+    # adjusted at read time (_series), this removes residual data glitches
+    # so a single bad bar cannot compound net into millions of percent.
+    raw_n = len(series)
+    series, dropped = _clean_series(series)
     signals = _rule_signals(family, params, series)
     equity, peak, maxdd = 1.0, 1.0, 0.0
     pos, entry_eq = 0, 1.0
@@ -119,6 +171,23 @@ def measure(family: str, params: dict, series, cost_side: float,
         maxdd = max(maxdd, (peak - equity) / peak)
         prev_px = px
     net = (equity - 1) * 100
+    # R-A1 fallback D (proven necessary by the MC): a series still
+    # implausible after cleaning (too many bars flagged, or a net beyond
+    # any sane bound) is NOT trustworthy — say so rather than show a
+    # cleaned-but-still-fake number. drop_rate > 2% or |net| > 100,000%
+    # (both a priori) marks the measurement unreliable; the number is
+    # kept for the record but the UI must render the gate, not the digits.
+    drop_rate = dropped / raw_n if raw_n else 0.0
+    reliable = drop_rate <= 0.02 and abs(net) <= 100_000.0
+    if not reliable:
+        basis = (f"UNRELIABLE — {dropped} of {raw_n} bars implausible "
+                 f"({drop_rate*100:.1f}%); series likely mis-scaled or "
+                 "glitchy (R-A1). Net not trustworthy.")
+    elif dropped:
+        basis = (f"adjusted-close replay, {dropped} implausible bar(s) "
+                 f"dropped of {raw_n} (R-A1 MAD guard)")
+    else:
+        basis = f"adjusted-close replay, {raw_n} bars, clean"
     years = max(len(series) / bars_per_year, 1e-9)
     cagr = ((equity ** (1 / years)) - 1) * 100 if equity > 0 else -100.0
     pf = (gross_w / gross_l) if gross_l > 0 else (99.0 if gross_w else 0.0)
@@ -131,7 +200,9 @@ def measure(family: str, params: dict, series, cost_side: float,
             "retdd": round(net / maxdd_pct, 2) if maxdd_pct else 0.0,
             "maxdd": round(-maxdd_pct, 2), "trades": len(closed),
             "win": round(win, 1), "stab": round(stab, 3),
-            "cc": round(cc, 3), "n_bars": len(series)}
+            "cc": round(cc, 3), "n_bars": len(series),
+            "net_reliable": reliable,
+            "net_basis": basis}
 
 
 def main() -> None:
