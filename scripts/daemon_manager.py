@@ -1,0 +1,273 @@
+"""daemon_manager.py — the ONE reliable lifecycle for the standing loops.
+
+Stateless: the OS and the PID files under data/daemon/ are the only state;
+there is nothing long-running to itself go stale (R-DAEMON alternative C).
+Every failure mode observed on 2026-09-16 is attacked directly:
+
+  * STALE GHOST  — each PID file records the git commit at launch; `status`
+    flags STALE-CODE when it differs from HEAD, and `restart` replaces it.
+  * cmd QUOTING  — launch is subprocess.Popen(ARGV LIST), no shell, no
+    cmd wrapper, no quotes to be stripped.
+  * STUCK HANDLE — the child owns its log; the manager opens it, hands the
+    handle to Popen, and closes its own copy at once, so nothing the
+    manager holds can linger on the file.
+  * INVISIBILITY — identity is the PID FILE, never a CommandLine match.
+  * SINGLE INSTANCE — start refuses when a live daemon exists; UNMANAGED
+    strays (a live loop with no PID file) are named by `status`, not silent.
+
+Commands: status | start <loop|all> | stop <loop|all> | restart <loop|all>
+          | ensure   (start any that are not running, on current code)
+
+Loop semantics are unchanged — same scripts, same args.
+Determinism: no wall-clock reads in any decision path; timestamps are only
+recorded, never compared for logic except PID create-time identity.
+"""
+
+from __future__ import annotations
+
+import json
+import os
+import subprocess
+import sys
+import time
+
+ROOT = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
+PID_DIR = os.path.join(ROOT, "data", "daemon")
+PY = sys.executable
+
+#: The standing loops, by name -> (script, args, log). One place, so a
+#: reader sees exactly what runs. Args are a LIST (no quoting hazard).
+LOOPS = {
+    "tester": (["scripts/loop_tester.py", "--run-on", "2026-09-03",
+                "--continuous", "--interval-seconds", "3600"],
+               "data/tester/loop_run.log"),
+    "creation": (["scripts/loop_background.py", "--run-on", "2026-09-01",
+                  "--continuous"],
+                 "data/loop_state/bg_run.log"),
+    "fabric": (["scripts/loop_fabric.py", "--run-on", "2026-09-04",
+                "--continuous", "--interval-seconds", "3600"],
+               "data/prospecting/fabric_run.log"),
+}
+
+
+def _head_commit() -> str:
+    try:
+        out = subprocess.run(["git", "-C", ROOT, "rev-parse", "HEAD"],
+                             capture_output=True, text=True, timeout=10)
+        return out.stdout.strip() or "unknown"
+    except Exception:
+        return "unknown"
+
+
+def _pid_path(name: str) -> str:
+    return os.path.join(PID_DIR, f"{name}.pid.json")
+
+
+def _read_pid(name: str):
+    try:
+        with open(_pid_path(name), encoding="utf-8") as fh:
+            return json.load(fh)
+    except (OSError, json.JSONDecodeError):
+        return None
+
+
+def _proc_create_time(pid: int):
+    """Process create-time (epoch) for PID, or None if it is not running.
+    Used to defeat PID reuse: a recycled PID has a newer create-time than
+    the record. Windows via CIM; POSIX via /proc."""
+    if os.name == "nt":
+        try:
+            out = subprocess.run(
+                ["powershell", "-NoProfile", "-Command",
+                 f"$p=Get-CimInstance Win32_Process -Filter "
+                 f"\"ProcessId={int(pid)}\"; if($p){{"
+                 f"[int64]([datetime]$p.CreationDate - (Get-Date '1970-01-01'))"
+                 f".TotalSeconds}}"],
+                capture_output=True, text=True, timeout=10)
+            s = out.stdout.strip()
+            return int(s) if s else None
+        except Exception:
+            return None
+    try:
+        st = os.stat(f"/proc/{int(pid)}")
+        return st.st_ctime
+    except OSError:
+        return None
+
+
+def _alive(rec: dict) -> bool:
+    """Live AND the same process we launched — not a reused PID. A record
+    with no create-time recorded (older launch) falls back to existence."""
+    pid = rec.get("pid")
+    if not pid:
+        return False
+    ct = _proc_create_time(pid)
+    if ct is None:
+        return False
+    rec_ct = rec.get("create_time")
+    if rec_ct is None:
+        return True                          # legacy record: existence only
+    return abs(ct - rec_ct) <= 2             # same process (2s tolerance)
+
+
+def _kill(pid: int) -> None:
+    if os.name == "nt":
+        subprocess.run(["taskkill", "/PID", str(pid), "/T", "/F"],
+                       capture_output=True)
+    else:
+        try:
+            os.kill(pid, 9)
+        except OSError:
+            pass
+
+
+def start(name: str, quiet: bool = False) -> str:
+    if name not in LOOPS:
+        return f"{name}: unknown loop"
+    rec = _read_pid(name)
+    if rec and _alive(rec):
+        return f"{name}: already running (pid {rec['pid']}) — skipped"
+    argv, log = LOOPS[name]
+    os.makedirs(PID_DIR, exist_ok=True)
+    logpath = os.path.join(ROOT, log)
+    os.makedirs(os.path.dirname(logpath), exist_ok=True)
+    # the child owns the log handle; we close our copy immediately.
+    fh = open(logpath, "a", encoding="utf-8")
+    try:
+        proc = subprocess.Popen(
+            [PY] + [os.path.join(ROOT, argv[0])] + argv[1:],
+            cwd=ROOT, stdout=fh, stderr=subprocess.STDOUT,
+            stdin=subprocess.DEVNULL,
+            creationflags=(subprocess.CREATE_NO_WINDOW
+                           if os.name == "nt" else 0))
+    finally:
+        fh.close()
+    ct = _proc_create_time(proc.pid)
+    record = {"pid": proc.pid, "script": argv[0], "log": log,
+              "started_at": int(time.time()), "create_time": ct,
+              "git_commit": _head_commit()}
+    with open(_pid_path(name), "w", encoding="utf-8") as f:
+        json.dump(record, f)
+    return f"{name}: STARTED pid {proc.pid} on {record['git_commit'][:8]}"
+
+
+def stop(name: str) -> str:
+    rec = _read_pid(name)
+    if not rec:
+        return f"{name}: no pid file — nothing to stop"
+    if _alive(rec):
+        _kill(rec["pid"])
+    try:
+        os.remove(_pid_path(name))
+    except OSError:
+        pass
+    return f"{name}: stopped (pid {rec.get('pid')})"
+
+
+def restart(name: str) -> str:
+    stop(name)
+    time.sleep(1.5)                          # let the OS reap the tree
+    return "restarted -> " + start(name)
+
+
+def _unmanaged() -> list:
+    """Live loop processes with no matching live PID file — the ghost the
+    old setup let run invisibly. Best-effort (CommandLine may be null)."""
+    if os.name != "nt":
+        return []
+    try:
+        # Match only python.exe running a loop SCRIPT — never a shell whose
+        # own command line happens to contain the pattern (that self-match
+        # made this report its own query process as a ghost, 2026-09-16).
+        out = subprocess.run(
+            ["powershell", "-NoProfile", "-Command",
+             "Get-CimInstance Win32_Process -Filter \"Name='python.exe'\" "
+             "| Where-Object { $_.CommandLine -match "
+             "'loop_tester\\.py|loop_background\\.py|loop_fabric\\.py' } "
+             "| ForEach-Object { $_.ProcessId }"],
+            capture_output=True, text=True, timeout=15)
+        live = {int(x) for x in out.stdout.split() if x.strip().isdigit()}
+    except Exception:
+        return []
+    managed = set()
+    for nm in LOOPS:
+        r = _read_pid(nm)
+        if r and _alive(r):
+            managed.add(r["pid"])
+    return sorted(live - managed)
+
+
+def clear_unmanaged() -> list:
+    """Kill stray loop processes that no live PID file owns — the ghosts
+    holding stale code and locked log handles. Returns the PIDs cleared.
+    This is the recovery primitive: it makes a messy state clean so a
+    fresh start cannot be blocked by a ghost's held handle."""
+    strays = _unmanaged()
+    for pid in strays:
+        _kill(pid)
+    if strays:
+        time.sleep(1.5)                      # let the OS reap + release
+    return strays
+
+
+def status() -> int:
+    head = _head_commit()
+    print(f"HEAD: {head[:8]}")
+    any_stale = False
+    for name in LOOPS:
+        rec = _read_pid(name)
+        if rec and _alive(rec):
+            stale = rec.get("git_commit") != head
+            any_stale = any_stale or stale
+            tag = ("  <-- STALE CODE: restart to pick up HEAD"
+                   if stale else "")
+            print(f"  {name:9s} RUNNING  pid {rec['pid']:<7} "
+                  f"on {str(rec.get('git_commit'))[:8]}{tag}")
+        elif rec:
+            print(f"  {name:9s} STOPPED  (pid file points at a dead "
+                  "process — `ensure` will restart it)")
+        else:
+            print(f"  {name:9s} STOPPED  (no pid file)")
+    strays = _unmanaged()
+    if strays:
+        print(f"  UNMANAGED loop processes (ghosts): {strays} "
+              "-- `restart all` will clear them")
+    return 1 if (any_stale or strays) else 0
+
+
+def ensure() -> int:
+    """Idempotent: start any loop not currently running, on current code.
+    The one thing the scheduled task / logon runs. Clears ghosts first so
+    a stray holding a log handle can never block a fresh start."""
+    cleared = clear_unmanaged()
+    if cleared:
+        print(f"cleared unmanaged ghosts: {cleared}")
+    for n in LOOPS:
+        print(start(n))
+    return 0
+
+
+def main(argv) -> int:
+    cmd = argv[0] if argv else "status"
+    target = argv[1] if len(argv) > 1 else "all"
+    names = list(LOOPS) if target == "all" else [target]
+    if cmd == "status":
+        return status()
+    if cmd == "ensure":
+        return ensure()
+    if cmd in ("start", "stop", "restart"):
+        # restart/start clear ghosts first (a stray holds the log handle).
+        if cmd in ("start", "restart"):
+            cleared = clear_unmanaged()
+            if cleared:
+                print(f"cleared unmanaged ghosts: {cleared}")
+        fn = {"start": start, "stop": stop, "restart": restart}[cmd]
+        for n in names:
+            print(fn(n))
+        return 0
+    print(f"unknown command {cmd!r}; use status|start|stop|restart|ensure")
+    return 2
+
+
+if __name__ == "__main__":
+    raise SystemExit(main(sys.argv[1:]))

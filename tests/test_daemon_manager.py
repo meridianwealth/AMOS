@@ -1,0 +1,106 @@
+"""Exhaustive lifecycle transitions for daemon_manager (R-DAEMON V-gate).
+A short-lived dummy 'loop' stands in for a real one; every transition and
+each break-test case (single-instance, stale-code, PID-reuse) is checked.
+"""
+import importlib.util
+import json
+import os
+import sys
+import time
+
+import pytest
+
+HERE = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
+
+
+def _load(tmp_path, monkeypatch):
+    spec = importlib.util.spec_from_file_location(
+        "daemon_manager", os.path.join(HERE, "scripts", "daemon_manager.py"))
+    dm = importlib.util.module_from_spec(spec)
+    spec.loader.exec_module(dm)
+    # redirect state to a temp dir and register a dummy long-lived loop
+    monkeypatch.setattr(dm, "PID_DIR", str(tmp_path / "daemon"))
+    monkeypatch.setattr(dm, "ROOT", str(tmp_path))
+    # a dummy 'loop': python that sleeps, so it stays alive like --continuous
+    (tmp_path / "scripts").mkdir(parents=True, exist_ok=True)
+    (tmp_path / "scripts" / "dummy_loop.py").write_text(
+        "import time\nwhile True: time.sleep(0.2)\n", encoding="utf-8")
+    (tmp_path / "logs").mkdir(exist_ok=True)
+    dm.LOOPS = {"dummy": (["scripts/dummy_loop.py"], "logs/dummy.log")}
+    monkeypatch.setattr(dm, "_head_commit", lambda: "commitAAAA")
+    return dm
+
+
+def test_start_running_restart_stop_cycle(tmp_path, monkeypatch):
+    dm = _load(tmp_path, monkeypatch)
+    try:
+        assert "STARTED" in dm.start("dummy")
+        rec = dm._read_pid("dummy")
+        assert rec and dm._alive(rec)                 # running
+        # single instance: a second start is refused
+        assert "already running" in dm.start("dummy")
+        pid1 = rec["pid"]
+        # restart yields a NEW pid, still on current code
+        dm.restart("dummy")
+        rec2 = dm._read_pid("dummy")
+        assert rec2["pid"] != pid1 and dm._alive(rec2)
+    finally:
+        assert "stopped" in dm.stop("dummy")
+    assert dm._read_pid("dummy") is None              # gone
+    time.sleep(0.5)
+
+
+def test_stale_code_is_flagged(tmp_path, monkeypatch, capsys):
+    dm = _load(tmp_path, monkeypatch)
+    try:
+        dm.start("dummy")
+        # HEAD moves on: the running daemon is now stale code
+        monkeypatch.setattr(dm, "_head_commit", lambda: "commitBBBB")
+        rc = dm.status()
+        out = capsys.readouterr().out
+        assert "STALE CODE" in out and rc == 1
+    finally:
+        dm.stop("dummy")
+
+
+def test_pid_reuse_is_not_alive(tmp_path, monkeypatch):
+    """A PID file whose create_time mismatches the live PID's create_time
+    must read NOT alive — the reused-PID lie."""
+    dm = _load(tmp_path, monkeypatch)
+    try:
+        dm.start("dummy")
+        rec = dm._read_pid("dummy")
+        assert dm._alive(rec)
+        # forge a record: same pid, but a create_time from long ago
+        forged = dict(rec, create_time=(rec.get("create_time") or 0) - 10_000)
+        assert dm._alive(forged) is False
+    finally:
+        dm.stop("dummy")
+
+
+def test_stopped_pidfile_points_at_dead_process(tmp_path, monkeypatch):
+    dm = _load(tmp_path, monkeypatch)
+    dm.start("dummy")
+    rec = dm._read_pid("dummy")
+    dm._kill(rec["pid"])
+    time.sleep(1.0)
+    # the record still exists but the process is dead -> not alive
+    assert dm._alive(dm._read_pid("dummy")) is False
+    # ensure() brings it back on current code
+    dm.ensure()
+    try:
+        assert dm._alive(dm._read_pid("dummy"))
+    finally:
+        dm.stop("dummy")
+
+
+def test_ensure_is_idempotent(tmp_path, monkeypatch):
+    dm = _load(tmp_path, monkeypatch)
+    try:
+        dm.ensure()
+        rec1 = dm._read_pid("dummy")
+        dm.ensure()                                   # second call: no dup
+        rec2 = dm._read_pid("dummy")
+        assert rec1["pid"] == rec2["pid"]
+    finally:
+        dm.stop("dummy")
