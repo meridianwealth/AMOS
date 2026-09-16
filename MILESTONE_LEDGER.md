@@ -30373,3 +30373,38 @@ chapter.
 All five gates green; backend suite 4278 passed / 7 skipped; charter
 commits cc4a74d/e270373/cac0720. CRs 022/023 SIGNED-and-executed;
 024/025 PROPOSED, unsigned — signature is Hussain's.
+
+## Addendum 281 — THE ESTATE SURVIVES A REBOOT UNATTENDED: the guard goes S4U, gains boot/logon triggers and a 5-minute cadence, keeps the bridge alive, and finally logs its own starts (2026-09-16)
+
+The 04:05 reboot this morning proved the gap: all three loops were dead
+until 10:18 — six hours dark — because every AMOS scheduled task ran as
+LogonType=Interactive, which cannot fire while nobody is logged on. The
+daemon_starts.log made the outage invisible besides: the guard task
+discards its stdout, so only hand-runs with a shell redirect ever landed
+there; nine days of guard cycles left no trace.
+
+Fixed, and each fix verified by firing the mechanism, not by reading it:
+
+- All three tasks (Loop Daemons Guard, Health Watcher, Health Checker
+  Nightly) converted to LogonType=S4U — run whether logged on or not,
+  no stored password. Verified: guard fired under S4U, LastTaskResult 0.
+- Guard triggers now boot + logon + 5-minute repetition (was: a lone
+  30-minute time trigger). Post-crash recovery gap shrinks from <=30
+  minutes to <=5; post-reboot from "next logon" to "at boot".
+- All three tasks: AllowStartIfOnBatteries, DontStopIfGoingOnBatteries,
+  StartWhenAvailable (a missed nightly 02:30 now runs at next
+  opportunity instead of never).
+- `scripts/start_loop_daemons.ps1`: the charter bridge
+  (`bridge/serve.py`, 127.0.0.1:8787, matched by path fragment so no
+  bare-name collision) joins the guarded set with its own working
+  directory, logging to data/health/bridge_run.log; and the guard now
+  Add-Contents its STARTED lines to daemon_starts.log itself — skips
+  stay unlogged, deliberately, so the log records state changes, not a
+  5-minute heartbeat.
+- Verified after the changes: exactly one process per daemon (guard
+  skip-matched the already-running bridge), /l.json still 200.
+
+Four session monitors also armed this morning (one per loop + watcher
+alarms/heartbeat) — session-scoped, not part of the estate; the durable
+watching remains the health watcher, whose alive ledger carries
+creation.loop / tester.loop / prospecting.loop, all on today.
