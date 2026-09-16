@@ -32,6 +32,8 @@ import re
 import time
 from typing import Optional
 
+from adaptive_apex.reporting import receipts
+
 REPO = os.path.dirname(os.path.dirname(os.path.dirname(os.path.abspath(__file__))))
 CHARTER_ROOT = os.environ.get(
     "APEX_CHARTER_ROOT",
@@ -96,10 +98,18 @@ def _tail_jsonl(path, n=300) -> Optional[list]:
         with open(path, "rb") as fh:
             fh.seek(0, 2)
             size = fh.tell()
-            fh.seek(max(0, size - 200_000))
+            start = max(0, size - 200_000)
+            fh.seek(start)
             chunk = fh.read().decode("utf-8", "replace")
+        # Drop the first line ONLY when the seek landed mid-file (it is
+        # then a partial line). Unconditional [1:] silently lost the
+        # FIRST ROW of every store smaller than the window — found by
+        # G-09's V-gate 2026-09-16: a one-row drill store emitted [].
+        lines = chunk.splitlines()
+        if start > 0:
+            lines = lines[1:]
         rows = []
-        for line in chunk.splitlines()[1:]:
+        for line in lines:
             line = line.strip()
             if line:
                 try:
@@ -180,9 +190,10 @@ SECTION_SOURCES = {
     "harmony": ["data/health/full_assurance_report.json"],
     "wip": ["data/health/work_orders.jsonl"],
     "tasks": ["<charter>/contract/changes"],
-    "learned": [],                       # gate only; no receipt store yet
+    "learned": ["data/receipts/chain.jsonl"],   # via the gate (CR-007)
     "components": ["data/health/capability_matrix.json"],
-    "drift": ["data/health/layer_map.json"],
+    "drift": ["data/health/drift_surveys.jsonl",
+              "data/health/layer_map.json"],
     "money": [],                         # ruled constants (HZ2) + true zeros
     "status": ["data/health/harness_ledger.jsonl"],
     "goal": ["data/health/goal_contract.json"],
@@ -238,17 +249,18 @@ SECTION_SOURCES = {
     "kk": ["data/loop_state/bg_passes.jsonl",
            "data/loop_state/bg_failures.jsonl"],
     "runbooks": [],                      # in-code RUNBOOK + vindication store
-    "compliance": [],                    # ruled Group-B tuple from code
+    "compliance": ["data/compliance/authority_signoff.json"],  # + dossiers dir (G-10)
     "recon": ["data/forward/fills_unattributed.jsonl"],
     "orders": [],                        # honest empty: nothing trades live
     "schedules": [],                     # honest empty: no plans exist
-    "fills": ["data/forward/fills_unattributed.jsonl"],
+    "fills": ["data/forward/fills_unattributed.jsonl",
+              "data/receipts/chain.jsonl"],
     "appgrid": [],                       # gated-empty per MX-12
     "positions": ["data/tester/t1_state.jsonl",
                   "data/tester/registry.jsonl"],
     "learners": [],                      # measured via analyze_creation_learning
-    "sched": [],                         # honest empty: no slot store
-    "stress": [],                        # honest empty: no adversarial store
+    "sched": ["data/tester/telemetry.jsonl"],   # T-R16 batches (G-08)
+    "stress": ["data/health/adversarial_runs.jsonl"],   # drills (G-09)
     "strategies": ["data/tester/strategy_metrics.json",
                    "data/tester/registry.jsonl",
                    "data/tester/t2_status.json",
@@ -446,11 +458,39 @@ def learned_gate(candidates: list) -> list:
     return out
 
 
-def _learned() -> list:
-    """No receipt store exists yet (MX-07 / CR-018), so there are no
-    candidates — the gate returns an honest empty ledger. When lessons /
-    respawn evidence gain receipts, they enter HERE, through the gate."""
-    return learned_gate([])
+def _learned(root: str = None) -> list:
+    """Candidates are lesson receipts from the MX-07 phase-A chain
+    (G-03A): only REAL lessons with a named response_route were chained,
+    so every candidate carries evidence (the lesson's cause), a named
+    downstream effect (its response_route) and a receipt id. The gate
+    still stands between them and the emit — this function offers, the
+    gate decides."""
+    if root is None:
+        return learned_gate([])
+    path = receipts.chain_path(root)
+    if not os.path.exists(path):
+        return None      # store ABSENT -> key omitted (fixture + [SIM]);
+                         # [] is reserved for a chain that EXISTS and
+                         # holds no qualifying lesson — the chaos drill
+                         # holds the two apart (2026-09-16)
+    if receipts.verify(path)["posture"] != receipts.VALID:
+        return learned_gate([])
+    rows, _ = receipts._read_rows(path)
+    cands = []
+    for r in rows:
+        if r.get("kind") != "lesson":
+            continue
+        ev = r.get("event", {})
+        cands.append({"t": r.get("t"),
+                      "crew": "tester",
+                      "who": str(ev.get("source", "?")),
+                      "what": f"{ev.get('strategy_id', '?')}: "
+                              f"{ev.get('cause', '?')}",
+                      "ev": f"lesson {ev.get('lesson_id')} "
+                            "(data/forward/lessons.jsonl)",
+                      "eff": str(ev.get("response_route", "")),
+                      "rcp": receipts.receipt_id(r) + " (unsigned)"})
+    return learned_gate(cands)
 
 
 def _components(root: str) -> Optional[dict]:
@@ -483,12 +523,26 @@ def _drift(root: str) -> dict:
     drawn only where the chain is complete'); every row here is aligned, so
     no why/wo is owed. The non-aligned candidates wait on real work orders
     rather than invented ids."""
-    lm_path = os.path.join(root, "data/health/layer_map.json")
-    try:
-        surveyed = time.strftime("%Y-%m-%d %H:%M",
-                                 time.localtime(os.path.getmtime(lm_path)))
-    except OSError:
-        surveyed = "never — layer map absent"
+    # G-18 (2026-09-16): surveyed reads the RECURRING survey's newest
+    # walk (scripts/run_drift_survey.py, nightly). The layer-map mtime
+    # stays as the fallback so an estate that has never surveyed still
+    # states a real timestamp of a real derivation, clearly labelled.
+    surveys = _tail_jsonl(os.path.join(root,
+                                       "data/health/drift_surveys.jsonl"),
+                          n=1)
+    if surveys:
+        surveyed = (f"{surveys[-1].get('run_on')} "
+                    f"(recurring survey, {surveys[-1].get('aligned')}/"
+                    f"{surveys[-1].get('chains')} aligned)")
+    else:
+        lm_path = os.path.join(root, "data/health/layer_map.json")
+        try:
+            surveyed = time.strftime(
+                "%Y-%m-%d %H:%M",
+                time.localtime(os.path.getmtime(lm_path))) \
+                + " (layer-map fallback; no survey has run)"
+        except OSError:
+            surveyed = "never — layer map absent"
     candidates = [
         {"cl": "C-1.1", "f": "envelopes",
          "repo": "adaptive_apex/execution/cost_registry.py",
@@ -1365,25 +1419,49 @@ def _compliance(root: str) -> Optional[dict]:
         held = len(GROUP_B_RESEARCH_ONLY)
     except Exception:
         return None
-    return {"held": held, "pending": 0,
+    # G-10 (2026-09-16): pending is DERIVED — dossiers on disk crossed
+    # with authority_signoff.json classes_covered. The sign-off record's
+    # own named gap (currency-pair forex has NO dossier while forex
+    # crosses paper-trade) counts as pending too: a dossier owed is the
+    # queue's business, not a footnote.
+    ddir = os.path.join(root, "data/compliance/dossiers")
+    try:
+        on_disk = sorted(f[:-3] for f in os.listdir(ddir)
+                         if f.endswith(".md"))
+    except OSError:
+        on_disk = []
+    signoff = _read_json(os.path.join(
+        root, "data/compliance/authority_signoff.json")) or {}
+    covered = set(signoff.get("classes_covered", []))
+    unsigned = [d for d in on_disk if d not in covered]
+    owed = ["currency_pair_forex (dossier ABSENT — named gap in the "
+            "sign-off record; forex crosses cannot reach live until it "
+            "exists and is signed)"]
+    pending = len(unsigned) + len(owed)
+    return {"held": held, "pending": pending,
             "purification": "none due — no live income exists (Stage 1)",
-            "dossiers": f"held = the {held} Group-B research-only "
-                        "instruments (ruled, never traded); pending = 0 "
-                        "because no dossier process exists — the dated "
-                        "ledger addendum is the ratification record"}
+            "dossiers": f"{len(on_disk)} prepared, "
+                        f"{len(covered & set(on_disk))} signed "
+                        f"({', '.join(sorted(covered & set(on_disk)))}); "
+                        f"unsigned: {', '.join(unsigned) or 'none'}; "
+                        f"owed: {owed[0]}; held = the {held} Group-B "
+                        "research-only instruments (ruled, never traded)"}
 
 
 def _recon(root: str) -> dict:
     live_fills = _count_lines(os.path.join(
         root, "data/forward/fills_unattributed.jsonl"))
-    return {"broker": f"count-only reconciler wired (LiveReconciler); "
-                      f"richer per-symbol reconciler built, UNWIRED "
-                      f"(open-items #12/#14) · {live_fills or 0} venue "
-                      "fills held unattributed · no live book to "
-                      "reconcile (Stage 1)",
-            "corp": "corporate actions have NO owner — named gap "
-                    "(CR-020); nothing adjusts, and that is recorded "
-                    "rather than assumed harmless",
+    return {"broker": "count-only reconciler wired (LiveReconciler); "
+                      "per-identity engine BUILT 2026-09-16 (runtime/"
+                      "reconciler.py, G-11: typed verdicts + cash leg, "
+                      "MC-verified) — venue legs unexercised, no live "
+                      "session (Stage 1); remediation engine runtime/"
+                      f"reconcile.py still UNWIRED (#12/#14) · "
+                      f"{live_fills or 0} venue fills held unattributed",
+            "corp": "corp-actions ATTRIBUTION engine exists (runtime/"
+                    "corporate_actions.py, 2026-08-07 — attributes, "
+                    "never adjusts); OWNER still unassigned — dated "
+                    "work order filed 2026-09-16 (G-12)",
             "keys": "vendor + venue keys on file under secrets/ — "
                     "existence checked only, contents never read or "
                     "logged (standing rule)",
@@ -1419,6 +1497,17 @@ def _fills(root: str) -> Optional[list]:
             day = time.strftime("%Y-%m-%d", time.localtime(float(ts)))
         except (TypeError, ValueError):
             day = str(f.get("captured_on", "?"))
+        rc = receipts.find(receipts.chain_path(root), kind="fill",
+                           key="fill_id", value=f.get("fill_id"))
+        if rc is not None:
+            # Phase A of MX-07: chained, signature layer not yet ruled —
+            # unsigned is stated, never implied away (R-G03).
+            rcp = (receipts.receipt_id(rc)
+                   + f" (chained seq {rc['seq']}, unsigned — MX-07 "
+                     f"phase A); venue id {f.get('fill_id')}")
+        else:
+            rcp = ("none — not yet chained (MX-07 phase A backfill "
+                   f"pending); venue id {f.get('fill_id')}")
         out.append({"t": day,
                     "sym": _VENUE_SYM.get(f.get("symbol"),
                                           str(f.get("symbol"))),
@@ -1428,8 +1517,7 @@ def _fills(root: str) -> Optional[list]:
                     "fee": f"{f.get('fee')} "
                            f"({round(f.get('fee_bps', 0), 1)}bps, venue-"
                            "measured)",
-                    "rcp": "none — receipt chain pending (MX-07); venue "
-                           f"id {f.get('fill_id')}"})
+                    "rcp": rcp})
     return out
 
 
@@ -1496,15 +1584,54 @@ def _learners(root: str, today: str) -> list:
 
 
 def _sched(root: str) -> list:
-    """[] — no slot table exists; the scheduler is a decision function
-    with no persisted schedule store yet."""
-    return []
+    """G-08 (Builder Track): the scheduler EXISTS — adaptive_apex/
+    testing/scheduler.py, T-R16 slot score E×W×D÷F, writing full
+    candidate tables to the telemetry store per measurement trigger.
+    This projects its latest allocation batch. Where no batch has ever
+    run, the row STATES WHY (the appgrid pattern: the gate is the data)
+    instead of a bare empty that reads as 'nothing exists'."""
+    rows = _tail_jsonl(os.path.join(root, "data/tester/telemetry.jsonl"),
+                       n=4000)
+    if rows is None:
+        return None      # store ABSENT -> key omitted; the explanatory
+                         # row below is only honest while the telemetry
+                         # store is READABLE and holds no batch
+    batches = [r for r in rows
+               if isinstance(r, dict) and r.get("candidate_table")]
+    if batches:
+        b = batches[-1]
+        out = []
+        for c in b.get("candidate_table", [])[:20]:
+            out.append([str(c.get("strategy_id", "?")),
+                        str(c.get("score", "?")),
+                        str(c.get("why", c.get("slot_class", "?")))])
+        return out
+    envelope = os.path.exists(os.path.join(root,
+                                           "config/slot_envelope.yaml"))
+    return [["—", "no allocation batch has ever run",
+             "scheduler exists (T-R16, adaptive_apex/testing/"
+             "scheduler.py); envelope "
+             + ("v1-micro ruled, no measurement trigger has fired yet"
+                if envelope else "file absent")]]
 
 
 def _stress(root: str) -> list:
-    """[] — no adversarial-run store exists; monte_carlo runs land here
-    the day their results are persisted."""
-    return []
+    """G-09 (Builder Track): projects data/health/adversarial_runs.jsonl
+    — every drill row carries its receipt id, run mode and leg results.
+    Empty store emits [] (no run is a statement, not a gap, now that the
+    store and the drill both exist)."""
+    rows = _tail_jsonl(os.path.join(root,
+                                    "data/health/adversarial_runs.jsonl"),
+                       n=20)
+    out = []
+    for r in rows or []:
+        legs = r.get("legs", {})
+        out.append([f"{r.get('clazz', '?')} {r.get('run_on', '?')} "
+                    f"[{r.get('mode', '?')}] {r.get('rcp', 'no-rcp')}",
+                    f"{r.get('outcome', '?')}: "
+                    + ", ".join(f"{k}={'ok' if v else 'FAIL'}"
+                                for k, v in legs.items())])
+    return out
 
 
 def _strategies(root: str) -> Optional[list]:
@@ -1589,7 +1716,7 @@ def build_l(root: str = REPO, now: Optional[float] = None) -> Optional[dict]:
         "harmony": _harmony(root),
         "wip": _wip(root),
         "tasks": _tasks(),
-        "learned": _learned(),
+        "learned": _learned(root),
         "components": _components(root),
         "drift": _drift(root),
         "money": _money(),

@@ -30456,3 +30456,72 @@ Fix routing per charter roles: 1 is already on the design side's desk;
 2–4 are view/fixture defects that belong there too — nothing here is
 emitter work, so no CR proposed from this repo. Probe artefacts live in
 the session scratchpad; production bridge and state untouched.
+
+## Addendum 283 — BUILDER TRACK ONE-SHOT: every unblocked gap built, wired or on a dated order; the V-gates draw blood three times (2026-09-16)
+
+Executed on Hussain's one-shot instruction against the Builder Track
+order (Task 0 + R-G03 were addendum-282-adjacent, committed b0d8d9b in
+the charter repo). Terminal states per the track's own mission — live,
+dated work order, or refused with a reason — and no CR self-signed, no
+Tier-4 build without its per-gap go, no blocked ruling guessed at.
+
+BUILT AND EXERCISED:
+- G-03A · the receipts chain (reporting/receipts.py): SHA-256 row chain,
+  EMPTY/VALID/TAMPERED/TORN postures, append-refuses-broken-chain;
+  scripts/receipt_events.py chains events idempotently (wired into the
+  tester cycle, BEFORE the emit — receipts precede consequences); 7
+  real fills chained; fills.rcp carries real receipt ids with
+  "unsigned" stated (phase B passkey awaits the R-G03 ruling); learned
+  reads lesson receipts through the CR-007 gate — 0 qualify (no REAL
+  lesson names a response_route), so its emptiness is now TRUE rather
+  than structural. Charter bridge: POST /input refuses appending onto a
+  torn inputs ledger — the owed MX-07 replay finding, closed.
+- G-05 · scripts/run_kill_drill.py — fire/latch/refuse/release-record
+  against the real registry+monitor+switch classes, scratch file only
+  (--live reserved to the operator); first drill PASS, receipted
+  rcp:35e067b89d19; rides the nightly on a 90-day gate.
+- G-09 · data/health/adversarial_runs.jsonl, projected by `stress`.
+- G-10 · compliance.pending DERIVED (5 dossiers × 3 signed + 1 OWED —
+  the sign-off record's own currency-pair-forex gap): pending 3.
+- G-11 · runtime/reconciler.py — per-identity typed verdicts + cash leg
+  + UNIDENTIFIABLE for id-less rows (#30's shape); MC V-gate seed
+  20260916 N=300 clean; relationship to the pre-existing UNWIRED
+  runtime/reconcile.py (remediation engine, #12/#14) stated in-module.
+- G-18 · scripts/run_drift_survey.py — recurring nightly walk with its
+  own ledger; drift.surveyed reads the newest walk (6/6 aligned today).
+- G-04 (buildable half) · data_vendors/witnesses.py — per-class witness
+  coverage declared (crypto 2/3, equity 1/3, fx 1/3, commodity 0 by
+  ruling), upgrading nothing; feed half is NAMED RESEARCH REQUEST
+  WO-2026-09-16-BT-G04.
+- G-07 · compliance/admission.py — MX-20's five conditions typed per
+  class, fail-closed; NOTHING admitted (condition 5, the signed CR, is
+  the signature's own seat). G-08 · WIRED, not built — the inventory
+  found testing/scheduler.py already implements T-R16; sched projects
+  its telemetry batches and states why none exists yet.
+- G-12 · dated work order WO-2026-09-16-BT-G12 (owner + backup half);
+  the attribution engine itself has existed since 2026-08-07 and the
+  recon emit now says so.
+
+THE V-GATES DREW BLOOD THREE TIMES — the reason the track demands them:
+1. Receipts byte-flip harness (seed 20260916, trial 29): the `signed`
+   field sat OUTSIDE the hashed material — a signature claim alterable
+   without breaking the chain. Hashed in; the trial now detects.
+2. Chaos drill (extended free via SECTION_SOURCES): dead-store and
+   empty-store read identically for learned/sched. Absent now omits the
+   key ([SIM]); [] means present-and-empty. One stale chaos assertion
+   updated WITH the reconciliation reasoning in-file.
+3. THE ESTATE-WIDE ONE: _tail_jsonl dropped the FIRST ROW of every
+   store smaller than its 200KB window (unconditional [1:] after a
+   seek that landed at byte 0). Every small store's emit — including
+   the fills tab, which silently showed 6 of 7 fills since 2026-09-11 —
+   was short one row. Fixed; the fills tab now shows all 7.
+
+Five charter gates GREEN after the emit (sweep, audit, contract+replay+
+invariants, gate4 11 pass/1 fixme[STR73], gate5 3/3). Gate-4 reference-
+state refresh + baselines for the newly lit surfaces NOT swapped — CR-022
+makes baseline updates a signature event; the refreshed emit is ready
+the moment Hussain signs. Backend suite: see the commit for the count.
+
+UNCHANGED, BY THE ORDER'S OWN RULES: G-17/G-02/G-19/G-06 blocked on
+rulings 1-4; G-13 external; G-14/15/16 Tier 4 without a per-gap go.
+The five open rulings and R-G03's three questions stand in chat.

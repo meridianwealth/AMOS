@@ -188,6 +188,16 @@ def one_cycle(on: str) -> dict:
     # pass at the collection point. Guarded — reporting never breaks the
     # cycle, and an absent charter repo is simply no emit.
     try:
+        # G-03A: chain receipts for any new events BEFORE the emit reads
+        # the chain — receipts precede consequences. Guarded like the
+        # emit: a chain problem never breaks the cycle, it discloses in
+        # the next verify.
+        import receipt_events
+        receipt_events.run(os.path.dirname(
+            os.path.dirname(os.path.abspath(__file__))))
+    except Exception:
+        pass
+    try:
         from adaptive_apex.reporting.l_emitter import render_l
         render_l()
     except Exception:

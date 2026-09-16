@@ -1,5 +1,5 @@
 {
-  "as_of": "2026-09-03",
+  "as_of": "2026-09-16",
   "status": {
     "BH-ISUS-001": {
       "state": "REFUSED",
@@ -59,9 +59,9 @@
         "strategy_id": "S-BG-8878",
         "viable": false
       },
-      "n_fills": 0,
+      "n_fills": 1,
       "state": "HOLDING_AT_T1",
-      "why": "holding at T1: b_trade_count_in_range, c_shortfall_mean_inside_dial, d_ci_gate; n=0 below the 30 floor (T-R3)"
+      "why": "holding at T1: d_ci_gate; n=1 below the 30 floor (T-R3)"
     }
   }
 }

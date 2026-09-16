@@ -580,7 +580,25 @@ def surface() -> tuple:
 # written today would still observe nothing at runtime. **Harvest: NIL,
 # stated rather than assumed** — the same verdict, for the same reason,
 # as the on-chain adapter's arrival above.
-VERIFIED_ON = "2026-08-30"
+# ═══ `runtime/reconciler.py` + `data_vendors/witnesses.py` ARRIVED
+# 2026-09-16 (Builder Track G-11/G-04), re-read the same day ═══
+# The declines were re-read against both, mechanically (reconcil/witness/
+# feed/source/marks scans) and then by eye at each hit:
+#   * RECONCILIATION declines were already resolved ground: D5-3/D5-4
+#     STRUCK 2026-08-21 (`price_reconciliation.py`), the restart-order
+#     scenario RUNS against `LiveReconciler` (REAL M7). The new module is
+#     a richer COMPARISON engine (typed verdicts + cash leg); no decline's
+#     text asserts "no per-identity reconciler", so nothing is refuted.
+#   * `witnesses.py` is a REGISTRY of feeds that already exist — it adds
+#     no data source, populates no live channel. C3-2/C3-4's condition
+#     (`depth_available_gbp` populated by nothing) is untouched; the
+#     verdict of the 2026-08-21 and 2026-08-30 re-reads carries forward
+#     for the same stated reason.
+# **Harvest: NIL, both arrivals, for the reasons above** — recorded
+# rather than assumed. The C3 `absent_symbol`
+# (`runtime/liquidity_regime:LiquidityRegime`) remains the register's
+# only one and remains absent.
+VERIFIED_ON = "2026-09-16"
 VERIFIED_SURFACE = (
     #: ═══════ `data_vendors/` ENTERS THE SURFACE, 2026-08-21 ═══════
     #: Twelve modules become visible at once because the DIRECTORY was added,
@@ -623,6 +641,7 @@ VERIFIED_SURFACE = (
     "data_vendors/registry.py",
     "data_vendors/storage.py",
     "data_vendors/verification_gate.py",
+    "data_vendors/witnesses.py",             # arrived 2026-09-16, harvest NIL
     "execution/cost_model.py",
     "execution/cost_registry.py",
     "execution/fees.py",
@@ -687,6 +706,7 @@ VERIFIED_SURFACE = (
     "runtime/price_reconciliation.py",
     "runtime/rebalance.py",
     "runtime/reconcile.py",
+    "runtime/reconciler.py",                 # arrived 2026-09-16, harvest NIL
     "runtime/regime_assess.py",
     "runtime/regime_estimator.py",   # arrived 2026-08-24, harvest NIL
     "runtime/regime_events.py",

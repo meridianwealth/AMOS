@@ -101,7 +101,12 @@ def test_all_stores_dead_is_still_an_honest_emit(tmp_path, monkeypatch):
     every surviving value says absence or is a ruled constant."""
     obj = l_emitter.build_l(root=str(tmp_path / "void"), now=1.79e9)
     assert obj is not None
-    assert obj["learned"] == []
+    # G-03A (2026-09-16): an ABSENT receipts chain omits the key
+    # (fixture + [SIM]); [] is reserved for a chain that exists and
+    # holds no qualifying lesson. The per-store kill case below forced
+    # exactly this distinction — the old `learned == []` here encoded
+    # the pre-chain behaviour, and keeping both was contradictory.
+    assert "learned" not in obj
     assert obj["money"]["total"] == 0
     blob = json.dumps(obj, ensure_ascii=False).lower()
     assert "not reporting" in blob or "absent" in blob
