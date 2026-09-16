@@ -255,6 +255,15 @@
   "graded": 44,
   "watch": 4,
   "notGraded": 2,
+  "registry": [
+   [
+    "fixture part",
+    "schema seed — real 65-row registry comes from L.components (C9)",
+    "Health",
+    "fine",
+    0
+   ]
+  ],
   "sample": [
    [
     "Universe map",

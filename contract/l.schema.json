@@ -426,6 +426,18 @@
     "notGraded": {
      "type": "number"
     },
+    "registry": {
+     "type": "array",
+     "items": {
+      "type": "array",
+      "items": {
+       "type": [
+        "number",
+        "string"
+       ]
+      }
+     }
+    },
     "sample": {
      "type": "array",
      "items": {
@@ -441,6 +453,7 @@
     "graded",
     "watch",
     "notGraded",
+    "registry",
     "sample"
    ],
    "additionalProperties": false

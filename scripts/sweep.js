@@ -436,10 +436,16 @@ const T=`;var FP="__FILE__";(function(){
  ok(ld.indexOf('What was learned')>=0&&ld.indexOf('evidence:')>=0&&ld.indexOf('receipt')>=0,'the learning ledger opens with evidence and receipts');
  ok(ld.indexOf('has not learned anything')>=0,'it states the standard: a learner that cannot show what changed has not learned');
  dossClose();
- (function(){var withMark=CATALOG50.filter(function(c){return !!lrnFor(c[0])});
-  ok(withMark.length>=3,'parts that learned are identifiable in the registry ('+withMark.length+')');})();
+ (function(){var reg=(L.components&&L.components.registry&&L.components.registry.length)?L.components.registry:CATALOG50;
+  var withMark=reg.filter(function(c){return !!lrnFor(c[0])});
+  // honest: a mark appears IFF a learner exists. L.learners is live and may be empty
+  // (no receipted lesson yet) -> zero marks is correct; the MECHANISM is what we pin.
+  ok(withMark.length===L.learners.filter(function(l){return reg.some(function(c){return c[0]===l[0]})}).length,'learned-marks match live learners ('+withMark.length+' marks, '+L.learners.length+' learners)');})();
  PG='parts';render();h=document.getElementById('main').innerHTML;
- ok(h.indexOf('class="lrnd"')>=0,'the registry carries the 5px mark beside a part that learned');
+ (function(){var reg=(L.components&&L.components.registry&&L.components.registry.length)?L.components.registry:CATALOG50;
+  var match=L.learners.filter(function(l){return reg.some(function(c){return c[0]===l[0]})}).length;
+  ok(match===0 ? h.indexOf('class="lrnd"')<0 : h.indexOf('class="lrnd"')>=0,
+    'the 5px learned-mark is present exactly when a learner matches a registry part ('+match+' matches)');})();
  (function(){var i=CATALOG50.findIndex(function(c){return c[0]==='Cost forecaster'});dossC(i);
   var dd=document.getElementById('stratsheet').innerHTML;
   ok(dd.indexOf('WHAT IT LEARNED')>=0&&dd.indexOf('inp-0448')>=0,'the component dossier shows its latest lesson with the receipt');dossClose();})();

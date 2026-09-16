@@ -1,8 +1,8 @@
 {
  "meta": {
   "contract_version": "1.10.0",
-  "seq": 1128,
-  "emitted_at": "2026-09-16T16:51:01",
+  "seq": 1207,
+  "emitted_at": "2026-09-16T18:16:48",
   "cadence_s": 3600
  },
  "heartbeats": {
@@ -99,6 +99,463 @@
     "health.work_orders",
     "ok",
     "2 ref(s) present, imported by a test"
+   ]
+  ],
+  "registry": [
+   [
+    "health.ledger",
+    "15 ref(s) present, imported by a test",
+    "Health",
+    "fine",
+    0
+   ],
+   [
+    "health.finding",
+    "1 ref(s) present, imported by a test",
+    "Health",
+    "fine",
+    0
+   ],
+   [
+    "health.graphs",
+    "2 ref(s) present, imported by a test",
+    "Health",
+    "fine",
+    0
+   ],
+   [
+    "health.work_orders",
+    "2 ref(s) present, imported by a test",
+    "Health",
+    "fine",
+    0
+   ],
+   [
+    "health.checkers",
+    "17 ref(s) present, imported by a test",
+    "Health",
+    "fine",
+    0
+   ],
+   [
+    "health.question_bank",
+    "1 ref(s) present, imported by a test",
+    "Health",
+    "fine",
+    0
+   ],
+   [
+    "health.monitors",
+    "8 ref(s) present, imported by a test",
+    "Health",
+    "fine",
+    0
+   ],
+   [
+    "health.runbooks",
+    "1 ref(s) present, imported by a test",
+    "Health",
+    "fine",
+    0
+   ],
+   [
+    "health.authority",
+    "4 ref(s) present, imported by a test",
+    "Health",
+    "fine",
+    0
+   ],
+   [
+    "health.scheduler",
+    "2 ref(s) present, imported by a test",
+    "Health",
+    "fine",
+    0
+   ],
+   [
+    "health.crew_page",
+    "1 ref(s) present, imported by a test",
+    "Health",
+    "fine",
+    0
+   ],
+   [
+    "health.self_test",
+    "1 ref(s) present, imported by a test",
+    "Health",
+    "fine",
+    0
+   ],
+   [
+    "health.tester_scoring",
+    "1 ref(s) present, imported by a test",
+    "Health",
+    "fine",
+    0
+   ],
+   [
+    "health.learning_health",
+    "2 ref(s) present, imported by a test",
+    "Health",
+    "fine",
+    0
+   ],
+   [
+    "health.record_resolvers",
+    "1 ref(s) present, imported by a test",
+    "Health",
+    "fine",
+    0
+   ],
+   [
+    "health.backfill",
+    "1 ref(s) present, imported by a test",
+    "Health",
+    "fine",
+    0
+   ],
+   [
+    "health.watcher",
+    "1 ref(s) present, imported by a test",
+    "Health",
+    "fine",
+    0
+   ],
+   [
+    "health.experiment_gate",
+    "1 ref(s) present, imported by a test",
+    "Health",
+    "fine",
+    0
+   ],
+   [
+    "health.lineage_probe",
+    "1 ref(s) present, no test imports it",
+    "Health",
+    "watch",
+    0
+   ],
+   [
+    "health.capability",
+    "2 ref(s) present, imported by a test",
+    "Health",
+    "fine",
+    0
+   ],
+   [
+    "health.opportunity_replay",
+    "3 ref(s) present, imported by a test",
+    "Health",
+    "fine",
+    0
+   ],
+   [
+    "health.remediation_controller",
+    "3 ref(s) present, imported by a test",
+    "Health",
+    "fine",
+    0
+   ],
+   [
+    "health.interface_questions",
+    "3 ref(s) present, imported by a test",
+    "Health",
+    "fine",
+    0
+   ],
+   [
+    "health.predictive_signals",
+    "1 ref(s) present, imported by a test",
+    "Health",
+    "fine",
+    0
+   ],
+   [
+    "health.gate_measurement",
+    "1 ref(s) present, imported by a test",
+    "Health",
+    "fine",
+    0
+   ],
+   [
+    "health.full_assurance",
+    "1 ref(s) present, imported by a test",
+    "Health",
+    "fine",
+    0
+   ],
+   [
+    "health.vocabulary",
+    "1 ref(s) present, imported by a test",
+    "Health",
+    "fine",
+    0
+   ],
+   [
+    "health.materiality",
+    "1 ref(s) present, imported by a test",
+    "Health",
+    "fine",
+    0
+   ],
+   [
+    "health.diagnostics",
+    "1 ref(s) present, imported by a test",
+    "Health",
+    "fine",
+    0
+   ],
+   [
+    "health.adversarial_judge",
+    "1 ref(s) present, imported by a test",
+    "Health",
+    "fine",
+    0
+   ],
+   [
+    "health.remediation_v9",
+    "1 ref(s) present, imported by a test",
+    "Health",
+    "fine",
+    0
+   ],
+   [
+    "health.temporal",
+    "1 ref(s) present, imported by a test",
+    "Health",
+    "fine",
+    0
+   ],
+   [
+    "health.honesty",
+    "1 ref(s) present, imported by a test",
+    "Health",
+    "fine",
+    0
+   ],
+   [
+    "health.coverage_closure",
+    "1 ref(s) present, imported by a test",
+    "Health",
+    "fine",
+    0
+   ],
+   [
+    "health.spec_scope",
+    "1 ref(s) present, imported by a test",
+    "Health",
+    "fine",
+    0
+   ],
+   [
+    "health.observability",
+    "1 ref(s) present, imported by a test",
+    "Health",
+    "fine",
+    0
+   ],
+   [
+    "health.detector_gate",
+    "1 ref(s) present, imported by a test",
+    "Health",
+    "fine",
+    0
+   ],
+   [
+    "health.decision_quality",
+    "1 ref(s) present, imported by a test",
+    "Health",
+    "fine",
+    0
+   ],
+   [
+    "health.closure_migration",
+    "1 ref(s) present, imported by a test",
+    "Health",
+    "fine",
+    0
+   ],
+   [
+    "health.prediction_pipeline",
+    "1 ref(s) present, imported by a test",
+    "Health",
+    "fine",
+    0
+   ],
+   [
+    "health.class_maturity",
+    "1 ref(s) present, imported by a test",
+    "Health",
+    "fine",
+    0
+   ],
+   [
+    "prospecting.universe_graph",
+    "1 ref(s) present, imported by a test",
+    "Look",
+    "fine",
+    0
+   ],
+   [
+    "prospecting.screen_on_touch",
+    "1 ref(s) present, imported by a test",
+    "Look",
+    "fine",
+    0
+   ],
+   [
+    "prospecting.attention_ladder",
+    "2 ref(s) present, imported by a test",
+    "Look",
+    "fine",
+    0
+   ],
+   [
+    "prospecting.attention_index",
+    "1 ref(s) present, imported by a test",
+    "Look",
+    "fine",
+    0
+   ],
+   [
+    "prospecting.budget_governor",
+    "1 ref(s) present, imported by a test",
+    "Look",
+    "fine",
+    0
+   ],
+   [
+    "prospecting.frontier_ledger",
+    "1 ref(s) present, imported by a test",
+    "Look",
+    "fine",
+    0
+   ],
+   [
+    "prospecting.fabric_ledger",
+    "2 ref(s) present, imported by a test",
+    "Look",
+    "fine",
+    0
+   ],
+   [
+    "prospecting.attribution_router",
+    "1 ref(s) present, imported by a test",
+    "Look",
+    "fine",
+    0
+   ],
+   [
+    "prospecting.sentinel",
+    "2 ref(s) present, imported by a test",
+    "Look",
+    "fine",
+    0
+   ],
+   [
+    "prospecting.catalogue_discovery",
+    "1 ref(s) present, imported by a test",
+    "Look",
+    "fine",
+    0
+   ],
+   [
+    "prospecting.targeting_table",
+    "1 ref(s) present, imported by a test",
+    "Look",
+    "fine",
+    0
+   ],
+   [
+    "prospecting.pre_screener",
+    "1 ref(s) present, imported by a test",
+    "Look",
+    "fine",
+    0
+   ],
+   [
+    "prospecting.crowding_meter",
+    "2 ref(s) present, imported by a test",
+    "Look",
+    "fine",
+    0
+   ],
+   [
+    "prospecting.presence_buckets",
+    "4 ref(s) present, imported by a test",
+    "Look",
+    "fine",
+    0
+   ],
+   [
+    "prospecting.timeframe_labels",
+    "3 ref(s) present, imported by a test",
+    "Look",
+    "fine",
+    0
+   ],
+   [
+    "prospecting.condition_stamps",
+    "2 ref(s) present, imported by a test",
+    "Look",
+    "fine",
+    0
+   ],
+   [
+    "prospecting.listing_feed",
+    "1 ref(s) present, imported by a test",
+    "Look",
+    "fine",
+    0
+   ],
+   [
+    "prospecting.universe_bridge",
+    "1 ref(s) present, imported by a test",
+    "Look",
+    "fine",
+    0
+   ],
+   [
+    "prospecting.exploration_slice",
+    "1 ref(s) present, no test imports it",
+    "Look",
+    "watch",
+    0
+   ],
+   [
+    "prospecting.emission_tick",
+    "1 ref(s) present, imported by a test",
+    "Look",
+    "fine",
+    0
+   ],
+   [
+    "prospecting.change_detector",
+    "1 ref(s) present, imported by a test",
+    "Look",
+    "fine",
+    0
+   ],
+   [
+    "prospecting.cold_start",
+    "1 ref(s) present, imported by a test",
+    "Look",
+    "fine",
+    0
+   ],
+   [
+    "prospecting.family_coverage",
+    "1 ref(s) present, imported by a test",
+    "Look",
+    "fine",
+    0
+   ],
+   [
+    "prospecting.taxonomy",
+    "2 ref(s) present, imported by a test",
+    "Look",
+    "fine",
+    0
    ]
   ]
  },
@@ -205,6 +662,13 @@
  },
  "changes": [
   {
+   "t": "Addendum 286: THE FINISH-THE-BUILD PASS: A1/A2/C8/C9/C10 built with graded research + MC (which broke my attempts before pas",
+   "tags": [
+    "ledger"
+   ],
+   "when": "2026-09-16"
+  },
+  {
    "t": "Addendum 285: THE FULL-LIVENESS MANDATE EXECUTED: contract 1.10.0, the LIVE-ADAPTER, zero pages identical under total mutati",
    "tags": [
     "ledger"
@@ -224,13 +688,6 @@
     "ledger"
    ],
    "when": "2026-09-16"
-  },
-  {
-   "t": "Addendum 282: THE LIE-INJECTION DIFFERENTIAL: every page rendered against a fully-perturbed L; one page is static end-to-end",
-   "tags": [
-    "ledger"
-   ],
-   "when": "2026-09-16"
   }
  ],
  "perf": {
@@ -238,7 +695,7 @@
   "bench": "-0.6% ISUS benchmark twin (paper)",
   "worst": "-0.6% worst paper leg",
   "ceiling": "no ruled drawdown ceiling on the paper book — T2's budget gate is the money bound",
-  "dd_now": "current -5.35% from book-mean peak · worst -5.35% (paper, measured from t1 history)"
+  "dd_now": "current -0.45% from book-mean peak · worst -3.14% (paper, measured from t1 history)"
  },
  "lq": [
   "improving",
@@ -477,7 +934,7 @@
   ]
  },
  "trials": {
-  "raw": 88750,
+  "raw": 88772,
   "eff": 12,
   "clusters": 2,
   "kc4": "KC4/SPA is the judge's own door (hansen_spa.spa_decompose); every registered trial counts against it",
@@ -616,7 +1073,7 @@
   "missed": [
    [
     "ruled opportunity list",
-    "21 entries replayed through stage probers (fix class I) — per-stage receipts in the harness ledger"
+    "store absent — not reporting (never a zero from a file that was not read)"
    ]
   ],
   "gaps": [
@@ -677,7 +1134,7 @@
   ]
  ],
  "loops": {
-  "line": "2/3 loops with fresh progress (<3h) · 12 final passes / 2713 judged failures · 8 admitted to paper · 0 promoted to live",
+  "line": "2/3 loops with fresh progress (<3h) · 12 final passes / 2714 judged failures · 8 admitted to paper · 0 promoted to live",
   "recs": []
  },
  "latency": {
@@ -735,13 +1192,13 @@
   [
    "Tester loop (T0/T1/T2)",
    "hourly",
-   "15:55",
+   "18:15",
    "live"
   ],
   [
    "Creation loop",
    "hourly",
-   "16:50",
+   "18:16",
    "live"
   ],
   [
@@ -753,7 +1210,7 @@
   [
    "Constant watcher",
    "5 min",
-   "16:51",
+   "18:16",
    "live"
   ],
   [
@@ -765,7 +1222,7 @@
   [
    "L emitter",
    "per cycle + on alarms",
-   "16:50",
+   "18:16",
    "live"
   ]
  ],
@@ -938,7 +1395,7 @@
   ],
   [
    "all families",
-   "2713 judged failures on record",
+   "2714 judged failures on record",
    "the graveyard is the evidence the passes are earned"
   ]
  ],
@@ -1346,8 +1803,6 @@
     "fit": 0.995
    },
    "series": [
-    1.0243,
-    1.0243,
     0.9792,
     0.9792,
     0.9792,
@@ -1364,10 +1819,12 @@
     0.9792,
     0.9792,
     0.9792,
-    0.9792,
-    0.9792,
-    0.9792,
-    0.9792,
+    1.0006,
+    1.0006,
+    1.0006,
+    1.0006,
+    1.0006,
+    1.0006,
     1.0006,
     1.0006,
     1.0006,
@@ -1433,8 +1890,6 @@
     "fit": 0.949
    },
    "series": [
-    1.1224,
-    1.1224,
     1.0729,
     1.0729,
     1.0729,
@@ -1451,10 +1906,12 @@
     1.0729,
     1.0729,
     1.0729,
-    1.0729,
-    1.0729,
-    1.0729,
-    1.0729,
+    1.0964,
+    1.0964,
+    1.0964,
+    1.0964,
+    1.0964,
+    1.0964,
     1.0964,
     1.0964,
     1.0964,
@@ -1514,8 +1971,6 @@
     "fit": 0.0
    },
    "series": [
-    1.0027,
-    1.0027,
     0.9983,
     0.9983,
     0.9983,
@@ -1531,10 +1986,12 @@
     0.9983,
     0.9983,
     0.9983,
-    0.9983,
-    0.9983,
-    0.9983,
-    0.9983,
+    0.9937,
+    0.9937,
+    0.9937,
+    0.9937,
+    0.9937,
+    0.9937,
     0.9937,
     0.9937,
     0.9937,
@@ -1601,8 +2058,6 @@
     "fit": 0.934
    },
    "series": [
-    0.9971,
-    0.9971,
     0.9992,
     0.9992,
     0.9992,
@@ -1619,10 +2074,12 @@
     0.9992,
     0.9992,
     0.9992,
-    0.9992,
-    0.9992,
-    0.9992,
-    0.9992,
+    0.9993,
+    0.9993,
+    0.9993,
+    0.9993,
+    0.9993,
+    0.9993,
     0.9993,
     0.9993,
     0.9993,
@@ -1965,12 +2422,12 @@
     1.0,
     1.0,
     1.0,
-    1.0,
-    1.0,
-    1.0,
-    1.0,
-    1.0,
-    1.0,
+    0.9994,
+    0.9994,
+    0.9994,
+    0.9994,
+    0.9994,
+    0.9994,
     0.9994,
     0.9994,
     0.9994,
@@ -2018,6 +2475,6 @@
    }
   ]
  },
- "asOf": "Wed 16 Sep, 16:51 · tester cycle 2026-09-16",
- "tick": "render_pages · 16:51:01 · ledgers → L · 59 sections live · one file, re-read each tick"
+ "asOf": "Wed 16 Sep, 18:16 · tester cycle 2026-09-03",
+ "tick": "render_pages · 18:16:48 · ledgers → L · 59 sections live · one file, re-read each tick"
 }
