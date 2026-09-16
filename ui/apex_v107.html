@@ -1385,21 +1385,37 @@ function indTog(ev){ev&&ev.stopPropagation();const w=document.getElementById('in
  +it('slow','50-bar average','context only — the rule never reads it',INDIC.slow)
  +`<div class="ir off"><span>Volume<small>needs gap B2 — volume is discarded at the cache · fix is free ›</small></span></div>`;
  w.classList.add('show');}
+/* CR-025 (signed 2026-09-15): seeded test-mode PRNG (mulberry32, zero-dep)
+   + freeze — under ?seed=N the two synthetic-tape entropy sites (mkSeries,
+   tickMkt) draw from a seeded stream reseeded per series key, and the live
+   timers do NOT start (freeze), so every render of the same logical state
+   is byte-identical (MC seed 20260915: seed+freeze 100% vs seed-only 69.8%
+   — verify/research/W-pixels.md). Ordinary sessions keep true randomness. */
+function mulberry32(a){return function(){a|=0;a=(a+0x6D2B79F5)|0;
+ let t=Math.imul(a^(a>>>15),1|a);t=(t+Math.imul(t^(t>>>7),61|t))^t;
+ return((t^(t>>>14))>>>0)/4294967296;};}
+const APEX_SEED=(()=>{try{const m=/[?&]seed=(\d+)/.exec(location.search);
+ return m?parseInt(m[1],10):null;}catch(e){return null;}})();
+let RNG67=Math.random;
+function seedFor(key){if(APEX_SEED===null){RNG67=Math.random;return;}
+ let h=APEX_SEED;for(let i=0;i<key.length;i++)h=(h*31+key.charCodeAt(i))|0;
+ RNG67=mulberry32(h);}
 function mkSeries(sym,rng){const w=WLIST[sym];const n={'1H':60,'1D':96,'1W':84,'1M':90}[rng];
  const v=w.vol*({'1H':0.7,'1D':1,'1W':1.9,'1M':3.1}[rng]);
+ seedFor(sym+rng);
  const arr=[];let c=w.base*(1-v*n*0.12);
- for(let k=0;k<n;k++){const o=c;c=+(c*(1+(Math.random()-0.474)*v)).toFixed(c>1000?0:2);
+ for(let k=0;k<n;k++){const o=c;c=+(c*(1+(RNG67()-0.474)*v)).toFixed(c>1000?0:2);
   arr.push({o,c,h:Math.max(o,c)*(1+v/3),l:Math.min(o,c)*(1-v/3)});}
  return arr;}
 function ser(){const k=SYM+RNG;if(!SERIES[k])SERIES[k]=mkSeries(SYM,RNG);return SERIES[k];}
 function px(){const s=ser();return s[s.length-1].c;}
 function nav(p){navLearn(PG,p);PG=p;document.body.dataset.pg=p;closePk();
- if(p==='crew'&&!crewT)crewT=setInterval(crewTick,2600);
+ if(p==='crew'&&!crewT&&APEX_SEED===null)crewT=setInterval(crewTick,2600);
  const q=document.getElementById('q');if(q)q.placeholder=p==='feed'?'Ask, steer, or reply — signed when you send':'Ask or find anything…';
  render();
- if(p==='trade'&&!inTick)inTick=setInterval(tickMkt,1400);}
+ if(p==='trade'&&!inTick&&APEX_SEED===null)inTick=setInterval(tickMkt,1400);}
 function tickMkt(){if(PG!=='trade')return;const s=ser();const o=s[s.length-1].c;const w=WLIST[SYM];
- const c=+(o*(1+(Math.random()-0.478)*w.vol)).toFixed(o>1000?0:2);
+ const c=+(o*(1+(RNG67()-0.478)*w.vol)).toFixed(o>1000?0:2);
  s.push({o,c,h:Math.max(o,c)*(1+w.vol/3),l:Math.min(o,c)*(1-w.vol/3)});if(s.length>110){s.shift();if(ZA!==null){ZA=Math.max(0,ZA-1);ZB=Math.max(8,ZB-1);}}
  {const m=sma20();const gap=(c/m[m.length-1]-1)*100;alertsOnTick(SYM,gap,c).forEach(t=>moment(t));}
  const e=document.getElementById('lpx2');if(e){e.textContent=fmt(c);drawT();propUpd();convUpd();
@@ -2641,7 +2657,7 @@ function vSettings(){const r=L.recon;return `
  ${GH('Local-only posture (item 24)')}
  <div class="grp">${row('L feed',LSRC==='live'?LWORD()+' — /l.json from the bridge, merged each tick ('+LTICKN+' ticks this session)':'fixture — the embedded synthetic L; start bridge/serve.py to go live','' ,LSRC==='live'?'up':'wa')}${row('Binding & telemetry',r.bind,'✓','up')}${row('Key posture',r.keys,'trade-only','up')}${row('Backup / restore',r.backup,'drilled','up')}</div>
  ${GH('Reconciliation & corporate actions (item 49)')}
- <div class="grp">${row('Broker reconciliation',r.broker,'clean 34 d','up')}${row('Corporate actions',r.corp,'current','up')}
+ <div class="grp">${row('Broker reconciliation',r.broker,'clean 34 d','up')}${row('Corporate actions',r.corp,'current','up')}${row('Page vitals',vitalsLine(),'page-measured','up')}
  ${NOTE('A reconciliation break halts orders automatically — the halt would render here, on the Trade ticket, and on the kill board, before anything else moves.')}</div>
  ${GH('Reset to system defaults (item 22)')}
  <div class="grp"><div style="padding:12px 16px"><button class="btn t" onclick="const id=sign('Reset to system defaults — appetite, scope, pins, check-ins','preference');navReset();moment('Preferences reset and signed '+id+' — the notebook is untouched, as ruled')">Reset appetite · scope · pins · check-ins</button>
@@ -3018,7 +3034,7 @@ vSettings=function(){const r=L.recon;
   +`<div style="padding:0 16px 12px"><button class="btn t s" onclick="const id=sign('Check-in added: 13:00 — verdict distance only','preference');PREF.checkins.push(['13:00','verdict distance only']);render();moment('Added — receipts will time themselves to it · '+id)">Add 13:00 — verdict distance only</button></div>`)}
  ${GH('Posture — security you can read (unchanged, rendered from the ledgers)')}
  <div class="grp">${row('L feed',LSRC==='live'?LWORD()+' — /l.json from the bridge, merged each tick ('+LTICKN+' ticks this session)':'fixture — the embedded synthetic L; start bridge/serve.py to go live','' ,LSRC==='live'?'up':'wa')}${row('Binding & telemetry',r.bind,'✓','up')}${row('Key posture',r.keys,'trade-only','up')}${row('Backup / restore',r.backup,'drilled','up')}
- ${row('Broker reconciliation',r.broker,'clean 34 d','up')}${row('Corporate actions',r.corp,'current','up')}</div>
+ ${row('Broker reconciliation',r.broker,'clean 34 d','up')}${row('Corporate actions',r.corp,'current','up')}${row('Page vitals',vitalsLine(),'page-measured','up')}</div>
  ${GH('Reset to system defaults')}
  <div class="grp"><div style="padding:12px 16px"><button class="btn t" onclick="const id=sign('Reset to system defaults — appetite, scope, pins, check-ins','preference');navReset();moment('Preferences reset and signed '+id+' — the notebook is untouched, as ruled')">Reset appetite · scope · pins · check-ins</button>
  <div class="btncap">Preference records only. The notebook — receipts, rulings, trials — cannot be reset by anyone, including you.</div></div></div>
@@ -3258,6 +3274,37 @@ window.addEventListener('resize',()=>{railSync();if(PG==='chart')requestAnimatio
    each tick and is merged whole; without it, the embedded synthetic fixture stands in, and the page
    says so. Signed inputs POST to /input best-effort (Step 2 upgrades receipts to server transitions). */
 let LSRC='fixture',LHASH67='',LTICKN=0;
+/* CR-024 (signed 2026-09-15): page VITALS — the page measures its own life.
+   PAGE-MEASURED lineage, NOT emitted L (break-test: `status` is a string in
+   contract 1.9.0; and law 1 — the page measures only itself). Frame health
+   leads with rAF-delta p95 (sees sub-50ms jank that longtask misses) with a
+   longtask count as corroborator; performance.memory is REJECTED — the
+   Phase-4 soak proved it quantised (flat 10000000). Plus a black-box ring
+   buffer of the last page errors, persisted to localStorage so a crashed
+   tab still testifies. NO budget/threshold shipped (order §3.3). */
+const VIT={frames:[],longtasks:0,blackbox:[]};
+(function(){try{
+ const BB=JSON.parse(localStorage.getItem('apex_blackbox')||'[]');
+ VIT.blackbox=Array.isArray(BB)?BB.slice(-20):[];
+ function record(kind,msg){VIT.blackbox.push({t:new Date().toISOString(),kind:kind,msg:String(msg).slice(0,200)});
+  VIT.blackbox=VIT.blackbox.slice(-20);
+  try{localStorage.setItem('apex_blackbox',JSON.stringify(VIT.blackbox));}catch(e){}}
+ window.__apexRecord=record;
+ window.addEventListener('error',e=>record('error',e.message||'error'));
+ window.addEventListener('unhandledrejection',e=>record('anomaly',(e.reason&&e.reason.message)||'rejection'));
+ try{new PerformanceObserver(list=>{VIT.longtasks+=list.getEntries().length;})
+  .observe({type:'longtask',buffered:true});}catch(e){}
+ let last=performance.now();
+ function frame(now){const d=now-last;last=now;if(d<2000){VIT.frames.push(d);
+  if(VIT.frames.length>300)VIT.frames.shift();}requestAnimationFrame(frame);}
+ requestAnimationFrame(frame);
+}catch(e){}})();
+function vitalsLine(){const f=VIT.frames.slice().sort((a,b)=>a-b);
+ if(!f.length)return 'warming up — no frames sampled yet';
+ const p95=f[Math.floor(f.length*0.95)]||f[f.length-1];const worst=f[f.length-1];
+ return 'p95 frame '+p95.toFixed(1)+'ms · worst '+worst.toFixed(1)+'ms · long-tasks '
+  +VIT.longtasks+' · '+VIT.blackbox.length+' black-box entr'+(VIT.blackbox.length===1?'y':'ies')
+  +' (page-measured · no budget ruled yet)';}
 /* CR-023 (signed 2026-09-15, oracle-repair mandate): posture states derived
    from EMITTED meta only — LIVE · STALE (emit older than 2x its own declared
    cadence) · DEAD (3 poll misses) · INTEGRITY (seq regressed; the replayed
@@ -3366,7 +3413,7 @@ function obPanel(){const {T}=chWin();if(!T.length)return '';const p=T[T.length-1
   const mx=Math.max(...asks.concat(bids).map(l2=>l2.sz));
   const rw=(l2,cls)=>`<div class="obr ${cls}" role="button" tabindex="0" style="--w:${(l2.sz/mx*100).toFixed(0)}%;cursor:pointer" onclick="obLim(${l2.pr})"><span>${f(l2.pr)}</span><span>${l2.sz.toFixed(2)}</span><span>${(l2.sz*l2.pr).toFixed(0)}</span></div>`;
   const spr=asks[asks.length-1].pr-bids[0].pr;
-  body=`<div class="obh"><span>Price</span><span>Size</span><span>Total</span></div>`+asks.map(l2=>rw(l2,'a')).join('')
+  body=`<div class="obh"><span>Price</span><span>Size</span><span>Total [SIM]</span></div>`+asks.map(l2=>rw(l2,'a')).join('')
    +`<div class="obs">spread ${f(spr)} \u00b7 ${(spr/p*100).toFixed(3)}%</div>`+bids.map(l2=>rw(l2,'b')).join('');}
  else if(OBTAB==='depth'){body=`<div style="padding:8px 10px 4px"><canvas id="obdc" style="width:100%;height:150px" aria-label="cumulative depth: bids and asks around the last price"></canvas><div style="font-size:9.5px;color:var(--faint);padding-top:3px">cumulative resting size \u00b7 synthetic [SIM] until witnessed L2</div></div>`;}
  else{body=`<div class="obh"><span>Price</span><span>Size</span><span>Time</span></div>`+[...Array(12)].map((_,k)=>{const up=((k*11+CH.sym.length)%3)!==0;const l2=lv(k%5,up?-1:1);
@@ -5306,7 +5353,7 @@ let __rz=null;window.addEventListener('resize',()=>{clearTimeout(__rz);__rz=setT
 function greet(){const h=new Date().getHours();return h<12?'Good morning':h<18?'Good afternoon':'Good evening';}
 function render(){closePk();
  const m0=document.getElementById('main');if(m0){m0.classList.remove('pgin');void m0.offsetWidth;m0.classList.add('pgin');}
- const dt=document.getElementById('dtl');if(dt)dt.innerHTML=`Tuesday 3 September 2026 · <b>Paper edition</b> · N\u00BA ${rcpN} receipts on file · every figure signed`;
+ const dt=document.getElementById('dtl');if(dt){const _m=(typeof L!=='undefined'&&L.asOf)?String(L.asOf).match(/\d{4}-\d{2}-\d{2}/):null;const _d=_m?new Date(_m[0]+'T00:00:00'):null;const _ds=(_d&&!isNaN(_d))?_d.toLocaleDateString('en-GB',{weekday:'long',day:'numeric',month:'long',year:'numeric'}):'date unavailable — emit not read';dt.innerHTML=`${_ds} · <b>Paper edition</b> · Nº ${rcpN} receipts on file [SIM] · figures as emitted`;}
  const mw=document.getElementById('modew');if(mw)mw.innerHTML=modeChip();
  const bc=document.getElementById('bellct');if(bc)bc.textContent=POSTS.filter(p=>p.w!=='YOU').length;
  const HOME={owner:vOwner,engineer:vEngineer,scholar:vScholar,investor:vInvestor,family:vFamily};
