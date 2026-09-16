@@ -122,3 +122,6 @@ Status: **exists** (a ledger holds it) · **derivable** (computable from ledgers
 5. **Screen on touch (C-2.1)** — YES at the pipeline (per-decision, dated, lookahead-guarded); the
    live-order path has enforced class coverage but only one governance-clean live fill has ever
    exercised it end-to-end.
+
+
+*Dated append 2026-09-16 (full-liveness mandate): contract is now **1.10.0 · 59 keys** — `receipts` added (CR-027; source adaptive_apex/reporting/l_emitter.py <- data/receipts/chain.jsonl; status exists/live) and `strategies` rows carry a measured `series` (CR-026; t1 history). The 1.9.0 statements above are history, kept.*

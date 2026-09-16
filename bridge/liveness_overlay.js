@@ -62,9 +62,22 @@
   }
 
   // ---- macro: nav dots -------------------------------------------------
+  // Audit 2026-09-16: pages with no design-mapped L key were UNLABELED
+  // (no dot) exactly where content is most fictional. PAGEEXTRA closes
+  // that: ops reads real keys overlay-side; document/synthetic pages
+  // get a grey dot that says what they are instead of nothing.
+  const PAGEEXTRA = { ops: ["runbooks", "workorders"],
+                      const: "doc", shadow: "doc", chart: "sim" };
   function stateOf(page) {
     if (!liveKeys || !pageKeys) return null;
-    const keys = (pageKeys[page] || []).concat(pageKeys.all || []);
+    const extra = PAGEEXTRA[page];
+    if (extra === "doc") return ["stat",
+      "ruled document page - static by design, no live keys"];
+    if (extra === "sim") return ["stat",
+      "synthetic surface [SIM] - live series land with witnessed feeds"];
+    const keys = (pageKeys[page] || [])
+      .concat(Array.isArray(extra) ? extra : [])
+      .concat(pageKeys.all || []);
     if (!keys.length) return null;
     const live = keys.filter(k => liveKeys.has(k)).length;
     if (live === keys.length) return ["full", "all " + keys.length +

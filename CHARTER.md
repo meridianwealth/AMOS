@@ -54,7 +54,7 @@ exception, `verify/` only.
   CR-004 universe · CR-005 screen verdicts · CR-006 schedules (bounded authorisation) ·
   CR-007 learned (learning events) · CR-008 drift (spec↔code survey) · **CR-019 envelopes carry their
   basis (open | gated | not-viable)** · CR-015 lq answered and closed, no schema change.
-  Contract is at **1.9.0**.
+  Contract is at **1.10.0** *(2026-09-16: CR-026 series + CR-027 receipts, signed in session)*.
 - **SIGNED (Hussain, in session, 2026-09-14 — "sign what needs signing"; contract shapes
   unchanged, backend work authorised):** CR-009 money · CR-010 schedules source · CR-011 appgrid ·
   CR-012 cal · CR-013 inbox · CR-014 alloc · CR-016 orders · CR-017 fills · CR-018 learned source ·
@@ -65,7 +65,7 @@ exception, `verify/` only.
   staleness ruling (LIVE/STALE/DEAD/INTEGRITY posture from emitted meta.seq/
   emitted_at/cadence_s; CR-023 carries a reconstruction notice — the canonical chat
   text wins if it differs).
-- **CR-024 (PROPOSED), CR-025 (PROPOSED)** — page vitals (status.vitals, PerformanceObserver + black-box buffer, lineage page-measured) and the seeded test-mode PRNG that unmasks the tape/status/L2 pixels + in-surface [SIM]. Both await Hussain's signature; nothing built behind them.
+- **CR-024 SIGNED, CR-025 SIGNED** (2026-09-15) — page vitals (status.vitals, PerformanceObserver + black-box buffer, lineage page-measured) and the seeded test-mode PRNG that unmasks the tape/status/L2 pixels + in-surface [SIM]. Both await Hussain's signature; nothing built behind them.
 
 
 ## Backend obligations carried by the spec, not by any field

@@ -27,7 +27,7 @@ row."
 scripts/extract_contract.spec.md, and bridge/serve.py: 127.0.0.1:8787, serves ui/ static, GET /l.json
 from state/L.json, POST /input validates against contract/inputs.schema.json, appends
 state/inputs.jsonl, returns {id,state:'queued'}. Done when: the extractor is idempotent and its key
-census lists all 58 keys; check_contract.py --fixture is green; the bridge serves the UI and Settings →
+census lists all 59 keys (58 before 1.10.0, 2026-09-16); check_contract.py --fixture is green; the bridge serves the UI and Settings →
 Posture reads 'live' with state/L.json = the golden fixture; and node scripts/sweep.js stays green."
 
 ## Sessions 3+ (one section per task, CHARTER build order)

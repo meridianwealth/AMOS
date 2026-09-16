@@ -37,7 +37,7 @@ Paste:
 >
 > Produce three things and nothing else:
 >
-> 1. `contract/WORKSHEET.md` filled — for all 58 ledger keys, set "actual source" from
+> 1. `contract/WORKSHEET.md` filled — for all 59 ledger keys (58 before 1.10.0), set "actual source" from
 >    backend_map.yaml and set status to exists | derivable | missing | wrong-shape. Where
 >    backend_map and the design disagree on shape, the worksheet records the design's shape and the
 >    status wrong-shape; do not reconcile them here.
@@ -72,7 +72,7 @@ Paste:
 > - `scripts/extract_contract.py` — evaluate the oracle's L (base object plus the render_pages
 >   Object.assign block) in a stubbed DOM via node, emit contract/fixtures/L.golden.json and
 >   contract/l.schema.json plus contract/inputs.schema.json. Idempotent: two runs, byte-identical
->   output. Print a key census and fail loudly if it is not 58 keys.
+>   output. Print a key census and fail loudly if it is not 59 keys (58 before 1.10.0, 2026-09-16).
 > - `scripts/check_contract.py` — validate state/L.json (or a path arg) against the schema; check
 >   meta.contract_version equals the schema version (1.8.0); FAIL naming the owning chapter for any
 >   absent required key; `--fixture` validates the golden fixture; non-zero exit on any FAIL.

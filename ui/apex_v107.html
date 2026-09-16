@@ -1010,7 +1010,7 @@ table.sqt td small{display:block;font-size:10px;color:var(--faint)}
     verified). The hero now precedes the flow container; spanning is structural. */
 }
 </style></head>
-<body data-lens="owner"><div id="gridov" aria-hidden="true"></div><div id="gridpin"><div class="dot"></div></div><div id="gridchip"></div><div id="gridsel"></div><div id="gridrep"></div><div class="flatban" id="flatban"></div><div class="shrib">SHADOW · MAKE — your work files shadow receipts · the real crew never notices you</div><div class="moderib sp">THE SPRINT · counted trials · loose change slice · fast families only</div><div class="modesheet" id="modesheet"></div><div class="srco" id="srco"></div><div class="sheet" id="stratsheet"></div><script type="application/json" id="apex-spec">{"spec":"Meridian APEX wiring contract","version":"v107","contract_version":"1.9.0",
+<body data-lens="owner"><div id="gridov" aria-hidden="true"></div><div id="gridpin"><div class="dot"></div></div><div id="gridchip"></div><div id="gridsel"></div><div id="gridrep"></div><div class="flatban" id="flatban"></div><div class="shrib">SHADOW · MAKE — your work files shadow receipts · the real crew never notices you</div><div class="moderib sp">THE SPRINT · counted trials · loose change slice · fast families only</div><div class="modesheet" id="modesheet"></div><div class="srco" id="srco"></div><div class="sheet" id="stratsheet"></div><script type="application/json" id="apex-spec">{"spec":"Meridian APEX wiring contract","version":"v107","contract_version":"1.10.0",
 "purpose":"Claude Code maps the AMOS backend onto this dashboard. The UI is a pure projection of ledgers; this spec plus contract/ is the wiring contract; this file is the design oracle and sweep baseline, not the production shell.",
 "hard_gates":["UI is never authority: every consequential command server-validated; a button click alone must be refusable","Screen-on-touch: no state-changing run without Hussain's signature. A recurring plan satisfies this only as a BOUNDED standing authorisation (per-execution cap + count + expiry, re-screened at every execution, auto-paused on screen fail or envelope breach); unbounded standing authority is refused","Content is not command: ingested data can never become executable instructions","No fabricated data: unavailable data renders as a disclosed gap; demo figures carry [SIM]","Nothing scrubbed: corrections file as reversals beside originals","Red = loss/fail/kill only","FE-R4: the interface adapts from choices only - no attention, dwell or eye telemetry, ever","One truth: the UI never computes it; contract/ is read-only during implementation","Local-only: 127.0.0.1, telemetry off, no vendor calls","NO LEVERAGE (CA-001, owner-signed, supersedes the earlier spot-only gate): exposure may never exceed the capital committed - no margin, no borrowed exposure, no leveraged or inverse wrappers, ever. The instrument universe is NOT restricted to spot; any cash class may be admitted through the checklist (venue adapter + three witnesses + kill path + Sharia screen + signed CR). CLOSED by CA-002: shorting is REFUSED permanently (no borrowed exposure of any kind, in any wrapper - the sell side is exits only, by constitution); unleveraged derivatives are ADMISSIBLE per class only where the Sharia screen approves that class, at 1x exposure, through the same admission checklist","A layout that owns its width is never packed into the masonry flow (v100): wide surfaces - vault, terminal, tape, databank, registry, board, workbench - render full width. Enforced structurally by the sweep, not page by page","Weight follows importance: a page's primary subject visually presides over its landing; conveniences and suggestions never outweigh verdicts, money, or anything that needs the owner (owner ruling, v81)"],
 "command_schema":{"fields":{"id":"CMD-xxx","intent":"string","authority":"signature ref","context":"CTX packet id","risk":"none|low|material","reversibility":"full|partial|none","validity":"ISO expiry - expired commands fail closed","nonce":"idempotency key","state":"lifecycle"},"lifecycle":["requested","authorised","queued","executing","executed","verified","failed","expired"],"rule":"states are server-owned; the UI renders them, never asserts them"},
@@ -1059,7 +1059,7 @@ table.sqt td small{display:block;font-size:10px;color:var(--faint)}
 "acceptance":{"operational_truth":"displayed state = verified state; VERIFIED only from venue confirmation","latency":"input ack <=100ms; common interaction <=1s; material transition <=2s","accessibility":"contrast pairs >=4.5:1; targets >=38px; meaning never colour-only; WCAG 2.2 AA failures block ship","unauthorised_consequential_action":0,"silent_stale_state":0}}</script><aside class="rail" id="rail" aria-label="Navigation"></aside><div class="app">
 <header role="banner">
  <button class="burger" onclick="drawer(true)" aria-label="Open menu" id="burg"><i></i><i></i><i></i></button>
- <span class="logo">APEX</span><span class="vtag" onclick="vtagNote()" role="button" aria-label="build tag">v107</span><span class="vtag" role="button" aria-label="explanation depth" title="how deeply everything explains itself" onclick="klvCycle()">ⓘ ${KLVN?KLVN[KLV]:''}</span><span class="vtag" role="button" id="uiscl" aria-label="interface size" title="ctrl + scroll anywhere, or ctrl +/- · tap to reset" onclick="uiScale(100)">100%</span>
+ <span class="logo">APEX</span><span class="vtag" onclick="vtagNote()" role="button" aria-label="build tag">v107</span><span class="vtag" role="button" aria-label="explanation depth" title="how deeply everything explains itself" onclick="klvCycle()" id="klvchip">ⓘ</span><span class="vtag" role="button" id="uiscl" aria-label="interface size" title="ctrl + scroll anywhere, or ctrl +/- · tap to reset" onclick="uiScale(100)">100%</span>
  <button class="bk" onclick="nav('home')" aria-label="Back to Home">‹ Home</button><span id="modew" style="margin-left:auto"></span><span class="bellw" style="width:34px;height:34px;font-size:13px;margin-left:8px" onclick="nav('crew');BELLO=true;render()" role="button" aria-label="Updates" tabindex="0">🔔<span class="ct" id="bellct">3</span></span><button class="lensb" style="margin-left:8px" onclick="sheet(true)" aria-label="Change who is viewing"><span class="dot"></span><span id="lensn">Viewing as: Owner</span> ▾</button>
 </header>
 <div class="dateline" id="dtl"></div>
@@ -1076,6 +1076,8 @@ table.sqt td small{display:block;font-size:10px;color:var(--faint)}
 <script>
 /* ============ ONE LEDGER — every lens projects from here, nothing is copied ============ */
 const L={
+ receipts:{count:0,posture:'EMPTY',recent:[]},
+ strategies:[{id:'FIX-1',n:'fixture strategy (schema seed)',fam:'seed',tf:'1d',sym:'SEED',st:'T1 paper',w:'paper book',rec:'fixture seed',stations:[['intake','passed']],exam:null,verdicts:[],metrics:{net:'+0.0%',cagr:'0.00%',pf:'0.00',retdd:'0.00',maxdd:'0.0%',trades:0,win:'0.0%',stab:'0.000',cc:'0.000 vs underlying',fit:0},series:[1.0,1.0]}],
  asOf:'Tue 3 Sep, 09:52',
  money:{total:13420,goal:100000,month:980,pace:18},
  status:'on-track',
@@ -1091,7 +1093,7 @@ const L={
   {t:'Cost model: one family re-prices Friday',tags:['eng','inv'],when:'Mon'},
   {t:'First test verdicts mature Sep 16',tags:['inv','own'],when:'dated'}],
  compliance:{held:3,pending:2,purification:'none due',dossiers:'7 of 10'},
- perf:{ret:'+9.8%',bench:'+2.1%',worst:'−4.2%',ceiling:'−8%'},
+ perf:{ret:'+9.8%',bench:'+2.1%',worst:'−4.2%',ceiling:'−8%',dd_now:'fixture — not a measurement'},
  gaps:['Crowding unmeasured — sizing stays capped','6 of 11 strategy types untried','Live execution untested until pilot'],
  parts:[['Paper trader','≤15 min','09:52','live'],['Price feed','≤60 s','09:52','live'],['Sharia screen','on touch','09:51','live'],['Sprint engine','≤5 min','09:50','live'],['Receipts pipeline','≤15 s','09:52','live'],['Health tester','nightly 03:30','03:04','live'],['Watchdog itself','drilled nightly','03:04','live']]};
 /* ============ v67 §5.1 — L IS A GENERATED PROJECTION ============
@@ -1248,7 +1250,7 @@ function sign(what,purpose){rcpN++;const id='inp-0'+rcpN;
  RCP.unshift({id,what,st:0,t:'now',rev:what.startsWith('Reversal'),
   requester:PREF.user,purpose:purpose||what,object:objOf(what),ts:new Date().toISOString()});
  const r=RCP[0];
- setTimeout(()=>{r.st=1;tick(id,1);rstUpd(id,1);},2500);setTimeout(()=>{r.st=2;tick(id,2);rstUpd(id,2);},6000);return id;}
+ /* st transitions come from the BRIDGE now — never faked (full-liveness mandate 2026-09-16) */ return id;}
 function rstUpd(id,st){document.querySelectorAll(`[data-rst="${id}"]`).forEach(e=>e.textContent=['queued','applied','verified'][st]);}
 function tick(id,st){document.querySelectorAll(`[data-tk="${id}"]`).forEach(e=>{e.textContent='✓✓';e.classList.toggle('ok',st===2);});}
 function moment(txt){const m=document.getElementById('mom');m.textContent=txt;m.style.display='block';setTimeout(()=>m.style.display='none',2600);}
@@ -1966,16 +1968,8 @@ const CREWLIVE={
   log:[['03:04','Full run complete — 2 amber, 0 red'],['02:10','Twitchy test quarantined'],['01:00','Planted failure drill: caught'],['00:30','Nightly sequence began — 142 checks queued']],
   next:[['tonight','Nightly run 03:30'],['this week','Quarantined test replaced']]}};
 let crewT=null,CTI={};
-function crewTick(){if(PG!=='crew')return;
- for(const k in CREWLIVE){CTI[k]=((CTI[k]||0)+1)%CREWLIVE[k].verbs.length;
-  const e=document.getElementById('act-'+k);if(e)e.textContent=CREWLIVE[k].verbs[CTI[k]];
-  const b=document.getElementById('bt-'+k);if(b)b.innerHTML='<span class="b"></span>beat '+(3+Math.floor(Math.random()*38))+' s';}
- if(Math.random()<0.25){const ks=Object.keys(CREWLIVE);const k=ks[Math.floor(Math.random()*ks.length)];
-  const lg=document.getElementById('log-'+k);
-  if(lg){const v=CREWLIVE[k].verbs[CTI[k]].replace(/…$/,'');
-   lg.insertAdjacentHTML('afterbegin',`<div class="new"><b>now</b><span>${v} — done</span></div>`);
-   }}
- drawCrewSparks();}
+function crewTick(){if(PG!=='crew')return;  const feed=adCrewFeed();  let fi=0;  for(const k2 in CREWLIVE){CTI[k2]=((CTI[k2]||0)+1);   const e=document.getElementById('act-'+k2);if(e)e.textContent=feed[(CTI[k2]+fi++)%feed.length];   const b=document.getElementById('bt-'+k2);if(b)b.innerHTML='<span class="b"></span>'+(L.heartbeats?('pulses '+L.heartbeats.total+' · missed '+L.heartbeats.missed):'no heartbeat store');}}
+/* crewTick rebound 2026-09-16: the feed is adCrewFeed() — today's real checker words and watcher incident; the random 'beat N s' is dead (it measured nothing). */
 function drawCrewSparks(){document.querySelectorAll('.csp').forEach(cv=>{const k=cv.dataset.m;
  if(!cv._d)cv._d=Array.from({length:30},(_,i)=>50+Math.sin(i/3+k.charCodeAt(0))*18+Math.random()*10);
  cv._d.push(cv._d[cv._d.length-1]+(Math.random()-0.48)*8);cv._d.shift();
@@ -2102,7 +2096,7 @@ const PARTREP={
  'Cost model':['0.096% measured','0.10% budgeted','1 family at 1.3×'],
  'Promotion judge':['0 promoted','evidence first','verdicts Sep 16'],
  'Slot allocator':['1 slot reserved','M12-3 pending','caps enforced']};
-function partCard(p){const r=PARTREP[p]||['live','on schedule','receipted'];
+function partCard(p){const r=APARTS[p]||PARTREP[p]||['not measured','no per-part row in L.parts for this name','honest gate — never assumed healthy'];
  return `<details class="grow"><summary><div style="display:flex;justify-content:space-between;padding:8px 0;border-bottom:1px solid var(--line);font-size:13px;cursor:pointer;min-height:40px;align-items:center"><span>${p}</span><span style="color:var(--up);font-size:12px">live <span style="color:var(--faint)">›</span></span></div></summary>
  <div style="padding:2px 0 10px"><div class="partc">${r.map(x=>{const sp=x.indexOf(' ');return `<span><b>${x.slice(0,sp)}</b>${x.slice(sp)}</span>`;}).join('')}</div>
  <div style="display:flex;gap:8px;align-items:center;flex-wrap:wrap"><button class="btn t s" onclick="event.stopPropagation();moment('Check ran in the sandbox — pass · nothing real was touched · receipted')">Run a check now</button><button class="btn t s" onclick="event.stopPropagation();moment('Read-only — look at everything, change nothing')">Look inside</button></div>
@@ -2245,7 +2239,7 @@ function dialDet(){const a=APPS[APP];
  <div class="dl2" style="color:var(--ink);margin-top:10px">${a.why}</div>
  <div class="dl2" style="color:var(--faint)">Caps are earned by the exam — appetite chooses how much of the earned cap to use. No level can exceed what the evidence justified.</div>`;}
 let VIEWPREF={};try{VIEWPREF=JSON.parse(localStorage.getItem('apexviews')||'{}')}catch(_){}
-function vset(key,kind){VIEWPREF[key]=VIEWPREF[key]||{};VIEWPREF[key][kind]=(VIEWPREF[key][kind]||0)+1;
+function vset(key,kind){VIEWPREF[key]=VIEWPREF[key]||{};const _mx=Math.max(0,...Object.values(VIEWPREF[key]));VIEWPREF[key][kind]=_mx+1; /* one tap takes the lead — a toggle that must out-vote its incumbent reads as dead (audit 2026-09-16) */
  try{localStorage.setItem('apexviews',JSON.stringify(VIEWPREF))}catch(_){}render();}
 function vget(key,def){const p=VIEWPREF[key];if(!p)return def;
  return Object.keys(p).sort((a,b)=>p[b]-p[a])[0]||def;}
@@ -2310,7 +2304,7 @@ function gOwner2(){
  </div>
  <div class="gh">The kill board — distance to every stop-out</div>
  <div class="grp">
- ${row('Machine book','paper · drawdown limit 8% · currently −1.2%','6.8% room','up')}
+ ${row('Machine book','paper · no ruled limit (T2 budget gate is the bound) · '+((L.perf&&L.perf.dd_now)||'drawdown not measured — perf store absent'),(L.perf&&L.perf.dd_now)?'measured':'gated',(L.perf&&L.perf.dd_now)?'up':'wa')}
  ${row('Sprint slice','£150 · stop-out £120','£23 room','wa')}
  ${row('Live pot','£0 behind the scholar\u2019s gate — nothing to stop','gated')}
  <div style="padding:10px 16px;font-size:11.5px;color:var(--faint)">All flat — the kill switch — waits under the mode chip on every page. One tap, no confirmation, signed.</div>
@@ -2943,7 +2937,7 @@ const MOD={
  rules:{ch:'05',t:'Records',what:'The truth layer: the constitution, every receipt, the trial registry that prices every attempt, and the effect reports that come back to tell you what your signature did. The notebook search opens anything any card cites. Nothing is ever scrubbed.',now:()=>rcpN+' receipts · '+L.trials.eff+' effective trials'},
  crew:{ch:'06',t:'Health & the crew',what:'Who watches whom: the four loops at work, the watchdog above them, the seven checkers grading every part, the verdict ledger where the machine’s own predictions are scored, and the authority each test suite has earned. Work orders and runbooks — the maintenance bench — sit one tap deeper.',now:()=>L.parts.length+' heartbeats · '+(L.heartbeats.missed?L.heartbeats.missed+' missed':'all live')},
  data:{ch:'07',t:'Data',what:'What the machine can see, what it is blind to, and the price of curing each blindness — ranked free, yours, paid, last. Parked strategies name their shortfall and their remedy here, because a data gap and an edge gap are often the same gap.',now:()=>{const d=L.dataNeeds.status;return d.filter(x=>/absent|blocked/.test(x[1])).length+' dark of '+d.length}},
- sharia:{ch:'08',t:'Compliance',what:'The mechanism, not the promise: five steps ending in purification, four shelves, an override that is asymmetric by design — stricter any time, passing only with a reference, activity-fails never — and the per-contract conveyor for futures. The scholar’s chapter.',now:()=>L.sharia.shelves[2][1]+' dossiers pending'},
+ sharia:{ch:'08',t:'Compliance',what:'The mechanism, not the promise: five steps ending in purification, four shelves, an override that is asymmetric by design — stricter any time, passing only with a reference, activity-fails never — and the per-contract conveyor for futures. The scholar’s chapter.',now:()=>((L.compliance&&L.compliance.pending!=null)?L.compliance.pending:'?')+' dossiers pending (derived — G-10)'},
  work:{ch:'06a',t:'Maintenance',what:'The workbench behind Health: every checker finding as an addressable order with its evidence, locator, safe-change envelope and do-nots — plus the runbooks that turn a symptom into a one-tap fix.',now:()=>L.wip.open+' of '+L.wip.cap+' open'},
  analytics:{ch:'03a',t:'Throughput',what:'The loops counted: coverage, pass-rates, the tier budget, the latency ledger that names this phase’s binding constraint, and the agent’s recommendations — accepting one files a signed input.',now:()=>L.latency.wip},
  edge:{ch:'04a',t:'The Edge scorecard',what:'The finder graded both ways: what it flagged that worked, and what passed the exam but was never flagged — with the reason named. The letters nobody prints.',now:()=>L.edge.missed.length+' missed, on record'},
@@ -3327,15 +3321,55 @@ async function pullL(){try{
  const _cad=(typeof _m.cadence_s==='number')?_m.cadence_s:3600;
  LSTATE=(_age!==null&&_age>2*_cad)?'stale':'live';
  const h=JSON.stringify(Object.keys(j).sort().map(k=>k==='tick'?'':j[k]));
- Object.assign(L,j);
+ Object.assign(L,j);  adApply();
  if(h!==LHASH67){LHASH67=h;if(!uiBusy71())render();}
 }catch(e){LMISS++;if(LMISS>=3&&LSTATE!=='fixture'&&LSTATE!=='dead'){LSTATE='dead';if(!uiBusy71())render();}
  else if(LSRC!=='fixture'&&LSTATE==='fixture'){LSRC='fixture';if(!uiBusy71())render();}}}
-setInterval(pullL,2000);pullL();
+
+/*==LIVE-ADAPTER==*/
+/* One module, pure L->legacy projections, applied after every merge and
+   once at boot. MC-tested OUTSIDE the browser: verify/research/
+   mc_adapter.js extracts THIS block by its markers and runs the same
+   bytes in Node (R-LIVENESS alternative A4 — one source, no copies).
+   Laws: no DOM, no render, no clock, no randomness; an absent L key
+   yields the honest gate, never a fixture; every output scalar traces
+   to an input scalar or a declared AD_ constant (the MC trace property
+   enforces this). */
+const AD_GATE='store absent — honest gate';
+let APARTS={};
+function adStrategies(){const s=(typeof L!=='undefined'&&Array.isArray(L.strategies))?L.strategies:null;if(!s)return[];
+ return s.map(t=>({id:t.id,n:t.n,fam:t.fam,tf:t.tf,sym:t.sym,st:t.st,w:t.w,rec:t.rec,
+  stations:Array.isArray(t.stations)?t.stations:[],exam:t.exam||null,trust:t.trust||null,
+  stress:t.stress||null,verdicts:Array.isArray(t.verdicts)?t.verdicts:[],
+  metrics:t.metrics||{},series:Array.isArray(t.series)?t.series:[]}));}
+function adRegistry(){const c=(typeof L!=='undefined')&&L.components;if(!c||!Array.isArray(c.sample))return null;
+ return c.sample.map(r=>[String(r[0]||''),String(r[2]||''),'—',String(r[1]||'not graded'),0]);}
+function adPending(){const out=[];
+ ((typeof L!=='undefined'&&Array.isArray(L.tasks))?L.tasks:[]).forEach(t=>{if(t)out.push({id:String(t.id||t.cr||'CR'),tt:String(t.t||t.tt||t.title||t.do||''),wy:String(t.s1||t.why||''),del:'',add:'',st:0,src:'tasks'});});
+ ((typeof L!=='undefined'&&Array.isArray(L.inbox))?L.inbox:[]).forEach(x=>{if(x)out.push({id:'INBOX',tt:String(x.t||''),wy:String(x.s1||''),del:'',add:'',st:x.st==='unread'?0:1,src:'inbox'});});
+ return out;}
+function adCrewFeed(){const f=[];
+ ((typeof L!=='undefined'&&Array.isArray(L.checkers))?L.checkers:[]).forEach(c=>{if(Array.isArray(c))f.push(c[0]+': '+c[1]);});
+ if(typeof L!=='undefined'&&L.heartbeats&&L.heartbeats.lastIncident)f.push('watcher · '+L.heartbeats.lastIncident);
+ return f.length?f:[AD_GATE];}
+function adOpsHistory(){const out=[];
+ ((typeof L!=='undefined'&&Array.isArray(L.runbooks))?L.runbooks:[]).slice(0,3).forEach(r=>{if(r)out.push({id:'runbook',c:String(r.sym||''),o:'documented',d:String(r.cause||'').slice(0,70),sim:false});});
+ ((typeof L!=='undefined'&&Array.isArray(L.workorders))?L.workorders:[]).slice(0,3).forEach(w=>{if(w)out.push({id:String(w.id||'WO'),c:String(w.c||''),o:String(w.st||'OPEN'),d:String(w.sym||'').slice(0,70),sim:false});});
+ return out;}
+function adParts(){const m={};((typeof L!=='undefined'&&Array.isArray(L.parts))?L.parts:[]).forEach(p2=>{if(Array.isArray(p2))m[p2[0]]=[String(p2[3]||'?'),String(p2[1]||'')+' · last '+String(p2[2]||'?'),'measured (L.parts)'];});return m;}
+function adApply(){
+ try{const rows=adStrategies();STR73.length=0;rows.forEach(r=>STR73.push(r));}catch(e){}
+ try{const reg=adRegistry();if(reg&&typeof L!=='undefined'&&L.components){L.components.registry=reg;}}catch(e){}
+ try{const pd=adPending();PENDR.length=0;pd.forEach(r=>PENDR.push(r));}catch(e){}
+ try{if(typeof L!=='undefined'&&L.receipts&&typeof L.receipts.count==='number')rcpN=L.receipts.count;}catch(e){}
+ try{const h=adOpsHistory();if(h.length){RUNS.length=0;h.forEach(r=>RUNS.push(r));}}catch(e){}
+ try{APARTS=adParts();}catch(e){}
+}
+/*==/LIVE-ADAPTER==*/
+
+adApply(); setInterval(pullL,2000);pullL();
 /* signed inputs travel: append-only ledger over POST /input, fire-and-forget while offline-safe */
-sign=(f=>function(what,purpose){const id=f(what,purpose);const r=RCP[0];
- try{fetch('/input',{method:'POST',headers:{'Content-Type':'application/json'},body:JSON.stringify(r)}).catch(()=>{});}catch(e){}
- return id;})(sign);
+sign=(f=>function(what,purpose){const id=f(what,purpose);const r=RCP[0];try{fetch('/input',{method:'POST',headers:{'Content-Type':'application/json'},body:JSON.stringify(r)}).then(async res=>{if(res&&res.ok){r.st=1;tick(id,1);rstUpd(id,1);}else{r.st=-1;document.querySelectorAll(`[data-rst="${id}"]`).forEach(e=>e.textContent='REFUSED by ledger');}}).catch(()=>{document.querySelectorAll(`[data-rst="${id}"]`).forEach(e=>e.textContent='offline — not queued');});}catch(e){}return id;})(sign); /* queued = the bridge said so; 'verified' is never claimed client-side */
 /* the posture card tells the truth about the feed */
 
 /* ════════════════════════ v72 — THE v106 FOLD ════════════════════════
@@ -3419,6 +3453,7 @@ function obPanel(){const {T}=chWin();if(!T.length)return '';const p=T[T.length-1
  else{body=`<div class="obh"><span>Price</span><span>Size</span><span>Time</span></div>`+[...Array(12)].map((_,k)=>{const up=((k*11+CH.sym.length)%3)!==0;const l2=lv(k%5,up?-1:1);
    return `<div class="obr ${up?'b':'a'}"><span>${up?'\u25b2':'\u25bc'} ${f(l2.pr)}</span><span>${l2.sz.toFixed(2)}</span><span>12:${String(14-k).padStart(2,'0')}:${String((k*17)%60).padStart(2,'0')}</span></div>`;}).join('');}
  return `<div class="grp"><div style="display:flex;gap:8px;align-items:center;padding:10px 16px 2px">
+  <span class="simt" title="synthetic demo (MX-03) — live L2 lands with witnessed feeds (CR-025 applied 2026-09-16)">[SIM]</span>
   <button class="btn t s" style="${OBTAB==='book'?'border-color:var(--accent-hi);color:var(--accent-hi)':''}" onclick="obTab('book')">Book</button>
   <button class="btn t s" style="${OBTAB==='trades'?'border-color:var(--accent-hi);color:var(--accent-hi)':''}" onclick="obTab('trades')">Trades</button>
   <button class="btn t s" style="${OBTAB==='depth'?'border-color:var(--accent-hi);color:var(--accent-hi)':''}" onclick="obTab('depth')">Depth</button>
@@ -3446,6 +3481,7 @@ function opSet(id,st){OPST[id]=st;document.querySelectorAll(`[data-opst="${id}"]
 function opChip(id){const st=OPST[id];return `<span data-opst="${id}" style="font-size:9.5px;font-weight:750;letter-spacing:.8px;color:${st>=6?'var(--up)':st>=2?'var(--watch)':'var(--faint)'};border:1px solid var(--line-strong);border-radius:4px;padding:1px 6px;margin-left:8px">${st===0?'IDLE':OPSTL[st].toUpperCase()}</span>`;}
 function opHist(){return RUNS.slice(0,5).map(r=>row(r.id+' \u00b7 '+r.c,r.o+' \u00b7 '+r.d+(r.sim?' \u00b7 [SIM]':''),r.o.startsWith('FAILED')?'\u2717':'\u2713',r.o.startsWith('FAILED')?'dn':'up')).join('');}
 function opRun(id){const c=CMDS.find(x=>x.id===id);if(!c)return;const st=OPST[id];
+ if(st>=1){moment('MX-04 executor unbuilt (Builder Track): the envelope can be staged and signed for the record, but nothing EXECUTES it — this stops here honestly.');opSet(id,0);return;}
  if(st===0){opSet(id,1);moment('Staged \u2014 the envelope is built: '+c.topic+' \u00b7 risk '+c.risk+' \u00b7 validity 24h \u00b7 nonce fresh. Nothing runs without your signature.');return;}
  if(st===1){sign('Command '+id+' \u2014 '+c.t+' \u2014 authorised','command');
   opSet(id,2);setTimeout(()=>opSet(id,3),700);setTimeout(()=>opSet(id,4),1600);setTimeout(()=>opSet(id,5),4200);
@@ -3543,9 +3579,7 @@ const CATALOG50=[
  ['Recurrence charter','watches finding-classes; escalates repeats to process fixes','Health','fine',0],
  ['Calibration coach','scores your practice rounds and finds your weakest skill','Health','fine',1],
  ['Adaptive nav','orders the menu from your choices — a preference, forgettable','Health','fine',1]];
-L.components.registry=CATALOG50;L.components.total=CATALOG50.length;
-L.components.watch=CATALOG50.filter(c=>c[3]==='watch').length;
-L.components.notGraded=CATALOG50.filter(c=>c[3]==='not graded').length;
+/* CATALOG50 overwrite DELETED 2026-09-16: live L.components (65 real parts) stands; the LIVE-ADAPTER projects registry rows from its sample. */
 /* ---- the strategy roster: objects with lives ---- */
 const STR73=[
  {id:'M12-3',n:'M12-3 · fast trend',fam:'Trend',tf:'1h',sym:'SOL-USD',st:'allocated',w:'slot 1 · live paper',
@@ -3588,7 +3622,7 @@ const STR73=[
  {id:'K-2',n:'K-2 · mean-revert',fam:'Mean-revert',tf:'1h',sym:'SOL-USD',st:'retired',w:'three clean kills',
   rec:'rcp-77aa08',stations:[['All stations','filled']],exam:{g:[1,1,1,0,0],dsr:'0.02',n:'24 eff',pbo:'48%',kc:'stopped at 3',f28:[]},
   death:'Cause of death: three clean kills on unseen data, retirement accepted from the agent’s recommendation — signed inp-0451.',verdicts:[]}];
-L.strategies=STR73;
+/* L.strategies=STR73 DELETED 2026-09-16 (full-liveness mandate): the live emit owns the key; STR73 is rebuilt FROM it by the LIVE-ADAPTER each tick. */
 const STAGES=['spawned','at station','under exam','passed','pilot-ready','allocated','retired'];
 /* ---- shared dossier vessel ---- */
 function dossOpen(h){const el=document.getElementById('stratsheet');el.innerHTML=h;el.classList.add('show');}
@@ -3644,14 +3678,15 @@ function dossS(si){const t=STR73[si];const gates=['DATA','COSTS','EDGE','ROBUST'
  dossOpen(`<div class="dsx"><b>${t.n} ${simb()}</b><button class="btn t s" onclick="dossClose()" aria-label="close">\u2715</button></div><div class="dsb">
  <div style="font-size:12px;color:var(--mut);padding-top:8px">${t.fam} family \u00b7 ${t.tf} bars \u00b7 ${t.sym!=='\u2014'?t.sym:'multi/none'} \u00b7 <b style="color:var(--ink)">${t.st}</b> — ${t.w}</div>
  ${drow('Recipe',t.rec+' — improvement is a new spawn, never an edit')}
+  ${t.series&&t.series.length>1?drow('Equity path (measured)','n='+t.series.length+' marks · '+t.series[0]+' \u2192 '+t.series[t.series.length-1]+' ('+((t.series[t.series.length-1]/t.series[0]-1)*100).toFixed(2)+'% over the emitted window)'):drow('Equity path','fewer than 2 marks in the emitted window — series grows with the paper book (CR-026)')}
  ${dhd('PROVENANCE — THE STATIONS')}
  ${t.stations.map(x=>drow(x[0],x[1],x[1].includes('SPEC SILENT')?'dn':x[1]==='waiting'?'watch':null)).join('')}
  ${t.exam?dhd('THE EXAM'+(LSRC!=='live'?' <span class="simt">SIM</span>':''))+
   `<div style="display:flex;gap:6px;justify-content:space-between;padding:6px 0 8px">${t.exam.g.map((g,i)=>`<span class="gate"><b style="color:${g?'var(--up)':'var(--dn)'}">${g?'\u2713':'\u2717'}</b><small>${gates[i]}</small></span>`).join('')}</div>`
   +drow('Deflated Sharpe'+iq('dsr'),t.exam.dsr)+drow('Effective N',t.exam.n)+drow('PBO'+iq('pbo'),t.exam.pbo)+drow('Knowledge doors',t.exam.kc,t.exam.kc.includes('\u2717')?'dn':null)
-  +(t.exam.f28.length?`<div style="display:flex;gap:6px;flex-wrap:wrap;padding:6px 0">${t.exam.f28.map(f=>`<span class="fchip">${f}</span>`).join('')}</div><div style="font-size:10.5px;color:var(--faint)">F28 — where it breaks, measured before it was trusted${iq('f28')}</div>`:''):''}
- ${t.trust?dhd('THE TRUST REPORT — AFTER THE PASS')+drow('Consistency',t.trust.cons)+drow('Drawdown',t.trust.dd)+drow('Stagnation',t.trust.stag,t.trust.stag.includes('watch')?'watch':null)+drow('Wiggle',t.trust.wig)+`<div style="font-size:10.5px;color:var(--faint);padding-top:2px">The judge\u2019s own gate outputs, read from its ledger — no second scoring exists (R-002). Passing was the easy part.</div>`:''}
- ${t.stress?dhd('STRESS — PER ADVERSARIAL CLASS')+t.stress.map(x=>drow(x.split(' ')[0],x,x.includes('AMBER')?'watch':'up')).join('')+`<div style="font-size:10.5px;color:var(--faint)">Stress caps size; it never kills. Only the exam and the verdicts may kill.</div>`:''}
+  +(t.exam.f28.length?`<div style="display:flex;gap:6px;flex-wrap:wrap;padding:6px 0">${t.exam.f28.map(f=>`<span class="fchip">${f}</span>`).join('')}</div><div style="font-size:10.5px;color:var(--faint)">F28 — where it breaks, measured before it was trusted${iq('f28')}</div>`:''):dhd('THE EXAM')+drow('Exam record','store absent — G-01 remainder (honest gate)')}
+ ${t.trust?dhd('THE TRUST REPORT — AFTER THE PASS')+drow('Consistency',t.trust.cons)+drow('Drawdown',t.trust.dd)+drow('Stagnation',t.trust.stag,t.trust.stag.includes('watch')?'watch':null)+drow('Wiggle',t.trust.wig)+`<div style="font-size:10.5px;color:var(--faint);padding-top:2px">The judge\u2019s own gate outputs, read from its ledger — no second scoring exists (R-002). Passing was the easy part.</div>`:dhd('THE TRUST REPORT')+drow('Trust report','store absent — matures with verdicts (honest gate)')}
+ ${t.stress?dhd('STRESS — PER ADVERSARIAL CLASS')+t.stress.map(x=>drow(x.split(' ')[0],x,x.includes('AMBER')?'watch':'up')).join('')+`<div style="font-size:10.5px;color:var(--faint)">Stress caps size; it never kills. Only the exam and the verdicts may kill.</div>`:dhd('STRESS')+drow('Adversarial stress','no per-strategy runs yet — estate drills land in the stress panel (G-09)')}
  ${t.alloc?dhd('ALLOCATION')+drow('The table\u2019s row',t.alloc):''}
  ${t.verdicts&&t.verdicts.length?dhd('MATURED VERDICTS')+t.verdicts.map(v=>drow(v[0],v[1],v[1].startsWith('VIND')?'up':'dn')).join(''):''}
  ${t.death?dhd('CAUSE OF DEATH — ON THE STONE')+`<div style="font-size:12.5px;color:var(--mut);line-height:1.5">${t.death}</div>`:''}
@@ -3664,7 +3699,7 @@ vStrat=function(){const cnt=st=>STR73.filter(t=>t.st===st).length;
  return `${modHead('strat')}
  ${GH('The funnel — every strategy is somewhere on this road '+lchip('exambar'))}
  <div class="grp"><div style="display:flex;gap:7px;flex-wrap:wrap;padding:12px 16px 10px">
-  ${STAGES.map(st=>`<span style="font-size:11px;font-weight:650;padding:5px 10px;border-radius:13px;border:1px solid var(--line-strong);color:${st==='retired'?'var(--faint)':st==='allocated'?'var(--up)':'var(--mut)'}">${st} \u00b7 ${cnt(st)}</span>`).join('')}</div>
+  ${[...new Set(STR73.map(t=>t.st))].map(st=>`<span style="font-size:11px;font-weight:650;padding:5px 10px;border-radius:13px;border:1px solid var(--line-strong);color:${st==='retired'?'var(--faint)':st==='allocated'?'var(--up)':'var(--mut)'}">${st} \u00b7 ${cnt(st)}</span>`).join('')}</div>
  ${NOTE('Spawn \u2192 stations \u2192 exam \u2192 trust \u2192 slot. Nothing skips a stage; retirement is a stage, not an erasure.')}</div>
  ${GH('The roster — tap any strategy for its dossier')}
  <div class="grp"><div style="display:flex;gap:8px;flex-wrap:wrap;padding:10px 16px 2px">${['All','Live path','Exam road','Retired'].map(fc).join('')}</div>
@@ -3747,7 +3782,7 @@ vStrat=function(){const cnt=st=>STR73.filter(t=>t.st===st).length;
  return `${modHead('strat')}
  ${GH('The build queue — every strategy is somewhere on this road '+lchip('exambar'))}
  <div class="grp"><div style="display:flex;gap:7px;flex-wrap:wrap;padding:12px 16px 10px">
-  ${STAGES.map(st=>`<span style="font-size:11px;font-weight:650;padding:5px 10px;border-radius:13px;border:1px solid var(--line-strong);color:${st==='retired'?'var(--faint)':st==='allocated'?'var(--up)':'var(--mut)'}">${st} \u00b7 ${cnt(st)}</span>`).join('')}</div></div>
+  ${[...new Set(STR73.map(t=>t.st))].map(st=>`<span style="font-size:11px;font-weight:650;padding:5px 10px;border-radius:13px;border:1px solid var(--line-strong);color:${st==='retired'?'var(--faint)':st==='allocated'?'var(--up)':'var(--mut)'}">${st} \u00b7 ${cnt(st)}</span>`).join('')}</div></div>
  ${GH('The databank — sortable, viewed, ranked by fitness \u00b7 tap a row for the detailed results')}
  <div class="grp"><div style="display:flex;gap:8px;flex-wrap:wrap;padding:10px 16px 2px">
   ${Object.keys(SQVIEWS).map(vc).join('')}<span style="flex:1"></span>${['All','Live path','Exam road','Retired'].map(fc).join('')}
@@ -3799,7 +3834,7 @@ function statBand(){const g=L.goal||{};return `<div class="stband">
  <div class="stile"><small>Status</small><b style="color:var(--up)">${L.status.replace('-',' ')}</b><span>${L.heartbeats.total-L.heartbeats.missed} of ${L.heartbeats.total} heartbeats</span></div>
  <div class="stile"><small>Next verdicts</small><b>Sep 16</b><span>41 maturing \u00b7 channel scoring begins</span></div>
  <div class="stile"><small>Work orders</small><b>${L.wip.open} of ${L.wip.cap}</b><span>WIP cap holding</span></div>
- <div class="stile"><small>Receipts</small><b>${rcpN}</b><span>append-only \u00b7 ${LSRC==='live'?'live':'[SIM]'}</span></div>
+ <div class="stile"><small>Receipts</small><b>${rcpN}</b><span>${(L.receipts)?('chained \u00b7 '+L.receipts.posture+(L.receipts.recent&&L.receipts.recent[0]&&L.receipts.recent[0].signed===false?' \u00b7 unsigned (MX-07 A)':'')):'append-only \u00b7 [SIM]'}</span></div>
 </div>`;}
 function heroize(pre){const gi=pre.indexOf('<div class="gcard');
  if(gi<0)return pre+statBand();
@@ -4452,9 +4487,9 @@ function vScreener(){const rows=scrRows();const all=uniStats().filter(x=>SCLS===
    even where a metric is never mentioned on screen — silence about an alternative is not an argument. */
 let KLV=+(LS72('apexklv')||1);           /* 0 plain · 1 practical · 2 technical · 3 everything */
 const KLVN=['Plain','Practical','Technical','Everything'];
-function klvSet(n){KLV=Math.max(0,Math.min(3,n));LSet72('apexklv',KLV);
+function klvSet(n){KLV=Math.max(0,Math.min(3,n));LSet72('apexklv',KLV);klvChip();
  if(IQOPEN)iqOpen(IQOPEN,null,1);render();}
-function klvCycle(){klvSet((KLV+1)%4);}
+function klvCycle(){klvSet((KLV+1)%4);} function klvChip(){const c=document.getElementById('klvchip');if(c)c.textContent='ⓘ '+(KLVN?KLVN[KLV]:'');} klvChip(); 
 /* ---- the graded register: rank 1 = what we lead with; 'use' says whether it is in force ---- */
 const IQ={
  dsr:{t:'Deflated Sharpe (DSR)',rk:1,use:'primary',fam:'Is the edge real?',
@@ -5083,12 +5118,12 @@ function cwsel(k){CWSEL=CWSEL===k?null:k;render();}
 function cwtog(){
  if(STRAIN){moment('Low strain is holding the motion still \u2014 turn it off in Settings \u00b7 Appearance and the pulses come back. Your pulse choice is remembered either way.');return;}
  CWON=CWON?0:1;LSet72('apexpulse',CWON?'1':'0');
- const b=document.getElementById('cwtogb');if(b)b.textContent=CWON?'Pulses on':'Pulses off';
+ const b=document.getElementById('cwtogb');if(b)b.textContent=(cwJoints().every(j=>j.mins===null)?'No cadence store yet — nothing can pulse':(CWON?'Pulses on':'Pulses off'));
  if(CWON)cwStart();else CWRUN=0;                       /* no full re-render: the page must not jump */
  if(!CWON)requestAnimationFrame(()=>{try{cwDraw()}catch(e){}});}
 function cwStart(){if(CWRUN)return;CWRUN=1;requestAnimationFrame(cwDraw);}
 function cwJoints(){return (L.joints||[]).map(j=>{const nm=j[0];const d=j[1]||'';
- const n=(d.match(/(\d+)\s*(hand-offs|decisions|findings)/)||[])[1];
+ const n=((d.match(/(\d+)\s*(hand-offs|decisions|findings)/)||[])[1])??((d.match(/(\d+)/)||[])[1]); /* live joints phrase counts differently — first integer is the count (2026-09-16) */
  const med=(d.match(/median\s*([\d.]+)\s*(h|m)/)||[]);
  const mins=med.length?(med[2]==='h'?+med[1]*60:+med[1]):null;
  const rec=/reconciled\s*(\d+)\s*\/\s*(\d+)/.exec(d);
@@ -5136,8 +5171,8 @@ function cwDraw(ts){const cv=document.getElementById('cwcv');if(!cv)return;
   const hx=b.x-dx/d*13,hy=b.y-dy/d*13;
   g.beginPath();g.moveTo(hx,hy);g.lineTo(hx-dy/d*3.4-dx/d*4.5,hy+dx/d*3.4-dy/d*4.5);
   g.lineTo(hx+dy/d*3.4-dx/d*4.5,hy-dx/d*3.4-dy/d*4.5);g.closePath();g.fill();
-  if(CWON&&!STRAIN&&j.n){                       /* pulse rate = the joint's measured cadence */
-   const per=Math.max(2.2,Math.min(9,(j.mins||60)/22));
+  if(CWON&&!STRAIN&&j.n&&j.mins!==null){ /* a null median DEFAULTED to 60min here — a fabricated cadence animating real counts; per MX-28's own law an unmeasured joint never pulses (2026-09-16) */                       /* pulse rate = the joint's measured cadence */
+   const per=Math.max(2.2,Math.min(9,j.mins/22));
    const k=((t/per)%1);const px=a.x+dx*k,py=a.y+dy*k;
    g.fillStyle=(dim?FA:UP)+'dd';g.beginPath();g.arc(px,py,dim?1.8:3,0,7);g.fill();}
   g.fillStyle=FA;g.font='9px ui-monospace,monospace';g.textAlign='center';
@@ -5189,7 +5224,7 @@ function cwPanel(){const J=cwJoints();const f=cwFindings();
  <div class="cwbar">
   ${CREWS.map(c=>`<button class="${CWSEL===c[0]?'on':''}" onclick="cwsel('${c[0]}')">${c[0]}</button>`).join('')}
   <button id="cwtogb" onclick="cwtog()" style="margin-left:auto;${STRAIN?'opacity:.55':''}" aria-pressed="${CWON&&!STRAIN?'true':'false'}"
-   title="${STRAIN?'low strain is holding the motion still — change it in Settings':'show or hide the hand-off pulses'}">${STRAIN?'Pulses held (low strain)':(CWON?'Pulses on':'Pulses off')}</button>
+   title="${STRAIN?'low strain is holding the motion still — change it in Settings':'show or hide the hand-off pulses'}">${STRAIN?'Pulses held (low strain)':(cwJoints().every(j=>j.mins===null)?'No cadence store yet — nothing can pulse':(CWON?'Pulses on':'Pulses off'))}</button>
   <span style="cursor:pointer" onclick="lrnOpen()" title="what the machine learned recently">${(L.learned||[]).filter(x=>(LRNAGE[x.t]||9)<=3).length} learned<span class="lrnd"></span></span>
   <span>${J.reduce((a,b)=>a+b.n,0)} hand-offs \u00b7 ${LSRC==='live'?'live':'[SIM]'}</span></div>
  <canvas id="cwcv" style="width:100%;height:170px;cursor:pointer" onclick="cwClick(event)"
@@ -5353,7 +5388,7 @@ let __rz=null;window.addEventListener('resize',()=>{clearTimeout(__rz);__rz=setT
 function greet(){const h=new Date().getHours();return h<12?'Good morning':h<18?'Good afternoon':'Good evening';}
 function render(){closePk();
  const m0=document.getElementById('main');if(m0){m0.classList.remove('pgin');void m0.offsetWidth;m0.classList.add('pgin');}
- const dt=document.getElementById('dtl');if(dt){const _m=(typeof L!=='undefined'&&L.asOf)?String(L.asOf).match(/\d{4}-\d{2}-\d{2}/):null;const _d=_m?new Date(_m[0]+'T00:00:00'):null;const _ds=(_d&&!isNaN(_d))?_d.toLocaleDateString('en-GB',{weekday:'long',day:'numeric',month:'long',year:'numeric'}):'date unavailable — emit not read';dt.innerHTML=`${_ds} · <b>Paper edition</b> · Nº ${rcpN} receipts on file [SIM] · figures as emitted`;}
+ const dt=document.getElementById('dtl');if(dt){const _m=(typeof L!=='undefined'&&L.asOf)?String(L.asOf).match(/\d{4}-\d{2}-\d{2}/):null;const _d=_m?new Date(_m[0]+'T00:00:00'):null;const _ds=(_d&&!isNaN(_d))?_d.toLocaleDateString('en-GB',{weekday:'long',day:'numeric',month:'long',year:'numeric'}):'date unavailable — emit not read';dt.innerHTML=`${_ds} · <b>Paper edition</b> · Nº ${rcpN} receipts on file${(typeof L!=='undefined'&&L.receipts&&L.receipts.count===rcpN)?' (chained · '+L.receipts.posture+')':' [SIM]'} · figures as emitted`;}
  const mw=document.getElementById('modew');if(mw)mw.innerHTML=modeChip();
  const bc=document.getElementById('bellct');if(bc)bc.textContent=POSTS.filter(p=>p.w!=='YOU').length;
  const HOME={owner:vOwner,engineer:vEngineer,scholar:vScholar,investor:vInvestor,family:vFamily};

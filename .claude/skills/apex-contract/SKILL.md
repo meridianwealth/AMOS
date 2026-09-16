@@ -5,7 +5,7 @@ description: The APEX UI↔backend contract — L sections, schemas, worksheet w
 # The APEX contract
 The UI (ui/apex_v107.html) is a projection of one object `L`, refreshed from GET /l.json each tick,
 falling back to its embedded synthetic fixture when the bridge is absent. The synthetic L inside the
-file IS the golden specification. **Current: contract_version 1.9.0 · 58 top-level keys.**
+file IS the golden specification. **Current: contract_version 1.10.0 · 59 top-level keys.** *(1.10.0, 2026-09-16: +`receipts` (CR-027, chain count/posture/recent) and `strategies` moved into the base L with a measured `series` per row (CR-026); both signed in session.)*
 
 ## Where the authority lives
 1. `#apex-spec` inside the oracle — hard gates (12), command/receipt schemas, bus topics, page

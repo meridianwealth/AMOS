@@ -1,9 +1,6 @@
 {
  "meta": {
-  "contract_version": "1.9.0",
-  "seq": 1,
-  "emitted_at": "2026-09-15T15:03:15",
-  "cadence_s": 3600
+  "contract_version": "1.9.0"
  },
  "heartbeats": {
   "total": 5,
@@ -72,7 +69,13 @@
   "cap": 8,
   "open": 211
  },
- "tasks": [],
+ "tasks": [
+  {
+   "do": "Sign or amend 2 draft CR(s): CR-024 CR-025",
+   "wy": "missing and wrong-shape rows stay unwired until signed; change control is owner-only (charter law 2).",
+   "t": "4 min"
+  }
+ ],
  "learned": [],
  "components": {
   "total": 65,
@@ -205,6 +208,13 @@
  },
  "changes": [
   {
+   "t": "Addendum 280: GAP CLOSURE (Playwright build order) executed Phases 0-6: truth harness, adversarial replay, page vitals + dec",
+   "tags": [
+    "ledger"
+   ],
+   "when": "2026-09-15"
+  },
+  {
    "t": "Addendum 279: THE ORACLE REPAIR ORDER: the tour's five defects become a graded-research build order, not a defect report",
    "tags": [
     "ledger"
@@ -220,13 +230,6 @@
   },
   {
    "t": "Addendum 277: THE TEN METRICS MEASURED: strategies goes live; 57 of 58, and the last key's price is a purchase, not a build",
-   "tags": [
-    "ledger"
-   ],
-   "when": "2026-09-14"
-  },
-  {
-   "t": "Addendum 276: MICRO LIVENESS: section-level dots inside every page, located by value fingerprinting — no curated DOM map to ",
    "tags": [
     "ledger"
    ],
@@ -275,12 +278,16 @@
   "gov": "vault scan (last run): vault docs in force 79 (+2 draft, +0 superseded); citation issues 0; decision orphans 0; stale 2",
   "props": [
    [
-    "none waiting",
-    "—",
-    "—"
+    "Sign the 2 open CR draft(s)",
+    "WAITING · unblocks missing/wrong-shape keys",
+    "owner: Hussain"
    ]
   ],
   "blockers": [
+   [
+    "CR signatures (2)",
+    "CR-024 CR-025 — owner: Hussain"
+   ],
    [
     "G5 interim hold acceptance",
     "lapses 2026-11-30; gate then refuses (GATE_PRECONDITION_EXPIRED_G5) — dated clause, vault open-items"
@@ -476,7 +483,7 @@
   ]
  },
  "trials": {
-  "raw": 86848,
+  "raw": 87084,
   "eff": 11,
   "clusters": 2,
   "kc4": "KC4/SPA is the judge's own door (hansen_spa.spa_decompose); every registered trial counts against it",
@@ -676,11 +683,11 @@
   ]
  ],
  "loops": {
-  "line": "2/3 loops with fresh progress (<3h) · 12 final passes / 2645 judged failures · 8 admitted to paper · 0 promoted to live",
+  "line": "2/3 loops with fresh progress (<3h) · 12 final passes / 2654 judged failures · 8 admitted to paper · 0 promoted to live",
   "recs": []
  },
  "latency": {
-  "constraint": "no CR drafts waiting — constraint is paper accrual toward the T-R3 fill floor",
+  "constraint": "binding constraint: 2 CR draft(s) await the owner's signature (charter change control)",
   "wip": "work orders OPEN 211 vs cap 8 — OVER CAP",
   "lanes": "tester hourly · watcher 5 min · nightly 02:30 · emits per cycle + on alarms"
  },
@@ -734,13 +741,13 @@
   [
    "Tester loop (T0/T1/T2)",
    "hourly",
-   "14:08",
+   "17:10",
    "live"
   ],
   [
    "Creation loop",
    "hourly",
-   "15:02",
+   "17:09",
    "live"
   ],
   [
@@ -752,7 +759,7 @@
   [
    "Constant watcher",
    "5 min",
-   "15:01",
+   "17:06",
    "live"
   ],
   [
@@ -764,7 +771,7 @@
   [
    "L emitter",
    "per cycle + on alarms",
-   "14:08",
+   "16:09",
    "live"
   ]
  ],
@@ -916,7 +923,7 @@
   ],
   [
    "all families",
-   "2645 judged failures on record",
+   "2654 judged failures on record",
    "the graveyard is the evidence the passes are earned"
   ]
  ],
@@ -1544,6 +1551,6 @@
    }
   }
  ],
- "asOf": "Tue 15 Sep, 15:03 · tester cycle 2026-09-15",
- "tick": "render_pages · 15:03:15 · ledgers → L · 58 sections live · one file, re-read each tick"
+ "asOf": "Tue 15 Sep, 17:10 · tester cycle 2026-09-15",
+ "tick": "render_pages · 17:10:11 · ledgers → L · 58 sections live · one file, re-read each tick"
 }

@@ -43,7 +43,7 @@ test.beforeAll(async () => {
 test.afterAll(() => { try { bridge.kill(); } catch (e) { } });
 
 async function boot(page) {
-  await page.goto(BASE + "/");
+  await page.goto(BASE + "/?seed=20260915");
   await page.waitForFunction("typeof LSRC!=='undefined' && LSRC==='live'",
     null, { timeout: 15000 });
 }
@@ -85,7 +85,11 @@ test.describe("home / money · status · tasks · asOf", () => {
     }
     await page.waitForTimeout(600);
     await expect(page).toHaveScreenshot("page-overview.png",
-      { mask: MASKS(page), fullPage: false });
+      { mask: [...MASKS(page),
+               // wall-clock greeting (Good <time-of-day>, ... <date>) —
+               // ruled dynamic like a clock; MASKS.md
+               page.locator("text=/Good (morning|afternoon|evening)/")],
+        fullPage: false });
   });
 });
 
@@ -154,12 +158,7 @@ test.describe("trade / envelopes · positions · fills (interaction)", () => {
     // construction) — unverifiable by pixels until a seeded test mode
     // lands design-side; masked WITH that reason in MASKS.md.
     await expect(page).toHaveScreenshot("page-trade.png",
-      { mask: [...MASKS(page), page.locator("canvas"),
-               // MX-03's own words: the order book is "synthetic demo
-               // [SIM]" until witnessed feeds — Math.random per render,
-               // same seeded-mode ask as the canvas (MASKS.md)
-               page.locator("#obwrap"),
-               page.locator(".ttop")] });
+      { mask: MASKS(page) });
   });
 });
 
@@ -192,7 +191,9 @@ test.describe("sharia · settings · calendar · feed", () => {
     await expect(firstText(page, L.recon.keys)).toBeVisible();
     await page.waitForTimeout(600);
     await expect(page).toHaveScreenshot("page-settings.png",
-      { mask: MASKS(page) });
+      { mask: [...MASKS(page),
+               // CR-024 page vitals: live frame stats, dynamic by design
+               page.locator("text=/p95 frame|warming up/")] });
   });
   test("calendar renders the G5 lapse; feed renders owner triage", async ({ page }) => {
     await boot(page);
@@ -224,6 +225,6 @@ test.describe("canvas pages — pixels are the only check that sees them", () =>
     // same Math.random tape — see MASKS.md; the page chrome around the
     // canvas is still pixel-checked.
     await expect(page).toHaveScreenshot("page-chart.png",
-      { mask: [...MASKS(page), page.locator("canvas")] });
+      { mask: MASKS(page) });
   });
 });

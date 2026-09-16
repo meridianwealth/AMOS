@@ -1,6 +1,9 @@
 {
  "meta": {
-  "contract_version": "1.9.0"
+  "contract_version": "1.10.0",
+  "seq": 774,
+  "emitted_at": "2026-09-16T13:47:42",
+  "cadence_s": 3600
  },
  "heartbeats": {
   "total": 5,
@@ -61,21 +64,15 @@
   ],
   [
    "Health → work",
-   "212 findings → 212 work-order rows"
+   "246 findings → 248 work-order rows"
   ]
  ],
- "harmony": "not graded — the harmony checker's own word from the last assurance run (2026-09-15)",
+ "harmony": "not graded — the harmony checker's own word from the last assurance run (2026-09-16)",
  "wip": {
   "cap": 8,
-  "open": 211
+  "open": 248
  },
- "tasks": [
-  {
-   "do": "Sign or amend 2 draft CR(s): CR-024 CR-025",
-   "wy": "missing and wrong-shape rows stay unwired until signed; change control is owner-only (charter law 2).",
-   "t": "4 min"
-  }
- ],
+ "tasks": [],
  "learned": [],
  "components": {
   "total": 65,
@@ -106,7 +103,7 @@
   ]
  },
  "drift": {
-  "surveyed": "2026-09-15 02:30",
+  "surveyed": "2026-09-16 (recurring survey, 6/6 aligned)",
   "by": "surveyed: layer map's own nightly derivation (H35a); chain: backend enforcement joins re-verified on disk at each emit (existence, not pass state — the suite owns pass state)",
   "chain": [
    {
@@ -208,39 +205,40 @@
  },
  "changes": [
   {
-   "t": "Addendum 279: THE ORACLE REPAIR ORDER: the tour's five defects become a graded-research build order, not a defect report",
+   "t": "Addendum 284: THE EXHAUSTIVE UI AUDIT: 21 pages, ~600 controls clicked, every line classified; the terminal's deadness has a",
    "tags": [
     "ledger"
    ],
-   "when": "2026-09-15"
+   "when": "2026-09-16"
   },
   {
-   "t": "Addendum 278: SESSION PW: the verification gate becomes Playwright; five gates; the new gate catches an oracle law-1 defect ",
+   "t": "Addendum 283: BUILDER TRACK ONE-SHOT: every unblocked gap built, wired or on a dated order; the V-gates draw blood three tim",
    "tags": [
     "ledger"
    ],
-   "when": "2026-09-14"
+   "when": "2026-09-16"
   },
   {
-   "t": "Addendum 277: THE TEN METRICS MEASURED: strategies goes live; 57 of 58, and the last key's price is a purchase, not a build",
+   "t": "Addendum 282: THE LIE-INJECTION DIFFERENTIAL: every page rendered against a fully-perturbed L; one page is static end-to-end",
    "tags": [
     "ledger"
    ],
-   "when": "2026-09-14"
+   "when": "2026-09-16"
   },
   {
-   "t": "Addendum 276: MICRO LIVENESS: section-level dots inside every page, located by value fingerprinting — no curated DOM map to ",
+   "t": "Addendum 281: THE ESTATE SURVIVES A REBOOT UNATTENDED: the guard goes S4U, gains boot/logon triggers and a 5-minute cadence,",
    "tags": [
     "ledger"
    ],
-   "when": "2026-09-14"
+   "when": "2026-09-16"
   }
  ],
  "perf": {
-  "ret": "+0.6% mean paper equity (8 legs) — PAPER, no live book",
-  "bench": "-0.2% ISUS benchmark twin (paper)",
-  "worst": "-2.1% worst paper leg",
-  "ceiling": "no ruled drawdown ceiling on the paper book — T2's budget gate is the money bound"
+  "ret": "+1.1% mean paper equity (8 legs) — PAPER, no live book",
+  "bench": "-0.6% ISUS benchmark twin (paper)",
+  "worst": "-0.6% worst paper leg",
+  "ceiling": "no ruled drawdown ceiling on the paper book — T2's budget gate is the money bound",
+  "dd_now": "current -0.45% from book-mean peak · worst -3.14% (paper, measured from t1 history)"
  },
  "lq": [
   "improving",
@@ -250,7 +248,7 @@
   "forgets correctly"
  ],
  "attest": {
-  "line": "harness ledger: 253 receipts dated 2026-09-15 (tail window) · append-only snapshots tracked · 2/253 receipts carry seeds (counted, not asserted)",
+  "line": "harness ledger: 253 receipts dated 2026-09-16 (tail window) · append-only snapshots tracked · 2/253 receipts carry seeds (counted, not asserted)",
   "gap": "per-component grading not yet stored (components card reads not-graded); learner observations not yet stored (report cards fixture-fed)"
  },
  "authority": {
@@ -278,16 +276,12 @@
   "gov": "vault scan (last run): vault docs in force 79 (+2 draft, +0 superseded); citation issues 0; decision orphans 0; stale 2",
   "props": [
    [
-    "Sign the 2 open CR draft(s)",
-    "WAITING · unblocks missing/wrong-shape keys",
-    "owner: Hussain"
+    "none waiting",
+    "—",
+    "—"
    ]
   ],
   "blockers": [
-   [
-    "CR signatures (2)",
-    "CR-024 CR-025 — owner: Hussain"
-   ],
    [
     "G5 interim hold acceptance",
     "lapses 2026-11-30; gate then refuses (GATE_PRECONDITION_EXPIRED_G5) — dated clause, vault open-items"
@@ -304,6 +298,34 @@
   "channels": "not reporting — channel precision/recall begins with the first matured verdicts"
  },
  "workorders": [
+  {
+   "id": "WO-2026-09-16-BT-G04",
+   "c": "component None",
+   "lens": "BUILDER-TRACK",
+   "sev": "3.0",
+   "sym": "F-2026-09-16-BT-G04-witness-feeds",
+   "ev": "see finding row",
+   "loc": "builder-track-G04",
+   "env": "per finding do-nots",
+   "ver": "full verification mandatory (H28)",
+   "dont": "not recorded",
+   "cls": "?",
+   "origin": "health"
+  },
+  {
+   "id": "WO-2026-09-10-0001",
+   "c": "component 50",
+   "lens": "CAPABILITY",
+   "sev": "2.0",
+   "sym": "F-2026-09-10-CAP-adaptive_apex_health_adversarial_judge.py",
+   "ev": "see finding row",
+   "loc": "full-assurance",
+   "env": "per finding do-nots",
+   "ver": "full verification mandatory (H28)",
+   "dont": "not recorded",
+   "cls": "?",
+   "origin": "health"
+  },
   {
    "id": "WO-2026-09-10-0002",
    "c": "component 50",
@@ -443,34 +465,6 @@
    "dont": "not recorded",
    "cls": "?",
    "origin": "health"
-  },
-  {
-   "id": "WO-2026-09-10-0012",
-   "c": "component 50",
-   "lens": "CAPABILITY",
-   "sev": "2.0",
-   "sym": "F-2026-09-10-CAP-replay-OPP-2026-09-02-1",
-   "ev": "see finding row",
-   "loc": "full-assurance",
-   "env": "per finding do-nots",
-   "ver": "full verification mandatory (H28)",
-   "dont": "not recorded",
-   "cls": "?",
-   "origin": "health"
-  },
-  {
-   "id": "WO-2026-09-10-0013",
-   "c": "component 50",
-   "lens": "CAPABILITY",
-   "sev": "2.0",
-   "sym": "F-2026-09-10-CAP-replay-OPP-2026-09-02-2",
-   "ev": "see finding row",
-   "loc": "full-assurance",
-   "env": "per finding do-nots",
-   "ver": "full verification mandatory (H28)",
-   "dont": "not recorded",
-   "cls": "?",
-   "origin": "health"
   }
  ],
  "escal": {
@@ -483,8 +477,8 @@
   ]
  },
  "trials": {
-  "raw": 87016,
-  "eff": 11,
+  "raw": 88648,
+  "eff": 12,
   "clusters": 2,
   "kc4": "KC4/SPA is the judge's own door (hansen_spa.spa_decompose); every registered trial counts against it",
   "zero": []
@@ -547,43 +541,43 @@
  "targeting": [
   [
    "PAXG-USD · crypto",
-   "generated 2026-09-15",
+   "generated 2026-09-16",
    "ranked 1 — index 0.0108 · mode shadow"
   ],
   [
    "XAUT-USD · crypto",
-   "generated 2026-09-15",
+   "generated 2026-09-16",
    "ranked 2 — index 0.0097 · mode shadow"
   ],
   [
    "ASML.AS · equity",
-   "generated 2026-09-15",
+   "generated 2026-09-16",
    "ranked 3 — index 0.0288 · mode shadow"
   ],
   [
    "SU.PA · equity",
-   "generated 2026-09-15",
+   "generated 2026-09-16",
    "ranked 4 — index 0.0236 · mode shadow"
   ],
   [
    "AI.PA · equity",
-   "generated 2026-09-15",
+   "generated 2026-09-16",
    "ranked 5 — index 0.0152 · mode shadow"
   ],
   [
    "BHP.AU · equity",
-   "generated 2026-09-15",
+   "generated 2026-09-16",
    "ranked 6 — index 0.0173 · mode shadow"
   ],
   [
    "MULTI-USD · crypto",
-   "generated 2026-09-15",
-   "ranked 7 — index 0.2448 · mode shadow"
+   "generated 2026-09-16",
+   "ranked 7 — index 0.2447 · mode shadow"
   ],
   [
    "BLESS-USD · crypto",
-   "generated 2026-09-15",
-   "ranked 8 — index 0.184 · mode shadow"
+   "generated 2026-09-16",
+   "ranked 8 — index 0.1835 · mode shadow"
   ]
  ],
  "buckets": {
@@ -613,7 +607,7 @@
  },
  "fabric": {
   "universe": "hand file senior · synced + discovered merge under it (fail-closed screens decide)",
-  "frontier": "targeting table: 64 rows, generated 2026-09-15, mode shadow",
+  "frontier": "targeting table: 64 rows, generated 2026-09-16, mode shadow",
   "density": "K=64 (2026-W38): p75 of last 7 recorded days' distinct instruments [12, 46, 50, 51, 55, 56, 169] -> 56; x1.15, clamp [20,120] (tablesim rev 2)",
   "coverage": "creation hunts every (instrument, interval) cell round-robin; attention front-loads table rows"
  },
@@ -683,12 +677,12 @@
   ]
  ],
  "loops": {
-  "line": "2/3 loops with fresh progress (<3h) · 12 final passes / 2651 judged failures · 8 admitted to paper · 0 promoted to live",
+  "line": "2/3 loops with fresh progress (<3h) · 12 final passes / 2708 judged failures · 8 admitted to paper · 0 promoted to live",
   "recs": []
  },
  "latency": {
-  "constraint": "binding constraint: 2 CR draft(s) await the owner's signature (charter change control)",
-  "wip": "work orders OPEN 211 vs cap 8 — OVER CAP",
+  "constraint": "no CR drafts waiting — constraint is paper accrual toward the T-R3 fill floor",
+  "wip": "work orders OPEN 248 vs cap 8 — OVER CAP",
   "lanes": "tester hourly · watcher 5 min · nightly 02:30 · emits per cycle + on alarms"
  },
  "envelopes": [
@@ -704,7 +698,7 @@
    "sim": true
   },
   {
-   "cls": "equity (2 at gate)",
+   "cls": "equity (3 at gate)",
    "slots": null,
    "floor": 5444.65,
    "ceiling": 1000.0,
@@ -726,10 +720,10 @@
    "sim": true
   },
   {
-   "cls": "unknown (2 at gate)",
+   "cls": "unknown (1 at gate)",
    "slots": null,
-   "floor": 5444.65,
-   "ceiling": 1000.0,
+   "floor": null,
+   "ceiling": null,
    "used": 0,
    "headroom": 0,
    "st": "gated",
@@ -741,25 +735,25 @@
   [
    "Tester loop (T0/T1/T2)",
    "hourly",
-   "16:09",
+   "13:21",
    "live"
   ],
   [
    "Creation loop",
    "hourly",
-   "16:09",
+   "13:47",
    "live"
   ],
   [
    "Prospecting fabric",
    "hourly",
-   "00:28",
+   "00:29",
    "live"
   ],
   [
    "Constant watcher",
    "5 min",
-   "16:06",
+   "13:46",
    "live"
   ],
   [
@@ -771,7 +765,7 @@
   [
    "L emitter",
    "per cycle + on alarms",
-   "15:51",
+   "13:21",
    "live"
   ]
  ],
@@ -809,7 +803,7 @@
    ]
   ],
   "override": "no sharia-override object exists — the input record names one (net-new); today a ruling changes only via a dated ledger addendum signed in session",
-  "dossiers": "no dossier store — the ratification record is the dated ledger entry (amendment §8 rule: the ledger, never a vault note, is the record)",
+  "dossiers": "5 prepared, 3 signed (physical_metal, spot_crypto, spot_equity); unsigned: screened_fund, sukuk_fund; owed: currency_pair_forex (dossier ABSENT — named gap in the sign-off record; forex crosses cannot reach live until it exists and is signed); held = the 4 Group-B research-only instruments (ruled, never traded)",
   "purif": [
    [
     "rate",
@@ -842,39 +836,60 @@
  ],
  "inbox": [
   {
+   "t": "DECAY: nodes trending up",
+   "st": "unread",
+   "s1": "nodes rises across >=3 independent soak runs (positive OLS slope, t>2) — a leak-shaped trend, not a mood; runs: run-1789484137736.json, run-1789484193689.json, ",
+   "s2": "Slope+t per run recorded beside the finding.",
+   "s3": "memlab (diagnosis only) installs on first firing — this is that firing."
+  },
+  {
+   "t": "DECAY: listeners trending up",
+   "st": "unread",
+   "s1": "listeners rises across >=3 independent soak runs (positive OLS slope, t>2) — a leak-shaped trend, not a mood; runs: run-1789484137736.json, run-1789484193689.js",
+   "s2": "Slope+t per run recorded beside the finding.",
+   "s3": "memlab (diagnosis only) installs on first firing — this is that firing."
+  },
+  {
+   "t": "DECAY: attribution trending up",
+   "st": "unread",
+   "s1": "DIFFERENTIAL (2026-09-15): the accretion reproduces byte-for-byte with the liveness overlay removed — the overlay is exonerated; the trend is the oracle's own. ",
+   "s2": "Slope+t per run recorded beside the finding.",
+   "s3": "memlab (diagnosis only) installs on first firing — this is that firing."
+  },
+  {
+   "t": "WO-2026-09-16-BT-G04 · severity 3.0",
+   "st": "unread",
+   "s1": "lens: BUILDER-TRACK",
+   "s2": "finding: F-2026-09-16-BT-G04-witness-feeds",
+   "s3": "one of 248 OPEN vs the H28 cap of 8 — triage is the ask"
+  },
+  {
+   "t": "WO-2026-09-10-0001 · severity 2.0",
+   "st": "unread",
+   "s1": "lens: CAPABILITY",
+   "s2": "finding: F-2026-09-10-CAP-adaptive_apex_health_adversarial_judge.py",
+   "s3": "one of 248 OPEN vs the H28 cap of 8 — triage is the ask"
+  },
+  {
    "t": "WO-2026-09-10-0002 · severity 2.0",
    "st": "unread",
    "s1": "lens: CAPABILITY",
    "s2": "finding: F-2026-09-10-CAP-adaptive_apex_health_diagnostics.py",
-   "s3": "one of 211 OPEN vs the H28 cap of 8 — triage is the ask"
+   "s3": "one of 248 OPEN vs the H28 cap of 8 — triage is the ask"
   },
   {
    "t": "WO-2026-09-10-0003 · severity 2.0",
    "st": "unread",
    "s1": "lens: CAPABILITY",
    "s2": "finding: F-2026-09-10-CAP-adaptive_apex_health_materiality.py",
-   "s3": "one of 211 OPEN vs the H28 cap of 8 — triage is the ask"
+   "s3": "one of 248 OPEN vs the H28 cap of 8 — triage is the ask"
   },
   {
    "t": "WO-2026-09-10-0004 · severity 2.0",
    "st": "unread",
    "s1": "lens: CAPABILITY",
    "s2": "finding: F-2026-09-10-CAP-adaptive_apex_health_spec_scope.py",
-   "s3": "one of 211 OPEN vs the H28 cap of 8 — triage is the ask"
-  },
-  {
-   "t": "WO-2026-09-10-0005 · severity 2.0",
-   "st": "unread",
-   "s1": "lens: CAPABILITY",
-   "s2": "finding: F-2026-09-10-CAP-adaptive_apex_health_vocabulary.py",
-   "s3": "one of 211 OPEN vs the H28 cap of 8 — triage is the ask"
-  },
-  {
-   "t": "WO-2026-09-10-0006 · severity 2.0",
-   "st": "unread",
-   "s1": "lens: CAPABILITY",
-   "s2": "finding: F-2026-09-10-CAP-fact:instrument_universe",
-   "s3": "one of 211 OPEN vs the H28 cap of 8 — triage is the ask"
+   "s3": "one of 248 OPEN vs the H28 cap of 8 — triage is the ask"
   }
  ],
  "alloc": {
@@ -899,7 +914,7 @@
   [
    "breakout",
    "creation EFFECTS register · judged per (instrument, interval) cell",
-   "2 final pass(es) through KC4/SPA"
+   "3 final pass(es) through KC4/SPA"
   ],
   [
    "faber_sma",
@@ -923,7 +938,7 @@
   ],
   [
    "all families",
-   "2651 judged failures on record",
+   "2708 judged failures on record",
    "the graveyard is the evidence the passes are earned"
   ]
  ],
@@ -1099,13 +1114,13 @@
  ],
  "compliance": {
   "held": 4,
-  "pending": 0,
+  "pending": 3,
   "purification": "none due — no live income exists (Stage 1)",
-  "dossiers": "held = the 4 Group-B research-only instruments (ruled, never traded); pending = 0 because no dossier process exists — the dated ledger addendum is the ratification record"
+  "dossiers": "5 prepared, 3 signed (physical_metal, spot_crypto, spot_equity); unsigned: screened_fund, sukuk_fund; owed: currency_pair_forex (dossier ABSENT — named gap in the sign-off record; forex crosses cannot reach live until it exists and is signed); held = the 4 Group-B research-only instruments (ruled, never traded)"
  },
  "recon": {
-  "broker": "count-only reconciler wired (LiveReconciler); richer per-symbol reconciler built, UNWIRED (open-items #12/#14) · 7 venue fills held unattributed · no live book to reconcile (Stage 1)",
-  "corp": "corporate actions have NO owner — named gap (CR-020); nothing adjusts, and that is recorded rather than assumed harmless",
+  "broker": "count-only reconciler wired (LiveReconciler); per-identity engine BUILT 2026-09-16 (runtime/reconciler.py, G-11: typed verdicts + cash leg, MC-verified) — venue legs unexercised, no live session (Stage 1); remediation engine runtime/reconcile.py still UNWIRED (#12/#14) · 7 venue fills held unattributed",
+  "corp": "corp-actions ATTRIBUTION engine exists (runtime/corporate_actions.py, 2026-08-07 — attributes, never adjusts); OWNER still unassigned — dated work order filed 2026-09-16 (G-12)",
   "keys": "vendor + venue keys on file under secrets/ — existence checked only, contents never read or logged (standing rule)",
   "backup": "no backup/restore drill on record — a named gap, not a passed one",
   "bind": "bridge 127.0.0.1:8787 · local-only · no telemetry (charter law 7)"
@@ -1114,13 +1129,22 @@
  "schedules": [],
  "fills": [
   {
+   "t": "2026-06-06",
+   "sym": "XLM/GBP",
+   "side": "buy",
+   "qty": "69.4214876",
+   "px": "0.15116",
+   "fee": "0.04197501 (40.0bps, venue-measured)",
+   "rcp": "rcp:e3825087ae02 (chained seq 0, unsigned — MX-07 phase A); venue id T7KBPY-GCLOI-NZQB4Q"
+  },
+  {
    "t": "2026-07-31",
    "sym": "BTC/USD",
    "side": "sell",
    "qty": "0.00021378",
    "px": "63051.5",
    "fee": "0.10783 (80.0bps, venue-measured)",
-   "rcp": "none — receipt chain pending (MX-07); venue id TAZSVM-LIP3L-OIV4WQ"
+   "rcp": "rcp:26299fbaf89e (chained seq 1, unsigned — MX-07 phase A); venue id TAZSVM-LIP3L-OIV4WQ"
   },
   {
    "t": "2026-07-31",
@@ -1129,7 +1153,7 @@
    "qty": "0.00021378",
    "px": "63054.6",
    "fee": "0.10784 (80.0bps, venue-measured)",
-   "rcp": "none — receipt chain pending (MX-07); venue id THXNLU-XYMQJ-MWAMEF"
+   "rcp": "rcp:8b119b2acc2c (chained seq 2, unsigned — MX-07 phase A); venue id THXNLU-XYMQJ-MWAMEF"
   },
   {
    "t": "2026-06-01",
@@ -1138,7 +1162,7 @@
    "qty": "0.0001",
    "px": "71619.1",
    "fee": "0.02865 (40.0bps, venue-measured)",
-   "rcp": "none — receipt chain pending (MX-07); venue id TMPU2L-6C2PI-QI4JUG"
+   "rcp": "rcp:42ff7db12169 (chained seq 3, unsigned — MX-07 phase A); venue id TMPU2L-6C2PI-QI4JUG"
   },
   {
    "t": "2026-06-01",
@@ -1147,7 +1171,7 @@
    "qty": "0.0001",
    "px": "71614.9",
    "fee": "0.02865 (40.0bps, venue-measured)",
-   "rcp": "none — receipt chain pending (MX-07); venue id TRT4YR-4AEYU-IULWGU"
+   "rcp": "rcp:41b900a1712e (chained seq 4, unsigned — MX-07 phase A); venue id TRT4YR-4AEYU-IULWGU"
   },
   {
    "t": "2026-06-06",
@@ -1156,7 +1180,7 @@
    "qty": "69.4214876",
    "px": "0.15312",
    "fee": "0.02657455 (25.0bps, venue-measured)",
-   "rcp": "none — receipt chain pending (MX-07); venue id TUMGBU-EM3OI-4BB3MV"
+   "rcp": "rcp:167d5bcbaac7 (chained seq 5, unsigned — MX-07 phase A); venue id TUMGBU-EM3OI-4BB3MV"
   },
   {
    "t": "2026-05-31",
@@ -1165,7 +1189,7 @@
    "qty": "19.7226",
    "px": "0.99856",
    "fee": "0.0393884 (20.0bps, venue-measured)",
-   "rcp": "none — receipt chain pending (MX-07); venue id TZP5C3-P26RV-LW4G2G"
+   "rcp": "rcp:0444cd622391 (chained seq 6, unsigned — MX-07 phase A); venue id TZP5C3-P26RV-LW4G2G"
   }
  ],
  "appgrid": {
@@ -1180,12 +1204,12 @@
  },
  "positions": [
   {
-   "sym": "S-BG-0238",
+   "sym": "AMD.US",
    "qty": "1 paper unit",
    "cost": 503.8774836,
    "mark": 503.8774836,
-   "pl": "-2.08% (paper equity)",
-   "plv": -2.08,
+   "pl": "+0.06% (paper equity)",
+   "plv": 0.06,
    "by": "S-BG-0238 · paper book (T1) — no live capital"
   },
   {
@@ -1193,8 +1217,8 @@
    "qty": "1 paper unit",
    "cost": 459.86324511,
    "mark": 459.86324511,
-   "pl": "+7.29% (paper equity)",
-   "plv": 7.29,
+   "pl": "+9.64% (paper equity)",
+   "plv": 9.64,
    "by": "S-BG-0239 · paper book (T1) — no live capital"
   },
   {
@@ -1202,17 +1226,17 @@
    "qty": "1 paper unit",
    "cost": 762.19974078,
    "mark": 762.19974078,
-   "pl": "-0.17% (paper equity)",
-   "plv": -0.17,
+   "pl": "-0.63% (paper equity)",
+   "plv": -0.63,
    "by": "BH-ISUS-001 · paper book (T1) — no live capital"
   },
   {
    "sym": "ABBN.SW",
-   "qty": "flat",
-   "cost": 0,
-   "mark": 0,
-   "pl": "+0.00% (paper equity)",
-   "plv": 0.0,
+   "qty": "1 paper unit",
+   "cost": 76.72225068,
+   "mark": 76.72225068,
+   "pl": "-0.06% (paper equity)",
+   "plv": -0.06,
    "by": "S-BG-8878 · paper book (T1) — no live capital"
   },
   {
@@ -1220,8 +1244,8 @@
    "qty": "1 paper unit",
    "cost": 1.5560691675,
    "mark": 1.5560691675,
-   "pl": "-0.08% (paper equity)",
-   "plv": -0.08,
+   "pl": "-0.07% (paper equity)",
+   "plv": -0.07,
    "by": "S-BG-7669 · paper book (T1) — no live capital"
   },
   {
@@ -1253,9 +1277,94 @@
   }
  ],
  "learners": [],
- "sched": [],
- "stress": [],
+ "sched": [
+  [
+   "—",
+   "no allocation batch has ever run",
+   "scheduler exists (T-R16, adaptive_apex/testing/scheduler.py); envelope v1-micro ruled, no measurement trigger has fired yet"
+  ]
+ ],
+ "stress": [
+  [
+   "kill_drill 2026-09-16 [SHADOW] rcp:35e067b89d19",
+   "PASS: fire=ok, latch=ok, refuse=ok, release_record=ok"
+  ]
+ ],
  "strategies": [
+  {
+   "id": "S-BG-0238",
+   "n": "S-BG-0238 · breakout on AMD.US",
+   "fam": "breakout",
+   "tf": "1d",
+   "sym": "AMD.US",
+   "st": "HOLDING_AT_T1",
+   "w": "paper equity 1.0006",
+   "rec": "spec 24d45dc343fbaa04 sealed at admission 2026-08-30",
+   "stations": [
+    [
+     "intake",
+     "passed (scorecard authority)"
+    ],
+    [
+     "T0 parity",
+     "streak running"
+    ],
+    [
+     "T1 paper",
+     "held=True"
+    ],
+    [
+     "T2 gate",
+     "HOLDING_AT_T1"
+    ]
+   ],
+   "exam": null,
+   "verdicts": [],
+   "metrics": {
+    "net": "+158322.8% (full-history replay)",
+    "cagr": "22.25%",
+    "pf": "2.34",
+    "retdd": "2203.51",
+    "maxdd": "-71.8%",
+    "trades": 186,
+    "win": "45.7%",
+    "stab": "0.643",
+    "cc": "0.606 vs underlying",
+    "fit": 0.995
+   },
+   "series": [
+    1.0243,
+    1.0243,
+    1.0243,
+    1.0243,
+    1.0243,
+    1.0243,
+    1.0243,
+    0.9792,
+    0.9792,
+    0.9792,
+    0.9792,
+    0.9792,
+    0.9792,
+    0.9792,
+    0.9792,
+    0.9792,
+    0.9792,
+    0.9792,
+    0.9792,
+    0.9792,
+    0.9792,
+    0.9792,
+    0.9792,
+    0.9792,
+    0.9792,
+    0.9792,
+    0.9792,
+    1.0006,
+    1.0006,
+    1.0006
+   ]
+  },
   {
    "id": "S-BG-0239",
    "n": "S-BG-0239 · ma_cross on AMD.US",
@@ -1263,7 +1372,7 @@
    "tf": "1d",
    "sym": "AMD.US",
    "st": "HOLDING_AT_T1",
-   "w": "paper equity 1.0729",
+   "w": "paper equity 1.0964",
    "rec": "spec 1b4b0c47f7b374db sealed at admission 2026-08-30",
    "stations": [
     [
@@ -1296,7 +1405,39 @@
     "stab": "0.667",
     "cc": "0.694 vs underlying",
     "fit": 0.949
-   }
+   },
+   "series": [
+    1.1224,
+    1.1224,
+    1.1224,
+    1.1224,
+    1.1224,
+    1.1224,
+    1.1224,
+    1.0729,
+    1.0729,
+    1.0729,
+    1.0729,
+    1.0729,
+    1.0729,
+    1.0729,
+    1.0729,
+    1.0729,
+    1.0729,
+    1.0729,
+    1.0729,
+    1.0729,
+    1.0729,
+    1.0729,
+    1.0729,
+    1.0729,
+    1.0729,
+    1.0729,
+    1.0729,
+    1.0964,
+    1.0964,
+    1.0964
+   ]
   },
   {
    "id": "BH-ISUS-001",
@@ -1305,7 +1446,7 @@
    "tf": "1d",
    "sym": "ISUS",
    "st": "REFUSED",
-   "w": "paper equity 0.9983",
+   "w": "paper equity 0.9937",
    "rec": "spec 343840193780263c sealed at admission 2026-08-30",
    "stations": [
     [
@@ -1338,7 +1479,39 @@
     "stab": "0.844",
     "cc": "1.000 vs underlying",
     "fit": 0.0
-   }
+   },
+   "series": [
+    1.0027,
+    1.0027,
+    1.0027,
+    1.0027,
+    1.0027,
+    1.0027,
+    1.0027,
+    0.9983,
+    0.9983,
+    0.9983,
+    0.9983,
+    0.9983,
+    0.9983,
+    0.9983,
+    0.9983,
+    0.9983,
+    0.9983,
+    0.9983,
+    0.9983,
+    0.9983,
+    0.9983,
+    0.9983,
+    0.9983,
+    0.9983,
+    0.9983,
+    0.9983,
+    0.9937,
+    0.9937,
+    0.9937,
+    0.9937
+   ]
   },
   {
    "id": "S-BG-7669",
@@ -1347,7 +1520,7 @@
    "tf": "1d",
    "sym": "CHFSGD.FOREX",
    "st": "REFUSED",
-   "w": "paper equity 0.9992",
+   "w": "paper equity 0.9993",
    "rec": "spec 9f43eb784bcdee54 sealed at admission 2026-09-11",
    "stations": [
     [
@@ -1380,7 +1553,39 @@
     "stab": "-0.546",
     "cc": "0.596 vs underlying",
     "fit": 0.934
-   }
+   },
+   "series": [
+    0.9971,
+    0.9971,
+    0.9971,
+    0.9971,
+    0.9971,
+    0.9971,
+    0.9971,
+    0.9992,
+    0.9992,
+    0.9992,
+    0.9992,
+    0.9992,
+    0.9992,
+    0.9992,
+    0.9992,
+    0.9992,
+    0.9992,
+    0.9992,
+    0.9992,
+    0.9992,
+    0.9992,
+    0.9992,
+    0.9992,
+    0.9992,
+    0.9992,
+    0.9992,
+    0.9992,
+    0.9993,
+    0.9993,
+    0.9993
+   ]
   },
   {
    "id": "S-BG-7685",
@@ -1422,7 +1627,39 @@
     "stab": "0.942",
     "cc": "0.492 vs underlying",
     "fit": 0.934
-   }
+   },
+   "series": [
+    1.0,
+    1.0,
+    1.0,
+    1.0,
+    1.0,
+    1.0,
+    1.0,
+    1.0,
+    1.0,
+    1.0,
+    1.0,
+    1.0,
+    1.0,
+    1.0,
+    1.0,
+    1.0,
+    1.0,
+    1.0,
+    1.0,
+    1.0,
+    1.0,
+    1.0,
+    1.0,
+    1.0,
+    1.0,
+    1.0,
+    1.0,
+    1.0,
+    1.0,
+    1.0
+   ]
   },
   {
    "id": "S-BG-7900",
@@ -1464,7 +1701,39 @@
     "stab": "0.828",
     "cc": "0.001 vs underlying",
     "fit": 1.0
-   }
+   },
+   "series": [
+    1.0,
+    1.0,
+    1.0,
+    1.0,
+    1.0,
+    1.0,
+    1.0,
+    1.0,
+    1.0,
+    1.0,
+    1.0,
+    1.0,
+    1.0,
+    1.0,
+    1.0,
+    1.0,
+    1.0,
+    1.0,
+    1.0,
+    1.0,
+    1.0,
+    1.0,
+    1.0,
+    1.0,
+    1.0,
+    1.0,
+    1.0,
+    1.0,
+    1.0,
+    1.0
+   ]
   },
   {
    "id": "S-BG-7903",
@@ -1506,7 +1775,39 @@
     "stab": "0.372",
     "cc": "1.000 vs underlying",
     "fit": 0.999
-   }
+   },
+   "series": [
+    1.0,
+    1.0,
+    1.0,
+    1.0,
+    1.0,
+    1.0,
+    1.0,
+    1.0,
+    1.0,
+    1.0,
+    1.0,
+    1.0,
+    1.0,
+    1.0,
+    1.0,
+    1.0,
+    1.0,
+    1.0,
+    1.0,
+    1.0,
+    1.0,
+    1.0,
+    1.0,
+    1.0,
+    1.0,
+    1.0,
+    1.0,
+    1.0,
+    1.0,
+    1.0
+   ]
   },
   {
    "id": "S-BG-8878",
@@ -1515,7 +1816,7 @@
    "tf": "1d",
    "sym": "ABBN.SW",
    "st": "HOLDING_AT_T1",
-   "w": "paper equity 1.0000",
+   "w": "paper equity 0.9994",
    "rec": "spec ff15b08706c2d843 sealed at admission 2026-09-11",
    "stations": [
     [
@@ -1528,7 +1829,7 @@
     ],
     [
      "T1 paper",
-     "held=False"
+     "held=True"
     ],
     [
      "T2 gate",
@@ -1548,9 +1849,77 @@
     "stab": "0.874",
     "cc": "0.537 vs underlying",
     "fit": 0.975
-   }
+   },
+   "series": [
+    1.0,
+    1.0,
+    1.0,
+    1.0,
+    1.0,
+    1.0,
+    1.0,
+    1.0,
+    1.0,
+    1.0,
+    1.0,
+    1.0,
+    1.0,
+    1.0,
+    1.0,
+    1.0,
+    1.0,
+    1.0,
+    1.0,
+    1.0,
+    1.0,
+    1.0,
+    1.0,
+    1.0,
+    1.0,
+    1.0,
+    1.0,
+    0.9994,
+    0.9994,
+    0.9994
+   ]
   }
  ],
- "asOf": "Tue 15 Sep, 16:09 · tester cycle 2026-09-15",
- "tick": "render_pages · 16:09:38 · ledgers → L · 58 sections live · one file, re-read each tick"
+ "receipts": {
+  "count": 8,
+  "posture": "VALID",
+  "recent": [
+   {
+    "id": "rcp:35e067b89d19",
+    "kind": "drill",
+    "t": "2026-09-16",
+    "signed": false
+   },
+   {
+    "id": "rcp:0444cd622391",
+    "kind": "fill",
+    "t": "2026-05-31",
+    "signed": false
+   },
+   {
+    "id": "rcp:167d5bcbaac7",
+    "kind": "fill",
+    "t": "2026-06-06",
+    "signed": false
+   },
+   {
+    "id": "rcp:41b900a1712e",
+    "kind": "fill",
+    "t": "2026-06-01",
+    "signed": false
+   },
+   {
+    "id": "rcp:42ff7db12169",
+    "kind": "fill",
+    "t": "2026-06-01",
+    "signed": false
+   }
+  ]
+ },
+ "asOf": "Wed 16 Sep, 13:47 · tester cycle 2026-09-16",
+ "tick": "render_pages · 13:47:42 · ledgers → L · 59 sections live · one file, re-read each tick"
 }

@@ -30,7 +30,7 @@ LSCHEMA = os.path.join(ROOT, "contract", "l.schema.json")
 INPUTS = os.path.join(ROOT, "contract", "inputs.schema.json")
 SKILL = os.path.join(ROOT, ".claude", "skills", "apex-contract", "SKILL.md")
 
-EXPECTED_KEYS = 58
+EXPECTED_KEYS = 59   # 1.10.0: +receipts (CR-027), strategies now in base L (CR-026)
 
 
 def _node() -> str:

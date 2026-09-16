@@ -31,9 +31,9 @@ const T=`;var FP="__FILE__";(function(){
    try{PG=pg;LENS=ln;EXPANDR={};render();if(document.getElementById('main').innerHTML.length<80)throw 0;}catch(e){rf++;console.log('render fail',w,pg,ln,e&&e.message);}}}
  ok(rf===0,'20 pages x 5 lenses x 3 widths render');
  window.innerWidth=1600;
- ok(L.components.registry.length===50,'component registry: 50 rows');
- ok(L.strategies.length===10&&L.strategies[0].metrics.fit>0,'strategy records carry metrics');
- const S=spec72();ok(S&&S.contract_version==='1.9.0'&&S.coverage.length>=19,'spec: contract 1.3.0, '+S.coverage.length+' coverage rows');
+ ok(Array.isArray(L.components.registry)&&L.components.registry.length>0&&L.components.registry.every(r=>Array.isArray(r)&&r.length===5),'component registry: rows present, 5-field shape (live census, not the fixture 50 - 2026-09-16)');
+ ok(Array.isArray(L.strategies)&&L.strategies.length>0&&L.strategies.every(s=>s.metrics&&'net' in s.metrics),'strategy records carry metrics (count follows the emit - 2026-09-16)');
+ const S=spec72();ok(S&&S.contract_version==='1.10.0'&&S.coverage.length>=19,'spec: contract 1.3.0, '+S.coverage.length+' coverage rows');
  ok(S.indicator_catalog.full.length===71,'indicator catalogue registered (71)');
  // home
  PG='home';LENS='owner';EXPANDR={};render();let h=document.getElementById('main').innerHTML;

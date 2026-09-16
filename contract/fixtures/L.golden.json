@@ -1,4 +1,45 @@
 {
+ "receipts": {
+  "count": 0,
+  "posture": "EMPTY",
+  "recent": []
+ },
+ "strategies": [
+  {
+   "id": "FIX-1",
+   "n": "fixture strategy (schema seed)",
+   "fam": "seed",
+   "tf": "1d",
+   "sym": "SEED",
+   "st": "T1 paper",
+   "w": "paper book",
+   "rec": "fixture seed",
+   "stations": [
+    [
+     "intake",
+     "passed"
+    ]
+   ],
+   "exam": null,
+   "verdicts": [],
+   "metrics": {
+    "net": "+0.0%",
+    "cagr": "0.00%",
+    "pf": "0.00",
+    "retdd": "0.00",
+    "maxdd": "0.0%",
+    "trades": 0,
+    "win": "0.0%",
+    "stab": "0.000",
+    "cc": "0.000 vs underlying",
+    "fit": 0
+   },
+   "series": [
+    1,
+    1
+   ]
+  }
+ ],
  "asOf": "Tue 3 Sep, 09:52",
  "money": {
   "total": 13420,
@@ -76,7 +117,8 @@
   "ret": "+9.8%",
   "bench": "+2.1%",
   "worst": "−4.2%",
-  "ceiling": "−8%"
+  "ceiling": "−8%",
+  "dd_now": "fixture — not a measurement"
  },
  "gaps": [
   "Crowding unmeasured — sizing stays capped",
@@ -965,519 +1007,6 @@
    ]
   ]
  },
- "strategies": [
-  {
-   "id": "M12-3",
-   "n": "M12-3 · fast trend",
-   "fam": "Trend",
-   "tf": "1h",
-   "sym": "SOL-USD",
-   "st": "allocated",
-   "w": "slot 1 · live paper",
-   "rec": "rcp-8f2a91 · sealed at spawn",
-   "stations": [
-    [
-     "Data window",
-     "filled"
-    ],
-    [
-     "Cost assumption",
-     "filled"
-    ],
-    [
-     "Crowding treatment",
-     "filled"
-    ],
-    [
-     "Regime labels",
-     "filled"
-    ]
-   ],
-   "exam": {
-    "g": [
-     1,
-     1,
-     1,
-     1,
-     1
-    ],
-    "dsr": "0.31",
-    "n": "41 eff (58 raw · 3 clusters)",
-    "pbo": "12%",
-    "kc": "KC1–KC5 open",
-    "f28": [
-     "cost 1.6×",
-     "vol ½",
-     "gap 2.2σ",
-     "regime flip",
-     "crowding 3×"
-    ]
-   },
-   "trust": {
-    "cons": "0.81 — steady across thirds",
-    "dd": "−4.1% worst, inside profile",
-    "stag": "none — still learning at the edges",
-    "wig": "wiggle 0.9 — parameters not knife-edge"
-   },
-   "stress": [
-    "flash-crash −2.1% ✓",
-    "liquidity-drought +0.4% AMBER — size capped",
-    "fee-shock ✓"
-   ],
-   "alloc": "E 0.9 × W 0.8 × D 0.6 ÷ F 2 = 0.216 · slot 1",
-   "verdicts": [
-    [
-     "V-102 · matured 12 Aug",
-     "VINDICATED — flagged before the fade"
-    ]
-   ],
-   "metrics": {
-    "net": "+£412",
-    "cagr": "21.4%",
-    "pf": "1.62",
-    "retdd": "3.1",
-    "maxdd": "-4.1%",
-    "trades": 58,
-    "win": "54%",
-    "stab": "0.81",
-    "cc": "6/6",
-    "fit": 78
-   }
-  },
-  {
-   "id": "G-07",
-   "n": "G-07 · carry",
-   "fam": "Carry",
-   "tf": "1d",
-   "sym": "PAXG-USD",
-   "st": "allocated",
-   "w": "slot 2 · live paper",
-   "rec": "rcp-2c77e0",
-   "stations": [
-    [
-     "All stations",
-     "filled"
-    ]
-   ],
-   "exam": {
-    "g": [
-     1,
-     1,
-     1,
-     1,
-     1
-    ],
-    "dsr": "0.24",
-    "n": "36 eff",
-    "pbo": "18%",
-    "kc": "open",
-    "f28": [
-     "cost 1.4×",
-     "vol ⅔",
-     "gap 1.8σ",
-     "regime flip",
-     "crowding 2×"
-    ]
-   },
-   "trust": {
-    "cons": "0.77",
-    "dd": "−2.9% worst",
-    "stag": "watch — flat six weeks",
-    "wig": "0.8"
-   },
-   "stress": [
-    "all classes ✓ · worst margin +1.9%"
-   ],
-   "alloc": "E 0.6 × W 0.9 × D 0.8 ÷ F 4 = 0.108 · slot 2",
-   "verdicts": [
-    [
-     "V-98 · matured 30 Jul",
-     "WRONG — flagged, no fade · precision debited"
-    ]
-   ],
-   "metrics": {
-    "net": "+£238",
-    "cagr": "12.9%",
-    "pf": "1.48",
-    "retdd": "2.6",
-    "maxdd": "-2.9%",
-    "trades": 44,
-    "win": "61%",
-    "stab": "0.77",
-    "cc": "6/6",
-    "fit": 71
-   }
-  },
-  {
-   "id": "B-4",
-   "n": "B-4 · breakout",
-   "fam": "Breakout",
-   "tf": "4h",
-   "sym": "BTC-USD",
-   "st": "passed",
-   "w": "held by hysteresis — needs +15%",
-   "rec": "rcp-51b3aa",
-   "stations": [
-    [
-     "All stations",
-     "filled"
-    ]
-   ],
-   "exam": {
-    "g": [
-     1,
-     1,
-     1,
-     1,
-     1
-    ],
-    "dsr": "0.19",
-    "n": "29 eff",
-    "pbo": "22%",
-    "kc": "open",
-    "f28": [
-     "cost 1.3×",
-     "vol ½",
-     "gap 2.0σ",
-     "regime flip",
-     "crowding 2×"
-    ]
-   },
-   "trust": {
-    "cons": "0.72",
-    "dd": "−5.0% worst",
-    "stag": "none",
-    "wig": "0.7 — watch the knife-edge"
-   },
-   "stress": [
-    "fee-shock +0.2% AMBER"
-   ],
-   "alloc": "0.084 — loser kept on the table, counterfactual shown",
-   "verdicts": [],
-   "metrics": {
-    "net": "+£101",
-    "cagr": "9.8%",
-    "pf": "1.31",
-    "retdd": "1.9",
-    "maxdd": "-5.0%",
-    "trades": 36,
-    "win": "49%",
-    "stab": "0.72",
-    "cc": "5/6",
-    "fit": 63
-   }
-  },
-  {
-   "id": "C-3",
-   "n": "C-3 · slow trend",
-   "fam": "Trend",
-   "tf": "1d",
-   "sym": "BTC-USD",
-   "st": "pilot-ready",
-   "w": "awaits envelope signature",
-   "rec": "rcp-90d1f4",
-   "stations": [
-    [
-     "All stations",
-     "filled"
-    ]
-   ],
-   "exam": {
-    "g": [
-     1,
-     1,
-     1,
-     1,
-     1
-    ],
-    "dsr": "0.27",
-    "n": "33 eff",
-    "pbo": "15%",
-    "kc": "open",
-    "f28": [
-     "cost 1.5×",
-     "vol ½",
-     "gap 2.1σ",
-     "regime flip",
-     "crowding 2×"
-    ]
-   },
-   "trust": {
-    "cons": "0.79",
-    "dd": "−3.3%",
-    "stag": "none",
-    "wig": "0.85"
-   },
-   "stress": [
-    "all ✓"
-   ],
-   "alloc": "queued — enters the table on pilot",
-   "verdicts": [],
-   "metrics": {
-    "net": "+£187",
-    "cagr": "11.2%",
-    "pf": "1.44",
-    "retdd": "2.8",
-    "maxdd": "-3.3%",
-    "trades": 39,
-    "win": "57%",
-    "stab": "0.79",
-    "cc": "6/6",
-    "fit": 69
-   }
-  },
-  {
-   "id": "S-2",
-   "n": "S-2 · trend, non-crypto",
-   "fam": "Trend",
-   "tf": "4h",
-   "sym": "—",
-   "st": "under exam",
-   "w": "gate 2 of 5 · data thin (B7)",
-   "rec": "rcp-aa1093",
-   "stations": [
-    [
-     "Data window",
-     "filled"
-    ],
-    [
-     "Cost assumption",
-     "filled"
-    ]
-   ],
-   "exam": {
-    "g": [
-     1,
-     1,
-     0,
-     0,
-     0
-    ],
-    "dsr": "—",
-    "n": "26 eff — shortfall, remedy filed",
-    "pbo": "—",
-    "kc": "at door 2",
-    "f28": []
-   },
-   "verdicts": [],
-   "metrics": {
-    "net": "—",
-    "cagr": "—",
-    "pf": "—",
-    "retdd": "—",
-    "maxdd": "—",
-    "trades": 26,
-    "win": "—",
-    "stab": "—",
-    "cc": "2/6",
-    "fit": 0
-   }
-  },
-  {
-   "id": "N-9",
-   "n": "N-9 · vol-breakout",
-   "fam": "Breakout",
-   "tf": "1h",
-   "sym": "ETH-USD",
-   "st": "at station",
-   "w": "BLOCKED — SPEC SILENT",
-   "rec": "rcp-3e8c12",
-   "stations": [
-    [
-     "Data window",
-     "filled"
-    ],
-    [
-     "Cost assumption",
-     "filled"
-    ],
-    [
-     "Crowding treatment",
-     "SPEC SILENT — advancement blocked: the spec names no treatment, so no station may assume one"
-    ],
-    [
-     "Regime labels",
-     "waiting"
-    ]
-   ],
-   "exam": null,
-   "verdicts": [],
-   "metrics": {
-    "net": "—",
-    "cagr": "—",
-    "pf": "—",
-    "retdd": "—",
-    "maxdd": "—",
-    "trades": 0,
-    "win": "—",
-    "stab": "—",
-    "cc": "0/6",
-    "fit": 0
-   }
-  },
-  {
-   "id": "E-1",
-   "n": "E-1 · your belief spawn",
-   "fam": "Trend",
-   "tf": "1h",
-   "sym": "SOL-USD",
-   "st": "spawned",
-   "w": "[shadow] · queued for the batch",
-   "rec": "rcp-shadow-77",
-   "stations": [
-    [
-     "Registered via the trial registry",
-     "counted"
-    ]
-   ],
-   "exam": null,
-   "verdicts": [],
-   "metrics": {
-    "net": "—",
-    "cagr": "—",
-    "pf": "—",
-    "retdd": "—",
-    "maxdd": "—",
-    "trades": 0,
-    "win": "—",
-    "stab": "—",
-    "cc": "0/6",
-    "fit": 0
-   }
-  },
-  {
-   "id": "B-7",
-   "n": "B-7 · breakout variant",
-   "fam": "Breakout",
-   "tf": "1h",
-   "sym": "BTC-USD",
-   "st": "retired",
-   "w": "died at door KC2",
-   "rec": "rcp-1f0be2",
-   "stations": [
-    [
-     "All stations",
-     "filled"
-    ]
-   ],
-   "exam": {
-    "g": [
-     1,
-     1,
-     0,
-     0,
-     0
-    ],
-    "dsr": "−0.04",
-    "n": "22 eff",
-    "pbo": "61%",
-    "kc": "KC2 ✗ — the exam ends there",
-    "f28": []
-   },
-   "death": "Cause of death: knowledge-check 2 — the effect vanished on unseen data. A clean kill outranks a weak pass; the trial was counted, the bar rose for everyone after.",
-   "verdicts": [],
-   "metrics": {
-    "net": "-£38",
-    "cagr": "-2.1%",
-    "pf": "0.94",
-    "retdd": "-0.3",
-    "maxdd": "-7.2%",
-    "trades": 22,
-    "win": "41%",
-    "stab": "0.44",
-    "cc": "2/6",
-    "fit": 11
-   }
-  },
-  {
-   "id": "M-3",
-   "n": "M-3 · multi-asset",
-   "fam": "Multi",
-   "tf": "1d",
-   "sym": "—",
-   "st": "retired",
-   "w": "no incremental edge",
-   "rec": "rcp-c4519d",
-   "stations": [
-    [
-     "All stations",
-     "filled"
-    ]
-   ],
-   "exam": {
-    "g": [
-     1,
-     1,
-     1,
-     1,
-     0
-    ],
-    "dsr": "0.11",
-    "n": "31 eff",
-    "pbo": "34%",
-    "kc": "open",
-    "f28": []
-   },
-   "death": "Cause of death: the simplicity gate. Decomposition — passive 62% · diversification 31% · selection 7%. The singles-twin matched it; a multi keeps its slot only for edge the twin cannot replicate (R-CL-28/29).",
-   "verdicts": [],
-   "metrics": {
-    "net": "+£64",
-    "cagr": "4.0%",
-    "pf": "1.12",
-    "retdd": "0.9",
-    "maxdd": "-4.6%",
-    "trades": 31,
-    "win": "52%",
-    "stab": "0.61",
-    "cc": "4/6",
-    "fit": 28
-   }
-  },
-  {
-   "id": "K-2",
-   "n": "K-2 · mean-revert",
-   "fam": "Mean-revert",
-   "tf": "1h",
-   "sym": "SOL-USD",
-   "st": "retired",
-   "w": "three clean kills",
-   "rec": "rcp-77aa08",
-   "stations": [
-    [
-     "All stations",
-     "filled"
-    ]
-   ],
-   "exam": {
-    "g": [
-     1,
-     1,
-     1,
-     0,
-     0
-    ],
-    "dsr": "0.02",
-    "n": "24 eff",
-    "pbo": "48%",
-    "kc": "stopped at 3",
-    "f28": []
-   },
-   "death": "Cause of death: three clean kills on unseen data, retirement accepted from the agent’s recommendation — signed inp-0451.",
-   "verdicts": [],
-   "metrics": {
-    "net": "-£12",
-    "cagr": "-0.8%",
-    "pf": "0.98",
-    "retdd": "-0.1",
-    "maxdd": "-3.8%",
-    "trades": 24,
-    "win": "47%",
-    "stab": "0.51",
-    "cc": "3/6",
-    "fit": 16
-   }
-  }
- ],
  "positions": [
   {
    "sym": "SOL-USD",
@@ -2177,6 +1706,6 @@
   ]
  },
  "meta": {
-  "contract_version": "1.9.0"
+  "contract_version": "1.10.0"
  }
 }

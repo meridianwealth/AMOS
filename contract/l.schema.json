@@ -1,9 +1,146 @@
 {
  "$schema": "http://json-schema.org/draft-07/schema#",
  "title": "APEX L contract",
- "contract_version": "1.9.0",
+ "contract_version": "1.10.0",
  "type": "object",
  "properties": {
+  "receipts": {
+   "type": "object",
+   "properties": {
+    "count": {
+     "type": "number"
+    },
+    "posture": {
+     "type": "string"
+    },
+    "recent": {
+     "type": "array"
+    }
+   },
+   "required": [
+    "count",
+    "posture",
+    "recent"
+   ],
+   "additionalProperties": false
+  },
+  "strategies": {
+   "type": "array",
+   "items": {
+    "type": "object",
+    "properties": {
+     "id": {
+      "type": "string"
+     },
+     "n": {
+      "type": "string"
+     },
+     "fam": {
+      "type": "string"
+     },
+     "tf": {
+      "type": "string"
+     },
+     "sym": {
+      "type": "string"
+     },
+     "st": {
+      "type": "string"
+     },
+     "w": {
+      "type": "string"
+     },
+     "rec": {
+      "type": "string"
+     },
+     "stations": {
+      "type": "array",
+      "items": {
+       "type": "array",
+       "items": {
+        "type": "string"
+       }
+      }
+     },
+     "exam": {
+      "type": "null"
+     },
+     "verdicts": {
+      "type": "array"
+     },
+     "metrics": {
+      "type": "object",
+      "properties": {
+       "net": {
+        "type": "string"
+       },
+       "cagr": {
+        "type": "string"
+       },
+       "pf": {
+        "type": "string"
+       },
+       "retdd": {
+        "type": "string"
+       },
+       "maxdd": {
+        "type": "string"
+       },
+       "trades": {
+        "type": "number"
+       },
+       "win": {
+        "type": "string"
+       },
+       "stab": {
+        "type": "string"
+       },
+       "cc": {
+        "type": "string"
+       },
+       "fit": {
+        "type": "number"
+       }
+      },
+      "required": [
+       "net",
+       "cagr",
+       "pf",
+       "retdd",
+       "maxdd",
+       "trades",
+       "win",
+       "stab",
+       "cc",
+       "fit"
+      ],
+      "additionalProperties": false
+     },
+     "series": {
+      "type": "array",
+      "items": {
+       "type": "number"
+      }
+     }
+    },
+    "required": [
+     "id",
+     "n",
+     "fam",
+     "tf",
+     "sym",
+     "st",
+     "w",
+     "rec",
+     "stations",
+     "exam",
+     "verdicts",
+     "metrics",
+     "series"
+    ],
+    "additionalProperties": false
+   }
+  },
   "asOf": {
    "type": "string"
   },
@@ -141,13 +278,17 @@
     },
     "ceiling": {
      "type": "string"
+    },
+    "dd_now": {
+     "type": "string"
     }
    },
    "required": [
     "ret",
     "bench",
     "worst",
-    "ceiling"
+    "ceiling",
+    "dd_now"
    ],
    "additionalProperties": false
   },
@@ -1087,196 +1228,6 @@
    ],
    "additionalProperties": false
   },
-  "strategies": {
-   "type": "array",
-   "items": {
-    "type": "object",
-    "properties": {
-     "id": {
-      "type": "string"
-     },
-     "n": {
-      "type": "string"
-     },
-     "fam": {
-      "type": "string"
-     },
-     "tf": {
-      "type": "string"
-     },
-     "sym": {
-      "type": "string"
-     },
-     "st": {
-      "type": "string"
-     },
-     "w": {
-      "type": "string"
-     },
-     "rec": {
-      "type": "string"
-     },
-     "stations": {
-      "type": "array",
-      "items": {
-       "type": "array",
-       "items": {
-        "type": "string"
-       }
-      }
-     },
-     "exam": {
-      "type": [
-       "null",
-       "object"
-      ],
-      "properties": {
-       "g": {
-        "type": "array",
-        "items": {
-         "type": "number"
-        }
-       },
-       "dsr": {
-        "type": "string"
-       },
-       "n": {
-        "type": "string"
-       },
-       "pbo": {
-        "type": "string"
-       },
-       "kc": {
-        "type": "string"
-       },
-       "f28": {
-        "type": "array",
-        "items": {
-         "type": "string"
-        }
-       }
-      },
-      "required": [
-       "g",
-       "dsr",
-       "n",
-       "pbo",
-       "kc",
-       "f28"
-      ],
-      "additionalProperties": false
-     },
-     "trust": {
-      "type": "object",
-      "properties": {
-       "cons": {
-        "type": "string"
-       },
-       "dd": {
-        "type": "string"
-       },
-       "stag": {
-        "type": "string"
-       },
-       "wig": {
-        "type": "string"
-       }
-      },
-      "required": [
-       "cons",
-       "dd",
-       "stag",
-       "wig"
-      ],
-      "additionalProperties": false
-     },
-     "stress": {
-      "type": "array",
-      "items": {
-       "type": "string"
-      }
-     },
-     "alloc": {
-      "type": "string"
-     },
-     "verdicts": {
-      "type": "array",
-      "items": {
-       "type": "array",
-       "items": {
-        "type": "string"
-       }
-      }
-     },
-     "metrics": {
-      "type": "object",
-      "properties": {
-       "net": {
-        "type": "string"
-       },
-       "cagr": {
-        "type": "string"
-       },
-       "pf": {
-        "type": "string"
-       },
-       "retdd": {
-        "type": "string"
-       },
-       "maxdd": {
-        "type": "string"
-       },
-       "trades": {
-        "type": "number"
-       },
-       "win": {
-        "type": "string"
-       },
-       "stab": {
-        "type": "string"
-       },
-       "cc": {
-        "type": "string"
-       },
-       "fit": {
-        "type": "number"
-       }
-      },
-      "required": [
-       "net",
-       "cagr",
-       "pf",
-       "retdd",
-       "maxdd",
-       "trades",
-       "win",
-       "stab",
-       "cc",
-       "fit"
-      ],
-      "additionalProperties": false
-     },
-     "death": {
-      "type": "string"
-     }
-    },
-    "required": [
-     "id",
-     "n",
-     "fam",
-     "tf",
-     "sym",
-     "st",
-     "w",
-     "rec",
-     "stations",
-     "exam",
-     "verdicts",
-     "metrics"
-    ],
-    "additionalProperties": false
-   }
-  },
   "positions": {
    "type": "array",
    "items": {
@@ -1640,6 +1591,7 @@
   "parts",
   "perf",
   "positions",
+  "receipts",
   "recon",
   "remedy",
   "runbooks",
