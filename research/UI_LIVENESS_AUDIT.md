@@ -108,3 +108,13 @@ PROPOSED, unsigned. No [SIM] badge on the surface today.
 fully swept. Sub-tab-revealed text was element-verdict'd but not line-classified against
 the mutated bridge (the click sweep polluted client state between bridges); the clean
 differential of addendum 282 + today's re-runs carry the line classification.
+
+## CLOSING VERIFICATION (2026-09-16, post-rebind — the exhaustive pass)
+Full button sweep, NO per-page cap, ticker frozen (?seed=), POSTs intercepted (31, none written):
+- **Every one of 21 pages is non-identical under total digit mutation** (liveness holds end to end; strat 27 live lines, work 90, trade 42).
+- **17 "dead" controls all verified as method blind-spots**, not bugs: setTheme (onyx->midnight, 303 chars CSS — my innerText/HTML-length diff can't see CSS), tkgSet 1->5, pitSet now->enacted, part dossiers (open+body), all WORK; uiScale(100)/gmode('local')/tkgSet(1) are no-ops because already-selected; canvas clicks (gClick/chTap/cwClick) need coordinates. The ONE genuine silent no-op: view-only fx screener rows (scrTap false) — arguably by-design (view-only must not open a ticket) but should state why.
+- **Reindex artifacts** (trade 49, parts 40, const 22 "not clickable in place"): elements re-render and reindex between enumerate and click — a HARNESS limit, not dead controls; the parts dossiers and const clauses were confirmed working by direct state probe.
+- **Store-truth value fidelity: 9/9** — receipts.count==chain rows, strategy metrics/series==tester stores, components.total==65 matrix rows, stress rcp on the chain, compliance.pending derived, workorder ids in store. Every rendered value recomputes from its backend store.
+
+### REAL FINDING surfaced by the store-truth pass (not a liveness bug)
+`measure_strategy_metrics.py` **net% is implausible for 6 of 8 strategies** (S-BG-7903 = 30,128,317%; S-BG-0238 = 158,322%; S-BG-0239 = 48,502% against its true +9.6% paper equity). The databank renders them faithfully — liveness correct, MEASUREMENT wrong (compounding/scale bug). Filed WO-2026-09-16-METRIC-NET. The net column means nothing until the metric is fixed.
