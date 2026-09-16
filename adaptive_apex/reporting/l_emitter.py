@@ -599,44 +599,79 @@ def _grade_component(root: str, row: dict, test_imports: set) -> tuple:
     return "watch", f"{len(refs)} ref(s) present, no test imports it"
 
 
+#: subpackage -> crew, so every real module maps to one of the four
+#: crews. Complete cover of the adaptive_apex tree (2026-09-16).
+_AREA_CREW = {
+    "prospecting": "Look", "data_vendors": "Look", "series": "Look",
+    "features": "Look", "indicators": "Look",
+    "runtime": "Make", "execution": "Make", "connectors": "Make",
+    "strategy": "Make", "alpha": "Make",
+    "testing": "Prove", "strategy_testing": "Prove", "research": "Prove",
+    "stats": "Prove", "replay": "Prove",
+    "health": "Health", "governance": "Health", "compliance": "Health",
+    "contracts": "Health", "evidence": "Health", "reporting": "Health",
+}
+
+
+def _first_doc_sentence(path: str) -> str:
+    """First sentence of a module's docstring — its own description of
+    what it is. Cheap parse; no import."""
+    try:
+        src = open(path, encoding="utf-8").read(4000)
+    except OSError:
+        return ""
+    import re
+    m = re.search(r'"""(.+?)"""', src, re.S) or \
+        re.search(r"'''(.+?)'''", src, re.S)
+    if not m:
+        return ""
+    doc = " ".join(m.group(1).split())
+    for stop in (". ", " — ", " - "):
+        if stop in doc:
+            return doc.split(stop)[0][:100]
+    return doc[:100]
+
+
 def _components(root: str) -> Optional[dict]:
-    """C9 (2026-09-16): a REAL per-part grade — present+tested (ok),
-    present+untested (watch), or a missing ref (absent) — measured from
-    the filesystem and the test suite, not the uniform `status` field or
-    the truth_level maturity claim (which the store does not back as
-    health). A missing matrix omits the key (fixture-fed, [SIM])."""
-    matrix = _read_json(os.path.join(root,
-                                     "data/health/capability_matrix.json"))
-    if matrix is None:
+    """C9 + completeness (2026-09-16): the FULL component census — every
+    module under adaptive_apex/ (the harness `scenarios/` excluded), not
+    the curated 65-row capability matrix which missed the regime
+    estimator, backtester, cost registry, connectors and more. Each is
+    graded REALLY: present+tested (ok) vs present+untested (watch),
+    measured from the filesystem + the test-import index. Crew is the
+    module's own subpackage. A missing tree omits the key (fixture [SIM])."""
+    import glob
+    base = os.path.join(root, "adaptive_apex")
+    if not os.path.isdir(base):
         return None
-    rows = matrix.get("rows") or []
     test_imports = _test_import_index(root)
-    graded = watch = notgraded = 0
+    graded = watch = 0
     sample = []
     registry = []
-    for row in rows:
-        grade, basis = _grade_component(root, row, test_imports)
+    paths = sorted(glob.glob(os.path.join(base, "**", "*.py"),
+                             recursive=True))
+    for p in paths:
+        rel = os.path.relpath(p, root).replace("\\", "/")
+        if rel.endswith("__init__.py") or "/scenarios/" in rel:
+            continue
+        area = rel.split("/")[1] if rel.count("/") >= 1 else "runtime"
+        crew = _AREA_CREW.get(area, "Make")
+        grade, basis = _grade_component(root, {"implementation_refs": [rel]},
+                                        test_imports)
+        # a scanned module always EXISTS, so grade is ok|watch, never absent
         if grade == "ok":
             graded += 1
-        elif grade == "watch":
-            watch += 1
         else:
-            notgraded += 1
-        name = (row.get("name") or row.get("capability")
-                or (row.get("implementation_refs") or ["unnamed"])[0])
-        short = str(name).split("/")[-1]
-        # C9 completion (2026-09-16): the FULL 65-row registry the parts
-        # page renders — real grade + crew, never the CATALOG50 fixture.
-        # health word matches the page's vocab (fine/watch/absent);
-        # crew is derived from the part's own module area.
-        health = {"ok": "fine", "watch": "watch",
-                  "absent": "absent"}[grade]
-        registry.append([short, basis, _component_crew(row), health, 0])
+            grade = "watch"
+            watch += 1
+        name = rel[len("adaptive_apex/"):]
+        desc = _first_doc_sentence(p) or basis
+        health = "fine" if grade == "ok" else "watch"
+        registry.append([name, desc, crew, health, 0])
         if len(sample) < 4:
-            sample.append([short, grade, basis])
-    return {"total": len(rows), "graded": graded, "watch": watch,
-            "notGraded": notgraded, "sample": sample,
-            "registry": registry}
+            sample.append([name, grade, basis])
+    return {"total": len(registry), "graded": graded, "watch": watch,
+            "notGraded": 0, "sample": sample, "registry": registry}
 
 
 def _component_crew(row: dict) -> str:
