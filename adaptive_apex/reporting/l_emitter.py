@@ -613,6 +613,7 @@ def _components(root: str) -> Optional[dict]:
     test_imports = _test_import_index(root)
     graded = watch = notgraded = 0
     sample = []
+    registry = []
     for row in rows:
         grade, basis = _grade_component(root, row, test_imports)
         if grade == "ok":
@@ -621,12 +622,48 @@ def _components(root: str) -> Optional[dict]:
             watch += 1
         else:
             notgraded += 1
+        name = (row.get("name") or row.get("capability")
+                or (row.get("implementation_refs") or ["unnamed"])[0])
+        short = str(name).split("/")[-1]
+        # C9 completion (2026-09-16): the FULL 65-row registry the parts
+        # page renders — real grade + crew, never the CATALOG50 fixture.
+        # health word matches the page's vocab (fine/watch/absent);
+        # crew is derived from the part's own module area.
+        health = {"ok": "fine", "watch": "watch",
+                  "absent": "absent"}[grade]
+        registry.append([short, basis, _component_crew(row), health, 0])
         if len(sample) < 4:
-            name = (row.get("name") or row.get("capability")
-                    or (row.get("implementation_refs") or ["unnamed"])[0])
-            sample.append([str(name).split("/")[-1], grade, basis])
+            sample.append([short, grade, basis])
     return {"total": len(rows), "graded": graded, "watch": watch,
-            "notGraded": notgraded, "sample": sample}
+            "notGraded": notgraded, "sample": sample,
+            "registry": registry}
+
+
+def _component_crew(row: dict) -> str:
+    """A part's crew, derived from where its code lives — real, not a
+    fixture label. Look=prospecting, Make=creation/research,
+    Prove=testing, Health=assurance/health/runtime."""
+    # the component NAME is the authoritative area (its own module
+    # namespace); refs are a weaker fallback since a part can import
+    # across areas (health.ledger imports a prospecting helper, but it
+    # is a Health part).
+    name = str(row.get("name") or "").lower()
+    refs = " ".join(row.get("implementation_refs") or []).lower()
+    for area, crew in (("health", "Health"), ("assurance", "Health"),
+                       ("prospect", "Look"), ("fabric", "Look"),
+                       ("catalogue", "Look"),
+                       ("testing", "Prove"), ("tester", "Prove"),
+                       ("scorecard", "Prove"),
+                       ("research", "Make"), ("creation", "Make"),
+                       ("background", "Make"), ("spawn", "Make")):
+        if name.startswith(area) or ("." + area) in name:
+            return crew
+    for area, crew in (("prospect", "Look"), ("testing", "Prove"),
+                       ("research", "Make"), ("creation", "Make"),
+                       ("background", "Make"), ("health", "Health")):
+        if area in refs:
+            return crew
+    return "Health"
 
 
 def _drift(root: str) -> dict:
