@@ -132,6 +132,23 @@ class Bridge(BaseHTTPRequestHandler):
                              "problems": problems[:10]})
             return
         os.makedirs(STATE_DIR, exist_ok=True)
+        # MX-07 integrity scan on the ledger before it grows (owed
+        # finding, adversarial replay 2026-09-15): a torn or non-JSON
+        # tail line is DISCLOSED and the append refused — appending
+        # after garbage would bury the tamper under fresh rows. Repair
+        # is an operator act; the bridge never rewrites the ledger.
+        try:
+            with open(INPUTS_LEDGER, encoding="utf-8") as fh:
+                tail = [l for l in fh.read().split("\n") if l != ""]
+            if tail:
+                json.loads(tail[-1])
+        except FileNotFoundError:
+            pass
+        except (json.JSONDecodeError, OSError):
+            self._json(503, {"error": "INTEGRITY: inputs ledger tail "
+                                      "does not parse — append refused, "
+                                      "operator repair required"})
+            return
         with open(INPUTS_LEDGER, "a", encoding="utf-8", newline="\n") as fh:
             fh.write(json.dumps(record, ensure_ascii=False) + "\n")
         self._json(200, {"id": record["id"], "state": "queued"})
