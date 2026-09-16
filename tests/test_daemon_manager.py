@@ -58,7 +58,7 @@ def test_stale_code_is_flagged(tmp_path, monkeypatch, capsys):
         monkeypatch.setattr(dm, "_head_commit", lambda: "commitBBBB")
         rc = dm.status()
         out = capsys.readouterr().out
-        assert "STALE CODE" in out and rc == 1
+        assert "STALE COMMIT" in out and rc == 1
     finally:
         dm.stop("dummy")
 
@@ -102,5 +102,28 @@ def test_ensure_is_idempotent(tmp_path, monkeypatch):
         dm.ensure()                                   # second call: no dup
         rec2 = dm._read_pid("dummy")
         assert rec1["pid"] == rec2["pid"]
+    finally:
+        dm.stop("dummy")
+
+
+def test_ensure_auto_restarts_on_source_change(tmp_path, monkeypatch):
+    """The change-monitor: a running loop whose watched source changed is
+    auto-restarted by ensure(); an unchanged one is skipped (no churn)."""
+    dm = _load(tmp_path, monkeypatch)
+    # watch the dummy loop's own script; edit it -> fingerprint changes
+    monkeypatch.setattr(dm, "_SHARED_WATCH", ())
+    try:
+        dm.start("dummy")
+        pid1 = dm._read_pid("dummy")["pid"]
+        # unchanged -> ensure skips (same pid)
+        dm.ensure()
+        assert dm._read_pid("dummy")["pid"] == pid1
+        # edit the watched source -> ensure must restart (new pid)
+        (tmp_path / "scripts" / "dummy_loop.py").write_text(
+            "import time\nwhile True: time.sleep(0.3)  # edited\n",
+            encoding="utf-8")
+        dm.ensure()
+        rec2 = dm._read_pid("dummy")
+        assert rec2["pid"] != pid1 and dm._alive(rec2)
     finally:
         dm.stop("dummy")

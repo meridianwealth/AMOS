@@ -50,6 +50,42 @@ LOOPS = {
 }
 
 
+#: Shared code every loop's behaviour depends on — a change here restarts
+#: all loops. Kept small and explicit so the fingerprint is cheap and a
+#: reader sees exactly what is watched. The loop's OWN script is added
+#: per-loop in _watched. Extend this list as the hot shared surface grows.
+_SHARED_WATCH = (
+    "adaptive_apex/reporting/l_emitter.py",
+    "adaptive_apex/reporting/receipts.py",
+    "adaptive_apex/testing/scheduler.py",
+    "scripts/measure_strategy_metrics.py",
+)
+
+
+def _watched(name: str) -> list:
+    argv, _log = LOOPS[name]
+    return [argv[0]] + list(_SHARED_WATCH)
+
+
+def _source_fingerprint(name: str) -> str:
+    """A hash over the loop's own script + the shared hot code. Catches
+    BOTH committed changes and uncommitted on-disk edits — so `ensure`
+    restarts a loop within one cycle of ANY change to code it runs. A
+    missing watched file hashes as its absence (also a change worth a
+    restart). Deterministic; no clock."""
+    import hashlib
+    h = hashlib.sha256()
+    for rel in _watched(name):
+        p = os.path.join(ROOT, rel)
+        h.update(rel.encode())
+        try:
+            with open(p, "rb") as fh:
+                h.update(fh.read())
+        except OSError:
+            h.update(b"\x00MISSING")
+    return h.hexdigest()[:16]
+
+
 def _head_commit() -> str:
     try:
         out = subprocess.run(["git", "-C", ROOT, "rev-parse", "HEAD"],
@@ -145,7 +181,8 @@ def start(name: str, quiet: bool = False) -> str:
     ct = _proc_create_time(proc.pid)
     record = {"pid": proc.pid, "script": argv[0], "log": log,
               "started_at": int(time.time()), "create_time": ct,
-              "git_commit": _head_commit()}
+              "git_commit": _head_commit(),
+              "source_fp": _source_fingerprint(name)}
     with open(_pid_path(name), "w", encoding="utf-8") as f:
         json.dump(record, f)
     return f"{name}: STARTED pid {proc.pid} on {record['git_commit'][:8]}"
@@ -217,9 +254,12 @@ def status() -> int:
     for name in LOOPS:
         rec = _read_pid(name)
         if rec and _alive(rec):
-            stale = rec.get("git_commit") != head
+            src_changed = rec.get("source_fp") != _source_fingerprint(name)
+            stale = rec.get("git_commit") != head or src_changed
             any_stale = any_stale or stale
-            tag = ("  <-- STALE CODE: restart to pick up HEAD"
+            tag = ("  <-- SOURCE CHANGED: `ensure` auto-restarts it"
+                   if src_changed else
+                   "  <-- STALE COMMIT: restart to pick up HEAD"
                    if stale else "")
             print(f"  {name:9s} RUNNING  pid {rec['pid']:<7} "
                   f"on {str(rec.get('git_commit'))[:8]}{tag}")
@@ -236,14 +276,24 @@ def status() -> int:
 
 
 def ensure() -> int:
-    """Idempotent: start any loop not currently running, on current code.
-    The one thing the scheduled task / logon runs. Clears ghosts first so
+    """Idempotent: start any loop not running, AND restart any running
+    loop whose source changed since it launched — so a code change is
+    picked up within one cycle of the 5-min scheduled `ensure`, with no
+    long-running watcher daemon to itself go stale. Clears ghosts first so
     a stray holding a log handle can never block a fresh start."""
     cleared = clear_unmanaged()
     if cleared:
         print(f"cleared unmanaged ghosts: {cleared}")
     for n in LOOPS:
-        print(start(n))
+        rec = _read_pid(n)
+        if rec and _alive(rec):
+            if rec.get("source_fp") != _source_fingerprint(n):
+                print(f"{n}: source changed since launch — auto-restart")
+                print("  " + restart(n))
+            else:
+                print(f"{n}: running, source unchanged — skipped")
+        else:
+            print(start(n))
     return 0
 
 
