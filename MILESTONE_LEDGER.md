@@ -30408,3 +30408,51 @@ Four session monitors also armed this morning (one per loop + watcher
 alarms/heartbeat) — session-scoped, not part of the estate; the durable
 watching remains the health watcher, whose alive ledger carries
 creation.loop / tester.loop / prospecting.loop, all on today.
+
+## Addendum 282 — THE LIE-INJECTION DIFFERENTIAL: every page rendered against a fully-perturbed L; one page is static end-to-end, one fixture queue wears no dot, and the masthead claims what nothing signs (2026-09-16)
+
+Method, built this session in scratch (not verify/ — no charter mandate):
+two bridges on scratch APEX_STATE_DIRs, control = L.json verbatim,
+mutated = every numeric leaf perturbed AND every digit inside every
+string leaf rotated, meta kept LIVE; every nav page rendered against
+both and the innerText diffed. A rendered value that survives a total
+digit mutation of its source is not bound to L. This catches the deep
+lies the truth harness's own docstring concedes (100% shallow, 0% deep):
+it asks the PIXEL-SIDE question the emitter-side gates cannot.
+
+Ran first: all five CR-022 gates GREEN (sweep, audit, contract 1.9.0 +
+43-test chaos/metamorphic suite, gate4 11 passed/1 fixme, gate5 3/3),
+replay clean + five mutations degraded honestly, MX-07's unread-ledger
+finding re-surfaced. The liveness map reads 57/58 keys live-wired.
+
+The differential's findings, beyond that green:
+
+1. STRATEGIES IS STATIC END-TO-END — byte-identical under total
+   mutation. The databank renders the embedded STR73 fixture: "SOL 1h
+   allocated +£412", "PAXG +£238", a "E 0.9 × W 0.8 ÷ F 2 = 0.216"
+   worked example — none of it real; the real book is eight S-BG/BH
+   strategies. KNOWN defect (gate4 test.fixme, reported to design side;
+   L.strategies itself is live — the view binds the const). The
+   differential adds: the WHOLE page is fixture, not just the rows.
+2. OPS RENDERS A FIXTURE RUN QUEUE WITH NO DOT — "run-0841 Daily
+   screen", risk/reversal/timing lines, all static; ops (with const,
+   shadow, chart) consumes no L key, so the liveness overlay's stateOf
+   returns null and NO dot is drawn. An unlabeled fabricated-looking
+   queue is the misleading case the dots exist to prevent. NEW finding.
+3. THE MASTHEAD ON EVERY PAGE is static: "TUESDAY 3 SEPTEMBER 2026 ·
+   Nº 456 RECEIPTS ON FILE · EVERY FIGURE SIGNED" — stale date, fixture
+   count, and a signing claim nothing checks. NEW finding.
+4. STATIC REMNANTS inside live pages: gaps ("currently −1.2%", "6.8%
+   room", "£250 SIGNAL BECOMES £187", medians 3.1s/6m40s), rules (the
+   inp-045x input rows, "Paper protect £200 ETH-USD @ 2,980"), parts/
+   crew ("142 nightly checks", "340 listings", "listing 214 of 340").
+   Current-state claims that survive mutation are fixture text.
+5. FULLY DYNAMIC under the differential: work, trade, data, sharia,
+   calendar, analytics, home, money, feed, look re-render from L (their
+   surviving lines are labels); universe stays fixture and is HONESTLY
+   dotted [SIM]. Gate 5's dead/stale/integrity postures all disclose.
+
+Fix routing per charter roles: 1 is already on the design side's desk;
+2–4 are view/fixture defects that belong there too — nothing here is
+emitter work, so no CR proposed from this repo. Probe artefacts live in
+the session scratchpad; production bridge and state untouched.
