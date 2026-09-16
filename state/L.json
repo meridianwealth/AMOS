@@ -1,8 +1,8 @@
 {
  "meta": {
   "contract_version": "1.10.0",
-  "seq": 774,
-  "emitted_at": "2026-09-16T13:47:42",
+  "seq": 990,
+  "emitted_at": "2026-09-16T16:27:09",
   "cadence_s": 3600
  },
  "heartbeats": {
@@ -64,13 +64,13 @@
   ],
   [
    "Health → work",
-   "246 findings → 248 work-order rows"
+   "246 findings → 249 work-order rows"
   ]
  ],
  "harmony": "not graded — the harmony checker's own word from the last assurance run (2026-09-16)",
  "wip": {
   "cap": 8,
-  "open": 248
+  "open": 249
  },
  "tasks": [],
  "learned": [],
@@ -205,6 +205,13 @@
  },
  "changes": [
   {
+   "t": "Addendum 285: THE FULL-LIVENESS MANDATE EXECUTED: contract 1.10.0, the LIVE-ADAPTER, zero pages identical under total mutati",
+   "tags": [
+    "ledger"
+   ],
+   "when": "2026-09-16"
+  },
+  {
    "t": "Addendum 284: THE EXHAUSTIVE UI AUDIT: 21 pages, ~600 controls clicked, every line classified; the terminal's deadness has a",
    "tags": [
     "ledger"
@@ -224,13 +231,6 @@
     "ledger"
    ],
    "when": "2026-09-16"
-  },
-  {
-   "t": "Addendum 281: THE ESTATE SURVIVES A REBOOT UNATTENDED: the guard goes S4U, gains boot/logon triggers and a 5-minute cadence,",
-   "tags": [
-    "ledger"
-   ],
-   "when": "2026-09-16"
   }
  ],
  "perf": {
@@ -238,7 +238,7 @@
   "bench": "-0.6% ISUS benchmark twin (paper)",
   "worst": "-0.6% worst paper leg",
   "ceiling": "no ruled drawdown ceiling on the paper book — T2's budget gate is the money bound",
-  "dd_now": "current -0.45% from book-mean peak · worst -3.14% (paper, measured from t1 history)"
+  "dd_now": "current -5.35% from book-mean peak · worst -5.35% (paper, measured from t1 history)"
  },
  "lq": [
   "improving",
@@ -306,6 +306,20 @@
    "sym": "F-2026-09-16-BT-G04-witness-feeds",
    "ev": "see finding row",
    "loc": "builder-track-G04",
+   "env": "per finding do-nots",
+   "ver": "full verification mandatory (H28)",
+   "dont": "not recorded",
+   "cls": "?",
+   "origin": "health"
+  },
+  {
+   "id": "WO-2026-09-16-METRIC-NET",
+   "c": "component None",
+   "lens": "UI-LIVENESS-AUDIT",
+   "sev": "3.0",
+   "sym": "F-2026-09-16-METRIC-net-implausible",
+   "ev": "see finding row",
+   "loc": "audit-store-truth",
    "env": "per finding do-nots",
    "ver": "full verification mandatory (H28)",
    "dont": "not recorded",
@@ -451,20 +465,6 @@
    "dont": "not recorded",
    "cls": "?",
    "origin": "health"
-  },
-  {
-   "id": "WO-2026-09-10-0011",
-   "c": "component 50",
-   "lens": "CAPABILITY",
-   "sev": "2.0",
-   "sym": "F-2026-09-10-CAP-fact:envelope",
-   "ev": "see finding row",
-   "loc": "full-assurance",
-   "env": "per finding do-nots",
-   "ver": "full verification mandatory (H28)",
-   "dont": "not recorded",
-   "cls": "?",
-   "origin": "health"
   }
  ],
  "escal": {
@@ -477,7 +477,7 @@
   ]
  },
  "trials": {
-  "raw": 88648,
+  "raw": 88728,
   "eff": 12,
   "clusters": 2,
   "kc4": "KC4/SPA is the judge's own door (hansen_spa.spa_decompose); every registered trial counts against it",
@@ -677,12 +677,12 @@
   ]
  ],
  "loops": {
-  "line": "2/3 loops with fresh progress (<3h) · 12 final passes / 2708 judged failures · 8 admitted to paper · 0 promoted to live",
+  "line": "2/3 loops with fresh progress (<3h) · 12 final passes / 2712 judged failures · 8 admitted to paper · 0 promoted to live",
   "recs": []
  },
  "latency": {
   "constraint": "no CR drafts waiting — constraint is paper accrual toward the T-R3 fill floor",
-  "wip": "work orders OPEN 248 vs cap 8 — OVER CAP",
+  "wip": "work orders OPEN 249 vs cap 8 — OVER CAP",
   "lanes": "tester hourly · watcher 5 min · nightly 02:30 · emits per cycle + on alarms"
  },
  "envelopes": [
@@ -735,13 +735,13 @@
   [
    "Tester loop (T0/T1/T2)",
    "hourly",
-   "13:21",
+   "15:55",
    "live"
   ],
   [
    "Creation loop",
    "hourly",
-   "13:47",
+   "16:21",
    "live"
   ],
   [
@@ -753,7 +753,7 @@
   [
    "Constant watcher",
    "5 min",
-   "13:46",
+   "16:26",
    "live"
   ],
   [
@@ -765,7 +765,7 @@
   [
    "L emitter",
    "per cycle + on alarms",
-   "13:21",
+   "16:23",
    "live"
   ]
  ],
@@ -861,35 +861,35 @@
    "st": "unread",
    "s1": "lens: BUILDER-TRACK",
    "s2": "finding: F-2026-09-16-BT-G04-witness-feeds",
-   "s3": "one of 248 OPEN vs the H28 cap of 8 — triage is the ask"
+   "s3": "one of 249 OPEN vs the H28 cap of 8 — triage is the ask"
+  },
+  {
+   "t": "WO-2026-09-16-METRIC-NET · severity 3.0",
+   "st": "unread",
+   "s1": "lens: UI-LIVENESS-AUDIT",
+   "s2": "finding: F-2026-09-16-METRIC-net-implausible",
+   "s3": "one of 249 OPEN vs the H28 cap of 8 — triage is the ask"
   },
   {
    "t": "WO-2026-09-10-0001 · severity 2.0",
    "st": "unread",
    "s1": "lens: CAPABILITY",
    "s2": "finding: F-2026-09-10-CAP-adaptive_apex_health_adversarial_judge.py",
-   "s3": "one of 248 OPEN vs the H28 cap of 8 — triage is the ask"
+   "s3": "one of 249 OPEN vs the H28 cap of 8 — triage is the ask"
   },
   {
    "t": "WO-2026-09-10-0002 · severity 2.0",
    "st": "unread",
    "s1": "lens: CAPABILITY",
    "s2": "finding: F-2026-09-10-CAP-adaptive_apex_health_diagnostics.py",
-   "s3": "one of 248 OPEN vs the H28 cap of 8 — triage is the ask"
+   "s3": "one of 249 OPEN vs the H28 cap of 8 — triage is the ask"
   },
   {
    "t": "WO-2026-09-10-0003 · severity 2.0",
    "st": "unread",
    "s1": "lens: CAPABILITY",
    "s2": "finding: F-2026-09-10-CAP-adaptive_apex_health_materiality.py",
-   "s3": "one of 248 OPEN vs the H28 cap of 8 — triage is the ask"
-  },
-  {
-   "t": "WO-2026-09-10-0004 · severity 2.0",
-   "st": "unread",
-   "s1": "lens: CAPABILITY",
-   "s2": "finding: F-2026-09-10-CAP-adaptive_apex_health_spec_scope.py",
-   "s3": "one of 248 OPEN vs the H28 cap of 8 — triage is the ask"
+   "s3": "one of 249 OPEN vs the H28 cap of 8 — triage is the ask"
   }
  ],
  "alloc": {
@@ -938,7 +938,7 @@
   ],
   [
    "all families",
-   "2708 judged failures on record",
+   "2712 judged failures on record",
    "the graveyard is the evidence the passes are earned"
   ]
  ],
@@ -1321,25 +1321,20 @@
    "exam": null,
    "verdicts": [],
    "metrics": {
-    "net": "+158322.8% (full-history replay)",
-    "cagr": "22.25%",
-    "pf": "2.34",
-    "retdd": "2203.51",
-    "maxdd": "-71.8%",
+    "net": "UNRELIABLE — 54 of 9234 bars implausible (0.6%); series likely mis-scaled or glitchy (R-A1). Net not trustworthy.",
+    "cagr": "22.12%",
+    "pf": "2.31",
+    "retdd": "1946.99",
+    "maxdd": "-74.5%",
     "trades": 186,
-    "win": "45.7%",
-    "stab": "0.643",
-    "cc": "0.606 vs underlying",
+    "win": "45.2%",
+    "stab": "0.655",
+    "cc": "0.614 vs underlying",
     "fit": 0.995
    },
    "series": [
     1.0243,
     1.0243,
-    1.0243,
-    1.0243,
-    1.0243,
-    1.0243,
-    1.0243,
     0.9792,
     0.9792,
     0.9792,
@@ -1360,6 +1355,11 @@
     0.9792,
     0.9792,
     0.9792,
+    1.0006,
+    1.0006,
+    1.0006,
+    1.0006,
+    1.0006,
     1.0006,
     1.0006,
     1.0006
@@ -1395,25 +1395,20 @@
    "exam": null,
    "verdicts": [],
    "metrics": {
-    "net": "+48502.5% (full-history replay)",
-    "cagr": "18.38%",
-    "pf": "3.79",
-    "retdd": "669.22",
-    "maxdd": "-72.5%",
-    "trades": 112,
-    "win": "17.9%",
-    "stab": "0.667",
-    "cc": "0.694 vs underlying",
+    "net": "+48080.7% since inception (18.5%/yr, 9180 bars)",
+    "cagr": "18.48%",
+    "pf": "3.91",
+    "retdd": "665.65",
+    "maxdd": "-72.2%",
+    "trades": 109,
+    "win": "18.3%",
+    "stab": "0.674",
+    "cc": "0.692 vs underlying",
     "fit": 0.949
    },
    "series": [
     1.1224,
     1.1224,
-    1.1224,
-    1.1224,
-    1.1224,
-    1.1224,
-    1.1224,
     1.0729,
     1.0729,
     1.0729,
@@ -1434,6 +1429,11 @@
     1.0729,
     1.0729,
     1.0729,
+    1.0964,
+    1.0964,
+    1.0964,
+    1.0964,
+    1.0964,
     1.0964,
     1.0964,
     1.0964
@@ -1469,25 +1469,20 @@
    "exam": null,
    "verdicts": [],
    "metrics": {
-    "net": "+3067.4% (full-history replay)",
-    "cagr": "10.84%",
+    "net": "+3038.8% since inception (10.9%/yr, 8382 bars)",
+    "cagr": "10.92%",
     "pf": "0.00",
-    "retdd": "55.58",
+    "retdd": "55.06",
     "maxdd": "-55.2%",
     "trades": 0,
     "win": "0.0%",
-    "stab": "0.844",
+    "stab": "0.845",
     "cc": "1.000 vs underlying",
     "fit": 0.0
    },
    "series": [
     1.0027,
     1.0027,
-    1.0027,
-    1.0027,
-    1.0027,
-    1.0027,
-    1.0027,
     0.9983,
     0.9983,
     0.9983,
@@ -1507,6 +1502,11 @@
     0.9983,
     0.9983,
     0.9983,
+    0.9937,
+    0.9937,
+    0.9937,
+    0.9937,
+    0.9937,
     0.9937,
     0.9937,
     0.9937,
@@ -1543,25 +1543,20 @@
    "exam": null,
    "verdicts": [],
    "metrics": {
-    "net": "-9.6% (full-history replay)",
-    "cagr": "-0.35%",
-    "pf": "1.56",
-    "retdd": "-0.45",
-    "maxdd": "-21.2%",
-    "trades": 146,
-    "win": "63.7%",
-    "stab": "-0.546",
-    "cc": "0.596 vs underlying",
+    "net": "-18.4% since inception (-0.7%/yr, 7289 bars)",
+    "cagr": "-0.70%",
+    "pf": "1.39",
+    "retdd": "-0.66",
+    "maxdd": "-28.1%",
+    "trades": 144,
+    "win": "63.2%",
+    "stab": "-0.818",
+    "cc": "0.582 vs underlying",
     "fit": 0.934
    },
    "series": [
     0.9971,
     0.9971,
-    0.9971,
-    0.9971,
-    0.9971,
-    0.9971,
-    0.9971,
     0.9992,
     0.9992,
     0.9992,
@@ -1582,6 +1577,11 @@
     0.9992,
     0.9992,
     0.9992,
+    0.9993,
+    0.9993,
+    0.9993,
+    0.9993,
+    0.9993,
     0.9993,
     0.9993,
     0.9993
@@ -1617,15 +1617,15 @@
    "exam": null,
    "verdicts": [],
    "metrics": {
-    "net": "+132.4% (full-history replay)",
-    "cagr": "3.43%",
-    "pf": "3.09",
-    "retdd": "8.47",
+    "net": "+108.0% since inception (3.0%/yr, 6275 bars)",
+    "cagr": "2.98%",
+    "pf": "2.91",
+    "retdd": "6.91",
     "maxdd": "-15.6%",
-    "trades": 135,
-    "win": "74.8%",
-    "stab": "0.942",
-    "cc": "0.492 vs underlying",
+    "trades": 133,
+    "win": "73.7%",
+    "stab": "0.932",
+    "cc": "0.487 vs underlying",
     "fit": 0.934
    },
    "series": [
@@ -1691,15 +1691,15 @@
    "exam": null,
    "verdicts": [],
    "metrics": {
-    "net": "+43222.0% (full-history replay)",
-    "cagr": "17.35%",
-    "pf": "19.64",
-    "retdd": "1289.07",
-    "maxdd": "-33.5%",
-    "trades": 77,
-    "win": "72.7%",
-    "stab": "0.828",
-    "cc": "0.001 vs underlying",
+    "net": "UNRELIABLE — 866 of 9561 bars implausible (9.1%); series likely mis-scaled or glitchy (R-A1). Net not trustworthy.",
+    "cagr": "11.48%",
+    "pf": "29.99",
+    "retdd": "245.14",
+    "maxdd": "-16.9%",
+    "trades": 51,
+    "win": "58.8%",
+    "stab": "0.883",
+    "cc": "0.000 vs underlying",
     "fit": 1.0
    },
    "series": [
@@ -1765,14 +1765,14 @@
    "exam": null,
    "verdicts": [],
    "metrics": {
-    "net": "+30128317.0% (full-history replay)",
-    "cagr": "39.44%",
+    "net": "UNRELIABLE — 866 of 9561 bars implausible (9.1%); series likely mis-scaled or glitchy (R-A1). Net not trustworthy.",
+    "cagr": "30.80%",
     "pf": "99.00",
-    "retdd": "732063.75",
-    "maxdd": "-41.2%",
-    "trades": 173,
-    "win": "36.4%",
-    "stab": "0.372",
+    "retdd": "29278.87",
+    "maxdd": "-36.0%",
+    "trades": 105,
+    "win": "25.7%",
+    "stab": "0.057",
     "cc": "1.000 vs underlying",
     "fit": 0.999
    },
@@ -1839,15 +1839,15 @@
    "exam": null,
    "verdicts": [],
    "metrics": {
-    "net": "+2919.5% (full-history replay)",
-    "cagr": "11.61%",
-    "pf": "3.78",
-    "retdd": "60.49",
-    "maxdd": "-48.3%",
-    "trades": 101,
-    "win": "18.8%",
-    "stab": "0.874",
-    "cc": "0.537 vs underlying",
+    "net": "+3203.9% since inception (12.1%/yr, 7708 bars)",
+    "cagr": "12.11%",
+    "pf": "4.18",
+    "retdd": "72.15",
+    "maxdd": "-44.4%",
+    "trades": 93,
+    "win": "20.4%",
+    "stab": "0.882",
+    "cc": "0.528 vs underlying",
     "fit": 0.975
    },
    "series": [
@@ -1873,11 +1873,11 @@
     1.0,
     1.0,
     1.0,
-    1.0,
-    1.0,
-    1.0,
-    1.0,
-    1.0,
+    0.9994,
+    0.9994,
+    0.9994,
+    0.9994,
+    0.9994,
     0.9994,
     0.9994,
     0.9994
@@ -1920,6 +1920,6 @@
    }
   ]
  },
- "asOf": "Wed 16 Sep, 13:47 · tester cycle 2026-09-16",
- "tick": "render_pages · 13:47:42 · ledgers → L · 59 sections live · one file, re-read each tick"
+ "asOf": "Wed 16 Sep, 16:27 · tester cycle 2026-09-16",
+ "tick": "render_pages · 16:27:09 · ledgers → L · 59 sections live · one file, re-read each tick"
 }

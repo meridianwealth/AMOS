@@ -1270,6 +1270,7 @@ document.addEventListener('keydown',e=>{if(e.key==='Escape'){closePk();sheet(fal
 
 /* ---- helpers ---- */
 const row=(t,sub,v,vc,on,cls)=>`<div class="row ${cls||''}" ${on||''} tabindex="0"><span class="t">${t}${sub?`<small>${sub}</small>`:''}</span>${v?`<span class="v ${vc||''}">${v}</span>`:''}<span class="c">›</span></div>`;
+const HC_BAD=/\b(red|halt|fail|failed|drift(ed)?|orphan|broken|breach(ed)?|stale|missing|refused|unresolved|overdue|collapse|dead|danger|critical)\b/i;const HC_GOOD=/\b(green|pass(ed|ing)?|aligned|in\s+force|clean|calm|healthy|nominal|current|resolved|vindicated|on\s+track|on\s+target|holding|steady)\b/i;const HC_WATCH=/\b(watch|provisional|pending|maturing|not\s+graded|unmeasured|interim|draft|due|attention|not\s+reporting)\b/i;function hc(v){v=String(v==null?'':v);if(HC_BAD.test(v)&&!/\b(no|nothing|0|zero)\s+\w*\s*(red|fail|drift|orphan|breach)/i.test(v))return 'dn';if(HC_WATCH.test(v))return 'wa';if(HC_GOOD.test(v))return 'up';return 'wa';}function hcw(v){const c=hc(v);return c==='dn'?'ALERT':c==='up'?'OK':'WATCH';}
 const rankedChanges=lens=>L.changes.map(c=>({...c,s:c.tags.reduce((a,t)=>a+(W[lens][t]||0),0)})).sort((a,b)=>b.s-a.s);
 
 /* ---- guide (owner only): the interface leads ---- */
@@ -1297,7 +1298,7 @@ function vOwner(){const m=L.money,hb=L.heartbeats;
  <div class="grp">
   ${row('Why not real money yet?','One signature away — the scholar\u2019s. Your 2 inputs finish his pack.','', '', `onclick="moment('Opens the route page in the full build')"`)}
   ${row('What changed','ranked for you','4',null,`onclick="moment('Opens the changes page in the full build')"`)}
-  ${row('System state','tap any line for a one-line answer','all calm',null,`data-pk onclick="pk(event,'status')"`)}
+  ${row('System state','tap any line for a one-line answer',(hc(L.status)==='up'?'all calm':L.status.replace('-',' ')),hc(L.status)==='up'?null:hc(L.status),`data-pk onclick="pk(event,'status')"`)}
  </div>`;}
 function vEngineer(){const hb=L.heartbeats;
  return `
@@ -2590,7 +2591,7 @@ function vAnalytics(){return `
  ${GH('Tier budget & re-rulings (item 31)')}
  <div class="grp">${row(L.tiers.split,L.tiers.survival)}${row('Next re-ruling',L.tiers.next,'27 Sep','wa')}</div>
  ${GH('Allocator vindication (item 37)')}
- <div class="grp">${row('Against the paper counterfactual',L.alloc.sample,'vindicated','up')}</div>
+ <div class="grp">${row('Against the paper counterfactual',L.alloc.sample,hcw(L.alloc.sample),hc(L.alloc.sample))}</div>
  ${GH('Latency ledger — where the days went (item 39)')}
  <div class="grp">${row('The binding constraint',L.latency.constraint,'9 days','dn')}${row('WIP cap',L.latency.wip,'holding','up')}${row('Two lanes',L.latency.lanes)}
  ${NOTE('One constraint is named per phase — this phase it is you. The Mirror prices it; the Home queue works it down.')}</div>`;}
@@ -2599,7 +2600,7 @@ function vAnalytics(){return `
 function vEdge(){const REG=iqRegister();return `
  ${B67('<b>Edge</b> · the finder’s honest scorecard — hits, misses, and the parts still dark')}
  ${GH('Predictor performance')}
- <div class="grp">${row('The fabric’s ranker',L.edge.pred,'on target','up')}</div>
+ <div class="grp">${row('The fabric’s ranker',L.edge.pred,hcw(L.edge.pred),hc(L.edge.pred))}</div>
  ${GH('Edges missed — passed the exam, never flagged')}
  <div class="grp">${L.edge.missed.map(m=>row(m[0],m[1],'missed','wa')).join('')}
  ${NOTE('Most letters show what fired. This register shows what didn’t, and names the reason — attention, data, or the finder itself.')}</div>
@@ -2677,10 +2678,10 @@ function crew67(){const cs=L.components;return `
  <div class="grp">${L.learners.map(l=>row(l[0],L.lq.map((q,i)=>(l[1][i]?'✓ ':'✗ ')+q).join(' · '),l[1].every(x=>x)?'✓':'watch',l[1].every(x=>x)?'up':'wa')).join('')}
  ${NOTE('“Is the machine getting smarter here?” — answered per learner, not by vibes. A ✗ opens its own work order.')}</div>
  ${GH('Harmony — the four joints (item 8)')}
- <div class="grp">${L.joints.map(j=>row(j[0],j[1],'✓','up')).join('')}
- ${row('Weekly harmony verdict',L.harmony,'GREEN','up')}</div>
+ <div class="grp">${L.joints.map(j=>row(j[0],j[1],hcw(j[1]),hc(j[1]))).join('')}
+ ${row('Weekly harmony verdict',L.harmony,hcw(L.harmony),hc(L.harmony))}</div>
  ${GH('Architecture card (item 7)')}
- <div class="grp">${row('Spec ↔ code drift',L.arch.drift,'3 + 1','wa')}${row('Governance',L.arch.gov,'1 orphan','wa')}
+ <div class="grp">${row('Spec ↔ code drift',L.arch.drift,hcw(L.arch.drift),hc(L.arch.drift))}${row('Governance',L.arch.gov,hcw(L.arch.gov),hc(L.arch.gov))}
  ${L.arch.props.map(p=>row('Proposal — '+p[0],p[1]+' · '+p[2],'WAITING','wa')).join('')}
  ${L.arch.blockers.map(b=>row('Blocker — '+b[0],b[1])).join('')}
  ${NOTE('Proposals are WAITING only — nothing self-applies. Blockers rank by value ÷ cost with a named owner; two of three are yours.')}</div>
@@ -2691,7 +2692,7 @@ function crew67(){const cs=L.components;return `
  ${L.verdicts.sample.map(v=>row(v[0],v[1],v[1].startsWith('VIND')?'✓':'✗',v[1].startsWith('VIND')?'up':'dn')).join('')}
  ${row('Channel scores',L.verdicts.channels,'provisional','wa')}</div>
  ${GH('Attestation & authority (items 47–48)')}
- <div class="grp">${row('The harness ledger',L.attest.line,'✓','up')}${row('Completeness gaps',L.attest.gap,'2','wa')}
+ <div class="grp">${row('The harness ledger',L.attest.line,hcw(L.attest.line),hc(L.attest.line))}${row('Completeness gaps',L.attest.gap,'2','wa')}
  ${L.authority.suites.map(a=>row(a[0],a[1],a[1].includes('AMBER')?'AMBER':a[1].includes('off')?'off':'✓',a[1].includes('AMBER')?'wa':'up')).join('')}
  ${NOTE('A suite below its recall floor loses authority: AMBER-only until it recovers. Storm mode is a record with dates, not a mood.')}</div>`;}
 
@@ -2846,8 +2847,8 @@ crew67=function(){const cs=L.components;const cw=L.checkers.filter(c=>c[1]!=='fi
  ${shelf('Learners — nine report cards','five questions each: is it getting smarter here?',learnBad?learnBad+' with a ✗':'all ✓',learnBad?'wa':'up',
   L.learners.map(l=>row(l[0],L.lq.map((q,i)=>(l[1][i]?'✓ ':'✗ ')+q).join(' · '),l[1].every(x=>x)?'✓':'watch',l[1].every(x=>x)?'up':'wa')).join(''),'learners')}
  ${shelf('Joints & architecture','the four hand-offs · drift · proposals (WAITING only) · blockers','GREEN · 3 waiting',null,
-  L.joints.map(j=>row(j[0],j[1],'✓','up')).join('')+row('Weekly harmony verdict',L.harmony,'GREEN','up')
-  +row('Spec ↔ code drift',L.arch.drift,'3 + 1','wa')+row('Governance',L.arch.gov,'1 orphan','wa')
+  L.joints.map(j=>row(j[0],j[1],hcw(j[1]),hc(j[1]))).join('')+row('Weekly harmony verdict',L.harmony,hcw(L.harmony),hc(L.harmony))
+  +row('Spec ↔ code drift',L.arch.drift,hcw(L.arch.drift),hc(L.arch.drift))+row('Governance',L.arch.gov,hcw(L.arch.gov),hc(L.arch.gov))
   +L.arch.props.map(p=>row('Proposal — '+p[0],p[1]+' · '+p[2],'WAITING','wa')).join('')
   +L.arch.blockers.map(b=>row('Blocker — '+b[0],b[1])).join(''))}
  ${shelf('Verdicts, authority & attestation','maturation dates · channel scores · the harness ledger · storm status','Sep 16 · provisional','wa',
@@ -2855,7 +2856,7 @@ crew67=function(){const cs=L.components;const cw=L.checkers.filter(c=>c[1]!=='fi
   +L.verdicts.sample.map(v=>row(v[0],v[1],v[1].startsWith('VIND')?'✓':'✗',v[1].startsWith('VIND')?'up':'dn')).join('')
   +row('Channel scores',L.verdicts.channels,'provisional','wa')
   +row('The tester’s near-misses',L.nearmiss.tester,'watch','wa')+row('Silent channels',L.nearmiss.silences)
-  +row('The harness ledger',L.attest.line,'✓','up')+row('Completeness gaps',L.attest.gap,'2','wa')
+  +row('The harness ledger',L.attest.line,hcw(L.attest.line),hc(L.attest.line))+row('Completeness gaps',L.attest.gap,'2','wa')
   +L.authority.suites.map(a=>row(a[0],a[1],a[1].includes('AMBER')?'AMBER':a[1].includes('off')?'off':'✓',a[1].includes('AMBER')?'wa':'up')).join(''),'verdicts')}`;};
 
 gaps67=function(){const wo=L.workorders;const envUrgent=wo.some(w=>w.cls==='I');
@@ -2994,8 +2995,8 @@ crew67=function(){const cw=L.checkers.filter(c=>c[1]!=='fine').length;
  ${shelf('Seven checkers','Alive was only ever one of them',cw?cw+' watch':'all fine',cw?'wa':'up',
   `<div style="display:flex;flex-wrap:wrap;gap:8px;padding:12px 16px">${L.checkers.map(c=>`<span style="font-size:11.5px;font-weight:650;padding:6px 10px;border-radius:14px;border:1px solid var(--line-strong);color:${c[1]==='fine'?'var(--up)':'var(--watch)'}">${c[0]} · ${c[1]}</span>`).join('')}</div>`,'checkers')}
  ${shelf('Joints & architecture','the four hand-offs · drift · proposals (WAITING only) · blockers','GREEN · 3 waiting',null,
-  L.joints.map(j=>row(j[0],j[1],'✓','up')).join('')+row('Weekly harmony verdict',L.harmony,'GREEN','up')
-  +row('Spec ↔ code drift',L.arch.drift,'3 + 1','wa')+row('Governance',L.arch.gov,'1 orphan','wa')
+  L.joints.map(j=>row(j[0],j[1],hcw(j[1]),hc(j[1]))).join('')+row('Weekly harmony verdict',L.harmony,hcw(L.harmony),hc(L.harmony))
+  +row('Spec ↔ code drift',L.arch.drift,hcw(L.arch.drift),hc(L.arch.drift))+row('Governance',L.arch.gov,hcw(L.arch.gov),hc(L.arch.gov))
   +L.arch.props.map(p=>row('Proposal — '+p[0],p[1]+' · '+p[2],'WAITING','wa')).join('')
   +L.arch.blockers.map(b=>row('Blocker — '+b[0],b[1])).join(''))}
  ${shelf('Verdicts, authority & attestation','the machine grading its own predictions and its own tests','Sep 16 · provisional','wa',
@@ -3003,7 +3004,7 @@ crew67=function(){const cw=L.checkers.filter(c=>c[1]!=='fine').length;
   +L.verdicts.sample.map(v=>row(v[0],v[1],v[1].startsWith('VIND')?'✓':'✗',v[1].startsWith('VIND')?'up':'dn')).join('')
   +row('Channel scores',L.verdicts.channels,'provisional','wa')
   +row('The tester’s near-misses',L.nearmiss.tester,'watch','wa')+row('Silent channels',L.nearmiss.silences)
-  +row('The harness ledger',L.attest.line,'✓','up')+row('Completeness gaps',L.attest.gap,'2','wa')
+  +row('The harness ledger',L.attest.line,hcw(L.attest.line),hc(L.attest.line))+row('Completeness gaps',L.attest.gap,'2','wa')
   +L.authority.suites.map(a=>row(a[0],a[1],a[1].includes('AMBER')?'AMBER':a[1].includes('off')?'off':'✓',a[1].includes('AMBER')?'wa':'up')).join(''),'verdicts')}
  <div class="grp">
  ${row('The parts themselves — Chapter 02 · Components','every component described and graded, with its lab','chapter ›',null,`onclick="nav('parts')"`)}
@@ -3831,7 +3832,7 @@ gOwner2=colWrap(gOwner2);gEng2=colWrap(gEng2);rOwner=colWrap(rOwner);
    Tiles are projections of L's now-words — no new truth, just the landing carrying its numbers. ---- */
 function statBand(){const g=L.goal||{};return `<div class="stband">
  <div class="stile"><small>In the book</small><b>\u00a3${L.money.total.toLocaleString()}</b><span>pace ${L.money.pace}% \u00b7 after fees</span></div>
- <div class="stile"><small>Status</small><b style="color:var(--up)">${L.status.replace('-',' ')}</b><span>${L.heartbeats.total-L.heartbeats.missed} of ${L.heartbeats.total} heartbeats</span></div>
+ <div class="stile"><small>Status</small><b style="color:var(--${hc(L.status)==='dn'?'dn':hc(L.status)==='wa'?'watch':'up'})">${L.status.replace('-',' ')}</b><span>${L.heartbeats.total-L.heartbeats.missed} of ${L.heartbeats.total} heartbeats</span></div>
  <div class="stile"><small>Next verdicts</small><b>Sep 16</b><span>41 maturing \u00b7 channel scoring begins</span></div>
  <div class="stile"><small>Work orders</small><b>${L.wip.open} of ${L.wip.cap}</b><span>WIP cap holding</span></div>
  <div class="stile"><small>Receipts</small><b>${rcpN}</b><span>${(L.receipts)?('chained \u00b7 '+L.receipts.posture+(L.receipts.recent&&L.receipts.recent[0]&&L.receipts.recent[0].signed===false?' \u00b7 unsigned (MX-07 A)':'')):'append-only \u00b7 [SIM]'}</span></div>
