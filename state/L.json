@@ -1,8 +1,8 @@
 {
  "meta": {
   "contract_version": "1.10.0",
-  "seq": 1207,
-  "emitted_at": "2026-09-16T18:16:48",
+  "seq": 1276,
+  "emitted_at": "2026-09-16T18:20:43",
   "cadence_s": 3600
  },
  "heartbeats": {
@@ -695,7 +695,7 @@
   "bench": "-0.6% ISUS benchmark twin (paper)",
   "worst": "-0.6% worst paper leg",
   "ceiling": "no ruled drawdown ceiling on the paper book — T2's budget gate is the money bound",
-  "dd_now": "current -0.45% from book-mean peak · worst -3.14% (paper, measured from t1 history)"
+  "dd_now": "current -1.86% from book-mean peak · worst -3.29% (paper, measured from t1 history)"
  },
  "lq": [
   "improving",
@@ -1192,13 +1192,13 @@
   [
    "Tester loop (T0/T1/T2)",
    "hourly",
-   "18:15",
+   "18:20",
    "live"
   ],
   [
    "Creation loop",
    "hourly",
-   "18:16",
+   "18:20",
    "live"
   ],
   [
@@ -1818,7 +1818,7 @@
     0.9792,
     0.9792,
     0.9792,
-    0.9792,
+    1.0006,
     1.0006,
     1.0006,
     1.0006,
@@ -1905,7 +1905,7 @@
     1.0729,
     1.0729,
     1.0729,
-    1.0729,
+    1.0964,
     1.0964,
     1.0964,
     1.0964,
@@ -1985,7 +1985,7 @@
     0.9983,
     0.9983,
     0.9983,
-    0.9983,
+    0.9937,
     0.9937,
     0.9937,
     0.9937,
@@ -2073,7 +2073,7 @@
     0.9992,
     0.9992,
     0.9992,
-    0.9992,
+    0.9993,
     0.9993,
     0.9993,
     0.9993,
@@ -2421,7 +2421,7 @@
     1.0,
     1.0,
     1.0,
-    1.0,
+    0.9994,
     0.9994,
     0.9994,
     0.9994,
@@ -2475,6 +2475,6 @@
    }
   ]
  },
- "asOf": "Wed 16 Sep, 18:16 · tester cycle 2026-09-03",
- "tick": "render_pages · 18:16:48 · ledgers → L · 59 sections live · one file, re-read each tick"
+ "asOf": "Wed 16 Sep, 18:20 · tester cycle 2026-09-03",
+ "tick": "render_pages · 18:20:43 · ledgers → L · 59 sections live · one file, re-read each tick"
 }

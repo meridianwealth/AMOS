@@ -3360,7 +3360,8 @@ function adOpsHistory(){const out=[];
 function adParts(){const m={};((typeof L!=='undefined'&&Array.isArray(L.parts))?L.parts:[]).forEach(p2=>{if(Array.isArray(p2))m[p2[0]]=[String(p2[3]||'?'),String(p2[1]||'')+' · last '+String(p2[2]||'?'),'measured (L.parts)'];});return m;}
 function adApply(){
  try{const rows=adStrategies();STR73.length=0;rows.forEach(r=>STR73.push(r));}catch(e){}
- try{const reg=adRegistry();if(reg&&typeof L!=='undefined'&&L.components){L.components.registry=reg;}}catch(e){}
+ /* adRegistry overwrite REMOVED 2026-09-16: the emit now provides the full 65-row L.components.registry (C9 completion); projecting from the 4-row sample clobbered it. Kept the fn for reference; only apply it when the emit gives NO registry. */
+ try{if(typeof L!=='undefined'&&L.components&&!(Array.isArray(L.components.registry)&&L.components.registry.length)){const reg=adRegistry();if(reg)L.components.registry=reg;}}catch(e){}
  try{const pd=adPending();PENDR.length=0;pd.forEach(r=>PENDR.push(r));}catch(e){}
  try{if(typeof L!=='undefined'&&L.receipts&&typeof L.receipts.count==='number')rcpN=L.receipts.count;}catch(e){}
  try{const h=adOpsHistory();if(h.length){RUNS.length=0;h.forEach(r=>RUNS.push(r));}}catch(e){}
