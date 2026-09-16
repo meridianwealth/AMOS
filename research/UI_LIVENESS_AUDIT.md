@@ -118,3 +118,30 @@ Full button sweep, NO per-page cap, ticker frozen (?seed=), POSTs intercepted (3
 
 ### REAL FINDING surfaced by the store-truth pass (not a liveness bug)
 `measure_strategy_metrics.py` **net% is implausible for 6 of 8 strategies** (S-BG-7903 = 30,128,317%; S-BG-0238 = 158,322%; S-BG-0239 = 48,502% against its true +9.6% paper equity). The databank renders them faithfully — liveness correct, MEASUREMENT wrong (compounding/scale bug). Filed WO-2026-09-16-METRIC-NET. The net column means nothing until the metric is fixed.
+
+## INDICATOR AUDIT (2026-09-16) — the test my row-level method lacked, and what it found
+Prompted by Hussain: "are the status symbols and colored indicators correct?" My earlier
+tests watched whether a ROW's text changed under data mutation — a row that is live in its
+text and hardcoded in its status chip/colour passes that test. New tests close the gap:
+- `verify/research/indicator_semantic.js` — flags any element whose COLOUR contradicts its
+  own TEXT (a bad-news word painted green, or vice versa), on the live system. Result: 1 —
+  **status "attention" rendered GREEN** (a warning state shown healthy).
+- `verify/research/indicator_audit.js` — colour differential: renders a HEALTHY vs a
+  deliberately-SICK system (harmony RED, status halt, checkers fail, joints broken) and
+  flags health elements whose colour does not move. Surfaced the crew page's residual
+  fixture narrative (PROBES/CREWD) as a bonus.
+- Source scan (decisive for the word-and-colour-agree-but-both-ignore-data case): the
+  right-side VALUE CHIP and its COLOUR are HARDCODED across the health/crew/analytics rows,
+  while the same row's title and subtitle are live. Confirmed hardcoded indicators:
+  `L.harmony` -> chip 'GREEN'/up (real data: "not graded"); `L.arch` drift -> '3 + 1'/wa
+  (real: "7 of 7 in force"); `L.arch` gov -> '1 orphan'/wa; `L.attest` -> checkmark/up;
+  `L.alloc` -> 'vindicated'/up; `L.latency` WIP -> 'holding'/up; `L.edge` -> 'on target'/up;
+  `L.joints` -> checkmark/up x rows; status tile -> `${L.status}` in a HARDCODED green;
+  home "System state" -> chip 'all calm' HARDCODED, ignoring L.status entirely.
+
+**Verdict: the health/crew section's TEXT is live, but its at-a-glance layer — the value
+chips, ✓/✗ symbols and green/amber/red lights — is decorative and does not track the data.**
+A glance-level "GREEN ✓" shows even while the underlying word says "not graded" or would say
+"broken". This is a distinct build item (INDICATOR REBIND): each chip value + colour must be
+derived from its L.<key> (RED/fail/halt->red, GREEN/pass/calm->green, watch/attention->amber,
+not-graded->neutral), enforced by the two tests above becoming standing gates.
