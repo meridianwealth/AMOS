@@ -548,27 +548,85 @@ def _learned(root: str = None) -> list:
     return learned_gate(cands)
 
 
+def _test_import_index(root: str) -> set:
+    """C9: module paths (dotted) IMPORTED by any file under tests/. Built
+    once per emit from the live tree, so it never goes stale. An import is
+    a real dependency; a bare mention in a comment is not (break-test)."""
+    idx = set()
+    tdir = os.path.join(root, "tests")
+    try:
+        names = os.listdir(tdir)
+    except OSError:
+        return idx
+    for fn in names:
+        if not fn.endswith(".py"):
+            continue
+        try:
+            with open(os.path.join(tdir, fn), encoding="utf-8") as fh:
+                for ln in fh:
+                    s = ln.strip()
+                    if s.startswith("import ") or s.startswith("from "):
+                        idx.add(s)
+        except OSError:
+            continue
+    return idx
+
+
+def _grade_component(root: str, row: dict, test_imports: set) -> tuple:
+    """(grade, basis) for one part. present+tested -> ok; present+untested
+    -> watch; any ref missing -> absent. Real, reproducible; never a
+    maturity claim dressed as health."""
+    refs = row.get("implementation_refs") or []
+    if not refs:
+        return "watch", "no implementation refs to check"
+    missing = [r for r in refs
+               if not os.path.exists(os.path.join(root, r))]
+    if missing:
+        return "absent", f"{len(missing)} of {len(refs)} ref(s) missing"
+    # tested = some test IMPORTS a module derived from any ref path
+    mods = set()
+    for r in refs:
+        if r.endswith(".py"):
+            mods.add(r[:-3].replace("/", ".").replace("\\", "."))
+    # require a real import LINE (defense in depth, per C9 MC): a bare
+    # mention in a comment must never count as test coverage.
+    tested = any(
+        (imp.startswith("import ") or imp.startswith("from "))
+        and any(m in imp for m in mods)
+        for imp in test_imports)
+    if tested:
+        return "ok", f"{len(refs)} ref(s) present, imported by a test"
+    return "watch", f"{len(refs)} ref(s) present, no test imports it"
+
+
 def _components(root: str) -> Optional[dict]:
-    """Per-COMPONENT grades do not exist in any store yet — the assurance
-    report grades CHECKERS, not parts, and borrowing a checker's word as a
-    component count is a number the store does not back (review gap 3). So:
-    graded=0, watch=0, notGraded=total, honestly, until a per-row grade
-    store exists. A missing matrix omits the key (fixture-fed, [SIM])."""
+    """C9 (2026-09-16): a REAL per-part grade — present+tested (ok),
+    present+untested (watch), or a missing ref (absent) — measured from
+    the filesystem and the test suite, not the uniform `status` field or
+    the truth_level maturity claim (which the store does not back as
+    health). A missing matrix omits the key (fixture-fed, [SIM])."""
     matrix = _read_json(os.path.join(root,
                                      "data/health/capability_matrix.json"))
     if matrix is None:
         return None
     rows = matrix.get("rows") or []
+    test_imports = _test_import_index(root)
+    graded = watch = notgraded = 0
     sample = []
-    for row in rows[:4]:
-        name = (row.get("name") or row.get("capability")
-                or (row.get("implementation_refs") or ["unnamed"])[0])
-        truth = str(row.get("truth_level") or "recorded")
-        sample.append([str(name).split("/")[-1], "not graded",
-                       f"inventory-derived · truth level {truth} (H46) — "
-                       "per-component grading not yet stored"])
-    return {"total": len(rows), "graded": 0, "watch": 0,
-            "notGraded": len(rows), "sample": sample}
+    for row in rows:
+        grade, basis = _grade_component(root, row, test_imports)
+        if grade == "ok":
+            graded += 1
+        elif grade == "watch":
+            watch += 1
+        else:
+            notgraded += 1
+        if len(sample) < 4:
+            name = (row.get("name") or row.get("capability")
+                    or (row.get("implementation_refs") or ["unnamed"])[0])
+            sample.append([str(name).split("/")[-1], grade, basis])
+    return {"total": len(rows), "graded": graded, "watch": watch,
+            "notGraded": notgraded, "sample": sample}
 
 
 def _drift(root: str) -> dict:

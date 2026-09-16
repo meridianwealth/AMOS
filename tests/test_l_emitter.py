@@ -46,10 +46,30 @@ def test_learned_is_empty_until_receipts_exist(charter):
     assert l_emitter.build_l(now=1.789e9)["learned"] == []
 
 
-def test_joints_never_carry_an_invented_median(charter):
+def test_joints_median_is_derived_not_invented(charter):
+    """C8 (2026-09-16): a median may appear ONLY where it is derived from
+    >= 5 distinct dated events (_median_cadence_h); a joint without that
+    history must say 'no cadence', never a number. Updated from the
+    pre-C8 'no median anywhere' assertion — the capability now exists and
+    is MC-verified (scripts/mc_joint_cadence.py)."""
     for name, text in l_emitter.build_l(now=1.789e9)["joints"]:
-        assert "median" not in text.lower().replace("not pulsing", ""), \
-            f"{name} claims a median no store measures"
+        low = text.lower()
+        if "median" in low:
+            # a real median is 'median N h'; the phrasing the deriver emits
+            import re as _re
+            assert _re.search(r"median\s+[\d.]+\s*h", low), \
+                f"{name} claims a median not in the derived form"
+        else:
+            assert "no cadence" in low or "not pulsing" in low, \
+                f"{name} neither shows a derived median nor gates honestly"
+
+
+def test_median_cadence_refuses_clustering():
+    """The guard the pulse honesty rests on: fewer than 5 distinct dates
+    yields NO median, never a fabricated fast pulse."""
+    assert l_emitter._median_cadence_h(["2026-01-01"] * 9) is None
+    assert l_emitter._median_cadence_h(
+        [f"2026-01-{d:02d}" for d in range(1, 8)]) is not None
 
 
 def test_drift_rows_are_complete_chains_and_surveyed_is_not_emit_time(charter):
@@ -115,12 +135,19 @@ def test_last_incident_is_never_a_green_receipt(charter, tmp_path):
     assert hb["lastIncident"] == "none on record"
 
 
-def test_components_never_borrow_a_checker_word_as_a_count(charter):
-    """Review gap 3: no per-component grade store exists, so watch must be
-    0 and notGraded must equal total — never a checker's word recounted."""
+def test_components_grade_is_measured_not_a_checker_word(charter):
+    """C9 (2026-09-16): grades are now REAL — present+tested (ok),
+    present+untested (watch), missing ref (absent) — measured from the
+    filesystem + test suite, never a checker word recounted. The counts
+    must partition the total exactly. Updated from the pre-C9 'graded==0'
+    assertion; the grader is MC-verified (scripts/mc_component_grade.py)."""
     comp = l_emitter.build_l(now=1.789e9)["components"]
-    assert comp["watch"] == 0 and comp["graded"] == 0
-    assert comp["notGraded"] == comp["total"]
+    assert comp["graded"] + comp["watch"] + comp["notGraded"] \
+        == comp["total"]
+    # every sample row carries a real basis, not a maturity claim
+    for _name, grade, basis in comp["sample"]:
+        assert grade in ("ok", "watch", "absent")
+        assert "truth level" not in basis.lower()   # not maturity-as-health
 
 
 def test_absent_stores_read_absent_not_zero(charter, tmp_path):
