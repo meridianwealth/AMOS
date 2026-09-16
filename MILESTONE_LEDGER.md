@@ -30600,3 +30600,44 @@ ACCEPTANCE: differential re-run — ZERO pages byte-identical under
 total digit mutation (baseline: 8, including strat at 0% changed; strat
 now 38%). Five gates green twice; backend suite 4312/7 after the SLICE
 pin gained receipts (CR-027's own key). Charter commit 1dfc8c2.
+
+## Addendum 286 — THE FINISH-THE-BUILD PASS: A1/A2/C8/C9/C10 built with graded research + MC (which broke my attempts before passing); B7/D14 already satisfied; C11 an honest gate (2026-09-16)
+
+Executed the remaining build order under Hussain's methodology (graded
+research -> break-test -> MC -> scenario cross-check -> implement,
+modular). Item 13 (ops executor) + item 15 (paper routing) deferred as
+a large build to pick up fresh; item 15 will be PAPER-mode only (a kid
+directs this; real-money routing stays behind the authority gate).
+
+BUILT, each committed with its R-record + V-gate:
+- A1 net-metric: 30-million-% -> honest. adjusted_close + a robust MAD
+  glitch guard (reusing runtime/data_integrity's plausibility idea) +
+  a reliability gate (a still-implausible series is FLAGGED, never
+  shown). The MC broke two attempts before passing. Reliable nets now
+  show CAGR/yr (10-18%); the 6 broken ones show their gate.
+- A2 indicator layer: all 18 hardcoded health chips+colours now derived
+  from data via hc()/hcw(); a green light can no longer outlive a red
+  state. Two new standing gates (semantic colour-vs-text; healthy-vs-
+  sick colour differential). 'attention' -> amber, not false green.
+- C8 joint cadence: DERIVED from the dated events already in the
+  ledgers (no new empty store); Look->Make pulses at a real 48h; joints
+  without >=5 distinct dates stay honestly pulse-less. MC: clustering
+  refused, outlier-robust.
+- C9 component grades: a REAL grader (present+tested / present+untested
+  / missing-ref) measured from the filesystem + a test-import index, NOT
+  the uniform status field or truth_level maturity. 63 ok / 2 watch (was
+  all 65 not-graded). MC found a comment-mention loophole; fixed.
+- C10 exam: the dossier exam from the real judge record (g1_doors ->
+  5 gates, kc4 -> held-out); dsr/pbo declared absent, never invented.
+
+ALREADY SATISFIED (audit false positives from method limits): B7 view-
+only screener rows DO explain on tap (a moment toast the pixel/text
+audit could not see); D14 nullable cap — fmtCap already renders null as
+'—'. C11 matured-verdicts stays an honest gate: nothing has been
+promoted, so no verdict has matured — correct, not a gap.
+
+REMAINING: item 13 (executor) + its 2 pre-existing sweep failures
+(command-lifecycle faking VERIFIED; fixture-receipts [SIM]) + item 15
+(paper routing) — the deferred large build; B3 crew narrative rebind;
+B4/B5 orphan binds (L.alive, compliance held/purification/dossiers);
+C12 real price series. Five pre-item-13 gates green; suite re-run.
