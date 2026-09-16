@@ -62,7 +62,9 @@ SLICE = ("heartbeats", "alive", "checkers", "joints", "harmony", "wip",
          "orders", "schedules", "fills", "appgrid", "positions",
          "learners", "sched", "stress",
          # measured 2026-09-14 (scripts/measure_strategy_metrics.py):
-         "strategies")
+         "strategies",
+         # CR-027, signed 2026-09-16: the MX-07 chain projection
+         "receipts")
 
 #: H28's ruled WIP cap (a priori, ruled — not measured here).
 WIP_CAP = 8
@@ -265,6 +267,7 @@ SECTION_SOURCES = {
                    "data/tester/registry.jsonl",
                    "data/tester/t2_status.json",
                    "data/tester/t1_state.jsonl"],
+    "receipts": ["data/receipts/chain.jsonl"],       # CR-027
 }
 
 
@@ -691,7 +694,38 @@ def _perf(root: str) -> Optional[dict]:
             "worst": f"{(min(eqs) - 1) * 100:+.1f}% worst paper leg"
                      if eqs else "not measured",
             "ceiling": "no ruled drawdown ceiling on the paper book — "
-                       "T2's budget gate is the money bound"}
+                       "T2's budget gate is the money bound",
+            # Full-liveness mandate 2026-09-16: the gaps page's
+            # "currently −x%" figure stops being fixture — this is the
+            # book-mean's REAL drawdown from its own history peak,
+            # measured from the same store as everything above.
+            "dd_now": _paper_dd_now(root)}
+
+
+def _paper_dd_now(root: str) -> str:
+    hist = _tail_jsonl(os.path.join(root, "data/tester/t1_state.jsonl"),
+                       n=5000) or []
+    by_day = {}
+    for r in hist:
+        sid = r.get("strategy_id")
+        eq = r.get("equity")
+        if sid and isinstance(eq, (int, float)):
+            by_day.setdefault(sid, []).append(float(eq))
+    if not by_day:
+        return "not measured — no paper history"
+    n = max(len(v) for v in by_day.values())
+    means = []
+    for i in range(n):
+        vals = [v[i] for v in by_day.values() if len(v) > i]
+        if vals:
+            means.append(sum(vals) / len(vals))
+    peak, dd = -1e9, 0.0
+    for m in means:
+        peak = max(peak, m)
+        dd = min(dd, (m - peak) / peak * 100 if peak > 0 else 0.0)
+    cur = (means[-1] - peak) / peak * 100 if peak > 0 else 0.0
+    return (f"current {cur:+.2f}% from book-mean peak · worst "
+            f"{dd:+.2f}% (paper, measured from t1 history)")
 
 
 def _lq() -> list:
@@ -1252,9 +1286,12 @@ def _sharia(root: str) -> dict:
         "override": "no sharia-override object exists — the input record "
                     "names one (net-new); today a ruling changes only via "
                     "a dated ledger addendum signed in session",
-        "dossiers": "no dossier store — the ratification record is the "
-                    "dated ledger entry (amendment §8 rule: the ledger, "
-                    "never a vault note, is the record)",
+        # G-10 (2026-09-16): the dossier process EXISTS now — this line
+        # carries the same derived queue the compliance key holds, so
+        # the sharia chapter stops claiming an absence that ended today.
+        "dossiers": (lambda c: c["dossiers"] if c else
+                     "dossier derivation unreadable — see compliance key")
+                    (_compliance(root)),
         "purif": [["rate", "UNRESOLVED — awaiting Sharia ruling; "
                    "contributes nothing to totals, always a line to "
                    "exclusions (cost registry PURIFICATION_UNRESOLVED)"],
@@ -1648,6 +1685,20 @@ def _strategies(root: str) -> Optional[list]:
     if not store or reg is None:
         return None
     metrics_by = store.get("metrics") or {}
+    # CR-026 (signed 2026-09-16): per-strategy equity SERIES from the
+    # paper book's append-with-history rows — real marks in file order
+    # (append order IS time order), last 30 points, 4dp. The series is
+    # measurement, not decoration: the databank's sparkline and the
+    # day-delta both read it.
+    series_by = {}
+    hist = _tail_jsonl(os.path.join(root, "data/tester/t1_state.jsonl"),
+                       n=5000) or []
+    for r in hist:
+        sid_h = r.get("strategy_id")
+        eq = r.get("equity")
+        if sid_h and isinstance(eq, (int, float)):
+            series_by.setdefault(sid_h, []).append(round(float(eq), 4))
+    series_by = {k: v[-30:] for k, v in series_by.items()}
     t2 = _read_json(os.path.join(root, "data/tester/t2_status.json")) or {}
     states = t2.get("status") or {}
     book = {r.get("strategy_id"): r for r in (_paper_book(root) or [])}
@@ -1688,8 +1739,28 @@ def _strategies(root: str) -> Optional[list]:
             "exam": None,
             "verdicts": [],
             "metrics": metrics,
+            # CR-026: [] when a strategy has no history rows yet — an
+            # empty series is a statement, never padded.
+            "series": series_by.get(sid, []),
         })
     return out or None
+
+
+def _receipts(root: str) -> Optional[dict]:
+    """CR-027 (signed 2026-09-16): the receipts chain, projected — the
+    UI's counter and panel stop showing the fixture 456 and show THIS.
+    posture is the chain's own verify word; recent carries the newest
+    five with their real ids. Absent chain -> None (key omitted)."""
+    path = receipts.chain_path(root)
+    if not os.path.exists(path):
+        return None
+    v = receipts.verify(path)
+    rows, _ = receipts._read_rows(path)
+    recent = [{"id": receipts.receipt_id(r), "kind": r.get("kind"),
+               "t": r.get("t"), "signed": bool(r.get("signed"))}
+              for r in rows[-5:] if "hash" in r][::-1]
+    return {"count": v["rows"], "posture": v["posture"],
+            "recent": recent}
 
 
 # ---------------------------------------------------------------------- emit
@@ -1765,6 +1836,7 @@ def build_l(root: str = REPO, now: Optional[float] = None) -> Optional[dict]:
         "sched": _sched(root),
         "stress": _stress(root),
         "strategies": _strategies(root),
+        "receipts": _receipts(root),     # CR-027, signed 2026-09-16
     }
     obj["asOf"] = _as_of(root, now)
     obj["tick"] = _tick(now, sum(1 for k, v in obj.items()

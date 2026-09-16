@@ -92167,3 +92167,227 @@
 {"cell": "PAXG-USD.CC|faber_sma|@15m|2026-09-16 11:30", "outcome": "toll gate: -11.5bps/trip < 1.0x cost 160bps"}
 {"cell": "PAXG-USD.CC|ma_crossover|@15m|2026-09-16 11:30", "outcome": "toll gate: -0.5bps/trip < 1.0x cost 160bps"}
 {"cell": "PAXG-USD.CC|stoch_rsi|@15m|2026-09-16 11:30", "outcome": "toll gate: 8.3bps/trip < 1.0x cost 160bps"}
+{"cell": "PAXG-USD.CC|bollinger_squeeze|@15m|2026-09-16 11:30", "outcome": "toll gate: -10.6bps/trip < 1.0x cost 160bps"}
+{"cell": "PAXG-USD.CC|macd|@15m|2026-09-16 11:30", "outcome": "toll gate: -9.3bps/trip < 1.0x cost 160bps"}
+{"cell": "PAXG-USD.CC|hull_ma|@15m|2026-09-16 11:30", "outcome": "toll gate: -8.8bps/trip < 1.0x cost 160bps"}
+{"cell": "PAXG-USD.CC|log_corridor|@15m|2026-09-16 11:30", "outcome": "toll gate: 26.4bps/trip < 1.0x cost 160bps"}
+{"cell": "PAXG-USD.CC|vcp|@15m|2026-09-16 11:30", "outcome": "toll gate: -4.4bps/trip < 1.0x cost 160bps"}
+{"cell": "PAXG-USD.CC|divergence|@15m|2026-09-16 11:30", "outcome": "toll gate: 11.6bps/trip < 1.0x cost 160bps"}
+{"cell": "PAXG-USD.CC|dead_cat|@15m|2026-09-16 11:30", "outcome": "toll gate: 0.0bps/trip < 1.0x cost 160bps"}
+{"cell": "PAXG-USD.CC|martingale_dca|@15m|2026-09-16 11:30", "outcome": "infeasible window ex ante"}
+{"cell": "XAUT-USD.CC|trend|@1h|2026-09-16 11:00", "outcome": "toll gate: -19.7bps/trip < 1.0x cost 160bps"}
+{"cell": "XAUT-USD.CC|value|@1h|2026-09-16 11:00", "outcome": "toll gate: -5.9bps/trip < 1.0x cost 160bps"}
+{"cell": "XAUT-USD.CC|seasonality|@1h|2026-09-16 11:00", "outcome": "infeasible window ex ante"}
+{"cell": "XAUT-USD.CC|short_term_reversal|@1h|2026-09-16 11:00", "outcome": "toll gate: -17.7bps/trip < 1.0x cost 160bps"}
+{"cell": "XAUT-USD.CC|breakout|@1h|2026-09-16 11:00", "outcome": "toll gate: -2.0bps/trip < 1.0x cost 160bps"}
+{"cell": "XAUT-USD.CC|faber_sma|@1h|2026-09-16 11:00", "outcome": "toll gate: -14.1bps/trip < 1.0x cost 160bps"}
+{"cell": "XAUT-USD.CC|ma_crossover|@1h|2026-09-16 11:00", "outcome": "infeasible window ex ante"}
+{"cell": "XAUT-USD.CC|stoch_rsi|@1h|2026-09-16 11:00", "outcome": "toll gate: -4.7bps/trip < 1.0x cost 160bps"}
+{"cell": "XAUT-USD.CC|bollinger_squeeze|@1h|2026-09-16 11:00", "outcome": "toll gate: -16.0bps/trip < 1.0x cost 160bps"}
+{"cell": "XAUT-USD.CC|macd|@1h|2026-09-16 11:00", "outcome": "toll gate: -4.9bps/trip < 1.0x cost 160bps"}
+{"cell": "XAUT-USD.CC|hull_ma|@1h|2026-09-16 11:00", "outcome": "toll gate: -1.2bps/trip < 1.0x cost 160bps"}
+{"cell": "XAUT-USD.CC|log_corridor|@1h|2026-09-16 11:00", "outcome": "infeasible window ex ante"}
+{"cell": "XAUT-USD.CC|vcp|@1h|2026-09-16 11:00", "outcome": "toll gate: 1.9bps/trip < 1.0x cost 160bps"}
+{"cell": "XAUT-USD.CC|divergence|@1h|2026-09-16 11:00", "outcome": "toll gate: -16.5bps/trip < 1.0x cost 160bps"}
+{"cell": "XAUT-USD.CC|dead_cat|@1h|2026-09-16 11:00", "outcome": "infeasible window ex ante"}
+{"cell": "XAUT-USD.CC|martingale_dca|@1h|2026-09-16 11:00", "outcome": "infeasible window ex ante"}
+{"cell": "XAUT-USD.CC|trend|@15m|2026-09-16 11:30", "outcome": "toll gate: -6.2bps/trip < 1.0x cost 160bps"}
+{"cell": "XAUT-USD.CC|value|@15m|2026-09-16 11:30", "outcome": "toll gate: 1.5bps/trip < 1.0x cost 160bps"}
+{"cell": "XAUT-USD.CC|seasonality|@15m|2026-09-16 11:30", "outcome": "infeasible window ex ante"}
+{"cell": "XAUT-USD.CC|short_term_reversal|@15m|2026-09-16 11:30", "outcome": "toll gate: -5.0bps/trip < 1.0x cost 160bps"}
+{"cell": "XAUT-USD.CC|breakout|@15m|2026-09-16 11:30", "outcome": "toll gate: -1.6bps/trip < 1.0x cost 160bps"}
+{"cell": "XAUT-USD.CC|faber_sma|@15m|2026-09-16 11:30", "outcome": "toll gate: -3.7bps/trip < 1.0x cost 160bps"}
+{"cell": "XAUT-USD.CC|ma_crossover|@15m|2026-09-16 11:30", "outcome": "toll gate: -14.2bps/trip < 1.0x cost 160bps"}
+{"cell": "XAUT-USD.CC|stoch_rsi|@15m|2026-09-16 11:30", "outcome": "toll gate: 0.1bps/trip < 1.0x cost 160bps"}
+{"cell": "XAUT-USD.CC|bollinger_squeeze|@15m|2026-09-16 11:30", "outcome": "toll gate: -5.2bps/trip < 1.0x cost 160bps"}
+{"cell": "XAUT-USD.CC|macd|@15m|2026-09-16 11:30", "outcome": "toll gate: -2.0bps/trip < 1.0x cost 160bps"}
+{"cell": "XAUT-USD.CC|hull_ma|@15m|2026-09-16 11:30", "outcome": "toll gate: -0.4bps/trip < 1.0x cost 160bps"}
+{"cell": "XAUT-USD.CC|log_corridor|@15m|2026-09-16 11:30", "outcome": "toll gate: -17.4bps/trip < 1.0x cost 160bps"}
+{"cell": "XAUT-USD.CC|vcp|@15m|2026-09-16 11:30", "outcome": "toll gate: -4.0bps/trip < 1.0x cost 160bps"}
+{"cell": "XAUT-USD.CC|divergence|@15m|2026-09-16 11:30", "outcome": "toll gate: 0.5bps/trip < 1.0x cost 160bps"}
+{"cell": "XAUT-USD.CC|dead_cat|@15m|2026-09-16 11:30", "outcome": "toll gate: 0.0bps/trip < 1.0x cost 160bps"}
+{"cell": "XAUT-USD.CC|martingale_dca|@15m|2026-09-16 11:30", "outcome": "infeasible window ex ante"}
+{"cell": "BTC-USD.CC|trend|@1h|2026-09-16 11:00", "outcome": "toll gate: 42.9bps/trip < 1.0x cost 160bps"}
+{"cell": "BTC-USD.CC|value|@1h|2026-09-16 11:00", "outcome": "toll gate: -2.3bps/trip < 1.0x cost 160bps"}
+{"cell": "BTC-USD.CC|seasonality|@1h|2026-09-16 11:00", "outcome": "toll gate: -17.8bps/trip < 1.0x cost 160bps"}
+{"cell": "BTC-USD.CC|short_term_reversal|@1h|2026-09-16 11:00", "outcome": "toll gate: -18.0bps/trip < 1.0x cost 160bps"}
+{"cell": "BTC-USD.CC|breakout|@1h|2026-09-16 11:00", "outcome": "toll gate: 15.5bps/trip < 1.0x cost 160bps"}
+{"cell": "BTC-USD.CC|faber_sma|@1h|2026-09-16 11:00", "outcome": "toll gate: 32.1bps/trip < 1.0x cost 160bps"}
+{"cell": "BTC-USD.CC|ma_crossover|@1h|2026-09-16 11:00", "outcome": "toll gate: 138.7bps/trip < 1.0x cost 160bps"}
+{"cell": "BTC-USD.CC|stoch_rsi|@1h|2026-09-16 11:00", "outcome": "toll gate: 2.7bps/trip < 1.0x cost 160bps"}
+{"cell": "BTC-USD.CC|bollinger_squeeze|@1h|2026-09-16 11:00", "outcome": "toll gate: 35.8bps/trip < 1.0x cost 160bps"}
+{"cell": "BTC-USD.CC|macd|@1h|2026-09-16 11:00", "outcome": "toll gate: 7.3bps/trip < 1.0x cost 160bps"}
+{"cell": "BTC-USD.CC|hull_ma|@1h|2026-09-16 11:00", "outcome": "toll gate: -3.3bps/trip < 1.0x cost 160bps"}
+{"cell": "BTC-USD.CC|log_corridor|@1h|2026-09-16 11:00", "outcome": "toll gate: 39.3bps/trip < 1.0x cost 160bps"}
+{"cell": "BTC-USD.CC|vcp|@1h|2026-09-16 11:00", "outcome": "toll gate: 1.1bps/trip < 1.0x cost 160bps"}
+{"cell": "BTC-USD.CC|divergence|@1h|2026-09-16 11:00", "outcome": "toll gate: 8.3bps/trip < 1.0x cost 160bps"}
+{"cell": "BTC-USD.CC|dead_cat|@1h|2026-09-16 11:00", "outcome": "infeasible window ex ante"}
+{"cell": "BTC-USD.CC|martingale_dca|@1h|2026-09-16 11:00", "outcome": "toll gate: 10.6bps/trip < 1.0x cost 160bps"}
+{"cell": "BTC-USD.CC|trend|@15m|2026-09-16 11:30", "outcome": "toll gate: 8.5bps/trip < 1.0x cost 160bps"}
+{"cell": "BTC-USD.CC|value|@15m|2026-09-16 11:30", "outcome": "toll gate: 6.4bps/trip < 1.0x cost 160bps"}
+{"cell": "BTC-USD.CC|seasonality|@15m|2026-09-16 11:30", "outcome": "toll gate: -3.2bps/trip < 1.0x cost 160bps"}
+{"cell": "BTC-USD.CC|short_term_reversal|@15m|2026-09-16 11:30", "outcome": "toll gate: 11.1bps/trip < 1.0x cost 160bps"}
+{"cell": "BTC-USD.CC|breakout|@15m|2026-09-16 11:30", "outcome": "toll gate: -4.0bps/trip < 1.0x cost 160bps"}
+{"cell": "BTC-USD.CC|faber_sma|@15m|2026-09-16 11:30", "outcome": "toll gate: 4.1bps/trip < 1.0x cost 160bps"}
+{"cell": "BTC-USD.CC|ma_crossover|@15m|2026-09-16 11:30", "outcome": "toll gate: 57.4bps/trip < 1.0x cost 160bps"}
+{"cell": "BTC-USD.CC|stoch_rsi|@15m|2026-09-16 11:30", "outcome": "toll gate: 1.4bps/trip < 1.0x cost 160bps"}
+{"cell": "BTC-USD.CC|bollinger_squeeze|@15m|2026-09-16 11:30", "outcome": "toll gate: 6.5bps/trip < 1.0x cost 160bps"}
+{"cell": "BTC-USD.CC|macd|@15m|2026-09-16 11:30", "outcome": "toll gate: -0.9bps/trip < 1.0x cost 160bps"}
+{"cell": "BTC-USD.CC|hull_ma|@15m|2026-09-16 11:30", "outcome": "toll gate: -0.7bps/trip < 1.0x cost 160bps"}
+{"cell": "BTC-USD.CC|log_corridor|@15m|2026-09-16 11:30", "outcome": "toll gate: 33.7bps/trip < 1.0x cost 160bps"}
+{"cell": "BTC-USD.CC|vcp|@15m|2026-09-16 11:30", "outcome": "toll gate: -0.5bps/trip < 1.0x cost 160bps"}
+{"cell": "BTC-USD.CC|divergence|@15m|2026-09-16 11:30", "outcome": "toll gate: 8.3bps/trip < 1.0x cost 160bps"}
+{"cell": "BTC-USD.CC|dead_cat|@15m|2026-09-16 11:30", "outcome": "infeasible window ex ante"}
+{"cell": "BTC-USD.CC|martingale_dca|@15m|2026-09-16 11:30", "outcome": "toll gate: 19.5bps/trip < 1.0x cost 160bps"}
+{"cell": "ETH-USD.CC|trend|@1h|2026-09-16 11:00", "outcome": "toll gate: 46.8bps/trip < 1.0x cost 160bps"}
+{"cell": "ETH-USD.CC|value|@1h|2026-09-16 11:00", "outcome": "toll gate: -19.0bps/trip < 1.0x cost 160bps"}
+{"cell": "ETH-USD.CC|seasonality|@1h|2026-09-16 11:00", "outcome": "toll gate: -0.1bps/trip < 1.0x cost 160bps"}
+{"cell": "ETH-USD.CC|short_term_reversal|@1h|2026-09-16 11:00", "outcome": "toll gate: -29.7bps/trip < 1.0x cost 160bps"}
+{"cell": "ETH-USD.CC|breakout|@1h|2026-09-16 11:00", "outcome": "toll gate: 16.7bps/trip < 1.0x cost 160bps"}
+{"cell": "ETH-USD.CC|faber_sma|@1h|2026-09-16 11:00", "outcome": "toll gate: 38.7bps/trip < 1.0x cost 160bps"}
+{"cell": "ETH-USD.CC|ma_crossover|@1h|2026-09-16 11:00", "outcome": "pilot: killed"}
+{"cell": "ETH-USD.CC|stoch_rsi|@1h|2026-09-16 11:00", "outcome": "toll gate: -2.1bps/trip < 1.0x cost 160bps"}
+{"cell": "ETH-USD.CC|bollinger_squeeze|@1h|2026-09-16 11:00", "outcome": "toll gate: 33.3bps/trip < 1.0x cost 160bps"}
+{"cell": "ETH-USD.CC|macd|@1h|2026-09-16 11:00", "outcome": "toll gate: 9.7bps/trip < 1.0x cost 160bps"}
+{"cell": "ETH-USD.CC|hull_ma|@1h|2026-09-16 11:00", "outcome": "toll gate: 3.7bps/trip < 1.0x cost 160bps"}
+{"cell": "ETH-USD.CC|log_corridor|@1h|2026-09-16 11:00", "outcome": "toll gate: -93.8bps/trip < 1.0x cost 160bps"}
+{"cell": "ETH-USD.CC|vcp|@1h|2026-09-16 11:00", "outcome": "toll gate: 4.2bps/trip < 1.0x cost 160bps"}
+{"cell": "ETH-USD.CC|divergence|@1h|2026-09-16 11:00", "outcome": "toll gate: -6.3bps/trip < 1.0x cost 160bps"}
+{"cell": "ETH-USD.CC|dead_cat|@1h|2026-09-16 11:00", "outcome": "infeasible window ex ante"}
+{"cell": "ETH-USD.CC|martingale_dca|@1h|2026-09-16 11:00", "outcome": "toll gate: 2.3bps/trip < 1.0x cost 160bps"}
+{"cell": "ETH-USD.CC|trend|@15m|2026-09-16 11:45", "outcome": "toll gate: 14.7bps/trip < 1.0x cost 160bps"}
+{"cell": "ETH-USD.CC|value|@15m|2026-09-16 11:45", "outcome": "toll gate: 3.6bps/trip < 1.0x cost 160bps"}
+{"cell": "ETH-USD.CC|seasonality|@15m|2026-09-16 11:45", "outcome": "toll gate: 4.3bps/trip < 1.0x cost 160bps"}
+{"cell": "ETH-USD.CC|short_term_reversal|@15m|2026-09-16 11:45", "outcome": "toll gate: 3.0bps/trip < 1.0x cost 160bps"}
+{"cell": "ETH-USD.CC|breakout|@15m|2026-09-16 11:45", "outcome": "toll gate: -1.5bps/trip < 1.0x cost 160bps"}
+{"cell": "ETH-USD.CC|faber_sma|@15m|2026-09-16 11:45", "outcome": "toll gate: 5.8bps/trip < 1.0x cost 160bps"}
+{"cell": "ETH-USD.CC|ma_crossover|@15m|2026-09-16 11:45", "outcome": "toll gate: 50.5bps/trip < 1.0x cost 160bps"}
+{"cell": "ETH-USD.CC|stoch_rsi|@15m|2026-09-16 11:45", "outcome": "toll gate: 0.8bps/trip < 1.0x cost 160bps"}
+{"cell": "ETH-USD.CC|bollinger_squeeze|@15m|2026-09-16 11:45", "outcome": "toll gate: 0.5bps/trip < 1.0x cost 160bps"}
+{"cell": "ETH-USD.CC|macd|@15m|2026-09-16 11:45", "outcome": "toll gate: 0.7bps/trip < 1.0x cost 160bps"}
+{"cell": "ETH-USD.CC|hull_ma|@15m|2026-09-16 11:45", "outcome": "toll gate: 1.4bps/trip < 1.0x cost 160bps"}
+{"cell": "ETH-USD.CC|log_corridor|@15m|2026-09-16 11:45", "outcome": "toll gate: -22.5bps/trip < 1.0x cost 160bps"}
+{"cell": "ETH-USD.CC|vcp|@15m|2026-09-16 11:45", "outcome": "toll gate: 0.5bps/trip < 1.0x cost 160bps"}
+{"cell": "ETH-USD.CC|divergence|@15m|2026-09-16 11:45", "outcome": "toll gate: 2.9bps/trip < 1.0x cost 160bps"}
+{"cell": "ETH-USD.CC|dead_cat|@15m|2026-09-16 11:45", "outcome": "infeasible window ex ante"}
+{"cell": "ETH-USD.CC|martingale_dca|@15m|2026-09-16 11:45", "outcome": "toll gate: 10.4bps/trip < 1.0x cost 160bps"}
+{"cell": "XRP-USD.CC|trend|@1h|2026-09-16 12:00", "outcome": "toll gate: 18.5bps/trip < 1.0x cost 160bps"}
+{"cell": "XRP-USD.CC|value|@1h|2026-09-16 12:00", "outcome": "toll gate: -21.3bps/trip < 1.0x cost 160bps"}
+{"cell": "XRP-USD.CC|seasonality|@1h|2026-09-16 12:00", "outcome": "toll gate: 6.4bps/trip < 1.0x cost 160bps"}
+{"cell": "XRP-USD.CC|short_term_reversal|@1h|2026-09-16 12:00", "outcome": "toll gate: -19.0bps/trip < 1.0x cost 160bps"}
+{"cell": "XRP-USD.CC|breakout|@1h|2026-09-16 12:00", "outcome": "toll gate: 1.2bps/trip < 1.0x cost 160bps"}
+{"cell": "XRP-USD.CC|faber_sma|@1h|2026-09-16 12:00", "outcome": "toll gate: 14.0bps/trip < 1.0x cost 160bps"}
+{"cell": "XRP-USD.CC|ma_crossover|@1h|2026-09-16 12:00", "outcome": "toll gate: 128.0bps/trip < 1.0x cost 160bps"}
+{"cell": "XRP-USD.CC|stoch_rsi|@1h|2026-09-16 12:00", "outcome": "toll gate: -8.9bps/trip < 1.0x cost 160bps"}
+{"cell": "XRP-USD.CC|bollinger_squeeze|@1h|2026-09-16 12:00", "outcome": "toll gate: -6.7bps/trip < 1.0x cost 160bps"}
+{"cell": "XRP-USD.CC|macd|@1h|2026-09-16 12:00", "outcome": "toll gate: 1.8bps/trip < 1.0x cost 160bps"}
+{"cell": "XRP-USD.CC|hull_ma|@1h|2026-09-16 12:00", "outcome": "toll gate: -8.5bps/trip < 1.0x cost 160bps"}
+{"cell": "XRP-USD.CC|log_corridor|@1h|2026-09-16 12:00", "outcome": "toll gate: -161.5bps/trip < 1.0x cost 160bps"}
+{"cell": "XRP-USD.CC|vcp|@1h|2026-09-16 12:00", "outcome": "toll gate: 0.5bps/trip < 1.0x cost 160bps"}
+{"cell": "XRP-USD.CC|divergence|@1h|2026-09-16 12:00", "outcome": "toll gate: -10.6bps/trip < 1.0x cost 160bps"}
+{"cell": "XRP-USD.CC|dead_cat|@1h|2026-09-16 12:00", "outcome": "infeasible window ex ante"}
+{"cell": "XRP-USD.CC|martingale_dca|@1h|2026-09-16 12:00", "outcome": "toll gate: 2.1bps/trip < 1.0x cost 160bps"}
+{"cell": "XRP-USD.CC|trend|@15m|2026-09-16 12:00", "outcome": "toll gate: 3.4bps/trip < 1.0x cost 160bps"}
+{"cell": "XRP-USD.CC|value|@15m|2026-09-16 12:00", "outcome": "toll gate: 2.1bps/trip < 1.0x cost 160bps"}
+{"cell": "XRP-USD.CC|seasonality|@15m|2026-09-16 12:00", "outcome": "toll gate: 1.5bps/trip < 1.0x cost 160bps"}
+{"cell": "XRP-USD.CC|short_term_reversal|@15m|2026-09-16 12:00", "outcome": "toll gate: 12.0bps/trip < 1.0x cost 160bps"}
+{"cell": "XRP-USD.CC|breakout|@15m|2026-09-16 12:00", "outcome": "toll gate: -5.8bps/trip < 1.0x cost 160bps"}
+{"cell": "XRP-USD.CC|faber_sma|@15m|2026-09-16 12:00", "outcome": "toll gate: -4.0bps/trip < 1.0x cost 160bps"}
+{"cell": "XRP-USD.CC|ma_crossover|@15m|2026-09-16 12:00", "outcome": "toll gate: 23.6bps/trip < 1.0x cost 160bps"}
+{"cell": "XRP-USD.CC|stoch_rsi|@15m|2026-09-16 12:00", "outcome": "toll gate: 1.0bps/trip < 1.0x cost 160bps"}
+{"cell": "XRP-USD.CC|bollinger_squeeze|@15m|2026-09-16 12:00", "outcome": "toll gate: -6.0bps/trip < 1.0x cost 160bps"}
+{"cell": "XRP-USD.CC|macd|@15m|2026-09-16 12:00", "outcome": "toll gate: -2.1bps/trip < 1.0x cost 160bps"}
+{"cell": "XRP-USD.CC|hull_ma|@15m|2026-09-16 12:00", "outcome": "toll gate: -1.3bps/trip < 1.0x cost 160bps"}
+{"cell": "XRP-USD.CC|log_corridor|@15m|2026-09-16 12:00", "outcome": "toll gate: -51.0bps/trip < 1.0x cost 160bps"}
+{"cell": "XRP-USD.CC|vcp|@15m|2026-09-16 12:00", "outcome": "toll gate: -1.5bps/trip < 1.0x cost 160bps"}
+{"cell": "XRP-USD.CC|divergence|@15m|2026-09-16 12:00", "outcome": "toll gate: 2.0bps/trip < 1.0x cost 160bps"}
+{"cell": "XRP-USD.CC|dead_cat|@15m|2026-09-16 12:00", "outcome": "infeasible window ex ante"}
+{"cell": "XRP-USD.CC|martingale_dca|@15m|2026-09-16 12:00", "outcome": "toll gate: -1.7bps/trip < 1.0x cost 160bps"}
+{"cell": "SOL-USD.CC|trend|@1h|2026-09-16 12:00", "outcome": "toll gate: 81.4bps/trip < 1.0x cost 160bps"}
+{"cell": "SOL-USD.CC|value|@1h|2026-09-16 12:00", "outcome": "toll gate: -0.7bps/trip < 1.0x cost 160bps"}
+{"cell": "SOL-USD.CC|seasonality|@1h|2026-09-16 12:00", "outcome": "toll gate: -14.1bps/trip < 1.0x cost 160bps"}
+{"cell": "SOL-USD.CC|short_term_reversal|@1h|2026-09-16 12:00", "outcome": "toll gate: 29.2bps/trip < 1.0x cost 160bps"}
+{"cell": "SOL-USD.CC|breakout|@1h|2026-09-16 12:00", "outcome": "toll gate: 8.5bps/trip < 1.0x cost 160bps"}
+{"cell": "SOL-USD.CC|faber_sma|@1h|2026-09-16 12:00", "outcome": "toll gate: 59.8bps/trip < 1.0x cost 160bps"}
+{"cell": "SOL-USD.CC|ma_crossover|@1h|2026-09-16 12:00", "outcome": "judged: FAILED"}
+{"cell": "SOL-USD.CC|stoch_rsi|@1h|2026-09-16 12:00", "outcome": "toll gate: 7.2bps/trip < 1.0x cost 160bps"}
+{"cell": "SOL-USD.CC|bollinger_squeeze|@1h|2026-09-16 12:00", "outcome": "toll gate: 27.0bps/trip < 1.0x cost 160bps"}
+{"cell": "SOL-USD.CC|macd|@1h|2026-09-16 12:00", "outcome": "toll gate: 16.8bps/trip < 1.0x cost 160bps"}
+{"cell": "SOL-USD.CC|hull_ma|@1h|2026-09-16 12:00", "outcome": "toll gate: 5.4bps/trip < 1.0x cost 160bps"}
+{"cell": "SOL-USD.CC|log_corridor|@1h|2026-09-16 12:00", "outcome": "toll gate: 155.9bps/trip < 1.0x cost 160bps"}
+{"cell": "SOL-USD.CC|vcp|@1h|2026-09-16 12:00", "outcome": "toll gate: -19.6bps/trip < 1.0x cost 160bps"}
+{"cell": "SOL-USD.CC|divergence|@1h|2026-09-16 12:00", "outcome": "toll gate: 7.3bps/trip < 1.0x cost 160bps"}
+{"cell": "SOL-USD.CC|dead_cat|@1h|2026-09-16 12:00", "outcome": "infeasible window ex ante"}
+{"cell": "SOL-USD.CC|martingale_dca|@1h|2026-09-16 12:00", "outcome": "toll gate: 6.1bps/trip < 1.0x cost 160bps"}
+{"cell": "SOL-USD.CC|trend|@15m|2026-09-16 12:30", "outcome": "toll gate: 14.8bps/trip < 1.0x cost 160bps"}
+{"cell": "SOL-USD.CC|value|@15m|2026-09-16 12:30", "outcome": "toll gate: 10.4bps/trip < 1.0x cost 160bps"}
+{"cell": "SOL-USD.CC|seasonality|@15m|2026-09-16 12:30", "outcome": "toll gate: 37.7bps/trip < 1.0x cost 160bps"}
+{"cell": "SOL-USD.CC|short_term_reversal|@15m|2026-09-16 12:30", "outcome": "toll gate: 14.5bps/trip < 1.0x cost 160bps"}
+{"cell": "SOL-USD.CC|breakout|@15m|2026-09-16 12:30", "outcome": "toll gate: 3.7bps/trip < 1.0x cost 160bps"}
+{"cell": "SOL-USD.CC|faber_sma|@15m|2026-09-16 12:30", "outcome": "toll gate: 9.5bps/trip < 1.0x cost 160bps"}
+{"cell": "SOL-USD.CC|ma_crossover|@15m|2026-09-16 12:30", "outcome": "toll gate: 69.5bps/trip < 1.0x cost 160bps"}
+{"cell": "SOL-USD.CC|stoch_rsi|@15m|2026-09-16 12:30", "outcome": "toll gate: 1.8bps/trip < 1.0x cost 160bps"}
+{"cell": "SOL-USD.CC|bollinger_squeeze|@15m|2026-09-16 12:30", "outcome": "toll gate: 5.1bps/trip < 1.0x cost 160bps"}
+{"cell": "SOL-USD.CC|macd|@15m|2026-09-16 12:30", "outcome": "toll gate: 2.4bps/trip < 1.0x cost 160bps"}
+{"cell": "SOL-USD.CC|hull_ma|@15m|2026-09-16 12:30", "outcome": "toll gate: 1.3bps/trip < 1.0x cost 160bps"}
+{"cell": "SOL-USD.CC|log_corridor|@15m|2026-09-16 12:30", "outcome": "toll gate: 54.3bps/trip < 1.0x cost 160bps"}
+{"cell": "SOL-USD.CC|vcp|@15m|2026-09-16 12:30", "outcome": "toll gate: 5.9bps/trip < 1.0x cost 160bps"}
+{"cell": "SOL-USD.CC|divergence|@15m|2026-09-16 12:30", "outcome": "toll gate: 7.3bps/trip < 1.0x cost 160bps"}
+{"cell": "SOL-USD.CC|dead_cat|@15m|2026-09-16 12:30", "outcome": "infeasible window ex ante"}
+{"cell": "SOL-USD.CC|martingale_dca|@15m|2026-09-16 12:30", "outcome": "toll gate: 7.7bps/trip < 1.0x cost 160bps"}
+{"cell": "ADA-USD.CC|trend|@1h|2026-09-16 12:00", "outcome": "toll gate: 41.9bps/trip < 1.0x cost 160bps"}
+{"cell": "ADA-USD.CC|value|@1h|2026-09-16 12:00", "outcome": "toll gate: -6.9bps/trip < 1.0x cost 160bps"}
+{"cell": "ADA-USD.CC|seasonality|@1h|2026-09-16 12:00", "outcome": "toll gate: -10.6bps/trip < 1.0x cost 160bps"}
+{"cell": "ADA-USD.CC|short_term_reversal|@1h|2026-09-16 12:00", "outcome": "toll gate: -15.1bps/trip < 1.0x cost 160bps"}
+{"cell": "ADA-USD.CC|breakout|@1h|2026-09-16 12:00", "outcome": "toll gate: 10.5bps/trip < 1.0x cost 160bps"}
+{"cell": "ADA-USD.CC|faber_sma|@1h|2026-09-16 12:00", "outcome": "toll gate: 16.7bps/trip < 1.0x cost 160bps"}
+{"cell": "ADA-USD.CC|ma_crossover|@1h|2026-09-16 12:00", "outcome": "judged: FAILED"}
+{"cell": "ADA-USD.CC|stoch_rsi|@1h|2026-09-16 12:00", "outcome": "toll gate: -13.9bps/trip < 1.0x cost 160bps"}
+{"cell": "ADA-USD.CC|bollinger_squeeze|@1h|2026-09-16 12:00", "outcome": "toll gate: 37.4bps/trip < 1.0x cost 160bps"}
+{"cell": "ADA-USD.CC|macd|@1h|2026-09-16 12:00", "outcome": "toll gate: 9.9bps/trip < 1.0x cost 160bps"}
+{"cell": "ADA-USD.CC|hull_ma|@1h|2026-09-16 12:00", "outcome": "toll gate: -1.7bps/trip < 1.0x cost 160bps"}
+{"cell": "ADA-USD.CC|log_corridor|@1h|2026-09-16 12:00", "outcome": "toll gate: -70.7bps/trip < 1.0x cost 160bps"}
+{"cell": "ADA-USD.CC|vcp|@1h|2026-09-16 12:00", "outcome": "toll gate: -13.1bps/trip < 1.0x cost 160bps"}
+{"cell": "ADA-USD.CC|divergence|@1h|2026-09-16 12:00", "outcome": "toll gate: -10.6bps/trip < 1.0x cost 160bps"}
+{"cell": "ADA-USD.CC|dead_cat|@1h|2026-09-16 12:00", "outcome": "infeasible window ex ante"}
+{"cell": "ADA-USD.CC|martingale_dca|@1h|2026-09-16 12:00", "outcome": "toll gate: -0.2bps/trip < 1.0x cost 160bps"}
+{"cell": "ADA-USD.CC|trend|@15m|2026-09-16 12:45", "outcome": "toll gate: 3.3bps/trip < 1.0x cost 160bps"}
+{"cell": "ADA-USD.CC|value|@15m|2026-09-16 12:45", "outcome": "toll gate: 3.5bps/trip < 1.0x cost 160bps"}
+{"cell": "ADA-USD.CC|seasonality|@15m|2026-09-16 12:45", "outcome": "toll gate: 2.3bps/trip < 1.0x cost 160bps"}
+{"cell": "ADA-USD.CC|short_term_reversal|@15m|2026-09-16 12:45", "outcome": "toll gate: 8.0bps/trip < 1.0x cost 160bps"}
+{"cell": "ADA-USD.CC|breakout|@15m|2026-09-16 12:45", "outcome": "toll gate: -2.4bps/trip < 1.0x cost 160bps"}
+{"cell": "ADA-USD.CC|faber_sma|@15m|2026-09-16 12:45", "outcome": "toll gate: 0.2bps/trip < 1.0x cost 160bps"}
+{"cell": "ADA-USD.CC|ma_crossover|@15m|2026-09-16 12:45", "outcome": "toll gate: 31.8bps/trip < 1.0x cost 160bps"}
+{"cell": "ADA-USD.CC|stoch_rsi|@15m|2026-09-16 12:45", "outcome": "toll gate: 3.4bps/trip < 1.0x cost 160bps"}
+{"cell": "ADA-USD.CC|bollinger_squeeze|@15m|2026-09-16 12:45", "outcome": "toll gate: -0.3bps/trip < 1.0x cost 160bps"}
+{"cell": "ADA-USD.CC|macd|@15m|2026-09-16 12:45", "outcome": "toll gate: -2.6bps/trip < 1.0x cost 160bps"}
+{"cell": "ADA-USD.CC|hull_ma|@15m|2026-09-16 12:45", "outcome": "toll gate: -2.1bps/trip < 1.0x cost 160bps"}
+{"cell": "ADA-USD.CC|log_corridor|@15m|2026-09-16 12:45", "outcome": "toll gate: -37.4bps/trip < 1.0x cost 160bps"}
+{"cell": "ADA-USD.CC|vcp|@15m|2026-09-16 12:45", "outcome": "toll gate: 3.2bps/trip < 1.0x cost 160bps"}
+{"cell": "ADA-USD.CC|divergence|@15m|2026-09-16 12:45", "outcome": "toll gate: 2.8bps/trip < 1.0x cost 160bps"}
+{"cell": "ADA-USD.CC|dead_cat|@15m|2026-09-16 12:45", "outcome": "infeasible window ex ante"}
+{"cell": "ADA-USD.CC|martingale_dca|@15m|2026-09-16 12:45", "outcome": "toll gate: 1.3bps/trip < 1.0x cost 160bps"}
+{"cell": "LINK-USD.CC|trend|@1h|2026-09-16 12:00", "outcome": "toll gate: 25.6bps/trip < 1.0x cost 160bps"}
+{"cell": "LINK-USD.CC|value|@1h|2026-09-16 12:00", "outcome": "toll gate: 4.5bps/trip < 1.0x cost 160bps"}
+{"cell": "LINK-USD.CC|seasonality|@1h|2026-09-16 12:00", "outcome": "toll gate: -25.2bps/trip < 1.0x cost 160bps"}
+{"cell": "LINK-USD.CC|short_term_reversal|@1h|2026-09-16 12:00", "outcome": "toll gate: 23.6bps/trip < 1.0x cost 160bps"}
+{"cell": "LINK-USD.CC|breakout|@1h|2026-09-16 12:00", "outcome": "toll gate: 6.4bps/trip < 1.0x cost 160bps"}
+{"cell": "LINK-USD.CC|faber_sma|@1h|2026-09-16 12:00", "outcome": "toll gate: 43.2bps/trip < 1.0x cost 160bps"}
+{"cell": "LINK-USD.CC|ma_crossover|@1h|2026-09-16 12:00", "outcome": "judged: FAILED"}
+{"cell": "LINK-USD.CC|stoch_rsi|@1h|2026-09-16 12:00", "outcome": "toll gate: 0.8bps/trip < 1.0x cost 160bps"}
+{"cell": "LINK-USD.CC|bollinger_squeeze|@1h|2026-09-16 12:00", "outcome": "toll gate: 25.3bps/trip < 1.0x cost 160bps"}
+{"cell": "LINK-USD.CC|macd|@1h|2026-09-16 12:00", "outcome": "toll gate: 9.7bps/trip < 1.0x cost 160bps"}
+{"cell": "LINK-USD.CC|hull_ma|@1h|2026-09-16 12:00", "outcome": "toll gate: 3.8bps/trip < 1.0x cost 160bps"}
+{"cell": "LINK-USD.CC|log_corridor|@1h|2026-09-16 12:00", "outcome": "judged: FAILED"}
+{"cell": "LINK-USD.CC|vcp|@1h|2026-09-16 12:00", "outcome": "toll gate: -3.2bps/trip < 1.0x cost 160bps"}
+{"cell": "LINK-USD.CC|divergence|@1h|2026-09-16 12:00", "outcome": "toll gate: 7.5bps/trip < 1.0x cost 160bps"}
+{"cell": "LINK-USD.CC|dead_cat|@1h|2026-09-16 12:00", "outcome": "infeasible window ex ante"}
+{"cell": "LINK-USD.CC|martingale_dca|@1h|2026-09-16 12:00", "outcome": "toll gate: 6.9bps/trip < 1.0x cost 160bps"}
+{"cell": "LINK-USD.CC|trend|@15m|2026-09-16 13:00", "outcome": "toll gate: 7.7bps/trip < 1.0x cost 160bps"}
+{"cell": "LINK-USD.CC|value|@15m|2026-09-16 13:00", "outcome": "toll gate: 12.2bps/trip < 1.0x cost 160bps"}
+{"cell": "LINK-USD.CC|seasonality|@15m|2026-09-16 13:00", "outcome": "toll gate: 25.6bps/trip < 1.0x cost 160bps"}
+{"cell": "LINK-USD.CC|short_term_reversal|@15m|2026-09-16 13:00", "outcome": "toll gate: 17.9bps/trip < 1.0x cost 160bps"}
+{"cell": "LINK-USD.CC|breakout|@15m|2026-09-16 13:00", "outcome": "toll gate: -5.8bps/trip < 1.0x cost 160bps"}
+{"cell": "LINK-USD.CC|faber_sma|@15m|2026-09-16 13:00", "outcome": "toll gate: -1.7bps/trip < 1.0x cost 160bps"}
+{"cell": "LINK-USD.CC|ma_crossover|@15m|2026-09-16 13:00", "outcome": "toll gate: 46.0bps/trip < 1.0x cost 160bps"}
+{"cell": "LINK-USD.CC|stoch_rsi|@15m|2026-09-16 13:00", "outcome": "toll gate: 9.3bps/trip < 1.0x cost 160bps"}

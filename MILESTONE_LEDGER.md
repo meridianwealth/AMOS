@@ -30551,3 +30551,52 @@ design and correctly so: constitution/curriculum text, gap-ladder
 arithmetic prose. Coverage stated: 60-element cap left 42 of trade's
 102 controls unclicked (ticker churn also broke 7 mid-click), parts 9,
 const 2.
+
+## Addendum 285 — THE FULL-LIVENESS MANDATE EXECUTED: contract 1.10.0, the LIVE-ADAPTER, zero pages identical under total mutation; the method drew blood twice more (2026-09-16)
+
+Hussain's mandate: sign what needs signing, finish in one go, graded
+research before implementation, break-test the research, MC any
+superior proposal and cross-check it against covered scenarios, keep
+it modular. Executed in that order, on the record:
+
+RESEARCH (charter research/R-LIVENESS.md): four rebind architectures
+graded with tiered sources; the break-test of the leading candidate
+(bridge-injected adapter file) KILLED it — the contract is extracted
+from the UI file alone, so injected key-reads would never enter the
+schema. Winner A4: one delimited in-file LIVE-ADAPTER block, pure
+L->legacy projections, extracted BY ITS MARKERS and run in Node by the
+MC harness — one source, no copies (R-002's lesson applied to JS).
+
+MC V-GATE (verify/research/mc_adapter.js, seed 20260916, N=300):
+trace property (every output scalar traces to an input or declared
+constant — the deep-lie catch), absence honesty (10 keys x10 deletion
+trials), mutation sensitivity. GREEN — and the planted cross-wire run
+FAILED as required, so the harness bites.
+
+BUILT: overwrites L.strategies=STR73 and CATALOG50 DELETED; databank/
+dossiers/portfolio render the 8 real strategies with measured metrics
+and the new equity series; components registry = the real 65; pending
+decisions = real tasks/inbox; sign pipeline shows the BRIDGE's answer
+(queued on 200, REFUSED/offline otherwise — the fake queued->applied->
+verified theatre is dead); crew feed = real checker words (the canned
+verb ticker and Math.random 'beat' are dead); masthead counts the real
+chain (No 8, CHAINED-VALID); gaps drawdown measured (perf.dd_now from
+t1 history: current -0.45%, worst -3.14%); sharia dossier line derived
+(it was misreading the GROUP-B COUNT as the dossier queue — a live
+wrong-field bind); ops history real with the executor honestly gated;
+header raw-template chip fixed; every page wears a liveness dot;
+one-tap view toggles. Contract 1.9.0 -> 1.10.0: CR-026 (series),
+CR-027 (receipts) SIGNED-and-applied; CR-025 applied ([SIM] badges).
+
+THE METHOD DREW BLOOD TWICE MORE: (1) gate-4 pixel nondeterminism
+(~80px/run) exposed cwDraw defaulting a NULL joint median to 60
+minutes — a fabricated cadence animating real counts, exactly what
+MX-28 forbids; removed, gates deterministic twice consecutively.
+(2) The MC harness's first clean run was RED on its own false
+positives (join decomposition) — fixed in the harness, with the
+planted-defect run proving discrimination survived.
+
+ACCEPTANCE: differential re-run — ZERO pages byte-identical under
+total digit mutation (baseline: 8, including strat at 0% changed; strat
+now 38%). Five gates green twice; backend suite 4312/7 after the SLICE
+pin gained receipts (CR-027's own key). Charter commit 1dfc8c2.
