@@ -31272,3 +31272,50 @@ written, not before. Licence: the plan is the personal tier; the
 business-user question from the data-purchase research stands open.
 
 SUITE: see the commit for collected/passed.
+
+
+*Dated addition, 2026-09-17, same day (append under addendum 288, on
+Hussain's instruction "add it to the build order"):* ITEM 10, and a
+scope line for ITEM 9.
+
+ITEM 10 — THE COST-SENSITIVITY COUNTERFACTUAL AS A STANDING MEASUREMENT.
+Origin, this session: "if in a scenario, our kraken costs were 33 bps,
+how many strategies would have been promoted to paper? ... come back
+with a calculated answer", then "if we have a range for crypto from
+different vendors from 33 to 200 bps, we need to understand at what
+points the strategies' pass ratio goes down proportionally higher".
+Built today as scripts/counterfactual_cost_rejudge.py: the loop's OWN
+gates and judge (toll, feasibility, screen, two-attempt pilot, eight
+doors, SPA/KC4) re-run on the loop's own cached bars at a chosen
+round-trip cost, parallel across workers, every write to a SCRATCH pool
+(kc4_pool.jsonl untouched — verified 0 counterfactual ids after each
+run). Validated serially on 12 cells (7 reached the judge, 0 passed at
+33 bps, 20.5 min) and in parallel on 48 cells / 16 workers (running as
+this note is written). The toll-gate leg of the curve is exact and
+instant from bg_progress (crypto cells clearing the toll: 33 bps 1,527;
+66 → 815; 100 → 433; 140 → 130; 160 → 1; 200 → 0 of 14,699) and shows
+the knee between 100 and 160 bps; the judged leg is what the re-judge
+computes per cost point.
+THE BUILD: (a) promote the script from a one-off to a scheduled
+measurement — weekly, boundary cadence (H16) — over a ruled cost grid
+per class (crypto: 20/33/50/66/80/100/120/140/160/200 bps rt; equity and
+fx at their registry figures ± the next venue tier), writing
+artifacts/counterfactual/<date>/ and ONE summary the UI can read (a new
+L key is a CR; until signed it lands under an existing key's absence-
+honest slot or stays artifact-only); (b) the summary carries, per class,
+passes-by-cost and the cost at which passes halve — the ELASTICITY the
+allocator (item 9) and any venue-tier decision need; (c) a pinning test
+that a run leaves kc4_pool.jsonl byte-identical, and an MC arm that a
+planted cost of 0 bps passes strictly more cells than 160. GETS US: a
+calculated answer to "which venue tier is worth paying for", refreshed
+weekly from the estate's own ledgers instead of argued; and the
+cost-elasticity input R-A's allocator otherwise lacks. Size ~1-2 days
+once the parallel runner's throughput is measured.
+
+ITEM 9, SCOPE LINE ADDED: listing intraday intervals for equity and
+forex in config/hunt_config.yaml (now fetchable, addendum 292) is part
+of item 9's act — new arms enter under R-A at the 10% exploration floor
+and earn budget on evidence — and is NOT done as a side effect of the
+data purchase.
+
+The build order now runs 1-10. Pending Hussain's cue to start.
