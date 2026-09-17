@@ -30898,3 +30898,77 @@ is a documented kill (the plan's own "where this plan is weakest").
 
 STATUS: build order RECORDED, provisional on R-A and R-B for items 2
 and 3's first proposal; item 1 may start on Hussain's word.
+
+
+*Dated addition, 2026-09-17, same day (append under addendum 288, on
+Hussain's instruction "add it on the build order as well"):* ITEM 8 —
+THE SCREEN FED BY RECORDS, NOT BY MEMORY.
+
+THE GAP, NAMED (R3): `compliance/equity_screen.py` v1 rests on two legs
+— the business-activity exclusion list and certified-index membership —
+and states in its own docstring that membership "is asserted from the
+assistant's knowledge (snapshot through early 2026), grade B/C and
+dated". The certified-index snapshot the fabric discovers equities from
+(`data/cache/catalogue_spus.json`) holds the TOP 25 holdings of ONE fund.
+The ratio half (debt / market cap, cash + interest-bearing securities /
+market cap, receivables) is unbuilt because the fundamentals endpoint
+returned 403 on the current EODHD tier. Result on disk: 358 instruments
+admitted PENDING review (CORRECT Q2 AMBER, nightly).
+
+WHAT THE RESEARCH ESTABLISHED (six read-only sweeps, 2026-09-17, chat
+evidence; load-bearing facts restated): no fundamentals feed anywhere
+supplies the impure-revenue share — it is not a statement line — so a
+fundamentals upgrade alone cannot complete an AAOIFI screen; the
+screening vendors that can (Zoya, Halal Terminal, IdealRatings, LSEG)
+were reviewed and DECLINED by Hussain ("we dont want the zoya screening
+one"). Sharia-certified ETFs publish full holdings daily (SP Funds S&P
+500 Shariah and Developed ex-US Shariah; Wahed HLAL, FTSE Shariah USA;
+iShares MSCI Islamic USA / World / EM), covering every exchange in the
+universe (LSE, SIX, Euronext AMS/PAR, XETRA, ASX, KRX, US) — roughly a
+thousand board-certified names at no cost. EODHD ALL-IN-ONE carries the
+ratio inputs and GICS sector/industry codes for all seven exchanges.
+Ruled by Hussain in session: "keep doing what we are doing and get all
+in one upgrade" — yes, with the one addition below.
+
+THE BUILD (item 8, after item 7 in the order; needs the ALL-IN-ONE
+purchase for leg 3 only):
+1. Leg 2 fed by RECORDS: extend `prospecting/catalogue_discovery.py`'s
+   certified-index route from one top-25 snapshot to the FULL daily
+   holdings of the certified funds above, each fetch verification-dated
+   (the existing sentinel pattern), each name carrying WHICH fund/board
+   certified it and the holdings date. Membership from memory is
+   retired; a name in no fetched holdings file is NOT a member.
+2. Leg 1 mechanised: the DJIM-style exclusion list applied from EODHD
+   `General.GicSector/GicIndustry` instead of by hand, fail-closed where
+   the code is absent.
+3. Leg 3 built: the three ratios computed from EODHD fundamentals
+   (Balance_Sheet + Highlights market cap; 12/24/36-month average market
+   cap where the chosen methodology requires it) with the methodology,
+   thresholds and their source named on every verdict (R1).
+4. The verdict vocabulary stays: PASS only for business-clean AND
+   certified-index member; a name that is business-clean and passes the
+   ratios but sits in NO certified fund stays NEEDS_LOOKTHROUGH —
+   screened, never certified — because the 5% impure-revenue test cannot
+   be computed. The pre-screener's fail-closed PENDING lifts only for
+   names a fetched holdings file certifies.
+5. The ETF lookthrough path (ISUS et al.) reads the same holdings files.
+GETS US: the 358 pending admissions dispositioned from records; the
+fabric's equity discovery widened from 25 names to ~1,000 across all
+seven exchanges; the ratio half of the screen measured instead of
+deferred; and a screen whose every verdict cites a dated file, which is
+what G1 (a named, versioned, sourced methodology) asks for.
+
+LIMITS, STATED: certified verdicts lag each fund's rebalance by up to a
+quarter; names outside every certified fund can only ever be SCREENED;
+issuer holdings files carry their own reuse terms, to be read before
+they enter production. AMOS remains Sharia-SCREENED, not scholar-signed
+(Hussain, in session: "yes or no" — NO), until the Sharia authority the
+ledger defers to Stage 3 is appointed and rules on this methodology.
+
+GOVERNANCE: replacing hand-asserted membership with fetched holdings and
+adding computed ratios is a change to the named methodology under G1 —
+it lands as a dated ledger entry with Hussain's sign-off as governance
+authority before the loop treats it as THE screen. The ALL-IN-ONE
+purchase (£99.99/month personal tier) is Hussain's act; the licence
+question (personal-use tiers vs a business user) stands open from the
+data-purchase research and is NOT resolved here.
