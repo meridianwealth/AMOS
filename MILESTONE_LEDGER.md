@@ -30641,3 +30641,118 @@ REMAINING: item 13 (executor) + its 2 pre-existing sweep failures
 (paper routing) — the deferred large build; B3 crew narrative rebind;
 B4/B5 orphan binds (L.alive, compliance held/purification/dossiers);
 C12 real price series. Five pre-item-13 gates green; suite re-run.
+
+## Addendum 287 — THE HEALTH CHECKER WAS MEASURING AND HIDING IT: words graded from the night's receipts, mechanical REDs become orders, the creation funnel is measured once and shown three ways — all live on the UI through existing keys (2026-09-17)
+
+Ruled by Hussain this session ("ruling these three fixes and make sure
+it is dynamically visible on the UI as well"), after the question "is
+the health checker working properly?" was answered NO on four counts.
+The fourth — a missing comma before the hand-appended XRP row in
+data/health/opportunity_list.json, which has kept the known-opportunity
+replay dead since 2026-09-16 and is the suite's ONE failing test
+(test_l_emitter_chaos, the edge key's only source) — is the operator's
+file (fix class I) and was NOT touched. It stands open, surfaced.
+
+THE GAPS, NAMED (R3), each with what the estate did in its absence:
+- Fix 1: run_full_assurance graded ONLY its own ~15 receipts, so every
+  committed report since 2026-09-09 read "not graded" for seven of
+  eight checkers while the nightly appended ~216 receipts the same night
+  (2026-09-17: 32 AMBER, 1 RED). L.checkers showed seven grey chips.
+- Fix 2: the only finding factory was capability_finding (lens
+  hard-coded). A CORRECT RED ("4/43 parity rows not PARITY_OK") fired
+  nightly from 2026-09-13 and was re-measured, never ordered: 259/259
+  findings and 259/262 work orders were CAPABILITY.
+- Fix 3: nothing read bg_passes / bg_failures / bg_progress for what
+  they SAY. Zero G1 passes since 2026-09-11 against 454 judged, 78% of
+  the last 3000 cells dead at the toll gate — no receipt, no alarm, no
+  line. The watcher's stall signature includes parity rows (grow daily,
+  never repeats); its intake rule needs halted > 0 (nothing to halt).
+
+RESEARCH (charter research/R-HC-VIS.md, commit 441a05b): alternatives
+graded — whole-ledger words rejected (a 2026-09-05 RED would floor
+CORRECT forever, the crew page's existing defect); per-night
+date-stamped ids rejected (one order per night per standing defect;
+AMBER flood buries the RED); XmR-only funnel probe rejected (blind for
+six nights). Provenance (R1): STARVE_WINDOW_DAYS=7 DERIVED from the
+loop's longest pass-to-pass gap on record (8d, 09-01 -> 09-09);
+STARVE_JUDGED_FLOOR=20, TAIL_CELLS=3000, AMBER_PERSISTENCE_DAYS=3
+(= watcher STALL_DAYS) chosen a priori, reasons in the module docstrings.
+
+BUILT (backend, this commit):
+- health/full_assurance.py: night_receipts param — the nightly passes
+  its in-memory list, a standalone run reads the ledger for run_on only;
+  words from night + own; the page prints GRADED FROM, and with zero
+  mechanical receipts says NOTHING RAN, never "nothing wrong". New
+  guarded section "mechanical findings" before the inlet.
+- health/receipt_findings.py (new): receipt -> Finding. Ids keyed on the
+  DEFECT (F-MECH-<checker>-<qid|station.metric>); RED/ERROR file at
+  once, AMBER after 3 distinct run days; the same XmR station under
+  several components collapses to ONE condition (the manual dry run
+  found 22 per-component AMBERs = 11 conditions before the MC was
+  written — the collapse rule exists because of that finding);
+  CAPABILITY excluded (own inlet); runbook 11 cited, vindication
+  unmeasured (H15).
+- health/creation_funnel.py (new): the ONE measurement — window passes
+  / judged, last pass, failing G1 doors ranked, toll-gate share of the
+  tail cells, 14d pass rate; STARVING / FLOWING / IDLE; either ledger
+  unreadable => None (a dead passes file read as "0 passes" is the
+  fabricated zero the chaos drill catches).
+- health/monitors.py: Q26.P1 was a stage-lens wait on T2 live; now the
+  funnel monitor — STARVING is AMBER absolutely (a zero rate with a
+  large denominator is a fact, not an excursion), FLOWING charts the
+  rate on XmR, IDLE waits with its input named.
+- health/watcher.py: funnel_snapshot gains a "creation" block (NOT in
+  the stall signature — recorded history stays comparable);
+  creation_starving rule; alarm WATCH.funnel_creation, component 26,
+  ALIVE, once per day, detail carries the gate and the doors and says
+  the hunt directive is the operator's call.
+- reporting/l_emitter.py _loops: line gains the 7d window; recs gains
+  one [title, detail] row from the same measurement (detail >= 12 chars
+  so the micro dot lands by fingerprint, addendum 276); absent ledgers
+  say so. No SLICE or SECTION_SOURCES change — loops already declared
+  all three stores, so the chaos drill covered the new reads unchanged.
+- scripts/run_health_checker.py: the assurance call moved AFTER the
+  weekly tier and passes night_receipts=receipts.
+- NO CONTRACT CHANGE, NO ORACLE EDIT: L.checkers, L.workorders and
+  L.loops.recs were already consumed by the crew, work and strat pages.
+
+MC V-GATE (scripts/mc_health_visibility.py, seed 20260916): arm 1 words
+300 populations + planted RED; arm 2 inlet 300 (standing RED -> one id
+across 8 reruns, AMBER streak 1..6 files iff >= 3, m components one
+condition) + planted CAPABILITY RED must not file; arm 3 funnel 300
+random estates (state and watcher firing derived independently) +
+planted pass-in-window + planted dead ledger. GREEN first run — the
+break the method drew was earlier, in the dry run against the live
+ledger (the station collapse), and is now an arm.
+
+VERIFIED LIVE, 2026-09-17 11:23: scripts/run_full_assurance.py re-run
+standalone -> words CORRECT failing / ALIVE watch / GROUNDED fine /
+PRODUCTIVE watch / ARCHITECTURE fine / CAPABILITY watch (DOUBLE_LOOP and
+HARMONY honestly not graded: weekly tier, nothing ran); GRADED FROM 232
+mechanical + 16 assurance receipts; MECHANICAL FINDINGS 15 conditions,
+RED filed 1, AMBER filed 12, withheld 2; 14 orders cut (8 in WIP, 6
+waiting). The watcher fired funnel.creation_starving on its own
+scheduled cycle. render_l emitted seq 1626; GET /l.json on the bridge
+carries checkers with the real words, workorders led by three
+CORRECT-lens orders (runbook 11), loops.recs "Creation funnel:
+STARVING ... toll gate killed 77% of the last 3000 cells; failing doors:
+cost_speed_limit 454, sample_sufficiency 453, drawdown_envelope 383".
+
+SUITE: 4326 collected / 4318 passed -> 4347 / 4339 passed, 7 skipped;
++21 collected / +21 passed is exactly tests/test_health_receipt_findings
+.py (9) + tests/test_health_creation_funnel.py (12). The one failure
+before and after is the fix-4 comma (operator's). Measured on Python
+3.14 with --capture=sys: the repo's .venv points at a Python 3.9 under a
+user profile that no longer exists on this machine, and pytest's default
+fd-capture on 3.14 here raises WinError 6 in every test that shells out
+to git (39 false failures on the first run) — an environment defect, not
+a code one; noted, not fixed.
+
+SURFACED, NOT RESOLVED (governance): the AMBERs now filed are mostly
+XmR excursions on the HIGH side of count series (telemetry_rows,
+fabric_looks, targeting_rows) — growth read as excursion by a two-sided
+chart. Whether those stations should be one-sided is a change to the
+CHECK (§46.3 route), never taken in the same act as this build. And the
+creation starvation itself: the 2026-09-01 "hunt all timeframes"
+directive feeds intraday crypto into a 160bps toll gate; the finding
+now names it nightly; the directive is Hussain's to change.
