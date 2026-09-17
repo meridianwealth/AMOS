@@ -67,6 +67,47 @@ CLASSES = {
                               u.get("fixed_income", [])
                               if "PASS" in str(e.get("screening", ""))],
     },
+    # spot_forex — added 2026-09-17 (ledger addendum 290). The 2026-09-01
+    # sign-off record refused forex BECAUSE this dossier did not exist:
+    # "CURRENCY-PAIR FOREX has no dossier and therefore cannot be signed".
+    # Members = the hand file's ruled pairs (addendum 137, ratified PASS
+    # with binding conditions) + the crosses admitted by catalogue
+    # discovery under delegated admission 229 (both currencies inside the
+    # ruled set). The per-pair register row is stated where it exists and
+    # stated ABSENT where it does not — never implied.
+    "spot_forex": {
+        "what": "currency pairs, cash spot (bay al-sarf), long-only per "
+                "leg, fully funded — spot PRICE strategies only; any "
+                "strategy monetising the interest differential (carry / "
+                "rollover) fails by construction (addendum 137, USDZAR "
+                "clause generalised to every pair)",
+        "form": ("bay al-sarf conditions, BINDING in every pair's basis "
+                 "(addendum 137): spot form with immediate settlement "
+                 "(T+2 customary is the venue's spot convention — IBKR's "
+                 "own spot-currencies page, read 2026-09-17: 'Settlement "
+                 "typically occurs within two business days'), no "
+                 "leverage, no rollover interest, swap-free. VENUE "
+                 "CONTRACT REVIEW at IBKR, for the authority to confirm "
+                 "before the class is signed: (a) the spot venue is "
+                 "IDEALPRO; orders below its minimum size route through "
+                 "IBKR's automatic currency conversion at +/-0.03% on the "
+                 "rate with no separate commission (IBKR commissions "
+                 "page, read 2026-09-17) — a GBP100 probe is a conversion "
+                 "trade, not an IDEALPRO print, and its cost measurement "
+                 "must say so; (b) a fully funded leg never leaves a "
+                 "NEGATIVE currency balance, so no debit interest can "
+                 "arise — enforced by the T-R9 net-book gate, which is "
+                 "coded (testing/t2_live_gate.net_book_check) and, as of "
+                 "2026-09-17, NOT yet called on the live order path — a "
+                 "named gap this dossier does not paper over; (c) IBKR "
+                 "PAYS credit interest on currency cash balances above "
+                 "its threshold — the compliant form requires that "
+                 "credit interest be declined in the account settings or "
+                 "purified, an OPERATOR act to confirm at sign-off; (d) "
+                 "IBKR FX CFDs are a leveraged, cash-settled product and "
+                 "are EXCLUDED from this class entirely"),
+        "members": lambda u: [e["symbol"] for e in u.get("forex", [])],
+    },
     "screened_fund": {
         "what": "Sharia-certified REIT and equity funds",
         "form": "issuer Sharia supervisory boards; certifications cited "
@@ -81,19 +122,42 @@ CLASSES = {
 def main() -> None:
     ap = argparse.ArgumentParser()
     ap.add_argument("--built-on", required=True)
+    ap.add_argument("--only", default=None,
+                    help="build one class only (others left untouched)")
     args = ap.parse_args()
     OUT.mkdir(parents=True, exist_ok=True)
 
     universe = yaml.safe_load(
         (REPO / "config" / "instrument_universe.yaml").read_text(
             encoding="utf-8"))
+    # Delegated admissions (addendum 229/231) live in the discovered file
+    # and merge UNDER the hand file; the forex dossier must name them too,
+    # each carrying the discovery note, so the authority sees the whole
+    # class it is asked to sign.
+    disc_path = REPO / "config" / "instrument_universe_discovered.yaml"
+    discovered_notes = {}
+    if disc_path.exists():
+        disc = yaml.safe_load(disc_path.read_text(encoding="utf-8")) or {}
+        hand_fx = {e["symbol"] for e in universe.get("forex", [])}
+        for e in disc.get("forex", []) or []:
+            if e.get("symbol") and e["symbol"] not in hand_fx:
+                universe.setdefault("forex", []).append(e)
+                discovered_notes[e["symbol"]] = str(e.get("note", ""))
     register = {}
     for line in REG.read_text(encoding="utf-8").splitlines():
         if line.strip():
             r = json.loads(line)
-            register.setdefault(r["instrument"], r)
+            # The fold prefers an operator RATIFICATION over the screen's
+            # own verdict (instrument_screening.ratify, addendum 137);
+            # otherwise the first row stands — screens never re-ask.
+            if r.get("kind") == "ratification":
+                register[r["instrument"]] = r
+            else:
+                register.setdefault(r["instrument"], r)
 
     for cls, spec in CLASSES.items():
+        if args.only and cls != args.only:
+            continue
         members = spec["members"](universe)
         lines = [
             f"# Sharia authority dossier — {cls}",
@@ -119,9 +183,18 @@ def main() -> None:
         for sym in members:
             reg_row = register.get(sym.upper()) or \
                 register.get(sym.split(".")[0].upper() + "-USD.CC") or {}
-            basis = reg_row.get("basis", "screening basis on the "
-                                          "register under its class rule")
-            lines.append(f"- `{sym}` — {str(basis)[:160]}")
+            if reg_row:
+                basis = reg_row.get("basis", "screening basis on the "
+                                              "register under its class rule")
+                basis = f"{reg_row.get('verdict', '?')} — {str(basis)[:160]}"
+            elif sym in discovered_notes:
+                basis = ("NO per-pair register row — admitted by "
+                         f"{discovered_notes[sym][:120]}")
+            else:
+                basis = ("NO per-pair register row — class rule only "
+                         "(hand file); a per-pair row is owed before "
+                         "this pair's first order")
+            lines.append(f"- `{sym}` — {basis}")
         lines += [
             "",
             "## Standing gaps, stated",

@@ -31057,3 +31057,62 @@ the arms that pass.
 
 STATUS: R-A IN FORCE. R-B (the T2 cost dial resolved from the
 registry) is the remaining ruling ahead of the build order.
+
+
+## Addendum 290 — THE SPOT-FOREX DOSSIER PREPARED: 79 named pairs, the venue contract review written from IBKR's own pages, two gaps stated; the class sign-off itself awaits Hussain's verbatim line (2026-09-17)
+
+WHY: the 2026-09-01 sign-off record (data/compliance/authority_signoff.
+json) refused currency-pair forex because no R-CL-21 dossier existed —
+"nothing forex-denominated may go live until one exists and is
+signed". Hussain in session: "sign off" (twice). Per the standing rule
+that an ambiguous one-liner is a question about the record and not a
+ruling, NOTHING was added to classes_covered; the reversible half — the
+dossier the sign-off is a review OF — was built so there is something
+to sign.
+
+BUILT: scripts/build_authority_dossiers.py gains the spot_forex class
+and an --only flag (existing dossiers untouched, byte-identical); the
+register fold now prefers a kind=ratification row (addendum 137's
+mechanism) over the screen's first verdict — before this fix the
+builder showed EURUSD as NEEDS_LOOKTHROUGH though ratified PASS on
+2026-08-30. data/compliance/dossiers/spot_forex.md: 79 pairs — 28 from
+the hand file (10 carrying the 2026-08-30 ratification row, 18 with NO
+per-pair register row) and 51 admitted by catalogue discovery under
+delegated admission 229 (all currencies inside the ruled set; NO
+per-pair register row) — every absence stated on its own line.
+
+VENUE CONTRACT REVIEW, written into condition 2 from IBKR's own pages
+read 2026-09-17 (interactivebrokers.co.uk spot-currencies product page;
+interactivebrokers.com spot-currency commissions page): spot settles
+T+2; orders below the IDEALPRO minimum route through IBKR's automatic
+currency conversion at +/-0.03% with no separate commission — so a
+GBP100 probe is a conversion trade, not an IDEALPRO print, and its cost
+measurement must say so; IBKR PAYS credit interest on currency cash
+balances — the compliant form needs that declined in account settings
+or purified (operator act to confirm at sign-off); FX CFDs are excluded
+as a leveraged cash-settled product.
+
+TWO GAPS THE DOSSIER STATES RATHER THAN PAPERS OVER: (1) T-R9's
+net-book gate (net short refused, cost beyond cash refused) is coded in
+testing/t2_live_gate.net_book_check and, found today, is NOT called on
+the live order path (scripts/t2_live_run._live_order) — it must be
+wired before the first forex order (paper-stage fix 5, this session's
+paper assessment); (2) 69 of 79 pairs have no per-pair register row —
+the class rule admitted them; a per-pair row is owed before a pair's
+first order.
+
+A CONTRADICTION SURFACED, not resolved: the same sign-off record says
+"ISUS ... cannot reach live under this record", while ledger addendum
+19 (2026-08-07) rules the three GBP100 ISUS probes as EXPERIMENTS
+outside the exposure ladder. Whether a probe is "reaching live" under
+the 09-01 record is Hussain's to say before the ISUS probes run.
+
+THE LINE AWAITING HUSSAIN (to be written into authority_signoff.json
+only on his verbatim confirmation): classes_covered gains
+"spot_forex"; signed_on 2026-09-17; signing_note appended: "spot_forex
+signed 2026-09-17 on the dossier prepared the same day (addendum 290);
+IBKR credit interest on currency balances [declined in settings /
+purified — Hussain to state which]; T-R9 gate wiring is a precondition
+for the first order, not for this signature."
+
+STATUS: dossier on disk; sign-off NOT recorded; R-B still awaited.
