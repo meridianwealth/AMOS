@@ -422,3 +422,13 @@ pins: `tests/test_cost_registry_fx_conformance.py`; ledger addendum
 *Dated note, 2026-09-11, same day:* the fx-cross schedules above are
 RATIFIED (Hussain, "confirm" — ledger addendum 267). Still interim/
 unmeasured by evidence grade; no longer provisional in authority.
+
+*Dated addition, 2026-09-17 (append, not a table edit; ledger addendum
+287, R-HC-VIS):* three pointers the health-visibility session paid for
+by their absence — the checker was measuring and hiding it.
+
+| Question | Where the answer lives |
+|---|---|
+| **Is the creation funnel starving, and at which gate?** | ONE measurement: `adaptive_apex/health/creation_funnel.py`; surfaced by the watcher alarm `WATCH.funnel_creation`, the nightly probe Q26.P1, and `L.loops.recs` on the strat page. Lifetime pass/fail counts cannot show it; the 7-day window can |
+| **What did the health checker grade tonight, from what?** | `data/health/full_assurance_report.txt`, the `GRADED FROM:` line — "not graded" there means NOTHING RAN for that checker, never that nothing was wrong |
+| **Why did a RED/AMBER receipt become (or not become) a work order?** | `adaptive_apex/health/receipt_findings.py` — RED files at once, AMBER on persistence, ids keyed on the defect; the report's `MECHANICAL FINDINGS:` line prints what was withheld and why |

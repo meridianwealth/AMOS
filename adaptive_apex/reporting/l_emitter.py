@@ -1319,11 +1319,33 @@ def _loops(root: str, now: float) -> dict:
                 fresh += 1
         except OSError:
             pass
+    # R-HC-VIS fix 3 (2026-09-17): the funnel's THROUGHPUT, from the one
+    # measurement the watcher and the nightly also read
+    # (health/creation_funnel.py). Lifetime counts above cannot show eight
+    # days of zero passes; the window can. The detail is >= 12 chars so
+    # the section dot lands by fingerprint (addendum 276). Absent ledgers
+    # say so — never an empty recs that reads as "nothing to recommend".
+    from adaptive_apex.health.creation_funnel import measure_creation_funnel
+    today = time.strftime("%Y-%m-%d", time.localtime(now))
+    try:
+        funnel = measure_creation_funnel(root, today)
+    except OSError:
+        funnel = None
+    if funnel is None:
+        recs = [["Creation funnel", "store absent — not reporting "
+                 "(bg_passes/bg_failures unreadable)"]]
+        window = ""
+    else:
+        recs = [[f"Creation funnel: {funnel['state']}",
+                 str(funnel["statement"])]]
+        window = (f" · {funnel['window_days']}d window: "
+                  f"{funnel['passes_in_window']} passes / "
+                  f"{funnel['judged_in_window']} judged")
     return {"line": f"{fresh}/3 loops with fresh progress (<3h) · "
                     f"{passes or 0} final passes / {fails or 0} judged "
                     f"failures · {reg or 0} admitted to paper · "
-                    f"{promoted} promoted to live",
-            "recs": []}
+                    f"{promoted} promoted to live{window}",
+            "recs": recs}
 
 
 def _latency(root: str) -> dict:

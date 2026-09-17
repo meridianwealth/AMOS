@@ -310,19 +310,28 @@ def main() -> int:
         outcome="GREEN", seed=None,
         inputs_note=f"iso_week={iso_week} weekday={weekday}",
         detail=f"tonight's heavy-rotation seventh: {rotated}"))
+    weekly = args.weekly or is_weekly_boundary(run_on)
+    if weekly:
+        run_weekly_heavy(run_on, receipts, ladder)
+
     # 8. v8 CAPABILITY light pass (2026-09-09, build steps 15-22): the
     # inventory reconciliation, replay surface, shadow-ledger report,
     # predictive signals and necessity lines — one call, its receipts
     # appended to ATTESTED by the module itself; degraded mode never
     # aborts the nightly.
+    # R-HC-VIS fix 1 (2026-09-17): the call now sits AFTER the weekly
+    # tier and passes tonight's full receipt list, so the report's words
+    # on top grade what this nightly measured (they graded only the
+    # assurance run's own ~15 receipts before — "not graded" x7 on every
+    # report since 2026-09-09). The list is passed in memory because it
+    # is appended to the ledger only below; fix 2's finding inlet rides
+    # the same list.
     from adaptive_apex.health.full_assurance import run_full_assurance
-    cap_report = run_full_assurance(run_on)
+    cap_report = run_full_assurance(run_on, night_receipts=receipts)
     print(f"capability light pass: {cap_report['receipts']} receipts; "
+          f"words graded from {cap_report['receipts_graded']}; "
+          f"mechanical findings {cap_report['v9_surfaces'].get('mechanical_findings')}; "
           f"limitations={cap_report['assurance_limitations']}")
-
-    weekly = args.weekly or is_weekly_boundary(run_on)
-    if weekly:
-        run_weekly_heavy(run_on, receipts, ladder)
 
     for rec in receipts:
         ledger.append(rec)

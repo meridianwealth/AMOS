@@ -32,6 +32,7 @@ from typing import Callable, Dict, List, Optional, Sequence, Tuple
 
 from . import CHECKERS, HEALTH_DATA_DIR
 from .ledger import CheckReceipt
+from .receipt_findings import AMBER_PERSISTENCE_DAYS
 
 REPORT_BASENAME = "full_assurance_report.json"
 REPORT_PAGE_BASENAME = "full_assurance_report.txt"
@@ -179,14 +180,40 @@ def words_and_percentages(receipts: Sequence[CheckReceipt],
 def run_full_assurance(run_on: str, root: str = ".",
                        health_root: str = HEALTH_DATA_DIR,
                        with_acceptance: bool = False,
-                       acceptance_runner=None) -> Dict[str, object]:
+                       acceptance_runner=None,
+                       night_receipts: Optional[Sequence[CheckReceipt]] = None,
+                       ) -> Dict[str, object]:
     """The one-touch run: every checker's light surface that can run from
     the estate's stores tonight, plus the CAPABILITY inventory
     reconciliation and the opportunity trace, into ONE report. Each
     section is guarded — degraded mode states the limitation in plain
-    words and continues (H44)."""
+    words and continues (H44).
+
+    ``night_receipts`` (R-HC-VIS fix 1, 2026-09-17) — THE GAP, NAMED: the
+    words on top were computed from this function's OWN ~15 receipts, so
+    seven of eight checkers read "not graded" on every report since
+    2026-09-09 while the nightly appended ~216 receipts (32 AMBER, 1 RED
+    on 2026-09-17) to the harness ledger the same night. The words now
+    grade the RUN's receipts: the nightly passes its in-memory list (not
+    yet appended); a standalone run reads the ledger for ``run_on``. Not
+    the whole ledger — a RED from 2026-09-05 would floor CORRECT forever.
+    What the mechanism does that no check requires: the report SAYS what
+    it graded from, so "not graded" with zero mechanical receipts reads
+    as "nothing ran", never as "nothing was wrong"."""
     receipts: List[CheckReceipt] = []
     limitations: List[str] = []
+    from .ledger import HarnessLedger
+    _ledger_rows: Optional[List[CheckReceipt]] = None
+    if night_receipts is None:
+        _ledger_rows = HarnessLedger(root=health_root).receipts()
+        night: List[CheckReceipt] = [r for r in _ledger_rows
+                                     if r.run_on == run_on]
+        words_basis = (f"{len(night)} mechanical receipt(s) read back "
+                       f"from the harness ledger for {run_on}")
+    else:
+        night = list(night_receipts)
+        words_basis = (f"{len(night)} mechanical receipt(s) passed in by "
+                       "the nightly runner")
     # v9 (2026-09-09): shared state the v9 sections surface into the
     # report — meta-lines, not receipts; the ledger stays receipt-only.
     v9_lines: Dict[str, object] = {}
@@ -449,24 +476,48 @@ def run_full_assurance(run_on: str, root: str = ".",
     guarded("necessity assessments", _necessity)
     guarded("derivation scope (H35a)", _spec_scope)
     guarded("layer map (provisional, H65)", _layer_map)
+    def _mechanical_findings():
+        # R-HC-VIS fix 2 (2026-09-17) — THE GAP, NAMED: receipts from the
+        # seven mechanical checkers had no path to a finding; only
+        # CAPABILITY did. This section turns tonight's RED/ERROR (at once)
+        # and persistent AMBER (>= AMBER_PERSISTENCE_DAYS distinct run
+        # days, from the ledger's own history) into findings keyed on the
+        # DEFECT, so the inlet below cuts one order per condition and a
+        # same-day re-run adds nothing. Withheld AMBERs are counted and
+        # printed — a decision, not a silence.
+        from .receipt_findings import mechanical_findings
+        history = (_ledger_rows if _ledger_rows is not None
+                   else HarnessLedger(root=health_root).receipts())
+        history = [r for r in history if r.run_on != run_on]
+        found, tally = mechanical_findings(night, history)
+        section_state.setdefault("findings", []).extend(found)
+        v9_lines["mechanical_findings"] = tally
+        return []
+
     guarded("temporal + honesty surfaces (H60/H61/H63)",
             _temporal_and_honesty)
+    guarded("mechanical findings (RED at once, AMBER on persistence)",
+            _mechanical_findings)
     guarded("work-order machine (live inlet, H27/H30)",
             _work_order_machine)
 
     # ATTESTED (H34): every check leaves a receipt in the ONE harness
     # ledger — report files are projections, the ledger is the record.
-    from .ledger import HarnessLedger
+    # Only THIS run's own receipts are appended: the night's mechanical
+    # receipts are the nightly runner's to append (or are already there).
     ledger = HarnessLedger(root=health_root)
     for r in receipts:
         ledger.append(r)
 
-    body = words_and_percentages(receipts)
+    body = words_and_percentages(night + receipts)
     report: Dict[str, object] = {
         "run_on": run_on,
         **body,
         "assurance_limitations": limitations or ["none"],
         "receipts": len(receipts),
+        "receipts_graded": len(night) + len(receipts),
+        "mechanical_receipts": len(night),
+        "words_basis": words_basis,
         "v9_surfaces": v9_lines,
     }
     if with_acceptance:
@@ -484,6 +535,15 @@ def run_full_assurance(run_on: str, root: str = ".",
     for c, w in body["checker_words"].items():
         lines.append(f"  {c:<14} {w}")
     lines.append("")
+    if night:
+        lines.append(f"GRADED FROM: {words_basis} + {len(receipts)} "
+                     "assurance receipt(s) from this run")
+    else:
+        lines.append(f"GRADED FROM: {len(receipts)} assurance receipt(s) "
+                     f"from this run only — {words_basis}; a checker "
+                     "reading 'not graded' here means NOTHING RAN for it, "
+                     "not that nothing was wrong")
+    lines.append("")
     lines.append("per-domain green shares (REPORTING ONLY — verdicts are "
                  "the words above):")
     for d, p in body["domain_percentages_reporting_only"].items():
@@ -500,6 +560,14 @@ def run_full_assurance(run_on: str, root: str = ".",
         lines.append(f"VAULT (H35a v10b): {v9_lines['vault_line']}")
     if "layer_map_status" in v9_lines:
         lines.append(f"LAYER MAP: {v9_lines['layer_map_status']}")
+    if "mechanical_findings" in v9_lines:
+        t = v9_lines["mechanical_findings"]
+        lines.append(f"MECHANICAL FINDINGS: {t.get('conditions', 0)} "
+                     f"condition(s) tonight — RED/ERROR filed "
+                     f"{t.get('red_filed', 0)}, AMBER filed on persistence "
+                     f"{t.get('amber_filed', 0)}, AMBER withheld (fewer "
+                     f"than {AMBER_PERSISTENCE_DAYS} run days) "
+                     f"{t.get('amber_withheld', 0)}")
     if "findings_persisted_new" in v9_lines:
         lines.append(f"WORK ORDERS: {v9_lines['findings_persisted_new']} "
                      f"new finding(s) persisted of "

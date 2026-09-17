@@ -240,7 +240,35 @@ def funnel_snapshot(root: str = ".") -> Dict[str, object]:
                 ns.append(int(m.group(1)))
         snap["t2_states"] = states
         snap["t1_n_toward_30_floor"] = sorted(ns, reverse=True)
+    # R-HC-VIS fix 3 (2026-09-17): the creation stage, from its own
+    # ledgers. Recorded in the funnel history; deliberately NOT part of
+    # _progress_signature, so every day already recorded stays comparable
+    # for the stall rule.
+    snap["creation"] = _creation_snapshot(root)
     return snap
+
+
+def _creation_snapshot(root: str) -> Optional[Dict[str, object]]:
+    """The watcher's day is the data's newest day — the same rule the
+    funnel history uses everywhere else (no clock in a decision path).
+    Returns None when the creation ledgers are absent."""
+    from .creation_funnel import measure_creation_funnel, _tail_rows, \
+        PASSES_REL, FAILURES_REL
+    days = []
+    for rel in (PASSES_REL, FAILURES_REL):
+        for r in _tail_rows(os.path.join(root, rel)) or []:
+            d = str(r.get("run_on") or "")[:10]
+            if d:
+                days.append(d)
+    if not days:
+        return None
+    m = measure_creation_funnel(root, max(days))
+    if m is None:
+        return None
+    return {k: m[k] for k in ("today", "state", "passes_in_window",
+                              "judged_in_window", "last_pass_on",
+                              "days_since_last_pass", "toll_gate_share",
+                              "failing_doors", "statement")}
 
 
 def _progress_signature(snap: Dict[str, object]) -> str:
@@ -292,6 +320,28 @@ def intake_starving(state: WatcherState, health_root: str = "data/health",
     if all(by_day[d].get("intake_admitted") == 0
            and (by_day[d].get("intake_halted") or 0) > 0 for d in recent):
         return recent, str(by_day[recent[-1]].get("intake_halt_reason", ""))
+    return None
+
+
+def creation_starving(snap: Dict[str, object]) -> Optional[Dict[str, object]]:
+    """R-HC-VIS fix 3 (2026-09-17) — THE GAP, NAMED: the two funnel rules
+    above cannot see a creation stage that judges hundreds and passes
+    none. The stall signature includes parity rows, which grow every day
+    the tester runs, so it never repeats; the intake rule needs halted >
+    0, which an intake with nothing to admit never has. Eight days of
+    zero G1 passes against 454 judged were invisible to both.
+
+    The rule is ABSOLUTE and reads the day's creation snapshot: STARVING
+    = zero passes in the window with judged >= the floor. IDLE is not
+    starving (ALIVE's question). Returns the snapshot when starving,
+    else None. What it does that no check requires: the snapshot carries
+    the gate that ate the candidates and the failing doors, so the alarm
+    names a cause, not a count."""
+    c = snap.get("creation") if isinstance(snap, dict) else None
+    if not isinstance(c, dict):
+        return None
+    if c.get("state") == "STARVING":
+        return c
     return None
 
 
@@ -414,6 +464,17 @@ def run_cycle(day: str, now: float, root: str = ".",
               f"disagree, the tester starves, and no strategy can reach "
               f"the gate on this path. Blocking reason on record: "
               f"{reason}", f"funnel_history days={days}")
+    creation = creation_starving(snap)
+    if creation:
+        alarm("funnel.creation_starving", "AMBER", 26,
+              "Spawn (single-first)", "WATCH.funnel_creation",
+              f"CREATION STARVING: {creation.get('statement')} — the "
+              "hunt is being fed candidates the gates price out; the "
+              "hunt directive is the operator's call (R3), surfaced not "
+              "resolved",
+              f"bg_passes+bg_failures as of {creation.get('today')} "
+              f"judged={creation.get('judged_in_window')} "
+              f"passes={creation.get('passes_in_window')}")
     stalled = stalled_stations(state)
     if stalled:
         ns = snap.get("t1_n_toward_30_floor") or []

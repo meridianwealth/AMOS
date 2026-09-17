@@ -1841,7 +1841,43 @@ def build_registry() -> Dict[str, Monitor]:
             reg[f"Q{no}.P1"] = (
                 lambda ctx, no=no, name=w.waiting_name:
                 _waiting(f"Q{no}.P1", name))
+    # R-HC-VIS fix 3 (2026-09-17): component 26's yield question was a
+    # stage-lens wait on T2 live. The creation funnel's own ledgers exist
+    # NOW and nothing read them — see creation_funnel.py for the gap.
+    reg["Q26.P1"] = _creation_funnel_monitor
     return reg
+
+
+def _creation_funnel_monitor(ctx: MonitorContext) -> MonitorResult:
+    """Q26.P1 — creation-funnel throughput, from the loop's own ledgers.
+
+    Two rules, in order: (1) an ABSOLUTE one — STARVING (zero passes in
+    the window against >= the judged floor) is AMBER tonight, whatever
+    the chart says, because a rate of exactly zero with a large
+    denominator is a fact, not an excursion; (2) otherwise the 14-day
+    pass rate goes on the XmR chart like every other yield series. IDLE
+    (below the judged floor) is WAITING with the input named — that is
+    ALIVE's question, not this one's. The detail names the gate that ate
+    the candidates: the surplus over any check that only asks 'starving
+    or not'."""
+    from .creation_funnel import (STARVING, IDLE, PASSES_REL,
+                                  measure_creation_funnel)
+    m = measure_creation_funnel(ctx.root, ctx.run_on)
+    if m is None:
+        return _waiting("Q26.P1", "spawn records (bg_passes/bg_failures)")
+    inputs = (f"window={m['window_days']}d passes={m['passes_in_window']} "
+              f"judged={m['judged_in_window']} last_pass={m['last_pass_on']}")
+    if m["state"] == STARVING:
+        return MonitorResult("Q26.P1", AMBER, str(m["statement"]), inputs)
+    if m["state"] == IDLE or m["pass_rate"] is None:
+        return MonitorResult(
+            "Q26.P1", SKIPPED,
+            f"UNMEASURED — waiting on: judged candidates in {PASSES_REL} "
+            f"({m['statement']})", inputs)
+    outcome, detail = ctx.chart_point("c26.creation_pass_rate_14d",
+                                      float(m["pass_rate"]))
+    return MonitorResult("Q26.P1", outcome, f"{detail}; {m['statement']}",
+                         inputs)
 
 
 def run_all(ctx: MonitorContext) -> List[MonitorResult]:
