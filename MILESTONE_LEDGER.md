@@ -31221,3 +31221,54 @@ STILL OPEN AFTER THIS NOTE: the pilot size (£25 in t2_envelope_v1 vs a
 be ~1,200 bps/side at £25) — a ruling, for which §45 is the evidence;
 and the ISUS probe question, which today's ruling on SGLN made moot for
 now.
+
+
+## Addendum 292 — EODHD ALL-IN-ONE PURCHASED: the entitlement measured on every endpoint the old tier refused; the data layer's ONE named branch unlocked; the two tier-pinning tests retired to their new truth, by function (2026-09-17)
+
+THE PURCHASE (Hussain, in session: "we have purchased the all in one
+eodhd"). Measured the same hour with the existing key (presence and
+length checked, value never printed): /user 200; /fundamentals VOD.LSE
+200 and ABBN.SW 200 (the 403 of 2026-08-30, equity_screen.py); /intraday
+ISUS.LSE 5m 200 (41 KB), AMD.US 1m 200, EURUSD.FOREX 1h 200 (the 403 of
+2026-09-01, addendum 161); /exchange-symbol-list/LSE?delisted=1 200
+(574 KB). What it unlocks, per the estate's own data-needs ranking (L
+key dataNeeds): B1 fundamentals — the ratio leg of the Sharia screen
+(build-order item 8) — and B7 non-crypto intraday.
+
+BUILT (this commit):
+- data_vendors/market_data.py: `get_bars`'s non-crypto intraday branch —
+  which said of itself "When the plan lands, this branch is the ONE
+  place that changes" — now fetches EODHD intraday (1h native; 15m
+  resampled from native 5m; 4h/8h from 1h as before) into the same
+  disposable cache with a provenance sidecar (vendor eodhd-intraday,
+  native interval, window, the vendor's October-2020 non-US start). A
+  vendor refusal (HTTP 403 = the entitlement, not the data) raises
+  IntradayUnavailable — never a silent partial series; the crypto lane
+  is unchanged (Binance public klines).
+- data_vendors/eodhd_adapter.py: EODHD_CAPABILITIES.fundamentals = True,
+  with the probe date; no production reader of that flag exists yet —
+  item 8 is its first consumer.
+- TWO TESTS RETIRED TO THEIR NEW TRUTH, by function identity, never by
+  range (the standing rule): tests/test_data_vendor_registry.py::
+  test_eodhd_capabilities_are_declared_not_assumed (`fundamentals is
+  False` -> `is True`, comment carries the date and the reason) and
+  tests/test_tester_asset_access.py::test_non_crypto_intraday_is_vendor_
+  blocked_not_an_error (now asserts non-crypto intraday RESOLVES, and
+  that a vendor refusal is still Blocked("vendor: ...")). Collected in
+  those two files: 14 before, 14 after. New:
+  tests/test_market_data_eodhd_intraday.py (5): the EODHD fetch into
+  the cache with provenance; cache hit makes no second request; 15m
+  from 5m; a 403 is IntradayUnavailable with nothing cached; crypto
+  still Binance; the capability is declared.
+
+DELIBERATELY NOT CHANGED: config/hunt_config.yaml still hunts every
+non-crypto class at 1d only. Listing intraday intervals for equity and
+forex is a hunt-directive change — a logged git act under R-A's
+allocator (item 9), where new arms enter at the 10% exploration floor
+and earn budget on evidence; not a side effect of a data purchase. The
+research-lane comments in that file ("daily until the EODHD intraday
+plan is active") are now stale and are struck when the directive is
+written, not before. Licence: the plan is the personal tier; the
+business-user question from the data-purchase research stands open.
+
+SUITE: see the commit for collected/passed.

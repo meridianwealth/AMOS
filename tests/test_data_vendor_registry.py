@@ -28,7 +28,11 @@ def test_eodhd_capabilities_are_declared_not_assumed():
     assert caps.full_backfill is True
     assert caps.delisted_lookup is True
     assert caps.point_in_time_constituents is False
-    assert caps.fundamentals is False
+    # 2026-09-17: the ALL-IN-ONE plan was purchased and /fundamentals
+    # measured HTTP 200 (ledger addendum 292). This assertion previously
+    # read `is False` and was retired deliberately, by function, on the
+    # day the plan landed — not weakened, re-pointed at the new truth.
+    assert caps.fundamentals is True
 
 
 def test_require_capability_raises_for_an_undeclared_capability():

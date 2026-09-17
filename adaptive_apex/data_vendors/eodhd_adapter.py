@@ -55,9 +55,12 @@ EODHD_CAPABILITIES = VendorCapabilities(
     # not index-membership reconstruction. Revisit if a future wave-1
     # candidate is index-membership-dependent.
     point_in_time_constituents=False,
-    # The fundamentals tier was not purchased (Module-3-market-data-spec.md
-    # Part C) — Apex's own tier choice, not a vendor limitation.
-    fundamentals=False,
+    # 2026-09-17: the ALL-IN-ONE plan was purchased (Hussain, in session);
+    # /fundamentals measured HTTP 200 on VOD.LSE and ABBN.SW the same day
+    # (ledger addendum 292). Until then the tier was EOD-only by Apex's
+    # own choice (Module-3-market-data-spec.md Part C), not a vendor
+    # limitation.
+    fundamentals=True,
 )
 
 

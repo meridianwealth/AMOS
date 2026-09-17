@@ -47,10 +47,25 @@ def test_absent_cost_schedule_blocks_not_defaults():
     assert "no-default" in access.reason  # the registry's rule, named
 
 
-def test_non_crypto_intraday_is_vendor_blocked_not_an_error():
+def test_non_crypto_intraday_is_vendor_blocked_not_an_error(monkeypatch):
+    """Retired to its new truth on 2026-09-17 (ALL-IN-ONE purchased,
+    ledger addendum 292): non-crypto intraday now RESOLVES through the
+    data layer; a vendor refusal (a lapsed plan's 403) is still reported
+    as a Blocked("vendor: ...") — an access decision, never an error."""
+    from adaptive_apex.testing import asset_access as aa
+    from adaptive_apex.data_vendors.market_data import IntradayUnavailable
+    canned = [("2026-09-03 09:00", 100.0), ("2026-09-03 10:00", 101.0)]
+    monkeypatch.setattr(aa, "get_bars", lambda spec, **kw: canned)
     access = resolve_access("AMD.US", "1h", fetched_on="2026-09-03")
-    assert isinstance(access, Blocked)
-    assert access.reason.startswith("vendor:")
+    assert not isinstance(access, Blocked)
+    cls, cost, series = access
+    assert cls == "equity" and series == canned
+
+    def refuse(spec, **kw):
+        raise IntradayUnavailable("AMD.US: EODHD intraday 1h refused with HTTP 403")
+    monkeypatch.setattr(aa, "get_bars", refuse)
+    blocked = resolve_access("AMD.US", "1h", fetched_on="2026-09-03")
+    assert isinstance(blocked, Blocked) and blocked.reason.startswith("vendor:")
 
 
 def test_an_unruled_interval_is_refused():
