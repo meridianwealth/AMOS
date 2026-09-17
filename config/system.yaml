@@ -239,3 +239,14 @@ kraken:
   api_base_url: https://api.kraken.com
   api_key_env_var: KRAKEN_API_KEY
   api_secret_env_var: KRAKEN_API_SECRET
+# IBKR (Client Portal Gateway) - added 2026-09-17 for the SGLN cost probe
+# (ledger addendum 291). The gateway URL is a loopback address, not a secret;
+# account_id and symbol_to_conid are READ from the live session and written
+# here at probe time, never hand-typed. live.enabled above stays false: the
+# probe is an experiment outside the ladder (addendum 19), not the live bot.
+ibkr:
+  gateway_url: https://127.0.0.1:5000
+  timeout_s: 10
+  verify_tls: false
+  account_id: null
+  symbol_to_conid: {}

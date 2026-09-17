@@ -99,6 +99,44 @@ def us_market_holidays(year: int) -> set:
     }
 
 
+def uk_market_holidays(year: int) -> set:
+    """Published London Stock Exchange closures for one year, minus the
+    movable ones named in KNOWN_GAPS_UK (Good Friday, Easter Monday)."""
+    def _boxing(y):
+        # Boxing Day's substitute day follows Christmas's: Xmas Fri -> Boxing
+        # Sat -> Mon 28; Xmas Sat -> Mon 27 and Tue 28; Xmas Sun -> Mon 26
+        # and Tue 27; otherwise 26 December itself.
+        wd = _dt.date(y, 12, 25).weekday()
+        if wd in (4, 5):
+            return _dt.date(y, 12, 28)
+        if wd == 6:
+            return _dt.date(y, 12, 27)
+        return _dt.date(y, 12, 26)
+    return {
+        _observed(_dt.date(year, 1, 1)),                       # New Year's Day
+        _nth_weekday(year, 5, 0, 1),                           # Early May bank holiday
+        _nth_weekday(year, 5, 0, -1),                          # Spring bank holiday
+        _nth_weekday(year, 8, 0, -1),                          # Summer bank holiday
+        _observed(_dt.date(year, 12, 25)),                     # Christmas Day
+        _boxing(year),                                         # Boxing Day
+    }
+
+
+def uk_market_half_days(year: int) -> set:
+    """Published 12:30 early closes: 24 and 31 December when weekdays."""
+    return {d for d in (_dt.date(year, 12, 24), _dt.date(year, 12, 31))
+            if d.weekday() < 5}
+
+
+#: The London calendar's own omissions, stated like KNOWN_GAPS above.
+KNOWN_GAPS_UK = (
+    "Good Friday and Easter Monday are not implemented - movable, need an "
+    "Easter computation. The LSE IS closed both days and this calendar will "
+    "report OPEN.",
+    "Ad-hoc closures (state occasions, outages) are not modelled.",
+)
+
+
 def us_market_half_days(year: int) -> set:
     """Published 13:00 early closes."""
     thanksgiving = _nth_weekday(year, 11, 3, 4)
@@ -197,6 +235,19 @@ def build_default_session_calendar() -> SessionCalendar:
             source="Kraken is a 24/7 crypto venue; it publishes no session "
                    "hours because it has none. Modelled as always OPEN rather "
                    "than given fabricated boundaries."),
+        # 2026-09-17: the London book, for IBKR-routed LSE instruments (ISUS,
+        # SGLN, ISDW). The `ibkr` entry below is NEW YORK hours; using it for
+        # an LSE probe read the venue as shut until 14:30 London - a probe on
+        # a London ETF must ask the London calendar.
+        VenueCalendar(
+            venue="lse", timezone="Europe/London",
+            open_time=_dt.time(8, 0), close_time=_dt.time(16, 30),
+            half_day_close=_dt.time(12, 30),
+            holidays=uk_market_holidays, half_days=uk_market_half_days,
+            source="LSE published trading hours: continuous trading "
+                   "08:00-16:30 Europe/London, early closes 12:30 on 24 and "
+                   "31 December; holidays are the published LSE closures; "
+                   "see KNOWN_GAPS_UK for what is deliberately omitted."),
         VenueCalendar(
             venue="ibkr", timezone="America/New_York",
             source="NYSE/NASDAQ published calendar: regular session "

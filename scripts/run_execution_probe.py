@@ -42,6 +42,9 @@ def main() -> int:
     ap.add_argument("--venue", default="ibkr")
     ap.add_argument("--confirm", action="store_true",
                     help="PLACE A REAL ORDER. Omit for a dry run.")
+    ap.add_argument("--ruling", default="2026-08-07",
+                    help="the dated probe authority to run under "
+                         "(execution_probe.PROBE_RULINGS)")
     args = ap.parse_args()
 
     # The clock is read HERE, at the operator boundary, and threaded in — never
@@ -65,12 +68,19 @@ def main() -> int:
         return 2
 
     monitor = ExecutionQualityMonitor()
-    probe = ExecutionProbe(adapter, args.symbol, venue=args.venue,
-                           session_calendar=build_default_session_calendar(),
-                           monitor=monitor)
+    try:
+        probe = ExecutionProbe(adapter, args.symbol, venue=args.venue,
+                               session_calendar=build_default_session_calendar(),
+                               monitor=monitor, ruling=args.ruling)
+    except ValueError as exc:
+        print(f"REFUSED at construction: {exc}")
+        return 1
 
-    print(f"probe bound  : £{PROBE_NOTIONAL_LIMIT_GBP:.0f} per probe, "
-          f"{PROBE_COUNT_AUTHORISED} authorised")
+    from adaptive_apex.runtime.execution_probe import PROBE_RULINGS
+    authority = PROBE_RULINGS[args.ruling]
+    print(f"ruling       : {args.ruling} - £{authority['limit_gbp']:.0f} per "
+          f"probe, {authority['count']} authorised, instruments "
+          f"{authority['symbols'] or 'any'}, session {authority['session_venue']}")
     print(f"time (UTC)   : {now.isoformat()}")
 
     pre = probe.preflight(now)

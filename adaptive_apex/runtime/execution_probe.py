@@ -68,6 +68,26 @@ PROBE_NOTIONAL_LIMIT_GBP = 100.0
 #: executions before the word "consistent" may be used of the result.
 PROBE_COUNT_AUTHORISED = 3
 
+#: Every probe authority on record, by the date it was ruled. A probe names
+#: the ruling it runs under; the ruling's bound, count and (where the ruling
+#: named one) instrument are the whole of its authority. The 2026-08-07
+#: constants above remain the default so nothing built against them moves.
+#: 2026-09-17 - Hussain, in session: "let's just do one fill and measure the
+#: costs" ... "ruling sgln.L": ONE round trip on SGLN (iShares Physical
+#: Gold, LSE, GBX, physical_metal class - signed 2026-09-01) at a GBP1,200
+#: bound. The figure is the size at which IBKR's flat GBP3/side commission
+#: is ~25 bps and the spread can be read underneath it (the GBP77 fill of
+#: section 32 measured the fee floor, not the instrument). Cost measured
+#: here is the FLAT FEE (generalises to every LSE order) and SGLN's own
+#: spread (does not generalise); ISUS keeps its interim schedule until
+#: traded itself.
+PROBE_RULINGS = {
+    "2026-08-07": {"limit_gbp": 100.0, "count": 3, "symbols": None,
+                   "session_venue": "ibkr"},
+    "2026-09-17": {"limit_gbp": 1200.0, "count": 1, "symbols": ("SGLN",),
+                   "session_venue": "lse"},
+}
+
 PROBE_OK = "PROBE_OK"
 PROBE_REFUSED = "PROBE_REFUSED"
 PROBE_NOT_SUBMITTED = "PROBE_NOT_SUBMITTED"
@@ -171,19 +191,36 @@ class ExecutionProbe:
 
     def __init__(self, adapter, symbol: str, *, session_calendar=None,
                  venue: str = "ibkr", monitor=None,
-                 notional_limit_gbp: float = PROBE_NOTIONAL_LIMIT_GBP):
+                 notional_limit_gbp: Optional[float] = None,
+                 ruling: str = "2026-08-07"):
         self.adapter = adapter
         self.symbol = symbol
         self.venue = venue
         self.session_calendar = session_calendar
         self.monitor = monitor
-        self.notional_limit_gbp = float(notional_limit_gbp)
-        if self.notional_limit_gbp > PROBE_NOTIONAL_LIMIT_GBP:
+        try:
+            authority = PROBE_RULINGS[ruling]
+        except KeyError:
+            raise ValueError(
+                f"no probe ruling dated {ruling!r} is on record; the bound "
+                "is the authority and there is none to run under.") from None
+        self.ruling = ruling
+        self.session_venue = authority["session_venue"]
+        allowed = authority["symbols"]
+        if allowed is not None and symbol not in allowed:
+            raise ValueError(
+                f"the {ruling} ruling authorises {allowed}, not {symbol!r}; "
+                "a probe on another instrument would be taking a ruling "
+                "nobody gave.")
+        limit = (float(notional_limit_gbp) if notional_limit_gbp is not None
+                 else float(authority["limit_gbp"]))
+        self.notional_limit_gbp = limit
+        if self.notional_limit_gbp > float(authority["limit_gbp"]):
             raise ValueError(
                 f"a bound of £{self.notional_limit_gbp:.0f} exceeds the "
-                f"£{PROBE_NOTIONAL_LIMIT_GBP:.0f} that was authorised. The "
-                "bound is the authority; raising it here would be taking a "
-                "ruling nobody gave.")
+                f"£{authority['limit_gbp']:.0f} that the {ruling} ruling "
+                "authorised. The bound is the authority; raising it here "
+                "would be taking a ruling nobody gave.")
 
     # ------------------------------------------------------------- preflight
 
@@ -193,7 +230,7 @@ class ExecutionProbe:
         quote = self._quote()
         session_open = True
         if self.session_calendar is not None:
-            state = self.session_calendar.state_for(self.venue, now)
+            state = self.session_calendar.state_for(self.session_venue, now)
             session_open = state.value == "OPEN"
 
         quantity, notional = 0, 0.0

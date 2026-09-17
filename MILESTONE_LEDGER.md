@@ -31127,3 +31127,60 @@ dossier reference, the interest choice and the two preconditions (T-R9
 gate wiring; per-pair register rows for the 69 class-rule pairs).
 Verified: require_authority('spot_forex') opens; unsigned classes stay
 closed. The ISUS probe contradiction and R-B remain open.
+
+
+## Addendum 291 — RULED: one instrumented round trip on SGLN.L at IBKR, £1,200 bound, to MEASURE the London flat fee and SGLN's spread; the London session enters the calendar; the probe learns which ruling it runs under (2026-09-17)
+
+THE RULING (Hussain, in session): "let's just do one fill and measure
+the costs" — then, on the instrument, "ruling sgln.L" after "gold is
+still volatile. the most stable and it doesnt necessarily have to be
+ishared stock" was answered with the numbers: over the seconds between
+a buy and its sell, a 15%/yr instrument moves ~0.02% (~24p on £1,200)
+against ~£6 of fees, so the risk is the SPREAD not the volatility, and
+the fee is class-specific — a fill measures the fee of its own product
+class only. Size: £1,200 (proposed by the assistant, not contested):
+the notional at which IBKR's flat £3/side is ~25 bps and the spread is
+readable underneath it; the £77 ISUS fill of 2026-08-05 measured the
+fee floor, not the instrument (STRATEGY_HISTORY §32). What this
+measures: IBKR's FLAT FEE on London orders (generalises to every LSE
+order) and SGLN's own spread (does not generalise). ISUS keeps its
+interim 25 bps schedule until traded itself. Class: physical_metal,
+signed 2026-09-01 — the gate is open for it; the probe runs as an
+EXPERIMENT outside the ladder per addendum 19's posture, under its own
+bound, one round trip, buy then immediate sell.
+
+BUILT BEFORE THE ORDER (commit of this addendum):
+- runtime/execution_probe.py: PROBE_RULINGS — every probe authority on
+  record by date; the 2026-08-07 constants (£100, 3, any instrument,
+  New York session) untouched and still the default; the 2026-09-17
+  entry (£1,200, 1, SGLN only, London session). The probe names its
+  ruling; a symbol the ruling did not name, a bound above the ruling's,
+  or a ruling date not on record is refused at construction.
+- runtime/session_calendar.py: venue "lse" — 08:00-16:30 Europe/London,
+  12:30 early closes on 24/31 Dec, published closures incl. the Boxing
+  Day substitute rule; KNOWN_GAPS_UK states Good Friday / Easter Monday
+  are not computed. Found on the way: the existing "ibkr" venue is NEW
+  YORK hours, so the August ISUS probe read a London ETF as shut until
+  14:30 London — a London instrument must ask the London calendar.
+- scripts/run_execution_probe.py: --ruling <date>; prints the authority
+  it runs under; construction refusals print and exit 1.
+- config/system.yaml: ibkr block (loopback gateway URL, verify_tls
+  false, account_id null, symbol_to_conid {}) — account id and conid
+  are READ from the live session at probe time, never hand-typed;
+  live.enabled stays false.
+- tests/test_execution_probe_ruling_2026_09_17.py (8): the standing
+  ruling untouched; the new ruling as ruled; SGLN only; unknown date
+  refused; bound not raisable; 27 shares at £43.02 fit, 28 do not;
+  London open while New York shut; London close/holiday/half-day; dry
+  run submits nothing, confirmed run does BUY then SELL. 295 tests
+  across calendar/probe/session/config/IBKR green.
+
+THE GATEWAY: IBKR Client Portal gateway (Downloads/clientportal.gw)
+started by the assistant on port 5000 at Hussain's word ("the session
+needs to be logged into which i can do as soon as you fire it up");
+the login is the operator's act.
+
+STATUS: ruled and built; ORDER NOT YET PLACED — awaits the operator's
+login, the read of account id + SGLN conid into config, a dry run
+shown to Hussain, and his "go" before --confirm. The measurement will
+be appended to this entry and to STRATEGY_HISTORY as its own section.
