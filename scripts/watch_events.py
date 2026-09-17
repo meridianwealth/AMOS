@@ -7,9 +7,17 @@ three things Hussain asked to be told about (2026-09-17):
 
 Each mode prints its BASELINE once (so silence is legible: you know what
 it started from), then one line per new occurrence, flushed immediately.
-Runs until killed. Reads only; writes nothing.
+Runs until killed.
 
-    python scripts/watch_events.py red --interval 30
+WHY --state EXISTS (2026-09-17). A watcher that must be RE-ARMED on a
+timer reprints its baseline on every arm, so the operator is told the
+same unchanged number all day and a real event is buried in it. With
+--state the watermark is persisted: an arm whose watermark matches the
+file says NOTHING, and an arm that finds it moved says so explicitly,
+which is the one case the gap between arms could have hidden. Without
+--state the behaviour is exactly as before and nothing is written.
+
+    python scripts/watch_events.py red --interval 30 --state /tmp/red.json
 """
 
 from __future__ import annotations
@@ -31,6 +39,33 @@ def _say(msg: str) -> None:
     print(msg, flush=True)
 
 
+def _baseline(state_path, key, value, first_msg, moved_msg):
+    """Print the baseline only when it is NEWS.
+
+    Returns nothing; it decides whether to speak. No state path means
+    always speak, which is the pre-existing contract.
+    """
+    if not state_path:
+        _say(first_msg)
+        return
+    sp = pathlib.Path(state_path)
+    prior = None
+    if sp.exists():
+        try:
+            prior = json.loads(sp.read_text(encoding="utf-8")).get(key)
+        except (json.JSONDecodeError, OSError):
+            prior = None
+    if prior is None:
+        _say(first_msg)
+    elif prior != value:
+        _say(moved_msg.format(prior=prior))
+    try:
+        sp.parent.mkdir(parents=True, exist_ok=True)
+        sp.write_text(json.dumps({key: value}), encoding="utf-8")
+    except OSError:
+        pass
+
+
 def _rows(path: pathlib.Path) -> list:
     if not path.exists():
         return []
@@ -46,9 +81,12 @@ def _rows(path: pathlib.Path) -> list:
     return out
 
 
-def watch_red(interval: float) -> None:
+def watch_red(interval: float, state: str = "") -> None:
     seen = sum(1 for r in _rows(LEDGER) if r.get("outcome") in ("RED", "ERROR"))
-    _say(f"[baseline] {seen} RED/ERROR receipt(s) in the harness ledger")
+    _baseline(state, "red", seen,
+              f"[baseline] {seen} RED/ERROR receipt(s) in the harness ledger",
+              "RED COUNT MOVED WHILE UNWATCHED: {prior} -> " + str(seen)
+              + " RED/ERROR receipt(s)")
     while True:
         rows = _rows(LEDGER)
         bad = [r for r in rows if r.get("outcome") in ("RED", "ERROR")]
@@ -74,10 +112,15 @@ def _table_state():
     return digest, {str(r.get("instrument")) for r in rows}, d
 
 
-def watch_targeting(interval: float) -> None:
+def watch_targeting(interval: float, state: str = "") -> None:
     digest, names, d = _table_state()
-    _say(f"[baseline] targeting table {digest} — "
-         f"{len(names)} rows, generated_on {(d or {}).get('generated_on')}")
+    _baseline(state, "targeting", digest,
+              f"[baseline] targeting table {digest} — "
+              f"{len(names)} rows, generated_on "
+              f"{(d or {}).get('generated_on')}",
+              "TARGETING TABLE CHANGED WHILE UNWATCHED: {prior} -> "
+              + str(digest) + f", now {len(names)} rows, generated_on "
+              f"{(d or {}).get('generated_on')}")
     while True:
         new_digest, new_names, nd = _table_state()
         if new_digest and new_digest != digest:
@@ -92,9 +135,12 @@ def watch_targeting(interval: float) -> None:
         time.sleep(interval)
 
 
-def watch_pass(interval: float) -> None:
+def watch_pass(interval: float, state: str = "") -> None:
     seen = len(_rows(PASSES))
-    _say(f"[baseline] {seen} final pass(es) on record")
+    _baseline(state, "pass", seen,
+              f"[baseline] {seen} final pass(es) on record",
+              "*** FINAL PASSES ARRIVED WHILE UNWATCHED: {prior} -> "
+              + str(seen) + " on record ***")
     while True:
         rows = _rows(PASSES)
         if len(rows) > seen:
@@ -112,9 +158,12 @@ def main() -> int:
     ap = argparse.ArgumentParser(description=__doc__)
     ap.add_argument("mode", choices=("red", "targeting", "pass"))
     ap.add_argument("--interval", type=float, default=30.0)
+    ap.add_argument("--state", default="",
+                    help="persist the watermark here so a RE-ARM is silent "
+                         "unless it actually moved")
     a = ap.parse_args()
     {"red": watch_red, "targeting": watch_targeting,
-     "pass": watch_pass}[a.mode](a.interval)
+     "pass": watch_pass}[a.mode](a.interval, a.state)
     return 0
 
 
