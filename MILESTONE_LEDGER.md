@@ -31613,3 +31613,148 @@ SIZE: ~1 day once the dispersion exists (one predicate, one width
 function, their tests) — the research and the break-test are done.
 
 The build order now runs 1-12. Pending Hussain's cue to start.
+
+
+## Addendum 295 — THE STAGE-1 BLOCKERS, MEASURED; AND THE BUILD ORDER BREAK-TESTED (2026-09-17)
+
+THE QUESTION (Hussain, in session): "are there any blockers that materially
+impact our capability to exit stage 1? analyse and then also do a breaktesting
+of the build order to make sure these changes once folded in improve our
+system."
+
+Two answers below. Part A is measured against the estate's own ledgers, not
+recalled. Part B is `scripts/mc_build_order.py` (seed as committed, arms
+1-6), including the arm that CORRECTS the earlier arms of the same harness.
+
+---
+
+### PART A — THE BLOCKERS, IN THE ORDER THEY BIND
+
+Denominator for the funnel figures: 98,890 outcome rows in
+`data/loop_state/bg_progress.jsonl`; 2,772 judged-failure rows with a full
+`g1_doors` map in `bg_failures.jsonl`; 12 final passes in `bg_passes.jsonl`.
+All re-measured this session.
+
+B1 — THE TOLL GATE AT THE 160bps CRYPTO DIAL. 66,435 of 98,890 rows (67.2%)
+are refused before a backtest is ever run, every one of them reading
+`toll gate: <x>bps/trip < 1.0x cost 160bps`. A further 1,789 (1.8%) are
+refused at an 11bps dial and 170 at 4bps. This is the single largest
+consumer of the creation loop and it is a COST fact, not a strategy fact:
+the dial is the registry's current Kraken schedule. MATERIAL. Not closable
+by engineering — it closes by a cheaper venue or a re-measured schedule,
+which is what item 10's standing counterfactual exists to price.
+
+B2 — MinTRL, WEARING A SAMPLE-SIZE LABEL. Of the 2,772 judged failures,
+`sample_sufficiency` fails 2,645 (95.4%) and is the FIRST failing door in
+exactly those 2,645 (95.4%). Addendum 293 established it cannot be lowered:
+its confidence is pinned by R-CL-16 and its target c is already 0.0. MATERIAL,
+and it is the reason removing B1 does not by itself open the funnel — the
+rt33_full counterfactual has it failing 430 of 432 with the cost problem
+removed.
+
+B3 — THE PILOT CAPITAL CEILING AGAINST A FLAT FEE. The ceiling is GBP1,000
+(`health/monitors.py:1284`, asserted, not inferred). The measured IBKR London
+flat fee makes the break-even notional GBP5,445 (addendum, ledger line 26006),
+so both AMD strategies — 7 of the 12 passes in estate history — read NOT
+VIABLE on arithmetic, not on evidence. MATERIAL. It is a RULING, not a build:
+the ceiling is Hussain's and is still open.
+
+B4 — MEASURE 4 (M14 precision and value-weighted recall) IS TOUCHED BY NO
+BUILD ITEM. 97 scenarios unscored, E2-3/E2-4 failing, effective N 35 against
+a floor of 80, ground-truth set unbuilt. This is a ratified Stage-1 exit
+measure and the 12-item order does not advance it at all. MATERIAL, and it
+is the one blocker that is pure unbuilt engineering rather than cost,
+statistics or governance.
+
+B5 — MEASURE 5 (§42 willingness-to-rely) IS TOUCHED BY NO BUILD ITEM, and
+cannot be. It needs the operator to run real decisions against a baseline.
+MATERIAL to the exit, not to the code.
+
+B6 — THE FILL RATE AGAINST T-R3. Measured 3.71 fills/yr per strategy against
+a 30-fill floor. Per strategy that is eight years. Item 1's pooling is the
+only route on the record and the whole order's delivery of measure 3 rests
+on it.
+
+WHAT I EXPECTED TO FIND AND DID NOT — RECORDED SO IT IS NOT RE-RAISED.
+`drawdown_envelope` is CANNOT_EVALUATE on 1,739 of 2,772 judged rows (62.7%)
+and has never once FAILED; `regime_lag` has never failed either (0 of 2,772).
+Two of the eight G1 doors are inert. I expected this to be a silent
+throughput blocker, because CANNOT_EVALUATE is fail-closed by design
+(`research/judge.py:224` — the gate becomes CANNOT_EVALUATE, never PASSED).
+MEASURED: rows blocked ONLY by a CANNOT_EVALUATE door, with no FAILED door
+at all, number ZERO. It is not binding today and is not a blocker. It stays
+on the record as a latent hole that will start binding the moment B2 stops
+being first through the door.
+
+---
+
+### PART B — THE BUILD-ORDER BREAK-TEST
+
+`scripts/mc_build_order.py`, six arms. Verdict GREEN, with the caveats below
+stated as findings rather than buried.
+
+ARM 1 COVERAGE — which of the seven ratified exit measures does the order
+touch? Measures 1, 2, 3, 6, 7 are touched. Measures 4 and 5 are touched by
+NOTHING (B4, B5 above), and the harness FAILS unless each untouched measure
+is explicitly on the out-of-scope register. Items 7, 8, 9, 11 and 12 touch
+no exit measure directly: they are loss-avoidance, governance or Stage-2
+preconditions and must not be counted as Stage-1 progress.
+
+ARM 2 DEPENDENCY — item 8 requires 7; items 11 and 12 require 1. All
+satisfied by the stated sequence.
+
+ARM 3 COMPOUND — folded in cumulatively, the order reaches the T-R3 floor
+where doing nothing NEVER does. Nothing built: floor not reached in three
+years on any path. Through item 1: 358 days. Through item 3: 218. Through
+item 4: 52.
+
+ARM 4 ABLATION — remove each item from the full set. Items 1, 2, 3 and 4
+each carry their claim (removing item 1 costs the floor 1,044 days; removing
+item 4 costs 1,573 passes and 166 days). Items 5-12 show NO measurable
+funnel effect, and for items 5, 6 and 10 — which do claim an exit measure —
+that is recorded as a finding: their claims are qualitative and must be
+defended as such, not as throughput.
+
+ARM 5 BOTTLENECK — after the whole order, equity@1d and fx@1d SATURATE.
+The binding constraint moves from the budget to arm capacity, which is the
+universe size, which is item 2's business.
+
+ARM 6 CONCENTRATION — THE ARM THAT REFUTES ARMS 3 AND 4's ABSOLUTE NUMBERS,
+and the reason this entry does not quote them as a forecast. Reading arm 5's
+own output critically: it projects 555.7 passes/yr where the estate has
+produced 12 in its entire history. The model was wrong, and the flaw is
+namable — arms 3-5 draw a pass independently per cell, so the pool of
+findable passes is unbounded. MEASURED against the record instead: the 12
+pass rows are 7 distinct (family, instrument) cells on 5 instruments
+(AMD.US x7, three fx crosses x4, ABBN.SW x1) out of 91 equity+fx in the hand
+file — a 5.5% capable share. Arm 6 re-runs the same funnel against a BOUNDED
+pool that depletes as it is found:
+
+    capable share   scenario                passes/3y   in paper   cohort d   TR3 d
+            0.055   nothing built                 2.0        1.0       none    none
+            0.055   full order                   79.0       79.0         15      62
+            0.020   nothing built                 0.0        0.0       none    none
+            0.020   full order                   28.0       28.0         23      91
+            0.100   nothing built                 3.0        1.0       none    none
+            0.100   full order                  143.0      143.0         14      57
+
+The correction is large and the conclusion is unchanged: at the MEASURED
+capable share the full order yields 79 passes over three years, not 1,667,
+and the "nothing built" baseline of 2 is the right order of magnitude
+against the estate's 12-over-its-life. The ORDERING and the ablation SIGNS
+survive; the ABSOLUTE numbers in arms 3-5 are an upper bound from an
+unbounded pool and are not to be quoted as forecasts anywhere. At a
+pessimistic 2% capable share the full order still reaches the T-R3 floor in
+91 days where doing nothing never reaches it.
+
+SO THE ANSWER TO "DO THESE CHANGES IMPROVE THE SYSTEM": yes, on every arm
+that can measure it, and the improvement is concentrated in items 1-4. But
+the same harness says plainly that the order does not touch two of the seven
+ratified exit measures, that five of its twelve items earn their place on
+grounds the funnel cannot see, and that its own headline numbers were wrong
+by a factor of twenty until arm 6 corrected them.
+
+STATUS: no ruling requested here. B3 (the pilot capital ceiling) remains
+open and is Hussain's. B4 (M14) is unbuilt engineering that is deliberately
+not in this order. The build order stands at items 1-12, pending Hussain's
+cue to start.
