@@ -31464,3 +31464,92 @@ WHEN we learn we were wrong; it does not make the comparison
 identifiable sooner.
 
 The build order now runs 1-11. Pending Hussain's cue to start.
+
+
+## Addendum 294 — THE BREAK-TEST REFUTED MY OWN PROPOSAL AND FOUND THE REAL DEFECT ELSEWHERE: the T2 gate's condition (c) passes a strategy sitting ON the cost dial 94% of the time (2026-09-17)
+
+WHY THIS EXISTS. Addendum 293 proposed, on the strength of a cited
+literature sweep, that T-R3's fixed-n interval be replaced by a
+confidence sequence because the tester evaluates it hourly. Hussain:
+"have you break tested the research proposal? remember we dont take
+anyones word for it." The answer was no. scripts/mc_anytime_valid_gate.py
+(seed 20260916, 20,000 paths, the estate's own dial 11.02 bps, its own
+0.25-of-dial line, its own n>=30 floor and its own measured 3.0-5.1
+trades/yr) was written to MEASURE the claim and to FAIL if it was false.
+It failed it.
+
+THE HARNESS FOUND ITS OWN FIRST ERROR. Run 1 printed GREEN and the
+GREEN was meaningless: SD was chosen such that the limit is already met
+at n=19, below the n>=30 floor, so no optional stopping occurred and
+arm 1 measured the z-vs-t approximation error (0.9387) while its
+"planted control" printed the identical number. Reading the output
+rather than the verdict caught it. Redesigned: a SCARCE-fill regime
+where the required n sits well above the floor (the estate's actual
+regime), and a MATCHED control — same paths, same z, same estimated
+variance, n fixed in advance at the median stopping n — so the
+approximation error cancels and only optional stopping remains.
+
+FINDING 1 — THE PROPOSAL IS REFUTED. Optional stopping on the PRECISION
+criterion costs +0.0018 of coverage (0.9466 matched vs 0.9447 at the
+stop). Not material. Armitage, McPherson & Rowe's 0.05 -> 0.142
+inflation is about repeated THRESHOLD tests; T-R3's half-width rule is
+not one, and I applied the result to the wrong kind of gate. The fix I
+asked for a sign-off on would have cost 2.4x the fills (274 vs 114 to
+reach the same tightness) to buy back 0.18 of a percentage point.
+
+FINDING 2 — THE REAL DEFECT, AND IT IS LARGE. t2_promotion_gate passes
+on FOUR conditions, and (c) is `abs(mean shortfall) <= cost_dial_bps` —
+a threshold test on a POINT ESTIMATE, re-evaluated every hourly cycle
+(362 cycles on record). Measured at the boundary, where the true mean
+shortfall sits exactly ON the dial and an honest gate should be near a
+coin flip:
+    condition (c) as wired, evaluated hourly : 0.9441 pass
+    the same condition at ONE honest look    : 0.3983 pass
+    peeking inflation                        : +0.5458
+A strategy whose true cost is exactly at the line passes 94% of the
+time. The gate still refuses a strategy 1.5x outside the dial (0.00035),
+so it protects against the clearly-bad; it does not protect the line.
+
+FINDING 3 — MY PROPOSED FIX WOULD NOT HAVE CLOSED IT. Making the RULER
+anytime-valid moves the inflation from +0.5458 to +0.5174, because a
+confidence sequence protects condition (d), the width, and the leak is
+in (c), the point estimate. Had the sign-off been given and the build
+shipped, the estate would have paid 2.4x the fills for a 3-point
+improvement on a 54-point defect.
+
+THE FIX THAT DOES WORK, measured (arm 7): require the WHOLE interval
+inside the dial — `abs(mean) + half_width <= dial` — instead of the
+point estimate. A cost that is not proven inside the line is not inside
+it.
+    (c) point estimate, fixed ruler (today)  : 0.9412 false pass at the boundary
+    (c) containment,    fixed ruler          : 0.2198
+    (c) containment,    uniform ruler        : 0.0130
+Both halves are needed: containment alone still leaks 22%, because a
+fixed-n width shrinks fast enough for an early lucky variance to satisfy
+it. And it remains usable — arm 7b, a genuinely good strategy whose true
+cost is 30% of the dial, still passes 1.0000 of the time, at 272 fills
+instead of 113 (2.41x).
+
+SO THE PROPOSAL CHANGES SHAPE. Item 1's second half is no longer "make
+the ruler anytime-valid" (refuted) but "REQUIRE CONTAINMENT, WITH AN
+ANYTIME-VALID WIDTH". Same 2.4x cost in fills, now buying a 94% -> 1.3%
+reduction in false passes at the line rather than 0.18 of a point of
+coverage. Pooling (item 1's first half) is untouched by any of this and
+remains exactly as T-R12 already rules it.
+
+WHAT THIS COSTS IN TIME, on the estate's own measured rates and stated
+honestly: to reach the tightness bound at SD 15 bps, per strategy is
+53-92 years with the uniform width and 22-38 with the fixed one; pooled
+across 20 strategies of a family-venue it is 3.7 years uniform against
+1.5 fixed. POOLING IS DOING THE WORK; the containment change makes the
+verdict honest but does not make it fast, and neither figure is
+acceptable on its own — which is itself the finding that the cost dial
+and the fill rate, not the statistics, are what gate T2.
+
+STATUS: addendum 293's requested sign-off is WITHDRAWN as formulated.
+The replacement formulation is above and is NOT yet requested — it wants
+one more thing first: the SD of real paper shortfall, which today is a
+constant by construction (paper charges the declared cost), so the
+15 bps used here is an assumption and is labelled as one. When item 1's
+pooling lands and real dispersion exists, this harness re-runs against
+it and the ruling is asked for then.
