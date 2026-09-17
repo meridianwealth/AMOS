@@ -1,8 +1,13 @@
 {
   "authority": "Hussain (operator) — INTERIM self-appointment until the next update; an external authority supersedes this record when appointed",
   "appointed_on": "2026-08-31",
-  "signed_on": "2026-09-01",
-  "classes_covered": ["spot_equity", "spot_crypto", "physical_metal"],
-  "signing_note": "Operator sign-off 2026-09-01 (session ruling): equity, crypto, and forex+commodity selected. Recorded per the dossiers that EXIST: spot_equity, spot_crypto, physical_metal (whose named contracts are the XAU/XAG/XPT .FOREX-ticker metals — the 'commodity' half of the selection). Two gaps recorded rather than papered over: (1) CURRENCY-PAIR FOREX has no dossier and therefore cannot be signed — bay al-sarf screening passed at the register level but no R-CL-21 dossier was prepared for a forex class; nothing forex-denominated may go live until one exists and is signed. (2) screened_fund and sukuk_fund remain UNSIGNED (not selected). ISUS is in NO dossier and is a register-level screening FAIL carried CONDITIONAL by operator ruling (equivalent: SPUS); BH-ISUS-001 continues testing under T-R15 but its instrument cannot reach live under this record.",
+  "signed_on": "2026-09-17",
+  "classes_covered": [
+    "spot_equity",
+    "spot_crypto",
+    "physical_metal",
+    "spot_forex"
+  ],
+  "signing_note": "Operator sign-off 2026-09-01 (session ruling): equity, crypto, and forex+commodity selected. Recorded per the dossiers that EXIST: spot_equity, spot_crypto, physical_metal (whose named contracts are the XAU/XAG/XPT .FOREX-ticker metals — the 'commodity' half of the selection). Two gaps recorded rather than papered over: (1) CURRENCY-PAIR FOREX has no dossier and therefore cannot be signed — bay al-sarf screening passed at the register level but no R-CL-21 dossier was prepared for a forex class; nothing forex-denominated may go live until one exists and is signed. (2) screened_fund and sukuk_fund remain UNSIGNED (not selected). ISUS is in NO dossier and is a register-level screening FAIL carried CONDITIONAL by operator ruling (equivalent: SPUS); BH-ISUS-001 continues testing under T-R15 but its instrument cannot reach live under this record. | spot_forex signed 2026-09-17 (Hussain, in session: 'sign off' x2, then 'decline' on the interest choice) on the dossier prepared the same day (data/compliance/dossiers/spot_forex.md, ledger addendum 290); IBKR credit interest on currency balances: DECLINED in account settings (operator act — to be confirmed done in the IBKR account before the first forex order); T-R9 net-book gate wiring is a precondition for the first order, not for this signature; 69 of 79 pairs carry no per-pair register row and owe one before their first order. Earlier signed_on 2026-09-01 stands for the three classes signed then.",
   "note": "Appointment recorded per operator instruction 2026-08-31. SIGN-OFF IS A SEPARATE ACT: the gate opens per class only when the authority reviews that class's dossier (data/compliance/dossiers/) and its name is added to classes_covered with signed_on dated. R-CL-21's contract-level condition is per class, never assumed."
 }

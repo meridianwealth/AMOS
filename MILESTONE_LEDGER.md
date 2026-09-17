@@ -31116,3 +31116,14 @@ purified — Hussain to state which]; T-R9 gate wiring is a precondition
 for the first order, not for this signature."
 
 STATUS: dossier on disk; sign-off NOT recorded; R-B still awaited.
+
+*Dated note, 2026-09-17, same day (append under addendum 290):* SPOT
+FOREX SIGNED. Hussain: "decline" — IBKR credit interest on currency
+balances is to be DECLINED in account settings (an operator act in the
+IBKR account, to be confirmed done before the first forex order).
+data/compliance/authority_signoff.json: classes_covered gains
+spot_forex, signed_on 2026-09-17, signing_note appended with the
+dossier reference, the interest choice and the two preconditions (T-R9
+gate wiring; per-pair register rows for the 69 class-rule pairs).
+Verified: require_authority('spot_forex') opens; unsigned classes stay
+closed. The ISUS probe contradiction and R-B remain open.
