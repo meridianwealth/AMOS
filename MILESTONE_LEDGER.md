@@ -30756,3 +30756,15 @@ CHECK (§46.3 route), never taken in the same act as this build. And the
 creation starvation itself: the 2026-09-01 "hunt all timeframes"
 directive feeds intraday crypto into a 160bps toll gate; the finding
 now names it nightly; the directive is Hussain's to change.
+
+*Dated note, 2026-09-17, same day (append under addendum 287):* fix 4
+is DONE, on Hussain's instruction ("do it for me") — one comma before
+OPP-2026-09-14-1 in data/health/opportunity_list.json, content
+untouched, commit 5e753ef. The replay ran for the first time since
+2026-09-16: 22 opportunities replayed; the XRP entry is lost at the
+UNIVERSE stage because the asset is written "XRP" while the universe
+lists venue-form instruments — that is content in the operator's list,
+surfaced not changed. SUITE after: 4347 collected, 4340 passed, 7
+skipped, 0 failed (the addendum's "one failure before and after" is
+now closed). The sentence in addendum 287 reading "was NOT touched. It
+stands open, surfaced" is superseded by this note.
