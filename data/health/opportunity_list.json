@@ -173,6 +173,14 @@
    "move_type": "daily_top_gainer",
    "size_bps": 2295.5,
    "duration_days": 1.0
+  },
+  {
+   "opportunity_id": "OPP-2026-09-14-1",
+   "date": "2026-09-14",
+   "asset": "XRP",
+   "move_type": "",
+   "size_bps": 420,
+   "duration_days": "4H 1700-2100"
   }
  ]
 }
