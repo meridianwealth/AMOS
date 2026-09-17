@@ -31553,3 +31553,63 @@ constant by construction (paper charges the declared cost), so the
 15 bps used here is an assumption and is labelled as one. When item 1's
 pooling lands and real dispersion exists, this harness re-runs against
 it and the ruling is asked for then.
+
+
+*Dated addition, 2026-09-17, same day (append under addendum 288, on
+Hussain's instruction "add to the build order"):* ITEM 12, and a
+correction to ITEM 1's second half.
+
+ITEM 1'S SECOND HALF IS RE-POINTED, not deleted. Addendum 293 scoped it
+as "replace T-R3's fixed-n interval with a confidence sequence". The
+break-test (addendum 294, scripts/mc_anytime_valid_gate.py, seed
+20260916) REFUTED that: optional stopping on the precision criterion
+costs +0.0018 of coverage against a matched control, and the change
+would have cost 2.4x the fills. Item 1 is therefore back to its
+original single scope — POOL THE PAPER FLOOR per family x venue as
+T-R12 already rules — plus the honest-n reporting that came with it. No
+ruling needed; ~1-2 days as first written.
+
+NEW ITEM 12 — THE T2 GATE PROVES CONTAINMENT, NOT PROXIMITY.
+THE GAP, NAMED (R3): `testing/promotion_judge.t2_promotion_gate`
+condition (c) is `abs(paper_shortfall_mean_bps) <= cost_dial_bps` — a
+threshold test on a POINT ESTIMATE — and `scripts/loop_tester.py` fires
+`t2_live_run` every hourly cycle (362 cycles on record), so the test is
+re-asked continuously and the first favourable wobble is accepted. What
+the estate does in its absence: a strategy whose TRUE cost sits exactly
+on the dial passes 0.9441 of the time where one honest look passes it
+0.3983 (measured, 20,000 paths, the estate's own dial 11.02 bps, its
+own 0.25-of-dial line, its own n>=30 floor). Every individual check is
+correct; the defect is in re-asking and taking the first yes. It does
+not bite TODAY only because no strategy has the fills to pass anything.
+
+THE BUILD: condition (c) becomes CONTAINMENT — `abs(mean) + half_width
+<= dial` — with the half-width from an anytime-valid (Robbins
+normal-mixture) boundary rather than the fixed-n 1.96*sqrt(s^2/n). A
+cost not measured precisely enough to be SURE it is inside the line has
+not been proven inside it. Both halves are required and the arms say
+why: containment with the fixed width still leaks 0.2198, because a
+fixed-n width shrinks fast enough for an early lucky variance to
+satisfy it; containment with the uniform width gives 0.0130. Usability
+is measured, not assumed: a strategy whose true cost is 30% of the dial
+still passes 1.0000 of the time, at 272 fills against 113 (2.41x).
+Condition (d)'s 25%-of-dial line and the 95% confidence are UNTOUCHED;
+this changes what is asked of the mean, not how precise the ruler must
+be.
+
+V-GATE: scripts/mc_anytime_valid_gate.py, already written and committed
+(addendum 294), arms 1/2/3/4/5/6/6b/7/7b, including the planted control
+that failed the harness's own first run and the refutation of the
+earlier proposal, both kept visible rather than deleted.
+
+WHAT IT NEEDS BEFORE THE RULING IS ASKED FOR: the SD of REAL paper
+shortfall. Today paper charges its declared cost by construction, so the
+observed dispersion is zero and the 15 bps used in the arms is an
+ASSUMPTION, labelled as one on every figure. Item 1's pooling produces
+the first real dispersion; the harness re-runs against it and the ruling
+is requested then. Sequence: item 1, then item 12, and item 12 is a
+PRECONDITION for the first real-money promotion, not for paper.
+
+SIZE: ~1 day once the dispersion exists (one predicate, one width
+function, their tests) — the research and the break-test are done.
+
+The build order now runs 1-12. Pending Hussain's cue to start.
