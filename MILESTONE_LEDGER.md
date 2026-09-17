@@ -30768,3 +30768,133 @@ surfaced not changed. SUITE after: 4347 collected, 4340 passed, 7
 skipped, 0 failed (the addendum's "one failure before and after" is
 now closed). The sentence in addendum 287 reading "was NOT touched. It
 stands open, surfaced" is superseded by this note.
+
+## Addendum 288 — THE LOOP-CLOSING BUILD ORDER: seven builds that start the Stage-1 evidence clocks and let them compound; two rulings awaited; item 7 added on Hussain's instruction (2026-09-17)
+
+CONTEXT. Asked "how has Apex evolved in forecasting, decision
+intelligence, wisdom, conviction, reactiveness, prediction, and how do
+we close the gaps to reach the next stage faster", three read-only
+inventories were run across the estate (forecasting/prediction;
+decision intelligence/conviction; learning/reactiveness). The finding
+in one line: Apex measures everything and changes almost nothing —
+the only closed learning loops are the four in the hunt (attention
+index, table width, shadow challenge, bucket membership); every loop
+downstream of a fault is open (872 lessons / 1 resolved; 298 work
+orders / 0 closed; 0 of 21 runbooks vindicated); no forecast is
+consumed by any decision; the prediction ledger has zero persisted
+rows; no adaptive proposal has ever left the scenario harness. Stage
+1's seven exit measures: 0 of 7 met (addendum 287's session, earlier
+today). The full inventories are chat evidence; their load-bearing
+figures are restated here where they ground an item.
+
+THREE DISCOVERIES THIS SESSION, each R-002's shape (a ruling or a
+measurement dropped between the record and the runner):
+- scripts/t2_live_run.py carries COST_DIAL_BPS = {equity, crypto} —
+  a second cost source beside the registry, which already holds the
+  RATIFIED fx schedules (addenda 266/267). Result: 5 of 8 paper
+  strategies REFUSED at T2 ("no cost dial for class 'fx'" x4, class
+  'unknown' x1 for ISUS).
+- The T-R3 thirty-fill floor is applied PER STRATEGY by the runner
+  (_paper_fills_bps(sid)), while T-R12 — in the testing spec and in
+  promotion_judge's own docstring — pools observations per family +
+  venue before the gate is called. At the measured 3.0-5.1 trades/yr
+  of the three strategies holding at T1 (strategy_metrics.json:
+  S-BG-0238 186 trades / 9180 bars; 0239 109; 8878 93 / 7708), the
+  floor per strategy is 6-10 YEARS; pooled across a family-venue of
+  ~20 daily strategies it is months.
+- The health checker's derivation scope (H35a) cannot read the three
+  LOOP specs: they name behaviour by node/station/ruling id, never by
+  .py path, so they "map to no package" and are filed nightly as 34
+  notices and never checked. For the loops the estate checks that
+  what was built works, not that what was specified is present.
+
+RULINGS AWAITED (Hussain; a blank bracket is HALT for the items that
+depend on it — only items 2 and, in part, 3 do):
+[ ] R-A: the hunt directive. Proposed default: crypto intervals back
+    to 1d only in config/hunt_config.yaml, everything else unchanged,
+    toll multiple stays 1.0. Basis: all 12 passes ever are daily
+    equity/fx; 65,358 of 67,317 toll refusals are crypto at 1.0x
+    160bps. Alternative worth pricing: a cheaper crypto venue tier
+    (a cost-registry act).
+[ ] R-B: the T2 cost dial may be RESOLVED FROM THE COST REGISTRY
+    (schedule round trip for the instrument's class/venue as of the
+    cycle day) in place of the hard-coded table. Not a new figure —
+    the figures are the ratified schedules.
+Opened now, resolved later, both block Stage 2 on its first day and
+nothing here: [ ] the three empty exposure rungs (Micro/Controlled/
+Scaled, §21); [ ] R-CL-18 paper/live exchange rates (until ruled the
+forward-feedback ledger refuses every update).
+
+THE BUILD ORDER (each item: its own R-record in the charter, its own
+MC V-gate seed 20260916, full suite after each file, its own ledger
+addendum; one item at a time):
+1. POOL THE PAPER FLOOR per family + venue, as T-R12 already rules —
+   t2_live_run assembles fills across the registry's strategies of
+   one family on one venue before calling shortfall_ci_gate; per-
+   strategy n still reported beside the pooled n. No ruling needed.
+   1-2 days. GETS US: the thirty-fill wait moves from years per
+   strategy to months per family.
+2. RESOLVE THE T2 DIAL FROM THE REGISTRY (needs R-B). Kills
+   COST_DIAL_BPS; ISUS resolves via the registry's ISUS/ibkr schedule
+   rather than class 'unknown'. Half a day. GETS US: five refused
+   paper strategies back in the count the same day.
+3. REAL SHADOW PROPOSALS FROM THE CREATION LOOP — the loop calls
+   adaptive_proposal.propose() from its own measurements (first: the
+   creation-funnel starvation the watcher already names), each with
+   a basis and a horizon, registered in prediction_ledger for §25
+   scoring, refused at A1 by the module as built; Hussain applies or
+   refuses by hand; the ledger scores the outcome. ~1 week. GETS US:
+   the first scored adaptation-proposal record (Stage-1 exit measure
+   7, §41 v1.4/D7), the learning reroute from the morning's question,
+   and the calibration ledger's first rows.
+4. CLOSE THE FAULT-TO-FIX LOOP — wire remediation_controller's
+   closure chain (H38a) into the nightly; close the three CORRECT-
+   lens orders cut by addendum 287 under the full REQUIRED_
+   VERIFICATION set; every closure writes runbook vindication and
+   the shadow ledger (H38b). 1-2 weeks. GETS US: the first rungs of
+   the checker's own authority ladder — the route by which it earns
+   D/R-only self-fixing, never C or I.
+5. A PREDICTION PER CELL — the creation loop registers an expected
+   outcome (expected G1 state, expected KC4 band) before each cell
+   runs, resolved at judgement; §25's admissibility rule for testing
+   evidence, which the last campaign failed. Days. GETS US: an
+   admissible creation campaign and ~60k calibration rows a month.
+6. LOSS AVOIDANCE — tools/capability_inventory.py scans health/,
+   testing/, prospecting/, scenarios/, reporting/ (it cannot see the
+   Kelly sizer, the CUSUM, the watcher or the shadow ledger today);
+   daemon_manager's _SHARED_WATCH widened to adaptive_apex/health/*
+   (the loops ran four commits behind today). An hour. GETS US: no
+   more rebuilding what exists; loops on the code that is committed.
+7. DERIVE REQUIREMENTS FROM THE LOOP SPECS (added on Hussain's
+   instruction, this session) — extend spec_scope's derivation to
+   the creation/testing/prospecting specs by node, station and
+   ruling id rather than by .py path; grade each as PRESENT (cited
+   in code, via the ruling register's id->code map), WIRED (pinned by
+   a test / reached by a standing loop) or MEASURED (a store shows it
+   ran); file the gaps as findings with the spec anchor as locator.
+   3-5 days. GETS US: the "what are we missing" list per loop, run
+   nightly; it would have filed the pooled-floor gap and the T2 dial
+   gap weeks ago. This is the build that finds the undiscovered gaps
+   systematically instead of one at a time.
+
+SEQUENCING. 1 first (no ruling). 2 the moment R-B lands. 3, 5, 6 in
+parallel behind 1. 7 next, because it feeds everything after it. 4
+last of the seven, because it needs 7's findings to be worth closing
+in bulk. NOT in this order, deliberately: the 97 unscored gate
+scenarios, the three authorised probes (operator config), and the
+regime/edge-map work — real, sized elsewhere, and compounding nothing
+while the funnel is empty.
+
+ETA STATED WITH ITS BASIS. The seven builds are ~3-4 weeks of
+engineering and START the clocks; they do not exit Stage 1. With R-A
+ruled and ~20 daily strategies per family-venue in paper within a
+month (derived: 12 passes in the last productive fortnight), the
+pooled floor is met in ~4-5 months (derived: 3-5 trades/yr/strategy).
+Earliest credible Stage-1 exit ~6 months from R-A if the gate
+coverage, the probes and the §42 user-baseline run concurrently;
+9-12 months more likely; years without item 1; not started without
+R-A. If daily edge does not survive paper, the on-time Stage-1 result
+is a documented kill (the plan's own "where this plan is weakest").
+
+STATUS: build order RECORDED, provisional on R-A and R-B for items 2
+and 3's first proposal; item 1 may start on Hussain's word.
