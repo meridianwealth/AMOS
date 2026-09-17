@@ -313,7 +313,9 @@ class ExecutionProbe:
         try:
             response = self.adapter.submit_order({
                 "symbol": self.symbol, "side": side,
-                "quantity": pre.quantity, "order_type": "MKT"})
+                "quantity": pre.quantity, "order_type": "MKT",
+                # the probe MEASURES the fill, so it waits for it (bounded)
+                "await_fill": True, "fill_wait_s": 20.0})
         except Exception as exc:
             result.notes.append(f"{side} submit raised: {type(exc).__name__}")
             return None

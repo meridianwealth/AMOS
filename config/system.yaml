@@ -249,4 +249,5 @@ ibkr:
   timeout_s: 10
   verify_tls: false
   account_id: null
-  symbol_to_conid: {}
+  symbol_to_conid:
+    SGLN: "86656185"

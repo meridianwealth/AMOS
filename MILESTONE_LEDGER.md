@@ -31184,3 +31184,40 @@ STATUS: ruled and built; ORDER NOT YET PLACED — awaits the operator's
 login, the read of account id + SGLN conid into config, a dry run
 shown to Hussain, and his "go" before --confirm. The measurement will
 be appended to this entry and to STRATEGY_HISTORY as its own section.
+
+
+*Dated completion note, 2026-09-17, same day (append under addendum
+291):* THE ORDER WAS PLACED AND MEASURED. Hussain: "logged in" — dry run
+PASSED (18 shares, £1,139.76) — "go" — result PROBE_OK: BUY 18 @
+6329.59 GBX (15:06:49 UTC, commission £3.00, net £1,139.33), SELL 18 @
+6328.52 (15:06:51, £3.00, £1,139.13), both on TRWBUKETF via SMART,
+position read back FLAT. Realised round trip £6.19 = 54.3 bps at this
+notional: £6.00 commission (52.6 bps; the UK tariff's £3 minimum per
+order, twice) + 1.07 GBX crossing cost (1.69 bps, n=1, SGLN's own).
+Quotes were DELAYED (field 6509 "D"; no LSE subscription), so the
+monitor's effective-vs-quoted figure is recorded as unusable. The
+flat fee is now MEASURED and generalises to every London order; the
+crossing cost generalises to nothing; ISUS keeps its interim schedule;
+NO bps schedule is registered from a flat fee (the one-notional
+limitation CLAUDE.md's cost section already names). Full record:
+STRATEGY_HISTORY.md §45. Three live-path defects found and fixed before
+the order (bid/ask nesting; conid-by-symbol; fill polling), pinned by
+tests/test_live_ibkr_adapter_probe_contract.py. The account id is
+written to config by scripts/ibkr_probe_prepare.py per session and is
+NOT committed.
+
+*R-B RULED, same note (Hussain: "ruling", on the formulation "letting
+the paper judge look up each strategy's cost in the one cost book you
+have already signed instead of its own two-row list that is missing
+forex and ISUS, so the five refused strategies can be judged"):* the
+T2 runner resolves each strategy's cost dial from the cost registry —
+the instrument's schedule as of the cycle day, round trip — and the
+hard-coded COST_DIAL_BPS table is deleted. No new figure is introduced;
+the figures are the ratified schedules (addenda 266/267; ISUS interim
+2026-07-31). Build-order item 2 is UNBLOCKED.
+
+STILL OPEN AFTER THIS NOTE: the pilot size (£25 in t2_envelope_v1 vs a
+£3 flat fee that today's fill shows is 26 bps/side at £1,140 and would
+be ~1,200 bps/side at £25) — a ruling, for which §45 is the evidence;
+and the ISUS probe question, which today's ruling on SGLN made moot for
+now.

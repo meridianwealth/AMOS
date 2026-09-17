@@ -3155,3 +3155,80 @@ start discriminating the moment anything here is fitted, which is exactly when
 it matters.
 
 Suite 2,996 collected, 2,990 passed, 6 skipped.
+
+
+## §45 — The second real fill: SGLN at IBKR, £1,140, one round trip, the London flat fee measured at a size where the spread shows under it
+
+**Ruled by Hussain, 2026-09-17** (ledger addendum 291): "let's just do one
+fill and measure the costs" — "ruling sgln.L" — "go". One instrumented
+round trip, market orders, buy then immediate sell, under the dated probe
+authority `PROBE_RULINGS["2026-09-17"]` (£1,200 bound, one authorised,
+SGLN only, London session). Class physical_metal, signed 2026-09-01.
+
+### What IBKR's own trade record says
+
+| leg | time (UTC) | size | price (GBX) | commission | net (GBP) | venue |
+|---|---|---|---|---|---|---|
+| BUY | 2026-09-17 15:06:49 | 18 | 6329.59 | £3.00 | 1,139.33 | TRWBUKETF (Turquoise UK ETF book, SMART-routed; listing LSEETF) |
+| SELL | 2026-09-17 15:06:51 | 18 | 6328.52 | £3.00 | 1,139.13 | same |
+
+Execution ids 00015269.6aaba9b2.01.01 / 00015269.6aaba9b3.01.01. Two
+seconds between fills. Position after: 0 (read back from
+/portfolio/…/positions, not assumed).
+
+### The measurement, decomposed
+
+| component | figure | basis |
+|---|---|---|
+| commission, round trip | **£6.00 = 52.6 bps** of £1,139.33 (26.3 bps/side) | IBKR trade record; the UK fixed tariff's £3 minimum per order, paid twice |
+| price paid to cross, round trip | **1.07 GBX = 1.69 bps** (£0.19 on 18 shares) | buy 6329.59 vs sell 6328.52, two seconds apart — the realised bid-ask gap, ~0.85 bps/side |
+| total realised round trip | **£6.19 = 54.3 bps** at this notional | sum |
+| the same £6 at £6,000 notional | 10.0 bps + 1.7 = **~11.7 bps** round trip | arithmetic on the flat fee |
+| quoted spread at decision | 3.16 bps | IBKR snapshot, field 6509 = "D": **DELAYED** — the account has no LSE subscription |
+| "effective vs quoted" per `execution_quality` | +12.46 bps worse than quoted | **NOT a finding**: the reference mid is 15 minutes stale; the monitor's comparison is unusable here and is recorded only so nobody reads it later as a measurement |
+
+**What generalises and what does not.** The £3/side is IBKR's UK
+tariff and applies to every London order whatever the instrument; that
+half of the cost is now MEASURED, not published-tier. The 1.69 bps
+crossing cost is SGLN's own, one observation (n=1), and generalises to
+nothing — ISUS keeps its interim 25 bps/side schedule until ISUS is
+traded. Both fills went to Turquoise, not the LSE main book; the
+crossing cost is that book's.
+
+### What this changes, and what it deliberately does not
+
+- The estate's cost objection was right in both directions: at £77 the
+  flat fee was 391 bps/side (§32); at £1,140 it is 26 bps/side; at
+  £6,000 it would be 5 bps/side — the figure Decision 2 registered. The
+  fee is a FLAT AMOUNT and the registry expresses per-side bps, so no
+  bps schedule for SGLN is registered from this fill: it would be
+  correct at exactly one notional, the limitation CLAUDE.md's cost
+  section already names for ISUS. The flat-fee-aware dial (paper-stage
+  fix 3, this session) is the build that lets the registry say "£3 per
+  order", and it carries this row as its first measured input.
+- n=1: no precision claim (T-R3 needs 30); the number is the first
+  observation, recorded as such.
+- Delayed quotes: the £1/month LSE L1 subscription (research 2026-09-17)
+  would make the effective-spread comparison meaningful; without it the
+  probe measures realised cost only, which is what was asked.
+
+### Three defects the live run found on the way, all fixed before the order
+
+1. The live IBKR adapter buried bid/ask under `raw_event.quote`; the
+   probe reads them at the top level. Refused with NO_TWO_SIDED_QUOTE
+   against a live two-sided book. Fixed: bid/ask/quote_mode at top level.
+2. The adapter's `submit_order` demanded a `conid`; the probe submits by
+   symbol. A probe leg would have raised before reaching IBKR — safe and
+   useless. Fixed: symbol resolves through `symbol_to_conid`.
+3. `submit_order` returned only an id and a status word; the probe needs
+   `filled` and `avg_fill_price`. A FILLED buy would have read as "did
+   not fill" and the probe would have stopped with a real position open
+   and no sell. Fixed: opt-in bounded fill polling on the order's own
+   status endpoint (the probe asks for it; every other caller keeps the
+   immediate acknowledgement). The full suite pins all three.
+4. (found, not a defect) The session calendar's `ibkr` venue is New York
+   hours; a London instrument now asks the new `lse` calendar.
+
+Source of every figure above: IBKR /iserver/account/trades and
+/portfolio positions read at 15:07 UTC; the probe's own run output in
+the ledger; snapshot field 6509.

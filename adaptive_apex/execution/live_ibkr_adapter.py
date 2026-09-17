@@ -80,11 +80,21 @@ class LiveIBKRAdapter(LiveAdapterBase):
         quote = event.get("quote", {})
         last = quote.get("last")
 
+        # 2026-09-17 (addendum 291): bid/ask at the TOP LEVEL, which is the
+        # contract execution_probe._quote reads — before this they lived only
+        # under raw_event.quote and the SGLN dry run refused with
+        # NO_TWO_SIDED_QUOTE against a live two-sided book. quote_mode is
+        # IBKR field 6509 ("R" real-time, "D" delayed...), so a record can
+        # say what its reference quote was.
+        raw = event.get("raw_snapshot") or {}
         return {
             "ts": event["ts"],
             "symbol": symbol,
             "venue": "ibkr",
             "liquidity_role": "taker",
+            "bid": quote.get("bid"),
+            "ask": quote.get("ask"),
+            "quote_mode": raw.get("6509"),
             "close": last,
             "close_4h": last,
             "spread_bps": float(event.get("spread_bps", 0.0) or 0.0),
@@ -106,9 +116,15 @@ class LiveIBKRAdapter(LiveAdapterBase):
         if not account_id:
             raise ValueError("IBKR account_id is required for order submission")
 
-        conid = order_request.get("conid")
+        # 2026-09-17 (addendum 291): the probe submits by SYMBOL, as every
+        # caller of this adapter does; resolve it through the same map the
+        # quote path uses. Before this, a probe leg raised here and never
+        # reached IBKR (safe, and useless).
+        conid = order_request.get("conid") or self.symbol_to_conid.get(
+            str(order_request.get("symbol", "")))
         if not conid:
-            raise ValueError("IBKR order_request requires conid")
+            raise ValueError("IBKR order_request requires conid (or a symbol "
+                             "present in symbol_to_conid)")
 
         payload = {
             "orders": [
@@ -125,13 +141,78 @@ class LiveIBKRAdapter(LiveAdapterBase):
         resp = self.market.place_order(account_id=account_id, order=payload)
         resp = self._resolve_order_confirmations(resp)
         first = resp[0] if isinstance(resp, list) and resp else {}
-
-        return {
-            "order_id": str(first.get("order_id") or first.get("id") or "UNKNOWN"),
+        order_id = str(first.get("order_id") or first.get("id") or "UNKNOWN")
+        out = {
+            "order_id": order_id,
             "status": str(first.get("order_status") or first.get("status") or "SUBMITTED"),
             "submitted_ts": str(order_request.get("submitted_ts", "")),
+            "filled": False,
+            "avg_fill_price": None,
+            "fill_ts": "",
             "raw": resp,
         }
+        # 2026-09-17 (addendum 291): the probe's contract is `filled` +
+        # `avg_fill_price`. Before this, submit returned only an id and a
+        # status word, so a FILLED buy read as "did not fill" and the probe
+        # would have stopped with a real position open and no sell. Poll the
+        # order's own status for a bounded time; a MKT order in a live book
+        # fills in seconds, and an unfilled one is reported as such - never
+        # assumed either way.
+        # Opt-in: only a caller that asked (the probe) waits; every other
+        # caller keeps the immediate acknowledgement it was built against.
+        if order_id != "UNKNOWN" and order_request.get("await_fill"):
+            out.update(self._await_fill(order_id, wait_s=float(
+                order_request.get("fill_wait_s", 20.0))))
+        return out
+
+    def _await_fill(self, order_id: str, wait_s: float = 20.0) -> dict:
+        """Poll GET /iserver/account/order/status/{id}, falling back to the
+        account's order list, until the order reports Filled or the wait
+        elapses. Prices come back as strings in the listing's quote unit
+        (GBX for LSE), which is what the probe expects."""
+        import time as _time
+        deadline = _time.time() + wait_s
+        last: dict = {}
+        while True:
+            row = self._order_status_row(order_id)
+            if row:
+                last = row
+                status = str(row.get("order_status") or row.get("status") or "")
+                px = (row.get("average_price") or row.get("avgPrice")
+                      or row.get("avg_price"))
+                try:
+                    px = float(str(px).replace(",", "")) if px not in (None, "") else None
+                except ValueError:
+                    px = None
+                if status.lower() == "filled" and px:
+                    return {"filled": True, "avg_fill_price": px, "status": status,
+                            "fill_ts": str(row.get("last_execution_time_r")
+                                           or row.get("lastExecutionTime_r")
+                                           or row.get("lastExecutionTime") or "")}
+                if status.lower() in ("cancelled", "inactive", "rejected"):
+                    return {"filled": False, "avg_fill_price": None, "status": status}
+            if _time.time() >= deadline:
+                return {"filled": False, "avg_fill_price": None,
+                        "status": str(last.get("order_status") or last.get("status")
+                                      or "UNFILLED_AFTER_WAIT")}
+            _time.sleep(1.0)
+
+    def _order_status_row(self, order_id: str) -> dict:
+        sess = self.state.s
+        try:
+            r = sess.get(self.state._url(f"/v1/api/iserver/account/order/status/{order_id}"),
+                         timeout=self.state.cfg.timeout_s)
+            if r.status_code == 200:
+                j = r.json()
+                if isinstance(j, dict) and j:
+                    return j
+        except Exception:
+            pass
+        for o in self.list_open_orders():
+            oid = str(o.get("orderId") or o.get("order_id") or o.get("id") or "")
+            if oid == str(order_id):
+                return o
+        return {}
 
     def _resolve_order_confirmations(self, resp, max_replies: int = 5):
         """IBKR's place-order response can come back as one or more
