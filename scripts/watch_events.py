@@ -39,6 +39,27 @@ def _say(msg: str) -> None:
     print(msg, flush=True)
 
 
+def _persist(state_path, key, value) -> None:
+    """Write the watermark down.
+
+    Called at arm time AND every time the watermark advances in the live
+    loop. Writing only at arm time was a real defect, found in use on
+    2026-09-18: the loop reported a targeting-table change, advanced its
+    in-memory digest, left the FILE holding the startup value, and the
+    next arm re-reported the same change as if it had happened while
+    unwatched. A watermark that is not written when it moves is not a
+    watermark.
+    """
+    if not state_path:
+        return
+    sp = pathlib.Path(state_path)
+    try:
+        sp.parent.mkdir(parents=True, exist_ok=True)
+        sp.write_text(json.dumps({key: value}), encoding="utf-8")
+    except OSError:
+        pass
+
+
 def _baseline(state_path, key, value, first_msg, moved_msg):
     """Print the baseline only when it is NEWS.
 
@@ -59,11 +80,7 @@ def _baseline(state_path, key, value, first_msg, moved_msg):
         _say(first_msg)
     elif prior != value:
         _say(moved_msg.format(prior=prior))
-    try:
-        sp.parent.mkdir(parents=True, exist_ok=True)
-        sp.write_text(json.dumps({key: value}), encoding="utf-8")
-    except OSError:
-        pass
+    _persist(state_path, key, value)
 
 
 def _rows(path: pathlib.Path) -> list:
@@ -88,15 +105,22 @@ def watch_red(interval: float, state: str = "") -> None:
               "RED COUNT MOVED WHILE UNWATCHED: {prior} -> " + str(seen)
               + " RED/ERROR receipt(s)")
     while True:
-        rows = _rows(LEDGER)
-        bad = [r for r in rows if r.get("outcome") in ("RED", "ERROR")]
-        if len(bad) > seen:
-            for r in bad[seen:]:
-                _say(f"RED {r.get('run_on')} {r.get('checker')} "
-                     f"[{r.get('component_label')}] {r.get('question_id')}: "
-                     f"{str(r.get('detail'))[:200]}")
-            seen = len(bad)
+        seen = _red_tick(seen, state)
         time.sleep(interval)
+
+
+def _red_tick(seen: int, state: str) -> int:
+    """One poll. Emits any new RED/ERROR receipts and returns the new
+    watermark, having written it down if it moved."""
+    bad = [r for r in _rows(LEDGER) if r.get("outcome") in ("RED", "ERROR")]
+    if len(bad) > seen:
+        for r in bad[seen:]:
+            _say(f"RED {r.get('run_on')} {r.get('checker')} "
+                 f"[{r.get('component_label')}] {r.get('question_id')}: "
+                 f"{str(r.get('detail'))[:200]}")
+        seen = len(bad)
+        _persist(state, "red", seen)
+    return seen
 
 
 def _table_state():
@@ -122,17 +146,25 @@ def watch_targeting(interval: float, state: str = "") -> None:
               + str(digest) + f", now {len(names)} rows, generated_on "
               f"{(d or {}).get('generated_on')}")
     while True:
-        new_digest, new_names, nd = _table_state()
-        if new_digest and new_digest != digest:
-            added = sorted(new_names - names)
-            dropped = sorted(names - new_names)
-            _say(f"TARGETING TABLE CHANGED {digest} -> {new_digest}: "
-                 f"{len(new_names)} rows "
-                 f"(generated_on {(nd or {}).get('generated_on')}); "
-                 f"+{len(added)} {added[:6]}{'...' if len(added) > 6 else ''} "
-                 f"-{len(dropped)} {dropped[:6]}{'...' if len(dropped) > 6 else ''}")
-            digest, names = new_digest, new_names
+        digest, names = _targeting_tick(digest, names, state)
         time.sleep(interval)
+
+
+def _targeting_tick(digest, names, state):
+    """One poll. Emits a rewrite of the targeting table and returns the
+    new (digest, names), having written the digest down if it moved."""
+    new_digest, new_names, nd = _table_state()
+    if new_digest and new_digest != digest:
+        added = sorted(new_names - names)
+        dropped = sorted(names - new_names)
+        _say(f"TARGETING TABLE CHANGED {digest} -> {new_digest}: "
+             f"{len(new_names)} rows "
+             f"(generated_on {(nd or {}).get('generated_on')}); "
+             f"+{len(added)} {added[:6]}{'...' if len(added) > 6 else ''} "
+             f"-{len(dropped)} {dropped[:6]}{'...' if len(dropped) > 6 else ''}")
+        digest, names = new_digest, new_names
+        _persist(state, "targeting", digest)
+    return digest, names
 
 
 def watch_pass(interval: float, state: str = "") -> None:
@@ -142,16 +174,24 @@ def watch_pass(interval: float, state: str = "") -> None:
               "*** FINAL PASSES ARRIVED WHILE UNWATCHED: {prior} -> "
               + str(seen) + " on record ***")
     while True:
-        rows = _rows(PASSES)
-        if len(rows) > seen:
-            for r in rows[seen:]:
-                _say(f"*** FINAL PASS {r.get('strategy_id')} — "
-                     f"{r.get('family')} on {r.get('instrument')} "
-                     f"@{r.get('interval')} (run_on {r.get('run_on')}); "
-                     f"kc1 {r.get('kc1_ratio')}, kc4 p {r.get('kc4_spa_p')}, "
-                     f"g2 {r.get('g2_creation_score')} ***")
-            seen = len(rows)
+        seen = _pass_tick(seen, state)
         time.sleep(interval)
+
+
+def _pass_tick(seen: int, state: str) -> int:
+    """One poll. Emits any new final passes and returns the new
+    watermark, having written it down if it moved."""
+    rows = _rows(PASSES)
+    if len(rows) > seen:
+        for r in rows[seen:]:
+            _say(f"*** FINAL PASS {r.get('strategy_id')} — "
+                 f"{r.get('family')} on {r.get('instrument')} "
+                 f"@{r.get('interval')} (run_on {r.get('run_on')}); "
+                 f"kc1 {r.get('kc1_ratio')}, kc4 p {r.get('kc4_spa_p')}, "
+                 f"g2 {r.get('g2_creation_score')} ***")
+        seen = len(rows)
+        _persist(state, "pass", seen)
+    return seen
 
 
 def main() -> int:
