@@ -31319,3 +31319,148 @@ and earn budget on evidence — and is NOT done as a side effect of the
 data purchase.
 
 The build order now runs 1-10. Pending Hussain's cue to start.
+
+
+## Addendum 293 — THE "30 TRADE GATE" RESEARCHED: it is three unrelated rules, the one that blocks paper cannot be lowered, the one that can was already ruled poolable — and evaluating it hourly has quietly voided its error rate (2026-09-17)
+
+THE QUESTION (Hussain, in session): "how can we reduce the 30 trade gate
+as we are initially building our inventory to get momentum without
+taking undue unwarranted risk but simultaneously building conviction and
+probability. do proper research and come back with a outcome."
+
+TWO READ-ONLY SWEEPS RAN: one mapping every sample-size rule in the
+estate with measured binding rates; one on the statistics of needing
+fewer observations honestly (Boos & Hughes-Oliver 2000; Cochran 1977;
+Bailey & Lopez de Prado 2012/2014; Wald 1945; Wald-Wolfowitz 1948; Lai
+2001; Pocock 1977; O'Brien-Fleming 1979; Lan-DeMets 1983; Armitage et
+al. 1969; Ramdas-Grunwald-Vovk-Shafer 2023; Grunwald et al. 2024;
+Howard et al. 2021; Waudby-Smith & Ramdas 2024; Johari et al. 2022;
+James-Stein 1961; Gelman 2006; Jones & Shanken 2005; Carver
+pysystemtrade; Harvey 2017; Baks-Metrick-Wachter 2001; Harvey & Liu
+2015; Evans 2010; MacLean-Thorp-Ziemba 2011; Baker & McHale 2013). Full
+literature brief persisted to the session's tool-results.
+
+THE FINDING, IN THREE PARTS.
+
+1. THERE ARE THREE UNRELATED "30"s, and the estate's own docs conflate
+   them nowhere but a reader will:
+   (a) MIN_TRADES = 30, loop_background.py:95 — pilot sizing, "chosen a
+       priori: the 30-trade CLT rule of thumb (grade B/C, addendum 99)".
+   (b) The G1 door NAMED sample_sufficiency — NOT 30. It is MinTRL,
+       T = 1 + V*(z_0.95/(SR - c))^2, grade A, derived per candidate.
+   (c) T-R3's n>=30 FILLS at the live gate (promotion_judge.py:115).
+
+2. WHICH ONE BLOCKS PAPER: (b), overwhelmingly. sample_sufficiency
+   FAILS 2,641 of 2,768 judged (95.4%) and is the FIRST failing door in
+   95.4%; in the cost counterfactual (rt33_full, cost forced to 33bps)
+   it fails 430 of 432 and is first in 100% — removing the cost problem
+   does not move the funnel. Recorded MinTRL demands run 1,617 to 92,073
+   observations against holdouts of 727-2,045; not one recorded pair
+   clears, and the single pass in estate history (addendum 129) came
+   from EXTENDING the history. 22% of those failures are MinTRL = inf,
+   i.e. a non-positive holdout Sharpe wearing a sample-size label.
+   IT CANNOT BE LOWERED: its confidence is pinned by R-CL-16 to match
+   PSR, and its target c is ALREADY 0.0 (loop_background.py:450), the
+   loosest meaningful value; MinTRL falls as (SR - c)^-2, so the only
+   honest levers are a stronger candidate or a longer holdout — the two
+   routes addendum 127 already named.
+
+3. (a) SHOULD NOT BE LOWERED, and the literature strengthens the
+   estate's own addenda 99/104 (which ruled it should move UP toward
+   MinTRL). Measured: lowering 30->20 recovers ~2,413 pilot kills and
+   ~605 window refusals, each then facing an 89.8% toll gate and the
+   95.4% door — expected yield WELL UNDER ONE additional pass. And 30
+   is not conservative here but OPTIMISTIC: the governing quantity is
+   skewness squared (Cochran: n > 25*beta1; Boos & Hughes-Oliver:
+   n >= 26.01*beta1), so at the negative skew typical of trading
+   returns the honest equivalent is ~100. The "30 trades" rule has no
+   basis in the trading literature; its one appearance in Bailey &
+   Lopez de Prado is as a PRECONDITION ON MOMENT ESTIMATION, never a
+   promotion bar.
+
+THE NEW FINDING — A PEEKING DEFECT, LATENT TODAY, FATAL ON THE DAY
+ITEM 1 LANDS. T-R3's shortfall_ci_gate is a FIXED-n 95% confidence
+interval. scripts/loop_tester.py fires t2_live_run EVERY HOURLY CYCLE
+(362 cycles recorded in data/tester/loop_progress.jsonl), so the gate
+is evaluated continuously. Armitage, McPherson & Rowe (1969): with
+equally spaced looks a nominal alpha of 0.05 inflates to 0.142 at five
+looks and 0.530 at a thousand. It does not bite TODAY only because n is
+stuck at 1 and the gate never passes. The moment T-R12 pooling lands
+and n reaches 30, the gate's error rate is worthless. The literature is
+explicit that this is a framework problem, not a discipline problem:
+"Confidence sequences remain valid under continuous monitoring (or
+peeking) and optional stopping, but confidence sets require the sample
+size or the stopping time to be fixed in advance of seeing any data"
+(Ramdas et al. 2023, SAVI, section 2.8). Stated price of the fix, from
+the same source: anytime-valid intervals "tend to get between 1.5 and 2
+times as wide"; stated gain: "expected minimal stopping times under the
+alternative are about the same or even smaller than the fixed n needed
+to get the same power with a Neyman-Pearson test."
+
+BUILD-ORDER CHANGES (addendum 288 amended by this entry, append not
+edit):
+
+ITEM 1 RESCOPED — "POOL THE PAPER FLOOR" becomes "POOL THE PAPER FLOOR
+AND MAKE ITS RULER ANYTIME-VALID". Two halves, one act, because
+shipping the first without the second is what creates the peeking
+defect above:
+  (a) t2_live_run assembles fills per FAMILY x VENUE before calling
+      shortfall_ci_gate, as T-R12 already rules (its basis — "cost per
+      trade is a venue/family property, not a strategy property" — is
+      exactly the exchangeability test the pooling literature demands:
+      pool the quantity that is genuinely common, never the one that is
+      unit-specific). Per-strategy n stays reported beside the pooled n.
+  (b) shortfall_ci_gate's fixed-n interval is replaced by a CONFIDENCE
+      SEQUENCE on mean shortfall (Howard et al. 2021 / Waudby-Smith &
+      Ramdas 2024), valid at every look under any stopping rule. The
+      n>=30 floor then stops being a count at all: the gate passes when
+      the sequence is tighter than 25% of the dial, which may arrive
+      before 30 pooled fills on clean data and is NEVER invalid. The
+      1.5-2x width penalty is stated on every verdict.
+  V-gate: an MC arm asserting (i) the sequence's coverage holds under
+  hourly evaluation where the fixed-n interval's does not — reproduce
+  the 0.05 -> 0.142 inflation on the OLD gate as the planted control;
+  (ii) pooled n across a family-venue reaches the tightness bound in
+  months at the measured 3.0-5.1 trades/yr where per-strategy takes
+  years. ~3 days (was 1-2 before the peeking problem surfaced).
+  NO RULING NEEDED for (a); (b) changes HOW a ruled criterion is
+  computed, not the criterion — the 25%-of-dial line and the 95%
+  confidence are untouched — but it is flagged for Hussain's sign-off
+  because T-R3's text names an n>=30 floor and the sequence form makes
+  that floor a consequence rather than a constant.
+
+NEW ITEM 11 — SIZE BY EVIDENCE, NOT BY COUNT. The estate already holds
+quarter-Kelly and the Grossman-Zhou drawdown multiplier
+(testing/dynamic_envelope.py) and the floor/ceiling/recommendation
+engine (testing/budget_estimator.py). Missing: the shrinkage of the bet
+by the ESTIMATOR'S UNCERTAINTY (Baker & McHale 2013: "to improve
+out-of-sample performance the size of the bet should be shrunk in the
+presence of this parameter uncertainty"), so capital scales
+CONTINUOUSLY with accumulated evidence instead of stepping at a
+threshold. This is the honest form of "build momentum without undue
+risk". Hard bound stated on every output: 2x Kelly gives growth equal
+to the risk-free rate (MacLean-Thorp-Ziemba). ~2-3 days, AFTER item 1,
+because it needs real paper shortfall to shrink against.
+
+WHAT THE RESEARCH FORBIDS, recorded so it is not proposed later:
+lowering a threshold to raise the pass count (Harvey 2017: the base
+rate governs the false-discovery rate, not the threshold — "even t > 3
+will produce a large number of false positives" for a rare effect);
+counting search/in-sample trials toward any minimum (Bailey et al.
+2014: N=10 configurations yields an expected IS Sharpe of 1.57 from
+zero skill); counting correlated trades as independent (the estate
+already deflates via N_hat = rho + (1-rho)M); and promoting the winners
+of a private evaluation stage without counting the losers — Evans 2010
+measures incubation bias at +3.5% risk-adjusted, REVERSING entirely
+after promotion and "not removed by a fund size filter", only by a
+creation-date filter. The estate's conviction register and kc4_pool
+already count from registration; this is the rule that keeps them so.
+
+THE BOUND NOTHING ESCAPES, recorded against future optimism: same
+means, 20% vs 10% vol, 157 YEARS to separate at 95% confidence; a 1.0%
+edge vs a 1.1% edge, TWO MILLION trials for an 84% chance of dominance
+(MacLean-Thorp-Ziemba, citing Thorp 2006). A drawdown stop-out changes
+WHEN we learn we were wrong; it does not make the comparison
+identifiable sooner.
+
+The build order now runs 1-11. Pending Hussain's cue to start.
