@@ -30972,3 +30972,88 @@ authority before the loop treats it as THE screen. The ALL-IN-ONE
 purchase (£99.99/month personal tier) is Hussain's act; the licence
 question (personal-use tiers vs a business user) stands open from the
 data-purchase research and is NOT resolved here.
+
+
+## Addendum 289 — R-A RULED: the hunt budget follows measured yield through the ruled allocator, no arm is ever closed, and the daily universe is widened — because width, not the split, is what moves Stage 1 (2026-09-17)
+
+THE RULING (Hussain, in session: "okay ruled.", on the formulation
+below, after "im a kid" was answered in plain words — the robot spends
+most of its time where it has found treasure, keeps a little for the
+empty field in case something changes, and gets a much bigger map):
+
+> R-A. The creation loop's cell budget is allocated across arms (asset
+> class x interval) by the ruled prospecting allocator: yield is passes
+> per cell, cost is cells scored, the index carries the explicit
+> exploration bonus (P-R15) over a sliding window (P-R14), the leaving
+> rule is MVT, and the ruled shadow slice of 10% is always spent
+> OUTSIDE the current focus, so no arm is ever closed and every arm is
+> re-measured. Intraday crypto is NOT banned; it earns budget back on
+> evidence. The re-ask floor stays at 21 bars. The fabric's targeting
+> table follows the same yield measure for its CLASS MIX, so daily
+> equity and forex are targeted in proportion to what passes rather
+> than by volatility rank.
+
+Hussain's own correction shaped it: the first proposal ("crypto back
+to daily only") was refused — "can we not open the possibilities
+rather than ruling that we do daily only" — and the research was
+ordered ("do a proper research on the best possible ruling for this as
+we want to exit stage 1 quickly").
+
+THE EVIDENCE (two read-only sweeps + one MC, 2026-09-17):
+- MEASURED from the loop's own ledgers (bg_progress 98,137 cells,
+  bg_failures 2,754, bg_passes 12): passes per 1,000 cells — equity
+  daily 1.884, fx daily 1.437, crypto at EVERY interval 0.000 across
+  1,509 judgements. Last 14 days' spend: 96.4% crypto intraday, crypto
+  daily 16 cells/day, fx 158, equity ZERO. kc4 pass rate is monotone in
+  bar size (15m 0%, 1h 0%, 4h 4.8%, 8h 10.6%, 1d 23-29%). The daemon
+  has NO budget logic at all: the queue's shape (five intervals for
+  crypto, one for everything else) IS the allocation. The allocator the
+  ruling names exists, tested and ruled, in prospecting/
+  focus_allocator.py + attention_index.py + budget_governor.py +
+  exploration_slice.py, and is not imported by the daemon.
+- MC V-GATE (scripts/mc_hunt_allocation.py, seed 20260916, N=300,
+  measured arm rates and per-arm CAPACITY under the 21-bar re-ask
+  floor from data/loop_state/hunt_arm_rates_measured.json): under the
+  CURRENT universe every rule — uniform, ban, floor, sliding floor,
+  Thompson, sliding Thompson — yields ~28.8 passes in 120 days and the
+  20th pass on day ~83, because the daily arms saturate at ~143
+  cells/day; the split is NOT the Stage-1 lever. WIDENED universe
+  (equity ~1,000 certified names, item 8): 181 passes / 120 days, 20th
+  pass on day ~13.5. REGIME SHIFT (a cheaper crypto venue at day 60):
+  the ban gains 0.0 passes afterwards; every floor rule gains ~76-79,
+  the sliding floor best. Gate: GREEN — the stationary winner is also
+  within 10% of the best recovery.
+- LITERATURE (Russo et al. 2018; Slivkins 2019; Lattimore-Szepesvari;
+  Garivier-Moulines 2011; Raj-Kalyani 2017; Agarwal et al. 2016;
+  Bailey-Lopez de Prado 2014; Carver 2021/2023/2025; Novy-Marx-Velikov;
+  Frazzini et al.): every production bandit keeps a positive floor —
+  not for regret but because a closed arm can never be seen to change;
+  forgetting re-opens arms without a ruling; every backtest scored is a
+  trial that deflates survivors, so scoring zero-yield arms has a
+  cost beyond compute; Carver's speed limit (costs <= 1/3 of pre-cost
+  Sharpe, applied PER instrument so fast rules stay alive on cheap
+  ones) is the same idea as the toll gate — the gate is right, the
+  allocation behind it was absent.
+
+PROVENANCE (R1): 10% shadow slice — the ruled SHADOW_SLICE already in
+force (shadow_preregistration.md, 2026-09-02); 21-bar re-ask floor —
+H32's measured ruling (19% budget waste on single-bar re-asks), kept;
+arm rates and capacities — derived from data as above; the widened
+capacity 1,000 names — item 8's certified-ETF holdings estimate,
+a priori until fetched.
+
+BUILD ORDER CHANGES (addendum 288 amended by this entry, append not
+edit): item 8 (the screen fed by records — the daily universe's WIDTH)
+moves up to run directly behind item 1, because it is the measured
+Stage-1 lever. NEW ITEM 9 — wire the ruled allocator into the creation
+loop's cell queue (arms = class x interval; shares from the index with
+the 10% shadow slice; capacity-aware water-filling as in the MC) and
+into the targeting table's class mix; V-gate = scripts/
+mc_hunt_allocation.py plus a planted-arm test that a zero-yield arm
+still receives its floor and a reopened arm earns budget back within
+two weekly re-rules. ~2 days. GETS US: compute and trial count spent
+where passes are, doors kept open, and the targeting table pointed at
+the arms that pass.
+
+STATUS: R-A IN FORCE. R-B (the T2 cost dial resolved from the
+registry) is the remaining ruling ahead of the build order.

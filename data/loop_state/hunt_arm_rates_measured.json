@@ -1,0 +1,24 @@
+{
+ "measured_on": "2026-09-17",
+ "basis": "passes per cell from all-time cells (bg_progress) and passes (bg_passes); capacity from universe x 16 families / reask floor 21 bars of the cell's own interval; budget = mean cells/day over 2026-09-04..17",
+ "budget_per_day": 4761,
+ "arms": {
+  "crypto@15m": 0.0,
+  "crypto@1h": 0.0,
+  "crypto@4h": 0.0,
+  "crypto@8h": 0.0,
+  "crypto@1d": 0.0,
+  "fx@1d": 0.0014367816091954023,
+  "equity@1d": 0.001884570082449941
+ },
+ "capacity_per_day": {
+  "crypto@15m": 100000,
+  "crypto@1h": 100000,
+  "crypto@4h": 100000,
+  "crypto@8h": 100000,
+  "crypto@1d": 423.6190476190476,
+  "fx@1d": 60.19047619047619,
+  "equity@1d": 83.04761904761905
+ },
+ "widened_equity_capacity_per_day": 761.9047619047619
+}
