@@ -34084,3 +34084,26 @@ CR-028 (stage enum), CR-029 (`vault`), CR-030 (`inputs`, receipt hash, one-date
    vault writer); Tier C unchanged.
 
 **STATUS: rulings closed, Tier A closed, B1/B2 rendered. Next: B3, B4, then Tier C.**
+
+
+## Addendum 314 — RULINGS GIVEN, one by one (Hussain, in session, 2026-09-18)
+
+Recorded here because the dated ledger entry is the record of a ruling
+(standing rule); the charter's CR files carry the same words.
+
+1. **E1 — RATIFIED, "Ratify both."** B-001's removal under ARCH-06 §46.3
+   (b)/(c) and B-002's repair (oracle unchanged, verdict FAIL→PASS stated)
+   stand. The intent stays registered BLOCKED on C1 plus a venue-bearing
+   harness. Sweep 306/0 is the ruled baseline from here.
+2. **CR-028 — SIGNED.** The tester's stage enum becomes the fixture's and the
+   schema's `st` enum; contract 1.10.0 → 1.11.0 with the two below.
+3. **CR-029 — SIGNED, with both defaults:** the 17-clause curated layer is
+   KEPT, keyed to a §NN and labelled a summary (D1's strings are written
+   against sections); a **read-only, local-only body route** for vault files
+   IS allowed — charter law 1 to be amended to admit it explicitly.
+4. **CR-030 — SIGNED.** `inputs`, `receipts.recent[].hash/prev_hash/seq`, and
+   one-date `asOf` with `meta.tester_cycle` are contract.
+
+Applying the signatures (fixture keys, worksheet rows, schema regeneration,
+the fixture's stage words, the body route) is the next build block and is
+recorded there, not here.
