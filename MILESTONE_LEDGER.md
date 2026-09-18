@@ -34688,3 +34688,23 @@ proposal waits on the ruling. The same rule was given to previous
 sessions (addendum 302's correction: "we shouldn't be limiting our
 build and wired because noone uses it now"); this note makes it a
 standing rule of the build order rather than a per-item correction.
+
+## Addendum 317 — FIVE MORE RULINGS, one by one (Hussain, in session, 2026-09-19)
+
+1. **E2 / B-005 — genuine invariant; make it say so.** P1-seq-monotonic
+   stays. An UNCHANGED seq on a consecutive run prints "no new emit since the
+   last check — not a regression" and exits GREEN with that note; a LOWER seq
+   stays RED.
+2. **E3 / B-017 — route to the owning page.** Each desk-panel item ends in a
+   navigation to the page that owns it; the resolve lives there.
+3. **E4 / B-021 — the emit's absences.** The run-room register enumerates
+   what the ledger itself admits is lost: keys not emitted this tick, sections
+   declared as honest absences, vault sections no code cites — read from L,
+   never from the page's own manifest.
+4. **C7 — "earned" = the T2 gate's viable ceiling.** Earned cap is the class
+   envelope's ceiling where the T2 budget object says VIABLE, else zero;
+   appetite is a fraction of it; today every class is NOT VIABLE or gated, so
+   every earned cap is £0 and the page says so.
+5. **C8 — read-only replay per door.** Per failing door: threshold, basis
+   (ruling id), count refused, a replay of the KC4 pool at ± one step. No
+   threshold is changeable from the page; a change is a ruling.
