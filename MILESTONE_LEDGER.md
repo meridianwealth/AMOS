@@ -32648,3 +32648,41 @@ The build order now runs 1-14. RECOMMENDED START: item 1 first (1-2
 days, cued as startable since addendum 288, and it produces the fills
 that six edges' stage-3 eligibility waits on), then 13A/B, then 14 S1-S2.
 Pending Hussain's cue.
+
+*Dated addition, 2026-09-18 (append; on Hussain's "reorder it by
+building order"):* THE BUILD ORDER, SEQUENCED. Item numbers are the order
+of ADDITION and were never the order of WORK; this is the order of work,
+each with the dependency that places it. A resuming session starts at the
+first line whose item is not yet marked done in a later entry.
+
+  1. item 1  — pool the paper floor: no ruling, cued (add. 288);
+               everything below waits on the fills it produces.
+  2. item 13 A/B — silent zero + g3 denominator: no ruling; hard
+               precondition for 14 (judge.py:169 weights by running score).
+  3. item 6  — loss avoidance: an hour; inventory and daemons see all
+               packages before the larger builds.
+  4. item 8  — screen fed by records: ruled directly behind item 1 as the
+               measured Stage-1 lever.
+  5. item 14 S1-S2 — build the 3 absent, wire all 22: no ruling; after
+               13A/B.
+  6. item 9 + 14's P4 — allocator and coverage quota into the cell
+               queue: ONE act, R-A in force; both write the same queue.
+  7. item 7  — derive requirements from the loop specs: feeds everything
+               after it, item 4 in particular.
+  8. item 5  — a prediction per cell: behind 1, parallel with 3.
+  9. item 3  — real shadow proposals: behind 1, parallel with 5; first
+               proposal needs R-B.
+ 10. item 14 S3-S5 + 1b — the nightly filling / self-learning /
+               cross-learning checker; SKIPPED files: after S2.
+ 11. item 2  — T2 dial from the registry: the moment R-B lands; slots
+               anywhere above once ruled.
+ 12. item 10 — cost-sensitivity counterfactual: after the parallel
+               runner's throughput is measured; supplies 9's elasticity.
+ 13. item 11 — size by evidence: after 1; needs real paper shortfall.
+ 14. item 12 — T2 gate proves containment: after 1's first real
+               dispersion; precondition for real money, not for paper.
+ 15. item 4  — close the fault-to-fix loop: last; needs 7's findings and
+               14's skip-filing.
+
+Rulings that gate any of this: R-B only (lines 9 and 11). Everything
+above line 11 may start on Hussain's word. Pending that word.
