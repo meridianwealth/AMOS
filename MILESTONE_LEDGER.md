@@ -31831,3 +31831,85 @@ ruled (RED files at once), not a new fault, and it is the reason the
 
 STATUS: diagnosed, not repaired. No ruling requested. The build order is
 unchanged and still stands at items 1-12, pending Hussain's cue.
+
+
+## Addendum 297 — ITEM 13: MINT THE SCORECARD ROW AT THE MOMENT OF THE PASS. The existing regenerator must NOT be wired into a loop — measured, it would discard grey on 129 rows (2026-09-18)
+
+THE INSTRUCTION (Hussain, in session): "can we add regeneration into the
+loop as well. We cant afford any latency at this stage. or just add this
+into the build order."
+
+THE LATENCY IS REAL AND IT HAS ALREADY COST SOMETHING. The creation loop
+writes a final pass to `data/loop_state/bg_passes.jsonl`. The tester's
+intake reads the SCORECARD WORKBOOK as its authority
+(`testing/intake.py:176`, "the feed is cache, never truth"). Nothing
+connects the two: `scripts/regenerate_scorecard.py` is standalone and NO
+loop calls it — verified by grep across `scripts/` and `adaptive_apex/`,
+one hit, its own usage line. On 2026-09-09 four fx strategies were halted
+at intake for exactly this reason, repeatedly, and were not verified until
+2026-09-11. S-BG-7685's entry signal turned flat ON 09-11, so the
+admission lag cost that strategy its only entry: it has sat at equity
+1.0000 with zero trades for 168 cycles since.
+
+WHY THE OBVIOUS FIX IS REFUSED, AND IT IS NOT A JUDGEMENT CALL.
+`regenerate_scorecard.py` does `sheet.delete_rows(2, sheet.max_row - 1)`
+and then writes THREE columns: id, F26 Status, F26 Status reason. The
+scorecard has a SINGLE-WRITER RULE made structural (R-CL-17/20, T-R10,
+`testing/grey_writer.py`): the creation loop writes blue and amber, the
+TESTING loop writes GREY and grey is exactly four columns — F26 Status,
+F26 Status reason, F25 Running score, Counterparty act. The grey writer
+has no generic cell access precisely so a fifth column cannot be smuggled
+through. A full-sheet rewrite inside a loop drives straight through that
+boundary.
+
+MEASURED, on the live book this session:
+  * 129 rows currently carry grey values.
+  * six live strategies read `passed:T1`; the regenerator's vocabulary
+    writes the base word `passed`, so the STAGE is discarded.
+  * four carry a real F25 running score — S-BG-0238 0.1296, S-BG-0239
+    0.4101, S-BG-7669 -0.5633, S-BG-8878 0.5957 — and the regenerator
+    writes no F25 column at all after deleting the rows, so those are
+    blanked.
+Grey is FORWARD evidence. Intake reads F26 Status from this book to decide
+admission, so a rewrite that resets a stage is not cosmetic. NOT
+ESTABLISHED, and deliberately not asserted: whether the tester's next
+cycle restores each blanked field. It writes grey every cycle, so it
+probably restores much of it; that is a guess, it is labelled as one, and
+measuring it is part of the build below, not a reason to proceed now.
+
+NEW ITEM 13 — MINT ON PASS, INCREMENTALLY.
+THE GAP, NAMED (R3): there is no mechanism that puts a newly passed
+strategy into the tester's authority at the moment it passes. What the
+estate does in its absence: the pass waits for a human to run a
+standalone script, and the tester refuses it every cycle until they do.
+
+THE BUILD: the CREATION loop — which already owns blue and amber, so this
+is its column by the existing split, not a new privilege — appends or
+updates the scorecard row for the strategy it has just passed, at the
+moment it writes the `bg_passes.jsonl` row. INCREMENTAL by construction:
+it addresses one strategy id and never deletes or rewrites another row,
+so grey is untouched by the same structural argument the grey writer
+already uses in the other direction. The duplicate-re-ask park rule
+(addendum 141) moves with it, because a second pass on an identical
+(family, instrument) must still enter as `parked` and never as a second
+`passed`.
+
+WHAT IT MUST DO THAT THE CHECK DOES NOT REQUIRE (R3's test): refuse and
+report when the book is locked, rather than killing the creation loop —
+the standalone script raises SystemExit on PermissionError, which is
+right for a CLI and wrong inside a daemon.
+
+V-GATE: (i) a synthetic book with grey values on every row is byte-
+identical in all non-blue/amber cells after a mint; (ii) a pass written to
+the ledger is admissible by `intake.verify` on the SAME cycle, which is
+the latency claim itself; (iii) a duplicate spec mints `parked`;
+(iv) a locked book is reported, and the loop survives.
+
+AND THE SEPARATE FINDING, RECORDED NOT FIXED: `regenerate_scorecard.py`
+rewrites the book from the ledgers and never COMPARES the two, so the
+workbook cannot drift but a drift that already happened is never detected
+or reported. Under R1 that is a silent reconciliation. Not touched here.
+
+SIZE: ~1 day. The build order now runs 1-13. Pending Hussain's cue to
+start — but note this item is the one that is costing time RIGHT NOW,
+where most of the others cost time later.
