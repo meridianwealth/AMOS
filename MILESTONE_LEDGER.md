@@ -33693,3 +33693,96 @@ LOOSE ENDS, WITH OWNERS
 
 STATUS: line 6 DONE. Next: line 7 (item 7 — derive requirements from
 the loop specs).
+
+## Addendum 311 — THE CHARTER UI AUDITED AND REPAIRED: 69 defects registered, 40 fixed, a new render-level MC gate built — and that gate found a defect worse than every one it was built to check (2026-09-18)
+
+**This is a HANDOVER entry.** A different track from build-order lines 1-6
+(addenda 305-310): that work is the OneClick backend, this is the **charter UI**
+at `C:\dev\AdaptiveApex\apex_wiring_charter_v41\charter`. Charter commit
+**3e2f86d**. Nothing in the OneClick repo changed.
+
+### What exists now, and which question each file answers
+
+| Question | File (charter repo) |
+|---|---|
+| What is broken, with its measurement | `research/UI_BROKEN_LIST.md` — 69 entries, append-only |
+| What class each defect is, and why | `research/UI_FIX_PLAN.md` |
+| What the backend must build | `research/UI_BUILD_ORDER.md` — tiers A-D, rulings, deferred jobs |
+| How the fixes were break-tested | `research/R-UIFIX.md` |
+| The render-level gate | `verify/research/mc_render.js` |
+
+### Gate baselines — MEASURE AGAINST THESE, do not assume green
+
+```
+node scripts/sweep.js              304 PASS / 2 FAIL   <- 2 is the CORRECT state
+node scripts/charter_audit.js      AUDIT GREEN
+node verify/research/mc_adapter.js MC GREEN (N=300)
+node verify/research/mc_render.js  MC-RENDER GREEN (PR1-PR4)
+python scripts/check_contract.py   INVARIANTS / REPLAY / CHECK GREEN
+```
+
+### FIVE TRAPS — each will mislead a successor who does not read this
+
+1. **Sweep's 2 failures are not a regression.** They are B-001/B-002: checks
+   asserting a timer-driven local `VERIFIED` that the page deleted on purpose and
+   that the charter forbids. **Their disposition is a RULING (E1), not a build.**
+   Do not "fix" them by restoring the lifecycle.
+2. **`gate4.spec.js` has 2 failures — pixel diffs only**, functional assertions
+   pass. The baselines encode the old false text (*13% of the road*, *Sep 16*,
+   *WIP cap holding*, *THURSDAY 3 SEPTEMBER*). Re-approving a pinned baseline is
+   an evidence act; it is **Hussain's**, not a successor's.
+3. **`check_contract.py` goes RED on a second consecutive run** with no
+   intervening emit (P1-seq-monotonic). That is B-005, classification unruled.
+   Not a regression.
+4. **`dossC` and `dossReg` are deliberately separate.** `dossC(ci)` keeps its
+   CATALOG50-indexed contract because `scripts/sweep.js:449` depends on it;
+   `dossReg(ri)` resolves the live registry and is what `vParts` calls. Merging
+   them "for tidiness" re-breaks B-069 or the sweep. Both delegate to `dossRow`.
+5. **`vConst` is dead code** — the dispatch is `X67={const:vVault,…}`. A fix was
+   applied there before this was known; it is inert and marked. **Check the
+   `vXxx=function(){…}` overrides before editing any renderer** — `feed67` had
+   one carrying a second copy of its rows, and that copy was the one rendering.
+
+### What the break-test found (the reason this entry is long)
+
+`mc_render.js` was built to check 36 fixes. On its first honest run **PR2 ABSENCE
+passed where the written prediction said it must fail.** A pass contradicting a
+recorded prediction is a broken test, so the mechanism was checked rather than
+the result banked: `pullL` did `Object.assign(L,j)` — **a merge**. A key the
+backend stops emitting kept its 2026 fixture value and rendered as live. Dropping
+`money` put **£13,420** and **13% of the road** back on the landing page — the
+exact fabrications this session removed. Filed **B-067**; fixed (M1b).
+
+**The first fix for it was wrong and the harness said so:** prune-by-delete
+exposed 27 render sites that then threw, trading a silent lie for a dead page.
+Shipped instead: prune to an empty of the key's **own declared shape**,
+recursively, with `LGONE` named in the masthead.
+
+### Where to pick up, in order
+
+1. **Rulings first — they block builds.** E1 (the two sweep checks), E5 (which
+   stage vocabulary is canonical), then B1 (does the constitution render the
+   vault, or does `CL9` stay a curated layer?). **B1 gates D1's 51 strings** —
+   write them before that ruling and they get written twice.
+2. **Tier A remainder** — A2 per-receipt chain hash, A3 kill-board distances,
+   A4 merged portfolio, A5 run store, A11 split the two dates out of `asOf`.
+   A1/A6-A10 are done.
+3. **Tier B (the vault)** — the largest gap: **51 sections / 1,080 edges** in the
+   vault against **17 clauses / 12 edges** in the UI, zero overlap. This is the
+   blocker on retiring Obsidian.
+4. **Tier C** — C1 ops executor (rules E1 with it), C2 check runner, C3 learner
+   store, C5 per-crew probes, C8 the shadow gate-calibration surface (needs
+   Hussain's spec).
+
+### Deferred by ruling, recorded so they are not mistaken for oversights
+
+**D-1 · ten unaudited pages** (trade, look, sharia, settings, chart, analytics,
+calendar, edge, shadow, work). Addendum 284 left **42 of trade's 102 controls
+unclicked**. **D-2 · the OneClick backend itself** — this register only asks
+"does the screen match the ledger?", never "is the ledger right?". One case
+surfaced by accident and is filed as X1: **PF 99.00** and **Ret/DD 29,278.87**
+published from a series the emitter had already flagged UNRELIABLE.
+
+**STATUS: charter UI — 40 of 69 closed, gates at baseline, work committed
+(3e2f86d) and uncommitted in OneClick (nothing changed here but this entry).
+Next: the three rulings, then Tier A remainder.**
