@@ -33926,3 +33926,61 @@ repair belongs to the test's owner (build from a snapshot) — filed
 there, not edited here (R3). The claim was made from the first run
 alone; the chain that committed swallowed the later run's exit code
 through a pipe. Recorded so the next reader does not trust it.
+
+*HANDOVER, 2026-09-18, end of session (append; read this FIRST on resume,
+then addenda 309, 310, 312 and the correction after 312):*
+
+1. RUN THE SUITE WITH THE 3.14 INTERPRETER, not `python`:
+   `C:\Users\info\AppData\Local\Python\pythoncore-3.14-64\python.exe -m
+   pytest tests/ -q -p no:cacheprovider` — expected 4,466 passed, 7
+   skipped (~9 min; run in the background). Two test_l_metamorphic cases
+   FAIL whenever the creation daemon is actively registering trials (the
+   KC4 pool grows between two same-input L builds — addendum 307's flake,
+   corrected on the record after 312). That is not a regression to chase;
+   the repair is the test's (build from a snapshot).
+2. HEAD is c592a27. This session's build commits: eda89a5, efb7d7b (line
+   5), 6adfefe (line 6), b7e0d54 (line 7), c592a27 (correction). Build
+   order: lines 1-7 DONE, 8 left. NEXT: line 8 = item 5 — "A PREDICTION
+   PER CELL: the creation loop registers an expected outcome (expected
+   G1 state, expected KC4 band) before each cell" (addendum 288, item 5);
+   same PredictionLedger as the g3 seam (testing/g3_resolution.py shows
+   the register/resolve/record pattern and the ONE store it added).
+   Lines 9 and 11 wait on R-B; everything else may start.
+3. THE METHOD IS RULED (addendum 303; memory feedback_build_method_2026_
+   09_18.md): graded research (one dossier agent per line worked well) ->
+   break-test the mechanism against the LIVE stores before wiring (every
+   line this session found 2-5 defects that way; keep them as dated notes
+   in code) -> MC only where a distribution exists (line 6 re-ran the
+   ruled V-gate with the shipped rule; lines 5 and 7 had none) -> build
+   modular -> full suite -> addendum with the instruction verbatim,
+   defects dated, loose ends with owners -> commit. Inventory --check
+   before grading anything absent. A-priori numbers are labelled UNRULED
+   on the record they appear on and gate nothing.
+4. DO NOT REDO: every ruled learning edge is reached (audit PRESENT 0 |
+   WIRED 21 | MEASURED 4 — `scripts/mc_learning_wire_audit.py`); item 14
+   part 4 (the tier field on attempt rows) landed inside S2; the P4
+   deferral pin was retired with line 6; the register's missing R-CL-27/
+   29/30 and the ten ABSENT spec requirements are FILED work orders
+   (data/health/findings.jsonl), not builds to start.
+5. LIVE STATE: all three daemons restart on any commit that touches code
+   they import (expect a restart on your first commit). The creation
+   daemon runs line 6's budget — data/loop_state/bg_hunt_allocation.jsonl
+   has a plan row per sweep and a sweep_end row after; the first real plan
+   was budget 811, focus equity@1d 429 + forex@1d 120. The fabric writes
+   hand_off rows each tick (173 so far); a second same-day tick is
+   legitimate with --tick <id>. The nightly now prints "SPEC REQUIREMENTS
+   (item 7): ..." and an ABSENT list in data/health/full_assurance_
+   report.txt. A concurrent session appended addendum 311 (charter UI)
+   and left adaptive_apex/reporting/l_emitter.py modified and tests/
+   test_l_emitter_ui_keys.py untracked — theirs, not yours.
+6. OPEN RULINGS: R-B (lines 9, 11). The a-priori numbers wanting rulings
+   once evidence exists: phase = calendar quarter; g3 horizon 63 periods;
+   router maturity 63 periods AND 30 fills; regime-cell floor 30; tier
+   re-rule floor 30 / shrinkage 0.5; the P-R14 window (full history vs
+   the MC's 14 days). Sharia authority items unchanged (addendum 308).
+7. TOOL QUIRKS: the Bash tool truncates long heredocs AND mangles
+   backslash escapes inside them — write every patch script to the
+   scratchpad with Write (raw strings for regexes) and run it from there;
+   a `| tail` swallows pytest's exit code, so never chain a commit behind
+   a piped test run. Research agents' reports over ~50KB land in a
+   tool-results file; read them from there in two pages.
