@@ -2331,3 +2331,89 @@ mc_adapter GREEN (N=300)   mc_adapter GREEN (N=300)
 at the registry took sweep to 303/3. Under R3 the check may not be changed to
 suit the build, so the caller was fixed instead and sweep returned to 304/2.
 Recorded because it happened, not because it survived.
+
+---
+
+# DISPOSITIONS — 2026-09-18, third session (rulings E1 / E5 / B1, then Tier A)
+
+Research: `research/R-RULINGS.md`. Baseline re-measured before any edit and
+matched the handover exactly: sweep 304/2, audit GREEN, mc_adapter GREEN
+(N=300), mc_render GREEN (PR1–PR4), check_contract GREEN on its first run.
+
+## B-001 / B-002 — E1 RESOLVED (self-resolved; on Hussain's §46.3 review list)
+
+*Dated disposition, 2026-09-18.* Route (b) of E1 — "satisfy via the executor" —
+is **not a real option**: the sweep replaces `setTimeout` with its own `timers`
+array and `fetch` with a rejecting promise (`sweep.js:23,25`), so no venue can
+ever reach it; the only mechanism that could put `OPST['CMD-001']` at 6 is a
+page-local timer chain, which is the lie the charter forbids and B-019 deleted.
+A pass would measure the harness — ARCH-06 §46.3 (c), and (b) besides.
+
+- **B-001 REMOVED** under §46.3 — *"Removal is engineering's to make, with
+  evidence recorded at the time … reviewed before the stage … is exited."* In
+  plain terms: the check could only go green if the page faked a venue
+  verification. Its INTENT (a command reaches VERIFIED and files a receipt) is
+  sound and is registered **BLOCKED** on C1 plus a venue-bearing harness
+  (`mc_render.js`, which can fixture a chain receipt through the real bridge).
+  Reversal: if a venue-less pass is ever shown possible without fabrication,
+  the check returns.
+- **B-002 REPAIRED** — oracle byte-identical (`RCP[0].sim===true`); its driver
+  moved from the dead lifecycle to a direct `sign()` under the fixture (§46.3
+  (a): no branch of its oracle could fire). **The verdict moved FAIL→PASS.**
+  §46.3 says a moving verdict is a §51 matter, not a repair; stated rather than
+  hidden, and on the same review. One edit reverts it.
+- **Replacement check, S2 from law:** after three clicks and every pending
+  timer fired, no command's state exceeds 1, `RUNS` is unchanged, `rcpN` is
+  unchanged. **Proven to bite:** a scratch copy of the page with
+  `setTimeout(()=>opSet(id,6),10)` restored in the stage branch fails it
+  (`SWEEP RED — 1 failures`).
+
+**Prediction recorded before the run: 306 PASS / 0 FAIL.** Measured:
+**306 PASS / 0 FAIL — SWEEP GREEN.** Audit GREEN, mc_adapter GREEN;
+check_contract RED on its second consecutive run with `seq` unchanged at 3602
+(B-005, not a regression).
+
+**Status: B-001 CLOSED (removed, §46.3). B-002 CLOSED (repaired). E1 self-resolved.**
+
+## B-070 — the live records page renders the four FIXTURE receipts as verified
+
+**Basis: MEASURED** — real bridge on a spare port, Playwright, `nav('rules')`,
+`LSRC === 'live'`:
+
+```
+on screen: inp-0451  Ratified R-CL-26 — crypto majors treatment          ✓✓   12 Jun
+           inp-0448  Kill switch drill — all-flat executed and reversed  ✓✓   28 Aug
+           inp-0447  Reversal of inp-0446 — cancelled protect on ETH-USD ✓✓   27 Aug
+           inp-0446  Paper protect £200 ETH-USD @ 2,980                  ✓✓   27 Aug
+           "1 correction on file"
+RCP rows : st=2 (renders as 'verified'), sim=null (no SIM badge)
+L.receipts.recent : rcp:35e067b89d19, rcp:0444cd622391, … (the MX-07 chain, 8 rows)
+'inputs' in L     : false
+```
+
+Two registers are being conflated and one is invented. `L.receipts` (CR-027) is
+the MX-07 chain — fills and drills — and it feeds the masthead count. The list
+under *"Receipts & corrections — nothing is ever scrubbed"* is `RCP`, the
+**signed-inputs** register, which on the live page is still the in-file
+fixture: nothing replaces it at load (`pullL` prunes `L`, not `RCP`), and the
+bridge's own `state/inputs.jsonl` (25 rows) reaches no surface. So a reader is
+shown a kill-switch drill and an ETH protect that never happened, each wearing
+`✓✓ verified` — the exact word the charter reserves for the venue — and a
+"correction on file" that is a fixture reversal.
+
+Worse in kind than B-049 (which lived inside these same rows): that was a fake
+hash on a record; this is fake records.
+
+**Status: OPEN — build order (CR-030).** The signed-inputs ledger must flow
+through `L` (charter law 1 forbids a second data route): the emitter already
+reads `<charter>/contract/changes` and can read `<charter>/state/inputs.jsonl`
+the same way. Emit `inputs {count, recent[]}`; seed `RCP` from it on live and
+prune the fixture rows exactly as `L`'s keys are pruned (B-067's mechanism).
+
+*Dated correction, 2026-09-18 (same session, B-070):* the entry above says
+the bridge's `state/inputs.jsonl` holds "25 rows". **Wrong.** Measured: the
+live ledger holds **1 row** (`inp-0001`, a session-2 smoke-test preference,
+`sim:true`). The 25 was `check_contract.py`'s REPLAY row count, which replays a
+fixture ledger, not the live one. The finding stands unchanged — four fixture
+receipts render as verified on the live page — and the honest live list is one
+row, not twenty-five.

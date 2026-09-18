@@ -45,8 +45,18 @@ const T=`;var FP="__FILE__";(function(){
  PG='gaps';render();h=document.getElementById('main').innerHTML;
  ok(h.indexOf('What this is.')<h.indexOf('class="flow"'),'chapter card precedes the flow');
  // run room
- PG='ops';LENS='owner';render();opRun('CMD-001');const r0=rcpN;opRun('CMD-001');timers.forEach(f=>f());timers.length=0;
- ok(rcpN===r0+1&&OPST['CMD-001']===6,'command lifecycle to VERIFIED, receipt filed');
+ // E1 (research/R-RULINGS.md, 2026-09-18). Two assertions stood here: a timer-driven local walk
+ // to VERIFIED (state 6) with a receipt filed by it (B-001), and RCP[0].sim===true read after that
+ // walk (B-002). B-001 is REMOVED under ARCH-06 s46.3 (b)/(c): in this harness the timers array and
+ // the rejecting fetch are the builder's, so the only mechanism that could reach 6 is the page-local
+ // lifecycle the charter forbids ("VERIFIED comes only from the venue") and B-019 deleted - a pass
+ // would measure the harness. Its INTENT is registered BLOCKED on C1 + a venue-bearing harness
+ // (mc_render). B-002's oracle is byte-identical; only its driver moved from the dead lifecycle to a
+ // direct sign() under the fixture (s46.3 (a) repair; the verdict move is stated in the register).
+ // Both are on Hussain's s46.3 pre-stage-exit review. The absence check below has its S2 from LAW.
+ PG='ops';LENS='owner';render();const r0=rcpN,run0=RUNS.length;opRun('CMD-001');opRun('CMD-001');opRun('CMD-001');timers.forEach(f=>f());timers.length=0;
+ ok(Object.keys(OPST).every(k=>OPST[k]<=1)&&RUNS.length===run0&&rcpN===r0,'no local path advances a command past REQUESTED, files a run, or files a receipt - VERIFIED comes only from the venue (E1)');
+ sign('E1 probe - an unwitnessed input under the fixture','sweep');
  ok(RCP[0].sim===true,'fixture receipts [SIM]');
  ciilVerify();ok(document.getElementById('srco').innerHTML.includes('Unresolved: 0'),'completeness reconciles');
  // databank
