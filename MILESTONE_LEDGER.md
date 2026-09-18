@@ -34617,3 +34617,54 @@ ratio of two Briers near zero after one live G1 PASS, meaningless as a
 number; the base-rate head as pre-registered. Loose end with an owner
 (creation, record_report): carry the two mean Briers beside the ratio so
 the line cannot read as a -2,258% skill.
+
+*HANDOVER, 2026-09-18, end of the line-8/line-10 session (append; read
+this FIRST on resume, then addenda 316, 317 and their dated notes):*
+
+1. RUN THE SUITE WITH THE 3.14 INTERPRETER (handover of the previous
+   session, item 1, unchanged): expected ~4,544 passed, 7 skipped, and
+   the two test_l_metamorphic cases FAIL whenever the creation daemon is
+   registering trials — it now is, continuously; not a regression.
+2. HEAD is 01da312. This session's commits: 8dca8b8 (line 8), 70ccc83
+   (the 315->316 renumbering, a collision with the concurrent charter
+   session's addendum 315), 01da312 (line 10). Build order: lines 1-8
+   and 10 DONE. Lines 9 and 11 wait on R-B. Line 12 (item 10) waits on
+   "the parallel runner's throughput measured" — scripts/
+   counterfactual_cost_rejudge.py and artifacts/counterfactual/rt33_full
+   exist (untracked); check the log for a throughput figure before
+   calling it unmet. Line 13 (item 11) waits on item 1's first real
+   pooled paper shortfall — t2_status.exchange_rates shows paper n = 0-2
+   against the 30 floor, so NOT met. Line 14 after 1's first real
+   dispersion (same evidence, not met). Line 15 (item 4) last.
+3. THE METHOD IS RULED (addendum 303) and it earned its keep again: line
+   8's MC was RED on its own mis-stated null before it was GREEN; line
+   10's MC refuted one of three rule variants; the planted worlds found
+   two silent-pass defects the live probes could not (a history that
+   always read empty; a snapshot store keyed on the wrong root).
+4. DO NOT REDO: the per-cell prediction seam is LIVE (bg_predictions.
+   jsonl, 200+ cells resolved on the first evening); the stage grader
+   runs inside the nightly (health root); part 1b files SKIPPED on
+   persistence and silent lenses (HARMONY is the one still silent — the
+   Sunday tier; DOUBLE_LOOP now writes nightly through the stage
+   receipts). H32's nine-learner questions still run Sundays only.
+5. OPEN RULINGS: R-B (lines 9, 11). A-priori numbers labelled UNRULED on
+   their records: KC4_NEAR_UPPER 0.20; FILL_SHARE 0.5, MIN_INTERVALS 2,
+   QUIET_BOUND 0.05; SKIP/SILENT persistence = 3; plus the previous
+   handover's list unchanged.
+6. LOOSE ENDS WITH OWNERS are in 316 and 317. The two worth starting
+   next without a ruling: lineage_probe's declared tuples replaced by
+   loop_stages.derive (health package); record_report carrying mean
+   Briers beside the g1 ratio (creation).
+7. TOOL QUIRKS unchanged (previous handover item 7); one more: a Bash
+   `sed -n` range whose start begins with a minus sign (from arithmetic
+   on a missing grep hit) prints sed's usage — check the grep hit first.
+
+*Dated addition to the handover above, same session:* handover item 2's
+line-12 precondition is MET, checked before closing: artifacts/
+counterfactual/rt33_full/summary.json records workers 32, elapsed
+10,656 s for the full 33-bps crypto re-judge (1240 rows in rows.jsonl) —
+the parallel runner's throughput is measured. Line 12 (item 10: the
+weekly cost-sensitivity counterfactual over the ruled cost grid) may
+start on resume under the ruled method; its research begins at addendum
+293's item-10 text (ledger line ~31295) and that script's header. This
+session stops here because its context is full, as instructed.
