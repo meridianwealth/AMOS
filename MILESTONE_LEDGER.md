@@ -33216,3 +33216,13 @@ that re-words the verdict basis, so the check text is not edited in a
 build (R3).
 
 STATUS: item 8 legs 1-3 DONE (line 4). Next line: item 14 S1-S2.
+
+*Dated ruling, 2026-09-18 (append under addendum 303; Hussain, in
+session):* asked whether the pooling approach should move forward knowing
+the leak arm 2 measured (a member at 1.5x the dial passes the full gate
+17-22% at own n=1-2), Hussain: "okay you have my blessings child".
+READING, recorded before use: T-R12 pooling STAYS as built and committed
+(4d0f7ad) with the leak OPEN until item 12 (containment form of condition
+(c)) lands; no strategy goes live on a T2 pass before item 12, and the
+`--live` operator flag is the door that enforces it today. Item 12's
+sequencing (after item 1, precondition for real money) is unchanged.
