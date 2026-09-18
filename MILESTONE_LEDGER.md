@@ -32613,3 +32613,38 @@ first at each. Parts 1b (SKIPPED files) and 4 (tier field) stand as
 written. The `mc_learning_wire_audit.py` grades map onto stages 1-2 and
 its feedability probe onto the stage-3 eligibility question; it is the
 seed of the checker, not the checker.
+
+*Dated addition, 2026-09-18 (append; on Hussain's "we also have a 13
+list build order that needs working on as well"):* ITEM 14 — THE
+LEARNING LOOP, FIVE STAGES. Design verbatim in the 302 correction above;
+measurement in addendum 302 and `scripts/mc_learning_wire_audit.py`.
+
+ABSORPTIONS AND JOINT ACTS, named so nothing is built twice:
+  - item 13 part C (the g3 resolution seam) is ABSORBED — it is edge
+    C7/T2 of the 22. Parts A and B stand, as preconditions for stage 2
+    (g4 weights the held book by running score; judge.py:169).
+  - item 7 generalises the audit from learning edges to every spec node;
+    the audit's grades are item 7's first derivation, not a rival.
+  - item 9 and the wiring of P4 (P-R37 coverage quota) are ONE ACT — both
+    write the creation loop's cell queue; built separately they fight.
+  - items 3 and 5 are stage 4 for the creation loop, on the same
+    prediction_ledger the seam uses.
+  - item 4's closure chain gains its missing input from part 1b (SKIPPED
+    files a finding).
+
+THE BUILD, in stage order:
+  S1 BUILT — the 3 absent: net_exposure (R-CL-29), the scorecard ->
+     family_conventions feedback, singles_twin (T-R19). No ruling.
+  S2 WIRED — all 22 call sites, no evidence gating; the two constants at
+     loop_background.py:541/:546 replaced with real arguments, unmeasured
+     declared as unmeasured. Needs 13A first. No ruling.
+  S3-S5 — the nightly checker grades filling / self-learning / cross-
+     learning with "could anything have come in?" first at each stage;
+     part 1b so a skip can file. No ruling.
+  Plus the tier field (part 4). No ruling.
+Size: S1 ~2-3 days; S2 ~1 week; S3-S5 ~1 week; ~3 weeks total.
+
+The build order now runs 1-14. RECOMMENDED START: item 1 first (1-2
+days, cued as startable since addendum 288, and it produces the fills
+that six edges' stage-3 eligibility waits on), then 13A/B, then 14 S1-S2.
+Pending Hussain's cue.
