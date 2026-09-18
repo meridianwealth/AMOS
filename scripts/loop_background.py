@@ -64,6 +64,42 @@ from adaptive_apex.research.edge_screen import (              # noqa: E402
 from adaptive_apex.research.judge import (                    # noqa: E402
     G5Annotation, g3_persisted_fields, g3_predicted_retention,
     g4_correlation_to_book, judge)
+from adaptive_apex.research.held_book import (  # noqa: E402
+    fade_rate_for, load_held_book)
+
+#: The held book, built ONCE per process from the tester's stores (item 14
+#: S2, addendum 308) — every admitted strategy's replayed history, weighted
+#: by its declared running score. Before: `held_book=()` on every cell.
+_HELD_BOOK = None
+_HELD_BOOK_REPORT = None
+_LESSONS = None
+
+
+def _held_book():
+    global _HELD_BOOK, _HELD_BOOK_REPORT
+    if _HELD_BOOK is None:
+        try:
+            _HELD_BOOK, _HELD_BOOK_REPORT = load_held_book(REPO)
+        except Exception as exc:              # a broken store must not stop creation
+            _HELD_BOOK, _HELD_BOOK_REPORT = [], {"error": f"{type(exc).__name__}: {exc}"[:200]}
+        log(f"held book: {len(_HELD_BOOK)} member(s); excluded "
+            f"{list((_HELD_BOOK_REPORT or {}).get('excluded', {}))}")
+    return _HELD_BOOK
+
+
+def _lessons():
+    global _LESSONS
+    if _LESSONS is None:
+        p = REPO / "data" / "forward" / "lessons.jsonl"
+        _LESSONS = []
+        if p.exists():
+            for l in p.read_text(encoding="utf-8").splitlines():
+                if l.strip():
+                    try:
+                        _LESSONS.append(json.loads(l))
+                    except ValueError:
+                        continue
+    return _LESSONS
 from adaptive_apex.research.monte_carlo import path_risk      # noqa: E402
 from adaptive_apex.research.parameter_plateau import (        # noqa: E402
     ParameterPlateauMisuse)
@@ -539,13 +575,15 @@ def judge_survivor(sid, family, inst_key, series, labels, cost, trips,
         g2_why = str(exc)
     g3 = g3_predicted_retention(in_sample_score=m_dev,
                                 out_of_sample_score=sum(held) / len(held))
-    g4 = g4_correlation_to_book(held_map, held_book=())
+    g4 = g4_correlation_to_book(held_map, held_book=_held_book())
+    _fade_rate, _fade_why = fade_rate_for(family, _lessons())
     from adaptive_apex.research.robustness_gate import DoorState
     verdict = None
     if g2 is not None or g1.state is not DoorState.PASSED:
         verdict = judge(g1=g1, g2=g2, g3=g3, g4=g4,
                         g5=G5Annotation(edge_class=family,
-                                        historical_fade_rate=None))
+                                        historical_fade_rate=_fade_rate,
+                                        note=_fade_why))
     state = verdict.state.value if verdict else "CANNOT_EVALUATE"
     final = state == "PASSED" and kc4
     row = {

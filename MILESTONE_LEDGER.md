@@ -33226,3 +33226,92 @@ READING, recorded before use: T-R12 pooling STAYS as built and committed
 (c)) lands; no strategy goes live on a T2 pass before item 12, and the
 `--live` operator flag is the door that enforces it today. Item 12's
 sequencing (after item 1, precondition for real money) is unchanged.
+
+
+## Addendum 308 — ITEM 14 S1 DONE AND S2 BEGUN: the one truly absent edge is built (whole-family fade), the audit's other two "absents" were its own mis-naming, and the judge's two empty boxes are FED — the held book from replayed history, the fade rate declared with its reason (2026-09-18)
+
+Same method. RULINGS SELF-RESOLVED: none. Every threshold introduced is a
+priori, labelled UNRULED on the report it appears on, and gates nothing.
+
+S1 — WHAT WAS ACTUALLY ABSENT. The standing rule (inventory `--check`
+BEFORE grading an absence) was applied here and had NOT been applied when
+the audit's table was written. Result: two of the three ABSENT edges in
+addendum 302 were the audit guessing module names —
+  * T-R19 singles twin -> EXISTS as `testing/composition.py` ("T-R19 —
+    the singles twin and the boundary composition test"), found by the
+    inventory made recursive in item 6;
+  * R-CL-29 net-exposure decomposition -> EXISTS on `simplicity_gate.
+    SimplicityVerdict` (passive / diversification / selection).
+Both PRESENT, uncalled (still item 14 S2). The audit's table is corrected
+in place with dated notes. The one genuinely absent edge, C3 — "running
+scores grouped by family; whole-family fade -> re-validate convention"
+(creation spec v21, family_conventions.forward_feedback) — is BUILT:
+  * `adaptive_apex/research/family_fade.py` — groups the tester's period
+    rows by the registry's family; a member "fell" if its latest 5-period
+    mean is below its earliest by more than 0.10 (a priori, UNRULED); a
+    WHOLE-family fade is >= 3/4 of >= 2 scored members falling together
+    (a priori, UNRULED); a single member falling while siblings hold is
+    NOT a family fade, because the two route differently and conflating
+    them would re-validate a convention on one bad strategy. Declared
+    absences (13A) and pre-13A ambiguous zeros are EXCLUDED AND COUNTED,
+    never read as a fall to zero. Report only. 4 tests.
+Audit after S1: ABSENT 0 | PRESENT 21 | STUBBED 2 | WIRED 1 | MEASURED 1.
+
+S2 — THE TWO EMPTY BOXES, FED. `loop_background.py:542/:546` and
+`calibration_run.py:307/:312` handed the judge `held_book=()` and
+`historical_fade_rate=None` on every cell (addendum 302's STUBBED grade).
+  * `adaptive_apex/research/held_book.py` — `load_held_book`: every
+    ADMITTED strategy (tester registry) with its FULL-HISTORY daily net
+    returns replayed from the SAME registered family rule the specs were
+    judged with (`t0_parity._rule_signals`, R-002) over the same cached
+    adjusted closes, weighted by its latest DECLARED running score (13A).
+    Absence, ambiguous zero and negative score -> EXCLUDED with reason,
+    never weighted. Built ONCE per process. Why full history and not the
+    paper twin's forward returns: g4 aligns the candidate's held-out
+    window against each member on shared dates (floor 60); the paper
+    window began 2026-08-30 and overlaps a historical held-out by a
+    handful of bars, so every pair would read unmeasured. The forward
+    returns are the running score's evidence — and that is the weight.
+    `fade_rate_for` — g5's input from RESOLVED decay lessons per edge
+    class; today none exist, so it returns None WITH ITS REASON and the
+    reason travels onto `G5Annotation.note`. The difference from the
+    constant it replaces: the absence is a measured fact that flips to a
+    number the day a decay lesson resolves.
+  * Wired at all four sites. The pin that keeps them wired: `tests/test_
+    held_book.py` runs the audit's OWN stub detector over both scripts
+    and asserts it finds nothing. Audit after S2: STUBBED 0, "empty
+    boxes: none found" — PRESENT 21 | WIRED 3 | MEASURED 1.
+  * THE LIVE BOOK, first build: 3 members — S-BG-0238 (weight 0.381,
+    9,233 bars), S-BG-0239 (0.551, 9,233), S-BG-8878 (0.834, 7,819);
+    5 excluded and named: BH-ISUS-001 "no cached series for 'ISUS'" (a
+    gap, filed); S-BG-7669 negative score; S-BG-7685/7900/7903 DECLARED
+    ABSENCES — i.e. the tester loop, restarted by item 6's derived watch,
+    has ALREADY written 13A's form in production. g4 now records a real
+    lower-tail correlation for every new candidate instead of
+    `trivially_passed`. Verdicts do not change (g4 is record-only,
+    judge.py:236); the number under them is now real.
+
+THE REPLAY IS A DELIBERATE SECOND COPY, PINNED. `replay_daily_returns`
+repeats `measure_strategy_metrics.measure`'s accumulation rather than
+refactoring a measurement script in this act. The pin compares this
+module's net to `measure()`'s on a real strategy (S-BG-0239, 9,234 bars).
+Its FIRST run failed by 12% — because `measure()` cleans the series
+INTERNALLY (R-A1 MAD guard, not idempotent) and the pin handed it an
+already-cleaned series. Bar-by-bar diagnosis showed the two arithmetics
+identical to the last digit (481.8068... both); the pin's input was
+wrong, the code was not. Fixed in the test with the reason. Eighth
+harness/test defect of the session found by its own first run.
+
+SUITE: 4,411 passed before; 4,421 passed, 7 skipped after (+4 family fade, +6 held book); 0 regressions.
+
+LOOSE ENDS: (1) S2 continues — 21 PRESENT edges to wire, the fabric's
+`return_router` first; (2) ISUS has no cached series under its registry
+name — filed, owner the tester's data route; (3) the a-priori fade margin
+and family fraction want a ruling once real fades exist; (4) g4's
+threshold is still unruled, so a real correlation still cannot fail a
+strategy — a ruling, not a build; (5) `measure_strategy_metrics` could
+import `replay_daily_returns` to make the copy one — next touch of that
+script.
+
+STATUS: line 5 (item 14) — S1 DONE, S2 two of twenty-three wires DONE.
+Next: the remaining S2 wires, then S3-S5 (the nightly checker).

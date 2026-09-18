@@ -303,14 +303,22 @@ def main() -> None:
                                         out_of_sample_score=held_m)
             book = [(other, series_for_clustering[other], 1.0)
                     for other in series_for_clustering if other != sid]
-            g4 = g4_correlation_to_book(held_map, held_book=book) if book else \
-                g4_correlation_to_book(held_map, held_book=())
+            # item 14 S2 (addendum 308): the calibration book is the other
+            # calibration series (as before); when there are none, the
+            # ESTATE's held book stands in rather than an empty tuple.
+            if not book:
+                from adaptive_apex.research.held_book import load_held_book
+                book, _hb_report = load_held_book(REPO)
+            g4 = g4_correlation_to_book(held_map, held_book=book)
 
             verdict = None
             if g2 is not None:
+                from adaptive_apex.research.held_book import fade_rate_for
+                _fr, _fw = fade_rate_for(family, [])
                 verdict = judge(g1=g1, g2=g2, g3=g3, g4=g4,
                                 g5=G5Annotation(edge_class=family,
-                                                historical_fade_rate=None))
+                                                historical_fade_rate=_fr,
+                                                note=_fw))
             state = verdict.state.value if verdict else "CANNOT_EVALUATE"
             verdict_counts[state] = verdict_counts.get(state, 0) + 1
             record.update({

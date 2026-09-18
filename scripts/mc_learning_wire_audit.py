@@ -80,7 +80,9 @@ EDGES = [
      "adaptive_apex.research.judge", "g4_correlation_to_book", None),
     ("C3", "creation", "v21 edges", "-",
      "scorecard -> family_conventions: running scores by family",
-     "adaptive_apex.research.forward_feedback", "ROUTE_PARAMETER", None),
+     # C3's target is the family-fade detector built as item 14 S1
+     # (addendum 308); before it, nothing grouped running scores by family.
+     "adaptive_apex.research.family_fade", "whole_family_fade", None),
     ("C4", "creation", "v21 edges", "-",
      "scorecard -> edge_map: regime weights from forward data only",
      "adaptive_apex.research.edge_map", "*", None),
@@ -107,7 +109,10 @@ EDGES = [
      "adaptive_apex.research.simplicity_gate", "run_simplicity_gate", None),
     ("C12", "creation", "v24 overlay", "R-CL-29",
      "net-exposure decomposition -> router credits selection only",
-     "adaptive_apex.research.net_exposure", "*", None),
+     # CORRECTED 2026-09-18 (addendum 308): first graded ABSENT under a
+     # guessed module name; the R-CL-29 decomposition is carried on the
+     # simplicity gate's verdict (passive/diversification/selection).
+     "adaptive_apex.research.simplicity_gate", "SimplicityVerdict", None),
     ("C13", "creation", "v24 overlay", "R-CL-30",
      "spawner consumes P-R38 stamps for family x bar priors",
      "adaptive_apex.research.spawn_priors", "*", None),
@@ -143,7 +148,12 @@ EDGES = [
      "adaptive_apex.runtime.prediction_ledger", "PredictionLedger", None),
     ("T3", "tester", "v4 overlay", "T-R19",
      "singles twin: boundary Ledoit-Wolf composition test",
-     "adaptive_apex.testing.singles_twin", "*", None),
+     # CORRECTED 2026-09-18 (addendum 308): first graded ABSENT under a
+     # guessed module name; the inventory (recursive since item 6) found
+     # testing/composition.py — "T-R19 — the singles twin and the boundary
+     # composition test". The standing rule (inventory --check BEFORE
+     # grading an absence) was not applied when this table was written.
+     "adaptive_apex.testing.composition", "composition_test", None),
     ("T4", "tester", "v4 overlay", "T-R20",
      "bucket-level vindication events emitted on telemetry",
      "adaptive_apex.testing.telemetry_store", "write_period",
