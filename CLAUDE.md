@@ -432,3 +432,10 @@ by their absence — the checker was measuring and hiding it.
 | **Is the creation funnel starving, and at which gate?** | ONE measurement: `adaptive_apex/health/creation_funnel.py`; surfaced by the watcher alarm `WATCH.funnel_creation`, the nightly probe Q26.P1, and `L.loops.recs` on the strat page. Lifetime pass/fail counts cannot show it; the 7-day window can |
 | **What did the health checker grade tonight, from what?** | `data/health/full_assurance_report.txt`, the `GRADED FROM:` line — "not graded" there means NOTHING RAN for that checker, never that nothing was wrong |
 | **Why did a RED/AMBER receipt become (or not become) a work order?** | `adaptive_apex/health/receipt_findings.py` — RED files at once, AMBER on persistence, ids keyed on the defect; the report's `MECHANICAL FINDINGS:` line prints what was withheld and why |
+
+*Dated addition, 2026-09-18 (append, not a table edit; build order line 8,
+item 5; ledger addendum 315):* one pointer, per this file's rules.
+
+| Question | Where the answer lives |
+|---|---|
+| **What did the creation loop EXPECT of a cell before it ran, and was it right?** | `data/loop_state/bg_predictions.jsonl` — `fitted` once per sweep pass, `registered` before each cell, `resolved` after, `campaign` at sweep end; read back by `adaptive_apex/research/cell_prediction.py` `record_report` and printed nightly as `CELL PREDICTIONS (item 5):`. Skill is against the pool baseline every sweep row carries; an OPEN registration is a cell that raised mid-run, never a silence. The MC gate is `scripts/mc_cell_prediction.py` |

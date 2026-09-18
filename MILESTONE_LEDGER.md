@@ -34134,3 +34134,216 @@ A3b/A12 (emitter, bridge); Tier C; the checker's three writer-less states
 (D-2, parked).
 
 STATUS: rulings closed and applied. Next: clause keying, then B3/B4.
+
+
+## Addendum 315 — BUILD ORDER LINE 8 DONE: a PREDICTION PER CELL (item 5) — the creation loop registers what it expects of every cell BEFORE the cell runs and resolves it after; the campaign is admissible on our route by construction, their route is DECLARED unmeasurable; the MC gate is GREEN, and its first run was RED on its own mis-stated null (2026-09-18)
+
+Hussain's instruction, verbatim (this session's resume, same words as
+addendum 309's): "make sure we do proper graded research before
+implementation. not only that we should be break testing the research
+and see if we can double down and improvise on what's out there. if we
+do have a solution proposal which we think would be more superior we
+should put the solution into monte carlo to test it and then also
+double check if it misses scenarios that the research covered. Only
+after that we implement. We will keep everything modular and will use a
+step by step approach. ... solve any rulings you may need to solve on
+your own with proper research. ... I don't want any loose ends."
+
+METHOD, AS RUN. Inventory `--check prediction` and `--check calibration`
+first (23 and 31 modules; the seam, the ledger, the byte-pinned scorer,
+H60's CalibrationLedger and H69's pipeline all read before a line was
+written). Graded research: §25's testing amendment verbatim; the
+creation spec's `judge`, `forward_results.walk_forward_learning` and
+R-CL-13; the g3 seam as the ruled pattern (register / resolve / one
+record); M9's INADMISSIBLE campaign and its two reasons; the loop's own
+record MEASURED for the base rates (below). Break-test: the seam
+replayed against the LIVE stores with a temp record before wiring —
+five plants, two defects. Monte Carlo: a distribution EXISTS here
+(cell outcomes on 94,834 recorded cells), so the shipped predictor was
+gated on a chronological holdout against four alternatives with a leak
+plant and a shuffle plant; the gate was written down before the first
+run and its first run was RED on the harness's own error.
+
+THE GAP, NAMED (R3). The loop ran ~800 cells a pass and judged each
+against eight doors and the SPA; nothing said, before a cell ran, what
+it was expected to do. Addendum 288: "the prediction ledger has zero
+persisted rows"; M9's campaign was NO_PREDICTION / PREDICTION_TOO_VAGUE.
+What the estate did in the gap's absence: every outcome was a surprise
+nobody had staked a claim on — results without calibration, and no way
+to tell what a change to the loop did from what noise did. What the
+mechanism does that no check requires: the expectation is ON DISK,
+sequenced, before the cell's first computation; the predictor is fitted
+from a snapshot of the record taken at sweep start and the snapshot's
+row counts are persisted on the sweep's `fitted` row, so a cell's own
+outcome cannot inform its own expectation; every resolution carries the
+pool baseline's score beside the model's, so calibration SKILL is
+computable from the record alone; an OPEN registration (a cell that
+raised mid-run) is visible, never a silence (H60's two-row pattern).
+
+RULINGS SELF-RESOLVED: none in the governance sense. Decisions inside
+§25's own text, each on the record it appears on:
+  * three heads, each a closed vocabulary + point + probability vector:
+    STAGE where the cell stops (infeasible < hunt_config < toll <
+    screen_absent < pilot_refused < pilot_killed < judged — the cell
+    loop's own order); G1 state if judged (DoorState's three); KC4 band
+    if judged (PASS at the RULED alpha, R-KILL-4; NEAR / FAR split at
+    p = 0.20, CHOSEN A PRIORI, UNRULED, gates nothing — measured: 14% of
+    judged rows below alpha, 39% below 0.20).
+  * predictor = hierarchical base rates, DERIVED FROM DATA: key
+    (effect|family, class, interval) -> family -> pool, w = n/(n+K) with
+    K = 8 (the allocator's SHRINKAGE_K — one shrinkage form in the
+    estate), pool under Dirichlet(1) so nothing is ever impossible.
+  * a tie is the PESSIMISTIC point on every head (defect 3 below).
+  * §25 classes on the point: AS_EXPECTED / BETTER / WORSE by the head's
+    ordinal; INCONCLUSIVE where the head was never evaluated (a cell
+    that stopped at the toll gate has no G1 — 97% of cells); INVALID_
+    EVIDENCE where the outcome could not be read. NEAR_MISS and BREACH
+    have no cell analogue and are not used.
+  * THEIR ROUTE, stated honestly: a backtest cell has no counterparty —
+    nothing fills, nothing impacts. Declared on the sweep's `fitted` row,
+    never predicted. The byte-pinned `scenarios/prediction_scoring` would
+    grade this PREDICTION_TOO_VAGUE for that reason; it scores replays,
+    not cells, and is consulted for nothing here (the g3 seam's own
+    scorer=None precedent). The campaign is admissible on OUR route by
+    §25's three conditions: registered before, specific enough to be
+    wrong, never after. This is the honest limit, not a workaround.
+  * the record: data/loop_state/bg_predictions.jsonl — `fitted` once per
+    pass (snapshot counts, pool vectors, band basis, counterparty
+    declaration, the vocabularies), `registered` per cell citing it,
+    `resolved` per cell citing the registration, `campaign` at sweep
+    end (resolved / open / skill per head / §25 tally).
+  * lifecycle through runtime.prediction_ledger.PredictionLedger
+    (register -> resolve once, never before the horizon, never twice;
+    the g3 seam's ledger); horizon = the cell's own run (tick n -> n+1).
+
+WHAT THE RECORD SAID BEFORE THE BUILD (measured 2026-09-18, the base
+rates the predictor rests on; 108,868 progress rows, 94,834 cell-level):
+toll gate 68%, infeasible 11%, no data 10% (instrument-level), judged
+FAILED 3.1%, screen absent 1.9%, pilot killed 1.5%, pilot refused 1.0%,
+FINAL PASS 0.012%. Judged rows 2,952: G1 PASSED 17 / FAILED 2,935;
+KC4 p-consistent median 0.28, 14.1% below alpha; (G1 FAILED, KC4 pass)
+404 — the SPA passes a G1 failure one time in seven. By class: crypto
+80% toll; equity 61% no-data; forex 19% judged. By interval: 15m 94%
+toll, 1d 6.6% judged. The stage mix is strongly keyed — which is why
+the stage head has skill and the G1 head cannot (17 positives).
+
+THE MC V-GATE (scripts/mc_cell_prediction.py, seed 20260916, N_BOOT
+300, chronological holdout 20%: the most recent 18,971 cells and 593
+judged rows — since line 6, daily equity/forex, against a fit set the
+intraday-crypto mass dominates; the honest test). Gate pre-registered:
+GREEN iff on the STAGE and KC4 heads the shipped rule's skill lower
+2.5% bound > 0, no rule beats it by > 5% relative Brier, and both plants
+behave; G1 reported, not gated (17 positives make its skill zero by
+construction).
+  stage  pool 0.2966 | family +0.218 | key +0.415 | SHIPPED hier +0.416
+         [+0.400, +0.432] | hier_recent (20k-row window) +0.353 |
+         leak plant +0.428 | shuffle plant -0.427 [-0.452, -0.409]
+  kc4    pool 0.4508 | family +0.149 | key +0.220 | SHIPPED +0.223
+         [+0.173, +0.272] | hier_recent +0.066 | leak +0.235 |
+         shuffle -0.117 [-0.185, -0.056]
+  g1     SHIPPED +0.008 [-3.90, +0.08] — indistinguishable from zero, as
+         pre-registered; `key` unshrunk is -2.27 (add-one on tiny keys
+         overstates PASSED), which is why the shipped rule shrinks.
+  MC CELL-PREDICTION GREEN. Two findings beside the verdict: the full
+  history beats the 20k-row window on every head (line 6's "full history
+  vs 14 days" restated); leakage — fitting on the holdout — buys only
+  +0.012 stage skill, i.e. the pre-registration guard costs little and
+  the base rates are stable enough that "written after" would not have
+  looked very different. That is a property of THIS record's base rates,
+  not a licence.
+
+DEFECTS FOUND BY THE HARNESSES, KEPT AS DATED NOTES IN CODE
+  1 (harness) the shuffle plant was written "skill's interval must COVER
+    zero". Wrong null: a permutation preserves the pool marginal, so the
+    pool is unmoved while a SHARP predictor is confidently wrong — its
+    skill is strongly negative (-0.44 stage on the first run), the
+    signature of skill, not of a broken scorer. Corrected to one-sided
+    (no skill may be manufactured from noise: upper bound <= 0). The
+    predictor was not touched. First run RED, second GREEN — both on
+    the record here.
+  2 (record) 1,543 bytes per row with the band basis, the counterparty
+    declaration and three pool vectors repeated per cell, at ~800 cells
+    a day; moved to ONE `fitted` row per pass that registrations cite —
+    1,083 bytes mean after (the per-head basis strings remain; see
+    loose end 2).
+  3 (predictor) ties broke toward the vocabulary's first class — for G1
+    that is PASSED and for KC4 PASS: an OPTIMISTIC point from no
+    evidence. Found by the pins. Tie order is now explicit per head, the
+    pessimistic class wins; vocabularies unchanged.
+  4 (break-test, not a defect but a demonstration kept): a plant of 50
+    FINAL PASS rows for one cell AFTER the snapshot but INSIDE the fit
+    set moves its judged probability 0.0001 -> 0.0274 — the snapshot
+    BOUND is what protects, not the code; hence the counts on the
+    `fitted` row.
+
+BUILT
+  adaptive_apex/research/cell_prediction.py — vocabularies; parse_cell_
+    key / stage_of_outcome / kc4_band / judged_actuals; Head (three-level
+    counts, one shrinkage); Predictor.fit / predict (levels pool / family
+    / key / hier for the MC); brier / log_score / classify / skill;
+    fit_from_repo (silent-pass guard: a non-empty store reading as zero
+    rows raises); CellPredictionSeam (fitted / register / resolve /
+    sweep_summary); record_report.
+  scripts/loop_background.py — `_PRED_SEAM` built at sweep start after
+    the hunt plan, fitted from the record as it stands; register after
+    the budget cap and before the first computation; mark() resolves an
+    open registration and carries `judged=row` at the one site that has
+    one; campaign row at sweep end. Every call guarded: a failure logs
+    "UNPREDICTED, as before line 8" and the cell runs.
+  adaptive_apex/health/full_assurance.py — section "cell predictions
+    (item 5)" beside item 7's: receipt item5.cell_predictions (SKIPPED
+    with the reason where no record exists — never GREEN on nothing;
+    AMBER where a registration from an EARLIER sweep is still open);
+    report line "CELL PREDICTIONS (item 5): ...".
+  scripts/mc_cell_prediction.py — the gate above; writes data/loop_
+    state/mc_cell_prediction.json.
+  tests/test_cell_prediction.py — 48 pins: every live outcome form;
+    cell vs instrument keys; the band at the ruled alpha; the shrinkage
+    equal to the allocator's form; nothing ever zero; the uniform prior
+    stated; judged heads keyed on family, pre-interval rows as daily;
+    Brier / log / skill; the §25 class table; fitted-then-registered-
+    then-resolved on disk with strictly increasing seq; INCONCLUSIVE vs
+    INVALID; double registration refused; unregistered resolve writes
+    nothing; the snapshot rule; summary and report; the fit guard; mark()
+    resolving with the judged row and unchanged without a seam; the
+    call-site order pinned by source; no empty box at the new sites; the
+    nightly line and its SKIPPED; the MC imports the shipped rule and
+    carries the one-sided null.
+  CLAUDE.md — one dated pointer (the question, not the answer).
+
+LIVE EVIDENCE. The break-test replay of the last ~276 recorded cells
+through the seam (temp record; live stores untouched): 276 registered,
+276 resolved, 36 judged rows joined, seq strictly increasing, every
+resolution citing its registration, no open cell; skill on that slice
+stage +0.43, kc4 +0.42, g1 -0.01; §25 tally stage AS_EXPECTED 165 /
+WORSE 84 / BETTER 26, g1 INCONCLUSIVE 242 / AS_EXPECTED 32 / BETTER 1.
+The creation daemon restarts on this commit (it imports the loop's
+code); the first live `fitted` row and its campaign are the daemon's to
+write — a dated note follows here when they exist.
+
+SUITE: 4,485 collected / 4,476 passed / 7 skipped / 2 failed before (both test_l_metamorphic, the live-pool flake of addendum 307 and the correction after 312); 4,536 collected / 4,528 passed / 7 skipped / 1 failed after (the same flake, one of the two this time). Delta +51 collected: 48 pins here, the remainder the concurrent charter-UI session's untracked test_l_emitter_vault_walk.py (theirs, not committed here). 0 regressions, nothing deselected.
+
+LOOSE ENDS, WITH OWNERS
+  1 KC4_NEAR_UPPER = 0.20 and the leak-tolerance TOL = 5% and the MC's
+    20% holdout / 20k window are a priori, UNRULED — a ruling once the
+    calibration record shows where the informative band lies (creation
+    loop; the record is the evidence).
+  2 The record grows ~1 KB per cell (two rows), ~0.8 MB a day at the
+    measured throughput; bg_progress has the same shape and no rotation
+    either. A rotation / compaction policy is the operator's call.
+  3 THEIR route is declared unmeasurable for creation; the tester's
+    paper twin DOES have fills and is where §25's counterparty half can
+    be predicted (the g3 seam's horizon) — a tester-side prediction on
+    paper fills is that loop's line, not this one's.
+  4 The G1 head is a base-rate head until passes accumulate (17 in
+    2,952); the campaign row reports it, nothing reads it as skill.
+  5 The nightly reads the record but files no finding: whether an OPEN
+    registration from an earlier sweep is a work order is line 10's
+    (S3-S5) question — "could anything have come in?" applied to a cell
+    that raised.
+  6 Scoring per (family, class, interval) on the record — the answer to
+    "WHICH cells surprise us" — is a read of the record nobody has
+    written yet; record_report gives the pool view only.
+
+STATUS: line 8 DONE. Next: line 9 (item 3 — real shadow proposals;
+first proposal needs R-B) or line 10 (item 14 S3-S5 + 1b, no ruling).

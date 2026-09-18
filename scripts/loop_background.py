@@ -69,6 +69,7 @@ from adaptive_apex.research.held_book import (  # noqa: E402
 from adaptive_apex.research import creation_feedback as cf   # noqa: E402
 from adaptive_apex.research import hunt_allocation as ha     # noqa: E402
 from adaptive_apex.research.forward_feedback import RunningScoreLedger  # noqa: E402
+from adaptive_apex.research import cell_prediction as cp     # noqa: E402
 
 #: Learning-edge memos (item 14 S2, 2026-09-18) — built ONCE per process
 #: like the held book; each is a REPORT the loop carries, never a gate.
@@ -78,6 +79,12 @@ _G3_RECORD = None            # C8: g3 resolutions (retention shortfalls)
 _PERIOD_ROWS = None          # C9: the tester's period rows (live dials)
 _F25_LEDGER = RunningScoreLedger()   # C1: F25 initialised at the pass
 _GATE_RECORDS = {}           # C10: data-gate verdicts by (instrument@iv)
+#: Build order line 8 (item 5, 2026-09-18): the sweep's prediction seam —
+#: fitted ONCE per sweep pass from the record as it stood at sweep start,
+#: registers an expectation for every cell BEFORE it runs, resolves it in
+#: mark(). None until main() builds it; a build failure logs and the sweep
+#: runs UNPREDICTED, as before line 8 — never a gate, never a stop.
+_PRED_SEAM = None
 HUNT_PLANS = REPO / "data" / "loop_state" / "bg_hunt_allocation.jsonl"   # R-A: one plan per sweep
 
 
@@ -249,6 +256,9 @@ POOL = REPO / "data" / "trials" / "kc4_pool.jsonl"
 STATE = REPO / "data" / "loop_state"
 PROGRESS = STATE / "bg_progress.jsonl"
 PASSES = STATE / "bg_passes.jsonl"
+#: The per-cell prediction record (item 5): `fitted` once per sweep,
+#: `registered` before each cell, `resolved` after, `campaign` at sweep end.
+PRED_RECORD = STATE / "bg_predictions.jsonl"
 #: Failure evidence, kept 2026-09-01. Before this, a failed candidate's
 #: full row — WHICH door failed, KC1 ratio, SPA p, g2 — was dropped and
 #: only the word "FAILED" survived: 103 SPA-passing candidates died with
@@ -503,11 +513,17 @@ def _reference_prices():
     return _REF_CACHE["prices"]
 
 
-def mark(cell, outcome, *, tier=None, family=None):
+def mark(cell, outcome, *, tier=None, family=None, judged=None):
     """One progress row. `tier`/`family` (item 14 S2, C5): the audit found
     0 of 107,579 rows carried a tier, so the hit-rate per tier — R-CL-14's
     input — could not be computed from this loop's own record. Rows
-    written before this field are counted as untiered, never guessed."""
+    written before this field are counted as untiered, never guessed.
+
+    `judged` (item 5, line 8): the judged row at the one site that has
+    one, so the cell's G1 state and KC4 band resolve against it. Every
+    terminal cell outcome passes through here, so this is where an OPEN
+    registration resolves; a mark with no open registration (an
+    instrument-level gate mark, a seeded credit) resolves nothing."""
     STATE.mkdir(parents=True, exist_ok=True)
     row = {"cell": cell, "outcome": outcome}
     if tier is not None:
@@ -516,6 +532,13 @@ def mark(cell, outcome, *, tier=None, family=None):
         row["family"] = family
     with PROGRESS.open("a", encoding="utf-8") as fh:
         fh.write(json.dumps(row, ensure_ascii=False) + "\n")
+    if _PRED_SEAM is not None and _PRED_SEAM.is_open(cell):
+        try:
+            _PRED_SEAM.resolve(cell=cell, outcome=outcome, judged_row=judged,
+                               run_on=_PRED_SEAM.run_on)
+        except Exception as exc:      # a record failure never stops a cell
+            log(f"  prediction resolve failed for {cell}: "
+                f"{type(exc).__name__}: {exc}")
 
 
 LIVE_LAG = STATE / "bg_regime_lag_live.json"
@@ -908,6 +931,22 @@ def main() -> None:
             "this sweep runs UNCAPPED, as before line 6")
         _plan, _cap_by_arm, _quota_pending, _bucket_of = None, {}, set(), {}
     _run_by_arm, _deferred_by_arm, _quota_spent = {}, {}, []
+    # Build order line 8 (item 5): the prediction seam for THIS pass —
+    # the predictor is fitted from the record as it stands NOW, before any
+    # cell of this pass runs, so no cell's outcome can inform its own
+    # expectation (§25: registered before, never after). One `fitted` row
+    # per pass carries the snapshot every registration cites.
+    global _PRED_SEAM
+    try:
+        _PRED_SEAM = cp.CellPredictionSeam(
+            PRED_RECORD, cp.fit_from_repo(REPO), run_on=run_on,
+            tick_ordinal=(_plan or {}).get("tick_ordinal"))
+        log(f"cell predictions (item 5): fitted from "
+            f"{_PRED_SEAM.predictor.fitted_from}; record {PRED_RECORD.name}")
+    except Exception as exc:
+        _PRED_SEAM = None
+        log(f"cell predictions UNAVAILABLE ({type(exc).__name__}: {exc}); "
+            "this sweep runs UNPREDICTED, as before line 8")
     idx = {c: 0 for c in classes}
     cells_run = 0
 
@@ -1063,6 +1102,17 @@ def main() -> None:
                     _quota_pending.discard(_qkey)
                     _quota_spent.append(list(_qkey))
                 cells_run += 1
+                # Item 5: the expectation, ON DISK before the cell's first
+                # computation. Refused-by-the-ledger or failed writes are
+                # logged and the cell runs unpredicted — never skipped.
+                if _PRED_SEAM is not None:
+                    try:
+                        _PRED_SEAM.register(
+                            cell=cell, effect=eff_name, family=family, sym=sym,
+                            iv=hunt_iv, tier=tier, run_on=cell_run_on)
+                    except Exception as exc:
+                        log(f"  prediction register failed for {cell}: "
+                            f"{type(exc).__name__}: {exc}")
                 candidate = rs.GRIDS[family][1]
                 net = rs.single_returns({sym: series}, family, candidate,
                                         cost)
@@ -1263,7 +1313,7 @@ def main() -> None:
                     capture_per_trip_bps=capture_per_trip * 1e4)
                 mark(cell, f"judged: {row['judgement']}"
                            + (" FINAL PASS" if final else ""),
-                     tier=tier, family=family)
+                     tier=tier, family=family, judged=row)
                 if not final:
                     STATE.mkdir(parents=True, exist_ok=True)
                     with FAILURES.open("a", encoding="utf-8") as fh:
@@ -1295,6 +1345,19 @@ def main() -> None:
                 f"{_deferred_by_arm}; quota spent {_quota_spent}")
     except Exception as exc:
         log(f"hunt allocation sweep-end record failed: {type(exc).__name__}: {exc}")
+    # Item 5: the pass's campaign row — resolved count, OPEN registrations
+    # (a cell that raised mid-run leaves one; the nightly reads it), skill
+    # per head against the pool, §25 class tally. Guarded.
+    try:
+        if _PRED_SEAM is not None:
+            _camp = _PRED_SEAM.sweep_summary(
+                run_on=run_on,
+                tick_ordinal=(_plan or {}).get("tick_ordinal"))
+            log(f"cell predictions sweep end: resolved {_camp['resolved']}, "
+                f"open {_camp['open']}, skill {_camp['skill']}, "
+                f"stage classes {_camp['classes'].get('stage')}")
+    except Exception as exc:
+        log(f"cell predictions sweep-end record failed: {type(exc).__name__}: {exc}")
     try:
         STATE.mkdir(parents=True, exist_ok=True)
         (STATE / "bg_data_gate.json").write_text(

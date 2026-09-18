@@ -489,6 +489,43 @@ def run_full_assurance(run_on: str, root: str = ".",
         return rs
     guarded("spec requirements by node/station/ruling (item 7)",
             _spec_requirements)
+
+    def _cell_predictions():
+        # Build order line 8 (item 5, 2026-09-18): the creation loop's
+        # per-cell predictions, read back — registered / resolved / OPEN
+        # (a registration with no resolution is the honesty surface, never
+        # a silence), calibration skill per head against the pool baseline
+        # every row carries, and §25's after-action classes. Words on top,
+        # no overall number (the checker's own ruling). AMBER when a
+        # registration is left open by a sweep that is not the latest.
+        from adaptive_apex.research.cell_prediction import record_report
+        from .capability import capability_receipt
+        rec = os.path.join(root, "data", "loop_state", "bg_predictions.jsonl")
+        if not os.path.exists(rec):
+            v9_lines["cell_predictions"] = ("no record yet — the creation loop "
+                                            "has not run on line-8 code")
+            return [capability_receipt(
+                run_on=run_on, question_id="item5.cell_predictions",
+                outcome="SKIPPED", detail=v9_lines["cell_predictions"],
+                inputs_note=rec)]
+        rep = record_report(rec)
+        latest = max(rep["open_by_run_on"], default=None)
+        stale_open = sum(n for d, n in rep["open_by_run_on"].items() if d != latest)
+        def _sk(h):
+            v = rep["skill"].get(h)
+            return "n/a" if v is None else f"{v:+.3f} (n={rep['n_scored'][h]})"
+        line = (f"registered {rep['registered']}, resolved {rep['resolved']}, "
+                f"open {rep['open']} ({stale_open} from earlier sweeps); skill vs pool — "
+                f"stage {_sk('stage')}, kc4 {_sk('kc4')}, g1 {_sk('g1')}; "
+                f"stage classes {rep['classes'].get('stage', {})}")
+        v9_lines["cell_predictions"] = line
+        return [capability_receipt(
+            run_on=run_on, question_id="item5.cell_predictions",
+            outcome="AMBER" if stale_open else "GREEN", detail=line,
+            inputs_note=f"{rec}; {rep['sweeps_fitted']} sweep fit rows, "
+                        f"{rep['campaigns']} campaign rows")]
+    guarded("cell predictions, registered before each cell (item 5)",
+            _cell_predictions)
     guarded("layer map (provisional, H65)", _layer_map)
     def _mechanical_findings():
         # R-HC-VIS fix 2 (2026-09-17) — THE GAP, NAMED: receipts from the
@@ -576,6 +613,8 @@ def run_full_assurance(run_on: str, root: str = ".",
         lines.append(f"SPEC REQUIREMENTS (item 7): {v9_lines['spec_requirements']}")
         if v9_lines.get("spec_requirements_absent"):
             lines.append("  ABSENT: " + ", ".join(v9_lines["spec_requirements_absent"]))
+    if "cell_predictions" in v9_lines:
+        lines.append(f"CELL PREDICTIONS (item 5): {v9_lines['cell_predictions']}")
     if "layer_map_status" in v9_lines:
         lines.append(f"LAYER MAP: {v9_lines['layer_map_status']}")
     if "mechanical_findings" in v9_lines:
