@@ -65,7 +65,75 @@ from adaptive_apex.research.judge import (                    # noqa: E402
     G5Annotation, g3_persisted_fields, g3_predicted_retention,
     g4_correlation_to_book, judge)
 from adaptive_apex.research.held_book import (  # noqa: E402
-    fade_rate_for, load_held_book)
+    fade_rate_for, load_held_book, load_adjusted_series)
+from adaptive_apex.research import creation_feedback as cf   # noqa: E402
+from adaptive_apex.research.forward_feedback import RunningScoreLedger  # noqa: E402
+
+#: Learning-edge memos (item 14 S2, 2026-09-18) — built ONCE per process
+#: like the held book; each is a REPORT the loop carries, never a gate.
+_FADE_REPORT = None          # C3: whole-family fade by family
+_FORWARD_REGIME = None       # C4: regime weights from forward data only
+_G3_RECORD = None            # C8: g3 resolutions (retention shortfalls)
+_PERIOD_ROWS = None          # C9: the tester's period rows (live dials)
+_F25_LEDGER = RunningScoreLedger()   # C1: F25 initialised at the pass
+_GATE_RECORDS = {}           # C10: data-gate verdicts by (instrument@iv)
+
+
+def _fade_report():
+    global _FADE_REPORT
+    if _FADE_REPORT is None:
+        try:
+            _FADE_REPORT = cf.family_fade_report(REPO)
+        except Exception as exc:
+            _FADE_REPORT = {"error": f"{type(exc).__name__}: {exc}"[:200]}
+        fading = [f for f, v in _FADE_REPORT.items()
+                  if isinstance(v, dict) and v.get("whole_family_fade")]
+        log(f"family fade (C3): {len(_FADE_REPORT)} famil(ies) reported; "
+            f"whole-family fade: {fading or 'none'}")
+    return _FADE_REPORT
+
+
+def _forward_regime():
+    global _FORWARD_REGIME
+    if _FORWARD_REGIME is None:
+        try:
+            _FORWARD_REGIME = cf.forward_regime_weights(
+                REPO,
+                label_fn=lambda series: filtered_labels(
+                    [{"ts": d, "close": px} for d, px in series]),
+                series_fn=lambda inst: load_adjusted_series(
+                    inst, REPO / "data" / "cache"))
+        except Exception as exc:
+            _FORWARD_REGIME = {"error": f"{type(exc).__name__}: {exc}"[:200]}
+        est = sum(1 for v in _FORWARD_REGIME.values()
+                  if isinstance(v, dict) and v.get("weights"))
+        log(f"forward regime weights (C4): {len(_FORWARD_REGIME)} "
+            f"strateg(ies), {est} with an estimable cell")
+    return _FORWARD_REGIME
+
+
+def _g3_record():
+    global _G3_RECORD
+    if _G3_RECORD is None:
+        _G3_RECORD = cf._jsonl(REPO / "data" / "forward" / "g3_resolutions.jsonl")
+    return _G3_RECORD
+
+
+def _period_rows():
+    global _PERIOD_ROWS
+    if _PERIOD_ROWS is None:
+        _PERIOD_ROWS = [r for r in cf._jsonl(REPO / "data" / "tester" /
+                                              "telemetry.jsonl")
+                        if r.get("shape") == "period"]
+    return _PERIOD_ROWS
+
+
+def min_trades_for(family):
+    """C8: the pilot floor for a family, its provenance naming the
+    retention evidence. The number is MIN_TRADES unchanged (v21 line 24:
+    a threshold is ruled before the batch that uses it)."""
+    return cf.min_trades_for(family, _g3_record(), base=MIN_TRADES,
+                             base_basis=MIN_TRADES_BASIS)
 
 #: The held book, built ONCE per process from the tester's stores (item 14
 #: S2, addendum 308) — every admitted strategy's replayed history, weighted
@@ -375,14 +443,41 @@ def _reference_prices():
     return _REF_CACHE["prices"]
 
 
-def mark(cell, outcome):
+def mark(cell, outcome, *, tier=None, family=None):
+    """One progress row. `tier`/`family` (item 14 S2, C5): the audit found
+    0 of 107,579 rows carried a tier, so the hit-rate per tier — R-CL-14's
+    input — could not be computed from this loop's own record. Rows
+    written before this field are counted as untiered, never guessed."""
     STATE.mkdir(parents=True, exist_ok=True)
+    row = {"cell": cell, "outcome": outcome}
+    if tier is not None:
+        row["tier"] = tier
+    if family is not None:
+        row["family"] = family
     with PROGRESS.open("a", encoding="utf-8") as fh:
-        fh.write(json.dumps({"cell": cell, "outcome": outcome},
-                            ensure_ascii=False) + "\n")
+        fh.write(json.dumps(row, ensure_ascii=False) + "\n")
+
+
+LIVE_LAG = STATE / "bg_regime_lag_live.json"
 
 
 def class_dial(cls, series, run_on, pool_ids):
+    """The dial, then the C9 comparison: the live regime lag (the tester's
+    period rows, `dials_vs_f28.regime_lag`) against it — recorded beside
+    the dials, a declared absence until the live twin writes one."""
+    dial = _class_dial_measure(cls, series, run_on, pool_ids)
+    try:
+        live = json.loads(LIVE_LAG.read_text(encoding="utf-8")) \
+            if LIVE_LAG.exists() else {}
+        live[cls] = cf.live_lag_vs_dial(cls=cls, dial=dial,
+                                        period_rows=_period_rows())
+        LIVE_LAG.write_text(json.dumps(live, indent=1), encoding="utf-8")
+    except Exception:
+        pass                       # the comparison never blocks the dial
+    return dial
+
+
+def _class_dial_measure(cls, series, run_on, pool_ids):
     """The class's regime-lag dial: measured once, counted (R-CL-19)."""
     dials = json.loads(DIALS.read_text(encoding="utf-8")) \
         if DIALS.exists() else {}
@@ -420,7 +515,8 @@ def class_dial(cls, series, run_on, pool_ids):
 
 def judge_survivor(sid, family, inst_key, series, labels, cost, trips,
                    candidate, run_on, pool_ids, screening_note,
-                   interval="1d", bars_per_year=252):
+                   interval="1d", bars_per_year=252,
+                   capture_per_trip_bps=None):
     """One-candidate held-out batch: sweeps, eight doors, SPA, g2."""
     batch_id = f"BG-{sid}"
     if batch_id not in pool_ids:
@@ -586,6 +682,20 @@ def judge_survivor(sid, family, inst_key, series, labels, cost, trips,
                                         note=_fade_why))
     state = verdict.state.value if verdict else "CANNOT_EVALUATE"
     final = state == "PASSED" and kc4
+    # Learning edges on the judged row (item 14 S2). Each is a RECORD;
+    # none reaches `final`. The judge has already spoken above.
+    f28 = cf.f28_block(capture_per_trip_bps=capture_per_trip_bps,
+                       g1_doors=g1.doors)
+    regime_is = cf.regime_weights(
+        cf.regime_returns_from(labels, dated[:dev_n]), window_kind="in_sample")
+    fade = (_fade_report() or {}).get(family)
+    simplicity = cf.simplicity_for_row(
+        strategy_id=sid, instrument=inst_key, pool_path=POOL, on=run_on,
+        seed=SEED, verdict_store=STATE / "simplicity_verdicts.jsonl")
+    f25 = (cf.initialise_f25(_F25_LEDGER, strategy_id=sid,
+                             creation_score=g2.deflated_sharpe if g2 else None,
+                             judged_on=run_on)
+           if final else {"initialised": False, "note": "not a final pass"})
     row = {
         "batch_id": batch_id, "strategy_id": sid, "family": family,
         "instrument": inst_key, "interval": interval,
@@ -600,6 +710,15 @@ def judge_survivor(sid, family, inst_key, series, labels, cost, trips,
         "final_pass": final, "effective_trials": eff_n,
         "holdout_note": "background sweep; holdout read once, here",
         "screening_note": screening_note,
+        "f28": f28,
+        "regime_weights_in_sample": regime_is,
+        "regime_weights_forward": (_forward_regime() or {}).get(sid, {
+            "window_kind": "forward", "weights": {},
+            "note": "no forward data for a strategy judged this sweep"}),
+        "family_fade": fade or {"whole_family_fade": None,
+                                "note": "family has no admitted members"},
+        "simplicity_gate": simplicity,
+        "f25": f25,
     }
     resolve(POOL, batch_id, date=run_on,
             result_summary=(f"{state}; SPA p={spa.p_consistent:.4f} "
@@ -607,6 +726,12 @@ def judge_survivor(sid, family, inst_key, series, labels, cost, trips,
                             f"g2={row['g2_creation_score']}; "
                             f"final {'PASS' if final else 'no'}")[:600])
     return final, row
+
+
+def opening_split_str(tier_record) -> str:
+    sp = tier_record.get("opening_split", {})
+    return "/".join(f"{int(round(100 * sp.get(t, 0)))}" for t in
+                    ("known_known", "known_unknown", "unknown_unknown"))
 
 
 def effective_run_on(flag_value: str, continuous: bool) -> str:
@@ -701,6 +826,17 @@ def main() -> None:
         log(f"attention handoff: {sum(_fronted.values())} cell(s) "
             f"front-loaded from the targeting table ({len(_trows)} rows) "
             f"across {sorted(_fronted)}")
+    # R-CL-30 (item 14 S2, C13): the spawner consumes P-R38 stamps — a
+    # stable reorder of each class queue by the stamp prior. NEVER a
+    # filter; the judge never sees it. Near-inert while 63 of 64 table
+    # rows carry UNMEASURED labels, and that is recorded.
+    _moved, _labels = 0, {}
+    for c in classes:
+        queues[c], _m, _l = cf.prior_order(queues[c], _trows)
+        _moved += _m
+        for k, v in _l.items():
+            _labels[k] = _labels.get(k, 0) + v
+    log(f"stamp priors (R-CL-30): {_moved} cell(s) moved; labels {_labels}")
     idx = {c: 0 for c in classes}
     cells_run = 0
 
@@ -777,10 +913,43 @@ def main() -> None:
             if not labels:
                 mark(iv_key, "gate: no labels")
                 continue
+            # C10 (item 14 S2): the ruled data gate's verdict RECORDED
+            # beside the loop's own gates above — it changes no verdict
+            # here (its tradeable=None is a hard fail by design, and the
+            # loop has already ruled on these series). The record feeds
+            # the fabric's hand_off rows and the feasibility feedback.
+            _GATE_RECORDS[iv_key] = cf.data_gate_record(
+                instrument=iv_key,
+                dated_closes=dict(series), bar_size=hunt_iv,
+                provenance=(f"vendor cache via get_bars(interval={hunt_iv}, "
+                            f"fetched_on={run_on}); adjusted closes"
+                            + (f"; truncated at {TRUNCATE[sym]}"
+                               if sym in TRUNCATE else "")),
+                tradeable=(False if cls == "research_only" else True),
+                regime_labels=labels,
+                family_trips_per_bar=min(TURNOVER.values()),
+                minimum_trades_per_cell=MIN_TRADES,
+                minimum_trades_provenance=MIN_TRADES_BASIS)
+            _GATE_RECORDS[iv_key]["tradeable_basis"] = (
+                "membership under a tradeable class of the operator's "
+                "hand-ruled universe file (research_only -> False)")
+            _GATE_RECORDS[iv_key]["turnover_basis"] = (
+                "the most demanding family turnover prior, so can_test is "
+                "the conservative reading across families")
+            try:      # written per instrument: the fabric's hand_off rows
+                STATE.mkdir(parents=True, exist_ok=True)   # read it mid-sweep
+                (STATE / "bg_data_gate.json").write_text(
+                    json.dumps({"run_on": run_on, "records": _GATE_RECORDS},
+                               indent=1, sort_keys=True), encoding="utf-8")
+            except Exception:
+                pass
 
             data_date = series[-1][0]
             cell_run_on = data_date if args.continuous else run_on
             for eff_name, family in EFFECTS:
+                tier = ("known_unknown"
+                        if (eff_name == "faber_sma" or eff_name in KU_HYPS)
+                        else "known_known")
                 base = (f"{sym}|{eff_name}" if hunt_iv == "1d"
                         else f"{sym}|{eff_name}|@{hunt_iv}")
                 cell = (f"{base}|{data_date}" if args.continuous
@@ -832,16 +1001,18 @@ def main() -> None:
                     posmap[i] = pos
                 trips_bar = (flips / len(posmap)) if posmap else 0.0
                 trips_bar = trips_bar or TURNOVER.get(family, 0.02)
-                need = window_bars_for(minimum_trades=MIN_TRADES,
+                min_trades, min_trades_basis = min_trades_for(family)
+                need = window_bars_for(minimum_trades=min_trades,
                                        trips_per_bar=trips_bar)
                 if need > dev_n:
-                    mark(cell, "infeasible window ex ante")
+                    mark(cell, "infeasible window ex ante", tier=tier, family=family)
                     continue
                 bpy = BARS_PER_YEAR[hunt_iv]
                 trips_yr = trips_bar / 2 * bpy
                 if max_trips_yr and trips_yr > float(max_trips_yr):
                     mark(cell, f"hunt-config: {trips_yr:.0f} trips/yr "
-                               f"over the {max_trips_yr} cap")
+                               f"over the {max_trips_yr} cap",
+                         tier=tier, family=family)
                     continue
                 # the toll gate: dev GROSS capture per round trip must
                 # clear the registry round-trip cost x the ruled multiple
@@ -857,7 +1028,8 @@ def main() -> None:
                 if capture_per_trip < toll_multiple * cost:
                     mark(cell, f"toll gate: {capture_per_trip*1e4:.1f}bps"
                                f"/trip < {toll_multiple:.1f}x cost "
-                               f"{cost*1e4:.0f}bps")
+                               f"{cost*1e4:.0f}bps",
+                         tier=tier, family=family)
                     continue
 
                 # screen (registered, then computed; idempotent)
@@ -918,7 +1090,7 @@ def main() -> None:
                     resolve(POOL, trial.trial_id, result_summary=result,
                             date=use_run_on)
                 if not present:
-                    mark(cell, "screen: absent")
+                    mark(cell, "screen: absent", tier=tier, family=family)
                     continue
 
                 sid = f"S-BG-{n_next:04d}"
@@ -951,8 +1123,8 @@ def main() -> None:
                             POOL, strategy=strategy,
                             in_sample_returns=[r for _, r in in_sample],
                             holdout_start_index=dev_n,
-                            minimum_trades=MIN_TRADES,
-                            minimum_trades_provenance=MIN_TRADES_BASIS,
+                            minimum_trades=min_trades,
+                            minimum_trades_provenance=min_trades_basis,
                             trips_per_bar=trips, regime_labels=plabels,
                             run_on=use_run_on)
                     except PilotRefused as exc:
@@ -996,7 +1168,7 @@ def main() -> None:
                     pool_ids.add(sid2)
                     trips = measured
                 if outcome != "continue":
-                    mark(cell, f"pilot: {outcome}")
+                    mark(cell, f"pilot: {outcome}", tier=tier, family=family)
                     continue
 
                 log(f"  [{sym}|{eff_name}] pilot survivor "
@@ -1005,9 +1177,11 @@ def main() -> None:
                     strategy.strategy_id, family, sym, series, labels,
                     cost, trips, candidate, use_run_on, pool_ids,
                     screening_note, interval=hunt_iv,
-                    bars_per_year=BARS_PER_YEAR[hunt_iv])
+                    bars_per_year=BARS_PER_YEAR[hunt_iv],
+                    capture_per_trip_bps=capture_per_trip * 1e4)
                 mark(cell, f"judged: {row['judgement']}"
-                           + (" FINAL PASS" if final else ""))
+                           + (" FINAL PASS" if final else ""),
+                     tier=tier, family=family)
                 if not final:
                     STATE.mkdir(parents=True, exist_ok=True)
                     with FAILURES.open("a", encoding="utf-8") as fh:
@@ -1024,6 +1198,23 @@ def main() -> None:
                         f"({family} on {sym}) — recorded, continuing ***")
             done.add(f"{sym}|*")
 
+    # Sweep-end learning records (item 14 S2). Guarded: a record never
+    # breaks the sweep, and a failure is written as such.
+    try:
+        STATE.mkdir(parents=True, exist_ok=True)
+        (STATE / "bg_data_gate.json").write_text(
+            json.dumps({"run_on": run_on, "records": _GATE_RECORDS},
+                       indent=1, sort_keys=True), encoding="utf-8")
+        _tier = cf.tier_rerule(cf._jsonl(PROGRESS))
+        _tier["run_on"] = run_on
+        (STATE / "bg_tier_rerule.json").write_text(
+            json.dumps(_tier, indent=1), encoding="utf-8")
+        log(f"tier budget (R-CL-14): opening {opening_split_str(_tier)}; "
+            + (f"re-ruling REFUSED: {_tier['refused'][:90]}"
+               if _tier.get("refused") else
+               f"re-ruled {_tier.get('re_ruled_split')} (recorded, not applied)"))
+    except Exception as exc:
+        log(f"sweep-end learning records failed: {type(exc).__name__}: {exc}")
     # Lineage probe (addendum 210): one coarse record per sweep so the
     # S-R5 measured graph sees this loop's reads and writes. Guarded —
     # can never break the sweep.

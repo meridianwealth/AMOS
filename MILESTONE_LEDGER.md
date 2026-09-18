@@ -33364,3 +33364,190 @@ then addenda 303-308 for the detail):*
    for a build.
 8. TOOL QUIRK: the Bash tool truncates very long heredocs — write long
    scripts to the scratchpad with Write and run them from there.
+
+
+## Addendum 309 — BUILD ORDER LINE 5, ITEM 14 S2 DONE: twenty of the twenty-two learning edges WIRED into the three standing loops; the research found eight gaps the wires ran through and closed seven; the twenty-first is line 6 by ruling (2026-09-18)
+
+Hussain's instruction, verbatim: "make sure we do proper graded research
+before implementation. not only that we should be break testing the
+research and see if we can double down and improvise on what's out
+there. if we do have a solution proposal which we think would be more
+superior we should put the solution into monte carlo to test it and then
+also double check if it misses scenarios that the research covered. Only
+after that we implement. We will keep everything modular and will use a
+step by step approach. ... solve any rulings you may need to solve on
+your own with proper research. ... I don't want any loose ends."
+
+METHOD, AS RUN. Three graded dossiers (one per loop; spec text verbatim,
+symbol, callers, input availability measured on disk, natural call site,
+risks), each edge cross-checked against the code before a line was
+written. Break-tests were dry runs of every mechanism against the LIVE
+stores before wiring, and they found five defects (listed below, each
+kept as a dated note in the code). No Monte Carlo was run: every wire
+here is a call to an already-ruled mechanism carrying data to a record,
+and no wire proposes a superior alternative to a ruled mechanism — there
+is no distribution to test that the mechanism's own tests do not already
+pin. Where a threshold had to be introduced it is a priori, labelled
+UNRULED on the record it appears on, and gates nothing.
+
+RULINGS SELF-RESOLVED: none in the governance sense. Six a-priori
+numbers introduced, all recorded on their outputs and none applied to a
+verdict, a gate or a budget: phase = calendar quarter; g3 horizon = 63
+distinct paper periods; router maturity = 63 periods AND 30 fills;
+regime-cell floor 30; tier re-rule floor 30 and shrinkage 0.5 (the
+re-ruling is COMPUTED and RECORDED, never applied — applying it is item
+9's ground). Each wants a ruling once evidence exists; none blocks.
+
+THE GAPS THE RESEARCH FOUND (R3: named before building; seven closed)
+  G1 The fabric ledger had ZERO `hand_off` rows in 25,725 — the one join
+     P1, P3 and P6's ready-half all run through. CLOSED:
+     prospecting/handoff.py writes one per strategy the creation loop
+     spawned on a table instrument, patch from the snapshot, findings
+     carrying C10's gate verdict; idempotent by (strategy, gate state).
+     Limit stated: joins on the CURRENT table (no table history exists).
+  G2 No phase boundary existed anywhere, so P2/P3/P5/T3 and the
+     frontier's starvation guard were unreachable by construction.
+     CLOSED: prospecting/phase_calendar.py (quarter, a priori, UNRULED —
+     matches run_prospecting's own quarterly valid_until and §41).
+  G3 The decay monitor read data/forward/telemetry.jsonl (1 placeholder)
+     while the tester wrote data/tester/ (addendum 301 cut 1). CLOSED:
+     testing/forward_intake.py — one intake row per strategy per data
+     day, null where unmeasured; a row is DEFERRED rather than carry an
+     invented False; explicit+implicit cost as T2 sums it.
+  G4 No F28 profile was ever persisted at creation (301 cut 4), so the
+     router could route nothing. CLOSED: the judged row carries an `f28`
+     block — cost dial = gross capture per trip (bps), regime-lag dial =
+     the lag door's threshold, bad-luck dial = the drawdown door's p95;
+     delay and parameter dials None, DECLARED never measured.
+  G5 PredictionLedger and RunningScoreLedger are in-memory inside daemons
+     that restart on every commit. CLOSED for T2 by rebuilding the ledger
+     from the stores each cycle and recording resolutions to
+     data/forward/g3_resolutions.jsonl (the ONE store added; addendum 301
+     said C "builds no new store" — true of the ledger, false of its
+     record); for T5/C1 the durable record is the period row's new
+     `learning` block, which also records WHICH exchange rate each score
+     carried (a later rate change can no longer re-base 2,070 rows
+     silently).
+  G6 scripts/loop_tester.py never imported `os`: receipt_events.run
+     raised NameError on every cycle inside a bare except. FIXED.
+  G7 testing/t1_paper.py's docstring claimed the running score was
+     "recorded through RunningScoreLedger (wired, not duplicated)"; the
+     module never imported it. Corrected with a dated note, claim left
+     in place so the correction can be checked.
+  G8 scripts/daemon_manager.py launched every loop with a literal
+     --run-on two weeks old, so each restarted tester/fabric ran its
+     first cycle in the past — the first learning row on the record said
+     cycle_on 2026-09-03. FIXED: LAUNCH_DATE resolved at launch
+     (orchestration clock, the runners' own pattern); pinned.
+  Not closed, filed: (a) the T1 stepper steps LEGS on single rules, so
+     for a multi-instrument M the aggregate IS S(B) and no M paper twin
+     exists — T-R19's test cannot compare two series until an M-signal
+     stepper lands (owner: the tester; the creation loop has no multi
+     lane either, R-CL-27); (b) the adjusted-close cache the regime
+     labels are fitted on ends 2026-09-01 while the paper twin runs from
+     09-10, so C4's forward map joins nothing today (owner: the tester's
+     data route — same family as the ISUS gap in 308).
+
+THE WIRES (audit ids; each records, none gates)
+  TESTER  T1 forward intake -> run_monitor -> attribute, processed +
+          lessons; T2 g3 seam; T3 composition_for on the T1 path (gap
+          named per row); T5 exchange_rate_from_measurement per (family,
+          venue) pool in T2 -> t2_status.exchange_rates, read by T1;
+          RunningScoreLedger initialise + update_from_forward through its
+          own refusal gate with T-R8's ruling string as its first reader;
+          T6 run_monitor in loop_tester.one_cycle after the stations.
+  CREATION C1 F25 initialised at the pass (row.f25); C3 family fade on
+          the row + once-per-sweep log; C4 in-sample map on the row (F20,
+          recorded not acted on) and the FORWARD map once per process;
+          C5 mark() carries tier+family, opening_split logged,
+          tier_rerule recorded at sweep end (bg_tier_rerule.json);
+          C8 min_trades_for: the floor UNCHANGED, its provenance names
+          the family's g3 retention evidence (v21 line 24); C9 live lag
+          vs dial (bg_regime_lag_live.json, a declared absence today);
+          C10 data_gate.evaluate per instrument, record-only
+          (bg_data_gate.json), gates nothing — its tradeable=None is a
+          hard fail by design and the loop has already ruled on these
+          series; C11/C12 simplicity_for_row: scalar declared not
+          applicable (R-CL-27), verdicts to simplicity_verdicts.jsonl
+          with R-CL-29's decomposition when one exists; C13 stamp priors
+          reorder each class queue — stable, never a filter, judge-blind.
+  FABRIC  handoff sync; ledger_folds gate_feedback + pipeline_latency ->
+          gate_feedback.json (the index term is a ruled-formula change,
+          NOT taken); boundary_learning: P5 decay flags + odds refold
+          every tick; P1 router credits, P2 bucket vindication, P3 stamp
+          weight step, the cut recompute — at a boundary only.
+  AUDIT   `*` rows C4/C8/C9/C10/C13 and P6 corrected to concrete symbols
+          AFTER the wires existed (dated notes; C9 and P6 were the same
+          mis-naming 308 corrected for T3/C12); FEEDBACK_ARGS extended by
+          ten keywords so a new empty box is caught.
+  Before: PRESENT 21 | WIRED 3 | MEASURED 1. After: PRESENT 1 | WIRED 21 |
+  MEASURED 3. The one PRESENT is P4 — build order line 6, ONE act with
+  item 9 — pinned as PRESENT so the deferral cannot read as an omission.
+  MEASURED is the audit's weakest grade (a store with >1 row): T6 reads
+  MEASURED on lessons the intake and parity stations wrote, not the
+  monitor; stated so nobody reads it as evidence the monitor filed one.
+
+DEFECTS FOUND BY THE BREAK-TESTS, KEPT AS DATED NOTES IN CODE
+  1 g3 tick counted hourly period rows: 7 of 12 predictions would have
+    resolved on a 15-data-day record -> distinct dates.
+  2 intake cost double-counted the paper fee (5.51 + 5.51) -> explicit +
+    implicit, the sum t2_live_run uses.
+  3 filtered_labels already returns MARKED tuples; a blind re-marking
+    nested them and the edge map and data gate both refused by name.
+  4 hand_off keyed by strategy alone would carry 'gate: unmeasured'
+    forever -> keyed by (strategy, gate state), one upgrade.
+  5 the stamp-prior log counted shifted positions (206 for one promoted
+    cell) -> counts cells with a measured label.
+  6 test fixture: a PresenceRecord needs statistic_basis (R1) — the pin
+    itself was refused by the mechanism's own gate, correctly.
+  7 run_prospecting loaded the table through targeting_table.load (the
+    TABLE object) instead of the dict-row loader the creation loop uses;
+    the first live tick's guard printed the TypeError. Fixed; the shared
+    loader is now the one both loops use.
+
+LIVE EVIDENCE (this session, real stores)
+  * T2 wrote t2_status.exchange_rates: ma_cross|ibkr and breakout|ibkr,
+    both "provisional 0.5 stands" with paper n=2/1 and live n=0 against
+    the 30 floor — both reasons on the record.
+  * T1 period rows now carry `learning`: exchange rate 0.5 + T-R8's
+    ruling; f25_ledger initialised+updated (S-BG-8878 current 0.8316);
+    composition declared single-leg.
+  * forward intake emitted 5 rows (3 deferred: pre-13A ambiguous zeros);
+    the monitor processed 5, HELD all 5 "no F28 profile" — the 12 pass
+    rows predate the f28 block; the next pass carries one.
+  * g3 seam: 12 registered, 0 due (7-8 distinct periods of 63).
+  * creation daemon restarted on the commit and ran the priors (1 cell
+    promoted, 63 of 64 table rows UNMEASURED), wrote bg_data_gate.json.
+  * fabric second same-day tick (id 2026-09-18-s2, the documented use of
+    --tick after a mechanism fix): gate_feedback.json written (15
+    patches, ready rates over 5,487 verdicts), decay_flags.json (0
+    flags), bucket_odds_v1.json refolded (30 cells, 0 decay-zeroed),
+    boundary act correctly declined ("not a phase boundary"). The
+    hand_off leg raised TypeError — REPORTED by its guard, not swallowed
+    (defect 7 below) — and was run again under the same tick id after
+    the fix: 173 hand_off rows written, 102 'gate: ready' with the
+    ohlc_fields waiver, 4 ready with the interior_gaps waiver, 67
+    'gate: unmeasured' (instruments the creation sweep has not reached
+    since the gate record began); 10,225 spawns not on the current
+    table, 40 on instruments with no patch. The ledger went from 0
+    hand_off rows to 173.
+
+SUITE: 4,421 before; 4,434 after the tester commit; 4,457 passed, 7 skipped after
+all three loops (+ tester 16, creation 12, fabric 8); 0 regressions,
+nothing deselected.
+
+LOOSE ENDS, WITH OWNERS
+  1 M-signal paper stepper for multi-instrument strategies (tester;
+    blocks T-R19's real comparison and R-CL-28's live use).
+  2 Adjusted-close cache lags the paper twin (tester data route; blocks
+    C4's forward map and, with 308's ISUS gap, the held book's coverage).
+  3 The six a-priori numbers above want rulings once evidence exists.
+  4 Applying a tier re-ruling / the P-R40 weights to the queue and the
+    index: item 9's ground (line 6), with P4.
+  5 The 12 pre-13B pass rows will resolve UNSCORED at their horizon
+    (denominator absent) — expected, recorded, not a defect to fix.
+  6 S3-S5 (the nightly checker asking "could anything have come in?" at
+    each stage) is line 10 and is what makes every "held", "deferred"
+    and "refused" above a work order or a correct state.
+
+STATUS: line 5 (item 14) S1 DONE, S2 DONE. Next: line 6 (item 9 + P4).

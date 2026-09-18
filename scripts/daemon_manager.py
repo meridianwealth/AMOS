@@ -44,17 +44,30 @@ PY = sys.executable
 
 #: The standing loops, by name -> (script, args, log). One place, so a
 #: reader sees exactly what runs. Args are a LIST (no quoting hazard).
+#: `LAUNCH_DATE` is substituted at launch with the calendar date — a
+#: clock read in the LAUNCHER, which is orchestration (each runner's own
+#: documented pattern), never a decision input. DEFECT FOUND 2026-09-18
+#: (item 14 S2): the literal dates below (09-03 / 09-01 / 09-04) made every
+#: restarted tester and fabric cycle run its FIRST pass on a two-week-old
+#: date — and the daemons restart on every watched-code change, so the
+#: first tester learning row on the record carried cycle_on 2026-09-03.
+LAUNCH_DATE = "LAUNCH_DATE"
 LOOPS = {
-    "tester": (["scripts/loop_tester.py", "--run-on", "2026-09-03",
+    "tester": (["scripts/loop_tester.py", "--run-on", LAUNCH_DATE,
                 "--continuous", "--interval-seconds", "3600"],
                "data/tester/loop_run.log"),
-    "creation": (["scripts/loop_background.py", "--run-on", "2026-09-01",
+    "creation": (["scripts/loop_background.py", "--run-on", LAUNCH_DATE,
                   "--continuous"],
                  "data/loop_state/bg_run.log"),
-    "fabric": (["scripts/loop_fabric.py", "--run-on", "2026-09-04",
+    "fabric": (["scripts/loop_fabric.py", "--run-on", LAUNCH_DATE,
                 "--continuous", "--interval-seconds", "3600"],
                "data/prospecting/fabric_run.log"),
 }
+
+
+def launch_argv(argv, today: str) -> list:
+    """The argv with LAUNCH_DATE resolved to `today` (threaded in)."""
+    return [today if a == LAUNCH_DATE else a for a in argv]
 
 
 #: Shared code every loop's behaviour depends on — a change here restarts
@@ -189,6 +202,8 @@ def start(name: str, quiet: bool = False) -> str:
     if rec and _alive(rec):
         return f"{name}: already running (pid {rec['pid']}) — skipped"
     argv, log = LOOPS[name]
+    import datetime as _dt
+    argv = launch_argv(argv, _dt.date.today().isoformat())
     os.makedirs(PID_DIR, exist_ok=True)
     logpath = os.path.join(ROOT, log)
     os.makedirs(os.path.dirname(logpath), exist_ok=True)

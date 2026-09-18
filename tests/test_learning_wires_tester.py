@@ -272,3 +272,16 @@ def test_no_empty_box_at_the_new_tester_call_sites():
     files = [REPO / "scripts" / n for n in
              ("loop_tester.py", "t1_paper_run.py", "t2_live_run.py")]
     assert audit.stub_calls(files) == []
+
+
+def test_the_daemons_launch_on_the_launch_date_not_a_literal():
+    """Found 2026-09-18: the launcher carried literal --run-on dates, so
+    every restarted tester/fabric ran its first cycle two weeks in the
+    past (the first learning row on the record said cycle_on 2026-09-03)."""
+    dm = _script("daemon_manager.py")
+    for name, (argv, _log) in dm.LOOPS.items():
+        assert dm.LAUNCH_DATE in argv, name
+        assert not any(len(a) == 10 and a[4] == "-" and a[7] == "-" and a[:4].isdigit()
+                       for a in argv), f"{name}: a literal date in the launcher"
+    argv = dm.launch_argv(dm.LOOPS["tester"][0], "2026-09-18")
+    assert argv[argv.index("--run-on") + 1] == "2026-09-18"

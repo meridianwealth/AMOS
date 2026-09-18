@@ -393,6 +393,71 @@ def main() -> int:
         pass
     buckets.save(buckets_path)
 
+    # The fabric's learning edges (item 14 S2, 2026-09-18). Three acts,
+    # each guarded so a learning failure never breaks the tick and each
+    # failure is PRINTED, never swallowed silently:
+    #   1. hand_off rows — the ledger's record that a table row became a
+    #      strategy (the join P1/P3/P6 all run through; it had 0 rows);
+    #   2. the two ledger folds — data-gate feedback (P6, the spec's
+    #      `data_gate_feedback` node) and pipeline latency (P-R23) —
+    #      written as a report; feeding the ready-rate into the index is
+    #      a change to a ruled formula and is NOT taken here;
+    #   3. boundary learning — decay flags and the odds refold every
+    #      tick; router credits, bucket vindication, the stamp-weight
+    #      step and the cut recompute at a phase boundary only.
+    learning: dict = {}
+    _tick_id = args.tick or on
+    # DEFECT FOUND BY THE FIRST LIVE TICK (2026-09-18-s2), KEPT AS A NOTE:
+    # the rows were first loaded through targeting_table.load, which
+    # returns the TABLE object, not its rows; the guard reported the
+    # TypeError instead of swallowing it. The dict-row loader the creation
+    # loop already uses is the one to share.
+    from adaptive_apex.prospecting.creation_universe_sync import (
+        load_targeting_rows as _load_rows)
+    _rows = _load_rows(str(OUT / "targeting_table.json"))
+    try:
+        from adaptive_apex.prospecting.handoff import sync as handoff_sync
+        _gate_path = REPO / "data" / "loop_state" / "bg_data_gate.json"
+        _gate = (json.loads(_gate_path.read_text(encoding="utf-8"))
+                 .get("records", {}) if _gate_path.exists() else {})
+        learning["handoff"] = handoff_sync(
+            ledger=FabricLedger(OUT / "fabric_ledger.jsonl"), on=on,
+            tick=_tick_id, pool_path=REPO / "data" / "trials" / "kc4_pool.jsonl",
+            table_rows=_rows, snapshot_nodes=snapshot.all_nodes,
+            gate_records=_gate)
+    except Exception as exc:
+        learning["handoff_error"] = f"{type(exc).__name__}: {exc}"[:200]
+    try:
+        from adaptive_apex.prospecting.ledger_folds import (
+            gate_feedback, pipeline_latency)
+        _entries = FabricLedger.read_all(OUT / "fabric_ledger.jsonl")
+        _rates, _rates_basis = gate_feedback(_entries)
+        _lat, _lat_basis = pipeline_latency(_entries)
+        (OUT / "gate_feedback.json").write_text(json.dumps({
+            "on": on, "ready_rate_by_patch": dict(_rates),
+            "basis": _rates_basis,
+            "use": ("P6 / data_gate_feedback: recorded; the index term is "
+                    "a ruled-formula change, not taken here"),
+            "pipeline_latency": {k: dict(v) for k, v in _lat.items()},
+            "latency_basis": _lat_basis}, indent=1, sort_keys=True),
+            encoding="utf-8")
+        learning["gate_feedback"] = {"patches": len(_rates)}
+    except Exception as exc:
+        learning["gate_feedback_error"] = f"{type(exc).__name__}: {exc}"[:200]
+    try:
+        from adaptive_apex.prospecting.boundary_learning import (
+            run as boundary_run)
+        from adaptive_apex.prospecting.phase_calendar import (
+            previous_tick_on)
+        _prev = previous_tick_on(OUT / "loop_progress.jsonl", before=on)
+        learning["boundary"] = boundary_run(
+            REPO, on=on, previous_on=_prev,
+            ledger_path=OUT / "fabric_ledger.jsonl",
+            table_rows=_rows)
+    except Exception as exc:
+        learning["boundary_error"] = f"{type(exc).__name__}: {exc}"[:200]
+    print("learning:", json.dumps(learning, default=str)[:1200])
+
     # The Look->Make universe bridge (addendum 210): derive the creation
     # loop's synced universe from the screened graph — AFTER buckets.save,
     # because the sync reads the verdicts from DISK (ordering bug caught

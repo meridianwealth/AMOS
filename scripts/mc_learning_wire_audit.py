@@ -85,7 +85,15 @@ EDGES = [
      "adaptive_apex.research.family_fade", "whole_family_fade", None),
     ("C4", "creation", "v21 edges", "-",
      "scorecard -> edge_map: regime weights from forward data only",
-     "adaptive_apex.research.edge_map", "*", None),
+     # CORRECTED 2026-09-18 (item 14 S2, after the wire was built): the
+     # row carried the module with symbol "*", which `called_in_closure`
+     # can never grade above PRESENT (its own stated limit). The concrete
+     # symbol the edge runs through is named now, AFTER the wire exists —
+     # never before, so a correction cannot manufacture a grade.
+     # `estimate` is called by research/creation_feedback.regime_weights
+     # for the in-sample map (F20, on the judged row) and the FORWARD map
+     # (paper returns x filtered labels, once per process).
+     "adaptive_apex.research.edge_map", "estimate", None),
     ("C5", "creation", "v21 edges", "R-CL-14",
      "scorecard -> tier_budget: hit-rate per tier -> re-rule split",
      "adaptive_apex.research.tier_budget", "opening_split", None),
@@ -97,13 +105,37 @@ EDGES = [
      "adaptive_apex.research.judge", "g3_predicted_retention", None),
     ("C8", "creation", "v21 edges", "-",
      "forward_results -> pilot_test: retention shortfall -> revisit minimums",
-     "adaptive_apex.research.pilot_test", "*", None),
+     # CORRECTED 2026-09-18 (item 14 S2, after the wire was built): the
+     # row carried the module with symbol "*", which `called_in_closure`
+     # can never grade above PRESENT (its own stated limit). The concrete
+     # symbol the edge runs through is named now, AFTER the wire exists —
+     # never before, so a correction cannot manufacture a grade.
+     # The station (`run_pilot`) was always reached; the FEEDBACK is its
+     # `minimum_trades_provenance`, which now rides
+     # creation_feedback.min_trades_for's text naming the family's g3
+     # retention evidence (data/forward/g3_resolutions.jsonl). This audit
+     # grades reach, not the content of an argument — stated limit.
+     "adaptive_apex.research.pilot_test", "run_pilot", None),
     ("C9", "creation", "v21 edges", "-",
      "forward_results -> regime_detect: live regime lag vs F28",
-     "adaptive_apex.runtime.regime_exit", "*", None),
+     # CORRECTED 2026-09-18 (item 14 S2): first anchored on
+     # runtime.regime_exit — the SAME mis-naming addendum 308 corrected
+     # for T3 and C12. regime_exit answers "is this regime about to end?";
+     # the F28 regime-lag dial is research/regime_lag.measure_lag, called
+     # in loop_background.class_dial, and the live-vs-dial comparison is
+     # creation_feedback.live_lag_vs_dial (bg_regime_lag_live.json).
+     "adaptive_apex.research.regime_lag", "measure_lag", None),
     ("C10", "creation", "v21 edges", "-",
      "forward_results -> data_gate: cost/feasibility grade update",
-     "adaptive_apex.research.data_gate", "*", None),
+     # CORRECTED 2026-09-18 (item 14 S2, after the wire was built): the
+     # row carried the module with symbol "*", which `called_in_closure`
+     # can never grade above PRESENT (its own stated limit). The concrete
+     # symbol the edge runs through is named now, AFTER the wire exists —
+     # never before, so a correction cannot manufacture a grade.
+     # `evaluate` runs per instrument in loop_background (record-only,
+     # gates nothing; data/loop_state/bg_data_gate.json), which the
+     # fabric's hand_off rows read for 'gate: ready' / 'not-ready'.
+     "adaptive_apex.research.data_gate", "evaluate", None),
     ("C11", "creation", "v24 overlay", "R-CL-28",
      "simplicity gate: M must beat BH(B) and S(B)",
      "adaptive_apex.research.simplicity_gate", "run_simplicity_gate", None),
@@ -115,7 +147,15 @@ EDGES = [
      "adaptive_apex.research.simplicity_gate", "SimplicityVerdict", None),
     ("C13", "creation", "v24 overlay", "R-CL-30",
      "spawner consumes P-R38 stamps for family x bar priors",
-     "adaptive_apex.research.spawn_priors", "*", None),
+     # CORRECTED 2026-09-18 (item 14 S2, after the wire was built): the
+     # row carried the module with symbol "*", which `called_in_closure`
+     # can never grade above PRESENT (its own stated limit). The concrete
+     # symbol the edge runs through is named now, AFTER the wire exists —
+     # never before, so a correction cannot manufacture a grade.
+     # `family_bar_prior` reorders each class queue in loop_background
+     # through creation_feedback.prior_order — a stable sort, never a
+     # filter, never visible to the judge.
+     "adaptive_apex.research.spawn_priors", "family_bar_prior", None),
 
     # ---- PROSPECTING FABRIC: v4 + v5 overlay
     ("P1", "fabric", "v4 return_router", "-",
@@ -136,7 +176,14 @@ EDGES = [
      "adaptive_apex.prospecting.return_router", "MaturedOutcome", None),
     ("P6", "fabric", "v4 data_gate_feedback", "P-R9",
      "fabric learns which markets are data-rich, not just edge-rich",
-     "adaptive_apex.prospecting.frontier", "*", None),
+     # CORRECTED 2026-09-18 (item 14 S2): first anchored on
+     # prospecting.frontier with "*" — frontier.py is the open-lead queue
+     # and carries no data-gate feedback. The spec's `data_gate_feedback`
+     # node is carried by prospecting/ledger_folds.gate_feedback (its own
+     # docstring says so), now called each fabric tick and written to
+     # data/prospecting/gate_feedback.json.
+     "adaptive_apex.prospecting.ledger_folds", "gate_feedback",
+     "data/prospecting/gate_feedback.json"),
 
     # ---- TESTING LOOP: v3 + v4 overlay
     ("T1", "tester", "v3 post_test_outcomes", "-",
@@ -175,6 +222,18 @@ FEEDBACK_ARGS = {
     "profiles": "the F28 profiles (creation -> decay router)",
     "pool_returns": "the trial pool (deflation)",
     "held_map": "the held book map",
+    # Added 2026-09-18 (item 14 S2) — the feedback inputs the new wires
+    # carry; a literal empty at any of these is a new empty box.
+    "regime_returns": "per-regime returns (scorecard -> edge_map)",
+    "spawned": "spawn counts per tier (scorecard -> tier_budget)",
+    "survived": "survival counts per tier (scorecard -> tier_budget)",
+    "single_returns_by_member": "S(B) member series (simplicity gate)",
+    "bh_returns_by_member": "BH(B) member series (simplicity gate)",
+    "gate_records": "the creation loop's data-gate verdicts (hand_off)",
+    "period_rows": "the tester's period rows (live dials / fades)",
+    "table_rows": "the targeting table rows (priors, boundary weights)",
+    "g3_record_rows": "g3 resolutions (retention -> pilot sizing)",
+    "live_by_sid": "live shortfalls per strategy (T-R8)",
 }
 
 
