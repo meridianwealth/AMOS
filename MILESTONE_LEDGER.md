@@ -32181,3 +32181,152 @@ on its first run.
 
 STATUS: measured, break-tested, proposed. Part 1 awaits nothing but a cue;
 part 2 awaits Hussain's ruling. Build order unchanged at 1-12.
+
+
+## Addendum 301 — THE LEARNING LOOP: FOUR CUTS IN SERIES, NOT ONE. The seam is buildable, its naive form is refuted, and the predictor it would score has a value of 221.8 on the record (2026-09-18)
+
+THE INSTRUCTION (Hussain, in session): "propose a solution backed with
+research and then breaktest your proposal... everything that we are doing
+should be modular, clean, lean and should have a compounding effect on our
+set of results." The preceding exchange had ended with me restating the
+problem in different words each time and proposing nothing; Hussain's words
+for that were exact — "you're talking gibberish."
+
+`scripts/mc_learning_loop_decision.py` (seven arms, committed, read-only)
+was built to REFUTE the proposal. It refuted the form I would have built,
+twice, and turned up a finding about the predictor that needs no build at
+all.
+
+THE HARNESS FOUND A DEFECT IN ITSELF FIRST, KEPT AS A NOTE IN THE FILE.
+Run 1's ARM 1 matched `\.resolve\(` and returned 107 files — `pathlib.
+Path.resolve()`, none of them about predictions. A pattern loose enough to
+hit the standard library is not a search; it is a wall of noise that reads
+as a finding. This is the third harness-defect of this shape in three
+sessions (the mirror, the silent pass, now the loose pattern), and the
+first two are guarded BY NAME in this file: self-exclusion is asserted to
+have fired exactly once, and `main` REFUSES to print a summary if any arm
+returned no verdict.
+
+THE GAP, NAMED BEFORE ANY BUILD (R3). Apex predicts, and never checks.
+`g3` — predicted retention, OOS/IS — is computed at every creation
+judgement and written to a JSONL row and a spreadsheet cell. **Nothing has
+ever compared it to what the strategy went on to do.** What the system does
+in its absence: it accumulates outcomes in one store, predictions in
+another, and 899 lessons in a third, and draws no line between any of them.
+
+THE MEASUREMENT: FOUR CUTS IN SERIES, each sufficient on its own to stop
+the loop. I had been describing this as one cut.
+
+  1. PATH. The tester appends 2,046 T1 period rows to
+     `data/tester/telemetry.jsonl`. The decay monitor — the only consumer
+     of forward evidence, carrying the ruled R-CL-12 attribution router —
+     reads `data/forward/telemetry.jsonl`, which holds **1 row**, a
+     PLACEHOLDER dated 2026-08-28. `processed.jsonl` holds 1 row. The
+     router has attributed one placeholder in its life.
+  2. SILENT ZERO. 942 of 2,046 period rows (**46.0%**) carry
+     `running_score == 0.0`. `t1_paper.paper_running_score` returns None
+     below 20 equity points and None at zero variance — a RULED refusal,
+     in its own words *"a score on a handful of bars is noise wearing a
+     number"*. `scripts/t1_paper_run.py:110` converts that None to 0.0.
+     **This is not sloppiness about absence; it is a deliberate refusal
+     being discarded at the call site.** Three strategies (S-BG-7685,
+     S-BG-7900, S-BG-7903) are 171-for-171 zeros and have no recoverable
+     outcome at all.
+  3. NO DECLINE STATISTIC. `running_score_fell` is the sole input to
+     ROUTE_DECAY, the route that retires a faded strategy. Its only
+     producer, `connectors/venue_telemetry.py:253`, hardcodes it `False` —
+     beside `observed_drawdown: None`, which is honest about the same
+     ignorance. One field says "unknown", the next says "no".
+  4. NO PROFILE. `run_decay_monitor.profiles_from_calibration()` reads
+     `f28_cost_dial` and four siblings from `judge_calibration.jsonl`.
+     Those keys **do not exist in that file's schema** — non-null on 0 of
+     83 rows. Every dial resolves None for every strategy; only
+     `bad_luck_dial_drawdown` gets a value, and only from the a-priori
+     0.25 fallback. And the 83 calibrated strategies are a **disjoint
+     population** from the 8 under test: overlap zero.
+
+THE ROUTER ALREADY GUARDS THE DANGER I WAS ABOUT TO NAME. `attribute()`
+raises `ForwardFeedbackRefused` when no dial can be compared, saying so in
+its own words: attribution over an empty profile *"would route every fade
+to 'genuine decay' and retire strategies on missing instrumentation."* So
+wiring the tester into the decay monitor today is not dangerous. It is a
+certified no-op — every row would raise. That is cut 4 doing its job, and
+it is why "wire the two telemetry files together" is the wrong build.
+
+WHAT IS RESOLVABLE TODAY, which rescued the proposal after the calibration
+file killed it. `data/loop_state/bg_passes.jsonl` — the creation loop's own
+12 pass records — carries `g3` on **12 of 12**, and **7 of the 8** tested
+strategies are in it. The prediction source is the creation loop's pass
+ledger, not the calibration file. Of those 7, **4** have a measurable
+outcome today; the other 3 are cut 2's all-zero strategies.
+
+ARM 4 REFUTED THE NAIVE SEAM. `g3 = out_of_sample / in_sample`
+(`research/judge.py`), computed at `scripts/loop_background.py:539` from
+`m_dev` and `mean(held)`. **Neither input is persisted** — the pass row
+carries the ratio and none of `g3_in_sample`, `g3_out_of_sample`, `m_dev`
+or `g2_sharpe`. The T1 side is `PAPER_WEIGHT * annualised Sharpe`, which is
+neither the creation score nor g3's denominator. So a seam dividing a paper
+Sharpe by `g2_creation_score` would compare two different quantities and
+score the judge against noise. R1's rule applied to a record rather than a
+proposal: **the prediction was persisted; its basis was not.**
+
+ARM 7 — THE FINDING THAT NEEDS NO BUILD, and the one I would have missed by
+building first. Across the 75 g3 values on disk: min **-9.08**, median
+**1.13**, max **221.82** (S190). **53% predict the edge GROWS out of
+sample**; 23% predict it more than doubles; 8% are negative.
+R1 — BASIS: **primary source cited**, McLean & Pontiff (2016), already
+cited by `research/edge_decay.py` for this exact quantity — 97
+reconstructed predictors, ~26% lower out-of-sample, i.e. retention ~0.74.
+`g3_predicted_retention` guards `in_sample_score <= 0` and returns None; it
+does NOT guard in-sample NEAR zero, and the ratio is unbounded, so a
+near-zero denominator manufactures a spectacular retention out of noise.
+**221.8 is not a prediction. It is a division.**
+
+THE PROPOSAL, narrowed by its own break-test, in three SEPARABLE parts.
+
+PART A — PASS THE REFUSAL THROUGH. NO RULING NEEDED; it is a defect by the
+estate's own standing rule (`cost_registry`: no default, no nearest match,
+no silent zero). `t1_paper_run.py:110` stops converting None to 0.0 and
+`telemetry_store.write_period` takes `Optional[float]`, so a never-scored
+period reads absent. ~half a day plus a test that a never-traded strategy
+reads absent, not zero. GETS US: 46% of the forward record stops asserting
+a measurement it does not have, and 3 of 8 strategies become resolvable.
+
+PART B — PERSIST THE PREDICTION'S BASIS. NO RULING NEEDED; R1 verbatim.
+`loop_background.py` writes `g3_in_sample` and `g3_out_of_sample` beside
+`g3`. Two dict keys. GETS US: ARM 4's RED turns green for every future
+pass, and ARM 7's 221.8 becomes diagnosable — an implausible ratio can be
+told from a real one only by its denominator. The 7 existing predictions
+stay un-rescaled unless the loop is re-run; it is deterministic and the
+data is cached, so that is a re-run, not a reconstruction.
+
+PART C — THE SEAM. One module that registers each creation prediction in
+the EXISTING `runtime/prediction_ledger.py` at pass time and resolves it
+against the measured paper outcome at a stated horizon, scoring through
+`scenarios/prediction_scoring.py`. **It builds no new store** — the ledger,
+the scorer, the router and the lesson ledger all exist and are ruled. At
+n=4 it establishes NOTHING about whether g3 is any good, and saying
+otherwise would be overclaiming. It is a START-THE-CLOCK build: every
+future creation pass adds one scorable row with no further work.
+
+SEQUENCING, and it is not arbitrary: A and B are preconditions, not
+companions. Building C first would score four predictions against a
+poisoned outcome column on an unrecorded scale, and the first thing the
+loop would learn is wrong.
+
+THE OTHER FINDING, recorded and not solved here: the lesson ledger holds
+**899 lessons, 899 unresolved (100%)** — 746 `intake_mismatch`, 151
+`data_revision`, 1 from the router (the placeholder). `lesson_ledger.py`'s
+own docstring quotes K2-3 for the state it was built to end: *"a record of
+noticing rather than of learning."* That is what the data shows today. It
+is a separate gap with a separate route and is not in this proposal.
+
+WHAT IS NOT MINE TO DECIDE. Nothing in A or B — both are defects under
+standing rules already in force. C is a build, not a governance act, but it
+is also not started without a cue.
+
+SUITE: 4,375 passed, 7 skipped before this entry; the harness is a
+read-only script under `scripts/` and adds no tests.
+
+STATUS: proposed, break-tested, refuted twice and narrowed accordingly.
+A and B await a cue; C awaits A and B. Build order unchanged at 1-12.
