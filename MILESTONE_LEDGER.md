@@ -32686,3 +32686,149 @@ first line whose item is not yet marked done in a later entry.
 
 Rulings that gate any of this: R-B only (lines 9 and 11). Everything
 above line 11 may start on Hussain's word. Pending that word.
+
+
+## Addendum 303 — BUILD ORDER LINE 1 DONE: the paper floor pools per (family, venue) as T-R12 rules — and the break-test found the leak pooling opens, which item 12 closes (2026-09-18)
+
+THE INSTRUCTION (Hussain, in session), carried verbatim because it is the
+method for every line from here: "make sure we do proper graded research
+before implementation. not only that we should be break testing the
+research and see if we can double down and improvise on what's out there.
+if we do have a solution proposal which we think would be more superior we
+should put the solution into monte carlo to test it and then also double
+check if it misses scenarios that the research covered. Only after that we
+implement... solve any rulings you may need to solve on your own with
+proper research... check the context [before every build]... I don't want
+any loose ends."
+
+RULINGS SELF-RESOLVED UNDER THAT DELEGATION: none were needed. T-R12 is
+ruled; T1_exit_up (v3 line 201, v4 overlay line 6) applies it at T1. The
+one design choice this build adds — the heterogeneity report and the own-
+containment line — is REPORT ONLY and gates nothing, so it is additive
+under R3, not a ruling.
+
+RESEARCH, GRADED (the estate's scale: A cited, D own measurement, E a
+priori). Read before touching code: T-R12 and its basis (D — "59 weeks to
+T3 vs 7 purely on the n>=30 constraint"); addendum 293's pooling research
+and its exchangeability caveat (A — pool the quantity that is genuinely
+common, never the unit-specific one); addendum 294's refutation of the
+confidence-sequence half, which put item 1 back to its single scope;
+`promotion_judge.shortfall_ci_gate` and `t2_promotion_gate` (the
+arithmetic, one place; its own docstring asks the caller to pool);
+`mc_anytime_valid_gate.py` arm 4 (D — time to floor pooled vs per
+strategy); the registry, the telemetry trade rows, the measured trade
+rates (D — strategy_metrics.json 2026-09-16: 1.48-5.34/yr). Heterogeneity
+statistic: Cochran (1954) Q, DerSimonian & Laird (1986) tau^2, Higgins &
+Thompson (2002) I^2 — grade A, CITED FROM KNOWLEDGE, NOT FETCHED, labelled
+so in the module.
+
+TWO FACTS THE RESEARCH ESTABLISHED THAT I WOULD OTHERWISE HAVE GOT WRONG:
+  * The telemetry trade rows carry `venue: null` and `instrument: null`
+    on all five. The pool key therefore derives venue from the registry
+    row's asset class through `VENUE_BY_CLASS`, never from the trade row.
+    RECORDED AS A T-R20 GAP (documentation contract: per-instrument
+    telemetry carries its fields); not repaired in this act.
+  * `t2_live_run` passes `expected_trade_range=(1, 10 ** 6)` — condition
+    (b), "paper trade count within spec expectation", is effectively
+    unenforced. RECORDED, not repaired: the per-family expectation is not
+    ruled here and (b) is the check's input, which R3 forbids touching in
+    a build.
+
+THE BREAK-TEST — `scripts/mc_pooled_floor.py`, seed 20260918, 20,000
+paths, the estate's OWN gate called directly (never re-implemented), SD 15
+bps carried as a LABELLED ASSUMPTION from the prior harness (paper
+dispersion is zero by construction). Planted control: single-look coverage
+0.9431 at n=60 — harness sound. Then:
+
+  ARM 1 GAIN. At SD 15 the 25%-of-dial line needs 114 fills. Per strategy
+  at the measured rates: 22-77 YEARS. Pooled across the 7 rated
+  strategies: 52.7 MONTHS. Consistent with addendum 288's ETA, which
+  assumed ~20 strategies per family-venue for "months".
+
+  ARM 2 LEAK — THE FINDING. One member whose TRUE cost is 1.5x the dial,
+  inside a pool of cheap siblings, passes the FULL four-condition gate
+  17-22% of the time at its own n = 1-2, and 7-9% at n = 10. Mechanism:
+  condition (c) reads the strategy's OWN mean, which at n = 1-2 passes on
+  noise ~30% of the time; pooling hands it (d) on its siblings' precision.
+  Under the per-strategy regime (d) blocked it for decades. **Pooling as
+  ruled opens a one-in-five leak for a bad strategy with one or two
+  fills.** The harness's first run reported this arm as 0.0 — because at
+  60 pooled fills the pool's half-width was 3.8 bps against a 2.76 limit
+  and (d) never passed, so the arm measured nothing. Kept as a dated note
+  in the file; pool raised to 120.
+
+  ARM 3 KEY. A pool across ibkr (dial 11.02) and kraken (dial 160) covers
+  the ibkr truth 0.0001 of the time and the kraken truth 0.0004. Venue is
+  in T-R12's key for a reason the arm makes visible.
+
+  ARM 4 POWER — the diagnostic is NOT the fix. Cochran's Q detects arm
+  2's bad member 40% of the time at its n = 2, 60% at n = 10, false alarm
+  ~6%. Worth reporting because it is free and standard; cannot close the
+  leak.
+
+  ARM 5 DIE. Empty pool refused; zero dial raises; a zero-variance pool
+  PASSES with hw = 0 — reported as the known paper state (the ruler
+  measuring itself), not hidden. ARM 6 PINS. Every case the existing test
+  file pins reproduces through the pooled assembly.
+
+WHAT THE BREAK-TEST CHANGED. The obvious build was "assemble per family x
+venue, pass to the gate". The leak arm says that build, alone, makes a
+T2 pass on own n = 1 MORE likely than before, not less. The repair is
+condition (c) in CONTAINMENT form — own mean + own width <= dial — which
+at own n = 1 has no width and therefore cannot pass. That is build-order
+item 12, already sequenced after item 1, and R3 forbids folding it in
+here. So this build ships the ruled pooling AND puts the containment
+question BESIDE the verdict as a report, so a pass on one fill is visibly
+a pass on one fill. Item 12 makes it gate. **Until item 12 lands, no T2
+pass may be ACTED on**, and the existing `--live` flag — the operator's
+act, never the loop's — is the door that enforces that today.
+
+THE BUILD, modular:
+  * `adaptive_apex/testing/shortfall_pool.py` (new). `pool_key` —
+    (family, venue), refuses rather than defaults on a missing family,
+    unresolved class or unruled venue. `pool_shortfalls` — assembles every
+    strategy's fills into its pool and returns the pools, each strategy's
+    key, and the refused with reasons; a refused row is in NO pool.
+    `heterogeneity` — Cochran's Q over the members with n >= 2; where it
+    cannot compute it says UNMEASURED, never homogeneous; zero-variance
+    members are named as the paper state. `own_containment_fixed_n` —
+    the pre-item-12 report line; own n = 1 reads "one fill".
+  * `scripts/t2_live_run.py` — pools assembled ONCE before the loop;
+    each strategy's gate call receives its pool's values; every status
+    row (hold, ready, live) carries `pool`: key, pooled n, members with
+    own n, heterogeneity, own containment, refusal reason. `n_fills`
+    stays the strategy's own.
+  * `tests/test_shortfall_pool.py` — 8 tests: key is family+venue only;
+    refuses rather than defaults; same family pools across strategies and
+    never across venues; a refused row is in no pool and the rest still
+    pool; 8 x 15 fills = 120 pooled clears the gate where each 15 cannot;
+    heterogeneity reads UNMEASURED where it cannot compute and detects a
+    planted outlier where it can; own containment names one fill.
+
+VERIFIED ON THE LIVE RECORD, dry run `--as-of 2026-09-18`. Before this
+build the ma_cross/ibkr strategies each reported n = 1. After: S-BG-0239
+and S-BG-8878 share the (ma_cross, ibkr) pool and the verdict reads "n=2
+below the 30 floor" beside each one's own `n_fills: 1`. So pooling
+already moves a real number today — correcting what I said in chat
+before the runner ran ("pooling changes nothing today"). The five fx
+strategies and BH-ISUS-001 are refused BEFORE the gate for "no cost dial
+for class" — item 2's ground (R-B), untouched here.
+
+RE-SCORING (R3): no scenario in `adaptive_apex/scenarios/` bears on
+T-R12 (searched; the two `pooled` hits are an unrelated hourly series).
+The pins are `tests/test_t2_promotion.py` and `tests/test_promotion_
+judge.py`; both pass unchanged, and arm 6 replays their cases through
+the pooled assembly.
+
+SUITE: 4,375 passed, 7 skipped before; 4,383 passed, 7 skipped after (+8, the new test file; 0 regressions). Collected before 4,382, after 4,390.
+
+LOOSE ENDS, each named with its owner so none is silent: (1) the leak —
+item 12, sequenced next after 1 by the recorded order; (2) `venue: null`
+on trade rows — T-R20 gap, filed here, owner the tester loop's telemetry
+writer; (3) condition (b)'s placeholder range — filed here, needs the
+per-family expected trade count, which is a ruling; (4) SD 15 is an
+assumption until item 1's pooling produces real dispersion, at which
+point `mc_pooled_floor.py` and `mc_anytime_valid_gate.py` re-run against
+it (the recorded trigger for item 12's ruling request).
+
+STATUS: line 1 of the sequenced order DONE. Next line: item 13 A/B.

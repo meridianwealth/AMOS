@@ -39,6 +39,8 @@ from adaptive_apex.testing.asset_access import (        # noqa: E402
     asset_class_of, legs_of)
 from adaptive_apex.testing.budget_estimator import (    # noqa: E402
     estimate_budget)
+from adaptive_apex.testing.shortfall_pool import (      # noqa: E402
+    own_containment_fixed_n, pool_shortfalls)
 from adaptive_apex.testing.promotion_judge import (     # noqa: E402
     t2_promotion_gate)
 from adaptive_apex.testing.t2_live_gate import (        # noqa: E402
@@ -194,16 +196,41 @@ def main() -> int:
     strategies = [json.loads(l) for l in
                   REG.read_text(encoding="utf-8").splitlines() if l.strip()]
     status = {}
+    # T-R12: pool per (family, venue) BEFORE the gate — the assembly the
+    # gate's own docstring asks its caller for and nobody did. Each pool
+    # carries who is in it and each member's own n (item 1, addendum 303).
+    class_of = {s["strategy_id"]: asset_class_of(legs_of(s)[0])
+                for s in strategies}
+    fills_by_sid = {s["strategy_id"]: _paper_fills_bps(s["strategy_id"])
+                    for s in strategies}
+    pools, key_of, pool_refused = pool_shortfalls(
+        strategies, fills_by_sid, class_of=class_of,
+        venue_by_class=VENUE_BY_CLASS)
     for s in strategies:
         sid = s["strategy_id"]
-        cls = asset_class_of(legs_of(s)[0]) or "unknown"
+        cls = class_of[sid] or "unknown"
         dial = COST_DIAL_BPS.get(cls)
         if dial is None:
             status[sid] = {"state": "REFUSED",
                            "why": f"no cost dial for class {cls!r}"}
             continue
-        fills = _paper_fills_bps(sid)
+        fills = fills_by_sid[sid]
         budget = _budget_for(s, cls, dial)
+        pool = pools.get(key_of.get(sid))
+        pooled = list(pool.values) if pool is not None else fills
+        het = pool.heterogeneity if pool is not None else None
+        pool_report = {
+            "pool_key": list(key_of[sid]) if sid in key_of else None,
+            "pooled_n": len(pooled),
+            "pool_members": dict(pool.members) if pool is not None else {},
+            "heterogeneity": (
+                {"computable": het.computable, "members_used": het.members_used,
+                 "q": het.q, "df": het.df, "i2": het.i2,
+                 "tau2_bps2": het.tau2_bps2, "exceeds_95": het.exceeds_95,
+                 "note": het.note} if het is not None else None),
+            "own": own_containment_fixed_n(fills, cost_dial_bps=dial),
+            "pool_refused_reason": pool_refused.get(sid),
+        }
         gate = t2_promotion_gate(
             parity_streak_unbroken=_parity_streak_unbroken(sid),
             paper_trade_count=len(fills),
@@ -211,10 +238,11 @@ def main() -> int:
             paper_shortfall_mean_bps=(sum(fills) / len(fills)
                                       if fills else None),
             cost_dial_bps=dial,
-            pooled_shortfalls_bps=fills)
+            pooled_shortfalls_bps=pooled)
         if not gate.passed:
             status[sid] = {"state": "HOLDING_AT_T1", "why": gate.reason,
-                           "n_fills": len(fills), "budget": budget}
+                           "n_fills": len(fills), "budget": budget,
+                           "pool": pool_report}
             continue
         try:
             require_authority(SIGNOFF_CLASS.get(cls, cls))
@@ -228,9 +256,10 @@ def main() -> int:
             status[sid] = _live_order(legs_of(s)[0], cls,
                                       envelope["pilot_notional_gbp"],
                                       sid, args.as_of)
+            status[sid]["pool"] = pool_report
         else:
             status[sid] = {"state": "READY_AWAITING_LIVE_FLAG",
-                           "dry_order": order,
+                           "dry_order": order, "pool": pool_report,
                            "note": "transport wired (live_factory -> "
                                    "submit_order); --live is the "
                                    "operator's act, never the loop's"}
