@@ -33315,3 +33315,52 @@ script.
 
 STATUS: line 5 (item 14) — S1 DONE, S2 two of twenty-three wires DONE.
 Next: the remaining S2 wires, then S3-S5 (the nightly checker).
+
+*HANDOVER, 2026-09-18, end of session (append; read this FIRST on resume,
+then addenda 303-308 for the detail):*
+
+1. RUN THE SUITE WITH THE 3.14 INTERPRETER, not `python`:
+   `C:\Users\info\AppData\Local\Python\pythoncore-3.14-64\python.exe -m
+   pytest tests/ -q` — expected 4,421 passed, 7 skipped (~7-9 min; run
+   in the background). The repo `.venv` points at a Python that does not
+   exist on this machine. Memory file `project_python_interpreter.md`.
+2. HEAD is cbac0bb (six build commits today: 4d0f7ad, f06d109, e1b4784,
+   c536cf6, 5f16b5f, cbac0bb; ruling 4b67715). The sequenced build order
+   is the dated addition above addendum 303; lines 1-4 DONE, line 5
+   (item 14) S1 DONE and S2 two of twenty-three wires DONE.
+3. NEXT ACTION: item 14 S2, the remaining 21 wires. Start with the
+   fabric's `prospecting/return_router.py` (`bucket_vindication`,
+   `passing_vindication_step`, `ReturnRouter`) into `scripts/run_
+   prospecting.py`'s tick. Run `scripts/mc_learning_wire_audit.py` FIRST
+   — its table is the worklist (every PRESENT row) and its grades are the
+   acceptance test. Hussain's rule for these: BUILD AND WIRE
+   UNCONDITIONALLY; "could anything have come in?" is asked by the
+   checker (S3-S5), never by the wire. Most fabric edges will run against
+   nothing today (5 fills vs floor 30; 0 multi-instrument passes) and
+   that is correct.
+4. THE METHOD IS RULED (addendum 303, verbatim; memory
+   `feedback_build_method_2026_09_18.md`): graded research -> break-test
+   built to REFUTE (mirror, silent-pass, loose-pattern guards) -> MC only
+   where a distribution exists -> build modular -> full suite after each
+   file -> addendum with the instruction verbatim, defects dated, loose
+   ends with owners. Inventory `--check` BEFORE grading anything absent
+   (addendum 308 shows what happens otherwise). Mark self-resolved
+   rulings; never self-resolve one a record reserves externally (DR02
+   item 5 -> Sharia authority).
+5. DO NOT REDO: the audit table's three "absent" edges are corrected
+   (308); the g4/g5 stubs are fed (308); 13A's declared-absence form is
+   already being written by the live tester loop; pooling stays with its
+   leak open until item 12 by ruling (4b67715).
+6. LIVE STATE TO KNOW: all three daemons restart on any change to code
+   they import (item 6) — expect a restart on your first commit; the
+   creation loop writes `bg_progress/bg_failures/kc4_pool` mid-suite,
+   which once flaked `test_l_metamorphic` (307: filed, not edited).
+   `data/cache/` and `data/compliance/` are UNTRACKED — the fetched
+   holdings, fundamentals and the ratio report are local records; the
+   fetchers and their logs are the code. `ISUS` has no cached series
+   under its registry name (held book excludes BH-ISUS-001 until fixed).
+7. OPEN RULINGS: R-B (lines 9 and 11). Five PASS names over the S&P debt
+   line and DR02 item 5 are on the record for the Sharia authority, not
+   for a build.
+8. TOOL QUIRK: the Bash tool truncates very long heredocs — write long
+   scripts to the scratchpad with Write and run them from there.
