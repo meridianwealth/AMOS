@@ -34107,3 +34107,30 @@ Recorded here because the dated ledger entry is the record of a ruling
 Applying the signatures (fixture keys, worksheet rows, schema regeneration,
 the fixture's stage words, the body route) is the next build block and is
 recorded there, not here.
+
+## Addendum 315 — THE SIGNED CRs APPLIED: contract 1.11.0, law 1 amended for a read-only vault body route, the const page shows ARCH-06 sections verbatim (2026-09-18)
+
+Follows addendum 314 (the rulings). Charter side only except one fresh emit;
+nothing in this repo's code changed.
+
+APPLIED (charter): fixture keys `inputs`/`vault` as typed empties; the
+extractor's key count 59→61 and a DECLARED `strategies[].st` enum (CR-028 —
+derive-by-example cannot yield an enum); contract regenerated at 1.11.0;
+demo rows and `STAGES` migrated to the tester's words; sweep's version pin
+moved with the signed bump (306/0 held); CHARTER.md/CLAUDE.md law 1 amended:
+one read-only exception, `GET /vault/<note>.md`, verbatim display, never a
+fact, never cached, never written; bridge route (traversal refused, `.md`
+only); const page renders the note body escaped and unrendered. Census
+documents moved to 61 keys / 1.11.0.
+
+MEASURED: emit seq bumped, `meta.contract_version` 1.11.0; check_contract
+GREEN ("matches contract 1.11.0, 62 required keys"); charter_audit GREEN;
+mc_adapter GREEN; mc_render GREEN (PR1–PR6 with the body check) and
+`--plant-body` RED; live probe: §46 body on screen, 26,246 characters.
+
+LOOSE ENDS, WITH OWNERS: keying the 17 curated clauses to §NN (content
+research, next act); B3 drift-against-the-vault and B4 rules store (Tier B);
+A3b/A12 (emitter, bridge); Tier C; the checker's three writer-less states
+(D-2, parked).
+
+STATUS: rulings closed and applied. Next: clause keying, then B3/B4.
