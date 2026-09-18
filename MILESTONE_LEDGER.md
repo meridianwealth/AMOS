@@ -33786,3 +33786,125 @@ published from a series the emitter had already flagged UNRELIABLE.
 **STATUS: charter UI — 40 of 69 closed, gates at baseline, work committed
 (3e2f86d) and uncommitted in OneClick (nothing changed here but this entry).
 Next: the three rulings, then Tier A remainder.**
+
+
+## Addendum 312 — BUILD ORDER LINE 7 DONE: requirements DERIVED from the three loop specs by node, station and ruling id (item 7) — 141 requirements from 6 of 6 specs, graded nightly; ten ABSENT filed with spec-anchor locators; the register's own scope gap filed; the "what are we missing" list now runs itself (2026-09-18)
+
+Same method, same instruction. Research: one dossier (spec_scope as it
+stands, the finding inlets and their row schemas, the ruling register's
+API and what it cannot hold, the three specs' three different shapes,
+the citation and pin lists computed in full, the nightly chain end to
+end). Break-test: the derivation run against the live specs before it
+was hooked, which found four parser defects (below). No Monte Carlo: a
+derivation is a parse and a scan; there is no distribution to test.
+
+THE GAP, NAMED (R3). H35a's mechanism (health/spec_scope.py) grades a
+governing spec by the `.py` PATHS its text mentions. The creation,
+testing and prospecting specs name nodes, stations and ruling ids and
+almost no paths, so H35a reported "designed-absent 0; unclaimed
+packages 0" every night while — measured before this build — 6 of 95
+ruled mechanisms were cited nowhere in code and 30 of 95 were pinned by
+no test. That is the exact miss class the H35a amendment names
+("derivation scope narrower than governance scope") one level down.
+What the estate did in the gap's absence: mc_learning_wire_audit graded
+25 HAND-LISTED edges on demand, covering 9 ruling ids of 95. What the
+mechanism does that no check requires: a ruling added to a spec tomorrow
+enters the graded set with no edit anywhere.
+
+RULINGS SELF-RESOLVED: none. Decisions inside H35a's own text:
+  * requirement kinds: rulings (R-CL/T-R/P-R/M-R ids at their definition
+    line; WITHDRAWN/REVISED read in place — P-R41, T-R5, T-R6), nodes
+    (creation's `- id:` list; testing's and prospecting's `canonical:`
+    keys), stations (creation's checklist). Edges counted, not graded —
+    the learning-wire audit grades them by symbol.
+  * grades: ABSENT (no citation in adaptive_apex/scripts/tools) <
+    PRESENT (cited; docstrings count — a weak grade, said so) < WIRED
+    (pinned by a test OR cited in a module a standing loop reaches, via
+    the ONE import walker) < MEASURED (reached AND the reaching loop's
+    ledger has rows — weaker than the audit's per-store grade, labelled).
+  * a node is cited by its key, the mechanism id on its canonical line
+    (fabric.bucket_vindication -> bucket_vindication), a ruling id on
+    that line, or its stage token (T0); a node whose name is prose and
+    whose module cites none of these reads ABSENT — and the finding it
+    files asks for exactly that citation.
+  * PROVISIONAL first pass (the H65 precedent): ABSENT files G8 with a
+    real Locator (files = the spec anchor, at_commit = HEAD; a finding
+    without a locator is a complaint, H27 — every live row on disk had
+    locator null until tonight); the register's scope gap files one
+    G12; the unpinned (28) and unreached (8) lists are REPORTED on the
+    JSON and the report line, not filed — thirty orders against a WIP
+    cap of eight would bury the ten that matter, and whether "unpinned"
+    is a work order is the operator's call.
+  * guards: mirror (this module and its own test excluded by resolved
+    path, the count asserted, relative to where the scan ran); silent
+    pass (an empty derivation raises; every run prints N derived from M
+    of M specs); withdrawn never filed.
+
+BUILT
+  adaptive_apex/health/spec_requirements.py — derive_from_text /
+    derive_requirements / scan_citations / grade_all /
+    requirements_report -> data/health/spec_requirements.json (one row
+    per requirement with its evidence and file:line refs), one receipt
+    H35a.requirements (GREEN iff no ABSENT), findings via the CAPABILITY
+    inlet.
+  adaptive_apex/health/full_assurance.py — the section registered beside
+    H35a and BEFORE the work-order machine (so tonight's findings
+    persist); two report lines: the derivation line and the ABSENT list.
+  tests/test_health_spec_requirements.py — planted worlds for every
+    definition form, the withdrawn status, the trailing-comment key,
+    the canonical-tail citation, the grade ladder, the G8 locator, the
+    silent-pass refusal; one live smoke pinning 6 of 6 specs, >= 120
+    requirements, the register's missing R-CL-27/29/30.
+
+LIVE (first run, 2026-09-18)
+  requirements derived 141 — creation 16 nodes / 28 rulings / 12
+  stations, testing 7 nodes / 21 rulings, prospecting 15 nodes / 42
+  rulings — from 6 of 6 loop specs; grades MEASURED 115, PRESENT 8,
+  WIRED 5, ABSENT 10, WITHDRAWN 3. The ten ABSENT, each now a G8 work
+  order with the spec anchor as locator:
+    creation.node.not_ready_remedy (data_gate carries REMEDY_ROUTES and
+      never cites the node — a citation gap, likely, not a build);
+    prospecting.node.family_conditional_presence_screen;
+    prospecting.node.resource_governor (budget_governor.py — citation);
+    prospecting.ruling.P-R2, P-R12, P-R21, P-R31, P-R32;
+    testing.node.deployment_scheduler (testing/scheduler.py — citation;
+      addendum 309 already noted no standing loop imports it);
+    testing.ruling.T-R17 (hysteresis: cited in no code file at all).
+  Register scope (G12): ruling_register carries no id->code map, cannot
+  hold T-R/P-R/M-R ids by its own format, and lacks R-CL-27, R-CL-29,
+  R-CL-30 that the creation spec carries.
+
+DEFECTS FOUND BY THE BREAK-TESTS, KEPT AS DATED NOTES IN CODE
+  1 "id followed by ':' or '(alias'" missed the v24 amendment's `- "R-CL-
+    28 ..."` rows: 24 of 30 creation rulings -> the id as the line's
+    first token.
+  2 a top-level key with a trailing comment was not a key: the 12
+    stations and 2 testing nodes vanished.
+  3 nodes graded by their key alone read ABSENT while their mechanism
+    existed under the canonical id (18 ABSENT -> 10 after the needles).
+  4 the mirror guard demanded its own file in a planted repo that
+    cannot contain it; the expectation is now relative to the scan root.
+
+SUITE: 4,463 before; 4,466 passed, 7 skipped after (+5; the count moved
+by one more from the concurrent UI session, addendum 311). Two
+test_l_metamorphic cases failed in the full run and passed in isolation
+twice — the mid-suite daemon-write flake filed in addendum 307, not a
+regression. One planted-world pin (test_health_full_assurance degraded
+mode) caught the silent-pass guard firing on a root with NO loop spec;
+scoped to "specs in force and nothing derived" — defect 5, dated in code.
+
+LOOSE ENDS, WITH OWNERS
+  1 The ten ABSENT are work orders now — four look like citation gaps
+    (cite the node key in the implementing module's docstring), six are
+    rulings with no carrier; each is the nightly's to keep open until
+    the derivation grades it PRESENT.
+  2 full_assurance.py's hand-maintained SpecRequirement list (~40 rows)
+    coexists with this derivation; item 7 replaces its ROLE for the
+    three loop specs, not its rows — retiring it is the health spec's
+    call (v10 build order), stated here so two lists are not one.
+  3 Edges are counted, not graded; the learning-wire audit's EDGES table
+    is still hand-listed (25 rows). Deriving edges from the specs'
+    `edges:` rows and `-> target` tails is the next derivation.
+  4 The unpinned list (28) is reported; filing it is an operator call.
+
+STATUS: line 7 DONE. Next: line 8 (item 5 — a prediction per cell).

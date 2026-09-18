@@ -475,6 +475,20 @@ def run_full_assurance(run_on: str, root: str = ".",
     guarded("predictive signals", _signals)
     guarded("necessity assessments", _necessity)
     guarded("derivation scope (H35a)", _spec_scope)
+
+    def _spec_requirements():
+        # Build order line 7 (item 7, 2026-09-18): H35a read at its word —
+        # the loop specs graded by node, station and ruling id, not by the
+        # .py paths their text happens to mention. Runs BEFORE the
+        # work-order machine so its findings persist tonight.
+        from .spec_requirements import requirements_report
+        rs, fs, meta = requirements_report(run_on, root)
+        section_state.setdefault("findings", []).extend(fs)
+        v9_lines["spec_requirements"] = meta["line"]
+        v9_lines["spec_requirements_absent"] = meta["absent"]
+        return rs
+    guarded("spec requirements by node/station/ruling (item 7)",
+            _spec_requirements)
     guarded("layer map (provisional, H65)", _layer_map)
     def _mechanical_findings():
         # R-HC-VIS fix 2 (2026-09-17) — THE GAP, NAMED: receipts from the
@@ -558,6 +572,10 @@ def run_full_assurance(run_on: str, root: str = ".",
                      f"{len(v9_lines.get('packages_unclaimed', []))}")
     if "vault_line" in v9_lines:
         lines.append(f"VAULT (H35a v10b): {v9_lines['vault_line']}")
+    if "spec_requirements" in v9_lines:
+        lines.append(f"SPEC REQUIREMENTS (item 7): {v9_lines['spec_requirements']}")
+        if v9_lines.get("spec_requirements_absent"):
+            lines.append("  ABSENT: " + ", ".join(v9_lines["spec_requirements_absent"]))
     if "layer_map_status" in v9_lines:
         lines.append(f"LAYER MAP: {v9_lines['layer_map_status']}")
     if "mechanical_findings" in v9_lines:
