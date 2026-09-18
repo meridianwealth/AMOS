@@ -126,3 +126,15 @@ class TestStartBoundary:
             step_paper(tmp_path / "s.jsonl", tmp_path / "t.jsonl",
                        series=_flat_then_up(),
                        **{**ARGS, "start_after": " "})
+
+
+
+# ---- item 13A (addendum 304): the scorer's refusal reaches the store as a refusal
+
+def test_13a_running_score_field_declares_the_refusal_with_its_reason():
+    from adaptive_apex.testing.t1_paper import (SCORE_REFUSAL_REASON,
+                                                running_score_field)
+    assert running_score_field(None) == {"not_applicable": SCORE_REFUSAL_REASON}
+    assert "20" in SCORE_REFUSAL_REASON
+    assert running_score_field(0.37) == 0.37
+    assert running_score_field(0.0) == 0.0          # a measured zero stays a number

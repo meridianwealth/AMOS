@@ -26,7 +26,7 @@ from adaptive_apex.testing.grey_writer import (               # noqa: E402
     GreyBoundary, write_grey)
 from adaptive_apex.testing.t0_parity import SERIES_SPEC       # noqa: E402
 from adaptive_apex.testing.t1_paper import (                  # noqa: E402
-    SIDE_COST, paper_running_score, step_paper)
+    SIDE_COST, paper_running_score, running_score_field, step_paper)
 from adaptive_apex.testing.telemetry_store import write_period  # noqa: E402
 
 REG = REPO / "data" / "tester" / "registry.jsonl"
@@ -107,7 +107,7 @@ def main() -> None:
         write_period(TELEMETRY, strategy_id=sid,
                      period_end=r["last_date"] or args.fetched_on,
                      stage="T1",
-                     running_score=score if score is not None else 0.0,
+                     running_score=running_score_field(score),
                      cusum_state={"shortfall_vs_dial": {
                          "not_applicable": "T1: the dial channels "
                          "activate with the live twin at T2"}},

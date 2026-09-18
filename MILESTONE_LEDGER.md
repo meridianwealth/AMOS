@@ -32832,3 +32832,75 @@ point `mc_pooled_floor.py` and `mc_anytime_valid_gate.py` re-run against
 it (the recorded trigger for item 12's ruling request).
 
 STATUS: line 1 of the sequenced order DONE. Next line: item 13 A/B.
+
+
+## Addendum 304 — BUILD ORDER LINE 2 DONE: item 13 A and B — a refused score is DECLARED in the store, never blanked and never 0.0; and the g3 prediction now carries its own denominator (2026-09-18)
+
+Same method as addendum 303 (research graded, break-tested, then built).
+RULINGS SELF-RESOLVED: none needed; both parts are defects under rules
+already in force (the store's own docstring; R1).
+
+RESEARCH, and the fact that changed the design. I had proposed, in
+addendum 301, that `write_period` take `Optional[float]` and write None.
+The store's own rule (`telemetry_store._require`, verbatim): *"a gap is
+declared as not_applicable with its reason, never left blank and never
+defaulted"* — and the SAME row already writes `cusum_state={"not_
+applicable": ...}`. None IS a blank. So the absent score is written in the
+store's own declared-absence form, with the scorer's reason attached, and
+None is REFUSED at the store. Grade: the estate's ruled idiom, not mine.
+
+BREAK-TEST (ablation, not Monte Carlo — a record-shape change has no
+distribution to simulate): every production reader of period-row
+`running_score` was searched for before the shape changed. There are
+NONE — `t2_live_run` reads trade rows only; the grey writer receives the
+score separately and already maps None to a blank cell; the decay monitor
+reads a different file. The two audit harnesses from addenda 301/302 DID
+read the field with `not in (0.0, None)`, which would have counted a
+declared absence as a non-zero score — both patched to test
+`isinstance(x, (int, float))`, and re-run: the tally is unchanged (C7
+still 1,109 scored rows). The existing pins — `test_telemetry_store`,
+`test_t1_paper`, `test_grey_writer`, `test_decay_monitor`, `test_judge` —
+pass unchanged.
+
+THE BUILD, modular:
+  13A. `telemetry_store.write_period` — `running_score` is a number OR
+       `{"not_applicable": "<reason>"}`; None refused; a declared absence
+       without a reason refused (R1); a bool or other type refused; a
+       measured 0.0 still a number. `t1_paper.running_score_field` — ONE
+       place that turns the scorer's None into the store's declared
+       absence, carrying `SCORE_REFUSAL_REASON` (the scorer's own words:
+       fewer than 20 equity points or zero variance). `t1_paper_run.py:110`
+       calls it; the `else 0.0` is gone.
+  13B. `judge.g3_persisted_fields(g3)` — ONE place defines what a pass
+       record carries for g3: the ratio, `g3_in_sample`, `g3_out_of_
+       sample`, `g3_reason`. Both writers use it: `loop_background`'s pass
+       row (`**g3_persisted_fields(g3)`) and `calibration_run`'s record
+       (keeps `g3_predicted_retention` for its existing readers, adds the
+       two inputs). The 221.82 on disk (S190) becomes diagnosable the
+       next time that cell is judged: the test plants in_sample 0.005 and
+       reads the denominator back beside the ratio.
+
+TESTS, appended by function identity (no existing test edited): 4 in
+`test_telemetry_store` (None refused; declared absence writes and reads
+back as a Mapping, not a number; absence without reason refused; measured
+zero stays a number); 1 in `test_t1_paper` (the field carries the reason;
+0.0 passes through as a number); 1 in `test_judge` (both inputs persist;
+the near-zero denominator is visible; the undefined case carries its
+reason).
+
+WHAT THIS DOES NOT DO, stated so it is not mistaken for done: the 942
+existing 0.0 rows are NOT rewritten — the store is append-only and a
+rewrite would destroy the evidence that they were once wrong. From the
+next tester cycle a refused score reads as a refusal; the historical rows
+stay as the measured record of the defect (addendum 301, cut 2). Any
+reader of history must treat a 0.0 dated before this build as AMBIGUOUS.
+The 12 existing pass rows likewise keep `g3` without its inputs.
+
+SUITE: 4,383 passed, 7 skipped before; 4,389 passed, 7 skipped after (+6, all new functions appended by identity; 0 regressions).
+
+LOOSE ENDS: none new. Item 13C (the resolution seam) is absorbed into
+item 14 S2 per the recorded order. g3's unbounded ratio (no guard for
+in_sample NEAR zero) is named in addendum 301 and is a ruled gate input —
+not touched.
+
+STATUS: line 2 DONE. Next line: item 6 (loss avoidance).

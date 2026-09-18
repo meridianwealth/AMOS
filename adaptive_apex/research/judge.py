@@ -148,6 +148,21 @@ def g3_predicted_retention(*, in_sample_score: float,
         out_of_sample_score=out_of_sample_score)
 
 
+def g3_persisted_fields(g3: G3Record) -> dict:
+    """What a pass record carries for g3: the ratio AND both inputs.
+
+    Item 13B (addendum 304). The ratio alone was persisted, and 75 values
+    on disk ran from -9.08 to 221.82 with no way to tell a real retention
+    from a near-zero denominator — g3 guards in_sample <= 0, not in_sample
+    NEAR zero. R1: a number whose basis is not beside it cannot be checked
+    at the moment it is used. ONE place defines the persisted shape so the
+    two writers (loop_background, calibration_run) cannot drift."""
+    return {"g3": g3.predicted_retention,
+            "g3_in_sample": g3.in_sample_score,
+            "g3_out_of_sample": g3.out_of_sample_score,
+            "g3_reason": g3.reason or ""}
+
+
 def g4_correlation_to_book(candidate_returns: dict, *,
                            held_book: Sequence[tuple]) -> G4Record:
     """Mean lower-tail correlation to the held book, running-score weighted.

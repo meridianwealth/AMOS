@@ -76,7 +76,8 @@ from adaptive_apex.research.creation_score import (        # noqa: E402
 from adaptive_apex.research.drawdown_limit import (        # noqa: E402
     DrawdownLimitMisuse, calculate)
 from adaptive_apex.research.judge import (                 # noqa: E402
-    G5Annotation, g3_predicted_retention, g4_correlation_to_book, judge)
+    G5Annotation, g3_persisted_fields, g3_predicted_retention,
+    g4_correlation_to_book, judge)
 from adaptive_apex.research.monte_carlo import path_risk   # noqa: E402
 from adaptive_apex.research.parameter_plateau import (     # noqa: E402
     ParameterPlateauMisuse)
@@ -319,6 +320,8 @@ def main() -> None:
                 "g2_haircut_sharpe": g2.haircut_sharpe if g2 else None,
                 "g2_sharpe": g2.sharpe if g2 else None,
                 "g3_predicted_retention": g3.predicted_retention,
+                "g3_in_sample": g3_persisted_fields(g3)["g3_in_sample"],
+                "g3_out_of_sample": g3_persisted_fields(g3)["g3_out_of_sample"],
                 "g4_correlation_to_book": g4.correlation_to_book,
                 "g4_shrunk_pairs": g4.shrunk_pairs,
                 "judgement": state,

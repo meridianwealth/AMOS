@@ -189,7 +189,7 @@ def arm3_outcome_computable():
     for sid in sorted(by):
         scores = [r.get("running_score") for r in by[sid]]
         zeros = sum(1 for s in scores if s == 0.0)
-        nonzero = [s for s in scores if s not in (0.0, None)]
+        nonzero = [s for s in scores if (isinstance(s, (int, float)) and s != 0.0)]
         nulls = sum(1 for s in scores if s is None)
         flag = "USABLE" if nonzero else "NO OUTCOME"
         (usable if nonzero else dead).append(sid)
@@ -296,7 +296,8 @@ def arm6_power():
     for r in per:
         by.setdefault(r["strategy_id"], []).append(r)
     live = sum(1 for s in (tested & with_pred)
-               if any(r.get("running_score") not in (0.0, None)
+               if any(isinstance(r.get("running_score"), (int, float))
+                      and r.get("running_score") != 0.0
                       for r in by[s]))
     print(f"   predictions resolvable in principle: {n}")
     print(f"   of those with ANY measurable outcome today: {live}")

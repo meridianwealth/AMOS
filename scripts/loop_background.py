@@ -62,7 +62,8 @@ from adaptive_apex.research.drawdown_limit import calculate   # noqa: E402
 from adaptive_apex.research.edge_screen import (              # noqa: E402
     ScreenRecord, open_screen)
 from adaptive_apex.research.judge import (                    # noqa: E402
-    G5Annotation, g3_predicted_retention, g4_correlation_to_book, judge)
+    G5Annotation, g3_persisted_fields, g3_predicted_retention,
+    g4_correlation_to_book, judge)
 from adaptive_apex.research.monte_carlo import path_risk      # noqa: E402
 from adaptive_apex.research.parameter_plateau import (        # noqa: E402
     ParameterPlateauMisuse)
@@ -557,7 +558,7 @@ def judge_survivor(sid, family, inst_key, series, labels, cost, trips,
         "kc1_benchmark_met": kc.kc1_benchmark_met,
         "kc4_spa_p": spa.p_consistent, "kc4_pass": kc4,
         "g2_creation_score": g2.deflated_sharpe if g2 else None,
-        "g3": g3.predicted_retention, "judgement": state,
+        **g3_persisted_fields(g3), "judgement": state,
         "final_pass": final, "effective_trials": eff_n,
         "holdout_note": "background sweep; holdout read once, here",
         "screening_note": screening_note,

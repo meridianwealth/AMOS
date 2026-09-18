@@ -159,3 +159,44 @@ class TestVerdictLedger:
                           verdict="maybe", channels_fired=[],
                           evidence={"x": 1}, thresholds_in_force={"y": 2},
                           batch_id="B1", reason="r")
+
+
+
+# ---- item 13A (addendum 304): a refused score is DECLARED, never blank, never 0.0
+
+def test_13a_a_none_running_score_is_refused(tmp_path):
+    with pytest.raises(StoreRefused, match="running_score is None"):
+        write_period(tmp_path / "s.jsonl", strategy_id="S-T-1",
+                     period_end="2026-09-18", stage="T1",
+                     running_score=None,
+                     cusum_state={"x": {"not_applicable": "T1"}},
+                     dials_vs_f28={"cost": "n/a"}, capacity_signal="none")
+
+
+def test_13a_a_declared_absence_writes_and_reads_back_as_an_absence(tmp_path):
+    p = tmp_path / "s.jsonl"
+    write_period(p, strategy_id="S-T-1", period_end="2026-09-18", stage="T1",
+                 running_score={"not_applicable": "fewer than 20 points"},
+                 cusum_state={"x": {"not_applicable": "T1"}},
+                 dials_vs_f28={"cost": "n/a"}, capacity_signal="none")
+    row = read_shape(p, "period")[0]
+    assert row["running_score"] == {"not_applicable": "fewer than 20 points"}
+    assert not isinstance(row["running_score"], (int, float))
+
+
+def test_13a_a_declared_absence_without_a_reason_is_refused(tmp_path):
+    with pytest.raises(StoreRefused, match="without a reason"):
+        write_period(tmp_path / "s.jsonl", strategy_id="S-T-1",
+                     period_end="2026-09-18", stage="T1",
+                     running_score={"not_applicable": ""},
+                     cusum_state={"x": {"not_applicable": "T1"}},
+                     dials_vs_f28={"cost": "n/a"}, capacity_signal="none")
+
+
+def test_13a_a_measured_zero_is_still_a_number(tmp_path):
+    p = tmp_path / "s.jsonl"
+    write_period(p, strategy_id="S-T-1", period_end="2026-09-18", stage="T1",
+                 running_score=0.0,
+                 cusum_state={"x": {"not_applicable": "T1"}},
+                 dials_vs_f28={"cost": "n/a"}, capacity_signal="none")
+    assert read_shape(p, "period")[0]["running_score"] == 0.0

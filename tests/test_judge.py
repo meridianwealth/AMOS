@@ -175,3 +175,21 @@ def test_it_is_deterministic():
     a = judge(g1=_g1(), g2=_score(), g3=_g3(), g4=_g4_empty(), g5=_g5())
     b = judge(g1=_g1(), g2=_score(), g3=_g3(), g4=_g4_empty(), g5=_g5())
     assert a == b
+
+
+
+# ---- item 13B (addendum 304): the prediction's basis persists beside it
+
+def test_13b_g3_persisted_fields_carry_both_inputs_and_make_a_near_zero_denominator_visible():
+    from adaptive_apex.research.judge import g3_persisted_fields
+    ok = g3_predicted_retention(in_sample_score=1.0, out_of_sample_score=0.7)
+    f = g3_persisted_fields(ok)
+    assert f == {"g3": 0.7, "g3_in_sample": 1.0, "g3_out_of_sample": 0.7,
+                 "g3_reason": ""}
+    absurd = g3_predicted_retention(in_sample_score=0.005, out_of_sample_score=1.1)
+    fa = g3_persisted_fields(absurd)
+    assert fa["g3"] == pytest.approx(220.0)
+    assert fa["g3_in_sample"] == 0.005              # the 221.8 on disk, explained
+    undefined = g3_predicted_retention(in_sample_score=0.0, out_of_sample_score=0.5)
+    fu = g3_persisted_fields(undefined)
+    assert fu["g3"] is None and "not positive" in fu["g3_reason"]

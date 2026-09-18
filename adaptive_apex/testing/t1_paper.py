@@ -212,3 +212,18 @@ def paper_running_score(equity_points: Sequence[Mapping]) -> Optional[float]:
     if var <= 0:
         return None
     return PAPER_WEIGHT * (m / math.sqrt(var)) * math.sqrt(252)
+
+
+#: Why `paper_running_score` refuses — the same words its own docstring uses.
+SCORE_REFUSAL_REASON = ("T1: paper_running_score refused — fewer than 20 "
+                        "equity points or zero variance; a score on a "
+                        "handful of bars is noise wearing a number")
+
+
+def running_score_field(score):
+    """The store's form of the scorer's answer: the number, or the declared
+    absence. ONE place, so `t1_paper_run` cannot reach for 0.0 again
+    (item 13A, addendum 304) and so the reason travels with the row."""
+    if score is None:
+        return {"not_applicable": SCORE_REFUSAL_REASON}
+    return float(score)

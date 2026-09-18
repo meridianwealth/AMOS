@@ -112,11 +112,36 @@ def write_trade(path, *, strategy_id: str, decided_on: str,
 
 
 def write_period(path, *, strategy_id: str, period_end: str, stage: str,
-                 running_score: float, cusum_state: Mapping,
+                 running_score, cusum_state: Mapping,
                  dials_vs_f28: Mapping, capacity_signal: str,
                  counterparty_act: str = "none observed") -> dict:
+    """One period's forward record.
+
+    `running_score` is a number OR the pair ``{"not_applicable": "<reason>"}``
+    — the same declared-absence form `cusum_state` already uses in this row.
+    It is NEVER None and never a stand-in number: build-order item 13A
+    (addendum 304) found 942 of 2,046 period rows carrying 0.0 where
+    `t1_paper.paper_running_score` had REFUSED to score (fewer than 20
+    equity points, or zero variance), which made "scored zero" and "never
+    scored" the same byte in the one store the learning loop reads.
+    """
     if stage not in STAGES:
         raise StoreRefused(f"stage {stage!r} is not in {STAGES}")
+    if running_score is None:
+        raise StoreRefused(
+            "per-period: running_score is None. A score the scorer refused "
+            "to give is declared {'not_applicable': reason}; a blank is "
+            "indistinguishable from a question never asked (item 13A).")
+    if isinstance(running_score, Mapping):
+        if not str(running_score.get("not_applicable", "")).strip():
+            raise StoreRefused(
+                "per-period: running_score declared not_applicable without "
+                "a reason (R1)")
+    elif isinstance(running_score, bool) or not isinstance(
+            running_score, (int, float)):
+        raise StoreRefused(
+            f"per-period: running_score {running_score!r} is neither a "
+            "number nor a declared absence")
     if not cusum_state:
         raise StoreRefused(
             "per-period: an empty CUSUM state is not 'in control', it is "
@@ -125,7 +150,9 @@ def write_period(path, *, strategy_id: str, period_end: str, stage: str,
             "channels")
     row = {"shape": "period", "strategy_id": strategy_id,
            "period_end": period_end, "stage": stage,
-           "running_score": running_score,
+           "running_score": (dict(running_score)
+                             if isinstance(running_score, Mapping)
+                             else float(running_score)),
            "cusum_state": dict(cusum_state),
            "dials_vs_f28": dict(dials_vs_f28),
            "capacity_signal": capacity_signal,

@@ -378,7 +378,7 @@ def feedability() -> Dict[str, Tuple[str, str]]:
     matured = len(fills) >= MATURED_FILL_FLOOR
     tiered = sum(1 for r in prog if r.get("tier"))
     per = [r for r in tel if r.get("shape") == "period"]
-    scored = [r for r in per if r.get("running_score") not in (None, 0.0)]
+    scored = [r for r in per if (isinstance(r.get("running_score"), (int, float)) and r.get("running_score") != 0.0)]
 
     f: Dict[str, Tuple[str, str]] = {}
     f["C2"] = (("FEEDABLE" if passes else "BLOCKED"),
