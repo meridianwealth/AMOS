@@ -28,11 +28,22 @@ from adaptive_apex.testing.t0_parity import SERIES_SPEC       # noqa: E402
 from adaptive_apex.testing.t1_paper import (                  # noqa: E402
     SIDE_COST, paper_running_score, running_score_field, step_paper)
 from adaptive_apex.testing.telemetry_store import write_period  # noqa: E402
+from adaptive_apex.research.forward_feedback import (         # noqa: E402
+    RunningScoreLedger)
+from adaptive_apex.testing.composition_wire import composition_for  # noqa: E402
+from adaptive_apex.testing.exchange_rate_wire import (        # noqa: E402
+    ledger_update, load_t2_status, rate_for)
+from adaptive_apex.testing.g3_resolution import paper_daily_returns  # noqa: E402
+from adaptive_apex.prospecting.phase_calendar import previous_tick_on  # noqa: E402
 
 REG = REPO / "data" / "tester" / "registry.jsonl"
 STATE = REPO / "data" / "tester" / "t1_state.jsonl"
 TELEMETRY = REPO / "data" / "tester" / "telemetry.jsonl"
 BOOK = REPO / "Adaptive_Apex_Strategy_Scorecard_Final_3.xlsx"
+PASSES = REPO / "data" / "loop_state" / "bg_passes.jsonl"
+T2_STATUS = REPO / "data" / "tester" / "t2_status.json"
+LOOP_PROGRESS = REPO / "data" / "tester" / "loop_progress.jsonl"
+VENUE_BY_CLASS = {"crypto": "kraken", "equity": "ibkr"}
 
 
 def main() -> None:
@@ -51,6 +62,21 @@ def main() -> None:
         bucket_of = cut.get("bucket_of", {})
         bucket_version = cut.get("version", "none")
     blocked: dict = {}
+    # Learning wires (item 14 S2, 2026-09-18): the F25 ledger gate, the
+    # exchange rate the score is weighted by (T-R8, read from T2's
+    # measurement), and the composition verdict (T-R19). The ledger is
+    # per-process by design; the durable record is the period row.
+    ledger = RunningScoreLedger()
+    creation_of = {}
+    if PASSES.exists():
+        for line in PASSES.read_text(encoding="utf-8").splitlines():
+            if line.strip():
+                _r = json.loads(line)
+                creation_of[_r.get("strategy_id")] = (
+                    _r.get("g2_creation_score"), _r.get("run_on"))
+    t2_status = load_t2_status(T2_STATUS)
+    previous_on = previous_tick_on(LOOP_PROGRESS, before=args.fetched_on,
+                                   require=None)
     for s in strategies:
         sid, family = s["strategy_id"], s["family"]
         interval = s.get("interval") or "1d"
@@ -104,8 +130,26 @@ def main() -> None:
         eq_points = [{"equity": row["equity"]} for row in eq_rows
                      if row["strategy_id"] in leg_keys]
         score = paper_running_score(eq_points)
+        period_end = r["last_date"] or args.fetched_on
+        cls0 = "crypto" if legs[0].endswith(".CC") else "equity"
+        rate, ruling_ref, replaced = rate_for(
+            t2_status, family=family, venue=VENUE_BY_CLASS.get(cls0, "?"))
+        c_score, judged_on = creation_of.get(sid, (None, None))
+        gate = ledger_update(
+            ledger, strategy_id=sid, creation_score=c_score,
+            judged_on=judged_on, new_score=score, effective_at=period_end,
+            trade_evidence_ref=("data/tester/telemetry.jsonl period "
+                                + sid + " " + period_end),
+            exchange_rate_ruling=ruling_ref)
+        agg_rets = [x for _, x in paper_daily_returns(eq_rows, sid)]
+        composition = composition_for(
+            strategy_id=sid, n_legs=len(legs),
+            singles_paper_returns=agg_rets, m_paper_returns=None,
+            distinct_periods=len({row.get("last_date") for row in eq_rows
+                                  if row["strategy_id"] in leg_keys}),
+            on=args.fetched_on, previous_on=previous_on)
         write_period(TELEMETRY, strategy_id=sid,
-                     period_end=r["last_date"] or args.fetched_on,
+                     period_end=period_end,
                      stage="T1",
                      running_score=running_score_field(score),
                      cusum_state={"shortfall_vs_dial": {
@@ -114,11 +158,20 @@ def main() -> None:
                      dials_vs_f28={"cost": "paper charge inside the "
                                            "declared interim by "
                                            "construction"},
-                     capacity_signal="paper size: none")
-        # NOTE: RunningScoreLedger (forward_feedback) is in-memory; the
-        # persistent forward record is the telemetry period rows + the
-        # grey F25 cell. The ledger wires in when its durable home
-        # lands with the shared-truth-layer spec (awaited on disk).
+                     capacity_signal="paper size: none",
+                     learning={
+                         "exchange_rate": {"rate": rate, "replaced": replaced,
+                                           "ruling": ruling_ref,
+                                           "note": ("the score above was "
+                                                    "weighted by t1_paper."
+                                                    "PAPER_WEIGHT at scoring "
+                                                    "time; this field records "
+                                                    "which rate that was")},
+                         "f25_ledger": gate,
+                         "composition": composition})
+        # The RunningScoreLedger is per-process by design (in-memory); the
+        # durable forward record is this period row, whose `learning`
+        # block now carries the gate's result and the rate (item 14 S2).
         grey = {"status": "passed:T1",
                 "status_reason": (f"T1 paper live from admission "
                                   f"{s['verified_on']}; "

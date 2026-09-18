@@ -114,8 +114,18 @@ def write_trade(path, *, strategy_id: str, decided_on: str,
 def write_period(path, *, strategy_id: str, period_end: str, stage: str,
                  running_score, cusum_state: Mapping,
                  dials_vs_f28: Mapping, capacity_signal: str,
-                 counterparty_act: str = "none observed") -> dict:
+                 counterparty_act: str = "none observed",
+                 learning: Optional[Mapping] = None) -> dict:
     """One period's forward record.
+
+    `learning` (item 14 S2, 2026-09-18) is the optional block the learning
+    wires ride on the SAME row as the score they qualify: the exchange
+    rate the score was weighted by and its ruling reference (T-R8), the
+    ledger's gate result (F25), and the composition verdict (T-R19). It is
+    written as given and omitted when None, so every row on disk before
+    this build reads unchanged. The reason it rides the row: a rate that
+    changes later would silently re-base every earlier score unless each
+    row says which rate it carried.
 
     `running_score` is a number OR the pair ``{"not_applicable": "<reason>"}``
     — the same declared-absence form `cusum_state` already uses in this row.
@@ -157,6 +167,8 @@ def write_period(path, *, strategy_id: str, period_end: str, stage: str,
            "dials_vs_f28": dict(dials_vs_f28),
            "capacity_signal": capacity_signal,
            "counterparty_act": counterparty_act}
+    if learning is not None:
+        row["learning"] = dict(learning)
     _require(row, ("strategy_id", "period_end", "capacity_signal"),
              "per-period")
     _append(path, row)

@@ -40,6 +40,7 @@ from __future__ import annotations
 import argparse
 import datetime as _dt
 import json
+import os
 import pathlib
 import subprocess
 import sys
@@ -62,6 +63,55 @@ BOOK = REPO / "Adaptive_Apex_Strategy_Scorecard_Final_3.xlsx"
 REGISTRY = REPO / "data" / "tester" / "registry.jsonl"
 LESSONS = REPO / "data" / "forward" / "lessons.jsonl"
 PROGRESS = REPO / "data" / "tester" / "loop_progress.jsonl"
+PROCESSED = REPO / "data" / "forward" / "processed.jsonl"
+FORWARD_INTAKE = REPO / "data" / "forward" / "telemetry.jsonl"
+
+
+def forward_learning(on: str) -> dict:
+    """The learning step (item 14 S2, 2026-09-18) — after the stations have
+    written this cycle's telemetry, before the progress row:
+
+      1. forward intake — the tester's own telemetry in the decay monitor's
+         schema (addendum 301 cut 1: the monitor read a file nothing wrote);
+      2. the decay monitor — R-CL-12, first dial crossed names the cause;
+         F28 profiles come from the pass rows' `f28` block, and a strategy
+         without one is HELD with the reason, never routed on missing dials;
+      3. the g3 resolution seam (item 13C) — predicted retention resolved
+         against the paper outcome at its horizon, recorded.
+
+    Each part's failure is RECORDED in the returned row, not swallowed:
+    the `receipt_events` block below raised NameError on every cycle for
+    weeks inside a bare except (no `import os`), which is what a silent
+    guard does. `import os` is now present; that defect is on the record.
+    """
+    out: dict = {}
+    try:
+        from adaptive_apex.testing.forward_intake import (
+            profiles_from_passes, sync)
+        out["intake"] = sync(REPO, intake_path=FORWARD_INTAKE)
+        passes = [json.loads(l) for l in
+                  PASSES.read_text(encoding="utf-8").splitlines()
+                  if l.strip()] if PASSES.exists() else []
+        profiles, prof_report = profiles_from_passes(passes)
+        from adaptive_apex.research.decay_monitor import run_monitor
+        routed = run_monitor(intake_path=FORWARD_INTAKE,
+                             processed_path=PROCESSED, lessons_path=LESSONS,
+                             profiles=profiles)
+        out["monitor"] = {
+            "profiles": prof_report["with_profile"],
+            "without_f28_block": len(prof_report["without_f28_block"]),
+            "processed": len(routed),
+            "lessons_filed": sum(1 for r in routed if r.lesson_id),
+            "held_no_profile": sum(1 for r in routed
+                                   if r.attribution is None)}
+    except Exception as exc:
+        out["monitor_error"] = f"{type(exc).__name__}: {exc}"[:300]
+    try:
+        from adaptive_apex.testing.g3_resolution import step as g3_step
+        out["g3"] = g3_step(REPO, on=on)
+    except Exception as exc:
+        out["g3_error"] = f"{type(exc).__name__}: {exc}"[:300]
+    return out
 
 
 def _progress(row: dict) -> None:
@@ -180,11 +230,13 @@ def one_cycle(on: str) -> dict:
     except Exception:
         pass
     stations = run_stations(on)
+    learning = forward_learning(on)
     row = {"cycle_on": on, "intake": sweep,
            "t0_rc": stations["t0_parity_run.py"]["rc"],
            "t1_rc": stations["t1_paper_run.py"]["rc"],
            "t2_rc": stations["t2_live_run.py"]["rc"],
-           "station_tails": stations}
+           "station_tails": stations,
+           "forward_learning": learning}
     _progress(row)
     # The L emitter (charter D2/D3, ledger addendum 269): one emit per loop
     # pass at the collection point. Guarded — reporting never breaks the

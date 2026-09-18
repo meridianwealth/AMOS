@@ -31,6 +31,13 @@ by T-R8's provisional 0.5 paper rate, recorded through
 `RunningScoreLedger` (wired, not duplicated) with the ruling reference
 the ledger's refusal gate demands, and written to the scorecard through
 the grey writer alone.
+[Dated correction, 2026-09-18 (item 14 S2): the sentence above was FALSE
+on disk from the day it was written — this module never imported the
+ledger, and `scripts/t1_paper_run.py` said so in a NOTE. The ledger is
+now called on the T1 path through `testing/exchange_rate_wire.
+ledger_update`, with `EXCHANGE_RATE_RULING` as the ruling reference (its
+first reader), and the gate's result rides the period row's `learning`
+block. The claim is left as written so the correction can be checked.]
 
 R-CL-19 stops applying the moment this module runs: T1 is the first
 stage that EARNS evidence.

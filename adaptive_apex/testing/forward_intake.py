@@ -1,0 +1,242 @@
+"""The forward intake — the tester's telemetry, in the decay monitor's form.
+
+THE GAP, NAMED (R3; addendum 301 cut 1, built as item 14 S2, 2026-09-18).
+The tester appends period, trade and state rows to `data/tester/` every
+cycle. The decay monitor — the ONLY thing that routes a fade to its cause
+(R-CL-12: first dial crossed names the cause) — reads
+`data/forward/telemetry.jsonl`, which held ONE placeholder row. Nothing
+converted one into the other, so the router had attributed one placeholder
+in its life while 2,070 real period rows sat unread beside it. What the
+system did in the gap's absence: learned nothing from any forward result.
+
+THE MECHANISM. One intake row per admitted strategy per data day, derived
+from the three tester stores, in the schema `decay_monitor.INTAKE_FIELDS`
+demands — every field present, `null` where unmeasured, NEVER a stand-in
+number and never a stand-in boolean:
+
+  observed_cost_bps           mean over filled paper trades of explicit +
+                              implicit shortfall (the same sum
+                              `t2_live_run._paper_fills_bps` uses, so the
+                              two agree); None with no fills
+  observed_delay_bars         mean execution_delay_bars over filled trades
+  observed_parameter_drift_steps  0.0 BY CONSTRUCTION — T0 froze the
+                              params and the paper twin never re-fits; a
+                              measured zero, stated as such
+  observed_regime_lag_bars    None — no live regime-lag telemetry exists
+  observed_drawdown           max peak-to-trough drawdown of the paper
+                              equity path (t1_state), the quantity the
+                              bad-luck dial is compared to
+  regime_edge_faded           False with its basis on the row: the only
+                              producer would be the forward edge map
+                              (v21 edge C4), unestimable below its floor
+                              today; False here is "no evidence of a
+                              regime-edge fade", the router's own reading
+                              of a second-order signal — the dial
+                              comparisons are primary and unaffected
+  running_score_fell          DERIVED from declared scores by the same
+                              rule `family_fade.member_trends` applies
+                              (latest 5-period mean below the earliest by
+                              more than the a-priori fall); a strategy
+                              with fewer than 10 scored periods has NO
+                              row emitted — a False there would be a
+                              claim, and the router's decay arm reads it
+
+A declared absence (13A `{"not_applicable": ...}`) or a pre-13A ambiguous
+zero is EXCLUDED from every derivation and counted in the report; it is
+never read as a score of zero, a fee of zero or a drawdown of zero.
+
+Idempotent by `telemetry_id` = "T1|<strategy>|<period_end>", checked
+against the intake file itself, so the monitor's own idempotence (keyed on
+the same id in `processed.jsonl`) holds across cycles. Only each
+strategy's LATEST period is emitted per sync: the history stays in the
+tester's store where it already is, and a 2,000-row backlog is not
+manufactured on first run.
+
+DETERMINISM: no clock; every date rides on the rows. No randomness.
+"""
+
+from __future__ import annotations
+
+import json
+from pathlib import Path
+from typing import Dict, List, Mapping, Optional, Sequence, Tuple
+
+from adaptive_apex.research.family_fade import member_trends
+from adaptive_apex.research.forward_feedback import F28Profile
+from adaptive_apex.research.held_book import latest_declared_scores
+
+SOURCE = "tester.T1"
+KIND = "REAL"
+MIN_SCORED_PERIODS_FOR_TREND = 10   # = 2 * member_trends' window (a priori)
+
+
+def _num(v) -> Optional[float]:
+    if isinstance(v, bool) or not isinstance(v, (int, float)):
+        return None
+    return float(v)
+
+
+def max_drawdown(equity: Sequence[float]) -> Optional[float]:
+    """Peak-to-trough fraction over an equity path; None below 2 points."""
+    pts = [float(e) for e in equity if _num(e) is not None and e > 0]
+    if len(pts) < 2:
+        return None
+    peak, worst = pts[0], 0.0
+    for e in pts:
+        peak = max(peak, e)
+        worst = max(worst, (peak - e) / peak)
+    return worst
+
+
+def _cost_and_delay(trades: Sequence[Mapping]) -> Tuple[Optional[float],
+                                                         Optional[float], int]:
+    costs: List[float] = []
+    delays: List[float] = []
+    for t in trades:
+        if not t.get("fills"):
+            continue
+        # DEFECT FOUND BY THE FIRST DRY RUN, KEPT AS A NOTE: venue fee +
+        # explicit double-counted the paper charge (explicit IS the fee in
+        # the pessimistic paper route: 5.51 + 5.51). The sum is the one
+        # `t2_live_run._paper_fills_bps` uses — explicit + implicit, numbers
+        # only; a declared absence contributes nothing, never zero.
+        sf = t.get("shortfall") or {}
+        parts = [x for x in (_num(sf.get("explicit")), _num(sf.get("implicit")))
+                 if x is not None]
+        if parts:
+            costs.append(sum(parts))
+        d = _num(t.get("execution_delay_bars"))
+        if d is not None:
+            delays.append(d)
+    cost = sum(costs) / len(costs) if costs else None
+    delay = sum(delays) / len(delays) if delays else None
+    return cost, delay, len(costs)
+
+
+def derive_intake_rows(*, period_rows: Sequence[Mapping],
+                       trade_rows: Sequence[Mapping],
+                       state_rows: Sequence[Mapping],
+                       existing_ids: set) -> Tuple[List[dict], dict]:
+    """The rows to append, and the report of what was not emitted and why."""
+    trends = member_trends(period_rows)
+    scores = latest_declared_scores(period_rows)
+    latest_end: Dict[str, str] = {}
+    for r in period_rows:
+        if r.get("shape") != "period":
+            continue
+        sid = r["strategy_id"]
+        end = str(r.get("period_end", ""))
+        if end > latest_end.get(sid, ""):
+            latest_end[sid] = end
+    out: List[dict] = []
+    report = {"emitted": 0, "already_present": 0, "deferred": {},
+              "declared_absences_excluded": 0}
+    for sid, end in sorted(latest_end.items()):
+        tid = f"T1|{sid}|{end}"
+        if tid in existing_ids:
+            report["already_present"] += 1
+            continue
+        tr = trends.get(sid)
+        if tr is None or tr.fell is None:
+            why = (tr.excluded_reason if tr is not None else "no trend computed")
+            report["deferred"][sid] = f"running_score_fell underivable: {why}"
+            if scores.get(sid, (None, ""))[0] is None:
+                report["declared_absences_excluded"] += 1
+            continue
+        trades = [t for t in trade_rows if t.get("strategy_id") == sid
+                  and str(t.get("decided_on", "")) <= end]
+        cost, delay, n_fills = _cost_and_delay(trades)
+        eq = [r["equity"] for r in state_rows
+              if (r.get("strategy_id") == sid
+                  or str(r.get("strategy_id", "")).startswith(sid + "|"))
+              and str(r.get("last_date", "")) <= end]
+        dd = max_drawdown(eq)
+        out.append({
+            "telemetry_id": tid, "kind": KIND, "date": end,
+            "strategy_id": sid,
+            "observed_cost_bps": cost,
+            "observed_delay_bars": delay,
+            "observed_parameter_drift_steps": 0.0,
+            "observed_regime_lag_bars": None,
+            "observed_drawdown": dd,
+            "regime_edge_faded": False,
+            "running_score_fell": bool(tr.fell),
+            "source": SOURCE,
+            "basis": {
+                "cost": (f"mean explicit + implicit shortfall over {n_fills} "
+                         "filled paper trade(s), the sum "
+                         "t2_live_run._paper_fills_bps uses"
+                         if cost is not None else "no filled paper trades"),
+                "parameter_drift": ("0.0 by construction: T0 froze the "
+                                    "params; the paper twin never re-fits"),
+                "regime_lag": "no live regime-lag telemetry exists",
+                "drawdown": (f"max peak-to-trough over {len(eq)} paper "
+                             "equity points" if dd is not None
+                             else f"{len(eq)} equity point(s) < 2"),
+                "regime_edge_faded": ("False = no evidence: the forward "
+                                      "edge map is the only producer and is "
+                                      "unestimable below its floor"),
+                "running_score_fell": (f"member_trends: early {tr.earlier:.4f} "
+                                       f"-> late {tr.latest:.4f}"),
+            },
+        })
+        report["emitted"] += 1
+    return out, report
+
+
+def _jsonl(path) -> List[dict]:
+    p = Path(path)
+    if not p.exists():
+        return []
+    rows = []
+    for line in p.read_text(encoding="utf-8").splitlines():
+        if line.strip():
+            try:
+                rows.append(json.loads(line))
+            except ValueError:
+                continue
+    return rows
+
+
+def sync(repo, *, intake_path=None) -> dict:
+    """Append this cycle's rows to the intake file. Returns the report."""
+    repo = Path(repo)
+    intake = Path(intake_path or repo / "data" / "forward" / "telemetry.jsonl")
+    tel = _jsonl(repo / "data" / "tester" / "telemetry.jsonl")
+    periods = [r for r in tel if r.get("shape") == "period"]
+    trades = [r for r in tel if r.get("shape") == "trade"]
+    state = _jsonl(repo / "data" / "tester" / "t1_state.jsonl")
+    existing = {r.get("telemetry_id") for r in _jsonl(intake)}
+    rows, report = derive_intake_rows(period_rows=periods, trade_rows=trades,
+                                      state_rows=state, existing_ids=existing)
+    if rows:
+        intake.parent.mkdir(parents=True, exist_ok=True)
+        with intake.open("a", encoding="utf-8") as fh:
+            for r in rows:
+                fh.write(json.dumps(r, ensure_ascii=False) + "\n")
+    report["intake_path"] = str(intake)
+    return report
+
+
+def profiles_from_passes(pass_rows: Sequence[Mapping]) -> Tuple[Dict[str, F28Profile], dict]:
+    """F28 profiles from the creation loop's pass rows — the `f28` block the
+    creation loop persists at judgement (item 14 S2; addendum 301 cut 4
+    found NO profile was ever recorded). A row without the block yields no
+    profile, and the monitor holds that strategy's telemetry with the
+    reason; it never invents a dial."""
+    profiles: Dict[str, F28Profile] = {}
+    missing: List[str] = []
+    for r in pass_rows:
+        sid = r.get("strategy_id")
+        f = r.get("f28")
+        if not isinstance(f, Mapping):
+            missing.append(str(sid))
+            continue
+        profiles[str(sid)] = F28Profile(
+            cost_dial_bps=_num(f.get("cost_dial_bps")),
+            delay_dial_bars=_num(f.get("delay_dial_bars")),
+            parameter_dial_steps=_num(f.get("parameter_dial_steps")),
+            regime_lag_dial_bars=_num(f.get("regime_lag_dial_bars")),
+            bad_luck_dial_drawdown=_num(f.get("bad_luck_dial_drawdown")))
+    return profiles, {"with_profile": len(profiles),
+                      "without_f28_block": missing}

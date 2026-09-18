@@ -206,6 +206,24 @@ def main() -> int:
     pools, key_of, pool_refused = pool_shortfalls(
         strategies, fills_by_sid, class_of=class_of,
         venue_by_class=VENUE_BY_CLASS)
+    # T-R8 wired (item 14 S2, 2026-09-18): the measured paper/live
+    # exchange rate per pool, both sides T-R3-gated; recorded beside the
+    # status so T1 reads the rate it weights by. Live rows without a
+    # shortfall number are counted, never read as zero.
+    from adaptive_apex.testing.exchange_rate_wire import (
+        live_shortfalls, measure as measure_exchange_rates)
+    _live_rows = ([json.loads(l) for l in
+                   LIVE_ORDERS.read_text(encoding="utf-8").splitlines()
+                   if l.strip()] if LIVE_ORDERS.exists() else [])
+    _live_by_sid, _live_without = live_shortfalls(_live_rows)
+    _dial_by_key = {}
+    for _sid, _key in key_of.items():
+        _d = COST_DIAL_BPS.get(class_of.get(_sid) or "")
+        if _d is not None:
+            _dial_by_key[tuple(_key)] = _d
+    exchange_rates = measure_exchange_rates(
+        pools=pools, key_of=key_of, live_by_sid=_live_by_sid,
+        dial_by_key=_dial_by_key, on=args.as_of)
     for s in strategies:
         sid = s["strategy_id"]
         cls = class_of[sid] or "unknown"
@@ -263,7 +281,9 @@ def main() -> int:
                            "note": "transport wired (live_factory -> "
                                    "submit_order); --live is the "
                                    "operator's act, never the loop's"}
-    OUT.write_text(json.dumps({"as_of": args.as_of, "status": status},
+    OUT.write_text(json.dumps({"as_of": args.as_of, "status": status,
+                               "exchange_rates": exchange_rates,
+                               "live_rows_without_shortfall": _live_without},
                               indent=2, sort_keys=True), encoding="utf-8")
     for sid, st in status.items():
         print(f"{sid:<14} {st['state']}: {st.get('why', st.get('dry_order'))}")
