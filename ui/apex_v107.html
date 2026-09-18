@@ -4987,7 +4987,7 @@ function iqRegister(){const ids=Object.keys(IQ).sort((a,b)=>IQ[a].rk-IQ[b].rk);
      edges and their counts instead — inspectable, not decorative.
    The handbook sits above the clauses: plain-English reading paths that assemble them for a purpose. */
 const CL9=[
- {id:'C-1.1',pt:'Part 1 — Money',t:'No leverage',st:'in force',since:'CA-001',
+ {id:'C-1.1',sec:3,rec:'CA-001',key_basis:'§3 Purpose and scope, baseline out-of-scope list: unbounded leverage; the charter line is CA-001',pt:'Part 1 — Money',t:'No leverage',st:'in force',since:'CA-001',
   L:['You can only ever risk money you actually have.',
      'Exposure never exceeds committed capital: no margin, no borrowing, no leveraged or inverse wrappers.',
      'Constitutional gate. 0 leveraged instruments are representable in the order path; the ticket renders the refusal where a venue would put its leverage control.',
@@ -4995,7 +4995,7 @@ const CL9=[
   why:'Leverage converts a wrong opinion into a solvency event. Everything else in the system is recoverable.',
   alt:'Position-limit-only governance (rejected — a limit you can raise under pressure is not a constraint).',
   enf:'sweep: "gate: leverage is the line" + "no perp controls anywhere"',dep:[],hist:[['CA-001','the spot-only conflation was split; leverage became the standalone gate']]},
- {id:'C-1.2',pt:'Part 1 — Money',t:'No shorting',st:'in force',since:'CA-002',
+ {id:'C-1.2',sec:null,rec:'CA-002',key_basis:'no ARCH-06 section states a shorting ban (searched 2026-09-18); the rule is the charter’s CA-002',pt:'Part 1 — Money',t:'No shorting',st:'in force',since:'CA-002',
   L:['You can sell what you own. You cannot sell what you do not.',
      'Borrowed exposure is refused in every wrapper; the sell side is exits only.',
      'Constitutional. reduce-only is therefore law rather than a toggle, and stop/TP orders bind to held quantity.',
@@ -5003,7 +5003,7 @@ const CL9=[
   why:'Shorting reintroduces borrowed exposure through a side door — the same economic risk C-1.1 exists to prevent.',
   alt:'Cash-covered short structures (rejected: still borrowed exposure in substance).',
   enf:'sweep: "gate: shorting refused permanently" + "exit side: exit types only"',dep:['C-1.1'],hist:[['CA-002','refused permanently; reduce-only restored to law']]},
- {id:'C-1.3',pt:'Part 1 — Money',t:'The envelope governs size',st:'in force',since:'T-R18',
+ {id:'C-1.3',sec:12,rec:null,key_basis:'§12 Governance and authority: Authority Envelope fields - capital and risk limits, expected-shortfall limit, concentration',pt:'Part 1 — Money',t:'The envelope governs size',st:'in force',since:'T-R18',
   L:['How much can be at stake is a number you sign, not one the machine chooses.',
      'An outer envelope per class, signed by you; the machine allocates inside it and may never widen it.',
      'Envelope governor + F28 stress caps. Size is a function of a signature, not of an estimate.',
@@ -5011,7 +5011,7 @@ const CL9=[
   why:'The one number that decides ruin should be authored by the person who bears it.',
   alt:'Kelly / vol-targeting autosizing (refused — see the measures register, rank 11).',
   enf:'sweep: "envelope headroom on the ticket" + ledger reconciliation',dep:['C-1.1'],hist:[]},
- {id:'C-2.1',pt:'Part 2 — Permission',t:'Screen on touch',st:'in force',since:'P-R6',
+ {id:'C-2.1',sec:null,rec:'charter obligation (CLAUDE.md: screen on touch)',key_basis:'no ARCH-06 section states screening at order time (searched 2026-09-18); the charter obligation does',pt:'Part 2 — Permission',t:'Screen on touch',st:'in force',since:'P-R6',
   L:['Every instrument is checked for compliance at the moment of every order.',
      'Not once at listing — at every touch, because a company\u2019s compliance changes.',
      'Cached verdicts are advisory; the live screen decides at order time and overrides the cache.',
@@ -5019,7 +5019,7 @@ const CL9=[
   why:'Compliance is a property of the moment, not of a list someone made last year.',
   alt:'Periodic re-screening (rejected: leaves a window in which the machine trades on stale permission).',
   enf:'sweep: "a failing instrument never routes to an order path"',dep:[],hist:[]},
- {id:'C-2.2',pt:'Part 2 — Permission',t:'Class admission',st:'in force',since:'CA-001',
+ {id:'C-2.2',sec:12,rec:'CA-002',key_basis:'§12: escalation is reserved for envelope breach, new instrument, new Sharia state; the class table is CA-002',pt:'Part 2 — Permission',t:'Class admission',st:'in force',since:'CA-001',
   L:['A new kind of instrument has to earn its way in.',
      'Per class: venue adapter, three witnesses, a kill path, the Sharia screen on the class itself, and your signed CR.',
      'Until all five are satisfied the class is representable on the board but has no order path.',
@@ -5027,15 +5027,15 @@ const CL9=[
   why:'Most catastrophes arrive as a new instrument type nobody modelled.',
   alt:'Instrument-by-instrument approval (rejected: unbounded work, and it hides structural risk in a list).',
   enf:'sweep: "FX rows are all view-only" + "MX-20 class-level screen approval required"',dep:['C-2.1'],hist:[['CA-002','derivative classes: the class itself must pass the screen']]},
- {id:'C-2.3',pt:'Part 2 — Permission',t:'Signature before consequence',st:'in force',since:'H10',
+ {id:'C-2.3',sec:12,rec:null,key_basis:'§12 Governance and authority: routine actions inside approved envelopes proceed; consequence outside them escalates',pt:'Part 2 — Permission',t:'Signature before consequence',st:'in force',since:'H10',
   L:['Nothing that moves money happens without you signing it.',
      'Every state-changing command is staged, signed, then executed; the signature files a receipt.',
      'The UI is never authority: a button click alone must be refusable server-side.',
      'A recurring plan satisfies this only as a bounded standing authorisation — cap, count, expiry, re-screened per execution (C-2.4).'],
   why:'An autonomous system needs exactly one human choke point, and it should be visible.',
   alt:'Post-hoc approval (rejected: consent after execution is not consent).',
-  enf:'sweep: "command lifecycle to VERIFIED, receipt filed"',dep:[],hist:[]},
- {id:'C-2.4',pt:'Part 2 — Permission',t:'Bounded standing authorisation',st:'in force',since:'CR-006',
+  enf:'sweep: "no local path advances a command past REQUESTED ... VERIFIED comes only from the venue (E1)" (the old lifecycle check was removed under s46.3 on 2026-09-18)',dep:[],hist:[]},
+ {id:'C-2.4',sec:12,rec:'CR-006',key_basis:'§12: routine actions inside approved envelopes proceed without repeated senior approval - bounded, not unbounded; the shape is CR-006',pt:'Part 2 — Permission',t:'Bounded standing authorisation',st:'in force',since:'CR-006',
   L:['You can authorise a series of future buys — but only a bounded one.',
      'A recurring plan is signed once, defined by per-execution cap, count and expiry, and nothing outside it.',
      'Every execution re-screens on touch and files its own receipt; a screen fail or envelope breach pauses the plan and asks.',
@@ -5043,7 +5043,7 @@ const CL9=[
   why:'DCA is a legitimate strategy; open-ended power is not. Bounding it preserves the choke point.',
   alt:'Open standing orders (refused).',
   enf:'sweep: "gate: bounded standing authorisation only" + "the plan files a receipt"',dep:['C-2.3','C-2.1'],hist:[['CR-006','introduced with recurring plans']]},
- {id:'C-3.1',pt:'Part 3 — Truth',t:'One ledger, one truth',st:'in force',since:'R-001',
+ {id:'C-3.1',sec:29,rec:null,key_basis:'§29 Integration architecture: no duplicate source of truth or competing governance authority',pt:'Part 3 — Truth',t:'One ledger, one truth',st:'in force',since:'R-001',
   L:['What you see is what the machine recorded — never a second copy.',
      'The interface is a projection of one object; it never computes truth, only displays it.',
      'render_pages emits L each tick; the UI re-projects. Any word it shows must be derivable from emitted fields.',
@@ -5051,7 +5051,7 @@ const CL9=[
   why:'A dashboard that computes its own numbers will eventually disagree with the system it describes.',
   alt:'Client-side aggregation for speed (rejected).',
   enf:'charter law 1 + sweep: contract fixtures and completeness reconciliation',dep:[],hist:[]},
- {id:'C-3.2',pt:'Part 3 — Truth',t:'Nothing is scrubbed',st:'in force',since:'R-003',
+ {id:'C-3.2',sec:31,rec:null,key_basis:'§31 Component catalogue, COMP-010: immutable evidence, qualified reports, missed-opportunity ledger',pt:'Part 3 — Truth',t:'Nothing is scrubbed',st:'in force',since:'R-003',
   L:['Mistakes stay on the record, with the correction beside them.',
      'Append-only. A correction is a new record citing the original; deletion does not exist.',
      'Receipts are hash-chained (S2 obligation); stopping a plan or killing a strategy files an event, never an erasure.',
@@ -5059,7 +5059,7 @@ const CL9=[
   why:'The value of a record is exactly its inability to be tidied afterwards.',
   alt:'Soft-delete with audit log (rejected: still two versions of the past).',
   enf:'sweep: "stopping keeps the record" + reversal receipts',dep:['C-3.1'],hist:[]},
- {id:'C-3.3',pt:'Part 3 — Truth',t:'No fabricated data',st:'in force',since:'A2',
+ {id:'C-3.3',sec:46,rec:null,key_basis:'§46: profiles shall be measured, never chosen - an invented profile would put fabricated measurement into the criterion',pt:'Part 3 — Truth',t:'No fabricated data',st:'in force',since:'A2',
   L:['If we do not know something, the screen says so.',
      'Unavailable data renders as a disclosed gap; demo figures carry [SIM] until real feeds land.',
      'Marks, depth, volume and screen verdicts are all marked while synthetic; VERIFIED comes only from the venue.',
@@ -5067,7 +5067,7 @@ const CL9=[
   why:'A confident wrong number is the most expensive object a trading system can render.',
   alt:'Interpolation / last-known-value display (rejected without disclosure).',
   enf:'sweep: "board figures disclosed as [SIM]" + "fixture receipts marked [SIM]"',dep:['C-3.1'],hist:[]},
- {id:'C-4.1',pt:'Part 4 — Judgement',t:'The judge is not the judged',st:'in force',since:'R-002',
+ {id:'C-4.1',sec:43,rec:null,key_basis:'§43 Governance gates: gates are scored by the register, KC4/SPA is the judge’s own door - the judged never scores itself',pt:'Part 4 — Judgement',t:'The judge is not the judged',st:'in force',since:'R-002',
   L:['Whoever builds a strategy does not get to mark its homework.',
      'Trust reports read the judge\u2019s own gate outputs; no second scoring exists.',
      'Creation and adjudication are separate components with separate records.',
@@ -5075,7 +5075,7 @@ const CL9=[
   why:'Self-marking is how every backtest becomes brilliant.',
   alt:'Single-model self-evaluation (rejected).',
   enf:'sweep: "strategy dossier" trust block + charter R-002 note',dep:[],hist:[]},
- {id:'C-4.2',pt:'Part 4 — Judgement',t:'Count every trial',st:'in force',since:'KC4',
+ {id:'C-4.2',sec:18,rec:null,key_basis:'§18 Edge validation: assess selection bias, multiple testing, parameter sensitivity; §46 counts EFFECTIVE trials',pt:'Part 4 — Judgement',t:'Count every trial',st:'in force',since:'KC4',
   L:['Every attempt is counted, including the ones you abandoned.',
      'The trial registry is the denominator; the pass bar rises as attempts accumulate.',
      'Effective N after clustering, not raw count; DSR and PBO both consume it.',
@@ -5083,7 +5083,7 @@ const CL9=[
   why:'Selection, not arithmetic, is how quiet systems lie to their owners.',
   alt:'Reporting only the strategies that survived (rejected — that is survivorship by design).',
   enf:'sweep: "databank ranks by fitness" + registry counts in the exam',dep:['C-4.1'],hist:[]},
- {id:'C-5.1',pt:'Part 5 — Interface',t:'The interface adapts from choices only',st:'in force',since:'FE-R4',
+ {id:'C-5.1',sec:null,rec:'charter law 7 (no telemetry, MX-14 refused)',key_basis:'no ARCH-06 section (searched 2026-09-18); the charter’s own law',pt:'Part 5 — Interface',t:'The interface adapts from choices only',st:'in force',since:'FE-R4',
   L:['It changes because you asked, never because it watched you.',
      'No attention, dwell or eye telemetry, ever. Preferences are records you can read and revoke.',
      'Depth level, theme, density and colour-safe are all stored choices.',
@@ -5091,7 +5091,7 @@ const CL9=[
   why:'A system that studies its owner has changed what it is.',
   alt:'Engagement-based adaptation (refused permanently).',
   enf:'coverage MX-14 status "refused" + sweep: no telemetry paths',dep:[],hist:[]},
- {id:'C-5.2',pt:'Part 5 — Interface',t:'Weight follows importance',st:'in force',since:'v81 ruling',
+ {id:'C-5.2',sec:null,rec:null,retired:'2026-09-18 — CR-029 signed: a clause with no governing record retires; kept on the record, not deleted',key_basis:'NO governing record found (searched 2026-09-18): a page-design preference pinned by one sweep check - candidate to retire from the constitution',pt:'Part 5 — Interface',t:'Weight follows importance',st:'in force',since:'v81 ruling',
   L:['The most important thing on a page looks like it.',
      'A page\u2019s primary subject presides visually; conveniences never outweigh verdicts, money, or anything needing you.',
      'Enforced as a hard gate, not a style preference.',
@@ -5099,7 +5099,7 @@ const CL9=[
   why:'Equal visual weight is a silent lie about what matters.',
   alt:'Uniform card grid (rejected).',
   enf:'sweep: "weighted hero, money presiding"',dep:[],hist:[['v81','ruled after the .hero collision defect']]},
- {id:'C-5.3',pt:'Part 5 — Interface',t:'Refuse with a reason',st:'in force',since:'A6',
+ {id:'C-5.3',sec:35,rec:null,key_basis:'§35 Canonical object model: a refusal without a recorded reason cannot be constructed',pt:'Part 5 — Interface',t:'Refuse with a reason',st:'in force',since:'A6',
   L:['When the system says no, it says why.',
      'Every refusal names its ground; every unavailable feature names its wake condition.',
      'Registered-not-built entries render disabled with their reason rather than being hidden.',
@@ -5107,7 +5107,7 @@ const CL9=[
   why:'An unexplained refusal is indistinguishable from a bug, and trains you to route around it.',
   alt:'Hiding unavailable options (rejected).',
   enf:'sweep: "no-position stop refused with words" + "disabled entries carry wake state"',dep:[],hist:[]},
- {id:'C-6.1',pt:'Part 6 — Change',t:'Amendment by signed record',st:'in force',since:'charter',
+ {id:'C-6.1',sec:51,rec:null,key_basis:'§51 Amendment of this architecture; charter change control is its mirror',pt:'Part 6 — Change',t:'Amendment by signed record',st:'in force',since:'charter',
   L:['Rules change one way: you sign a numbered amendment.',
      'CR-### for contract changes, CA-### for constitutional ones. Proposed → signed → applied → wired.',
      'The contract directory is read-only during implementation; a hook blocks edits.',
@@ -5115,7 +5115,7 @@ const CL9=[
   why:'Undocumented drift is how a constitution becomes decoration.',
   alt:'Direct edits with git history as the record (rejected: no signature, no reason, no blast radius).',
   enf:'charter change control + hook; CA-001, CA-002, CR-001…006 on file',dep:[],hist:[]},
- {id:'X-1',pt:'Repealed',t:'Long-only spot',st:'superseded',since:'CA-001',
+ {id:'X-1',sec:3,rec:'CA-001',key_basis:'repealed by CA-001; §3 holds the leverage line it was split into',pt:'Repealed',t:'Long-only spot',st:'superseded',since:'CA-001',
   L:['The original rule: only spot instruments, long only.',
      'Superseded because it conflated four separate things — leverage, shorting, instrument type and direction.',
      'Replaced by C-1.1 (leverage), C-1.2 (shorting) and C-2.2 (class admission).',
@@ -5275,7 +5275,7 @@ function vsecTitle(n){const s=((typeof L!=='undefined'&&L.vault&&L.vault.section
 function vdocs(){const out=[];
  ((typeof L!=='undefined'&&L.vault&&Array.isArray(L.vault.sections))?L.vault.sections:[]).forEach(s=>out.push({id:'S'+s.n,f:'ARCH-06',t:'§'+s.n+' · '+s.title,txt:(s.file||'')+' cites '+(s.cites||[]).map(x=>'§'+x).join(' ')+' cited by '+s.cited_by+' notes'}));
  CUR.forEach(m=>out.push({id:m.id,f:'Curriculum',t:m.trk+' \u00b7 '+m.t,txt:m.obj.join(' ')+' '+m.body.map(b=>b[0]+' '+b[1]).join(' ')}));
- CL9.forEach(c=>out.push({id:c.id,f:'Constitution',t:c.id+' \u00b7 '+c.t,txt:c.L.join(' ')+' '+c.why+' '+c.alt}));
+ CL9.forEach(c=>out.push({id:c.id,f:'Constitution',t:c.id+' \u00b7 '+c.t,txt:c.L.join(' ')+' '+c.why+' '+c.alt+' '+(c.key_basis||'')}));
  [['CA-001','Amendments','CA-001 \u00b7 leverage becomes the line','Split the spot-only gate: leverage is the hard line, the universe widens by admission. Left shorting and unleveraged derivatives open.'],
   ['CA-002','Amendments','CA-002 \u00b7 shorting refused, derivatives screened','Shorting refused permanently; unleveraged derivative classes admissible only on Sharia approval of the class itself.'],
   ['CR-006','Amendments','CR-006 \u00b7 bounded standing authorisation','Recurring plans introduced as a bounded standing authorisation with per-execution cap, count and expiry.']]
@@ -5323,6 +5323,7 @@ function vnote(){const m=CUR.find(x=>x.id===VSEL);
     ${(()=>{if(LSRC!=='live')return '<p style="color:var(--mut);font-size:12px">[SIM] offline: the note body is read through the bridge (CR-029), which is not connected.</p>';vbodyLoad(s.file);const b=VBODY[s.file];
      return (b===undefined||b==='loading')?'<p style="color:var(--mut);font-size:12px">reading the note from the vault…</p>':b===null?'<p style="color:var(--watch);font-size:12px">the bridge refused or could not find this note — body not shown, nothing invented.</p>':`<pre class="vraw" style="white-space:pre-wrap;font-size:12px;line-height:1.45;max-height:520px;overflow:auto;border:1px solid var(--line);padding:10px;border-radius:6px">${b.replace(/&/g,'&amp;').replace(/</g,'&lt;')}</pre><p style="font-size:11px;color:var(--faint)">verbatim from ${s.file} via the read-only body route (CR-029) — no rendering, no edits</p>`;})()}
     <h3>Cites</h3><p>${(s.cites||[]).length?s.cites.map(x=>`<span class="wl" onclick="vopen('S${x}')">[[§${x} · ${vsecTitle(x)}]]</span>`).join(' · '):'<span style="color:var(--faint)">no other section</span>'}</p>
+    ${s.state?`<h3>In the repo</h3><p><b style="color:${s.state==='implemented and pinned'?'var(--up)':'var(--watch)'}">${s.state}</b> · ${(s.code_refs||{}).files||0} code file${((s.code_refs||{}).files||0)===1?'':'s'} cite §${s.n}${((s.code_refs||{}).sample||[]).length?' (e.g. '+s.code_refs.sample.join(', ')+')':''} · ${(s.test_refs||{}).files||0} test file${((s.test_refs||{}).files||0)===1?'':'s'}${((s.test_refs||{}).sample||[]).length?' (e.g. '+s.test_refs.sample.join(', ')+')':''}${(s.register_pkgs||[]).length?' · register: '+s.register_pkgs.join(', '):''}</p>`:''}
     <h3>Cited by ${s.cited_by} note${s.cited_by===1?'':'s'}</h3><ul>${notes.slice(0,20).map(x=>`<li>${x.file}</li>`).join('')}${notes.length>20?`<li>… and ${notes.length-20} more</li>`:''}</ul>
     ${over.length?`<h3>Curated summary (this page’s clause layer)</h3>${over.map(c=>`<p><span class="wl" onclick="vopen('${c.id}')">[[${c.id} · ${c.t}]]</span> — ${c.L[Math.min(KLV,c.L.length-1)]}</p>`).join('')}`:`<p style="font-size:11.5px;color:var(--faint)">No curated clause is keyed to this section yet (CR-029: keying pending).</p>`}
    </div>`;}}
@@ -5332,7 +5333,9 @@ function vnote(){const m=CUR.find(x=>x.id===VSEL);
   <div class="vmeta"><span class="vpill">${c.id}</span><span class="vpill">${c.pt}</span>
    <span class="vpill" style="${cl9inForce(c)==='in force'?'color:var(--up);border-color:var(--accent-line)':'color:var(--faint)'}">${cl9inForce(c)}</span>
    <span class="vpill">made by ${c.since}</span>
-   <span class="vpill" style="color:var(--watch)">${typeof c.sec==='number'?'summarises §'+c.sec:'curated summary — not yet keyed to an ARCH-06 section (CR-029)'}</span>
+   ${c.retired?`<span class="vpill" style="color:var(--faint)">RETIRED ${c.retired}</span>`:''}
+   <span class="vpill" style="color:${(typeof c.sec==='number'||c.rec)?'var(--up)':'var(--watch)'}">${typeof c.sec==='number'?'summarises <span class="wl" onclick="vopen(\'S'+c.sec+'\')">§'+c.sec+'</span>':''}${(typeof c.sec==='number'&&c.rec)?' · ':''}${c.rec?'record: '+c.rec:''}${(typeof c.sec!=='number'&&!c.rec)?'NO governing record found — candidate to retire (CR-029)':''}</span>
+   ${c.key_basis?`<span class="vpill" title="${String(c.key_basis).replace(/"/g,'')}">basis on record</span>`:''}
    <span style="margin-left:auto;display:inline-flex;gap:4px">
     <span class="vpill" style="cursor:pointer;${PIT==='now'?'color:var(--accent-hi);border-color:var(--accent-line)':''}" onclick="pitSet('now')">As amended (today)</span>
     <span class="vpill" style="cursor:pointer;${PIT==='enacted'?'color:var(--accent-hi);border-color:var(--accent-line)':''}" onclick="pitSet('enacted')">As first enacted</span></span></div>
@@ -5416,8 +5419,11 @@ function gFindings(){const N=gNodes(),E=gEdges();const out=[];
   out.push(['ok','The vault, measured',`${v.sections.length} canonical ARCH-06 sections · ${v.ref_edges_total||0} reference edges · ${(v.notes||[]).length} citing notes · drawn: ${(v.edges||[]).length} section→section edges (notes are listed on each section, not drawn)`]);
   if(h.length)out.push(['ok','Most cited',h.slice(0,5).map(x=>`<b>§${x[0]}</b> (${x[1]}×)`).join(', ')+' — change these and the blast radius is widest.']);
   const o=v.orphans||[];out.push(o.length?['gap','Uncited sections',o.map(x=>'§'+x).join(', ')+' have no inbound citation outside the index — orphans by the mandated tool’s own rule.']:['ok','Citation','every section is cited by at least one non-index note.']);
-  const keyed=CL9.filter(c=>typeof c.sec==='number').length;
-  out.push(keyed<CL9.length?['gap','Curated layer',`${keyed} of ${CL9.length} curated clauses are keyed to a § section; the rest stand beside the constitution rather than under it (CR-029).`]:['ok','Curated layer','every curated clause is keyed to a section.']);}
+  const keyed=CL9.filter(c=>typeof c.sec==='number'),reconly=CL9.filter(c=>typeof c.sec!=='number'&&c.rec),none=CL9.filter(c=>typeof c.sec!=='number'&&!c.rec);
+  const badsec=keyed.filter(c=>!v.sections.some(s=>s.n===c.sec));
+  if(badsec.length)out.push(['gap','Curated layer',badsec.map(c=>c.id+' → §'+c.sec).join(', ')+' keyed to a section the vault does not carry — a key to nothing is a lie.']);
+  const live=none.filter(c=>!c.retired),ret=none.filter(c=>c.retired);
+  out.push([live.length?'gap':'ok','Curated layer',`${keyed.length} of ${CL9.length} curated clauses summarise an ARCH-06 section; ${reconly.length} rest on a charter record only (${reconly.map(c=>c.id).join(', ')||'none'})`+(ret.length?`; retired under CR-029: ${ret.map(c=>c.id).join(', ')}`:'')+(live.length?`; ${live.map(c=>c.id+' · '+c.t).join('; ')} rest on NOTHING found — candidates to retire (CR-029).`:'.')]);}
  else out.push(['gap','The vault','L.vault is not emitted this tick — what follows is the curated clause layer only, not ARCH-06.']);
  const load={};Object.keys(N).forEach(k=>load[k]=0);
  CL9.forEach(c=>c.dep.forEach(d=>{load[d]=(load[d]||0)+1;}));
@@ -5704,7 +5710,21 @@ const DSEV={aligned:['ok','aligned'],'no-emitter':['bad','no emitter'],'version-
 let DSEL=null;
 function dsel(i){DSEL=DSEL===i?null:i;render();}
 function driftRows(){return L.drift.chain;}
+/* B3 (2026-09-18, charter build order; B-015/B-032): the section answered 'does the machine match its
+   constitution?' with 6/6 over six invented clause ids. It now reads the VAULT WALK the emitter
+   carries on every section (code files citing §N, test files citing it, register claims, a state
+   in words) and says which sections have no code behind them and which code is pinned by no test.
+   The six hand-declared chains stay, labelled as what they are. */
+function vaultWalk(){const v=(typeof L!=='undefined'&&L.vault&&Array.isArray(L.vault.sections))?L.vault.sections:[];return v.filter(s=>s&&s.state);}
 function driftFindings(){const R=driftRows();const out=[];
+ const W=vaultWalk();
+ if(!W.length)out.push(['warn','The vault walk','not emitted this tick — the six chains below are hand-declared and do not measure ARCH-06.']);
+ else{const by=k=>W.filter(s=>s.state===k);const pinned=by('implemented and pinned'),unp=by('implemented, pinned by no test'),reg=W.filter(s=>String(s.state).startsWith('governed by register only')),none=by('no repo artefact cites it');
+  out.push(['ok','The vault, walked',`${W.length} ARCH-06 sections measured against the repo: ${pinned.length} implemented and pinned · ${unp.length} implemented but pinned by no test · ${reg.length} governed by the register only · ${none.length} cited by no repo artefact. ${(L.vault&&L.vault.generated_from)||''}`]);
+  out.push(none.length?['bad','Sections with no code behind them',none.map(s=>'§'+s.n+' '+s.title).join('; ')+' — the constitution says something and nothing in the repo cites it. Either the citation is missing or the mechanism is.']:['ok','Implementation','every section is cited by code or claimed by the ratified register.']);
+  out.push(unp.length?['warn','Implemented, unpinned',unp.map(s=>'§'+s.n).join(', ')+' — code cites the section and no test does. A rule with no test is a wish.']:['ok','Pinned','every implemented section is cited by at least one test.']);
+  if(reg.length)out.push(['warn','Register only',reg.map(s=>'§'+s.n+' ('+(s.register_pkgs||[]).join(', ')+')').join('; ')+' — a package claims the section in config/governance_register.yaml and no code file cites it by symbol.']);}
+ out.push(['ok','Hand-declared chains','the six rows drawn below are the emitter’s own CR-008 chains (clause → field → code → test), not the vault walk above.']);
  const broken=R.filter(x=>x.st==='no-emitter');
  const skew=R.filter(x=>x.st==='version-skew');
  const orph=R.filter(x=>x.st==='orphan-code');

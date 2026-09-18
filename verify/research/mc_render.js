@@ -47,6 +47,8 @@ const PLANT_ST = process.argv.includes("--plant-stclass");
 const PLANT_RCP = process.argv.includes("--plant-rcp");
 const PLANT_VAULT = process.argv.includes("--plant-vault");
 const PLANT_BODY = process.argv.includes("--plant-body");
+const PLANT_KEY = process.argv.includes("--plant-key");
+const PLANT_WALK = process.argv.includes("--plant-walk");
 
 const PAGES = ["home", "feed", "ops", "parts", "rules", "const", "strat",
                "gaps", "crew", "data", "work"];
@@ -118,6 +120,22 @@ if (PLANT_DOSS) {
   if (planted === uiBackup) { console.error("FAIL: dossC plant did not apply"); process.exit(1); }
   fs.writeFileSync(UI, planted);
   console.log("(planted defect active: dossC indexes CATALOG50 again — B-069)");
+}
+if (PLANT_WALK) {
+  // B3 replant: the drift findings stop reading the walk (every section reads as unwalked).
+  uiBackup = fs.readFileSync(UI, "utf-8");
+  const planted = uiBackup.replace("return v.filter(s=>s&&s.state);}", "return v.filter(s=>s&&s.stateX);}");
+  if (planted === uiBackup) { console.error("FAIL: walk plant did not apply"); process.exit(1); }
+  fs.writeFileSync(UI, planted);
+  console.log("(planted defect active: the drift section ignores the vault walk - B3)");
+}
+if (PLANT_KEY) {
+  // clause keying replant: a curated clause keyed to a section the vault does not carry.
+  uiBackup = fs.readFileSync(UI, "utf-8");
+  const planted = uiBackup.replace("{id:'C-6.1',sec:51,", "{id:'C-6.1',sec:99,");
+  if (planted === uiBackup) { console.error("FAIL: key plant did not apply"); process.exit(1); }
+  fs.writeFileSync(UI, planted);
+  console.log("(planted defect active: C-6.1 keyed to a section that does not exist)");
 }
 if (PLANT_BODY) {
   // CR-029 body route replant: point the page at a route the bridge does not serve.
@@ -415,6 +433,48 @@ async function pr6(page){
   if (t2.includes("canonical ARCH-06 sections")) fail("PR6", "vault absent from the emit but the findings still claim measured totals");
 }
 
+// PR7 KEYING (CR-029 signed: the curated layer is KEPT, keyed). Every `sec` on a curated clause
+// must be a section the served vault carries, the findings must name the unkeyed clauses in
+// words, and a key to nothing must be reported as a gap. Plant: --plant-key.
+async function pr7(page){
+  serve(baseL);
+  await page.reload({ waitUntil: "load" });
+  await page.evaluate(() => { try { nav('const'); } catch(e){} });
+  await settle(page);
+  const r = await page.evaluate(() => ({ keys: CL9.map(c => [c.id, c.sec, c.rec || null]), text: document.body.innerText }));
+  const canon = new Set((baseL.vault.sections || []).map(s => s.n));
+  for (const [id, sec] of r.keys) if (typeof sec === "number" && !canon.has(sec)) {
+    fail("PR7", `${id} keyed to §${sec}, which the vault does not carry`);
+    if (!r.text.includes("keyed to a section the vault does not carry")) fail("PR7", "and the findings do not say so");
+  }
+  const none = r.keys.filter(([, sec, rec]) => typeof sec !== "number" && !rec).map(([id]) => id);
+  for (const id of none) if (!r.text.includes(id + " ")) fail("PR7", `${id} rests on no record and the findings do not name it`);
+  if (!r.text.includes("curated clauses summarise an ARCH-06 section")) fail("PR7", "the keyed count is not stated in words");
+}
+
+// PR8 WALK (B3). The drift section must state the served walk counts in words, name every section
+// the walk says has no repo artefact, and never claim the walk when it is absent. Plant: --plant-walk.
+async function pr8(page){
+  serve(baseL);
+  await page.reload({ waitUntil: "load" });
+  // the drift panel lives on HOME inside the desk panel (panelTog) - measured 2026-09-18, first PR8 draft read the wrong page
+  await page.evaluate(() => { try { nav('home'); if(!EXPANDR[PG]) panelTog(); } catch(e){} });
+  await settle(page);
+  const t = await page.evaluate(() => document.body.innerText);
+  const W = (baseL.vault.sections || []).filter(s => s.state);
+  const n = k => W.filter(s => s.state === k).length;
+  const want = `${W.length} ARCH-06 sections measured against the repo: ${n("implemented and pinned")} implemented and pinned`;
+  if (!t.includes(want)) fail("PR8", `drift section does not state the served walk ("${want}")`);
+  for (const s of W.filter(s => s.state === "no repo artefact cites it")) if (!t.includes("§" + s.n + " " + s.title)) fail("PR8", `§${s.n} has no repo artefact and the drift section does not name it`);
+  const L2 = JSON.parse(JSON.stringify(baseL)); delete L2.vault; serve(L2);
+  await page.reload({ waitUntil: "load" });
+  await page.evaluate(() => { try { nav('home'); if(!EXPANDR[PG]) panelTog(); } catch(e){} });
+  await settle(page);
+  const t2 = await page.evaluate(() => document.body.innerText);
+  if (!t2.includes("not emitted this tick")) fail("PR8", "vault absent but the drift section does not say the walk is not emitted");
+  if (t2.includes("sections measured against the repo")) fail("PR8", "vault absent but the drift section still claims a walk");
+}
+
 // ---------- main ----------
 (async () => {
   if (!(await waitUp())) { console.error("FAIL: bridge did not come up on port " + PORT); restore(); bridge.kill(); process.exit(1); }
@@ -436,6 +496,8 @@ async function pr6(page){
     await pr4(page);
     await pr5(page);
     await pr6(page);
+    await pr7(page);
+    await pr8(page);
   } finally {
     await browser.close(); bridge.kill(); restore();
     try { fs.rmSync(scratch, { recursive: true, force: true }); } catch(e){}
@@ -447,5 +509,5 @@ async function pr6(page){
     console.log(`MC-RENDER RED — ${failures.length} violation(s) (${shown.length} distinct); replay from seed ${SEED}`);
     process.exit(1);
   }
-  console.log(`MC-RENDER GREEN — seed ${SEED}, N=${N} PR1 trials, PR2 over ${Object.keys(baseL).length-1} keys x ${PAGES.length} pages, PR3 sensitivity, PR4 identity, PR5 vocab (${VOCAB.length} states + 1 unknown), PR6 vault (${(baseL.vault&&baseL.vault.sections||[]).length} sections)`);
+  console.log(`MC-RENDER GREEN — seed ${SEED}, N=${N} PR1 trials, PR2 over ${Object.keys(baseL).length-1} keys x ${PAGES.length} pages, PR3 sensitivity, PR4 identity, PR5 vocab (${VOCAB.length} states + 1 unknown), PR6 vault (${(baseL.vault&&baseL.vault.sections||[]).length} sections), PR7 keying, PR8 walk`);
 })().catch(e => { console.error("HARNESS ERROR:", e.message); restore(); bridge.kill(); process.exit(1); });
