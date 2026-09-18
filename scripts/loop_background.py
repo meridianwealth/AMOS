@@ -67,6 +67,7 @@ from adaptive_apex.research.judge import (                    # noqa: E402
 from adaptive_apex.research.held_book import (  # noqa: E402
     fade_rate_for, load_held_book, load_adjusted_series)
 from adaptive_apex.research import creation_feedback as cf   # noqa: E402
+from adaptive_apex.research import hunt_allocation as ha     # noqa: E402
 from adaptive_apex.research.forward_feedback import RunningScoreLedger  # noqa: E402
 
 #: Learning-edge memos (item 14 S2, 2026-09-18) — built ONCE per process
@@ -77,6 +78,65 @@ _G3_RECORD = None            # C8: g3 resolutions (retention shortfalls)
 _PERIOD_ROWS = None          # C9: the tester's period rows (live dials)
 _F25_LEDGER = RunningScoreLedger()   # C1: F25 initialised at the pass
 _GATE_RECORDS = {}           # C10: data-gate verdicts by (instrument@iv)
+HUNT_PLANS = REPO / "data" / "loop_state" / "bg_hunt_allocation.jsonl"   # R-A: one plan per sweep
+
+
+def hunt_plan(queues, run_on):
+    """R-A + P-R37 (build order line 6): the sweep's cell budget across
+    arms, and the coverage quota inside it. Returns (plan, cap by arm,
+    pending quota keys, bucket_of). Written BEFORE the first cell runs
+    (decision-time, P-R10). Guarded: a broken store yields an UNCAPPED
+    sweep that says so, never a silent cap of zero."""
+    from adaptive_apex.prospecting.budget_governor import (
+        BudgetGovernor, Envelope, GovernorMisuse)
+    from adaptive_apex.prospecting.phase_calendar import phase_of
+    plans = ha.read_plans(HUNT_PLANS)
+    tick = sum(1 for p in plans if p.get("kind") == "plan")
+    phase = phase_of(run_on)
+    rows = cf._jsonl(PROGRESS)
+    cells_by_arm = {}
+    for c, q in queues.items():
+        for spec in q:
+            arm = ha.arm_of(str(spec["symbol"]), str(spec.get("_iv", "1d")))
+            cells_by_arm[arm] = cells_by_arm.get(arm, 0) + 1
+    try:
+        cut = json.loads((REPO / "data" / "prospecting" / "bucket_cut_v1.json"
+                          ).read_text(encoding="utf-8"))
+        bucket_of = dict(cut.get("bucket_of", {}))
+    except Exception:
+        bucket_of = {}
+    try:
+        odds = ha.odds_from_store(json.loads(
+            (REPO / "data" / "prospecting" / "bucket_odds_v1.json"
+             ).read_text(encoding="utf-8")))
+    except Exception:
+        odds = {}
+    spent = ha.quota_spent_in_phase(plans, phase)
+    quota = ha.quota_rows(PROGRESS, bucket_of=bucket_of,
+                          effects=[e for e, _ in EFFECTS], odds=odds,
+                          spent=spent)
+    fold = ha.fold_arms(rows)
+    try:
+        gov = BudgetGovernor(Envelope.load(
+            REPO / "data" / "prospecting" / "envelope_phase1.json"))
+        gate = gov.authorise_grid_expansion(
+            active_patches=max(1, len(fold) or len(cells_by_arm)),
+            looks_in_window=float(sum(v["looks"] for v in fold.values())))
+    except (GovernorMisuse, Exception) as exc:
+        gate = (False, f"density gate unevaluable: {type(exc).__name__}: {exc}"[:160])
+    plan = ha.build_plan(progress_rows=rows, cells_by_arm=cells_by_arm,
+                         n_effects=len(EFFECTS), tick_ordinal=tick,
+                         on=run_on, phase=phase, density_gate=gate,
+                         quota=quota)
+    ha.append(HUNT_PLANS, plan)
+    cap = {a: v["cells"] for a, v in plan["arms"].items()}
+    pending = {(r["family"], r["bucket"]) for r in plan["quota"]["rows"]}
+    log(f"hunt allocation (R-A) tick {tick} phase {phase}: budget "
+        f"{plan['budget_per_sweep']} ({plan['budget_basis'][:60]}); focus "
+        f"{plan['focus']}; shadow {plan['shadow']['cells']} cells on "
+        f"{plan['shadow']['arms']}; cells/arm {cap}; quota {len(pending)} "
+        f"row(s) (density gate {'ok' if gate[0] else 'REFUSED'})")
+    return plan, cap, pending, bucket_of
 
 
 def _fade_report():
@@ -837,6 +897,17 @@ def main() -> None:
         for k, v in _l.items():
             _labels[k] = _labels.get(k, 0) + v
     log(f"stamp priors (R-CL-30): {_moved} cell(s) moved; labels {_labels}")
+    # R-A + P-R37 (build order line 6): the sweep's BUDGET across arms.
+    # A cap per arm per pass; a deferred cell is never marked, so it is
+    # picked up on the next pass — nothing is filtered, only moved in
+    # time. Quota cells are exempt (charged to the KU+UU share).
+    try:
+        _plan, _cap_by_arm, _quota_pending, _bucket_of = hunt_plan(queues, run_on)
+    except Exception as exc:
+        log(f"hunt allocation UNAVAILABLE ({type(exc).__name__}: {exc}); "
+            "this sweep runs UNCAPPED, as before line 6")
+        _plan, _cap_by_arm, _quota_pending, _bucket_of = None, {}, set(), {}
+    _run_by_arm, _deferred_by_arm, _quota_spent = {}, {}, []
     idx = {c: 0 for c in classes}
     cells_run = 0
 
@@ -980,6 +1051,17 @@ def main() -> None:
                         # moved by >= reask_min_new_bars (hunt config)
                 if cell in done:
                     continue
+                _arm = ha.arm_of(sym, hunt_iv)
+                _qkey = (eff_name, _bucket_of.get(sym, "unbucketed"))
+                _is_quota = _qkey in _quota_pending
+                if (not _is_quota
+                        and _run_by_arm.get(_arm, 0) >= _cap_by_arm.get(_arm, 10 ** 9)):
+                    _deferred_by_arm[_arm] = _deferred_by_arm.get(_arm, 0) + 1
+                    continue          # deferred, NOT marked: next pass
+                _run_by_arm[_arm] = _run_by_arm.get(_arm, 0) + 1
+                if _is_quota:
+                    _quota_pending.discard(_qkey)
+                    _quota_spent.append(list(_qkey))
                 cells_run += 1
                 candidate = rs.GRIDS[family][1]
                 net = rs.single_returns({sym: series}, family, candidate,
@@ -1200,6 +1282,19 @@ def main() -> None:
 
     # Sweep-end learning records (item 14 S2). Guarded: a record never
     # breaks the sweep, and a failure is written as such.
+    try:
+        if _plan is not None:
+            ha.append(HUNT_PLANS, {
+                "kind": "sweep_end", "run_on": run_on,
+                "tick_ordinal": _plan["tick_ordinal"], "phase": _plan["phase"],
+                "run_by_arm": _run_by_arm, "deferred_by_arm": _deferred_by_arm,
+                "quota_spent": _quota_spent,
+                "note": "deferred cells were not marked; they are eligible "
+                        "on the next pass"})
+            log(f"hunt allocation sweep end: run {_run_by_arm}; deferred "
+                f"{_deferred_by_arm}; quota spent {_quota_spent}")
+    except Exception as exc:
+        log(f"hunt allocation sweep-end record failed: {type(exc).__name__}: {exc}")
     try:
         STATE.mkdir(parents=True, exist_ok=True)
         (STATE / "bg_data_gate.json").write_text(

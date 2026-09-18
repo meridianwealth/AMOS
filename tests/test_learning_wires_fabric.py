@@ -12,9 +12,8 @@ Pins, built to REFUTE:
     resolved lesson clears the flag;
   * the P-R40 step DEFERS below N_FLOOR with the reason and holds weights;
   * maturity needs both the period horizon and the fill floor;
-  * the wires: every fabric edge but P4 (line 6, ONE act with item 9) is
-    reached by the standing loop; P4 is asserted PRESENT so the deliberate
-    deferral cannot be mistaken for an omission.
+  * the wires: every fabric edge is reached by the standing loop (P4's
+    deferral pin was retired the same day line 6 landed).
 """
 
 from __future__ import annotations
@@ -160,20 +159,18 @@ def test_off_boundary_the_act_records_only(tmp_path):
     assert "error" in rep["odds"]                          # no presence store: said so
 
 
-def test_the_standing_fabric_loop_reaches_every_fabric_edge_but_p4():
+def test_the_standing_fabric_loop_reaches_every_fabric_edge():
+    """Retired-and-replaced 2026-09-18 by function identity: this pin first
+    asserted P4 was NOT reached (line 5 deferred it to line 6, ONE act with
+    item 9). Line 6 was built the same day (research/hunt_allocation), so
+    the pin now asserts what it deferred — every fabric edge reached."""
     audit = _script("mc_learning_wire_audit.py")
     closure = audit.reach()
     for (eid, loop, _a, _r, _w, mod, sym, _s) in audit.EDGES:
         if loop != "fabric":
             continue
         assert audit.defines(mod, sym), eid
-        reached = mod in closure and audit.called_in_closure(sym, closure, mod)
-        if eid == "P4":
-            assert not reached, ("P4 is build-order line 6, ONE act with "
-                                 "item 9 — if it is wired, line 6 was taken "
-                                 "here and this pin must be retired with it")
-        else:
-            assert reached, f"{eid}: {mod}.{sym} is not reached by a standing loop"
+        assert mod in closure and audit.called_in_closure(sym, closure, mod),             f"{eid}: {mod}.{sym} is not reached by a standing loop"
 
 
 def test_no_empty_box_at_the_fabric_call_sites():

@@ -43,6 +43,8 @@ import sys
 import numpy as np
 from typing import Dict, List
 
+sys.path.insert(0, os.path.dirname(os.path.dirname(os.path.abspath(__file__))))
+
 SEED = 20260916
 N_PATHS = 300
 DAYS = 120
@@ -109,6 +111,13 @@ def _shares(rule: str, stats: Dict[str, List[int]], rng: random.Random,
     n = len(arms)
     if rule == "uniform":
         return {a: 1.0 / n for a in arms}
+    if rule == "shipped":
+        # The rule the daemon runs (build order line 6, 2026-09-18):
+        # research/hunt_allocation — MVT focus, 10% shadow OUTSIDE focus,
+        # index-proportional shares, the same water-filling below. Added
+        # so the gate grades the shipped rule, not a stand-in.
+        from adaptive_apex.research.hunt_allocation import mc_shares
+        return mc_shares(stats, tick_ordinal=day // REBALANCE_EVERY)
     if rule == "daily_only":
         keep = [a for a in arms if not (a.startswith("crypto") and "1d" not in a)]
         return {a: (1.0 / len(keep) if a in keep else 0.0) for a in arms}
@@ -181,7 +190,7 @@ def main() -> int:
         os.path.abspath(__file__))), "data", "loop_state",
         "hunt_arm_rates_measured.json"))
     rules = ("uniform", "daily_only", "floor_eps", "sliding_floor",
-             "thompson", "sliding_thompson")
+             "thompson", "sliding_thompson", "shipped")
     out: Dict[str, Dict[str, Dict[str, float]]] = {}
     for scenario in ("stationary", "regime_shift", "widened_universe"):
         out[scenario] = {}

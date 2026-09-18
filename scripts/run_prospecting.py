@@ -473,6 +473,43 @@ def main() -> int:
     if changed:
         print(f"universe bridge: synced file updated {counts}")
 
+    # R-A's last clause (build order line 6): "the fabric's targeting
+    # table follows the same yield measure for its CLASS MIX" — the class
+    # shares of the creation loop's latest allocation plan interleave the
+    # saved table's rows by class. A REORDER, never a drop; a class the
+    # plan does not know keeps the smallest positive share. No plan yet ->
+    # the table stands as ranked, and the report says so.
+    try:
+        import dataclasses as _dc
+        from adaptive_apex.prospecting.targeting_table import (
+            load as _load_table, save as _save_table)
+        from adaptive_apex.research.hunt_allocation import (
+            interleave_by_class, read_plans)
+        _plans = [q for q in read_plans(REPO / "data" / "loop_state" /
+                                        "bg_hunt_allocation.jsonl")
+                  if q.get("kind") == "plan"]
+        if _plans and _plans[-1].get("class_mix"):
+            _mix = dict(_plans[-1]["class_mix"])
+            _floor = min(v for v in _mix.values() if v > 0) if any(
+                v > 0 for v in _mix.values()) else 0.0
+            _table = _load_table(OUT / "targeting_table.json")
+            _mix["__other__"] = _floor
+            _rows2 = interleave_by_class(
+                list(_table.rows), _mix,
+                class_of_row=lambda r: r.asset_class
+                if r.asset_class in _mix else "__other__")
+            _save_table(_dc.replace(_table, rows=tuple(_rows2)),
+                        OUT / "targeting_table.json")
+            summary["class_mix"] = {"applied": True, "shares": _mix,
+                                    "plan_tick": _plans[-1].get("tick_ordinal"),
+                                    "basis": "R-A: class shares of the "
+                                             "creation loop's latest plan"}
+        else:
+            summary["class_mix"] = {"applied": False,
+                                    "note": "no allocation plan on disk yet"}
+    except Exception as exc:
+        summary["class_mix"] = {"applied": False,
+                                "error": f"{type(exc).__name__}: {exc}"[:200]}
     summary.pop("readings", None)  # in-memory hand-off, not for the report
     summary["prescreen"] = prescreen
     print(json.dumps(summary, indent=2))

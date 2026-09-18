@@ -33551,3 +33551,145 @@ LOOSE ENDS, WITH OWNERS
     and "refused" above a work order or a correct state.
 
 STATUS: line 5 (item 14) S1 DONE, S2 DONE. Next: line 6 (item 9 + P4).
+
+
+## Addendum 310 — BUILD ORDER LINE 6 DONE: item 9 + item 14's P4 as ONE act — the creation loop's cell BUDGET across class x interval arms under R-A, the P-R37 coverage quota inside it, the targeting table's class mix on the same yield; the MC V-gate re-run WITH the shipped rule (GREEN) and the planted-arm test built; every ruled learning edge now reached (2026-09-18)
+
+Same method, same instruction (addendum 309 quotes it). Graded research
+first (one dossier: R-A and item 9 verbatim, the prospecting rulings
+P-R3/5/14/15/37, the MC, the four allocator modules, the queue site, the
+measured arm table, the two bucket stores, the vocabulary problem).
+Break-test: the mechanism run against the LIVE ledger before wiring,
+which found the budget-window defect below. Monte Carlo: the ruled
+V-gate re-run with the shipped rule added as a seventh rule, because the
+historical GREEN (addendum 289) graded six rules none of which is the
+one shipped — R-A's "10% OUTSIDE the current focus" is not the MC's
+EPS/n spread over all arms.
+
+RULINGS SELF-RESOLVED: none. R-A is IN FORCE (addendum 289). Design
+decisions taken inside it, each stated on every plan the loop writes:
+  * BUDGET, not reorder — R-A: "cell budget ... allocated across arms";
+    item 9: "shares ... capacity-aware water-filling as in the MC"; the
+    defect named at 289: "the daemon has NO budget logic at all". The
+    two reorders already at the queue site change nothing measurable.
+  * arms = class x interval, class from the vendor suffix (.CC crypto,
+    .FOREX forex, else equity) — the rule hunt_arm_rates_measured.json
+    used, one function for the fold and the plan.
+  * yield = FINAL PASS rows / ALL rows of the arm (gate rows included)
+    — the measured table's own denominator, so the MC and the daemon
+    measure the same quantity.
+  * index = attention_index unchanged; window = full history with
+    derived_discount's own answer (breakpoints unmeasured -> gamma 1),
+    DECLARED; the MC's 14-day window is the alternative and disagrees.
+  * focus by MVT (P-R3): an arm at or below the pool average leaves
+    FOCUS, never the budget; shadow = the non-focus arms, 10% of the
+    budget split equally in a seeded rotation (seed = tick ordinal, the
+    pre-registration's rule); the other 90% index-proportional across
+    focus, then water-filled to capacity (the MC's algorithm, pinned
+    equal). Overflow from focus arms at capacity lands on the shadow
+    arms and is recorded as overflow above the 10% floor.
+  * budget per sweep pass = measured recent throughput: mean family
+    cells per data day over the 14 days before the sweep date; fallback
+    = sum of capacities, said so. Capacity = queued cells x 16 effects x
+    bars/day / the 21-bar re-ask floor.
+  * a deferred cell is NOT marked, so it is picked up on the next pass:
+    nothing is filtered, only moved in time; coverage, the re-ask floor
+    and every gate are untouched (they run inside the cell loop, after
+    the plan).
+  * P-R37: family = the EFFECT name (the cell key's and the odds store's
+    vocabulary — the engine name would mark four heavily-tried families
+    "untried"); buckets from the cut plus "unbucketed"; one issue per
+    phase (phase_calendar), a quota cell exempt from its arm's cap and
+    charged to the KU+UU share (reported — this loop spawns KK and KU
+    only, no UU lane); only while the governor's evidence-density gate
+    authorises (refused -> the rows are deferred on the plan, not
+    dropped). Near-inert today: 2 rows (log_corridor and ma_crossover in
+    the one-instrument bucket ebkt-000), stated.
+  * the tier split is REPORTED per arm (R-CL-14); applying a re-ruling
+    is the governance act addendum 309 left to this line — still not
+    taken: the split the loop runs on is unchanged.
+  * the targeting table's class mix (R-A's last clause): the class
+    shares of the creation loop's latest plan interleave the saved
+    table's rows by class — a reorder, never a drop; an unknown class
+    keeps the smallest positive share.
+
+BUILT
+  adaptive_apex/research/hunt_allocation.py — arm_of / fold_arms /
+    arm_indices / focus_and_shadow / shares / water_fill /
+    capacity_per_arm / budget_per_sweep / quota_rows / build_plan /
+    class_mix / interleave_by_class / mc_shares; plans persisted to
+    data/loop_state/bg_hunt_allocation.jsonl (a "plan" row before the
+    first cell runs, a "sweep_end" row with run/deferred/quota-spent
+    counts after; tick ordinal = count of prior plans, never a clock).
+  scripts/loop_background.py — hunt_plan() at the queue site; the cap
+    applied per arm inside the cell loop after the `done` check; quota
+    exemption; sweep-end record. A plan failure logs "UNCAPPED, as
+    before line 6" — never a silent cap of zero.
+  scripts/mc_hunt_allocation.py — rule "shipped" calls the module's
+    mc_shares; the gate now grades the rule the daemon runs.
+  scripts/run_prospecting.py — class mix applied to the saved table
+    from the latest plan; reported in the tick summary.
+  tests/test_hunt_allocation_planted_arm.py — Plant A (a zero-yield arm
+    keeps its floor, nothing closed, capacity respected, deterministic,
+    rotation seeded), Plant B (a reopened arm re-enters focus and earns
+    budget back within two weekly re-rules), Plant C (an untried family
+    is in the quota; per-bucket spend; the density gate defers), Plant D
+    (water-filling equals the MC's; the MC carries the shipped rule),
+    the cap-defers-never-marks pin, the class-mix pin.
+  tests/test_learning_wires_fabric.py — the P4 deferral pin RETIRED by
+    function identity and replaced the same day, as its own message said.
+
+THE V-GATE
+  MC seed 20260916, N=300, budget/day 4761 (measured), shipped rule:
+    stationary p120 28.8 (ties every rule — the daily arms saturate);
+    regime shift p120 104.2, post-shift gain 75.4 vs best 78.7
+    (sliding_floor) — inside the 10% band; widened universe 181.2, 20th
+    pass day 13.5. MC HUNT-ALLOCATION GREEN. The stationary tie is the
+    289 finding restated: the split is not the Stage-1 lever, width is.
+  Planted arms: pass (6 tests).
+
+DEFECTS FOUND BY THE BREAK-TESTS, KEPT AS DATED NOTES IN CODE
+  1 budget window: "the last 14 dated days" ran 2025-06-24..2026-09-11
+    because dead tokens carry years-old last-bar dates -> a calendar
+    window before the sweep date, threaded in.
+  2 the first plan's shadow read 38% of the budget: not a defect — the
+    MC's water-filling overflow when both focus arms sit at capacity —
+    but unexplained on the plan; now recorded as floor + overflow.
+  3 module-level store path read STATE before it was defined -> REPO.
+  4 two pins assumed P-R37's queue was untried-first and per-family;
+    the mechanism ranks by odds and spends per (family, bucket). The
+    pins were corrected to the ruled mechanism; the mechanism was not
+    changed (R3).
+
+LIVE STATE
+  The probe against the live ledger (temp plans file, live stores
+  untouched): budget 811 (3 dated days in the window), focus
+  [equity@1d, forex@1d] at capacity 419 + 60, shadow 330 cells on the
+  five crypto arms (81 floor + 249 overflow), quota 2 rows, density
+  gate authorised (density 15,413 looks/arm), tick 1 rotated the
+  shadow order. Audit after line 6: PRESENT 0 | WIRED 21 | MEASURED 4 —
+  every ruled learning edge is reached by a standing loop. The creation
+  daemon restarted onto this code during the suite run and wrote its
+  first REAL plan (tick 0): budget 811, focus equity@1d 429 + forex@1d
+  120, shadow 260 cells across the five crypto arms, quota 2 rows,
+  density gate ok — in data/loop_state/bg_hunt_allocation.jsonl.
+
+SUITE: 4,457 before; 4,463 passed, 7 skipped after (+6 planted-arm; the P4 pin
+replaced 1:1); 0 regressions.
+
+LOOSE ENDS, WITH OWNERS
+  1 Applying a tier re-ruling / a P-R40 weight step to the budget: a
+    governance act logged as a KC4 trial (v21 line 23) — awaits a real
+    re-ruling; the plan carries both for the day one exists.
+  2 hunt_config.yaml's class keys (equity/etf/commodity) do not match
+    the universe file's (equities_screened/...); every mismatched class
+    falls to ["1d"]. Left as is — fixing it silently widens the hunt;
+    a ruling on intervals per class is item 9's "add intraday intervals
+    for equity/forex" clause, NOT taken here.
+  3 In one-shot mode a deferred cell waits for the next invocation;
+    in continuous mode the next pass. Stated on the sweep_end row.
+  4 The six a-priori numbers of addendum 309 plus this line's window
+    choice (full history vs the MC's 14 days) want rulings.
+
+STATUS: line 6 DONE. Next: line 7 (item 7 — derive requirements from
+the loop specs).
