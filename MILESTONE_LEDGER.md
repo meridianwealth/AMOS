@@ -34668,3 +34668,23 @@ weekly cost-sensitivity counterfactual over the ruled cost grid) may
 start on resume under the ruled method; its research begins at addendum
 293's item-10 text (ledger line ~31295) and that script's header. This
 session stops here because its context is full, as instructed.
+
+*RULED, Hussain, 2026-09-19 (append; corrects the handover above and
+the "blocked on evidence" classification in this session's closing
+report; carried verbatim into every handover from here):* "No build and
+wire should be blocked based on lack of evidence. we will create, wire
+and then test with a sample pass to make sure it is all working and to
+test it." Consequence for the build order: lines 13 (item 11, size by
+evidence), 14 (item 12, T2 gate proves containment) and 15 (item 4) are
+STARTABLE NOW — build the mechanism, wire it into its standing loop,
+and prove it with a PLANTED sample pass (a planted-world fixture that
+exercises the full path end to end), exactly as line 6's planted arms
+and line 10's planted two-loop world did. Real evidence, when it
+arrives, is graded by the mechanism already in place; it is never the
+precondition for building it. Only R-B (lines 9, 11) remains a
+ruling-gated block, and even there the MECHANISM is built and wired
+now with the ruled default marked provisional — only the first live
+proposal waits on the ruling. The same rule was given to previous
+sessions (addendum 302's correction: "we shouldn't be limiting our
+build and wired because noone uses it now"); this note makes it a
+standing rule of the build order rather than a per-item correction.
