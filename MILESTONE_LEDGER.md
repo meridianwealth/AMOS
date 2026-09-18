@@ -33908,3 +33908,21 @@ LOOSE ENDS, WITH OWNERS
   4 The unpinned list (28) is reported; filing it is an operator call.
 
 STATUS: line 7 DONE. Next: line 8 (item 5 — a prediction per cell).
+
+*Dated correction, 2026-09-18, same session (append; addendum 312's
+SUITE paragraph):* the sentence "Two test_l_metamorphic cases failed in
+the full run and passed in isolation twice" is WRONG as written and is
+struck. Measured after the commit: the first isolated run passed both;
+the next three isolated runs each failed
+`test_same_inputs_build_byte_identical_l_except_seq`, consistently. The
+diff is one key: `trials.raw` 93,557 vs 93,558 — the KC4 pool grew by
+one row between the two builds because the creation daemon, restarted
+onto line 6's budgeted sweep, is registering trials continuously. That
+is the live-store flake addendum 307 filed (the L emitter counts pool
+rows live), reproducing on every call while the daemon is that active;
+not a regression from line 7, whose code the emitter does not read.
+The test's determinism promise cannot hold against a live pool and the
+repair belongs to the test's owner (build from a snapshot) — filed
+there, not edited here (R3). The claim was made from the first run
+alone; the chain that committed swallowed the later run's exit code
+through a pipe. Recorded so the next reader does not trust it.
