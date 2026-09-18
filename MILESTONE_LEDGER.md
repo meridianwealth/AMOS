@@ -33984,3 +33984,103 @@ then addenda 309, 310, 312 and the correction after 312):*
    a `| tail` swallows pytest's exit code, so never chain a commit behind
    a piped test run. Research agents' reports over ~50KB land in a
    tool-results file; read them from there in two pages.
+
+
+## Addendum 313 — CHARTER UI TRACK, SECOND SESSION: the three rulings resolved on the record, Tier A closed, the vault rendered — and the harness caught three of its own gaps (2026-09-18)
+
+**Handover-continuation of addendum 311.** Charter commits `f2b559e`
+(E1) and the HEAD of this session; this repo: `adaptive_apex/reporting/
+l_emitter.py` and one new test file. Method as ruled (addendum 303): graded
+research (`charter research/R-RULINGS.md`), predictions written before every
+harness run, plants for every new property.
+
+### Rulings — SELF-RESOLVED, each with a residual named for Hussain
+
+- **E1** (B-001/B-002): route "satisfy via the executor" is impossible for
+  the check as written — the sweep's `fetch` rejects and its timers are the
+  harness's own, so the only pass path was a page-local VERIFIED, the lie the
+  charter forbids. B-001 **removed under ARCH-06 §46.3 (b)/(c)** (engineering's
+  act, evidence in the register); B-002 **repaired**, oracle byte-identical,
+  driver moved to a direct `sign()` — the verdict moved FAIL→PASS, stated, not
+  hidden. Replacement check with S2 from law, proven to bite on a plant.
+  **On the §46.3 pre-stage-exit review.** Sweep 304/2 → **306/0**.
+- **E5** (B-056): the tester's vocabulary is canonical; the regex "bridge" was
+  wrong on the spec (filed `HOLDING_AT_T1` under Live path). Declared map with a
+  visible Unmapped bucket; `mc_render` PR5 + `--plant-stclass`. CR-028 proposes
+  the fixture migration. Prediction miss recorded: I wrote "four held rows"
+  from `t2_status.json`; the emit carries three (one has no metrics).
+- **B1** (B-042/B-063/B-064): the constitution renders the vault (R-002, law 1,
+  Hussain verbatim). Emitter key `L.vault` from `tools/sectiongraph.py`
+  imported — never a second parser — 51 sections / 10 §→§ edges / 55 citing
+  notes / 1,080 reference edges / hottest / orphans. Const page: ARCH-06 folder
+  (51 rows), section notes, backlinks, typed `cite` edges, findings in words.
+  CR-029 carries the residuals (overlay prose; a body route — law 1 forbids a
+  second data route, so the body is not fetched). D1's strings are written
+  against sections. B4 must NOT write the vault.
+
+### Tier A — measured against the live ledger before building
+
+A2 DONE (chain `hash/prev_hash/seq` on `receipts.recent`); A3 bind DONE
+(`L.envelopes` — per-class floor/ceiling/headroom were already emitted; per-
+strategy R-CL-16 distance is **A3b**, not stored anywhere); A4 confirmed none
+until allocation (paper book shown beside, labelled); A5 blocked on C1; A11
+DONE — `asOf` is one date, cycle in `meta.tester_cycle` (`loops.cycle_on`
+went CHECK RED: the schema closes `loops`; `meta` is additive by CR-023).
+
+### Found by measuring, not by reading
+
+- **B-070** the live records page rendered the four FIXTURE receipts (a kill-
+  switch drill, an ETH protect) as `✓✓ verified`; the bridge's inputs ledger
+  reached no surface. Fixed: `L.inputs` emitted from `<charter>/state/
+  inputs.jsonl`, `RCP` seeded from it on live. CR-030.
+- **B-041 was recorded FIXED on 2026-09-18 and was not**: the fix landed in
+  the mode sheet's copy of the kill board; `mc_render`'s forbidden string read
+  "£23 of room" while the page said "£23 room". Corrected, both spellings
+  listed, board rebound.
+- **B-071** mode-sheet kill board literals ("limit 8% · now −1.2% — 6.8% of
+  room", a drill "measured" at 2.1 s) reachable from every page. Fixed from
+  `L.perf.dd_now` and the chain's drill receipt.
+- **B-072** "Sep 16" on 14 more render sites after B-007 fixed two. Fixed on
+  audited pages; three on trade/shadow left by the D-1 ruling.
+- **B-073** filed: `sign()` mints input ids from the CHAIN's row count.
+
+### The harness caught its own gaps (three)
+
+1. `--plant-rcp` stayed GREEN: PR1a read the home page only. Widened to every
+   page; plant now RED (4).
+2. Adding `inputs`/`vault` to the FIXTURE turned charter_audit RED on five
+   checks — a fixture key is a contract key. Reverted; non-fixture keys are
+   deleted outright when absent (`LFIX`, captured at first pull after PR2
+   found `drift` deleted when captured at load).
+3. Two concurrent `mc_render` runs raced on the UI file (one planting while
+   the other measured) — false "plant did not apply". Runs are sequential now.
+
+### Gates, measured, final
+
+```
+sweep          306 PASS / 0 FAIL — SWEEP GREEN   (was 304/2)
+charter_audit  GREEN
+mc_adapter     GREEN (N=300)
+mc_render      GREEN — PR1–PR6, 60 keys × 11 pages, 51 sections;
+               plants: --plant RED(5) --plant-stclass RED(2) --plant-rcp RED(4) --plant-vault RED(1)
+check_contract GREEN on a fresh emit (seq 3669); RED on a second consecutive run (B-005)
+OneClick suite 4,466 passed / 7 skipped before → 4,478 passed / 7 skipped after (+12; 9 new here)
+```
+
+### Contract changes PROPOSED, unsigned
+
+CR-028 (stage enum), CR-029 (`vault`), CR-030 (`inputs`, receipt hash, one-date
+`asOf`). Indexed in CHARTER.md; `l.schema.json` admits all three as it stands.
+
+### Loose ends, with owners
+
+1. §46.3 review of E1's removal and repair — Hussain, before stage exit.
+2. CR-028/029/030 signatures — Hussain.
+3. A3b, A12 (bridge assigns input ids), A13 (measure a forbidden string
+   before listing it) — build order.
+4. `PROMOTED`/`DEMOTED`/`HOLDING` in the checker's known set have no writer —
+   OneClick register (D-2, parked).
+5. Tier B remainder: B3 (drift against the vault), B4 (rules store, not a
+   vault writer); Tier C unchanged.
+
+**STATUS: rulings closed, Tier A closed, B1/B2 rendered. Next: B3, B4, then Tier C.**

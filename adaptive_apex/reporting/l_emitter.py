@@ -64,7 +64,19 @@ SLICE = ("heartbeats", "alive", "checkers", "joints", "harmony", "wip",
          # measured 2026-09-14 (scripts/measure_strategy_metrics.py):
          "strategies",
          # CR-027, signed 2026-09-16: the MX-07 chain projection
-         "receipts")
+         "receipts",
+         # 2026-09-18, charter UI track (charter research/R-RULINGS.md):
+         # the signed-inputs ledger the bridge owns (B-070, CR-030 proposed)
+         # and the vault's section graph (ruling B1, CR-029 proposed).
+         "inputs", "vault")
+
+#: The governance vault (ARCH-06 and the DR/FIX records). READ ONLY here:
+#: the vault is reference, this repo is code and evidence — nothing is ever
+#: written into it. Granted to sessions via --add-dir; env override for
+#: test worlds.
+VAULT_ROOT = os.environ.get(
+    "APEX_VAULT_ROOT",
+    os.path.join(os.path.expanduser("~"), "Documents", "AMOS-vault"))
 
 #: H28's ruled WIP cap (a priori, ruled — not measured here).
 WIP_CAP = 8
@@ -203,7 +215,9 @@ SECTION_SOURCES = {
     "status": ["data/health/harness_ledger.jsonl"],
     "goal": ["data/health/goal_contract.json"],
     "changes": ["MILESTONE_LEDGER.md"],
-    "asOf": ["data/tester/loop_progress.jsonl"],
+    "asOf": [],                          # A11 (2026-09-18): the emit stamp
+                                         # ALONE — the tester cycle moved to
+                                         # loops.cycle_on (B-009's root)
     "tick": [],                          # emit stamp
     "perf": ["data/tester/t1_state.jsonl"],
     "lq": [],                            # CR-015 ruled constants
@@ -271,6 +285,14 @@ SECTION_SOURCES = {
                    "data/tester/t2_status.json",
                    "data/tester/t1_state.jsonl"],
     "receipts": ["data/receipts/chain.jsonl"],       # CR-027
+    # 2026-09-18 (charter UI track): the bridge's own append-only ledger of
+    # signed inputs — the UI was rendering its in-file FIXTURE receipts as
+    # verified on the live page because this never reached it (B-070).
+    "inputs": ["<charter>/state/inputs.jsonl"],
+    # Ruling B1: the constitution renders the VAULT. Parsed by the mandated
+    # tool (tools/sectiongraph.py), never a second parser. The source is the
+    # architecture index note; the vault absent -> key omitted, honestly.
+    "vault": ["Documents/AMOS-vault/01-architecture/00-ARCH-06-index.md"],
 }
 
 
@@ -850,11 +872,18 @@ def _changes(root: str) -> Optional[list]:
 
 
 def _as_of(root: str, now: float) -> str:
+    """A11 (2026-09-18, charter build order): ONE date. This used to pack
+    the emit stamp AND the tester cycle into one string ("Fri 18 Sep, 14:30
+    · tester cycle 2026-09-03"); two consumers each picked a different
+    date and the masthead disagreed with the greeting by fifteen days
+    (charter B-009). The cycle now lives in loops.cycle_on."""
+    return time.strftime("%a %d %b, %H:%M", time.localtime(now))
+
+
+def _tester_cycle(root: str) -> str:
     lp = _tail_jsonl(os.path.join(root, "data/tester/loop_progress.jsonl"),
                      n=1)
-    cycle = lp[-1].get("cycle_on") if lp else "no cycle on record"
-    return (time.strftime("%a %d %b, %H:%M", time.localtime(now))
-            + f" · tester cycle {cycle}")
+    return str(lp[-1].get("cycle_on")) if lp else "no cycle on record"
 
 
 def _tick(now: float, n_sections: int) -> str:
@@ -2018,11 +2047,107 @@ def _receipts(root: str) -> Optional[dict]:
         return None
     v = receipts.verify(path)
     rows, _ = receipts._read_rows(path)
+    # A2 (2026-09-18, charter build order; CR-030 proposed): the chain row
+    # already carries its hash and its predecessor's — the inspector was
+    # showing a placeholder where the proof belongs (charter B-049).
+    # Additive: the CR-027 fields are unchanged.
     recent = [{"id": receipts.receipt_id(r), "kind": r.get("kind"),
-               "t": r.get("t"), "signed": bool(r.get("signed"))}
+               "t": r.get("t"), "signed": bool(r.get("signed")),
+               "hash": r.get("hash"), "prev_hash": r.get("prev_hash"),
+               "seq": r.get("seq")}
               for r in rows[-5:] if "hash" in r][::-1]
     return {"count": v["rows"], "posture": v["posture"],
             "recent": recent}
+
+
+def _inputs() -> dict:
+    """The bridge's own ledger of signed inputs (charter law 6: append-only,
+    one JSON object per line, written by POST /input). Charter B-070
+    (2026-09-18): the UI rendered four in-file FIXTURE receipts as
+    'verified' on the LIVE records page because this ledger reached no
+    surface — facts flow only through L, so it flows here. An absent file
+    is a TRUE zero (the bridge creates it on the first signed input), not
+    a healthy-looking one, and says so."""
+    path = os.path.join(CHARTER_ROOT, "state", "inputs.jsonl")
+    rows = _tail_jsonl(path, n=400)
+    if rows is None:
+        return {"count": 0, "recent": [],
+                "ledger": "absent — no input has been signed through the "
+                          "bridge yet"}
+    out = []
+    for r in rows[::-1][:8]:
+        what = r.get("payload")
+        what = what if isinstance(what, str) else json.dumps(what)
+        out.append({"id": str(r.get("id")),
+                    "what": what[:160],
+                    "purpose": str(r.get("purpose") or "")[:120],
+                    "object": r.get("object"),
+                    "ts": r.get("ts"),
+                    "rev": bool(r.get("rev")),
+                    "sim": bool(r.get("sim")),
+                    "requester": r.get("requester")})
+    return {"count": len(rows), "recent": out, "ledger": "present"}
+
+
+def _vault_title(rel: str) -> str:
+    base = os.path.splitext(os.path.basename(rel))[0]
+    base = re.sub(r"^S\d+-", "", base)
+    return base.replace("-", " ").strip().capitalize()
+
+
+def _vault(vault_root: Optional[str] = None) -> Optional[dict]:
+    """Ruling B1 (charter research/R-RULINGS.md, 2026-09-18): the
+    constitution page renders the VAULT, not a hand-typed 17-clause copy.
+    The graph is produced by the mandated parser (tools/sectiongraph.py,
+    imported — never a second implementation) over ARCH-06's 51 canonical
+    sections and every note that cites one. Bodies are NOT emitted (the
+    page fetches L every 2s; the on-demand body route is CR-029's open
+    question). Vault absent -> None, key omitted, the UI prunes and names
+    the absence."""
+    vault_root = vault_root or VAULT_ROOT
+    index = os.path.join(vault_root, "01-architecture",
+                         "00-ARCH-06-index.md")
+    if not os.path.exists(index):
+        return None
+    try:
+        import importlib.util
+        spec = importlib.util.spec_from_file_location(
+            "amos_sectiongraph", os.path.join(REPO, "tools",
+                                              "sectiongraph.py"))
+        mod = importlib.util.module_from_spec(spec)
+        spec.loader.exec_module(mod)
+        g = mod.Graph(vault_root)
+    except Exception as exc:                          # noqa: BLE001
+        return {"sections": [], "edges": [], "notes": [], "hottest": [],
+                "orphans": [], "generated_from": "tools/sectiongraph.py",
+                "vault_root": vault_root,
+                "error": f"vault present but unparsed: {exc}"[:200]}
+    canon = {int(k): v for k, v in g.canonical.items()}
+    sections, edges = [], []
+    for n in sorted(canon):
+        files = [f.replace("\\", "/") for f in canon[n]]
+        cites = set()
+        for f in canon[n]:
+            cites.update(s for s in g.outbound(f) if s in canon)
+        cited_by = len(g.backlinks(n))
+        sections.append({"n": n, "title": _vault_title(files[0]),
+                         "file": files[0],
+                         "ambiguous": len(files) > 1,
+                         "companions": len(g.companions.get(n, [])),
+                         "cites": sorted(cites), "cited_by": cited_by,
+                         "bytes": sum(os.path.getsize(
+                             os.path.join(vault_root, f)) for f in canon[n])})
+        edges.extend([n, s] for s in sorted(cites))
+    canon_files = {f for fs in canon.values() for f in fs}
+    notes = [{"file": rp.replace("\\", "/"),
+              "cites": sorted({s for s, _, _, _ in rs if s in canon})}
+             for rp, rs in sorted(g.refs.items()) if rp not in canon_files]
+    return {"sections": sections, "edges": edges, "notes": notes,
+            "hottest": [[s, c] for s, c in g.hottest(15)],
+            "orphans": g.orphans(),
+            "generated_from": "tools/sectiongraph.py",
+            "vault_root": vault_root.replace("\\", "/"),
+            "ref_edges_total": sum(len(v) for v in g.refs.values())}
 
 
 # ---------------------------------------------------------------------- emit
@@ -2041,7 +2166,12 @@ def build_l(root: str = REPO, now: Optional[float] = None) -> Optional[dict]:
                  "seq": _next_seq(),
                  "emitted_at": time.strftime("%Y-%m-%dT%H:%M:%S",
                                              time.localtime(now)),
-                 "cadence_s": 3600},
+                 "cadence_s": 3600,
+                 # A11 (2026-09-18): the tester cycle date, out of asOf.
+                 # meta is the one object the schema leaves additive
+                 # (CR-023's precedent); loops is closed by the schema, so
+                 # putting it there went CHECK RED — measured, not assumed.
+                 "tester_cycle": _tester_cycle(root)},
         "heartbeats": _heartbeats(root, now),
         "alive": _alive(root),
         "checkers": _checkers(root),
@@ -2099,6 +2229,8 @@ def build_l(root: str = REPO, now: Optional[float] = None) -> Optional[dict]:
         "stress": _stress(root),
         "strategies": _strategies(root),
         "receipts": _receipts(root),     # CR-027, signed 2026-09-16
+        "inputs": _inputs(),             # B-070, CR-030 proposed 2026-09-18
+        "vault": _vault(),               # ruling B1, CR-029 proposed
     }
     obj["asOf"] = _as_of(root, now)
     obj["tick"] = _tick(now, sum(1 for k, v in obj.items()
