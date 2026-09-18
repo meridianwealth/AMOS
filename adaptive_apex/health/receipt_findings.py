@@ -52,6 +52,22 @@ AMBER_PERSISTENCE_DAYS = 3
 #: Outcomes that file at once (the harness itself breaking is a RED).
 IMMEDIATE = ("RED", "ERROR")
 
+#: Item 14 part 1b (build order line 10, 2026-09-18): SKIPPED must be able
+#: to file. This module's own docstring named the defect ("measured,
+#: appended, forgot") and fixed it for two of five outcomes; a lens that
+#: cannot grade itself for this many distinct run days files, the same
+#: persistence figure as AMBER and for the same reason. A SILENT lens — a
+#: checker with receipts on record and NONE on the last SILENT_LENS_DAYS
+#: run days — files too: DOUBLE_LOOP wrote 26 receipts, none after
+#: 2026-09-13, and the report read "not graded" five nights running with
+#: no consequence.
+SKIP_PERSISTENCE_DAYS = AMBER_PERSISTENCE_DAYS
+SILENT_LENS_DAYS = AMBER_PERSISTENCE_DAYS
+_RUNBOOK_SKIP = ("a lens that cannot measure is not a pass — the input it "
+                 "waits on is named in its own detail; supply it or retire "
+                 "the question (H27: an unmeasured question is a work order, "
+                 "not a silence)")
+
 #: Runbook entry 11, verbatim from runbooks.RUNBOOK: "Harness red
 #: overnight" — likely cause "Real break or flaky suite", fix "R
 #: (quarantine) / C". Persistence across nights is what separates the
@@ -94,7 +110,8 @@ def finding_from_receipts(group: Sequence[CheckReceipt], days: Sequence[str]
     n = len(days)
     worst = ("RED" if any(r.outcome == "RED" for r in group) else
              "ERROR" if any(r.outcome == "ERROR" for r in group) else
-             "AMBER")
+             "AMBER" if any(r.outcome == "AMBER" for r in group) else
+             "SKIPPED")
     if worst in IMMEDIATE:
         fix_class = "C"       # runbook 11: "/ C" — a break to investigate
         cause = (f"{_RUNBOOK_11}; {worst} on {n} run day(s) "
@@ -104,6 +121,10 @@ def finding_from_receipts(group: Sequence[CheckReceipt], days: Sequence[str]
         cause = (f"{_RUNBOOK_11}; AMBER persisted {n} run day(s) "
                  f"({days[0]} → {days[-1]}) ≥ {AMBER_PERSISTENCE_DAYS}, "
                  "so this is a condition, not a chart point")
+    if worst == "SKIPPED":
+        fix_class = "D"       # the DATA the question waits on is what is owed
+        cause = (f"{_RUNBOOK_SKIP}; SKIPPED on {n} run day(s) "
+                 f"({days[0]} → {days[-1]}) ≥ {SKIP_PERSISTENCE_DAYS}")
     qids = sorted({r.question_id for r in group})
     evidence = [f"harness_ledger {d} {lead.checker} {'/'.join(qids)}"
                 for d in days]
@@ -144,20 +165,35 @@ def mechanical_findings(tonight: Sequence[CheckReceipt],
     what was deliberately withheld — a withheld AMBER is a decision, and
     the report prints it."""
     bad = ("RED", "AMBER", "ERROR")
-    tonight = [r for r in tonight
-               if r.checker != "CAPABILITY" and r.outcome in bad]
+    history = list(history)
+    tonight_all = [r for r in tonight if r.checker != "CAPABILITY"]
+    tonight = [r for r in tonight_all if r.outcome in bad]
+    skipped = [r for r in tonight_all if r.outcome == "SKIPPED"]
     bad_days: Dict[Tuple[str, str], Set[str]] = defaultdict(set)
+    skip_days: Dict[Tuple[str, str], Set[str]] = defaultdict(set)
     for r in history:
-        if r.checker != "CAPABILITY" and r.outcome in bad:
+        if r.checker == "CAPABILITY":
+            continue
+        if r.outcome in bad:
             bad_days[defect_key(r)].add(r.run_on)
+        elif r.outcome == "SKIPPED":
+            skip_days[defect_key(r)].add(r.run_on)
     groups: Dict[Tuple[str, str], List[CheckReceipt]] = defaultdict(list)
     for r in tonight:
         key = defect_key(r)
         bad_days[key].add(r.run_on)
         groups[key].append(r)
+    skip_groups: Dict[Tuple[str, str], List[CheckReceipt]] = defaultdict(list)
+    for r in skipped:
+        key = defect_key(r)
+        if key in groups:          # graded RED/AMBER under another component tonight
+            continue
+        skip_days[key].add(r.run_on)
+        skip_groups[key].append(r)
 
     tally = {"red_filed": 0, "amber_filed": 0, "amber_withheld": 0,
-             "conditions": len(groups)}
+             "skipped_filed": 0, "skipped_withheld": 0, "silent_filed": 0,
+             "conditions": len(groups) + len(skip_groups)}
     out: List[Finding] = []
     for key in sorted(groups):
         group = sorted(groups[key], key=lambda r: (r.component_no,
@@ -172,4 +208,68 @@ def mechanical_findings(tonight: Sequence[CheckReceipt],
             tally["amber_withheld"] += 1
             continue
         out.append(finding_from_receipts(group, days))
+    # Part 1b: a question SKIPPED for SKIP_PERSISTENCE_DAYS distinct run
+    # days is a work order — the input it waits on is owed.
+    for key in sorted(skip_groups):
+        group = sorted(skip_groups[key], key=lambda r: (r.component_no,
+                                                        r.question_id))
+        days = sorted(skip_days[key])
+        if len(days) >= SKIP_PERSISTENCE_DAYS:
+            tally["skipped_filed"] += 1
+            out.append(finding_from_receipts(group, days))
+        else:
+            tally["skipped_withheld"] += 1
+    # Part 1b: a SILENT lens. A checker with receipts on record and none
+    # on the last SILENT_LENS_DAYS run days (tonight included) files —
+    # "not graded" for a week is a condition, not a silence.
+    run_days = sorted({r.run_on for r in history} | {r.run_on for r in tonight_all})
+    if tonight_all:
+        run_days = sorted(set(run_days) | {tonight_all[0].run_on})
+    seen_by: Dict[str, Set[str]] = defaultdict(set)
+    for r in history:
+        seen_by[r.checker].add(r.run_on)
+    for r in tonight_all:
+        seen_by[r.checker].add(r.run_on)
+    recent = run_days[-SILENT_LENS_DAYS:]
+    if len(recent) >= SILENT_LENS_DAYS:
+        for checker in sorted(seen_by):
+            if checker == "CAPABILITY":
+                continue
+            missing = [d for d in recent if d not in seen_by[checker]]
+            if len(missing) == len(recent):
+                last = max(seen_by[checker])
+                tally["silent_filed"] += 1
+                out.append(silent_lens_finding(checker, last_seen=last,
+                                               missing_days=missing))
     return out, tally
+
+
+def silent_lens_finding(checker: str, *, last_seen: str,
+                        missing_days: Sequence[str]) -> Finding:
+    """One finding per silent lens, keyed on the lens (idempotent across
+    nights); the evidence is the run days it wrote nothing on."""
+    return Finding(
+        finding_id=f"F-MECH-{checker}-lens.silent",
+        run_on=missing_days[0],
+        seed=None,
+        component_no=50,
+        component_label="Harness itself",
+        loop="CROSS-CUTTING",
+        lens=checker,
+        symptom=(f"the {checker} lens wrote NO receipt on the last "
+                 f"{len(missing_days)} run day(s) ({missing_days[0]} → "
+                 f"{missing_days[-1]}); last receipt {last_seen}. The report's "
+                 "'not graded' here means nothing ran for it — and nothing filed"),
+        question_ids=[f"{checker}.lens"],
+        evidence=[f"harness_ledger: no {checker} receipt on {d}" for d in missing_days]
+        + [f"harness_ledger: last {checker} receipt {last_seen}"],
+        likely_cause=("the lens runs in a tier the nightly does not reach (the "
+                      "Sunday heavy tier), or its runner raised inside a guard; "
+                      "either way the estate is ungraded on this lens"),
+        fix_class="C",
+        safe_change_envelope=("the runner tier or the guard; never the lens's "
+                              "own questions (R3)"),
+        verification_required=sorted(REQUIRED_VERIFICATION),
+        do_not=["do not mark the lens GREEN to silence this — a receipt "
+                "with a measurement is the only closure"],
+    )

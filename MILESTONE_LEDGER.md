@@ -34398,3 +34398,222 @@ nightly's class), B6 (6 unpinned → a test or a stated reason), D1 strings
 it), C8 needs Hussain's spec. §46.3 review of E1: RATIFIED (addendum 314).
 
 STATUS: Tier B DONE. Next: Tier C, starting with the executor's research.
+
+
+*Dated note, 2026-09-18, same session (append; addendum 316's LIVE
+EVIDENCE paragraph):* the creation daemon restarted onto line-8 code on
+commit 8dca8b8 and, after walking the no-data crypto rows at the front of
+its queue, registered and resolved real cells. Read from
+`data/loop_state/bg_predictions.jsonl` at 21:05: 3 `fitted` rows (one
+per restart — this session's own edits restarted the daemon twice before
+the commit), 77 `registered`, 76 `resolved`, 1 open (in flight); stage
+skill on the first 76 live cells +0.50 against the pool, kc4 +0.10 on 8
+judged, g1 -0.79 on 8 judged (the base-rate head, as pre-registered);
+§25 stage tally AS_EXPECTED 37 / WORSE 27 / BETTER 12. The first live
+resolution: ALGN.US bollinger_squeeze, expected to stop at the screen,
+reached the judge and FAILED — BETTER_THAN_EXPECTED on stage, AS_EXPECTED
+on G1. No `campaign` row yet: the sweep pass has not ended.
+
+
+## Addendum 317 — BUILD ORDER LINE 10 DONE: item 14 stages 3-5 — each standing loop graded nightly on FILLING its ledgers, learning from its OWN ledger and learning from the OTHER loops', eligibility asked first at every stage, stores DERIVED from each loop's import closure; and part 1b — SKIPPED files on persistence and a SILENT lens files — which on the live ledger files DOUBLE_LOOP and HARMONY tonight (2026-09-18)
+
+Same instruction (addendum 316 quotes it verbatim), same method.
+Inventory first: `--check self-learning` / `cross-learning` / `filling`
+/ `SKIPPED` (no learning-stage mechanism; 14 modules touch SKIPPED).
+Graded research: Hussain's five-stage formulation (addendum 302's
+correction, verbatim in the module docstring); the learning-wire audit
+as the seed (its grades are stages 1-2, its feedability probe the
+stage-3 question); `health/learning_health.py` — H32's NINE-learner,
+five-question checker ALREADY EXISTS under the DOUBLE_LOOP lens and is
+where stage receipts belong, not beside it; `run_health_checker.py`
+runs H32 in the Sunday heavy tier only, so DOUBLE_LOOP has written no
+receipt since 2026-09-13 while the nightly-light runner appended 216 a
+night — the "not graded with no consequence" defect part 1b names, seen
+at its root; `lineage_probe.py`'s declared read/write tuples measured
+STALE (the creation loop's declared writes omit five stores it gained
+since 09-08 — a hand list, the loss-avoidance defect of line 3 again);
+`health/graphs.MeasuredDependencyGraph` derives edges from those same
+declared events, so it is declared-not-measured one level down.
+Break-test before wiring: the derivation run against the live closures
+(scratch probe) — every store each loop touches recovered from path
+literals, all six directed cross-loop pairs found, two limits found and
+built in (duplicate basenames need the `/`-chain, not the bare name;
+reads by reporting/health modules are observation, not learning). Monte
+Carlo: a distribution EXISTS (a store's nightly growth), so the stage-3
+eligibility rule was gated on Poisson worlds with a pre-registered gate;
+the first run passed and showed a weakness the gate had not constrained;
+a superior rule was proposed, added to the MC beside the first, and
+shipped on the MC's word; a third variant was REFUTED by the same MC and
+is recorded, not shipped.
+
+THE GAP, NAMED (R3). Stage 3 was measured once by hand, stages 4 and 5
+by a read of the code in chat; nothing ran nightly; a loop that stopped
+filling or stopped reading was found by a session noticing. What the
+mechanism does that no check requires: a store a loop gains tomorrow is
+graded tomorrow (derived, not listed); ownership is one directory
+convention, stated; eligibility comes from the store's OWN history over
+this checker's snapshots, so an event-gated store's silence is a correct
+state and files nothing; a provenance-carrying row (the estate's R1
+convention: basis / *_basis / fitted_from / n_records) is what stage 4
+reads as "consumed its own record"; and through part 1b every persistent
+AMBER or SKIPPED here becomes a work order with no further wiring.
+
+RULINGS SELF-RESOLVED: none. Decisions inside H32's text, each on the
+record: FILL_SHARE 0.5, MIN_INTERVALS 2, QUIET_BOUND 0.05 — a priori,
+UNRULED, colour a receipt and gate nothing; SKIP_PERSISTENCE_DAYS and
+SILENT_LENS_DAYS = AMBER_PERSISTENCE_DAYS (3), the same figure for the
+same reason; stage receipts sit under components 32 / 38 / 16 (the
+scorecard-and-forward-lanes, telemetry-and-verdict, frontier-and-router
+components of the three loops).
+
+THE MC (scripts/mc_loop_stages.py, seed 20260916, N 300, 40 nights,
+stall at night 20, p_run 0.9; false findings per healthy run-night and
+stall detection within 3 run-nights, by growth rate lambda):
+  lambda   naive  first-rule  RUN-RULE(shipped)   stall<=3: first / run
+  0.05     0.953    0.004       0.000                 0% / 0%
+  0.2      0.826    0.017       0.011                 0% / 2%
+  0.5      0.615    0.123       0.018                17% / 16%
+  1.0      0.367    0.310       0.018                90% / 67%
+  2.0      0.136    0.128       0.010               100% / 100%
+  5.0      0.007    0.007       0.004               100% / 100%
+  Gate (pre-registered): shipped false rate < 5% at lambda <= 0.2, naive
+  above shipped there, detection >= 90% within 3 at lambda >= 2, and the
+  second rule never worse than the first on false rate. GREEN. The first
+  rule ("file on any quiet night once the store usually fills") filed on
+  31% of quiet nights for a store growing about once a night; the run
+  rule ("file when k consecutive quiet run-nights have chance (1-p)^k
+  under 5% on the store's own Laplace-smoothed fill share") holds every
+  rate under 2% and trades a fourth night's wait at lambda = 1. An
+  event-gated store stalls undetected for weeks — stated on the rule.
+
+DEFECTS FOUND BY THE HARNESSES, KEPT AS DATED NOTES IN CODE
+  1 (parser) every `/`-chain's tail was ALSO listed as a bare name; the
+    pin caught it; tails are subtracted.
+  2 (rule) the raw fill share reached CERTAINTY from two filled intervals
+    (p = 1: one quiet night filed); Laplace-smoothed now — two-of-two
+    reads 0.75 and needs three quiet nights.
+  3 (rule, REFUTED variant) stripping the trailing quiet run from the
+    share fixed the planted world's dilution and raised false findings on
+    event-gated stores from 1% to 12% in the MC — not shipped; noted on
+    the function so it is not re-proposed.
+  4 (grader) the "did the loop run" helper took a snapshot ROW on one
+    side and a store map on the other, so every store's history read
+    empty and stage 3 could never have filed — a silent pass the planted
+    world caught on its fifth night; the helper takes two store maps.
+  5 (grader) a planted health root with NO standing entry script raised
+    inside the nightly's guard and broke a degraded-mode pin; a root with
+    no entry at all now says "nothing derived" (line 7's own scoping);
+    ONE missing entry among present ones still raises.
+
+BUILT
+  adaptive_apex/health/loop_stages.py — path_literals / discover_stores
+    / owner_of / stores_named_by / derive (closure via
+    governance.import_closure, the ONE walker); measure / changed /
+    latest_row / carries_provenance; expected_to_fill / quiet_run_files;
+    grade -> nine receipts a night (H32.<loop>.stage3_filling /
+    stage4_self / stage5_cross), snapshot appended to data/health/
+    loop_stage_snapshots.jsonl (keyed on run_on; a same-day rerun
+    compares to the previous DAY), report data/health/loop_stages.json.
+  adaptive_apex/health/receipt_findings.py — part 1b: SKIPPED groups
+    file on SKIP_PERSISTENCE_DAYS distinct run days (fix class D: the
+    data the question waits on is owed); a SILENT lens (receipts on
+    record, none on the last SILENT_LENS_DAYS run days) files one
+    finding keyed on the lens (F-MECH-<lens>-lens.silent, fix class C);
+    the tally reports skipped_filed / skipped_withheld / silent_filed.
+    The single-night pin ("green and skipped file nothing") stands.
+  adaptive_apex/health/full_assurance.py — section "loop learning stages
+    3-5" after cell predictions and BEFORE the work-order machine; report
+    line "LOOP LEARNING STAGES (item 14 S3-S5): creation X/Y/Z; tester
+    ...; fabric ... (filling/self/cross)".
+  scripts/mc_loop_stages.py — the gate above; data/health/
+    mc_loop_stages.json.
+  tests/test_health_loop_stages.py (11) and three pins appended to
+    tests/test_health_receipt_findings.py — the parser's chains, joins,
+    bare names and duplicate resolution; ownership; provenance; the two
+    rules at their boundaries; a planted two-loop world across nine
+    nights (first night SKIPPED; a loop that did not run SKIPPED; filling
+    GREEN; one quiet night within chance GREEN, a second beyond chance
+    AMBER; the event-gated store silent and correct; frozen AMBER;
+    cross GREEN / RED; same-day rerun to the previous day); observer
+    reads excluded; empty root vs one missing entry; a loop naming no
+    store raises; live: three loops derive, the creation loop owns its
+    prediction record, every loop reads learning stores of both others;
+    SKIPPED files on persistence and not before; a silent lens files once
+    and a lens that wrote tonight does not; CAPABILITY is never silent.
+  CLAUDE.md — one dated pointer.
+
+LIVE (read-only probes, this session)
+  * Derivation on the live closures: creation 62 files / 9 own stores
+    (bg_predictions among them) / reads tester 6 + fabric 4 by learning
+    code; tester 72 / 16 own / reads creation 2 (bg_passes, kc4_pool) +
+    fabric 1 (bucket_cut) by learning code, with 5 more observer reads
+    by the L emitter and the health package listed apart; fabric 59 / 13
+    / reads tester 4 + creation 5. Zero ambiguous names. Stage 5 GREEN
+    for all three loops.
+  * Stage 3/4 on the first live night: SKIPPED for all three, correctly
+    — "first snapshot taken tonight" — the history starts with tonight's
+    nightly.
+  * Part 1b against the live harness ledger (tonight's receipts vs the
+    rest): red_filed 1, amber_filed 13, amber_withheld 2, skipped_filed
+    1 (F-MECH-PRODUCTIVE-SYS.P7: "constraint UNMEASURED: no waiting
+    attributed yet", SKIPPED on 4 run days), silent_filed 2 —
+    F-MECH-DOUBLE_LOOP-lens.silent and F-MECH-HARMONY-lens.silent, both
+    "no receipt on the last 3 run days, last receipt 2026-09-13": the
+    two Sunday-tier lenses, filed as conditions for the first time.
+    These file for real at the next nightly.
+
+SUITE: 4,536 collected / 4,528 passed / 7 skipped / 1 failed before (line 8's close); 4,553 collected / 4,544 passed / 7 skipped / 2 failed after — both test_l_metamorphic, the live-pool flake (the creation daemon is now registering trials continuously, so both cases fail whenever it is active; not a regression). Delta +17 collected: 14 pins here (11 + 3), the remainder the concurrent charter session's. 0 regressions, nothing deselected.
+
+LOOSE ENDS, WITH OWNERS
+  1 DOUBLE_LOOP's nine-learner H32 receipts still run Sundays only; the
+    stage receipts now give the lens nightly rows, but the nine-learner
+    questions stay in the heavy tier — moving them is the health spec's
+    tier ruling (v10), not taken here. The silent-lens finding now names
+    it every night until then.
+  2 lineage_probe's declared tuples are stale and remain the input to
+    graphs.MeasuredDependencyGraph; replacing them with loop_stages.derive
+    (so S-R5's graph is DERIVED as its own docstring claims) is a small
+    follow-on with a named owner: the health package.
+  3 The three a-priori numbers and the two persistence figures want
+    rulings once a month of snapshots shows where the informative bounds
+    lie.
+  4 An event-gated store's stall goes undetected for weeks by
+    construction; a rate-aware second signal (the loop ran N times AND
+    the store's upstream grew) is the next refinement, not built.
+  5 Stage 4 reads provenance as the evidence of consumption; a loop that
+    consumes its record and writes no basis is graded AMBER "no
+    provenance-carrying store" — which is the R1 rule enforced, and is
+    said so on the receipt.
+
+STATUS: line 10 DONE. Lines 9 and 11 wait on R-B; next unblocked: line
+12 (item 10, cost-sensitivity counterfactual — after the parallel
+runner's throughput is measured) or line 13 (item 11, size by evidence —
+after item 1's first real paper shortfall).
+
+*Dated note, 2026-09-18, same session (append; addendum 317's LIVE
+paragraph, and a sixth defect):* the one-touch assurance was run twice
+after the build. DEFECT 6, found by the first run: the section keyed its
+snapshot store on the REPO root while the ledger keys on the HEALTH
+root, so the suite's planted-date assurance runs against the real repo
+had written 42 snapshots (run_on 09-09/09-10/09-17) into the live store
+before the first real one — the stage line then read "creation
+GREEN/GREEN/GREEN" against a test's snapshot. Fixed (health root; one
+snapshot per run_on, a rerun compares but never re-snapshots; pinned);
+the polluted store was deleted — a store this session created minutes
+earlier, nothing had read it. The second run, on a clean store: "LOOP
+LEARNING STAGES (item 14 S3-S5): creation SKIPPED/SKIPPED/GREEN; tester
+SKIPPED/SKIPPED/GREEN; fabric SKIPPED/SKIPPED/GREEN" — first snapshot
+taken tonight, cross-learning GREEN for all three; "MECHANICAL FINDINGS:
+21 condition(s) — RED/ERROR filed 1, AMBER filed 13, withheld 2, SKIPPED
+filed on persistence 1 (withheld 4: the four first-night stage
+SKIPPEDs), SILENT lenses filed 1" — HARMONY; DOUBLE_LOOP is no longer
+silent because the stage receipts now give it nine rows a night (the
+first run, before the fix, filed both). The findings persisted by the
+first run stand: F-MECH-DOUBLE_LOOP-lens.silent, F-MECH-HARMONY-lens.
+silent, F-MECH-PRODUCTIVE-SYS.P7. Item 5's line on the same run:
+"registered 203, resolved 202, open 1; skill vs pool — stage +0.457
+(n=202), kc4 +0.389 (n=28), g1 -22.579 (n=28)" — the g1 figure is a
+ratio of two Briers near zero after one live G1 PASS, meaningless as a
+number; the base-rate head as pre-registered. Loose end with an owner
+(creation, record_report): carry the two mean Briers beside the ratio so
+the line cannot read as a -2,258% skill.

@@ -1,0 +1,90 @@
+{
+ "red": [],
+ "results": {
+  "lam=0.05:healthy": {
+   "detect_within_3": null,
+   "detect_within_3_run": null,
+   "naive_false_rate": 0.9531,
+   "run_false_rate": 0.0003,
+   "ship_false_rate": 0.0037
+  },
+  "lam=0.05:stall": {
+   "detect_within_3": 0.0,
+   "detect_within_3_run": 0.0,
+   "naive_false_rate": 0.8623,
+   "run_false_rate": 0.0,
+   "ship_false_rate": 0.0067
+  },
+  "lam=0.2:healthy": {
+   "detect_within_3": null,
+   "detect_within_3_run": null,
+   "naive_false_rate": 0.8264,
+   "run_false_rate": 0.011,
+   "ship_false_rate": 0.0174
+  },
+  "lam=0.2:stall": {
+   "detect_within_3": 0.0,
+   "detect_within_3_run": 0.016666666666666666,
+   "naive_false_rate": 0.7493,
+   "run_false_rate": 0.0048,
+   "ship_false_rate": 0.0315
+  },
+  "lam=0.5:healthy": {
+   "detect_within_3": null,
+   "detect_within_3_run": null,
+   "naive_false_rate": 0.6154,
+   "run_false_rate": 0.0175,
+   "ship_false_rate": 0.123
+  },
+  "lam=0.5:stall": {
+   "detect_within_3": 0.17333333333333334,
+   "detect_within_3_run": 0.16333333333333333,
+   "naive_false_rate": 0.5618,
+   "run_false_rate": 0.011,
+   "ship_false_rate": 0.1498
+  },
+  "lam=1.0:healthy": {
+   "detect_within_3": null,
+   "detect_within_3_run": null,
+   "naive_false_rate": 0.3675,
+   "run_false_rate": 0.0179,
+   "ship_false_rate": 0.3103
+  },
+  "lam=1.0:stall": {
+   "detect_within_3": 0.8966666666666666,
+   "detect_within_3_run": 0.6666666666666666,
+   "naive_false_rate": 0.3408,
+   "run_false_rate": 0.0103,
+   "ship_false_rate": 0.2587
+  },
+  "lam=2.0:healthy": {
+   "detect_within_3": null,
+   "detect_within_3_run": null,
+   "naive_false_rate": 0.1363,
+   "run_false_rate": 0.0105,
+   "ship_false_rate": 0.1276
+  },
+  "lam=2.0:stall": {
+   "detect_within_3": 1.0,
+   "detect_within_3_run": 0.9966666666666667,
+   "naive_false_rate": 0.126,
+   "run_false_rate": 0.0075,
+   "ship_false_rate": 0.1103
+  },
+  "lam=5.0:healthy": {
+   "detect_within_3": null,
+   "detect_within_3_run": null,
+   "naive_false_rate": 0.0069,
+   "run_false_rate": 0.0038,
+   "ship_false_rate": 0.0066
+  },
+  "lam=5.0:stall": {
+   "detect_within_3": 1.0,
+   "detect_within_3_run": 1.0,
+   "naive_false_rate": 0.005,
+   "run_false_rate": 0.0,
+   "ship_false_rate": 0.0045
+  }
+ },
+ "seed": 20260916
+}

@@ -526,6 +526,28 @@ def run_full_assurance(run_on: str, root: str = ".",
                         f"{rep['campaigns']} campaign rows")]
     guarded("cell predictions, registered before each cell (item 5)",
             _cell_predictions)
+
+    def _loop_stages():
+        # Build order line 10 (item 14 S3-S5, 2026-09-18): each standing
+        # loop graded on FILLING its ledgers, SELF-learning and CROSS-
+        # learning under the DOUBLE_LOOP lens, eligibility asked first;
+        # stores DERIVED from each loop's import closure, never listed.
+        # Runs BEFORE the work-order machine so a persistent AMBER or
+        # SKIPPED here files through the mechanical inlet (part 1b).
+        from .loop_stages import (REPORT_BASENAME as _LS_REPORT,
+                                  SNAPSHOT_BASENAME as _LS_SNAP, grade as grade_stages)
+        # The snapshot and report live under the HEALTH root (the ledger's
+        # root), never the repo root: found on the first live run
+        # (2026-09-18) — the suite's planted-date assurance runs against
+        # the real repo had written 42 snapshots into the live store.
+        rs, meta = grade_stages(
+            root, run_on,
+            snapshot_path=os.path.join(health_root, _LS_SNAP),
+            report_path=os.path.join(health_root, _LS_REPORT))
+        v9_lines["loop_stages"] = meta["line"]
+        return rs
+    guarded("loop learning stages 3-5, filling / self / cross (item 14)",
+            _loop_stages)
     guarded("layer map (provisional, H65)", _layer_map)
     def _mechanical_findings():
         # R-HC-VIS fix 2 (2026-09-17) — THE GAP, NAMED: receipts from the
@@ -615,6 +637,8 @@ def run_full_assurance(run_on: str, root: str = ".",
             lines.append("  ABSENT: " + ", ".join(v9_lines["spec_requirements_absent"]))
     if "cell_predictions" in v9_lines:
         lines.append(f"CELL PREDICTIONS (item 5): {v9_lines['cell_predictions']}")
+    if "loop_stages" in v9_lines:
+        lines.append(f"LOOP LEARNING STAGES (item 14 S3-S5): {v9_lines['loop_stages']}")
     if "layer_map_status" in v9_lines:
         lines.append(f"LAYER MAP: {v9_lines['layer_map_status']}")
     if "mechanical_findings" in v9_lines:
@@ -624,7 +648,10 @@ def run_full_assurance(run_on: str, root: str = ".",
                      f"{t.get('red_filed', 0)}, AMBER filed on persistence "
                      f"{t.get('amber_filed', 0)}, AMBER withheld (fewer "
                      f"than {AMBER_PERSISTENCE_DAYS} run days) "
-                     f"{t.get('amber_withheld', 0)}")
+                     f"{t.get('amber_withheld', 0)}, SKIPPED filed on "
+                     f"persistence {t.get('skipped_filed', 0)} (withheld "
+                     f"{t.get('skipped_withheld', 0)}), SILENT lenses filed "
+                     f"{t.get('silent_filed', 0)}")
     if "findings_persisted_new" in v9_lines:
         lines.append(f"WORK ORDERS: {v9_lines['findings_persisted_new']} "
                      f"new finding(s) persisted of "

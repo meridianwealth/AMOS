@@ -177,3 +177,52 @@ def test_a_standing_red_cuts_one_order_and_a_rerun_adds_nothing(tmp_path):
     # The CAPABILITY inlet keeps working beside it (its own findings).
     assert first["v9_surfaces"]["findings_persisted_new"] > 1
     assert len(later) >= n_orders
+
+
+# ---------------------------------------------------------------------------
+# Item 14 part 1b (build order line 10, 2026-09-18): SKIPPED must be able
+# to file, and a SILENT lens files. The single-night pin above stands.
+# ---------------------------------------------------------------------------
+
+def test_a_skipped_question_files_on_persistence_and_not_before():
+    from adaptive_apex.health.receipt_findings import SKIP_PERSISTENCE_DAYS
+    hist = [_r("PRODUCTIVE", "SKIPPED", qid="SYS.P7", run_on=d)
+            for d in ("2026-09-15", "2026-09-16")]
+    tonight = [_r("PRODUCTIVE", "SKIPPED", qid="SYS.P7", run_on="2026-09-17")]
+    found, tally = mechanical_findings(tonight, hist[:1])
+    assert found == [] and tally["skipped_withheld"] == 1
+    found, tally = mechanical_findings(tonight, hist)
+    assert tally["skipped_filed"] == 1 and len(found) == 1
+    f = found[0]
+    assert f.finding_id == "F-MECH-PRODUCTIVE-SYS.P7" and f.fix_class == "D"
+    assert "SKIPPED on 3 run day(s)" in f.likely_cause
+    assert SKIP_PERSISTENCE_DAYS == AMBER_PERSISTENCE_DAYS
+
+
+def test_a_silent_lens_files_once_and_a_live_lens_does_not():
+    hist = []
+    for d in ("2026-09-12", "2026-09-13"):
+        hist.append(_r("DOUBLE_LOOP", "GREEN", qid="H32.x", run_on=d))
+        hist.append(_r("CORRECT", "GREEN", run_on=d))
+    for d in ("2026-09-14", "2026-09-15", "2026-09-16"):
+        hist.append(_r("CORRECT", "GREEN", run_on=d))
+    tonight = [_r("CORRECT", "GREEN", run_on="2026-09-17")]
+    found, tally = mechanical_findings(tonight, hist)
+    silent = [f for f in found if f.finding_id.endswith("lens.silent")]
+    assert tally["silent_filed"] == 1 and len(silent) == 1
+    assert silent[0].lens == "DOUBLE_LOOP" and silent[0].component_no == 50
+    assert "last receipt 2026-09-13" in silent[0].symptom
+    # the same night again: the same id, nothing new
+    again, _ = mechanical_findings(tonight, hist)
+    assert [f.finding_id for f in again] == [f.finding_id for f in found]
+    # a lens that wrote tonight is not silent, whatever it wrote
+    tonight2 = tonight + [_r("DOUBLE_LOOP", "SKIPPED", qid="H32.x", run_on="2026-09-17")]
+    found2, tally2 = mechanical_findings(tonight2, hist)
+    assert tally2["silent_filed"] == 0
+
+
+def test_capability_is_never_a_silent_lens():
+    hist = [_r("CAPABILITY", "GREEN", run_on=d) for d in ("2026-09-10",)]
+    hist += [_r("CORRECT", "GREEN", run_on=d) for d in ("2026-09-14", "2026-09-15", "2026-09-16")]
+    found, tally = mechanical_findings([_r("CORRECT", "GREEN", run_on="2026-09-17")], hist)
+    assert tally["silent_filed"] == 0

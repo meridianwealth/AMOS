@@ -439,3 +439,10 @@ item 5; ledger addendum ~~315~~ 316 — corrected 2026-09-18, a numbering collis
 | Question | Where the answer lives |
 |---|---|
 | **What did the creation loop EXPECT of a cell before it ran, and was it right?** | `data/loop_state/bg_predictions.jsonl` — `fitted` once per sweep pass, `registered` before each cell, `resolved` after, `campaign` at sweep end; read back by `adaptive_apex/research/cell_prediction.py` `record_report` and printed nightly as `CELL PREDICTIONS (item 5):`. Skill is against the pool baseline every sweep row carries; an OPEN registration is a cell that raised mid-run, never a silence. The MC gate is `scripts/mc_cell_prediction.py` |
+
+*Dated addition, 2026-09-18 (append, not a table edit; build order line 10,
+item 14 S3-S5 + 1b; ledger addendum 317):* one pointer.
+
+| Question | Where the answer lives |
+|---|---|
+| **Is each loop FILLING its ledgers, learning from its OWN ledger, and learning from the OTHER loops' — tonight?** | `adaptive_apex/health/loop_stages.py` (stores DERIVED from each loop's import closure, never listed; eligibility from `data/health/loop_stage_snapshots.jsonl`); nine DOUBLE_LOOP receipts a night, `H32.<loop>.stage3_filling / stage4_self / stage5_cross`; the report line `LOOP LEARNING STAGES (item 14 S3-S5):` and `data/health/loop_stages.json`. A SKIPPED question or a SILENT lens now files a work order on persistence (`receipt_findings.py`, part 1b) — "not graded" is a condition, not a silence |
