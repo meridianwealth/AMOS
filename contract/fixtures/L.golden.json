@@ -4,6 +4,21 @@
   "posture": "EMPTY",
   "recent": []
  },
+ "inputs": {
+  "count": 0,
+  "recent": [],
+  "ledger": ""
+ },
+ "vault": {
+  "sections": [],
+  "edges": [],
+  "notes": [],
+  "hottest": [],
+  "orphans": [],
+  "ref_edges_total": 0,
+  "generated_from": "",
+  "vault_root": ""
+ },
  "strategies": [
   {
    "id": "FIX-1",
@@ -1728,6 +1743,6 @@
   ]
  },
  "meta": {
-  "contract_version": "1.10.0"
+  "contract_version": "1.11.0"
  }
 }

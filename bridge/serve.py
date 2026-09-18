@@ -4,6 +4,7 @@
 Serves (127.0.0.1:8787, charter law 7 — no external calls, no telemetry):
   GET  /            -> ui/apex_v107.html
   GET  /<static>    -> files under ui/ (path-traversal refused)
+  GET  /vault/<note>-> a vault note, verbatim, read-only (CR-029, 2026-09-18)
   GET  /l.json      -> state/L.json (404 while absent; the UI then keeps its
                        embedded fixture and Settings->Posture says so)
   POST /input       -> validate against contract/inputs.schema.json, append
@@ -32,6 +33,12 @@ STATE_DIR = os.environ.get("APEX_STATE_DIR",
 L_PATH = os.path.join(STATE_DIR, "L.json")
 INPUTS_SCHEMA = os.path.join(ROOT, "contract", "inputs.schema.json")
 INPUTS_LEDGER = os.path.join(STATE_DIR, "inputs.jsonl")
+#: CR-029 (signed 2026-09-18): the governance vault, READ ONLY. Served under
+#: GET /vault/<note>.md so the constitution page can show a section body
+#: verbatim; nothing here writes it. Local-only binding scopes who can read.
+VAULT_ROOT = os.environ.get("APEX_VAULT_ROOT",
+                            os.path.join(os.path.expanduser("~"),
+                                         "Documents", "AMOS-vault"))
 
 BIND = ("127.0.0.1", int(os.environ.get("APEX_BRIDGE_PORT", "8787")))
 
@@ -70,6 +77,22 @@ class Bridge(BaseHTTPRequestHandler):
                 self._json(404, {"error": "state/L.json not emitted yet"})
                 return
             self._send(200, open(L_PATH, "rb").read(), "application/json")
+            return
+        if path.startswith("/vault/"):
+            # CR-029: read-only body route. .md under the vault root only;
+            # traversal refused; never a write.
+            from urllib.parse import unquote
+            rel = unquote(path[len("/vault/"):])
+            root = os.path.realpath(VAULT_ROOT)
+            full = os.path.realpath(os.path.join(root, rel))
+            if not full.startswith(root + os.sep) or not full.endswith(".md"):
+                self._json(403, {"error": "outside the vault, or not a note"})
+                return
+            if not os.path.isfile(full):
+                self._json(404, {"error": "note not found"})
+                return
+            self._send(200, open(full, "rb").read(),
+                       "text/markdown; charset=utf-8")
             return
         if path == "/page-keys.json":
             pk = os.path.join(STATE_DIR, "page_keys.json")

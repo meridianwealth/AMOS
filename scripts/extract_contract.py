@@ -30,7 +30,12 @@ LSCHEMA = os.path.join(ROOT, "contract", "l.schema.json")
 INPUTS = os.path.join(ROOT, "contract", "inputs.schema.json")
 SKILL = os.path.join(ROOT, ".claude", "skills", "apex-contract", "SKILL.md")
 
-EXPECTED_KEYS = 59   # 1.10.0: +receipts (CR-027), strategies now in base L (CR-026)
+EXPECTED_KEYS = 61   # 1.11.0: +inputs (CR-030), +vault (CR-029), signed 2026-09-18
+                     # 1.10.0: +receipts (CR-027), strategies now in base L (CR-026)
+#: CR-028 (signed 2026-09-18): the tester's stage enum. The extractor derives by
+#: example, and an enum cannot be derived from one row - it is DECLARED here.
+ST_ENUM = ['T1 paper', 'HOLDING_AT_T1', 'HOLDING', 'DEMOTED', 'READY_AWAITING_LIVE_FLAG',
+           'LIVE_ORDER_SUBMITTED', 'PROMOTED', 'REFUSED']
 
 
 def _node() -> str:
@@ -209,6 +214,10 @@ def main() -> None:
         "additionalProperties": True,
     }
     schema["required"] = sorted(schema["required"] + ["meta"])
+    try:
+        schema["properties"]["strategies"]["items"]["properties"]["st"]["enum"] = ST_ENUM   # CR-028
+    except (KeyError, TypeError):
+        sys.exit("FAIL: strategies[].st not derivable - CR-028 enum has nowhere to attach")
     _dump(LSCHEMA, schema)
 
     _dump(INPUTS, inputs_schema(version))

@@ -5,7 +5,7 @@ description: The APEX UI↔backend contract — L sections, schemas, worksheet w
 # The APEX contract
 The UI (ui/apex_v107.html) is a projection of one object `L`, refreshed from GET /l.json each tick,
 falling back to its embedded synthetic fixture when the bridge is absent. The synthetic L inside the
-file IS the golden specification. **Current: contract_version 1.10.0 · 59 top-level keys.** *(1.10.0, 2026-09-16: +`receipts` (CR-027, chain count/posture/recent) and `strategies` moved into the base L with a measured `series` per row (CR-026); both signed in session.)*
+file IS the golden specification. **Current: contract_version 1.11.0 · 61 top-level keys.** *(1.11.0, 2026-09-18: +`inputs` (CR-030, the bridge's signed-inputs ledger) and +`vault` (CR-029, ARCH-06's section graph via tools/sectiongraph.py); `strategies[].st` is the tester's enum (CR-028); `receipts.recent[]` carries hash/prev_hash/seq; `asOf` is one date with `meta.tester_cycle`; all signed in session.)* *(1.10.0, 2026-09-16: +`receipts` (CR-027, chain count/posture/recent) and `strategies` moved into the base L with a measured `series` per row (CR-026); both signed in session.)*
 
 ## Where the authority lives
 1. `#apex-spec` inside the oracle — hard gates (12), command/receipt schemas, bus topics, page
@@ -23,7 +23,7 @@ Trade: positions · orders · fills · schedules · universe · envelopes · app
 Components: components · parts · learners · lq · learned · checkers · joints · harmony · attest · authority · arch
 Strategies: strategies · exams(shim) · sched · stress · tiers · trials · verdicts · nearmiss · loops · latency · alloc
 Markets: targeting · buckets · kk · fabric · edge · dataNeeds · remedy · gaps
-Records: effects · escal · cal · workorders · wip · runbooks · recon · inbox · drift
+Records: effects · escal · cal · workorders · wip · runbooks · recon · inbox · drift · inputs · vault
 
 ## Input record (POST /input, one JSON object)
 {id, requester:"hussain", purpose, object, payload, ts, rev, sim}

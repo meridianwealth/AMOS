@@ -3,7 +3,7 @@ The constitution for folding the AMOS/APEX backend into the v71 UI.
 Owner and only signature on contract changes: Hussain. Implementer: Claude Code. Design authority: the claude.ai project (this charter is its delegate in the repo).
 
 ## The laws
-1. **One truth.** The UI never computes truth. Every fact it shows arrives through `/l.json`, emitted by the backend's `render_pages` step each tick. The page re-projects; it never re-derives.
+1. **One truth.** The UI never computes truth. Every fact it shows arrives through `/l.json`, emitted by the backend's `render_pages` step each tick. The page re-projects; it never re-derives. *(Amended 2026-09-18, CR-029 signed: ONE read-only, local-only exception - `GET /vault/<note>.md` returns a governance note VERBATIM for display; it is never parsed into a fact, never cached in `L`, never written.)*
 2. **The contract is read-only during implementation.** `contract/` may be *proposed against*, never edited mid-task. A schema change is a versioned event signed by Hussain — file a `contract/changes/CR-###.md`, stop, and wait. (Enforced by hook — see `settings.example.json`.)
 3. **Fields ship versioned, never renamed silently.** `L.meta.contract_version` accompanies every emit. The UI and validator check it.
 4. **Word-formulas must be computable.** Any signage word the UI derives (counts, dates, states) must be derivable from emitted fields alone. If a word needs a fact, the fact is a field.
@@ -54,7 +54,7 @@ exception, `verify/` only.
   CR-004 universe · CR-005 screen verdicts · CR-006 schedules (bounded authorisation) ·
   CR-007 learned (learning events) · CR-008 drift (spec↔code survey) · **CR-019 envelopes carry their
   basis (open | gated | not-viable)** · CR-015 lq answered and closed, no schema change.
-  Contract is at **1.10.0** *(2026-09-16: CR-026 series + CR-027 receipts, signed in session)*.
+  Contract is at **1.11.0** *(2026-09-18: CR-028 stage enum, CR-029 vault, CR-030 inputs/hash/asOf, signed in session; 1.10.0 on 2026-09-16: CR-026 series + CR-027 receipts)*.
 - **SIGNED (Hussain, in session, 2026-09-14 — "sign what needs signing"; contract shapes
   unchanged, backend work authorised):** CR-009 money · CR-010 schedules source · CR-011 appgrid ·
   CR-012 cal · CR-013 inbox · CR-014 alloc · CR-016 orders · CR-017 fills · CR-018 learned source ·
@@ -66,7 +66,7 @@ exception, `verify/` only.
   emitted_at/cadence_s; CR-023 carries a reconstruction notice — the canonical chat
   text wins if it differs).
 - **CR-024 SIGNED, CR-025 SIGNED** (2026-09-15) — page vitals (status.vitals, PerformanceObserver + black-box buffer, lineage page-measured) and the seeded test-mode PRNG that unmasks the tape/status/L2 pixels + in-surface [SIM]. Both await Hussain's signature; nothing built behind them.
-- **CR-028, CR-029, CR-030 PROPOSED** (2026-09-18, charter UI track; research/R-RULINGS.md) - the tester stage vocabulary as the fixture enum (E5), the `vault` key (ruling B1: the constitution renders the vault), and `inputs` + `receipts.recent[].hash` + one-date `asOf` (B-070, A2, A11). Emitter side built and tested in OneClick; the fixture and worksheet wait for the signature.
+- **CR-028, CR-029, CR-030 SIGNED** (2026-09-18, in session, OneClick addendum 314; proposed the same day; research/R-RULINGS.md) - the tester stage vocabulary as the fixture enum (E5), the `vault` key (ruling B1: the constitution renders the vault), and `inputs` + `receipts.recent[].hash` + one-date `asOf` (B-070, A2, A11). Emitter side built and tested in OneClick; the fixture and worksheet wait for the signature.
 
 
 ## Backend obligations carried by the spec, not by any field

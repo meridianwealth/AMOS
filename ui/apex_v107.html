@@ -1017,7 +1017,7 @@ table.sqt td small{display:block;font-size:10px;color:var(--faint)}
     verified). The hero now precedes the flow container; spanning is structural. */
 }
 </style></head>
-<body data-lens="owner"><div id="gridov" aria-hidden="true"></div><div id="gridpin"><div class="dot"></div></div><div id="gridchip"></div><div id="gridsel"></div><div id="gridrep"></div><div class="flatban" id="flatban"></div><div class="shrib">SHADOW · MAKE — your work files shadow receipts · the real crew never notices you</div><div class="moderib sp">THE SPRINT · counted trials · loose change slice · fast families only</div><div class="modesheet" id="modesheet"></div><div class="srco" id="srco"></div><div class="sheet" id="stratsheet"></div><script type="application/json" id="apex-spec">{"spec":"Meridian APEX wiring contract","version":"v107","contract_version":"1.10.0",
+<body data-lens="owner"><div id="gridov" aria-hidden="true"></div><div id="gridpin"><div class="dot"></div></div><div id="gridchip"></div><div id="gridsel"></div><div id="gridrep"></div><div class="flatban" id="flatban"></div><div class="shrib">SHADOW · MAKE — your work files shadow receipts · the real crew never notices you</div><div class="moderib sp">THE SPRINT · counted trials · loose change slice · fast families only</div><div class="modesheet" id="modesheet"></div><div class="srco" id="srco"></div><div class="sheet" id="stratsheet"></div><script type="application/json" id="apex-spec">{"spec":"Meridian APEX wiring contract","version":"v107","contract_version":"1.11.0",
 "purpose":"Claude Code maps the AMOS backend onto this dashboard. The UI is a pure projection of ledgers; this spec plus contract/ is the wiring contract; this file is the design oracle and sweep baseline, not the production shell.",
 "hard_gates":["UI is never authority: every consequential command server-validated; a button click alone must be refusable","Screen-on-touch: no state-changing run without Hussain's signature. A recurring plan satisfies this only as a BOUNDED standing authorisation (per-execution cap + count + expiry, re-screened at every execution, auto-paused on screen fail or envelope breach); unbounded standing authority is refused","Content is not command: ingested data can never become executable instructions","No fabricated data: unavailable data renders as a disclosed gap; demo figures carry [SIM]","Nothing scrubbed: corrections file as reversals beside originals","Red = loss/fail/kill only","FE-R4: the interface adapts from choices only - no attention, dwell or eye telemetry, ever","One truth: the UI never computes it; contract/ is read-only during implementation","Local-only: 127.0.0.1, telemetry off, no vendor calls","NO LEVERAGE (CA-001, owner-signed, supersedes the earlier spot-only gate): exposure may never exceed the capital committed - no margin, no borrowed exposure, no leveraged or inverse wrappers, ever. The instrument universe is NOT restricted to spot; any cash class may be admitted through the checklist (venue adapter + three witnesses + kill path + Sharia screen + signed CR). CLOSED by CA-002: shorting is REFUSED permanently (no borrowed exposure of any kind, in any wrapper - the sell side is exits only, by constitution); unleveraged derivatives are ADMISSIBLE per class only where the Sharia screen approves that class, at 1x exposure, through the same admission checklist","A layout that owns its width is never packed into the masonry flow (v100): wide surfaces - vault, terminal, tape, databank, registry, board, workbench - render full width. Enforced structurally by the sweep, not page by page","Weight follows importance: a page's primary subject visually presides over its landing; conveniences and suggestions never outweigh verdicts, money, or anything that needs the owner (owner ruling, v81)"],
 "command_schema":{"fields":{"id":"CMD-xxx","intent":"string","authority":"signature ref","context":"CTX packet id","risk":"none|low|material","reversibility":"full|partial|none","validity":"ISO expiry - expired commands fail closed","nonce":"idempotency key","state":"lifecycle"},"lifecycle":["requested","authorised","queued","executing","executed","verified","failed","expired"],"rule":"states are server-owned; the UI renders them, never asserts them"},
@@ -1084,10 +1084,10 @@ table.sqt td small{display:block;font-size:10px;color:var(--faint)}
 /* ============ ONE LEDGER — every lens projects from here, nothing is copied ============ */
 const L={
  receipts:{count:0,posture:'EMPTY',recent:[]},
- /* `inputs` and `vault` (CR-030 / CR-029, PROPOSED 2026-09-18) are deliberately NOT declared here:
-    a fixture key is a contract key (the extractor and charter_audit read this object), and the
-    contract is read-only until the CR is signed. They arrive from the emit alone; pullL deletes
-    them outright when an emit stops carrying them (LFIX below) and every consumer guards. */
+ /* CR-030 / CR-029, SIGNED 2026-09-18 (addendum 314): declared EMPTY shapes only, so an absent emit
+    prunes to these (B-067's mechanism) and never to a fixture. No row here is invented. */
+ inputs:{count:0,recent:[],ledger:''},
+ vault:{sections:[],edges:[],notes:[],hottest:[],orphans:[],ref_edges_total:0,generated_from:'',vault_root:''},
  strategies:[{id:'FIX-1',n:'fixture strategy (schema seed)',fam:'seed',tf:'1d',sym:'SEED',st:'T1 paper',w:'paper book',rec:'fixture seed',stations:[['intake','passed']],exam:{g:[1,1,1,1,1],dsr:'fixture',n:'0 effective trials',pbo:'fixture',kc:'fixture',f28:[]},verdicts:[],metrics:{net:'+0.0%',cagr:'0.00%',pf:'0.00',retdd:'0.00',maxdd:'0.0%',trades:0,win:'0.0%',stab:'0.000',cc:'0.000 vs underlying',fit:0},series:[1.0,1.0]}],
  asOf:'Tue 3 Sep, 09:52',
  money:{total:13420,goal:100000,month:980,pace:18},
@@ -3868,48 +3868,48 @@ const CATALOG50=[
 /* CATALOG50 overwrite DELETED 2026-09-16: live L.components (65 real parts) stands; the LIVE-ADAPTER projects registry rows from its sample. */
 /* ---- the strategy roster: objects with lives ---- */
 const STR73=[
- {id:'M12-3',n:'M12-3 · fast trend',fam:'Trend',tf:'1h',sym:'SOL-USD',st:'allocated',w:'slot 1 · live paper',
+ {id:'M12-3',n:'M12-3 · fast trend',fam:'Trend',tf:'1h',sym:'SOL-USD',st:'PROMOTED',w:'slot 1 · live paper',
   rec:'rcp-8f2a91 · sealed at spawn',stations:[['Data window','filled'],['Cost assumption','filled'],['Crowding treatment','filled'],['Regime labels','filled']],
   exam:{g:[1,1,1,1,1],dsr:'0.31',n:'41 eff (58 raw · 3 clusters)',pbo:'12%',kc:'KC1–KC5 open',f28:['cost 1.6×','vol ½','gap 2.2σ','regime flip','crowding 3×']},
   trust:{cons:'0.81 — steady across thirds',dd:'−4.1% worst, inside profile',stag:'none — still learning at the edges',wig:'wiggle 0.9 — parameters not knife-edge'},
   stress:['flash-crash −2.1% ✓','liquidity-drought +0.4% AMBER — size capped','fee-shock ✓'],
   alloc:'E 0.9 × W 0.8 × D 0.6 ÷ F 2 = 0.216 · slot 1',verdicts:[['V-102 · matured 12 Aug','VINDICATED — flagged before the fade']]},
- {id:'G-07',n:'G-07 · carry',fam:'Carry',tf:'1d',sym:'PAXG-USD',st:'allocated',w:'slot 2 · live paper',
+ {id:'G-07',n:'G-07 · carry',fam:'Carry',tf:'1d',sym:'PAXG-USD',st:'PROMOTED',w:'slot 2 · live paper',
   rec:'rcp-2c77e0',stations:[['All stations','filled']],
   exam:{g:[1,1,1,1,1],dsr:'0.24',n:'36 eff',pbo:'18%',kc:'open',f28:['cost 1.4×','vol ⅔','gap 1.8σ','regime flip','crowding 2×']},
   trust:{cons:'0.77',dd:'−2.9% worst',stag:'watch — flat six weeks',wig:'0.8'},
   stress:['all classes ✓ · worst margin +1.9%'],alloc:'E 0.6 × W 0.9 × D 0.8 ÷ F 4 = 0.108 · slot 2',
   verdicts:[['V-98 · matured 30 Jul','WRONG — flagged, no fade · precision debited']]},
- {id:'B-4',n:'B-4 · breakout',fam:'Breakout',tf:'4h',sym:'BTC-USD',st:'passed',w:'held by hysteresis — needs +15%',
+ {id:'B-4',n:'B-4 · breakout',fam:'Breakout',tf:'4h',sym:'BTC-USD',st:'READY_AWAITING_LIVE_FLAG',w:'held by hysteresis — needs +15%',
   rec:'rcp-51b3aa',stations:[['All stations','filled']],
   exam:{g:[1,1,1,1,1],dsr:'0.19',n:'29 eff',pbo:'22%',kc:'open',f28:['cost 1.3×','vol ½','gap 2.0σ','regime flip','crowding 2×']},
   trust:{cons:'0.72',dd:'−5.0% worst',stag:'none',wig:'0.7 — watch the knife-edge'},
   stress:['fee-shock +0.2% AMBER'],alloc:'0.084 — loser kept on the table, counterfactual shown',verdicts:[]},
- {id:'C-3',n:'C-3 · slow trend',fam:'Trend',tf:'1d',sym:'BTC-USD',st:'pilot-ready',w:'awaits envelope signature',
+ {id:'C-3',n:'C-3 · slow trend',fam:'Trend',tf:'1d',sym:'BTC-USD',st:'READY_AWAITING_LIVE_FLAG',w:'awaits envelope signature',
   rec:'rcp-90d1f4',stations:[['All stations','filled']],
   exam:{g:[1,1,1,1,1],dsr:'0.27',n:'33 eff',pbo:'15%',kc:'open',f28:['cost 1.5×','vol ½','gap 2.1σ','regime flip','crowding 2×']},
   trust:{cons:'0.79',dd:'−3.3%',stag:'none',wig:'0.85'},stress:['all ✓'],alloc:'queued — enters the table on pilot',verdicts:[]},
- {id:'S-2',n:'S-2 · trend, non-crypto',fam:'Trend',tf:'4h',sym:'—',st:'under exam',w:'gate 2 of 5 · data thin (B7)',
+ {id:'S-2',n:'S-2 · trend, non-crypto',fam:'Trend',tf:'4h',sym:'—',st:'T1 paper',w:'gate 2 of 5 · data thin (B7)',
   rec:'rcp-aa1093',stations:[['Data window','filled'],['Cost assumption','filled']],
   exam:{g:[1,1,0,0,0],dsr:'—',n:'26 eff — shortfall, remedy filed',pbo:'—',kc:'at door 2',f28:[]},verdicts:[]},
- {id:'N-9',n:'N-9 · vol-breakout',fam:'Breakout',tf:'1h',sym:'ETH-USD',st:'at station',w:'BLOCKED — SPEC SILENT',
+ {id:'N-9',n:'N-9 · vol-breakout',fam:'Breakout',tf:'1h',sym:'ETH-USD',st:'T1 paper',w:'BLOCKED — SPEC SILENT',
   rec:'rcp-3e8c12',stations:[['Data window','filled'],['Cost assumption','filled'],['Crowding treatment','SPEC SILENT — advancement blocked: the spec names no treatment, so no station may assume one'],['Regime labels','waiting']],
   exam:null,verdicts:[]},
- {id:'E-1',n:'E-1 · your belief spawn',fam:'Trend',tf:'1h',sym:'SOL-USD',st:'spawned',w:'[shadow] · queued for the batch',
+ {id:'E-1',n:'E-1 · your belief spawn',fam:'Trend',tf:'1h',sym:'SOL-USD',st:'T1 paper',w:'[shadow] · queued for the batch',
   rec:'rcp-shadow-77',stations:[['Registered via the trial registry','counted']],exam:null,verdicts:[]},
- {id:'B-7',n:'B-7 · breakout variant',fam:'Breakout',tf:'1h',sym:'BTC-USD',st:'retired',w:'died at door KC2',
+ {id:'B-7',n:'B-7 · breakout variant',fam:'Breakout',tf:'1h',sym:'BTC-USD',st:'REFUSED',w:'died at door KC2',
   rec:'rcp-1f0be2',stations:[['All stations','filled']],
   exam:{g:[1,1,0,0,0],dsr:'−0.04',n:'22 eff',pbo:'61%',kc:'KC2 ✗ — the exam ends there',f28:[]},
   death:'Cause of death: knowledge-check 2 — the effect vanished on unseen data. A clean kill outranks a weak pass; the trial was counted, the bar rose for everyone after.',verdicts:[]},
- {id:'M-3',n:'M-3 · multi-asset',fam:'Multi',tf:'1d',sym:'—',st:'retired',w:'no incremental edge',
+ {id:'M-3',n:'M-3 · multi-asset',fam:'Multi',tf:'1d',sym:'—',st:'REFUSED',w:'no incremental edge',
   rec:'rcp-c4519d',stations:[['All stations','filled']],
   exam:{g:[1,1,1,1,0],dsr:'0.11',n:'31 eff',pbo:'34%',kc:'open',f28:[]},
   death:'Cause of death: the simplicity gate. Decomposition — passive 62% · diversification 31% · selection 7%. The singles-twin matched it; a multi keeps its slot only for edge the twin cannot replicate (R-CL-28/29).',verdicts:[]},
- {id:'K-2',n:'K-2 · mean-revert',fam:'Mean-revert',tf:'1h',sym:'SOL-USD',st:'retired',w:'three clean kills',
+ {id:'K-2',n:'K-2 · mean-revert',fam:'Mean-revert',tf:'1h',sym:'SOL-USD',st:'REFUSED',w:'three clean kills',
   rec:'rcp-77aa08',stations:[['All stations','filled']],exam:{g:[1,1,1,0,0],dsr:'0.02',n:'24 eff',pbo:'48%',kc:'stopped at 3',f28:[]},
   death:'Cause of death: three clean kills on unseen data, retirement accepted from the agent’s recommendation — signed inp-0451.',verdicts:[]}];
 /* L.strategies=STR73 DELETED 2026-09-16 (full-liveness mandate): the live emit owns the key; STR73 is rebuilt FROM it by the LIVE-ADAPTER each tick. */
-const STAGES=['spawned','at station','under exam','passed','pilot-ready','allocated','retired'];
+const STAGES=['T1 paper','HOLDING_AT_T1','HOLDING','DEMOTED','READY_AWAITING_LIVE_FLAG','LIVE_ORDER_SUBMITTED','PROMOTED','REFUSED']; /* CR-028 signed 2026-09-18: the tester's enum */
 /* ---- shared dossier vessel ---- */
 function dossOpen(h){const el=document.getElementById('stratsheet');el.innerHTML=h;el.classList.add('show');}
 function dossClose(){document.getElementById('stratsheet').classList.remove('show');}
@@ -4079,7 +4079,7 @@ const ST_MAP={
  'T1 PAPER':'exam','HOLDING_AT_T1':'exam','HOLDING':'exam','DEMOTED':'exam',
  'READY_AWAITING_LIVE_FLAG':'live','LIVE_ORDER_SUBMITTED':'live','PROMOTED':'live',
  'REFUSED':'retired',
- 'SPAWNED':'exam','AT STATION':'exam','UNDER EXAM':'exam','PASSED':'live','PILOT-READY':'live','ALLOCATED':'live','RETIRED':'retired'};
+ /* the seven design-time words left with CR-028 (signed 2026-09-18) */};
 function stClass(st){const s=String(st||'').trim().toUpperCase();return ST_MAP[s]||'unmapped';}
 function stLabel(k){return k==='retired'?'Retired':k==='live'?'Live path':k==='exam'?'Exam road':'Unmapped';}
 function sqRows(){
@@ -5263,6 +5263,11 @@ function vfold(k){VFOLD[k]=VFOLD[k]?0:1;render();}
 function vdone(id){VDONE[id]=1;LSet72('apexcur',JSON.stringify(VDONE));render();}
 function vans(id,i){VANS[id]=i;const m=CUR.find(x=>x.id===id);if(m&&i===m.chk.a)vdone(id);else render();}
 function curPct(){const n=CUR.length,d=CUR.filter(m=>VDONE[m.id]).length;return Math.round(d/n*100);}
+/* CR-029 SIGNED 2026-09-18: a read-only, local-only body route (GET /vault/<note>) is lawful; law 1
+   amended to say so. The body is shown VERBATIM (escaped, no rendering) and never cached in L. */
+const VBODY={};
+function vbodyLoad(file){if(VBODY[file]!==undefined)return;VBODY[file]='loading';
+ fetch('/vault/'+file,{cache:'no-store'}).then(r=>r.ok?r.text():Promise.reject(r.status)).then(t=>{VBODY[file]=t;render();}).catch(()=>{VBODY[file]=null;render();});}
 function vsecTitle(n){const s=((typeof L!=='undefined'&&L.vault&&L.vault.sections)||[]).find(x=>x.n===n);return s?s.title:'?';}
 /* B1 RULED 2026-09-18 (research/R-RULINGS.md, CR-029): the constitution renders the VAULT. L.vault is
    the mandated parser's graph over ARCH-06's canonical sections; the 17-clause CL9 layer stays only
@@ -5315,7 +5320,8 @@ function vnote(){const m=CUR.find(x=>x.id===VSEL);
    return `<div class="vh1">§${s.n} · ${s.title}</div>
    <div class="vmeta"><span class="vpill">ARCH-06 v1.6</span><span class="vpill">${s.file}</span><span class="vpill">${(s.bytes/1024).toFixed(1)} KB</span>${s.ambiguous?'<span class="vpill" style="color:var(--watch)">AMBIGUOUS — two canonical files</span>':''}${s.companions?`<span class="vpill">+${s.companions} companion</span>`:''}</div>
    <div class="vbody">
-    <p style="color:var(--mut);font-size:12px">The section body is not carried in the ledger (the page refreshes it every 2 s; the architecture is megabytes). CR-029 §3 asks whether a read-only local body route may exist; until ruled, the file is <code>${s.file}</code> under the vault.</p>
+    ${(()=>{if(LSRC!=='live')return '<p style="color:var(--mut);font-size:12px">[SIM] offline: the note body is read through the bridge (CR-029), which is not connected.</p>';vbodyLoad(s.file);const b=VBODY[s.file];
+     return (b===undefined||b==='loading')?'<p style="color:var(--mut);font-size:12px">reading the note from the vault…</p>':b===null?'<p style="color:var(--watch);font-size:12px">the bridge refused or could not find this note — body not shown, nothing invented.</p>':`<pre class="vraw" style="white-space:pre-wrap;font-size:12px;line-height:1.45;max-height:520px;overflow:auto;border:1px solid var(--line);padding:10px;border-radius:6px">${b.replace(/&/g,'&amp;').replace(/</g,'&lt;')}</pre><p style="font-size:11px;color:var(--faint)">verbatim from ${s.file} via the read-only body route (CR-029) — no rendering, no edits</p>`;})()}
     <h3>Cites</h3><p>${(s.cites||[]).length?s.cites.map(x=>`<span class="wl" onclick="vopen('S${x}')">[[§${x} · ${vsecTitle(x)}]]</span>`).join(' · '):'<span style="color:var(--faint)">no other section</span>'}</p>
     <h3>Cited by ${s.cited_by} note${s.cited_by===1?'':'s'}</h3><ul>${notes.slice(0,20).map(x=>`<li>${x.file}</li>`).join('')}${notes.length>20?`<li>… and ${notes.length-20} more</li>`:''}</ul>
     ${over.length?`<h3>Curated summary (this page’s clause layer)</h3>${over.map(c=>`<p><span class="wl" onclick="vopen('${c.id}')">[[${c.id} · ${c.t}]]</span> — ${c.L[Math.min(KLV,c.L.length-1)]}</p>`).join('')}`:`<p style="font-size:11.5px;color:var(--faint)">No curated clause is keyed to this section yet (CR-029: keying pending).</p>`}

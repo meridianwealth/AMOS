@@ -1,6 +1,6 @@
 # APEX wiring — rules that must never be lost
 - Read .claude/skills/apex-contract/SKILL.md before touching anything contract-related.
-- The UI never computes truth: facts flow only through state/L.json → GET /l.json.
+- The UI never computes truth: facts flow only through state/L.json → GET /l.json. One read-only exception (CR-029, signed 2026-09-18): GET /vault/<note>.md shows a governance note verbatim; never parsed into a fact, never written.
 - NEVER edit contract/ during an implementation task. Propose via contract/changes/CR-###.md and stop.
 - Every task ends with: `python scripts/check_contract.py` — must pass before you consider work done.
 - Emit atomically: write state/L.json.tmp then os.replace().

@@ -2541,3 +2541,34 @@ walks every page in `PAGES` before scanning. Re-measured below.
 pages, 51 vault sections); `--plant-rcp` → RED, four violations, each naming a
 fixture receipt on screen. `--plant-vault` → RED (51 of 51 sections missing).
 `--plant-stclass` → RED (2), `--plant` → RED (5). Every plant now bites.
+
+# DISPOSITIONS — 2026-09-18, rulings given and the signed CRs applied
+
+Hussain ruled one by one (OneClick addendum 314): **E1 ratified** ("Ratify
+both"); **CR-028, CR-029, CR-030 SIGNED**, CR-029 with both residuals — the
+curated 17-clause layer KEPT, keyed to a §NN and labelled a summary; a
+read-only, local-only body route ALLOWED.
+
+Applied, measured:
+
+- contract **1.11.0**, 61 fixture keys (`inputs`, `vault` declared as typed
+  empties), `l.schema.json` regenerated with `strategies[].st` as the tester's
+  enum (declared in the extractor — an enum cannot be derived by example);
+  the demo `STR73` rows and `STAGES` migrated (10 words); `ST_MAP` lost the
+  design-time words. Sweep's version pin moved with the signed bump.
+- **charter law 1 amended** (CHARTER.md, CLAUDE.md): one read-only exception,
+  `GET /vault/<note>.md`, verbatim display only, never parsed into a fact,
+  never cached in `L`, never written. Bridge route added (traversal refused,
+  `.md` only, under the vault root). The const page shows a section's body
+  verbatim, escaped, unrendered — measured live: §46, 26,246 characters,
+  "46.3 REGISTRATION" on screen, contract 1.11.0 in the emit.
+- census documents (SKILL, SESSION_INSTRUCTIONS, FIRST_SESSIONS, WORKSHEET,
+  CHARTER index) moved to 61 / 1.11.0; charter_audit GREEN again.
+
+Gates: sweep 306/0 · audit GREEN · mc_adapter GREEN · mc_render GREEN
+(PR1–PR6 incl. the body check) with `--plant-body` RED (1) · check_contract
+GREEN on the fresh emit ("matches contract 1.11.0, 62 required keys").
+
+**Still open from this track:** keying the 17 curated clauses to their §NN
+(content research — D1 prep, now unblocked), B3 (drift against the vault),
+B4 (rules store; not a vault writer), A3b, A12, Tier C.

@@ -33,7 +33,7 @@ const T=`;var FP="__FILE__";(function(){
  window.innerWidth=1600;
  ok(Array.isArray(L.components.registry)&&L.components.registry.length>0&&L.components.registry.every(r=>Array.isArray(r)&&r.length===5),'component registry: rows present, 5-field shape (live census, not the fixture 50 - 2026-09-16)');
  ok(Array.isArray(L.strategies)&&L.strategies.length>0&&L.strategies.every(s=>s.metrics&&'net' in s.metrics),'strategy records carry metrics (count follows the emit - 2026-09-16)');
- const S=spec72();ok(S&&S.contract_version==='1.10.0'&&S.coverage.length>=19,'spec: contract 1.3.0, '+S.coverage.length+' coverage rows');
+ const S=spec72();ok(S&&S.contract_version==='1.11.0'&&S.coverage.length>=19,'spec: contract 1.11.0 (CR-028/029/030 signed 2026-09-18), '+S.coverage.length+' coverage rows');
  ok(S.indicator_catalog.full.length===71,'indicator catalogue registered (71)');
  // home
  PG='home';LENS='owner';EXPANDR={};render();let h=document.getElementById('main').innerHTML;

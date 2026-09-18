@@ -125,3 +125,7 @@ Status: **exists** (a ledger holds it) · **derivable** (computable from ledgers
 
 
 *Dated append 2026-09-16 (full-liveness mandate): contract is now **1.10.0 · 59 keys** — `receipts` added (CR-027; source adaptive_apex/reporting/l_emitter.py <- data/receipts/chain.jsonl; status exists/live) and `strategies` rows carry a measured `series` (CR-026; t1 history). The 1.9.0 statements above are history, kept.*
+| inputs | records · signed-inputs list (RCP seeds from it on live) | bridge POST /input | adaptive_apex/reporting/l_emitter.py (2026-09-18, CR-030 signed) <- <charter>/state/inputs.jsonl | exists | live; an absent file is a stated TRUE zero (the bridge creates it on the first input); ids minted by the page are B-073 / A12 |
+| vault | const · ARCH-06 folder, section notes, backlinks, cite edges, findings in words | tools/sectiongraph.py (the mandated parser) | adaptive_apex/reporting/l_emitter.py (2026-09-18, CR-029 signed) <- ~/Documents/AMOS-vault | exists | live; 51 sections / edges / notes / hottest / orphans; BODIES never in L - read-only GET /vault/<note> (law 1 amended) |
+
+*Dated append 2026-09-18 (charter UI track, addendum 314): contract is now **1.11.0 · 61 keys** - `inputs` (CR-030) and `vault` (CR-029) added, rows above; `strategies[].st` is the tester's enum (CR-028); `receipts.recent[]` carries hash/prev_hash/seq; `asOf` is one date with `meta.tester_cycle`. All three signed in session.*

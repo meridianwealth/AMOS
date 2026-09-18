@@ -1,7 +1,7 @@
 {
  "$schema": "http://json-schema.org/draft-07/schema#",
  "title": "APEX L contract",
- "contract_version": "1.10.0",
+ "contract_version": "1.11.0",
  "type": "object",
  "properties": {
   "receipts": {
@@ -21,6 +21,66 @@
     "count",
     "posture",
     "recent"
+   ],
+   "additionalProperties": false
+  },
+  "inputs": {
+   "type": "object",
+   "properties": {
+    "count": {
+     "type": "number"
+    },
+    "recent": {
+     "type": "array"
+    },
+    "ledger": {
+     "type": "string"
+    }
+   },
+   "required": [
+    "count",
+    "recent",
+    "ledger"
+   ],
+   "additionalProperties": false
+  },
+  "vault": {
+   "type": "object",
+   "properties": {
+    "sections": {
+     "type": "array"
+    },
+    "edges": {
+     "type": "array"
+    },
+    "notes": {
+     "type": "array"
+    },
+    "hottest": {
+     "type": "array"
+    },
+    "orphans": {
+     "type": "array"
+    },
+    "ref_edges_total": {
+     "type": "number"
+    },
+    "generated_from": {
+     "type": "string"
+    },
+    "vault_root": {
+     "type": "string"
+    }
+   },
+   "required": [
+    "sections",
+    "edges",
+    "notes",
+    "hottest",
+    "orphans",
+    "ref_edges_total",
+    "generated_from",
+    "vault_root"
    ],
    "additionalProperties": false
   },
@@ -45,7 +105,17 @@
       "type": "string"
      },
      "st": {
-      "type": "string"
+      "type": "string",
+      "enum": [
+       "T1 paper",
+       "HOLDING_AT_T1",
+       "HOLDING",
+       "DEMOTED",
+       "READY_AWAITING_LIVE_FLAG",
+       "LIVE_ORDER_SUBMITTED",
+       "PROMOTED",
+       "REFUSED"
+      ]
      },
      "w": {
       "type": "string"
@@ -1622,6 +1692,7 @@
   "harmony",
   "heartbeats",
   "inbox",
+  "inputs",
   "joints",
   "kk",
   "latency",
@@ -1652,6 +1723,7 @@
   "tiers",
   "trials",
   "universe",
+  "vault",
   "verdicts",
   "wip",
   "workorders"

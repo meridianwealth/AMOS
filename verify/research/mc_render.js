@@ -46,6 +46,7 @@ const PLANT_DOSS = process.argv.includes("--plant-dossc");
 const PLANT_ST = process.argv.includes("--plant-stclass");
 const PLANT_RCP = process.argv.includes("--plant-rcp");
 const PLANT_VAULT = process.argv.includes("--plant-vault");
+const PLANT_BODY = process.argv.includes("--plant-body");
 
 const PAGES = ["home", "feed", "ops", "parts", "rules", "const", "strat",
                "gaps", "crew", "data", "work"];
@@ -117,6 +118,14 @@ if (PLANT_DOSS) {
   if (planted === uiBackup) { console.error("FAIL: dossC plant did not apply"); process.exit(1); }
   fs.writeFileSync(UI, planted);
   console.log("(planted defect active: dossC indexes CATALOG50 again — B-069)");
+}
+if (PLANT_BODY) {
+  // CR-029 body route replant: point the page at a route the bridge does not serve.
+  uiBackup = fs.readFileSync(UI, "utf-8");
+  const planted = uiBackup.replace("fetch('/vault/'+file,{cache:'no-store'})", "fetch('/vaultx/'+file,{cache:'no-store'})");
+  if (planted === uiBackup) { console.error("FAIL: body plant did not apply"); process.exit(1); }
+  fs.writeFileSync(UI, planted);
+  console.log("(planted defect active: the body route is broken - CR-029)");
 }
 if (PLANT_VAULT) {
   // B1 replant: the ARCH-06 folder stops reading L.vault. PR6 must catch it, or PR6 is theatre.
@@ -382,9 +391,9 @@ async function pr6(page){
   await page.evaluate(() => { try { nav('const'); } catch(e){} });
   await settle(page);
   const want = baseL.vault.sections.map(s => "§" + s.n + " ");
-  const r = await page.evaluate(() => {
+  const r = await page.evaluate(async () => {
     const files = [...document.querySelectorAll('.vfile')].map(e => e.innerText.trim());
-    let opened = null; try { vopen('S46'); opened = document.body.innerText; } catch (e) { opened = 'THREW ' + e.message; }
+    let opened = null; try { vopen('S46'); await new Promise(r => setTimeout(r, 1500)); opened = document.body.innerText; } catch (e) { opened = 'THREW ' + e.message; }
     return { files, opened, text: document.body.innerText };
   });
   const missing = want.filter(w => !r.files.some(f => f.startsWith(w)));
@@ -393,6 +402,10 @@ async function pr6(page){
   if (s46 && !r.opened.includes(s46.title)) fail("PR6", `opening §46 did not show its emitted title "${s46.title}"`);
   if (s46 && !r.opened.includes(`Cited by ${s46.cited_by} note`)) fail("PR6", `§46 must state its emitted cited_by (${s46.cited_by})`);
   if (!r.text.includes(`${baseL.vault.sections.length} canonical ARCH-06 sections`)) fail("PR6", "findings do not state the emitted section count");
+  // CR-029 body route (signed): the note body is shown VERBATIM from the vault. "46.3 REGISTRATION"
+  // is a heading in the real S46 note; a broken route must say so, never show a fixture body.
+  if (s46 && !r.opened.includes("46.3 REGISTRATION") && !r.opened.includes("refused or could not find")) fail("PR6-body", "neither the vault body nor an honest refusal is on screen after opening §46");
+  if (s46 && !r.opened.includes("46.3 REGISTRATION")) fail("PR6-body", "the body route did not deliver the S46 note (the page states the refusal, but the route is broken)");
   const L2 = JSON.parse(JSON.stringify(baseL)); delete L2.vault; serve(L2);
   await page.reload({ waitUntil: "load" });
   await page.evaluate(() => { try { nav('const'); } catch(e){} });
