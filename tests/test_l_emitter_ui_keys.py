@@ -135,7 +135,7 @@ def test_vault_planted_world_graph(tmp_path):
     # the decision note cites §2 and is a note, not a section
     assert any(n["file"].endswith("DR-x.md") and 2 in n["cites"]
                for n in v["notes"])
-    assert v["generated_from"] == "tools/sectiongraph.py"
+    assert v["generated_from"].startswith("tools/sectiongraph.py")   # B3 appended the walk summary
 
 
 @pytest.mark.skipif(not os.path.exists(os.path.join(l_emitter.VAULT_ROOT,

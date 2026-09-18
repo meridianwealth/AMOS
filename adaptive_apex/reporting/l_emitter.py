@@ -480,6 +480,69 @@ def _wip(root: str) -> Optional[dict]:
     return {"cap": WIP_CAP, "open": open_n}
 
 
+def _cr_status(path: str) -> Optional[str]:
+    """The CR's status from its HEAD (first 8 lines), not its first line.
+    B4 (charter build order, 2026-09-18): every real CR (CR-027..030)
+    carries `**Status: ...**` on line 3, and this module read line 1 only,
+    so no real draft ever reached the owner's task list or the approval
+    queue — the queue was blind by construction. SIGNED wins over a
+    'was PROPOSED' history note on the same line."""
+    try:
+        with open(path, encoding="utf-8") as fh:
+            head = [fh.readline() for _ in range(8)]
+    except OSError:
+        return None
+    for line in head:
+        if "SIGNED" in line:
+            return "SIGNED"
+        if "PROPOSED" in line:
+            return "SPEC SILENT" if "SPEC SILENT" in line else "PROPOSED"
+    return None
+
+
+def _cr_brief(path: str) -> tuple:
+    """(title, what-changes) from the CR text: the H1 minus its id, and
+    the first paragraph under a heading naming 'What changes' — else the
+    first paragraph after the status block. Bounded; never invented."""
+    try:
+        text = open(path, encoding="utf-8").read()
+    except OSError:
+        return ("", "")
+    lines = text.splitlines()
+    title = ""
+    for ln in lines:
+        if ln.startswith("# "):
+            title = re.sub(r"^#\s*C[AR]-\d+\s*[·:-]?\s*", "", ln).strip()
+            break
+    what = ""
+    m = re.search(r"^##[^\n]*What changes[^\n]*\n+(.+?)(?:\n\s*\n|\Z)",
+                  text, flags=re.S | re.M)
+    if m:
+        what = m.group(1)
+    else:
+        paras = [p for p in re.split(r"\n\s*\n", text)
+                 if p.strip() and not p.lstrip().startswith(("#", "**Status"))]
+        what = paras[0] if paras else ""
+    what = re.sub(r"\s+", " ", what).strip()
+    return (title[:120], what[:280])
+
+
+def _cr_signatures() -> dict:
+    """Signatures FILED AT THE UI: rows of the bridge's inputs ledger whose
+    payload reads 'Ratified CR-0NN ...'. The ledger is the store B4 asked
+    for — append-only, bridge-owned, already carried in L.inputs. A filed
+    signature is evidence of the act, never the ratification itself: the
+    CR's status line and the dated ledger addendum remain the record."""
+    rows = _tail_jsonl(os.path.join(CHARTER_ROOT, "state", "inputs.jsonl"),
+                       n=400) or []
+    out = {}
+    for r in rows:
+        m = re.match(r"\s*Ratified\s+(C[AR]-\d+)", str(r.get("payload", "")))
+        if m:
+            out[m.group(1)] = (str(r.get("id")), str(r.get("ts") or ""))
+    return out
+
+
 def _cr_counts() -> tuple:
     """(proposed drafts, spec-silent questions) from the charter's changes
     dir — the ONE derivation every builder that mentions CR counts uses
@@ -490,12 +553,11 @@ def _cr_counts() -> tuple:
         for name in sorted(os.listdir(changes)):
             if not name.endswith(".md"):
                 continue
-            head = open(os.path.join(changes, name),
-                        encoding="utf-8").readline()
-            if "PROPOSED" not in head:
-                continue
-            (questions if "SPEC SILENT" in head else proposed).append(
-                name[:-3])
+            st = _cr_status(os.path.join(changes, name))
+            if st == "PROPOSED":
+                proposed.append(name[:-3])
+            elif st == "SPEC SILENT":
+                questions.append(name[:-3])
     except OSError:
         pass
     return proposed, questions
@@ -1591,6 +1653,25 @@ def _inbox(root: str) -> Optional[list]:
                     "s3": "memlab (diagnosis only) installs on first "
                           "firing — this is that firing."})
     proposed, questions = _cr_counts()
+    # B4 (2026-09-18): a PROPOSED CR is an approval item with a REAL diff
+    # (TODAY / IF SIGNED) — charter B-043 filed cards with blank diffs and
+    # B-044 a merge that merged nothing. The signature filed at the UI is
+    # read back from the bridge's ledger so it survives a reload.
+    sigs = _cr_signatures()
+    for cr in proposed:
+        title, what = _cr_brief(os.path.join(CHARTER_ROOT, "contract",
+                                             "changes", cr + ".md"))
+        sig = sigs.get(cr)
+        out.append({"t": f"{cr} · {title or 'untitled draft'}",
+                    "st": "unread",
+                    "s1": ("Awaiting your signature"
+                           + (f" — signature filed at the UI as {sig[0]}"
+                              f" on {sig[1][:10]}; the CR status line and "
+                              "the ledger addendum remain the record"
+                              if sig else "")),
+                    "s2": "TODAY: the contract as it stands — this CR is "
+                          "PROPOSED and unsigned; nothing it names is wired",
+                    "s3": "IF SIGNED: " + (what or "see the CR text")})
     for q in questions:
         out.append({"t": f"{q}: a SPEC SILENT question awaits the design "
                          "side", "st": "unread",
@@ -2095,7 +2176,8 @@ def _vault_title(rel: str) -> str:
     return base.replace("-", " ").strip().capitalize()
 
 
-def _vault(vault_root: Optional[str] = None) -> Optional[dict]:
+def _vault(vault_root: Optional[str] = None,
+           repo_root: Optional[str] = None) -> Optional[dict]:
     """Ruling B1 (charter research/R-RULINGS.md, 2026-09-18): the
     constitution page renders the VAULT, not a hand-typed 17-clause copy.
     The graph is produced by the mandated parser (tools/sectiongraph.py,
@@ -2142,12 +2224,97 @@ def _vault(vault_root: Optional[str] = None) -> Optional[dict]:
     notes = [{"file": rp.replace("\\", "/"),
               "cites": sorted({s for s, _, _, _ in rs if s in canon})}
              for rp, rs in sorted(g.refs.items()) if rp not in canon_files]
+    walk = _vault_walk(repo_root or REPO, sorted(canon))
+    for s in sections:
+        s.update(walk["per_section"].get(s["n"], {}))
     return {"sections": sections, "edges": edges, "notes": notes,
             "hottest": [[s, c] for s, c in g.hottest(15)],
             "orphans": g.orphans(),
-            "generated_from": "tools/sectiongraph.py",
+            "generated_from": ("tools/sectiongraph.py + a §-citation walk "
+                               f"over {walk['code_files']} code files "
+                               f"({', '.join(walk['code_roots'])}) and "
+                               f"{walk['test_files']} test files; register "
+                               f"{walk['register_status']}; prose citations "
+                               "(\"section 46\") are NOT counted"),
             "vault_root": vault_root.replace("\\", "/"),
             "ref_edges_total": sum(len(v) for v in g.refs.values())}
+
+
+#: B3 (charter build order, 2026-09-18): the drift walk against the VAULT.
+#: The page's drift section reported "6/6 chains complete" over six invented
+#: clause ids (charter B-015/B-032). What Hussain asked it to answer: how
+#: much drift, which section has no code behind it, which code is pinned by
+#: no test. Measured per canonical section from the estate's own citation
+#: convention (`§N` in code and tests — 282 `§46` citations exist)
+#: plus the RATIFIED governance register's package -> section claims
+#: (config/governance_register.yaml, addendum 245). Never a hand list.
+WALK_CODE_ROOTS = ("adaptive_apex", "scripts", "tools")
+WALK_TEST_ROOTS = ("tests",)
+
+
+def _vault_walk(repo_root: str, sections) -> dict:
+    """Per section: code files citing `§N`, test files citing it, packages
+    the register maps to it, and a STATE in words. Limits stated in the
+    emit: prose citations are not counted (a section cited only as
+    'section 46' reads as uncited — the honest failure, not a guess)."""
+    def _files(roots):
+        out = []
+        for r in roots:
+            base = os.path.join(repo_root, r)
+            for dp, dn, fn in os.walk(base):
+                dn[:] = [d for d in dn if d not in ("__pycache__", ".git")]
+                out.extend(os.path.join(dp, f) for f in fn if f.endswith(".py"))
+        return out
+    code, tests = _files(WALK_CODE_ROOTS), _files(WALK_TEST_ROOTS)
+    pats = {n: re.compile("§\\s?%d(?!\\d)" % n) for n in sections}
+    hits = {n: {"code": [], "tests": []} for n in sections}
+    for kind, files in (("code", code), ("tests", tests)):
+        for f in files:
+            try:
+                text = open(f, encoding="utf-8", errors="replace").read()
+            except OSError:
+                continue
+            if "§" not in text:
+                continue
+            rel = os.path.relpath(f, repo_root).replace("\\", "/")
+            for n, pat in pats.items():
+                if pat.search(text):
+                    hits[n][kind].append(rel)
+    # register claims: package -> ["S46 domain H", ...] -> section numbers
+    reg_pkgs = {n: [] for n in sections}
+    reg_status = "ABSENT"
+    try:
+        import yaml
+        raw = yaml.safe_load(open(os.path.join(
+            repo_root, "config", "governance_register.yaml"),
+            encoding="utf-8"))
+        reg_status = str((raw.get("meta") or {}).get("status", "UNSTATED"))[:40]
+        for pkg, entry in (raw.get("packages") or {}).items():
+            if str(entry.get("status", "")) not in ("governed", "partial"):
+                continue
+            for s in (entry.get("sections") or []):
+                m = re.match(r"S(\d+)", str(s))
+                if m and int(m.group(1)) in reg_pkgs:
+                    reg_pkgs[int(m.group(1))].append(pkg)
+    except Exception:                                    # noqa: BLE001
+        reg_status = "unreadable"
+    per = {}
+    for n in sections:
+        c, t, r = hits[n]["code"], hits[n]["tests"], sorted(set(reg_pkgs[n]))
+        if c and t:
+            state = "implemented and pinned"
+        elif c:
+            state = "implemented, pinned by no test"
+        elif r:
+            state = "governed by register only — no code cites it"
+        else:
+            state = "no repo artefact cites it"
+        per[n] = {"code_refs": {"files": len(c), "sample": sorted(c)[:3]},
+                  "test_refs": {"files": len(t), "sample": sorted(t)[:3]},
+                  "register_pkgs": r, "state": state}
+    return {"per_section": per, "code_files": len(code),
+            "test_files": len(tests), "code_roots": list(WALK_CODE_ROOTS),
+            "register_status": reg_status}
 
 
 # ---------------------------------------------------------------------- emit

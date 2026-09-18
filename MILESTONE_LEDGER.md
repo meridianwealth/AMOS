@@ -34356,3 +34356,45 @@ resume read the ledger before that commit landed. The number is struck
 in the heading and the entry is **316**; commit 8dca8b8's message still
 says 315 and cannot be changed. Nothing else in the entry is affected.
 The CLAUDE.md pointer of the same day carries the same strike.
+
+## Addendum 316 — TIER B CLOSED: clauses keyed to the vault, drift walks the vault per section, approvals write to the bridge's ledger — and the approval queue was found blind by construction (2026-09-18)
+
+Follows addenda 313–315. Charter commits 8351303, 2434bd6; this repo:
+l_emitter.py (`_vault_walk`, `_cr_status`/`_cr_brief`/`_cr_signatures`, the
+inbox's PROPOSED-CR rows) and two new test files.
+
+CLAUSE KEYING (CR-029 signed, "kept, keyed"): 17 curated clauses now carry
+sec / rec / key_basis, the basis verbatim from the vault line found. 13
+summarise a section, 3 rest on a charter record only (CA-002, the screen-on-
+touch obligation, law 7 — no ARCH-06 section states them), C-5.2 rests on
+nothing found and is RETIRED per the CR's text (kept, marked). PR7 pins it.
+
+B3 (R3: the gap named) — the drift section reported "6/6 chains" over six
+invented ids. Built: `_vault_walk` — per canonical section, code files citing
+§N (528 scanned), test files citing it (318), the RATIFIED register's package
+claims, a state in words; rides on `vault.sections[]` (items unconstrained by
+the schema) — no new key. Live: 29 implemented+pinned · 6 unpinned (§11, §12,
+§20, §22, §24, §50) · 9 register-only · 7 uncited (§26, §38, §42, §45, §47,
+§48, §49). Limit in the emit: prose citations are not counted. PR8 pins it.
+What the mechanism does that no check requires: a section cited tomorrow
+moves state with no edit anywhere.
+
+B4 — the store an approval writes to is the bridge's append-only inputs
+ledger, projected: a PROPOSED CR is an inbox row with a TODAY / IF SIGNED
+diff from the CR's own text; approving files `Ratified CR-…`; the signature is
+read back from the ledger; nothing claims a merge; nothing writes the vault.
+DEFECT FOUND: `_cr_counts` read line 1 for PROPOSED while every real CR
+carries its status on line 3 — the owner's task list and the approval queue
+never saw a real draft. Fixed (`_cr_status` reads the head; SIGNED wins over
+a "was PROPOSED" note). PR9 pins the flow; `--plant-merge` RED.
+
+SUITE: 4,478 → 4,532 passed / 7 skipped (+54 across the block; one
+metamorphic failure mid-block passed in isolation — the live-store flake,
+addendum 312 correction; the final run is clean).
+
+LOOSE ENDS, WITH OWNERS: B5 (7 uncited sections → one work order each, the
+nightly's class), B6 (6 unpinned → a test or a stated reason), D1 strings
+(content), A3b/A12, Tier C (C1 executor first — E1's BLOCKED intent waits on
+it), C8 needs Hussain's spec. §46.3 review of E1: RATIFIED (addendum 314).
+
+STATUS: Tier B DONE. Next: Tier C, starting with the executor's research.
