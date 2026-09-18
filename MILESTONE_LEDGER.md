@@ -34136,7 +34136,7 @@ A3b/A12 (emitter, bridge); Tier C; the checker's three writer-less states
 STATUS: rulings closed and applied. Next: clause keying, then B3/B4.
 
 
-## Addendum 315 — BUILD ORDER LINE 8 DONE: a PREDICTION PER CELL (item 5) — the creation loop registers what it expects of every cell BEFORE the cell runs and resolves it after; the campaign is admissible on our route by construction, their route is DECLARED unmeasurable; the MC gate is GREEN, and its first run was RED on its own mis-stated null (2026-09-18)
+## Addendum ~~315~~ 316 — BUILD ORDER LINE 8 DONE: a PREDICTION PER CELL (item 5) — the creation loop registers what it expects of every cell BEFORE the cell runs and resolves it after; the campaign is admissible on our route by construction, their route is DECLARED unmeasurable; the MC gate is GREEN, and its first run was RED on its own mis-stated null (2026-09-18)
 
 Hussain's instruction, verbatim (this session's resume, same words as
 addendum 309's): "make sure we do proper graded research before
@@ -34347,3 +34347,12 @@ LOOSE ENDS, WITH OWNERS
 
 STATUS: line 8 DONE. Next: line 9 (item 3 — real shadow proposals;
 first proposal needs R-B) or line 10 (item 14 S3-S5 + 1b, no ruling).
+
+*Dated correction, 2026-09-18, same session (append; the entry above):*
+the entry above was appended as "Addendum 315" at commit 8dca8b8; the
+concurrent charter-UI session had appended ITS "Addendum 315" (the signed
+CRs applied, commit 23e4789) thirty minutes earlier and this session's
+resume read the ledger before that commit landed. The number is struck
+in the heading and the entry is **316**; commit 8dca8b8's message still
+says 315 and cannot be changed. Nothing else in the entry is affected.
+The CLAUDE.md pointer of the same day carries the same strike.

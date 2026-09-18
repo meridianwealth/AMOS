@@ -434,7 +434,7 @@ by their absence — the checker was measuring and hiding it.
 | **Why did a RED/AMBER receipt become (or not become) a work order?** | `adaptive_apex/health/receipt_findings.py` — RED files at once, AMBER on persistence, ids keyed on the defect; the report's `MECHANICAL FINDINGS:` line prints what was withheld and why |
 
 *Dated addition, 2026-09-18 (append, not a table edit; build order line 8,
-item 5; ledger addendum 315):* one pointer, per this file's rules.
+item 5; ledger addendum ~~315~~ 316 — corrected 2026-09-18, a numbering collision with the concurrent charter session, struck on the ledger entry itself):* one pointer, per this file's rules.
 
 | Question | Where the answer lives |
 |---|---|
