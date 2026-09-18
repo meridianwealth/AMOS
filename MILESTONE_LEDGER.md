@@ -33104,3 +33104,115 @@ exchange listings — a data-route admission act, not a screen act.
 
 STATUS: line 4, leg 1 DONE. Next: item 8 legs 2-3, then line 5 (item 14
 S1-S2).
+
+
+## Addendum 307 — ITEM 8 LEGS 2 AND 3 DONE: the exclusion list is applied from the vendor's GICS codes and the three ratios are COMPUTED in-house with headroom — measured over the 60 PASS names, gating nothing, and the methodology is deliberately NOT ruled (2026-09-18)
+
+Same method. GOVERNANCE FIRST, and this one mattered: DR02 (`03-decisions/
+DR02-interim-sharia-screening-framework.md`, status PROVISIONAL) item 5 —
+"ratify the screening basis: which standard, which ratios, which
+thresholds" — is OPEN and carried to the Sharia authority on appointment
+(ledger 754-757). Hussain's session delegation ("solve any rulings you may
+need to solve on your own with proper research") does not reach a ruling
+DR02 reserves for an external authority, and G1-CERT gates any compliance
+claim. So: NO methodology is ruled here. The calculator is PARAMETRISED by
+named methodology, each with its thresholds and source labelled (S&P
+Shariah 33/33/49 on 36-month average mcap; DJIM 33/33/33 on 24-month;
+AAOIFI SS 21 30/30 on current mcap; all cited from knowledge, not
+fetched), the DEFAULT is S&P because S&P's board is the one the estate
+already defers to through SPUS/SPWO (addendum 306), every report carries
+`provisional=True` with the DR02 citation, and the result GATES NOTHING —
+the certified-index verdict remains the screen. A discrepancy in the
+estate's own record is stated, not silently fixed: ledger 23882 and
+`equity_screen.py` call "debt/mcap < 33%" an AAOIFI screen; AAOIFI-21 uses
+30%; 33% is S&P/DJIM's.
+
+RESEARCH. EODHD `/fundamentals` probed on VOD.LSE (306) and AMD.US (this
+entry; the full AMD snapshot is the session's fixture, trimmed to 12 KB
+under `tests/fixtures/`): `General.GicSector/GicIndustry/GicSubIndustry`,
+`Highlights.MarketCapitalization`, `SharesStats.SharesOutstanding`,
+`outstandingShares.quarterly`, `Financials.Balance_Sheet.quarterly` with
+`shortLongTermDebtTotal`, `shortTermDebt`, `longTermDebt`, `cash`,
+`cashAndShortTermInvestments`, `shortTermInvestments`, `netReceivables`,
+`totalAssets`, and `currency_symbol`. All 60 PASS names have cached daily
+adjusted closes, so a 36-month average market cap is computable for
+every one: mean of month-end ADJUSTED closes x CURRENT shares outstanding
+— adjusted closes are split-comparable to today's count; buybacks/
+issuance and the dividend adjustment bias it; the exact form (unadjusted
+close x shares-at-date) is filed as a follow-up and the approximation is
+stated on every report.
+
+THE BUILD, modular:
+  * `adaptive_apex/compliance/ratio_screen.py` (new, pure). `gic_
+    exclusion` — leg 2: the screen's own exclusion categories applied
+    from GICS industry/sub-industry names (GICS's own vocabulary); absent
+    code -> UNMEASURED, fail-closed (unknown is not clean). `ratio_report`
+    — leg 3: each ratio with numerator, denominator, threshold, within,
+    and HEADROOM in percentage points, so a name at 31% under a 33% line
+    is visible as such — the thing a board's pass/fail never shows; an
+    absent input makes that line UNMEASURED, never a pass (no silent
+    zero); the 5% impure-income test is declared not_applicable (not a
+    statement line in any feed; remains the board's). `averaged_market_
+    cap` states its basis on every call, including the INTERIM stand-in
+    when closes are absent.
+  * `scripts/fetch_fundamentals.py` (new, EDGE) — one metered call per
+    symbol into `data/cache/fundamentals/<SYM>.json` wrapped with
+    fetched_on; append-only fetch log; `--measure` writes
+    `data/compliance/ratio_screen_report.json` — a MEASUREMENT, not a
+    verdict. `data/cache` and the report are local records.
+  * `tests/test_ratio_screen.py` — 7 tests on the REAL AMD.US snapshot.
+
+THE FIRST LIVE MEASUREMENT FOUND A DEFECT BEFORE IT FOUND A FINDING, kept
+as a dated note in the module: TM.US printed -19,425 pp headroom, SONY.US
+-1,739, NTDOY.US -2,930, TSM.US -255, WIT.US -1,517. ADR snapshots carry
+the balance sheet in the HOME currency (`currency_symbol` JPY, DKK, EUR,
+TWD, INR) against a USD market cap; a ratio across two currencies is a
+multiply nobody ruled. Guard: mismatch -> every mcap-denominated line
+UNMEASURED with the mismatch named; an FX-at-date conversion is a follow-
+up with its own basis, never a silent factor. Pinned by a planted JPY/USD
+test. Seventh harness/library defect of the session found by its own
+first run.
+
+THE MEASUREMENT, 60 PASS names, S&P set, provisional, from cached
+snapshots (60 calls, once):
+    WITHIN 43 | OVER 5 | UNMEASURED 12 (11 currency mismatch; 1 ISRG.US
+    with debt reported `null` — null is not zero) | GIC-excluded 0
+    thinnest headroom: ORCL.US 0.9 pp under the 33% debt line
+    OVER, debt / 36m-avg mcap: AMGN 35.0% | DE 50.9% | HON 51.5% |
+    TTE 45.0% | SHEL 36.7%
+All five are PASS on the memory-asserted table (DJIM or S&P claims). What
+this IS: five names the estate's own computation places over the S&P
+debt line under a provisional methodology and a stated approximation.
+What it IS NOT: a verdict, a compliance claim, or a contradiction of the
+certifying board — boards apply their own treatments (e.g. captive-
+finance debt at DE/HON) and their own averaging. It is the headroom the
+board never shows, on the record, for the Sharia authority to rule on
+with DR02 item 5. Nothing changed for any instrument.
+
+A FLAKE, DIAGNOSED AND FILED, NOT PAPERED OVER. The first full run on the
+guarded module reported 1 failed: `tests/test_l_metamorphic.py::test_
+same_inputs_build_byte_identical_l_except_seq`, the L emitter's
+determinism pin. It passes 3 of 3 in isolation. Mechanism, from mtimes
+rather than guesswork: all three daemons restarted at 14:30 (item 6's
+derived watch saw this session's source changes — as designed), and
+during that suite the CREATION loop appended to `bg_failures.jsonl` and
+`kc4_pool.jsonl` at 15:07 and `bg_progress.jsonl` at 15:08 — stores the L
+emitter reads — between the test's two builds. The test assumes static
+inputs and reads live stores; the loops have always run during suites, so
+the exposure is pre-existing and item 6 only makes a fresh cycle more
+likely. The test is a CHECK: it is not edited in a build (R3). FILED:
+the metamorphic test should snapshot its inputs (or the emitter should
+take them as arguments), owner the next checker act (item 14 S3-S5).
+
+SUITE: 4,404 passed before; first guarded run 1 failed / 4,410 passed (the flake above); re-run 4,411 passed, 7 skipped (+7, the new test file); 0 regressions.
+
+LOOSE ENDS: (1) FX-at-date conversion for the 11 ADRs; (2) exact
+averaged mcap (unadjusted closes x shares-at-date); (3) the 5% impure-
+income test — no feed carries it; (4) step 4's verdict vocabulary — after
+306's boards or (1); (5) `equity_screen.RATIO_GAP` still says "NOT
+computed in-house: 403" — true of the SCREEN (the ratio result gates
+nothing), stale as a statement of capability; left for the step-4 act
+that re-words the verdict basis, so the check text is not edited in a
+build (R3).
+
+STATUS: item 8 legs 1-3 DONE (line 4). Next line: item 14 S1-S2.
