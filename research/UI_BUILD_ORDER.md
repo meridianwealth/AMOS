@@ -423,3 +423,9 @@ found. D-2 unchanged; one OneClick note recorded: `PROMOTED`, `DEMOTED`,
 Tier C stands as listed (C1 executor, C2 check runner, C3 learners, C4 alive
 cadence, C5 crew probes, C6 crew narrative, C7 earned cap, C8 gate-calibration
 surface (needs Hussain's spec), C9, C10, C11).
+
+*Dated append, 2026-09-19 (OneClick addendum 317):* rulings given — **E2**
+genuine invariant, made to say so; **E3** route to the owning page; **E4**
+the register enumerates the emit's absences; **C7** earned = the T2 gate's
+viable ceiling (today £0 everywhere, said so); **C8** read-only replay per
+door, no threshold changeable from the page. Each is now a build.
