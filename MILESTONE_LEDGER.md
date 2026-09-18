@@ -32002,3 +32002,81 @@ SUITE: 4,369 before, 4,375 passed and 7 skipped after (+6 net).
 
 STATUS: built, verified against the live records, committed. No ruling
 outstanding on this item.
+
+
+## Addendum 299 — DIAGNOSTIC: addendum 298 removed the LAST READER of the grey columns, so the paper stage now writes forward evidence nothing consumes — and a claim I made in the same session was wrong (2026-09-18)
+
+WHY THIS EXISTS. Hussain, after addendum 298 landed: "there is something
+wrong here with this approach. can you do a diagnostic run to understand
+whats going on here." He was right, and the diagnostic is below. Nothing
+was changed as a result; this entry is the assessment.
+
+FIRST, A CORRECTION TO SOMETHING I SAID ONE ANSWER EARLIER. Asked whether
+the workbook could be deleted, I answered that it could not be, in part
+because "the strategy library still sources the original 244 strategies
+from it." THAT IS FALSE. `research/strategy_library.py` reads
+`ARCHIVE_Strategy_Scorecard_v1.7_LLM_panel.xlsx` (its `WORKBOOK` constant,
+line 74), and has since the library was archived on 2026-08-27. I read the
+docstring line that names the OLD location and did not read the line that
+names the current one — the exact failure CLAUDE.md's standing rule names,
+"before treating a document claim as fact about the code, check the code."
+The workbook's sheets are README, Strategy scorecard, Judge record, Forward
+record, Trial registry and Glossary; there is no 244-row sheet in it at all.
+
+THE FINDING. `testing/grey_writer.py` is the tester's only hand on the
+scorecard and it writes exactly four columns — F26 Status, F26 Status
+reason, F25 Running score, Counterparty act — every paper cycle. MEASURED,
+who now READS any of them:
+
+    F26 Status         — regenerate_scorecard.py, only to overwrite it
+    F26 Status reason  — nothing
+    F25 Running score  — nothing
+    Counterparty act   — nothing
+
+Addendum 298 moved intake off F26 Status, and intake was the last reader
+that made a decision on any grey value. The two health monitors that touch
+the workbook (`monitors.py` c32 and `_scorecard_g`) assert only that the
+file OPENS and that its first header row contains one of "status",
+"strategy" or "score" — neither reads a value, so neither would notice a
+wrong one. The UI never opens the workbook: `reporting/l_emitter.py`
+contains zero occurrences of "xlsx" and sources the strategy page from the
+ledgers.
+
+AND THE COPY HAS ALREADY DRIFTED. F25 is the telemetry ledger's
+`running_score` rounded to four decimals — measured this session:
+
+    strategy      workbook F25   telemetry running_score
+    S-BG-0238     0.383          0.38301461578608775
+    S-BG-0239     0.5537         0.5536983872565443
+    S-BG-7669     -0.579         -0.5790383901646691
+    S-BG-8878     0.8438         0.8437741792846655
+    S-BG-7685     (blank)        0.0
+
+The last row is not rounding: the workbook holds nothing where the ledger
+holds a value. So this is R-002's shape in full — the same quantity kept in
+two places, the second lossy, no decision depending on it, and already
+disagreeing.
+
+WHAT THIS IS NOT. It is not an argument that addendum 298 was wrong. The
+authority move stands on its own evidence and admissibility was measured
+unchanged. What 298 did was make an existing condition VISIBLE by removing
+the one reader that had been obscuring it: grey was already a derived copy
+before today, and intake reading one of its four columns was the only thing
+that made the sheet look load-bearing.
+
+WHAT IS NOT MINE TO DECIDE, and is therefore left alone. Whether the paper
+stage should keep writing grey at all is governed by the single-writer rule
+(R-CL-17/20, T-R10) and by the grey writer's own ratified column contract.
+Retiring a writer is a governance act, not a tidy-up, and R3 forbids
+changing a ruled mechanism in the same act as the finding that questions
+it. The options, stated so the ruling can be asked for cleanly:
+  (a) LEAVE IT — the book stays a human-readable report and the cost is one
+      rounded write per cycle;
+  (b) RETIRE THE GREY WRITER — the ledgers already hold every value; the
+      book then carries only what the regenerator renders;
+  (c) GIVE GREY A READER — make the reconciliation built in 298 run on a
+      schedule so a drift like S-BG-7685's is reported rather than sitting.
+NOT RECOMMENDED HERE beyond naming them; no evidence has been gathered on
+which is right, and gathering it is the next step if Hussain wants one.
+
+STATUS: diagnostic only. No code changed. The build order stands at 1-12.
