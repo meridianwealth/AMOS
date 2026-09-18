@@ -32581,3 +32581,35 @@ additions under `scripts/` and add no tests.
 STATUS: researched, spec-checked, break-tested, refuted, narrowed,
 proposed. Nothing built. Parts 1, 1b and 4 need no ruling; part 2 needs
 item 13 part A first; part 3 needs item 9's sequencing decision.
+
+*Dated correction, 2026-09-18, same day (append under addendum 302; ruled
+in session by Hussain):* the proposal above is WITHDRAWN AS SCOPED. It
+gated the BUILD and WIRE of six edges on whether their evidence exists
+yet, which confuses two questions. Hussain's formulation, carried
+verbatim as the design: "making sure everything is built. then we should
+check if all parts are wired in properly. then you should check if each
+loop is filling up their designated ledgers. then you should be checking
+whether each loop improvises each time it runs, so does it intake the
+information in its own ledger everytime it runs. then you should check if
+it also learns from the other loops in the universe. so we shouldn't be
+limiting our build and wired because noone uses it now."
+
+FIVE STAGES, and the rule that separates them: stages 1 (BUILT) and 2
+(WIRED) are UNCONDITIONAL — an absent module or a constant at a call site
+is a defect regardless of supply. Stages 3 (FILLING), 4 (SELF-LEARNING:
+reads its OWN ledger every run and changes what it does) and 5
+(CROSS-LEARNING: reads the OTHER loops' ledgers) each ask FIRST "could
+anything have come in?" — an empty ledger with no eligible supply is a
+correct state and files nothing; an empty ledger with eligible supply is
+a work order. Measured today: stage 1, 22 of 25; stage 2, 3 of 25; stage
+3, creation and fabric fill, the tester partly (its designated F28 intake
+holds one placeholder row); stage 4, 1 of 3 loops (creation via
+effective_trials); stage 5, 2 of 6 directed edges, nobody reads the
+tester.
+
+REVISED PROPOSAL: build the 3 absent, wire all 22 — no evidence gating —
+then the nightly checker grades stages 3-5 with the eligibility question
+first at each. Parts 1b (SKIPPED files) and 4 (tier field) stand as
+written. The `mc_learning_wire_audit.py` grades map onto stages 1-2 and
+its feedability probe onto the stage-3 eligibility question; it is the
+seed of the checker, not the checker.
