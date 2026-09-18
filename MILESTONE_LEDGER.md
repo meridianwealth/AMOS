@@ -32425,3 +32425,159 @@ closes WORK ORDERS, a different store. Separate gap, separate route.
 
 The build order now runs 1-13. Pending Hussain's cue to start; A and B
 need no ruling whenever it comes.
+
+
+## Addendum 302 — THE LEARNING LOOP AUDITED AGAINST ITS OWN SPECS: 25 ruled edges, ONE with evidence it ran — and "wire the other 24" is REFUTED by its own inputs (2026-09-18)
+
+THE INSTRUCTION (Hussain, in session): "do extensive research on the build
+and wire of the learning loop and then we need to check it against the
+design specifications. once done you need to then create a solution and
+then break test it to see if it holds and once the whole exercise is done,
+then only give me a proposal on building it." Done in that order. The
+proposal is at the end and is a THIRD the size of the one I would have
+written without the break-test.
+
+THE INSTRUCTION BEHIND IT, recorded because it is the design and I had
+been answering a narrower question: "each loop should have an internal
+learning loop along with cross-loop learning... they should be
+collaborative and should work collectively to compound the results."
+
+WHAT THE RESEARCH FOUND FIRST: THIS IS NOT A NEW DESIGN. It is the ruled
+one. `amos_creation_loop_v21.yaml`'s `edges:` block carries TEN rows
+tagged `feedback` — I reported seven in chat earlier from a short read,
+corrected here. `amos_edge_prospecting_v4/v5` rule two named learning
+loops with ruling ids (P-R39 bucket vindication, P-R40 passing
+vindication) plus P-R37's coverage quota and R-CL-26's decayed-member
+flag. `amos_testing_loop_v3/v4` rule the attribution routes, T-R19's
+singles twin and T-R20's vindication events. All six loop specs are IN
+FORCE (no SUPERSEDED marker). 25 ruled learning edges in total.
+
+THE AUDIT: `scripts/mc_learning_wire_audit.py`, committed. It grades every
+ruled edge ABSENT / PRESENT / STUBBED / WIRED / MEASURED by AST — import
+closure from the three standing loops and the four runners they
+subprocess, never by grep.
+
+**WHY `spec_scope` DID NOT ALREADY FIND THIS, and this is the root cause
+of the whole pattern.** H35a's `health/spec_scope.py` grades a spec's `.py`
+PATH REFERENCES: a module that exists anywhere on disk is PRESENT. It
+structurally cannot see an edge whose module exists, is imported by a
+standing loop, and is handed a constant at the call site. Every session
+was graded on whether the station existed. **STUBBED is a grade that did
+not exist anywhere in this estate before today.**
+
+THE RESULT, and it is the finding:
+
+    ABSENT 3 | PRESENT 18 | STUBBED 2 | WIRED 1 | MEASURED 1
+    25 ruled learning edges. ONE has evidence it ran.
+
+  * ABSENT (never built): R-CL-29 net-exposure decomposition; the
+    scorecard -> family_conventions edge; T-R19's singles twin.
+  * PRESENT (built, NO standing loop reaches the symbol) — 18, including
+    **every fabric learning edge**: `prospecting/return_router.py` exists
+    in full, with `bucket_vindication` and `passing_vindication_step`, and
+    **nothing calls it**; `family_coverage.coverage_matrix` and
+    `quota_queue` likewise.
+  * STUBBED — `loop_background.py:541` and `:546`, EVERY CELL:
+    `g4_correlation_to_book(held_book=())` and
+    `G5Annotation(historical_fade_rate=None)`. `calibration_run.py:306`
+    and `:311` do the same. The judge's two feedback inputs are literal
+    constants at the call site.
+  * MEASURED — one: T-R20's telemetry write, which is the store already
+    known to be 46% silent zeros (addendum 301).
+
+THE HARNESS FOUND FOUR DEFECTS IN ITSELF, ALL KEPT AS DATED NOTES IN THE
+FILE. This is now the fourth harness in four sessions to do so, and the
+count is the point: (1) the MIRROR — self-exclusion, asserted to have
+fired exactly once; (2) the SILENT PASS — `main` refuses to summarise if
+any edge produced no grade; (3) MODULE-REACHABLE READ AS WIRED —
+`opening_split` graded WIRED because `tier_budget.py:123` calls it, ITS
+OWN MODULE; the defining module is now excluded from the call scan; (4)
+ANY-FILL READ AS MATURED — the input probe first graded FEEDABLE on `if
+fills`, so 5 filled trades read as feedable for edges whose own reason
+text said "needs MATURED forward outcomes". **The verdict contradicted
+its own reason, which is the tell.** The floor is now the estate's own
+ruled n >= 30 (T-R3, poolable per family x venue under T-R12).
+
+THE BREAK-TEST, and it REFUTED the obvious proposal. "18 are PRESENT, so
+wire the 18" is wrong, and the audit's own input probe is what killed it.
+Wiring an edge before its evidence exists builds a second empty box. Of
+the 24 dead-or-unfed edges, only THREE can be fed from stores on disk:
+
+    C2  STUBBED  FEEDABLE  12 passed strategies on disk for the held book
+    C7  WIRED    FEEDABLE  1,109 period rows carry a non-zero score
+    P4  PRESENT  FEEDABLE  107,002 creation cells + buckets on disk
+
+Everything else is BLOCKED, and mostly for honest reasons the estate
+already knows: 5 filled trades against a floor of 30 (C6, P1, P3, T5 —
+and the prospecting spec DEFERS P1's scoring channel in its own words);
+ZERO multi-instrument passes, so the simplicity gate and bucket
+vindication have nothing to judge (C11, P2 — and R-CL-27 spawns singles
+first BY RULING, so this is the design working, not a gap); and C5's
+tier hit-rate is blocked by a missing FIELD, not missing data —
+**0 of 107,002 creation attempts carry a `tier`**.
+
+A DEPENDENCY THE AUDIT SURFACED AND I HAD NOT SEEN. `g4_correlation_to_
+book` weights the held book BY RUNNING SCORE and raises `JudgeMisuse` at
+`judge.py:169` when every weight is zero — *"a book nobody scores cannot
+anchor a correlation"*. Three of eight tested strategies are 171-for-171
+silent zeros. **So item 13 part A is a HARD PRECONDITION for C2**, not a
+neighbour of it: wire the held book first and the judge either raises or
+weights on a poisoned column. The two findings are one dependency chain.
+
+AND THE HONEST LIMIT ON C2, stated because it cuts against the build.
+`judge.py:236`: *"g3 and g4 record; their unruled thresholds cannot fail
+anything."* Wiring the held book changes NO verdict today. Its value is
+that the recorded number becomes real, which is the precondition for ever
+ruling a threshold on it — and that all 12 passes currently carry zero
+diversification evidence with nothing saying so. That is worth doing. It
+is not worth calling a behaviour change.
+
+THE PROPOSAL, in four parts, and deliberately small.
+
+  PART 1 — THE AUDIT BECOMES A STANDING CHECK. **This is the compounding
+  part and the only one that stops recurrence.** Wiring three edges today
+  without it just means a 26th unwired edge next month, invisible for the
+  same reason the first 25 were. `mc_learning_wire_audit.py` becomes a
+  nightly probe whose grades are receipts: FEEDABLE-but-not-WIRED is a
+  FINDING; BLOCKED-on-evidence is reported and files nothing. ~1 day.
+  It also needs the companion below.
+
+  PART 1b — `SKIPPED` MUST BE ABLE TO FILE. `health/receipt_findings.py`
+  contains no `SKIPPED` path at all: RED files at once, AMBER on
+  persistence, and skip files never. That is why DOUBLE_LOOP has read
+  "not graded" with no consequence — 26 receipts against ~1,400 for every
+  other lens, none since 2026-09-13. A lens that cannot grade itself for
+  N consecutive run days must file. ~half a day. NO RULING NEEDED: the
+  module's own docstring names this defect ("measured, appended, forgot")
+  and fixed it for two of the five outcomes.
+
+  PART 2 — FEED THE TWO EMPTY BOXES, after item 13 part A. `held_book`
+  from the 12 passes weighted by running score; `historical_fade_rate`
+  stays None and is DECLARED unmeasured rather than passed as a bare
+  constant. ~1 day. Precondition: item 13 part A, per the dependency above.
+
+  PART 3 — WIRE P4, THE ONE FABRIC EDGE THAT CAN RUN. `coverage_matrix` +
+  `quota_queue` into the creation loop's cell queue: at least one spawn
+  per untried family per phase. Both functions are written and tested.
+  ~1 day. **SEQUENCING CONFLICT, NAMED:** this changes what the creation
+  loop tries, which is exactly item 9's ground (the ruled allocator into
+  the cell queue). P-R37's quota is specified to sit INSIDE the tier
+  budget share. P4 must be built WITH item 9 or immediately after it —
+  never before, or two mechanisms will fight over the same queue.
+
+  PART 4 — ADD THE `tier` FIELD to creation attempt rows. One field,
+  unblocks C5 for every future attempt. The 107,002 existing rows stay
+  unlabelled; this is not retroactive. ~half a day.
+
+WHAT I AM NOT PROPOSING, having measured it: wiring P1, P2, P3, C6, C11 or
+T5. Their inputs do not exist, the specs defer two of them, and R-CL-27
+makes a third empty by design. They are correctly waiting. Part 1 is what
+guarantees they get wired the day their evidence arrives instead of never
+— which is the whole reason it is first.
+
+SUITE: 4,375 passed, 7 skipped, unchanged — both scripts are read-only
+additions under `scripts/` and add no tests.
+
+STATUS: researched, spec-checked, break-tested, refuted, narrowed,
+proposed. Nothing built. Parts 1, 1b and 4 need no ruling; part 2 needs
+item 13 part A first; part 3 needs item 9's sequencing decision.
