@@ -32330,3 +32330,98 @@ read-only script under `scripts/` and adds no tests.
 
 STATUS: proposed, break-tested, refuted twice and narrowed accordingly.
 A and B await a cue; C awaits A and B. Build order unchanged at 1-12.
+
+
+*Dated addition, 2026-09-18 (append, not a table edit; on Hussain's
+instruction "can you still just add it into the build order for now"):*
+ITEM 13 — CHECK THE GUESS.
+
+THE NUMBER 13 IS REUSED, DELIBERATELY AND WITH NOTICE. Addendum 297's
+~~ITEM 13 — MINT THE SCORECARD ROW AT THE MOMENT OF THE PASS~~ was
+STRUCK by addendum 298, which returned the order to 1-12 and vacated the
+number. **This is a different item wearing it.** A reader grepping "ITEM
+13" gets two hits; the struck one is marked struck at its own site and
+this line is the cross-reference between them. Numbering it 14 and
+leaving a permanent hole was the alternative and was rejected: this file
+strikes and annotates, it does not leave gaps to avoid annotating.
+
+THE GAP, NAMED (R3): the estate makes a numeric, falsifiable prediction
+at every creation judgement — `g3`, predicted retention (OOS/IS) — and
+has **never once compared it to what the strategy went on to do**. What
+Apex does in its absence: predictions accumulate in
+`data/loop_state/bg_passes.jsonl`, outcomes in
+`data/tester/telemetry.jsonl`, lessons in `data/forward/lessons.jsonl`,
+and no line is drawn between any of them. Full measurement, seven arms,
+in addendum 301; `scripts/mc_learning_loop_decision.py` is the harness.
+
+WHAT THIS IS NOT, checked against the existing order before it was
+written (the inventory rule applied to the plan, not just the code):
+item 5 registers a prediction PER CELL and resolves it AT JUDGEMENT —
+inside the creation loop, minutes, high volume. This resolves a
+prediction made at judgement against PAPER REALITY months later, across
+two loops. Same ledger (`runtime/prediction_ledger.py`), same §25
+scoring, different horizon and different question. **Items 3 and 5 lay
+the rails this rides on**; none of 1-12 closes any of the four cuts
+below. Item 2 resolves the T2 promotion gate's cost dial, which is a
+different consumer from the decay router's F28 profile and does not
+record a per-strategy profile at creation.
+
+THE BUILD, in three parts. A and B are PRECONDITIONS, not companions —
+building C first would score four predictions against a poisoned
+outcome column on an unrecorded scale, and the first thing the loop
+learned would be wrong.
+
+  A. PASS THE REFUSAL THROUGH. NO RULING NEEDED — a defect under the
+     standing rule the cost registry already enforces (no default, no
+     nearest match, no silent zero). `t1_paper.paper_running_score`
+     returns None below 20 equity points and at zero variance, a RULED
+     refusal in its own words ("a score on a handful of bars is noise
+     wearing a number"); `scripts/t1_paper_run.py:110` converts it to
+     0.0. Stop converting; `telemetry_store.write_period` takes
+     `Optional[float]`. Test: a never-traded strategy reads absent, not
+     zero. ~half a day. GETS US: 46.0% of period rows (942 of 2,046,
+     measured) stop asserting a measurement that was never taken, and 3
+     of 8 strategies stop being unresolvable.
+  B. PERSIST THE PREDICTION'S BASIS. NO RULING NEEDED — R1 verbatim,
+     applied to a record rather than a proposal. `loop_background.py`
+     writes `g3_in_sample` and `g3_out_of_sample` beside `g3`. Two dict
+     keys. GETS US: realised retention becomes computable on g3's own
+     scale for every future pass; and the 221.82 on the record becomes
+     DIAGNOSABLE, because an implausible ratio can only be told from a
+     real one by its denominator.
+  C. THE SEAM. One module registering each creation prediction in the
+     EXISTING `runtime/prediction_ledger.py` at pass time and resolving
+     it against the measured paper outcome at a stated horizon, scored
+     through `scenarios/prediction_scoring.py`. **Builds no new store.**
+     ~2-3 days after A and B.
+
+SIZE AND SEQUENCE: A and B are ~half a day and two keys and may run
+immediately — they need no ruling and block nothing. C sits behind item
+5, to share the rails rather than lay a second set.
+
+GETS US: the loop closes. Every future creation pass adds one scorable
+row with no further work, and the judge either calibrates or is shown
+not to. AT n=4 IT ESTABLISHES NOTHING about whether g3 is any good, and
+saying otherwise would be overclaiming — this is a START-THE-CLOCK
+build, and the clock does not start at all until A lands.
+
+CARRIED SEPARATELY, NOT PART OF THIS ITEM: `g3`'s own distribution is
+already known to be pathological without building anything — 75 values
+on disk, min -9.08, median 1.13, max **221.82**, with 53% predicting
+the edge GROWS out of sample against McLean & Pontiff (2016)'s ~0.74
+retention across 97 reconstructed predictors (R1 — BASIS: primary
+source cited; already cited by `research/edge_decay.py` for this exact
+quantity). `judge.g3_predicted_retention` guards `in_sample <= 0` but
+not in-sample NEAR zero, so the ratio is unbounded. Whether to bound it
+is a change to a ruled gate input and is therefore NOT bundled into a
+build — it is named here so it is not lost, and it is not proposed here.
+
+ALSO NOT IN THIS ITEM, recorded so it is not mistaken for covered: the
+lesson ledger holds 899 lessons, **899 unresolved (100%)**.
+`decay_monitor.py:173` files every lesson `"resolved": False` and no
+production path anywhere writes `True` — the only `Resolution.
+IMPLEMENTED`/`REJECTED` in the repo is in a scenario harness. Item 4
+closes WORK ORDERS, a different store. Separate gap, separate route.
+
+The build order now runs 1-13. Pending Hussain's cue to start; A and B
+need no ruling whenever it comes.
