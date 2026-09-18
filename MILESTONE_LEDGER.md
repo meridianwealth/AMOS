@@ -32999,3 +32999,108 @@ history; the loops are idempotent by their own docstrings and the ledgers
 show no mid-write damage, so this is accepted and stated, not hidden.
 
 STATUS: line 3 DONE. Next line: item 8 (the screen fed by records).
+
+
+## Addendum 306 — BUILD ORDER LINE 4, ITEM 8 LEG 1 DONE: the certified-index leg is fed by fetched holdings RECORDS — discovery widens from 26 to 466 equities, and the memory-asserted PASS list is measured against the funds that actually hold the names (2026-09-18)
+
+Same method. GOVERNANCE READ FIRST (standing rule, Sharia): the
+screened/compliant split (G1-CERT gates any "compliant" claim; nothing
+here claims compliance — every admitted name is SCREENED via a board's
+published holdings); addendum 229's delegated admissions (no per-
+instrument review; the screens still decide, fail-closed); item 8's own
+ruling ("keep doing what we are doing and get all in one upgrade"). No
+ruling self-resolved: leg 1 is exactly the item's step 1 as written.
+
+RESEARCH, and the two facts that reversed the record:
+  * `scripts/fetch_catalogues.py` says certified holdings pages "have no
+    stable machine endpoint on this subscription". MEASURED 2026-09-18:
+    SP Funds publishes a FULL daily holdings CSV per fund at
+    `sp-funds.com/wp-content/uploads/data/TidalFG_Holdings_<FUND>.csv` —
+    SPUS (S&P 500 Shariah) 219 securities, SPWO (S&P Developed ex-US
+    Shariah) 379, both dated that day, columns Date/Account/StockTicker/
+    CUSIP/SecurityName/Weightings. HTTP 200, no key. The three snapshots
+    on disk were hand-verified TOP-25 stubs (439-729 bytes).
+  * The EODHD ALL-IN-ONE fundamentals endpoint (purchased 2026-09-17) was
+    probed ONCE on VOD.LSE — key names only, nothing secret printed —
+    and carries EVERY input the ratio leg needs: `General.GicSector/
+    GicIndustry`, `Highlights.MarketCapitalization`, and in `Financials.
+    Balance_Sheet.quarterly` (latest 2026-03-31): `shortLongTermDebtTotal`,
+    `longTermDebtTotal`, `cash`, `cashAndShortTermInvestments`,
+    `shortTermInvestments`, `netReceivables`, `totalAssets`. Field map
+    saved to the session scratchpad; legs 2 and 3 are BUILDABLE and are
+    the next session's work, not this one's.
+  * Endpoints tried and refused, recorded as DECLARED GAPS in the fetcher
+    with their measured codes: iShares ISUS holdings CSV — HTTP 500 (with
+    and without Accept-Encoding); Wahed HLAL — HTTP 403, and
+    funds.wahed.com does not resolve. Those boards stay on their hand
+    stubs until an endpoint works; the absence is a measured fact on
+    disk, not an untried one.
+
+THE MEASUREMENT ITEM 8 EXISTS FOR, now on the record. The screen's TABLE
+carries 60 PASS rows, membership "asserted from the assistant's
+knowledge". Against the four fetched/stub boards, with the corrected
+categories (below):
+    confirmed by the board the note claims ....... 13
+    held by a fetched board, note cites an unfetched one (DJIM) .. 35
+    CONTRADICTED (claimed board fetched; no board holds it) ...... 1  COST.US
+    unverifiable (only an unfetched board is claimed) ............ 11
+Of the 11, SEVEN are ADRs (ASML.US, SIEGY.US, TTE.US, SHEL.US, TM.US,
+SONY.US, NTDOY.US) whose NATIVE listings SPWO does hold — a symbol-level
+join cannot see an ADR as its parent. KNOWN LIMIT, filed: the join should
+be on CUSIP/ISIN or issuer, next session. A first single-board count
+("24 of 60 not in SPUS") was stated in chat before the other boards were
+joined; it is superseded by the table above and both are recorded.
+
+THE BREAK-TEST FOUND A DEFECT IN THE MEASUREMENT ITSELF, kept as a dated
+note in the module: the first `membership_drift` counted a name CONFIRMED
+if ANY fetched board held it, so META.US — asserted "S&P 500 Shariah
+member", absent from SPUS, held by HLAL — read as confirmed. Held by a
+different board is not confirmation of the claim. Four categories now,
+pinned by a planted test. Sixth harness/library defect of the session
+found by its own first run.
+
+DISCOVERY BEFORE / AFTER (dry `discover()` against the live hand file):
+    equities_added 26 -> 466 | boards 3 -> 4 | unrouted-waiting 0 -> 105
+The 105 are non-ruled exchanges (Taiwan TT, Saudi AB, Shanghai SS, Abu
+Dhabi UH, Malaysia MK, ...) stored VISIBLY as published and named by the
+reader as waiting — never guessed into a `.US` symbol (addendum 236).
+Bloomberg codes for the ruled exchanges map onto the reader's own
+`EXCHANGE_ROUTES` (KS->KRX, SW->SWX, NA->AMS, JP->TYO, LN->LON, ...).
+
+THE BUILD, modular:
+  * `adaptive_apex/prospecting/certified_holdings.py` (new) — pure:
+    `parse_sp_funds_csv` (one dated snapshot; wrong fund, mixed dates or
+    a foreign layout REFUSED; cash lines dropped), `to_route_prefix`,
+    `to_catalogue_snapshot` (the dict the discovery reader already
+    consumes — board/source/verified_on/tickers — with the full rows
+    beside it), `membership_drift` (REPORT ONLY; item 8 step 4 is the
+    check and is NOT applied — see below).
+  * `scripts/fetch_certified_holdings.py` (new, EDGE) — FUNDS table with
+    board attribution (a priori from each fund's prospectus index) and
+    DECLARED_GAPS with measured codes; writes the snapshots ONLY on a
+    single-date parse; preserves the hand top-25 stub once as
+    `catalogue_spus.hand-2026-09-09.json` (it is evidence: it is what
+    the screen ran on); appends every attempt to
+    `certified_holdings_fetch_log.jsonl`. `data/cache/` is untracked; the
+    snapshots are local records, the fetcher and its log the code.
+  * `tests/test_certified_holdings.py` — 6 tests.
+  RUN FOR REAL: SPUS 219 and SPWO 379 securities dated 2026-09-18 written;
+  both gaps logged.
+
+WHY STEP 4 IS NOT APPLIED IN THIS ACT (R3, the check vs the build). Step 4
+— "a name in no fetched holdings file is NOT a member" — changes verdicts.
+Applying it with two of four boards fetched would flip every DJIM-only
+claim on the strength of an S&P fund's absence: a false demotion. It
+lands when the other boards' files land, or when the join can see an ADR's
+parent. Recorded, not done.
+
+SUITE: 4,398 passed before; 4,404 passed, 7 skipped after (+6, the new test file); 0 regressions. Collected 4,411.
+
+LOOSE ENDS, each with an owner: (1) legs 2 and 3 (GIC exclusion list;
+the three ratios) — next session, field map saved; (2) ISUS/HLAL endpoints
+— re-probe on their site changes; (3) ADR-vs-native join — CUSIP/ISIN;
+(4) step 4 verdict rule — after (2) or (3); (5) the 105 non-ruled-
+exchange listings — a data-route admission act, not a screen act.
+
+STATUS: line 4, leg 1 DONE. Next: item 8 legs 2-3, then line 5 (item 14
+S1-S2).
