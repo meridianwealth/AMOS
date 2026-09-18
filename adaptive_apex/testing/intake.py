@@ -12,15 +12,43 @@ WHAT VERIFICATION MEANS HERE, FIELD BY FIELD
 =============================================
 Before a strategy's first T0 run, its feed entry is checked against:
 
-* **the scorecard row** — the strategy id must exist with status
-  ``passed`` (the F26 status cell, read from the workbook the creation
-  loop generates);
+* **the pass ledger** — the strategy id must exist with a status of
+  ``passed``, derived by `ledger_status` from
+  ``data/loop_state/bg_passes.jsonl``, the record the creation loop
+  writes at the moment it passes a strategy;
 * **the spec hash** — the frozen specification is the POOL's spawn
   record (the registration row written at spawn time, which nothing may
   edit). The intake computes a canonical hash over that record's
   identity fields and stores it; the same hash is recomputed at every
   later parity run, so a drifted recipe can never masquerade as the
   registered one.
+
+THE AUTHORITY MOVED FROM THE WORKBOOK TO THE LEDGER (2026-09-18,
+Hussain: "let's just make it read from the ledger directly").
+The original ruling above — "the scorecard is the single authority; the
+feed is cache, never truth" — rested on the scorecard being an
+INDEPENDENT record that a drifted feed could be checked against. It is
+not one. `scripts/regenerate_scorecard.py` MINTS those ``passed`` cells
+by reading ``bg_passes.jsonl`` itself, so the authority was a render of
+the very feed it was checking and the check was circular. It also cost
+real time: the regenerator is standalone, no loop calls it, and on
+2026-09-09 four fx strategies were halted here for two days until a
+human ran it. S-BG-7685's entry signal turned flat on the day it was
+finally verified, so it has never opened a paper position.
+
+What is NOT lost. The workbook still carried two decisions, and both
+move with the authority rather than being dropped:
+  * the DUPLICATE RE-ASK PARK (addendum 141) — a second pass on an
+    identical (family, instrument) is one strategy, not two. The
+    regenerator derived this by scanning the ledger in order; so does
+    `ledger_status`, by the same rule, so the same five AMD strategies
+    park;
+  * a SETTLED PARK already recorded in ``settled_parks.jsonl`` stands,
+    so a park the tester has acted on cannot be undone by a re-read.
+`scorecard_status` is KEPT, no longer on the admission path, and
+`reconcile_authorities` exists to compare the two — the comparison the
+regenerator never performed (it rewrites the book from the ledgers and
+never checks whether they had diverged).
 
 **A mismatch is a DEFECT, not a discrepancy to smooth over:** intake of
 THAT strategy halts, the defect is reported with both sides quoted, and
@@ -134,7 +162,111 @@ def scorecard_status(book_path, strategy_id: str) -> Optional[str]:
     return None
 
 
-def verify(feed_row: dict, *, pool_path, book_path, verified_on: str,
+def _pass_rows(passes_path) -> list:
+    """Every row of the creation loop's pass ledger, in file order."""
+    p = pathlib.Path(passes_path)
+    if not p.exists():
+        return []
+    out = []
+    for line in p.read_text(encoding="utf-8").splitlines():
+        if line.strip():
+            try:
+                out.append(json.loads(line))
+            except json.JSONDecodeError:
+                continue
+    return out
+
+
+def _spec_key(row: dict):
+    """What makes two passes the SAME strategy (addendum 141): the recipe
+    and the thing it trades. Matches the regenerator's own key so the
+    derived status cannot disagree with the book it replaces."""
+    return (row.get("family"), row.get("universe") or row.get("instrument"))
+
+
+def settled_parks(parks_path) -> set:
+    """Ids the tester has already acted on as parked."""
+    p = pathlib.Path(parks_path) if parks_path else None
+    if p is None or not p.exists():
+        return set()
+    out = set()
+    for line in p.read_text(encoding="utf-8").splitlines():
+        if line.strip():
+            try:
+                out.add(str(json.loads(line).get("strategy_id")))
+            except json.JSONDecodeError:
+                continue
+    return out
+
+
+def ledger_status(passes_path, strategy_id: str) -> Optional[str]:
+    """The authority's word, derived from the record rather than a render.
+
+    Returns exactly what `regenerate_scorecard.py` would mint into the
+    F26 cell — ``passed`` for the first pass of a spec, ``parked`` for a
+    duplicate re-ask of one, ``failed`` for a row that does not claim a
+    final pass — or None when the ledger has never heard of this id.
+
+    **`settled_parks.jsonl` is deliberately NOT consulted here**, and a
+    first draft of this function that did consult it was wrong: that
+    file records that a park was REPORTED once, so that the sweep stops
+    re-reporting it. It is not a status. Reading it as one makes a park
+    permanent, and a park must LIFT by itself the moment the ledger
+    stops deriving it — which is the whole behaviour
+    `test_park_lifts_by_itself_when_the_ledger_stops_deriving_it` pins.
+    The duplicate rule alone reproduces every park the estate currently
+    holds (measured 2026-09-18: the same five AMD strategies), so
+    nothing is lost by leaving it out.
+    """
+    seen = set()
+    found = None
+    for row in _pass_rows(passes_path):
+        key = _spec_key(row)
+        duplicate = key in seen
+        if not duplicate:
+            seen.add(key)
+        if str(row.get("strategy_id")) == str(strategy_id):
+            if duplicate:
+                found = "parked"
+            elif row.get("final_pass"):
+                found = "passed"
+            else:
+                found = "failed"
+            # keep scanning: a later row must not change an earlier
+            # verdict, and the FIRST sighting of an id is the one that
+            # decided its key, exactly as the regenerator reads it.
+            break
+    return found
+
+
+def reconcile_authorities(passes_path, book_path) -> list:
+    """Compare the ledger-derived status against the workbook's cell.
+
+    Returns one row per DISAGREEMENT, empty when they agree. This is the
+    check `regenerate_scorecard.py` never made: it deletes every
+    scorecard row and rewrites it from the ledgers, so the book cannot
+    stay drifted, and a drift that HAD happened is never named. Reading
+    only; it decides nothing and admits nothing.
+    """
+    out = []
+    for row in _pass_rows(passes_path):
+        sid = str(row.get("strategy_id"))
+        derived = ledger_status(passes_path, sid)
+        try:
+            book = scorecard_status(book_path, sid)
+        except IntakeHalted as exc:
+            out.append({"strategy_id": sid, "ledger": derived,
+                        "book": None, "why": str(exc)})
+            continue
+        if str(book or "").split(":")[0] != str(derived or ""):
+            out.append({"strategy_id": sid, "ledger": derived,
+                        "book": book,
+                        "why": "the ledger and the workbook disagree on "
+                               "this strategy's status"})
+    return out
+
+
+def verify(feed_row: dict, *, pool_path, passes_path, verified_on: str,
            lessons_path=None) -> VerifiedStrategy:
     """Correction 4, executed: feed vs authority, halt on any mismatch.
 
@@ -173,12 +305,12 @@ def verify(feed_row: dict, *, pool_path, book_path, verified_on: str,
     if not bool(feed_row.get("final_pass")):
         _halt("the feed row does not claim final_pass — nothing to admit")
 
-    status = scorecard_status(book_path, sid)
+    status = ledger_status(passes_path, sid)
     if status is None:
-        _halt("no scorecard row exists. The feed is cache, never truth: "
-              "the authority has no record of this strategy, so it does "
-              "not enter. Regenerate the scorecard from the records and "
-              "re-verify — never reconcile by trusting the feed.")
+        _halt("no pass row exists in the creation loop's ledger for this "
+              "strategy, so there is nothing to admit. The ledger is the "
+              "authority (2026-09-18); an id that never passed cannot "
+              "enter, and no render of the ledger can change that.")
     if str(status).startswith("parked"):
         # A DECIDED park is not a defect (2026-09-07, watcher finding
         # WATCH.funnel_intake): the scorecard's park carries its own
@@ -189,14 +321,15 @@ def verify(feed_row: dict, *, pool_path, book_path, verified_on: str,
         # record the park ONCE and stop re-asking. No lesson row: a
         # settled decision is not a defect to file.
         raise IntakeParked(
-            f"{sid}: scorecard status is 'parked' — a settled decision "
-            "with its reason on the scorecard row; recorded once, not "
-            "re-reported. The park lifts only when the scorecard says "
-            "passed.")
+            f"{sid}: status is 'parked' — a settled decision, recorded "
+            "once and not re-reported. A duplicate re-ask of an "
+            "identical spec on identical data is ONE strategy "
+            "(addendum 141). The park lifts only when the ledger stops "
+            "deriving it.")
     if not str(status).startswith("passed"):
-        _halt(f"scorecard status is {status!r}, not passed. The feed and "
-              "the authority disagree; the authority wins; intake halts "
-              "and the defect is reported.")
+        _halt(f"ledger-derived status is {status!r}, not passed. The row "
+              "does not claim a final pass, so it does not enter and the "
+              "defect is reported.")
 
     spec_hash = spec_hash_from_pool(pool_path, sid)
     return VerifiedStrategy(

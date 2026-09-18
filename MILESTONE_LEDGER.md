@@ -31913,3 +31913,92 @@ or reported. Under R1 that is a silent reconciliation. Not touched here.
 SIZE: ~1 day. The build order now runs 1-13. Pending Hussain's cue to
 start — but note this item is the one that is costing time RIGHT NOW,
 where most of the others cost time later.
+
+
+## Addendum 298 — THE TESTER'S AUTHORITY MOVES FROM THE WORKBOOK TO THE LEDGER. The old authority was a render of the feed it was checking (2026-09-18)
+
+THE RULING (Hussain, in session): "let's just make it read from the ledger
+directly." BUILT, not deferred; item 13 of addendum 297 is SUPERSEDED by it
+and struck below.
+
+WHY THE OLD ARRANGEMENT WAS CIRCULAR, and this is the whole case.
+`testing/intake.py` refused any strategy without a `passed` cell in
+`Adaptive_Apex_Strategy_Scorecard_Final_3.xlsx`, on the ruled ground that
+"the scorecard is the single authority; the feed is cache, never truth"
+(correction 4, addendum 138). That ground requires the scorecard to be an
+INDEPENDENT record. It is not one: `scripts/regenerate_scorecard.py` MINTS
+those cells by reading `data/loop_state/bg_passes.jsonl` — the very feed
+the check was meant to police. Hussain put it plainly and correctly. A
+render of a record cannot audit the record it renders.
+
+WHAT IT COST, on the estate's own evidence: the regenerator is standalone
+and no loop calls it (verified by grep across `scripts/` and
+`adaptive_apex/`; one hit, its own usage line). On 2026-09-09 four fx
+strategies were halted at intake, repeatedly, for want of a scorecard row
+they had earned; they were not verified until 2026-09-11. S-BG-7685's
+entry signal turned flat ON 09-11, and paper only enters on a transition
+seen after admission, so that strategy has never opened a position: equity
+1.0000, zero trades, 168 cycles.
+
+THE BUILD. `ledger_status(passes_path, strategy_id)` derives exactly what
+the regenerator would have minted — `passed` for the first pass of a spec,
+`parked` for a duplicate re-ask of one (addendum 141: same recipe, same
+instrument, ONE strategy), `failed` for a row not claiming a final pass,
+None when the ledger has never heard of the id. `verify()` takes
+`passes_path` in place of `book_path`. `scorecard_status` is KEPT and is
+no longer on the admission path.
+
+ADMISSIBILITY IS UNCHANGED, AND THAT WAS THE ACCEPTANCE BAR, not an
+afterthought. Measured against the live estate before and after:
+    ledger-derived vs workbook cell, all 12 strategies : 12 agree, 0 differ
+    `reconcile_authorities` on the live records          : [] (no drift)
+    real `verify()` over the live ledger                : 7 admit, 5 park,
+                                                          0 halt
+The five parks are the same five AMD duplicates the workbook holds.
+
+A DEFECT IN MY OWN FIRST DRAFT, CAUGHT BEFORE IT SHIPPED AND KEPT ON THE
+RECORD. That draft also consulted `settled_parks.jsonl` and returned
+`parked` for any id listed there. That is wrong: the file records that a
+park was REPORTED once, so the sweep stops repeating it — it is not a
+status, and reading it as one makes a park PERMANENT. A park must lift the
+moment the authority stops deriving it, which is the behaviour the
+pre-existing test
+`test_park_lifts_by_itself_when_scorecard_says_passed` had pinned all
+along. The override was removed, and it was also unnecessary: MEASURED,
+the duplicate rule alone reproduces every park the estate holds. The
+replacement test is renamed to
+`test_park_lifts_by_itself_when_the_ledger_stops_deriving_it` and fails
+against the draft.
+
+A SECOND THING BUILT BECAUSE ITS ABSENCE WAS THE POINT.
+`reconcile_authorities(passes_path, book_path)` compares the two records
+and returns one row per disagreement, deciding nothing. The regenerator
+never compared anything — it deletes every scorecard row and rewrites it
+from the ledgers, so the book cannot STAY drifted and a drift that HAD
+happened is never named. It treats a `passed:T1` cell as agreement with a
+derived `passed`, because that suffix is the grey writer doing its job.
+
+THE WORKBOOK IS NOT DEAD AND WAS NOT TOUCHED. It remains the report, the
+grey writer still owns its four columns, and the single-writer rule
+(R-CL-17/20, T-R10) is untouched — which is also why addendum 297 REFUSED
+to run the full-sheet regenerator inside a loop, measured there as
+discarding grey on 129 rows. This change removes the workbook from the
+ADMISSION PATH only.
+
+~~ITEM 13 — MINT THE SCORECARD ROW AT THE MOMENT OF THE PASS~~ is STRUCK
+(2026-09-18, same day it was written): it existed to remove admission
+latency by writing the render sooner. Reading the record directly removes
+the same latency and deletes the render from the path, so item 13 is not
+merely done, it is unnecessary. The build order returns to 1-12.
+
+TESTS: `tests/test_tester_intake.py` 7 -> 13 collected,
+`tests/test_intake_settled_parks.py` 6 -> 6, both rewritten BY FUNCTION
+IDENTITY (standing rule; no range or span replacement). New coverage: the
+duplicate re-ask parks; a park lifts; an unknown id is absent rather than
+failed; agreement reports nothing; a `:T1` suffix is agreement not drift;
+a real disagreement is named and decides nothing.
+
+SUITE: 4,369 before, 4,375 passed and 7 skipped after (+6 net).
+
+STATUS: built, verified against the live records, committed. No ruling
+outstanding on this item.

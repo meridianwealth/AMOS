@@ -120,18 +120,20 @@ def intake_sweep(on: str) -> dict:
                 continue
             if sid in settled:
                 # A recorded, decided park: quiet skip. The park lifts
-                # the day the scorecard says passed — verify() is the
+                # the day the LEDGER stops deriving it — verify() is the
                 # authority check, so re-run it cheaply once per sweep
                 # only when the feed row still claims a pass; if it now
                 # verifies, admission proceeds below.
                 try:
-                    strategy = verify(row, pool_path=POOL, book_path=BOOK,
+                    strategy = verify(row, pool_path=POOL,
+                                      passes_path=PASSES,
                                       verified_on=on, lessons_path=None)
                 except IntakeHalted:
                     continue      # still parked (or otherwise refused)
             else:
                 try:
-                    strategy = verify(row, pool_path=POOL, book_path=BOOK,
+                    strategy = verify(row, pool_path=POOL,
+                                      passes_path=PASSES,
                                       verified_on=on, lessons_path=LESSONS)
                 except IntakeParked as exc:
                     _settle_park(sid, on, str(exc))
