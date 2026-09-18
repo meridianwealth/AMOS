@@ -2417,3 +2417,127 @@ live ledger holds **1 row** (`inp-0001`, a session-2 smoke-test preference,
 fixture ledger, not the live one. The finding stands unchanged — four fixture
 receipts render as verified on the live page — and the honest live list is one
 row, not twenty-five.
+
+## E5 RESOLVED (self-resolved) — B-056 closed properly, and the bridge was wrong on the spec
+
+*Dated disposition, 2026-09-18.* The tester's vocabulary is canonical
+(`research/R-RULINGS.md`). The regex `stClass` that closed B-056 on
+2026-09-18 was not only a bridge: it filed `HOLDING_AT_T1` under **Live path**
+because the string contains `T1`. A strategy held at T1 paper because T2 sizing
+was NOT VIABLE is still on the exam road. Replaced by a declared map from the
+tester's enum (the states `scripts/t2_live_run.py` writes, the checker's known
+set, the emitter's default `T1 paper`) with a **visible `Unmapped` bucket** for
+any state outside it. `CR-028` proposes the fixture's own words follow.
+
+**Prediction recorded before the run:** Exam road lists the `HOLDING_AT_T1`
+rows (I wrote *four*, reading `t2_status.json`), Live path empty, Retired the
+`REFUSED` rows, no unmapped bucket. **Measured:** Exam road **3**, Live path
+**0** (was 3, wrongly), Retired **5**, Unmapped absent, every row in exactly
+one bucket. The count miss is mine: one held strategy has no metrics and is
+not emitted, so `L.strategies` carries three, not four. The partition
+property is what the harness pins (`mc_render` PR5; `--plant-stclass` goes RED
+with the exact misfile named).
+
+## B-041 — CORRECTION: recorded FIXED on 2026-09-18, and it was not
+
+*Dated correction, 2026-09-18 (third session).* The FIXED table above says
+*"the fabricated '£23 of room' removed — states the distance is not
+emitted"*. **Measured live before any edit this session: `£23` and `£150`
+both on the money page.** The earlier fix landed in the MODE SHEET's copy of
+the kill board (`modeSheet()`), not in `gOwner2`'s; and `mc_render`'s
+forbidden string read **"£23 of room"** while the page said **"£23 room"**,
+so the harness could not see it — a forbidden string that does not match the
+page is theatre. Both spellings are listed now, and the row is gone: the
+board reads `L.envelopes` (per-class floor / ceiling / used / headroom / state
+/ basis, emitted) and states the one distance that is not emitted (A3b).
+**Status: FIXED — this time measured on the live page (`£23`: absent).**
+
+## B-071 — the mode sheet's kill board was three literals, reachable from every page
+
+**Basis: MEASURED** — `modeSheet()` opened on the live page:
+
+```
+Machine book   paper · limit 8% · now −1.2% — 6.8% of room     6.8%   (green)
+Drill history  28 Aug — all-flat executed and reversed · time-to-flat 2.1 s measured   ✓
+```
+
+The chip that opens it sits in the header on every page. A limit, a current
+drawdown, a room figure, a drill date and a measured time-to-flat — none in
+any key. **Fixed:** Machine book reads `L.perf.dd_now` (the same key the
+money page's board reads); Drill history reads the newest `kind:'drill'` row
+on the MX-07 chain (`L.receipts.recent`, and there IS one: 2026-09-16) and
+says time-to-flat is not a measured key. `mc_render` PR1a now opens the mode
+sheet before scanning, so its literals are inside the gate. **Status: FIXED.**
+
+## B-072 — "Sep 16" survived on fourteen render sites after B-007 fixed two
+
+**Basis: MEASURED** — a text scan of every page on the live bridge found
+`Sep 16` on ops, strat and gaps after B-007's fix (home tile + milestone
+line). Source grep: 14 render sites on audited pages — the crew shelf
+(`'Sep 16 · provisional'`, three `crew67` overrides), the road projection
+(`unproven until Sep 16`, `first batch Sep 16`), the five meters
+(`'Sep 16'`, `'12 days'` to a date two days past), the home rows, the investor
+lens, and `CMD-004`'s subtitle. All now read `nextVerdict()` (B-007's own
+helper) or an honest static description. Left as found, by ruling: three on
+trade/shadow (D-1, parked) and one in the dead `PARTREP` table. Pinned by four
+new forbidden phrasings. **Status: FIXED on the audited pages.**
+
+## B-070 — FIXED (emitter + UI), measured live
+
+`L.inputs` is emitted from the bridge's own ledger (OneClick
+`l_emitter._inputs`, CR-030). On live `RCP` seeds from it, rows signed this
+session stay on top until a tick carries them back, and the fixture rows go.
+Measured after: `RCP = [inp-0001 · theme=dark · 2026-09-11 · SIM · queued]`,
+fixture strings absent, `0 corrections on file`, and the venue chain listed
+beneath with its hashes (`35e067b89d19… · prev 0444cd622391…`). Plant
+`--plant-rcp` (seeding disabled) brings the fixture back and PR1a goes RED.
+
+**Residual, filed as B-073:** `sign()` mints a new input's id as
+`'inp-0'+rcpN`, and `rcpN` seeds from **`L.receipts.count`** — the venue
+chain's row count. Two registers conflated again: the next signed input would
+be `inp-09` beside the ledger's `inp-0001`. The id belongs to the bridge, which
+should assign it on POST. Not changed here; build order A12.
+
+## A2 / A3 / A4 / A11 — dispositions
+
+- **A2** — `receipts.recent[]` now carries `hash`, `prev_hash`, `seq` (the chain
+  row already had them). The records page lists the chain with short hashes;
+  `inspC` shows them in full. `inspR` (signed inputs) says plainly that inputs
+  are not hashed. **DONE.**
+- **A3** — the money page's board binds `L.envelopes`; the per-strategy
+  stop-out distance is a stated absence (**A3b** on the build order: R-CL-16 via
+  `research/drawdown_limit.calculate` per paper leg). **Bind DONE; A3b open.**
+- **A4** — resolved as *confirm none should exist until something is
+  allocated*: the paper book (`L.perf`) is shown beside the empty allocated
+  set, labelled paper, never as the portfolio. **DONE.**
+- **A11** — `asOf` is one date; the tester cycle is `meta.tester_cycle`
+  (`loops.cycle_on` went CHECK RED: the schema closes `loops`). **DONE at the
+  emitter**; no UI consumer read the cycle.
+- **A5** — blocked on C1; the honest empty stays. **Not started, by finding.**
+
+## Gates after this tier
+
+```
+sweep          306 PASS / 0 FAIL — SWEEP GREEN
+charter_audit  GREEN  (went RED on 5 checks when inputs/vault were added to the FIXTURE:
+                       a fixture key is a contract key. Reverted; they arrive from the emit
+                       alone and are deleted outright when absent; the three CRs indexed)
+mc_adapter     GREEN (N=300)
+mc_render      GREEN — PR1–PR5; --plant-stclass RED (2), --plant RED (5); --plant-rcp: below
+check_contract GREEN on a fresh emit (seq 3669); RED on its second consecutive run (B-005)
+```
+
+*Dated correction, 2026-09-18 (same session, B-070 and the "Gates after this
+tier" block):* the sentence "Plant `--plant-rcp` (seeding disabled) brings the
+fixture back and PR1a goes RED" was written BEFORE the plant was run, and it
+was **wrong**: measured, the planted run stayed **GREEN**. Cause, in the
+harness, not the page: PR1a read the rendered text of the HOME page only (plus
+the mode sheet), and the fixture receipts render on the RECORDS page. A
+forbidden string on a page the scan never visits is theatre — the same class
+as the "£23 of room" spelling above, one level up. PR1a's first trial now
+walks every page in `PAGES` before scanning. Re-measured below.
+
+**Re-measured after widening PR1a:** full run GREEN (PR1–PR6, 60 keys × 11
+pages, 51 vault sections); `--plant-rcp` → RED, four violations, each naming a
+fixture receipt on screen. `--plant-vault` → RED (51 of 51 sections missing).
+`--plant-stclass` → RED (2), `--plant` → RED (5). Every plant now bites.

@@ -43,6 +43,9 @@ const argN = process.argv.indexOf("--n");
 const N = argN > -1 ? parseInt(process.argv[argN + 1], 10) : 30;
 const PLANT = process.argv.includes("--plant");
 const PLANT_DOSS = process.argv.includes("--plant-dossc");
+const PLANT_ST = process.argv.includes("--plant-stclass");
+const PLANT_RCP = process.argv.includes("--plant-rcp");
+const PLANT_VAULT = process.argv.includes("--plant-vault");
 
 const PAGES = ["home", "feed", "ops", "parts", "rules", "const", "strat",
                "gaps", "crew", "data", "work"];
@@ -65,6 +68,25 @@ const FORBIDDEN = [
   ["Test fire scheduled",        "B-038 toast asserting an uncheckable fact"],
   ["4-hour trend family",        "B-040 literal standing in for the edge register"],
   ["Multi-asset bucket M-3",     "B-040 literal standing in for the edge register"],
+  // Added 2026-09-18, third session. The first entry corrects a harness defect: the list said
+  // "£23 of room" while gOwner2's board said "£23 room", so B-041 was recorded FIXED while the
+  // literal still rendered on the money page (measured live before the A3 bind). A forbidden
+  // string that does not match the page is theatre; both spellings are now listed.
+  ["£23 room",                   "B-041 fabricated stop-out distance (the spelling the page used)"],
+  ["stop-out £120",              "B-041 fabricated sprint-slice stop-out"],
+  ["6.8% of room",               "B-071 mode-sheet kill board literal"],
+  ["limit 8% · now",             "B-071 mode-sheet kill board literal"],
+  ["time-to-flat 2.1",           "B-071 mode-sheet drill measurement never taken"],
+  ["Sep 16 · provisional",       "B-072 the B-007 date surviving on the crew shelf"],
+  ["first batch Sep 16",          "B-072 the B-007 date surviving in the road projection"],
+  ["unproven until Sep 16",       "B-072 the B-007 date surviving in the road projection"],
+  ["verdicts, Sep 16",            "B-072 the B-007 date surviving on the five meters"],
+  // B-070: the four in-file fixture receipts must never render under a served ledger.
+  ["Kill switch drill",          "B-070 fixture receipt rendered as verified on the live page"],
+  ["ETH-USD @ 2,980",            "B-070 fixture receipt rendered as verified on the live page"],
+  ["cancelled protect on ETH-USD", "B-070 fixture reversal rendered on the live page"],
+  ["crypto majors treatment",    "B-070 fixture receipt rendered as verified on the live page"],
+  ["not in the tester",          "E5 — an unmapped stage bucket must not appear under the served enum (PR5 plants one on purpose)"],
 ];
 
 // B-010 is a SOURCE defect: the greeting was built as `${...}tember.`, and the rendered
@@ -95,6 +117,31 @@ if (PLANT_DOSS) {
   if (planted === uiBackup) { console.error("FAIL: dossC plant did not apply"); process.exit(1); }
   fs.writeFileSync(UI, planted);
   console.log("(planted defect active: dossC indexes CATALOG50 again — B-069)");
+}
+if (PLANT_VAULT) {
+  // B1 replant: the ARCH-06 folder stops reading L.vault. PR6 must catch it, or PR6 is theatre.
+  uiBackup = fs.readFileSync(UI, "utf-8");
+  const planted = uiBackup.replace("((typeof L!=='undefined'&&L.vault&&Array.isArray(L.vault.sections))?L.vault.sections:[]).forEach(s=>out.push(", "[].forEach(s=>out.push(");
+  if (planted === uiBackup) { console.error("FAIL: vault plant did not apply"); process.exit(1); }
+  fs.writeFileSync(UI, planted);
+  console.log("(planted defect active: the ARCH-06 folder ignores L.vault - B1)");
+}
+if (PLANT_RCP) {
+  // B-070 replant: stop seeding RCP from L.inputs, so the fixture receipts render on live again.
+  uiBackup = fs.readFileSync(UI, "utf-8");
+  const planted = uiBackup.replace("if(LSRC==='live'&&L.inputs&&Array.isArray(L.inputs.recent)){", "if(false){");
+  if (planted === uiBackup) { console.error("FAIL: rcp plant did not apply"); process.exit(1); }
+  fs.writeFileSync(UI, planted);
+  console.log("(planted defect active: RCP is the fixture on live again — B-070)");
+}
+if (PLANT_ST) {
+  // E5 replant: file HOLDING_AT_T1 under the live path again (the regex bridge's defect).
+  // PR5 must catch it, or PR5 is theatre.
+  uiBackup = fs.readFileSync(UI, "utf-8");
+  const planted = uiBackup.replace("'HOLDING_AT_T1':'exam'", "'HOLDING_AT_T1':'live'");
+  if (planted === uiBackup) { console.error("FAIL: stclass plant did not apply"); process.exit(1); }
+  fs.writeFileSync(UI, planted);
+  console.log("(planted defect active: HOLDING_AT_T1 classified as live again — E5)");
 }
 if (PLANT) {
   uiBackup = fs.readFileSync(UI, "utf-8");
@@ -153,11 +200,17 @@ async function pr1(page, rng){
     await page.reload({ waitUntil: "load" });
     await page.evaluate(() => { try { nav('home'); } catch(e){} });   // B-061 persists PG across reloads
     await settle(page);
-    const txt = await page.evaluate(() => document.body.innerText);
+    // B-071: the mode sheet (header chip, every page) renders only when opened — open it so
+    // its kill board is inside the scan, then close it so the rest of the page is unchanged.
+    const txt = await page.evaluate(() => { let ms = ""; try { modeSheet(); ms = document.getElementById("modesheet").innerText; modeSheet(); } catch (e) {} return document.body.innerText + "\n" + ms; });
 
+    // PR1a scans EVERY page, not home alone: the --plant-rcp plant stayed GREEN on 2026-09-18 because
+    // the fixture receipts live on the records page and only home was read. A harness that cannot
+    // catch its own plant proves nothing (R-UIFIX). Trial 0 walks all pages; later trials read home.
+    const txtAll = t === 0 ? await page.evaluate(async (pages) => { let acc = ""; for (const pg of pages) { try { nav(pg); } catch (e) {} await new Promise(r => setTimeout(r, 80)); acc += "\n" + document.body.innerText; } try { nav("home"); } catch (e) {} return acc; }, PAGES) : "";
     // PR1a — forbidden literals
     for (const [lit, why] of FORBIDDEN)
-      if (txt.includes(lit)) fail("PR1a", `trial=${t}: forbidden literal "${lit}" on screen (${why})`);
+      if (txt.includes(lit) || txtAll.includes(lit)) fail("PR1a", `trial=${t}: forbidden literal "${lit}" on screen (${why})`);
 
     // PR1b — computed surfaces
     const expectPct = L.money.goal > 0 ? Math.round(100*L.money.total/L.money.goal) + "%" : "not set";
@@ -203,15 +256,18 @@ async function pr2(page){
         // leaves, so {chain:[], surveyed:""} is correctly empty even though it has keys.
         const isEmpty = (x, d) => {
           if (d > 6) return true;
-          if (x === null || x === "" || x === 0 || x === false) return true;
+          if (x === undefined || x === null || x === "" || x === 0 || x === false) return true;   // undefined: a non-fixture key deleted outright (CR-029/030 while proposed)
           if (Array.isArray(x)) return x.length === 0;
           if (typeof x === "object") return Object.keys(x).every(kk => isEmpty(x[kk], d + 1));
           return false;
         };
         const empty = isEmpty(v, 0);
-        return { gone: (typeof LGONE !== "undefined") && LGONE.has(kk), empty };
+        // a key the FIXTURE never declared (CR-029/030 while proposed) has no stale value to record:
+        // absence there means `undefined` in L, which `empty` checks; LGONE is owed only for declared keys.
+        const declared = (typeof LFIX !== "undefined" && LFIX) ? LFIX.has(kk) : true;
+        return { gone: (typeof LGONE !== "undefined") && LGONE.has(kk), empty, declared };
       }, k);
-      if (!st.gone)  fail("PR2-gone",    `key "${k}" absent from the emit but not recorded in LGONE (B-067)`);
+      if (!st.gone && st.declared) fail("PR2-gone", `key "${k}" absent from the emit but not recorded in LGONE (B-067)`);
       if (!st.empty) fail("PR2-fixture", `key "${k}" absent from the emit but L still holds a non-empty value — fixture backfill (B-067)`);
       const undef = await page.evaluate(() => (document.body.innerText.match(/undefined/g)||[]).length);
       if (undef) fail("PR2b-undefined", `key "${k}" absent -> ${undef} literal "undefined" on screen`);
@@ -272,6 +328,80 @@ async function pr4(page){
   }
 }
 
+// PR5 VOCAB (E5, R-RULINGS.md) — the tester's stage enum is canonical and the page's three
+// filters are a DECLARED partition of it. Expected buckets come from the testing spec's ladder,
+// not from reading the page: HOLDING_AT_T1 is on the exam road (held at T1 paper), REFUSED is
+// retired, READY_AWAITING_LIVE_FLAG is past the gate. A state outside the enum must surface as
+// its own visible bucket, never be absorbed. Plant: --plant-stclass.
+const VOCAB = [
+  ["T1 paper", "Exam road"], ["HOLDING_AT_T1", "Exam road"], ["DEMOTED", "Exam road"],
+  ["READY_AWAITING_LIVE_FLAG", "Live path"], ["LIVE_ORDER_SUBMITTED", "Live path"], ["PROMOTED", "Live path"],
+  ["REFUSED", "Retired"],
+];
+async function pr5(page){
+  const L = JSON.parse(JSON.stringify(baseL));
+  const proto = (L.strategies && L.strategies[0]) ? L.strategies[0] : null;
+  if (!proto) { fail("PR5", "no strategy row in the base ledger to clone"); return; }
+  L.strategies = VOCAB.map(([st], i) => Object.assign(JSON.parse(JSON.stringify(proto)), { id: "PR5-" + i, n: "PR5-" + i + " · " + st, st }));
+  L.strategies.push(Object.assign(JSON.parse(JSON.stringify(proto)), { id: "PR5-X", n: "PR5-X · unknown", st: "ZZZ_NEW_STATE" }));
+  serve(L);
+  await page.reload({ waitUntil: "load" });
+  await page.evaluate(() => { try { nav('strat'); } catch(e){} });
+  await settle(page);
+  const seen = await page.evaluate(() => {
+    const out = {};
+    for (const f of ["All", "Live path", "Exam road", "Retired", "Unmapped"]) {
+      SFC = f; render();
+      out[f] = [...document.querySelectorAll('tr[onclick^="dossS("] td:first-child b')].map(b => b.innerText.trim());
+    }
+    out.text = document.body.innerText;
+    return out;
+  });
+  for (const [st, bucket] of VOCAB) {
+    const id = "PR5-" + VOCAB.findIndex(v => v[0] === st);
+    for (const f of ["Live path", "Exam road", "Retired"]) {
+      const inF = (seen[f] || []).includes(id);
+      if (f === bucket && !inF) fail("PR5", `${st} must list under "${bucket}" (testing spec ladder) — absent`);
+      if (f !== bucket && inF) fail("PR5", `${st} listed under "${f}" — belongs under "${bucket}" (E5: HOLDING_AT_T1-class misfile)`);
+    }
+  }
+  const total = (seen.All || []).length, parts = ["Live path","Exam road","Retired","Unmapped"].reduce((a,f)=>a+((seen[f]||[]).length),0);
+  if (total !== parts) fail("PR5", `filters are not a partition: All=${total}, buckets sum to ${parts}`);
+  if (!(seen.Unmapped || []).includes("PR5-X")) fail("PR5", `a state outside the enum (ZZZ_NEW_STATE) is not surfaced under a visible Unmapped bucket`);
+  if (!seen.text.includes("not in the tester")) fail("PR5", `the unmapped chip does not say the state is outside the tester's vocabulary`);
+}
+
+// PR6 VAULT (ruling B1, CR-029) - the constitution renders the vault. With L.vault served, the
+// ARCH-06 folder must list every emitted section, opening one must show its own title and its
+// citations, and the findings must state the measured totals. With L.vault absent the page must
+// say so in words and throw nothing (PR2 covers the throw). Plant: --plant-vault.
+async function pr6(page){
+  if (!baseL.vault || !Array.isArray(baseL.vault.sections) || !baseL.vault.sections.length) { fail("PR6", "base ledger carries no vault - emit one first"); return; }
+  serve(baseL);
+  await page.reload({ waitUntil: "load" });
+  await page.evaluate(() => { try { nav('const'); } catch(e){} });
+  await settle(page);
+  const want = baseL.vault.sections.map(s => "§" + s.n + " ");
+  const r = await page.evaluate(() => {
+    const files = [...document.querySelectorAll('.vfile')].map(e => e.innerText.trim());
+    let opened = null; try { vopen('S46'); opened = document.body.innerText; } catch (e) { opened = 'THREW ' + e.message; }
+    return { files, opened, text: document.body.innerText };
+  });
+  const missing = want.filter(w => !r.files.some(f => f.startsWith(w)));
+  if (missing.length) fail("PR6", `${missing.length} of ${want.length} emitted sections missing from the ARCH-06 folder (e.g. ${missing.slice(0,3).join(", ").trim()})`);
+  const s46 = baseL.vault.sections.find(s => s.n === 46);
+  if (s46 && !r.opened.includes(s46.title)) fail("PR6", `opening §46 did not show its emitted title "${s46.title}"`);
+  if (s46 && !r.opened.includes(`Cited by ${s46.cited_by} note`)) fail("PR6", `§46 must state its emitted cited_by (${s46.cited_by})`);
+  if (!r.text.includes(`${baseL.vault.sections.length} canonical ARCH-06 sections`)) fail("PR6", "findings do not state the emitted section count");
+  const L2 = JSON.parse(JSON.stringify(baseL)); delete L2.vault; serve(L2);
+  await page.reload({ waitUntil: "load" });
+  await page.evaluate(() => { try { nav('const'); } catch(e){} });
+  await settle(page);
+  const t2 = await page.evaluate(() => document.body.innerText);
+  if (!t2.includes("L.vault is not emitted this tick")) fail("PR6", "vault absent from the emit but the page does not say so");
+  if (t2.includes("canonical ARCH-06 sections")) fail("PR6", "vault absent from the emit but the findings still claim measured totals");
+}
+
 // ---------- main ----------
 (async () => {
   if (!(await waitUp())) { console.error("FAIL: bridge did not come up on port " + PORT); restore(); bridge.kill(); process.exit(1); }
@@ -291,6 +421,8 @@ async function pr4(page){
     await pr2(page);
     await pr3(page);
     await pr4(page);
+    await pr5(page);
+    await pr6(page);
   } finally {
     await browser.close(); bridge.kill(); restore();
     try { fs.rmSync(scratch, { recursive: true, force: true }); } catch(e){}
@@ -302,5 +434,5 @@ async function pr4(page){
     console.log(`MC-RENDER RED — ${failures.length} violation(s) (${shown.length} distinct); replay from seed ${SEED}`);
     process.exit(1);
   }
-  console.log(`MC-RENDER GREEN — seed ${SEED}, N=${N} PR1 trials, PR2 over ${Object.keys(baseL).length-1} keys x ${PAGES.length} pages, PR3 sensitivity, PR4 identity`);
+  console.log(`MC-RENDER GREEN — seed ${SEED}, N=${N} PR1 trials, PR2 over ${Object.keys(baseL).length-1} keys x ${PAGES.length} pages, PR3 sensitivity, PR4 identity, PR5 vocab (${VOCAB.length} states + 1 unknown), PR6 vault (${(baseL.vault&&baseL.vault.sections||[]).length} sections)`);
 })().catch(e => { console.error("HARNESS ERROR:", e.message); restore(); bridge.kill(); process.exit(1); });

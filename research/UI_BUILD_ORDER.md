@@ -379,3 +379,29 @@ published from a series the emitter had already flagged UNRELIABLE.
 **Ruling:** *"for now make a note of it and let's just focus on the problems I
 have highlighted."* Work continues on the 66 in `UI_BROKEN_LIST.md` only. These
 two resume on Hussain's word.
+
+---
+
+# ADDENDUM 2 — 2026-09-18, third session: rulings resolved, Tier A closed out
+
+**E1, E5, B1 — SELF-RESOLVED**, each with its grounds in `research/R-RULINGS.md`
+and its residual named for Hussain: E1 is on the §46.3 pre-stage-exit review
+(a removal and a repair-with-verdict-move); E5's fixture migration is CR-028;
+B1's overlay-prose question and body route are CR-029.
+
+| Item | Was | Now |
+|---|---|---|
+| A2 | emit the chain hash | **DONE** — `receipts.recent[].hash/prev_hash/seq`; chain listed with `inspC` |
+| A3 | emit pot distances | **bind DONE** to `L.envelopes`; **A3b NEW:** per-strategy R-CL-16 stop-out distance, `research/drawdown_limit.calculate` per paper leg — emitter build |
+| A4 | emit or confirm none | **confirmed none** until allocation; paper book shown beside, labelled |
+| A5 | emit `runs[]` | blocked on C1 (unchanged) |
+| A11 | split `asOf` | **DONE** — `meta.tester_cycle`; `loops` is closed by the schema |
+| B1 | ruling | **emitter DONE** (`L.vault`: 51 sections / edges / notes / hottest / orphans); UI bind is Tier B's next act |
+| **A12 NEW** | — | `inputs` id minting belongs to the bridge (B-073): assign the id on POST, return it; the page stops deriving ids from the chain count |
+| **A13 NEW** | — | a `--plant-*` exists for every property; **a forbidden string must be measured against the page before it is listed** (the "£23 of room" lesson) |
+
+**Deferred by ruling, still:** D-1 (trade/look/sharia/settings/chart/analytics/
+calendar/edge/shadow/work) — three `Sep 16` literals and one `£150 in the
+sprint pot` literal were SEEN on trade/shadow by a global scan and left as
+found. D-2 unchanged; one OneClick note recorded: `PROMOTED`, `DEMOTED`,
+`HOLDING` are in the checker's known set and have no writer.

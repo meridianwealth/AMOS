@@ -66,6 +66,7 @@ exception, `verify/` only.
   emitted_at/cadence_s; CR-023 carries a reconstruction notice — the canonical chat
   text wins if it differs).
 - **CR-024 SIGNED, CR-025 SIGNED** (2026-09-15) — page vitals (status.vitals, PerformanceObserver + black-box buffer, lineage page-measured) and the seeded test-mode PRNG that unmasks the tape/status/L2 pixels + in-surface [SIM]. Both await Hussain's signature; nothing built behind them.
+- **CR-028, CR-029, CR-030 PROPOSED** (2026-09-18, charter UI track; research/R-RULINGS.md) - the tester stage vocabulary as the fixture enum (E5), the `vault` key (ruling B1: the constitution renders the vault), and `inputs` + `receipts.recent[].hash` + one-date `asOf` (B-070, A2, A11). Emitter side built and tested in OneClick; the fixture and worksheet wait for the signature.
 
 
 ## Backend obligations carried by the spec, not by any field

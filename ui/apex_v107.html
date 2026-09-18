@@ -1084,6 +1084,10 @@ table.sqt td small{display:block;font-size:10px;color:var(--faint)}
 /* ============ ONE LEDGER — every lens projects from here, nothing is copied ============ */
 const L={
  receipts:{count:0,posture:'EMPTY',recent:[]},
+ /* `inputs` and `vault` (CR-030 / CR-029, PROPOSED 2026-09-18) are deliberately NOT declared here:
+    a fixture key is a contract key (the extractor and charter_audit read this object), and the
+    contract is read-only until the CR is signed. They arrive from the emit alone; pullL deletes
+    them outright when an emit stops carrying them (LFIX below) and every consumer guards. */
  strategies:[{id:'FIX-1',n:'fixture strategy (schema seed)',fam:'seed',tf:'1d',sym:'SEED',st:'T1 paper',w:'paper book',rec:'fixture seed',stations:[['intake','passed']],exam:{g:[1,1,1,1,1],dsr:'fixture',n:'0 effective trials',pbo:'fixture',kc:'fixture',f28:[]},verdicts:[],metrics:{net:'+0.0%',cagr:'0.00%',pf:'0.00',retdd:'0.00',maxdd:'0.0%',trades:0,win:'0.0%',stab:'0.000',cc:'0.000 vs underlying',fit:0},series:[1.0,1.0]}],
  asOf:'Tue 3 Sep, 09:52',
  money:{total:13420,goal:100000,month:980,pace:18},
@@ -1348,7 +1352,7 @@ function vInvestor(){const p=L.perf;
  <div class="gh">Risk — stated, bounded, watched</div>
  <div class="grp">
   ${row('Worst month so far','designed ceiling: '+p.ceiling+' — breach stops everything',p.worst,'dn',`data-pk onclick="pk(event,'worst')"`)}
-  ${row('Evidence maturity','41 strategies under exam — conviction is capped until verdicts land','Sep 16',null,`data-pk onclick="pk(event,'verd')"`)}
+  ${row('Evidence maturity','conviction is capped until verdicts land · '+String((typeof L!=='undefined'&&L.verdicts&&L.verdicts.due)||'no verdict store'),nextVerdict(),null,`data-pk onclick="pk(event,'verd')"`)}
  </div>
  <div class="gh">Governance you can inspect</div>
  <div class="grp">
@@ -1931,7 +1935,11 @@ function inspR(ix,el){const r=RCP[ix];const ex=el.querySelector('.rawrec');if(ex
    record-INTEGRITY display, under a heading reading "nothing is ever scrubbed". A fake hash where
    a proof belongs is worse than no field. The chain hash is not emitted per receipt, so the row
    now says so. actor was hardcoded too; it reads the signed-in preference. */
- el.insertAdjacentHTML('beforeend',`<div class="rawrec">${JSON.stringify({record:r.id,type:r.rev?'reversal':'signed_input',actor:(typeof PREF!=='undefined'&&PREF.user)||'unknown',payload:r.what,state:['queued','applied','verified'][r.st],ledger:'append-only',filed:r.t,hash:'not emitted per receipt — chain state is L.receipts.posture'},null,1)}</div>`);}
+ el.insertAdjacentHTML('beforeend',`<div class="rawrec">${JSON.stringify({record:r.id,type:r.rev?'reversal':'signed_input',actor:(typeof PREF!=='undefined'&&PREF.user)||'unknown',payload:r.what,state:['queued','applied','verified'][r.st],ledger:'append-only',filed:r.t,hash:'inputs are not hashed: the ledger is append-only (charter law 6); the MX-07 chain below carries hashes',source:r.ledger?'state/inputs.jsonl via L.inputs':(r.t==='now'?'signed this session - queued at the bridge':'in-file fixture [SIM]')},null,1)}</div>`);}
+/* A2 (2026-09-18, CR-030): the venue chain's rows carry their own hash and predecessor. This
+   inspector shows them; it never computes one. */
+function inspC(ix,el){const r=((typeof L!=='undefined'&&L.receipts&&L.receipts.recent)||[])[ix];if(!r)return;const ex=el.querySelector('.rawrec');if(ex){ex.remove();return;}
+ el.insertAdjacentHTML('beforeend',`<div class="rawrec">${JSON.stringify({record:r.id,kind:r.kind,witnessed:r.t,seq:r.seq,hash:r.hash||'not emitted',prev_hash:r.prev_hash||'not emitted',signed:!!r.signed,chain:'MX-07 phase A - posture '+((L.receipts&&L.receipts.posture)||'?'),source:'data/receipts/chain.jsonl via L.receipts'},null,1)}</div>`);}
 function diffCard(p,ix){if(p.st)return `<div class="diffc" style="border-color:var(--line)"><div class="k" style="color:var(--up)">MERGED</div><div class="tt">${p.tt}</div><div class="wy">Now ${p.id} in the standing rules · signed <span class="ticks" data-tk="${p.rid}">✓</span></div></div>`;
  return `<div class="diffc"><div class="k">AWAITING YOUR SIGNATURE · ${p.id}</div><div class="tt">${p.tt}</div><div class="wy">${p.wy}</div>
  <div class="diff"><div class="lbl">TODAY</div><div class="del"><i>✕</i><span>${p.del}</span></div><div class="lbl">IF YOU APPROVE</div><div class="add"><i>✓</i><span>${p.add}</span></div></div>
@@ -1952,10 +1960,18 @@ function rOwner(){const standing=ORDERS.filter(o=>o.kind==='standing'&&o.st!=='c
  <div class="grp">${RATIFIED.map(r=>`<div class="rl2"><span class="u">${r.txt}<small>${r.plain}</small></span><span class="id">${r.id} · ${r.t}</span></div>`).join('')}
  ${standing.map(o=>`<div class="rl2"><span class="u">Weekly £${o.amt} ${o.sym.split('-')[0]}<small>your standing order — a rule like any other · revoke on Trade</small></span><span class="id">${o.id}</span></div>`).join('')}</div>
  <div class="gh">Receipts &amp; corrections — nothing is ever scrubbed</div>
+ ${/* B-070 / A2 (2026-09-18): one list stood here and it was the in-file fixture on the live page. Two
+      registers now, kept apart on purpose: what YOU signed (the bridge's append-only ledger, L.inputs)
+      and what the VENUE witnessed (the MX-07 chain, L.receipts, with its hashes). */''}
  <div style="padding:0 20px 6px;font-size:11.5px;color:var(--mut)">Errors are corrected in the open: a reversal is filed <i>beside</i> the original, and both stand forever. ${RCP.filter(r=>r.rev).length} correction${RCP.filter(r=>r.rev).length===1?'':'s'} on file.</div>
- <div class="grp">${RCP.slice(0,6).map((r,ix)=>`<div class="rcpr ${r.rev?'rev':''}" onclick="inspR(${ix},this)">
+ <div class="gh" style="font-size:10px">Signed inputs · ${LSRC==='live'?((L.inputs&&L.inputs.ledger)||'ledger state not emitted'):'[SIM] fixture — the bridge is not connected'}</div>
+ <div class="grp">${RCP.length?RCP.slice(0,6).map((r,ix)=>`<div class="rcpr ${r.rev?'rev':''}" onclick="inspR(${ix},this)">
   <div class="l1"><b>${r.id}</b>${r.what}${r.sim?`<span class="simt">SIM</span>`:``}<span class="ticks ${r.st===2?'ok':''}" data-tk="${r.id}">${r.st===0?'✓':'✓✓'}</span></div>
-  <small><span data-rst="${r.id}">${['queued','applied','verified'][r.st]}</span> · ${r.t}${r.rev?' · a reversal — its original sits beside it, both permanent':''}</small></div>`).join('')}</div>`;}
+  <small><span data-rst="${r.id}">${['queued','applied','verified'][r.st]}</span> · ${r.t}${r.rev?' · a reversal — its original sits beside it, both permanent':''}</small></div>`).join(''):`<div class="rcpr"><div class="l1">no signed input on the ledger yet</div></div>`}</div>
+ <div class="gh" style="font-size:10px">Venue chain (MX-07) · posture ${(L.receipts&&L.receipts.posture)||'not emitted'} · ${(L.receipts&&L.receipts.count)||0} rows</div>
+ <div class="grp">${((L.receipts&&L.receipts.recent)||[]).length?L.receipts.recent.map((r,ix)=>`<div class="rcpr" onclick="inspC(${ix},this)">
+  <div class="l1"><b>${r.id}</b>${r.kind}${r.signed?``:`<span class="simt">unsigned</span>`}<span class="ticks ok">⛓</span></div>
+  <small>${r.t} · hash ${r.hash?String(r.hash).slice(0,12)+'…':'not emitted'}${r.prev_hash?' · prev '+String(r.prev_hash).slice(0,12)+'…':''}</small></div>`).join(''):`<div class="rcpr"><div class="l1">no receipt on the chain</div></div>`}</div>`;}
 function rEngineer(){return `
  <div class="brief"><b>Config is law</b> — no flag flips without a signature</div>
  <div class="gh">Ruled settings — the incident\u2019s legacy</div>
@@ -2244,10 +2260,20 @@ function modeSheet(){const s=document.getElementById('modesheet');if(!s)return;
  <div class="mrow" onclick="setMode2('sprint')"><span><b>The Sprint</b><small>fast families only, a loose-change slice with its own stop-out, fires counted as trials</small></span>${TMODE==='sprint'?'<span class="on">✓ current</span>':''}</div>
  <div class="mrow" onclick="moment('The gate reads the register: Hussain\u2019s per-class sign-off — on file for spot crypto and equities; futures per-contract via the conveyor. Matured verdicts gate authority scoring, not live.')" style="opacity:.55"><span><b>Live</b><small>locked — the gate is the sign-off register: per-class on file (spot crypto · equities), futures per-contract. Verdicts gate authority, not live.</small></span><span style="margin-left:auto">🔒</span></div>
  <div style="margin:10px 0 4px;font-size:10px;font-weight:750;letter-spacing:2px;color:var(--kcap)">KILL BOARD — EVERY POT, DISTANCE TO ITS STOP-OUT</div>
- <div class="mrow" style="cursor:default"><span><b>Machine book</b><small>paper · limit 8% · now −1.2% — 6.8% of room</small></span><span class="on" style="color:var(--up)">6.8%</span></div>
+ ${/* B-071 (2026-09-18): this row read "paper · limit 8% · now −1.2% — 6.8% of room" with a green
+      6.8% - three literals on a board headed DISTANCE TO ITS STOP-OUT, reachable from every page.
+      It reads L.perf.dd_now now, the same key the money page's board reads. */
+   (()=>{const ok=(typeof L!=='undefined'&&L.perf&&L.perf.dd_now&&!(typeof lgone==='function'&&lgone('perf')));
+    return `<div class="mrow" style="cursor:default"><span><b>Machine book</b><small>${ok?'paper · no ruled limit (T2 budget gate is the bound) · '+L.perf.dd_now:'drawdown not measured — perf key not emitted this tick'}</small></span><span class="on" style="color:${ok?'var(--up)':'var(--watch)'}">${ok?'measured':'not emitted'}</span></div>`;})()}
  <div class="mrow" style="cursor:default"><span><b>Sprint slice</b><small>no sprint-slice distance is emitted — size and stop-out for this pot are not measured keys</small></span><span class="on" style="color:var(--watch)">not emitted</span></div>
  <div class="mrow" style="cursor:default"><span><b>Manual pot</b><small>standing rules included — they answer to this board like any strategy order</small></span><span class="on">clear</span></div>
- <div class="mrow" style="cursor:default"><span><b>Drill history</b><small>28 Aug — all-flat executed and reversed · time-to-flat 2.1 s measured</small></span><span class="on" style="color:var(--up)">✓</span></div>
+ ${/* B-071 (2026-09-18): "28 Aug — all-flat executed and reversed · time-to-flat 2.1 s measured ✓"
+      was a literal - a drill date, a measurement and a tick that no key carried. The MX-07 chain
+      DOES carry drill receipts (L.receipts.recent, kind 'drill'); the row reads the latest one,
+      and says so when there is none. time-to-flat is not a measured key and is not claimed. */
+   (()=>{const d=((typeof L!=='undefined'&&L.receipts&&Array.isArray(L.receipts.recent))?L.receipts.recent:[]).find(r=>r&&r.kind==='drill');
+    return d?`<div class="mrow" style="cursor:default"><span><b>Drill history</b><small>latest drill receipt on the MX-07 chain · ${d.t} · ${d.id}${d.signed?'':' · unsigned (phase A)'} · time-to-flat is not a measured key</small></span><span class="on" style="color:var(--up)">chained</span></div>`
+            :`<div class="mrow" style="cursor:default"><span><b>Drill history</b><small>no drill receipt on the chain — nothing to show, nothing claimed</small></span><span class="on" style="color:var(--watch)">none</span></div>`;})()}
  <div class="flatzone"><button class="btn w dngr" onclick="allFlat()">All flat — the kill switch</button>
  <div class="btncap">One tap, no confirmation. Every position closes, every order cancels, everything signed. Resuming requires your signature.</div></div>`;
  s.classList.add('show');}
@@ -2296,6 +2322,9 @@ function goalLabel(m){m=m||moneyNow();if(!m.goal)return 'no goal set';
  return m.goal>=1000?'£'+(m.goal/1000)+'k':'£'+m.goal.toLocaleString();}
 /* B-007 fix: the milestone line asserted "first verdicts Sep 16" while L.verdicts.due said
    none scheduled. Read the field; show its head clause. */
+/* B-072 (2026-09-18): 'Sep 16' survived on 14 more render sites after B-007 fixed two (home tile +
+   milestone line). Every audited-page site now reads this helper; the remaining literals are on
+   trade/shadow (D-1, parked by ruling) and in the dead PARTREP table. Pinned by mc_render FORBIDDEN. */
 function nextVerdict(){const d=(typeof L!=='undefined'&&L.verdicts&&L.verdicts.due)||'';
  return d?String(d).split(' — ')[0].split(' (')[0]:'not scheduled';}
 function etaMath(){const need=roadNeed();const depOnly=need?Math.ceil(need/Math.max(1,DEP)):0;
@@ -2330,10 +2359,10 @@ function etaUpd(){const m=etaMath();const e=document.getElementById('etaw');if(!
  if(v==='bars'){const mx=Math.max(m.depOnly,m.p50,1);
  e.innerHTML=head2+`<div class="etabar">
  <div><div class="eb">Certain — deposits alone ${sref('eta')}</div><div class="bar"><i style="width:${(m.depOnly/mx*100).toFixed(0)}%"></i><b>${DEP?m.depOnly+' mo':'—'}</b></div></div>
- <div><div class="eb">If the exams hold — ${APPS[APP].n.toLowerCase()} ${sref('p50')} · unproven until Sep 16</div><div class="bar"><i style="width:${(m.p50/mx*100).toFixed(0)}%"></i><b>~${m.p50} mo · P50</b></div></div>
+ <div><div class="eb">If the exams hold — ${APPS[APP].n.toLowerCase()} ${sref('p50')} · unproven until verdicts mature (${nextVerdict()})</div><div class="bar"><i style="width:${(m.p50/mx*100).toFixed(0)}%"></i><b>~${m.p50} mo · P50</b></div></div>
  <div class="eb" style="padding-top:2px">You control the first bar. The gap between them is what the machine must earn.</div></div>`;return;}
  e.innerHTML=head2+`<div class="ln"><span>Certain — your deposits alone ${sref('eta')}<small>no machine, no assumptions</small></span><b>${DEP?m.depOnly+' mo':'—'}</b></div>
- <div class="ln"><span>If the exams hold — ${APPS[APP].n.toLowerCase()} ${sref('p50')}<small>unproven until verdicts mature · first batch Sep 16</small></span><b>~${m.p50} mo <span style="font-size:11px;color:var(--mut)">P50</span></b></div>
+ <div class="ln"><span>If the exams hold — ${APPS[APP].n.toLowerCase()} ${sref('p50')}<small>unproven until verdicts mature · next: ${nextVerdict()}</small></span><b>~${m.p50} mo <span style="font-size:11px;color:var(--mut)">P50</span></b></div>
  <div class="ln"><span>What you control<small>the deposit is certain; the rest is examined, not promised</small></span><b>the first line</b></div>`;}
 function signDial(b){const id=sign('Adjusted plan: £'+DEP+'/mo · '+APPS[APP].n+' appetite');
  b.outerHTML=`<span style="font-size:12.5px;color:var(--mut)">Signed <span class="ticks" data-tk="${id}">✓</span> · the Mirror reprices tonight</span>`;}
@@ -2355,10 +2384,10 @@ function gOwner2(){
  <div class="gh">The machine, measured — five meters, each with a lever</div>
  <div class="grp">
  ${row('Productivity'+sref('agree'),'41 counted trials this cycle · throughput capped by attention budget, on purpose','41 / cycle','up')}
- ${row('Forecasting','calibration unlocks when the 41 verdicts mature — until then every projection wears grade B','Sep 16','wa')}
+ ${row('Forecasting','calibration unlocks when verdicts mature — until then every projection wears grade B · '+String((typeof L!=='undefined'&&L.verdicts&&L.verdicts.due)||'no verdict store'),nextVerdict(),'wa')}
  ${row('Reactiveness'+sref('catch41'),'event → action median 3.1 s · missed-beat scream: ALV-D1 measured, median 6 m 40 s · last planted failure caught in 41 s','measured','up')}
  ${row('Decision intelligence','finder\u2013exam agreement 62% · 3 of 8 variants killed this batch — the discipline is the intelligence','62%','up')}
- ${row('Time to next milestone','first matured verdicts, Sep 16 — the one meter no lever can shorten: evidence takes time','12 days')}
+ ${row('Time to next milestone','first matured verdicts — the one meter no lever can shorten: evidence takes time · '+String((typeof L!=='undefined'&&L.verdicts&&L.verdicts.due)||'no verdict store'),nextVerdict(),'wa')}
  <div style="padding:10px 16px 12px;font-size:11.5px;color:var(--faint)">Every meter has a lever except the last. Raise the deposit below, or lift the attention budget (a signed change) — and the Mirror reprices the road tonight.</div>
  </div>
  <div class="gh">The gaps — what\u2019s missing, what it costs</div>
@@ -2400,8 +2429,20 @@ function gOwner2(){
  <div class="gh">The kill board — distance to every stop-out</div>
  <div class="grp">
  ${row('Machine book','paper · no ruled limit (T2 budget gate is the bound) · '+((L.perf&&L.perf.dd_now)||'drawdown not measured — perf store absent'),(L.perf&&L.perf.dd_now)?'measured':'gated',(L.perf&&L.perf.dd_now)?'up':'wa')}
- ${row('Sprint slice','£150 · stop-out £120','£23 room','wa')}
- ${row('Live pot','£0 behind the scholar\u2019s gate — nothing to stop','gated')}
+ ${/* A3 (2026-09-18): two literal rows stood here - "£150 · stop-out £120 / £23 room" and a
+      "£0 behind the scholar's gate" pot. B-041 was recorded FIXED on 2026-09-18 but the fix
+      landed in the MODE SHEET's copy of this board, not here; the harness missed it because its
+      forbidden string read "£23 of room" and the page said "£23 room". Measured live before this
+      edit: "£23" and "£150" both on the money page. The board now reads L.envelopes - the per-class
+      T2 budgets (floor, ceiling, used, headroom, state, basis) that ARE emitted - and states the
+      one distance that is not: a per-strategy stop-out (R-CL-16), build order A3b. */
+   (()=>{const env=(typeof lgone==='function'&&lgone('envelopes'))?[]:((L.envelopes&&L.envelopes.length)?L.envelopes:[]);
+    const out=env.map(e=>row(String(e.cls||'class')+' envelope',String(e.basis||'')+(e.sim?' · [SIM] cost model interim':''),
+      e.st==='not-viable'?'not viable':(typeof e.headroom==='number'&&e.headroom>0)?'£'+e.headroom.toLocaleString()+' headroom':String(e.st||'—'),
+      e.st==='open'?'up':'wa'));
+    if(!out.length)out.push(row('Class envelopes','no envelope rows emitted this tick','not emitted','wa'));
+    out.push(row('Per-strategy stop-out distance','not emitted — the R-CL-16 stop-out is computable per paper leg (research/drawdown_limit.calculate) and is build order A3b; no row on this board is a pot-level distance yet','not emitted','wa'));
+    return out.join('');})()}
  <div style="padding:10px 16px;font-size:11.5px;color:var(--faint)">All flat — the kill switch — waits under the mode chip on every page. One tap, no confirmation, signed.</div>
  </div>`;}
 function gEng2(){return `
@@ -2790,7 +2831,7 @@ function crew67(){const cs=L.components;return `
  ${GH('Near-misses & channel silences (item 35)')}
  <div class="grp">${row('The tester’s near-miss density',L.nearmiss.tester,'watch','wa')}${row('Silent channels',L.nearmiss.silences)}</div>
  ${GH('Verdict ledger — maturation & channel scoring (item 36)')}
- <div class="grp">${row('Maturing',L.verdicts.due,'Sep 16','wa')}
+ <div class="grp">${row('Maturing',L.verdicts.due,nextVerdict(),'wa')}
  ${L.verdicts.sample.map(v=>row(v[0],v[1],v[1].startsWith('VIND')?'✓':'✗',v[1].startsWith('VIND')?'up':'dn')).join('')}
  ${row('Channel scores',L.verdicts.channels,'provisional','wa')}</div>
  ${GH('Attestation & authority (items 47–48)')}
@@ -3036,8 +3077,8 @@ shelf('Seven checkers','Alive was only ever one of them',cw?cw+' watch':'all fin
   +row('Spec ↔ code drift',L.arch.drift,hcw(L.arch.drift),hc(L.arch.drift))+row('Governance',L.arch.gov,hcw(L.arch.gov),hc(L.arch.gov))
   +L.arch.props.map(p=>row('Proposal — '+p[0],p[1]+' · '+p[2],'WAITING','wa')).join('')
   +L.arch.blockers.map(b=>row('Blocker — '+b[0],b[1])).join(''))}
- ${shelf('Verdicts, authority & attestation','maturation dates · channel scores · the harness ledger · storm status','Sep 16 · provisional','wa',
-  row('Maturing',L.verdicts.due,'Sep 16','wa')
+ ${shelf('Verdicts, authority & attestation','maturation dates · channel scores · the harness ledger · storm status',nextVerdict()+' · provisional','wa',
+  row('Maturing',L.verdicts.due,nextVerdict(),'wa')
   +L.verdicts.sample.map(v=>row(v[0],v[1],v[1].startsWith('VIND')?'✓':'✗',v[1].startsWith('VIND')?'up':'dn')).join('')
   +row('Channel scores',L.verdicts.channels,'provisional','wa')
   +row('The tester’s near-misses',L.nearmiss.tester,'watch','wa')+row('Silent channels',L.nearmiss.silences)
@@ -3093,7 +3134,7 @@ home67=function(){const g=L.goal;const ask=!!g.deskQ;
  ${GH('The aisles — everything stocked, one tap deep')}
  <div class="grp">
  ${row('Work orders',L.wip.open+' open · runbooks · one-tap fixes','WIP '+L.wip.open,null,`onclick="nav('work')"`)}
- ${row('Strategies & verdicts','the exam record · next verdicts','Sep 16','wa',`onclick="nav('strat')"`)}
+ ${row('Strategies & verdicts','the exam record · next verdicts',nextVerdict(),'wa',`onclick="nav('strat')"`)}
  ${row('Look · Analytics · Edge','where it looks, how it’s doing, what it missed','aisles',null,`onclick="nav('look')"`)}
  ${row('Data · Sharia · Calendar · Settings','the quiet aisles — stocked, waiting','aisles',null,`onclick="nav('data')"`)}
  </div>`;};
@@ -3122,7 +3163,7 @@ vSettings=(f=>function(){return f()+aisle(['posture']);})(vSettings);
 const MOD={
  gaps:{ch:'01',t:'Money',what:'Where your capital sits and how hard it may be pushed. The deposit, the appetite, the envelopes per compliant class, and the distance to every stop-out. Nothing here moves money — it moves the plan, signed.',now:()=>'£'+L.money.total.toLocaleString()+' · appetite '+APPS[APP].n.toLowerCase()},
  parts:{ch:'02',t:'Components',what:'The parts catalogue — every component across the three loops and their guard, each with what it does in one line and its current health word. This chapter is the machine introducing itself. Tap into any part’s lab to check it, try it, or experiment — safely, receipted.',now:()=>L.components.total+' parts · '+L.components.watch+' watch · '+L.components.notGraded+' ungraded'},
- strat:{ch:'03',t:'Strategies',what:'What the machine has built and how it was judged: the exam record gate by gate, the trust report after the pass, the allocation table with its losers kept on the table, and the stress margins. Passing was the easy part — this chapter is where that sentence lives.',now:()=>'41 under exam · verdicts Sep 16'},
+ strat:{ch:'03',t:'Strategies',what:'What the machine has built and how it was judged: the exam record gate by gate, the trust report after the pass, the allocation table with its losers kept on the table, and the stress margins. Passing was the easy part — this chapter is where that sentence lives.',now:()=>'under exam · verdicts: '+nextVerdict()},
  look:{ch:'04',t:'Markets',what:'Where the machine is looking and why: the targeting table with stamps and reasons, the buckets, the fabric’s internals, and the published effects it hunts with citations intact. The adjacent Edge shelf holds the honest scorecard — including what we missed.',now:()=>L.buckets.census},
  rules:{ch:'05',t:'Records',what:'The truth layer: the constitution, every receipt, the trial registry that prices every attempt, and the effect reports that come back to tell you what your signature did. The notebook search opens anything any card cites. Nothing is ever scrubbed.',now:()=>rcpN+' receipts · '+L.trials.eff+' effective trials'},
  crew:{ch:'06',t:'Health & the crew',what:'Who watches whom: the four loops at work, the watchdog above them, the seven checkers grading every part, the verdict ledger where the machine’s own predictions are scored, and the authority each test suite has earned. Work orders and runbooks — the maintenance bench — sit one tap deeper.',now:()=>L.parts.length+' heartbeats · '+(L.heartbeats.missed?L.heartbeats.missed+' missed':'all live')},
@@ -3188,8 +3229,8 @@ crew67=function(){const cw=L.checkers.filter(c=>c[1]!=='fine').length;
   +row('Spec ↔ code drift',L.arch.drift,hcw(L.arch.drift),hc(L.arch.drift))+row('Governance',L.arch.gov,hcw(L.arch.gov),hc(L.arch.gov))
   +L.arch.props.map(p=>row('Proposal — '+p[0],p[1]+' · '+p[2],'WAITING','wa')).join('')
   +L.arch.blockers.map(b=>row('Blocker — '+b[0],b[1])).join(''))}
- ${shelf('Verdicts, authority & attestation','the machine grading its own predictions and its own tests','Sep 16 · provisional','wa',
-  row('Maturing',L.verdicts.due,'Sep 16','wa')
+ ${shelf('Verdicts, authority & attestation','the machine grading its own predictions and its own tests',nextVerdict()+' · provisional','wa',
+  row('Maturing',L.verdicts.due,nextVerdict(),'wa')
   +L.verdicts.sample.map(v=>row(v[0],v[1],v[1].startsWith('VIND')?'✓':'✗',v[1].startsWith('VIND')?'up':'dn')).join('')
   +row('Channel scores',L.verdicts.channels,'provisional','wa')
   +row('The tester’s near-misses',L.nearmiss.tester,'watch','wa')+row('Silent channels',L.nearmiss.silences)
@@ -3235,7 +3276,7 @@ home67=function(){const g=L.goal;const ask=!!g.deskQ;
  <div class="grp">
  ${row('01 · Money','deposit, appetite, envelopes, stop-out distances',MOD.gaps.now(),null,`onclick="nav('gaps')"`)}
  ${row('02 · Components','every part introduced, described, graded — the machine meeting you',MOD.parts.now().split(' · ')[1],'wa',`onclick="nav('parts')"`)}
- ${row('03 · Strategies','the exam record · allocation · stress','Sep 16','wa',`onclick="nav('strat')"`)}
+ ${row('03 · Strategies','the exam record · allocation · stress',nextVerdict(),'wa',`onclick="nav('strat')"`)}
  ${row('04 · Markets','where it looks and why · the edge scorecard','4 on book',null,`onclick="nav('look')"`)}
  ${row('05 · Records','receipts · trials · effects · the notebook',rcpN+' receipts',null,`onclick="nav('rules')"`)}
  ${row('06 · Health & the crew','checkers · verdicts · authority · maintenance','all live','up',`onclick="nav('crew')"`)}
@@ -3506,6 +3547,11 @@ function uiBusy71(){const ae=document.activeElement;
    than show a 2026 fixture as live. Cleared per key the moment it returns. */
 const LGONE=new Set();
 function lgone(k){return LGONE.has(k);}
+/* the fixture's DECLARED key set - the boundary between "empty to the declared shape" and
+   "delete outright" in pullL. Captured at the FIRST successful pull, not at script load:
+   render_pages() completes the fixture after this line runs, and capturing early left `drift`
+   undeclared and deleted (mc_render PR2 found it: driftRows threw on the first run). */
+let LFIX=null;
 /* Neutralise a fixture value to an empty of its own DECLARED shape, recursively.
    Top-level emptying alone left nested reads undefined (L.drift.chain.filter,
    L.money.total.toLocaleString, L.goal.milestones.map …) — 10 render sites still
@@ -3535,8 +3581,17 @@ async function pullL(){try{
     [SIM] badge and nothing to say a key was missing. Prune first, so an absent key is
     absent to every consumer and their guards render it honestly. Only on a successful
     fetch — the offline fixture fallback (LSTATE==='fixture') is untouched by design. */
- Object.keys(L).forEach(k=>{if(!(k in j)){LGONE.add(k);L[k]=lempty(L[k]);}else LGONE.delete(k);});
+ /* 2026-09-18: keys the emit carries that the FIXTURE does not declare (CR-029/CR-030 while
+    proposed) have no declared shape to empty to — they are deleted outright, and recorded. */
+ if(!LFIX)LFIX=new Set(Object.keys(L));
+ Object.keys(L).forEach(k=>{if(!(k in j)){LGONE.add(k);if(LFIX.has(k))L[k]=lempty(L[k]);else delete L[k];}else LGONE.delete(k);});
  Object.assign(L,j);  adApply();
+ /* B-070 fix 2026-09-18: RCP - the signed-inputs register - was the in-file FIXTURE on the LIVE
+    page: four receipts that never happened rendered as 'verified'. On live it is now the bridge's
+    own ledger, carried in L.inputs (CR-030). Rows signed this session (t==='now') stay on top
+    until a later tick carries them back from the ledger; dedupe is by id. Fixture rows go. */
+ if(LSRC==='live'&&L.inputs&&Array.isArray(L.inputs.recent)){const fresh=RCP.filter(r=>r.t==='now');RCP.length=0;fresh.forEach(r=>RCP.push(r));
+  L.inputs.recent.forEach(r=>{if(r&&r.id&&!RCP.some(x=>x.id===r.id))RCP.push({id:String(r.id),what:String(r.what||r.purpose||''),st:0,t:String(r.ts||'').slice(0,10)||'undated',rev:!!r.rev,sim:!!r.sim,requester:r.requester,purpose:r.purpose,object:r.object,ts:r.ts,ledger:true});});}
  if(h!==LHASH67){LHASH67=h;if(!uiBusy71())render();}
 }catch(e){LMISS++;if(LMISS>=3&&LSTATE!=='fixture'&&LSTATE!=='dead'){LSTATE='dead';if(!uiBusy71())render();}
  else if(LSRC!=='fixture'&&LSTATE==='fixture'){LSRC='fixture';if(!uiBusy71())render();}}}
@@ -3693,7 +3748,7 @@ const CMDS=[
  {id:'CMD-001',t:'Run the daily screen',sub:'screen-on-touch over the census \u00b7 deterministic \u00b7 read-only on capital',risk:'none',rev:'full',topic:'run.screen',eta:'~40 s'},
  {id:'CMD-002',t:'Pull market data',sub:'candles + volume where B2 allows \u00b7 witnessed at S3',risk:'none',rev:'full',topic:'run.datapull',eta:'~2 m'},
  {id:'CMD-003',t:'Backtest sweep',sub:'counted trials \u00b7 files a Shadow exam artifact',risk:'none',rev:'full',topic:'run.backtest',eta:'~6 m'},
- {id:'CMD-004',t:'Grade matured verdicts',sub:'first live batch Sep 16 \u00b7 channel scoring begins',risk:'none',rev:'full',topic:'run.grade',eta:'~1 m'},
+ {id:'CMD-004',t:'Grade matured verdicts',sub:'first live batch when verdicts mature \u00b7 channel scoring begins',risk:'none',rev:'full',topic:'run.grade',eta:'~1 m'},
  {id:'CMD-005',t:'Reconcile the ledgers',sub:'broker vs book \u00b7 emits correction.filed on drift \u00b7 a break halts orders',risk:'low',rev:'partial',topic:'run.reconcile',eta:'~1 m'},
  {id:'CMD-006',t:'Export the pack',sub:'JSON now \u00b7 PDF investor pack is a disclosed gap',risk:'none',rev:'full',topic:'run.export',eta:'~20 s'}];
 const OPSTL=['idle','requested','authorised','queued','executing','executed','verified'];
@@ -4012,12 +4067,23 @@ function sqView(v){SQV=v;render();}
    while L.strategies emits HOLDING_AT_T1 and REFUSED. No overlap, so "Live path",
    "Exam road" and "Retired" each returned zero rows and only "All" worked. This classifier
    accepts both vocabularies; unknown values fall to the exam road rather than vanishing. */
-function stClass(st){const s=String(st||'').toUpperCase();
- if(/RETIRED|REFUSED|KILLED|REJECTED/.test(s))return 'retired';
- if(/ALLOCATED|PILOT|PASSED|HOLDING|T1|T2|PAPER|LIVE/.test(s))return 'live';
- return 'exam';}
+/* E5 RULED 2026-09-18 (research/R-RULINGS.md): the TESTER's vocabulary is canonical. The regex
+   that stood here was not only a bridge, it was wrong on the spec: it filed HOLDING_AT_T1 under
+   "Live path" because the string contains T1, while a strategy HELD at T1 paper (T2 sizing NOT
+   VIABLE) is still on the exam road. Membership is now a DECLARED map from the tester's enum
+   (the states scripts/t2_live_run.py writes, the checker's known set, and the emitter's default
+   "T1 paper"), plus the in-file fixture's own design-time words so the offline page classifies
+   unchanged. Anything else lands in a VISIBLE 'unmapped' bucket - a new tester state must be
+   seen, never silently filed. Pinned by mc_render PR5 and its --plant-stclass. */
+const ST_MAP={
+ 'T1 PAPER':'exam','HOLDING_AT_T1':'exam','HOLDING':'exam','DEMOTED':'exam',
+ 'READY_AWAITING_LIVE_FLAG':'live','LIVE_ORDER_SUBMITTED':'live','PROMOTED':'live',
+ 'REFUSED':'retired',
+ 'SPAWNED':'exam','AT STATION':'exam','UNDER EXAM':'exam','PASSED':'live','PILOT-READY':'live','ALLOCATED':'live','RETIRED':'retired'};
+function stClass(st){const s=String(st||'').trim().toUpperCase();return ST_MAP[s]||'unmapped';}
+function stLabel(k){return k==='retired'?'Retired':k==='live'?'Live path':k==='exam'?'Exam road':'Unmapped';}
 function sqRows(){
- let rows=STR73.map((t,i)=>({t,i})).filter(x=>SFC==='All'||(SFC==='Live path'?stClass(x.t.st)==='live':SFC==='Exam road'?stClass(x.t.st)==='exam':stClass(x.t.st)==='retired'));
+ let rows=STR73.map((t,i)=>({t,i})).filter(x=>SFC==='All'||stLabel(stClass(x.t.st))===SFC);
  rows.sort((a,b)=>{const va=sqNum(sqVal(a.t,SQS.col)),vb=sqNum(sqVal(b.t,SQS.col));
   if(va===vb)return String(sqVal(a.t,SQS.col)).localeCompare(String(sqVal(b.t,SQS.col)))*SQS.dir;
   return (va-vb)*SQS.dir;}); /* dir -1 = descending (fitness first), +1 = ascending */
@@ -4048,9 +4114,9 @@ vStrat=function(){const cnt=st=>STR73.filter(t=>t.st===st).length;
        B-056: the colour test compared against the retired/allocated vocabulary the data no
        longer uses, so HOLDING_AT_T1 and REFUSED both rendered muted; it goes through stClass. */
     [...new Set(STR73.map(t=>t.st))].map(st=>{const k=stClass(st);
-     const col=k==='retired'?'var(--faint)':k==='live'?'var(--up)':'var(--mut)';
-     const f=k==='retired'?'Retired':k==='live'?'Live path':'Exam road';
-     return `<span role="button" tabindex="0" title="Filter the databank to ${f}" style="cursor:pointer;font-size:11px;font-weight:650;padding:5px 10px;border-radius:13px;border:1px solid var(--line-strong);color:${col}" onclick="SFC='${f}';render()" onkeydown="if(event.key==='Enter'||event.key===' '){event.preventDefault();SFC='${f}';render()}">${st} \u00b7 ${cnt(st)}</span>`;}).join('')}</div></div>
+     const col=k==='retired'?'var(--faint)':k==='live'?'var(--up)':k==='exam'?'var(--mut)':'var(--watch)';
+     const f=stLabel(k);
+     return `<span role="button" tabindex="0" title="Filter the databank to ${f}" style="cursor:pointer;font-size:11px;font-weight:650;padding:5px 10px;border-radius:13px;border:1px solid var(--line-strong);color:${col}" onclick="SFC='${f}';render()" onkeydown="if(event.key==='Enter'||event.key===' '){event.preventDefault();SFC='${f}';render()}">${st}${k==='unmapped'?' \u00b7 not in the tester\u2019s vocabulary':''} \u00b7 ${cnt(st)}</span>`;}).join('')}</div></div>
  ${/* A9 / A10 - B-060 (1) and (3) fix 2026-09-18: the databank showed 8 strategies and never
       said what they sit against, and never named which gate is doing the refusing. Both are
       already emitted in L.loops and were rendered only on another page. Bound here, where
@@ -4064,7 +4130,7 @@ vStrat=function(){const cnt=st=>STR73.filter(t=>t.st===st).length;
      return out.length?'<div class="grp">'+out.join('')+'</div>':'';})()}
  ${GH('The databank — sortable, viewed, ranked by fitness \u00b7 tap a row for the detailed results')}
  <div class="grp"><div style="display:flex;gap:8px;flex-wrap:wrap;padding:10px 16px 2px">
-  ${Object.keys(SQVIEWS).map(vc).join('')}<span style="flex:1"></span>${['All','Live path','Exam road','Retired'].map(fc).join('')}
+  ${Object.keys(SQVIEWS).map(vc).join('')}<span style="flex:1"></span>${['All','Live path','Exam road','Retired'].concat(STR73.some(t=>stClass(t.st)==='unmapped')?['Unmapped']:[]).map(fc).join('')}
   <button class="btn t s" onclick="sqExport()">Export CSV</button></div>
  <div class="dbkw"><table class="sqt"><thead><tr><th onclick="sqSort('fit')">Strategy</th>
   ${cols.map(c=>`<th onclick="sqSort('${c[0]}')" aria-sort="${SQS.col===c[0]?(SQS.dir<0?'descending':'ascending'):'none'}">${c[1]}${IQKEY[c[0]]?iq(IQKEY[c[0]]):''}${SQS.col===c[0]?(SQS.dir<0?' \u25be':' \u25b4'):''}</th>`).join('')}</tr></thead>
@@ -4073,6 +4139,12 @@ vStrat=function(){const cnt=st=>STR73.filter(t=>t.st===st).length;
  ${GH('The portfolio — the allocated set, merged')}
  <div class="grp">${port.length?port.map(t=>row(t.n,t.w||'\u2014',t.metrics.net,'up')).join(''):row('Nothing allocated','no strategy is at an allocated stage \u2014 the merged report has no members','empty','wa')}
  ${port.length?row('Merged result','no merged portfolio figure is emitted \u2014 the combined book is not a measured key','not emitted','wa'):''}
+ ${/* A4 (2026-09-18), resolved as "confirm none should exist until something is allocated":
+      no strategy is past the T2 gate, so a merged figure over the allocated set would be a
+      figure over nothing. The PAPER book is a different set and IS measured (L.perf, from
+      t1 history) - shown beside the empty set, labelled as paper, never as the portfolio. */
+   (()=>{if(typeof lgone==='function'&&lgone('perf'))return row('Paper book','perf key not emitted this tick','not emitted','wa');
+    const p=(typeof L!=='undefined'&&L.perf)||{};return p.ret?row('Paper book \u2014 not the allocated set',String(p.ret)+(p.worst?' \u00b7 '+p.worst:'')+(p.dd_now?' \u00b7 '+p.dd_now:''),'paper','wa'):'';})()}
  ${NOTE('Merge-to-portfolio, as in the pattern: the combined report of the allocated set \u2014 which here is simply the book, reconciled to receipts by construction.')}</div>
  ${GH('Allocation — the scheduler\u2019s table, losers included')}
  <div class="grp">${L.sched.map(r=>row(r[0],r[1],r[2],r[2].includes('filled')?'up':r[2].includes('pin')?'wa':null)).join('')}</div>
@@ -5183,7 +5255,7 @@ const CUR=[
   chk:{q:'Which of these would the system refuse to build, permanently?',
    o:['A weekly recurring buy','A trigger entry below the mark','Adaptation based on what you look at longest','A stop-limit exit'],a:2,
    why:'Attention/dwell adaptation is refused permanently (MX-14) \u2014 the interface changes from choices, never from surveillance.'}}];
-let VSEL='F1',VQ='',VANS={},VFOLD={Curriculum:1,Constitution:1,Amendments:0,Handbook:0};
+let VSEL='F1',VQ='',VANS={},VFOLD={'ARCH-06':1,Curriculum:1,Constitution:1,Amendments:0,Handbook:0};
 let VDONE={};try{VDONE=JSON.parse(LS72('apexcur')||'{}')}catch(e){}
 function vopen(id){VSEL=id;VQ='';render();}
 function vq(v){VQ=v;render();}
@@ -5191,7 +5263,12 @@ function vfold(k){VFOLD[k]=VFOLD[k]?0:1;render();}
 function vdone(id){VDONE[id]=1;LSet72('apexcur',JSON.stringify(VDONE));render();}
 function vans(id,i){VANS[id]=i;const m=CUR.find(x=>x.id===id);if(m&&i===m.chk.a)vdone(id);else render();}
 function curPct(){const n=CUR.length,d=CUR.filter(m=>VDONE[m.id]).length;return Math.round(d/n*100);}
+function vsecTitle(n){const s=((typeof L!=='undefined'&&L.vault&&L.vault.sections)||[]).find(x=>x.n===n);return s?s.title:'?';}
+/* B1 RULED 2026-09-18 (research/R-RULINGS.md, CR-029): the constitution renders the VAULT. L.vault is
+   the mandated parser's graph over ARCH-06's canonical sections; the 17-clause CL9 layer stays only
+   as a curated summary, keyed to a section where a `sec` field says which (none keyed yet). */
 function vdocs(){const out=[];
+ ((typeof L!=='undefined'&&L.vault&&Array.isArray(L.vault.sections))?L.vault.sections:[]).forEach(s=>out.push({id:'S'+s.n,f:'ARCH-06',t:'§'+s.n+' · '+s.title,txt:(s.file||'')+' cites '+(s.cites||[]).map(x=>'§'+x).join(' ')+' cited by '+s.cited_by+' notes'}));
  CUR.forEach(m=>out.push({id:m.id,f:'Curriculum',t:m.trk+' \u00b7 '+m.t,txt:m.obj.join(' ')+' '+m.body.map(b=>b[0]+' '+b[1]).join(' ')}));
  CL9.forEach(c=>out.push({id:c.id,f:'Constitution',t:c.id+' \u00b7 '+c.t,txt:c.L.join(' ')+' '+c.why+' '+c.alt}));
  [['CA-001','Amendments','CA-001 \u00b7 leverage becomes the line','Split the spot-only gate: leverage is the hard line, the universe widens by admission. Left shorting and unleveraged derivatives open.'],
@@ -5206,7 +5283,7 @@ function vtree(){const docs=vdocs();const q=VQ.trim().toLowerCase();
    <div style="font-size:10px;color:var(--faint);padding:2px 6px 6px">${hits.length} result${hits.length===1?'':'s'}</div>
    ${hits.map(d=>{const i=(d.txt||'').toLowerCase().indexOf(q);const sn=i>=0?d.txt.slice(Math.max(0,i-40),i+70):'';
     return `<div class="vres" onclick="vopen('${d.id}')"><b>${d.t}</b><small>${d.f}${sn?' \u2014 \u2026'+sn+'\u2026':''}</small></div>`}).join('')}`;}
- const folders=['Curriculum','Constitution','Amendments','Handbook'];
+ const folders=['ARCH-06','Curriculum','Constitution','Amendments','Handbook'];
  return `<input class="vsearch" placeholder="Search governance\u2026" value="" oninput="vq(this.value)">
  ${folders.map(f=>{const items=docs.filter(d=>d.f===f);
   return `<div class="vfold ${VFOLD[f]?'open':''}" onclick="vfold('${f}')"><span class="chv">\u25b8</span>${f}<span style="margin-left:auto;color:var(--faint);font-weight:500">${items.length}</span></div>
@@ -5233,12 +5310,23 @@ function vnote(){const m=CUR.find(x=>x.id===VSEL);
    <div style="font-size:13px;color:var(--ink);margin-bottom:4px">${m.chk.q}</div>
    ${m.chk.o.map((o,i)=>`<button class="op ${ans===undefined?'':i===m.chk.a?'right':(ans===i?'wrong':'')}" onclick="vans('${m.id}',${i})">${o}</button>`).join('')}
    ${ans!==undefined?`<div style="font-size:12px;color:var(--mut);margin-top:8px">${ans===m.chk.a?'\u2713 ':'\u2014 '}${m.chk.why}</div>`:''}</div>`;}
+ if(/^S\d+$/.test(VSEL||'')&&typeof L!=='undefined'&&L.vault&&Array.isArray(L.vault.sections)){const n=+VSEL.slice(1);const s=L.vault.sections.find(x=>x.n===n);
+  if(s){const notes=(L.vault.notes||[]).filter(x=>(x.cites||[]).indexOf(n)>=0);const over=CL9.filter(c=>c.sec===n);
+   return `<div class="vh1">§${s.n} · ${s.title}</div>
+   <div class="vmeta"><span class="vpill">ARCH-06 v1.6</span><span class="vpill">${s.file}</span><span class="vpill">${(s.bytes/1024).toFixed(1)} KB</span>${s.ambiguous?'<span class="vpill" style="color:var(--watch)">AMBIGUOUS — two canonical files</span>':''}${s.companions?`<span class="vpill">+${s.companions} companion</span>`:''}</div>
+   <div class="vbody">
+    <p style="color:var(--mut);font-size:12px">The section body is not carried in the ledger (the page refreshes it every 2 s; the architecture is megabytes). CR-029 §3 asks whether a read-only local body route may exist; until ruled, the file is <code>${s.file}</code> under the vault.</p>
+    <h3>Cites</h3><p>${(s.cites||[]).length?s.cites.map(x=>`<span class="wl" onclick="vopen('S${x}')">[[§${x} · ${vsecTitle(x)}]]</span>`).join(' · '):'<span style="color:var(--faint)">no other section</span>'}</p>
+    <h3>Cited by ${s.cited_by} note${s.cited_by===1?'':'s'}</h3><ul>${notes.slice(0,20).map(x=>`<li>${x.file}</li>`).join('')}${notes.length>20?`<li>… and ${notes.length-20} more</li>`:''}</ul>
+    ${over.length?`<h3>Curated summary (this page’s clause layer)</h3>${over.map(c=>`<p><span class="wl" onclick="vopen('${c.id}')">[[${c.id} · ${c.t}]]</span> — ${c.L[Math.min(KLV,c.L.length-1)]}</p>`).join('')}`:`<p style="font-size:11.5px;color:var(--faint)">No curated clause is keyed to this section yet (CR-029: keying pending).</p>`}
+   </div>`;}}
  const c=CL9.find(x=>x.id===VSEL);
  if(c){const dep=c.dep.map(d=>CL9.find(x=>x.id===d)).filter(Boolean);
   return `<div class="vh1">${c.t}</div>
   <div class="vmeta"><span class="vpill">${c.id}</span><span class="vpill">${c.pt}</span>
    <span class="vpill" style="${cl9inForce(c)==='in force'?'color:var(--up);border-color:var(--accent-line)':'color:var(--faint)'}">${cl9inForce(c)}</span>
    <span class="vpill">made by ${c.since}</span>
+   <span class="vpill" style="color:var(--watch)">${typeof c.sec==='number'?'summarises §'+c.sec:'curated summary — not yet keyed to an ARCH-06 section (CR-029)'}</span>
    <span style="margin-left:auto;display:inline-flex;gap:4px">
     <span class="vpill" style="cursor:pointer;${PIT==='now'?'color:var(--accent-hi);border-color:var(--accent-line)':''}" onclick="pitSet('now')">As amended (today)</span>
     <span class="vpill" style="cursor:pointer;${PIT==='enacted'?'color:var(--accent-hi);border-color:var(--accent-line)':''}" onclick="pitSet('enacted')">As first enacted</span></span></div>
@@ -5258,6 +5346,10 @@ function vnote(){const m=CUR.find(x=>x.id===VSEL);
  const doc=vdocs().find(d=>d.id===VSEL);
  return doc?`<div class="vh1">${doc.t}</div><div class="vmeta"><span class="vpill">${doc.f}</span></div><div class="vbody"><p>${doc.txt}</p></div>`:'<div class="vbody">Pick a document.</div>';}
 function vbacklinks(){const m=CUR.find(x=>x.id===VSEL),c=CL9.find(x=>x.id===VSEL);
+ if(/^S\d+$/.test(VSEL||'')&&typeof L!=='undefined'&&L.vault&&Array.isArray(L.vault.edges)){const n=+VSEL.slice(1);const inb=L.vault.edges.filter(e=>e[1]===n).map(e=>e[0]);const notes=(L.vault.notes||[]).filter(x=>(x.cites||[]).indexOf(n)>=0);
+  return `<div class="vrh">${inb.length} section${inb.length===1?'':'s'} cite this</div>${inb.length?inb.map(a=>`<a class="vrl" onclick="vopen('S${a}')">§${a}<small>${vsecTitle(a)}</small></a>`).join(''):'<small style="color:var(--faint)">no other section cites it</small>'}
+  <div class="vrh">${notes.length} note${notes.length===1?'':'s'} cite this</div>${notes.slice(0,12).map(x=>`<a class="vrl">${String(x.file).split('/').pop()}<small>${String(x.file).split('/')[0]}</small></a>`).join('')}
+  <div class="vrh">Source</div><small style="color:var(--faint)">tools/sectiongraph.py — the mandated parser · ${L.vault.ref_edges_total||0} reference edges in the vault in total</small>`;}
  const teaches=c?CUR.filter(x=>x.cl.indexOf(c.id)>=0):[];
  const back=c?cl9back(c.id):[];
  const next=m?CUR.filter(x=>x.pre.indexOf(m.id)>=0):[];
@@ -5290,7 +5382,7 @@ function vVault(){return `${modHead('const')||''}
    So this graph earns its place by computing findings and printing them as sentences beside the
    picture: load-bearing clauses, unenforced rules, untaught rules, orphans, and the longest chain.
    Edges are TYPED (rests-on · amends · teaches · enforces), never generic. No finding, no claim. */
-let GMODE='local',GDEPTH=1,GFIL={rest:1,teach:1,amend:1};
+let GMODE='local',GDEPTH=1,GFIL={rest:1,teach:1,amend:1,cite:1};
 function gmode(m){GMODE=m;render();}
 function gdepth(d){GDEPTH=d;render();}
 function gfil(k){GFIL[k]=GFIL[k]?0:1;render();}
@@ -5298,11 +5390,14 @@ function gEdges(){const E=[];
  if(GFIL.rest)CL9.forEach(c=>c.dep.forEach(d=>E.push({a:c.id,b:d,t:'rest'})));
  if(GFIL.teach)CUR.forEach(m=>m.cl.forEach(c=>E.push({a:m.id,b:c,t:'teach'})));
  if(GFIL.amend)CL9.forEach(c=>c.hist.forEach(h=>E.push({a:h[0],b:c.id,t:'amend'})));
+ if(GFIL.cite&&typeof L!=='undefined'&&L.vault&&Array.isArray(L.vault.edges))L.vault.edges.forEach(e=>E.push({a:'S'+e[0],b:'S'+e[1],t:'cite'}));
+ if(GFIL.cite)CL9.forEach(c=>{if(typeof c.sec==='number')E.push({a:c.id,b:'S'+c.sec,t:'cite'});});
  return E;}
 function gNodes(){const n={};
  CL9.forEach(c=>n[c.id]={id:c.id,k:'clause',st:c.st,t:c.t});
  CUR.forEach(m=>n[m.id]={id:m.id,k:'module',st:'in force',t:m.t});
  CL9.forEach(c=>c.hist.forEach(h=>{if(!n[h[0]])n[h[0]]={id:h[0],k:'amend',st:'in force',t:'amendment'};}));
+ if(typeof L!=='undefined'&&L.vault&&Array.isArray(L.vault.sections))L.vault.sections.forEach(s=>n['S'+s.n]={id:'S'+s.n,k:'section',st:'in force',t:'§'+s.n+' '+s.title});
  return n;}
 function gSub(){const N=gNodes(),E=gEdges();
  if(GMODE==='global')return {N,E};
@@ -5311,6 +5406,13 @@ function gSub(){const N=gNodes(),E=gEdges();
  const N2={};Object.keys(N).forEach(k=>{if(keep[k])N2[k]=N[k];});
  return {N:N2,E:E.filter(e=>keep[e.a]&&keep[e.b])};}
 function gFindings(){const N=gNodes(),E=gEdges();const out=[];
+ if(typeof L!=='undefined'&&L.vault&&Array.isArray(L.vault.sections)&&L.vault.sections.length){const v=L.vault;const h=v.hottest||[];
+  out.push(['ok','The vault, measured',`${v.sections.length} canonical ARCH-06 sections · ${v.ref_edges_total||0} reference edges · ${(v.notes||[]).length} citing notes · drawn: ${(v.edges||[]).length} section→section edges (notes are listed on each section, not drawn)`]);
+  if(h.length)out.push(['ok','Most cited',h.slice(0,5).map(x=>`<b>§${x[0]}</b> (${x[1]}×)`).join(', ')+' — change these and the blast radius is widest.']);
+  const o=v.orphans||[];out.push(o.length?['gap','Uncited sections',o.map(x=>'§'+x).join(', ')+' have no inbound citation outside the index — orphans by the mandated tool’s own rule.']:['ok','Citation','every section is cited by at least one non-index note.']);
+  const keyed=CL9.filter(c=>typeof c.sec==='number').length;
+  out.push(keyed<CL9.length?['gap','Curated layer',`${keyed} of ${CL9.length} curated clauses are keyed to a § section; the rest stand beside the constitution rather than under it (CR-029).`]:['ok','Curated layer','every curated clause is keyed to a section.']);}
+ else out.push(['gap','The vault','L.vault is not emitted this tick — what follows is the curated clause layer only, not ARCH-06.']);
  const load={};Object.keys(N).forEach(k=>load[k]=0);
  CL9.forEach(c=>c.dep.forEach(d=>{load[d]=(load[d]||0)+1;}));
  const top=Object.keys(load).filter(k=>N[k]&&N[k].k==='clause').sort((a,b)=>load[b]-load[a]).slice(0,3).filter(k=>load[k]>0);
@@ -5352,7 +5454,7 @@ function gDraw(){const cv=document.getElementById('gcv');if(!cv)return;
    P[e.a].x+=dx/d*f;P[e.a].y+=dy/d*f;P[e.b].x-=dx/d*f;P[e.b].y-=dy/d*f;});
   ids.forEach(a=>{P[a].x+=(W/2-P[a].x)*0.008;P[a].y+=(H/2-P[a].y)*0.008;
    P[a].x=Math.max(28,Math.min(W-28,P[a].x));P[a].y=Math.max(20,Math.min(H-20,P[a].y));});}
- const col={rest:AC,teach:MUT,amend:WA};
+ const col={rest:AC,teach:MUT,amend:WA,cite:((getComputedStyle(document.documentElement).getPropertyValue('--up')||'').trim()||AC)};
  E.forEach(e=>{if(!P[e.a]||!P[e.b])return;
   g.strokeStyle=col[e.t]+'66';g.lineWidth=e.t==='rest'?1.4:1;
   if(e.t==='teach'){g.setLineDash([3,3]);}else{g.setLineDash([]);}
@@ -5384,11 +5486,13 @@ function gPanel(){const {N,E}=gSub();const f=gFindings();
   <button class="${GFIL.rest?'on':''}" onclick="gfil('rest')">rests-on</button>
   <button class="${GFIL.teach?'on':''}" onclick="gfil('teach')">teaches</button>
   <button class="${GFIL.amend?'on':''}" onclick="gfil('amend')">amends</button>
+  <button class="${GFIL.cite?'on':''}" onclick="gfil('cite')">cites (§→§)</button>
   <span style="margin-left:auto">${Object.keys(N).length} nodes \u00b7 ${E.length} edges</span></div>
  <canvas id="gcv" style="width:100%;height:300px;cursor:pointer" aria-label="governance graph \u2014 every relationship it draws is also written in the findings below" onclick="gClick(event)"></canvas>
  <div class="gleg"><span><i style="background:var(--accent-hi)"></i>rests on (clause \u2192 clause)</span>
   <span><i style="background:var(--mut)"></i>teaches (module \u2192 clause)</span>
   <span><i style="background:var(--watch)"></i>amends</span>
+  <span><i style="background:var(--up)"></i>cites (section → section, from the vault)</span>
   <span>node size = how many clauses rest on it</span></div>
  <div class="gfind"><div style="font-size:9.5px;font-weight:750;letter-spacing:1px;color:var(--kcap);margin-bottom:4px">WHAT THE GRAPH FOUND \u2014 IN WORDS</div>
   ${f.map(x=>`<div class="f"><span class="sev ${x[0]}">${x[0]==='gap'?'GAP':'OK'}</span><b>${x[1]}:</b> ${x[2]}</div>`).join('')}
