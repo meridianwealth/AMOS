@@ -1927,7 +1927,9 @@ let PENDR=[
   del:'Strategies carry no speed classification.',add:'Every strategy is labelled fast / daily / slow at birth; all reports split by this label.',st:0},
  {id:'AUT-1',tt:'Let the machine renew routine data licences alone',wy:'Step one of the autonomy ladder — it has been right 14 of 14 times on this decision type.',
   del:'All renewals, however routine, wait for your tap.',add:'Renewals under £5/month with a 14+ clean record auto-approve; everything else still waits for you. Revocable any time.',st:0}];
-function apprR(ix,b){const p=PENDR[ix];const id=sign('Ratified '+p.id+' — '+p.tt);p.st=1;p.rid=id;render();moment('Merged into the constitution · '+id);}
+function apprR(ix,b){const p=PENDR[ix];if(!p)return;const id=sign('Ratified '+p.id+' — '+p.tt,'ruling');p.st=1;p.rid=id;
+ try{const s=signedHere();s[p.id]=id;LSet72('apexsigned',JSON.stringify(s));}catch(e){}
+ render();moment('Signature filed as '+id+' in the bridge’s ledger — nothing is merged here; the CR’s status line and the ledger addendum are the record, applied by the next session.');}
 function questR(ix){const p=PENDR[ix];QUOTE={rule:true,label:p.id,tx:p.tt};renderQchip();
  const q=document.getElementById('q');if(q){q.value='Question on '+p.id+': ';q.focus();}}
 function inspR(ix,el){const r=RCP[ix];const ex=el.querySelector('.rawrec');if(ex){ex.remove();return;}
@@ -1940,7 +1942,7 @@ function inspR(ix,el){const r=RCP[ix];const ex=el.querySelector('.rawrec');if(ex
    inspector shows them; it never computes one. */
 function inspC(ix,el){const r=((typeof L!=='undefined'&&L.receipts&&L.receipts.recent)||[])[ix];if(!r)return;const ex=el.querySelector('.rawrec');if(ex){ex.remove();return;}
  el.insertAdjacentHTML('beforeend',`<div class="rawrec">${JSON.stringify({record:r.id,kind:r.kind,witnessed:r.t,seq:r.seq,hash:r.hash||'not emitted',prev_hash:r.prev_hash||'not emitted',signed:!!r.signed,chain:'MX-07 phase A - posture '+((L.receipts&&L.receipts.posture)||'?'),source:'data/receipts/chain.jsonl via L.receipts'},null,1)}</div>`);}
-function diffCard(p,ix){if(p.st)return `<div class="diffc" style="border-color:var(--line)"><div class="k" style="color:var(--up)">MERGED</div><div class="tt">${p.tt}</div><div class="wy">Now ${p.id} in the standing rules · signed <span class="ticks" data-tk="${p.rid}">✓</span></div></div>`;
+function diffCard(p,ix){if(p.st)return `<div class="diffc" style="border-color:var(--line)"><div class="k" style="color:var(--up)">SIGNATURE FILED</div><div class="tt">${p.tt}</div><div class="wy">${p.id} — your signature is on the inputs ledger${p.rid?' as '+p.rid:''}${p.ledger?' (read back from the ledger)':' (this device; the ledger carries it on the next tick)'} · not merged: the CR’s status line and the ledger addendum are the record <span class="ticks" data-tk="${p.rid}">✓</span></div></div>`;
  return `<div class="diffc"><div class="k">AWAITING YOUR SIGNATURE · ${p.id}</div><div class="tt">${p.tt}</div><div class="wy">${p.wy}</div>
  <div class="diff"><div class="lbl">TODAY</div><div class="del"><i>✕</i><span>${p.del}</span></div><div class="lbl">IF YOU APPROVE</div><div class="add"><i>✓</i><span>${p.add}</span></div></div>
  <div style="display:flex;gap:10px;align-items:center;margin-top:12px"><button class="btn" onclick="apprR(${ix},this)">Approve — merge it</button><button class="btn t s" onclick="questR(${ix})">Question</button></div></div>`;}
@@ -3620,7 +3622,17 @@ function adRegistry(){const c=(typeof L!=='undefined')&&L.components;if(!c||!Arr
    both sides, under a button reading "Approve — merge it". Asking for a signature on an
    empty diff is the defect. Neither L.tasks nor L.inbox carries a before/after, so nothing
    qualifies; an amendment enters this queue only when it brings a real diff. */
+/* B4 (2026-09-18, charter build order; B-043/B-044): the approval queue is the set of PROPOSED CRs the
+   emitter projects into L.inbox with a REAL diff (s2 'TODAY: ...', s3 'IF SIGNED: ...'). The store an
+   approval writes to is the bridge's append-only inputs ledger (sign() already POSTs there); the
+   emitter reads the signature back into s1, so it survives a reload without this page holding it.
+   Nothing here merges anything: the CR status line and the ledger addendum are the record. */
+let SIGNED_HERE=null;function signedHere(){if(!SIGNED_HERE){try{SIGNED_HERE=JSON.parse(LS72('apexsigned')||'{}');}catch(e){SIGNED_HERE={};}}return SIGNED_HERE;}
 function adPending(){const out=[];
+ ((typeof L!=='undefined'&&Array.isArray(L.inbox))?L.inbox:[]).forEach(x=>{
+  if(!x||!/^C[AR]-\d+ · /.test(String(x.t||''))||!/^TODAY:/.test(String(x.s2||'')))return;
+  const id=String(x.t).split(' · ')[0],tt=String(x.t).slice(id.length+3);const filed=/signature filed at the UI as (inp-[\w-]+)/.exec(String(x.s1||''));const here=signedHere()[id];
+  out.push({id,tt,wy:String(x.s1||''),del:String(x.s2).replace(/^TODAY:\s*/,''),add:String(x.s3||'').replace(/^IF SIGNED:\s*/,''),st:(filed||here)?1:0,rid:filed?filed[1]:(here||null),src:'inbox',ledger:!!filed});});
  ((typeof L!=='undefined'&&Array.isArray(L.tasks))?L.tasks:[]).forEach(t=>{
   if(!t)return;const del=String(t.del||''),add=String(t.add||'');
   if(!del&&!add)return;                       /* no diff -> not an amendment */

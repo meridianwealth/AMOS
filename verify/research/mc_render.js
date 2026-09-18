@@ -49,6 +49,7 @@ const PLANT_VAULT = process.argv.includes("--plant-vault");
 const PLANT_BODY = process.argv.includes("--plant-body");
 const PLANT_KEY = process.argv.includes("--plant-key");
 const PLANT_WALK = process.argv.includes("--plant-walk");
+const PLANT_MERGE = process.argv.includes("--plant-merge");
 
 const PAGES = ["home", "feed", "ops", "parts", "rules", "const", "strat",
                "gaps", "crew", "data", "work"];
@@ -89,6 +90,8 @@ const FORBIDDEN = [
   ["ETH-USD @ 2,980",            "B-070 fixture receipt rendered as verified on the live page"],
   ["cancelled protect on ETH-USD", "B-070 fixture reversal rendered on the live page"],
   ["crypto majors treatment",    "B-070 fixture receipt rendered as verified on the live page"],
+  ["Merged into the constitution", "B-044 an approval that merged nothing claimed a merge"],
+  ["in the standing rules " + String.fromCharCode(183) + " signed", "B-044 the merged-card copy"],
   ["not in the tester",          "E5 — an unmapped stage bucket must not appear under the served enum (PR5 plants one on purpose)"],
 ];
 
@@ -120,6 +123,14 @@ if (PLANT_DOSS) {
   if (planted === uiBackup) { console.error("FAIL: dossC plant did not apply"); process.exit(1); }
   fs.writeFileSync(UI, planted);
   console.log("(planted defect active: dossC indexes CATALOG50 again — B-069)");
+}
+if (PLANT_MERGE) {
+  // B-044 replant: the approval toast claims a merge again.
+  uiBackup = fs.readFileSync(UI, "utf-8");
+  const planted = uiBackup.replace("render();moment('Signature filed as '+id+", "render();moment('Merged into the constitution " + String.fromCharCode(183) + " '+id+");
+  if (planted === uiBackup) { console.error("FAIL: merge plant did not apply"); process.exit(1); }
+  fs.writeFileSync(UI, planted);
+  console.log("(planted defect active: the approval claims a merge again - B-044)");
 }
 if (PLANT_WALK) {
   // B3 replant: the drift findings stop reading the walk (every section reads as unwalked).
@@ -475,6 +486,32 @@ async function pr8(page){
   if (t2.includes("sections measured against the repo")) fail("PR8", "vault absent but the drift section still claims a walk");
 }
 
+// PR9 APPROVAL (B4). A PROPOSED CR served as an inbox row must become a card with its TODAY / IF SIGNED
+// text; approving it must file a receipt whose payload names the CR, and must never claim a merge.
+// Plant: --plant-merge.
+async function pr9(page){
+  const L = JSON.parse(JSON.stringify(baseL));
+  L.inbox = [{ t: "CR-901 " + String.fromCharCode(183) + " the widget key", st: "unread", s1: "Awaiting your signature", s2: "TODAY: the contract as it stands - unsigned", s3: "IF SIGNED: New top-level key widget {a, b}" }].concat(L.inbox || []);
+  serve(L);
+  await page.reload({ waitUntil: "load" });
+  await page.evaluate(() => { try { localStorage.removeItem('apexsigned'); } catch(e){} try { nav('rules'); } catch(e){} });
+  await settle(page);
+  const r = await page.evaluate(() => {
+    const before = document.body.innerText;
+    let toast = "", what = "", err = null;
+    try { apprR(0, null); toast = document.getElementById("mom").textContent; what = RCP[0] ? RCP[0].what : ""; } catch (e) { err = e.message; }
+    return { before, toast, what, err, after: document.body.innerText };
+  });
+  if (!r.before.includes("AWAITING YOUR SIGNATURE " + String.fromCharCode(183) + " CR-901")) fail("PR9", "the served PROPOSED CR did not become an approval card");
+  if (!r.before.includes("New top-level key widget")) fail("PR9", "the IF SIGNED text is not on the card");
+  if (r.err) fail("PR9", "apprR threw: " + r.err);
+  if (!/^Ratified CR-901/.test(r.what)) fail("PR9", `approval did not file a receipt naming the CR (got "${r.what.slice(0,40)}")`);
+  if (/merged into/i.test(r.toast)) fail("PR9", "the approval toast claims a merge (B-044)");
+  if (!/nothing is merged/i.test(r.toast)) fail("PR9", "the approval toast does not say nothing is merged");
+  if (!r.after.includes("SIGNATURE FILED")) fail("PR9", "the card does not show the filed signature");
+  await page.evaluate(() => { try { localStorage.removeItem('apexsigned'); } catch(e){} });
+}
+
 // ---------- main ----------
 (async () => {
   if (!(await waitUp())) { console.error("FAIL: bridge did not come up on port " + PORT); restore(); bridge.kill(); process.exit(1); }
@@ -498,6 +535,7 @@ async function pr8(page){
     await pr6(page);
     await pr7(page);
     await pr8(page);
+    await pr9(page);
   } finally {
     await browser.close(); bridge.kill(); restore();
     try { fs.rmSync(scratch, { recursive: true, force: true }); } catch(e){}
@@ -509,5 +547,5 @@ async function pr8(page){
     console.log(`MC-RENDER RED — ${failures.length} violation(s) (${shown.length} distinct); replay from seed ${SEED}`);
     process.exit(1);
   }
-  console.log(`MC-RENDER GREEN — seed ${SEED}, N=${N} PR1 trials, PR2 over ${Object.keys(baseL).length-1} keys x ${PAGES.length} pages, PR3 sensitivity, PR4 identity, PR5 vocab (${VOCAB.length} states + 1 unknown), PR6 vault (${(baseL.vault&&baseL.vault.sections||[]).length} sections), PR7 keying, PR8 walk`);
+  console.log(`MC-RENDER GREEN — seed ${SEED}, N=${N} PR1 trials, PR2 over ${Object.keys(baseL).length-1} keys x ${PAGES.length} pages, PR3 sensitivity, PR4 identity, PR5 vocab (${VOCAB.length} states + 1 unknown), PR6 vault (${(baseL.vault&&baseL.vault.sections||[]).length} sections), PR7 keying, PR8 walk, PR9 approval`);
 })().catch(e => { console.error("HARNESS ERROR:", e.message); restore(); bridge.kill(); process.exit(1); });

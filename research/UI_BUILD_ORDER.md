@@ -405,3 +405,21 @@ calendar/edge/shadow/work) — three `Sep 16` literals and one `£150 in the
 sprint pot` literal were SEEN on trade/shadow by a global scan and left as
 found. D-2 unchanged; one OneClick note recorded: `PROMOTED`, `DEMOTED`,
 `HOLDING` are in the checker's known set and have no writer.
+
+---
+
+# ADDENDUM 3 — 2026-09-18: Tier B closed
+
+| Item | Now |
+|---|---|
+| B1 vault emitter | **DONE** (CR-029 signed; body route lawful, law 1 amended) |
+| B2 §-reference graph | **DONE** — typed `cite` edges, 51 section nodes, findings in words |
+| B3 drift against the vault | **DONE** — per-section walk; 7 uncited, 6 unpinned named live |
+| B4 rules store | **DONE** — the inputs ledger, projected; no vault writer; `_cr_counts` first-line blindness fixed |
+| D1 depth-graded strings | **unblocked** — written against sections (13 keyed); still content work |
+| **B5 NEW** | the 7 sections no repo artefact cites (§26, §38, §42, §45, §47, §48, §49): each is a citation gap or a mechanism gap — one work order each, owner: the nightly (H35a's class) |
+| **B6 NEW** | the 6 implemented-unpinned sections: a test citing each, or a stated reason none is owed |
+
+Tier C stands as listed (C1 executor, C2 check runner, C3 learners, C4 alive
+cadence, C5 crew probes, C6 crew narrative, C7 earned cap, C8 gate-calibration
+surface (needs Hussain's spec), C9, C10, C11).

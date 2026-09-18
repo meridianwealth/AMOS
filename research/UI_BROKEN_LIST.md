@@ -2572,3 +2572,69 @@ GREEN on the fresh emit ("matches contract 1.11.0, 62 required keys").
 **Still open from this track:** keying the 17 curated clauses to their §NN
 (content research — D1 prep, now unblocked), B3 (drift against the vault),
 B4 (rules store; not a vault writer), A3b, A12, Tier C.
+
+# DISPOSITIONS — 2026-09-18, Tier B closed: clauses keyed, drift walks the vault, approvals write to the ledger
+
+Method as ruled: research graded from the vault's own lines, predictions
+written before each harness run, a plant for every new property.
+
+## Clause keying (CR-029 signed: "kept, keyed") — DONE
+
+Each of the 17 curated clauses now carries `sec` (an ARCH-06 section), `rec`
+(a charter record) and `key_basis` (the vault line found, verbatim). Measured:
+**13** summarise a section (§3, §12 ×4, §18, §29, §31, §35, §43, §46, §51,
+X-1→§3), **3** rest on a charter record only (C-1.2 CA-002, C-2.1 the
+screen-on-touch obligation, C-5.1 law 7 — no ARCH-06 section states them;
+searched 2026-09-18), **1** rests on nothing found: **C-5.2 "Weight follows
+importance"** — a page-design preference pinned by one sweep check. Per
+CR-029's signed text it is **retired** (kept on the record, marked, never
+deleted). C-2.3's enforcing check named the sweep assertion E1 removed; it
+now names the replacement. Pinned: `mc_render` PR7 (`--plant-key` → RED,
+"C-6.1 keyed to §99, which the vault does not carry").
+
+## B3 — drift against the vault (B-015 / B-032) — DONE
+
+The drift section reported "6/6 chains complete" over six invented ids. The
+emitter now WALKS the vault: per canonical section, the code files citing
+`§N` (adaptive_apex / scripts / tools — 528 files), the test files citing it
+(318), the packages the RATIFIED governance register maps to it, and a state
+in words. Measured live, 51 sections: **29 implemented and pinned · 6
+implemented but pinned by no test (§11, §12, §20, §22, §24, §50) · 9 governed
+by the register only · 7 cited by no repo artefact (§26, §38, §42, §45, §47,
+§48, §49).** Limit stated in the emit: prose citations ("section 46") are not
+counted. The six hand-declared CR-008 chains stay, labelled as what they are.
+Pinned: PR8 (`--plant-walk` → RED, every uncited section named as missing).
+The first PR8 draft read the records page; the panel lives on HOME's desk
+panel — corrected, recorded.
+
+## B4 — the rules store an approval writes to (B-044) — DONE, and a blindness found
+
+**The store is the bridge's own append-only inputs ledger** (charter law 6),
+projected by the emitter; nothing new was built to hold it and nothing writes
+the vault. A PROPOSED CR becomes an inbox row with a REAL diff (`TODAY:` /
+`IF SIGNED:` from the CR's own "What changes"); the approval card is built
+from that; "Approve" files a receipt whose payload names the CR, the toast
+says **nothing is merged here** — the CR's status line and the ledger addendum
+are the record — and the emitter reads the filed signature back from the
+ledger on the next tick so it survives a reload.
+
+**Found on the way, fixed, tested:** `_cr_counts` read a CR's FIRST LINE for
+"PROPOSED", and every real CR carries its status on line 3 — so no real draft
+ever reached the owner's task list or the approval queue. The queue was blind
+by construction, which is why B-043 saw only inbox items in it.
+
+Pinned: PR9 (a served PROPOSED CR must become a card with its IF SIGNED text,
+approving it must file `Ratified CR-…` and must never claim a merge;
+`--plant-merge` → RED). Forbidden: "Merged into the constitution".
+
+## Gates after Tier B
+
+```
+sweep          306 PASS / 0 FAIL — GREEN
+charter_audit  GREEN
+mc_adapter     GREEN (N=300)
+mc_render      GREEN — PR1–PR9; plants key/walk/merge each RED
+check_contract GREEN (contract 1.11.0, 62 required keys)
+OneClick suite 4,528 passed / 7 skipped / 1 failed = test_l_metamorphic byte-identical
+               (passes in isolation; the live-store flake, addendum 312 correction)
+```
