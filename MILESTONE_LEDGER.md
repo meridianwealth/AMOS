@@ -32080,3 +32080,104 @@ NOT RECOMMENDED HERE beyond naming them; no evidence has been gathered on
 which is right, and gathering it is the next step if Hussain wants one.
 
 STATUS: diagnostic only. No code changed. The build order stands at 1-12.
+
+
+## Addendum 300 — THE GREY-WRITER QUESTION, MEASURED AND BREAK-TESTED: the drift I reported was NOT drift, "leave it" cannot be refuted on harm, and the one thing that IS a defect is in the LEDGER (2026-09-18)
+
+THE INSTRUCTION (Hussain, in session): "measure which is right then and do
+proper research and breaktesting of your proposal before proposing."
+Addendum 299 named three options and recommended none. This entry measures
+them. `scripts/mc_grey_writer_decision.py` (six arms, committed) was built
+to REFUTE the proposal, not to support it, and it refuted part of it.
+
+THE HARNESS FOUND TWO OF ITS OWN DEFECTS FIRST, both kept in the file.
+Run 1 printed RED on ARM 1 because the harness NAMES every grey header in
+order to hunt for readers, and so found ITSELF — the measurement looking in
+the mirror. Run 1's ARM 2 printed nothing at all: it passed `--timeout`,
+which this environment's pytest does not provide, so the run aborted and an
+empty output was scored as "nothing broke". That is the worst failure an
+ablation arm can have — a silent pass — and it would have been read as
+evidence. Both fixed, both documented in the file rather than quietly
+corrected.
+
+ARM 1 — READERS. Nothing reads any of the four grey columns. `F26 Status`,
+`F26 Status reason`, `F25 Running score` and `Counterparty act` have NO
+reader in `adaptive_apex/`, `scripts/` or `tools/`. The only other code
+naming them is `regenerate_scorecard.py`, which OVERWRITES two.
+
+ARM 2 — ABLATION, RUN FOR REAL. With `write_grey` stubbed to a no-op the
+full suite reports 5 failed, 4370 passed, 7 skipped, and every failure is
+in `tests/test_grey_writer.py` — the writer's own tests. Nothing else in
+4,375 tests observes the write.
+
+ARM 3 — RECONSTRUCTIBILITY. All four columns rebuild from ledgers for 8 of
+8 strategies in the tester registry: status from `registry.jsonl` +
+`t2_status.json`, its reason from `t2_status.json`, the score and the
+counterparty act from `telemetry.jsonl`.
+
+ARM 4 — RELIABILITY. 528 of 1,499 grey writes (35.2%) NEVER LANDED.
+`write_grey` raises `GreyBoundary` on `PermissionError` — the workbook
+locked because a human has it open in Excel — and the loop continues. A
+store that silently stops accepting writes whenever someone opens a file
+is not a store.
+
+ARM 5 — AND IT CUT AGAINST ME. Addendum 299 reported that the copy "has
+already drifted" and quoted three strategies. THAT WAS WRONG, and this arm
+is why the harness exists. Of 8 live rows, 5 are a faithful rounded copy
+and 3 differ — and all 3 are explained by ENCODING, not by a lost write.
+Unexplained drift: ZERO. The workbook records a BLANK where the ledger
+records 0.0, because `scripts/t1_paper_run.py:110` writes
+`running_score=score if score is not None else 0.0`. The two stores
+disagree about how to say "nothing yet", and THE LEDGER IS THE LOSSY ONE.
+I had the direction backwards.
+
+ARM 6 — THE HONEST COUNTER-CASE, which is the finding that matters most.
+Nothing reads grey; no unexplained drift exists; and the single route from
+a running score to a retirement, `running_score_fell`, has never been True
+in any ledger row because NOTHING COMPUTES IT (`decay_monitor.py:119` only
+reads the field from an intake row; no producer sets it). So a wrong grey
+value corrupts NO decision today. **"Leave it" cannot be refuted on harm.**
+Any case for retiring the writer rests on cost and on R-002's shape, and
+claiming urgency would be overclaiming.
+
+RESEARCH, and its limit stated honestly. The estate's OWN ratified
+precedent is directly on point and is stronger than anything external: the
+cost registry enforces "no default, no nearest match, no silent zero"
+(CLAUDE.md, Earned state), and `t1_paper_run.py:110` is a silent zero of
+exactly that kind. R-002 — one quantity, one home — is the defect this
+programme exists to fix and is why a second copy needs a reason to exist.
+The external literature on dual writes (two stores, no transaction,
+guaranteed eventual divergence) is consistent with this and is cited FROM
+KNOWLEDGE, not fetched: this session's web-search budget was exhausted
+before the sweep ran, and no external source was read. Labelled so nobody
+mistakes it for a verified citation.
+
+THE PROPOSAL, narrowed by its own break-test, in two SEPARABLE parts.
+
+PART 1 — FIX THE SILENT ZERO. NO RULING NEEDED; it is a defect by the
+estate's own standing rule. `scripts/t1_paper_run.py:110` must write the
+absent score as absent, so `telemetry.jsonl` can distinguish "scored zero"
+from "never traded". This is worth doing WHATEVER is decided about the
+workbook, because the ledger IS read and the workbook is not. It is also a
+PRECONDITION: retiring the writer first would destroy the blank cell, which
+is currently the only place that distinction survives. ~half a day, plus a
+test that a never-traded strategy reads absent and not zero.
+
+PART 2 — RETIRE THE GREY WRITER. HUSSAIN'S RULING, because the four-column
+contract is ratified (R-CL-17/20, T-R10) and retiring a writer is a
+governance act, not a tidy-up. The case, stated at its true strength and no
+higher: no reader, nothing breaks but its own tests, everything
+reconstructible, a third of writes silently lost — against a cost of zero
+harm today. I recommend it, at LOW confidence and AFTER part 1, and the
+honest alternative is to leave it: the workbook stays a human-readable
+report and the only price is a write that fails a third of the time on data
+nobody reads.
+
+WHAT I DO NOT RECOMMEND, having measured it: option (c), giving grey a
+reader by scheduling the reconciliation. It would guard a quantity that no
+decision consumes, and arm 5 shows it would currently report three
+"disagreements" that are an encoding artifact — a monitor that cries wolf
+on its first run.
+
+STATUS: measured, break-tested, proposed. Part 1 awaits nothing but a cue;
+part 2 awaits Hussain's ruling. Build order unchanged at 1-12.
