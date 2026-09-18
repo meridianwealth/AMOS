@@ -135,3 +135,22 @@ def test_the_summary_run_names_the_placeholders_and_the_rulings():
     assert "RULED FIGURES CITED IN CODE" in out
     assert "SELF-DECLARED PLACEHOLDERS" in out
     assert "--check" in out
+
+
+
+# ---- item 6 (addendum 305): the package list is derived, recursively
+
+def test_6_the_inventory_sees_the_cusum_it_could_not_see_before():
+    """The regression that motivated item 6: `--check cusum` returned no
+    match while the CUSUM sat in testing/promotion_judge.py."""
+    out = run("--check", "cusum").stdout
+    assert "promotion_judge.py" in out
+    assert "READ THESE BEFORE BUILDING" in out
+
+
+def test_6_nested_packages_are_scanned_and_exclusions_are_stated():
+    src = TOOL.read_text(encoding="utf-8")
+    assert "def packages()" in src and "PACKAGES_EXCLUDED" in src
+    out = run("--check", "DOUBLE_LOOP").stdout
+    assert "health/checkers/double_loop.py" in out, (
+        "a module two levels down must be reachable without editing the tool")

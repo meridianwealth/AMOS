@@ -33,6 +33,13 @@ import time
 
 ROOT = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
 PID_DIR = os.path.join(ROOT, "data", "daemon")
+#: The closure walker lives in the REAL repo (this file's own tree), which
+#: is deliberately not `ROOT`: tests redirect ROOT to a temp dir and must
+#: still import it. `_watched` computes the closure relative to ROOT, so a
+#: redirected root simply yields an empty derivation.
+_REAL_REPO = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
+if _REAL_REPO not in sys.path:
+    sys.path.insert(0, _REAL_REPO)
 PY = sys.executable
 
 #: The standing loops, by name -> (script, args, log). One place, so a
@@ -63,8 +70,26 @@ _SHARED_WATCH = (
 
 
 def _watched(name: str) -> list:
+    """The loop's own script, the hand-listed shared floor, AND every
+    first-party file the script reaches by import or subprocess - DERIVED,
+    never hand-maintained (item 6, addendum 305). Measured before the
+    change: 28 of 174 commits in 30 days changed code the tester ran and
+    the hand list restarted it for none of them. The hand list stays as an
+    explicit floor so nothing it watched is ever lost by derivation."""
     argv, _log = LOOPS[name]
-    return [argv[0]] + list(_SHARED_WATCH)
+    watched = [argv[0]] + list(_SHARED_WATCH)
+    try:
+        from adaptive_apex.governance.import_closure import closure_relpaths
+        derived = closure_relpaths([argv[0]], ROOT)
+    except Exception:            # never let the watch break a restart
+        derived = []
+    seen = set()
+    out = []
+    for rel in watched + derived:
+        if rel not in seen:
+            seen.add(rel)
+            out.append(rel)
+    return out
 
 
 def _source_fingerprint(name: str) -> str:

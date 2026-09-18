@@ -196,46 +196,15 @@ def _path_of(module: str) -> Optional[pathlib.Path]:
     return p if p.exists() else None
 
 
-def _imports(path: pathlib.Path) -> Set[str]:
-    """Modules this file imports, by AST — never by grep."""
-    try:
-        tree = ast.parse(path.read_text(encoding="utf-8", errors="replace"))
-    except (OSError, SyntaxError):
-        return set()
-    mods = set()
-    for node in ast.walk(tree):
-        if isinstance(node, ast.Import):
-            for a in node.names:
-                mods.add(a.name)
-        elif isinstance(node, ast.ImportFrom):
-            if node.module and node.level == 0:
-                mods.add(node.module)
-                for a in node.names:
-                    mods.add(f"{node.module}.{a.name}")
-    return {m for m in mods if m.startswith("adaptive_apex")}
-
-
 def reach() -> Set[str]:
-    """Transitive import closure of the standing loops."""
-    seen: Set[str] = set()
-    queue = []
-    for rel in STANDING_ENTRIES:
-        p = REPO / rel
-        if p.exists():
-            queue.append(p)
-    while queue:
-        cur = queue.pop()
-        for mod in _imports(cur):
-            base = mod
-            while base and not _path_of(base):
-                base = base.rsplit(".", 1)[0] if "." in base else ""
-            if not base or base in seen:
-                continue
-            seen.add(base)
-            np = _path_of(base)
-            if np:
-                queue.append(np)
-    return seen
+    """Transitive import closure of the standing loops - via the shared
+    walker in `adaptive_apex.governance.import_closure` (item 6, addendum
+    305): this file carried its own copy until then, which was R-002's
+    shape inside the very tool that hunts R-002's shape."""
+    from adaptive_apex.governance.import_closure import closure
+    _files, modules = closure([REPO / rel for rel in STANDING_ENTRIES], REPO,
+                              follow_subprocesses=False)
+    return set(modules)
 
 
 def defines(module: str, symbol: str) -> bool:

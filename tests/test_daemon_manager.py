@@ -127,3 +127,39 @@ def test_ensure_auto_restarts_on_source_change(tmp_path, monkeypatch):
         assert rec2["pid"] != pid1 and dm._alive(rec2)
     finally:
         dm.stop("dummy")
+
+
+
+# ---- item 6 (addendum 305): the watch set is derived from the import closure
+
+def test_6_watch_includes_an_imported_module_and_restarts_when_it_changes(
+        tmp_path, monkeypatch):
+    dm = _load(tmp_path, monkeypatch)
+    monkeypatch.setattr(dm, "_SHARED_WATCH", ())
+    # the dummy loop imports a first-party module under the (temp) ROOT
+    (tmp_path / "adaptive_apex" / "hot").mkdir(parents=True)
+    (tmp_path / "adaptive_apex" / "__init__.py").write_text("")
+    (tmp_path / "adaptive_apex" / "hot" / "__init__.py").write_text("")
+    (tmp_path / "adaptive_apex" / "hot" / "mod.py").write_text("V = 1\n")
+    (tmp_path / "scripts" / "dummy_loop.py").write_text(
+        "import sys, time\nsys.path.insert(0, %r)\n"
+        "from adaptive_apex.hot import mod\nwhile True: time.sleep(0.2)\n"
+        % str(tmp_path), encoding="utf-8")
+    assert "adaptive_apex/hot/mod.py" in dm._watched("dummy")
+    try:
+        dm.start("dummy")
+        pid1 = dm._read_pid("dummy")["pid"]
+        dm.ensure()
+        assert dm._read_pid("dummy")["pid"] == pid1        # unchanged: no churn
+        (tmp_path / "adaptive_apex" / "hot" / "mod.py").write_text("V = 2\n")
+        dm.ensure()
+        assert dm._read_pid("dummy")["pid"] != pid1        # imported module changed
+    finally:
+        dm.stop("dummy")
+
+
+def test_6_the_hand_list_is_never_lost_by_derivation(tmp_path, monkeypatch):
+    dm = _load(tmp_path, monkeypatch)
+    monkeypatch.setattr(dm, "_SHARED_WATCH", ("shared/x.py",))
+    w = dm._watched("dummy")
+    assert w[0] == "scripts/dummy_loop.py" and "shared/x.py" in w

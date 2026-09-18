@@ -32904,3 +32904,98 @@ in_sample NEAR zero) is named in addendum 301 and is a ruled gate input —
 not touched.
 
 STATUS: line 2 DONE. Next line: item 6 (loss avoidance).
+
+
+## Addendum 305 — BUILD ORDER LINE 3 DONE: item 6, loss avoidance — the inventory's package list and the daemons' watch set are DERIVED, never hand-maintained; and the derivation found two things the hand lists had wrong (2026-09-18)
+
+Same method (research graded, break-tested by historical replay, then
+built). RULINGS SELF-RESOLVED: none needed — item 6 was ruled in addendum
+288 and this build widens its stated scope on the estate's own
+"derive, never hand-maintain" rule (spec_scope, capability inventory),
+which is a design choice inside the item, not a new ruling.
+
+RESEARCH — what the two hand lists actually were:
+  * `tools/capability_inventory.py` scanned a HAND LIST of 12 packages with
+    a NON-RECURSIVE glob. Missing: health/ (and health/checkers/),
+    testing/, prospecting/, reporting/, evidence/, indicators/, series/,
+    stats/, strategy/. That is why `--check cusum` returned "no module
+    matches" this session while the CUSUM sat in testing/promotion_judge.py
+    and health/monitors.py — the tool's own failure mode, inside the tool,
+    for the second time (the first: scripts/ were invisible until
+    2026-08-26). `check()` already matched on function names; the
+    blindness was directory, not vocabulary.
+  * `scripts/daemon_manager._SHARED_WATCH` was FOUR hand-listed files plus
+    each loop's own script. `ensure` restarts a loop when that fingerprint
+    changes, every 5 minutes.
+
+BREAK-TEST — historical replay over git, 174 commits in the 30 days to
+today, restarts the daemon WOULD have made under each watch:
+                  hand list   import closure
+    tester            15            43
+    creation          21            36
+    fabric            14            15
+So 28 commits changed code the tester was running and nothing restarted
+it — addendum 288's "loops ran four commits behind", measured. Cost side:
+0 malformed lines across all seven loop ledgers today, so mid-write kills
+have not damaged a record; the extra restarts are cycle interruptions on
+idempotent loops, not data loss. Item 6's ruled remedy ("widen to
+health/*") would have been a THIRD hand list; the replay says the only
+list that cannot drift is the one the code derives from itself.
+
+THE BUILD, modular:
+  * `adaptive_apex/governance/import_closure.py` (new) — the ONE walker:
+    `imports_of` (AST, first-party, absolute AND relative), `module_path`,
+    `subprocessed_scripts` (string constants naming a `.py` under
+    scripts/ — so `loop_tester`'s three runners and `loop_fabric`'s
+    `run_prospecting` are followed with THEIR closures), `closure`,
+    `closure_relpaths`. A missing entry yields nothing, never raises, so
+    a redirected root (the daemon tests) degrades to an empty derivation.
+  * `scripts/daemon_manager._watched` — own script + the hand list (kept
+    as an explicit FLOOR, so nothing it watched can be lost) + the derived
+    closure, de-duplicated. Watch sizes now: tester 61, creation 43,
+    fabric 51 (were 5 each).
+  * `scripts/mc_learning_wire_audit.py` — its private walker DELETED; it
+    calls the shared one (R-002: it carried a second copy of the thing it
+    exists to find). Closure 102 modules (was 88); tally unchanged.
+  * `tools/capability_inventory.py` — `packages()` walks adaptive_apex/
+    recursively; `PACKAGES_EXCLUDED` states each exclusion WITH ITS REASON
+    (scenarios: the harness judges the system; secrets; data; artifacts;
+    editor and bytecode artefacts); top-level runners inside the package
+    are scanned too. `--check cusum` now returns 3 modules.
+
+THE DERIVATION FOUND TWO THINGS THE HAND LISTS HAD WRONG:
+  1. `adaptive_apex/testing/scheduler.py` is on the hand-watched list and
+     NO standing loop imports it. The grep that appeared to show
+     `l_emitter` importing it matched a DOCSTRING — the exact false
+     positive the walker's own docstring warns of. It stays watched (the
+     floor), and the finding stands: a "shared hot code" entry that no
+     loop runs. Owner: whoever next touches the scheduler's wiring; it is
+     item 14 S2 territory (a built module no loop reaches).
+  2. The walker's OWN first version skipped relative imports (`level >
+     0`) — 141 statements across 52 files, measured — and under-counted
+     every closure. Found by this module's own tests on their first run;
+     fixed (a relative import resolves against the importing file's
+     package; without a repo it is skipped, never mis-resolved); pinned by
+     a planted `from .leaf` and `from ..pkg` test. Kept as a dated note in
+     the module. That is the fifth harness/library defect of this session
+     found by its own run, and the count is why the guards exist.
+
+TESTS: `tests/test_import_closure.py` (new, 5: first-party followed and
+third-party not; a subprocessed script followed with its own imports; a
+missing entry degrades to nothing; the real tester closure holds intake,
+the runner and the store; relative imports resolve). Appended by function
+identity: 2 in `test_daemon_manager` (an imported module of the loop
+script is watched and its change restarts the loop; the hand list is
+never lost by derivation); 2 in `test_capability_inventory` (the cusum
+regression; a module two levels down is reachable without editing the
+tool). Existing pins pass unchanged, including the daemon lifecycle and
+PID-reuse cases.
+
+SUITE: 4,389 passed before; 4,398 passed with item 6 alone (+9); 4,404 passed, 7 skipped in the final run with item 8 leg 1 beside it. 0 regressions.
+
+LOOSE ENDS: (1) scheduler.py hand-watched, not reached — filed above;
+(2) the restart cadence is now ~2.5x for the tester on the measured
+history; the loops are idempotent by their own docstrings and the ledgers
+show no mid-write damage, so this is accepted and stated, not hidden.
+
+STATUS: line 3 DONE. Next line: item 8 (the screen fed by records).

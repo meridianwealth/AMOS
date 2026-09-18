@@ -50,11 +50,42 @@ import sys
 REPO = pathlib.Path(__file__).resolve().parent.parent
 sys.stdout.reconfigure(encoding="utf-8", errors="replace")
 
-#: Packages scanned for capabilities. `scenarios/` is the harness and
-#: `tests/` judge the system; neither is a capability OF it.
-PACKAGES = ("runtime", "execution", "data_vendors", "research", "governance",
-            "compliance", "contracts", "strategy_testing", "replay",
-            "connectors", "features", "alpha")
+#: Directories under `adaptive_apex/` that are NOT capabilities, each with
+#: its reason. Everything else is scanned, RECURSIVELY, by walking the
+#: tree - the list of packages is DERIVED, never hand-maintained (item 6,
+#: addendum 305). Before: a hand list of 12 that omitted health/, testing/,
+#: prospecting/, reporting/, evidence/, indicators/, series/, stats/ and
+#: strategy/, and a non-recursive glob that would have missed
+#: health/checkers/ even had health/ been listed - so `--check cusum`
+#: returned "no module matches" while the CUSUM sat in promotion_judge.py
+#: and monitors.py, which is this tool's own failure mode inside itself.
+PACKAGES_EXCLUDED = {
+    "scenarios": "the harness judges the system; it is not a capability OF it",
+    "secrets": "never scanned, never printed",
+    "data": "series and caches, not code (data_on_disk() reports them)",
+    "artifacts": "evidence, not code",
+    ".ipynb_checkpoints": "editor artefact",
+    "__pycache__": "bytecode",
+}
+
+
+def packages() -> tuple:
+    """Every directory under adaptive_apex/ holding a .py, minus the
+    stated exclusions, as POSIX paths relative to adaptive_apex/."""
+    root = REPO / "adaptive_apex"
+    out = set()
+    for path in root.rglob("*.py"):
+        rel = path.relative_to(root)
+        if any(part in PACKAGES_EXCLUDED for part in rel.parts[:-1]):
+            continue
+        if len(rel.parts) == 1:
+            continue                       # top-level modules: see scan()
+        out.add(rel.parent.as_posix())
+    return tuple(sorted(out))
+
+
+#: Kept as a name for readers of older notes; the VALUE is derived.
+PACKAGES = packages()
 
 #: **`scripts/` IS SCANNED TOO, AND WAS NOT UNTIL 2026-08-26.**
 #:
@@ -118,14 +149,19 @@ def _module_facts(path: pathlib.Path) -> dict:
 
 def scan() -> dict:
     out = {}
-    for pkg in PACKAGES:
-        directory = REPO / "adaptive_apex" / pkg
+    root = REPO / "adaptive_apex"
+    for pkg in packages():
+        directory = root / pkg
         if not directory.is_dir():
             continue
         for path in sorted(directory.glob("*.py")):
             if path.name == "__init__.py":
                 continue
             out[f"{pkg}/{path.name}"] = _module_facts(path)
+    # top-level runners inside the package (run_paper_bot.py etc.)
+    for path in sorted(root.glob("*.py")):
+        if path.name != "__init__.py":
+            out[path.name] = _module_facts(path)
     for d in SCRIPT_DIRS:
         directory = REPO / d
         if not directory.is_dir():
