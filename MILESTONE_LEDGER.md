@@ -31758,3 +31758,76 @@ STATUS: no ruling requested here. B3 (the pilot capital ceiling) remains
 open and is Hussain's. B4 (M14) is unbuilt engineering that is deliberately
 not in this order. The build order stands at items 1-12, pending Hussain's
 cue to start.
+
+
+## Addendum 296 — THE FIRST RED THE NEW MONITOR CAUGHT: one parity flip on S-BG-7685, diagnosed; and the verdict LABEL asserts a cause the check cannot establish (2026-09-18)
+
+HOW IT AROSE. The operator RED monitor (addendum 295's re-arm, fixed in
+30d4ccc) fired its first genuine event: `RED 2026-09-18 CORRECT [T0 parity
+runner] Q34.C1: 5/50 parity rows not PARITY_OK (e.g. S-BG-7685)`. This is
+the diagnosis, measured, not a triage note.
+
+IT IS ONE DEFECT, NOT FIVE. All five non-OK rows in
+`data/tester/t0_parity.jsonl` are the SAME strategy and the SAME flip:
+S-BG-7685 (stretch_reversion on CHFZAR.FOREX, one of the 12 passes in
+estate history), date 2026-09-11, recorded signal 1, recomputed 0. The
+daily runner re-reports the identical flip on each run, so "5/50" is five
+SIGHTINGS of one defect. The checker's count is of ROWS and reads as a
+count of PROBLEMS; that phrasing will mislead a reader again and is noted
+here rather than fixed in the same act (R3: nothing about the check is
+changed to accommodate a finding).
+
+WHAT THE FLIP ACTUALLY IS — an exit that moved by one day. Recomputed on
+today's series the position runs 1 on 09-08, 09-09, 09-10 and turns 0 on
+09-11. As recorded on the day, 09-11 was still 1. So the strategy is now
+held to have EXITED one day earlier than the running book says. Nothing
+about the recipe changed: `spec_hash` is identical across all five rows
+and `freeze_params` raises on drift, so recipe drift is already excluded
+by construction.
+
+THE ALTERNATIVE CAUSE WAS TESTED AND RULED OUT. A flip can also come from
+the series WINDOW rather than the data: `_rule_signals` carries `pos`
+forward from a fixed WARMUP offset, so a series whose start or length
+moves can produce a different path to the same date. MEASURED: the signal
+at 2026-09-11 recomputes to 0 on the full cached series (6,312 bars from
+2003-12-01), on a series truncated to END on the flip date, and at start
+offsets of 1, 2, 3, 5 and 10 bars. It is 0 under every one. The flip is
+not a path artifact.
+
+WHAT WOULD HAVE TO BE TRUE OF THE DATA, measured. The 20-bar window to
+09-11 has mean 19.8914 and sd 0.1290; the cache today holds 19.9234 for
+that date, z +0.25, which is above the mean and closes a reversion long.
+Probing the input: the recorded signal of 1 is reproduced at 19.6979
+(z -1.50) and below, and not at the mean or above. So the recorded 1
+requires that day's rate to have been at or under roughly 19.70 when it
+was recorded, against 19.9234 now — an upward restatement of about 1.1%.
+That is consistent with a vendor revision, which is what the verdict says.
+
+THE REAL FINDING, AND IT IS ABOUT THE CHECK, NOT THE STRATEGY.
+`t0_parity.py:133` reads `verdict = "PARITY_OK" if not flips else
+"DEFECT_DATA_REVISION"`, and the lesson it files carries
+`"cause": "data_revision"`. EVERY flip is labelled a vendor revision. The
+check establishes NON-REPRODUCIBILITY; it does not establish the CAUSE.
+The window artifact I had to rule out by hand above is exactly the kind of
+cause it would have mislabelled, and a runner change, a library change or
+a non-deterministic rule would be mislabelled the same way. Under R1 the
+name asserts a basis it does not hold. THE GAP, NAMED: the parity runner
+does not snapshot the INPUT VALUES it computed from, so it cannot compare
+them on the next run and cannot say whether the data moved. What the
+estate does in its absence: it names a cause by assumption and files a
+REAL lesson asserting it. This entry records the gap; no build is made
+here, and no threshold or label is touched.
+
+IT DOES NOT THREATEN THE PASS. S-BG-7685 reached FINAL PASS on
+2026-09-09, before the flip date, so the backtest that earned the pass is
+untouched by a 09-11 print. The flip bears on the RUNNING BOOK's exit
+timing, not on the judged evidence.
+
+IT WILL KEEP FIRING FOR ABOUT SIX WEEKS. `REVISION_WINDOW = 30` trailing
+bars, so 2026-09-11 stays in scope until roughly late October 2026 and
+this RED re-files every day until then. That is the checker working as
+ruled (RED files at once), not a new fault, and it is the reason the
+"5/50" figure will keep climbing while remaining one defect.
+
+STATUS: diagnosed, not repaired. No ruling requested. The build order is
+unchanged and still stands at items 1-12, pending Hussain's cue.
