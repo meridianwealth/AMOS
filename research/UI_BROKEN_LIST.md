@@ -1,0 +1,2333 @@
+# UI BROKEN LIST — the open defect register for `ui/apex_v107.html`
+
+**Opened 2026-09-18.** Append-only. Correct in place by striking the wrong
+text and appending a dated note — never rewrite an entry wholesale.
+
+Every entry carries its **basis** at the moment of writing (R1): `MEASURED`
+with the command that produced it, or `CARRIED` from a ledger addendum and
+**not yet re-verified this session**. A carried item is a lead, not a finding.
+
+Scope: the charter repo at `C:\dev\AdaptiveApex\apex_wiring_charter_v41\charter`.
+The UI is `ui/apex_v107.html`, served by `bridge/serve.py` on 127.0.0.1:8787.
+Charter law that bounds any fix: the UI never computes truth (facts flow
+`state/L.json` → `GET /l.json`); `ui/` and `contract/` are not edited during an
+implementation task; `VERIFIED` comes only from the venue.
+
+---
+
+## Baseline measured 2026-09-18
+
+| Check | Result |
+|---|---|
+| `python scripts/check_contract.py` | **GREEN** — 58 live keys, matches contract 1.10.0, replay deterministic (25 rows) |
+| `node scripts/sweep.js` | **RED — 2 failures** |
+| emitted ledger keys | 59 in `state/L.json` |
+| keys read by the UI as `L.<key>` | 56 |
+
+---
+
+## B-001 — sweep RED: `command lifecycle to VERIFIED, receipt filed`
+
+**Basis: MEASURED** — `node scripts/sweep.js`, assertion at `scripts/sweep.js:49`.
+
+The check drives `opRun('CMD-001')`, fires the pending timers, then asserts
+`rcpN === r0+1 && OPST['CMD-001'] === 6` — i.e. the command walked itself to
+state 6 (VERIFIED) locally and filed a receipt.
+
+**The check cannot pass, and should not.** ~~`OPST[...]` is assigned exactly one
+value anywhere in the 590KB page: `OPST[c.id]=0`. There is no code path to 6.
+That path was deleted deliberately~~ — addendum 285: *"the fake queued→applied→
+verified theatre is dead"* — and its absence is required by the charter's own
+obligation, **"VERIFIED comes only from the venue."** A timer-driven local
+advance to VERIFIED is precisely the lie the charter forbids.
+
+*Dated correction, 2026-09-18 (same day):* the struck sentence is **wrong on
+mechanism**, and the error was mine — a grep for `OPST[...] = <digit>` matched
+only the initialiser and missed `opSet(id,st){OPST[id]=st;...}`. **The path to 6
+was not deleted. It still exists and is unreachable**, which is a different
+defect with a different fix — see [B-019]. The conclusion the entry draws (a
+stale check encoding behaviour the system no longer performs) is unchanged and
+now has stronger evidence: the lifecycle is provably unreachable by click.
+
+So this is most likely a **stale check encoding deleted behaviour**, not a UI
+regression. Confirming that is a separate act from fixing it: under R3 a build
+and a change-to-the-check carry different evidence and different rulings, and
+are never taken together.
+
+**Status: OPEN — disposition not ruled.** Routes are (a) build item 13 (the ops
+executor) so VERIFIED arrives on a real venue receipt, or (b) retire/rewrite the
+assertion as a contract change with the finding recorded. Not mine to pick.
+
+## B-002 — sweep RED: `fixture receipts [SIM]`
+
+**Basis: MEASURED** — `node scripts/sweep.js`, assertion at `scripts/sweep.js:50`.
+
+`ok(RCP[0].sim === true, ...)` — asserts the first receipt in the run room
+carries the `[SIM]` flag. Same code block and same `opRun('CMD-001')` sequence
+as B-001; it fails for the same reason the lifecycle no longer advances.
+
+**Status: OPEN.** Almost certainly resolves with B-001 and should be ruled
+together with it. Note the underlying obligation is still live and still right:
+*"every unwitnessed value carries its [SIM] flag."* The flag is not the defect —
+the dead fixture path that was supposed to produce the receipt is.
+
+## B-003 — `L.alive` is emitted and nothing renders it
+
+**Basis: MEASURED** — key-binding sweep over all 59 emitted keys against the UI
+source; then `grep -oE ".{70}\balive\b.{70}" ui/apex_v107.html` → **zero
+occurrences**. The word does not appear in the page at all.
+
+`alive` is one of the 58 keys `check_contract.py` reports as live, so the
+contract check passes while the value reaches no surface. A reader of the page
+cannot learn what it says.
+
+**Status: OPEN.** This is the B4/B5 orphan bind that addendum 286 listed as
+remaining, now confirmed by measurement rather than carried.
+
+## B-004 — two of `L.alive`'s three fields are placeholder strings
+
+**Basis: MEASURED** — read of `state/L.json`:
+
+```
+alive.deadline : "5 min — 'AMOS Health Watcher' scheduled task; H76 data-freshness live"
+alive.median   : "not reporting — cadence history not yet stored"
+alive.worst    : "not reporting — cadence history not yet stored"
+```
+
+Distinct from B-003 and needs its own fix: binding the key to a surface would
+render two honest not-reporting strings. The absence is declared rather than
+faked — which is correct behaviour, not a lie — but the cadence history it needs
+does not exist yet.
+
+**Status: OPEN.** Fixing B-003 alone yields a surface that says "not reporting"
+twice. Whether that is acceptable as an interim is a call, not a given.
+
+## B-005 — `check_contract.py` is not idempotent; a second run flips INVARIANTS RED
+
+**Basis: MEASURED** — ran `python scripts/check_contract.py` twice this session
+with no intervening emit. First run: `INVARIANTS GREEN`. Second run:
+
+```
+INVARIANTS RED - 1 identity violation(s):
+  P1-seq-monotonic: the emit's seq did not advance on the previous seen emit
+  — a replayed or stuck emitter
+```
+
+The checker writes its own state (`state/invariant_last_seq.txt`,
+`state/emit_seq.txt` both show modified in `git status`), so re-running it
+without a fresh emit trips its own monotonicity invariant.
+
+**This may be correct behaviour** — a stuck emitter is exactly what P1 exists to
+catch, and nothing emitted between the two runs. But the charter tells every
+session to end with this command, and a command that goes RED on its second
+consecutive run is a trap: it will be read as a regression by whoever runs it
+twice. Needs a ruling on which reading is intended.
+
+**Status: OPEN — classification unresolved** (genuine invariant vs. non-idempotent
+check). Not a UI defect either way; a checker-ergonomics defect.
+
+---
+
+## Carried from the ledger — NOT re-verified this session
+
+Leads only. Each needs its own measurement before it earns a B-number. Source:
+`MILESTONE_LEDGER.md` addenda 284 and 286 (OneClick repo).
+
+| Lead | Source | Note |
+|---|---|---|
+| Item 13 — ops executor | add. 286 "REMAINING" | deferred as *"a large build to pick up fresh"*; owns B-001/B-002 |
+| Item 15 — paper routing | add. 286 | **PAPER-mode only**; real-money routing stays behind the authority gate — governance, not an implementation call |
+| B3 — crew narrative rebind | add. 286 | |
+| C12 — real price series | add. 286 | |
+| G-10 compliance fields orphaned | add. 284 | *"emitted, bound by no surface, while the sharia panel still claims 'no dossier store'"* — the bare words `held`/`purification`/`dossiers` DO appear in the page now, so this may be partly closed; the loose grep cannot tell a bind from a caption. Needs the precise check. |
+| Audit coverage gap | add. 284 | 60-element cap left **42 of trade's 102 controls unclicked**; parts 9, const 2. Unclicked is not the same as working. |
+
+---
+
+## Entries added after 2026-09-18 go below this line
+
+### Added 2026-09-18 — found by driving the live page in Chromium (Playwright)
+
+Method: bridge started (`python bridge/serve.py`), page loaded at
+`http://127.0.0.1:8787/` in headless chromium 1243 via Playwright 1.63.0,
+landing view screenshotted at 1920x1080, DOM walked by text node. **Zero
+console errors on load.** These three are visible on the landing page and no
+existing check catches any of them.
+
+## B-006 — the goal bar renders 13% while its own ledger says 0%
+
+**Basis: MEASURED** — rendered DOM:
+
+```html
+<div class="sub">13% of the road to £100k · <u ...>about 0 months at this
+pace</u> · next milestone: first verdicts Sep 16</div>
+```
+
+against `state/L.json`:
+
+```
+money = {"total": 0, "goal": 100000, "month": 0, "pace": 0}
+```
+
+`0 / 100000 = 0%`. The page says **13%**. The string "13" appears nowhere in
+`L.money`, and the figure is not the milestone fraction either — `goal.milestones`
+is 5 of 5 ratified, i.e. 100%, not 13%. **Source not yet traced.**
+
+This is a **charter law 2 violation on its face** — *"The UI never computes
+truth: facts flow only through state/L.json → GET /l.json"* — and it is exactly
+the trace property the MC harness was built to enforce (addendum 285: *"every
+output scalar traces to an input or declared constant — the deep-lie catch"*).
+A scalar on the landing page traces to no input.
+
+~~**Status: OPEN.** Trace the 13% to its source before proposing any fix; the fix
+depends on whether it is a wrong-field bind (addendum 285 found one of those) or
+a UI-side computation.~~
+
+*Dated completion, 2026-09-18 (same day): **SOURCE TRACED.*** It is neither of
+the two guesses above — it is a **hardcoded literal in the arithmetic**:
+
+```js
+function etaMath(){const need=100000-13420; ...}
+function dialDet(){ ... const need=100000-13420; ...}
+```
+
+`13420` is the **embedded fixture's** balance — `money:{total:13420,goal:100000,
+month:980,pace:18}` in the in-file `const L`. The bridge overrides `L.money` to
+`{total:0,...}`, but `etaMath` and `dialDet` never read `L.money`; they carry the
+fixture number inside the expression. 13420 / 100000 = 13.42% → the rendered
+**13%**.
+
+So the landing page reports £13,420 of progress toward £100k that does not
+exist, and every projection built on it — months remaining, *"each extra £100/
+month removes ≈N months"* — is computed from that number. It is a UI-side
+computation **over a fixture constant**, which is worse than either guess.
+See [B-034]; fix them together.
+
+## B-007 — a verdict date is asserted where the ledger says none exists
+
+**Basis: MEASURED** — same `<div class="sub">` renders `next milestone: first
+verdicts Sep 16`, and the KPI tile renders `NEXT VERDICTS / Sep 16 / 41 maturing
+· channel scoring begins`. The ledger says:
+
+```
+verdicts.due = "none scheduled — no verdict-maturation store exists yet
+                (backend_map: due/maturation tracking not found)"
+```
+
+The page states a specific date where its own source states that no store exists
+to hold one. **The date is also two days in the past** — today is 2026-09-18.
+
+Compare C11 in addendum 286, which was ruled correct precisely for *not* doing
+this: *"matured-verdicts stays an honest gate: nothing has been promoted, so no
+verdict has matured — correct, not a gap."* The same absence is being rendered
+honestly in one place and as a date in another.
+
+**Status: OPEN.** Highest-severity of the three: it is a fabricated value on the
+landing page, the class the charter exists to prevent.
+
+## B-008 — "WIP cap holding" and "WIP saturated" on the same screen, from the same key
+
+**Basis: MEASURED** — rendered DOM, both visible in one viewport:
+
+```html
+<b>335 of 8</b> ... <span>WIP cap holding</span>
+<div class="f">... <b>WIP saturated:</b> 335 of 8 work orders open — the cap
+is holding, so nothing new starts until one closes.</div>
+```
+
+`L.wip = {"cap": 8, "open": 335}`. Both lines read the same key and reach
+opposite words. 335 open against a cap of 8 is saturation; the KPI tile calls it
+"holding".
+
+Lower severity than B-006/B-007 — the *number* is honest in both places — but it
+is the A2 indicator-layer defect class returning: addendum 286 built hc()/hcw()
+so *"a green light can no longer outlive a red state."* This is a caption
+outliving the state it describes.
+
+**Status: OPEN.**
+
+### Added 2026-09-18 — Hussain's walkthrough, each item verified in Chromium
+
+Hussain named these from his own use of the page. Each was then checked against
+the live DOM and the UI source; **all confirmed**, and two of them turned out to
+be wider than reported. Method as above (bridge + Playwright, headless chromium).
+
+## B-009 — the masthead date and the greeting disagree by fifteen days
+
+**Basis: MEASURED** — rendered on every page, two lines apart:
+
+```
+THURSDAY, 3 SEPTEMBER 2026 · PAPER EDITION · Nº 8 RECEIPTS ON FILE ...
+Good afternoon, Hussain — Fri 18 September.
+```
+
+Today is Friday 2026-09-18. Root cause is in the ledger value, which carries
+**two dates in one string**:
+
+```
+asOf = "Fri 18 Sep, 14:30 · tester cycle 2026-09-03"
+```
+
+The masthead renders the *tester cycle* date; the greeting renders the head of
+the same string. One key, two dates, two consumers, each picking a different one.
+
+**Status: OPEN.** The fix is upstream — `asOf` should not carry two dates — so
+this is an emitter change, not a UI one.
+
+## B-010 — the greeting hardcodes the month suffix and only works in September
+
+**Basis: MEASURED** — `ui/apex_v107.html`, `vOwner()`:
+
+```js
+<div class="greet">${greet()}, Hussain — ${L.asOf.split(',')[0]}tember.</div>
+```
+
+`L.asOf.split(',')[0]` yields `"Fri 18 Sep"`; the literal `"tember."` is then
+concatenated to make `"Fri 18 September."` **In October this renders
+"Fri 18 Octtember."** — and in every month but September it is wrong.
+
+Same class as the raw uninterpolated template chip found in addendum 284: a
+string assembled by hand where a formatter belongs. Nothing catches it, because
+the sweep's fake DOM never reads the greeting and the month happens to be right.
+
+**Status: OPEN.** Latent until 1 October 2026 — then visible on every page.
+
+## B-011 — every KPI tile on the landing page is inert
+
+**Basis: MEASURED** — walked each tile's label to its ancestors, five levels:
+
+```
+label            onclick   cursor   tabindex  role
+In the book      NONE      auto     null      null
+Status           NONE      auto     null      null
+Next verdicts    NONE      auto     null      null
+Work orders      NONE      auto     null      null
+Receipts         NONE      auto     null      null
+```
+
+Hussain reported **Work orders** and **Receipts**. It is in fact **all five**.
+None has a handler, none shows a pointer cursor, and none is keyboard reachable
+(no `tabindex`, no `role`) — so they fail as controls and as accessible targets
+at the same time.
+
+These are the page's headline numbers: 335 open work orders, 8 receipts. Each
+names a register that exists and is reachable elsewhere in the app, so the
+destination is not the missing part — the binding is.
+
+**Status: OPEN.** Scope corrected upward from 2 tiles to 5.
+
+## B-012 — two of the three "Everything else" rows are toast stubs
+
+**Basis: MEASURED** — rendered handlers under `EVERYTHING ELSE — ONE TAP DEEP`:
+
+```
+"Why not real money yet?" -> moment('Opens the route page in the full build')
+"What changed"            -> moment('Opens the changes page in the full build')
+"System state"            -> pk(event,'status')          <- real
+```
+
+Two of three announce their own absence to the user in the words *"in the full
+build"*. The third is genuine. The section header promises "one tap deep"; two
+of its three taps are one tap into a toast.
+
+**Status: OPEN.**
+
+## B-013 — the crew health status is a hardcoded literal table
+
+**Basis: MEASURED** — `ui/apex_v107.html`:
+
+```js
+const PROBES={
+ LO:[['alive','up','beat on time'],['ready','up','budget + fresh data'],['correct','up','screens re-verified']],
+ MA:[['alive','up','beat on time'],['ready','up','regime read fresh'],['correct','up','exam integrity checked']],
+ PR:[['alive','up','beat on time'],['ready','up','venue link good'],['correct','wa','1 cost family at 1.3x - fix Fri']]};
+```
+
+Every state is a string literal. Nothing reads `L`. The single warning carries a
+**hardcoded weekday** — `"fix Fri"` — and a hardcoded magnitude, `1.3x`. The
+page renders these as `alive ✓ ready ✓ correct ✓` beside every crew.
+
+This is the A2 defect class that addendum 286 recorded as closed: *"all 18
+hardcoded health chips+colours now derived from data via hc()/hcw(); a green
+light can no longer outlive a red state."* **It missed these.** A green tick
+here outlives any state whatsoever, because it is not connected to one.
+
+It also explains the shape of [B-003]: `L.alive` reaches no surface, yet the
+crew page shows `alive ✓` for every crew. The tick is not reading the key.
+
+Note the table has no `HE` row although HE (the supervisor) is rendered on the
+page with probes of its own.
+
+**Status: OPEN — highest-severity of Hussain's list.** A health indicator that
+cannot go red is worse than no indicator.
+
+## B-014 — 26 of the crew page's 43 controls are toast stubs
+
+**Basis: MEASURED** — `nav('crew')`, then every `[onclick]` collected: **43
+controls, 26 of them `moment(...)` calls**, i.e. 60%. The two repeated bodies:
+
+```
+moment('Check ran in the sandbox - pass · nothing real was touched')
+moment('Read-only - look at everything, change nothing')
+```
+
+plus per-crew shadow blurbs. Distinct from B-013: that is the status *data*,
+this is the page's *interaction surface*.
+
+**Status: OPEN.**
+
+## B-015 — the drift section is not connected to the vault
+
+**Basis: MEASURED** — `L.drift.chain` is six rows whose clause ids are local
+inventions and whose targets are all OneClick repo paths:
+
+```
+C-1.1 envelopes   -> adaptive_apex/execution/cost_registry.py
+C-1.2 orders      -> adaptive_apex/execution/cost_registry.py
+C-2.1 compliance  -> adaptive_apex/runtime/pipeline.py
+C-3.1 money       -> adaptive_apex/execution/cost_registry.py
+C-3.2 changes     -> MILESTONE_LEDGER.md
+C-3.3 gaps        -> adaptive_apex/execution/cost_registry.py
+```
+
+No `C-x.y` clause id exists anywhere in the vault at `~/Documents/AMOS-vault/`,
+and **no emitter reads the vault at all** — grepping `src/`, `scripts/` and
+`bridge/` for a vault path returns only CSS class names (`.vault{display:grid…}`)
+and prose, never a read.
+
+The section's own header asks **"DOES THE MACHINE STILL MATCH ITS OWN
+CONSTITUTION?"** The constitution is ARCH-06, which lives in the vault and is
+cited as §NN. The drift walk never opens it. It reports **"6/6 chains
+complete · Implementation: Every rule in force has a repo artefact behind it"** —
+a total claim over six self-selected rows, three of which point at the same file.
+
+**Status: OPEN.** Hussain's diagnosis confirmed exactly. The fix needs a ruling
+on what the authority is — `tools/sectiongraph.py` already parses the vault's
+§-reference graph and is the mandated tool for exactly this kind of question, so
+the machinery to do it honestly exists.
+
+## B-016 — "Do it first" resolves to a navigation or a toast, never a resolution
+
+**Basis: MEASURED** — `ui/apex_v107.html`:
+
+```js
+function necessity(){if(HB_missed())return {t:'A part missed its heartbeat',go:"nav('home')",cost:'open now'};
+ if(GIX===0)return {t:'One decision is blocking the paperwork',go:"gDo()",cost:'2 min'};return null;}
+```
+
+The button's handler is `${nec.go}` — so it is one of exactly two things:
+
+- `nav('home')` — navigation, not a resolution. A part missed its heartbeat and
+  the offered remedy is to look at the landing page.
+- `gDo()` — which *does* act: `sign(g.do)` posts a real row, `GIX++`, re-render.
+  Then it ends in `moment('Done · signed '+id+' · +2 evidence points')`.
+
+~~So the button is **not** an empty stub — `gDo()` writes.~~ But **"+2 evidence
+points" is an invented score**: it appears in no ledger key and nothing consumes
+it. And the heartbeat branch, the one that fires when something is actually
+wrong, does nothing but navigate.
+
+~~**Status: OPEN.** Corrects Hussain's reading in one direction (the button is not
+wholly a stub) and confirms it in another (its failure branch resolves nothing,
+and its success branch invents a number).~~
+
+*Dated correction, 2026-09-18 (same day):* the struck claims are **wrong, and
+Hussain's original reading was right**. `gDo()` does not write — it **throws**.
+Measured in the live page:
+
+```
+L.tasks.length = 0 ; GIX = 0
+necessity() -> {"t":"One decision is blocking the paperwork","go":"gDo()","cost":"2 min"}
+gDo()       -> THREW: Cannot read properties of undefined (reading 'do')
+```
+
+`gDo()` opens `const g=L.tasks[GIX]` and `L.tasks` is an empty array, so `g` is
+`undefined` and `sign(g.do)` throws before anything is signed. The `necessity()`
+branch that routes to `gDo()` is the one selected under the current ledger, so
+this is the live path, not a corner. See [B-026].
+
+I reached the wrong conclusion by reading `gDo()`'s body and not checking the
+data it opens — the same mistake in kind as the B-001 correction. **Status:
+OPEN — "Do it first" is a stub after all, and additionally a crash.**
+
+## B-017 — the desk panel opens, but ends in popovers rather than a resolution
+
+**Basis: MEASURED + Hussain's design ruling.**
+
+Measured: `panelTog()` works — `EXPANDR[PG]=!EXPANDR[PG];render()`. The panel's
+*content is real*: goal contract GC-5, the five ratified milestones read from
+`L.goal.milestones`, three transitions, the desk question, and the eight-chapter
+syllabus. With it open the page carries 37 controls, of which only 2 are
+`moment()` stubs (the B-012 pair) and 5 are popover-only (`pk`/`spk`).
+
+So the panel is not stubbed. **Hussain's ruling is about its shape:** it should
+"lead to a resolve rather than fancy pop-ups with stubs" — at present it is a
+long scroll that terminates in popovers and chapter links rather than in an
+action that closes the thing it raised.
+
+**Status: OPEN — design ruling, Hussain's to specify.** Recorded here as stated;
+the target shape is not mine to choose. Note it interacts with B-016: the desk
+question is the same "one decision blocking the paperwork" that `gDo()` signs.
+
+### Added 2026-09-18 — the run room (`nav('ops')`), Hussain's walkthrough
+
+All four items confirmed. One of them is materially different from the reported
+symptom, and one of them corrects [B-001]'s stated mechanism. Method as above.
+
+## B-018 — the run history is bound to runbooks and work orders, not to runs
+
+**Basis: MEASURED** — `nav('ops')`, then read `RUNS` out of the live page.
+Hussain reported the run history as blank. It is not blank; it is **full of the
+wrong records**. `#oph` has 5 children and `RUNS.length === 6`:
+
+```json
+[{"id":"runbook","c":"No new spawns this batch","o":"documented",
+  "d":"Envelope blank or exhausted; targeting table empty; data gate backlog","sim":false},
+ {"id":"runbook","c":"Pass rate collapsed","o":"documented", ...},
+ {"id":"runbook","c":"Everything passing (too good)","o":"documented", ...},
+ {"id":"WO-2026-09-09-0003","c":"Screen-on-touch gate","o":"OPEN", ...},
+ {"id":"WO-2026-09-05-0004","c":"Simplicity gate & decomposition","o":"OPEN", ...},
+ {"id":"WO-2026-09-13-0005","c":"T0 parity runner","o":"OPEN", ...}]
+```
+
+**Zero of the six are runs.** Three are runbooks, three are work orders. So the
+symptom and the diagnosis agree after all: the section contains no run history
+whatsoever — it is blank *of runs*, while looking populated.
+
+The binding is wrong field by field. `opHist()` renders `r.o + ' · ' + r.d`,
+i.e. outcome then duration. It receives `"documented"` and `"OPEN"` where an
+outcome belongs, and a **cause sentence** where a duration belongs:
+
+```
+runbook · Pass rate collapsed
+documented · Deflation hurdle rose (many trials in one cluster); screens pointing a...
+```
+
+The in-file fixture `RUNS` (`run-0841 Daily screen · verified ✓ · 38 s`, four
+rows, all `sim:true`) is overwritten at load. Note the replacements carry
+**`sim:false`**, so none wears a `[SIM]` badge — six records that are not runs
+are presented as witnessed run history.
+
+This is the same wrong-field-bind class as addendum 285's *"it was misreading the
+GROUP-B COUNT as the dossier queue"*, and as [B-006].
+
+**Status: OPEN.** Severity above the rest of the run-room set: it is not an
+absence, it is a misattribution wearing a real-data badge.
+
+## B-019 — the command lifecycle cannot leave idle; its execution branch is dead code
+
+**Basis: MEASURED** — clicked `CMD-001` twice through the live page and read the
+state machine each time:
+
+```
+click 1: OPST=1 (requested) | button "Sign"
+         toast: "Staged — the envelope is built: run.screen · risk none ..."
+click 2: OPST=0 (idle)      | button "Stage"
+         toast: "MX-04 executor unbuilt (Builder Track): the envelope can be
+                 staged and signed for the record, but nothing EXECUTES it —
+                 this stops here honestly."
+RUNS.length after two clicks = 6   (unchanged — nothing was filed)
+```
+
+This answers Hussain's question — *"all of these things state that they're idle,
+but why?"* — exactly. All six commands read `OPST = 0`. The guard ordering in
+`opRun` makes any other resting state unreachable:
+
+```js
+function opRun(id){ ... const st=OPST[id];
+ if(st>=1){moment('MX-04 executor unbuilt ...');opSet(id,0);return;}   // <- catches 1
+ if(st===0){opSet(id,1); ...; return;}
+ if(st===1){sign(...); opSet(id,2); setTimeout(()=>opSet(id,3),700); ...  // <- UNREACHABLE
+            setTimeout(()=>{opSet(id,6); RUNS.unshift({...}); ...},5200); return;}
+ if(st>=6){opSet(id,0); ...}}
+```
+
+`if(st>=1)` is evaluated before `if(st===1)`, so the execution branch — the one
+that walks `requested → authorised → queued → executing → executed → verified`,
+files a run and a receipt — **can never run.** So can `if(st>=6)`. A command
+oscillates `idle ↔ requested` forever.
+
+The MX-04 toast reads as a deliberate stop ("this stops here honestly"), so the
+**guard** is almost certainly intended. What is not intended is leaving ~6 lines
+of live timer code and a `RUNS.unshift` beneath it, reachable by nothing.
+
+**This corrects [B-001].** I wrote there that the path to state 6 had been
+deleted. It was not deleted; it was *orphaned*. B-001's conclusion survives — the
+sweep asserts behaviour the page will not perform — but the fix differs: there is
+dead code to remove or re-gate, not merely a check to retire.
+
+**Status: OPEN.** Two questions, both rulings: (a) should the dead branch be
+deleted, or re-gated behind the real executor when item 13 lands; (b) should six
+commands that cannot execute present a `Stage`/`Sign` affordance at all, or
+declare MX-04 up front rather than on the second click.
+
+## B-020 — run-history rows wear a drill-in chevron and have no handler
+
+**Basis: MEASURED** — every `[onclick]` on `ops` collected: **20 controls, and
+not one of them is a run-history row.** Yet each of the five rendered rows ends
+in `<span class="c">›</span>`:
+
+```html
+<div class="row " tabindex="0"><span class="t">runbook · No new spawns this batch
+  <small>documented · Envelope blank or exhausted; ...</small></span>
+  <span class="v up">✓</span><span class="c">›</span></div>
+```
+
+`tabindex="0"` makes each row focusable, and the chevron is the app's own
+drill-in affordance — so the row offers a destination twice over and has none.
+This is Hussain's *"five, six buttons, but they don't lead us anywhere."*
+
+**Status: OPEN.** Blocked behind B-018: a row should not drill through to a run
+that does not exist. Fix the binding first, then the destination.
+
+## B-021 — the register is three rows, one inert, and the other two describe the page itself
+
+**Basis: MEASURED** — rendered under `THE REGISTER — NOTHING SILENTLY LOST`:
+
+| Row | Handler | What it reaches |
+|---|---|---|
+| Verify completeness | `ciilVerify()` | reconciles the **31-row coverage table** embedded in this page |
+| The dormancy register | `opDefer()` | deferred mechanisms and their wake conditions |
+| Machine spec, embedded | **none** | renders `in-file ✓` and a `›` chevron; no handler |
+
+Hussain: *"it seems to be static and doesn't really materially improve our
+knowledge about the system."* Confirmed on both counts.
+
+**Static:** row 3 has no handler at all while rendering the drill-in chevron —
+the same dead affordance as B-020.
+
+**Doesn't improve knowledge:** both live rows are *self-referential*. They
+reconcile and enumerate **this page's own embedded `#apex-spec`** — its coverage
+table, its deferred list. Nothing in the section reaches the system the run room
+is supposed to operate: no venue, no ledger, no `state/L.json` key. A register
+headed "nothing silently lost" that reads only its own manifest cannot detect a
+loss anywhere else.
+
+**Status: OPEN — the shape is a ruling.** What the register should enumerate is
+Hussain's to specify. Recording the measured gap: it currently answers "is this
+page internally consistent?", not "is anything lost?".
+
+### Added 2026-09-18 — the feed / decisions page (`nav('feed')`), Hussain's walkthrough
+
+All five points confirmed, two of them more severely than reported. One item
+here also **corrects [B-016] back in Hussain's favour** — see B-026.
+
+One correction in the other direction, stated first because it changes how the
+rest should be read: **the feed's CONTENT is not a stub.** `L.inbox` carries
+eight genuine records — memlab decay findings naming their own soak runs
+(`run-1789484137736.json`), and real work orders with lens and severity
+(`WO-2026-09-09-0003 · severity 5.0`, `lens: CORRECT`,
+`finding: F-MECH-CORRECT-Q2.C1`). The data is real. **Everything you can DO with
+it is the stub.**
+
+## B-022 — Read / Save / Archive change a label and nothing else, and do not survive a reload
+
+**Basis: MEASURED** — `inboxSet` is the whole implementation:
+
+```js
+function inboxSet(i,st){L.inbox[i].st=st;render();
+ moment(st==='read'?'Read':st==='saved'?'Saved to your shelf':'Archived — findable in the notebook, off the pile');}
+```
+
+In the live page: 8 items × 3 controls = **24 action spans**, all routed here.
+Marking item 0 read does flip its label `unread → read`. Then:
+
+```
+=== reload, then re-read order ===
+  0  unread    DECAY: nodes trending up      <- back to unread
+```
+
+There is **no POST to `/input`, no localStorage, no write of any kind** — the
+mutation is to the in-memory `L` object only, so it is gone on refresh. The
+toast says *"Saved to your shelf"* and *"Archived — findable in the notebook"*.
+There is no shelf and no notebook entry; nothing was saved and nothing is
+findable.
+
+That last part is the sharp end: these are not silent no-ops, they are **no-ops
+that report success**. Hussain's ask — *"if there is something that's not built
+yet… it should state it clearly"* — is the right remedy and the opposite of what
+the toasts currently do. Note the run room already has the honest form of this
+("MX-04 executor unbuilt … this stops here honestly", [B-019]); the pattern
+exists in the codebase and is simply not used here.
+
+**Status: OPEN.**
+
+## B-023 — a read item keeps its place, so read work outranks unread work
+
+**Basis: MEASURED** — order before and after marking item 0 read:
+
+```
+before: 0 unread DECAY: nodes trending up   ...
+after : 0 read   DECAY: nodes trending up   <- same position
+```
+
+`feed67()` renders `L.inbox.map((x,i)=>...)` in raw array order. Nothing sorts,
+groups or partitions by `st`; there is no read/saved/archived section to move
+into, and `archived` items stay on the pile too.
+
+Hussain's framing is the correct one and worth keeping verbatim: *"when
+something has been read it should go into the read section so that all of the
+others that need our attention they can come first."* The page counts unread
+(`L.inbox.filter(x=>x.st==='unread').length`) for its header badge — so the
+distinction the sort needs is already computed, and then discarded.
+
+**Status: OPEN.** Interacts with B-022: ordering is pointless while the state
+resets on reload. Both need the same fix — somewhere to put the state.
+
+## B-024 — no feed item can be opened
+
+**Basis: MEASURED** — on `nav('feed')`: **9 rows, 0 with an `onclick`.**
+
+```js
+<div class="row" tabindex="0"><span class="t"><b>${x.t}</b>...<small>${[x.s1,x.s2,x.s3][k]}</small></span>...
+```
+
+Each row is focusable (`tabindex="0"`) and carries no handler. The only text
+shown is whichever of `s1/s2/s3` the knowledge dial selects — the other two are
+in memory and unreachable. So the item cannot be opened, and two thirds of what
+the ledger says about it cannot be read at all.
+
+This is Hussain's *"if I need to open a certain message, it doesn't open."*
+Confirmed literally: there is nothing to open with.
+
+**Status: OPEN.**
+
+## B-025 — the learn button is on the section heading, never on an item
+
+**Basis: MEASURED** — every `[onclick*="learn("]` on the feed page:
+**exactly one, labelled `LEARN`**, belonging to the aisle heading
+(`aisle([...])`), against **eight items with none**.
+
+`feed67()` emits, per item, only Read / Save / Archive. `learn(ev,k)` is keyed
+on `LX[k]` — a lesson shelf indexed by topic, not by inbox item — so there is
+no per-item lesson to attach even if a button were added.
+
+Hussain's reading is exact: *"it's funny how you're trying to elaborate the
+heading, which is the learning points, but we don't have this learn button on
+each feed or on every decision."* The section is titled **"Learning points — the
+inbox"**; the learning affordance sits on the title and not on a single point.
+
+Related: `finLesson(k)` ends in `EVP++` and a **"+1 evidence point"** — the same
+invented currency as [B-016]'s "+2 evidence points", in no ledger key and
+consumed by nothing.
+
+**Status: OPEN.** The fix has a design question inside it — whether a lesson is
+attachable per inbox item at all, or whether `LX` needs a per-item key — so the
+shape is Hussain's to rule.
+
+## B-026 — the decisions half of the page has no decisions, and its action throws
+
+**Basis: MEASURED** — `state/L.json`:
+
+```
+tasks = []
+```
+
+`adPending()` builds the pending-decision list from `L.tasks` **plus**
+`L.inbox`. With `tasks` empty, every "decision" on the page is an inbox item
+wearing a decision's clothes; there are no decision records at all.
+
+The consequence reaches [B-016]. `necessity()` selects its `gDo()` branch on
+`GIX===0`, which is the current state, and `gDo()` opens `L.tasks[GIX]`:
+
+```
+L.tasks.length = 0 ; GIX = 0
+necessity() -> {"t":"One decision is blocking the paperwork","go":"gDo()","cost":"2 min"}
+gDo()       -> THREW: Cannot read properties of undefined (reading 'do')
+```
+
+So the page asserts **"One decision is blocking the paperwork"** when no
+decision exists, and the button offered to clear it crashes on an empty array.
+B-016 has been struck and corrected accordingly: Hussain's original call — that
+the button is a stub — was right, and my reading of it was wrong.
+
+**Status: OPEN.** Two defects in one: an empty key rendered as a live claim, and
+an unguarded index. The guard is trivial; **why `L.tasks` is empty is not**, and
+should be answered before the guard is written — an empty task list may be the
+real finding.
+
+### Added 2026-09-18 — crew feed, post actions, and the tools report cards
+
+Hussain's third walkthrough. All points confirmed. One of them — the health
+probe line — was **already answered by [B-013]** and is cross-referenced rather
+than re-numbered; the answer to *"are they all dynamic?"* is **no, none of them
+are**, and the same three-row literal table feeds every crew on the page.
+
+## B-027 — the crew feed is three hardcoded posts with literal timestamps
+
+**Basis: MEASURED** — read out of the live page:
+
+```
+[LO] t="2h"        Scanned 340 new listings overnight. 12 passed the first screen...
+[PR] t="5h"        Real costs matched the budget again this week — fees measured at 0.096%...
+[MA] t="yesterday" Batch 12: 8 new strategy variants entered the exam. 3 already failed...
+```
+
+Source is `let POSTS=[...]` — three literals in the page. The timestamps are the
+**strings** `'2h'`, `'5h'`, `'yesterday'`: not derived from a clock, not
+relative to anything, and therefore unable to age. They will read "2h" forever.
+Every post has `id: null`, so none carries a receipt.
+
+**This contradicts a ledger claim that should be corrected.** Addendum 285
+records *"crew feed = real checker words (the canned verb ticker and Math.random
+'beat' are dead)"*. The canned verb ticker is indeed gone from the crew diagram,
+but **the feed itself is still the fixture** — the live `POSTS` array is these
+three rows. The claim was narrower than it reads.
+
+**Status: OPEN.** Hussain's *"the crew section is not dynamic either"* confirmed.
+
+## B-028 — Reply and Quote are the same call, and "Why this?" discards the answer the data already holds
+
+**Basis: MEASURED** — every action span on the feed page:
+
+```
+"Reply"     -> quoteP(0)
+"Quote ›"   -> quoteP(0)
+"Why this?" -> pk(event,'whyfeed')
+"Reply"     -> quoteP(1)
+"Quote ›"   -> quoteP(1)
+"Why this?" -> pk(event,'whyfeed')
+```
+
+**Reply and Quote are identical** — same function, same argument. `quoteP(ix)`
+sets `QUOTE=POSTS[ix]` and focuses the composer. There is no reply behaviour
+distinct from quoting; two labels describe one action.
+
+**"Why this?" is worse than a stub — it is a discard.** It routes to the shared
+`PEEK.whyfeed`, one canned sentence shown identically for every post:
+
+> "Ranked by what moves the goal: impact × urgency × your cost to act."
+
+Meanwhile **every post carries its own `why`**, and they are all different:
+
+```
+[0] Routine finding · zero action needed · shown so silence never means hidden.
+[1] Evidence-quality signal · supports trusting paper numbers.
+[2] Pipeline heartbeat · kills shown as routinely as wins, by rule.
+```
+
+The per-post answer exists in the data, is specific, and is thrown away in
+favour of a generic one. This is the same shape as [B-025] (the learn button on
+the heading, not the item): the page has the material for the specific answer
+and renders the general one.
+
+**Status: OPEN.**
+
+## B-029 — "Run a check now" reports a pass and a receipt without running anything
+
+**Basis: MEASURED** — opened a crew (Make) → **"THE TOOLS — TAP ANY FOR ITS
+REPORT CARD"**. **17 report cards**, each carrying the same two buttons:
+
+```html
+<button onclick="event.stopPropagation();moment('Check ran in the sandbox — pass · nothing real was touched · receipted')">Run a check now</button>
+<button onclick="event.stopPropagation();moment('Read-only — look at everything, change nothing')">Look inside</button>
+```
+
+Both are pure toasts. Nothing executes, nothing is read, nothing is filed.
+
+**"Run a check now" is the most serious stub found so far**, and worse in kind
+than the rest of the set, because of what its toast asserts. It does not say
+"not built". It says **"pass"** and it says **"receipted"** — a fabricated test
+result and a fabricated receipt, produced by a button that ran no check. Under
+the charter's own obligation (*"every unwitnessed value carries its [SIM] flag;
+VERIFIED comes only from the venue"*) this is the exact prohibited act.
+
+Hussain's expectation is the right target and worth recording verbatim: the
+button *"should basically launch a component health check by the health
+checker."* That checker exists and is runnable today in the OneClick repo —
+`scripts/run_full_assurance.py`, with per-component grading already built
+(addendum 286's C9: *"a REAL grader … measured from the filesystem + a
+test-import index"*). So the destination is real and reachable; only the wiring
+is absent.
+
+**"Look inside" is a plain stub** — `moment('Read-only — look at everything,
+change nothing')` — and reaches no inspector.
+
+**Status: OPEN — file this one above the other stubs.** A no-op is a gap; a
+no-op that reports a pass is a false record.
+
+## B-030 — every tools report card is labelled "live", in green, unconditionally
+
+**Basis: MEASURED** — `partCard(p)` renders its summary as:
+
+```html
+<span style="color:var(--up);font-size:12px">live <span style="color:var(--faint)">›</span></span>
+```
+
+`var(--up)` is the healthy colour. The word **"live"** and that colour are
+literals in the template — no branch, no data read. All 17 cards say it,
+including cards whose body falls through to the honest default
+(`'not measured'`, `'no per-part row in L.parts for this name'`).
+
+So a component with no measurement at all still presents as green and live. Same
+defect class as [B-013] and, again, the A2 rule addendum 286 recorded as
+enforced: *"a green light can no longer outlive a red state."*
+
+**Status: OPEN.**
+
+## B-031 — the report-card figures and their timestamps are frozen literals
+
+**Basis: MEASURED** — `partCard` resolves `APARTS[p] || PARTREP[p] || <honest
+default>`, and `PARTREP` is hardcoded in the page:
+
+```js
+const PARTREP={
+ 'Sharia screen':['214 answers today','0 wrong (audited weekly)','4 ms median'],
+ 'Universe map':['340 listings','12 past first screen','refreshed 09:30'],
+ 'Attention allocator':['3 names watched','budget 71% used','rebalanced 12:15'],
+ 'Budget keeper':['£4.20 spent','£6 monthly cap','all receipted'],
+ 'Regime reader':['trending','confirmed 09:12','3 regimes known'], ...}
+```
+
+Rendered live, e.g. `340 | listings | 12 | past first screen | refreshed | 09:30`.
+
+**"refreshed 09:30", "rebalanced 12:15", "confirmed 09:12" are string
+constants.** They do not advance, and they are not marked as unmeasured — they
+read as live readings taken at a time of day. `'214 answers today'` and
+`'£4.20 spent'` are the same. The same pattern appears in the incident rows
+(`'yesterday 14:52 recovery'`, `'yesterday 14:10 ALARM'`).
+
+`APARTS` (from `adParts()`, measured off `L.parts`) takes precedence where a
+part matches by name, so *some* cards are real — but the fallback is a fixture
+rather than the honest default that sits one line further on, so a name-miss
+lands in fabricated numbers instead of "not measured".
+
+Hussain: *"the timestamps, they're static while they should be giving you live
+updates on what's happening inside."* Confirmed.
+
+**Status: OPEN.** The ordering is the fix worth arguing: `PARTREP` should sit
+*after* the honest default, or be deleted, so an unmatched part says so.
+
+## B-032 — the drift section reports a total and cannot name what is missing
+
+**Basis: MEASURED + Hussain's requirement.**
+
+Measured: `L.drift.chain` is six rows, **every one `"st":"aligned"`**, rendering
+as *"6/6 chains complete"*, *"Implementation: Every rule in force has a repo
+artefact behind it"*, *"Work orders: Nothing outstanding."*
+
+There is therefore **no element in a non-aligned state anywhere in the data**, so
+the section has never had to render one, and no breakdown exists. It cannot
+currently answer any of the three questions Hussain asked of it:
+
+1. **how much** drift there is — only a 6/6 ratio over a self-selected six;
+2. **which element is missing governance** — no field distinguishes "no clause"
+   from "aligned";
+3. **which element has an empty code repo** — the `repo` field is a path string
+   that is never checked for existence or emptiness; three of the six point at
+   the same file.
+
+This extends [B-015], which established the deeper problem: the walk never opens
+the vault, so "every rule in force" is a claim over six invented clause ids
+rather than over ARCH-06.
+
+**Status: OPEN — the shape is Hussain's ruling.** Recording the requirement as
+stated. Note the two halves need different sources: *governance missing* is a
+vault question (`tools/sectiongraph.py` over `~/Documents/AMOS-vault/`), and
+*repo empty* is a filesystem question of the kind C9's component grader already
+answers in the OneClick repo.
+
+---
+
+### Answered, not re-numbered
+
+**"Are the health probe symbols under Look dynamic?"** — **No.** Same
+`const PROBES` literal table as [B-013]: nine hardcoded states across LO/MA/PR,
+`alive ✓ ready ✓ correct ✓` rendered from string constants, one hardcoded
+warning (`'1 cost family at 1.3× — fix Fri'`). Verified again on this pass; it is
+the same table under every crew, and `HE` has no row at all.
+
+### Added 2026-09-18 — the money / gaps page (`nav('gaps')`), Hussain's walkthrough
+
+**Standing ruling recorded, Hussain, this session, verbatim:** *"if there are
+any designs that don't have any wiring to do with the backend, or the backend
+element of this design is missing, we create a build order for it."* Every entry
+below that names an absent backend is therefore a **build-order candidate**, not
+merely a defect note. That ruling applies to this whole register from here.
+
+**The headline measurement, before the individual entries.** `gOwner2()` is the
+entire money page — 5,173 characters of template. A regex for every `L.<key>`
+read inside it returns:
+
+```
+['L.perf', 'L.perf.dd_now', 'L.perf', 'L.perf.dd_now', 'L.perf', 'L.perf.dd_now']
+```
+
+**One ledger key. Three references to the same value, in one row of one
+section.** Every other figure on the page — every pound, percentage, count,
+date and distance — is a literal typed into the page. Hussain's summing-up is
+the accurate description and is recorded as the finding, not as an opinion:
+*"the whole page is just a page with no anchors, and a page with no real actual
+value, and it's just filled with information that's false."*
+
+## B-033 — the money page reads exactly one ledger key
+
+**Basis: MEASURED** — see the regex result above; `gOwner2` body, 5,173 chars.
+
+The single live value is `L.perf.dd_now`, in the kill board's "Machine book"
+row, and it is correctly guarded (`(L.perf&&L.perf.dd_now)||'drawdown not
+measured — perf store absent'`). That one row is the standard the rest of the
+page should be held to and is the only row that meets it.
+
+**Status: OPEN — build order.** This is the parent entry; B-034 to B-041 are its
+sections.
+
+## B-034 — the road-to-£100k arithmetic runs on a fixture constant, not the balance
+
+**Basis: MEASURED** — live page, `nav('gaps')`:
+
+```
+ledger says        : {"total":0,"goal":100000,"month":0,"pace":0}
+page computes with : need = 100000 - 13420      <- literal, in two functions
+etaMath()          : {"depOnly":73,"p50":24}
+```
+
+`13420` is the in-file fixture's balance. `etaMath()` and `dialDet()` never open
+`L.money`. So the page tells the owner he is £13,420 along a £100k road when the
+ledger says £0, and then prices every deposit decision off that gap — *"each
+extra £100/month removes ≈N months from the certain road — arithmetic, no
+promises."* The arithmetic is real; its input is invented.
+
+This is the traced source of [B-006]'s 13%.
+
+**Status: OPEN — build order.** Highest severity on this page: it is the number
+the owner would fund a decision against.
+
+## B-035 — the appetite table is nine hardcoded literals; the calculations come from nowhere
+
+**Basis: MEASURED** — Hussain's question was *"I need to know where these
+calculations are coming from."* The answer is that there are no calculations.
+`const APPS` is the whole model:
+
+```js
+const APPS={
+ careful:  {p50:30, use:'50%',  stop:'5%',  slots:2, ex:'£125', why:'Room to be wrong twice...'},
+ standard: {p50:24, use:'75%',  stop:'8%',  slots:3, ex:'£187', why:'The plan as the exams sized it...'},
+ assertive:{p50:20, use:'100%', stop:'10%', slots:4, ex:'£250', why:'The full examined size...'}};
+```
+
+Switching appetite, measured live:
+
+```
+Careful    p50=30  use=50%   stop=5%   slots=2  signal=£125
+Standard   p50=24  use=75%   stop=8%   slots=3  signal=£187
+Assertive  p50=20  use=100%  stop=10%  slots=4  signal=£250
+```
+
+**Every one of those is a string or number typed into the page.** The *"slice of
+earned cap"*, the *"books"*, the *"stop-out"*, the *"concurrent families"*, and
+the *"£250 signal becomes £250 at this appetite"* are all `APPS[k]` lookups. No
+cap is read, no earned size is computed, nothing consults `execution/
+cost_registry.py`, the T2 budget gate, or any ledger key.
+
+The copy makes a specific claim the data cannot support: *"how much of each
+**earned** cap the machine may use"* and *"the plan as the exams sized it."*
+Nothing here was sized by an exam.
+
+**Status: OPEN — build order.** The backend exists to do this properly (the cost
+registry, the T2 budget gate, the paper floor rules) and is not consulted.
+
+## B-036 — "Sign this plan" files a sentence and changes nothing
+
+**Basis: MEASURED** — the only genuinely wired mechanism on the page, and it
+still does not do what the button says:
+
+```js
+function signDial(b){const id=sign('Adjusted plan: £'+DEP+'/mo · '+APPS[APP].n+' appetite');
+ b.outerHTML=`<span ...>Signed <span class="ticks" data-tk="${id}">✓</span> · the Mirror reprices tonight</span>`;}
+```
+
+`sign()` is honest — the wrapper POSTs to `/input` and reports `queued` only on
+a 200, `REFUSED by ledger` on rejection, `offline — not queued` on failure, with
+the comment *"'verified' is never claimed client-side."* **That mechanism is
+correct and should be the model for the rest of the register.**
+
+What is wrong is everything after it. The receipt's payload is a **free-text
+sentence** — `"Adjusted plan: £1200/mo · Standard appetite"` — not a structured
+plan. `DEP` and `APP` are page-local variables; nothing writes them to the
+ledger, nothing reads them back, and a reload restores the defaults. The caption
+promises *"repriced by the Mirror tonight"*; no such repricing is visible in any
+key.
+
+So Hussain's *"when I do sign this plan, what happens?"* has a precise answer: a
+sentence is appended to `state/inputs.jsonl`, the button changes to "Signed ✓",
+and **nothing else in the system changes.**
+
+**Status: OPEN — build order.** Needs a structured input schema and a consumer.
+
+## B-037 — the five machine meters are literals, and one contradicts the calendar
+
+**Basis: MEASURED** — `The machine, measured — five meters, each with a lever`:
+
+```
+Productivity          '41 counted trials this cycle'        -> '41 / cycle'
+Forecasting           'calibration unlocks when the 41 ...' -> 'Sep 16'   (wa)
+Reactiveness          'median 3.1 s · ... caught in 41 s'   -> 'measured'
+Decision intelligence 'finder–exam agreement 62% ...'       -> '62%'
+Time to next milestone 'first matured verdicts, Sep 16'     -> '12 days'
+```
+
+All literals; none reads `L`. Two specific problems beyond that:
+
+- **"12 days"** to Sep 16, rendered on 2026-09-18. The target is two days in the
+  **past** and the countdown still counts forward. Same stale date as [B-007].
+- **"Reactiveness: measured"** asserts a measurement — `median 3.1 s`,
+  `ALV-D1 ... median 6 m 40 s`, `caught in 41 s` — from constants. Compare
+  `L.alive.median`, which honestly says *"not reporting — cadence history not
+  yet stored"* ([B-004]). The ledger admits the gap; the page fills it in.
+
+**Status: OPEN — build order.**
+
+## B-038 — the five priced gaps are literals and three of their actions are toasts
+
+**Basis: MEASURED** — `The gaps — what's missing, what it costs`:
+
+| Gap | Action |
+|---|---|
+| Crowding is unmeasured | `moment('Vendor quotes requested — the Mirror prices this gap weekly')` |
+| Second venue untested | `moment('Test fire scheduled with the first live pilot')` |
+| Money limits unset | `nav('home')` |
+| 41 verdicts not yet mature | none |
+| Family continuity unset | `moment('The continuity form lives with the scholar's pack — drafted, awaiting you')` |
+
+Every title, subtitle and price is a literal. Three actions are toasts that
+**assert facts about the world** — that vendor quotes were requested, that a test
+fire is scheduled, that a continuity form has been drafted. None of those claims
+is checkable from any key, and the buttons that make them do nothing.
+
+Page-wide row count, measured: **20 rows — 7 clickable, of which 4 are `moment()`
+stubs and 2 are `nav()`; 13 rows carry no action at all.**
+
+**Status: OPEN — build order.**
+
+## B-039 — "Data we are not capturing" is hardcoded, so a bought feed can never appear
+
+**Basis: MEASURED + Hussain's report.** The three rows are literals:
+
+```
+'Volume discarded at the cache (B2)'   free         -> moment('One config line — queued for the Friday checkpoint, needs your tap')
+'Intraday non-crypto blocked (B7)'     yours to rank -> (no action)
+'Balance sheets — none (B1)'           ~£9/mo        -> (no action)
+```
+
+Hussain: *"the data we are not capturing, that's not dynamic either, because
+we've just bought the all-in-one feed — it doesn't reflect over here, which it
+should."* Confirmed, and the mechanism is the reason: the section cannot reflect
+a purchase, a config change, or a new vendor under any circumstances, because
+the gaps are typed into the page. B1 will read *"fundamentals feed undecided"*
+and B7 *"stocks and FX arrive daily-only"* forever, whatever is bought.
+
+**Status: OPEN — build order.** This section's whole purpose is to track a
+changing set, and it is the one thing it structurally cannot do. Needs a
+`dataNeeds`-backed render (that key is already emitted and already live).
+
+## B-040 — "Edges we missed" is hardcoded
+
+**Basis: MEASURED** — three literal rows: `'4-hour trend family'`,
+`'Multi-asset bucket M-3'`, `'FX carry candidate'`. Only the third has an action
+(`nav('home')`). Its own caption says *"Most letters show what fired. This shows
+what didn't, and why — the register nobody prints."* It is not a register; it is
+three sentences.
+
+The real thing exists in the OneClick repo — `data/health/opportunity_list.json`
+replayed by `adaptive_apex/health/stage_probers.py`, which answers exactly this
+question with per-stage first-loss attribution.
+
+**Status: OPEN — build order.** The backend for this one is already built.
+
+## B-041 — the kill board is two literals and one live row
+
+**Basis: MEASURED**:
+
+```
+Machine book   reads L.perf.dd_now, guarded, falls back to 'drawdown not measured'  <- LIVE
+Sprint slice   '£150 · stop-out £120'  ->  '£23 room'                                <- literal
+Live pot       '£0 behind the scholar's gate — nothing to stop'                      <- literal
+```
+
+Hussain: *"the kill board, not dynamic."* Two rows of three confirmed. The
+"Sprint slice" row states a live-looking distance to a stop-out — **£23 room** —
+from constants. On a board whose stated job is *"distance to every stop-out"*,
+a fabricated distance is the most dangerous single value on the page.
+
+**Status: OPEN — build order.** Note the "Machine book" row shows the correct
+pattern already; the other two need the same treatment.
+
+### Added 2026-09-18 — the records / constitution page (`nav('rules')`), Hussain's walkthrough
+
+Hussain asked for the dynamism to be **verified, not assumed**: *"even the fact
+that I say that they may be dynamic, you need to double check if they are
+actually dynamic… we need to verify the source and we need to verify if it is
+the correct source."* Done, and the answer splits cleanly in two.
+
+**Genuinely dynamic, correct source — two sections.** Verified against the live
+page, not inferred:
+
+```
+L.trials  = {raw: 92088, eff: 12, clusters: 2, kc4: "KC4/SPA is the judge's own door
+             (hansen_spa.spa_decompose); every registered trial counts against it", zero: []}
+L.effects = [["addendum 264 (2026-09-11) · freeze fix", "T1 stepped 2026-09-01 -> 09-10 ..."],
+             ["addendum 265 (2026-09-11) · scorecard regeneration", "the 5 halted strategies admitted ..."],
+             ["addenda 266-267 (2026-09-11) · fx schedules ratified", "4 forex strategies entered paper ..."]]
+```
+
+The **trial registry** and **effect reports** read live keys carrying real
+figures and real ledger addenda. Hussain's instinct was right and they pass.
+
+**Everything else on the page is static, and the constitution is not the
+constitution.** `rOwner()` — the page body — reads **zero** ledger keys.
+
+## B-042 — the constitution is typed into the page, and the UI never touches the vault
+
+**Basis: MEASURED** — `rOwner()` L-reads: **NONE**. The standing rules are page
+constants:
+
+```js
+const MANDATE=[['No leverage','the hard line (CA-001) — exposure never exceeds ...'], ...];
+const RATIFIED=[{id:'R-CL-26',t:'12 Jun',txt:'Crypto majors treatment', ...},
+                {id:'R-CL-19',t:'3 May', ...}, {id:'P-R33',t:'22 Aug', ...},
+                {id:'W-R02',t:'yesterday', ...}];
+```
+
+Note `t:'yesterday'` — a literal, like [B-027]'s post timestamps.
+
+And the decisive measurement, over the whole 590KB file:
+
+```
+grep for AMOS-vault | Documents/AMOS | 01-architecture | 03-decisions | ARCH-06
+  -> NONE
+```
+
+**The UI contains no reference to the vault of any kind.** Hussain: *"It should
+be connected to the vault."* It is not, anywhere — not here and not in the drift
+section ([B-015]). The real governance record lives in `~/Documents/AMOS-vault/`
+(ARCH-06, the DR/FIX records in `03-decisions/`), and the page presents a
+hand-typed substitute under the heading **"The constitution"**.
+
+The transparency charter is the same: three literal rows (`'Published, always'`,
+`'Withheld, openly'`, `'The line we never cross'`), no data, no action. Hussain
+asked me to confirm these are stubs — they are not even stubs, they are prose;
+none of the three carries a handler at all.
+
+**Status: OPEN — build order.** The largest single wiring gap in the register.
+
+## B-043 — the approval queue is inbox items dressed as constitutional amendments, with empty diffs
+
+**Basis: MEASURED** — the page declares `let PENDR=[{id:'P-R34', tt:'Label every
+strategy by its speed', del:'Strategies carry no speed classification.',
+add:'Every strategy is labelled fast / daily / slow at birth...'}, {id:'AUT-1',
+...}]`. But the live-adapter overwrites it. Read from the running page:
+
+```
+PENDR = ["INBOX st=0","INBOX st=0","INBOX st=0","INBOX st=0",
+         "INBOX st=0","INBOX st=0","INBOX st=0","INBOX st=0"]
+```
+
+Eight rows, **every one `id:'INBOX'`**. `adPending()` is the source:
+
+```js
+L.inbox.forEach(x=>out.push({id:'INBOX', tt:x.t, wy:x.s1, del:'', add:'', st:x.st==='unread'?0:1, src:'inbox'}));
+```
+
+`del` and `add` are **empty strings by construction**. `diffCard` renders them
+into the before/after block:
+
+```html
+<div class="lbl">TODAY</div><div class="del"><i>✕</i><span></span></div>
+<div class="lbl">IF YOU APPROVE</div><div class="add"><i>✓</i><span></span></div>
+```
+
+So every approval card shows **"AWAITING YOUR SIGNATURE · INBOX"**, a memlab
+decay finding or a work order as its title, and a diff with nothing on either
+side — while offering a button reading **"Approve — merge it."**
+
+Same wrong-field-bind class as [B-018]. Worse in consequence: this one asks for a
+signature on a change whose content is blank.
+
+**Status: OPEN — build order.** Fix before B-044; there is no point persisting an
+approval of an empty diff.
+
+## B-044 — "Approve — merge it" signs a receipt, merges nothing, and is lost on reload
+
+**Basis: MEASURED**:
+
+```js
+function apprR(ix,b){const p=PENDR[ix];const id=sign('Ratified '+p.id+' — '+p.tt);
+ p.st=1;p.rid=id;render();moment('Merged into the constitution · '+id);}
+```
+
+Live:
+
+```
+before        : ["INBOX st=0", ...]
+after apprR(0): ["INBOX st=1", ...]
+after reload  : ["INBOX st=0", ...]    <- gone
+```
+
+`sign()` is honest and does POST (see [B-036]) — so a receipt genuinely lands in
+`state/inputs.jsonl` reading `"Ratified INBOX — DECAY: nodes trending up"`.
+Everything after that is false: **nothing is merged into anything.** `MANDATE`
+and `RATIFIED` are page constants that no code writes to, no vault file is
+touched, and the in-memory `st=1` dies on refresh. The toast says *"Merged into
+the constitution"* and no constitution changed.
+
+Hussain: *"I should be able to approve things that need approving from my user
+interface."* The affordance exists and the receipt is real; the merge is not.
+
+**Status: OPEN — build order.** Needs a rules store the approval writes to, and
+that store should be the vault per B-042.
+
+## B-045 — the notebook search fabricates a hit for any input, including nonsense
+
+**Basis: MEASURED** — `nbFind()` is the whole implementation:
+
+```js
+function nbFind(){const q=(document.getElementById('nbq')||{}).value||'';
+ if(!q.trim()){moment('Type an id or a word — inp-0448, V-102, trial, R-CL-26…');return;}
+ el.innerHTML=`<div class="rcpr"><div class="l1"><b>${q.trim().toUpperCase().slice(0,12)}</b>record opened from the notebook — attribution, trial, verdict and harness entries all resolve here</div>
+ <small>every citation on every card opens · nothing a peek cites is a dead end</small></div>`;}
+
+```
+
+It searches nothing. It **echoes the query back, uppercased and truncated to 12
+characters**, and appends a fixed sentence claiming the record opened. Measured
+live:
+
+```
+"inp-0448"                 -> INP-0448     record opened from the notebook — ... all resolve here
+"zzzqqq-not-a-real-record" -> ZZZQQQ-NOT-A record opened from the notebook — ... all resolve here
+"!!!!"                     -> !!!!         record opened from the notebook — ... all resolve here
+```
+
+Hussain: *"it returns exactly what I wrote… it doesn't return anything from a
+certain source."* Confirmed precisely — and it is worse than empty, because it
+**reports success for a record that does not exist**, and the caption asserts
+*"nothing a peek cites is a dead end"* as a property of the system.
+
+**Status: OPEN — build order.** Rank with [B-029] ("pass · receipted") as a
+fabricated-result defect, not a missing-feature one.
+
+## B-046 — the learn buttons open a static shelf, not the record they sit on
+
+**Basis: MEASURED** — with the panel open, exactly two:
+
+```
+"LEARN" -> learn(event,'trials')
+"LEARN" -> learn(event,'effects')
+```
+
+They resolve `LX['trials']` / `LX['effects']` — fixed lesson entries with three
+prose depths — so both give the same text every time, regardless of what the
+registry or the effect report currently says. The trial registry beside it holds
+`raw 92088 · effective 12 · clusters 2`; the lesson mentions none of it.
+
+Hussain: *"the learn part has to be dynamic and it has to be specific to the
+source."* Confirmed as a gap, and it is the same shape as [B-025] (feed) and
+[B-028] ("Why this?"): a general answer rendered where a specific one is
+available. Three sites now share this defect and should be ruled together.
+
+`finLesson()` also ends in `EVP++` / "+1 evidence point" — the invented currency
+from [B-016].
+
+**Status: OPEN.**
+
+## B-047 — the trial registry's "at zero harness runs" badge says 2 while its data is empty
+
+**Basis: MEASURED** — `rules67()`:
+
+```js
+${row('At zero harness runs', L.trials.zero.join(' · '), '2', 'wa')}
+```
+
+`L.trials.zero` is `[]`, so the row's body renders as an **empty string** while
+its badge is the **literal `'2'`** and its state is the literal `'wa'` (amber).
+A warning count of 2 is asserted over a list of none.
+
+Small beside the rest, but it is [B-013]'s class inside an otherwise live
+section — a hardcoded indicator on real data.
+
+**Status: OPEN.**
+
+## B-048 — the page overflows horizontally at phone width, panel open or closed
+
+**Basis: MEASURED** — `nav('rules')` at 390×844 (iPhone-class):
+
+```
+panel CLOSED: scrollWidth=457  clientWidth=390  overflow=true
+panel OPEN  : scrollWidth=457  clientWidth=390  overflow=true  (+67px)
+desktop 1920: no overflow in either state
+```
+
+The culprit is in the header, not the panel:
+
+```
+<BUTTON.lensb> right=457  w=49  :: "▾"      (the "Viewing as: Owner ▾" control)
+<SPAN.dot>     right=426  w=7
+```
+
+Two corrections to the reported symptom, both worth having:
+
+1. **The panel does not cause it.** The page is already 67px too wide with the
+   panel shut; opening it changes nothing. Hussain read the two as connected and
+   they are not.
+2. **It is not specific to records.** `.lensb` is in the header on every page, so
+   this is a site-wide narrow-width defect that happens to be noticed here.
+
+**Status: OPEN.** Note `verify/playwright.config.js` pins the viewport to
+1920×1080 with one project, so **no gate in the estate ever renders a narrow
+width** — which is why this has survived. That is itself worth a ruling.
+
+## B-049 — the raw-record inspector presents a placeholder string as a hash
+
+**Basis: MEASURED** — clicking a receipt calls `inspR`, which expands:
+
+```js
+JSON.stringify({record:r.id, type:..., actor:'hussain', payload:r.what,
+                state:['queued','applied','verified'][r.st], ledger:'append-only',
+                filed:r.t, hash:'sha256:demo…'}, null, 1)
+```
+
+**`hash:'sha256:demo…'` is a literal**, shown inside a record-integrity view, in
+a section headed *"nothing is ever scrubbed."* A fabricated hash in an
+append-only-ledger inspector is the single most misleading value on this page:
+the whole point of the display is to let a reader verify nothing was altered.
+`actor:'hussain'` is hardcoded too.
+
+This also answers Hussain's point that a correction cannot be acted on:
+`inspR` only toggles this JSON open and shut. There is no override, no re-file,
+no action of any kind on a correction — the reversal stands beside the original,
+as designed, and nothing can be done with it from here.
+
+**Status: OPEN — build order.** Either compute the hash or remove the field;
+showing a placeholder where an integrity proof belongs is worse than showing
+nothing.
+
+### Added 2026-09-18 — the components page (`nav('parts')`), Hussain's walkthrough
+
+Hussain is right that the component list itself is dynamic: `L.components` is
+live and real — `total: 358`, `graded: 276`, `watch: 82`, `notGraded: 0`, with a
+`registry` of **358** genuine rows (`['alpha/base.py', "The alpha contract, and
+the model's own declaration of identity", 'Make', 'fine', 0]`). That is the C9
+census and it holds up.
+
+**Two items below I could not fully reproduce and say so rather than assert
+them** — see the note at the end.
+
+## B-050 — Check files a receipt for a check that never runs; Try is a bare toast
+
+**Basis: MEASURED** — `labAct` is the whole lab:
+
+```js
+function labAct(name,kind){
+ if(kind==='check'){const id=sign('Component check: '+name+' — sandbox run, fresh seed 4471','component-lab');
+  moment(name+' — sandbox check queued, seed 4471 · receipt '+id);}
+ else if(kind==='try'){moment(name+' — read-only playground: inputs in, outputs out, nothing written');}
+ else{const id=sign('Experiment pre-registered: '+name+' — parameter sweep ±20%, counted, capped at 9','component-lab'); ...}}
+```
+
+- **Try** — a `moment()` toast and nothing else. A plain stub.
+- **Check** — signs a real receipt, then claims *"sandbox check queued, seed
+  4471"*. **No sandbox exists and no check runs.** `4471` is a literal: every
+  component, every click, forever the same "fresh seed".
+- **Experiment** — signs a receipt claiming *"parameter sweep ±20%, counted,
+  capped at 9"*. Those parameters are also literals; nothing is registered,
+  swept or counted.
+
+The section's own NOTE states the contract these buttons do not keep: *"Check
+runs a sandboxed self-test on a fresh seed and files a receipt · Try is a
+read-only playground · Experiment pre-registers a capped, counted sweep."* Only
+the "files a receipt" half is true, and a receipt for work that did not happen is
+worse than no receipt — it puts a false entry in an append-only ledger.
+
+Same family as [B-029] ("pass · receipted") and [B-045] (fabricated search hit),
+and more serious than either because these two **write**.
+
+**Status: OPEN — build order.** `scripts/run_full_assurance.py` and the C9 grader
+already exist in the OneClick repo; this is the same missing wire as B-029.
+
+## B-051 — only 4 of 358 components get the lab buttons
+
+**Basis: MEASURED** — this is the mechanism behind Hussain's *"the first roughly
+5, 10, 15 components have a pop-up, then after that it disappears."*
+
+```
+L.components.sample.length   = 4
+L.components.registry.length = 358
+```
+
+The lab renders **`cs.sample.map(...)`** — and only that map emits the
+Check/Try/Experiment block. The full census renders from `cs.registry`, 358
+rows, **with no button block at all**. So the page has a 4-row sample that
+behaves like a component card and a 358-row list that does not.
+
+Nothing is broken part-way down a list; the two lists are different lists. Once
+a reader is past the sample — the contracts, evidence, governance and health
+components Hussain names — every remaining component is inert by construction.
+
+**Status: OPEN — build order.** The fix is to render the lab block per registry
+row (or to make the registry row open a card that carries it), not to lengthen
+the sample.
+
+## B-052 — no component carries a learn button; all five sit on section headings
+
+**Basis: MEASURED** — every `learn()` topic on the parts page:
+
+```
+["lab", "learners", "lab", "learners", "checkers"]
+```
+
+Five buttons, three topics, **all of them shelf headings**. Not one of the 358
+components has one, so there is no way to ask what an individual part does.
+
+Hussain: *"the learn button is missing on the component, so I can't click on the
+component to understand what they are doing."* Confirmed.
+
+This is now the **fourth** site with the same defect — [B-025] (feed items),
+[B-028] ("Why this?"), [B-046] (trial registry / effect reports), and this. In
+every case the specific material exists and a general lesson is rendered
+instead; here the registry row already carries its own description string
+(`"The alpha contract, and the model's own declaration of identity"`) and the
+learn button does not use it. **These four should be ruled as one item.**
+
+## B-053 — "nine report cards" renders "all ✓" over an empty list — and the backend is right, the UI is not
+
+**Basis: MEASURED** — `L.learners = []`. The page renders:
+
+```
+The learners — nine report cards at a glance   LEARN
+✓/✗ across the five questions; the full card lives in each learner's dossier
+all ✓   ›
+```
+
+Two separate lies from one empty array:
+
+1. **"nine report cards"** is a literal in the heading string
+   (`'Learners — nine report cards × five questions (item 5)'`). There are zero.
+2. **"all ✓"** is computed as
+   `const bad=L.learners.filter(l=>!l[1].every(x=>x)).length;` → `0` over an
+   empty array → falsy → the badge renders `'all ✓'` in the healthy colour.
+   **A vacuous truth displayed as a clean bill of health.**
+
+**Hussain asked why it is empty and what it is waiting on. The answer is on the
+record, and it is to the backend's credit.** `adaptive_apex/reporting/
+l_emitter.py` lists `learners` among the keys it deliberately refuses to invent:
+
+> *"Deliberately NOT here (2026-09-12 fan-out): strategies/learners/runbooks/
+> sched/stress — **their shapes demand numbers no store measures yet — emitting
+> would invent them**"*
+
+`learners` is then emitted as an **honest empty**. So the emitter is behaving
+exactly as the charter requires; the UI takes that honest empty and renders it as
+nine cards, all passing.
+
+What it is waiting on, specifically: a store that measures the five questions in
+`L.lq` — `improving · disciplined · not overfitting · not frozen · forgets
+correctly` — which the page's own lesson text says must be *"scored from held-out
+drift, update cadence, and forgetting curves — never from in-sample fit"* (H32).
+No such store exists.
+
+**Status: OPEN — build order (two parts).** The UI fix is immediate and small:
+an empty list must render as "none yet", never "all ✓", and the heading must
+count the array. The measurement store is a separate, larger build.
+
+---
+
+### Reported but NOT reproduced — stated rather than asserted
+
+Two of Hussain's observations I could not confirm with the harness, and I am
+recording that honestly rather than writing them up as findings:
+
+- **"Padding issues when I click one of the buttons."** Clicking `Check`
+  produced **no layout change at all** — `scrollHeight` 21968 before and 21968
+  after, at 1920×1080. Either the shift is viewport-specific or it is in a
+  state my expander did not reach. Note [B-048] found a genuine **+67px
+  horizontal overflow at 390px width** that is site-wide (the header's `.lensb`
+  control), which would apply on this page too and may be what was seen.
+- **"Only the first couple of columns are clickable."** Not verified. The lab
+  block sits inside a collapsed `shelf(...)` and my programmatic expander did
+  not open it (0 button sets found after expanding), so I could not test column
+  hit-areas in the opened state. **This needs either a manual check or a
+  working shelf-expander in the probe before it earns a B-number.**
+
+### Added 2026-09-18 — the strategies / databank page (`nav('strat')`), Hussain's walkthrough
+
+Hussain asked for a **full field-by-field verification**, not a spot check:
+*"check every section and then check every field… strategy, symbol, time frame,
+stage, fitness, net, drawdown, max drawdown, trades, win rate, etc — everything
+has to come from a verified source and that source has to trace down to the
+ledger where the creation loop is storing everything."* That was done
+mechanically, every column of every view against the raw ledger record, and the
+result is recorded first because it is the answer to the question asked.
+
+## B-054 — VERIFICATION RESULT: every table field traces, 0 mismatches (this one is a PASS)
+
+**Basis: MEASURED** — a probe compared `sqVal(row, col)` against the raw
+`L.strategies` record for **every row × every column × all four views**, with
+the expected value recomputed independently from the ledger path:
+
+```
+Overview   : sym, tf, st, fit, net, retdd, maxdd, trades, win
+Performance: net, cagr, pf, dsr, retdd, maxdd, stab
+Robustness : dsr, pbo, effn, cc, stress, wig, fit
+Exam       : gates, kc, f28, station, st
+
+RESULT: 0 mismatches, 0 untraced columns
+```
+
+The provenance chain, end to end:
+
+1. `sqVal()` reads `STR73` → overwritten at load by `adStrategies()`, which is a
+   **faithful pass-through** of `L.strategies` (every field copied, nothing
+   renamed, nothing invented — verified by reading it).
+2. `L.strategies` is emitted by `adaptive_apex/reporting/l_emitter.py`, listed
+   under *"measured 2026-09-14 (scripts/measure_strategy_metrics.py)"*.
+3. `scripts/measure_strategy_metrics.py` states its own basis (R1):
+   *"A REAL replay measurement, not a reconstruction… Signals come from the SAME
+   registered family rules the specs were judged with (`t0_parity._rule_signals`
+   — wired, not duplicated, R-002), the series from the same caches the stations
+   step on, and costs from the same declared class side-costs paper charges"*,
+   and declares every metric definition in the docstring (net, cagr, pf, maxdd,
+   retdd, trades, win, stab, cc, fit).
+
+**This is the one page in the register whose numbers are what they claim to be.**
+The rest of this section is about what sits around them.
+
+**Status: VERIFIED — no defect in the field bindings.**
+
+## B-055 — the reliability gate guards one field and lets nine through
+
+**Basis: MEASURED** — `L.strategies`, all eight rows:
+
+```
+id             st              cagr      pf       maxdd    retdd       fit
+S-BG-0238      HOLDING_AT_T1   22.12%    2.31     -74.5%   1946.99     0.995   NET-UNRELIABLE
+S-BG-0239      HOLDING_AT_T1   18.48%    3.91     -72.2%   665.65      0.949
+BH-ISUS-001    REFUSED         10.92%    0.00     -55.2%   55.06       0.0
+S-BG-7669      REFUSED         -0.70%    1.39     -28.1%   -0.66       0.934
+S-BG-7685      REFUSED          2.98%    2.91     -15.6%   6.91        0.934
+S-BG-7900      REFUSED         11.48%   29.99     -16.9%   245.14      1.0     NET-UNRELIABLE
+S-BG-7903      REFUSED         30.80%   99.00     -36.0%   29278.87    0.999   NET-UNRELIABLE
+S-BG-8878      HOLDING_AT_T1   12.11%    4.18     -44.4%   72.15       0.975
+```
+
+**Three of eight rows carry** `net: "UNRELIABLE — 54 of 9234 bars implausible
+(0.6%); series likely mis-scaled or glitchy (R-A1). Net not trustworthy."`
+
+The A1 reliability gate (addendum 286) is doing its job on `net` — and only on
+`net`. `cagr`, `pf`, `maxdd`, `retdd` and `stab` are **computed from the same
+equity series** and rendered as clean numbers with no flag. The consequences are
+visible in the table itself: a **profit factor of 99.00** and a **return/drawdown
+of 29,278.87** on S-BG-7903, and 1,946.99 on S-BG-0238 — figures that are
+implausible on their face and are the mis-scaling showing through.
+
+So Hussain's question *"is all of it accurate?"* has a two-part answer: the UI
+renders the ledger faithfully ([B-054]), **but the ledger publishes derived
+metrics from series its own emitter has declared untrustworthy**, and only one of
+them says so. A reader sorting by PF sees 99.00 at the top with no warning.
+
+Minor, same row set: `BH-ISUS-001` shows `fit: 0.0` in a Fitness column. The
+emitter's docstring says that is deliberate — *"0.0 for the benchmark twin, which
+was never judged — stated, not hidden"* — but on screen it is indistinguishable
+from "judged, scored zero".
+
+**Status: OPEN — build order, emitter side.** The gate should propagate to every
+metric derived from a series it has failed, or each should carry its own.
+
+## B-056 — the page's stage vocabulary does not match the data's, so three filters and the portfolio are always empty
+
+**Basis: MEASURED** — the single defect behind several of Hussain's symptoms:
+
+```
+Live path filter expects : ["passed","pilot-ready","allocated"]
+Exam road filter expects : ["spawned","at station","under exam"]
+Retired   filter expects : ["retired"]
+Portfolio            uses: st === 'allocated'
+ACTUAL st values in L    : ["HOLDING_AT_T1","REFUSED"]
+```
+
+**No overlap of any kind.** Therefore:
+
+- **"Live path", "Exam road" and "Retired" all return zero rows.** Only "All"
+  works. The buttons are not stubs; they are live filters over a vocabulary the
+  data stopped using.
+- **The portfolio is always empty** — `const port=STR73.filter(t=>t.st==='allocated')`
+  can never match. Hussain read this as a stub; it is a vocabulary mismatch.
+- **Build-queue chips lose their colour meaning.** The chip colour is
+  `st==='retired'?faint : st==='allocated'?up : mut`, so `HOLDING_AT_T1` and
+  `REFUSED` both render muted grey — a held strategy and a refused one look
+  identical.
+
+**Status: OPEN — build order.** One fix closes all four symptoms. Needs a ruling
+on which vocabulary is canonical: the tester's (`HOLDING_AT_T1`/`REFUSED`) or the
+UI's — and then one of them changes.
+
+## B-057 — the portfolio shows a merged result of +£650 over an empty holdings list
+
+**Basis: MEASURED** — the portfolio section:
+
+```js
+${GH('The portfolio — the allocated set, merged')}
+<div class="grp">${port.map(t=>row(t.n,t.alloc,t.metrics.net,'up')).join('')}
+${row('Merged result','combined paper book · net +£650 · max DD -3.4% (div...')}
+```
+
+`port` is always empty (B-056), so no holdings render. The **"Merged result" row
+is a literal** and renders regardless: **"net +£650 · max DD -3.4%"**.
+
+A portfolio total over zero holdings, stated in pounds, on the page that is
+supposed to show the machine trading. This is the same class as [B-041]'s
+fabricated "£23 room" and [B-034]'s £13,420.
+
+Also latent: `t.alloc` is read for the middle column and **no such field exists**
+in `adStrategies()`'s output, so even a non-empty portfolio would render
+`undefined` there.
+
+**Status: OPEN — build order.** Fix before B-056, or fixing the vocabulary will
+put real rows above a fabricated total.
+
+## B-058 — the build queue is dynamic but nothing in it can be opened
+
+**Basis: MEASURED** — the queue derives honestly from live data:
+
+```js
+${[...new Set(STR73.map(t=>t.st))].map(st=>`<span style="...">${st} · ${cnt(st)}</span>`).join('')}
+```
+
+Distinct stages, counted from the current rows. Hussain: *"maybe the information
+is dynamic but I can't look at what's in the queue."* Exactly right on both
+halves — it **is** dynamic, and each chip is a `<span>` with no handler, no
+`tabindex` and no filter binding. You can see that N strategies are
+`HOLDING_AT_T1` and cannot ask which.
+
+**Status: OPEN.** Small fix: make the chip set the stage filter — which also
+needs B-056 resolved first, since the filters it would drive are the broken ones.
+
+## B-059 — Allocation is not a stub; it is one honest row, and a better source sits unused beside it
+
+**Basis: MEASURED** — `L.sched` is read in 10 places and holds exactly one row:
+
+```json
+[["—", "no allocation batch has ever run",
+  "scheduler exists (T-R16, adaptive_apex/testing/scheduler.py); envelope v1-micro ruled, no measurement trigger has fired yet"]]
+```
+
+So the Allocation table renders one row saying no batch has ever run, and naming
+the scheduler and the reason. **That is correct behaviour, not a stub** — it
+reads as inert because the honest answer happens to be "nothing yet".
+
+The finding is next door: `L.alloc` is emitted and carries **real T2 sizing
+decisions** —
+
+```
+"latest T2 sizing decisions — S-BG-0238: NOT VIABLE (floor £5444.65 vs ceiling £1000.0);
+ S-BG-0239: NOT VIABLE (floor £5444.65 vs ceiling £1000.0); S-BG-8878: NOT VIABLE ..."
+```
+
+— which is exactly the material an allocation section should show, and it is not
+rendered here (3 reads of `L.alloc` exist elsewhere in the page).
+
+**Status: OPEN.** Not a stub to build, a source to point at.
+
+## B-060 — the four capabilities Hussain asked for do not exist on this page, and three have their data already
+
+**Basis: Hussain's requirement + MEASURED availability of the sources.**
+
+Recorded as stated, with what each would be built from:
+
+1. **"The amount of tries we have done."** Not on this page. The data exists and
+   is already live on the records page: `L.trials = {raw: 92088, eff: 12,
+   clusters: 2}`. The databank shows 8 strategies against 92,088 raw trials and
+   never says so — the denominator Hussain is asking for is emitted and is one
+   page away.
+2. **"What the learning loop is learning from its failures."** No surface. Note
+   [B-053]: `L.learners` is a deliberate honest-empty because no store measures
+   it, so this one needs the measurement built first, not just a wire.
+3. **"What gates are we failing."** Partly available: `L.exams.sample` carries
+   per-strategy gate detail (`"G1 doors 8/8 passed"`, `"KC1 ratio -945.15"`,
+   `"DSR not scored at the judge (KC4/SPA is the door)"`), and the `gates` column
+   renders a ✓/✗ string per row. What is missing is the **aggregate** — which
+   gate fails most often across all attempts, which is the question asked.
+   `data/trials/kc4_pool.jsonl` and `adaptive_apex/research/hansen_spa.py`'s
+   `spa_decompose` ("which model won, and how far short the bar was") are the
+   named sources.
+4. **"A shadow simulation in the front end where we calibrate the gates."** No
+   surface, and this is the largest of the four — a gate-calibration sandbox
+   with the reasoning behind each threshold. Nothing in the UI approaches it.
+   Relevant existing machinery: `research/monte_carlo.py`, `hansen_spa.py`, and
+   the shadow bench referenced in the trial registry's note.
+
+**Status: OPEN — build orders, four separate ones.** Item 3 is the cheapest and
+answers the most; item 4 is a design piece that needs Hussain's specification
+before any build.
+
+### Added 2026-09-18 — refresh behaviour, the data page, and the governance-vault pages
+
+Hussain's stated goal for this section, recorded because it sets the bar for
+every entry below: *"What I'm trying to do here is retiring the use of Obsidian
+and I should be able to get what I want from the front end."* The measurements
+below say how far that is from true, in numbers.
+
+**One of his four reads is wrong and is corrected first** — see B-062.
+
+## B-061 — a refresh always lands on home, and the persistence helper it needs is already in use next door
+
+**Basis: MEASURED**:
+
+```js
+let PG='home', inTick=null, showWhy=false, ...
+
+localStorage refs for PG : 0
+location.hash refs       : 0
+```
+
+The current page is a plain variable initialised to `'home'`. It is never
+written to storage and never reflected in the URL, so **every refresh discards
+where you were**, and no page in the app can be linked to or bookmarked.
+
+What makes this worth filing rather than shrugging at: **the page already has
+the helper and already uses it for a smaller preference.** The depth dial
+persists across reloads via `LS72`/`LSet72`:
+
+```js
+let KLV=+(LS72('apexklv')||1);
+function klvSet(n){ ... LSet72('apexklv',KLV); ... }
+```
+
+So the reading depth survives a refresh and the page you were reading does not.
+
+**Status: OPEN.** Small fix, two lines, using machinery that is already there.
+A `location.hash` route would additionally make every page linkable, which
+matters for the Obsidian-retirement goal.
+
+## B-062 — CORRECTION: the remedy branch is not a stub; it is fully live
+
+**Basis: MEASURED** — Hussain asked me to check and confirm. **It is live, and
+it renders real content.** `L.remedy` holds two genuine entries:
+
+```json
+[["fx crosses at T1 (2026-09-11)", "cost schedule was absent (registry no-default rule)",
+  "remedy APPLIED 2026-09-11: interim schedules registered + ratified (addenda 266-267)"],
+ ["T1 data freeze (2026-09-01..11)", "pinned run_on froze every daily cache",
+  "remedy APPLIED 2026-09-11: calendar-advance fix + H76 freshness sensor (addenda 264, 268)"]]
+```
+
+Rendered check across six pages:
+
+```
+        fx-row  freeze-row  "remedy APPLIED"
+data     true      true          true
+gaps     false     false         false
+strat    false     false         false
+crew     false     false         false
+home     false     false         false
+work     false     false         false
+```
+
+Both rows render on the data page, with their causes and their applied remedies
+and the ledger addenda that record them. This is one of the better-wired
+surfaces in the register.
+
+The data page generally holds up: 6 rows, **1** `moment()` stub, and a genuinely
+signed action (`"Rank the needs — B7 first, then B1"` → `sign(...)`). `L.dataNeeds`
+is live there too, carrying B1/B2/B7/B8 with status and ranking — **which is the
+key [B-039] identified as the correct source for the money page's hardcoded
+"Data we are not capturing" section.** The right data is already rendering
+correctly one page away from where it is faked.
+
+**Status: NOT A DEFECT — verified live.**
+
+## B-063 — the constitution is 17 hand-typed clauses standing in for a 51-section vault
+
+**Basis: MEASURED** — the page's clause store:
+
+```
+CL9: 17 clauses — C-1.1, C-1.2, C-1.3, C-2.1, C-2.2, C-2.3, C-2.4, C-3.1, C-3.2,
+                  C-3.3, C-4.1, C-4.2, C-5.1, C-5.2, C-5.3, C-6.1, X-1
+```
+
+The real governance record, measured with the mandated tool
+(`python tools/sectiongraph.py "$HOME/Documents/AMOS-vault" report`):
+
+```
+canonical sections   51
+notes with refs      61
+reference edges    1080
+
+most referenced: §46 (258x), §3 (75x), §6 (61x), §5 (49x), §18 (40x),
+                 §12 (39x), §4 (39x), §1 (37x), §2 (36x), §21 (34x) ...
+```
+
+**17 invented `C-x.y` ids against 51 canonical ARCH-06 sections.** None of the 17
+exists in the vault (confirmed in [B-015]); none of the 51 appears in the UI
+(the whole 590KB file contains no `ARCH-06`, no `§NN`, no vault path — [B-042]).
+
+In fairness to what is there: the clause content is **well written and
+substantive** — `C-1.1` carries four genuine depth levels, a `why`, a rejected
+alternative (`alt`), and a named enforcing check (`enf`). It is good writing
+about the right subject. It is simply not the constitution; it is a parallel one.
+
+And each in-force clause renders its status chip in the healthy colour, so the
+page presents as green while standing on a source that is 17/51 of the real one
+and shares no identifier with it.
+
+**Status: OPEN — build order, and the largest one in the register.** This is the
+blocker for Hussain's Obsidian-retirement goal: the front end cannot replace
+Obsidian while it shows a hand-maintained 17-clause copy instead of the vault.
+
+## B-064 — the graph draws 12 edges of the vault's 1,080
+
+**Basis: MEASURED** — the const page's graph section renders:
+
+```
+THE GRAPH — LOCAL BY DEFAULT, FINDINGS IN WORDS
+Local | Global | depth 1 2 3 | edges: rests-on | teaches | amends
+12 nodes · 12 edges
+```
+
+Against the vault's **1,080 reference edges** across **51 sections**. The graph
+shows **1.1% of the real edge count**, and the nodes it does show are the 17
+invented clause ids, so the overlap with the vault's actual graph is **zero**.
+
+Hussain: *"I can't see so many of the vault items that should be reflected over
+here."* Confirmed, with the ratio.
+
+On backlinks — *"the backlinks are working which is good but again not all of
+them are working"*: the 27 `vopen(...)` targets on the page resolve correctly
+within `CL9` and the 7 curriculum entries, so the link mechanism itself is
+sound. What is missing is not the mechanism but the corpus: there is no
+`§`-reference graph in the page at all, so every vault backlink — all 1,080 —
+is absent by construction rather than broken individually.
+
+The tool to supply it already exists and is mandated for exactly this question:
+`tools/sectiongraph.py … backlinks <N>`.
+
+**Status: OPEN — build order.** Pairs with B-063; same source, same fix.
+
+## B-065 — the depth dial works in a clause, is clamped in the list, and changes 1–5 characters page-wide
+
+**Basis: MEASURED** — Hussain reported that clicking the four depth modes does
+nothing. The truth is narrower and more specific.
+
+**It works in the clause detail view.** Opening `C-1.1` and cycling all four:
+
+```
+Plain      : You can only ever risk money you actually have.
+Practical  : Exposure never exceeds committed capital: no margin, no borrowing, no leveraged or inverse wrappers.
+Technical  : Constitutional gate. 0 leveraged instruments are representable in the order path; the ticket renders the refusal where a venue would put its leverage control.
+Everything : Amended by CA-001, which separated this from the old spot-only rule: the line is leverage, not instrument type. The universe may widen by admission; the exposure ceiling never moves.
+
+all four distinct: true       (and every one of the 17 clauses has L.length === 4)
+```
+
+That is a real, well-graded escalation and it functions.
+
+**It does not work at page level, which is where it was being judged.** Whole-page
+text length across the four modes:
+
+```
+KLV=0 Plain       5137 chars
+KLV=1 Practical   5141
+KLV=2 Technical   5141
+KLV=3 Everything  5142
+```
+
+All four differ, but by **one to five characters out of ~5,140** — imperceptible,
+which is exactly why it reads as "nothing happens". The cause is in the list
+renderer, which clamps the dial to two of its four positions:
+
+```js
+<p>${c.L[Math.min(KLV,1)]}</p>          // clause LIST  — Technical and Everything
+                                        //                render as Practical
+<p>${c.L[KLV]}</p>                      // clause DETAIL — all four honoured
+```
+
+So **half the dial is dead in the list view by construction**, and the content it
+would show already exists and is already written.
+
+**Status: OPEN.** Cheapest high-value fix in this batch: delete the
+`Math.min(KLV,1)` clamp and the dial does what its four buttons promise.
+
+## B-066 — depth is one field of four; the explanations never change, so 72% of a clause is fixed at every reading level
+
+**Basis: MEASURED.** Hussain's challenge to [B-065]: *"the change is just one line
+in the depth — what about the explanations under why the rule exists etc."* He is
+right, and this is the larger half of the defect. B-065's clamp is one line; this
+is a schema gap.
+
+**Schema audit across all 17 clauses in `CL9`:**
+
+```
+field    array  string  array-lengths
+id           0      17   []
+pt           0      17   []
+t            0      17   []
+st           0      17   []
+since        0      17   []
+L           17       0   [4]        <- the ONLY depth-aware field
+why          0      17   []         <- "Why this rule exists"
+alt          0      17   []         <- "Alternatives ruled out"
+enf          0      17   []         <- "How it is enforced"
+dep         17       0   [0,1,2]
+hist        17       0   [1,0]      <- array of pairs; the prose inside is single
+```
+
+**`L` is depth-graded in all 17 clauses. `why`, `alt` and `enf` are single strings
+in all 17 and never vary.**
+
+**Measured on an open clause (C-1.1), full body, all four depths:**
+
+```
+Plain       519 chars
+Practical   572
+Technical   630
+Everything  654
+
+Plain vs Everything: identical prefix 0, identical suffix 473
+=> 473 of 654 characters (72%) are IDENTICAL at the two extremes of the dial
+```
+
+The invariant 72% is precisely the explanatory material:
+
+> *Why this rule exists* | Leverage converts a wrong opinion into a solvency
+> event. Everything else in the system is recoverable. | *Alternatives ruled out*
+> | Position-limit-only governance (rejected — a limit you can raise under
+> pressure is not a constraint). | *How it is enforced* | `sweep: "gate: leverage
+> is the line" + "no perp controls anywhere"` | A rule with no test is a wish. |
+> *Amendment history* | CA-001 — the spot-only conflation was split…
+
+So the dial swaps the opening paragraph and leaves the entire reasoning, the
+rejected alternative, the enforcement and the amendment history untouched at
+every level.
+
+**The worst case is the plainest one.** A reader on **Plain** is told *"You can
+only ever risk money you actually have"* and then, unchanged, gets a raw test
+assertion: `sweep: "gate: leverage is the line" + "no perp controls anywhere"`.
+Developer-facing strings are rendered at the reading level explicitly designed
+for someone who wants none. The dial's four names — Plain, Practical, Technical,
+Everything — describe a promise the data cannot keep with one graded field.
+
+**Why this matters more than B-065:** the clamp is a one-line deletion over
+content that already exists. This is **51 missing strings** (17 clauses × 3
+fields) minimum, each of which has to be *written*, not wired — and written well,
+because the existing `L` gradations are good and set the standard. Whoever writes
+them also has to decide what "Plain" means for an enforcement line: name the
+behaviour in words, or say nothing and hide the row.
+
+This also generalises beyond the constitution. The same single-string pattern
+holds wherever the page offers a depth control — see [B-025], [B-028], [B-046],
+[B-052]: a general answer rendered where a specific one belongs. **The depth dial
+is the fifth site of that family**, and the largest.
+
+**Status: OPEN — build order, content not code.** Sequence: B-065's clamp first
+(free, makes the existing gradation reachable), then this. Note the vault
+question underneath it ([B-063]): if the constitution is to come from ARCH-06
+rather than from `CL9`, these 51 strings should be written against the vault
+sections, not against the 17 invented clauses — **so B-063 should be ruled before
+anyone writes them**, or the writing is done twice.
+
+---
+
+# DISPOSITIONS — 2026-09-18 build session
+
+Hussain, this session: *"do proper research on how to fix it and make sure we
+don't make any false claims. whatever needs building on the front end we should
+do it in this session, for whichever designs the backend is missing, that should
+get added to the build order as well."*
+
+Research: `research/UI_FIX_PLAN.md`. Build order: `research/UI_BUILD_ORDER.md`.
+
+## Gate evidence — measured, before and after
+
+```
+BEFORE (recorded before the first edit)
+  node scripts/charter_audit.js  ->  AUDIT GREEN
+  node scripts/sweep.js          ->  304 PASS, SWEEP RED — 2 failures
+
+AFTER (all edits applied)
+  node scripts/charter_audit.js  ->  AUDIT GREEN
+  node scripts/sweep.js          ->  304 PASS, SWEEP RED — 2 failures   (identical)
+  python scripts/check_contract.py -> INVARIANTS GREEN · REPLAY GREEN · CHECK GREEN
+  20 pages × 2 viewports in Chromium -> ZERO page errors
+  horizontal overflow at 390px -> scrollWidth 390 = clientWidth 390 (was 457)
+```
+
+**No claim of "sweep green" is made.** The two failures are B-001/B-002, which
+are ruling-blocked and untouched. The bar set at the start — *304 passes stay
+304 or rise, failures stay at 2 or fall* — is met exactly.
+
+**`verify/gate4.spec.js`: 9 passed, 2 failed, 1 skipped.** Both failures are
+`toHaveScreenshot` **pixel diffs only** (18,819 px, ratio 0.01, on
+`page-overview.png`); every functional assertion in those two tests passed. The
+baselines encode the old rendering — *13% of the road*, *Sep 16*, *WIP cap
+holding*, *THURSDAY, 3 SEPTEMBER 2026* — all of which were the defects. **The
+baselines are NOT re-approved here.** `playwright.config.js` states they are
+pinned to the owner's box and warns against "fixing" diffs; re-approving a
+visual baseline is an evidence act, so it is Hussain's. The command, when he
+wants it: `cd verify && npx playwright test gate4.spec.js --update-snapshots`.
+
+## Correction to [B-065] — my own error, found while verifying
+
+**[B-065] is wrong as filed, and the fix I made for it is inert.** I reported
+that the clause list clamped the depth dial with `c.L[Math.min(KLV,1)]`. The
+clamp is real, but it sits in **`vConst`, which never renders** — the page
+dispatch is `X67={const:vVault,…}`, and `vConst` has exactly one occurrence in
+the file, its own definition. I edited dead code.
+
+Measured in the **live** vault view (`vVault` → `vnote`), before and after —
+unchanged by my edit:
+
+```
+Plain 519 · Practical 572 · Technical 630 · Everything 654 chars — all four distinct
+```
+
+The live clause view already honoured all four levels. **So the whole of
+Hussain's symptom is [B-066]**, not B-065: only `L` is depth-graded, while
+`why`, `alt` and `enf` are single strings, leaving **473 of 654 characters (72%)
+identical at Plain and Everything**. That is a content build (build order D1),
+not a one-line fix.
+
+The `vConst` edit is left in place with its comment, marked dead. B-065's status
+becomes: **clamp corrected in an unrendered function; no user-visible change;
+superseded by B-066.**
+
+## FIXED and verified in a browser this session (34)
+
+| # | What changed | Verified by |
+|---|---|---|
+| B-003 | `L.alive` bound to the crew health shelf | word "alive" now present on the page (was zero occurrences) |
+| B-006 / B-034 | road figures read `L.money`; the `100000-13420` literal is gone from both `etaMath` and `dialDet` | renders **0% of the road to £100k** (was 13%) |
+| B-007 | milestone and tile read `L.verdicts.due` | renders **none scheduled** (was "first verdicts Sep 16") |
+| B-008 | WIP caption derived from `open` vs `cap` | renders **over the WIP cap — nothing new starts** (was "WIP cap holding" over 335-of-8) |
+| B-009 | masthead reads `L.meta.emitted_at`, not the first ISO in `asOf` | **FRIDAY, 18 SEPTEMBER 2026** (was THURSDAY, 3 SEPTEMBER 2026) |
+| B-010 | greeting formatted from the emit stamp | `"tember"` literal deleted — no longer breaks on 1 October |
+| B-011 | all five KPI tiles navigate, keyboard reachable | `nav('gaps'/'crew'/'strat'/'work'/'rules')` on each |
+| B-012 | the two "full build" toasts name what is missing | — |
+| B-016 / B-026 | `gDo()` guarded; `necessity()` claims a blocking decision only when one is emitted | no longer throws on `L.tasks === []` |
+| B-018 | run history no longer bound to runbooks/work orders | `RUNS.length = 0`, section states the absence (was 6 non-runs with `sim:false`) |
+| B-019 | unreachable timer-driven VERIFIED branch deleted | sweep unchanged at 2 failures |
+| B-020 | drill-in chevron removed with the dead rows | — |
+| B-022 | inbox state persists per device via `LS72` | survives reload: `READ · 1` |
+| B-023 | inbox grouped unread → read → saved → archived | `NEEDS YOU · 7 / READ · 1` after marking one read |
+| B-024 | rows expand to all three emitted depths | `Plainly / With numbers / Everything` present |
+| B-028 | Reply ≠ Quote; "Why this?" reads each post's own `why` | — |
+| B-029 | "Run a check now" no longer claims *pass · receipted* | — |
+| B-030 | report-card state derived, not the literal "live" | — |
+| B-031 | `PARTREP` demoted below the honest default | an unmatched part now says "not measured" |
+| B-039 | "Data we are not capturing" reads `L.dataNeeds` | a bought feed can now appear |
+| B-041 | the fabricated "£23 of room" removed | states the distance is not emitted (data: build order A3) |
+| B-043 | approval queue no longer filled with INBOX items | `PENDR.length = 0` (was 8 cards with blank diffs) |
+| B-045 | notebook search searches 61 emitted records | `"zzzqqq-not-real"` → **No match**; `"S-BG-0238"` → the strategy; `"C-1.1"` → drift chain + clause |
+| B-047 | "at zero harness runs" badge derived | reads 0, not the literal 2 |
+| B-048 | narrow-width overflow fixed in CSS | **390 = 390** at iPhone width (was 457) |
+| B-049 | `hash:'sha256:demo…'` removed | states the chain hash is not emitted per receipt |
+| B-050 | Check / Try / Experiment write nothing | no more false receipts in an append-only ledger |
+| B-051 | the lab section is labelled a 4-row sample | — |
+| B-053 | learners heading counts the array; empty reads "none yet" | no longer "nine report cards … all ✓" over `[]` |
+| B-056 | `stClass()` accepts both stage vocabularies | Live path / Exam road / Retired return rows again |
+| B-057 | the "+£650 · max DD -3.4%" literal deleted | states nothing is allocated |
+| B-058 | build-queue chips set the filter, colours via `stClass` | — |
+| B-059 | `L.alloc` surfaced beside Allocation | — |
+| B-061 | current page persists (`LS72` + hash route) | reload on `feed` returns to **feed** |
+
+**One structural fix worth naming:** `feed67` existed **twice** — a base
+definition and a v76 `feed67=function(){…}` override carrying a second copy of
+the row markup. The override was the one rendering, and it still called
+`inboxSet(index,…)` after the base moved to title keys, so every click wrote a
+junk storage key and changed nothing. Both now delegate to one `inboxBody()`.
+That is R-002 inside the UI file, and it is worth checking whether other `vXxx=
+function(){…}` overrides hide the same duplication.
+
+## NOT fixed — and why
+
+- **Build order (22):** `research/UI_BUILD_ORDER.md`, tiers A–D. Each names the
+  register entry, the missing key or store, and what the UI says meanwhile.
+- **Rulings (5):** B-001, B-002, B-005, B-017, B-021, plus E5 (which stage
+  vocabulary is canonical — `stClass` is a bridge, not an answer).
+- **Not defects (2):** B-054 (field trace, 0 mismatches), B-062 (remedy branch,
+  verified live).
+- **B-040** deliberately left as-is: the data exists
+  (`data/health/opportunity_list.json`) but inventing a key shape here would
+  prejudge the CR. Build order A1.
+
+---
+
+## B-067 — a key the backend stops emitting silently reverts to the 2026 fixture
+
+**Basis: MEASURED. Found by break-testing this session's own fixes** (R-UIFIX),
+not by reading the page. **Not caused by any fix here** — `Object.assign` predates
+them — and **more serious than anything else in this register**, because it is
+silent, conditional, and reinstates the exact fabrications that were removed.
+
+`pullL()` merged rather than replaced:
+
+```js
+Object.assign(L, j);  adApply();
+```
+
+So a key missing from `/l.json` kept its in-file fixture value and rendered as
+live. Measured with the bridge on a scratch state dir, `money` removed:
+
+```
+served L has money key?   no
+page L.money after merge: {"total":13420,"goal":100000,"month":980,"pace":18}
+IN THE BOOK reads       : £13,420
+road line reads         : 13%
+```
+
+No `[SIM]` badge, no stale marker, nothing to say a key was missing — and the two
+figures are precisely [B-006]/[B-034]. **Every fix in this session would revert
+the moment its key stopped being emitted.**
+
+**Why nothing caught it.** `mc_adapter.js`'s P2 ABSENCE runs the *adapter* in Node
+against a freshly built `L`; it never exercises the *page's* merge. Two harnesses,
+one blind spot between them.
+
+### Fixed — and the fix was itself revised under break-test
+
+- **M1 (prune by delete)** exposed **27 render sites** that throw when their key
+  is absent (`crew67 workorders.some`, `gaps67 escal.chart`, `rules67 trials.eff`,
+  `vData remedy.map`, `vWork runbooks.map`, …). That verdict condemned M1: it
+  traded a silent lie for a dead page.
+- **M1b (prune to a typed empty, recursively)** shipped instead. A key absent from
+  the payload is replaced by an empty of its **own declared shape** — a constant in
+  the file, not invented data — and recorded in `LGONE`. Nothing throws, nothing
+  shows a fixture. Top-level emptying alone still left 10 nested reads throwing
+  (`L.drift.chain`, `L.money.total`, `L.goal.milestones`); the recursion closed them.
+
+**Verified after the fix**, same probe:
+
+```
+page L.money after merge: {"total":0,"goal":0,"month":0,"pace":0}
+IN THE BOOK reads       : £0
+road line reads         : not set
+fixture 13,420 on page? : false
+```
+
+**Gates after:** sweep 304/2 (baseline), charter_audit GREEN, mc_adapter GREEN
+(N=300), **mc_render GREEN** (N=30, PR2 over 58 keys × 11 pages), check_contract
+GREEN, 20 pages × 2 viewports with zero page errors.
+
+**Status: FIXED.** Residual, stated: a neutralised numeric leaf renders `0`, which
+reads as a value rather than an absence. `LGONE` records which keys are affected
+so a surface can say "not emitted"; **consuming `LGONE` at each surface is not yet
+done** and is carried as build-order work.
+
+## B-068 — 27 render sites die if their key is absent (masked until now)
+
+**Basis: MEASURED** — the M1 run above named each one. M1b stops them throwing, so
+this is no longer a crash; it is now a **quality** item: those sites render an
+empty shape rather than saying the key is not emitted.
+
+**Status: OPEN — build order.** Each site should consult `lgone(key)` and state the
+absence. Listed rather than silently absorbed, because M1b makes them *safe*, not
+*honest*.
+
+## B-069 — every component row opened the WRONG component's dossier, or none
+
+**Basis: MEASURED.** Found while implementing [B-051]. Hussain's symptom — *"the
+first roughly 5, 10, 15 components have a pop-up, then after that it
+disappears"* — had a mechanism, and it is worse than a missing pop-up.
+
+`vParts` renders `L.components.registry` (**365** rows) and passes each row's
+index to `dossC(ci)`. `dossC` indexed **`CATALOG50`** — the 50-row hardcoded
+fixture. Measured before the fix:
+
+```
+row   0 "compliance/admission.py"        -> dossC(10)  -> dossier headed "KK librarian"
+row   3 "compliance/eligibility_registry" -> dossC(13)  -> dossier headed "Targeting stamper"
+row  49 "health/gate_measurement.py"      -> dossC(99)  -> THREW  (no dossier)
+row  60 "health/prediction_pipeline.py"   -> dossC(110) -> THREW
+row 200 "runtime/lesson_ledger.py"        -> dossC(284) -> THREW
+```
+
+So the first ~50 rows opened a dossier showing **another component's** health,
+authority, attestation and work orders, and every row after them opened nothing.
+The rows are sorted before rendering, so which wrong component you got depended
+on the sort — it was not even a consistent offset.
+
+**Fix, and a note on how it was reached.** The obvious repair — point `dossC` at
+the registry — turned the sweep from 304/2 to **303/3**: `scripts/sweep.js:449`
+looks up `CATALOG50.findIndex(… 'Cost forecaster')` and passes that to `dossC`,
+so the check encodes the CATALOG50-indexed contract. Under R3 a check may not be
+changed to accommodate a build. **The caller was fixed instead of the callee:**
+`dossC(ci)` keeps its original contract, a new `dossReg(ri)` resolves the
+registry, both delegate to one `dossRow(c)`, and `vParts` calls `dossReg`. No
+check was touched and the sweep returned to **304/2**.
+
+**Verified after:** every sampled row opens its own record —
+`compliance/admission.py` → `compliance/admission.py`; rows 49, 60 and 200 open
+instead of throwing.
+
+**Pinned by a new permanent check:** `mc_render.js` **PR4 IDENTITY**, which
+samples across the whole table (head, quarter, middle, tail) and requires each
+row's dossier title to match its own name. Proven to bite via
+`--plant-dossc`, which restores the wrong index and drives 6 violations.
+
+**Status: FIXED.** [B-051] is reframed by this: the missing lab buttons were the
+visible symptom; the wrong-index bind was the defect.
+
+---
+
+# DISPOSITIONS — break-test pass, 2026-09-18 (second build block)
+
+Method as ruled: graded research (`research/R-UIFIX.md`) → break-test → MC →
+scenario cross-check → implement, modular, step by step.
+
+## New permanent gate: `verify/research/mc_render.js`
+
+`mc_adapter.js` covers the LIVE-ADAPTER block; **32 of this session's 36 fixes
+are render-site changes it cannot see.** `mc_render.js` closes that: it serves a
+generated ledger from a scratch `APEX_STATE_DIR` (the mechanism gate4/gate5/
+replay already use), drives the real page in Chromium, and asserts through the
+rendered output — so it sees inline templates that have no function to extract.
+
+| Property | What it catches |
+|---|---|
+| **PR1a** FORBIDDEN | 14 fabricated literals removed this session, on any page, under any ledger — plus 2 source patterns (`}tember.`, `100000-13420`) checked with comments stripped |
+| **PR1b** COMPUTED | road % must equal `round(100·total/goal)`, WIP tile and caption must follow `open`/`cap`, over N seeded money/wip shapes |
+| **PR2** ABSENCE | every key removed one at a time × 11 pages: no throw, no fixture value, key recorded in `LGONE` |
+| **PR2b** UNDEFINED | no page may render the literal "undefined" |
+| **PR3** SENSITIVITY | change a key, the rendered text must change |
+| **PR4** IDENTITY | a table row must open **its own** record, sampled head/quarter/middle/tail |
+
+Two plants prove it bites: `--plant` (restores the `13420` constant → RED on
+PR1a-src, PR1a and PR1b with the exact expected-vs-actual) and `--plant-dossc`
+(restores the wrong dossier index → 6 PR4 violations).
+
+## Found by break-testing, not by reading
+
+- **B-067** — `pullL` merged instead of replacing, so a key the backend stopped
+  emitting reverted to the 2026 fixture and rendered as live (**£13,420**, **13%**).
+  Fixed (M1b, prune to a typed empty of the declared shape, recursively).
+  **The first fix was wrong and the harness said so:** prune-by-delete exposed 27
+  render sites that then threw — trading a silent lie for a dead page.
+- **B-068** — those 27 sites, now safe but not yet honest. `LGONE` is surfaced in
+  the masthead ("3 KEYS NOT EMITTED THIS TICK (MONEY, GAPS, UNIVERSE) — THOSE
+  SURFACES SHOW EMPTY, NOT STALE"); per-site wording remains build-order work.
+- **B-069** — every component row opened the **wrong** component's dossier
+  (first ~50) or threw (the other ~315). Fixed by changing the **caller**, not
+  the callee, so `scripts/sweep.js:449`'s contract was left untouched.
+
+## Also built this block — Tier-A binds of already-emitted keys
+
+| Item | Was | Now |
+|---|---|---|
+| **A6** [B-040] | 3 literal "edges we missed" rows | `L.edge` — the ruled opportunity list (22 entries replayed), crowding, the G6-2 definition, the predictor absence |
+| **A7** [B-038] | 5 literal gaps, 3 toasts asserting uncheckable facts | `L.gaps` — 4 cost schedules UNMEASURED, 3 T2 budgets NOT VIABLE with real floor/ceiling figures |
+| **A8** [B-012] | "there is no changes page yet" | `L.changes` — addenda 306/307/308, dated, in the existing sheet |
+| **A9/A10** [B-060 1,3] | absent | `L.loops` on the strategies page: **"12 final passes / 2844 judged failures"** and **"failing doors: cost_speed_limit 479, sample_sufficiency 478, drawdown_envelope 408"** |
+
+## Gates — measured, not asserted
+
+```
+BEFORE this block          AFTER this block
+sweep    304 PASS / 2 FAIL sweep    304 PASS / 2 FAIL   (unchanged)
+audit    GREEN             audit    GREEN
+mc_adapter GREEN (N=300)   mc_adapter GREEN (N=300)
+—                          mc_render  GREEN (PR1-PR4, 58 keys x 11 pages)
+```
+
+**One regression occurred and was cleared inside the block.** Pointing `dossC`
+at the registry took sweep to 303/3. Under R3 the check may not be changed to
+suit the build, so the caller was fixed instead and sweep returned to 304/2.
+Recorded because it happened, not because it survived.

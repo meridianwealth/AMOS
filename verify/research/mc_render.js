@@ -1,0 +1,306 @@
+// mc_render.js — Monte Carlo V-gate for the RENDERED PAGE (R-UIFIX).
+//
+// mc_adapter.js covers the /*==LIVE-ADAPTER==*/ block. This covers everything
+// else: render helpers, inline templates and call sites, by asserting through
+// the SERVED PAGE rather than through the source — so it sees edits that have
+// no function to extract, and cannot rot when the UI is refactored.
+//
+// Mechanism is not new: the bridge already accepts APEX_STATE_DIR (a frozen
+// scratch state dir) and APEX_BRIDGE_PORT — the same lever gate4, gate5_dead
+// and verify/replay.py use (CR-022).
+//
+// Properties (stated in R-UIFIX BEFORE implementation):
+//  PR1a FORBIDDEN  — no fabricated literal this session removed may reappear
+//                    on any page, under any ledger.
+//  PR1b COMPUTED   — each named surface must equal the value computed from the
+//                    SERVED L (road %, goal label, WIP tile, verdict line,
+//                    learners badge, masthead date). A constant cannot pass N
+//                    seeded money/wip shapes.
+//  PR2  ABSENCE    — every top-level key deleted one at a time: load every
+//                    page, require ZERO page errors and no fixture value.
+//  PR3  SENSITIVITY— change a key's value; the rendered text MUST change. An
+//                    output insensitive to its own source is a silent unbind.
+//
+// Usage:
+//   node mc_render.js                 full run
+//   node mc_render.js --n 20          fewer PR1 trials (default 30)
+//   node mc_render.js --plant         re-introduce the 13420 constant; the run
+//                                     MUST go RED (a harness that cannot catch
+//                                     its own plant proves nothing).
+"use strict";
+const fs = require("fs");
+const os = require("os");
+const path = require("path");
+const { spawn } = require("child_process");
+const { chromium } = require("playwright");
+
+const ROOT = path.join(__dirname, "..", "..");
+const UI = path.join(ROOT, "ui", "apex_v107.html");
+const BASE_L = path.join(ROOT, "state", "L.json");
+const PORT = process.env.MC_RENDER_PORT || "8799";
+const SEED = 20260918;
+const argN = process.argv.indexOf("--n");
+const N = argN > -1 ? parseInt(process.argv[argN + 1], 10) : 30;
+const PLANT = process.argv.includes("--plant");
+const PLANT_DOSS = process.argv.includes("--plant-dossc");
+
+const PAGES = ["home", "feed", "ops", "parts", "rules", "const", "strat",
+               "gaps", "crew", "data", "work"];
+
+// Literals this session removed. Any reappearance is a regression, whatever
+// the ledger says — each was a fabricated value, not a formatting choice.
+const FORBIDDEN = [
+  ["13% of the road",            "B-006/B-034 fixture-constant progress"],
+  ["first verdicts Sep 16",      "B-007 fabricated verdict date"],
+  ["WIP cap holding",            "B-008 caption contradicting its own number"],
+  ["+£650",                 "B-057 merged total over an empty portfolio"],
+  ["£23 of room",           "B-041 fabricated stop-out distance"],
+  ["sha256:demo",                "B-049 placeholder shown as an integrity hash"],
+  ["nine report cards",          "B-053 literal count over an empty array"],
+  ["seed 4471",                  "B-050 fabricated sandbox run"],
+  ["nothing real was touched",   "B-029 fabricated pass"],
+  ["record opened from the notebook", "B-045 fabricated search hit"],
+  // Added after the Tier-A binds (A6/A7): literals replaced by live keys.
+  ["Vendor quotes requested",    "B-038 toast asserting an uncheckable fact"],
+  ["Test fire scheduled",        "B-038 toast asserting an uncheckable fact"],
+  ["4-hour trend family",        "B-040 literal standing in for the edge register"],
+  ["Multi-asset bucket M-3",     "B-040 literal standing in for the edge register"],
+];
+
+// B-010 is a SOURCE defect: the greeting was built as `${...}tember.`, and the rendered
+// string "September." contains "tember." legitimately — checking the page would be a false
+// positive. The concatenation itself is the thing that must never come back.
+const FORBIDDEN_SRC = [
+  ["}tember.", "B-010 hardcoded month suffix concatenated onto a date"],
+  ["100000-13420", "B-006/B-034 fixture balance inside the road arithmetic"],
+];
+
+let failures = [];
+const fail = (p, msg) => failures.push(`${p} ${msg}`);
+
+function mulberry32(a){return function(){a|=0;a=(a+0x6D2B79F5)|0;let t=Math.imul(a^(a>>>15),1|a);t=(t+Math.imul(t^(t>>>7),61|t))^t;return((t^(t>>>14))>>>0)/4294967296;};}
+
+// ---------- scratch state dir + bridge ----------
+const scratch = fs.mkdtempSync(path.join(os.tmpdir(), "mcrender-"));
+const baseL = JSON.parse(fs.readFileSync(BASE_L, "utf-8"));
+function serve(L){ fs.writeFileSync(path.join(scratch, "L.json"), JSON.stringify(L)); }
+serve(baseL);
+
+let uiBackup = null;
+if (PLANT_DOSS) {
+  // B-069 replant: index the 50-row fixture again. PR4 must catch it, or PR4 is theatre.
+  uiBackup = fs.readFileSync(UI, "utf-8");
+  const planted = uiBackup.replace("function dossReg(ri){return dossRow(partsREG()[ri]);}",
+                                   "function dossReg(ri){return dossRow(CATALOG50[ri]);}");
+  if (planted === uiBackup) { console.error("FAIL: dossC plant did not apply"); process.exit(1); }
+  fs.writeFileSync(UI, planted);
+  console.log("(planted defect active: dossC indexes CATALOG50 again — B-069)");
+}
+if (PLANT) {
+  uiBackup = fs.readFileSync(UI, "utf-8");
+  const planted = uiBackup.replace("function roadNeed(){const m=moneyNow();return Math.max(0,m.goal-m.total);}",
+                                   "function roadNeed(){return 100000-13420;}")
+                          .replace("${roadPct(m)} of the road", "13% of the road");
+  if (planted === uiBackup) { console.error("FAIL: plant did not apply — fix the plant, not the page"); process.exit(1); }
+  fs.writeFileSync(UI, planted);
+  console.log("(planted defect active: the 13420 fixture constant is back)");
+}
+function restore(){ if (uiBackup !== null) fs.writeFileSync(UI, uiBackup); }
+
+const bridge = spawn("python", [path.join(ROOT, "bridge", "serve.py")],
+  { env: { ...process.env, APEX_STATE_DIR: scratch, APEX_BRIDGE_PORT: PORT },
+    stdio: "ignore" });
+
+const sleep = ms => new Promise(r => setTimeout(r, ms));
+// The page fetches /l.json on load and every 2s after. Wait until the rendered text
+// stops changing, so assertions never read the pre-fetch (embedded-fixture) state.
+async function settle(page, budget = 3000) {
+  await sleep(700);                       // floor: let pullL() land before sampling
+  let last = null, stable = 0, waited = 0;
+  while (waited < budget) {
+    const t = await page.evaluate(() => document.body.innerText);
+    if (t === last) { if (++stable >= 2) return; } else { stable = 0; last = t; }
+    await sleep(120); waited += 120;
+  }
+}
+
+async function waitUp(){
+  for (let i = 0; i < 40; i++) {
+    try { const r = await fetch(`http://127.0.0.1:${PORT}/l.json`); if (r.ok) return true; } catch(e){}
+    await sleep(250);
+  }
+  return false;
+}
+
+// ---------- generators ----------
+function genMoney(rng){
+  const pick = rng();
+  if (pick < 0.15) return { total: 0, goal: 0, month: 0, pace: 0 };            // no goal set
+  if (pick < 0.30) return { total: 0, goal: 100000, month: 0, pace: 0 };       // today's shape
+  const goal = Math.floor(rng()*900000)+1000;
+  return { total: Math.floor(rng()*goal), goal, month: Math.floor(rng()*5000), pace: Math.floor(rng()*40) };
+}
+function genWip(rng){ const cap = Math.floor(rng()*20); return { cap, open: Math.floor(rng()*400) }; }
+
+// ---------- property runners ----------
+async function pr1(page, rng){
+  for (let t = 0; t < N; t++) {
+    const L = JSON.parse(JSON.stringify(baseL));
+    L.money = genMoney(rng);
+    L.wip = genWip(rng);
+    if (rng() < 0.3) L.verdicts = { due: "none scheduled — no store", sample: [], channels: "not reporting — x" };
+    serve(L);
+    await page.reload({ waitUntil: "load" });
+    await page.evaluate(() => { try { nav('home'); } catch(e){} });   // B-061 persists PG across reloads
+    await settle(page);
+    const txt = await page.evaluate(() => document.body.innerText);
+
+    // PR1a — forbidden literals
+    for (const [lit, why] of FORBIDDEN)
+      if (txt.includes(lit)) fail("PR1a", `trial=${t}: forbidden literal "${lit}" on screen (${why})`);
+
+    // PR1b — computed surfaces
+    const expectPct = L.money.goal > 0 ? Math.round(100*L.money.total/L.money.goal) + "%" : "not set";
+    const m = txt.match(/([\w.]+%|not set) of the road/);
+    if (!m) fail("PR1b", `trial=${t}: road line missing entirely`);
+    else if (m[1] !== expectPct) fail("PR1b", `trial=${t}: road reads "${m[1]}", ledger gives "${expectPct}" (total=${L.money.total} goal=${L.money.goal})`);
+
+    const expectWip = `${L.wip.open} of ${L.wip.cap}`;
+    if (!txt.includes(expectWip)) fail("PR1b", `trial=${t}: WIP tile does not read "${expectWip}"`);
+    const over = L.wip.open > L.wip.cap;
+    const cap = txt.includes("over the WIP cap"), within = txt.includes("within the WIP cap");
+    if (over && !cap) fail("PR1b", `trial=${t}: ${L.wip.open}>${L.wip.cap} but caption is not "over the WIP cap"`);
+    if (!over && !within) fail("PR1b", `trial=${t}: ${L.wip.open}<=${L.wip.cap} but caption is not "within the WIP cap"`);
+  }
+}
+
+async function pr2(page){
+  const keys = Object.keys(baseL).filter(k => k !== "meta");
+  for (const k of keys) {
+    const L = JSON.parse(JSON.stringify(baseL));
+    delete L[k];
+    serve(L);
+    const errs = [];
+    const onErr = e => errs.push(String(e.message || e));
+    page.on("pageerror", onErr);
+    try {
+      await page.reload({ waitUntil: "load" });
+      await settle(page);
+      for (const pg of PAGES) {
+        await page.evaluate(x => { try { nav(x); } catch(e) { throw e; } }, pg);
+        await sleep(60);
+      }
+    } catch (e) { errs.push("nav threw: " + e.message); }
+    page.off("pageerror", onErr);
+    if (errs.length) fail("PR2", `key "${k}" deleted -> ${errs.length} page error(s): ${errs[0].slice(0,120)}`);
+    else {
+      // M1b: the key stays, neutralised to its declared empty type and recorded in LGONE.
+      // The failure to catch is the FIXTURE VALUE surviving, not the key surviving.
+      const st = await page.evaluate(kk => {
+        if (typeof L === "undefined") return { gone: false, v: null };
+        const v = L[kk];
+        // "Empty" must be DEEP: M1b preserves the declared shape and empties the
+        // leaves, so {chain:[], surveyed:""} is correctly empty even though it has keys.
+        const isEmpty = (x, d) => {
+          if (d > 6) return true;
+          if (x === null || x === "" || x === 0 || x === false) return true;
+          if (Array.isArray(x)) return x.length === 0;
+          if (typeof x === "object") return Object.keys(x).every(kk => isEmpty(x[kk], d + 1));
+          return false;
+        };
+        const empty = isEmpty(v, 0);
+        return { gone: (typeof LGONE !== "undefined") && LGONE.has(kk), empty };
+      }, k);
+      if (!st.gone)  fail("PR2-gone",    `key "${k}" absent from the emit but not recorded in LGONE (B-067)`);
+      if (!st.empty) fail("PR2-fixture", `key "${k}" absent from the emit but L still holds a non-empty value — fixture backfill (B-067)`);
+      const undef = await page.evaluate(() => (document.body.innerText.match(/undefined/g)||[]).length);
+      if (undef) fail("PR2b-undefined", `key "${k}" absent -> ${undef} literal "undefined" on screen`);
+    }
+  }
+}
+
+async function pr3(page){
+  const probes = [
+    ["money.total", L => { L.money = { total: 42424, goal: 100000, month: 0, pace: 0 }; }, "42"],
+    ["wip.open",    L => { L.wip = { cap: 8, open: 777 }; },                               "777 of 8"],
+  ];
+  for (const [name, mut, expect] of probes) {
+    const A = JSON.parse(JSON.stringify(baseL)); serve(A);
+    await page.reload({ waitUntil: "load" });
+    await page.evaluate(() => { try { nav('home'); } catch(e){} });
+    await settle(page);
+    const before = await page.evaluate(() => document.body.innerText);
+    const B = JSON.parse(JSON.stringify(baseL)); mut(B); serve(B);
+    await page.reload({ waitUntil: "load" });
+    await page.evaluate(() => { try { nav('home'); } catch(e){} });
+    await settle(page);
+    const after = await page.evaluate(() => document.body.innerText);
+    if (before === after) {
+      const road = (after.match(/([\w.]+%|not set) of the road/)||[])[1];
+      const book = (after.match(/IN THE BOOK\s+(\S+)/i)||[])[1];
+      fail("PR3", `${name} changed but the page text did not — silent unbind (road read "${road}", book read "${book}")`);
+    }
+    if (!after.includes(expect)) fail("PR3", `${name} changed; expected "${expect}" on screen, absent`);
+  }
+}
+
+// PR4 IDENTITY — a row must open ITS OWN record. B-069: dossC indexed a 50-row fixture
+// while the table rendered a 365-row registry, so the first ~50 rows opened another
+// component's dossier and the rest threw. Sampled across the whole table, not the head.
+async function pr4(page){
+  serve(baseL);
+  await page.reload({ waitUntil: "load" });
+  await page.evaluate(() => { try { nav('parts'); } catch(e){} });
+  await settle(page);
+  const n = await page.evaluate(() => document.querySelectorAll('.ctr').length);
+  if (!n) { fail("PR4", "parts table rendered no rows"); return; }
+  const idxs = [0, 1, Math.floor(n/4), Math.floor(n/2), n-2, n-1].filter((v,i,a2)=>v>=0&&v<n&&a2.indexOf(v)===i);
+  for (const i of idxs) {
+    const r = await page.evaluate(k => {
+      const rows = [...document.querySelectorAll('.ctr')];
+      const name = (rows[k].querySelector('.c1 b')||{}).innerText || "";
+      const ci = parseInt((rows[k].getAttribute('onclick')||'').match(/dossReg\((\d+)\)/)?.[1], 10);
+      let shown = null, threw = null;
+      try { dossReg(ci); const e = document.querySelector('.dsx b'); shown = e ? e.innerText : null; }
+      catch (err) { threw = err.message; }
+      try { dossClose(); } catch(e){}
+      return { name, shown, threw };
+    }, i);
+    if (r.threw) fail("PR4", `row ${i} "${r.name}" -> dossier threw: ${r.threw.slice(0,70)}`);
+    else if (!r.shown) fail("PR4", `row ${i} "${r.name}" -> dossier opened with no title`);
+    else if (!r.shown.startsWith(r.name)) fail("PR4", `row ${i} "${r.name}" -> dossier shows "${r.shown}" (B-069 wrong-index bind)`);
+  }
+}
+
+// ---------- main ----------
+(async () => {
+  if (!(await waitUp())) { console.error("FAIL: bridge did not come up on port " + PORT); restore(); bridge.kill(); process.exit(1); }
+  const browser = await chromium.launch();
+  const page = await browser.newPage({ viewport: { width: 1600, height: 1000 } });
+  await page.goto(`http://127.0.0.1:${PORT}/`, { waitUntil: "load" });
+  await sleep(400);
+  // PR1a (source half) — run once, before the page trials
+  const uiSrc = fs.readFileSync(UI, "utf-8")
+    .replace(/\/\*[\s\S]*?\*\//g, " ")      // block comments — the fix notes quote the literals
+    .replace(/(^|[^:])\/\/.*/g, "$1 ");     // line comments (naive on purpose; a containment scan)
+  for (const [lit, why] of FORBIDDEN_SRC)
+    if (uiSrc.includes(lit)) fail("PR1a-src", `forbidden source pattern "${lit}" present (${why})`);
+  const rng = mulberry32(SEED);
+  try {
+    await pr1(page, rng);
+    await pr2(page);
+    await pr3(page);
+    await pr4(page);
+  } finally {
+    await browser.close(); bridge.kill(); restore();
+    try { fs.rmSync(scratch, { recursive: true, force: true }); } catch(e){}
+  }
+  if (failures.length) {
+    const seen = new Set(); const shown = [];
+    for (const f of failures) { const k = f.slice(0, 60); if (!seen.has(k)) { seen.add(k); shown.push(f); } }
+    shown.slice(0, 25).forEach(f => console.log(f));
+    console.log(`MC-RENDER RED — ${failures.length} violation(s) (${shown.length} distinct); replay from seed ${SEED}`);
+    process.exit(1);
+  }
+  console.log(`MC-RENDER GREEN — seed ${SEED}, N=${N} PR1 trials, PR2 over ${Object.keys(baseL).length-1} keys x ${PAGES.length} pages, PR3 sensitivity, PR4 identity`);
+})().catch(e => { console.error("HARNESS ERROR:", e.message); restore(); bridge.kill(); process.exit(1); });

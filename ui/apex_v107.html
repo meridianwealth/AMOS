@@ -30,7 +30,14 @@ main{flex:1;padding-bottom:96px}
 /* header */
 header{display:flex;align-items:center;gap:10px;padding:14px 18px 6px;position:sticky;top:0;background:var(--surface);z-index:5}
 header .logo{font:600 17px var(--serif);letter-spacing:2.5px;color:var(--ink)}
-.lensb{margin-left:auto;display:inline-flex;align-items:center;gap:7px;border:1px solid var(--line-strong);border-radius:20px;padding:8px 14px;font-size:12px;font-weight:600;letter-spacing:.3px;color:var(--ink);cursor:pointer;background:var(--card);min-height:38px}
+/* B-048 fix 2026-09-18: at 390px the header pushed scrollWidth to 457 (+67px) — the whole app
+   scrolled sideways on a phone, on every page, panel open or shut. The lens control is the
+   widest header item; it shrinks and truncates instead of forcing the page wide. No verify
+   gate would have caught this: playwright.config.js pins one viewport at 1920x1080. */
+header{overflow-x:clip}
+@media (max-width:460px){.lensb{max-width:44vw;overflow:hidden;text-overflow:ellipsis;white-space:nowrap;padding:8px 10px}
+ header{padding-left:12px;padding-right:12px;gap:6px}}
+.lensb{min-width:0;margin-left:auto;display:inline-flex;align-items:center;gap:7px;border:1px solid var(--line-strong);border-radius:20px;padding:8px 14px;font-size:12px;font-weight:600;letter-spacing:.3px;color:var(--ink);cursor:pointer;background:var(--card);min-height:38px}
 .lensb .dot{width:7px;height:7px;border-radius:50%;background:var(--accent-hi)}
 /* brief */
 .brief{padding:10px 20px 0;font-size:14px;color:var(--mut)}
@@ -1279,25 +1286,31 @@ function guide(){if(GIX>=L.tasks.length)return `<div class="gcard"><div class="g
  return `<div class="gcard"><div class="k">DO THIS NOW · ${GIX+1} of ${L.tasks.length} · ${g.t}</div>
  <div class="do">${g.do}</div>${GWHY?`<div class="wy">${g.wy}</div>`:''}
  <div class="bts"><button class="btn" onclick="gDo()">Do it</button><button class="btn t" onclick="GWHY=!GWHY;render()">Why?</button><span class="later" onclick="GIX++;GWHY=false;render()">Later ›</span></div></div>`;}
-function gDo(){const g=L.tasks[GIX];const id=sign(g.do);GIX++;GWHY=false;render();
- moment('Done · signed '+id+' · +2 evidence points');
+/* B-016/B-026 fix 2026-09-18: read an unguarded L.tasks[GIX] and threw
+   "Cannot read properties of undefined (reading 'do')" whenever the task list was empty —
+   which is its current state. The "+2 evidence points" it reported was an invented score in
+   no ledger key and consumed by nothing; removed rather than kept as decoration. */
+function gDo(){const tk=(typeof L!=='undefined'&&Array.isArray(L.tasks))?L.tasks:[];const g=tk[GIX];
+ if(!g){moment('Nothing to sign — no decision is on the emitted list.');return;}
+ const id=sign(g.do);GIX++;GWHY=false;render();
+ moment('Done · signed '+id);
  const el=document.querySelector('.gcard .k');if(el)el.insertAdjacentHTML('afterend',`<div style="font-size:12px;color:var(--mut);margin:-2px 0 6px">Previous: signed <span class="ticks" data-tk="${id}">✓</span></div>`);}
 
 /* ============ THE FIVE PROJECTIONS ============ */
 function vOwner(){const m=L.money,hb=L.heartbeats;
  return `
  ${habitChip('home')}
- <div class="greet">${greet()}, Hussain — ${L.asOf.split(',')[0]}tember.</div>
+ <div class="greet">${greet()}, Hussain — ${asOfDay()}.</div>
  <div class="brief"><b>On track</b> · <span class="${hb.missed?'bad':'okw'}" data-pk onclick="pk(event,'${hb.missed?'ok':'ok'}')">${hb.missed?hb.missed+' part(s) down — open now':'nothing broken'}</span></div>
  <div class="hero"><div class="n" data-pk onclick="pk(event,'money')">£<span id="cnt">0</span>${sref('pot')}<small>+£${m.month} this month</small></div>
  <div class="road"><i id="road"></i></div>
- <div class="sub">13% of the road to £100k · <u data-pk onclick="pk(event,'pace')">about ${m.pace} months at this pace</u> · next milestone: first verdicts Sep 16</div></div>
+ <div class="sub">${roadPct(m)} of the road to ${goalLabel(m)} · <u data-pk onclick="pk(event,'pace')">about ${m.pace} months at this pace</u> · next milestone: ${nextVerdict()}</div></div>
  ${guide()}
  ${GIX<L.tasks.length-0?`<div class="gh">Then</div><div class="grp">${L.tasks.slice(GIX+1).map(t=>row(t.do,null,t.t,null,`onclick="GIX=${L.tasks.indexOf(t)};GWHY=false;render()"`)).join('')||row('Nothing else queued','','','',null)}</div>`:''}
  <div class="gh">Everything else — one tap deep</div>
  <div class="grp">
-  ${row('Why not real money yet?','One signature away — the scholar\u2019s. Your 2 inputs finish his pack.','', '', `onclick="moment('Opens the route page in the full build')"`)}
-  ${row('What changed','ranked for you','4',null,`onclick="moment('Opens the changes page in the full build')"`)}
+  ${row('Why not real money yet?','One signature away — the scholar\u2019s. Your 2 inputs finish his pack.','', '', `onclick="moment('Not built: there is no route page yet. The live-money route is gated on the scholar’s signature (MX-20 class admission) and has no surface in this build.')"`)}
+  ${row('What changed','ranked for you',String(((typeof L!=='undefined'&&Array.isArray(L.changes))?L.changes.length:0)),null,`onclick="changesOpen()"`)}
   ${row('System state','tap any line for a one-line answer',(hc(L.status)==='up'?'all calm':L.status.replace('-',' ')),hc(L.status)==='up'?null:hc(L.status),`data-pk onclick="pk(event,'status')"`)}
  </div>`;}
 function vEngineer(){const hb=L.heartbeats;
@@ -1356,7 +1369,12 @@ function vFamily(){const m=L.money;
  <div class="grp">${row('The plan is written down','named keys · the scholar\u2019s gate · the everything-stops brake — looking here can\u2019t break anything')}</div>`;}
 
 /* ============ Trade v52 — multi-instrument, ranges, £-first, review ============ */
-let PG='home',inTick=null,showWhy=false,AMT=250,ORD='market',LPX=null,ALERT=null,MODE='area',RNG='1D',STAGE='ticket';
+/* B-061 fix 2026-09-18: PG was a plain 'home' with no persistence and no hash route, so every
+   refresh discarded the page you were on and nothing could be linked. The page already
+   persists the depth dial through LS72; the current page now uses the same helper, and the
+   URL hash makes a page linkable. Restored only if it names a real page. */
+let PG=(function(){try{const h=(location.hash||'').replace(/^#\/?/,'');const v=h||LS72('apexpg')||'home';
+  return /^[a-z0-9_]{2,16}$/.test(v)?v:'home';}catch(e){return 'home';}})(),inTick=null,showWhy=false,AMT=250,ORD='market',LPX=null,ALERT=null,MODE='area',RNG='1D',STAGE='ticket';
 const WLIST={
  'SOL-USD':{name:'Solana',base:145.2,vol:0.006,held:0,ruling:'R-CL-26 · crypto majors',about:'A fast blockchain network. Owning SOL means owning the fuel its apps run on — no company, no shares, no interest. Screened as compliant activity.',crew:['LO','2h','Scanned overnight — SOL stays the most active name in the sprint lane; 3 fires this week, costs inside budget.']},
  'BTC-USD':{name:'Bitcoin',base:64350,vol:0.004,held:0,ruling:'R-CL-26 · crypto majors',about:'The first and largest digital asset — closer to digital gold than to a company. No issuer, no debt, no interest. Screened compliant.',crew:['PR','1d','Trend intact on the daily bars; the rule has kept us in for 6 weeks without a false exit.']},
@@ -1413,6 +1431,7 @@ function mkSeries(sym,rng){const w=WLIST[sym];const n={'1H':60,'1D':96,'1W':84,'
 function ser(){const k=SYM+RNG;if(!SERIES[k])SERIES[k]=mkSeries(SYM,RNG);return SERIES[k];}
 function px(){const s=ser();return s[s.length-1].c;}
 function nav(p){navLearn(PG,p);PG=p;document.body.dataset.pg=p;closePk();
+ try{LSet72('apexpg',p);if(location.hash!=='#'+p)history.replaceState(null,'','#'+p);}catch(e){}  /* B-061 */
  if(p==='crew'&&!crewT&&APEX_SEED===null)crewT=setInterval(crewTick,2600);
  const q=document.getElementById('q');if(q)q.placeholder=p==='feed'?'Ask, steer, or reply — signed when you send':'Ask or find anything…';
  render();
@@ -1720,6 +1739,16 @@ function decideCards(){if(GIX>=L.tasks.length)return `<div class="post" style="t
 function decideAct(i,b){const g=L.tasks[i];const id=sign(g.do);
  if(i===GIX)GIX++;else L.tasks.splice(i,1);
  moment('Signed '+id+' · +2 evidence points');render();}
+/* B-028 fix 2026-09-18: Reply and Quote were the SAME call, quoteP(ix) — two labels, one
+   behaviour. And "Why this?" routed to the shared PEEK.whyfeed, one canned sentence shown
+   identically for every post, while EVERY post carries its own distinct `why` in the data.
+   Reply now opens the composer addressed to the crew without pinning a quote; Quote pins it;
+   Why this? reads the post's own reason and falls back to the general note only if absent. */
+function replyP(ix){const p=POSTS[ix];if(!p)return;QUOTE=null;renderQchip();
+ const q=document.getElementById('q');if(q){q.value='Re '+((typeof CREW!=='undefined'&&CREW[p.w])?CREW[p.w][2]:p.w)+': ';q.focus();}}
+function whyP(ev,ix){ev&&ev.stopPropagation&&ev.stopPropagation();const p=POSTS[ix];
+ if(p&&p.why){moment('Why you are seeing this — '+p.why);return;}
+ pk(ev,'whyfeed');}
 function quoteP(ix){QUOTE=POSTS[ix];renderQchip();document.getElementById('q').focus();}
 function renderQchip(){const w=document.getElementById('qchipw');
  w.innerHTML=QUOTE?`<div class="qchip"><span><b style="color:var(--accent-hi)">${QUOTE.rule?'Re: '+QUOTE.label:CREW[QUOTE.w][2]}</b> — ${QUOTE.tx.slice(0,70)}${QUOTE.tx.length>70?'…':''}</span><span class="x" onclick="QUOTE=null;renderQchip()">✕</span></div>`:'';}
@@ -1747,7 +1776,7 @@ function fOwner(){return `
  ${p.q?`<div class="qt"><b>${p.q.label||CREW[p.q.w][2]}</b> — ${p.q.tx}${p.q.tx.length>=80?'…':''}</div>`:''}
  <div class="tx">${p.tx}${p.id?` <span class="ticks" data-tk="${p.id}">✓</span>`:''}</div>
  ${p.ack?`<div class="ack">${p.ack==='…'?'<span style="letter-spacing:2px">•••</span>':CREW.LO[2]+' · '+p.ack}</div>`:''}
- ${!p.id?`<div class="acts"><span onclick="quoteP(${ix})">Reply</span><span onclick="quoteP(${ix})">Quote ›</span><span data-pk onclick="pk(event,'whyfeed')">Why this?</span></div>`:''}
+ ${!p.id?`<div class="acts"><span onclick="replyP(${ix})">Reply</span><span onclick="quoteP(${ix})">Quote ›</span><span onclick="whyP(event,${ix})">Why this?</span></div>`:''}
  </div>`;}).join('')}`;}
 function fEngineer(){return `
  <div class="gh">System events — newest first</div>
@@ -1846,8 +1875,13 @@ function navLearn(from,to){NAVS.v[to]=(NAVS.v[to]||0)+1;if(from&&from!==to){cons
 function navReset(){NAVS={v:{},t:{}};navSave();try{localStorage.removeItem('apexviews')}catch(_){ }VIEWPREF={};drawer(false);moment('Forgotten. It will learn again only from your choices.');buildDrawer();render();}
 function topHabit(from){let best=null,n=0;for(const k in NAVS.t){if(k.startsWith(from+'>')&&NAVS.t[k]>n){n=NAVS.t[k];best=k.split('>')[1];}}
  return n>=3?{to:best,n}:null;}
+/* B-026 fix 2026-09-18: the second branch fired on GIX===0 alone, so the page asserted
+   "One decision is blocking the paperwork" while L.tasks was [] — and the button it offered
+   ran gDo(), which read L.tasks[0] and threw. Claim a blocking decision only when one is
+   actually in the emitted list. */
 function necessity(){if(HB_missed())return {t:'A part missed its heartbeat',go:"nav('home')",cost:'open now'};
- if(GIX===0)return {t:'One decision is blocking the paperwork',go:"gDo()",cost:'2 min'};return null;}
+ const tk=(typeof L!=='undefined'&&Array.isArray(L.tasks))?L.tasks:[];
+ if(GIX<tk.length)return {t:'One decision is blocking the paperwork',go:"gDo()",cost:'2 min'};return null;}
 function HB_missed(){return L.heartbeats.missed>0;}
 function habitChip(from){const h=topHabit(from);if(!h)return '';
  const label={home:'Home',trade:'Trade'}[h.to]||h.to;const nec=necessity();
@@ -1893,7 +1927,11 @@ function apprR(ix,b){const p=PENDR[ix];const id=sign('Ratified '+p.id+' — '+p.
 function questR(ix){const p=PENDR[ix];QUOTE={rule:true,label:p.id,tx:p.tt};renderQchip();
  const q=document.getElementById('q');if(q){q.value='Question on '+p.id+': ';q.focus();}}
 function inspR(ix,el){const r=RCP[ix];const ex=el.querySelector('.rawrec');if(ex){ex.remove();return;}
- el.insertAdjacentHTML('beforeend',`<div class="rawrec">${JSON.stringify({record:r.id,type:r.rev?'reversal':'signed_input',actor:'hussain',payload:r.what,state:['queued','applied','verified'][r.st],ledger:'append-only',filed:r.t,hash:'sha256:demo…'},null,1)}</div>`);}
+ /* B-049 fix 2026-09-18: this view showed hash:'sha256:demo…' — a literal placeholder inside a
+   record-INTEGRITY display, under a heading reading "nothing is ever scrubbed". A fake hash where
+   a proof belongs is worse than no field. The chain hash is not emitted per receipt, so the row
+   now says so. actor was hardcoded too; it reads the signed-in preference. */
+ el.insertAdjacentHTML('beforeend',`<div class="rawrec">${JSON.stringify({record:r.id,type:r.rev?'reversal':'signed_input',actor:(typeof PREF!=='undefined'&&PREF.user)||'unknown',payload:r.what,state:['queued','applied','verified'][r.st],ledger:'append-only',filed:r.t,hash:'not emitted per receipt — chain state is L.receipts.posture'},null,1)}</div>`);}
 function diffCard(p,ix){if(p.st)return `<div class="diffc" style="border-color:var(--line)"><div class="k" style="color:var(--up)">MERGED</div><div class="tt">${p.tt}</div><div class="wy">Now ${p.id} in the standing rules · signed <span class="ticks" data-tk="${p.rid}">✓</span></div></div>`;
  return `<div class="diffc"><div class="k">AWAITING YOUR SIGNATURE · ${p.id}</div><div class="tt">${p.tt}</div><div class="wy">${p.wy}</div>
  <div class="diff"><div class="lbl">TODAY</div><div class="del"><i>✕</i><span>${p.del}</span></div><div class="lbl">IF YOU APPROVE</div><div class="add"><i>✓</i><span>${p.add}</span></div></div>
@@ -2097,10 +2135,19 @@ const PARTREP={
  'Cost model':['0.096% measured','0.10% budgeted','1 family at 1.3×'],
  'Promotion judge':['0 promoted','evidence first','verdicts Sep 16'],
  'Slot allocator':['1 slot reserved','M12-3 pending','caps enforced']};
-function partCard(p){const r=APARTS[p]||PARTREP[p]||['not measured','no per-part row in L.parts for this name','honest gate — never assumed healthy'];
- return `<details class="grow"><summary><div style="display:flex;justify-content:space-between;padding:8px 0;border-bottom:1px solid var(--line);font-size:13px;cursor:pointer;min-height:40px;align-items:center"><span>${p}</span><span style="color:var(--up);font-size:12px">live <span style="color:var(--faint)">›</span></span></div></summary>
+/* B-031 fix 2026-09-18: the fallback ran APARTS || PARTREP || honest-default, so any part whose
+   name missed the measured map landed in PARTREP — a hardcoded table of figures and frozen
+   clock times ('refreshed 09:30', 'rebalanced 12:15', '214 answers today') presented as live
+   readings. PARTREP now sits AFTER the honest default, i.e. never; an unmeasured part says so.
+   B-030 fix: the summary rendered the literal word "live" in the healthy colour on every card,
+   including cards falling through to 'not measured'. It is derived from whether a measured row
+   exists for this part. */
+function partCard(p){const meas=!!APARTS[p];
+ const r=APARTS[p]||['not measured','no per-part row in L.parts for this name','honest gate — never assumed healthy'];
+ const lbl=meas?'live':'not measured';const col=meas?'var(--up)':'var(--watch)';
+ return `<details class="grow"><summary><div style="display:flex;justify-content:space-between;padding:8px 0;border-bottom:1px solid var(--line);font-size:13px;cursor:pointer;min-height:40px;align-items:center"><span>${p}</span><span style="color:${col};font-size:12px">${lbl} <span style="color:var(--faint)">›</span></span></div></summary>
  <div style="padding:2px 0 10px"><div class="partc">${r.map(x=>{const sp=x.indexOf(' ');return `<span><b>${x.slice(0,sp)}</b>${x.slice(sp)}</span>`;}).join('')}</div>
- <div style="display:flex;gap:8px;align-items:center;flex-wrap:wrap"><button class="btn t s" onclick="event.stopPropagation();moment('Check ran in the sandbox — pass · nothing real was touched · receipted')">Run a check now</button><button class="btn t s" onclick="event.stopPropagation();moment('Read-only — look at everything, change nothing')">Look inside</button></div>
+ <div style="display:flex;gap:8px;align-items:center;flex-wrap:wrap"><button class="btn t s" onclick="event.stopPropagation();moment('Not wired: no check runs from here yet. The component grader lives in the backend (run_full_assurance) and has no UI route — no pass was observed and no receipt was filed.')">Run a check now</button><button class="btn t s" onclick="event.stopPropagation();moment('Read-only — look at everything, change nothing')">Look inside</button></div>
  <div style="font-size:11px;color:var(--faint);margin-top:6px">Sandboxed — zero risk to anything real.</div></div></details>`;}
 function crewRow(k){const c=CREW[k],d=CREWD[k];const beat=L.parts.find(p=>k==='HE'?p[0]==='Health tester':true);
  return `<details class="grow"><summary><div class="row crewr"><span class="av2" style="background:linear-gradient(145deg,${c[0]},${c[1]})">${k}</span>
@@ -2198,7 +2245,7 @@ function modeSheet(){const s=document.getElementById('modesheet');if(!s)return;
  <div class="mrow" onclick="moment('The gate reads the register: Hussain\u2019s per-class sign-off — on file for spot crypto and equities; futures per-contract via the conveyor. Matured verdicts gate authority scoring, not live.')" style="opacity:.55"><span><b>Live</b><small>locked — the gate is the sign-off register: per-class on file (spot crypto · equities), futures per-contract. Verdicts gate authority, not live.</small></span><span style="margin-left:auto">🔒</span></div>
  <div style="margin:10px 0 4px;font-size:10px;font-weight:750;letter-spacing:2px;color:var(--kcap)">KILL BOARD — EVERY POT, DISTANCE TO ITS STOP-OUT</div>
  <div class="mrow" style="cursor:default"><span><b>Machine book</b><small>paper · limit 8% · now −1.2% — 6.8% of room</small></span><span class="on" style="color:var(--up)">6.8%</span></div>
- <div class="mrow" style="cursor:default"><span><b>Sprint slice</b><small>£150 · stop-out £120 — £23 of room · flattens itself on receipt</small></span><span class="on" style="color:var(--watch)">£23</span></div>
+ <div class="mrow" style="cursor:default"><span><b>Sprint slice</b><small>no sprint-slice distance is emitted — size and stop-out for this pot are not measured keys</small></span><span class="on" style="color:var(--watch)">not emitted</span></div>
  <div class="mrow" style="cursor:default"><span><b>Manual pot</b><small>standing rules included — they answer to this board like any strategy order</small></span><span class="on">clear</span></div>
  <div class="mrow" style="cursor:default"><span><b>Drill history</b><small>28 Aug — all-flat executed and reversed · time-to-flat 2.1 s measured</small></span><span class="on" style="color:var(--up)">✓</span></div>
  <div class="flatzone"><button class="btn w dngr" onclick="allFlat()">All flat — the kill switch</button>
@@ -2219,7 +2266,39 @@ const APPS={
  careful:{n:'Careful',p50:30,use:'50%',stop:'5%',slots:2,ex:'£125',why:'Room to be wrong twice. Half the examined cap means a losing family hurts half as much while the evidence is still young.'},
  standard:{n:'Standard',p50:24,use:'75%',stop:'8%',slots:3,ex:'£187',why:'The plan as the exams sized it — the default the whole road map assumes.'},
  assertive:{n:'Assertive',p50:20,use:'100%',stop:'10%',slots:4,ex:'£250',why:'The full examined size — and not a penny past it. Assertive means using all of what the exam earned; it never means exceeding it.'}};
-function etaMath(){const need=100000-13420;const depOnly=Math.ceil(need/Math.max(1,DEP));
+/* B-034/B-006 fix 2026-09-18: the road figures came from the literal 100000-13420 — the
+   FIXTURE balance — while L.money.total read 0. Law 1: the UI projects, never re-derives
+   from a constant. Every figure below now traces to an emitted field. */
+/* B-010 fix 2026-09-18: the greeting was built as `${L.asOf.split(',')[0]}tember.` — a
+   hardcoded month suffix that produced "Fri 18 September." only because the month happened
+   to be September, and would read "Fri 18 Octtember." on 1 October. Formatted from the emit
+   stamp instead, with asOf's head clause as the fallback. */
+/* B-053 fix 2026-09-18: the learners shelves were headed "nine report cards" (a literal) and
+   badged `bad?…:'all ✓'` — which, over an empty L.learners, evaluates 0 -> falsy -> "all ✓"
+   in the healthy colour. A vacuous truth shown as a clean bill of health. L.learners is a
+   DELIBERATE honest-empty (l_emitter: "their shapes demand numbers no store measures yet —
+   emitting would invent them"), so the count and the badge must both follow the array. */
+function lrnN(){return (typeof L!=='undefined'&&Array.isArray(L.learners))?L.learners.length:0;}
+function lrnBad(){return (typeof L!=='undefined'&&Array.isArray(L.learners))?L.learners.filter(l=>!l[1].every(x=>x)).length:0;}
+function lrnTitle(p){const n=lrnN();return p+(n?' — '+n+' report card'+(n===1?'':'s'):' — no report cards yet');}
+function lrnBadge(){const n=lrnN();if(!n)return 'none yet';const b=lrnBad();return b?b+' with a ✗':'all ✓';}
+function lrnTone(){const n=lrnN();return !n?'wa':(lrnBad()?'wa':'up');}
+function asOfDay(){const e=(typeof L!=='undefined'&&L.meta&&L.meta.emitted_at)?String(L.meta.emitted_at):'';
+ const m=e.match(/\d{4}-\d{2}-\d{2}/)||((typeof L!=='undefined'&&L.asOf)?String(L.asOf).match(/\d{4}-\d{2}-\d{2}/):null);
+ const d=m?new Date(m[0]+'T00:00:00'):null;
+ if(d&&!isNaN(d))return d.toLocaleDateString('en-GB',{weekday:'short',day:'numeric',month:'long'});
+ return (typeof L!=='undefined'&&L.asOf)?String(L.asOf).split(',')[0]:'date unavailable';}
+function moneyNow(){const m=(typeof L!=='undefined'&&L.money)||{};
+ return {total:+m.total||0,goal:+m.goal||0,month:+m.month||0,pace:m.pace};}
+function roadNeed(){const m=moneyNow();return Math.max(0,m.goal-m.total);}
+function roadPct(m){m=m||moneyNow();return m.goal>0?Math.round(100*m.total/m.goal)+'%':'not set';}
+function goalLabel(m){m=m||moneyNow();if(!m.goal)return 'no goal set';
+ return m.goal>=1000?'£'+(m.goal/1000)+'k':'£'+m.goal.toLocaleString();}
+/* B-007 fix: the milestone line asserted "first verdicts Sep 16" while L.verdicts.due said
+   none scheduled. Read the field; show its head clause. */
+function nextVerdict(){const d=(typeof L!=='undefined'&&L.verdicts&&L.verdicts.due)||'';
+ return d?String(d).split(' — ')[0].split(' (')[0]:'not scheduled';}
+function etaMath(){const need=roadNeed();const depOnly=need?Math.ceil(need/Math.max(1,DEP)):0;
  const p=APPS[APP].p50;const shift=Math.round((1200-DEP)/150);
  return {depOnly,p50:Math.max(12,p+shift)};}
 function depSet(b,v){DEP=v;[...b.parentNode.querySelectorAll('button')].forEach(x=>x.classList.remove('on'));b.classList.add('on');
@@ -2229,8 +2308,8 @@ function depType(inp){[...inp.parentNode.querySelectorAll('button')].forEach(x=>
 function appSet(b,k){APP=k;[...b.parentNode.children].forEach(x=>x.classList.remove('on'));b.classList.add('on');dialDet();etaUpd();}
 function dialDet(){const a=APPS[APP];
  const dd=document.getElementById('depdet');
- if(dd){const need=100000-13420;const now=DEP?Math.ceil(need/DEP):0;const plus=Math.ceil(need/(DEP+100));
-  dd.innerHTML=DEP?`Each extra £100/month removes <b>≈${Math.max(0,now-plus)} month${now-plus===1?'':'s'}</b> from the certain road — arithmetic, not forecast.`:'Type a deposit to see what each £100 buys in time.';}
+ if(dd){const need=roadNeed();const now=(DEP&&need)?Math.ceil(need/DEP):0;const plus=need?Math.ceil(need/(DEP+100)):0;
+  dd.innerHTML=!need?'The goal figure is not emitted yet — no road to price.':DEP?`Each extra £100/month removes <b>≈${Math.max(0,now-plus)} month${now-plus===1?'':'s'}</b> from the certain road — arithmetic, not forecast.`:'Type a deposit to see what each £100 buys in time.';}
  const ad=document.getElementById('appdet');if(!ad)return;
  ad.innerHTML=`<div class="stat" style="margin:10px 0 0;grid-template-columns:1fr 1fr">
  <div><div class="l">Slice of earned cap</div><div class="v">${a.use} <small>per family</small></div></div>
@@ -2284,23 +2363,38 @@ function gOwner2(){
  </div>
  <div class="gh">The gaps — what\u2019s missing, what it costs</div>
  <div class="grp">
- ${gapRow('Crowding is unmeasured','the machine cannot see who trades beside it — so every size stays capped','caps size',1,`moment('Vendor quotes requested — the Mirror prices this gap weekly')`)}
- ${gapRow('Second venue untested','contracted, never fired — one venue is a single point of failure','resilience',1,`moment('Test fire scheduled with the first live pilot')`)}
- ${gapRow('Money limits unset','you have not set envelopes — ours hold, but they are defaults, not choices','1 tap',0,`nav('home')`)}
- ${gapRow('41 verdicts not yet mature','no action exists — evidence simply takes time','Sep 16',0)}
- ${gapRow('Family continuity unset','if something happens to you, who signs? one form answers it','10 min',1,`moment('The continuity form lives with the scholar\u2019s pack — drafted, awaiting you')`)}
+ ${/* A7 / B-038 fix 2026-09-18: five literal rows whose three actions ASSERTED facts nothing
+      could check ("Vendor quotes requested", "Test fire scheduled", "the continuity form ...
+      drafted"). L.gaps is emitted and carries the real, cited gap statements. Bound; the
+      asserting toasts are deleted rather than reworded. */
+   (()=>{if(typeof lgone==='function'&&lgone('gaps'))return gapRow('Gap register not emitted','L.gaps is absent from this tick — nothing is claimed about what is missing','not emitted',0);
+     const g=(typeof L!=='undefined'&&Array.isArray(L.gaps))?L.gaps:[];
+     if(!g.length)return gapRow('No gaps on record','L.gaps carries no rows this tick','none',0);
+     return g.map(x=>{const t=String(x);const k=t.indexOf(' — ');
+       return gapRow(k>0?t.slice(0,k):t.slice(0,64),k>0?t.slice(k+3):'','priced',1);}).join('');})()}
  </div>
  <div class="gh">Data we are not capturing — priced like every other gap</div>
  <div class="grp">
- ${gapRow('Volume discarded at the cache (B2)','the machine sees price but forgets how much traded — free fix, config only','free',0,`moment('One config line — queued for the Friday checkpoint, needs your tap')`)}
- ${gapRow('Intraday non-crypto blocked (B7)','stocks and FX arrive daily-only — the sprint lane cannot leave crypto until this opens','yours to rank',0)}
- ${gapRow('Balance sheets — none (B1)','fundamentals feed undecided — screens run on activity alone meanwhile','~£9/mo',0)}
+ ${(()=>{const dn=(typeof L!=='undefined'&&L.dataNeeds)||{};const st=Array.isArray(dn.status)?dn.status:[];
+   /* B-039 fix 2026-09-18: these three rows were hardcoded, so a purchased feed could never
+      appear here however many were bought. L.dataNeeds is emitted and live — read it. */
+   if(!st.length)return gapRow('No data-gap register emitted','L.dataNeeds carries no status rows this tick','not emitted',0);
+   return st.map(r=>gapRow(String(r[0]),String(r[1]),'see rank',0)).join('')
+     +(dn.ranked?NOTE(String(dn.ranked)):'');})()}
  </div>
  <div class="gh">Edges we missed — passed the exam, never fired</div>
  <div class="grp">
- ${gapRow('4-hour trend family','passed on unseen data · never flagged — the attention budget ran out first','attention',0)}
- ${gapRow('Multi-asset bucket M-3','passed · blocked by B7 above — the data gap and the edge gap are the same gap','see B7',0)}
- ${gapRow('FX carry candidate','never searched — B3 names still awaiting you','1 tap',1,`nav('home')`)}
+ ${/* A6 / B-040 fix 2026-09-18: these three rows were literals, so no replayed opportunity
+      could ever appear here. L.edge is emitted and carries the register: `missed` (the ruled
+      opportunity list replayed through the stage probers), `pred` and `gaps` as honest
+      absences. Bound; when the key is not emitted, lgone() says so rather than showing three
+      sentences that were never measured. */
+   (()=>{const e=(typeof L!=='undefined'&&L.edge)||{};
+     if(lgone('edge'))return gapRow('Edge register not emitted','L.edge is absent from this tick — nothing is claimed about what was missed','not emitted',0);
+     const rows=(Array.isArray(e.missed)?e.missed:[]).map(r=>gapRow(String(r[0]),String(r[1]),'replayed',0)).join('');
+     const gaps=(Array.isArray(e.gaps)?e.gaps:[]).map(g=>gapRow('Gap',String(g),'open',1)).join('');
+     const pred=e.pred?gapRow('Predictor vindication',String(e.pred),'no store',1):'';
+     return (rows+gaps+pred)||gapRow('No missed edges on record','L.edge carries no replayed entries this tick','none',0);})()}
  <div style="padding:10px 16px;font-size:11.5px;color:var(--faint)">Most letters show what fired. This shows what didn\u2019t, and why — the register nobody prints.</div>
  </div>
  <div class="gh">The kill board — distance to every stop-out</div>
@@ -2555,6 +2649,9 @@ function vStrat(){const e=L.exams;return `
  ${NOTE('SPEC SILENT blocks advancement by construction: no station may assume what the spec does not say. The block names its resolution path — a ruling.')}</div>
  ${GH('Allocation — the scheduler’s table, losers included (item 33)')}
  <div class="grp">${L.sched.map(r=>row(r[0],r[1],r[2],r[2].includes('filled')?'up':r[2].includes('pin')?'wa':null)).join('')}
+ ${/* B-059 2026-09-18: L.alloc carries the latest T2 sizing decisions and was surfaced only
+      under "Allocator vindication". It is allocation material; show it here too. */
+   (typeof L!=='undefined'&&L.alloc&&L.alloc.sample)?row('Latest T2 sizing decisions',String(L.alloc.sample),'measured','up'):''}
  ${NOTE('E×W×D÷F, worked in the open — 0.216 vs 0.108 reproduces from the row. Hysteresis holds and pins show their counterfactuals; nothing is displaced silently.')}</div>
  ${GH('Stress margins — per adversarial class (item 38)')}
  <div class="grp">${L.stress.map(r=>row(r[0],r[1],r[1].includes('AMBER')?'AMBER':'✓',r[1].includes('AMBER')?'wa':'up')).join('')}
@@ -2659,9 +2756,14 @@ function vSettings(){const r=L.recon;return `
  <div class="btncap">Preference records only. The notebook — receipts, rulings, trials — cannot be reset by anyone, including you.</div></div></div>`;}
 
 /* ---- items 4–5, 7–8, 35–36, 47–48, 3 · crew extensions ---- */
-function labAct(name,kind){if(kind==='check'){const id=sign('Component check: '+name+' — sandbox run, fresh seed 4471','component-lab');moment(name+' — sandbox check queued, seed 4471 · receipt '+id);}
- else if(kind==='try'){moment(name+' — read-only playground: inputs in, outputs out, nothing written');}
- else{const id=sign('Experiment pre-registered: '+name+' — parameter sweep ±20%, counted, capped at 9','component-lab');moment('Sweep pre-registered and counted · a proposal lands only at the boundary · '+id);}}
+/* B-050 fix 2026-09-18: 'check' and 'exp' SIGNED a receipt each — a real append-only ledger
+   write — for a sandbox run and a parameter sweep that never happen, quoting a hardcoded
+   "fresh seed 4471" and "±20%, capped at 9". A false entry in the notebook is worse than a
+   dead button. No lab runner is wired, so none of the three writes anything now. */
+function labAct(name,kind){
+ if(kind==='check'){moment(name+' — not wired: no sandbox runner exists behind this button. Nothing ran, and no receipt was filed.');}
+ else if(kind==='try'){moment(name+' — not wired: no read-only playground exists behind this button.');}
+ else{moment(name+' — not wired: no experiment registry exists behind this button. Nothing was pre-registered or counted.');}}
 function crew67(){const cs=L.components;return `
  ${GH('Seven checkers — the health strip (item 4)')}
  <div class="grp"><div style="display:flex;flex-wrap:wrap;gap:8px;padding:12px 16px">${L.checkers.map(c=>`<span style="font-size:11.5px;font-weight:650;padding:6px 10px;border-radius:14px;border:1px solid var(--line-strong);color:${c[1]==='fine'?'var(--up)':'var(--watch)'}">${c[0]} · ${c[1]}</span>`).join('')}</div>
@@ -2674,7 +2776,7 @@ function crew67(){const cs=L.components;return `
    <button class="btn t s" onclick="labAct('${c[0]}','try')">Try</button>
    <button class="btn t s" onclick="labAct('${c[0]}','exp')">Experiment</button></div>`).join('')}
  ${NOTE('The lab: Check runs a sandboxed self-test on a fresh seed and files a receipt · Try is a read-only playground · Experiment pre-registers a capped, counted sweep whose proposal lands only at the batch boundary. A new component appears here the day it exists — completeness by construction.')}</div>
- ${GH('Learners — nine report cards × five questions (item 5)')}
+ ${GH(lrnTitle('Learners')+' × five questions (item 5)')}
  <div class="grp">${L.learners.map(l=>row(l[0],L.lq.map((q,i)=>(l[1][i]?'✓ ':'✗ ')+q).join(' · '),l[1].every(x=>x)?'✓':'watch',l[1].every(x=>x)?'up':'wa')).join('')}
  ${NOTE('“Is the machine getting smarter here?” — answered per learner, not by vibes. A ✗ opens its own work order.')}</div>
  ${GH('Harmony — the four joints (item 8)')}
@@ -2714,9 +2816,29 @@ function gaps67(){return `
  ${NOTE('Heat bubbles re-rank the recommendation list as you move a cell; data-gated cells stay grey until their feed exists. Nothing adopted here moves money — it moves the plan, signed.')}</div>`;}
 
 /* ---- items 20, 28, 44 · rules extensions ---- */
-function nbFind(){const q=(document.getElementById('nbq')||{}).value||'';const el=document.getElementById('nbres');if(!el)return;
- if(!q.trim()){moment('Type an id or a word — inp-0448, V-102, trial, R-CL-26…');return;}
- el.innerHTML=`<div class="rcpr"><div class="l1"><b>${q.trim().toUpperCase().slice(0,12)}</b>record opened from the notebook — attribution, trial, verdict and harness entries all resolve here</div><small>every citation on every card opens · nothing a peek cites is a dead end</small></div>`;}
+/* B-045 fix 2026-09-18: this searched NOTHING. It echoed the query back uppercased and
+   truncated to 12 chars and claimed "record opened from the notebook" — so "!!!!" and
+   "zzzqqq-not-a-real-record" both "resolved". It now searches the emitted keys it can
+   actually reach and says plainly when there is no match. Sources are named per hit so a
+   reader can tell what answered. */
+function nbEsc(x){return String(x).replace(/[&<>"]/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'}[c]));}
+function nbSources(){const S=[];const has=k=>typeof L!=='undefined'&&L[k];
+ (typeof RCP!=='undefined'?RCP:[]).forEach(r=>S.push(['receipt',r.id,r.what]));
+ if(has('effects'))L.effects.forEach(e=>S.push(['effect report',e[0],e[1]]));
+ if(has('inbox'))L.inbox.forEach(x=>S.push(['inbox',x.t,x.s1]));
+ if(has('workorders'))L.workorders.forEach(w=>S.push(['work order',w.id,(w.c||'')+' · '+(w.sym||'')]));
+ if(has('strategies'))L.strategies.forEach(t=>S.push(['strategy',t.id,t.n+' · '+t.st]));
+ if(has('remedy'))L.remedy.forEach(r=>S.push(['remedy',r[0],r[2]]));
+ if(has('drift')&&Array.isArray(L.drift.chain))L.drift.chain.forEach(c=>S.push(['drift chain',c.cl,c.repo+' · '+c.st]));
+ if(typeof CL9!=='undefined')CL9.forEach(c=>S.push(['clause',c.id,c.t]));
+ if(has('trials'))S.push(['trial registry','trials','raw '+L.trials.raw+' · effective '+L.trials.eff+' · clusters '+L.trials.clusters]);
+ return S;}
+function nbFind(){const q=((document.getElementById('nbq')||{}).value||'').trim();const el=document.getElementById('nbres');if(!el)return;
+ if(!q){moment('Type an id or a word — a receipt id, a strategy id, a clause, a work order…');el.innerHTML='';return;}
+ const n=q.toLowerCase();const S=nbSources();
+ const hits=S.filter(r=>String(r[1]).toLowerCase().includes(n)||String(r[2]).toLowerCase().includes(n));
+ if(!hits.length){el.innerHTML=`<div class="rcpr"><div class="l1"><b>No match</b>nothing in the emitted record matches “${nbEsc(q)}”</div><small>searched ${S.length} records across receipts, effects, inbox, work orders, strategies, remedies, drift chain and clauses — this search reaches only what is emitted, not the vault</small></div>`;return;}
+ el.innerHTML=hits.slice(0,12).map(r=>`<div class="rcpr"><div class="l1"><b>${nbEsc(r[1])}</b>${nbEsc(String(r[2]).slice(0,150))}</div><small>${nbEsc(r[0])}${hits.length>12?' · showing 12 of '+hits.length:''}</small></div>`).join('');}
 function rules67(){return `
  ${GH('Notebook search — every citation opens (item 20)')}
  <div class="grp"><div style="padding:12px 16px;display:flex;gap:8px">
@@ -2725,24 +2847,64 @@ function rules67(){return `
  ${GH('Trial registry — the honest denominator (item 28)')}
  <div class="grp">${row('Counted','raw '+L.trials.raw+' · effective '+L.trials.eff+' · clusters '+L.trials.clusters,'reconciles','up')}
  ${row('Adaptive queries',L.trials.kc4,'KC4')}
- ${row('At zero harness runs',L.trials.zero.join(' · '),'2','wa')}
+ ${/* B-047 fix 2026-09-18: the badge was the literal '2' while L.trials.zero is []. Derive it. */row('At zero harness runs',(L.trials.zero&&L.trials.zero.length)?L.trials.zero.join(' · '):'none — no family is at zero harness runs',String((L.trials.zero||[]).length),(L.trials.zero||[]).length?'wa':'up')}
  ${NOTE('Counts reconcile to spawns — every belief, wiggle and clock in the shadow bench landed here too.')}</div>
  ${GH('Effect reports — what your last inputs did (item 44)')}
  <div class="grp">${L.effects.map(e=>row(e[0],e[1],'matured','up')).join('')}
  ${NOTE('Every receipt gains its effect line at maturity — the human learning loop, closed.')}</div>`;}
 
 /* ---- items 21, 43 · feed inbox ---- */
-function inboxSet(i,st){L.inbox[i].st=st;render();moment(st==='read'?'Read':st==='saved'?'Saved to your shelf':'Archived — findable in the notebook, off the pile');}
+/* B-022 fix 2026-09-18: inboxSet mutated L.inbox[i].st in memory and nothing else — no POST,
+   no storage — so "Read" survived until the next refresh and no further, while the toasts said
+   "Saved to your shelf" and "Archived — findable in the notebook". There is no shelf and no
+   notebook entry. State now persists per viewer via the page's own LS72 helper (the same one
+   the depth dial uses), keyed on the item's title, and the toasts say what actually happened.
+   A ledger-backed inbox state is a BACKEND build order — this is per-device only, and says so.
+   B-023 fix: rows rendered in raw array order, so a read item kept its place above unread work.
+   They are grouped unread -> read -> saved -> archived, order preserved within each group.
+   B-024 fix: a row carried no handler at all and showed one of s1/s2/s3, leaving two thirds of
+   what the ledger says unreachable. Rows now expand to all three depths. */
+function inboxKey(t){return 'apexinbox:'+String(t).slice(0,120);}
+function inboxState(x){try{return LS72(inboxKey(x.t))||x.st||'unread';}catch(e){return x.st||'unread';}}
+function inboxSet(t,st){try{LSet72(inboxKey(t),st);}catch(e){}
+ const it=(L.inbox||[]).find(x=>x.t===t); if(it)it.st=st;
+ render();
+ moment(st==='read'?'Marked read on this device — it drops below the unread items':
+        st==='saved'?'Saved on this device — no shelf store exists yet, so it is not filed anywhere else':
+                     'Archived on this device — no notebook entry is written; nothing is filed');}
+function inboxOpen(t){INBOX_OPEN=(INBOX_OPEN===t)?null:t;render();}
+let INBOX_OPEN=null;
+const INBOX_ORDER={unread:0,read:1,saved:2,archived:3};
 function kCycle(){PREF.knowledge=(PREF.knowledge+1)%3;render();}
-function feed67(){const un=L.inbox.filter(x=>x.st==='unread').length;const k=PREF.knowledge;
- return `
+/* ONE implementation of the inbox body — the v76 shelf override below reuses it rather than
+   carrying a second copy (R-002: the duplicate copy is how the index-keyed inboxSet call
+   survived here after the base renderer moved to title keys). */
+function inboxBody(k){const items=(L.inbox||[]).map((x,i)=>({x,i,st:inboxState(x)}));
+ items.forEach(o=>{o.x.st=o.st;});
+ const un=items.filter(o=>o.st==='unread').length;
+ const sorted=items.slice().sort((a,b)=>(INBOX_ORDER[a.st]??9)-(INBOX_ORDER[b.st]??9)||a.i-b.i);
+ const esc=v=>String(v==null?'':v).replace(/[&<>"]/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'}[c]));
+ const grp=(lbl,st)=>{const rows=sorted.filter(o=>o.st===st);if(!rows.length)return '';
+  return `<div style="padding:10px 16px 4px;font-size:10.5px;font-weight:700;letter-spacing:1.1px;color:var(--faint)">${lbl} · ${rows.length}</div>`+rows.map(o=>{
+   const x=o.x,open=INBOX_OPEN===x.t;
+   return `<div class="row" tabindex="0" role="button" style="cursor:pointer" onclick="inboxOpen(${JSON.stringify(x.t)})" onkeydown="if(event.key==='Enter'||event.key===' '){event.preventDefault();inboxOpen(${JSON.stringify(x.t)})}"><span class="t"><b>${esc(x.t)}</b>${o.st==='unread'?' <span style="color:var(--accent-hi)">●</span>':''}<small>${esc([x.s1,x.s2,x.s3][k])}</small></span><span class="v">${esc(o.st)}</span><span class="c">${open?'˅':'›'}</span></div>
+   ${open?`<div style="padding:2px 16px 10px;font-size:12.5px;color:var(--mut);border-bottom:1px solid var(--line)">
+     <div style="margin:4px 0"><b style="color:var(--ink)">Plainly</b> · ${esc(x.s1)}</div>
+     <div style="margin:4px 0"><b style="color:var(--ink)">With numbers</b> · ${esc(x.s2)}</div>
+     <div style="margin:4px 0"><b style="color:var(--ink)">Everything</b> · ${esc(x.s3)}</div>
+     <div style="margin-top:6px;color:var(--faint);font-size:11px">All three depths as emitted — no lesson is attached to an inbox item yet (build order).</div></div>`:''}
+   <div style="padding:0 16px 10px;border-bottom:1px solid var(--line);display:flex;gap:12px;font-size:12px">
+    <span style="color:var(--accent-hi);cursor:pointer" onclick="event.stopPropagation();inboxSet(${JSON.stringify(x.t)},'read')">Read</span>
+    <span style="color:var(--accent-hi);cursor:pointer" onclick="event.stopPropagation();inboxSet(${JSON.stringify(x.t)},'saved')">Save</span>
+    <span style="color:var(--faint);cursor:pointer" onclick="event.stopPropagation();inboxSet(${JSON.stringify(x.t)},'archived')">Archive</span></div>`;}).join('');};
+ return grp('NEEDS YOU','unread')+grp('READ','read')+grp('SAVED','saved')+grp('ARCHIVED','archived');}
+function inboxUnread(){return (L.inbox||[]).filter(x=>inboxState(x)==='unread').length;}
+function feed67(){const k=PREF.knowledge;const un=inboxUnread();
+return `
  ${GH('Learning points — the inbox '+(un?`<span class="ct" style="position:static;display:inline-flex;margin-left:6px">${un}</span>`:'· inbox zero'))}
- <div class="grp"><div style="padding:8px 16px 0;font-size:11.5px;color:var(--faint)">Knowledge dial: <span style="color:var(--accent-hi);cursor:pointer;text-decoration:underline;text-underline-offset:3px" onclick="kCycle()">${['simply','with numbers','everything'][k]}</span> — plain → meaning → what changes (item 43); the technical stays folded until asked.</div>
- ${L.inbox.map((x,i)=>`<div class="row" tabindex="0"><span class="t"><b>${x.t}</b>${x.st==='unread'?' <span style="color:var(--accent-hi)">●</span>':''}<small>${[x.s1,x.s2,x.s3][k]}</small></span><span class="v">${x.st}</span></div>
-  <div style="padding:0 16px 10px;border-bottom:1px solid var(--line);display:flex;gap:12px;font-size:12px">
-   <span style="color:var(--accent-hi);cursor:pointer" onclick="inboxSet(${i},'read')">Read</span>
-   <span style="color:var(--accent-hi);cursor:pointer" onclick="inboxSet(${i},'saved')">Save</span>
-   <span style="color:var(--faint);cursor:pointer" onclick="inboxSet(${i},'archived')">Archive</span></div>`).join('')}</div>`;}
+ <div class="grp"><div style="padding:8px 16px 0;font-size:11.5px;color:var(--faint)">Knowledge dial: <span style="color:var(--accent-hi);cursor:pointer;text-decoration:underline;text-underline-offset:3px" onclick="kCycle()">${['simply','with numbers','everything'][k]}</span> — plain → meaning → what changes (item 43); tap a row to read all three at once.</div>
+ ${inboxBody(k)}
+ <div style="padding:8px 16px 12px;font-size:11px;color:var(--faint)">Read / saved / archived are remembered on this device only — no inbox-state store is emitted.</div></div>`;}
 
 /* ---- items 6, 23 · home extensions ---- */
 function home67(){const g=L.goal;return `
@@ -2827,6 +2989,20 @@ function learn(ev,k){ev&&ev.stopPropagation&&ev.stopPropagation();const l=LX[k];
  <div class="rowl"><span>Why it pays</span><span style="text-align:right;max-width:62%">a sharper hand on the dials makes the machine smarter</span></div>
  <div style="display:flex;gap:10px;margin-top:12px"><button class="btn t s" onclick="finLesson('${k}')">Got it — +1 evidence point</button><button class="btn t s" onclick="document.getElementById('srco').classList.remove('show')">Later</button></div>`;
  el.classList.add('show');}
+/* A8 / B-012 fix 2026-09-18: the "What changed" row toasted "there is no changes page yet"
+   while L.changes was emitted and carrying dated rows (addenda 306/307 on the day this was
+   written). It now opens the real list in the same sheet the lesson flow uses — no new page,
+   no new mechanism. Tags and dates are rendered as emitted. */
+function changesOpen(){const el=document.getElementById('srco');if(!el)return;
+ const gone=(typeof lgone==='function'&&lgone('changes'));
+ const rows=(!gone&&typeof L!=='undefined'&&Array.isArray(L.changes))?L.changes:[];
+ const esc=v=>String(v==null?'':v).replace(/[&<>"]/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'}[c]));
+ el.innerHTML=`<div class="sk">WHAT CHANGED — AS EMITTED</div>`
+  +(gone?`<div class="cl">L.changes is not being emitted this tick — nothing is claimed about what changed.</div>`
+   :!rows.length?`<div class="cl">No changes on record this tick.</div>`
+   :rows.slice(0,25).map(c=>`<div class="rowl"><span style="max-width:74%">${esc(c.t)}</span><span style="text-align:right;color:var(--faint);font-size:11px">${esc(c.when)}${Array.isArray(c.tags)&&c.tags.length?' · '+esc(c.tags.join(' ')):''}</span></div>`).join(''))
+  +`<div style="display:flex;gap:10px;margin-top:12px"><button class="btn t s" onclick="document.getElementById('srco').classList.remove('show')">Close</button></div>`;
+ el.classList.add('show');}
 function finLesson(k){EVP++;document.getElementById('srco').classList.remove('show');
  const t=(LX[k]||{}).t||'';const ib=L.inbox.find(x=>x.t.toLowerCase().includes(k)||t&&x.t.toLowerCase().includes(t.split(' ')[1]||'@'));
  if(ib&&ib.st==='unread')ib.st='read';
@@ -2839,12 +3015,21 @@ crew67=function(){const cs=L.components;const cw=L.checkers.filter(c=>c[1]!=='fi
  const learnBad=L.learners.filter(l=>!l[1].every(x=>x)).length;
  return `
  ${GH('The deeper machine — shelved · a word tells you if a shelf needs opening')}
- ${shelf('Seven checkers','Alive was only ever one of them',cw?cw+' watch':'all fine',cw?'wa':'up',
-  `<div style="display:flex;flex-wrap:wrap;gap:8px;padding:12px 16px">${L.checkers.map(c=>`<span style="font-size:11.5px;font-weight:650;padding:6px 10px;border-radius:14px;border:1px solid var(--line-strong);color:${c[1]==='fine'?'var(--up)':'var(--watch)'}">${c[0]} · ${c[1]}</span>`).join('')}</div>`,'checkers')}
- ${shelf('Components & the lab',cs.total+' parts from the spec registry — completeness by construction',cs.watch+' watch · '+cs.notGraded+' ungraded',cs.watch?'wa':'up',
+ ${/* B-003 fix 2026-09-18: L.alive is an emitted live key and the word 'alive' appeared ZERO
+   times in the whole page — check_contract passed while the value reached no surface. The
+   shelf headed 'Alive was only ever one of them' is its natural home. B-004 stands: two of
+   its three fields are honest 'not reporting' strings, rendered as emitted, not hidden. */
+shelf('Seven checkers','Alive was only ever one of them',cw?cw+' watch':'all fine',cw?'wa':'up',
+  ((typeof L!=='undefined'&&L.alive)?(`<div style="padding:10px 16px 2px">`
+   +row('Alive — deadline',String(L.alive.deadline||'not emitted'),'live','up')
+   +row('Alive — median cadence',String(L.alive.median||'not emitted'),/^not reporting/.test(String(L.alive.median||''))?'no store':'measured',/^not reporting/.test(String(L.alive.median||''))?'wa':'up')
+   +row('Alive — worst cadence',String(L.alive.worst||'not emitted'),/^not reporting/.test(String(L.alive.worst||''))?'no store':'measured',/^not reporting/.test(String(L.alive.worst||''))?'wa':'up')
+   +`</div>`):'')
+  +`<div style="display:flex;flex-wrap:wrap;gap:8px;padding:12px 16px">${L.checkers.map(c=>`<span style="font-size:11.5px;font-weight:650;padding:6px 10px;border-radius:14px;border:1px solid var(--line-strong);color:${c[1]==='fine'?'var(--up)':'var(--watch)'}">${c[0]} · ${c[1]}</span>`).join('')}</div>`,'checkers')}
+ ${shelf('Components & the lab — 4-row sample',cs.total+' parts in the registry; the lab below covers the '+(cs.sample||[]).length+'-row sample only (B-051)',cs.watch+' watch · '+cs.notGraded+' ungraded',cs.watch?'wa':'up',
   cs.sample.map(c=>`<div class="row" tabindex="0"><span class="t"><b>${c[0]}</b><small>${c[2]}</small></span><span class="v ${c[1]==='fine'?'up':c[1]==='watch'?'wa':'dn'}">${c[1]}</span></div>
   <div style="padding:0 16px 12px;border-bottom:1px solid var(--line);display:flex;gap:8px;flex-wrap:wrap"><button class="btn t s" onclick="labAct('${c[0]}','check')">Check</button><button class="btn t s" onclick="labAct('${c[0]}','try')">Try</button><button class="btn t s" onclick="labAct('${c[0]}','exp')">Experiment</button></div>`).join(''),'lab')}
- ${shelf('Learners — nine report cards','five questions each: is it getting smarter here?',learnBad?learnBad+' with a ✗':'all ✓',learnBad?'wa':'up',
+ ${shelf(lrnTitle('Learners'),'five questions each: is it getting smarter here?',lrnBadge(),lrnTone(),
   L.learners.map(l=>row(l[0],L.lq.map((q,i)=>(l[1][i]?'✓ ':'✗ ')+q).join(' · '),l[1].every(x=>x)?'✓':'watch',l[1].every(x=>x)?'up':'wa')).join(''),'learners')}
  ${shelf('Joints & architecture','the four hand-offs · drift · proposals (WAITING only) · blockers','GREEN · 3 waiting',null,
   L.joints.map(j=>row(j[0],j[1],hcw(j[1]),hc(j[1]))).join('')+row('Weekly harmony verdict',L.harmony,hcw(L.harmony),hc(L.harmony))
@@ -2885,12 +3070,16 @@ rules67=function(){return `
   +row('Recurrence — control charts by finding-class',L.escal.chart,'watch','wa')
   +L.escal.fixes.map(f=>row('Escalated process fix',f,'adopted','up')).join(''),'effects')}`;};
 
-feed67=function(){const un=L.inbox.filter(x=>x.st==='unread').length;const k=PREF.knowledge;
+/* B-022/B-023/B-024 2026-09-18: this v76 override carried a SECOND copy of the inbox rows and
+   was the one actually rendering — it still called inboxSet(index,…) after the base renderer
+   moved to title keys, so every click wrote a junk storage key and changed nothing. It now
+   delegates to inboxBody(), the single implementation, and keeps only its shelf wrapper. */
+feed67=function(){const un=inboxUnread();const k=PREF.knowledge;
  return `
- ${shelf('Learning points — the inbox','read · save · archive — depth follows your knowledge dial',un?un+' unread':'inbox zero',un?'wa':'up',
+ ${shelf('Learning points — the inbox','read · save · archive — tap a row for all three depths',un?un+' unread':'inbox zero',un?'wa':'up',
   `<div style="padding:8px 16px 0;font-size:11.5px;color:var(--faint)">Knowledge dial: <span style="color:var(--accent-hi);cursor:pointer;text-decoration:underline;text-underline-offset:3px" onclick="kCycle()">${['simply','with numbers','everything'][k]}</span> — the technical stays folded until asked.</div>`
-  +L.inbox.map((x,i)=>`<div class="row" tabindex="0"><span class="t"><b>${x.t}</b>${x.st==='unread'?' <span style="color:var(--accent-hi)">●</span>':''}<small>${[x.s1,x.s2,x.s3][k]}</small></span><span class="v">${x.st}</span></div>
-  <div style="padding:0 16px 10px;border-bottom:1px solid var(--line);display:flex;gap:12px;font-size:12px"><span style="color:var(--accent-hi);cursor:pointer" onclick="inboxSet(${i},'read')">Read</span><span style="color:var(--accent-hi);cursor:pointer" onclick="inboxSet(${i},'saved')">Save</span><span style="color:var(--faint);cursor:pointer" onclick="inboxSet(${i},'archived')">Archive</span></div>`).join(''),'inboxw',un>=3)}`;};
+  +inboxBody(k)
+  +`<div style="padding:8px 16px 12px;font-size:11px;color:var(--faint)">Read / saved / archived are remembered on this device only — no inbox-state store is emitted.</div>`,'inboxw',un>=3)}`;};
 
 home67=function(){const g=L.goal;const ask=!!g.deskQ;
  return `
@@ -2983,7 +3172,7 @@ function vParts(){const cs=L.components;
   return shelf(k.split(' — ')[0],k.split(' — ')[1]+' — '+arr.length+' parts shown of the registry',w?w+' not fine':'all fine',w?'wa':'up',
    arr.map(c=>`<div class="row" tabindex="0"><span class="t"><b>${c[0]}</b>${c[3]?' <span style="font-size:9.5px;letter-spacing:1px;color:var(--accent-hi);border:1px solid var(--accent-line);border-radius:8px;padding:1px 6px">LEARNER</span>':''}<small>${c[1]}</small></span><span class="v ${c[2]==='fine'?'up':c[2]==='watch'?'wa':'dn'}">${c[2]}</span></div>
    <div style="padding:0 16px 12px;border-bottom:1px solid var(--line);display:flex;gap:8px;flex-wrap:wrap"><button class="btn t s" onclick="labAct('${c[0]}','check')">Check</button><button class="btn t s" onclick="labAct('${c[0]}','try')">Try</button><button class="btn t s" onclick="labAct('${c[0]}','exp')">Experiment</button></div>`).join(''),'lab')}).join('')}
- ${shelf('The learners — nine report cards','the parts marked LEARNER above, each answering five questions',bad?bad+' with a ✗':'all ✓',bad?'wa':'up',
+ ${shelf(lrnTitle('The learners'),'the parts marked LEARNER above, each answering five questions',lrnBadge(),lrnTone(),
   L.learners.map(l=>row(l[0],L.lq.map((q,i)=>(l[1][i]?'✓ ':'✗ ')+q).join(' · '),l[1].every(x=>x)?'✓':'watch',l[1].every(x=>x)?'up':'wa')).join(''),'learners')}
  <div class="grp">${row('The full registry — '+cs.total+' parts by construction','a component appears here the day it exists (§5.3) · '+cs.graded+' graded · '+cs.notGraded+' awaiting their first test',cs.notGraded+' ungraded','wa')}</div>
  ${aisle(['lab','learners','checkers'])}`;}
@@ -3312,6 +3501,24 @@ function uiBusy71(){const ae=document.activeElement;
   {const el=document.getElementById(id);if(el&&el.classList.contains('show'))return true;}
  const dw=document.getElementById('dw');if(dw&&dw.classList.contains('on'))return true;
  return false;}
+/* B-067 (M1b): keys the live emit has stopped providing. Rendered as their own declared
+   empty type so nothing throws, recorded here so a surface can say 'not emitted' rather
+   than show a 2026 fixture as live. Cleared per key the moment it returns. */
+const LGONE=new Set();
+function lgone(k){return LGONE.has(k);}
+/* Neutralise a fixture value to an empty of its own DECLARED shape, recursively.
+   Top-level emptying alone left nested reads undefined (L.drift.chain.filter,
+   L.money.total.toLocaleString, L.goal.milestones.map …) — 10 render sites still
+   threw. Keeping the shape and emptying the values means nothing throws, nothing
+   shows a 2026 figure, and LGONE still says the key is not being emitted. The shape
+   is a declared constant in this file, not invented data (charter law 1). */
+function lempty(v,d){d=d||0;
+ if(Array.isArray(v))return [];
+ if(v&&typeof v==='object'){if(d>4)return {};const o={};for(const k in v)o[k]=lempty(v[k],d+1);return o;}
+ if(typeof v==='string')return '';
+ if(typeof v==='number')return 0;
+ if(typeof v==='boolean')return false;
+ return null;}
 async function pullL(){try{
  const r=await fetch('/l.json',{cache:'no-store'});if(!r.ok)throw 0;
  const j=await r.json();LSRC='live';LTICKN++;LMISS=0;
@@ -3322,6 +3529,13 @@ async function pullL(){try{
  const _cad=(typeof _m.cadence_s==='number')?_m.cadence_s:3600;
  LSTATE=(_age!==null&&_age>2*_cad)?'stale':'live';
  const h=JSON.stringify(Object.keys(j).sort().map(k=>k==='tick'?'':j[k]));
+ /* B-067 fix 2026-09-18 (M1, R-UIFIX addendum 1): this was Object.assign alone — a MERGE.
+    A key the backend stopped emitting kept its in-file FIXTURE value and rendered as live:
+    dropping `money` put £13,420 and "13% of the road" back on the landing page, with no
+    [SIM] badge and nothing to say a key was missing. Prune first, so an absent key is
+    absent to every consumer and their guards render it honestly. Only on a successful
+    fetch — the offline fixture fallback (LSTATE==='fixture') is untouched by design. */
+ Object.keys(L).forEach(k=>{if(!(k in j)){LGONE.add(k);L[k]=lempty(L[k]);}else LGONE.delete(k);});
  Object.assign(L,j);  adApply();
  if(h!==LHASH67){LHASH67=h;if(!uiBusy71())render();}
 }catch(e){LMISS++;if(LMISS>=3&&LSTATE!=='fixture'&&LSTATE!=='dead'){LSTATE='dead';if(!uiBusy71())render();}
@@ -3345,18 +3559,27 @@ function adStrategies(){const s=(typeof L!=='undefined'&&Array.isArray(L.strateg
   metrics:t.metrics||{},series:Array.isArray(t.series)?t.series:[]}));}
 function adRegistry(){const c=(typeof L!=='undefined')&&L.components;if(!c||!Array.isArray(c.sample))return null;
  return c.sample.map(r=>[String(r[0]||''),String(r[2]||''),'—',String(r[1]||'not graded'),0]);}
+/* B-043 fix 2026-09-18: this filled the constitutional approval queue with INBOX items —
+   eight cards reading "AWAITING YOUR SIGNATURE · INBOX", each a memlab finding or a work
+   order, each with del:'' and add:'' so the TODAY / IF YOU APPROVE diff rendered blank on
+   both sides, under a button reading "Approve — merge it". Asking for a signature on an
+   empty diff is the defect. Neither L.tasks nor L.inbox carries a before/after, so nothing
+   qualifies; an amendment enters this queue only when it brings a real diff. */
 function adPending(){const out=[];
- ((typeof L!=='undefined'&&Array.isArray(L.tasks))?L.tasks:[]).forEach(t=>{if(t)out.push({id:String(t.id||t.cr||'CR'),tt:String(t.t||t.tt||t.title||t.do||''),wy:String(t.s1||t.why||''),del:'',add:'',st:0,src:'tasks'});});
- ((typeof L!=='undefined'&&Array.isArray(L.inbox))?L.inbox:[]).forEach(x=>{if(x)out.push({id:'INBOX',tt:String(x.t||''),wy:String(x.s1||''),del:'',add:'',st:x.st==='unread'?0:1,src:'inbox'});});
+ ((typeof L!=='undefined'&&Array.isArray(L.tasks))?L.tasks:[]).forEach(t=>{
+  if(!t)return;const del=String(t.del||''),add=String(t.add||'');
+  if(!del&&!add)return;                       /* no diff -> not an amendment */
+  out.push({id:String(t.id||t.cr||'CR'),tt:String(t.t||t.tt||t.title||t.do||''),wy:String(t.s1||t.why||''),del,add,st:0,src:'tasks'});});
  return out;}
 function adCrewFeed(){const f=[];
  ((typeof L!=='undefined'&&Array.isArray(L.checkers))?L.checkers:[]).forEach(c=>{if(Array.isArray(c))f.push(c[0]+': '+c[1]);});
  if(typeof L!=='undefined'&&L.heartbeats&&L.heartbeats.lastIncident)f.push('watcher · '+L.heartbeats.lastIncident);
  return f.length?f:[AD_GATE];}
-function adOpsHistory(){const out=[];
- ((typeof L!=='undefined'&&Array.isArray(L.runbooks))?L.runbooks:[]).slice(0,3).forEach(r=>{if(r)out.push({id:'runbook',c:String(r.sym||''),o:'documented',d:String(r.cause||'').slice(0,70),sim:false});});
- ((typeof L!=='undefined'&&Array.isArray(L.workorders))?L.workorders:[]).slice(0,3).forEach(w=>{if(w)out.push({id:String(w.id||'WO'),c:String(w.c||''),o:String(w.st||'OPEN'),d:String(w.sym||'').slice(0,70),sim:false});});
- return out;}
+/* B-018 fix 2026-09-18: this projected RUNBOOKS and WORK ORDERS into the run-history slot —
+   six records, none of them a run, with a cause sentence rendered where a duration belongs and
+   sim:false so none wore a [SIM] badge. No run store is emitted, so the honest answer is none.
+   Returning [] leaves RUNS empty; opHist() states the absence. */
+function adOpsHistory(){return [];}
 function adParts(){const m={};((typeof L!=='undefined'&&Array.isArray(L.parts))?L.parts:[]).forEach(p2=>{if(Array.isArray(p2))m[p2[0]]=[String(p2[3]||'?'),String(p2[1]||'')+' · last '+String(p2[2]||'?'),'measured (L.parts)'];});return m;}
 function adApply(){
  try{const rows=adStrategies();STR73.length=0;rows.forEach(r=>STR73.push(r));}catch(e){}
@@ -3364,7 +3587,9 @@ function adApply(){
  try{if(typeof L!=='undefined'&&L.components&&!(Array.isArray(L.components.registry)&&L.components.registry.length)){const reg=adRegistry();if(reg)L.components.registry=reg;}}catch(e){}
  try{const pd=adPending();PENDR.length=0;pd.forEach(r=>PENDR.push(r));}catch(e){}
  try{if(typeof L!=='undefined'&&L.receipts&&typeof L.receipts.count==='number')rcpN=L.receipts.count;}catch(e){}
- try{const h=adOpsHistory();if(h.length){RUNS.length=0;h.forEach(r=>RUNS.push(r));}}catch(e){}
+ /* B-018: clear unconditionally — the old guard kept the four in-file fixture runs
+    (run-0841…run-0838, all sim:true) whenever the projection was empty. */
+ try{const h=adOpsHistory();RUNS.length=0;h.forEach(r=>RUNS.push(r));}catch(e){}
  try{APARTS=adParts();}catch(e){}
 }
 /*==/LIVE-ADAPTER==*/
@@ -3481,16 +3706,20 @@ let RUNN=0;const RUNS=[
 function opSet(id,st){OPST[id]=st;document.querySelectorAll(`[data-opst="${id}"]`).forEach(e=>{e.textContent=st===0?'IDLE':OPSTL[st].toUpperCase();});
  const b=document.querySelector(`[data-opb="${id}"]`);if(b)b.textContent=st===0?'Stage':st===1?'Sign':st>=6?'Reset':'\u2026';}
 function opChip(id){const st=OPST[id];return `<span data-opst="${id}" style="font-size:9.5px;font-weight:750;letter-spacing:.8px;color:${st>=6?'var(--up)':st>=2?'var(--watch)':'var(--faint)'};border:1px solid var(--line-strong);border-radius:4px;padding:1px 6px;margin-left:8px">${st===0?'IDLE':OPSTL[st].toUpperCase()}</span>`;}
-function opHist(){return RUNS.slice(0,5).map(r=>row(r.id+' \u00b7 '+r.c,r.o+' \u00b7 '+r.d+(r.sim?' \u00b7 [SIM]':''),r.o.startsWith('FAILED')?'\u2717':'\u2713',r.o.startsWith('FAILED')?'dn':'up')).join('');}
+/* B-018/B-020 fix 2026-09-18: state the absence rather than fill the slot with other records.
+   The chevron affordance goes with it \u2014 there is nothing to drill into. */
+function opHist(){if(!RUNS.length)return row('No runs on record','no command has executed from this room, and no run store is emitted \u2014 this list stays empty until an executor exists (MX-04)','none','wa');
+ return RUNS.slice(0,5).map(r=>row(r.id+' \u00b7 '+r.c,r.o+' \u00b7 '+r.d+(r.sim?' \u00b7 [SIM]':''),r.o.startsWith('FAILED')?'\u2717':'\u2713',r.o.startsWith('FAILED')?'dn':'up')).join('');}
 function opRun(id){const c=CMDS.find(x=>x.id===id);if(!c)return;const st=OPST[id];
  if(st>=1){moment('MX-04 executor unbuilt (Builder Track): the envelope can be staged and signed for the record, but nothing EXECUTES it — this stops here honestly.');opSet(id,0);return;}
  if(st===0){opSet(id,1);moment('Staged \u2014 the envelope is built: '+c.topic+' \u00b7 risk '+c.risk+' \u00b7 validity 24h \u00b7 nonce fresh. Nothing runs without your signature.');return;}
- if(st===1){sign('Command '+id+' \u2014 '+c.t+' \u2014 authorised','command');
-  opSet(id,2);setTimeout(()=>opSet(id,3),700);setTimeout(()=>opSet(id,4),1600);setTimeout(()=>opSet(id,5),4200);
-  setTimeout(()=>{opSet(id,6);RUNS.unshift({id:'run-0'+(842+(++RUNN)),c:c.t,d:c.eta.replace('~',''),o:'verified \u2713',sim:LSRC!=='live'});
-   moment(c.t+' \u2014 executed, then verified. Receipt filed'+(LSRC!=='live'?' \u00b7 [SIM] until the bridge is live.':'.'));
-   const h=document.getElementById('oph');if(h)h.innerHTML=opHist();},5200);return;}
- if(st>=6){opSet(id,0);moment('Reset \u2014 stage it again whenever you like.');}}
+ /* B-019 fix 2026-09-18: an unreachable if(st===1) branch stood here \u2014 the guard above
+    catches every st>=1 first, so it could never run. It walked the command to state 6 on
+    setTimeout and pushed a "verified \u2713" row into RUNS: the timer-driven local VERIFIED the
+    charter forbids ("VERIFIED comes only from the venue"). Deleted rather than re-gated.
+    The disposition of the two sweep checks that still assert it is a RULING (B-001/B-002)
+    and is NOT decided here; the guard and its honest MX-04 message are unchanged.
+    if(st>=6) was unreachable for the same reason and goes with it. */ }
 function spec72(){try{return JSON.parse(document.getElementById('apex-spec').textContent)}catch(e){return null}}
 function ciilVerify(){const el=document.getElementById('srco');if(!el)return;const S=spec72();if(!S)return;
  const N=S.coverage.length;const t=st=>S.coverage.filter(x=>x.st===st).length;
@@ -3636,7 +3865,20 @@ const simb=()=>LSRC==='live'?'':'<span class="simt">SIM</span>';
 let PFC='All',PSORT='crew';
 function pfSet(f){PFC=f;render();}
 function psSet(x){PSORT=x;render();}
-function dossC(ci){const c=CATALOG50[ci];const wos=L.workorders.filter(w=>w.c===c[0]);
+/* B-069 fix 2026-09-18: dossC indexed CATALOG50 — the 50-row hardcoded fixture — while
+   vParts renders L.components.registry (365 rows) and passes an index into THAT. Measured
+   before the fix: registry row 0 "compliance/admission.py" opened a dossier headed
+   "KK librarian"; row 3 opened "Targeting stamper"; rows 49, 60 and 200 threw
+   "Cannot read properties of undefined". So the first ~50 components showed ANOTHER part's
+   health, authority and attestation, and every component after them opened nothing.
+   Resolve from the same source the table rendered, with the same fallback, and never throw. */
+function partsREG(){const c=(typeof L!=='undefined')&&L.components;
+ return (c&&Array.isArray(c.registry)&&c.registry.length)?c.registry:CATALOG50;}
+function dossC(ci){return dossRow(CATALOG50[ci]);}      /* original contract: CATALOG50 index */
+function dossReg(ri){return dossRow(partsREG()[ri]);}   /* registry index — what vParts passes */
+function dossRow(c){
+ if(!Array.isArray(c)){moment('That component has no registry row this tick — nothing to open.');return;}
+ const wos=((typeof L!=='undefined'&&Array.isArray(L.workorders))?L.workorders:[]).filter(w=>w.c===c[0]);
  const li=L.learners.findIndex(l=>l[0].startsWith(c[0].split(' ')[0])||c[0].startsWith(l[0].split(' ')[0]));
  dossOpen(`<div class="dsx"><b>${c[0]}${c[4]?' <span class="lgn">LEARNER</span>':''}</b><button class="btn t s" onclick="dossClose()" aria-label="close">\u2715</button></div><div class="dsb">
  <div style="font-size:13px;color:var(--mut);line-height:1.5;padding-top:8px">${c[1]}.</div>
@@ -3666,9 +3908,9 @@ vParts=function(){const hOrd={'watch':0,'not graded':1,'absent':0,'fine':2};
   ${['All','Look','Make','Prove','Health'].map(fc).join('')}
   <button class="btn t s" style="margin-left:auto;${PSORT==='attention'?'border-color:var(--accent-hi);color:var(--accent-hi)':''}" onclick="psSet(PSORT==='attention'?'crew':'attention')">attention first</button></div>
  <div class="cth"><span>Component — what it does</span><span>Crew</span><span>Health</span></div>
- ${rows.map(x=>`<div class="ctr" tabindex="0" onclick="dossC(${x.i})"><span class="c1"><b>${x.c[0]}</b>${lrnFor(x.c[0])?`<span class="lrnd" title="learned recently — ${lrnFor(x.c[0]).what}"></span>`:''}${x.c[4]?'<span class="lgn">LEARNER</span>':''}<small>${x.c[1]}</small></span><span class="c2">${x.c[2]}</span><span class="c3" style="color:${x.c[3]==='fine'?'var(--up)':x.c[3]==='watch'?'var(--watch)':'var(--dn)'}">${x.c[3]}</span></div>`).join('')}
+ ${rows.map(x=>`<div class="ctr" tabindex="0" onclick="dossReg(${x.i})"><span class="c1"><b>${x.c[0]}</b>${lrnFor(x.c[0])?`<span class="lrnd" title="learned recently — ${lrnFor(x.c[0]).what}"></span>`:''}${x.c[4]?'<span class="lgn">LEARNER</span>':''}<small>${x.c[1]}</small></span><span class="c2">${x.c[2]}</span><span class="c3" style="color:${x.c[3]==='fine'?'var(--up)':x.c[3]==='watch'?'var(--watch)':'var(--dn)'}">${x.c[3]}</span></div>`).join('')}
  ${NOTE(rows.length+' of '+REG.length+' shown \u00b7 a filter narrows, it never hides — All restores the full census. A component appears here the day it exists (\u00a75.3); tap any row for its dossier: record, work orders, report card, lab.')}</div>
- ${shelf('The learners — nine report cards at a glance','\u2713/\u2717 across the five questions; the full card lives in each learner\u2019s dossier',bad?bad+' with a \u2717':'all \u2713',bad?'wa':'up',
+ ${shelf(lrnTitle('The learners')+' at a glance','\u2713/\u2717 across the five questions; the full card lives in each learner\u2019s dossier',lrnBadge(),lrnTone(),
   `<div style="padding:10px 16px 4px;display:grid;grid-template-columns:1fr repeat(5,30px);gap:3px 6px;font-size:11px">
    <span></span>${['imp','dis','ovf','frz','fgt'].map(q=>`<span style="text-align:center;color:var(--faint);font-size:8.5px;font-weight:700;letter-spacing:.4px">${q.toUpperCase()}</span>`).join('')}
    ${L.learners.map(l=>`<span style="color:var(--mut)">${l[0].split(' (')[0]}</span>`+l[1].map(v=>`<span style="text-align:center;color:${v?'var(--up)':'var(--watch)'}">${v?'\u2713':'\u2717'}</span>`).join('')).join('')}</div>
@@ -3702,7 +3944,14 @@ vStrat=function(){const cnt=st=>STR73.filter(t=>t.st===st).length;
  return `${modHead('strat')}
  ${GH('The funnel — every strategy is somewhere on this road '+lchip('exambar'))}
  <div class="grp"><div style="display:flex;gap:7px;flex-wrap:wrap;padding:12px 16px 10px">
-  ${[...new Set(STR73.map(t=>t.st))].map(st=>`<span style="font-size:11px;font-weight:650;padding:5px 10px;border-radius:13px;border:1px solid var(--line-strong);color:${st==='retired'?'var(--faint)':st==='allocated'?'var(--up)':'var(--mut)'}">${st} \u00b7 ${cnt(st)}</span>`).join('')}</div>
+  ${/* B-058 fix 2026-09-18: the chips were inert <span>s \u2014 you could see that N strategies sit
+       at a stage and could not ask which. Each now sets the databank filter for its class.
+       B-056: the colour test compared against the retired/allocated vocabulary the data no
+       longer uses, so HOLDING_AT_T1 and REFUSED both rendered muted; it goes through stClass. */
+    [...new Set(STR73.map(t=>t.st))].map(st=>{const k=stClass(st);
+     const col=k==='retired'?'var(--faint)':k==='live'?'var(--up)':'var(--mut)';
+     const f=k==='retired'?'Retired':k==='live'?'Live path':'Exam road';
+     return `<span role="button" tabindex="0" title="Filter the databank to ${f}" style="cursor:pointer;font-size:11px;font-weight:650;padding:5px 10px;border-radius:13px;border:1px solid var(--line-strong);color:${col}" onclick="SFC='${f}';render()" onkeydown="if(event.key==='Enter'||event.key===' '){event.preventDefault();SFC='${f}';render()}">${st} \u00b7 ${cnt(st)}</span>`;}).join('')}</div>
  ${NOTE('Spawn \u2192 stations \u2192 exam \u2192 trust \u2192 slot. Nothing skips a stage; retirement is a stage, not an erasure.')}</div>
  ${GH('The roster — tap any strategy for its dossier')}
  <div class="grp"><div style="display:flex;gap:8px;flex-wrap:wrap;padding:10px 16px 2px">${['All','Live path','Exam road','Retired'].map(fc).join('')}</div>
@@ -3758,8 +4007,17 @@ function sqVal(t,c){const m=t.metrics||{};switch(c){
 function sqNum(v){if(typeof v==='number')return v;const x=parseFloat(String(v).replace(/[£%+,]/g,''));return isNaN(x)?-1e9:x;}
 function sqSort(c){if(SQS.col===c)SQS.dir*=-1;else{SQS.col=c;SQS.dir=-1;}render();}
 function sqView(v){SQV=v;render();}
-function sqRows(){const live=t=>['passed','pilot-ready','allocated'].includes(t.st);
- let rows=STR73.map((t,i)=>({t,i})).filter(x=>SFC==='All'||(SFC==='Live path'?live(x.t):SFC==='Exam road'?['spawned','at station','under exam'].includes(x.t.st):x.t.st==='retired'));
+/* B-056 fix 2026-09-18: the three filters tested a vocabulary the data stopped using —
+   they expected passed/pilot-ready/allocated | spawned/at station/under exam | retired,
+   while L.strategies emits HOLDING_AT_T1 and REFUSED. No overlap, so "Live path",
+   "Exam road" and "Retired" each returned zero rows and only "All" worked. This classifier
+   accepts both vocabularies; unknown values fall to the exam road rather than vanishing. */
+function stClass(st){const s=String(st||'').toUpperCase();
+ if(/RETIRED|REFUSED|KILLED|REJECTED/.test(s))return 'retired';
+ if(/ALLOCATED|PILOT|PASSED|HOLDING|T1|T2|PAPER|LIVE/.test(s))return 'live';
+ return 'exam';}
+function sqRows(){
+ let rows=STR73.map((t,i)=>({t,i})).filter(x=>SFC==='All'||(SFC==='Live path'?stClass(x.t.st)==='live':SFC==='Exam road'?stClass(x.t.st)==='exam':stClass(x.t.st)==='retired'));
  rows.sort((a,b)=>{const va=sqNum(sqVal(a.t,SQS.col)),vb=sqNum(sqVal(b.t,SQS.col));
   if(va===vb)return String(sqVal(a.t,SQS.col)).localeCompare(String(sqVal(b.t,SQS.col)))*SQS.dir;
   return (va-vb)*SQS.dir;}); /* dir -1 = descending (fitness first), +1 = ascending */
@@ -3781,11 +4039,29 @@ vStrat=function(){const cnt=st=>STR73.filter(t=>t.st===st).length;
  const cols=SQVIEWS[SQV];const rows=sqRows();
  const fc=f=>`<button class="btn t s" style="${SFC===f?'border-color:var(--accent-hi);color:var(--accent-hi)':''}" onclick="sfSet('${f}')">${f}</button>`;
  const vc=v=>`<button class="btn t s" style="${SQV===v?'border-color:var(--accent-hi);color:var(--accent-hi)':''}" onclick="sqView('${v}')">${v}</button>`;
- const port=STR73.filter(t=>t.st==='allocated');
+ const port=STR73.filter(t=>String(t.st||'').toUpperCase()==='ALLOCATED');  /* B-056/B-057: strictly the allocated set; empty is stated, never filled with a literal */
  return `${modHead('strat')}
  ${GH('The build queue — every strategy is somewhere on this road '+lchip('exambar'))}
  <div class="grp"><div style="display:flex;gap:7px;flex-wrap:wrap;padding:12px 16px 10px">
-  ${[...new Set(STR73.map(t=>t.st))].map(st=>`<span style="font-size:11px;font-weight:650;padding:5px 10px;border-radius:13px;border:1px solid var(--line-strong);color:${st==='retired'?'var(--faint)':st==='allocated'?'var(--up)':'var(--mut)'}">${st} \u00b7 ${cnt(st)}</span>`).join('')}</div></div>
+  ${/* B-058 fix 2026-09-18: the chips were inert <span>s \u2014 you could see that N strategies sit
+       at a stage and could not ask which. Each now sets the databank filter for its class.
+       B-056: the colour test compared against the retired/allocated vocabulary the data no
+       longer uses, so HOLDING_AT_T1 and REFUSED both rendered muted; it goes through stClass. */
+    [...new Set(STR73.map(t=>t.st))].map(st=>{const k=stClass(st);
+     const col=k==='retired'?'var(--faint)':k==='live'?'var(--up)':'var(--mut)';
+     const f=k==='retired'?'Retired':k==='live'?'Live path':'Exam road';
+     return `<span role="button" tabindex="0" title="Filter the databank to ${f}" style="cursor:pointer;font-size:11px;font-weight:650;padding:5px 10px;border-radius:13px;border:1px solid var(--line-strong);color:${col}" onclick="SFC='${f}';render()" onkeydown="if(event.key==='Enter'||event.key===' '){event.preventDefault();SFC='${f}';render()}">${st} \u00b7 ${cnt(st)}</span>`;}).join('')}</div></div>
+ ${/* A9 / A10 - B-060 (1) and (3) fix 2026-09-18: the databank showed 8 strategies and never
+      said what they sit against, and never named which gate is doing the refusing. Both are
+      already emitted in L.loops and were rendered only on another page. Bound here, where
+      the question is actually asked. */
+   (()=>{if(typeof lgone==='function'&&lgone('loops'))return '';
+     const lp=(typeof L!=='undefined'&&L.loops)||{};const out=[];
+     if(lp.line)out.push(row('The denominator',String(lp.line),'measured','up'));
+     (Array.isArray(lp.recs)?lp.recs:[]).forEach(r=>{
+       const t=String(r[0]||''),d=String(r[1]||'');const bad=/STARV|RED|FAIL/i.test(t);
+       out.push(row(t,d,bad?'needs you':'noted',bad?'wa':null));});
+     return out.length?'<div class="grp">'+out.join('')+'</div>':'';})()}
  ${GH('The databank — sortable, viewed, ranked by fitness \u00b7 tap a row for the detailed results')}
  <div class="grp"><div style="display:flex;gap:8px;flex-wrap:wrap;padding:10px 16px 2px">
   ${Object.keys(SQVIEWS).map(vc).join('')}<span style="flex:1"></span>${['All','Live path','Exam road','Retired'].map(fc).join('')}
@@ -3795,8 +4071,8 @@ vStrat=function(){const cnt=st=>STR73.filter(t=>t.st===st).length;
  <tbody>${rows.map(x=>`<tr tabindex="0" onclick="dossS(${x.i})"><td><b>${x.t.id}</b><small>${x.t.fam} \u00b7 ${x.t.tf}</small></td>${cols.map(c=>`<td>${sqCell(x.t,c[0])}</td>`).join('')}</tr>`).join('')}</tbody></table></div>
  ${NOTE('Fitness = weighted criteria (Ret/DD 40% \u00b7 stability 30% \u00b7 DSR 20% \u00b7 trades 10%) \u2014 the weights become configurable at the rebuild, as in the ranking tab. All figures paper, '+(LSRC==='live'?'live':'[SIM]')+'. One sovereign difference from the pattern\u2019s home: their bank evicts the worst when full \u2014 ours caps the view, never the record. Nothing is scrubbed.')}</div>
  ${GH('The portfolio — the allocated set, merged')}
- <div class="grp">${port.map(t=>row(t.n,t.alloc,t.metrics.net,'up')).join('')}
- ${row('Merged result','combined paper book \u00b7 net +\u00a3650 \u00b7 max DD -3.4% (diversified below either alone) \u00b7 vs counterfactual +0.6%','portfolio','up')}
+ <div class="grp">${port.length?port.map(t=>row(t.n,t.w||'\u2014',t.metrics.net,'up')).join(''):row('Nothing allocated','no strategy is at an allocated stage \u2014 the merged report has no members','empty','wa')}
+ ${port.length?row('Merged result','no merged portfolio figure is emitted \u2014 the combined book is not a measured key','not emitted','wa'):''}
  ${NOTE('Merge-to-portfolio, as in the pattern: the combined report of the allocated set \u2014 which here is simply the book, reconciled to receipts by construction.')}</div>
  ${GH('Allocation — the scheduler\u2019s table, losers included')}
  <div class="grp">${L.sched.map(r=>row(r[0],r[1],r[2],r[2].includes('filled')?'up':r[2].includes('pin')?'wa':null)).join('')}</div>
@@ -3832,12 +4108,22 @@ gOwner2=colWrap(gOwner2);gEng2=colWrap(gEng2);rOwner=colWrap(rOwner);
 /* ---- v79: the desk hero. On Home the pre-flow band arranges as a desk header: greeting,
    status and the stat tiles on the left; the guide card (the one decision) standing on the right.
    Tiles are projections of L's now-words — no new truth, just the landing carrying its numbers. ---- */
-function statBand(){const g=L.goal||{};return `<div class="stband">
- <div class="stile"><small>In the book</small><b>\u00a3${L.money.total.toLocaleString()}</b><span>pace ${L.money.pace}% \u00b7 after fees</span></div>
- <div class="stile"><small>Status</small><b style="color:var(--${hc(L.status)==='dn'?'dn':hc(L.status)==='wa'?'watch':'up'})">${L.status.replace('-',' ')}</b><span>${L.heartbeats.total-L.heartbeats.missed} of ${L.heartbeats.total} heartbeats</span></div>
- <div class="stile"><small>Next verdicts</small><b>Sep 16</b><span>41 maturing \u00b7 channel scoring begins</span></div>
- <div class="stile"><small>Work orders</small><b>${L.wip.open} of ${L.wip.cap}</b><span>WIP cap holding</span></div>
- <div class="stile"><small>Receipts</small><b>${rcpN}</b><span>${(L.receipts)?('chained \u00b7 '+L.receipts.posture+(L.receipts.recent&&L.receipts.recent[0]&&L.receipts.recent[0].signed===false?' \u00b7 unsigned (MX-07 A)':'')):'append-only \u00b7 [SIM]'}</span></div>
+/* B-011 fix 2026-09-18: all five tiles were inert \u2014 no handler five ancestors up, cursor:auto,
+   no tabindex, no role \u2014 while carrying the page's headline numbers. Each now opens the
+   register it names, and is keyboard reachable.
+   B-007 fix: "Next verdicts / Sep 16 / 41 maturing" were literals asserting a date two days
+   past while L.verdicts.due says none is scheduled. Both lines now read the key.
+   B-008 fix: the Work-orders caption said "WIP cap holding" over 335-of-8; it is derived. */
+function stile(page,label,value,sub,colour){
+ return `<div class="stile" role="link" tabindex="0" style="cursor:pointer" onclick="nav('${page}')" onkeydown="if(event.key==='Enter'||event.key===' '){event.preventDefault();nav('${page}')}"><small>${label}</small><b${colour?` style="color:${colour}"`:''}>${value}</b><span>${sub}</span></div>`;}
+function statBand(){const g=L.goal||{};const V=L.verdicts||{};const w=L.wip||{};
+ const over=(+w.open||0)>(+w.cap||0);
+ return `<div class="stband">
+ ${stile('gaps','In the book','\u00a3'+L.money.total.toLocaleString(),'pace '+L.money.pace+'% \u00b7 after fees')}
+ ${stile('crew','Status',L.status.replace('-',' '),(L.heartbeats.total-L.heartbeats.missed)+' of '+L.heartbeats.total+' heartbeats','var(--'+(hc(L.status)==='dn'?'dn':hc(L.status)==='wa'?'watch':'up')+')')}
+ ${stile('strat','Next verdicts',nextVerdict(),String(V.channels||'no maturation store').split(' \u2014 ')[0])}
+ ${stile('work','Work orders',(w.open||0)+' of '+(w.cap||0),over?'over the WIP cap \u2014 nothing new starts':'within the WIP cap')}
+ ${stile('rules','Receipts',rcpN,(L.receipts)?('chained \u00b7 '+L.receipts.posture+(L.receipts.recent&&L.receipts.recent[0]&&L.receipts.recent[0].signed===false?' \u00b7 unsigned (MX-07 A)':'')):'append-only \u00b7 [SIM]')}
 </div>`;}
 function heroize(pre){const gi=pre.indexOf('<div class="gcard');
  if(gi<0)return pre+statBand();
@@ -4825,7 +5111,7 @@ function vConst(){
   ${parts.map(pt=>`<div style="padding:10px 14px 2px;font-size:9.5px;font-weight:750;letter-spacing:1.4px;color:var(--kcap);text-transform:uppercase">${pt}</div>
    ${list.filter(c=>c.pt===pt).map(c=>{const back=cl9back(c.id).length;
     return `<div class="cl9" onclick="cl9open('${c.id}')"><span class="id">${c.id}</span>
-     <h5>${c.t}</h5><p>${c.L[Math.min(KLV,1)]}</p>
+     <h5>${c.t}</h5><p>${c.L[Math.min(KLV,c.L.length-1)]}</p><!-- B-065 fix 2026-09-18: was Math.min(KLV,1), which rendered Technical and Everything identically to Practical in the clause LIST while the detail view honoured all four. Every CL9 clause carries L.length===4. -->
      <div class="meta"><span class="st9 ${c.st==='in force'?'force':c.st==='superseded'?'superseded':'amended'}">${c.st}</span>
       <span class="st9">${c.since}</span><span class="st9 enf">has a test</span>
       ${back?`<span class="st9">${back} clause${back>1?'s':''} rest on it</span>`:''}</div></div>`}).join('')}`).join('')}
@@ -5391,7 +5677,12 @@ let __rz=null;window.addEventListener('resize',()=>{clearTimeout(__rz);__rz=setT
 function greet(){const h=new Date().getHours();return h<12?'Good morning':h<18?'Good afternoon':'Good evening';}
 function render(){closePk();
  const m0=document.getElementById('main');if(m0){m0.classList.remove('pgin');void m0.offsetWidth;m0.classList.add('pgin');}
- const dt=document.getElementById('dtl');if(dt){const _m=(typeof L!=='undefined'&&L.asOf)?String(L.asOf).match(/\d{4}-\d{2}-\d{2}/):null;const _d=_m?new Date(_m[0]+'T00:00:00'):null;const _ds=(_d&&!isNaN(_d))?_d.toLocaleDateString('en-GB',{weekday:'long',day:'numeric',month:'long',year:'numeric'}):'date unavailable — emit not read';dt.innerHTML=`${_ds} · <b>Paper edition</b> · Nº ${rcpN} receipts on file${(typeof L!=='undefined'&&L.receipts&&L.receipts.count===rcpN)?' (chained · '+L.receipts.posture+')':' [SIM]'} · figures as emitted`;}
+ /* B-009 fix 2026-09-18: this matched the FIRST ISO date inside L.asOf — but asOf carries two
+    dates ("Fri 18 Sep, 14:30 · tester cycle 2026-09-03"), and the one it found was the tester
+    cycle. The masthead therefore read THURSDAY, 3 SEPTEMBER 2026 two lines above a greeting
+    reading Fri 18 September. L.meta.emitted_at is the authoritative emit stamp; asOf's ISO
+    remains the fallback. */
+ const dt=document.getElementById('dtl');if(dt){const _e=(typeof L!=='undefined'&&L.meta&&L.meta.emitted_at)?String(L.meta.emitted_at):'';const _m=_e.match(/\d{4}-\d{2}-\d{2}/)||((typeof L!=='undefined'&&L.asOf)?String(L.asOf).match(/\d{4}-\d{2}-\d{2}/):null);const _d=_m?new Date(_m[0]+'T00:00:00'):null;const _ds=(_d&&!isNaN(_d))?_d.toLocaleDateString('en-GB',{weekday:'long',day:'numeric',month:'long',year:'numeric'}):'date unavailable — emit not read';dt.innerHTML=`${_ds} · <b>Paper edition</b> · Nº ${rcpN} receipts on file${(typeof L!=='undefined'&&L.receipts&&L.receipts.count===rcpN)?' (chained · '+L.receipts.posture+')':' [SIM]'} · figures as emitted`+((typeof LGONE!=='undefined'&&LGONE.size)?` · <b style="color:var(--watch)">${LGONE.size} key${LGONE.size===1?'':'s'} not emitted this tick</b> <span style="color:var(--faint)">(${[...LGONE].slice(0,6).join(', ')}${LGONE.size>6?', …':''}) — those surfaces show empty, not stale</span>`:'');}
  const mw=document.getElementById('modew');if(mw)mw.innerHTML=modeChip();
  const bc=document.getElementById('bellct');if(bc)bc.textContent=POSTS.filter(p=>p.w!=='YOU').length;
  const HOME={owner:vOwner,engineer:vEngineer,scholar:vScholar,investor:vInvestor,family:vFamily};
@@ -5436,6 +5727,8 @@ document.getElementById('q').addEventListener('keydown',e=>{if(e.key!=='Enter')r
  else if(v.includes('calendar')||v.includes('checkpoint')||v.includes('when')){e.target.value='';nav('calendar');}
  else if(v.includes('setting')||v.includes('backup')||v.includes('key')||v.includes('reconcil')){e.target.value='';nav('settings');}
  else{moment('In the full build this reaches everything — pages, rules, receipts, answers');e.target.value='';}});
+/* B-061: honour the restored page at boot — dataset.pg and the hash must match PG. */
+try{document.body.dataset.pg=PG;if(PG&&PG!=='home')history.replaceState(null,'','#'+PG);}catch(e){}
 render();
 </script>
 <div class="folio">APEX v74 · LEDGER EDITION · the databank edition · their anatomy, our skin<br><b>Corrections are filed as reversals, in the open — nothing is scrubbed</b><br>sources cited · edges embargoed, errors never · every colour pair measured · printed locally</div>

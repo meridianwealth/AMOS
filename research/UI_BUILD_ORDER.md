@@ -1,0 +1,381 @@
+# UI BUILD ORDER — the backend work the front end cannot do
+
+**Opened 2026-09-18.** Raised under Hussain's standing ruling this session:
+*"for whichever designs the backend is missing, that should get added to the
+build order as well."* Companion to `UI_BROKEN_LIST.md` (the defects) and
+`UI_FIX_PLAN.md` (the dispositions).
+
+Every item below was **measured**, not assumed. Each names the register entry it
+closes, what is missing, where the data would come from, and what the UI does in
+the meantime — because in every case the UI has been changed to state the
+absence rather than fill it.
+
+**Ordering principle:** an item whose data already exists somewhere in the estate
+ranks above one that needs a new measurement. Five of the twenty-two are wiring;
+the rest are builds.
+
+---
+
+## Tier A — the data exists; only the emit is missing (5)
+
+### A1 · `opportunity_list` → the "Edges we missed" register — closes [B-040]
+The page hardcodes three sentences. The real register exists in the OneClick
+repo: `data/health/opportunity_list.json`, replayed by
+`adaptive_apex/health/stage_probers.py`, which answers precisely this question
+with per-stage first-loss attribution. **Work:** add an `edgesMissed` key (or
+extend `L.edge`) carrying `{name, stage_first_lost, cause_class, date}` rows.
+**Meanwhile:** the section still shows its three literals — *not yet fixed,
+because inventing a shape here would prejudge the CR.*
+
+### A2 · per-receipt chain hash → the record inspector — closes [B-049]
+`inspR` showed `hash:'sha256:demo…'`, a literal placeholder inside an
+integrity view. **Work:** emit the MX-07 chain hash per receipt in
+`L.receipts.recent[]`. **Meanwhile:** the field now reads *"not emitted per
+receipt — chain state is L.receipts.posture"*.
+
+### A3 · sprint-slice and live-pot distances → the kill board — closes [B-041]
+Two of three kill-board rows were literals (`£150 · stop-out £120 — £23 of
+room`). The "Machine book" row proves the pattern works when the key exists
+(`L.perf.dd_now`). **Work:** emit size, stop-out and headroom per pot.
+**Meanwhile:** the row reads *"no sprint-slice distance is emitted"*.
+
+### A4 · merged-portfolio figure → the portfolio section — closes [B-057]
+The section showed `net +£650 · max DD -3.4%` over an empty holdings list.
+**Work:** emit a combined book figure, or confirm none should exist until
+something is allocated. **Meanwhile:** it states that nothing is allocated.
+
+### A5 · run store → the run room — closes [B-018], [B-020]
+No run store exists, so the adapter was projecting runbooks and work orders into
+the run-history slot. **Work:** emit `runs[]` once an executor exists (see C1).
+**Meanwhile:** the section reads *"No runs on record … until an executor exists
+(MX-04)"* and `RUNS` is cleared rather than back-filled with fixtures.
+
+---
+
+## Tier B — the vault is not connected to anything (4)
+
+This is the largest single gap in the estate and the blocker on Hussain's stated
+goal of retiring Obsidian.
+
+**Measured, with the mandated tool** (`python tools/sectiongraph.py
+"$HOME/Documents/AMOS-vault" report`):
+
+```
+canonical sections   51
+notes with refs      61
+reference edges    1080      (§46 alone referenced 258x)
+```
+
+**Measured, in the UI:** the whole 590KB page contains **no** `AMOS-vault`, no
+`ARCH-06`, no `§NN` and no vault path. The constitution is 17 hand-typed clauses
+(`C-1.1 … X-1`) whose ids exist nowhere in the vault; the graph draws 12 nodes
+and 12 edges — **1.1% of the edge count, with zero overlap.**
+
+### B1 · a vault emitter — closes [B-042], [B-063]
+**Work:** emit ARCH-06's sections as the constitution: id, title, body, status,
+and the §-reference edges. `tools/sectiongraph.py` already parses exactly this
+and is the mandated answer to "what references §N". **Decision required first:**
+does the constitution page render the vault, or does `CL9` remain a curated
+front-of-house layer over it? That is a ruling, not an implementation choice.
+
+### B2 · the §-reference graph — closes [B-064]
+**Work:** emit the 1,080 edges (or a bounded neighbourhood per section) so the
+graph draws the real dependency structure. The link *mechanism* already works —
+all 27 `vopen` targets resolve — so this is corpus, not plumbing.
+
+### B3 · drift against the vault — closes [B-015], [B-032]
+The drift walk invents six `C-x.y` ids pointing at OneClick paths, three of them
+the same file, and reports *"6/6 chains complete · every rule in force has a repo
+artefact behind it"* — a total claim over a self-selected six. **Work:** walk the
+51 real sections; per section emit **governance-missing** (no clause) and
+**repo-empty** (the cited path does not exist or is empty) as distinct states,
+which is what Hussain asked the section to answer and what it structurally
+cannot today.
+
+### B4 · a rules store the approval writes to — closes [B-044]
+`apprR` signs a real receipt and then claims *"Merged into the constitution"*;
+`MANDATE` and `RATIFIED` are page constants no code writes to, and the in-memory
+`st=1` dies on reload. **Work:** a store an approval commits to — which, if B1
+lands, is the vault. **Meanwhile:** the approval queue is empty rather than
+filled with inbox items ([B-043] fixed).
+
+---
+
+## Tier C — mechanisms that do not exist (7)
+
+### C1 · the ops executor (MX-04) — closes [B-019] dead code, rules [B-001]/[B-002]
+Commands can only oscillate `idle ↔ requested`; the guard is deliberate and its
+message honest. The unreachable execution branch has been **deleted** (it walked
+to VERIFIED on a timer — the lie the charter forbids). **Work:** a real executor
+whose VERIFIED arrives from the venue. **Ruling still open:** whether the two
+red sweep checks are retired or made to pass by this build — two evidence
+routes, never one act (R3).
+
+### C2 · component check runner — closes [B-029], [B-050]
+"Run a check now" claimed *"pass · receipted"*, and the component lab **signed a
+receipt** for a sandbox run and a parameter sweep that never happened — false
+entries in an append-only ledger. All three now state they are not wired and
+write nothing. **Work:** route to `scripts/run_full_assurance.py` and the C9
+grader, both of which exist in the OneClick repo.
+
+### C3 · learner report cards — closes [B-053]
+`L.learners` is `[]` **and the emitter is right**: `l_emitter.py` lists it among
+keys it refuses to invent — *"their shapes demand numbers no store measures yet
+— emitting would invent them"*. **Work:** a store scoring the five `L.lq`
+questions from held-out drift, update cadence and forgetting curves (H32).
+**Meanwhile:** the shelf counts the array and reads *"none yet"* instead of
+*"all ✓"*.
+
+### C4 · `alive` cadence history — closes [B-004]
+Two of three `L.alive` fields are honest `"not reporting — cadence history not
+yet stored"`. **Work:** store the cadence. **Meanwhile:** the key is now bound
+and rendered ([B-003] fixed) with those strings shown as emitted.
+
+### C5 · per-crew health probes — closes [B-013], [B-030 partially]
+`const PROBES` is nine literal states with a hardcoded warning (`"1 cost family
+at 1.3× — fix Fri"`). No per-crew probe key exists. **Work:** emit probe states
+per crew. **Severity note:** this is the defect that makes a green tick
+impossible to turn red, and it survived the A2 indicator sweep.
+
+### C6 · crew narrative store — closes [B-027]
+`POSTS` is three hardcoded posts with the literal timestamps `'2h'`, `'5h'`,
+`'yesterday'` — they cannot age. **Correction to the ledger:** addendum 285
+records *"crew feed = real checker words"*; the verb ticker did die, **the feed
+did not**. **Work:** emit crew posts with real stamps.
+
+### C7 · earned-cap computation — closes [B-035], [B-036], [B-037]
+`const APPS` is nine literals; the "slice of earned cap", stop-out, concurrent
+families and the "£250 signal" are all `APPS[k]` lookups consulting no cap, no
+exam and no cost registry, under copy reading *"how much of each **earned** cap"*.
+**Work:** compute appetite from the registry and the T2 budget gate; give
+"Sign this plan" a structured schema and a consumer (today it files a free-text
+sentence and nothing reads it). **Ruling required:** what "earned" means
+formally.
+
+---
+
+## Tier D — content to be written, not wired (2)
+
+### D1 · depth-graded explanations — closes [B-066]
+`L` is graded to four levels in all 17 clauses; `why`, `alt` and `enf` are
+single strings in all 17. Measured on an open clause: **473 of 654 characters
+(72%) are identical at Plain and Everything**, and a Plain reader is shown the
+raw assertion `sweep: "gate: leverage is the line"`. **Work: 51 strings** (17 × 3),
+written to the standard the existing `L` gradations set. **Sequencing: do not
+start before B1 is ruled** — if the constitution comes from the vault, these are
+written against the 51 sections, not the 17 clauses, or the work is done twice.
+
+### D2 · per-item lessons — closes [B-025], [B-028 partly], [B-046], [B-052]
+Four sites render a general answer where a specific one exists: the feed's learn
+button, the trial registry and effect reports, and every one of 358 components.
+`learn()` is keyed on a topic shelf `LX[k]`, not on records. **Work:** a lesson
+keyed per record. **Partly closed already:** "Why this?" now reads each post's
+own `why` ([B-028] fixed), which proves the pattern.
+
+---
+
+## Tier E — rulings, not builds (5)
+
+Surfaced, not resolved. None is an implementation choice.
+
+| # | Question | Entry |
+|---|---|---|
+| E1 | Retire the two stale sweep checks, or make the executor satisfy them? | B-001, B-002 |
+| E2 | Is `check_contract.py` going RED on a second consecutive run a genuine invariant or a checker-ergonomics defect? | B-005 |
+| E3 | What shape should the desk panel resolve to? | B-017 |
+| E4 | What should the run-room register enumerate, given it currently reads only its own manifest? | B-021 |
+| E5 | Which stage vocabulary is canonical — the tester's (`HOLDING_AT_T1`/`REFUSED`) or the UI's? The classifier now accepts both, which is a bridge, not an answer. | B-056 |
+
+---
+
+## Also raised — not a UI defect, but load-bearing
+
+### X1 · the reliability gate guards one metric of ten — [B-055]
+Three of eight strategies carry `net: "UNRELIABLE — 54 of 9234 bars implausible
+… (R-A1)"`, while `cagr`, `pf`, `maxdd`, `retdd` and `stab` — **computed from the
+same series** — render clean. The table shows **PF 99.00** and **Ret/DD
+29,278.87** with no flag. **Work (emitter side):** propagate the A1 gate to every
+metric derived from a series it has failed. The UI renders the ledger faithfully
+([B-054] verified, 0 mismatches), so this cannot be fixed in the page.
+
+### X2 · no verification gate renders a narrow viewport — [B-048]
+`verify/playwright.config.js` pins one project at 1920×1080. A **+67px
+horizontal overflow at 390px**, present on every page, survived every gate. Now
+fixed in CSS, and measured after: 390 = 390, no overflow. **Work:** add a narrow
+viewport to the gate matrix, or this class recurs.
+
+---
+
+# ADDENDUM 1 — 2026-09-18, same day: coverage audit and a correction
+
+Raised by Hussain's question: *"will this build order resolve all the issues we
+have highlighted so far?"* The honest answer was **no**, and auditing it produced
+a correction that makes the remaining work **smaller**, not larger.
+
+## Coverage audit — mechanical, against all 66 register entries
+
+```
+register entries                    66
+fixed and verified this session     34
+named in the build order (v1)       39
+in NEITHER                           6  -> B-014, B-033, B-038, B-060, B-062, B-065
+```
+
+Of the six: **B-033** is a parent with no separate fix, **B-062** is a verified
+non-defect, **B-065** is superseded by B-066 and documented. **Three are real
+holes** and are ordered below, together with five entries that were closed only
+in part.
+
+## THE CORRECTION — four of these are already emitted, and one v1 item is misfiled
+
+I classified several of these as builds without checking the live ledger. That
+was wrong, and it was the same mistake I have now made twice in this session:
+reading the code and not the data. Measured just now from `state/L.json`:
+
+```
+L.loops.line  "2/3 loops with fresh progress (<3h) · 12 final passes / 2842 judged
+               failures · 8 admitted to paper · 0 promoted to live · 7d window:
+               0 passes / 477 judged"
+
+L.loops.recs  [["Creation funnel: STARVING",
+                "0 passes in 7d / 477 judged (last pass 2026-09-09, 9d ago);
+                 toll gate killed 62% of the last 3000 cells;
+                 FAILING DOORS: cost_speed_limit 477, sample_sufficiency 476,
+                 drawdown_envelope 406"]]
+
+L.edge.missed [["ruled opportunity list",
+                "22 entries replayed through stage probers (fix class I) —
+                 per-stage receipts in the harness ledger"]]
+
+L.gaps        ["4 cost schedules interim/UNMEASURED — stated gaps carried on every resolve",
+               "3 T2 budget(s) NOT VIABLE — e.g. cost floor GBP5,445 exceeds the ceiling GBP1,000",
+               "no per-component grade store; no learner-observation store; no
+                verdict-maturation store (honest absences)"]
+
+L.changes     [{"t":"Addendum 307: ITEM 8 LEGS 2 AND 3 DONE …","tags":["ledger"],"when":"2026-09-18"}, …]
+```
+
+**Consequences:**
+
+- **A1 is misfiled as "the emit is missing".** `L.edge.missed` already carries
+  the ruled opportunity list. A1 becomes a **bind**, not an emit. *(v1's A1 text
+  is superseded by A6 below.)*
+- **Two of the four capabilities Hussain asked for are already emitted** — the
+  tries denominator and the failing-gate aggregate, the latter naming the doors
+  and their counts. Neither needs a build; both need a surface.
+
+---
+
+## Tier A additions — bind what is already emitted (6)
+
+**A6 · `L.edge.missed` → the "Edges we missed" section** — closes B-040
+Supersedes v1's A1. The section still renders three literals. Bind it. Note
+`L.edge.pred` and `L.edge.gaps` carry honest absences that belong beside it.
+
+**A7 · `L.gaps` → the five priced gaps** — closes B-038
+The money page's five gap rows are literals and three of their actions are
+toasts that assert facts about the world (*"Vendor quotes requested"*, *"Test
+fire scheduled"*, *"The continuity form … drafted"*) that nothing can check.
+`L.gaps` carries three real, cited gap statements. Bind it; drop the asserting
+toasts to honest statements.
+
+**A8 · `L.changes` → a changes surface** — closes B-012 (second row)
+`L.changes` is live and carries dated addenda (306, 307 — today). The "What
+changed" row still toasts *"Not built: there is no changes page yet."* Build the
+surface; the data is waiting.
+
+**A9 · `L.loops.line` → the tries denominator on the strategies page** — closes B-060 (1)
+The databank shows 8 strategies and never says they sit against **2,842 judged
+failures / 12 final passes**. One line, already emitted.
+
+**A10 · `L.loops.recs` → the failing-gate aggregate** — closes B-060 (3)
+The exact question asked — *"what gates are we failing"* — is emitted with
+counts: **cost_speed_limit 477, sample_sufficiency 476, drawdown_envelope 406**,
+plus *"toll gate killed 62% of the last 3000 cells"* and *"Creation funnel:
+STARVING"*. It appears on no strategy surface.
+
+**A11 · Split `asOf` in the emitter** — closes B-009 at source
+`asOf` packs two dates (`"Fri 18 Sep, 14:30 · tester cycle 2026-09-03"`). The UI
+now reads `L.meta.emitted_at` instead, so the symptom is gone — but one key
+carrying two dates is the defect, and the next consumer will make the same
+mistake.
+
+---
+
+## Tier C additions — mechanisms still missing (4)
+
+**C8 · The shadow gate-calibration surface** — closes B-060 (4)
+The largest of the four. A front-end sandbox for calibrating gates: where each
+threshold came from, what it refuses, and what moving it would have done.
+Existing machinery: `research/monte_carlo.py`, `hansen_spa.py`'s `spa_decompose`
+("which model won, and how far short the bar was"), the shadow bench.
+**Needs Hussain's specification before any build.**
+
+**C9 · Learning-from-failures surface** — closes B-060 (2)
+Distinct from A10: A10 says *which door*, this says *what was learned*. Blocked
+behind C3 (the learner store) — the measurement must exist first.
+
+**C10 · Crew shadow surfaces** — closes B-014
+26 of 43 crew controls are `moment()` toasts — *"Check ran in the sandbox"*,
+*"Read-only — look at everything, change nothing"*, per-crew shadow blurbs.
+Overlaps C2 (the check runner); the read-only inspectors are their own build.
+
+**C11 · Ledger-backed inbox state** — closes B-022 fully
+Read / saved / archived now persist per device via `LS72` and the page says so.
+A real store means it survives a device change and can be read back.
+
+---
+
+## Open questions carried, not answered (2)
+
+**Q1 · Why is `L.tasks` empty?** — B-026
+I guarded the crash and said at the time the empty list was the real finding. It
+is still unanswered. `adPending()` now admits only items with a real diff, so
+the queue is honestly empty — but nothing explains why no task is ever emitted.
+
+**Q2 · Per-part measurement coverage** — B-031
+`PARTREP` is demoted below the honest default, so an unmatched part now reads
+"not measured". **How many of the 358 do?** Not measured. Worth knowing before
+deciding whether the fallback should exist at all.
+
+---
+
+## SCOPE LIMIT — stated so it is not mistaken for coverage
+
+This register covers **the pages walked in this session**: home, feed, ops,
+parts, rules, const, strat, gaps, crew, data.
+
+**Ten pages were never audited:** trade, look, sharia, settings, chart, edge,
+analytics, calendar, shadow, work. Ledger addendum 284 separately records that
+its own audit left **42 of trade's 102 controls unclicked** (plus parts 9,
+const 2), and *"unclicked is not the same as working"*.
+
+**So: completing every item in this build order closes every issue we have
+found. It does not close every issue that exists.** The honest next step, if the
+goal is completeness, is to walk the ten unaudited pages the same way.
+
+Nothing here covers defects in the OneClick backend that the UI does not
+surface; that is a different register.
+
+---
+
+# DEFERRED BY RULING — Hussain, 2026-09-18
+
+Two whole-estate jobs were raised and **deliberately parked**. Recorded here so
+they are not mistaken for oversights, and not restarted without a decision.
+
+**D-1 · The ten unaudited pages.** trade, look, sharia, settings, chart,
+analytics, calendar, edge, shadow, work. Never opened in this session's walk;
+their controls, numbers and sources are unchecked. Ledger addendum 284 notes its
+own audit left **42 of trade's 102 controls unclicked**, and that *"unclicked is
+not the same as working."*
+
+**D-2 · The OneClick backend itself.** This register only asks *"does the screen
+match the ledger?"* It never asks *"is the ledger right?"* A wrong figure the UI
+renders faithfully is invisible to every check here. One such case surfaced by
+accident and is filed as X1 — a profit factor of 99.00 and a Ret/DD of 29,278.87
+published from a series the emitter had already flagged UNRELIABLE.
+
+**Ruling:** *"for now make a note of it and let's just focus on the problems I
+have highlighted."* Work continues on the 66 in `UI_BROKEN_LIST.md` only. These
+two resume on Hussain's word.
