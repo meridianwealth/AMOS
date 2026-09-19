@@ -36573,3 +36573,61 @@ LOOSE ENDS, WITH OWNERS
   3 Next: D1's depth strings against the 13 keyed sections (content).
 
 STATUS: B6 DONE. Both repos committed (hashes in the dated note below).
+
+*Dated note, 2026-09-19, same session (append; addendum 326):* committed as OneClick `3fd1c64` and charter `13beb42`. Next: D1.
+
+
+## Addendum 327 — CHARTER UI TRACK, FOURTH SESSION (continued): D1 — THE CONSTITUTION'S EXPLANATIONS ARE DEPTH-GRADED AGAINST THE SECTIONS THEY REST ON; B-066's 72% fixed text measured at 0% (2026-09-19)
+
+Follows addendum 326. Charter only (no OneClick code): `ui/apex_v107.html`
+(CL9's why / alt / enf as four-depth arrays; `gr()` / `grAll()`; the card and
+the reader read through them), `scripts/sweep.js` (+3), `mc_render.js`
+(PR15 + --plant-depth), register and build order addendum 8.
+
+THE GAP (B-066, measured 2026-09-18): `L` was graded to four depths in every
+clause while why, alt and enf were single strings — 473 of 654 characters
+(72%) of an open clause identical at Plain and at Everything; a Plain reader
+was shown a raw sweep assertion. D1 was sequenced after B1 so the strings
+are written against SECTIONS, not against the page's own ids.
+
+THE STRINGS (R1). Each clause's key_basis section or record was read in the
+vault or the charter (S3, S12, S18, S29, S31, S35, S43, S46, S51; CA-001,
+CA-002, CR-006, law 7, the screen-on-touch obligation) and every
+Everything-depth string names its source in its own words; the Technical
+depth keeps the pre-existing string verbatim (51 kept); Plain and Practical
+are written new (102) and every Everything new (51): 153 strings. C-4.1
+stays INFERRED; C-5.2 stays retired; X-1's "—" alternative became a
+four-depth statement that a repeal is not a choice between rivals. Where
+an Everything string states a mechanism's LIMIT (page-level check vs
+server-side refusal; a lexical scan; a stage-4 obligation), it says so.
+
+BUILT. `gr()` selects the depth for the three fields (a string renders as
+itself); `grAll()` feeds the search and the index; six render sites read
+through it. Sweep +3 (318/0 → 321/0): four non-empty depths per field with
+Plain distinct from Technical and Everything; the card shows Plain at
+Plain and Everything at Everything; **B-066 re-measured on C-1.1: 0%
+identical (was 72%)**. mc_render PR15 (Plain vs Everything on the served
+page) + --plant-depth (the explanations ignore the dial) → RED (2).
+
+DEFECTS FOUND BY THE HARNESSES, KEPT AS DATED NOTES
+  1 the clause array closes on the last clause's own line; X-1 carries alt
+    and enf on one line — the injector's own asserts caught both before a
+    byte was written (the render plants match on the literal's line
+    shapes, so re-serialising was never an option).
+  2 three raw field reads survived in the clause READER view (the card was
+    patched, the reader was not) — the injector printed the count; fixed,
+    the render harness re-run GREEN.
+
+GATES: sweep 321/0 · audit GREEN · mc_adapter GREEN · mc_render GREEN
+PR1–PR15 (--plant-depth RED 2) · check_contract GREEN. OneClick untouched
+(4,682 / 7 stands).
+
+LOOSE ENDS, WITH OWNERS
+  1 The strings are content: Hussain reads them as the owner of the voice;
+    any line he would put differently is a one-line edit against its
+    stated source.
+  2 D2 (per-item lessons), the Tier C remainder, B5 and C8b (ownership) —
+    next sessions.
+
+STATUS: D1 DONE. The build order's sequenced list for this track is now:
+C8b and B5 (waiting on the backend session's tree), then D2 and Tier C.
