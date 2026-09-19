@@ -259,6 +259,33 @@ class ShadowLedger:
         self.path = os.path.join(root, SHADOW_BASENAME)
         self.entries: Dict[str, ShadowEntry] = {}
 
+    def load(self) -> "ShadowLedger":
+        """Dated addition, 2026-09-19 (build order line 15, item 4): read
+        the ledger's own rows back. Before this the nightly constructed
+        an EMPTY ledger and reported "no entry at its bar yet" every
+        night regardless of what was on disk — a report of nothing
+        measured, not of nothing earned. Replays the per-entry state
+        from the rows in order (consecutive / total / required / a
+        demotion is a row with required = REEARN_CONSECUTIVE and
+        consecutive 0). Behaviour of score/demote unchanged."""
+        self.entries = {}
+        if not os.path.exists(self.path):
+            return self
+        with open(self.path, encoding="utf-8") as fh:
+            for line in fh:
+                line = line.strip()
+                if not line:
+                    continue
+                r = json.loads(line)
+                e = self.entries.setdefault(r["entry_key"], ShadowEntry(r["entry_key"]))
+                e.total_scored += 1
+                if r.get("counterfactual_correct"):
+                    e.total_correct += 1
+                e.consecutive_correct = int(r.get("consecutive", 0))
+                e.required = int(r.get("required", EARN_CONSECUTIVE))
+                e.live_authority = False      # v0: never live, whatever a row says
+        return self
+
     def would_apply(self, fix_class: str, deterministic: bool,
                     severity: float) -> bool:
         """The ELIGIBILITY test (application gate, never learning gate).

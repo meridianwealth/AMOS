@@ -358,7 +358,10 @@ def run_full_assurance(run_on: str, root: str = ".",
 
     def _shadow():
         from .remediation_controller import ShadowLedger
-        return [ShadowLedger(root=health_root).report(run_on)]
+        # line 15 (item 4, 2026-09-19): read the ledger back before
+        # reporting — an empty in-memory ledger reported nothing every
+        # night since 2026-09-08, whatever was on disk.
+        return [ShadowLedger(root=health_root).load().report(run_on)]
 
     def _signals():
         from .capability import LIFECYCLE_STATUSES  # noqa: F401 (import guard)
@@ -716,6 +719,29 @@ def run_full_assurance(run_on: str, root: str = ".",
     guarded("work-order machine (live inlet, H27/H30)",
             _work_order_machine)
 
+    def _closure_chain():
+        # Build order line 15 (item 4, 2026-09-19): the H38a chain over
+        # every OPEN order, run AFTER the inlet so tonight's new orders
+        # are DETECTED tonight. Measured states are taken here (three
+        # GREEN run days after the apply; the H33 chart); judged states
+        # come from closure_acts.jsonl and are VERIFIED (route, commit,
+        # the five verification lines, the pinning test); a close goes
+        # through the H59 certificate route with tonight's fresh run as
+        # the seedless re-probe and writes the work-order stream, the
+        # runbook vindication ledger and the H38b shadow ledger.
+        from .closure_chain import (advance_all, git_commit_exists,
+                                    test_node_exists)
+        history = (_ledger_rows if _ledger_rows is not None
+                   else HarnessLedger(root=health_root).receipts())
+        rows = [r for r in history if r.run_on != run_on] + list(night)
+        rs, summ = advance_all(run_on, health_root=health_root, ledger_rows=rows,
+                               git_exists=git_commit_exists(root),
+                               test_exists=test_node_exists(root))
+        v9_lines["closure_chain"] = summ["line"]
+        return rs
+    guarded("closure chain (H38a/H39/H59 over the live orders, item 4)",
+            _closure_chain)
+
     # ATTESTED (H34): every check leaves a receipt in the ONE harness
     # ledger — report files are projections, the ledger is the record.
     # Only THIS run's own receipts are appended: the night's mechanical
@@ -785,6 +811,8 @@ def run_full_assurance(run_on: str, root: str = ".",
         lines.append(f"COST SENSITIVITY (item 10): {v9_lines['cost_sensitivity']}")
     if "size_by_evidence" in v9_lines:
         lines.append(f"SIZE BY EVIDENCE (item 11): {v9_lines['size_by_evidence']}")
+    if "closure_chain" in v9_lines:
+        lines.append(f"CLOSURE CHAIN (item 4): {v9_lines['closure_chain']}")
     if "loop_stages" in v9_lines:
         lines.append(f"LOOP LEARNING STAGES (item 14 S3-S5): {v9_lines['loop_stages']}")
     if "layer_map_status" in v9_lines:

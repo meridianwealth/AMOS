@@ -132,7 +132,10 @@ def test_simplicity_gate_registers_trials_before_answering(tmp_path):
     assert v.passive + v.diversification + v.selection == \
         pytest.approx(float(np.mean(M)))
     if not v.admitted:
-        assert v.retired_reason == "no incremental edge over 1/N"
+        # 2026-09-19 (line 15): the retirement now cites R-CL-28 — the
+        # pin follows the fix by function identity; the phrase is kept.
+        assert v.retired_reason.startswith("no incremental edge over 1/N")
+        assert "R-CL-28" in v.retired_reason
 
 
 def test_simplicity_gate_refuses_survivorship(tmp_path):

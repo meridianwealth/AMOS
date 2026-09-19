@@ -1,7 +1,7 @@
 {
   "strategy_id": "CSMOM-EBKT001-2026-09-04",
   "admitted": false,
-  "retired_reason": "no incremental edge over 1/N",
+  "retired_reason": "no incremental edge over 1/N (R-CL-28)",
   "members_frozen": 88,
   "dropped_data_absent": [
     "AUDUSD.FOREX",
@@ -51,5 +51,14 @@
     "selection": -0.000662687411122469
   },
   "basis": "R-CL-28 on 88 members (failed singles included); admitted iff beats BH_B AND S_B at alpha=0.05; R-CL-29 decomposition recorded \u2014 the router credits SELECTION only",
-  "streams_basis": "cs_momentum as ratified: 12-bar formation skip 1, top 29/88 equal weight, 21-bar rebalance; costs charged on |dw| per member per rebalance, same panel and costs for M, S(B), BH(B)"
+  "streams_basis": "cs_momentum as ratified: 12-bar formation skip 1, top 29/88 equal weight, 21-bar rebalance; costs charged on |dw| per member per rebalance, same panel and costs for M, S(B), BH(B)",
+  "re_emits": [
+    {
+      "on": "2026-09-19",
+      "field": "retired_reason",
+      "before": "no incremental edge over 1/N",
+      "after": "no incremental edge over 1/N (R-CL-28)",
+      "why": "CORRECT Q31.C1: the retirement must cite the gate's ruling; the verdict is unchanged, nothing recomputed, kc4_pool untouched (build order line 15, item 4)"
+    }
+  ]
 }

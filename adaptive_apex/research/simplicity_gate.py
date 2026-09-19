@@ -120,7 +120,12 @@ def run_simplicity_gate(*, strategy_id: str, bucket_id: str,
     vs_bh = ledoit_wolf_test(m, bh_b, alpha=alpha, seed=seed)
     vs_s = ledoit_wolf_test(m, s_b, alpha=alpha, seed=seed + 1)
     admitted = vs_bh.better and vs_s.better
-    retired_reason = "" if admitted else "no incremental edge over 1/N"
+    # 2026-09-19 (build order line 15, work order WO-2026-09-05-0004 /
+    # finding F-MECH-CORRECT-Q31.C1): the retirement CITES the gate's
+    # ruling — the CORRECT monitor c31 reads a retirement that does not
+    # name R-CL-28 as a defect, and every spawn record since 2026-09-05
+    # carried the bare phrase.
+    retired_reason = "" if admitted else "no incremental edge over 1/N (R-CL-28)"
 
     for cmp_id, r in (("vs-BH_B", vs_bh), ("vs-S_B", vs_s)):
         resolve(registry_path, f"{strategy_id}-{cmp_id}", date=on,

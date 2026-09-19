@@ -35751,3 +35751,229 @@ it):*
    the Write tool and run them; and pypdf IS installed on the 3.14
    interpreter (text extraction from a fetched PDF works once written
    to a UTF-8 file — the console codepage, not pypdf, is what fails).
+
+
+## Addendum 323 — BUILD ORDER LINE 15 DONE: THE FAULT-TO-FIX LOOP CLOSED IN THE NIGHTLY (item 4) — the H38a chain runs over every OPEN order, measured states are taken and judged states are verified from an append-only acts file, every close writes the work-order stream, the runbook vindication and the H38b shadow ledger; the MC gate refuted the first resolution rule (any three green nights let a flaky probe through MORE the longer it watched) and the shipped rule reopens an order the night its symptom returns; the shadow ledger now reads its own rows back; the three CORRECT orders are chained to their honest waiting points, none closed tonight and each says why (2026-09-19)
+
+Hussain's instruction: addendum 322's verbatim (this session). The
+line's own text is addendum 288's item 4: "wire remediation_
+controller's closure chain (H38a) into the nightly; close the three
+CORRECT-lens orders cut by addendum 287 under the full REQUIRED_
+VERIFICATION set; every closure writes runbook vindication and the
+shadow ledger (H38b). 1-2 weeks. GETS US: the first rungs of the
+checker's own authority ladder". Built under the 2026-09-19
+never-blocked ruling: the mechanism is wired and proved on a planted
+world that closes an order end to end; the three live orders are
+chained and advanced as far as the evidence and the routes allow.
+
+METHOD, AS RUN. Inventory --check remediation / closure / work_order /
+runbook / shadow_ledger / vindication (the controller, the v9 route,
+the queue, the runbook ledger and the shadow ledger all found and READ
+in full; nothing rebuilt). Graded research — A: H38a/H38b/H39 (v10
+master, ratified 2026-09-08), H59 (certificates, do-nothing), H28/H30
+(work orders), H15 (vindication measured), H33 (recurrence chart);
+addendum 247 (the live inlet), 287 (the mechanical findings). D: the
+live stores folded — 403 work-order rows (382 CAPABILITY, 3 CORRECT,
+18 others), every one OPEN or BLOCKED, closed_by null on all; NO
+closure_chain.jsonl, NO shadow_ledger.jsonl, NO runbook_vindication.
+json on disk; the nightly's "shadow ledger" section constructing an
+EMPTY ledger and reporting "no entry at its bar" every night since
+2026-09-08. The three CORRECT orders and their probes: Q2.C1 (c2,
+component 2: 358 instruments admitted "pending review — NO FUNCTION
+SCREEN HAS RUN", the operator ruling of addendum 215; AMBER standing
+by ruling), Q31.C1 (c31, component 31: the cs_momentum spawn record's
+retired_reason "no incremental edge over 1/N" does not cite R-CL-28;
+the writer is simplicity_gate.py:123), Q34.C1 (c34, component 34: 6 of
+68 parity rows DEFECT_DATA_REVISION, all S-BG-7685, recorded signal 1
+on 2026-09-11 recomputed 0 on every run since 2026-09-12 at an
+UNCHANGED spec hash — the input series changed after the 11th, the
+recipe did not; t0_parity.run_parity compares against the LAST row per
+date, so a re-base is an append). Break-test BEFORE wiring: the chain
+module against planted stores (fifteen pins). Monte Carlo: the flake
+distribution, four pre-registered arms — RED on the first run, the
+RULE changed, GREEN on the second.
+
+THE GAP, NAMED (R3). Every piece of closure machinery existed and had
+run only in planted worlds; the live stream had no chain, so no order
+could close, so no runbook could be vindicated, so no entry could earn
+the D/R-only authority H38b exists to measure. What the mechanism does
+that the check does not require (health/closure_chain.py; scripts/
+closure_act.py):
+  * MEASURED STATES ARE AUTOMATIC, JUDGED STATES ARE ACTS. DETECTED and
+    DIAGNOSED come from the finding the checker wrote; ORIGINAL_FAILURE_
+    RESOLVED is three GREEN run days after the apply with NO non-green
+    run day (below); RECURRENCE_RISK_ASSESSED is the H33 chart position
+    (findings of the lens in the 28-day window against the limit of 3).
+    Root cause, remediation, test, apply, regression, learning,
+    prevention and the close are ACTS — append-only closure_acts.jsonl,
+    identified by content hash so a re-filed act is the same act — and
+    the chain VERIFIES each: the route matches the fix class (H38a), a
+    claude_code_C / governance_G apply names a commit that `git
+    cat-file` finds, REGRESSION_PASSED carries all five REQUIRED_
+    VERIFICATION lines with evidence, PREVENTION_ESTABLISHED names a
+    pinning test that exists. A failing act is REFUSED on the record
+    with its reason; an act ahead of the chain is PENDING and re-tried
+    nightly; nothing is ever edited.
+  * A SYMPTOM THAT RETURNS AFTER THE APPLY REOPENS THE ORDER (H39's
+    plausible-but-wrong class, caught before the close), with a runbook-
+    20 receipt; a new apply act is then needed.
+  * THE RE-PROBE IS TONIGHT'S FRESH RUN: mechanical findings carry seed
+    None; every question id must read GREEN tonight, a MISSING receipt
+    is not green, and the closure record says "seedless probe" in
+    words. The close goes through remediation_v9.close_with_certificate
+    (H59: certificate required; the argument line at M2+).
+  * EVERY CLOSE WRITES THREE LEDGERS — a CLOSED work-order row (closed_
+    by = the git or page evidence), VindicationLedger.record(runbook
+    entry cited by the finding, resolved), ShadowLedger.score(...) for
+    I/D/R (C/G noted as the Claude Code / governance lane) — and a FALSE
+    closure caught writes the same three with the opposite verdict.
+  * RECLASSIFICATION is an act allowed only before the root cause is
+    established (the mechanical inlet's R/C/D is runbook 11's default,
+    not a diagnosis); DO-NOTHING is one of H59's five reasons, recorded
+    on the chain, the order stays OPEN and the line counts it.
+  * THE SHADOW LEDGER READS ITS OWN ROWS BACK (ShadowLedger.load, an
+    additive method, dated): the nightly's report is now of what is on
+    disk.
+  * The nightly section runs AFTER the work-order inlet so tonight's new
+    orders are DETECTED tonight; the report line "CLOSURE CHAIN (item
+    4):" carries states, closes, false closures, acts applied / refused
+    / pending, and what each order awaits by route.
+
+BREAK-TEST AND MC FINDINGS (dated 2026-09-19):
+  1. THE FIRST RESOLUTION RULE WAS WRONG. Written as "ORIGINAL_FAILURE_
+     RESOLVED when the question reads GREEN on three distinct run days
+     after the apply". The MC (scripts/mc_closure_chain.py, seed
+     20260916, 20,000 worlds a cell, 14-night horizon) measured it
+     against a probe that flakes green with probability p while the
+     fault is alive: at p = 0.05 / 0.1 / 0.2 / 0.3 / 0.5 the rule read
+     the fault RESOLVED inside the horizon in 3.0% / 16.0% / 55.6% /
+     83.9% / 99.4% of worlds — ABOVE a single green night's p from p =
+     0.1 up, because a longer watch is more chances. RED on arm A (and
+     B, whose expectation is a function of A). The RULE was changed, the
+     criteria were not: three green run days with NO non-green run day
+     after the apply, and a non-green run day REOPENS the order. Run 2:
+     0.01% / 0.09% / 0.72% / 2.7% / 12.8% (p^3 as derived), the fourth-
+     night close at p^4 within 3 sd, a true fix resolves on exactly
+     night 3, silent nights never resolve. GREEN on all four arms.
+  2. Two of the module's own tests read a per-order count from the
+     grouped summary line; the count lives on the per-order receipt.
+     The tests were corrected, the line's grouping kept (a line that
+     printed every order's count would not fit on the page).
+  3. Under the corrected rule the close-time H39 catch and the symptom-
+     returned rule read the same night for a seedless probe, so a RED
+     at close is caught the night before the close; what H39 still
+     catches AT the close is a SILENT night (no receipt) — pinned as
+     such, with the three ledgers written on the false closure.
+
+THE PLANTED SAMPLE PASSES (tests/test_closure_chain.py, 15): an order
+detected and diagnosed from its finding; malformed acts refused and
+ahead acts pending; the apply verified by route and commit; resolution
+on three green days with silence never green; a symptom returning
+after the apply reopening; a full close writing the CLOSED row, the
+vindication rate (1.0 on runbook 11) and the shadow entry (would_apply
+False at severity 5.0 — stated); a close on a silent night caught by
+H39 with vindication 0.0 and the shadow reset; a close without a
+certificate refused with the chain untouched; reclassify-then-root-
+cause and do-nothing; the shadow ledger replaying its rows; a PLANTED
+NIGHTLY (run_full_assurance on a temp health root) printing "CLOSURE
+CHAIN (item 4): 1 of 1 OPEN order(s) chained ... ROOT_CAUSE_
+ESTABLISHED=1"; the act script recording a valid act and refusing a
+bad commit; the re-emit citing the ruling without recomputing; the re-
+base appending a PARITY_OK row that wins and refusing a rewrite.
+
+THE THREE CORRECT ORDERS, EACH AT ITS HONEST WAITING POINT (acts filed
+by this session with scripts/closure_act.py; the chain advanced by the
+same function the nightly calls, against the live harness ledger):
+  * WO-2026-09-05-0004 (Q31.C1, retirement does not cite the ruling):
+    ROOT CAUSE — simplicity_gate.py wrote the bare phrase; REMEDIATION
+    — the gate cites R-CL-28 (C, this commit) and the existing record is
+    RE-EMITTED with the citation and a `re_emits` stamp by scripts/
+    reemit_cs_momentum_record.py (no recompute: re-running the spawn
+    would resolve every member cell in kc4_pool a second time — the
+    re-emit script opens only the record file and never imports the
+    gate); TESTED — the pin in
+    test_overlay_adoption_2026_09_03.py updated by function identity
+    and the re-emit's own test; APPLIED via claude_code_C on this
+    commit. Now awaiting ORIGINAL_FAILURE_RESOLVED: three GREEN nights
+    of c31 from 2026-09-20 — the chain closes it on the night the
+    evidence completes, with the certificate act already on file.
+  * WO-2026-09-13-0005 (Q34.C1, parity rows not PARITY_OK): RECLASSIFIED
+    C -> D (the recipe is frozen by hash; what changed is DATA); ROOT
+    CAUSE — the cached series for S-BG-7685's instrument was revised
+    after 2026-09-11 (recorded 1, recomputed 0, spec hash unchanged; no
+    bar-level snapshot exists to name the bar); REMEDIATION DETERMINED
+    — accept the revision as the new basis with scripts/t0_rebase.py
+    (appends a PARITY_OK row for 2026-09-11 carrying the recorded value,
+    the reason and who decided; run_parity reads the last row per
+    date). Awaiting the D route: Hussain's act. STATED LIMIT: c34
+    grades every row in the ledger's history, so the six DEFECT rows
+    keep it RED after a re-base and this order cannot reach RESOLVED
+    under the check as written — a §46.3 repair question (grade the
+    latest row per strategy, the same shape as the creation funnel's
+    "lifetime counts cannot show it; the window can"), raised here,
+    NOT taken (R3).
+  * WO-2026-09-09-0003 (Q2.C1, review debt): RECLASSIFIED R -> I (the
+    358 admissions were an operator ruling, addendum 215; the remedy is
+    function research per instrument — an input, never a re-run); ROOT
+    CAUSE — the ruling itself, by design; REMEDIATION DETERMINED — the
+    function screen per instrument via owner_page_I. Awaiting Hussain;
+    the AMBER stands by ruling until then, as the monitor says.
+
+RULINGS SELF-RESOLVED, on the record: RESOLVED_GREEN_DAYS = the
+persistence figure (3, reused); the 28-day chart window (H33's own
+words); the seedless re-probe as tonight's fresh run (H9's intent for a
+record check); the fix-class reclassifications above (each with its
+evidence on the chain). A PRIORI, UNRULED: P_MAX_FALSE 0.05 and the
+14-night horizon in the MC; the shadow severity scale (orders carry
+5.0, the cap is 1.0 — no normalisation ruled, would_apply reads False
+everywhere until it is). NOT self-resolved: the §46.3 question on c34;
+the two owner acts (D on Q34, I on Q2); the H38b graduation ruling
+stays a future ruling.
+
+SUITE (3.14 interpreter). Before (line 13's commit, with the charter
+session's uncommitted work on the tree): 4,601 passed, 7 skipped, 3
+failed (theirs), collected 4,644. After: 4,652 passed, 7 skipped, 4 failed, collected 4,663 — this line's 15
+tests pass; the failures are the charter session's three (unchanged,
+theirs) plus test_l_metamorphic's one known flake (the creation daemon
+registering, addendum 321's handover); the other 4 new collected are
+that session's tests. This line's own delta: +15 collected, +15
+passed, 0 regressed (the one pin edited, by function identity, is
+green).
+
+FILES. NEW adaptive_apex/health/closure_chain.py; NEW scripts/closure_
+act.py; NEW scripts/reemit_cs_momentum_record.py; NEW scripts/t0_
+rebase.py; NEW scripts/mc_closure_chain.py; NEW tests/test_closure_
+chain.py (15). CHANGED adaptive_apex/health/remediation_controller.py
+(ShadowLedger.load, additive); CHANGED adaptive_apex/health/full_
+assurance.py (shadow read-back; section "closure chain"; line "CLOSURE
+CHAIN (item 4):"); CHANGED adaptive_apex/research/simplicity_gate.py
+(the retirement cites R-CL-28); CHANGED tests/test_overlay_adoption_
+2026_09_03.py (the pin follows, by function identity). Artifacts:
+artifacts/mc_closure_chain.json. Live stores written by the acts and
+the chain's normal run: data/trials/cs_momentum_first_spawn.json (re-
+emitted), data/health/closure_acts.jsonl, data/health/closure_chain.
+jsonl (first rows).
+
+LOOSE ENDS WITH OWNERS:
+  1. Hussain: the D act on Q34 (scripts/t0_rebase.py --strategy S-BG-
+     7685 --date 2026-09-11 --recomputed 0 --reason ... --by Hussain,
+     then scripts/closure_act.py ... advance --to REMEDIATION_TESTED /
+     REMEDIATION_APPLIED --applied-via owner_page_D --page-act ...); the
+     I act on Q2 (function research on the 358); the §46.3 question on
+     c34's lifetime grading; the shadow severity normalisation.
+  2. Nightly: Q31 closes itself on the third GREEN night of c31 (from
+     2026-09-20) via the certificate act on file; the line will show
+     "CLOSED tonight: WO-2026-09-05-0004" — the first live closure, the
+     first vindication row (runbook 11), the first shadow row is NOT
+     written for it (fix class C is the Claude Code lane; the first
+     I/D/R shadow row lands on Q34's close).
+  3. The 382 CAPABILITY orders are chained tonight at DIAGNOSED and
+     await ROOT_CAUSE acts — the chain makes the backlog visible by
+     route ("awaiting ROOT_CAUSE_ESTABLISHED via claude_code_C x382");
+     working it is many sessions' acts, not this line's.
+  4. Prevention for Q34's class (a bar-level snapshot so a revision can
+     be named) is a C build with its own line; noted, not started.
+
+STATUS: line 15 DONE. THE BUILD ORDER OF ADDENDUM 288 (lines 1-15) IS
+COMPLETE. Next: Hussain's word on what follows (the open rulings above
+and in 321/322; the Stage-1 exit per §41 remains the milestone).
