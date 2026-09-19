@@ -586,3 +586,11 @@ if the replay is ever read as more than a read-only sensitivity.
 |---|---|
 | B-080 the four non-owner feed lenses | **DONE** — each reads its emitted keys, states absence; sweep +6 |
 | C3 learners, C9 (behind C3), C10, C11 | remaining Tier C |
+
+
+# ADDENDUM 18 — 2026-09-19, fourth session (continued): C11 DONE
+
+| Item | Now |
+|---|---|
+| C11 ledger-backed inbox state | **DONE** — `L.inboxState` (**CR-040 PROPOSED**); marks are signed preference records; MC gate `scripts/mc_inbox_state.py` |
+| C3 learners, C9 (behind C3), C10 | remaining Tier C |

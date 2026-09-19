@@ -59,6 +59,7 @@ const PLANT_LESSONS = process.argv.includes("--plant-lessons");
 const PLANT_PROBES = process.argv.includes("--plant-probes");
 const PLANT_POSTS = process.argv.includes("--plant-posts");
 const PLANT_CHECK = process.argv.includes("--plant-check");
+const PLANT_INBOX = process.argv.includes("--plant-inbox");
 
 const PAGES = ["home", "feed", "ops", "parts", "rules", "const", "strat",
                "gaps", "crew", "data", "work"];
@@ -182,6 +183,14 @@ if (PLANT_PROBES) {
   if (planted === uiBackup) { console.error("FAIL: probes plant did not apply"); process.exit(1); }
   fs.writeFileSync(UI, planted);
   console.log("(planted defect active: every probe ticks regardless of state - C5)");
+}
+if (PLANT_INBOX) {
+  uiBackup = fs.readFileSync(UI, "utf-8");
+  // C11 replant: the page ignores L.inboxState and reads its device memory only - the B-022 shape put back.
+  const planted = uiBackup.replace("function inboxState(x){const led=inboxLedgerState(x);if(led)return led;", "function inboxState(x){");
+  if (planted === uiBackup) { console.error("FAIL: inbox plant did not apply"); process.exit(1); }
+  fs.writeFileSync(UI, planted);
+  console.log("(planted defect active: the inbox ignores L.inboxState - C11)");
 }
 if (PLANT_CHECK) {
   uiBackup = fs.readFileSync(UI, "utf-8");
@@ -868,6 +877,34 @@ async function pr19(page){
   await settle(page);
 }
 
+// PR20 INBOX STATE (C11, CR-040). A served L.inboxState drives an item's state on the page; marking an item
+// files ONE signed preference record (kind inbox_state) to the bridge; with the key deleted the device memory
+// stands in. Plant: --plant-inbox.
+async function pr20(page){
+  const L = JSON.parse(JSON.stringify(baseL));
+  const it = (L.inbox || [])[0];
+  if (!it) { fail("PR20", "no inbox item served"); return; }
+  const key = String(it.t).slice(0, 120);
+  L.inboxState = { store: "present", count: 1, keys: 1, states: {}, refused: [], note: "n" };
+  L.inboxState.states[key] = { st: "archived", id: "inp-pr20", at: "2026-09-19T10:00:00Z", sim: false };
+  serve(L);
+  await page.reload({ waitUntil: "load" });
+  await page.evaluate(() => { try { localStorage.clear(); nav('home'); } catch(e){} });
+  await settle(page);
+  const r = await page.evaluate((key) => {
+    const it = (L.inbox || [])[0];
+    const before = inboxState(it);
+    const n0 = RCP.length;
+    inboxSet(it.t, 'read');
+    let env = null; try { env = JSON.parse(RCP[0].payload); } catch(e) {}
+    return { before, n: RCP.length - n0, obj: RCP[0].object, env, after: inboxState(it) };
+  }, key);
+  if (r.before !== "archived") fail("PR20", `the served ledger state does not drive the item (reads "${r.before}")`);
+  if (!(r.n === 1 && r.obj === "preference" && r.env && r.env.kind === "inbox_state" && r.env.st === "read" && r.env.key === key)) fail("PR20", "marking an item did not file one signed inbox_state preference record");
+  if (r.after !== "archived") fail("PR20", "the device memory overrode the served ledger state before the ledger echoed");
+  await settle(page);
+}
+
 // ---------- main ----------
 (async () => {
   if (!(await waitUp())) { console.error("FAIL: bridge did not come up on port " + PORT); restore(); bridge.kill(); process.exit(1); }
@@ -902,6 +939,7 @@ async function pr19(page){
     await pr17(page);
     await pr18(page);
     await pr19(page);
+    await pr20(page);
   } finally {
     await browser.close(); bridge.kill(); restore();
     try { fs.rmSync(scratch, { recursive: true, force: true }); } catch(e){}

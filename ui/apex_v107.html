@@ -2991,13 +2991,16 @@ function rules67(){return `
    B-024 fix: a row carried no handler at all and showed one of s1/s2/s3, leaving two thirds of
    what the ledger says unreachable. Rows now expand to all three depths. */
 function inboxKey(t){return 'apexinbox:'+String(t).slice(0,120);}
-function inboxState(x){try{return LS72(inboxKey(x.t))||x.st||'unread';}catch(e){return x.st||'unread';}}
-function inboxSet(t,st){try{LSet72(inboxKey(t),st);}catch(e){}
- const it=(L.inbox||[]).find(x=>x.t===t); if(it)it.st=st;
+/* C11 (2026-09-19, CR-040): a mark is a signed PREFERENCE record on the bridge's ledger ({kind:'inbox_state', v:1,
+   key, st}); the emitter folds the newest per key into L.inboxState and the page reads THAT first. The device's own
+   memory (LS72) is a convenience until the ledger echoes - never the record (B-022 fully; B-023's ordering follows). */
+function inboxLedgerState(x){try{const k=String(x.t).slice(0,120);const st=(L.inboxState&&L.inboxState.states&&L.inboxState.states[k])?L.inboxState.states[k].st:null;return st||null;}catch(e){return null;}}
+function inboxState(x){const led=inboxLedgerState(x);if(led)return led;try{return LS72(inboxKey(x.t))||x.st||'unread';}catch(e){return x.st||'unread';}}
+function inboxSet(t,st){const key=String(t).slice(0,120);
+ const id=sign('Inbox: '+st+' \u2014 '+key.slice(0,60),'inbox',{object:'preference',payload:JSON.stringify({kind:'inbox_state',v:1,key,st})});
+ try{LSet72(inboxKey(t),st);}catch(e){}
  render();
- moment(st==='read'?'Marked read on this device — it drops below the unread items':
-        st==='saved'?'Saved on this device — no shelf store exists yet, so it is not filed anywhere else':
-                     'Archived on this device — no notebook entry is written; nothing is filed');}
+ moment((st==='read'?'Marked read':st==='saved'?'Saved':'Archived')+' \u2014 signed as '+id+' to the ledger; L.inboxState reads it back on every device within seconds. Until then this device remembers it.'+(st==='saved'?' No shelf store exists beyond the mark itself.':st==='archived'?' No notebook entry is written beyond the mark itself.':''));}
 function inboxOpen(t){INBOX_OPEN=(INBOX_OPEN===t)?null:t;render();}
 let INBOX_OPEN=null;
 const INBOX_ORDER={unread:0,read:1,saved:2,archived:3};

@@ -124,6 +124,18 @@ const T=`;var FP="__FILE__";(function(){
  delete L.probes;render();h=document.getElementById('main').innerHTML;ok(h.includes('L.probes.components not emitted this tick'),'with the key absent the cards state it (C2)');
  PG='ops';render();h=document.getElementById('main').innerHTML;ok(h.includes('Check a component')&&h.includes('signed from a card with its component'),'the run room lists the argument commands and points to their cards (C2)');
  L.runs=wasRuns;})();
+ // C11 (2026-09-19, CR-040): an inbox mark is a signed preference record; L.inboxState wins over the device
+ // memory and the item's own field; an absent key leaves the device memory as a stated convenience.
+ (function(){var it=(L.inbox||[])[0];if(!it){ok(false,'no inbox item under the fixture (C11)');return;}
+  var key=String(it.t).slice(0,120);var was=L.inboxState;
+  L.inboxState={store:'present',count:1,keys:1,states:{},refused:[],note:'n'};L.inboxState.states[key]={st:'archived',id:'inp-c11',at:'2026-09-19T10:00:00Z',sim:false};
+  ok(inboxState(it)==='archived','the ledger fold wins over the device memory and the item field (C11)');
+  var n0=RCP.length;inboxSet(it.t,'saved');var e=null;try{e=JSON.parse(RCP[0].payload);}catch(x){}
+  ok(RCP.length===n0+1&&RCP[0].object==='preference'&&e&&e.kind==='inbox_state'&&e.v===1&&e.key===key&&e.st==='saved','a mark files ONE signed preference record with kind inbox_state, the key and the state (C11)');
+  ok(inboxState(it)==='archived','until the ledger echoes, the emitted fold still reads (the device memory is a convenience, not the record) (C11)');
+  delete L.inboxState;ok(inboxState(it)==='saved','with L.inboxState absent the device memory stands in, and says nothing more (C11)');
+  try{LSet72(inboxKey(it.t),'');}catch(x){}L.inboxState=was;
+  ok(src.indexOf('Saved on this device \u2014 no shelf store exists yet')<0,'the device-only wording is gone (B-022)');})();
  // B-080 (2026-09-19): the four non-owner feed lenses read emitted keys; an absent key is stated; no literal narrative.
  (function(){var wasR=L.runs,wasW=L.workorders,wasT=L.tasks;
   L.runs=Object.assign({},L.runs||{},{recent:[{id:'run-b080',cmd:'CMD-007',title:'Check a component',state:'verified',t:'2026-09-19T13:13:48',detail:'artefact witnessed'}]});

@@ -3506,3 +3506,30 @@ lens — A13). No new key; no CR.
 **Recorded, not built:** `STRATS` (the literal 'Fast trend on SOL' strategy
 sheet with three marks) sits beside these lenses and belongs to the parked
 trade page (D-1, by ruling) — untouched.
+
+# DISPOSITIONS — 2026-09-19, fourth session (continued): C11 ledger-backed inbox state
+
+## B-022 / C11 — FIXED fully (CR-040 PROPOSED): a mark is a signed record; every device reads it back
+
+**Built (OneClick):** `reporting/inbox_projection` — `validate` (an existing
+schema object, `preference`, payload kind `inbox_state` v1, key = the
+title sliced to 120, state one of four; unknown state / version refused
+with a reason; other preference kinds ignored), `fold` (newest valid per
+key, ledger order), `project` (absent ledger → None → key omitted);
+emitted as `L.inboxState`; 5 pins; MC gate `scripts/mc_inbox_state.py`
+(300 worlds GREEN; `--plant-oldest-wins` RED in 105 of 300).
+
+**Built (charter):** `inboxLedgerState` / `inboxState` read the fold first,
+then the device memory, then the item's field; `inboxSet` signs the
+preference record and keeps the device memory as a convenience, and its
+toast says exactly that (no shelf, no notebook beyond the mark). Sweep +5;
+mc_render PR20 + `--plant-inbox`; CR-040.
+
+**B-023 (a read item keeps its place):** the grouping unread → read → saved
+→ archived already follows `inboxState`, so it now follows the ledger. The
+title-as-key limitation is surfaced in CR-040.
+
+**Live (2026-09-19, `verify/research/live_proof_c11.js`):** saved → read
+back in ~6 s (keys 0 → 1); unread → the newer record won at the next emit;
+device memory cleared → the page reads the ledger's state. B-076's stale
+bridge answered again (provisional id kept).

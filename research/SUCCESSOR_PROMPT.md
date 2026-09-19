@@ -319,3 +319,8 @@ deleted; sweep **352/0**. Next small item: the engineer lens of the feed
 four non-owner feed lenses read emitted keys (engineer / scholar / investor /
 family); sweep **358/0**. Remaining: C3 learners, C9 (behind C3), C10, C11;
 Q1/Q2; B-016's class; B-076; CRs 031–039.
+
+*Dated update, 2026-09-19 (same session; addendum 337):* C11 DONE —
+`L.inboxState` (CR-040 PROPOSED): marks are signed preference records, newest
+per key; sweep +5; mc_render PR1–PR20 (`--plant-inbox`); MC gate
+`scripts/mc_inbox_state.py`. Remaining Tier C: C3, C9 (behind C3), C10.

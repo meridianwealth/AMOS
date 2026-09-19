@@ -75,6 +75,7 @@ exception, `verify/` only.
 - **CR-037 PROPOSED** (2026-09-19, same session, build order C6; B-027; research/R-C5C6-crew.md) - `posts`: one post per crew from that crew's own ledger, the newest row, its stamp verbatim; crews whose ledger is absent are listed, never filled in.
 - **CR-038 PROPOSED** (2026-09-19, same session; B-078) - FIXTURE change: the four `learned` rows take the live shape (ISO stamp, loop name, a placeholder receipt id that cannot read as signed); the page-side copy of these rows was deleted the same day and the reader ages a row from its own stamp against `meta.emitted_at`.
 - **CR-039 PROPOSED** (2026-09-19, same session, build order C2; B-029/B-050/B-030; research/R-C2-check-runner.md) - `probes.components` (the crew's spec components with the estate's own word) and command envelope `args` bounded by the executor's own rules; CMD-007 runs the health checker's own monitors for one component, CMD-008 runs the tests that import one module; the page stages, the signature files, nothing claims a pass.
+- **CR-040 PROPOSED** (2026-09-19, same session, build order C11; B-022/B-023) - `inboxState`: the inbox's read / saved / archived marks as signed preference records on the ledger (kind inbox_state), folded newest-per-key; the page reads the fold first and keeps its device memory only until the ledger echoes. MC gate scripts/mc_inbox_state.py.
 
 
 ## Backend obligations carried by the spec, not by any field
