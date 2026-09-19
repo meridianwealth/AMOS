@@ -225,7 +225,7 @@ def test_planted_pass_the_runner_resolves_refuses_and_reads_the_rate_dial(
     # The gate read the RATE dial: 30 bps mean is outside 23.42.
     fx = status["P-FX"]
     assert fx["state"] == "HOLDING_AT_T1"
-    assert "c_shortfall_mean_inside_dial" in fx["why"]
+    assert "c_shortfall_contained_in_dial" in fx["why"]
     assert fx["cost"]["dial"]["dial_bps"] == pytest.approx(23.42)
     assert fx["cost"]["dial"]["at_notional"]["flat_round_trip_bps"] == \
         pytest.approx(1600.0)

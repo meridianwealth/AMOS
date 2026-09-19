@@ -231,6 +231,10 @@ class T2GateResult:
     passed: bool
     conditions: Mapping
     reason: str
+    #: Item 12 (build order line 14, 2026-09-19): the containment record
+    #: behind condition (c) when the caller supplied its own fills; None
+    #: on the legacy point-test path.
+    containment: Optional[Mapping] = None
 
 
 def t2_promotion_gate(*, parity_streak_unbroken: bool,
@@ -238,10 +242,16 @@ def t2_promotion_gate(*, parity_streak_unbroken: bool,
                       expected_trade_range: Sequence,
                       paper_shortfall_mean_bps: Optional[float],
                       cost_dial_bps: float,
-                      pooled_shortfalls_bps: Sequence) -> T2GateResult:
+                      pooled_shortfalls_bps: Sequence,
+                      own_shortfalls_bps: Optional[Sequence] = None) -> T2GateResult:
     """(a) T0 parity streak unbroken through T1; (b) paper trade count
-    within the spec's expected range; (c) paper shortfall mean inside
-    the F28 cost dial; (d) T-R3/T-R12 CI gate on the pooled family x
+    within the spec's expected range; (c) the strategy's paper shortfall
+    is CONTAINED in the F28 cost dial — `abs(mean) + hw <= dial` with an
+    anytime-valid half-width (item 12, `testing/containment.py`,
+    PROVISIONAL under the 2026-09-19 ruling until real dispersion exists
+    and the gate is ruled) when the caller supplies `own_shortfalls_bps`;
+    the former point test `abs(mean) <= dial` where it does not, named
+    as such on the result; (d) T-R3/T-R12 CI gate on the pooled family x
     venue shortfalls. Pool BEFORE calling, per shortfall_ci_gate's own
     contract. No returns anywhere (T-R11)."""
     lo, hi = expected_trade_range
@@ -250,18 +260,30 @@ def t2_promotion_gate(*, parity_streak_unbroken: bool,
     conditions = {
         "a_parity_streak_unbroken": bool(parity_streak_unbroken),
         "b_trade_count_in_range": bool(lo <= paper_trade_count <= hi),
-        "c_shortfall_mean_inside_dial": bool(
-            paper_shortfall_mean_bps is not None
-            and abs(paper_shortfall_mean_bps) <= cost_dial_bps),
-        "d_ci_gate": ci.met,
     }
+    containment = None
+    if own_shortfalls_bps is not None:
+        from adaptive_apex.testing.containment import contain
+        c = contain(list(own_shortfalls_bps), cost_dial_bps=cost_dial_bps)
+        containment = c.as_record()
+        conditions["c_shortfall_contained_in_dial"] = bool(c.contained)
+        c_note = c.reason
+    else:
+        conditions["c_shortfall_mean_inside_dial"] = bool(
+            paper_shortfall_mean_bps is not None
+            and abs(paper_shortfall_mean_bps) <= cost_dial_bps)
+        c_note = ("(c) is the legacy point test: the caller supplied no own "
+                  "fills, so containment could not be asked")
+    conditions["d_ci_gate"] = ci.met
     passed = all(conditions.values())
     failing = [k for k, v in conditions.items() if not v]
     return T2GateResult(
         passed=passed, conditions=conditions,
-        reason=("T2 gate met on measured costs and parity alone (T-R3, "
-                "T-R11, T-R12)" if passed else
-                f"holding at T1: {', '.join(failing)}; {ci.reason}"))
+        reason=(("T2 gate met on measured costs and parity alone (T-R3, "
+                 "T-R11, T-R12)" if passed else
+                 f"holding at T1: {', '.join(failing)}; {ci.reason}")
+                + f"; {c_note}"),
+        containment=containment)
 
 
 def exchange_rate_from_measurement(*, paper_shortfalls_bps: Sequence,

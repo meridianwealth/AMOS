@@ -60,11 +60,18 @@
       "pool": {
         "heterogeneity": null,
         "own": {
-          "note": "own n = 1: no width exists; (c) is reading one fill",
-          "own_contained_fixed_n": null,
-          "own_hw_bps": null,
-          "own_mean_bps": 5.51,
-          "own_n": 1
+          "basis": "Robbins normal-mixture boundary, rho = 1/30, alpha = 0.05 (Howard et al. 2021; addendum 294 arm 7)",
+          "contained": false,
+          "contained_fixed_reported": true,
+          "dial_bps": 50.0,
+          "hw_fixed_bps": 0.0,
+          "hw_uniform_bps": 0.0,
+          "mean_bps": 5.51,
+          "n": 1,
+          "point_inside_reported": true,
+          "provisional": "item 12 (build order line 14) built and wired 2026-09-19 under the never-blocked ruling; the ruling that makes containment THE gate is requested when real paper dispersion exists (addendum 295) \u2014 until then this result is provisional",
+          "reason": "n=1 below the 30 floor (T-R3): nothing is proven inside the dial yet (point inside)",
+          "var_bps2": 0.0
         },
         "pool_key": null,
         "pool_members": {},
@@ -72,7 +79,7 @@
         "pooled_n": 1
       },
       "state": "HOLDING_AT_T1",
-      "why": "holding at T1: d_ci_gate; n=1 below the 30 floor (T-R3)"
+      "why": "holding at T1: c_shortfall_contained_in_dial, d_ci_gate; n=1 below the 30 floor (T-R3); n=1 below the 30 floor (T-R3): nothing is proven inside the dial yet (point inside)"
     },
     "S-BG-0238": {
       "cost_dial": {
@@ -225,11 +232,18 @@
           "tau2_bps2": null
         },
         "own": {
-          "note": "own n = 1: no width exists; (c) is reading one fill",
-          "own_contained_fixed_n": null,
-          "own_hw_bps": null,
-          "own_mean_bps": 29.450000000000003,
-          "own_n": 1
+          "basis": "Robbins normal-mixture boundary, rho = 1/30, alpha = 0.05 (Howard et al. 2021; addendum 294 arm 7)",
+          "contained": false,
+          "contained_fixed_reported": false,
+          "dial_bps": 23.42,
+          "hw_fixed_bps": 0.0,
+          "hw_uniform_bps": 0.0,
+          "mean_bps": 29.450000000000003,
+          "n": 1,
+          "point_inside_reported": false,
+          "provisional": "item 12 (build order line 14) built and wired 2026-09-19 under the never-blocked ruling; the ruling that makes containment THE gate is requested when real paper dispersion exists (addendum 295) \u2014 until then this result is provisional",
+          "reason": "n=1 below the 30 floor (T-R3): nothing is proven inside the dial yet (point outside)",
+          "var_bps2": 0.0
         },
         "pool_key": [
           "stretch_reversion",
@@ -244,7 +258,7 @@
         "pooled_n": 1
       },
       "state": "HOLDING_AT_T1",
-      "why": "holding at T1: c_shortfall_mean_inside_dial, d_ci_gate; n=1 below the 30 floor (T-R3)"
+      "why": "holding at T1: c_shortfall_contained_in_dial, d_ci_gate; n=1 below the 30 floor (T-R3); n=1 below the 30 floor (T-R3): nothing is proven inside the dial yet (point outside)"
     },
     "S-BG-7685": {
       "budget": {
@@ -307,11 +321,18 @@
           "tau2_bps2": null
         },
         "own": {
-          "note": "no own fills \u2014 nothing to contain",
-          "own_contained_fixed_n": null,
-          "own_hw_bps": null,
-          "own_mean_bps": null,
-          "own_n": 0
+          "basis": "Robbins normal-mixture boundary, rho = 1/30, alpha = 0.05 (Howard et al. 2021; addendum 294 arm 7)",
+          "contained": false,
+          "contained_fixed_reported": null,
+          "dial_bps": 41.14,
+          "hw_fixed_bps": null,
+          "hw_uniform_bps": null,
+          "mean_bps": null,
+          "n": 0,
+          "point_inside_reported": null,
+          "provisional": "item 12 (build order line 14) built and wired 2026-09-19 under the never-blocked ruling; the ruling that makes containment THE gate is requested when real paper dispersion exists (addendum 295) \u2014 until then this result is provisional",
+          "reason": "no fills: nothing to contain",
+          "var_bps2": null
         },
         "pool_key": [
           "stretch_reversion",
@@ -326,7 +347,7 @@
         "pooled_n": 1
       },
       "state": "HOLDING_AT_T1",
-      "why": "holding at T1: a_parity_streak_unbroken, b_trade_count_in_range, c_shortfall_mean_inside_dial, d_ci_gate; n=1 below the 30 floor (T-R3)"
+      "why": "holding at T1: a_parity_streak_unbroken, b_trade_count_in_range, c_shortfall_contained_in_dial, d_ci_gate; n=1 below the 30 floor (T-R3); no fills: nothing to contain"
     },
     "S-BG-7900": {
       "budget": {
@@ -389,11 +410,18 @@
           "tau2_bps2": null
         },
         "own": {
-          "note": "no own fills \u2014 nothing to contain",
-          "own_contained_fixed_n": null,
-          "own_hw_bps": null,
-          "own_mean_bps": null,
-          "own_n": 0
+          "basis": "Robbins normal-mixture boundary, rho = 1/30, alpha = 0.05 (Howard et al. 2021; addendum 294 arm 7)",
+          "contained": false,
+          "contained_fixed_reported": null,
+          "dial_bps": 58.9,
+          "hw_fixed_bps": null,
+          "hw_uniform_bps": null,
+          "mean_bps": null,
+          "n": 0,
+          "point_inside_reported": null,
+          "provisional": "item 12 (build order line 14) built and wired 2026-09-19 under the never-blocked ruling; the ruling that makes containment THE gate is requested when real paper dispersion exists (addendum 295) \u2014 until then this result is provisional",
+          "reason": "no fills: nothing to contain",
+          "var_bps2": null
         },
         "pool_key": [
           "stretch_reversion",
@@ -408,7 +436,7 @@
         "pooled_n": 1
       },
       "state": "HOLDING_AT_T1",
-      "why": "holding at T1: b_trade_count_in_range, c_shortfall_mean_inside_dial, d_ci_gate; n=1 below the 30 floor (T-R3)"
+      "why": "holding at T1: b_trade_count_in_range, c_shortfall_contained_in_dial, d_ci_gate; n=1 below the 30 floor (T-R3); no fills: nothing to contain"
     },
     "S-BG-7903": {
       "budget": {
@@ -469,11 +497,18 @@
           "tau2_bps2": null
         },
         "own": {
-          "note": "no own fills \u2014 nothing to contain",
-          "own_contained_fixed_n": null,
-          "own_hw_bps": null,
-          "own_mean_bps": null,
-          "own_n": 0
+          "basis": "Robbins normal-mixture boundary, rho = 1/30, alpha = 0.05 (Howard et al. 2021; addendum 294 arm 7)",
+          "contained": false,
+          "contained_fixed_reported": null,
+          "dial_bps": 58.9,
+          "hw_fixed_bps": null,
+          "hw_uniform_bps": null,
+          "mean_bps": null,
+          "n": 0,
+          "point_inside_reported": null,
+          "provisional": "item 12 (build order line 14) built and wired 2026-09-19 under the never-blocked ruling; the ruling that makes containment THE gate is requested when real paper dispersion exists (addendum 295) \u2014 until then this result is provisional",
+          "reason": "no fills: nothing to contain",
+          "var_bps2": null
         },
         "pool_key": [
           "stoch_rsi",
@@ -486,7 +521,7 @@
         "pooled_n": 0
       },
       "state": "HOLDING_AT_T1",
-      "why": "holding at T1: b_trade_count_in_range, c_shortfall_mean_inside_dial, d_ci_gate; n=0 below the 30 floor (T-R3)"
+      "why": "holding at T1: b_trade_count_in_range, c_shortfall_contained_in_dial, d_ci_gate; n=0 below the 30 floor (T-R3); no fills: nothing to contain"
     },
     "S-BG-8878": {
       "cost_dial": {

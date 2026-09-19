@@ -35310,3 +35310,155 @@ LOOSE ENDS WITH OWNERS:
 
 STATUS: line 12 DONE. Next startable: lines 13 (item 11), 14 (item 12),
 15 (item 4).
+
+
+## Addendum 321 — BUILD ORDER LINE 14 DONE: THE T2 GATE PROVES CONTAINMENT, NOT PROXIMITY (item 12) — condition (c) asks that the whole anytime-valid interval sit inside the cost dial, both widths and the point test ride on every status row, dispersion zero is named rather than hidden, the result is labelled PROVISIONAL until the ruling, and the harness re-run GREEN on the shipped arithmetic (2026-09-19)
+
+Hussain's instruction: addendum 318's verbatim; the line's text is
+addendum 295's item 12 ("condition (c) becomes CONTAINMENT — abs(mean)
++ half_width <= dial — with the half-width from an anytime-valid
+(Robbins normal-mixture) boundary ... one predicate, one width function,
+their tests"), whose research and break-test were done and committed in
+addendum 294 (scripts/mc_anytime_valid_gate.py). Built now under the
+2026-09-19 ruling: "no build and wire should be blocked based on lack of
+evidence" — the real paper dispersion item 12 waited on is what the
+mechanism GRADES, not what it needs to exist. The ruling that makes
+containment THE gate is still requested when that dispersion exists;
+every result says so.
+
+METHOD, AS RUN. Research A: item 12's text; addendum 294's findings
+(the leak is in (c), not the ruler: 0.9441 vs 0.3983 on the dial;
+containment with the fixed width leaks 0.2198, with the uniform width
+0.0130; a strategy at 30% of the dial still passes 1.0000 at 2.41x the
+fills); Howard, Ramdas, McAuliffe & Sekhon 2021 for the boundary (cited
+by the harness). D: the harness's own `uniform_hw` ported VERBATIM and
+pinned numerically identical on a grid, so the gate is graded by exactly
+the arithmetic the break-test measured — one implementation, not two.
+Monte Carlo: the harness re-run on this code, GREEN (arm 7: point 0.941
+/ contain-fixed 0.220 / contain-uniform 0.013 on the dial; 1.0 / 1.0 /
+1.0 at 30% of it). Planted pass: the T2 runner end to end with a
+strategy at 0.92 x its dial and SD 15 at n = 60 — the point INSIDE, the
+interval OUT — held at T1 on (c); one at 30% of its dial cleared (c).
+
+THE GAP, NAMED (R3). promotion_judge.t2_promotion_gate condition (c)
+was `abs(mean) <= dial`, a threshold on a point estimate, re-asked every
+hourly tester cycle and the first yes taken. What the mechanism does
+that the check does not require (testing/containment.py):
+  * BOTH WIDTHS ON THE RECORD and the point test beside them
+    (`contained`, `contained_fixed_reported`, `point_inside_reported`),
+    so a reader sees whether a verdict turned on the ruler and by how
+    much.
+  * DISPERSION ZERO IS NAMED. Paper charges its declared cost by
+    construction, so today s^2 = 0 and containment collapses to the
+    point; the record says "dispersion zero: containment reads the
+    point" rather than reporting a proof it did not make. The mechanism
+    starts grading the day real dispersion arrives.
+  * THE PROVISIONAL LABEL RIDES ON EVERY RESULT (containment.PROVISIONAL,
+    verbatim on the status row), so a pass today cannot be read as a
+    pass under a ruled gate.
+  * LEGACY CALLERS ARE NOT SILENTLY CHANGED: `own_shortfalls_bps` is a
+    new keyword; a caller that supplies only a mean (scripts/mc_pooled_
+    floor.py, tests/test_t2_promotion.py) keeps the point test under
+    its old key and the result's reason SAYS "(c) is the legacy point
+    test: the caller supplied no own fills". The runner supplies fills.
+  * The runner's `pool.own` line (item 1's "REPORT ONLY ... item 12
+    makes it gate") is now the gate's own containment record; shortfall_
+    pool.own_containment_fixed_n is no longer called by the runner and
+    is left in place with its pins.
+
+THE LIVE RESULT (scripts/t2_live_run.py --as-of 2026-09-19, dry): the
+five priced strategies (ISUS + four fx) hold at T1 on (c) and (d) with
+n = 0-1 against the 30 floor, each row now reading "nothing is proven
+inside the dial yet (point inside/outside)" or "no fills: nothing to
+contain"; the six unregistered equities refuse as in addendum 318. No
+verdict changed — nothing has the fills to pass anything, which is
+exactly why the gate was built now (addendum 295's own words).
+
+RULINGS SELF-RESOLVED, on the record: none new — alpha 0.05, the 30
+floor and rho = 1/30 are T-R3's and the harness's stated choices,
+carried verbatim. STILL OPEN, deliberately: the ruling that containment
+IS the gate, requested when real paper dispersion exists (addendum 295);
+the mechanism is wired provisionally under the 2026-09-19 ruling and a
+stricter (c) cannot promote what the point test would have refused.
+
+SUITE (3.14 interpreter). Before (line 12's commit, pre-rename run):
+4,585 passed, 7 skipped, 1 failed. After: 4,593 passed, 7 skipped, 0
+failed — the 7 tests added here plus the §46.7 sentinel restored by
+line 12's rename. Collected 4,600.
+
+FILES. NEW adaptive_apex/testing/containment.py; NEW tests/test_
+containment.py (7: the width pinned to the harness, its shape, the
+floor / no-fills / zero-dispersion namings, on-the-dial vs inside, the
+gate's two paths, the planted runner pass). CHANGED adaptive_apex/
+testing/promotion_judge.py (condition (c), T2GateResult.containment);
+CHANGED scripts/t2_live_run.py (own fills to the gate; `pool.own` is
+the containment record); CHANGED tests/test_cost_dial.py (the condition
+key). Live store rewritten by the runner's normal act: data/tester/t2_
+status.json.
+
+LOOSE ENDS WITH OWNERS:
+  1. Hussain: the ruling on containment as THE gate, when the first
+     real dispersion lands (the fx pool's first live fills; the rows
+     will show hw_uniform_bps > 0 that day).
+  2. Tester loop: loop_tester fires t2_live_run hourly (362+ cycles);
+     with containment the re-ask no longer leaks, so the cadence is a
+     cost question, not a correctness one — record, not change.
+  3. Addendum 318's loose ends 1-4 stand (equity schedules; SIDE_COST_
+     BY_CLASS; CLASS_COST forex; the pilot size).
+
+STATUS: line 14 DONE. Remaining: line 13 (item 11, size by evidence —
+Baker & McHale shrinkage by estimator uncertainty over testing/dynamic_
+envelope.py and budget_estimator.py, ~2-3 days) and line 15 (item 4,
+close the fault-to-fix loop, 1-2 weeks). Both startable under the
+2026-09-19 ruling.
+
+
+*HANDOVER, 2026-09-19, end of the line-11/9/12/14 session (append; read
+this FIRST on resume, then addenda 318-321):*
+
+1. RUN THE SUITE WITH THE 3.14 INTERPRETER: expected 4,593 passed, 7
+   skipped, collected 4,600. Known flake: the two test_l_metamorphic
+   cases fail when the creation daemon is registering (a wall-clock
+   minute stamp) — not a regression.
+2. HEAD: this commit. This session's commits: 7eb8ca7 (line 11),
+   03faa29 (line 9), 39324fd (line 12), then line 14. Build order:
+   lines 1-12 and 14 DONE. REMAINING: line 13 (item 11, size by
+   evidence — addendum 293's text at ledger line ~31432: Baker & McHale
+   2013 shrinkage of the Kelly bet by estimator uncertainty over
+   testing/dynamic_envelope.py and testing/budget_estimator.py; hard
+   bound 2x Kelly stated on every output; ~2-3 days) and line 15 (item
+   4, close the fault-to-fix loop — addendum 288 item 4: wire
+   remediation_controller's closure chain (H38a) into the nightly,
+   close the three CORRECT-lens orders under the full REQUIRED_
+   VERIFICATION set, every closure writes runbook vindication and the
+   shadow ledger (H38b); 1-2 weeks). Both startable under the
+   2026-09-19 ruling; neither needs a ruling to build.
+3. R-B IS RULED (addendum 291's dated note, 2026-09-17) — every
+   handover before this one said otherwise. Do not re-ask it. The only
+   ruling now OPEN on the build order is item 12's "containment is THE
+   gate", requested when real paper dispersion exists (addendum 321).
+4. DO NOT REDO: the T2 dial resolves from the registry (cost_dial.py);
+   the shadow-proposal seam runs at every creation sweep end
+   (bg_proposals.jsonl — its first rows are `considered`, by design,
+   until the funnel next STARVES); the weekly cost-sensitivity loop is
+   in daemon_manager.LOOPS and starts on the manager's next restart;
+   the T2 gate's (c) is containment, provisional.
+5. A-PRIORI NUMBERS LABELLED UNRULED this session: pool dial = min over
+   members; ZERO_FIND_ALPHA 0.05; the fx/equity tier ladder 0.5-2x; the
+   two-hour weekly budget; the rule of three; HISTORY_DAYS 7 is MC-
+   DERIVED, re-derivable at 64 real days. Plus every earlier handover's
+   list.
+6. LOOSE ENDS WITH OWNERS: addendum 318 (equity schedules — a registry
+   act for Hussain; SIDE_COST_BY_CLASS class blur — tester loop; CLASS_
+   COST forex 4 bps — creation loop; the pilot size); 319 (the first
+   live proposal is Hussain's to decide via scripts/proposal_decide.py;
+   a regime-lag generator next; the MC's real branch at 64 days); 320
+   (the loop's cost per class vs the registry, now measured weekly; the
+   runner re-judges crypto only; the allocator reads no elasticity
+   yet); 321 (the containment ruling).
+7. TOOL QUIRKS: previous handovers' list unchanged; two more: a Bash
+   heredoc over ~120 lines fails with "unexpected EOF" and writes
+   NOTHING — write long ledger text with the Write tool to the
+   scratchpad and `cat` it in; and the §46.7 sentinel matches the WORD
+   "Wilson" anywhere in adaptive_apex/ — name the score interval
+   without it (Newcombe 1998).

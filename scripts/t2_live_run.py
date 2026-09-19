@@ -47,7 +47,7 @@ from adaptive_apex.testing.asset_access import (        # noqa: E402
 from adaptive_apex.testing.budget_estimator import (    # noqa: E402
     estimate_budget)
 from adaptive_apex.testing.shortfall_pool import (      # noqa: E402
-    own_containment_fixed_n, pool_shortfalls)
+    pool_shortfalls)
 from adaptive_apex.testing.promotion_judge import (     # noqa: E402
     t2_promotion_gate)
 from adaptive_apex.testing.t2_live_gate import (        # noqa: E402
@@ -306,6 +306,18 @@ def main() -> int:
         pool = pools.get(key_of.get(sid))
         pooled = list(pool.values) if pool is not None else fills
         het = pool.heterogeneity if pool is not None else None
+        gate = t2_promotion_gate(
+            parity_streak_unbroken=_parity_streak_unbroken(sid),
+            paper_trade_count=len(fills),
+            expected_trade_range=(1, 10 ** 6),
+            paper_shortfall_mean_bps=(sum(fills) / len(fills)
+                                      if fills else None),
+            cost_dial_bps=dial,
+            pooled_shortfalls_bps=pooled,
+            # Item 12 (line 14): the strategy's OWN fills, so condition
+            # (c) is containment with the anytime-valid width; the record
+            # (both widths, the point test beside) lands on `pool.own`.
+            own_shortfalls_bps=fills)
         pool_report = {
             "pool_key": list(key_of[sid]) if sid in key_of else None,
             "pooled_n": len(pooled),
@@ -315,17 +327,9 @@ def main() -> int:
                  "q": het.q, "df": het.df, "i2": het.i2,
                  "tau2_bps2": het.tau2_bps2, "exceeds_95": het.exceeds_95,
                  "note": het.note} if het is not None else None),
-            "own": own_containment_fixed_n(fills, cost_dial_bps=dial),
+            "own": gate.containment,
             "pool_refused_reason": pool_refused.get(sid),
         }
-        gate = t2_promotion_gate(
-            parity_streak_unbroken=_parity_streak_unbroken(sid),
-            paper_trade_count=len(fills),
-            expected_trade_range=(1, 10 ** 6),
-            paper_shortfall_mean_bps=(sum(fills) / len(fills)
-                                      if fills else None),
-            cost_dial_bps=dial,
-            pooled_shortfalls_bps=pooled)
         if not gate.passed:
             status[sid] = {"state": "HOLDING_AT_T1", "why": gate.reason,
                            "n_fills": len(fills), "budget": budget,
