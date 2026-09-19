@@ -37085,3 +37085,12 @@ the commit (the line was minutes old and uncommitted); that file 26/26
 alone. No other failure; the metamorphic pair passed this run. Charter:
 sweep **351/0** · audit GREEN · mc_render **GREEN PR1–PR19** on the final
 page (run alone) ·  RED (PR19) · check_contract GREEN.
+
+*Dated correction, 2026-09-19 (the note above, same addendum):* two spans
+in the note above are BLANK where a file name and a flag should stand — the
+shell that appended it swallowed the backticked words (a double-quoted
+`python -c` string; backticks are command substitution in bash). Read the
+gaps as: "every failure in `tests/test_claude_md_makes_no_stale_claims.py`"
+and "`--plant-check` RED (PR19)". The note is left as it landed (append-
+only); this correction is the record. Committed with the C2 commit
+(82ad8df — the garbled note is in that commit; this correction follows it).
