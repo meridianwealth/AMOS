@@ -36631,3 +36631,78 @@ LOOSE ENDS, WITH OWNERS
 
 STATUS: D1 DONE. The build order's sequenced list for this track is now:
 C8b and B5 (waiting on the backend session's tree), then D2 and Tier C.
+
+*Dated note, 2026-09-19, same session (append; addendum 327):* committed as OneClick `49d3439` and charter `d8ca269`.
+
+
+## Addendum 328 — CHARTER UI TRACK, FOURTH SESSION (continued): C8b — THE JUDGED ROWS PERSIST WHAT EACH DOOR FACED AND THE ±1-STEP REPLAY IS COMPUTED FROM THEM; the first live rows show the drawdown door knife-edged (2026-09-19)
+
+Follows addendum 327 (C8b was deferred at 323 on ownership; the backend
+session's tree is committed). This repo: `research/robustness_gate.py`
+(`door_records`), `scripts/loop_background.py` (the judged row's
+`g1_door_values`), `l_emitter.py` (`DOOR_STEP`, `door_replay`, the door
+rows), `tests/test_l_emitter_door_rows.py` (+6, one edited by identity).
+
+THE GAP (C8's first shape, addendum 318): the judged rows carried verdict
+words only; the replay the C8 ruling asked for was stated as not
+computable. Measured: the gate's Door objects already carry value,
+threshold and reason; F28 persisted two of the eight for the decay router.
+What the mechanism does that no check requires: every door's value,
+threshold and reason ride on the judged row (None kept as None, a
+non-finite figure persisted as None with its reason); the replay is a
+READ-ONLY count at threshold ± one declared step — a threshold change
+stays a ruling (the C8 ruling's own line); rows that pre-date persistence
+are counted apart, never guessed; verdict-only doors (plateau, KC3) say
+so.
+
+RULINGS SELF-RESOLVED: the per-door STEP with its unit (`DOOR_STEP`: one
+observation; one bar; one percentage point of loss; 0.1 SR/yr; 0.05 of a
+ratio) and the door's own comparison direction — a priori, UNRULED,
+stated on the row; surfaced as a ruling if the replay is ever read as more
+than a sensitivity.
+
+BUILT. `door_records` (the serializer beside the Door); the judged row
+line; `door_replay` and the door rows in the emitter; pins: flips at one
+step each way, monotonicity over 200 seeded rows per door (looser ≥ now ≥
+tighter — the MC stand-in over a deterministic count), the row text in
+both states, the judged row by source, the serializer against a real
+`assemble`, the non-finite case.
+
+LIVE. The creation daemon restarted onto the code (elevated ensure) and
+within the hour SIX judged rows carried values. First readings (the emit
+after the build): regime_lag pass now 6 · looser 6 · tighter 5 (one row
+within a bar of its median hold); drawdown_envelope pass now 4 · looser 4 ·
+**tighter 0** — every passing drawdown sits within one percentage point
+of its calculated limit (R-CL-16's limit is the strategy's own p95, so
+the resampled p95 sitting at the limit is the construction, not luck —
+worth a reader's eye when a NEAR verdict is designed); kc1 2/2/2;
+sample_sufficiency 0/0/0 (MinTRL "never" on all six — persisted as an
+infinite threshold on those rows, as None from the fix below). 62–64 rows
+in the window pre-date persistence and say so.
+
+DEFECTS FOUND, KEPT AS DATED NOTES
+  1 (live rows) a MinTRL of "never" persisted as an infinite threshold,
+    which json writes as the non-standard token Infinity; `door_records`
+    now persists any non-finite figure as None with the reason kept;
+    pinned. The six existing rows keep their Infinity (append-only) and
+    the reader tolerates it.
+  2 (my pins) three expectations were wrong and the code right: a passed
+    door carries an empty reason (the gate's choice); a value AT the bar
+    survives one step tighter; 0.095 fails a 0.09 limit.
+
+SUITE: 4,682 / 7 (4,689) → **4,687 passed / 7 skipped / 0 failed (4,692
+collected)** before the non-finite fix (+5); the fix adds one pin, its file
+22/22, full suite re-run recorded in the dated note below. Charter gates
+unchanged (no charter code): sweep 321/0 · check_contract GREEN on the
+fresh emit.
+
+LOOSE ENDS, WITH OWNERS
+  1 DOOR_STEP — Hussain, if the replay is ever to gate anything.
+  2 The drawdown door's knife-edge reading — a finding for the creation
+    loop's owner: is a p95-at-limit pass the intended shape of R-CL-15
+    door 4, or does the door want a margin?
+  3 Next: B5 (eight uncited sections → work orders), then D2, Tier C.
+
+STATUS: C8b DONE. Commit hashes in the dated note below.
+
+*Dated note, 2026-09-19, same session (append; addendum 328):* the full suite after the non-finite fix: **4,688 passed / 7 skipped / 0 failed**. Committed as OneClick and charter hashes in the next dated note.

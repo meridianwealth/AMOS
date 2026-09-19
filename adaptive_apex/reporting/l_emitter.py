@@ -1482,6 +1482,55 @@ DOOR_BASIS = {
 }
 
 
+#: C8b: the replay's STEP per door — a priori, UNRULED, stated with its
+#: unit; the C8 ruling reserves threshold CHANGES for rulings, this is a
+#: read-only replay of the judged rows at threshold ± one step. `cmp` is
+#: the door's own comparison (value cmp threshold passes), as assembled in
+#: research/robustness_gate. Verdict-only doors have no replay.
+DOOR_STEP = {
+    "sample_sufficiency": (">=", 1.0, "one observation"),
+    "regime_lag": ("<", 1.0, "one bar"),
+    "drawdown_envelope": ("<=", 0.01, "one percentage point of loss"),
+    "cost_speed_limit": ("<=", 0.1, "0.1 SR/yr of cost"),
+    "kc1_risk_gate": (">", 0.05, "0.05 of the risk ratio"),
+    "kc2_return_floor": (">", 0.05, "0.05 of the return ratio"),
+}
+
+
+def _passes(cmp: str, value: float, threshold: float) -> bool:
+    return {">=": value >= threshold, ">": value > threshold,
+            "<=": value <= threshold, "<": value < threshold}[cmp]
+
+
+def door_replay(rows: list, door: str) -> dict:
+    """The ±1-step replay for one door over judged rows that persisted
+    values (C8b). looser: passes if the threshold moved one step in the
+    passing direction; tighter: one step the other way. Rows without a
+    numeric value AND threshold are counted apart, never guessed."""
+    spec = DOOR_STEP.get(door)
+    if spec is None:
+        return {"replay": None, "note": "verdict-only door: no value to replay"}
+    cmp, step, unit = spec
+    sign = 1.0 if cmp in (">=", ">") else -1.0     # looser = lower bar for >= doors
+    with_values = no_values = 0
+    now_pass = loose_pass = tight_pass = 0
+    for r in rows:
+        dv = ((r.get("g1_door_values") or {}).get(door)) or {}
+        v, t = dv.get("value"), dv.get("threshold")
+        if not isinstance(v, (int, float)) or not isinstance(t, (int, float)):
+            no_values += 1
+            continue
+        with_values += 1
+        now_pass += _passes(cmp, v, t)
+        loose_pass += _passes(cmp, v, t - sign * step)
+        tight_pass += _passes(cmp, v, t + sign * step)
+    return {"replay": {"with_values": with_values, "no_values": no_values,
+                       "pass_now": now_pass, "pass_looser": loose_pass,
+                       "pass_tighter": tight_pass, "step": step, "unit": unit,
+                       "cmp": cmp},
+            "note": None}
+
+
 def _door_rows(root: str, now: float, window_days: int = 7) -> list:
     """Per G1 door, over the funnel's window: FAILED / PASSED /
     CANNOT_EVALUATE counts from the judged rows, the threshold's basis, and
@@ -1496,24 +1545,41 @@ def _door_rows(root: str, now: float, window_days: int = 7) -> list:
     cutoff = time.strftime("%Y-%m-%d", time.localtime(now - window_days * 86400))
     counts = {}
     n = 0
+    windowed = []
     for r in rows:
         if str(r.get("run_on", ""))[:10] < cutoff:
             continue
         n += 1
+        windowed.append(r)
         for door, verdict in (r.get("g1_doors") or {}).items():
             counts.setdefault(str(door), {})
             v = str(verdict)
             counts[str(door)][v] = counts[str(door)].get(v, 0) + 1
     out = []
     for door, c in sorted(counts.items(), key=lambda kv: -kv[1].get("FAILED", 0)):
+        rp = door_replay(windowed, door)
+        if rp["replay"] is None:
+            replay_txt = " · replay at ±1 step: " + rp["note"]
+        elif rp["replay"]["with_values"] == 0:
+            replay_txt = (" · replay at ±1 step: no judged row in the window "
+                          "persisted this door's value yet (C8b persists them "
+                          "from 2026-09-19; " + str(rp["replay"]["no_values"])
+                          + " rows pre-date it)")
+        else:
+            R = rp["replay"]
+            replay_txt = (f" · replay at ±1 step ({R['unit']}, over "
+                          f"{R['with_values']} rows with values): pass now "
+                          f"{R['pass_now']} · looser {R['pass_looser']} · "
+                          f"tighter {R['pass_tighter']}"
+                          + (f" · {R['no_values']} rows pre-date value "
+                             "persistence" if R["no_values"] else "")
+                          + " · a threshold change is a ruling, not a dial")
         out.append([f"Door {door}",
                     f"{window_days}d window, {n} judged: FAILED "
                     f"{c.get('FAILED', 0)} · PASSED {c.get('PASSED', 0)} · "
                     f"CANNOT_EVALUATE {c.get('CANNOT_EVALUATE', 0)} · "
                     + DOOR_BASIS.get(door, "threshold: see robustness_gate")
-                    + " · replay at ±1 step: not computable - the judged "
-                    "rows carry verdicts, not the values and thresholds each "
-                    "trial faced (build order C8b)"])
+                    + replay_txt])
     return out
 
 

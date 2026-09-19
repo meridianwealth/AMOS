@@ -128,6 +128,30 @@ def _door(name, *, passed: Optional[bool], value, threshold, reason="") -> Door:
                 reason="" if passed else reason)
 
 
+def door_records(doors) -> dict:
+    """C8b (charter build order, 2026-09-19): every door's value, threshold
+    and reason as a plain record, so a judged row persists what each trial
+    FACED and not only the verdict word — the ±1-step replay the C8 ruling
+    asked for is computable from the record alone. None stays None (a door
+    that could not be evaluated persists that fact, never a number)."""
+    import math
+
+    def _num(x):
+        # FOUND on the first live rows (2026-09-19): a MinTRL of "never" is
+        # an infinite threshold, and json writes it as the non-standard
+        # token Infinity. A non-finite figure persists as None; the reason
+        # ("... MinTRL of inf") keeps the fact.
+        if isinstance(x, bool) or not isinstance(x, (int, float)):
+            return None
+        return float(x) if math.isfinite(x) else None
+    out = {}
+    for d in doors:
+        out[d.name] = {"state": d.state.value, "value": _num(d.value),
+                       "threshold": _num(d.threshold),
+                       "reason": str(d.reason or "")[:200]}
+    return out
+
+
 def assemble(*,
              observations: Optional[int],
              min_track_record: Optional[float],

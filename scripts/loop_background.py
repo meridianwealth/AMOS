@@ -242,7 +242,7 @@ from adaptive_apex.research.parameter_plateau import evaluate as plateau_eval  #
 from adaptive_apex.research.pilot_test import (               # noqa: E402
     PilotRefused, run_pilot, window_bars_for)
 from adaptive_apex.research.regime_lag import measure_lag     # noqa: E402
-from adaptive_apex.research.robustness_gate import assemble   # noqa: E402
+from adaptive_apex.research.robustness_gate import assemble, door_records   # noqa: E402
 from adaptive_apex.research.spawn import respawn, spawn       # noqa: E402
 from adaptive_apex.research.trial_clustering import cluster_trials  # noqa: E402
 from adaptive_apex.research.trial_registry import (           # noqa: E402
@@ -785,6 +785,9 @@ def judge_survivor(sid, family, inst_key, series, labels, cost, trips,
         "run_on": run_on,
         "g1_state": g1.state.value,
         "g1_doors": {d.name: d.state.value for d in g1.doors},
+        # C8b (2026-09-19): what each door FACED — value, threshold, reason
+        # — so the ±1-step replay is computable from the row (C8 ruling).
+        "g1_door_values": door_records(g1.doors),
         "kc1_ratio": kc.kc1_ratio,
         "kc1_benchmark_met": kc.kc1_benchmark_met,
         "kc4_spa_p": spa.p_consistent, "kc4_pass": kc4,
