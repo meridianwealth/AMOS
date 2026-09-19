@@ -534,3 +534,11 @@ if the replay is ever read as more than a read-only sensitivity.
 | D2 per-item lessons | **DONE** — `L.lessons` (**CR-035 PROPOSED**), per-record LEARN on strategies, the two shelves, every component, every inbox item; absence stated where no record-keyed lesson exists |
 | Tier C remainder | C2 check runner, C3 learners, C4 alive cadence, C5 crew probes, C6 crew narrative, C9, C10, C11 — next |
 | Q1 / Q2, B-016 class (evidence points), B-076 | open |
+
+
+# ADDENDUM 12 — 2026-09-19, fourth session (continued): C4 DONE
+
+| Item | Now |
+|---|---|
+| C4 alive cadence history | **DONE** — `watcher.append_cadence` + `_alive` median/worst over 24 h; first live row at the next watcher cycle |
+| C2, C3, C5, C6, C9, C10, C11 | remaining Tier C |

@@ -273,3 +273,11 @@ addendum 312) — expect it after any loop restart.
 (CR-035 PROPOSED), per-record LEARN everywhere; sweep **327/0**; mc_render
 PR1–PR16 (`--plant-lessons`). Tier D closed. Remaining: Tier C (C2–C6, C9–C11),
 Q1/Q2, B-016's evidence-points class, B-076, and the five proposed CRs.
+
+*Dated note, 2026-09-19:* B5 OneClick `c212590`; D2 OneClick `dd645b9`, charter `ac84395`.
+
+*Dated update, 2026-09-19 (same session; addendum 331):* C4 DONE — the watcher
+appends `data/health/watcher_cadence.jsonl` each cycle; `L.alive` reads median
+and worst gaps over the last 288 rows (first live row at the watcher's next
+cycle). Suite 4,700 / 7 / 0 on 4,707. Research for C5/C6 in
+`research/R-C5C6-crew.md`.

@@ -3211,3 +3211,28 @@ the sweep must open it and the two literals belong to the source scan, not
 the rendered-text list (A13, applied to my own listing); under the fixture
 the registry count IS 41, so the check had to assert the emitted word and
 the source, not the absence of the number.
+
+# DISPOSITIONS — 2026-09-19, fourth session (continued): C4 the alive cadence history
+
+## B-004 / C4 — DONE: the watcher appends a cadence row per cycle; the alive tile reads median and worst gaps from it
+
+**The gap:** the heartbeat file is overwritten each cycle, so the gap
+distribution between cycles was never stored; `L.alive` said *"not reporting
+— cadence history not yet stored"* (B-004, bound by B-003).
+
+**Built (OneClick):** `health/watcher.append_cadence` — one append-only row
+per cycle (`epoch` from the cycle's own edge clock read, `day`, `alarms`),
+called by `scripts/run_health_watcher.py` after the heartbeat write, guarded
+(reporting never breaks the cycle). `l_emitter._alive` reads the last 288
+rows (24 h of the 5-minute task, a priori): median and worst gap in minutes
+with the gap count and the window; fewer than two rows is *"cadence history
+started <day>: N cycle(s) recorded, no gap yet"*; no file is the stated
+absence with the date the append began. `SECTION_SOURCES.alive` declares
+the file. Pins: the row shape, median/worst on a planted history (5 · 5 ·
+15 · 5 min → median 5.0, worst 15.0), the absence and the single-row start,
+the script's call order by source.
+
+**Live:** the first row lands at the watcher's next scheduled cycle (every
+five minutes, the elevated task); until then the tile reads the dated
+absence. No page change: the alive tile already renders `L.alive` as emitted
+(B-003).
