@@ -36827,3 +36827,40 @@ STATUS: D2 DONE. The register's Tier D is closed; Tier C's remainder
 (C2 check runner, C3 learners, C4 alive cadence, C5 crew probes, C6 crew
 narrative, C9–C11) is what remains, with Q1/Q2, B-016's class, B-076 and
 five proposed CRs (031–035) for Hussain. Committed (hashes below).
+
+*Dated note, 2026-09-19, same session (append; addenda 329/330):* B5 committed as OneClick `c212590`; D2 as OneClick `dd645b9` and charter `ac84395`.
+
+
+## Addendum 331 — CHARTER UI TRACK, FOURTH SESSION (continued): C4 — THE WATCHER'S CADENCE HISTORY EXISTS; the alive tile reads median and worst gaps from it instead of saying nothing is stored (2026-09-19)
+
+Follows addendum 330. This repo: `adaptive_apex/health/watcher.py`
+(`append_cadence`, `CADENCE_BASENAME`), `scripts/run_health_watcher.py`
+(the call after the heartbeat write), `l_emitter.py` (`_alive`,
+`ALIVE_WINDOW_ROWS`), `tests/test_health_alive_cadence.py` (+4).
+
+THE GAP (B-004): the heartbeat is overwritten each cycle; no store held
+the gap distribution; the tile said "cadence history not yet stored". What
+the mechanism does that no check requires: one append-only row per cycle
+from the heartbeat the cycle already built (the edge's one clock read —
+no clock is read in the append); the tile reports the median and the
+WORST gap over a stated window with the gap count, so a missed cycle is
+visible as a number, not hidden in an average; fewer than two rows is a
+stated start; the absence carries the date the append began.
+
+RULINGS SELF-RESOLVED: the window (288 rows — 24 h of the ruled 5-minute
+task, a priori, stated); the store's home (data/health, beside the
+heartbeat, declared in SECTION_SOURCES).
+
+SUITE: see the dated note below. Charter: no page change (the tile
+renders L.alive as emitted, B-003); check_contract GREEN on the fresh
+emit.
+
+LOOSE ENDS: the first live row lands at the watcher's next cycle; the
+successor reads L.alive to confirm the median is a number.
+
+STATUS: C4 DONE.
+
+*Dated note, 2026-09-19 (addendum 331, the suite line):* full suite after C4 —
+**4,700 passed / 7 skipped / 0 failed** on 4,707 collected (10:44 wall); +4 C4
+pins; 0 regressions; the metamorphic pair passed this run (the live-store
+flake of addenda 329/330 did not fire — recorded as a pass, not as fixed).

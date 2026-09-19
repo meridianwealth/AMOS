@@ -206,7 +206,8 @@ def _contract_version() -> Optional[str]:
 SECTION_SOURCES = {
     "heartbeats": ["data/health/watcher_heartbeat.json",
                    "data/health/harness_ledger.jsonl"],
-    "alive": ["data/health/watcher_heartbeat.json"],
+    "alive": ["data/health/watcher_heartbeat.json",
+              "data/health/watcher_cadence.jsonl"],   # C4: the cadence history
     "checkers": ["data/health/full_assurance_report.json"],
     "joints": ["data/prospecting/targeting_table.json",
                "data/loop_state/bg_passes.jsonl",
@@ -355,18 +356,46 @@ def _heartbeats(root: str, now: float) -> dict:
     return {"total": len(sources), "missed": missed, "lastIncident": incident}
 
 
+#: C4: the alive tile's window over the cadence history — 24 h of a 5-min
+#: task (a priori, the task's own cadence × a day).
+ALIVE_WINDOW_ROWS = 288
+
+
 def _alive(root: str) -> dict:
-    """Honest absence: the watcher's cadence is ruled (5-min scheduled task)
-    but its gap DISTRIBUTION is not yet exposed by any store — median/worst
-    render as not reporting rather than a guess."""
+    """C4 (charter build order, 2026-09-19): the watcher's cadence is ruled
+    (5-min scheduled task); its gap DISTRIBUTION comes from the cadence
+    history the watcher now appends each cycle (health/watcher.append_
+    cadence). Median and worst gap over the last ALIVE_WINDOW_ROWS cycles,
+    in minutes, with the count of gaps measured; fewer than two rows is a
+    stated start, never a guess. The heartbeat file alone still says
+    whether the watcher is reporting at all."""
     hb = _read_json(os.path.join(root, "data/health/watcher_heartbeat.json"))
     deadline = ("5 min — 'AMOS Health Watcher' scheduled task; "
                 "H76 data-freshness live")
     if not hb:
         deadline = "not reporting — watcher heartbeat absent"
+    rows = _tail_jsonl(os.path.join(root, "data/health/watcher_cadence.jsonl"),
+                       n=ALIVE_WINDOW_ROWS)
+    if rows is None:
+        absent = ("not reporting — cadence history not yet stored (the "
+                  "watcher appends it from 2026-09-19; first row at its "
+                  "next cycle)")
+        return {"deadline": deadline, "median": absent, "worst": absent}
+    epochs = [float(r["epoch"]) for r in rows
+              if isinstance(r.get("epoch"), (int, float))]
+    gaps = [b - a for a, b in zip(epochs, epochs[1:]) if b >= a]
+    if not gaps:
+        started = str((rows[0] if rows else {}).get("day", "?"))
+        note = (f"cadence history started {started}: {len(epochs)} cycle(s) "
+                "recorded, no gap yet")
+        return {"deadline": deadline, "median": note, "worst": note}
+    srt = sorted(gaps)
+    med = srt[len(srt) // 2] if len(srt) % 2 else (srt[len(srt) // 2 - 1] + srt[len(srt) // 2]) / 2
     return {"deadline": deadline,
-            "median": "not reporting — cadence history not yet stored",
-            "worst": "not reporting — cadence history not yet stored"}
+            "median": f"{med / 60:.1f} min between cycles (median of "
+                      f"{len(gaps)} gaps, last {len(epochs)} cycles)",
+            "worst": f"{max(gaps) / 60:.1f} min worst gap (same window; the "
+                     f"ruled cadence is 5 min)"}
 
 
 def _checkers(root: str) -> list:

@@ -364,6 +364,26 @@ def stalled_stations(state: WatcherState) -> List[str]:
 # One watcher cycle.
 # --------------------------------------------------------------------------
 
+CADENCE_BASENAME = "watcher_cadence.jsonl"
+
+
+def append_cadence(health_root: str, heartbeat: dict) -> None:
+    """C4 (charter build order, 2026-09-19): the heartbeat file is
+    overwritten each cycle, so the gap DISTRIBUTION between cycles was
+    never stored and the page's alive tile said "cadence history not yet
+    stored". One row per cycle, append-only, from the heartbeat the cycle
+    already built (`last_cycle_epoch` is the edge's one clock read — no
+    clock is read here)."""
+    import json as _json
+    os.makedirs(health_root, exist_ok=True)
+    row = {"epoch": heartbeat.get("last_cycle_epoch"),
+           "day": heartbeat.get("day"),
+           "alarms": heartbeat.get("alarms_this_cycle", 0)}
+    with open(os.path.join(health_root, CADENCE_BASENAME), "a",
+              encoding="utf-8", newline="\n") as fh:
+        fh.write(_json.dumps(row) + "\n")
+
+
 def run_cycle(day: str, now: float, root: str = ".",
               health_root: str = "data/health",
               ) -> Tuple[List[CheckReceipt], Dict[str, object]]:

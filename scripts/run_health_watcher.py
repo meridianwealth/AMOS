@@ -42,6 +42,13 @@ def main() -> int:
     with open(os.path.join("data/health", HEARTBEAT_BASENAME), "w",
               encoding="utf-8") as fh:
         json.dump(heartbeat, fh)
+    # C4 (2026-09-19): the cadence history the alive tile reads — one row
+    # per cycle, append-only (the heartbeat above is overwritten).
+    try:
+        from adaptive_apex.health.watcher import append_cadence
+        append_cadence("data/health", heartbeat)
+    except Exception:            # reporting never breaks the cycle
+        pass
 
     if receipts or seeded:
         print(f"{day}: watcher cycle — {len(receipts)} alarm(s)"
