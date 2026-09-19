@@ -37421,3 +37421,6 @@ on every status. The reading itself is the finding: allocator learned
 as the loop looked), shadow learned (8 of 40 lost, 80 % win share), tier
 budget and frontier waiting, judge / data gate / lessons / findings recorded
 only.
+
+*Dated note, 2026-09-19 (addendum 339, hashes):* committed — this repo
+7f65ce9; charter a163128. Next: C10 (read-only inspectors), research first.
