@@ -77,7 +77,10 @@ SLICE = ("heartbeats", "alive", "checkers", "joints", "harmony", "wip",
          "plan",
          # A3b (2026-09-19, charter build order): per-strategy R-CL-16
          # stop-out distance per paper leg (CR-034 proposed).
-         "stopouts")
+         "stopouts",
+         # D2 (2026-09-19, charter build order): lessons keyed per RECORD —
+         # the forward lessons ledger by strategy id (CR-035 proposed).
+         "lessons")
 
 #: The governance vault (ARCH-06 and the DR/FIX records). READ ONLY here:
 #: the vault is reference, this repo is code and evidence — nothing is ever
@@ -310,6 +313,8 @@ SECTION_SOURCES = {
     "plan": ["<charter>/state/inputs.jsonl"],
     # A3b: the paper legs' equity histories and their instruments.
     "stopouts": ["data/tester/t1_state.jsonl", "data/tester/registry.jsonl"],
+    # D2: the tester's forward lessons ledger, keyed by strategy id.
+    "lessons": ["data/forward/lessons.jsonl"],
 }
 
 
@@ -2394,6 +2399,61 @@ def _stopouts(root: str) -> Optional[list]:
     return out
 
 
+def _lessons(root: str, per_strategy: int = 5, window: int = 5000) -> Optional[dict]:
+    """D2 (charter build order, 2026-09-19; CR-035 proposed): a lesson keyed
+    per RECORD. The forward lessons ledger is keyed by strategy id (a lesson
+    is "filed against the runner and the data, never the recipe" — its own
+    words); REAL rows only, newest `per_strategy` per strategy, counts and
+    the cause mix. The chained subset with a named response route is
+    `learned` (CR-007) — this is the wider record the page's per-record
+    controls open. Absent ledger -> None (key omitted); a lesson keyed to a
+    component or an inbox item does not exist and the page says so."""
+    path = os.path.join(root, "data/forward/lessons.jsonl")
+    if not os.path.exists(path):
+        return None
+    # FOUND at the first live emit: _tail_jsonl reads the last 200 KB, which
+    # is ~half this ledger (472 of 934 REAL rows). The ledger is small; read
+    # every row and window by ROW COUNT, as the note says.
+    rows = []
+    try:
+        with open(path, encoding="utf-8", errors="replace") as fh:
+            for line in fh:
+                line = line.strip()
+                if not line:
+                    continue
+                try:
+                    rows.append(json.loads(line))
+                except json.JSONDecodeError:
+                    continue
+    except OSError:
+        return None
+    rows = rows[-window:]
+    real = [r for r in rows if r.get("kind") == "REAL"]
+    by: dict = {}
+    for r in real:
+        by.setdefault(str(r.get("strategy_id") or "?"), []).append(r)
+    strategies = {}
+    for sid, v in sorted(by.items()):
+        strategies[sid] = {
+            "n": len(v),
+            "unresolved": sum(1 for r in v if not r.get("resolved")),
+            "recent": [{"id": r.get("lesson_id"), "date": r.get("date"),
+                        "cause": r.get("cause"),
+                        "statement": str(r.get("statement") or "")[:200],
+                        "route": r.get("response_route"),
+                        "resolved": bool(r.get("resolved"))}
+                       for r in v[-per_strategy:][::-1]]}
+    causes: dict = {}
+    for r in real:
+        c = str(r.get("cause") or "?")
+        causes[c] = causes.get(c, 0) + 1
+    return {"count": len(real), "strategies": strategies, "causes": causes,
+            "window": f"last {window} ledger rows, REAL kind only",
+            "note": "keyed by strategy id — the ledger's own key; no lesson is "
+                    "keyed to a component or an inbox item (stated, not "
+                    "invented); the chained subset is `learned` (CR-007)"}
+
+
 def _vault_title(rel: str) -> str:
     base = os.path.splitext(os.path.basename(rel))[0]
     base = re.sub(r"^S\d+-", "", base)
@@ -2704,6 +2764,7 @@ def build_l(root: str = REPO, now: Optional[float] = None) -> Optional[dict]:
     }
     obj["plan"] = _plan(obj, now)        # B-036, CR-033 proposed (reads envelopes + money above)
     obj["stopouts"] = _stopouts(root)    # A3b, CR-034 proposed
+    obj["lessons"] = _lessons(root)      # D2, CR-035 proposed
     obj["asOf"] = _as_of(root, now)
     obj["tick"] = _tick(now, sum(1 for k, v in obj.items()
                                  if v is not None and k != "meta") + 2)

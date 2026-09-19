@@ -36766,3 +36766,64 @@ LOOSE ENDS, WITH OWNERS
     hence a ruling to raise, not taken here.
 
 STATUS: B5 DONE. Committed (hash in the dated note below).
+
+
+## Addendum 330 — CHARTER UI TRACK, FOURTH SESSION (continued): D2 — A LESSON KEYED PER RECORD; every LEARN control opens the record's own material and states the absence where none is keyed (2026-09-19)
+
+Follows addendum 329. This repo: `l_emitter.py` (`_lessons`, `L.lessons`),
+`tests/test_l_emitter_lessons.py` (+3). Charter: `learnRec` and the
+per-record controls, sweep +6, mc_render PR16 + --plant-lessons, CR-035
+PROPOSED, register, build order addendum 11.
+
+THE GAP (B-025 / B-046 / B-052, measured 2026-09-18): every LEARN opened a
+static topic shelf; the trial registry's shelf said "58 raw attempts
+collapse to 41 effective" beside a registry reading raw 92,088; the
+records page printed "41 effective" and "2 matured" as literals. Measured
+before building: the estate HAS a per-record store — data/forward/
+lessons.jsonl, 934 REAL rows keyed by strategy id across 10 strategies
+(intake_mismatch 746, data_revision 188; none resolved); `learned`
+(CR-007) carries only the chained subset. What the mechanism does that no
+check requires: the per-record control opens the RECORD'S OWN material —
+a strategy's ledger lessons, the registry's live counts, the effect rows,
+a component's own first docstring sentence (C9's registry), an inbox
+item's own three depths and the lessons of any strategy it names — and
+where no lesson is keyed to the record (a part, an item naming no
+strategy) it says so; the topic shelf survives for aisle headings only.
+
+RULINGS SELF-RESOLVED: the ledger's own key (strategy id) decides what a
+lesson attaches to — B-025's open shape question is answered by the
+record, not by a design choice; parts and items get their own words plus
+a stated absence. SURFACED with CR-035: whether the ledger should gain a
+component key; the "evidence points" currency (B-016's class) untouched.
+
+BUILT. `_lessons`: every row read (the tail reader saw 472 of 934 — its
+200 KB window — found at the first live emit, fixed the same hour), REAL
+only, newest five per strategy, counts, the cause mix, the window stated;
+absent ledger omits the key. Charter: `lessonsFor` / `lessonsLine` /
+`learnRec` / `lrec`; the strategy dossier's lessons row; the two records
+shelves read the emitted counts; every component row and every inbox row
+carries LEARN; the invented registry figure in the shelf prose removed.
+Sweep 321/0 → 327/0; PR16 GREEN, plant RED (3); FORBIDDEN_SRC carries the
+three literals (the shelves render behind the desk panel, so a rendered-
+text listing would have been theatre — A13 applied to my own list).
+
+DEFECTS FOUND, KEPT AS DATED NOTES
+  1 my historical comment quoted the literal it removed (the injector's
+    guard caught it — the third time this session; a comment that names
+    a forbidden string IS the string to a scanner).
+  2 the effects shelf closes three lines down; the shelves render inside
+    the desk panel (the sweep must open it); under the fixture the
+    registry count IS 41, so the check asserts the emitted word and the
+    source, not the absence of the number.
+  3 the tail reader's byte window (above).
+
+SUITE: **4,694 passed / 7 skipped / 1 failed (test_l_metamorphic
+one_extra_fill — the live-store class of addendum 312/329, the loop
+judging at full speed)** on 4,702 collected; +3 lessons pins; 0
+regressions. Charter: sweep 327/0 · audit GREEN · mc_adapter GREEN ·
+mc_render GREEN PR1–PR16 · check_contract GREEN (65 live keys).
+
+STATUS: D2 DONE. The register's Tier D is closed; Tier C's remainder
+(C2 check runner, C3 learners, C4 alive cadence, C5 crew probes, C6 crew
+narrative, C9–C11) is what remains, with Q1/Q2, B-016's class, B-076 and
+five proposed CRs (031–035) for Hussain. Committed (hashes below).
