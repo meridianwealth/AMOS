@@ -37188,3 +37188,10 @@ skipped / 0 failed** on 4,734 (16:45 wall); +5 inbox pins; 0 regressions.
 Charter: sweep **363/0** · audit GREEN · mc_render **GREEN PR1–PR20** (run
 alone), `--plant-inbox` RED (PR20 only) · check_contract GREEN. MC:
 mc_inbox_state 300 GREEN / oldest-wins plant RED 105.
+
+*Dated note, 2026-09-19 (addendum 337, hashes; session close):* committed —
+this repo 4cd7884; charter 02c5616. The session stopped here on context,
+not on a block: C3 (the learner-measurement store) is the next build and
+needs its own research pass (held-out drift, update cadence, forgetting
+curves — H32); C9 sits behind it; C10's read-only inspectors are the
+other open Tier C item. Nothing is half-built.
