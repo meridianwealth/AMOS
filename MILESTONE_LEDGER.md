@@ -37340,3 +37340,84 @@ posted nothing (B-076 unchanged, Hussain's).
 
 *Dated note, 2026-09-19 (addendum 338, hashes):* committed — this repo
 c17ecfc; charter 73a478d. Next: C9 (learning-from-failures surface), research first.
+
+
+## Addendum 339 — CHARTER UI TRACK, FIFTH SESSION: C9 — WHAT EACH LOOP DID WITH ITS FAILURES, one line per mechanism from its own record; learned only where the effect is measured (2026-09-19)
+
+Follows addendum 338. This repo: `adaptive_apex/reporting/failure_learning.py`
+(new; `lines`, `project`, `allocator_line`, `shadow_line`, `frontier_line`,
+`judge_line`, `data_gate_line`, `lessons_line`, `health_line`,
+`tier_budget_line`, `STATUSES`), `l_emitter.py` (SLICE + SECTION_SOURCES +
+build_l: `failureLearning`), `scripts/mc_failure_learning.py` (MC gate),
+`tests/test_failure_learning.py` (+6). Charter: page (`FLWORD`, `flObj`,
+`flBadge`, `flTone`, `flRows`, `flShelf` on the strategies page under the
+A9/A10 rows), sweep +5 (371 → 376), mc_render PR22 + `--plant-fl`, CR-042
+PROPOSED, `research/R-C9-failure-learning.md`, register B-060 (2) FIXED,
+build order addendum 20.
+
+THE GAP (B-060 item 2): nothing joined a failure record to the response its
+loop's mechanism made and to a measured effect; the two keys that answered
+"what changed" were curated literals in the emitter. What the mechanism does
+that no check requires: every line names its source file and the
+mechanism's OWN record of its response, so a figure can be checked against
+the row that carries it; a status is one of three words and *learned*
+requires a measured effect, so a count of failures can never read as
+learning; an absent store is listed, never drawn; and the live reading
+makes the estate's actual state visible — two mechanisms learn, two wait on
+a named date or precondition, four record and do not act (0 of 949 lessons
+resolved; 0 of 403 work orders closed; no route chosen on 22 parked
+instruments; no family with enough scored members to fade).
+
+RULINGS SELF-RESOLVED (a priori, stated): the fruitless-arm floor (1,000
+looks — the exploration term alone spends about that before depletion
+tells); the three status words; the eight mechanisms (each with a record of
+its own today). SURFACED (CR-042): the lessons ledger has no resolution
+mechanism; H33 roots are keyed by process class and findings by gap class;
+`remedy` / `effects` stay curated until a CR retires them.
+
+MC: scripts/mc_failure_learning.py — 300 worlds GREEN (I1 learned-only-when-
+measured, I2 unresolved-never-learned, I3 absent-listed, I4 counts);
+`--plant-recorded-as-learned` RED in 293 of 300.
+
+DEFECTS FOUND, KEPT AS DATED NOTES
+  1 first contact: `bg_data_gate.json` carries `untestable_cells` as a LIST;
+    the first fold crashed every emit in the targeted run (51 failures, one
+    cause). Accepted as list or count; the H33 class recurs and is counted.
+  2 the metamorphic pair failed twice while `bg_failures.jsonl` grew 3,235 →
+    3,237 and the hunt plans 24 → 25 during the run; two consecutive folds
+    and two consecutive emits were byte-identical when diffed directly, and
+    the pair passed alone on the rerun. The addendum-312 class; this key
+    reads the same fast-moving stores `loops` and `posts` already read.
+  3 the page anchor for the databank heading used an escaped dash where the
+    page carries the character; the assert stopped the patch before any
+    write (single-line anchors, as ruled; a real character where the page
+    has one).
+
+SUITE / GATES / LIVE: dated notes below (the suite was running when this
+addendum was written).
+
+STATUS: C9 DONE. Remaining Tier C: C10. Q1/Q2, B-016's class, B-076
+(Hussain); CRs 031–042 for Hussain.
+
+*Dated note, 2026-09-19 (addendum 339, the verdicts):* full suite after C9 —
+**4,747 passed / 7 skipped / 0 failed** on 4,754 collected (10:39 wall); +6
+failure-learning pins and +3 chaos parametrisations (the three stores newly
+declared in SECTION_SOURCES: frontier.json, bg_data_gate.json,
+work_orders.jsonl); 0 regressions; the metamorphic pair passed this run.
+Charter: sweep **376/0** (371 → 376) · audit GREEN · check_contract GREEN
+(62 required keys; the key additive) · mc_render **GREEN PR1–PR22** (run
+alone; PR2 now over 69 keys), `--plant-fl` RED (PR22 only, the page
+restored). MC: mc_failure_learning 300 GREEN / recorded-as-learned plant RED
+293.
+
+*Dated note, 2026-09-19 (addendum 339, the live proof):* the emitter daemon
+was back on its own cadence (seq 6825 → 7062 between the hand emits) and
+already carried the key. `verify/research/live_proof_c9.js` on the real
+page (bridge 8787): served counts learned 2 · recorded only 4 · waiting 2;
+the strategies-page shelf rendered the same three counts, eight source
+paths and the lessons line's "nothing closes" verbatim; served == rendered
+on every status. The reading itself is the finding: allocator learned
+(focus 16/8,944 vs shadow 0/104,818 — the counts moved during the session
+as the loop looked), shadow learned (8 of 40 lost, 80 % win share), tier
+budget and frontier waiting, judge / data gate / lessons / findings recorded
+only.

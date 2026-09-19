@@ -87,6 +87,11 @@ SLICE = ("heartbeats", "alive", "checkers", "joints", "harmony", "wip",
          # estate's own word (CR-041 proposed). `learners` (CR-015) is
          # derived from the same fold.
          "learnerCards",
+         # C9 (2026-09-19, charter build order; B-060 item 2): what each loop
+         # DID with its failures, from the loops' own records - failed ->
+         # response -> effect, learned only where the effect is measured
+         # (CR-042 proposed).
+         "failureLearning",
          # B-036 (2026-09-19, charter build order): the signed plan — a
          # bounded standing authorisation read from the ledger (CR-033).
          "plan",
@@ -333,6 +338,15 @@ SECTION_SOURCES = {
     "probes": ["data/health/harness_ledger.jsonl"],
     # C3: the learner report cards fold the H32 receipts on the same ledger.
     "learnerCards": ["data/health/harness_ledger.jsonl"],
+    # C9: one line per failure-response mechanism, from its own record.
+    "failureLearning": ["data/loop_state/bg_hunt_allocation.jsonl",
+                        "data/loop_state/bg_failures.jsonl",
+                        "data/loop_state/bg_data_gate.json",
+                        "data/prospecting/fabric_ledger.jsonl",
+                        "data/prospecting/frontier.json",
+                        "data/forward/lessons.jsonl",
+                        "data/health/findings.jsonl",
+                        "data/health/work_orders.jsonl"],
     # C6: one post per crew from that crew's own ledger, stamp verbatim.
     "posts": ["data/prospecting/fabric_ledger.jsonl",
               "data/loop_state/bg_passes.jsonl",
@@ -2823,6 +2837,11 @@ def build_l(root: str = REPO, now: Optional[float] = None) -> Optional[dict]:
     from adaptive_apex.reporting import learner_projection as _lp
     obj["learnerCards"] = _lp.project(root)
     obj["learners"] = _lp.binary(obj["learnerCards"])
+    # C9 (CR-042 proposed): what each loop did with its failures, one line
+    # per mechanism from its own record; an absent store is listed under
+    # `absent`, never drawn.
+    from adaptive_apex.reporting import failure_learning as _fl
+    obj["failureLearning"] = _fl.project(root)
     obj["asOf"] = _as_of(root, now)
     obj["tick"] = _tick(now, sum(1 for k, v in obj.items()
                                  if v is not None and k != "meta") + 2)

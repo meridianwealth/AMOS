@@ -485,3 +485,10 @@ C3, ledger addendum 338):* one pointer, per this file's rules.
 | Question | Where the answer lives |
 |---|---|
 | **Is each learner getting smarter, per question, and which answers are UNMEASURED?** | the H32 receipts on the harness ledger (`H32.<loop>.<question>`, filed by the three analyzers in `adaptive_apex/health/learning_health.py` at the weekly heavy run, or on demand by `scripts/run_learner_measurement.py` marked manual), folded per learner by `adaptive_apex/reporting/learner_projection.py` into the emitted `learnerCards` key — newest heavy day, the estate's word, an explicit unmeasured state; the binary `learners` key is derived from the same fold. The spec learners no analyzer covers are listed by name in that key, never drawn as cards. The MC gate is `scripts/mc_learner_cards.py` |
+
+*Dated addition, 2026-09-19 (append, not a table edit; charter build order
+C9, ledger addendum 339):* one pointer, per this file's rules.
+
+| Question | Where the answer lives |
+|---|---|
+| **What did each loop DO with its failures, and did anything measurably change?** | `adaptive_apex/reporting/failure_learning.py` — one line per mechanism (the hunt allocator's depleted arms and focus, the tier budget's boundary, the judge's family-fade block, the data gate's refusals, the fabric's shadow promotions and frontier, the forward lessons' `resolved` flags, the health estate's work orders) read from that mechanism's OWN record, emitted as the `failureLearning` key with a status that reads learned only where the effect is measured; an absent store is listed, never drawn. The curated `remedy` and `effects` keys are record restatements, not readings. The MC gate is `scripts/mc_failure_learning.py` |
