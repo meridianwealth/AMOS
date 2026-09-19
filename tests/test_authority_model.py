@@ -197,7 +197,11 @@ def test_every_resolution_records_the_mapping_version():
 
 
 def test_d1_g6_confers_a4_and_no_prior_gate_does():
-    """Closes E1 — §21 mapped Controlled to "A3/A4", so A4 (parameter
+    """ARCH-06 §50: where A4 belongs is a Governance and Review Board decision
+    (the module's own governance note); this pins the stated DEFAULT, flagged
+    for ratification, not a settled ruling (B6, 2026-09-19).
+    
+    Closes E1 — §21 mapped Controlled to "A3/A4", so A4 (parameter
     self-adaptation) was reachable through G4, a gate that never reviewed it."""
     assert gates_conferring(AuthorityClass.A4) == (Gate.G6,)
     assert STAGE_RULES[2].max_authority is AuthorityClass.A3   # not A3/A4
@@ -224,7 +228,10 @@ def test_d2_micro_live_requires_g4_and_g5_in_that_order():
 
 
 def test_d3_recovery_is_pinned_to_a0_from_every_authority_class():
-    """Closes E3. §30 protected only *capital* authority on recovery, which
+    """ARCH-06 §12 (amended v1.1): no authority class is restored by recovery,
+    restart or reconfiguration — pinned here (B6, 2026-09-19).
+    
+    Closes E3. §30 protected only *capital* authority on recovery, which
     left A4 adaptive authority restorable by an incident — and an incident is
     exactly when authority should be at its lowest."""
     for held in AuthorityClass:
@@ -232,7 +239,10 @@ def test_d3_recovery_is_pinned_to_a0_from_every_authority_class():
 
 
 def test_d4_authority_expires_to_a0_from_every_authority_class():
-    """Closes E4. Not to the previously-held class, not silently renewed —
+    """ARCH-06 §12 (amended v1.1): delegated authority expires to A0 and is
+    restored only by explicit re-grant — pinned here (B6, 2026-09-19).
+    
+    Closes E4. Not to the previously-held class, not silently renewed —
     otherwise expiry is not a control."""
     for held in AuthorityClass:
         assert authority_after_expiry(held) is AuthorityClass.A0

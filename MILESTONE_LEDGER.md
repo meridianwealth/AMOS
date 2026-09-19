@@ -36513,3 +36513,63 @@ LOOSE ENDS, WITH OWNERS
     C8b deferred on ownership.
 
 STATUS: A3b DONE. Both repos committed (hashes in the dated note below).
+
+*Dated note, 2026-09-19, same session (append; addendum 325):* committed as OneClick `4c54865` and charter `f3487c3`. Next: B6.
+
+
+## Addendum 326 — CHARTER UI TRACK, FOURTH SESSION (continued): B6 RESOLVED BY READING — two of the six "unpinned" sections were already pinned and now cite ARCH-06; four were the vault walk counting other documents' section numbers, recorded misnumberings, and ITSELF; the walk is corrected and live "pinned by no test" is zero (2026-09-19)
+
+Follows addendum 325. This repo: `l_emitter.py` (`_vault_walk`),
+`tests/test_l_emitter_vault_walk.py` (+4), `tests/test_authority_model.py`
+(three docstrings, by function identity). Charter: register (B6, B-077),
+build order addendum 7.
+
+THE FINDING (B-077). Every code file the walk credited with implementing
+the six sections was read at the citing line. S12 and S50 are real
+(`governance/authority.py`: the authority classes, expiry and recovery to
+A0; the Board's D1 default) and were already pinned by
+test_authority_model's D3/D4/D1 tests — which now cite ARCH-06 in their
+docstrings. S20 and S24 were "STRATEGY_HISTORY.md S20/S22/S24" — another
+document's numbers. S22 was "AMOS S22 regime states" — a RECORDED
+misnumbering (contracts/regime.py:142, 2026-08-13: the vocabulary is
+S21's; family_c.py byte-pinned). S11 was "no re-implementation in
+throwaway scripts" — not the Capability Map (source unidentified). Then
+the fix's own first run found a THIRD over-count: the exclusion list in
+the emitter named sections and the walk credited l_emitter.py with
+implementing them; and the walk's pins plant section symbols in temp
+worlds, so their source file had read as tests pinning S1/S2/S3/S10 on the
+live estate since B3 was built.
+
+BUILT. `WALK_OTHER_DOC_TOKENS` (a section symbol qualified by another
+document's name on the line counts apart as other_doc_refs);
+`WALK_KNOWN_MISNUMBERED` (keyed by the FILES that carry or discuss the
+record, with the record; reported as misnumbered_refs, never counted; a
+new entry is a dated finding); `WALK_SELF_EXCLUDE` (the instrument does not
+measure itself); the emit's generated_from states all three limits;
+discussion text in the instrument uses the S-form the walk ignores.
+Pins: three planted worlds (another document's number; a recorded
+misnumbering; the walk's own files) and a live test of the six.
+
+MEASURED, LIVE, before → after: implemented-and-pinned 33 → 30 ·
+pinned-by-no-test 6 → 0 · register-only 9 → 13 · uncited 7 → 8 (S10
+joined: its only "citation" was the walk's own pins file). B5's class now
+holds S10, S26, S38, S42, S45, S47, S48, S49.
+
+RULINGS SELF-RESOLVED: no test is owed for a section whose only citation
+was another document's number or a recorded misnumbering — the build
+order's own "stated reason" branch; the walk, not the sections, was the
+gap (R3: the mechanism built is the instrument's honesty, which no
+scenario required).
+
+SUITE: 4,678 / 7 (4,685) → **4,682 passed / 7 skipped / 0 failed (4,689
+collected)**; +4 walk pins; 0 regressions. Charter: sweep 318/0 · audit
+GREEN · mc_adapter GREEN · mc_render GREEN PR1–PR14 · check_contract GREEN.
+
+LOOSE ENDS, WITH OWNERS
+  1 The source document of kill_criteria's "S11" rule — a reader who knows
+    it can name it in WALK_KNOWN_MISNUMBERED's basis (engineering).
+  2 B5 (8 uncited sections → one work order each, the nightly's class) —
+    deferred with C8b on ownership of the health package.
+  3 Next: D1's depth strings against the 13 keyed sections (content).
+
+STATUS: B6 DONE. Both repos committed (hashes in the dated note below).

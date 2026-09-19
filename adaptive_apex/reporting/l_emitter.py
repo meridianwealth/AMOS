@@ -2393,7 +2393,14 @@ def _vault(vault_root: Optional[str] = None,
                                f"({', '.join(walk['code_roots'])}) and "
                                f"{walk['test_files']} test files; register "
                                f"{walk['register_status']}; prose citations "
-                               "(\"section 46\") are NOT counted"),
+                               "(\"section 46\") are NOT counted. A §N "
+                               "qualified by another document's name "
+                               "(STRATEGY_HISTORY, MILESTONE_LEDGER, "
+                               "checklists, ACS-/SAS-) is that document's "
+                               "section, not a citation; recorded "
+                               "misnumberings are reported apart, never "
+                               "counted; the walk does not count its own "
+                               "module or its own pins."),
             "vault_root": vault_root.replace("\\", "/"),
             "ref_edges_total": sum(len(v) for v in g.refs.values())}
 
@@ -2409,6 +2416,38 @@ def _vault(vault_root: Optional[str] = None,
 WALK_CODE_ROOTS = ("adaptive_apex", "scripts", "tools")
 WALK_TEST_ROOTS = ("tests",)
 
+#: B6 (charter build order, 2026-09-19): a `§N` on a line that names ANOTHER
+#: document is that document's section, not ARCH-06's. Found by reading the
+#: six "implemented, pinned by no test" sections: S20, S22 and S24 were
+#: "implemented" by STRATEGY_HISTORY.md's own S20/S22/S24; the two reconstructed
+#: standards cite themselves as ACS-§NN / SAS-§NN (CLAUDE.md, 2026-09-10).
+#: Such lines are counted apart (`other_doc_refs`), never as a citation.
+WALK_OTHER_DOC_TOKENS = ("STRATEGY_HISTORY", "MILESTONE_LEDGER", "Checklist",
+                         "checklist", "CLAUDE.md", "ACS-§", "SAS-§")
+#: The instrument does not measure itself: this module (which names sections
+#: to exclude) and its own pins (which plant section numbers) are outside the
+#: walk. Found 2026-09-19 when the B6 exclusion list itself read as "code
+#: citing S22" and the walk's pins as "tests pinning S1/S2/S3".
+WALK_SELF_EXCLUDE = ("adaptive_apex/reporting/l_emitter.py",
+                     "tests/test_l_emitter_vault_walk.py")
+#: Recorded content misnumberings: a bare section symbol whose surrounding
+#: words name something the section does not hold. Keyed by the FILES that
+#: carry or discuss the record, with the record that found it. Reported
+#: (`misnumbered_refs`), never counted. A new entry is a dated finding.
+WALK_KNOWN_MISNUMBERED = {
+    22: (("adaptive_apex/contracts/regime.py",
+          "adaptive_apex/scenarios/family_c.py",
+          "adaptive_apex/scenarios/apex_harness_m11.py",
+          "adaptive_apex/runtime/pause_state.py"),
+         "adaptive_apex/contracts/regime.py:142 — 'AMOS S22' is the regime "
+         "vocabulary, which S21 holds; S22 is Resource Allocation (recorded "
+         "2026-08-13; family_c.py byte-pinned; the four files discuss that "
+         "record)"),
+    11: (("adaptive_apex/strategy_testing/kill_criteria.py",),
+         "'no re-implementation in throwaway scripts' is not in S11 "
+         "Capability Map (source document unidentified; found 2026-09-19)"),
+}
+
 
 def _vault_walk(repo_root: str, sections) -> dict:
     """Per section: code files citing `§N`, test files citing it, packages
@@ -2421,11 +2460,36 @@ def _vault_walk(repo_root: str, sections) -> dict:
             base = os.path.join(repo_root, r)
             for dp, dn, fn in os.walk(base):
                 dn[:] = [d for d in dn if d not in ("__pycache__", ".git")]
-                out.extend(os.path.join(dp, f) for f in fn if f.endswith(".py"))
+                for f in fn:
+                    if not f.endswith(".py"):
+                        continue
+                    full = os.path.join(dp, f)
+                    rel = os.path.relpath(full, repo_root).replace("\\", "/")
+                    if rel in WALK_SELF_EXCLUDE:
+                        continue
+                    out.append(full)
         return out
     code, tests = _files(WALK_CODE_ROOTS), _files(WALK_TEST_ROOTS)
     pats = {n: re.compile("§\\s?%d(?!\\d)" % n) for n in sections}
     hits = {n: {"code": [], "tests": []} for n in sections}
+    other = {n: set() for n in sections}
+    misnum = {n: set() for n in sections}
+
+    def _classify(line: str, m, n: int, rel: str) -> str:
+        """'cite' | 'other' | 'misnumbered' for one §N match on one line."""
+        head = line[:m.start()]
+        if head.endswith("ACS-") or head.endswith("SAS-"):
+            return "other"
+        for tok in WALK_OTHER_DOC_TOKENS:
+            if tok.endswith("§"):
+                continue
+            if tok in head:
+                return "other"
+        km = WALK_KNOWN_MISNUMBERED.get(n)
+        if km and rel in km[0]:
+            return "misnumbered"
+        return "cite"
+
     for kind, files in (("code", code), ("tests", tests)):
         for f in files:
             try:
@@ -2436,8 +2500,18 @@ def _vault_walk(repo_root: str, sections) -> dict:
                 continue
             rel = os.path.relpath(f, repo_root).replace("\\", "/")
             for n, pat in pats.items():
-                if pat.search(text):
+                if not pat.search(text):
+                    continue
+                kinds = set()
+                for line in text.split("\n"):
+                    for m in pat.finditer(line):
+                        kinds.add(_classify(line, m, n, rel))
+                if "cite" in kinds:
                     hits[n][kind].append(rel)
+                if "other" in kinds:
+                    other[n].add(rel)
+                if "misnumbered" in kinds:
+                    misnum[n].add(rel)
     # register claims: package -> ["S46 domain H", ...] -> section numbers
     reg_pkgs = {n: [] for n in sections}
     reg_status = "ABSENT"
@@ -2469,6 +2543,10 @@ def _vault_walk(repo_root: str, sections) -> dict:
             state = "no repo artefact cites it"
         per[n] = {"code_refs": {"files": len(c), "sample": sorted(c)[:3]},
                   "test_refs": {"files": len(t), "sample": sorted(t)[:3]},
+                  "other_doc_refs": len(other[n]),
+                  "misnumbered_refs": ({"files": sorted(misnum[n]),
+                                        "basis": WALK_KNOWN_MISNUMBERED[n][1]}
+                                       if misnum[n] else None),
                   "register_pkgs": r, "state": state}
     return {"per_section": per, "code_files": len(code),
             "test_files": len(tests), "code_roots": list(WALK_CODE_ROOTS),
