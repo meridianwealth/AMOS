@@ -485,3 +485,13 @@ by nothing, said so).
 
 **Surfaced with CR-034:** the seed; whether the T2 station should persist the
 per-leg figure it could compute (default: the projection, memoised).
+
+
+# ADDENDUM 7 — 2026-09-19, fourth session (continued): B6 DONE by reading; the walk corrected (B-077)
+
+| Item | Now |
+|---|---|
+| B6 | **DONE** — two sections (§12, §50) were already pinned and the tests now cite them; four were the walk over-counting other documents' numbers and recorded misnumberings — no test owed, reason stated (register) |
+| **B-077 NEW → FIXED** | the walk excludes another document's §N, recorded misnumberings, and its own module and pins; live "pinned by no test" is 0 |
+| B5 | now 8 uncited sections (§10 joined honestly: its only citation was the walk's own pins file) — deferred with C8b on ownership |
+| D1 | next |

@@ -236,3 +236,12 @@ C8b when the backend session's loop_background.py is committed.
 `--plant-stopout`. Baseline now: **sweep 318/0** · mc_render PR1–PR14 · OneClick
 **4,678 / 7**. Every live paper leg is below the floors today; the row says so.
 Next in order: B6, then D1's strings.
+
+*Dated note, 2026-09-19:* addendum 325 committed as OneClick `4c54865` and charter `f3487c3`.
+
+*Dated update, 2026-09-19 (same session; addendum 326):* B6 DONE by reading —
+the vault walk was over-counting (B-077: other documents' section numbers,
+recorded misnumberings, and its own module and pins); corrected, pinned, live
+"pinned by no test" is 0. Baseline: sweep 318/0 · mc_render PR1–PR14 · OneClick
+**4,682 / 7**. Next: D1's depth strings. B5 and C8b wait on the backend session's
+tree being committed.

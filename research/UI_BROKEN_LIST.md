@@ -3000,3 +3000,52 @@ REFUSED by the resampler (its 100-period floor) — the module now states
 that floor as unmeasured; two pin tolerances were tighter than the module's
 six-decimal rounding (three roundings compound to 1e-6 exactly) — widened
 to what the arithmetic allows, recorded.
+
+# DISPOSITIONS — 2026-09-19, fourth session (continued): B6 the six "implemented, pinned by no test" sections
+
+## B6 — resolved by reading, and the reading found the walk over-counting (B-077)
+
+**Method:** every code file the vault walk credited with implementing §11,
+§12, §20, §22, §24 and §50 was read at the citing line. The finding:
+
+| § | what the "citation" was | disposition |
+|---|---|---|
+| 12 | `governance/authority.py` — A0…A5 classes, expiry and recovery to A0 | REAL. Already pinned by `test_d3_recovery_is_pinned_to_a0…` and `test_d4_authority_expires_to_a0…`; the two docstrings now cite ARCH-06 §12 (edited by function identity) |
+| 50 | `governance/authority.py` — D1 (A4 behind G6) "belongs to the Governance and Review Board under §50" | REAL, a governance note. `test_d1_g6_confers_a4…` now cites §50: it pins the stated DEFAULT, flagged for ratification |
+| 20, 24 | `execution/cost_registry.py`, `features/execution.py` — "STRATEGY_HISTORY.md §20/§22/§24" | NOT ARCH-06: another document's section numbers |
+| 22 | `contracts/regime.py`, `scenarios/family_c.py`, `apex_harness_m11.py`, `runtime/pause_state.py` — "AMOS §22 regime states" | a RECORDED misnumbering (regime.py:142, 2026-08-13): the regime vocabulary is §21's; §22 is Resource Allocation; family_c.py is byte-pinned, so the comments stay |
+| 11 | `strategy_testing/kill_criteria.py` — "§11's no re-implementation in throwaway scripts" | not §11 Capability Map (source document unidentified) — a second misnumbering, found today |
+
+**So four of the six were never implemented; they were the walk counting any
+`§N`.** No test is owed for them (the build order's other branch: a stated
+reason). What IS owed is the walk telling the truth.
+
+## B-077 — the vault walk counted other documents' sections, recorded misnumberings, and ITSELF (NEW, FIXED)
+
+**Basis: MEASURED** (the table above, and then the fix's first run).
+Three over-counts in one instrument:
+1. a `§N` qualified by another document's name on the same line
+   (STRATEGY_HISTORY, MILESTONE_LEDGER, checklists, CLAUDE.md, the
+   standards' `ACS-§NN` / `SAS-§NN`) counted as an ARCH-06 citation;
+2. recorded content misnumberings counted as implementations;
+3. **the walk counted its own module and its own pins**: the first fix
+   listed the misnumberings in the emitter with `§22` / `§11` in the text and
+   the walk credited `l_emitter.py` with implementing them; the walk's pins
+   plant `§1 §2 §3` in temp worlds and their source file read as tests
+   pinning those sections on the live estate — since B3 was built.
+
+**Fixed (OneClick `l_emitter._vault_walk`):** `WALK_OTHER_DOC_TOKENS` (a
+qualified §N counts apart as `other_doc_refs`), `WALK_KNOWN_MISNUMBERED`
+(keyed by the FILES that carry or discuss the record, with the record —
+reported as `misnumbered_refs`, never counted; a new entry is a dated
+finding), `WALK_SELF_EXCLUDE` (the instrument does not measure itself); the
+emit's `generated_from` states all three limits; discussion text in the
+instrument uses the S-form the walk ignores. Pins: three planted worlds
+(another document's §N; a recorded misnumbering; the walk's own files) and
+a live test of the six. **Live tally before → after:** implemented-and-
+pinned 33 → 30 · pinned-by-no-test 6 → **0** · register-only 9 → 13 ·
+uncited 7 → 8 (§10 lost its only "citation": the walk's own pins file planting `§10` in a temp world —
+B5's class gains a member, honestly).
+
+**Prediction miss:** the first fix's own text polluted the measurement —
+found by the live states, not predicted; recorded as finding 3 above.
