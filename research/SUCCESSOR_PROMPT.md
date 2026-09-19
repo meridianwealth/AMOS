@@ -337,3 +337,61 @@ currency, B-076 (stop pid 11260). Read `research/R-C2-check-runner.md`
 and `R-C5C6-crew.md` for the shape of a build here; the traps are in the
 OneClick session memory and in the ledger's dated notes. Never overlap
 mc_render with the suite; write patches as files, never heredocs.
+
+---
+
+# SUCCESSOR INSTRUCTION BLOCK — written 2026-09-19 at the close of the fourth session (continued)
+
+You are resuming the **charter UI track** across two repos:
+- OneClick: `C:\dev\AdaptiveApex\Adaptive_Apex_OneClick_Prod` (branch `m14/kc4-spa-and-library-backtesting`; last commit 9020dad)
+- charter: `C:\dev\AdaptiveApex\apex_wiring_charter_v41\charter` (last commit 0d6562d)
+
+Interpreter: `C:\Users\info\AppData\Local\Python\pythoncore-3.14-64\python.exe` (the .venv is dead).
+
+## 1. Read, in this order, before any edit
+1. OneClick `MILESTONE_LEDGER.md` **addenda 331–337 and every dated note under them** (bottom-up).
+2. Charter `research/UI_BROKEN_LIST.md` from the *"DISPOSITIONS — 2026-09-19, fourth session (continued): C4"* heading to the end (B-013, B-027, B-078, B-029/B-050, B-079, B-076 evidence, B-031, B-080, B-022/C11).
+3. Charter `research/UI_BUILD_ORDER.md` addenda 12–18.
+4. Charter `research/R-C5C6-crew.md` and `research/R-C2-check-runner.md` — the shape of a build on this track (research → break-test → MC → build → pins → live proof → docs → commit).
+5. The dated session-close notes at the end of `research/SUCCESSOR_PROMPT.md`.
+
+## 2. Baseline — verify it before you touch anything; if any gate differs, stop and record why
+Run these sequentially, never overlapping (see §6):
+- `node scripts/sweep.js` → **SWEEP GREEN, 363 PASS**
+- `node scripts/charter_audit.js` → **AUDIT GREEN**
+- `node verify/research/mc_adapter.js` → **MC GREEN** (P2 over 13 keys)
+- `python scripts/check_contract.py` → **CHECK GREEN** (62 required keys; contract 1.11.0)
+- `node verify/research/mc_render.js` → **MC-RENDER GREEN PR1–PR20** (~5 min; bridge on 8799). Plants that must go RED: `--plant-probes`, `--plant-posts`, `--plant-check`, `--plant-inbox`.
+- OneClick `python -m pytest tests/ -q -p no:cacheprovider` → **4,727 passed / 7 skipped / 0 failed on 4,734 collected** (~17 min; run it in the background). `tests/test_l_metamorphic.py` may flake on live stores while the creation loop judges (addendum 312 class) — rerun it alone before calling it a regression.
+
+## 3. What is DONE and must not be rebuilt (check `tools/capability_inventory.py --check <term>` first, every time)
+C1 executor, C2 check runner (bounded envelope `args`; CMD-007 / CMD-008), C4 alive cadence, C5 crew probes (`L.probes`, incl. `components`), C6 crew posts (`L.posts`), C8b door values, C11 ledger-backed inbox state (`L.inboxState`), B-036 plan, A3b stop-outs, D1, D2, B-078, B-031, B-080, B-079 (ghost pattern). The emitter (`adaptive_apex/reporting/l_emitter.py`) carries every one of these keys; the read-side modules are `reporting/runs_projection.py`, `plan_projection.py`, `crew_projection.py`, `inbox_projection.py`. Never import the executor from the emitter (pinned by AST); reporting/ and health/ are observer prefixes.
+
+## 4. What is OPEN — the order to work
+1. **C3 learner report cards** — `L.learners` is `[]` and the emitter is RIGHT to refuse: the five `L.lq` questions (improving · disciplined · not overfitting · not frozen · forgets correctly) have no measurement store. **Research first**: what held-out drift, update cadence and forgetting curves the estate already measures (start with `data/forward/telemetry.jsonl`, `data/forward/lessons.jsonl`, `adaptive_apex/testing/`, the H32 loop-stage receipts in `data/health/loop_stage_snapshots.jsonl`), and whether any of the five can be scored honestly TODAY from those stores. Emit only what a store measures; state the rest as absent. This is the largest open build — do not start it with less than a fresh context.
+2. **C9** learning-from-failures surface — behind C3.
+3. **C10** crew shadow surfaces — the read-only inspectors (26 `moment()` toasts on the crew page; `CREWLIVE` is a literal pulse engine on the same row, recorded in R-C5C6 §6).
+4. **Q1 / Q2** (build order "Open questions carried"), **B-016's evidence-points currency** (open ruling), **B-076** (Hussain: stop the stale elevated bridge, pid 11260 — it answered every live POST this session; runs completed under the page's provisional ids).
+5. Surfaced but not yours to close: CR-031…CR-040 signatures (Hussain); the drawdown-door knife-edge reading (C8b); whether `bg_progress.jsonl` should gain a per-row stamp (CR-037); whether the inbox should gain an id (CR-040).
+
+## 5. Standing rules that bind every edit (carried verbatim, as ruled)
+- **R1 — PROVENANCE AT THE MOMENT OF PROPOSING.** State the basis for any field, parameter, threshold or figure in the same breath as the figure itself: **primary source cited**, OR **"derived from data"** with the data named, OR **"chosen a priori"** with the reasoning. **Never blank.** *(Ruled by Hussain, 2026-08-05.)*
+- **R2 — CLOSE WHEN THE EVIDENCE IS COMPLETE.** Propose the close in the same response the evidence completes — not in a later summary. Every closed item carries a **dated disposition**. **Check the record for an existing disposition before raising a ruling; if one exists, do not re-ask.** *(Ruled by Hussain, 2026-08-05.)*
+- **R3 — BUILD THE GAP, NOT THE CHECK.** Name the gap before starting; build what the gap needs, not the narrowest thing that turns a check green; state what the mechanism does that the check does not require; re-scoring gates the stage, not the build; **nothing about the check may be changed to accommodate the build** — a wrong check is §46.3's or §51's route, never taken in the same act as a build. *(Ruled by Hussain, 2026-08-11.)*
+- Charter laws: the UI never computes truth (facts flow through `state/L.json`); `contract/` is read-only — propose `contract/changes/CR-NNN.md` and stop; a FIXTURE key is a contract key; every unwitnessed value carries [SIM]; VERIFIED only from the venue; the inputs ledger is append-only; local-only bridge; standing authority bounded or refused.
+- OneClick: never regress a passing test; report collected alongside passed; edit test files by function identity only; full suite after each file changed; `MILESTONE_LEDGER.md`, `CLAUDE.md`, artifacts are append-only (strike with a dated note); no clock in a decision path; never log credentials; governance decisions are Hussain's — implement the stated default, mark provisional, surface.
+- Method as ruled 2026-09-18/19: graded research → break-test the research → MC where a distribution exists → implement modular, step by step; self-resolve rulings with research and mark them; a planted sample pass proves a wire; never block a build on evidence, only on a ruling; check the context before every build and report when it is full.
+
+## 6. Traps that cost this session gate reruns — avoid each on sight
+- **A comment, a CR, or a ledger note that quotes a forbidden literal IS the literal.** mc_render scans page source (comments included) and the emitter renders CR text into `L.inbox`. Paraphrase; never quote a FORBIDDEN string anywhere.
+- **Bash heredocs and `python -c "…"` mangle backslashes and swallow backticks.** Write every patch as a file with the Write tool and run it by path. The page is CRLF/LF mixed: anchor on single lines.
+- **Bare-count checks:** `charter_audit.js` and `tests/test_claude_md_makes_no_stale_claims.py` fire on "CMD-007 checks" / "CMD-008 runs the tests". Never let a number abut a counted noun in CHARTER.md or CLAUDE.md.
+- **Never run mc_render while the OneClick suite or a plant runs** (ERR_NO_BUFFER_SPACE); never edit the page while mc_render runs (it reloads the file). PR checks on CSS-uppercased text read innerHTML; the sweep sandbox has no innerText.
+- **Elevated processes:** the scheduled "AMOS Loop Manager" ensure restarts any daemon whose closure you edit (invisible; pid churn — never emit a heartbeat's stamp or pid); a daemon's ghost is cleared only if its script is in `daemon_manager._unmanaged()`'s pattern (now every LOOPS script, pinned). Two listeners on 8787: count them before a live POST proof.
+- **Absence claims** need the inventory + glob + newest-mtime search on record before they are said.
+
+## 7. Per-build routine (what every DONE item above followed)
+research note in `research/R-<item>.md` → `capability_inventory --check` → OneClick module + pins (+ MC gate with a plant that goes RED) → emitter key (+ `SLICE`, `SECTION_SOURCES`, a stated absence, never an omitted key) → page reads the key, states absence, computes nothing → sweep checks (+ FORBIDDEN / FORBIDDEN_SRC per A13: list a literal only where it can be measured) → mc_render PR + plant → CR-NNN PROPOSED + CHARTER.md index line → live proof on the real page (`verify/research/live_proof_*.js` are the templates) → register disposition, build-order addendum, ledger addendum with dated verdict notes and hashes → commit each repo by explicit path list (never the concurrent session's files, never `data/`).
+
+## 8. When your context is full
+Stop at a commit boundary. Append the suite line, the gate verdicts and both hashes as dated notes under the current addendum; append a dated line here; report. Nothing half-built.
