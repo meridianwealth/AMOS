@@ -88,6 +88,21 @@ const T=`;var FP="__FILE__";(function(){
  delete L.plan;PLAN_EDITED=false;render();h=document.getElementById('main').innerHTML;
  ok(h.includes('L.plan not emitted this tick')&&h.includes('unsigned proposal'),'with L.plan absent the page states it and prices the dial as an unsigned proposal (B-036)');
  DEP=1200;APP='standard';
+ // D2 (2026-09-19, CR-035): a lesson keyed per RECORD - each control opens the record's own material and
+ // states the absence where none is keyed; the records-page shelves read the live counts, not literals.
+ L.lessons={count:3,window:'w',causes:{data_revision:3},note:'n',strategies:{'S-D2':{n:2,unresolved:1,recent:[{id:'l1',date:'2026-09-18',cause:'data_revision',statement:'one signal flipped on recomputation',route:null,resolved:false}]}}};
+ learnRec(null,'strategy','S-D2');let sc=document.getElementById('srco').innerHTML;
+ ok(sc.includes('2 lessons')&&sc.includes('one signal flipped on recomputation')&&sc.includes('1 unresolved'),'a strategy LEARN opens the lessons keyed to that strategy from L.lessons (D2)');
+ learnRec(null,'strategy','S-NONE');sc=document.getElementById('srco').innerHTML;
+ ok(sc.includes('No lesson is keyed to S-NONE'),'a strategy with no keyed lesson is told so, never given a shelf (D2)');
+ learnRec(null,'part',0);sc=document.getElementById('srco').innerHTML;
+ ok(sc.includes(String(partsREG()[0][1]).slice(0,40))&&sc.includes('No lesson is keyed to a part'),'a part LEARN opens the module\u2019s own sentence and states that no lesson is keyed to a part (D2)');
+ learnRec(null,'trials','trials');sc=document.getElementById('srco').innerHTML;
+ ok(sc.includes(String(L.trials.raw))&&sc.includes(String(L.trials.eff)),'the trial-registry LEARN shows the live registry counts (D2, B-046)');
+ PG='rules';LENS='owner';panelTog();render();h=document.getElementById('main').innerHTML;panelTog();
+ ok(h.includes(L.trials.eff+' effective')&&h.includes(L.effects.length+' matured')&&src.indexOf("'41 effective'")<0&&src.indexOf("'2 matured'")<0,'the records shelves read the emitted counts (the fixture says 41 and 2) and the literals are gone from the source (D2, B-046)');
+ delete L.lessons;learnRec(null,'strategy','S-D2');sc=document.getElementById('srco').innerHTML;
+ ok(sc.includes('not emitted this tick'),'with L.lessons absent a strategy LEARN states it (D2)');
  // D1 (2026-09-19, B-066): why / alt / enf are depth-graded in every clause - four depths, Plain and Everything
  // never identical, and the constitution card changes its explanations with the dial, not only its L line.
  const d1ok=CL9.every(c=>['why','alt','enf'].every(f=>Array.isArray(c[f])&&c[f].length===4&&c[f].every(x=>typeof x==='string'&&x.length>0)&&c[f][0]!==c[f][3]&&c[f][0]!==c[f][2]));

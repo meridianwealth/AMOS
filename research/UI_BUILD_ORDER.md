@@ -525,3 +525,12 @@ if the replay is ever read as more than a read-only sensitivity.
 |---|---|
 | B5 uncited sections → work orders | **DONE** — leg (d) of the nightly's vault check; eight section-keyed findings on the live dry read; orders file once at the next nightly |
 | Remaining on this register | D2 (per-item lessons); Tier C: C2 check runner, C3 learners, C4 alive cadence, C5 crew probes, C6 crew narrative, C9, C10, C11; Q1/Q2; B-076 (Hussain); the five proposed CRs' signatures |
+
+
+# ADDENDUM 11 — 2026-09-19, fourth session (continued): D2 DONE
+
+| Item | Now |
+|---|---|
+| D2 per-item lessons | **DONE** — `L.lessons` (**CR-035 PROPOSED**), per-record LEARN on strategies, the two shelves, every component, every inbox item; absence stated where no record-keyed lesson exists |
+| Tier C remainder | C2 check runner, C3 learners, C4 alive cadence, C5 crew probes, C6 crew narrative, C9, C10, C11 — next |
+| Q1 / Q2, B-016 class (evidence points), B-076 | open |

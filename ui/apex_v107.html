@@ -2973,12 +2973,12 @@ function inboxBody(k){const items=(L.inbox||[]).map((x,i)=>({x,i,st:inboxState(x
  const grp=(lbl,st)=>{const rows=sorted.filter(o=>o.st===st);if(!rows.length)return '';
   return `<div style="padding:10px 16px 4px;font-size:10.5px;font-weight:700;letter-spacing:1.1px;color:var(--faint)">${lbl} · ${rows.length}</div>`+rows.map(o=>{
    const x=o.x,open=INBOX_OPEN===x.t;
-   return `<div class="row" tabindex="0" role="button" style="cursor:pointer" onclick="inboxOpen(${JSON.stringify(x.t)})" onkeydown="if(event.key==='Enter'||event.key===' '){event.preventDefault();inboxOpen(${JSON.stringify(x.t)})}"><span class="t"><b>${esc(x.t)}</b>${o.st==='unread'?' <span style="color:var(--accent-hi)">●</span>':''}<small>${esc([x.s1,x.s2,x.s3][k])}</small></span><span class="v">${esc(o.st)}</span><span class="c">${open?'˅':'›'}</span></div>
+   return `<div class="row" tabindex="0" role="button" style="cursor:pointer" onclick="inboxOpen(${JSON.stringify(x.t)})" onkeydown="if(event.key==='Enter'||event.key===' '){event.preventDefault();inboxOpen(${JSON.stringify(x.t)})}"><span class="t"><b>${esc(x.t)}</b> ${lrec('inbox',o.i)}${o.st==='unread'?' <span style="color:var(--accent-hi)">●</span>':''}<small>${esc([x.s1,x.s2,x.s3][k])}</small></span><span class="v">${esc(o.st)}</span><span class="c">${open?'˅':'›'}</span></div>
    ${open?`<div style="padding:2px 16px 10px;font-size:12.5px;color:var(--mut);border-bottom:1px solid var(--line)">
      <div style="margin:4px 0"><b style="color:var(--ink)">Plainly</b> · ${esc(x.s1)}</div>
      <div style="margin:4px 0"><b style="color:var(--ink)">With numbers</b> · ${esc(x.s2)}</div>
      <div style="margin:4px 0"><b style="color:var(--ink)">Everything</b> · ${esc(x.s3)}</div>
-     <div style="margin-top:6px;color:var(--faint);font-size:11px">All three depths as emitted — no lesson is attached to an inbox item yet (build order).</div></div>`:''}
+     <div style="margin-top:6px;color:var(--faint);font-size:11px">All three depths as emitted — LEARN opens this item in its own words, and the lessons keyed to a strategy it names (D2).</div></div>`:''}
    <div style="padding:0 16px 10px;border-bottom:1px solid var(--line);display:flex;gap:12px;font-size:12px">
     <span style="color:var(--accent-hi);cursor:pointer" onclick="event.stopPropagation();inboxSet(${JSON.stringify(x.t)},'read')">Read</span>
     <span style="color:var(--accent-hi);cursor:pointer" onclick="event.stopPropagation();inboxSet(${JSON.stringify(x.t)},'saved')">Save</span>
@@ -3054,7 +3054,7 @@ const LX={
  workorders:{t:'Findings become orders',s1:'Every problem found becomes a job with a name and a fence.',s2:'Each order carries evidence, a locator, a safe-change envelope, verification, and do-nots — WIP capped at 8.',s3:'H27/H30: the envelope bounds any fix; I/D/R classes resolve from the page, C/G travel with their do-nots. The cap forces severity ordering — the 80/20 mechanism.'},
  envelope:{t:'A default becomes a decision',s1:'The machine suggests limits; they only count once you sign them.',s2:'Per Sharia-approved class: slots + live capital, pre-filled from measured last-phase spend — the honest answer is one tap.',s3:'T-R18: the governor’s outer envelope binds every allocator decision; an unsigned default is flagged as WO-021, class I — only you can close it.'},
  appetite:{t:'Move the dial, see the future',s1:'Slide a risk dial and watch the honest consequences move first.',s2:'Each class × timeframe cell shows max drawdown + time-under-water; a what-if re-prices stop-out likelihood before you commit.',s3:'Adoption files a signed input that lands at the batch boundary — plans move immediately, money only ever moves through the gates.'},
- trials:{t:'Why the bar keeps rising',s1:'The more you try, the higher the bar — so luck can’t sneak through.',s2:'58 raw attempts collapse to 41 effective after clustering; every wiggle and clock is counted.',s3:'Deflated Sharpe per effective N; KC4 meters adaptive queries; counts reconcile to spawns — the shadow bench pays the same toll as the crew.'},
+ trials:{t:'Why the bar keeps rising',s1:'The more you try, the higher the bar — so luck can’t sneak through.',s2:'Raw attempts collapse to an effective count after clustering; every wiggle and clock is counted (the live figures are on the registry row).',s3:'Deflated Sharpe per effective N; KC4 meters adaptive queries; counts reconcile to spawns — the shadow bench pays the same toll as the crew.'},
  effects:{t:'What your input did',s1:'Every signature comes back later with its consequences attached.',s2:'Receipts gain an effect line at maturity — the loop from your hand to the outcome, closed.',s3:'Digest rule 3: effect reports are computed against the counterfactual ledger, so a signature’s value is measured, not assumed.'},
  targeting:{t:'Where it looks, and why',s1:'The machine explains every place it points its attention.',s2:'Rows are stamped and why-ranked: activity × extractability, crowding read, long-leg share.',s3:'P-R33/38: pins and parks carry your reason on the row and its counterfactual rank — human steering is visible, priced, and reversible.'},
  exambar:{t:'Passing was the easy part',s1:'An exam pass means it cleared today’s bar — not that it can be trusted.',s2:'Five gates, DSR, PBO, and the KC doors — then the trust report: consistency, drawdown, stagnation, wiggle.',s3:'The trust report’s four measures are the judge’s own gate outputs (R-002) — no second scoring exists, in the sandbox or anywhere.'},
@@ -3094,6 +3094,30 @@ function finLesson(k){EVP++;document.getElementById('srco').classList.remove('sh
  if(ib&&ib.st==='unread')ib.st='read';
  moment('Learned, where it applies · +1 evidence point ('+EVP+' total) — your calibration score feels this');render();}
 const AISLE_NOTE=NOTE('Read here, where it applies. Each finished lesson pays evidence points — the outcome is a sharper owner, and a sharper owner makes a smarter machine.');
+/* D2 (2026-09-19, CR-035; B-025 / B-046 / B-052): a lesson keyed per RECORD. learnRec opens the record's OWN
+   material - a strategy's lessons from L.lessons, the trial registry's live counts, the effect rows, a
+   component's own docstring sentence, an inbox item's own three depths - and states the absence where no
+   lesson is keyed to the record. The topic shelf (LX) stays for aisle headings; it is never offered as a
+   record's lesson again. The invented registry figures the shelf and the records page carried are gone (B-046). */
+function lessonsFor(sid){const ls=(typeof L!=='undefined'&&L.lessons&&L.lessons.strategies)?L.lessons.strategies:null;if(!ls)return null;return ls[sid]||{n:0,unresolved:0,recent:[]};}
+function lessonsLine(sid){const l=lessonsFor(sid);if(!l)return 'L.lessons not emitted this tick';if(!l.n)return 'no lesson is keyed to this strategy on the ledger';return l.n+' lesson'+(l.n===1?'':'s')+' on the ledger \u00b7 '+l.unresolved+' unresolved \u00b7 newest: '+String((l.recent[0]||{}).cause||'')+' ('+String((l.recent[0]||{}).date||'')+')';}
+function learnRec(ev,kind,key){ev&&ev.stopPropagation&&ev.stopPropagation();const el=document.getElementById('srco');if(!el)return;const esc=v=>String(v==null?'':v).replace(/[&<>"]/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'}[c]));let head='',body='';
+ if(kind==='strategy'){const l=lessonsFor(key);head='LESSONS KEYED TO '+esc(key);
+  if(!l)body='<div class="rowl"><span>L.lessons</span><span>not emitted this tick \u2014 no lesson can be read</span></div>';
+  else if(!l.n)body=`<div class="rowl"><span>No lesson is keyed to ${esc(key)}</span><span>${esc(L.lessons.count)} lessons on the ledger across ${Object.keys(L.lessons.strategies).length} strategies</span></div>`;
+  else body=`<div class="rowl"><span>On the ledger</span><span>${l.n} lesson${l.n===1?'':'s'} \u00b7 ${l.unresolved} unresolved</span></div>`+l.recent.map(r=>`<div class="rowl"><span>${esc(r.date)} \u00b7 ${esc(r.cause)}${r.resolved?' \u00b7 resolved':''}</span><span style="text-align:right;max-width:62%">${esc(r.statement)}${r.route?' \u00b7 route: '+esc(r.route):''}</span></div>`).join('');}
+ else if(kind==='trials'){const t=(typeof L!=='undefined'&&L.trials)||null;head='THE TRIAL REGISTRY \u2014 WHAT IT SAYS NOW';
+  body=!t?'<div class="rowl"><span>L.trials</span><span>not emitted this tick</span></div>':`<div class="rowl"><span>Raw attempts</span><span>${esc(t.raw)}</span></div><div class="rowl"><span>Effective after clustering</span><span>${esc(t.eff)}</span></div><div class="rowl"><span>Clusters</span><span>${esc(t.clusters)}</span></div><div class="rowl"><span>Adaptive queries (KC4)</span><span>${esc(t.kc4)}</span></div><div class="cl" style="margin-top:8px">The pass bar rises with the EFFECTIVE count, not the raw one: every attempt is counted, then clustered, and the exam is deflated by what survives.</div>`;}
+ else if(kind==='effects'){const ef=(typeof L!=='undefined'&&Array.isArray(L.effects))?L.effects:null;head='EFFECT REPORTS \u2014 WHAT YOUR INPUTS DID';
+  body=!ef?'<div class="rowl"><span>L.effects</span><span>not emitted this tick</span></div>':!ef.length?'<div class="rowl"><span>No effect report has matured</span><span>none on the emit</span></div>':ef.map(x=>`<div class="rowl"><span>${esc(x[0])}</span><span style="text-align:right;max-width:62%">${esc(x[1])}</span></div>`).join('');}
+ else if(kind==='part'){const c=partsREG()[key];head='THIS PART, IN ITS OWN WORDS';
+  body=!c?'<div class="rowl"><span>No registry row</span><span>this part has no row this tick</span></div>':`<div class="rowl"><span>${esc(c[0])}</span><span style="text-align:right;max-width:62%">${esc(c[1])}.</span></div><div class="rowl"><span>Crew \u00b7 health</span><span>${esc(c[2])} \u00b7 ${esc(c[3])}</span></div><div class="cl" style="margin-top:8px">The sentence is the module\u2019s own first docstring line, read from the tree by the emitter (C9). No lesson is keyed to a part: the lessons ledger is keyed by strategy \u2014 stated, not invented.</div>`;}
+ else if(kind==='inbox'){const x=((typeof L!=='undefined'&&Array.isArray(L.inbox))?L.inbox:[])[key];head='THIS ITEM, IN ITS OWN WORDS';
+  if(!x)body='<div class="rowl"><span>No such item</span><span>gone from the emit</span></div>';
+  else{const sid=(String(x.t).match(/\b(S-BG-\d+|BH-[A-Z0-9-]+)\b/)||[])[1];const l=sid?lessonsFor(sid):null;
+   body=`<div class="rowl"><span>Plainly</span><span style="text-align:right;max-width:62%">${esc(x.s1)}</span></div><div class="rowl"><span>With numbers</span><span style="text-align:right;max-width:62%">${esc(x.s2)}</span></div><div class="rowl"><span>Everything</span><span style="text-align:right;max-width:62%">${esc(x.s3)}</span></div>`+(sid?`<div class="rowl"><span>Lessons keyed to ${esc(sid)}</span><span>${l&&l.n?l.n+' on the ledger \u2014 open the strategy':'none keyed'}</span></div>`:'<div class="cl" style="margin-top:8px">No strategy is named in this item, so no ledger lesson is keyed to it \u2014 stated, not invented.</div>');}}
+ el.innerHTML=`<div class="sk">${head}</div>${body}<div style="margin-top:12px"><button class="btn t s" onclick="document.getElementById('srco').classList.remove('show')">Close</button></div>`;el.classList.add('show');}
+function lrec(kind,key){const k=typeof key==='number'?String(key):`'${String(key).replace(/[^A-Za-z0-9_.:-]/g,'')}'`;return `<span class="sref" role="button" tabindex="0" aria-label="Learn: this record" style="width:auto;border-radius:10px;padding:0 7px;font-size:9.5px;letter-spacing:.8px" onclick="event.stopPropagation();learnRec(event,'${kind}',${k})">LEARN</span>`;}
 function aisle(keys){return GH('From this aisle — the learning')+`<div class="grp"><div style="padding:12px 16px 4px;display:flex;gap:8px;flex-wrap:wrap">${keys.map(k=>`<span style="font-size:12px;color:var(--mut)">${(LX[k]||{}).t} ${lchip(k)}</span>`).join('')}</div>${AISLE_NOTE}</div>`;}
 
 /* ---- re-shelve the woven-in sections: same stock, calm signage ---- */
@@ -3148,13 +3172,13 @@ rules67=function(){return `
  <div class="grp"><div style="padding:12px 16px;display:flex;gap:8px">
   <input id="nbq" placeholder="inp-0448 · V-102 · trial 41 · R-CL-26…" aria-label="Search the notebook" style="flex:1;background:var(--soft);border:1px solid var(--line-strong);border-radius:12px;padding:10px 12px;color:var(--ink);font-size:13px" onkeydown="if(event.key==='Enter')nbFind()">
   <button class="btn t s" onclick="nbFind()">Open</button></div><div id="nbres" style="padding:0 16px 8px"></div></div>
- ${shelf('The trial registry','the honest denominator — counts reconcile to spawns','41 effective',null,
+ ${shelf('The trial registry '+lrec('trials','trials'),'the honest denominator — counts reconcile to spawns',(L.trials&&L.trials.eff!=null?L.trials.eff+' effective':'not emitted'),null,
   row('Counted','raw '+L.trials.raw+' · effective '+L.trials.eff+' · clusters '+L.trials.clusters,'reconciles','up')
-  +row('Adaptive queries',L.trials.kc4,'KC4')+row('At zero harness runs',L.trials.zero.join(' · '),'2','wa'),'trials')}
- ${shelf('Effect reports','what your last inputs did — the loop closed at maturity','2 matured','up',
+  +row('Adaptive queries',L.trials.kc4,'KC4')+row('At zero harness runs',L.trials.zero.join(' · '),'2','wa'),null)}
+ ${shelf('Effect reports '+lrec('effects','effects'),'what your last inputs did — the loop closed at maturity',(Array.isArray(L.effects)?L.effects.length+' matured':'not emitted'),Array.isArray(L.effects)&&L.effects.length?'up':'wa',
   L.effects.map(e=>row(e[0],e[1],'matured','up')).join('')
   +row('Recurrence — control charts by finding-class',L.escal.chart,'watch','wa')
-  +L.escal.fixes.map(f=>row('Escalated process fix',f,'adopted','up')).join(''),'effects')}`;};
+  +L.escal.fixes.map(f=>row('Escalated process fix',f,'adopted','up')).join(''),null)}`;};
 
 /* B-022/B-023/B-024 2026-09-18: this v76 override carried a SECOND copy of the inbox rows and
    was the one actually rendering — it still called inboxSet(index,…) after the base renderer
@@ -4069,7 +4093,7 @@ vParts=function(){const hOrd={'watch':0,'not graded':1,'absent':0,'fine':2};
   ${['All','Look','Make','Prove','Health'].map(fc).join('')}
   <button class="btn t s" style="margin-left:auto;${PSORT==='attention'?'border-color:var(--accent-hi);color:var(--accent-hi)':''}" onclick="psSet(PSORT==='attention'?'crew':'attention')">attention first</button></div>
  <div class="cth"><span>Component — what it does</span><span>Crew</span><span>Health</span></div>
- ${rows.map(x=>`<div class="ctr" tabindex="0" onclick="dossReg(${x.i})"><span class="c1"><b>${x.c[0]}</b>${lrnFor(x.c[0])?`<span class="lrnd" title="learned recently — ${lrnFor(x.c[0]).what}"></span>`:''}${x.c[4]?'<span class="lgn">LEARNER</span>':''}<small>${x.c[1]}</small></span><span class="c2">${x.c[2]}</span><span class="c3" style="color:${x.c[3]==='fine'?'var(--up)':x.c[3]==='watch'?'var(--watch)':'var(--dn)'}">${x.c[3]}</span></div>`).join('')}
+ ${rows.map(x=>`<div class="ctr" tabindex="0" onclick="dossReg(${x.i})"><span class="c1"><b>${x.c[0]}</b> ${lrec('part',x.i)}${lrnFor(x.c[0])?`<span class="lrnd" title="learned recently — ${lrnFor(x.c[0]).what}"></span>`:''}${x.c[4]?'<span class="lgn">LEARNER</span>':''}<small>${x.c[1]}</small></span><span class="c2">${x.c[2]}</span><span class="c3" style="color:${x.c[3]==='fine'?'var(--up)':x.c[3]==='watch'?'var(--watch)':'var(--dn)'}">${x.c[3]}</span></div>`).join('')}
  ${NOTE(rows.length+' of '+REG.length+' shown \u00b7 a filter narrows, it never hides — All restores the full census. A component appears here the day it exists (\u00a75.3); tap any row for its dossier: record, work orders, report card, lab.')}</div>
  ${shelf(lrnTitle('The learners')+' at a glance','\u2713/\u2717 across the five questions; the full card lives in each learner\u2019s dossier',lrnBadge(),lrnTone(),
   `<div style="padding:10px 16px 4px;display:grid;grid-template-columns:1fr repeat(5,30px);gap:3px 6px;font-size:11px">
@@ -4084,6 +4108,7 @@ function dossS(si){const t=STR73[si];const gates=['DATA','COSTS','EDGE','ROBUST'
  dossOpen(`<div class="dsx"><b>${t.n} ${simb()}</b><button class="btn t s" onclick="dossClose()" aria-label="close">\u2715</button></div><div class="dsb">
  <div style="font-size:12px;color:var(--mut);padding-top:8px">${t.fam} family \u00b7 ${t.tf} bars \u00b7 ${t.sym!=='\u2014'?t.sym:'multi/none'} \u00b7 <b style="color:var(--ink)">${t.st}</b> — ${t.w}</div>
  ${drow('Recipe',t.rec+' — improvement is a new spawn, never an edit')}
+ ${drow('Lessons keyed to this strategy '+lrec('strategy',t.id),lessonsLine(t.id))}
   ${t.series&&t.series.length>1?drow('Equity path (measured)','n='+t.series.length+' marks · '+t.series[0]+' \u2192 '+t.series[t.series.length-1]+' ('+((t.series[t.series.length-1]/t.series[0]-1)*100).toFixed(2)+'% over the emitted window)'):drow('Equity path','fewer than 2 marks in the emitted window — series grows with the paper book (CR-026)')}
  ${dhd('PROVENANCE — THE STATIONS')}
  ${t.stations.map(x=>drow(x[0],x[1],x[1].includes('SPEC SILENT')?'dn':x[1]==='waiting'?'watch':null)).join('')}

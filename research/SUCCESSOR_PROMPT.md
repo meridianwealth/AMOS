@@ -262,3 +262,14 @@ C9–C11).
 values persisted on the judged row, the ±1-step replay computed in the emitter
 (declared steps, a priori); live rows already carry values (drawdown door
 knife-edged: tighter → 0 of 4). Next: B5, then D2 and Tier C.
+
+*Dated update, 2026-09-19 (same session; addendum 329):* B5 DONE — leg (d) of
+the nightly's vault check files one section-keyed work order per uncited
+ARCH-06 section (eight on the live dry read). The metamorphic pair flakes on
+`trials.raw` while the creation loop judges at full speed (live-store class,
+addendum 312) — expect it after any loop restart.
+
+*Dated update, 2026-09-19 (same session; addendum 330):* D2 DONE — `L.lessons`
+(CR-035 PROPOSED), per-record LEARN everywhere; sweep **327/0**; mc_render
+PR1–PR16 (`--plant-lessons`). Tier D closed. Remaining: Tier C (C2–C6, C9–C11),
+Q1/Q2, B-016's evidence-points class, B-076, and the five proposed CRs.

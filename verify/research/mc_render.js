@@ -55,6 +55,7 @@ const PLANT_RUNS = process.argv.includes("--plant-runs");
 const PLANT_PLAN = process.argv.includes("--plant-plan");
 const PLANT_STOPOUT = process.argv.includes("--plant-stopout");
 const PLANT_DEPTH = process.argv.includes("--plant-depth");
+const PLANT_LESSONS = process.argv.includes("--plant-lessons");
 
 const PAGES = ["home", "feed", "ops", "parts", "rules", "const", "strat",
                "gaps", "crew", "data", "work"];
@@ -119,6 +120,11 @@ const FORBIDDEN_SRC = [
   ["the Mirror reprices tonight", "B-036 the post-signature promise of a repricing no key performs"],
   ["Adjusted plan:", "B-036 the free-text plan sentence (the plan is a structured record now)"],
   ["is build order A3b", "A3b the stated absence of the per-strategy stop-out (emitted now, CR-034)"],
+  ["58 raw attempts", "B-046 invented registry figure in the topic shelf's prose"],
+  // D2 (2026-09-19): the records shelves render inside the desk PANEL, which PR1a does not open, so these
+  // two literals were never measurable on load - source-scanned, not listed as rendered text (A13).
+  ["'41 effective'", "B-046 literal registry count on the records shelf"],
+  ["'2 matured'", "B-046 literal effect-report count on the records shelf"],
 ];
 
 let failures = [];
@@ -149,6 +155,14 @@ if (PLANT_RUNS) {
   if (planted === uiBackup) { console.error("FAIL: runs plant did not apply"); process.exit(1); }
   fs.writeFileSync(UI, planted);
   console.log("(planted defect active: the run room chip ignores L.runs - C1)");
+}
+if (PLANT_LESSONS) {
+  uiBackup = fs.readFileSync(UI, "utf-8");
+  // D2 replant: the per-record lesson reader ignores L.lessons (every strategy reads as not emitted).
+  const planted = uiBackup.replace("function lessonsFor(sid){const ls=(typeof L!=='undefined'&&L.lessons&&L.lessons.strategies)?L.lessons.strategies:null;", "function lessonsFor(sid){const ls=null;");
+  if (planted === uiBackup) { console.error("FAIL: lessons plant did not apply"); process.exit(1); }
+  fs.writeFileSync(UI, planted);
+  console.log("(planted defect active: strategy lessons ignore L.lessons - D2)");
 }
 if (PLANT_DEPTH) {
   uiBackup = fs.readFileSync(UI, "utf-8");
@@ -721,6 +735,29 @@ async function pr15(page){
   if (!(r[3].why && r[3].notOther && r[3].enf)) fail("PR15", "at Everything the card does not show the Everything explanations (or shows the Plain ones)");
 }
 
+// PR16 LESSONS (D2, CR-035). A served L.lessons must drive the strategy LEARN: the record's own lessons on
+// screen; an unkeyed strategy told so; with the key deleted the absence stated. Plant: --plant-lessons.
+async function pr16(page){
+  const L = JSON.parse(JSON.stringify(baseL));
+  const sid = (L.strategies && L.strategies[0]) ? L.strategies[0].id : "S-PR16";
+  L.lessons = { count: 2, window: "w", causes: { data_revision: 2 }, note: "n",
+    strategies: { [sid]: { n: 2, unresolved: 2, recent: [{ id: "l1", date: "2026-09-18", cause: "data_revision", statement: "PR16 planted lesson: one signal flipped", route: null, resolved: false }] } } };
+  serve(L);
+  await page.reload({ waitUntil: "load" });
+  await page.evaluate(() => { try { nav('strat'); } catch(e){} });
+  await settle(page);
+  const r = await page.evaluate((sid) => { learnRec(null, 'strategy', sid); const a = document.getElementById('srco').innerText; learnRec(null, 'strategy', 'S-PR16-NONE'); const b = document.getElementById('srco').innerText; return { a, b }; }, sid);
+  if (!r.a.includes("PR16 planted lesson")) fail("PR16", "a strategy LEARN does not show the lesson keyed to it from L.lessons");
+  if (!r.a.includes("2 lessons")) fail("PR16", "the lesson count is not on screen");
+  if (!r.b.includes("No lesson is keyed to S-PR16-NONE")) fail("PR16", "an unkeyed strategy is not told so");
+  delete L.lessons; serve(L);
+  await page.reload({ waitUntil: "load" });
+  await page.evaluate(() => { try { nav('strat'); } catch(e){} });
+  await settle(page);
+  const c = await page.evaluate((sid) => { learnRec(null, 'strategy', sid); return document.getElementById('srco').innerText; }, sid);
+  if (!c.includes("not emitted this tick")) fail("PR16", "with L.lessons absent the LEARN does not state it");
+}
+
 // ---------- main ----------
 (async () => {
   if (!(await waitUp())) { console.error("FAIL: bridge did not come up on port " + PORT); restore(); bridge.kill(); process.exit(1); }
@@ -751,6 +788,7 @@ async function pr15(page){
     await pr13(page);
     await pr14(page);
     await pr15(page);
+    await pr16(page);
   } finally {
     await browser.close(); bridge.kill(); restore();
     try { fs.rmSync(scratch, { recursive: true, force: true }); } catch(e){}
@@ -762,5 +800,5 @@ async function pr15(page){
     console.log(`MC-RENDER RED — ${failures.length} violation(s) (${shown.length} distinct); replay from seed ${SEED}`);
     process.exit(1);
   }
-  console.log(`MC-RENDER GREEN — seed ${SEED}, N=${N} PR1 trials, PR2 over ${Object.keys(baseL).length-1} keys x ${PAGES.length} pages, PR3 sensitivity, PR4 identity, PR5 vocab (${VOCAB.length} states + 1 unknown), PR6 vault (${(baseL.vault&&baseL.vault.sections||[]).length} sections), PR7 keying, PR8 walk, PR9 approval, PR10 register, PR11 desk routes, PR12 run room, PR13 plan, PR14 stop-outs, PR15 depth`);
+  console.log(`MC-RENDER GREEN — seed ${SEED}, N=${N} PR1 trials, PR2 over ${Object.keys(baseL).length-1} keys x ${PAGES.length} pages, PR3 sensitivity, PR4 identity, PR5 vocab (${VOCAB.length} states + 1 unknown), PR6 vault (${(baseL.vault&&baseL.vault.sections||[]).length} sections), PR7 keying, PR8 walk, PR9 approval, PR10 register, PR11 desk routes, PR12 run room, PR13 plan, PR14 stop-outs, PR15 depth, PR16 lessons`);
 })().catch(e => { console.error("HARNESS ERROR:", e.message); restore(); bridge.kill(); process.exit(1); });

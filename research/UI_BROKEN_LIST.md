@@ -3160,3 +3160,54 @@ files nothing; an unreadable walk is a stated note.
 S42 · S45 · S47 · S48 · S49; the line reads *"uncited ARCH-06 sections 8
 (B5)"*. The nightly (02:30) files them as eight work orders on its next
 run; because the ids are section-keyed they file once.
+
+# DISPOSITIONS — 2026-09-19, fourth session (continued): D2 lessons keyed per record
+
+## B-025 / B-046 / B-052 / D2 — a lesson keyed per RECORD (CR-035 PROPOSED)
+
+**Measured before building:** the estate has a per-record lessons store —
+`data/forward/lessons.jsonl`, 934 REAL rows keyed by strategy id across 10
+strategies (causes: intake_mismatch 746, data_revision 188; none
+resolved); the emitted `learned` (CR-007) carries only the chained subset.
+Every LEARN control opened a static topic shelf; the shelf's prose said
+*"58 raw attempts collapse to 41 effective"* while the registry beside it
+read raw 92,088 · effective 12; the records page printed *"41 effective"*
+and *"2 matured"* as literals — and those shelves render only inside the
+desk panel, so a rendered-text scan never saw them (A13).
+
+**Built (OneClick):** `l_emitter._lessons` — REAL rows, keyed by strategy,
+newest five per strategy, counts, the cause mix, a stated window; absent
+ledger omits the key; `L.lessons` in SLICE / SOURCES / build_l. Pins:
+keyed, newest first, REAL only, resolved and route carried; absence; the
+live emit.
+
+**Built (charter):** `learnRec(kind, key)` — per-record controls that open
+the record's OWN material: a strategy's lessons from `L.lessons`
+(dossier row + LEARN); the trial registry's live counts and the effect rows
+themselves (the two shelves, whose words now read the emitted counts); each
+component's own first docstring sentence (382 rows, C9's registry) with
+the stated absence of a part-keyed lesson; each inbox item's own three
+depths plus the lessons keyed to any strategy it names, else the stated
+absence. The topic shelf (`LX`) stays for aisle headings only; its invented
+registry figure is gone. Sweep +6 (327/0); mc_render PR16 +
+`--plant-lessons`; FORBIDDEN_SRC: the three literals (source-scanned,
+because the shelves live behind the panel).
+
+**Dispositions:** B-046 CLOSED (the two shelves open their own records and
+read live words); B-052 CLOSED as far as the ledger's own key allows (every
+part opens its own sentence; a part-keyed lesson does not exist and the page
+says so — surfaced in CR-035 whether the ledger should gain one); B-025
+CLOSED in the same terms (every item opens its own words and the lessons of
+a strategy it names; the shape question the entry left for Hussain is
+answered by the ledger's own key: lessons attach to strategies, items
+attach to their own record). The invented "+1 evidence point" currency
+(B-016's class) is untouched here and stays open.
+
+**Prediction misses, each a finding:** the effects shelf closes three lines
+down, not two (the injector's own assert); my historical comment quoted the
+literal it was removing (caught by the injector's guard — the same trap as
+B-036's caption, now twice); the shelves render behind the desk panel, so
+the sweep must open it and the two literals belong to the source scan, not
+the rendered-text list (A13, applied to my own listing); under the fixture
+the registry count IS 41, so the check had to assert the emitted word and
+the source, not the absence of the number.
