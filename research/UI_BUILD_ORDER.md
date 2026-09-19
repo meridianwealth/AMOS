@@ -495,3 +495,13 @@ per-leg figure it could compute (default: the projection, memoised).
 | **B-077 NEW → FIXED** | the walk excludes another document's §N, recorded misnumberings, and its own module and pins; live "pinned by no test" is 0 |
 | B5 | now 8 uncited sections (§10 joined honestly: its only citation was the walk's own pins file) — deferred with C8b on ownership |
 | D1 | next |
+
+
+# ADDENDUM 8 — 2026-09-19, fourth session (continued): D1 DONE
+
+| Item | Now |
+|---|---|
+| D1 depth-graded explanations | **DONE** — 153 new strings against the keyed sections and records, Technical kept verbatim; `gr()` / `grAll()`; sweep +3; PR15 + `--plant-depth`; B-066 re-measured 72% → 0% |
+| D2 per-item lessons | unchanged (Tier D) |
+| B5, C8b | deferred on ownership |
+| Tier C remainder (C2, C3, C4, C5, C6, C9, C10, C11) | as listed |

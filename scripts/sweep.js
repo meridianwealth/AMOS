@@ -88,6 +88,16 @@ const T=`;var FP="__FILE__";(function(){
  delete L.plan;PLAN_EDITED=false;render();h=document.getElementById('main').innerHTML;
  ok(h.includes('L.plan not emitted this tick')&&h.includes('unsigned proposal'),'with L.plan absent the page states it and prices the dial as an unsigned proposal (B-036)');
  DEP=1200;APP='standard';
+ // D1 (2026-09-19, B-066): why / alt / enf are depth-graded in every clause - four depths, Plain and Everything
+ // never identical, and the constitution card changes its explanations with the dial, not only its L line.
+ const d1ok=CL9.every(c=>['why','alt','enf'].every(f=>Array.isArray(c[f])&&c[f].length===4&&c[f].every(x=>typeof x==='string'&&x.length>0)&&c[f][0]!==c[f][3]&&c[f][0]!==c[f][2]));
+ ok(d1ok,'every clause grades why / alt / enf to four depths with Plain distinct from Technical and Everything (D1)');
+ const kl0=KLV;klvSet(0);const cardP=cl9card(CL9[0]);klvSet(3);const cardE=cl9card(CL9[0]);klvSet(kl0);
+ ok(cardP.includes(CL9[0].why[0])&&!cardP.includes(CL9[0].why[3])&&cardE.includes(CL9[0].why[3])&&cardE.includes(CL9[0].enf[3])&&!cardE.includes(CL9[0].why[0]),'the constitution card shows the Plain explanations at Plain and the Everything explanations at Everything (D1)');
+ const bodyP=[CL9[0].L[0],CL9[0].why[0],CL9[0].alt[0],CL9[0].enf[0]].join(' '),bodyE=[CL9[0].L[3],CL9[0].why[3],CL9[0].alt[3],CL9[0].enf[3]].join(' ');
+ let pre=0;while(pre<Math.min(bodyP.length,bodyE.length)&&bodyP[pre]===bodyE[pre])pre++;let suf=0;while(suf<Math.min(bodyP.length,bodyE.length)-pre&&bodyP[bodyP.length-1-suf]===bodyE[bodyE.length-1-suf])suf++;
+ const share=(pre+suf)/bodyE.length;
+ ok(share<0.35,'B-066 re-measured on C-1.1: identical prefix+suffix between Plain and Everything is '+Math.round(share*100)+'% of the Everything body (was 72%)');
  // A3b (2026-09-19, CR-034): the kill board lists every paper leg's stop-out distance from L.stopouts - a
  // measured leg shows its room and limit, an unmeasured leg its counts, a breached leg says BREACHED.
  L.stopouts=[{sid:'S-M',cls:'crypto',status:'measured',n_steps:300,n_informative:120,dd_now_pct:1.5,limit_pct:8.5,room_pct:7.0,source:'bootstrap',basis:'R-CL-16 limit 8.50%',paper:true},{sid:'S-U',cls:'equity',status:'unmeasured',n_steps:40,n_informative:3,dd_now_pct:0.2,limit_pct:null,room_pct:null,source:null,basis:'3 informative of 40 steps',paper:true},{sid:'S-B',cls:'fx',status:'measured',n_steps:300,n_informative:200,dd_now_pct:9.0,limit_pct:8.0,room_pct:-1.0,source:'closed_form',basis:'R-CL-16 limit 8.00%',paper:true}];

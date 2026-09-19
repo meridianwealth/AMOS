@@ -54,6 +54,7 @@ const PLANT_REG = process.argv.includes("--plant-register");
 const PLANT_RUNS = process.argv.includes("--plant-runs");
 const PLANT_PLAN = process.argv.includes("--plant-plan");
 const PLANT_STOPOUT = process.argv.includes("--plant-stopout");
+const PLANT_DEPTH = process.argv.includes("--plant-depth");
 
 const PAGES = ["home", "feed", "ops", "parts", "rules", "const", "strat",
                "gaps", "crew", "data", "work"];
@@ -148,6 +149,14 @@ if (PLANT_RUNS) {
   if (planted === uiBackup) { console.error("FAIL: runs plant did not apply"); process.exit(1); }
   fs.writeFileSync(UI, planted);
   console.log("(planted defect active: the run room chip ignores L.runs - C1)");
+}
+if (PLANT_DEPTH) {
+  uiBackup = fs.readFileSync(UI, "utf-8");
+  // D1 replant: the explanations ignore the depth dial again (B-066's defect, one level up).
+  const planted = uiBackup.replace("function gr(f){return Array.isArray(f)?String(f[Math.min(KLV,f.length-1)]):String(f||'');}", "function gr(f){return Array.isArray(f)?String(f[2]):String(f||'');}");
+  if (planted === uiBackup) { console.error("FAIL: depth plant did not apply"); process.exit(1); }
+  fs.writeFileSync(UI, planted);
+  console.log("(planted defect active: the explanations ignore the depth dial - D1 / B-066)");
 }
 if (PLANT_STOPOUT) {
   uiBackup = fs.readFileSync(UI, "utf-8");
@@ -694,6 +703,24 @@ async function pr14(page){
   if (t3.includes("S-PR14-M")) fail("PR14", "a leg survived the deletion of L.stopouts");
 }
 
+// PR15 DEPTH (D1, B-066). On the constitution page, opening a clause at Plain and at Everything must show
+// different explanations (why / alt / enf), each the clause's own string for that depth. Plant: --plant-depth.
+async function pr15(page){
+  serve(baseL);
+  await page.reload({ waitUntil: "load" });
+  await page.evaluate(() => { try { nav('const'); } catch(e){} });
+  await settle(page);
+  const r = await page.evaluate(() => {
+    const c = CL9[0];
+    const out = {};
+    for (const d of [0, 3]) { klvSet(d); const h = cl9card(c); out[d] = { why: h.includes(c.why[d]), notOther: !h.includes(c.why[3 - d]), enf: h.includes(c.enf[d]) }; }
+    klvSet(1);
+    return out;
+  });
+  if (!(r[0].why && r[0].notOther && r[0].enf)) fail("PR15", "at Plain the card does not show the Plain explanations (or shows the Everything ones)");
+  if (!(r[3].why && r[3].notOther && r[3].enf)) fail("PR15", "at Everything the card does not show the Everything explanations (or shows the Plain ones)");
+}
+
 // ---------- main ----------
 (async () => {
   if (!(await waitUp())) { console.error("FAIL: bridge did not come up on port " + PORT); restore(); bridge.kill(); process.exit(1); }
@@ -723,6 +750,7 @@ async function pr14(page){
     await pr12(page);
     await pr13(page);
     await pr14(page);
+    await pr15(page);
   } finally {
     await browser.close(); bridge.kill(); restore();
     try { fs.rmSync(scratch, { recursive: true, force: true }); } catch(e){}
@@ -734,5 +762,5 @@ async function pr14(page){
     console.log(`MC-RENDER RED — ${failures.length} violation(s) (${shown.length} distinct); replay from seed ${SEED}`);
     process.exit(1);
   }
-  console.log(`MC-RENDER GREEN — seed ${SEED}, N=${N} PR1 trials, PR2 over ${Object.keys(baseL).length-1} keys x ${PAGES.length} pages, PR3 sensitivity, PR4 identity, PR5 vocab (${VOCAB.length} states + 1 unknown), PR6 vault (${(baseL.vault&&baseL.vault.sections||[]).length} sections), PR7 keying, PR8 walk, PR9 approval, PR10 register, PR11 desk routes, PR12 run room, PR13 plan, PR14 stop-outs`);
+  console.log(`MC-RENDER GREEN — seed ${SEED}, N=${N} PR1 trials, PR2 over ${Object.keys(baseL).length-1} keys x ${PAGES.length} pages, PR3 sensitivity, PR4 identity, PR5 vocab (${VOCAB.length} states + 1 unknown), PR6 vault (${(baseL.vault&&baseL.vault.sections||[]).length} sections), PR7 keying, PR8 walk, PR9 approval, PR10 register, PR11 desk routes, PR12 run room, PR13 plan, PR14 stop-outs, PR15 depth`);
 })().catch(e => { console.error("HARNESS ERROR:", e.message); restore(); bridge.kill(); process.exit(1); });

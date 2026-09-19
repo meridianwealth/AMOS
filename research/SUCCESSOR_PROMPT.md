@@ -245,3 +245,13 @@ recorded misnumberings, and its own module and pins); corrected, pinned, live
 "pinned by no test" is 0. Baseline: sweep 318/0 · mc_render PR1–PR14 · OneClick
 **4,682 / 7**. Next: D1's depth strings. B5 and C8b wait on the backend session's
 tree being committed.
+
+*Dated note, 2026-09-19:* addendum 326 committed as OneClick `3fd1c64` and charter `13beb42`.
+
+*Dated update, 2026-09-19 (same session; addendum 327):* D1 DONE — why / alt /
+enf depth-graded (153 new strings against the keyed sections; Technical kept);
+sweep **321/0**; mc_render PR1–PR15 (`--plant-depth`). B-066 re-measured 0%.
+Plants now: --plant, -stclass, -rcp, -vault, -body, -key, -walk, -merge,
+-register, -dossc, -runs, -plan, -stopout, -depth. Next: C8b and B5 once the
+backend session commits its tree; then D2 and the Tier C remainder (C2–C6,
+C9–C11).

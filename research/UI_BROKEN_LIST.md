@@ -3049,3 +3049,31 @@ B5's class gains a member, honestly).
 
 **Prediction miss:** the first fix's own text polluted the measurement —
 found by the live states, not predicted; recorded as finding 3 above.
+
+# DISPOSITIONS — 2026-09-19, fourth session (continued): D1 the depth-graded explanations
+
+## B-066 / D1 — FIXED: why, alt and enf are graded to four depths in every clause, written against the sections
+
+**Basis for the strings (R1):** each clause's `key_basis` section or record was
+read in the vault or the charter (§3, §12, §18, §29, §31, §35, §43, §46, §51;
+CA-001, CA-002, CR-006, law 7, the screen-on-touch obligation) and every
+Everything-depth string names its source in its own words; the Technical
+depth keeps the pre-existing string verbatim (17 × 3, untouched); Plain and
+Practical are written new. 153 new strings, 51 kept. C-4.1 stays labelled
+INFERRED; C-5.2 stays retired with its basis. X-1's "—" alternative became an
+honest four-depth statement that a repeal is not a choice between rivals.
+
+**Built:** `gr()` selects the depth for the three fields (a string still
+renders as itself), `grAll()` feeds the search and the index; the clause card
+and the clause reader read through it. Sweep +3 (321/0): every clause has
+four non-empty depths per field with Plain distinct from Technical and
+Everything; the card shows the Plain explanations at Plain and the
+Everything ones at Everything; **B-066 re-measured on C-1.1: identical
+prefix+suffix between the Plain and Everything bodies is 0% (was 72%)**.
+mc_render PR15 + `--plant-depth` (the explanations ignore the dial again).
+
+**Prediction misses, each a finding:** the clause array closes on the last
+clause's own line, not on its own; X-1 carries `alt` and `enf` on one line —
+both caught by the injector's own asserts before anything was written; three
+raw field reads survived the first pass in the clause reader view (found by a
+count the injector printed), fixed after the render run.
