@@ -1358,6 +1358,26 @@ def main() -> None:
                 f"stage classes {_camp['classes'].get('stage')}")
     except Exception as exc:
         log(f"cell predictions sweep-end record failed: {type(exc).__name__}: {exc}")
+    # Item 3 (build order line 9, 2026-09-19): the shadow-proposal seam.
+    # From the loop's OWN measurements — the funnel as of this run and
+    # this sweep's plan — resolve every proposal whose horizon this run
+    # reached (offered to the A4 gate: REFUSED at A1, recorded), then
+    # raise what the evidence supports (a D7 Stage-1 universe response,
+    # only when STARVING), else write why nothing was raised. Applies
+    # nothing: the human act is scripts/proposal_decide.py. Guarded.
+    try:
+        from adaptive_apex.health.creation_funnel import (
+            measure_creation_funnel as _mcf)
+        from adaptive_apex.research import shadow_proposals as spx
+        _funnel = _mcf(str(REPO), run_on)
+        _seam = spx.ShadowProposalSeam(
+            REPO / spx.RECORD_REL, root=REPO, run_on=run_on,
+            tick_ordinal=(_plan or {}).get("tick_ordinal"))
+        _sc = _seam.step(funnel=_funnel, plan=_plan, hunt_config=hunt)
+        log(f"shadow proposals (item 3): raised now {_sc['raised_now']}, "
+            f"resolved now {_sc['resolved_now']}, totals {_sc['totals']}")
+    except Exception as exc:
+        log(f"shadow proposals sweep-end record failed: {type(exc).__name__}: {exc}")
     try:
         STATE.mkdir(parents=True, exist_ok=True)
         (STATE / "bg_data_gate.json").write_text(

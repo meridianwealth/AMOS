@@ -1,0 +1,92 @@
+{
+ "seed": 20260916,
+ "shipped": "markov_7",
+ "tol_abs": 0.02,
+ "real": {
+  "n_days": 60,
+  "note": "60 measured days < 64 needed to score any rule; REPORTED only"
+ },
+ "fitted_matrix": {
+  "STARVING": {
+   "STARVING": 0.2,
+   "IDLE": 0.2,
+   "FLOWING": 0.6
+  },
+  "IDLE": {
+   "STARVING": 0.025,
+   "IDLE": 0.925,
+   "FLOWING": 0.05
+  },
+  "FLOWING": {
+   "STARVING": 0.13043478260869565,
+   "IDLE": 0.043478260869565216,
+   "FLOWING": 0.8260869565217391
+  }
+ },
+ "synthetic": {
+  "n_days": 2937,
+  "mean_brier": {
+   "uniform": 0.6666666666666667,
+   "persistence": 0.7263721484508001,
+   "frozen": 0.8034661218930883,
+   "markov_7": 0.5736631089312832,
+   "marginal_7": 0.6073340143003064,
+   "markov_14": 0.5861591184336068,
+   "marginal_14": 0.6366686506819329,
+   "markov_56": 0.5913627298970531,
+   "marginal_56": 0.6446644513053024,
+   "oracle": 0.5202234740061119
+  },
+  "shipped_bootstrap": {
+   "skill_mean": 0.13950533660307518,
+   "skill_q025": 0.12227140237029932,
+   "skill_q975": 0.15777460616304972
+  },
+  "state_mix": {
+   "STARVING": 0.08033333333333334,
+   "IDLE": 0.48733333333333334,
+   "FLOWING": 0.43233333333333335
+  },
+  "oracle_gap_reported": 0.05343963492517134
+ },
+ "shift": {
+  "n_days": 2937,
+  "mean_brier": {
+   "uniform": 0.6666666666666667,
+   "persistence": 0.7796237657473613,
+   "frozen": 0.7243037112700035,
+   "markov_7": 0.6049082202500313,
+   "marginal_7": 0.6684848484848486,
+   "markov_14": 0.6431890735493763,
+   "marginal_14": 0.7196358319946929,
+   "markov_56": 0.6208011279842806,
+   "marginal_56": 0.6657863682584242,
+   "oracle": 0.5519617575875432
+  },
+  "second_half_brier": {
+   "uniform": 0.6666666666666667,
+   "persistence": 0.8177461486939048,
+   "frozen": 0.7474346952444743,
+   "markov_7": 0.622054271297288,
+   "marginal_7": 0.695632953784327,
+   "markov_14": 0.6573921110048365,
+   "marginal_14": 0.7327943971663423,
+   "markov_56": 0.639679793616913,
+   "marginal_56": 0.6784444628015881,
+   "oracle": 0.5820927769226575
+  },
+  "state_mix_second_half": {
+   "STARVING": 0.164,
+   "IDLE": 0.468,
+   "FLOWING": 0.368
+  },
+  "best_window_after_shift": 7
+ },
+ "gate": {
+  "a_skill_q025_positive": true,
+  "b_no_rule_beats_shipped": true,
+  "c_persistence_not_better": true,
+  "d_rolling_beats_frozen_after_shift": true
+ },
+ "verdict": "GREEN"
+}

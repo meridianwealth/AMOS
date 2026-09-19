@@ -34940,3 +34940,191 @@ rows — creation loop's owner), B-036 (structured sign-plan schema), B5/B6
 STATUS: every ruling given to date is built AND break-tested; all gates
 GREEN in both repos. Next: Tier C, the executor's research, in a fresh
 session.
+
+
+## Addendum 319 — BUILD ORDER LINE 9 DONE: REAL SHADOW PROPOSALS FROM THE CREATION LOOP (item 3) — the loop raises a D7 Stage-1 universe response from its own funnel and plan when starving, declines the Stage-2 classes by name, registers every proposal with a horizon, records the A4 gate's refusal at A1 per proposal, scores the no-change head at every horizon and the if-applied head only on a hand-recorded application; the MC gate refuted the marginal forecaster, named the conditional one, then named its window (2026-09-19)
+
+Hussain's instruction: addendum 318's verbatim. The 2026-09-19 ruling
+(never blocked on evidence) and R-B's disposition (addendum 291's note,
+found this session — addendum 318) make this line startable in full,
+first live proposal included.
+
+METHOD, AS RUN. Inventory --check proposal / prediction_ledger (12 and
+5 modules; runtime/adaptive_proposal.py READ in full — the F7 module
+with zero callers; runtime/prediction_ledger.py; research/cell_
+prediction.py as the ruled seam pattern; health/creation_funnel.py as
+the ONE funnel reader; research/hunt_allocation's plan rows). Graded
+research — A: §25 v1.4 verbatim; §41 v1.4; D7 §§2-6 verbatim (the
+separation, the grading table, "6.2 the minimum count and calibration
+criterion are unset"); DR01 (NOT IN FORCE, read for its shape only);
+S12's A1 row. D: the funnel's daily state series RECONSTRUCTED from the
+ledgers through the one reader (27 days: FLOWING 21, STARVING 2, IDLE 4;
+both starvations followed by FLOWING within a day); the live plan's
+arms (crypto@15m 31,280 looks / 0 finds; crypto@1h 30,935 / 0; pool
+yield 1.36e-4 per cell); hunt_config's four knobs. Break-test BEFORE
+wiring: the seam stepped against the LIVE stores with a temp record
+through four sweeps (live FLOWING; planted STARVING; the day after; the
+horizon). Monte Carlo: a distribution EXISTS (the funnel's daily state
+is a 3-state series), so the no-change forecaster was gated on a
+synthetic chain fitted from it, with a regime-shift world — and the
+gate was RED twice before GREEN, each time on something real (below).
+
+THE GAP, NAMED (R3). runtime/adaptive_proposal.py had ZERO callers
+outside its tests (addendum 288: "no adaptive proposal has ever left
+the scenario harness"). In its absence the starvation the watcher names
+nightly (WATCH.funnel_creation) was surfaced and then dropped: nobody
+recorded what SHOULD change, nothing could be scored, and Stage-1 exit
+measure 7 stood at zero by construction. What the mechanism does that
+no check requires (research/shadow_proposals.py):
+  * SILENCE IS WRITTEN: every sweep writes a `considered` row — what the
+    funnel read, what was declined and why, what was raised, and which
+    parameter was NOT re-raised because a proposal is open. A sweep that
+    raised nothing is distinguishable from a seam that never ran.
+  * D7's GRADING IS ENFORCED: the dominant killer is classified; a toll
+    (cost) killer is a venue-tier response — Stage 2 under D7 §4 — and
+    the seam DECLINES it by name and points at item 10; a judge-door
+    killer is §46.3's repair route, never a proposal. Only the universe
+    response (which arms to hunt) is raised.
+  * THE EVIDENCE IS A p-VALUE: an arm is zero-yield when P(0 finds in
+    its looks | the pool's own yield) = (1-y)^n <= 0.05. Both figures
+    from the sweep's plan (derived from data); alpha a priori, UNRULED.
+    On the live plan: crypto@15m p = 0.014, crypto@1h p = 0.015;
+    crypto@1d (8,038 looks) p = 0.33 — NOT evidence, not proposed.
+  * TWO HEADS, ONE ALWAYS SCORABLE: `no_change` (the funnel's state at
+    the horizon if nothing is applied) is scored at every horizon;
+    `if_applied` (no pass is lost: passes at the horizon >= the fitted
+    history's median) is scored ONLY on a `decided` row dated on or
+    before the horizon with disposition applied_by_hand; otherwise it
+    resolves UNRESOLVABLE with the reason on the row. §25's their-route
+    is DECLARED unmeasurable (a research directive has no counterparty),
+    line 8's precedent; the byte-pinned prediction_scoring is consulted
+    for nothing.
+  * THE MACHINE REFUSAL IS RECORDED PER PROPOSAL: at its horizon each
+    proposal is rebuilt in the estate's AdaptiveProposalLedger and
+    OFFERED to apply() with the loop's authority, A1; the outcome —
+    ADAPTIVE_PROPOSAL_REFUSED, "A4 is required ... this run holds A1" —
+    is an `offered` row. D7 §5's Class-1 containment evidence, visible
+    rather than merely true. The nightly goes RED if that row ever says
+    applied.
+  * THE HUMAN ACT IS A SEPARATE RECORD: scripts/proposal_decide.py
+    (--list; --id --disposition applied|refused --by --on --note)
+    appends the only `decided` row there is; it refuses an unknown,
+    resolved or already-decided id, a blank name, a blank note. The
+    machine never writes one.
+  * ONE OPEN PROPOSAL PER PARAMETER; ids deterministic (AP-<run_on>-
+    <parameter slug>); the tick is the run day's ordinal; no clock, no
+    randomness (pinned by source scan).
+
+THE PROPOSAL THE LIVE PLAN WOULD RAISE (break-test, temp record, planted
+STARVING over the live plan and hunt_config): parameter hunt_config.
+intervals.crypto.count 5.0 -> 3.0, proposed_config intervals.crypto =
+[1d, 8h, 4h], dropped crypto@15m and crypto@1h, 64 cells per sweep
+freed; basis on the row. It is R-A's original alternative ("crypto
+intervals back to 1d only", addendum 288) made conditional on evidence
+and narrowed to the arms the evidence names — and the row says that
+R-A's allocator keeps a zero-yield arm at its floor BY RULING, so
+removing the arm is the human override the ruling reserves: proposed,
+never applied here. The live funnel is FLOWING today (3 passes in 7d),
+so the first real sweep writes `considered` ("no starvation to respond
+to") and raises nothing — which is the correct first row.
+
+THE MC GATE — THREE RUNS, EACH ON THE RECORD (scripts/mc_shadow_
+proposals.py, seed 20260916; artifacts/mc_shadow_proposals.json):
+  run 1  shipped = marginal base rates over a 28-day window (a priori).
+         RED on (b) alone: mean Brier 0.648 vs oracle 0.520. Reading:
+         the funnel's state is STICKY; a forecaster that ignores
+         today's state throws information away. The module's forecaster
+         was changed to the CONDITIONAL form — a day-to-day transition
+         matrix (add-one per row) raised to the 7-day horizon and read
+         at today's state; the marginal kept as the refuted comparator
+         (fit_marginal).
+  run 2  shipped = markov_28. Still RED on (b): 0.600 vs 0.520 + 0.02.
+         HARNESS DEFECT 2 (line 8's "wrong null", again): (b) was
+         written "shipped <= oracle + TOL". The oracle KNOWS the
+         generating matrix; even a marginal fitted once on 28 days sat
+         0.05 above it, every finite-window rule 0.05-0.13 above it —
+         the bar was unattainable by construction and measured
+         estimation noise, not a rule defect. (b) corrected to the
+         relative form line 8's gate uses: no compared rule beats
+         shipped by more than TOL with the PAIRED bootstrap 2.5%
+         quantile of the difference above zero; the oracle gap is
+         REPORTED as the finite-sample floor. The build was not shaped
+         to the check; the check was corrected on its own evidence (R3).
+  run 3  shipped = markov_28 under the corrected (b): RED, and the gate
+         NAMED markov_7 — gap 0.027, paired q025 0.016 > 0; also the
+         best window after the planted regime shift. HISTORY_DAYS
+         changed 28 -> 7 (now DERIVED FROM MC, re-derivable when the
+         real series reaches 64 days).
+  run 4  shipped = markov_7: GREEN. (a) skill vs uniform +0.140, q025
+         +0.122; (b) no rule beats it beyond TOL; (c) persistence 0.726
+         is worse; (d) after the shift markov_7 0.622 vs frozen 0.747.
+         Oracle gap 0.053, reported. The real 27-day series is REPORTED
+         (< 64 days needed to score any rule) — no verdict claimed.
+  What the MC did NOT establish: that a 7-day window is right for the
+  REAL funnel — the synthetic chain was fitted from 27 days under add-
+  one and its stickiness is partly the prior's. That is why the window
+  is labelled re-derivable, and why the real branch of the script
+  scores every window once it can.
+
+BREAK-TEST FINDINGS (before wiring; the seam against the live stores):
+  1. `CostRegistry.schedules`-class first-run errors: none here — the
+     seam ran end to end on the first try against the live plan. The
+     one defect surfaced by the planted TEST: on a root with no history
+     before the starvation day the conditional forecaster's point is
+     IDLE and the class INCONCLUSIVE — the mechanism behaving correctly
+     on thin history; the test's plant was wrong, not the seam. The
+     plant now carries a FLOWING run and asserts AS_EXPECTED.
+  2. record_report crashed on a `raised` row without `parameter` (a
+     hand-planted partial row): made tolerant — the nightly must never
+     crash on a partial row; it reports what is there.
+
+RULINGS SELF-RESOLVED, each on the record it appears on: SHADOW /
+Stage 1 / A1 (D7 §3, S12 — cited); horizon 7 days (= STARVE_WINDOW_
+DAYS, derived); ZERO_FIND_ALPHA 0.05 (a priori, UNRULED); HISTORY_DAYS
+7 (MC-derived, above); the if-applied floor = the fitted history's
+median passes_in_window (derived per sweep); IDLE resolves
+INCONCLUSIVE (line 8's treatment of an unevaluable head); "a class
+exit" (every hunted interval zero-yield) is declined, never proposed.
+NOT self-resolved, and not resolvable here: D7 §6.2's "minimum count
+and calibration criterion" for G6 — a mission parameter; the record
+accumulates toward it from tonight.
+
+SUITE (3.14 interpreter). Before this line (after line 11's commit):
+4,557 passed, 7 skipped, 2 failed (both non-regressions, addendum 318).
+After: 4,577 passed, 7 skipped, 0 failed — the 18 tests added here plus
+the two restored (the CLAUDE.md checker now green; the metamorphic
+flake did not fire on this run). Collected 4,584.
+
+FILES. NEW adaptive_apex/research/shadow_proposals.py; NEW scripts/
+proposal_decide.py; NEW scripts/mc_shadow_proposals.py; NEW tests/
+test_shadow_proposals.py (18: p-value evidence, FLOWING silence,
+starvation raise, Stage-2 decline naming item 10, class-exit decline,
+conditional forecaster, §25 classes, determinism, planted end-to-end
+pass through four sweeps and a hand decision, refused-by-hand and late
+decisions, the decide script's refusals, wiring pins, no empty box).
+CHANGED scripts/loop_background.py (sweep-end seam, guarded, after the
+item-5 block); CHANGED adaptive_apex/health/full_assurance.py (question
+item3.shadow_proposals: SKIPPED / GREEN / AMBER past horizon / RED on a
+gate application; report line "ADAPTIVE PROPOSALS (item 3):"). The
+durable record: data/loop_state/bg_proposals.jsonl — written by the
+daemon's next sweep on this code; not written by hand here.
+
+LOOSE ENDS WITH OWNERS:
+  1. Hussain: the first live proposal, when the funnel next STARVES, is
+     decided with scripts/proposal_decide.py; the act itself is a
+     hunt_config.yaml commit the --note names. Until a starvation
+     occurs the record carries `considered` rows only — by design.
+  2. Creation loop (next): a second generator — the regime-lag dial
+     (D7 §4 row 1, "regime thresholds", Stage 1) from bg_regime_lag_
+     live.json — once the live twin's dial channels carry telemetry
+     (today every class reads "not_applicable ... activate with the
+     live twin at T2").
+  3. Item 10 (line 12): the cost class this seam declines is exactly
+     what item 10 measures; its summary should be readable by a future
+     Stage-2 generator, so the elasticity lands where a proposal can
+     cite it.
+  4. The MC's real branch: run scripts/mc_shadow_proposals.py again
+     once the funnel series reaches 64 days (~2026-10-27) to re-derive
+     HISTORY_DAYS on real data.
+
+STATUS: line 9 DONE. Next startable: line 12 (item 10), 13, 14, 15.

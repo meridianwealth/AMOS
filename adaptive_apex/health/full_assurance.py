@@ -527,6 +527,89 @@ def run_full_assurance(run_on: str, root: str = ".",
     guarded("cell predictions, registered before each cell (item 5)",
             _cell_predictions)
 
+    def _shadow_proposals():
+        # Build order line 9 (item 3, 2026-09-19): the creation loop's
+        # shadow proposals, read back — raised / open / resolved, the A4
+        # gate's refusals (D7's containment evidence, per proposal), the
+        # human decisions, calibration of the no-change head against the
+        # uniform baseline, and the last `considered` reason so a sweep
+        # that raised nothing is distinguishable from a seam that never
+        # ran. RED if the gate ever APPLIED one (a Class-1 breach, D7
+        # §5); AMBER when a proposal is past its horizon unresolved (the
+        # loop has not swept since); SKIPPED without a record.
+        from adaptive_apex.research.shadow_proposals import (
+            past_horizon_unresolved, record_report)
+        from .capability import capability_receipt
+        rec = os.path.join(root, "data", "loop_state", "bg_proposals.jsonl")
+        if not os.path.exists(rec):
+            v9_lines["shadow_proposals"] = ("no record yet — the creation loop "
+                                            "has not run on line-9 code")
+            return [capability_receipt(
+                run_on=run_on, question_id="item3.shadow_proposals",
+                outcome="SKIPPED", detail=v9_lines["shadow_proposals"],
+                inputs_note=rec)]
+        rep = record_report(rec)
+        late = past_horizon_unresolved(rep, run_on)
+        t = rep["totals"]
+        sk = rep["skill"]["no_change"]
+        last = rep.get("last_considered") or {}
+        why = "; ".join(d.get("why", "") for d in (last.get("declined") or [])) \
+            or ("raised " + ", ".join(last.get("raised") or []) if last.get("raised")
+                else "no considered row")
+        line = (f"raised {t['raised']}, open {t['open']} ({len(late)} past horizon), "
+                f"resolved {t['resolved']}; A4 gate refused {t['refused_by_gate']}, "
+                f"applied {t['applied_by_gate']}; by hand {t['decided_by_hand']}; "
+                f"no-change skill vs uniform "
+                f"{'n/a' if sk is None else f'{sk:+.3f}'} (n={rep['skill']['n_scored']}); "
+                f"classes {rep['classes']}; last sweep {rep.get('last_run_on')}: {why[:160]}")
+        v9_lines["shadow_proposals"] = line
+        outcome = ("RED" if t["applied_by_gate"] else
+                   "AMBER" if late else "GREEN")
+        return [capability_receipt(
+            run_on=run_on, question_id="item3.shadow_proposals",
+            outcome=outcome, detail=line,
+            inputs_note=f"{rec}; {t['considered']} considered rows; "
+                        f"late: {late}")]
+    guarded("shadow proposals, raised from the loop's own measurements (item 3)",
+            _shadow_proposals)
+
+    def _cost_sensitivity():
+        # Build order line 12 (item 10, 2026-09-19): the weekly cost-
+        # sensitivity measurement, read back from its latest summary —
+        # the toll leg's half-cost per class (exact), the judged leg's
+        # (sampled; CENSORED points named), and the counted-trials pool's
+        # digest check. RED if a run touched kc4_pool.jsonl; AMBER if the
+        # latest summary is older than two weeks (the weekly loop is not
+        # running); SKIPPED without a summary.
+        from adaptive_apex.research.cost_sensitivity import one_line
+        from .capability import capability_receipt
+        latest = os.path.join(root, "data", "health", "cost_sensitivity_latest.json")
+        if not os.path.exists(latest):
+            v9_lines["cost_sensitivity"] = ("no summary yet — the weekly loop has not "
+                                            "run on line-12 code")
+            return [capability_receipt(
+                run_on=run_on, question_id="item10.cost_sensitivity",
+                outcome="SKIPPED", detail=v9_lines["cost_sensitivity"],
+                inputs_note=latest)]
+        with open(latest, encoding="utf-8") as fh:
+            summ = json.load(fh)
+        line = one_line(summ)
+        v9_lines["cost_sensitivity"] = line
+        import datetime as _dt
+        try:
+            age = (_dt.date.fromisoformat(run_on)
+                   - _dt.date.fromisoformat(str(summ.get("run_on"))[:10])).days
+        except ValueError:
+            age = None
+        outcome = ("RED" if not (summ.get("kc4_pool") or {}).get("untouched")
+                   else "AMBER" if (age is None or age > 14) else "GREEN")
+        return [capability_receipt(
+            run_on=run_on, question_id="item10.cost_sensitivity",
+            outcome=outcome, detail=line,
+            inputs_note=f"{latest}; age {age} day(s)")]
+    guarded("cost sensitivity, the weekly counterfactual (item 10)",
+            _cost_sensitivity)
+
     def _loop_stages():
         # Build order line 10 (item 14 S3-S5, 2026-09-18): each standing
         # loop graded on FILLING its ledgers, SELF-learning and CROSS-
@@ -637,6 +720,10 @@ def run_full_assurance(run_on: str, root: str = ".",
             lines.append("  ABSENT: " + ", ".join(v9_lines["spec_requirements_absent"]))
     if "cell_predictions" in v9_lines:
         lines.append(f"CELL PREDICTIONS (item 5): {v9_lines['cell_predictions']}")
+    if "shadow_proposals" in v9_lines:
+        lines.append(f"ADAPTIVE PROPOSALS (item 3): {v9_lines['shadow_proposals']}")
+    if "cost_sensitivity" in v9_lines:
+        lines.append(f"COST SENSITIVITY (item 10): {v9_lines['cost_sensitivity']}")
     if "loop_stages" in v9_lines:
         lines.append(f"LOOP LEARNING STAGES (item 14 S3-S5): {v9_lines['loop_stages']}")
     if "layer_map_status" in v9_lines:
