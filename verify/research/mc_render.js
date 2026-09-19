@@ -58,6 +58,7 @@ const PLANT_DEPTH = process.argv.includes("--plant-depth");
 const PLANT_LESSONS = process.argv.includes("--plant-lessons");
 const PLANT_PROBES = process.argv.includes("--plant-probes");
 const PLANT_POSTS = process.argv.includes("--plant-posts");
+const PLANT_CHECK = process.argv.includes("--plant-check");
 
 const PAGES = ["home", "feed", "ops", "parts", "rules", "const", "strat",
                "gaps", "crew", "data", "work"];
@@ -120,6 +121,8 @@ const FORBIDDEN_SRC = [
   // C1 (2026-09-19): the run room's dead end and its unmeasured ETA literals. Source-scanned because
   // neither renders on load (A13: a forbidden string is listed where it can be measured).
   ["executor unbuilt", "C1 the run room's dead-end message - the executor exists (MX-04, CR-031)"],
+  ["Not wired: no check runs from here yet", "C2 the crew card's dead-end toast - CMD-007 exists (B-029)"],
+  ["no sandbox runner exists behind this button", "C2 the lab's dead-end toast - CMD-008 exists (B-050)"],
   ["w:'LO',t:'2h'", "B-027 the literal crew post's relative stamp (source; the stamp is the row's own field now)"],
   ["['alive','up','beat on time']", "B-013 the literal probe triple (source; a title attribute, not rendered text)"],
   ["eta:'~", "C1 unmeasured ETA literals on the command rows (the measured last duration renders now)"],
@@ -177,6 +180,14 @@ if (PLANT_PROBES) {
   if (planted === uiBackup) { console.error("FAIL: probes plant did not apply"); process.exit(1); }
   fs.writeFileSync(UI, planted);
   console.log("(planted defect active: every probe ticks regardless of state - C5)");
+}
+if (PLANT_CHECK) {
+  uiBackup = fs.readFileSync(UI, "utf-8");
+  // C2 replant: "Run a check now" toasts a pass and signs nothing - the B-029 defect put back.
+  const planted = uiBackup.replace("onclick=\"event.stopPropagation();opCtxArgs('CMD-007',{component:'${no}'},'${prbEsc(lbl)}')\">Run a check now", "onclick=\"event.stopPropagation();moment('Check ran in the sandbox: pass, receipted')\">Run a check now");
+  if (planted === uiBackup) { console.error("FAIL: check plant did not apply"); process.exit(1); }
+  fs.writeFileSync(UI, planted);
+  console.log("(planted defect active: the check button toasts a pass and signs nothing - C2)");
 }
 if (PLANT_POSTS) {
   uiBackup = fs.readFileSync(UI, "utf-8");
@@ -822,6 +833,39 @@ async function pr18(page){
   if (!c.includes("L.posts not emitted this tick")) fail("PR18", "with L.posts absent the feed does not state it");
 }
 
+// PR19 CHECK RUNNER (C2, CR-039). Served L.probes.components drives the crew report cards; clicking "Run a
+// check now" STAGES a packet (files nothing); clicking its Sign files ONE command envelope carrying the
+// component as a bounded argument; nothing claims a pass. Plant: --plant-check.
+async function pr19(page){
+  const L = JSON.parse(JSON.stringify(baseL));
+  L.probes = { day: "2026-09-19", crews: { LO: [["correct","ok","g"]], MA: [["correct","ok","g"]], PR: [["correct","dn","x"]], HE: [["correct","ok","g"]] },
+    components: { LO: [[1,"Universe graph & snapshots","fine",null,5]], MA: [[17,"Data gate","watch","PRODUCTIVE",3]], PR: [[34,"T0 parity runner","failing","CORRECT",4]], HE: [[50,"Harness itself","fine",null,9]] }, note: "n" };
+  serve(L);
+  await page.reload({ waitUntil: "load" });
+  await page.evaluate(() => { try { nav('crew'); } catch(e){} });
+  await settle(page);
+  const r = await page.evaluate(() => {
+    const h = document.getElementById('main').innerHTML;
+    const n0 = RCP.length;
+    const b = [...document.querySelectorAll('button')].find(x => x.textContent.trim() === 'Run a check now' && /component:'34'/.test(x.getAttribute('onclick') || ''));
+    if (!b) return { h, nobtn: true };
+    b.click();
+    const ctx = document.getElementById('srco').innerText;
+    const staged = RCP.length === n0;
+    const sb = [...document.getElementById('srco').querySelectorAll('button')].find(x => /Sign/.test(x.textContent));
+    if (!sb) return { h, ctx, staged, nosign: true };
+    sb.click();
+    let env = null; try { env = JSON.parse(RCP[0].payload); } catch(e) {}
+    return { h, ctx, staged, env, n: RCP.length - n0 };
+  });
+  if (!r.h.includes("34 \u00b7 T0 parity runner") || !r.h.includes("failing \u00b7 correct")) fail("PR19", "the report cards do not show the served component and its word");
+  if (r.nobtn) { fail("PR19", "the PR card has no Run-a-check button"); return; }
+  if (!r.staged || !String(r.ctx || "").includes("component = 34")) fail("PR19", "clicking Run a check now did not stage a context packet naming the argument (or it filed a receipt)");
+  if (r.nosign) { fail("PR19", "the context packet has no Sign button"); return; }
+  if (!(r.n === 1 && r.env && r.env.cmd === "CMD-007" && r.env.args && r.env.args.component === "34")) fail("PR19", "the signature did not file one envelope carrying the component argument");
+  await settle(page);
+}
+
 // ---------- main ----------
 (async () => {
   if (!(await waitUp())) { console.error("FAIL: bridge did not come up on port " + PORT); restore(); bridge.kill(); process.exit(1); }
@@ -855,6 +899,7 @@ async function pr18(page){
     await pr16(page);
     await pr17(page);
     await pr18(page);
+    await pr19(page);
   } finally {
     await browser.close(); bridge.kill(); restore();
     try { fs.rmSync(scratch, { recursive: true, force: true }); } catch(e){}

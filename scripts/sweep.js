@@ -103,6 +103,27 @@ const T=`;var FP="__FILE__";(function(){
  ok(h.includes(L.trials.eff+' effective')&&h.includes(L.effects.length+' matured')&&src.indexOf("'41 effective'")<0&&src.indexOf("'2 matured'")<0,'the records shelves read the emitted counts (the fixture says 41 and 2) and the literals are gone from the source (D2, B-046)');
  delete L.lessons;learnRec(null,'strategy','S-D2');sc=document.getElementById('srco').innerHTML;
  ok(sc.includes('not emitted this tick'),'with L.lessons absent a strategy LEARN states it (D2)');
+ // C2 (2026-09-19, CR-039): the report cards are the crew's spec components with the estate's own word; "Run a
+ // check now" stages a context packet and the SIGNATURE files an envelope with the component as a bounded arg;
+ // the lab's Check signs CMD-008 with the module; no button claims a pass or files a receipt by itself.
+ (function(){var wasRuns=L.runs;
+ L.probes={day:'2026-09-19',crews:{LO:[['correct','ok','g']],MA:[['correct','ok','g']],PR:[['correct','dn','x']],HE:[['correct','ok','g']]},components:{LO:[[1,'Universe graph & snapshots','fine',null,5]],MA:[[17,'Data gate','watch','PRODUCTIVE',3]],PR:[[34,'T0 parity runner','failing','CORRECT',4],[35,'Pessimistic paper engine','not graded',null,0]],HE:[[50,'Harness itself','fine',null,9]]},note:'n'};
+ L.runs=Object.assign({},L.runs||{},{recent:[{id:'run-inp-c2',cmd:'CMD-007',input_id:'inp-c2',state:'verified',args:{component:'34'},receipt:'rcp:c2'}],map:Object.assign({},(L.runs&&L.runs.map)||{},{'CMD-007':{title:'Check a component',topic:'run.check',runs:'python scripts/run_component_check.py --component <arg:component> --run-on <today>',artefact:'data/health/component_checks/c<arg:component>_<today>.json',timeout_s:300,refused:null,note:'n',args:{component:'(?:[1-9]|[1-4][0-9]|50)'}}})});
+ PG='crew';LENS='owner';DSEL=null;render();var h=document.getElementById('main').innerHTML;
+ ok(h.includes('34 \u00b7 T0 parity runner')&&h.includes('failing \u00b7 correct')&&h.includes('35 \u00b7 Pessimistic paper engine')&&h.includes('not graded'),'the report cards are the spec components with the estate\u2019s own word and the failing lens (C2)');
+ ok(h.includes('VERIFIED \u00b7 run-inp-c2'),'a card shows its own last check from L.runs by argument (C2)');
+ ok(src.indexOf('d.parts.map(partCard)')<0&&h.indexOf('pass \u00b7 nothing real was touched')<0&&h.indexOf('seed 4471')<0&&h.indexOf('Not wired: no check runs')<0,'the cards no longer come from the fixture tool names and no fabricated pass toast remains (B-029)');
+ var n0=RCP.length;opCtxArgs('CMD-007',{component:'34'},'T0 parity runner');var ctx=document.getElementById('srco').innerHTML;
+ ok(ctx.includes('component = 34')&&ctx.includes('rule (?:[1-9]|[1-4][0-9]|50)')&&ctx.includes('run_component_check.py')&&(ctx.includes('&lt;arg:component&gt;')||ctx.includes('<arg:component>'))&&RCP.length===n0,'the context packet shows the argument, its rule and what would run, and files nothing (C2)');
+ opSignArgs('CMD-007',{component:'34'},'T0 parity runner');var e=null;try{e=JSON.parse(RCP[0].payload);}catch(x){}
+ ok(RCP.length===n0+1&&e&&e.cmd==='CMD-007'&&e.args&&e.args.component==='34'&&e.nonce&&e.valid_until,'the signature files ONE command envelope carrying the component as an argument (C2)');
+ var k=opArgKey('CMD-007',{component:'34'});ok(OPSIG[k]===RCP[0].id,'the signature is keyed on the command AND its argument (C2)');delete OPSIG[k];
+ n0=RCP.length;labAct('health/watcher.py','check');ctx=document.getElementById('srco').innerHTML;ok(ctx.includes('module = health/watcher.py')&&RCP.length===n0,'the lab\u2019s Check stages CMD-008 with the module and files nothing until signed (B-050)');
+ opSignArgs('CMD-008',{module:'health/watcher.py'},'health/watcher.py');e=null;try{e=JSON.parse(RCP[0].payload);}catch(x){}ok(e&&e.cmd==='CMD-008'&&e.args.module==='health/watcher.py','the lab\u2019s signature carries the module (B-050)');delete OPSIG[opArgKey('CMD-008',{module:'health/watcher.py'})];
+ document.getElementById('srco').classList.remove('show');
+ delete L.probes;render();h=document.getElementById('main').innerHTML;ok(h.includes('L.probes.components not emitted this tick'),'with the key absent the cards state it (C2)');
+ PG='ops';render();h=document.getElementById('main').innerHTML;ok(h.includes('Check a component')&&h.includes('signed from a card with its component'),'the run room lists the argument commands and points to their cards (C2)');
+ L.runs=wasRuns;})();
  // B-078 (2026-09-19): the page assigns nothing to L.learned; a live row ages from its own stamp against the
  // emit's own stamp, the loop name resolves to the crew, an unparseable stamp is never recent.
  ok(src.indexOf('L.learned=[')<0&&(L.learned||[]).length===4,'the page assigns nothing to L.learned; the four rows are the fixture’s own (B-078)');

@@ -2148,7 +2148,7 @@ function fallbackCopy(t,done){const ta=document.createElement('textarea');ta.val
    down; a lens with only skips is not graded; an absent key is stated, never ticked (B-013: the
    fixture's ticks were literals no state could turn red). */
 const PRB_MARK={ok:'\u2713',wa:'\u26a0',dn:'\u2717',ng:'\u2014'};
-function prbEsc(v){return String(v==null?'':v).replace(/&/g,'&amp;').replace(/"/g,'&quot;').replace(/</g,'&lt;');}
+function prbEsc(v){return String(v==null?'':v).replace(/&/g,'&amp;').replace(/"/g,'&quot;').replace(/</g,'&lt;').replace(/>/g,'&gt;');}
 function probeDots(k){const c=CREW.HE;const P=(typeof L!=='undefined'&&L.probes&&L.probes.crews&&Array.isArray(L.probes.crews[k]))?L.probes.crews[k]:null;
  const head=`<span class="who"><i style="background:linear-gradient(145deg,${c[0]},${c[1]})">HE</i>HEALTH\u2019S PROBES${P?' \u00b7 '+prbEsc(L.probes.day):''}</span>`;
  if(!P)return `<span class="prb">${head}<em class="ng" title="L.probes not emitted this tick \u2014 no receipt was folded for this crew">not reporting <b>${PRB_MARK.ng}</b></em></span>`;
@@ -2193,13 +2193,30 @@ const PARTREP={
    B-030 fix: the summary rendered the literal word "live" in the healthy colour on every card,
    including cards falling through to 'not measured'. It is derived from whether a measured row
    exists for this part. */
-function partCard(p){const meas=!!APARTS[p];
- const r=APARTS[p]||['not measured','no per-part row in L.parts for this name','honest gate — never assumed healthy'];
- const lbl=meas?'live':'not measured';const col=meas?'var(--up)':'var(--watch)';
- return `<details class="grow"><summary><div style="display:flex;justify-content:space-between;padding:8px 0;border-bottom:1px solid var(--line);font-size:13px;cursor:pointer;min-height:40px;align-items:center"><span>${p}</span><span style="color:${col};font-size:12px">${lbl} <span style="color:var(--faint)">›</span></span></div></summary>
- <div style="padding:2px 0 10px"><div class="partc">${r.map(x=>{const sp=x.indexOf(' ');return `<span><b>${x.slice(0,sp)}</b>${x.slice(sp)}</span>`;}).join('')}</div>
- <div style="display:flex;gap:8px;align-items:center;flex-wrap:wrap"><button class="btn t s" onclick="event.stopPropagation();moment('Not wired: no check runs from here yet. The component grader lives in the backend (run_full_assurance) and has no UI route — no pass was observed and no receipt was filed.')">Run a check now</button><button class="btn t s" onclick="event.stopPropagation();moment('Read-only — look at everything, change nothing')">Look inside</button></div>
- <div style="font-size:11px;color:var(--faint);margin-top:6px">Sandboxed — zero risk to anything real.</div></div></details>`;}
+/* partCard removed 2026-09-19 (C2): the report cards are crewCards() from L.probes.components. */
+/* C2 (2026-09-19, CR-039): the report cards are the crew's spec COMPONENTS from L.probes.components - the
+   estate's own word per component and the failing lens. "Run a check now" STAGES a context packet; the
+   SIGNATURE is the act (CMD-007 with the component number as a bounded argument - the executor validates
+   it, runs the health checker's own monitors for that component and files receipts to the harness ledger).
+   "Look inside" is a read-only inspector. Nothing here claims a pass; nothing here files a receipt by itself
+   (B-029 / B-050: the old buttons toasted "pass - receipted" for a check that never ran). */
+const CARDCOL={fine:'var(--up)',watch:'var(--watch)',failing:'var(--dn)','not graded':'var(--faint)'};
+function crewCards(k){const cs=(typeof L!=='undefined'&&L.probes&&L.probes.components&&Array.isArray(L.probes.components[k]))?L.probes.components[k]:null;
+ if(!cs)return `<div style="font-size:12px;color:var(--mut);padding:8px 0">not reporting \u2014 L.probes.components not emitted this tick; no card is invented.</div>`;
+ return cs.map(c=>{const no=c[0],lbl=String(c[1]||''),w=String(c[2]||'not graded'),fl=c[3],n=c[4];const r=opRunOfArgs('CMD-007',{component:String(no)});
+  return `<details class="grow"><summary><div style="display:flex;justify-content:space-between;padding:8px 0;border-bottom:1px solid var(--line);font-size:13px;cursor:pointer;min-height:40px;align-items:center"><span>${no} \u00b7 ${prbEsc(lbl)}</span><span style="color:${CARDCOL[w]||'var(--watch)'};font-size:12px">${prbEsc(w)}${fl?' \u00b7 '+prbEsc(String(fl).toLowerCase()):''} <span style="color:var(--faint)">\u203a</span></span></div></summary>
+  <div style="padding:2px 0 10px"><div class="partc"><span><b>word</b> ${prbEsc(w)} (${n} receipt${n===1?'':'s'} on ${prbEsc(L.probes.day)})</span><span><b>failing lens</b> ${fl?prbEsc(fl):'none'}</span><span><b>last check</b> ${r?prbEsc(String(r.state||'').toUpperCase()+' \u00b7 '+r.id):'none through the executor'}</span></div>
+  <div style="display:flex;gap:8px;align-items:center;flex-wrap:wrap"><button class="btn t s" onclick="event.stopPropagation();opCtxArgs('CMD-007',{component:'${no}'},'${prbEsc(lbl)}')">Run a check now</button><button class="btn t s" onclick="event.stopPropagation();compInspect('${k}',${no})">Look inside</button></div>
+  <div style="font-size:11px;color:var(--faint);margin-top:6px">A check is SIGNED, then run by the executor with the health checker\u2019s own monitors; its receipts land on the harness ledger. Nothing is fixed from here.</div></div></details>`;}).join('');}
+function compInspect(k,no){const el=document.getElementById('srco');if(!el)return;const cs=(L.probes&&L.probes.components&&L.probes.components[k])||[];const c=cs.find(x=>x[0]===no);const lens=(L.probes&&L.probes.crews&&L.probes.crews[k])||[];const r=opRunOfArgs('CMD-007',{component:String(no)});
+ el.innerHTML=`<div class="sk">COMPONENT ${no} \u2014 READ-ONLY</div>
+ <div class="rowl"><span>Label</span><span>${c?prbEsc(c[1]):'not in L.probes.components'}</span></div>
+ <div class="rowl"><span>Word \u00b7 failing lens</span><span>${c?prbEsc(String(c[2]))+' \u00b7 '+(c[3]?prbEsc(c[3]):'none'):'\u2014'}</span></div>
+ <div class="rowl"><span>Receipts on ${prbEsc(L.probes?L.probes.day:'?')}</span><span>${c?c[4]:0} (the rows themselves: data/health/harness_ledger.jsonl, component ${no})</span></div>
+ <div class="rowl"><span>Crew lenses that day</span><span style="text-align:right;max-width:60%">${lens.map(p=>prbEsc(p[0])+' '+(PRB_MARK[p[1]]||'\u2014')).join(' \u00b7 ')||'\u2014'}</span></div>
+ <div class="rowl"><span>Last check through the executor</span><span>${r?prbEsc(String(r.state||'').toUpperCase()+' \u00b7 '+r.id+(r.receipt?' \u00b7 '+r.receipt:'')):'none'}</span></div>
+ <div style="font-size:11px;color:var(--faint);margin-top:8px">Look inside changes nothing and files nothing.</div>`;
+ el.classList.add('show');}
 function crewRow(k){const c=CREW[k],d=CREWD[k];const beat=L.parts.find(p=>k==='HE'?p[0]==='Health tester':true);
  return `<details class="grow"><summary><div class="row crewr"><span class="av2" style="background:linear-gradient(145deg,${c[0]},${c[1]})">${k}</span>
  <span class="t">${c[2]} <small style="display:inline;color:var(--faint)">· ${d.loop}</small><span class="lvline" id="act-${k}">${CREWLIVE[k].verbs[0]}</span></span>
@@ -2208,7 +2225,7 @@ function crewRow(k){const c=CREW[k],d=CREWD[k];const beat=L.parts.find(p=>k==='H
  <div class="acc">
  <div class="statch">${CREWLIVE[k].stats.map(s=>`<span><b>${s[0]}</b><small>${s[1]}</small></span>`).join('')}</div>
  <div style="font-size:10px;font-weight:700;letter-spacing:1.2px;color:var(--faint);margin:2px 0 6px">THE TOOLS — TAP ANY FOR ITS REPORT CARD</div>
- ${d.parts.map(partCard).join('')}
+ ${crewCards(k)}
  <canvas class="csp" data-m="${k}" role="img" aria-label="${c[2]} activity, last 30 intervals"></canvas>
  <div class="wlog" id="log-${k}">${CREWLIVE[k].log.map(l=>`<div><b>${l[0]}</b><span>${l[1]}</span></div>`).join('')}</div>
  <div class="wlog" style="border-top:none;padding-top:4px">${CREWLIVE[k].next.map(l=>`<div style="opacity:.65"><b>${l[0]}</b><span>next: ${l[1]}</span></div>`).join('')}</div>
@@ -2873,7 +2890,7 @@ function vSettings(){const r=L.recon;return `
    "fresh seed 4471" and "±20%, capped at 9". A false entry in the notebook is worse than a
    dead button. No lab runner is wired, so none of the three writes anything now. */
 function labAct(name,kind){
- if(kind==='check'){moment(name+' — not wired: no sandbox runner exists behind this button. Nothing ran, and no receipt was filed.');}
+ if(kind==='check'){opCtxArgs('CMD-008',{module:String(name)},String(name));}   /* C2: a context packet; the signature carries the module (B-050) */
  else if(kind==='try'){moment(name+' — not wired: no read-only playground exists behind this button.');}
  else{moment(name+' — not wired: no experiment registry exists behind this button. Nothing was pre-registered or counted.');}}
 function crew67(){const cs=L.components;return `
@@ -3862,7 +3879,9 @@ const CMDS=[
  {id:'CMD-003',t:'Backtest sweep',sub:'counted trials \u00b7 files a Shadow exam artifact',risk:'none',rev:'full',topic:'run.backtest'},
  {id:'CMD-004',t:'Grade matured verdicts',sub:'first live batch when verdicts mature \u00b7 channel scoring begins',risk:'none',rev:'full',topic:'run.grade'},
  {id:'CMD-005',t:'Reconcile the ledgers',sub:'broker vs book \u00b7 emits correction.filed on drift \u00b7 a break halts orders',risk:'low',rev:'partial',topic:'run.reconcile'},
- {id:'CMD-006',t:'Export the pack',sub:'JSON now \u00b7 PDF investor pack is a disclosed gap',risk:'none',rev:'full',topic:'run.export'}];
+ {id:'CMD-006',t:'Export the pack',sub:'JSON now \u00b7 PDF investor pack is a disclosed gap',risk:'none',rev:'full',topic:'run.export'},
+ {id:'CMD-007',t:'Check a component',sub:'the health checker\u2019s own monitors for ONE spec component \u00b7 signed from its report card on the crew page \u00b7 receipts to the harness ledger',risk:'none',rev:'full',topic:'run.check',args:'component'},
+ {id:'CMD-008',t:'Self-test a module',sub:'pytest over the tests that import ONE module \u00b7 signed from the component lab \u00b7 untested is not a pass',risk:'none',rev:'full',topic:'run.selftest',args:'module'}];
 const OPSTL=['idle','requested','authorised','queued','executing','executed','verified'];
 let OPST={};CMDS.forEach(c=>OPST[c.id]=0);
 let RUNN=0;const RUNS=[
@@ -3897,16 +3916,38 @@ function opHist(){if(!RUNS.length)return row('No runs on record',(typeof L!=='un
    every state after the signature is the executor's, read from L.runs (E1's replacement check, unchanged).
    History kept: B-019 (2026-09-18) deleted an unreachable branch here that walked a command to state 6 on
    setTimeout and pushed a "verified" row into RUNS - the timer-driven local VERIFIED the charter forbids. */
-function opRun(id){const c=CMDS.find(x=>x.id===id);if(!c)return;const st=OPST[id];
+function opRun(id){const c=CMDS.find(x=>x.id===id);if(!c)return;if(c.args){moment(id+' carries an argument \u2014 it is signed from a card that names its '+c.args+', never bare from here.');return;}const st=OPST[id];
  if(st===0){opSet(id,1);moment('Staged \u2014 the envelope is built: '+c.topic+' \u00b7 risk '+c.risk+' \u00b7 validity 24h \u00b7 nonce fresh at signature. Nothing runs without your signature.');return;}
  opCtx(id);}
 function opMapRow(id){const m=(typeof L!=='undefined'&&L.runs&&L.runs.map)?L.runs.map[id]:null;return m||null;}
+/* C2 (2026-09-19): commands that carry a BOUNDED argument (CMD-007 component, CMD-008 module). The context
+   packet shows the argument and the executor's own rule for it (L.runs.map); the signature carries `args`
+   in the envelope; the executor validates against its rule before anything runs (a refusal is a run row). */
+function opArgKey(id,args){return id+'|'+JSON.stringify(args||{});}
+function opRunOfArgs(id,args){const rs=(typeof L!=='undefined'&&L.runs&&Array.isArray(L.runs.recent))?L.runs.recent:[];const want=JSON.stringify(args||{});const iid=OPSIG[opArgKey(id,args)];const mine=iid?rs.find(x=>x&&x.input_id===iid):null;if(mine)return mine;return rs.find(x=>x&&x.cmd===id&&JSON.stringify(x.args||{})===want)||null;}
+function opCtxArgs(id,args,label){const c=CMDS.find(x=>x.id===id);if(!c)return;const el=document.getElementById('srco');if(!el)return;const m=opMapRow(id);const r=opRunOfArgs(id,args);const rule=m&&m.args?m.args:null;
+ el.innerHTML=`<div class="sk">CONTEXT PACKET CTX-${id.slice(4)} \u2014 THE ENVELOPE YOU WOULD SIGN</div>
+ <div class="rowl"><span>Command</span><span>${c.t} \u00b7 ${id}</span></div>
+ <div class="rowl"><span>For</span><span>${prbEsc(label||'')}</span></div>
+ <div class="rowl"><span>Argument</span><span style="text-align:right;max-width:58%">${Object.keys(args||{}).map(k=>k+' = '+prbEsc(args[k])+(rule&&rule[k]?' <small>(rule '+prbEsc(rule[k])+')</small>':' <small>(rule not emitted \u2014 the executor decides)</small>')).join('<br>')}</span></div>
+ <div class="rowl"><span>Validity \u00b7 nonce</span><span>24h from signature, fail closed after \u00b7 fresh at signature, a duplicate is refused</span></div>
+ <div class="rowl"><span>What runs</span><span style="text-align:right;max-width:58%">${m?((m.runs?prbEsc(m.runs)+' \u00b7 witness '+prbEsc(m.artefact||'\u2014')+' \u00b7 budget '+m.timeout_s+'s':'REFUSED by the executor \u2014 '+prbEsc(m.refused||'no runner'))+(m.note?'<br><small>'+prbEsc(m.note)+'</small>':'')):'runner map not emitted (L.runs.map absent this tick)'}</span></div>
+ <div class="rowl"><span>Last run of this argument</span><span>${r?String(r.state||'').toUpperCase()+' \u00b7 '+r.id:'none on record'}</span></div>
+ <div style="margin-top:10px"><button class="btn" onclick="opSignArgs('${id}',${JSON.stringify(args||{}).replace(/"/g,'&quot;')},'${prbEsc(label||'')}')">Sign \u2014 this is the act</button></div>`;
+ el.classList.add('show');}
+function opSignArgs(id,args,label){const c=CMDS.find(x=>x.id===id);if(!c)return;
+ const nonce=(typeof crypto!=='undefined'&&crypto.randomUUID)?crypto.randomUUID():(Date.now().toString(16)+'-'+Math.random().toString(16).slice(2,10));
+ const env={cmd:id,topic:c.topic,nonce,valid_until:new Date(Date.now()+24*3600*1000).toISOString(),risk:c.risk,rev:c.rev,context:'CTX-'+id.slice(4),args:args||{}};
+ const iid=sign(c.t+' \u2014 '+id+' ('+(label||JSON.stringify(args))+')','command',{object:'command',payload:JSON.stringify(env)});
+ OPSIG[opArgKey(id,args)]=iid;try{LSet72('apexopsig',JSON.stringify(OPSIG));}catch(e){}
+ const el=document.getElementById('srco');if(el)el.classList.remove('show');
+ moment('Signed '+id+' for '+(label||JSON.stringify(args))+' as '+iid+' \u2014 filed to the bridge\u2019s ledger; the executor validates the argument and owns every state from here.');render();}
 function opCtx(id){const c=CMDS.find(x=>x.id===id);if(!c)return;const el=document.getElementById('srco');if(!el)return;const m=opMapRow(id);const r=opRunOf(id);
  el.innerHTML=`<div class="sk">CONTEXT PACKET CTX-${id.slice(4)} \u2014 THE ENVELOPE YOU WOULD SIGN</div>
  <div class="rowl"><span>Command</span><span>${c.t} \u00b7 ${id}</span></div>
  <div class="rowl"><span>Topic \u00b7 risk \u00b7 reversal</span><span>${c.topic} \u00b7 ${c.risk} \u00b7 ${c.rev}</span></div>
  <div class="rowl"><span>Validity \u00b7 nonce</span><span>24h from signature, fail closed after \u00b7 fresh at signature, a duplicate is refused</span></div>
- <div class="rowl"><span>What runs</span><span style="text-align:right;max-width:58%">${m?((m.runs?m.runs+' \u00b7 witness '+(m.artefact||'\u2014')+' \u00b7 budget '+m.timeout_s+'s':'REFUSED by the executor \u2014 '+(m.refused||'no runner'))+(m.note?'<br><small>'+m.note+'</small>':'')):'runner map not emitted (L.runs.map absent this tick)'}</span></div>
+ <div class="rowl"><span>What runs</span><span style="text-align:right;max-width:58%">${m?((m.runs?prbEsc(m.runs)+' \u00b7 witness '+prbEsc(m.artefact||'\u2014')+' \u00b7 budget '+m.timeout_s+'s':'REFUSED by the executor \u2014 '+prbEsc(m.refused||'no runner'))+(m.note?'<br><small>'+prbEsc(m.note)+'</small>':'')):'runner map not emitted (L.runs.map absent this tick)'}</span></div>
  <div class="rowl"><span>Last run</span><span>${r?String(r.state||'').toUpperCase()+' \u00b7 '+r.id:'none on record'}</span></div>
  <div style="font-size:11.5px;color:var(--mut);margin-top:8px">Your signature files this envelope to the bridge\u2019s ledger. Every state after it is the executor\u2019s \u2014 the page renders what L.runs says and asserts nothing.</div>
  <div style="margin-top:8px;display:flex;gap:8px"><button class="btn t s" onclick="opSign('${id}')">Sign ${id}</button><button class="btn t s" onclick="opSet('${id}',0);document.getElementById('srco').classList.remove('show')">Discard</button></div>`;
@@ -3939,7 +3980,7 @@ MOD.ops={ch:'\u2014',t:'Run room',what:'The commands that replace the manual run
 function vOps(){const S=spec72();const cov=S?S.coverage.length:0;
  return `${modHead('ops')}
  ${GH('Commands \u2014 stage, then sign; the signature is the gate')}
- <div class="grp">${CMDS.map(c=>`<div class="row" tabindex="0"><span class="t">${c.t} ${opChip(c.id)}<small>${c.sub}<br>risk: ${c.risk} \u00b7 reversal: ${c.rev} \u00b7 ${(x=>x&&typeof x.dur_s==='number'?'last run '+x.dur_s+' s':'no measured duration')(opRunOf(c.id))} \u00b7 topic <b>${c.topic}</b> \u00b7 context packet CTX-${c.id.slice(4)}</small></span><span class="v"><button class="btn t s" data-opb="${c.id}" onclick="event.stopPropagation();opRun('${c.id}')">${opBtn(c.id)}</button></span></div>`).join('')}
+ <div class="grp">${CMDS.map(c=>`<div class="row" tabindex="0"><span class="t">${c.t} ${opChip(c.id)}<small>${c.sub}<br>risk: ${c.risk} \u00b7 reversal: ${c.rev} \u00b7 ${(x=>x&&typeof x.dur_s==='number'?'last run '+x.dur_s+' s':'no measured duration')(opRunOf(c.id))} \u00b7 topic <b>${c.topic}</b> \u00b7 context packet CTX-${c.id.slice(4)}</small></span><span class="v">${c.args?`<span style="font-size:11px;color:var(--faint)">signed from a card with its ${c.args}</span>`:`<button class="btn t s" data-opb="${c.id}" onclick="event.stopPropagation();opRun('${c.id}')">${opBtn(c.id)}</button>`}</span></div>`).join('')}
  ${NOTE('Authorised is not executing: your signature files the receipt, the server owns every state after it. Expired commands fail closed; duplicate nonces are refused.')}</div>
  ${GH('Run history')}
  <div class="grp">${opExec()}<div id="oph">${opHist()}</div></div>

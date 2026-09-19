@@ -3362,3 +3362,111 @@ with a date would be inventing one; that register's route is the vault.
 sweep; it did not — the page's inline fixture and the golden file differ on
 this key, and the assignment was what made them agree. The audit's key
 count (61) caught it.
+
+# DISPOSITIONS — 2026-09-19, fourth session (continued): C2 the component check runner
+
+## B-029 / B-050 / C2 — FIXED (CR-039 PROPOSED): a check is signed, run by the executor with the health checker's own monitors, and receipted by the run — never by the button
+
+**Measured before building** (`research/R-C2-check-runner.md`): the health
+checker's monitors are per component and callable (`build_registry()`, 201
+monitors keyed `Q<component>.<lens>`; a full pass 32 s, one component's
+subset well under a second); the C9 test-import index exists; the C1
+executor maps commands but carries no arguments, so no command could say
+WHICH component.
+
+**Built (OneClick):** bounded envelope arguments on the executor —
+`Runner.arg_rules` (a fullmatch regex per named argument, declared in the
+map and emitted in `runs.map[cmd].args`), `resolve_args` (missing,
+undeclared or non-matching → REFUSED as a run row before anything spawns; a
+value is ONE argv element; `<arg:name>` substitutes in argv and the witness
+path); CMD-007 `run.check` (`scripts/run_component_check.py --component N`
+→ the component's monitors, one receipt each on the harness ledger marked
+*manual check (CMD-007)*, a summary file as witness); CMD-008
+`run.selftest` (`scripts/run_module_selftest.py --module path` → pytest over
+the test files that IMPORT the module; un-imported = *untested*, never
+passed; no seed drawn, stated). `crew_projection` emits
+`probes.components` per crew (component, label, the estate's word, failing
+lens, receipts that day). Pins 6 + 5 + 1 (+ the map census edited by
+identity: eight commands); MC gate `scripts/mc_command_args.py` (400 worlds
+GREEN; `--plant-no-validate` RED in 355 of 400).
+
+**Built (charter):** the report cards are the crew's spec components from
+`L.probes.components` (word coloured, failing lens, receipts, the card's
+own last check from `L.runs` by argument); "Run a check now" → `opCtxArgs`
+(the packet shows the argument and the executor's rule, files nothing) →
+"Sign — this is the act" → `opSignArgs` (ONE envelope with `args`); "Look
+inside" → `compInspect` (read-only); the lab's Check → CMD-008 with the
+module; CMDS rows 007/008 marked *signed from a card* (bare staging from
+the run room refused); sweep +10 (341 → 351); mc_render PR19 +
+`--plant-check`; FORBIDDEN_SRC gains the two dead-end toasts.
+
+**Live:** `run_component_check.py --component 34` → T0 parity runner
+*failing* (4 monitors, failing lens CORRECT), 4 manual receipts on the
+harness ledger, `data/health/component_checks/c34_2026-09-19.json`;
+`run_module_selftest.py --module health/watcher.py` → *passed* (4 test
+files importing it, 36 passed). The signed path through the executor
+daemon: see the dated note in ledger addendum 334 (the daemon must first be
+restarted onto the new map by the elevated ensure).
+
+**B-030 (the unconditional "live" labels):** CLOSED — the cards carry the
+estate's word per component (fine / watch / failing / not graded); no
+label is unconditional. **B-031:** the `'Universe map':['340 listings',…]`
+figure table survives at ~2178 and is now unreferenced by the cards —
+still on the register, a delete plus a source check (next small item).
+
+**Recorded, not built:** Try / Experiment stay honest stubs (no playground,
+no experiment registry); C10's `CREWLIVE` pulse; CMD-005 stays refused.
+
+**Prediction misses:** the sweep sandbox has no `innerText` (two checks
+read innerHTML now); my "no fixture tool name on the page" check found the
+names in three OTHER literal tables (B-031 and the fixture registry) and
+was narrowed to the cards' own source; the audit read "CMD-007 checks one
+component" as a sweep-size claim (its `\d+ checks` pattern) — the index
+line was reworded, the pattern left alone.
+
+## B-079 — a ghost executor ran beside the managed one for hours; the daemon manager's ghost walker could not see it (NEW, FIXED in OneClick)
+
+**Basis: MEASURED** (2026-09-19, during C2's live proof): the executor
+heartbeat and the command map were written by pid 52192 (created 09:20,
+session 0, old code, six commands) while the manager's own pid record named
+pid 23304 (created 12:45, the ensure's restart onto the C2 code). Both
+polled the same inputs ledger. `daemon_manager._unmanaged()` matched only
+`loop_tester|loop_background|loop_fabric`, so `clear_unmanaged()` never
+cleared an executor ghost — and a ghost on OLD code answers a signed
+command with "REFUSED — no runner mapped".
+
+**Fixed (OneClick):** the pattern names every script in `LOOPS`
+(`loop_executor.py`, `cost_sensitivity_weekly.py` added); pinned by
+`test_the_ghost_walker_recognises_every_managed_loop_script` (derived from
+`LOOPS`, so a new loop cannot be left out silently). The elevated ensure
+cleared pid 52192 within one cycle of the edit; the eight-command map and
+the pid-23304 heartbeat followed. Same class as B-076 (a stale elevated
+process answering beside the current one).
+
+## B-076 — evidence from C2's live proof (append)
+
+The signed CMD-007 envelope reached the executor under the page's
+PROVISIONAL id (`inp-pmu8cmo5y-1`; `ledger_id:false` in the bridge ack) —
+the listener that answered on 8787 was again the stale elevated bridge with
+pre-CR-032 code. The run completed regardless (queued → executing →
+verified in 8 s, receipt `rcp:60bb1bab96e1`, `c34_2026-09-19.json`
+witnessed); the id it ran under is the page's, not the ledger's. Owner
+unchanged: Hussain (stop pid 11260).
+
+## C2 — live proof and a packet defect (append)
+
+**Live proof (`verify/research/live_proof_c2.js 34 PR`):** BOOT card
+`[34, T0 parity runner, failing, CORRECT, 8]`, the map's rule on the packet
+(`component = 34 (rule (?:[1-9]|[1-4][0-9]|50))`), staging filed nothing,
+the signature filed ONE envelope with `args.component = "34"`, TICKs
+queued → executing (`argv: python.exe scripts/run_component_check.py
+--component 34 --run-on 2026-09-19`) → verified (2.6 s child; artefact
+witnessed; receipt on the chain); the card then read *word failing (12
+receipts on 2026-09-19) · failing lens CORRECT · last check VERIFIED ·
+run-inp-pmu8cmo5y-1*.
+
+**Defect found by the proof, fixed:** both context packets rendered the
+map's words as HTML, so `<arg:component>` and `<today>` vanished as tags
+("--component --run-on · witness c_.json"). The packets escape the map's
+words now (the sweep asserts the token is on the packet). The C1 packet
+had the same defect since 2026-09-19 morning (`<today>` never showed).

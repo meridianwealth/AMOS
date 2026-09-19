@@ -560,3 +560,12 @@ if the replay is ever read as more than a read-only sensitivity.
 |---|---|
 | B-078 page-side `L.learned=` literal | **DONE** — assignment deleted; rows are fixture data; `lrnAge` from the row's own stamp against `meta.emitted_at`; `lrnCrew` maps loop → crew; **CR-038 PROPOSED** for the fixture rows' shape |
 | C2, C3, C9, C10, C11 | remaining Tier C (C9 behind C3) — C2 next |
+
+
+# ADDENDUM 15 — 2026-09-19, fourth session (continued): C2 DONE
+
+| Item | Now |
+|---|---|
+| C2 component check runner | **DONE** — bounded envelope args on the executor; CMD-007 / CMD-008; `probes.components` cards; **CR-039 PROPOSED**; MC gate `scripts/mc_command_args.py` |
+| B-031 the `'Universe map':[…]` figure table | OPEN — unreferenced now; a delete plus a source check |
+| C3 learners, C9 (behind C3), C10, C11 | remaining Tier C |

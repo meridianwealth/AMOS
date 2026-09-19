@@ -74,6 +74,7 @@ exception, `verify/` only.
 - **CR-036 PROPOSED** (2026-09-19, same session, build order C5; B-013; research/R-C5C6-crew.md) - `probes`: the nightly harness receipts folded per crew per lens by the health estate's own rule (minimum; newest run day only); a RED anywhere turns the lens down, skips alone are not graded, an absent ledger omits the key. MC gate scripts/mc_crew_probes.py.
 - **CR-037 PROPOSED** (2026-09-19, same session, build order C6; B-027; research/R-C5C6-crew.md) - `posts`: one post per crew from that crew's own ledger, the newest row, its stamp verbatim; crews whose ledger is absent are listed, never filled in.
 - **CR-038 PROPOSED** (2026-09-19, same session; B-078) - FIXTURE change: the four `learned` rows take the live shape (ISO stamp, loop name, a placeholder receipt id that cannot read as signed); the page-side copy of these rows was deleted the same day and the reader ages a row from its own stamp against `meta.emitted_at`.
+- **CR-039 PROPOSED** (2026-09-19, same session, build order C2; B-029/B-050/B-030; research/R-C2-check-runner.md) - `probes.components` (the crew's spec components with the estate's own word) and command envelope `args` bounded by the executor's own rules; CMD-007 runs the health checker's own monitors for one component, CMD-008 runs the tests that import one module; the page stages, the signature files, nothing claims a pass.
 
 
 ## Backend obligations carried by the spec, not by any field

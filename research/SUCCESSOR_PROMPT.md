@@ -295,3 +295,18 @@ exhaustion, ERR_NO_BUFFER_SPACE).
 *Dated update, 2026-09-19 (same session; addendum 333):* B-078 DONE (page
 side) — no page assignment to `L.learned`; `lrnAge` / `lrnCrew`; sweep
 **341/0**; CR-038 PROPOSED (fixture rows' shape). Next: C2.
+
+*Dated update, 2026-09-19 (same session; addendum 334):* C2 DONE — bounded
+envelope `args` on the executor (`arg_rules`, refused before anything spawns),
+CMD-007 (component check via the health checker's own monitors) and CMD-008
+(module self-test via the importing tests), `L.probes.components` cards; sweep
+**351/0**; mc_render PR1–PR19 (`--plant-check`); MC gate
+`scripts/mc_command_args.py`; CR-039 PROPOSED. Next: B-031 (small), then C3 /
+C10 / C11. The live executor daemon must be restarted by the elevated ensure
+before the page's packet shows the argument rules.
+
+*Dated note, 2026-09-19 (same session; addendum 334, live proof):* CMD-007
+walked queued → executing → VERIFIED on the real page (8 s, rcp:60bb1bab96e1).
+B-079 (ghost executor invisible to the manager's walker) FIXED in OneClick;
+the packets now escape the map's words. B-076 answered again (provisional id
+kept) — Hussain's.
