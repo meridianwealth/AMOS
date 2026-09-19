@@ -36864,3 +36864,81 @@ STATUS: C4 DONE.
 **4,700 passed / 7 skipped / 0 failed** on 4,707 collected (10:44 wall); +4 C4
 pins; 0 regressions; the metamorphic pair passed this run (the live-store
 flake of addenda 329/330 did not fire — recorded as a pass, not as fixed).
+
+
+## Addendum 332 — CHARTER UI TRACK, FOURTH SESSION (continued): C5 + C6 — THE CREW PROBES AND THE CREW NARRATIVE COME FROM THE CREWS' OWN LEDGERS; a green tick can go red, and a post carries its row's own stamp (2026-09-19)
+
+Follows addendum 331. This repo: `adaptive_apex/reporting/crew_projection.py`
+(new; `probes`, `fold_probes`, `posts`, `crew_components`, `CREW_LOOP`),
+`l_emitter.py` (SLICE + SECTION_SOURCES + build_l: `probes`, `posts`),
+`tests/test_crew_projection.py` (+8), `scripts/mc_crew_probes.py` (MC
+gate). Charter: page (`probeDots`, `feedPosts`, `feedAbsent`, the
+supervisor band's probes; `PROBES`, the three literal posts, the rendered
+`proc` map and `CREWD.today` deleted), sweep +10 (327 → 337), mc_render
+PR17/PR18 + two plants, mc_adapter P2 keys 11 → 13, CR-036 / CR-037
+PROPOSED, `research/R-C5C6-crew.md`, register B-013 / B-027 FIXED and
+B-078 NEW, build order addendum 13.
+
+THE GAP (B-013, B-027): the crew page's probes were nine literal ticks no
+state could turn red (and no HE row); the feed was three literal posts
+stamped "2h" / "5h" / "yesterday" forever. Measured before building: the
+harness ledger grades every component per lens nightly (7,370 receipts),
+the spec assigns every component a loop, and the fold rule is the
+estate's own (component_score, minimum across lenses); each crew writes a
+stamped ledger of its own (fabric, judged rows, tester progress, the
+assurance report). What the mechanisms do that no check requires: the
+probe names the CHECKER that failed and the COMPONENT that failed it with
+its receipt sentence; only the newest run day folds, so a green today
+clears a red last week and a red today cannot hide behind fifteen greens;
+skips alone read not graded, distinct from fine; the supervisor's own
+health shows for the first time (cross-cutting components 48–50); the
+feed's stamp is the ledger's, so a stale loop shows a stale date.
+
+RULINGS SELF-RESOLVED (a priori, stated): the crew ↔ loop map is the
+spec's own partition; the fold is the ruled minimum applied across the
+crew; the newest run day only; one post per crew, the newest row; a title
+carries at most 140 chars of the receipt sentence. SURFACED (CR-036):
+whether the estate-wide lenses (ARCHITECTURE, DOUBLE_LOOP, HARMONY), which
+receipt against component 50, sit under HE as now. SURFACED (CR-037):
+bg_progress.jsonl carries no per-row stamp.
+
+MC: scripts/mc_crew_probes.py — 300 worlds GREEN on I1 red-wins, I2
+skips-not-graded, I3 newest-day-only, I4 partition; the green-over-red
+plant RED in 257 of 300.
+
+LIVE (emit 2026-09-19): PR correct ✗ (T0 parity runner RED: 6/65 rows not
+PARITY_OK), HE architecture ✗ (Shared truth layer RED: MILESTONE_LEDGER.md
+history rewritten — the append-only checker's own standing finding,
+WO-2026-09-19-0051; not this build's), MA alive ⚠, LO correct ⚠ (review
+debt 358). Posts: Look 2026-09-18 11:00, Make 2026-09-18 19:50, Prove
+2026-09-19, Health 2026-09-19.
+
+DEFECTS FOUND, KEPT AS DATED NOTES
+  1 the feed's `proc` map WAS rendered under every post ("screened 214
+    listings to find this") — my grep missed the interpolation; the sweep
+    found it by throwing once the map was deleted.
+  2 HE had no probes row on the page at all; added to the supervisor band.
+  3 the source scan for a relative stamp found two OTHER literal lists —
+    one a page-side ASSIGNMENT to the emitted `learned` key with invented
+    receipt ids (B-078, NEW, OPEN, small); the check was narrowed to the
+    crew-post shape rather than widened into a build.
+  4 the patch script's line-crossing anchors failed twice on the page's
+    CRLF (recorded so the next session anchors on single lines).
+
+SUITE / GATES: see the dated note below (the suite and mc_render were
+running when this addendum was written; the note carries the verdicts).
+
+STATUS: C5 DONE, C6 DONE. Remaining Tier C: C2 check runner, C3 learners,
+C9 (behind C3), C10, C11; B-078; Q1/Q2; B-016's class; B-076; CRs 031–037
+for Hussain.
+
+*Dated note, 2026-09-19 (addendum 332, the verdicts):* full suite after
+C5/C6 — **4,709 passed / 7 skipped / 0 failed** on 4,716 collected (11:09
+wall); +8 crew-projection pins; 0 regressions. Charter: sweep **337/0**
+(327 → 337) · audit GREEN · mc_adapter GREEN (P2 over 13 keys) · mc_render
+**GREEN PR1–PR18**, `--plant-probes` RED (PR17 only), `--plant-posts` RED
+(PR18 only) · check_contract GREEN. Two harness findings kept: PR18's first
+reading used innerText on a CSS-uppercased byline and could not match (it
+reads innerHTML now); one mc_render run died on ERR_NO_BUFFER_SPACE while
+the suite, two plants and the bridge ran together — a rerun alone was GREEN,
+and the successor note says not to overlap them.

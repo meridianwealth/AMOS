@@ -72,6 +72,11 @@ SLICE = ("heartbeats", "alive", "checkers", "joints", "harmony", "wip",
          # C1 (2026-09-19, charter build order): the executor's run store —
          # server-owned command states the run room renders (CR-031 proposed).
          "runs",
+         # C5 / C6 (2026-09-19, charter build order): the crews' probes
+         # (per-crew, per-lens fold of the nightly receipts — CR-036) and
+         # the crew narrative (newest row per crew ledger, its own stamp
+         # verbatim — CR-037).
+         "probes", "posts",
          # B-036 (2026-09-19, charter build order): the signed plan — a
          # bounded standing authorisation read from the ledger (CR-033).
          "plan",
@@ -312,6 +317,15 @@ SECTION_SOURCES = {
              "data/runs/command_map.json"],
     # B-036: the signed plan is a record on the bridge's inputs ledger.
     "plan": ["<charter>/state/inputs.jsonl"],
+    # C5: the crews' probes fold the nightly harness receipts per crew.
+    "probes": ["data/health/harness_ledger.jsonl"],
+    # C6: one post per crew from that crew's own ledger, stamp verbatim.
+    "posts": ["data/prospecting/fabric_ledger.jsonl",
+              "data/loop_state/bg_passes.jsonl",
+              "data/loop_state/bg_failures.jsonl",
+              "data/tester/loop_progress.jsonl",
+              "data/health/full_assurance_report.json",
+              "data/health/harness_ledger.jsonl"],
     # A3b: the paper legs' equity histories and their instruments.
     "stopouts": ["data/tester/t1_state.jsonl", "data/tester/registry.jsonl"],
     # D2: the tester's forward lessons ledger, keyed by strategy id.
@@ -2794,6 +2808,15 @@ def build_l(root: str = REPO, now: Optional[float] = None) -> Optional[dict]:
     obj["plan"] = _plan(obj, now)        # B-036, CR-033 proposed (reads envelopes + money above)
     obj["stopouts"] = _stopouts(root)    # A3b, CR-034 proposed
     obj["lessons"] = _lessons(root)      # D2, CR-035 proposed
+    # C5 / C6 (CR-036 / CR-037 proposed): the crews' probes and narrative,
+    # read by reporting/crew_projection.py from the crews' own ledgers.
+    # An absent harness ledger omits `probes` (the page states it); `posts`
+    # always carries the crews whose ledgers are absent under `absent`.
+    from adaptive_apex.reporting import crew_projection as _crew
+    _probes = _crew.probes(root)
+    if _probes is not None:
+        obj["probes"] = _probes
+    obj["posts"] = _crew.posts(root)
     obj["asOf"] = _as_of(root, now)
     obj["tick"] = _tick(now, sum(1 for k, v in obj.items()
                                  if v is not None and k != "meta") + 2)
