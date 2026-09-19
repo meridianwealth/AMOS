@@ -37195,3 +37195,28 @@ not on a block: C3 (the learner-measurement store) is the next build and
 needs its own research pass (held-out drift, update cadence, forgetting
 curves — H32); C9 sits behind it; C10's read-only inspectors are the
 other open Tier C item. Nothing is half-built.
+
+*Dated correction, 2026-09-19, same act (append):* the "LSE 404 — the
+plan's entitlement" line above is WRONG and is struck. Hussain asked
+for the vendor's page to be checked; the vendor's own exchange code for
+London is LSE, and the universe file spelled the two certified Islamic
+ETFs Yahoo-style — ISDW.L and ISDE.L. Under the vendor code every
+London symbol probed serves both daily and intraday: ISDW.LSE 3,653 /
+12,680 bars (1d / 1h), ISUS.LSE 3,707 / 12,424, SGLN.LSE 3,877 /
+14,138, HSBA.LSE 8,638 / 14,552, ISDE.LSE 3,844 daily — hourly from
+2020-10-12. Under ".L" the DAILY fetch fails too (non-JSON), so those
+two screened ETFs had never fetched a bar; no cache file exists for
+either, and the only store carrying the old spelling is bg_progress.
+jsonl (append-only history). Corrected in config/instrument_universe.
+yaml: ISDW.L -> ISDW.LSE, ISDE.L -> ISDE.LSE, and the two `equivalent:`
+references on EFA.US / EEM.US. Every other London ticker in the estate
+already used .LSE (ANTO, AZN, DPLM ... in the cache). The vendor's
+intraday page (read today): NYSE/NASDAQ 1m from 2004, 5m and 1h from
+October 2020 for every other exchange and forex; window limits 1m 120
+days, 5m 600, 1h 7,200 — the data layer's constants match. SPOT METALS
+stand as written: the vendor's Commodities page says the LBMA precious-
+metals series were discontinued (licensing); XAUUSD / XAGUSD.FOREX
+still serve DAILY (9,974 / 10,524 bars to 2026-09-18) but no hourly —
+their intraday route is the ETF proxies the universe already names
+(GLD, SLV, SGLN.LSE), which serve both. Pins green on every test that
+reads the universe file.

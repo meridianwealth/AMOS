@@ -78,14 +78,14 @@ equities_screened:            # issuer-certified Sharia funds — tradeable as t
   - {symbol: SPUS.US, source: eodhd, screening: PASS-certified, note: "S&P 500 Sharia (Raqaba board)"}
   - {symbol: HLAL.US, source: eodhd, screening: PASS-certified, note: "FTSE USA Shariah (Wahed)"}
   - {symbol: UMMA.US, source: eodhd, screening: PASS-certified, note: "DJ Islamic World (Wahed)"}
-  - {symbol: ISDW.L,  source: eodhd, screening: PASS-certified, note: "MSCI World Islamic UCITS"}
-  - {symbol: ISDE.L,  source: eodhd, screening: PASS-certified, note: "MSCI EM Islamic UCITS"}
+  - {symbol: ISDW.LSE,  source: eodhd, screening: PASS-certified, note: "MSCI World Islamic UCITS"}
+  - {symbol: ISDE.LSE,  source: eodhd, screening: PASS-certified, note: "MSCI EM Islamic UCITS"}
 
 equities_research_proxies:    # long unscreened histories; trade via equivalent only
   - {symbol: SPY.US, source: eodhd, screening: FAIL-as-fund, equivalent: SPUS.US, field: adjusted_close}
-  - {symbol: EFA.US, source: eodhd, screening: FAIL-as-fund, equivalent: ISDW.L, field: adjusted_close}
+  - {symbol: EFA.US, source: eodhd, screening: FAIL-as-fund, equivalent: ISDW.LSE, field: adjusted_close}
   - {symbol: QQQ.US, source: eodhd, screening: FAIL-as-fund, equivalent: HLAL.US, field: adjusted_close}
-  - {symbol: EEM.US, source: eodhd, screening: FAIL-as-fund, equivalent: ISDE.L, field: adjusted_close}
+  - {symbol: EEM.US, source: eodhd, screening: FAIL-as-fund, equivalent: ISDE.LSE, field: adjusted_close}
 
 commodities:   # TEN Sharia-PASS instruments (addendum 137): allocated-physical
                # metals only — the one commodity form a Muslim can hold. Spot research
