@@ -81,6 +81,12 @@ SLICE = ("heartbeats", "alive", "checkers", "joints", "harmony", "wip",
          # archived marks as a ledger fold (signed preference records —
          # CR-040), never a device's memory.
          "inboxState",
+         # C3 (2026-09-19, charter build order): the learner report cards
+         # as a fold of the H32 receipts - per learner group the newest
+         # heavy day, five answers with an explicit unmeasured state, the
+         # estate's own word (CR-041 proposed). `learners` (CR-015) is
+         # derived from the same fold.
+         "learnerCards",
          # B-036 (2026-09-19, charter build order): the signed plan — a
          # bounded standing authorisation read from the ledger (CR-033).
          "plan",
@@ -299,7 +305,7 @@ SECTION_SOURCES = {
     "appgrid": [],                       # gated-empty per MX-12
     "positions": ["data/tester/t1_state.jsonl",
                   "data/tester/registry.jsonl"],
-    "learners": [],                      # measured via analyze_creation_learning
+    "learners": [],                      # derived from learnerCards (C3): one fold, two keys
     "sched": ["data/tester/telemetry.jsonl"],   # T-R16 batches (G-08)
     "stress": ["data/health/adversarial_runs.jsonl"],   # drills (G-09)
     "strategies": ["data/tester/strategy_metrics.json",
@@ -325,6 +331,8 @@ SECTION_SOURCES = {
     "inboxState": ["<charter>/state/inputs.jsonl"],
     # C5: the crews' probes fold the nightly harness receipts per crew.
     "probes": ["data/health/harness_ledger.jsonl"],
+    # C3: the learner report cards fold the H32 receipts on the same ledger.
+    "learnerCards": ["data/health/harness_ledger.jsonl"],
     # C6: one post per crew from that crew's own ledger, stamp verbatim.
     "posts": ["data/prospecting/fabric_ledger.jsonl",
               "data/loop_state/bg_passes.jsonl",
@@ -1097,8 +1105,9 @@ def _attest(root: str, today: str) -> Optional[dict]:
                     f"{seeded}/{len(todays)} receipts carry seeds "
                     "(counted, not asserted)",
             "gap": "per-component grading not yet stored (components card "
-                   "reads not-graded); learner observations not yet stored "
-                   "(report cards fixture-fed)"}
+                   "reads not-graded); learner report cards fold the H32 "
+                   "receipts (learnerCards) - five spec learners have no "
+                   "analyzer yet"}
 
 
 def _authority(root: str) -> Optional[dict]:
@@ -2111,30 +2120,6 @@ def _positions(root: str) -> Optional[list]:
     return out
 
 
-def _learners(root: str, today: str) -> list:
-    """Only learners with ALL FIVE H32 answers measured may appear
-    (CR-015 pairing; an unmeasured answer is never guessed). Today the
-    creation loop's 'improving' is unmeasured (counterfactual absent),
-    so this emits [] — upgrading itself the day the measurement lands."""
-    try:
-        from adaptive_apex.health.learning_health import (
-            analyze_creation_learning)
-        receipts, _ = analyze_creation_learning(today, root=root)
-        answers = {}
-        for r in receipts:
-            q = str(getattr(r, "question_id", "")).split(".")[-1]
-            answers[q] = getattr(r, "outcome", "SKIPPED")
-        order = ("improving", "disciplined", "not_overfitting",
-                 "not_frozen", "forgets_correctly")
-        if all(answers.get(q) in ("GREEN", "AMBER", "RED")
-               for q in order):
-            return [["Creation loop (measured, H32)",
-                     [1 if answers[q] == "GREEN" else 0 for q in order]]]
-    except Exception:
-        pass
-    return []
-
-
 def _sched(root: str) -> list:
     """G-08 (Builder Track): the scheduler EXISTS — adaptive_apex/
     testing/scheduler.py, T-R16 slot score E×W×D÷F, writing full
@@ -2802,7 +2787,7 @@ def build_l(root: str = REPO, now: Optional[float] = None) -> Optional[dict]:
         "fills": _fills(root),
         "appgrid": _appgrid(root),
         "positions": _positions(root),
-        "learners": _learners(root, today),
+        "learners": [],                  # derived below from learnerCards (C3)
         "sched": _sched(root),
         "stress": _stress(root),
         "strategies": _strategies(root),
@@ -2830,6 +2815,14 @@ def build_l(root: str = REPO, now: Optional[float] = None) -> Optional[dict]:
     # and says so).
     from adaptive_apex.reporting import inbox_projection as _ibx
     obj["inboxState"] = _ibx.project(CHARTER_ROOT)
+    # C3 (CR-041 proposed): the learner report cards folded from the H32
+    # receipts by reporting/learner_projection.py; the contract's binary
+    # `learners` rows (CR-015: all five measured or nothing) come from the
+    # same fold, so the two keys cannot disagree. An absent ledger is a
+    # stated absence.
+    from adaptive_apex.reporting import learner_projection as _lp
+    obj["learnerCards"] = _lp.project(root)
+    obj["learners"] = _lp.binary(obj["learnerCards"])
     obj["asOf"] = _as_of(root, now)
     obj["tick"] = _tick(now, sum(1 for k, v in obj.items()
                                  if v is not None and k != "meta") + 2)

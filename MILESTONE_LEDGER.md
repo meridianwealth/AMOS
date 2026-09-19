@@ -37220,3 +37220,120 @@ still serve DAILY (9,974 / 10,524 bars to 2026-09-18) but no hourly —
 their intraday route is the ETF proxies the universe already names
 (GLD, SLV, SGLN.LSE), which serve both. Pins green on every test that
 reads the universe file.
+
+
+## Addendum 338 — CHARTER UI TRACK, FIFTH SESSION: C3 — THE LEARNER REPORT CARDS ARE A FOLD OF THE H32 RECEIPTS; an unmeasured answer is a dash, never a tick, and the creation analyzer names all five of its questions (2026-09-19)
+
+Follows addendum 337. This repo: `adaptive_apex/reporting/learner_projection.py`
+(new; `fold`, `binary`, `project`, `GROUPS`, `QUESTIONS`),
+`adaptive_apex/health/learning_health.py` (`analyze_creation_learning`:
+`disciplined` and `improving` MEASURED from `data/loop_state/bg_hunt_allocation.jsonl`,
+`not_overfitting` named), `l_emitter.py` (SLICE + SECTION_SOURCES + build_l:
+`learnerCards`; `learners` = `binary(learnerCards)`; the live analyzer call and
+`_learners` removed; the attest gap sentence brought current),
+`scripts/run_learner_measurement.py` (new; receipts marked manual H32
+measurement), `scripts/mc_learner_cards.py` (MC gate),
+`tests/test_learner_projection.py` (+7), `tests/test_health_creation_learning.py`
+(+4, appended by identity). Charter: page (`LRNMARK`, `lrnCards`, `lrnRows`,
+`lrnGrid`, `lrnLine`, `lrnBadge`/`lrnTone` from the cards; the three shelves
+and the glance grid), sweep +8 (363 → 371), mc_render PR21 + `--plant-learners`,
+CR-041 PROPOSED, `research/R-C3-learner-cards.md`, register B-053 FIXED fully,
+build order addendum 19, `verify/research/live_proof_c3.js`.
+
+THE GAP (B-053): the emitter was RIGHT to emit `learners = []` — the binary
+contract shape cannot say unmeasured — and nothing carried the H32 receipts
+the estate already files (three analyzers, one receipt per learner question,
+heavy day 2026-09-13) to any surface; the creation analyzer was SILENT on
+three of its five questions. What the mechanisms do that no check requires:
+an unmeasured answer is distinguishable from a failing one, and a question
+never asked from one asked and skipped (the detail says which); the card
+prints its heavy-run day so a stale measurement reads stale; a manual
+re-measure is a ledger record first and supersedes the nightly's answer by
+ledger order, never by clock; the binary key can no longer disagree with the
+cards; the tier budget is graded for discipline against its own plan ledger
+every heavy run from now on and its improving question grades itself the day
+a find lands on either arm (it landed today: 16 focus finds against 0 on the
+shadow slice); the five spec learners no analyzer covers are NAMED on the
+page as the measurement work still owed.
+
+RULINGS SELF-RESOLVED (a priori, stated): cards keyed as the ledger keys them
+(fabric / creation / tester), each naming the spec learners its analyzer's
+docstring names; the tier split is the creation loop's learned parameter
+(focus, budget, class mix are measured throughput re-derived each tick);
+finds per look focus-vs-shadow as the vindication metric (the spec's own
+"shadow slice"); zero finds on both sides is unmeasured, never a grade.
+SURFACED (CR-041): five uncovered learners; CMD-009 for the runner; the
+dossier report card never opens live (no module is a learner).
+
+MC: scripts/mc_learner_cards.py — 400 worlds GREEN (I1 newest-day, I2
+skipped/absent-unmeasured, I3 last-wins, I4 word+binary, I5 stage-noise);
+`--plant-skip-is-fine` RED in 299 of 400.
+
+LIVE (emit 2026-09-19 19:35:54, seq 6740 — the elevated ensure had already
+restarted the emitter onto this code): `L.learnerCards.day = 2026-09-13`;
+fabric fine 3/5, creation fine 2/5 (the three silent questions read "the
+analyzer does not name this question"), tester fine 1/5; five uncovered
+learners; `learners = []` (no card has all five measured). The manual
+measurement's dry run on today's stores: creation FAILING — 1,258 redundant
+exact-spec re-registrations in the last 7 recorded days (11 %, threshold 5 %
+a priori), disciplined GREEN (split held across 23 plans in 2026-Q3),
+improving GREEN (16/8,910 focus vs 0/104,265 shadow). The live proof (the
+measurement filed, the card changing at the next emit): dated note below.
+
+SUITE / GATES: dated notes below (the suite was running when this addendum
+was written).
+
+STATUS: C3 DONE. Remaining Tier C: C9 (now unblocked), C10. Q1/Q2, B-016's
+class, B-076 (Hussain); CRs 031–041 for Hussain.
+
+*Dated note, 2026-09-19 (addendum 338, the verdicts):* full suite after C3 —
+**4,738 passed / 7 skipped / 0 failed** on 4,745 collected (10:24 wall); +11
+pins (7 learner-projection, 4 creation-analyzer); 0 regressions; the
+metamorphic pair passed. Charter: sweep **371/0** (363 → 371) · audit GREEN ·
+mc_adapter GREEN · check_contract GREEN (62 required keys, the new key
+additive) · mc_render **GREEN PR1–PR21** (run alone; its summary line now
+names PR17–PR21, which it had omitted since C5), `--plant-learners` RED
+(PR21 only, the page restored). MC: mc_learner_cards 400 GREEN / skip-is-fine
+plant RED 299. Baseline re-verified before any edit: sweep 363, audit,
+mc_adapter (13 keys), check_contract, mc_render PR1–PR20 GREEN, the four
+plants RED. After the manual receipts landed (below) the live-contact pins
+were re-run alone: 66 passed.
+
+*Dated note, 2026-09-19 (addendum 338, the live proof):*
+`scripts/run_learner_measurement.py --run-on 2026-09-19` filed 15 receipts
+marked manual (harness ledger 7,378 → 7,393 rows; summary
+`data/health/learner_measurements/learners_2026-09-19.json`): creation
+FAILING — forgets_correctly RED (1,270 redundant exact-spec re-registrations
+in the last 7 recorded days, 11 %), disciplined GREEN (split held across 24
+plans), improving GREEN (16/8,912 focus vs 0/104,666 shadow), not_frozen
+GREEN, not_overfitting named; fabric fine 3/5; tester fine 1/5. The next emit
+(seq 6825, 19:56:32) folded them: `verify/research/live_proof_c3.js` on the
+real page read heavy day 2026-09-19, creation *failing* with four of five
+measured and every answer marked manual, badge "1 failing · 7 unmeasured",
+tone down, the glance grid one cross, seven dashes, seven ticks, five
+"no analyzer" rows — the same page that read "9 unmeasured" and no cross an
+hour earlier (BOOT of the first watch, seq 6740). `learners` stays `[]`
+(no card has all five measured) — the binary key and the cards agree by
+construction.
+
+OBSERVED, NOT DIAGNOSED: between 19:35:55 (seq 6740, the last L.json write)
+and 19:56 no L.json landed while `emit_seq.txt` advanced once to 6824 at
+19:44:26; no `emit_violations.jsonl` exists, so the identity gate did not
+block; a hand `python -m adaptive_apex.reporting.l_emitter` at 19:56 emitted
+(seq 6825). Recorded here as a fact about the writers (C1's note: several
+loops call render_l; the seq is minted before the write); not this build's,
+and no absence is claimed about the loops.
+
+DEFECTS FOUND, KEPT AS DATED NOTES
+  1 the research note and the attest gap sentence first said SIX uncovered
+    learners; the fold said five (nine named minus four covered). Corrected
+    before the pin, in the same act.
+  2 two sweep checks aimed at the row list; the parts page draws the grid —
+    re-aimed (counted glyph spans plus a direct lrnRows()).
+  3 the sweep evals its checks from a template that strips a backslash
+    before a slash: a regex with `<\/span>` cannot live there. Counted with
+    split(). The heredoc backslash trap fired once more on a scratch check
+    (the successor note's rule stands: patches as files).
+
+TWO LISTENERS ON 8787 (pids 11260, 13204) counted before the proof; the proof
+posted nothing (B-076 unchanged, Hussain's).

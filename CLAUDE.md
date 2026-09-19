@@ -478,3 +478,10 @@ C2, ledger addendum 334):* one pointer, per this file's rules.
 | Question | Where the answer lives |
 |---|---|
 | **Can a signed command carry a value, and what bounds it?** | `adaptive_apex/runtime/command_executor.py` — a `Runner.arg_rules` entry (a fullmatch rule per named argument, declared in the map and emitted in `runs.map[cmd].args`); `resolve_args` refuses a missing, undeclared or non-matching value BEFORE anything spawns, and a value is one argv element. CMD-007 checks one spec component with the health checker's own monitors (`scripts/run_component_check.py`, receipts marked manual on the harness ledger); CMD-008 (the module self-test) runs pytest over the files that import one module (`scripts/run_module_selftest.py`; un-imported reads untested). The MC gate is `scripts/mc_command_args.py`. A stale executor is a ghost the manager clears only if its script is in the ghost pattern — it is now (B-079) |
+
+*Dated addition, 2026-09-19 (append, not a table edit; charter build order
+C3, ledger addendum 338):* one pointer, per this file's rules.
+
+| Question | Where the answer lives |
+|---|---|
+| **Is each learner getting smarter, per question, and which answers are UNMEASURED?** | the H32 receipts on the harness ledger (`H32.<loop>.<question>`, filed by the three analyzers in `adaptive_apex/health/learning_health.py` at the weekly heavy run, or on demand by `scripts/run_learner_measurement.py` marked manual), folded per learner by `adaptive_apex/reporting/learner_projection.py` into the emitted `learnerCards` key — newest heavy day, the estate's word, an explicit unmeasured state; the binary `learners` key is derived from the same fold. The spec learners no analyzer covers are listed by name in that key, never drawn as cards. The MC gate is `scripts/mc_learner_cards.py` |

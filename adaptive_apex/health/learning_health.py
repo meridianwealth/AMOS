@@ -191,6 +191,20 @@ def analyze_creation_learning(run_on: str, root: str = ".",
     * improving — pass yield against effort: zero passes across the
       window with a static family mix means allocation is not redirecting
       on failure evidence.
+    * disciplined (2026-09-19, charter C3) - MEASURED from the hunt
+      allocation plans (data/loop_state/bg_hunt_allocation.jsonl): the
+      R-CL-14 tier split is the creation loop's learned parameter; a
+      change between consecutive plan rows INSIDE one phase is an
+      off-boundary update = chasing, RED with the count. Focus, budget
+      and class mix are measured throughput re-derived each tick by
+      design and are not graded.
+    * improving (2026-09-19, charter C3) - MEASURED from the newest plan
+      row: finds per look on the FOCUS arms against the SHADOW arms
+      (P-R5's pre-registered slice is the no-learning counterfactual the
+      spec names). Zero finds on both sides is UNMEASURED, named with
+      the looks counted - never a grade.
+    * not_overfitting - UNMEASURED, named: waiting on a planted-world
+      score series beside the resolved-cell series.
     """
     import json as _json
     import os as _os
@@ -270,6 +284,87 @@ def analyze_creation_learning(run_on: str, root: str = ".",
                 "own healthy days; freeze floor 1%) — "
                 + ("re-grinding known cells at full budget: frozen in "
                    "practice" if frozen else "new cells still opening"))))
+    # --- the three questions this analyzer left SILENT until 2026-09-19
+    # (charter C3, research/R-C3-learner-cards.md): named or measured,
+    # never absent - the discipline the fabric and tester analyzers
+    # already follow.
+    plans = []
+    ppath = _os.path.join(root, "data/loop_state/bg_hunt_allocation.jsonl")
+    if _os.path.exists(ppath):
+        with open(ppath, encoding="utf-8") as fh:
+            for line in fh:
+                if line.strip():
+                    try:
+                        p = _json.loads(line)
+                    except _json.JSONDecodeError:
+                        continue
+                    if isinstance(p, dict) and p.get("kind") == "plan":
+                        plans.append(p)
+
+    def cr(q, outcome, detail, note, component=(23, "Trial registry")):
+        receipts.append(CheckReceipt(
+            run_on=run_on, checker="DOUBLE_LOOP", component_no=component[0],
+            component_label=component[1],
+            question_id=f"H32.creation.{q}", outcome=outcome, seed=None,
+            inputs_note=note, detail=detail))
+
+    if not plans:
+        cr("disciplined", "SKIPPED",
+           "UNMEASURED - waiting on: hunt allocation plan rows "
+           "(data/loop_state/bg_hunt_allocation.jsonl absent or empty)",
+           "named")
+        cr("improving", "SKIPPED",
+           "UNMEASURED - waiting on: hunt allocation plan rows carrying "
+           "focus and shadow arms (bg_hunt_allocation.jsonl absent or "
+           "empty)", "named", (20, "Edge screen"))
+    else:
+        off = []
+        for prev, cur in zip(plans, plans[1:]):
+            if (prev.get("phase") == cur.get("phase")
+                    and prev.get("tier_split") != cur.get("tier_split")):
+                off.append(f"{cur.get('run_on')}#{cur.get('tick_ordinal')}")
+        stats["tier_split_off_boundary_updates"] = len(off)
+        phases = sorted({str(p.get("phase")) for p in plans})
+        cr("disciplined", "RED" if off else "GREEN",
+           (f"{len(off)} off-boundary update(s) of the R-CL-14 tier split "
+            f"inside a phase (first at plan {off[0]}) = chasing" if off else
+            f"the R-CL-14 tier split held inside its phase across "
+            f"{len(plans)} plan rows (phases {phases}); a split may change "
+            "only at a phase boundary (rule: spec H32 disciplined)"),
+           f"plans={len(plans)} phases={phases}")
+        newest = plans[-1]
+        arms = newest.get("arms") or {}
+        focus = [a for a in (newest.get("focus") or []) if a in arms]
+        shadow = [a for a in ((newest.get("shadow") or {}).get("arms")
+                              or []) if a in arms]
+
+        def _yield(names):
+            looks = sum(int((arms[a] or {}).get("looks") or 0)
+                        for a in names)
+            finds = sum(int((arms[a] or {}).get("finds") or 0)
+                        for a in names)
+            return looks, finds, (finds / looks if looks else None)
+        fl, ff, fy = _yield(focus)
+        sl, sf, sy = _yield(shadow)
+        stats["focus_finds"], stats["shadow_finds"] = ff, sf
+        if ff + sf == 0 or fy is None or sy is None:
+            cr("improving", "SKIPPED",
+               "UNMEASURED - waiting on: a find on either arm (0 finds over "
+               f"{fl} looks on {len(focus)} focus arm(s) and {sl} looks on "
+               f"{len(shadow)} shadow arm(s); plan {newest.get('run_on')})",
+               f"plan_run_on={newest.get('run_on')}", (20, "Edge screen"))
+        else:
+            cr("improving", "GREEN" if fy > sy else "AMBER",
+               f"finds per look: focus {fy:.5f} ({ff}/{fl}) vs shadow "
+               f"{sy:.5f} ({sf}/{sl}) - the learned allocation "
+               + ("beats" if fy > sy else "does not beat")
+               + " its no-learning shadow slice (P-R5)",
+               f"plan_run_on={newest.get('run_on')}", (20, "Edge screen"))
+    cr("not_overfitting", "SKIPPED",
+       "UNMEASURED - waiting on: a planted-world score series beside the "
+       "resolved-cell series (bg_predictions.jsonl carries the live side "
+       "only; the MC gate is run by hand, not stored per boundary)",
+       "named", (20, "Edge screen"))
     return receipts, stats
 
 
