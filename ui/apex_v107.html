@@ -1257,9 +1257,11 @@ let RCP=[
 /* v67 §5.2 — every signed input conforms to the manual-lane schema: requester, purpose,
    object type, payload, timestamp. Receipts are attribution records, not UI state. */
 function objOf(w){const x=w.toLowerCase();return x.startsWith('[shadow]')?'shadow-trial':(x.includes('flat')||x.includes('order')||x.includes('protect')||x.includes('£'))?'order':(x.includes('ratif')||x.includes('rule')||x.includes('ruling'))?'ruling':(x.includes('appetite')||x.includes('plan')||x.includes('deposit')||x.includes('envelope')||x.includes('check-in'))?'appetite/envelope':'preference';}
-function sign(what,purpose){rcpN++;const id='inp-0'+rcpN;
+function sign(what,purpose,opts){rcpN++;const id='inp-0'+rcpN;
+ /* CR-032 (2026-09-19): `opts` carries an explicit object and payload (a command envelope). The id minted
+    here is PROVISIONAL - the bridge assigns the ledger's own id on POST and the row adopts it (A12/B-073). */
  RCP.unshift({id,what,st:0,t:'now',rev:what.startsWith('Reversal'),
-  requester:PREF.user,purpose:purpose||what,object:objOf(what),ts:new Date().toISOString()});
+  requester:PREF.user,purpose:purpose||what,object:(opts&&opts.object)||objOf(what),payload:(opts&&typeof opts.payload==='string')?opts.payload:undefined,ts:new Date().toISOString()});
  const r=RCP[0];
  /* st transitions come from the BRIDGE now — never faked (full-liveness mandate 2026-09-16) */ return id;}
 function rstUpd(id,st){document.querySelectorAll(`[data-rst="${id}"]`).forEach(e=>e.textContent=['queued','applied','verified'][st]);}
@@ -1937,7 +1939,7 @@ function inspR(ix,el){const r=RCP[ix];const ex=el.querySelector('.rawrec');if(ex
    record-INTEGRITY display, under a heading reading "nothing is ever scrubbed". A fake hash where
    a proof belongs is worse than no field. The chain hash is not emitted per receipt, so the row
    now says so. actor was hardcoded too; it reads the signed-in preference. */
- el.insertAdjacentHTML('beforeend',`<div class="rawrec">${JSON.stringify({record:r.id,type:r.rev?'reversal':'signed_input',actor:(typeof PREF!=='undefined'&&PREF.user)||'unknown',payload:r.what,state:['queued','applied','verified'][r.st],ledger:'append-only',filed:r.t,hash:'inputs are not hashed: the ledger is append-only (charter law 6); the MX-07 chain below carries hashes',source:r.ledger?'state/inputs.jsonl via L.inputs':(r.t==='now'?'signed this session - queued at the bridge':'in-file fixture [SIM]')},null,1)}</div>`);}
+ el.insertAdjacentHTML('beforeend',`<div class="rawrec">${JSON.stringify({record:r.id,type:r.rev?'reversal':'signed_input',actor:(typeof PREF!=='undefined'&&PREF.user)||'unknown',payload:(typeof r.payload==='string'?r.payload:r.what),state:['queued','applied','verified'][r.st],ledger:'append-only',filed:r.t,hash:'inputs are not hashed: the ledger is append-only (charter law 6); the MX-07 chain below carries hashes',source:r.ledger?'state/inputs.jsonl via L.inputs':(r.t==='now'?'signed this session - queued at the bridge':'in-file fixture [SIM]')},null,1)}</div>`);}
 /* A2 (2026-09-18, CR-030): the venue chain's rows carry their own hash and predecessor. This
    inspector shows them; it never computes one. */
 function inspC(ix,el){const r=((typeof L!=='undefined'&&L.receipts&&L.receipts.recent)||[])[ix];if(!r)return;const ex=el.querySelector('.rawrec');if(ex){ex.remove();return;}
@@ -3614,7 +3616,7 @@ async function pullL(){try{
    yields the honest gate, never a fixture; every output scalar traces
    to an input scalar or a declared AD_ constant (the MC trace property
    enforces this). */
-const AD_GATE='store absent — honest gate';
+const AD_GATE='store absent — honest gate';const AD_NODUR='no duration recorded';
 let APARTS={};
 function adStrategies(){const s=(typeof L!=='undefined'&&Array.isArray(L.strategies))?L.strategies:null;if(!s)return[];
  return s.map(t=>({id:t.id,n:t.n,fam:t.fam,tf:t.tf,sym:t.sym,st:t.st,w:t.w,rec:t.rec,
@@ -3653,7 +3655,10 @@ function adCrewFeed(){const f=[];
    six records, none of them a run, with a cause sentence rendered where a duration belongs and
    sim:false so none wore a [SIM] badge. No run store is emitted, so the honest answer is none.
    Returning [] leaves RUNS empty; opHist() states the absence. */
-function adOpsHistory(){return [];}
+/* C1 (2026-09-19, CR-031): the run store the executor writes, projected - id, the command's title, its
+   duration as emitted, the server-owned state with its detail, the receipt. No L.runs -> [] (the gate). */
+function adOpsHistory(){const rs=(typeof L!=='undefined'&&L.runs&&Array.isArray(L.runs.recent))?L.runs.recent:[];
+ return rs.filter(r=>r&&r.id).map(r=>({id:String(r.id),c:String(r.title||r.cmd||''),d:(typeof r.dur_s==='number')?r.dur_s:null,o:String(r.state||'')+' \u00b7 '+String(r.detail||''),sim:!!r.sim,st:String(r.state||''),rcp:r.receipt?String(r.receipt):null}));}
 function adParts(){const m={};((typeof L!=='undefined'&&Array.isArray(L.parts))?L.parts:[]).forEach(p2=>{if(Array.isArray(p2))m[p2[0]]=[String(p2[3]||'?'),String(p2[1]||'')+' · last '+String(p2[2]||'?'),'measured (L.parts)'];});return m;}
 function adApply(){
  try{const rows=adStrategies();STR73.length=0;rows.forEach(r=>STR73.push(r));}catch(e){}
@@ -3670,7 +3675,11 @@ function adApply(){
 
 adApply(); setInterval(pullL,2000);pullL();
 /* signed inputs travel: append-only ledger over POST /input, fire-and-forget while offline-safe */
-sign=(f=>function(what,purpose){const id=f(what,purpose);const r=RCP[0];try{fetch('/input',{method:'POST',headers:{'Content-Type':'application/json'},body:JSON.stringify(r)}).then(async res=>{if(res&&res.ok){r.st=1;tick(id,1);rstUpd(id,1);}else{r.st=-1;document.querySelectorAll(`[data-rst="${id}"]`).forEach(e=>e.textContent='REFUSED by ledger');}}).catch(()=>{document.querySelectorAll(`[data-rst="${id}"]`).forEach(e=>e.textContent='offline — not queued');});}catch(e){}return id;})(sign); /* queued = the bridge said so; 'verified' is never claimed client-side */
+/* B-074 fix 2026-09-19 (CR-032): the body POSTed here was the RCP row itself - what/st/t on it, no payload,
+   no sim - and the bridge's own validator refused EVERY page signature with 422 (measured: five problems;
+   the page said "REFUSED by ledger"). The record is now the schema's, sim set BEFORE the POST, and the
+   row adopts the id the bridge assigns (A12/B-073: ids are the ledger's, never the chain count's). */
+sign=(f=>function(what,purpose,opts){const id=f(what,purpose,opts);const r=RCP[0];r.sim=(LSRC!=='live');const rec={id:r.id,requester:r.requester,purpose:r.purpose,object:r.object,payload:(typeof r.payload==='string')?r.payload:r.what,ts:r.ts,rev:!!r.rev,sim:!!r.sim};try{fetch('/input',{method:'POST',headers:{'Content-Type':'application/json'},body:JSON.stringify(rec)}).then(async res=>{if(res&&res.ok){let j=null;try{j=await res.json();}catch(e){}const old=r.id;if(j&&j.id&&String(j.id)!==old){r.id=String(j.id);r.ledger_id=true;Object.keys(OPSIG).forEach(k=>{if(OPSIG[k]===old)OPSIG[k]=r.id;});try{LSet72('apexopsig',JSON.stringify(OPSIG));}catch(e){}}r.st=1;tick(old,1);rstUpd(old,1);if(r.id!==old&&!uiBusy71())render();}else{r.st=-1;document.querySelectorAll(`[data-rst="${r.id}"]`).forEach(e=>e.textContent='REFUSED by ledger');}}).catch(()=>{document.querySelectorAll(`[data-rst="${r.id}"]`).forEach(e=>e.textContent='offline \u2014 not queued');});}catch(e){}return id;})(sign); /* queued = the bridge said so; 'verified' is never claimed client-side */
 /* the posture card tells the truth about the feed */
 
 /* ════════════════════════ v72 — THE v106 FOLD ════════════════════════
@@ -3764,12 +3773,12 @@ function obPanel(){const {T}=chWin();if(!T.length)return '';const p=T[T.length-1
  ${NOTE('The pattern is adopted from a perps venue\u2019s presentation; their leverage is refused — CA-001 makes leverage the hard line, not the instrument type. Buys and sells carry glyphs: meaning never rides on colour alone.')}</div>`;}
 /* ---- Run room: the commands that replace manual runs — stage \u2192 sign \u2192 verified, [SIM] until live ---- */
 const CMDS=[
- {id:'CMD-001',t:'Run the daily screen',sub:'screen-on-touch over the census \u00b7 deterministic \u00b7 read-only on capital',risk:'none',rev:'full',topic:'run.screen',eta:'~40 s'},
- {id:'CMD-002',t:'Pull market data',sub:'candles + volume where B2 allows \u00b7 witnessed at S3',risk:'none',rev:'full',topic:'run.datapull',eta:'~2 m'},
- {id:'CMD-003',t:'Backtest sweep',sub:'counted trials \u00b7 files a Shadow exam artifact',risk:'none',rev:'full',topic:'run.backtest',eta:'~6 m'},
- {id:'CMD-004',t:'Grade matured verdicts',sub:'first live batch when verdicts mature \u00b7 channel scoring begins',risk:'none',rev:'full',topic:'run.grade',eta:'~1 m'},
- {id:'CMD-005',t:'Reconcile the ledgers',sub:'broker vs book \u00b7 emits correction.filed on drift \u00b7 a break halts orders',risk:'low',rev:'partial',topic:'run.reconcile',eta:'~1 m'},
- {id:'CMD-006',t:'Export the pack',sub:'JSON now \u00b7 PDF investor pack is a disclosed gap',risk:'none',rev:'full',topic:'run.export',eta:'~20 s'}];
+ {id:'CMD-001',t:'Run the daily screen',sub:'screen-on-touch over the census \u00b7 deterministic \u00b7 read-only on capital',risk:'none',rev:'full',topic:'run.screen'},
+ {id:'CMD-002',t:'Pull market data',sub:'candles + volume where B2 allows \u00b7 witnessed at S3',risk:'none',rev:'full',topic:'run.datapull'},
+ {id:'CMD-003',t:'Backtest sweep',sub:'counted trials \u00b7 files a Shadow exam artifact',risk:'none',rev:'full',topic:'run.backtest'},
+ {id:'CMD-004',t:'Grade matured verdicts',sub:'first live batch when verdicts mature \u00b7 channel scoring begins',risk:'none',rev:'full',topic:'run.grade'},
+ {id:'CMD-005',t:'Reconcile the ledgers',sub:'broker vs book \u00b7 emits correction.filed on drift \u00b7 a break halts orders',risk:'low',rev:'partial',topic:'run.reconcile'},
+ {id:'CMD-006',t:'Export the pack',sub:'JSON now \u00b7 PDF investor pack is a disclosed gap',risk:'none',rev:'full',topic:'run.export'}];
 const OPSTL=['idle','requested','authorised','queued','executing','executed','verified'];
 let OPST={};CMDS.forEach(c=>OPST[c.id]=0);
 let RUNN=0;const RUNS=[
@@ -3777,23 +3786,54 @@ let RUNN=0;const RUNS=[
  {id:'run-0840',c:'Market data pull',d:'1 m 52 s',o:'verified \u2713',sim:true},
  {id:'run-0839',c:'Backtest sweep',d:'5 m 41 s',o:'verified \u2713 \u00b7 exam filed in the workbench',sim:true},
  {id:'run-0838',c:'Ledger reconcile',d:'1 m 12 s',o:'FAILED \u2014 venue timeout \u00b7 retried clean \u00b7 filed openly',sim:true}];
-function opSet(id,st){OPST[id]=st;document.querySelectorAll(`[data-opst="${id}"]`).forEach(e=>{e.textContent=st===0?'IDLE':OPSTL[st].toUpperCase();});
- const b=document.querySelector(`[data-opb="${id}"]`);if(b)b.textContent=st===0?'Stage':st===1?'Sign':st>=6?'Reset':'\u2026';}
-function opChip(id){const st=OPST[id];return `<span data-opst="${id}" style="font-size:9.5px;font-weight:750;letter-spacing:.8px;color:${st>=6?'var(--up)':st>=2?'var(--watch)':'var(--faint)'};border:1px solid var(--line-strong);border-radius:4px;padding:1px 6px;margin-left:8px">${st===0?'IDLE':OPSTL[st].toUpperCase()}</span>`;}
+/* C1 (2026-09-19, CR-031, research/R-C1-executor.md): the chip is RENDERED from L.runs - the run this page
+   signed, else the newest run for the command - and asserts nothing. OPST is local and never exceeds 1
+   (E1's replacement check). A state outside the design's lifecycle is shown in words (E5's lesson). */
+const OPLIFE=['requested','authorised','queued','executing','executed','verified','failed','expired'];
+let OPSIG={};try{OPSIG=JSON.parse(LS72('apexopsig')||'{}')||{};}catch(e){OPSIG={};}
+function opRunOf(id){const rs=(typeof L!=='undefined'&&L.runs&&Array.isArray(L.runs.recent))?L.runs.recent:[];const iid=OPSIG[id];const mine=iid?rs.find(x=>x&&x.input_id===iid):null;if(mine)return mine;return rs.find(x=>x&&x.cmd===id)||null;}
+function opWord(id){if(OPST[id]===1)return {w:'REQUESTED',c:'var(--watch)'};const r=opRunOf(id);if(!r){if(OPSIG[id])return {w:'SIGNED \u00b7 awaiting the executor',c:'var(--watch)'};return {w:'IDLE',c:'var(--faint)'};}
+ const s=String(r.state||'');if(OPLIFE.indexOf(s)<0)return {w:'not in the lifecycle: '+s,c:'var(--watch)'};
+ return {w:s.toUpperCase()+(OPSIG[id]&&r.input_id===OPSIG[id]?'':' (last run)'),c:s==='verified'?'var(--up)':(s==='failed'||s==='expired')?'var(--dn)':'var(--watch)'};}
+function opBtn(id){return OPST[id]===1?'Context packet':'Stage';}
+function opSet(id,st){OPST[id]=st;document.querySelectorAll(`[data-opst="${id}"]`).forEach(e=>{const x=opWord(id);e.textContent=x.w;e.style.color=x.c;});
+ const b=document.querySelector(`[data-opb="${id}"]`);if(b)b.textContent=opBtn(id);}
+function opChip(id){const x=opWord(id);return `<span data-opst="${id}" style="font-size:9.5px;font-weight:750;letter-spacing:.8px;color:${x.c};border:1px solid var(--line-strong);border-radius:4px;padding:1px 6px;margin-left:8px">${x.w}</span>`;}
 /* B-018/B-020 fix 2026-09-18: state the absence rather than fill the slot with other records.
    The chevron affordance goes with it \u2014 there is nothing to drill into. */
-function opHist(){if(!RUNS.length)return row('No runs on record','no command has executed from this room, and no run store is emitted \u2014 this list stays empty until an executor exists (MX-04)','none','wa');
- return RUNS.slice(0,5).map(r=>row(r.id+' \u00b7 '+r.c,r.o+' \u00b7 '+r.d+(r.sim?' \u00b7 [SIM]':''),r.o.startsWith('FAILED')?'\u2717':'\u2713',r.o.startsWith('FAILED')?'dn':'up')).join('');}
+/* B-018/B-020 fix 2026-09-18: state the absence rather than fill the slot with other records.
+   C1 (2026-09-19, CR-031): RUNS is the executor's store projected (adOpsHistory); the executor's own
+   heartbeat line sits above it - alive or NOT REPORTING - exactly as emitted. */
+function opExec(){const x=(typeof L!=='undefined'&&L.runs&&L.runs.executor)?L.runs.executor:null;if(!x)return row('Executor','no executor state in the emit \u2014 L.runs is not carried this tick','\u2014','wa');
+ return row('Executor',String(x.note||''),x.alive?'alive':'not reporting',x.alive?'up':'dn');}
+function opHist(){if(!RUNS.length)return row('No runs on record',(typeof L!=='undefined'&&L.runs&&L.runs.store)?String(L.runs.store):'no command has executed from this room, and no run store is emitted \u2014 this list stays empty until the executor has run (MX-04)','none','wa');
+ return RUNS.slice(0,8).map(r=>{const st=r.st||'';const g=st==='verified'?'\u2713':(st==='failed'||st==='expired')?'\u2717':st==='executed'?'\u25cb':'\u2026';const cls=st==='verified'?'up':(st==='failed'||st==='expired')?'dn':'wa';return row(r.id+' \u00b7 '+r.c,r.o+' \u00b7 '+(typeof r.d==='number'?r.d+' s':AD_NODUR)+(r.rcp?' \u00b7 '+r.rcp:'')+(r.sim?' \u00b7 [SIM]':''),g,cls);}).join('');}
+/* C1 (2026-09-19, research/R-C1-executor.md): the stage button STAGES; the second click opens the context
+   packet; the signature is a DISTINCT act there (opSign). Nothing here advances a command past REQUESTED -
+   every state after the signature is the executor's, read from L.runs (E1's replacement check, unchanged).
+   History kept: B-019 (2026-09-18) deleted an unreachable branch here that walked a command to state 6 on
+   setTimeout and pushed a "verified" row into RUNS - the timer-driven local VERIFIED the charter forbids. */
 function opRun(id){const c=CMDS.find(x=>x.id===id);if(!c)return;const st=OPST[id];
- if(st>=1){moment('MX-04 executor unbuilt (Builder Track): the envelope can be staged and signed for the record, but nothing EXECUTES it — this stops here honestly.');opSet(id,0);return;}
- if(st===0){opSet(id,1);moment('Staged \u2014 the envelope is built: '+c.topic+' \u00b7 risk '+c.risk+' \u00b7 validity 24h \u00b7 nonce fresh. Nothing runs without your signature.');return;}
- /* B-019 fix 2026-09-18: an unreachable if(st===1) branch stood here \u2014 the guard above
-    catches every st>=1 first, so it could never run. It walked the command to state 6 on
-    setTimeout and pushed a "verified \u2713" row into RUNS: the timer-driven local VERIFIED the
-    charter forbids ("VERIFIED comes only from the venue"). Deleted rather than re-gated.
-    The disposition of the two sweep checks that still assert it is a RULING (B-001/B-002)
-    and is NOT decided here; the guard and its honest MX-04 message are unchanged.
-    if(st>=6) was unreachable for the same reason and goes with it. */ }
+ if(st===0){opSet(id,1);moment('Staged \u2014 the envelope is built: '+c.topic+' \u00b7 risk '+c.risk+' \u00b7 validity 24h \u00b7 nonce fresh at signature. Nothing runs without your signature.');return;}
+ opCtx(id);}
+function opMapRow(id){const m=(typeof L!=='undefined'&&L.runs&&L.runs.map)?L.runs.map[id]:null;return m||null;}
+function opCtx(id){const c=CMDS.find(x=>x.id===id);if(!c)return;const el=document.getElementById('srco');if(!el)return;const m=opMapRow(id);const r=opRunOf(id);
+ el.innerHTML=`<div class="sk">CONTEXT PACKET CTX-${id.slice(4)} \u2014 THE ENVELOPE YOU WOULD SIGN</div>
+ <div class="rowl"><span>Command</span><span>${c.t} \u00b7 ${id}</span></div>
+ <div class="rowl"><span>Topic \u00b7 risk \u00b7 reversal</span><span>${c.topic} \u00b7 ${c.risk} \u00b7 ${c.rev}</span></div>
+ <div class="rowl"><span>Validity \u00b7 nonce</span><span>24h from signature, fail closed after \u00b7 fresh at signature, a duplicate is refused</span></div>
+ <div class="rowl"><span>What runs</span><span style="text-align:right;max-width:58%">${m?((m.runs?m.runs+' \u00b7 witness '+(m.artefact||'\u2014')+' \u00b7 budget '+m.timeout_s+'s':'REFUSED by the executor \u2014 '+(m.refused||'no runner'))+(m.note?'<br><small>'+m.note+'</small>':'')):'runner map not emitted (L.runs.map absent this tick)'}</span></div>
+ <div class="rowl"><span>Last run</span><span>${r?String(r.state||'').toUpperCase()+' \u00b7 '+r.id:'none on record'}</span></div>
+ <div style="font-size:11.5px;color:var(--mut);margin-top:8px">Your signature files this envelope to the bridge\u2019s ledger. Every state after it is the executor\u2019s \u2014 the page renders what L.runs says and asserts nothing.</div>
+ <div style="margin-top:8px;display:flex;gap:8px"><button class="btn t s" onclick="opSign('${id}')">Sign ${id}</button><button class="btn t s" onclick="opSet('${id}',0);document.getElementById('srco').classList.remove('show')">Discard</button></div>`;
+ el.classList.add('show');}
+function opSign(id){const c=CMDS.find(x=>x.id===id);if(!c)return;
+ const nonce=(typeof crypto!=='undefined'&&crypto.randomUUID)?crypto.randomUUID():(Date.now().toString(16)+'-'+Math.random().toString(16).slice(2,10));
+ const env={cmd:id,topic:c.topic,nonce,valid_until:new Date(Date.now()+24*3600*1000).toISOString(),risk:c.risk,rev:c.rev,context:'CTX-'+id.slice(4)};
+ const iid=sign(c.t+' \u2014 '+id,'command',{object:'command',payload:JSON.stringify(env)});
+ OPSIG[id]=iid;try{LSet72('apexopsig',JSON.stringify(OPSIG));}catch(e){}
+ opSet(id,0);const el=document.getElementById('srco');if(el)el.classList.remove('show');
+ moment('Signed '+id+' as '+iid+' \u2014 filed to the bridge\u2019s ledger; the executor owns every state from here.');render();}
 function spec72(){try{return JSON.parse(document.getElementById('apex-spec').textContent)}catch(e){return null}}
 function ciilVerify(){const el=document.getElementById('srco');if(!el)return;const S=spec72();if(!S)return;
  const N=S.coverage.length;const t=st=>S.coverage.filter(x=>x.st===st).length;
@@ -3811,14 +3851,14 @@ function opDefer(){const el=document.getElementById('srco');if(!el)return;const 
  ${d.map(x=>`<div class="rowl"><span>${x.m}</span><span style="text-align:right;max-width:58%">${x.map}</span></div>`).join('')}
  <div style="font-size:11.5px;color:var(--mut);margin-top:8px">Every dormant mechanism names its wake condition. Waking one is a design event, never a drift.</div>`;
  el.classList.add('show');}
-MOD.ops={ch:'\u2014',t:'Run room',what:'The commands that replace the manual runs \u2014 each an envelope with risk, reversibility, validity and a nonce, walked through a server-owned lifecycle: staged \u2192 signed \u2192 queued \u2192 executing \u2192 executed \u2192 verified. The UI renders states; it never asserts them. Until the bridge is live every run is marked [SIM], because a demo figure that hides its nature is a lie.',now:()=>RUNS.length+' runs on record \u00b7 '+(LSRC==='live'?'live':'[SIM]')};
+MOD.ops={ch:'\u2014',t:'Run room',what:'The commands that replace the manual runs \u2014 each an envelope with risk, reversibility, validity and a nonce, walked through a server-owned lifecycle: staged \u2192 signed \u2192 queued \u2192 executing \u2192 executed \u2192 verified. The UI renders states; it never asserts them. Until the bridge is live every run is marked [SIM], because a demo figure that hides its nature is a lie.',now:()=>((typeof L!=='undefined'&&L.runs&&typeof L.runs.count==='number')?L.runs.count:RUNS.length)+' runs on record \u00b7 '+(LSRC==='live'?'live':'[SIM]')};
 function vOps(){const S=spec72();const cov=S?S.coverage.length:0;
  return `${modHead('ops')}
  ${GH('Commands \u2014 stage, then sign; the signature is the gate')}
- <div class="grp">${CMDS.map(c=>`<div class="row" tabindex="0"><span class="t">${c.t} ${opChip(c.id)}<small>${c.sub}<br>risk: ${c.risk} \u00b7 reversal: ${c.rev} \u00b7 ${c.eta} \u00b7 topic <b>${c.topic}</b> \u00b7 context packet CTX-${c.id.slice(4)}</small></span><span class="v"><button class="btn t s" data-opb="${c.id}" onclick="event.stopPropagation();opRun('${c.id}')">${OPST[c.id]===0?'Stage':OPST[c.id]===1?'Sign':OPST[c.id]>=6?'Reset':'\u2026'}</button></span></div>`).join('')}
+ <div class="grp">${CMDS.map(c=>`<div class="row" tabindex="0"><span class="t">${c.t} ${opChip(c.id)}<small>${c.sub}<br>risk: ${c.risk} \u00b7 reversal: ${c.rev} \u00b7 ${(x=>x&&typeof x.dur_s==='number'?'last run '+x.dur_s+' s':'no measured duration')(opRunOf(c.id))} \u00b7 topic <b>${c.topic}</b> \u00b7 context packet CTX-${c.id.slice(4)}</small></span><span class="v"><button class="btn t s" data-opb="${c.id}" onclick="event.stopPropagation();opRun('${c.id}')">${opBtn(c.id)}</button></span></div>`).join('')}
  ${NOTE('Authorised is not executing: your signature files the receipt, the server owns every state after it. Expired commands fail closed; duplicate nonces are refused.')}</div>
  ${GH('Run history')}
- <div class="grp"><div id="oph">${opHist()}</div></div>
+ <div class="grp">${opExec()}<div id="oph">${opHist()}</div></div>
  ${GH('The register \u2014 nothing silently lost')}
  ${/* E4 RULED 2026-09-19 (B-021): this register reconciled the page's OWN embedded spec and could not detect
       a loss anywhere else. It now enumerates what the LEDGER itself admits is lost: keys not emitted
@@ -3838,7 +3878,7 @@ function vOps(){const S=spec72();const cov=S?S.coverage.length:0;
  ${row('Machine spec, embedded','#apex-spec in this file \u2014 gates, schemas, bus topics, page contracts, the coverage table','in-file \u2713','up')}</div>
  ${aisle(['effects'])}`;}
 /* receipts carry their nature */
-sign=(f=>function(what,purpose){const id=f(what,purpose);if(RCP[0])RCP[0].sim=(LSRC!=='live');return id;})(sign);
+sign=(f=>function(what,purpose,opts){const id=f(what,purpose,opts);if(RCP[0])RCP[0].sim=(LSRC!=='live');return id;})(sign);
 render=(f=>function(){f();if(PG==='chart'){requestAnimationFrame(()=>{chTicker();});}})(render);
 
 /* ════════════════════════ v73 — THE REGISTRY AND THE ROSTER ════════════════════════

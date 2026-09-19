@@ -1,1 +1,2 @@
 {"id": "inp-0001", "requester": "hussain", "purpose": "session-2 smoke test", "object": "preference", "payload": "theme=dark", "ts": "2026-09-11T22:30:00Z", "rev": false, "sim": true}
+{"id": "inp-09", "requester": "hussain", "purpose": "command", "object": "command", "payload": "{\"cmd\":\"CMD-006\",\"topic\":\"run.export\",\"nonce\":\"ccc5fba4-46b3-49f3-b7ad-3703f237b62d\",\"valid_until\":\"2026-09-20T07:46:32.785Z\",\"risk\":\"none\",\"rev\":\"full\",\"context\":\"CTX-006\"}", "ts": "2026-09-19T07:46:32.786Z", "rev": false, "sim": false}

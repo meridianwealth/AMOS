@@ -14,7 +14,10 @@ treated as real.
 
 Modes:
   --clean     the blocking gate-3 case: replay the recorded inputs, the
-              resulting ledger must equal the recording byte-for-byte.
+              resulting ledger must equal the recording row for row —
+              with the ids AS THE BRIDGE ASSIGNED THEM (CR-032, 2026-09-19:
+              the bridge owns input ids; the reply carries the assigned id
+              and the recording's own ids are echoed as client_id).
   (default)   run the full mutation suite; sentences to stdout.
 """
 
@@ -99,16 +102,32 @@ def clean_replay(d: Drill) -> list:
     """Blocking: recorded rows in -> identical ledger out."""
     findings = []
     rows = [record_row(i) for i in range(25)]
+    assigned = []
     for r in rows:                      # compressed speed: no sleeps
-        code, _ = d.post("/input", json.dumps(r).encode())
+        code, body = d.post("/input", json.dumps(r).encode())
         if code != 200:
             findings.append(f"clean replay: row {r['id']} refused with "
                             f"{code} — the recorder rejects its own past")
-    ledger = open(os.path.join(d.dir, "inputs.jsonl"),
-                  encoding="utf-8").read().splitlines()
-    if [json.loads(l)["id"] for l in ledger] != [r["id"] for r in rows]:
+            continue
+        try:
+            reply = json.loads(body)
+            assigned.append(reply["id"])
+            if reply.get("client_id") != r["id"]:
+                findings.append(f"clean replay: the bridge did not echo "
+                                f"{r['id']} as client_id (CR-032)")
+        except (ValueError, KeyError):
+            findings.append("clean replay: the bridge's reply carries no "
+                            "assigned id (CR-032)")
+    ledger = [json.loads(l) for l in
+              open(os.path.join(d.dir, "inputs.jsonl"),
+                   encoding="utf-8").read().splitlines() if l.strip()]
+    strip = lambda x: {k: v for k, v in x.items() if k != "id"}
+    if [x["id"] for x in ledger] != assigned \
+            or [strip(x) for x in ledger] != [strip(r) for r in rows]:
         findings.append("clean replay: ledger order or content differs "
                         "from the recording — replay is not deterministic")
+    if len(set(assigned)) != len(assigned):
+        findings.append("clean replay: the bridge assigned a duplicate id")
     return findings
 
 

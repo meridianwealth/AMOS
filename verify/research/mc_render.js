@@ -51,6 +51,7 @@ const PLANT_KEY = process.argv.includes("--plant-key");
 const PLANT_WALK = process.argv.includes("--plant-walk");
 const PLANT_MERGE = process.argv.includes("--plant-merge");
 const PLANT_REG = process.argv.includes("--plant-register");
+const PLANT_RUNS = process.argv.includes("--plant-runs");
 
 const PAGES = ["home", "feed", "ops", "parts", "rules", "const", "strat",
                "gaps", "crew", "data", "work"];
@@ -105,6 +106,10 @@ const FORBIDDEN = [
 const FORBIDDEN_SRC = [
   ["}tember.", "B-010 hardcoded month suffix concatenated onto a date"],
   ["100000-13420", "B-006/B-034 fixture balance inside the road arithmetic"],
+  // C1 (2026-09-19): the run room's dead end and its unmeasured ETA literals. Source-scanned because
+  // neither renders on load (A13: a forbidden string is listed where it can be measured).
+  ["executor unbuilt", "C1 the run room's dead-end message - the executor exists (MX-04, CR-031)"],
+  ["eta:'~", "C1 unmeasured ETA literals on the command rows (the measured last duration renders now)"],
 ];
 
 let failures = [];
@@ -127,6 +132,14 @@ if (PLANT_DOSS) {
   if (planted === uiBackup) { console.error("FAIL: dossC plant did not apply"); process.exit(1); }
   fs.writeFileSync(UI, planted);
   console.log("(planted defect active: dossC indexes CATALOG50 again — B-069)");
+}
+if (PLANT_RUNS) {
+  uiBackup = fs.readFileSync(UI, "utf-8");
+  // C1 replant: the chip stops reading L.runs - every command reads IDLE whatever the executor says.
+  const planted = uiBackup.replace("function opRunOf(id){const rs=(typeof L!=='undefined'&&L.runs&&Array.isArray(L.runs.recent))?L.runs.recent:[];", "function opRunOf(id){const rs=[];");
+  if (planted === uiBackup) { console.error("FAIL: runs plant did not apply"); process.exit(1); }
+  fs.writeFileSync(UI, planted);
+  console.log("(planted defect active: the run room chip ignores L.runs - C1)");
 }
 if (PLANT_REG) {
   // E4 replant: the register stops reading LGONE.
@@ -544,6 +557,52 @@ async function pr11(page){
   if (r !== "gaps") fail("PR11", `the money tile did not route to the money page (landed on "${r}")`);
 }
 
+// PR12 RUN ROOM (C1, CR-031). Served L.runs must drive the chips and the history: VERIFIED for the verified
+// run, EXECUTING for the executing one, a state outside the lifecycle shown as its own visible words, the
+// executor note and the receipt id on screen, the context packet reading L.runs.map, and opening the packet
+// never advancing a command; verified->failed must move the chip; with runs deleted the absence is stated.
+// Plant: --plant-runs.
+async function pr12(page){
+  const L = JSON.parse(JSON.stringify(baseL));
+  L.runs = { store: "present", count: 3, executor: { alive: true, pid: 1, last_seen: "x", note: "idle " + String.fromCharCode(183) + " heartbeat 2s ago" },
+    recent: [
+      { id: "run-inp-0777", cmd: "CMD-001", topic: "run.screen", title: "Run the daily screen", input_id: "inp-0777", nonce: "n1", state: "verified", t: "2026-09-19T12:00:00", detail: "artefact witnessed: data/prospecting/screen_buckets.json", dur_s: 38.2, rc: 0, artefact: "x", receipt: "rcp:abc123def456", sim: false },
+      { id: "run-inp-0778", cmd: "CMD-003", topic: "run.backtest", title: "Backtest sweep", input_id: "inp-0778", nonce: "n2", state: "executing", t: "x", detail: "argv: run_specifications.py", dur_s: null, rc: null, artefact: null, receipt: null, sim: false },
+      { id: "run-inp-0779", cmd: "CMD-002", topic: "run.datapull", title: "Pull market data", input_id: "inp-0779", nonce: "n3", state: "zzz_new_state", t: "x", detail: "?", dur_s: null, rc: null, artefact: null, receipt: null, sim: false } ],
+    map: { "CMD-001": { title: "Run the daily screen", topic: "run.screen", runs: "python scripts/run_prospecting.py --as-of <today>", artefact: "data/prospecting/screen_buckets.json", timeout_s: 600, refused: null, note: "n" } } };
+  serve(L);
+  await page.reload({ waitUntil: "load" });
+  await page.evaluate(() => { try { localStorage.removeItem('apexopsig'); OPSIG = {}; nav('ops'); } catch(e){} });
+  await settle(page);
+  const r = await page.evaluate(() => {
+    const chip = id => { const e = document.querySelector(`[data-opst="${id}"]`); return e ? e.textContent : null; };
+    let ctx = ""; try { opRun('CMD-001'); opRun('CMD-001'); ctx = document.getElementById('srco').innerText; opSet('CMD-001', 0); document.getElementById('srco').classList.remove('show'); } catch(e) { ctx = "THREW " + e.message; }
+    return { c1: chip('CMD-001'), c3: chip('CMD-003'), c2: chip('CMD-002'), text: document.body.innerText, ctx, opst: Object.values(OPST).every(v => v <= 1), runs: RUNS.length };
+  });
+  if (r.c1 !== "VERIFIED (last run)") fail("PR12", `CMD-001 chip reads "${r.c1}" with a verified run served`);
+  if (r.c3 !== "EXECUTING (last run)") fail("PR12", `CMD-003 chip reads "${r.c3}" with an executing run served`);
+  if (!/not in the lifecycle: zzz_new_state/.test(r.c2 || "")) fail("PR12", `a state outside the lifecycle is not surfaced in words (chip: "${r.c2}")`);
+  if (!r.text.includes("run-inp-0777")) fail("PR12", "the verified run is not in the run history");
+  if (!r.text.includes("rcp:abc123def456")) fail("PR12", "the run's receipt id is not on screen");
+  if (!r.text.includes("heartbeat 2s ago")) fail("PR12", "the executor note is not on screen");
+  if (!r.ctx.includes("run_prospecting.py")) fail("PR12", "the context packet does not show what would run (L.runs.map)");
+  if (!r.opst) fail("PR12", "opening the context packet advanced a command past REQUESTED");
+  if (r.runs !== 3) fail("PR12", `RUNS holds ${r.runs} rows for 3 served`);
+  L.runs.recent[0].state = "failed"; serve(L);
+  await page.reload({ waitUntil: "load" });
+  await page.evaluate(() => { try { nav('ops'); } catch(e){} });
+  await settle(page);
+  const c1b = await page.evaluate(() => { const e = document.querySelector('[data-opst="CMD-001"]'); return e ? e.textContent : null; });
+  if (c1b !== "FAILED (last run)") fail("PR12", `chip insensitive to its source: verified->failed reads "${c1b}"`);
+  delete L.runs; serve(L);
+  await page.reload({ waitUntil: "load" });
+  await page.evaluate(() => { try { nav('ops'); } catch(e){} });
+  await settle(page);
+  const t2 = await page.evaluate(() => document.body.innerText);
+  if (!t2.includes("No runs on record")) fail("PR12", "with L.runs absent the run history does not state the absence");
+  if (t2.includes("run-inp-0777")) fail("PR12", "a run survived the deletion of L.runs (fixture backfill)");
+}
+
 // ---------- main ----------
 (async () => {
   if (!(await waitUp())) { console.error("FAIL: bridge did not come up on port " + PORT); restore(); bridge.kill(); process.exit(1); }
@@ -570,6 +629,7 @@ async function pr11(page){
     await pr9(page);
     await pr10(page);
     await pr11(page);
+    await pr12(page);
   } finally {
     await browser.close(); bridge.kill(); restore();
     try { fs.rmSync(scratch, { recursive: true, force: true }); } catch(e){}
@@ -581,5 +641,5 @@ async function pr11(page){
     console.log(`MC-RENDER RED — ${failures.length} violation(s) (${shown.length} distinct); replay from seed ${SEED}`);
     process.exit(1);
   }
-  console.log(`MC-RENDER GREEN — seed ${SEED}, N=${N} PR1 trials, PR2 over ${Object.keys(baseL).length-1} keys x ${PAGES.length} pages, PR3 sensitivity, PR4 identity, PR5 vocab (${VOCAB.length} states + 1 unknown), PR6 vault (${(baseL.vault&&baseL.vault.sections||[]).length} sections), PR7 keying, PR8 walk, PR9 approval, PR10 register, PR11 desk routes`);
+  console.log(`MC-RENDER GREEN — seed ${SEED}, N=${N} PR1 trials, PR2 over ${Object.keys(baseL).length-1} keys x ${PAGES.length} pages, PR3 sensitivity, PR4 identity, PR5 vocab (${VOCAB.length} states + 1 unknown), PR6 vault (${(baseL.vault&&baseL.vault.sections||[]).length} sections), PR7 keying, PR8 walk, PR9 approval, PR10 register, PR11 desk routes, PR12 run room`);
 })().catch(e => { console.error("HARNESS ERROR:", e.message); restore(); bridge.kill(); process.exit(1); });

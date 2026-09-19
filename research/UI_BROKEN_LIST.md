@@ -2695,3 +2695,175 @@ lexical scan, C8's KC-door bases point at their owner instead of a paraphrase.
 read from the emitter, not assumed). Gates after: sweep 306/0 · audit GREEN ·
 mc_adapter GREEN · mc_render GREEN PR1–PR11, `--plant-rcp` RED (4) ·
 check_contract GREEN twice with the note.
+
+# DISPOSITIONS — 2026-09-19, fourth session: C1 the executor (MX-04), and what its research found
+
+Research: `research/R-C1-executor.md` (graded; break-test lie/die/drift; MC
+over adversarial event sequences; scenario cross-check). Baseline re-measured
+before any edit and matched the handover: sweep 306/0, audit GREEN, mc_adapter
+GREEN (N=300), mc_render GREEN PR1–PR11, check_contract GREEN twice with the
+E2 note. OneClick suite **4,593 passed / 7 skipped** (4,600 collected) — the
+handover's 4,559 predates the concurrent backend session's commits since
+c08417a; not this track's delta.
+
+## B-074 — every input signed from the page was REFUSED by the bridge (NEW — found by research, not by clicking)
+
+**Basis: MEASURED** with the bridge's own validator (`check_contract._validate`,
+the function `serve.py` imports) on the exact object the page POSTs:
+
+```
+input.payload: REQUIRED KEY ABSENT · input.sim: REQUIRED KEY ABSENT
+input.what / input.st / input.t: additional property refused
+```
+
+The `sign` wrapper POSTed `RCP[0]` — the RCP row itself. Its `what` is not
+`payload`; `st` and `t` are page state; and the `[SIM]` wrapper that sets
+`sim` was composed AFTER the POST wrapper, so the body never carried it.
+Consequence: **every signature from the page since the wrapper was written
+(full-liveness mandate, 2026-09-16) was answered 422** and the row read
+*"REFUSED by ledger"*. The live ledger's one row (`inp-0001`) is a curl smoke
+test. B4's *"the emitter reads the signature back from the ledger"* (2026-09-18)
+was pinned by PR9 on the page's RCP and never exercised against the ledger —
+the read-back path has never run live. Worse in kind than B-070: that rendered
+fake receipts; this discarded real signatures.
+
+**Status: FIXED (CR-032).** The POST body is the schema record — `{id,
+requester, purpose, object, payload, ts, rev, sim}` — with `sim` set before the
+POST and `payload` the envelope (a command) or the signed text. Pinned: OneClick
+`tests/test_charter_bridge_input_ids.py` (the RCP shape → 422; the schema
+record → 200) and the sweep's C1 checks. Live proof recorded below.
+
+## B-073 / A12 — the page minted ids from the CHAIN's count — FIXED (CR-032)
+
+The bridge assigns `inp-NNNN` from the ledger's own row count under a lock on
+POST, replies `{id, state, client_id}`, and the page adopts the id on the row it
+signed. Pinned: twelve concurrent POSTs get distinct consecutive ids; the
+client id is echoed, never written; a torn tail still refuses before assigning.
+`verify/replay.py`'s clean replay now compares ids as assigned (its first run
+after the change went RED on the old comparison — the drill was comparing the
+page's ids; recorded, corrected).
+
+## B-075 — six unmeasured ETA literals on the command rows (NEW)
+
+`CMDS` carried `eta:'~40 s' · '~2 m' · '~6 m' · '~1 m' · '~1 m' · '~20 s'`,
+rendered on every command row as if measured. **Status: FIXED** — the row shows
+the LAST RUN's measured duration from `L.runs` or *"no measured duration"*;
+`FORBIDDEN_SRC` carries `eta:'~` (source-scanned: the literals never rendered
+on load, so a rendered-text scan could not see them — A13).
+
+## B-018 / B-019 / B-020 / C1 — the executor exists; the run room renders it
+
+**The gap, named:** no envelope reached the ledger; nothing read the ledger for
+commands; no run store; no `runs` key; the six runs were manual PowerShell.
+
+**Built (OneClick):** `adaptive_apex/runtime/command_executor.py` — the
+declared COMMAND_MAP (six rows: CMD-001 run_prospecting, CMD-002
+fetch_crypto_universe, CMD-003 run_specifications, CMD-004 the nightly (no
+standalone grader exists — the row says so), **CMD-005 REFUSED** with the
+reconciler's real state, CMD-006 a fresh emit); envelope parsing with every
+refusal a sentence; the append-only event store `data/runs/runs.jsonl` with a
+deterministic fold; `witness` (artefact exists, mtime ≥ start); a `kind:"run"`
+receipt on the MX-07 chain per terminal outcome, REQUIRED for VERIFIED;
+heartbeat; `reconcile_after_restart` (a dead pid's run → FAILED, outcome
+unknown); stderr redaction of token-like parameters. `scripts/loop_executor.py`
+under `daemon_manager` as `executor` (5 s poll, clock at the edge). Emitter:
+`runs` in SLICE + SECTION_SOURCES, `_runs` projection with the runner map; and
+an **emit lock** in `render_l` — a second writer now exists beside the tester
+loop and `_next_seq` was an unlocked read-modify-write (found by the design
+break-test, not by a failure). 31 pins + 4 bridge pins + the MC gate.
+
+**Built (charter):** `sign(what,purpose,opts)`; the run room: the stage button
+STAGES, the second click opens the **context packet** (CTX-00N: what would run
+from `L.runs.map`, witness, budget, validity, nonce, last run) and the
+signature is a DISTINCT act there (`opSign`) — so E1's replacement check holds
+unchanged (three clicks: no state past REQUESTED, no run, no receipt) while the
+owner signs with the terms in front of them; `opWord` renders the chip from
+`L.runs` (the run this page signed, else the newest for the command), a state
+outside the eight-word lifecycle shown as *"not in the lifecycle: X"* (E5);
+`adOpsHistory` projects `L.runs.recent` (P1-trace clean: the duration travels
+as the number, the unit is added at render — the first draft's `"36 s"` failed
+P1 and was corrected); the executor's heartbeat line above the history.
+
+**The E1 tension, resolved without touching the check:** the ratified check
+forbids the BUTTON filing a receipt; the charter's note says the SIGNATURE
+files one. Both stand: the button stages and opens the packet; the signature is
+the packet's own act. R3 in both directions — the check is unchanged and the
+mechanism is not narrowed to it.
+
+**MC gate (`scripts/mc_executor.py`, seed 20260919, N=200 worlds, 1,284
+envelopes; faults: expired 59 · dup 39 · sim 33 · unknown 26 · malformed 19 ·
+nonzero 106 · no-artefact 98 · timeout 14 · refused 40; torn ledgers 16,
+tampered chains 14, dead executors 37):** prediction GREEN — measured **GREEN,
+0 violations** (1,092 s: real child processes). Plants recorded below.
+
+**Prediction misses on the first gate run after the page patch — four, each a
+finding:** (1) the new sweep block called `adApply()` and re-projected the
+databank from the fixture — "CSV export" went RED; the block now refreshes
+RUNS alone. (2) charter_audit RED: CR-031/032 not indexed in CHARTER.md —
+indexed. (3) mc_adapter P1 RED on `"36 s"` — the adapter emits the number.
+(4) check_contract's replay RED: the drill compared the page's ids — it now
+compares the bridge's. None was a page defect; all four were the harnesses
+doing their job against a prediction written too coarsely.
+
+**Gates after the fixes:** sweep **311 PASS / 0 FAIL** (five C1 checks added,
+prediction 311/0 met on the second run) · audit GREEN · mc_adapter GREEN, its
+plant RED (300) · check_contract GREEN twice with the E2 note, replay GREEN ·
+bridge pins 4/4 · executor pins 31/31.
+
+## The venue-bearing proofs (C1), measured after the block
+
+**mc_render** (bridge on 8799, scratch state): **GREEN PR1–PR12** (61 keys ×
+11 pages); **`--plant-runs` → RED (4)**: "CMD-001 chip reads IDLE with a
+verified run served", the executing chip, the unmapped word, the sensitivity
+step — every PR12 property bites on its plant.
+
+**MC executor plants** (`scripts/mc_executor.py`, N=60 each): `--plant-trust`
+→ **RED, 11 violations, "I3 a nonce executed twice"**; `--plant-witness` →
+**RED, 46 violations, "I2 VERIFIED without witness/receipt" and "no-artefact
+runner ended verified"** — both as pre-registered in R-C1.
+
+**Live sample pass** (`verify/research/live_proof_c1.js`; the real page on
+8787, the real emitter, the executor daemon under `daemon_manager` as
+`executor`, pid 27488): CMD-006 staged (chip REQUESTED) → context packet shown
+from `L.runs.map` ("python -m adaptive_apex.reporting.l_emitter · witness
+/state/L.json · budget 120s") → signed on the packet (chip "SIGNED · awaiting
+the executor", envelope with cmd / nonce / valid_until 24h / risk / rev /
+context) → bridge ack `st 1` → **QUEUED at +4 s (seq 5074) → EXECUTING at
++6 s (seq 5075) → VERIFIED at +10 s (seq 5077)**, `dur_s 3.248`, `rc 0`,
+"artefact witnessed … receipt filed on the chain", receipt
+`rcp:914b3c8268e4`; the run history row reads it back with ✓. On disk: three
+event rows for `run-inp-09` in `data/runs/runs.jsonl` (queued / executing /
+verified, seq 0-2); chain row seq 8, `kind:"run"`, outcome verified, chain
+VALID. **E1's BLOCKED intent — a command reaches VERIFIED and files a
+receipt — is now exercised through the venue-bearing route, and the page
+asserted none of it.** Two cosmetic findings from the pass, fixed and
+pinned: the witness named an absolute machine path (now the map's own words,
+`<charter>` kept); the heartbeat still read "executing" on the verified tick
+(now idle before the terminal emit).
+
+## B-076 — two listeners on 127.0.0.1:8787; an elevated stale bridge answers with pre-CR-032 code (NEW, OPEN — owner: Hussain)
+
+**Basis: MEASURED.** `netstat -ano` shows TWO processes LISTENING on 8787:
+pid 13204 (this session's restart of the bridge on the patched `serve.py`,
+Python 3.14) and pid 11260 — a `python` process whose path, start time and
+command line are not readable from this session and which
+`Stop-Process` refuses (*Access is denied*): started elevated, or under
+another session, before today. `http.server` binds with `SO_REUSEADDR`, so
+both bind; the live POST was answered by the OLD one, which is why the live
+ledger row is `inp-09` (the page's provisional id, `ledger_id:false`) instead
+of `inp-0002`. The executor keyed the run on it correctly (`run-inp-09`) and
+nothing else was affected — the page is read from disk per request, so the
+old process served the new run room. **What is owed:** stop pid 11260 from an
+elevated shell (or reboot), leave 13204; the next live signature then gets
+`inp-0003` (the ledger holds two rows). Not a defect in the build; a defect in
+the estate's process hygiene that the live proof exposed. A note in
+`SUCCESSOR_PROMPT.md` says to check the listener count before trusting a live
+POST.
+
+**Gates, final, after the closure split and the decline re-read (all measured
+on the last run):** sweep **311 / 0** · audit GREEN · mc_adapter GREEN (plant
+RED) · mc_render GREEN PR1–PR12 (`--plant-runs` RED 4) · check_contract GREEN
+twice, REPLAY GREEN · MC executor GREEN (plants RED 11 / 46) · OneClick
+**4,659 passed / 7 skipped / 0 failed**. The live emit (seq 5231) carries
+`runs.map` for all six commands, an alive executor, and `run-inp-09`
+VERIFIED with `rcp:914b3c8268e4`. Record: OneClick addendum 323.

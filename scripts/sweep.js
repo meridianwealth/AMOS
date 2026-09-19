@@ -58,6 +58,22 @@ const T=`;var FP="__FILE__";(function(){
  ok(Object.keys(OPST).every(k=>OPST[k]<=1)&&RUNS.length===run0&&rcpN===r0,'no local path advances a command past REQUESTED, files a run, or files a receipt - VERIFIED comes only from the venue (E1)');
  sign('E1 probe - an unwitnessed input under the fixture','sweep');
  ok(RCP[0].sim===true,'fixture receipts [SIM]');
+ // C1 (2026-09-19, research/R-C1-executor.md, CR-031/CR-032): the signature is a DISTINCT act on the
+ // context packet. Under the fixture it files ONE command envelope (object command, a JSON payload with
+ // cmd / nonce / valid_until), never advances the local state past REQUESTED, and the chip is RENDERED
+ // from L.runs: a served state shows as itself; a word outside the lifecycle shows in words (E5).
+ const r1=rcpN;opSign('CMD-001');const e1=RCP[0];let env1=null;try{env1=JSON.parse(e1.payload);}catch(e){}
+ ok(rcpN===r1+1&&e1.object==='command'&&env1&&env1.cmd==='CMD-001'&&typeof env1.nonce==='string'&&env1.nonce.length>=8&&!isNaN(Date.parse(env1.valid_until))&&Object.keys(OPST).every(k=>OPST[k]<=1),'signing files ONE command envelope (object command; cmd / nonce / valid_until) and the local state stays at or below REQUESTED (C1)');
+ opSign('CMD-001');let env2=null;try{env2=JSON.parse(RCP[0].payload);}catch(e){}
+ ok(env2&&env2.nonce!==env1.nonce&&RCP[0].sim===true,'a second signature carries a fresh nonce and the fixture flag [SIM] (C1)');
+ L.runs={store:'present',count:1,executor:{alive:true,note:'idle'},recent:[{id:'run-x',cmd:'CMD-002',input_id:'inp-x',title:'Pull market data',state:'verified',detail:'d',dur_s:1,rc:0,receipt:'rcp:x',sim:false}],map:{}};
+ RUNS.length=0;adOpsHistory().forEach(r=>RUNS.push(r));render();h=document.getElementById('main').innerHTML;
+ ok(h.includes('VERIFIED (last run)')&&h.includes('run-x')&&h.includes('rcp:x'),'a served run renders its state, id and receipt from L.runs (C1)');
+ L.runs.recent[0].state='bogus_state';RUNS.length=0;adOpsHistory().forEach(r=>RUNS.push(r));render();h=document.getElementById('main').innerHTML;
+ ok(h.includes('not in the lifecycle: bogus_state'),'a state outside the design lifecycle is shown in words, never absorbed (C1)');
+ delete L.runs;RUNS.length=0;adOpsHistory().forEach(r=>RUNS.push(r));render();h=document.getElementById('main').innerHTML;
+ ok(h.includes('No runs on record')&&!h.includes('run-x'),'with L.runs absent the run room states the absence and keeps no run (C1)');
+ OPSIG={};
  ciilVerify();ok(document.getElementById('srco').innerHTML.includes('Unresolved: 0'),'completeness reconciles');
  // databank
  PG='strat';SQV='Overview';SQS={col:'fit',dir:-1};SFC='All';render();h=document.getElementById('main').innerHTML;

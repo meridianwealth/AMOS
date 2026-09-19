@@ -9,7 +9,11 @@ Serves (127.0.0.1:8787, charter law 7 — no external calls, no telemetry):
                        embedded fixture and Settings->Posture says so)
   POST /input       -> validate against contract/inputs.schema.json, append
                        one line to state/inputs.jsonl (append-only, law 6),
-                       reply {id, state:"queued"}
+                       reply {id, state:"queued", client_id}. The id WRITTEN
+                       is the bridge's (inp-NNNN from the ledger's own row
+                       count, under a lock) — CR-032 (2026-09-19, A12/B-073):
+                       the page's minted id was derived from the receipt
+                       CHAIN's count, a different register.
 """
 
 from __future__ import annotations
@@ -17,6 +21,7 @@ from __future__ import annotations
 import json
 import os
 import sys
+import threading
 import time
 from http.server import BaseHTTPRequestHandler, ThreadingHTTPServer
 
@@ -41,6 +46,17 @@ VAULT_ROOT = os.environ.get("APEX_VAULT_ROOT",
                                          "Documents", "AMOS-vault"))
 
 BIND = ("127.0.0.1", int(os.environ.get("APEX_BRIDGE_PORT", "8787")))
+
+#: CR-032: id assignment reads the ledger's row count and appends under ONE
+#: lock, so two concurrent signatures (ThreadingHTTPServer) never share an
+#: id. The count is the ledger's non-empty lines; a torn tail refuses first.
+_LEDGER_LOCK = threading.Lock()
+
+
+def assign_input_id(n_rows: int) -> str:
+    """inp-NNNN, four digits, from the ledger's own row count (design
+    receipt_schema: id "inp-xxxx")."""
+    return "inp-%04d" % (n_rows + 1)
 
 #: Test hooks (Session PW / CR-022, PROPOSED): POST /__shutdown stops the
 #: server — ONLY when APEX_TEST_HOOKS=1 in the environment, so the drill
@@ -155,26 +171,34 @@ class Bridge(BaseHTTPRequestHandler):
                              "problems": problems[:10]})
             return
         os.makedirs(STATE_DIR, exist_ok=True)
-        # MX-07 integrity scan on the ledger before it grows (owed
-        # finding, adversarial replay 2026-09-15): a torn or non-JSON
-        # tail line is DISCLOSED and the append refused — appending
-        # after garbage would bury the tamper under fresh rows. Repair
-        # is an operator act; the bridge never rewrites the ledger.
-        try:
-            with open(INPUTS_LEDGER, encoding="utf-8") as fh:
-                tail = [l for l in fh.read().split("\n") if l != ""]
-            if tail:
-                json.loads(tail[-1])
-        except FileNotFoundError:
-            pass
-        except (json.JSONDecodeError, OSError):
-            self._json(503, {"error": "INTEGRITY: inputs ledger tail "
-                                      "does not parse — append refused, "
-                                      "operator repair required"})
-            return
-        with open(INPUTS_LEDGER, "a", encoding="utf-8", newline="\n") as fh:
-            fh.write(json.dumps(record, ensure_ascii=False) + "\n")
-        self._json(200, {"id": record["id"], "state": "queued"})
+        client_id = record.get("id")
+        with _LEDGER_LOCK:
+            # MX-07 integrity scan on the ledger before it grows (owed
+            # finding, adversarial replay 2026-09-15): a torn or non-JSON
+            # tail line is DISCLOSED and the append refused — appending
+            # after garbage would bury the tamper under fresh rows. Repair
+            # is an operator act; the bridge never rewrites the ledger.
+            tail = []
+            try:
+                with open(INPUTS_LEDGER, encoding="utf-8") as fh:
+                    tail = [l for l in fh.read().split("\n") if l != ""]
+                if tail:
+                    json.loads(tail[-1])
+            except FileNotFoundError:
+                pass
+            except (json.JSONDecodeError, OSError):
+                self._json(503, {"error": "INTEGRITY: inputs ledger tail "
+                                          "does not parse — append refused, "
+                                          "operator repair required"})
+                return
+            # CR-032: the ledger's id, not the page's. Assigned under the
+            # same lock as the append so concurrent POSTs stay distinct.
+            record["id"] = assign_input_id(len(tail))
+            with open(INPUTS_LEDGER, "a", encoding="utf-8",
+                      newline="\n") as fh:
+                fh.write(json.dumps(record, ensure_ascii=False) + "\n")
+        self._json(200, {"id": record["id"], "state": "queued",
+                         "client_id": client_id})
 
 
 def main() -> None:

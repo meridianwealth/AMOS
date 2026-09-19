@@ -67,6 +67,13 @@ function genL(rng, opts = {}) {
     workorders: [{ id: s("WO"), c: s("comp"), st: "OPEN", sym: s("f") }],
     parts: [[s("pname"), s("cad"), s("last"), s("state")]],
     receipts: { count: Math.floor(rng() * 500), posture: "VALID", recent: [] },
+    // C1 (2026-09-19, CR-031): the executor's run store, consumed by adOpsHistory.
+    runs: { store: "present", count: 1,
+            executor: { alive: true, pid: 1, last_seen: s("seen"), note: s("note") },
+            recent: [{ id: s("run"), cmd: s("CMD"), title: s("title"), input_id: s("inp"),
+                       state: s("state"), detail: s("detail"), dur_s: +(rng() * 100).toFixed(1),
+                       rc: 0, receipt: s("rcp"), sim: false }],
+            map: {} },
   };
   for (const k of opts.drop || []) delete L[k];
   return L;
@@ -84,7 +91,7 @@ function scalars(x, out) {
 const DECLARED = new Set(["store absent — honest gate", "—", "456",
   "documented", "runbook", "INBOX", "CR", "WO", "OPEN", "0", "1", "true", "false",
   "measured (L.parts)", "tasks", "inbox", "not graded", "watcher", "last",
-  "pulses", "missed", "no heartbeat store", ""]);
+  "pulses", "missed", "no heartbeat store", "", "no duration recorded"]);
 
 let fails = 0;
 const rng = mulberry32(SEED);
@@ -123,7 +130,7 @@ for (let t = 0; t < N; t++) {
 
 // P2 ABSENCE: drop each key in turn
 const KEYS = ["strategies", "components", "tasks", "inbox", "checkers",
-  "heartbeats", "runbooks", "workorders", "parts", "receipts"];
+  "heartbeats", "runbooks", "workorders", "parts", "receipts", "runs"];
 for (const k of KEYS) {
   for (let t = 0; t < 10; t++) {
     const L = genL(rng, { drop: [k] });
@@ -132,6 +139,7 @@ for (const k of KEYS) {
     catch (e) { console.error(`P2 ABSENCE fail: drop ${k} threw ${e}`); fails++; break; }
     if (k === "strategies" && out.STR73.length !== 0) { console.error("P2: STR73 not empty without source"); fails++; }
     if (k === "receipts" && out.rcpN !== 456) { console.error("P2: rcpN changed without receipts"); fails++; }
+    if (k === "runs" && out.RUNS.length !== 0) { console.error("P2: RUNS not empty without a run store (C1)"); fails++; }
   }
 }
 

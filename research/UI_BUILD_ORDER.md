@@ -434,3 +434,26 @@ door, no threshold changeable from the page. Each is now a build.
 viable ceiling); C8 first shape built. **C8b NEW:** persist per-door values
 and thresholds in the judged rows so the ±1-step replay becomes computable.
 **B-036** (structured sign-plan schema + consumer) remains.
+
+
+# ADDENDUM 4 — 2026-09-19, fourth session: C1 the executor DONE; A12 DONE; two new CRs
+
+| Item | Now |
+|---|---|
+| C1 executor (MX-04) | **DONE** — `research/R-C1-executor.md`; OneClick `runtime/command_executor.py` + `scripts/loop_executor.py` (daemon `executor`) + `_runs` emit + emit lock; charter run room renders `L.runs`, the signature is a distinct act on the context packet; **CR-031 PROPOSED** (`runs`) |
+| A12 bridge-assigned input ids | **DONE** — pulled forward (the executor keys runs on the input id); **CR-032 PROPOSED**; found and fixed **B-074** on the way (every page signature had been refused 422) |
+| A5 run store → the run room | **UNBLOCKED and bound** — `runs.recent` IS the run store; the honest empty stays when the store is absent |
+| B-001's BLOCKED intent (E1) | the venue-bearing harness now carries it: mc_render PR12 renders a served VERIFIED run and `--plant-runs` goes RED; the live proof signs CMD-006 through the real bridge and watches the executor mint VERIFIED with its chain receipt |
+| **B-075 NEW → FIXED** | six unmeasured ETA literals on the command rows — the measured last duration renders |
+| C8b, B-036, B5/B6, A3b, D1 | unchanged; next in order |
+
+**Surfaced for Hussain with CR-031 (defaults built):** whether artefact-witness
++ chain receipt may spell VERIFIED for a run, or runs stop at EXECUTED +
+receipt; the a-priori figures (poll 5 s, validity 24 h, per-command timeouts,
+heartbeat stale after 3 intervals); CMD-004 mapped to the whole nightly
+because no standalone grader exists; CMD-005 refused with the reconciler's
+real state.
+
+**Not started, by design:** running CMD-001..004 live from this session (each
+is a real operational run with side effects the owner schedules — the sample
+pass used CMD-006, the pack export, which is what the page reads anyway).

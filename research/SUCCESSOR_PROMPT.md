@@ -147,3 +147,69 @@ concurrent backend session.
 
 Work is committed: charter b9628d4, OneClick c08417a. Nothing of this track is
 uncommitted.
+
+
+---
+
+# SUCCESSOR PROMPT — resume from OneClick addendum 323 (written 2026-09-19, fourth session)
+
+You are resuming the charter UI track. Read, in this order, before doing
+anything: (1) MILESTONE_LEDGER.md addenda 313–318 and **323** in the OneClick
+repo (319–322 are the concurrent backend session's — not this track's);
+(2) research/UI_BROKEN_LIST.md bottom-up from "DISPOSITIONS — 2026-09-19,
+fourth session" (B-074/B-075/B-076 and C1) — 76 entries, append-only, correct
+by striking; (3) research/UI_BUILD_ORDER.md addendum 4; (4)
+research/R-C1-executor.md — how the executor was researched, the E1 tension
+and how it was resolved without touching the check, the MC gate and its
+plants; R-RULINGS.md and R-RULINGS-BREAK.md as before.
+
+Baseline before any edit — measure, never assume:
+
+    node scripts/sweep.js               -> 311 PASS / 0 FAIL (five C1 checks since 306/0)
+    node scripts/charter_audit.js       -> AUDIT GREEN
+    node verify/research/mc_adapter.js  -> MC GREEN (N=300, 11 keys incl. runs); --plant RED
+    node verify/research/mc_render.js   -> MC-RENDER GREEN, PR1–PR12 (bridge on 8799; ~5 min); NEVER two at once
+    python scripts/check_contract.py    -> GREEN twice (E2 note on the second); REPLAY compares bridge-assigned ids
+    OneClick: python -m pytest tests/ -q -> see addendum 323 for the count (3.14 interpreter path in memory)
+    OneClick: python scripts/mc_executor.py --n 200 -> MC-EXECUTOR GREEN (~18 min: real children);
+              --plant-trust / --plant-witness (N=60, ~5 min each) -> RED naming I3 / I2
+
+Plants that must go RED: --plant, --plant-stclass, --plant-rcp, --plant-vault,
+--plant-body, --plant-key, --plant-walk, --plant-merge, --plant-register,
+--plant-dossc, **--plant-runs**.
+
+Method unchanged (ruled 2026-09-18/19): graded research → break-test →
+MC where a distribution exists → scenario cross-check → modular build →
+a WRITTEN prediction before every harness run → a plant per property →
+break-test the ruling itself. Check context before every build; commit at
+block boundaries; report when full.
+
+Traps learned this session (full text in addendum 323 and the register):
+- **127.0.0.1:8787 can carry TWO listeners** (`netstat -ano | findstr :8787`).
+  An elevated stale `python` bridge (pid 11260 today) answers POSTs with
+  pre-CR-032 code and cannot be stopped from a normal session (B-076). Check
+  the listener count before trusting any live POST proof.
+- `adApply()` inside a sweep block re-projects the DATABANK from the fixture L
+  and shrinks the CSV export — refresh the one array you test (RUNS).
+- mc_adapter's P1 trace: a joined string with no ≥3-char token ("36 s")
+  traces to nothing — emit the number, add the unit at render.
+- The replay drill compares ledger ids AS ASSIGNED by the bridge (CR-032).
+- The page's POST body was the RCP row and every page signature had been
+  refused 422 (B-074) — pinned now; do not restore `body:JSON.stringify(r)`.
+- The executor daemon restarts on any change to its import closure (it is
+  under daemon_manager); the emitter now takes an emit lock — a second
+  writer must never bypass render_l.
+- Bash heredocs mangle backslashes: write patch scripts with Write, raw strings.
+
+Next, in order: (1) C8b (persist per-door values/thresholds in the judged
+rows — creation loop's owner) and B-036 (structured sign-plan schema +
+consumer); (2) B5 / B6 (the 7 uncited and 6 unpinned vault sections);
+(3) A3b (per-strategy R-CL-16 distance); (4) D1's depth strings against the
+13 keyed sections. Rulings surfaced, defaults built: CR-031 (`runs`) and
+CR-032 (bridge-assigned ids) signatures; whether artefact-witness + chain
+receipt may spell VERIFIED for a run; the a-priori poll / validity / timeouts.
+D-1 and D-2 stay parked by ruling. Not yours in OneClick: the concurrent
+backend session's modified files (health/, testing/, research/ modules,
+data stores other than data/runs and data/receipts).
+
+Work is committed: see addendum 323 for both hashes.
