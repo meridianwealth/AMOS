@@ -35128,3 +35128,185 @@ LOOSE ENDS WITH OWNERS:
      HISTORY_DAYS on real data.
 
 STATUS: line 9 DONE. Next startable: line 12 (item 10), 13, 14, 15.
+
+
+## Addendum 320 — BUILD ORDER LINE 12 DONE: THE COST-SENSITIVITY COUNTERFACTUAL AS A STANDING WEEKLY MEASUREMENT (item 10) — an exact toll leg for every class, a budgeted seeded judged leg through the existing runner, a half-cost elasticity per leg with censoring declared where a sample cannot see a pass, the counted-trials pool digested before and after every run, a weekly loop under the daemon manager and a nightly line; the break-test found the curve undercounting and the censoring rule reading a small zero as a finding (2026-09-19)
+
+Hussain's instruction: addendum 318's verbatim; the line's own text is
+addendum 293's item 10 ("promote the script from a one-off to a
+scheduled measurement — weekly, boundary cadence (H16) — over a ruled
+cost grid per class ... ONE summary ... passes-by-cost and the cost at
+which passes halve — the ELASTICITY ... a pinning test that a run
+leaves kc4_pool.jsonl byte-identical, and an MC arm that a planted cost
+of 0 bps passes strictly more cells than 160"). Its precondition — "the
+parallel runner's throughput measured" — was met by the previous
+session's dated note (rt33_full: 2,048 cells, 1,240 judged, 10,656 s on
+32 workers).
+
+METHOD, AS RUN. Inventory --check round_trip (done for line 11; the
+runner and backtest_costs read). Graded research — A: item 10's text;
+D7 §4 (the cost class is Stage 2 — line 9's seam declines it and points
+here); D: the runner's own summary and 1,240 rows (throughput, the
+pass rate 1/1,240, the door pass rates at 33 bps — sample_sufficiency
+0.015, cost_speed_limit 0.228, kc4 0.068); the toll rows on bg_progress
+MEASURED per class (110,203 rows: crypto priced at 160 (72,363 rows)
+and 11 (18); fx at 11 (1,306) AND 4 (170); equity at 11 (757)); the
+judged rows' F28 block (capture per trip, present on the newer rows).
+Break-test BEFORE wiring: the library folded over the live ledger and
+the recorded run. Monte Carlo: item 10's own arm plus three more, all
+pre-registered, GREEN on the first run — after the break-test had
+already forced two corrections (below).
+
+THE GAP, NAMED (R3). The runner answered the question once and stopped;
+nothing re-asked it, nothing turned rows into a curve, the allocator
+had no elasticity input. What the mechanism does that the spec's check
+does not require (research/cost_sensitivity.py; scripts/cost_
+sensitivity_weekly.py):
+  * TWO LEGS, EACH LABELLED BY WHAT IT IS. The TOLL leg is EXACT: every
+    toll row records the cell's gross capture per trip, cost-
+    independent, so "cells clearing cost x" is a count — for every
+    class. The JUDGED leg is SAMPLED: a seeded random sample per ruled
+    grid point (the runner gained `sample_seed`; the alphabetical head
+    it took before would have measured the first N instruments, not
+    the cost) sized from MEASURED throughput inside a weekly compute
+    budget, with a Wilson interval on the pass rate.
+  * CENSORING IS DECLARED, NEVER READ AS ZERO. A point with no pass
+    whose sample is smaller than the rule of three demands at the
+    REFERENCE pass rate (the loop's own: 15 / 3,040 judged, derived) is
+    CENSORED with the needed n on the row (608 today), and the judged
+    leg's half-cost says "no point resolves a pass at this sample size"
+    rather than reporting a curve of zeros.
+  * THE ELASTICITY IS A HALF-COST PER LEG — linear interpolation to the
+    cost at which the count halves from the cheapest grid point; on the
+    live ledger the crypto toll leg halves at 68.4 bps (2,618 cells at
+    20 bps -> 517 at 160 -> 5 exact at 200 with 511 banded, below).
+  * THE LOOP-vs-REGISTRY DISAGREEMENT IS ON THE PAGE: each class's
+    summary carries what the LOOP priced its cells at beside the
+    registry round trip as of the run day (through cost_dial, line 11's
+    resolver): crypto 160 vs 160; fx 11 and 4 vs 41.14 (the median
+    cross); equity 11 vs 50 (ISUS, the only registered equity-class
+    schedule). Addendum 318's loose end 3, now measured.
+  * THE POOL IS PROVED UNTOUCHED PER RUN: sha256 of data/trials/kc4_
+    pool.jsonl before and after, both on the summary; a change is exit 2
+    and a RED nightly, never silence.
+  * A BUDGET THAT BUYS LESS THAN ONE CELL PER POINT RUNS NOTHING — the
+    runner reads a limit of 0 as "no limit" and would re-judge the full
+    population; the weekly script refuses that and says so.
+
+BREAK-TEST FINDINGS (the library against the live ledger and the
+recorded run, before wiring):
+  1. THE CURVE UNDERCOUNTED. A cell that CLEARS the toll leaves no toll
+     row, so the first fold saw only the cells that failed it: the
+     crypto curve was short by every cell that went on to the judge,
+     and fx / equity read ZERO at every laddered cost. Fixed: judged
+     rows (bg_failures + bg_passes) enter the fold — with their F28
+     capture where the row carries it (exact), else as "cleared the
+     cost the loop priced the class at": counted at every cost <= that
+     and BANDED above it (`unknown_above_recorded`), never guessed
+     either way. On the live ledger 511 crypto judged cells carry no
+     capture figure (F28 blocks are recent), so the crypto curve above
+     160 bps is a band [5, 516]; equity reads 156 at 25 bps with 394
+     banded; fx reads 0 with 410 banded — the honest shape, stated.
+  2. THE CENSORING RULE WAS WRONG. First written "CENSORED when the
+     Wilson upper bound x candidate population < 1": at n = 100 with 0
+     passes the upper bound (0.036) x 1,534 candidates = 56 >= 1, so a
+     small zero read RESOLVED — exactly the fabricated "nothing passes"
+     the rule existed to prevent. Corrected to the rule of three at a
+     threaded reference rate (Hanley & Lippman-Hand: n >= 3/p to expect
+     one event); a reference rate is REQUIRED (None raises). MC arm C
+     pins it: every zero at n = 100 reads CENSORED, n = 20,000 resolves.
+  3. Two test expectations were wrong, not the code (a 10 bps capture
+     does not clear 20 bps; a 0.5 planted reference rate needs six
+     judged, so nothing is censored at 288 a point) — recorded because
+     the plant was re-cut to exercise censoring at 5 cells a point.
+
+THE MC GATE (scripts/mc_cost_sensitivity.py, seed 20260916, artifacts/
+mc_cost_sensitivity.json) — GREEN on its first run, all four arms:
+  A  monotonicity on the REAL toll leg (item 10's own arm): 4,628 cells
+     clear 0 bps vs 1 at 160 (strict), the ruled grid non-increasing
+     (2,102 / 1,534 / 1,115 / 825 / 641 / 434 / 277 / 133 / 1 / 0 on
+     toll rows alone).
+  B  the half-cost estimator on 200 exponential worlds of 5,000 cells
+     (true half-cost = 20 + mu ln 2): relative error < 5% in 99.5% of
+     worlds, median 1.1%.
+  C  censoring at the rt33 rate 8e-4: 185 of 185 zero draws at n = 100
+     read CENSORED; n = 20,000 resolves in 100% of draws.
+  D  shuffle plant: captures permuted across cells give the identical
+     half-cost in 200 of 200 worlds (the count is order-free).
+
+THE PLANTED SAMPLE PASSES: (i) the weekly script's whole path with the
+re-judge replaced by a stub (toll fold, ten seeded runner calls, the
+artifacts read back, censoring and half-cost, the digest before/after,
+the below-one-cell budget refusal) — tests/test_cost_sensitivity.py;
+(ii) ONE REAL CELL through the runner at 33 bps, seeded, one worker,
+tag 2026-09-19/rt33 — DONE: population 2,058 candidate cells, one
+drawn by seed 20260916, judged FAILED, 146.6 s on one worker;
+kc4_pool.jsonl sha256 ad92ea45875f2381... before AND after (the
+runner writes only its scratch pool); the weekly dry run then read
+the artifact back as a judged point at 33 bps: n = 1, 0 passes,
+CENSORED, 608 judged needed at the reference rate; (iii) the weekly script's DRY RUN on the live ledger
+(toll leg only): artifacts/counterfactual/2026-09-19/summary.json and
+data/health/cost_sensitivity_latest.json written, kc4_pool untouched.
+
+RULINGS SELF-RESOLVED, each on the record it appears on: the crypto
+grid is RULED (item 10's text, verbatim); the fx / equity ladder 0.5 /
+0.75 / 1 / 1.5 / 2 x registry — CHOSEN A PRIORI, UNRULED ("the next
+venue tier" is unmeasured for those classes); the weekly budget two
+hours — a priori, UNRULED (at measured throughput ~80 judged cells a
+point on 8 workers, which the summary will show as CENSORED at today's
+pass rate — the measurement's honest first state; the toll leg is exact
+regardless); the rule of three — conventional, a priori; the reference
+rate — derived per run. NOT resolvable here: extending the runner to
+re-judge fx / equity cells (it re-judges crypto only; the summary says
+so per class); a UI key for the summary (a CR per item 10's text —
+artifact + health file only until signed).
+
+SUITE (3.14 interpreter). Before (line 9's commit): 4,577 passed, 7
+skipped. After: 4,585 passed, 7 skipped, 1 failed — tests/test_46_7_
+not_satisfiable::test_no_module_computes_a_precision_or_recall_figure,
+the §46.7 vocabulary sentinel, on the word "Wilson" in the new module
+(the score interval on the sampled pass rate — a measurement-uncertainty
+bound, not a detector figure, the same distinction promotion_judge's
+docstring draws for T-R3). The CHECK was not touched (R3): the module's
+vocabulary was — the interval is named the binomial score interval,
+cited to Newcombe 1998, and the sentinel is green standalone (16/16
+with the module's own 9). The next full-suite run is line 14's.
+
+FILES. NEW adaptive_apex/research/cost_sensitivity.py; NEW scripts/
+cost_sensitivity_weekly.py; NEW scripts/mc_cost_sensitivity.py; NEW
+tests/test_cost_sensitivity.py (9: fold, exact curve with the band,
+judged fold, censoring by the rule of three, Wilson, half-cost, grids,
+the planted whole-path pass, wiring). CHANGED scripts/counterfactual_
+cost_rejudge.py (seeded sample; sampling recorded on the summary);
+CHANGED scripts/daemon_manager.py (the `cost_sensitivity` weekly loop);
+CHANGED adaptive_apex/health/full_assurance.py (question item10.cost_
+sensitivity: SKIPPED / GREEN / AMBER > 14 days / RED pool touched; line
+"COST SENSITIVITY (item 10):" — this block travelled in line 9's commit
+03faa29, stated there). Artifacts: artifacts/counterfactual/2026-09-19/
+(summary.json, rt33/), artifacts/mc_cost_sensitivity.json, data/health/
+cost_sensitivity_latest.json.
+
+LOOSE ENDS WITH OWNERS:
+  1. Creation loop: the toll gate prices fx cells at 4 AND 11 bps and
+     equities at 11, against registry round trips of 23-59 (fx) and 50
+     (ISUS); the summary shows it weekly. The fix is the loop reading
+     cost_dial per instrument (line 11's resolver) — a cost act with its
+     own ruling line, because it changes which cells clear the toll.
+  2. Runner: re-judging fx / equity cells (candidate_cells filters on
+     ".CC"); until then those classes carry the exact toll leg only.
+  3. Operator: the weekly loop starts on the daemon manager's next
+     restart (it reads LOOPS at launch); its first real judged leg runs
+     a week after that — 2 hours, 8 workers, ~80 cells a point, all
+     CENSORED at today's pass rate unless a pass lands; raise the budget
+     or the worker count by ruling if a resolved judged leg is wanted
+     sooner (the rule of three needs ~608 judged a point today).
+  4. Item 9's allocator: reads no elasticity yet; the summary's toll
+     half-cost per class is the input it lacked (addendum 293). Wiring
+     it in is item 9's act, not this line's.
+  5. Judged cells without an F28 capture (511 crypto, 394 equity, 410
+     fx) band the curve above the recorded cost; the band shrinks as
+     the loop writes F28 blocks on every judged row (it does since
+     addendum 301 cut 4) and the old rows age out of relevance.
+
+STATUS: line 12 DONE. Next startable: lines 13 (item 11), 14 (item 12),
+15 (item 4).

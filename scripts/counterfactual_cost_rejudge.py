@@ -233,15 +233,28 @@ def _one_cell(cell):
 
 # ----------------------------------------------------------------- driver
 
-def rejudge(cost_rt_bps: float, tag: str, limit, run_on: str, workers: int) -> dict:
+def rejudge(cost_rt_bps: float, tag: str, limit, run_on: str, workers: int,
+            sample_seed=None) -> dict:
+    """`sample_seed` (build order line 12, 2026-09-19): with a limit, draw
+    the cells as a SEEDED RANDOM SAMPLE of the candidate set rather than
+    its alphabetical head — a weekly budget that always re-judged the
+    same first N instruments would measure those instruments, not the
+    cost. The seed rides on the summary. Without a seed the head is
+    taken, as before (the recorded rt33_full run's behaviour)."""
     import loop_background as lb
     out_dir = REPO / "artifacts" / "counterfactual" / tag
     out_dir.mkdir(parents=True, exist_ok=True)
     for old in out_dir.glob("scratch_pool*.jsonl"):
         old.unlink()
     cells = candidate_cells(cost_rt_bps, lb.EFFECTS)
+    population = len(cells)
     if limit:
-        cells = cells[:limit]
+        if sample_seed is not None:
+            import random
+            cells = sorted(random.Random(int(sample_seed)).sample(
+                cells, min(int(limit), len(cells))))
+        else:
+            cells = cells[:limit]
     tally = {"cells": len(cells), "no_data": 0, "short": 0, "infeasible": 0,
              "toll": 0, "screen_absent": 0, "pilot_refused": 0, "pilot_killed": 0,
              "judged_fail": 0, "final_pass": 0, "errors": 0}
@@ -263,7 +276,11 @@ def rejudge(cost_rt_bps: float, tag: str, limit, run_on: str, workers: int) -> d
                       flush=True)
     tally["judged"] = tally["judged_fail"] + tally["final_pass"]
     summary = {"tag": tag, "cost_rt_bps": cost_rt_bps, "run_on": run_on, "workers": workers,
-               "tally": tally, "passes": passes, "elapsed_s": round(time.time() - t0, 1)}
+               "tally": tally, "passes": passes, "elapsed_s": round(time.time() - t0, 1),
+               "candidate_population": population, "limit": limit,
+               "sample_seed": sample_seed,
+               "sampling": ("seeded random sample" if (limit and sample_seed is not None)
+                            else "alphabetical head" if limit else "full population")}
     (out_dir / "summary.json").write_text(json.dumps(summary, indent=1), encoding="utf-8")
     print(json.dumps(summary, indent=1))
     return summary
@@ -276,8 +293,10 @@ def main() -> int:
     ap.add_argument("--limit", type=int, default=None)
     ap.add_argument("--run-on", default="2026-09-17")
     ap.add_argument("--workers", type=int, default=8)
+    ap.add_argument("--sample-seed", type=int, default=None,
+                    help="with --limit: a seeded random sample of the candidates")
     a = ap.parse_args()
-    rejudge(a.cost_rt_bps, a.tag, a.limit, a.run_on, a.workers)
+    rejudge(a.cost_rt_bps, a.tag, a.limit, a.run_on, a.workers, a.sample_seed)
     return 0
 
 

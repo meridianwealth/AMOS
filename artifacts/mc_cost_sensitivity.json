@@ -1,0 +1,36 @@
+{
+ "seed": 20260916,
+ "A": {
+  "ok": true,
+  "at_0": 4628,
+  "at_160": 1,
+  "grid_counts": [
+   2102,
+   1534,
+   1115,
+   825,
+   641,
+   434,
+   277,
+   133,
+   1,
+   0
+  ],
+  "cells": 14728
+ },
+ "BD": {
+  "ok": true,
+  "hit_rate": 0.995,
+  "median_rel_err": 0.010692584617226228,
+  "shuffle_identical": 200,
+  "worlds": 200
+ },
+ "C": {
+  "ok": true,
+  "zero_draws_n100": 185,
+  "censored_of_those": 185,
+  "resolved_rate_n20000": 1.0,
+  "judged_needed_at_reference": 3750
+ },
+ "verdict": "GREEN"
+}

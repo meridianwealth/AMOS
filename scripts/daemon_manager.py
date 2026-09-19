@@ -62,6 +62,16 @@ LOOPS = {
     "fabric": (["scripts/loop_fabric.py", "--run-on", LAUNCH_DATE,
                 "--continuous", "--interval-seconds", "3600"],
                "data/prospecting/fabric_run.log"),
+    # Build order line 12 (item 10, 2026-09-19): the cost-sensitivity
+    # counterfactual as a standing WEEKLY measurement — boundary cadence
+    # (H16's pattern). The toll leg is exact and instant; the judged leg
+    # is a seeded sample inside the script's compute budget, run through
+    # the counterfactual runner's scratch pools (kc4_pool.jsonl digested
+    # before and after, every run).
+    "cost_sensitivity": (["scripts/cost_sensitivity_weekly.py", "--run-on",
+                          LAUNCH_DATE, "--continuous", "--interval-seconds",
+                          "604800"],
+                         "data/health/cost_sensitivity_run.log"),
 }
 
 
