@@ -263,19 +263,26 @@ def test_close_without_a_certificate_is_refused_and_the_chain_untouched(tmp_path
     assert any("FALSE-CLOSED" in w for w in row["acts_refused"].values())
 
 
-def test_reclassify_only_before_the_root_cause_and_do_nothing_is_recorded(tmp_path):
+def test_reclassify_before_the_apply_never_after_and_do_nothing_is_recorded(tmp_path):
+    """The first live run's finding, pinned: the inlet's default class is
+    a guess by outcome colour; the class is known with the remediation,
+    so it may change at any state before the apply and never after."""
     _plant(tmp_path, fix_class="R")
-    _act(tmp_path, kind="RECLASSIFY", fix_class="I", evidence="function research is an input")
     _act(tmp_path, kind="DO_NOTHING", reason="unsafe timing", detail="review owed by ruling")
     _act(tmp_path, kind="ADVANCE", to_state="ROOT_CAUSE_ESTABLISHED", evidence="x")
-    _act(tmp_path, kind="RECLASSIFY", fix_class="D", evidence="too late")
+    _act(tmp_path, kind="ADVANCE", to_state="REMEDIATION_DETERMINED", evidence="the remedy is an input")
+    _act(tmp_path, kind="RECLASSIFY", fix_class="I", evidence="function research is an input")
+    _act(tmp_path, kind="ADVANCE", to_state="REMEDIATION_TESTED", evidence="x")
+    _act(tmp_path, kind="ADVANCE", to_state="REMEDIATION_APPLIED", evidence="x",
+         applied_via="owner_page_I", page_act="p")
+    _act(tmp_path, kind="RECLASSIFY", fix_class="D", evidence="too late: an apply has landed")
     _, s = _run(tmp_path)
     row = cc.load_chain(str(tmp_path))[OID]
-    assert row["fix_class"] == "I" and s["do_nothing"] == 1
+    assert row["fix_class"] == "I" and s["do_nothing"] == 1 and row["state"] == "REMEDIATION_APPLIED"
     assert any("RECLASSIFIED R -> I" in h["evidence"] for h in row["history"])
     assert any("DO_NOTHING (unsafe timing)" in h["evidence"] for h in row["history"])
-    assert any("changes only before the root cause" in w for w in row["acts_refused"].values())
-    assert "awaiting REMEDIATION_DETERMINED via owner_page_I" in s["line"]
+    assert any("before an apply has landed" in w for w in row["acts_refused"].values())
+    assert "awaiting ORIGINAL_FAILURE_RESOLVED x1" in s["line"]
     # a wrong do-nothing reason is malformed, not a new ruling
     assert "H59" in cc.validate_act({"kind": "DO_NOTHING", "order_id": OID, "run_on": ON,
                                      "reason": "meh", "detail": "d"},

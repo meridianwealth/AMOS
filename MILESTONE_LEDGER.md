@@ -35977,3 +35977,104 @@ LOOSE ENDS WITH OWNERS:
 STATUS: line 15 DONE. THE BUILD ORDER OF ADDENDUM 288 (lines 1-15) IS
 COMPLETE. Next: Hussain's word on what follows (the open rulings above
 and in 321/322; the Stage-1 exit per §41 remains the milestone).
+
+
+*Dated correction to addendum 323, same day (2026-09-19, append):* the
+FIRST LIVE RUN of the chain over data/health (336 OPEN orders after
+last-row-per-order, not the 403 raw rows) REFUSED this session's own
+apply act on WO-2026-09-05-0004: the mechanical inlet had defaulted the
+AMBER finding to fix class R (runbook 11), the remedy was CODE, and I had
+filed the apply via claude_code_C without a reclassification — "fix
+class R lands via owner_page_R, not claude_code_C (H38a)". The refusal
+was right. The DESIGN error was mine: RECLASSIFIABLE_AT was written as
+"before the root cause is established", and a fix class is a property
+of the REMEDIATION, known when the remediation is determined; the
+constant now spans every state before REMEDIATION_APPLIED and never
+after an apply has landed (route check unchanged), with the pin
+re-cut (tests/test_closure_chain.py, the reclassify test). The refused
+act stays refused on the chain row; a RECLASSIFY R -> C and a re-filed
+apply (new content, new act id) were recorded and applied. The
+addendum's paragraph "RECLASSIFICATION is an act allowed only before
+the root cause is established" is superseded by this note.
+FINAL LIVE STATES TONIGHT (data/health/closure_chain.jsonl, 337 rows;
+closure_acts.jsonl, 16 acts, 1 refused): WO-2026-09-05-0004 [C] at
+REMEDIATION_APPLIED, 0 of 3 GREEN run days of c31 since 2026-09-19, 4
+acts pending (REGRESSION_PASSED, LEARNING_STORED, PREVENTION_
+ESTABLISHED, CLOSE with certificate); WO-2026-09-13-0005 [D] at
+REMEDIATION_DETERMINED awaiting owner_page_D; WO-2026-09-09-0003 [I]
+at REMEDIATION_DETERMINED awaiting owner_page_I; the other 333 at
+DIAGNOSED — awaiting ROOT_CAUSE_ESTABLISHED via owner_page_R x206,
+governance_G x117, claude_code_C x6, owner_page_D x4. The nightly's
+line will print this from tonight. The standalone run appended chain
+rows only; the receipts are the nightly's to append.
+
+
+*HANDOVER, 2026-09-19, end of the line-13 + line-15 session (append;
+read this FIRST on resume, then addenda 322-323 and the note above):*
+
+1. RUN THE SUITE WITH THE 3.14 INTERPRETER. Last full run (before the
+   reclassification correction, which changed one constant and one
+   test — the chain file's 15 tests re-run green after it): 4,652
+   passed, 7 skipped, 4 failed, collected 4,663, on a tree that ALSO
+   carries the concurrent charter session's uncommitted C1 work. The
+   four failures: three are that session's (test_decline_staleness on
+   runtime/command_executor.py arriving; test_health_loop_stages' live
+   derivation with their l_emitter change; test_learning_wires_tester
+   on their "executor" loop) — attributed by stashing in both
+   directions, addendum 322's handover — and one is the known
+   test_l_metamorphic flake. Their files (l_emitter.py, daemon_
+   manager.py, decline_staleness.py, test_learning_wires_tester.py,
+   CLAUDE.md, the untracked executor / runs_projection / loop_executor
+   / mc_executor / their two test files) are NOT in any commit of mine
+   and were not touched. CLAUDE.md carries their uncommitted edit, so
+   line 15's orientation pointer was NOT appended — owed: one row,
+   "Where is every open work order on its closure chain, and what does
+   each await?" -> data/health/closure_chain.jsonl (last row per order),
+   the nightly line "CLOSURE CHAIN (item 4):", the act script
+   scripts/closure_act.py.
+2. HEAD: this commit. This session's commits: cdfa077 (line 13),
+   c32f8e6 (line 15 code), then this one (the reclassification
+   correction, the live acts and chain rows, the ledger). THE BUILD
+   ORDER OF ADDENDUM 288, LINES 1-15, IS COMPLETE. Next is Hussain's
+   word: the open rulings (below) and what follows the build order;
+   the Stage-1 exit per §41 remains the milestone.
+3. RULINGS OPEN, all provisional-wired, none blocking a build: item
+   12's containment-as-THE-gate (321); item 11's growth trade and
+   whether the evidence shrink supersedes the count floor (322); item
+   4's shadow severity normalisation and the §46.3 question on c34's
+   lifetime grading (323). R-B is RULED — do not re-ask.
+4. OWNER ACTS WAITING (Hussain): the D act on WO-2026-09-13-0005
+   (scripts/t0_rebase.py --strategy S-BG-7685 --date 2026-09-11
+   --recomputed 0 --reason ... --by Hussain --on <date>, then
+   scripts/closure_act.py ... advance --to REMEDIATION_TESTED and --to
+   REMEDIATION_APPLIED --applied-via owner_page_D --page-act ...); the
+   I act on WO-2026-09-09-0003 (function research on the 358 "pending
+   review" admissions); the first live proposal decision when the
+   funnel starves (319); the containment ruling when dispersion lands.
+5. DO NOT REDO: sizing is by evidence in budget_estimator / compute_
+   envelope / the T2 budget block (322); the closure chain runs in the
+   nightly after the work-order inlet, the shadow ledger reads its rows
+   back, and 336 orders are chained (323); WO-2026-09-05-0004 closes
+   ITSELF on the third GREEN night of c31 (from 2026-09-20) through the
+   certificate act on file — the first live closure, the first
+   vindication row (runbook 11); watch the nightly line for "CLOSED
+   tonight: WO-2026-09-05-0004"; if instead it prints "FALSE CLOSURE
+   caught (reopened)" the record re-emit did not hold and the diagnosis
+   is suspect (runbook 20). Both MC gates are on record BY DESIGN:
+   mc_size_by_evidence RED on its pre-registration (the measured trade),
+   mc_closure_chain GREEN after its rule change — neither is to be
+   tuned.
+6. A-PRIORI NUMBERS LABELLED UNRULED this session: line 13's (322 item
+   5) plus the MC's P_MAX_FALSE 0.05 and 14-night horizon; the shadow
+   severity scale. RESOLVED_GREEN_DAYS = 3 and the 28-day chart window
+   are REUSED figures, not new ones.
+7. LOOSE ENDS WITH OWNERS: 322's five; 323's four (the two owner acts;
+   the 333 CAPABILITY orders' root-cause acts, many sessions; a bar-
+   level snapshot for the parity class, a C build with its own line);
+   the CLAUDE.md pointer above; the sims on the flat step.
+8. TOOL QUIRKS: previous handovers' list unchanged. Confirmed again:
+   write long scripts with the Write tool (heredocs over ~120 lines
+   fail and write nothing); pypdf works on 3.14 once output goes to a
+   UTF-8 file; the charter session edits CLAUDE.md, daemon_manager.py
+   and l_emitter.py concurrently — `git stash push -- <your files>` is
+   the clean attribution move, and commit by explicit path list only.

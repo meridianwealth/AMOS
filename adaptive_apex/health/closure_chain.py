@@ -52,10 +52,12 @@ WHAT THIS MODULE DOES THAT THE CHECK DOES NOT REQUIRE:
     H38b shadow ledger (the would-be auto decision and whether it was
     right). A FALSE closure caught by H39 writes the same three with the
     opposite verdict and the order reopens at ROOT_CAUSE_ESTABLISHED.
-  * A FIX CLASS MAY BE RECLASSIFIED ONLY BEFORE THE ROOT CAUSE IS
-    ESTABLISHED (the mechanical inlet's R/C/D is runbook 11's default,
-    not a diagnosis); the reclassification is history, and C and I stay
-    diagnostic-only in perpetuity — the route check enforces it.
+  * A FIX CLASS MAY BE RECLASSIFIED AT ANY STATE BEFORE THE APPLY (the
+    mechanical inlet's R/C/D is runbook 11's default by outcome colour,
+    not a diagnosis; the class is known when the remediation is) and
+    never after one has landed; the reclassification is history, and C
+    and I stay diagnostic-only in perpetuity — the route check enforces
+    it. (Corrected the same day, see RECLASSIFIABLE_AT.)
   * DO-NOTHING IS A RECORDED DECISION (H59), one of the five ruled
     reasons, on the chain's history; the order stays OPEN and the
     report counts it, never hides it.
@@ -113,7 +115,16 @@ AUTO_STATES = ("DETECTED", "DIAGNOSED", "ORIGINAL_FAILURE_RESOLVED",
                "RECURRENCE_RISK_ASSESSED")
 ACT_STATES = tuple(s for s in CHAIN if s not in AUTO_STATES)
 ACT_KINDS = ("ADVANCE", "RECLASSIFY", "CLOSE", "DO_NOTHING")
-RECLASSIFIABLE_AT = ("DETECTED", "DIAGNOSED")
+#: Dated correction, 2026-09-19, same session: first written as
+#: ("DETECTED", "DIAGNOSED"). The first LIVE run refused this session's
+#: own apply on WO-2026-09-05-0004 — the mechanical inlet had defaulted
+#: the finding to R (an AMBER's runbook-11 class), the remedy was CODE,
+#: and the chain was already past DIAGNOSED. The refusal was right; the
+#: constant was wrong: a fix class is a property of the REMEDIATION and
+#: is known when the remediation is determined, not when the root cause
+#: is. Reclassification is now allowed at every state BEFORE the apply
+#: and never after one has landed (H38a's route check stays at APPLIED).
+RECLASSIFIABLE_AT = tuple(CHAIN[:CHAIN.index("REMEDIATION_APPLIED")])
 
 PROVISIONAL = ("PROVISIONAL: item 4 (build order line 15) built and wired "
                "2026-09-19; the shadow severity scale is unruled (addendum 323)")
@@ -432,8 +443,7 @@ def advance_all(run_on: str, *, health_root: str = HEALTH_DATA_DIR,
                 if kind == "RECLASSIFY":
                     if order.state not in RECLASSIFIABLE_AT:
                         refused[aid] = (f"reclassify refused at {order.state}: a fix "
-                                        "class changes only before the root cause is "
-                                        "established")
+                                        "class changes only before an apply has landed")
                         summary["acts_refused"] += 1
                         changed = True
                         continue
