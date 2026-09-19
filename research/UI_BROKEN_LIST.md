@@ -2678,3 +2678,20 @@ OneClick suite 4,528 passed / 7 skipped / 1 failed = test_l_metamorphic byte-ide
 Gates: sweep 306/0 · audit GREEN · mc_adapter GREEN · mc_render GREEN
 PR1–PR11 (`--plant-register` RED) · check_contract GREEN, GREEN on a second
 run with the E2 note.
+
+## The rulings, break-tested (2026-09-19) — `research/R-RULINGS-BREAK.md`
+
+Hussain: *"I don't want a wrong fix to exist in the UI because my ruling on a
+design/code piece was taken as gospel."* All nine rulings re-tested against
+the estate's laws and today's measurements. **Two fixes were wrong as built
+from a literal reading and are corrected:** E2 (an unchanged seq on a STALE
+emit is the stuck emitter and stays RED — measured RED on a planted stale
+emit, GREEN with the note on a fresh one) and C-4.1's key basis (a sentence
+attributed to §43 that is not in §43 — now labelled INFERRED). **Three
+needed an honesty label:** the four fixture receipt rows now carry `sim:true`
+(E1's repaired check is named for them), E4's absence row says it is a
+lexical scan, C8's KC-door bases point at their owner instead of a paraphrase.
+**Four held as built** (E3, CR-028, CR-030, C7 — the viable token `open` was
+read from the emitter, not assumed). Gates after: sweep 306/0 · audit GREEN ·
+mc_adapter GREEN · mc_render GREEN PR1–PR11, `--plant-rcp` RED (4) ·
+check_contract GREEN twice with the note.

@@ -1250,10 +1250,10 @@ let LENS='owner',GIX=0,GWHY=false,rcpN=456;
 
 /* ---- tiny signed-input pipeline with ticks ---- */
 let RCP=[
- {id:'inp-0451',what:'Ratified R-CL-26 — crypto majors treatment',st:2,t:'12 Jun'},
- {id:'inp-0448',what:'Kill switch drill — all-flat executed and reversed',st:2,t:'28 Aug'},
- {id:'inp-0447',what:'Reversal of inp-0446 — cancelled protect on ETH-USD',st:2,t:'27 Aug',rev:true},
- {id:'inp-0446',what:'Paper protect £200 ETH-USD @ 2,980',st:2,t:'27 Aug'}];
+ {id:'inp-0451',sim:true,what:'Ratified R-CL-26 — crypto majors treatment',st:2,t:'12 Jun'},
+ {id:'inp-0448',sim:true,what:'Kill switch drill — all-flat executed and reversed',st:2,t:'28 Aug'},
+ {id:'inp-0447',sim:true,what:'Reversal of inp-0446 — cancelled protect on ETH-USD',st:2,t:'27 Aug',rev:true},
+ {id:'inp-0446',sim:true,what:'Paper protect £200 ETH-USD @ 2,980',st:2,t:'27 Aug'}];
 /* v67 §5.2 — every signed input conforms to the manual-lane schema: requester, purpose,
    object type, payload, timestamp. Receipts are attribution records, not UI state. */
 function objOf(w){const x=w.toLowerCase();return x.startsWith('[shadow]')?'shadow-trial':(x.includes('flat')||x.includes('order')||x.includes('protect')||x.includes('£'))?'order':(x.includes('ratif')||x.includes('rule')||x.includes('ruling'))?'ruling':(x.includes('appetite')||x.includes('plan')||x.includes('deposit')||x.includes('envelope')||x.includes('check-in'))?'appetite/envelope':'preference';}
@@ -3830,7 +3830,7 @@ function vOps(){const S=spec72();const cov=S?S.coverage.length:0;
     const absKeys=[...new Set(abs.map(p=>p.split(/[.\[]/)[0]))];
     const vs=(typeof L!=='undefined'&&L.vault&&Array.isArray(L.vault.sections))?L.vault.sections.filter(s=>s.state==='no repo artefact cites it'):null;
     return `<div class="grp">${row('Keys not emitted this tick',gone.length?gone.join(', ')+' \u2014 those surfaces show empty, not stale':'every declared key arrived',String(gone.length),gone.length?'wa':'up')}
-     ${row('Absences the emit declares',absKeys.length?absKeys.join(', ')+' \u2014 '+abs.length+' value'+(abs.length===1?'':'s')+' saying not reporting / store absent / none on record':'no value declares an absence',String(abs.length),abs.length?'wa':'up')}
+     ${row('Absences the emit declares',absKeys.length?absKeys.join(', ')+' \u2014 '+abs.length+' value'+(abs.length===1?'':'s')+' saying not reporting / store absent / none on record (a lexical scan of the emit\u2019s strings \u2014 a phrasing it does not know is missed, never invented)':'no value declares an absence',String(abs.length),abs.length?'wa':'up')}
      ${vs===null?row('Vault sections no code cites','vault walk not emitted this tick','not emitted','wa'):row('Vault sections no code cites',vs.length?vs.map(s=>'\u00a7'+s.n+' '+s.title).join('; '):'every section is cited by code or claimed by the register',String(vs.length),vs.length?'wa':'up')}</div>`;})()}
  <div class="gh" style="font-size:10px">This page’s self-check \u2014 not the register</div>
  <div class="grp">${row('Verify completeness','reconcile the '+cov+'-row coverage table mechanically','verify',null,`onclick="ciilVerify()"`)}
@@ -5099,7 +5099,7 @@ const CL9=[
   why:'A confident wrong number is the most expensive object a trading system can render.',
   alt:'Interpolation / last-known-value display (rejected without disclosure).',
   enf:'sweep: "board figures disclosed as [SIM]" + "fixture receipts marked [SIM]"',dep:['C-3.1'],hist:[]},
- {id:'C-4.1',sec:43,rec:null,key_basis:'§43 Governance gates: gates are scored by the register, KC4/SPA is the judge’s own door - the judged never scores itself',pt:'Part 4 — Judgement',t:'The judge is not the judged',st:'in force',since:'R-002',
+ {id:'C-4.1',sec:43,rec:null,key_basis:'INFERRED (break-test 2026-09-19): §43 governs gate scoring and G1-CERT; no §43 line states "the judge is not the judged" in those words - the nearest text is this estate’s own KC4/SPA pointer. Keyed to the section that owns the gates, labelled as an inference',pt:'Part 4 — Judgement',t:'The judge is not the judged',st:'in force',since:'R-002',
   L:['Whoever builds a strategy does not get to mark its homework.',
      'Trust reports read the judge\u2019s own gate outputs; no second scoring exists.',
      'Creation and adjudication are separate components with separate records.',

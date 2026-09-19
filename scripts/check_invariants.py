@@ -32,8 +32,26 @@ def _seq_advanced(L):
     # a LOWER seq is the replayed/stuck emitter P1 exists for.
     global SEQ_NOTE
     if last is not None and isinstance(seq, int) and seq == last:
+        # BREAK-TEST of the ruling (2026-09-19): taken literally, "unchanged
+        # is a note" would read a STUCK emitter as GREEN forever - the very
+        # case P1 exists for. Unchanged is benign only while the emit is
+        # FRESH (younger than 2x its own cadence, the page's own STALE
+        # line); an unchanged seq on a stale emit is the stuck emitter.
+        meta = L.get("meta") or {}
+        age = None
+        try:
+            import time as _t
+            age = _t.time() - _t.mktime(_t.strptime(
+                str(meta.get("emitted_at"))[:19], "%Y-%m-%dT%H:%M:%S"))
+        except (TypeError, ValueError, OverflowError):
+            age = None
+        cad = meta.get("cadence_s") if isinstance(meta.get("cadence_s"), (int, float)) else 3600
+        if age is not None and age > 2 * cad:
+            return False            # stuck: same seq AND the emit is stale
         SEQ_NOTE = (f"P1-seq-monotonic: seq unchanged since the last check "
-                    f"({seq}) - no new emit, not a regression")
+                    f"({seq}) - no new emit, not a regression"
+                    + (f" (emit is {int(age)}s old, within 2x cadence)"
+                       if age is not None else ""))
         return True
     if isinstance(seq, int) and ok:
         try:
