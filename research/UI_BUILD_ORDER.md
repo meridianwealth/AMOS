@@ -552,3 +552,11 @@ if the replay is ever read as more than a read-only sensitivity.
 | C6 crew narrative store | **DONE** — `L.posts` (**CR-037 PROPOSED**): one post per crew from its own ledger, stamp verbatim; steers stay first |
 | B-078 page-side `L.learned=` literal + one rulings stamp | NEW, OPEN — next small item |
 | C2, C3, C9, C10, C11 | remaining Tier C (C9 behind C3) |
+
+
+# ADDENDUM 14 — 2026-09-19, fourth session (continued): B-078 DONE (page side)
+
+| Item | Now |
+|---|---|
+| B-078 page-side `L.learned=` literal | **DONE** — assignment deleted; rows are fixture data; `lrnAge` from the row's own stamp against `meta.emitted_at`; `lrnCrew` maps loop → crew; **CR-038 PROPOSED** for the fixture rows' shape |
+| C2, C3, C9, C10, C11 | remaining Tier C (C9 behind C3) — C2 next |

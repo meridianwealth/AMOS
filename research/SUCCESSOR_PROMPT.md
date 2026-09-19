@@ -291,3 +291,7 @@ page-side `L.learned=` literal with invented receipt ids; `lrnRecent` keyed on
 stamp words) — next small item. Two harness notes: PR checks on CSS-uppercased
 text must read innerHTML; never run mc_render while the suite runs (socket
 exhaustion, ERR_NO_BUFFER_SPACE).
+
+*Dated update, 2026-09-19 (same session; addendum 333):* B-078 DONE (page
+side) — no page assignment to `L.learned`; `lrnAge` / `lrnCrew`; sweep
+**341/0**; CR-038 PROPOSED (fixture rows' shape). Next: C2.

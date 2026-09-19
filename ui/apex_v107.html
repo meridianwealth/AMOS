@@ -1087,6 +1087,17 @@ table.sqt td small{display:block;font-size:10px;color:var(--faint)}
 <script>
 /* ============ ONE LEDGER — every lens projects from here, nothing is copied ============ */
 const L={
+ /* B-078 (2026-09-19): the fixture's four learned rows live HERE, in the fixture, not as a page assignment after the
+    fact (deleted the same day). Word stamps and placeholder ids are the fixture's own shape - CR-038 proposes the live one. */
+ learned:[
+ {t:'2h',crew:'Prove',who:'Cost forecaster',what:'raised its estimate for one family to 1.3× budget',
+  ev:'12 fills, 12 Jun – 2 Sep',eff:'sizing on that family tightened before the next order',rcp:'inp-0448'},
+ {t:'yesterday',crew:'Make',who:'Regime reader',what:'re-labelled a two-week stretch as chop, not trend',
+  ev:'held-out window, 41 bars',eff:'two candidate rules stopped citing it as trend evidence',rcp:'inp-0446'},
+ {t:'2d',crew:'Health',who:'Calibration coach',what:'found your weakest skill is reading cost drag',
+  ev:'6 practice rounds',eff:'the next lesson queue reordered',rcp:'inp-0444'},
+ {t:'4d',crew:'Look',who:'Crowding proxy',what:'widened its uncertainty band on one venue',
+  ev:'venue depth vs fills, 3 weeks',eff:'that venue’s patches ranked lower until witnessed data arrives',rcp:'inp-0441'}],
  receipts:{count:0,posture:'EMPTY',recent:[]},
  /* CR-030 / CR-029, SIGNED 2026-09-18 (addendum 314): declared EMPTY shapes only, so an absent emit
     prunes to these (B-067's mechanism) and never to a fixture. No row here is invented. */
@@ -5850,7 +5861,7 @@ function cwFindings(){const J=cwJoints();const out=[];
  const ung=(L.components&&L.components.notGraded)||0;const wat=(L.components&&L.components.watch)||0;
  out.push(ung||wat?['gap','Parts needing attention',wat+' on watch, '+ung+' never graded \u2014 an ungraded part has earned no authority, so its word carries no weight yet.']
   :['ok','All parts graded','Every component has an attestation and an earned authority.']);
- const lr=(L.learned||[]).filter(x=>(LRNAGE[x.t]||9)<=3);
+ const lr=(L.learned||[]).filter(x=>lrnAge(x)<=3);
  out.push(lr.length?['ok','The loop closed',lr.length+' lesson'+(lr.length>1?'s':'')+' travelled the circuit this week — latest: <b>'+lr[0].who+'</b> '+lr[0].what+' ('+lr[0].ev+'). Each one changed something downstream, and each cites a receipt.']
   :['gap','The loop is quiet','Nothing has been learned in the last three days — four crews handing work along without a lesson is worth a look.']);
  const slow=J.filter(j=>j.mins&&j.mins>60).sort((a,b)=>b.mins-a.mins)[0];
@@ -5896,7 +5907,7 @@ function cwDraw(ts){const cv=document.getElementById('cwcv');if(!cv)return;
    if(!i)g.moveTo(p.x,p.y);g.quadraticCurveTo(bx,by,nx.x,nx.y);});
   g.stroke();g.setLineDash([]);g.restore();
   /* what travels round the circuit is what was learned \u2014 one slow lap, only when there is a recent lesson */
-  const recent=(L.learned||[]).filter(x=>(LRNAGE[x.t]||9)<=3).length;
+  const recent=(L.learned||[]).filter(x=>lrnAge(x)<=3).length;
   if(CWON&&!STRAIN&&recent){const lap=((Date.now()-CWT0)/1000/26)%1;
    const seg=Math.floor(lap*4), k=(lap*4)%1;
    const a=pts[seg],b=pts[(seg+1)%4];
@@ -5910,7 +5921,7 @@ function cwDraw(ts){const cv=document.getElementById('cwcv');if(!cv)return;
   g.beginPath();g.arc(p.x,p.y,r,0,7);g.fill();
   if(CWSEL===c[0]){g.strokeStyle=INK;g.lineWidth=1.6;g.beginPath();g.arc(p.x,p.y,r+4,0,7);g.stroke();}
   (function(){const ls=lrnRecent(c[0],4);if(!ls.length)return;      /* quiet mark: it fades with age */
-   const age=Math.min(...ls.map(x=>LRNAGE[x.t]||9));
+   const age=Math.min(...ls.map(x=>lrnAge(x)));
    const a=Math.max(0.12,0.5-age*0.09);
    g.strokeStyle=AC+Math.round(a*255).toString(16).padStart(2,'0');g.lineWidth=1;
    g.beginPath();g.arc(p.x,p.y,r+7,0,7);g.stroke();})();
@@ -5933,7 +5944,7 @@ function cwPanel(){const J=cwJoints();const f=cwFindings();
   ${CREWS.map(c=>`<button class="${CWSEL===c[0]?'on':''}" onclick="cwsel('${c[0]}')">${c[0]}</button>`).join('')}
   <button id="cwtogb" onclick="cwtog()" style="margin-left:auto;${STRAIN?'opacity:.55':''}" aria-pressed="${CWON&&!STRAIN?'true':'false'}"
    title="${STRAIN?'low strain is holding the motion still — change it in Settings':'show or hide the hand-off pulses'}">${STRAIN?'Pulses held (low strain)':(cwJoints().every(j=>j.mins===null)?'No cadence store yet — nothing can pulse':(CWON?'Pulses on':'Pulses off'))}</button>
-  <span style="cursor:pointer" onclick="lrnOpen()" title="what the machine learned recently">${(L.learned||[]).filter(x=>(LRNAGE[x.t]||9)<=3).length} learned<span class="lrnd"></span></span>
+  <span style="cursor:pointer" onclick="lrnOpen()" title="what the machine learned recently">${(L.learned||[]).filter(x=>lrnAge(x)<=3).length} learned<span class="lrnd"></span></span>
   <span>${J.reduce((a,b)=>a+b.n,0)} hand-offs \u00b7 ${LSRC==='live'?'live':'[SIM]'}</span></div>
  <canvas id="cwcv" style="width:100%;height:170px;cursor:pointer" onclick="cwClick(event)"
   aria-label="crew graph: four crews and the joints between them; every relationship it draws is written in the findings beneath"></canvas>
@@ -5953,22 +5964,23 @@ function cwPanel(){const J=cwJoints();const f=cwFindings();
    part in the registry, a small count in the bar. Nothing flashes. Nothing announces itself. Every
    entry carries its evidence and its receipt, because a system that says "I learned something"
    without saying what changed is asking to be believed rather than checked. */
-L.learned=[
- {t:'2h',crew:'Prove',who:'Cost forecaster',what:'raised its estimate for one family to 1.3\u00d7 budget',
-  ev:'12 fills, 12 Jun \u2013 2 Sep',eff:'sizing on that family tightened before the next order',rcp:'inp-0448'},
- {t:'yesterday',crew:'Make',who:'Regime reader',what:'re-labelled a two-week stretch as chop, not trend',
-  ev:'held-out window, 41 bars',eff:'two candidate rules stopped citing it as trend evidence',rcp:'inp-0446'},
- {t:'2d',crew:'Health',who:'Calibration coach',what:'found your weakest skill is reading cost drag',
-  ev:'6 practice rounds',eff:'the next lesson queue reordered',rcp:'inp-0444'},
- {t:'4d',crew:'Look',who:'Crowding proxy',what:'widened its uncertainty band on one venue',
-  ev:'venue depth vs fills, 3 weeks',eff:'that venue\u2019s patches ranked lower until witnessed data arrives',rcp:'inp-0441'}];
-const LRNAGE={'2h':0.08,'yesterday':1,'2d':2,'4d':4};
-function lrnRecent(crew,days){return (L.learned||[]).filter(x=>x.crew===crew&&(LRNAGE[x.t]||9)<=(days||3));}
+/* B-078 fix (2026-09-19): the four learned rows that were re-typed here are the FIXTURE's own (a fixture key
+   is served by the fixture; the live pull replaces L wholesale - B-067). The page assigns nothing to L. */
+const LRNAGE={'2h':0.08,'yesterday':1,'2d':2,'4d':4};   /* the fixture's word stamps only (CR-038 proposes real ones) */
+/* B-078 fix (2026-09-19): age from the row's OWN stamp against the emit's own stamp (L.meta.emitted_at) - never the
+   wall clock, never a word table for a real date; an unparseable stamp is old (9 d), never recent. The emitter names
+   the loop ('tester'); the page names the crew ('Prove') - one map, here. */
+const LRNCREW={tester:'Prove',testing:'Prove',creation:'Make',prospecting:'Look',health:'Health',safeguards:'Health'};
+function lrnCrew(x){const c=x&&x.crew?String(x.crew):'';return LRNCREW[c.toLowerCase()]||c;}
+function lrnAge(x){const t=x&&x.t;if(typeof t==='string'&&Object.prototype.hasOwnProperty.call(LRNAGE,t))return LRNAGE[t];
+ const ms=Date.parse(t);const at=(typeof L!=='undefined'&&L.meta&&L.meta.emitted_at)?Date.parse(L.meta.emitted_at):NaN;
+ return (isFinite(ms)&&isFinite(at))?Math.max(0,(at-ms)/86400000):9;}
+function lrnRecent(crew,days){return (L.learned||[]).filter(x=>lrnCrew(x)===crew&&lrnAge(x)<=(days||3));}
 function lrnFor(part){return (L.learned||[]).find(x=>x.who===part);}
 function lrnOpen(){const el=document.getElementById('stratsheet');if(!el)return;
  el.innerHTML=`<div class="dsx"><b>What was learned</b><button class="btn t s" onclick="dossClose()" aria-label="close">\u2715</button></div><div class="dsb">
  <div style="font-size:12px;color:var(--mut);padding:6px 0 10px">Every entry names the part that learned, what changed, the evidence behind it, and what it altered downstream \u2014 with its receipt. ${LSRC==='live'?'':'[SIM] until the bridge is live.'}</div>
- ${(L.learned||[]).map(x=>`<div class="lrow"><span class="when">${x.t}<br><span style="color:var(--accent-hi)">${x.crew}</span></span>
+ ${(L.learned||[]).map(x=>`<div class="lrow"><span class="when">${x.t}<br><span style="color:var(--accent-hi)">${lrnCrew(x)}</span></span>
   <span><b>${x.who}</b> ${x.what}.<small>evidence: ${x.ev} \u00b7 effect: ${x.eff} \u00b7 receipt ${x.rcp}</small></span></div>`).join('')}
  <div style="font-size:11px;color:var(--faint);margin-top:10px">A learner that cannot show what changed has not learned anything \u2014 it has only moved. The five questions on each report card ask exactly that.</div>
  <div style="margin-top:10px"><button class="btn t s" onclick="dossClose();nav('parts')">The learners in the registry \u203a</button></div></div>`;

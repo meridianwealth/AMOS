@@ -3329,3 +3329,36 @@ check was narrowed to the crew-post shape, and the lists recorded.
 ages a real stamp (`lrnRecent` must compute age from the emitted date
 against `L.asOf`, not look up a word); (2) is a register-row edit. Not
 taken in the C6 act (scope); next small item.
+
+## B-078 — FIXED (page side; CR-038 PROPOSED for the fixture rows), 2026-09-19
+
+**Measured before building:** the four rows were ALSO the golden fixture's
+own `learned` rows (`contract/fixtures/L.golden.json`) — the page literal was
+a re-typed copy assigned after the fact; the sweep's five learned checks and
+the audit's key count (61) depended on that assignment, because the page's
+inline fixture object had no `learned` key of its own. The live emitter
+(CR-007) emits `t` as the chain receipt's ISO stamp, `crew` as the LOOP name
+(`tester`) and `rcp` as a chain id; `L.learned` is `[]` live today (the gate
+offers nothing — no REAL lesson with a route is chained).
+
+**Built:** the assignment is gone; the four rows sit in the inline fixture
+object where fixture data belongs (same words — a fixture key is a contract
+key, so their SHAPE is CR-038's to change); `lrnAge(x)` ages a row from its
+own stamp against `L.meta.emitted_at` (the emit's own stamp — never the wall
+clock), falls back to the word table only for the fixture's four words, and
+reads an unparseable stamp as old; `lrnCrew(x)` maps the emitted loop name
+to the crew name (`tester` → Prove, `creation` → Make, `prospecting` → Look,
+`health` → Health); the four `(LRNAGE[x.t]||9)` sites and the ledger sheet
+use them. Sweep +4 (337 → 341): no assignment in source and four fixture
+rows; a live-shaped row ages to 1.0 d and resolves to Prove; an old row is
+old and a bad stamp is 9 d; without an emit stamp nothing dated is recent.
+
+**Item (2), `W-R02 t:'yesterday'`:** left as found and re-filed — it is one
+row of the page-typed `RATIFIED` register (B-042/B-063's class: the
+constitution and its registers typed into the page), and replacing the word
+with a date would be inventing one; that register's route is the vault.
+
+**Prediction miss:** I expected the fixture to serve `learned` under the
+sweep; it did not — the page's inline fixture and the golden file differ on
+this key, and the assignment was what made them agree. The audit's key
+count (61) caught it.

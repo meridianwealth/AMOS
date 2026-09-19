@@ -103,6 +103,17 @@ const T=`;var FP="__FILE__";(function(){
  ok(h.includes(L.trials.eff+' effective')&&h.includes(L.effects.length+' matured')&&src.indexOf("'41 effective'")<0&&src.indexOf("'2 matured'")<0,'the records shelves read the emitted counts (the fixture says 41 and 2) and the literals are gone from the source (D2, B-046)');
  delete L.lessons;learnRec(null,'strategy','S-D2');sc=document.getElementById('srco').innerHTML;
  ok(sc.includes('not emitted this tick'),'with L.lessons absent a strategy LEARN states it (D2)');
+ // B-078 (2026-09-19): the page assigns nothing to L.learned; a live row ages from its own stamp against the
+ // emit's own stamp, the loop name resolves to the crew, an unparseable stamp is never recent.
+ ok(src.indexOf('L.learned=[')<0&&(L.learned||[]).length===4,'the page assigns nothing to L.learned; the four rows are the fixture’s own (B-078)');
+ (function(){var wasL=L.learned,wasM=L.meta;
+  L.learned=[{t:'2026-09-18T10:00:00',crew:'tester',who:'w',what:'x',ev:'e',eff:'f',rcp:'rcp:1'},{t:'2026-09-01T10:00:00',crew:'tester',who:'w2',what:'x',ev:'e',eff:'f',rcp:'rcp:2'},{t:'no such stamp',crew:'Prove',who:'w3',what:'x',ev:'e',eff:'f',rcp:'rcp:3'}];
+  L.meta={emitted_at:'2026-09-19T10:00:00'};
+  var r=lrnRecent('Prove',3);
+  ok(r.length===1&&r[0].who==='w'&&Math.abs(lrnAge(r[0])-1)<0.01,'a live row ages from its own stamp against the emit stamp and the loop name resolves to the crew (B-078)');
+  ok(lrnAge(L.learned[1])>17&&lrnAge(L.learned[2])===9,'an old row is old and an unparseable stamp is never recent (B-078)');
+  L.meta={};ok(lrnRecent('Prove',3).length===0,'without an emit stamp no dated row reads as recent - nothing consults the wall clock (B-078)');
+  L.learned=wasL;L.meta=wasM;})();
  // C5 (2026-09-19, CR-036): the probes read L.probes - a RED lens renders down with the component named,
  // a crew with no receipt reads not graded, an absent key is stated; the literal table is gone.
  L.probes={day:'2026-09-19',crews:{LO:[['correct','wa','w1']],MA:[['correct','dn','T0 parity runner - RED: 6/65 rows']],PR:[['alive','ok','g']],HE:[['all lenses','ng','no receipt']]},note:'n'};
