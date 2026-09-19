@@ -74,6 +74,20 @@ const T=`;var FP="__FILE__";(function(){
  delete L.runs;RUNS.length=0;adOpsHistory().forEach(r=>RUNS.push(r));render();h=document.getElementById('main').innerHTML;
  ok(h.includes('No runs on record')&&!h.includes('run-x'),'with L.runs absent the run room states the absence and keeps no run (C1)');
  OPSIG={};
+ // B-036 (2026-09-19, CR-033): "Sign this plan" files a STRUCTURED, bounded record; the dial reads the
+ // SIGNED plan back from L.plan; an edit is an unsigned proposal; a revoke is a reversal citing the id.
+ PG='gaps';LENS='owner';render();const rp=rcpN;const fb=document.createElement('button');signDial(fb);const pe=RCP[0];let pl=null;try{pl=JSON.parse(pe.payload);}catch(e){}
+ ok(rcpN===rp+1&&pe.object==='appetite/envelope'&&pl&&pl.kind==='plan'&&pl.v===1&&pl.deposit_gbp_month===DEP&&pl.use_frac===APPS[APP].frac&&!isNaN(Date.parse(pl.valid_until))&&typeof pl.basis==='string','signing the plan files ONE bounded structured record (kind plan, deposit, use_frac, expiry, basis) under appetite/envelope (B-036)');
+ L.plan={state:'signed',id:'inp-0042',deposit_gbp_month:1600,appetite:'careful',use_frac:0.5,stop_dd:0.05,slots:2,valid_until:'2100-01-01T00:00:00Z',note:'plan inp-0042 in force','refused':[],caps:[],road_months_certain:57,consumers:'read by the money page'};PLAN_EDITED=false;
+ render();etaUpd();h=document.getElementById('main').innerHTML+document.getElementById('etaw').innerHTML;
+ ok(h.includes('SIGNED inp-0042')&&DEP===1600&&APP==='careful'&&h.includes('57 mo')&&h.includes('signed plan')&&h.includes('Re-sign this plan'),'a served signed plan is read back: the dials follow it and the certain road is the figure the emitter carries (B-036)');
+ depSet({parentNode:{querySelectorAll:()=>[]},classList:{add(){},remove(){}}},800);render();etaUpd();h=document.getElementById('main').innerHTML+document.getElementById('etaw').innerHTML;
+ ok(PLAN_EDITED===true&&h.includes('unsigned edit')&&h.includes('Sign this plan'),'an edited dial is an unsigned proposal, labelled, and the served plan is untouched (B-036)');
+ const rr=rcpN;revokePlan('inp-0042');let pr=null;try{pr=JSON.parse(RCP[0].payload);}catch(e){}
+ ok(rcpN===rr+1&&RCP[0].rev===true&&pr&&pr.kind==='plan_revoke'&&pr.revokes==='inp-0042','revoking files a reversal record citing the plan id (law 6) (B-036)');
+ delete L.plan;PLAN_EDITED=false;render();h=document.getElementById('main').innerHTML;
+ ok(h.includes('L.plan not emitted this tick')&&h.includes('unsigned proposal'),'with L.plan absent the page states it and prices the dial as an unsigned proposal (B-036)');
+ DEP=1200;APP='standard';
  ciilVerify();ok(document.getElementById('srco').innerHTML.includes('Unresolved: 0'),'completeness reconciles');
  // databank
  PG='strat';SQV='Overview';SQS={col:'fit',dir:-1};SFC='All';render();h=document.getElementById('main').innerHTML;

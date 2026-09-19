@@ -457,3 +457,18 @@ real state.
 **Not started, by design:** running CMD-001..004 live from this session (each
 is a real operational run with side effects the owner schedules — the sample
 pass used CMD-006, the pack export, which is what the page reads anyway).
+
+
+# ADDENDUM 5 — 2026-09-19, fourth session (continued): B-036 DONE; C8b deferred on ownership
+
+| Item | Now |
+|---|---|
+| B-036 structured sign-plan + consumer | **DONE** — `research/R-B036-plan.md`; reader `reporting/plan_projection.py` (bounds, expiry, revoke), `L.plan` (**CR-033 PROPOSED**), the money page reads it back, MC gate + plant, live pass signed and revoked |
+| the executor as ledger watcher | **DONE** — any signed input reaches `L` within seconds (was: the next hourly pass) |
+| provisional input ids | page-side `inp-p…` until CR-032's bridge answers (B-076) |
+| C8b | **deferred this session on OWNERSHIP** — `scripts/loop_background.py` is the concurrent backend session's, uncommitted; next charter session |
+| B5 / B6, A3b, D1 | next in order |
+
+**Surfaced with CR-033:** the 90-day validity; the bounds; whether `stop_dd`
+/ `slots` bind anything before an allocator exists (default: carried, read
+by nothing, said so).

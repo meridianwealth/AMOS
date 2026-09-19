@@ -213,3 +213,18 @@ backend session's modified files (health/, testing/, research/ modules,
 data stores other than data/runs and data/receipts).
 
 Work is committed: see addendum 323 for both hashes.
+
+*Dated note, 2026-09-19:* addendum 323 committed as charter `9ae040f` and OneClick `890bd07`. C8b deferred this session on OWNERSHIP (loop_background.py is the concurrent backend session's, uncommitted), not evidence — resume it when that tree is committed. B-036 next.
+
+*Dated update, 2026-09-19 (same session; addendum 324):* B-036 DONE — the
+signed plan (CR-033 PROPOSED, `L.plan`, reader `reporting/plan_projection.py`,
+MC gate `scripts/mc_plan_ledger.py` + `--plant-unbounded`, mc_render PR13 +
+`--plant-plan`, live pass signed and revoked under a sample-pass requester).
+Baseline now: **sweep 316/0** · mc_render PR1–PR13 · OneClick **4,669 / 7**.
+New traps: the elevated "AMOS Loop Manager" task restarts any daemon whose
+closure you edit within five minutes, invisibly — never put a heartbeat's
+stamp or pid on the emit (metamorphic); a sweep string may not contain an
+escaped apostrophe (the harness wraps its checks in a template literal); the
+road renders into `#etaw`, read it there. Page ids are provisional
+`inp-p…` until B-076 is cleared. Next in order: B5 / B6, A3b, D1's strings;
+C8b when the backend session's loop_background.py is committed.

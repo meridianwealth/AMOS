@@ -52,6 +52,7 @@ const PLANT_WALK = process.argv.includes("--plant-walk");
 const PLANT_MERGE = process.argv.includes("--plant-merge");
 const PLANT_REG = process.argv.includes("--plant-register");
 const PLANT_RUNS = process.argv.includes("--plant-runs");
+const PLANT_PLAN = process.argv.includes("--plant-plan");
 
 const PAGES = ["home", "feed", "ops", "parts", "rules", "const", "strat",
                "gaps", "crew", "data", "work"];
@@ -79,6 +80,9 @@ const FORBIDDEN = [
   // literal still rendered on the money page (measured live before the A3 bind). A forbidden
   // string that does not match the page is theatre; both spellings are now listed.
   ["£23 room",                   "B-041 fabricated stop-out distance (the spelling the page used)"],
+  // B-036 (2026-09-19): the caption promised a repricing that existed in no key. Measured on the money page
+  // before removal (A13); the post-click spelling is source-scanned below.
+  ["repriced by the Mirror tonight", "B-036 a caption promising a repricing no key performs"],
   ["stop-out £120",              "B-041 fabricated sprint-slice stop-out"],
   ["6.8% of room",               "B-071 mode-sheet kill board literal"],
   ["limit 8% · now",             "B-071 mode-sheet kill board literal"],
@@ -110,6 +114,8 @@ const FORBIDDEN_SRC = [
   // neither renders on load (A13: a forbidden string is listed where it can be measured).
   ["executor unbuilt", "C1 the run room's dead-end message - the executor exists (MX-04, CR-031)"],
   ["eta:'~", "C1 unmeasured ETA literals on the command rows (the measured last duration renders now)"],
+  ["the Mirror reprices tonight", "B-036 the post-signature promise of a repricing no key performs"],
+  ["Adjusted plan:", "B-036 the free-text plan sentence (the plan is a structured record now)"],
 ];
 
 let failures = [];
@@ -140,6 +146,14 @@ if (PLANT_RUNS) {
   if (planted === uiBackup) { console.error("FAIL: runs plant did not apply"); process.exit(1); }
   fs.writeFileSync(UI, planted);
   console.log("(planted defect active: the run room chip ignores L.runs - C1)");
+}
+if (PLANT_PLAN) {
+  uiBackup = fs.readFileSync(UI, "utf-8");
+  // B-036 replant: the page stops reading L.plan (every plan reads as not emitted).
+  const planted = uiBackup.replace("function planOnFile(){const p=(typeof L!=='undefined'&&L.plan&&typeof L.plan==='object')?L.plan:null;return p;}", "function planOnFile(){return null;}");
+  if (planted === uiBackup) { console.error("FAIL: plan plant did not apply"); process.exit(1); }
+  fs.writeFileSync(UI, planted);
+  console.log("(planted defect active: the money page ignores L.plan - B-036)");
 }
 if (PLANT_REG) {
   // E4 replant: the register stops reading LGONE.
@@ -564,7 +578,7 @@ async function pr11(page){
 // Plant: --plant-runs.
 async function pr12(page){
   const L = JSON.parse(JSON.stringify(baseL));
-  L.runs = { store: "present", count: 3, executor: { alive: true, pid: 1, last_seen: "x", note: "idle " + String.fromCharCode(183) + " heartbeat 2s ago" },
+  L.runs = { store: "present", count: 3, executor: { alive: true, pid: 1, state: "idle", run_id: null, note: "idle " + String.fromCharCode(183) + " alive (heartbeat within 15s)" },
     recent: [
       { id: "run-inp-0777", cmd: "CMD-001", topic: "run.screen", title: "Run the daily screen", input_id: "inp-0777", nonce: "n1", state: "verified", t: "2026-09-19T12:00:00", detail: "artefact witnessed: data/prospecting/screen_buckets.json", dur_s: 38.2, rc: 0, artefact: "x", receipt: "rcp:abc123def456", sim: false },
       { id: "run-inp-0778", cmd: "CMD-003", topic: "run.backtest", title: "Backtest sweep", input_id: "inp-0778", nonce: "n2", state: "executing", t: "x", detail: "argv: run_specifications.py", dur_s: null, rc: null, artefact: null, receipt: null, sim: false },
@@ -584,7 +598,7 @@ async function pr12(page){
   if (!/not in the lifecycle: zzz_new_state/.test(r.c2 || "")) fail("PR12", `a state outside the lifecycle is not surfaced in words (chip: "${r.c2}")`);
   if (!r.text.includes("run-inp-0777")) fail("PR12", "the verified run is not in the run history");
   if (!r.text.includes("rcp:abc123def456")) fail("PR12", "the run's receipt id is not on screen");
-  if (!r.text.includes("heartbeat 2s ago")) fail("PR12", "the executor note is not on screen");
+  if (!r.text.includes("alive (heartbeat within 15s)")) fail("PR12", "the executor note is not on screen");
   if (!r.ctx.includes("run_prospecting.py")) fail("PR12", "the context packet does not show what would run (L.runs.map)");
   if (!r.opst) fail("PR12", "opening the context packet advanced a command past REQUESTED");
   if (r.runs !== 3) fail("PR12", `RUNS holds ${r.runs} rows for 3 served`);
@@ -601,6 +615,40 @@ async function pr12(page){
   const t2 = await page.evaluate(() => document.body.innerText);
   if (!t2.includes("No runs on record")) fail("PR12", "with L.runs absent the run history does not state the absence");
   if (t2.includes("run-inp-0777")) fail("PR12", "a run survived the deletion of L.runs (fixture backfill)");
+}
+
+// PR13 PLAN (B-036, CR-033). A served SIGNED plan must be read back on the money page: the plan row
+// names it, the dial shows its deposit, the certain road is the emitter's figure; a served EXPIRED plan
+// must say so; with plan deleted the absence is stated. Plant: --plant-plan.
+async function pr13(page){
+  const L = JSON.parse(JSON.stringify(baseL));
+  L.plan = { state: "signed", id: "inp-0042", signed_at: "x", valid_until: "2100-01-01T00:00:00Z", deposit_gbp_month: 1600,
+             appetite: "careful", use_frac: 0.5, stop_dd: 0.05, slots: 2, basis: "b", sim: false, note: "plan inp-0042 in force until 2100",
+             refused: [], caps: [{ cls: "crypto (1 at gate)", st: "not-viable", ceiling: 1000, may_use: 0 }], road_months_certain: 57,
+             consumers: "read by the money page" };
+  serve(L);
+  await page.reload({ waitUntil: "load" });
+  await page.evaluate(() => { try { PLAN_EDITED = false; nav('gaps'); } catch(e){} });
+  await settle(page);
+  const t = await page.evaluate(() => ({ text: document.body.innerText, dep: DEP, app: APP }));
+  if (!t.text.includes("SIGNED inp-0042")) fail("PR13", "a served signed plan is not named on the money page");
+  if (t.dep !== 1600 || t.app !== "careful") fail("PR13", `the dial did not follow the signed plan (DEP=${t.dep}, APP=${t.app})`);
+  if (!/57 mo/.test(t.text)) fail("PR13", "the certain road does not read the emitter's road_months_certain");
+  if (!t.text.includes("Re-sign this plan")) fail("PR13", "the button does not say the dials show the signed plan");
+  L.plan.state = "expired"; L.plan.note = "plan inp-0042 EXPIRED at 2026-09-01 — fail closed"; serve(L);
+  await page.reload({ waitUntil: "load" });
+  await page.evaluate(() => { try { PLAN_EDITED = false; nav('gaps'); } catch(e){} });
+  await settle(page);
+  const t2 = await page.evaluate(() => document.body.innerText);
+  if (!t2.includes("EXPIRED")) fail("PR13", "an expired plan is not shown as expired");
+  if (t2.includes("SIGNED inp-0042")) fail("PR13", "an expired plan still reads SIGNED");
+  delete L.plan; serve(L);
+  await page.reload({ waitUntil: "load" });
+  await page.evaluate(() => { try { nav('gaps'); } catch(e){} });
+  await settle(page);
+  const t3 = await page.evaluate(() => document.body.innerText);
+  if (!t3.includes("L.plan not emitted this tick")) fail("PR13", "with L.plan absent the page does not state it");
+  if (t3.includes("inp-0042")) fail("PR13", "a plan survived the deletion of L.plan");
 }
 
 // ---------- main ----------
@@ -630,6 +678,7 @@ async function pr12(page){
     await pr10(page);
     await pr11(page);
     await pr12(page);
+    await pr13(page);
   } finally {
     await browser.close(); bridge.kill(); restore();
     try { fs.rmSync(scratch, { recursive: true, force: true }); } catch(e){}
@@ -641,5 +690,5 @@ async function pr12(page){
     console.log(`MC-RENDER RED — ${failures.length} violation(s) (${shown.length} distinct); replay from seed ${SEED}`);
     process.exit(1);
   }
-  console.log(`MC-RENDER GREEN — seed ${SEED}, N=${N} PR1 trials, PR2 over ${Object.keys(baseL).length-1} keys x ${PAGES.length} pages, PR3 sensitivity, PR4 identity, PR5 vocab (${VOCAB.length} states + 1 unknown), PR6 vault (${(baseL.vault&&baseL.vault.sections||[]).length} sections), PR7 keying, PR8 walk, PR9 approval, PR10 register, PR11 desk routes, PR12 run room`);
+  console.log(`MC-RENDER GREEN — seed ${SEED}, N=${N} PR1 trials, PR2 over ${Object.keys(baseL).length-1} keys x ${PAGES.length} pages, PR3 sensitivity, PR4 identity, PR5 vocab (${VOCAB.length} states + 1 unknown), PR6 vault (${(baseL.vault&&baseL.vault.sections||[]).length} sections), PR7 keying, PR8 walk, PR9 approval, PR10 register, PR11 desk routes, PR12 run room, PR13 plan`);
 })().catch(e => { console.error("HARNESS ERROR:", e.message); restore(); bridge.kill(); process.exit(1); });

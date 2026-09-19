@@ -2867,3 +2867,92 @@ twice, REPLAY GREEN · MC executor GREEN (plants RED 11 / 46) · OneClick
 **4,659 passed / 7 skipped / 0 failed**. The live emit (seq 5231) carries
 `runs.map` for all six commands, an alive executor, and `run-inp-09`
 VERIFIED with `rcp:914b3c8268e4`. Record: OneClick addendum 323.
+
+# DISPOSITIONS — 2026-09-19, fourth session (continued): B-036 the signed plan
+
+Research: `research/R-B036-plan.md`. Baseline before the block: sweep 311/0 ·
+audit GREEN · mc_adapter GREEN · mc_render GREEN PR1–PR12 · check_contract
+GREEN · OneClick 4,659 / 7.
+
+## B-036 — "Sign this plan" — FIXED (CR-033 PROPOSED), measured live
+
+**The gap:** a free-text sentence; page-local dials; a reload restored the
+defaults; a caption promising a nightly repricing no key performed.
+
+**Built (OneClick):** `adaptive_apex/reporting/plan_projection.py` — the
+reader OWNS the bounds (deposit 0–10,000, use_frac (0,1], stop_dd (0,0.5],
+slots 1–8, a priori from the page's own table), `valid_until` REQUIRED
+(law 9: an unbounded standing authorisation is refused in words), a
+`plan_revoke` reversal citing the id always defeats the plan (law 6), the
+effective plan is the newest valid unrevoked unexpired record, expiry on
+the threaded `now`, caps × use_frac and the certain road computed ONCE
+server-side (CR-019's rule), refusals listed on the emit, absence stated.
+`L.plan` in SLICE/SOURCES/build_l. 9 pins. **MC gate**
+`scripts/mc_plan_ledger.py` (seed 20260919, 300 adversarial ledgers, 2,074
+records: ok 1,378 · revoke 181 · expired 126 · other 114 · oob 106 ·
+unbounded 94 · malformed 75) against an independent naive oracle:
+**GREEN, 0 violations**; `--plant-unbounded` → **RED, 35, invariant 3**.
+The FIRST run went RED on a harness defect (the "out-of-bounds" generator
+drew deposit 0 or 1.5 — both inside the deposit's bounds — so the label
+said refused while the reader and the oracle rightly accepted); fixed at
+the generator, recorded in it. **The executor now emits whenever the inputs
+ledger changes** (`ledger_signature`; the design's `receipt.filed` bus
+event, approximated by the 5 s poll) — a signed plan reaches `L` in seconds,
+not at the next hourly pass.
+
+**Built (charter):** `signDial` files a STRUCTURED record (object
+`appetite/envelope`, payload `{kind:plan, v:1, deposit_gbp_month, appetite,
+use_frac, stop_dd, slots, valid_until: +90 days a priori, basis,
+supersedes}`); the money page carries a *Plan on file* row read from
+`L.plan` (SIGNED / EXPIRED / REVOKED / NONE, the emitter's note, refusals),
+the dials follow the signed plan until edited (`PLAN_EDITED`), an edit is
+labelled *unsigned edit*, the certain road reads `road_months_certain`
+(server-side) when the dial matches the signed deposit, Revoke files the
+reversal, the button reads *Re-sign this plan* when the dials show the
+signed one, and the caption says what happens: receipted, the reader
+decides, read back within seconds — nothing repriced by the page. Sweep +5
+(316/0); mc_render PR13 + `--plant-plan` (RED 5); FORBIDDEN: "repriced by
+the Mirror tonight" (measured on the page before removal), FORBIDDEN_SRC:
+"the Mirror reprices tonight", "Adjusted plan:".
+
+**Live sample pass** (`verify/research/live_proof_b036.js`; requester set to
+*"sample-pass 2026-09-19 (Claude session, B-036)"* — never the owner's
+name): Plan on file NONE → signed £1,200/month standard until 2026-12-18 →
+bridge ack → **L.plan SIGNED at +7 s** (seq 5316, the executor's
+ledger-watch emit; road 84 months = ceil(100,000 / 1,200)) → revoked →
+**L.plan REVOKED at +4 s** (seq 5318). No plan signed by this session
+stays in force.
+
+**Prediction misses, each a finding:** the sweep block escaped an
+apostrophe inside the harness's template literal (SyntaxError — reworded);
+the road renders into its own element (`#etaw`), not `#main` (read there).
+
+## B-076 — evidence from the plan's live pass (append)
+
+Both records of the pass carry the id **`inp-010`** — the plan and its
+revoke. `rcpN` re-seeds from the CHAIN's count on every tick (`adApply`),
+so two signatures in one session minted the same provisional id, and the
+stale bridge (B-076) wrote both. The reader resolved the revoke correctly
+(it cites the id); the ledger nonetheless holds a duplicate id. **Fixed on
+the page:** provisional ids are now `inp-p<time36>-<n>` — collision-free
+and visibly provisional — until the patched bridge assigns the ledger's
+(CR-032). The duplicate rows stay (append-only); the stop of pid 11260
+remains Hussain's.
+
+## Found by the suite after B-036 (2026-09-19): the executor's heartbeat churned the metamorphic build
+
+`tests/test_l_metamorphic.py::test_same_inputs_build_byte_identical_l_except_seq`
+went RED one run in three. Cause, measured by diffing two same-`now`
+builds: `runs.executor` carried the heartbeat's STAMP (`last_seen`,
+"heartbeat Ns ago") and its PID — the heartbeat store is rewritten every
+5 s, and the elevated "AMOS Loop Manager" task restarts the executor on
+every source change, so two builds seconds apart differed. Fixed at the
+projection: the emit carries the alive WINDOW only ("alive (heartbeat
+within 15s)" / "NOT REPORTING — heartbeat older than 15s") plus state and
+run id — a function of the run store and the window alone; no stamp, no
+pid (a debugging fact the heartbeat file keeps). Pinned: two projections at
+different `now` inside the window are identical; the metamorphic file
+passed six of six runs after. PR12's served note updated; CR-031's shape
+updated. A note for successors: an elevated scheduled `ensure` restarts
+any daemon whose source you edit, within five minutes, invisibly to a
+normal session's process list.

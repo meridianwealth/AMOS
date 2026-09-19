@@ -1257,7 +1257,12 @@ let RCP=[
 /* v67 §5.2 — every signed input conforms to the manual-lane schema: requester, purpose,
    object type, payload, timestamp. Receipts are attribution records, not UI state. */
 function objOf(w){const x=w.toLowerCase();return x.startsWith('[shadow]')?'shadow-trial':(x.includes('flat')||x.includes('order')||x.includes('protect')||x.includes('£'))?'order':(x.includes('ratif')||x.includes('rule')||x.includes('ruling'))?'ruling':(x.includes('appetite')||x.includes('plan')||x.includes('deposit')||x.includes('envelope')||x.includes('check-in'))?'appetite/envelope':'preference';}
-function sign(what,purpose,opts){rcpN++;const id='inp-0'+rcpN;
+/* B-076 evidence, live proof 2026-09-19: rcpN re-seeds from the CHAIN's count on every tick (adApply), so two
+   signatures in one session both minted "inp-010" and the stale bridge wrote both. Until the patched bridge
+   answers (CR-032 assigns the ledger's id), the page's id is PROVISIONAL and collision-free: time-based plus a
+   per-session counter, prefixed inp-p so a reader can tell it from a ledger-assigned one. rcpN stays the count. */
+var PROV_N=0;
+function sign(what,purpose,opts){rcpN++;PROV_N++;const id='inp-p'+Date.now().toString(36)+'-'+PROV_N;
  /* CR-032 (2026-09-19): `opts` carries an explicit object and payload (a command envelope). The id minted
     here is PROVISIONAL - the bridge assigns the ledger's own id on POST and the row adopts it (A12/B-073). */
  RCP.unshift({id,what,st:0,t:'now',rev:what.startsWith('Reversal'),
@@ -2291,7 +2296,8 @@ function allFlat(){const id=sign('ALL FLAT — every position closed, every orde
  render();}
 function resumeFlat(){const id=sign('Resumption after all-flat — reviewed and signed');FLAT=null;
  document.body.classList.remove('allflat');moment('Resumed · '+id+' · the pause and the restart both live in the ledger');render();}
-let DEP=1200,APP='standard';
+let DEP=1200,APP='standard',PLAN_EDITED=false;   /* B-036: the dials follow the SIGNED plan (L.plan) until edited */
+const PLAN_VALID_DAYS=90;   /* a priori (a quarter - the estate's drill cadence), UNRULED: surfaced in CR-033 */
 const APPS={
  careful:{n:'Careful',p50:30,use:'50%',frac:0.5,stop:'5%',slots:2,ex:'chosen a priori',why:'Room to be wrong twice. Half the examined cap means a losing family hurts half as much while the evidence is still young.'},
  standard:{n:'Standard',p50:24,use:'75%',frac:0.75,stop:'8%',slots:3,ex:'chosen a priori',why:'The plan as the exams sized it — the default the whole road map assumes.'},
@@ -2334,11 +2340,11 @@ function nextVerdict(){const d=(typeof L!=='undefined'&&L.verdicts&&L.verdicts.d
 function etaMath(){const need=roadNeed();const depOnly=need?Math.ceil(need/Math.max(1,DEP)):0;
  const p=APPS[APP].p50;const shift=Math.round((1200-DEP)/150);
  return {depOnly,p50:Math.max(12,p+shift)};}
-function depSet(b,v){DEP=v;[...b.parentNode.querySelectorAll('button')].forEach(x=>x.classList.remove('on'));b.classList.add('on');
+function depSet(b,v){DEP=v;PLAN_EDITED=true;[...b.parentNode.querySelectorAll('button')].forEach(x=>x.classList.remove('on'));b.classList.add('on');
  const c=document.getElementById('depin');if(c)c.value=v;dialDet();etaUpd();}
-function depType(inp){[...inp.parentNode.querySelectorAll('button')].forEach(x=>x.classList.remove('on'));
+function depType(inp){PLAN_EDITED=true;[...inp.parentNode.querySelectorAll('button')].forEach(x=>x.classList.remove('on'));
  const v=parseFloat(inp.value.replace(/[£,\s]/g,''));DEP=(isNaN(v)||v<0)?0:Math.min(10000,v);dialDet();etaUpd();}
-function appSet(b,k){APP=k;[...b.parentNode.children].forEach(x=>x.classList.remove('on'));b.classList.add('on');dialDet();etaUpd();}
+function appSet(b,k){APP=k;PLAN_EDITED=true;[...b.parentNode.children].forEach(x=>x.classList.remove('on'));b.classList.add('on');dialDet();etaUpd();}
 function dialDet(){const a=APPS[APP];
  const dd=document.getElementById('depdet');
  if(dd){const need=roadNeed();const now=(DEP&&need)?Math.ceil(need/DEP):0;const plus=need?Math.ceil(need/(DEP+100)):0;
@@ -2361,35 +2367,54 @@ function vset(key,kind){VIEWPREF[key]=VIEWPREF[key]||{};const _mx=Math.max(0,...
 function vget(key,def){const p=VIEWPREF[key];if(!p)return def;
  return Object.keys(p).sort((a,b)=>p[b]-p[a])[0]||def;}
 function vtog(key,kinds,cur){return `<span class="vtog" role="tablist">${kinds.map(k=>`<span class="${cur===k?'on':''}" role="tab" onclick="vset('${key}','${k}')">${k.toUpperCase()}</span>`).join('')}</span>`;}
+/* B-036 (2026-09-19, CR-033): when a plan is SIGNED and the dial still shows its deposit, the certain
+   road is the emitter's own figure (L.plan.road_months_certain, server-side arithmetic); an edited dial is
+   an unsigned proposal, priced locally and labelled as such. */
+function planCert(m){const ps=planSigned();if(ps&&ps.road_months_certain!=null&&DEP===+ps.deposit_gbp_month)return ps.road_months_certain+' mo <small style="color:var(--faint)">signed plan</small>';return DEP?m.depOnly+' mo <small style="color:var(--faint)">'+(ps?'unsigned edit':'unsigned proposal')+'</small>':'\u2014';}
 function etaUpd(){const m=etaMath();const e=document.getElementById('etaw');if(!e)return;
  const v=vget('eta','lines');
  const head2=`<div style="display:flex;align-items:center;margin-bottom:6px"><span style="font-size:10px;font-weight:750;letter-spacing:2px;color:var(--kcap)">THE ROAD, TWO WAYS</span>${vtog('eta',['lines','bars'],v)}</div>`;
  if(v==='bars'){const mx=Math.max(m.depOnly,m.p50,1);
  e.innerHTML=head2+`<div class="etabar">
- <div><div class="eb">Certain — deposits alone ${sref('eta')}</div><div class="bar"><i style="width:${(m.depOnly/mx*100).toFixed(0)}%"></i><b>${DEP?m.depOnly+' mo':'—'}</b></div></div>
+ <div><div class="eb">Certain — deposits alone ${sref('eta')}</div><div class="bar"><i style="width:${(m.depOnly/mx*100).toFixed(0)}%"></i><b>${planCert(m)}</b></div></div>
  <div><div class="eb">If the exams hold — ${APPS[APP].n.toLowerCase()} ${sref('p50')} · unproven until verdicts mature (${nextVerdict()})</div><div class="bar"><i style="width:${(m.p50/mx*100).toFixed(0)}%"></i><b>~${m.p50} mo · P50</b></div></div>
  <div class="eb" style="padding-top:2px">You control the first bar. The gap between them is what the machine must earn.</div></div>`;return;}
- e.innerHTML=head2+`<div class="ln"><span>Certain — your deposits alone ${sref('eta')}<small>no machine, no assumptions</small></span><b>${DEP?m.depOnly+' mo':'—'}</b></div>
+ e.innerHTML=head2+`<div class="ln"><span>Certain — your deposits alone ${sref('eta')}<small>no machine, no assumptions</small></span><b>${planCert(m)}</b></div>
  <div class="ln"><span>If the exams hold — ${APPS[APP].n.toLowerCase()} ${sref('p50')}<small>unproven until verdicts mature · next: ${nextVerdict()}</small></span><b>~${m.p50} mo <span style="font-size:11px;color:var(--mut)">P50</span></b></div>
  <div class="ln"><span>What you control<small>the deposit is certain; the rest is examined, not promised</small></span><b>the first line</b></div>`;}
 const PND_='£';
 function earnedCaps(){const env=(typeof lgone==='function'&&lgone('envelopes'))?[]:((typeof L!=='undefined'&&Array.isArray(L.envelopes))?L.envelopes:[]);
  return env.map(e=>({cls:String(e.cls||'class'),st:String(e.st||'gated'),basis:String(e.basis||''),earned:(e.st==='open'&&typeof e.ceiling==='number')?e.ceiling:0}));}
-function signDial(b){const id=sign('Adjusted plan: £'+DEP+'/mo · '+APPS[APP].n+' appetite');
- b.outerHTML=`<span style="font-size:12.5px;color:var(--mut)">Signed <span class="ticks" data-tk="${id}">✓</span> · the Mirror reprices tonight</span>`;}
+/* B-036 fix 2026-09-19 (CR-033, research/R-B036-plan.md): this filed a free-text sentence, kept the
+   deposit and appetite as page locals, and promised a nightly "Mirror" repricing - a repricing that
+   existed in no key. The plan is now a STRUCTURED record on the ledger (a bounded standing authorisation:
+   expiry required, revocable by a reversal citing the id), read back as L.plan by the emitter, whose
+   reader owns the bounds; the caption says what happens and nothing more. */
+function planOnFile(){const p=(typeof L!=='undefined'&&L.plan&&typeof L.plan==='object')?L.plan:null;return p;}
+function planSigned(){const p=planOnFile();return (p&&p.state==='signed')?p:null;}
+function planRow(){const p=planOnFile();if(!p)return row('Plan on file','L.plan not emitted this tick \u2014 no plan can be read back','not emitted','wa');
+ const ref=(Array.isArray(p.refused)&&p.refused.length)?' \u00b7 '+p.refused.length+' refused record(s) on the ledger: '+String(p.refused[p.refused.length-1].why||''):'';
+ if(p.state==='signed')return row('Plan on file \u00b7 SIGNED '+p.id,String(p.note||'')+ref+' \u00b7 '+String(p.consumers||''),PND_+Math.round(+p.deposit_gbp_month).toLocaleString()+'/mo \u00b7 '+String(p.appetite)+' \u00b7 revoke \u203a','up',`onclick="revokePlan('${p.id}')"`);
+ return row('Plan on file \u00b7 '+String(p.state||'none').toUpperCase(),String(p.note||'')+ref,p.id?String(p.id):'none','wa');}
+function signDial(b){const a=APPS[APP];const prev=planSigned();const vu=new Date(Date.now()+PLAN_VALID_DAYS*86400000).toISOString();
+ const rec={kind:'plan',v:1,deposit_gbp_month:DEP,appetite:APP,use_frac:a.frac,stop_dd:parseFloat(a.stop)/100,slots:a.slots,valid_until:vu,basis:'chosen a priori \u2014 the page\u2019s appetite table ('+a.ex+'); validity '+PLAN_VALID_DAYS+' days a priori',supersedes:prev?prev.id:null};
+ const id=sign('Plan: \u00a3'+DEP+'/mo \u00b7 '+a.n+' appetite \u00b7 until '+vu.slice(0,10),'plan',{object:'appetite/envelope',payload:JSON.stringify(rec)});PLAN_EDITED=false;
+ b.outerHTML=`<span style="font-size:12.5px;color:var(--mut)">Signed <span class="ticks" data-tk="${id}">\u2713</span> \u00b7 receipted as ${id}; the ledger\u2019s reader decides, and L.plan reads it back within seconds \u2014 nothing is repriced by this page</span>`;}
+function revokePlan(id){const rid=sign('Reversal \u2014 plan '+id+' revoked','plan',{object:'appetite/envelope',payload:JSON.stringify({kind:'plan_revoke',v:1,revokes:id})});moment('Revocation of '+id+' filed as '+rid+' \u2014 the ledger decides; L.plan reads back');}
 function gapRow(t,sub,imp,hi,act){return `<div class="row gapr" ${act?`onclick="${act}"`:''} ${act?'tabindex="0"':''}><span class="t">${t}<small>${sub}</small></span><span class="imp ${hi?'hi':''}">${imp}</span>${act?'<span class="c">›</span>':''}</div>`;}
-function gOwner2(){
+function gOwner2(){const _ps=planSigned();if(_ps&&!PLAN_EDITED){DEP=+_ps.deposit_gbp_month;if(APPS[_ps.appetite])APP=String(_ps.appetite);}
  return `${habitChip('gaps')}
  <div class="brief"><b>Five gaps, honestly priced</b> · the biggest lever is yours: the deposit</div>
+ <div class="gh">The plan on file — read back from the ledger (L.plan)</div><div class="grp">${planRow()}</div>
  <div class="gh">Adjust — dials you actually control</div>
  <div class="grp"><div class="dial">
  <div class="dl2">Monthly deposit — the certain engine · lands as signed receipts, allocated by envelope rule E-01</div>
- <div class="amts" id="deprow"><button onclick="depSet(this,800)">£800</button><button class="on" onclick="depSet(this,1200)">£1,200</button><button onclick="depSet(this,1600)">£1,600</button><input id="depin" inputmode="decimal" placeholder="£ any" aria-label="Custom monthly deposit" oninput="depType(this)" value="1200"></div>
+ <div class="amts" id="deprow">${[800,1200,1600].map(v=>`<button class="${DEP===v?'on':''}" onclick="depSet(this,${v})">£${v.toLocaleString()}</button>`).join('')}<input id="depin" inputmode="decimal" placeholder="£ any" aria-label="Custom monthly deposit" oninput="depType(this)" value="${DEP}"></div>
  <div class="dl2" id="depdet" style="color:var(--ink)"></div>
  <div class="dl2" style="margin-top:16px">Appetite — how much of each <i>earned</i> cap the machine may use ${sref('app')} <small style="color:var(--faint)">(earned = the T2 gate’s viable ceiling, ruled 2026-09-19; the use% is chosen a priori)</small></div>
  <div class="ordk">${Object.keys(APPS).map(k=>`<button class="${APP===k?'on':''}" onclick="appSet(this,'${k}')">${APPS[k].n}</button>`).join('')}</div>
  <div id="appdet"></div>
- <div style="margin-top:12px"><button class="btn w" onclick="signDial(this)">Sign this plan</button><div class="btncap">A signed change — receipted, revocable, repriced by the Mirror tonight</div></div>
+ <div style="margin-top:12px"><button class="btn w" onclick="signDial(this)">${planSigned()&&!PLAN_EDITED?'Re-sign this plan':'Sign this plan'}</button><div class="btncap">${planSigned()&&!PLAN_EDITED?'The dials show the SIGNED plan':'An unsigned proposal until you sign it'} · a signature files a bounded record (deposit, appetite, expiry ${PLAN_VALID_DAYS} days) to the ledger; its reader owns the bounds; L.plan reads it back within seconds; revocable from the row above</div></div>
  </div></div>
  <div class="eta" id="etaw"></div>
  <div class="gh">The machine, measured — five meters, each with a lever</div>
