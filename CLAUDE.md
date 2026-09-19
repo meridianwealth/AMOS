@@ -471,3 +471,10 @@ C1, ledger addendum 323):* one pointer, per this file's rules.
 | Question | Where the answer lives |
 |---|---|
 | **How is an operational command run from the run room, and what state is it in right now?** | it is SIGNED on the context packet (the button only stages); `adaptive_apex/runtime/command_executor.py` is the ONE map from a command to what runs and what it witnesses; `scripts/loop_executor.py` under the daemon manager walks it; `data/runs/runs.jsonl` (append-only event rows) is the record and the emitted `runs` key its projection; a run reads VERIFIED only on a witnessed artefact plus a run receipt on the chain — the page renders the state and asserts none of it; the MC gate is `scripts/mc_executor.py` |
+
+*Dated addition, 2026-09-19 (append, not a table edit; charter build order
+C2, ledger addendum 334):* one pointer, per this file's rules.
+
+| Question | Where the answer lives |
+|---|---|
+| **Can a signed command carry a value, and what bounds it?** | `adaptive_apex/runtime/command_executor.py` — a `Runner.arg_rules` entry (a fullmatch rule per named argument, declared in the map and emitted in `runs.map[cmd].args`); `resolve_args` refuses a missing, undeclared or non-matching value BEFORE anything spawns, and a value is one argv element. CMD-007 checks one spec component with the health checker's own monitors (`scripts/run_component_check.py`, receipts marked manual on the harness ledger); CMD-008 (the module self-test) runs pytest over the files that import one module (`scripts/run_module_selftest.py`; un-imported reads untested). The MC gate is `scripts/mc_command_args.py`. A stale executor is a ghost the manager clears only if its script is in the ghost pattern — it is now (B-079) |

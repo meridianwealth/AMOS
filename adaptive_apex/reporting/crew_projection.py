@@ -150,6 +150,7 @@ def fold_probes(receipts: List[CheckReceipt]) -> Optional[dict]:
         by_comp.setdefault(r.component_no, []).append(r)
     comps = crew_components()
     crews: Dict[str, list] = {}
+    components: Dict[str, list] = {}
     for crew, nos in comps.items():
         rows = []
         for lens in CHECKERS:
@@ -199,7 +200,17 @@ def fold_probes(receipts: List[CheckReceipt]) -> Optional[dict]:
                          f"no receipt for any of this crew's {len(nos)} "
                          f"components on {day} — not graded"])
         crews[crew] = rows
-    return {"day": day, "crews": crews,
+        # C2: the crew's report cards — one row per spec component, the
+        # estate's own word (component_score) on the graded day, the
+        # failing lens named; a component with no receipt reads not graded.
+        cards = []
+        for no in nos:
+            sc = component_score(by_comp.get(no, []))
+            cards.append([no, COMPONENTS[no][0], sc["word"],
+                          sc["failing_checker"],
+                          len([r for r in by_comp.get(no, []) if r.outcome != "SKIPPED"])])
+        components[crew] = cards
+    return {"day": day, "crews": crews, "components": components,
             "note": ("folded per lens as the minimum across the crew's "
                      "components of the per-component minimum (the health "
                      "estate's own rule); the newest run day only")}

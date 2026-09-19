@@ -107,3 +107,19 @@ def test_the_emitter_declares_the_keys_and_their_sources():
     assert e.SECTION_SOURCES["probes"] == ["data/health/harness_ledger.jsonl"]
     assert "data/prospecting/fabric_ledger.jsonl" in e.SECTION_SOURCES["posts"]
     assert "data/health/full_assurance_report.json" in e.SECTION_SOURCES["posts"]
+
+
+def test_the_report_cards_carry_each_components_own_word_and_failing_lens():
+    """C2: one card per spec component of the crew — the estate's word on
+    the graded day, the failing lens, the receipt count; no receipt reads
+    not graded, never fine."""
+    rs = [_r(34, "CORRECT", "RED", detail="6/65"), _r(34, "ALIVE", "GREEN"),
+          _r(35, "ALIVE", "GREEN"), _r(36, "ALIVE", "SKIPPED")]
+    p = cp.fold_probes(rs)
+    cards = {c[0]: c for c in p["components"]["PR"]}
+    assert len(cards) == 15 and cards[34][1] == "T0 parity runner"
+    assert cards[34][2] == "failing" and cards[34][3] == "CORRECT" and cards[34][4] == 2
+    assert cards[35][2] == "fine" and cards[35][3] is None
+    assert cards[36][2] == "not graded" and cards[36][4] == 0
+    assert cards[37][2] == "not graded"
+    assert set(p["components"]) == {"LO", "MA", "PR", "HE"}

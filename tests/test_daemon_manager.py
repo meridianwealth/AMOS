@@ -163,3 +163,20 @@ def test_6_the_hand_list_is_never_lost_by_derivation(tmp_path, monkeypatch):
     monkeypatch.setattr(dm, "_SHARED_WATCH", ("shared/x.py",))
     w = dm._watched("dummy")
     assert w[0] == "scripts/dummy_loop.py" and "shared/x.py" in w
+
+
+def test_the_ghost_walker_recognises_every_managed_loop_script():
+    """2026-09-19: a stale loop_executor.py ran beside the managed one for
+    hours because the stray pattern named only the three loops. Every
+    script in LOOPS must be in the pattern, so a ghost of any of them is
+    cleared by the next ensure."""
+    import os
+    import re
+    import scripts.daemon_manager as dm
+    src = open(dm.__file__, encoding="utf-8").read()
+    m = re.search(r"-match \"\s*\n?\s*\"'([^']+)' \}", src)
+    assert m, "the stray pattern is not where the walker keeps it"
+    pattern = m.group(1)
+    for name, (argv, _log) in dm.LOOPS.items():
+        base = os.path.basename(argv[0]).replace(".", "\\\\.")   # as the SOURCE spells it
+        assert base in pattern, f"{name}: {base} missing from the ghost pattern"

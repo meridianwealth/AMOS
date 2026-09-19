@@ -86,6 +86,12 @@ class Runner:
     note: str
     reason: Optional[str] = None
     module: bool = False        # argv is a `-m module` invocation
+    #: C2 (2026-09-19): BOUNDED envelope arguments. {name: fullmatch regex}.
+    #: A runner with rules substitutes `<arg:name>` in argv and artefact
+    #: from the envelope's `args`; a missing, undeclared or non-matching
+    #: value is REFUSED before anything runs. argv stays a list, so a
+    #: value is one argument — never a shell string.
+    arg_rules: Optional[dict] = None
 
 
 #: THE map. One place; a reader sees exactly what each command runs, what
@@ -138,6 +144,27 @@ COMMAND_MAP = {
         "a fresh emit of the pack the page reads (JSON now; the PDF "
         "investor pack is a disclosed gap). Witnessed by L.json's own "
         "seq advancing under the child.", module=True),
+    # C2 (2026-09-19, charter build order; B-029 / B-050): the checks the
+    # crew page and the component lab BUTTONED without running anything.
+    "CMD-007": Runner(
+        "CMD-007", "run.check", "Check a component",
+        ("scripts/run_component_check.py", "--component", "<arg:component>",
+         "--run-on", "<today>"),
+        "data/health/component_checks/c<arg:component>_<today>.json", 300,
+        "the health checker's OWN monitors for one spec component (its "
+        "question-bank lenses), each result a receipt on the harness "
+        "ledger marked as a manual check; the summary file is the "
+        "witness. Nothing else runs; nothing is fixed.",
+        arg_rules={"component": r"(?:[1-9]|[1-4][0-9]|50)"}),
+    "CMD-008": Runner(
+        "CMD-008", "run.selftest", "Self-test a module",
+        ("scripts/run_module_selftest.py", "--module", "<arg:module>",
+         "--run-on", "<today>"),
+        "data/runs/selftests/*_<today>.json", 900,
+        "pytest over the test files that IMPORT the module (the C9 "
+        "test-import index); a module no test imports is reported "
+        "untested, never passed. The summary file is the witness.",
+        arg_rules={"module": r"[a-z][a-z0-9_]*(?:/[a-z][a-z0-9_]*)*\.py"}),
 }
 
 
@@ -219,11 +246,48 @@ def parse_envelope(inp: dict, now: float):
     exp = _parse_iso(vu)
     if exp is None:
         return None, "REFUSED — envelope carries no parseable valid_until"
+    args = env.get("args")
     return {"cmd": cmd, "nonce": nonce, "valid_until": vu, "expires": exp,
             "risk": env.get("risk"), "rev": env.get("rev"),
             "context": env.get("context"), "topic": env.get("topic"),
             "input_id": str(inp.get("id")), "requester": inp.get("requester"),
+            "args": args if isinstance(args, dict) else {},
             "sim": bool(inp.get("sim"))}, None
+
+
+_ARG_TOKEN_RE = re.compile(r"<arg:([a-z_]+)>")
+
+
+def resolve_args(runner: Runner, args: Optional[dict]) -> tuple:
+    """(values, None) or (None, reason). Every declared arg must be present
+    and fullmatch its rule; an undeclared arg is refused (nothing rides
+    along); a runner with no rules accepts only an empty args dict."""
+    args = args or {}
+    rules = runner.arg_rules or {}
+    extra = sorted(set(args) - set(rules))
+    if extra:
+        return None, (f"arg {extra[0]!r} is not declared for {runner.cmd} "
+                      "(nothing rides along an envelope)")
+    out = {}
+    for name, rule in rules.items():
+        if name not in args:
+            return None, f"arg {name!r} missing — {runner.cmd} needs it"
+        v = args[name]
+        if isinstance(v, bool) or not isinstance(v, (str, int)):
+            return None, f"arg {name!r} is not a string or integer"
+        v = str(v)
+        if re.fullmatch(rule, v) is None:
+            return None, (f"arg {name!r} does not match its rule "
+                          f"{rule!r} (value {v[:40]!r})")
+        out[name] = v
+    return out, None
+
+
+def _sub_args(text: str, args: Optional[dict]) -> str:
+    """Substitute `<arg:name>` from VALIDATED values; a token with no value
+    is left as is (and the witness will name it, never invent)."""
+    args = args or {}
+    return _ARG_TOKEN_RE.sub(lambda m: args.get(m.group(1), m.group(0)), text)
 
 
 def ledger_signature(charter_root: str) -> tuple:
@@ -252,21 +316,25 @@ def pending_inputs(charter_root: str, run_rows: list) -> tuple:
 
 
 # --------------------------------------------------------------- witness
-def _resolve(pattern: str, root: str, charter_root: str, today: str) -> str:
+def _resolve(pattern: str, root: str, charter_root: str, today: str,
+             args: Optional[dict] = None) -> str:
     p = pattern.replace("<charter>", charter_root).replace("<today>", today)
+    p = _sub_args(p, args)
     if not os.path.isabs(p):
         p = os.path.join(root, p)
     return p
 
 
 def witness(artefact: Optional[str], *, root: str, charter_root: str,
-            today: str, started_at: float) -> tuple:
+            today: str, started_at: float,
+            args: Optional[dict] = None) -> tuple:
     """(witnessed: bool, detail: str). The artefact must exist and have
     been written at or after the run's start — a stale file is not a
     witness."""
     if not artefact:
         return False, "no artefact declared for this command"
-    target = _resolve(artefact, root, charter_root, today)
+    artefact = _sub_args(artefact, args)
+    target = _resolve(artefact, root, charter_root, today, args)
     cands = glob.glob(target) if any(ch in target for ch in "*?[") \
         else [target]
     newest, newest_m = None, None
@@ -294,8 +362,10 @@ def _redact(text: str) -> str:
     return _TOKEN_RE.sub(lambda m: m.group(1) + "[redacted]", text or "")
 
 
-def _child_argv(runner: Runner, today: str) -> list:
-    args = [a.replace("<today>", today) for a in runner.argv]
+def _child_argv(runner: Runner, today: str,
+                values: Optional[dict] = None) -> list:
+    args = [_sub_args(a.replace("<today>", today), values)
+            for a in runner.argv]
     if runner.module:
         return [sys.executable, "-m"] + args
     return [sys.executable] + args
@@ -419,13 +489,18 @@ def execute(root: str, charter_root: str, env: dict, *, now: float,
                                      f"{env['nonce'][:12]}… (idempotency)")
     if runner.argv is None:
         return _row("failed", detail=f"REFUSED — {runner.reason}")
+    values, why = resolve_args(runner, env.get("args"))
+    if why:
+        return _row("failed", detail=f"REFUSED — {why}")
+    if values:
+        base["args"] = values
     script = runner.argv[0]
     if (not runner.module and script.endswith(".py")
             and not os.path.exists(os.path.join(root, script))):
         return _row("failed", detail=f"REFUSED — runner script absent on "
                                      f"disk: {script}")
     _row("queued", detail=f"accepted: {runner.title} · {runner.note[:120]}")
-    argv = _child_argv(runner, today)
+    argv = _child_argv(runner, today, values)
     started_at = clock()
     _row("executing", detail=f"argv: {' '.join(os.path.basename(a) if i == 0 else a for i, a in enumerate(argv))}",
          started_at=started_at, timeout_s=runner.timeout_s)
@@ -470,7 +545,7 @@ def execute(root: str, charter_root: str, env: dict, *, now: float,
                     receipt=rcp, **common)
     ok, wdetail = witness(runner.artefact, root=root,
                           charter_root=charter_root, today=today,
-                          started_at=started_at)
+                          started_at=started_at, args=values)
     if not ok:
         rcp, note = _receipt(root, t=day, event={
             "run_id": rid, "cmd": env["cmd"], "input_id": env["input_id"],
@@ -589,7 +664,8 @@ def map_rows(runner_map: Optional[dict] = None) -> dict:
                     "runs": (("python -m " if r.module else "python ")
                              + " ".join(r.argv)) if r.argv else None,
                     "artefact": r.artefact, "timeout_s": r.timeout_s,
-                    "refused": r.reason, "note": r.note}
+                    "refused": r.reason, "note": r.note,
+                    "args": dict(r.arg_rules) if r.arg_rules else None}
     return out
 
 

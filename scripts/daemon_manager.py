@@ -271,6 +271,10 @@ def _unmanaged() -> list:
     if os.name != "nt":
         return []
     try:
+        # 2026-09-19 (C2 live proof): the executor joined the pattern — a
+        # stale loop_executor.py (pid 52192, 09:20, old code) polled the
+        # same ledger beside the managed one and kept overwriting the
+        # command map; a ghost this walker cannot see is never cleared.
         # Match only python.exe running a loop SCRIPT — never a shell whose
         # own command line happens to contain the pattern (that self-match
         # made this report its own query process as a ghost, 2026-09-16).
@@ -278,7 +282,7 @@ def _unmanaged() -> list:
             ["powershell", "-NoProfile", "-Command",
              "Get-CimInstance Win32_Process -Filter \"Name='python.exe'\" "
              "| Where-Object { $_.CommandLine -match "
-             "'loop_tester\\.py|loop_background\\.py|loop_fabric\\.py' } "
+             "'loop_tester\\.py|loop_background\\.py|loop_fabric\\.py|loop_executor\\.py|cost_sensitivity_weekly\\.py' } "
              "| ForEach-Object { $_.ProcessId }"],
             capture_output=True, text=True, timeout=15)
         live = {int(x) for x in out.stdout.split() if x.strip().isdigit()}

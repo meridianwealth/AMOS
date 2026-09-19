@@ -36942,3 +36942,146 @@ reading used innerText on a CSS-uppercased byline and could not match (it
 reads innerHTML now); one mc_render run died on ERR_NO_BUFFER_SPACE while
 the suite, two plants and the bridge ran together — a rerun alone was GREEN,
 and the successor note says not to overlap them.
+
+*Dated note, 2026-09-19 (addendum 332, hashes):* committed — this repo
+8173c6c; charter 63c762c.
+
+
+## Addendum 333 — CHARTER UI TRACK, FOURTH SESSION (continued): B-078 — the page assigned an emitted key to itself; the learning ring now ages a row from its own stamp (2026-09-19)
+
+Follows addendum 332. Charter-side only (no OneClick code): page (`lrnAge`,
+`lrnCrew`, `LRNCREW`; the `L.learned=[...]` assignment deleted, the four
+rows moved into the inline fixture object), sweep +4 (337 → 341), CR-038
+PROPOSED (a FIXTURE change: the rows' shape), register B-078 FIXED (page
+side), build order addendum 14.
+
+THE GAP: the page assigned four literal rows to `L.learned` after its
+fixture loaded — the UI writing an L key — with word stamps a lookup table
+aged and receipt ids on no ledger; the live emitter's rows (ISO stamp, loop
+name) could never match either. What the mechanism does that no check
+requires: a learned row's age is computed from the row's own stamp against
+the emit's own stamp (`meta.emitted_at`), so the ring fades by the record,
+not by a word, and never by the wall clock; the emitted loop name resolves
+to the crew name in one map; an unparseable stamp reads old, never recent.
+
+RULINGS SELF-RESOLVED: the rows stay in the fixture with their present
+words (a fixture key is a contract key — CR-038 proposes the live shape);
+the W-R02 `'yesterday'` row is re-filed under the page-typed registers
+(B-042/B-063's class) rather than given an invented date.
+
+GATES: sweep 341/0 · audit GREEN (key count 61 restored) · check_contract
+GREEN · mc_render: see the dated note below. No OneClick suite run (no
+OneClick file changed).
+
+STATUS: B-078 DONE (page side). Next: C2 the component check runner.
+
+*Dated note, 2026-09-19 (addendum 333, verdicts and hash):* mc_render GREEN
+PR1-PR18 after the page change (run alone); charter commit 9651757. The ledger
+line itself is committed with the next OneClick commit (C2).
+
+
+## Addendum 334 — CHARTER UI TRACK, FOURTH SESSION (continued): C2 — A CHECK IS SIGNED, RUN BY THE EXECUTOR WITH THE HEALTH CHECKER'S OWN MONITORS, AND RECEIPTED BY THE RUN; envelopes carry bounded arguments (2026-09-19)
+
+Follows addendum 333. This repo: `adaptive_apex/runtime/command_executor.py`
+(`Runner.arg_rules`, `resolve_args`, `_sub_args`, `<arg:name>` in argv and
+witness path, `args` on run rows and in `map_rows`; CMD-007 `run.check`,
+CMD-008 `run.selftest`), `adaptive_apex/reporting/runs_projection.py`
+(`args` kept), `adaptive_apex/reporting/crew_projection.py`
+(`probes.components`), `scripts/run_component_check.py` (new),
+`scripts/run_module_selftest.py` (new), `scripts/mc_command_args.py` (MC
+gate), `tests/test_command_executor_args.py` (+6),
+`tests/test_component_check_scripts.py` (+5), `tests/test_crew_projection.py`
+(+1), `tests/test_command_executor.py` (the map census edited by identity:
+eight commands, the two new with rules). Charter: page (`crewCards`,
+`compInspect`, `opCtxArgs`, `opSignArgs`, `opRunOfArgs`, CMDS 007/008, the
+lab's Check), sweep +10 (341 → 351), mc_render PR19 + `--plant-check`,
+CR-039 PROPOSED, `research/R-C2-check-runner.md`, register B-029 / B-050 /
+B-030 FIXED, build order addendum 15.
+
+THE GAP (B-029, B-050): "Run a check now" toasted "pass · receipted" and
+ran nothing; the lab's Check SIGNED a receipt for a sandbox run with a
+"fresh seed" that never existed — a false entry in an append-only ledger.
+Measured before building: the health checker's monitors are per component
+and callable in well under a second for one component; the C1 executor
+had no way to carry WHICH component. What the mechanisms do that no check
+requires: an argument is declared with its rule in the map, shown on the
+packet BEFORE the signature, validated by the executor before anything
+spawns, and substituted as one argv element (never a shell string); a
+refused argument is a run row that names the rule it broke; the manual
+receipts land on the same harness ledger as the nightly's, marked, so the
+crew probes fold them at the next emit; a module no test imports reads
+untested, never passed; no seed is invented.
+
+RULINGS SELF-RESOLVED (a priori, stated): the rule for `component`
+(1..50, the spec's numbering); the rule for `module` (a lower-case path
+under adaptive_apex/, `.py`; the runner strips the package prefix);
+timeouts 300 s / 900 s (a component's monitors vs a pytest subset);
+undeclared args refused rather than ignored. SURFACED (CR-039): Try /
+Experiment remain stubs; whether a card should show its receipts inline.
+
+MC: scripts/mc_command_args.py — 400 worlds GREEN (I1 rule-or-refused,
+I2 nothing-on-refusal, I3 one-element, I4 undeclared-refused);
+`--plant-no-validate` RED in 355 of 400. scripts/mc_executor.py unchanged
+and re-run (see the dated note).
+
+LIVE: run_component_check --component 34 → T0 parity runner failing (4
+monitors, CORRECT), receipts filed, summary written;
+run_module_selftest --module health/watcher.py → passed (4 files, 36
+tests). The signed path through the executor daemon: dated note below.
+
+DEFECTS FOUND, KEPT AS DATED NOTES
+  1 the live executor daemon (pid 52192, elevated) kept refreshing the
+    SIX-command map after the edit — the elevated ensure had not restarted
+    it onto the new closure by the time of writing; the page's packet
+    therefore reads "rule not emitted — the executor decides" until it
+    does. Recorded here; the restart is the ensure's, not this session's.
+  2 CMD-008's witness path first used the raw module arg
+    (`health/watcher.py_<today>.json` — a directory the runner never
+    writes); it is a glob over the selftests directory now.
+  3 my first module rule test refused `adaptive_apex/health/watcher.py`,
+    which the runner accepts by stripping the prefix — the test was wrong,
+    the runner right.
+
+SUITE / GATES: dated note below.
+
+STATUS: C2 DONE. Remaining Tier C: C3 learners, C9 (behind C3), C10, C11;
+B-031; Q1/Q2; B-016's class; B-076; CRs 031–039 for Hussain.
+
+*Dated note, 2026-09-19 (addendum 334, the verdicts and the live proof):*
+full suite after C2 — **4,720 passed / 7 skipped / 1 failed** on 4,728
+collected (the metamorphic live-store flake; it passed alone on the rerun);
+a second full run after the daemon-manager fix below: see the next dated
+note. Charter: sweep **351/0** · audit GREEN · mc_adapter GREEN · mc_render
+**GREEN PR1–PR19** (run alone), `--plant-check` RED (PR19) · check_contract
+GREEN. MC: mc_command_args 400 GREEN / plant RED 355; mc_executor GREEN
+(200 worlds, unchanged).
+
+LIVE PROOF (the real page, bridge 8787, the managed executor pid 23304):
+CMD-007 for component 34 signed from its card — staging filed nothing; the
+signature filed one envelope with `args.component = "34"`; queued →
+executing → VERIFIED in 8 s; receipt rcp:60bb1bab96e1; artefact
+`data/health/component_checks/c34_2026-09-19.json` witnessed; the card
+reads its own VERIFIED run.
+
+TWO FINDINGS FROM THE PROOF, ONE FIXED HERE
+  1 B-079 (NEW, FIXED): a GHOST executor (pid 52192, 09:20, old code)
+    polled the same ledger beside the managed one and kept publishing the
+    six-command map; `daemon_manager._unmanaged()` named only the three
+    loops, so no ensure could clear it. The pattern now names every
+    script in LOOPS (loop_executor.py, cost_sensitivity_weekly.py added),
+    pinned from LOOPS itself (`tests/test_daemon_manager.py`, +1). The
+    elevated ensure cleared the ghost within one cycle.
+  2 B-076 (evidence): the bridge that answered was again the stale
+    elevated one — the run carried the page's provisional id. Hussain's.
+  3 the context packets rendered the map's `<arg:component>` / `<today>`
+    as HTML tags (charter fix: escaped; sweep asserts the token shows).
+
+*Dated note, 2026-09-19 (addendum 334, the final verdicts):* second full
+suite after the daemon-manager fix — **4,714 passed / 7 skipped / 8 failed**
+on 4,729 collected, every failure in : my appended pointer read "CMD-008 runs the tests", which the
+bare-count check reads as a test count (the same trap the charter audit
+sprang on "CMD-007 checks" an hour earlier). Re-spelled in place before
+the commit (the line was minutes old and uncommitted); that file 26/26
+alone. No other failure; the metamorphic pair passed this run. Charter:
+sweep **351/0** · audit GREEN · mc_render **GREEN PR1–PR19** on the final
+page (run alone) ·  RED (PR19) · check_contract GREEN.

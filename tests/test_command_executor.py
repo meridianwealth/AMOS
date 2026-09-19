@@ -364,7 +364,9 @@ def test_projection_reports_a_torn_store_tail(tmp_path):
 
 # ------------------------------------------------------------ the map
 def test_command_map_is_the_six_commands_each_with_its_basis():
-    assert set(cx.COMMAND_MAP) == {f"CMD-00{i}" for i in range(1, 7)}
+    # edited by identity 2026-09-19 (C2): the map gained CMD-007 (component
+    # check) and CMD-008 (module self-test), each with bounded arg rules.
+    assert set(cx.COMMAND_MAP) == {f"CMD-00{i}" for i in range(1, 9)}
     for cmd, r in cx.COMMAND_MAP.items():
         assert r.cmd == cmd and r.topic.startswith("run.") and r.note
         if r.argv is None:
@@ -377,6 +379,8 @@ def test_command_map_is_the_six_commands_each_with_its_basis():
         assert "<today>" in " ".join(r.argv) or r.module
     assert cx.COMMAND_MAP["CMD-006"].module
     assert "reconciliation runner" in cx.COMMAND_MAP["CMD-005"].reason
+    for cmd in ("CMD-007", "CMD-008"):
+        assert cx.COMMAND_MAP[cmd].arg_rules and "<arg:" in " ".join(cx.COMMAND_MAP[cmd].argv)
 
 
 def test_lifecycle_is_the_designs_eight_words():

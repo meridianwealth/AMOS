@@ -152,7 +152,7 @@ def project(root: str, *, now: float, n: int = 8) -> dict:
     recent = sorted(folded.values(), key=lambda r: -int(r.get("seq", 0)))[:n]
     keep = ("id", "cmd", "topic", "title", "input_id", "nonce", "state",
             "t", "detail", "dur_s", "rc", "artefact", "receipt", "sim",
-            "started_at", "events")
+            "started_at", "events", "args")   # args: C2, validated values only
     out = []
     for r in recent:
         o = {k: r.get(k) for k in keep}
