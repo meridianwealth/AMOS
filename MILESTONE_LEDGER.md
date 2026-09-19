@@ -37337,3 +37337,6 @@ DEFECTS FOUND, KEPT AS DATED NOTES
 
 TWO LISTENERS ON 8787 (pids 11260, 13204) counted before the proof; the proof
 posted nothing (B-076 unchanged, Hussain's).
+
+*Dated note, 2026-09-19 (addendum 338, hashes):* committed — this repo
+c17ecfc; charter 73a478d. Next: C9 (learning-from-failures surface), research first.
