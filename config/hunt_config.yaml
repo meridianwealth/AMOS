@@ -14,17 +14,38 @@
 version: hunt-v1-all-timeframes
 
 # Intervals hunted per class. Crypto has free full-history intraday
-# (Binance public klines, research data only); every other class is
-# daily until the EODHD intraday plan is active — the data layer
-# raises IntradayUnavailable and the daemon records the cell as
-# vendor-blocked, so enabling them later is a config edit, not code.
+# (Binance public klines, research data only); every other class comes
+# from EODHD's intraday endpoint (the ALL-IN-ONE plan, purchased
+# 2026-09-17, enabled here 2026-09-19 — until then this block read
+# "daily until the plan is active"). Where the vendor refuses a symbol
+# the data layer raises IntradayUnavailable and the daemon records the
+# cell as vendor-blocked.
+# 2026-09-19 (Hussain: "flip it so it can read these assets for intraday
+# as well as we have api set up"): every class hunts the five intervals.
+# Test fetches through market_data.get_bars the same day, 1h and 15m,
+# history from 2020-10: WIT.US, ABBN.SW, SPUS.US, GLD.US, USDMXN.FOREX
+# all served; LSE symbols (ISDW.L, ISUS.L, SGLN.L) refused with 404 at
+# the vendor and spot metals (XAUUSD/XAGUSD.FOREX) served no hourly bars
+# — those cells are marked vendor-blocked by the loop, one call each,
+# never a silent daily fallback. FINDING, same day: the keys below were
+# "equity", "etf", "commodity" until now, and the loop keys this block
+# by the UNIVERSE FILE'S OWN CLASS NAMES (loop_background.py: classes =
+# list(universe)), so those three lines never matched anything and the
+# ["1d"] fallback is what applied. The keys are now the universe's.
+# Call budget measured: 1h is ONE vendor call per instrument (7,200-day
+# span), 15m is FOUR (600-day spans of native 5m), 4h/8h resample from
+# the cached 1h — ~4,000 calls for a first pass over ~800 non-crypto
+# instruments; ~1 GB of cache at 15m.
 intervals:
   crypto: ["1d", "8h", "4h", "1h", "15m"]
-  equity: ["1d"]
-  etf: ["1d"]
-  forex: ["1d"]
-  commodity: ["1d"]
-  research_only: ["1d"]
+  equities_singles: ["1d", "8h", "4h", "1h", "15m"]
+  equities_screened: ["1d", "8h", "4h", "1h", "15m"]
+  equities_research_proxies: ["1d", "8h", "4h", "1h", "15m"]
+  commodities: ["1d", "8h", "4h", "1h", "15m"]
+  forex: ["1d", "8h", "4h", "1h", "15m"]
+  research_only: ["1d", "8h", "4h", "1h", "15m"]
+  fixed_income: ["1d", "8h", "4h", "1h", "15m"]
+  real_estate: ["1d", "8h", "4h", "1h", "15m"]
 
 # ---- future UI knobs (non-technical inputs), consumed today ----
 

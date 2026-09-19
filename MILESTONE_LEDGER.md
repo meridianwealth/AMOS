@@ -36288,3 +36288,39 @@ LOOSE ENDS, WITH OWNERS
 STATUS: C1 DONE and proven live; A12 DONE; B-074/B-075 fixed; B-076 open
 (Hussain). Both repos committed (hashes in the commit messages). Next:
 C8b and B-036.
+
+*Dated note, 2026-09-19, same session (append; addendum 323):* committed as charter `9ae040f` and OneClick `890bd07`. C8b is deferred THIS session on ownership, not evidence: it edits the creation loop's judged rows in `scripts/loop_background.py`, which the concurrent backend session holds modified and uncommitted; the next charter session takes it once that tree is committed. B-036 is next.
+
+*Dated act, 2026-09-19 (append; after the line-15 handover): INTRADAY
+ENABLED FOR EVERY NON-CRYPTO CLASS.* Hussain: "flip it so it can read
+these assets for intraday as well as we have api set up. just do a
+test fetch for each asset class first." Test fetches through the loop's
+own path (market_data.get_bars, refresh, 1h and 15m, history from
+2020-10-01): WIT.US 11,492 / 38,950 bars; ABBN.SW 14,501 / 49,931;
+SPUS.US 11,067 / 25,362; GLD.US 11,498 / 38,943; USDMXN.FOREX 37,144 /
+140,697 — all to 2026-09-18. REFUSED: ISDW.L, ISUS.L, SGLN.L (HTTP 404
+at the vendor — LSE intraday is not in the entitlement, the 2026-09-17
+"LSE 5m 200" note notwithstanding; measured, not assumed) and the spot
+metals XAUUSD / XAGUSD.FOREX (no hourly bars served; XAUUSD 15m served
+one stale week from 2023, which the staleness sentinel parks). The
+loop marks such cells vendor-blocked, one call each.
+FINDING, same act: hunt_config.yaml's intervals block was keyed
+"equity" / "etf" / "commodity" since 2026-09-09, while loop_background
+keys it by the universe file's own class names (equities_singles,
+equities_screened, equities_research_proxies, commodities, forex,
+research_only, fixed_income, real_estate) — three dead keys, the ["1d"]
+fallback applied throughout. The block is rewritten under the real
+keys, every class on the five intervals; the loop re-reads the file
+each sweep pass, so no restart is needed. Queue as the loop builds it:
+6,880 cells (crypto 2,760; equities_singles 3,500; forex 395;
+commodities 105; the rest 120). Vendor calls per instrument: 1h one
+(7,200-day span), 15m four (600-day spans of native 5m), 4h/8h from the
+cached 1h — ~4,000 calls for a first non-crypto pass, ~1 GB of 15m
+cache. Pins green: 106 across test_hunt_reask_floor, test_shadow_
+proposals, test_cell_prediction, test_hunt_allocation_planted_arm,
+test_eodhd_adapter, test_market_data_eodhd_intraday. Not changed: the
+cost registry has no intraday dimension (intraday_spread_profile.py
+states it); an equity cell at 1h prices with the same schedule as at
+1d — the toll gate reads capture per trip, so frequency is priced by
+the trips, not the bar. Watch the nightly funnel line: the first
+non-crypto intraday cells land on the next creation sweep pass.
