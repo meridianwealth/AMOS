@@ -226,6 +226,21 @@ def parse_envelope(inp: dict, now: float):
             "sim": bool(inp.get("sim"))}, None
 
 
+def ledger_signature(charter_root: str) -> tuple:
+    """(rows, size) of the inputs ledger — what the loop compares between
+    polls to notice ANY signed input (a plan, a ruling, a preference), not
+    only a command. B-036 (2026-09-19): the design's `receipt.filed` bus
+    event, honestly approximated by the 5 s poll — a signed plan reaches
+    L within seconds instead of at the next hourly tester pass."""
+    path = inputs_ledger_path(charter_root)
+    try:
+        size = os.path.getsize(path)
+    except OSError:
+        return (0, 0)
+    rows, _ = read_rows(path)
+    return (len(rows), size)
+
+
 def pending_inputs(charter_root: str, run_rows: list) -> tuple:
     """Command inputs on the ledger with no run row yet, oldest first,
     plus the ledger's torn flag."""

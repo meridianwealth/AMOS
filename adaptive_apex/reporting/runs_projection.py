@@ -120,16 +120,25 @@ def project(root: str, *, now: float, n: int = 8) -> dict:
         stale_after = HEARTBEAT_STALE_MULT * int(hb.get("interval_s")
                                                 or POLL_INTERVAL_S)
         alive = age <= stale_after
-        executor = {"alive": alive, "pid": hb.get("pid"),
-                    "last_seen": hb.get("t"),
+        # FOUND 2026-09-19 (tests/test_l_metamorphic byte-identical): the
+        # heartbeat store is rewritten every poll, and printing its stamp
+        # made two builds seconds apart differ one time in three. The emit
+        # carries the WINDOW, never the stamp: a function of the alive
+        # window and the run store alone.
+        # no pid on the emit: the daemon manager restarts the executor on
+        # every source change (the scheduled `ensure`), and a pid is a
+        # debugging fact the heartbeat file keeps, not a decision anyone
+        # makes from the page — it churned the metamorphic build.
+        executor = {"alive": alive,
+                    "state": hb.get("state"), "run_id": hb.get("run_id"),
                     "note": (f"{hb.get('state')}"
                              + (f" · {hb.get('run_id')}" if hb.get("run_id") else "")
-                             + (f" · heartbeat {int(age)}s ago"
+                             + (f" · alive (heartbeat within {stale_after}s)"
                                 if alive else
-                                f" · NOT REPORTING — heartbeat {int(age)}s "
-                                f"old (stale after {stale_after}s)"))}
+                                f" · NOT REPORTING — heartbeat older than "
+                                f"{stale_after}s"))}
     else:
-        executor = {"alive": False, "pid": None, "last_seen": None,
+        executor = {"alive": False, "state": None, "run_id": None,
                     "note": "not reporting — no executor heartbeat on disk "
                             "(scripts/loop_executor.py has not run)"}
     m = read_map(root)

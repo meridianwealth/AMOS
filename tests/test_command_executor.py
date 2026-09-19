@@ -344,7 +344,10 @@ def test_projection_folds_newest_first_and_reads_the_heartbeat(tmp_path):
     assert r["id"] == "run-inp-0002" and r["state"] == "verified"
     assert r["receipt"].startswith("rcp:") and r["sim"] is False
     assert set(r) >= {"cmd", "topic", "title", "input_id", "detail", "dur_s", "rc"}
-    assert p["executor"]["alive"] is True and "heartbeat 4s ago" in p["executor"]["note"]
+    assert p["executor"]["alive"] is True and "alive (heartbeat within 15s)" in p["executor"]["note"]
+    assert "last_seen" not in p["executor"]          # the window, never the stamp (metamorphic)
+    # two projections at different `now` inside the window are IDENTICAL
+    assert cx.project(str(tmp_path), now=T0 + 101) == cx.project(str(tmp_path), now=T0 + 114)
     stale = cx.project(str(tmp_path), now=T0 + 100 + 16)
     assert stale["executor"]["alive"] is False
     assert "NOT REPORTING" in stale["executor"]["note"]
@@ -491,3 +494,16 @@ def test_the_emitter_does_not_import_the_executor():
             names.update(a.name for a in n.names)
     assert not any("command_executor" in x for x in names), names
     assert "command_executor" not in src
+
+
+def test_ledger_signature_moves_on_any_signed_input(tmp_path):
+    """B-036: the executor watches the WHOLE ledger, not only commands."""
+    charter = _charter(tmp_path)
+    assert cx.ledger_signature(str(tmp_path / "nowhere")) == (0, 0)
+    _ledger_write(charter, [])
+    a = cx.ledger_signature(charter)
+    _ledger_write(charter, [{"id": "inp-0001", "object": "preference", "payload": "theme=dark"}])
+    b = cx.ledger_signature(charter)
+    assert a != b and b[0] == 1
+    src = open(os.path.join(cx.REPO, "scripts", "loop_executor.py"), encoding="utf-8").read()
+    assert "ledger_signature" in src and "_emit()" in src

@@ -71,7 +71,10 @@ SLICE = ("heartbeats", "alive", "checkers", "joints", "harmony", "wip",
          "inputs", "vault",
          # C1 (2026-09-19, charter build order): the executor's run store —
          # server-owned command states the run room renders (CR-031 proposed).
-         "runs")
+         "runs",
+         # B-036 (2026-09-19, charter build order): the signed plan — a
+         # bounded standing authorisation read from the ledger (CR-033).
+         "plan")
 
 #: The governance vault (ARCH-06 and the DR/FIX records). READ ONLY here:
 #: the vault is reference, this repo is code and evidence — nothing is ever
@@ -300,6 +303,8 @@ SECTION_SOURCES = {
     # heartbeat — server-owned command states (MX-04, CR-031 proposed).
     "runs": ["data/runs/runs.jsonl", "data/runs/executor_heartbeat.json",
              "data/runs/command_map.json"],
+    # B-036: the signed plan is a record on the bridge's inputs ledger.
+    "plan": ["<charter>/state/inputs.jsonl"],
 }
 
 
@@ -2252,6 +2257,18 @@ def _runs(root: str, now: float) -> dict:
     return runs_projection.project(root, now=now)
 
 
+def _plan(obj: dict, now: float) -> dict:
+    """B-036 (charter build order, 2026-09-19; CR-033 proposed): the signed
+    plan — the newest valid, unrevoked, unexpired `appetite/envelope` record
+    on the bridge's ledger, its bounds owned by the reader, caps computed
+    here from the emitted envelopes (CR-019's rule), the certain road from
+    money. Never invents: no plan is a stated absence."""
+    from adaptive_apex.reporting import plan_projection
+    return plan_projection.project(CHARTER_ROOT, now=now,
+                                   envelopes=obj.get("envelopes"),
+                                   money=obj.get("money"))
+
+
 def _vault_title(rel: str) -> str:
     base = os.path.splitext(os.path.basename(rel))[0]
     base = re.sub(r"^S\d+-", "", base)
@@ -2482,6 +2499,7 @@ def build_l(root: str = REPO, now: Optional[float] = None) -> Optional[dict]:
         "vault": _vault(),               # ruling B1, CR-029 proposed
         "runs": _runs(root, now),        # C1 executor, CR-031 proposed
     }
+    obj["plan"] = _plan(obj, now)        # B-036, CR-033 proposed (reads envelopes + money above)
     obj["asOf"] = _as_of(root, now)
     obj["tick"] = _tick(now, sum(1 for k, v in obj.items()
                                  if v is not None and k != "meta") + 2)

@@ -60,10 +60,18 @@ def main() -> int:
     if closed:
         print(f"closed {len(closed)} run(s) left executing by a previous "
               f"executor", flush=True)
+    seen = cx.ledger_signature(charter)
     while True:
         now = time.time()                      # the one edge read per poll
         s = cx.poll_once(ROOT, charter, now=now, clock=time.time, pid=pid,
                          emit=_emit, interval_s=args.interval_seconds)
+        # B-036: any change to the inputs ledger (a plan, a ruling, a
+        # preference) is emitted at once — the executor is the ledger's
+        # watcher; commands were already emitted per state above.
+        sig = cx.ledger_signature(charter)
+        if sig != seen and not s["executed"]:
+            _emit()
+        seen = sig
         if s["executed"] or s["error"] or s["torn_ledger"]:
             print(cx._iso(now), {k: (v if k != "executed" else
                                      [(r["id"], r["state"]) for r in v])

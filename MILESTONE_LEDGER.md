@@ -36324,3 +36324,117 @@ states it); an equity cell at 1h prices with the same schedule as at
 1d — the toll gate reads capture per trip, so frequency is priced by
 the trips, not the bar. Watch the nightly funnel line: the first
 non-crypto intraday cells land on the next creation sweep pass.
+
+
+## Addendum 324 — CHARTER UI TRACK, FOURTH SESSION (continued): B-036 THE SIGNED PLAN IS A BOUNDED STANDING AUTHORISATION THE ESTATE READS BACK — structured record, reader-owned bounds, expiry required, revocable, MC-gated, proven live in seconds; the executor became the ledger's watcher; and the suite caught the executor's heartbeat churning the metamorphic build (2026-09-19)
+
+Follows addendum 323 (same session, same method). Charter research
+`research/R-B036-plan.md`; this repo: `adaptive_apex/reporting/
+plan_projection.py`, `l_emitter.py` (`plan`), `runtime/command_executor.py`
+(`ledger_signature`), `scripts/loop_executor.py` (emit on any ledger
+change), `scripts/mc_plan_ledger.py`, `tests/test_plan_projection.py`,
+`runs_projection.py` (the heartbeat window).
+
+THE GAP, NAMED (R3). "Sign this plan" filed a free-text sentence; the
+deposit and appetite were page locals; a reload restored the defaults; the
+caption promised a nightly repricing no key performed; since B-074 the
+sentence never reached the ledger. Inventory: no module reads an appetite
+or a standing authorisation anywhere in the estate. What the mechanism
+does that no check requires: a plan is BOUNDED (law 9) — expiry REQUIRED,
+fails closed after it; revocable by a reversal record citing its id (law
+6); out-of-bounds or unbounded records are REFUSED in words and the
+previous valid plan stays in force; the per-class "may use" arithmetic and
+the certain road are computed ONCE, server-side (CR-019's rule); the
+effective plan is a fact in L the whole estate can read.
+
+RULINGS SELF-RESOLVED (grounds in R-B036): the record shape and bounds
+(deposit 0–10,000 — the page's own cap; use_frac (0,1]; stop_dd (0,0.5];
+slots 1–8 — a priori from the page's appetite table, stated); the reader
+(not the page) owns them; the effective plan = newest valid, unrevoked,
+unexpired; `money` and `envelopes[]` are closed by the schema, so `plan`
+is its own key — CR-033 PROPOSED; the executor as the ledger's watcher
+(the design's receipt.filed bus event, approximated by the 5 s poll).
+SURFACED with CR-033: the 90-day validity the page stamps (a quarter, the
+drill cadence — a priori); whether stop_dd / slots should bind anything
+before an allocator exists (default: carried, read by nothing, said so).
+
+BUILT. plan_projection: validate (every refusal a sentence), fold
+(deterministic), caps_from, project (state signed / expired / revoked /
+none, refused list, caps, road_months_certain, consumers stated: no
+allocator — A4). Emitter: `plan` after envelopes and money (it reads both).
+Executor: `ledger_signature` (rows, size); the loop emits whenever it
+moved. Charter: signDial files the structured record under
+appetite/envelope (explicit object, JSON payload); the money page carries
+a Plan-on-file row from L.plan; the dials follow the signed plan until
+edited (PLAN_EDITED), an edit is labelled unsigned; the certain road reads
+road_months_certain when the dial matches the signed deposit; Revoke files
+the reversal; the button reads "Re-sign this plan" when the dials show the
+signed one; the caption says what happens and nothing more. Sweep +5
+(316/0); mc_render PR13 + --plant-plan RED (5); FORBIDDEN "repriced by the
+Mirror tonight" (measured before removal), FORBIDDEN_SRC "the Mirror
+reprices tonight", "Adjusted plan:". CHARTER.md indexes CR-033.
+
+THE MC V-GATE (scripts/mc_plan_ledger.py, seed 20260919, 300 adversarial
+ledgers, 2,074 records — ok 1,378 · revoke 181 · expired 126 · other 114 ·
+out-of-bounds 106 · unbounded 94 · malformed 75 — against an INDEPENDENT
+naive oracle; invariants pre-registered): first run RED on a HARNESS
+defect (the out-of-bounds generator drew deposit 0 or 1.5, both inside
+the deposit's bounds; the reader and the oracle agreed, the label did
+not) — fixed at the generator, recorded in it; second run **GREEN, 0
+violations**; `--plant-unbounded` **RED, 35, invariant 3**.
+
+LIVE SAMPLE PASS (verify/research/live_proof_b036.js; requester set to
+"sample-pass 2026-09-19 (Claude session, B-036)" — never the owner's
+name): Plan on file NONE → signed £1,200/month standard, valid to
+2026-12-18 → bridge ack → L.plan SIGNED at +7 s (seq 5316, the executor's
+ledger-watch emit; road 84 months = ceil(100,000/1,200)) → revoked →
+L.plan REVOKED at +4 s (seq 5318). No plan signed by this session stays in
+force; both records are on the ledger, attributed to the sample pass.
+
+DEFECTS FOUND BY THE HARNESSES, KEPT AS DATED NOTES
+  1 (MC) the harness's own "out-of-bounds" label was wrong for two values
+    inside the bounds — the reader was right; fixed at the generator.
+  2 (sweep) an escaped apostrophe inside the harness's template literal
+    (SyntaxError); the road renders into #etaw, not #main — read there.
+  3 (live) both records of the pass carry id `inp-010`: rcpN re-seeds
+    from the CHAIN's count every tick, so two signatures in a session
+    minted the same provisional id, and the stale elevated bridge (B-076)
+    wrote both. The reader resolved the revoke (it cites the id). Fixed on
+    the page: provisional ids are `inp-p<time36>-<n>`, collision-free and
+    visibly provisional, until CR-032's bridge assigns the ledger's.
+  4 (suite) test_l_metamorphic byte-identical RED one run in three:
+    `runs.executor` carried the heartbeat's stamp and pid; the heartbeat
+    is rewritten every 5 s and the elevated "AMOS Loop Manager" task
+    restarts the executor on every source edit (invisibly to a normal
+    session's process list — pids 52192 / 54520 / 51464 in one hour).
+    Fixed at the projection: the alive WINDOW only ("alive (heartbeat
+    within 15s)" / NOT REPORTING), state, run id — no stamp, no pid.
+    Pinned; six of six metamorphic runs GREEN after. CR-031's shape
+    updated.
+  5 (process) the same elevated task means every edit to a daemon's
+    closure restarts it within five minutes: expect pid churn, and never
+    read a heartbeat's pid as "the" executor.
+
+SUITE: 4,659 passed / 7 skipped (4,666) after 323 → **4,669 passed / 7
+skipped / 0 failed (4,676 collected)** now; +10 = 9 plan pins + 1
+ledger-watch pin; 0 regressions, nothing deselected. Charter: sweep 311/0
+→ **316/0**, audit GREEN, mc_adapter GREEN (plant RED), mc_render GREEN
+PR1–PR13 (--plant-plan RED 5; --plant-runs RED 4 earlier), check_contract
+GREEN with REPLAY GREEN. Live emit seq 5460: plan revoked inp-010, runs
+executor alive (window), map for six commands.
+
+LOOSE ENDS, WITH OWNERS
+  1 CR-033 signature; the 90-day validity; the bounds; stop_dd / slots
+    binding nothing until an allocator exists — Hussain.
+  2 B-076 unchanged: stop the elevated stale bridge on 8787; until then
+    the live ledger carries page-provisional ids (now collision-free).
+  3 The two `inp-010` rows stay on the ledger (append-only); a reader
+    keyed on ids must tolerate the duplicate — the plan reader does.
+  4 The "if the exams hold ~24 mo P50" line beside the certain road is an
+    a-priori page figure labelled unproven; not touched here — a register
+    candidate for the next session (it is a forecast literal).
+  5 C8b deferred on ownership (loop_background.py is the backend
+    session's, uncommitted). Next in order: B5 / B6, A3b, D1's strings.
+
+STATUS: B-036 DONE and proven live; A12 built (bridge) but not yet live
+(B-076). Both repos committed (hashes in the dated note below). Next: B5/B6.
