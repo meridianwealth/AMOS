@@ -2477,7 +2477,16 @@ function gOwner2(){const _ps=planSigned();if(_ps&&!PLAN_EDITED){DEP=+_ps.deposit
       e.st==='not-viable'?'not viable':(typeof e.headroom==='number'&&e.headroom>0)?'£'+e.headroom.toLocaleString()+' headroom':String(e.st||'—'),
       e.st==='open'?'up':'wa'));
     if(!out.length)out.push(row('Class envelopes','no envelope rows emitted this tick','not emitted','wa'));
-    out.push(row('Per-strategy stop-out distance','not emitted — the R-CL-16 stop-out is computable per paper leg (research/drawdown_limit.calculate) and is build order A3b; no row on this board is a pot-level distance yet','not emitted','wa'));
+    /* A3b (2026-09-19, CR-034): the per-strategy stop-out distance IS emitted now - one row per paper leg,
+       R-CL-16's limit (worse-of with the bootstrap half, R-CL-19) against the leg's own drawdown; a leg below
+       either floor is UNMEASURED with its counts; the drawdown now is shown regardless; every row is paper. */
+    const so=(typeof lgone==='function'&&lgone('stopouts'))?null:((typeof L!=='undefined'&&Array.isArray(L.stopouts))?L.stopouts:null);
+    if(!so)out.push(row('Per-strategy stop-out distance','L.stopouts not emitted this tick \u2014 no leg can be read','not emitted','wa'));
+    else if(!so.length)out.push(row('Per-strategy stop-out distance','no paper leg on the book','none','wa'));
+    else so.forEach(s=>{const st=String(s.status||'');const dd=(typeof s.dd_now_pct==='number')?s.dd_now_pct.toFixed(2)+'% down now':'drawdown not measured';
+      const v=st==='measured'?((typeof s.room_pct==='number')?(s.room_pct<0?'BREACHED by '+Math.abs(s.room_pct).toFixed(2)+'%':s.room_pct.toFixed(2)+'% of room'):'room not computed'):st==='refused'?'refused':'not measurable yet';
+      const cls=st==='measured'?(s.room_pct<0?'dn':'up'):'wa';
+      out.push(row(String(s.sid)+' \u00b7 '+String(s.cls||'class')+' \u00b7 paper',String(s.basis||'')+' \u00b7 '+dd+(st==='measured'?' \u00b7 limit '+s.limit_pct.toFixed(2)+'% ('+String(s.source||'')+')':''),v,cls));});
     return out.join('');})()}
  <div style="padding:10px 16px;font-size:11.5px;color:var(--faint)">All flat — the kill switch — waits under the mode chip on every page. One tap, no confirmation, signed.</div>
  </div>`;}

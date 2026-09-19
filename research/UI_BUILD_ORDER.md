@@ -472,3 +472,16 @@ pass used CMD-006, the pack export, which is what the page reads anyway).
 **Surfaced with CR-033:** the 90-day validity; the bounds; whether `stop_dd`
 / `slots` bind anything before an allocator exists (default: carried, read
 by nothing, said so).
+
+
+# ADDENDUM 6 — 2026-09-19, fourth session (continued): A3b DONE
+
+| Item | Now |
+|---|---|
+| A3b per-strategy R-CL-16 stop-out distance | **DONE** — `research/R-A3b-stopout.md`; `testing/stopout_distance.py` (the ruled calculator, two floors, seed), `L.stopouts` (**CR-034 PROPOSED**), the kill board lists every paper leg; every live leg unmeasured today, proven on a planted leg |
+| B5 | deferred with C8b on ownership (health package / creation loop are the backend session's) |
+| B6 | next |
+| D1 | after B6 |
+
+**Surfaced with CR-034:** the seed; whether the T2 station should persist the
+per-leg figure it could compute (default: the projection, memoised).

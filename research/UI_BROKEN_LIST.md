@@ -2956,3 +2956,47 @@ passed six of six runs after. PR12's served note updated; CR-031's shape
 updated. A note for successors: an elevated scheduled `ensure` restarts
 any daemon whose source you edit, within five minutes, invisibly to a
 normal session's process list.
+
+# DISPOSITIONS — 2026-09-19, fourth session (continued): A3b the per-strategy stop-out distance
+
+Research: `research/R-A3b-stopout.md`. Baseline before the block: sweep
+316/0 · audit GREEN · mc_adapter GREEN · mc_render GREEN PR1–PR13 ·
+check_contract GREEN · OneClick 4,669 / 7.
+
+## A3b — the per-strategy R-CL-16 stop-out distance — BUILT (CR-034 PROPOSED)
+
+**The gap:** the kill board stated the one distance nobody emits.
+Measured: no store carries it — the envelope engine computes R-CL-16 for the
+BOOK at the T2 gate and discards the object; the T2 status object carries
+sizing evidence, no limit; `t1_state.jsonl` carries equities only.
+
+**Built (OneClick):** `adaptive_apex/testing/stopout_distance.py` — the
+RULED calculator only (`drawdown_limit.calculate` with `path_risk`'s
+bootstrap p95, worse-of per R-CL-19), a fixed seed (a priori, stated) so
+the projection is a function of the store; TWO floors stated as UNMEASURED
+with counts (the ruled 30-informative floor reused from the envelope
+engine; the resampler's own 100-period floor reused from `path_risk` — the
+second was found by the first pin run, which reported a REFUSAL where a
+stated floor belonged, and moved up front); the drawdown now reported
+regardless; the calculator's refusal a status; a bounded memo keyed on the
+history (0.7 s per measured leg on first sight). `L.stopouts` in SLICE /
+SOURCES / build_l, one row per paper leg with its class from the registry.
+11 pins incl. a seeded property loop (40 legs) — the MC stand-in, since the
+calculator and the resampler carry their own gates.
+
+**Measured on the live book:** twelve legs, EVERY one unmeasured — 0–8
+informative steps of 14–429; a flat paper path is no evidence
+(`evidence_sizing`'s own rule). Current drawdowns 0.00–0.58 %. The
+mechanism is proven on a planted leg of 150 informative steps.
+
+**Built (charter):** the kill board lists every leg from `L.stopouts` —
+room, limit and source when measured, counts when not, BREACHED when the
+room is negative, every row labelled paper; the absence row went (its
+sentence is FORBIDDEN_SRC). Sweep +2 (318/0); mc_render PR14 +
+`--plant-stopout`; CHARTER.md indexes CR-034.
+
+**Prediction misses, each a finding:** the planted leg of 60 steps was
+REFUSED by the resampler (its 100-period floor) — the module now states
+that floor as unmeasured; two pin tolerances were tighter than the module's
+six-decimal rounding (three roundings compound to 1e-6 exactly) — widened
+to what the arithmetic allows, recorded.

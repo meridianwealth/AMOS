@@ -228,3 +228,11 @@ escaped apostrophe (the harness wraps its checks in a template literal); the
 road renders into `#etaw`, read it there. Page ids are provisional
 `inp-p…` until B-076 is cleared. Next in order: B5 / B6, A3b, D1's strings;
 C8b when the backend session's loop_background.py is committed.
+
+*Dated note, 2026-09-19:* addendum 324 committed as OneClick `97fe0b7` and charter `63b59a0`.
+
+*Dated update, 2026-09-19 (same session; addendum 325):* A3b DONE — `L.stopouts`
+(CR-034 PROPOSED), `testing/stopout_distance.py`, kill board bound, PR14 +
+`--plant-stopout`. Baseline now: **sweep 318/0** · mc_render PR1–PR14 · OneClick
+**4,678 / 7**. Every live paper leg is below the floors today; the row says so.
+Next in order: B6, then D1's strings.

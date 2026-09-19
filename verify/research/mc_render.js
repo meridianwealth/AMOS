@@ -53,6 +53,7 @@ const PLANT_MERGE = process.argv.includes("--plant-merge");
 const PLANT_REG = process.argv.includes("--plant-register");
 const PLANT_RUNS = process.argv.includes("--plant-runs");
 const PLANT_PLAN = process.argv.includes("--plant-plan");
+const PLANT_STOPOUT = process.argv.includes("--plant-stopout");
 
 const PAGES = ["home", "feed", "ops", "parts", "rules", "const", "strat",
                "gaps", "crew", "data", "work"];
@@ -116,6 +117,7 @@ const FORBIDDEN_SRC = [
   ["eta:'~", "C1 unmeasured ETA literals on the command rows (the measured last duration renders now)"],
   ["the Mirror reprices tonight", "B-036 the post-signature promise of a repricing no key performs"],
   ["Adjusted plan:", "B-036 the free-text plan sentence (the plan is a structured record now)"],
+  ["is build order A3b", "A3b the stated absence of the per-strategy stop-out (emitted now, CR-034)"],
 ];
 
 let failures = [];
@@ -146,6 +148,14 @@ if (PLANT_RUNS) {
   if (planted === uiBackup) { console.error("FAIL: runs plant did not apply"); process.exit(1); }
   fs.writeFileSync(UI, planted);
   console.log("(planted defect active: the run room chip ignores L.runs - C1)");
+}
+if (PLANT_STOPOUT) {
+  uiBackup = fs.readFileSync(UI, "utf-8");
+  // A3b replant: the board stops reading L.stopouts (every leg reads as not emitted).
+  const planted = uiBackup.replace("const so=(typeof lgone==='function'&&lgone('stopouts'))?null:((typeof L!=='undefined'&&Array.isArray(L.stopouts))?L.stopouts:null);", "const so=null;");
+  if (planted === uiBackup) { console.error("FAIL: stopout plant did not apply"); process.exit(1); }
+  fs.writeFileSync(UI, planted);
+  console.log("(planted defect active: the kill board ignores L.stopouts - A3b)");
 }
 if (PLANT_PLAN) {
   uiBackup = fs.readFileSync(UI, "utf-8");
@@ -651,6 +661,39 @@ async function pr13(page){
   if (t3.includes("inp-0042")) fail("PR13", "a plan survived the deletion of L.plan");
 }
 
+// PR14 STOP-OUTS (A3b, CR-034). Served L.stopouts must drive the kill board: a measured leg's room, limit
+// and source; an unmeasured leg's counts; a breached leg BREACHED; with the key deleted the absence stated.
+// Plant: --plant-stopout.
+async function pr14(page){
+  const L = JSON.parse(JSON.stringify(baseL));
+  L.stopouts = [
+    { sid: "S-PR14-M", cls: "crypto", status: "measured", n_steps: 300, n_informative: 120, dd_now_pct: 1.5, limit_pct: 8.5, room_pct: 7.0, bars_to_loss: 40, tuw_limit_bars: 160, source: "bootstrap", basis: "R-CL-16 limit 8.50% (bootstrap)", paper: true },
+    { sid: "S-PR14-U", cls: "equity", status: "unmeasured", n_steps: 40, n_informative: 3, dd_now_pct: 0.2, limit_pct: null, room_pct: null, bars_to_loss: null, tuw_limit_bars: null, source: null, basis: "3 informative of 40 steps - below the ruled 30-observation floor", paper: true },
+    { sid: "S-PR14-B", cls: "fx", status: "measured", n_steps: 300, n_informative: 200, dd_now_pct: 9.0, limit_pct: 8.0, room_pct: -1.0, bars_to_loss: 30, tuw_limit_bars: 120, source: "closed_form", basis: "R-CL-16 limit 8.00%", paper: true } ];
+  serve(L);
+  await page.reload({ waitUntil: "load" });
+  await page.evaluate(() => { try { nav('gaps'); } catch(e){} });
+  await settle(page);
+  const t = await page.evaluate(() => document.body.innerText);
+  if (!t.includes("S-PR14-M") || !t.includes("7.00% of room")) fail("PR14", "a measured leg's room is not on the kill board");
+  if (!t.includes("limit 8.50% (bootstrap)")) fail("PR14", "the measured leg's limit and source are not shown");
+  if (!t.includes("S-PR14-U") || !t.includes("not measurable yet") || !t.includes("3 informative of 40 steps")) fail("PR14", "an unmeasured leg does not show its counts");
+  if (!t.includes("BREACHED by 1.00%")) fail("PR14", "a breached leg is not marked BREACHED");
+  L.stopouts[0].room_pct = 2.25; serve(L);
+  await page.reload({ waitUntil: "load" });
+  await page.evaluate(() => { try { nav('gaps'); } catch(e){} });
+  await settle(page);
+  const t2 = await page.evaluate(() => document.body.innerText);
+  if (!t2.includes("2.25% of room") || t2.includes("7.00% of room")) fail("PR14", "the room is insensitive to its source");
+  delete L.stopouts; serve(L);
+  await page.reload({ waitUntil: "load" });
+  await page.evaluate(() => { try { nav('gaps'); } catch(e){} });
+  await settle(page);
+  const t3 = await page.evaluate(() => document.body.innerText);
+  if (!t3.includes("L.stopouts not emitted this tick")) fail("PR14", "with L.stopouts absent the board does not state it");
+  if (t3.includes("S-PR14-M")) fail("PR14", "a leg survived the deletion of L.stopouts");
+}
+
 // ---------- main ----------
 (async () => {
   if (!(await waitUp())) { console.error("FAIL: bridge did not come up on port " + PORT); restore(); bridge.kill(); process.exit(1); }
@@ -679,6 +722,7 @@ async function pr13(page){
     await pr11(page);
     await pr12(page);
     await pr13(page);
+    await pr14(page);
   } finally {
     await browser.close(); bridge.kill(); restore();
     try { fs.rmSync(scratch, { recursive: true, force: true }); } catch(e){}
@@ -690,5 +734,5 @@ async function pr13(page){
     console.log(`MC-RENDER RED — ${failures.length} violation(s) (${shown.length} distinct); replay from seed ${SEED}`);
     process.exit(1);
   }
-  console.log(`MC-RENDER GREEN — seed ${SEED}, N=${N} PR1 trials, PR2 over ${Object.keys(baseL).length-1} keys x ${PAGES.length} pages, PR3 sensitivity, PR4 identity, PR5 vocab (${VOCAB.length} states + 1 unknown), PR6 vault (${(baseL.vault&&baseL.vault.sections||[]).length} sections), PR7 keying, PR8 walk, PR9 approval, PR10 register, PR11 desk routes, PR12 run room, PR13 plan`);
+  console.log(`MC-RENDER GREEN — seed ${SEED}, N=${N} PR1 trials, PR2 over ${Object.keys(baseL).length-1} keys x ${PAGES.length} pages, PR3 sensitivity, PR4 identity, PR5 vocab (${VOCAB.length} states + 1 unknown), PR6 vault (${(baseL.vault&&baseL.vault.sections||[]).length} sections), PR7 keying, PR8 walk, PR9 approval, PR10 register, PR11 desk routes, PR12 run room, PR13 plan, PR14 stop-outs`);
 })().catch(e => { console.error("HARNESS ERROR:", e.message); restore(); bridge.kill(); process.exit(1); });

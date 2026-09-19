@@ -88,6 +88,13 @@ const T=`;var FP="__FILE__";(function(){
  delete L.plan;PLAN_EDITED=false;render();h=document.getElementById('main').innerHTML;
  ok(h.includes('L.plan not emitted this tick')&&h.includes('unsigned proposal'),'with L.plan absent the page states it and prices the dial as an unsigned proposal (B-036)');
  DEP=1200;APP='standard';
+ // A3b (2026-09-19, CR-034): the kill board lists every paper leg's stop-out distance from L.stopouts - a
+ // measured leg shows its room and limit, an unmeasured leg its counts, a breached leg says BREACHED.
+ L.stopouts=[{sid:'S-M',cls:'crypto',status:'measured',n_steps:300,n_informative:120,dd_now_pct:1.5,limit_pct:8.5,room_pct:7.0,source:'bootstrap',basis:'R-CL-16 limit 8.50%',paper:true},{sid:'S-U',cls:'equity',status:'unmeasured',n_steps:40,n_informative:3,dd_now_pct:0.2,limit_pct:null,room_pct:null,source:null,basis:'3 informative of 40 steps',paper:true},{sid:'S-B',cls:'fx',status:'measured',n_steps:300,n_informative:200,dd_now_pct:9.0,limit_pct:8.0,room_pct:-1.0,source:'closed_form',basis:'R-CL-16 limit 8.00%',paper:true}];
+ PG='gaps';render();h=document.getElementById('main').innerHTML;
+ ok(h.includes('7.00% of room')&&h.includes('limit 8.50% (bootstrap)')&&h.includes('not measurable yet')&&h.includes('3 informative of 40 steps')&&h.includes('BREACHED by 1.00%'),'the kill board renders each paper leg from L.stopouts: room, limit and source when measured, counts when not, BREACHED when negative (A3b)');
+ delete L.stopouts;render();h=document.getElementById('main').innerHTML;
+ ok(h.includes('L.stopouts not emitted this tick')&&!h.includes('7.00% of room'),'with L.stopouts absent the board states it and keeps no leg (A3b)');
  ciilVerify();ok(document.getElementById('srco').innerHTML.includes('Unresolved: 0'),'completeness reconciles');
  // databank
  PG='strat';SQV='Overview';SQS={col:'fit',dir:-1};SFC='All';render();h=document.getElementById('main').innerHTML;
