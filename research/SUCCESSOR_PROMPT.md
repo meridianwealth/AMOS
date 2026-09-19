@@ -420,3 +420,5 @@ on the strategies page under A9/A10; sweep **376/0**; mc_render PR22
 C10 (the read-only inspectors — 26 `moment()` toasts on the crew page and
 the `CREWLIVE` literal pulse engine; research first: which inspectors have a
 store to read). Verdicts and hashes: ledger addendum 339's dated notes.
+
+*Session close, 2026-09-19 (fifth session; addenda 338-339):* DONE: C3 (learner report cards, CR-041) and C9 (failure learning, CR-042), each researched, break-tested, MC-gated, live-proven, committed. Baseline for the successor: sweep **376/0**, audit GREEN, mc_adapter GREEN, check_contract GREEN, mc_render **GREEN PR1-PR22** (plants RED: probes, posts, check, inbox, learners, fl); OneClick suite **4,747 / 7 / 0 on 4,754**. Hashes: OneClick c17ecfc / 1bc7d36 (C3), 7f65ce9 / 29c6f51 (C9); charter 73a478d (C3), a163128 (C9). Open: C10 (research first - the crew page inspectors and CREWLIVE), Q1/Q2, B-016, B-076 (pid 11260 still listening beside 13204), CRs 031-042 for Hussain. Stopped on context at a commit boundary; nothing half-built.
