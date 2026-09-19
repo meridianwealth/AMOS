@@ -1,0 +1,25 @@
+{
+ "seed": 20260919,
+ "n": 200,
+ "plant_trust": false,
+ "plant_witness": false,
+ "verdict": "GREEN",
+ "violations": 0,
+ "sample": [],
+ "kinds": {
+  "ok": 850,
+  "noart": 98,
+  "unknown": 26,
+  "refused": 40,
+  "expired": 59,
+  "dup": 39,
+  "sim": 33,
+  "malformed": 19,
+  "fail": 106,
+  "slow": 14
+ },
+ "torn_worlds": 16,
+ "tampered_worlds": 14,
+ "dead_worlds": 37,
+ "elapsed_s": 1092.5
+}

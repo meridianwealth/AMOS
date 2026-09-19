@@ -280,8 +280,15 @@ def test_the_daemons_launch_on_the_launch_date_not_a_literal():
     past (the first learning row on the record said cycle_on 2026-09-03)."""
     dm = _script("daemon_manager.py")
     for name, (argv, _log) in dm.LOOPS.items():
-        assert dm.LAUNCH_DATE in argv, name
+        # 2026-09-19 (charter C1): the executor loop takes NO date — it reads
+        # its clock once per poll at the edge (a launch date on a loop that
+        # runs for days would recreate exactly the defect this pins). The
+        # property is: every loop that takes a date takes LAUNCH_DATE, and
+        # no launcher carries a literal date. Edited by function identity.
+        if "--run-on" in argv:
+            assert dm.LAUNCH_DATE in argv, name
         assert not any(len(a) == 10 and a[4] == "-" and a[7] == "-" and a[:4].isdigit()
                        for a in argv), f"{name}: a literal date in the launcher"
+    assert "--run-on" not in dm.LOOPS["executor"][0]
     argv = dm.launch_argv(dm.LOOPS["tester"][0], "2026-09-18")
     assert argv[argv.index("--run-on") + 1] == "2026-09-18"

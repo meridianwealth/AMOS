@@ -72,6 +72,14 @@ LOOPS = {
                           LAUNCH_DATE, "--continuous", "--interval-seconds",
                           "604800"],
                          "data/health/cost_sensitivity_run.log"),
+    # Charter build order C1 (MX-04, 2026-09-19): the ops executor. Polls
+    # the charter's inputs ledger for signed command envelopes and walks
+    # each through the design's server-owned lifecycle; the page renders
+    # the state from L.runs and never asserts it. Research: charter
+    # research/R-C1-executor.md.
+    "executor": (["scripts/loop_executor.py", "--continuous",
+                  "--interval-seconds", "5"],
+                 "data/runs/executor_run.log"),
 }
 
 

@@ -36078,3 +36078,213 @@ read this FIRST on resume, then addenda 322-323 and the note above):*
    UTF-8 file; the charter session edits CLAUDE.md, daemon_manager.py
    and l_emitter.py concurrently — `git stash push -- <your files>` is
    the clean attribution move, and commit by explicit path list only.
+
+
+## Addendum 323 — CHARTER UI TRACK, FOURTH SESSION: C1 THE EXECUTOR (MX-04) BUILT, MC-GATED AND PROVEN LIVE — a signed envelope walks queued → executing → verified through the real bridge with a chain receipt; the research found that every signature the page had ever sent was refused by the bridge (B-074); and the build's own harnesses caught eight misses in a day (2026-09-19)
+
+**Handover-continuation of addendum 318** (319–322 are the concurrent
+backend session's). Charter research `research/R-C1-executor.md`;
+this repo: `adaptive_apex/runtime/command_executor.py`,
+`adaptive_apex/reporting/runs_projection.py`, `scripts/loop_executor.py`,
+`scripts/mc_executor.py`, `scripts/daemon_manager.py` (loop `executor`),
+`l_emitter.py` (`runs`, the emit lock), two test files, one test edited by
+function identity, the decline-staleness surface, one CLAUDE.md pointer.
+
+Hussain's instruction, verbatim (this session's resume): "make sure we do
+proper graded research before implementation. not only that we should be
+break testing the research and see if we can double down and improvise on
+what's out there. if we do have a solution proposal which we think would be
+more superior we should put the solution into monte carlo to test it and
+then also double check if it misses scenarios that the research covered.
+Only after that we implement. We will keep everything modular and will use
+a step by step approach. ... solve any rulings you may need to solve on your
+own with proper research. before every build check the context ... I don't
+want any loose ends."
+
+METHOD, AS RUN. Inventory first (`--check executor|transport|"kill switch"|
+"order router"|command|runbook|all-flat|broker`: no executor; daemon_manager
+is the one lifecycle; receipts.py the receipt authority; reconciler.py has
+no CLI). Graded research: the embedded `#apex-spec` command_schema and
+lifecycle [A], hard gates 0–2 and the acceptance line [A], charter laws 1/6/
+7/11 [A], the inputs schema (already admits `command`) [S1], the run room's
+code and E1's replacement check [S1], every candidate runner's docstring
+and its artefact [S1]. Break-test of the design before a line (lie / die /
+drift / concurrency) — it found `_next_seq` unlocked with a second writer
+coming. MC: a distribution EXISTS (adversarial event sequences), gated
+before the build with seven invariants and two plants. Scenario cross-check
+table: fifteen scenarios, each with its pin. Then the build, modular, each
+module's pins before the next. Then the venue-bearing proofs.
+
+THE GAP, NAMED (R3). The run room staged an envelope and, on the second
+click, said "executor unbuilt" and reset; no envelope reached the ledger;
+nothing read the ledger for commands; no run store; no `runs` key; the six
+operational runs were manual PowerShell (MX-04's own words: "replaces
+manual PowerShell runs"). E1's sound intent — a command reaches VERIFIED
+and files a receipt — was BLOCKED on it. What the mechanism does that no
+check requires: expiry fails closed unattended; a nonce seen before is
+refused; a [SIM] envelope never runs; VERIFIED is minted only on a
+witnessed artefact (exists, mtime ≥ start) AND a `kind:"run"` chain
+receipt — exit 0 without an artefact is EXECUTED-unverified forever; a
+dead executor's run is closed FAILED "outcome unknown" on restart; the
+store is append-only EVENT rows; the executor emits after every state
+change so the page sees it within its 2 s poll, not at the hourly tester
+pass; the payload never names a script (content is not command).
+
+RULINGS SELF-RESOLVED (each with its grounds in R-C1):
+  * placement — a OneClick standing loop under daemon_manager (R-DAEMON),
+    not the bridge (stdlib, serves, a frozen scratch dir in every gate)
+    and not synchronous at signature (the page would own the state).
+  * "the venue" for a run — the subsystem acted on: its artefact, plus the
+    chain. SURFACED with the default built: whether that may spell
+    VERIFIED, or runs stop at EXECUTED + receipt (CR-031 §surfaced).
+  * the E1 tension — the ratified replacement check forbids the BUTTON
+    filing a receipt; the charter's own note says the SIGNATURE files one.
+    Both stand: the button stages and opens the CONTEXT PACKET (CTX-00N:
+    what would run from L.runs.map, witness, budget, validity, nonce,
+    last run); the signature is a distinct act there. The check is
+    unchanged and the mechanism is not narrowed to it — the packet is for
+    the owner, who signs with the terms in front of him.
+  * the runner map (ONE place): CMD-001 run_prospecting (cache-only tick
+    through the screen-on-touch gate), CMD-002 fetch_crypto_universe
+    (vendor call in OneClick; law 7 binds bridge and page), CMD-003
+    run_specifications (recorded specs skipped, never --rerun), CMD-004
+    the nightly — no standalone grader exists, the row says so; CMD-005
+    REFUSED with the reconciler's real state (no CLI, venue legs
+    unexercised, Stage 1); CMD-006 a fresh emit. Timeouts / poll / validity
+    a priori, UNRULED, stated.
+  * refusals inside the design's own eight-word lifecycle (`failed` +
+    "REFUSED — reason"; `expired` its own word) — E5's lesson.
+  * A12 pulled forward (the executor keys runs on the input id; the page
+    minted ids from the CHAIN's count — B-073): the bridge assigns
+    `inp-NNNN` under a lock on POST, echoes `client_id`; CR-032.
+
+FOUND BY RESEARCH, NOT BY CLICKING — B-074. The page's POST body was the
+RCP row itself (what/st/t; no payload; the [SIM] wrapper ran AFTER the
+POST wrapper so no sim). Measured with the bridge's OWN validator: five
+problems. EVERY signature from the page since the wrapper was written
+(2026-09-16) was answered 422 — "REFUSED by ledger"; the live ledger's one
+row was a curl smoke test; B4's "signature read back from the ledger"
+(addendum 316) was pinned by PR9 on the page's RCP and had never run
+live. Fixed: the schema record, sim before the POST. Pinned both ways.
+
+BUILT
+  adaptive_apex/runtime/command_executor.py — Runner rows, COMMAND_MAP,
+    parse_envelope, pending_inputs, witness, run_child (heartbeat while a
+    long child runs, wall-time budget, kill), execute (event row per
+    state, receipt per terminal outcome, VERIFIED requires it),
+    reconcile_after_restart, poll_once (never raises), write_command_map,
+    stderr redaction of token-like parameters.
+  adaptive_apex/reporting/runs_projection.py — the READ side: read_rows,
+    fold (deterministic, order-independent), read_heartbeat, read_map,
+    project. Split out the day it was built (defect 6 below).
+  scripts/loop_executor.py — --once / --continuous; clock once per poll at
+    the edge; reconcile on start. daemon_manager LOOPS["executor"].
+  adaptive_apex/reporting/l_emitter.py — `runs` in SLICE / SOURCES /
+    build_l; `_emit_lock_acquire` (exclusive-create, bounded wait, stale
+    recovery; seq allocation + gate + write under it).
+  scripts/mc_executor.py — the gate (below).
+  tests/test_command_executor.py (33), tests/test_charter_bridge_input_ids.py
+    (4: the charter has no Python tree; its bridge is loaded by path and
+    run on a free port), test_learning_wires_tester (one pin edited by
+    function identity: a loop that takes no date takes no LAUNCH_DATE;
+    no literal date anywhere — strengthened, recorded in the test body).
+  scenarios/decline_staleness.py — the control fired ("runtime/
+    command_executor.py ARRIVED"); the declines re-read mechanically and by
+    eye at every BLOCKED entry: harvest NIL, stated; surface moved.
+  Charter (commit in the charter repo): CR-031 (`runs`) and CR-032
+    (bridge ids + the schema record) PROPOSED; bridge id assignment under
+    a lock; the page — sign(what,purpose,opts), the POST body, opWord /
+    opRunOf / opBtn / opCtx / opSign / opExec / opHist, adOpsHistory,
+    ETA literals removed (B-075), the executor line; sweep +5 checks;
+    mc_adapter genL `runs` + KEYS; mc_render PR12 + --plant-runs +
+    FORBIDDEN_SRC ("executor unbuilt", "eta:'~"); verify/replay.py
+    compares ids as assigned; CHARTER.md index line; live_proof_c1.js;
+    R-C1-executor.md; register (B-074/075/076, dispositions); build order
+    addendum 4; SUCCESSOR_PROMPT resume section.
+
+THE MC V-GATE (scripts/mc_executor.py, seed 20260919, N=200 worlds, up to
+12 envelopes each — 1,284 in all; faults: expired 59 · duplicate nonce 39
+· [SIM] 33 · unknown 26 · malformed 19 · nonzero exit 106 · exit-0-no-
+artefact 98 · timeout 14 · no runner 40; torn ledgers 16, tampered chains
+14, dead executors 37; REAL child processes, 1,092 s). Pre-registered:
+GREEN on the shipped executor; RED on each plant naming its invariant.
+  shipped        MC-EXECUTOR GREEN — 0 violations
+  --plant-trust  RED, 11 violations, "I3 a nonce executed twice"
+  --plant-witness RED, 46 violations, "I2 VERIFIED without witness/receipt",
+                 "no-artefact runner ended verified"
+
+THE VENUE-BEARING PROOFS
+  mc_render GREEN PR1–PR12 (61 keys × 11 pages); --plant-runs RED (4),
+    every PR12 property naming the chip.
+  LIVE (verify/research/live_proof_c1.js; the real page on 8787, the real
+    emitter, the executor daemon pid 27488): CMD-006 staged → packet shown
+    from L.runs.map → signed on the packet → bridge ack → QUEUED +4 s (seq
+    5074) → EXECUTING +6 s → VERIFIED +10 s (seq 5077), dur 3.248 s, rc 0,
+    "artefact witnessed … receipt filed on the chain", rcp:914b3c8268e4;
+    run history ✓. On disk: three event rows for run-inp-09, chain row
+    seq 8 kind run outcome verified, chain VALID. E1's BLOCKED intent is
+    exercised through the venue-bearing route and the page asserted none
+    of it.
+
+DEFECTS FOUND BY THE HARNESSES, KEPT AS DATED NOTES
+  1 (prediction) the first gate run after the page patch missed on FOUR
+    fronts: the sweep block called adApply() and re-projected the databank
+    from the fixture ("CSV export" RED); the audit wanted the CRs indexed;
+    mc_adapter's P1 trace rejected "36 s" (no ≥3-char token — the number
+    travels, the unit is added at render); the replay drill compared the
+    page's ids. Each fixed at its cause; sweep 311/0 on the second run as
+    predicted.
+  2 (live proof, cosmetic) the witness named an absolute machine path; the
+    heartbeat read "executing" on the verified tick. Both fixed and pinned.
+  3 (estate) B-076: TWO listeners on 127.0.0.1:8787 — an elevated stale
+    python bridge (pid 11260, path unreadable, Stop-Process refused)
+    answered the live POST with pre-CR-032 code, so the live ledger row is
+    the page's `inp-09`, not `inp-0002`. Not stoppable from this session;
+    owner Hussain. The run was keyed on it correctly.
+  4 (suite) test_learning_wires_tester pinned EVERY loop to LAUNCH_DATE;
+    the executor deliberately takes no date. Edited by function identity,
+    property strengthened.
+  5 (suite) decline_staleness fired on the new runtime/ module — the
+    designed control; re-read, harvest NIL, surface moved with the
+    reasoning in the file.
+  6 (suite) test_health_loop_stages RED: the emitter imported the executor
+    for its projection, whose runner table names four scripts as strings;
+    the closure walker (rightly) follows those as subprocess reach, so the
+    TESTER loop's derived closure "ran" the daily screen, the backtests and
+    the nightly, and its observer read of creation's progress store became
+    learning. Fixed at the design: the projection lives under reporting/
+    (an observer prefix) and reads STORES only — the executor WRITES its
+    declared map as data/runs/command_map.json; the emitter never imports
+    the executor (pinned by AST). Tester closure back to 76 files.
+  7 (refactor) the split dropped inputs_ledger_path — 20 pins RED at once;
+    restored. A refactor that a pin catches in one run is the point.
+  8 (memory) the 3.14 heredoc mangles backslashes — a first emitter patch
+    failed its own assertion before writing; patch scripts via Write.
+
+SUITE: 4,593 passed / 7 skipped (4,600 collected) before → **4,659 passed /
+7 skipped / 0 failed (4,666 collected)** after. Delta +66 collected: 37
+here (33 + 4), 29 the concurrent backend session's. 0 regressions; one
+pin edited by function identity (stated above), nothing deselected.
+Charter: sweep 306/0 → **311/0**, audit GREEN, mc_adapter GREEN (11 keys;
+plant RED 300), mc_render GREEN PR1–PR12 (plant-runs RED 4), check_contract
+GREEN twice with the E2 note, REPLAY GREEN.
+
+LOOSE ENDS, WITH OWNERS
+  1 CR-031 and CR-032 signatures; the VERIFIED-for-a-run question; the
+    a-priori poll / validity / timeouts / heartbeat multiple — Hussain.
+  2 B-076: stop the elevated stale bridge on 8787 (pid 11260 today) from an
+    elevated shell; the next live signature then gets inp-0003 — Hussain.
+  3 CMD-001..004 have not been run live from this session (each is a real
+    operational run the owner schedules); the map, the refusal path and
+    the walk are proven on CMD-006 and in the MC. First live use of each
+    is the owner's act, recorded in data/runs when it happens.
+  4 A second run of a command shows "(last run)" on the chip; a run held
+    QUEUED behind a long one is serial by construction (pinned), not yet
+    seen live.
+  5 The run store has no rotation (same shape as bg_progress) — operator's
+    call, as before.
+  6 Next in order: C8b, B-036, B5/B6, A3b, D1's strings. D-1 / D-2 parked.
+
+STATUS: C1 DONE and proven live; A12 DONE; B-074/B-075 fixed; B-076 open
+(Hussain). Both repos committed (hashes in the commit messages). Next:
+C8b and B-036.

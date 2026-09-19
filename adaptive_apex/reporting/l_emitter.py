@@ -68,7 +68,10 @@ SLICE = ("heartbeats", "alive", "checkers", "joints", "harmony", "wip",
          # 2026-09-18, charter UI track (charter research/R-RULINGS.md):
          # the signed-inputs ledger the bridge owns (B-070, CR-030 proposed)
          # and the vault's section graph (ruling B1, CR-029 proposed).
-         "inputs", "vault")
+         "inputs", "vault",
+         # C1 (2026-09-19, charter build order): the executor's run store —
+         # server-owned command states the run room renders (CR-031 proposed).
+         "runs")
 
 #: The governance vault (ARCH-06 and the DR/FIX records). READ ONLY here:
 #: the vault is reference, this repo is code and evidence — nothing is ever
@@ -293,6 +296,10 @@ SECTION_SOURCES = {
     # tool (tools/sectiongraph.py), never a second parser. The source is the
     # architecture index note; the vault absent -> key omitted, honestly.
     "vault": ["Documents/AMOS-vault/01-architecture/00-ARCH-06-index.md"],
+    # C1 (2026-09-19): the executor's append-only run store and its
+    # heartbeat — server-owned command states (MX-04, CR-031 proposed).
+    "runs": ["data/runs/runs.jsonl", "data/runs/executor_heartbeat.json",
+             "data/runs/command_map.json"],
 }
 
 
@@ -2231,6 +2238,20 @@ def _inputs() -> dict:
     return {"count": len(rows), "recent": out, "ledger": "present"}
 
 
+def _runs(root: str, now: float) -> dict:
+    """C1 (MX-04, charter build order, 2026-09-19; CR-031 proposed): the
+    executor's run store, folded to the CURRENT picture of every run
+    (latest state over its event rows), newest first, plus the executor's
+    own heartbeat read as alive / not reporting. Never invents: an absent
+    store is a stated absence, an absent heartbeat is 'not reporting'.
+    The page renders these states and asserts none of them. Reads the
+    reporting-side projection ONLY — importing the executor here dragged
+    its runner table into the tester loop's derived closure (found by
+    tests/test_health_loop_stages.py the day it was built)."""
+    from adaptive_apex.reporting import runs_projection
+    return runs_projection.project(root, now=now)
+
+
 def _vault_title(rel: str) -> str:
     base = os.path.splitext(os.path.basename(rel))[0]
     base = re.sub(r"^S\d+-", "", base)
@@ -2459,6 +2480,7 @@ def build_l(root: str = REPO, now: Optional[float] = None) -> Optional[dict]:
         "receipts": _receipts(root),     # CR-027, signed 2026-09-16
         "inputs": _inputs(),             # B-070, CR-030 proposed 2026-09-18
         "vault": _vault(),               # ruling B1, CR-029 proposed
+        "runs": _runs(root, now),        # C1 executor, CR-031 proposed
     }
     obj["asOf"] = _as_of(root, now)
     obj["tick"] = _tick(now, sum(1 for k, v in obj.items()
@@ -2491,10 +2513,57 @@ def _identity_gate(obj: dict, root: str) -> list:
                 "side of caution"]
 
 
+def _emit_lock_acquire(state_dir: str, wait_s: float = 3.0,
+                       stale_s: float = 30.0) -> Optional[str]:
+    """C1 (2026-09-19): a second render_l writer now exists (the executor
+    emits after every state change beside the tester loop). _next_seq is
+    a read-modify-write on emit_seq.txt; two unlocked writers can mint
+    EQUAL seqs, which the page reads as 'unchanged' and the checker as a
+    stuck emitter. Exclusive-create lock, bounded wait, stale recovery;
+    on timeout the emit proceeds WITHOUT the lock (a loop is never
+    blocked on reporting)."""
+    lock = os.path.join(state_dir, "emit.lock")
+    deadline = time.time() + wait_s
+    while True:
+        try:
+            fd = os.open(lock, os.O_CREAT | os.O_EXCL | os.O_WRONLY)
+            os.write(fd, str(os.getpid()).encode("ascii"))
+            os.close(fd)
+            return lock
+        except FileExistsError:
+            try:
+                if time.time() - os.path.getmtime(lock) > stale_s:
+                    os.remove(lock)
+                    continue
+            except OSError:
+                pass
+            if time.time() > deadline:
+                return None
+            time.sleep(0.05)
+        except OSError:
+            return None
+
+
+def _emit_lock_release(lock: Optional[str]) -> None:
+    if lock:
+        try:
+            os.remove(lock)
+        except OSError:
+            pass
+
+
 def render_l(root: str = REPO, now: Optional[float] = None) -> bool:
     """Build and atomically write state/L.json. Returns True on a write.
-    Never raises into the caller — the loop must not break on reporting."""
+    Never raises into the caller — the loop must not break on reporting.
+    Seq allocation, the gate and the write happen under the emit lock
+    (C1) so concurrent writers serialise; a missing charter is no emit."""
+    lock = None
     try:
+        if not _contract_version():
+            return False
+        state_dir = os.path.join(CHARTER_ROOT, "state")
+        os.makedirs(state_dir, exist_ok=True)
+        lock = _emit_lock_acquire(state_dir)
         obj = build_l(root, now)
         if obj is None:
             return False
@@ -2511,8 +2580,6 @@ def render_l(root: str = REPO, now: Optional[float] = None) -> bool:
             except OSError:
                 pass
             return False                # the emit is BLOCKED, not repaired
-        state_dir = os.path.join(CHARTER_ROOT, "state")
-        os.makedirs(state_dir, exist_ok=True)
         tmp = os.path.join(state_dir, "L.json.tmp")
         with open(tmp, "w", encoding="utf-8", newline="\n") as fh:
             json.dump(obj, fh, ensure_ascii=False, indent=1)
@@ -2521,6 +2588,8 @@ def render_l(root: str = REPO, now: Optional[float] = None) -> bool:
         return True
     except Exception:
         return False
+    finally:
+        _emit_lock_release(lock)
 
 
 if __name__ == "__main__":

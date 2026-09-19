@@ -598,7 +598,29 @@ def surface() -> tuple:
 # rather than assumed. The C3 `absent_symbol`
 # (`runtime/liquidity_regime:LiquidityRegime`) remains the register's
 # only one and remains absent.
-VERIFIED_ON = "2026-09-16"
+# ═══ `runtime/command_executor.py` ARRIVED 2026-09-19 (charter build
+# order C1, MX-04 — the ops executor), re-read the same day ═══
+# What it is: a standing loop that walks SIGNED command envelopes from the
+# charter's inputs ledger through queued / executing / executed / verified
+# / failed / expired, running six OPERATIONAL scripts (the prospecting
+# tick, the crypto data pull, the specification backtests, the nightly,
+# a pack export; the reconcile command is REFUSED with the reconciler's
+# real state). It writes data/runs/ and a `kind:"run"` receipt.
+# The declines were re-read against it, mechanically (executor / command /
+# operator / manual / scheduler / orchestrat / run room scans: no hit that
+# is not a fee SCHEDULE) and then by eye at every BLOCKED entry:
+#   * H1-4 turns on an ORDER PATH (`order_size_gbp > 0`) and a "short"
+#     direction — the executor places no order and has no direction.
+#   * C1-1 turns on a SCORED DETECTOR — nothing here scores anything.
+#   * C3's `absent_symbol` (`runtime/liquidity_regime:LiquidityRegime`)
+#     and the depth channel (`depth_available_gbp`) — untouched; the
+#     executor reads no market data itself and populates no live channel.
+#   * `order_rejection:RejectionClass` declines — no order, no rejection.
+# A runner that executes a script an operator used to run by hand adds no
+# runtime capability a scenario declines on; it changes WHO presses the
+# key and what record the press leaves. **Harvest: NIL, stated rather
+# than assumed.**
+VERIFIED_ON = "2026-09-19"
 VERIFIED_SURFACE = (
     #: ═══════ `data_vendors/` ENTERS THE SURFACE, 2026-08-21 ═══════
     #: Twelve modules become visible at once because the DIRECTORY was added,
@@ -660,6 +682,7 @@ VERIFIED_SURFACE = (
     "runtime/call_store.py",
     "runtime/candidate_values.py",
     "runtime/capital_state.py",
+    "runtime/command_executor.py",       # arrived 2026-09-19, harvest NIL
     "runtime/component_health.py",
     "runtime/config_resolution.py",
     "runtime/corporate_actions.py",
