@@ -37094,3 +37094,97 @@ gaps as: "every failure in `tests/test_claude_md_makes_no_stale_claims.py`"
 and "`--plant-check` RED (PR19)". The note is left as it landed (append-
 only); this correction is the record. Committed with the C2 commit
 (82ad8df — the garbled note is in that commit; this correction follows it).
+
+
+## Addendum 335 — CHARTER UI TRACK, FOURTH SESSION (continued): B-031 — the frozen report-card figure table is deleted (2026-09-19)
+
+Follows addendum 334. Charter-side only: `const PARTREP` (thirteen frozen
+readings — "refreshed 09:30", "214 answers today", "£4.20 spent" — dead
+since the 2026-09-18 reorder and unreachable since C2's cards) deleted;
+sweep +1 (351 → 352); register B-031 FIXED; build order addendum 16. Found
+while recording C2: the C2 source scan met these names in three literal
+tables and this was the one still carrying invented figures. The engineer
+lens of the feed (`fEngineer`, literal incident rows) is recorded as the
+next small item, not taken here. Gates: sweep 352/0 · audit GREEN ·
+mc_render: dated note below. STATUS: B-031 DONE.
+
+*Dated note, 2026-09-19 (addendum 335, verdicts and hash):* sweep 352/0,
+audit GREEN, mc_render GREEN PR1-PR19 (run alone); charter commit 672b158.
+
+
+## Addendum 336 — CHARTER UI TRACK, FOURTH SESSION (continued): B-080 — the engineer, scholar, investor and family lenses of the feed read emitted keys, and the family lens no longer asserts that everything is okay (2026-09-19)
+
+Follows addendum 335. Charter-side only (no new key): `fEngineer` ←
+L.runs.recent / L.workorders / L.heartbeats / L.nearmiss; `fScholar` ←
+L.sharia.steps / L.compliance; `fInvestor` ← L.perf / L.money /
+L.positions / L.fills; `fFamily` ← L.tasks (a count, or "not emitted");
+every absent key stated by `fAbsent`. The literals removed were a health
+run with "142 checks", two "yesterday" incidents, "fees measured 0.096%",
+"12 of 340 new listings" and "Nothing needs you. Everything is okay." —
+the last an assertion of calm no key backed (the exact thing the charter's
+first law forbids the page to say on its own). Sweep +6 (352 → 358);
+FORBIDDEN_SRC +2 (the lenses render under a non-default lens, so the
+literals are source-scanned — A13). `STRATS` beside them belongs to the
+parked trade page (D-1) and is untouched. Gates: dated note below.
+STATUS: B-080 DONE.
+
+*Dated note, 2026-09-19 (addendum 336, verdicts and hash):* sweep 358/0,
+audit GREEN, mc_render GREEN PR1-PR19 (run alone); charter commit b49c126.
+
+
+## Addendum 337 — CHARTER UI TRACK, FOURTH SESSION (continued): C11 — AN INBOX MARK IS A SIGNED RECORD ON THE LEDGER, folded newest-per-key and read back on every device (2026-09-19)
+
+Follows addendum 336. This repo: `adaptive_apex/reporting/inbox_projection.py`
+(new; `validate`, `fold`, `project`, `STATES`, `KEY_CHARS`), `l_emitter.py`
+(SLICE + SECTION_SOURCES + build_l: `inboxState`),
+`tests/test_inbox_projection.py` (+5), `scripts/mc_inbox_state.py` (MC
+gate). Charter: page (`inboxLedgerState`, `inboxState`, `inboxSet` signs),
+sweep +5, mc_render PR20 + `--plant-inbox`, CR-040 PROPOSED, register
+B-022 FIXED fully, build order addendum 18.
+
+THE GAP (B-022): a mark lived in one browser's localStorage. Measured
+before building: the input schema already admits a `preference` object
+(no contract change for the input); the plan (B-036) established the
+shape — the page signs, the append-only ledger holds, the emitter folds,
+the page reads back. What the mechanism does that no check requires: the
+newest valid record per key wins in ledger order (a mark can be undone by
+a newer mark, never by deleting), an unknown state is refused with a
+reason rather than rendered, another preference kind is ignored rather
+than refused, the device memory is explicitly a convenience until the
+ledger echoes, and the toast no longer claims a shelf or a notebook.
+
+RULINGS SELF-RESOLVED (a priori, stated): the key is the item's title
+sliced to 120 (the emitted inbox carries no id — surfaced in CR-040); the
+four states are the page's own; no validity window (a mark is not a
+standing authorisation — law 9 does not bind it).
+
+MC: scripts/mc_inbox_state.py — 300 worlds GREEN (I1 newest-wins, I2
+invalid-refused, I3 others-ignored); `--plant-oldest-wins` RED in 105 of
+300.
+
+SUITE / GATES / LIVE: dated note below.
+
+STATUS: C11 DONE. Remaining Tier C: C3 learners, C9 (behind C3), C10.
+
+*Dated note, 2026-09-19 (addendum 337, the live proof):*
+`verify/research/live_proof_c11.js` on the real page (bridge 8787, the
+emitter's own L): the first inbox item ("DECAY: nodes trending up", unread)
+marked SAVED — one preference record signed (`inp-pmu8dn16c-1`, payload
+kind inbox_state / v1 / the key / saved); `L.inboxState` read it back at
+the next emit (keys 0 → 1, about six seconds); marked UNREAD — a second
+record (`inp-pmu8dn5tu-2`) and the fold moved to unread at the emit after
+(newest wins; nothing deleted); with the browser's device memory cleared
+the page still read the ledger's state. The bridge again answered under
+the page's provisional id (B-076, unchanged).
+
+*Dated note, 2026-09-19 (addendum 337, the verdicts):* full suite after
+C11 — first run **4,725 passed / 7 skipped / 2 failed** on 4,734
+collected: both in the emitter's own key census (`inboxState` named in
+SLICE but omitted when the bridge ledger is absent). Fixed by making an
+absent ledger a STATED absence (the `runs` shape), and the same for
+`probes` (an absent harness ledger) — a latent inconsistency the census
+would have caught on a bare root. Second full run **4,727 passed / 7
+skipped / 0 failed** on 4,734 (16:45 wall); +5 inbox pins; 0 regressions.
+Charter: sweep **363/0** · audit GREEN · mc_render **GREEN PR1–PR20** (run
+alone), `--plant-inbox` RED (PR20 only) · check_contract GREEN. MC:
+mc_inbox_state 300 GREEN / oldest-wins plant RED 105.

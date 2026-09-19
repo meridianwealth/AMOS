@@ -77,6 +77,10 @@ SLICE = ("heartbeats", "alive", "checkers", "joints", "harmony", "wip",
          # the crew narrative (newest row per crew ledger, its own stamp
          # verbatim — CR-037).
          "probes", "posts",
+         # C11 (2026-09-19, charter build order): the inbox's read / saved /
+         # archived marks as a ledger fold (signed preference records —
+         # CR-040), never a device's memory.
+         "inboxState",
          # B-036 (2026-09-19, charter build order): the signed plan — a
          # bounded standing authorisation read from the ledger (CR-033).
          "plan",
@@ -317,6 +321,8 @@ SECTION_SOURCES = {
              "data/runs/command_map.json"],
     # B-036: the signed plan is a record on the bridge's inputs ledger.
     "plan": ["<charter>/state/inputs.jsonl"],
+    # C11: the inbox marks are signed preference records on the ledger.
+    "inboxState": ["<charter>/state/inputs.jsonl"],
     # C5: the crews' probes fold the nightly harness receipts per crew.
     "probes": ["data/health/harness_ledger.jsonl"],
     # C6: one post per crew from that crew's own ledger, stamp verbatim.
@@ -2814,9 +2820,16 @@ def build_l(root: str = REPO, now: Optional[float] = None) -> Optional[dict]:
     # always carries the crews whose ledgers are absent under `absent`.
     from adaptive_apex.reporting import crew_projection as _crew
     _probes = _crew.probes(root)
-    if _probes is not None:
-        obj["probes"] = _probes
+    # an absent harness ledger is a STATED absence (SLICE names the key)
+    obj["probes"] = _probes if _probes is not None else {
+        "day": None, "crews": {}, "components": {},
+        "note": "absent - no harness ledger under data/health; no probe is invented"}
     obj["posts"] = _crew.posts(root)
+    # C11 (CR-040 proposed): the inbox marks folded from the ledger; an
+    # absent ledger is a stated absence (the page keeps its device memory
+    # and says so).
+    from adaptive_apex.reporting import inbox_projection as _ibx
+    obj["inboxState"] = _ibx.project(CHARTER_ROOT)
     obj["asOf"] = _as_of(root, now)
     obj["tick"] = _tick(now, sum(1 for k, v in obj.items()
                                  if v is not None and k != "meta") + 2)
