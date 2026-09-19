@@ -255,3 +255,10 @@ Plants now: --plant, -stclass, -rcp, -vault, -body, -key, -walk, -merge,
 -register, -dossc, -runs, -plan, -stopout, -depth. Next: C8b and B5 once the
 backend session commits its tree; then D2 and the Tier C remainder (C2–C6,
 C9–C11).
+
+*Dated note, 2026-09-19:* addendum 327 committed as OneClick `49d3439` and charter `d8ca269`.
+
+*Dated update, 2026-09-19 (same session; addendum 328):* C8b DONE — door
+values persisted on the judged row, the ±1-step replay computed in the emitter
+(declared steps, a priori); live rows already carry values (drawdown door
+knife-edged: tighter → 0 of 4). Next: B5, then D2 and Tier C.

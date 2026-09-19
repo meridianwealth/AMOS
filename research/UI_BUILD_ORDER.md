@@ -505,3 +505,23 @@ per-leg figure it could compute (default: the projection, memoised).
 | D2 per-item lessons | unchanged (Tier D) |
 | B5, C8b | deferred on ownership |
 | Tier C remainder (C2, C3, C4, C5, C6, C9, C10, C11) | as listed |
+
+
+# ADDENDUM 9 — 2026-09-19, fourth session (continued): C8b DONE
+
+| Item | Now |
+|---|---|
+| C8b persist door values; compute the replay | **DONE** — `door_records` on the judged row, `door_replay` in the emitter with declared steps (a priori, surfaced); live rows fill from the daemon's next judged cell |
+| B5 | now unblocked on ownership (the backend tree is committed) — next |
+| D2, Tier C remainder | after B5 |
+
+**Surfaced:** the per-door replay steps (`DOOR_STEP`), a priori — a ruling
+if the replay is ever read as more than a read-only sensitivity.
+
+
+# ADDENDUM 10 — 2026-09-19, fourth session (continued): B5 DONE
+
+| Item | Now |
+|---|---|
+| B5 uncited sections → work orders | **DONE** — leg (d) of the nightly's vault check; eight section-keyed findings on the live dry read; orders file once at the next nightly |
+| Remaining on this register | D2 (per-item lessons); Tier C: C2 check runner, C3 learners, C4 alive cadence, C5 crew probes, C6 crew narrative, C9, C10, C11; Q1/Q2; B-076 (Hussain); the five proposed CRs' signatures |

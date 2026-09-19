@@ -3077,3 +3077,86 @@ clause's own line, not on its own; X-1 carries `alt` and `enf` on one line —
 both caught by the injector's own asserts before anything was written; three
 raw field reads survived the first pass in the clause reader view (found by a
 count the injector printed), fixed after the render run.
+
+# DISPOSITIONS — 2026-09-19, fourth session (continued): C8b the door values persisted, the replay computed
+
+## B-060 (4) / C8b — DONE: the judged rows persist what each door FACED; the ±1-step replay is computed from them
+
+**The gap (C8's first shape, addendum 318):** the judged rows carried
+verdict words only, so a replay at ±1 step was stated as not computable.
+**Measured:** the gate's `Door` objects already carry value, threshold and
+reason; the F28 block persisted only two of them (the lag threshold and the
+drawdown value, for the decay router). Unblocked on ownership today (the
+backend session's tree is committed).
+
+**Built (OneClick):** `robustness_gate.door_records(doors)` — every door's
+state, value, threshold and reason as a plain record, None kept as None;
+the creation loop's judged row carries `g1_door_values` (additive; the
+first live rows follow the daemon's restart); the emitter's `door_replay`
+— per door a declared STEP with its unit and the door's own comparison
+(`DOOR_STEP`: one observation, one bar, one percentage point of loss, 0.1
+SR/yr, 0.05 of a ratio — a priori, UNRULED, stated) — counts, over the
+window's rows WITH values, the passes now, one step looser and one step
+tighter; rows without values are counted apart (pre-C8b); verdict-only
+doors (plateau, KC3) say so. The row ends *"a threshold change is a
+ruling, not a dial"* (the C8 ruling: nothing is changeable from the page).
+Pins: flips at one step each way, monotonicity over 200 seeded rows per
+door (looser ≥ now ≥ tighter), the row text in both states, the judged row
+by source, the serializer against a real `assemble`. One prior pin edited
+by identity (its "not computable" became the post-C8b sentence).
+
+**Live, at the emit after the build:** every door reads *"no judged row in
+the window persisted this door's value yet (C8b persists them from
+2026-09-19; 71 rows pre-date it)"* — the honest state until the creation
+daemon (restarted by the scheduled ensure) judges its next cell.
+
+**Prediction misses, each a finding:** three of my own test expectations
+were wrong (a passed door carries an empty reason — the gate's choice; a
+value AT the bar survives a one-step tightening; 0.095 fails a 0.09
+limit) — the code was right each time; recorded.
+
+**Live, within the hour (append):** the creation daemon restarted onto the
+C8b code and six judged rows carried values. First replay readings on the
+emit: regime_lag 6 · 6 · 5; **drawdown_envelope 4 · 4 · 0** — every passing
+drawdown within one percentage point of its calculated limit (a finding for
+the creation loop's owner: R-CL-16's limit is the strategy's own p95, so
+p95-at-limit is the construction); kc1 2 · 2 · 2; sample_sufficiency 0 · 0 · 0
+(MinTRL "never"). A MinTRL of "never" had persisted as an infinite threshold
+(json's non-standard `Infinity`); `door_records` now persists a non-finite
+figure as None with its reason — pinned.
+
+# DISPOSITIONS — 2026-09-19, fourth session (continued): B5 the eight uncited sections
+
+## B5 — DONE: one section-keyed work order per ARCH-06 section nothing cites, filed by the nightly's own vault check
+
+**The gap:** B3's walk names the sections no repo artefact cites (eight
+after B-077: §10, §26, §38, §42, §45, §47, §48, §49); nothing turned that
+reading into work. The build order's owner for it was the nightly (H35a's
+class).
+
+**Measured before building:** the nightly's H35a scope report already
+walks the vault (`health/spec_scope.vault_scope_findings`: draft-cited-as-
+canon, orphaned DECISION docs, staleness) and deliberately skips
+architecture sections ("sections are register-claimed") — true for the
+register-claimed ones, false for these eight. The capability path's
+finding ids are DATE-STAMPED (`F-<day>-CAP-<name>`), so a standing
+condition on that path would cut a new order every night; the dedupe at
+persistence is by finding id alone.
+
+**Built (OneClick):** a fourth leg (d) in `vault_scope_findings` — the
+emitter's own citation walk (the mandated parser, B-077's exclusions) →
+for each section in state *"no repo artefact cites it"* one finding named
+for the section with a SECTION-KEYED id (`F-VAULT-ARCH-S10` …), symptom
+naming both readings (a citation gap or a mechanism gap — the walk cannot
+tell them apart; deciding is the section owner's act), decision `connect`
+(the s49 taxonomy; the first draft's `decide` was refused by the Finding's
+own validator — recorded), next test "the walk reads the section as cited,
+pinned or register-claimed". The VAULT line carries *"uncited ARCH-06
+sections N (B5)"*; an unreadable walk is stated, never silent. Pins: one
+finding per uncited section with a day-independent id; a cited section
+files nothing; an unreadable walk is a stated note.
+
+**Live dry read (no persistence):** eight findings, ids S10 · S26 · S38 ·
+S42 · S45 · S47 · S48 · S49; the line reads *"uncited ARCH-06 sections 8
+(B5)"*. The nightly (02:30) files them as eight work orders on its next
+run; because the ids are section-keyed they file once.
