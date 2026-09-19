@@ -34896,3 +34896,47 @@ LOOSE ENDS WITH OWNERS:
 
 STATUS: line 11 DONE. Lines 9, 12, 13, 14, 15 startable (R-B ruled;
 2026-09-19 ruling: never blocked on evidence). Next: line 9 (item 3).
+
+## Addendum 318 — RULINGS E2/E3/E4/C7/C8 BUILT, THEN THE RULINGS THEMSELVES BREAK-TESTED: two fixes were wrong as literally built and are corrected (2026-09-19)
+
+Follows addendum 317. Charter commits 0b5bf40 (the builds) and b9628d4
+(the break-test); this repo: l_emitter.py (`_door_rows`, C8) and one test
+file. Method as ruled; every property has a plant.
+
+BUILT (charter): E2 — `gen_invariants.py` (the GENERATED checker's source;
+a first edit to the generated file was overwritten by the next contract
+check, recorded): an unchanged seq is a stated note, GREEN. E3 — desk
+tiles route to the owning page. E4 — the run-room register enumerates the
+emit's absences (LGONE, declared-absence strings, uncited vault sections).
+C7 — earned cap = the class envelope's ceiling where the T2 gate says
+VIABLE (token `open`, read from `_envelopes`), else £0, per class with the
+gate's basis; the invented "£250 signal" figures are gone; the three literal
+meters (B-037) now read L or state the absence. C8 (this repo) — per G1
+door in `loops.recs`: verdict counts over the 7-day window, the threshold's
+basis, and the honest statement that a ±1-step replay is NOT computable
+(the judged rows carry verdicts, not values) — build order C8b.
+
+BREAK-TEST OF THE RULINGS (Hussain: "I don't want a wrong fix to exist in
+the UI because my ruling was taken as gospel"; charter
+research/R-RULINGS-BREAK.md). Two fixes wrong as built from a literal
+reading, corrected: (1) E2 — "unchanged is a note" made a genuinely STUCK
+emitter GREEN forever; now unchanged+STALE (older than 2x cadence) is RED,
+unchanged+fresh is the note; measured both ways. (2) C-4.1's key basis
+quoted a sentence as §43's that is not in §43 — an R1 violation; labelled
+INFERRED. Three honesty labels: fixture receipt rows flagged sim:true (E1's
+repaired check is named for them), E4's absence row says it is a lexical
+scan, the KC doors' bases point at robustness_gate instead of a paraphrase.
+Four held as built (E3, CR-028, CR-030, C7).
+
+SUITE: 4,532 → 4,559 passed / 7 skipped (+27 incl. 2 new here). One
+mid-block failure of test_claude_md_makes_no_stale_claims passed in
+isolation and did not recur on the final run — recorded, not explained.
+
+LOOSE ENDS, WITH OWNERS: C8b (persist door values/thresholds in the judged
+rows — creation loop's owner), B-036 (structured sign-plan schema), B5/B6
+(uncited / unpinned sections), A3b, A12, D1 strings, Tier C mechanisms
+(C1 executor first), D-1/D-2 parked by ruling.
+
+STATUS: every ruling given to date is built AND break-tested; all gates
+GREEN in both repos. Next: Tier C, the executor's research, in a fresh
+session.

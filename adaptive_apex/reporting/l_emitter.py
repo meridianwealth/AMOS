@@ -1432,11 +1432,72 @@ def _loops(root: str, now: float) -> dict:
         window = (f" · {funnel['window_days']}d window: "
                   f"{funnel['passes_in_window']} passes / "
                   f"{funnel['judged_in_window']} judged")
+    recs.extend(_door_rows(root, now))
     return {"line": f"{fresh}/3 loops with fresh progress (<3h) · "
                     f"{passes or 0} final passes / {fails or 0} judged "
                     f"failures · {reg or 0} admitted to paper · "
                     f"{promoted} promoted to live{window}",
             "recs": recs}
+
+
+#: C8 RULED 2026-09-19 (addendum 317): a read-only replay per door. Basis
+#: per door from research/robustness_gate.assemble (R-CL-15's doors):
+DOOR_BASIS = {
+    "sample_sufficiency": "threshold: the MinTRL (minimum track record "
+                          "length) per trial - R-CL-15 door 1",
+    "drawdown_envelope": "threshold: R-CL-16's calculated drawdown limit "
+                         "per trial (research/drawdown_limit)",
+    "cost_speed_limit": "threshold: the family cost ceiling - UNMEASURED "
+                        "(open item #36); a ceiling is not invented to let "
+                        "the door pass, so CANNOT_EVALUATE is the honest "
+                        "verdict today",
+    "parameter_plateau": "threshold: parameter_plateau.evaluate's verdict "
+                         "- R-CL-15 door 2",
+    "regime_lag": "threshold: regime-lag test - R-CL-15 door 3",
+    # break-test 2026-09-19: the KC doors' thresholds were paraphrased here
+    # from their names, which is invention; they now point at their owner.
+    "kc1_risk_gate": "threshold: as assembled by research/robustness_gate "
+                     "(KC1) - not restated here",
+    "kc2_return_floor": "threshold: as assembled by research/robustness_gate "
+                        "(KC2) - not restated here",
+    "kc3_fragility": "threshold: as assembled by research/robustness_gate "
+                     "(KC3) - not restated here",
+}
+
+
+def _door_rows(root: str, now: float, window_days: int = 7) -> list:
+    """Per G1 door, over the funnel's window: FAILED / PASSED /
+    CANNOT_EVALUATE counts from the judged rows, the threshold's basis, and
+    the replay's honest state. The judged rows carry VERDICTS, not the
+    values and thresholds each trial faced, so a replay at +-1 step is NOT
+    computable from them - stated, never estimated. Persisting door values
+    is build order C8b."""
+    rows = _tail_jsonl(os.path.join(root, "data/loop_state/bg_failures.jsonl"),
+                       n=4000)
+    if rows is None:
+        return [["Doors", "judged rows unreadable - not reporting"]]
+    cutoff = time.strftime("%Y-%m-%d", time.localtime(now - window_days * 86400))
+    counts = {}
+    n = 0
+    for r in rows:
+        if str(r.get("run_on", ""))[:10] < cutoff:
+            continue
+        n += 1
+        for door, verdict in (r.get("g1_doors") or {}).items():
+            counts.setdefault(str(door), {})
+            v = str(verdict)
+            counts[str(door)][v] = counts[str(door)].get(v, 0) + 1
+    out = []
+    for door, c in sorted(counts.items(), key=lambda kv: -kv[1].get("FAILED", 0)):
+        out.append([f"Door {door}",
+                    f"{window_days}d window, {n} judged: FAILED "
+                    f"{c.get('FAILED', 0)} · PASSED {c.get('PASSED', 0)} · "
+                    f"CANNOT_EVALUATE {c.get('CANNOT_EVALUATE', 0)} · "
+                    + DOOR_BASIS.get(door, "threshold: see robustness_gate")
+                    + " · replay at ±1 step: not computable - the judged "
+                    "rows carry verdicts, not the values and thresholds each "
+                    "trial faced (build order C8b)"])
+    return out
 
 
 def _latency(root: str) -> dict:
