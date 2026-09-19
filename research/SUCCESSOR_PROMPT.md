@@ -324,3 +324,16 @@ Q1/Q2; B-016's class; B-076; CRs 031–039.
 `L.inboxState` (CR-040 PROPOSED): marks are signed preference records, newest
 per key; sweep +5; mc_render PR1–PR20 (`--plant-inbox`); MC gate
 `scripts/mc_inbox_state.py`. Remaining Tier C: C3, C9 (behind C3), C10.
+
+*Session close, 2026-09-19 (fourth session, continued; addenda 331–337):*
+DONE this continuation: C4, C5, C6, B-078, C2 (+ B-079), B-031, B-080,
+C11. Baseline for the successor: sweep **363/0**, audit GREEN, mc_adapter
+GREEN (13 keys), mc_render **GREEN PR1–PR20** (plants RED: probes, posts,
+check, inbox), check_contract GREEN; OneClick suite **4,727 / 7 / 0 on
+4,734**. CRs 031–040 PROPOSED for Hussain. Open: C3 (research first —
+the five learner questions need a measurement store; the emitter refuses
+to invent one), C9 behind C3, C10, Q1/Q2, B-016's evidence-points
+currency, B-076 (stop pid 11260). Read `research/R-C2-check-runner.md`
+and `R-C5C6-crew.md` for the shape of a build here; the traps are in the
+OneClick session memory and in the ledger's dated notes. Never overlap
+mc_render with the suite; write patches as files, never heredocs.
