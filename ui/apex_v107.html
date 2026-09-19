@@ -1809,28 +1809,36 @@ function fOwner(){return `
  ${p.ack?`<div class="ack">${p.ack==='…'?'<span style="letter-spacing:2px">•••</span>':CREW.LO[2]+' · '+p.ack}</div>`:''}
  ${!p.id?`<div class="acts"><span onclick="replyP(${ix})">Reply</span><span onclick="quoteP(${ix})">Quote ›</span><span onclick="whyP(event,${ix})">Why this?</span></div>`:''}
  </div>`;}).join('')}`;}
-function fEngineer(){return `
- <div class="gh">System events — newest first</div>
+/* B-080 fix (2026-09-19): the four non-owner feed lenses were literal narratives ("03:04 health run complete
+   - 142 checks", "fees measured 0.096%", "Everything is okay"). Each lens now reads the emitted keys it is
+   about and states an absent key; no figure, stamp or verdict is typed here. */
+function fAbsent(k){return row(k+' not emitted this tick','the lens shows nothing for it and invents nothing','absent','wa');}
+function fEngineer(){const rs=(L.runs&&Array.isArray(L.runs.recent))?L.runs.recent.slice(0,4):null;const wos=Array.isArray(L.workorders)?L.workorders.slice(0,4):null;
+ return `
+ <div class="gh">System events \u2014 newest first (from L.runs, L.workorders, L.heartbeats, L.nearmiss)</div>
  <div class="grp mono">
- ${row('03:04 health run complete','142 checks · 2 amber (known) · 0 red','pass','up')}
- ${row('02:10 quarantine','one twitchy test isolated — replacement queued','known','wa')}
- ${row('yesterday 14:52 recovery','paper trader restarted · root cause on record','resolved','up')}
- ${row('yesterday 14:10 ALARM','heartbeat ×3 missed — silent stop detected','logged','dn')}</div>`;}
-function fScholar(){return `
- <div class="gh">Matters relevant to your review</div>
+ ${rs?(rs.length?rs.map(r=>row(prbEsc(String(r.t||'').replace('T',' ').slice(0,16))+' \u00b7 '+prbEsc(r.title||r.cmd||'run'),prbEsc(String(r.detail||'').slice(0,140)),prbEsc(String(r.state||'').toUpperCase()),r.state==='verified'?'up':(r.state==='failed'||r.state==='expired')?'dn':'wa')).join(''):row('No run on record','the executor has run nothing yet (L.runs.recent is empty)','none','')):fAbsent('L.runs')}
+ ${wos?(wos.length?wos.map(w=>row(prbEsc(w.id)+' \u00b7 '+prbEsc(w.c||''),prbEsc((w.lens||'')+' \u00b7 '+(w.sym||''))+(w.sev?' \u00b7 severity '+prbEsc(w.sev):''),'work order','wa')).join(''):row('No open work order','L.workorders is empty this tick','none','up')):fAbsent('L.workorders')}
+ ${L.heartbeats?row('Heartbeats: '+prbEsc(String(L.heartbeats.total))+' watched \u00b7 '+prbEsc(String(L.heartbeats.missed))+' missed','last incident: '+prbEsc(String(L.heartbeats.lastIncident||'none on record')),L.heartbeats.missed?'missed':'on time',L.heartbeats.missed?'dn':'up'):fAbsent('L.heartbeats')}
+ ${L.nearmiss?row('Near misses',prbEsc(String(L.nearmiss.tester||''))+(L.nearmiss.silences?' \u00b7 '+prbEsc(String(L.nearmiss.silences)):''),'measured',''):fAbsent('L.nearmiss')}</div>`;}
+function fScholar(){const st=(L.sharia&&Array.isArray(L.sharia.steps))?L.sharia.steps:null;const c=L.compliance||null;
+ return `
+ <div class="gh">Matters relevant to your review (from L.sharia, L.compliance)</div>
  <div class="grp">
- ${row('2 instruments entered the screen queue','both crypto majors — treated under your ruling R-CL-26 pending your look','Mon')}
- ${row('9 rejections this week','business-activity failures — none reached any book','routine','up')}
- ${row('Purification','none due on current holdings','\u2713','up')}</div>`;}
-function fInvestor(){return `
- <div class="gh">This week, in three lines</div>
+ ${st?st.map(x=>row(prbEsc(x[0]),prbEsc(x[1]),'ruled','')).join(''):fAbsent('L.sharia')}
+ ${c?row('Purification',prbEsc(String(c.purification||'not emitted')),'as emitted','up')+row('Dossiers',prbEsc(String(c.dossiers||'not emitted')),'held '+prbEsc(String(c.held))+' \u00b7 pending '+prbEsc(String(c.pending)),c.pending?'wa':'up'):fAbsent('L.compliance')}</div>`;}
+function fInvestor(){const pf=L.perf||null;const m=L.money||null;const pos=Array.isArray(L.positions)?L.positions:null;const fl=Array.isArray(L.fills)?L.fills:null;
+ return `
+ <div class="gh">This week, as emitted (L.perf, L.money, L.positions, L.fills)</div>
  <div class="grp">
- ${row('Costs matched budget','fees measured 0.096% vs 0.10% budgeted — pessimism holding','honest','up')}
- ${row('3 strategy variants killed','failed on unseen data — kills are routine, not news','discipline')}
- ${row('12 of 340 new listings passed screening','selectivity as designed','3.5%')}</div>`;}
-function fFamily(){return `
+ ${pf?row('Return',prbEsc(String(pf.ret||'not emitted')),'paper','')+row('Benchmark twin',prbEsc(String(pf.bench||'not emitted')),'paper','')+row('Drawdown now',prbEsc(String(pf.dd_now||'not emitted')),'measured',''):fAbsent('L.perf')}
+ ${m?row('Capital',prbEsc(String(m.total))+' of a '+prbEsc(String(m.goal))+' goal','pace '+prbEsc(String(m.pace)),'ledger',''):fAbsent('L.money')}
+ ${pos?row(prbEsc(String(pos.length))+' paper position'+(pos.length===1?'':'s'),'no live capital until T2 (the book is paper)','paper',''):fAbsent('L.positions')}
+ ${fl?row(prbEsc(String(fl.length))+' venue fill'+(fl.length===1?'':'s')+' on record','each with its venue id and chained receipt','witnessed','up'):fAbsent('L.fills')}</div>`;}
+function fFamily(){const n=Array.isArray(L.tasks)?L.tasks.length:null;
+ return `
  <div class="hero" style="padding-top:30px;text-align:center"><div style="font-size:15px;color:var(--mut)">The crew talks shop here.</div>
- <div class="sub" style="margin-top:10px">Nothing needs you. Everything is okay.</div></div>`;}
+ <div class="sub" style="margin-top:10px">${n===null?'L.tasks not emitted this tick \u2014 whether anything waits on you cannot be said.':n?n+' decision'+(n===1?'':'s')+' waiting on you \u2014 the owner lens has '+(n===1?'it':'them')+'.':'No decision is waiting on you right now (L.tasks is empty).'}</div></div>`;}
 
 const STRATS={'M12-1':{name:'Fast trend on SOL',id:'M12-1',trials:41,state:'paper-proving · costs inside budget',
  marks:[

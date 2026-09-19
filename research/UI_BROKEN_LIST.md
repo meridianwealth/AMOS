@@ -3483,3 +3483,26 @@ readings; mc_render's FORBIDDEN list keeps the rendered-text pins. The
 incident rows the entry also named (`'yesterday 14:52 recovery'`) live in
 `fEngineer`'s feed — a separate literal list, still open under B-024/C6's
 class (the engineer lens of the feed), recorded here.
+
+## B-080 — the four non-owner feed lenses were literal narratives (NEW, FIXED), 2026-09-19
+
+**Basis: MEASURED** — `fEngineer` ("03:04 health run complete · 142 checks ·
+2 amber", "yesterday 14:52 recovery", "yesterday 14:10 ALARM"), `fScholar`
+("2 instruments entered the screen queue", "9 rejections this week"),
+`fInvestor` ("fees measured 0.096% vs 0.10% budgeted", "3 strategy variants
+killed", "12 of 340 new listings") and `fFamily` ("Nothing needs you.
+Everything is okay.") — every row a string constant, the last one an
+ASSERTION of calm no key backs. B-027's class (the owner lens's posts, fixed
+by C6), one lens over.
+
+**Fixed:** each lens reads the emitted keys it is about and states an
+absent key: engineer ← `L.runs.recent`, `L.workorders`, `L.heartbeats`,
+`L.nearmiss`; scholar ← `L.sharia.steps`, `L.compliance`; investor ←
+`L.perf`, `L.money`, `L.positions`, `L.fills`; family ← `L.tasks` (a count
+of decisions waiting, or "not emitted"). Sweep +6; FORBIDDEN_SRC gains two
+of the literals (source-scanned: the lenses render only under a non-default
+lens — A13). No new key; no CR.
+
+**Recorded, not built:** `STRATS` (the literal 'Fast trend on SOL' strategy
+sheet with three marks) sits beside these lenses and belongs to the parked
+trade page (D-1, by ruling) — untouched.

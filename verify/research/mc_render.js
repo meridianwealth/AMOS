@@ -123,6 +123,8 @@ const FORBIDDEN_SRC = [
   ["executor unbuilt", "C1 the run room's dead-end message - the executor exists (MX-04, CR-031)"],
   ["Not wired: no check runs from here yet", "C2 the crew card's dead-end toast - CMD-007 exists (B-029)"],
   ["no sandbox runner exists behind this button", "C2 the lab's dead-end toast - CMD-008 exists (B-050)"],
+  ["yesterday 14:52 recovery", "B-080 the engineer lens's literal incident row (source; the lens renders under a non-default lens)"],
+  ["fees measured 0.096% vs 0.10% budgeted", "B-080 the investor lens's literal figure (source)"],
   ["w:'LO',t:'2h'", "B-027 the literal crew post's relative stamp (source; the stamp is the row's own field now)"],
   ["['alive','up','beat on time']", "B-013 the literal probe triple (source; a title attribute, not rendered text)"],
   ["eta:'~", "C1 unmeasured ETA literals on the command rows (the measured last duration renders now)"],

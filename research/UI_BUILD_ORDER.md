@@ -578,3 +578,11 @@ if the replay is ever read as more than a read-only sensitivity.
 | B-031 frozen figure table | **DONE** — `PARTREP` deleted; sweep +1 (352) |
 | the engineer-lens feed rows (`fEngineer`, literal incidents) | OPEN — same class as C6, the engineer lens; next small item |
 | C3 learners, C9 (behind C3), C10, C11 | remaining Tier C |
+
+
+# ADDENDUM 17 — 2026-09-19, fourth session (continued): B-080 DONE
+
+| Item | Now |
+|---|---|
+| B-080 the four non-owner feed lenses | **DONE** — each reads its emitted keys, states absence; sweep +6 |
+| C3 learners, C9 (behind C3), C10, C11 | remaining Tier C |

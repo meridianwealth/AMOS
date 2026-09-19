@@ -124,6 +124,20 @@ const T=`;var FP="__FILE__";(function(){
  delete L.probes;render();h=document.getElementById('main').innerHTML;ok(h.includes('L.probes.components not emitted this tick'),'with the key absent the cards state it (C2)');
  PG='ops';render();h=document.getElementById('main').innerHTML;ok(h.includes('Check a component')&&h.includes('signed from a card with its component'),'the run room lists the argument commands and points to their cards (C2)');
  L.runs=wasRuns;})();
+ // B-080 (2026-09-19): the four non-owner feed lenses read emitted keys; an absent key is stated; no literal narrative.
+ (function(){var wasR=L.runs,wasW=L.workorders,wasT=L.tasks;
+  L.runs=Object.assign({},L.runs||{},{recent:[{id:'run-b080',cmd:'CMD-007',title:'Check a component',state:'verified',t:'2026-09-19T13:13:48',detail:'artefact witnessed'}]});
+  L.workorders=[{id:'WO-B080',c:'component 2',lens:'CORRECT',sym:'F-B080',sev:'5.0'}];
+  PG='feed';LENS='engineer';render();var h=document.getElementById('main').innerHTML;
+  ok(h.includes('2026-09-19 13:13 \u00b7 Check a component')&&h.includes('VERIFIED')&&h.includes('WO-B080 \u00b7 component 2'),'the engineer lens lists the emitted runs and work orders, newest first (B-080)');
+  ok(h.indexOf('142 checks')<0&&h.indexOf('yesterday 14:52 recovery')<0,'the engineer lens carries none of the literal incidents (B-080)');
+  delete L.runs;render();h=document.getElementById('main').innerHTML;ok(h.includes('L.runs not emitted this tick'),'the engineer lens states an absent key (B-080)');
+  LENS='scholar';render();h=document.getElementById('main').innerHTML;
+  ok(h.includes(String(L.sharia.steps[0][0]))&&h.includes(String(L.compliance.purification).slice(0,30)),'the scholar lens reads L.sharia and L.compliance (B-080)');
+  LENS='investor';render();h=document.getElementById('main').innerHTML;
+  ok(h.includes(String(L.perf.ret).slice(0,24))&&h.includes(String(L.money.goal))&&h.indexOf('fees measured 0.096%')<0,'the investor lens reads L.perf and L.money and carries no literal figure (B-080)');
+  L.tasks=[];LENS='family';render();h=document.getElementById('main').innerHTML;ok(h.includes('No decision is waiting on you right now')&&h.indexOf('Everything is okay')<0,'the family lens reads L.tasks, never asserts that everything is okay (B-080)');
+  L.runs=wasR;L.workorders=wasW;L.tasks=wasT;LENS='owner';})();
  // B-031 (2026-09-19): the frozen report-card figure table is gone from the source.
  ok(src.indexOf('const PARTREP')<0&&src.indexOf('refreshed 09:30')<0&&src.indexOf('214 answers today')<0,'the frozen figure table PARTREP is deleted (B-031)');
  // B-078 (2026-09-19): the page assigns nothing to L.learned; a live row ages from its own stamp against the
