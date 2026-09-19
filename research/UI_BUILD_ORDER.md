@@ -569,3 +569,12 @@ if the replay is ever read as more than a read-only sensitivity.
 | C2 component check runner | **DONE** — bounded envelope args on the executor; CMD-007 / CMD-008; `probes.components` cards; **CR-039 PROPOSED**; MC gate `scripts/mc_command_args.py` |
 | B-031 the `'Universe map':[…]` figure table | OPEN — unreferenced now; a delete plus a source check |
 | C3 learners, C9 (behind C3), C10, C11 | remaining Tier C |
+
+
+# ADDENDUM 16 — 2026-09-19, fourth session (continued): B-031 DONE
+
+| Item | Now |
+|---|---|
+| B-031 frozen figure table | **DONE** — `PARTREP` deleted; sweep +1 (352) |
+| the engineer-lens feed rows (`fEngineer`, literal incidents) | OPEN — same class as C6, the engineer lens; next small item |
+| C3 learners, C9 (behind C3), C10, C11 | remaining Tier C |

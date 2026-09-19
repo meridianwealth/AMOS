@@ -310,3 +310,7 @@ walked queued → executing → VERIFIED on the real page (8 s, rcp:60bb1bab96e1
 B-079 (ghost executor invisible to the manager's walker) FIXED in OneClick;
 the packets now escape the map's words. B-076 answered again (provisional id
 kept) — Hussain's.
+
+*Dated update, 2026-09-19 (same session; addendum 335):* B-031 DONE — `PARTREP`
+deleted; sweep **352/0**. Next small item: the engineer lens of the feed
+(`fEngineer` literal incident rows); then C11 / C10 / C3.

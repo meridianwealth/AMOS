@@ -124,6 +124,8 @@ const T=`;var FP="__FILE__";(function(){
  delete L.probes;render();h=document.getElementById('main').innerHTML;ok(h.includes('L.probes.components not emitted this tick'),'with the key absent the cards state it (C2)');
  PG='ops';render();h=document.getElementById('main').innerHTML;ok(h.includes('Check a component')&&h.includes('signed from a card with its component'),'the run room lists the argument commands and points to their cards (C2)');
  L.runs=wasRuns;})();
+ // B-031 (2026-09-19): the frozen report-card figure table is gone from the source.
+ ok(src.indexOf('const PARTREP')<0&&src.indexOf('refreshed 09:30')<0&&src.indexOf('214 answers today')<0,'the frozen figure table PARTREP is deleted (B-031)');
  // B-078 (2026-09-19): the page assigns nothing to L.learned; a live row ages from its own stamp against the
  // emit's own stamp, the loop name resolves to the crew, an unparseable stamp is never recent.
  ok(src.indexOf('L.learned=[')<0&&(L.learned||[]).length===4,'the page assigns nothing to L.learned; the four rows are the fixture’s own (B-078)');

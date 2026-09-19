@@ -3470,3 +3470,16 @@ map's words as HTML, so `<arg:component>` and `<today>` vanished as tags
 ("--component --run-on · witness c_.json"). The packets escape the map's
 words now (the sweep asserts the token is on the packet). The C1 packet
 had the same defect since 2026-09-19 morning (`<today>` never showed).
+
+## B-031 — FIXED (2026-09-19): the frozen figure table is deleted
+
+`const PARTREP` had been dead since the 2026-09-18 reorder (it sat after
+the honest default, so no card could reach it) and, since C2, no card
+resolves by tool name at all — the cards are the spec components from
+`L.probes.components`. The table and its thirteen frozen readings
+("refreshed 09:30", "214 answers today", "£4.20 spent" …) are deleted; the
+sweep asserts the source carries neither the constant nor two of its
+readings; mc_render's FORBIDDEN list keeps the rendered-text pins. The
+incident rows the entry also named (`'yesterday 14:52 recovery'`) live in
+`fEngineer`'s feed — a separate literal list, still open under B-024/C6's
+class (the engineer lens of the feed), recorded here.

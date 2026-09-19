@@ -2173,22 +2173,11 @@ function supBand(){const c=CREW.HE,d=CREWD.HE;
  <div class="wlog" style="border-top:none;padding-top:4px;max-height:none">${CREWLIVE.HE.next.map(l=>`<div style="opacity:.65"><b>${l[0]}</b><span>next: ${l[1]}</span></div>`).join('')}</div>
  <div style="font-size:11px;color:var(--faint);padding-top:8px">And who watches the watchman? It plants failures against itself nightly — last one caught in 41 s. Full day retained above — scroll to the start.</div>
  </div></details>`;}
-const PARTREP={
- 'Sharia screen':['214 answers today','0 wrong (audited weekly)','4 ms median'],
- 'Universe map':['340 listings','12 past first screen','refreshed 09:30'],
- 'Attention allocator':['3 names watched','budget 71% used','rebalanced 12:15'],
- 'Budget keeper':['£4.20 spent','£6 monthly cap','all receipted'],
- 'Regime reader':['trending','confirmed 09:12','3 regimes known'],
- 'Edge finder':['5 candidates','2 worth the exam','searched hourly'],
- 'Trial counter':['41 counted','0 uncounted ever','feeds the ledger'],
- 'The exam':['8 sitting now','3 failed & killed','unseen data only'],
- 'Paper trader':['41 trials','fills pessimistic','0 silent stops since W-R02'],
- 'Cost model':['0.096% measured','0.10% budgeted','1 family at 1.3×'],
- 'Promotion judge':['0 promoted','evidence first','verdicts Sep 16'],
- 'Slot allocator':['1 slot reserved','M12-3 pending','caps enforced']};
+/* PARTREP deleted 2026-09-19 (B-031): the frozen figure table (thirteen invented readings with clock-of-day stamps) was dead
+   since the 2026-09-18 reorder and is gone; the report cards are crewCards() from L.probes.components (C2). */
 /* B-031 fix 2026-09-18: the fallback ran APARTS || PARTREP || honest-default, so any part whose
    name missed the measured map landed in PARTREP — a hardcoded table of figures and frozen
-   clock times ('refreshed 09:30', 'rebalanced 12:15', '214 answers today') presented as live
+   clock times (three clock-of-day stamps and a daily count; the words are on the FORBIDDEN list) presented as live
    readings. PARTREP now sits AFTER the honest default, i.e. never; an unmeasured part says so.
    B-030 fix: the summary rendered the literal word "live" in the healthy colour on every card,
    including cards falling through to 'not measured'. It is derived from whether a measured row
