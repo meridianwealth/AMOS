@@ -1,67 +1,510 @@
 {
-  "as_of": "2026-09-16",
+  "as_of": "2026-09-19",
+  "exchange_rates": {
+    "stoch_rsi|ibkr": {
+      "basis": "provisional 0.5 stands (T-R8): paper CI n=0 below the 30 floor (T-R3); live CI n=0 below the 30 floor (T-R3)",
+      "live_n": 0,
+      "paper_n": 0,
+      "rate": 0.5,
+      "replaced": false
+    },
+    "stretch_reversion|ibkr": {
+      "basis": "provisional 0.5 stands (T-R8): paper CI n=1 below the 30 floor (T-R3); live CI n=0 below the 30 floor (T-R3)",
+      "live_n": 0,
+      "paper_n": 1,
+      "rate": 0.5,
+      "replaced": false
+    }
+  },
+  "live_rows_without_shortfall": 0,
   "status": {
     "BH-ISUS-001": {
-      "state": "REFUSED",
-      "why": "no cost dial for class 'unknown'"
+      "budget": {
+        "basis": "NOT VIABLE: cost floor GBP1,200 (flat fee vs 25.0bps model at ibkr) exceeds the ceiling GBP1,000 (min of capital and 1% ADV); capacity unmeasured (no dollar volume) \u2014 ceiling falls back to capital alone",
+        "ceiling_gbp": 1000.0,
+        "floor_gbp": 1200.0,
+        "recommended_gbp": null,
+        "sizing_fraction": null,
+        "strategy_id": "BH-ISUS-001",
+        "viable": false
+      },
+      "cost": {
+        "dial": {
+          "account_class": "retail_spot",
+          "as_of": "2026-09-19",
+          "at_notional": {
+            "flat_round_trip_bps": 0.0,
+            "impact_round_trip_bps": 0.0,
+            "notional_usd": 25.0,
+            "total_round_trip_bps": 50.0
+          },
+          "basis": "cost_registry ISUS_IBKR_INTERIM_UNMEASURED@1 (ibkr/retail_spot) as of 2026-09-19 known by 2026-09-19: BUY rate 25.00 + SELL_TO_CLOSE rate 25.00 bps; flat 0.00 and impact 0.00 bps round trip at USD 25.00 carried beside (R-B, addendum 291)",
+          "buy_rate_bps": 25.0,
+          "dial_bps": 50.0,
+          "instrument": "ISUS",
+          "known_by": "2026-09-19",
+          "matched_as": "ISUS",
+          "resolved": true,
+          "schedule": "ISUS_IBKR_INTERIM_UNMEASURED@1",
+          "sell_rate_bps": 25.0,
+          "stated_gaps": [
+            "Interim, unmeasured schedule \u2014 no confirmed live fill exists for ISUS at any size (both the fractional and whole-share probe attempts self-cancelled with zero fill; see STRATEGY_HISTORY.md SS23/24). commission_bps is sourced from IBKR's published fee tier; spread_bps (20bps) is an unsourced conservative placeholder, not a measured figure. slippage, market_impact and custody are not modelled (0.0, not measured at zero).",
+            "Pending a real measurement from a properly-sized live trade \u2014 small test trades already attempted are too small to validate this figure due to fixed-commission-floor distortion, the same lesson already logged for Kraken's open item #37."
+          ],
+          "venue": "ibkr"
+        },
+        "margin": null,
+        "pool_dial": null
+      },
+      "n_fills": 1,
+      "pool": {
+        "heterogeneity": null,
+        "own": {
+          "note": "own n = 1: no width exists; (c) is reading one fill",
+          "own_contained_fixed_n": null,
+          "own_hw_bps": null,
+          "own_mean_bps": 5.51,
+          "own_n": 1
+        },
+        "pool_key": null,
+        "pool_members": {},
+        "pool_refused_reason": "'BH-ISUS-001': asset class unresolved \u2014 venue is derived from class and a guessed venue is a guessed fee (T-R12 keys on venue, arm 3 of mc_pooled_floor says why)",
+        "pooled_n": 1
+      },
+      "state": "HOLDING_AT_T1",
+      "why": "holding at T1: d_ci_gate; n=1 below the 30 floor (T-R3)"
     },
     "S-BG-0238": {
-      "budget": {
-        "basis": "NOT VIABLE: cost floor GBP5,445 (flat fee vs 5.51bps model at ibkr) exceeds the ceiling GBP1,000 (min of capital and 1% ADV)",
-        "ceiling_gbp": 1000.0,
-        "floor_gbp": 5444.65,
-        "recommended_gbp": null,
-        "sizing_fraction": null,
-        "strategy_id": "S-BG-0238",
-        "viable": false
+      "cost_dial": {
+        "as_of": "2026-09-19",
+        "instrument": "AMD.US",
+        "reason": "no cost schedule for 'AMD.US' on any venue; the registry applies no default and substitutes no nearest match",
+        "registry_holds": [
+          "BTC-USD",
+          "CHFSGD.FOREX",
+          "CHFZAR.FOREX",
+          "ISUS",
+          "MXNZAR.FOREX"
+        ],
+        "resolved": false,
+        "unblock": "register a dated cost schedule for this instrument in execution/cost_registry.build_default_registry (a registry act with its own evidence and ruling, addendum 266/267's route); no interim is accepted at the T2 dial"
       },
-      "n_fills": 1,
-      "state": "HOLDING_AT_T1",
-      "why": "holding at T1: d_ci_gate; n=1 below the 30 floor (T-R3)"
+      "state": "REFUSED",
+      "why": "cost dial ABSENT: no cost schedule for 'AMD.US' on any venue; the registry applies no default and substitutes no nearest match"
     },
     "S-BG-0239": {
-      "budget": {
-        "basis": "NOT VIABLE: cost floor GBP5,445 (flat fee vs 5.51bps model at ibkr) exceeds the ceiling GBP1,000 (min of capital and 1% ADV)",
-        "ceiling_gbp": 1000.0,
-        "floor_gbp": 5444.65,
-        "recommended_gbp": null,
-        "sizing_fraction": null,
-        "strategy_id": "S-BG-0239",
-        "viable": false
+      "cost_dial": {
+        "as_of": "2026-09-19",
+        "instrument": "AMD.US",
+        "reason": "no cost schedule for 'AMD.US' on any venue; the registry applies no default and substitutes no nearest match",
+        "registry_holds": [
+          "BTC-USD",
+          "CHFSGD.FOREX",
+          "CHFZAR.FOREX",
+          "ISUS",
+          "MXNZAR.FOREX"
+        ],
+        "resolved": false,
+        "unblock": "register a dated cost schedule for this instrument in execution/cost_registry.build_default_registry (a registry act with its own evidence and ruling, addendum 266/267's route); no interim is accepted at the T2 dial"
       },
-      "n_fills": 1,
-      "state": "HOLDING_AT_T1",
-      "why": "holding at T1: d_ci_gate; n=1 below the 30 floor (T-R3)"
+      "state": "REFUSED",
+      "why": "cost dial ABSENT: no cost schedule for 'AMD.US' on any venue; the registry applies no default and substitutes no nearest match"
+    },
+    "S-BG-10385": {
+      "cost_dial": {
+        "as_of": "2026-09-19",
+        "instrument": "009150.KO",
+        "reason": "no cost schedule for '009150.KO' on any venue; the registry applies no default and substitutes no nearest match",
+        "registry_holds": [
+          "BTC-USD",
+          "CHFSGD.FOREX",
+          "CHFZAR.FOREX",
+          "ISUS",
+          "MXNZAR.FOREX"
+        ],
+        "resolved": false,
+        "unblock": "register a dated cost schedule for this instrument in execution/cost_registry.build_default_registry (a registry act with its own evidence and ruling, addendum 266/267's route); no interim is accepted at the T2 dial"
+      },
+      "state": "REFUSED",
+      "why": "cost dial ABSENT: no cost schedule for '009150.KO' on any venue; the registry applies no default and substitutes no nearest match"
+    },
+    "S-BG-10696": {
+      "cost_dial": {
+        "as_of": "2026-09-19",
+        "instrument": "AIQUY.US",
+        "reason": "no cost schedule for 'AIQUY.US' on any venue; the registry applies no default and substitutes no nearest match",
+        "registry_holds": [
+          "BTC-USD",
+          "CHFSGD.FOREX",
+          "CHFZAR.FOREX",
+          "ISUS",
+          "MXNZAR.FOREX"
+        ],
+        "resolved": false,
+        "unblock": "register a dated cost schedule for this instrument in execution/cost_registry.build_default_registry (a registry act with its own evidence and ruling, addendum 266/267's route); no interim is accepted at the T2 dial"
+      },
+      "state": "REFUSED",
+      "why": "cost dial ABSENT: no cost schedule for 'AIQUY.US' on any venue; the registry applies no default and substitutes no nearest match"
+    },
+    "S-BG-10924": {
+      "cost_dial": {
+        "as_of": "2026-09-19",
+        "instrument": "ATEYY.US",
+        "reason": "no cost schedule for 'ATEYY.US' on any venue; the registry applies no default and substitutes no nearest match",
+        "registry_holds": [
+          "BTC-USD",
+          "CHFSGD.FOREX",
+          "CHFZAR.FOREX",
+          "ISUS",
+          "MXNZAR.FOREX"
+        ],
+        "resolved": false,
+        "unblock": "register a dated cost schedule for this instrument in execution/cost_registry.build_default_registry (a registry act with its own evidence and ruling, addendum 266/267's route); no interim is accepted at the T2 dial"
+      },
+      "state": "REFUSED",
+      "why": "cost dial ABSENT: no cost schedule for 'ATEYY.US' on any venue; the registry applies no default and substitutes no nearest match"
     },
     "S-BG-7669": {
-      "state": "REFUSED",
-      "why": "no cost dial for class 'fx'"
-    },
-    "S-BG-7685": {
-      "state": "REFUSED",
-      "why": "no cost dial for class 'fx'"
-    },
-    "S-BG-7900": {
-      "state": "REFUSED",
-      "why": "no cost dial for class 'fx'"
-    },
-    "S-BG-7903": {
-      "state": "REFUSED",
-      "why": "no cost dial for class 'fx'"
-    },
-    "S-BG-8878": {
       "budget": {
-        "basis": "NOT VIABLE: cost floor GBP5,445 (flat fee vs 5.51bps model at ibkr) exceeds the ceiling GBP1,000 (min of capital and 1% ADV); capacity unmeasured (no dollar volume) \u2014 ceiling falls back to capital alone",
+        "basis": "NOT VIABLE: cost floor GBP2,562 (flat fee vs 11.71bps model at ibkr) exceeds the ceiling GBP1,000 (min of capital and 1% ADV); capacity unmeasured (no dollar volume) \u2014 ceiling falls back to capital alone",
         "ceiling_gbp": 1000.0,
-        "floor_gbp": 5444.65,
+        "floor_gbp": 2561.91,
         "recommended_gbp": null,
         "sizing_fraction": null,
-        "strategy_id": "S-BG-8878",
+        "strategy_id": "S-BG-7669",
         "viable": false
       },
+      "cost": {
+        "dial": {
+          "account_class": "retail_spot",
+          "as_of": "2026-09-19",
+          "at_notional": {
+            "flat_round_trip_bps": 1600.0,
+            "impact_round_trip_bps": 0.0,
+            "notional_usd": 25.0,
+            "total_round_trip_bps": 1623.42
+          },
+          "basis": "cost_registry FX_CHFSGD_IBKR_INTERIM_UNMEASURED@1 (ibkr/retail_spot) as of 2026-09-19 known by 2026-09-19: BUY rate 11.71 + SELL_TO_CLOSE rate 11.71 bps; flat 1600.00 and impact 0.00 bps round trip at USD 25.00 carried beside (R-B, addendum 291)",
+          "buy_rate_bps": 11.71,
+          "dial_bps": 23.42,
+          "instrument": "CHFSGD.FOREX",
+          "known_by": "2026-09-19",
+          "matched_as": "CHFSGD.FOREX",
+          "resolved": true,
+          "schedule": "FX_CHFSGD_IBKR_INTERIM_UNMEASURED@1",
+          "sell_rate_bps": 11.71,
+          "stated_gaps": [
+            "Interim, unmeasured schedule \u2014 no live IBKR forex fill exists for any of these crosses. commission is IBKR's published tier (primary source); spread is a Corwin-Schultz estimate from daily OHLC (derived from data), not a quoted or filled spread; slippage, market_impact and custody are not modelled (0.0, not measured at zero).",
+            "The USD 2.00 per-order commission minimum dominates below ~USD 100k notional, so the resolved bps understate small-ticket cost \u2014 the same flat-fee distortion recorded for ISUS and Kraken open item #37.",
+            "Routing gap, stated not guessed: IBKR may execute an exotic cross synthetically as two USD legs, which would roughly double commission and change the effective spread. Modelled here as a single direct pair; a real fill's decomposition replaces this."
+          ],
+          "venue": "ibkr"
+        },
+        "margin": null,
+        "pool_dial": {
+          "dial_bps": 23.42,
+          "member_dials_bps": {
+            "S-BG-7669": 23.42,
+            "S-BG-7685": 41.14,
+            "S-BG-7900": 58.9
+          },
+          "rule": "min over members (a priori, UNRULED, conservative)",
+          "tightest_member": "S-BG-7669"
+        }
+      },
       "n_fills": 1,
+      "pool": {
+        "heterogeneity": {
+          "computable": false,
+          "df": null,
+          "exceeds_95": null,
+          "i2": null,
+          "members_used": 0,
+          "note": "0 member(s) with n >= 2; Q needs two \u2014 the pool's homogeneity is UNMEASURED, not confirmed",
+          "q": null,
+          "tau2_bps2": null
+        },
+        "own": {
+          "note": "own n = 1: no width exists; (c) is reading one fill",
+          "own_contained_fixed_n": null,
+          "own_hw_bps": null,
+          "own_mean_bps": 29.450000000000003,
+          "own_n": 1
+        },
+        "pool_key": [
+          "stretch_reversion",
+          "ibkr"
+        ],
+        "pool_members": {
+          "S-BG-7669": 1,
+          "S-BG-7685": 0,
+          "S-BG-7900": 0
+        },
+        "pool_refused_reason": null,
+        "pooled_n": 1
+      },
       "state": "HOLDING_AT_T1",
-      "why": "holding at T1: d_ci_gate; n=1 below the 30 floor (T-R3)"
+      "why": "holding at T1: c_shortfall_mean_inside_dial, d_ci_gate; n=1 below the 30 floor (T-R3)"
+    },
+    "S-BG-7685": {
+      "budget": {
+        "basis": "NOT VIABLE: cost floor GBP1,458 (flat fee vs 20.57bps model at ibkr) exceeds the ceiling GBP1,000 (min of capital and 1% ADV); capacity unmeasured (no dollar volume) \u2014 ceiling falls back to capital alone",
+        "ceiling_gbp": 1000.0,
+        "floor_gbp": 1458.43,
+        "recommended_gbp": null,
+        "sizing_fraction": null,
+        "strategy_id": "S-BG-7685",
+        "viable": false
+      },
+      "cost": {
+        "dial": {
+          "account_class": "retail_spot",
+          "as_of": "2026-09-19",
+          "at_notional": {
+            "flat_round_trip_bps": 1600.0,
+            "impact_round_trip_bps": 0.0,
+            "notional_usd": 25.0,
+            "total_round_trip_bps": 1641.14
+          },
+          "basis": "cost_registry FX_CHFZAR_IBKR_INTERIM_UNMEASURED@1 (ibkr/retail_spot) as of 2026-09-19 known by 2026-09-19: BUY rate 20.57 + SELL_TO_CLOSE rate 20.57 bps; flat 1600.00 and impact 0.00 bps round trip at USD 25.00 carried beside (R-B, addendum 291)",
+          "buy_rate_bps": 20.57,
+          "dial_bps": 41.14,
+          "instrument": "CHFZAR.FOREX",
+          "known_by": "2026-09-19",
+          "matched_as": "CHFZAR.FOREX",
+          "resolved": true,
+          "schedule": "FX_CHFZAR_IBKR_INTERIM_UNMEASURED@1",
+          "sell_rate_bps": 20.57,
+          "stated_gaps": [
+            "Interim, unmeasured schedule \u2014 no live IBKR forex fill exists for any of these crosses. commission is IBKR's published tier (primary source); spread is a Corwin-Schultz estimate from daily OHLC (derived from data), not a quoted or filled spread; slippage, market_impact and custody are not modelled (0.0, not measured at zero).",
+            "The USD 2.00 per-order commission minimum dominates below ~USD 100k notional, so the resolved bps understate small-ticket cost \u2014 the same flat-fee distortion recorded for ISUS and Kraken open item #37.",
+            "Routing gap, stated not guessed: IBKR may execute an exotic cross synthetically as two USD legs, which would roughly double commission and change the effective spread. Modelled here as a single direct pair; a real fill's decomposition replaces this."
+          ],
+          "venue": "ibkr"
+        },
+        "margin": null,
+        "pool_dial": {
+          "dial_bps": 23.42,
+          "member_dials_bps": {
+            "S-BG-7669": 23.42,
+            "S-BG-7685": 41.14,
+            "S-BG-7900": 58.9
+          },
+          "rule": "min over members (a priori, UNRULED, conservative)",
+          "tightest_member": "S-BG-7669"
+        }
+      },
+      "n_fills": 0,
+      "pool": {
+        "heterogeneity": {
+          "computable": false,
+          "df": null,
+          "exceeds_95": null,
+          "i2": null,
+          "members_used": 0,
+          "note": "0 member(s) with n >= 2; Q needs two \u2014 the pool's homogeneity is UNMEASURED, not confirmed",
+          "q": null,
+          "tau2_bps2": null
+        },
+        "own": {
+          "note": "no own fills \u2014 nothing to contain",
+          "own_contained_fixed_n": null,
+          "own_hw_bps": null,
+          "own_mean_bps": null,
+          "own_n": 0
+        },
+        "pool_key": [
+          "stretch_reversion",
+          "ibkr"
+        ],
+        "pool_members": {
+          "S-BG-7669": 1,
+          "S-BG-7685": 0,
+          "S-BG-7900": 0
+        },
+        "pool_refused_reason": null,
+        "pooled_n": 1
+      },
+      "state": "HOLDING_AT_T1",
+      "why": "holding at T1: a_parity_streak_unbroken, b_trade_count_in_range, c_shortfall_mean_inside_dial, d_ci_gate; n=1 below the 30 floor (T-R3)"
+    },
+    "S-BG-7900": {
+      "budget": {
+        "basis": "NOT VIABLE: cost floor GBP1,019 (flat fee vs 29.45bps model at ibkr) exceeds the ceiling GBP1,000 (min of capital and 1% ADV); capacity unmeasured (no dollar volume) \u2014 ceiling falls back to capital alone",
+        "ceiling_gbp": 1000.0,
+        "floor_gbp": 1018.68,
+        "recommended_gbp": null,
+        "sizing_fraction": null,
+        "strategy_id": "S-BG-7900",
+        "viable": false
+      },
+      "cost": {
+        "dial": {
+          "account_class": "retail_spot",
+          "as_of": "2026-09-19",
+          "at_notional": {
+            "flat_round_trip_bps": 1600.0,
+            "impact_round_trip_bps": 0.0,
+            "notional_usd": 25.0,
+            "total_round_trip_bps": 1658.9
+          },
+          "basis": "cost_registry FX_MXNZAR_IBKR_INTERIM_UNMEASURED@1 (ibkr/retail_spot) as of 2026-09-19 known by 2026-09-19: BUY rate 29.45 + SELL_TO_CLOSE rate 29.45 bps; flat 1600.00 and impact 0.00 bps round trip at USD 25.00 carried beside (R-B, addendum 291)",
+          "buy_rate_bps": 29.45,
+          "dial_bps": 58.9,
+          "instrument": "MXNZAR.FOREX",
+          "known_by": "2026-09-19",
+          "matched_as": "MXNZAR.FOREX",
+          "resolved": true,
+          "schedule": "FX_MXNZAR_IBKR_INTERIM_UNMEASURED@1",
+          "sell_rate_bps": 29.45,
+          "stated_gaps": [
+            "Interim, unmeasured schedule \u2014 no live IBKR forex fill exists for any of these crosses. commission is IBKR's published tier (primary source); spread is a Corwin-Schultz estimate from daily OHLC (derived from data), not a quoted or filled spread; slippage, market_impact and custody are not modelled (0.0, not measured at zero).",
+            "The USD 2.00 per-order commission minimum dominates below ~USD 100k notional, so the resolved bps understate small-ticket cost \u2014 the same flat-fee distortion recorded for ISUS and Kraken open item #37.",
+            "Routing gap, stated not guessed: IBKR may execute an exotic cross synthetically as two USD legs, which would roughly double commission and change the effective spread. Modelled here as a single direct pair; a real fill's decomposition replaces this."
+          ],
+          "venue": "ibkr"
+        },
+        "margin": null,
+        "pool_dial": {
+          "dial_bps": 23.42,
+          "member_dials_bps": {
+            "S-BG-7669": 23.42,
+            "S-BG-7685": 41.14,
+            "S-BG-7900": 58.9
+          },
+          "rule": "min over members (a priori, UNRULED, conservative)",
+          "tightest_member": "S-BG-7669"
+        }
+      },
+      "n_fills": 0,
+      "pool": {
+        "heterogeneity": {
+          "computable": false,
+          "df": null,
+          "exceeds_95": null,
+          "i2": null,
+          "members_used": 0,
+          "note": "0 member(s) with n >= 2; Q needs two \u2014 the pool's homogeneity is UNMEASURED, not confirmed",
+          "q": null,
+          "tau2_bps2": null
+        },
+        "own": {
+          "note": "no own fills \u2014 nothing to contain",
+          "own_contained_fixed_n": null,
+          "own_hw_bps": null,
+          "own_mean_bps": null,
+          "own_n": 0
+        },
+        "pool_key": [
+          "stretch_reversion",
+          "ibkr"
+        ],
+        "pool_members": {
+          "S-BG-7669": 1,
+          "S-BG-7685": 0,
+          "S-BG-7900": 0
+        },
+        "pool_refused_reason": null,
+        "pooled_n": 1
+      },
+      "state": "HOLDING_AT_T1",
+      "why": "holding at T1: b_trade_count_in_range, c_shortfall_mean_inside_dial, d_ci_gate; n=1 below the 30 floor (T-R3)"
+    },
+    "S-BG-7903": {
+      "budget": {
+        "basis": "NOT VIABLE: cost floor GBP1,019 (flat fee vs 29.45bps model at ibkr) exceeds the ceiling GBP1,000 (min of capital and 1% ADV); capacity unmeasured (no dollar volume) \u2014 ceiling falls back to capital alone",
+        "ceiling_gbp": 1000.0,
+        "floor_gbp": 1018.68,
+        "recommended_gbp": null,
+        "sizing_fraction": null,
+        "strategy_id": "S-BG-7903",
+        "viable": false
+      },
+      "cost": {
+        "dial": {
+          "account_class": "retail_spot",
+          "as_of": "2026-09-19",
+          "at_notional": {
+            "flat_round_trip_bps": 1600.0,
+            "impact_round_trip_bps": 0.0,
+            "notional_usd": 25.0,
+            "total_round_trip_bps": 1658.9
+          },
+          "basis": "cost_registry FX_MXNZAR_IBKR_INTERIM_UNMEASURED@1 (ibkr/retail_spot) as of 2026-09-19 known by 2026-09-19: BUY rate 29.45 + SELL_TO_CLOSE rate 29.45 bps; flat 1600.00 and impact 0.00 bps round trip at USD 25.00 carried beside (R-B, addendum 291)",
+          "buy_rate_bps": 29.45,
+          "dial_bps": 58.9,
+          "instrument": "MXNZAR.FOREX",
+          "known_by": "2026-09-19",
+          "matched_as": "MXNZAR.FOREX",
+          "resolved": true,
+          "schedule": "FX_MXNZAR_IBKR_INTERIM_UNMEASURED@1",
+          "sell_rate_bps": 29.45,
+          "stated_gaps": [
+            "Interim, unmeasured schedule \u2014 no live IBKR forex fill exists for any of these crosses. commission is IBKR's published tier (primary source); spread is a Corwin-Schultz estimate from daily OHLC (derived from data), not a quoted or filled spread; slippage, market_impact and custody are not modelled (0.0, not measured at zero).",
+            "The USD 2.00 per-order commission minimum dominates below ~USD 100k notional, so the resolved bps understate small-ticket cost \u2014 the same flat-fee distortion recorded for ISUS and Kraken open item #37.",
+            "Routing gap, stated not guessed: IBKR may execute an exotic cross synthetically as two USD legs, which would roughly double commission and change the effective spread. Modelled here as a single direct pair; a real fill's decomposition replaces this."
+          ],
+          "venue": "ibkr"
+        },
+        "margin": null,
+        "pool_dial": {
+          "dial_bps": 58.9,
+          "member_dials_bps": {
+            "S-BG-7903": 58.9
+          },
+          "rule": "min over members (a priori, UNRULED, conservative)",
+          "tightest_member": "S-BG-7903"
+        }
+      },
+      "n_fills": 0,
+      "pool": {
+        "heterogeneity": {
+          "computable": false,
+          "df": null,
+          "exceeds_95": null,
+          "i2": null,
+          "members_used": 0,
+          "note": "0 member(s) with n >= 2; Q needs two \u2014 the pool's homogeneity is UNMEASURED, not confirmed",
+          "q": null,
+          "tau2_bps2": null
+        },
+        "own": {
+          "note": "no own fills \u2014 nothing to contain",
+          "own_contained_fixed_n": null,
+          "own_hw_bps": null,
+          "own_mean_bps": null,
+          "own_n": 0
+        },
+        "pool_key": [
+          "stoch_rsi",
+          "ibkr"
+        ],
+        "pool_members": {
+          "S-BG-7903": 0
+        },
+        "pool_refused_reason": null,
+        "pooled_n": 0
+      },
+      "state": "HOLDING_AT_T1",
+      "why": "holding at T1: b_trade_count_in_range, c_shortfall_mean_inside_dial, d_ci_gate; n=0 below the 30 floor (T-R3)"
+    },
+    "S-BG-8878": {
+      "cost_dial": {
+        "as_of": "2026-09-19",
+        "instrument": "ABBN.SW",
+        "reason": "no cost schedule for 'ABBN.SW' on any venue; the registry applies no default and substitutes no nearest match",
+        "registry_holds": [
+          "BTC-USD",
+          "CHFSGD.FOREX",
+          "CHFZAR.FOREX",
+          "ISUS",
+          "MXNZAR.FOREX"
+        ],
+        "resolved": false,
+        "unblock": "register a dated cost schedule for this instrument in execution/cost_registry.build_default_registry (a registry act with its own evidence and ruling, addendum 266/267's route); no interim is accepted at the T2 dial"
+      },
+      "state": "REFUSED",
+      "why": "cost dial ABSENT: no cost schedule for 'ABBN.SW' on any venue; the registry applies no default and substitutes no nearest match"
     }
   }
 }

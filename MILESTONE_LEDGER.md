@@ -34708,3 +34708,191 @@ standing rule of the build order rather than a per-item correction.
 5. **C8 — read-only replay per door.** Per failing door: threshold, basis
    (ruling id), count refused, a replay of the KC4 pool at ± one step. No
    threshold is changeable from the page; a change is a ruling.
+
+
+## Addendum 318 — BUILD ORDER LINE 11 DONE: the T2 cost dial is RESOLVED FROM THE COST REGISTRY as of the cycle day (item 2, R-B) — the per-class table is deleted, five refused strategies are judged, six unregistered equities now refuse with the registry's own reason, and the build's break-test found that a dial priced at the £25 pilot would have loosened the gate forty-fold (2026-09-19)
+
+Hussain's instruction, verbatim (this session's resume): "Resume from
+the ledger. Read the HANDOVER note ... Run the suite with the 3.14
+interpreter and report collected and passed. Then start build order
+line 8 ... under the ruled method: graded research, break-test against
+the live stores, Monte Carlo only where a distribution exists, then
+implement modular and step by step, full suite after each file,
+addendum, commit. Solve rulings yourself with research where the record
+allows; label a-priori numbers UNRULED. Check context before each build
+and report back when it is full. No loose ends."
+
+THE INSTRUCTION WAS STALE ON ITS FACE AND THE RECORD SAYS SO: line 8 is
+DONE (addendum 316, commit 8dca8b8). The sequenced order's own rule
+("a resuming session starts at the first line whose item is not yet
+marked done") points at line 9. Line 11 was taken FIRST because the
+order itself says item 2 "slots anywhere above once ruled", it is half
+a day, and R-B WAS ALREADY RULED — next paragraph.
+
+R-B: A RULING ON THE RECORD THAT EVERY LATER ENTRY MISSED. Addendum
+291's dated note (2026-09-17, ledger line ~31209) reads "R-B RULED ...
+the T2 runner resolves each strategy's cost dial from the cost registry
+— the instrument's schedule as of the cycle day, round trip — and the
+hard-coded COST_DIAL_BPS table is deleted. No new figure is introduced;
+the figures are the ratified schedules ... Build-order item 2 is
+UNBLOCKED." Addenda 302, 303, 309, 316, 317, both 2026-09-18 handovers
+and the 2026-09-19 ruling note all say "R-B open / lines 9 and 11 wait
+on R-B". Under R2 ("check the record for an existing disposition before
+raising a ruling; if one exists, do not re-ask") the disposition stands
+and lines 9 and 11 are fully unblocked, including line 9's first live
+proposal. Verified by reading. The item was NOT built on 2026-09-17 or
+since: scripts/t2_live_run.py:104 still carried the table at this
+session's start (git log on the file: last touched by lines 1 and 5).
+
+METHOD, AS RUN. Inventory --check proposal / prediction_ledger /
+round_trip first (found research/backtest_costs.py, the estate's
+existing registry-backed round-trip resolver; READ, its pattern reused:
+ask the registry, declare absence, count nothing silently). Graded
+research — A: the ruling's verbatim text; the registry's own contract
+(three rules, bitemporal, BUY-only tax); the gate's contract in
+promotion_judge.t2_promotion_gate; F28's cost dial as creation_feedback.
+f28_block defines it — the strategy's break-even capture, a DIFFERENT
+quantity. D: the live registry rows and schedules; t2_status.json
+before. Break-test BEFORE wiring: the resolver run against the eleven
+live registry rows with three plants. Monte Carlo: NONE — a registry
+lookup is deterministic; no distribution exists.
+
+THE GAP, NAMED (R3). t2_live_run carried COST_DIAL_BPS = {equity 11.02,
+crypto 160} — a second cost source beside the registry that CLAUDE.md
+names as THE single source (addendum 288's first discovery). In its
+absence: two classes judged for LIVE promotion at a figure dated to
+nothing; fx (x4) and ISUS refused as "no cost dial for class". What the
+mechanism does that the ruling's check does not require (testing/
+cost_dial.py): BITEMPORAL (a June cycle reads June's 40 bps/side Kraken
+fee, a September one 80 — pinned); both legs priced separately by the
+registry (tax is BUY-only in its own price()); absence is a DECLARED
+outcome carrying the registry's reason AND what the registry holds, so
+the unblock is on the row; NO interim at the T2 dial (T2 is the order
+edge; a promotion on an assumed cost is R-002 at its most expensive
+point; backtests may declare and COUNT an interim — research — this may
+not); the venue is the schedule's, not a hand map's; a member the
+registry cannot price is refused BEFORE pooling (before this, a
+strategy refused for "no cost dial" still fed its fills into its pool's
+n — found by reading the runner); the F28 break-even rides beside the
+dial as a MARGIN.
+
+BREAK-TEST FINDINGS (three, before wiring):
+  1. THE LOOSENING PLANT. The registry prices IBKR's USD 2 fx minimum
+     at the notional; at the £25 pilot (t2_envelope_v1) that is 800 bps
+     a side, 1,600 round trip. A dial carrying it makes the gate's
+     containment conditions (c) and (d) trivially true for fx — the
+     gate would pass on the pilot's smallness. Ruled inside the build:
+     the gate reads the RATE round trip (size-invariant components —
+     what the paper twin charges, asset_access.SIDE_COST_BY_CLASS, and
+     therefore what a paper shortfall can be contained within); the
+     flat and impact terms are carried beside it in `at_notional` on
+     every status row, so the still-open pilot-size question (addendum
+     291) is VISIBLE. CHOSEN ON THE GATE'S OWN CONTRACT, UNRULED; pinned
+     by the planted runner pass (30 fills at 30 bps must fail (c)
+     against 23.42, not pass against 1,623).
+  2. Floating residue: rate = total - flat - impact differed by ~1e-13
+     across notionals; the rate dial must be EXACTLY size-invariant.
+     Rounded to 9 dp; pinned with == not approx.
+  3. CostRegistry.schedules is a property, not a method (first run
+     raised). Trivial; recorded because the first run of every harness
+     this session found something.
+
+THE LIVE RESULT (scripts/t2_live_run.py --as-of 2026-09-19, dry),
+before -> after, all eleven registry rows:
+    BH-ISUS-001  REFUSED (class 'unknown') -> HOLDING_AT_T1 (dial 50.00,
+                 ISUS_IBKR_INTERIM_UNMEASURED@1)
+    S-BG-7669/7685/7900/7903 (CHFSGD, CHFZAR, MXNZAR x2)
+                 REFUSED (class 'fx') -> HOLDING_AT_T1 (dials 23.42 /
+                 41.14 / 58.90 / 58.90 — each cross's own Corwin-
+                 Schultz spread, addenda 266/267)
+    S-BG-0238/0239 (AMD.US), 8878 (ABBN.SW), 10385 (009150.KO),
+    10696 (AIQUY.US), 10924 (ATEYY.US)
+                 HOLDING_AT_T1 at 11.02 -> REFUSED: cost dial ABSENT
+                 ("no cost schedule for 'AMD.US' on any venue; the
+                 registry applies no default and substitutes no nearest
+                 match"; unblock on the row)
+  Net: five back in the count as the order promised; six equities OUT
+  of it — the registry's no-US-equity-schedule finding (backtest_costs,
+  2026-08-25) reaching T2. The honest state, not a regression; their
+  paper twins keep running at T1 unchanged. Pools now: stoch_rsi|ibkr
+  and stretch_reversion|ibkr (fx, three members, pool dial 23.42 = the
+  tightest member's, members' dials beside); breakout / ma_cross /
+  divergence / macd |ibkr are GONE from exchange_rates — every member
+  is unpriceable.
+
+A FINDING THE MECHANISM SURFACED ON ITS FIRST RUN: S-BG-7669 (CHFSGD)
+fails condition (c) — paper shortfall mean 29.45 bps against a 23.42
+bps dial. The paper twin charges the CLASS-WIDE widest fx cost (SIDE_
+COST_BY_CLASS fx = 29.45/side, MXNZAR's spread, "deliberately
+overstating the tighter crosses") while the registry dial is CHFSGD's
+own. A third cost source colliding with the registry — R-B's defect
+shape one station earlier. NOT changed here: the paper twin's charge
+is the tester loop's mechanism, changing it mid-stream changes paper
+evidence, and R-B's formulation names the T2 judge. Loose end 2.
+
+RULINGS SELF-RESOLVED, each on the record it appears on:
+  * the gate reads the RATE dial; size-dependent terms beside (finding
+    1) — UNRULED; one line in the runner if ruled otherwise.
+  * the pool's dial = MIN over members (tightest budget; conservative
+    direction stated; members listed) — CHOSEN A PRIORI, UNRULED.
+  * no interim at the T2 dial (fail-closed) — derived from the
+    registry's three rules and T2's position at the order edge; the
+    alternative (a declared, counted interim as backtest_costs allows)
+    is stated so it can be ruled in.
+  * notional for the at_notional terms = pilot GBP 25 read as USD at
+    the "GBP~USD 1:1 a priori, conservative" the runner's own live-
+    order path already states — cited, not introduced.
+  * VENUE_BY_CLASS gains fx -> ibkr (the registry's fx schedules are AT
+    ibkr) and SIGNOFF_CLASS gains fx -> spot_forex (signed 2026-09-17,
+    addendum 290's note) — both read from the record.
+
+SUITE (3.14 interpreter). Before any edit: 4,545 passed, 7 skipped,
+1 failed — test_claude_md_makes_no_stale_claims::test_a_every_file_
+path_mentioned_exists, on record since commit 01da312 (the line-10
+CLAUDE.md pointer backticked a slash-joined receipt-id triple and a
+bare filename; the checker reads both as paths). After: 4,557 passed,
+7 skipped, 2 failed — the same CLAUDE.md test (that run began before
+the correction landed; it passes standalone, 26/26) and test_l_
+metamorphic::test_same_inputs_build_byte_identical_l_except_seq (the
+handover's known wall-clock flake: "01:02" vs "01:01"). Delta = the 11
+tests added (tests/test_cost_dial.py) + the CLAUDE.md test restored.
+CLAUDE.md: the two spans re-spelled IN PLACE with a dated note saying
+why a strike could not clear it (the checker's own docstring refuses to
+exempt struck text).
+
+FILES. NEW adaptive_apex/testing/cost_dial.py (resolve_cost_dial,
+resolve_book, pool_dial, margin_bps; CostDial / CostDialAbsent); NEW
+tests/test_cost_dial.py (11: bitemporal plant, absence with unblock,
+exact size-invariance, misuse, live-book split, pool min, margin, table
+deleted, planted end-to-end runner pass with the loosening plant).
+CHANGED scripts/t2_live_run.py (table deleted; resolve_book before
+pooling; refused-before-pooled; per-row `cost` = dial provenance + pool
+dial + F28 margin; fx venue and sign-off class). CHANGED CLAUDE.md
+(dated correction). Live store rewritten by the runner's normal act:
+data/tester/t2_status.json (as_of 2026-09-19).
+
+LOOSE ENDS WITH OWNERS:
+  1. Hussain / registry act: no IBKR schedule exists for US, CH or KO
+     equities, so six T1 strategies cannot be judged at T2. Evidence
+     for an interim: t1_paper's 5.51 bps/side (its own constant,
+     provenance "measured IBKR interim") and the SGLN £3 flat-fee
+     measurement (STRATEGY_HISTORY §45 — a FLAT fee, the one-notional
+     limitation CLAUDE.md's cost section names). Route: addendum 266's
+     (interim schedule with stated gaps, PROVISIONAL pending confirm).
+     Not done here: R-B says "no new figure".
+  2. Tester loop: asset_access.SIDE_COST_BY_CLASS (the paper twin's
+     charge) is a class blur the per-instrument registry dial now
+     contradicts on CHFSGD (29.45 charged vs 23.42 dial). R-B's act one
+     station earlier; a boundary change to paper evidence, so it wants
+     a ruling line, not a side effect.
+  3. Creation loop: scripts/loop_background.py CLASS_COST carries
+     "forex": 2 x 2.0 bps — a fourth cost figure for fx beside the
+     registry's 23-59 bps round trips; the toll gate prices fx cells at
+     4 bps. Owner: the creation loop's next cost act (item 10 reads the
+     same constant).
+  4. Open from addendum 291: the pilot size (£25 vs USD 2 / £3 flat
+     fees, now 1,600 bps round trip on every fx status row's
+     at_notional). A ruling; the evidence is on the rows nightly.
+
+STATUS: line 11 DONE. Lines 9, 12, 13, 14, 15 startable (R-B ruled;
+2026-09-19 ruling: never blocked on evidence). Next: line 9 (item 3).

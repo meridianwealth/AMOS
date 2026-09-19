@@ -23,6 +23,13 @@ return router's food.
 
 Usage:
     python scripts/t2_live_run.py --as-of 2026-09-03 [--live]
+
+Dated note, 2026-09-19 (build order line 11, item 2, R-B): the cost dial
+is resolved per strategy from the cost registry as of `--as-of`, round
+trip (`testing/cost_dial.py`); the per-class table is gone. A strategy
+whose instrument the registry cannot price is REFUSED with the
+registry's reason and is keyed to no pool. Every status row carries
+`cost`: the dial's provenance, the pool's dial, and the F28 margin.
 """
 
 from __future__ import annotations
@@ -50,8 +57,13 @@ REG = REPO / "data" / "tester" / "registry.jsonl"
 LIVE_ORDERS = REPO / "data" / "tester" / "live_orders.jsonl"
 
 #: Execution venue per asset class — the registry's own rule: Kraken is
-#: crypto's TRADING venue (never its data vendor); IBKR carries equities.
-VENUE_BY_CLASS = {"crypto": "kraken", "equity": "ibkr"}
+#: crypto's TRADING venue (never its data vendor); IBKR carries equities
+#: and, from 2026-09-19 (build order line 11), fx — the registry's three
+#: fx-cross schedules are registered AT ibkr (addenda 266/267), and this
+#: map lacking fx is why fx strategies could be keyed to no pool. Used
+#: for POOLING and the live-order transport; the cost DIAL takes its
+#: venue from the schedule that resolves (`testing/cost_dial.py`).
+VENUE_BY_CLASS = {"crypto": "kraken", "equity": "ibkr", "fx": "ibkr"}
 
 
 def _live_order(instrument: str, cls: str, notional_gbp: float,
@@ -96,12 +108,48 @@ ENVELOPE = REPO / "data" / "tester" / "t2_envelope_v1.json"
 OUT = REPO / "data" / "tester" / "t2_status.json"
 
 #: The dossier-class name the sign-off record uses, per asset class.
-SIGNOFF_CLASS = {"equity": "spot_equity", "crypto": "spot_crypto"}
+#: spot_forex signed 2026-09-17 (addendum 290's dated note).
+SIGNOFF_CLASS = {"equity": "spot_equity", "crypto": "spot_crypto",
+                 "fx": "spot_forex"}
 
-#: F28 cost dial per class, bps — R1: the declared paper charge doubled
-#: round-trip (equity 5.51x2, crypto 80x2), the same interims the ruled
-#: arithmetic quoted ("a 40 bps dial" for equities' order of magnitude).
-COST_DIAL_BPS = {"equity": 2 * 5.51, "crypto": 2 * 80.0}
+# R-B RULED 2026-09-17 (addendum 291's dated note), built 2026-09-19
+# (build order line 11, item 2): the per-class COST_DIAL_BPS table that
+# stood here — {"equity": 2 * 5.51, "crypto": 2 * 80.0}, a second cost
+# source beside the registry — is DELETED. Each strategy's dial is now
+# resolved from `execution/cost_registry.py` as of the cycle day, round
+# trip, by `testing/cost_dial.py`; an instrument the registry cannot
+# price is REFUSED with the registry's own reason and the unblock named.
+from adaptive_apex.testing.cost_dial import (           # noqa: E402
+    margin_bps, pool_dial, resolve_book)
+
+#: Notional the size-dependent registry terms (flat commission, impact)
+#: are priced at for the status row: the envelope's pilot notional, GBP
+#: read as USD at the same "GBP~USD 1:1 a priori, conservative" the live
+#: order path below already states. The gate reads the RATE dial, which
+#: this does not touch (see cost_dial's module note).
+GBP_USD_A_PRIORI = 1.0
+PASSES = REPO / "data" / "loop_state" / "bg_passes.jsonl"
+
+
+def _f28_breakeven_bps(sid: str) -> float | None:
+    """The strategy's F28 cost dial from its creation pass row — gross
+    capture per round trip, the cost at which net capture is zero
+    (`creation_feedback.f28_block`). None where no pass row carries one:
+    a gap, never a zero."""
+    if not PASSES.exists():
+        return None
+    for line in PASSES.read_text(encoding="utf-8").splitlines():
+        if not line.strip():
+            continue
+        try:
+            row = json.loads(line)
+        except json.JSONDecodeError:
+            continue
+        if row.get("strategy_id") == sid:
+            f28 = row.get("f28") or {}
+            v = f28.get("cost_dial_bps")
+            return float(v) if v is not None else None
+    return None
 
 
 def _parity_streak_unbroken(sid: str) -> bool:
@@ -203,8 +251,22 @@ def main() -> int:
                 for s in strategies}
     fills_by_sid = {s["strategy_id"]: _paper_fills_bps(s["strategy_id"])
                     for s in strategies}
+    # R-B (line 11): the dial per strategy from the registry, as of the
+    # cycle day, BEFORE pooling — a member the registry cannot price has
+    # no budget to be contained within, so it is refused here and keyed
+    # to no pool (before this, a strategy refused for "no cost dial"
+    # still contributed its fills to its pool's n).
+    dials, dial_absent = resolve_book(
+        strategies, on=args.as_of,
+        notional_usd=float(envelope["pilot_notional_gbp"]) * GBP_USD_A_PRIORI,
+        legs_of=legs_of)
+    for sid, gap in dial_absent.items():
+        status[sid] = {"state": "REFUSED",
+                       "why": f"cost dial ABSENT: {gap.reason[:160]}",
+                       "cost_dial": gap.as_record()}
+    priceable = [s for s in strategies if s["strategy_id"] in dials]
     pools, key_of, pool_refused = pool_shortfalls(
-        strategies, fills_by_sid, class_of=class_of,
+        priceable, fills_by_sid, class_of=class_of,
         venue_by_class=VENUE_BY_CLASS)
     # T-R8 wired (item 14 S2, 2026-09-18): the measured paper/live
     # exchange rate per pool, both sides T-R3-gated; recorded beside the
@@ -216,22 +278,29 @@ def main() -> int:
                    LIVE_ORDERS.read_text(encoding="utf-8").splitlines()
                    if l.strip()] if LIVE_ORDERS.exists() else [])
     _live_by_sid, _live_without = live_shortfalls(_live_rows)
-    _dial_by_key = {}
+    # ONE dial per pool for the pooled CI: the tightest member's (cost_dial.
+    # pool_dial — min over members, a priori, UNRULED, conservative), with
+    # every member's own dial recorded beside it.
+    _members_by_key = {}
     for _sid, _key in key_of.items():
-        _d = COST_DIAL_BPS.get(class_of.get(_sid) or "")
-        if _d is not None:
-            _dial_by_key[tuple(_key)] = _d
+        _members_by_key.setdefault(tuple(_key), {})[_sid] = dials[_sid]
+    _pool_dial_by_key = {k: pool_dial(m) for k, m in _members_by_key.items()}
+    _dial_by_key = {k: v["dial_bps"] for k, v in _pool_dial_by_key.items()
+                    if v is not None}
     exchange_rates = measure_exchange_rates(
         pools=pools, key_of=key_of, live_by_sid=_live_by_sid,
         dial_by_key=_dial_by_key, on=args.as_of)
-    for s in strategies:
+    for s in priceable:
         sid = s["strategy_id"]
         cls = class_of[sid] or "unknown"
-        dial = COST_DIAL_BPS.get(cls)
-        if dial is None:
-            status[sid] = {"state": "REFUSED",
-                           "why": f"no cost dial for class {cls!r}"}
-            continue
+        dial_rec = dials[sid]
+        dial = dial_rec.dial_bps
+        cost_report = {
+            "dial": dial_rec.as_record(),
+            "pool_dial": _pool_dial_by_key.get(tuple(key_of[sid]))
+            if sid in key_of else None,
+            "margin": margin_bps(_f28_breakeven_bps(sid), dial_rec),
+        }
         fills = fills_by_sid[sid]
         budget = _budget_for(s, cls, dial)
         pool = pools.get(key_of.get(sid))
@@ -260,12 +329,13 @@ def main() -> int:
         if not gate.passed:
             status[sid] = {"state": "HOLDING_AT_T1", "why": gate.reason,
                            "n_fills": len(fills), "budget": budget,
-                           "pool": pool_report}
+                           "pool": pool_report, "cost": cost_report}
             continue
         try:
             require_authority(SIGNOFF_CLASS.get(cls, cls))
         except LiveGateClosed as exc:
-            status[sid] = {"state": "REFUSED", "why": str(exc)[:200]}
+            status[sid] = {"state": "REFUSED", "why": str(exc)[:200],
+                           "cost": cost_report}
             continue
         order = {"strategy_id": sid, "instrument": legs_of(s)[0],
                  "notional_gbp": envelope["pilot_notional_gbp"],
@@ -275,9 +345,11 @@ def main() -> int:
                                       envelope["pilot_notional_gbp"],
                                       sid, args.as_of)
             status[sid]["pool"] = pool_report
+            status[sid]["cost"] = cost_report
         else:
             status[sid] = {"state": "READY_AWAITING_LIVE_FLAG",
                            "dry_order": order, "pool": pool_report,
+                           "cost": cost_report,
                            "note": "transport wired (live_factory -> "
                                    "submit_order); --live is the "
                                    "operator's act, never the loop's"}

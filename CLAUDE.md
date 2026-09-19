@@ -445,4 +445,15 @@ item 14 S3-S5 + 1b; ledger addendum 317):* one pointer.
 
 | Question | Where the answer lives |
 |---|---|
-| **Is each loop FILLING its ledgers, learning from its OWN ledger, and learning from the OTHER loops' — tonight?** | `adaptive_apex/health/loop_stages.py` (stores DERIVED from each loop's import closure, never listed; eligibility from `data/health/loop_stage_snapshots.jsonl`); nine DOUBLE_LOOP receipts a night, `H32.<loop>.stage3_filling / stage4_self / stage5_cross`; the report line `LOOP LEARNING STAGES (item 14 S3-S5):` and `data/health/loop_stages.json`. A SKIPPED question or a SILENT lens now files a work order on persistence (`receipt_findings.py`, part 1b) — "not graded" is a condition, not a silence |
+| **Is each loop FILLING its ledgers, learning from its OWN ledger, and learning from the OTHER loops' — tonight?** | `adaptive_apex/health/loop_stages.py` (stores DERIVED from each loop's import closure, never listed; eligibility from `data/health/loop_stage_snapshots.jsonl`); nine DOUBLE_LOOP receipts a night, `H32.<loop>.stage3_filling`, `H32.<loop>.stage4_self`, `H32.<loop>.stage5_cross`; the report line `LOOP LEARNING STAGES (item 14 S3-S5):` and `data/health/loop_stages.json`. A SKIPPED question or a SILENT lens now files a work order on persistence (`adaptive_apex/health/receipt_findings.py`, part 1b) — "not graded" is a condition, not a silence |
+
+*Dated correction, 2026-09-19 (append):* two backticked spans in the
+2026-09-18 line-10 pointer above were re-spelled in place, not struck —
+`tests/test_claude_md_makes_no_stale_claims.py` reads every backticked
+span with a slash or a code suffix as a path and, by its own docstring,
+refuses to exempt struck text, so a strike could not have cleared it.
+The three receipt ids written as one slash-joined span became three
+separate spans, and the bare receipt_findings filename became its full
+path under `adaptive_apex/health/`. Neither claim changed. The
+failure was on record from that pointer's commit (01da312) and was found
+by this session's pre-edit suite run.
