@@ -605,3 +605,13 @@ if the replay is ever read as more than a read-only sensitivity.
 | C10 read-only inspectors | after C9 |
 | Q1 / Q2, B-016's evidence-points currency, B-076 (Hussain) | open |
 | CR-031 … CR-041 signatures | Hussain |
+
+
+# ADDENDUM 20 — 2026-09-19, fifth session: C9 DONE
+
+| Item | Now |
+|---|---|
+| C9 learning-from-failures surface | **DONE** — `L.failureLearning` (**CR-042 PROPOSED**): one line per mechanism from its own record, learned only where the effect is measured; on the strategies page under A9/A10; MC gate `scripts/mc_failure_learning.py` |
+| C10 read-only inspectors | next (the last Tier C item) |
+| Q1 / Q2, B-016's evidence-points currency, B-076 (Hussain) | open |
+| CR-031 … CR-042 signatures | Hussain |

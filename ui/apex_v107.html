@@ -2382,6 +2382,20 @@ function lrnRows(){const k=lrnCards();
  const cards=k.cards.map(c=>row(lrnEsc(c.label)+((c.spec_learners||[]).length?' — '+lrnEsc(c.spec_learners.join('; ')):''),lrnLine(c),lrnEsc(c.word||'not graded'),LRNTONE[c.word]||'wa')).join('');
  const un=(k.unmeasured_learners||[]).map(u=>row(lrnEsc(u.name),lrnEsc(u.why),'unmeasured','wa')).join('');
  return cards+un;}
+/* C9 (2026-09-19, CR-042): what each loop DID with its failures - failed -> response -> effect, every
+   field from the mechanism's own record (L.failureLearning). A status is one of three words the emitter
+   chose from its stores; the page assigns none, grades none, and states the key's absence. */
+const FLWORD={learned:'learned',recorded_only:'recorded only',waiting:'waiting'};
+const FLTONE={learned:'up',recorded_only:'wa',waiting:''};
+function flObj(){return (typeof L!=='undefined'&&L.failureLearning&&Array.isArray(L.failureLearning.lines))?L.failureLearning:null;}
+function flBadge(){const k=flObj();if(!k)return 'not emitted';const c=k.counts||{},p=[];if(c.learned)p.push(c.learned+' learned');if(c.recorded_only)p.push(c.recorded_only+' recorded only');if(c.waiting)p.push(c.waiting+' waiting');return p.join(' \u00b7 ')||'no line emitted';}
+function flTone(){const k=flObj();if(!k)return 'wa';const c=k.counts||{};return c.recorded_only?'wa':(c.learned?'up':'wa');}
+function flRows(){const k=flObj();
+ if(!k)return row('Learning from failures','L.failureLearning not emitted this tick \u2014 no response is drawn in its place','not emitted','wa');
+ const ls=k.lines.map(l=>row(lrnEsc(l.loop)+' \u00b7 '+lrnEsc(String(l.key).replace('_',' '))+' \u2014 '+lrnEsc(l.failed),'response: '+lrnEsc(l.response)+' \u00b7 effect: '+lrnEsc(l.effect)+' \u00b7 '+lrnEsc(l.src)+(l.on?' \u00b7 '+lrnEsc(l.on):''),FLWORD[l.status]||lrnEsc(l.status),FLTONE[l.status]===undefined?'wa':FLTONE[l.status])).join('');
+ const ab=(k.absent||[]).length?row('Stores absent',lrnEsc((k.absent||[]).join(', '))+' \u2014 no line is drawn for an absent store','absent','wa'):'';
+ return ls+ab;}
+function flShelf(){return shelf('What the loop learned from its failures','failed \u2192 response \u2192 effect, each from the mechanism\u2019s own record; learned only where the effect is measured',flBadge(),flTone(),flRows());}
 function lrnGrid(){const k=lrnCards();if(!k)return `<span style="grid-column:1/-1;color:var(--mut)">L.learnerCards not emitted this tick — nothing is drawn in its place</span>`;
  return k.cards.map(c=>`<span style="color:var(--mut)">${lrnEsc(c.label)}${c.day?` <small style="color:var(--faint)">measured ${lrnEsc(c.day)}</small>`:''}</span>`+lrnQ().map((q,i)=>{const a=lrnAns(c,i);return `<span title="${lrnEsc(q+': '+a.st+' — '+(a.detail||''))}" style="text-align:center;color:${LRNCOL[a.st]||LRNCOL.unmeasured}">${LRNMARK[a.st]||LRNMARK.unmeasured}</span>`;}).join('')).join('')
   +(k.unmeasured_learners||[]).map(u=>`<span style="color:var(--faint)">${lrnEsc(u.name)}</span><span style="grid-column:span 5;color:var(--faint);font-size:10px">no analyzer</span>`).join('');}
@@ -4352,6 +4366,7 @@ vStrat=function(){const cnt=st=>STR73.filter(t=>t.st===st).length;
        const t=String(r[0]||''),d=String(r[1]||'');const bad=/STARV|RED|FAIL/i.test(t);
        out.push(row(t,d,bad?'needs you':'noted',bad?'wa':null));});
      return out.length?'<div class="grp">'+out.join('')+'</div>':'';})()}
+ ${flShelf()}
  ${GH('The databank — sortable, viewed, ranked by fitness \u00b7 tap a row for the detailed results')}
  <div class="grp"><div style="display:flex;gap:8px;flex-wrap:wrap;padding:10px 16px 2px">
   ${Object.keys(SQVIEWS).map(vc).join('')}<span style="flex:1"></span>${['All','Live path','Exam road','Retired'].concat(STR73.some(t=>stClass(t.st)==='unmapped')?['Unmapped']:[]).map(fc).join('')}

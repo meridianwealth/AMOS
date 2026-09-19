@@ -160,6 +160,21 @@ const T=`;var FP="__FILE__";(function(){
   ok(h.includes('L.learnerCards not emitted this tick'),'with the key absent the shelf states it and draws nothing in its place (C3)');
   ok(src.indexOf("L.learners.map(l=>row(l[0],L.lq.map")<0&&src.indexOf("v?'var(--up)':'var(--watch)'")<0,'no shelf renders the binary flags as a two-glyph report card any more (C3)');
   L.learnerCards=was;PG=wasPG;render();})();
+ // C9 (2026-09-19, CR-042): the strategies page shows what each loop did with its failures from L.failureLearning -
+ // the status word as emitted (never assigned by the page), the effect text verbatim, absent stores named, absent key stated.
+ (function(){var was=L.failureLearning,wasPG=PG;
+  L.failureLearning={on:'2026-09-19',counts:{learned:1,recorded_only:1,waiting:1},absent:['frontier'],note:'n',lines:[
+   {loop:'creation',crew:'MA',key:'allocator',failed:'5 arm(s) with 1000+ looks and no find',response:'their index is depleted',effect:'finds per look: focus 16/8,912 vs shadow 0/104,666',status:'learned',src:'data/loop_state/bg_hunt_allocation.jsonl',on:'2026-09-19'},
+   {loop:'testing',crew:'PR',key:'lessons',failed:'949 lessons filed',response:'the router named a route on 1; resolved set on 0',effect:'C9 planted: nothing closes on this ledger',status:'recorded_only',src:'data/forward/lessons.jsonl',on:'2026-09-18'},
+   {loop:'creation',crew:'MA',key:'tier_budget',failed:'survival counts accrue',response:'re-ruled only at a boundary',effect:'first re-rule this ledger can see: 2026-10-01',status:'waiting',src:'data/loop_state/bg_hunt_allocation.jsonl',on:'2026-09-19'}]};
+  PG='strat';render();var h=document.getElementById('main').innerHTML;
+  ok(h.includes('>recorded only<')&&h.includes('C9 planted: nothing closes on this ledger'),'a recorded-only failure prints the emitted status word and its effect text verbatim (C9)');
+  ok(h.includes('>learned<')&&h.includes('focus 16/8,912')&&h.includes('>waiting<')&&h.includes('2026-10-01'),'learned and waiting lines carry their measured effect and their date (C9)');
+  ok(h.includes('1 learned \u00b7 1 recorded only \u00b7 1 waiting'),'the shelf badge counts the emitted statuses and computes none (C9)');
+  ok(h.includes('Stores absent')&&h.includes('frontier'),'an absent store is named, never drawn as a line (C9)');
+  delete L.failureLearning;render();h=document.getElementById('main').innerHTML;
+  ok(h.includes('L.failureLearning not emitted this tick'),'with the key absent the shelf states it (C9)');
+  L.failureLearning=was;PG=wasPG;render();})();
  // B-080 (2026-09-19): the four non-owner feed lenses read emitted keys; an absent key is stated; no literal narrative.
  (function(){var wasR=L.runs,wasW=L.workorders,wasT=L.tasks;
   L.runs=Object.assign({},L.runs||{},{recent:[{id:'run-b080',cmd:'CMD-007',title:'Check a component',state:'verified',t:'2026-09-19T13:13:48',detail:'artefact witnessed'}]});

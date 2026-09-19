@@ -3593,3 +3593,41 @@ sweep's checks are eval'd from a template that strips a backslash before a
 slash, so a regex with an escaped slash cannot live there (counted with
 split instead); a multi-line anchor failed on the page's CRLF once more
 (single-line anchors, as the C6 note already said).
+
+# DISPOSITIONS — 2026-09-19, fifth session: C9 what the loop learned from its failures
+
+## B-060 (2) / C9 — FIXED (CR-042 PROPOSED): one line per failure-response mechanism, from its own record; learned only where the effect is measured
+
+**Measured before building** (`research/R-C9-failure-learning.md`): five
+failure stores (3,237 judged failures; 949 lessons; 400 findings / 403 work
+orders; 22 instruments not ready at the data gate; 40 shadow challenges) and
+the response mechanisms' own records (the hunt plan's depleted arms and
+focus; SHADOW_PROMOTION rows naming patch and displaced patch; the failure
+row's family-fade block; lesson `resolved` flags; work-order states; the
+tier budget's phase boundary). The keys that answered "what changed" were
+curated literals in the emitter (`remedy`, `effects` — "a remedies store
+does not exist yet").
+
+**Built (OneClick):** `reporting/failure_learning.py` (`lines`, `project`,
+eight line builders) → `L.failureLearning` with a stated absence; pins +6;
+MC gate `scripts/mc_failure_learning.py` (300 worlds GREEN;
+`--plant-recorded-as-learned` RED in 293 of 300). First contact: the live
+data gate carries `untestable_cells` as a LIST (the H33
+schema-assumed-not-sampled class again) — accepted as a list or a count.
+
+**Built (charter):** `flShelf / flRows / flBadge / flTone` on the strategies
+page directly under the A9/A10 denominator and failing-gate rows — each line
+*failed → response → effect* with the emitted status word and its source;
+absent stores named; absent key stated. Sweep +5 (371 → 376); mc_render PR22
++ `--plant-fl`; CR-042.
+
+**Live (fold 2026-09-19):** learned 2 (allocator: 5 fruitless arms depleted,
+focus finds 16/8,912 vs shadow 0/104,666; shadow: 8 of 40 lost, win share
+80 %), waiting 2 (tier budget → 2026-10-01; frontier: 35 patches, no routed
+return), recorded only 4 (judge: no family fades, no forward data; data gate:
+22 of 136 not ready, no route chosen; lessons: 949 filed, 0 resolved;
+findings: 400, 0 orders closed, no H33 root maps). That reading is the
+finding this surface exists to make visible.
+
+**Recorded, not built:** a lessons-resolution mechanism; the H33 root ↔ gap
+class mapping (a ruling); retiring `remedy` / `effects` (a CR).

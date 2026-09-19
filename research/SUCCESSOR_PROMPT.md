@@ -411,3 +411,12 @@ failure class against `L.lessons`, `L.learned`, the H33 escalation receipts
 and the new cards), C10. Read `research/R-C3-learner-cards.md` for this
 build's shape. New trap: the sweep's check template strips a backslash
 before a slash — no `<\/span>` regex in a sweep check; count with split().
+
+*Dated update, 2026-09-19 (fifth session; OneClick addendum 339):* C9 DONE —
+`L.failureLearning` (CR-042 PROPOSED): one line per failure-response
+mechanism from its own record, learned only where the effect is measured;
+on the strategies page under A9/A10; sweep **376/0**; mc_render PR22
+(`--plant-fl`); MC gate `scripts/mc_failure_learning.py`. Remaining Tier C:
+C10 (the read-only inspectors — 26 `moment()` toasts on the crew page and
+the `CREWLIVE` literal pulse engine; research first: which inspectors have a
+store to read). Verdicts and hashes: ledger addendum 339's dated notes.

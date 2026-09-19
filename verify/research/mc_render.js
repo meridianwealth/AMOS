@@ -60,6 +60,7 @@ const PLANT_PROBES = process.argv.includes("--plant-probes");
 const PLANT_POSTS = process.argv.includes("--plant-posts");
 const PLANT_CHECK = process.argv.includes("--plant-check");
 const PLANT_LEARNERS = process.argv.includes("--plant-learners");
+const PLANT_FL = process.argv.includes("--plant-fl");
 const PLANT_INBOX = process.argv.includes("--plant-inbox");
 
 const PAGES = ["home", "feed", "ops", "parts", "rules", "const", "strat",
@@ -200,6 +201,14 @@ if (PLANT_LEARNERS) {
   if (planted === uiBackup) { console.error("FAIL: learners plant did not apply"); process.exit(1); }
   fs.writeFileSync(UI, planted);
   console.log("(planted defect active: an unmeasured learner answer ticks - C3)");
+}
+if (PLANT_FL) {
+  uiBackup = fs.readFileSync(UI, "utf-8");
+  // C9 replant: a recorded-only failure is worded as learned - the page assigning a status the emitter did not.
+  const planted = uiBackup.replace("recorded_only:'recorded only',waiting:'waiting'};", "recorded_only:'learned',waiting:'waiting'};");
+  if (planted === uiBackup) { console.error("FAIL: fl plant did not apply"); process.exit(1); }
+  fs.writeFileSync(UI, planted);
+  console.log("(planted defect active: a recorded-only failure reads learned - C9)");
 }
 if (PLANT_CHECK) {
   uiBackup = fs.readFileSync(UI, "utf-8");
@@ -953,6 +962,37 @@ async function pr21(page){
   await settle(page);
 }
 
+// PR22 FAILURE LEARNING (C9, CR-042). A served L.failureLearning drives the strategies-page shelf: the status
+// word as emitted, the effect text verbatim, absent stores named; with the key deleted the shelf states it.
+// Plant: --plant-fl.
+async function pr22(page){
+  const L = JSON.parse(JSON.stringify(baseL));
+  L.failureLearning = { on: "2026-09-19", counts: { learned: 1, recorded_only: 1, waiting: 1 }, absent: ["frontier"], note: "n", lines: [
+    { loop: "creation", crew: "MA", key: "allocator", failed: "5 arm(s) with 1000+ looks and no find", response: "their index is depleted", effect: "finds per look: focus 16/8,912 vs shadow 0/104,666", status: "learned", src: "data/loop_state/bg_hunt_allocation.jsonl", on: "2026-09-19" },
+    { loop: "testing", crew: "PR", key: "lessons", failed: "949 lessons filed", response: "the router named a route on 1; resolved set on 0", effect: "PR22 planted: nothing closes on this ledger", status: "recorded_only", src: "data/forward/lessons.jsonl", on: "2026-09-18" },
+    { loop: "creation", crew: "MA", key: "tier_budget", failed: "survival counts accrue", response: "re-ruled only at a boundary", effect: "first re-rule this ledger can see: 2026-10-01", status: "waiting", src: "data/loop_state/bg_hunt_allocation.jsonl", on: "2026-09-19" } ] };
+  serve(L);
+  await page.reload({ waitUntil: "load" });
+  await page.evaluate(() => { try { nav('strat'); } catch(e){} });
+  await settle(page);
+  const r = await page.evaluate(() => { const h = document.getElementById('main').innerHTML;
+    return { rec: h.includes(">recorded only<") && h.includes("PR22 planted: nothing closes on this ledger"),
+             lw: h.includes(">learned<") && h.includes("focus 16/8,912") && h.includes(">waiting<") && h.includes("2026-10-01"),
+             badge: h.includes("1 learned \u00b7 1 recorded only \u00b7 1 waiting"), ab: h.includes("Stores absent") && h.includes("frontier") }; });
+  if (!r.rec) fail("PR22", "a recorded-only failure does not print the emitted status word with its effect text");
+  if (!r.lw) fail("PR22", "learned and waiting lines do not carry their measured effect and date");
+  if (!r.badge) fail("PR22", "the shelf badge does not count the emitted statuses");
+  if (!r.ab) fail("PR22", "an absent store is not named");
+  delete L.failureLearning;
+  serve(L);
+  await page.reload({ waitUntil: "load" });
+  await page.evaluate(() => { try { nav('strat'); } catch(e){} });
+  await settle(page);
+  const c = await page.evaluate(() => document.getElementById('main').innerHTML);
+  if (!c.includes("L.failureLearning not emitted this tick")) fail("PR22", "with L.failureLearning absent the shelf does not state it");
+  await settle(page);
+}
+
 // ---------- main ----------
 (async () => {
   if (!(await waitUp())) { console.error("FAIL: bridge did not come up on port " + PORT); restore(); bridge.kill(); process.exit(1); }
@@ -989,6 +1029,7 @@ async function pr21(page){
     await pr19(page);
     await pr20(page);
     await pr21(page);
+    await pr22(page);
   } finally {
     await browser.close(); bridge.kill(); restore();
     try { fs.rmSync(scratch, { recursive: true, force: true }); } catch(e){}
@@ -1000,5 +1041,5 @@ async function pr21(page){
     console.log(`MC-RENDER RED — ${failures.length} violation(s) (${shown.length} distinct); replay from seed ${SEED}`);
     process.exit(1);
   }
-  console.log(`MC-RENDER GREEN — seed ${SEED}, N=${N} PR1 trials, PR2 over ${Object.keys(baseL).length-1} keys x ${PAGES.length} pages, PR3 sensitivity, PR4 identity, PR5 vocab (${VOCAB.length} states + 1 unknown), PR6 vault (${(baseL.vault&&baseL.vault.sections||[]).length} sections), PR7 keying, PR8 walk, PR9 approval, PR10 register, PR11 desk routes, PR12 run room, PR13 plan, PR14 stop-outs, PR15 depth, PR16 lessons, PR17 probes, PR18 posts, PR19 check, PR20 inbox, PR21 learners`);
+  console.log(`MC-RENDER GREEN — seed ${SEED}, N=${N} PR1 trials, PR2 over ${Object.keys(baseL).length-1} keys x ${PAGES.length} pages, PR3 sensitivity, PR4 identity, PR5 vocab (${VOCAB.length} states + 1 unknown), PR6 vault (${(baseL.vault&&baseL.vault.sections||[]).length} sections), PR7 keying, PR8 walk, PR9 approval, PR10 register, PR11 desk routes, PR12 run room, PR13 plan, PR14 stop-outs, PR15 depth, PR16 lessons, PR17 probes, PR18 posts, PR19 check, PR20 inbox, PR21 learners, PR22 failure learning`);
 })().catch(e => { console.error("HARNESS ERROR:", e.message); restore(); bridge.kill(); process.exit(1); });
