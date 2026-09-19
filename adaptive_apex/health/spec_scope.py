@@ -217,6 +217,56 @@ def vault_scope_findings(run_on: str, repo_root: str, vault_root: str,
                 "how": "owner routes each per its subject",
                 "next_test": "orphan list empty or every entry ruled "
                              "historical"}))
+    # (d) B5 (charter build order, 2026-09-19): ARCH-06 SECTIONS cited by
+    # no code, no test and no register package — the emitter's own citation
+    # walk (the mandated parser; another document's section numbers, the
+    # recorded misnumberings and the walk's own files excluded, B-077).
+    # One finding per section, keyed on the SECTION: a standing gap is ONE
+    # order however many nights it stands — the capability path's ids are
+    # date-stamped, which would cut a fresh order nightly. The finding
+    # names both readings (citation gap / mechanism gap) because the walk
+    # cannot tell them apart; deciding which is the section owner's act.
+    meta["vault_uncited_sections"] = []
+    try:
+        from adaptive_apex.reporting import l_emitter
+        walk = l_emitter._vault(vault_root, repo_root)
+    except Exception as exc:                                 # noqa: BLE001
+        walk = {"error": f"{type(exc).__name__}: {exc}"[:160]}
+    if not walk or walk.get("error"):
+        meta["vault_sections_note"] = ("section walk unavailable: "
+                                       + str((walk or {}).get("error", "no vault")))
+    else:
+        import dataclasses
+        for sec in walk.get("sections", []):
+            if sec.get("state") != "no repo artefact cites it":
+                continue
+            n = int(sec["n"])
+            title = str(sec.get("title") or "")
+            meta["vault_uncited_sections"].append(n)
+            f = capability_finding(
+                run_on=run_on, name=f"vault-section-S{n:02d}", gap_class="G11",
+                symptom=(f"ARCH-06 section {n} ({title}) is cited by no code, "
+                         "no test and no register package — a CITATION gap (a "
+                         "mechanism exists and does not cite it) or a MECHANISM "
+                         "gap (nothing implements it); which, is a reading "
+                         "nobody has recorded (charter build order B5)"),
+                evidence=[f"citation walk: {str(walk.get('generated_from', ''))[:90]}",
+                          f"other-document refs {sec.get('other_doc_refs', 0)}; "
+                          f"recorded misnumbering {bool(sec.get('misnumbered_refs'))}"],
+                decision={
+                    "choice": "connect",
+                    "what": "read the section against the estate: cite the "
+                            "implementing mechanism, or file the mechanism as "
+                            "designed-absent (G8), or claim it in the register "
+                            "with a basis",
+                    "why": "a section no artefact cites governs nothing anyone "
+                           "can find",
+                    "how": "the section's owner reads it; the walk re-measures "
+                           "nightly",
+                    "next_test": "the walk reads the section as cited, pinned "
+                                 "or register-claimed"})
+            findings.append(dataclasses.replace(
+                f, finding_id=f"F-VAULT-ARCH-S{n:02d}"))
     # (c) staleness vs ledger head
     head = _ledger_head_addendum(repo_root)
     for rel in ("04-findings/00-findings-register.md",
@@ -253,7 +303,12 @@ def vault_scope_findings(run_on: str, repo_root: str, vault_root: str,
                           f"{len(meta['vault_citation_issues'])}; "
                           f"decision orphans "
                           f"{len(meta['vault_orphans'])}; stale "
-                          f"{len(meta['vault_stale'])}")
+                          f"{len(meta['vault_stale'])}; uncited ARCH-06 "
+                          f"sections "
+                          + (str(len(meta["vault_uncited_sections"]))
+                             if "vault_sections_note" not in meta
+                             else f"n/a ({meta['vault_sections_note']})")
+                          + " (B5)")
     return findings, meta
 
 

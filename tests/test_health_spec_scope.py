@@ -232,3 +232,55 @@ def test_test_paths_are_never_designed_capabilities(tmp_path):
         modules=["adaptive_apex/health/ledger.py"])
     receipts, findings, meta = scope_report("2026-09-09", root)
     assert not any("test_health_nothing_here" in f.symptom for f in findings)
+
+
+# ------------------------------------------------------------ B5 (2026-09-19)
+def _plant_vault_world(tmp_path):
+    """A mini vault (index + two sections) and a repo whose code cites S1
+    only: section 2 is cited by nothing."""
+    v = tmp_path / "vault"
+    arch = v / "01-architecture"
+    arch.mkdir(parents=True)
+    (arch / "00-ARCH-06-index.md").write_text("# ARCH-06 index\n\u00a71 \u00a72\n", encoding="utf-8")   # a note, not a section
+    (arch / "S01-one.md").write_text("---\nsection: 1\ntitle: One\n---\n# one\n", encoding="utf-8")
+    (arch / "S02-two.md").write_text("---\nsection: 2\ntitle: Two\n---\n# two\n", encoding="utf-8")
+    r = tmp_path / "repo"
+    (r / "adaptive_apex" / "pkg").mkdir(parents=True)
+    (r / "tests").mkdir()
+    (r / "adaptive_apex" / "pkg" / "a.py").write_text("# implements \u00a71\n", encoding="utf-8")
+    (r / "MILESTONE_LEDGER.md").write_text("## Addendum 1\n", encoding="utf-8")
+    return str(v), str(r)
+
+
+def test_b5_an_uncited_section_files_one_section_keyed_finding(tmp_path):
+    from adaptive_apex.health.spec_scope import vault_scope_findings
+    v, r = _plant_vault_world(tmp_path)
+    fs, meta = vault_scope_findings("2026-09-19", r, v)
+    mine = [f for f in fs if f.finding_id.startswith("F-VAULT-ARCH-")]
+    assert [f.finding_id for f in mine] == ["F-VAULT-ARCH-S02"]
+    assert "section 2 (Two)" in mine[0].symptom and "CITATION gap" in mine[0].symptom
+    assert meta["vault_uncited_sections"] == [2]
+    assert "uncited ARCH-06 sections 1 (B5)" in meta["vault_line"]
+    # a standing gap is ONE order: the id does not carry the day
+    fs2, _ = vault_scope_findings("2026-09-20", r, v)
+    assert [f.finding_id for f in fs2 if f.finding_id.startswith("F-VAULT-ARCH-")] == ["F-VAULT-ARCH-S02"]
+
+
+def test_b5_a_cited_section_files_nothing_and_the_line_says_zero(tmp_path):
+    from adaptive_apex.health.spec_scope import vault_scope_findings
+    v, r = _plant_vault_world(tmp_path)
+    (tmp_path / "repo" / "adaptive_apex" / "pkg" / "b.py").write_text("# implements \u00a72\n", encoding="utf-8")
+    fs, meta = vault_scope_findings("2026-09-19", r, v)
+    assert not [f for f in fs if f.finding_id.startswith("F-VAULT-ARCH-")]
+    assert meta["vault_uncited_sections"] == []
+    assert "uncited ARCH-06 sections 0 (B5)" in meta["vault_line"]
+
+
+def test_b5_an_unreadable_walk_is_stated_never_silent(tmp_path, monkeypatch):
+    from adaptive_apex.health import spec_scope
+    from adaptive_apex.reporting import l_emitter
+    v, r = _plant_vault_world(tmp_path)
+    monkeypatch.setattr(l_emitter, "_vault", lambda *a, **k: {"error": "planted"})
+    fs, meta = spec_scope.vault_scope_findings("2026-09-19", r, v)
+    assert "section walk unavailable: planted" in meta["vault_sections_note"]
+    assert "uncited ARCH-06 sections n/a" in meta["vault_line"]

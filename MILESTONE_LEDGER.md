@@ -36706,3 +36706,63 @@ LOOSE ENDS, WITH OWNERS
 STATUS: C8b DONE. Commit hashes in the dated note below.
 
 *Dated note, 2026-09-19, same session (append; addendum 328):* the full suite after the non-finite fix: **4,688 passed / 7 skipped / 0 failed**. Committed as OneClick and charter hashes in the next dated note.
+
+*Dated note, 2026-09-19, same session (append; addendum 328):* committed as OneClick `e06ae0b` and charter `e581bcd`.
+
+
+## Addendum 329 — CHARTER UI TRACK, FOURTH SESSION (continued): B5 — ONE SECTION-KEYED WORK ORDER PER ARCH-06 SECTION NOTHING CITES, filed by the nightly's own vault check (2026-09-19)
+
+Follows addendum 328. This repo: `adaptive_apex/health/spec_scope.py`
+(leg (d) of `vault_scope_findings`), `tests/test_health_spec_scope.py` (+3).
+
+THE GAP. B3's walk names the sections no repo artefact cites (eight after
+B-077: S10, S26, S38, S42, S45, S47, S48, S49); nothing turned the reading
+into work. Measured before building: the nightly's H35a scope report
+already walks the vault (draft-cited-as-canon, orphaned DECISION docs,
+staleness) and deliberately skips architecture sections ("sections are
+register-claimed") — true for the claimed ones, false for these eight;
+the capability path's finding ids are DATE-STAMPED (F-<day>-CAP-<name>),
+and persistence dedupes by finding id alone, so a standing condition on
+that path would cut a new order every night. What the mechanism does that
+no check requires: one finding per uncited section with a SECTION-KEYED
+id (F-VAULT-ARCH-S10 ...), so a standing gap is one order however many
+nights it stands; the symptom names BOTH readings (a citation gap or a
+mechanism gap — the walk cannot tell them apart; deciding is the section
+owner's act); the VAULT line carries the count; an unreadable walk is a
+stated note, never silence.
+
+RULINGS SELF-RESOLVED: the leg's home (the nightly's vault check, H35a's
+class — the build order's own owner); the decision choice `connect` (the
+s49 taxonomy; the first draft's `decide` was refused by the Finding's own
+validator — recorded); the emitter's walk (with B-077's exclusions) as the
+one source of "uncited".
+
+LIVE DRY READ (no persistence): eight findings — S10, S26, S38, S42, S45,
+S47, S48, S49; the line reads "uncited ARCH-06 sections 8 (B5)". The
+nightly (02:30) files them as eight work orders on its next run, once.
+
+DEFECTS FOUND, KEPT AS DATED NOTES
+  1 the planted mini vault's index carried a section-0 frontmatter and the
+    parser treated it as a canonical section — the plant, not the leg;
+    the index is a note now.
+  2 (suite) test_l_metamorphic RED twice in the B5 run on `trials.raw`
+    (101,213 → 101,214 between two same-clock builds): the creation loop,
+    restarted by the scheduled ensure onto the C8b code, is judging at
+    full speed and the KC4 pool grows about a row a second. The live-
+    store class addendum 312 recorded; four fresh double-builds: three
+    differ on the same key, one passes between cells. Nothing in B5 or
+    C8b writes that store; recorded, not explained away.
+
+SUITE: **4,689 passed / 7 skipped / 2 failed (the metamorphic pair, the
+live-store class above)** on 4,698 collected; +3 B5 pins; the scope and
+walk files 24/24. Charter gates unchanged by B5 (no charter code).
+
+LOOSE ENDS, WITH OWNERS
+  1 The eight orders, once filed: each is a reading — cite, file absent,
+    or claim — the section owner's (engineering) with Hussain where a
+    section is governance's (S42 commercial validation, S49 next actions).
+  2 The metamorphic pair's flake window is the loop's judging cadence;
+    a test that snapshots its inputs is the honest cure — a test edit,
+    hence a ruling to raise, not taken here.
+
+STATUS: B5 DONE. Committed (hash in the dated note below).
