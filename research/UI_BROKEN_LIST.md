@@ -3533,3 +3533,63 @@ title-as-key limitation is surfaced in CR-040.
 back in ~6 s (keys 0 → 1); unread → the newer record won at the next emit;
 device memory cleared → the page reads the ledger's state. B-076's stale
 bridge answered again (provisional id kept).
+
+# DISPOSITIONS — 2026-09-19, fifth session: C3 the learner report cards
+
+## B-053 / C3 — FIXED fully (CR-041 PROPOSED): the report cards fold the H32 receipts; an unmeasured answer is a dash, never a tick, and never a cross
+
+**Measured before building** (`research/R-C3-learner-cards.md`): the health
+estate already files one receipt per learner question at every heavy run
+(`H32.<loop>.<question>`, `health/learning_health.py`, three analyzers, last
+heavy day 2026-09-13); the fold word is already ruled (`lesson_word`); the
+contract's binary shape cannot say *unmeasured*, which is exactly why the
+emitter was right to emit `[]`. The creation analyzer filed two of five
+questions and was SILENT on the other three — indistinguishable from
+asked-and-skipped. Five of the spec's nine learners have no analyzer and no
+store that could score them today (each searched, named in the note).
+
+**Built (OneClick):** `health/learning_health.analyze_creation_learning`
+names all five — `disciplined` MEASURED (the R-CL-14 tier split held or
+changed inside a phase, from `bg_hunt_allocation.jsonl`), `improving`
+MEASURED (finds per look on the focus arms against P-R5's shadow slice; zero
+finds on both sides is unmeasured, named with the looks), `not_overfitting`
+named; `reporting/learner_projection.py` (`fold`, `binary`, `project`:
+newest heavy day per card, last receipt per question in ledger order,
+SKIPPED/absent → unmeasured, the estate's word, the five uncovered spec
+learners listed by name); `L.learnerCards` emitted with a stated absence;
+`learners` derived from the same fold and the live analyzer call removed
+from the emit path; `scripts/run_learner_measurement.py` (receipts marked
+manual on the same ledger); pins +7 (`test_learner_projection.py`) and +4
+(`test_health_creation_learning.py`); MC gate `scripts/mc_learner_cards.py`
+(400 worlds GREEN; `--plant-skip-is-fine` RED in 299 of 400).
+
+**Built (charter):** `lrnCards / lrnRows / lrnGrid / lrnLine` and the glyph
+map `LRNMARK` (✓ fine · ⚠ watch · ✗ failing · — unmeasured); the three row
+shelves and the glance grid read the cards, print the estate's word and the
+heavy-run day, and list the uncovered learners; `lrnBadge / lrnTone` count
+the cards (failing · watch · unmeasured · not graded); with the key absent
+the binary contract rows render under a stated line. Sweep +8 (363 → 371);
+mc_render PR21 + `--plant-learners`; CR-041 PROPOSED.
+
+**Live (emit 2026-09-19 19:35, before the manual measurement):** cards
+fabric *fine* (3 measured, 2 unmeasured), creation *fine* (2 of 5 — the
+silent three read "the analyzer does not name this question" until the next
+heavy run), tester *fine* (1 of 5); heavy day 2026-09-13; five uncovered
+learners named. The manual measurement on today's stores (dry run) reads
+creation **failing** — 1,258 redundant exact-spec re-registrations in seven
+days (11%, RED) — with `disciplined` GREEN (the split held across 23 plans)
+and `improving` GREEN (16 finds on the focus arms against 0 on 104,265
+shadow looks). The live proof lands it: dated note in ledger addendum 338.
+
+**Recorded, not built:** CMD-009 (the runner from the run room); the
+dossier's REPORT CARD (binary rows against fixture names; never opens live);
+the five uncovered learners' measurements; the fixture's nine invented rows
+(a fixture key is a contract key).
+
+**Prediction misses, each a finding:** the parts page draws the glance GRID
+(a glyph span per answer), not the row list — two sweep checks aimed at the
+wrong site and were re-aimed at the grid plus a direct `lrnRows()` call; the
+sweep's checks are eval'd from a template that strips a backslash before a
+slash, so a regex with an escaped slash cannot live there (counted with
+split instead); a multi-line anchor failed on the page's CRLF once more
+(single-line anchors, as the C6 note already said).

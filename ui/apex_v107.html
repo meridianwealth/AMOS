@@ -2354,11 +2354,37 @@ const APPS={
    in the healthy colour. A vacuous truth shown as a clean bill of health. L.learners is a
    DELIBERATE honest-empty (l_emitter: "their shapes demand numbers no store measures yet —
    emitting would invent them"), so the count and the badge must both follow the array. */
-function lrnN(){return (typeof L!=='undefined'&&Array.isArray(L.learners))?L.learners.length:0;}
-function lrnBad(){return (typeof L!=='undefined'&&Array.isArray(L.learners))?L.learners.filter(l=>!l[1].every(x=>x)).length:0;}
+/* C3 (2026-09-19, CR-041): the report cards read L.learnerCards - the H32 receipts folded per learner
+   (newest heavy day, five answers with an explicit UNMEASURED state, the estate's own word). Four
+   glyphs; an unmeasured answer is a dash, never a tick; the badge counts the cards; with the key
+   absent the binary contract rows render under a stated line. The page computes no answer. */
+const LRNMARK={fine:'\u2713',watch:'\u26a0',failing:'\u2717',unmeasured:'\u2014'};
+const LRNTONE={fine:'up',watch:'wa',failing:'dn',unmeasured:'wa','not graded':'wa'};
+const LRNCOL={fine:'var(--up)',watch:'var(--watch)',failing:'var(--dn)',unmeasured:'var(--faint)'};
+const LRNQK=['improving','disciplined','not_overfitting','not_frozen','forgets_correctly'];
+const lrnEsc=v=>String(v==null?'':v).replace(/[&<>"]/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'}[c]));
+function lrnCards(){return (typeof L!=='undefined'&&L.learnerCards&&Array.isArray(L.learnerCards.cards))?L.learnerCards:null;}
+function lrnQ(){return (typeof L!=='undefined'&&Array.isArray(L.lq)&&L.lq.length===5)?L.lq:['improving','disciplined','not overfitting','not frozen','forgets correctly'];}
+function lrnAns(c,i){const a=c&&c.answers&&c.answers[LRNQK[i]];return (a&&a.st)?a:{st:'unmeasured',detail:'no answer emitted for this question'};}
+function lrnCount(w){const k=lrnCards();return k?k.cards.filter(c=>c.word===w).length:0;}
+function lrnUnm(){const k=lrnCards();return k?k.cards.reduce((a,c)=>a+(+c.unmeasured||0),0):0;}
+function lrnN(){const k=lrnCards();if(k)return k.cards.length;return (typeof L!=='undefined'&&Array.isArray(L.learners))?L.learners.length:0;}
+function lrnBad(){const k=lrnCards();if(k)return lrnCount('failing')+lrnCount('watch');return (typeof L!=='undefined'&&Array.isArray(L.learners))?L.learners.filter(l=>!l[1].every(x=>x)).length:0;}
 function lrnTitle(p){const n=lrnN();return p+(n?' — '+n+' report card'+(n===1?'':'s'):' — no report cards yet');}
-function lrnBadge(){const n=lrnN();if(!n)return 'none yet';const b=lrnBad();return b?b+' with a ✗':'all ✓';}
-function lrnTone(){const n=lrnN();return !n?'wa':(lrnBad()?'wa':'up');}
+function lrnBadge(){const k=lrnCards();
+ if(k){const f=lrnCount('failing'),w=lrnCount('watch'),u=lrnUnm(),g=lrnCount('not graded'),p=[];if(f)p.push(f+' failing');if(w)p.push(w+' watch');if(u)p.push(u+' unmeasured');if(g)p.push(g+' not graded');return p.length?p.join(' · '):'all measured fine';}
+ const n=lrnN();if(!n)return 'none yet';const b=lrnBad();return b?b+' with a ✗':'all ✓';}
+function lrnTone(){const k=lrnCards();if(k){if(lrnCount('failing'))return 'dn';if(lrnCount('watch')||lrnUnm()||lrnCount('not graded'))return 'wa';return 'up';}const n=lrnN();return !n?'wa':(lrnBad()?'wa':'up');}
+function lrnLine(c){return lrnQ().map((q,i)=>{const a=lrnAns(c,i);return (LRNMARK[a.st]||LRNMARK.unmeasured)+' '+q;}).join(' · ')+(c.day?' · measured '+c.day:' · no heavy run on the ledger');}
+function lrnRows(){const k=lrnCards();
+ if(!k)return ((typeof L!=='undefined'&&Array.isArray(L.learners))?L.learners.map(l=>row(l[0],lrnQ().map((q,i)=>(l[1][i]?'\u2713 ':'\u2717 ')+q).join(' · '),l[1].every(x=>x)?'\u2713':'watch',l[1].every(x=>x)?'up':'wa')).join(''):'')
+  +row('Report cards','L.learnerCards not emitted this tick — the five answers per learner are not measured on this surface','not emitted','wa');
+ const cards=k.cards.map(c=>row(lrnEsc(c.label)+((c.spec_learners||[]).length?' — '+lrnEsc(c.spec_learners.join('; ')):''),lrnLine(c),lrnEsc(c.word||'not graded'),LRNTONE[c.word]||'wa')).join('');
+ const un=(k.unmeasured_learners||[]).map(u=>row(lrnEsc(u.name),lrnEsc(u.why),'unmeasured','wa')).join('');
+ return cards+un;}
+function lrnGrid(){const k=lrnCards();if(!k)return `<span style="grid-column:1/-1;color:var(--mut)">L.learnerCards not emitted this tick — nothing is drawn in its place</span>`;
+ return k.cards.map(c=>`<span style="color:var(--mut)">${lrnEsc(c.label)}${c.day?` <small style="color:var(--faint)">measured ${lrnEsc(c.day)}</small>`:''}</span>`+lrnQ().map((q,i)=>{const a=lrnAns(c,i);return `<span title="${lrnEsc(q+': '+a.st+' — '+(a.detail||''))}" style="text-align:center;color:${LRNCOL[a.st]||LRNCOL.unmeasured}">${LRNMARK[a.st]||LRNMARK.unmeasured}</span>`;}).join('')).join('')
+  +(k.unmeasured_learners||[]).map(u=>`<span style="color:var(--faint)">${lrnEsc(u.name)}</span><span style="grid-column:span 5;color:var(--faint);font-size:10px">no analyzer</span>`).join('');}
 function asOfDay(){const e=(typeof L!=='undefined'&&L.meta&&L.meta.emitted_at)?String(L.meta.emitted_at):'';
  const m=e.match(/\d{4}-\d{2}-\d{2}/)||((typeof L!=='undefined'&&L.asOf)?String(L.asOf).match(/\d{4}-\d{2}-\d{2}/):null);
  const d=m?new Date(m[0]+'T00:00:00'):null;
@@ -2903,7 +2929,7 @@ function crew67(){const cs=L.components;return `
    <button class="btn t s" onclick="labAct('${c[0]}','exp')">Experiment</button></div>`).join('')}
  ${NOTE('The lab: Check runs a sandboxed self-test on a fresh seed and files a receipt · Try is a read-only playground · Experiment pre-registers a capped, counted sweep whose proposal lands only at the batch boundary. A new component appears here the day it exists — completeness by construction.')}</div>
  ${GH(lrnTitle('Learners')+' × five questions (item 5)')}
- <div class="grp">${L.learners.map(l=>row(l[0],L.lq.map((q,i)=>(l[1][i]?'✓ ':'✗ ')+q).join(' · '),l[1].every(x=>x)?'✓':'watch',l[1].every(x=>x)?'up':'wa')).join('')}
+ <div class="grp">${lrnRows()}
  ${NOTE('“Is the machine getting smarter here?” — answered per learner, not by vibes. A ✗ opens its own work order.')}</div>
  ${GH('Harmony — the four joints (item 8)')}
  <div class="grp">${L.joints.map(j=>row(j[0],j[1],hcw(j[1]),hc(j[1]))).join('')}
@@ -3183,7 +3209,7 @@ shelf('Seven checkers','Alive was only ever one of them',cw?cw+' watch':'all fin
   cs.sample.map(c=>`<div class="row" tabindex="0"><span class="t"><b>${c[0]}</b><small>${c[2]}</small></span><span class="v ${c[1]==='fine'?'up':c[1]==='watch'?'wa':'dn'}">${c[1]}</span></div>
   <div style="padding:0 16px 12px;border-bottom:1px solid var(--line);display:flex;gap:8px;flex-wrap:wrap"><button class="btn t s" onclick="labAct('${c[0]}','check')">Check</button><button class="btn t s" onclick="labAct('${c[0]}','try')">Try</button><button class="btn t s" onclick="labAct('${c[0]}','exp')">Experiment</button></div>`).join(''),'lab')}
  ${shelf(lrnTitle('Learners'),'five questions each: is it getting smarter here?',lrnBadge(),lrnTone(),
-  L.learners.map(l=>row(l[0],L.lq.map((q,i)=>(l[1][i]?'✓ ':'✗ ')+q).join(' · '),l[1].every(x=>x)?'✓':'watch',l[1].every(x=>x)?'up':'wa')).join(''),'learners')}
+  lrnRows(),'learners')}
  ${shelf('Joints & architecture','the four hand-offs · drift · proposals (WAITING only) · blockers','GREEN · 3 waiting',null,
   L.joints.map(j=>row(j[0],j[1],hcw(j[1]),hc(j[1]))).join('')+row('Weekly harmony verdict',L.harmony,hcw(L.harmony),hc(L.harmony))
   +row('Spec ↔ code drift',L.arch.drift,hcw(L.arch.drift),hc(L.arch.drift))+row('Governance',L.arch.gov,hcw(L.arch.gov),hc(L.arch.gov))
@@ -3326,7 +3352,7 @@ function vParts(){const cs=L.components;
    arr.map(c=>`<div class="row" tabindex="0"><span class="t"><b>${c[0]}</b>${c[3]?' <span style="font-size:9.5px;letter-spacing:1px;color:var(--accent-hi);border:1px solid var(--accent-line);border-radius:8px;padding:1px 6px">LEARNER</span>':''}<small>${c[1]}</small></span><span class="v ${c[2]==='fine'?'up':c[2]==='watch'?'wa':'dn'}">${c[2]}</span></div>
    <div style="padding:0 16px 12px;border-bottom:1px solid var(--line);display:flex;gap:8px;flex-wrap:wrap"><button class="btn t s" onclick="labAct('${c[0]}','check')">Check</button><button class="btn t s" onclick="labAct('${c[0]}','try')">Try</button><button class="btn t s" onclick="labAct('${c[0]}','exp')">Experiment</button></div>`).join(''),'lab')}).join('')}
  ${shelf(lrnTitle('The learners'),'the parts marked LEARNER above, each answering five questions',lrnBadge(),lrnTone(),
-  L.learners.map(l=>row(l[0],L.lq.map((q,i)=>(l[1][i]?'✓ ':'✗ ')+q).join(' · '),l[1].every(x=>x)?'✓':'watch',l[1].every(x=>x)?'up':'wa')).join(''),'learners')}
+  lrnRows(),'learners')}
  <div class="grp">${row('The full registry — '+cs.total+' parts by construction','a component appears here the day it exists (§5.3) · '+cs.graded+' graded · '+cs.notGraded+' awaiting their first test',cs.notGraded+' ungraded','wa')}</div>
  ${aisle(['lab','learners','checkers'])}`;}
 
@@ -4162,11 +4188,11 @@ vParts=function(){const hOrd={'watch':0,'not graded':1,'absent':0,'fine':2};
  <div class="cth"><span>Component — what it does</span><span>Crew</span><span>Health</span></div>
  ${rows.map(x=>`<div class="ctr" tabindex="0" onclick="dossReg(${x.i})"><span class="c1"><b>${x.c[0]}</b> ${lrec('part',x.i)}${lrnFor(x.c[0])?`<span class="lrnd" title="learned recently — ${lrnFor(x.c[0]).what}"></span>`:''}${x.c[4]?'<span class="lgn">LEARNER</span>':''}<small>${x.c[1]}</small></span><span class="c2">${x.c[2]}</span><span class="c3" style="color:${x.c[3]==='fine'?'var(--up)':x.c[3]==='watch'?'var(--watch)':'var(--dn)'}">${x.c[3]}</span></div>`).join('')}
  ${NOTE(rows.length+' of '+REG.length+' shown \u00b7 a filter narrows, it never hides — All restores the full census. A component appears here the day it exists (\u00a75.3); tap any row for its dossier: record, work orders, report card, lab.')}</div>
- ${shelf(lrnTitle('The learners')+' at a glance','\u2713/\u2717 across the five questions; the full card lives in each learner\u2019s dossier',lrnBadge(),lrnTone(),
+ ${shelf(lrnTitle('The learners')+' at a glance','\u2713 fine \u00b7 \u26a0 watch \u00b7 \u2717 failing \u00b7 \u2014 unmeasured, from the H32 receipts; a dash is never a pass',lrnBadge(),lrnTone(),
   `<div style="padding:10px 16px 4px;display:grid;grid-template-columns:1fr repeat(5,30px);gap:3px 6px;font-size:11px">
    <span></span>${['imp','dis','ovf','frz','fgt'].map(q=>`<span style="text-align:center;color:var(--faint);font-size:8.5px;font-weight:700;letter-spacing:.4px">${q.toUpperCase()}</span>`).join('')}
-   ${L.learners.map(l=>`<span style="color:var(--mut)">${l[0].split(' (')[0]}</span>`+l[1].map(v=>`<span style="text-align:center;color:${v?'var(--up)':'var(--watch)'}">${v?'\u2713':'\u2717'}</span>`).join('')).join('')}</div>
-  <div style="padding:4px 16px 10px;font-size:10.5px;color:var(--faint)">improving \u00b7 disciplined \u00b7 not overfitting \u00b7 not frozen \u00b7 forgets correctly</div>`,'learners')}
+   ${lrnGrid()}</div>
+  <div style="padding:4px 16px 10px;font-size:10.5px;color:var(--faint)">improving \u00b7 disciplined \u00b7 not overfitting \u00b7 not frozen \u00b7 forgets correctly${lrnCards()&&lrnCards().day?' \u00b7 newest heavy run '+lrnEsc(lrnCards().day):''}</div>`,'learners')}
  ${aisle(['lab','learners','checkers'])}`;};
 /* ---- Chapter 03: the roster and the dossiers ---- */
 let SFC='All';

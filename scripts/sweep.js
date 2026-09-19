@@ -136,6 +136,30 @@ const T=`;var FP="__FILE__";(function(){
   delete L.inboxState;ok(inboxState(it)==='saved','with L.inboxState absent the device memory stands in, and says nothing more (C11)');
   try{LSet72(inboxKey(it.t),'');}catch(x){}L.inboxState=was;
   ok(src.indexOf('Saved on this device \u2014 no shelf store exists yet')<0,'the device-only wording is gone (B-022)');})();
+ // C3 (2026-09-19, CR-041): the learner report cards read L.learnerCards - a failing answer is a cross with the
+ // estate's word, an unmeasured answer is a dash and never a tick, the day is printed, uncovered learners are
+ // named, the badge counts the cards, and an absent key is stated. The page computes no answer.
+ (function(){var was=L.learnerCards,wasPG=PG;
+  function A(st,d){return {st:st,detail:d||'d',on:'2026-09-13'};}
+  L.learnerCards={day:'2026-09-13',cadence:'c',questions:L.lq,cards:[
+   {key:'creation',label:'the creation loop\u2019s learners',crew:'MA',spec_learners:['tier budget (R-CL-14)'],day:'2026-09-13',word:'failing',measured:2,unmeasured:3,
+    answers:{improving:A('unmeasured','no receipt on 2026-09-13: the analyzer does not name this question'),disciplined:A('unmeasured'),not_overfitting:A('unmeasured'),not_frozen:A('fine'),forgets_correctly:A('failing','C3 planted RED: exact-spec re-asks')}},
+   {key:'tester',label:'the tester\u2019s learner',crew:'PR',spec_learners:['tester channel authority'],day:'2026-09-13',word:'fine',measured:1,unmeasured:4,
+    answers:{improving:A('unmeasured'),disciplined:A('fine'),not_overfitting:A('unmeasured'),not_frozen:A('unmeasured'),forgets_correctly:A('unmeasured')}}],
+   unmeasured_learners:[{name:'goal contract versions',why:'no analyzer measures this learner'}],note:'n'};
+  PG='parts';render();var h=document.getElementById('main').innerHTML;
+  var g=h.slice(h.indexOf('grid-template-columns:1fr repeat(5,30px)'));g=g.slice(0,g.indexOf('</div>'));
+  var nX=g.split('>\u2717</span>').length-1,nD=g.split('>\u2014</span>').length-1,nT=g.split('>\u2713</span>').length-1;
+  ok(nX===1&&g.includes('forgets correctly: failing')&&h.includes('1 failing'),'a failing answer draws one cross in the grid, named in its title, and the shelf word counts it (C3)');
+  ok(nD===7&&nT===2&&g.includes('improving: unmeasured'),'the seven unmeasured answers draw dashes and the two fine ones ticks - never a tick for an unmeasured answer (C3)');
+  var rr=lrnRows();ok(rr.includes('\u2717 forgets correctly')&&rr.includes('>failing<')&&rr.includes('\u2014 improving')&&!rr.includes('\u2713 improving'),'the row shelf prints each answer\u2019s glyph beside its question and the estate\u2019s word (C3)');
+  ok(h.includes('measured 2026-09-13'),'the card prints the heavy-run day it was measured on (C3)');
+  ok(h.includes('goal contract versions')&&h.includes('no analyzer'),'a spec learner no analyzer covers is listed by name, never drawn as a card (C3)');
+  ok(lrnBadge().includes('1 failing')&&lrnBadge().includes('7 unmeasured')&&lrnTone()==='dn','the badge counts failing and unmeasured from the cards; the tone follows the worst word (C3)');
+  delete L.learnerCards;render();h=document.getElementById('main').innerHTML;
+  ok(h.includes('L.learnerCards not emitted this tick'),'with the key absent the shelf states it and draws nothing in its place (C3)');
+  ok(src.indexOf("L.learners.map(l=>row(l[0],L.lq.map")<0&&src.indexOf("v?'var(--up)':'var(--watch)'")<0,'no shelf renders the binary flags as a two-glyph report card any more (C3)');
+  L.learnerCards=was;PG=wasPG;render();})();
  // B-080 (2026-09-19): the four non-owner feed lenses read emitted keys; an absent key is stated; no literal narrative.
  (function(){var wasR=L.runs,wasW=L.workorders,wasT=L.tasks;
   L.runs=Object.assign({},L.runs||{},{recent:[{id:'run-b080',cmd:'CMD-007',title:'Check a component',state:'verified',t:'2026-09-19T13:13:48',detail:'artefact witnessed'}]});

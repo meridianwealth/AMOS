@@ -395,3 +395,19 @@ research note in `research/R-<item>.md` → `capability_inventory --check` → O
 
 ## 8. When your context is full
 Stop at a commit boundary. Append the suite line, the gate verdicts and both hashes as dated notes under the current addendum; append a dated line here; report. Nothing half-built.
+
+*Dated update, 2026-09-19 (fifth session; OneClick addendum 338):* C3 DONE —
+`L.learnerCards` (CR-041 PROPOSED): the H32 receipts folded per learner
+(newest heavy day, five answers with an explicit unmeasured state, the
+estate's word); `learners` derived from the same fold; the creation analyzer
+names all five questions and grades the tier budget from its own plan
+ledger; `scripts/run_learner_measurement.py` files a same-day measurement
+marked manual; MC gate `scripts/mc_learner_cards.py`. Baseline for the
+successor: sweep **371/0**, audit GREEN, mc_adapter GREEN, mc_render **GREEN
+PR1–PR21** (plants RED: probes, posts, check, inbox, learners),
+check_contract GREEN; OneClick suite **4,738 / 7 / 0 on 4,745**. Remaining
+Tier C: C9 (now unblocked — research first: what "what was learned" means per
+failure class against `L.lessons`, `L.learned`, the H33 escalation receipts
+and the new cards), C10. Read `research/R-C3-learner-cards.md` for this
+build's shape. New trap: the sweep's check template strips a backslash
+before a slash — no `<\/span>` regex in a sweep check; count with split().

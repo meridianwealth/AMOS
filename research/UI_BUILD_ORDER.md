@@ -594,3 +594,14 @@ if the replay is ever read as more than a read-only sensitivity.
 |---|---|
 | C11 ledger-backed inbox state | **DONE** — `L.inboxState` (**CR-040 PROPOSED**); marks are signed preference records; MC gate `scripts/mc_inbox_state.py` |
 | C3 learners, C9 (behind C3), C10 | remaining Tier C |
+
+
+# ADDENDUM 19 — 2026-09-19, fifth session: C3 DONE
+
+| Item | Now |
+|---|---|
+| C3 learner report cards | **DONE** — `L.learnerCards` (**CR-041 PROPOSED**): the H32 receipts folded per learner, newest heavy day, five answers with an explicit unmeasured state, the estate's word; `learners` derived from the same fold; the creation analyzer names all five questions and grades the tier budget from its own plan ledger; MC gate `scripts/mc_learner_cards.py`; runner `scripts/run_learner_measurement.py` |
+| C9 learning-from-failures surface | unblocked (the measurement exists) — next |
+| C10 read-only inspectors | after C9 |
+| Q1 / Q2, B-016's evidence-points currency, B-076 (Hussain) | open |
+| CR-031 … CR-041 signatures | Hussain |

@@ -59,6 +59,7 @@ const PLANT_LESSONS = process.argv.includes("--plant-lessons");
 const PLANT_PROBES = process.argv.includes("--plant-probes");
 const PLANT_POSTS = process.argv.includes("--plant-posts");
 const PLANT_CHECK = process.argv.includes("--plant-check");
+const PLANT_LEARNERS = process.argv.includes("--plant-learners");
 const PLANT_INBOX = process.argv.includes("--plant-inbox");
 
 const PAGES = ["home", "feed", "ops", "parts", "rules", "const", "strat",
@@ -191,6 +192,14 @@ if (PLANT_INBOX) {
   if (planted === uiBackup) { console.error("FAIL: inbox plant did not apply"); process.exit(1); }
   fs.writeFileSync(UI, planted);
   console.log("(planted defect active: the inbox ignores L.inboxState - C11)");
+}
+if (PLANT_LEARNERS) {
+  uiBackup = fs.readFileSync(UI, "utf-8");
+  // C3 replant: an unmeasured answer draws the fine glyph - the vacuous-tick defect (B-053) put back.
+  const planted = uiBackup.replace("unmeasured:'\\u2014'};", "unmeasured:'\\u2713'};");
+  if (planted === uiBackup) { console.error("FAIL: learners plant did not apply"); process.exit(1); }
+  fs.writeFileSync(UI, planted);
+  console.log("(planted defect active: an unmeasured learner answer ticks - C3)");
 }
 if (PLANT_CHECK) {
   uiBackup = fs.readFileSync(UI, "utf-8");
@@ -905,6 +914,45 @@ async function pr20(page){
   await settle(page);
 }
 
+// PR21 LEARNER CARDS (C3, CR-041). A served L.learnerCards drives the report cards: a failing answer is a cross
+// with the estate's word, an unmeasured answer is a dash and never a tick, the heavy-run day is printed, a spec
+// learner no analyzer covers is named; with the key deleted the shelf states it. Plant: --plant-learners.
+async function pr21(page){
+  const L = JSON.parse(JSON.stringify(baseL));
+  const A = (st, d) => ({ st, detail: d || "d", on: "2026-09-13" });
+  L.learnerCards = { day: "2026-09-13", cadence: "c", questions: L.lq, cards: [
+    { key: "creation", label: "the creation loop's learners", crew: "MA", spec_learners: ["tier budget (R-CL-14)"], day: "2026-09-13", word: "failing", measured: 2, unmeasured: 3,
+      answers: { improving: A("unmeasured", "no receipt on 2026-09-13: the analyzer does not name this question"), disciplined: A("unmeasured"), not_overfitting: A("unmeasured"), not_frozen: A("fine"), forgets_correctly: A("failing", "PR21 planted RED: exact-spec re-asks") } },
+    { key: "tester", label: "the tester's learner", crew: "PR", spec_learners: ["tester channel authority"], day: "2026-09-13", word: "fine", measured: 1, unmeasured: 4,
+      answers: { improving: A("unmeasured"), disciplined: A("fine"), not_overfitting: A("unmeasured"), not_frozen: A("unmeasured"), forgets_correctly: A("unmeasured") } } ],
+    unmeasured_learners: [{ name: "goal contract versions", why: "no analyzer measures this learner" }], note: "n" };
+  serve(L);
+  await page.reload({ waitUntil: "load" });
+  await page.evaluate(() => { try { nav('parts'); } catch(e){} });
+  await settle(page);
+  const r = await page.evaluate(() => { const h = document.getElementById('main').innerHTML;
+    let g = h.slice(h.indexOf('grid-template-columns:1fr repeat(5,30px)')); g = g.slice(0, g.indexOf('</div>'));
+    const n = re => (g.match(re) || []).length; const rr = lrnRows();
+    return { cross: n(/>\u2717<\/span>/g) === 1 && g.includes("forgets correctly: failing"), word: h.includes("1 failing"),
+             dash: n(/>\u2014<\/span>/g) === 7 && n(/>\u2713<\/span>/g) === 2 && g.includes("improving: unmeasured"),
+             rows: rr.includes("\u2717 forgets correctly") && rr.includes(">failing<") && rr.includes("\u2014 improving") && !rr.includes("\u2713 improving"),
+             day: h.includes("measured 2026-09-13"), un: h.includes("goal contract versions") && h.includes("no analyzer"), badge: lrnBadge(), tone: lrnTone() }; });
+  if (!r.cross || !r.word) fail("PR21", "a failing answer does not draw one cross named in its title, counted by the shelf word");
+  if (!r.dash) fail("PR21", "an unmeasured answer does not draw a dash (or a tick is drawn where nothing was measured)");
+  if (!r.rows) fail("PR21", "the row shelf does not print each answer's glyph beside its question with the estate's word");
+  if (!r.day) fail("PR21", "the card does not print its heavy-run day");
+  if (!r.un) fail("PR21", "a spec learner with no analyzer is not named");
+  if (!(String(r.badge).includes("1 failing") && String(r.badge).includes("7 unmeasured") && r.tone === "dn")) fail("PR21", `the badge does not count the cards (reads "${r.badge}" / ${r.tone})`);
+  delete L.learnerCards;
+  serve(L);
+  await page.reload({ waitUntil: "load" });
+  await page.evaluate(() => { try { nav('parts'); } catch(e){} });
+  await settle(page);
+  const c = await page.evaluate(() => document.getElementById('main').innerHTML);
+  if (!c.includes("L.learnerCards not emitted this tick")) fail("PR21", "with L.learnerCards absent the shelf does not state it");
+  await settle(page);
+}
+
 // ---------- main ----------
 (async () => {
   if (!(await waitUp())) { console.error("FAIL: bridge did not come up on port " + PORT); restore(); bridge.kill(); process.exit(1); }
@@ -940,6 +988,7 @@ async function pr20(page){
     await pr18(page);
     await pr19(page);
     await pr20(page);
+    await pr21(page);
   } finally {
     await browser.close(); bridge.kill(); restore();
     try { fs.rmSync(scratch, { recursive: true, force: true }); } catch(e){}
@@ -951,5 +1000,5 @@ async function pr20(page){
     console.log(`MC-RENDER RED — ${failures.length} violation(s) (${shown.length} distinct); replay from seed ${SEED}`);
     process.exit(1);
   }
-  console.log(`MC-RENDER GREEN — seed ${SEED}, N=${N} PR1 trials, PR2 over ${Object.keys(baseL).length-1} keys x ${PAGES.length} pages, PR3 sensitivity, PR4 identity, PR5 vocab (${VOCAB.length} states + 1 unknown), PR6 vault (${(baseL.vault&&baseL.vault.sections||[]).length} sections), PR7 keying, PR8 walk, PR9 approval, PR10 register, PR11 desk routes, PR12 run room, PR13 plan, PR14 stop-outs, PR15 depth, PR16 lessons`);
+  console.log(`MC-RENDER GREEN — seed ${SEED}, N=${N} PR1 trials, PR2 over ${Object.keys(baseL).length-1} keys x ${PAGES.length} pages, PR3 sensitivity, PR4 identity, PR5 vocab (${VOCAB.length} states + 1 unknown), PR6 vault (${(baseL.vault&&baseL.vault.sections||[]).length} sections), PR7 keying, PR8 walk, PR9 approval, PR10 register, PR11 desk routes, PR12 run room, PR13 plan, PR14 stop-outs, PR15 depth, PR16 lessons, PR17 probes, PR18 posts, PR19 check, PR20 inbox, PR21 learners`);
 })().catch(e => { console.error("HARNESS ERROR:", e.message); restore(); bridge.kill(); process.exit(1); });
