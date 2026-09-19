@@ -74,7 +74,10 @@ SLICE = ("heartbeats", "alive", "checkers", "joints", "harmony", "wip",
          "runs",
          # B-036 (2026-09-19, charter build order): the signed plan — a
          # bounded standing authorisation read from the ledger (CR-033).
-         "plan")
+         "plan",
+         # A3b (2026-09-19, charter build order): per-strategy R-CL-16
+         # stop-out distance per paper leg (CR-034 proposed).
+         "stopouts")
 
 #: The governance vault (ARCH-06 and the DR/FIX records). READ ONLY here:
 #: the vault is reference, this repo is code and evidence — nothing is ever
@@ -305,6 +308,8 @@ SECTION_SOURCES = {
              "data/runs/command_map.json"],
     # B-036: the signed plan is a record on the bridge's inputs ledger.
     "plan": ["<charter>/state/inputs.jsonl"],
+    # A3b: the paper legs' equity histories and their instruments.
+    "stopouts": ["data/tester/t1_state.jsonl", "data/tester/registry.jsonl"],
 }
 
 
@@ -2269,6 +2274,60 @@ def _plan(obj: dict, now: float) -> dict:
                                    money=obj.get("money"))
 
 
+def _stopouts(root: str) -> Optional[list]:
+    """A3b (charter build order, 2026-09-19; CR-034 proposed): per paper
+    leg, R-CL-16's stop-out limit against the leg's own drawdown now —
+    the RULED calculator (worse-of with the bootstrap half, R-CL-19)
+    through `testing/stopout_distance`, never re-derived here. A leg below
+    the ruled 30-informative floor is UNMEASURED with its counts, its
+    drawdown still reported; the calculator's refusal is a status. Absent
+    book → None (key omitted). Percent figures for the page; loss
+    fractions are the module's."""
+    from adaptive_apex.testing import stopout_distance
+    path = os.path.join(root, "data/tester/t1_state.jsonl")
+    if not os.path.exists(path):
+        return None
+    hist = {}
+    try:
+        with open(path, encoding="utf-8") as fh:
+            for line in fh:
+                line = line.strip()
+                if not line:
+                    continue
+                try:
+                    r = json.loads(line)
+                except json.JSONDecodeError:
+                    continue
+                sid, eq = r.get("strategy_id"), r.get("equity")
+                if sid and isinstance(eq, (int, float)):
+                    hist.setdefault(str(sid), []).append(float(eq))
+    except OSError:
+        return None
+    try:
+        from adaptive_apex.testing.asset_access import asset_class_of
+    except Exception:
+        asset_class_of = lambda inst: None            # noqa: E731
+    inst_of = {}
+    for r in (_tail_jsonl(os.path.join(root, "data/tester/registry.jsonl"),
+                          n=1000) or []):
+        inst_of[r.get("strategy_id")] = r.get("instrument")
+    pct = lambda x: None if x is None else round(x * 100, 3)   # noqa: E731
+    out = []
+    for sid in sorted(hist):
+        o = stopout_distance.stopout_memo(sid, hist[sid])
+        out.append({"sid": sid,
+                    "cls": asset_class_of(inst_of.get(sid) or "") or "unknown",
+                    "status": o["status"], "n_steps": o["n_steps"],
+                    "n_informative": o["n_informative"],
+                    "dd_now_pct": pct(o["dd_now"]), "limit_pct": pct(o["limit"]),
+                    "room_pct": pct(o["room"]),
+                    "bars_to_loss": o["bars_to_loss"],
+                    "tuw_limit_bars": o["tuw_limit_bars"],
+                    "source": o["binding_source"], "basis": o["basis"],
+                    "paper": True})
+    return out
+
+
 def _vault_title(rel: str) -> str:
     base = os.path.splitext(os.path.basename(rel))[0]
     base = re.sub(r"^S\d+-", "", base)
@@ -2500,6 +2559,7 @@ def build_l(root: str = REPO, now: Optional[float] = None) -> Optional[dict]:
         "runs": _runs(root, now),        # C1 executor, CR-031 proposed
     }
     obj["plan"] = _plan(obj, now)        # B-036, CR-033 proposed (reads envelopes + money above)
+    obj["stopouts"] = _stopouts(root)    # A3b, CR-034 proposed
     obj["asOf"] = _as_of(root, now)
     obj["tick"] = _tick(now, sum(1 for k, v in obj.items()
                                  if v is not None and k != "meta") + 2)

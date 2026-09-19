@@ -36438,3 +36438,78 @@ LOOSE ENDS, WITH OWNERS
 
 STATUS: B-036 DONE and proven live; A12 built (bridge) but not yet live
 (B-076). Both repos committed (hashes in the dated note below). Next: B5/B6.
+
+*Dated note, 2026-09-19, same session (append; addendum 324):* committed as OneClick `97fe0b7` and charter `63b59a0`. Next: A3b (emitter build), then B6; B5 touches the health package the backend session holds — deferred with C8b on ownership.
+
+
+## Addendum 325 — CHARTER UI TRACK, FOURTH SESSION (continued): A3b — THE PER-STRATEGY STOP-OUT DISTANCE IS EMITTED, through the RULED calculator only, with two floors stated as unmeasured; every live paper leg is below the floor today and says so (2026-09-19)
+
+Follows addendum 324. Charter research `research/R-A3b-stopout.md`;
+this repo: `adaptive_apex/testing/stopout_distance.py`, `l_emitter.py`
+(`stopouts`), `tests/test_stopout_distance.py`.
+
+THE GAP, NAMED (R3). The kill board stated that the one distance nobody
+emits is the per-strategy stop-out. Measured: no store carries it — the
+envelope engine computes R-CL-16's limit for the BOOK at the T2 gate and
+discards the object; the T2 status object carries sizing evidence, no
+limit; t1_state.jsonl carries equities only. What the mechanism does that
+no check requires: the limit is R-CL-16's own calculator with R-CL-19's
+worse-of (bootstrap p95 vs closed-form MaxQL) — one owner, never
+re-derived; TWO floors are stated up front as UNMEASURED with counts (the
+ruled 30-informative floor, reused from dynamic_envelope; the resampler's
+100-period floor, reused from path_risk's own check), so a flat paper
+path never earns a limit; the drawdown now is reported regardless; the
+seed is fixed so the projection is a function of the store (metamorphic);
+the calculator's refusal is a status; the resampler's 0.7 s per measured
+leg is memoised on the history itself.
+
+RULINGS SELF-RESOLVED (grounds in R-A3b): project in the emitter through
+the ruled calculator (no daemon edit, no ownership collision, one owner
+of the arithmetic) rather than persist per leg from the T2 station
+(surfaced in CR-034 as the alternative); `perf` and `strategies[]` are
+closed by the schema, so `stopouts` is its own key — CR-034 PROPOSED;
+every row labelled paper.
+
+MEASURED ON THE LIVE BOOK: twelve legs, EVERY one unmeasured — 0 to 8
+informative steps of 14 to 429 (a flat paper path is no evidence,
+evidence_sizing's own rule); current drawdowns 0.00–0.58 %. The
+mechanism is proven on a planted leg of 150 informative steps: the
+emitted limit equals a direct call of calculate(path_risk(...).maxdd_p95)
+to six decimals, room = limit − drawdown.
+
+BUILT. testing/stopout_distance.py — returns_from_equity,
+current_drawdown, stopout_for_leg (measured / unmeasured / refused),
+stopout_memo. l_emitter._stopouts — one row per paper leg with class from
+the registry; `stopouts` in SLICE/SOURCES/build_l. 9 pins incl. a seeded
+property loop (40 legs, 5–300 steps): room = limit − drawdown, status
+consistent with both floors — the MC stand-in (the calculator and the
+resampler carry their own gates). Charter: the kill board lists every leg
+from L.stopouts (room, limit, source; counts; BREACHED); sweep +2
+(318/0); mc_render PR14 + --plant-stopout (RED 5); FORBIDDEN_SRC the old
+absence sentence; CHARTER.md indexes CR-034.
+
+DEFECTS FOUND BY THE HARNESSES, KEPT AS DATED NOTES
+  1 the planted 60-step leg was REFUSED by the resampler (100 periods) —
+    a second floor the research had not named; now stated as unmeasured
+    up front, with a pin of its own.
+  2 two pin tolerances were tighter than the module's six-decimal
+    rounding (three roundings compound to exactly 1e-6); widened to what
+    the arithmetic allows, recorded in the test.
+
+SUITE: 4,669 / 7 (4,676) → **4,678 passed / 7 skipped / 0 failed (4,685
+collected)**; +9 = the stop-out pins; 0 regressions. Charter: sweep
+316/0 → **318/0**, audit GREEN, mc_adapter GREEN, mc_render GREEN
+PR1–PR14 (--plant-stopout RED 5), check_contract GREEN (63 live keys),
+REPLAY GREEN.
+
+LOOSE ENDS, WITH OWNERS
+  1 CR-034 signature; the seed; whether the T2 station persists the
+    per-leg figure — Hussain.
+  2 The first MEASURED leg on the live book needs 30 informative AND 100
+    total steps — months away at the paper cadence; the row will say so
+    until then.
+  3 Next in order: B6 (a test citing each of the six implemented-unpinned
+    sections, or a stated reason none is owed), then D1's strings. B5 and
+    C8b deferred on ownership.
+
+STATUS: A3b DONE. Both repos committed (hashes in the dated note below).
