@@ -50,6 +50,7 @@ const PLANT_BODY = process.argv.includes("--plant-body");
 const PLANT_KEY = process.argv.includes("--plant-key");
 const PLANT_WALK = process.argv.includes("--plant-walk");
 const PLANT_MERGE = process.argv.includes("--plant-merge");
+const PLANT_REG = process.argv.includes("--plant-register");
 
 const PAGES = ["home", "feed", "ops", "parts", "rules", "const", "strat",
                "gaps", "crew", "data", "work"];
@@ -92,6 +93,9 @@ const FORBIDDEN = [
   ["crypto majors treatment",    "B-070 fixture receipt rendered as verified on the live page"],
   ["Merged into the constitution", "B-044 an approval that merged nothing claimed a merge"],
   ["in the standing rules " + String.fromCharCode(183) + " signed", "B-044 the merged-card copy"],
+  ["finder" + String.fromCharCode(8211) + "exam agreement 62%", "B-037 literal meter"],
+  ["caught in 41 s",             "B-037 literal meter"],
+  ["41 counted trials",          "B-037 literal meter"],
   ["not in the tester",          "E5 — an unmapped stage bucket must not appear under the served enum (PR5 plants one on purpose)"],
 ];
 
@@ -123,6 +127,14 @@ if (PLANT_DOSS) {
   if (planted === uiBackup) { console.error("FAIL: dossC plant did not apply"); process.exit(1); }
   fs.writeFileSync(UI, planted);
   console.log("(planted defect active: dossC indexes CATALOG50 again — B-069)");
+}
+if (PLANT_REG) {
+  // E4 replant: the register stops reading LGONE.
+  uiBackup = fs.readFileSync(UI, "utf-8");
+  const planted = uiBackup.replace("const gone=(typeof LGONE!=='undefined')?[...LGONE]:[];", "const gone=[];");
+  if (planted === uiBackup) { console.error("FAIL: register plant did not apply"); process.exit(1); }
+  fs.writeFileSync(UI, planted);
+  console.log("(planted defect active: the register ignores LGONE - E4)");
 }
 if (PLANT_MERGE) {
   // B-044 replant: the approval toast claims a merge again.
@@ -512,6 +524,26 @@ async function pr9(page){
   await page.evaluate(() => { try { localStorage.removeItem('apexsigned'); } catch(e){} });
 }
 
+// PR10 REGISTER (E4). With a key deleted from the emit, the run-room register must name it under
+// "Keys not emitted this tick". Plant: --plant-register.
+async function pr10(page){
+  const L = JSON.parse(JSON.stringify(baseL)); delete L.money; serve(L);
+  await page.reload({ waitUntil: "load" });
+  await page.evaluate(() => { try { nav('ops'); } catch(e){} });
+  await settle(page);
+  const t = await page.evaluate(() => document.body.innerText);
+  const m = /Keys not emitted this tick\s*\n([^\n]*)/.exec(t);
+  if (!m) fail("PR10", "the register row for keys not emitted is missing");
+  else if (!/\bmoney\b/.test(m[1])) fail("PR10", `money deleted from the emit but the register reads "${m[1].slice(0,80)}"`);
+}
+// PR11 DESK ROUTES (E3). The desk panel's money tile navigates to the money page.
+async function pr11(page){
+  serve(baseL);
+  await page.reload({ waitUntil: "load" });
+  const r = await page.evaluate(() => { try { nav('home'); const el = document.querySelector('.hero .n'); if (!el) return 'no tile'; el.click(); return PG; } catch(e) { return 'THREW ' + e.message; } });
+  if (r !== "gaps") fail("PR11", `the money tile did not route to the money page (landed on "${r}")`);
+}
+
 // ---------- main ----------
 (async () => {
   if (!(await waitUp())) { console.error("FAIL: bridge did not come up on port " + PORT); restore(); bridge.kill(); process.exit(1); }
@@ -536,6 +568,8 @@ async function pr9(page){
     await pr7(page);
     await pr8(page);
     await pr9(page);
+    await pr10(page);
+    await pr11(page);
   } finally {
     await browser.close(); bridge.kill(); restore();
     try { fs.rmSync(scratch, { recursive: true, force: true }); } catch(e){}
@@ -547,5 +581,5 @@ async function pr9(page){
     console.log(`MC-RENDER RED — ${failures.length} violation(s) (${shown.length} distinct); replay from seed ${SEED}`);
     process.exit(1);
   }
-  console.log(`MC-RENDER GREEN — seed ${SEED}, N=${N} PR1 trials, PR2 over ${Object.keys(baseL).length-1} keys x ${PAGES.length} pages, PR3 sensitivity, PR4 identity, PR5 vocab (${VOCAB.length} states + 1 unknown), PR6 vault (${(baseL.vault&&baseL.vault.sections||[]).length} sections), PR7 keying, PR8 walk, PR9 approval`);
+  console.log(`MC-RENDER GREEN — seed ${SEED}, N=${N} PR1 trials, PR2 over ${Object.keys(baseL).length-1} keys x ${PAGES.length} pages, PR3 sensitivity, PR4 identity, PR5 vocab (${VOCAB.length} states + 1 unknown), PR6 vault (${(baseL.vault&&baseL.vault.sections||[]).length} sections), PR7 keying, PR8 walk, PR9 approval, PR10 register, PR11 desk routes`);
 })().catch(e => { console.error("HARNESS ERROR:", e.message); restore(); bridge.kill(); process.exit(1); });

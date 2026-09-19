@@ -51,6 +51,15 @@ def _seq_advanced(L):
     except (OSError, ValueError):
         pass
     ok = last is None or (isinstance(seq, int) and seq > last)
+    # E2 / B-005, RULED 2026-09-19 (OneClick addendum 317): a genuine
+    # invariant, made to say what it saw. An UNCHANGED seq on a consecutive
+    # run means no new emit since the last check - a NOTE, not a violation;
+    # a LOWER seq is the replayed/stuck emitter P1 exists for.
+    global SEQ_NOTE
+    if last is not None and isinstance(seq, int) and seq == last:
+        SEQ_NOTE = (f"P1-seq-monotonic: seq unchanged since the last check "
+                    f"({seq}) - no new emit, not a regression")
+        return True
     if isinstance(seq, int) and ok:
         try:
             os.makedirs(os.path.dirname(SEQ_MEMO), exist_ok=True)
@@ -58,6 +67,9 @@ def _seq_advanced(L):
         except OSError:
             pass
     return ok
+
+
+SEQ_NOTE = ""
 
 
 def check(L, record_seq=True):
@@ -94,6 +106,8 @@ def main() -> int:
         return 1
     print("INVARIANTS GREEN - every applicable identity holds "
           "(shallow-lie coverage only; see module docstring)")
+    if SEQ_NOTE:
+        print("  note: " + SEQ_NOTE)
     return 0
 
 

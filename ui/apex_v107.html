@@ -1306,16 +1306,16 @@ function vOwner(){const m=L.money,hb=L.heartbeats;
  ${habitChip('home')}
  <div class="greet">${greet()}, Hussain — ${asOfDay()}.</div>
  <div class="brief"><b>On track</b> · <span class="${hb.missed?'bad':'okw'}" data-pk onclick="pk(event,'${hb.missed?'ok':'ok'}')">${hb.missed?hb.missed+' part(s) down — open now':'nothing broken'}</span></div>
- <div class="hero"><div class="n" data-pk onclick="pk(event,'money')">£<span id="cnt">0</span>${sref('pot')}<small>+£${m.month} this month</small></div>
+ <div class="hero"><div class="n" role="link" tabindex="0" title="E3: opens the money page, which owns this figure" onclick="nav('gaps')" onkeydown="if(event.key==='Enter'){nav('gaps')}">£<span id="cnt">0</span>${sref('pot')}<small>+£${m.month} this month</small></div>
  <div class="road"><i id="road"></i></div>
- <div class="sub">${roadPct(m)} of the road to ${goalLabel(m)} · <u data-pk onclick="pk(event,'pace')">about ${m.pace} months at this pace</u> · next milestone: ${nextVerdict()}</div></div>
+ <div class="sub">${roadPct(m)} of the road to ${goalLabel(m)} · <u role="link" tabindex="0" title="E3: the road is priced on the money page" onclick="nav('gaps')" onkeydown="if(event.key==='Enter'){nav('gaps')}">about ${m.pace} months at this pace</u> · next milestone: ${nextVerdict()}</div></div>
  ${guide()}
  ${GIX<L.tasks.length-0?`<div class="gh">Then</div><div class="grp">${L.tasks.slice(GIX+1).map(t=>row(t.do,null,t.t,null,`onclick="GIX=${L.tasks.indexOf(t)};GWHY=false;render()"`)).join('')||row('Nothing else queued','','','',null)}</div>`:''}
  <div class="gh">Everything else — one tap deep</div>
  <div class="grp">
-  ${row('Why not real money yet?','One signature away — the scholar\u2019s. Your 2 inputs finish his pack.','', '', `onclick="moment('Not built: there is no route page yet. The live-money route is gated on the scholar’s signature (MX-20 class admission) and has no surface in this build.')"`)}
+  ${row('Why not real money yet?','One signature away — the scholar\u2019s. Your 2 inputs finish his pack.','', '', `onclick="nav('rules')" title="E3: the authority record on the records page owns this - the live-money route is gated on the scholar’s signature (MX-20) and there is no route page""`)}
   ${row('What changed','ranked for you',String(((typeof L!=='undefined'&&Array.isArray(L.changes))?L.changes.length:0)),null,`onclick="changesOpen()"`)}
-  ${row('System state','tap any line for a one-line answer',(hc(L.status)==='up'?'all calm':L.status.replace('-',' ')),hc(L.status)==='up'?null:hc(L.status),`data-pk onclick="pk(event,'status')"`)}
+  ${row('System state','tap any line for a one-line answer',(hc(L.status)==='up'?'all calm':L.status.replace('-',' ')),hc(L.status)==='up'?null:hc(L.status),`role="link" tabindex="0" title="E3: the crew page owns system state" onclick="nav('crew')" onkeydown="if(event.key==='Enter'){nav('crew')}"`)}
  </div>`;}
 function vEngineer(){const hb=L.heartbeats;
  return `
@@ -2291,9 +2291,9 @@ function resumeFlat(){const id=sign('Resumption after all-flat — reviewed and 
  document.body.classList.remove('allflat');moment('Resumed · '+id+' · the pause and the restart both live in the ledger');render();}
 let DEP=1200,APP='standard';
 const APPS={
- careful:{n:'Careful',p50:30,use:'50%',stop:'5%',slots:2,ex:'£125',why:'Room to be wrong twice. Half the examined cap means a losing family hurts half as much while the evidence is still young.'},
- standard:{n:'Standard',p50:24,use:'75%',stop:'8%',slots:3,ex:'£187',why:'The plan as the exams sized it — the default the whole road map assumes.'},
- assertive:{n:'Assertive',p50:20,use:'100%',stop:'10%',slots:4,ex:'£250',why:'The full examined size — and not a penny past it. Assertive means using all of what the exam earned; it never means exceeding it.'}};
+ careful:{n:'Careful',p50:30,use:'50%',frac:0.5,stop:'5%',slots:2,ex:'chosen a priori',why:'Room to be wrong twice. Half the examined cap means a losing family hurts half as much while the evidence is still young.'},
+ standard:{n:'Standard',p50:24,use:'75%',frac:0.75,stop:'8%',slots:3,ex:'chosen a priori',why:'The plan as the exams sized it — the default the whole road map assumes.'},
+ assertive:{n:'Assertive',p50:20,use:'100%',frac:1.0,stop:'10%',slots:4,ex:'chosen a priori',why:'The full examined size — and not a penny past it. Assertive means using all of what the exam earned; it never means exceeding it.'}};
 /* B-034/B-006 fix 2026-09-18: the road figures came from the literal 100000-13420 — the
    FIXTURE balance — while L.money.total read 0. Law 1: the UI projects, never re-derives
    from a constant. Every figure below now traces to an emitted field. */
@@ -2346,7 +2346,11 @@ function dialDet(){const a=APPS[APP];
  <div><div class="l">Slice of earned cap</div><div class="v">${a.use} <small>per family</small></div></div>
  <div><div class="l">Book stop-out</div><div class="v">${a.stop} <small>drawdown, then all-flat</small></div></div>
  <div><div class="l">Concurrent families</div><div class="v">${a.slots} <small>slots open</small></div></div>
- <div><div class="l">A £250 signal becomes</div><div class="v">${a.ex} <small>at this appetite</small></div></div></div>
+ <div><div class="l">Earned cap, this appetite</div><div class="v">${earnedCaps().map(e=>e.earned>0?PND_+Math.round(e.earned*a.frac).toLocaleString():'£0').join(' / ')||'£0'} <small>per class · use · see below</small></div></div></div>
+ ${/* C7 RULED 2026-09-19: "earned" = the class envelope's ceiling where the T2 budget object says VIABLE,
+      else zero; appetite is a fraction of it (the use% is chosen a priori, stated). Today every class is
+      NOT VIABLE or gated, so every earned cap is £0 - and the table says so, per class, with the gate's basis. */
+   `<div class="gh" style="font-size:10px">Earned caps — the T2 gate’s viable ceiling per class, times this appetite’s ${a.use}</div><div class="grp">${earnedCaps().length?earnedCaps().map(e=>row(e.cls,e.basis,(e.earned>0?PND_+Math.round(e.earned*a.frac).toLocaleString()+' of '+PND_+e.earned.toLocaleString():'£0 — '+e.st),e.earned>0?'up':'wa')).join(''):row('No class envelope emitted','L.envelopes absent this tick','not emitted','wa')}</div>`}
  <div class="dl2" style="color:var(--ink);margin-top:10px">${a.why}</div>
  <div class="dl2" style="color:var(--faint)">Caps are earned by the exam — appetite chooses how much of the earned cap to use. No level can exceed what the evidence justified.</div>`;}
 let VIEWPREF={};try{VIEWPREF=JSON.parse(localStorage.getItem('apexviews')||'{}')}catch(_){}
@@ -2366,6 +2370,9 @@ function etaUpd(){const m=etaMath();const e=document.getElementById('etaw');if(!
  e.innerHTML=head2+`<div class="ln"><span>Certain — your deposits alone ${sref('eta')}<small>no machine, no assumptions</small></span><b>${DEP?m.depOnly+' mo':'—'}</b></div>
  <div class="ln"><span>If the exams hold — ${APPS[APP].n.toLowerCase()} ${sref('p50')}<small>unproven until verdicts mature · next: ${nextVerdict()}</small></span><b>~${m.p50} mo <span style="font-size:11px;color:var(--mut)">P50</span></b></div>
  <div class="ln"><span>What you control<small>the deposit is certain; the rest is examined, not promised</small></span><b>the first line</b></div>`;}
+const PND_='£';
+function earnedCaps(){const env=(typeof lgone==='function'&&lgone('envelopes'))?[]:((typeof L!=='undefined'&&Array.isArray(L.envelopes))?L.envelopes:[]);
+ return env.map(e=>({cls:String(e.cls||'class'),st:String(e.st||'gated'),basis:String(e.basis||''),earned:(e.st==='open'&&typeof e.ceiling==='number')?e.ceiling:0}));}
 function signDial(b){const id=sign('Adjusted plan: £'+DEP+'/mo · '+APPS[APP].n+' appetite');
  b.outerHTML=`<span style="font-size:12.5px;color:var(--mut)">Signed <span class="ticks" data-tk="${id}">✓</span> · the Mirror reprices tonight</span>`;}
 function gapRow(t,sub,imp,hi,act){return `<div class="row gapr" ${act?`onclick="${act}"`:''} ${act?'tabindex="0"':''}><span class="t">${t}<small>${sub}</small></span><span class="imp ${hi?'hi':''}">${imp}</span>${act?'<span class="c">›</span>':''}</div>`;}
@@ -2377,7 +2384,7 @@ function gOwner2(){
  <div class="dl2">Monthly deposit — the certain engine · lands as signed receipts, allocated by envelope rule E-01</div>
  <div class="amts" id="deprow"><button onclick="depSet(this,800)">£800</button><button class="on" onclick="depSet(this,1200)">£1,200</button><button onclick="depSet(this,1600)">£1,600</button><input id="depin" inputmode="decimal" placeholder="£ any" aria-label="Custom monthly deposit" oninput="depType(this)" value="1200"></div>
  <div class="dl2" id="depdet" style="color:var(--ink)"></div>
- <div class="dl2" style="margin-top:16px">Appetite — how much of each <i>earned</i> cap the machine may use ${sref('app')}</div>
+ <div class="dl2" style="margin-top:16px">Appetite — how much of each <i>earned</i> cap the machine may use ${sref('app')} <small style="color:var(--faint)">(earned = the T2 gate’s viable ceiling, ruled 2026-09-19; the use% is chosen a priori)</small></div>
  <div class="ordk">${Object.keys(APPS).map(k=>`<button class="${APP===k?'on':''}" onclick="appSet(this,'${k}')">${APPS[k].n}</button>`).join('')}</div>
  <div id="appdet"></div>
  <div style="margin-top:12px"><button class="btn w" onclick="signDial(this)">Sign this plan</button><div class="btncap">A signed change — receipted, revocable, repriced by the Mirror tonight</div></div>
@@ -2385,10 +2392,10 @@ function gOwner2(){
  <div class="eta" id="etaw"></div>
  <div class="gh">The machine, measured — five meters, each with a lever</div>
  <div class="grp">
- ${row('Productivity'+sref('agree'),'41 counted trials this cycle · throughput capped by attention budget, on purpose','41 / cycle','up')}
+ ${(()=>{const lp=(typeof L!=='undefined'&&L.loops)||{};const m=/(\d+) passes \/ (\d+) judged/.exec(String(lp.line||''));return m?row('Productivity','7-day window: '+m[2]+' judged, '+m[1]+' passes \u00b7 from L.loops (creation funnel)',m[2]+' judged / 7d',+m[1]>0?'up':'wa'):row('Productivity','loop throughput not emitted this tick','not emitted','wa');})()}
  ${row('Forecasting','calibration unlocks when verdicts mature — until then every projection wears grade B · '+String((typeof L!=='undefined'&&L.verdicts&&L.verdicts.due)||'no verdict store'),nextVerdict(),'wa')}
- ${row('Reactiveness'+sref('catch41'),'event → action median 3.1 s · missed-beat scream: ALV-D1 measured, median 6 m 40 s · last planted failure caught in 41 s','measured','up')}
- ${row('Decision intelligence','finder\u2013exam agreement 62% · 3 of 8 variants killed this batch — the discipline is the intelligence','62%','up')}
+ ${(()=>{const a=(typeof L!=='undefined'&&L.alive)||{};const meas=a.median&&!/not reporting/i.test(String(a.median));return row('Reactiveness',meas?'watcher cadence median '+a.median+' \u00b7 worst '+a.worst:'cadence history not yet stored \u2014 L.alive says '+String(a.median||'not emitted'),meas?'measured':'not measured','wa');})()}
+ ${row('Decision intelligence','finder\u2013exam agreement is not a measured key — no store scores it (the failing-door counts on the strategies page are the nearest measurement)','not measured','wa')}
  ${row('Time to next milestone','first matured verdicts — the one meter no lever can shorten: evidence takes time · '+String((typeof L!=='undefined'&&L.verdicts&&L.verdicts.due)||'no verdict store'),nextVerdict(),'wa')}
  <div style="padding:10px 16px 12px;font-size:11.5px;color:var(--faint)">Every meter has a lever except the last. Raise the deposit below, or lift the attention budget (a signed change) — and the Mirror reprices the road tonight.</div>
  </div>
@@ -3813,6 +3820,19 @@ function vOps(){const S=spec72();const cov=S?S.coverage.length:0;
  ${GH('Run history')}
  <div class="grp"><div id="oph">${opHist()}</div></div>
  ${GH('The register \u2014 nothing silently lost')}
+ ${/* E4 RULED 2026-09-19 (B-021): this register reconciled the page's OWN embedded spec and could not detect
+      a loss anywhere else. It now enumerates what the LEDGER itself admits is lost: keys not emitted
+      this tick, values the emit declares as honest absences, and vault sections no code cites. The
+      page's self-check stays below, labelled as what it is. */
+   (()=>{const gone=(typeof LGONE!=='undefined')?[...LGONE]:[];
+    const abs=[];const walk=(o,path,d)=>{if(d>3||o==null)return;if(typeof o==='string'){if(/not reporting|store absent|none on record|no cycle on record|not emitted|unreadable|not recorded|no verdict-maturation store|honest absence/i.test(o))abs.push(path);return;}if(Array.isArray(o)){o.slice(0,40).forEach((x,i)=>walk(x,path+'['+i+']',d+1));return;}if(typeof o==='object')Object.keys(o).forEach(k=>walk(o[k],path?path+'.'+k:k,d+1));};
+    if(typeof L!=='undefined')Object.keys(L).forEach(k=>{if(k!=='meta')walk(L[k],k,0);});
+    const absKeys=[...new Set(abs.map(p=>p.split(/[.\[]/)[0]))];
+    const vs=(typeof L!=='undefined'&&L.vault&&Array.isArray(L.vault.sections))?L.vault.sections.filter(s=>s.state==='no repo artefact cites it'):null;
+    return `<div class="grp">${row('Keys not emitted this tick',gone.length?gone.join(', ')+' \u2014 those surfaces show empty, not stale':'every declared key arrived',String(gone.length),gone.length?'wa':'up')}
+     ${row('Absences the emit declares',absKeys.length?absKeys.join(', ')+' \u2014 '+abs.length+' value'+(abs.length===1?'':'s')+' saying not reporting / store absent / none on record':'no value declares an absence',String(abs.length),abs.length?'wa':'up')}
+     ${vs===null?row('Vault sections no code cites','vault walk not emitted this tick','not emitted','wa'):row('Vault sections no code cites',vs.length?vs.map(s=>'\u00a7'+s.n+' '+s.title).join('; '):'every section is cited by code or claimed by the register',String(vs.length),vs.length?'wa':'up')}</div>`;})()}
+ <div class="gh" style="font-size:10px">This page’s self-check \u2014 not the register</div>
  <div class="grp">${row('Verify completeness','reconcile the '+cov+'-row coverage table mechanically','verify',null,`onclick="ciilVerify()"`)}
  ${row('The dormancy register','every deferred mechanism, with its wake condition','open',null,`onclick="opDefer()"`)}
  ${row('Machine spec, embedded','#apex-spec in this file \u2014 gates, schemas, bus topics, page contracts, the coverage table','in-file \u2713','up')}</div>

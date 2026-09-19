@@ -2638,3 +2638,43 @@ check_contract GREEN (contract 1.11.0, 62 required keys)
 OneClick suite 4,528 passed / 7 skipped / 1 failed = test_l_metamorphic byte-identical
                (passes in isolation; the live-store flake, addendum 312 correction)
 ```
+
+# DISPOSITIONS — 2026-09-19, rulings E2/E3/E4/C7/C8 built (OneClick addendum 317)
+
+- **B-005 / E2 — CLOSED.** `gen_invariants.py` (the generated checker's
+  source, not the generated file — the first edit went into the generated
+  file and was overwritten by the next contract check, recorded here): an
+  UNCHANGED seq prints "seq unchanged since the last check (N) — no new emit,
+  not a regression" and stays GREEN; a LOWER seq measured RED. Two
+  consecutive `check_contract.py` runs: GREEN, GREEN.
+- **B-017 / E3 — CLOSED.** The desk panel's claim tiles route to the page that
+  owns them: money and pace → the money page, system state → crew, "Why not
+  real money yet?" → the records page's authority record (no route page
+  exists; said in the title). Popovers that only explain provenance stay.
+  PR11 (the money tile lands on `gaps`).
+- **B-021 / E4 — CLOSED.** The run-room register enumerates the emit's own
+  absences: keys not emitted this tick (`LGONE`), values the emit declares as
+  not reporting / store absent (measured live: 13 values across heartbeats,
+  gaps, alive, workorders, nearmiss, verdicts), vault sections no code cites.
+  The page's self-check stays beneath, labelled as such. PR10
+  (`--plant-register` → RED: "money deleted from the emit but the register
+  reads 'every declared key arrived'").
+- **B-035 / B-036 / B-037 / C7 — earned cap built as ruled.** Earned = the
+  class envelope's ceiling where the T2 gate says VIABLE, else £0; the
+  appetite's use% is a declared a-priori fraction; per-class rows carry the
+  gate's basis. Today every class reads £0 and says why. The invented "£250
+  signal becomes £125/£187/£250" is gone. The three literal meters
+  (Productivity "41 / cycle", Reactiveness "measured", Decision intelligence
+  "62%") now read `L.loops` / `L.alive` or state the absence; three forbidden
+  strings added. B-036's structured sign-plan schema stays on the build order.
+- **B-060 (4) / C8 — first shape built as ruled.** Per G1 door, in
+  `L.loops.recs` (rides on the array-of-strings schema, no new key): the
+  verdict counts over the 7-day window, the threshold's basis (MinTRL,
+  R-CL-16's limit, the UNMEASURED family cost ceiling — open item #36), and
+  the honest statement that a ±1-step replay is **not computable** — the
+  judged rows carry verdicts, not the values and thresholds each trial faced.
+  Persisting those values is **C8b**. Rendered on the strategies page.
+
+Gates: sweep 306/0 · audit GREEN · mc_adapter GREEN · mc_render GREEN
+PR1–PR11 (`--plant-register` RED) · check_contract GREEN, GREEN on a second
+run with the E2 note.

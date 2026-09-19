@@ -429,3 +429,8 @@ genuine invariant, made to say so; **E3** route to the owning page; **E4**
 the register enumerates the emit's absences; **C7** earned = the T2 gate's
 viable ceiling (today £0 everywhere, said so); **C8** read-only replay per
 door, no threshold changeable from the page. Each is now a build.
+
+*Dated append, 2026-09-19:* E2, E3, E4 built and closed; C7 built (earned =
+viable ceiling); C8 first shape built. **C8b NEW:** persist per-door values
+and thresholds in the judged rows so the ±1-step replay becomes computable.
+**B-036** (structured sign-plan schema + consumer) remains.
