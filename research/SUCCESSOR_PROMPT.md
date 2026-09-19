@@ -71,3 +71,79 @@ Work is committed: charter `3e2f86d`, OneClick `403e8d1`. Nothing is uncommitted
 Add new register entries by appending; extend `mc_render.js`'s FORBIDDEN list
 with every literal you remove, and add a `--plant-*` for every new property so
 the harness is never theatre.
+
+---
+
+# SUCCESSOR PROMPT — resume from OneClick addendum 318 (written 2026-09-19)
+
+You are resuming the charter UI track. Read, in this order, before doing
+anything: (1) MILESTONE_LEDGER.md addenda 313–318 in the OneClick repo — the
+handover chain for the last two days, each with dated defects and loose ends;
+(2) research/UI_BROKEN_LIST.md, bottom-up from "DISPOSITIONS — 2026-09-18,
+third session" — 73 entries, append-only, correct by striking never
+rewriting; (3) research/UI_BUILD_ORDER.md, addenda 2–3 and the dated appends
+— what remains; (4) research/R-RULINGS.md and research/R-RULINGS-BREAK.md —
+how every ruling was researched, and which fixes a literal reading got wrong.
+
+Baseline before any edit — measure, never assume:
+
+    node scripts/sweep.js               -> 306 PASS / 0 FAIL (the RULED baseline since E1; 304/2 is history)
+    node scripts/charter_audit.js       -> AUDIT GREEN
+    node verify/research/mc_adapter.js  -> MC GREEN (N=300)
+    node verify/research/mc_render.js   -> MC-RENDER GREEN, PR1–PR11 (bridge on 8799; ~4 min)
+    python scripts/check_contract.py    -> GREEN; a second run is GREEN with a "seq unchanged" note (E2);
+                                           RED only on a LOWER seq or an unchanged seq on a STALE emit
+    OneClick: python -m pytest tests/ -q -> 4,559 passed / 7 skipped (use the 3.14 interpreter path in memory)
+
+Bar: sweep stays 306/0 or better; every other gate stays GREEN; every plant
+(--plant, --plant-stclass, --plant-rcp, --plant-vault, --plant-body,
+--plant-key, --plant-walk, --plant-merge, --plant-register, --plant-dossc)
+goes RED. Run mc_render runs SEQUENTIALLY, never two at once — they race on
+the page file and produce false "plant did not apply". Run all gates after
+every tier, not batched. If a gate moves the wrong way, revert first.
+
+Method (ruled 2026-09-18, reaffirmed 2026-09-19): graded research → break-test
+(lie / die / drift) → MC where a distribution exists → cross-check scenarios →
+implement modular → a prediction WRITTEN before every harness run → a plant for
+every new property → then BREAK-TEST THE RULING ITSELF: a ruling settles the
+question, it does not make the fix correct (E2 and C-4.1 were both wrong as
+literally built — R-RULINGS-BREAK). Check context before every build; commit
+at block boundaries; report when full.
+
+Laws (charter CLAUDE.md): the UI never computes truth; contract/ is read-only
+and hook-enforced — propose contract/changes/CR-###.md (a FIXTURE key is a
+contract key: charter_audit reads the in-file L); law 1 now has ONE read-only
+exception, GET /vault/<note>.md, verbatim display only; every unwitnessed
+value carries [SIM]; VERIFIED only from the venue; never invent a number to
+remove a stub.
+
+Traps learned this session (full text in the addenda):
+- The page is CRLF on disk and mixes real characters with literal \uXXXX
+  escapes on the same line; match by line identity in Python, never trust a
+  register's prettified quotation of a line. The Bash heredoc strips
+  backslashes — use chr(92) or the Write tool.
+- check_invariants.py is GENERATED from gen_invariants.py on every contract
+  check; edit the generator.
+- `_cr_counts` reads a CR's HEAD (first 8 lines) for its status, not line 1.
+- LFIX is captured at the first successful pull; keys the fixture never
+  declared are deleted outright when absent, not emptied.
+- The drift panel lives on HOME's desk panel (panelTog), not on records.
+- mc_render's PR1a scans EVERY page on trial 0; a forbidden string must be
+  measured on the page before it is listed (A13).
+- `loops`, `inbox`, `tasks` items are closed by the schema; `vault.sections[]`
+  items are not — additive per-section fields ride there without a CR.
+
+Next, in order: (1) Tier C, starting with C1 the executor (MX-04) — E1's
+BLOCKED intent waits on it, and mc_render (bridge-bearing) is where a venue
+receipt can be fixtured honestly; research first, name the gap, plant. (2) C8b
+(persist door values/thresholds in the judged rows) and B-036 (structured
+sign-plan schema). (3) B5 / B6 (the 7 uncited and 6 unpinned vault sections).
+(4) A3b, A12. (5) D1's depth strings against the 13 keyed sections. Rulings
+still Hussain's: none open; C8 beyond its first shape and any new key need a
+CR. D-1 (ten unaudited pages) and D-2 (the backend) stay parked by ruling —
+note, do not start. Not yours in OneClick: modified health/full_assurance.py,
+scripts/loop_background.py and two untracked research modules belong to the
+concurrent backend session.
+
+Work is committed: charter b9628d4, OneClick c08417a. Nothing of this track is
+uncommitted.
