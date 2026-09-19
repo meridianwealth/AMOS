@@ -21,7 +21,25 @@
     "BH-ISUS-001": {
       "budget": {
         "basis": "NOT VIABLE: cost floor GBP1,200 (flat fee vs 25.0bps model at ibkr) exceeds the ceiling GBP1,000 (min of capital and 1% ADV); capacity unmeasured (no dollar volume) \u2014 ceiling falls back to capital alone",
+        "bound": "2x-Kelly bound: no bet (UNSIZED_BELOW_FLOOR); full Kelly est. 4.0000",
         "ceiling_gbp": 1000.0,
+        "evidence": {
+          "basis": "below the ruled 30-observation floor (8 informative of 420 steps): unsized, keeps earning at T1; the evidence shrink already reads 0.011 on t^2=0.01, so the shrunk bet WOULD be 0.0114 \u2014 recorded for the ruling on whether the shrink supersedes the count; shrink = t^2/(1+t^2) (Baker & McHale 2013, frequentist out-of-sample growth; derived form in evidence_sizing.py); ruled fraction 0.25 (MacLean-Thorp-Ziemba, Samuelson) stacked per Rising & Wyner 2012; 2x-Kelly bound (MacLean-Thorp-Ziemba); 30-observation floor ruled (addendum 99)",
+          "edge_at_two_kelly": 0.0,
+          "edge_lower_95": -0.0042156788464431105,
+          "full_kelly": 4.0,
+          "kelly_multiple": 0.0,
+          "mean": 0.0002444433904292831,
+          "n": 420,
+          "n_informative": 8,
+          "ruled_fraction": 0.25,
+          "shrink": 0.011407138819040399,
+          "sized_fraction": 0.0,
+          "status": "UNSIZED_BELOW_FLOOR",
+          "t_squared": 0.011538763091424296,
+          "two_kelly_bound": 8.0,
+          "variance": 4.142736662578438e-05
+        },
         "floor_gbp": 1200.0,
         "recommended_gbp": null,
         "sizing_fraction": null,
@@ -171,10 +189,46 @@
       "state": "REFUSED",
       "why": "cost dial ABSENT: no cost schedule for 'ATEYY.US' on any venue; the registry applies no default and substitutes no nearest match"
     },
+    "S-BG-11265": {
+      "cost_dial": {
+        "as_of": "2026-09-19",
+        "instrument": "CHRW.US",
+        "reason": "no cost schedule for 'CHRW.US' on any venue; the registry applies no default and substitutes no nearest match",
+        "registry_holds": [
+          "BTC-USD",
+          "CHFSGD.FOREX",
+          "CHFZAR.FOREX",
+          "ISUS",
+          "MXNZAR.FOREX"
+        ],
+        "resolved": false,
+        "unblock": "register a dated cost schedule for this instrument in execution/cost_registry.build_default_registry (a registry act with its own evidence and ruling, addendum 266/267's route); no interim is accepted at the T2 dial"
+      },
+      "state": "REFUSED",
+      "why": "cost dial ABSENT: no cost schedule for 'CHRW.US' on any venue; the registry applies no default and substitutes no nearest match"
+    },
     "S-BG-7669": {
       "budget": {
         "basis": "NOT VIABLE: cost floor GBP2,562 (flat fee vs 11.71bps model at ibkr) exceeds the ceiling GBP1,000 (min of capital and 1% ADV); capacity unmeasured (no dollar volume) \u2014 ceiling falls back to capital alone",
+        "bound": "2x-Kelly bound: no bet (UNSIZED_BELOW_FLOOR); full Kelly est. 0.0000",
         "ceiling_gbp": 1000.0,
+        "evidence": {
+          "basis": "below the ruled 30-observation floor (5 informative of 195 steps): unsized, keeps earning at T1; the evidence shrink already reads 0.468 on t^2=0.88, so the shrunk bet WOULD be 0.0000 \u2014 recorded for the ruling on whether the shrink supersedes the count; shrink = t^2/(1+t^2) (Baker & McHale 2013, frequentist out-of-sample growth; derived form in evidence_sizing.py); ruled fraction 0.25 (MacLean-Thorp-Ziemba, Samuelson) stacked per Rising & Wyner 2012; 2x-Kelly bound (MacLean-Thorp-Ziemba); 30-observation floor ruled (addendum 99)",
+          "edge_at_two_kelly": 0.0,
+          "edge_lower_95": -0.003604130983250681,
+          "full_kelly": 0.0,
+          "kelly_multiple": 0.0,
+          "mean": -0.001165737823634405,
+          "n": 195,
+          "n_informative": 5,
+          "ruled_fraction": 0.25,
+          "shrink": 0.4675163320371653,
+          "sized_fraction": 0.0,
+          "status": "UNSIZED_BELOW_FLOOR",
+          "t_squared": 0.8779918712357507,
+          "two_kelly_bound": 0.0,
+          "variance": 7.738936532175407e-06
+        },
         "floor_gbp": 2561.91,
         "recommended_gbp": null,
         "sizing_fraction": null,
@@ -263,7 +317,25 @@
     "S-BG-7685": {
       "budget": {
         "basis": "NOT VIABLE: cost floor GBP1,458 (flat fee vs 20.57bps model at ibkr) exceeds the ceiling GBP1,000 (min of capital and 1% ADV); capacity unmeasured (no dollar volume) \u2014 ceiling falls back to capital alone",
+        "bound": "2x-Kelly bound: no bet (NO_EVIDENCE); full Kelly est. 0.0000",
         "ceiling_gbp": 1000.0,
+        "evidence": {
+          "basis": "no evidence: 195 steps, 0 informative \u2014 a flat path measures neither edge nor risk (t^2 undefined, read as 0, never infinite); shrink = t^2/(1+t^2) (Baker & McHale 2013, frequentist out-of-sample growth; derived form in evidence_sizing.py); ruled fraction 0.25 (MacLean-Thorp-Ziemba, Samuelson) stacked per Rising & Wyner 2012; 2x-Kelly bound (MacLean-Thorp-Ziemba); 30-observation floor ruled (addendum 99)",
+          "edge_at_two_kelly": 0.0,
+          "edge_lower_95": 0.0,
+          "full_kelly": 0.0,
+          "kelly_multiple": 0.0,
+          "mean": 0.0,
+          "n": 195,
+          "n_informative": 0,
+          "ruled_fraction": 0.25,
+          "shrink": 0.0,
+          "sized_fraction": 0.0,
+          "status": "NO_EVIDENCE",
+          "t_squared": 0.0,
+          "two_kelly_bound": 0.0,
+          "variance": 0.0
+        },
         "floor_gbp": 1458.43,
         "recommended_gbp": null,
         "sizing_fraction": null,
@@ -352,7 +424,25 @@
     "S-BG-7900": {
       "budget": {
         "basis": "NOT VIABLE: cost floor GBP1,019 (flat fee vs 29.45bps model at ibkr) exceeds the ceiling GBP1,000 (min of capital and 1% ADV); capacity unmeasured (no dollar volume) \u2014 ceiling falls back to capital alone",
+        "bound": "2x-Kelly bound: no bet (NO_EVIDENCE); full Kelly est. 0.0000",
         "ceiling_gbp": 1000.0,
+        "evidence": {
+          "basis": "no evidence: 195 steps, 0 informative \u2014 a flat path measures neither edge nor risk (t^2 undefined, read as 0, never infinite); shrink = t^2/(1+t^2) (Baker & McHale 2013, frequentist out-of-sample growth; derived form in evidence_sizing.py); ruled fraction 0.25 (MacLean-Thorp-Ziemba, Samuelson) stacked per Rising & Wyner 2012; 2x-Kelly bound (MacLean-Thorp-Ziemba); 30-observation floor ruled (addendum 99)",
+          "edge_at_two_kelly": 0.0,
+          "edge_lower_95": 0.0,
+          "full_kelly": 0.0,
+          "kelly_multiple": 0.0,
+          "mean": 0.0,
+          "n": 195,
+          "n_informative": 0,
+          "ruled_fraction": 0.25,
+          "shrink": 0.0,
+          "sized_fraction": 0.0,
+          "status": "NO_EVIDENCE",
+          "t_squared": 0.0,
+          "two_kelly_bound": 0.0,
+          "variance": 0.0
+        },
         "floor_gbp": 1018.68,
         "recommended_gbp": null,
         "sizing_fraction": null,
@@ -441,7 +531,25 @@
     "S-BG-7903": {
       "budget": {
         "basis": "NOT VIABLE: cost floor GBP1,019 (flat fee vs 29.45bps model at ibkr) exceeds the ceiling GBP1,000 (min of capital and 1% ADV); capacity unmeasured (no dollar volume) \u2014 ceiling falls back to capital alone",
+        "bound": "2x-Kelly bound: no bet (NO_EVIDENCE); full Kelly est. 0.0000",
         "ceiling_gbp": 1000.0,
+        "evidence": {
+          "basis": "no evidence: 195 steps, 0 informative \u2014 a flat path measures neither edge nor risk (t^2 undefined, read as 0, never infinite); shrink = t^2/(1+t^2) (Baker & McHale 2013, frequentist out-of-sample growth; derived form in evidence_sizing.py); ruled fraction 0.25 (MacLean-Thorp-Ziemba, Samuelson) stacked per Rising & Wyner 2012; 2x-Kelly bound (MacLean-Thorp-Ziemba); 30-observation floor ruled (addendum 99)",
+          "edge_at_two_kelly": 0.0,
+          "edge_lower_95": 0.0,
+          "full_kelly": 0.0,
+          "kelly_multiple": 0.0,
+          "mean": 0.0,
+          "n": 195,
+          "n_informative": 0,
+          "ruled_fraction": 0.25,
+          "shrink": 0.0,
+          "sized_fraction": 0.0,
+          "status": "NO_EVIDENCE",
+          "t_squared": 0.0,
+          "two_kelly_bound": 0.0,
+          "variance": 0.0
+        },
         "floor_gbp": 1018.68,
         "recommended_gbp": null,
         "sizing_fraction": null,

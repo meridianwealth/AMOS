@@ -24,6 +24,14 @@ return router's food.
 Usage:
     python scripts/t2_live_run.py --as-of 2026-09-03 [--live]
 
+Dated note, 2026-09-19 (build order line 13, item 11): every priced
+strategy's `budget` block carries `evidence` (the evidence-sizing record:
+informative count, t^2, shrink, full Kelly, the sized fraction) and
+`bound` (the 2x-Kelly bound in words) — on NOT VIABLE and below-floor
+rows too, so the record shows evidence accumulating. The T1 equity path
+is read from `T1_STATE` (a module constant, so a planted pass can point
+it at a fixture).
+
 Dated note, 2026-09-19 (build order line 11, item 2, R-B): the cost dial
 is resolved per strategy from the cost registry as of `--as-of`, round
 trip (`testing/cost_dial.py`); the per-class table is gone. A strategy
@@ -106,6 +114,7 @@ PARITY = REPO / "data" / "tester" / "t0_parity.jsonl"
 TELEMETRY = REPO / "data" / "tester" / "telemetry.jsonl"
 ENVELOPE = REPO / "data" / "tester" / "t2_envelope_v1.json"
 OUT = REPO / "data" / "tester" / "t2_status.json"
+T1_STATE = REPO / "data" / "tester" / "t1_state.jsonl"
 
 #: The dossier-class name the sign-off record uses, per asset class.
 #: spot_forex signed 2026-09-17 (addendum 290's dated note).
@@ -200,7 +209,7 @@ def _budget_for(s: dict, cls: str, dial_bps: float) -> dict:
     inst = legs_of(s)[0]
     # forward per-step returns from the twin's equity snapshots
     eq = []
-    state_path = REPO / "data" / "tester" / "t1_state.jsonl"
+    state_path = T1_STATE
     if state_path.exists():
         for line in state_path.read_text(encoding="utf-8").splitlines():
             if line.strip():

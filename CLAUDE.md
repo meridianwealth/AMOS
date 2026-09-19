@@ -457,3 +457,10 @@ separate spans, and the bare receipt_findings filename became its full
 path under `adaptive_apex/health/`. Neither claim changed. The
 failure was on record from that pointer's commit (01da312) and was found
 by this session's pre-edit suite run.
+
+*Dated addition, 2026-09-19 (append, not a table edit; build order line 13,
+item 11; ledger addendum 322):* one pointer, per this file's rules.
+
+| Question | Where the answer lives |
+|---|---|
+| **How much capital does the EVIDENCE support for a strategy, and where is the 2x-Kelly bound?** | `adaptive_apex/testing/evidence_sizing.py` — the shrink t²/(1+t²) over the INFORMATIVE forward observations (a twin's flat steps are not evidence; the ruled 30 floor counts trades), stacked under the ruled quarter; every T2 status row's `budget.evidence` block in `data/tester/t2_status.json` and the nightly line `SIZE BY EVIDENCE (item 11):`. A below-floor row says what the shrink WOULD read; a sized row says the true edge at which the bet would be 2x Kelly. PROVISIONAL until the ruling on the growth trade the gate `scripts/mc_size_by_evidence.py` measured — its RED is on record, deliberately |

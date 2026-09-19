@@ -35,6 +35,15 @@ THE RANGE, BOUND BY BOUND (every constant R1-tagged)
   never clamped away.
 
 DETERMINISM: pure function of supplied evidence; no clock, no fetch.
+
+Dated note, 2026-09-19 (build order line 13, item 11): the recommendation
+is now the EVIDENCE-SHRUNK quarter-Kelly (`testing/evidence_sizing.py`:
+0.25 x t^2/(1+t^2) x Kelly on the INFORMATIVE forward observations,
+Baker & McHale 2013) x Grossman-Zhou, and every estimate — viable or
+not, sized or not — carries its `evidence` record and the 2x-Kelly
+`bound` statement, so the T2 status row shows evidence ACCUMULATING
+before a size exists. PROVISIONAL until the ruling on the growth trade
+the MC gate measured (addendum 322).
 """
 
 from __future__ import annotations
@@ -42,10 +51,15 @@ from __future__ import annotations
 from dataclasses import dataclass
 from typing import Optional, Sequence, Tuple
 
-from adaptive_apex.testing.dynamic_envelope import (
-    drawdown_multiplier,
-    kelly_fraction,
-)
+from adaptive_apex.testing.dynamic_envelope import drawdown_multiplier
+from adaptive_apex.testing.evidence_sizing import (
+    NON_POSITIVE, SIZED, evidence_sizing)
+
+#: Item 11's label, verbatim on every sized basis until the ruling.
+PROVISIONAL = ("PROVISIONAL: item 11 (build order line 13) built and wired "
+               "2026-09-19 under the never-blocked ruling; the growth paid "
+               "for the shrink where evidence is strong is measured "
+               "(artifacts/mc_size_by_evidence.json) and awaits the ruling")
 
 #: Flat per-side fee by venue, GBP — R1: ibkr GBP3/side is §32's
 #: documented interim (one real fill, flat commission dominating);
@@ -76,6 +90,8 @@ class BudgetEstimate:
     recommended_gbp: Optional[Tuple[float, float]]
     sizing_fraction: Optional[float]
     basis: str
+    evidence: Optional[dict] = None      # evidence_sizing record (item 11)
+    bound: str = ""                      # the 2x-Kelly bound, in words
 
 
 def cost_floor_gbp(*, venue: str, declared_side_cost_bps: float) -> float:
@@ -112,6 +128,11 @@ def estimate_budget(*, strategy_id: str, venue: str,
         gaps.append("capacity unmeasured (no dollar volume) — ceiling "
                     "falls back to capital alone")
     ceiling = min(caps)
+    # Item 11: the evidence is computed FIRST and rides on every branch,
+    # so a NOT VIABLE or below-floor row still shows what has been
+    # measured — evidence accumulates on the record before a size exists.
+    es = evidence_sizing(list(forward_returns))
+    ev, bound = es.as_record(), es.bound_statement
 
     if floor > ceiling:
         return BudgetEstimate(
@@ -122,22 +143,34 @@ def estimate_budget(*, strategy_id: str, venue: str,
                    f"{declared_side_cost_bps}bps model at {venue}) exceeds "
                    f"the ceiling GBP{ceiling:,.0f} "
                    f"(min of capital and {CAPACITY_PARTICIPATION:.0%} ADV)"
-                   + ("; " + "; ".join(gaps) if gaps else "")))
+                   + ("; " + "; ".join(gaps) if gaps else "")),
+            evidence=ev, bound=bound)
 
-    kelly = kelly_fraction(list(forward_returns))
-    if kelly is None:
+    if es.status == NON_POSITIVE:
+        return BudgetEstimate(
+            strategy_id=strategy_id, viable=True,
+            floor_gbp=round(floor, 2), ceiling_gbp=round(ceiling, 2),
+            recommended_gbp=None, sizing_fraction=0.0,
+            basis=(f"range [GBP{floor:,.0f}, GBP{ceiling:,.0f}] is "
+                   f"viable but the evidence is AGAINST: {es.basis}"
+                   + ("; " + "; ".join(gaps) if gaps else "")),
+            evidence=ev, bound=bound)
+
+    if es.status != SIZED:
         return BudgetEstimate(
             strategy_id=strategy_id, viable=True,
             floor_gbp=round(floor, 2), ceiling_gbp=round(ceiling, 2),
             recommended_gbp=None, sizing_fraction=None,
             basis=(f"range [GBP{floor:,.0f}, GBP{ceiling:,.0f}] is "
                    "viable but the SIZE inside it is UNMEASURED: forward "
-                   "evidence below dynamic_envelope's floor — pilot only "
-                   "until fills accumulate (quarter-Kelly needs forward "
-                   "observations, Samuelson's point made operational)"
-                   + ("; " + "; ".join(gaps) if gaps else "")))
+                   f"evidence below the ruled floor ({es.n_informative} "
+                   f"informative of {es.n} steps) — pilot only until fills "
+                   "accumulate (quarter-Kelly needs forward observations, "
+                   f"Samuelson's point made operational); {es.basis}"
+                   + ("; " + "; ".join(gaps) if gaps else "")),
+            evidence=ev, bound=bound)
 
-    fraction = kelly * drawdown_multiplier(
+    fraction = es.sized_fraction * drawdown_multiplier(
         current_drawdown=current_drawdown, ruled_limit=ruled_dd_limit)
     point = fraction * capital_gbp
     lo = max(floor, 0.5 * point)
@@ -149,11 +182,15 @@ def estimate_budget(*, strategy_id: str, venue: str,
         floor_gbp=round(floor, 2), ceiling_gbp=round(ceiling, 2),
         recommended_gbp=(round(lo, 2), round(hi, 2)),
         sizing_fraction=round(fraction, 4),
-        basis=(f"quarter-Kelly x Grossman-Zhou = {fraction:.3f} of "
+        basis=(f"quarter-Kelly x evidence shrink {es.shrink:.3f} "
+               f"(t^2={es.t_squared:.2f} on {es.n_informative} informative "
+               f"of {es.n} steps) x Grossman-Zhou = {fraction:.3f} of "
                f"GBP{capital_gbp:,.0f} -> GBP{point:,.0f} point estimate; "
                f"range = +-50% (a priori, grade E) clipped to "
                f"[cost floor GBP{floor:,.0f}, "
                f"min(capital, {CAPACITY_PARTICIPATION:.0%} ADV) "
                f"GBP{ceiling:,.0f}]; the book-level ES budget still "
-               "clamps at allocation (dynamic_envelope layer 1)"
-               + ("; " + "; ".join(gaps) if gaps else "")))
+               f"clamps at allocation (dynamic_envelope layer 1); {bound}; "
+               f"{PROVISIONAL}"
+               + ("; " + "; ".join(gaps) if gaps else "")),
+        evidence=ev, bound=bound)

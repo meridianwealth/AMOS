@@ -610,6 +610,65 @@ def run_full_assurance(run_on: str, root: str = ".",
     guarded("cost sensitivity, the weekly counterfactual (item 10)",
             _cost_sensitivity)
 
+    def _size_by_evidence():
+        # Build order line 13 (item 11, 2026-09-19): every priced
+        # strategy's budget block on the hourly T2 status carries its
+        # evidence-sizing record (informative count, t^2, shrink, the
+        # 2x-Kelly bound). SKIPPED without the file or before any row
+        # carries `evidence` (the tester loop has not run line-13 code);
+        # RED if a SIZED record breaks the 2x-Kelly bound or lacks its
+        # bound statement; AMBER if the status is older than two days
+        # (the tester loop is not running); else GREEN.
+        from adaptive_apex.testing.evidence_sizing import (
+            SIZED as _EV_SIZED, TWO_KELLY_MULTIPLE as _EV_2X,
+            one_line as _ev_line)
+        from .capability import capability_receipt
+        path = os.path.join(root, "data", "tester", "t2_status.json")
+        if not os.path.exists(path):
+            v9_lines["size_by_evidence"] = "no T2 status yet"
+            return [capability_receipt(
+                run_on=run_on, question_id="item11.size_by_evidence",
+                outcome="SKIPPED", detail=v9_lines["size_by_evidence"],
+                inputs_note=path)]
+        with open(path, encoding="utf-8") as fh:
+            st = json.load(fh)
+        recs = []
+        for sid, row in (st.get("status") or {}).items():
+            b = row.get("budget") if isinstance(row, dict) else None
+            if isinstance(b, dict) and isinstance(b.get("evidence"), dict):
+                recs.append((sid, b["evidence"], str(b.get("bound", ""))))
+        if not recs:
+            v9_lines["size_by_evidence"] = ("no status row carries evidence yet — "
+                                            "the tester loop has not run line-13 code")
+            return [capability_receipt(
+                run_on=run_on, question_id="item11.size_by_evidence",
+                outcome="SKIPPED", detail=v9_lines["size_by_evidence"],
+                inputs_note=path)]
+        broken = [sid for sid, e, b in recs
+                  if e.get("status") == _EV_SIZED
+                  and (float(e.get("sized_fraction", 0.0))
+                       > _EV_2X * float(e.get("full_kelly", 0.0)) + 1e-12
+                       or "2x-Kelly bound" not in b)]
+        import datetime as _dt
+        try:
+            age = (_dt.date.fromisoformat(run_on)
+                   - _dt.date.fromisoformat(str(st.get("as_of"))[:10])).days
+        except ValueError:
+            age = None
+        line = _ev_line([e for _, e, _ in recs])
+        if broken:
+            line += "; BOUND BROKEN on " + ", ".join(sorted(broken))
+        line += "; PROVISIONAL (item 11 ruling open, addendum 322)"
+        v9_lines["size_by_evidence"] = line
+        outcome = ("RED" if broken else "AMBER" if (age is None or age > 2)
+                   else "GREEN")
+        return [capability_receipt(
+            run_on=run_on, question_id="item11.size_by_evidence",
+            outcome=outcome, detail=line,
+            inputs_note=f"{path}; as_of age {age} day(s); {len(recs)} row(s)")]
+    guarded("size by evidence, the T2 budget evidence (item 11)",
+            _size_by_evidence)
+
     def _loop_stages():
         # Build order line 10 (item 14 S3-S5, 2026-09-18): each standing
         # loop graded on FILLING its ledgers, SELF-learning and CROSS-
@@ -724,6 +783,8 @@ def run_full_assurance(run_on: str, root: str = ".",
         lines.append(f"ADAPTIVE PROPOSALS (item 3): {v9_lines['shadow_proposals']}")
     if "cost_sensitivity" in v9_lines:
         lines.append(f"COST SENSITIVITY (item 10): {v9_lines['cost_sensitivity']}")
+    if "size_by_evidence" in v9_lines:
+        lines.append(f"SIZE BY EVIDENCE (item 11): {v9_lines['size_by_evidence']}")
     if "loop_stages" in v9_lines:
         lines.append(f"LOOP LEARNING STAGES (item 14 S3-S5): {v9_lines['loop_stages']}")
     if "layer_map_status" in v9_lines:

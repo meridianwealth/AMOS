@@ -39,6 +39,17 @@ auditable, reproducible, never a knob.
 
 DETERMINISM: seeded resampling; dates threaded; identical inputs give
 identical envelopes.
+
+Dated note, 2026-09-19 (build order line 13, item 11): layer 2's
+per-strategy size is now the EVIDENCE-SHRUNK quarter-Kelly
+(`testing/evidence_sizing.py`) — 0.25 x t^2/(1+t^2) x Kelly over the
+INFORMATIVE forward observations (Baker & McHale 2013) x the Grossman-
+Zhou multiplier — so capital scales continuously with accumulated
+evidence instead of stepping at the count. `kelly_fraction` itself is
+unchanged (the sims read it) and is the flat step the MC gate compared
+against; every StrategySizing carries its shrink, t^2, informative
+count and the 2x-Kelly bound. PROVISIONAL until the ruling on the
+growth trade (addendum 322).
 """
 
 from __future__ import annotations
@@ -69,6 +80,10 @@ class StrategySizing:
     drawdown_multiplier: float     # Grossman–Zhou, ruled stop-out
     size_fraction: float           # of the class budget, post-caps
     reason: str
+    shrink: float = 1.0            # item 11: t^2/(1+t^2), 1.0 = no shrink
+    t_squared: float = 0.0
+    n_informative: int = 0
+    bound: str = ""                # the 2x-Kelly bound, in words
 
 
 @dataclass(frozen=True)
@@ -87,7 +102,14 @@ class EnvelopeOutput:
 def kelly_fraction(returns: Sequence[float]) -> Optional[float]:
     """Quarter-Kelly from forward per-period returns; None below the
     forward floor — a Kelly estimate on a handful of bars is noise
-    (Samuelson's point made operational)."""
+    (Samuelson's point made operational).
+
+    Dated note, 2026-09-19 (item 11): this is the FLAT step — the count
+    floor on `len(returns)` is fooled by a twin's flat steps (419 steps,
+    7 trades read as n = 419) and the fraction ignores how well the edge
+    is measured. `compute_envelope` and `budget_estimator` now size via
+    `evidence_sizing.evidence_sizing`; this function stays for the sims
+    and as the comparison the MC gate measured against."""
     n = len(returns)
     if n < MIN_FORWARD_OBS:
         return None
@@ -216,23 +238,35 @@ def compute_envelope(out_path, *, computed_on: str,
                      "until n >= 30 (unmeasured -> conservative)")
     budgets = erc_class_budgets(class_vols)
 
+    # item 11 (line 13): lazy import — evidence_sizing reads this
+    # module's ruled constants, so the dependency runs one way at load.
+    from adaptive_apex.testing.evidence_sizing import (
+        NON_POSITIVE, SIZED, evidence_sizing)
     sizings, slots = [], {}
     for c in strategies:
-        kf = kelly_fraction(list(c.get("forward_returns", ())))
-        if kf is None:
+        es = evidence_sizing(list(c.get("forward_returns", ())))
+        if es.status not in (SIZED, NON_POSITIVE):
             sizings.append(StrategySizing(
                 c["strategy_id"], c["slot_class"], 0.0, 0.0, 0.0,
                 "forward evidence below the floor: unsized, keeps "
-                "earning at T1"))
+                f"earning at T1 ({es.n_informative} informative of "
+                f"{es.n} steps)", round(es.shrink, 4),
+                round(es.t_squared, 4), es.n_informative,
+                es.bound_statement))
             continue
         dm = drawdown_multiplier(
             current_drawdown=float(c.get("current_drawdown", 0.0)),
             ruled_limit=ruled_dd_limit)
-        size = min(kf * dm, 1.0)
+        size = min(es.sized_fraction * dm, 1.0)
         sizings.append(StrategySizing(
-            c["strategy_id"], c["slot_class"], round(kf, 4),
+            c["strategy_id"], c["slot_class"], round(es.sized_fraction, 4),
             round(dm, 4), round(size, 4),
-            "quarter-Kelly x Grossman-Zhou, vol-cap downstream"))
+            ("evidence is against (non-positive measured edge): size 0"
+             if es.status == NON_POSITIVE else
+             "quarter-Kelly x evidence shrink x Grossman-Zhou, vol-cap "
+             "downstream; PROVISIONAL (item 11, addendum 322)"),
+            round(es.shrink, 4), round(es.t_squared, 4), es.n_informative,
+            es.bound_statement))
         if size > 0:
             slots[c["slot_class"]] = slots.get(c["slot_class"], 0) + 1
     for cls in slots:

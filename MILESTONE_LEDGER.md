@@ -35462,3 +35462,292 @@ this FIRST on resume, then addenda 318-321):*
    scratchpad and `cat` it in; and the §46.7 sentinel matches the WORD
    "Wilson" anywhere in adaptive_apex/ — name the score interval
    without it (Newcombe 1998).
+
+
+## Addendum 322 — BUILD ORDER LINE 13 DONE: SIZE BY EVIDENCE, NOT BY COUNT (item 11) — the bet shrinks by the estimator's own uncertainty (Baker & McHale's t²/(1+t²)) over the INFORMATIVE forward observations, stacked under the ruled quarter, with the 2x-Kelly bound on every output; the break-test found the count floor reading 419 flat steps as evidence and returning the capped 1.0 on seven trades; the MC gate is RED on its own pre-registration and the trade it measured is on the record, unmoved (2026-09-19)
+
+Hussain's instruction, verbatim (this session): "resumes from the
+handover at the bottom of the ledger with line 13. Run the suite with
+the 3.14 interpreter and report collected and passed. graded research,
+break-test against the live stores, Monte Carlo only where a
+distribution exists, then implement modular and step by step, full
+suite after each file, addendum, commit. Solve rulings yourself with
+research where the record allows; label a-priori numbers UNRULED.
+Check context before each build and report back when it is full. No
+loose ends. make sure we do proper graded research before
+implementation. not only that we should be break testing the research
+and see if we can double down and improvise on what's out there. if we
+do have a solution proposal which we think would be more superior we
+should put the solution into monte carlo to test it and then also
+double check if it misses scenarios that the research covered. Only
+after that we implement. We will keep everything modular and will use
+a step by step approach." The line's own text is addendum 293's item
+11 ("the shrinkage of the bet by the ESTIMATOR'S UNCERTAINTY (Baker &
+McHale 2013 ...) so capital scales CONTINUOUSLY with accumulated
+evidence instead of stepping at a threshold ... Hard bound stated on
+every output: 2x Kelly gives growth equal to the risk-free rate").
+Built under the 2026-09-19 never-blocked ruling: the real paper
+shortfall item 11 waited on is what the mechanism GRADES.
+
+METHOD, AS RUN. Inventory --check kelly (two modules: dynamic_envelope,
+budget_estimator — read) and --check shrink (fourteen, none a bet
+shrink). Graded research — A: Baker & McHale 2013 (Decision Analysis
+10(3)) — primary PDF paywalled (403 from INFORMS, ResearchGate,
+Semantic Scholar); the shrinkage's form confirmed against a secondary
+restatement (SR²/(SR²+1), SR = edge / uncertainty-of-edge) and DERIVED
+here by hand for the Gaussian quadratic-growth case (in the module's
+docstring, re-checkable): k* = t²/(1+t²). Chu, Wu & Swartz 2018 (JQAS
+14(1)) READ IN FULL from the SFU PDF: under the Kelly growth-ratio loss
+with a Beta prior the Bayes estimator is Kelly AT THE POSTERIOR MEAN —
+a symmetric posterior yields NO shrinkage; their minimax is f = 0. So
+the shrink must be the frequentist out-of-sample one (Baker & McHale
+2016's argument), not a posterior. Rising & Wyner 2012: fractional
+Kelly IS full Kelly on shrunken estimates — the ruled 0.25 and the
+evidence shrink stack; the first is not re-chosen. Hubáček et al. 2021
+(arXiv 2107.08827, read): across three sports datasets plain Kelly
+"proved infeasible in almost all practical scenarios with uncertain
+probability estimates ... often led to ruin"; fractional Kelly best
+"given that the fraction hyperparameter has been properly tuned to
+reflect the amount of uncertainty" — the evidence-dependent fraction.
+D: the live T1 store folded (below). Break-test BEFORE wiring: the
+module over data/tester/t1_state.jsonl, every strategy, and six edge
+series. Monte Carlo: five pre-registered arms, three runs, no
+criterion moved after any run; the RESULT section in the script's
+docstring and this addendum are the record.
+
+THE GAP, NAMED (R3). `kelly_fraction` returned quarter-Kelly the moment
+`len(returns)` cleared 30 and None below it — capital STEPPED from zero
+to the full ruled fraction at one count, and above the count the bet
+ignored how well the edge was measured. What the system did in its
+absence: the operator read the count as conviction. What the mechanism
+does that the check does not require (testing/evidence_sizing.py):
+  * THE EVIDENCE IS THE INFORMATIVE OBSERVATIONS. A twin's equity path
+    is flat on every step without a position; the live store on
+    2026-09-19: S-BG-0238 419 steps, 7 non-zero returns. The old count
+    floor read n = 419, computed the mean over the padded series, hit
+    the cap and returned quarter-Kelly 1.0 ON SEVEN TRADES (it never
+    reached the operator only because every priced row is NOT VIABLE
+    on the flat-fee floor first). The ruled floor's own unit is
+    trades / fills (addendum 99's MIN_TRADES; T-R3's n >= 30 FILLS), so
+    the floor is applied to the informative count — the faithful
+    reading of the ruled figure, not a change to it; both counts ride
+    on every record.
+  * THE 2x-KELLY BOUND RIDES ON EVERY OUTPUT: the estimated bound, the
+    bet's multiple of full Kelly (0.25 x shrink, never above 0.25), and
+    the TRUE per-period edge at which this bet would BE 2x Kelly beside
+    the measured edge and its lower 95% bound (T-R3's alpha, carried) —
+    so a reader sees how far the truth would have to fall for the bet
+    to be growth-zero. `assert_within_two_kelly` refuses a levered
+    caller.
+  * A NON-POSITIVE EDGE IS SIZED ZERO WITH ITS t² SHOWN (evidence
+    against); a FLAT or CONSTANT series is NO EVIDENCE, never an
+    infinite t; BELOW THE FLOOR the record says what the shrink WOULD
+    read, so the ruling on whether the shrink supersedes the count is
+    made on evidence.
+  * THE RULED FLOOR STANDS (addendum 99; R3 forbids moving a check to
+    fit a build). The MC's arm D measured what it still costs.
+
+BREAK-TEST FINDINGS (dated 2026-09-19, each fixed before wiring):
+  1. THE LIVE FOLD, first cut: the module computed moments over the
+     PADDED series. All four positive rows read SIZED at the cap (full
+     Kelly 4.0) with 4-8 trades — S-BG-0238 sized 0.60, S-BG-8878 sized
+     0.72 on FOUR trades — because n = 419 cleared the floor. The MC's
+     arm C then measured the padded moments inflating t² by ~m/(m-1)
+     (18% of worlds outside a 0.05 tolerance on the shrink at m = 7).
+     Fixed: moments and the floor on the informative observations;
+     arm C re-pinned as EXACT equality. After: every live row reads
+     UNSIZED_BELOW_FLOOR (5-8 trades) or NO_EVIDENCE (0) — the honest
+     state; the old path's 1.0 is recorded beside it in the test.
+  2. THE MC's FIRST WORLDS were wrong for the shipped cap: SIGMA 0.01
+     per period put the true full Kelly at 3-20, the cap at 4 bound in
+     every cell, and arms A/B compared two under-bets (shrunk always
+     below raw). Re-parameterised to trade-level dispersion (SIGMA
+     0.04, the live informative returns' ~3.4%): true Kelly 0.75-3.75
+     inside the cap. A harness defect, like line 9's wrong plant.
+  3. CRITERION (i) AND ARM E WERE VACUOUS on the second run (0.000 in
+     every cell): with true Kelly >= 0.75 and the bet capped at 1.0,
+     2x true Kelly (>= 1.5) could never be exceeded — a check that
+     cannot fail. A marginal-edge row (SR 0.01, true Kelly 0.25) was
+     ADDED to the grid; no threshold moved.
+
+THE MC GATE (scripts/mc_size_by_evidence.py, seed 20260916, 4,000
+worlds a cell, artifacts/mc_size_by_evidence.json) — final run,
+VERDICT RED ON THE PRE-REGISTRATION, kept:
+  A  Baker & McHale at FULL-Kelly scale, uncapped: shrunk >= raw in 19
+     of 25 cells; RED in 6, all true t² >= 1.8, the plug-in shrink
+     costing 2.0-4.5% of the attainable optimum there (a k-hat below 1
+     applied where the truth is well measured, and correlated with the
+     same noisy estimate). Where t² < 0.1 the shrink GAINS up to 10.8x
+     the optimum — the relative gain is largest at the lowest t², the
+     paper's claim. Beside it: the raw plug-in full Kelly has NEGATIVE
+     expected out-of-sample growth at n <= 60 in every SR cell — the
+     case for the ruled quarter, reproduced independently.
+  B  at the RULED quarter scale — (i) SHRINK1's P(bet > 2x TRUE Kelly)
+     <= STEP's in EVERY cell: at SR 0.01, n = 30 the step over-bets 2x
+     true Kelly 36.2% of the time with negative expected growth
+     (-1.0e-4); the shrink 18.8% at -1.4e-5 (a seventh of the loss);
+     (ii) zero-edge capital 0.48-0.55 of the step's against the
+     a-priori 0.5 bar — MISSED at n >= 60 (halved, not better than
+     halved); (iii) REFUTED: in every t² < 1/3 cell but two the step's
+     mean growth exceeds the shrink's — the zero-clip on a negative
+     plug-in Kelly already protects the step's growth in low-evidence
+     worlds, which my analytic expectation (the k = 0.25 derivative)
+     ignored. Form choice as pre-registered: SHRINK2 (1 - 1/t²) does
+     not dominate (safer, less growth everywhere) — SHRINK1 ships.
+  C  exact: shrink and size identical on the 7 trades and on the 7
+     among 419 flat steps in 1,000 of 1,000 worlds; the OLD count floor
+     fooled in 100% (a number on the padded, None on the seven), the
+     new in 0%.
+  D  continuity: the expected size's largest one-step change above the
+     floor 0.038 vs the step's jump at n = 30 of 0.46 (8%); the shrunk
+     ramp's own jump at the floor 0.26 — what the ruled count floor
+     still costs, reported not gated.
+  E  by construction: 2,000 random shipped records, the bound guard
+     never raised.
+  WHAT THE VERDICT MEANS: the mechanism's stated properties — continuous
+  in evidence, padding-proof, bounded, halving the over-bet where the
+  edge is marginal — hold; its PRICE — growth paid where the edge is
+  already clear (<= 4.5% of the optimum at full scale; 8-40% less than
+  the flat quarter step at quarter scale, where the step is itself
+  below the growth optimum) — is measured, not hidden. Whether that
+  trade is item 11's intent ("build momentum without undue risk") is a
+  ruling; the mechanism is wired PROVISIONAL, the label on every sized
+  basis, exactly as line 14's containment.
+
+THE PLANTED SAMPLE PASSES: (i) the T2 runner end to end on a planted
+world — two fx strategies, one with 60 trades among 400 flat steps
+(SIZED, 0 < shrink < 1, bound on the row), one with 7 among 419
+(UNSIZED_BELOW_FLOOR, the WOULD-read on the row); both NOT VIABLE on
+ibkr's flat fee and both carrying the evidence regardless —
+tests/test_evidence_sizing.py; (ii) the envelope engine sizing a
+60-trade strategy by evidence and leaving a padded 7-trade twin at T1
+(one slot, not two); (iii) the runner's normal act on the LIVE stores
+(scripts/t2_live_run.py --as-of 2026-09-19, dry): the five priced rows
+now carry `budget.evidence` and `budget.bound` — BH-ISUS-001 8 of 418
+informative, t² 0.01, shrink 0.011; S-BG-7669 5 of 193, t² 0.88, shrink
+0.47 (edge negative); three NO_EVIDENCE. The nightly's line will read
+"3 NO_EVIDENCE; 2 UNSIZED_BELOW_FLOOR; PROVISIONAL". No verdict
+changed: nothing has thirty trades.
+
+RULINGS SELF-RESOLVED, each on the record it appears on: the shrink's
+form t²/(1+t²) on the plug-in t² (derived; the less conservative of
+the two forms, chosen by pre-registration over 1 - 1/t²); the
+informative-observation reading of the ruled 30 floor (the floor's own
+unit, addendum 99 / T-R3); the 2x multiple (MacLean-Thorp-Ziemba,
+cited in item 11); z = 1.96 for the reported lower bound (T-R3's alpha,
+carried, gates nothing). A PRIORI, UNRULED: the MC's SR and n grids,
+SIGMA 0.04 (derived from the live informative dispersion), the 0.5
+null-capital bar, the 10% continuity ratio. NOT self-resolved: the
+ruling that the measured growth trade is item 11's intent (above); and
+whether the shrink SUPERSEDES the count floor — the record now carries
+the WOULD-read on every below-floor row so that ruling is made on
+evidence (arm D: the floor's jump is 0.26 of expected size).
+
+SUITE (3.14 interpreter). Before (line 14's commit): 4,593 passed, 7
+skipped, collected 4,600. After: 4,601 passed, 7 skipped, 3 failed, collected 4,644 on a tree that
+also carries the concurrent charter session's uncommitted C1 work —
+the 10 tests added here pass; the three failures are that session's
+(attributed by stashing, both directions; the handover below has the
+detail), and 34 of the collected are its untracked test file. This
+line's own delta: +10 collected, +10 passed, 0 regressed.
+
+FILES. NEW adaptive_apex/testing/evidence_sizing.py; NEW scripts/mc_
+size_by_evidence.py; NEW tests/test_evidence_sizing.py (10: the shrink,
+the four statuses, the floor on the informative count with the old
+path's fooling pinned, padding exactness, the bound guard, continuity
+under the flat step, the nightly line, the budget estimator's four
+branches, the envelope engine, the planted runner pass, the wiring and
+the gate's RED on record). CHANGED adaptive_apex/testing/budget_
+estimator.py (evidence first, on every branch; `evidence` and `bound`
+fields; the AGAINST branch); CHANGED adaptive_apex/testing/dynamic_
+envelope.py (layer 2 via evidence_sizing; StrategySizing carries
+shrink / t² / informative count / bound; kelly_fraction unchanged,
+dated); CHANGED scripts/t2_live_run.py (T1_STATE constant; docstring);
+CHANGED adaptive_apex/health/full_assurance.py (question item11.size_
+by_evidence: SKIPPED / GREEN / AMBER > 2 days / RED bound broken; line
+"SIZE BY EVIDENCE (item 11):"). Artifacts: artifacts/mc_size_by_
+evidence.json. Live store rewritten by the runner's normal act:
+data/tester/t2_status.json.
+
+LOOSE ENDS WITH OWNERS:
+  1. Hussain: the ruling on the growth trade (above) — the label comes
+     off every sized basis on that ruling; and whether the shrink
+     supersedes the count floor (the below-floor rows' WOULD-read is
+     the evidence).
+  2. Tester loop: the first SIZED live row needs thirty informative
+     trades on one twin; at the live rate (4-8 trades in 190-420
+     steps) that is months away — the nightly line will show the
+     informative counts climbing; no act needed.
+  3. Sims (scripts/sim_envelope_*.py): still read `kelly_fraction`,
+     the flat step, by design (their published results were measured
+     on it); a re-run on the shrunk form is a research act, not a
+     wiring one.
+  4. Item 9's allocator: the per-strategy `evidence` record is a
+     second input it lacks (addendum 320 loose end 4 named the first);
+     wiring is item 9's act.
+  5. The paywalled primary: Baker & McHale 2013's exact approximate
+     estimator is unread; the derived form is pinned to the secondary
+     restatement and to the MC. If the PDF is obtained, arm A is the
+     check.
+
+STATUS: line 13 DONE. Remaining: line 15 (item 4, close the fault-to-
+fix loop — addendum 288 item 4). Startable under the 2026-09-19 ruling.
+
+
+*HANDOVER, 2026-09-19, end of the line-13 session (append; read this
+FIRST on resume, then addendum 322 and the 2026-09-19 handover above
+it):*
+
+1. RUN THE SUITE WITH THE 3.14 INTERPRETER. This session's before:
+   4,593 passed, 7 skipped, collected 4,600 (the handover's figure,
+   confirmed). After this line's commit, on a tree that ALSO carries
+   the concurrent charter session's uncommitted C1 work: 4,601 passed,
+   7 skipped, 3 failed, collected 4,644 — this line's 10 tests pass;
+   the three failures are that session's, ATTRIBUTED BY STASHING (with
+   this line's four changed files stashed test_health_loop_stages'
+   live test still fails; with the charter session's l_emitter.py,
+   daemon_manager.py and the untracked runtime/command_executor.py set
+   aside it passes; test_learning_wires_tester fails on their
+   "executor" loop lacking LAUNCH_DATE; test_decline_staleness on
+   command_executor.py ARRIVING on the surface). The remaining 34
+   collected are their untracked tests/test_command_executor.py. Not
+   mine to fix, not regressed by this line, left in place untouched.
+   Known flake unchanged: the two test_l_metamorphic cases while the
+   creation daemon registers (did not fire on either run today).
+2. HEAD: this commit (line 13). Build order: lines 1-14 DONE. REMAINING:
+   line 15 only (item 4, close the fault-to-fix loop — addendum 288
+   item 4: wire remediation_controller's closure chain (H38a) into the
+   nightly, close the three CORRECT-lens orders under the full
+   REQUIRED_VERIFICATION set, every closure writes runbook vindication
+   and the shadow ledger (H38b); 1-2 weeks). Startable under the
+   2026-09-19 ruling.
+3. RULINGS OPEN on the build order, all provisional-wired, none
+   blocking: item 12's "containment is THE gate" (addendum 321, when
+   real dispersion lands); item 11's growth trade and whether the
+   shrink supersedes the count floor (addendum 322). R-B is RULED
+   (addendum 291's note) — do not re-ask.
+4. DO NOT REDO: sizing is by evidence in budget_estimator, dynamic_
+   envelope.compute_envelope and the T2 runner's budget block; the
+   live t2_status.json already carries `budget.evidence` on every
+   priced row; the nightly line "SIZE BY EVIDENCE (item 11):" reads it
+   (SKIPPED until the tester loop's next hourly cycle rewrites the
+   file on this code — the runner's own dry run already did once);
+   scripts/mc_size_by_evidence.py is RED on its pre-registration BY
+   DESIGN — its RESULT section and addendum 322 say why; do not tune
+   it green.
+5. A-PRIORI NUMBERS LABELLED UNRULED this session: the MC's SR / n
+   grids and SIGMA 0.04 (derived from the live informative dispersion),
+   the 0.5 null-capital bar, the 10% continuity ratio. Plus every
+   earlier handover's list.
+6. LOOSE ENDS WITH OWNERS: addendum 322's five (the two rulings —
+   Hussain; the first SIZED live row needs thirty trades on one twin
+   — tester loop, months; the sims on the flat step — research act;
+   item 9's allocator reads no evidence record — item 9's act; the
+   paywalled primary — arm A is the check if obtained); plus 318-321's
+   as listed in the previous handover.
+7. TOOL QUIRKS: previous handovers' list unchanged; two confirmed
+   again today: a Bash heredoc over ~120 lines fails with "unexpected
+   EOF" and writes NOTHING — write patch scripts to the scratchpad with
+   the Write tool and run them; and pypdf IS installed on the 3.14
+   interpreter (text extraction from a fetched PDF works once written
+   to a UTF-8 file — the console codepage, not pypdf, is what fails).
