@@ -103,6 +103,27 @@ const T=`;var FP="__FILE__";(function(){
  ok(h.includes(L.trials.eff+' effective')&&h.includes(L.effects.length+' matured')&&src.indexOf("'41 effective'")<0&&src.indexOf("'2 matured'")<0,'the records shelves read the emitted counts (the fixture says 41 and 2) and the literals are gone from the source (D2, B-046)');
  delete L.lessons;learnRec(null,'strategy','S-D2');sc=document.getElementById('srco').innerHTML;
  ok(sc.includes('not emitted this tick'),'with L.lessons absent a strategy LEARN states it (D2)');
+ // C5 (2026-09-19, CR-036): the probes read L.probes - a RED lens renders down with the component named,
+ // a crew with no receipt reads not graded, an absent key is stated; the literal table is gone.
+ L.probes={day:'2026-09-19',crews:{LO:[['correct','wa','w1']],MA:[['correct','dn','T0 parity runner - RED: 6/65 rows']],PR:[['alive','ok','g']],HE:[['all lenses','ng','no receipt']]},note:'n'};
+ PG='crew';LENS='owner';DSEL=null;render();h=document.getElementById('main').innerHTML;
+ ok(h.includes('correct <b>\u2717</b>')&&h.includes('T0 parity runner - RED: 6/65 rows'),'a RED lens renders down with the component and its receipt sentence (C5)');
+ ok(h.includes('all lenses <b>\u2014</b>'),'a crew with no receipt reads not graded, never ticked (C5)');
+ ok(h.includes('HEALTH\u2019S PROBES \u00b7 2026-09-19'),'the probes carry the graded day (C5)');
+ delete L.probes;render();h=document.getElementById('main').innerHTML;
+ ok(h.includes('not reporting <b>\u2014</b>')&&h.indexOf('beat on time')<0,'with L.probes absent every crew reads not reporting and no literal tick survives (C5)');
+ ok(src.indexOf('const PROBES=')<0&&src.indexOf('fix Fri')<0,'the literal probe table is gone from the source (B-013)');
+ // C6 (2026-09-19, CR-037): the feed reads L.posts with the row\u2019s own stamp; a steer still posts first;
+ // an absent ledger names its crew; an absent key is stated.
+ L.posts={posts:[{w:'MA',t:'2026-09-18 19:50',tx:'S-C6 (rsi on X 1d): G1 FAILED',why:'newest judged row',src:'data/loop_state/bg_failures.jsonl'}],absent:['LO'],note:'n'};
+ PG='feed';LENS='owner';render();h=document.getElementById('main').innerHTML;
+ ok(h.includes('By Make \u00b7 2026-09-18 19:50')&&h.includes('S-C6 (rsi on X 1d): G1 FAILED'),'a crew post renders with the row\u2019s own stamp verbatim (C6)');
+ ok(h.includes('No post from Look')&&h.includes('ledger is absent'),'a crew whose ledger is absent is named, not filled in (C6)');
+ ok(src.indexOf("w:'LO',t:'2h'")<0&&src.indexOf("w:'MA',t:'yesterday'")<0&&src.indexOf('Scanned 340 new listings')<0,'no literal crew post remains in the source (B-027; other relative-stamp lists are B-078)');
+ STEERS.unshift({w:'YOU',t:'now',tx:'sweep steer',id:'inp-sweep',ack:'…'});render();h=document.getElementById('main').innerHTML;
+ ok(h.indexOf('sweep steer')>=0&&h.indexOf('sweep steer')<h.indexOf('S-C6 (rsi on X 1d)'),'the operator\u2019s own steer posts first, above the crew posts (C6)');
+ STEERS.length=0;delete L.posts;render();h=document.getElementById('main').innerHTML;
+ ok(h.includes('L.posts not emitted this tick'),'with L.posts absent the feed states it (C6)');
  // D1 (2026-09-19, B-066): why / alt / enf are depth-graded in every clause - four depths, Plain and Everything
  // never identical, and the constitution card changes its explanations with the dial, not only its L line.
  const d1ok=CL9.every(c=>['why','alt','enf'].every(f=>Array.isArray(c[f])&&c[f].length===4&&c[f].every(x=>typeof x==='string'&&x.length>0)&&c[f][0]!==c[f][3]&&c[f][0]!==c[f][2]));

@@ -56,6 +56,8 @@ const PLANT_PLAN = process.argv.includes("--plant-plan");
 const PLANT_STOPOUT = process.argv.includes("--plant-stopout");
 const PLANT_DEPTH = process.argv.includes("--plant-depth");
 const PLANT_LESSONS = process.argv.includes("--plant-lessons");
+const PLANT_PROBES = process.argv.includes("--plant-probes");
+const PLANT_POSTS = process.argv.includes("--plant-posts");
 
 const PAGES = ["home", "feed", "ops", "parts", "rules", "const", "strat",
                "gaps", "crew", "data", "work"];
@@ -68,6 +70,8 @@ const FORBIDDEN = [
   ["WIP cap holding",            "B-008 caption contradicting its own number"],
   ["+£650",                 "B-057 merged total over an empty portfolio"],
   ["£23 of room",           "B-041 fabricated stop-out distance"],
+  ["\u26a0 fix Fri",            "B-013 hardcoded probe warning with a weekday (crew page)"],
+  ["Scanned 340 new listings overnight", "B-027 literal crew post (feed page)"],
   ["sha256:demo",                "B-049 placeholder shown as an integrity hash"],
   ["nine report cards",          "B-053 literal count over an empty array"],
   ["seed 4471",                  "B-050 fabricated sandbox run"],
@@ -116,6 +120,8 @@ const FORBIDDEN_SRC = [
   // C1 (2026-09-19): the run room's dead end and its unmeasured ETA literals. Source-scanned because
   // neither renders on load (A13: a forbidden string is listed where it can be measured).
   ["executor unbuilt", "C1 the run room's dead-end message - the executor exists (MX-04, CR-031)"],
+  ["w:'LO',t:'2h'", "B-027 the literal crew post's relative stamp (source; the stamp is the row's own field now)"],
+  ["['alive','up','beat on time']", "B-013 the literal probe triple (source; a title attribute, not rendered text)"],
   ["eta:'~", "C1 unmeasured ETA literals on the command rows (the measured last duration renders now)"],
   ["the Mirror reprices tonight", "B-036 the post-signature promise of a repricing no key performs"],
   ["Adjusted plan:", "B-036 the free-text plan sentence (the plan is a structured record now)"],
@@ -163,6 +169,22 @@ if (PLANT_LESSONS) {
   if (planted === uiBackup) { console.error("FAIL: lessons plant did not apply"); process.exit(1); }
   fs.writeFileSync(UI, planted);
   console.log("(planted defect active: strategy lessons ignore L.lessons - D2)");
+}
+if (PLANT_PROBES) {
+  uiBackup = fs.readFileSync(UI, "utf-8");
+  // C5 replant: every lens ticks whatever its state - the B-013 defect put back.
+  const planted = uiBackup.replace("<b>${PRB_MARK[p[1]]||PRB_MARK.ng}</b>", "<b>${PRB_MARK.ok}</b>");
+  if (planted === uiBackup) { console.error("FAIL: probes plant did not apply"); process.exit(1); }
+  fs.writeFileSync(UI, planted);
+  console.log("(planted defect active: every probe ticks regardless of state - C5)");
+}
+if (PLANT_POSTS) {
+  uiBackup = fs.readFileSync(UI, "utf-8");
+  // C6 replant: the feed prints a relative age instead of the row's own stamp - the B-027 defect put back.
+  const planted = uiBackup.replace("lp.map(p=>({w:p.w,t:p.t,tx:p.tx,", "lp.map(p=>({w:p.w,t:'2h',tx:p.tx,");
+  if (planted === uiBackup) { console.error("FAIL: posts plant did not apply"); process.exit(1); }
+  fs.writeFileSync(UI, planted);
+  console.log("(planted defect active: the feed stamps every post 2h - C6)");
 }
 if (PLANT_DEPTH) {
   uiBackup = fs.readFileSync(UI, "utf-8");
@@ -758,6 +780,48 @@ async function pr16(page){
   if (!c.includes("not emitted this tick")) fail("PR16", "with L.lessons absent the LEARN does not state it");
 }
 
+// PR17 PROBES (C5, CR-036). A served L.probes must drive the crew tiles: a RED lens renders down with the
+// failing component's words on the tile; with the key deleted every crew reads not reporting. Plant: --plant-probes.
+async function pr17(page){
+  const L = JSON.parse(JSON.stringify(baseL));
+  L.probes = { day: "2026-09-19", crews: { LO: [["correct", "dn", "PR17 planted RED: Screen-on-touch gate"]], MA: [["alive", "ok", "g"]], PR: [["alive", "ok", "g"]], HE: [["all lenses", "ng", "no receipt"]] }, note: "n" };
+  serve(L);
+  await page.reload({ waitUntil: "load" });
+  await page.evaluate(() => { try { nav('crew'); } catch(e){} });
+  await settle(page);
+  const r = await page.evaluate(() => document.getElementById('main').innerHTML);
+  if (!r.includes("correct <b>\u2717</b>")) fail("PR17", "a RED lens does not render down on the crew page");
+  if (!r.includes("PR17 planted RED: Screen-on-touch gate")) fail("PR17", "the failing component's words are not on the tile");
+  if (!r.includes("all lenses <b>\u2014</b>")) fail("PR17", "a crew with no receipt does not read not graded");
+  delete L.probes; serve(L);
+  await page.reload({ waitUntil: "load" });
+  await page.evaluate(() => { try { nav('crew'); } catch(e){} });
+  await settle(page);
+  const c = await page.evaluate(() => document.getElementById('main').innerHTML);
+  if (!c.includes("not reporting <b>\u2014</b>")) fail("PR17", "with L.probes absent the tile does not state it");
+}
+
+// PR18 POSTS (C6, CR-037). A served L.posts must drive the feed: the post's words and its stamp VERBATIM;
+// an absent ledger names its crew; with the key deleted the absence is stated. Plant: --plant-posts.
+async function pr18(page){
+  const L = JSON.parse(JSON.stringify(baseL));
+  L.posts = { posts: [{ w: "MA", t: "2026-09-18 19:50", tx: "PR18 planted post: S-PR18 G1 FAILED", why: "w", src: "data/loop_state/bg_failures.jsonl" }], absent: ["LO"], note: "n" };
+  serve(L);
+  await page.reload({ waitUntil: "load" });
+  await page.evaluate(() => { try { nav('feed'); } catch(e){} });
+  await settle(page);
+  const r = await page.evaluate(() => document.getElementById('main').innerHTML);
+  if (!r.includes("PR18 planted post: S-PR18 G1 FAILED")) fail("PR18", "the served post is not on the feed");
+  if (!r.includes("By Make \u00b7 2026-09-18 19:50")) fail("PR18", "the post's stamp is not the row's own, verbatim");
+  if (!r.includes("No post from Look")) fail("PR18", "a crew whose ledger is absent is not named");
+  delete L.posts; serve(L);
+  await page.reload({ waitUntil: "load" });
+  await page.evaluate(() => { try { nav('feed'); } catch(e){} });
+  await settle(page);
+  const c = await page.evaluate(() => document.getElementById('main').innerHTML);
+  if (!c.includes("L.posts not emitted this tick")) fail("PR18", "with L.posts absent the feed does not state it");
+}
+
 // ---------- main ----------
 (async () => {
   if (!(await waitUp())) { console.error("FAIL: bridge did not come up on port " + PORT); restore(); bridge.kill(); process.exit(1); }
@@ -789,6 +853,8 @@ async function pr16(page){
     await pr14(page);
     await pr15(page);
     await pr16(page);
+    await pr17(page);
+    await pr18(page);
   } finally {
     await browser.close(); bridge.kill(); restore();
     try { fs.rmSync(scratch, { recursive: true, force: true }); } catch(e){}

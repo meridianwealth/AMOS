@@ -71,6 +71,8 @@ exception, `verify/` only.
 - **CR-033 PROPOSED** (2026-09-19, same session, build order B-036; research/R-B036-plan.md) - `plan`: the signed plan as a bounded standing authorisation (law 9: expiry required, bounds owned by the reader, revocable by a reversal citing the id) read back from the ledger; caps and the certain road computed server-side. Fixture untouched until signed.
 - **CR-034 PROPOSED** (2026-09-19, same session, build order A3b; research/R-A3b-stopout.md) - `stopouts`: the per-strategy R-CL-16 stop-out distance per paper leg (the ruled calculator, worse-of per R-CL-19; two floors stated as unmeasured; every live leg unmeasured today). Fixture untouched until signed.
 - **CR-035 PROPOSED** (2026-09-19, same session, build order D2; B-025/B-046/B-052) - `lessons`: the forward lessons ledger keyed by strategy id; the page's per-record LEARN controls open the record's own material and state the absence where no lesson is keyed. Fixture untouched until signed.
+- **CR-036 PROPOSED** (2026-09-19, same session, build order C5; B-013; research/R-C5C6-crew.md) - `probes`: the nightly harness receipts folded per crew per lens by the health estate's own rule (minimum; newest run day only); a RED anywhere turns the lens down, skips alone are not graded, an absent ledger omits the key. MC gate scripts/mc_crew_probes.py.
+- **CR-037 PROPOSED** (2026-09-19, same session, build order C6; B-027; research/R-C5C6-crew.md) - `posts`: one post per crew from that crew's own ledger, the newest row, its stamp verbatim; crews whose ledger is absent are listed, never filled in.
 
 
 ## Backend obligations carried by the spec, not by any field

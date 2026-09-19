@@ -74,6 +74,9 @@ function genL(rng, opts = {}) {
                        state: s("state"), detail: s("detail"), dur_s: +(rng() * 100).toFixed(1),
                        rc: 0, receipt: s("rcp"), sim: false }],
             map: {} },
+    // C5 / C6 (2026-09-19, CR-036 / CR-037): the crews' probes and posts, consumed by probeDots / feedPosts.
+    probes: { day: s("day"), crews: { LO: [[s("lens"), "ok", s("words")]] }, note: s("note") },
+    posts: { posts: [{ w: "LO", t: s("stamp"), tx: s("tx"), why: s("why"), src: s("src") }], absent: [], note: s("note") },
   };
   for (const k of opts.drop || []) delete L[k];
   return L;
@@ -130,7 +133,8 @@ for (let t = 0; t < N; t++) {
 
 // P2 ABSENCE: drop each key in turn
 const KEYS = ["strategies", "components", "tasks", "inbox", "checkers",
-  "heartbeats", "runbooks", "workorders", "parts", "receipts", "runs"];
+  "heartbeats", "runbooks", "workorders", "parts", "receipts", "runs",
+  "probes", "posts"];
 for (const k of KEYS) {
   for (let t = 0; t < 10; t++) {
     const L = genL(rng, { drop: [k] });

@@ -380,6 +380,10 @@ body.gridon #gridchip.show,#gridchip.show{display:block}
 .prb em.ok b{color:var(--up)}
 .prb em.wa{border-color:var(--watch);color:var(--ink)}
 .prb em.wa b{color:var(--watch)}
+.prb em.dn{border-color:var(--dn);color:var(--ink)}
+.prb em.dn b{color:var(--dn)}
+.prb em.ng b{color:var(--faint)}
+.prb em.wa b{color:var(--watch)}
 .wlog{max-height:172px;overflow-y:auto;-webkit-overflow-scrolling:touch;overscroll-behavior:contain}
 .problg{display:grid;grid-template-columns:auto 1fr;gap:6px 12px;font-size:12.5px;padding:8px 0 10px}
 .problg b{color:var(--accent-hi);font-size:11px;letter-spacing:.8px}
@@ -1737,10 +1741,15 @@ function tOwner(){if(TMODE==='sprint')return tSprint();const w=WLIST[SYM];
   ${WLIST[SYM].held?row('No leverage, by rule','selling is allowed; shorting is refused, permanently','mandate'):row('No leverage, by rule','1\u00d7 exposure always \u2014 no margin, no borrowed conviction','mandate')}
  </div>`;}
 const CREW={LO:['#3E6FA8','#2A4E78','Look','prospecting'],MA:['#A8743E','#7A5228','Make','creation'],PR:['#7A5EA8','#54407A','Prove','testing'],HE:['#3E8A6E','#2A6450','Health','safeguards']};
-let POSTS=[
- {w:'LO',t:'2h',tx:'Scanned 340 new listings overnight. 12 passed the first screen; 9 died on business-activity checks — three were meme coins with no underlying activity. Nothing worth your attention yet.',why:'Routine finding · zero action needed · shown so silence never means hidden.'},
- {w:'PR',t:'5h',tx:'Real costs matched the budget again this week — fees measured at 0.096% vs 0.10% budgeted. The pessimism is holding: paper fills stayed worse than what a live order would likely get.',why:'Evidence-quality signal · supports trusting paper numbers.'},
- {w:'MA',t:'yesterday',tx:'Batch 12: 8 new strategy variants entered the exam. 3 already failed on unseen data — killed without ceremony. The other 5 continue.',why:'Pipeline heartbeat · kills shown as routinely as wins, by rule.'}];
+/* C6 (2026-09-19, CR-037): the crew feed reads L.posts - one post per crew, the newest row of that crew's
+   OWN ledger, its stamp the row's own field printed verbatim. Nothing on the page ages it (B-027: the
+   fixture's stamps could not age at all). The operator's own signed steers stay first, in-session. */
+let STEERS=[];
+let POSTS=[];
+function feedPosts(){const lp=(typeof L!=='undefined'&&L.posts&&Array.isArray(L.posts.posts))?L.posts.posts:[];
+ POSTS=STEERS.concat(lp.map(p=>({w:p.w,t:p.t,tx:p.tx,why:(p.why||'')+' \u00b7 source: '+(p.src||'?'),src:p.src})));return POSTS;}
+function feedAbsent(){if(typeof L==='undefined'||!L.posts)return 'L.posts not emitted this tick \u2014 no crew post is shown and none is invented.';
+ const a=Array.isArray(L.posts.absent)?L.posts.absent:[];return a.length?('No post from '+a.map(k=>(typeof CREW!=='undefined'&&CREW[k])?CREW[k][2]:k).join(', ')+' \u2014 its ledger is absent this tick.'):'';}
 let QUOTE=null;
 function decideCards(){if(GIX>=L.tasks.length)return `<div class="post" style="text-align:center;color:var(--mut);font-size:13.5px;border-style:dashed">No decisions waiting. The crew keeps working; anything new lands here first.</div>`;
  return L.tasks.slice(GIX).map((g,ix)=>{const i=GIX+ix;const crit=i===0;
@@ -1765,9 +1774,9 @@ function renderQchip(){const w=document.getElementById('qchipw');
  w.innerHTML=QUOTE?`<div class="qchip"><span><b style="color:var(--accent-hi)">${QUOTE.rule?'Re: '+QUOTE.label:CREW[QUOTE.w][2]}</b> — ${QUOTE.tx.slice(0,70)}${QUOTE.tx.length>70?'…':''}</span><span class="x" onclick="QUOTE=null;renderQchip()">✕</span></div>`:'';}
 function postSteer(v){const ref=QUOTE?(QUOTE.rule?QUOTE.label:CREW[QUOTE.w][2]):null;
  const id=sign('Steer'+(ref?' (re '+ref+')':'')+': '+v);
- POSTS.unshift({w:'YOU',t:'now',tx:v,q:QUOTE?{w:QUOTE.rule?null:QUOTE.w,label:ref,tx:QUOTE.tx.slice(0,80)}:null,id,ack:'…'});
+ STEERS.unshift({w:'YOU',t:'now',tx:v,q:QUOTE?{w:QUOTE.rule?null:QUOTE.w,label:ref,tx:QUOTE.tx.slice(0,80)}:null,id,ack:'…'});
  QUOTE=null;renderQchip();render();
- setTimeout(()=>{const p=POSTS.find(x=>x.id===id);if(p){p.ack='Noted and signed — I\u2019ll act where it\u2019s a steer, and answer here with what it did.';if(PG==='feed')render();}},1400);}
+ setTimeout(()=>{const p=STEERS.find(x=>x.id===id);if(p){p.ack='Noted and signed — I\u2019ll act where it\u2019s a steer, and answer here with what it did.';if(PG==='feed')render();}},1400);}
 function micGo(){const b=document.getElementById('mic');const SR=window.SpeechRecognition||window.webkitSpeechRecognition;
  if(!SR){moment('Voice needs Chrome or Edge — typed input signs identically');return;}
  const r=new SR();r.lang='en-GB';b.classList.add('rec');b.textContent='●';
@@ -1781,9 +1790,9 @@ function fOwner(){return `
  <div class="gh">Decisions — the interface proposes, you approve</div>
  ${decideCards()}
  <div class="gh">The crew — what they found, and why you\u2019re seeing it</div>
- ${POSTS.map((p,ix)=>{const c=p.w==='YOU'?null:CREW[p.w];
- const proc={LO:'screened 214 listings to find this',MA:'examined on data it had never seen',PR:'measured against the cost budget',HE:'verified by the nightly checks'}[p.w]||'signed with your name';
- return `<div class="post"><div class="who"><span class="av" style="background:${c?`linear-gradient(145deg,${c[0]},${c[1]})`:'var(--btn)'};${c?'':'color:var(--on-btn)'}">${p.w==='YOU'?'H':p.w}</span><span><span class="byl">By ${c?c[2]:'You'} · ${p.t}</span><br><i class="byl" style="border:none"><i>${proc}</i></i></span></div>
+ ${feedAbsent()?`<div class="post" style="color:var(--mut);font-size:12.5px;border-style:dashed">${feedAbsent()}</div>`:''}
+ ${feedPosts().map((p,ix)=>{const c=p.w==='YOU'?null:CREW[p.w];
+ return `<div class="post"><div class="who"><span class="av" style="background:${c?`linear-gradient(145deg,${c[0]},${c[1]})`:'var(--btn)'};${c?'':'color:var(--on-btn)'}">${p.w==='YOU'?'H':p.w}</span><span><span class="byl">By ${c?c[2]:'You'} · ${p.t}</span><br><i class="byl" style="border:none"><i>${p.w==='YOU'?'signed with your name':('from '+(p.src||'the crew ledger'))}</i></i></span></div>
  ${p.q?`<div class="qt"><b>${p.q.label||CREW[p.q.w][2]}</b> — ${p.q.tx}${p.q.tx.length>=80?'…':''}</div>`:''}
  <div class="tx">${p.tx}${p.id?` <span class="ticks" data-tk="${p.id}">✓</span>`:''}</div>
  ${p.ack?`<div class="ack">${p.ack==='…'?'<span style="letter-spacing:2px">•••</span>':CREW.LO[2]+' · '+p.ack}</div>`:''}
@@ -2009,10 +2018,10 @@ function rFamily(){return `
  <div class="sub" style="margin-top:10px">Two signatures guard the money.<br>Looking can\u2019t change anything.</div></div>`;}
 /* ============ v55: The crew & watchdog ============ */
 const CREWD={
- LO:{loop:'Looks for opportunities',parts:['Universe map','Sharia screen','Attention allocator','Budget keeper'],today:'340 listings scanned · 12 passed first screen · nothing worth your attention yet'},
- MA:{loop:'Builds and examines strategies',parts:['Regime reader','Edge finder','Trial counter','The exam'],today:'Batch 12: 8 variants entered the exam · 3 already failed on unseen data'},
- PR:{loop:'Trades on paper and proves it',parts:['Paper trader','Cost model','Promotion judge','Slot allocator'],today:'Costs matched budget again — fees 0.096% vs 0.10% · pessimism holding'},
- HE:{loop:'Tests the machine itself',parts:['Health tester','Planted-failure drills','Quarantine','The watchdog'],today:'142 checks at 03:04 · 2 amber, both with fixes dated · watchdog drill caught the plant in 41 s'}};
+ LO:{loop:'Looks for opportunities',parts:['Universe map','Sharia screen','Attention allocator','Budget keeper']},
+ MA:{loop:'Builds and examines strategies',parts:['Regime reader','Edge finder','Trial counter','The exam']},
+ PR:{loop:'Trades on paper and proves it',parts:['Paper trader','Cost model','Promotion judge','Slot allocator']},
+ HE:{loop:'Tests the machine itself',parts:['Health tester','Planted-failure drills','Quarantine','The watchdog']}};
 /* live activity engine — the Claude Code homage: verbs with a pulse */
 const CREWLIVE={
  LO:{verbs:['Squinting at listing 214 of 340…','Sniffing the volume trail on a new pair…','Screening a candidate — activity check first…','Weighing where tomorrow\u2019s attention goes…','Politely rejecting a meme coin…'],
@@ -2122,20 +2131,26 @@ function gridCopy(b){const t=window.__SNAP||'';
  else fallbackCopy(t,done);}
 function fallbackCopy(t,done){const ta=document.createElement('textarea');ta.value=t;document.body.appendChild(ta);ta.select();
  try{document.execCommand('copy');}catch(_){ }document.body.removeChild(ta);done();}
-const PROBES={
- LO:[['alive','up','beat on time'],['ready','up','budget + fresh data'],['correct','up','screens re-verified']],
- MA:[['alive','up','beat on time'],['ready','up','regime read fresh'],['correct','up','exam integrity checked']],
- PR:[['alive','up','beat on time'],['ready','up','venue link good'],['correct','wa','1 cost family at 1.3× — fix Fri']]};
-function probeDots(k){const c=CREW.HE;
- return `<span class="prb"><span class="who"><i style="background:linear-gradient(145deg,${c[0]},${c[1]})">HE</i>HEALTH\u2019S PROBES</span>${PROBES[k].map(p=>`<em class="${p[1]==='wa'?'wa':'ok'}" title="${p[2]}">${p[0]} <b>${p[1]==='wa'?'⚠ fix Fri':'✓'}</b></em>`).join('')}</span>`;}
+/* C5 (2026-09-19, CR-036): the probes read L.probes - the nightly harness receipts folded per crew per
+   lens by the health estate's own rule (minimum across lenses, then across the crew's components; the
+   newest run day only). Each lens carries the checker's own name; a RED anywhere in the crew turns it
+   down; a lens with only skips is not graded; an absent key is stated, never ticked (B-013: the
+   fixture's ticks were literals no state could turn red). */
+const PRB_MARK={ok:'\u2713',wa:'\u26a0',dn:'\u2717',ng:'\u2014'};
+function prbEsc(v){return String(v==null?'':v).replace(/&/g,'&amp;').replace(/"/g,'&quot;').replace(/</g,'&lt;');}
+function probeDots(k){const c=CREW.HE;const P=(typeof L!=='undefined'&&L.probes&&L.probes.crews&&Array.isArray(L.probes.crews[k]))?L.probes.crews[k]:null;
+ const head=`<span class="who"><i style="background:linear-gradient(145deg,${c[0]},${c[1]})">HE</i>HEALTH\u2019S PROBES${P?' \u00b7 '+prbEsc(L.probes.day):''}</span>`;
+ if(!P)return `<span class="prb">${head}<em class="ng" title="L.probes not emitted this tick \u2014 no receipt was folded for this crew">not reporting <b>${PRB_MARK.ng}</b></em></span>`;
+ return `<span class="prb">${head}${P.map(p=>`<em class="${['ok','wa','dn','ng'].indexOf(p[1])>=0?p[1]:'ng'}" title="${prbEsc(p[2])}">${prbEsc(p[0])} <b>${PRB_MARK[p[1]]||PRB_MARK.ng}</b></em>`).join('')}</span>`;}
 function bellPanel(){if(!BELLO)return '';
- return `<div class="bellp">${POSTS.filter(p=>p.w!=='YOU').slice(0,3).map(p=>`<div class="bi" onclick="nav('feed')"><b style="color:var(--accent-hi)">${CREW[p.w][2]}</b><span>${p.tx.slice(0,80)}…<small>${p.t} · open in Feed ›</small></span></div>`).join('')}</div>`;}
+ return `<div class="bellp">${feedPosts().filter(p=>p.w!=='YOU').slice(0,3).map(p=>`<div class="bi" onclick="nav('feed')"><b style="color:var(--accent-hi)">${CREW[p.w][2]}</b><span>${p.tx.slice(0,80)}…<small>${p.t} · open in Feed ›</small></span></div>`).join('')}</div>`;}
 function supBand(){const c=CREW.HE,d=CREWD.HE;
  return `<details class="supband"><summary><div class="row" style="padding:14px 16px">
  <span class="av2" style="background:linear-gradient(145deg,${c[0]},${c[1]})">HE</span>
  <span class="t">${c[2]} — the supervisor<small>does no trading work · only watches, restarts, quarantines</small>
  <span class="lact" style="margin:8px 0 0;padding:8px 11px"><span class="ldot"></span><i id="act-HE">${CREWLIVE.HE.verbs[0]}</i><span class="lb">LIVE</span></span></span>
- <span class="c">›</span></div></summary>
+ <span class="c">›</span></div>
+ <div style="padding:0 16px 10px 68px;margin-top:-6px">${probeDots('HE')}</div></summary>
  <div class="acc">
  <div class="problg">
   <b>ALIVE</b><span>a heartbeat on its deadline — silence for 15 min and this page screams. Failing → restart, on receipt.</span>

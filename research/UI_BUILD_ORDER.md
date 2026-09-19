@@ -542,3 +542,13 @@ if the replay is ever read as more than a read-only sensitivity.
 |---|---|
 | C4 alive cadence history | **DONE** — `watcher.append_cadence` + `_alive` median/worst over 24 h; first live row at the next watcher cycle |
 | C2, C3, C5, C6, C9, C10, C11 | remaining Tier C |
+
+
+# ADDENDUM 13 — 2026-09-19, fourth session (continued): C5 and C6 DONE
+
+| Item | Now |
+|---|---|
+| C5 per-crew health probes | **DONE** — `L.probes` (**CR-036 PROPOSED**): the nightly receipts folded per crew per lens; the supervisor band gets probes; MC gate `scripts/mc_crew_probes.py` |
+| C6 crew narrative store | **DONE** — `L.posts` (**CR-037 PROPOSED**): one post per crew from its own ledger, stamp verbatim; steers stay first |
+| B-078 page-side `L.learned=` literal + one rulings stamp | NEW, OPEN — next small item |
+| C2, C3, C9, C10, C11 | remaining Tier C (C9 behind C3) |

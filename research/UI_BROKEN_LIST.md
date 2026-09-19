@@ -3236,3 +3236,96 @@ the script's call order by source.
 five minutes, the elevated task); until then the tile reads the dated
 absence. No page change: the alive tile already renders `L.alive` as emitted
 (B-003).
+
+# DISPOSITIONS — 2026-09-19, fourth session (continued): C5 the crew probes, C6 the crew narrative
+
+## B-013 / C5 — FIXED (CR-036 PROPOSED): the probes read the nightly receipts folded per crew; a RED anywhere turns the lens down
+
+**Measured before building** (`research/R-C5C6-crew.md`): the health estate
+already grades every component per lens nightly with a receipt per question
+(`data/health/harness_ledger.jsonl`, 7,370 rows), every component already
+carries a loop in the spec (`question_bank.components[n].loop`), and the
+fold rule is already ruled and cited (`ledger.component_score`, minimum
+across lenses — Breck et al. 2017). No projection carried it per crew.
+
+**Built (OneClick):** `reporting/crew_projection.probes` — the newest
+`run_on` only; per crew (LO / MA / PR / HE ← PROSPECTING / CREATION /
+TESTING / CROSS-CUTTING, 16 / 16 / 15 / 3 of the 50) per lens, the minimum
+across the crew's components of the per-component minimum; RED or ERROR →
+`dn`, AMBER → `wa`, GREEN → `ok`, only SKIPPED → `ng`; the words carry the
+counts, the day, and the worst component's label and receipt sentence.
+Absent ledger → key omitted. 8 pins; MC gate `scripts/mc_crew_probes.py`
+(300 worlds GREEN; `--plant-green-over-red` RED in 257 of 300).
+
+**Built (charter):** `probeDots(k)` reads `L.probes.crews[k]` and prints
+each lens by the checker's own name with ✓ / ⚠ / ✗ / —; the supervisor band
+(HE) gets probes for the first time (B-013 noted its absence); an absent key
+reads *not reporting*. `const PROBES` deleted. Sweep +5; mc_render PR17 +
+`--plant-probes`; FORBIDDEN gains "⚠ fix Fri" (crew page), FORBIDDEN_SRC the
+literal triple.
+
+**Live (2026-09-19 emit):** PR *correct* ✗ (T0 parity runner — RED: 6/65
+parity rows not PARITY_OK); HE *architecture* ✗ (Shared truth layer — RED:
+MILESTONE_LEDGER.md history rewritten — the append-only checker's own
+finding, work order WO-2026-09-19-0051, not this build's to close); MA
+*alive* ⚠ (Judge gates — age 21.6 d vs a provisional 18.3 d deadline); LO
+*correct* ⚠ (review debt: 358 instruments admitted pending review). Four
+crews, five to six lenses each, from receipts. **B-030 partial:** the
+report-card "live" labels are still unconditional — that surface is C2's.
+
+## B-027 / C6 — FIXED (CR-037 PROPOSED): one post per crew from its own ledger, the stamp verbatim
+
+**Built (OneClick):** `reporting/crew_projection.posts` — LO from the
+fabric ledger (`occurred_at`), MA from the newest judged row of
+`bg_passes` / `bg_failures` (`run_on`), PR from the tester progress ledger
+(`cycle_on`, a day — the ledger records no finer stamp), HE from the full
+assurance report's checker words plus the day's newest RED receipt
+(`run_on`). `why` names the ledger and the row's own key; `src` the file;
+crews whose ledger is absent are listed under `absent`, never filled in.
+`bg_progress.jsonl` carries no stamp per row and is not used (surfaced in
+CR-037).
+
+**Built (charter):** `feedPosts()` — the operator's own signed steers
+(`STEERS`, in-session) first, then `L.posts` as emitted; `feedAbsent()`
+names absent crews or states the missing key; the bell reads the same; the
+three literal posts, the dead `proc` map ("screened 214 listings to find
+this" — it WAS rendered, under every post, as a process line) and the four
+`CREWD.*.today` literals (no render site) deleted; the post's by-line now
+names its source ledger. Sweep +5; mc_render PR18 + `--plant-posts`;
+FORBIDDEN gains "Scanned 340 new listings overnight" (feed page).
+
+**Live (2026-09-19 emit):** Look 2026-09-18 11:00 (LDO-USD.CC 4h handed
+off, gate unmeasured); Make 2026-09-18 19:50 (S-BG-11494 G1 FAILED, three
+doors); Prove 2026-09-19 (intake 0 / 0 / 0, stations rc 0); Health
+2026-09-19 (the eight checker words, newest RED named). The Look and Make
+stamps are a day old — which is the signal the literal "2h" hid.
+
+**Prediction misses, each a finding:** `proc` was rendered (my grep missed
+the `${proc}` interpolation — a pattern-escaping miss, found by the sweep
+throwing); HE had no probes row at all (added to `supBand`); my source scan
+for `t:'2h'` over-reached into two OTHER literal lists (B-078 below) — the
+check was narrowed to the crew-post shape, and the lists recorded.
+
+## B-078 — two more relative-stamp literal lists, one of them a page-side overwrite of an emitted key (NEW, OPEN)
+
+**Basis: MEASURED** — found by the C6 source scan, 2026-09-19:
+
+1. `L.learned=[ {t:'2h',crew:'Prove',who:'Cost forecaster',… rcp:'inp-0448'}, {t:'yesterday',…}, {t:'2d',…}, {t:'4d',…} ]`
+   at the top level of the v104 learning-loop block — a page-side
+   ASSIGNMENT to an emitted key (`learned`, CR-007) with four relative
+   stamps and four invented receipt ids (`inp-0441`…`inp-0448`, which do not
+   exist on the inputs ledger). It stands until the first `/l.json` pull
+   replaces `L`; under the sweep it is the fixture. The UI writing an L key
+   is the charter's first law inverted.
+   Verified 2026-09-19: `state/inputs.jsonl` holds no `inp-044x` id (its
+   ids are inp-0001, inp-09, inp-010). And the reader is keyed on the
+   fixture's stamp WORDS: `lrnRecent(crew,days)` filters by
+   `LRNAGE[x.t]||9` — a lookup table of `'2h'`, `'yesterday'`, `'2d'`,
+   `'4d'` — so an emitted row with a real date never counts as recent.
+2. `{id:'W-R02',t:'yesterday',txt:'Watchdog enable-flags',…}` in the rulings
+   list at ~1939 — one literal relative stamp among dated ones.
+
+**Status: OPEN — small but two-sided.** (1) is a delete plus a reader that
+ages a real stamp (`lrnRecent` must compute age from the emitted date
+against `L.asOf`, not look up a word); (2) is a register-row edit. Not
+taken in the C6 act (scope); next small item.

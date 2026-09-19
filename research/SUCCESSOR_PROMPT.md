@@ -281,3 +281,13 @@ appends `data/health/watcher_cadence.jsonl` each cycle; `L.alive` reads median
 and worst gaps over the last 288 rows (first live row at the watcher's next
 cycle). Suite 4,700 / 7 / 0 on 4,707. Research for C5/C6 in
 `research/R-C5C6-crew.md`.
+
+*Dated update, 2026-09-19 (same session; addendum 332):* C5 + C6 DONE — `L.probes`
+(CR-036) and `L.posts` (CR-037), both from `reporting/crew_projection.py`; the
+supervisor band has probes; the feed's stamps are the ledgers' own. Sweep
+**337/0**; mc_render PR1–PR18 (`--plant-probes`, `--plant-posts`); MC gate
+`scripts/mc_crew_probes.py`. Suite 4,709 / 7 / 0 on 4,716. NEW: B-078 (a
+page-side `L.learned=` literal with invented receipt ids; `lrnRecent` keyed on
+stamp words) — next small item. Two harness notes: PR checks on CSS-uppercased
+text must read innerHTML; never run mc_render while the suite runs (socket
+exhaustion, ERR_NO_BUFFER_SPACE).
