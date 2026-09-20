@@ -62,6 +62,7 @@ const PLANT_CHECK = process.argv.includes("--plant-check");
 const PLANT_LEARNERS = process.argv.includes("--plant-learners");
 const PLANT_FL = process.argv.includes("--plant-fl");
 const PLANT_CREW = process.argv.includes("--plant-crew");
+const PLANT_COV = process.argv.includes("--plant-cov");
 const PLANT_INBOX = process.argv.includes("--plant-inbox");
 
 const PAGES = ["home", "feed", "ops", "parts", "rules", "const", "strat",
@@ -211,6 +212,15 @@ if (PLANT_LEARNERS) {
   if (planted === uiBackup) { console.error("FAIL: learners plant did not apply"); process.exit(1); }
   fs.writeFileSync(UI, planted);
   console.log("(planted defect active: an unmeasured learner answer ticks - C3)");
+}
+if (PLANT_COV) {
+  uiBackup = fs.readFileSync(UI, "utf-8");
+  // F3 replant: the page COMPUTES the named count (total - tested) instead of printing the served one - a coverage
+  // the emitter never measured, rendered as if it had (law 1: the UI never computes truth).
+  const planted = uiBackup.replace("named by a graded capability ${n(C.named)}", "named by a graded capability ${n(C.total-C.tested)}");
+  if (planted === uiBackup) { console.error("FAIL: cov plant did not apply"); process.exit(1); }
+  fs.writeFileSync(UI, planted);
+  console.log("(planted defect active: the parts page computes a coverage count the emitter did not serve - F3)");
 }
 if (PLANT_CREW) {
   uiBackup = fs.readFileSync(UI, "utf-8");
@@ -1062,6 +1072,41 @@ async function pr23(page){
   await settle(page);
 }
 
+// PR24 PART COVERAGE (F3 / Q2, CR-044). A served L.partCoverage drives the parts page's coverage row: the counts per
+// ladder as served, the per-crew counts, the unnamed names and the sources; an absent record reads not reporting,
+// never zero; with the key deleted the row states it. Plant: --plant-cov.
+async function pr24(page){
+  const L = JSON.parse(JSON.stringify(baseL));
+  L.partCoverage = { total: 388, tested: 280, named: 112, receipted: 3, unnamed: 276, unnamed_sample: ["alpha/base.py", "PR24 planted unnamed part"],
+    per_crew: { Health: [91, 73, 54, 2], Make: [116, 86, 11, 0] }, matrix_rows: 70, day: "2026-09-20",
+    src: { tested: "L.components", named: "data/health/capability_matrix.json", receipted: "data/health/harness_ledger.jsonl" }, note: "n" };
+  serve(L);
+  await page.reload({ waitUntil: "load" });
+  await page.evaluate(() => { try { setLens('owner'); nav('parts'); } catch(e){} });
+  await settle(page);
+  const r = await page.evaluate(() => { const h = document.getElementById('main').innerHTML;
+    return { counts: h.includes("Measurement coverage \u2014 388 parts") && h.includes("named by a graded capability 112") && h.includes("receipted by module on 2026-09-20 3") && h.includes("named by none 276"),
+             crews: h.includes("Make 11/116") && h.includes("Health 54/91") && h.includes("PR24 planted unnamed part") && h.includes("data/health/capability_matrix.json") }; });
+  if (!r.counts) fail("PR24", "the coverage row does not print the served counts per ladder");
+  if (!r.crews) fail("PR24", "the coverage row does not print the served per-crew counts, the unnamed names and the sources");
+  L.partCoverage = { total: 388, tested: 280, named: null, receipted: null, unnamed: null, unnamed_sample: [], per_crew: { Make: [116, 86, null, null] }, matrix_rows: null, day: null, src: {}, note: "capability matrix absent" };
+  serve(L);
+  await page.reload({ waitUntil: "load" });
+  await page.evaluate(() => { try { setLens('owner'); nav('parts'); } catch(e){} });
+  await settle(page);
+  const a = await page.evaluate(() => { const h = document.getElementById('main').innerHTML;
+    return h.includes("named by a graded capability not reporting") && h.includes("Make ?/116") && !h.includes("named by a graded capability 0"); });
+  if (!a) fail("PR24", "an absent record does not read not reporting (or reads zero)");
+  delete L.partCoverage;
+  serve(L);
+  await page.reload({ waitUntil: "load" });
+  await page.evaluate(() => { try { setLens('owner'); nav('parts'); } catch(e){} });
+  await settle(page);
+  const c = await page.evaluate(() => document.getElementById('main').innerHTML);
+  if (!c.includes("L.partCoverage not emitted this tick")) fail("PR24", "with L.partCoverage absent the row does not state it");
+  await settle(page);
+}
+
 // ---------- main ----------
 (async () => {
   if (!(await waitUp())) { console.error("FAIL: bridge did not come up on port " + PORT); restore(); bridge.kill(); process.exit(1); }
@@ -1100,6 +1145,7 @@ async function pr23(page){
     await pr21(page);
     await pr22(page);
     await pr23(page);
+    await pr24(page);
   } finally {
     await browser.close(); bridge.kill(); restore();
     try { fs.rmSync(scratch, { recursive: true, force: true }); } catch(e){}
@@ -1111,5 +1157,5 @@ async function pr23(page){
     console.log(`MC-RENDER RED — ${failures.length} violation(s) (${shown.length} distinct); replay from seed ${SEED}`);
     process.exit(1);
   }
-  console.log(`MC-RENDER GREEN — seed ${SEED}, N=${N} PR1 trials, PR2 over ${Object.keys(baseL).length-1} keys x ${PAGES.length} pages, PR3 sensitivity, PR4 identity, PR5 vocab (${VOCAB.length} states + 1 unknown), PR6 vault (${(baseL.vault&&baseL.vault.sections||[]).length} sections), PR7 keying, PR8 walk, PR9 approval, PR10 register, PR11 desk routes, PR12 run room, PR13 plan, PR14 stop-outs, PR15 depth, PR16 lessons, PR17 probes, PR18 posts, PR19 check, PR20 inbox, PR21 learners, PR22 failure learning, PR23 crew activity`);
+  console.log(`MC-RENDER GREEN — seed ${SEED}, N=${N} PR1 trials, PR2 over ${Object.keys(baseL).length-1} keys x ${PAGES.length} pages, PR3 sensitivity, PR4 identity, PR5 vocab (${VOCAB.length} states + 1 unknown), PR6 vault (${(baseL.vault&&baseL.vault.sections||[]).length} sections), PR7 keying, PR8 walk, PR9 approval, PR10 register, PR11 desk routes, PR12 run room, PR13 plan, PR14 stop-outs, PR15 depth, PR16 lessons, PR17 probes, PR18 posts, PR19 check, PR20 inbox, PR21 learners, PR22 failure learning, PR23 crew activity, PR24 part coverage`);
 })().catch(e => { console.error("HARNESS ERROR:", e.message); restore(); bridge.kill(); process.exit(1); });

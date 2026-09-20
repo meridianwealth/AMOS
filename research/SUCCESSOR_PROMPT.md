@@ -515,3 +515,22 @@ F14 (sub-day stamps) are new rows in build order addendum 22. New trap: a
 forbidden-source entry must be grepped across the WHOLE page before listing —
 two crew-page literals also lived on the home page and the first run went RED
 on them. Suite line and hashes: ledger addendum 340's dated notes.
+
+*Dated update, 2026-09-20 (sixth session; OneClick addendum 341):* F2 / Q1
+ANSWERED and BUILT — `L.tasks` was empty exactly when no CR was unsigned (its
+only source); `reporting/owner_tasks.py` now adds the OPEN work orders whose
+newest closure-chain row is fix class I (input from Hussain) — one today,
+eleven days old. Sweep **393/0**; MC gate `scripts/mc_owner_tasks.py`. No
+page change, so mc_render was not re-run for this item (PR1–PR23 GREEN
+stands from C10). Next: F3 (Q2), F4, F5, F7.
+
+*Dated update, 2026-09-20 (sixth session; OneClick addendum 342):* F3 / Q2
+MEASURED and BUILT — `L.partCoverage` (CR-044 PROPOSED): 112 of 388 parts
+are named by a capability the health estate grades (Make 11/116, Prove
+12/120); the row sits under the registry on the parts page. Sweep **397/0**;
+mc_render PR24 + `--plant-cov`; MC gate `scripts/mc_part_coverage.py`. New
+trap: the page carries OVERRIDDEN definitions (`function vParts` and the
+first `crew67` are shadowed by later `x=function` redefinitions) — locate the
+live function with `String(fn).includes(...)` in the sweep's environment
+before patching "the page function" (F16). Next: F4 (allocator slot-score
+weights first), F5, F7.

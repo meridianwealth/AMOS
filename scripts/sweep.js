@@ -213,6 +213,28 @@ const T=`;var FP="__FILE__";(function(){
   ok(h.includes('L.crewActivity not emitted this tick'),'with the key absent the crew rows state it and invent nothing (C10)');
   ok(src.indexOf('const CREWLIVE')<0&&src.indexOf('beat 8 s')<0&&src.indexOf('demo cadence')<0&&src.indexOf('Math.random()*10')<0&&src.indexOf('caught in 41 s')<0&&src.indexOf('YESTERDAY 14:10')<0,'the literal activity engine, the random pulse and the fictional incident are gone from the source (C10)');
   L.crewActivity=was;L.alive=wasA;L.probes=wasP;L.status=wasS;PG=wasPG;LENS=wasL;render();})();
+ // F2 / Q1 (2026-09-20, B-026): a class-I work order emitted as a task renders on the home guide card as served -
+ // its words, its cost word and its place in the queue; the page adds no task and asserts none when the list is empty.
+ (function(){var was=L.tasks,wasPG=PG,wasL=LENS,wasG=GIX;
+  L.tasks=[{do:'Give your input on WO-2026-09-09-0003 — F-MECH-CORRECT-Q2.C1: F2 planted review debt',wy:'runbook fix class I — input from Hussain; Source: data/health/closure_chain.jsonl',t:'a ruling'}];
+  LENS='owner';PG='home';GIX=0;render();var h=document.getElementById('main').innerHTML;
+  ok(h.includes('DO THIS NOW · 1 of 1 · a ruling')&&h.includes('F2 planted review debt'),'a class-I work order emitted as a task renders on the guide card with its cost word (F2)');
+  L.tasks=[];render();h=document.getElementById('main').innerHTML;
+  ok(h.includes('Nothing needs you')&&!h.includes('DO THIS NOW'),'with no task emitted the guide card claims none (F2 / B-026)');
+  L.tasks=was;PG=wasPG;LENS=wasL;GIX=wasG;render();})();
+ // F3 / Q2 (2026-09-20, CR-044): the parts page prints how many parts the health estate measures from L.partCoverage -
+ // the served counts per ladder and per crew, the unnamed names, the sources; an absent record reads not reporting; an
+ // absent key is stated; the page computes no count.
+ (function(){var was=L.partCoverage,wasPG=PG,wasL=LENS;
+  L.partCoverage={total:388,tested:280,named:112,receipted:3,unnamed:276,unnamed_sample:['alpha/base.py','F3 planted unnamed part'],per_crew:{Health:[91,73,54,2],Make:[116,86,11,0]},matrix_rows:70,day:'2026-09-20',src:{tested:'L.components',named:'data/health/capability_matrix.json',receipted:'data/health/harness_ledger.jsonl'},note:'n'};
+  LENS='owner';PG='parts';render();var h=document.getElementById('main').innerHTML;
+  ok(h.includes('Measurement coverage \u2014 388 parts')&&h.includes('named by a graded capability 112')&&h.includes('receipted by module on 2026-09-20 3')&&h.includes('named by none 276'),'the coverage line prints the served counts per ladder (F3)');
+  ok(h.includes('Make 11/116')&&h.includes('Health 54/91')&&h.includes('F3 planted unnamed part')&&h.includes('data/health/capability_matrix.json'),'the coverage line prints the served per-crew counts, the unnamed names and the sources (F3)');
+  L.partCoverage={total:388,tested:280,named:null,receipted:null,unnamed:null,unnamed_sample:[],per_crew:{Make:[116,86,null,null]},matrix_rows:null,day:null,src:{},note:'capability matrix absent'};render();h=document.getElementById('main').innerHTML;
+  ok(h.includes('named by a graded capability not reporting')&&h.includes('Make ?/116')&&h.includes('matrix absent')&&!h.includes('named by a graded capability 0'),'an absent record reads not reporting, never zero (F3)');
+  delete L.partCoverage;render();h=document.getElementById('main').innerHTML;
+  ok(h.includes('L.partCoverage not emitted this tick'),'with the key absent the coverage line states it and counts nothing (F3)');
+  L.partCoverage=was;PG=wasPG;LENS=wasL;render();})();
  // B-080 (2026-09-19): the four non-owner feed lenses read emitted keys; an absent key is stated; no literal narrative.
  (function(){var wasR=L.runs,wasW=L.workorders,wasT=L.tasks;
   L.runs=Object.assign({},L.runs||{},{recent:[{id:'run-b080',cmd:'CMD-007',title:'Check a component',state:'verified',t:'2026-09-19T13:13:48',detail:'artefact witnessed'}]});

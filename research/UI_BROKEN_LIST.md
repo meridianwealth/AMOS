@@ -3708,3 +3708,67 @@ on the home page and in the in-page fixture, so the page-wide assert was
 scoped to the crew page's own count; the first sweep check for the heartbeat
 row was aimed at a phrase another page also renders and was re-aimed at the
 row's own text.
+
+# DISPOSITIONS — 2026-09-20, sixth session: Q1 / F2 the task list
+
+## B-026 / Q1 — ANSWERED and FIXED: `L.tasks` was empty exactly when no CR was unsigned; the record it could not read was the closure chain's class-I orders
+
+**Measured** (`research/R-Q1-tasks.md`): the key's only source was
+`_cr_counts()` — PROPOSED CRs and SPEC SILENT questions. On 2026-09-18 every
+CR through CR-030 had been signed two days earlier, so the list was truly
+empty; since 2026-09-19 it has carried one row (the draft CRs). The page's
+decision queue (`adPending`) never admitted the emitted triple anyway (no
+`del` / `add`); the per-CR decisions arrive via `L.inbox`. What no key could
+say: the closure chain names ONE open work order as runbook fix class I —
+input from Hussain — `WO-2026-09-09-0003` (REVIEW DEBT: 358 instruments
+admitted pending review), OPEN eleven days while the guide card read *"All
+done. Nothing needs you."* Fix classes measured: R 229 · G 144 · D 12 · C 8 ·
+I 1; the work-order rows carry no class or owner — only the chain does.
+
+**Built (OneClick):** `reporting/owner_tasks.py` — a contract triple per OPEN
+order whose NEWEST chain row is class I (D / R are the operator's page acts,
+C / G Claude Code's — never emitted); `_tasks(root)` composes them beside the
+CR tasks; pins +4; MC gate `scripts/mc_owner_tasks.py` (300 GREEN;
+`--plant-any-class` RED 203/300). Live composition on 2026-09-20: two tasks —
+the review-debt order and the thirteen draft CRs.
+
+**Built (charter):** no page change (the guide card renders `L.tasks[GIX]`
+as served); sweep +2 (391 → 393); CLAUDE.md pointer.
+
+**Recorded, not built:** a richer task shape (`src`, `id`, `class`) is a CR;
+`guide()`'s "Next check: Friday 17:00." is a home-page literal (F13).
+
+# DISPOSITIONS — 2026-09-20, sixth session: Q2 / F3 per-part measurement coverage
+
+## B-031 / Q2 — MEASURED and BUILT (CR-044 PROPOSED): 112 of the registry's 388 parts are named by a capability the health estate grades; the rest are measured by no graded capability
+
+**Measured** (`research/R-Q2-part-coverage.md`): three ladders per part,
+each from its own record — tested (a test imports it: 280 of 388, the
+census's own grade), named (an exact implementation ref of one of the 70
+capability-matrix rows the CAPABILITY checker grades: **112 of 388** — Health
+54 of 91, Look 35 of 61, Make 11 of 116, Prove 12 of 120), receipted (a
+module-keyed CAPABILITY receipt on the ledger's newest day: 3). The fifty
+spec components all carry a graded receipt daily but no record maps a
+module to a component, so that cannot count. `adParts()` / `APARTS` on the
+page are dead since C2 (nothing reads them).
+
+**Built (OneClick):** `reporting/part_coverage.py` (`named_by_matrix`,
+`receipted_modules`, `coverage`, `project` — the census taken as already
+built, one scan; an absent matrix or ledger reads null on its ladder, never
+0) → `L.partCoverage`; pins +5; MC gate `scripts/mc_part_coverage.py` (300
+GREEN; `--plant-substring` RED 56/300 — a name match is not a reference).
+
+**Built (charter):** `pcRow()` under the flat registry's note on the LIVE
+parts page (`vParts=function`, the v98 redefinition — the earlier `function
+vParts` and the first `crew67` are overridden definitions that render
+nowhere; the row was placed in each dead site once before the live one was
+found, which is the finding below); sweep +4 (393 → 397); mc_render PR24 +
+`--plant-cov` (the page computing `total − tested` as the named count);
+CR-044 PROPOSED and indexed; `verify/research/live_proof_f3.js`.
+
+**Prediction misses, each a finding:** the page carries THREE overridden
+definitions on this path — `function vParts` (3382), `crew67=function`
+(3229) and its own later redefinition — so a patch aimed at "the parts page
+function" landed twice in dead code; `String(vParts).includes(...)` in the
+sweep's own environment was what located the live one. Recorded as build
+order F16 (the dead definitions are a deletion with a source check).

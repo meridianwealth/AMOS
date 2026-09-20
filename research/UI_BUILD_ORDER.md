@@ -661,3 +661,21 @@ rows are Hussain's: implement the stated default, mark provisional, surface.
 | F6, F8, F9, F10, F11, F12 | Hussain's / conditional, unchanged (F10: two listeners on 8787 counted again today, pids 11260 and 13204; nothing was posted) |
 
 *Dated note, 2026-09-20 (addendum 22, F13):* the home page also carries `one twitchy test quarantined — replacement · this week` (its own Degraded row, line 1350 of the page) — the same class; mc_render's first C10 run listed it and "Everything is okay." as forbidden source patterns and went RED on the HOME page's copies, so both were measured present and un-listed (A13). F13 now names three literals.
+
+# ADDENDUM 23 — 2026-09-20, sixth session: F2 (Q1) DONE
+
+| Item | Now |
+|---|---|
+| F2 · Q1 why `L.tasks` is empty | **ANSWERED** (`research/R-Q1-tasks.md`): its only source was the unsigned-CR count, empty on 2026-09-18 because every CR was signed; **BUILT**: `reporting/owner_tasks.py` adds the OPEN work orders whose newest closure-chain row is runbook fix class I (input from Hussain) — one today, open eleven days; MC gate `scripts/mc_owner_tasks.py`; sweep +2 |
+| F13 | + `guide()`'s "Next check: Friday 17:00." (home guide card) — four home-page literals now named |
+| **F15 NEW** | a richer `tasks` shape (`src`, `id`, `class`) — a CR for Hussain; the words carry the source today |
+| F3 Q2, F4, F5, F7 | next, in order |
+
+# ADDENDUM 24 — 2026-09-20, sixth session: F3 (Q2) DONE
+
+| Item | Now |
+|---|---|
+| F3 · Q2 per-part measurement coverage | **MEASURED and BUILT** — `L.partCoverage` (**CR-044 PROPOSED**): tested 280 · named by a graded capability 112 · receipted by module 3 · named by none 276, of 388, per crew (Make 11/116, Prove 12/120); on the parts page under the registry; MC gate `scripts/mc_part_coverage.py`; `research/R-Q2-part-coverage.md` |
+| **F16 NEW** | overridden definitions that render nowhere: `function vParts` (line ~3382) and the first `crew67=function` (~3229) are shadowed by later redefinitions; `adParts()` / `APARTS` are read by nothing since C2 — a deletion with a source check, one small slot |
+| **F17 NEW** | a module ↔ spec-component map (the fifty component receipts cannot count as a coverage ladder until `COMPONENTS` names implementation refs) — the backend track's |
+| F4, F5, F7 | next, in order |

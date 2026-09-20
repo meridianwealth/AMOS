@@ -2074,6 +2074,16 @@ function caDegraded(){const P=(typeof L!=='undefined'&&L.probes&&L.probes.crews)
  const rows=[];for(const k in P)(P[k]||[]).forEach(p=>{if(p[1]==='wa'||p[1]==='dn')rows.push(row(k+' \u00b7 '+p[0],String(p[2]||'').slice(0,120),p[1]==='dn'?'failing':'watch',p[1]));});
  return rows.join('')||row('No degraded lens','every graded lens on every crew reads ok on '+prbEsc(L.probes.day),'none');}
 function caPulse(){return (typeof L!=='undefined'&&L.heartbeats)?('pulses '+L.heartbeats.total+' \u00b7 missed '+L.heartbeats.missed):'no heartbeat store';}
+/* F3 / Q2 (2026-09-20, CR-044): the parts page prints how many of the registry's parts the health estate MEASURES, as
+   served in L.partCoverage - tested (a test imports it), named (an implementation ref of a capability-matrix row the
+   CAPABILITY checker grades), receipted (a module-keyed receipt on the ledger's newest day) - per crew, with the first
+   unnamed parts by name. An absent record reads null and is printed as not reporting; the page computes no count. */
+function pcRow(){const C=(typeof L!=='undefined')?L.partCoverage:undefined;
+ if(!C)return `<div class="row" tabindex="0"><span class="t"><b>Measurement coverage</b><small>L.partCoverage not emitted this tick \u2014 how many parts the health estate measures is not reported; nothing is counted here</small></span><span class="v wa">not emitted</span></div>`;
+ if(C.total==null)return `<div class="row" tabindex="0"><span class="t"><b>Measurement coverage</b><small>${prbEsc(C.note||'absent')}</small></span><span class="v wa">absent</span></div>`;
+ const n=v=>v==null?'not reporting':String(v);
+ const crews=Object.entries(C.per_crew||{}).map(([k,v])=>`${prbEsc(k)} ${v[2]==null?'?':v[2]}/${v[0]}`).join(' \u00b7 ');
+ return `<div class="row" tabindex="0"><span class="t"><b>Measurement coverage \u2014 ${C.total} parts</b><small>tested ${n(C.tested)} \u00b7 named by a graded capability ${n(C.named)} \u00b7 receipted by module on ${prbEsc(C.day||'\u2014')} ${n(C.receipted)} \u00b7 named by none ${n(C.unnamed)}<br>per crew (named/total): ${crews||'\u2014'}<br>first unnamed: ${(C.unnamed_sample||[]).map(prbEsc).join(', ')||'\u2014'}<br><i style="color:var(--faint)">sources: ${prbEsc((C.src||{}).named||'')} \u00b7 ${prbEsc((C.src||{}).receipted||'')} \u00b7 ${C.matrix_rows==null?'matrix absent':C.matrix_rows+' matrix rows'}</i></small></span><span class="v ${C.named==null?'wa':'up'}">${C.named==null?'not reporting':'measured'}</span></div>`;}
 let crewT=null,CTI={};
 function crewTick(){if(PG!=='crew')return;  const feed=adCrewFeed();  let fi=0;  drawCrewSparks();for(const k2 in CREWD){CTI[k2]=((CTI[k2]||0)+1);   const e=document.getElementById('act-'+k2);if(e)e.textContent=feed[(CTI[k2]+fi++)%feed.length];   const b=document.getElementById('bt-'+k2);if(b)b.innerHTML='<span class="b"></span>'+(L.heartbeats?('pulses '+L.heartbeats.total+' · missed '+L.heartbeats.missed):'no heartbeat store');}}
 /* crewTick rebound 2026-09-16: the feed is adCrewFeed() — today's real checker words and watcher incident; the random 'beat N s' is dead (it measured nothing). */
@@ -4213,7 +4223,7 @@ vParts=function(){const hOrd={'watch':0,'not graded':1,'absent':0,'fine':2};
   <button class="btn t s" style="margin-left:auto;${PSORT==='attention'?'border-color:var(--accent-hi);color:var(--accent-hi)':''}" onclick="psSet(PSORT==='attention'?'crew':'attention')">attention first</button></div>
  <div class="cth"><span>Component — what it does</span><span>Crew</span><span>Health</span></div>
  ${rows.map(x=>`<div class="ctr" tabindex="0" onclick="dossReg(${x.i})"><span class="c1"><b>${x.c[0]}</b> ${lrec('part',x.i)}${lrnFor(x.c[0])?`<span class="lrnd" title="learned recently — ${lrnFor(x.c[0]).what}"></span>`:''}${x.c[4]?'<span class="lgn">LEARNER</span>':''}<small>${x.c[1]}</small></span><span class="c2">${x.c[2]}</span><span class="c3" style="color:${x.c[3]==='fine'?'var(--up)':x.c[3]==='watch'?'var(--watch)':'var(--dn)'}">${x.c[3]}</span></div>`).join('')}
- ${NOTE(rows.length+' of '+REG.length+' shown \u00b7 a filter narrows, it never hides — All restores the full census. A component appears here the day it exists (\u00a75.3); tap any row for its dossier: record, work orders, report card, lab.')}</div>
+ ${NOTE(rows.length+' of '+REG.length+' shown \u00b7 a filter narrows, it never hides — All restores the full census. A component appears here the day it exists (\u00a75.3); tap any row for its dossier: record, work orders, report card, lab.')}${pcRow()}</div>
  ${shelf(lrnTitle('The learners')+' at a glance','\u2713 fine \u00b7 \u26a0 watch \u00b7 \u2717 failing \u00b7 \u2014 unmeasured, from the H32 receipts; a dash is never a pass',lrnBadge(),lrnTone(),
   `<div style="padding:10px 16px 4px;display:grid;grid-template-columns:1fr repeat(5,30px);gap:3px 6px;font-size:11px">
    <span></span>${['imp','dis','ovf','frz','fgt'].map(q=>`<span style="text-align:center;color:var(--faint);font-size:8.5px;font-weight:700;letter-spacing:.4px">${q.toUpperCase()}</span>`).join('')}
