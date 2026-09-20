@@ -534,3 +534,11 @@ first `crew67` are shadowed by later `x=function` redefinitions) — locate the
 live function with `String(fn).includes(...)` in the sweep's environment
 before patching "the page function" (F16). Next: F4 (allocator slot-score
 weights first), F5, F7.
+
+*Dated update, 2026-09-20 (sixth session; OneClick addendum 343):* F4 first
+learner DONE — the allocator's card exists (`health/allocator_learning.py`,
+its own module; disciplined measured, not_frozen gradable only with
+evidence pending, the rest named; MC gate `scripts/mc_allocator_learning.py`,
+vacuous-green plant RED). No page change; sweep 397 stands. Uncovered
+learners now four. Next: edge map regime weights (research first), then
+F5, F7.

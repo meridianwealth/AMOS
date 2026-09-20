@@ -679,3 +679,12 @@ rows are Hussain's: implement the stated default, mark provisional, surface.
 | **F16 NEW** | overridden definitions that render nowhere: `function vParts` (line ~3382) and the first `crew67=function` (~3229) are shadowed by later redefinitions; `adParts()` / `APARTS` are read by nothing since C2 — a deletion with a source check, one small slot |
 | **F17 NEW** | a module ↔ spec-component map (the fifty component receipts cannot count as a coverage ladder until `COMPONENTS` names implementation refs) — the backend track's |
 | F4, F5, F7 | next, in order |
+
+# ADDENDUM 25 — 2026-09-20, sixth session: F4 (allocator slot-score weights) DONE
+
+| Item | Now |
+|---|---|
+| F4 · allocator slot-score weights | **DONE** — `health/allocator_learning.py` reads the scheduler's own records (envelope git versions, `ALLOC-` batch rows, the paper book's matured n); disciplined graded against batch / phase boundaries, not_frozen only with evidence pending, the rest SKIPPED and named until the first batch; a fourth card on `L.learnerCards` (crew PR); MC gate `scripts/mc_allocator_learning.py`; `research/R-F4-allocator-learner.md`. Live: 21 manual receipts, the card folded at seq 7563 |
+| F4 · remaining | four learners uncovered: edge map regime weights (next — `bg_regime_dials.json`, fifteen dials all 0.0, no history), family conventions (no store), owner calibration (no series), goal contract versions (versions, no update rule) — one per session |
+| **F18 NEW** | a structured counterfactual allocation table beside each `ALLOC-` batch (the scheduler records prose) — needed before the allocator's `improving` can be measured; backend track |
+| F5, F7 | next, in order |
