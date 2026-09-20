@@ -37570,3 +37570,6 @@ charter gates running beside it); +9 crew-activity pins and +2 chaos
 parametrisations (the two stores newly declared in SECTION_SOURCES:
 authority_ladder.json, daemon_starts.log); 0 regressions; the metamorphic
 pair passed this run. Charter hash: 55190af.
+
+*Dated note, 2026-09-20 (addendum 340, hashes):* committed — this repo
+464a59c; charter 55190af. Next: addendum 21 from F2 (Q1), research first.
