@@ -92,6 +92,12 @@ SLICE = ("heartbeats", "alive", "checkers", "joints", "harmony", "wip",
          # response -> effect, learned only where the effect is measured
          # (CR-042 proposed).
          "failureLearning",
+         # C10 (2026-09-20, charter build order; B-014's residual): the crew
+         # page's activity from the crews' own ledgers - three figures, the
+         # newest rows, rows per day ending at the store's newest day; the
+         # incident, the drill and the quarantine from the health estate's
+         # own records (CR-043 proposed).
+         "crewActivity",
          # B-036 (2026-09-19, charter build order): the signed plan — a
          # bounded standing authorisation read from the ledger (CR-033).
          "plan",
@@ -347,6 +353,21 @@ SECTION_SOURCES = {
                         "data/forward/lessons.jsonl",
                         "data/health/findings.jsonl",
                         "data/health/work_orders.jsonl"],
+    # C10: the crew page's activity from the crews' own ledgers, the
+    # incident / drill / quarantine from the health estate's own records.
+    "crewActivity": ["data/prospecting/fabric_ledger.jsonl",
+                     "data/prospecting/loop_progress.jsonl",
+                     "data/prospecting/targeting_table.json",
+                     "data/loop_state/bg_failures.jsonl",
+                     "data/loop_state/bg_passes.jsonl",
+                     "data/loop_state/bg_hunt_allocation.jsonl",
+                     "data/tester/loop_progress.jsonl",
+                     "data/tester/t2_status.json",
+                     "data/health/full_assurance_report.json",
+                     "data/health/harness_ledger.jsonl",
+                     "data/health/work_orders.jsonl",
+                     "data/health/authority_ladder.json",
+                     "data/health/daemon_starts.log"],
     # C6: one post per crew from that crew's own ledger, stamp verbatim.
     "posts": ["data/prospecting/fabric_ledger.jsonl",
               "data/loop_state/bg_passes.jsonl",
@@ -2842,6 +2863,11 @@ def build_l(root: str = REPO, now: Optional[float] = None) -> Optional[dict]:
     # `absent`, never drawn.
     from adaptive_apex.reporting import failure_learning as _fl
     obj["failureLearning"] = _fl.project(root)
+    # C10 (CR-043 proposed): the crew page's activity from the crews' own
+    # ledgers; every stamp a row's own, every window ending at the store's
+    # newest day; an absent crew is listed under `absent`, never drawn.
+    from adaptive_apex.reporting import crew_activity as _ca
+    obj["crewActivity"] = _ca.project(root)
     obj["asOf"] = _as_of(root, now)
     obj["tick"] = _tick(now, sum(1 for k, v in obj.items()
                                  if v is not None and k != "meta") + 2)

@@ -37433,3 +37433,140 @@ notes, the CRs and these addenda. They are now one table with class, basis,
 source and default order: charter `research/UI_BUILD_ORDER.md` addendum 21
 (F1–F12). This ledger stays the record of what was built; the charter's
 build order is where the successor picks the next item.
+
+
+## Addendum 340 — CHARTER UI TRACK, SIXTH SESSION: C10 — THE CREW PAGE'S ACTIVITY FROM THE CREWS' OWN LEDGERS; the incident, the drill and the quarantine from the health estate's own records (2026-09-20)
+
+Follows addendum 339 and the 2026-09-20 consolidation note (charter build
+order addendum 21, row F1). This repo: `adaptive_apex/reporting/crew_activity.py`
+(new; `look_parts`, `make_parts`, `prove_parts`, `health_parts`, `activity`,
+`collapse`, `incident`, `drill`, `quarantine`, `boundaries`, `project`),
+`l_emitter.py` (SLICE + SECTION_SOURCES + build_l: `crewActivity`),
+`scripts/mc_crew_activity.py` (MC gate), `tests/test_crew_activity.py` (+9),
+`CLAUDE.md` (one pointer row, appended). Charter: page (`CREWLIVE` deleted;
+`caStats`, `caLog`, `caSparkLabel`, `caBoundaries`, `caIncident`, `caDrill`,
+`caQuarantine`, `caDegraded`, `caPulse`; `drawCrewSparks` and `incidCard`
+rebound; the heartbeat row, the engineer, investor and family lenses read
+emitted keys), sweep +15 (376 → 391), mc_render PR23 + `--plant-crew` and
+seven source-scanned forbidden literals, CR-043 PROPOSED and indexed,
+`research/R-C10-crew-activity.md`, register B-014 FIXED, build order addendum
+22, `verify/research/live_proof_c10.js`.
+
+THE GAP (B-014's residual; the register's own count was stale — measured on
+the live page the owner lens carries 102 controls and 2 toasts, both honest
+"being built"): no projection carried any crew's activity to the crew page,
+so the page drew the same twelve invented figures, twenty-one clock-stamped
+log rows and four random sparklines every day; an incident card described a
+42-minute stop no record holds while six real WATCH alarms sat unshown on the
+harness ledger; "caught in 41 s" had no source (30 drill receipts exist, none
+with a timing); the heartbeat row printed a median the estate does not measure
+beside the one it does (`L.alive`); the family lens asserted *okay* on a day
+`L.status` reads *attention*. What the mechanism does that no check requires:
+a loop that stops shows a log whose newest stamp stops moving and an activity
+bar that falls to zero on its own row; a night the plants are not caught
+reads RED on the crew page the next morning, in the receipt's own words; the
+incident card shows the estate's real alarms and says "none on record" only
+when the ledger says so; every figure names its file.
+
+RULINGS SELF-RESOLVED (a priori, stated in the research note): the activity
+unit is rows per DAY for every crew (only the creation ledger carries an hour;
+alternative 3); the window is eight days ending at the STORE's newest day
+(the funnel's span plus the newest day); six log rows per crew, the ledger's
+consecutive repeats collapsed to one row with a count; "next" is only the two
+RULED, DATED acts derived from store dates (the weekly heavy day —
+`is_weekly_boundary`, Sunday; the phase boundary — `phase_calendar`);
+no grade on a row count. SURFACED (CR-043; build order F13, F14): the home
+page's own "Everything is okay." and "median 6 m 40 s" copy; sub-day stamps
+would need the loops to stamp their rows; the acceptance timing and a SPOF
+register exist in no store; the SHADOW page's literals are under D-1.
+
+STORES SAMPLED (first contact, per the addendum-339 trap): the fabric ledger
+(31,184 rows; `recorded_on` a day; 1,008–3,070 rows/day), judged cells
+(`run_on` with an hour), the tester's progress (`cycle_on` a day; 18 identical
+rows on 2026-09-20 — hence the collapse), the harness ledger (8,076; 683 on
+2026-09-20), `authority_ladder.json` (4 suites — the research note first said
+8 from the checker count and was corrected in the same act, R1),
+`daemon_starts.log` (newest STARTED 2026-09-16). `project()` folds all of it
+in 0.24 s on the live root.
+
+MC: scripts/mc_crew_activity.py — 300 worlds GREEN (I1 no clock, I2 counts
+and window, I3 absent never drawn, I4 incident newest, I5 drill newest);
+`--plant-clock-day` RED in 300 of 300.
+
+LIVE (the elevated ensure restarted the emitter onto this code unasked, as
+addendum 338 recorded it does): emit seq 7264 at 17:50:53 carried
+`crewActivity` (71 keys); the fold on the real stores: LO 1,124 looks
+recorded 2026-09-20 · 64 targeting rows · 4,778 presence records; MA 10 cells
+judged · 0 final passes · sample_sufficiency failed most; PR 18 cycles · 0
+admitted · REFUSED 7 · HOLDING_AT_T1 5; HE 683 receipts graded · 2 fine · 4
+watch · 2 failing · 440 orders OPEN; incident 2026-09-18 AMBER
+WATCH.funnel_creation (6 alarms); drill GREEN 2026-09-20 (30 receipts);
+nothing quarantined; boundaries 2026-09-27 (HE), 2026-10-01 (MA). The live
+proof on the real page: dated note below.
+
+SUITE / GATES: baseline re-verified before any edit — sweep 376/0, audit
+GREEN, mc_adapter GREEN (13 keys), check_contract GREEN (62 required; 69
+live), mc_render GREEN PR1–PR22 alone, the six plants RED one at a time
+(probes, posts, check, inbox, learners, fl), suite 4,747 / 7 / 0 on 4,754
+(11:41). After the build: sweep 391/0, audit GREEN (after CR-043 was
+indexed — the audit caught the missing index line first), mc_adapter GREEN,
+check_contract GREEN (62 required; 71 live), CLAUDE.md test alone 26 passed,
+pins 9/9, emitter chaos + ui-keys + crew-projection tests 62 passed with the
+key's 13 stores declared. mc_render PR1–PR23, the crew plant, the full suite
+and the live proof: dated notes below.
+
+DEFECTS FOUND, KEPT AS DATED NOTES
+  1 the page patch's own final assert named the deleted engine in a comment
+    and failed on itself; and "Everything is okay" / "6 m 40 s" also live on
+    the HOME page and in the in-page fixture — the assert was scoped to the
+    crew page's own count and the home-page copy filed as F13.
+  2 one sweep check aimed at "all live", a phrase another page renders —
+    re-aimed at the row's own text (the addendum-338 class: aim at the site
+    that renders).
+  3 a line-numbered patch on the new module dropped an early return's
+    indentation (one crew read absent) — caught by the first pin run, not by
+    the projection on the live root, which had every store present.
+
+TWO LISTENERS ON 8787 (pids 11260, 13204) counted before any live read; the
+proof posts nothing (B-076 unchanged, Hussain's).
+
+STATUS: C10 DONE. Tier C is closed. Next in addendum 21's default order:
+F2 (Q1 — note `L.tasks` was NOT empty on 2026-09-20: one task, the twelve
+draft CRs), F3 (Q2), F4 (allocator slot-score weights first), F5, F7.
+
+*Dated note, 2026-09-20 (addendum 340, the live proof):* two listeners on
+8787 counted first (B-076 unchanged; nothing posted). `verify/research/
+live_proof_c10.js` on the real page (emit seq 7264): every served figure
+rendered with its label (LO 1,124 looks · 64 rows · 4,778 presence; MA 10
+judged · 0 passes · sample_sufficiency ×10; PR 20 cycles · 0 admitted ·
+REFUSED 7 · HOLDING_AT_T1 5; HE 683 graded · 2 · 4 · 2 · 440 OPEN), every
+newest log stamp rendered verbatim (LO's 2026-09-18 row ×6, PR's cycle row
+×6 — the ledgers' own repetition, counted), every activity label carried the
+served window and newest count, the incident card printed the ledger's
+2026-09-18 AMBER funnel alarm and "6 alarm(s)", the drill line the GREEN
+2026-09-20 receipt and "30 drill receipt(s)" with no timing, the quarantine
+line "4 suite(s)", both boundaries with their dates; the heartbeat row
+carried L.alive's median; the family lens printed the served word
+**attention**; zero hits for "beat 8 s", "demo cadence", "14:10, RESOLVED",
+"Everything is okay", "6 m 40 s" on the crew page. served == rendered on
+every check. The PR cycle count had moved 18 → 20 between the hand fold and
+the emit: the loop ticked — the surface reads the store, not a memory.
+
+*Dated note, 2026-09-20 (addendum 340, the charter verdicts):* mc_render
+**GREEN PR1–PR23** (run alone; PR2 now over 70 keys), `--plant-crew` RED
+(PR23: "the drill line is not the receipt's own words without a timing" —
+the B-037 class replanted, caught). One harness defect found and corrected
+in the same act: the first C10 run listed "Everything is okay." and "one
+twitchy test quarantined" as forbidden SOURCE patterns and went RED on the
+HOME page's own copies of both — literals C10 never removed because they are
+not on the crew page. Both were measured present there and un-listed (A13:
+a forbidden string is listed only where it was measured gone); the home-page
+copy is build order F13, three literals named. Sweep 391/0 · audit GREEN ·
+mc_adapter GREEN · check_contract GREEN (62 required; 71 live) stand.
+
+*Dated note, 2026-09-20 (addendum 340, the verdicts):* full suite after C10 —
+**4,758 passed / 7 skipped / 0 failed** on 4,765 collected (14:15 wall, the
+charter gates running beside it); +9 crew-activity pins and +2 chaos
+parametrisations (the two stores newly declared in SECTION_SOURCES:
+authority_ladder.json, daemon_starts.log); 0 regressions; the metamorphic
+pair passed this run. Charter hash: 55190af.
