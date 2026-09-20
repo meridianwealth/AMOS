@@ -430,3 +430,68 @@ mechanism; the H33 root ↔ gap-class ruling; CMD-009; retiring the curated
 `remedy`/`effects`; B-016; B-076; the CR signatures; the emitter's paused
 writer. Read that table before choosing the next build; do not reconstruct
 the list from the research notes.
+
+
+---
+
+# SUCCESSOR INSTRUCTION BLOCK — written 2026-09-20 at the close of the fifth session (C3 + C9)
+
+You are resuming the **charter UI track** across two repos:
+- OneClick: `C:\dev\AdaptiveApex\Adaptive_Apex_OneClick_Prod` (branch `m14/kc4-spa-and-library-backtesting`; last commit b8f0385)
+- charter: `C:\dev\AdaptiveApex\apex_wiring_charter_v41\charter` (last commit ba03273, plus the commit that carries this block)
+
+Interpreter: `C:\Users\info\AppData\Local\Python\pythoncore-3.14-64\python.exe` (the .venv is dead). Bash is Git Bash: forward slashes.
+
+## 1. Read, in this order, before any edit
+1. OneClick `MILESTONE_LEDGER.md` **addenda 338–339 and every dated note under them** (bottom-up).
+2. Charter `research/UI_BUILD_ORDER.md` **addendum 21** — the ONE table of open work (F1–F12: class, what exists, source, default order). Do not reconstruct the open list from anywhere else.
+3. Charter `research/UI_BROKEN_LIST.md` from the heading *"DISPOSITIONS — 2026-09-19, fifth session: C3"* to the end (B-053, B-060 (2)).
+4. Charter `research/R-C3-learner-cards.md` and `research/R-C9-failure-learning.md` — the shape of a build on this track, and the first-contact and anchor traps each one hit.
+5. The dated close notes at the end of this file (2026-09-19 fifth session, 2026-09-20 follow-ups).
+
+## 2. Baseline — verify before you touch anything; if any gate differs, stop and record why
+Run these sequentially, never overlapping:
+- `node scripts/sweep.js` → **SWEEP GREEN, 376 PASS**
+- `node scripts/charter_audit.js` → **AUDIT GREEN**
+- `node verify/research/mc_adapter.js` → **MC GREEN** (P2 over 13 keys)
+- `python scripts/check_contract.py` → **CHECK GREEN** (62 required keys; contract 1.11.0; the live emit carries 69 keys — additive keys are expected)
+- `node verify/research/mc_render.js` → **MC-RENDER GREEN PR1–PR22** (~5 min, alone). Plants that must go RED, one at a time: `--plant-probes`, `--plant-posts`, `--plant-check`, `--plant-inbox`, `--plant-learners`, `--plant-fl`.
+- OneClick `python -m pytest tests/ -q -p no:cacheprovider` → **4,747 passed / 7 skipped / 0 failed on 4,754 collected** (~11 min; background). `tests/test_l_metamorphic.py` flakes when `bg_failures.jsonl` or the hunt plans grow between its two builds (addendum 312 class; twice on 2026-09-19): rerun it alone before calling it a regression, and never run the manual learner measurement while the suite runs.
+
+## 3. DONE — never rebuild (run `tools/capability_inventory.py --check <term>` first, every time)
+C1, C2, C3, C4, C5, C6, C8b, C9, C11, B-036, A3b, D1, D2, B-078, B-031, B-080, B-079. Read-side modules: `adaptive_apex/reporting/{runs,plan,crew,inbox,learner}_projection.py` and `reporting/failure_learning.py`; the emitter never imports the executor (pinned by AST). Every emitted key states its absence; none is omitted. `learners` (CR-015) is DERIVED from `learnerCards` — never rebuild a live analyzer call into the emit path.
+
+## 4. OPEN — the order is addendum 21's default order; Hussain may reorder
+1. **F1 · C10 crew shadow surfaces** (B-014) — research first: of the 26 crew-page controls that are `moment()` toasts and the `CREWLIVE` literal pulse engine, which inspectors have a store to READ (read-only surfaces of stores that exist), which are honestly "not wired". Nothing on the crew page may claim a check ran or a value changed unless a store says so. Do not start it with less than a fresh context.
+2. **F2 · Q1** (why `L.tasks` is always empty — a diagnosis) and **F3 · Q2** (how many registry parts are measured — a measurement).
+3. **F4 · the five learners with no analyzer** — one per session; allocator slot-score weights first (its scheduler exists). Each is a measurement build: research the store, name the unmeasured, emit only what a store measures (the C3 shape). `L.learnerCards.unmeasured_learners` names them live.
+4. **F5 · a lessons-resolution mechanism** — 949 lessons filed, 0 resolved; research what "resolved" means per cause (intake_mismatch, data_revision) before any build.
+5. **F7 · CMD-009** (the learner measurement from the run room) — small; the runner exists (`scripts/run_learner_measurement.py`); add the executor map entry with its `arg_rules` (the C2 shape), a PR and a plant.
+6. Hussain's, not yours: **F6** (H33 process roots ↔ findings gap classes — a ruling), **F8** (retire the curated `remedy`/`effects` — a CR after CR-042 is signed), **F9** (B-016), **F10** (B-076: stop pid 11260; two listeners on 8787 — count them before any live POST proof), **F11** (CR-031 … CR-042 signatures). Implement the stated default, mark provisional, surface; never resolve.
+7. **F12** the emitter's paused writer (2026-09-19 19:36–19:56, seq minted once with no L.json write) — observed, not diagnosed; only if it recurs.
+
+## 5. Standing rules that bind every edit (carried verbatim, as ruled)
+- **R1 — PROVENANCE AT THE MOMENT OF PROPOSING.** State the basis for any field, parameter, threshold or figure in the same breath as the figure itself: **primary source cited**, OR **"derived from data"** with the data named, OR **"chosen a priori"** with the reasoning. **Never blank.** *(Ruled by Hussain, 2026-08-05.)*
+- **R2 — CLOSE WHEN THE EVIDENCE IS COMPLETE.** Propose the close in the same response the evidence completes — not in a later summary. Every closed item carries a **dated disposition**. **Check the record for an existing disposition before raising a ruling; if one exists, do not re-ask.** *(Ruled by Hussain, 2026-08-05.)*
+- **R3 — BUILD THE GAP, NOT THE CHECK.** Name the gap before starting; build what the gap needs, not the narrowest thing that turns a check green; state what the mechanism does that the check does not require; re-scoring gates the stage, not the build; **nothing about the check may be changed to accommodate the build** — a wrong check is §46.3's or §51's route, never taken in the same act as a build. *(Ruled by Hussain, 2026-08-11.)*
+- Charter laws: the UI never computes truth (facts flow through `state/L.json`; the page assigns no status and grades nothing); `contract/` is read-only — propose `contract/changes/CR-NNN.md` and stop; a FIXTURE key is a contract key; every unwitnessed value carries [SIM]; VERIFIED only from the venue; the inputs ledger is append-only; local-only bridge; standing authority bounded or refused.
+- OneClick: never regress a passing test; report collected alongside passed; edit test files by function identity only (append new functions; never span-replace); full suite after each build; `MILESTONE_LEDGER.md`, `CLAUDE.md`, artifacts are append-only (strike with a dated note); no clock in a decision path; never log credentials; governance decisions are Hussain's.
+- Method as ruled 2026-09-18/19: graded research → break-test the research → MC where a distribution exists → implement modular, step by step; self-resolve rulings with research and mark them; a planted sample pass proves a wire; never block a build on evidence, only on a ruling; check the context before every build and report when it is full.
+
+## 6. Traps that cost this session gate reruns — avoid each on sight
+- **First contact with a live store.** `bg_data_gate.json` carries `untestable_cells` as a LIST; one `int()` crashed every emit in a targeted run (51 failures, one cause). Sample the real row before typing a field; accept the shape you sampled. This is the estate's own H33 class (schema assumed, not sampled) — it recurs.
+- **The page is CRLF/LF mixed and carries real characters where you expect escapes.** Anchor on ONE line; where the page has "—" use the character, where it has `\u00b7` use the escape. A multi-line anchor failed once more this session; an escaped dash failed once. An assert before the write is what kept both harmless.
+- **The sweep evals its checks from a template that strips a backslash before a slash.** No `<\/span>` regex inside a sweep check; count with `split()`. (mc_render checks are plain JS and may use regexes.)
+- **The parts page draws the learners as a glance GRID** (one glyph span per answer, question and state in the span's `title`); the row list is crew67's shelf. Aim a check at the site the page actually renders; when in doubt call the renderer directly (`lrnRows()`).
+- **Heredocs and inline `python -c` mangle backslashes and swallow backticks.** Write every patch as a file and run it by path. Count the outcome with Python, not a shell grep, when the token contains a backslash.
+- **Bare-count checks** (`charter_audit.js`, `tests/test_claude_md_makes_no_stale_claims.py`) fire when a number abuts a counted noun. Run the CLAUDE.md test alone after any CLAUDE.md append.
+- **Never run mc_render while the suite or a plant runs; never edit the page while mc_render runs; a plant edits the live page file until it restores it** — run the live proof only after the plant has exited and the token is back (count it).
+- **A quoted forbidden literal IS the literal** (source scan and the inbox emit renders CR text). "nine report cards" is on the FORBIDDEN list; paraphrase.
+- **Elevated processes:** the scheduled ensure restarts any daemon whose closure you edit (the emitter picked up both new keys within minutes, unasked); a ghost is cleared only if its script is in `daemon_manager._unmanaged()`'s pattern; never emit a heartbeat's stamp or pid.
+- **Absence claims** need inventory + glob + newest-mtime on record before they are said; the writer pause above was recorded as OBSERVED for exactly that reason.
+
+## 7. Per-build routine (what C3 and C9 followed)
+research note `research/R-<item>.md` (what exists, measured; the gap named; alternatives break-tested; what the mechanism does that no check requires; recorded-not-built) → `capability_inventory --check` → OneClick module + pins (+ an MC gate with a plant that goes RED) → emitter key in `SLICE` + `SECTION_SOURCES` + `build_l`, a STATED absence never an omitted key → page reads the key, states absence, computes nothing → sweep checks → mc_render PR + plant → `CR-NNN.md` PROPOSED + CHARTER.md index line → live proof on the real page (`verify/research/live_proof_c3.js`, `live_proof_c9.js` are the templates; a manual measurement that lands and moves the page is the strongest proof) → register disposition, build-order addendum, ledger addendum with dated verdict notes and hashes, a CLAUDE.md pointer row → commit each repo by explicit path list (never the loops' `data/` or `state/`, never another session's files) → hashes note, committed.
+
+## 8. When your context is full
+Stop at a commit boundary. Append the suite line, the gate verdicts and both hashes as dated notes under the current addendum; add a row to addendum 21 for anything you surfaced; append a dated line here; report. Nothing half-built.
