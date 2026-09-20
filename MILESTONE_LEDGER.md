@@ -37573,3 +37573,58 @@ pair passed this run. Charter hash: 55190af.
 
 *Dated note, 2026-09-20 (addendum 340, hashes):* committed — this repo
 464a59c; charter 55190af. Next: addendum 21 from F2 (Q1), research first.
+
+## Addendum 341 — CHARTER UI TRACK, SIXTH SESSION: F2 / Q1 — WHY THE TASK LIST READ EMPTY, and the class-I work order it could not name (2026-09-20)
+
+Follows addendum 340. This repo: `adaptive_apex/reporting/owner_tasks.py`
+(new; `newest_by_order`, `input_tasks`, `project`), `l_emitter.py`
+(`_tasks(root)` composes the class-I tasks beside the CR tasks;
+`SECTION_SOURCES["tasks"]` names the closure chain and the work orders),
+`scripts/mc_owner_tasks.py` (MC gate), `tests/test_owner_tasks.py` (+4),
+`CLAUDE.md` (one pointer row). Charter: `research/R-Q1-tasks.md`, sweep +2
+(391 → 393), register B-026 answered, build order addendum 23 (F15 new; F13
+gains a fourth literal).
+
+THE ANSWER (Q1): `L.tasks` was never "always empty". Its one source was
+`_cr_counts()` — the charter's PROPOSED CRs and SPEC SILENT questions — so
+it was empty exactly when change control had nothing unsigned, which was
+the case on 2026-09-18 (CR-001…030 signed 2026-09-16; CR-031 proposed
+2026-09-19). The page's decision queue never read the triple (no diff);
+the per-CR items arrive via `L.inbox`. THE GAP: the closure chain carries
+each order's runbook fix class (v10 master: I input from Hussain · D data ·
+R re-run · C code · G new ruling; measured R 229 · G 144 · D 12 · C 8 · I 1)
+and the one class-I order — WO-2026-09-09-0003, REVIEW DEBT: 358 instruments
+admitted pending review, severity 5.0 — had been OPEN eleven days while the
+home guide card read "All done. Nothing needs you." What the mechanism does
+that no check requires: an order the checker escalates to class I reaches
+the guide card at the next emit with the finding's own words and its source,
+and leaves when the order closes or the chain reclassifies.
+
+RULINGS SELF-RESOLVED (a priori, stated): class I only (D/R are the
+operator's page acts, C/G Claude Code's — the MC plant is the alternative);
+the NEWEST chain row per order decides (the chain reclassifies: the live
+row's own history reads "RECLASSIFIED R → I"); OPEN orders only; `t` reads
+"a ruling". SURFACED: a richer task shape is a CR (F15).
+
+MC: scripts/mc_owner_tasks.py — 300 worlds GREEN (I1 class-I-and-open
+only, I2 the triple, I3 absent); `--plant-any-class` RED in 203 of 300.
+
+GATES: pins 18 passed (4 new + the emitter's task pin file), sweep 393/0,
+audit GREEN, mc_adapter GREEN, check_contract GREEN, CLAUDE.md test alone
+26 passed. No page change: mc_render PR1–PR23 GREEN stands from addendum
+340. Suite and the live emit: dated notes below.
+
+STATUS: F2 DONE. Next: F3 (Q2), F4, F5, F7.
+
+*Dated note, 2026-09-20 (addendum 341, the verdicts and the live emit):* full
+suite after F2 — **4,762 passed / 7 skipped / 1 failed** on 4,770 collected
+(14:12 wall); the one failure was `test_l_metamorphic.py::test_one_extra_fill_
+moves_exactly_fills_and_recon` reporting `failureLearning` moved between its
+two builds — the addendum-312 class (the loops' stores grew during the run);
+rerun ALONE: 2 passed. Counted as the flake it is, per the successor rule; 0
+regressions; +4 owner-task pins and +1 chaos parametrisation (closure_chain.
+jsonl newly declared under `tasks`). LIVE: the emitter's own next cycle (seq
+7361, 18:45:55) carried TWO tasks — "Give your input on WO-2026-09-09-0003 —
+F-MECH-CORRECT-Q2.C1: REVIEW DEBT …" beside the thirteen draft CRs — with no
+hand emit: the class-I order reached the guide card by the daemon's own
+cadence, which is the proof this build asked for.

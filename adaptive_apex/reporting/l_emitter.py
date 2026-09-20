@@ -242,7 +242,10 @@ SECTION_SOURCES = {
                "data/health/work_orders.jsonl"],
     "harmony": ["data/health/full_assurance_report.json"],
     "wip": ["data/health/work_orders.jsonl"],
-    "tasks": ["<charter>/contract/changes"],
+    "tasks": ["<charter>/contract/changes",
+              # F2 / Q1 (2026-09-20): class-I work orders via the closure chain
+              "data/health/closure_chain.jsonl",
+              "data/health/work_orders.jsonl"],
     "learned": ["data/receipts/chain.jsonl"],   # via the gate (CR-007)
     "components": [],   # code-derived: scans the adaptive_apex tree +
                         # test-import index, not a killable data store
@@ -677,13 +680,21 @@ def _cr_counts() -> tuple:
     return proposed, questions
 
 
-def _tasks() -> list:
-    """What waits on Hussain's SIGNATURE — not everything open. Today that
-    is the charter's own unsigned CR drafts, read from the charter repo."""
+def _tasks(root: Optional[str] = None) -> list:
+    """What waits on Hussain's SIGNATURE or INPUT — not everything open.
+    The charter's own unsigned CR drafts and SPEC SILENT questions, read
+    from the charter repo, PLUS (F2 / Q1, 2026-09-20) the OPEN work orders
+    whose newest closure-chain row carries runbook fix class I — input from
+    Hussain — read from the health estate's own records
+    (reporting/owner_tasks). Before F2 the key was empty exactly when no CR
+    was unsigned, which is why B-026 read it as "always empty"."""
     proposed, questions = _cr_counts()
-    if not proposed and not questions:
-        return []
     out = []
+    if root is not None:
+        from adaptive_apex.reporting import owner_tasks as _ot
+        out.extend(_ot.project(root))
+    if not proposed and not questions:
+        return out
     if proposed:
         out.append({
             "do": f"Sign or amend {len(proposed)} draft CR(s): "
@@ -2776,7 +2787,7 @@ def build_l(root: str = REPO, now: Optional[float] = None) -> Optional[dict]:
         "joints": _joints(root),
         "harmony": _harmony(root),
         "wip": _wip(root),
-        "tasks": _tasks(),
+        "tasks": _tasks(root),
         "learned": _learned(root),
         "components": _components(root),
         "drift": _drift(root),

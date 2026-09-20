@@ -499,3 +499,10 @@ C10 / addendum 21 row F1, ledger addendum 340):* one pointer, per this file's ru
 | Question | Where the answer lives |
 |---|---|
 | **What did each crew actually DO, from its own ledger, and what does the crew page draw?** | `adaptive_apex/reporting/crew_activity.py` — per crew three figures, the newest rows of its own ledger (stamp verbatim, the ledger's repeat count) and rows per day over the eight days ending at that STORE's newest day, each with its source file; the incident is the harness ledger's newest AMBER/RED WATCH receipt, the drill its newest drill receipt (no store records a timing, so none is printed), the quarantine the authority ladder's own rungs; emitted as the `crewActivity` key (CR-043 proposed) with a stated absence; the page draws it and assigns nothing. The MC gate is `scripts/mc_crew_activity.py` (a window that ends at the machine's today goes RED) |
+
+*Dated addition, 2026-09-20 (append, not a table edit; charter build order
+addendum 21 row F2 / Q1, ledger addendum 341):* one pointer, per this file's rules.
+
+| Question | Where the answer lives |
+|---|---|
+| **What waits on HUSSAIN right now, and why was the task list ever empty?** | the `tasks` key is composed by `adaptive_apex/reporting/l_emitter.py` from two records only: the charter's unsigned CR drafts and SPEC SILENT questions, and — since 2026-09-20 — the OPEN work orders whose newest closure-chain row carries runbook fix class I (input from Hussain), read by `adaptive_apex/reporting/owner_tasks.py`. It is empty exactly when both records are empty, which is what B-026 measured on 2026-09-18 (every CR signed two days earlier). D / R classes are the operator's page acts, C / G are Claude Code's — none is his input. The MC gate is `scripts/mc_owner_tasks.py` |
