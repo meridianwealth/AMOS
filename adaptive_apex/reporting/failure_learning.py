@@ -219,22 +219,35 @@ def data_gate_line(gate) -> Optional[dict]:
                  "data/loop_state/bg_data_gate.json", gate.get("run_on"))
 
 
-def lessons_line(rows: Optional[List[dict]]) -> Optional[dict]:
+def lessons_line(rows: Optional[List[dict]],
+                 resolved_ids: Optional[set] = None) -> Optional[dict]:
+    """F5 (2026-09-20): `resolved` is the count of REAL lessons with a row on
+    the resolution store (testing/lesson_resolution - the tester loop
+    appends one per lesson whose cause's rule holds on a later record).
+    Before F5 this read `r.get("resolved")` on the lesson rows - a field the
+    ledger never carried (the addendum-339 H33 class: schema assumed, not
+    sampled) - so it could only ever read 0. A row's own `resolved` flag is
+    still honoured if a writer ever sets one."""
     if rows is None:
         return None
     real = [r for r in rows if r.get("kind") == "REAL"]
     causes = Counter(str(r.get("cause")) for r in real)
     routed = sum(1 for r in real if r.get("response_route"))
-    resolved = sum(1 for r in real if r.get("resolved"))
+    ids = resolved_ids or set()
+    resolved = sum(1 for r in real if r.get("resolved") or str(r.get("lesson_id")) in ids)
     failed = (f"{len(real):,} lessons filed ("
               + ", ".join(f"{c} {n}" for c, n in causes.most_common(3)) + ")")
-    response = (f"the router named a response route on {routed}; `resolved` set on "
-                f"{resolved}")
+    response = (f"the router named a response route on {routed}; resolutions on record "
+                f"for {resolved}"
+                + ("" if resolved_ids is not None else
+                   " (no resolution store yet - the tester loop writes it at its next cycle)"))
     if resolved:
-        status, effect = "learned", f"{resolved} lesson(s) closed with a resolution on record"
+        status = "learned"
+        effect = (f"{resolved} lesson(s) closed with a resolution on record "
+                  f"(data/forward/lesson_resolutions.jsonl); {len(real) - resolved} open")
     else:
-        status, effect = "recorded_only", ("nothing closes: the ledger files lessons and "
-                                           "no mechanism resolves one")
+        status, effect = "recorded_only", ("nothing closes: no lesson's cause rule holds on a "
+                                           "later record yet (testing/lesson_resolution)")
     return _line("testing", "PR", "lessons", failed, response, effect, status,
                  "data/forward/lessons.jsonl",
                  max((str(r.get("date")) for r in real), default=None))
@@ -298,6 +311,9 @@ def lines(root: str = ".") -> dict:
     fails = _jsonl(os.path.join(root, "data/loop_state/bg_failures.jsonl"))
     gate = _json(os.path.join(root, "data/loop_state/bg_data_gate.json"))
     lessons = _jsonl(os.path.join(root, "data/forward/lessons.jsonl"))
+    # F5: the resolution store (None when absent - stated, never 'none resolved')
+    from adaptive_apex.testing.lesson_resolution import resolved_ids as _rids
+    resolutions = _rids(root)
     findings = _jsonl(os.path.join(root, "data/health/findings.jsonl"))
     orders = _jsonl(os.path.join(root, "data/health/work_orders.jsonl"))
     built = [("allocator", allocator_line(plans)),
@@ -306,7 +322,7 @@ def lines(root: str = ".") -> dict:
              ("data_gate", data_gate_line(gate)),
              ("shadow", shadow_line(fabric)),
              ("frontier", frontier_line(frontier)),
-             ("lessons", lessons_line(lessons)),
+             ("lessons", lessons_line(lessons, resolutions)),
              ("findings", health_line(findings, orders))]
     out = [ln for _, ln in built if ln]
     absent = [k for k, ln in built if not ln]

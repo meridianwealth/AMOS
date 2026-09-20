@@ -359,6 +359,7 @@ SECTION_SOURCES = {
                         "data/prospecting/fabric_ledger.jsonl",
                         "data/prospecting/frontier.json",
                         "data/forward/lessons.jsonl",
+                        "data/forward/lesson_resolutions.jsonl",   # F5
                         "data/health/findings.jsonl",
                         "data/health/work_orders.jsonl"],
     # C10: the crew page's activity from the crews' own ledgers, the

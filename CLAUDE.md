@@ -527,3 +527,10 @@ addendum 21 row F7, ledger addendum 344):* one pointer, per this file's rules.
 | Question | Where the answer lives |
 |---|---|
 | **How is a same-day learner measurement asked for from the run room?** | CMD-009 `run.learners` in `adaptive_apex/runtime/command_executor.py` (arg-less; runs `scripts/run_learner_measurement.py` for the executor's own today; witness: the summary file under `data/health/learner_measurements/`); the parts page's learners shelf STAGES it and the signature is the act; receipts land marked manual and the cards fold them at the next emit by ledger order. The projected `runs.map` refreshes when the executor daemon restarts (the scheduled ensure) — a map without the row means the daemon has not restarted onto the code yet, never that the command is absent |
+
+*Dated addition, 2026-09-20 (append, not a table edit; charter build order
+addendum 21 row F5, ledger addendum 345):* one pointer, per this file's rules.
+
+| Question | Where the answer lives |
+|---|---|
+| **Which filed lessons are CLOSED, and by what evidence?** | `data/forward/lesson_resolutions.jsonl` — append-only, one row per resolved lesson, written by the tester loop at the end of each cycle from `adaptive_apex/testing/lesson_resolution.py`: a lesson closes only by its cause's own rule on a later record (an intake halt: the scorecard row it said was missing now exists, dated on/after the halt; a data revision: a later parity day reads OK), dated by the evidence, never by a clock; the lessons ledger itself carries no resolution field and is never written. Causes with no rule are listed as unruled, never silently open. The MC gate is `scripts/mc_lesson_resolution.py` (the any-date plant goes RED) |

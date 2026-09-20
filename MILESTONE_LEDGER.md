@@ -37832,3 +37832,81 @@ runner and "last run none on record", its handler staging, not toasting.
 five pins, written to disk before the run, collected with it and passing
 on the module alone); 0 regressions; the metamorphic pair passed. Charter
 hash for F7: b404410.
+
+## Addendum 345 — CHARTER UI TRACK, SIXTH SESSION: F5 — LESSON RESOLUTION, by the lesson's own cause from the records that show it closed (2026-09-20)
+
+Follows addendum 344. This repo: `adaptive_apex/testing/lesson_resolution.py`
+(new; `admissions`, `parity_ok_days`, `registry_days`, `resolve`,
+`append_resolutions`, `resolved_ids`), `scripts/loop_tester.py`
+(`one_cycle`: the resolution pass before the progress row, guarded, its
+result on the row), `adaptive_apex/reporting/failure_learning.py`
+(`lessons_line(rows, resolved_ids)` — resolutions from the store; `lines()`
+reads it), `l_emitter.py` (`failureLearning` sources +
+`data/forward/lesson_resolutions.jsonl`), `scripts/mc_lesson_resolution.py`
+(MC gate), `tests/test_lesson_resolution.py` (+5), `CLAUDE.md` (one pointer
+row). Charter: `research/R-F5-lesson-resolution.md`, build order addendum
+27; no page change (the fl shelf prints the served words).
+
+THE GAP (addendum 21 F5, "949 filed, 0 resolved"): the lessons ledger
+carries NO resolution field and never did — C9's line read `r.get(
+"resolved")` on every row (the addendum-339 H33 class: schema assumed, not
+sampled), so "0 resolved" was the count of a field that did not exist;
+and no mechanism said which lessons the estate's own later records show
+closed. Measured: 976 REAL lessons — intake_mismatch 746 (ten strategies;
+five later got the scorecard row the halt said was missing, dated
+2026-09-11; five never did), data_revision 230 (one strategy, S-BG-7685,
+still flipping on every later day). What the mechanism does that no check
+requires: the day a scorecard is regenerated for a halted strategy every
+halt lesson it filed closes at the next cycle with the row as evidence;
+the day S-BG-7685's parity reads OK its 230 close with that day; the
+strategies page can now say which backlog is real — 767 lessons for six
+strategies today — instead of a count of a field that never was.
+
+RULINGS SELF-RESOLVED (a priori, stated): resolution is its OWN
+append-only store, never a write to the lessons ledger; one row per lesson
+id, idempotent; `resolved_on` is the evidence record's own date, `recorded_
+on` the cycle day threaded in (no clock); an intake halt closes on a
+registry row dated ON OR AFTER the lesson (the halt and the regeneration
+share a day — measured) or a later admission, a parity flip on a later
+PARITY_OK day; a cause with no rule is listed as unruled, never silently
+open; the loop reads the progress LEDGER, so a cycle's own admissions count
+the next cycle. SURFACED: the decay lesson's route needs the retirement
+record; per-item resolution on `L.lessons` (D2) is a later bind; the two
+writers file one lesson per cycle while a defect persists (108 rows for one
+halt) — a de-duplicating lesson id is a writer change (backend track).
+
+DEFECT IN THE C9 LINE, corrected in the same act: `lessons_line` read a
+non-existent field; it now takes the resolution ids, honours a row's own
+flag if a writer ever sets one, and says "no resolution store yet" when the
+store is absent — never "none resolved". The C9 pins and gate hold (300
+GREEN, plant RED 293).
+
+MC: scripts/mc_lesson_resolution.py — 300 worlds GREEN (I1 rule-and-date,
+I2 evidence-dated, I3 idempotent and the ledger untouched, I4 unruled
+listed); `--plant-any-date` RED in 158 of 300.
+
+LIVE (the sample pass, a hand act recorded as one): `append_resolutions(".",
+"2026-09-20")` appended **209** rows (five strategies, evidence the registry
+row of 2026-09-11), a second pass appended 0; 767 open, 0 unruled; a hand
+emit (seq 7765) served the lessons line as *learned* — "209 lesson(s)
+closed with a resolution on record; 767 open" — and `verify/research/
+live_proof_c9.js` read served == rendered (learned 3 · recorded only 3 ·
+waiting 2; the lessons line moved from recorded-only to learned). From here
+the tester loop appends at each cycle (the ensure restarts it onto the
+code).
+
+GATES: pins 25 passed (5 new, the C9 file, the emitter's own), C9 gate
+GREEN / plant RED, CLAUDE.md test alone 26 passed; no page change, so the
+sweep (402) and mc_render (PR1–PR25) stand from F7. Suite and hashes: dated
+notes below.
+
+STATUS: F5 DONE. This session's BUILD rows from addendum 21: F1 (C10), F2,
+F3, F4 (allocator), F5, F7 — all done. Open: F4's four remaining learners
+(one per session), Hussain's F6, F8, F9, F10, F11; conditional F12; the new
+F13–F19.
+
+*Dated note, 2026-09-20 (addendum 345, the verdicts):* full suite after F5 —
+**4,783 passed / 7 skipped / 0 failed** on 4,790 collected (14:14 wall); +1
+chaos parametrisation (the resolution store newly declared under
+`failureLearning`); 0 regressions; the metamorphic pair passed. Charter
+hash for F5: 70031e7.

@@ -237,6 +237,18 @@ def one_cycle(on: str) -> dict:
            "t2_rc": stations["t2_live_run.py"]["rc"],
            "station_tails": stations,
            "forward_learning": learning}
+    # F5 (2026-09-20, charter build order addendum 21): lesson resolution -
+    # the lessons whose cause's rule now holds on a later record (a
+    # scorecard row regenerated, a later parity day OK) get one row each on
+    # the append-only resolution store, dated by the evidence, recorded on
+    # this cycle day; the result rides on this cycle's progress row. Reads
+    # the progress LEDGER, so this cycle's own admissions count next cycle.
+    # Guarded: resolution never breaks the cycle.
+    try:
+        from adaptive_apex.testing.lesson_resolution import append_resolutions
+        row["lesson_resolution"] = append_resolutions(str(REPO), on)
+    except Exception as exc:                                   # noqa: BLE001
+        row["lesson_resolution"] = {"error": str(exc)[:200]}
     _progress(row)
     # The L emitter (charter D2/D3, ledger addendum 269): one emit per loop
     # pass at the collection point. Guarded — reporting never breaks the
