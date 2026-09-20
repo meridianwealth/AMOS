@@ -127,8 +127,10 @@ def run_weekly_heavy(run_on: str, receipts: list, ladder) -> None:
     from adaptive_apex.health.learning_health import (
         analyze_creation_learning, analyze_fabric_learning,
         analyze_tester_learning)
+    # F4 (2026-09-20): the allocator's learner, its own module.
+    from adaptive_apex.health.allocator_learning import analyze_allocator_learning
     for analyze in (analyze_creation_learning, analyze_fabric_learning,
-                    analyze_tester_learning):
+                    analyze_tester_learning, analyze_allocator_learning):
         learn_receipts, _ = analyze(run_on)
         receipts.extend(learn_receipts)
 

@@ -37698,3 +37698,71 @@ its_own_card…` — F4's pin file, written to disk before this run started and
 collected with it, failing on the GROUPS wiring F4 had not yet applied: not
 an F3 regression, and F4's own suite line follows under addendum 343. +5
 coverage pins; 0 regressions; the metamorphic pair passed this run.
+
+## Addendum 343 — CHARTER UI TRACK, SIXTH SESSION: F4 — THE ALLOCATOR'S LEARNER MEASURED from the scheduler's own records; the first of the five uncovered learners (2026-09-20)
+
+Follows addendum 342. This repo: `adaptive_apex/health/allocator_learning.py`
+(new, its own module; `envelope_versions`, `allocation_batches`,
+`off_boundary_updates`, `evidence_pending`, `analyze_allocator_learning`),
+`adaptive_apex/reporting/learner_projection.py` (GROUPS + the allocator
+group, crew PR), `scripts/run_health_checker.py` (the weekly heavy run
+calls the fourth analyzer), `scripts/run_learner_measurement.py`
+(ANALYZERS + allocator), `scripts/mc_allocator_learning.py` (MC gate),
+`tests/test_allocator_learning.py` (+7), `tests/test_learner_projection.py`
+(one C3 pin repaired by function identity: one card per GROUP, never the
+literal 3), `CLAUDE.md` (one pointer row). Charter:
+`research/R-F4-allocator-learner.md`, build order addendum 25, successor
+line; no page change (the card renders as C3 built it).
+
+THE GAP: no analyzer read the allocator's records, so its card could not
+exist and the page said "no analyzer measures this learner". What the
+learner IS (scheduler.py, T-R16 / P5 fix 1): no weights vector — the slot
+score is a product; what it learns BY are the research-lane FILE VERSIONS
+(the envelope, T-R18: "version history is git"; the thresholds version each
+batch records), allowed to change only at batch / phase boundaries; every
+run writes an `ALLOC-` batch row to the tester's telemetry. Measured
+2026-09-20: envelope versions 2 (2026-08-30, 2026-09-01), allocation
+batches 0 of 5,822 telemetry rows, paper book REFUSED 7 · HOLDING_AT_T1 5
+with max matured n = 1 against the tester's floor of 20. What the
+mechanism does that no check requires: an envelope version landing between
+two batches off any boundary reads RED (chasing) the next heavy run; an
+envelope frozen two phases while a promoted strategy waits reads AMBER;
+until a batch exists the card says, in the record's own numbers, why
+nothing can be graded — never a tick no evidence earned (the B-053 class,
+which the MC plant is).
+
+RULINGS SELF-RESOLVED (a priori, stated): the envelope's git days are the
+version record; ALLOC batch rows are the boundary record; a version on a
+phase start or a batch day is the boundary itself; not_frozen is gradable
+only with evidence PENDING (the tester's own floor, 20); revocable GREEN
+from git history; component 43 (Deployment scheduler), ids
+`H32.allocator.<q>`. SURFACED: the thresholds version as a second learned
+file once a batch records one; a structured counterfactual allocation
+table for `improving` (the scheduler's is prose) — the backend track's.
+
+MC: scripts/mc_allocator_learning.py — 300 worlds GREEN (I1 discipline by
+boundary, I2 frozen only with evidence, I3 unmeasured named, I4 six
+receipts on component 43); `--plant-vacuous-green` RED in 74 of 300.
+
+LIVE: `scripts/run_learner_measurement.py --run-on 2026-09-20` filed 21
+receipts marked manual (harness ledger 8,076 → 8,097; summary
+`data/health/learner_measurements/learners_2026-09-20.json`); a hand emit
+(seq 7563) folded a FOURTH card — allocator *fine*: disciplined measured
+(2 versions, 0 batches, nothing to chase), four answers unmeasured and
+named, every answer marked manual — and the uncovered list fell from five
+names to four (edge map regime weights, family conventions, owner
+calibration, goal contract versions). The page draws the card from
+`L.learnerCards` as C3 built it; no page change.
+
+GATES: pins 14 passed (7 new + the projection's 7), MC gate GREEN / plant
+RED, CLAUDE.md test alone 26 passed. Suite and hashes: dated notes below.
+
+STATUS: F4 (allocator) DONE. Next: F4's remaining learners one per session
+(edge map regime weights next — `bg_regime_dials.json` has fifteen dials
+all 0.0 and no history: research first), F5, F7.
+
+*Dated note, 2026-09-20 (addendum 343, the verdicts):* full suite after F4 —
+**4,776 passed / 7 skipped / 0 failed** on 4,783 collected (14:13 wall); the
+early-collected pin of the previous run now passes with its wiring; 0
+regressions; the metamorphic pair passed this run. Charter hash for F4's
+research and records: 4dbdeb0.

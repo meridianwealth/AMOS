@@ -34,9 +34,13 @@ from adaptive_apex.health.ledger import HarnessLedger                  # noqa: E
 
 MARK = "manual H32 measurement"
 OUT_DIRNAME = "learner_measurements"
+from adaptive_apex.health.allocator_learning import analyze_allocator_learning   # noqa: E402
+
 ANALYZERS = (("creation", analyze_creation_learning),
              ("fabric", analyze_fabric_learning),
-             ("tester", analyze_tester_learning))
+             ("tester", analyze_tester_learning),
+             # F4 (2026-09-20): the allocator's learner
+             ("allocator", analyze_allocator_learning))
 
 
 def measure(run_on: str, *, root: str = ".", health_root: str = "data/health",

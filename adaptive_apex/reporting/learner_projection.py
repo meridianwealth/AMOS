@@ -58,6 +58,11 @@ GROUPS = (
      ("tier budget (R-CL-14)",)),
     ("tester", "the tester's learner", "PR",
      ("tester channel authority",)),
+    # F4 (2026-09-20, charter build order addendum 21): the allocator's
+    # learner, measured by health/allocator_learning from the scheduler's
+    # own records (envelope versions, ALLOC batches, the paper book).
+    ("allocator", "the allocator's learner", "PR",
+     ("allocator slot-score weights",)),
 )
 STATE = {"GREEN": "fine", "AMBER": "watch", "RED": "failing",
          "ERROR": "failing", "SKIPPED": "unmeasured"}

@@ -61,7 +61,8 @@ def test_uncovered_spec_learners_are_listed_by_name_never_as_cards():
     names = {u["name"] for u in obj["unmeasured_learners"]}
     assert "edge map regime weights" in names and "goal contract versions" in names
     assert "tester channel authority" not in names
-    assert len(obj["cards"]) == 3 and all(c["word"] == "not graded" for c in obj["cards"])
+    # 2026-09-20 (F4): one card per GROUP, never a literal count - the allocator joined the groups
+    assert len(obj["cards"]) == len(lp.GROUPS) and all(c["word"] == "not graded" for c in obj["cards"])
     assert obj["questions"] == list(e._lq())      # CR-015 order, one source
 
 
