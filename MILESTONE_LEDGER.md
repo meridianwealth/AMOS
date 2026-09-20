@@ -37424,3 +37424,12 @@ only.
 
 *Dated note, 2026-09-19 (addendum 339, hashes):* committed — this repo
 7f65ce9; charter a163128. Next: C10 (read-only inspectors), research first.
+
+*Dated note, 2026-09-20 (addenda 338–339, follow-ups consolidated):* the
+items the two builds SURFACED (five uncovered learners, a lessons-resolution
+mechanism, the H33 root ↔ gap-class ruling, CMD-009, retiring the curated
+remedy/effects keys, the paused writer) were scattered across the research
+notes, the CRs and these addenda. They are now one table with class, basis,
+source and default order: charter `research/UI_BUILD_ORDER.md` addendum 21
+(F1–F12). This ledger stays the record of what was built; the charter's
+build order is where the successor picks the next item.
