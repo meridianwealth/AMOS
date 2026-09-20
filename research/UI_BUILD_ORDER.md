@@ -688,3 +688,12 @@ rows are Hussain's: implement the stated default, mark provisional, surface.
 | F4 · remaining | four learners uncovered: edge map regime weights (next — `bg_regime_dials.json`, fifteen dials all 0.0, no history), family conventions (no store), owner calibration (no series), goal contract versions (versions, no update rule) — one per session |
 | **F18 NEW** | a structured counterfactual allocation table beside each `ALLOC-` batch (the scheduler records prose) — needed before the allocator's `improving` can be measured; backend track |
 | F5, F7 | next, in order |
+
+# ADDENDUM 26 — 2026-09-20, sixth session: F7 (CMD-009) DONE
+
+| Item | Now |
+|---|---|
+| F7 · CMD-009 | **DONE** — `run.learners` in the executor map (arg-less; witness: the summary file); the parts page's learners shelf STAGES it, the signature is the act; **CR-045 PROPOSED**; sweep +5 (397 → 402); mc_render PR25 + `--plant-measure`; `research/R-F7-cmd009.md`. No live POST proof until F10 |
+| **F19 NEW** | a bounded per-loop argument for CMD-009 (`--loop`) — a runner change first, then the C2 shape |
+| F5 | next (research first: what "resolved" means per lesson cause — intake_mismatch 746, data_revision 203) |
+| F4 remaining | edge map regime weights next session |

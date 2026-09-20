@@ -542,3 +542,11 @@ evidence pending, the rest named; MC gate `scripts/mc_allocator_learning.py`,
 vacuous-green plant RED). No page change; sweep 397 stands. Uncovered
 learners now four. Next: edge map regime weights (research first), then
 F5, F7.
+
+*Dated update, 2026-09-20 (sixth session; OneClick addendum 344):* F7 DONE —
+CMD-009 `run.learners` (CR-045 PROPOSED): the learner measurement from the
+run room; the learners shelf stages it; sweep **402/0**; mc_render PR25 +
+`--plant-measure`. The executor's `command_map.json` refreshes only when
+the daemon restarts (the ensure) — a served map without CMD-009 is a
+restart not yet happened, never an absent command. Next: F5 (research
+first), then the four remaining learners one per session.

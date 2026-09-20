@@ -2395,6 +2395,11 @@ function lrnUnm(){const k=lrnCards();return k?k.cards.reduce((a,c)=>a+(+c.unmeas
 function lrnN(){const k=lrnCards();if(k)return k.cards.length;return (typeof L!=='undefined'&&Array.isArray(L.learners))?L.learners.length:0;}
 function lrnBad(){const k=lrnCards();if(k)return lrnCount('failing')+lrnCount('watch');return (typeof L!=='undefined'&&Array.isArray(L.learners))?L.learners.filter(l=>!l[1].every(x=>x)).length:0;}
 function lrnTitle(p){const n=lrnN();return p+(n?' — '+n+' report card'+(n===1?'':'s'):' — no report cards yet');}
+/* F7 (2026-09-20, CMD-009): "Measure the learners now" STAGES the context packet for CMD-009 (the executor runs
+   scripts/run_learner_measurement.py for today; the receipts land on the harness ledger marked manual; the cards
+   fold them at the next emit). The button signs nothing and claims nothing; the last run comes from L.runs. */
+function lrnMeasureRow(){const r=(typeof opRunOf==='function')?opRunOf('CMD-009'):null;const m=(typeof opMapRow==='function')?opMapRow('CMD-009'):null;
+ return `<div style="padding:2px 16px 10px;display:flex;gap:8px;align-items:center;flex-wrap:wrap"><button class="btn t s" onclick="event.stopPropagation();opCtx('CMD-009')">Measure the learners now</button><span style="font-size:11px;color:var(--faint)">stages CMD-009 \u00b7 ${m?(m.runs?'runs '+prbEsc(String(m.runs).slice(0,60)):'REFUSED by the executor'):'runner map not emitted this tick'} \u00b7 last run ${r?prbEsc(String(r.state||'').toUpperCase()+' \u00b7 '+r.id):'none on record'}</span></div>`;}
 function lrnBadge(){const k=lrnCards();
  if(k){const f=lrnCount('failing'),w=lrnCount('watch'),u=lrnUnm(),g=lrnCount('not graded'),p=[];if(f)p.push(f+' failing');if(w)p.push(w+' watch');if(u)p.push(u+' unmeasured');if(g)p.push(g+' not graded');return p.length?p.join(' · '):'all measured fine';}
  const n=lrnN();if(!n)return 'none yet';const b=lrnBad();return b?b+' with a ✗':'all ✓';}
@@ -3943,7 +3948,8 @@ const CMDS=[
  {id:'CMD-005',t:'Reconcile the ledgers',sub:'broker vs book \u00b7 emits correction.filed on drift \u00b7 a break halts orders',risk:'low',rev:'partial',topic:'run.reconcile'},
  {id:'CMD-006',t:'Export the pack',sub:'JSON now \u00b7 PDF investor pack is a disclosed gap',risk:'none',rev:'full',topic:'run.export'},
  {id:'CMD-007',t:'Check a component',sub:'the health checker\u2019s own monitors for ONE spec component \u00b7 signed from its report card on the crew page \u00b7 receipts to the harness ledger',risk:'none',rev:'full',topic:'run.check',args:'component'},
- {id:'CMD-008',t:'Self-test a module',sub:'pytest over the tests that import ONE module \u00b7 signed from the component lab \u00b7 untested is not a pass',risk:'none',rev:'full',topic:'run.selftest',args:'module'}];
+ {id:'CMD-008',t:'Self-test a module',sub:'pytest over the tests that import ONE module \u00b7 signed from the component lab \u00b7 untested is not a pass',risk:'none',rev:'full',topic:'run.selftest',args:'module'},
+{id:'CMD-009',t:'Measure the learners',sub:'the four H32 analyzers for today \u00b7 receipts marked manual on the harness ledger \u00b7 the cards fold them at the next emit \u00b7 signed from the learners shelf',risk:'none',rev:'full',topic:'run.learners'}];
 const OPSTL=['idle','requested','authorised','queued','executing','executed','verified'];
 let OPST={};CMDS.forEach(c=>OPST[c.id]=0);
 let RUNN=0;const RUNS=[
@@ -4228,7 +4234,8 @@ vParts=function(){const hOrd={'watch':0,'not graded':1,'absent':0,'fine':2};
   `<div style="padding:10px 16px 4px;display:grid;grid-template-columns:1fr repeat(5,30px);gap:3px 6px;font-size:11px">
    <span></span>${['imp','dis','ovf','frz','fgt'].map(q=>`<span style="text-align:center;color:var(--faint);font-size:8.5px;font-weight:700;letter-spacing:.4px">${q.toUpperCase()}</span>`).join('')}
    ${lrnGrid()}</div>
-  <div style="padding:4px 16px 10px;font-size:10.5px;color:var(--faint)">improving \u00b7 disciplined \u00b7 not overfitting \u00b7 not frozen \u00b7 forgets correctly${lrnCards()&&lrnCards().day?' \u00b7 newest heavy run '+lrnEsc(lrnCards().day):''}</div>`,'learners')}
+  <div style="padding:4px 16px 10px;font-size:10.5px;color:var(--faint)">improving \u00b7 disciplined \u00b7 not overfitting \u00b7 not frozen \u00b7 forgets correctly${lrnCards()&&lrnCards().day?' \u00b7 newest heavy run '+lrnEsc(lrnCards().day):''}</div>
+  ${lrnMeasureRow()}`,'learners')}
  ${aisle(['lab','learners','checkers'])}`;};
 /* ---- Chapter 03: the roster and the dossiers ---- */
 let SFC='All';

@@ -63,6 +63,7 @@ const PLANT_LEARNERS = process.argv.includes("--plant-learners");
 const PLANT_FL = process.argv.includes("--plant-fl");
 const PLANT_CREW = process.argv.includes("--plant-crew");
 const PLANT_COV = process.argv.includes("--plant-cov");
+const PLANT_MEASURE = process.argv.includes("--plant-measure");
 const PLANT_INBOX = process.argv.includes("--plant-inbox");
 
 const PAGES = ["home", "feed", "ops", "parts", "rules", "const", "strat",
@@ -212,6 +213,15 @@ if (PLANT_LEARNERS) {
   if (planted === uiBackup) { console.error("FAIL: learners plant did not apply"); process.exit(1); }
   fs.writeFileSync(UI, planted);
   console.log("(planted defect active: an unmeasured learner answer ticks - C3)");
+}
+if (PLANT_MEASURE) {
+  uiBackup = fs.readFileSync(UI, "utf-8");
+  // F7 replant: "Measure the learners now" toasts a measurement and stages nothing - the B-029 class (a button
+  // claiming a run that never ran) put back on the learners shelf.
+  const planted = uiBackup.replace("onclick=\"event.stopPropagation();opCtx('CMD-009')\">Measure the learners now</button>", "onclick=\"event.stopPropagation();moment('Measured - receipts filed')\">Measure the learners now</button>");
+  if (planted === uiBackup) { console.error("FAIL: measure plant did not apply"); process.exit(1); }
+  fs.writeFileSync(UI, planted);
+  console.log("(planted defect active: the learners shelf toasts a measurement and stages nothing - F7)");
 }
 if (PLANT_COV) {
   uiBackup = fs.readFileSync(UI, "utf-8");
@@ -1107,6 +1117,41 @@ async function pr24(page){
   await settle(page);
 }
 
+// PR25 LEARNER MEASUREMENT COMMAND (F7, CMD-009, CR-045). The learners shelf's control STAGES the context packet
+// from the served runner map and the signature files one arg-less envelope; the last run is read from L.runs;
+// nothing toasts a measurement; with the runner absent from the map the row says so. Plant: --plant-measure.
+async function pr25(page){
+  const L = JSON.parse(JSON.stringify(baseL));
+  L.runs = Object.assign({}, L.runs || {}, { recent: [{ id: "run-inp-pr25", cmd: "CMD-009", input_id: "inp-pr25", state: "verified", args: {}, receipt: "rcp:pr25" }],
+    map: Object.assign({}, (L.runs && L.runs.map) || {}, { "CMD-009": { title: "Measure the learners", topic: "run.learners", runs: "python scripts/run_learner_measurement.py --run-on <today>", artefact: "data/health/learner_measurements/learners_<today>.json", timeout_s: 600, refused: null, note: "PR25 planted note", args: null } }) });
+  serve(L);
+  await page.reload({ waitUntil: "load" });
+  await page.evaluate(() => { try { localStorage.removeItem('apexopsig'); OPSIG = {}; setLens('owner'); nav('parts'); } catch(e){} });
+  await settle(page);
+  const r = await page.evaluate(() => { const h = document.getElementById('main').innerHTML;
+    // the CONTROL's own handler must stage (a button rewired to a toast is the B-029 class - the plant): aim at the
+    // rendered onclick, not at the staging function, which a rewired button never calls.
+    const row = h.includes("Measure the learners now") && h.includes("runs python scripts/run_learner_measurement.py") && h.includes("VERIFIED \u00b7 run-inp-pr25")
+      && /onclick="event\.stopPropagation\(\);opCtx\('CMD-009'\)">Measure the learners now</.test(h) && !/moment\('Measured/.test(h);
+    const n0 = RCP.length; opCtx('CMD-009'); const ctx = document.getElementById('srco').innerHTML;
+    const staged = ctx.includes("Measure the learners \u00b7 CMD-009") && ctx.includes("PR25 planted note") && RCP.length === n0;
+    opSign('CMD-009'); let e = null; try { e = JSON.parse(RCP[0].payload); } catch (x) {}
+    const signed = RCP.length === n0 + 1 && e && e.cmd === "CMD-009" && e.nonce;
+    document.getElementById('srco').classList.remove('show');
+    return { row, staged, signed }; });
+  if (!r.row) fail("PR25", "the learners shelf does not carry the staging control with the served runner and last run");
+  if (!r.staged) fail("PR25", "the control does not stage the executor's own packet, or files something before signature");
+  if (!r.signed) fail("PR25", "the signature does not file one CMD-009 envelope");
+  delete L.runs.map["CMD-009"];
+  serve(L);
+  await page.reload({ waitUntil: "load" });
+  await page.evaluate(() => { try { setLens('owner'); nav('parts'); } catch(e){} });
+  await settle(page);
+  const c = await page.evaluate(() => document.getElementById('main').innerHTML);
+  if (!(c.includes("runner map not emitted this tick") || c.includes("REFUSED by the executor"))) fail("PR25", "with the runner absent from the map the row does not say so");
+  await settle(page);
+}
+
 // ---------- main ----------
 (async () => {
   if (!(await waitUp())) { console.error("FAIL: bridge did not come up on port " + PORT); restore(); bridge.kill(); process.exit(1); }
@@ -1146,6 +1191,7 @@ async function pr24(page){
     await pr22(page);
     await pr23(page);
     await pr24(page);
+    await pr25(page);
   } finally {
     await browser.close(); bridge.kill(); restore();
     try { fs.rmSync(scratch, { recursive: true, force: true }); } catch(e){}
@@ -1157,5 +1203,5 @@ async function pr24(page){
     console.log(`MC-RENDER RED — ${failures.length} violation(s) (${shown.length} distinct); replay from seed ${SEED}`);
     process.exit(1);
   }
-  console.log(`MC-RENDER GREEN — seed ${SEED}, N=${N} PR1 trials, PR2 over ${Object.keys(baseL).length-1} keys x ${PAGES.length} pages, PR3 sensitivity, PR4 identity, PR5 vocab (${VOCAB.length} states + 1 unknown), PR6 vault (${(baseL.vault&&baseL.vault.sections||[]).length} sections), PR7 keying, PR8 walk, PR9 approval, PR10 register, PR11 desk routes, PR12 run room, PR13 plan, PR14 stop-outs, PR15 depth, PR16 lessons, PR17 probes, PR18 posts, PR19 check, PR20 inbox, PR21 learners, PR22 failure learning, PR23 crew activity, PR24 part coverage`);
+  console.log(`MC-RENDER GREEN — seed ${SEED}, N=${N} PR1 trials, PR2 over ${Object.keys(baseL).length-1} keys x ${PAGES.length} pages, PR3 sensitivity, PR4 identity, PR5 vocab (${VOCAB.length} states + 1 unknown), PR6 vault (${(baseL.vault&&baseL.vault.sections||[]).length} sections), PR7 keying, PR8 walk, PR9 approval, PR10 register, PR11 desk routes, PR12 run room, PR13 plan, PR14 stop-outs, PR15 depth, PR16 lessons, PR17 probes, PR18 posts, PR19 check, PR20 inbox, PR21 learners, PR22 failure learning, PR23 crew activity, PR24 part coverage, PR25 learner measurement command`);
 })().catch(e => { console.error("HARNESS ERROR:", e.message); restore(); bridge.kill(); process.exit(1); });

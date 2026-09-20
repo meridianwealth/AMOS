@@ -235,6 +235,22 @@ const T=`;var FP="__FILE__";(function(){
   delete L.partCoverage;render();h=document.getElementById('main').innerHTML;
   ok(h.includes('L.partCoverage not emitted this tick'),'with the key absent the coverage line states it and counts nothing (F3)');
   L.partCoverage=was;PG=wasPG;LENS=wasL;render();})();
+ // F7 (2026-09-20, CMD-009): "Measure the learners now" on the parts page STAGES the CMD-009 context packet from
+ // the served runner map; the signature files ONE envelope with no args; nothing toasts a measurement; the last run
+ // is read from L.runs; with the map absent the row says so.
+ (function(){var wasRuns=L.runs,wasPG=PG,wasL=LENS;
+  L.runs=Object.assign({},L.runs||{},{recent:[{id:'run-inp-f7',cmd:'CMD-009',input_id:'inp-f7',state:'verified',args:{},receipt:'rcp:f7'}],map:Object.assign({},(L.runs&&L.runs.map)||{},{'CMD-009':{title:'Measure the learners',topic:'run.learners',runs:'python scripts/run_learner_measurement.py --run-on <today>',artefact:'data/health/learner_measurements/learners_<today>.json',timeout_s:600,refused:null,note:'F7 planted note',args:null}})});
+  LENS='owner';PG='parts';render();var h=document.getElementById('main').innerHTML;
+  ok(h.includes('Measure the learners now')&&h.includes('runs python scripts/run_learner_measurement.py')&&h.includes('VERIFIED \u00b7 run-inp-f7'),'the learners shelf carries the staging control with the served runner and the last run from L.runs (F7)');
+  var n0=RCP.length;opCtx('CMD-009');var ctx=document.getElementById('srco').innerHTML;
+  ok(ctx.includes('Measure the learners \u00b7 CMD-009')&&ctx.includes('run_learner_measurement.py')&&ctx.includes('F7 planted note')&&RCP.length===n0,'staging shows the executor\u2019s own runner and note and files nothing until signed (F7)');
+  opSign('CMD-009');var e=null;try{e=JSON.parse(RCP[0].payload);}catch(x){}
+  ok(RCP.length===n0+1&&e&&e.cmd==='CMD-009'&&e.nonce&&e.valid_until,'the signature files ONE CMD-009 envelope (F7)');
+  document.getElementById('srco').classList.remove('show');
+  ok(src.indexOf("moment('Measured")<0&&src.indexOf('measured \u00b7 receipted')<0,'no control claims a measurement ran (F7)');
+  delete L.runs.map['CMD-009'];render();h=document.getElementById('main').innerHTML;
+  ok(h.includes('Measure the learners now')&&h.includes('runner map not emitted this tick')||h.includes('REFUSED by the executor'),'with the runner absent from the map the row says so (F7)');
+  L.runs=wasRuns;PG=wasPG;LENS=wasL;render();})();
  // B-080 (2026-09-19): the four non-owner feed lenses read emitted keys; an absent key is stated; no literal narrative.
  (function(){var wasR=L.runs,wasW=L.workorders,wasT=L.tasks;
   L.runs=Object.assign({},L.runs||{},{recent:[{id:'run-b080',cmd:'CMD-007',title:'Check a component',state:'verified',t:'2026-09-19T13:13:48',detail:'artefact witnessed'}]});
