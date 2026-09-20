@@ -37910,3 +37910,14 @@ F13–F19.
 chaos parametrisation (the resolution store newly declared under
 `failureLearning`); 0 regressions; the metamorphic pair passed. Charter
 hash for F5: 70031e7.
+
+*Dated note, 2026-09-20 (addenda 340–345, hashes and the session close):*
+this repo — C10 464a59c / b117cd9; F2 6b9b352; F3 48d3239; F4 c46174f; F7
+32eec8f; F5 9331b01. Charter — C10 55190af; F2+F3 9606c97; F4 4dbdeb0; F7
+b404410; F5 70031e7. Baseline for the successor: sweep **402/0**, audit
+GREEN, mc_adapter GREEN, check_contract GREEN (62 required; 72 live keys),
+mc_render **GREEN PR1–PR25** (plants RED one at a time: probes, posts,
+check, inbox, learners, fl, crew, cov, measure), suite **4,783 / 7 / 0 on
+4,790**. Every BUILD row addendum 21 assigned to this session is done;
+Tier C is closed. Stopped at a commit boundary with context to spare, not
+because it was full; nothing half-built.
