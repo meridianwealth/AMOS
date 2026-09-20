@@ -165,6 +165,19 @@ COMMAND_MAP = {
         "test-import index); a module no test imports is reported "
         "untested, never passed. The summary file is the witness.",
         arg_rules={"module": r"[a-z][a-z0-9_]*(?:/[a-z][a-z0-9_]*)*\.py"}),
+    # F7 (2026-09-20, charter build order addendum 21; CR-045 proposed): the
+    # learner measurement from the run room. The runner (C3) files the four
+    # H32 analyzers' receipts marked manual on the harness ledger and writes
+    # the summary file the cards fold from at the next emit. No argument:
+    # the day is the executor's own <today>.
+    "CMD-009": Runner(
+        "CMD-009", "run.learners", "Measure the learners",
+        ("scripts/run_learner_measurement.py", "--run-on", "<today>"),
+        "data/health/learner_measurements/learners_<today>.json", 600,
+        "the four H32 analyzers (creation, fabric, tester, allocator) for "
+        "today; receipts land on the harness ledger marked manual and the "
+        "learner cards fold them at the next emit by ledger order. The "
+        "summary file is the witness."),
 }
 
 

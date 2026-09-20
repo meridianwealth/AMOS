@@ -520,3 +520,10 @@ addendum 21 row F4, ledger addendum 343):* one pointer, per this file's rules.
 | Question | Where the answer lives |
 |---|---|
 | **Is the ALLOCATOR's learner (slot-score weights) measured, and from what?** | `adaptive_apex/health/allocator_learning.py` — the scheduler's own records: the envelope's git version days (T-R18), the `ALLOC-` batch rows in `data/tester/telemetry.jsonl`, the paper book's states and matured n; disciplined is graded against batch and phase boundaries, not_frozen only once evidence is PENDING (never a vacuous tick), the rest SKIPPED and NAMED until the first batch exists; receipts `H32.allocator.<q>` on component 43, folded onto the allocator card by `adaptive_apex/reporting/learner_projection.py`. The MC gate is `scripts/mc_allocator_learning.py` (the vacuous-green plant goes RED) |
+
+*Dated addition, 2026-09-20 (append, not a table edit; charter build order
+addendum 21 row F7, ledger addendum 344):* one pointer, per this file's rules.
+
+| Question | Where the answer lives |
+|---|---|
+| **How is a same-day learner measurement asked for from the run room?** | CMD-009 `run.learners` in `adaptive_apex/runtime/command_executor.py` (arg-less; runs `scripts/run_learner_measurement.py` for the executor's own today; witness: the summary file under `data/health/learner_measurements/`); the parts page's learners shelf STAGES it and the signature is the act; receipts land marked manual and the cards fold them at the next emit by ledger order. The projected `runs.map` refreshes when the executor daemon restarts (the scheduled ensure) — a map without the row means the daemon has not restarted onto the code yet, never that the command is absent |

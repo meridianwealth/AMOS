@@ -366,7 +366,9 @@ def test_projection_reports_a_torn_store_tail(tmp_path):
 def test_command_map_is_the_six_commands_each_with_its_basis():
     # edited by identity 2026-09-19 (C2): the map gained CMD-007 (component
     # check) and CMD-008 (module self-test), each with bounded arg rules.
-    assert set(cx.COMMAND_MAP) == {f"CMD-00{i}" for i in range(1, 9)}
+    # edited by identity 2026-09-20 (F7): the map gained CMD-009 (the learner
+    # measurement, arg-less).
+    assert set(cx.COMMAND_MAP) == {f"CMD-00{i}" for i in range(1, 10)}
     for cmd, r in cx.COMMAND_MAP.items():
         assert r.cmd == cmd and r.topic.startswith("run.") and r.note
         if r.argv is None:
@@ -511,3 +513,16 @@ def test_ledger_signature_moves_on_any_signed_input(tmp_path):
     assert a != b and b[0] == 1
     src = open(os.path.join(cx.REPO, "scripts", "loop_executor.py"), encoding="utf-8").read()
     assert "ledger_signature" in src and "_emit()" in src
+
+
+def test_cmd009_measures_the_learners_argless_and_witnesses_the_summary():
+    # F7 (2026-09-20, CR-045 proposed)
+    r = cx.COMMAND_MAP["CMD-009"]
+    assert r.topic == "run.learners" and r.argv[0] == "scripts/run_learner_measurement.py"
+    assert "<today>" in r.argv and r.arg_rules is None
+    assert r.artefact == "data/health/learner_measurements/learners_<today>.json"
+    vals, why = cx.resolve_args(r, None)
+    assert vals == {} and why is None                 # arg-less: an empty envelope resolves
+    vals, why = cx.resolve_args(r, {"loop": "creation"})
+    assert vals is None and "not declared" in why     # an undeclared argument is refused
+    assert "<arg:" not in " ".join(r.argv) and "<arg:" not in r.artefact

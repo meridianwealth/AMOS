@@ -37766,3 +37766,69 @@ all 0.0 and no history: research first), F5, F7.
 early-collected pin of the previous run now passes with its wiring; 0
 regressions; the metamorphic pair passed this run. Charter hash for F4's
 research and records: 4dbdeb0.
+
+## Addendum 344 — CHARTER UI TRACK, SIXTH SESSION: F7 — CMD-009, the learner measurement from the run room (2026-09-20)
+
+Follows addendum 343. This repo: `adaptive_apex/runtime/command_executor.py`
+(COMMAND_MAP + CMD-009 `run.learners`: `scripts/run_learner_measurement.py
+--run-on <today>`, witness `data/health/learner_measurements/learners_
+<today>.json`, budget 600 s, no argument), `tests/test_command_executor.py`
+(the map pin edited by identity — nine commands; one pin appended: arg-less
+resolution, an undeclared argument refused, the witness named), `CLAUDE.md`
+(one pointer row). Charter: `CMDS` + CMD-009, `lrnMeasureRow()` on the live
+parts page's learners shelf (stages the packet; prints the served runner and
+the last run from `L.runs`; signs nothing), sweep +5 (397 → 402), mc_render
+PR25 + `--plant-measure`, CR-045 PROPOSED and indexed,
+`research/R-F7-cmd009.md`, build order addendum 26.
+
+THE GAP: a same-day learner measurement could be filed only from a shell
+(every manual measurement on the ledger so far was a session's hand act with
+no run row); the learners shelf had no signed way to ask for today's
+answers. What the mechanism does that no check requires: a measurement asked
+for from the page is a signed input with a run row, a witness file and a
+chain receipt — the same audit trail as every other operational command —
+so the cards that change afterwards trace to the envelope that caused them.
+
+RULINGS SELF-RESOLVED (a priori, stated): arg-less (the runner has no
+bounded input; a per-loop argument is a runner change first — recorded);
+600 s budget (four analyzers, the creation one reads the 100k-row pool);
+the witness is the runner's own summary file. No MC gate: a map row is a
+fact with no distribution; the C2 gate (`scripts/mc_command_args.py`)
+covers the argument mechanics every runner shares; the pins and PR25's
+plant carry the sample pass.
+
+LIVE: the executor daemon rewrites `data/runs/command_map.json` on
+restart; at 19:36 (before this edit) the map carried eight rows, and the
+scheduled ensure restarts the executor on the closure change — checked
+again below. NO live POST proof: two listeners on 8787 (B-076 / F10) and
+the stale one answers POSTs under the page's provisional id; the sample
+pass is PR25 and the sweep against the served map, plus the runner's own
+manual invocation (addendum 343: 21 receipts).
+
+GATES: executor pins 35 passed, sweep 402/0, audit GREEN (CR-045
+indexed), CLAUDE.md test alone 26 passed. mc_render, the suite and the
+map refresh: dated notes below.
+
+STATUS: F7 DONE. Addendum 21's BUILD rows done this session: F1 (C10),
+F2, F3, F4 (first learner), F7. Open: F4's four remaining learners (one per
+session), F5 (lessons resolution — research first), Hussain's F6, F8, F9,
+F10, F11; conditional F12; new F13–F18.
+
+*Dated note, 2026-09-20 (addendum 344, the charter verdicts and the live
+read):* mc_render **GREEN PR1–PR25** (run alone; PR2 over 71 keys),
+`--plant-measure` RED (PR25). One harness defect found and corrected in the
+same act: PR25's first form staged by CALLING `opCtx('CMD-009')` and so
+passed with the button rewired to a toast — the plant went GREEN; re-aimed
+at the rendered control's own handler (the addendum-338 class: aim at the
+site that renders), the plant went RED and the unplanted run stayed GREEN.
+LIVE (GET only; nothing posted — two listeners on 8787): the executor
+daemon's map refreshed at 19:43 under the scheduled ensure and carries
+CMD-009; the emit at seq 7564 predated it, a hand emit (seq 7665) served
+the row, and the real parts page rendered the control with the served
+runner and "last run none on record", its handler staging, not toasting.
+
+*Dated note, 2026-09-20 (addendum 344, the verdicts):* full suite after F7 —
+**4,782 passed / 7 skipped / 0 failed** on 4,789 collected (14:15 wall; F5's
+five pins, written to disk before the run, collected with it and passing
+on the module alone); 0 regressions; the metamorphic pair passed. Charter
+hash for F7: b404410.
