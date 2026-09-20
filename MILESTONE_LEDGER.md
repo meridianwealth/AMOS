@@ -37628,3 +37628,73 @@ jsonl newly declared under `tasks`). LIVE: the emitter's own next cycle (seq
 F-MECH-CORRECT-Q2.C1: REVIEW DEBT …" beside the thirteen draft CRs — with no
 hand emit: the class-I order reached the guide card by the daemon's own
 cadence, which is the proof this build asked for.
+
+## Addendum 342 — CHARTER UI TRACK, SIXTH SESSION: F3 / Q2 — HOW MANY OF THE REGISTRY'S PARTS THE HEALTH ESTATE MEASURES, measured (2026-09-20)
+
+Follows addendum 341. This repo: `adaptive_apex/reporting/part_coverage.py`
+(new; `named_by_matrix`, `receipted_modules`, `coverage`, `project`),
+`l_emitter.py` (SLICE + SECTION_SOURCES + build_l: `partCoverage`, from the
+census already built — one scan), `scripts/mc_part_coverage.py` (MC gate),
+`tests/test_part_coverage.py` (+5), `CLAUDE.md` (one pointer row). Charter:
+page (`pcRow` under the flat registry on the LIVE parts page), sweep +4
+(393 → 397), mc_render PR24 + `--plant-cov`, CR-044 PROPOSED and indexed,
+`research/R-Q2-part-coverage.md`, register B-031 measured, build order
+addendum 24 (F16, F17 new), `verify/research/live_proof_f3.js`.
+
+THE ANSWER (Q2): of 388 parts, 280 are tested (a test imports them), **112
+are named by a capability the health estate grades** (an exact
+implementation ref of one of the 70 capability-matrix rows; Health 54 of 91,
+Look 35 of 61, Make 11 of 116, Prove 12 of 120), 3 carry a module-keyed
+CAPABILITY receipt today, 276 are named by no graded capability. The fifty
+spec components all carry a graded receipt daily, but no record maps a
+module to a component — stated, not counted (F17). What the mechanism does
+that no check requires: the parts page now says, per crew, how much of the
+code the graded capabilities actually name — one part in nine of the
+creation loop, one in ten of the tester — with the first unnamed parts by
+name, a list to work rather than a percentage.
+
+RULINGS SELF-RESOLVED (a priori, stated): three ladders, each from its own
+record; an EXACT ref names a part (a name match does not — the MC plant);
+the ledger's NEWEST day only for receipts; an absent record reads null,
+never 0; twelve names in the sample; no grade on coverage.
+
+MC: scripts/mc_part_coverage.py — 300 worlds GREEN (I1 partition, I2 exact
+ref, I3 newest-day module receipts, I4 absent is None); `--plant-substring`
+RED in 56 of 300 (the plant shows only where a stem-prefixed name exists).
+
+GATES: pins 19 passed (5 new + the emitter's own file), sweep 397/0, audit
+GREEN (CR-044 indexed), CLAUDE.md test alone 26 passed; `build_l` under the
+real root emits the key (389 parts after this session's two new modules;
+72 keys). mc_render, the suite and the live proof: dated notes below.
+
+DEFECTS FOUND, KEPT AS DATED NOTES
+  1 the page carries overridden definitions — `function vParts` (~3382) and
+    the first `crew67=function` (~3229) are shadowed by later redefinitions
+    and render nowhere; the coverage row was placed in each dead site once
+    (the sweep went RED on all four checks with the page rendering, and
+    `String(vParts).includes('pcRow')` false, was the diagnosis). Charter
+    build order F16.
+  2 the F2 suite's one failure was the metamorphic pair (`failureLearning`
+    moved between its two builds) — passed alone; the addendum-312 class.
+
+STATUS: F3 DONE. Next: F4 (allocator slot-score weights), F5, F7.
+
+*Dated note, 2026-09-20 (addendum 342, the charter verdicts and the live
+proof):* mc_render **GREEN PR1–PR24** (run alone; PR2 over 70 keys),
+`--plant-cov` RED (PR24 twice: the served counts and the absent-reads-zero
+check — the page computing `total − tested` as the named count, caught).
+Two listeners on 8787 counted (B-076 unchanged; nothing posted).
+`verify/research/live_proof_f3.js` on the real page (emit seq 7463 — the
+daemon's own cycle already carried `partCoverage`): served 389 parts ·
+tested 280 · named 112 · receipted 3 · unnamed 277 (Health 54/92, Look
+35/61, Make 11/116, Prove 12/120); the rendered row printed every served
+count, every per-crew pair, all twelve unnamed names and both sources, and
+did not print the computed alternative; served == rendered.
+
+*Dated note, 2026-09-20 (addendum 342, the verdicts):* full suite after F3 —
+**4,775 passed / 7 skipped / 1 failed** on 4,783 collected (13:27 wall). The
+one failure is `tests/test_allocator_learning.py::test_the_allocator_has_
+its_own_card…` — F4's pin file, written to disk before this run started and
+collected with it, failing on the GROUPS wiring F4 had not yet applied: not
+an F3 regression, and F4's own suite line follows under addendum 343. +5
+coverage pins; 0 regressions; the metamorphic pair passed this run.

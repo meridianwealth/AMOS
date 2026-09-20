@@ -506,3 +506,17 @@ addendum 21 row F2 / Q1, ledger addendum 341):* one pointer, per this file's rul
 | Question | Where the answer lives |
 |---|---|
 | **What waits on HUSSAIN right now, and why was the task list ever empty?** | the `tasks` key is composed by `adaptive_apex/reporting/l_emitter.py` from two records only: the charter's unsigned CR drafts and SPEC SILENT questions, and — since 2026-09-20 — the OPEN work orders whose newest closure-chain row carries runbook fix class I (input from Hussain), read by `adaptive_apex/reporting/owner_tasks.py`. It is empty exactly when both records are empty, which is what B-026 measured on 2026-09-18 (every CR signed two days earlier). D / R classes are the operator's page acts, C / G are Claude Code's — none is his input. The MC gate is `scripts/mc_owner_tasks.py` |
+
+*Dated addition, 2026-09-20 (append, not a table edit; charter build order
+addendum 21 row F3 / Q2, ledger addendum 342):* one pointer, per this file's rules.
+
+| Question | Where the answer lives |
+|---|---|
+| **How many of the registry's parts does the health estate actually MEASURE?** | `adaptive_apex/reporting/part_coverage.py` — three ladders per part, each from its own record: tested (a test imports it — the census's grade), named (an EXACT implementation ref of a capability-matrix row the CAPABILITY checker grades), receipted (a module-keyed receipt on the harness ledger's newest day); per crew, with the first unnamed parts by name; an absent record reads null, never 0; emitted as the `partCoverage` key (CR-044 proposed). The MC gate is `scripts/mc_part_coverage.py` (a name match is not a reference: the substring plant goes RED) |
+
+*Dated addition, 2026-09-20 (append, not a table edit; charter build order
+addendum 21 row F4, ledger addendum 343):* one pointer, per this file's rules.
+
+| Question | Where the answer lives |
+|---|---|
+| **Is the ALLOCATOR's learner (slot-score weights) measured, and from what?** | `adaptive_apex/health/allocator_learning.py` — the scheduler's own records: the envelope's git version days (T-R18), the `ALLOC-` batch rows in `data/tester/telemetry.jsonl`, the paper book's states and matured n; disciplined is graded against batch and phase boundaries, not_frozen only once evidence is PENDING (never a vacuous tick), the rest SKIPPED and NAMED until the first batch exists; receipts `H32.allocator.<q>` on component 43, folded onto the allocator card by `adaptive_apex/reporting/learner_projection.py`. The MC gate is `scripts/mc_allocator_learning.py` (the vacuous-green plant goes RED) |

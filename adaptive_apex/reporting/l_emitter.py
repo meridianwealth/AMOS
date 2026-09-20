@@ -98,6 +98,11 @@ SLICE = ("heartbeats", "alive", "checkers", "joints", "harmony", "wip",
          # incident, the drill and the quarantine from the health estate's
          # own records (CR-043 proposed).
          "crewActivity",
+         # F3 / Q2 (2026-09-20, charter build order addendum 21; B-031): how
+         # many of the registry's parts the health estate measures - tested,
+         # named by a graded capability, receipted by module - per crew, with
+         # the unnamed named (CR-044 proposed).
+         "partCoverage",
          # B-036 (2026-09-19, charter build order): the signed plan — a
          # bounded standing authorisation read from the ledger (CR-033).
          "plan",
@@ -371,6 +376,9 @@ SECTION_SOURCES = {
                      "data/health/work_orders.jsonl",
                      "data/health/authority_ladder.json",
                      "data/health/daemon_starts.log"],
+    # F3 / Q2: the three coverage ladders' records (the census is code-derived).
+    "partCoverage": ["data/health/capability_matrix.json",
+                     "data/health/harness_ledger.jsonl"],
     # C6: one post per crew from that crew's own ledger, stamp verbatim.
     "posts": ["data/prospecting/fabric_ledger.jsonl",
               "data/loop_state/bg_passes.jsonl",
@@ -2879,6 +2887,11 @@ def build_l(root: str = REPO, now: Optional[float] = None) -> Optional[dict]:
     # newest day; an absent crew is listed under `absent`, never drawn.
     from adaptive_apex.reporting import crew_activity as _ca
     obj["crewActivity"] = _ca.project(root)
+    # F3 / Q2 (CR-044 proposed): how many of the census's parts the health
+    # estate measures - from the census already built above (one scan), the
+    # capability matrix and the ledger's newest day; absent reads null.
+    from adaptive_apex.reporting import part_coverage as _pc
+    obj["partCoverage"] = _pc.project(root, (obj.get("components") or {}).get("registry"))
     obj["asOf"] = _as_of(root, now)
     obj["tick"] = _tick(now, sum(1 for k, v in obj.items()
                                  if v is not None and k != "meta") + 2)
