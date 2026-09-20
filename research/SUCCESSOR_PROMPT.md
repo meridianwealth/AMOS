@@ -550,3 +550,13 @@ run room; the learners shelf stages it; sweep **402/0**; mc_render PR25 +
 the daemon restarts (the ensure) — a served map without CMD-009 is a
 restart not yet happened, never an absent command. Next: F5 (research
 first), then the four remaining learners one per session.
+
+*Dated update, 2026-09-20 (sixth session; OneClick addendum 345):* F5 DONE —
+lesson resolution as its own append-only store written by the tester loop
+(`testing/lesson_resolution.py`); the lessons ledger never carried a
+`resolved` field (C9's line read one — corrected); live: 209 of 976 closed.
+No page change; sweep 402 and mc_render PR1–PR25 stand. Every BUILD row of
+addendum 21 assigned to this session is done (F1, F2, F3, F4-first, F5,
+F7). Next session: the four remaining learners one per session (edge map
+regime weights first), then F13–F21 by class. Session close notes and
+hashes: ledger addenda 340–345.

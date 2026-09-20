@@ -697,3 +697,12 @@ rows are Hussain's: implement the stated default, mark provisional, surface.
 | **F19 NEW** | a bounded per-loop argument for CMD-009 (`--loop`) — a runner change first, then the C2 shape |
 | F5 | next (research first: what "resolved" means per lesson cause — intake_mismatch 746, data_revision 203) |
 | F4 remaining | edge map regime weights next session |
+
+# ADDENDUM 27 — 2026-09-20, sixth session: F5 DONE; the session's build rows closed
+
+| Item | Now |
+|---|---|
+| F5 · lesson resolution | **DONE** — `testing/lesson_resolution.py`: a lesson closes only by its cause's rule on a later record (a regenerated scorecard row; a later parity-OK day), its own append-only store written by the tester loop each cycle, dated by the evidence; the lessons ledger carries no resolution field (C9's line read one that never existed — corrected); live: 209 closed, 767 open, 0 unruled; MC gate `scripts/mc_lesson_resolution.py`; `research/R-F5-lesson-resolution.md` |
+| **F20 NEW** | de-duplicating lesson ids (one per strategy per cause with a `last_seen`) — the two writers file one row per cycle while a defect persists (108 for one halt); a writer change, backend track |
+| **F21 NEW** | per-item resolution on `L.lessons` (D2): a small bind reading the resolution store |
+| Session's build rows | F1, F2, F3, F4 (first learner), F5, F7 — DONE. Remaining BUILD: F4 × 4 learners (edge map regime weights next). RULING/ACTION (Hussain): F6, F8, F9, F10, F11. Conditional: F12. New this session: F13–F21 |
