@@ -495,3 +495,23 @@ research note `research/R-<item>.md` (what exists, measured; the gap named; alte
 
 ## 8. When your context is full
 Stop at a commit boundary. Append the suite line, the gate verdicts and both hashes as dated notes under the current addendum; add a row to addendum 21 for anything you surfaced; append a dated line here; report. Nothing half-built.
+
+*Dated update, 2026-09-20 (sixth session; OneClick addendum 340):* C10 DONE —
+`L.crewActivity` (CR-043 PROPOSED): the crew page's activity from the crews'
+own ledgers (per crew three figures, the newest rows with stamps verbatim and
+the ledger's repeat count, rows per day ending at the STORE's newest day, each
+with its source), the incident / drill / quarantine from the health estate's
+own records, two ruled dated boundaries; `CREWLIVE`, the random sparks, the
+fictional incident, "41 s" and the literal heartbeat medians are gone. B-014's
+count was stale (102 controls, 2 honest toasts today). Baseline for the
+successor: sweep **391/0**, audit GREEN, mc_adapter GREEN, check_contract
+GREEN (62 required; 71 live), mc_render **GREEN PR1–PR23** (plants RED:
+probes, posts, check, inbox, learners, fl, crew); MC gate
+`scripts/mc_crew_activity.py` 300 GREEN / clock-day plant RED 300. Tier C is
+closed. Next: addendum 21's order from F2 (Q1 — `L.tasks` was NOT empty on
+2026-09-20: one task, the twelve draft CRs; start the diagnosis there), F3,
+F4 (allocator slot-score weights first), F5, F7; F13 (home-page literals) and
+F14 (sub-day stamps) are new rows in build order addendum 22. New trap: a
+forbidden-source entry must be grepped across the WHOLE page before listing —
+two crew-page literals also lived on the home page and the first run went RED
+on them. Suite line and hashes: ledger addendum 340's dated notes.

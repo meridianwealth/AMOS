@@ -647,3 +647,17 @@ existing disposition before raising a ruling), R3 (name the gap, build the
 gap not the check, never change a check in the same act). BUILD rows follow
 the per-build routine in `research/SUCCESSOR_PROMPT.md` §7. RULING and ACTION
 rows are Hussain's: implement the stated default, mark provisional, surface.
+
+
+# ADDENDUM 22 — 2026-09-20, sixth session: C10 DONE (addendum 21 row F1)
+
+| Item | Now |
+|---|---|
+| F1 · C10 crew activity surfaces | **DONE** — `L.crewActivity` (**CR-043 PROPOSED**): per crew three figures, the newest rows of its own ledger (stamp verbatim, repeat count) and rows per day ending at the store's newest day, each with its source; the incident, the drill and the quarantine from the health estate's own records; two ruled dated boundaries; `CREWLIVE`, the random sparks, the fictional incident, the "41 s" and the literal heartbeat medians are gone; MC gate `scripts/mc_crew_activity.py`; `research/R-C10-crew-activity.md` |
+| B-014's count | re-measured: 102 controls on the owner lens, 2 toasts (both honest "being built"); the register entry's basis was pre-C2 |
+| **F13 NEW** | the HOME page's own literal copy — "Everything is okay." (family lens) and "measured: median 6 m 40 s, worst 11 m 12 s" (the `ok` status narrative) — seen by C10's source scan, outside the crew page; same class as C10, a small bind to `L.status` / `L.alive` |
+| **F14 NEW** | sub-day activity per crew: the fabric ledger, the tester's progress ledger and the harness ledger stamp a DAY; a finer series needs the loops to stamp their rows (backend track) |
+| F2 Q1, F3 Q2, F4, F5, F7 | next, in addendum 21's order (note for F2: on 2026-09-20 `L.tasks` was NOT empty — one task, the 12 draft CRs awaiting signature; the diagnosis should start from that emit) |
+| F6, F8, F9, F10, F11, F12 | Hussain's / conditional, unchanged (F10: two listeners on 8787 counted again today, pids 11260 and 13204; nothing was posted) |
+
+*Dated note, 2026-09-20 (addendum 22, F13):* the home page also carries `one twitchy test quarantined — replacement · this week` (its own Degraded row, line 1350 of the page) — the same class; mc_render's first C10 run listed it and "Everything is okay." as forbidden source patterns and went RED on the HOME page's copies, so both were measured present and un-listed (A13). F13 now names three literals.

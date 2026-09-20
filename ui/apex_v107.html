@@ -2041,37 +2041,51 @@ const CREWD={
  MA:{loop:'Builds and examines strategies',parts:['Regime reader','Edge finder','Trial counter','The exam']},
  PR:{loop:'Trades on paper and proves it',parts:['Paper trader','Cost model','Promotion judge','Slot allocator']},
  HE:{loop:'Tests the machine itself',parts:['Health tester','Planted-failure drills','Quarantine','The watchdog']}};
-/* live activity engine — the Claude Code homage: verbs with a pulse */
-const CREWLIVE={
- LO:{verbs:['Squinting at listing 214 of 340…','Sniffing the volume trail on a new pair…','Screening a candidate — activity check first…','Weighing where tomorrow\u2019s attention goes…','Politely rejecting a meme coin…'],
-  stats:[['214/340','screened today'],['3.5%','first-pass rate'],['£3.10','cost per pass']],
-  log:[['14:02','Rejected MEME-4 — no underlying activity'],['12:15','Selected SOL-USD — screened ✓ → handed to Make'],['11:58','ETH volume series verified clean'],['09:30','Universe map refreshed — 340 listings'],['07:12','Data licences checked, all current'],['03:10','Came up clean after the nightly run']],
-  next:[['14:2x','Screening batch 215–260'],['15:0x','Weekly universe sweep completes']]},
- MA:{verbs:['Torturing variant M12-3 with data it has never seen…','Sharpening the exam…','Reading the regime — trending, still…','Drafting variant M12-5, margin 0.3%…','Counting trials so nobody fools themselves…'],
-  stats:[['8','variants in exam'],['3','failed & killed'],['62%'+sref('agree'),'finder\u2013exam agreement']],
-  log:[['13:55','M12-2 failed on unseen data — killed'],['13:41','from Look: SOL-USD → drafted variant M12-3'],['09:12','Regime read confirmed: trending'],['06:45','Exam data partitions re-sealed'],['03:12','Came up clean after the nightly run']],
-  next:[['16:0x','M12-3 verdict due'],['Fri','Bucket seeding at checkpoint']]},
- PR:{verbs:['Paying imaginary fees, precisely…','Counting pennies twice…','Filling an order at the worse price, on principle…','Reconciling the cost model against reality…','Refusing to round in our favour…'],
-  stats:[['0.096%','fees measured'],['0.10%','fees budgeted'],['100%','fills, pessimistic']],
-  log:[['14:05','from Make: M12-1 round-trip closed — costs inside budget'],['12:47','Slippage measured 0.06% vs 0.08% budget'],['10:20','Slot reserved for M12-3, pending its exam'],['08:02','Venue connection verified — 11 ms'],['03:15','Came up clean after the nightly run']],
-  next:[['15:3x','Cost model daily reconciliation'],['Fri','Family re-price lands']]},
- HE:{verbs:['Planting a failure to see who screams…','Poking the watchdog — it noticed in 41 s…','Auditing the auditors…','Holding a test set nobody else may touch…','Quarantining one twitchy test…'],
-  stats:[['142','checks at 03:04'],['41 s'+sref('catch41'),'last plant caught'],['2','amber, fixes dated']],
-  log:[['03:04','Full run complete — 2 amber, 0 red'],['02:10','Twitchy test quarantined'],['01:00','Planted failure drill: caught'],['00:30','Nightly sequence began — 142 checks queued']],
-  next:[['tonight','Nightly run 03:30'],['this week','Quarantined test replaced']]}};
+/* C10 (2026-09-20, CR-043): the crew page's activity is READ from L.crewActivity - three figures, the newest rows
+   of the crew's own ledger (stamps verbatim, a x-count where the ledger repeated itself) and rows per day ending
+   at the store's newest day, each served with its source file; the incident, the drill and the quarantine are the
+   harness ledger's and the authority ladder's own records. The literal engine this replaces (the CREWLIVE table: twelve
+   invented figures, clock-of-day log rows, invented next acts, a random pulse) drew the same day every day
+   (B-014's residual). The page draws what is served and assigns nothing. */
+const CA_ABSENT='L.crewActivity not emitted this tick \u2014 no activity is invented';
+function caKey(){return (typeof L!=='undefined'&&L.crewActivity)?L.crewActivity:null;}
+function caCrew(k){const K=caKey();return (K&&K.crews&&K.crews[k])||null;}
+function caMiss(k){return caKey()?('no store readable for '+k+' this tick \u2014 listed under absent'):CA_ABSENT;}
+function caStats(k){const c=caCrew(k);if(!c)return `<div class="statch"><span><small>${caMiss(k)}</small></span></div>`;
+ if(!c.stats.length)return `<div class="statch"><span><small>no figure served for ${k} \u2014 ${prbEsc((c.absent||[]).join('; '))}</small></span></div>`;
+ return `<div class="statch">${c.stats.map(s=>`<span title="${prbEsc(s[2])}"><b>${prbEsc(s[0])}</b><small>${prbEsc(s[1])}</small></span>`).join('')}</div>`;}
+function caLog(k){const c=caCrew(k);if(!c)return `<div class="wlog"><div><span>${caMiss(k)}</span></div></div>`;
+ if(!c.log.length)return `<div class="wlog"><div><span>no ledger row served for ${k}${c.absent&&c.absent.length?' \u2014 '+prbEsc(c.absent.join('; ')):''}</span></div></div>`;
+ return `<div class="wlog" id="log-${k}">${c.log.map(l=>`<div title="${prbEsc(l[2])}"><b>${prbEsc(l[0])}</b><span>${prbEsc(l[1])}${l[3]>1?' <i style="color:var(--faint)">\u00d7'+l[3]+'</i>':''}</span></div>`).join('')}</div>`;}
+function caSparkLabel(k){const c=caCrew(k);const a=c&&c.activity;if(!a)return `<div class="calbl" style="font-size:11px;color:var(--faint)">${c?'no dated rows served for an activity series':caMiss(k)}</div>`;
+ return `<div class="calbl" style="font-size:11px;color:var(--faint)" title="${prbEsc(a.src)}">${prbEsc(a.unit)} \u00b7 ${prbEsc(a.days[0])} \u2192 ${prbEsc(a.days[a.days.length-1])} \u00b7 newest day ${prbEsc(a.counts[a.counts.length-1])} row(s)${a.undated?' \u00b7 '+a.undated+' undated':''}</div>`;}
+function caBoundaries(k){const B=(typeof L!=='undefined'&&L.crewActivity&&Array.isArray(L.crewActivity.boundaries))?L.crewActivity.boundaries.filter(b=>b[0]===k):[];
+ if(!B.length)return '';return `<div class="wlog" style="border-top:none;padding-top:4px">${B.map(b=>`<div style="opacity:.75" title="${prbEsc(b[3])}"><b>${prbEsc(b[2])}</b><span>next: ${prbEsc(b[1])}</span></div>`).join('')}</div>`;}
+function caIncident(){const I=(typeof L!=='undefined'&&L.crewActivity&&L.crewActivity.incident)?L.crewActivity.incident:null;
+ if(!I)return `<div class="incid"><b>INCIDENT RECORD</b> ${CA_ABSENT}</div>`;
+ return `<div class="incid"><b>INCIDENT RECORD \u2014 THE HARNESS LEDGER\u2019S OWN ALARMS</b> newest: ${prbEsc(I.last)}<div class="fix"><b>${I.alarms==null?'alarm count not reporting':I.alarms+' alarm(s) on the ledger'}</b> \u00b7 last daemon start: ${prbEsc(I.last_start)} <small style="color:var(--faint)">(${prbEsc(I.src)}; ${prbEsc(I.start_src)})</small></div></div>`;}
+function caDrill(){const D=(typeof L!=='undefined'&&L.crewActivity)?L.crewActivity.drill:undefined;
+ if(D===undefined)return CA_ABSENT;if(D===null)return 'harness ledger absent \u2014 no drill record';
+ return `${prbEsc(D.outcome)} \u00b7 ${prbEsc(D.on||'undated')} \u00b7 ${prbEsc(D.detail)} \u00b7 ${D.count} drill receipt(s) on the ledger \u00b7 no store records how fast a plant was caught`;}
+function caQuarantine(){const Q=(typeof L!=='undefined'&&L.crewActivity)?L.crewActivity.quarantine:undefined;
+ if(Q===undefined)return CA_ABSENT;if(Q===null)return 'authority ladder absent \u2014 not reporting';
+ return `${Q.quarantined.length?Q.quarantined.length+' quarantined: '+prbEsc(Q.quarantined.join(', ')):'nothing quarantined'} \u00b7 ${Q.suites} suite(s) on the ladder \u00b7 ${Q.false_alarms} false alarm(s) \u00b7 rungs ${prbEsc(Object.entries(Q.rungs||{}).map(e=>e[0]+' '+e[1]).join(', ')||'none')}`;}
+function caDegraded(){const P=(typeof L!=='undefined'&&L.probes&&L.probes.crews)?L.probes.crews:null;if(!P)return row('Degraded lenses','L.probes not emitted this tick','not reporting');
+ const rows=[];for(const k in P)(P[k]||[]).forEach(p=>{if(p[1]==='wa'||p[1]==='dn')rows.push(row(k+' \u00b7 '+p[0],String(p[2]||'').slice(0,120),p[1]==='dn'?'failing':'watch',p[1]));});
+ return rows.join('')||row('No degraded lens','every graded lens on every crew reads ok on '+prbEsc(L.probes.day),'none');}
+function caPulse(){return (typeof L!=='undefined'&&L.heartbeats)?('pulses '+L.heartbeats.total+' \u00b7 missed '+L.heartbeats.missed):'no heartbeat store';}
 let crewT=null,CTI={};
-function crewTick(){if(PG!=='crew')return;  const feed=adCrewFeed();  let fi=0;  for(const k2 in CREWLIVE){CTI[k2]=((CTI[k2]||0)+1);   const e=document.getElementById('act-'+k2);if(e)e.textContent=feed[(CTI[k2]+fi++)%feed.length];   const b=document.getElementById('bt-'+k2);if(b)b.innerHTML='<span class="b"></span>'+(L.heartbeats?('pulses '+L.heartbeats.total+' · missed '+L.heartbeats.missed):'no heartbeat store');}}
+function crewTick(){if(PG!=='crew')return;  const feed=adCrewFeed();  let fi=0;  drawCrewSparks();for(const k2 in CREWD){CTI[k2]=((CTI[k2]||0)+1);   const e=document.getElementById('act-'+k2);if(e)e.textContent=feed[(CTI[k2]+fi++)%feed.length];   const b=document.getElementById('bt-'+k2);if(b)b.innerHTML='<span class="b"></span>'+(L.heartbeats?('pulses '+L.heartbeats.total+' · missed '+L.heartbeats.missed):'no heartbeat store');}}
 /* crewTick rebound 2026-09-16: the feed is adCrewFeed() — today's real checker words and watcher incident; the random 'beat N s' is dead (it measured nothing). */
-function drawCrewSparks(){document.querySelectorAll('.csp').forEach(cv=>{const k=cv.dataset.m;
- if(!cv._d)cv._d=Array.from({length:30},(_,i)=>50+Math.sin(i/3+k.charCodeAt(0))*18+Math.random()*10);
- cv._d.push(cv._d[cv._d.length-1]+(Math.random()-0.48)*8);cv._d.shift();
+function drawCrewSparks(){document.querySelectorAll('.csp').forEach(cv=>{const k=cv.dataset.m;const c=caCrew(k);const a=c&&c.activity;
  const dpr=window.devicePixelRatio||1;cv.width=cv.clientWidth*dpr;cv.height=34*dpr;
- const g=cv.getContext('2d');g.scale(dpr,dpr);const W=cv.clientWidth,H=34;
- const lo=Math.min(...cv._d),hi=Math.max(...cv._d);
+ const g=cv.getContext('2d');g.scale(dpr,dpr);const W=cv.clientWidth,H=34;g.clearRect(0,0,W,H);
  const cs=getComputedStyle(document.body);const AC=cs.getPropertyValue('--accent-hi').trim();
- g.strokeStyle=AC;g.lineWidth=1.6;g.beginPath();
- cv._d.forEach((v,i)=>{const x=i/(cv._d.length-1)*W;const y=H-4-(v-lo)/(hi-lo+1e-9)*(H-10);i?g.lineTo(x,y):g.moveTo(x,y);});g.stroke();
- g.fillStyle=AC;const lx=W-2,lv=cv._d[cv._d.length-1];g.beginPath();g.arc(lx-2,H-4-(lv-lo)/(hi-lo+1e-9)*(H-10),2.5,0,7);g.fill();});}
+ if(!a||!a.counts||!a.counts.length){g.fillStyle=cs.getPropertyValue('--faint').trim()||'#888';g.font='10px sans-serif';g.fillText(c?'no dated rows served':'L.crewActivity not emitted',2,H-12);return;}
+ const n=a.counts.length,hi=Math.max(1,...a.counts),bw=W/n;g.fillStyle=AC;
+ a.counts.forEach((v,i)=>{const h=v/hi*(H-8);g.fillRect(i*bw+1,H-2-h,Math.max(1,bw-2),h);});});}
+/* drawCrewSparks rebound 2026-09-20 (C10): the bars are L.crewActivity.crews[k].activity.counts - rows per day over the
+   eight days ending at the store's newest day; the seeded random walk (and its Math.random per tick) is gone. */
 const CHAIN=[
  ['LO','12:15','Selected SOL-USD','screened ✓ · activity verified · attention granted','handed to Make'],
  ['MA','13:41','Drafted variant M12-3 on SOL-USD','fire line +0.4% over the 20-bar average','entered the exam'],
@@ -2167,7 +2181,7 @@ function supBand(){const c=CREW.HE,d=CREWD.HE;
  return `<details class="supband"><summary><div class="row" style="padding:14px 16px">
  <span class="av2" style="background:linear-gradient(145deg,${c[0]},${c[1]})">HE</span>
  <span class="t">${c[2]} — the supervisor<small>does no trading work · only watches, restarts, quarantines</small>
- <span class="lact" style="margin:8px 0 0;padding:8px 11px"><span class="ldot"></span><i id="act-HE">${CREWLIVE.HE.verbs[0]}</i><span class="lb">LIVE</span></span></span>
+ <span class="lact" style="margin:8px 0 0;padding:8px 11px"><span class="ldot"></span><i id="act-HE">${prbEsc(adCrewFeed()[0])}</i><span class="lb">LIVE</span></span></span>
  <span class="c">›</span></div>
  <div style="padding:0 16px 10px 68px;margin-top:-6px">${probeDots('HE')}</div></summary>
  <div class="acc">
@@ -2175,11 +2189,11 @@ function supBand(){const c=CREW.HE,d=CREWD.HE;
   <b>ALIVE</b><span>a heartbeat on its deadline — silence for 15 min and this page screams. Failing → restart, on receipt.</span>
   <b>READY</b><span>able to do its job right now — fresh inputs, budget, connections. Failing → work is withheld, not killed.</span>
   <b>CORRECT</b><span>output verified true — exams on unseen data, planted failures, cost reconciliation. Failing → quarantine.</span></div>
- <div class="statch">${CREWLIVE.HE.stats.map(s=>`<span><b>${s[0]}</b><small>${s[1]}</small></span>`).join('')}</div>
- <canvas class="csp" data-m="HE" role="img" aria-label="Health activity"></canvas>
- <div class="wlog" id="log-HE">${CREWLIVE.HE.log.map(l=>`<div><b>${l[0]}</b><span>${l[1]}</span></div>`).join('')}</div>
- <div class="wlog" style="border-top:none;padding-top:4px;max-height:none">${CREWLIVE.HE.next.map(l=>`<div style="opacity:.65"><b>${l[0]}</b><span>next: ${l[1]}</span></div>`).join('')}</div>
- <div style="font-size:11px;color:var(--faint);padding-top:8px">And who watches the watchman? It plants failures against itself nightly — last one caught in 41 s. Full day retained above — scroll to the start.</div>
+ ${caStats('HE')}
+ <canvas class="csp" data-m="HE" role="img" aria-label="Health activity, rows per day"></canvas>${caSparkLabel('HE')}
+ ${caLog('HE')}
+ ${caBoundaries('HE')}
+ <div style="font-size:11px;color:var(--faint);padding-top:8px">And who watches the watchman? The planted-failure drill, from its own receipt: ${caDrill()}. Quarantine, from the authority ladder: ${caQuarantine()}.</div>
  </div></details>`;}
 /* PARTREP deleted 2026-09-19 (B-031): the frozen figure table (thirteen invented readings with clock-of-day stamps) was dead
    since the 2026-09-18 reorder and is gone; the report cards are crewCards() from L.probes.components (C2). */
@@ -2216,25 +2230,25 @@ function compInspect(k,no){const el=document.getElementById('srco');if(!el)retur
  el.classList.add('show');}
 function crewRow(k){const c=CREW[k],d=CREWD[k];const beat=L.parts.find(p=>k==='HE'?p[0]==='Health tester':true);
  return `<details class="grow"><summary><div class="row crewr"><span class="av2" style="background:linear-gradient(145deg,${c[0]},${c[1]})">${k}</span>
- <span class="t">${c[2]} <small style="display:inline;color:var(--faint)">· ${d.loop}</small><span class="lvline" id="act-${k}">${CREWLIVE[k].verbs[0]}</span></span>
- <span class="pres2" id="bt-${k}"><span class="b"></span>beat 8 s</span><span class="c">›</span></div>
+ <span class="t">${c[2]} <small style="display:inline;color:var(--faint)">· ${d.loop}</small><span class="lvline" id="act-${k}">${prbEsc(adCrewFeed()[0])}</span></span>
+ <span class="pres2" id="bt-${k}"><span class="b"></span>${caPulse()}</span><span class="c">›</span></div>
  <div style="padding:0 16px 10px 68px;margin-top:-6px">${probeDots(k)}</div></summary>
  <div class="acc">
- <div class="statch">${CREWLIVE[k].stats.map(s=>`<span><b>${s[0]}</b><small>${s[1]}</small></span>`).join('')}</div>
+ ${caStats(k)}
  <div style="font-size:10px;font-weight:700;letter-spacing:1.2px;color:var(--faint);margin:2px 0 6px">THE TOOLS — TAP ANY FOR ITS REPORT CARD</div>
  ${crewCards(k)}
- <canvas class="csp" data-m="${k}" role="img" aria-label="${c[2]} activity, last 30 intervals"></canvas>
- <div class="wlog" id="log-${k}">${CREWLIVE[k].log.map(l=>`<div><b>${l[0]}</b><span>${l[1]}</span></div>`).join('')}</div>
- <div class="wlog" style="border-top:none;padding-top:4px">${CREWLIVE[k].next.map(l=>`<div style="opacity:.65"><b>${l[0]}</b><span>next: ${l[1]}</span></div>`).join('')}</div>
+ <canvas class="csp" data-m="${k}" role="img" aria-label="${c[2]} activity, rows per day"></canvas>${caSparkLabel(k)}
+ ${caLog(k)}
+ ${caBoundaries(k)}
  ${k==='MA'?`<div style="margin-top:10px"><button class="btn t s" onclick="event.stopPropagation();shadowEnter()">Step into this role — shadow ›</button><span style="font-size:11px;color:var(--faint);margin-left:8px">their tools, your hands, zero risk</span></div>`
  :`<div style="margin-top:10px"><button class="btn t s" style="opacity:.55" onclick="event.stopPropagation();moment('${k==='LO'?'Shadow · Look — hunt the universe with the screens in your own hands. Being built.':'Shadow · Prove — the cost detective: chase every penny a fill loses. Being built.'}')">Step into this role<span style="font-size:9px;font-weight:800;letter-spacing:1px;margin-left:7px;border:1px solid var(--line-strong);border-radius:7px;padding:1px 6px;color:var(--faint)">SOON</span></button></div>`}
- <div style="font-size:11px;color:var(--faint);padding-top:8px">live view · demo cadence — production streams the real event bus</div></div></details>`;}
-function incidCard(){return `<div class="incid"><b>INCIDENT — YESTERDAY 14:10, RESOLVED</b>
- The paper trader stopped silently for 42 minutes: a config update flipped its enable flag, and the old build had no watchdog to notice.
- <div class="fix"><b>Fixed twice over:</b> the flag is now a ruled setting (W-R02 — any change needs a signature), and the watchdog\u2019s own liveness is drilled nightly with planted failures. This class of silence is now structurally impossible.</div></div>`;}
+ <div style="font-size:11px;color:var(--faint);padding-top:8px">every figure and row above is served with its source file (hover) · stamps are the rows\u2019 own · the page assigns nothing</div></div></details>`;}
+function incidCard(){return caIncident();}
+/* incidCard rebound 2026-09-20 (C10): the card is the harness ledger's newest AMBER/RED WATCH receipt and the last
+   daemon start, as emitted; the literal 42-minute incident and its two fixes existed in no record (B-014). */
 function cOwner(){const stale=L.heartbeats.missed;
  return `${habitChip('crew')}
- <div class="brief" style="display:flex;align-items:center;gap:10px"><span><b>Four crew, one guard</b> · ${stale?stale+' heartbeat(s) MISSED':'all heartbeats live'} · one incident, one new law</span>
+ <div class="brief" style="display:flex;align-items:center;gap:10px"><span><b>Four crew, one guard</b> · ${stale?stale+' heartbeat(s) MISSED':'all heartbeats live'} · ${(L.crewActivity&&L.crewActivity.incident&&L.crewActivity.incident.alarms!=null)?L.crewActivity.incident.alarms+' alarm(s) on the ledger':'alarm count not reporting'}</span>
  <span class="bellw" onclick="bellTog()" role="button" aria-label="Crew updates" tabindex="0">🔔<span class="ct">${POSTS.filter(p=>p.w!=='YOU').length}</span></span></div>
  ${bellPanel()}
  ${supBand()}
@@ -2248,25 +2262,25 @@ function cOwner(){const stale=L.heartbeats.missed;
  <div style="padding:10px 16px;font-size:11.5px;color:var(--faint)">Selected first, built second, proven third — and Health above them all, probing alive · ready · correct. Every handoff is a receipt.</div></div></div>
  <div class="gh">The watchdog — nothing off without a signed cause</div>
  <div class="grp">
- <details class="grow"><summary><div class="row"><span class="t">${L.parts.length} heartbeats, each with a deadline<small>a missed beat screams — deadline record ALV-D1: 15 min, measured median 6 m 40 s, worst 11 m 12 s</small></span><span class="val" style="color:var(--up)">✓ all live</span><span class="c">›</span></div></summary>
- <div class="acc">${L.parts.map(p=>`<div style="display:flex;justify-content:space-between;gap:8px;padding:6px 0;border-bottom:1px solid var(--line);font-size:12.5px"><span>${p[0]}<small style="color:var(--mut)"> · expect ${p[1]}</small></span><span style="color:var(--up)">${p[3]} · ${p[2]}</span></div>`).join('')}</div></details>
- <details class="grow"><summary><div class="row"><span class="t">Yesterday\u2019s incident<small>what happened, and the two fixes</small></span><span class="val" style="color:var(--up)">resolved</span><span class="c">›</span></div></summary>
+ <details class="grow"><summary><div class="row"><span class="t">${L.parts.length} parts, each with a cadence<small>${L.alive?prbEsc(L.alive.deadline)+' \u00b7 '+prbEsc(L.alive.median)+' \u00b7 '+prbEsc(L.alive.worst):'L.alive not emitted this tick'}</small></span><span class="val" style="color:${L.parts.every(p=>p[3]==='live')?'var(--up)':'var(--dn)'}">${L.parts.filter(p=>p[3]==='live').length}/${L.parts.length} live</span><span class="c">›</span></div></summary>
+ <div class="acc">${L.parts.map(p=>`<div style="display:flex;justify-content:space-between;gap:8px;padding:6px 0;border-bottom:1px solid var(--line);font-size:12.5px"><span>${p[0]}<small style="color:var(--mut)"> · expect ${p[1]}</small></span><span style="color:${p[3]==='live'?'var(--up)':'var(--dn)'}">${p[3]} · ${p[2]}</span></div>`).join('')}</div></details>
+ <details class="grow"><summary><div class="row"><span class="t">Incident record<small>the harness ledger\u2019s newest alarm and the last daemon start</small></span><span class="val" style="color:var(--mut)">${(L.crewActivity&&L.crewActivity.incident)?(L.crewActivity.incident.alarms==null?'not reporting':L.crewActivity.incident.alarms+' on record'):'not emitted'}</span><span class="c">›</span></div></summary>
  <div class="acc">${incidCard()}</div></details>
  </div>${GH('Spec \u2194 code drift \u2014 walked nightly by the drift surveyor')}
  ${driftPanel()}
  `;}
 function cEngineer(){return `
- <div class="brief"><b>${L.parts.length} heartbeats · 0 missed</b> · watchdog drilled nightly · last plant caught in 41 s</div>
+ <div class="brief"><b>${L.parts.length} parts · ${L.heartbeats?L.heartbeats.missed+' missed':'no heartbeat store'}</b> · drill: ${caDrill()}</div>
  <div class="gh">Heartbeat board</div>
  <div class="grp mono">${L.parts.map(p=>row(p[0],'expect '+p[1],p[3]+' · '+p[2],p[3]==='live'?'up':'dn')).join('')}</div>
  <div class="gh">Degraded — named fix, dated</div>
- <div class="grp">${row('Cost model','one family at 1.3× — re-price lands','Fri','wa')}${row('Health tester','one twitchy test quarantined — replacement','this week','wa')}</div>
+ <div class="grp">${caDegraded()}</div>
  <div class="gh">Incident record</div>
  <div class="grp"><div style="padding:12px 16px">${incidCard()}</div></div>
  <div class="gh">Single points of failure — the honest register</div>
- <div class="grp">${row('The scholar\u2019s signature','by design — the constitution wants this bottleneck','accepted')}
- ${row('Vetted venue feed','second venue contracted, untested until pilot','known','wa')}
- ${row('You','the Mirror prices your deferrals; the guide works the queue','managed')}</div>`;}
+ <div class="grp">${row('Single points of failure','no register of single points of failure is emitted; none is invented here','not emitted')}
+
+</div>`;}
 function cScholar(){return `
  <div class="brief"><b>What the crew can and cannot do</b> — boundaries by architecture</div>
  <div class="mand"><h4>CAPABILITY BOUNDARIES</h4>
@@ -2285,12 +2299,12 @@ function cInvestor(){return `
  ${row('Prove — trades paper, measures honestly','cannot promote itself; the judge decides','separated')}
  ${row('Health — tests everything above','holds one test set the others never see','independent','up')}</div>
  <div class="gh">Incident response, on record</div>
- <div class="grp">${row('42-minute silent stop → detected class eliminated','one incident produced one new law (W-R02) within a day','proven','up')}
- ${row('Watchdog drilled nightly with planted failures','last plant caught in 41 seconds','measured','up')}
- ${row('You can watch it think','live activity per crew member, unedited — transparency as the product','open the crew','up')}</div>`;}
+ <div class="grp">${row('Incident record','the harness ledger\u2019s newest alarm: '+((L.crewActivity&&L.crewActivity.incident)?prbEsc(String(L.crewActivity.incident.last).slice(0,140)):'not emitted'),'on record')}
+ ${row('Planted-failure drill','from its own receipt: '+caDrill(),'receipted')}
+ ${row('You can watch it think','the crews\u2019 own ledger rows, stamps verbatim — transparency as the product','open the crew','up')}</div>`;}
 function cFamily(){return `
  <div class="hero" style="padding-top:30px;text-align:center"><div style="font-size:15px;color:var(--mut)">Four helpers work the machine, day and night.</div>
- <div class="sub" style="margin-top:10px">A guard watches them all — and the guard is tested too.<br>Everything is okay.</div></div>`;}
+ <div class="sub" style="margin-top:10px">A guard watches them all — and the guard is tested too.<br>The machine\u2019s own word for itself today: <b>${prbEsc((typeof L!=='undefined'&&L.status)||'not emitted')}</b>.</div></div>`;}
 /* ============ v57: Gaps & adjust ============ */
 /* ============ v58: modes — Paper · Sprint · Live(gated) · All flat ============ */
 let TMODE='paper',FLAT=null,FIRES=[{t:'14:02',tx:'M12-3 fired on SOL — trial 41 counted · costs 0.09%'},{t:'11:38',tx:'M12-3 fired on SOL — trial 40 counted · exit rule closed it +0.3%'},{t:'09:51',tx:'Breakout family passed the morning screen — armed'}];
@@ -2734,8 +2748,6 @@ const SRC={
  app:{cl:'Every appetite level is a fraction of caps the exam itself earned — none can exceed them.',src:'Envelope rule E-01 + per-family caps from measured exam edges',gr:'A · rule-derived',as:'re-checked at every order',vf:['See the owning rules',"nav('rules')"]},
  pot:{cl:'£13,420 saved toward the £100,000 goal.',src:'The money ledger — sum of every signed deposit and fill',gr:'A · measured',as:'live',vf:['Open the receipts',"nav('rules')"]},
  fees:{cl:'Costs measured at 0.096% all-in, against a 0.10% budget.',src:'The cost model — reconciled against every real fill, daily',gr:'A · measured',as:'14:05 today',vf:['See the reconciliation log',"nav('crew')"]},
- agree:{cl:'Finder and exam agree 62% of the time.',src:'The exam ledger — every verdict on data the finder never saw',gr:'A · measured',as:'this batch',vf:['Watch Make work',"nav('crew')"]},
- catch41:{cl:'The last planted failure was caught in 41 seconds.',src:'The watchdog drill log — a failure is planted nightly, on purpose',gr:'A · measured',as:'03:04 today',vf:['Open the drill record',"nav('crew')"]},
  eta:{cl:'The deposit-only road is arithmetic: (100,000 − 13,420) ÷ your monthly deposit.',src:'A formula, not a forecast — you can check it on paper',gr:'A · arithmetic',as:'recomputed live',vf:['Change the inputs',"nav('gaps')"]},
  lvl:{cl:'Entry and exit levels derive from the 20-bar average, ±0.4%.',src:'The rule as ratified — verify any level against the chart above it',gr:'A · rule-derived',as:'every tick',vf:['Show why it decides',"whyTog&&whyTog()"]},
  buildtest:{cl:'Strategies are built on a small slice of history and judged on the much larger remainder — and must be profitable in both.',src:'House method — a small build resists memorising; a long test resists luck',gr:'A · house method',as:'every exam',vf:['See it applied','nav(\'shadow\')']},

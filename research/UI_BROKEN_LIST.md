@@ -3631,3 +3631,80 @@ finding this surface exists to make visible.
 
 **Recorded, not built:** a lessons-resolution mechanism; the H33 root ↔ gap
 class mapping (a ruling); retiring `remedy` / `effects` (a CR).
+
+# DISPOSITIONS — 2026-09-20, sixth session: C10 the crew page's activity from the crews' own ledgers
+
+## B-014 / C10 — FIXED (CR-043 PROPOSED): the register's count was stale; the residual was the literal STATE around the controls, and every piece of it now reads a store or states its absence
+
+**Measured before building** (`research/R-C10-crew-activity.md`): the owner
+lens carries **102 controls, 2 of them `moment()`** — both the "Step into this
+role · SOON" shadow buttons whose toast says *Being built* (honest). The 24
+toasts the register counted were the report-card buttons C2 replaced. What
+remained was the literal state drawn around them: the `CREWLIVE` engine
+(twelve invented figures — "214/340 screened today", "£3.10 cost per pass",
+"62% finder–exam agreement" with a source chip graded *A · measured*, "142
+checks at 03:04", "41 s last plant caught" with a source chip; twenty-one log
+rows with clock-of-day stamps; eight invented next acts), four random
+sparklines (`Math.random` per tick, "last 30 intervals"), an incident card
+describing a 42-minute stop that no record holds (`L.heartbeats.lastIncident`
+reads "none on record"; the harness ledger carries 6 real WATCH alarms the page
+never showed), a heartbeat row printing "median 6 m 40 s, worst 11 m 12 s" while
+`L.alive` carries the measured 5.0 min, "✓ all live" fixed green, the engineer's
+"one twitchy test quarantined · this week" (the authority ladder quarantines
+nothing) and three SPOF rows with no store, the investor's "42-minute" and "41
+seconds" rows, the family lens's "Everything is okay." on a day `L.status` reads
+*attention*. Every one has a store or an honest absence: the fabric ledger,
+the judged cells, the tester's progress ledger, the harness ledger (30
+`Q17.C1.drill` receipts — newest GREEN "all planted defects caught and
+attributed", no timing recorded anywhere), the authority ladder (4 suites, all
+AMBER_ONLY), the daemon start log; two ruled dated boundaries derived from
+store dates.
+
+**Built (OneClick):** `reporting/crew_activity.py` (per crew `stats` × 3 with
+source, `log` newest rows with stamp verbatim and the ledger's repeat count,
+`activity` rows per day over the eight days ending at the STORE's newest day;
+`incident`, `drill`, `quarantine`, `boundaries`; every absence listed, never
+drawn; no clock anywhere) → `L.crewActivity` with a stated absence; pins +9
+(`tests/test_crew_activity.py`); MC gate `scripts/mc_crew_activity.py` (300
+worlds GREEN: no-clock, counts-and-window, absent-never-drawn, incident-newest,
+drill-newest; `--plant-clock-day` RED in 300 of 300). The elevated ensure
+restarted the emitter onto the code unasked: the live emit carried the key at
+seq 7264 (17:50:53), 71 keys.
+
+**Built (charter):** `CREWLIVE` deleted; `caStats / caLog / caSparkLabel /
+caBoundaries / caIncident / caDrill / caQuarantine / caDegraded / caPulse` read
+the key; `drawCrewSparks` draws the served counts (no random); `incidCard` is
+the ledger's newest alarm; the heartbeat row reads `L.alive` and counts the
+emitted part states; the engineer's degraded rows read `L.probes` and the SPOF
+register states its absence; the investor's rows read the drill and the
+incident; the family lens prints `L.status`; the `agree` / `catch41` source
+chips went with their figures; the "demo cadence" footer is gone. Sweep +15
+(376 → 391); mc_render PR23 + `--plant-crew` (the drill line printing "caught
+in 41 s" — the B-037 class); seven source-scanned forbidden literals; CR-043
+PROPOSED; `verify/research/live_proof_c10.js`.
+
+**Live (emit 2026-09-20, fold on the real stores):** LO 1,124 looks recorded
+2026-09-20 · 64 targeting rows · 4,778 presence records; MA 10 cells judged
+2026-09-20 · 0 final passes · sample_sufficiency failed most (×10); PR 18 cycles
+recorded · 0 admitted · paper book REFUSED 7 · HOLDING_AT_T1 5; HE 683
+receipts graded · checkers 2 fine · 4 watch · 2 failing · 440 work orders OPEN;
+activity per day LO 1,008 → 1,645, MA 86 → 10, PR 25 → 18, HE 267 → 683;
+incident newest 2026-09-18 AMBER WATCH.funnel_creation (6 alarms on the
+ledger; last daemon start 2026-09-16); drill GREEN 2026-09-20 (30 receipts);
+nothing quarantined; boundaries HE 2026-09-27, MA 2026-10-01. The verdicts
+and the live proof: dated notes in ledger addendum 340.
+
+**Recorded, not built:** the SHADOW page's literals (D-1 deferral); the two
+SOON buttons (honest); sub-day activity for three crews (their ledgers stamp a
+day); the acceptance matrix's timing (no store); a SPOF register (no store);
+the home page's own "Everything is okay." and "measured: median 6 m 40 s"
+copy (lines outside the crew page, seen by the source scan and left — a
+home-page item for the register); `CHAIN` / `chainCard` (dead, never called).
+
+**Prediction misses, each a finding:** my own comment named the deleted
+engine and tripped the patch's own final assert (the assert now matches the
+identifier forms); the "Everything is okay" and "6 m 40 s" literals also live
+on the home page and in the in-page fixture, so the page-wide assert was
+scoped to the crew page's own count; the first sweep check for the heartbeat
+row was aimed at a phrase another page also renders and was re-aimed at the
+row's own text.

@@ -175,6 +175,44 @@ const T=`;var FP="__FILE__";(function(){
   delete L.failureLearning;render();h=document.getElementById('main').innerHTML;
   ok(h.includes('L.failureLearning not emitted this tick'),'with the key absent the shelf states it (C9)');
   L.failureLearning=was;PG=wasPG;render();})();
+ // C10 (2026-09-20, CR-043): the crew page's activity is read from L.crewActivity - figures, log rows and the
+ // rows-per-day series with their sources; the incident, the drill and the quarantine as emitted; the heartbeat row
+ // reads L.alive; the engineer's degraded rows read L.probes; the family lens prints L.status; an absent key is stated.
+ (function(){var was=L.crewActivity,wasA=L.alive,wasP=L.probes,wasS=L.status,wasPG=PG,wasL=LENS;
+  L.crewActivity={on:'2026-09-20',absent:['MA'],note:'n',
+   crews:{LO:{stats:[['17','looks recorded 2026-09-20','data/prospecting/fabric_ledger.jsonl']],
+              log:[['2026-09-18','LOOK \u00b7 C10 planted log row','data/prospecting/fabric_ledger.jsonl',3]],
+              activity:{days:['2026-09-13','2026-09-14','2026-09-15','2026-09-16','2026-09-17','2026-09-18','2026-09-19','2026-09-20'],counts:[1,2,3,4,5,6,7,8],unit:'rows per day',newest:'2026-09-20',undated:0,src:'data/prospecting/fabric_ledger.jsonl'},absent:[]},
+          PR:{stats:[],log:[],activity:null,absent:['tester progress (cycles, intake)']},
+          HE:{stats:[['9','receipts graded 2026-09-20','data/health/full_assurance_report.json']],log:[],activity:null,absent:[]}},
+   incident:{last:'2026-09-18 \u00b7 AMBER WATCH.funnel_creation \u00b7 C10 planted alarm',alarms:2,src:'data/health/harness_ledger.jsonl',last_start:'2026-09-16T14:54:39 loop_tester: STARTED headless',start_src:'data/health/daemon_starts.log'},
+   drill:{on:'2026-09-20',outcome:'GREEN',detail:'C10 planted drill detail',question:'Q17.C1.drill',count:30,src:'data/health/harness_ledger.jsonl'},
+   quarantine:{suites:4,quarantined:['q.suite'],rungs:{AMBER_ONLY:3,QUARANTINED:1},false_alarms:2,src:'data/health/authority_ladder.json'},
+   boundaries:[['HE','heavy suites for every checker (weekly boundary)','2026-09-27','Sunday after the report'],['MA','tier split re-ruled from survival (phase boundary)','2026-10-01','phase_calendar']]};
+  L.alive={deadline:'5 min ruled',median:'C10 planted median',worst:'C10 planted worst'};
+  L.probes={day:'2026-09-20',crews:{PR:[['correct','dn','C10 planted failing lens detail'],['alive','ok','fine']]},components:{}};
+  L.status='attention';
+  LENS='owner';PG='crew';render();var h=document.getElementById('main').innerHTML;
+  ok(h.includes('>17<')&&h.includes('looks recorded 2026-09-20')&&h.includes('data/prospecting/fabric_ledger.jsonl'),'a crew figure renders as served with its label and its source file (C10)');
+  ok(h.includes('C10 planted log row')&&h.includes('<b>2026-09-18</b>')&&h.includes('\u00d73'),'a log row prints the row\u2019s own stamp verbatim and the ledger\u2019s repeat count (C10)');
+  ok(h.includes('rows per day')&&h.includes('2026-09-13 \u2192 2026-09-20')&&h.includes('newest day 8 row(s)'),'the activity series label states the unit, the window\u2019s own days and the newest count (C10)');
+  ok(h.includes('C10 planted alarm')&&h.includes('2 alarm(s) on the ledger')&&h.includes('2026-09-16T14:54:39'),'the incident card is the ledger\u2019s newest alarm, its count and the last daemon start, as emitted (C10)');
+  ok(h.includes('C10 planted drill detail')&&h.includes('30 drill receipt(s)')&&h.includes('no store records how fast a plant was caught'),'the drill line is the receipt\u2019s own words and says no timing exists (C10)');
+  ok(h.includes('1 quarantined: q.suite')&&h.includes('2 false alarm(s)'),'the quarantine line names the quarantined suite from the ladder (C10)');
+  ok(h.includes('next: heavy suites for every checker')&&h.includes('<b>2026-09-27</b>'),'a ruled dated boundary renders with its date (C10)');
+  ok(h.includes('no store readable for MA this tick')&&h.includes('no figure served for PR'),'a crew or a part with no store says so and draws nothing (C10)');
+  ok(h.includes('C10 planted median')&&h.includes('C10 planted worst')&&h.includes('parts, each with a cadence')&&h.includes('/'+L.parts.length+' live</span>'),'the heartbeat row reads L.alive and counts the emitted part states (C10)');
+  ok(h.split('C10 planted').length-1>=5,'every planted value reached the page (C10)');
+  LENS='engineer';render();h=document.getElementById('main').innerHTML;
+  ok(h.includes('C10 planted failing lens detail')&&h.includes('PR \u00b7 correct')&&h.includes('no register of single points of failure is emitted'),'the engineer\u2019s degraded rows read L.probes and the SPOF register states its absence (C10)');
+  LENS='investor';render();h=document.getElementById('main').innerHTML;
+  ok(h.includes('Planted-failure drill')&&h.includes('C10 planted drill detail')&&h.includes('C10 planted alarm'),'the investor lens reads the drill receipt and the incident record (C10)');
+  LENS='family';render();h=document.getElementById('main').innerHTML;
+  ok(h.includes('<b>attention</b>')&&!h.includes('Everything is okay'),'the family lens prints the machine\u2019s own status word (C10)');
+  LENS='owner';delete L.crewActivity;render();h=document.getElementById('main').innerHTML;
+  ok(h.includes('L.crewActivity not emitted this tick'),'with the key absent the crew rows state it and invent nothing (C10)');
+  ok(src.indexOf('const CREWLIVE')<0&&src.indexOf('beat 8 s')<0&&src.indexOf('demo cadence')<0&&src.indexOf('Math.random()*10')<0&&src.indexOf('caught in 41 s')<0&&src.indexOf('YESTERDAY 14:10')<0,'the literal activity engine, the random pulse and the fictional incident are gone from the source (C10)');
+  L.crewActivity=was;L.alive=wasA;L.probes=wasP;L.status=wasS;PG=wasPG;LENS=wasL;render();})();
  // B-080 (2026-09-19): the four non-owner feed lenses read emitted keys; an absent key is stated; no literal narrative.
  (function(){var wasR=L.runs,wasW=L.workorders,wasT=L.tasks;
   L.runs=Object.assign({},L.runs||{},{recent:[{id:'run-b080',cmd:'CMD-007',title:'Check a component',state:'verified',t:'2026-09-19T13:13:48',detail:'artefact witnessed'}]});

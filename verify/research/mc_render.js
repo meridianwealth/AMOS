@@ -61,6 +61,7 @@ const PLANT_POSTS = process.argv.includes("--plant-posts");
 const PLANT_CHECK = process.argv.includes("--plant-check");
 const PLANT_LEARNERS = process.argv.includes("--plant-learners");
 const PLANT_FL = process.argv.includes("--plant-fl");
+const PLANT_CREW = process.argv.includes("--plant-crew");
 const PLANT_INBOX = process.argv.includes("--plant-inbox");
 
 const PAGES = ["home", "feed", "ops", "parts", "rules", "const", "strat",
@@ -133,6 +134,15 @@ const FORBIDDEN_SRC = [
   ["eta:'~", "C1 unmeasured ETA literals on the command rows (the measured last duration renders now)"],
   ["the Mirror reprices tonight", "B-036 the post-signature promise of a repricing no key performs"],
   ["Adjusted plan:", "B-036 the free-text plan sentence (the plan is a structured record now)"],
+  // C10 (2026-09-20): the crew page's literal activity engine and its fictions - inside collapsed <details> or under
+  // the engineer / investor / family lenses, so source-scanned (A13: listed where it can be measured).
+  // Two literals C10 removed from the crew page ("Everything is okay.", "one twitchy test quarantined") ALSO live on
+  // the home page and are NOT listed: measured present there before listing (A13) - build order F13.
+  ["const CREWLIVE", "C10 the literal activity engine (twelve invented figures, clock-of-day log rows, a random pulse)"],
+  ["YESTERDAY 14:10, RESOLVED", "C10 the fictional 42-minute incident (the ledger reads none on record)"],
+  ["last plant caught in 41", "C10 a timing no store carries (the drill receipt has outcome and words only)"],
+  ["measured median 6 m 40 s", "C10 a heartbeat median the estate does not measure (L.alive carries the measured one)"],
+  ["demo cadence", "C10 the crew row's own admission that its view was a demo"],
   ["is build order A3b", "A3b the stated absence of the per-strategy stop-out (emitted now, CR-034)"],
   ["58 raw attempts", "B-046 invented registry figure in the topic shelf's prose"],
   // D2 (2026-09-19): the records shelves render inside the desk PANEL, which PR1a does not open, so these
@@ -201,6 +211,15 @@ if (PLANT_LEARNERS) {
   if (planted === uiBackup) { console.error("FAIL: learners plant did not apply"); process.exit(1); }
   fs.writeFileSync(UI, planted);
   console.log("(planted defect active: an unmeasured learner answer ticks - C3)");
+}
+if (PLANT_CREW) {
+  uiBackup = fs.readFileSync(UI, "utf-8");
+  // C10 replant: the drill line prints the literal "caught in 41 s" instead of the receipt's own words - the B-037
+  // class put back on the crew page (a figure no store carries).
+  const planted = uiBackup.replace("return `${prbEsc(D.outcome)} \\u00b7 ${prbEsc(D.on||'undated')} \\u00b7 ${prbEsc(D.detail)}", "return `caught in 41 s \\u00b7 ${prbEsc(D.outcome)}");
+  if (planted === uiBackup) { console.error("FAIL: crew plant did not apply"); process.exit(1); }
+  fs.writeFileSync(UI, planted);
+  console.log("(planted defect active: the drill line prints a literal timing no store carries - C10)");
 }
 if (PLANT_FL) {
   uiBackup = fs.readFileSync(UI, "utf-8");
@@ -993,6 +1012,56 @@ async function pr22(page){
   await settle(page);
 }
 
+// PR23 CREW ACTIVITY (C10, CR-043). A served L.crewActivity drives the crew page: each crew's figures with their
+// labels, the newest log row's own stamp and repeat count, the activity label from the served counts, the incident
+// card, the drill line (the receipt's words, no timing), the quarantine line, a dated boundary; a crew with no
+// store says so; the family lens prints L.status; with the key deleted every crew row states it. Plant: --plant-crew.
+async function pr23(page){
+  const L = JSON.parse(JSON.stringify(baseL));
+  const days = ["2026-09-13","2026-09-14","2026-09-15","2026-09-16","2026-09-17","2026-09-18","2026-09-19","2026-09-20"];
+  L.crewActivity = { on: "2026-09-20", absent: ["MA"], note: "n",
+    crews: { LO: { stats: [["17", "looks recorded 2026-09-20", "data/prospecting/fabric_ledger.jsonl"]],
+                   log: [["2026-09-18", "LOOK \u00b7 PR23 planted log row", "data/prospecting/fabric_ledger.jsonl", 3]],
+                   activity: { days, counts: [1,2,3,4,5,6,7,8], unit: "rows per day", newest: "2026-09-20", undated: 0, src: "data/prospecting/fabric_ledger.jsonl" }, absent: [] },
+             PR: { stats: [], log: [], activity: null, absent: ["tester progress (cycles, intake)"] },
+             HE: { stats: [["9", "receipts graded 2026-09-20", "data/health/full_assurance_report.json"]], log: [], activity: null, absent: [] } },
+    incident: { last: "2026-09-18 \u00b7 AMBER WATCH.funnel_creation \u00b7 PR23 planted alarm", alarms: 2, src: "data/health/harness_ledger.jsonl", last_start: "2026-09-16T14:54:39 loop_tester: STARTED headless", start_src: "data/health/daemon_starts.log" },
+    drill: { on: "2026-09-20", outcome: "GREEN", detail: "PR23 planted drill detail", question: "Q17.C1.drill", count: 30, src: "data/health/harness_ledger.jsonl" },
+    quarantine: { suites: 4, quarantined: ["q.suite"], rungs: { AMBER_ONLY: 3, QUARANTINED: 1 }, false_alarms: 2, src: "data/health/authority_ladder.json" },
+    boundaries: [["HE", "heavy suites for every checker (weekly boundary)", "2026-09-27", "Sunday after the report"]] };
+  L.status = "attention";
+  serve(L);
+  await page.reload({ waitUntil: "load" });
+  await page.evaluate(() => { try { setLens('owner'); nav('crew'); } catch(e){} });
+  await settle(page);
+  const r = await page.evaluate(() => { const h = document.getElementById('main').innerHTML;
+    return { stat: h.includes(">17<") && h.includes("looks recorded 2026-09-20") && h.includes("data/prospecting/fabric_ledger.jsonl"),
+             log: h.includes("PR23 planted log row") && h.includes("<b>2026-09-18</b>") && h.includes("\u00d73"),
+             act: h.includes("rows per day") && h.includes("2026-09-13 \u2192 2026-09-20") && h.includes("newest day 8 row(s)"),
+             inc: h.includes("PR23 planted alarm") && h.includes("2 alarm(s) on the ledger") && h.includes("2026-09-16T14:54:39"),
+             drill: h.includes("PR23 planted drill detail") && h.includes("30 drill receipt(s)") && h.includes("no store records how fast a plant was caught") && !h.includes("caught in 41"),
+             quar: h.includes("1 quarantined: q.suite") && h.includes("2 false alarm(s)"),
+             bound: h.includes("next: heavy suites for every checker") && h.includes("<b>2026-09-27</b>"),
+             miss: h.includes("no store readable for MA this tick") && h.includes("no figure served for PR") }; });
+  for (const [k, msg] of [["stat", "a served figure does not render with its label and source"], ["log", "the newest log row does not print its own stamp and repeat count"],
+       ["act", "the activity label does not state the served window and newest count"], ["inc", "the incident card is not the served alarm, count and daemon start"],
+       ["drill", "the drill line is not the receipt's own words without a timing"], ["quar", "the quarantine line does not name the quarantined suite"],
+       ["bound", "a dated boundary does not render"], ["miss", "a crew or part with no store does not say so"]]) if (!r[k]) fail("PR23", msg);
+  await page.evaluate(() => { try { setLens('family'); nav('crew'); } catch(e){} });
+  await settle(page);
+  const f = await page.evaluate(() => document.getElementById('main').innerHTML.includes("<b>attention</b>"));
+  if (!f) fail("PR23", "the family lens does not print the served status word");
+  delete L.crewActivity;
+  serve(L);
+  await page.reload({ waitUntil: "load" });
+  await page.evaluate(() => { try { setLens('owner'); nav('crew'); } catch(e){} });
+  await settle(page);
+  const c = await page.evaluate(() => document.getElementById('main').innerHTML);
+  if (!c.includes("L.crewActivity not emitted this tick")) fail("PR23", "with L.crewActivity absent the crew rows do not state it");
+  await page.evaluate(() => { try { setLens('owner'); } catch(e){} });
+  await settle(page);
+}
+
 // ---------- main ----------
 (async () => {
   if (!(await waitUp())) { console.error("FAIL: bridge did not come up on port " + PORT); restore(); bridge.kill(); process.exit(1); }
@@ -1030,6 +1099,7 @@ async function pr22(page){
     await pr20(page);
     await pr21(page);
     await pr22(page);
+    await pr23(page);
   } finally {
     await browser.close(); bridge.kill(); restore();
     try { fs.rmSync(scratch, { recursive: true, force: true }); } catch(e){}
@@ -1041,5 +1111,5 @@ async function pr22(page){
     console.log(`MC-RENDER RED — ${failures.length} violation(s) (${shown.length} distinct); replay from seed ${SEED}`);
     process.exit(1);
   }
-  console.log(`MC-RENDER GREEN — seed ${SEED}, N=${N} PR1 trials, PR2 over ${Object.keys(baseL).length-1} keys x ${PAGES.length} pages, PR3 sensitivity, PR4 identity, PR5 vocab (${VOCAB.length} states + 1 unknown), PR6 vault (${(baseL.vault&&baseL.vault.sections||[]).length} sections), PR7 keying, PR8 walk, PR9 approval, PR10 register, PR11 desk routes, PR12 run room, PR13 plan, PR14 stop-outs, PR15 depth, PR16 lessons, PR17 probes, PR18 posts, PR19 check, PR20 inbox, PR21 learners, PR22 failure learning`);
+  console.log(`MC-RENDER GREEN — seed ${SEED}, N=${N} PR1 trials, PR2 over ${Object.keys(baseL).length-1} keys x ${PAGES.length} pages, PR3 sensitivity, PR4 identity, PR5 vocab (${VOCAB.length} states + 1 unknown), PR6 vault (${(baseL.vault&&baseL.vault.sections||[]).length} sections), PR7 keying, PR8 walk, PR9 approval, PR10 register, PR11 desk routes, PR12 run room, PR13 plan, PR14 stop-outs, PR15 depth, PR16 lessons, PR17 probes, PR18 posts, PR19 check, PR20 inbox, PR21 learners, PR22 failure learning, PR23 crew activity`);
 })().catch(e => { console.error("HARNESS ERROR:", e.message); restore(); bridge.kill(); process.exit(1); });
