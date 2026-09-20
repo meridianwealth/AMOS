@@ -615,3 +615,35 @@ if the replay is ever read as more than a read-only sensitivity.
 | C10 read-only inspectors | next (the last Tier C item) |
 | Q1 / Q2, B-016's evidence-points currency, B-076 (Hussain) | open |
 | CR-031 … CR-042 signatures | Hussain |
+
+
+# ADDENDUM 21 — 2026-09-20: the follow-ups C3 and C9 surfaced, consolidated in one place
+
+*Why this addendum exists:* the items below were on the record but scattered
+across two research notes' "recorded, not built" sections, two CRs' "surfaced"
+sections and two ledger addenda; addendum 20 named only C10, Q1/Q2, B-016,
+B-076 and the CRs. A successor working from this file alone would have missed
+five of them. Each row names its class, what exists today, where it was first
+recorded, and a default order (a default, not a ruling — Hussain may reorder).
+
+| # | Item | Class | What exists today (measured) | Where it was surfaced | Default order |
+|---|---|---|---|---|---|
+| F1 | **C10 · crew shadow surfaces** (B-014) | BUILD, research first | 26 crew-page controls are `moment()` toasts; `CREWLIVE` is a literal pulse engine on the same row | build order Tier C; R-C5C6 §6; R-C2 §6 | next session |
+| F2 | **Q1 · why `L.tasks` is always empty** (B-026) | DIAGNOSIS, may become a build | the queue is honestly empty (`adPending` admits only real diffs); no store explains why no task is emitted | build order "Open questions carried" | after C10 |
+| F3 | **Q2 · per-part measurement coverage** (B-031) | MEASUREMENT | unmatched parts read "not measured"; how many of the registry's parts are measured is itself unmeasured | build order "Open questions carried" | after C10 |
+| F4 | **Five spec learners with no analyzer** — edge map regime weights, family conventions, allocator slot-score weights, owner calibration (Train), goal contract versions | BUILD ×5, each its own research | `bg_regime_dials.json` all 0.0 with no history; no family-conventions store; 0 allocator batches in `data/tester/telemetry.jsonl`; no owner-calibration series; `goal_contract.json` has versions but no update rule to grade | R-C3 §1/§6; CR-041 "Surfaced"; `L.learnerCards.unmeasured_learners` names them live | one per session, allocator slot-score weights first (its scheduler exists: `testing/scheduler.py`) |
+| F5 | **A lessons-resolution mechanism** | BUILD, research first | 949 REAL lessons filed, `resolved` true on 0; the router names a route on 1; nothing closes a lesson | R-C9 §1/§6; CR-042 "Surfaced"; `L.failureLearning` lessons line reads *recorded only* | after F4's first item |
+| F6 | **H33 process roots ↔ findings gap classes** | RULING (Hussain) | `PROCESS_ROOTS` keyed by process class (stale_locator …); findings keyed by gap class (G7 210 · G5 60 …); 0 H33 receipts on the ledger; no class can escalate | R-C9 §1/§6; CR-042 "Surfaced" | raise with the CR signatures |
+| F7 | **CMD-009 · run the learner measurement from the run room** | BUILD, small | `scripts/run_learner_measurement.py` exists and files receipts marked manual; no executor map entry | R-C3 §6; CR-041 "Surfaced" | with C10 or any small slot |
+| F8 | **Retire the curated `remedy` / `effects` keys** | CR (contract) | both are hand-typed record restatements in the emitter (their own docstrings say a store does not exist); `failureLearning` now reads the stores | R-C9 §1/§6; CR-042 | after CR-042 is signed |
+| F9 | **B-016 · evidence-points currency** | RULING (Hussain) | open since 2026-09-18 | build order, successor prompt | with the CR signatures |
+| F10 | **B-076 · the stale elevated bridge** (pid 11260 beside 13204 on 8787) | ACTION (Hussain) | every live POST this and last session was answered under the page's provisional id | ledger addenda 334, 337, 338 | before the next live POST proof |
+| F11 | **CR-031 … CR-042 signatures** | RULING (Hussain) | twelve additive keys emitted and rendered; fixture and contract unchanged until signed | `contract/changes/`, CHARTER.md index | Hussain's |
+| F12 | **The emitter's paused writer** (observed 2026-09-19 19:36–19:56) | DIAGNOSIS, not claimed as a defect | seq minted once with no L.json write; no violations file; a hand emit succeeded; the daemon was back on cadence by 20:30 | ledger addendum 338, dated note | if it recurs |
+
+Rules that bind every row: R1 (state the basis with the figure), R2 (close
+with a dated disposition the moment the evidence completes; check for an
+existing disposition before raising a ruling), R3 (name the gap, build the
+gap not the check, never change a check in the same act). BUILD rows follow
+the per-build routine in `research/SUCCESSOR_PROMPT.md` §7. RULING and ACTION
+rows are Hussain's: implement the stated default, mark provisional, surface.
