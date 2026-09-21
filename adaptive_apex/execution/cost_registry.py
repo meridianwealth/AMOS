@@ -573,7 +573,76 @@ _ISUS_STATED_GAPS = (
 )
 
 
+#: 2026-09-21 (Hussain, in session: "settings for ibkr has been changed to
+#: tiered structure"): the account's pricing plan moved from FIXED (GBP 3.00
+#: flat a side on UK/European stocks) to TIERED. IBKR applies a plan change
+#: from the next trading day, so v2 is EFFECTIVE 2026-09-22 and RECORDED
+#: 2026-09-21; v1 closes on the effective date, retained not deleted (a
+#: decision dated before it must still resolve to the fee that applied).
+ISUS_TIERED_RECORDED = date(2026, 9, 21)
+ISUS_TIERED_EFFECTIVE = date(2026, 9, 22)
+
+#: IBKR published TIERED commission for UK-listed stocks/ETFs (ibkr.com
+#: pricing, read 2026-09-21): 0.05% of trade value, MINIMUM GBP 1.00 per
+#: order, plus exchange, clearing and regulatory fees passed through. The
+#: minimum is modelled as a flat add (the registry's convention, same as the
+#: fx crosses' USD 2.00 minimum) — it OVERSTATES above ~GBP 2,000 notional
+#: where the percentage exceeds the minimum, stated as a gap. GBP 1.00 is
+#: carried at USD 1.30 — a priori, ROUNDED UP (conservative for a cost);
+#: the runner's "GBP~USD 1:1" convention sizes NOTIONAL conservatively and
+#: would understate a fee by ~30%, so it is deliberately not reused here.
+ISUS_TIERED_MIN_USD = 1.30
+
+_ISUS_TIERED_STATED_GAPS = (
+    "Interim, unmeasured schedule (v2, tiered plan) — the account moved to "
+    "IBKR's tiered pricing on 2026-09-21 (Hussain); no live fill on the "
+    "tiered plan exists yet. commission_bps 5.0 is the published 0.05% UK "
+    "tier; the GBP 1.00 per-order minimum is modelled as a flat add and "
+    "dominates below ~GBP 2,000 notional (at the GBP 25 pilot it alone is "
+    "~400 bps a side) — the same flat-fee distortion recorded for the fixed "
+    "plan's GBP 3.00 (ledger SS32) and Kraken open item #37, at a third of "
+    "the size.",
+    "Exchange, clearing and regulatory pass-through fees on the tiered plan "
+    "are NOT modelled (0.0, not measured at zero); spread_bps 20 remains the "
+    "unsourced conservative placeholder; slippage, impact and custody not "
+    "modelled. Pending a real measurement from a properly-sized tiered fill.",
+)
+
+
+def isus_ibkr_tiered_interim() -> CostSchedule:
+    """v2: the tiered plan. Same 5 bps rate; the flat leg falls from the
+    fixed plan's GBP 3.00 to the tiered GBP 1.00 minimum."""
+    return CostSchedule(
+        schedule_id="ISUS_IBKR_INTERIM_UNMEASURED",
+        version="2",
+        venue="ibkr",
+        account_class="retail_spot",
+        instrument_id="ISUS",
+        liquidity_role="taker",
+        effective_from=ISUS_TIERED_EFFECTIVE,
+        effective_to=None,
+        recorded_at=ISUS_TIERED_RECORDED,
+        commission_bps=5.0,
+        commission_flat_usd=ISUS_TIERED_MIN_USD,
+        spread_bps=20.0,
+        spread_spread_bps=0.0,
+        slippage_bps=0.0,
+        slippage_spread_bps=0.0,
+        impact_coefficient=0.0,
+        transaction_tax_bps=0.0,
+        fx_conversion_bps=0.0,
+        custody_annual_bps=0.0,
+        typical_hold_days=0.0,
+        stated_gaps=_ISUS_TIERED_STATED_GAPS,
+    )
+
+
 def isus_ibkr_interim() -> CostSchedule:
+    """v1: the FIXED plan's period. Closed 2026-09-21 at the tiered
+    switch (effective 2026-09-22); retained, not deleted. NOTE, dated
+    2026-09-21: the componentization comment above calls the GBP 3.00
+    flat 'tiered' — it is IBKR's FIXED plan; the wording is left as
+    written and corrected here rather than rewritten."""
     return CostSchedule(
         schedule_id="ISUS_IBKR_INTERIM_UNMEASURED",
         version="1",
@@ -582,7 +651,7 @@ def isus_ibkr_interim() -> CostSchedule:
         instrument_id="ISUS",
         liquidity_role="taker",
         effective_from=ISUS_COST_SCHEDULE_RECORDED,
-        effective_to=None,
+        effective_to=ISUS_TIERED_EFFECTIVE,
         recorded_at=ISUS_COST_SCHEDULE_RECORDED,
         commission_bps=5.0,
         commission_flat_usd=0.0,
@@ -688,6 +757,7 @@ def build_default_registry() -> CostRegistry:
     reg.register(kraken_btc_usd_spot_taker())
     reg.register(kraken_btc_usd_spot_taker_v2())
     reg.register(isus_ibkr_interim())
+    reg.register(isus_ibkr_tiered_interim())     # tiered plan from 2026-09-22
     for inst, spread in FX_CROSS_SPREADS:
         reg.register(fx_cross_ibkr_interim(inst, spread))
     return reg

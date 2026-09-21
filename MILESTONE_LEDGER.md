@@ -37921,3 +37921,57 @@ check, inbox, learners, fl, crew, cov, measure), suite **4,783 / 7 / 0 on
 4,790**. Every BUILD row addendum 21 assigned to this session is done;
 Tier C is closed. Stopped at a commit boundary with context to spare, not
 because it was full; nothing half-built.
+
+## Addendum 324 — IBKR ACCOUNT MOVED TO THE TIERED PLAN: ISUS schedule v2 registered, effective next trading day, provisional and unmeasured; the budget floor follows; the first budget verdict flips (2026-09-21)
+
+Hussain, in session: "settings for ibkr has been changed to tiered
+structure." Context: the scalping question — a 15-minute cell captures a
+median 3.2 bps a trip on equities against a fixed-plan round trip of ~50
+bps plus a GBP 3.00 flat leg a side; the tiered plan's GBP 1.00 minimum
+is a third of that leg (the rate itself, 0.05%, is unchanged).
+
+THE REGISTRY ACT (execution/cost_registry.py): ISUS_IBKR_INTERIM_
+UNMEASURED version 2 — effective 2026-09-22 (IBKR applies a plan change
+from the next trading day), recorded 2026-09-21; commission 5.0 bps
+(published 0.05% UK tier); commission_flat_usd 1.30 = the GBP 1.00
+per-order minimum, carried at 1.30 USD/GBP ROUNDED UP (a priori — the
+runner's "GBP~USD 1:1" convention sizes notional conservatively and
+would understate a fee, so it is not reused); spread 20 bps placeholder
+unchanged; exchange / clearing / regulatory pass-throughs NOT modelled
+(stated gap); the minimum as a flat add overstates above ~GBP 2,000
+(stated). Version 1 closes on 2026-09-22 — retained, the Kraken v1
+pattern; its 2026-07-31 comment calls the GBP 3.00 flat "tiered" — it
+was the FIXED plan; corrected by a dated note, not rewritten. Bitemporal
+pins: a decision dated 2026-09-21 still resolves to v1 (25 bps); one
+known only as of 2026-09-20 cannot see v2; at the GBP 25 pilot the
+minimum alone is > 300 bps a side (disclosed, the #37 distortion at a
+third of the size). testing/budget_estimator.py's flat leg 3.0 -> 1.0
+(undated scalar, stated). Two pins re-pointed by function identity
+(the floor arithmetic GBP 5,445 -> 1,815; the guard count 6 -> 7).
+88 cost / budget / dial / containment / sizing tests green.
+
+THE FIRST EFFECT: scripts/t2_live_run.py --as-of 2026-09-22 resolves
+ISUS to v2; BH-ISUS-001's budget reads VIABLE, floor GBP 400, ceiling
+GBP 1,000, size UNMEASURED (8 informative of 501 steps) — it read NOT
+VIABLE (floor GBP 1,200) on every row since addendum 185. The T2 gate
+itself is unchanged (n = 1 fill). The live t2_status.json was rewritten
+by that dry run with as_of 2026-09-22; the tester loop's next hourly
+cycle rewrites it with the day.
+
+PROVISIONAL / UNRULED: the schedule is interim and unmeasured by
+evidence grade until a tiered fill is recorded (the fx-cross precedent,
+addenda 266/267: registered provisional, ratified on "confirm"); 1.30
+USD/GBP a priori. NOT DONE, stated: US-listed equities have NO registry
+schedule at all (AMD.US and the other passes refuse "cost dial ABSENT",
+addendum 318 loose end 1); IBKR's US tiered rate is per SHARE (USD
+0.0035, min USD 0.35, max 1% of value) and the CostSchedule dataclass
+has no per-share field — a design question for a registry act of its
+own, now with the tiered figures on the record. The forex crosses'
+schedules are untouched (IBKR forex commission is separate from the
+stock pricing plan).
+
+FILES. CHANGED adaptive_apex/execution/cost_registry.py, adaptive_apex/
+testing/budget_estimator.py, tests/test_cost_registry_conformance.py
+(+1 test, guard re-pointed), tests/test_budget_estimator.py (pins),
+CLAUDE.md (dated addition to the Cost section). Awaiting Hussain's
+"confirm" to ratify v2 in authority, as with the fx crosses.

@@ -534,3 +534,17 @@ addendum 21 row F5, ledger addendum 345):* one pointer, per this file's rules.
 | Question | Where the answer lives |
 |---|---|
 | **Which filed lessons are CLOSED, and by what evidence?** | `data/forward/lesson_resolutions.jsonl` — append-only, one row per resolved lesson, written by the tester loop at the end of each cycle from `adaptive_apex/testing/lesson_resolution.py`: a lesson closes only by its cause's own rule on a later record (an intake halt: the scorecard row it said was missing now exists, dated on/after the halt; a data revision: a later parity day reads OK), dated by the evidence, never by a clock; the lessons ledger itself carries no resolution field and is never written. Causes with no rule are listed as unruled, never silently open. The MC gate is `scripts/mc_lesson_resolution.py` (the any-date plant goes RED) |
+
+*Dated addition, 2026-09-21 (append, not a table edit — the Cost section's
+schedule table is now one row short):* `build_default_registry()`
+additionally carries **ISUS / ibkr, version 2, effective 2026-09-22 → open,
+recorded 2026-09-21**: the account moved to IBKR's TIERED plan (Hussain,
+in session) — 5 bps/side (the published 0.05% UK tier, unchanged) plus the
+GBP 1.00 per-order minimum modelled as a flat add (USD 1.30, rounded up),
+spread 20 bps placeholder unchanged; interim, UNMEASURED until a tiered
+fill. Version 1 (the fixed plan's GBP 3.00 flat) closes on the effective
+date, retained. `adaptive_apex/testing/budget_estimator.py`'s flat-fee
+constant follows (GBP 1, undated — stated). Pins:
+`tests/test_cost_registry_conformance.py` (the v2 test and the re-pointed
+guard count of seven), `tests/test_budget_estimator.py` (the floor
+arithmetic, now GBP 1,815 at 5.51 bps). Ledger addendum 324 is the record.

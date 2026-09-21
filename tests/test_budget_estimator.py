@@ -21,10 +21,12 @@ from adaptive_apex.testing.budget_estimator import (
 
 
 def test_the_flat_fee_floor_reproduces_the_isus_arithmetic():
-    # GBP3/side at 5.51bps: floor = 3 / 0.000551 ~ GBP5,445 — below it
-    # the flat fee alone exceeds the whole modelled cost.
+    # 2026-09-21 (tiered plan): GBP1/side minimum at 5.51bps: floor =
+    # 1 / 0.000551 ~ GBP1,815 — below it the flat minimum alone exceeds
+    # the whole modelled cost. (Was GBP3 -> GBP5,445 on the fixed plan;
+    # the pin follows the plan, by function identity.)
     assert cost_floor_gbp(venue="ibkr", declared_side_cost_bps=5.51) == \
-        pytest.approx(5444.65, rel=1e-3)
+        pytest.approx(1814.88, rel=1e-3)
     # Percentage-only venue: the floor is just the venue minimum.
     assert cost_floor_gbp(venue="kraken", declared_side_cost_bps=80.0) == 25.0
     with pytest.raises(BudgetMisuse, match="guessed"):
@@ -44,7 +46,7 @@ def _estimate(**over):
 def test_not_viable_is_a_real_verdict_not_a_clamp():
     r = _estimate(venue="ibkr", declared_side_cost_bps=5.51)
     assert not r.viable and r.recommended_gbp is None
-    assert "NOT VIABLE" in r.basis and "5,445" in r.basis
+    assert "NOT VIABLE" in r.basis and "1,815" in r.basis
 
 
 def test_unmeasured_sizing_reports_pilot_only_never_a_guess():

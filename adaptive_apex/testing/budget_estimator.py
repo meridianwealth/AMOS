@@ -64,7 +64,13 @@ PROVISIONAL = ("PROVISIONAL: item 11 (build order line 13) built and wired "
 #: Flat per-side fee by venue, GBP — R1: ibkr GBP3/side is §32's
 #: documented interim (one real fill, flat commission dominating);
 #: kraken's schedule is percentage-only (registry v2), flat 0.
-FLAT_FEE_PER_SIDE_GBP = {"ibkr": 3.0, "kraken": 0.0}
+#: 2026-09-21: the IBKR account moved to the TIERED plan (Hussain, in
+#: session) — the flat leg is now the published GBP 1.00 per-order minimum
+#: (cost_registry.ISUS_TIERED_MIN_USD, effective 2026-09-22), not the fixed
+#: plan's GBP 3.00. This constant is UNDATED (the same date-blindness as
+#: config/system.yaml's round_trip scalar, stated): it matches the current
+#: plan only; a budget for a pre-switch date would be re-derived by hand.
+FLAT_FEE_PER_SIDE_GBP = {"ibkr": 1.0, "kraken": 0.0}
 
 #: Venue minimum order, GBP — a priori stand-ins, grade E: the pilot
 #: envelope's GBP25 doubles as the smallest order either venue accepts

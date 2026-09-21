@@ -472,12 +472,15 @@ def test_t6_production_registry_has_kraken_and_isus_schedules():
     # (v1 40bps to 2026-07-31, v2 80bps after). Both are true of their own
     # period — see cost_registry.py and STRATEGY_HISTORY.md §29.
     # Six as of 2026-09-11: the three fx-cross interims joined.
-    assert len(schedules) == 6
+    # Seven as of 2026-09-21: ISUS v2, the IBKR TIERED plan (Hussain
+    # switched the account that day; effective 2026-09-22; v1 closed).
+    assert len(schedules) == 7
     versioned = {(s.schedule_id, s.version) for s in schedules}
     assert versioned == {
         ("KRAKEN_BTC_USD_SPOT_TAKER", "1"),
         ("KRAKEN_BTC_USD_SPOT_TAKER", "2"),
         ("ISUS_IBKR_INTERIM_UNMEASURED", "1"),
+        ("ISUS_IBKR_INTERIM_UNMEASURED", "2"),
         ("FX_CHFSGD_IBKR_INTERIM_UNMEASURED", "1"),
         ("FX_CHFZAR_IBKR_INTERIM_UNMEASURED", "1"),
         ("FX_MXNZAR_IBKR_INTERIM_UNMEASURED", "1"),
@@ -521,6 +524,35 @@ def test_isus_ibkr_interim_resolves_to_25bps_per_side_with_stated_gaps():
         side="SELL_TO_CLOSE", size_usd=1000.0, as_of_timestamp=date(2026, 8, 4),
     )
     assert entry.total_bps + exit_.total_bps == 50.0
+
+
+def test_isus_ibkr_tiered_v2_applies_from_2026_09_22_and_v1_before():
+    """2026-09-21 (Hussain): the IBKR account moved to the tiered plan.
+    Bitemporal: a decision dated before the switch still resolves to v1's
+    figure; from the effective date v2 prices the same 5 bps with the
+    GBP 1.00 minimum as a flat add — dominating at pilot size, disclosed."""
+    reg = build_default_registry()
+    before = reg.resolve(instrument_id="ISUS", venue_id="ibkr",
+                         account_class="retail_spot", side="BUY",
+                         size_usd=1000.0, as_of_timestamp=date(2026, 9, 21))
+    assert before.commission.bps == 5.0 and before.total_bps == 25.0
+    after = reg.resolve(instrument_id="ISUS", venue_id="ibkr",
+                        account_class="retail_spot", side="BUY",
+                        size_usd=1000.0, as_of_timestamp=date(2026, 9, 22))
+    assert after.commission.bps == pytest.approx(5.0 + 1.30 / 1000.0 * 1e4)
+    assert after.spread_cost.bps == 20.0
+    assert any("tiered" in e.lower() for e in after.exclusions)
+    # at the GBP 25 pilot (~USD 33) the minimum alone is hundreds of bps
+    pilot = reg.resolve(instrument_id="ISUS", venue_id="ibkr",
+                        account_class="retail_spot", side="BUY",
+                        size_usd=33.0, as_of_timestamp=date(2026, 9, 22))
+    assert pilot.commission.bps > 300.0
+    # a lookup KNOWN only as of 2026-09-20 cannot see v2 (recorded 09-21)
+    with pytest.raises(Exception):
+        reg.resolve(instrument_id="ISUS", venue_id="ibkr",
+                    account_class="retail_spot", side="BUY", size_usd=1000.0,
+                    as_of_timestamp=date(2026, 9, 25),
+                    known_by=date(2026, 9, 20))
 
 
 # ------------------------------------------------------------- T5: it raises
