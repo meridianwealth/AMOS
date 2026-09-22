@@ -568,3 +568,10 @@ UNMEASURED until a tiered fill. A per-share schedule REQUIRES the share
 price at lookup: the T2 dial reads ABSENT with the reason without one,
 never a zero. Pins: `tests/test_cost_registry_us_equity.py`. Ledger
 addendum 325 is the record, including the budget-floor finding.
+
+*Dated addition, 2026-09-22 (append, not a table edit; ledger addendum
+326):* one pointer, per this file's rules.
+
+| Question | Where the answer lives |
+|---|---|
+| **How do I measure a cost WITHOUT placing an order?** | the broker's own what-if preview, `scripts/ibkr_cost_preview.py` (commission per symbol, size and side, raw response recorded to `data/health/ibkr_cost_previews.jsonl`), and the quote sampler `scripts/ibkr_quote_spread.py` (median bid-ask spread per symbol, `data/health/ibkr_quote_spreads.jsonl`); both refuse without the operator's gateway login and never touch the orders endpoint. Bar-based spread estimators (`adaptive_apex/execution/spread_estimate.py`: EDGE, Corwin-Schultz, Abdi-Ranaldo, Roll) are the fallback where no quote exists and carry a noise floor of ~20 bps on volatile names, measured |

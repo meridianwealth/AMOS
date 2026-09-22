@@ -38207,3 +38207,127 @@ conformance.py (guard eleven); tests/test_cost_dial.py (the example);
 CLAUDE.md (dated addition to the Cost section). Cache: three new ohlcv
 files and the four names' 15m / 1h closes. Live store rewritten by the
 runner's dry run: data/tester/t2_status.json (as_of 2026-09-22).
+
+
+## Addendum 326 — COST ESTIMATION FOR ALGORITHMIC TRADING, RESEARCHED BEFORE THE SAMPLE TRADE: what practitioners do, graded; the broker's own what-if preview and quote-sampled spreads built as no-order measurement tools; EDGE added and break-tested, its noise floor measured; the sample trade re-scoped to a confirmation (2026-09-22)
+
+Hussain, 2026-09-22: "i think before we measure per share costs by
+ordering, what you need to do is look at IBKR pricing page and do a
+thorough research on cost estimation for algo trading and see what
+others are doing." Done in that order; the IBKR pricing pages (every
+regional domain and the campus API pages) returned HTTP 403 to the
+build environment, so the published tiered figures stand as read via
+secondary quotation (addendum 325) and the broker's OWN per-order
+preview below is the primary source that replaces them.
+
+THE RESEARCH, GRADED.
+  A. THE BROKER'S PREVIEW IS THE PRIMARY SOURCE FOR EXPLICIT COSTS.
+     IBKR's APIs return the estimated commission and margin impact for
+     a hypothetical order without placing it — TWS API `placeOrder` with
+     `whatIf=True` (OrderState.commission / minCommission /
+     maxCommission; IBKR TWS API docs "Test Order Impact (WhatIf)") and
+     the Client Portal API `POST /iserver/account/{id}/orders/whatif`
+     (the transport connectors/ibkr_adapter.py already speaks). This is
+     what practitioners do before sizing: the broker's arithmetic, per
+     instrument, per size, per side, no fill needed. Grade A (vendor
+     documentation, as found in search; the page itself unreachable
+     from here — the first authenticated run is the verification).
+  B. SPREADS: QUOTES FOR LIQUID NAMES, ESTIMATORS ONLY WHERE THERE ARE
+     NO QUOTES. Ardia, Guidotti & Kroencke 2024 (JFE 161, 103916) — the
+     EDGE estimator, the current state of the art for spreads from
+     OHLC, lower bias and higher efficiency than Corwin-Schultz,
+     Abdi-Ranaldo and Roll, reference implementation `bidask` (MIT).
+     Re-implemented in execution/spread_estimate.py from the authors'
+     python source (read verbatim) and BREAK-TESTED on planted OHLC
+     worlds with a known spread: at 0.5% daily volatility a planted 20
+     bps reads 19.7; at 1% a planted 100 reads 101.9; at 3% daily
+     volatility (AMD's regime) a planted 2 bps reads 24, 20 reads 15,
+     50 reads 43 — a noise floor of ~20 bps where Corwin-Schultz read
+     93-117 and Abdi-Ranaldo 41-62. EDGE is the best bar-only
+     estimator and it still cannot see a one-tick spread on a volatile
+     large-cap; on the real names it reads AMD 104, CHRW 23, AIQUY 38,
+     ATEYY 209. The conclusion stands from addendum 325 and is now
+     evidenced against the strongest estimator: liquid names take
+     QUOTES (the adapter's bid/ask normalisation already computes
+     spread_bps), bar estimators are the fallback for names with no
+     quote feed and for history. Grade A (paper) / D (the planted
+     worlds).
+  C. IMPLICIT COSTS FROM OWN FILLS: implementation shortfall (Perold
+     1988) is the industry's post-trade measure and the estate already
+     wires it (the twin-vs-live Perold comparison, task 3 of addendum
+     183); pre-trade impact models are Almgren-Chriss (2001) linear /
+     power-law temporary impact and the square-root law (impact ~ sigma
+     x sqrt(Q/V), exponent 0.4-0.7 across studies), which the registry's
+     `impact_coefficient x sqrt(size/1000)` form already carries with
+     the coefficient UNMEASURED (0.0, stated). Kissell's pre-trade cost
+     framework and Quantitative Brokers' "paradox of the pre-trade
+     model" (a model calibrated on own fills is only as good as the
+     fills' size regime) say the same thing this estate's #37 lesson
+     says: a small fill measures the minimum, not the rate. Grade A/B.
+  D. CARVER / PYSYSTEMTRADE — the retail-systematic practice this
+     estate already cites: cost per instrument = half the spread
+     (slippage) + commission (per block / per trade / percentage),
+     expressed in SHARPE-RATIO UNITS by dividing by volatility so
+     instruments compare, with a SPEED LIMIT: "you do not use any
+     trading system which sucked up more than 0.13 SR of costs a year"
+     and costs are "known with more certainty than we know expected
+     gross returns", so measured costs beat assumed ones. The estate's
+     toll gate is capture-per-trip against the round trip (a per-trade
+     form); it has NO turnover-normalised annual cost cap in SR units —
+     a gap, named, not built here (a ruling: it would gate cells on
+     annual turnover x cost, which is a second criterion beside the
+     toll). Grade A (the author's own text).
+  E. WHAT THE RESEARCH FORBIDS, recorded: inferring a per-share rate
+     from one small fill (the minimum, not the rate — #37); treating a
+     bar-estimated spread on a volatile large-cap as a measurement
+     (noise floor ~20 bps); reading a broker's published page as the
+     account's own schedule (tiers, plan, and regional fees differ —
+     the preview is the account's).
+
+WHAT WAS BUILT (no order is ever placed by either):
+  * scripts/ibkr_cost_preview.py — authenticated what-if previews for
+    (symbol, notional) pairs: resolves the contract id (configured
+    symbol_to_conid first, else the gateway's secdef search, recorded),
+    sizes a fractional MARKET order at the last snapshot price, POSTs
+    the preview for BUY and SELL, parses the commission defensively
+    (a range takes its upper), and appends request + RAW response +
+    commission in USD and bps to data/health/ibkr_cost_previews.jsonl.
+    Refuses an unauthenticated session (Hussain's login, never
+    assumed), a non-single account list, an unresolvable symbol, a zero
+    notional; pinned never to touch the live orders endpoint.
+  * scripts/ibkr_quote_spread.py — N market-data snapshots per symbol
+    at an interval, through the adapter's own normalize_quote; records
+    every sample and the median / p90 / min; a one-sided or empty quote
+    is recorded and never counted as a zero spread.
+  * execution/spread_estimate.py gains EDGE (from the reference
+    source) beside Corwin-Schultz, Abdi-Ranaldo and Roll, with the CSV
+    reader; tests pin EDGE's recovery at moderate volatility and its
+    noise floor at high.
+  * tests/test_ibkr_cost_measurement.py (6) on a planted gateway
+    session; 16 green with the registry pins; the decline guard and the
+    keepalive tests green.
+
+THE SAMPLE TRADE, RE-SCOPED. Step two of the 2026-09-22 ruling stays,
+but its job changes from MEASURING to CONFIRMING: once the gateway is
+logged in, (1) run the preview at the pilot notional and at one size
+above the minimum for AMD, CHRW, AIQUY, ATEYY (and ISUS.LSE) — the
+broker's commission per size, no fill; (2) run the quote sampler during
+the US session (30 samples, 20 s apart) — the spread per name; (3)
+register both as MEASURED figures with the run's date (a registry act,
+the fx precedent); (4) then ONE small pilot fill, whose itemised
+statement (commission, exchange, clearing, SEC, FINRA) is compared to
+the preview — agreement closes the loop, disagreement is the finding.
+The per-share RATE need not be bought at USD 61,500 of AMD: the preview
+at that size returns it for nothing.
+
+GAPS, NAMED: the IBKR pages' figures unverified at source (the preview
+verifies them per order); the what-if response SHAPE as documented
+(parser defensive, raw recorded); market hours are the operator's to
+respect (the sampler stamps every sample); the turnover-normalised cost
+cap in SR units (Carver) is a ruling-worthy criterion the toll gate
+lacks; the fx crosses' Corwin-Schultz spreads (addendum 266) should be
+re-derived with EDGE or, better, quote-sampled — a registry act.
+
+FILES. NEW scripts/ibkr_cost_preview.py, scripts/ibkr_quote_spread.py,
+tests/test_ibkr_cost_measurement.py; CHANGED adaptive_apex/execution/
+spread_estimate.py (EDGE), CLAUDE.md (one pointer row).

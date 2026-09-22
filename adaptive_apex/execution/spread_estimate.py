@@ -190,3 +190,84 @@ def roll_spread_from_close_csv(path: str, *, start: str, end: str) -> dict:
     bps, n = roll_spread_bps(closes)
     return {"spread_bps": round(bps, 2), "pairs": n, "first": first, "last": last,
             "method": "Roll 1984 on intraday closes, 2 sqrt(-autocov), zero when no bounce"}
+
+
+# ---------------------------------------------------------------------- EDGE
+
+def edge_spread_bps(opens: Sequence[float], highs: Sequence[float],
+                    lows: Sequence[float], closes: Sequence[float]) -> Tuple[float, int]:
+    """Ardia, Guidotti & Kroencke (2024, J. Financial Economics 161,
+    103916, grade A): the EDGE estimator of the root-mean-square
+    effective spread from open, high, low and close. Re-implemented from
+    the authors' reference `bidask` package (MIT; python/bidask/edge.py,
+    read 2026-09-22) — the same arithmetic, without the NaN handling the
+    estate's cache never needs. The paper's claim, tested below on
+    planted worlds before use: lower bias and higher efficiency than
+    Corwin-Schultz, Abdi-Ranaldo and Roll, and robust to volatility.
+    Returns (spread bps, periods used); the unsigned root of a negative
+    squared estimate is reported as the authors do (sign=False)."""
+    n = len(opens)
+    if not (len(highs) == len(lows) == len(closes) == n) or n < 3:
+        raise SpreadEstimateMisuse("need matched O, H, L, C, at least three bars")
+    if min(min(opens), min(highs), min(lows), min(closes)) <= 0:
+        raise SpreadEstimateMisuse("prices must be positive")
+    o = [math.log(x) for x in opens]
+    h = [math.log(x) for x in highs]
+    l = [math.log(x) for x in lows]
+    c = [math.log(x) for x in closes]
+    m = [(a + b) / 2.0 for a, b in zip(h, l)]
+    h1, l1, c1, m1 = h[:-1], l[:-1], c[:-1], m[:-1]
+    o, h, l, c, m = o[1:], h[1:], l[1:], c[1:], m[1:]
+    r1 = [a - b for a, b in zip(m, o)]
+    r2 = [a - b for a, b in zip(o, m1)]
+    r3 = [a - b for a, b in zip(m, c1)]
+    r4 = [a - b for a, b in zip(c1, m1)]
+    r5 = [a - b for a, b in zip(o, c1)]
+    tau = [1.0 if (hh != ll or ll != cc1) else 0.0 for hh, ll, cc1 in zip(h, l, c1)]
+    po1 = [t * (1.0 if oo != hh else 0.0) for t, oo, hh in zip(tau, o, h)]
+    po2 = [t * (1.0 if oo != ll else 0.0) for t, oo, ll in zip(tau, o, l)]
+    pc1 = [t * (1.0 if cc1 != hh1 else 0.0) for t, cc1, hh1 in zip(tau, c1, h1)]
+    pc2 = [t * (1.0 if cc1 != ll1 else 0.0) for t, cc1, ll1 in zip(tau, c1, l1)]
+    k = len(tau)
+    mean = lambda v: sum(v) / len(v)   # noqa: E731
+    pt = mean(tau)
+    po = mean(po1) + mean(po2)
+    pc = mean(pc1) + mean(pc2)
+    if sum(tau) < 2 or po == 0 or pc == 0 or pt == 0:
+        raise SpreadEstimateMisuse("too few informative periods for EDGE")
+    d1 = [a - mean(r1) / pt * t for a, t in zip(r1, tau)]
+    d3 = [a - mean(r3) / pt * t for a, t in zip(r3, tau)]
+    d5 = [a - mean(r5) / pt * t for a, t in zip(r5, tau)]
+    x1 = [-4.0 / po * a * b + -4.0 / pc * cc * d for a, b, cc, d in zip(d1, r2, d3, r4)]
+    x2 = [-4.0 / po * a * b + -4.0 / pc * cc * d for a, b, cc, d in zip(d1, r5, d5, r4)]
+    e1, e2 = mean(x1), mean(x2)
+    v1 = mean([x * x for x in x1]) - e1 * e1
+    v2 = mean([x * x for x in x2]) - e2 * e2
+    vt = v1 + v2
+    s2 = (v2 * e1 + v1 * e2) / vt if vt > 0 else (e1 + e2) / 2.0
+    return 1e4 * math.sqrt(abs(s2)), k
+
+
+def edge_spread_from_ohlcv_csv(path: str, *, start: str, end: str) -> dict:
+    cols = {"open": [], "high": [], "low": [], "close": []}
+    first = last = None
+    with open(path, encoding="utf-8") as fh:
+        for r in csv.DictReader(fh):
+            d = r["date"][:10]
+            if d < start or d > end:
+                continue
+            try:
+                vals = {k: float(r[k]) for k in cols}
+            except (KeyError, ValueError):
+                continue
+            if min(vals.values()) <= 0 or vals["high"] < vals["low"]:
+                continue
+            for k in cols:
+                cols[k].append(vals[k])
+            first = first or d
+            last = d
+    if len(cols["close"]) < 3:
+        raise SpreadEstimateMisuse(f"{path}: fewer than three usable bars in {start}..{end}")
+    bps, n = edge_spread_bps(cols["open"], cols["high"], cols["low"], cols["close"])
+    return {"spread_bps": round(bps, 2), "pairs": n, "first": first, "last": last,
+            "method": "EDGE (Ardia-Guidotti-Kroencke 2024) on daily OHLC"}
