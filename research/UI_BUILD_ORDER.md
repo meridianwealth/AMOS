@@ -752,3 +752,9 @@ Order is unchanged until Hussain adds the items the previous session highlighted
 | F39 | **the thresholds version as a second learned file** for the allocator's learner, once a batch records one | BACKEND (tester) | R-F4 §6 | with F18 |
 
 **Default order for the charter track, all rows (A above plus the open rows of addenda 21–28):** F23 · F22 (with F26, F27) · F9 (with F30) · F6 · F8 · F24 · F25 · F13 · F16 · F21 · F15 · F17 · then the four learners one per session · then F31 if lifted. Rulings for Hussain, together: F28, F29, F31; and the one elevated command F10. The B rows are the backend track's and are listed so the whole highlighted set is in one place.
+
+# ADDENDUM 30 — 2026-09-22: the walker (Hussain: "is there a way we can uplift you so you can do this?")
+
+| # | Item | Class | What exists | Where raised | Default order |
+|---|---|---|---|---|---|
+| **F40** | **the walker** — a standing gate that does on every page × lens what Hussain's walkthroughs did by hand: token provenance (every number/date traced to a key), a temporal diff (what does not change between two emits is a literal), a control census (every handler traced to a write, a navigation, an inspector, a toast or nothing), a total-claim scan ("all", "N/N", "live" beside a real population), a contradiction scan; RED on any new find against its own baseline; three plants | BUILD (harness) | mc_render covers keys and plants one property at a time; nothing walks every rendered token or every control; the twelve register entries Hussain diagnosed are four mechanical classes plus one ("the wrong question") that stays a person's | `research/R-UPLIFT-walker.md` | **before F31** — it multiplies every later page walk |
