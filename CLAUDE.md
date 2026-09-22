@@ -548,3 +548,8 @@ constant follows (GBP 1, undated — stated). Pins:
 `tests/test_cost_registry_conformance.py` (the v2 test and the re-pointed
 guard count of seven), `tests/test_budget_estimator.py` (the floor
 arithmetic, now GBP 1,815 at 5.51 bps). Ledger addendum 324 is the record.
+
+*Dated note, 2026-09-22, next day:* the ISUS / ibkr version 2 schedule
+above is RATIFIED (Hussain, "confirm" — ledger note under addendum 324).
+Still interim / unmeasured by evidence grade; no longer provisional in
+authority.

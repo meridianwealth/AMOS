@@ -37975,3 +37975,11 @@ testing/budget_estimator.py, tests/test_cost_registry_conformance.py
 (+1 test, guard re-pointed), tests/test_budget_estimator.py (pins),
 CLAUDE.md (dated addition to the Cost section). Awaiting Hussain's
 "confirm" to ratify v2 in authority, as with the fx crosses.
+
+*Dated note, 2026-09-22 (append, under addendum 324):* ISUS / ibkr
+schedule version 2 (the tiered plan) is RATIFIED — Hussain, "confirm",
+2026-09-22 — the same act as addendum 267 for the fx crosses. Still
+interim / unmeasured by EVIDENCE grade until a real tiered fill is
+recorded; no longer provisional in AUTHORITY. Effective date unchanged
+(2026-09-22, today). The US-equity per-share schedule remains an open
+registry act (addendum 324, "NOT DONE, stated").
