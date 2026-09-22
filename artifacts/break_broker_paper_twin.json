@@ -1,0 +1,156 @@
+{
+ "measured_trade_rate": {
+  "trade_rows": 5,
+  "twins": 13,
+  "first": "2026-09-01",
+  "last": "2026-09-21",
+  "weeks": 2.86,
+  "trades_per_week_book": 1.75,
+  "trades_per_week_per_twin": 0.1346
+ },
+ "gap_bps": 5.0,
+ "A_observation_rate": {
+  "ok": false,
+  "broker_paired_fills_per_instrument_per_week": 0.1346,
+  "sampler_spread_observations_per_instrument_per_week": 150,
+  "sampler_advantage_ratio": 1114.4,
+  "reading": "the quote sampler yields ~1114x more observations about the same quantity, for one API call per sample and no order path"
+ },
+ "B_power": {
+  "ok": false,
+  "paired_fills_needed": 71,
+  "gap_bps": 5.0,
+  "paired_sd_bps": 15.0,
+  "weeks_pooled_across_book": 40.6,
+  "weeks_per_instrument": 527.5,
+  "horizon_weeks": 26,
+  "reading": "pooling across instruments mixes venues, spreads and sizes, so the per-instrument figure is the honest one"
+ },
+ "C_corporate_action_confound": {
+  "ok": false,
+  "instruments": {
+   "AMD.US": {
+    "bars": 250,
+    "factor_first": 1.0,
+    "factor_last": 1.0,
+    "total_drift_bps": 0.0,
+    "adjustment_events": 0,
+    "median_event_bps": 0.0,
+    "max_event_bps": 0.0
+   },
+   "ISUS": {
+    "ohlcv": "absent"
+   },
+   "CHFSGD.FOREX": {
+    "bars": 250,
+    "factor_first": 1.0,
+    "factor_last": 1.0,
+    "total_drift_bps": 0.0,
+    "adjustment_events": 0,
+    "median_event_bps": 0.0,
+    "max_event_bps": 0.0
+   },
+   "CHFZAR.FOREX": {
+    "bars": 250,
+    "factor_first": 1.0,
+    "factor_last": 1.0,
+    "total_drift_bps": 0.0,
+    "adjustment_events": 0,
+    "median_event_bps": 0.0,
+    "max_event_bps": 0.0
+   },
+   "MXNZAR.FOREX": {
+    "bars": 250,
+    "factor_first": 1.0,
+    "factor_last": 1.0,
+    "total_drift_bps": 0.0,
+    "adjustment_events": 0,
+    "median_event_bps": 0.0,
+    "max_event_bps": 0.0
+   },
+   "ABBN.SW": {
+    "ohlcv": "absent"
+   },
+   "009150.KO": {
+    "ohlcv": "absent"
+   },
+   "AIQUY.US": {
+    "bars": 250,
+    "factor_first": 0.889942,
+    "factor_last": 1.0,
+    "total_drift_bps": 1236.7,
+    "adjustment_events": 2,
+    "median_event_bps": 607.6,
+    "max_event_bps": 1000.0
+   },
+   "ATEYY.US": {
+    "bars": 250,
+    "factor_first": 0.997538,
+    "factor_last": 1.0,
+    "total_drift_bps": 24.7,
+    "adjustment_events": 2,
+    "median_event_bps": 12.3,
+    "max_event_bps": 13.6
+   },
+   "CHRW.US": {
+    "bars": 250,
+    "factor_first": 0.984982,
+    "factor_last": 1.0,
+    "total_drift_bps": 152.5,
+    "adjustment_events": 4,
+    "median_event_bps": 37.1,
+    "max_event_bps": 43.1
+   },
+   "DPLM.LSE": {
+    "ohlcv": "absent"
+   }
+  },
+  "adjustment_events_total": 8,
+  "median_event_bps": 37.1,
+  "max_event_bps": 1000.0,
+  "reading": "the broker's paper account does not process dividends or splits; our feed does. every event of this size enters the lane gap as a non-execution difference"
+ },
+ "D_unique_information": {
+  "ok": true,
+  "channels": {
+   "commission per side at a stated size": {
+    "already_held_by": "what-if order preview (addendum 326)",
+    "broker_paper_adds": "nothing: the preview returns the broker's own figure instantly, at any size, without waiting for a trade"
+   },
+   "bid-ask spread": {
+    "already_held_by": "quote sampler (addendum 326) and the venue snapshot",
+    "broker_paper_adds": "nothing material: the simulator fills AT the displayed quote, so a fill reveals the same quote the sampler reads"
+   },
+   "slippage beyond the quote": {
+    "already_held_by": "nothing",
+    "broker_paper_adds": "nothing: documented to fill from the top of the book at the displayed price, so it models no slippage at all"
+   },
+   "queue position / passive fill probability": {
+    "already_held_by": "nothing",
+    "broker_paper_adds": "nothing: no deep book access, no queue model"
+   },
+   "market impact": {
+    "already_held_by": "nothing (the registry's coefficient is 0.0, declared)",
+    "broker_paper_adds": "nothing: no impact simulated"
+   },
+   "order-path behaviour (reject, partial, tick rounding, hours, corporate actions)": {
+    "already_held_by": "nothing",
+    "broker_paper_adds": "THIS is its unique contribution, and it is operational rehearsal rather than price measurement"
+   }
+  },
+  "unique_contribution": "order-path behaviour only",
+  "reading": "every PRICE quantity is either already measured more cheaply or not modelled by the broker's simulator either"
+ },
+ "E_replay": {
+  "twin": "deterministic, replayable, re-run on demand (the suite re-ran it many times today)",
+  "broker_paper": "single pass, wall-clock, never re-runnable on the same data",
+  "reading": "a defect found next month can be re-measured on the twin and cannot be re-measured on the broker lane"
+ },
+ "proposal_survives_as_measurement_channel": false,
+ "favours": {
+  "A": false,
+  "B": false,
+  "C": false
+ },
+ "verdict": "REFUTED as a measurement channel; justified only as an operational drill"
+}

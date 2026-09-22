@@ -39001,3 +39001,143 @@ SUITE: **4,818 passed / 7 skipped / 0 failed** on 4,825 collected (11:45); +6
 pins; 0 regressions.
 
 STATUS: F6 DONE.
+
+
+## Addendum 330 — THE BROKER-PAPER TWIN, MY OWN PROPOSAL, REFUTED BY ITS BREAK-TEST: the quote sampler already yields 1,114x more observations of the same quantity, the paired comparison needs ten years per instrument, and a dividend the broker's paper account does not process is 7x the effect being measured; best-in-class is a queue-aware deterministic simulator, and the lean purchase is DATA, not a second brokerage (2026-09-22)
+
+Hussain, 2026-09-22: "break test this method and compare it with the
+best in class paper trading method related information and see if this
+is the right approach or if there is a better API we can purchase which
+can help us stay lean by design or can improve our paper trading."
+
+THE PROPOSAL UNDER TEST was mine, stated the turn before: run each
+decision through the deterministic twin AND through an IBKR paper
+account, and treat the gap between the two fills as the implementation-
+shortfall measurement the estate lacks.
+
+THE RESEARCH, GRADED (read 2026-09-22; the vendors' own documentation
+and the platform's own docs).
+  A. IBKR PAPER: "fills are simulated from the top of the book, no deep
+     book access"; fills land at the displayed bid/ask; stops and
+     complex types are always simulated; the trade simulator rejects
+     the remainder of a partially executed exchange-directed market
+     order; API limit orders are sometimes filled BETTER than the limit
+     (a documented community finding, not reproduced here); corporate
+     actions such as dividends and splits are NOT processed in paper
+     accounts.
+  A. ALPACA PAPER: the same top-of-book simulation against real-time
+     quotes, free, plain REST with no gateway process and no browser
+     session to lapse — operationally leaner than IBKR — but US-only,
+     and it applies no margin or short financing costs. It does not
+     carry the estate's Swiss, Korean, London or fx names.
+  A. NAUTILUSTRADER (open source, free): the best-in-class reference.
+     "does not naively fill every order at the last price", offering
+     "opt-in granularity of queue position and liquidity consumption"
+     with pluggable fill models, latency models at nanosecond
+     resolution, L1/L2/L3 books, deterministic and reproducible runs.
+     THE POINT: best-in-class paper trading is not a brokerage account.
+     It is a queue-aware, book-driven, REPLAYABLE simulator — which is
+     the posture our twin already has, minus the book.
+  B. The simulation-to-reality literature (practitioner, grade B/C):
+     20-50% performance reduction from backtest to live is common,
+     largest for short-horizon strategies; paper underestimates
+     slippage because it ignores depth and queue; only live fills are
+     genuinely out of sample.
+
+THE BREAK-TEST (scripts/break_broker_paper_twin.py, arms pre-registered
+before the run; artifacts/break_broker_paper_twin.json). Verdict:
+REFUTED as a measurement channel on all three deciding arms.
+  A. OBSERVATION RATE. The estate's own measured T1 trade rate: 5 trade
+     rows over 2.86 weeks across 13 twins = 0.135 paired fills per
+     instrument per week. The quote sampler already committed
+     (addendum 326) yields 30 samples a run at 5 runs a week = 150
+     observations of the same quantity per instrument per week. The
+     sampler's advantage is 1,114x, for one API call per sample and no
+     order path at all. AGAINST the proposal.
+  B. POWER. To detect a 5-bps execution-cost gap at 95% confidence and
+     80% power with a paired dispersion of 15 bps takes 71 paired
+     fills. At the measured per-instrument rate that is 527 WEEKS (ten
+     years); pooled across the whole book, 41 weeks, and pooling mixes
+     venues, spreads and sizes so the pooled figure is not honest.
+     AGAINST the proposal, decisively.
+  C. THE CORPORATE-ACTION CONFOUND, ON REAL DATA. Our feed is
+     adjusted_close; the broker's paper account does not process
+     dividends or splits, so every such event enters the lane gap as a
+     difference that is not execution. Measured over the last 250 bars
+     of the tester's own instruments: CHRW.US 4 events, median 37 bps,
+     max 43; ATEYY.US 2 events, median 12 bps; AIQUY.US 2 events,
+     median 608 bps, max 1,000 bps (a 10% adjustment). The median event
+     across the book is 37 bps against a 5-bps signal — the confound is
+     7x the effect, and 120x on one name. AGAINST the proposal.
+  D. UNIQUE INFORMATION, enumerated mechanically. Commission: already
+     held, instantly and at any size, by the what-if preview. Spread:
+     already held, 1,114x more often, by the quote sampler; and since
+     the simulator fills AT the displayed quote, a paper fill reveals
+     nothing the sampler does not. Slippage beyond the quote, queue
+     position, market impact: the broker's simulator models NONE of
+     them by its own documentation, so it cannot measure them either.
+     The unique contribution is ORDER-PATH BEHAVIOUR — rejection,
+     partial fill, tick rounding, session hours, reconciliation — which
+     is operational rehearsal, not price measurement.
+  E. REPLAY. The twin is deterministic and was re-run many times today;
+     a broker-paper lane is single-pass wall-clock and can never be
+     re-run on the same data, so a defect found next month cannot be
+     re-measured on it.
+
+THE ANSWER TO THE QUESTION ASKED.
+  1. IS THE PROPOSAL RIGHT? No, not as a twin or a measurement channel.
+     It is refuted by its own arithmetic before any code is written.
+     It retains ONE justified use: a one-off OPERATIONAL DRILL before
+     the first funded order — rejections, partials, tick rounding,
+     market hours, the exit leg that has never fired live, and position
+     reconciliation — run once, recorded, and not left running.
+  2. WHAT IS BEST IN CLASS? A queue-aware, book-driven, deterministic
+     simulator (NautilusTrader is the reference implementation and it
+     is free). Our twin is already deterministic, pessimistic and
+     replayable; the single thing it lacks is the BOOK, and its own
+     docstring already names that as the seam: "Depth is a declared
+     seam ... this is where the depth wiring goes", with the Kraken
+     depth adapter already built and unused.
+  3. WHAT SHOULD WE BUY, TO STAY LEAN? Data, not execution. Buying a
+     second brokerage lane costs a gateway process, a browser session
+     that lapses, a reconciliation surface, a corporate-action
+     confound and a ten-year measurement horizon. Buying quotes costs
+     an API key. The ranked shortlist:
+       (i)  IBKR MARKET DATA SUBSCRIPTIONS — the leanest by a distance.
+            The account, the adapter, the snapshot call and the quote
+            sampler all exist; a subscription turns delayed quotes into
+            live ones and the twin's ASSUMED spread into an OBSERVED
+            one at decision time. No new account, no new code path.
+       (ii) HISTORICAL QUOTE/DEPTH DATA (Databento is the closest fit;
+            Polygon is cheaper but US-only and does not carry our
+            Swiss, Korean or London names) — this is the purchase that
+            improves the JUDGE, not just paper: it would let the
+            backtest itself charge an observed spread instead of a
+            class constant, which is the defect addendum 328 named.
+       (iii) NAUTILUSTRADER — not a purchase; the fill-model design to
+            copy if and when depth is wired.
+       (iv) ALPACA PAPER — free and operationally leaner than IBKR, but
+            refuted by the same three arms and it does not cover the
+            universe. Recorded so it is not proposed again.
+
+WHAT THIS MEANS FOR THE TWIN. The improvement that survives the
+break-test is one build, not a second lane: record the QUOTE AT
+DECISION TIME on every paper trade row (bid, ask, mid, from the venue
+snapshot the adapter already returns), and charge the twin the observed
+half-spread plus the registry's commission at the strategy's size,
+instead of the flat class constant. That keeps one deterministic lane,
+removes the assumed spread, needs no second account, and the same row
+then feeds the cost registry's measured figures. It is the same act
+addendum 328 already requires for the judge, applied one stage later.
+
+RULINGS SELF-RESOLVED: the three a-priori figures in the harness (the
+5-bps target gap, the 15-bps paired dispersion, the 26-week horizon)
+are stated and UNRULED; the verdict does not turn on them — at a
+10-bps gap and 10-bps dispersion the per-instrument horizon is still
+59 weeks. NOT resolved: whether to buy historical quote data (a
+purchase, Hussain's), and whether the one-off operational drill runs
+before the first funded order (an operator act).
+
+FILES. NEW scripts/break_broker_paper_twin.py; artifacts/break_broker_
+paper_twin.json. Nothing in the estate changed: this addendum refutes a
+proposal rather than building one.
