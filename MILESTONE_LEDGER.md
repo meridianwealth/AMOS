@@ -39713,3 +39713,60 @@ PR1–PR25**, walk **GREEN at 1600px and at 390px**. OneClick suite unchanged at
 / 7 skipped / 0 failed** — this act touches no Python.
 
 **Open and not mine, unchanged:** F51, F52, F10, and signatures for CR-046 and CR-047.
+
+
+## Addendum 354 — F21: the lesson-resolution join, and the count that was nineteen times too big (2026-09-22)
+
+**The row asked for "a small bind reading the resolution store" on the page. The page needed
+nothing — it already rendered per-item resolution. The defect was in the emitter, and there
+were two of them.** Full measurements in charter `research/R-F21-lesson-resolution-join.md`.
+
+**Defect one: the emitter read resolution from the wrong file.** `_lessons` computed
+`bool(r.get("resolved"))` over rows of the LESSONS LEDGER — a ledger that by design carries no
+resolution field and is never written. F5 built a separate append-only store for exactly that
+reason, and this file's own pointer says so in its own words. Measured on the live emit before
+the fix: **50 of 50** emitted rows carried the flag, **0** read true, all **10** strategies read
+`unresolved == n`, and **13** resolutions with dated evidence sat unread in a store that was
+already listed as a source of the key.
+
+**Defect two, which the row did not mention: both stores RE-FILE every cycle.** The lessons
+ledger holds 1,023 REAL rows carrying **53 distinct lessons** — one of them filed **88 times**.
+The resolution store holds 209 rows carrying 13 ids. So `count: 1023` was a filing count wearing
+the word "lesson", about nineteen times the truth; `n: 108` described a strategy with **7**
+lessons; and `recent` showed the same lesson five times over. The cause mix was wrong the same
+way: by filings it read data revisions as **27%** of what the estate learns from; by lessons it
+is **15%**.
+
+**Built.** `_lesson_resolutions()` joins by lesson id, newest row per id (append-only, so the
+last wins). A resolved row carries `resolved_on` and the EVIDENCE that closed it. `count` and
+`n` count distinct lessons; `rows` carries the filing volume beside them so nothing is hidden;
+`recent` is deduplicated newest-first; the cause mix counts lessons. The page renders it and
+computes nothing. No contract change — `lessons` is typed as a bare object with no declared
+properties, checked BEFORE the shape was touched, which is the lesson F23 paid for.
+
+**Two-way proof:** with the join, 1 resolved; without it, 0 — the pin fails. Five pins in
+`tests/test_lessons_emit_join.py`, one of which files a ledger row CLAIMING `resolved: true`
+with no row in the store and requires it to read unresolved.
+
+**What the FULL suite caught that the unit pins could not.** Two pre-existing tests failed.
+The first pinned the defect itself — it wrote a ledger row carrying `resolved=True` and asserted
+the emitter believed it. The second was RIGHT about an obligation I had broken:
+`SECTION_SOURCES["lessons"]` still declared one file while `_lessons` now reads two. **A key
+that reads a file and does not declare it is a key nobody can audit** — the emitter was fixed
+first, then the test. Both replaced BY FUNCTION IDENTITY with dated docstrings saying what they
+used to assert and why; three test functions in that file before, three after.
+
+**The suite numbers, and the ten tests that are not mine.** **4,834 passed / 7 skipped / 0
+failed on 4,841 collected.** The previous measurement was 4,819 on 4,826, so collection rose by
+15 while this build adds 5. The other ten come from a **CONCURRENT SESSION** committing
+market-impact work to this repository during this one (commits at 15:43, 15:56 and 16:22); its
+`tests/test_impact_estimate.py` collects exactly ten. Confirmed by collecting with my emitter
+and with the committed one — both 4,841, so this build adds nothing to collection beyond its own
+file. **In a shared tree a suite delta is not evidence about your own change until the other
+session's commits are subtracted.** Every commit here was made by explicit path list.
+
+**Charter verification.** sweep **427/0**, audit GREEN, dead_code GREEN, check_contract GREEN at
+contract 1.12.0 with 71 required keys, mc_render **GREEN PR1–PR25**, walk **GREEN at 1600px and
+at 390px**.
+
+**Open and not mine, unchanged:** F51, F52, F10, and signatures for CR-046 and CR-047.

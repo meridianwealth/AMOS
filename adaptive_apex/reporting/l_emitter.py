@@ -390,7 +390,10 @@ SECTION_SOURCES = {
     # A3b: the paper legs' equity histories and their instruments.
     "stopouts": ["data/tester/t1_state.jsonl", "data/tester/registry.jsonl"],
     # D2: the tester's forward lessons ledger, keyed by strategy id.
-    "lessons": ["data/forward/lessons.jsonl"],
+    # F21 (2026-09-22): the resolution store is a source of this key. `_lessons` joins it;
+    # a key that reads a file and does not declare it is a key nobody can audit.
+    "lessons": ["data/forward/lessons.jsonl",
+                "data/forward/lesson_resolutions.jsonl"],
 }
 
 
@@ -2496,15 +2499,64 @@ def _stopouts(root: str) -> Optional[list]:
     return out
 
 
+def _lesson_resolutions(root: str) -> dict:
+    """F21 (2026-09-22): the resolution store, keyed by lesson id.
+
+    F5 put resolutions in their OWN append-only store because the lessons
+    ledger carries no resolution field and is never written. The store is
+    re-filed each tester cycle, so it repeats: measured 2026-09-22, 209 rows
+    carrying 13 distinct lesson ids. The newest row per id wins.
+
+    Absent store -> {} , which reads as "nothing is resolved" and is the
+    honest answer when no resolution has ever been recorded."""
+    path = os.path.join(root, "data/forward/lesson_resolutions.jsonl")
+    out: dict = {}
+    if not os.path.exists(path):
+        return out
+    try:
+        with open(path, encoding="utf-8", errors="replace") as fh:
+            for line in fh:
+                line = line.strip()
+                if not line:
+                    continue
+                try:
+                    r = json.loads(line)
+                except json.JSONDecodeError:
+                    continue
+                lid = r.get("lesson_id")
+                if lid:
+                    out[str(lid)] = r          # append-only: the last row is the newest
+    except OSError:
+        return {}
+    return out
+
+
 def _lessons(root: str, per_strategy: int = 5, window: int = 5000) -> Optional[dict]:
     """D2 (charter build order, 2026-09-19; CR-035 proposed): a lesson keyed
     per RECORD. The forward lessons ledger is keyed by strategy id (a lesson
-    is "filed against the runner and the data, never the recipe" — its own
+    is "filed against the runner and the data, never the recipe" - its own
     words); REAL rows only, newest `per_strategy` per strategy, counts and
     the cause mix. The chained subset with a named response route is
-    `learned` (CR-007) — this is the wider record the page's per-record
+    `learned` (CR-007) - this is the wider record the page's per-record
     controls open. Absent ledger -> None (key omitted); a lesson keyed to a
-    component or an inbox item does not exist and the page says so."""
+    component or an inbox item does not exist and the page says so.
+
+    F21 (2026-09-22), two corrections, both measured:
+
+    1. RESOLUTION IS JOINED, not read from the ledger. This read
+       `r.get("resolved")` from the lessons ledger, which by design never
+       carries it - F5 put resolutions in their own store for exactly that
+       reason. Every row therefore emitted resolved=false and every strategy
+       read unresolved == n, while 13 lessons had been resolved with dated
+       evidence sitting in `data/forward/lesson_resolutions.jsonl`. Each
+       resolved row now carries `resolved_on` and the evidence that closed it.
+
+    2. A LESSON IS AN ID, NOT A ROW. The ledger re-files the same lesson every
+       cycle: 1,023 REAL rows carrying 53 distinct lesson ids, one of them
+       filed 88 times. `count` and `n` were row counts rendered as lesson
+       counts. They now count DISTINCT lessons, `rows` carries the filing
+       volume beside them, and `recent` is deduplicated so one lesson cannot
+       fill the list five times."""
     path = os.path.join(root, "data/forward/lessons.jsonl")
     if not os.path.exists(path):
         return None
@@ -2526,29 +2578,58 @@ def _lessons(root: str, per_strategy: int = 5, window: int = 5000) -> Optional[d
         return None
     rows = rows[-window:]
     real = [r for r in rows if r.get("kind") == "REAL"]
+    res = _lesson_resolutions(root)
     by: dict = {}
     for r in real:
         by.setdefault(str(r.get("strategy_id") or "?"), []).append(r)
     strategies = {}
     for sid, v in sorted(by.items()):
+        # newest first, one entry per lesson id - the ledger re-files, and a
+        # list of five copies of one lesson is not five lessons.
+        seen, uniq = set(), []
+        for r in v[::-1]:
+            lid = str(r.get("lesson_id") or "")
+            if lid in seen:
+                continue
+            seen.add(lid)
+            uniq.append(r)
+        recent = []
+        for r in uniq[:per_strategy]:
+            lid = str(r.get("lesson_id") or "")
+            rr = res.get(lid)
+            recent.append({"id": r.get("lesson_id"), "date": r.get("date"),
+                           "cause": r.get("cause"),
+                           "statement": str(r.get("statement") or "")[:200],
+                           "route": r.get("response_route"),
+                           "resolved": bool(rr),
+                           "resolved_on": (rr or {}).get("resolved_on"),
+                           "evidence": str((rr or {}).get("evidence") or "")[:200] or None})
         strategies[sid] = {
-            "n": len(v),
-            "unresolved": sum(1 for r in v if not r.get("resolved")),
-            "recent": [{"id": r.get("lesson_id"), "date": r.get("date"),
-                        "cause": r.get("cause"),
-                        "statement": str(r.get("statement") or "")[:200],
-                        "route": r.get("response_route"),
-                        "resolved": bool(r.get("resolved"))}
-                       for r in v[-per_strategy:][::-1]]}
+            "n": len(seen),
+            "rows": len(v),
+            "unresolved": sum(1 for lid in seen if lid not in res),
+            "recent": recent}
     causes: dict = {}
+    seen_c = set()
     for r in real:
+        lid = str(r.get("lesson_id") or "")
+        if lid in seen_c:
+            continue
+        seen_c.add(lid)
         c = str(r.get("cause") or "?")
         causes[c] = causes.get(c, 0) + 1
-    return {"count": len(real), "strategies": strategies, "causes": causes,
+    return {"count": len(seen_c), "rows": len(real),
+            "resolved": sum(1 for lid in seen_c if lid in res),
+            "strategies": strategies, "causes": causes,
             "window": f"last {window} ledger rows, REAL kind only",
-            "note": "keyed by strategy id — the ledger's own key; no lesson is "
+            "note": "keyed by strategy id - the ledger's own key; no lesson is "
                     "keyed to a component or an inbox item (stated, not "
-                    "invented); the chained subset is `learned` (CR-007)"}
+                    "invented); the chained subset is `learned` (CR-007). "
+                    "`count` and `n` count DISTINCT lessons; `rows` is how "
+                    "many times they were filed, because the ledger re-files "
+                    "each cycle. Resolution is joined from "
+                    "data/forward/lesson_resolutions.jsonl, never read from "
+                    "this ledger, which carries no resolution field."}
 
 
 def _vault_title(rel: str) -> str:
