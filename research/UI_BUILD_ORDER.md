@@ -706,3 +706,16 @@ rows are Hussain's: implement the stated default, mark provisional, surface.
 | **F20 NEW** | de-duplicating lesson ids (one per strategy per cause with a `last_seen`) — the two writers file one row per cycle while a defect persists (108 for one halt); a writer change, backend track |
 | **F21 NEW** | per-item resolution on `L.lessons` (D2): a small bind reading the resolution store |
 | Session's build rows | F1, F2, F3, F4 (first learner), F5, F7 — DONE. Remaining BUILD: F4 × 4 learners (edge map regime weights next). RULING/ACTION (Hussain): F6, F8, F9, F10, F11. Conditional: F12. New this session: F13–F21 |
+
+# ADDENDUM 28 — 2026-09-22: the five rulings taken one by one; each row's new class (Hussain: "keep this in the build order for now")
+
+| # | Item | Was | Now | Basis |
+|---|---|---|---|---|
+| F6 | H33 process roots ↔ gap classes | RULING | **BUILD** — `escalate` counts the findings' gap classes too; a recurring gap class escalates with root "unmapped" (visible, never a skip); G8 → code_ahead_of_spec; no other mapping ruled | ratified 2026-09-22; OneClick ledger dated ruling under addendum 345 |
+| F8 | retire the curated `remedy` / `effects` keys | CR | **BUILD after a removal CR** — CR-042 is signed; propose the removal CR, then the emitter and page drop the two keys | ratified 2026-09-22 |
+| F9 | evidence-points currency (B-016) | RULING | **BUILD (small, charter)** — drop the EVP counter and every award sentence; a sweep check that no control awards a score; a forbidden-source entry measured before listing | ratified 2026-09-22: "drop it" |
+| F10 | the stale bridge listener (B-076) | ACTION | **PENDING Hussain's elevated shell** — `Stop-Process -Id 11260 -Force`; the unelevated attempt was refused; verify one listener on 8787 afterwards | ratified 2026-09-22 |
+| F11 | CR-031 … CR-045 signatures | RULING | **DONE** — signed as a batch 2026-09-22 (status lines, index, audit GREEN) | — |
+| **F22 NEW** | the contract bump 1.11.0 → 1.12.0 | — | **BUILD (design side)** — the fifteen signed keys into `l.schema.json`'s required set and the in-page fixture (`scripts/extract_contract.py`, never mid-task); check_contract must stay GREEN against the live emit | follows F11 |
+
+Order is unchanged until Hussain adds the items the previous session highlighted; nothing here starts on its own.
