@@ -37,7 +37,7 @@ const ROOT = path.join(__dirname, "..", "..");
 const UI = path.join(ROOT, "ui", "apex_v107.html");
 const BASE_L = path.join(ROOT, "state", "L.json");
 const CENSUS_DIR = path.join(__dirname, "census");
-const BASELINE = path.join(__dirname, "baseline.json");
+const BASELINE_DIR = __dirname;
 const PORT = process.env.WALK_PORT || "8801";
 
 const provenance = require("./lib/provenance");
@@ -54,12 +54,17 @@ const val = (f, d) => { const i = argv.indexOf(f); return i > -1 ? argv[i + 1] :
 const WRITE_BASELINE = has("--baseline");
 const MC = parseInt(val("--mc", "0"), 10) || 0;
 const WIDTH = parseInt(val("--width", "1600"), 10);
+// One baseline per WIDTH: a narrow viewport renders different content, so a 390px walk compared against the
+// wide baseline reports every wide-only finding as "no longer present" and says nothing (measured
+// 2026-09-22: 1,500 of them). The default width keeps the original filename.
+const BASELINE = path.join(BASELINE_DIR, WIDTH === 1600 ? "baseline.json" : "baseline-" + WIDTH + ".json");
 const PLANTS = {
   date: has("--plant-literal-date"),
   static: has("--plant-static-number"),
   toast: has("--plant-toast"),
   claim: has("--plant-claim"),
   heading: has("--plant-heading"),
+  overflow: has("--plant-overflow"),
 };
 const ANY_PLANT = Object.values(PLANTS).some(Boolean);
 
@@ -91,6 +96,9 @@ function plant() {
     "${habitChip('crew')}<div class=\"gh\">All crews all live</div>", "unpopulated claim");
   if (PLANTS.heading) apply("<div class=\"gh\">The crew — placed in the order information flows</div>",
     "<div class=\"gh\">The constitution, clause by clause</div>", "heading with no key of its domain");
+  if (PLANTS.overflow) apply("<div class=\"gh\">The crew — placed in the order information flows</div>",
+    "<div class=\"gh\" style=\"width:2400px\">The crew — placed in the order information flows</div>",
+    "an element wider than any viewport");
   fs.writeFileSync(UI, s);
   console.log("(planted: " + Object.keys(PLANTS).filter(k => PLANTS[k]).join(", ") + ")");
 }
@@ -186,7 +194,12 @@ const COLLECT = function (args) {
           ctrls.push({ h: h, eff: eff.slice(0, 8000), label: (els[i].innerText || "").trim().slice(0, 50) });
         }
       }
-      out[pg + "|" + ln] = { text: text, sections: sections.filter(s => s.heading), controls: ctrls, err: err };
+      // F24: horizontal overflow is a LAYOUT fact - the six text checks cannot see it, and B-048
+      // (+67px at 390px, on every page) survived every gate because no gate rendered a narrow viewport.
+      const de = document.documentElement;
+      const over = Math.max(de.scrollWidth, document.body.scrollWidth) - window.innerWidth;
+      out[pg + "|" + ln] = { text: text, sections: sections.filter(s => s.heading), controls: ctrls,
+                             err: err, overflow: over };
     }
   }
   return out;
@@ -198,8 +211,12 @@ async function collectAll(page, pages, lenses) {
 
 // ---------------------------------------------------------------- checks
 function findingsFor(base, pertA, pertB, L) {
-  const f = { unsourced: [], staticNums: [], toast: [], nothing: [], claims: [], contradictions: [], headings: [], errors: [] };
+  const f = { unsourced: [], staticNums: [], toast: [], nothing: [], claims: [], contradictions: [], headings: [], overflow: [], errors: [] };
   if (base.err) f.errors.push(base.err);
+  // A tolerance of 1px absorbs sub-pixel rounding; anything more is a scrollbar the operator can see.
+  if (typeof base.overflow === "number" && base.overflow > 1) {
+    f.overflow.push("the page is " + base.overflow + "px wider than the viewport");
+  }
   const idx = provenance.leafIndex(L);
   const unsourcedSet = new Set();
   for (const u of provenance.unsourced(base.text, L)) {
@@ -242,6 +259,7 @@ function siteKey(kind, item) {
     const ctx = item.split("  \u00b7  ").slice(1).join("  \u00b7  ");
     return skeleton(ctx) || item.replace(/[0-9]/g, "");
   }
+  if (kind === "overflow") return "overflows its viewport";
   if (kind === "toast" || kind === "nothing") {
     // the label identifies the control; the handler's wording does not
     return item.split("  \u00b7  ")[0].replace(/\s+/g, " ").trim().replace(/[0-9]+/g, "#");
@@ -310,7 +328,7 @@ function flatten(census) {
   const census = firstCensus;
   fs.mkdirSync(CENSUS_DIR, { recursive: true });
   fs.writeFileSync(path.join(CENSUS_DIR, "census.json"), JSON.stringify(census, null, 1));
-  const counts = { unsourced: 0, staticNums: 0, toast: 0, nothing: 0, claims: 0, contradictions: 0, headings: 0, errors: 0 };
+  const counts = { unsourced: 0, staticNums: 0, toast: 0, nothing: 0, claims: 0, contradictions: 0, headings: 0, overflow: 0, errors: 0 };
   for (const k in census) for (const kind in counts) counts[kind] += census[k][kind].length;
   console.log("WALK " + PAGES.length + " page(s) x " + LENSES.length + " lens(es) @ " + WIDTH + "px — "
             + Object.keys(counts).map(k => k + " " + counts[k]).join(" · "));

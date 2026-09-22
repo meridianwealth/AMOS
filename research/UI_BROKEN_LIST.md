@@ -3941,3 +3941,46 @@ The page's EMBEDDED fixture does not carry them, so an offline page states their
 and needs no invented data, and the charter audit (which counts the fixture's own keys) is unaffected.
 Recorded as build order **F48** rather than filled in: giving eleven keys plausible fixture values would be
 inventing exactly the kind of data this whole register exists to remove.
+
+## B-088 — the trade page overflows by 112px at phone width (B-048's class, returned)
+
+**Basis: MEASURED** — the walker's new overflow check at 390px, 2026-09-22:
+
+```
+trade|owner     the page is 112px wider than the viewport
+trade|engineer  the page is 112px wider than the viewport
+```
+
+Eighteen other page × lens combinations are clean at 390. B-048 recorded exactly this class in September
+(*"a +67px horizontal overflow at 390px, present on every page"*), fixed it in CSS and measured once by
+hand; X2 recorded that **no gate renders a narrow viewport**, so nothing would catch its return. It
+returned, on the one page the register never audited (trade is a D-1 page).
+
+~~**Status: OPEN** (build order F53).~~ The gate that finds it now exists: `node verify/walk/mc_walk.js
+--width 390`, with its own baseline and a plant that must go RED.
+
+*Dated correction and close, 2026-09-22, the same day:* **the heading above is wrong and is left standing
+so it can be compared against.** The overflow is not a phone-width defect. Running the wide walk after the
+overflow check existed showed the SAME two sites RED at **1600px, by 46px** - the narrow run found it
+first, but the page was never clean at any width. Two causes, one class, each measured before it was
+touched (three probes, `scrollWidth` against `innerWidth` and the offending element's own rect):
+
+| Width | Row | Needs | Has | Cause |
+|---|---|---|---|---|
+| 1600px | `.ottabs`, the ticket's tab row | 368px | 300px | the `reduce-only . always` chip (56px + a 20px gap) sat in a `nowrap` flex row that fits its four tabs and `Pro` with 8px to spare |
+| 390px | `.utab`, the page's own tab strip | 500px | 386px | seven tabs in a `nowrap` row with neither wrap nor scroll |
+
+**Fixed as F53, 2026-09-22.** The chip left the tab row for its own line, still right-aligned - it is a
+constitutional status note, not a tab. The tab strip scrolls (`overflow-x:auto`, tabs held at their
+natural width). Neither alternative was taken and both are recorded because they are the traps: putting
+`overflow-x:auto` on `.ottabs` would have **clipped the Pro popup**, an absolutely positioned descendant,
+and `flex-wrap:wrap` would have dropped the chip to a second line and taken the row's bottom border with
+it, leaving the active tab's ink bar under the wrong line.
+
+**A third cause was found by searching the site rather than stopping at the first hit.** With both strips
+fixed the page still ran **2px** past a 390px viewport - above the walker's 1px sub-pixel tolerance, and
+the tolerance is a check, so it does not move. `.hlskin` carried `margin:0 -2px;padding:0 2px`, a bleed so
+the skin's background reaches the page edge. `#main` has no side padding at any width, so the bleed
+painted 2px OUTSIDE the page container at both edges - off-canvas, showing nothing - while scrolling the
+document by 2. Removing it is a no-op for every child (the margin and padding cancel) and the page now
+measures **0px of overflow at 1600 and at 390, under both lenses**.

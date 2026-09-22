@@ -579,3 +579,36 @@ sweep **413/0**, audit GREEN, mc_adapter GREEN, check_contract GREEN,
 mc_render **GREEN PR1–PR25**, walk GREEN, OneClick suite **4,811 / 7 / 0 on
 4,818**. Next: F22 the contract bump, then F9, F6, F8, F24, F25, then the
 ten-page walk.
+
+*Dated update, 2026-09-22, same session (OneClick addendum 351):* **F8, F25, F24
+and F53 done.** F8 is CR-047 PROPOSED, not applied — the ruling was conditional
+on CR-042, which signed, and the act a ruling on `contract/` requires is a change
+request. F25 makes the metamorphic flake structurally impossible: both sides of
+the comparison read ONE frozen snapshot of `data/` (`tests/frozen_stores.py`),
+with a third pin that appends to a store between the builds and fails without the
+freeze. F24 gave the walker a **seventh check** — horizontal overflow — and a
+**baseline per width**.
+
+**The standing gate list now has two walks, and both must be run after any page
+change:**
+
+    node verify/walk/mc_walk.js                  -> WALK GREEN @1600px (baseline.json)
+    node verify/walk/mc_walk.js --width 390      -> WALK GREEN @390px  (baseline-390.json)
+
+Six plants must go RED, one at a time: `--plant-literal-date`,
+`--plant-static-number`, `--plant-toast`, `--plant-claim`, `--plant-heading`,
+`--plant-overflow` (the last at either width).
+
+F53 is what the seventh check found in its first hour: the trade page was 112px
+wider than a 390px viewport **and 46px wider than a 1600px one**. Read
+`research/R-F40-walker.md` §13 before touching a tab strip — three plausible
+fixes were measured and rejected, one of which would have clipped a popup. The
+page now measures 0px at both widths under both lenses. The two fixed sites were
+dropped from the 390px baseline **surgically**, never by re-baselining.
+
+Baseline for the successor: sweep **419/0**, audit GREEN, check_contract GREEN at
+1.12.0 (71 required keys), mc_render **GREEN PR1–PR25**, **walk GREEN at 1600 and
+at 390**, OneClick suite **4,819 passed / 7 skipped / 0 failed**. Next: F13, F16,
+F21, F15, F17, then F26/F27, then the four remaining learners (edge map regime
+weights first) and the ten-page walk, one page per session, each starting from its
+census.

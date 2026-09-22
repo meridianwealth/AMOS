@@ -735,7 +735,7 @@ table.sqt tbody tr:hover td{background:var(--soft)}
 table.sqt td b{color:var(--ink);font-size:12.5px}
 table.sqt td small{display:block;font-size:10px;color:var(--faint)}
 .sqfit{font-weight:750;color:var(--accent-hi)}
-.hlskin{--r:8px;background:var(--paper);color:var(--ink);margin:0 -2px;padding:0 2px}
+.hlskin{--r:8px;background:var(--paper);color:var(--ink)}
 /* v91 owner ruling: the terminal is DYNAMIC to appearance. It carries NO palette of its own —
    every colour is inherited from the active theme and lens, so changing the theme in Settings
    changes this page with the rest of the app. What the venue skin keeps is what makes a terminal
@@ -750,8 +750,8 @@ table.sqt td small{display:block;font-size:10px;color:var(--faint)}
 .hlskin .ttr{font-size:11px;padding:6px 12px}
 .hlskin .ttop .px{font-size:26px;font-weight:650}
 .hlskin .ttop{border-bottom:1px solid var(--line-strong);background:var(--card);border-radius:8px;margin:6px 6px 10px;padding:10px 14px}
-.hlskin .utab{display:flex;gap:2px;border-bottom:1px solid var(--line);margin:0 2px 8px}
-.hlskin .utab button{background:none;border:0;color:var(--mut);font-size:12px;font-weight:650;padding:8px 12px;cursor:pointer;border-bottom:2px solid transparent;min-height:38px}
+.hlskin .utab{display:flex;gap:2px;border-bottom:1px solid var(--line);margin:0 2px 8px;overflow-x:auto;scrollbar-width:thin}
+.hlskin .utab button{background:none;border:0;color:var(--mut);font-size:12px;font-weight:650;padding:8px 12px;cursor:pointer;border-bottom:2px solid transparent;min-height:38px;flex:0 0 auto}
 .hlskin .utab button.on{color:var(--ink);border-bottom-color:var(--accent)}
 .hlseg{display:grid;grid-template-columns:1fr 1fr;gap:0;border:1px solid var(--line-strong);border-radius:8px;overflow:hidden;margin-bottom:10px}
 .hlseg button{border:0;min-height:40px;font-weight:750;font-size:13px;letter-spacing:.3px;cursor:pointer;background:var(--soft);color:var(--mut)}
@@ -4668,7 +4668,8 @@ function vTradeTerm(){const T=chSeries();const c=T[T.length-1].c,o=T[0].o;
      <div class="pror dis"><b>TWAP</b><small>registered, rebuild scope \u00b7 5m\u20137d window, ~30s children, trigger + randomize \u2014 not pretending</small></div>
      <div class="pror dis"><b>Scale</b><small>registered, rebuild scope \u00b7 layered limits across a range \u2014 not pretending</small></div>
      <div style="font-size:9.5px;color:var(--faint);padding:6px 8px">everything here is an exit or an entry-shaper \u2014 leverage, margin and shorts are refused by constitution</div></div>`:''}</span>
-    <span class="hlro" style="margin-left:auto;align-self:center" title="shorting refused by CA-002 — the sell side is exits only">reduce-only \u00b7 always</span><span class="ink"></span></div>
+    <span class="ink"></span></div>
+   <div style="display:flex;margin:-4px 0 8px"><span class="hlro" style="margin-left:auto" title="shorting refused by CA-002 — the sell side is exits only">reduce-only \u00b7 always</span></div>
    ${TQTAB!=='stop exit'?`<div style="font-size:10px;font-weight:750;letter-spacing:1.2px;color:var(--kcap)">AMOUNT \u2014 PAPER \u00a3</div>
    <input id="tkamt" type="number" min="1" step="1" inputmode="decimal" value="${TAMT||''}" placeholder="Custom amount \u00b7 \u00a3" aria-label="custom amount in pounds"
     style="width:100%;background:var(--soft);border:1px solid var(--line-strong);border-radius:10px;padding:10px 12px;color:var(--ink);font-size:15px;font-variant-numeric:tabular-nums;margin:6px 0 2px"

@@ -195,3 +195,81 @@ drift**; and all five plants still **RED**, because a plant adds a site the base
 **Final gate state, F40:** census **1,507** findings over 20 pages × 5 lenses; `nothing`, `claims`,
 `contradictions` and `errors` at zero; reproducible across runs AND across emits; five plants RED; `--mc`
 GREEN across seeds.
+
+## 12. F25 and F24, the two harness rows the walker's own method reached
+
+**F25 — the metamorphic pair read stores the loops were writing.** It built L
+twice against the LIVE repo and compared; the three loops write continuously,
+so a key differed for a reason that had nothing to do with the property. It
+flaked on 2026-09-19 (twice), 2026-09-21 and 2026-09-22, and passed every time
+it was re-run alone. The successor note's remedy — *"rerun it alone before
+calling it a regression"* — is a habit, and a test that needs a habit to be
+believed is not a pin.
+
+Fixed by freezing the READ layer for the duration of a comparison
+(`tests/frozen_stores.py`): every read of a file under `data/` returns the
+bytes of its first read, and every mtime and size the value it held then. One
+choke point (`builtins.open`, `os.path.getmtime`, `os.path.getsize`), so every
+reader the emitter and its projections use is covered without any of them
+knowing. It does not freeze the clock (the tests thread `now`), does not touch
+writes, and does not apply outside `data/`.
+
+**Proven both ways, which is the point.** A third pin appends to a store
+BETWEEN the two builds — exactly what a loop does all day — and asserts the
+builds stay identical. Run without the freeze, the same act moves `alive` and
+the comparison fails. So the freeze is not decoration: the pin fails without
+it and passes with it.
+
+**F24 — a narrow viewport in the gate matrix, and the check that makes it worth running.** The walker took
+`--width` from the start, but running the same six text checks at 390px says little: narrow text is still
+text. Horizontal overflow is a LAYOUT fact and needed its own measurement — the document's scroll width
+against the viewport's, per page and lens, with a 1px tolerance for sub-pixel rounding. That is the
+seventh check, with its own plant (an element wider than any viewport) which goes RED.
+
+The baseline is now kept **per width**: a narrow viewport renders different content, so a 390px walk
+compared against the wide baseline reported 1,500 wide-only findings as "no longer present" and said
+nothing useful. `baseline.json` stays the 1600px record; `baseline-390.json` is the narrow one (1,298
+findings).
+
+**It found B-048's class returned on its first run.** At 390px, eighteen page × lens combinations are
+clean and two are not: the trade page overflows by **112px** under the owner and engineer lenses. B-048
+fixed a +67px overflow in CSS on 2026-09-18 and measured it once by hand; X2 recorded that no gate renders
+a narrow viewport, so nothing would catch a return. It returned — on `trade`, one of the ten pages the
+register never audited. Filed as **B-088**.
+
+## 13. F53 — what the seventh check found, and the three traps in fixing it
+
+The overflow check was built for F24 and the narrow walk found the trade page 112px too wide. **The wide
+walk then found the same two sites 46px too wide at 1600px.** The narrow viewport found it first; the page
+was never clean at any width, and the register's title for B-088 ("at phone width") was wrong from the
+moment it was written. That is the check's first lesson about itself: a finding's WIDTH is a fact about
+where you looked, not about the defect.
+
+Three probes named the cause before anything was touched — the document's scroll width, then the offending
+element's own rect, then its ancestor chain with each ancestor's computed flex and overflow. Two causes in
+one class, a `nowrap` tab strip wider than its column:
+
+| Width | Row | Needs | Has |
+|---|---|---|---|
+| 1600px | `.ottabs`, the ticket's tab row | 368px | 300px |
+| 390px | `.utab`, the page's own tab strip | 500px | 386px |
+
+**The traps, all three measured rather than reasoned about.** `overflow-x:auto` is the obvious fix for a
+tab strip and it is correct for `.utab` — and WRONG for `.ottabs`, which contains the Pro popup, an
+absolutely positioned descendant a scroll container would clip. `flex-wrap:wrap` is the other obvious fix
+and it would drop the chip to a second line and carry the row's bottom border down with it, leaving the
+active tab's ink bar — absolutely positioned at `bottom:-1px` — under the wrong line. Widening the grid
+column would move 68px of every desktop layout to make room for one chip. What the ticket's row actually
+needed was for the chip to stop being a tab: it is a constitutional status note, and it now has its own
+line.
+
+**A defect found at one site is a defect to search for.** With both strips fixed the page still ran 2px
+past a 390px viewport — above the check's 1px sub-pixel tolerance, and a tolerance is part of a check, so
+it does not move to accommodate a build. `.hlskin` carried a 2px bleed each side so its background reaches
+the page edge; `#main` has no side padding at any width, so the bleed painted off-canvas at both edges,
+showing nothing and scrolling the document by 2. Removing it is a no-op for every child.
+
+The page now measures **0px of overflow at 1600 and at 390, under both lenses**. The two fixed sites were
+removed from the 390px baseline **surgically** — only those two rows — because a wholesale re-baseline
+would also drop the text findings this emit happens not to produce, and a later emit bringing one back
+would read as NEW and go RED for nothing.
