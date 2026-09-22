@@ -242,6 +242,10 @@ function siteKey(kind, item) {
     const ctx = item.split("  \u00b7  ").slice(1).join("  \u00b7  ");
     return skeleton(ctx) || item.replace(/[0-9]/g, "");
   }
+  if (kind === "toast" || kind === "nothing") {
+    // the label identifies the control; the handler's wording does not
+    return item.split("  \u00b7  ")[0].replace(/\s+/g, " ").trim().replace(/[0-9]+/g, "#");
+  }
   return item.replace(/[0-9]+/g, "#");
 }
 

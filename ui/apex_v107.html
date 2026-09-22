@@ -1768,7 +1768,7 @@ function decideCards(){if(GIX>=L.tasks.length)return `<div class="post" style="t
  <div class="bts"><button class="btn${crit?'':' t'}" onclick="decideAct(${i},this)">${crit?'Decide now':'Approve'}</button><span class="later" onclick="moment('Stays here — the cost of waiting keeps counting')">Later ›</span></div></div>`;}).join('');}
 function decideAct(i,b){const g=L.tasks[i];const id=sign(g.do);
  if(i===GIX)GIX++;else L.tasks.splice(i,1);
- moment('Signed '+id+' · +2 evidence points');render();}
+ moment('Signed '+id+' — the signature records that you saw this; a ruling is filed where rulings are filed');render();}
 /* B-028 fix 2026-09-18: Reply and Quote were the SAME call, quoteP(ix) — two labels, one
    behaviour. And "Why this?" routed to the shared PEEK.whyfeed, one canned sentence shown
    identically for every post, while EVERY post carries its own distinct `why` in the data.
@@ -2286,9 +2286,6 @@ function cEngineer(){return `
  <div class="grp">${caDegraded()}</div>
  <div class="gh">Incident record</div>
  <div class="grp"><div style="padding:12px 16px">${incidCard()}</div></div>
- <div class="gh">Single points of failure — the honest register</div>
- <div class="grp">${row('Single points of failure','no register of single points of failure is emitted; none is invented here','not emitted')}
-
 </div>`;}
 function cScholar(){return `
  <div class="brief"><b>What the crew can and cannot do</b> — boundaries by architecture</div>
@@ -2726,7 +2723,7 @@ function shOwner(){
  if(SHST==='improve')return `${shHeader()}
  <div class="wbc"><div class="k2">MAKE\u2019S DIAGNOSIS — WHAT\u2019S WRONG, AND THE CONCRETE FIX</div>
  ${RECS.map(r=>`<div class="recr"><b>${r[0]}</b><span>${r[1]}</span></div>`).join('')}
- <div style="font-size:11.5px;color:var(--faint);padding:10px 0 2px">Nothing applies itself. Read them, then approve — or walk away with the autopsy and your evidence points.</div>
+ <div style="font-size:11.5px;color:var(--faint);padding:10px 0 2px">Nothing applies itself. Read them, then approve — or walk away with the autopsy.</div>
  <div style="margin-top:12px;display:flex;gap:10px;flex-wrap:wrap"><button class="btn w" onclick="shApply()">Apply the revisions — then it resits</button><button class="btn t" onclick="SHST='verdict';render()">Back to the verdict</button></div></div>
  <div style="padding:12px 20px;font-size:11.5px;color:var(--faint)">The revision is attempt ${(SHATT[FAM]||0)+1} — counted like every other. Improvement is not free; it is priced.</div>`;
  /* verdict */
@@ -2743,7 +2740,7 @@ function shOwner(){
  ${pass?`<div class="autop"><b>WHAT PASSING MEANS — AND DOESN\u2019T</b>${IMPROVED?'The revised build cleared <b>both</b> the small build and the long test. ':''}It cleared today\u2019s deflated bar on data it never saw. <b>Passing was the easy part.</b> Whether it can be trusted is a different question — with its own report.
  <div style="margin-top:10px"><button class="btn w" onclick="shTrust()">Open the trust report ›</button></div></div>`
  :`<div class="autop"><b>THE AUTOPSY — WHY IT DIED</b>${ENTRYR==='cross'?'The bare crossover arrived late to every move and paid full costs for the privilege — a sixty-year-old edge is the crowd\u2019s edge now. It isn\u2019t dead everywhere; bare, it is.':ENTRYR==='break'?'Breakouts paid the spread twice and kept nothing: the edge you circled was a low-volatility regime wearing a costume. It passed the small build, then bled through the long test on every false escape.':'It survived the small build and died in the long test — the pattern memorised, then met reality. That is the referee doing its one job.'}
- <div style="margin-top:6px;color:var(--mut);font-size:12.5px">+3 evidence points — a clean kill counts. Most platforms would have let you ship this.</div>
+ <div style="margin-top:6px;color:var(--mut);font-size:12.5px">A clean kill counts. Most platforms would have let you ship this.</div>
  <div style="margin-top:10px;display:flex;gap:10px;flex-wrap:wrap"><button class="btn w" onclick="shImprove()">Ask Make what\u2019s wrong ›</button><button class="btn t" onclick="SHST='blocks';render()">Adjust it yourself</button></div></div>`}
  <div class="wbc" style="margin:14px 0 0;padding:16px"><div class="k2">THE SAME IDEA, ON NEIGHBOURING CLOCKS</div>
  ${CLOCKS?`${CLOCKS.map(c=>`<div class="clkr"><b>${c[0]}</b><span class="bt"><i class="${c[1]}">BUILD</i><i class="${c[2]==='p'?'p':'f'}">TEST</i></span><small>${c[3]}</small></div>`).join('')}
@@ -3145,9 +3142,10 @@ const _shOwner=shOwner;shOwner=function(){let h=_shOwner();
    The grocery-store rule: every capability is stocked (v67), but the aisle stays calm. A shelf shows
    its signage — a title and one word — and opens on demand. Necessity speaks first: a shelf that
    holds something needing YOU wears a mark and opens itself; everything else waits quietly.
-   Beside each shelf, its lesson — read where it applies. A finished lesson pays evidence points:
-   the upsell is a sharper owner, and a sharper owner is a smarter machine. */
-let EVP=12; /* evidence points — the currency of the calibration games, now earned by learning too */
+   Beside each shelf, its lesson — read where it applies. */
+/* F9 (2026-09-22, ruled: "drop it"; B-016): the evidence-points counter is GONE. It sat in no ledger key,
+   nothing read it, and it was awarded for reading a lesson - a score nobody records is a score nobody has.
+   The lessons stay; what is removed is the pretence that finishing one earns a currency. */
 const shelf=(title,sub,word,wc,body,lesson,urgent)=>`<details class="grow"${urgent?' open':''}><summary><div class="row"><span class="t">${title}${urgent?' <span style="color:var(--watch)" title="needs you">●</span>':''}${lesson?' '+lchip(lesson):''}${sub?`<small>${sub}</small>`:''}</span><span class="val ${wc||''}" style="font-size:12.5px;color:${wc==='wa'?'var(--watch)':wc==='dn'?'var(--dn)':wc==='up'?'var(--up)':'var(--mut)'}">${word}</span><span class="c">›</span></div></summary><div style="padding:0 0 8px">${body}</div></details>`;
 
 /* ---- the lesson shelf-talkers: plain → meaning → what changes, at the knowledge dial’s depth ---- */
@@ -3170,7 +3168,7 @@ const LX={
  boundaries:{t:'Why things wait for Friday',s1:'Changes land at boundaries so every change can be measured cleanly.',s2:'Batch boundaries, checkpoints, re-screens, verdict dates — the calendar is the “when” of every rule.',s3:'P-R33: mid-cycle adoptions queue for the boundary; that queueing is what makes before/after comparisons honest.'},
  posture:{t:'Security you can read',s1:'The machine can trade practice money and nothing else — and you can check.',s2:'127.0.0.1 only, telemetry off, trade-only keys, restore drills dated, reconciliation halts on a break.',s3:'Assurance G1–G10: posture is rendered from the ledgers, not asserted — a broken reconciliation shows here, on the ticket, and on the kill board before anything moves.'},
  goal:{t:'The double loop',s1:'The machine may question the goal — exactly once, when a trigger fires.',s2:'Contract GC-3: milestones carry done-measures; a vision gap raises one desk question, never a nag.',s3:'H19/H20: ambiguity tests fire the single question; your answer versions the contract. The milestone list itself is fix-class I — only yours.'},
- inboxw:{t:'Why lessons pay',s1:'Every lesson read makes your next signature sharper.',s2:'Finished lessons add evidence points — the same currency the calibration games pay.',s3:'The system’s biggest dial is your judgment: better-calibrated inputs raise the machine’s own scores, so teaching you is a performance investment, not a courtesy.'}};
+ inboxw:{t:'Why lessons are here',s1:'Every lesson read makes your next signature sharper.',s2:'A lesson sits on the record it came from, and marking it read changes nothing but your own view of it — no score is kept.',s3:'The system’s biggest dial is your judgment: better-calibrated inputs raise the machine’s own scores, so teaching you is a performance investment, not a courtesy.'}};
 function lchip(k){return `<span class="sref" role="button" tabindex="0" aria-label="Lesson: ${(LX[k]||{}).t||k}" style="width:auto;border-radius:10px;padding:0 7px;font-size:9.5px;letter-spacing:.8px" onclick="event.stopPropagation();learn(event,'${k}')">LEARN</span>`;}
 function learn(ev,k){ev&&ev.stopPropagation&&ev.stopPropagation();const l=LX[k];const el=document.getElementById('srco');if(!el||!l)return;
  const d=PREF.knowledge;
@@ -3178,7 +3176,7 @@ function learn(ev,k){ev&&ev.stopPropagation&&ev.stopPropagation();const l=LX[k];
  <div class="cl">${[l.s1,l.s2,l.s3][d]}</div>
  <div class="rowl"><span>Depth</span><span style="color:var(--accent-hi);cursor:pointer;text-decoration:underline;text-underline-offset:3px" onclick="PREF.knowledge=(PREF.knowledge+1)%3;learn(null,'${k}')">${['simply','with numbers','everything'][d]} — turn the dial ›</span></div>
  <div class="rowl"><span>Why it pays</span><span style="text-align:right;max-width:62%">a sharper hand on the dials makes the machine smarter</span></div>
- <div style="display:flex;gap:10px;margin-top:12px"><button class="btn t s" onclick="finLesson('${k}')">Got it — +1 evidence point</button><button class="btn t s" onclick="document.getElementById('srco').classList.remove('show')">Later</button></div>`;
+ <div style="display:flex;gap:10px;margin-top:12px"><button class="btn t s" onclick="finLesson('${k}')">Got it</button><button class="btn t s" onclick="document.getElementById('srco').classList.remove('show')">Later</button></div>`;
  el.classList.add('show');}
 /* A8 / B-012 fix 2026-09-18: the "What changed" row toasted "there is no changes page yet"
    while L.changes was emitted and carrying dated rows (addenda 306/307 on the day this was
@@ -3194,11 +3192,11 @@ function changesOpen(){const el=document.getElementById('srco');if(!el)return;
    :rows.slice(0,25).map(c=>`<div class="rowl"><span style="max-width:74%">${esc(c.t)}</span><span style="text-align:right;color:var(--faint);font-size:11px">${esc(c.when)}${Array.isArray(c.tags)&&c.tags.length?' · '+esc(c.tags.join(' ')):''}</span></div>`).join(''))
   +`<div style="display:flex;gap:10px;margin-top:12px"><button class="btn t s" onclick="document.getElementById('srco').classList.remove('show')">Close</button></div>`;
  el.classList.add('show');}
-function finLesson(k){EVP++;document.getElementById('srco').classList.remove('show');
+function finLesson(k){document.getElementById('srco').classList.remove('show');
  const t=(LX[k]||{}).t||'';const ib=L.inbox.find(x=>x.t.toLowerCase().includes(k)||t&&x.t.toLowerCase().includes(t.split(' ')[1]||'@'));
  if(ib&&ib.st==='unread')ib.st='read';
- moment('Learned, where it applies · +1 evidence point ('+EVP+' total) — your calibration score feels this');render();}
-const AISLE_NOTE=NOTE('Read here, where it applies. Each finished lesson pays evidence points — the outcome is a sharper owner, and a sharper owner makes a smarter machine.');
+ moment('Marked as read, where it applies — the lesson stays on its record');render();}
+const AISLE_NOTE=NOTE('Read here, where it applies — each lesson sits on the record it came from.');
 /* D2 (2026-09-19, CR-035; B-025 / B-046 / B-052): a lesson keyed per RECORD. learnRec opens the record's OWN
    material - a strategy's lessons from L.lessons, the trial registry's live counts, the effect rows, a
    component's own docstring sentence, an inbox item's own three depths - and states the absence where no
@@ -3655,7 +3653,7 @@ function vChartRoom(){const I=CH.ind;const S=chSeries();const mx=Math.max(0,S.le
   +ind('fire','Fire lines','the exact prices at which the rule would act — promises, not forecasts')
   +ind('fills','The machine\u2019s fills ▲/▼','tap a marker: rule, price, cost, receipt')
   +ind('crowd','Crowding read','low/med/high from the proxy — graded C, shown so the uncertainty is never hidden'))}
- <div class="grp">${row('You vs the machine — the coach card','your practice entries vs the rule\u2019s, scored after maturation · evidence points on the line','Train ›',null,`onclick="moment('Practice rounds score your reads against the rule\u2019s — evidence points only from matured outcomes')"`)}
+ <div class="grp">${row('You vs the machine — the coach card','your practice entries vs the rule\u2019s, scored after maturation','Train ›',null,`onclick="moment('Practice rounds score your reads against the rule\u2019s — scored only from matured outcomes')"`)}
  ${row('Place an order on this name','the counter is one door down — the ticket, the controls, the receipt','Trade ›',null,`onclick="SYM=CH.sym;nav('trade')"`)}</div>
  ${aisle(['ind_fire','ind_fills','ind_regime'])}`;}
 /* draw after any render that lands on the chart room */

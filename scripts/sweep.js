@@ -204,7 +204,7 @@ const T=`;var FP="__FILE__";(function(){
   ok(h.includes('C10 planted median')&&h.includes('C10 planted worst')&&h.includes('parts, each with a cadence')&&h.includes('/'+L.parts.length+' live</span>'),'the heartbeat row reads L.alive and counts the emitted part states (C10)');
   ok(h.split('C10 planted').length-1>=5,'every planted value reached the page (C10)');
   LENS='engineer';render();h=document.getElementById('main').innerHTML;
-  ok(h.includes('C10 planted failing lens detail')&&h.includes('PR \u00b7 correct')&&h.includes('no register of single points of failure is emitted'),'the engineer\u2019s degraded rows read L.probes and the SPOF register states its absence (C10)');
+  ok(h.includes('C10 planted failing lens detail')&&h.includes('PR \u00b7 correct')&&h.indexOf('Single points of failure')<0&&h.indexOf('scholar\u2019s signature')<0,'the engineer\u2019s degraded rows read L.probes, and the single-points-of-failure rows are gone rather than standing as absence furniture (C10 + F29, ruled 2026-09-22)');
   LENS='investor';render();h=document.getElementById('main').innerHTML;
   ok(h.includes('Planted-failure drill')&&h.includes('C10 planted drill detail')&&h.includes('C10 planted alarm'),'the investor lens reads the drill receipt and the incident record (C10)');
   LENS='family';render();h=document.getElementById('main').innerHTML;
@@ -290,6 +290,24 @@ const T=`;var FP="__FILE__";(function(){
   ok(h.includes('665.65')&&h.includes('45.2'),'a trustworthy row still publishes its digits (F23)');
   L.strategies=was;PG=wasPG;LENS=wasL;if(wasV!==null)SQV=wasV;
   STR73.length=0;wasSTR.forEach(function(r){STR73.push(r);});render();})();
+ // F9 / F29 / F30 (2026-09-22, ruled): the evidence-points score is dropped (it lived in no key and nothing
+ // read it), the single-points-of-failure section is gone rather than standing as absence furniture, and
+ // the decision signature says what it records - a signature is not a ruling.
+ (function(){var wasPG=PG,wasL=LENS;
+  ok(typeof EVP==='undefined','the evidence-points counter does not exist (F9 / B-016)');
+  ok(src.indexOf('EVP++')<0&&src.indexOf('EVP+')<0&&src.indexOf('let EVP')<0,'no award to a score survives in live code - the fix NOTE may quote the old wording, and must not read as it (F9)');
+  (function(){var p0=PG,l0=LENS,bad=[];
+   ['home','feed','rules','crew','gaps','parts','strat','work'].forEach(function(pg){
+    ['owner','engineer','scholar','investor','family'].forEach(function(ln){
+     try{PG=pg;LENS=ln;render();if(document.getElementById('main').innerText.indexOf('evidence point')>=0)bad.push(pg+'|'+ln);}catch(e){}});});
+   PG=p0;LENS=l0;render();
+   ok(bad.length===0,'no rendered page promises a score for reading a lesson'+(bad.length?' \u2014 '+bad.join(' '):'')+' (F9)');})();
+  LENS='engineer';PG='crew';render();var h=document.getElementById('main').innerHTML;
+  ok(h.indexOf('Single points of failure')<0,'the single-points-of-failure section is gone, heading included (F29)');
+  LENS='owner';PG='home';render();h=document.getElementById('main').innerHTML;
+  ok(h.indexOf('evidence point')<0,'no page copy promises a score for reading a lesson (F9)');
+  ok(src.indexOf('the signature records that you saw this')>=0,'the decision signature states that it records a sighting, not a ruling (F30)');
+  PG=wasPG;LENS=wasL;render();})();
  // B-080 (2026-09-19): the four non-owner feed lenses read emitted keys; an absent key is stated; no literal narrative.
  (function(){var wasR=L.runs,wasW=L.workorders,wasT=L.tasks;
   L.runs=Object.assign({},L.runs||{},{recent:[{id:'run-b080',cmd:'CMD-007',title:'Check a component',state:'verified',t:'2026-09-19T13:13:48',detail:'artefact witnessed'}]});
