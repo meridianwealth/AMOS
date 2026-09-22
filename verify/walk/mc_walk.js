@@ -235,9 +235,19 @@ function findingsFor(base, pertA, pertB, L) {
   return f;
 }
 
+// A finding's IDENTITY is its site, not its digits: page|lens, the kind, and the alphabetic skeleton of the
+// text around it. A re-emit moves values at sites already known; a new site is a new finding.
+function siteKey(kind, item) {
+  if (kind === "unsourced" || kind === "staticNums") {
+    const ctx = item.split("  \u00b7  ").slice(1).join("  \u00b7  ");
+    return skeleton(ctx) || item.replace(/[0-9]/g, "");
+  }
+  return item.replace(/[0-9]+/g, "#");
+}
+
 function flatten(census) {
   const out = new Set();
-  for (const key in census) for (const kind in census[key]) for (const item of census[key][kind]) out.add(key + SEP + kind + SEP + item);
+  for (const key in census) for (const kind in census[key]) for (const item of census[key][kind]) out.add(key + SEP + kind + SEP + siteKey(kind, item));
   return out;
 }
 

@@ -273,6 +273,23 @@ const T=`;var FP="__FILE__";(function(){
   delete L.joints;render();h=document.getElementById('main').innerHTML;
   ok(h.includes('L.joints not emitted this tick'),'with L.joints absent the investor lens states it (F46 / B-086)');
   L.joints=wasJ;L.alive=wasA;L.posts=wasP;L.probes=wasPr;L.crewActivity=wasCA;PG=wasPG;LENS=wasL;render();})();
+ // F23 / X1 (2026-09-22, B-055): a strategy whose series the estate declared untrustworthy publishes NO
+ // derived digit - the databank renders the emitted mark, and a trustworthy row is untouched. The page
+ // asserts nothing here: it renders what the emitter allows.
+ (function(){var was=L.strategies,wasPG=PG,wasL=LENS,wasV=(typeof SQV!=='undefined'?SQV:null),wasSTR=STR73.slice();
+  var M='\u2014 unreliable series';
+  L.strategies=[{id:'S-F23-BAD',n:'S-F23-BAD \u00b7 macd on X',fam:'macd',tf:'1d',sym:'X-USD',st:'passed',w:'w',
+    metrics:{net:'UNRELIABLE \u2014 866 of 9,561 bars implausible (9.1%)',cagr:M,pf:M,retdd:M,maxdd:M,trades:M,win:M,stab:M,cc:M,fit:M}},
+   {id:'S-F23-OK',n:'S-F23-OK \u00b7 rsi on Y',fam:'rsi',tf:'1d',sym:'Y-USD',st:'passed',w:'w',
+    metrics:{net:'+12.0% since inception (3.0%/yr, 900 bars)',cagr:'3.00%',pf:'2.31',retdd:'665.65',maxdd:'-9.0%',trades:186,win:'45.2%',stab:'0.655',cc:'0.614 vs underlying',fit:0.71}}];
+  adApply();            /* the databank reads STR73, which the adapter fills at fetch time */
+  LENS='owner';PG='strat';render();var h=document.getElementById('main').innerHTML;
+  ok(h.includes('866 of 9,561 bars implausible'),'the unreliable row publishes its reason (F23)');
+  ok(h.indexOf('29278.87')<0&&h.indexOf('99.00')<0,'no fabricated-looking digit of an untrustworthy series reaches the page (F23 / B-055)');
+  ok((h.split(M).length-1)>=4,'every derived metric of the unreliable row renders the emitted mark (F23)');
+  ok(h.includes('665.65')&&h.includes('45.2'),'a trustworthy row still publishes its digits (F23)');
+  L.strategies=was;PG=wasPG;LENS=wasL;if(wasV!==null)SQV=wasV;
+  STR73.length=0;wasSTR.forEach(function(r){STR73.push(r);});render();})();
  // B-080 (2026-09-19): the four non-owner feed lenses read emitted keys; an absent key is stated; no literal narrative.
  (function(){var wasR=L.runs,wasW=L.workorders,wasT=L.tasks;
   L.runs=Object.assign({},L.runs||{},{recent:[{id:'run-b080',cmd:'CMD-007',title:'Check a component',state:'verified',t:'2026-09-19T13:13:48',detail:'artefact witnessed'}]});

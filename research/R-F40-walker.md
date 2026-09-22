@@ -177,3 +177,21 @@ the walker named, RE-WALK and confirm the finding is gone, rather than assuming 
 pages × 5 lenses, with `nothing` and `claims` at zero and no render error. Baseline reproducible across
 runs. Five plants, each RED. `--mc` GREEN across seeds. Home and crew, the two most-audited pages, carry
 **7** findings between them, down from 14 before the fixes.
+
+## 11. The third reproducibility finding: a finding's identity is its SITE
+
+Seeding `Math.random` made the walk reproducible against an unchanged ledger. It was not enough. A fresh
+emit alone then produced **60 new findings** — the trade page builds its simulated book from a base price
+that moves with the data, so the digits at sites already in the baseline were all different.
+
+The correction is conceptual, not cosmetic. **A finding names a site, not a number**: *"this place prints a
+figure no key carries"* is the defect; which digits were there when the walk ran is not. The baseline is
+therefore keyed on `page|lens`, the kind, and the alphabetic skeleton of the surrounding text — which
+neither a perturbation nor a re-emit can change — while the full text stays in the census for reading.
+
+Proven: baseline written, the emitter run again so the ledger genuinely changed, re-walk **GREEN, zero
+drift**; and all five plants still **RED**, because a plant adds a site the baseline does not have.
+
+**Final gate state, F40:** census **1,507** findings over 20 pages × 5 lenses; `nothing`, `claims`,
+`contradictions` and `errors` at zero; reproducible across runs AND across emits; five plants RED; `--mc`
+GREEN across seeds.
