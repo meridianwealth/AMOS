@@ -3915,3 +3915,29 @@ findings are gone and no new finding appeared on any of the twenty pages.
 re-run still carried "723 hand-offs" — the crew panel's own header computes the identical sum. Both sites
 now state the joint count and that the four counts do not add. The finding is a method note as much as a
 fix: **a defect found at one site is a defect to search for**, and the census is what proves it gone.
+
+## B-087 — the golden fixture violates two identities the live emit satisfies
+
+**Basis: MEASURED** — `python scripts/check_contract.py --fixture`, 2026-09-22:
+
+```
+INVARIANTS RED - 2 identity violation(s):
+  I6-drift-refs-resolve: an aligned drift row cites a repo artefact or test that does not exist on disk
+  P4-strategies-on-book: a databank strategy has no leg on the paper book
+```
+
+Verified **pre-existing**: the same two appear when the pre-bump schema and fixture are restored and the
+check is re-run, so they are not a consequence of the 1.12.0 bump. The live emit satisfies both.
+
+The fixture is the page's offline fallback and the charter calls it "the golden specification", so a
+fixture that breaks an identity the live estate keeps is a document promising something the machine does
+not do. Either the fixture's drift rows cite artefacts that must exist, or the identity does not hold for a
+fixture and says so.
+
+**Status: OPEN** (build order F49).
+
+*Dated note, 2026-09-22 (F22, the fixture's eleven keys):* the bump makes nine keys REQUIRED of the emit.
+The page's EMBEDDED fixture does not carry them, so an offline page states their absence — which is honest
+and needs no invented data, and the charter audit (which counts the fixture's own keys) is unaffected.
+Recorded as build order **F48** rather than filled in: giving eleven keys plausible fixture values would be
+inventing exactly the kind of data this whole register exists to remove.

@@ -784,3 +784,13 @@ then the ten-page walk one page per session, each starting from its census.
 | F23 · X1 the reliability gate propagates | **DONE** — `reporting/metric_gate.py`: every metric DERIVED from a series R-A1 declared untrustworthy renders the estate's mark; only `net` carries the reason; the numbers stay in the store. Three of eight strategies were publishing nine clean figures beside their own warning (PF 99.00, Ret/DD 29,278.87). Six pins; MC gate `scripts/mc_metric_gate.py` (500 GREEN, leak plant RED 189); sweep +4 (409 → 413). `research/R-F23-metric-gate.md`. **X1 / B-055 closed** |
 | **F47 NEW** | the three unreliable series are unreliable for a reason (a mis-scaled or glitchy vendor series) — the DATA fix belongs to the backend rows F32/F34; the gate keeps the estate honest until then |
 | Order from here | F22 the contract bump (with F26, F27) · F9 (with F30) · F6 · F8 · F24 · F25 · F13 · F16 · F21 · F15 · F17 · then the four learners and the ten-page walk, each page starting from its census |
+
+# ADDENDUM 33 — 2026-09-22: F22 the contract bump DONE (1.11.0 → 1.12.0)
+
+| Item | Now |
+|---|---|
+| F22 · the contract bump | **DONE** — eleven keys added; **nine REQUIRED** on a measured split (built against an empty root, those nine still emit a stated absence — each CR's own promise, now pinned; `stopouts` and `lessons` omit when their store is absent, so they are properties only). `stopouts` typed `array` after the check caught an assumed `object`. Golden fixture gained the nine in their stated-absence shape. Version updated in the schema, the fixture, `inputs.schema.json`, the page's spec, the sweep's assertion, `SKILL.md`, `WORKSHEET.md` and `CHARTER.md`. check_contract GREEN at 1.12.0 · 71 required keys |
+| **F48 NEW** | the page's EMBEDDED fixture does not carry the eleven new keys, so an offline page states their absence. Honest; filling it would mean inventing eleven keys' worth of data. A decision, not a defect |
+| **F49 NEW** | **B-087** the golden fixture breaks two identities the live emit satisfies (`I6-drift-refs-resolve`, `P4-strategies-on-book`) — pre-existing, verified not caused by the bump |
+| **F50 NEW** | **CR-046** `metrics.trades` and `metrics.fit` admit the reliability mark — F23's last two fields, blocked by the contract, stated in code and pinned as still leaking. Hussain's signature |
+| Order from here | F9 (with F30) · F6 · F8 · F24 · F25 · F13 · F16 · F21 · F15 · F17 · F26/F27 · then the four learners and the ten-page walk |

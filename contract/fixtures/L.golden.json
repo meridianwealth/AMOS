@@ -1743,6 +1743,165 @@
   ]
  },
  "meta": {
-  "contract_version": "1.11.0"
+  "contract_version": "1.12.0"
+ },
+ "runs": {
+  "store": "absent — no command has run through the executor (MX-04)",
+  "executor": {
+   "alive": false,
+   "state": null,
+   "run_id": null,
+   "note": "not reporting — no executor heartbeat on disk (scripts/loop_executor.py has not run)"
+  },
+  "count": 0,
+  "recent": [],
+  "map": {}
+ },
+ "probes": {
+  "day": null,
+  "crews": {},
+  "components": {},
+  "note": "absent - no harness ledger under data/health; no probe is invented"
+ },
+ "posts": {
+  "posts": [],
+  "absent": [
+   "LO",
+   "MA",
+   "PR",
+   "HE"
+  ],
+  "note": "one post per crew, the newest row of that crew's own ledger; the stamp is the row's, printed verbatim, never a relative age"
+ },
+ "inboxState": {
+  "store": "present",
+  "count": 2,
+  "keys": 1,
+  "states": {
+   "DECAY: nodes trending up": {
+    "key": "DECAY: nodes trending up",
+    "st": "unread",
+    "id": "inp-pmu8dn5tu-2",
+    "at": "2026-09-19T12:42:05.250Z",
+    "requester": "hussain",
+    "sim": false
+   }
+  },
+  "refused": [],
+  "note": "the newest signed inbox_state per item title (sliced to 120) on the bridge's ledger; a device's own memory is a convenience until this reads back"
+ },
+ "learnerCards": {
+  "day": null,
+  "cadence": "heavy at the weekly boundary (Sunday, scripts/run_health_checker.py run_weekly_heavy); a manual run files receipts marked manual on the same ledger (scripts/run_learner_measurement.py)",
+  "questions": [
+   "improving",
+   "disciplined",
+   "not overfitting",
+   "not frozen",
+   "forgets correctly"
+  ],
+  "cards": [],
+  "unmeasured_learners": [
+   {
+    "name": "fabric attention index & router credits",
+    "why": "no analyzer measures this learner (H32 step 14 names nine; the fabric, creation and tester analyzers cover four)"
+   },
+   {
+    "name": "bucket parameters (P-R33 thresholds)",
+    "why": "no analyzer measures this learner (H32 step 14 names nine; the fabric, creation and tester analyzers cover four)"
+   },
+   {
+    "name": "tier budget (R-CL-14)",
+    "why": "no analyzer measures this learner (H32 step 14 names nine; the fabric, creation and tester analyzers cover four)"
+   },
+   {
+    "name": "edge map regime weights",
+    "why": "no analyzer measures this learner (H32 step 14 names nine; the fabric, creation and tester analyzers cover four)"
+   },
+   {
+    "name": "family conventions",
+    "why": "no analyzer measures this learner (H32 step 14 names nine; the fabric, creation and tester analyzers cover four)"
+   },
+   {
+    "name": "tester channel authority",
+    "why": "no analyzer measures this learner (H32 step 14 names nine; the fabric, creation and tester analyzers cover four)"
+   },
+   {
+    "name": "allocator slot-score weights",
+    "why": "no analyzer measures this learner (H32 step 14 names nine; the fabric, creation and tester analyzers cover four)"
+   },
+   {
+    "name": "owner calibration (Train)",
+    "why": "no analyzer measures this learner (H32 step 14 names nine; the fabric, creation and tester analyzers cover four)"
+   },
+   {
+    "name": "goal contract versions",
+    "why": "no analyzer measures this learner (H32 step 14 names nine; the fabric, creation and tester analyzers cover four)"
+   }
+  ],
+  "note": "absent - no harness ledger under data/health; no report card is invented"
+ },
+ "failureLearning": {
+  "on": null,
+  "lines": [],
+  "absent": [
+   "allocator",
+   "tier_budget",
+   "judge",
+   "data_gate",
+   "shadow",
+   "frontier",
+   "lessons",
+   "findings"
+  ],
+  "counts": {
+   "learned": 0,
+   "recorded_only": 0,
+   "waiting": 0
+  },
+  "note": "absent - none of the eight stores is readable under this root; no learning is invented"
+ },
+ "crewActivity": {
+  "on": null,
+  "crews": {},
+  "absent": [
+   "LO",
+   "MA",
+   "PR",
+   "HE"
+  ],
+  "incident": {
+   "last": "harness ledger absent — not reporting",
+   "alarms": null,
+   "src": "data/health/harness_ledger.jsonl",
+   "last_start": "daemon start log absent",
+   "start_src": "data/health/daemon_starts.log"
+  },
+  "drill": null,
+  "quarantine": null,
+  "boundaries": [],
+  "note": "absent - none of the crews' stores is readable under this root; no activity is invented"
+ },
+ "partCoverage": {
+  "total": null,
+  "note": "absent - the component census is not emitted (adaptive_apex/ unreadable); no coverage is invented"
+ },
+ "plan": {
+  "state": "revoked",
+  "id": "inp-010",
+  "signed_at": "2026-09-19T08:27:02.448Z",
+  "valid_until": "2026-12-18T08:27:02.448Z",
+  "deposit_gbp_month": 1200,
+  "appetite": "standard",
+  "use_frac": 0.75,
+  "stop_dd": 0.08,
+  "slots": 3,
+  "basis": "chosen a priori — the page’s appetite table (chosen a priori); validity 90 days a priori",
+  "sim": false,
+  "refused": [],
+  "caps": [],
+  "road_months_certain": null,
+  "consumers": "read by the money page (road, caps) — no allocator reads it yet: nothing is allocated (A4)",
+  "note": "plan inp-010 REVOKED — no plan in force"
  }
 }

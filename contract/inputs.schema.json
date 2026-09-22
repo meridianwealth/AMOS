@@ -1,7 +1,7 @@
 {
  "$schema": "http://json-schema.org/draft-07/schema#",
  "title": "APEX input record",
- "contract_version": "1.11.0",
+ "contract_version": "1.12.0",
  "type": "object",
  "properties": {
   "id": {
