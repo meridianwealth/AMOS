@@ -37983,3 +37983,56 @@ interim / unmeasured by EVIDENCE grade until a real tiered fill is
 recorded; no longer provisional in AUTHORITY. Effective date unchanged
 (2026-09-22, today). The US-equity per-share schedule remains an open
 registry act (addendum 324, "NOT DONE, stated").
+
+*Dated ruling, 2026-09-22 (F6, ratified by Hussain — "yes" to the one-line
+form; the verbatim formulation presented and ratified):* H33 escalates by
+the findings' gap class as well as by process class. A gap class recurring
+past the limit escalates with root "unmapped" until a process root is ruled
+for it; unmapped is a visible state, never a skip. Gap class G8 maps to
+process root code_ahead_of_spec. No other mapping is ruled today. Basis:
+`learning_health.escalate`'s own stated design (an unknown class escalates
+visibly so the map grows); G8's receipts read "implementation with no
+requirement ref", the root's own definition. Disposition: F6 moves from
+RULING to BUILD (wire the gap-class counts into `escalate`; the G8 map);
+recorded here as the ruling's record before any code.
+
+*Dated ruling, 2026-09-22 (F8, ratified by Hussain — "okay yes"):* the
+curated `remedy` and `effects` keys (fixed text in the emitter, 2026-09-13;
+their own docstrings say no store exists) are RETIRED in favour of the
+measured `failureLearning` line (C9, CR-042). Order of acts: CR-042 signed
+first (Ruling 5 covers the signatures), then a CR proposing the two keys'
+removal from the contract, then the emitter and page stop carrying them.
+Disposition: F8 moves from CR to BUILD-after-signature; nothing changes
+until the CR is on record.
+
+*Dated ruling, 2026-09-22 (F9 / B-016, ratified by Hussain — "drop it"):*
+the page's "evidence points" (the EVP counter and its "+1 evidence point"
+awards on finished lessons and practice rounds; a score in no ledger key,
+consumed by nothing) are DROPPED, not made into a ledger-backed currency.
+Disposition: F9 moves from RULING to a small charter BUILD — remove the
+counter and every award sentence; a sweep check that no control awards a
+score; a forbidden-source entry measured against the page before listing.
+
+*Dated ruling, 2026-09-22 (F10 / B-076, ratified by Hussain — "yes"):* the
+stale bridge listener on 8787 (pid 11260, started 2026-09-17 03:34, no
+readable command line — an elevated process) is to be STOPPED so only the
+live bridge (pid 13204, `bridge/serve.py`, started 2026-09-19 08:42) answers
+signatures. Attempted from this session: `Stop-Process -Id 11260` refused
+("Access is denied" — the process is elevated, the session is not). Both
+listeners still present after the attempt. Disposition: ruled; the act
+needs an elevated shell (Hussain's), one command; verify with one listener
+on 8787 afterwards.
+
+*Dated ruling, 2026-09-22 (F11, ratified by Hussain — "signing them as a
+batch"):* CR-031 through CR-045 are SIGNED as one batch, each additive and
+already built, pinned and rendered: CR-031 runs, CR-032 bridge-assigned
+input ids, CR-033 plan, CR-034 stopouts, CR-035 lessons, CR-036 probes,
+CR-037 posts, CR-038 the learned rows' fixture shape, CR-039
+probes.components + command args, CR-040 inboxState, CR-041 learnerCards,
+CR-042 failureLearning, CR-043 crewActivity, CR-044 partCoverage, CR-045
+CMD-009. This dated entry is the record of ratification (the CR status
+lines and the CHARTER.md index are marked to match). Disposition: the
+design-side act that follows a signature — the contract bump (1.11.0 →
+1.12.0: the fifteen keys into l.schema.json's required set and the
+in-page fixture; `scripts/extract_contract.py`, design side only) — is
+OWED as its own build, not taken in this act.
