@@ -39770,3 +39770,32 @@ contract 1.12.0 with 71 required keys, mc_render **GREEN PR1–PR25**, walk **GR
 at 390px**.
 
 **Open and not mine, unchanged:** F51, F52, F10, and signatures for CR-046 and CR-047.
+
+
+## Addendum 355 — F15 proposed as CR-048: a task row carries its SUBJECT, not only a sentence about it (2026-09-22)
+
+`tasks` items are `{do, wy, t}` with `additionalProperties: false`, so F15 is a contract row
+and the act a ruling on `contract/` requires is a change request. **CR-048 is PROPOSED, not
+applied.** Nothing in the emitter, the schema or the page moved.
+
+**The measured case.** `adaptive_apex/reporting/owner_tasks.py` already holds the work order
+id, the finding id, the runbook **fix class**, the closure state and the two store paths — and
+flattens every one of them into two English sentences, because the item admits no field for
+them.
+
+**The argument is about the signature, not the display.** `gDo()` calls `sign(g.do)`, so the
+signed record's payload IS the prose sentence. The chain carries entries like *"Sign or amend
+12 draft CR(s): CR-031 CR-032 …"*, and nothing downstream can join that signature back to the
+work order or the change request it settles without re-parsing English. **A signature that
+cannot be joined to its subject is a record of an act, not a record of a decision.**
+
+With `class` on the row, the estate's own rule that **only fix class I ever reaches Hussain**
+becomes checkable — it is asserted in prose today and verified by nobody. That gate is surfaced
+in the CR as a row of its own rather than folded into it.
+
+All three proposed fields (`id`, `class`, `src`) are **optional**: the CR-signature task covers
+several CRs at once and has no single id.
+
+**Open for Hussain, now five:** signatures for **CR-046**, **CR-047** and **CR-048**; F51 (the
+H41 thresholds no longer fit the estate's volume); F52 (five gap classes with no process root);
+and F10 (the elevated `Stop-Process` for the stale listener on 8787).
