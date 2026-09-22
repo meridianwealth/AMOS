@@ -650,6 +650,26 @@ def surface() -> tuple:
 # turn on an ORDER PATH, and this module has none. A measurement of what
 # a venue charges is not a capability a scenario declines on.
 # **Harvest: NIL, stated rather than assumed.**
+# ═══ `execution/impact_estimate.py` ARRIVED 2026-09-22 (market impact
+# measured without trading, ledger addendum 331), re-read the same day ═══
+# What it is: arithmetic over resting depth (walk the book), the
+# square-root law at an instrument's own volume and volatility, and
+# Amihud's return-per-dollar, plus a sampler that repeats the walk
+# because one book read is not a measurement. It reads Kraken's PUBLIC
+# depth endpoint; it places no order, emits no event, and populates no
+# live channel.
+# The declines were re-read against it, and ONE looked like a genuine
+# candidate: family G's G4-2 oracle FAILS when "no impact estimate
+# recorded at size", which is exactly the quantity this module now
+# produces. It is not a harvest. G4-2 sits in `_ORDER_BLOCKED_TRANCHE`
+# and its recorded unblocker is AN ORDER PATH (#54) — "every field and
+# event this oracle reads already has a producer; what is missing is
+# Apex placing an order". An impact estimator does not place one.
+# The depth channel `depth_available_gbp` is populated by
+# `runtime/pipeline` from `data_vendors/order_book`, both already on
+# this surface since 2026-08-21; this module does not feed it.
+# **Harvest: NIL, checked against the blocked tranche rather than
+# assumed.**
 VERIFIED_ON = "2026-09-22"
 VERIFIED_SURFACE = (
     #: ═══════ `data_vendors/` ENTERS THE SURFACE, 2026-08-21 ═══════
@@ -697,6 +717,7 @@ VERIFIED_SURFACE = (
     "execution/cost_model.py",
     "execution/cost_registry.py",
     "execution/fees.py",
+    "execution/impact_estimate.py",
     "execution/intraday_spread_profile.py",
     "execution/live_adapter_base.py",
     "execution/live_binance_adapter.py",

@@ -1,0 +1,299 @@
+"""Market impact, MEASURED rather than guessed — 2026-09-22 (ledger
+addendum 331). Hussain: "im sure theres a way to measure impact as well.
+go research thoroughly and come back to me with what you found."
+
+He was right and my "at our sizes it is essentially zero" was an
+assertion. Impact is measurable without placing a single order, by four
+methods of increasing fidelity, three of which the estate can run today.
+
+THE FOUR METHODS, GRADED.
+  1. WALK THE BOOK (exact, the ground truth for a marketable order).
+     Given the resting depth, a market order of size Q consumes levels
+     until filled; the volume-weighted fill against the mid IS the
+     impact of that order, arithmetic, no model. Free for crypto from
+     Kraken's public Depth endpoint; for equities it needs a depth
+     subscription. Grade A: it is not an estimate, it is the book.
+  2. THE SQUARE-ROOT LAW (Toth et al. 2011 Phys Rev X; Bouchaud's
+     restatement): I = Y * sigma * sqrt(Q / V), with sigma the DAILY
+     volatility, V the daily volume in the same units as Q, and Y a
+     dimensionless prefactor of order 1. Grade A for the form, B for Y.
+     STATED LIMIT, from the literature itself: the law is established
+     for "large" metaorders, Q/V >~ 1e-3. Below that it is an
+     EXTRAPOLATION, and it must over-estimate, because an order smaller
+     than the quantity resting at the touch walks no book at all and
+     pays only the spread.
+  3. AMIHUD (2002) ILLIQUIDITY: the average daily |return| per dollar
+     traded, a return-per-dollar slope. Computable from the daily OHLCV
+     the estate already caches. Grade A as a published proxy, C as a
+     per-order number: it is a cross-sectional ranking device, and its
+     own literature notes the overnight return inflates it.
+  4. KYLE'S LAMBDA (1985): regress price change on signed order flow.
+     Needs trade-and-quote data with trade signing. Grade A, not
+     reachable without tick data. Recorded, not built.
+
+THE DECISIVE QUESTION AT OUR SIZE, and it is a simpler one than any
+model: is the order larger than the quantity displayed at the touch? If
+not, the order crosses the spread and stops, and impact beyond the
+spread is ZERO by construction. That single comparison needs one quote
+with sizes, which the estate's own snapshot call already returns.
+
+TWO FINDINGS FROM THE FIRST LIVE RUN, 2026-09-22, both fixed here:
+  * ONE BOOK READ IS NOT A MEASUREMENT. Eight reads of the same pair
+    four seconds apart put the top-of-book notional between USD 86 and
+    USD 42,796 (a 499x range) and the walked impact of a USD 25,000
+    order between 0.006 and 3.018 bps (518x). Depth is as variable as
+    the spread and must be SAMPLED, with a median and a p90, exactly as
+    the quote sampler does. `sample_impact` below is that instrument; a
+    single walk is a snapshot and is labelled one.
+  * THE VOLUME COLUMN'S UNITS DIFFER BY ASSET CLASS. The daily cache
+    reports equity volume in SHARES (so dollar volume is close x volume)
+    and crypto volume already in QUOTE CURRENCY. Reading crypto the
+    equity way implied a daily volume of 2.4e15 dollars and drove every
+    square-root estimate silently to 0.00. The unit is now stated per
+    class and an implausible implied volume REFUSES rather than
+    returning a zero. The physical check that settles it: the cached
+    figure for bitcoin is ~3.1e10, and there are only ~2.1e7 bitcoin in
+    existence, so the column cannot be a share count.
+
+DETERMINISM: pure functions of the supplied book or series; the venue
+fetch is injectable.
+"""
+
+from __future__ import annotations
+
+import math
+import statistics
+from typing import Callable, Dict, List, Optional, Sequence, Tuple
+
+#: The square-root law's prefactor. A PRIORI, UNRULED: the literature
+#: says "of order unity"; 1.0 is the conservative reading (larger Y =
+#: larger estimated impact = a stricter gate).
+SQRT_LAW_Y = 1.0
+
+#: The participation below which the square-root law is an
+#: extrapolation, from the literature's own stated domain.
+SQRT_LAW_VALID_ABOVE = 1e-3
+
+
+#: Above this, an implied daily notional is not a market, it is a units
+#: error. A priori, UNRULED: global equity turnover is ~1e11 USD a day,
+#: so 1e13 for ONE instrument cannot be right.
+IMPLAUSIBLE_DAILY_NOTIONAL = 1e13
+
+
+class ImpactMisuse(Exception):
+    pass
+
+
+def daily_notional(close: float, volume: float, *, instrument: str) -> float:
+    """The day's traded notional, with the cache's per-class units made
+    explicit. Crypto rows carry quote-currency volume already; equity
+    rows carry a share count. An implausible result raises rather than
+    flowing on as a number nobody checks."""
+    if close <= 0 or volume <= 0:
+        raise ImpactMisuse("close and volume must be positive")
+    notional = volume if instrument.upper().endswith(".CC") else close * volume
+    if notional > IMPLAUSIBLE_DAILY_NOTIONAL:
+        raise ImpactMisuse(
+            f"{instrument}: implied daily notional {notional:.3g} exceeds "
+            f"{IMPLAUSIBLE_DAILY_NOTIONAL:.0g} — the volume column's units are not "
+            "what this call assumed; refusing rather than reporting a tiny impact")
+    return notional
+
+
+# ---------------------------------------------------------------- the book
+
+def walk_the_book(levels: Sequence[Tuple[float, float]], notional: float,
+                  *, mid: float, side: str = "BUY") -> dict:
+    """The exact cost of a marketable order against resting depth.
+
+    `levels` is [(price, quantity), ...] from the touch outward, on the
+    side being consumed (asks for a BUY). Returns the volume-weighted
+    fill, the impact against the mid in bps, and whether the order was
+    fully filled by the visible book.
+    """
+    if notional <= 0 or mid <= 0:
+        raise ImpactMisuse("notional and mid must be positive")
+    if not levels:
+        raise ImpactMisuse("no depth supplied: an empty book is not a zero impact")
+    spent = 0.0
+    qty = 0.0
+    consumed = 0
+    for px, avail in levels:
+        if px <= 0 or avail <= 0:
+            continue
+        level_notional = px * avail
+        take = min(level_notional, notional - spent)
+        if take <= 0:
+            break
+        qty += take / px
+        spent += take
+        consumed += 1
+        if spent >= notional - 1e-9:
+            break
+    if qty <= 0:
+        raise ImpactMisuse("nothing could be filled against the supplied book")
+    vwap = spent / qty
+    filled_fraction = spent / notional
+    sign = 1.0 if side == "BUY" else -1.0
+    impact_bps = sign * (vwap / mid - 1.0) * 1e4
+    touch = levels[0][0]
+    return {"vwap": vwap, "impact_vs_mid_bps": impact_bps,
+            "impact_beyond_touch_bps": sign * (vwap / touch - 1.0) * 1e4,
+            "levels_consumed": consumed, "filled_fraction": filled_fraction,
+            "fully_filled_by_visible_book": filled_fraction >= 0.999,
+            "top_of_book_notional": levels[0][0] * levels[0][1],
+            "order_fits_at_touch": notional <= levels[0][0] * levels[0][1],
+            "basis": "arithmetic against resting depth: not a model"}
+
+
+# ------------------------------------------------------------- the models
+
+def sqrt_law_impact_bps(*, notional: float, daily_volume_notional: float,
+                        daily_vol: float, y: float = SQRT_LAW_Y) -> dict:
+    """I = Y sigma sqrt(Q/V), in bps, with its validity stated."""
+    if daily_volume_notional <= 0 or notional <= 0:
+        raise ImpactMisuse("notional and daily volume must be positive")
+    if daily_vol <= 0:
+        raise ImpactMisuse("daily volatility must be positive")
+    participation = notional / daily_volume_notional
+    bps = y * daily_vol * math.sqrt(participation) * 1e4
+    return {"impact_bps": bps, "participation": participation,
+            "within_validated_domain": participation >= SQRT_LAW_VALID_ABOVE,
+            "y": y,
+            "basis": ("Toth et al. 2011 / Bouchaud: I = Y sigma sqrt(Q/V), Y of order 1; "
+                      "established for Q/V >= 1e-3, an EXTRAPOLATION and an upper bound "
+                      "below that")}
+
+
+def amihud_illiquidity(series_ohlcv: Sequence[Dict], *, window: int = 250) -> dict:
+    """Amihud (2002): mean over the window of |daily return| / daily
+    dollar volume. The returned `bps_per_usd` is the implied price move
+    per dollar traded; multiply by a notional for an implied impact."""
+    rows = list(series_ohlcv)[-(window + 1):]
+    ratios, prev = [], None
+    for r in rows:
+        try:
+            close, vol = float(r["close"]), float(r["volume"])
+        except (KeyError, TypeError, ValueError):
+            continue
+        if prev and prev > 0 and close > 0 and vol > 0:
+            dollar_volume = close * vol
+            ratios.append(abs(close / prev - 1.0) / dollar_volume)
+        prev = close
+    if len(ratios) < 20:
+        raise ImpactMisuse("fewer than 20 usable days: Amihud is a window average")
+    illiq = statistics.mean(ratios)
+    return {"illiq": illiq, "days": len(ratios), "bps_per_usd": illiq * 1e4,
+            "basis": ("Amihud 2002: mean |return| / dollar volume. A cross-sectional "
+                      "ranking proxy; its own literature notes the overnight return "
+                      "inflates it, so treat a per-order number as an upper bound")}
+
+
+def amihud_impact_bps(illiq: float, notional: float) -> float:
+    return illiq * notional * 1e4
+
+
+# ------------------------------------------------------------- the venue
+
+def kraken_depth(pair: str, *, count: int = 500,
+                 get: Optional[Callable] = None) -> dict:
+    """Kraken's PUBLIC order book. No credentials, no order, no account."""
+    if get is None:
+        import requests
+        get = lambda url, params: requests.get(  # noqa: E731
+            url, params=params, timeout=15,
+            headers={"User-Agent": "AdaptiveApex/1.0"}).json()
+    data = get("https://api.kraken.com/0/public/Depth",
+               {"pair": pair, "count": count})
+    if (data or {}).get("error"):
+        raise ImpactMisuse(f"Kraken Depth error: {data['error']}")
+    result = (data or {}).get("result") or {}
+    if not result:
+        raise ImpactMisuse(f"Kraken returned no book for {pair!r}")
+    key, book = next(iter(result.items()))
+    asks = [(float(p), float(q)) for p, q, *_ in book.get("asks", [])]
+    bids = [(float(p), float(q)) for p, q, *_ in book.get("bids", [])]
+    if not asks or not bids:
+        raise ImpactMisuse(f"{pair}: one side of the book is empty")
+    mid = (asks[0][0] + bids[0][0]) / 2.0
+    return {"pair": key, "asks": asks, "bids": bids, "mid": mid,
+            "spread_bps": (asks[0][0] - bids[0][0]) / mid * 1e4,
+            "levels": {"asks": len(asks), "bids": len(bids)}}
+
+
+def sample_impact(*, pair: str, notionals: Sequence[float], samples: int,
+                  interval_s: float, get: Optional[Callable] = None,
+                  sleep: Optional[Callable] = None,
+                  depth: Optional[Callable] = None) -> dict:
+    """Walk the book `samples` times and report the DISTRIBUTION of the
+    impact at each size. One read is a snapshot; this is the
+    measurement. A read that fails is recorded and never counted as a
+    zero-impact sample."""
+    import time as _time
+    sleep = sleep or _time.sleep
+    depth = depth or kraken_depth
+    if samples < 1:
+        raise ImpactMisuse("samples must be at least 1")
+    series: Dict[float, List[float]] = {n: [] for n in notionals}
+    tops: List[float] = []
+    spreads: List[float] = []
+    failures: List[str] = []
+    for k in range(samples):
+        try:
+            book = depth(pair) if get is None else depth(pair, get=get)
+        except Exception as exc:                # noqa: BLE001
+            failures.append(f"{type(exc).__name__}: {str(exc)[:80]}")
+            if k < samples - 1:
+                sleep(interval_s)
+            continue
+        tops.append(book["asks"][0][0] * book["asks"][0][1])
+        spreads.append(book["spread_bps"])
+        for n in notionals:
+            try:
+                series[n].append(walk_the_book(book["asks"], n, mid=book["mid"])
+                                 ["impact_vs_mid_bps"])
+            except ImpactMisuse:
+                pass
+        if k < samples - 1:
+            sleep(interval_s)
+    def _stats(v):
+        if not v:
+            return {"absent": "no successful sample at this size"}
+        sv = sorted(v)
+        return {"samples": len(sv), "min": round(sv[0], 4),
+                "median": round(statistics.median(sv), 4),
+                "p90": round(sv[min(len(sv) - 1, int(0.9 * (len(sv) - 1)))], 4),
+                "max": round(sv[-1], 4),
+                "max_over_min": (round(sv[-1] / sv[0], 1) if sv[0] > 0 else None)}
+    return {"pair": pair, "requested_samples": samples, "successful": len(tops),
+            "failures": failures,
+            "top_of_book_usd": _stats(tops), "spread_bps": _stats(spreads),
+            "impact_bps_by_notional": {str(n): _stats(series[n]) for n in notionals},
+            "basis": ("repeated walks of the public book: depth varies second to second, "
+                      "so the median and p90 are the measurement and a single walk is a "
+                      "snapshot")}
+
+
+def impact_profile(*, notionals: Sequence[float], book: Optional[dict] = None,
+                   daily_volume_notional: Optional[float] = None,
+                   daily_vol: Optional[float] = None,
+                   illiq: Optional[float] = None) -> List[dict]:
+    """One row per size: every method that can speak, and silence from
+    those that cannot. A method with no inputs is ABSENT, never zero."""
+    out = []
+    for n in notionals:
+        row = {"notional": n}
+        if book:
+            row["book"] = walk_the_book(book["asks"], n, mid=book["mid"], side="BUY")
+        else:
+            row["book"] = {"absent": "no depth supplied for this instrument"}
+        if daily_volume_notional and daily_vol:
+            row["sqrt_law"] = sqrt_law_impact_bps(
+                notional=n, daily_volume_notional=daily_volume_notional,
+                daily_vol=daily_vol)
+        else:
+            row["sqrt_law"] = {"absent": "no volume or volatility supplied"}
+        row["amihud_bps"] = (amihud_impact_bps(illiq, n) if illiq else None)
+        out.append(row)
+    return out

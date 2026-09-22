@@ -39225,3 +39225,127 @@ contract 1.12.0 with 71 required keys, mc_render **GREEN PR1–PR25**, walk **GR
 **Open and not mine:** F51 (the H41 thresholds no longer fit the estate's volume), F52
 (five gap classes with no process root), F10 (the stale listener on 8787, an elevated
 `Stop-Process`), and signatures for **CR-046** and **CR-047**.
+
+
+## Addendum 331 — MARKET IMPACT IS MEASURABLE WITHOUT TRADING, AND MY "ESSENTIALLY ZERO" WAS AN ASSERTION: the book walked live at every size, the square-root law validated against it and found to overstate by up to 9x below its domain, a thin ADR the tester already holds estimated at 10 bps at GBP 5,000, and two defects found in the first run (2026-09-22)
+
+Hussain, 2026-09-22: "im sure theres a way to measure impact as well. go
+research thoroughly and come back to me with what you found." He was
+right. The turn before I had said impact "at our sizes is essentially
+zero" and proposed recording it as a declared gap. That was an
+assertion with no measurement behind it, and the research overturns the
+reasoning even where it leaves the conclusion standing.
+
+THE RESEARCH, GRADED (read 2026-09-22).
+  1. WALK THE BOOK — not a model at all. Given resting depth, a
+     marketable order of size Q consumes levels until filled and the
+     volume-weighted fill against the mid IS its impact. Grade A by
+     construction. FREE for crypto from Kraken's public Depth endpoint,
+     today, with no credentials and no order.
+  2. THE SQUARE-ROOT LAW (Toth, Lemperiere, Deremble, de Lataillade,
+     Kockelkoren & Bouchaud 2011, Phys Rev X; restated by Bouchaud):
+     I = Y sigma sqrt(Q/V), sigma the daily volatility, V the daily
+     volume, Y of order unity; "surprisingly universal ... futures
+     contracts, stocks or even Bitcoin". Grade A for the form, B for Y.
+     ITS OWN STATED DOMAIN is Q/V >~ 1e-3; below that it is an
+     extrapolation.
+  3. AMIHUD (2002, J. Financial Markets 5): mean |daily return| per
+     dollar of volume, "the daily price response associated with one
+     dollar of trading volume". Computable from the daily cache the
+     estate already holds. Grade A as a published proxy, C as a
+     per-order number (its own literature notes the overnight return
+     inflates it).
+  4. KYLE'S LAMBDA (1985): price change regressed on signed order flow;
+     needs trade-and-quote data with trade signing. Recorded, not built.
+  5. ALMGREN, THUM, HAUPTMANN & LI (2005, Risk 18(7)): 700,000 real
+     Citigroup orders; notable because it REJECTS the pure square-root
+     form for temporary impact. Recorded as the counter-source, so the
+     square-root law here is used with its rival on the record.
+
+THE DECISIVE QUESTION AT OUR SIZE turned out to be simpler than any
+model: is the order bigger than the quantity resting at the touch? If
+not, it crosses the spread and stops, and impact beyond the spread is
+zero by construction. That is one comparison against one quote.
+
+WHAT WAS MEASURED, LIVE (execution/impact_estimate.py; scripts/
+impact_measure.py; data/health/impact_measurements.jsonl).
+  * THE LAW VALIDATES AGAINST THE BOOK INSIDE ITS DOMAIN AND OVERSTATES
+    BELOW IT. Walking Kraken's live BTC book against the law at the same
+    sizes, ratio law/book: 4.6x at Q/V 4e-6, 6.9x at 8e-5, 8.7x at 4e-4,
+    6.6x at 1e-3 (the domain's edge), 3.4x at 2.5e-3, 2.2x at 8e-3 and
+    1.0x at 1.7e-2. The literature's own boundary is visible in our own
+    data: the law converges to the book exactly where it claims to hold
+    and overstates by up to nine times where it does not. Using it
+    un-flagged as our impact model would have been a real error.
+  * CAPACITY, FROM THE BOOK: 5 bps of impact on BTC/USD at Kraken is
+    reached at roughly USD 3.0-4.4m of order size depending on the read,
+    against a visible ask depth of about USD 24m.
+  * EQUITIES, ESTIMATED (no depth subscription, so no book to walk),
+    square-root law at each name's own measured volume and volatility:
+    AMD 0.14 / 0.32 / 0.71 bps at USD 1k / 5k / 25k; CHRW 0.56 / 1.25 /
+    2.79; AIQUY 1.51 / 3.37 / 7.53; ATEYY 4.44 / 9.93 / 22.21. Amihud on
+    the same names gives 0.00 to 0.84 bps — an order of magnitude less.
+    The two proxies disagree by ~10x and only a book resolves them.
+  * SO MY CLAIM WAS RIGHT FOR THE LIQUID NAMES AND WRONG FOR THE THIN
+    ONES. ATEYY.US is in the tester registry NOW. At GBP 5,000 its
+    estimated impact is about 10 bps, larger than the entire commission,
+    and at USD 25,000 it is 22 bps INSIDE the law's validated domain, so
+    that figure is not an extrapolation. "Essentially zero" was false
+    for exactly the instruments where size will bind first.
+
+TWO DEFECTS FOUND BY THE FIRST RUN, both fixed in the same act:
+  1. ONE BOOK READ IS NOT A MEASUREMENT. Eight reads of the same pair
+     four seconds apart: top-of-book notional between USD 86 and USD
+     42,796 (499x), walked impact at USD 1,000 between 0.006 and 1.588
+     bps (272x), at USD 25,000 between 0.006 and 3.018 bps (518x).
+     Depth is as variable as the spread. `sample_impact` now repeats the
+     walk and reports min, median, p90 and max; a single walk is
+     labelled a snapshot. The sampled BTC medians: 0.006 bps at USD 33,
+     0.52 at 1k, 0.66 at 25k, 1.27 at 500k, with p90s of 0.006, 0.82,
+     2.49 and 3.21. The p90 is the number a gate should use.
+  2. THE VOLUME COLUMN'S UNITS DIFFER BY ASSET CLASS AND THE FIRST RUN
+     READ THEM WRONG. The cache carries equity volume in SHARES and
+     crypto volume already in QUOTE CURRENCY. Multiplying crypto close
+     by volume implied a daily turnover of 2.4e15 dollars and drove
+     every crypto square-root estimate silently to 0.00 — a zero that
+     looked like an answer. `daily_notional` now states the unit per
+     class and REFUSES an implausible implied notional rather than
+     returning a tiny impact. The physical check that settles the
+     units: the cached bitcoin figure is ~3.1e10 and only ~2.1e7
+     bitcoin exist, so the column cannot be a share count. With the
+     units right, the law and the book agree closely on BTC (0.01 vs
+     0.006 bps at USD 33; 0.93 vs 0.98 at USD 500k).
+
+WHAT THIS CHANGES.
+  * Impact stops being a declared gap for crypto: it is measurable
+    exactly, free, today, and the sampled p90 is the honest figure.
+  * For equities it becomes a BOUNDED estimate with its two proxies and
+    their disagreement on the record, and the bound is material for
+    thin names at sizes the size-aware verdict will want to use.
+  * It sharpens what to buy: a DEPTH subscription (not just top-of-book
+    quotes) turns the equity estimate into the same arithmetic we
+    already run for free on crypto. That is the second reason to buy
+    data rather than a second brokerage (addendum 330 was the first).
+  * The registry's impact_coefficient stays 0.0 and stays DECLARED: a
+    measured per-instrument figure is a registry act with its own
+    ruling, not a side effect of this measurement.
+
+RULINGS SELF-RESOLVED, on the record: Y = 1.0 (a priori, UNRULED, the
+conservative reading of "order unity"); the 1e-3 domain boundary (the
+literature's own); the 1e13 implausibility threshold (a priori,
+UNRULED); the size grid and the 5-bps capacity budget (a priori,
+UNRULED). NOT resolved: whether to buy equity depth; whether the
+registry adopts a measured impact coefficient.
+
+DECLINE GUARD: fired on the new module, re-read the same day. ONE
+candidate looked genuine — family G's G4-2 oracle fails when "no impact
+estimate recorded at size", exactly the quantity this module produces —
+and it is NOT a harvest: G4-2 sits in the order-blocked tranche whose
+recorded unblocker is an ORDER PATH (#54), and an estimator does not
+place an order. Harvest NIL, checked against the tranche rather than
+assumed; the surface re-pinned.
+
+FILES. NEW adaptive_apex/execution/impact_estimate.py, scripts/
+impact_measure.py, tests/test_impact_estimate.py (8). CHANGED
+adaptive_apex/scenarios/decline_staleness.py (re-read and re-pinned).
+Live store: data/health/impact_measurements.jsonl (first rows).
