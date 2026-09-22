@@ -38598,3 +38598,107 @@ with Hussain's read after, overruling; the backend register proceeds
 through rows F32–F39 with "is this number right?" as the standing question.
 Disposition: F31 closed by ruling; F40 becomes the next BUILD, ahead of
 every page walk.
+
+
+## Addendum 329 — THE T1 PAPER ENGINE READ AND BREAK-TESTED: the arithmetic is exactly as written and every family rule is causal; what paper measures and what it cannot, stated; two findings beside it (2026-09-22)
+
+Hussain, 2026-09-22: "25 pounds isnt even for the live pilot now. We
+will decide that once we have cleared this confusion on paper trading.
+I need you to look into how the code for paper trading has been written
+and break test it and tell me how it performs in high level language."
+
+WHAT THE ENGINE IS (testing/t1_paper.py, read in full; scripts/t1_paper_
+run.py the station). One imaginary unit per twin, equity starting at
+1.0, long-only, 100% invested while held. Three pessimisms built in
+with no argument to soften them (T-R1): a decision taken at bar t's
+close executes at bar t+1's close; a buy fills ABOVE that close and a
+sell BELOW it by the full declared side cost; a zero or negative cost
+is refused. Signals come from the SAME registered family rule the
+judge used (t0_parity._rule_signals -> run_specifications.SINGLE, at
+the family's canonical parameters, which is also what the creation
+loop spawned and judged — verified: loop_background line 1119 spawns
+GRIDS[family][1]; the grid around it is the plateau test). Paper life
+begins the bar after admission (verified_on); history is the backtest
+and is never replayed. Every trade writes a telemetry row with the
+four Perold parts (delay measured; explicit charged; implicit and
+opportunity declared not-applicable with reasons). The running score is
+the annualised Sharpe of the equity curve times T-R8's provisional 0.5,
+None below 20 points. Costs per side are FLAT PER CLASS in the engine
+(equity 5.51 bps, crypto 80 bps) for daily equities and crypto; forex
+and intraday legs go through testing/asset_access, which prices from
+the registry's Corwin-Schultz spread plus commission.
+
+THE BREAK-TEST (scripts/break_t1_paper.py, planted worlds with answers
+computable by hand, run against the shipped engine; artifacts/break_
+t1_paper.json, GREEN on every pinned arm):
+  A. THE ACCOUNTING, BY HAND: a buy-and-hold twin admitted at bar 2
+     decides at bar 3 and fills at bar 4's close x (1 + c); equity at
+     the last bar equals (1 / (1 + c)) x P_N / P_4 to 1e-12; the trade
+     row's fill and its date after the decision date match.
+  B. THE ROUND-TRIP DRAG: a planted rule flipping every bar on a flat
+     path costs exactly (1 - c) / (1 + c) per trip; after 19 trips the
+     equity matches to 1e-12; enter and exit never land on one bar.
+  C. THE GUARDS: no admission date refused; zero cost refused; a second
+     run over the same bars changes nothing and writes no second trade;
+     admission at the last bar executes nothing.
+  D. LOOK-AHEAD, EVERY FAMILY: for all 20 registered rules at canonical
+     parameters, signals on 148 common dates are IDENTICAL whether the
+     series stops at bar 400 or runs 60 bars further — no family trades
+     on the future; the T0 parity check's revision verdicts are data,
+     not rule leakage.
+  E. THE SCORE: equals 0.5 x (m / s) x sqrt(252) on a planted curve to
+     1e-12; None below 20 points; None at zero variance.
+  F. SIZING: while held, the equity ratio between marks equals the price
+     ratio exactly — 100% invested, no size axis.
+  G. THE LIVE TWINS (a measurement): every twin's last processed bar
+     equals the cache's last bar (2026-09-21); the AMD twins covered all
+     15 bars since admission in 9 station runs (several bars per run
+     when the cache advances in steps). Five entry trades and no exits
+     in three weeks across 13 twins — trend rules long through AMD's
+     rally (the two AMD twins +22% and +34% on paper) — 8 twins have
+     never entered.
+
+HOW IT PERFORMS, IN PLAIN LANGUAGE: the paper engine does exactly what
+its documentation says, to machine precision, and it cannot be talked
+into an optimistic fill. It is a faithful, pessimistic, size-less
+replay of the judged rule on the real price feed from the day of
+admission. What it measures: whether the rule's signals, executed a
+bar late at a worsened price, still make money on data it has never
+seen. What it CANNOT measure: anything about size — no notional, no
+minimum fee, no spread that widens with size, no capacity, no impact
+(each declared as a seam in its own docstring); and it charges the
+same flat class cost the judge charges, not the registry's per-
+instrument figure (forex and intraday legs are the exception, priced
+through asset_access from the registry). So paper answers "does the
+edge survive out of sample with a haircut?" and not "at what size does
+it pay?" — the same gap addendum 328 named in the judge, in the same
+place.
+
+TWO FINDINGS BESIDE IT:
+  1. THE EVIDENCE-SIZING INPUT READS SNAPSHOTS, NOT BARS. The T2
+     runner builds a twin's forward returns from consecutive rows of
+     t1_state.jsonl (line 13, addendum 322). Those rows are hourly
+     SNAPSHOTS: most carry no new bar, and one that does may carry
+     several bars' move in one jump. So "8 informative of 501 steps"
+     undercounts the bars held and inflates the per-step variance; the
+     engine's per-bar equity points exist only in memory (equity_points
+     in the step result) and are not persisted. The fix is to persist
+     the per-bar equity points (or rebuild them from the cache and the
+     trade rows) and size on those — a T2 input act, not an engine
+     defect; the engine is right.
+  2. NO EXIT HAS EVER BEEN TAKEN ON PAPER. Five entries, zero exits,
+     across 13 twins in three weeks: the twins are canonical trend
+     rules in a rally. Not a defect, but it means the round-trip cost
+     accounting (arm B, exact on planted data) has never been exercised
+     live, and the T2 fill floor counts entries only.
+
+RECOMMENDATION FOR THE CONFUSION HUSSAIN NAMED: the GBP 25 was never
+paper's; paper has no size. When the size-aware verdict (addendum 328)
+lands, the paper twin should carry the strategy's viable window — cost
+per side from the registry at the window's bottom size instead of the
+flat class figure — so paper's haircut is the one the strategy would
+actually pay; the live pilot size is then a separate decision inside
+the same window, taken later as Hussain said.
+
+FILES. NEW scripts/break_t1_paper.py; artifacts/break_t1_paper.json.
+Nothing in the engine changed.
