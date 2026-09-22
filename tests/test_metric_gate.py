@@ -27,16 +27,28 @@ def test_every_derived_metric_is_marked_when_the_series_failed():
     assert mg.gated_count(out) == len(mg.DERIVED)
 
 
-def test_no_digit_of_an_untrustworthy_series_survives():
+def test_no_digit_of_an_untrustworthy_series_survives_where_the_contract_allows():
     out = mg.gate(BLOCK, False)
-    leaked = [k for k, v in out.items() if k != "net" and any(ch.isdigit() for ch in str(v))]
+    leaked = [k for k, v in out.items()
+              if k != "net" and k not in mg.PENDING_CONTRACT
+              and any(ch.isdigit() for ch in str(v))]
     assert leaked == [], leaked
 
 
 def test_the_gate_covers_every_field_the_measurer_computes_from_the_series():
-    # A metric added to the block later must be named DERIVED or be `net`;
-    # this pin is what makes that a decision rather than an oversight.
-    assert set(BLOCK) - {"net"} == set(mg.DERIVED)
+    # A metric added to the block later must be named DERIVED, or PENDING_CONTRACT
+    # (typed number in the schema, awaiting CR-046), or be `net`. This pin is what
+    # makes that a decision rather than an oversight.
+    assert set(BLOCK) - {"net"} == set(mg.DERIVED) | set(mg.PENDING_CONTRACT)
+    assert not (set(mg.DERIVED) & set(mg.PENDING_CONTRACT))
+
+
+def test_the_two_fields_the_contract_blocks_are_named_and_still_leak():
+    # Stated, not hidden: until CR-046 is signed, `trades` and `fit` publish
+    # digits from a series the estate distrusts.
+    out = mg.gate(BLOCK, False)
+    assert mg.ungated_fields(BLOCK) == ("trades", "fit")
+    assert out["trades"] == BLOCK["trades"] and out["fit"] == BLOCK["fit"]
 
 
 def test_a_partial_block_is_gated_without_inventing_fields():

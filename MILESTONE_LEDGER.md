@@ -38850,3 +38850,59 @@ PR1–PR25**. The WALKER: census **1,507** over 20 pages × 5 lenses, reproducib
 across runs and across emits, five plants RED, `--mc` GREEN. The day's baseline
 for comparison was 4,804 / 7 / 1 flake (the metamorphic pair, passed alone —
 row F25's class, still open).
+
+## Addendum 348 — F22: THE CONTRACT BUMP THE SIGNATURES OWED — 1.11.0 → 1.12.0, eleven keys, nine of them required (2026-09-22)
+
+Follows addendum 347. The design-side act that follows F11's batch signature
+(CR-031…CR-045, ratified 2026-09-22). Charter: `contract/l.schema.json`
+(+11 properties, +9 required, version 1.12.0), `contract/fixtures/L.golden.json`
+(+9 keys, `meta.contract_version`), `contract/inputs.schema.json`,
+`contract/WORKSHEET.md` (dated append), `.claude/skills/apex-contract/SKILL.md`,
+`CHARTER.md`, `ui/apex_v107.html` (the spec's own version), `scripts/sweep.js`
+(the version assertion), `contract/changes/CR-046.md` (new, PROPOSED).
+
+THE SPLIT, MEASURED NOT ASSUMED: the eleven keys are `runs`, `plan`,
+`stopouts`, `lessons`, `probes`, `posts`, `inboxState`, `learnerCards`,
+`failureLearning`, `crewActivity`, `partCoverage`. Built against an EMPTY
+root, **nine of them are still emitted carrying a stated absence** — which is
+precisely the promise each of their CRs made — while `stopouts` and `lessons`
+return None and are omitted, following the older convention (an omitted key
+leaves the page on its fixture, marked [SIM]). So nine are REQUIRED, which
+PINS each CR's promise: if one ever silently disappears the contract check
+says so instead of the page quietly falling back. Two are properties only.
+`stopouts` is typed `array`, not `object` — the first bump typed it by
+assumption and the check caught it in one run, which is the check working.
+
+THE GOLDEN FIXTURE gained the nine in their STATED-ABSENCE shape, generated
+from that same empty-root build rather than copied from a live ledger that
+would go stale the moment a loop ran. A fixture key is a contract key.
+
+F23's REMAINING GAP, found by this bump and stated rather than closed
+quietly: `metrics.trades` and `metrics.fit` are typed `number`, required
+inside `metrics`, and the block forbids additional properties — so the R-A1
+mark cannot be written there and the field cannot be omitted. Six contract
+failures, all that one shape. The gate now covers the seven fields it
+lawfully can; the two are named `PENDING_CONTRACT` in code, pinned by a test
+that asserts they STILL LEAK, and proposed as **CR-046**. The charter's law
+is why: contract/ is never edited during an implementation task, a change is
+proposed and the act stops.
+
+A CORRECTION TO ADDENDUM 347, made the same day: that addendum recorded
+"check_contract GREEN" among F23's verdicts. It was RED — six failures, the
+ones above. The claim came from reading the last line of a CHAINED log whose
+sections had run out of order. The gates are now green and the note above is
+the record; the wrong claim stays struck here rather than edited away.
+
+TWO PRE-EXISTING IDENTITY VIOLATIONS on the golden fixture, surfaced by this
+work and verified NOT to be mine (the same two appear when the pre-change
+files are restored and the check re-run): `I6-drift-refs-resolve` (an aligned
+drift row cites a repo artefact or test that does not exist on disk) and
+`P4-strategies-on-book` (a databank strategy has no leg on the paper book).
+The LIVE emit satisfies both. Filed as register B-087.
+
+GATES: check_contract **GREEN at 1.12.0 (71 required keys)**, and GREEN
+against the golden fixture for the required set; audit GREEN; sweep 413/0;
+mc_render **GREEN PR1–PR25**; the WALKER **GREEN, zero drift**; suite
+**4,812 passed / 7 skipped / 0 failed** on 4,819 collected (11:48).
+
+STATUS: F22 DONE. CR-046 PROPOSED and indexed.

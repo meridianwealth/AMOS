@@ -63,8 +63,8 @@ def check(before, after, reliable) -> list:
     if after.get("net") != before.get("net"):
         bad.append("I2 net was altered")
     for k, v in after.items():
-        if k == "net":
-            continue
+        if k == "net" or k in mg.PENDING_CONTRACT:
+            continue                      # the contract blocks these two until CR-046 (stated, not hidden)
         if any(ch.isdigit() for ch in str(v)):
             bad.append("I4 a digit survived in %s: %r" % (k, v))
     return bad

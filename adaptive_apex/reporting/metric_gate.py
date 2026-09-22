@@ -29,9 +29,18 @@ from __future__ import annotations
 
 from typing import Dict, Mapping
 
-#: Every metric computed from the price series inside `measure()`. `net` is
-#: excluded: it carries the full basis sentence instead of the short mark.
-DERIVED = ("cagr", "pf", "retdd", "maxdd", "trades", "win", "stab", "cc", "fit")
+#: Every metric computed from the price series inside `measure()` that the
+#: CONTRACT allows to carry the mark. `net` is excluded: it carries the full
+#: basis sentence instead of the short mark.
+DERIVED = ("cagr", "pf", "retdd", "maxdd", "win", "stab", "cc")
+
+#: Derived exactly as the others, and just as untrustworthy - but typed
+#: `number` in l.schema.json, REQUIRED inside `metrics`, and the block forbids
+#: additional properties, so neither the mark nor an omission is lawful today.
+#: **CR-046 PROPOSED** (2026-09-22) asks for both to admit the mark. Until it
+#: is signed these two still publish digits from a series the estate
+#: distrusts, and that gap is stated rather than quietly closed.
+PENDING_CONTRACT = ("trades", "fit")
 
 #: The estate's own mark for a value that is not measured (C3's rule: a dash,
 #: never a tick, and never a digit that cannot be trusted).
@@ -52,6 +61,12 @@ def gate(metrics: Mapping[str, object], reliable: bool) -> Dict[str, object]:
         if k in out:
             out[k] = MARK
     return out
+
+
+def ungated_fields(metrics: Mapping[str, object]) -> tuple:
+    """The fields that would carry the mark if the contract allowed it - the
+    honest size of the remaining gap, for a report or a pin."""
+    return tuple(k for k in PENDING_CONTRACT if k in metrics)
 
 
 def gated_count(metrics: Mapping[str, object]) -> int:
