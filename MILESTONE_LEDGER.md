@@ -39651,3 +39651,65 @@ snapshot size fields) rises in value.
 FILES. NEW scripts/break_invariance_depth.py; artifacts/break_
 invariance_depth.json. Nothing in the estate changed: this addendum
 refutes a proposal and replaces it with a smaller one.
+
+
+## Addendum 353 — F16: the shadowed definitions, and the premise the row gave me that was false (2026-09-22)
+
+**The row said "a later definition of the same name means the earlier body is dead". In this
+page that is FALSE, and the sweep proved it by refusing to parse the file.** Full
+measurements in charter `research/R-F16-shadowed-definitions.md`.
+
+**The scan.** Eleven names carry more than one top-level definition — fourteen shadowed
+bodies, 30,191 characters. On the row's premise all fourteen were dead. Deleting them
+produced, at once:
+
+    ReferenceError: vStrat is not defined
+    vStrat=(f=>function(){return f()+aisle(['exambar','scheduler']);})(vStrat);
+
+That is a **decorator**, and there are twenty-odd of them in two families — one adding aisle
+links, one adding a module header. A decorator READS the current value and wraps it, so the
+earlier definition is load-bearing even when a still-later plain assignment discards the whole
+chain. Remove it and the wrapper dereferences a name that no longer exists.
+
+**The corrected criterion**, which the new gate carries: a definition is dead only if the name
+is **never read between the end of its body and the next plain replacement**. Nothing can have
+captured it in that window, so removing it cannot change behaviour. One refinement on top: a
+mention inside a **comment is not a read** — `vParts` was held alive by a fix note describing
+what it renders, which is prose ABOUT the function, not a use of it.
+
+**Five of fourteen are removable** (`buildDrawer`, one `crew67`, one `home67`, `vParts`, one
+`vStrat` — 12,588 characters). The other nine are decorated on purpose and stay.
+
+**The write-only half.** `APARTS` appears three times in the whole file: a B-031 fix note,
+`let APARTS={}`, and `APARTS=adParts()` inside the tick. It is read NOWHERE, so every tick
+built a map of every part and discarded it. `adParts` appears twice — its definition and that
+one call. Both removed, with the measurement re-asserted inside the edit script so a reader
+that had crept in since would abort it.
+
+**The mechanism, not just the deletion: `verify/dead_code.js`.** It lexes the page properly —
+one function per lexical form, calling each other — because counting braces alone gets a
+template placeholder wrong: `${f({a:1})}` closes one brace early, which is exactly what cut a
+body short on the first attempt. It separates decorated from replaced and reports both, so a
+reader can see why nine survivors survive; it ignores comment mentions; and `--plant` must go
+RED. Verified RED on the plant, GREEN clean. It is now a standing gate.
+
+**The proof that nothing observable changed.** The walker's census over **20 pages × 5 lenses
+× 8 finding kinds**, run cleanly against the pre-F16 page and the post-F16 page with the same
+served ledger: **identical, 0 cells differing**. Twelve and a half kilobytes of code removed
+and not one rendered token moved.
+
+**B-091, found while assembling that proof.** The walker **wrote its census during a `--plant`
+run**. The standing habit is to finish a gate sweep with the plants, so the census committed
+with F13 carried the heading plant's row, and the first F16 comparison reported that row as a
+change the deletion had caused. It had not. No baseline was at risk and no gate verdict was
+wrong — but the census is the input to a page walk and the thing a later session compares
+against. A plant run no longer writes it. **If a future session sees an unexplained census
+difference, check whether the committed census came from a plant run; before this fix, several
+did.**
+
+**Verification.** Charter: sweep **427/0**, audit GREEN, **dead_code GREEN** (9 shadowed, 0
+dead), check_contract GREEN at contract 1.12.0 with 71 required keys, mc_render **GREEN
+PR1–PR25**, walk **GREEN at 1600px and at 390px**. OneClick suite unchanged at **4,819 passed
+/ 7 skipped / 0 failed** — this act touches no Python.
+
+**Open and not mine, unchanged:** F51, F52, F10, and signatures for CR-046 and CR-047.
