@@ -16,7 +16,7 @@ because it was not measured.
 
 Usage:
   python scripts/impact_measure.py --on 2026-09-22
-  python scripts/impact_measure.py --on 2026-09-22 --pair XXBTZUSD --equity AMD.US
+  python scripts/impact_measure.py --on 2026-09-22 --pair BTC-USD.CC=BTC-USD --equity AMD.US
 """
 from __future__ import annotations
 
@@ -186,15 +186,17 @@ def main(argv=None) -> int:
                     help="book reads per pair: one read is a snapshot, not a measurement")
     ap.add_argument("--interval-s", type=float, default=4.0)
     args = ap.parse_args(argv)
+    # the estate's own symbol on both sides: the depth adapter owns the
+    # venue pair mapping and refuses an unregistered symbol (addendum 332)
     pairs = {}
-    for item in (args.pair or ["BTC-USD.CC=XXBTZUSD"]):
-        inst, _, pair = item.partition("=")
-        pairs[inst] = pair or "XXBTZUSD"
+    for item in (args.pair or ["BTC-USD.CC=BTC-USD"]):
+        inst, _, sym = item.partition("=")
+        pairs[inst] = sym or "BTC-USD"
     equities = args.equity or ["AMD.US", "CHRW.US", "ATEYY.US", "AIQUY.US"]
     rows = measure(on=args.on, pairs=pairs, equities=equities)
     for inst, pair in pairs.items():
         try:
-            s = sample_impact(pair=pair, notionals=list(SIZES),
+            s = sample_impact(symbol=pair, notionals=list(SIZES),
                               samples=args.samples, interval_s=args.interval_s)
         except Exception as exc:                # noqa: BLE001
             s = {"absent": f"{type(exc).__name__}: {str(exc)[:120]}"}

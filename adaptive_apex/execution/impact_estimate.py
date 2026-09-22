@@ -55,6 +55,27 @@ TWO FINDINGS FROM THE FIRST LIVE RUN, 2026-09-22, both fixed here:
     figure for bitcoin is ~3.1e10, and there are only ~2.1e7 bitcoin in
     existence, so the column cannot be a share count.
 
+A THIRD FINDING, 2026-09-22, and it is about this module: the first cut
+FETCHED AND PARSED Kraken's book itself, duplicating
+`data_vendors/kraken_depth_adapter.py`, which already maps that endpoint
+into the canonical `OrderBookSnapshot`. That is the R-002 shape — two
+implementations of one fact — and it happened because the standing rule
+was skipped: `tools/capability_inventory.py --check depth` was not run
+before building, and it names both the adapter and `data_vendors/
+order_book.py` at the top of its answer. `kraken_depth` now DELEGATES to
+the adapter and only reshapes its output for the walk. The arithmetic
+here (walking a book for one order's cost) is genuinely new: the
+canonical book answers "how much rests within a band", which is a
+different question.
+
+A FOURTH, from the break-test of the ANSWER (addendum 332): at our sizes
+the square-root law is the wrong SHAPE, not merely the wrong constant.
+The Y that would reproduce the walked book varies 12x across sizes,
+while a PIECEWISE rule — the half-spread until the order exceeds the
+quantity resting at the touch, and the walked cost after that — matched
+the book with a mean absolute error of 0.000 bps against the law's
+0.095. `piecewise_impact_bps` below is that rule.
+
 DETERMINISM: pure functions of the supplied book or series; the venue
 fetch is injectable.
 """
@@ -196,33 +217,73 @@ def amihud_impact_bps(illiq: float, notional: float) -> float:
 
 # ------------------------------------------------------------- the venue
 
-def kraken_depth(pair: str, *, count: int = 500,
-                 get: Optional[Callable] = None) -> dict:
-    """Kraken's PUBLIC order book. No credentials, no order, no account."""
-    if get is None:
-        import requests
-        get = lambda url, params: requests.get(  # noqa: E731
-            url, params=params, timeout=15,
-            headers={"User-Agent": "AdaptiveApex/1.0"}).json()
-    data = get("https://api.kraken.com/0/public/Depth",
-               {"pair": pair, "count": count})
-    if (data or {}).get("error"):
-        raise ImpactMisuse(f"Kraken Depth error: {data['error']}")
-    result = (data or {}).get("result") or {}
-    if not result:
-        raise ImpactMisuse(f"Kraken returned no book for {pair!r}")
-    key, book = next(iter(result.items()))
-    asks = [(float(p), float(q)) for p, q, *_ in book.get("asks", [])]
-    bids = [(float(p), float(q)) for p, q, *_ in book.get("bids", [])]
+def piecewise_impact_bps(*, notional: float, levels: Sequence[Tuple[float, float]],
+                         mid: float, spread_bps: float, side: str = "BUY") -> dict:
+    """The shape the book actually shows (addendum 332, arm 2): an order
+    that fits inside the quantity resting at the touch pays the
+    HALF-SPREAD and nothing more; one that does not pays the walked
+    cost. Mean absolute error against the live book 0.000 bps, against
+    the square-root law's 0.095."""
+    if not levels:
+        raise ImpactMisuse("no depth supplied: an empty book is not a zero impact")
+    top_notional = levels[0][0] * levels[0][1]
+    if notional <= top_notional:
+        return {"impact_bps": spread_bps / 2.0, "regime": "inside the touch",
+                "top_of_book_notional": top_notional,
+                "basis": "an order smaller than the resting quantity pays the "
+                         "half-spread and walks no book"}
+    w = walk_the_book(levels, notional, mid=mid, side=side)
+    return {"impact_bps": w["impact_vs_mid_bps"], "regime": "walks the book",
+            "top_of_book_notional": top_notional, "levels_consumed": w["levels_consumed"],
+            "basis": "the order exceeds the touch and pays the volume-weighted walk"}
+
+
+def _canonical_to_levels(snapshot) -> dict:
+    """The canonical `OrderBookSnapshot` reshaped for the walk."""
+    asks = [(l.price, l.size) for l in snapshot.asks]
+    bids = [(l.price, l.size) for l in snapshot.bids]
     if not asks or not bids:
-        raise ImpactMisuse(f"{pair}: one side of the book is empty")
-    mid = (asks[0][0] + bids[0][0]) / 2.0
-    return {"pair": key, "asks": asks, "bids": bids, "mid": mid,
+        raise ImpactMisuse(f"{snapshot.symbol}: one side of the book is empty")
+    mid = snapshot.mid
+    if not mid:
+        raise ImpactMisuse(f"{snapshot.symbol}: no mid, so nothing to measure against")
+    return {"pair": snapshot.symbol, "asks": asks, "bids": bids, "mid": mid,
             "spread_bps": (asks[0][0] - bids[0][0]) / mid * 1e4,
-            "levels": {"asks": len(asks), "bids": len(bids)}}
+            "levels": {"asks": len(asks), "bids": len(bids)},
+            "as_of": snapshot.as_of}
 
 
-def sample_impact(*, pair: str, notionals: Sequence[float], samples: int,
+def kraken_depth(symbol: str, *, count: int = 500, as_of: str = "",
+                 get: Optional[Callable] = None) -> dict:
+    """Kraken's PUBLIC order book, THROUGH the estate's existing adapter
+    (`data_vendors/kraken_depth_adapter.KrakenDepthAdapter`) rather than
+    a second fetch of the same endpoint — see the module note on the
+    duplication this replaced. No credentials, no order, no account.
+
+    `symbol` is the ESTATE's own spelling ("BTC-USD"), not a venue pair
+    code: the adapter owns that mapping and REFUSES an unregistered
+    symbol rather than guessing one, which is why the raw pair code the
+    first cut passed here was rejected on the first run after
+    delegation. That refusal is the adapter working."""
+    from adaptive_apex.data_vendors.kraken_depth_adapter import KrakenDepthAdapter
+
+    class _Http:
+        def get(self, url, params=None):
+            if get is not None:
+                return get(url, params)
+            import requests
+            return requests.get(url, params=params, timeout=15,
+                                headers={"User-Agent": "AdaptiveApex/1.0"}).json()
+
+    adapter = KrakenDepthAdapter(_Http(), count=count)
+    try:
+        snapshot = adapter.fetch_book(symbol, as_of=as_of or "unstamped")
+    except Exception as exc:                    # noqa: BLE001 — the adapter's own refusals
+        raise ImpactMisuse(f"{symbol}: {type(exc).__name__}: {str(exc)[:160]}") from exc
+    return _canonical_to_levels(snapshot)
+
+
+def sample_impact(*, symbol: str, notionals: Sequence[float], samples: int,
                   interval_s: float, get: Optional[Callable] = None,
                   sleep: Optional[Callable] = None,
                   depth: Optional[Callable] = None) -> dict:
@@ -241,7 +302,7 @@ def sample_impact(*, pair: str, notionals: Sequence[float], samples: int,
     failures: List[str] = []
     for k in range(samples):
         try:
-            book = depth(pair) if get is None else depth(pair, get=get)
+            book = depth(symbol) if get is None else depth(symbol, get=get)
         except Exception as exc:                # noqa: BLE001
             failures.append(f"{type(exc).__name__}: {str(exc)[:80]}")
             if k < samples - 1:
@@ -266,7 +327,7 @@ def sample_impact(*, pair: str, notionals: Sequence[float], samples: int,
                 "p90": round(sv[min(len(sv) - 1, int(0.9 * (len(sv) - 1)))], 4),
                 "max": round(sv[-1], 4),
                 "max_over_min": (round(sv[-1] / sv[0], 1) if sv[0] > 0 else None)}
-    return {"pair": pair, "requested_samples": samples, "successful": len(tops),
+    return {"symbol": symbol, "requested_samples": samples, "successful": len(tops),
             "failures": failures,
             "top_of_book_usd": _stats(tops), "spread_bps": _stats(spreads),
             "impact_bps_by_notional": {str(n): _stats(series[n]) for n in notionals},

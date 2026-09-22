@@ -39349,3 +39349,126 @@ FILES. NEW adaptive_apex/execution/impact_estimate.py, scripts/
 impact_measure.py, tests/test_impact_estimate.py (8). CHANGED
 adaptive_apex/scenarios/decline_staleness.py (re-read and re-pinned).
 Live store: data/health/impact_measurements.jsonl (first rows).
+
+
+## Addendum 332 — BREAK-TESTING MY OWN IMPACT ANSWER: the claim survives for AMD alone and by 8%, the square-root law is the wrong SHAPE at our sizes rather than the wrong constant, the total cost curve has a minimum nobody had computed, and the standing inventory rule was skipped so the module duplicated an adapter that already existed (2026-09-22)
+
+Hussain, 2026-09-22: "can you break test your research and see if there
+are any improvements which we havent explored. break test your answer
+and then present."
+
+THE ANSWER UNDER TEST, mine, the turn before: "at any size we are
+realistically going to trade, an order in AMD is far smaller than what
+is already sitting at the best price, so it fills immediately at the
+quote and moves nothing."
+
+THE PROCESS FAILURE FIRST, because it is the most instructive. Before
+building `execution/impact_estimate.py` I did not run
+`tools/capability_inventory.py --check depth` — the standing rule in
+CLAUDE.md, "every time". Running it now names
+`data_vendors/kraken_depth_adapter.py` ("Kraken's public order book,
+mapped into the canonical shape") and `data_vendors/order_book.py` at
+the top of its answer. The module had its OWN fetch and parse of the
+same endpoint: two implementations of one fact, the R-002 shape the
+registry work exists to remove. FIXED in this act: `kraken_depth` now
+delegates to the existing adapter and only reshapes its canonical
+snapshot for the walk. The walk arithmetic itself is NOT a duplicate —
+`OrderBookSnapshot.depth_within` answers "how much rests within a band",
+which is a different question from "what does my order pay".
+A SECOND FINDING FELL OUT OF THE FIX: the adapter refuses a symbol it
+has no registered pair code for ("Guessing one would send a request for
+an instrument nobody chose"), so passing the raw venue code the first
+cut used was REJECTED on the first run after delegation. That refusal is
+the adapter working, and it is now pinned as a test.
+
+THE BREAK-TEST (scripts/break_impact_answer.py, arms pre-registered;
+artifacts/break_impact_answer.json).
+
+  ARM 1 — IS MY CLAIM MEASURED OR INFERRED? It was inferred, from daily
+  VOLUME. The only instrument whose DEPTH the estate can read is
+  bitcoin, so measure the link there and apply it: top-of-book notional
+  is a median 5.3e-7 of daily volume, and at its worst 2.5e-9. Applied:
+
+      AMD.US    ADV 10.1bn -> implied top of book USD 5,393
+      CHRW.US   ADV  252m  -> implied top of book USD   134
+      ATEYY.US  ADV 11.2m  -> implied top of book USD     6
+      AIQUY.US  ADV  7.3m  -> implied top of book USD     4
+
+  The claim SURVIVES for AMD and only for AMD: USD 5,000 fits inside
+  USD 5,393 by eight per cent, which is not "far smaller than what is
+  sitting there" — it is marginal, and at the worst observed ratio it
+  does not fit at all. For CHRW, which I had also been calling liquid at
+  0.56-2.79 bps, a USD 1,000 order already walks. "Liquid names have no
+  impact at our size" was too broad by three instruments out of four.
+
+  ARM 2/3 — THE MODEL IS THE WRONG SHAPE, NOT THE WRONG CONSTANT. On the
+  live book the square-root law's mean absolute error is 0.095 bps; a
+  PIECEWISE rule — the half-spread while the order fits inside the
+  quantity resting at the touch, the walked cost once it does not — has
+  a mean absolute error of 0.000 bps. And the Y that would reproduce the
+  book varies by 12.3x across sizes (0.063 to 0.77), so no constant can
+  rescue the square-root form here: below the touch, impact does not
+  grow as sqrt(Q) from zero, it is FLAT at the half-spread and then
+  switches on. `piecewise_impact_bps` is now the shipped rule, with the
+  law kept beside it for sizes inside its own validated domain.
+
+  ARM 4 — THE IMPROVEMENT NOBODY HAD EXPLORED: the total cost curve has
+  a MINIMUM, and it is the cheapest size to trade. Commission per pound
+  falls with size (the per-order minimum amortises), the half-spread is
+  flat, impact rises. Summed per side, with the registry's own IBKR
+  tiered figures and each name's measured spread and volume:
+
+      AMD.US    cheapest at USD 12,171 -> 0.86 bps/side (comm 0.29 +
+                spread 0.08 + impact 0.49); within 10% from 9.0k to 22.2k
+      CHRW.US   cheapest at USD  4,947 -> 2.27 bps/side; band 3.7k-9.0k
+      AIQUY.US  cheapest at USD  2,011 -> 11.36 bps/side; band 1.1k-3.7k
+      ATEYY.US  cheapest at USD  1,489 -> 35.77 bps/side; band 0.4k-4.9k
+
+  Two things follow immediately. The estate has never had this number
+  and the size-aware verdict (addendum 328) needs exactly it: the
+  cheapest size is where the viable window should be centred, not the
+  bottom of it. And ATEYY costs 35.8 bps a side AT ITS BEST SIZE against
+  measured captures of a few bps a trip — it may be untradeable at ANY
+  size, which is a verdict the current judge cannot express.
+
+  ARM 5 — NETTING, UNEXPLORED. Two strategies hold AMD.US and two hold
+  MXNZAR.FOREX. Impact applies to the NETTED order that reaches the
+  venue, and the square-root law makes one larger order cheaper per
+  pound than two smaller ones while a per-order minimum makes two small
+  orders dearer. Nothing in the estate computes cost on the netted
+  order; the T2 runner nets for POSITION (T-R9) and prices per
+  strategy. Recorded as the gap it is.
+
+THREE MORE IMPROVEMENTS IDENTIFIED, NOT BUILT, so they are not lost:
+  * PARTICIPATION SHOULD BE MEASURED AGAINST THE EXECUTION WINDOW, not
+    the whole day. A close order competes with the closing auction,
+    normally the deepest moment of the session; a mid-session order does
+    not. Using ADV flatters a mid-session order and understates a close.
+  * TIME-OF-DAY CONDITIONING ALREADY HAS A HOME:
+    `execution/intraday_spread_profile.py` exists for open item #57 and
+    nothing connects it to the cost path.
+  * CALIBRATING THE LAW'S Y FROM THE FREE CRYPTO BOOK and carrying it to
+    equities is refuted by arm 3 before it was attempted — Y is not
+    constant, so there is nothing to carry. Recorded so it is not
+    proposed later.
+
+WHAT MY ANSWER SHOULD HAVE BEEN: at the sizes we would actually trade,
+AMD alone among our names is deep enough that an order rests inside the
+quote, and even there the margin is eight per cent rather than orders of
+magnitude; CHRW, AIQUY and ATEYY all walk the book at a thousand
+dollars, and the honest figure for them is a bound, not a measurement,
+until an equity depth feed exists. That is the third independent reason
+to buy depth (addendum 330 was the first, 331 the second).
+
+RULINGS SELF-RESOLVED: the piecewise rule as the shipped model at sizes
+below the law's domain (measured, not chosen); the cost-curve grid and
+the 10% band (a priori, UNRULED). NOT resolved: whether the size-aware
+verdict centres on the cheapest size or the window's bottom (Hussain's,
+and arm 4 is its evidence); whether ATEYY stays in the tester given 35.8
+bps a side at its best size.
+
+FILES. NEW scripts/break_impact_answer.py; artifacts/break_impact_
+answer.json. CHANGED adaptive_apex/execution/impact_estimate.py
+(delegates to the existing depth adapter; `piecewise_impact_bps`;
+symbols not venue codes), scripts/impact_measure.py, tests/test_impact_
+estimate.py (10 pins, +2: the adapter's refusal, the piecewise rule).

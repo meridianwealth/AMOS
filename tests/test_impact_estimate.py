@@ -19,7 +19,8 @@ sys.path.insert(0, str(REPO))
 
 from adaptive_apex.execution.impact_estimate import (            # noqa: E402
     ImpactMisuse, SQRT_LAW_VALID_ABOVE, amihud_illiquidity, amihud_impact_bps,
-    impact_profile, kraken_depth, sqrt_law_impact_bps, walk_the_book)
+    impact_profile, kraken_depth, piecewise_impact_bps, sqrt_law_impact_bps,
+    walk_the_book)
 
 #: A book a reader can verify by hand: 10 units at 100, 10 at 101, 10 at 103.
 BOOK = [(100.0, 10.0), (101.0, 10.0), (103.0, 10.0)]
@@ -100,11 +101,37 @@ def test_a_method_without_inputs_says_absent_rather_than_zero():
     assert with_book[0]["sqrt_law"]["impact_bps"] > 0
 
 
+def test_the_depth_fetch_refuses_an_unregistered_symbol_rather_than_guessing():
+    """2026-09-22: the fetch delegates to the estate's depth adapter, which
+    owns the venue pair mapping. A raw venue code or an unknown symbol is
+    REFUSED — the behaviour that caught the first cut of this module."""
+    with pytest.raises(ImpactMisuse, match="InvalidSymbolError"):
+        kraken_depth("XXBTZUSD", get=lambda url, params: {"error": [], "result": {}})
+    with pytest.raises(ImpactMisuse, match="InvalidSymbolError"):
+        kraken_depth("NOTACOIN-USD", get=lambda url, params: {"error": [], "result": {}})
+
+
+def test_the_piecewise_rule_is_the_half_spread_inside_the_touch_and_the_walk_beyond():
+    """The shape the live book showed (addendum 332, arm 2): mean absolute
+    error 0.000 bps against the book, where the square-root law's was
+    0.095."""
+    inside = piecewise_impact_bps(notional=500.0, levels=BOOK, mid=MID, spread_bps=2.0)
+    assert inside["impact_bps"] == 1.0 and inside["regime"] == "inside the touch"
+    assert inside["top_of_book_notional"] == 1000.0
+    beyond = piecewise_impact_bps(notional=1505.0, levels=BOOK, mid=MID, spread_bps=2.0)
+    assert beyond["regime"] == "walks the book"
+    assert beyond["impact_bps"] == pytest.approx(
+        walk_the_book(BOOK, 1505.0, mid=MID)["impact_vs_mid_bps"])
+    assert beyond["impact_bps"] > inside["impact_bps"]
+    with pytest.raises(ImpactMisuse, match="empty book"):
+        piecewise_impact_bps(notional=100.0, levels=[], mid=MID, spread_bps=2.0)
+
+
 def test_the_live_kraken_book_is_reachable_and_its_walk_is_ordered():
     """A live read: skipped when the venue or the network is unavailable,
     because a public endpoint is not a test fixture."""
     try:
-        book = kraken_depth("XXBTZUSD", count=50)
+        book = kraken_depth("BTC-USD", count=50)
     except Exception as exc:                    # noqa: BLE001
         pytest.skip(f"Kraken public book unreachable: {type(exc).__name__}")
     assert book["asks"] and book["bids"] and book["mid"] > 0
