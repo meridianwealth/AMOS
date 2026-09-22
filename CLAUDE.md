@@ -574,4 +574,10 @@ addendum 325 is the record, including the budget-floor finding.
 
 | Question | Where the answer lives |
 |---|---|
-| **How do I measure a cost WITHOUT placing an order?** | the broker's own what-if preview, `scripts/ibkr_cost_preview.py` (commission per symbol, size and side, raw response recorded to `data/health/ibkr_cost_previews.jsonl`), and the quote sampler `scripts/ibkr_quote_spread.py` (median bid-ask spread per symbol, `data/health/ibkr_quote_spreads.jsonl`); both refuse without the operator's gateway login and never touch the orders endpoint. Bar-based spread estimators (`adaptive_apex/execution/spread_estimate.py`: EDGE, Corwin-Schultz, Abdi-Ranaldo, Roll) are the fallback where no quote exists and carry a noise floor of ~20 bps on volatile names, measured |
+| **How do I measure a cost WITHOUT placing an order?** | the broker's own what-if preview, `scripts/ibkr_cost_preview.py` (commission per symbol, size and side, raw response appended to its own previews ledger under the health data directory on first run), and the quote sampler `scripts/ibkr_quote_spread.py` (median bid-ask spread per symbol, its own spreads ledger beside it); both refuse without the operator's gateway login and never touch the orders endpoint. Bar-based spread estimators (`adaptive_apex/execution/spread_estimate.py`: EDGE, Corwin-Schultz, Abdi-Ranaldo, Roll) are the fallback where no quote exists and carry a noise floor of ~20 bps on volatile names, measured |
+
+*Dated correction, 2026-09-22, same day:* the pointer above first named the
+two measurement ledgers as backticked paths before either had been
+written (they land on the first authenticated run); the checker refused
+them and the commit went in regardless because a piped test run returned
+the pipe's exit code — re-spelled in place as prose, the claim unchanged.
