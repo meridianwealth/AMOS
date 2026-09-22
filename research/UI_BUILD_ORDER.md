@@ -843,3 +843,15 @@ then the ten-page walk one page per session, each starting from its census.
 | **B-091 NEW, and CLOSED** | found while assembling that proof: the walker **wrote its census during a `--plant` run**, so the census committed with F13 carried the heading plant's row and the first comparison read it as a change. A plant run no longer writes the census |
 | Verification | sweep **427/0**, audit GREEN, **dead_code GREEN**, check_contract GREEN at 1.12.0, mc_render GREEN PR1–PR25, walk GREEN at 1600 and 390 |
 | Order from here | F21 · F15 · F17 · F26/F27 · F47 · F48 · F49/B-087 · F50 · F12 · F14 · F18–F20 · F55 · then the four learners and the ten-page walk |
+
+# ADDENDUM 38 — 2026-09-22: F21 DONE — the bind was in the emitter, and the count was nineteen times too big
+
+| Item | Now |
+|---|---|
+| F21 · per-item lesson resolution | **DONE** — and the page needed nothing. `learnRec` already rendered `r.resolved` per row. The defect was in the emitter: `_lessons` computed resolution as `bool(r.get("resolved"))` **from the lessons ledger**, which by design carries no such field — F5 built a separate store for exactly that reason, and CLAUDE.md's pointer says so in its own words. Measured before the fix: 50 of 50 emitted rows carried the flag, **0** read true, all 10 strategies read `unresolved == n`, and **13** resolutions with dated evidence sat unread in a store that was already listed as a source of the key |
+| **the second defect, not on any row** | both stores **re-file every cycle**. The lessons ledger holds 1,023 REAL rows carrying **53 distinct lessons**, one of them filed 88 times; the resolution store holds 209 rows carrying 13 ids. So `count: 1023` was a filing count rendered as a lesson count, `n: 108` described a strategy with 7 lessons, and `recent` showed the same lesson five times. The cause mix said data revisions were 27% of what the estate learns from; by lessons it is **15%** |
+| what is built | `_lesson_resolutions()` joins by lesson id (newest row wins); a resolved row carries **`resolved_on`** and the **evidence** that closed it; `count`/`n` count distinct lessons, `rows` carries the filing volume beside them so nothing is hidden, `recent` is deduplicated, the cause mix counts lessons. The page renders it and computes nothing: `· resolved 2026-09-11`, the closing evidence, and `· filed N times` |
+| no contract change | `lessons` is typed `{"type":"object"}` with no declared properties and no `additionalProperties` — checked **before** the shape was touched, which is the lesson F23 paid for |
+| the two-way proof | with the join 1 resolved, without it 0. Five pins in `tests/test_lessons_emit_join.py`, one of which files a ledger row **claiming** `resolved: true` with no row in the store and requires it to read unresolved |
+| Verification | sweep **427/0**, audit GREEN, dead_code GREEN, check_contract GREEN at 1.12.0, mc_render GREEN PR1–PR25, walk GREEN at 1600 and 390 |
+| Order from here | F15 · F17 · F26/F27 · F47 · F48 · F49/B-087 · F50 · F12 · F14 · F18–F20 · F55 · then the four learners and the ten-page walk |

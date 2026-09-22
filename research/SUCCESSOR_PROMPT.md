@@ -673,3 +673,22 @@ run — before this fix, several were.
 Baseline: sweep **427/0**, audit GREEN, **dead_code GREEN**, check_contract GREEN
 at 1.12.0, mc_render **GREEN PR1–PR25**, walk **GREEN at 1600 and 390**, OneClick
 suite **4,819 / 7 / 0**. Next: F21, F15, F17, then F26/F27 and F55.
+
+*Dated update, 2026-09-22, same session (OneClick addendum 354):* **F21 done, and
+the bind was not where the row put it.** The page already rendered per-item
+resolution; the emitter was reading `resolved` off the lessons ledger, which by
+design carries no such field — F5 put resolutions in their own store for exactly
+that reason. Thirteen resolutions with dated evidence had been sitting unread in
+a store already listed as a source of the key.
+
+**The lesson worth carrying forward: check whether a ledger REPEATS before you
+render a count of it.** Both forward stores re-file every cycle. 1,023 rows carry
+53 distinct lessons, one filed 88 times; 209 resolution rows carry 13 ids. Every
+count drawn from those rows was a filing count wearing the word "lesson", and the
+cause mix was wrong in the same way (data revisions read 27%, are 15%).
+`count`/`n` now count distinct lessons and `rows` carries the filing volume
+beside them.
+
+Baseline: sweep **427/0**, audit GREEN, dead_code GREEN, check_contract GREEN at
+1.12.0, mc_render **GREEN PR1–PR25**, walk **GREEN at 1600 and 390**. Next: F15,
+F17, F26/F27, F55.
