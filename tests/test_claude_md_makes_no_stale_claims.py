@@ -88,6 +88,18 @@ EXTERNAL_ROOTS = {
         REPO_ROOT.parent / "meridian-reference",
         ("meridian-reference",),
     ),
+    # Added 2026-09-22: CLAUDE.md points at the charter repo (the walker and
+    # its census, the research notes this track writes). It is granted to
+    # every session of the charter UI track, exactly as the vault is granted
+    # to the architecture work. Its top-level directories do not exist in
+    # this repo, so the prefixes below cannot claim a OneClick path.
+    "charter": (
+        REPO_ROOT.parent / "apex_wiring_charter_v41" / "charter",
+        ("verify/", "research/", "contract/", "ui/", "design/", "bridge/",
+         "state/", "scripts/sweep.js", "scripts/charter_audit.js",
+         "scripts/check_contract.py", "scripts/gen_design_yaml.js",
+         "scripts/extract_contract.py"),
+    ),
 }
 
 SEARCH_ROOTS = (REPO_ROOTS + [p for p, _ in EXTERNAL_ROOTS.values()]

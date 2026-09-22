@@ -38702,3 +38702,151 @@ the same window, taken later as Hussain said.
 
 FILES. NEW scripts/break_t1_paper.py; artifacts/break_t1_paper.json.
 Nothing in the engine changed.
+
+## Addendum 346 — CHARTER UI TRACK, SEVENTH SESSION: THE WALKER (F40), and the six defects it found in its first hour (2026-09-22)
+
+Follows addendum 345 and the 2026-09-22 rulings. The session's shape was set by
+Hussain's question — *"is there a way we can uplift you so you can do this?"* —
+after the observation that his own walkthroughs found what my reading of the
+code did not.
+
+THE ANSWER, MEASURED: the twelve register entries he diagnosed on 2026-09-18
+fall into five classes. Four are mechanical (a value that never changes; a
+control that ends in a toast; a claim no record carries; a figure with no
+source). The fifth — a section answering a smaller question than its heading
+asks — is only a "feel" while a page's purpose is unwritten, and here it is
+written three times over: the charter's laws, the in-page `apex-spec`, and
+`design/apex_design.yaml`. So all five are mechanisable, and the one that is
+not fully so (does a section that reads the right keys still say less than its
+heading promises) is a JUDGED line I write per section, which Hussain overrules
+— not a feeling I lack. `research/R-UPLIFT-walker.md`.
+
+BUILT (charter): `verify/walk/mc_walk.js` + six library modules (tokens,
+provenance, temporal, controls, claims, contradictions, headings). Six checks
+over every page × lens; it LISTS and never grades. Five plants, each RED. A
+1,553-finding baseline over 20 pages × 5 lenses, reproducible across runs.
+`research/R-F40-walker.md`, build order addenda 30–31.
+
+BREAK-TESTING THE BUILD found EIGHT defects in my own checks, every one by
+running the walker against the live page and judging its output rather than
+reading its code: a token diff anchored on values (52 false statics of 2
+pages); a control classifier reading the onclick attribute instead of the
+handler's body (9 real inspectors reported as dead); resolving a toast's own
+body (every toast then read as an inspector); an array perturbation whose
+clone formed a new category (a legitimate sub-category count read static); a
+suffix-only string marker (a `startsWith` filter never moved); a section parser
+reading only direct children (a planted heading escaped); a presence test that
+any shared date satisfied (the heading plant escaped again); and a subject
+lexicon that did not know `joints` (the section reading it looked empty). Two
+plants were also bad and were re-anchored. Result on two pages: 68 findings →
+14, of which 12 real; on twenty, the last two precision fixes took 1,576 → 1,549
+and BOTH noisy categories to zero without losing a real finding.
+
+A NINTH defect was found by the FIX, and it is the one worth carrying: the MC
+plan proved the finding set stable across perturbation SEEDS but never across
+separate RUNS. The trade and chart pages build a simulated book from
+`Math.random`, so an unchanged page reported 82 new findings. Closed by seeding
+the page's randomness; proven by a baseline and an immediate re-run at zero
+drift. **A baseline that cannot survive a re-run is not a baseline.**
+
+WHAT IT FOUND (its first hour, on the two pages audited most, register B-081 …
+B-086; five real, one struck):
+  1 B-081 the home page COMPUTED "723 hand-offs" by summing four joints whose
+    units differ (120 targeting rows + 17 passes + 13 strategies + 573
+    findings) — charter law 1, and a figure that means nothing. Found at a
+    SECOND site by the re-walk after the first fix: **a defect found at one
+    site is a defect to search for.**
+  2 B-082 the home page's engineer lens still carried the fictional 42-minute
+    incident and the 1.3× cost row that C10 removed from the crew page, under
+    a heading ("LAST INCIDENT — ROOT CAUSE ON RECORD") reading no incident key.
+  3 B-083 "silence for 15 min and this page screams" beside an emitted
+    deadline of 5 min.
+  4 B-084 the crew page's bell badge read 0 until the feed page had been
+    rendered — a count taken from a cache another page fills.
+  5 B-086 the crew page's investor lens was four literal rows under a crew
+    heading (B-080's class, on a lens that fix did not cover).
+  6 B-085 STRUCK the same day: "0 implemented but pinned by no test" is a
+    legitimate zero, not a dead filter. What the walker actually found is a
+    limit of its own diff — **a legitimately-zero count cannot be told from a
+    literal zero by movement** (25 of 966 static findings, 3%). Recorded as a
+    stated limitation; such findings are judged, never assumed.
+
+ALL FIVE FIXED (F41–F46) by reading the key that already carries the fact;
+sweep +7 (402 → 409); the census proves them gone (home+crew 14 → 7) and no new
+finding on any of the twenty pages.
+
+THE CENSUS IS THE POINT: eight of the ten pages deferred by D-1 carry the eight
+largest counts outside `const` (look 580, trade 142, edge 95, chart 80,
+settings 60, analytics 45, sharia 40). That is what the ten-page walk now
+starts from, and the reason F40 was built before F31.
+
+STATUS: F40 DONE; F41–F46 DONE; B-085 closed as not-a-defect.
+
+## Addendum 347 — F23 / X1: THE RELIABILITY GATE PROPAGATES — no digit of an untrustworthy series is published (2026-09-22)
+
+Follows addendum 346. This repo: `adaptive_apex/reporting/metric_gate.py`
+(new; `DERIVED`, `MARK`, `gate`, `gated_count`), `l_emitter.py` (the strategy
+block passes through the gate), `scripts/mc_metric_gate.py` (MC gate),
+`tests/test_metric_gate.py` (+6). Charter: sweep +4 (409 → 413),
+`research/R-F23-metric-gate.md`.
+
+THE GAP (register X1 / B-055, open since 2026-09-18, found by accident then):
+`measure_strategy_metrics.py` already decides whether a series is trustworthy
+(R-A1's MAD guard; `net_reliable` + `net_basis`) and its own comment says *"the
+UI must render the gate, not the digits"* — but only `net` rendered it. Measured
+2026-09-22: three of eight strategies unreliable, each publishing nine clean
+figures beside the warning, including **PF 99.00 and Ret/DD 29,278.87**
+(S-BG-7903) and PF 29.99 (S-BG-7900). Every one of those figures comes out of
+the same replay over the same series — the equity curve, the closed trades, the
+correlation, the weighted fit — so none is independent of it. The gate guarded
+one field of ten and let nine through. The page cannot fix this: B-054 verified
+it renders the ledger faithfully.
+
+RULINGS SELF-RESOLVED (a priori, stated): every field of the block except `net`
+is DERIVED and inherits the gate (the rule is the SERIES, not the figure — a
+threshold on which figures look absurd would let the next bad series through);
+the mark is the estate's own em dash (C3: an unmeasured value is a dash, never
+a tick); the NUMBERS stay in `data/tester/strategy_metrics.json`, which is the
+record — what changes is what may be published as a measurement.
+
+MC: scripts/mc_metric_gate.py — 500 worlds GREEN (I1 a reliable block is
+untouched, I2 every derived field marked and `net` intact, I3 the key set
+preserved, I4 **no digit survives** outside `net`, plus the gate never mutates
+its input); `--plant-leak-pf` (the defect as it stood) RED in 189 of 500.
+
+DEFECTS FOUND IN MY OWN CHECK, kept as dated notes: the first sweep check set
+`L.strategies` and rendered, but the databank reads `STR73`, which the adapter
+fills at FETCH time (the same trap the walker's temporal diff had to solve by
+serving); and calling `adApply()` to restore it WIPED the in-page fixture,
+turning the pre-existing "CSV export" check RED — the check now saves and
+restores the array itself. One assertion also aimed at the profit factor, which
+the default Overview view does not render.
+
+SUITE: **4,811 passed / 7 skipped / 0 failed** (11:54). Sweep 413/0.
+
+STATUS: F23 DONE. X1 / B-055 closed.
+
+*Dated note, 2026-09-22 (addendum 347, the CLAUDE.md pointers and one test
+change):* the two pointers appended to `CLAUDE.md` name charter paths (the
+walker and its census), and `tests/test_claude_md_makes_no_stale_claims.py`
+reported them MISSING — it knew two granted directories, the vault and
+meridian-reference, and no third. That is the failure mode the test's own
+comments describe in its own words: *"a defect in this test's world-model,
+reported as a defect in the document it audits — which is the worst direction
+for an auditing test to be wrong in"*, with its own remedy: *"an absent grant
+makes a path UNVERIFIABLE, not missing."* The charter is now a third external
+root, by the same pattern. **The check is not weakened**: proven by probe —
+`verify/walk/mc_walk.js` resolves and exists, `verify/walk/DOES_NOT_EXIST.js`
+resolves and does NOT, so a wrong charter path still fails. The edit was one
+asserted, unique, module-level constant (not a span replacement); the file
+collects and passes 26, the same count as before.
+
+*Dated note, 2026-09-22 (addenda 346–347, the verdicts):* full suite after F23
+and the test change — **4,811 passed / 7 skipped / 0 failed** on 4,818
+collected (11:50); +6 metric-gate pins; 0 regressions; the metamorphic pair
+passed. Charter gates: sweep **413/0** (402 → 409 for F41–F46, → 413 for F23),
+audit GREEN, mc_adapter GREEN, check_contract GREEN, mc_render **GREEN
+PR1–PR25**. The WALKER: census **1,507** over 20 pages × 5 lenses, reproducible
+across runs and across emits, five plants RED, `--mc` GREEN. The day's baseline
+for comparison was 4,804 / 7 / 1 flake (the metamorphic pair, passed alone —
+row F25's class, still open).

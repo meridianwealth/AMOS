@@ -2332,6 +2332,14 @@ def _strategies(root: str) -> Optional[list]:
                    "stab": f"{m['stab']:.3f}",
                    "cc": f"{m['cc']:.3f} vs underlying",
                    "fit": m["fit"]}
+        # F23 / X1 (2026-09-22; B-055): every figure above comes out of the
+        # same replay over the same series. If the estate declared that
+        # series untrustworthy, none of them may be published as a
+        # measurement - only `net`, which carries the reason. Measured:
+        # S-BG-7903 published PF 99.00 and Ret/DD 29,278.87 beside a net
+        # reading "UNRELIABLE - 866 of 9,561 bars implausible".
+        from adaptive_apex.reporting.metric_gate import gate as _gate
+        metrics = _gate(metrics, m.get("net_reliable") is not False)
         out.append({
             "id": sid,
             "n": f"{sid} · {s.get('family')} on {s.get('instrument')}",
