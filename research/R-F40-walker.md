@@ -102,7 +102,10 @@ Two plants were also bad, and that is a finding about the plants, not the detect
 of a page the walk was not walking, and one on a section that genuinely carries drift values. Both were
 re-anchored onto sites the walk renders.
 
-**Result on two pages (home, crew × 5 lenses): 68 findings → 14, of which 12 are real.** Every one of the
+**Result on two pages (home, crew × 5 lenses): 68 findings → 14, of which 12 are real.** On the full
+twenty, the same two precision fixes (behaviour-based control classification; dropping the bare-100%
+claim) took the census from 1,576 to **1,549** and both noisy categories to **zero**: 25 dead controls
+and 7 claims, every one of them a false positive, gone without losing a single real finding. Every one of the
 five plants goes RED. `--mc 5` is GREEN: the finding set is identical under five different perturbations,
 so nothing in it is an artefact of one seed.
 

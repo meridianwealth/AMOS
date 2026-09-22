@@ -3851,22 +3851,25 @@ investor lens was not covered.
 
 ## THE CENSUS — what the walker says about the twenty pages, 2026-09-22
 
-The first full walk (20 pages × 5 lenses, 1,576 findings recorded as the starting baseline) puts the
+The first full walk (20 pages × 5 lenses, **1,549** findings recorded as the starting baseline - 966
+static numbers, 389 unsourced figures, 176 headings a section cannot answer, 18 toast-only controls, and
+**zero** dead controls or unpopulated claims once the last two precision fixes landed) puts the
 remaining work where the register always suspected it was, and measures it for the first time:
 
 | Page | Findings | Audited before? |
 |---|---|---|
 | look | 580 | **no** (D-1) |
 | const | 255 | yes |
-| trade | 144 | **no** (D-1) |
+| trade | 142 | **no** (D-1) |
 | edge | 95 | **no** (D-1) |
 | chart | 80 | **no** (D-1) |
-| strat | 70 | yes |
+| strat | 75 | yes |
 | settings | 60 | **no** (D-1) |
 | ops | 50 | yes |
 | analytics | 45 | **no** (D-1) |
 | sharia | 40 | **no** (D-1) |
-| work, parts, rules, gaps, feed, data, home, crew, calendar | 35 or fewer each | mixed |
+| parts, work | 30 each | yes |
+| data, gaps, rules, feed, home, crew, calendar | 15 or fewer each | yes |
 
 Eight of the ten pages deferred by D-1 carry the eight largest counts outside `const`. That is the census
 the ten-page walk starts from, and the reason F40 was built before F31.

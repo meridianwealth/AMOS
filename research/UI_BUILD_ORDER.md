@@ -763,14 +763,14 @@ Order is unchanged until Hussain adds the items the previous session highlighted
 
 | Item | Now |
 |---|---|
-| F40 · the walker | **DONE** — `verify/walk/mc_walk.js` + six library modules; six checks (provenance, temporal diff, control census, claims, contradictions, heading-versus-keys); five plants, each RED; `--mc` GREEN (the finding set is identical under every perturbation); a 1,576-finding baseline over 20 pages × 5 lenses; `research/R-F40-walker.md` |
+| F40 · the walker | **DONE** — `verify/walk/mc_walk.js` + six library modules; six checks (provenance, temporal diff, control census, claims, contradictions, heading-versus-keys); five plants, each RED; `--mc` GREEN (the finding set is identical under every perturbation); a 1,549-finding baseline over 20 pages × 5 lenses; `research/R-F40-walker.md` |
 | **F41 NEW** | **B-081** the home page computes "723 hand-offs" by summing four joints whose units differ (charter law 1) | 
 | **F42 NEW** | **B-082** the home page's engineer lens keeps the fictional incident and the 1.3× cost row that C10 removed from the crew page; its heading reads no crew key |
 | **F43 NEW** | **B-083** "silence for 15 min" beside an emitted deadline of 5 min |
 | **F44 NEW** | **B-084** the crew page's bell badge reads 0 until the feed page has been rendered |
 | **F45 NEW** | **B-085** "0 implemented but pinned by no test" is a dead filter — the state it asks for is not in the emitter's vocabulary |
 | **F46 NEW** | **B-086** the crew page's investor lens is four literal rows under a crew heading (B-080's class, on a lens that fix did not cover) |
-| F31 · the ten-page walk | **UNBLOCKED and armed**: eight of the ten deferred pages carry the eight largest finding counts outside `const` (look 580, trade 144, edge 95, chart 80, settings 60, analytics 45, sharia 40). One page per session, starting from its census |
+| F31 · the ten-page walk | **UNBLOCKED and armed**: eight of the ten deferred pages carry the eight largest finding counts outside `const` (look 580, trade 142, edge 95, chart 80, settings 60, analytics 45, sharia 40). One page per session, starting from its census |
 | F24 · a narrow viewport in the gate matrix | **partly served**: the walker takes `--width`, so a 390-px walk needs no new harness; the row is now "add the narrow walk to the standing gate list" |
 
 **Order from here:** F41–F46 are small page fixes found by the walker and fix best as one act (they are all
