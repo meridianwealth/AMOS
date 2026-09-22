@@ -794,3 +794,15 @@ then the ten-page walk one page per session, each starting from its census.
 | **F49 NEW** | **B-087** the golden fixture breaks two identities the live emit satisfies (`I6-drift-refs-resolve`, `P4-strategies-on-book`) — pre-existing, verified not caused by the bump |
 | **F50 NEW** | **CR-046** `metrics.trades` and `metrics.fit` admit the reliability mark — F23's last two fields, blocked by the contract, stated in code and pinned as still leaking. Hussain's signature |
 | Order from here | F9 (with F30) · F6 · F8 · F24 · F25 · F13 · F16 · F21 · F15 · F17 · F26/F27 · then the four learners and the ten-page walk |
+
+# ADDENDUM 34 — 2026-09-22: F9, F29, F30, F6 DONE
+
+| Item | Now |
+|---|---|
+| F9 · evidence points | **DONE** — dropped everywhere; four pins including one that lets the fix NOTE quote the old wording without firing |
+| F29 · SPOF register | **DONE** — the section is gone, heading included; the C10 check superseded by the ruling |
+| F30 · a signature is not a ruling | **DONE** — the decision toast says it records a sighting |
+| F6 · H33 by gap class | **DONE** — and the larger finding: `escalate_multilevel` / `escalation_receipts` were **called from nowhere**, so H41's ladder had never run and the ledger held zero receipts. Now wired into the nightly, with the ruled G8 root and `unmapped` named on every level. `research/R-F6-gap-escalation.md` |
+| **F51 NEW** | **the H41 thresholds no longer fit the estate's volume** — priors of 3/6/12 in 28 days put every gap class at L4 on the first run (G7 at 273), and the s44 load prior of 8 is tripped by 62× (component 50 at 498 open orders). H41 declared them provisional *until the control charts hold history*; they do now. **Hussain's ruling** |
+| **F52 NEW** | five gap classes (G7, G5, G12, G2, G11) have no process root. One ruling each; every nightly receipt now names the gap by class. **Hussain's** |
+| Order from here | F8 · F24 · F25 · F13 · F16 · F21 · F15 · F17 · F26/F27 · F47 · then the four learners and the ten-page walk |
