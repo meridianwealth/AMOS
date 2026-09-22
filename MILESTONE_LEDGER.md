@@ -39472,3 +39472,79 @@ answer.json. CHANGED adaptive_apex/execution/impact_estimate.py
 (delegates to the existing depth adapter; `piecewise_impact_bps`;
 symbols not venue codes), scripts/impact_measure.py, tests/test_impact_
 estimate.py (10 pins, +2: the adapter's refusal, the piecewise rule).
+
+
+## Addendum 352 — F13: the four home-page literals, and the four things underneath them (2026-09-22)
+
+**The row named four literals. Three of the four were not what it said, and the reading found
+five more.** The method that produced the difference is worth more than the fix: read what
+SURROUNDS a named literal, and strengthen the gate FIRST so its holes are proven by a RED
+rather than asserted. Full measurements in charter `research/R-F13-home-literals.md`.
+
+**What the four turned out to be.** One was a **live false claim**: the family lens said
+"Everything is okay." unconditionally while `L.status` read `attention` and the Correct
+checker was failing. One was **already fixed** — the twitchy-quarantine row is gone, and the
+only "twitchy" strings left describe what the Quarantine capability does, with a count of 0;
+closed here with a dated disposition under R2 rather than carried forward. One was in **dead
+code**: four of the ten explainer popups are opened from nowhere, and between them carried
+"10 parts, 10 heartbeats" (`L.parts` has 6, `L.heartbeats.total` is 5), a 15-minute scream
+deadline (`L.alive.deadline` reads 5 min) and a measured median and worst (`L.alive` reads
+5.0 min for both). Dead code stating five wrong figures is a deletion, not a binding. One was
+an **invented weekday** — `PREF.checkins` carries 08:30 and 17:00 and no day at all.
+
+**The two the row never mentioned are worse.** Both LIVE explainers contradicted the very
+rows they open from. "Worst month: −4.2%, designed ceiling −8%" sat behind a row rendering
+`L.perf.worst` ("-0.1% worst paper leg") and `L.perf.ceiling` ("no ruled drawdown ceiling on
+the paper book"). "41 strategies under exam · First verdicts Sep 16" sat behind a row
+rendering `L.verdicts.due` ("none scheduled — no verdict-maturation store exists yet"), with
+`L.strategies` holding 8. Both now read their own rows' keys, as FUNCTIONS, because `PEEK` is
+built while `L` is still the embedded fixture and an object literal would capture the seed.
+
+**Two holes in the render gate, each proven by a RED on the untouched page.** PR1a never
+opened an explainer, so `first verdicts Sep 16` had been on the FORBIDDEN list since B-007
+with the gate GREEN and the literal one tap away; it now opens, reads and closes every one,
+which is B-071's lesson applied to the surface it was never applied to. And both lists were
+exact-substring tests, so an entry could miss its target by one character while a list that
+matches nothing reads exactly like a list that is doing its job. Three distinctive entries
+were listed as removed and were still in the page: a colon, a case-and-dash, and a quote.
+
+**Break-testing my own fix.** Normalising every entry was too blunt: it fired on three that
+name no defect present (`eta:'~` matched the bare word "eta"; `'41 effective'` and
+`'2 matured'` matched teaching prose using those figures as examples). The separating rule is
+the one the near-miss scan already used — the loose test applies only to a DISTINCTIVE phrase,
+three or more alphanumeric words and eight or more characters. A short pattern is a code
+token whose punctuation IS the pattern. Every true positive clears that bar; all three false
+ones fall below it.
+
+**B-089, and it is B-070 at a second site.** `const RATIFIED` held FIVE rulings rendered as
+"Ratified by you — each one a signed diff in its day" (owner lens) and "YOUR RULINGS ON
+RECORD" (scholar lens), two of them stamped `yesterday` and `today` — so the page asserted
+rulings ratified on whatever day it was opened. B-070 removed four fixture RECEIPTS and the
+forbidden literal written to keep them out (`crypto majors treatment`) has never matched
+anything, because the page writes `Crypto` with a capital C. No ledger key carries a rulings
+register; `L.sharia.override` says a ruling changes only via a dated ledger addendum signed
+in session. The rows are gone, both shelves state the absence, and the scholar lens now
+renders `L.sharia.steps` — the screen ladder the ledger does carry. The lens lost a
+fabrication and gained a measurement.
+
+**`hc()` could never return "up", and only a failing pin showed it.** `HC_GOOD` matched
+`on\s+track` with a space; `l_emitter._status` writes `on-track` with a hyphen, and its four
+possible values are `attention`, `watch`, `on-track` and a not-reporting sentence. No status
+could read as good, so the owner lens's "all calm" was unreachable and the new family line
+would have said the estate needed attention even when it did not. The regex now accepts
+either spelling.
+
+**F55 / B-090 — the walker's three blind spots, measured, not supposed.** It walks twenty
+pages under five lenses and reported IDENTICAL findings before and after this build on the
+three pages it changed. It cannot see a relative stamp (`yesterday`), a short date (`12 Jun`),
+or a qualitative claim about the whole estate ("Everything is okay.") — the last because such
+a claim names no key and sits beside no ratio. The third is the register's own most common
+class, so it is worth an eighth check; the other two are recorded as stated limitations.
+
+**Verification.** Charter: sweep **427** (419 + 8 pins, each aimed at behaviour so a fix note
+may quote the old wording), audit GREEN, check_contract GREEN at contract 1.12.0 with 71
+required keys, mc_render **GREEN PR1–PR25**, walk **GREEN at 1600px and at 390px**, walker
+plants RED. OneClick suite unchanged at **4,819 passed / 7 skipped / 0 failed** — this act
+touches no Python.
+
+**Open and not mine, unchanged:** F51, F52, F10, and signatures for CR-046 and CR-047.
