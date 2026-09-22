@@ -562,3 +562,20 @@ regime weights first), then F13–F21 by class. Session close notes and
 hashes: ledger addenda 340–345.
 
 *Session close, 2026-09-20 (sixth session; addenda 340–345):* DONE: C10 (crew activity, CR-043), F2/Q1 (tasks answered and built), F3/Q2 (part coverage, CR-044), F4 first learner (allocator), F7 (CMD-009, CR-045), F5 (lesson resolution) — each researched, break-tested, MC-gated where a distribution existed, live-proven, committed. Baseline for the successor: sweep **402/0**, audit GREEN, mc_adapter GREEN, check_contract GREEN (72 live keys), mc_render **GREEN PR1–PR25** (plants RED: probes, posts, check, inbox, learners, fl, crew, cov, measure); OneClick suite **4,783 / 7 / 0 on 4,790**. Hashes: OneClick 464a59c/b117cd9 (C10), 6b9b352 (F2), 48d3239 (F3), c46174f (F4), 32eec8f (F7), 9331b01 (F5); charter 55190af, 9606c97, 4dbdeb0, b404410, 70031e7. Open: F4's four learners one per session (edge map regime weights next, research first), F6/F8/F9/F10/F11 (Hussain), F12 conditional, F13–F21 (build order addenda 22–27). Two listeners still on 8787 (pids 11260, 13204). Stopped at a commit boundary; nothing half-built.
+
+*Dated update, 2026-09-22 (seventh session; OneClick addenda 346–347):* THE
+WALKER (F40) is built and is now the first gate to run after any page change:
+`node verify/walk/mc_walk.js` (RED on a finding at a NEW SITE), `--baseline` to
+re-record deliberately, `--mc N` for stability, five plants that must go RED.
+Read `research/R-F40-walker.md` §7–§11 before changing a check: eight defects
+in the checks themselves were found by RUNNING it, and three reproducibility
+findings shaped it (serve, do not mutate; seed the page's randomness; key a
+finding on its SITE, never its digits). It found six real defects in its first
+hour (B-081…B-086; five fixed as F41–F46, one struck). Census 1,507 over 20
+pages × 5 lenses — eight of the ten D-1 pages carry the largest counts, and
+that census is what the ten-page walk starts from. F23 / X1 is also done: no
+digit of a series R-A1 distrusts is published. Baseline for the successor:
+sweep **413/0**, audit GREEN, mc_adapter GREEN, check_contract GREEN,
+mc_render **GREEN PR1–PR25**, walk GREEN, OneClick suite **4,811 / 7 / 0 on
+4,818**. Next: F22 the contract bump, then F9, F6, F8, F24, F25, then the
+ten-page walk.

@@ -776,3 +776,11 @@ Order is unchanged until Hussain adds the items the previous session highlighted
 **Order from here:** F41–F46 are small page fixes found by the walker and fix best as one act (they are all
 "a literal where a key exists"); then F23 (the unreliable-series flag), F22 (the contract bump), F9, F6, F8;
 then the ten-page walk one page per session, each starting from its census.
+
+# ADDENDUM 32 — 2026-09-22: F23 / X1 DONE
+
+| Item | Now |
+|---|---|
+| F23 · X1 the reliability gate propagates | **DONE** — `reporting/metric_gate.py`: every metric DERIVED from a series R-A1 declared untrustworthy renders the estate's mark; only `net` carries the reason; the numbers stay in the store. Three of eight strategies were publishing nine clean figures beside their own warning (PF 99.00, Ret/DD 29,278.87). Six pins; MC gate `scripts/mc_metric_gate.py` (500 GREEN, leak plant RED 189); sweep +4 (409 → 413). `research/R-F23-metric-gate.md`. **X1 / B-055 closed** |
+| **F47 NEW** | the three unreliable series are unreliable for a reason (a mis-scaled or glitchy vendor series) — the DATA fix belongs to the backend rows F32/F34; the gate keeps the estate honest until then |
+| Order from here | F22 the contract bump (with F26, F27) · F9 (with F30) · F6 · F8 · F24 · F25 · F13 · F16 · F21 · F15 · F17 · then the four learners and the ten-page walk, each page starting from its census |
