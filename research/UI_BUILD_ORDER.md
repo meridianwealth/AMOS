@@ -719,3 +719,36 @@ rows are Hussain's: implement the stated default, mark provisional, surface.
 | **F22 NEW** | the contract bump 1.11.0 → 1.12.0 | — | **BUILD (design side)** — the fifteen signed keys into `l.schema.json`'s required set and the in-page fixture (`scripts/extract_contract.py`, never mid-task); check_contract must stay GREEN against the live emit | follows F11 |
 
 Order is unchanged until Hussain adds the items the previous session highlighted; nothing here starts on its own.
+
+# ADDENDUM 29 — 2026-09-22: EVERYTHING highlighted on the record and not yet a row, consolidated (Hussain: "everything that has been highlighted")
+
+*Sources swept:* the register's 80 entries against its disposition tables and FIXED headings (every entry not closed there is closed by a build-order row marked DONE, except the three named below); the build order's own X1/X2 and the D-1/D-2 deferral; every research note's "Recorded, not built" list (C1, C2, C3, C5/C6, C9, C10, Q1, Q2, F4, F5, F7, A3b, B-036); the ledger's "DEFECTS FOUND" dated notes (addenda 338–345); and the estate's own newest-day RED/AMBER receipts (2026-09-22: 26 distinct component × checker pairs) — which the register never held because it only ever asked "does the screen match the ledger?". Rows F12–F22 already exist and are not repeated. Each row: class, what exists (measured), where raised, default order. Nothing starts on its own.
+
+**A · Charter track (the page and its gates)**
+
+| # | Item | Class | What exists (measured 2026-09-22) | Where raised | Default order |
+|---|---|---|---|---|---|
+| F23 | **X1 · the A1 reliability gate propagates to every metric derived from a failed series** | BUILD (emitter side, `scripts/measure_strategy_metrics.py`) | S-BG-7903 renders `net: UNRELIABLE — 866 of 9,561 bars implausible` beside PF 99.00 and Ret/DD 29,278.87 unflagged; S-BG-7900 the same with PF 29.99; the page renders the ledger faithfully (B-054), so only the measurer can fix it | build order X1 / B-055 | **1st** — a wrong figure published as clean is load-bearing |
+| F24 | **X2 · a narrow viewport in the gate matrix** | BUILD (harness) | `verify/playwright.config.js` pins one project at 1920×1080; mc_render runs at 1600×1000; the 390-px overflow (B-048) was fixed in CSS and no gate would catch its return | build order X2 / B-048 | after F23 |
+| F25 | **the metamorphic pin reads live, moving stores** | BUILD (OneClick test harness) | `tests/test_l_metamorphic.py` builds twice from the live root while the loops write; it flaked in the F2 run (failureLearning moved) and twice on 2026-09-19 (addendum 312 class); the successor rule is "rerun alone" — a pair built from ONE frozen snapshot cannot flake | ledger addenda 312, 339, 341 | after F24 |
+| F26 | **the dossier's REPORT CARD never opens live** | DECISION (Hussain) | it opens only for a registry row flagged learner; the live census flags none (learners are estate concepts, not modules) — delete the section, or key it to `L.learnerCards` by crew | R-C3 §6 | with F22 |
+| F27 | **the fixture's nine invented learner rows** | CR (folds into F22) | `learners` fixture rows ("Regime reader", "Crowding proxy" …) with invented ticks; a fixture key is a contract key | R-C3 §6; CR-041 | inside F22 |
+| F28 | **HE's probes fold the estate-wide lenses (ARCHITECTURE, DOUBLE_LOOP, HARMONY)** | RULING (Hussain) | built as: every lens with a receipt on a crew's components shows, so the estate-wide ones appear under HE; a different placement is a ruling | R-C5C6 §6 | with the next rulings |
+| F29 | **a single-points-of-failure register** | RULING (Hussain) | no store; the engineer lens now states the absence; whether one belongs (and who writes it) is a ruling | R-C10 §6 | with the next rulings |
+| F30 | **`gDo()` signs a task's sentence as an input** | DIAGNOSIS | for a class-I order the signature records that it was seen, not the ruling itself; a "seen" record is honest but a reader may take it for the ruling — the button's caption should say which | R-Q1 §6 | with F9 (same page) |
+| F31 | **the two deferrals** — D-1 the ten unaudited pages (trade, look, sharia, settings, chart, analytics, calendar, edge, shadow, work; 42 of trade's 102 controls unclicked) and D-2 the backend register | RULING (Hussain) — the deferral of 2026-09-18 said "resume on Hussain's word" | untouched since; the shadow page's page-side exam verdicts and literal `RECS`/`CLOCKS`/`WIG` were seen by C10 and left | build order D-1/D-2 | **if lifted:** one page per session, the same walk as the first ten |
+
+**B · Backend track (the estate's own highlighted findings — the nightly's newest day, 2026-09-22; work orders OPEN 526 against the H28 cap of 8, closed 0)**
+
+| # | Item | Class | What exists (the receipt) | Default order |
+|---|---|---|---|---|
+| F32 | **T0 parity RED** — 8 of 82 parity rows not PARITY_OK (S-BG-7685 flipping since 2026-09-09; 230 lessons filed, none closable until a day reads OK) | BACKEND (tester / data) | component 34 CORRECT RED; the lessons store F5 built shows exactly this backlog | 1st of B |
+| F33 | **review debt** — 358 instruments admitted pending review (function screen or lookthrough owed), AMBER every run since 2026-09-09; the one class-I work order (WO-2026-09-09-0003) F2 surfaced | BACKEND + Hussain's input | component 2 CORRECT AMBER; on the guide card since F2 | 2nd |
+| F34 | **PRODUCTIVE 3-sigma bands stale** — targeting rows 120 vs band [38.95, 75.05] (the table was re-ruled to K=120), fabric looks 10,860 vs [7,223, 10,740], frontier 35 vs [26.5, 34.5], registry rows 13 vs [5.4, 8.8], parity rows 82 vs [17.7, 42.0] — eight components AMBER on bands measured before the estate grew | BACKEND (health calibration) | components 4, 5, 7, 8, 9, 14, 15, 16, 17, 33, 34 PRODUCTIVE AMBER | 3rd — a band that never re-bases turns growth into alarm |
+| F35 | **ALIVE provisional deadlines** — judge gates 24.6 d vs a measured deadline of 19.8 d; edge screen and trial registry at 0.08 d vs 0.08 d | BACKEND (health calibration / the judge's cadence) | components 20, 23, 30 ALIVE AMBER [PROVISIONAL deadline] | 4th |
+| F36 | **work orders 526 OPEN, 0 closed, cap 8** — the closure chain diagnoses 390 and remediates 2; nothing closes | BACKEND (the fault-to-fix loop) | `L.wip`, `L.failureLearning` findings line "recorded only" | 5th |
+| F37 | **the acceptance matrix's timing** — the nightly never runs `--acceptance`; no store says how fast a plant is caught | BACKEND (health) | R-C10 §6 | 6th |
+| F38 | **the decay lesson's route** — "retire; fade rate written back to g5 priors" named on one lesson, no record shows it taken; a resolution rule needs the retirement record | BACKEND (tester) | R-F5 §6 | 7th |
+| F39 | **the thresholds version as a second learned file** for the allocator's learner, once a batch records one | BACKEND (tester) | R-F4 §6 | with F18 |
+
+**Default order for the charter track, all rows (A above plus the open rows of addenda 21–28):** F23 · F22 (with F26, F27) · F9 (with F30) · F6 · F8 · F24 · F25 · F13 · F16 · F21 · F15 · F17 · then the four learners one per session · then F31 if lifted. Rulings for Hussain, together: F28, F29, F31; and the one elevated command F10. The B rows are the backend track's and are listed so the whole highlighted set is in one place.
