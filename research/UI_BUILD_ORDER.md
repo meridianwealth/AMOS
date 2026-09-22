@@ -855,3 +855,15 @@ then the ten-page walk one page per session, each starting from its census.
 | the two-way proof | with the join 1 resolved, without it 0. Five pins in `tests/test_lessons_emit_join.py`, one of which files a ledger row **claiming** `resolved: true` with no row in the store and requires it to read unresolved |
 | Verification | sweep **427/0**, audit GREEN, dead_code GREEN, check_contract GREEN at 1.12.0, mc_render GREEN PR1–PR25, walk GREEN at 1600 and 390 |
 | Order from here | F15 · F17 · F26/F27 · F47 · F48 · F49/B-087 · F50 · F12 · F14 · F18–F20 · F55 · then the four learners and the ten-page walk |
+
+# ADDENDUM 39 — 2026-09-22: F15 PROPOSED as CR-048 (the act a contract row requires)
+
+| Item | Now |
+|---|---|
+| F15 · a richer `tasks` shape | **PROPOSED — CR-048.** `tasks` items are `{do, wy, t}` with `additionalProperties: false`, so this is a contract row and the act is a change request, not an edit |
+| the measured case | `adaptive_apex/reporting/owner_tasks.py` already holds the **work order id, the finding id, the runbook fix class, the closure state and the two store paths** — and flattens every one into two English sentences, because the item admits no field for them |
+| the argument, which is about the signature and not the display | `gDo()` calls `sign(g.do)`, so **the signed record's payload is the prose sentence**. The chain carries `"Sign or amend 12 draft CR(s): CR-031 CR-032 …"` and nothing downstream can join that signature back to the work order or the CR it settles without re-parsing English. A signature that cannot be joined to its subject is a record of an act, not of a decision |
+| what it unlocks | with `class` on the row, the estate's own rule that **only fix class I ever reaches Hussain** becomes checkable — it is asserted in prose today and verified by nobody. Surfaced in the CR as a row of its own, not folded in |
+| shape | `id`, `class`, `src` — all **optional**, because the CR-signature task covers several CRs at once and has no single id |
+| Order from here | F17 (backend) · F26/F27 · F47 · F48 · F49/B-087 · F50 · F12 · F14 · F18–F20 · F55 · then the four learners and the ten-page walk |
+| **Hussain's, now five** | **CR-046**, **CR-047**, **CR-048** signatures · F51 (H41 thresholds) · F52 (five gap classes with no process root) · F10 (the elevated `Stop-Process`) |
