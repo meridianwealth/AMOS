@@ -38906,3 +38906,46 @@ mc_render **GREEN PR1–PR25**; the WALKER **GREEN, zero drift**; suite
 **4,812 passed / 7 skipped / 0 failed** on 4,819 collected (11:48).
 
 STATUS: F22 DONE. CR-046 PROPOSED and indexed.
+
+## Addendum 349 — F9 + F29 + F30: three rulings of 2026-09-22, taken (2026-09-22)
+
+Follows addendum 348. Charter only: `ui/apex_v107.html`, `scripts/sweep.js`
+(+6, 413 → 419), `verify/walk/mc_walk.js` (a control's site key).
+
+**F9 / B-016 — the evidence-points score is DROPPED** (ruled: *"drop it"*).
+Removed: the `EVP` counter, the award on finishing a lesson (+1), the award on
+signing a decision (+2), the "+3 for a clean kill" note, the button that
+offered one, the aisle note and the two Train rows that promised the currency,
+and the inbox lesson that explained it. The score lived in no ledger key and
+nothing read it; it was paid for READING. The lessons themselves stay and sit
+on the records they came from. Pinned four ways: the identifier does not
+exist; no award survives in live code; no rendered page × lens carries the
+phrase; and the fix NOTE may quote the old wording without the check firing —
+because a record of a removed defect must not read as the defect (the ledger's
+own rule about retractions, applied to a sweep check).
+
+**F29 — no single-points-of-failure register** (ruled: *"drop it"*). The
+section is gone, heading included. Removing only its rows left an empty group
+under a heading claiming "the honest register" — furniture with a claim on it.
+The C10 sweep check that asserted the absence LINE is superseded and now
+asserts the ruling: the rows are gone and nothing stands in for them. A check
+changed because a RULING changed the requirement, which is the one lawful
+reason (§46.3's route), and recorded here as such.
+
+**F30 — a signature is not a ruling.** The decision button's toast said
+"+2 evidence points"; it now says the signature records that the task was
+SEEN, and that a ruling is filed where rulings are filed. For a class-I work
+order (F2's route) that distinction is the whole point.
+
+A REFINEMENT TO THE WALKER, forced by this act and worth keeping: re-wording
+one toast changed its site key on five lenses and the gate reported five new
+findings. A control's site is its LABEL, not the words its handler happens to
+say — the control had not moved and its defect had not changed. Re-keyed, then
+re-baselined DELIBERATELY (1,506), re-run **GREEN at zero drift**, and three
+plants re-run **RED**, so detection survived the migration.
+
+GATES: sweep **419/0**, audit GREEN, mc_render **GREEN PR1–PR25**, walk GREEN,
+check_contract GREEN at 1.12.0. No OneClick change in this act, so no suite run
+is owed by it (the last full suite, addendum 348, was 4,812 / 7 / 0).
+
+STATUS: F9, F29, F30 DONE.
