@@ -39141,3 +39141,87 @@ before the first funded order (an operator act).
 FILES. NEW scripts/break_broker_paper_twin.py; artifacts/break_broker_
 paper_twin.json. Nothing in the estate changed: this addendum refutes a
 proposal rather than building one.
+
+
+## Addendum 351 — F8 + F25 + F24 + F53: the proposal, the freeze, the seventh check, and what it found (2026-09-22)
+
+**F8 — `remedy` and `effects` retired, as a PROPOSAL.** Hussain ruled the removal on
+2026-09-22, conditional on CR-042 being signed; it was, in the same batch. The act that
+ruling requires is a change request, because `contract/` is never edited inside an
+implementation task. **CR-047 is PROPOSED, not applied.** The two keys are fixed text
+typed into the emitter on 2026-09-13 — their own docstrings say a remedies store does
+not exist — and `L.failureLearning` (CR-042) now answers the same question from eight
+mechanisms' own records. Two keys answer one question and one of them cannot be wrong
+because it cannot change. Nothing in the emitter, the schema or the page moved.
+
+**F25 — the metamorphic pair now builds both sides from ONE frozen snapshot.**
+`tests/test_l_metamorphic.py` built L twice against the LIVE repo while the three loops
+wrote to it. Measured flakes: 2026-09-19 (twice), 2026-09-21, 2026-09-22 —
+`failureLearning` once, the trial pool's `raw` count once — each passing when re-run
+alone. The successor note's remedy was "re-run it alone before calling it a regression",
+which is a habit, not a fix: a test that needs a habit to be believed is not a pin.
+`tests/frozen_stores.py` is one choke point — `builtins.open`, `os.path.getmtime`,
+`os.path.getsize` — making every read under `data/` return its first-read bytes for the
+duration of the comparison. It does not freeze the clock (the tests thread `now`), does
+not touch writes, and does not apply outside `data/`. Both properties are wrapped. A
+THIRD pin appends a real row to a store between the two builds and asserts the
+comparison still holds; run without the freeze, that same act moves `alive` and the
+comparison fails — the two-way proof.
+
+**F24 — a narrow viewport in the gate matrix, and the check that makes it worth
+running.** The walker already took `--width`, so the row read "partly served". It was
+not: the six existing checks read TEXT, and narrow text is still text. Horizontal
+overflow is a LAYOUT fact and needed its own measurement — the document's scroll width
+against the viewport's, per page and lens, with a 1px tolerance for sub-pixel rounding.
+That is the walker's **seventh check**, with `--plant-overflow` (an element wider than
+any viewport) which goes RED at both widths. The baseline is now kept per width:
+`baseline.json` stays the 1600px record, `baseline-390.json` the narrow one, because a
+390px walk compared against the wide baseline reported 1,500 wide-only findings as "no
+longer present" and said nothing.
+
+**F53 — it found B-048's class returned, and the finding was bigger than the register
+first wrote it.** The narrow walk reported the trade page 112px wider than a 390px
+viewport under the owner and engineer lenses; eighteen other page × lens combinations
+were clean. B-048 fixed a +67px overflow in CSS on 2026-09-18 and measured it once by
+hand; X2 recorded that no gate renders a narrow viewport, so nothing would catch a
+return. **The wide walk then reported the same two sites 46px over at 1600px.** The
+narrow viewport found it first; the page was never clean at any width, and B-088's
+title ("at phone width") was wrong from the moment it was written — it is struck on the
+register entry rather than rewritten.
+
+Three probes named the causes before anything was touched: the document's scroll width,
+then the offending element's own rect, then its ancestor chain with each ancestor's
+computed flex and overflow. Two causes in one class — a `nowrap` tab strip wider than
+its column. At 1600 the ticket's tab row needs 368px in a 300px column, and the
+`reduce-only · always` chip with its gap is 76 of that, in a row that fits its four tabs
+and `Pro` with 8px to spare. At 390 the page's own tab strip needs 500px in 386.
+
+**The three rejected fixes are recorded because they are the traps.** `overflow-x:auto`
+is right for the page's tab strip and WRONG for the ticket's, which contains the Pro
+popup — an absolutely positioned descendant a scroll container would clip.
+`flex-wrap:wrap` would drop the chip to a second line and carry the row's bottom border
+with it, leaving the active tab's ink bar under the wrong line. Widening the grid column
+would move 68px of every desktop layout for one chip. What the row needed was for the
+chip to stop being a tab: it is a constitutional status note and now has its own line.
+
+**A defect found at one site is a defect to search for.** With both strips fixed the
+page still ran 2px past a 390px viewport — above the check's 1px tolerance, and a
+tolerance is part of a check, so it does not move to accommodate a build. `.hlskin`
+carried a 2px bleed each side so its background reaches the page edge; `#main` has no
+side padding at any width, so the bleed painted off-canvas at both edges, showing
+nothing and scrolling the document by 2. Removing it is a no-op for every child. The
+page now measures **0px of overflow at 1600 and at 390, under both lenses**.
+
+The two fixed sites were removed from the 390px baseline **surgically** — only those two
+rows. A wholesale re-baseline would also drop the text findings this emit happens not to
+produce, and a later emit bringing one back would read as NEW and go RED for nothing.
+
+**Verification.** OneClick suite **4,819 passed / 7 skipped / 0 failed** (4,826
+collected; +1 passed and +1 collected against the previous run, which is F25's third pin
+and nothing else). Charter: sweep **419/0**, audit GREEN, check_contract GREEN at
+contract 1.12.0 with 71 required keys, mc_render **GREEN PR1–PR25**, walk **GREEN at
+1600px and at 390px**, `--plant-overflow` RED at both.
+
+**Open and not mine:** F51 (the H41 thresholds no longer fit the estate's volume), F52
+(five gap classes with no process root), F10 (the stale listener on 8787, an elevated
+`Stop-Process`), and signatures for **CR-046** and **CR-047**.
