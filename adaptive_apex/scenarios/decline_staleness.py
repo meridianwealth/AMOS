@@ -636,6 +636,20 @@ def surface() -> tuple:
 # module's own docstring says so); C3's `absent_symbol` remains absent;
 # no decline turns on the existence of an estimator. **Harvest: NIL,
 # stated rather than assumed.**
+# ═══ `execution/venue_fee_measure.py` ARRIVED 2026-09-22 (measured venue
+# costs vs the registry, ledger addendum 327), re-read the same day ═══
+# What it is: read-only venue queries — Kraken `TradeVolume` (the
+# account's fee tier; a query, cannot trade), Kraken public `Ticker`
+# bid/ask samples — a measured-fee ledger, and a drift computation
+# against the registry that names the registry act and applies nothing.
+# It places no order, emits no event, populates no live channel the
+# scenarios read, and changes no schedule.
+# The declines were re-read against it: the E-family spread scenarios
+# turn on `runtime/spread_monitor.py`'s events (untouched); the C3
+# `absent_symbol` remains absent; the order-rejection and H1-4 declines
+# turn on an ORDER PATH, and this module has none. A measurement of what
+# a venue charges is not a capability a scenario declines on.
+# **Harvest: NIL, stated rather than assumed.**
 VERIFIED_ON = "2026-09-22"
 VERIFIED_SURFACE = (
     #: ═══════ `data_vendors/` ENTERS THE SURFACE, 2026-08-21 ═══════
@@ -691,6 +705,7 @@ VERIFIED_SURFACE = (
     "execution/live_kraken_adapter.py",
     "execution/live_order_router.py",
     "execution/spread_estimate.py",
+    "execution/venue_fee_measure.py",
     "runtime/adaptive_proposal.py",
     "runtime/ambiguity.py",
     "runtime/approval_ledger.py",

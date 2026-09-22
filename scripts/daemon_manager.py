@@ -72,6 +72,14 @@ LOOPS = {
                           LAUNCH_DATE, "--continuous", "--interval-seconds",
                           "604800"],
                          "data/health/cost_sensitivity_run.log"),
+    # 2026-09-22 (addendum 327): measured venue costs vs the registry as a
+    # standing DAILY measurement — Kraken public spread samples every
+    # cycle, Kraken TradeVolume when credentials are in the daemon's
+    # environment (a refusal is a log line, the loop goes on), the drift
+    # verdicts printed; the registry changes only by a dated commit.
+    "venue_fees": (["scripts/venue_fee_measure.py", "--run-on", LAUNCH_DATE,
+                    "--continuous", "--interval-seconds", "86400"],
+                   "data/health/venue_fee_run.log"),
     # Charter build order C1 (MX-04, 2026-09-19): the ops executor. Polls
     # the charter's inputs ledger for signed command envelopes and walks
     # each through the design's server-owned lifecycle; the page renders
@@ -282,7 +290,7 @@ def _unmanaged() -> list:
             ["powershell", "-NoProfile", "-Command",
              "Get-CimInstance Win32_Process -Filter \"Name='python.exe'\" "
              "| Where-Object { $_.CommandLine -match "
-             "'loop_tester\\.py|loop_background\\.py|loop_fabric\\.py|loop_executor\\.py|cost_sensitivity_weekly\\.py' } "
+             "'loop_tester\\.py|loop_background\\.py|loop_fabric\\.py|loop_executor\\.py|cost_sensitivity_weekly\\.py|venue_fee_measure\\.py' } "
              "| ForEach-Object { $_.ProcessId }"],
             capture_output=True, text=True, timeout=15)
         live = {int(x) for x in out.stdout.split() if x.strip().isdigit()}

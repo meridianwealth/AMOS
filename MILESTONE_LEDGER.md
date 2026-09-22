@@ -38331,3 +38331,107 @@ re-derived with EDGE or, better, quote-sampled — a registry act.
 FILES. NEW scripts/ibkr_cost_preview.py, scripts/ibkr_quote_spread.py,
 tests/test_ibkr_cost_measurement.py; CHANGED adaptive_apex/execution/
 spread_estimate.py (EDGE), CLAUDE.md (one pointer row).
+
+
+## Addendum 327 — MEASURED VENUE COSTS FOR EVERY BROKER, STANDING: Kraken's own fee tier and spread read from the venue without trading, the IBKR previews and quote samples folded in, every measurement resolved against the registry as of its day with the registry act named on drift, a daily loop and a nightly line; the registry still changes only by a dated commit (2026-09-22)
+
+Hussain, 2026-09-22: "because kraken has tiered costs as well. can we
+measure costs for each broker like this and add it to the registry?"
+Yes to measuring, with one deliberate refusal on "add it": a measured
+figure enters the registry by a dated commit with provenance (the
+addendum 266/267 route), never by a script — auto-registration is the
+R-002 shape, a second source of truth that drifts. What the machinery
+does instead is make the gap between measured and registered VISIBLE
+every day and name the act that closes it.
+
+THE GAP, NAMED (R3). Every registry figure is a dated act: Kraken's 80
+bps was read from the account's own `TradeVolume` by hand on
+2026-07-31; ISUS, the fx crosses and the US equities are published-as-
+read. Nothing re-asked the venue what THIS account is charged today, so
+a Kraken tier change (fees fall with 30-day volume), an IBKR tier change
+(per-share rate falls with monthly shares) or a plan change (addendum
+324) was invisible until a statement was read.
+
+WHAT WAS BUILT (execution/venue_fee_measure.py, scripts/venue_fee_
+measure.py):
+  * KRAKEN `TradeVolume` (private, signed, a QUERY — cannot trade): the
+    account's current taker and maker fee per pair in bps, its 30-day
+    volume, the next tier's fee and the volume that reaches it —
+    recorded raw beside the parsed figure; credentials are read from
+    the environment and never written anywhere (pinned: neither the key
+    nor the secret appears in the row).
+  * KRAKEN public `Ticker` bid/ask samples (no credentials): the
+    quote-sampled spread with every sample, the median / p90 / min, a
+    one-sided quote never counted as zero.
+  * ONE MEASURED-FEE LEDGER (data/health/venue_fee_measurements.jsonl,
+    append-only) plus the IBKR preview and quote ledgers of addendum 326
+    read in place; `latest_measurements` keeps the newest row per
+    (venue, instrument, kind).
+  * DRIFT, COMPUTED NEVER APPLIED: each measured row is resolved against
+    the registry AS OF its day at its size and side (spreads read the
+    covering schedule directly — a spread needs no size or price):
+    EQUAL within a stated tolerance (fee 0.5 bps; spread 25% relative,
+    or <= 1 bps where 0 is registered — both a priori, UNRULED), DRIFT
+    with the act named (a new dated version, the old closed on the
+    measurement day: the Kraken v1 -> v2 pattern), ABSENT with the
+    registration act named, UNRESOLVED where the registry cannot price
+    the row (a per-share schedule without a price). Tier headroom rides
+    on Kraken fee rows.
+  * THE NIGHTLY LINE "COST DRIFT (measured vs registry):" — SKIPPED with
+    nothing measured (a condition, never a silence), AMBER on any DRIFT
+    or ABSENT, GREEN when every measured figure matches; receipt
+    `cost.drift`.
+  * A DAILY LOOP under daemon_manager (`venue_fees`, 86,400 s): every
+    cycle samples the Kraken spread, reads TradeVolume when the daemon's
+    environment carries credentials (a refusal is a log line and the
+    loop goes on), and prints the drift. Starts on the manager's next
+    launch, as the weekly cost loop did.
+
+THE PLANTED SAMPLE PASSES (tests/test_venue_fee_measure.py, 5): the
+signed TradeVolume call and its parse, the refusal without credentials
+and on a venue error, no credential in any row; the public ticker's
+median with a one-sided sample excluded; EQUAL / DRIFT / ABSENT against
+the REAL default registry (80 bps EQUAL; a planted 26 bps DRIFT naming
+the act, with tier headroom; ETH ABSENT naming the registration); the
+IBKR preview (100 bps at USD 33, the 1%-capped minimum the schedule
+prices too) and quote (0.18 bps vs the one-tick 0.16) ledgers read as
+EQUAL; the nightly and the loop wired.
+
+THE LIVE RUN (no credentials in this shell): Kraken public Ticker,
+BTC-USD, five then three samples — median spread 0.012 bps, two-sided
+on every sample; the first rows in the measured-fee ledger; drift EQUAL
+against KRAKEN_BTC_USD_SPOT_TAKER@2 (registered spread 0.0, the <= 1
+bps rule). TradeVolume REFUSED as designed: KRAKEN_API_KEY /
+KRAKEN_API_SECRET are not in this environment — Hussain's act is to
+give the daemon's environment the read-only key, after which the
+account's own taker fee lands daily and the 80 bps of 2026-07-31 is
+either confirmed or shown to have moved.
+
+RULINGS SELF-RESOLVED: the two tolerances (a priori, UNRULED); the
+refusal to auto-register (the registry's own rule). NOT resolved: the
+budget-floor rule (addendum 325 finding 5); whether the fx crosses'
+Corwin-Schultz spreads are replaced by quote samples (IBKR forex
+snapshots would do it with the same sampler once conids are configured
+— a registry act).
+
+FILES. NEW adaptive_apex/execution/venue_fee_measure.py, scripts/venue_
+fee_measure.py, tests/test_venue_fee_measure.py (5). CHANGED
+adaptive_apex/health/full_assurance.py (question cost.drift; the report
+line), scripts/daemon_manager.py (the `venue_fees` loop), CLAUDE.md
+(one pointer row). Live store: data/health/venue_fee_measurements.jsonl
+(first rows, the public spread).
+
+SUITE: 4,803 passed, 7 skipped, 2 failed, collected 4,812 — both failures
+guards reacting to the new module, both answered without touching a
+check: T1b (no cost figure outside the registry) caught the two drift
+tolerances in venue_fee_measure.py, which are cost figures and now live
+in cost_registry.py as MEASUREMENT_FEE_TOLERANCE_BPS /
+MEASUREMENT_SPREAD_TOLERANCE_REL; the decline guard fired on the
+module arriving on the execution surface, re-read (read-only venue
+queries, no order path, no event), harvest NIL, re-pinned. 54 green on
+the re-run of both guards and the cost tests. This act's delta: +5
+collected, +5 passed, 0 regressed. Also this session's earlier lesson,
+pinned in the interpreter memory and hit twice today: a Bash heredoc
+mangles backslashes in Python strings, and a piped pytest returns the
+pipe's exit code — patches go through files, commits gate on the real
+return code.

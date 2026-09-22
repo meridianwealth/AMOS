@@ -920,6 +920,17 @@ def us_equity_ibkr_tiered(instrument_id: str, spread_bps: float,
     )
 
 
+#: MEASUREMENT TOLERANCES (2026-09-22, addendum 327) — how close a
+#: venue's measured figure must be to a registered one to read EQUAL in
+#: the daily drift check (execution/venue_fee_measure.py). They live HERE
+#: because the T1b conformance guard permits no cost figure outside this
+#: module, and a tolerance on a cost is a cost figure. A priori, UNRULED:
+#: half a basis point covers rounding a percent string to bps; a quarter
+#: of the registered spread is the same spread.
+MEASUREMENT_FEE_TOLERANCE_BPS = 0.5
+MEASUREMENT_SPREAD_TOLERANCE_REL = 0.25
+
+
 def build_default_registry() -> CostRegistry:
     """The production registry.
 

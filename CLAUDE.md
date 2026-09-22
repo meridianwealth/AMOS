@@ -581,3 +581,10 @@ two measurement ledgers as backticked paths before either had been
 written (they land on the first authenticated run); the checker refused
 them and the commit went in regardless because a piped test run returned
 the pipe's exit code — re-spelled in place as prose, the claim unchanged.
+
+*Dated addition, 2026-09-22 (append, not a table edit; ledger addendum
+327):* one pointer, per this file's rules.
+
+| Question | Where the answer lives |
+|---|---|
+| **Does the registry still say what each venue actually charges THIS account?** | the daily `venue_fees` loop (`scripts/venue_fee_measure.py`: Kraken's own fee tier via TradeVolume when the daemon's environment carries the read-only key, the public-quote spread always, and every IBKR preview and quote sample folded in) resolved against the registry as of the measurement day by `adaptive_apex/execution/venue_fee_measure.py`; the nightly line `COST DRIFT (measured vs registry):` — EQUAL, DRIFT (the registry act named), ABSENT (the registration named), SKIPPED when nothing is measured. The registry changes only by a dated commit, never by the loop |

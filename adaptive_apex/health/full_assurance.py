@@ -672,6 +672,33 @@ def run_full_assurance(run_on: str, root: str = ".",
     guarded("size by evidence, the T2 budget evidence (item 11)",
             _size_by_evidence)
 
+    def _cost_drift():
+        # 2026-09-22 (addendum 327): every measured venue cost (Kraken
+        # TradeVolume and Ticker samples, IBKR what-if previews and quote
+        # samples) resolved against the registry AS OF its day. SKIPPED
+        # with nothing measured; AMBER on any DRIFT or ABSENT (the row
+        # names the registry act); GREEN when every measured figure
+        # matches. Nothing here changes the registry.
+        from adaptive_apex.execution.venue_fee_measure import (
+            drift_vs_registry, latest_measurements, one_line as _drift_line)
+        from .capability import capability_receipt
+        rows = latest_measurements(health_root)
+        if not rows:
+            v9_lines["cost_drift"] = _drift_line([])
+            return [capability_receipt(
+                run_on=run_on, question_id="cost.drift", outcome="SKIPPED",
+                detail=v9_lines["cost_drift"], inputs_note=health_root)]
+        verdicts = drift_vs_registry(rows, on=run_on)
+        line = _drift_line(verdicts)
+        v9_lines["cost_drift"] = line
+        bad = [v for v in verdicts if v["status"] in ("DRIFT", "ABSENT")]
+        return [capability_receipt(
+            run_on=run_on, question_id="cost.drift",
+            outcome="AMBER" if bad else "GREEN", detail=line,
+            inputs_note=f"{len(rows)} measured row(s); {len(bad)} needing a registry act")]
+    guarded("cost drift, measured venue fees vs the registry (addendum 327)",
+            _cost_drift)
+
     def _loop_stages():
         # Build order line 10 (item 14 S3-S5, 2026-09-18): each standing
         # loop graded on FILLING its ledgers, SELF-learning and CROSS-
@@ -813,6 +840,8 @@ def run_full_assurance(run_on: str, root: str = ".",
         lines.append(f"SIZE BY EVIDENCE (item 11): {v9_lines['size_by_evidence']}")
     if "closure_chain" in v9_lines:
         lines.append(f"CLOSURE CHAIN (item 4): {v9_lines['closure_chain']}")
+    if "cost_drift" in v9_lines:
+        lines.append(f"COST DRIFT (measured vs registry): {v9_lines['cost_drift']}")
     if "loop_stages" in v9_lines:
         lines.append(f"LOOP LEARNING STAGES (item 14 S3-S5): {v9_lines['loop_stages']}")
     if "layer_map_status" in v9_lines:
