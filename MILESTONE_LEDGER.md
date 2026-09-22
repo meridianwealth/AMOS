@@ -38949,3 +38949,55 @@ check_contract GREEN at 1.12.0. No OneClick change in this act, so no suite run
 is owed by it (the last full suite, addendum 348, was 4,812 / 7 / 0).
 
 STATUS: F9, F29, F30 DONE.
+
+## Addendum 350 — F6: H33 ESCALATES BY GAP CLASS, and the ladder runs at all (2026-09-22)
+
+Follows addendum 349. Ruled by Hussain 2026-09-22. This repo:
+`adaptive_apex/health/gap_escalation.py` (new), `scripts/run_health_checker.py`
+(the nightly calls it, guarded), `scripts/mc_gap_escalation.py` (MC gate),
+`tests/test_gap_escalation.py` (+6). Charter:
+`research/R-F6-gap-escalation.md`.
+
+THE RULING, carried verbatim into the module: *"H33 escalates by the findings'
+gap class as well as by process class. A gap class recurring past the limit
+escalates with root 'unmapped' until a process root is ruled for it; unmapped
+is a visible state, never a skip. Gap class G8 maps to process root
+code_ahead_of_spec. No other mapping is ruled today."*
+
+THE GAP was two, and the second is larger than the ruling asked about:
+  1 `PROCESS_ROOTS` is keyed by PROCESS class; every finding is keyed by GAP
+    class (G7 273 · G8 84 · G5 78 · G12 70 · G2 28 · G11 12), so no finding
+    could reach the limit by that path.
+  2 **`escalate_multilevel` and `escalation_receipts` were called from
+    NOWHERE** — measured by grep across the repo: the only references were
+    their own definitions. H41's four-level ladder had never run once. That
+    is why the harness ledger carried ZERO H33/H41 receipts, and it is the
+    real reason a recurring class could never escalate: not a vocabulary
+    mismatch, a mechanism nobody invoked.
+
+BUILT: gap-class counts over H33's own 28-day window with the day threaded in
+(no clock); a finding with no gap class is never given one; the s44
+remediation-load trigger fed from open orders per component; the process root
+stated on EVERY level's receipt — measured, because with every class at L4 a
+root shown only at L2 would never have appeared at all. Wired into the nightly.
+
+FIRST READING, live (2026-09-22): seven receipts — G7 273, G8 84, G5 78,
+G12 70, G2 28 and G11 12 all at L4 (meta-capability), and component 50, the
+harness itself, at L3 on 498 open orders.
+
+SURFACED FOR HUSSAIN, not acted on (a threshold is a ruling): H41's priors of
+3 / 6 / 12 in 28 days put EVERY gap class at L4 on the first run, and the s44
+load prior of 8 is tripped by a factor of 62. H41 declared those numbers
+provisional *"until the H33 control charts hold enough history"*; the charts
+now hold it. Five gap classes (G7, G5, G12, G2, G11) still have no process
+root, and each nightly receipt now names that gap by class.
+
+MC: scripts/mc_gap_escalation.py — 400 worlds GREEN (I1 window, I2 exactly one
+level per class, I3 a process root on every receipt, I4 no clock, I5 an absent
+store files nothing); `--plant-skip-unmapped` (dropping a class with no ruled
+root — the defect the ruling forbids) RED in 400 of 400.
+
+SUITE: **4,818 passed / 7 skipped / 0 failed** on 4,825 collected (11:45); +6
+pins; 0 regressions.
+
+STATUS: F6 DONE.

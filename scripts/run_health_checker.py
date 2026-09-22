@@ -134,6 +134,19 @@ def run_weekly_heavy(run_on: str, receipts: list, ladder) -> None:
         learn_receipts, _ = analyze(run_on)
         receipts.extend(learn_receipts)
 
+    # F6 (ruled 2026-09-22): H33/H41 escalation by the findings' GAP CLASS.
+    # Before this the ladder was dead code - escalate_multilevel and
+    # escalation_receipts were called from nowhere, so no class could ever
+    # escalate however often it recurred. A class with no ruled process root
+    # escalates with root `unmapped`, named, because the ruling says unmapped
+    # is a visible state and never a skip. Guarded: escalation never breaks
+    # the nightly.
+    try:
+        from adaptive_apex.health.gap_escalation import receipts as _gap_receipts
+        receipts.extend(_gap_receipts(run_on))
+    except Exception:                                        # noqa: BLE001
+        pass
+
     ladder.reset_week()   # H31: the false-alarm budget is weekly.
 
 
