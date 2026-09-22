@@ -246,6 +246,18 @@ function flatten(census) {
   if (!(await waitUp())) { console.error("FAIL: bridge did not come up on port " + PORT); bye(1); }
   const browser = await chromium.launch();
   const page = await browser.newPage({ viewport: { width: WIDTH, height: 1000 } });
+  // Seed the page's own randomness before every navigation: the trade and chart pages build a simulated
+  // book and tape from Math.random, so without this a re-run of an unchanged page reports every one of
+  // their figures as new (measured 2026-09-22: 82 of them). The walk measures structure, not draws.
+  await page.addInitScript(() => {
+    let t = 20260922 >>> 0;
+    Math.random = function () {
+      t = (t + 0x6D2B79F5) >>> 0;
+      let x = Math.imul(t ^ (t >>> 15), t | 1);
+      x ^= x + Math.imul(x ^ (x >>> 7), x | 61);
+      return ((x ^ (x >>> 14)) >>> 0) / 4294967296;
+    };
+  });
   await page.goto("http://127.0.0.1:" + PORT + "/", { waitUntil: "load" });
   await sleep(900);
 

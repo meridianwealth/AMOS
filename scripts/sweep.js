@@ -251,6 +251,28 @@ const T=`;var FP="__FILE__";(function(){
   delete L.runs.map['CMD-009'];render();h=document.getElementById('main').innerHTML;
   ok(h.includes('Measure the learners now')&&h.includes('runner map not emitted this tick')||h.includes('REFUSED by the executor'),'with the runner absent from the map the row says so (F7)');
   L.runs=wasRuns;PG=wasPG;LENS=wasL;render();})();
+ // F41-F46 (2026-09-22): the six defects THE WALKER found on its first run. Each site now reads the key that
+ // carries the fact - the page computes no total, states no deadline of its own, and caches no count.
+ (function(){var wasJ=L.joints,wasA=L.alive,wasP=L.posts,wasPr=L.probes,wasCA=L.crewActivity,wasPG=PG,wasL=LENS;
+  L.joints=[['Look \u2192 Make','F41 planted: 120 targeting rows'],['Make \u2192 Prove','F41 planted: 17 passes'],['Prove \u2192 gate','F41 planted: 13 at the gate'],['Health \u2192 work','F41 planted: 573 findings']];
+  L.alive={deadline:'F43 planted deadline 5 min',median:'m',worst:'w'};
+  L.posts={posts:[{w:'LO',t:'2026-09-22',tx:'a',why:'w',src:'s'},{w:'MA',t:'2026-09-22',tx:'b',why:'w',src:'s'},{w:'PR',t:'2026-09-22',tx:'c',why:'w',src:'s'}],absent:[],note:'n'};
+  L.probes={day:'2026-09-22',crews:{PR:[['correct','dn','F42 planted failing lens']]},components:{}};
+  L.crewActivity={on:'2026-09-22',absent:[],note:'n',crews:{},boundaries:[],drill:null,quarantine:null,
+   incident:{last:'2026-09-22 \u00b7 AMBER WATCH.x \u00b7 F42 planted alarm',alarms:3,src:'data/health/harness_ledger.jsonl',last_start:'s',start_src:'d'}};
+  LENS='owner';PG='home';render();var h=document.getElementById('main').innerHTML;
+  ok(h.indexOf('hand-offs on the record')<0&&h.includes('they measure different things and do not add'),'the home page no longer sums four joints of different units into one total (F41 / B-081)');
+  LENS='engineer';PG='home';render();h=document.getElementById('main').innerHTML;
+  ok(h.includes('F42 planted failing lens')&&h.includes('F42 planted alarm')&&h.includes('3 alarm(s) on the ledger'),'the home engineer lens reads L.probes and the ledger\u2019s own alarms (F42 / B-082)');
+  ok(h.indexOf('stopped silently, 42 min')<0&&h.indexOf('one family at 1.3')<0,'the fictional incident and the 1.3x cost row are gone from the home page (F42 / B-082)');
+  LENS='owner';PG='crew';render();h=document.getElementById('main').innerHTML;
+  ok(h.includes('F43 planted deadline 5 min')&&h.indexOf('silence for 15 min')<0,'the ALIVE line states the emitted deadline, not a literal (F43 / B-083)');
+  ok(h.includes('class="ct">3<'),'the bell badge counts the served crew posts on a fresh render (F44 / B-084)');
+  LENS='investor';PG='crew';render();h=document.getElementById('main').innerHTML;
+  ok(h.includes('F41 planted: 120 targeting rows')&&h.includes('F41 planted: 573 findings'),'the crew investor lens reads L.joints (F46 / B-086)');
+  delete L.joints;render();h=document.getElementById('main').innerHTML;
+  ok(h.includes('L.joints not emitted this tick'),'with L.joints absent the investor lens states it (F46 / B-086)');
+  L.joints=wasJ;L.alive=wasA;L.posts=wasP;L.probes=wasPr;L.crewActivity=wasCA;PG=wasPG;LENS=wasL;render();})();
  // B-080 (2026-09-19): the four non-owner feed lenses read emitted keys; an absent key is stated; no literal narrative.
  (function(){var wasR=L.runs,wasW=L.workorders,wasT=L.tasks;
   L.runs=Object.assign({},L.runs||{},{recent:[{id:'run-b080',cmd:'CMD-007',title:'Check a component',state:'verified',t:'2026-09-19T13:13:48',detail:'artefact witnessed'}]});

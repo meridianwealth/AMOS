@@ -131,3 +131,49 @@ so nothing in it is an artefact of one seed.
 7. **"Your 2 inputs finish his pack"** — a literal count of the scholar's outstanding inputs. → F13.
 
 None of these was found by reading the code, this session or in the five before it.
+
+## 9. Stated limitations, measured
+
+The walker lists; each limitation below is a place where its list is weaker than it looks, and every one is
+measured rather than supposed.
+
+1. **A legitimately-zero count cannot be told from a literal zero.** Neither moves when the ledger changes,
+   so the temporal diff flags both. Measured on the first full census: **25 of 966** static findings (3%)
+   are zero-valued. B-085 was written as a defect on exactly this mistake and struck the same day. Such
+   findings are judged, never assumed.
+2. **A count over a sub-category needs the perturbation to reach that category.** `copy` mode appends
+   unperturbed copies of six spread members; a category whose members all sit between those six still will
+   not move. The both-ends marker makes this rare (every equality and prefix filter breaks anyway), but it
+   is not impossible.
+3. **A figure the page derives from two keys is sourced by neither.** Provenance matches leaf values,
+   formatted forms and array lengths; an honest derived figure (a difference, a percentage of a total) is
+   listed as unsourced. That is the B-081 class and finding it was the point — but a legitimate derivation
+   lands in the same list, and only the judged walk can tell them apart.
+4. **The subject lexicon is a list, and a list can be short.** A heading whose domain is not in it is never
+   checked; a key not in a domain makes the section that reads it look empty (measured: `joints`, `loops`,
+   `harmony` were missing, and the home page's crew section was flagged until they were added).
+5. **It reads one viewport at a time.** `--width` is supported; the standing gate runs 1600. A narrow walk
+   is F24's row, not this one's.
+6. **It cannot see a page that does not render.** A render error is recorded per page × lens (`errors`),
+   and there are none today — but a page that throws lists nothing else, so an empty finding list for a
+   page is not evidence of health until `errors` is empty too.
+
+## 10. Two findings the FIX produced, both about method
+
+**a. The MC plan had a gap, and the walker found it.** `--mc` proved the finding set stable across
+perturbation SEEDS inside one process. It never proved it stable across separate RUNS. The trade and chart
+pages build a simulated book and tape from `Math.random`, so a walk of an unchanged page reported **82 new
+findings** whose only cause was fresh random draws. A baseline that cannot survive a re-run is not a
+baseline. Closed by seeding the page's own randomness before every navigation: the walker measures
+structure, not draws, and the simulated values stay listed as unsourced because that is what they are.
+Proven: baseline written, immediate re-run **GREEN, zero drift**.
+
+**b. A defect found at one site is a defect to search for.** B-081's fix landed on `cwFindings()` and the
+census still carried "723 hand-offs" — the crew panel's own header computes the identical sum at a second
+site. Only the re-walk showed it. The rule this session adds to the per-build routine: after fixing a site
+the walker named, RE-WALK and confirm the finding is gone, rather than assuming the site was the defect.
+
+**Final state of F40.** Six checks, six library modules, one runner. Census: **1,553 findings** over 20
+pages × 5 lenses, with `nothing` and `claims` at zero and no render error. Baseline reproducible across
+runs. Five plants, each RED. `--mc` GREEN across seeds. Home and crew, the two most-audited pages, carry
+**7** findings between them, down from 14 before the fixes.

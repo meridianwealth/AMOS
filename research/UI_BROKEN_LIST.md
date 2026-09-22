@@ -3873,3 +3873,45 @@ remaining work where the register always suspected it was, and measures it for t
 
 Eight of the ten pages deferred by D-1 carry the eight largest counts outside `const`. That is the census
 the ten-page walk starts from, and the reason F40 was built before F31.
+
+## B-085 — STRUCK, 2026-09-22, the same day it was written
+
+~~"0 implemented but pinned by no test" is a dead filter: the state it looks for does not exist.~~
+
+**Wrong, and corrected before anything was built on it.** The emitter's vocabulary DOES carry
+`implemented, pinned by no test` (`l_emitter.py`, the vault walk's state ladder); no section holds it
+*today* because B-077 fixed the walk's over-counting and every implemented section is now pinned. The page
+asks a legitimate question and gets a legitimate zero.
+
+**What the walker actually found is a limit of its own temporal diff**, and that is the finding worth
+keeping: **a count that is legitimately zero cannot be distinguished from a literal zero by movement** —
+neither moves when the ledger changes. Measured on the first full census: 25 of 966 static findings (3%)
+are zero-valued, so the ambiguity is small and bounded, but it is real. Recorded in
+`research/R-F40-walker.md` §9 as a stated limitation; such findings are judged, never assumed.
+
+**Status: CLOSED as not-a-defect.** The register keeps the struck text: the diagnosis was only possible
+because the wrong claim was still here to compare against.
+
+# DISPOSITIONS — 2026-09-22, seventh session: the five real defects the walker found
+
+## B-081, B-082, B-083, B-084, B-086 — FIXED in one act (F41–F46)
+
+Each was the same class — a literal, or a page-side computation, standing where a key already carries the
+fact — so each fix is the same shape: read the key.
+
+| Entry | Was | Now |
+|---|---|---|
+| B-081 | `J.reduce((a,b)=>a+b.n,0)` printed "723 hand-offs" by adding targeting rows to findings | the sentence states the joint count and says the four counts *"measure different things and do not add"*; no total is computed |
+| B-082 | the home engineer lens carried the 1.3× cost row, the "quarantined test" row and the 42-minute incident C10 had already removed from the crew page | `caDegraded()` (reads `L.probes`) and `caIncident()` (reads the harness ledger's own newest alarm) — the same readers the crew page uses |
+| B-083 | *"silence for 15 min and this page screams"* beside an emitted deadline of 5 min | the sentence prints `L.alive.deadline`, or states it is not emitted |
+| B-084 | the bell badge read `POSTS`, a cache only the feed page fills, so a fresh crew page showed 0 of 4 | it calls `feedPosts()` — the same projection the feed uses |
+| B-086 | the crew page's investor lens was four literal rows under a crew heading | the rows are `L.joints`, each hand-off with its own sentence; absent, it says so |
+
+**Pinned:** sweep +7 (402 → 409), each check planting a value and reading it back at the site, plus two
+negative checks that the removed literals cannot return. **Verified:** the walker's own census — the six
+findings are gone and no new finding appeared on any of the twenty pages.
+
+*Dated note, 2026-09-22 (B-081, the second site):* the first fix landed on `cwFindings()` and the walker's
+re-run still carried "723 hand-offs" — the crew panel's own header computes the identical sum. Both sites
+now state the joint count and that the four counts do not add. The finding is a method note as much as a
+fix: **a defect found at one site is a defect to search for**, and the census is what proves it gone.

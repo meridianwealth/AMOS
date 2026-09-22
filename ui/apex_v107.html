@@ -1346,11 +1346,10 @@ function vEngineer(){const hb=L.heartbeats;
  <div class="grp mono">${L.parts.map(p=>row(p[0],'expect '+p[1],p[3]+' · '+p[2],p[3]==='live'?'up':'dn')).join('')}</div>
  <div class="gh">Degraded (2) — each with a fix and a date</div>
  <div class="grp">
-  ${row('Cost model','one family at 1.3× — re-price lands','Fri','wa')}
-  ${row('Health tester','one twitchy test quarantined — replacement','this week','wa')}
+  ${caDegraded()}
  </div>
- <div class="gh">Last incident — root cause on record</div>
- <div class="grp">${row('Paper trader stopped silently, 42 min','cause: enable flag outside rulings · fixed twice: flag now ruled + watchdog drilled nightly','resolved','up')}</div>
+ <div class="gh">Last incident — the harness ledger's own alarms</div>
+ <div class="grp"><div style="padding:12px 16px">${caIncident()}</div></div>
  <div class="gh">Changes — engineering first</div>
  <div class="grp">${rankedChanges('engineer').filter(c=>c.s>0).map(c=>row(c.t,c.when)).join('')}</div>`;}
 function vScholar(){const c=L.compliance;
@@ -2196,7 +2195,7 @@ function supBand(){const c=CREW.HE,d=CREWD.HE;
  <div style="padding:0 16px 10px 68px;margin-top:-6px">${probeDots('HE')}</div></summary>
  <div class="acc">
  <div class="problg">
-  <b>ALIVE</b><span>a heartbeat on its deadline — silence for 15 min and this page screams. Failing → restart, on receipt.</span>
+  <b>ALIVE</b><span>a heartbeat on its deadline — ${(typeof L!=='undefined'&&L.alive&&L.alive.deadline)?prbEsc(L.alive.deadline):'deadline not emitted this tick'} and this page screams past it. Failing → restart, on receipt.</span>
   <b>READY</b><span>able to do its job right now — fresh inputs, budget, connections. Failing → work is withheld, not killed.</span>
   <b>CORRECT</b><span>output verified true — exams on unseen data, planted failures, cost reconciliation. Failing → quarantine.</span></div>
  ${caStats('HE')}
@@ -2259,7 +2258,7 @@ function incidCard(){return caIncident();}
 function cOwner(){const stale=L.heartbeats.missed;
  return `${habitChip('crew')}
  <div class="brief" style="display:flex;align-items:center;gap:10px"><span><b>Four crew, one guard</b> · ${stale?stale+' heartbeat(s) MISSED':'all heartbeats live'} · ${(L.crewActivity&&L.crewActivity.incident&&L.crewActivity.incident.alarms!=null)?L.crewActivity.incident.alarms+' alarm(s) on the ledger':'alarm count not reporting'}</span>
- <span class="bellw" onclick="bellTog()" role="button" aria-label="Crew updates" tabindex="0">🔔<span class="ct">${POSTS.filter(p=>p.w!=='YOU').length}</span></span></div>
+ <span class="bellw" onclick="bellTog()" role="button" aria-label="Crew updates" tabindex="0">🔔<span class="ct">${feedPosts().filter(p=>p.w!=='YOU').length}</span></span></div>
  ${bellPanel()}
  ${supBand()}
  <div class="gh">The crew — placed in the order information flows</div>
@@ -2303,11 +2302,7 @@ function cScholar(){return `
 function cInvestor(){return `
  <div class="brief">Separation of duties, <b>run by software and provable</b></div>
  <div class="gh">The four loops — each checked by the next</div>
- <div class="grp">
- ${row('Look — finds and screens','cannot create strategies','separated')}
- ${row('Make — creates and examines','cannot trade what it makes','separated')}
- ${row('Prove — trades paper, measures honestly','cannot promote itself; the judge decides','separated')}
- ${row('Health — tests everything above','holds one test set the others never see','independent','up')}</div>
+ <div class="grp">${(typeof L!=='undefined'&&Array.isArray(L.joints)&&L.joints.length)?L.joints.map(j=>row(prbEsc(j[0]),prbEsc(j[1]),'separated')).join(''):row('The hand-offs','L.joints not emitted this tick — no hand-off is shown and none is invented','not reporting')}</div>
  <div class="gh">Incident response, on record</div>
  <div class="grp">${row('Incident record','the harness ledger\u2019s newest alarm: '+((L.crewActivity&&L.crewActivity.incident)?prbEsc(String(L.crewActivity.incident.last).slice(0,140)):'not emitted'),'on record')}
  ${row('Planted-failure drill','from its own receipt: '+caDrill(),'receipted')}
@@ -5962,7 +5957,7 @@ function cwJoints(){return (L.joints||[]).map(j=>{const nm=j[0];const d=j[1]||''
 function cwFindings(){const J=cwJoints();const out=[];
  const cold=J.filter(j=>!j.n);
  out.push(cold.length?['gap','Cold joint',cold.map(j=>j.a+' \u2192 '+j.b).join(', ')+' has not fired this week \u2014 a crew that never hands off is either idle or blocked.']
-  :['ok','All joints fired',(L.harmony||'').replace(/^GREEN \u2014 /,'')+' \u00b7 '+J.length+' joints, '+J.reduce((a,b)=>a+b.n,0)+' hand-offs on the record.']);
+  :['ok','All joints fired',(L.harmony||'').replace(/^GREEN \u2014 /,'')+' \u00b7 '+J.length+' joints, each with its own count on its own row \u2014 they measure different things and do not add.']);
  const q=(L.tasks||[]).length;
  out.push(q?['gap','Waiting on you',q+' decision'+(q>1?'s':'')+' sit'+(q>1?'':'s')+' at the desk \u2014 work stops at the signature, by design, and starts again the moment you sign.']
   :['ok','Nothing waiting','No decision is blocking a crew right now.']);
@@ -6056,7 +6051,7 @@ function cwPanel(){const J=cwJoints();const f=cwFindings();
   <button id="cwtogb" onclick="cwtog()" style="margin-left:auto;${STRAIN?'opacity:.55':''}" aria-pressed="${CWON&&!STRAIN?'true':'false'}"
    title="${STRAIN?'low strain is holding the motion still — change it in Settings':'show or hide the hand-off pulses'}">${STRAIN?'Pulses held (low strain)':(cwJoints().every(j=>j.mins===null)?'No cadence store yet — nothing can pulse':(CWON?'Pulses on':'Pulses off'))}</button>
   <span style="cursor:pointer" onclick="lrnOpen()" title="what the machine learned recently">${(L.learned||[]).filter(x=>lrnAge(x)<=3).length} learned<span class="lrnd"></span></span>
-  <span>${J.reduce((a,b)=>a+b.n,0)} hand-offs \u00b7 ${LSRC==='live'?'live':'[SIM]'}</span></div>
+  <span>${J.length} joints \u00b7 counts differ in kind, on each row \u00b7 ${LSRC==='live'?'live':'[SIM]'}</span></div>
  <canvas id="cwcv" style="width:100%;height:170px;cursor:pointer" onclick="cwClick(event)"
   aria-label="crew graph: four crews and the joints between them; every relationship it draws is written in the findings beneath"></canvas>
  ${CWSEL?`<div style="padding:6px 12px;font-size:11.5px;color:var(--mut);border-top:1px solid var(--line)">
