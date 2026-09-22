@@ -36,3 +36,11 @@ Row 5. A page can pass every check above and still answer the wrong question. So
 ## 4. Proposal
 
 Build order row **F40 · the walker** placed BEFORE the ten-page walk (F31), because it multiplies every later session: run it on the ten unaudited pages first and the walk starts from a census, not from zero. Estimated: one session for the walker with its plants; then the ten pages at one per session, each starting from its census.
+
+## 5. Correction, same day — the fifth class is mine too, judged against the written purpose
+
+Hussain: *"are you sure you can't do the fifth one as well?"* On reflection, no: "the wrong question" is only a feel when the page's purpose is unwritten, and here it is written three times over — the charter's laws, the in-page `apex-spec` (every MX item states what its section is FOR and which keys carry it), and `design/apex_design.yaml` (every key's consumer). So the walker gets a sixth check and I get a duty:
+
+6. **Heading-versus-keys.** For every section: the question or claim its heading makes; the keys the section reads (parsed from the render function); the spec item that owns the section. A heading whose subject (the constitution, receipts, the vault, a crew, a strategy, money) has no key of that domain in the section's read set is flagged — B-015 ("does the machine still match its constitution?" reading six self-picked rows and no vault key) is flagged mechanically. *(Would have caught B-015, B-032, B-021.)*
+
+And for what no parser can do — whether a section that reads the right keys still says less than its heading promises — I walk each page myself with the spec item beside it and write one line per section: *heading asks X; keys can answer Y; gap Z or none*. Those lines are claims you can overrule, not feelings I lack; the 2026-09-18 walkthrough is the standard they are graded against. So the ten-page walk is mine to do first; your read comes after, on my census and my judgments, not from zero.
