@@ -1938,19 +1938,7 @@ function habitChip(from){const h=topHabit(from);if(!h)return '';
 function drawer(on){const d=document.getElementById('dw');
  if(on){d.classList.add('on');buildDrawer();setTimeout(()=>{const f=d.querySelector('.ditem');if(f)f.focus();},80);}
  else{d.classList.remove('on');const b=document.getElementById('burg');if(b)b.focus();}}
-function buildDrawer(){const it=(t,on,go,dis,tag)=>`<div class="ditem ${on?'on':''} ${dis?'dis':''}" ${dis?'':`tabindex="0" onclick="${go}"`}>${t}${tag?`<span class="tag">${tag}</span>`:''}</div>`;
- const live=[['home','Home'],['trade','Trade'],['feed','Feed & decisions'],['rules','Rules & receipts'],['crew','The crew & watchdog'],['gaps','Gaps & adjust']].sort((a,b)=>(NAVS.v[b[0]]||0)-(NAVS.v[a[0]]||0));
- document.getElementById('dnav').innerHTML=`<div class="dl">APEX</div>
- ${live.map(p=>it(p[1],PG===p[0],`drawer(false);nav('${p[0]}')`)).join('')}
- <div style="font-size:11px;color:var(--faint);padding:2px 14px 0">ordered by your use · learned locally, from choices only — a preference projection, forgettable, never a truth</div>
- <div class="dsec">The registers — new in v67</div>
- ${[['work','Work orders'],['strat','Strategies'],['look','Look'],['analytics','Analytics'],['edge','Edge'],['data','Data'],['sharia','Sharia'],['calendar','Calendar'],['settings','Settings']].map(p=>it(p[1],PG===p[0],`drawer(false);nav('${p[0]}')`)).join('')}
- <div class="dsec">Adapts to you</div>
- ${it('Forget what it\u2019s learned',0,"navReset()")}
- <div class="ditem" tabindex="0" onclick="gridTog();drawer(false)">Reference grid<span class="tag">point by code, e.g. C7</span></div>
- <div class="dsec">Appearance — one tonality, dark &amp; light</div>
- ${['dark','light','street','press'].map(g=>`<div style="font-size:10px;letter-spacing:1.2px;color:var(--faint);padding:6px 14px 2px;font-weight:700">${g==='street'?'HIGH STREET — SOLID':g==='press'?'THE PRESS — PAPERS OF RECORD':g.toUpperCase()}</div>`+Object.keys(THEMES).filter(k=>g==='press'?THEMES[k].press:g==='street'?THEMES[k].street:g==='light'?THEMES[k].light:(!THEMES[k].light&&!THEMES[k].street&&!THEMES[k].press)).map(k=>`<div class="ditem ${THEME===k?'on':''}" tabindex="0" onclick="setTheme('${k}')"><span class="sw" style="background:${THEMES[k].a}"></span><span class="sw" style="background:${THEMES[k].b};margin-right:8px"></span>${THEMES[k].n}${THEME===k?'<span class="tag">✓</span>':''}</div>`).join('')).join('')}
- <div style="font-size:11px;color:var(--faint);padding:18px 14px 8px">Every duo contrast-measured before it shipped · sixteen duos, minimum pair 4.8:1; every red-family accent measured distinct from alert red, most far above.</div>`;}
+/* F16 (2026-09-22): shadowed declaration of buildDrawer removed - replaced by a later top-level definition and never read in between, so this body could not run and nothing captured it. */
 /* ============ v54: Rules & receipts ============ */
 const MANDATE=[['No leverage','the hard line (CA-001) \u2014 exposure never exceeds the capital committed: no margin, no borrowing, no leveraged or inverse wrappers'],
  ['The universe is open, per class','spot and any cash class you admit \u2014 each through the checklist: venue adapter, three witnesses, kill path, Sharia screen, signed CR'],
@@ -3231,39 +3219,7 @@ function lrec(kind,key){const k=typeof key==='number'?String(key):`'${String(key
 function aisle(keys){return GH('From this aisle — the learning')+`<div class="grp"><div style="padding:12px 16px 4px;display:flex;gap:8px;flex-wrap:wrap">${keys.map(k=>`<span style="font-size:12px;color:var(--mut)">${(LX[k]||{}).t} ${lchip(k)}</span>`).join('')}</div>${AISLE_NOTE}</div>`;}
 
 /* ---- re-shelve the woven-in sections: same stock, calm signage ---- */
-crew67=function(){const cs=L.components;const cw=L.checkers.filter(c=>c[1]!=='fine').length;
- const learnBad=L.learners.filter(l=>!l[1].every(x=>x)).length;
- return `
- ${GH('The deeper machine — shelved · a word tells you if a shelf needs opening')}
- ${/* B-003 fix 2026-09-18: L.alive is an emitted live key and the word 'alive' appeared ZERO
-   times in the whole page — check_contract passed while the value reached no surface. The
-   shelf headed 'Alive was only ever one of them' is its natural home. B-004 stands: two of
-   its three fields are honest 'not reporting' strings, rendered as emitted, not hidden. */
-shelf('Seven checkers','Alive was only ever one of them',cw?cw+' watch':'all fine',cw?'wa':'up',
-  ((typeof L!=='undefined'&&L.alive)?(`<div style="padding:10px 16px 2px">`
-   +row('Alive — deadline',String(L.alive.deadline||'not emitted'),'live','up')
-   +row('Alive — median cadence',String(L.alive.median||'not emitted'),/^not reporting/.test(String(L.alive.median||''))?'no store':'measured',/^not reporting/.test(String(L.alive.median||''))?'wa':'up')
-   +row('Alive — worst cadence',String(L.alive.worst||'not emitted'),/^not reporting/.test(String(L.alive.worst||''))?'no store':'measured',/^not reporting/.test(String(L.alive.worst||''))?'wa':'up')
-   +`</div>`):'')
-  +`<div style="display:flex;flex-wrap:wrap;gap:8px;padding:12px 16px">${L.checkers.map(c=>`<span style="font-size:11.5px;font-weight:650;padding:6px 10px;border-radius:14px;border:1px solid var(--line-strong);color:${c[1]==='fine'?'var(--up)':'var(--watch)'}">${c[0]} · ${c[1]}</span>`).join('')}</div>`,'checkers')}
- ${shelf('Components & the lab — 4-row sample',cs.total+' parts in the registry; the lab below covers the '+(cs.sample||[]).length+'-row sample only (B-051)',cs.watch+' watch · '+cs.notGraded+' ungraded',cs.watch?'wa':'up',
-  cs.sample.map(c=>`<div class="row" tabindex="0"><span class="t"><b>${c[0]}</b><small>${c[2]}</small></span><span class="v ${c[1]==='fine'?'up':c[1]==='watch'?'wa':'dn'}">${c[1]}</span></div>
-  <div style="padding:0 16px 12px;border-bottom:1px solid var(--line);display:flex;gap:8px;flex-wrap:wrap"><button class="btn t s" onclick="labAct('${c[0]}','check')">Check</button><button class="btn t s" onclick="labAct('${c[0]}','try')">Try</button><button class="btn t s" onclick="labAct('${c[0]}','exp')">Experiment</button></div>`).join(''),'lab')}
- ${shelf(lrnTitle('Learners'),'five questions each: is it getting smarter here?',lrnBadge(),lrnTone(),
-  lrnRows(),'learners')}
- ${shelf('Joints & architecture','the four hand-offs · drift · proposals (WAITING only) · blockers','GREEN · 3 waiting',null,
-  L.joints.map(j=>row(j[0],j[1],hcw(j[1]),hc(j[1]))).join('')+row('Weekly harmony verdict',L.harmony,hcw(L.harmony),hc(L.harmony))
-  +row('Spec ↔ code drift',L.arch.drift,hcw(L.arch.drift),hc(L.arch.drift))+row('Governance',L.arch.gov,hcw(L.arch.gov),hc(L.arch.gov))
-  +L.arch.props.map(p=>row('Proposal — '+p[0],p[1]+' · '+p[2],'WAITING','wa')).join('')
-  +L.arch.blockers.map(b=>row('Blocker — '+b[0],b[1])).join(''))}
- ${shelf('Verdicts, authority & attestation','maturation dates · channel scores · the harness ledger · storm status',nextVerdict()+' · provisional','wa',
-  row('Maturing',L.verdicts.due,nextVerdict(),'wa')
-  +L.verdicts.sample.map(v=>row(v[0],v[1],v[1].startsWith('VIND')?'✓':'✗',v[1].startsWith('VIND')?'up':'dn')).join('')
-  +row('Channel scores',L.verdicts.channels,'provisional','wa')
-  +row('The tester’s near-misses',L.nearmiss.tester,'watch','wa')+row('Silent channels',L.nearmiss.silences)
-  +row('The harness ledger',L.attest.line,hcw(L.attest.line),hc(L.attest.line))+row('Completeness gaps',L.attest.gap,'2','wa')
-  +L.authority.suites.map(a=>row(a[0],a[1],a[1].includes('AMBER')?'AMBER':a[1].includes('off')?'off':'✓',a[1].includes('AMBER')?'wa':'up')).join(''),'verdicts')}`;};
-
+/* F16 (2026-09-22): shadowed assignment of crew67 removed - replaced by a later top-level definition and never read in between, so this body could not run and nothing captured it. */
 gaps67=function(){const wo=L.workorders;const envUrgent=wo.some(w=>w.cls==='I');
  return `
  ${GH('The registers behind the gaps — shelved')}
@@ -3301,23 +3257,7 @@ feed67=function(){const un=inboxUnread();const k=PREF.knowledge;
   +inboxBody(k)
   +`<div style="padding:8px 16px 12px;font-size:11px;color:var(--faint)">Read / saved / archived are remembered on this device only — no inbox-state store is emitted.</div>`,'inboxw',un>=3)}`;};
 
-home67=function(){const g=L.goal;const ask=!!g.deskQ;
- return `
- ${shelf('Goal clarity — contract '+g.version,'milestones · transitions · the one desk question',ask?'1 question — yours':'clear',ask?'wa':'up',
-  g.milestones.map(m=>row(m[0],m[2],m[1],m[1].includes('undated')?'wa':null)).join('')
-  +g.transitions.map(t=>row('Transition · '+t[0],t[1])).join('')
-  +row('The one desk question',g.deskQ,'yours','wa',`onclick="const id=sign('Desk answer: \u00a325k is a consequence — milestone 3 re-dated to pace','goal-contract');moment('Answered and signed — the contract moves to GC-4 · '+id)"`),'goal',ask)}
- ${shelf('Check-ins','interruptions on your schedule — the agent batches to these windows',PREF.checkins.length+' set',null,
-  PREF.checkins.map(c=>row(c[0],c[1],'set')).join('')
-  +`<div style="padding:0 16px 12px"><button class="btn t s" onclick="const id=sign('Check-in added: 13:00 — verdict distance only','preference');PREF.checkins.push(['13:00','verdict distance only']);render();moment('Added — receipts will time themselves to it · '+id)">Add 13:00 — verdict distance only</button></div>`)}
- ${GH('The aisles — everything stocked, one tap deep')}
- <div class="grp">
- ${row('Work orders',L.wip.open+' open · runbooks · one-tap fixes','WIP '+L.wip.open,null,`onclick="nav('work')"`)}
- ${row('Strategies & verdicts','the exam record · next verdicts',nextVerdict(),'wa',`onclick="nav('strat')"`)}
- ${row('Look · Analytics · Edge','where it looks, how it’s doing, what it missed','aisles',null,`onclick="nav('look')"`)}
- ${row('Data · Sharia · Calendar · Settings','the quiet aisles — stocked, waiting','aisles',null,`onclick="nav('data')"`)}
- </div>`;};
-
+/* F16 (2026-09-22): shadowed assignment of home67 removed - replaced by a later top-level definition and never read in between, so this body could not run and nothing captured it. */
 /* ---- aisle learning footers on the register pages ---- */
 vWork=(f=>function(){return f()+aisle(['workorders']);})(vWork);
 vStrat=(f=>function(){return f()+aisle(['exambar','scheduler']);})(vStrat);
@@ -3384,19 +3324,7 @@ const CATALOG={
   ['Quarantine','isolates a twitchy test before it can lie to you','fine',0],
   ['The watchdog','screams on a missed beat — and is itself drilled nightly','fine',0],
   ['Calibration coach','scores your practice rounds and finds your weakest skill','fine',1]]};
-function vParts(){const cs=L.components;
- const loops=Object.keys(CATALOG);
- const bad=L.learners.filter(l=>!l[1].every(x=>x)).length;
- return `${modHead('parts')}
- ${loops.map(k=>{const arr=CATALOG[k];const w=arr.filter(c=>c[2]!=='fine').length;
-  return shelf(k.split(' — ')[0],k.split(' — ')[1]+' — '+arr.length+' parts shown of the registry',w?w+' not fine':'all fine',w?'wa':'up',
-   arr.map(c=>`<div class="row" tabindex="0"><span class="t"><b>${c[0]}</b>${c[3]?' <span style="font-size:9.5px;letter-spacing:1px;color:var(--accent-hi);border:1px solid var(--accent-line);border-radius:8px;padding:1px 6px">LEARNER</span>':''}<small>${c[1]}</small></span><span class="v ${c[2]==='fine'?'up':c[2]==='watch'?'wa':'dn'}">${c[2]}</span></div>
-   <div style="padding:0 16px 12px;border-bottom:1px solid var(--line);display:flex;gap:8px;flex-wrap:wrap"><button class="btn t s" onclick="labAct('${c[0]}','check')">Check</button><button class="btn t s" onclick="labAct('${c[0]}','try')">Try</button><button class="btn t s" onclick="labAct('${c[0]}','exp')">Experiment</button></div>`).join(''),'lab')}).join('')}
- ${shelf(lrnTitle('The learners'),'the parts marked LEARNER above, each answering five questions',lrnBadge(),lrnTone(),
-  lrnRows(),'learners')}
- <div class="grp">${row('The full registry — '+cs.total+' parts by construction','a component appears here the day it exists (§5.3) · '+cs.graded+' graded · '+cs.notGraded+' awaiting their first test',cs.notGraded+' ungraded','wa')}</div>
- ${aisle(['lab','learners','checkers'])}`;}
-
+/* F16 (2026-09-22): shadowed declaration of vParts removed - replaced by a later top-level definition and never read in between, so this body could not run and nothing captured it. */
 /* ---- CHAPTER 06 · Health & the crew — components moved out, the gradebook stays ---- */
 crew67=function(){const cw=L.checkers.filter(c=>c[1]!=='fine').length;
  return `
@@ -3785,7 +3713,9 @@ async function pullL(){try{
    to an input scalar or a declared AD_ constant (the MC trace property
    enforces this). */
 const AD_GATE='store absent — honest gate';const AD_NODUR='no duration recorded';
-let APARTS={};
+/* F16 (2026-09-22): `let APARTS={}` and `adParts()` removed. APARTS was written once per tick and
+   read nowhere - its only other mention was the B-031 fix note describing the fallback it used to feed,
+   which no longer exists. The adapter was building a map of every part on every tick and discarding it. */
 function adStrategies(){const s=(typeof L!=='undefined'&&Array.isArray(L.strategies))?L.strategies:null;if(!s)return[];
  return s.map(t=>({id:t.id,n:t.n,fam:t.fam,tf:t.tf,sym:t.sym,st:t.st,w:t.w,rec:t.rec,
   stations:Array.isArray(t.stations)?t.stations:[],exam:t.exam||null,trust:t.trust||null,
@@ -3827,7 +3757,6 @@ function adCrewFeed(){const f=[];
    duration as emitted, the server-owned state with its detail, the receipt. No L.runs -> [] (the gate). */
 function adOpsHistory(){const rs=(typeof L!=='undefined'&&L.runs&&Array.isArray(L.runs.recent))?L.runs.recent:[];
  return rs.filter(r=>r&&r.id).map(r=>({id:String(r.id),c:String(r.title||r.cmd||''),d:(typeof r.dur_s==='number')?r.dur_s:null,o:String(r.state||'')+' \u00b7 '+String(r.detail||''),sim:!!r.sim,st:String(r.state||''),rcp:r.receipt?String(r.receipt):null}));}
-function adParts(){const m={};((typeof L!=='undefined'&&Array.isArray(L.parts))?L.parts:[]).forEach(p2=>{if(Array.isArray(p2))m[p2[0]]=[String(p2[3]||'?'),String(p2[1]||'')+' · last '+String(p2[2]||'?'),'measured (L.parts)'];});return m;}
 function adApply(){
  try{const rows=adStrategies();STR73.length=0;rows.forEach(r=>STR73.push(r));}catch(e){}
  /* adRegistry overwrite REMOVED 2026-09-16: the emit now provides the full 65-row L.components.registry (C9 completion); projecting from the 4-row sample clobbered it. Kept the fn for reference; only apply it when the emit gives NO registry. */
@@ -3837,7 +3766,6 @@ function adApply(){
  /* B-018: clear unconditionally — the old guard kept the four in-file fixture runs
     (run-0841…run-0838, all sim:true) whenever the projection was empty. */
  try{const h=adOpsHistory();RUNS.length=0;h.forEach(r=>RUNS.push(r));}catch(e){}
- try{APARTS=adParts();}catch(e){}
 }
 /*==/LIVE-ADAPTER==*/
 
@@ -4259,32 +4187,7 @@ function dossS(si){const t=STR73[si];const gates=['DATA','COSTS','EDGE','ROBUST'
  ${t.death?dhd('CAUSE OF DEATH — ON THE STONE')+`<div style="font-size:12.5px;color:var(--mut);line-height:1.5">${t.death}</div>`:''}
  ${t.sym&&t.sym!=='\u2014'?`<div style="padding-top:14px"><button class="btn t s" onclick="dossClose();CH.sym='${t.sym}';nav('chart')">See its fills on the chart \u203a</button></div>`:''}
  </div>`);}
-vStrat=function(){const cnt=st=>STR73.filter(t=>t.st===st).length;
- const live=t=>['passed','pilot-ready','allocated'].includes(t.st);
- let rows=STR73.map((t,i)=>({t,i})).filter(x=>SFC==='All'||(SFC==='Live path'?live(x.t):SFC==='Exam road'?['spawned','at station','under exam'].includes(x.t.st):x.t.st==='retired'));
- const fc=f=>`<button class="btn t s" style="${SFC===f?'border-color:var(--accent-hi);color:var(--accent-hi)':''}" onclick="sfSet('${f}')">${f}</button>`;
- return `${modHead('strat')}
- ${GH('The funnel — every strategy is somewhere on this road '+lchip('exambar'))}
- <div class="grp"><div style="display:flex;gap:7px;flex-wrap:wrap;padding:12px 16px 10px">
-  ${/* B-058 fix 2026-09-18: the chips were inert <span>s \u2014 you could see that N strategies sit
-       at a stage and could not ask which. Each now sets the databank filter for its class.
-       B-056: the colour test compared against the retired/allocated vocabulary the data no
-       longer uses, so HOLDING_AT_T1 and REFUSED both rendered muted; it goes through stClass. */
-    [...new Set(STR73.map(t=>t.st))].map(st=>{const k=stClass(st);
-     const col=k==='retired'?'var(--faint)':k==='live'?'var(--up)':'var(--mut)';
-     const f=k==='retired'?'Retired':k==='live'?'Live path':'Exam road';
-     return `<span role="button" tabindex="0" title="Filter the databank to ${f}" style="cursor:pointer;font-size:11px;font-weight:650;padding:5px 10px;border-radius:13px;border:1px solid var(--line-strong);color:${col}" onclick="SFC='${f}';render()" onkeydown="if(event.key==='Enter'||event.key===' '){event.preventDefault();SFC='${f}';render()}">${st} \u00b7 ${cnt(st)}</span>`;}).join('')}</div>
- ${NOTE('Spawn \u2192 stations \u2192 exam \u2192 trust \u2192 slot. Nothing skips a stage; retirement is a stage, not an erasure.')}</div>
- ${GH('The roster — tap any strategy for its dossier')}
- <div class="grp"><div style="display:flex;gap:8px;flex-wrap:wrap;padding:10px 16px 2px">${['All','Live path','Exam road','Retired'].map(fc).join('')}</div>
- <div class="cth"><span>Strategy</span><span>Stage</span><span>Word</span></div>
- ${rows.map(x=>`<div class="ctr" tabindex="0" onclick="dossS(${x.i})"><span class="c1"><b>${x.t.n}</b><small>${x.t.fam} \u00b7 ${x.t.tf}${x.t.sym!=='\u2014'?' \u00b7 '+x.t.sym.split('-')[0]:''}</small></span><span class="c2">${x.t.st}</span><span class="c3" style="color:${x.t.st==='allocated'?'var(--up)':x.t.w.includes('BLOCKED')?'var(--dn)':x.t.st==='retired'?'var(--faint)':'var(--watch)'};font-size:10.5px">${x.t.w.split(' \u00b7 ')[0]}</span></div>`).join('')}
- ${NOTE('The graveyard is part of the roster — a clean kill outranks a weak pass, and every stone states its cause of death.')}</div>
- ${GH('Allocation — the scheduler\u2019s table, losers included')}
- <div class="grp">${L.sched.map(r=>row(r[0],r[1],r[2],r[2].includes('filled')?'up':r[2].includes('pin')?'wa':null)).join('')}
- ${NOTE('E\u00d7W\u00d7D\u00f7F worked in the open \u2014 0.216 vs 0.108 reproduces from the row. Hysteresis holds and pins show their counterfactuals.')}</div>
- ${aisle(['exambar','scheduler'])}`;};
-
+/* F16 (2026-09-22): shadowed assignment of vStrat removed - replaced by a later top-level definition and never read in between, so this body could not run and nothing captured it. */
 /* ════════════════════════ v74 — THE DATABANK (StrategyQuant anatomy, Meridian skin) ════════════════════════
    Adopted exactly, per the owner: one row per strategy with its metric columns · sortable by any
    property · switchable VIEWS (column sets) · a computed FITNESS ranks the bank · tap a row for the

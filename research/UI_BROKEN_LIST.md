@@ -4034,3 +4034,20 @@ The third is the register's own most common defect class, which makes it the one
 
 **Status: OPEN** (build order **F55** — an eighth walker check: a claim about state that names no key).
 The other two are recorded as stated limitations of the six text checks rather than as separate rows.
+
+## B-091 — a plant run overwrote the walker's census, so the committed census held a planted finding
+
+**Basis: MEASURED** — 2026-09-22, while assembling the before/after proof for F16.
+
+`verify/walk/mc_walk.js` wrote `verify/walk/census/census.json` on every run, including a `--plant` run.
+The standing habit is to finish a gate sweep with the plants, so **whatever census is committed after
+that carries the planted defect**. The census committed with F13 held the heading plant's row
+(`crew|owner :: headings :: THE CONSTITUTION, CLAUSE BY CLAUSE`), and the first F16 comparison against it
+reported that row as a change the deletion had caused. It had not.
+
+The baseline was never at risk — `--baseline` is a separate, deliberate flag — and no gate verdict was
+wrong. What was wrong is the census, which is the input to a page walk and the thing a later session
+compares against.
+
+**Fixed 2026-09-22 (F16).** A plant run no longer writes the census: the census is the page's state, and
+a plant is not the page. The contaminated census is replaced in the same act by a clean run.

@@ -644,3 +644,32 @@ Baseline: sweep **427/0**, audit GREEN, check_contract GREEN at 1.12.0 (71
 required keys), mc_render **GREEN PR1–PR25**, walk **GREEN at 1600 and 390**,
 OneClick suite **4,819 / 7 / 0**. Next: F16, F21, F15, F17, then F26/F27 and
 F55.
+
+*Dated update, 2026-09-22, same session (OneClick addendum 353):* **F16 done, and
+the row's premise was false.** "A later definition of the same name means the
+earlier body is dead" is not true in this page: it **decorates**, with twenty-odd
+lines of the form `X=(f=>function(){return f()+aisle([...]);})(X)`, and a
+decorator reads the current value. Deleting all fourteen shadowed definitions on
+the row's premise made the sweep refuse to parse the file. The corrected
+criterion, and the one the new gate carries, is that a definition is dead only if
+the name is **never read between its body and the next plain replacement** — and a
+mention in a comment is not a read.
+
+**A new standing gate:** `node verify/dead_code.js` → DEAD-CODE GREEN, with
+`--list` to see all nine surviving shadowed definitions and why each survives, and
+`--plant` which must go RED. Run it after any page edit that moves a function.
+
+Five bodies removed (12,588 chars) plus the write-only `APARTS` / `adParts()`
+adapter path. The proof that nothing observable changed: the walker's census over
+20 pages × 5 lenses × 8 kinds, run cleanly before and after against the same
+served ledger, **identical, 0 cells differing**.
+
+**B-091, found while assembling that proof:** the walker used to write its census
+during a `--plant` run, so a census committed after the usual plant sweep carried
+the planted finding. Fixed. If you compare a census against a committed one and
+see a difference you cannot explain, check that the committed one was not a plant
+run — before this fix, several were.
+
+Baseline: sweep **427/0**, audit GREEN, **dead_code GREEN**, check_contract GREEN
+at 1.12.0, mc_render **GREEN PR1–PR25**, walk **GREEN at 1600 and 390**, OneClick
+suite **4,819 / 7 / 0**. Next: F21, F15, F17, then F26/F27 and F55.

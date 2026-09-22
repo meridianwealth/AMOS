@@ -326,8 +326,14 @@ function flatten(census) {
   }
 
   const census = firstCensus;
-  fs.mkdirSync(CENSUS_DIR, { recursive: true });
-  fs.writeFileSync(path.join(CENSUS_DIR, "census.json"), JSON.stringify(census, null, 1));
+  // F16 (2026-09-22): a PLANT run must not overwrite the census. It did, so whatever was committed after
+  // running the plants carried the planted finding - measured: the census committed with F13 held the
+  // heading plant s row, and a later comparison against it read as a real change. The census is the
+  // page s state; a plant is not the page.
+  if (!ANY_PLANT) {
+    fs.mkdirSync(CENSUS_DIR, { recursive: true });
+    fs.writeFileSync(path.join(CENSUS_DIR, "census.json"), JSON.stringify(census, null, 1));
+  }
   const counts = { unsourced: 0, staticNums: 0, toast: 0, nothing: 0, claims: 0, contradictions: 0, headings: 0, overflow: 0, errors: 0 };
   for (const k in census) for (const kind in counts) counts[kind] += census[k][kind].length;
   console.log("WALK " + PAGES.length + " page(s) x " + LENSES.length + " lens(es) @ " + WIDTH + "px — "

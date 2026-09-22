@@ -830,3 +830,16 @@ then the ten-page walk one page per session, each starting from its census.
 | **F55 NEW** | **B-090** the walker's three blind spots, measured: a relative stamp (`yesterday`), a short date (`12 Jun`), and a qualitative whole-estate claim ("Everything is okay.") — it reported identical findings on those pages before and after the fix. The third is the register's most common class and is worth an eighth check |
 | Verification | sweep **427** (419 + 8 pins), audit GREEN, check_contract GREEN at 1.12.0, mc_render **GREEN PR1–PR25**, walk **GREEN at 1600 and 390**, plants RED |
 | Order from here | F16 · F21 · F15 · F17 · F26/F27 · F47 · F48 · F49/B-087 · F50 · F12 · F14 · F18–F20 · **F55** · then the four learners and the ten-page walk |
+
+# ADDENDUM 37 — 2026-09-22: F16 DONE — and the premise it was given was false
+
+| Item | Now |
+|---|---|
+| F16 · overridden definitions and the dead adapter path | **DONE** — and the row's premise ("a later definition means the earlier body is dead") is **false in this page**. Deleting all fourteen shadowed definitions on that premise made the sweep refuse to parse the file: `vStrat=(f=>function(){return f()+aisle([...]);})(vStrat)` is a **decorator**, and there are twenty-odd of them in two families. A decorator READS the current value, so the earlier definition is load-bearing even when a still-later assignment discards the chain |
+| the corrected criterion | a definition is dead only if the name is **never read between the end of its body and the next plain replacement**. A mention in a comment is not a read — `vParts` was held alive by a fix note describing what it renders. **Five of fourteen** are removable (12,588 chars); the other nine are decorated on purpose (17,603 chars) |
+| the write-only half | `APARTS` was declared, assigned once per tick from `adParts()`, and **read nowhere** — its only other mention is a B-031 fix note. Both gone; the measurement is re-asserted inside the edit so a reader that crept in would abort it |
+| **the mechanism, not the deletion** | **`verify/dead_code.js`** — a gate carrying the corrected criterion. It lexes the page properly (counting braces alone gets `${f({a:1})}` wrong, which is what cut a body short on the first attempt), separates decorated from replaced and reports both, ignores comment mentions, and `--plant` must go RED. Verified RED on the plant, GREEN clean |
+| the proof | the walker's census over **20 pages × 5 lenses × 8 finding kinds**, run cleanly before and after with the same served ledger: **identical, 0 cells differing** |
+| **B-091 NEW, and CLOSED** | found while assembling that proof: the walker **wrote its census during a `--plant` run**, so the census committed with F13 carried the heading plant's row and the first comparison read it as a change. A plant run no longer writes the census |
+| Verification | sweep **427/0**, audit GREEN, **dead_code GREEN**, check_contract GREEN at 1.12.0, mc_render GREEN PR1–PR25, walk GREEN at 1600 and 390 |
+| Order from here | F21 · F15 · F17 · F26/F27 · F47 · F48 · F49/B-087 · F50 · F12 · F14 · F18–F20 · F55 · then the four learners and the ten-page walk |
