@@ -553,3 +553,18 @@ arithmetic, now GBP 1,815 at 5.51 bps). Ledger addendum 324 is the record.
 above is RATIFIED (Hussain, "confirm" — ledger note under addendum 324).
 Still interim / unmeasured by evidence grade; no longer provisional in
 authority.
+
+*Dated addition, 2026-09-22 (append, not a table edit — the Cost section's
+schedule table is now four rows short):* `build_default_registry()`
+additionally carries **four US-listed equity schedules on IBKR's TIERED
+plan, version 1, effective 2026-09-22 → open** — AMD.US, CHRW.US,
+AIQUY.US, ATEYY.US — priced PER SHARE (USD 0.0035 a share, minimum USD
+0.35, maximum 1% of value, venue USD 0.0032 a share; SELL-only SEC
+Section 31 0.206 bps and FINRA TAF USD 0.000195 a share capped at 9.79,
+both primary-sourced and dated), spreads derived by
+`adaptive_apex/execution/spread_estimate.py` (Roll on 15-minute closes;
+the daily-bar estimators were refuted on planted worlds), interim and
+UNMEASURED until a tiered fill. A per-share schedule REQUIRES the share
+price at lookup: the T2 dial reads ABSENT with the reason without one,
+never a zero. Pins: `tests/test_cost_registry_us_equity.py`. Ledger
+addendum 325 is the record, including the budget-floor finding.

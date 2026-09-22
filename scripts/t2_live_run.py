@@ -200,6 +200,28 @@ def _paper_fills_bps(sid: str) -> list:
     return out
 
 
+def _price_of(instrument: str, on) -> "float | None":
+    """2026-09-22: the share price a per-share cost schedule needs — the
+    last cached daily close on or before the cycle day (data/cache/
+    <sym>_daily.csv, the same cache the loops read). None when there is
+    no cache row, so the dial reads ABSENT with the reason rather than
+    pricing at a guess."""
+    safe = instrument.replace("/", "-").replace(".", "_")
+    path = REPO / "data" / "cache" / f"{safe}_daily.csv"
+    if not path.exists():
+        return None
+    day = str(on)[:10]
+    last = None
+    for line in path.read_text(encoding="utf-8").splitlines()[1:]:
+        d, _, v = line.partition(",")
+        if d[:10] <= day:
+            try:
+                last = float(v)
+            except ValueError:
+                continue
+    return last if last and last > 0 else None
+
+
 def _budget_for(s: dict, cls: str, dial_bps: float) -> dict:
     """The per-strategy recommended budget range, from what is measured
     today: forward returns from the T1 equity path, ADV from the OHLCV
@@ -268,7 +290,7 @@ def main() -> int:
     dials, dial_absent = resolve_book(
         strategies, on=args.as_of,
         notional_usd=float(envelope["pilot_notional_gbp"]) * GBP_USD_A_PRIORI,
-        legs_of=legs_of)
+        legs_of=legs_of, price_of=_price_of)
     for sid, gap in dial_absent.items():
         status[sid] = {"state": "REFUSED",
                        "why": f"cost dial ABSENT: {gap.reason[:160]}",

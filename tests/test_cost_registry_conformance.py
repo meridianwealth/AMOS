@@ -474,13 +474,19 @@ def test_t6_production_registry_has_kraken_and_isus_schedules():
     # Six as of 2026-09-11: the three fx-cross interims joined.
     # Seven as of 2026-09-21: ISUS v2, the IBKR TIERED plan (Hussain
     # switched the account that day; effective 2026-09-22; v1 closed).
-    assert len(schedules) == 7
+    # Eleven as of 2026-09-22: the four US-listed equities the tester holds
+    # (AMD, CHRW, AIQUY, ATEYY), per share on the tiered plan.
+    assert len(schedules) == 11
     versioned = {(s.schedule_id, s.version) for s in schedules}
     assert versioned == {
         ("KRAKEN_BTC_USD_SPOT_TAKER", "1"),
         ("KRAKEN_BTC_USD_SPOT_TAKER", "2"),
         ("ISUS_IBKR_INTERIM_UNMEASURED", "1"),
         ("ISUS_IBKR_INTERIM_UNMEASURED", "2"),
+        ("USEQ_AMD_IBKR_TIERED_INTERIM_UNMEASURED", "1"),
+        ("USEQ_CHRW_IBKR_TIERED_INTERIM_UNMEASURED", "1"),
+        ("USEQ_AIQUY_IBKR_TIERED_INTERIM_UNMEASURED", "1"),
+        ("USEQ_ATEYY_IBKR_TIERED_INTERIM_UNMEASURED", "1"),
         ("FX_CHFSGD_IBKR_INTERIM_UNMEASURED", "1"),
         ("FX_CHFZAR_IBKR_INTERIM_UNMEASURED", "1"),
         ("FX_MXNZAR_IBKR_INTERIM_UNMEASURED", "1"),

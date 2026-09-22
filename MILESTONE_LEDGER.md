@@ -38036,3 +38036,174 @@ design-side act that follows a signature — the contract bump (1.11.0 →
 1.12.0: the fifteen keys into l.schema.json's required set and the
 in-page fixture; `scripts/extract_contract.py`, design side only) — is
 OWED as its own build, not taken in this act.
+
+
+## Addendum 325 — US-LISTED EQUITIES ON IBKR'S TIERED PLAN: the per-share leg built into the cost registry, four schedules registered from published and primary-sourced figures with spreads derived by the one estimator that survived its break-test, the T2 dial and runner thread the share price, and the first US strategies price at the gate; two findings recorded beside it (2026-09-22)
+
+Hussain's ruling, verbatim, 2026-09-22: "okay so you have my ruling with
+this" — in reply to the recommended order stated the turn before: "write
+the rule into the list, then do a properly sized sample trade to check
+the rule matches what the broker actually charged, then mark it
+measured. The sample trade is step two, not a shortcut past step one."
+Context: addendum 324's "NOT DONE, stated" — US-listed equities had no
+schedule, so AMD and every other US pass refused at the dial with "cost
+dial ABSENT"; IBKR prices US stocks PER SHARE and the registry knew only
+bps and a flat amount.
+
+METHOD, AS RUN. Research — A (primary, dated): SEC Section 31 fee USD
+20.60 per million on sales effective 2026-04-04 (SEC fee rate advisory
+FY2026; FINRA Information Notice 2026-03-17); FINRA Trading Activity
+Fee USD 0.000195 a share sold, cap USD 9.79 a trade, effective
+2026-01-01 (FINRA fee schedule). Published-as-read (secondary; ibkr.com
+returned HTTP 403 to the build environment — VERIFY on the account's
+own pricing page before the sample trade): IBKR Pro tiered US stocks
+USD 0.0035 a share, minimum USD 0.35 an order, maximum 1% of trade
+value, NSCC/DTC clearing USD 0.00020 a share, exchange remove-liquidity
+~USD 0.0030 a share (taker, a priori on the tape). Spread estimators —
+A: Corwin & Schultz 2012, Abdi & Ranaldo 2017, Roll 1984. D: the four
+names' own series (daily OHLC 2024-09-22..2026-09-22 fetched into the
+estate's ohlcv cache — AIQUY, ATEYY, CHRW new; AMD's cache ends
+2026-09-01 — and 15-minute and hourly closes 2025-09-22..2026-09-22).
+Break-test: planted worlds with a KNOWN spread and volatility (below).
+Monte Carlo: none — the fee arithmetic is deterministic; the spread
+estimators were tested on planted distributions, which is the same act.
+
+THE GAP, NAMED (R3). The registry could not express a per-share fee, so
+the dial refused every US instrument; nothing downstream could price an
+American strategy for the live gate, though creation and paper testing
+ran unblocked. What the mechanism does that the check does not require
+(execution/cost_registry.py, execution/spread_estimate.py, testing/
+cost_dial.py, scripts/t2_live_run.py):
+  * A PER-SHARE LEG ON THE SCHEDULE, DEFAULTED OFF: commission per share
+    with a minimum and a maximum fraction, per-share venue fees, and
+    SELL-only regulatory legs (a rate and a capped per-share fee). Every
+    existing schedule is byte-identical in behaviour (pinned).
+  * NO SILENT ZERO AT AN UNKNOWN PRICE: a per-share schedule REQUIRES
+    the share price at lookup; the registry refuses without it, and the
+    T2 dial returns ABSENT with the reason rather than a number. The
+    runner supplies the last cached daily close on or before the cycle
+    day (`_price_of`); the book resolver takes a `price_of` callable.
+  * THE DIAL SPLITS RATE FROM SIZE CORRECTLY FOR PER-SHARE FEES: the
+    per-share part at a given price is size-invariant and reads as RATE
+    (AMD 0.75 bps a round trip); the minimum / maximum / TAF-cap excess
+    is the size term carried beside (about 200 bps a round trip at the
+    GBP 25 pilot). Pinned: the same dial at USD 33 and USD 100,000.
+  * REGISTERED PER INSTRUMENT, NO CLASS DEFAULT (the registry's own
+    rule): AMD.US, CHRW.US, AIQUY.US, ATEYY.US — the four US names the
+    tester holds; a new US pass is a one-line registration with its own
+    derived spread.
+  * THE SPREAD ESTIMATOR IS ONE SHIPPED MODULE, RE-DERIVABLE: the fx
+    crosses' Corwin-Schultz figures of 2026-09-11 came from a session
+    script that was not kept; every figure registered today is
+    reproduced by a test from the cached series.
+
+BREAK-TEST FINDINGS (dated 2026-09-22):
+  1. DAILY-BAR SPREAD ESTIMATORS REFUTED FOR THESE NAMES. On planted
+     worlds with a known spread: Corwin-Schultz read a 2-bps spread as
+     93 bps and a 20-bps spread as 102 at 3% daily volatility (a
+     volatile stock's daily RANGE is volatility, not spread — the
+     paper's own caveat), and 26 for 20 at 0.5%; Abdi-Ranaldo read ZERO
+     at 3% and 17 for 20 at 0.5%. On the real names CS gave AMD 75 bps
+     and CHRW 60 against a one-tick quoted spread of 0.16 / 0.65; AR
+     gave AMD 120 and AIQUY 0. Both are wrong by construction here and
+     in the UNSAFE direction for the containment gate (a too-wide dial
+     is easier to be contained within). Neither is registered. The fx
+     crosses' CS figures (11.51 / 20.37 / 29.25) carry the same
+     volatility contamination in smaller measure (fx daily vol ~0.5-1%,
+     where the planted world overstated 20 as 26) — noted against
+     addendum 266, NOT changed here (a registry act with its own
+     ruling).
+  2. ROLL ON 15-MINUTE CLOSES SURVIVES WHERE BOUNCE DOMINATES: planted
+     2 / 10 / 20 bps recovered as 2.27 / 10.23 / 20.28 at intraday
+     volatility, 21.4 for 20 at high volatility, and it reads ZERO under
+     positive autocovariance (never a negative spread). On the thin OTC
+     ADRs it is credible (AIQUY 14.91, ATEYY 56.00, the 15m and 1h
+     readings within 1.5 and 4.2 bps). On the LIQUID listed names it
+     fails the other way — AMD 21.4 (15-minute return reversal, not
+     bounce, against a one-tick spread) and CHRW 0.
+  3. THE RULE REGISTERED, A PRIORI AND UNRULED: liquid listed names
+     (ADV over 1M shares, exchange-listed) carry the ONE-TICK spread
+     USD 0.01 / price as the point (AMD 0.16, CHRW 0.65 bps) with the
+     Roll-15m reading as the uncertainty BAND (the schedule's own
+     spread_spread field); thin / OTC names carry Roll-15m as the point
+     with the 15m-vs-1h disagreement as the band. Both figures are on
+     every schedule; the sample fill replaces the point.
+  4. THE BROKER'S 1% MAXIMUM CAPS EVEN THE MINIMUM — found by the pin's
+     first run: at USD 33 the commission is 0.33 (1%), not 0.35; the code
+     had the order right, the test expectation did not. Disclosed on the
+     schedule: at the GBP 25 pilot the capped minimum alone is ~100 bps a
+     side, the #37 distortion again.
+  5. THE BUDGET ESTIMATOR'S FLAT-FEE FLOOR IS WRITTEN FOR BPS-PRICED
+     VENUES: its rule "the notional where the flat fee equals the
+     declared bps cost" with AMD's 0.37 bps a side reads a floor of GBP
+     26,778 and NOT VIABLE at GBP 1,000 capital — while the actual cost
+     at GBP 1,000 is ~USD 0.70 a side. The tolerance is the estimator's
+     own a-priori (grade E, its docstring); NOT changed here (R3) —
+     raised as a ruling: the floor should compare the flat leg against
+     the total modelled cost including spread, or against an absolute
+     tolerance, and read the registry's per-instrument flat rather than
+     its per-venue table. AIQUY (floor GBP 595) and ATEYY (GBP 177) read
+     VIABLE; CHRW GBP 8,349 NOT VIABLE — same cause.
+
+THE PLANTED SAMPLE PASSES (tests/test_cost_registry_us_equity.py, 10):
+the 1%-capped minimum on a fractional pilot and the per-share rate at
+USD 100,000; the maximum binding on a penny stock; SELL-only SEC and
+TAF with the cap binding at 500,000 shares; refusal without a price and
+at price zero; existing schedules unchanged; the dial's rate size-
+invariant and its flat term at the pilot; ABSENT with the reason without
+a price and the book resolver with and without a price function; Roll
+on planted bounce worlds and on momentum; Corwin-Schultz recovering a
+flat planted spread and reading volatility as spread (the refutation
+pinned); the four registered figures re-derived from the cached 15m
+series. Plus the conformance guard re-pointed to eleven schedules and
+test_cost_dial's "unregistered equity" example moved from AMD (now
+registered) to a name the registry does not hold, by function identity.
+
+THE FIRST EFFECT (scripts/t2_live_run.py --as-of 2026-09-22, dry): the
+five US strategies price at the dial for the first time — AMD 0.747 bps
+round trip at USD 615.52, CHRW 2.40, AIQUY 33.60, ATEYY 112.84, each with
+~200 bps of size term at the pilot; they remain HOLDING_AT_T1 on the
+fill floor, no longer REFUSED. Budgets per finding 5.
+
+THE SAMPLE TRADE, SIZED (step two, Hussain's act): to see the PER-SHARE
+rate above the minimum the order must exceed 100 shares (0.0035 x 100
+= 0.35) — on AMD at USD 615 that is ~USD 61,500, not a pilot; on a
+liquid USD 20-40 name, 100 shares is USD 2,000-4,000. To measure what a
+PILOT actually pays, any GBP 25-100 fill will do and the expected
+commission is the 1%-capped minimum (USD 0.25-1.30) plus venue fees —
+which is itself the figure the registry needs confirmed. Either fill's
+raw broker statement (commission, exchange, clearing, SEC, FINRA lines
+itemised) replaces the published figures with measured ones; record it
+with the fill's date, size and price.
+
+RULINGS SELF-RESOLVED, on the record: the exchange remove-liquidity
+figure USD 0.0030 (taker convention, a priori); the liquidity rule and
+the one-tick point (a priori, UNRULED); the estimator choice (Roll on
+15m) by the planted break-test. NOT self-resolved: the budget floor
+rule (finding 5); whether the fx crosses' CS spreads are re-derived with
+Roll on their intraday closes (finding 1); verification of the
+published IBKR figures on the account's own page.
+
+SUITE (3.14 interpreter): 4,793 passed, 7 skipped, 1 failed, collected 4,801 — the one failure
+was the decline-staleness guard firing on execution/spread_estimate.py
+ARRIVING on the watched surface, which is its job: the declines were
+re-read (the module observes no venue and emits no event; the
+E-family spread scenarios turn on spread_monitor's events; #57 rests
+on matched-venue observations), harvest NIL recorded in the guard's
+own note, the surface re-pinned to 2026-09-22, the guard green (8/8).
+This act's delta: +10 collected, +10 passed, 0 regressed (two pins
+re-pointed by function identity, the guard count and the unregistered
+example). The charter session's three failures of 2026-09-19 are gone
+from the tree (their work is committed).
+
+FILES. NEW adaptive_apex/execution/spread_estimate.py (Corwin-Schultz,
+Abdi-Ranaldo, Roll; CSV readers with provenance); NEW tests/test_cost_
+registry_us_equity.py (10). CHANGED adaptive_apex/execution/cost_
+registry.py (per-share fields, price / resolve share_price_usd, the
+four US schedules and constants); adaptive_apex/testing/cost_dial.py
+(share price threaded; ABSENT reason; rate/size split); scripts/t2_
+live_run.py (_price_of, price_of=); tests/test_cost_registry_
+conformance.py (guard eleven); tests/test_cost_dial.py (the example);
+CLAUDE.md (dated addition to the Cost section). Cache: three new ohlcv
+files and the four names' 15m / 1h closes. Live store rewritten by the
+runner's dry run: data/tester/t2_status.json (as_of 2026-09-22).

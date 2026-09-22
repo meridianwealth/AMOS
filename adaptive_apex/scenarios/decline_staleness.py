@@ -620,7 +620,23 @@ def surface() -> tuple:
 # runtime capability a scenario declines on; it changes WHO presses the
 # key and what record the press leaves. **Harvest: NIL, stated rather
 # than assumed.**
-VERIFIED_ON = "2026-09-19"
+# ═══ `execution/spread_estimate.py` ARRIVED 2026-09-22 (the US-equity
+# tiered registration, ledger addendum 325), re-read the same day ═══
+# What it is: three textbook spread ESTIMATORS from price series alone
+# (Corwin-Schultz and Abdi-Ranaldo from daily high/low/close, Roll from
+# intraday closes) with CSV readers over the estate's own cache, so a
+# registry spread is re-derivable by running the code that derived it.
+# It observes no venue, reads no quote or depth, populates no live
+# channel and emits no event.
+# The declines were re-read against it: the E-family spread-divergence
+# scenarios turn on `runtime/spread_monitor.py`'s SPREAD_DIVERGENCE /
+# EFFECTIVE_SPREAD_DIVERGENCE EVENTS (already on this surface, untouched);
+# open item #57's disposition rests on MATCHED-VENUE OBSERVATIONS of the
+# spread, which a statistical estimate from closes is not (and the
+# module's own docstring says so); C3's `absent_symbol` remains absent;
+# no decline turns on the existence of an estimator. **Harvest: NIL,
+# stated rather than assumed.**
+VERIFIED_ON = "2026-09-22"
 VERIFIED_SURFACE = (
     #: ═══════ `data_vendors/` ENTERS THE SURFACE, 2026-08-21 ═══════
     #: Twelve modules become visible at once because the DIRECTORY was added,
@@ -674,6 +690,7 @@ VERIFIED_SURFACE = (
     "execution/live_ibkr_adapter.py",
     "execution/live_kraken_adapter.py",
     "execution/live_order_router.py",
+    "execution/spread_estimate.py",
     "runtime/adaptive_proposal.py",
     "runtime/ambiguity.py",
     "runtime/approval_ledger.py",

@@ -75,10 +75,13 @@ def test_a_day_before_any_schedule_is_absent_not_nearest():
 
 
 def test_an_unregistered_equity_is_absent_with_the_unblock_named():
-    out = cd.resolve_cost_dial(instrument="AMD.US", on=ON, notional_usd=25.0,
+    # 2026-09-22: AMD.US, this pin's original example, is now REGISTERED
+    # (the US tiered schedules); the pin keeps its meaning on an instrument
+    # the registry still does not hold — by function identity.
+    out = cd.resolve_cost_dial(instrument="ZZZZ.US", on=ON, notional_usd=25.0,
                                strategy_id="S-BG-0238")
     assert isinstance(out, cd.CostDialAbsent)
-    assert "no cost schedule for 'AMD.US'" in out.reason
+    assert "no cost schedule for 'ZZZZ.US'" in out.reason
     assert "no default" in out.reason and "nearest match" in out.reason
     rec = out.as_record()
     assert rec["resolved"] is False

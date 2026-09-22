@@ -175,13 +175,25 @@ def _candidates(registry: CostRegistry, instrument: str
     return instrument, []
 
 
-def _rate_and_size_terms(est, schedule: CostSchedule) -> Tuple[float, float, float]:
+def _rate_and_size_terms(est, schedule: CostSchedule,
+                         share_price_usd: Optional[float] = None
+                         ) -> Tuple[float, float, float]:
     """(rate bps, flat bps at notional, impact bps at notional) for one
     priced leg. The registry folds the flat commission into `commission`
     as `commission_flat_usd / size * 1e4`; the schedule's own
     `commission_bps` is the rate part, so the flat share is the difference.
-    Impact is its own component."""
-    flat_bps = est.commission.bps - schedule.commission_bps
+    Impact is its own component. 2026-09-22: a per-share leg's rate is
+    `per_share_rate_bps(side, price)` (size-invariant given the price);
+    its minimum / maximum / TAF-cap excess is the size term."""
+    rate_commission = schedule.commission_bps
+    if schedule.needs_share_price:
+        # the regulatory part of the per-share rate lands in transaction_tax,
+        # the commission part in commission; split the same way
+        ps_total = schedule.per_share_rate_bps(est.side, share_price_usd)
+        ps_reg = schedule.per_share_rate_bps(est.side, share_price_usd) - \
+            schedule.per_share_rate_bps("BUY", share_price_usd)
+        rate_commission += ps_total - ps_reg
+    flat_bps = est.commission.bps - rate_commission
     impact_bps = est.market_impact.bps
     # Rounded to 9 dp: the subtraction leaves ~1e-13 of floating residue
     # that differs by notional, and the rate dial must be EXACTLY
@@ -192,7 +204,7 @@ def _rate_and_size_terms(est, schedule: CostSchedule) -> Tuple[float, float, flo
 
 def resolve_cost_dial(*, instrument: str, on, notional_usd: float,
                       strategy_id: str = "", registry: Optional[CostRegistry] = None,
-                      known_by=None):
+                      known_by=None, share_price_usd: Optional[float] = None):
     """One instrument's dial as of `on`. Returns `CostDial` or
     `CostDialAbsent` — never raises for absence, only for misuse."""
     if notional_usd is None or float(notional_usd) <= 0:
@@ -211,6 +223,17 @@ def resolve_cost_dial(*, instrument: str, on, notional_usd: float,
                     "registry applies no default and substitutes no nearest "
                     "match"),
             registry_holds=holds)
+    # 2026-09-22: a per-share schedule (US equities on IBKR's tiered plan)
+    # needs the share price to be a number at all; a caller that has none
+    # gets ABSENT with the reason, never a zero and never a crash.
+    if any(s.needs_share_price for s in cands) and (
+            share_price_usd is None or float(share_price_usd) <= 0):
+        return CostDialAbsent(
+            strategy_id=strategy_id, instrument=instrument, as_of=str(day),
+            reason=(f"{matched_as!r} is priced PER SHARE (IBKR tiered) and the "
+                    "caller supplied no share price; a per-share fee at an "
+                    "unknown price is not a number (no silent zero)"),
+            registry_holds=holds)
     pairs = sorted({(s.venue, s.account_class) for s in cands})
     priced = []
     refusals = []
@@ -219,11 +242,13 @@ def resolve_cost_dial(*, instrument: str, on, notional_usd: float,
             buy = reg.resolve(instrument_id=matched_as, venue_id=venue,
                               account_class=acct, side="BUY",
                               size_usd=float(notional_usd),
-                              as_of_timestamp=day, known_by=kb)
+                              as_of_timestamp=day, known_by=kb,
+                              share_price_usd=share_price_usd)
             sell = reg.resolve(instrument_id=matched_as, venue_id=venue,
                                account_class=acct, side="SELL_TO_CLOSE",
                                size_usd=float(notional_usd),
-                               as_of_timestamp=day, known_by=kb)
+                               as_of_timestamp=day, known_by=kb,
+                               share_price_usd=share_price_usd)
         except CostScheduleAbsent as exc:
             refusals.append(" ".join(str(exc).split())[:200])
             continue
@@ -246,11 +271,12 @@ def resolve_cost_dial(*, instrument: str, on, notional_usd: float,
     schedule = next(s for s in cands
                     if s.schedule_id == buy.schedule_id
                     and s.version == buy.schedule_version)
-    b_rate, b_flat, b_imp = _rate_and_size_terms(buy, schedule)
-    s_rate, s_flat, s_imp = _rate_and_size_terms(sell, schedule)
+    b_rate, b_flat, b_imp = _rate_and_size_terms(buy, schedule, share_price_usd)
+    s_rate, s_flat, s_imp = _rate_and_size_terms(sell, schedule, share_price_usd)
     dial = b_rate + s_rate
     at_notional = {
         "notional_usd": float(notional_usd),
+        "share_price_usd": (float(share_price_usd) if share_price_usd else None),
         "flat_round_trip_bps": b_flat + s_flat,
         "impact_round_trip_bps": b_imp + s_imp,
         "total_round_trip_bps": buy.total_bps + sell.total_bps,
@@ -272,7 +298,8 @@ def resolve_cost_dial(*, instrument: str, on, notional_usd: float,
 
 def resolve_book(registry_rows: Sequence[Mapping], *, on, notional_usd: float,
                  registry: Optional[CostRegistry] = None,
-                 legs_of=None) -> Tuple[Dict[str, CostDial], Dict[str, CostDialAbsent]]:
+                 legs_of=None, price_of=None
+                 ) -> Tuple[Dict[str, CostDial], Dict[str, CostDialAbsent]]:
     """Every strategy's dial, keyed by strategy id, split into resolved and
     absent. The first leg is the priced instrument (the runner's own
     convention, `legs_of(s)[0]`); a strategy with no instrument is ABSENT
@@ -290,9 +317,12 @@ def resolve_book(registry_rows: Sequence[Mapping], *, on, notional_usd: float,
                 strategy_id=sid, instrument="", as_of=str(_day(on)),
                 reason="registry row names no instrument; nothing to price")
             continue
+        # 2026-09-22: `price_of(instrument, on)` -> the share price a
+        # per-share schedule needs (None where the caller has none).
+        px = price_of(str(inst), on) if price_of is not None else None
         out = resolve_cost_dial(instrument=str(inst), on=on,
                                 notional_usd=notional_usd, strategy_id=sid,
-                                registry=reg)
+                                registry=reg, share_price_usd=px)
         if isinstance(out, CostDial):
             dials[sid] = out
         else:

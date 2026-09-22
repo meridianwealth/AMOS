@@ -201,6 +201,44 @@ class CostSchedule:
 
     stated_gaps: tuple = ()
 
+    #: PER-SHARE LEG (2026-09-22, the US-equity tiered registration): IBKR
+    #: prices US stocks per SHARE with a per-order minimum and a maximum
+    #: as a fraction of trade value, plus per-share venue and clearing
+    #: fees; US regulators charge SELLS a rate (SEC Section 31) and a
+    #: per-share fee with a cap (FINRA TAF). Defaults of 0.0 leave every
+    #: existing schedule byte-identical in behaviour. A schedule with a
+    #: per-share leg REQUIRES the share price at lookup (the registry's
+    #: no-silent-zero rule: a per-share fee at an unknown price is not a
+    #: number).
+    commission_per_share_usd: float = 0.0
+    commission_min_usd: float = 0.0
+    commission_max_frac: float = 0.0        #: 0.0 = no maximum
+    venue_per_share_usd: float = 0.0        #: exchange remove-liquidity + clearing
+    sell_regulatory_bps: float = 0.0        #: SEC Section 31, sales only
+    sell_regulatory_per_share_usd: float = 0.0   #: FINRA TAF, sales only
+    sell_regulatory_cap_usd: float = 0.0    #: TAF cap per trade (0 = none)
+
+    @property
+    def needs_share_price(self) -> bool:
+        return (self.commission_per_share_usd > 0 or self.venue_per_share_usd > 0
+                or self.sell_regulatory_per_share_usd > 0)
+
+    def per_share_rate_bps(self, side: str, share_price_usd: Optional[float]) -> float:
+        """The SIZE-INVARIANT part of the per-share leg at a given price —
+        what the T2 dial reads as rate. The minimum, the maximum and the
+        TAF cap are size terms and are not in it."""
+        if not self.needs_share_price:
+            return 0.0
+        if share_price_usd is None or share_price_usd <= 0:
+            raise CostRegistryMisuse(
+                f"{self.schedule_id}@{self.version} prices per share: a positive "
+                "share price is required (no silent zero)")
+        rate = (self.commission_per_share_usd + self.venue_per_share_usd) / share_price_usd * 1e4
+        if side == "SELL_TO_CLOSE":
+            rate += self.sell_regulatory_bps
+            rate += self.sell_regulatory_per_share_usd / share_price_usd * 1e4
+        return rate
+
     def covers(self, as_of: date, known_by: date) -> bool:
         if as_of < self.effective_from:
             return False
@@ -208,15 +246,35 @@ class CostSchedule:
             return False
         return self.recorded_at <= known_by
 
-    def price(self, side: str, size_usd: float) -> dict:
+    def price(self, side: str, size_usd: float,
+              share_price_usd: Optional[float] = None) -> dict:
         if size_usd <= 0:
             raise CostRegistryMisuse("size must be positive")
         flat_bps = (self.commission_flat_usd / size_usd) * 10_000
         impact = self.impact_coefficient * math.sqrt(size_usd / 1000.0)
         custody = self.custody_annual_bps * (self.typical_hold_days / 365.0)
         tax = self.transaction_tax_bps if side == "BUY" else 0.0
+        per_share_bps = 0.0
+        if self.needs_share_price:
+            if share_price_usd is None or share_price_usd <= 0:
+                raise CostRegistryMisuse(
+                    f"{self.schedule_id}@{self.version} prices per share: a positive "
+                    "share price is required (no silent zero)")
+            shares = size_usd / share_price_usd
+            comm = self.commission_per_share_usd * shares
+            if self.commission_min_usd > 0:
+                comm = max(comm, self.commission_min_usd)
+            if self.commission_max_frac > 0:
+                comm = min(comm, self.commission_max_frac * size_usd)
+            comm += self.venue_per_share_usd * shares
+            per_share_bps = comm / size_usd * 1e4
+            if side == "SELL_TO_CLOSE":
+                taf = self.sell_regulatory_per_share_usd * shares
+                if self.sell_regulatory_cap_usd > 0:
+                    taf = min(taf, self.sell_regulatory_cap_usd)
+                tax += self.sell_regulatory_bps + taf / size_usd * 1e4
         return {
-            "commission": Amount(self.commission_bps + flat_bps),
+            "commission": Amount(self.commission_bps + flat_bps + per_share_bps),
             "spread_cost": Amount(self.spread_bps, self.spread_spread_bps),
             "slippage": Amount(self.slippage_bps, self.slippage_spread_bps),
             "market_impact": Amount(impact, impact * 0.5),
@@ -248,7 +306,8 @@ class CostRegistry:
     def resolve(self, *, instrument_id: str, venue_id: str, account_class: str,
                 side: str, size_usd: float, as_of_timestamp: date,
                 purification_required: bool = False,
-                known_by: Optional[date] = None) -> RegistryCostEstimate:
+                known_by: Optional[date] = None,
+                share_price_usd: Optional[float] = None) -> RegistryCostEstimate:
         if side not in ("BUY", "SELL_TO_CLOSE"):
             raise CostRegistryMisuse(
                 f"side must be BUY or SELL_TO_CLOSE, got {side!r}. "
@@ -278,7 +337,7 @@ class CostRegistry:
                 "Overlapping schedules are a registry defect, not a tie to break.")
 
         sch = matches[0]
-        parts = sch.price(side, size_usd)
+        parts = sch.price(side, size_usd, share_price_usd=share_price_usd)
         est = RegistryCostEstimate(
             **parts,
             purification=PURIFICATION_UNRESOLVED if purification_required else None,
@@ -743,6 +802,124 @@ def fx_cross_ibkr_interim(instrument_id: str,
     )
 
 
+# US-listed equities / ibkr, TIERED plan: registered 2026-09-22 under
+# Hussain's ruling of that day ("you have my ruling with this": build the
+# per-share rule into the registry first, then a properly sized sample
+# trade measures it). Componentized, provenance per R1:
+#   commission_per_share_usd=0.0035, commission_min_usd=0.35,
+#   commission_max_frac=0.01
+#       — IBKR Pro TIERED, US stocks/ETFs, lowest volume tier (<= 300,000
+#         shares a month): USD 0.0035 a share, minimum USD 0.35 an order,
+#         maximum 1% of trade value. PUBLISHED AS READ 2026-09-22 via
+#         secondary quotations of ibkr.com (the primary page returned HTTP
+#         403 to this environment) — VERIFY against the account's own
+#         pricing page before the sample trade.
+#   venue_per_share_usd=0.0032
+#       — exchange remove-liquidity fee ~USD 0.0030 a share (NYSE/NASDAQ
+#         taker, the registry's taker convention; add-liquidity rebates
+#         NOT taken) + NSCC/DTC clearing USD 0.00020 a share (published,
+#         as read). A PRIORI on the exchange figure: venue fee tables vary
+#         by tape and order type; conservative (taker) chosen.
+#   sell_regulatory_bps=0.206
+#       — SEC Section 31 fee, USD 20.60 per million on SALES, effective
+#         2026-04-04 (PRIMARY: SEC fee rate advisory FY2026 / FINRA
+#         Information Notice 2026-03-17).
+#   sell_regulatory_per_share_usd=0.000195, sell_regulatory_cap_usd=9.79
+#       — FINRA Trading Activity Fee on SALES of covered equities,
+#         effective 2026-01-01 (PRIMARY: FINRA fee schedule).
+#   spread_bps / spread_spread_bps (per instrument)
+#       — DERIVED FROM DATA with the estimator that survived the
+#         2026-09-22 break-test (execution/spread_estimate.py): at DAILY
+#         frequency Corwin-Schultz read a planted 2-bps spread as 93 bps
+#         at 3% daily vol and Abdi-Ranaldo read it as zero — both refuted
+#         for these names; Roll (1984) on 15-minute closes recovered
+#         planted spreads within 0.3 bps. For LIQUID LISTED names Roll
+#         still reads return reversal, not bounce (AMD 21.4 bps against a
+#         one-tick quoted spread of 0.16), so the POINT is the one-tick
+#         spread USD 0.01 / price (a priori, UNRULED) and Roll-15m is the
+#         uncertainty BAND; for THIN / OTC names (ADR on OTC, median ADV
+#         under 1M shares) Roll-15m is the point and the 15m-vs-1h
+#         disagreement the band. Window 2025-09-22..2026-09-22.
+#   pass-through fees (NYSE 0.000175 and FINRA 0.00056 x commission),
+#   slippage, impact, custody: NOT modelled (stated gaps).
+#   Fractional shares: IBKR fills US fractional orders on both plans; the
+#   GBP 25 pilot buys 0.04 AMD — the USD 0.35 minimum then dominates
+#   (~106 bps a side), the #37 distortion again, disclosed.
+US_EQUITY_TIERED_RECORDED = date(2026, 9, 22)
+IBKR_US_TIERED_PER_SHARE_USD = 0.0035
+IBKR_US_TIERED_MIN_USD = 0.35
+IBKR_US_TIERED_MAX_FRAC = 0.01
+IBKR_US_VENUE_PER_SHARE_USD = 0.0032
+SEC_SECTION_31_BPS = 0.206
+FINRA_TAF_PER_SHARE_USD = 0.000195
+FINRA_TAF_CAP_USD = 9.79
+
+#: (instrument_id, spread_bps, spread_spread_bps, basis) — the 2026-09-22
+#: derivations, pinned by tests/test_cost_registry_us_equity.py.
+US_EQUITY_TIERED_SPREADS = (
+    ("AMD.US", 0.16, 21.43, "liquid listed: one tick / USD 615.52; band Roll-15m 21.43 (6,534 pairs)"),
+    ("CHRW.US", 0.65, 0.65, "liquid listed: one tick / USD 152.84; Roll-15m read 0 (no bounce visible), band = one tick"),
+    ("AIQUY.US", 14.91, 1.48, "thin OTC ADR: Roll-15m 14.91 (2,246 pairs); band |Roll-1h 16.39 - 15m|"),
+    ("ATEYY.US", 56.00, 4.18, "thin OTC ADR: Roll-15m 56.00 (2,997 pairs); band |Roll-1h 60.18 - 15m|"),
+)
+
+_US_EQUITY_STATED_GAPS = (
+    "Interim, unmeasured schedule — no live IBKR US-stock fill exists on the "
+    "tiered plan. Commission, minimum, maximum and venue fees are IBKR's "
+    "published tiered figures AS READ via secondary quotation on 2026-09-22 "
+    "(primary page unreachable from the build environment): verify before "
+    "the sample trade. SEC Section 31 and FINRA TAF are primary-sourced and "
+    "dated.",
+    "Spread is an ESTIMATE, not a quote or a fill: one tick a priori for "
+    "liquid listed names (Roll-15m recorded as the band), Roll-15m for thin "
+    "OTC names; daily-bar estimators (Corwin-Schultz, Abdi-Ranaldo) were "
+    "refuted on planted worlds and are not used. Exchange fee tables vary "
+    "by tape and order type; the taker figure is chosen a priori.",
+    "The USD 0.35 minimum dominates below ~USD 100 of notional (fractional "
+    "shares) — the flat-fee distortion of ISUS (ledger SS32) and Kraken #37; "
+    "pass-through fees on commission, slippage, market impact and custody "
+    "are not modelled (0.0, not measured at zero).",
+)
+
+
+def us_equity_ibkr_tiered(instrument_id: str, spread_bps: float,
+                          spread_spread_bps: float) -> CostSchedule:
+    """One US-listed equity's interim IBKR tiered schedule — see the
+    block comment above for componentization and provenance. Registered
+    per instrument (the registry applies no class default) so each
+    carries its own derived spread and the share price the lookup needs."""
+    return CostSchedule(
+        schedule_id=f"USEQ_{instrument_id.split('.')[0]}_IBKR_TIERED_INTERIM_UNMEASURED",
+        version="1",
+        venue="ibkr",
+        account_class="retail_spot",
+        instrument_id=instrument_id,
+        liquidity_role="taker",
+        effective_from=US_EQUITY_TIERED_RECORDED,
+        effective_to=None,
+        recorded_at=US_EQUITY_TIERED_RECORDED,
+        commission_bps=0.0,
+        commission_flat_usd=0.0,
+        spread_bps=spread_bps,
+        spread_spread_bps=spread_spread_bps,
+        slippage_bps=0.0,
+        slippage_spread_bps=0.0,
+        impact_coefficient=0.0,
+        transaction_tax_bps=0.0,
+        fx_conversion_bps=0.0,
+        custody_annual_bps=0.0,
+        typical_hold_days=0.0,
+        stated_gaps=_US_EQUITY_STATED_GAPS,
+        commission_per_share_usd=IBKR_US_TIERED_PER_SHARE_USD,
+        commission_min_usd=IBKR_US_TIERED_MIN_USD,
+        commission_max_frac=IBKR_US_TIERED_MAX_FRAC,
+        venue_per_share_usd=IBKR_US_VENUE_PER_SHARE_USD,
+        sell_regulatory_bps=SEC_SECTION_31_BPS,
+        sell_regulatory_per_share_usd=FINRA_TAF_PER_SHARE_USD,
+        sell_regulatory_cap_usd=FINRA_TAF_CAP_USD,
+    )
+
+
 def build_default_registry() -> CostRegistry:
     """The production registry.
 
@@ -760,6 +937,8 @@ def build_default_registry() -> CostRegistry:
     reg.register(isus_ibkr_tiered_interim())     # tiered plan from 2026-09-22
     for inst, spread in FX_CROSS_SPREADS:
         reg.register(fx_cross_ibkr_interim(inst, spread))
+    for inst, spread, band, _basis in US_EQUITY_TIERED_SPREADS:   # 2026-09-22
+        reg.register(us_equity_ibkr_tiered(inst, spread, band))
     return reg
 
 
