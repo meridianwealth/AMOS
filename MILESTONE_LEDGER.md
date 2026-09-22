@@ -38584,3 +38584,17 @@ starts without Hussain's word.
 
 FILES. NEW scripts/mc_size_verdict.py; artifacts/mc_size_verdict.json
 (RED on arm 3's 95% bar, kept). Nothing else changed.
+
+*Dated ruling, 2026-09-22 (F31, ratified by Hussain — "yes"):* the deferral
+of 2026-09-18 (D-1 the ten unaudited pages: trade, look, sharia, settings,
+chart, analytics, calendar, edge, shadow, work; D-2 the backend register —
+"is the ledger right?") is LIFTED for both. Method as ruled the same day:
+the walker (charter build order F40, `research/R-UPLIFT-walker.md`) is
+built first — token provenance, temporal diff, control census, total-claim
+scan, contradiction scan, heading-versus-keys against the written purpose,
+each with a plant; then one page per session, walked and judged by Claude
+(one line per section: heading asks X, keys can answer Y, gap Z or none)
+with Hussain's read after, overruling; the backend register proceeds
+through rows F32–F39 with "is this number right?" as the standing question.
+Disposition: F31 closed by ruling; F40 becomes the next BUILD, ahead of
+every page walk.
