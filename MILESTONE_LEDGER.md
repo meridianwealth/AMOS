@@ -39548,3 +39548,106 @@ plants RED. OneClick suite unchanged at **4,819 passed / 7 skipped / 0 failed** 
 touches no Python.
 
 **Open and not mine, unchanged:** F51, F52, F10, and signatures for CR-046 and CR-047.
+
+
+## Addendum 333 — THE INVARIANCE ESTIMATOR BREAK-TESTED ON 469 LIVE BOOKS: it predicts SPREAD at the theory's own exponents with a median error under 2x, and has NO power over DEPTH at all; the proposed depth estimator is refuted and a spread estimator for the whole creation universe takes its place (2026-09-22)
+
+Hussain, 2026-09-22: "break test the better approach as well." The
+better approach was Kyle & Obizhaeva's market microstructure invariance
+(Econometrica 2016) as the scaling law for carrying liquidity
+relationships from markets we can see to markets we cannot, replacing
+the hand-rolled regression I had proposed the turn before.
+
+THE TEST BED, and why it can settle the question. Kraken publishes in
+ONE public call the touch, the 24-hour volume and the daily range for
+~1,479 pairs; the estate already caches their tick sizes (fetched today
+for another purpose). After filters — online, at least USD 50,000 of
+24-hour volume and 100 trades, both a priori and UNRULED — that is 469
+instruments spanning several orders of magnitude of volume and a tick
+range from 0.36 to 5.00 bps of price, with the true answer visible.
+Volatility is Parkinson's high-low estimator (1980), the only one
+available from a single call. Invariance's testable consequences:
+spread ~ sigma^(2/3) (PV)^(-1/3) and resting depth ~ W^(1/3), with
+W = sigma x dollar volume.
+
+  ARM A — DATA INTEGRITY, RUN FIRST AND FAILED. The cheap cross-section's
+  "touch size" is NOT the same quantity as the real book's first level:
+  against the Depth endpoint, bitcoin 3.70x, ripple 8.62x, ether 1.09x,
+  and ripple's spread differs threefold (0.38 vs 1.14 bps) while
+  bitcoin's and ether's agree exactly. The pre-registered bar was an
+  order of magnitude and ripple breaks it. CONSEQUENCE, stated rather
+  than buried: every depth result below is fitted on a noisy proxy for
+  depth, so arm C's refutation is a refutation of "depth predictable
+  from what we can cheaply see", not proof that depth is unpredictable
+  from a correctly measured target. The spread results are unaffected —
+  the spread the cross-section reports is the spread the book shows.
+
+  ARM B — INVARIANCE HOLDS FOR SPREAD, AND STRIKINGLY. Fitted exponents
+  across 469 pairs: volatility +0.645 against the predicted +0.667,
+  dollar volume -0.403 against the predicted -0.333, r-squared 0.534. A
+  theory derived from equity portfolio transitions in 2016 predicts the
+  cross-section of crypto spreads to within 0.02 and 0.07 of its own
+  exponents. This is the arm that matters, and it passed.
+
+  ARM C — INVARIANCE HAS NO POWER OVER DEPTH. Fitted W exponent +0.045
+  against the predicted +0.333, r-squared 0.002. Trading activity does
+  not explain how much rests at the touch, on this target.
+
+  ARM D — OUT OF SAMPLE, the number that decides usability. Fit on a
+  random half, predict the other, multiplicative error: SPREAD median
+  1.87x, p90 4.83x, r-squared 0.566. DEPTH median 4.56x, p90 23.78x,
+  r-squared 0.000. A spread estimate wrong by a factor of two is worth
+  having where the alternative is a flat class constant; a depth
+  estimate wrong by a factor of five, and by twenty-four at the tail,
+  is not worth having at all.
+
+  ARM E — TRANSFER ACROSS A STRUCTURAL BOUNDARY. Splitting by relative
+  tick (fine median 0.36 bps, coarse 5.00 bps) and fitting across:
+  within-fine baseline 4.27x, within-coarse 3.30x, fine-predicts-coarse
+  4.94x, coarse-predicts-fine 5.35x with a p90 of 125x. Transfer costs
+  little BECAUSE the baseline is already useless — there is nothing to
+  degrade. The arm cannot vindicate transfer; it only shows the depth
+  fit fails everywhere equally.
+
+  ARM F — TICK SIZE ADDS ALMOST NOTHING. Adding relative tick to the
+  depth fit moves the median error from 4.56x to 4.07x. The literature's
+  unanimous tick-depth relationship is real but is not enough to rescue
+  a model with no explanatory power underneath it.
+
+WHAT SURVIVES AND WHAT DIES.
+  * THE DEPTH ESTIMATOR IS REFUTED. Session queue item 10, as proposed,
+    is dropped. Depth is measured or it is unknown; there is no free
+    inference from volume and volatility that stands up. That raises the
+    value of the two snapshot size fields (queue item 8), which are the
+    only cheap route to the touch quantity for equities, and it is the
+    fourth independent reason that equity depth is a purchase rather
+    than a derivation (addenda 330, 331, 332 were the first three).
+  * A SPREAD ESTIMATOR FOR THE WHOLE CREATION UNIVERSE TAKES ITS PLACE,
+    and it is worth more than the depth one would have been. The
+    creation loop judges ~700 equities and 79 fx crosses against a FLAT
+    class constant (5.51 bps a side for every equity, from
+    loop_background.CLASS_COST and t1_paper.SIDE_COST). We will never
+    subscribe to quotes for 700 names. An invariance-scaled spread
+    estimate, validated here at a median 1.87x out of sample, replaces
+    one number used for every instrument with a per-instrument estimate
+    carrying its own measured error — which is exactly the defect
+    addendum 328 named in the judge.
+  * THE PARKINSON CAVEAT: the volatility used here is a single day's
+    range. A 250-day volatility, which the estate already computes for
+    equities, should improve the fit rather than worsen it; that is a
+    stated expectation, not a measurement.
+
+RULINGS SELF-RESOLVED: the cross-section filters, the exponent
+tolerance and the error bars (all a priori, UNRULED). NOT resolved:
+whether the spread estimator replaces the flat class constant in the
+creation judge (a cost act with its own ruling, and it changes which
+cells clear the toll).
+
+SESSION QUEUE, AMENDED: item 10 (depth estimator) REFUTED and removed;
+new item 11, the invariance spread estimator for the creation universe,
+validated free, replacing the flat class constant. Item 8 (the two
+snapshot size fields) rises in value.
+
+FILES. NEW scripts/break_invariance_depth.py; artifacts/break_
+invariance_depth.json. Nothing in the estate changed: this addendum
+refutes a proposal and replaces it with a smaller one.
