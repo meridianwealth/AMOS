@@ -3772,3 +3772,101 @@ definitions on this path — `function vParts` (3382), `crew67=function`
 function" landed twice in dead code; `String(vParts).includes(...)` in the
 sweep's own environment was what located the live one. Recorded as build
 order F16 (the dead definitions are a deletion with a source check).
+
+# NEW ENTRIES — 2026-09-22, seventh session: found by THE WALKER on its first run (F40)
+
+*Each was found by `verify/walk/mc_walk.js` on the two pages already audited most — home and crew — and
+then verified by reading the site it named. None was found by reading the code, in this session or the five
+before it. `research/R-F40-walker.md` §8 carries the same list with its provenance.*
+
+## B-081 — the home page COMPUTES "723 hand-offs on the record", and the sum adds units that do not add
+
+**Basis: MEASURED** — the walker's provenance check: the token `723` appears in no leaf of the served
+ledger. `cwFindings()` runs
+
+```js
+J.reduce((a,b)=>a+b.n,0)   // J = cwJoints(), n parsed out of each joint's own sentence
+```
+
+over `L.joints`, whose four rows count **120 targeting rows**, **17 passes**, **13 strategies at the T2
+gate** and **573 findings**. 120+17+13+573 = 723. Two defects in one: the UI computes a total (charter law
+1 — the page re-projects, it never re-derives), and the total is meaningless, adding targeting rows to
+findings. The same sentence also prints "4 joints", which is honest (`J.length`).
+
+**Status: OPEN.** Fix: emit the figure if it means something, or print the four counts as they are.
+
+## B-082 — the home page's engineer lens still carries the fictional incident C10 removed from the crew page
+
+**Basis: MEASURED** — the walker's temporal diff: `42` and `1.3` do not move under either perturbation.
+
+```
+Paper trader stopped silently, 42 min   cause: enable flag outside the ruled set
+Cost model   one family at 1.3× — re-price lands   Fri
+```
+
+C10 (2026-09-20) replaced exactly these rows on the CREW page with `caIncident()` and `caDegraded()`,
+reading the harness ledger's own alarms and `L.probes`. The home page keeps its own copies, which that walk
+never saw. The walker's heading check names the same section independently: **LAST INCIDENT — ROOT CAUSE ON
+RECORD** reads no key of the crew domain.
+
+**Status: OPEN.** Fix: the two rows read `L.crewActivity.incident` and `L.probes`, as the crew page does.
+
+## B-083 — the crew page states a 15-minute deadline while the emitted deadline is 5 minutes
+
+**Basis: MEASURED** — the walker's temporal diff: `15` is static in the sentence *"a heartbeat on its
+deadline — silence for 15 min and this page screams"*, while `L.alive.deadline` reads *"5 min — 'AMOS Health
+Watcher' scheduled task; H76 data-freshness live"*. The prose contradicts the key rendered two lines above
+it.
+
+**Status: OPEN.** Fix: the sentence reads `L.alive.deadline`, or drops the figure.
+
+## B-084 — the crew page's bell badge reads 0 until the feed page has been rendered
+
+**Basis: MEASURED** — the walker renders pages in a fixed order; on a fresh load of the crew page the badge
+reads `0` while `L.posts.posts` carries four crew posts. `cOwner()` reads the module-level `POSTS`, and only
+`feedPosts()` ever fills it — so the count is right only for an operator who visited the feed first.
+
+**Status: OPEN.** Fix: the badge calls `feedPosts()` (or reads `L.posts.posts.length`) rather than a cache
+another page fills.
+
+## B-085 — "0 implemented but pinned by no test" is a dead filter: the state it looks for does not exist
+
+**Basis: MEASURED** — the page filters the vault walk for the state `implemented, pinned by no test`; the
+emitter's vocabulary is `implemented and pinned` (30), `governed by register only — no code cites it` (13),
+`no repo artefact cites it` (8). No section can ever carry the state the page asks for, so the figure is
+structurally 0 and reads as a measured zero. B-077 recorded the same class from the other side (the walk
+over-counting); this is the page's half.
+
+**Status: OPEN.** Fix: the page uses the emitter's own vocabulary, or the emitter emits the state the page
+names.
+
+## B-086 — the crew page's investor lens is four literal rows under a crew heading
+
+**Basis: MEASURED** — the walker's heading check: **THE FOUR LOOPS — EACH CHECKED BY THE NEXT** reads no
+served value of the crew domain; its four rows ("Look — finds and screens / cannot create strategies /
+separated") are literals. B-080 fixed this class on the FEED page's four non-owner lenses; the crew page's
+investor lens was not covered.
+
+**Status: OPEN.** Fix: the rows read `L.joints` and `L.probes`, as the owner lens does.
+
+## THE CENSUS — what the walker says about the twenty pages, 2026-09-22
+
+The first full walk (20 pages × 5 lenses, 1,576 findings recorded as the starting baseline) puts the
+remaining work where the register always suspected it was, and measures it for the first time:
+
+| Page | Findings | Audited before? |
+|---|---|---|
+| look | 580 | **no** (D-1) |
+| const | 255 | yes |
+| trade | 144 | **no** (D-1) |
+| edge | 95 | **no** (D-1) |
+| chart | 80 | **no** (D-1) |
+| strat | 70 | yes |
+| settings | 60 | **no** (D-1) |
+| ops | 50 | yes |
+| analytics | 45 | **no** (D-1) |
+| sharia | 40 | **no** (D-1) |
+| work, parts, rules, gaps, feed, data, home, crew, calendar | 35 or fewer each | mixed |
+
+Eight of the ten pages deferred by D-1 carry the eight largest counts outside `const`. That is the census
+the ten-page walk starts from, and the reason F40 was built before F31.

@@ -1,0 +1,318 @@
+// mc_walk.js — THE WALKER (F40; research/R-F40-walker.md, research/R-UPLIFT-walker.md).
+//
+// What it is: the standing gate that does on every page x lens what Hussain's walkthroughs of 2026-09-18 did
+// by hand. Six checks, each read from the record, none of them a grade:
+//
+//   1 PROVENANCE   every number/date in rendered text traced to a served LEAF value (or a served count, or an
+//                  identifier). An unsourced figure is a literal wearing a measurement's clothes.
+//   2 TEMPORAL     the page is rendered twice - the base ledger, then a perturbed one SERVED through the
+//                  bridge (numbers scaled, dates shifted, arrays grown, strings suffixed) and the page
+//                  reloaded, so the LIVE-ADAPTER's fetch-time copies move too. A number that survives both,
+//                  at the same site, is static: it cannot be reading the key it sits beside.
+//   3 CONTROLS     every [onclick] classified by where its handler ENDS - resolved through the named
+//                  function's own source (depth 2), so `gDo()` is judged by its body, not its name.
+//   4 CLAIMS       numeric totals (N/N, 100%) and ruled whole-population words must sit beside a served count.
+//   5 CONTRADICT   a containment phrase beside a ratio that breaches, and the converse (B-008's class).
+//   6 HEADINGS     a heading whose subject (constitution, receipts, crew, money, ...) has no served value of
+//                  its own domain in the section it heads - B-015's class, the fifth class mechanised.
+//
+// It LISTS; it never grades and never fixes. The census is the input to a page walk.
+//
+// Modes:
+//   node verify/walk/mc_walk.js                 walk, compare to the baseline, RED on any NEW finding
+//   node verify/walk/mc_walk.js --baseline      walk and WRITE the baseline (done once, deliberately)
+//   node verify/walk/mc_walk.js --mc 8          Monte Carlo: N seeds of the perturbation; the clean finding
+//                                               set must be IDENTICAL under every seed
+//   node verify/walk/mc_walk.js --plant-<x>     one planted defect; the run MUST go RED (five plants)
+//   node verify/walk/mc_walk.js --pages a,b     restrict the walk (default: all 20 pages)
+//   node verify/walk/mc_walk.js --width 390     walk at a narrow viewport (F24's gate matrix)
+"use strict";
+const fs = require("fs");
+const os = require("os");
+const path = require("path");
+const { spawn } = require("child_process");
+const { chromium } = require("playwright");
+
+const ROOT = path.join(__dirname, "..", "..");
+const UI = path.join(ROOT, "ui", "apex_v107.html");
+const BASE_L = path.join(ROOT, "state", "L.json");
+const CENSUS_DIR = path.join(__dirname, "census");
+const BASELINE = path.join(__dirname, "baseline.json");
+const PORT = process.env.WALK_PORT || "8801";
+
+const provenance = require("./lib/provenance");
+const temporal = require("./lib/temporal");
+const controls = require("./lib/controls");
+const claims = require("./lib/claims");
+const contradictions = require("./lib/contradictions");
+const headings = require("./lib/headings");
+const { tokens, isIdentifier, skeleton } = require("./lib/tokens");
+
+const argv = process.argv.slice(2);
+const has = f => argv.includes(f);
+const val = (f, d) => { const i = argv.indexOf(f); return i > -1 ? argv[i + 1] : d; };
+const WRITE_BASELINE = has("--baseline");
+const MC = parseInt(val("--mc", "0"), 10) || 0;
+const WIDTH = parseInt(val("--width", "1600"), 10);
+const PLANTS = {
+  date: has("--plant-literal-date"),
+  static: has("--plant-static-number"),
+  toast: has("--plant-toast"),
+  claim: has("--plant-claim"),
+  heading: has("--plant-heading"),
+};
+const ANY_PLANT = Object.values(PLANTS).some(Boolean);
+
+const ALL_PAGES = ["home", "trade", "chart", "ops", "feed", "rules", "crew", "gaps", "shadow", "parts",
+                   "work", "strat", "look", "analytics", "edge", "data", "sharia", "const", "calendar", "settings"];
+const PAGES = (val("--pages", "") || "").length ? val("--pages", "").split(",") : ALL_PAGES;
+const LENSES = (val("--lenses", "") || "").length ? val("--lenses", "").split(",")
+                                                 : ["owner", "engineer", "scholar", "investor", "family"];
+const SEP = " :: ";
+
+// ---------------------------------------------------------------- plants
+let uiBackup = null;
+function plant() {
+  if (!ANY_PLANT) return;
+  uiBackup = fs.readFileSync(UI, "utf-8");
+  let s = uiBackup;
+  const apply = (from, to, what) => {
+    if (!s.includes(from)) { console.error("FAIL: plant anchor absent (" + what + ")"); restore(); process.exit(1); }
+    s = s.replace(from, to);
+  };
+  // Each plant re-introduces a defect class the register recorded, at a site this walk visits.
+  if (PLANTS.date) apply("${habitChip('crew')}",
+    "${habitChip('crew')}<div class=\"gh\">Last full check 2026-09-11 14:10</div>", "literal date");
+  if (PLANTS.static) apply("<div class=\"gh\">The crew — placed in the order information flows</div>",
+    "<div class=\"gh\">The crew — 214 of 340 screened today</div>", "static number");
+  if (PLANTS.toast) apply("onclick=\"event.stopPropagation();opCtxArgs('CMD-007',{component:'${no}'},'${prbEsc(lbl)}')\">Run a check now</button>",
+    "onclick=\"event.stopPropagation();moment('Check ran')\">Run a check now</button>", "toast control");
+  if (PLANTS.claim) apply("${habitChip('crew')}",
+    "${habitChip('crew')}<div class=\"gh\">All crews all live</div>", "unpopulated claim");
+  if (PLANTS.heading) apply("<div class=\"gh\">The crew — placed in the order information flows</div>",
+    "<div class=\"gh\">The constitution, clause by clause</div>", "heading with no key of its domain");
+  fs.writeFileSync(UI, s);
+  console.log("(planted: " + Object.keys(PLANTS).filter(k => PLANTS[k]).join(", ") + ")");
+}
+function restore() { if (uiBackup !== null) { fs.writeFileSync(UI, uiBackup); uiBackup = null; } }
+
+// ---------------------------------------------------------------- bridge
+const scratch = fs.mkdtempSync(path.join(os.tmpdir(), "walk-"));
+const baseL = JSON.parse(fs.readFileSync(BASE_L, "utf-8"));
+function serve(L) { fs.writeFileSync(path.join(scratch, "L.json"), JSON.stringify(L)); }
+serve(baseL);
+plant();
+const bridge = spawn("python", [path.join(ROOT, "bridge", "serve.py")],
+  { env: Object.assign({}, process.env, { APEX_STATE_DIR: scratch, APEX_BRIDGE_PORT: PORT }), stdio: "ignore" });
+const sleep = ms => new Promise(r => setTimeout(r, ms));
+async function waitUp() {
+  for (let i = 0; i < 40; i++) {
+    try { const r = await fetch("http://127.0.0.1:" + PORT + "/l.json"); if (r.ok) return true; } catch (e) {}
+    await sleep(250);
+  }
+  return false;
+}
+function bye(code) { restore(); try { bridge.kill(); } catch (e) {} process.exit(code); }
+
+// ------------------------------------------------------- collect (in page)
+// Pure DOM work in the browser: render each page x lens and hand back text, sections and controls. Every
+// accordion is opened first - a literal hidden behind a shelf is still a literal, and the operator opens
+// them (a closed <details> contributes nothing to innerText: measured 2026-09-22).
+// Each handler is resolved through the SOURCE of the functions it names (depth 2), so a named handler is
+// judged by what it does: `gDo()` reads as nothing from its attribute and as a ledger write from its body.
+const COLLECT = function (args) {
+  const pages = args.pages, lenses = args.lenses;
+  const out = {};
+  const srcOf = function (name) {
+    try { const f = window[name]; if (typeof f === "function") return Function.prototype.toString.call(f); } catch (e) {}
+    return "";
+  };
+  const NAME_RE = /([A-Za-z_$][A-Za-z0-9_$]*)\s*\(/g;
+  // Presentation helpers are never resolved: a toast's own body repaints the page, and a repaint is not
+  // an act of the control that called it (measured 2026-09-22).
+  const PRESENTATION = /^(moment|prbEsc|lrnEsc|esc|fmt|money|hc|hcw|GH|row|shelf|lchip|sref|habitChip|NOTE)$/;
+  const namesIn = function (s) {
+    const out2 = []; let m; const re = new RegExp(NAME_RE.source, "g");
+    while ((m = re.exec(s))) out2.push(m[1]);
+    return out2;
+  };
+  for (let pi = 0; pi < pages.length; pi++) {
+    for (let li = 0; li < lenses.length; li++) {
+      const pg = pages[pi], ln = lenses[li];
+      let err = null;
+      try { PG = pg; LENS = ln; EXPANDR = {}; render(); } catch (e) { err = String((e && e.message) || e); }
+      const main = document.getElementById("main");
+      if (main) { const ds = main.querySelectorAll("details"); for (let i = 0; i < ds.length; i++) ds[i].open = true; }
+      const text = main ? main.innerText : "";
+      const sections = [];
+      if (main) {
+        const heads = main.querySelectorAll(".gh");
+        for (let i = 0; i < heads.length; i++) {
+          const h = heads[i];
+          let body = "";
+          for (let sib = h.nextElementSibling; sib; sib = sib.nextElementSibling) {
+            if (sib.classList && sib.classList.contains("gh")) break;
+            body += "\n" + (sib.innerText || "");
+          }
+          // A heading whose own siblings say nothing may head a wrapped block: fall back to its parent's text.
+          if (!body.trim() && h.parentElement) body = h.parentElement.innerText || "";
+          sections.push({ heading: (h.innerText || "").trim(), text: body });
+        }
+        const shelves = main.querySelectorAll("details.grow");
+        for (let i = 0; i < shelves.length; i++) {
+          const t = shelves[i].querySelector("summary .t");
+          if (t) sections.push({ heading: (t.innerText || "").trim().split("\n")[0], text: shelves[i].innerText || "" });
+        }
+      }
+      const ctrls = [];
+      if (main) {
+        const els = main.querySelectorAll("[onclick]");
+        for (let i = 0; i < els.length; i++) {
+          const h = els[i].getAttribute("onclick") || "";
+          let eff = h;
+          const seen = {};
+          const first = namesIn(h).slice(0, 8);
+          for (let a = 0; a < first.length; a++) {
+            const n1 = first[a];
+            if (seen[n1] || PRESENTATION.test(n1)) continue; seen[n1] = 1;
+            const s1 = srcOf(n1); eff += " " + s1;
+            const second = namesIn(s1).slice(0, 20);
+            for (let b = 0; b < second.length; b++) {
+              const n2 = second[b];
+              if (seen[n2] || PRESENTATION.test(n2)) continue; seen[n2] = 1;
+              eff += " " + srcOf(n2);
+            }
+          }
+          ctrls.push({ h: h, eff: eff.slice(0, 8000), label: (els[i].innerText || "").trim().slice(0, 50) });
+        }
+      }
+      out[pg + "|" + ln] = { text: text, sections: sections.filter(s => s.heading), controls: ctrls, err: err };
+    }
+  }
+  return out;
+};
+
+async function collectAll(page, pages, lenses) {
+  return await page.evaluate(COLLECT, { pages: pages, lenses: lenses });
+}
+
+// ---------------------------------------------------------------- checks
+function findingsFor(base, pertA, pertB, L) {
+  const f = { unsourced: [], staticNums: [], toast: [], nothing: [], claims: [], contradictions: [], headings: [], errors: [] };
+  if (base.err) f.errors.push(base.err);
+  const idx = provenance.leafIndex(L);
+  const unsourcedSet = new Set();
+  for (const u of provenance.unsourced(base.text, L)) {
+    unsourcedSet.add(u.tok + "@" + skeleton(u.ctx));
+    f.unsourced.push(u.tok + "  ·  " + u.ctx);
+  }
+  if (pertA && pertB) {
+    // Anchored on the context SKELETON (the alphabetic characters a perturbation cannot change), never on
+    // the bare value: a "0" elsewhere on the page must not make every "0" read static. And required under
+    // BOTH perturbations: "clone" catches a literal (no original value survives it), "copy" clears a
+    // legitimate count of a sub-category (which moves only when unperturbed members are added).
+    const keyOf = t => t.tok + "@" + skeleton(t.ctx);
+    const afterA = new Set(); for (const t of tokens(pertA.text)) afterA.add(keyOf(t));
+    const afterB = new Set(); for (const t of tokens(pertB.text)) afterB.add(keyOf(t));
+    for (const t of tokens(base.text)) {
+      const key = keyOf(t);
+      if (!afterA.has(key) || !afterB.has(key)) continue;   // it moved under one of them: bound
+      if (!/[0-9]/.test(t.tok)) continue;
+      if (isIdentifier(t)) continue;            // an id, not a figure
+      if (unsourcedSet.has(key)) continue;      // already listed, once is enough
+      if (!provenance.isSourced(t, idx)) continue;
+      f.staticNums.push(t.tok + "  ·  " + t.ctx);
+    }
+  }
+  for (const c of base.controls) {
+    const kind = controls.classify(c.eff || c.h, c.h);
+    if (kind === "toast") f.toast.push((c.label || "(no label)") + "  ·  " + c.h.slice(0, 90));
+    if (kind === "nothing") f.nothing.push((c.label || "(no label)") + "  ·  " + c.h.slice(0, 90));
+  }
+  for (const c of claims.unpopulated(base.text, L)) f.claims.push(c.claim + "  ·  " + c.why + "  ·  " + c.ctx);
+  for (const c of contradictions.contradictions(base.text)) f.contradictions.push(c.why + "  ·  " + c.ctx);
+  for (const h of headings.unanswered(base.sections, L)) f.headings.push(h.heading + "  ·  " + h.subject + "  ·  " + h.why);
+  return f;
+}
+
+function flatten(census) {
+  const out = new Set();
+  for (const key in census) for (const kind in census[key]) for (const item of census[key][kind]) out.add(key + SEP + kind + SEP + item);
+  return out;
+}
+
+// ---------------------------------------------------------------- main
+(async () => {
+  if (!(await waitUp())) { console.error("FAIL: bridge did not come up on port " + PORT); bye(1); }
+  const browser = await chromium.launch();
+  const page = await browser.newPage({ viewport: { width: WIDTH, height: 1000 } });
+  await page.goto("http://127.0.0.1:" + PORT + "/", { waitUntil: "load" });
+  await sleep(900);
+
+  const seeds = MC ? Array.from({ length: MC }, (_, i) => 20260922 + i * 7717) : [20260922];
+  let firstCensus = null, mcStable = true, mcDetail = "";
+
+  for (const seed of seeds) {
+    serve(baseL);
+    await page.reload({ waitUntil: "load" }); await sleep(900);
+    const base = await collectAll(page, PAGES, LENSES);
+    const pertA = temporal.perturb(baseL, seed, "clone");
+    serve(pertA.L);
+    await page.reload({ waitUntil: "load" }); await sleep(900);
+    const afterA = await collectAll(page, PAGES, LENSES);
+    const pertB = temporal.perturb(baseL, seed, "copy");
+    serve(pertB.L);
+    await page.reload({ waitUntil: "load" }); await sleep(900);
+    const afterB = await collectAll(page, PAGES, LENSES);
+    serve(baseL);
+    const pert = pertA;
+
+    const census = {};
+    for (const key of Object.keys(base)) census[key] = findingsFor(base[key], afterA[key], afterB[key], baseL);
+    if (!firstCensus) firstCensus = census;
+    else {
+      const a = flatten(firstCensus), b = flatten(census);
+      const only = [...a].filter(x => !b.has(x)).concat([...b].filter(x => !a.has(x)));
+      if (only.length) {
+        mcStable = false;
+        mcDetail = "seed " + seed + " (factor " + pert.meta.factor + ", days " + pert.meta.days + ") differs on "
+                 + only.length + ": " + only.slice(0, 3).join(" | ").slice(0, 320);
+      }
+    }
+  }
+
+  const census = firstCensus;
+  fs.mkdirSync(CENSUS_DIR, { recursive: true });
+  fs.writeFileSync(path.join(CENSUS_DIR, "census.json"), JSON.stringify(census, null, 1));
+  const counts = { unsourced: 0, staticNums: 0, toast: 0, nothing: 0, claims: 0, contradictions: 0, headings: 0, errors: 0 };
+  for (const k in census) for (const kind in counts) counts[kind] += census[k][kind].length;
+  console.log("WALK " + PAGES.length + " page(s) x " + LENSES.length + " lens(es) @ " + WIDTH + "px — "
+            + Object.keys(counts).map(k => k + " " + counts[k]).join(" · "));
+  await browser.close();
+
+  const now = flatten(census);
+  if (WRITE_BASELINE) {
+    fs.writeFileSync(BASELINE, JSON.stringify([...now].sort(), null, 1));
+    console.log("WALK BASELINE WRITTEN — " + now.size + " finding(s) recorded as the starting state");
+    bye(0);
+  }
+
+  if (MC) {
+    if (!mcStable) { console.error("MC-WALK RED — the clean finding set is NOT stable across seeds: " + mcDetail); bye(1); }
+    console.log("MC-WALK GREEN — " + MC + " seed(s): the finding set is identical under every perturbation");
+    bye(0);
+  }
+
+  if (!fs.existsSync(BASELINE)) { console.error("FAIL: no baseline. Run with --baseline once, deliberately."); bye(1); }
+  const baseline = new Set(JSON.parse(fs.readFileSync(BASELINE, "utf-8")));
+  const added = [...now].filter(x => !baseline.has(x));
+  const gone = [...baseline].filter(x => !now.has(x));
+  if (added.length) {
+    console.error("WALK RED — " + added.length + " NEW finding(s) against the baseline:");
+    for (const a of added.slice(0, 25)) console.error("  " + a.slice(0, 220));
+    bye(1);
+  }
+  console.log("WALK GREEN — no new finding; " + gone.length + " baseline finding(s) no longer present"
+            + (gone.length ? " (re-baseline deliberately once they are fixed)" : ""));
+  bye(0);
+})().catch(e => { console.error("WALK ERROR:", e && e.message); bye(1); });
