@@ -38435,3 +38435,152 @@ pinned in the interpreter memory and hit twice today: a Bash heredoc
 mangles backslashes in Python strings, and a piped pytest returns the
 pipe's exit code — patches go through files, commits gate on the real
 return code.
+
+*Dated ruling, 2026-09-22 (F28, ratified by Hussain — "keeping your new
+recommendation"):* the three estate-wide lenses (ARCHITECTURE, DOUBLE_LOOP,
+HARMONY — receipted against component 50, the harness itself) leave the
+Health crew's probe row and get their OWN row on the crew page, an "estate"
+row above the four crews, so the machine-as-a-whole verdict and each crew's
+read separately. Basis: Hussain's stated need ("check things more clearly
+and easily"); the lenses grade the whole machine, not Health's tools.
+Disposition: F28 moves from RULING to BUILD (charter: a fifth probes row;
+OneClick: `crew_projection.probes` folds component-50 receipts under an
+`estate` key rather than under HE; CR for the `probes.crews` shape).
+
+*Dated ruling, 2026-09-22 (F29, ratified by Hussain — "drop it"):* no
+single-points-of-failure register is kept. The engineer lens's stated
+absence ("no register of single points of failure is emitted; none is
+invented here") is the final state; the row is removed rather than left
+as a permanent absence line. Disposition: F29 closed by ruling; one small
+page edit folds into F9's slot.
+
+
+## Addendum 328 — THE SIZE-AWARE VERDICT, RESEARCHED AND BREAK-TESTED BEFORE PROPOSING: re-judging at every size is identical to a confidence-bound break-even computed once, the estate's own unevaluated cost door (Carver's speed limit) is the binding criterion, and the GBP 25 pilot can judge nothing at any class (2026-09-22)
+
+Hussain, 2026-09-22: "without categorizing strategy by sizing and cost
+estimation, how do we evaluate if a strategy is a pass or a fail?
+chances are the way you are testing the strategies before paper is
+wrong with this as well" and, on the proposed fix, "is there a better
+approach than this? go check with graded research and make sure you
+break test your proposal before you come back with an answer."
+
+WHAT THE PRE-PAPER VERDICT IS TODAY (read, not recalled). Every cell is
+judged net of ONE flat class cost written into the creation loop
+(loop_background.CLASS_COST: crypto 160 bps a round trip, forex 4, a
+default for everything else); the registry-backed pricer (research/
+backtest_costs.price_window) exists and the loop never calls it
+(addendum 320 loose end 1). No size enters. The G1 door
+`cost_speed_limit` (research/robustness_gate.py) — cost in SR a year
+against a family ceiling, Carver's rule — reads CANNOT_EVALUATE on 16
+of the 17 lifetime passes and on most fails ("the family ceilings are
+unmeasured, open item #36"); it evaluated on one pass (DPLM.LSE: 0.103
+SR/yr vs ceiling 0.231). The F28 block on every judged cell since
+addendum 301 records `cost_dial_bps`: the gross capture per round trip
+on the dev window, "the cost at which net capture is zero" — the
+BREAK-EVEN cost per trip, on 877 of 3,725 fails and 5 of 17 passes.
+Its distribution: equities 1d fails median 140 bps, 15m fails 30, 1h
+29; forex 8-11 at every interval; crypto 15m 18, 1h 46, 8h 326; the
+five passes with it 150-2,253. The four forex twins in paper were
+passed at 4 bps; the registry prices their crosses at 23-59.
+
+THE RESEARCH, GRADED.
+  A. Korajczyk & Sadka 2004 (J. Finance 59(3)): abnormal returns
+     decline with fund size under price impact; the BREAK-EVEN FUND SIZE
+     (zero abnormal return) is the strategy's capacity — the verdict is
+     a size, not a bit. Frazzini, Israel & Moskowitz (AQR, USD 1.7tn of
+     live executions): real costs an order of magnitude below the
+     literature's estimates, impact a function of the fraction of daily
+     volume, capacities computed per anomaly. Novy-Marx & Velikov 2016
+     (RFS 29(1)): net return = gross - turnover x effective spread
+     (Hasbrouck's Gibbs estimate); anomalies classed by turnover (< 1,
+     1-5, > 5 times a year); "most anomalies with less than 50% turnover
+     per month generate significant net spreads"; a buy/hold band is
+     the best cost mitigation (turnover -41%, costs -42%). Carver
+     (Systematic Trading; the 2020 post read today): cost per trade /
+     annualised vol = cost in SR units; turnover x that = cost SR a year;
+     "do not spend more than one third of your expected pre-cost returns
+     on costs"; exclude, do not throttle, a rule that breaches it.
+  B. What the research says the verdict should carry: a capture per
+     trip WITH its uncertainty, a turnover, the venue's cost as a
+     function of size, and a capacity — from which the viable size
+     window follows. None of it says "re-run the backtest at every
+     size"; all of it computes net = gross - turnover x cost(size).
+  D. The estate's own data: the F28 break-even per cell (above); the
+     re-judge at 33 bps (rt33_full, 1,240 crypto cells, one pass) joined
+     to the cells' recorded break-even — ten cells carry one, all ten
+     above 33, none passed at 33, and on six of the ten the door that
+     failed was `cost_speed_limit`: the speed limit (cost <= a third of
+     gross) binds before break-even does. Break-even is a NECESSARY
+     condition, not the criterion.
+
+THE BREAK-TEST (scripts/mc_size_verdict.py, seed 20260916, 4,000
+worlds, artifacts/mc_size_verdict.json). Worlds: n round trips with
+gross capture N(C, 3C) bps, C log-uniform 1-300; the venue cost by size
+cost(k) = rate + minimum/k + spread, the registry's own shape, on the
+AMD tiered curve (201 bps at USD 33, 8.1 at 1,000, 3.2 at 3,300, 1.1 at
+100,000). A = re-judge at each size (t-test of the net trips at Z =
+1.645); B = break-even point (mean > cost); B' = break-even BOUND (mean
+- Z x se > cost); the same three under the speed limit (C > 3 cost).
+  1. B' == A on every world and size, both rules — IDENTICAL verdicts:
+     the re-judge and the bound are the same statistic; the bound is
+     computed once for every size, the re-judge eight times (arm 5).
+  2. The POINT break-even disagrees with A 45% of the time within one
+     standard error of the break-even and 0% far from it — a point
+     estimate is the wrong instrument exactly where it matters.
+  3. The window: B' recovers the true viable window INSIDE the truth in
+     98.7% (n = 30) and 99.6% (n = 200) of worlds; within one grid step
+     (a factor 3.3 in notional) in 39% (n = 30) and 88% (n = 200). The
+     pre-registered 95%-within-one-step bar at n = 200 is MISSED (88%)
+     and the run is RED on it, kept: the bound is conservative by more
+     than a grid step 12% of the time at 200 trips, always on the safe
+     side. False-viable at any size: 1.3% / 0.4% (the point: 19% / 9%).
+  6. The speed limit: A_sl == B'_sl everywhere; its window is a strict
+     subset of break-even's in every world; it removes a third of the
+     break-even-viable (world, size) pairs (27% -> 18% at n = 30; 55% ->
+     38% at n = 200).
+  4. THE PILOT, with the estate's measured captures (equities 15m median
+     3.2 bps a trip, p90 8.2; forex 0.7 / 1.4; crypto 15m 6.6 / 27.6):
+     at the GBP 25 pilot NOTHING clears at ANY class — US 201 bps (the
+     1%-capped minimum), LSE 838 (the GBP 1 minimum plus the 20-bps
+     spread placeholder), fx 1,236 (the USD 2 minimum plus the
+     Corwin-Schultz spread), crypto 160 (Kraken's rate). At USD 1,000 a
+     p90 US cell clears break-even and nothing clears the speed limit;
+     at USD 5,000 the US median clears break-even and the p90 clears the
+     speed limit; LSE and fx clear nothing even at USD 33,000 on the
+     REGISTERED spreads (which addendum 326 showed are inflated
+     estimates — a quote-sampled spread is the act that could change
+     that verdict); crypto 15m clears nothing at any size at 160 bps,
+     which is why no intraday crypto cell has ever passed.
+
+THE ANSWER. Yes, there is a better approach than re-judging at every
+size, and it is already half-built: judge ONCE, gross, as today — the
+holdout trip statistics (capture per trip C_hat, its standard error,
+trips a year) become part of the verdict — then (i) the break-even
+BOUND (never the point) and (ii) the speed limit (cost <= C/3, the
+estate's own door, made evaluable by taking the family ceiling as a
+third of the cell's measured gross rather than an unmeasured figure)
+are intersected with the registry's per-instrument cost-by-size curve
+and the capacity ceiling, giving the VIABLE SIZE WINDOW as the verdict:
+"passes from USD X to its capacity at the account's tier", or "fails at
+every size". The re-judge grid (approach A) is mathematically the same
+verdict for the cost dimension at eight times the compute; it stays
+where it already lives, the weekly cost-sensitivity measurement, as
+the confirmation on real re-runs. The other G1 doors are judged once
+at the canonical size as today — the join showed sample sufficiency,
+not cost, is what fails most cells. Turnover mitigation (NMV's buy/hold
+band) is a strategy-design lever for a later line, recorded.
+
+WHAT IT CHANGES: the creation toll gate and the judge read the registry
+dial per instrument (addendum 320 loose end 1, now a line of its own);
+the four forex twins are re-scored under the registry's cost (their
+F28 predates the block; the re-score is the act that decides whether
+they stay in paper); the pilot notional per class is set from the
+window, not the other way round (GBP 25 judges nothing; ~USD 5,000 is
+where a median US intraday cell becomes judgeable); LSE and fx
+verdicts wait on quote-sampled spreads (addendum 326's tools). The
+G1 cost door turns on with the derived ceiling. All of it is ONE
+mechanism with tests, the addendum-293 method applies, and none of it
+starts without Hussain's word.
+
+FILES. NEW scripts/mc_size_verdict.py; artifacts/mc_size_verdict.json
+(RED on arm 3's 95% bar, kept). Nothing else changed.
