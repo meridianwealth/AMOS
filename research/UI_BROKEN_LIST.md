@@ -3984,3 +3984,53 @@ the skin's background reaches the page edge. `#main` has no side padding at any 
 painted 2px OUTSIDE the page container at both edges - off-canvas, showing nothing - while scrolling the
 document by 2. Removing it is a no-op for every child (the margin and padding cancel) and the page now
 measures **0px of overflow at 1600 and at 390, under both lenses**.
+
+## B-089 — the page kept a rulings register of its own, and one capital letter hid it
+
+**Basis: MEASURED** — the render gate, strengthened for F13, 2026-09-22.
+
+`const RATIFIED` held **five rulings** rendered on the rules page as *"Ratified by you — each one a
+signed diff in its day"* (owner lens) and *"YOUR RULINGS ON RECORD"* (scholar lens):
+
+```
+R-CL-26  12 Jun     Crypto majors treatment
+R-CL-19  3 May      Gold-backed tokens
+P-R33    22 Aug     Bucket seeding at checkpoints
+W-R02    yesterday  Watchdog enable-flags
+T-R01    today      The disclosure rule
+```
+
+No ledger key carries a rulings register. `L.sharia.override` says so in its own words — *"today a ruling
+changes only via a dated ledger addendum signed in session"*. Two rows are stamped `yesterday` and
+`today`, so the page asserted rulings ratified on whatever day it was opened.
+
+**This is B-070 at a second site.** B-070 removed four fixture *receipts* that rendered as verified, and
+the forbidden literal written to keep them out — `crypto majors treatment` — has never matched, because
+the page writes `Crypto` with a capital C and the test was an exact substring. The gate that exists to
+catch exactly this has read GREEN over it since the day the entry was written.
+
+**Fixed 2026-09-22 (F13).** The rows are gone; both shelves state the absence; the scholar lens renders
+`L.sharia.steps`, the screen ladder the ledger does carry. Pinned by `scripts/sweep.js` — *the page keeps
+no ruling register of its own*. The matching hole is closed for all 57 entries at once: a **distinctive**
+phrase (three or more words, eight or more characters) is now compared with case and punctuation runs
+normalised, while a short code token still requires an exact match. `research/R-F13-home-literals.md` §7
+and §8.
+
+## B-090 — the walker cannot see a relative date, a short date, or a claim with no number in it
+
+**Basis: MEASURED** — the walker's own census, before and after F13, 2026-09-22.
+
+Twenty pages by five lenses, and `rules|owner`, `rules|scholar` and `home|family` reported **identical
+findings before and after** B-089's five fabricated ruling rows were deleted and the family lens's
+unconditional *"Everything is okay."* was bound to `L.status`. It saw none of it:
+
+| Missed | Why |
+|---|---|
+| `yesterday`, `today` as dates | a relative stamp carries no digits, and the provenance check reads numbers |
+| `12 Jun`, `3 May`, `22 Aug` | a date with no year is not matched as a figure |
+| "Everything is okay." | a qualitative claim about the whole estate names no key and sits beside no ratio, so neither the claims check nor the contradictions check applies |
+
+The third is the register's own most common defect class, which makes it the one worth building.
+
+**Status: OPEN** (build order **F55** — an eighth walker check: a claim about state that names no key).
+The other two are recorded as stated limitations of the six text checks rather than as separate rows.

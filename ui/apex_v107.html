@@ -1107,7 +1107,7 @@ const L={
  asOf:'Tue 3 Sep, 09:52',
  money:{total:13420,goal:100000,month:980,pace:18},
  status:'on-track',
- heartbeats:{total:10,missed:0,lastIncident:'yesterday 14:10 · resolved · cause: config flag — now under ruling'},
+ heartbeats:{total:10,missed:0,lastIncident:'fixture seed · no incident record until the bridge answers'},
  tasks:[
   {do:'Name 10 currencies and 10 commodities',wy:'The paperwork is stuck without them. Only you may choose money scope.',t:'2 min'},
   {do:'Approve the speed-label rule',wy:'One tap. Reports get sharper.',t:'1 tap'},
@@ -1129,9 +1129,9 @@ const L={
    a signed input — the completeness rule of §3b. */
 function render_pages(){return Object.assign(L,{
  tick:'render_pages · 09:52:04 · ledgers → L · 26 sections · one file, re-read each tick',
- alive:{deadline:'15 min — record ALV-D1',median:'6 m 40 s',worst:'11 m 12 s (2 Sep)'},
+ alive:{deadline:'fixture seed · the deadline comes from the watcher record',median:'fixture seed',worst:'fixture seed'},
  goal:{version:'GC-3',visionGaps:1,deskQ:'Milestone 3 has no done-measure date — is £25k a target or a consequence?',
-  milestones:[['First matured verdicts','Sep 16','done-measure: 41 verdicts scored, channel precision on file'],
+  milestones:[['First matured verdicts','fixture seed','done-measure: verdicts scored, channel precision on file'],
    ['First live pilot','on T2 gate','done-measure: one class live · reconciliation clean 5 days'],
    ['£25k in book','undated — vision gap','done-measure: money ledger crosses, after fees']],
   transitions:[['Paper → Pilot','gate: scholar per-class sign-off + drill pass'],['Pilot → Ramp','gate: 30 clean reconciliation days + ramp review']]},
@@ -1249,12 +1249,18 @@ const PEEK={
  habit:{t:'Why this shortcut?',m:'You opened that page 3+ times from here — it learned your path.',n:'From choices only, stored on this device. Forget it any time in the menu. When something necessary is pending, necessity speaks first.',b:'Understood'},
  pricex:{t:'Live price',m:'From the vetted venue, tick by tick.',n:'Practice orders fill at the worse side, on purpose.',b:'Why pessimistic'},
  fire:{t:'Trending up',m:'Higher highs on the daily bars.',n:'The machine only acts when price crosses its fire line.',b:'Show the line'},
- money:{t:'Your money',m:'All pots together, after fees.',n:'Practice money. Real trading needs one signature.',b:'The route to real'},
- pace:{t:'About 18 months',m:'To £100k. A range, not a promise.',n:'Your signature speed is the biggest dial.',b:'Make it faster'},
- ok:{t:'Nothing broken',m:'10 parts, 10 heartbeats, all alive.',n:'Nothing switches off silently — the scream deadline is the Alive checker\u2019s own record ALV-D1 (15 min), measured: median 6 m 40 s, worst 11 m 12 s.',b:'See the board'},
- status:{t:'On track',m:'The plan is working.',n:'One thing slows us: papers waiting for your signature.',b:'See what would change it'},
- worst:{t:'Worst month: −4.2%',m:'The designed ceiling is −8%.',n:'If a month ever passes the ceiling, everything stops and you are told first.',b:'How risk is held'},
- verd:{t:'Test results',m:'41 strategies under exam.',n:'First verdicts Sep 16. Waiting is the honest part.',b:'See the dates'}};
+ /* F13 (2026-09-22): money, pace, ok and status were deleted here. pk() is called with six of the
+    ten keys and never with these four, so no operator could open them - and between them they carried
+    "10 parts, 10 heartbeats" (L.parts has 6, L.heartbeats.total is 5), a 15-minute scream deadline
+    (L.alive.deadline reads 5 min) and a measured median and worst (L.alive reads 5.0 min for both).
+    Dead code stating five wrong figures is a deletion, not a binding. */
+ /* F13: these two are FUNCTIONS because PEEK is built while L is still the embedded fixture - an
+    object literal would capture the seed, not the served ledger. Both popups contradicted the very rows
+    they open from: the row read L.perf.worst (-0.1% worst paper leg) beside a popup claiming a worst
+    month of -4.2%, and the row read L.verdicts.due (none scheduled, no maturation store) beside a popup
+    claiming 41 strategies under exam and first verdicts Sep 16, with L.strategies holding 8. */
+ worst:()=>({t:'Worst so far',m:L.perf.worst+' — designed ceiling: '+L.perf.ceiling,n:'A breach stops everything and you are told first.',b:'How risk is held'}),
+ verd:()=>({t:'Test results',m:(Array.isArray(L.strategies)?L.strategies.length:0)+' strategies on the book.',n:'First verdicts: '+String((L.verdicts&&L.verdicts.due)||'no verdict store')+'.',b:'Understood'})};
 /* per-lens ranking weights over the SAME changes list — one truth, many lenses */
 /* v67 §5.4 — lens weights are PREFERENCE RECORDS per user: forgettable, never truth. Multi-user needs nothing rebuilt — another user is another record. */
 const PREF={user:'hussain',kind:'preference-record',forgettable:true,
@@ -1290,7 +1296,7 @@ function moment(txt){const m=document.getElementById('mom');m.textContent=txt;m.
 
 /* ---- peek: one line of meaning, one of now, one button ---- */
 let pkEl=null;
-function pk(ev,k){ev.stopPropagation();closePk();const p=PEEK[k];if(!p)return;
+function pk(ev,k){ev.stopPropagation();closePk();const e=PEEK[k];const p=(typeof e==='function')?e():e;if(!p)return;
  pkEl=document.createElement('div');pkEl.className='peek';pkEl.setAttribute('role','dialog');pkEl.setAttribute('aria-label',p.t);
  pkEl.innerHTML=`<h4>${p.t}<span onclick="closePk()">✕</span></h4><p class="m">${p.m}</p><p>${p.n}</p><button class="btn t s" onclick="closePk()">${p.b} →</button>`;
  document.body.appendChild(pkEl);pkEl.style.display='block';
@@ -1303,11 +1309,11 @@ document.addEventListener('keydown',e=>{if(e.key==='Escape'){closePk();sheet(fal
 
 /* ---- helpers ---- */
 const row=(t,sub,v,vc,on,cls)=>`<div class="row ${cls||''}" ${on||''} tabindex="0"><span class="t">${t}${sub?`<small>${sub}</small>`:''}</span>${v?`<span class="v ${vc||''}">${v}</span>`:''}<span class="c">›</span></div>`;
-const HC_BAD=/\b(red|halt|fail|failed|drift(ed)?|orphan|broken|breach(ed)?|stale|missing|refused|unresolved|overdue|collapse|dead|danger|critical)\b/i;const HC_GOOD=/\b(green|pass(ed|ing)?|aligned|in\s+force|clean|calm|healthy|nominal|current|resolved|vindicated|on\s+track|on\s+target|holding|steady)\b/i;const HC_WATCH=/\b(watch|provisional|pending|maturing|not\s+graded|unmeasured|interim|draft|due|attention|not\s+reporting)\b/i;function hc(v){v=String(v==null?'':v);if(HC_BAD.test(v)&&!/\b(no|nothing|0|zero)\s+\w*\s*(red|fail|drift|orphan|breach)/i.test(v))return 'dn';if(HC_WATCH.test(v))return 'wa';if(HC_GOOD.test(v))return 'up';return 'wa';}function hcw(v){const c=hc(v);return c==='dn'?'ALERT':c==='up'?'OK':'WATCH';}
+const HC_BAD=/\b(red|halt|fail|failed|drift(ed)?|orphan|broken|breach(ed)?|stale|missing|refused|unresolved|overdue|collapse|dead|danger|critical)\b/i;const HC_GOOD=/\b(green|pass(ed|ing)?|aligned|in\s+force|clean|calm|healthy|nominal|current|resolved|vindicated|on[\s-]+track|on\s+target|holding|steady)\b/i;const HC_WATCH=/\b(watch|provisional|pending|maturing|not\s+graded|unmeasured|interim|draft|due|attention|not\s+reporting)\b/i;function hc(v){v=String(v==null?'':v);if(HC_BAD.test(v)&&!/\b(no|nothing|0|zero)\s+\w*\s*(red|fail|drift|orphan|breach)/i.test(v))return 'dn';if(HC_WATCH.test(v))return 'wa';if(HC_GOOD.test(v))return 'up';return 'wa';}function hcw(v){const c=hc(v);return c==='dn'?'ALERT':c==='up'?'OK':'WATCH';}
 const rankedChanges=lens=>L.changes.map(c=>({...c,s:c.tags.reduce((a,t)=>a+(W[lens][t]||0),0)})).sort((a,b)=>b.s-a.s);
 
 /* ---- guide (owner only): the interface leads ---- */
-function guide(){if(GIX>=L.tasks.length)return `<div class="gcard"><div class="gdone"><b>All done.</b>Nothing needs you. The machine is working.<br>Next check: Friday 17:00.</div></div>`;
+function guide(){if(GIX>=L.tasks.length)return `<div class="gcard"><div class="gdone"><b>All done.</b>Nothing needs you. The machine is working.<br>Next check: ${(PREF.checkins[PREF.checkins.length-1]||['—'])[0]}.</div></div>`;
  const g=L.tasks[GIX];
  return `<div class="gcard"><div class="k">DO THIS NOW · ${GIX+1} of ${L.tasks.length} · ${g.t}</div>
  <div class="do">${g.do}</div>${GWHY?`<div class="wy">${g.wy}</div>`:''}
@@ -1387,7 +1393,7 @@ function vInvestor(){const p=L.perf;
 function vFamily(){const m=L.money;
  return `
  <div class="hero" style="padding-top:26px;text-align:center">
- <div style="font-size:15px;color:var(--mut);margin-bottom:10px">Everything is okay.</div>
+ <div style="font-size:15px;color:var(--mut);margin-bottom:10px">${hc(L.status)==='up'?'Everything is okay.':'The machine says: '+String(L.status).replace(/[-_]/g,' ')+'.'}</div>
  <div class="n" style="font-size:40px">£${m.total.toLocaleString()}</div>
  <div class="sub" style="margin-top:12px;font-size:14px">Ringfenced. Practice money.<br>Nothing moves without two signatures.</div></div>
  <div class="gh" style="text-align:center;margin-top:26px">If anything ever happened to Hussain</div>
@@ -1950,12 +1956,12 @@ const MANDATE=[['No leverage','the hard line (CA-001) \u2014 exposure never exce
  ['The universe is open, per class','spot and any cash class you admit \u2014 each through the checklist: venue adapter, three witnesses, kill path, Sharia screen, signed CR'],
  ['No shorting, ever','CA-002 \u2014 borrowed exposure is refused in every wrapper; the sell side is exits only, so reduce-only is law'],
  ['Derivatives: only if the screen approves','CA-002 \u2014 an unleveraged derivative class is admissible only where the Sharia screen approves the class itself, at 1\u00d7 exposure, through the same checklist'],['Screen on touch','every instrument screened at the moment of every order'],['The scholar\u2019s gate','real money moves only after an independent signature'],['Append-only','every action recorded; nothing deleted, ever']];
-const RATIFIED=[
- {id:'R-CL-26',t:'12 Jun',txt:'Crypto majors treatment',plain:'How BTC, ETH, SOL are screened and held'},
- {id:'R-CL-19',t:'3 May',txt:'Gold-backed tokens',plain:'Vaulted-gold claims allowed; purification rules attached'},
- {id:'P-R33',t:'22 Aug',txt:'Bucket seeding at checkpoints',plain:'New strategy groups start only at Friday checkpoints'},
- {id:'W-R02',t:'yesterday',txt:'Watchdog enable-flags',plain:'No process switch can flip without a signed input — born from the silent-stop incident'},
- {id:'T-R01',t:'today',txt:'The disclosure rule',plain:'Sources cited on claims; edges may be embargoed with stated release dates; errors never'}];
+/* F13 (2026-09-22): five invented rulings deleted - B-070's fabrication at its second site. The gate's
+   entry for it ("crypto majors treatment") missed this one by a single capital letter. No ledger key
+   carries a rulings register; L.sharia.override says a ruling changes only by a dated ledger addendum
+   signed in session. Two of the five were stamped 'yesterday' and 'today', so the page asserted rulings
+   ratified on whatever day it was opened. The shelves below state the absence instead. */
+const RATIFIED=[];
 let PENDR=[
  {id:'P-R34',tt:'Label every strategy by its speed',wy:'Zero cost. Every pass-rate and cost report splits by speed automatically.',
   del:'Strategies carry no speed classification.',add:'Every strategy is labelled fast / daily / slow at birth; all reports split by this label.',st:0},
@@ -1993,7 +1999,7 @@ function rOwner(){const standing=ORDERS.filter(o=>o.kind==='standing'&&o.st!=='c
  <div class="gh">The mandate — carved, never editable</div>
  <div class="grp">${MANDATE.map(m=>`<div class="rl2"><span class="lock">🔒</span><span class="u">${m[0]}<small>${m[1]}</small></span></div>`).join('')}</div>
  <div class="gh">Ratified by you — each one a signed diff in its day</div>
- <div class="grp">${RATIFIED.map(r=>`<div class="rl2"><span class="u">${r.txt}<small>${r.plain}</small></span><span class="id">${r.id} · ${r.t}</span></div>`).join('')}
+ <div class="grp">${RATIFIED.length?RATIFIED.map(r=>`<div class="rl2"><span class="u">${r.txt}<small>${r.plain}</small></span><span class="id">${r.id} · ${r.t}</span></div>`).join(''):`<div class="rl2"><span class="u">No ruling record is emitted<small>a ruling changes only by a dated, signed ledger addendum — the page keeps no list of its own</small></span><span class="id">stated absence</span></div>`}
  ${standing.map(o=>`<div class="rl2"><span class="u">Weekly £${o.amt} ${o.sym.split('-')[0]}<small>your standing order — a rule like any other · revoke on Trade</small></span><span class="id">${o.id}</span></div>`).join('')}</div>
  <div class="gh">Receipts &amp; corrections — nothing is ever scrubbed</div>
  ${/* B-070 / A2 (2026-09-18): one list stood here and it was the in-file fixture on the live page. Two
@@ -2018,8 +2024,9 @@ function rEngineer(){return `
  <div class="grp mono">${RCP.slice(0,4).map(r=>row(r.id,r.what,['queued','applied','verified'][r.st],r.st===2?'up':null)).join('')}</div>`;}
 function rScholar(){return `
  <div class="brief"><b>Your precedents govern; the architecture enforces</b></div>
- <div class="mand"><h4>YOUR RULINGS ON RECORD</h4>
- ${RATIFIED.filter(r=>r.id.startsWith('R-CL')).map(r=>`<div><span>✓</span><b>${r.id}</b> — ${r.txt}: ${r.plain}.</div>`).join('')}
+ <div class="mand"><h4>THE SCREEN, AS THE LEDGER CARRIES IT</h4>
+ ${(L.sharia&&Array.isArray(L.sharia.steps)&&L.sharia.steps.length)?L.sharia.steps.map(st=>`<div><span>✓</span><b>${st[0]}</b> — ${st[1]}.</div>`).join(''):`<div><span>·</span>No screen ladder is emitted — nothing is claimed here.</div>`}
+ <div><span>·</span>No ruling record is emitted: a ruling changes only by a dated, signed ledger addendum.</div>
  <div><span>✓</span>Every order re-screens against these at the moment of execution — policy is enforced by the gate, not by promise.</div></div>
  <div class="gh">Awaiting nothing from you here</div>
  <div class="grp">${row('The two pending items are operational','speed labels and a licence-renewal autonomy step — neither touches compliance','owner\u2019s desk')}</div>

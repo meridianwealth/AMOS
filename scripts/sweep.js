@@ -837,6 +837,36 @@ const T=`;var FP="__FILE__";(function(){
  ok(h.indexOf('Instrument classes')>=0&&h.indexOf('screen first')>=0,'sharia chapter carries the class-admission table');
  ok(h.indexOf('Shorting / borrowed exposure')>=0,'sharia chapter states the shorting refusal');
  PG='rules';render();ok(document.getElementById('main').innerHTML.indexOf('No shorting, ever')>=0,'mandate card carries the shorting ruling');
+ /* ---- F13 (2026-09-22): the home page's literals, and the class behind them ---- */
+ /* 1. The family lens must state the estate's own word. It said "Everything is okay." unconditionally
+       while L.status read "attention" and the Correct checker was failing. */
+ (function(){var sv=L.status;
+  L.status='attention';PG='home';LENS='family';render();var a=document.getElementById('main').innerHTML;
+  ok(a.indexOf('Everything is okay')<0&&a.indexOf('attention')>=0,'family lens: a not-ok estate is not called okay');
+  L.status='on-track';render();var b=document.getElementById('main').innerHTML;
+  ok(b.indexOf('Everything is okay')>=0,'family lens: an ok estate still reads plainly');
+  L.status=sv;LENS='owner';})();
+ /* 2. No explainer may be unreachable. Four of ten were opened from nowhere and between them carried
+       five figures that contradicted L.parts, L.heartbeats and L.alive. A dead explainer is where a
+       fabrication survives, so the invariant is that every key has a call site. */
+ (function(){var called={};var re=new RegExp("pk\\\\(\\\\s*\\\\w+\\\\s*,\\\\s*'([a-z]+)'\\\\s*\\\\)","g"),m;
+  while((m=re.exec(html))!==null)called[m[1]]=1;
+  ok(Object.keys(called).length>0,'the explainer call-site scan finds call sites at all');
+  var dead=Object.keys(PEEK).filter(function(k){return !called[k];});
+  ok(dead.length===0,'every explainer is reachable \u2014 no dead PEEK entry'+(dead.length?' ('+dead.join(', ')+')':''));})();
+ /* 3. The two live explainers read the keys their own rows render. Before F13 the popup on
+       "Worst month so far" claimed -4.2% against a row reading L.perf.worst, and the popup on
+       "Evidence maturity" claimed 41 strategies under exam against an L.strategies of 8. */
+ (function(){var w=(typeof PEEK.worst==='function')?PEEK.worst():PEEK.worst;
+  ok(String(w.m).indexOf(String(L.perf.worst))>=0,'the worst-month explainer reads L.perf.worst');
+  var v=(typeof PEEK.verd==='function')?PEEK.verd():PEEK.verd;
+  ok(String(v.m).indexOf(String(L.strategies.length)+' strategies')>=0,'the verdict explainer counts L.strategies');})();
+ /* 4. No ruling register of the page's own. B-070 removed the fixture receipts and missed the same
+       fabrication in RATIFIED, whose entry on the render gate missed by one capital letter. Two of its
+       five rows were stamped 'yesterday' and 'today', so the page ratified rulings on any day it opened. */
+ ok(RATIFIED.length===0,'the page keeps no ruling register of its own \u2014 a ruling is a ledger addendum');
+ /* 5. The guide card names no weekday. PREF.checkins carries times and no day. */
+ ok(!(new RegExp("Next check: (Mon|Tue|Wed|Thu|Fri|Sat|Sun)")).test(html),'the guide card invents no weekday');
  (function(){var fn=(new RegExp('apex_v([0-9]+)[.]html')).exec(FP);
   var tg=(new RegExp('build tag">v([0-9]+)<')).exec(html);
   var tl=(new RegExp('<title>APEX v([0-9]+)')).exec(html);

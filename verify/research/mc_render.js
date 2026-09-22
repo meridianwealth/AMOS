@@ -71,6 +71,25 @@ const PAGES = ["home", "feed", "ops", "parts", "rules", "const", "strat",
 
 // Literals this session removed. Any reappearance is a regression, whatever
 // the ledger says — each was a fabricated value, not a formatting choice.
+// F13 (2026-09-22): a forbidden literal must not be able to miss its target by one character.
+// MEASURED: three distinctive entries were listed as removed and were still in the page -
+// "measured median 6 m 40 s" against "measured: median 6 m 40 s" (a colon), "YESTERDAY 14:10, RESOLVED"
+// against "yesterday 14:10 - resolved" (case and a dash), "verdicts, Sep 16" against "verdicts','Sep 16".
+// A list that matches nothing reads exactly like a list that is doing its job, which is why this went
+// unseen. Both sides are normalised - lower-cased, every run of non-alphanumerics collapsed to one space
+// - before the containment test. This can only ever make the lists catch MORE, never less.
+const norm = t => String(t).toLowerCase().replace(/[^a-z0-9]+/g, " ").trim();
+// Loose matching is for PROSE, whose punctuation drifts - not for a code token, whose punctuation IS the
+// pattern. MEASURED 2026-09-22: normalising every entry made `eta:'~` match the bare word "eta" and
+// `'41 effective'` match teaching prose that uses the figure as an example, neither of which is the
+// defect the entry names. A phrase earns the loose test only at three alphanumeric words and eight
+// alphanumeric characters - the same floor that found the three real near-misses.
+const distinctive = lit => {
+  const w = norm(lit).split(" ").filter(Boolean);
+  return w.length >= 3 && w.join("").length >= 8;
+};
+const hasLit = (hay, lit) => hay.includes(lit) || (distinctive(lit) && norm(hay).includes(norm(lit)));
+
 const FORBIDDEN = [
   ["13% of the road",            "B-006/B-034 fixture-constant progress"],
   ["first verdicts Sep 16",      "B-007 fabricated verdict date"],
@@ -413,7 +432,30 @@ async function pr1(page, rng){
     await settle(page);
     // B-071: the mode sheet (header chip, every page) renders only when opened — open it so
     // its kill board is inside the scan, then close it so the rest of the page is unchanged.
-    const txt = await page.evaluate(() => { let ms = ""; try { modeSheet(); ms = document.getElementById("modesheet").innerText; modeSheet(); } catch (e) {} return document.body.innerText + "\n" + ms; });
+    // F13: an explainer popup renders only when the operator taps the row it belongs to, so a scan of
+    // document.innerText cannot see it - the same shape as the mode sheet above, and the same remedy.
+    // Every PEEK entry is opened, read and closed. MEASURED before this existed: "first verdicts Sep 16"
+    // had been on the FORBIDDEN list since B-007 and the gate was GREEN with the literal one tap away.
+    const txt = await page.evaluate(() => {
+      let ms = "";
+      try { modeSheet(); ms = document.getElementById("modesheet").innerText; modeSheet(); } catch (e) {}
+      let pks = "";
+      try {
+        const ev = { stopPropagation() {}, target: { getBoundingClientRect: () => ({ left: 0, bottom: 0 }) } };
+        // `const PEEK` at top level is a global LEXICAL binding, reachable by name but never a window
+        // property - `window.PEEK` reads undefined and the loop would silently do nothing.
+        const P = (typeof PEEK !== "undefined") ? PEEK : {};
+        for (const k of Object.keys(P)) {
+          try {
+            pk(ev, k);
+            const el = document.querySelector(".peek");
+            if (el) pks += "\n" + el.innerText;
+            closePk();
+          } catch (e) {}
+        }
+      } catch (e) {}
+      return document.body.innerText + "\n" + ms + "\n" + pks;
+    });
 
     // PR1a scans EVERY page, not home alone: the --plant-rcp plant stayed GREEN on 2026-09-18 because
     // the fixture receipts live on the records page and only home was read. A harness that cannot
@@ -421,7 +463,7 @@ async function pr1(page, rng){
     const txtAll = t === 0 ? await page.evaluate(async (pages) => { let acc = ""; for (const pg of pages) { try { nav(pg); } catch (e) {} await new Promise(r => setTimeout(r, 80)); acc += "\n" + document.body.innerText; } try { nav("home"); } catch (e) {} return acc; }, PAGES) : "";
     // PR1a — forbidden literals
     for (const [lit, why] of FORBIDDEN)
-      if (txt.includes(lit) || txtAll.includes(lit)) fail("PR1a", `trial=${t}: forbidden literal "${lit}" on screen (${why})`);
+      if (hasLit(txt, lit) || hasLit(txtAll, lit)) fail("PR1a", `trial=${t}: forbidden literal "${lit}" on screen (${why})`);
 
     // PR1b — computed surfaces
     const expectPct = L.money.goal > 0 ? Math.round(100*L.money.total/L.money.goal) + "%" : "not set";
@@ -1164,7 +1206,7 @@ async function pr25(page){
     .replace(/\/\*[\s\S]*?\*\//g, " ")      // block comments — the fix notes quote the literals
     .replace(/(^|[^:])\/\/.*/g, "$1 ");     // line comments (naive on purpose; a containment scan)
   for (const [lit, why] of FORBIDDEN_SRC)
-    if (uiSrc.includes(lit)) fail("PR1a-src", `forbidden source pattern "${lit}" present (${why})`);
+    if (hasLit(uiSrc, lit)) fail("PR1a-src", `forbidden source pattern "${lit}" present (${why})`);
   const rng = mulberry32(SEED);
   try {
     await pr1(page, rng);

@@ -612,3 +612,35 @@ at 390**, OneClick suite **4,819 passed / 7 skipped / 0 failed**. Next: F13, F16
 F21, F15, F17, then F26/F27, then the four remaining learners (edge map regime
 weights first) and the ten-page walk, one page per session, each starting from its
 census.
+
+*Dated update, 2026-09-22, same session (OneClick addendum 352):* **F13 done, and
+it was four times larger than its row.** Read `research/R-F13-home-literals.md`
+before the next literal row: the method that found the extra was reading what
+SURROUNDS a named literal, and strengthening the gate FIRST so its holes are
+proven by a RED rather than asserted.
+
+What it found beyond the four literals it was given: two live explainer popups
+contradicting the very rows they open from; four dead explainers carrying five
+wrong figures; **B-089**, a five-row rulings register of the page's own with two
+rows stamped `yesterday` and `today` — B-070 at a second site, hidden its whole
+life because the forbidden literal missed by one capital letter; and `hc()`
+never returning "up" because the good-words regex wanted `on track` while the
+emitter writes `on-track`.
+
+**Two gate holes are closed.** PR1a now opens, reads and closes every explainer
+popup (B-071's lesson, applied to the surface it was never applied to). Both
+forbidden lists now compare a **distinctive** phrase — three or more words,
+eight or more characters — with case and punctuation runs normalised, while a
+short code token still requires an exact match. That split was not guessed: the
+first version fired on three entries that named no defect, and the rule that
+separates prose from a code token is the one the near-miss scan used.
+
+**Open, named, measured: F55 / B-090** — the walker reported identical findings
+before and after this build on the three pages it changed. It cannot see a
+relative stamp, a short date, or a qualitative claim about the whole estate.
+The third is the register's most common class and is worth an eighth check.
+
+Baseline: sweep **427/0**, audit GREEN, check_contract GREEN at 1.12.0 (71
+required keys), mc_render **GREEN PR1–PR25**, walk **GREEN at 1600 and 390**,
+OneClick suite **4,819 / 7 / 0**. Next: F16, F21, F15, F17, then F26/F27 and
+F55.
