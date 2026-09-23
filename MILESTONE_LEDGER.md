@@ -40513,3 +40513,133 @@ RULINGS AWAITED, Hussain's:
 FILES. NEW `scripts/mc_tiered_cost_pass_rate.py`,
 `artifacts/mc_tiered_cost_pass_rate.json`. Nothing in `adaptive_apex/`
 changed.
+
+
+## Addendum 362 — THE QUESTION ACTUALLY ASKED: of 100 strategies that ARE pass-worthy, TODAY'S COST MODELLING FAILS 32 — eleven AMD, eleven CHRW and ten bitcoin, and 22 of 90 even if maker turns out unreachable; the registry plus a maker schedule fails ZERO, but adding fabric's measured estimation error takes it back to 29, which contradicts addendum 356 and the reason is the margin (2026-09-23)
+
+Hussain, 2026-09-23, correcting me: "what did I ask you to do? I asked for
+a montecarlo with planted strategies which are 100% eligible for paper
+engine. What i'm tryng to establish is how many pass worthy strategies get
+failed by our cost modelling."
+
+**HE IS RIGHT AND ADDENDUM 361 ANSWERED A DIFFERENT QUESTION.** That run
+drew captures from the estate's real distribution and measured a PASS
+RATE, which describes the POPULATION. It cannot answer "what does the
+model get wrong", because a strategy that fails there may simply have had
+no edge. 361's findings about the set swapping and the forex constant
+stand on their own; it is just not an answer to this. This addendum is.
+
+THE CONSTRUCTION, and it is the whole instrument. All 100 strategies are
+ELIGIBLE BY CONSTRUCTION: each sits on one of the nine priceable
+instruments, at the correct size, with a gross capture per trip that
+EXCEEDS THE TRUE COST of trading it, asserted in code before any model
+runs. So PASS is the right answer for all 100, and **every failure below
+is a false negative — a pass-worthy strategy killed by cost modelling.**
+
+TRUTH = THE CHEAPEST COST THE VENUE WOULD ACTUALLY CHARGE THIS ACCOUNT
+TODAY. If the venue would let us trade it profitably, it is eligible, and
+a model saying otherwise is wrong. Crypto: Kraken MAKER at the current
+rung, 40 bps a side, MEASURED live 2026-09-23 (addendum 360) — taker at
+160 is a ROUTING CHOICE, not the instrument's cost. Everything else: the
+registry's own `price()`. A sensitivity arm re-runs truth at TAKER,
+because maker's reachability is an open ruling and the count must be
+reported under both readings.
+
+      BTC-USD        crypto   USD  1,000     80.00 bps RT (taker 160.00)
+      AMD.US         equity   USD 12,171      1.24
+      CHRW.US        equity   USD  4,947      3.35
+      AIQUY.US       equity   USD  2,011     38.32
+      ATEYY.US       equity   USD  1,489    120.20
+      ISUS           equity   USD  5,000     50.00
+      CHFSGD.FOREX   forex    USD  5,000     31.42
+      CHFZAR.FOREX   forex    USD  5,000     49.14
+      MXNZAR.FOREX   forex    USD  5,000     66.90
+
+**THE ANSWER:**
+
+      model                                    FAILED of 100   where
+      A  creation judge, flat today                32   32%   crypto 10, equity 22
+      B  paper engine, flat today                  32   32%   crypto 10, equity 22
+      C  registry as registered (taker only)       10   10%   crypto 10
+      D  registry + a MAKER schedule                0    0%   none
+      E  D + fabric's measured estimation error    29   29%   equity 16, forex 13
+
+**TODAY'S COST MODELLING FAILS ONE PASS-WORTHY STRATEGY IN THREE.** And it
+is the same 32 at both gates, so a strategy that survives creation meets
+the identical error again at paper. By instrument:
+
+      AMD.US    11 killed   true cost  1.24 bps RT, charged 11.02
+      CHRW.US   11 killed   true cost  3.35 bps RT, charged 11.02
+      BTC-USD   10 killed   true cost 80.00 bps RT, charged 160.00
+
+Nothing is killed on AIQUY, ATEYY, ISUS or the fx crosses — their true
+costs are ABOVE the flat constant, so the constant is too generous there,
+not too harsh. The 32 are entirely the cheap instruments being overcharged
+and bitcoin being routed as taker.
+
+**C ISOLATES THE MAKER GAP EXACTLY.** The registry priced per instrument
+and per size fails 10, and all ten are crypto, because Kraken's only
+registered schedule is taker. So of today's 32, twenty-two are fixed by
+pricing per instrument and ten need the maker schedule. Two separate
+builds, and the arithmetic says which buys what.
+
+**E IS THE UNCOMFORTABLE ROW AND IT CONTRADICTS ADDENDUM 356.** That
+addendum measured fabric's 1.87x spread-estimation error as costing 1.4
+percentage points of false negatives. Here the same error takes the count
+from 0 to 29. Both are correct and the difference is the MARGIN:
+
+  * 356 planted a wide capture distribution, so most strategies sat far
+    from their cost threshold and an error in the estimate changed nothing.
+  * This run plants every strategy at a median 30% margin over its true
+    cost, deliberately, because a generous margin would hide every false
+    negative by construction. On a THIN-MARGIN population a 1.87x spread
+    error easily pushes a strategy under.
+  * And the mechanism is visible in where E fails: **equity 16 and forex
+    13, crypto ZERO.** Crypto's cost is a FEE, known exactly. Equity and
+    fx costs are mostly SPREAD, which is the estimated leg. The error
+    hurts precisely the instruments whose cost it actually governs.
+
+  THE HONEST READING OF THE TWO TOGETHER: fabric's estimate is good enough
+  where strategies clear their costs comfortably, and not good enough to
+  adjudicate marginal ones. That argues for the estimate to be used with
+  its error band rather than as a point figure — a strategy inside the
+  band is UNDECIDED, not failed. Neither addendum proposed that and it is
+  the design consequence of the pair.
+
+**SENSITIVITY — IF MAKER IS NOT REACHABLE.** Ten of the 100 are eligible
+only at maker, so under taker truth 90 remain eligible:
+
+      A  creation judge, flat        22 of 90 fail   24.4%
+      B  paper engine, flat          22 of 90        24.4%
+      C  registry as registered       0 of 90         0.0%
+      D  registry + maker             0 of 90         0.0%
+      E  D + estimation error        29 of 90        32.2%
+
+  So **even on the pessimistic reading, today's modelling kills a quarter
+  of pass-worthy strategies**, and the entire remaining loss is the flat
+  constant overcharging AMD and CHRW. The maker question changes the size
+  of the prize, not whether there is one.
+
+LIMITATIONS, STATED. ISUS and the three fx crosses carry
+`impact_coefficient=0.0`, so their cost curve has no interior minimum
+(addendum 361) and a mid-grid size is used; their "true cost" is a cost at
+a chosen size, not a curve bottom. The margin distribution is CHOSEN A
+PRIORI and UNRULED, and it is the single most influential constant here —
+a fatter margin lowers every false-negative count, a thinner one raises
+them. The 32 for today's judge is robust to it, because AMD and CHRW are
+overcharged by 3x and 9x and no plausible margin hides that; E's 29 is
+NOT robust to it and should be read as "the error matters at the margin",
+not as a rate.
+
+RULINGS AWAITED, Hussain's:
+  * The two builds C and D buy, separately: 22 of the 32 from pricing per
+    instrument, 10 from registering a maker schedule.
+  * Whether a cost estimate inside its own error band returns UNDECIDED
+    rather than FAIL. It is the design consequence of 356 and 362 read
+    together and neither proposed it.
+  * The forex constant, still open from 361 and pointing the other way:
+    the flat 4.00 bps is too GENEROUS against measured 31 to 67.
+
+FILES. NEW `scripts/mc_cost_model_false_negatives.py`,
+`artifacts/mc_cost_model_false_negatives.json`. Nothing in
+`adaptive_apex/` changed.
