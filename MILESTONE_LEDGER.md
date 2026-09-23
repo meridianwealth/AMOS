@@ -41759,3 +41759,173 @@ and materially wrong in the OTHER direction for the spread convention.
 FILES. Nothing changed. Two dated corrections to addendum 366's build
 steps; two new defects recorded; one open operator call surfaced rather
 than re-asked.
+
+
+## Addendum 371 — DEFECTS 3, 4, 5, 8, 9, 10, 11 AND 13 RESEARCHED AND BREAK-TESTED IN ONE PASS: three new build items, four closed by fixes already entered, one closed with no build, and defect 12 BLOCKED by R3 — plus the sharpest single number of the whole sweep, the judge charging forex 4.00 bps where paper charges 58.90 (2026-09-23)
+
+Hussain, 2026-09-23: "take every defect in the sequence and do thorough
+research analysis on what the best fix is. break test your proposal before
+adding it to the build order... do them all in one shot and keep adding
+things in the build order."
+
+Defects 1, 2, 6 and 7 were already through this gate (addenda 365, 369,
+370, 368). This addendum takes the remaining eight in one pass.
+`scripts/break_paper_defects_3_to_13.py`, arms pre-registered in its
+docstring.
+
+### ARM 3 — DEFECT 3. CONFIRMED, and more precisely than I had it
+
+Charged round trip for the same instrument, by gate:
+
+      instrument      creation judge    paper engine    registry
+      BTC-USD             160.00           11.02*       160.00
+      AMD.US               11.02           11.02          1.24
+      ATEYY.US             11.02           11.02        120.20
+      ISUS                 11.02           11.02         55.20
+      MXNZAR.FOREX          4.00           58.90         66.90
+
+**MY EARLIER STATEMENT WAS IMPRECISE AND THE MEASUREMENT CORRECTS IT.** I
+said the two gates fail the same strategies. On equities the two flat
+gates AGREE with each other at 11.02 and both disagree with the registry
+by up to 11x (AMD 1.24, ATEYY 120.20). So for equity defect 3 is "both
+gates wrong the same way", not "wrong differently".
+
+**The exception is forex and it is the sharpest number in the whole
+sweep: the creation judge charges 4.00 bps round trip where the paper
+engine charges 58.90 — a 14.7x disagreement between two gates in the same
+pipeline, on the same instrument, both live.** A cell can therefore clear
+creation and be destroyed by paper for no reason but which module it
+happens to be standing in. That makes the forex constant, already open
+from addendum 361, the highest-value single correction available.
+
+  \* The BTC row is an artifact of probing with the REGISTRY's id and is
+  labelled rather than quietly dropped: the live runner receives
+  `BTC-USD.CC` from the universe and classifies it correctly. What the row
+  demonstrates is defect 4/5 — the registry's own id for bitcoin resolves
+  to the EQUITY cost in the paper path.
+
+  DISPOSITION: no new item. One cost surface, read by all three gates, is
+  build-order steps 8, 9 and 10 and it closes this.
+
+### ARM 4/5 — DEFECTS 4 AND 5. ONE ROOT CAUSE, THREE CANDIDATES, ONE SURVIVES
+
+Root cause, established: the registry's `instrument_id` namespace and the
+universe's namespace disagree, so `asset_class_of` returns None for
+**`BTC-USD` and `ISUS`** — the only two registered ids without a class
+suffix. The second cost table and the two-way ternary exist solely to work
+around those two.
+
+  **(a) RENAME THE REGISTRY IDS — REFUTED.** It would break every dated
+  schedule id, the scorecard rows, the paper state files and the T2 dial's
+  lookups. Those are APPEND-ONLY stores; a rename is a rewrite of history,
+  which the estate forbids.
+
+  **(b) AN OVERRIDE MAP — REFUTED on the estate's own rule.** It creates a
+  SECOND mapping from instrument to class beside `asset_class_of`, which
+  is the R-002 shape.
+
+  **(c) `CostSchedule` DECLARES ITS OWN ASSET CLASS — SUPPORTED.**
+  MEASURED: `CostSchedule` has no such field today. The registry is
+  already the authority on a registered instrument, so it should carry the
+  class rather than have it inferred from the spelling of an id.
+  `asset_class_of` stays as the fallback for unregistered instruments, and
+  **the second cost table and the ternary both delete themselves** — which
+  is the test of a real fix rather than a patch.
+
+### ARM 8 — DEFECT 8. CONFIRMED, AND ALREADY CLOSED
+
+      AMD.US    buy  0.517  sell  0.727   +40.7%
+      ATEYY.US  buy 59.947  sell 60.250    +0.5%
+      BTC-USD, ISUS, MXNZAR                 0.0%
+
+The asymmetry is real, is entirely the sell-side SEC Section 31 and FINRA
+TAF legs, and is 40.7% on the cheapest instrument we hold. Candidate D
+takes `side` as a parameter and therefore expresses it. DISPOSITION: no
+new item, and it is recorded so that a fix to defect 1 which dropped the
+side parameter would not leave it silently open.
+
+### ARM 9 — DEFECT 9. THE FIX IS SAFE, MEASURED AGAINST THE REAL LEDGER
+
+CANDIDATE: a pending decision expires after ONE BAR of its own interval,
+because the decision was explicitly for the next bar.
+**REPLAYED AGAINST THE LIVE STATE LEDGER: observed pending-to-execution
+gaps are 128 at zero days and 3 at one day. A one-bar expiry would have
+dropped ZERO trades that actually happened.**
+
+  AND A TRAP THE REPLAY EXPOSED, stated because it would have shipped a
+  wrong rule: **the gap is measured in CALENDAR DAYS against a daily
+  series. An intraday strategy's bar is shorter, so the rule must expire
+  in BARS OF THE STRATEGY'S OWN INTERVAL, never in days.** A day-based
+  expiry would let an 8-hour cell sit three bars stale and call it fresh.
+
+### ARM 13 — DEFECT 13. LATENT, AND THE NUMBERS AGREE
+
+`break_impact_answer.py:139` re-derives the piecewise rule inline. Tested
+both branches against the imported function:
+
+      walking the book   imported 83.7521   inline 83.7521   agree
+      inside the touch   imported  1.0000   inline  1.0000   agree
+
+**So the duplication has not yet cost a figure.** The fix is a one-line
+import and the defect is latent rather than live. It matters because it is
+the R-002 shape sitting inside the module built to close an R-002-shaped
+gap, and the next edit to either copy is where it starts to cost.
+
+### ARM 11 — DEFECT 11. NO BUILD, AND THE REASONING IS THE DISPOSITION
+
+`hold_px` is dead state. Three options, and both active ones are worse
+than leaving it:
+  * REMOVE — changes the shape of an APPEND-ONLY state row. Every
+    historical snapshot carries the key; a reader of old rows would see it
+    vanish mid-file.
+  * USE — the equity path deliberately marks to the previous CLOSE, not to
+    the hold price. Using `hold_px` would change every equity curve, which
+    is a measurement change dressed as a cleanup.
+  * **LEAVE AND DOCUMENT — chosen.** No behaviour changes and the next
+    reader is told it is not load-bearing.
+
+### DEFECT 12 — BLOCKED BY R3, AND IT CANNOT BE A BUILD STEP YET
+
+Addendum 370 established that the registry is the only module charging a
+FULL spread per side, refuted against our one real equity fill by a factor
+of 18 in absolute error. But **two passing tests pin the zeros and the
+convention**, and neither declares a retirement intent. R3 is explicit:
+where a check appears wrong, that is §46.3's repair route with its own
+evidence and its own ruling, **never taken in the same act as a build.**
+So defect 12 is researched, evidenced, and **awaiting a ruling — not
+entered as a build step.** Entering it would be the exact violation R3
+names.
+
+### BUILD ORDER — THREE NEW ITEMS
+
+  **28. `CostSchedule` DECLARES ITS OWN ASSET CLASS.** Closes defects 4
+  and 5 together. Pinned by: both `BTC-USD` and `ISUS` resolve without
+  `asset_class_of`; `t1_paper.SIDE_COST` and the two-way ternary in
+  `scripts/t1_paper_run.py` are DELETED, not shadowed, and their absence
+  is asserted; `asset_class_of` still classifies an unregistered
+  instrument.
+
+  **29. A PENDING DECISION EXPIRES AFTER ONE BAR OF ITS OWN INTERVAL.**
+  Closes defect 9. Pinned by: the three observed one-day gaps still
+  execute; a planted two-bar gap does NOT; and the expiry is counted in
+  bars of the strategy's interval, asserted by an intraday case that a
+  day-based rule would wrongly admit.
+
+  **30. THE PIECEWISE RULE IS IMPORTED, NOT RE-DERIVED.** Closes defect
+  13. Pinned by: the script's figures are unchanged (they already agree),
+  and a grep-style test that the rule has exactly one implementation.
+
+  Closed by items already entered: defect 3 (steps 8-10), defect 8 and
+  defect 10 (step 10, candidate D). Closed with no build: defect 7
+  (addendum 368), defect 11 (this addendum). Awaiting a ruling: defect 2's
+  capital call (addendum 369), defect 6's standing operator call (addendum
+  370), defect 12's §46.3 repair.
+
+RULINGS AWAITED, all Hussain's, none new: the three already on the record.
+**The forex constant is the one I would take first** — 4.00 bps against a
+paper engine charging 58.90 and a registry measuring 66.90 on the same
+instrument is the largest internal contradiction found in this sweep.
+
+FILES. NEW `scripts/break_paper_defects_3_to_13.py`,
+`artifacts/break_paper_defects_3_to_13.json`. Nothing in `adaptive_apex/`
+changed.
