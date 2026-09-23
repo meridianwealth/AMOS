@@ -40387,3 +40387,129 @@ SESSION BUILD ORDER, two items added and explicitly NOT built:
 
 FILES. Nothing changed in `adaptive_apex/`. One dated strike applied in
 place to addendum 359.
+
+
+## Addendum 361 — 100 STRATEGIES ON THE NINE PRICEABLE INSTRUMENTS: the pass rate goes 6% to 15%, but the HEADLINE IS THAT THE SET SWAPS ENTIRELY — today's six passes are all forex admitted at a cost 6 to 15 times too low, the tiered model's fifteen are all equity that the flat constant was hiding, and the median capture the estate's own search produces is 4.0 bps a trip (2026-09-23)
+
+Hussain, 2026-09-23: "can you run a simulation with 100 planted strategies
+for the correct size and instruments which we know are qualified for paper
+engine to see what %age of strategies gets a pass/ fail with this tiered
+cost model"
+
+WHAT "QUALIFIED" WAS TAKEN TO MEAN, fixed before the numbers existed.
+Qualified INSTRUMENT = one of the NINE the registry carries a dated
+schedule for; every other instrument raises `CostScheduleAbsent` by design
+and cannot be priced at all. CORRECT SIZE = the bottom of the instrument's
+own cost curve. PLANTED STRATEGY = a gross capture per trip drawn from the
+**REAL EMPIRICAL DISTRIBUTION** the creation loop has already recorded —
+24,771 crypto, 608 equity and 676 forex positive captures in
+`data/loop_state/bg_progress.jsonl`, not an invented distribution. Drawing
+from cells that PASSED would give a sample of 17; drawing from refused
+cells with POSITIVE capture is exactly the population the question is
+about, namely strategies the search found that make money before costs.
+
+THE NINE, AND WHAT THE REGISTRY CHARGES ROUND TRIP AT THAT SIZE:
+
+      BTC-USD        crypto   USD  1,000    160.00 bps
+      AMD.US         equity   USD 12,171      1.24 bps
+      CHRW.US        equity   USD  4,947      3.35 bps
+      AIQUY.US       equity   USD  2,011     38.32 bps
+      ATEYY.US       equity   USD  1,489    120.20 bps
+      ISUS           equity   USD 50,000     50.52 bps
+      CHFSGD.FOREX   forex    USD 50,000     24.22 bps
+      CHFZAR.FOREX   forex    USD 50,000     41.94 bps
+      MXNZAR.FOREX   forex    USD 50,000     59.70 bps
+
+THE PASS RATE, 100 strategies, toll multiple 1.0:
+
+      flat constant (today)                     6 pass    6.0%
+      tiered, crypto at taker now  0.8000%     15 pass   15.0%
+      tiered, crypto at taker next 0.6000%     15 pass   15.0%
+      tiered, crypto at taker best 0.0500%     22 pass   22.0%
+      tiered, crypto at maker now  0.4000%     16 pass   16.0%
+      tiered, crypto at maker next 0.3000%     17 pass   17.0%
+      tiered, crypto at maker best 0.0000%     27 pass   27.0%
+
+**BUT THE PASS RATE IS THE LEAST INTERESTING NUMBER HERE, BECAUSE THE SET
+SWAPS.** By class:
+
+      flat constant       crypto 0/12    equity  0/55    forex 6/33
+      tiered, taker now   crypto 0/12    equity 15/55    forex 0/33
+      tiered, maker now   crypto 1/12    equity 15/55    forex 0/33
+
+Today's six passes are ALL FOREX. The tiered model's fifteen are ALL
+EQUITY. Not one strategy passes both gates. This is not "the same set plus
+more" — it is a different set, and both halves of the swap are the flat
+constant being wrong in opposite directions at once:
+
+  * THE SIX FOREX PASSES TODAY ARE FALSE POSITIVES. The judge charges
+    forex 4.00 bps round trip. The registry's measured figures are 24.22,
+    41.94 and 59.70 — **6 to 15 times higher.** At the real cost not one
+    of the six clears. The estate has been admitting fx strategies that
+    cannot pay, and the fx crosses were the classes the T2 dial could not
+    even judge before addendum 291.
+  * THE FIFTEEN EQUITY PASSES WERE HIDDEN. AMD and CHRW really cost 1.24
+    and 3.35 bps round trip against the flat 11.02, so the flat constant
+    was charging them roughly 3 to 9 times too much and killing everything
+    they produced.
+
+  Per instrument, the tiered model is STRICTER on six of nine and looser
+  on only two:
+
+      AMD.US        1.24 vs  11.02   LOOSER
+      CHRW.US       3.35 vs  11.02   LOOSER
+      BTC-USD     160.00 vs 160.00   same (the flat IS the schedule)
+      AIQUY.US     38.32 vs  11.02   STRICTER  3.5x
+      ISUS         50.52 vs  11.02   STRICTER  4.6x
+      ATEYY.US    120.20 vs  11.02   STRICTER 10.9x
+      CHFSGD       24.22 vs   4.00   STRICTER  6.1x
+      CHFZAR       41.94 vs   4.00   STRICTER 10.5x
+      MXNZAR       59.70 vs   4.00   STRICTER 14.9x
+
+  So the rise from 6 to 15 is NOT the model being more permissive. It is
+  the model being right, and the two instruments it frees outnumbering the
+  seven it correctly tightens.
+
+**THE SOBERING NUMBER, and it is the one that should govern expectations.
+The median planted capture is 4.0 bps a trip** (min 0.2, max 103.3), drawn
+from the estate's own 26,055 recorded positive captures. Against that
+distribution only the very cheapest instruments can support anything: AMD
+at 1.24 bps round trip can, ATEYY at 120.20 never will, and BTC at 160
+cannot at any rung short of maker-best. The estate's search is producing
+tiny edges, and no cost model can rescue a 4 bps edge from a 160 bps fee.
+That is a statement about the SEARCH, not about the cost work.
+
+TWO HARNESS LIMITATIONS, STATED RATHER THAN LEFT TO BE FOUND.
+  * **"CHEAPEST SIZE" IS DEGENERATE FOR FOUR OF THE NINE.** ISUS and the
+    three fx crosses all solved to USD 50,000, the TOP of the grid,
+    because the registry's `price()` carries `impact_coefficient=0.0` for
+    them — with no impact term the flat fee amortises forever and cost
+    falls monotonically with size. Their "cheapest size" is therefore just
+    "the largest size offered", not a real minimum. The four US equities
+    have measured curves (addendum 332) and are unaffected. Any size-aware
+    verdict must not read these four as having found a bottom.
+  * **THE REGISTRY CHARGES A FULL SPREAD PER SIDE, BY DELIBERATE
+    CONVENTION, AND IT IS DOCUMENTED** — the fx block comment says so in
+    terms: *"Full estimated spread charged PER SIDE — deliberately
+    conservative, same convention as ISUS's entry."* NOT a defect. But it
+    means the registry's round-trip cost carries TWO full spreads where
+    addendum 332's cost curves charged a half-spread per side, i.e. one
+    full spread. That is why ATEYY reads 120.20 here and 71.5 there. The
+    two conventions are both defensible and they are NOT interchangeable;
+    a reader comparing the figures without knowing this would conclude one
+    of them is wrong.
+
+RULINGS AWAITED, Hussain's:
+  * The fx cost is the sharpest item: six strategies pass today at 4.00
+    bps against measured costs of 24.22 to 59.70. Either the judge's forex
+    constant is corrected to the registry, or it is knowingly left
+    admitting strategies that cannot pay.
+  * Whether the full-spread-per-side conservatism stays. It doubles the
+    spread leg of every round trip and it is currently the difference
+    between ATEYY reading 120 and 71.5.
+  * Whether an impact term is registered for ISUS and the fx crosses, without
+    which no cheapest size exists for them.
+
+FILES. NEW `scripts/mc_tiered_cost_pass_rate.py`,
+`artifacts/mc_tiered_cost_pass_rate.json`. Nothing in `adaptive_apex/`
+changed.
