@@ -41177,7 +41177,7 @@ FILES. Nothing changed. This addendum records a defect and enters three
 build-order items.
 
 
-## Addendum 367 — FIVE NEW PAPER-ENGINE DEFECTS FROM A DELIBERATE SWEEP, and the first is LIVE and bad: five of thirteen paper strategies have NO SCORECARD ROW and the tester never creates one, so their paper life accumulates into a score that is permanently deferred — a layer BELOW addendum 299's finding, not the same one (2026-09-23)
+## Addendum 367 — FIVE NEW PAPER-ENGINE DEFECTS FROM A DELIBERATE SWEEP, and the first ~~is LIVE and bad~~ [DOWNGRADED TO COSMETIC 2026-09-23, addendum 368]: five of thirteen paper strategies have NO SCORECARD ROW and the tester never creates one, so a score column nobody reads goes unwritten ~~their paper life accumulates into a score that is permanently deferred~~ — a layer BELOW addendum 299's finding, not the same one (2026-09-23)
 
 Hussain, 2026-09-23: "can you take every defect in the sequence and do
 thorough research analysis on what the best fix is. break test your
@@ -41201,9 +41201,15 @@ holds 13 strategies; cross-referencing them:
         S-BG-10924, S-BG-11265, S-BG-12567
       and S-BG-14325, admitted 2026-09-23, makes six.
 
-**Their paper score reads `score=None` and is deferred forever, because
+~~**Their paper score reads `score=None` and is deferred forever, because
 the tester by design never creates a scorecard row.** They run, they hold
-state, they accumulate a paper life, and none of it can be recorded.
+state, they accumulate a paper life, and none of it can be recorded.~~
+**STRUCK 2026-09-23, same day, addendum 368: NOTHING is lost. The score
+is recorded in the telemetry store — the five hold 631 period rows
+between them — and it reads as the scorer's declared refusal for ZERO
+VARIANCE, because their equity has never moved. The scorecard column
+that cannot be written has no readers. Defect 7 is COSMETIC, closed
+with no build, and the ruling raised below is WITHDRAWN.**
 
 **AND ALL FIVE ARE AMONG THE SEVEN THAT HAVE NEVER TRADED** (addendum
 364). That overlap is not proven causal and is not claimed to be — but it
@@ -41286,3 +41292,114 @@ until something may.
 
 FILES. Nothing changed. This addendum records five defects found by
 reading the engine and its stores.
+
+
+## Addendum 368 — DEFECT 7 RESEARCHED AND CLOSED WITH NO BUILD, because my own severity claim was WRONG: the score is not lost at all, it sits in 631 telemetry period rows, the scorer refuses it for ZERO VARIANCE because those strategies have never traded, and the scorecard column it cannot write has no readers — so defect 7 is cosmetic and its cause is the starvation already recorded (2026-09-23)
+
+Hussain's instruction was research and a break-test per defect before
+anything is added to the build order. Defect 7 is the first taken through
+that, and the exercise refuted my own statement of it. **Nothing is added
+to the build order for defect 7.**
+
+### WHAT I CLAIMED, AND IT IS STRUCK
+
+Addendum 367 said of defect 7: *"their paper life accumulates into a
+score that is permanently deferred"*, and called it LIVE and bad.
+~~permanently deferred~~ — **STRUCK 2026-09-23, same day. The score is
+not deferred into nothing and nothing is lost.**
+
+### THE RESEARCH, INSIDE THE ESTATE, IN THE ORDER IT UNPICKED THE CLAIM
+
+  **1. THE REFUSAL IS THE BOUNDARY WORKING, NOT A DEFECT.** The grey
+  writer's own words: *"The tester never CREATES rows — the creation loop
+  owns row existence; a missing row goes back through intake
+  verification, not around it."* That is a deliberate, correct ownership
+  rule. So the defect could not be "let the tester create rows"; it had
+  to be upstream.
+
+  **2. UPSTREAM HAD A MECHANISM AND IT USED TO FIRE.** `testing/intake.py`
+  halts and files an `intake_mismatch` lesson. MEASURED: **746 such
+  lessons exist**, all dated 2026-09-11, covering S-BG-7685, 7900, 7903
+  and 8878 — strategies that HAVE scorecard rows today. The mechanism
+  worked for them. **And ZERO lessons mention any of the five
+  unscoreable strategies.**
+
+  **3. WHY IT STOPPED FIRING, with the dates.** Intake's halt conditions
+  now test the CREATION LEDGER, not the scorecard — its own comment says
+  *"The ledger is the authority (2026-09-18)"*, which is addendum 298's
+  change. The admission dates line up exactly:
+
+      scoreable, have a row     passed 2026-08-30 to 2026-09-09
+      unscoreable, no row       passed 2026-09-17, 09-18, 09-22
+
+  Addendum 299 diagnosed 298's consequence for READERS. **Nobody
+  diagnosed its consequence for WRITERS: intake stopped requiring a
+  scorecard row while the grey writer went on requiring one.** The
+  proximate cause is that the scorecard is populated by a regeneration
+  step whose only prompt was intake's halt, and the prompt was removed.
+
+  **4. AND THEN THE CLAIM COLLAPSED. The score is not lost.** MEASURED:
+  every one of the thirteen has period rows in
+  `data/tester/telemetry.jsonl`, which is where `running_score` is
+  actually recorded. **The five without scorecard rows have 631 period
+  rows between them.** The scorecard's `F25 Running score` column has, on
+  a re-measurement today, ZERO readers — addendum 299's finding still
+  holds. So the write that cannot happen is a write to a column nobody
+  reads, of a number already stored somewhere that is read.
+
+  **5. AND THE REASON THERE IS NO NUMBER IS NOT THE ROW AT ALL.** Their
+  stored score is the declared refusal, verbatim: *"T1:
+  paper_running_score refused — fewer than 20 equity points or zero
+  variance; a score on a handful of bars is noise wearing a number."*
+  They have 134 to 146 equity points each, far past twenty. **So it is
+  ZERO VARIANCE — their equity is exactly 1.0000 and has never moved,
+  because they have never traded.** The proof that the scorecard row is
+  irrelevant to this: S-BG-7685 and S-BG-7900 DO have scorecard rows and
+  their score is the same refusal, for the same reason.
+
+### THE BREAK-TEST OF MY OWN PROPOSED FIXES, ALL FIVE REFUTED OR MOOT
+
+  A. Let the tester create the row — REFUTED by the ownership rule in 1.
+  B. Restore intake's scorecard check — REFUTED: it re-couples intake to
+     the scorecard that addendum 298 deliberately decoupled, and it would
+     fix a write nobody reads.
+  C. Turn the deferred write into a work order — MOOT: a work order about
+     an unread column is noise, and the estate's own receipt-findings
+     machinery would be filing it forever.
+  D. Creation writes the row on pass — MOOT for the same reason, and it
+     would put creation on the workbook's critical path for no reader.
+  E. Stop writing the score to the scorecard entirely — SUPPORTED BY THE
+     EVIDENCE and still not proposed here, because it is addendum 299's
+     open question and not defect 7's. 299 recorded the columns' lack of
+     readers as a diagnostic with nothing changed; that disposition
+     stands and R2 says do not re-ask it.
+
+### DISPOSITION: DEFECT 7 IS DOWNGRADED TO COSMETIC AND CLOSED
+
+It is a failed write to a column with no readers, of a number that is
+recorded elsewhere, on strategies whose actual problem is that they have
+never traded — which is addendum 364's starvation, already the top item.
+**Fixing defect 7 would change nothing an operator or a gate can see.**
+Nothing enters the build order.
+
+**WHAT REMAINS TRUE AND WORTH KEEPING** from the investigation, because it
+is a real asymmetry even if its consequence is cosmetic today: **the two
+ends of the tester pipeline check different books.** Intake verifies the
+creation ledger; the grey writer verifies the scorecard. Nothing
+guarantees the second follows the first. It is harmless while the
+scorecard has no readers, and it becomes a real defect the moment anything
+reads those columns again — so it is recorded here as a condition, not as
+a work item.
+
+**AND THE SCORER'S REFUSAL IS CORRECT BEHAVIOUR**, worth saying plainly
+because it looks like a failure in the runner's output. It refuses to put
+a Sharpe on a flat line. That is the same no-silent-zero discipline the
+registry uses, reaching the scorer, and it should not be softened to let
+a starving book look scored.
+
+RULINGS: none awaited. The ruling I raised in addendum 367 — whether the
+tester may create a scorecard row — is WITHDRAWN, because the answer does
+not matter. That withdrawal is the point of doing the research before
+proposing the build.
+
+FILES. Nothing changed. One dated strike applied in place to addendum 367.
