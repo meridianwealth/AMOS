@@ -40238,10 +40238,14 @@ the TradeVolume response and already prints tier headroom as
 "next tier N bps at 30-day volume V"; `scripts/venue_fee_measure.py` is
 already wired into the daemon as a daily loop (addendum 327, built on
 Hussain's own instruction "because kraken has tiered costs as well"). It
-needs the read-only Kraken key in the daemon's environment and does not
-have it: the seven rows in the measurements ledger are ALL public-quote
-spreads, with no fee row at all. **So this is not a build. It is one
-credential and one call.**
+~~needs the read-only Kraken key in the daemon's environment and does not
+have it~~ — **STRUCK 2026-09-23, same day, addendum 360: the key IS in
+`.env` (56 and 88 characters); the reader only ever looked at
+`os.environ` and never loaded it.** The seven rows in the measurements
+ledger are ALL public-quote spreads, with no fee row at all, for that
+reason. **So this is not a build and not a credential. It is one gap
+between where the secret lives and where the reader looks — and the
+ladder has now been READ (addendum 360).**
 
 ONE CLAIM OF HIS I CANNOT CORROBORATE, stated rather than assumed either
 way. "We've just done a small order to test cost" — the newest Kraken
@@ -40287,3 +40291,99 @@ RULINGS AWAITED, Hussain's:
 
 FILES. Nothing changed in `adaptive_apex/`. Three dated strikes applied in
 place to addendum 357 per the append-only rule.
+
+
+## Addendum 360 — THE LADDER READ LIVE, AND THE FINDING IS NOT THE TIER: the key was in `.env` the whole time and the reader only ever looked at the process environment, the next taker rung is 60 bps not the 26 I guessed, and MAKER AT TODAY'S TIER IS 40 bps A SIDE — half the taker cost, available now with no volume at all, and the registry carries no maker schedule (2026-09-23)
+
+Hussain, 2026-09-23: "the key is already there since you can fetch and
+place and close orders correct?" — YES, and addendum 359's claim that this
+needed "one credential" is struck. Then: "so then?" So I read it.
+
+THE DEFECT WAS NEVER A MISSING CREDENTIAL. `KRAKEN_API_KEY` (56
+characters) and `KRAKEN_API_SECRET` (88 characters) are both in `.env` and
+have been. `scripts/venue_fee_measure.py` reads them off the process
+environment and **never loads `.env`**, so in any process that does not
+already carry them the fee arm silently falls through to the public-quote
+arm. That is why all seven rows in the measurements ledger are spreads
+with no fee row, and why the nightly COST DRIFT line has been reading
+SKIPPED. One gap between where the credential lives and where the reader
+looks, and it hid the single most decision-relevant number in the cost
+programme.
+
+THE MEASUREMENT, live from Kraken's own TradeVolume endpoint, run_on
+2026-09-23, XXBTZUSD, a query that cannot trade:
+
+      30-day volume  USD 54.16      (was 26.96 on 2026-08-05, §29)
+      tier_volume    0.00000        still the BOTTOM rung
+      nextvolume     USD 2,500.00
+
+      TAKER   fee 0.8000%   nextfee 0.6000%   minfee 0.0500%
+      MAKER   fee 0.4000%   nextfee 0.3000%   minfee 0.0000%
+
+MY A PRIORI SWEEP IN ADDENDUM 359 WAS WRONG ON EVERY ROW BELOW THE
+MEASURED ONES, which is why that addendum labelled them UNRULED rather
+than reporting them as fact. I guessed the next rung from Kraken's
+generally published retail schedule at 26 bps a side. **It is 60.** That
+public schedule does not apply to this account. Struck, and replaced by
+measurement — 73,178 real crypto toll refusals, each re-judged against its
+OWN recorded gross capture per trip, not a model:
+
+      TAKER now    0.80%   RT 160 bps  ->       0 cells clear (  0.0%)
+      TAKER next   0.60%   RT 120 bps  ->     996 cells       (  1.4%)
+      TAKER best   0.05%   RT  10 bps  ->  13,995 cells       ( 19.1%)
+      MAKER now    0.40%   RT  80 bps  ->   2,337 cells       (  3.2%)
+      MAKER next   0.30%   RT  60 bps  ->   3,378 cells       (  4.6%)
+      MAKER best   0.00%   RT   0 bps  ->  24,771 cells       ( 33.9%)
+
+**THE FINDING IS NOT THE TIER. IT IS THE LIQUIDITY ROLE.** Reaching USD
+2,500 of 30-day volume buys 996 cells, which is almost nothing: the next
+taker rung is still 120 bps round trip and still eats nearly everything.
+But **maker at TODAY's rung, with no volume change and nothing to earn, is
+40 bps a side — exactly half the taker cost, 80 bps round trip, clearing
+2,337 cells against taker-now's zero.** The registry holds a taker
+schedule for Kraken and no maker schedule at all. The estate has been
+charging the worst rate, on the worst rung, of the more expensive of two
+roles the venue offers this account today.
+
+**WHY THIS IS NOT R-002 RETURNING, and the distinction is the whole
+point.** R-002 was precisely a caller supplying `liquidity_role` as
+maker-like and resolving Kraken to 25 bps a side — an ASSUMED maker rate,
+and the defect this registry's rules exist to prevent. CLAUDE.md records
+the fix: `liquidity_role` is a property of the resolved schedule and can
+no longer be supplied by a caller. Nothing above assumes anything. The
+0.4000% is the venue's own API reporting what it charges THIS account for
+a maker fill today, dated, and a schedule registered from it would be a
+measured bitemporal schedule like any other. The difference between R-002
+and this is measurement.
+
+**AND THE PRICE OF IT, STATED RATHER THAN BURIED.** A maker order rests on
+the book. It may fill late, partially, or not at all, and the estate has
+NO model of fill probability — nothing anywhere estimates it. Most refused
+cells are momentum and reversal families whose edge may not survive a
+resting order that misses the move. So this is not a free halving of cost;
+it is a trade of fee against fill risk, and **2,337 is an UPPER BOUND that
+assumes every maker order fills at its limit.** Presenting it as available
+edge would be the same error as presenting 160 bps as "a cost that is
+right".
+
+RULINGS AWAITED, Hussain's, none mine:
+  * Whether a Kraken MAKER schedule is registered beside the taker one. A
+    cost act; it changes which cells clear the toll.
+  * Whether the creation judge may price a cell at maker at all, given
+    fill risk is unmodelled. The honest intermediate is to price maker
+    ONLY for families whose entry tolerates delay, and the estate cannot
+    currently say which those are.
+  * Whether USD 2,500 of 30-day volume is worth buying: it moves taker
+    160 to 120 and maker 80 to 60 round trip, worth 996 and 1,041 more
+    cells. At the current rung it costs 160 bps round trip to generate
+    that volume, so the price is computable and it is a capital call.
+
+SESSION BUILD ORDER, two items added and explicitly NOT built:
+  16. `scripts/venue_fee_measure.py` loads `.env` before reading the
+      process environment, so the fee arm runs under the daemon. One gap,
+      and the reason this ladder went unread.
+  17. Fill-probability estimation for resting orders, without which no
+      maker figure can be used for a verdict rather than a bound.
+
+FILES. Nothing changed in `adaptive_apex/`. One dated strike applied in
+place to addendum 359.
