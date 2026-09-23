@@ -40802,3 +40802,247 @@ Steps 1-8 depend on none of them and can proceed.
       Items 12 through 17 stand unchanged.
 
 FILES. Nothing built. This addendum is the entry.
+
+
+## Addendum 364 — THE PAPER BOOK HAS PRODUCED SIX TRADES IN TWENTY-TWO DAYS: seven of thirteen strategies have never traded, the evidence floor is thirty observations, and at the measured rate that is 1.8 YEARS per strategy — which makes fill starvation, not cost, the binding constraint on the whole testing side (2026-09-23)
+
+Hussain, 2026-09-23: "now let's pick up on what issue we have with our
+paper engine."
+
+THE MEASUREMENT, from the engine's own stores
+(`data/tester/t1_state.jsonl` and `data/tester/telemetry.jsonl`):
+
+      strategies in the paper book                        13
+      strategies that have NEVER traded                    7
+      total trades, whole book, 22 days                     6
+      trades per strategy per year                       16.6
+      the evidence floor (MIN_FORWARD_OBS)                 30
+      time to reach it at the measured rate         1.8 YEARS
+
+Every strategy that has traded has traded EXACTLY ONCE. The seven others
+sit at equity 1.0000 with `held: false` — admitted, running, and never
+signalling. The evidence shrink refuses to size anything below thirty
+informative observations (`testing/evidence_sizing.py`, addendum 322), so
+**nothing in this book becomes sizeable before 2028.** No improvement to
+cost accuracy changes that, which is why this is the binding constraint
+and the five engine defects below are not.
+
+A TRAP THAT NEARLY PUT A 650x OVERCOUNT IN THIS ADDENDUM, on the record
+because the wrong number was one filter away. `telemetry.jsonl` holds
+THREE row shapes in one file — 3,894 `period`, 3,813 `bucket_fields` and
+6 `trade`. Counting rows for a strategy without filtering on `shape`
+gives 550 for S-BG-0238, whose true trade count is 1. I had computed
+"3,891 trades over 21 days = 185 trades/day" and was one step from
+reporting it before the state file's disagreement forced the check. The
+filter is `r.get("fills")` or `shape == "trade"`; never a row count.
+
+### THE FIVE ENGINE DEFECTS, ranked, with what is LIVE and what is LATENT
+
+  1. **COST IS SIZE-BLIND — and the ENGINE IS NOT AT FAULT.**
+     `step_paper` already takes `cost_side` as a parameter and refuses a
+     non-positive one. The fault is in `scripts/t1_paper_run.py`, which
+     picks the cost from a class table. Researched and break-tested
+     separately: addendum 365, where my own first proposal for it was
+     REFUTED.
+     A SUB-FINDING: the engine writes the literal `qty: 1.0` at both fill
+     sites and the word "notional" does not appear in the module, so a
+     recorded paper fill carries NO SIZE. Nothing downstream can check a
+     paper fill's cost against what a broker would have charged.
+  2. **CRYPTO IS CHARGED AT TAKER.** 80 bps a side where maker is 40 and
+     measured available today (addendum 360). Same defect as the creation
+     judge, at a second gate.
+  3. **THE SAME 32 OF 100 PASS-WORTHY STRATEGIES FAIL HERE AS AT
+     CREATION** (addendum 362). A strategy that survives creation meets
+     the identical error again. Strictly a consequence of 1 and 2 rather
+     than an independent defect, and recorded as such.
+  4. **TWO COST TABLES IN THE TESTING LAYER, LATENT NOT LIVE.**
+     `t1_paper.SIDE_COST` = {equity 5.51, crypto 80} and
+     `asset_access.SIDE_COST_BY_CLASS` = {equity 5.51, crypto 80, fx
+     29.45}. Which applies depends on the interval and on membership of
+     `t0_parity.SERIES_SPEC`. They disagree on fx by 5.3x. **Measured:
+     SERIES_SPEC holds exactly one instrument, ISUS, which the branch
+     classifies correctly, so the divergence is NOT currently biting.**
+     It bites the moment a non-equity, non-crypto instrument joins that
+     list. Stated as a trap, not as a live miscost.
+  5. **THE 1d BRANCH'S CLASS RESOLVER IS A TWO-WAY TERNARY** —
+     `"crypto" if inst.endswith(".CC") else "equity"` — so anything not
+     crypto is an equity, and `SIDE_COST` has no fx key to reach anyway.
+     This is the SAME class-detection mistake I made myself earlier today
+     reading the creation ledger (addendum 357's struck classifier), which
+     is why it is recorded rather than quietly fixed: the shape recurs.
+
+### WHAT IS WORKING AND MUST NOT BE TOUCHED
+
+  * **The one-bar delay and the non-positive-cost refusal.** T-R1 made
+    both structural, and together they make an optimistic fill
+    unrepresentable. Any fix to defect 1 must preserve the refusal.
+  * **The declared gaps.** Two of Perold's four parts read
+    `not_applicable` WITH REASONS rather than as silent zeros. That is
+    the registry's no-silent-zero discipline reaching paper, and it is
+    correct.
+  * **Determinism.** "Dates from the data; no clock." Any injected cost
+    must be keyed on the bar date for this to survive.
+
+### WHAT THIS REORDERS
+
+Fill starvation outranks every cost item. The cost work remains right and
+its numbers stand, but a strategy that trades once in twenty-two days
+cannot accumulate evidence at any cost. The diagnosis of WHY seven
+strategies never signal is not in this addendum and is not guessed at
+here: it needs its own measurement of the rules against their own series,
+which is the obvious next question and is deliberately left open rather
+than answered by assumption.
+
+RULINGS AWAITED, Hussain's: whether fill starvation is worked before the
+remaining cost items; and whether the thirty-observation floor is right
+for a book producing 16.6 trades a strategy a year, because a floor no
+strategy can reach is a floor that stops the ladder rather than gating it.
+
+FILES. Nothing changed. This addendum is a measurement.
+
+
+## Addendum 365 — MY OWN FIX FOR DEFECT 1 REFUTED ON TWO INDEPENDENT ARMS: AMD's cost per unit varies 95x across realistic paper sizes so no scalar can express it, Kraken's fee doubled in two months against a 25% bar over a life that needs 1.8 years, and every serious framework's cost interface requires a quantity our engine does not have (2026-09-23)
+
+Hussain, 2026-09-23: "can you take this defect and do thorough research
+analysis on what the best fix is. break test your proposal before adding
+it to the build order."
+
+THE PROPOSAL UNDER TEST, mine, the turn before, verbatim: "the runner
+resolves cost from the cost surface instead of a class table, plus write
+the size into the fill. Neither needs a ruling." That is a SCALAR
+resolved once at the strategy's assigned size — candidate A below.
+
+### THE RESEARCH THAT PUT IT IN DOUBT
+
+Every serious backtest and live framework models cost as an INJECTED
+MODEL handed the ORDER, never as a scalar.
+
+  * **ZIPLINE.** `CommissionModel.calculate(self, order, transaction)` —
+    the model receives the order, which carries the commission already
+    charged so a multi-fill order is not double-charged, and the
+    individual fill. Built-ins: PerShare WITH AN OPTIONAL MINIMUM,
+    PerTrade, PerDollar, PerContract. PRIMARY SOURCE:
+    `zipline/finance/commission.py`.
+  * **QUANTCONNECT LEAN.** `IFeeModel.GetOrderFee(OrderFeeParameters) ->
+    OrderFee`, whose parameters carry `Security.Price` and
+    `Order.AbsoluteQuantity`, and which is set PER SECURITY via
+    `SetFeeModel`. PRIMARY SOURCE: QuantConnect's reality-modeling
+    documentation.
+
+**Both interfaces REQUIRE quantity and price. Our engine has neither:**
+`qty` is the literal 1.0 at both fill sites and the word "notional" does
+not appear in the module. So the framework pattern cannot be hosted at
+all until the engine gains a notional — which my proposal did not
+include. That is the research finding, before any arm ran.
+
+### THE CANDIDATES
+
+  A. SCALAR AT ADMISSION (mine). Runner resolves once; engine unchanged.
+  B. DATE-KEYED CALLABLE. `cost_of(date, side)`, so cost can move over
+     the paper life.
+  C. NOTIONAL + INJECTED FEE MODEL, the framework pattern.
+  D. C PLUS THE COST BASIS RECORDED ON THE FILL. Replay is FORBIDDEN
+     here — the store's contract bars reconstructed trades from a
+     decision-time store — so a paper life can only ever be re-priced if
+     the basis was written at the time.
+
+### THE ARMS (`scripts/break_paper_cost_fix.py`, pre-registered)
+
+Bar, a priori and UNRULED: 25%, because the toll gate is a 1.0x multiple,
+so a quarter is the difference between clearing and not.
+
+  **ARM 1 — A FAILS. Cost drifts far beyond the bar over the horizon a
+  paper life actually needs.** A paper life needs 1.8 years to reach the
+  evidence floor (addendum 364). Over that horizon:
+
+      Kraken commission   40 -> 80 bps/side in TWO MONTHS   +100%
+      AMD spread band  21.43 -> 17.78 bps on 0.4% more data    17%
+
+  A cost frozen at admission would have missed a doubling. 100% against a
+  25% bar.
+
+  **ARM 2 — C JUSTIFIED OVER B, and this is the arm that decides the
+  shape.** Per-side cost in bps, from the registry's own `price()`,
+  across realistic sizes:
+
+      AMD.US      0.1k 35.23  0.5k 7.23  1k 3.73  2k 1.98  5k 0.93
+                  12k 0.52  25k 0.37            bend 95.3x
+      ISUS        0.1k 155.00 ... 25k 25.52     bend  6.1x
+      MXNZAR      0.1k 229.45 ... 25k 30.25     bend  7.6x
+      ATEYY.US    0.1k 92.60  ... 25k 59.34     bend  1.6x
+      BTC-USD     0.1k 80.00  ... 25k 80.00     bend  1.0x
+
+  **AMD's per-unit cost varies by 95 times across the sizes we would
+  actually trade**, because the USD 0.35 per-order minimum is 35 bps of a
+  USD 100 order and 0.14 bps of a USD 25,000 one. No scalar and no
+  date-only callable can express that. **BTC's 1.0x confirms the other
+  half of the finding: Kraken's fee is a pure percentage with no minimum,
+  so crypto genuinely IS scale-free and a scalar would be correct for it
+  alone.** The bend is an equity and fx problem.
+
+  **ARM 3 — what a frozen cost does to the equity curve** over a full
+  paper life to the floor, 29 round trips:
+
+      kraken 40 frozen while truth doubles to 80    12.9% equity error
+      equity 5.51 frozen, truth is AMD 0.62          2.8%
+      equity 5.51 frozen, truth is ATEYY 60.1       37.5%
+
+  The last row is the dangerous one and it points the wrong way from
+  intuition: charging 5.51 where the truth is 60.1 makes a paper equity
+  curve **37.5% too GOOD** over a paper life. That is a strategy that
+  looks profitable in paper and is not.
+
+  **ARM 4 — DETERMINISM SURVIVES B, C AND D**, conditionally. The
+  module's own contract is "dates from the data; no clock". A callable
+  keyed on the BAR DATE preserves it; one that defaults the date to a
+  clock breaks it. **So the interface must take the date as a required
+  parameter rather than default it**, and the test to write is that an
+  identical series with an identical date-keyed cost function produces
+  byte-identical state rows.
+
+  **ARM 5 — R-002.** A fee model computing its own figures beside the
+  registry would be a second cost source, which is the defect this whole
+  programme exists to close. No new source if and only if the injected
+  model RESOLVES THROUGH the registry and computes nothing of its own —
+  i.e. it is the venue adapter of build-order steps 1 to 4, not a new
+  thing.
+
+### THE RECOMMENDATION: CANDIDATE D. MY PROPOSAL DID NOT SURVIVE.
+
+Arm 1 kills the scalar and arm 2 requires a notional, so A and B are both
+out. D over C because the store forbids replay: if the cost basis is not
+written onto the fill at decision time, a paper life can never be
+re-priced, and every figure in this session's cost work has needed
+exactly that kind of retrospective check.
+
+What D means concretely, and it is a BREAKING change to a live module:
+  * `step_paper` takes a required `notional_usd` and a required
+    `fee_model`, replacing `cost_side`.
+  * The model's signature mirrors Zipline and LEAN: notional, price,
+    side and **date, required not defaulted** (arm 4).
+  * The model resolves through the registry, computing nothing (arm 5).
+  * The engine writes the real quantity and the cost basis onto the fill,
+    which also closes addendum 364's `qty: 1.0` sub-finding.
+  * **T-R1's refusal is PRESERVED**: a model returning a non-positive
+    cost is refused exactly as `cost_side <= 0` is today. An optimistic
+    fill stays unrepresentable.
+  * It changes `step_paper`'s signature, so the runner and every test
+    move with it, full suite after each file.
+
+RULINGS SELF-RESOLVED: the 25% bar, the size grid and the candidate set
+(a priori, UNRULED, each stated at its constant). That candidate D is the
+right shape (MEASURED, arms 1 and 2). NOT RESOLVED and Hussain's: whether
+a breaking signature change to a live, running module is taken now or
+after fill starvation is addressed, since addendum 364 makes starvation
+the binding constraint and a better cost on six trades a year changes
+nothing this year.
+
+SESSION BUILD ORDER, amended: **step 10 (paper reads the cost surface)
+is REPLACED.** It said the runner resolves from the surface and passes a
+scalar — arm 1 and arm 2 refute exactly that. It becomes candidate D as
+specified above, and it grows from a caller change to an engine change
+with a migration. Nothing else in the order moves.
+
+FILES. NEW `scripts/break_paper_cost_fix.py`,
+`artifacts/break_paper_cost_fix.json`. Nothing in `adaptive_apex/`
+changed: this addendum refutes a proposal and replaces it.
