@@ -42481,3 +42481,63 @@ FILES. Nothing changed — the build is reverted. `adaptive_apex/execution/
 cost_registry.py` and five test files are back at HEAD; CLAUDE.md's Cost
 section strikes are withdrawn with them, since they described a state that
 no longer exists.
+
+
+## Addendum 376 — THE BROKER GATEWAY LOGIN IS DEFERRED TO THE END OF THE BUILD ORDER BY HUSSAIN, AND FOUR ITEMS ARE MARKED AS WAITING ON IT: which resolves HOW the equity and fx bound arrives (measured, not chosen) but NOT what the band says until then (2026-09-23)
+
+Hussain, 2026-09-23: **"the login will be provided. we'll do it at the end
+of the build order. keep it marked."**
+
+### MARKED — FOUR BUILD ITEMS WAIT ON ONE INTERACTIVE LOGIN
+
+None of these can proceed without the IBKR Client Portal gateway
+authenticated, which only Hussain can do. All four are otherwise built or
+trivial:
+
+      item 20  forex spreads re-derived from quotes. The sampler EXISTS
+               (`scripts/ibkr_quote_spread.py`, fields 31/84/86). This is
+               the measurement that replaces the daily-bar Corwin-Schultz
+               estimates the estate measured reading a planted 2-bps
+               spread as 93 bps — the reason ruling R1 was deferred rather
+               than decided (addendum 372).
+      item 21  bid and ask SIZE on the snapshot, fields 85 and 88. Two
+               fields the sampler does not yet request, on a call that
+               already works. Gives the quantity at the touch, which is
+               the one input the piecewise impact rule needs and the only
+               reason impact is unmeasurable for equities.
+      item 24  the impact slot carries the measured beyond-touch figure.
+               Lands crypto-first; the EQUITY half waits on item 21.
+      item 26  the Kraken AoP-conditional tier schedule needs no IBKR
+               login, but its own fee reader needs item 16 (`.env` loaded)
+               — noted so the two are not confused.
+
+### WHAT THIS RESOLVES, AND WHAT IT DOES NOT
+
+**RESOLVED: how the equity and fx bound arrives.** The open question
+(addendum 375's exchange and the standing M-T7 operator call) was whether
+an unmeasured component may carry a conservative A-PRIORI bound or must
+stay unresolved until measured. **Deferring the login to the end of the
+build order answers it by construction: the number will be MEASURED.**
+Nothing a priori is registered for equities or fx, which is the R1-clean
+outcome and removes the need for a ruling on inventing one.
+
+**NOT RESOLVED: what the band says between now and then.** Slippage and
+impact remain `Amount(0.000, ±0.000)` on all eleven schedules for the
+whole interval. Two readings are still available and neither is chosen:
+  * leave them as DECLARED ZEROS, the status quo, which is what eight of
+    nine backtest frameworks do by default (addendum 370); or
+  * have them read UNRESOLVED, so the total refuses to be consumed as a
+    point while a component is missing — the `UnresolvedComponent`
+    machinery for which already exists and has one user.
+**For crypto the question is nearly moot either way**: our own 51,044
+bitcoin quotes and six live book walks bound the entire excluded set under
+1 bps a side against an 80 bps commission (addendum 370).
+
+**AND R2's IMPLEMENTATION IS BLOCKED ON SOMETHING ELSE ENTIRELY.** Even
+with a measured bound in hand, the spread-convention build cannot land
+until the 15 behavioural checks it moves are re-scored and the E1-2
+execution-guard question is answered (addendum 375). The login is not on
+that critical path.
+
+FILES. Nothing changed. Four build items marked with their one shared
+dependency.
