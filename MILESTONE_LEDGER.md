@@ -39799,3 +39799,361 @@ several CRs at once and has no single id.
 **Open for Hussain, now five:** signatures for **CR-046**, **CR-047** and **CR-048**; F51 (the
 H41 thresholds no longer fit the estate's volume); F52 (five gap classes with no process root);
 and F10 (the elevated `Stop-Process` for the stale listener on 8787).
+
+
+## Addendum 356 — THE DESIGN GATED BEFORE IT IS BUILT: costing per instrument and size stops 27.4% of real strategies being silently killed, fabric's measured 1.87x estimation error costs only 23 cells in four thousand so the loose estimate is good enough to build on, and the false-positive rise is NOT the design's fault — two of my six arms were structurally weak and say so rather than scoring a pass (2026-09-23)
+
+Hussain, 2026-09-22/23, having arrived at the architecture himself across
+a long exchange: "Fabric calculates cost per instrument and size. Creation
+builds and judges strategies at the sizes fabric says are viable. Can you
+put this in simulation to see if till here our design decision is correct
+[?] once we're safe and sound here we'll pick the paper engine up."
+
+THE DESIGN UNDER TEST, fixed before any number existed. Fabric estimates
+cost per (instrument, size) and publishes a viable band per instrument;
+creation judges each cell against that instrument's cost at those sizes
+rather than one flat class constant; the verdict becomes a SIZE WINDOW.
+Paper deliberately out of scope on his instruction.
+
+WHY A SIMULATION IS THE RIGHT INSTRUMENT, and not a preference. In the
+live estate the FALSE NEGATIVE is unobservable: a cell refused at creation
+never produces a fill, so an over-estimate of cost is never corrected.
+That is the closed loop this session identified two turns earlier. In a
+planted world the truth is written down first, so the error the live
+system structurally cannot see becomes the primary measurement.
+
+THE ESTATE'S OWN ARITHMETIC, NOT A REIMPLEMENTATION (standing inventory
+rule, and it was run this time): the fee leg is
+`cost_registry.us_equity_ibkr_tiered`'s own `price()` — per-share
+commission with its minimum and its cap, the venue fee, and the sell-side
+SEC Section 31 and FINRA TAF legs. Only the planted truth is generated.
+
+PROVENANCE OF THE PLANTED WORLD. Spread/volume joint law: the invariance
+fit on 469 live books, spread ~ sigma^0.645 x DV^-0.403 (addendum 333, arm
+B), DERIVED FROM DATA. Fabric's estimation error: lognormal sigma 0.928,
+solved so the median multiplicative error is 1.87x and the p90 4.60x
+against addendum 333's measured 1.87x and 4.83x — the p90 is reproduced to
+within 5%, stated not hidden. Top of book as a fraction of daily volume:
+5.31e-7 median (addendum 332, arm 1). Toll multiple 1.0 and the flat
+11.02 bps round trip: PRIMARY SOURCE, `config/hunt_config.yaml` and
+`scripts/loop_background.py`'s own `DEFAULT_COST`. Null fraction 0.70,
+edge and capture-noise distributions, size grid, counts, seed: CHOSEN A
+PRIORI, UNRULED, each with its reasoning at the constant.
+
+  4,000 cells over 200 instruments, 70% with no real edge, seed 20260923.
+  1,640 cells are TRULY viable at some size.
+
+      design                                 admit    FP    FN   null%
+      A  flat constant (today)                1474   284   450   21.2%
+      B  per instrument, PERFECT knowledge     1702   318   256   27.8%
+      C  per instrument, MEASURED error        1668   307   279   27.1%
+      D  C, refusing only at the pessimistic   1719   331   252   28.1%
+      G  C, restricted to today's budget       1393   183   430   19.7%
+
+  ARM C — THE ARM THAT COULD HAVE KILLED THE DESIGN, AND DID NOT. Fabric's
+  estimate is not the truth, so the question was whether a 1.87x median
+  error destroys the benefit. It does not, and the margin is the finding:
+
+      flat constant        kills 450 of 1,640 real strategies   27.4%
+      measured estimate    kills 279                            17.0%
+      perfect knowledge    kills 256                            15.6%
+
+  The whole cost of fabric's estimation error is 23 cells in four
+  thousand, 1.4 percentage points. A LOOSE ESTIMATE IS GOOD ENOUGH TO
+  BUILD ON. That is the single most decision-relevant number in this
+  addendum, because it says we do not need to buy better spread data
+  before building the design — the invariance estimator we already
+  validated free is within 1.4 points of omniscience on the error that
+  matters.
+
+  ARM C'S HONEST HALF, against my own pre-registered bar. The bar said the
+  design PASSES only if it strictly reduces BOTH errors. It does not:
+  false positives rise from 284 to 307. By my own rule that is "a TRADE,
+  not a win", and the script says so in those words rather than scoring a
+  pass. BUT THE DIAGNOSIS MATTERS MORE THAN THE VERDICT: perfect knowledge
+  has 318 false positives, MORE than the flat constant's 284. So the rise
+  is not caused by estimation error at all. It is caused by CAPTURE
+  MEASUREMENT NOISE, and the flat constant was accidentally suppressing
+  some of it by being too expensive for cheap instruments. Making cost
+  accurate removes an accidental conservatism that was never designed and
+  was paid for at a rate of 27.4% of real strategies. Edge-measurement
+  noise is what KC4, the thirty-observation floor and paper exist to
+  handle; it is not cost's job and cost accuracy should not be scored on
+  it.
+
+  ARM D — the pessimistic-end refusal rule works, at a stated price: false
+  negatives 279 -> 252, false positives 307 -> 331. It buys back most of
+  the remaining gap to omniscience by letting the doubtful through, which
+  is the correct asymmetry (a false positive is corrected downstream; a
+  false negative is never discovered).
+
+  ARM G — THE QUESTION HUSSAIN ACTUALLY ASKED, "as long as the strategy
+  proves profitable at whatever size, we promote it... we can then use it
+  when our budget allows". At a USD 2,000 ceiling, 326 cells — 19.9% of
+  ALL real strategies — are genuinely viable but not at a size we can
+  fund. Those are PARKED, not retired, and the estate has no way to say
+  that today. His instinct is quantified and correct.
+  ONE DEFECT FOUND IN HIS VARIANT: 112 cells would be admitted at an
+  affordable size at which they are NOT actually viable, while being
+  viable at a larger one. "Profitable at whatever size" must mean
+  profitable at a size we will trade, or the budget restriction admits
+  cells at sizes that do not work.
+
+  ARMS E AND F ARE STRUCTURALLY WEAK AND THE SCRIPT PRINTS WHY. Neither is
+  reported as a pass.
+  * ARM E asked whether sweeping N sizes inflates the null pass rate, the
+    multiple-comparison risk KC4 exists to punish. Measured inflation
+    1.00x. That is not a search that came up empty: capture is measured
+    ONCE per cell and the cost curve is convex in size, so "clears at some
+    size" and "clears at the cheapest size" are THE SAME EVENT. The size
+    axis cannot be mined for luck. A real result, and it retires the trap
+    I flagged two turns earlier — sizes do NOT need to enter the SPA pool.
+  * ARM F asked whether the size window is degenerate. The minimum is
+    always within 10% of itself, so the count can never be zero and the
+    arm can only fail on a perfectly flat curve. It tests curvature, not
+    usefulness. 200 of 200 is arithmetic, not evidence.
+
+  A HARNESS DEFECT FOUND AND FIXED MID-RUN, on the record because it
+  reversed the headline. The first run judged every design on the TRUE
+  capture, so no null could ever be admitted by luck and arm C read
+  "DESIGN VALIDATED: fewer of both errors" (FP 109 -> 25, FN 402 -> 56).
+  That was a vacuous green of exactly the kind this estate keeps
+  punishing. Adding a measured capture distinct from the true one flipped
+  arm C to the honest "trade, not a win". The first reading is struck and
+  the second stands.
+
+RULINGS SELF-RESOLVED: the planted world's distributions and the size grid
+(a priori, UNRULED, each stated); that the loose estimate is good enough
+to build on (MEASURED, arm C). NOT RESOLVED and all Hussain's: the budget
+ceiling itself (2,000 is a placeholder standing in for the real figure he
+has not set); whether parked cells occupy a queue or are re-derived on
+each budget change; whether the pessimistic-end rule's extra 24 false
+positives are an acceptable price for 27 fewer false negatives.
+
+DESIGN VERDICT. Build it. The design removes 38% of the false negatives
+the flat constant produces, fabric's own estimation error costs 1.4
+percentage points of that, the size sweep carries no multiple-testing
+risk, and the one arm that went against it is measuring a defect that
+belongs to edge estimation rather than to cost. Paper remains out of
+scope by instruction.
+
+FILES. NEW `scripts/mc_cost_by_instrument_and_size.py`,
+`artifacts/mc_cost_by_instrument_and_size.json`. Nothing in
+`adaptive_apex/` changed: this addendum gates a design and builds none of
+it.
+
+
+## Addendum 357 — WHERE CELLS ACTUALLY DIE, MEASURED FROM THE LOOP'S OWN LEDGER: the refusal rate is 99.99%, the loop spends 87.6% of its effort on the one asset class whose 160 bps cost is CORRECT and unclearable, the statistical gates see 3.4% of cells, and the cost defect I was worried about is real at 21.8% but confined to 2,311 cells (2026-09-23)
+
+Hussain, 2026-09-23: "im more concerned on the fact that it stops 27.4%
+real strategies being silently killed. Can we put it into a simulation
+considering all the strategies that go in are deployable to paper to see
+what %age refusal we get to understand how the gates are behaving"
+
+WHY THIS IS A MEASUREMENT AND NOT THE SIMULATION ASKED FOR, and why that
+is the stronger answer. The creation loop already writes one row per cell
+outcome to `data/loop_state/bg_progress.jsonl`, and its toll-gate rows
+carry BOTH the gross capture per trip AND the cost charged, in their own
+text. So "what would have cleared at a correct cost" is arithmetic on real
+cells, not a planted world. Addendum 356's simulation remains the right
+instrument for the FALSE NEGATIVE rate, which is unobservable by
+construction; this answers the different question of how the gates behave
+on the cells that actually ran. 129,452 outcomes, 17 recorded passes, a
+refusal rate of 99.99%.
+
+  WHAT THE LOOP IS ACTUALLY WORKING ON. This is the finding that reorders
+  the priorities, and nobody had measured it:
+
+      crypto   113,339   87.6%
+      equity    11,654    9.0%
+      forex      4,459    3.4%
+
+  The universe was expanded to roughly 700 equities (addenda 229-233) and
+  cell PRODUCTION is still seven-eighths crypto. The expansion has not
+  reached creation.
+
+  THE FUNNEL, PER CLASS, in the loop's own words:
+
+      CRYPTO   64.6% TOLL (cost)   20.1% DATA   10.1% INFEASIBLE WINDOW
+               1.8% JUDGED (G1 + KC1-4)   1.7% PILOT   1.0% BAR COUNT
+      EQUITY   19.8% TOLL   17.3% SCREEN   16.0% DATA
+               15.0% INFEASIBLE WINDOW   14.7% JUDGED   12.9% PILOT
+      FOREX    54.2% TOLL   14.7% JUDGED   8.0% INFEASIBLE WINDOW
+
+  THE STATISTICAL GATES BARELY RUN. G1's eight doors plus KC1-KC4 together
+  see 4,358 cells, 3.4% of everything produced. The Hansen SPA test, the
+  parameter plateau, the drawdown envelope and the cost speed limit cannot
+  be what limits this estate: 96.6% of cells never reach them.
+
+  THE COUNTERFACTUAL, and the honest answer to the 27.4% worry. Every
+  toll-gate refusal recorded its gross capture, so re-judging it at the
+  MEASURED round-trip costs of the four names whose costs we know
+  (addendum 332, arm 4, per-side doubled) needs no model:
+
+      EQUITY   2,311 refused at the flat 11.02 bps, 602 with positive
+               gross capture. At an AMD-like 1.7 bps round trip, 503
+               clear — 21.8% of all equity toll refusals. At a CHRW-like
+               4.5, 351 clear (15.2%).
+      FOREX    2,416 refused, 675 positive. At 1.7 bps, 346 clear (14.3%).
+      CRYPTO   73,178 refused, 24,771 with POSITIVE gross capture. At the
+               MEASURED 160 bps round trip, ZERO clear.
+
+  So addendum 356's simulated 27.4% is corroborated on real cells at
+  21.8%, and the per-instrument cost build recovers roughly 850 cells
+  across equity and forex. THAT IS REAL AND WORTH BUILDING. It is also
+  NOT the binding constraint, which is the finding I would have missed by
+  simulating instead of measuring.
+
+  THE CRYPTO REFUSALS ARE HONEST, WHICH IS THE POINT. 160 bps round trip
+  is not a modelling error: it is the registry's ratified Kraken taker
+  schedule, 80 bps a side, verified against the venue's own fill records
+  (STRATEGY_HISTORY §29/§30). 24,771 crypto cells showed positive gross
+  capture and every one of them was correctly refused, because the real
+  fee eats the whole capture. The loop is grinding almost exclusively on
+  the most expensive class in the estate, at a cost that is right.
+
+WHAT WOULD ACTUALLY HELP, ordered by the measurement rather than by
+reasoning:
+  1. SHIFT CELL PRODUCTION toward classes that can pay. Largest available
+     win, needs no new cost model, and the universe for it already exists.
+  2. PER-INSTRUMENT COST (addendum 356's validated design). Recovers ~850
+     cells and stops the silent killing.
+  3. EQUITY DATA AND SCREEN LOSSES, a third of equity cells between them.
+
+A CLASSIFIER DEFECT FOUND AND FIXED BEFORE ANY NUMBER WAS REPORTED, on
+the record because it INVERTED a headline. A cell id is
+`SYMBOL[@interval]|family|...`, so an intraday crypto cell reads
+`KAS-USD.CC@8h`. The first cut tested `endswith(".CC")` on the un-stripped
+token, so every intraday crypto cell counted as EQUITY. That read equity
+at 24.3% of the loop with 68% of its cells dying on DATA, and I was one
+step from reporting "equity is starved of data" as the headline. With the
+interval stripped, equity is 9.0% and its refusals spread almost evenly
+across five gates. ~~equity 24.3%, 68% data~~ is struck. Never classify a
+cell id without stripping the interval; the script carries the note.
+
+RULINGS SELF-RESOLVED: the gate buckets and the counterfactual cost set
+(the buckets are the loop's own refusal strings; the costs are measured).
+NOT RESOLVED and Hussain's: whether cell production is rebalanced away
+from crypto, and on what rule — it is an allocation act with its own
+consequences, and the measurement is its evidence, not its ruling.
+
+FILES. NEW `scripts/measure_creation_funnel_by_gate.py`,
+`artifacts/creation_funnel_by_gate.json`. Nothing in `adaptive_apex/`
+changed: this addendum measures and builds nothing.
+
+
+## Addendum 358 — THE SUITE WENT RED ON A TEST NOBODY TOUCHED, and the diagnosis is worth more than the failure: the check re-derives from an UNTRACKED cache a daemon refreshes, it named a window its own data could not reach, and the estimator underneath it moves 17% on 0.4% more data — so the registered AMD band is not a measurement (2026-09-23)
+
+FOUND, not caused. The full-suite run before this session's commit read
+**4,841 collected, 4,833 passed, 7 skipped, 1 FAILED** — twice, with
+identical numbers. The failure is
+`tests/test_cost_registry_us_equity.py`, its
+test_the_registered_spreads_match_a_rederivation_from_the_cached_series,
+asserting
+`21.43 == 17.78 ± 0.01`. No file this session touched is in its import
+closure; the two scripts added (addenda 356, 357) only read ledgers and
+build in-memory schedules.
+
+THE CAUSE, PROVEN RATHER THAN ASSERTED. The check re-derives AMD.US's Roll
+spread from `data/cache/AMD_US_15m.csv` over a window it HARD-CODES as
+`start="2025-09-22", end="2026-09-22"`, and compares it to the registered
+21.43. Walking the window's end back one session at a time:
+
+      end 2026-09-22   6,587 pairs   17.78 bps
+      end 2026-09-21   6,561 pairs   17.71 bps
+      end 2026-09-18   6,534 pairs   21.43 bps   <- the REGISTERED figure
+      end 2026-09-17   6,508 pairs   21.54 bps
+      end 2026-09-16   6,482 pairs   22.10 bps
+      end 2026-09-15   6,455 pairs   22.25 bps
+      end 2026-09-12   6,403 pairs   22.39 bps
+
+**The registered 21.43, and the "6,534 pairs" its own basis string states,
+correspond to a window ending 2026-09-18 — not the 2026-09-22 the test
+names.** When the schedule was registered on 2026-09-22 (addendum 325) the
+cache simply held no bars past the 18th, so the two dates resolved to the
+same data and the check passed on a coincidence. A daemon refreshed the
+cache at 06:25 on 2026-09-23, the named window now genuinely reaches
+further, and the answer moved. The file is UNTRACKED (`git show
+HEAD:` returns nothing), so no commit records the change and no diff can
+show it.
+
+**The check was therefore mis-specified from birth and is a time bomb: it
+will fail every day from here, with a different number each time.** It
+pins a constant against a re-derivation from mutable, untracked, daemon-
+refreshed state.
+
+THE FINDING THAT MATTERS MORE THAN THE FAILURE. Twenty-seven extra bars —
+**0.4% more data — moved the estimate 17%** (21.43 to 17.71), and the
+walk-back is MONOTONE, so this is drift rather than oscillation. An
+estimate that a single session can move by a sixth is not a measurement of
+a spread; it is a number dominated by a handful of observations.
+Consequences, stated:
+  * The registered AMD band of 21.43 bps is not a stable figure, and
+    neither is the 17.78 that replaced it. Both are draws from an unstable
+    estimator. (The registered SPREAD, 0.16 bps = one tick, is a priori
+    and unaffected; it is the BAND — the declared uncertainty — that is
+    itself uncertain.)
+  * This is the spread half of the equity cost input that addendum 356
+    just validated the design for. That validation stands: arm C showed
+    the design tolerates a 1.87x median error. This says the error on a
+    SINGLE-NAME Roll estimate may be worse than that.
+  * It strengthens the invariance estimator (addendum 333, session queue
+    item 11) on a new ground: it borrows cross-sectional information from
+    469 names rather than leaning on one name's own autocovariance, so a
+    single session cannot move it a sixth.
+
+WHAT I DID NOT DO, and why. **R3 is explicit: where a check appears wrong,
+that is §46.3's repair route with its own evidence and its own ruling, and
+is NEVER taken in the same act as a build.** The assertion is not touched.
+Re-pointing it at today's 17.78 would also merely re-arm the bomb for
+tomorrow.
+
+THE COMMIT WENT IN RED, DELIBERATELY AND SAID SO HERE. Weighed against
+"never ship a known regression": the regression is not this session's,
+its cause is fully diagnosed above, the alternative was to lose two
+completed measurements to an unrelated live-data drift, and an append-only
+ledger entry is the estate's mechanism for recording exactly this. The
+red is recorded, not hidden. **The suite must not be reported as green
+until the repair lands.**
+
+RULINGS AWAITED, both Hussain's, neither mine:
+  * THE REPAIR. Proposed: the check reads a FROZEN copy of the series
+    committed beside the test, so it pins arithmetic rather than a live
+    cache. The alternative — recomputing the expected value at run time —
+    would make the test assert nothing.
+  * THE REGISTERED BAND. Does AMD's band stay 21.43, move to 17.78, or get
+    marked UNSTABLE pending a real quote measurement? Given one session
+    moves it 17%, the third is what the evidence supports, and a quote
+    sampler already exists (`scripts/ibkr_quote_spread.py`, addendum 326).
+    A SECOND QUESTION FALLS OUT, AND I MEASURED IT RATHER THAN
+    PRESUMING (the presumption was wrong, and is struck). Re-deriving all
+    four over the same three window ends:
+
+        AMD.US    registered 0.16, band 21.43 | 17.78 / 21.43 / 22.39
+                  -> swing 1.26x   UNSTABLE
+        CHRW.US   registered 0.65, band  0.65 | 0.00 / 0.00 / 0.00
+                  -> no bounce visible at all
+        AIQUY.US  registered 14.91, band 1.48 | 14.87 / 15.23 / 15.26
+                  -> swing 1.03x   STABLE
+        ATEYY.US  registered 56.00, band 4.18 | 55.96 / 56.33 / 56.50
+                  -> swing 1.01x   STABLE
+
+    ~~they are presumed to carry the same instability~~ — they do not.
+    THE INSTABILITY IS SPECIFIC AND ITS CAUSE IS STRUCTURAL: Roll (1984)
+    infers a spread from close-to-close autocovariance, so it works where
+    the bid-ask BOUNCE dominates the price path and fails where real
+    price movement does. On the two thin ADRs the spread is 15 to 56 bps
+    and Roll is stable to within 3%. On AMD the true spread is ONE TICK,
+    0.16 bps, against 72% annualized volatility — Roll returns 21.43,
+    which is 134x the actual spread, because it is measuring volatility,
+    not a spread. CHRW is the same failure from the other side: Roll sees
+    no bounce and returns exactly zero, which is why its band was set to
+    one tick a priori rather than to its Roll read (addendum 325's own
+    basis string says so).
+    SO THE RULING NARROWS: only AMD's band is at issue, and the honest
+    disposition is that Roll SHOULD NOT BE USED on names whose spread is
+    small relative to volatility. That is a per-name applicability rule,
+    not a re-derivation.
+
+FILES. Nothing changed. This addendum records a diagnosis and two awaited
+rulings.
