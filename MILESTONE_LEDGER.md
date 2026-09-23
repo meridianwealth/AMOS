@@ -40643,3 +40643,162 @@ RULINGS AWAITED, Hussain's:
 FILES. NEW `scripts/mc_cost_model_false_negatives.py`,
 `artifacts/mc_cost_model_false_negatives.json`. Nothing in
 `adaptive_apex/` changed.
+
+
+## Addendum 363 — BUILD ORDER ENTERED, NOT BUILT: the dynamic cost surface, per instrument and per size, modular so a new instrument is a DATA ROW and a new venue is ONE ADAPTER — and both seams it needs already exist unused in this repo (`load_schedules` has zero callers, `live_factory` is the pattern to mirror) (2026-09-23)
+
+Hussain, 2026-09-23: "since the design simulation passed for the fabric and
+creation can we add to the build order the dynamic cost calculation per
+instrument and size so the fabric passes down strategies properly to
+creation and creation creates strategies to clear those costs. I need it
+done in a modular format so everytime we have a new vendor/ new instrument
+we don't have to fiddle with the code too much"
+
+THIS IS A BUILD-ORDER ENTRY. Nothing is built here. Entered per his
+standing instruction of 2026-09-22 to add to the build order and say so
+rather than building silently.
+
+### THE GAP, NAMED BEFORE THE BUILD (R3)
+
+**What is missing.** There is no function anywhere that answers "what does
+it cost to trade THIS instrument at THIS size, today, with a stated
+uncertainty". The registry answers it for nine instruments as a POINT
+figure with no error band. Nothing else answers it at all.
+
+**What the system does today in its absence.** Three disconnected
+constants. The creation judge charges one flat figure per class
+(`scripts/loop_background.py`: 160 bps round trip crypto, 4.0 forex, 11.02
+everything else). The paper engine charges another
+(`adaptive_apex/testing/t1_paper.py`: 5.51 bps a side equity, 80 crypto).
+Only the T2 dial reaches the registry, at the last gate before live.
+Measured consequence, addendum 362: **of 100 strategies that ARE
+pass-worthy, 32 are failed — and the same 32 are failed twice, once at
+creation and again at paper.**
+
+**What the mechanism does that no check requires** (R3's test). It returns
+a cost BAND rather than a point, so a strategy inside its own estimation
+error reads UNDECIDED rather than FAIL. That is the design consequence of
+addenda 356 and 362 read together and neither check asks for it: 356
+measured fabric's error at 1.4 points of false negatives on a wide-margin
+population, 362 measured the same error at 29 points on a thin-margin one.
+A point estimate cannot express the difference; a band can.
+
+### THE TWO SEAMS THAT ALREADY EXIST, and finding them is why this entry
+### is small
+
+The standing inventory rule was run first. It named 150 modules touching
+cost, and two of them are the modularity hooks this build needs:
+
+  * **`cost_registry.load_schedules(config)` HAS ZERO CALLERS.** It already
+    builds a registry from `config["schedules"]` rows via
+    `CostSchedule(**row)`, and its own docstring says *"Configuration is
+    where a second venue's measured schedule goes when one exists."* A
+    declared, unused seam is a SEAM, not an absence. **This is what makes a
+    new instrument a data row.** It does not need designing; it needs
+    wiring and a config file.
+  * **`execution/live_factory.build_live_adapter(name, config)` beside
+    `execution/live_adapter_base.LiveAdapterBase`** is the venue-adapter
+    pattern this estate already uses for ORDERS, with Kraken, IBKR and
+    Binance implementations. The fee side mirrors it exactly. **This is
+    what makes a new venue one adapter and one factory line.**
+
+### THE ARCHITECTURE, four layers, each independently testable
+
+**L1 — VENUE FEE ADAPTERS.** One per venue, each knowing only its own
+venue's fee STRUCTURE, behind one interface:
+`fee_components(instrument, size_usd, side, share_price, account_state,
+as_of) -> components`. Kraken's knows notional percentages, the maker and
+taker split and the volume ladder. IBKR's knows per-share with a minimum
+and a cap, the venue fee, and the sell-side SEC Section 31 and FINRA TAF
+legs. That arithmetic exists today INLINE inside `CostSchedule.price()`;
+this lifts it into the adapter without changing it.
+
+**L2 — ACCOUNT FEE STATE.** Addendum 360's finding, made structural: **a
+tiered fee is not a property of an instrument. It belongs to the ACCOUNT's
+recent volume, is shared across every instrument at that venue, and it
+moves as we trade.** One reading per venue per day, append-only, read
+bitemporally like everything else, fed by the daily loop that already
+exists (`scripts/venue_fee_measure.py`, addendum 327). Fabric cannot own
+this and must not try to.
+
+**L3 — INSTRUMENT COST PROFILE.** Per instrument and owned by FABRIC: the
+spread estimate WITH ITS MEASURED ERROR BAND, the top-of-book and impact
+inputs, the tick size. Entered as declarative rows through the L1 seam.
+
+**L4 — THE COST SURFACE.** The single entry point everything else calls:
+`(instrument, size, side, as_of) -> CostBand`, composing L1, L2 and L3.
+Creation, paper and T2 all call this and none of them carries a constant.
+
+**THE RULE THAT GOVERNS ALL FOUR: the surface resolves THROUGH the
+registry, never beside it.** A fourth cost source would be R-002 exactly,
+which this whole programme exists to close. The registry keeps its three
+rules — no default, no nearest match, no silent zero — and keeps being
+bitemporal, so a fee structure that changes is a new dated VERSION and
+historical decisions still re-price at what they actually paid.
+
+### BUILD STEPS, in order, each with the test that pins it
+
+  1. `execution/venue_fee_adapter_base.py` — the interface. Mirrors
+     `live_adapter_base.py`. Pin: an adapter that omits a component raises
+     rather than returning zero.
+  2. `execution/venue_fee_kraken.py` — notional percentage, maker/taker,
+     volume rung. Pin: the measured ladder of addendum 360 resolves
+     exactly, and an unknown rung raises.
+  3. `execution/venue_fee_ibkr.py` — per-share, minimum, cap, venue,
+     regulatory legs, lifted unchanged from `CostSchedule.price()`. Pin:
+     identical output to the current registry for all four US equities, so
+     the lift provably changes no number.
+  4. `execution/venue_fee_factory.py` — `build_fee_adapter(venue, config)`.
+     Pin: an unregistered venue raises; adding one is one line.
+  5. `config/cost_schedules.yaml` + wire `load_schedules`. Pin: a new
+     instrument enters by a data row alone, asserted by adding one in the
+     test and resolving it with no code change. **This is the step that
+     satisfies "don't fiddle with the code".**
+  6. `execution/account_fee_state.py` — the daily rung, append-only,
+     bitemporal read-back. Pin: a lookup returns the rung that applied on
+     its own date, not the newest.
+  7. `execution/cost_surface.py` — the one entry point, returning a band.
+     Pin: the band's width is the instrument profile's own measured error,
+     and a point-estimate caller is refused.
+  8. Fabric publishes the cost block onto `data/prospecting/targeting_table.json`
+     rows: cost at each grid size, the viable size band, the error band,
+     and a tradeable-at-any-size flag. Pin: a row without a cost block is
+     not passed to creation.
+  9. Creation reads it in place of `CLASS_COST`, judges at the published
+     sizes, and returns UNDECIDED inside the band. Pin: the flat constants
+     are DELETED, not shadowed, and their absence is asserted.
+ 10. Paper reads the same surface in place of `SIDE_COST`. Pin: same.
+
+  Steps 1-7 are mechanical and change no verdict. Steps 8-10 change which
+  cells clear the toll and are therefore cost acts.
+
+### WHAT MODULARITY MEANS HERE, CONCRETELY
+
+      new INSTRUMENT        one declarative row in config. No code.
+      new VENUE             one adapter + one factory line. Nothing else.
+      new FEE STRUCTURE     a new dated schedule version. Free, the
+                            registry is already bitemporal.
+      new ACCOUNT TIER      nothing at all — L2 reads it daily.
+
+### DEPENDENCIES ON RULINGS THAT ARE NOT MINE
+
+Step 9 cannot land correctly until three open questions are answered, all
+already on the record:
+  * The Kraken MAKER schedule (addendum 360). Ten of addendum 362's 32
+    false negatives are this and nothing else.
+  * The forex constant (addendum 361), pointing the OTHER way: the judge
+    charges 4.00 bps against measured 31 to 67, so six strategies pass
+    today that cannot pay.
+  * Whether a strategy inside its cost band reads UNDECIDED rather than
+    FAIL. The band is buildable either way; what it MEANS is a ruling.
+
+Steps 1-8 depend on none of them and can proceed.
+
+### SESSION BUILD ORDER
+
+  18. THE DYNAMIC COST SURFACE, steps 1-10 above. Supersedes queue items 1
+      (quote at decision time), 2 (the size-aware verdict) and 3 (the twin
+      carries its window), which were three views of this one build.
+      Items 12 through 17 stand unchanged.
+
+FILES. Nothing built. This addendum is the entry.
