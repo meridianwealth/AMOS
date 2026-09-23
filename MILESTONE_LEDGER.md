@@ -41175,3 +41175,114 @@ a total with an excluded component may be consumed at all, which is step
 
 FILES. Nothing changed. This addendum records a defect and enters three
 build-order items.
+
+
+## Addendum 367 — FIVE NEW PAPER-ENGINE DEFECTS FROM A DELIBERATE SWEEP, and the first is LIVE and bad: five of thirteen paper strategies have NO SCORECARD ROW and the tester never creates one, so their paper life accumulates into a score that is permanently deferred — a layer BELOW addendum 299's finding, not the same one (2026-09-23)
+
+Hussain, 2026-09-23: "can you take every defect in the sequence and do
+thorough research analysis on what the best fix is. break test your
+proposal before adding it to the build order. if you find any new defects,
+add it to the end of the queue and do the same exercise on those as well."
+
+This addendum does the LAST part first: the sweep, and the five defects it
+found, entered at the end of the queue as instructed. The per-defect
+research and break-tests follow in their own addenda, defect by defect.
+
+### DEFECT 7 — LIVE. FIVE OF THIRTEEN PAPER STRATEGIES CANNOT BE SCORED
+
+The runner says so on its own output line, every cycle:
+`[grey deferred: S-BG-11265: no scorecard row. The tester never CREATES
+rows]`. MEASURED — the scorecard holds 17 tester rows and the paper book
+holds 13 strategies; cross-referencing them:
+
+      in paper WITH a scorecard row (8): BH-ISUS-001, S-BG-0238,
+        S-BG-0239, S-BG-7669, S-BG-7685, S-BG-7900, S-BG-7903, S-BG-8878
+      in paper with NO scorecard row (5): S-BG-10385, S-BG-10696,
+        S-BG-10924, S-BG-11265, S-BG-12567
+      and S-BG-14325, admitted 2026-09-23, makes six.
+
+**Their paper score reads `score=None` and is deferred forever, because
+the tester by design never creates a scorecard row.** They run, they hold
+state, they accumulate a paper life, and none of it can be recorded.
+
+**AND ALL FIVE ARE AMONG THE SEVEN THAT HAVE NEVER TRADED** (addendum
+364). That overlap is not proven causal and is not claimed to be — but it
+is the first thing to check when the starvation is diagnosed, because a
+strategy nobody can score is also a strategy nobody notices is idle.
+
+**WHY THIS IS NOT ADDENDUM 299.** That addendum (2026-09-18) measured
+that the grey columns have NO READERS — written, then ignored. This is a
+layer below it: for five of thirteen the columns are **not even
+written**. 299's disposition does not cover this and R2's "check the
+record before raising a ruling" is satisfied by saying so explicitly.
+
+### DEFECT 8 — LIVE. ONE `cost_side` CANNOT EXPRESS THE LEG ASYMMETRY
+
+The engine charges the same `cost_side` on entry and on exit. The
+registry prices the legs DIFFERENTLY, because SEC Section 31 and FINRA
+TAF are sell-side only. MEASURED, from the registry's own `price()`:
+
+      AMD.US     buy  0.517  sell  0.727 bps   sell is +40.7% dearer
+      ATEYY.US   buy 59.947  sell 60.250          +0.5%
+      ISUS       buy 27.600  sell 27.600           0.0%
+      BTC-USD    buy 80.000  sell 80.000           0.0%
+
+So on the cheapest instrument in the estate the engine is wrong by 40% on
+one of the two legs whichever rate it picks. Candidate D (addendum 365)
+already takes `side` as a parameter and therefore closes this — recorded
+separately because it is a distinct defect with its own measurement, and
+because a fix to defect 1 that dropped the side parameter would leave it
+open.
+
+### DEFECT 9 — LATENT. A PENDING DECISION HAS NO EXPIRY
+
+`pending` is carried in the state snapshot and executes on the next bar
+that arrives, whenever that is. Nothing bounds the wait. A decision taken
+on one bar's information can therefore execute at a price an arbitrary
+time later, and the creation loop's own record shows DATA refusals at
+20.1% for crypto (addendum 357), so gaps are not hypothetical.
+**MEASURED: in the live data the longest gap between a pending decision
+and the bar that executed it is ONE DAY, so this is latent, not biting.**
+Three strategies carry an outstanding `pending: enter` as of 2026-09-22.
+
+### DEFECT 10 — LATENT. `venue_fees_bps` IS NOT A VENUE FEE
+
+Both fill sites write `venue_fees_bps=cost_side * 1e4`, and `cost_side`
+is spread PLUS fee. So the field's name says fee and its value is the
+whole side cost. **MEASURED: nothing reads it — the only consumers are
+two tests — so the mislabel is latent.** It bites the moment any fee
+analysis or the daily cost-drift check reads it, which is exactly the
+kind of thing this session has been building.
+
+### DEFECT 11 — COSMETIC. `hold_px` IS DEAD STATE
+
+Written on entry, cleared on exit, read back from the prior snapshot, and
+used in no arithmetic anywhere. The equity path uses the previous close,
+not the hold price. Harmless, and recorded so nobody assumes it is
+load-bearing.
+
+### WHAT THE SWEEP CONFIRMED AS CORRECT, checked rather than assumed
+
+The equity arithmetic is right, and I verified it rather than trusting the
+docstring. Entry multiplies by `px/fill = 1/(1+c)`, so the cost is paid
+once; the next bar multiplies by `px_next/px`, and the product
+`px_next/fill` is exactly "bought at the fill, now worth the new close".
+Exit multiplies by `fill/prev_px`, capturing the day's move and the exit
+charge together. The hold path marks to close. No double charge and no
+missing leg.
+
+### THE QUEUE, EXTENDED as instructed
+
+Defects 7 to 11 join defects 2 to 6 as items awaiting research and a
+break-test each. Defect 1 is done (addendum 365, proposal refuted,
+candidate D adopted). Defect 6's proposal is entered (addendum 366).
+Research is in flight on defect 2's fill-probability question and defect
+6's slippage question; each will get its own addendum with its own arms.
+
+RULINGS AWAITED, Hussain's, on defect 7 only because it is the live one:
+whether the tester may CREATE a scorecard row for an admitted strategy,
+which it is currently forbidden to do. Five strategies are unscoreable
+until something may.
+
+FILES. Nothing changed. This addendum records five defects found by
+reading the engine and its stores.
