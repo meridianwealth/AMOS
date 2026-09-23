@@ -41046,3 +41046,132 @@ with a migration. Nothing else in the order moves.
 FILES. NEW `scripts/break_paper_cost_fix.py`,
 `artifacts/break_paper_cost_fix.json`. Nothing in `adaptive_apex/`
 changed: this addendum refutes a proposal and replaces it.
+
+
+## Addendum 366 — DEFECT 6, ADDED ON HUSSAIN'S INSTRUCTION AND WORSE THAN I DESCRIBED IT: slippage and market impact are 0.00 on ALL ELEVEN registered schedules, the registry's impact slot uses the square-root form that addendum 332 REFUTED at our sizes, and the piecewise rule that measured 0.000 error against the live book has NO CALLER in the library at all (2026-09-23)
+
+Hussain, 2026-09-23, after asking what happens to spread, slippage and the
+other costs, and being told impact was the one real hole: "did you include
+that hole in the 5 defects you highlighted?" — NO, I had not. "okay add it
+as a sixth defect and add your proposal to the build order."
+
+### DEFECT 6, NAMED AND MEASURED
+
+I described this as "the piecewise impact rule is not wired into the
+registry". Reading every schedule rather than relying on that sentence
+shows three separate things, and the first two I had not said at all:
+
+  **6a. SLIPPAGE IS 0.00 ON ALL ELEVEN SCHEDULES.** Every one, across
+  every venue and every asset class. Not one carries a measured or
+  estimated slippage figure.
+
+  **6b. `impact_coefficient` IS 0.00 ON ALL ELEVEN**, so the registry's
+  impact slot computes exactly zero for every instrument at every size.
+  The slot EXISTS in the arithmetic — `price()` computes
+  `impact_coefficient * sqrt(size_usd / 1000.0)` — it is simply
+  parameterised to nothing everywhere.
+
+  **6c. AND THE FORM IN THAT SLOT IS THE ONE WE REFUTED.** It is a
+  square-root law. Addendum 332, arm 2, measured the square-root law
+  against the live Kraken book at a mean absolute error of 0.095 bps
+  while the PIECEWISE rule measured 0.000, and found the Y that would
+  reproduce the book varies 12.3x across sizes, so no constant can
+  rescue the form. **So even setting the coefficient would install a
+  functional form already shown to be the wrong shape at our sizes.**
+  The rule that does work, `execution/impact_estimate.piecewise_impact_bps`,
+  is imported by three scripts and its own test and by NOTHING in
+  `adaptive_apex/` — it has no library caller.
+
+      instrument       slippage   impact_coeff   spread
+      BTC-USD v1,v2       0.00        0.00         0.00
+      ISUS v1,v2          0.00        0.00        20.00
+      CHFSGD.FOREX        0.00        0.00        11.51
+      CHFZAR.FOREX        0.00        0.00        20.37
+      MXNZAR.FOREX        0.00        0.00        29.25
+      AMD.US              0.00        0.00         0.16
+      CHRW.US             0.00        0.00         0.65
+      AIQUY.US            0.00        0.00        14.91
+      ATEYY.US            0.00        0.00        56.00
+
+  **A DEFENCE AND ITS LIMIT.** These zeros are DECLARED, not silent: the
+  US-equity stated gaps say in terms that "pass-through fees on
+  commission, slippage, market impact and custody are not modelled (0.0,
+  not measured at zero)", which is the registry's no-silent-zero
+  discipline working. So this is not the registry lying. But a declared
+  zero still ARRIVES AS ZERO in every sum, and nothing downstream reads
+  the exclusion list before using the total. **The gap is honest and it
+  is still a gap.**
+  One place the zero is nearly right: BTC-USD's spread of 0.00 sits
+  against a measured public spread of 0.012 bps (the venue fee ledger's
+  seven rows), so for bitcoin the zero costs almost nothing. It is the
+  equity and fx rows where a zeroed impact matters, because those are the
+  instruments whose orders walk the book (addendum 332, arm 1: CHRW,
+  AIQUY and ATEYY all walk at a thousand dollars).
+
+### THE PROPOSAL, ENTERED IN THE BUILD ORDER
+
+Candidate D for the paper engine (addendum 365) and the impact wiring are
+one act in the sense that both are about what the cost surface returns,
+but they are separate steps and are entered as such. The 23-item list
+stands; step 10 is revised and two items are added.
+
+  **STEP 10, REVISED** (it said "paper reads the cost surface" and passed
+  a scalar; arms 1 and 2 of addendum 365 refute exactly that):
+  `step_paper` takes a required `notional_usd` and a required
+  `fee_model`, replacing `cost_side`. The model's signature mirrors
+  Zipline and LEAN — notional, price, side and **date, required and not
+  defaulted**, or determinism breaks. It resolves THROUGH the registry
+  and computes nothing of its own, or it is a second cost source. The
+  engine writes the real quantity and the cost basis onto the fill, which
+  also closes addendum 364's `qty: 1.0` sub-finding and is the only way a
+  paper life can ever be re-priced, since the store forbids replay.
+  T-R1's refusal is preserved: a model returning a non-positive cost is
+  refused exactly as `cost_side <= 0` is today. Breaking change to a live
+  module; the runner and every test move with it, full suite after each
+  file.
+
+  **STEP 24, NEW — THE IMPACT SLOT CARRIES THE MEASURED RULE.** Replace
+  the square-root form in `CostSchedule.price()` with the piecewise rule
+  (`impact_estimate.piecewise_impact_bps`): the half-spread while the
+  order rests inside the quantity at the touch, the walked cost once it
+  does not. Pinned by the addendum-332 measurement it came from — 0.000
+  mean absolute error against the live book where the square root's was
+  0.095 — and by a test that the square-root form is gone rather than
+  shadowed. **DEPENDENCY, STATED: the piecewise rule needs the quantity
+  resting at the touch, which the estate can read for bitcoin ONLY.** For
+  equities it needs the two snapshot size fields (item 21), so step 24
+  lands for crypto first and reads ABSENT for equities until item 21
+  does, which is honest and is not the same as zero.
+
+  **STEP 25, NEW — SLIPPAGE IS MEASURED OR IT IS AN EXCLUSION THE TOTAL
+  CANNOT HIDE.** Today every schedule carries 0.00 with the gap declared
+  in prose that nothing reads. Either a measured figure is registered, or
+  the total refuses to be consumed as a point figure while a component is
+  excluded — which is the same band discipline step 7 introduces, applied
+  to a declared gap rather than to an estimation error. Pinned by a test
+  that a caller taking the total while slippage is excluded is refused.
+
+  Nothing else in the 23-item list moves. The order is now 25 items with
+  step 10 revised.
+
+### WHAT THIS CHANGES ABOUT THE EARLIER NUMBERS, stated so nobody has to
+### work it out later
+
+Every cost figure in addenda 356 through 365 excludes slippage and
+impact, because the registry returns zero for both. So the per-instrument
+round-trip costs quoted there — AMD 1.24 bps, ATEYY 120.20, MXNZAR 66.90
+— are **commission plus spread only**. Addendum 332's separate cost
+curves DID carry impact, computed outside the registry, which is part of
+why its ATEYY figure (71.5 round trip) and addendum 361's (120.20)
+differ: different conventions on the spread AND one carries impact while
+the other does not. **Neither is wrong; they are answers to different
+questions, and until step 24 lands the registry cannot answer the one
+that includes impact.**
+
+RULINGS AWAITED, Hussain's: whether step 24 lands crypto-only and reads
+ABSENT for equities, or waits for item 21 so it lands whole; and whether
+a total with an excluded component may be consumed at all, which is step
+25's whole question and which would refuse callers that work today.
+
+FILES. Nothing changed. This addendum records a defect and enters three
+build-order items.
