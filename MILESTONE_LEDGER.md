@@ -41132,7 +41132,10 @@ stands; step 10 is revised and two items are added.
 
   **STEP 24, NEW — THE IMPACT SLOT CARRIES THE MEASURED RULE.** Replace
   the square-root form in `CostSchedule.price()` with the piecewise rule
-  (`impact_estimate.piecewise_impact_bps`): the half-spread while the
+  (~~`impact_estimate.piecewise_impact_bps`~~ — **CORRECTED 2026-09-23,
+  addendum 370: that function is measured against the MID and already
+  contains the half-spread, so it would TRIPLE-count. The additive-safe
+  field is `impact_beyond_touch_bps`, measured from the touch.**): the half-spread while the
   order rests inside the quantity at the touch, the walked cost once it
   does not. Pinned by the addendum-332 measurement it came from — 0.000
   mean absolute error against the live book where the square root's was
@@ -41143,8 +41146,13 @@ stands; step 10 is revised and two items are added.
   lands for crypto first and reads ABSENT for equities until item 21
   does, which is honest and is not the same as zero.
 
-  **STEP 25, NEW — SLIPPAGE IS MEASURED OR IT IS AN EXCLUSION THE TOTAL
-  CANNOT HIDE.** Today every schedule carries 0.00 with the gap declared
+  ~~**STEP 25, NEW — SLIPPAGE IS MEASURED OR IT IS AN EXCLUSION THE TOTAL
+  CANNOT HIDE.**~~ **REPLACED 2026-09-23, addendum 370: the dichotomy is
+  false. Refusing a total has no routine precedent in metrology,
+  prudential regulation or censored-data practice; the standard move is a
+  Type B band from a stated bound plus a multi-state verdict, which
+  addendum 363's steps 7 and 9 already specify. The spread convention is
+  corrected to the HALF per side instead — defect 12.** The struck text: Today every schedule carries 0.00 with the gap declared
   in prose that nothing reads. Either a measured figure is registered, or
   the total refuses to be consumed as a point figure while a component is
   excluded — which is the same band discipline step 7 introduces, applied
@@ -41544,3 +41552,210 @@ sequence and is a capital call, not an engineering one.
 FILES. Nothing changed. Research delegated and verified against the
 venue's own page; the break-test arms run on the estate's own refusal
 ledger.
+
+
+## Addendum 370 — DEFECT 6 RESEARCHED, AND IT FOUND A BIGGER DEFECT PLUS AN ERROR IN MY OWN STEP 24: the registry charges a FULL spread per side where every other module in this estate, EU regulation and our ONE REAL EQUITY FILL all use the HALF; step 24 as written would have installed a THIRD spread count; and step 25's dichotomy is false because the band route it needs is already in the build order (2026-09-23)
+
+Hussain, 2026-09-23: research and a break-test per defect before anything
+enters the build order. Defect 6 is "slippage and market impact are 0.00
+on all eleven schedules" (addendum 366). The research settled it, refuted
+two things I had written, and turned up a larger defect behind it.
+
+### THE CANONICAL DECOMPOSITION, and the double count it exposes
+
+**Almgren & Chriss (2000), eq. (7)**, PRIMARY SOURCE, on the temporary
+impact constant: *"A reasonable estimate for ε is the **fixed costs of
+selling, such as half the bid-ask spread plus fees**."* Their own
+calibration sets ε = 1/16 against a 1/8 spread — exactly half. So the
+canonical per-side cost against the arrival mid is
+
+      commission + HALF the spread + impact BEYOND THE TOUCH + timing
+
+and **there is no separate slippage term in it.** The half-spread IS the
+slippage of a marketable order that does not exhaust the touch. The word
+"slippage" is defined against two different reference prices in the
+literature and the sources do not reconcile: against the arrival mid
+(Taleb) it CONTAINS the half-spread and the impact; against the expected
+execution price (Knight & Satchell) it excludes them. That ambiguity is
+what creates the double count.
+
+### **NEW DEFECT 12, AND IT IS LARGER THAN DEFECT 6: THE REGISTRY IS THE
+### ONLY MODULE IN THIS ESTATE CHARGING A FULL SPREAD PER SIDE**
+
+`cost_registry.py` line 746 states the convention deliberately: *"Full
+estimated spread charged PER SIDE — deliberately conservative, same
+convention as ISUS's entry."* So a round trip carries **two full
+spreads** where crossing both ways costs **one**. Everywhere else:
+
+      impact_estimate.py:231          returns spread_bps / 2.0
+      break_impact_answer.py:174      composes comm + spread_bps/2 + impact
+      runtime/execution_quality.py    "a marketable order pays half the
+                                       quoted width per side"
+      EU Delegated Reg 2016/101 Art.10  "applying 50% of the estimated
+                                         bid-offer spread"
+
+**AND OUR ONE REAL EQUITY FILL MEASURES THE HALF.** STRATEGY_HISTORY §32,
+ISUS, 2026-08-05, verified in the record this session:
+
+      price legs 7681 -> 7668 GBX  =  16.9 bps round trip (8.5 bps/side)
+      quoted spread at the time    =  15.62 bps
+
+  16.9 against one full spread of 15.62 is a ratio of **1.08**. The
+  half-per-side convention predicts 15.62 and is out by 1.3 bps. **The
+  registry's 20 bps/side predicts 40 bps round trip — 2.4x the realised
+  16.9, and wrong by 23 bps.** The full-spread convention is refuted
+  against the only real equity fill this estate owns, by a factor of 18
+  in absolute error.
+
+  This is not a small correction. It means **every round-trip figure the
+  registry has produced in this session is roughly one full spread too
+  expensive** — ATEYY's 120.20 carries 112 bps of spread where 56 is
+  right; MXNZAR's 66.90 carries 58.5 where 29.25 is right. The direction
+  is conservative, so nothing was under-charged, but addenda 361 and 362's
+  per-instrument figures should be read with that known bias.
+
+### **AND MY OWN STEP 24 WOULD HAVE MADE IT A THIRD COUNT**
+
+Addendum 366 step 24 said to put `piecewise_impact_bps` into the impact
+slot. That function returns, inside the touch, `spread_bps / 2.0`, and
+when walking, `impact_vs_mid_bps = (vwap/mid − 1)·1e4` — **both measured
+against the MID, which already contains the half-spread.** Dropping either
+into `market_impact` while `spread_cost` charges a full spread would
+charge the spread about **three times**.
+
+**The additive-safe field is `impact_beyond_touch_bps` = (vwap/touch − 1)·
+1e4**, which is measured from the touch and is the only term legitimately
+additive to a spread charge. ~~`piecewise_impact_bps`~~ in step 24 is
+struck and replaced by that field. **This is exactly why the instruction
+was to break-test before entering the build order**, and it is the second
+of my own proposals this sequence has refuted.
+
+### THE ZEROS ARE NEARLY RIGHT FOR CRYPTO, AND OUR OWN DATA BOUNDS THEM
+
+  * `legacy/data_root/market_events_*.jsonl` — **51,044 timestamped
+    BTC-USD quotes**: mean spread 0.0154 bps, median 0.0014, p99 0.351,
+    max 4.18. Half-spread p99 = 0.18 bps.
+  * `data/health/impact_measurements.jsonl` — walk-the-book against the
+    live Kraken book, impact BEYOND the touch: USD 33 → 0.00 bps (fills
+    at the touch), 1,000 → 0.183, 25,000 → 0.320, 500,000 → 0.978.
+
+  **So for Kraken BTC the entire excluded set is bounded under 1 bps a
+  side against an 80 bps commission — under 1% of the total. The 0.00 is
+  very nearly the right number there.** It is the fx crosses and thin OTC
+  names where the zeros could matter, and those are precisely the
+  schedules already charging the spread at 2x, where a registered
+  slippage would be the third count.
+
+  And the literature agrees on direction at our size: **Bucci, Benzaquen,
+  Lillo & Bouchaud (PRL 122, 108302)**, ~8M metaorders, measured the
+  crossover — square-root only for 1e-3 ≲ φ ≲ 1e-1, *"approximate linear
+  behaviour for smaller volume fractions φ ≲ 1e-3."* We trade at φ ≈
+  1e-5. **A square-root model extrapolated to retail size OVERSTATES
+  impact**, which is the same conclusion addendum 331 reached by
+  measurement ("overstates up to 9x below its domain").
+
+  **Eight of nine backtest frameworks default slippage to exactly zero**
+  (LEAN's NullSlippageModel for every security type, backtrader, vectorbt,
+  nautilus, Backtesting.py, bt, QSTrader, PyAlgoTrade). Zipline alone
+  charges 5 bps. So a declared zero is the industry default, not an
+  anomaly.
+
+### **STEP 25's DICHOTOMY IS FALSE, AND THE ANSWER IS ALREADY IN THE ORDER**
+
+Step 25 offered *"either a measured figure is registered, or the total
+refuses to be consumed as a point figure."* Neither, and the research says
+why.
+
+  **Refusing a total has NO routine precedent.** Across metrology,
+  prudential regulation, environmental statistics and capital-project
+  estimation the answer is the same shape: estimate the unmeasured
+  component from a stated bound, carry it as an INTERVAL, and refuse the
+  DECISION rather than the number.
+  * **GUM (JCGM 100:2008) §4.3.7** — where only bounds are known, assume
+    a rectangular distribution, `u = a/√3`. Its own worked example is a
+    handbook giving only "the error should not exceed 0.40e-6", and the
+    standard's answer is `u = 0.23e-6`, **not zero and not a refusal**.
+    §3.1.2 makes the uncertainty statement obligatory, and GUM contains
+    no refusal provision at all.
+  * **EU 2016/101 Article 9(5)(b)** — where data is insufficient,
+    institutions *"shall use an expert-based approach"* and notify the
+    regulator. Zero is not an option; refusal is not an option.
+  * **Basel FRTB** quarantines a non-modellable factor into a punitive
+    Stressed ES. Regulators charge MORE for what cannot be measured,
+    never zero.
+  * **ILAC-G8 / UKAS LAB 48** gives the construction we actually need, a
+    MULTI-STATE verdict: PASS when the value clears **and** the
+    uncertainty is small enough; FAIL when it clearly misses; otherwise a
+    named third state.
+  * **Censored-data practice** is the direct precedent for our defect and
+    it is blunt: do not substitute zero. Slippage = 0 on 11 of 11
+    schedules is 100% censoring with zero substitution.
+
+  **And addendum 363 already specified that construction.** Step 7:
+  *"`cost_surface.py` — the one entry point, returning a band … and a
+  point-estimate caller is refused."* Step 9: *"Creation … returns
+  UNDECIDED inside the band."* That pair IS the guard-band plus
+  multi-state verdict, arrived at independently. **The unmeasured
+  slippage belongs in the BAND, as a Type B evaluation from a stated
+  bound, not in the point and not in a refusal.** Step 25 is struck and
+  replaced by that.
+
+### R2 — THIS QUESTION IS ALREADY AN OPEN OPERATOR CALL. I AM NOT RE-ASKING
+
+`MILESTONE_LEDGER.md` lines 558-563, from M-T7: *"**The resolved 80.0 is a
+floor, not a central estimate.** … spread, slippage and market impact are
+0.0 because they were not measured … **Whether to run gates against a
+known floor, or to measure the remaining components first, is an operator
+call.**"* No later disposition exists. R2 says check the record before
+raising a ruling and do not re-ask one that is already open. **So defect 6
+does not carry a new ruling; it carries evidence for the one already
+standing**, and the evidence is that the floor is nearly exact for crypto
+and materially wrong in the OTHER direction for the spread convention.
+
+### TWO MORE THINGS FOUND, both recorded rather than built
+
+  **NEW DEFECT 13 — A SECOND IMPLEMENTATION OF THE PIECEWISE RULE.**
+  `scripts/break_impact_answer.py:139` re-derives it inline
+  (`half_spread if n <= top else w["impact_vs_mid_bps"]`) instead of
+  importing `piecewise_impact_bps`. Two implementations of one rule, which
+  is the R-002 shape appearing inside the module built to close an
+  R-002-shaped gap. Latent — a script, not the library — and recorded.
+
+  **A COUNTER-INTUITIVE HAZARD IN `budget_estimator.py`.** `cost_floor_gbp
+  = flat_fee / (declared_side_cost_bps / 1e4)`. So GBP 1.00 at 5.51 bps
+  gives the GBP 1,815 floor CLAUDE.md records; at 15.51 bps it would give
+  GBP 645. **Registering a slippage figure would LOWER the minimum-notional
+  floor** — loosening the very guard that protects against the flat-fee
+  distortion that cost us 391 bps a side on the ISUS fill. Almost
+  certainly not intended by anyone, and a reason not to register a figure
+  casually.
+
+### BUILD ORDER, amended — no new items, two corrections
+
+  **STEP 24 CORRECTED.** The impact slot takes
+  `impact_beyond_touch_bps`, NOT `piecewise_impact_bps`, because the
+  latter is measured against the mid and would triple-count the spread.
+  Crypto-first and ABSENT for equities stands.
+
+  **STEP 25 REPLACED.** Not "register or refuse". The spread convention
+  is corrected to the HALF per side — evidenced by Almgren & Chriss, by
+  every other module in this estate, by EU Article 10, and measured
+  against our own only real equity fill — and the unmeasured residual is
+  carried as a Type B band in step 7's cost surface, with step 9's
+  UNDECIDED as the multi-state verdict.
+
+  **AND A CONSTRAINT ON BOTH, under R3.** Two passing tests pin the
+  zeros: `test_t7_unmeasured_components_are_declared_as_stated_gaps` and
+  `test_fx_unmodelled_components_are_gaps_not_zero_measurements`. Neither
+  declares a retirement intent. **Changing them is §46.3's repair route
+  with its own evidence and its own ruling, and never in the same act as
+  a build.** Worth noting the tension the research found: those checks
+  cite Fix 2 §5.3, whose requirement is that an unmeasured component be
+  *declared*, never interpolated or silently zero — which a registered
+  estimate PLUS a stated gap would also satisfy. **The check is scoped
+  tighter than the requirement it cites.** That observation is evidence
+  for a repair, not a repair.
+
+FILES. Nothing changed. Two dated corrections to addendum 366's build
+steps; two new defects recorded; one open operator call surfaced rather
+than re-asked.
