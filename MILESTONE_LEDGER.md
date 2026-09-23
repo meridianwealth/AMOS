@@ -41929,3 +41929,218 @@ instrument is the largest internal contradiction found in this sweep.
 FILES. NEW `scripts/break_paper_defects_3_to_13.py`,
 `artifacts/break_paper_defects_3_to_13.json`. Nothing in `adaptive_apex/`
 changed.
+
+
+## Addendum 372 — THE OPEN RULINGS RESEARCHED AND BREAK-TESTED, WITH A RECOMMENDATION ON EACH: and the one I told Hussain to take first is the one I now recommend AGAINST, because the fx spreads rest on an estimator this estate measured reading a planted 2-bps spread as 93 bps and refused to use for equities (2026-09-23)
+
+Hussain, 2026-09-23: "for the rulings now, do thorough research analysis
+and break test the research as well. once done. bring the ruling to me
+with your recommendation so i can close it."
+
+Seven rulings, each with its evidence, its break-test and a
+recommendation. Two collapsed into others, one reversed my own advice.
+
+---
+
+### R1 — THE FOREX CONSTANT. **RECOMMENDATION: NEITHER FIGURE. MEASURE FIRST.**
+
+THE QUESTION (addendum 361): the creation judge charges forex 4.00 bps
+round trip. The registry measures 24.22 to 66.90. Correct the judge to the
+registry, or knowingly keep admitting strategies that cannot pay?
+
+**I RECOMMENDED TAKING THIS ONE FIRST. THE BREAK-TEST SAYS DO NOT.**
+
+  **THE REPLACEMENT RESTS ON A REFUTED ESTIMATOR.** The three fx cross
+  spreads (CHFSGD 11.51, CHFZAR 20.37, MXNZAR 29.25 bps) are
+  Corwin-Schultz on daily OHLC, registered 2026-09-11. Eleven days later
+  this estate break-tested that estimator and recorded the result in
+  `cost_registry.py`'s own comment block, verbatim: *"at DAILY frequency
+  Corwin-Schultz read a planted 2-bps spread as 93 bps at 3% daily vol
+  and Abdi-Ranaldo read it as zero — both refuted for these names; Roll
+  (1984) on 15-minute closes recovered planted spreads within 0.3 bps."*
+  **A 46x overstatement on a planted world.** The equities were moved off
+  it. **The fx crosses were not.**
+
+  **AND THE LITERATURE AGREES THE FIGURES LOOK HIGH.** Gilmore & Hayashi
+  (AEJ:Macro 2011) measured full spreads of ZAR 15.2 and MXN 4.6 bps
+  against the dollar; Somogyi (2021) measures liquid direct crosses
+  TIGHTER than triangulated ones. Our MXNZAR estimate of 29.25 exceeds
+  the naive sum of its own legs.
+
+  **AND THE FIGURE IS DOUBLE-COUNTED BESIDES** (R2). At USD 5,000 a side:
+
+      cross           judge   registry(FULL)   corrected(HALF)   lit. full
+      CHFSGD.FOREX     4.00        31.02            19.51            n/a
+      CHFZAR.FOREX     4.00        48.74            28.37           15.2
+      MXNZAR.FOREX     4.00        66.50            37.25            4.6
+
+  **SO: the 4.00 is unfounded and too low, and the replacement is
+  unfounded and too high, on two independent grounds.** Correcting one
+  bad number to another bad number would look like progress and would
+  move the judge's forex verdict by 8 to 16 times on evidence this estate
+  has already refused elsewhere.
+
+  **RECOMMENDATION: do not set a number. Promote build item 20 (forex
+  spreads re-derived from quotes) ahead of the rest, then rule.** Until
+  then the judge's 4.00 stays, with its inadequacy on the record — it
+  admits strategies that cannot pay, which is a false positive, and false
+  positives are corrected downstream while a wrong high number silently
+  kills. **This is the one recommendation in this addendum that reverses
+  advice I gave an hour ago, and the reversal is the break-test working.**
+
+---
+
+### R2 — THE SPREAD CONVENTION, DEFECT 12. **RECOMMENDATION: CORRECT TO THE HALF.**
+
+THE QUESTION (addendum 370): the registry charges a FULL spread per side.
+Every other module, EU Article 10, Almgren & Chriss and our one real
+equity fill all use the HALF.
+
+  **THE BREAK-TEST.** Is there a reading under which the full spread per
+  side is right? Only if `spread_bps` means a half-spread. It does not:
+  Roll returns `2·sqrt(−cov)` and Corwin-Schultz returns a full effective
+  spread, both by construction. So the double is real.
+  Is the conservatism free? No. It doubles the spread leg, which on ATEYY
+  is 56 bps of extra round-trip charge against a measured median capture
+  of 4.0 bps a trip. **The conservatism is the difference between a
+  tradeable and an untradeable verdict on every thin name we hold.**
+  And it is arithmetic, not taste: crossing once each way costs ONE full
+  spread. The ISUS fill measured 16.9 bps round trip against a 15.62 bps
+  quoted spread — a ratio of 1.08.
+
+  **RECOMMENDATION: correct it.** Under R3 this is §46.3's repair route
+  and needs this ruling before any build, which is why it is here. Two
+  tests pin the current convention and must be retired deliberately in the
+  same act. **R1 depends on this: correcting the forex constant before
+  the convention would import the double count.**
+
+---
+
+### R3 — THE USD 20,000 ON KRAKEN. **RECOMMENDATION: YES, IN FIAT, NOT STAKED.**
+
+THE QUESTION (addendum 369): park USD 20,000 to buy Tier 3, taking taker
+from 0.80% to 0.38% a side and clearing 2,512 cells against today's zero.
+
+  **THE BREAK-TEST ASKED THE ONE QUESTION THAT COULD HAVE KILLED IT: does
+  the balance have to be in CRYPTO?** If it did, this would be USD 20,000
+  of unhedged market exposure taken to save fees, with no strategy behind
+  it. **Verified against Kraken's own support article: AoP is "assets held
+  in your Kraken wallet (including tokenized assets, crypto assets, AND
+  FIAT)". Fiat counts.** So the tier can be bought with cash and carries
+  no market exposure. The objection is removed.
+
+  **THREE CONSTRAINTS THE VERIFICATION ALSO SURFACED, none fatal:**
+  * **POINT-IN-TIME, not a 30-day average.** Kraken's words: *"reflects
+    your current balance"* and *"if the market drops, your AoP value drops
+    and your tier adjusts immediately."* So the balance must STAY above
+    USD 20,000, and holding it in fiat rather than crypto is what makes
+    the tier stable rather than market-dependent.
+  * **EXCHANGE COUNTERPARTY RISK.** USD 20,000 sits on a crypto exchange.
+    This is the real price of the ruling and it is not an engineering
+    question. Stated plainly rather than buried.
+  * **A SHARIA CONSTRAINT I ALMOST MISSED.** AoP also counts *"staked
+    assets, rewards participations and dual investment balances"* — which
+    are yield-bearing instruments and precisely what §8 screening exists
+    to exclude. **The recommendation is a PLAIN FIAT BALANCE. Not staked,
+    not in a rewards product, not in dual investment.** Buying the tier
+    through a yield product would buy it with a screen violation.
+
+  **RECOMMENDATION: yes, as plain fiat, if USD 20,000 of counterparty
+  exposure to Kraken is acceptable to you. That last clause is the whole
+  ruling and it is yours.** It is the largest certain cost improvement
+  found anywhere in this sequence, it needs no code and no execution
+  change, and it beats the maker route outright (2,512 cells against
+  2,337) with none of maker's fill risk.
+
+---
+
+### R4 — THE BROKEN SPREAD TEST. **RECOMMENDATION: FREEZE A WINDOWED EXTRACT.**
+
+THE QUESTION (addendum 358): the suite is red on a test that re-derives
+AMD's spread from an untracked cache a daemon refreshes, against a window
+its own data could not reach. It will fail daily with a different number.
+
+  **THE BREAK-TEST OF THE FIX.** Freezing the whole series means
+  committing 1.1 MB and 39,093 rows to git. Freezing only the window the
+  test names — 2025-09-22 to 2026-09-18, 6,534 pairs — is a fraction of
+  that and pins exactly what the assertion needs. The alternative,
+  asserting a tolerance band instead of a value, weakens the test into
+  one that cannot fail on a real regression.
+
+  **RECOMMENDATION: commit a windowed extract beside the test and assert
+  against that.** The test then pins arithmetic rather than a live cache,
+  and it stops being a time bomb. **This is the ruling that unblocks the
+  suite**, which has been red since this morning on a defect nobody
+  introduced.
+
+---
+
+### R5 — AMD's REGISTERED BAND. **RECOMMENDATION: NO CHANGE. COLLAPSED INTO R4.**
+
+**THE BREAK-TEST REFUTED MY OWN FRAMING.** I reported the band moving
+21.43 → 17.78 as a defect. Reading `cost_registry.py`'s comment block
+shows the estate already knows: *"For LIQUID LISTED names Roll still
+reads return reversal, not bounce (AMD 21.4 bps against a one-tick quoted
+spread of 0.16), so the POINT is the one-tick spread USD 0.01 / price and
+Roll-15m is the uncertainty BAND."*
+
+  **So the band is DELIBERATELY the uncertainty, not a spread claim, and
+  an uncertainty that moves with new data is an uncertainty behaving
+  correctly.** The only defect is that a TEST pins it to a value. That is
+  R4. **No ruling needed on the band itself**, and my proposal to mark it
+  unstable is withdrawn.
+
+---
+
+### R6 — UNDECIDED AS A VERDICT. **RECOMMENDATION: ADOPT IT.**
+
+THE QUESTION (addendum 362): may a strategy inside its own cost error band
+read UNDECIDED rather than FAIL?
+
+  **THE EVIDENCE IS THAT THIS IS THE STANDARD CONSTRUCTION, not an
+  invention.** ILAC-G8 / UKAS LAB 48's worked example is exactly it: PASS
+  when the value clears **and** the uncertainty is small enough, FAIL when
+  it clearly misses, otherwise a named third state. GUM §3.1.2 makes the
+  uncertainty statement obligatory and contains no refusal provision.
+  And the need is measured: the same 1.87x estimation error cost 1.4
+  points of false negatives on a wide-margin population and 29 points on
+  a thin-margin one (addenda 356 and 362). **A point estimate cannot
+  express that difference; a band with a third state can.**
+
+  **RECOMMENDATION: adopt.** It is already specified in build steps 7 and
+  9; this ruling only confirms that UNDECIDED is a verdict the estate
+  accepts rather than a way of dodging one.
+
+---
+
+### R7 — THE PAPER ENGINE'S BREAKING CHANGE: NOW OR AFTER STARVATION?
+### **RECOMMENDATION: AFTER.**
+
+THE QUESTION (addendum 365): candidate D changes `step_paper`'s signature,
+so the runner and every test move with it.
+
+  **THE ARITHMETIC DECIDES IT.** The paper book produces 16.6 trades a
+  strategy a year against a 30-observation floor: 1.8 years to a sizeable
+  verdict (addendum 364). A more accurate cost applied to six trades a
+  year changes nothing this year. **Fixing cost first would be optimising
+  the precision of a measurement that cannot reach significance.**
+
+  **RECOMMENDATION: starvation first.** And note it is not yet diagnosed —
+  addendum 364 deliberately did not guess why seven strategies never
+  signal, and that measurement has not been done. It is the next piece of
+  work, not a ruling.
+
+---
+
+### THE SEQUENCE THE RULINGS IMPLY
+
+      R4  freeze the test               unblocks the suite, today
+      R2  correct the spread convention everything downstream depends on it
+      R3  park the fiat, if acceptable  largest certain gain, no code
+      R6  adopt UNDECIDED               confirms steps 7 and 9
+      then item 20, measure fx spreads from quotes
+      then R1, set the forex constant on measured evidence
+      then R7's starvation diagnosis, before the paper engine change
+
+FILES. Nothing changed. Seven rulings researched and break-tested; two
+collapsed, one reversed, five carry a recommendation for Hussain to close.
