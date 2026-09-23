@@ -39943,7 +39943,7 @@ FILES. NEW `scripts/mc_cost_by_instrument_and_size.py`,
 it.
 
 
-## Addendum 357 — WHERE CELLS ACTUALLY DIE, MEASURED FROM THE LOOP'S OWN LEDGER: the refusal rate is 99.99%, the loop spends 87.6% of its effort on the one asset class whose 160 bps cost is CORRECT and unclearable, the statistical gates see 3.4% of cells, and the cost defect I was worried about is real at 21.8% but confined to 2,311 cells (2026-09-23)
+## Addendum 357 — WHERE CELLS ACTUALLY DIE, MEASURED FROM THE LOOP'S OWN LEDGER: the refusal rate is 99.99%, the loop spends 87.6% of its effort on the one asset class whose ~~160 bps cost is CORRECT and unclearable~~ [STRUCK 2026-09-23, see addendum 359: 160 bps is correct only for the WORST TIER, which the account holds because it does not trade], the statistical gates see 3.4% of cells, and the cost defect I was worried about is real at 21.8% but confined to 2,311 cells (2026-09-23)
 
 Hussain, 2026-09-23: "im more concerned on the fact that it stops 27.4%
 real strategies being silently killed. Can we put it into a simulation
@@ -40004,18 +40004,32 @@ refusal rate of 99.99%.
   NOT the binding constraint, which is the finding I would have missed by
   simulating instead of measuring.
 
-  THE CRYPTO REFUSALS ARE HONEST, WHICH IS THE POINT. 160 bps round trip
+  ~~THE CRYPTO REFUSALS ARE HONEST, WHICH IS THE POINT. 160 bps round trip
   is not a modelling error: it is the registry's ratified Kraken taker
   schedule, 80 bps a side, verified against the venue's own fill records
   (STRATEGY_HISTORY §29/§30). 24,771 crypto cells showed positive gross
   capture and every one of them was correctly refused, because the real
   fee eats the whole capture. The loop is grinding almost exclusively on
-  the most expensive class in the estate, at a cost that is right.
+  the most expensive class in the estate, at a cost that is right.~~
+
+  **STRUCK 2026-09-23, THE SAME DAY, ON HUSSAIN'S CORRECTION: "the cost is
+  not correct... kraken offers tiered pricing which means 160 bps is not a
+  flat fee."** He is right and the word "right" above is too strong. The
+  80 bps a side is the account's real CURRENT rate, confirmed by Kraken's
+  own API and not only by the n=1 fill, so the figure is not invented —
+  but it is the BOTTOM TIER of a ladder, held because the account does not
+  trade, and nothing in the estate models that trading moves it. The full
+  correction, the counterfactual across the ladder and the self-fulfilling
+  trap it creates are addendum 359. The 21.8% equity finding and the
+  funnel measurements in this addendum are unaffected.
 
 WHAT WOULD ACTUALLY HELP, ordered by the measurement rather than by
 reasoning:
-  1. SHIFT CELL PRODUCTION toward classes that can pay. Largest available
-     win, needs no new cost model, and the universe for it already exists.
+  1. ~~SHIFT CELL PRODUCTION toward classes that can pay. Largest available
+     win, needs no new cost model, and the universe for it already
+     exists.~~ STRUCK 2026-09-23: addendum 359 puts MEASURE KRAKEN'S TIER
+     LADDER first. It is one API call, and it decides whether crypto can
+     pay at all — which this item assumed it could not.
   2. PER-INSTRUMENT COST (addendum 356's validated design). Recovers ~850
      cells and stops the silent killing.
   3. EQUITY DATA AND SCREEN LOSSES, a third of equity cells between them.
@@ -40157,3 +40171,119 @@ RULINGS AWAITED, both Hussain's, neither mine:
 
 FILES. Nothing changed. This addendum records a diagnosis and two awaited
 rulings.
+
+
+## Addendum 359 — HUSSAIN'S CORRECTION, AND IT REORDERS EVERYTHING: 160 bps is the account's real rate but it is the BOTTOM RUNG of a ladder held because the account does not trade, so the cost gate refuses 73,178 cells at a fee that only stays that high BECAUSE it refuses them; USD 2,500 of 30-day volume reaches the next rung and the rung's rate has never been read, though the tool to read it shipped yesterday (2026-09-23)
+
+Hussain, 2026-09-23, correcting addendum 357 written minutes earlier: "the
+cost is not correct as we've just done a small order to test cost which has
+proven to be the wrong cost. kraken offers tiered pricing which means 160
+bps is not a flat fee."
+
+HE IS RIGHT, AND WHAT I GOT WRONG IS THE WORD "CORRECT". Addendum 357
+called the 73,178 crypto toll refusals "honest" and the 160 bps round trip
+"a cost that is right". Three strikes now sit on that addendum. What the
+record actually supports, read back properly:
+
+  * THE FIGURE IS NOT INVENTED. STRATEGY_HISTORY §29 (2026-08-05) pulled
+    Kraken's own TradeVolume endpoint and recorded, verbatim:
+    `30-day volume: $26.96   tiervolume: 0.00000   nextvolume: $2,500`
+    with `maxfee: 0.8000`. So 80 bps a side is the rate this account is
+    genuinely charged today, confirmed by the venue's API and not only by
+    the n=1 GBP 10 fill. On that narrow point addendum 357 was defensible.
+  * BUT IT IS A RUNG, NOT A RATE, AND I PRESENTED IT AS A RATE. The same
+    three lines say the account sits at `tiervolume: 0.00000` — the BOTTOM
+    of the ladder — with a 30-day volume of USD 26.96, and that USD 2,500
+    of 30-day volume reaches the next rung. Calling that "the cost" and
+    "right" without saying it is the worst rate available and why we hold
+    it is the error, and it is the exact shape of error this estate keeps
+    punishing: a number reported without the condition that produced it.
+
+THE TRAP NOBODY HAD NAMED, and it is the reason this correction matters
+more than the arithmetic. **The cost gate refuses 73,178 crypto cells
+because the fee is at its worst, and the fee stays at its worst because
+the account never trades.** 24,771 of those refusals had POSITIVE gross
+capture. The refusal is self-fulfilling: it is not measuring that crypto
+cannot pay, it is measuring that an account with USD 26.96 of 30-day
+volume cannot pay, and it guarantees the volume stays there. Addendum 357
+identified a closed loop on the estimation side (a refused cell never
+produces a fill, so an over-estimate is never corrected). This is a second
+closed loop, on the FEE side, and it is worse because the fee is not even
+an estimate — it is real, and it is real because of the refusals.
+
+THE COUNTERFACTUAL ACROSS THE LADDER, computed on the 73,178 real
+refusals, each of which recorded its own gross capture:
+
+      80 bps/side  the current bottom rung      RT 160 bps ->      0 clear
+      40 bps/side  this account's own 2026-06   RT  80 bps ->  2,337 ( 3.2%)
+      26 bps/side  Kraken's published 0.26%     RT  52 bps ->  3,952 ( 5.4%)
+      24 bps/side  0.24%                        RT  48 bps ->  4,338 ( 5.9%)
+      20 bps/side  0.20%                        RT  40 bps ->  5,163 ( 7.1%)
+      16 bps/side  0.16%                        RT  32 bps ->  6,441 ( 8.8%)
+      10 bps/side  0.10%                        RT  20 bps ->  9,310 (12.7%)
+
+**PROVENANCE, AND THE HONEST GAP IN IT.** The 80 and 40 rows are this
+account's own MEASURED rates (STRATEGY_HISTORY §20, §22, §29). Every other
+row is a rate I chose A PRIORI from Kraken's generally published spot
+schedule and is UNRULED — **we do not know what rate USD 2,500 of volume
+actually buys this account.** The record captured `nextvolume: $2,500` but
+no `nextfee`. So the whole table below the 40 bps row is a sensitivity
+sweep, not a forecast, and the single number that would replace it with a
+measurement has never been read.
+
+THE TOOL TO READ IT SHIPPED YESTERDAY AND IS NOT BEING FED. The standing
+inventory rule, run before writing this: `adaptive_apex/execution/
+venue_fee_measure.py` already parses `next_fee_bps` and `next_volume` off
+the TradeVolume response and already prints tier headroom as
+"next tier N bps at 30-day volume V"; `scripts/venue_fee_measure.py` is
+already wired into the daemon as a daily loop (addendum 327, built on
+Hussain's own instruction "because kraken has tiered costs as well"). It
+needs the read-only Kraken key in the daemon's environment and does not
+have it: the seven rows in the measurements ledger are ALL public-quote
+spreads, with no fee row at all. **So this is not a build. It is one
+credential and one call.**
+
+ONE CLAIM OF HIS I CANNOT CORROBORATE, stated rather than assumed either
+way. "We've just done a small order to test cost" — the newest Kraken
+order in any estate store is 2026-07-31 (the GBP 10 round trip,
+STRATEGY_HISTORY §20/§22). A search of the receipts chain, the runs ledger
+and the health stores finds nothing Kraken-dated in 2026-09. Either he
+means that 2026-07-31 order, which was indeed small and did prove the
+registry's then-current 40 bps wrong, or an order was placed outside the
+system — which would itself be the finding, because an unrecorded fill is
+a measurement the estate cannot use.
+
+WHAT THIS REORDERS. Addendum 357's priority list put "shift cell
+production away from crypto" first, on the premise that crypto could not
+pay. That premise is now unproven, and the item is struck there. The new
+first item costs one API call:
+  1. READ KRAKEN'S TIER LADDER. What rate does USD 2,500 of 30-day volume
+     buy? Between 0 and 9,310 cells hang on the answer, and the reader
+     exists.
+  2. PER-INSTRUMENT COST (addendum 356's validated design), ~850 equity
+     and forex cells.
+  3. SHIFT CELL PRODUCTION, but only if item 1 says crypto genuinely
+     cannot pay at any reachable rung.
+
+AND ONE DESIGN CONSEQUENCE FOR THE COST MODEL ITSELF. A tiered fee is not
+a property of an instrument, which is how addendum 356's design treats
+cost. It is a property of the ACCOUNT's recent volume, shared across every
+instrument at that venue, and it CHANGES AS WE TRADE. Fabric can own the
+spread and the impact per instrument; it cannot own the fee rung. That
+belongs to one account-level reading refreshed daily, which the venue fee
+loop is already the right home for. The design stands; the ownership of
+the fee leg moves.
+
+RULINGS AWAITED, Hussain's:
+  * The Kraken read-only key into the daemon environment, so the ladder is
+    read and the drift line stops reading SKIPPED.
+  * Whether reaching USD 2,500 of 30-day volume is itself a goal worth
+    trading toward, which is a capital decision and not mine. The
+    arithmetic: at the bottom rung it costs 160 bps round trip to move
+    volume, so buying the next rung has a price and that price is
+    computable once its rate is known.
+  * Whether an order was placed outside the system on 2026-09-2x, and if
+    so its fills, because the estate has no record of it.
+
+FILES. Nothing changed in `adaptive_apex/`. Three dated strikes applied in
+place to addendum 357 per the append-only rule.
