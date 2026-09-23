@@ -41403,3 +41403,144 @@ not matter. That withdrawal is the point of doing the research before
 proposing the build.
 
 FILES. Nothing changed. One dated strike applied in place to addendum 367.
+
+
+## Addendum 369 — DEFECT 2 RESEARCHED AND BREAK-TESTED, AND THE ANSWER IS NOT MAKER: parking USD 20,000 on Kraken buys Tier 3 and clears 2,512 cells with NO fill risk, beating maker-tier-1's 2,337 outright; and 61.5% of the cells maker would rescue are TREND families, whose published edge requires the aggressive execution maker pricing gives up (2026-09-23)
+
+Hussain, 2026-09-23: research and a break-test per defect before anything
+enters the build order. Defect 2 is "crypto is charged at taker (80 bps a
+side) where maker is 40 and measured available today" (addendum 364).
+
+### THE RESEARCH, and the two findings that changed the answer
+
+  **1. THE FEE LADDER IS NOT A VOLUME LADDER. IT IS A `max()`.** Verified
+  against Kraken's own fee-schedule page: *"Your tier is based on the best
+  of: your spot trading volume, your futures trading volume, your Assets
+  on Platform (AoP)."* PRIMARY SOURCE. The ladder, with BOTH thresholds:
+
+      tier  30-day volume    AoP       maker    taker
+        1   USD 0            —         0.40%    0.80%   <- us today
+        2   USD 2.5k         —         0.30%    0.60%
+        3   USD 10k          USD 20k   0.22%    0.38%
+        4   USD 25k          USD 50k   0.20%    0.35%
+       12   USD 10M          USD 10M   0.00%    0.10%
+
+  My own live TradeVolume read (addendum 360) returned `nextfee 0.6000`
+  at `nextvolume 2500` and `minfee 0.0500`, which matches tier 2 and Pro 5
+  exactly — the page and the account's own API corroborate end to end.
+
+  **2. EVERY FRAMEWORK'S LIMIT-FILL RULE IS A HYPOTHETICAL, AND THAT WAS
+  MEASURED TO BE A POOR PROXY.** Lo, MacKinlay & Zhang (2002, JFE 65(1)):
+  *"hypothetical limit-order executions, constructed either theoretically
+  from first-passage times or empirically from transactions data, are very
+  poor proxies for actual limit-order executions."* And the frameworks are
+  all exactly that: backtrader and Freqtrade fill on a touch of the bar's
+  range; LEAN requires a strict trade-through; zipline tests the bar close
+  only. **nautilus_trader is the only one with an explicit fill
+  probability and its default is 1.0** — fully optimistic. So pricing at
+  maker in any of them ASSERTS the maker fill rather than testing it.
+
+  **3. ADVERSE SELECTION IS MEASURED AND SMALL FOR US.** Albers et al
+  (2025, arXiv:2502.18625), 232,897 minimum-size maker orders on the
+  Binance BTC perpetual: every book state gives a negative markout,
+  unconditionally about −0.8 bp, or −0.3 bp net of rebate, with fill
+  probability ranging 30% to over 90% by book state. DeLise (2024) on
+  Treasury futures: the post-fill drift is *"very close to 1/2 tick"* and
+  *"1/3 of orders were not filled at all."*
+  **Against a 40 bps-a-side fee saving, 0.8 bp of adverse selection is
+  2%.** Adverse selection is NOT the reason to refuse maker. **Non-
+  execution is**, and Perold's fourth term — the opportunity cost of
+  unexecuted shares — is precisely the one a fee-only model sets to zero.
+
+### THE BREAK-TEST, on our own 73,178 crypto toll refusals
+
+  **ARM 1 — THE DECISIVE ONE. WHICH FAMILIES WOULD MAKER RESCUE?** Of the
+  2,337 cells that clear at maker-tier-1 (80 bps round trip) but not at
+  taker (160):
+
+      TREND-like     1,438   61.5%   ma_crossover, breakout, faber_sma,
+                                     macd, trend, vcp, hull_ma
+      REVERSAL-like    848   36.3%   log_corridor, bollinger_squeeze,
+                                     seasonality, short_term_reversal,
+                                     divergence, stoch_rsi, dead_cat
+      other             51    2.2%
+
+  **Kurth, Eisler, Rej & Bouchaud (arXiv:2607.01550), ~100 liquid futures
+  1995-2025: trend's edge is sustained by a self-fulfilling impact loop
+  that "requires that trend followers can execute aggressively at
+  reasonable cost."** So maker pricing rescues, disproportionately, the
+  61.5% whose published mechanism is the thing maker pricing gives up.
+  Carver's case for patience — *"if you are trading slowly, then you can
+  afford to be more patient in your execution, using passive fills"* — is
+  opinion-grade and applies to the REVERSAL 36.3%, not the trend 61.5%.
+  **So maker pricing cannot be applied family-blind, and the library is
+  the wrong shape for it.**
+
+  **ARM 2 — AND THE CAPITAL ROUTE BEATS IT OUTRIGHT.** The same 73,178
+  refusals re-judged across the confirmed ladder:
+
+      route                                    RT bps    cells clear
+      TAKER tier 1  (today, USD 0)               160              0
+      TAKER tier 2  (USD 2.5k volume)            120            996
+      TAKER tier 3  (USD 20k ASSETS)              76          2,512
+      MAKER tier 1  (today, with fill risk)       80          2,337
+      MAKER tier 2  (USD 2.5k)                    60          3,378
+      MAKER tier 3  (USD 20k ASSETS + maker)      44          4,722
+
+  **Parking USD 20,000 on the platform clears 2,512 cells against maker-
+  tier-1's 2,337 — more, and with none of maker's costs: no fill
+  probability, no adverse selection, no queue position, no family
+  distinction, no change to how a single order is placed.** It is capital
+  sitting still. That is a strictly better first move than re-pricing the
+  execution, and nobody in this estate had found it.
+
+  **ARM 3 — R-002, AND THE CODE SAYS IT ITSELF.** `execution/cost_model.py`
+  carries the warning verbatim: *"A caller passing `maker_like` while the
+  venue fills as a taker is exactly R-002, and the only way to make that
+  unrepresentable is to stop letting callers say it."* So a maker figure
+  may only enter as a DATED, MEASURED schedule with its unmeasured
+  components declared — the route the fx-cross and US-equity schedules
+  already took — never as a role a caller asserts.
+
+### DISPOSITION
+
+  **DO NOT flip crypto to maker pricing.** Refuted for now on arm 1
+  (family mix) and made unnecessary as a first move by arm 2 (the capital
+  route is larger and certain). Maker stays UNPRICED until its fill
+  probability is measured, and the taker schedule stands as the bound we
+  can actually achieve.
+
+  **BRACKET, DO NOT BLEND.** A `p·maker + (1−p)·taker` figure has no
+  citable defended `p`, and the economics says why: fill probability is
+  ENDOGENOUS to the fee — Foucault, Kadan & Kandel show lower costs induce
+  limit orders with smaller execution probability, so a fixed `p` is wrong
+  by construction and wrong in a fee-dependent direction.
+
+### BUILD ORDER, two items entered
+
+  **26. THE AoP-CONDITIONAL TIER SCHEDULE.** Register Kraken's tier as a
+  function of the account's own measured position — the daily fee reader
+  already returns the rung (addendum 360), so this is wiring the rung into
+  the schedule rather than hard-coding one. It makes "park USD 20k" a
+  cost act the registry can express and re-price bitemporally. **The
+  capital decision itself is Hussain's and is NOT a build.**
+
+  **27. THE POST-ONLY FILL MEASUREMENT.** The only thing that can settle
+  maker. Post at the touch on BTC-USD at our own signal cadence and log,
+  per order: fill, cancel or timeout; time-to-fill; and the markout at our
+  holding period. Every published crypto figure is at 100ms to 5s on
+  perpetuals at minimum size; **nobody has published the fill rate for a
+  retail-size resting order over a 4-hour bar on Kraken spot.** It is
+  cheap, it is ours to measure, and until it exists a maker schedule would
+  carry non-execution as an undeclared zero.
+
+  Maker pricing itself is NOT entered. It is blocked on item 27 and, even
+  then, on the family question arm 1 raised.
+
+RULINGS AWAITED, Hussain's: whether USD 20,000 is parked on Kraken to buy
+Tier 3, which is the largest certain cost improvement found in this whole
+sequence and is a capital call, not an engineering one.
+
+FILES. Nothing changed. Research delegated and verified against the
+venue's own page; the break-test arms run on the estate's own refusal
+ledger.
