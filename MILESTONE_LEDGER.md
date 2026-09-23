@@ -42541,3 +42541,65 @@ that critical path.
 
 FILES. Nothing changed. Four build items marked with their one shared
 dependency.
+
+
+## Addendum 377 — THE BUILD ORDER WRITTEN DOWN IN ONE PLACE, grouped by READINESS rather than by number: vault `05-build/cost-and-paper-build-order.md`, with one CLAUDE.md pointer, and the honest headline that the binding constraint is not cost (2026-09-23)
+
+Hussain, 2026-09-23: **"for now make sure what needs building is clearly
+highlighted and written down and till things get built do what is most
+optimal."**
+
+### WHY IT WENT TO THE VAULT AND NOT HERE
+
+The build order had scattered across addenda 288, 333, 356, 363, 366, 369,
+371, 375 and 376 — readable only by reading nine entries in order.
+CLAUDE.md's own map already names the home: *"What to build, in what
+order, to what Definition of Done | vault `05-build/milestone-plan.md`"*.
+It went to **a NEW file in that directory** rather than into
+`milestone-plan.md`, which is a 62 KB Stage-1 document about M0–M14; this
+is a distinct workstream and burying it there would have made both harder
+to read.
+
+**And it is labelled a VIEW, in the file itself:** *"when this file and
+the ledger disagree, THE LEDGER IS RIGHT and this file is stale — it is a
+view, and a view drifts."* That sentence is the R-002 guard. The ledger
+stays the record; nothing in the new file is evidence, and every row names
+the addendum it traces to.
+
+### HOW IT IS ORGANISED, and why not by number
+
+**By READINESS, because the numbers are historical and the readiness
+decides what to do next.** Six groups:
+
+      READY NOW               items 16, 30, 28, 29 and the cost surface's
+                              plumbing 1-7. No ruling, no login, nothing
+                              upstream.
+      BLOCKED ON A RULING     8-10 (R6), 10's engine change (R7),
+                              26 (R3), 25 (what the band says meanwhile)
+      BLOCKED ON THE LOGIN    20, 21, 24's equity half, 27 — deferred to
+                              the END of the order by Hussain today
+      BLOCKED ON RE-SCORING   R2's build, reverted, needs a STAGE
+      DONE                    the fixture repair, suite green
+      STRUCK OR REFUTED       six items, with why, so none is re-proposed
+
+Plus the fourteen defects with their dispositions, and the five open
+rulings with the recommendation on each.
+
+### THE HEADLINE THE FILE LEADS WITH, because it is the truth
+
+**The binding constraint is not cost.** The paper book produced SIX trades
+in twenty-two days; seven of thirteen strategies have never traded; that
+is 16.6 trades a strategy a year against a thirty-observation floor, so
+1.8 years to a sizeable verdict. A more accurate cost applied to six
+trades a year changes nothing this year.
+
+**And the starvation is NOT YET DIAGNOSED.** Addendum 364 deliberately did
+not guess why seven strategies never signal. The file names that
+measurement as **the highest-value unblocked work in the document**: it
+needs no ruling, no login, and it cannot break anything, because it is a
+measurement rather than a build. That is what "most optimal" resolves to
+on the current evidence, and it is what this session turns to next.
+
+FILES. NEW vault `05-build/cost-and-paper-build-order.md`. CHANGED
+`CLAUDE.md` — one dated pointer appended, naming the question, per its own
+rules.
