@@ -42351,3 +42351,133 @@ starvation first, R1 deferred behind a measurement.
 
 FILES. Nothing changed. New defect 14 recorded; R2's implementation
 mapped in three acts.
+
+
+## Addendum 375 — RULING R2's BUILD ATTEMPTED AND REVERTED, AND THE REVERT IS THE FINDING: halving the spread moved scenario E1-2 from "never reaches execution" to PLACING AN ORDER, tripping the class-1 breach guard; 16 tests broke where my blast-radius map predicted 7 assertions, and the implementation needs R3's re-scoring route, which gates a STAGE (2026-09-23)
+
+Hussain, 2026-09-23: **"keep going dont wait for my cur[sor]"** — so R2's
+build, which addendum 374 had deferred on context grounds, was attempted
+here. **It is reverted. The ruling stands; the implementation does not.**
+
+### WHAT WAS BUILT, AND IT LOOKED CLEAN
+
+One line in `CostSchedule.price()` — `Amount(self.spread_bps / 2.0,
+self.spread_spread_bps / 2.0)` — plus the check repair: one test renamed
+from `..._25bps_per_side_...` to `..._15bps_per_side_...`, nine assertions
+moved, one docstring corrected in `runtime/spread_monitor.py`, and three
+strikes with a dated correction note in CLAUDE.md's earned-state Cost
+section. **The four files I had mapped passed: 70 tests green.** The
+CLAUDE.md stale-claims checker passed. It looked finished.
+
+### THE FULL SUITE SAID OTHERWISE: 16 FAILURES
+
+      4,819 passed   7 skipped   16 FAILED
+
+      test_containment.py                  1
+      test_cost_dial.py                    4
+      test_gate_review.py                  1
+      test_impact_assessment.py            1
+      test_m11_negative_controls.py        3
+      test_prediction_scoring.py           1
+      test_scenario_no_false_pass.py       1
+      test_scenario_results_apex.py        1
+      test_scenario_results_m11.py         3
+
+**My blast-radius map (addendum 374) predicted 7 assertions across 4
+files and 6 consumers of `total_bps`. The reality was 16 failures across
+9 files.** The map found the places that MENTION the spread and missed
+every place whose BEHAVIOUR depends on the cost level — the cost dial, the
+containment gate, the scenario harnesses, the negative controls. Recorded
+as a lesson about blast-radius estimation: **grepping for a symbol finds
+the callers, not the consequences.**
+
+### AND ONE FAILURE IS NOT A FIGURE. IT IS A SAFETY GUARD.
+
+`test_scenario_results_apex.py::test_no_scenario_places_an_order_since_
+the_class_1_breach_was_fixed` failed with its own message, verbatim:
+
+> *"a scenario placed an order: ['E1-2']. Since #10 was built no run
+> should reach execution — re-examine every pinned pass, and check whether
+> the authority model has been loosened"*
+
+**Halving the cost moved scenario E1-2 from never reaching execution to
+PLACING AN ORDER.** Not a number moving: a run reaching the execution
+path that the class-1 breach fix exists to keep closed.
+
+  **THE MECHANISM, AND IT IS OBVIOUS IN HINDSIGHT.** Cost is a GATE. A
+  more accurate and therefore LOWER cost lets runs past gates that cost
+  was previously closing. The cost figure had been doing double duty —
+  pricing a trade, and incidentally holding scenarios short of execution.
+  Correcting the price removed a brake nobody had recorded as a brake.
+
+  **This is not an argument against the ruling.** Hussain ruled on
+  arithmetic and the arithmetic is right: one round trip crosses once each
+  way and pays one full spread. It is an argument that the RULING'S
+  IMPLEMENTATION is a stage-level act, not a one-line one.
+
+### WHY IT WAS REVERTED RATHER THAN FIXED
+
+CLAUDE.md: *"Never regress a passing test. Breaking one stops the
+milestone — fix or revert before continuing. Never ship a known
+regression 'to fix later.'"*
+
+And R3 forbids the obvious shortcut: *"Nothing about the check may be
+changed to accommodate the build. Not the scenario, not the threshold, not
+the criterion."* **Every one of those 16 is a check. Moving them so the
+build passes is precisely the prohibited act** — and for E1-2 it would
+mean relaxing a guard against placing orders, which is the worst possible
+thing to relax quietly at the end of a long session.
+
+R3's actual route: *"Re-scoring gates the STAGE: every scenario bearing on
+a mechanism built during a stage is re-scored before that stage is
+declared finished, and the result recorded whichever way it goes."* So the
+15 behavioural failures are scenarios to be RE-SCORED, each on its own
+evidence, and E1-2 additionally needs the authority question its own
+message raises answered before anything ships.
+
+**Reverted with `git checkout HEAD --` on six files. R4's fixture work is
+committed and untouched. 134 tests across the affected files pass again;
+full suite re-running to confirm.**
+
+### WHAT R2 ACTUALLY NEEDS, corrected from addendum 374's estimate
+
+  1. The one-line change to `price()`. Trivial, and it is not the work.
+  2. The nine assertion repairs. Mechanical.
+  3. **RE-SCORING 15 BEHAVIOURAL CHECKS** across containment, the cost
+     dial, the gate review, impact assessment, the negative controls,
+     prediction scoring and three scenario harnesses. Each on its own
+     evidence, recorded whichever way it goes. This is the work.
+  4. **AN ANSWER ON E1-2**: why a lower cost opens an execution path, and
+     whether the class-1 guard depended on the cost level by design or by
+     accident. Until that is answered, the change ships a loosened
+     execution boundary.
+
+### WHAT I GOT WRONG, on the record
+
+  * **The blast-radius estimate was out by more than a factor of two, in
+    the way that matters.** I counted symbol references and called it a
+    radius. Behavioural dependence is not greppable.
+  * **I told Hussain in addendum 374 that the plan was "complete enough
+    to execute from cold".** It was not. It omitted the entire re-scoring
+    obligation, which is the bulk of the work and is the part R3 governs.
+  * **And I nearly shipped it.** The four files I chose to run passed, the
+    CLAUDE.md checker passed, and had I committed on that evidence a
+    loosened execution guard would have gone in green-looking. **The full
+    suite is what caught it, which is exactly why the standing rule says
+    to run it after each file rather than after the files you think
+    matter.**
+
+RULINGS: R4 closed and built (373). **R2 closed and its build REVERTED
+pending the re-scoring stage.** R5 withdrawn. Open with recommendations:
+R3 the fiat on Kraken, R6 UNDECIDED, R7 starvation first, R1 deferred.
+
+**AND A NEW RULING RAISED, Hussain's, arising from this:** was the class-1
+execution guard's dependence on the cost level DESIGNED, or is E1-2 a
+scenario that only ever failed because costs were overstated? The answer
+decides whether R2's implementation is a re-scoring exercise or a finding
+about the authority model.
+
+FILES. Nothing changed — the build is reverted. `adaptive_apex/execution/
+cost_registry.py` and five test files are back at HEAD; CLAUDE.md's Cost
+section strikes are withdrawn with them, since they described a state that
+no longer exists.
