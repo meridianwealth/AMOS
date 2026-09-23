@@ -40819,9 +40819,18 @@ THE MEASUREMENT, from the engine's own stores
       the evidence floor (MIN_FORWARD_OBS)                 30
       time to reach it at the measured rate         1.8 YEARS
 
-Every strategy that has traded has traded EXACTLY ONCE. The seven others
+~~Every strategy that has traded has traded EXACTLY ONCE. The seven others
 sit at equity 1.0000 with `held: false` — admitted, running, and never
-signalling. The evidence shrink refuses to size anything below thirty
+signalling.~~
+**PARTLY STRUCK 2026-09-23, same day, addendum 378.** The trade counts are
+right. **"Admitted, running, and never signalling" is WRONG for six of the
+eight: they had been in paper for 0, 2, 4, 5, 5 and 5 DAYS on daily bars**
+— they had not had the chances, which is not the same as not taking them.
+Only TWO have had a full twelve days without trading. And the rate itself,
+computed over strategy-DAYS rather than calendar days, is 14.3 trades a
+strategy a year — **the natural frequency of a daily-bar strategy, not a
+pathology.** The figure below survives as 2.1 years, but its CAUSE is a
+mismatch between the floor and the BAR SIZE, not strategies failing to fire.
 informative observations (`testing/evidence_sizing.py`, addendum 322), so
 **nothing in this book becomes sizeable before 2028.** No improvement to
 cost accuracy changes that, which is why this is the binding constraint
@@ -42603,3 +42612,108 @@ on the current evidence, and it is what this session turns to next.
 FILES. NEW vault `05-build/cost-and-paper-build-order.md`. CHANGED
 `CLAUDE.md` — one dated pointer appended, naming the question, per its own
 rules.
+
+
+## Addendum 378 — THE STARVATION DIAGNOSED, AND IT IS NOT STARVATION: six of the eight non-traders had been in paper for 0 to 5 DAYS on daily bars, the honest rate is 14.3 trades a strategy a year which is the NATURAL FREQUENCY of a daily strategy, and the real defect is that the paper book is 100% daily against a thirty-observation floor (2026-09-23)
+
+Hussain, 2026-09-23: **"till things get built do what is most optimal."**
+The most optimal unblocked work was the measurement addendum 364
+deliberately left undone — WHY seven strategies had never traded. It needs
+no ruling, no login, and cannot break anything. **It refutes my own
+framing.**
+
+### THE MEASUREMENT, from `data/tester/registry.jsonl` and the telemetry
+
+      strategy      family             instrument      admitted    days  trades
+      S-BG-0238     breakout           AMD.US          2026-08-30    24       1
+      S-BG-0239     ma_crossover       AMD.US          2026-08-30    24       1
+      BH-ISUS-001   buy_and_hold       ISUS            2026-08-30    24       1
+      S-BG-7669     stretch_reversion  CHFSGD.FOREX    2026-09-11    12       1
+      S-BG-7685     stretch_reversion  CHFZAR.FOREX    2026-09-11    12       0
+      S-BG-7900     stretch_reversion  MXNZAR.FOREX    2026-09-11    12       0
+      S-BG-7903     stoch_rsi          MXNZAR.FOREX    2026-09-11    12       1
+      S-BG-8878     ma_crossover       ABBN.SW         2026-09-11    12       1
+      S-BG-10385    breakout           009150.KO       2026-09-18     5       0
+      S-BG-10696    divergence         AIQUY.US        2026-09-18     5       0
+      S-BG-10924    macd               ATEYY.US        2026-09-18     5       0
+      S-BG-11265    rsi_reversion      CHRW.US         2026-09-19     4       0
+      S-BG-12567    ma_crossover       DPLM.LSE        2026-09-21     2       0
+      S-BG-14325    stoch_rsi          MCK.US          2026-09-23     0       0
+
+### WHAT I GOT WRONG, AND IT IS THE HEADLINE
+
+Addendum 364 said the non-traders were *"admitted, running, and never
+signalling"* — struck in place today. **Six of the eight had been in paper
+for 0, 2, 4, 5, 5 and 5 DAYS. On DAILY bars. They had not had the
+chances.** Not taking a chance and not having one are different things,
+and I reported the second as the first.
+
+**AND MY RATE ARITHMETIC WAS WRONG IN METHOD EVEN WHERE IT WAS RIGHT IN
+ANSWER.** I divided 6 trades by 22 calendar days across 13 strategies,
+which credits a five-day-old strategy with twenty-two days of life. Done
+properly over **153 strategy-DAYS** of actual paper life:
+
+      6 trades / 153 strategy-days = 0.0392 per strategy-day
+                                   = 14.3 trades per strategy-YEAR
+      the 30-observation floor      = 2.1 years per strategy
+
+  So the conclusion survives — roughly two years — but for a completely
+  different reason than the one I gave.
+
+### **THE REAL FINDING: 14.3 TRADES A YEAR IS NORMAL, AND THAT IS THE
+### PROBLEM**
+
+A daily-bar trend follower or mean-reverter that trades about fourteen
+times a year is **behaving exactly as designed**. It is not starved. Its
+holding period is days to weeks and its natural frequency is what it is.
+
+**So the mismatch is between the GATE and the BAR SIZE, not between the
+strategies and their own rules.** The evidence shrink requires thirty
+forward observations (`testing/evidence_sizing.py`, the ruled floor). A
+population whose natural frequency is fourteen a year cannot reach thirty
+in under two years, no matter how well it works.
+
+**AND THE MEASUREMENT THAT MAKES IT ACTIONABLE: the paper book is 100%
+DAILY.** Interval mix of the fourteen registered strategies: **eleven
+explicitly `1d`, three with no interval field at all** (the three oldest,
+which predate it). Not one intraday cell.
+
+  This session enabled intraday intervals for every asset class and
+  rewrote `config/hunt_config.yaml`'s intervals block under the
+  universe's real class keys. **That work has not reached the paper book,
+  because every strategy in it was created before it.** An 8-hour cell
+  reaches thirty observations in a fraction of the time a daily one does,
+  which is not a cost question, a gate question or a login question — it
+  is a question of what the creation loop is producing.
+
+### WHAT IS LEFT OF THE ORIGINAL SUSPICION: EXACTLY TWO STRATEGIES
+
+**S-BG-7685 (CHFZAR.FOREX) and S-BG-7900 (MXNZAR.FOREX), both
+`stretch_reversion`, both twelve days in paper, both zero trades** — while
+their siblings traded in the same window: `stretch_reversion` on CHFSGD
+did, and `stoch_rsi` on the same MXNZAR did. **Two strategies on ZAR
+crosses are worth one specific look; they are not a systemic finding, and
+calling eight what is two was the error.**
+
+### WHAT THIS CHANGES IN THE BUILD ORDER
+
+  * **R7's recommendation still holds but its reasoning changes.** "Fix
+    starvation before the paper engine" remains right, because two years
+    to a verdict is still two years. But the fix is not a repair to the
+    paper engine or the signals — **it is intraday cells in the book.**
+  * **A RULING NOW HAS ITS EVIDENCE.** The standing question of whether
+    the thirty-observation floor is right was raised in addendum 364
+    without evidence. It has it now: against a measured natural frequency
+    of 14.3 a year the floor IS the bottleneck, and the two honest routes
+    are to change the population's bar size or to change the floor. **The
+    first needs no ruling and is already build-order work.**
+  * The vault build order's headline is corrected with it.
+
+RULINGS: none new. One existing question — the thirty-observation floor
+against a measured 14.3 trades a strategy a year — now carries its
+evidence, and the recommendation is to change the BAR SIZE rather than the
+floor, because the floor is a statistical requirement and the bar size is
+a choice.
+
+FILES. Nothing changed in `adaptive_apex/`. One dated partial strike
+applied in place to addendum 364.
