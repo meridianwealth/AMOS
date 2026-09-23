@@ -42144,3 +42144,210 @@ so the runner and every test move with it.
 
 FILES. Nothing changed. Seven rulings researched and break-tested; two
 collapsed, one reversed, five carry a recommendation for Hussain to close.
+
+
+## Addendum 373 — RULING R4 CLOSED BY HUSSAIN AND BUILT: the AMD spread test reads a committed fixture instead of an untracked cache a daemon refreshes; all four registered figures reproduce exactly and their pair counts match the basis strings, and the repair is PROVEN immune by deleting the cache and re-running (2026-09-23)
+
+Hussain, 2026-09-23, closing ruling R4 (addendum 372): **"Freeze a
+windowed extract."**
+
+### WHAT WAS WRONG, restated from addendum 358
+
+`tests/test_cost_registry_us_equity.py`'s
+`test_the_registered_spreads_match_a_rederivation_from_the_cached_series`
+re-derived each registered spread from `data/cache/*_15m.csv` — UNTRACKED
+files the daemon refreshes — over a window it hard-coded as ending
+2026-09-22. The registered figures came from earlier data. The two agreed
+only because the cache held no later bars the day the test was written. A
+refresh at 06:25 on 2026-09-23 moved AMD's read from 21.43 to 17.78 and
+the suite went red on a defect nobody introduced.
+
+### WHAT THE REPAIR HAD TO FIND FIRST, and it was not what I assumed
+
+I had assumed one window. **Searching for the window that reproduces each
+registered figure shows each name has its OWN, and the pair counts confirm
+it:**
+
+      instrument   window end    roll     pairs    basis string states
+      AMD.US       2026-09-18   21.43     6,534    "(6,534 pairs)"
+      AIQUY.US     2026-09-21   14.91     2,246    "(2,246 pairs)"
+      ATEYY.US     2026-09-21   56.00     2,997    "(2,997 pairs)"
+      CHRW.US      2026-09-21    0.00     6,539    "Roll-15m read 0"
+
+**Every one reproduces to within 0.01, and three of the four pair counts
+match the number the schedule's own basis string in `cost_registry.py`
+already stated.** That is the link between a registered figure and the
+data it came from, and it was verifiable all along — nobody had checked
+it. CHRW's Roll reads exactly zero at every window end, which is why its
+basis says *"Roll-15m read 0 (no bounce visible), band = one tick"*; the
+test's `max(roll, spread)` branch is what makes that pass, and it always
+did.
+
+### THE BUILD
+
+  * **NEW: four committed fixtures**, `tests/fixtures/*_15m_roll_window.
+    csv`, each the slice of its own window. **507 KB in total**, against
+    1.1 MB for AMD's full series alone.
+  * **The test now reads the fixture and ASSERTS IT EXISTS** rather than
+    skipping. A skip was part of the original defect: on a machine with
+    no cache the check silently passed by not running. It can no longer
+    fall back to `data/cache`.
+  * **Each instrument carries the window its own figure came from**, in
+    `_ROLL_FIXTURE_WINDOW`, with the differing end dates explained.
+  * **NEW SECOND TEST, the repair's own guard:**
+    `test_the_roll_fixtures_are_not_the_live_cache` asserts the pair
+    counts are 6,534 / 2,246 / 2,997. If anyone points this back at the
+    cache, or regenerates a fixture from a later window, the counts stop
+    matching the basis strings and it fails. **The guard is what stops
+    the repair from quietly becoming the defect again.**
+
+### THE REPAIR IS PROVEN, NOT ASSERTED
+
+The file's own tests pass, and then — the check that matters —
+**`data/cache/AMD_US_15m.csv` was renamed away and the whole file re-run:
+11 passed.** The test is demonstrably independent of the mutable cache,
+which is the property the ruling was about. The cache was restored.
+
+      before the repair   4,841 collected   4,833 passed   7 skipped   1 FAILED
+      this file alone     11 passed, with the cache deleted
+
+### WHAT THIS REPAIR DELIBERATELY DID NOT DO
+
+**It did not touch a single registered figure.** Under R3 the check and
+the thing checked are separate acts with separate rulings: R4 was a ruling
+about the CHECK. The band's own behaviour — AMD's Roll reading 21.43
+against a one-tick quoted spread of 0.16 — is not a defect and ruling R5
+was withdrawn on the evidence (addendum 372): `cost_registry.py` already
+records that for liquid names Roll reads return reversal rather than
+bounce, so the POINT is the one-tick spread and Roll-15m is the
+uncertainty BAND. An uncertainty that moves with new data is behaving
+correctly. **The only thing wrong was a test pinning it to a value.**
+
+RULINGS: R4 CLOSED and built. R5 withdrawn, no action. Five remain open
+with recommendations on the record (addendum 372): R2 the spread
+convention, R3 the fiat parked on Kraken, R6 UNDECIDED as a verdict, R7
+starvation before the paper engine, and R1 deferred behind a measurement.
+
+FILES. NEW `tests/fixtures/AMD_US_15m_roll_window.csv`,
+`CHRW_US_15m_roll_window.csv`, `AIQUY_US_15m_roll_window.csv`,
+`ATEYY_US_15m_roll_window.csv`. CHANGED
+`tests/test_cost_registry_us_equity.py` — one function repaired by
+identity, one guard test added. Nothing in `adaptive_apex/` changed.
+
+
+## Addendum 374 — RULING R2 CLOSED BY HUSSAIN (half per side, the buffer becomes a band), AND THE INVESTIGATION FOUND THAT THE HALF IS THE ESTATE'S ORIGINAL CONVENTION: `runtime/spread_monitor.py` has said so since 2026-08-06, the full-spread reading is a later drift, and the monitor is consequently comparing a DOUBLED reference against observed spreads today — new defect 14 (2026-09-23)
+
+Hussain, 2026-09-23, closing ruling R2 (addendum 372): **"Half per side,
+buffer becomes a band."** The point estimate becomes the correct
+half-spread; the conservatism it was providing is re-declared as an
+explicit band over the unmeasured components, so it stays available to the
+verdict instead of silently doubling every figure.
+
+### THE INVESTIGATION REFRAMED THE RULING: THIS IS A RESTORATION, NOT A CHANGE
+
+I had presented R2 as correcting a convention. **It is restoring one.**
+`adaptive_apex/runtime/spread_monitor.py`, built 2026-08-06 (M14 Step 1),
+states the estate's convention in its own docstring, verbatim:
+
+> *"A market event's `spread_bps` is the FULL bid-ask width. A cost
+> schedule's `spread_cost` is what crossing costs ONE side, which is half
+> that width. Comparing the two directly is out by a factor of two in the
+> direction that manufactures divergence, and it would have looked like a
+> working monitor."*
+
+Its test `test_a_per_side_spread_cost_implies_twice_that_quoted_width`
+asserts `implied_quoted_spread_bps(20.0) == 40.0`, and a sibling test
+grounds the number in §32's measured ~8.5 bps a side.
+
+**So the HALF was the convention on 2026-08-06. The full-spread reading
+entered later**, in the fx-cross comment of 2026-09-11 (*"Full estimated
+spread charged PER SIDE — deliberately conservative"*) and the US-equity
+registrations of 2026-09-22. The ruling restores the original and the two
+readings have coexisted, both tested, both passing, for twelve days.
+
+### **NEW DEFECT 14 — THE SPREAD MONITOR IS COMPARING A DOUBLED REFERENCE**
+
+The chain is live in code and I traced every link:
+`runtime/pipeline.py:1787` feeds the registry's `spread_cost.bps` into
+`implied_quoted_spread_bps`, which returns `2.0 × that`. Today the
+registry puts the FULL spread in `spread_cost`, so the monitor's modelled
+reference is **two full spreads** and it is compared against observed
+full widths. **That is precisely the factor-of-two error in precisely the
+direction the monitor's own docstring warns "manufactures divergence".**
+
+  **MEASURED, and it downgrades the severity honestly: the monitor has
+  produced ZERO divergence rows.** Searched `data/health/findings.jsonl`,
+  `data/health/work_orders.jsonl` and `data/receipts/chain.jsonl` — no
+  spread-divergence record exists. So the units error is real in code and
+  has corrupted no decision, either because the path is not exercised or
+  because `MIN_OBSERVATIONS` is not reached. **Latent, not biting.**
+
+  **AND R2's FIX REPAIRS IT FOR FREE.** Once `spread_cost` carries
+  `spread_bps / 2`, the monitor's doubling recovers the full width
+  correctly, and its own test stays true because it tests the function's
+  arithmetic rather than the registry's content. No change to
+  `spread_monitor.py` is needed. A defect closed by another defect's fix
+  is worth recording as such.
+
+### THE BLAST RADIUS, MEASURED BEFORE ANY EDIT
+
+      cost_registry.py spread references                44
+      test assertions on spread_cost, across 4 files     7
+      total_bps consumers outside the registry           6 files
+      CLAUDE.md references to the pinned test            1
+
+And the sharpest item: the assertion at
+`test_cost_registry_conformance.py:523` sits inside
+**`test_isus_ibkr_interim_resolves_to_25bps_per_side_with_stated_gaps`** —
+whose NAME encodes the claim. Under the half convention ISUS resolves to
+**15 bps a side** (5 commission + 10 half-spread), not 25, so the function
+must be renamed, not just re-asserted. **CLAUDE.md's Cost section names
+that test by name** and describes it as locking "the 5bps commission +
+20bps spread componentization", so the estate's one earned-state section
+moves with this change and needs its own dated strike.
+
+### THE IMPLEMENTATION, IN THE TWO ACTS R3 REQUIRES
+
+R3: *"Where the check appears wrong, that is §46.3's repair route... never
+taken in the same act as a build."* Hussain's ruling is the repair's
+evidence, so both acts are now authorised, and they stay separate:
+
+  **ACT 1 — THE CHECK REPAIR.** Retire the four assertions that pin the
+  full-spread reading; rename
+  `test_isus_ibkr_interim_resolves_to_25bps_per_side_with_stated_gaps` to
+  the figure the half convention gives; append the dated strike to
+  CLAUDE.md's Cost section naming the ruling. Edited by function
+  identity, never by span.
+
+  **ACT 2 — THE BUILD.** `CostSchedule.price()` returns
+  `spread_bps / 2.0` in `spread_cost`. One line; 44 references checked
+  against it; the six downstream `total_bps` consumers re-run.
+
+  **AND THE BAND IS ACT 3, DELIBERATELY NOT NOW.** Hussain's ruling has
+  two halves and only the first is a one-line change. The band needs
+  `UnresolvedComponent` to contribute a bound to `total_bps`, which is
+  the substantive part of build-order step 7 (`cost_surface.py`, "a
+  point-estimate caller is refused"). **Doing half a ruling silently
+  would be the failure this whole sequence has been catching, so it is
+  named: the convention correction lands now, the band lands with step 7
+  where it belongs.**
+
+### WHY THE BUILD IS NOT IN THIS ADDENDUM
+
+Hussain's own standing instruction, 2026-09-22: *"before every build check
+the context as I don't want you to be in a position where your context is
+full mid build."* This session has run long. The change touches the
+registry, four test files, a test whose NAME carries the claim, and
+**CLAUDE.md's single earned-state section** — the most correction-sensitive
+file in the estate, with its own five-criteria bar and its own history.
+**The ruling is closed and the plan above is complete enough to execute
+from cold.** Starting it at the end of a long session is exactly when the
+kind of error this sequence keeps finding gets made.
+
+RULINGS: R4 closed and built (addendum 373). **R2 CLOSED, implementation
+mapped, build handed to a fresh session.** R5 withdrawn. Open with
+recommendations on record: R3 the fiat on Kraken, R6 UNDECIDED, R7
+starvation first, R1 deferred behind a measurement.
+
+FILES. Nothing changed. New defect 14 recorded; R2's implementation
+mapped in three acts.
