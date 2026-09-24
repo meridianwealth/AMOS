@@ -44471,3 +44471,52 @@ extra mile to make sure you read the estate even if i miss anything?"**
   only in chat.** That remains 35d-1 and his attention. What they guarantee
   is that a false alarm cannot become a COMMIT, a BUILD ITEM, or a silent
   overnight pass.
+
+*Dated correction under addendum 391, 2026-09-24, same day — Hussain:* **"did
+you break test these guard rails before putting into the build order?"**
+**No. I verified existence facts and never tried to defeat them** — the exact
+lapse item 35 exists to prevent, committed on item 35 itself. Break-tested on
+being asked; four attacks, three landed.
+
+  **ATTACK 1, FATAL: a keyword gate catches 0 of 6 of today's actual false
+  alarms.** None of *"E1-2 tripped a safety guard" / "AMD's band is unstable"
+  / "five strategies unscoreable forever" / "Corwin-Schultz is 46x refuted" /
+  "intraday has not reached the paper book" / "the direction is contested"*
+  contains broken, defect, bug, wrong, fails, missing, absent, regression,
+  incorrect or error. **Real false alarms are phrased as FINDINGS.** The
+  guardrail would have been 100% blind to the population it was built for —
+  **the MECHANISM specified and the TRIGGER not, the pattern named in addenda
+  383 and 389.**
+
+  **ATTACK 2 landed:** `.git/hooks/` has **0 tracked files**, so a hook is not
+  version-controlled, absent on any other clone, and bypassable with
+  `--no-verify` by the entity it constrains. 35e-2 downgraded to a
+  convenience.
+
+  **ATTACK 3 landed:** **no test reads `cost-and-paper-build-order.md`.**
+  Three tests touch the vault but only as a directory path
+  (`tests/test_capability_inventory.py` line 57,
+  `tests/test_claude_md_makes_no_stale_claims.py` line 83,
+  `tests/test_register_row_reconciliation.py` line 57). **So 35e-4, which I
+  called "cheapest by a wide margin", has no enforcement at all. I conflated
+  cheap with effective.**
+
+  **ATTACK 4 did not land, and the estate had already warned me.**
+  `tests/test_claude_md_makes_no_stale_claims.py`'s docstring: *"This test is
+  the mechanical half of the fix. It cannot be the whole fix."* It also
+  records CLAUDE.md producing **a fifth wrong claim during the work to fix the
+  first four** — exactly what I just did.
+
+  **CORRECTED DESIGN: DO NOT DETECT THE CLAIM, VERIFY THE CITATION.** A defect
+  claim cannot be recognised by its words, so the check never tries. It asks
+  one question with no language judgement in it: **does every citation resolve
+  to a real file and line, and does every quoted span actually APPEAR there?**
+  Proven feasible and self-demonstrating — the citation to
+  `adaptive_apex/health/spec_scope.py` line 121 verifies True by quote match
+  while a planted quote against the same line verifies False. **It survives
+  attack 1, defeats the fake-citation attack a keyword gate cannot, and would
+  have caught the research report's wrong paper title** (2 of 5 citations
+  defective, this addendum). The gate: an addendum asserting anything about
+  the code carries **at least one quote-verified citation; zero is a fail.**
+  It locks to 35d-1 — the inline owner-plus-quote form is what gives the check
+  something to verify, and neither half works alone.
