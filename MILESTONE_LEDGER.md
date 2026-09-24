@@ -44238,3 +44238,167 @@ CLAUDE.md's Standing rules as the DEFECT-claim rule. 35c needs none.
 FILES. Nothing changed in `adaptive_apex/`. Vault
 `05-build/cost-and-paper-build-order.md` carries item 35 in three parts
 with its definition of done and its stated limit.
+
+
+## Addendum 391 — THE AGENT QUESTION, RESEARCHED AND BREAK-TESTED: our own record cannot answer it (81% noise, p=0.744, and the asked-about configuration has never been run), the literature says agents do NOT fix our main failure mode, and break-testing the research found it MISREPORTED its own most decision-relevant citation (2026-09-24)
+
+Hussain, 2026-09-24: **"do you think you hallucinate because we use one agent
+every session... would multiple agents give better control?"**, then, after I
+answered from reasoning: **"I need proper research and break testing before i
+rule on anything."** He was right to refuse the first answer. It was opinion.
+
+### PART 1 — OUR OWN RECORD CANNOT ANSWER IT, AND THE BREAK-TEST IS WHY
+
+I measured all 25 session transcripts: Agent tool calls per session against a
+correction rate. First result looked like a finding — 0.012 with agents vs
+0.015 without, ratio 0.81, "agents help."
+
+**The break-test destroyed it:**
+
+      "revert" was 17 of 31 matches. All 18 printed instances were
+      pasted handover text, quoted code, or Hussain pasting my own
+      prior output back. NOT ONE was a correction.
+      -> 31 events collapse to 6 across 2,208 user turns
+      -> the metric was 81% NOISE
+      -> Fisher one-sided p = 0.744
+      -> the direction FLIPPED (0.0030 with vs 0.0026 without)
+      -> and it misses at least 2 of today's 6 documented false alarms,
+         because it can only count errors Hussain VOICED
+
+**AND THE DECISIVE ONE: the configuration asked about has never been run.**
+
+      sessions using ANY agent:                       6 of 25
+      most agents ever in one session:                16
+      sessions STARTING with agents as architecture:   0
+
+Every agent ever used here was launched mid-session, reactively, after I hit a
+wall. **I cannot measure a configuration we have never run**, and n=6
+reactive sessions cannot stand in for it.
+
+### PART 2 — THE LITERATURE, DELEGATED AND THEN ATTACKED
+
+One research leg, required to return SCOPE CONDITIONS with every finding
+(because dropping a finding's scope caused a real error the same day — the
+Federal Reserve DAILY-bar Roll result applied to a 15-minute estimator,
+addenda 387/388). It came back graded, flagged its own unverifiable digits,
+and **refused to carry one number it could not source.** Good discipline.
+
+**I then verified the five load-bearing citations myself, because a PHANTOM
+CITATION was my own worst error today (addendum 387).**
+
+      VERBATIM CONFIRMED (3 of 5):
+        2409.08435  Tao et al., EMNLP 2024 - "around 70%" contextual /
+                    "around 30%" parametric; "a decrease in hallucinations
+                    with increasing context"
+        2609.20211  Hu, "Silence Is Endorsement" - risky approval 5 to 60
+                    percent (Llama-3.1-8B), 9 to 98 percent (Qwen2.5-14B),
+                    full pipeline 57-81 percent
+        2605.27700  CiteCheck - 88.7 macro-F1, 88.9 percent accuracy, beats
+                    web-search and few-shot variants
+
+      REAL, SCOPE CONFIRMED, KEY DIGIT UNRECONCILED (1 of 5):
+        2509.01494  SWR-Bench - 1,000 manually verified PRs confirmed; but
+                    the abstract headline is F1 up to +43.67 percent while
+                    the report gave F1 19.38 to 21.91 (+13 percent).
+                    Does not reconcile.
+
+      REAL BUT MATERIALLY MISREPORTED (1 of 5):
+        2603.18740  reported as "Measuring and Exploiting CONFIRMATION Bias",
+                    Mitropoulos first author. ACTUAL: "Measuring and
+                    Exploiting CONTEXTUAL Bias", G. Alexopoulos first, and
+                    the paper measures FRAMING EFFECT - the source says
+                    explicitly not confirmation bias. The 16-93 point drops
+                    and the 4-114x FN/FP ratio are not in the abstract; its
+                    own headline is 32/33 (97 percent) against the
+                    report's 88 percent.
+
+  **Five papers, all real. Two of five defective at the claim-to-source
+  level — a 40 percent rate.** That lands INSIDE the 39-77 percent factual
+  accuracy band that Onweller et al. measured behind above-94 percent link
+  validity, which the report itself cited. **The report reproduced, on its
+  own most decision-relevant citation, the exact failure it was
+  documenting.**
+
+  **AND THE CONCLUSION SURVIVES THE LOSS.** "Do not hand a reviewer a
+  confident summary" was supported by three independent citations; the one
+  that degraded was the weakest of them. Hu's laundering figures are
+  verbatim-confirmed and carry it alone. *Stated because a defective
+  citation is not automatically a defective claim, and treating it as one
+  would be the same over-generalisation in the other direction.*
+
+### PART 3 — WHAT THE EVIDENCE ACTUALLY SAYS
+
+  **1. AGENTS DO NOT ADDRESS OUR MAIN FAILURE MODE.** Five of today's six
+  false alarms were premature conclusions from incomplete reading of OUR OWN
+  estate. Measured: at matched thinking-token budget single-agent matches or
+  beats multi-agent on multi-hop reading (2604.02460); majority voting beats
+  its own best member in **9.98 percent** of size-3 subsets across 31,900
+  subsets (2607.20768); a same-family reader is not independent — GPT-4
+  recognises its own output at **73.5 percent** and self-preference scales
+  with it (2404.13076). And premature commitment is a SYSTEMATIC error, so
+  agreement-based methods have no variance signal to detect it — the
+  commitment paper's own words: *"Commitment tells us whether an agent has
+  settled, not whether it is right"* (2606.22936).
+
+  **2. THE CRUX IS UNMEASURED, AND THAT IS THE MOST IMPORTANT ABSENCE.** No
+  study scores multi-agent against a compute-matched single agent separately
+  on (a) parametric confabulation and (b) unfaithfulness to provided source.
+  The taxonomy exists (2311.05232); the split evaluation does not. **So the
+  central question cannot be answered from the literature either.**
+
+  **3. AGENTS DO HELP ONE NARROW THING, AND ONLY WHEN GROUNDED.**
+  Retrieval-grounded citation checking: 88.7 macro-F1 against 62.7-68.7 for
+  the same models zero-shot without retrieval; **98.3 F1 on fully fabricated
+  references** (2605.27700, verbatim-confirmed headline). **That is exactly
+  the class of my phantom-paper error, and exactly what today's one
+  agent-caught error was.**
+
+  **4. A CRITIC ON MY OWN WORK IS THE WORST-SUPPORTED OPTION.** Prompted
+  code-review precision **16.65 percent** on 1,000 real PRs, and fan-out
+  raised recall while LOWERING precision (2509.01494 — scope confirmed,
+  digit unreconciled). Handing a reviewer a confident framing is measured to
+  invert it: risky approval 5 to 60 and 9 to 98 percent when verification
+  status is stripped but the claim survives (2609.20211, verbatim). A
+  challenge flips a correct answer **46 percent** of the time for a 17-point
+  average accuracy loss (2311.08596). And the settled survey position: *"no
+  prior work demonstrates successful self-correction with feedback from
+  prompted LLMs"* — reliable EXTERNAL feedback is the condition that works
+  (TACL 2024, 2406.01297).
+
+  **5. AND MY OWN STATED MECHANISM WAS WRONG.** I told Hussain that longer
+  context makes me lean on parametric memory over re-reading. **Measured and
+  contradicted:** around 70 percent contextual / 30 percent parametric, and
+  hallucination *decreases* as context grows (2409.08435, verbatim). What IS
+  measured is grounding decay by a different route — claim-to-source accuracy
+  falling about 42 percent as tool calls scale 2 to 150. **Same consequence,
+  wrong mechanism, and the mechanism must not be carried forward as fact.**
+
+### THE RECOMMENDATION, AND IT IS NOT MORE AGENTS
+
+  **Item 35's routing addresses 5 of 6 measured errors at zero per-session
+  cost.** It is the whole of the main fix and it is already proposed.
+
+  **ONE bounded agent role is evidence-supported: a retrieval-grounded
+  verifier for EXTERNAL claims only** — literature, venue rules, published
+  figures — required to return SOURCES AND SCOPE, never a conclusion. Its
+  measured value is on fabricated and drifted citations, which is the one
+  error class that beat me today.
+
+  **NO critic agent on my own addenda, and NO fan-out on estate questions.**
+  Both are measured-negative in this configuration.
+
+  **AND ONE NEW RULE THE BREAK-TEST EARNED:** an agent's report is
+  UNVERIFIED until its load-bearing citations are checked at the digit
+  level. Two of five failed today. **That check cost five fetches and caught
+  a wrong title, a wrong mechanism name and two unmatched numbers in the
+  report's own A-graded centrepiece.**
+
+RULINGS: one for Hussain — whether to stand up the bounded external-claims
+verifier. **No ruling is possible on the broader "start every session with
+multiple agents" question: neither our record nor the literature contains
+the comparison**, and I am not going to manufacture a recommendation from
+their absence.
+
+FILES. Nothing changed in `adaptive_apex/`. Measurement scripts in the
+session scratchpad, deliberately not committed — they measure the
+transcripts, not the estate.
