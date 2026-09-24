@@ -44435,3 +44435,39 @@ while you dont read the estate."**
   claim made only in chat rests on 35d-1 and on him noticing a missing
   quote. Not closable by a test; reduced only by the required form being
   short and its absence conspicuous.
+
+*Dated note under addendum 391, 2026-09-24, same day — item 35e, guardrails
+that fire with Hussain absent:* **"any other guardrails that helps us walk an
+extra mile to make sure you read the estate even if i miss anything?"**
+
+  Four, ordered by how little they need him. **35e-1 the SUITE** (the check
+  lives in `tests/`, so it goes RED under the standing full-suite rule with
+  nobody present). **35e-2 a PRE-COMMIT HOOK** — measured: `.git/hooks/` holds
+  no non-sample hooks and there is no `.pre-commit-config.yaml`, so this is a
+  new mechanism; it is **the only one that fires BEFORE the claim enters an
+  append-only record**. **35e-3 the NIGHTLY BACKSTOP on an existing seam** —
+  `adaptive_apex/health/spec_scope.py` line 121 already opens
+  `MILESTONE_LEDGER.md` and the work-order route through
+  `adaptive_apex/health/receipt_findings.py` is established, so nothing new is
+  built; one more question is asked of a file already read. **35e-4 the ENTRY
+  GATE on the build order** — cheapest by a wide margin, because it stops a
+  false alarm before it becomes an item, which is where the time goes; five
+  of today's six would have died here.
+
+  **AND THE PRINCIPLE IS NOT NEW — THE ESTATE ALREADY RULED IT.**
+  `adaptive_apex/health/ledger.py`'s own docstring: *"before this, a health
+  claim ("checked", "green", "alive") had no receipt... A check that leaves
+  no receipt is an assertion; this ledger is where checks become evidence."*
+  **Item 35 is that ruling applied to MY claims instead of the checkers'.**
+
+  *One correction on record, and it is the rule catching its own author: a
+  `grep -l` for ledger readers first pointed me at
+  `adaptive_apex/health/ledger.py`, which only MENTIONS the ledger in a
+  docstring comparison and does not read it. Reading the owner's own words
+  found the actual reader. I was one step from citing the wrong file in the
+  item that exists to stop exactly that.*
+
+  **LIMIT: all four cover claims that reach a file. None covers a claim made
+  only in chat.** That remains 35d-1 and his attention. What they guarantee
+  is that a false alarm cannot become a COMMIT, a BUILD ITEM, or a silent
+  overnight pass.
