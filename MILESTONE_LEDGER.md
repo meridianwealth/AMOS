@@ -43883,3 +43883,125 @@ instruments carrying four live paper strategies.
 
 FILES. Nothing changed in `adaptive_apex/`. Dated strikes to apply on
 addenda 384 and 385; item 33's grades reduced; one governance item raised.
+
+
+## Addendum 388 — THE RESEARCH RETRACTED ITS OWN RECOMMENDATION AND PARTLY RESTORED MY FIGURES: our Roll-15m ratios land INSIDE the external range from five independent datasets, the Federal Reserve bias finding does NOT apply to 15-minute Roll so my grade reduction was half-unwarranted, and the one real open question is whether the cross series is OBSERVED or DERIVED — settled by a single authenticated call (2026-09-24)
+
+A supplement to the research leg arrived after addendum 387 was committed.
+**It retracts its own closing recommendation and corrects my
+over-correction.** Recorded because I reduced three grades on a caveat that
+turns out not to apply.
+
+### THE RESEARCH RETRACTED ITS OWN PRIOR
+
+Its report closed on *"the leg-sum IS the right prior here"*, which
+addendum 387 accepted. **It withdraws that**, and for the estate's own
+reason: *"this estate has its own measurement and I did not check for it
+before recommending. That is exactly the failure CLAUDE.md's inventory rule
+exists to prevent, and I walked into it."* **The same error I made an hour
+earlier, made independently by the agent I delegated to.**
+
+**CORRECTED: the leg sum is a CEILING, and the registered figures sit 3.0x
+to 3.7x ABOVE even that ceiling.**
+
+      cross     registered  Roll-15m  legsum  Roll/legsum  reg/legsum
+      CHFSGD        11.51      1.76    3.28      0.537       3.51x
+      CHFZAR        20.37      3.58    6.69      0.535       3.04x
+      MXNZAR        29.25      6.00    8.02      0.748       3.65x
+
+### **AND OUR FIGURES ARE EXTERNALLY CORROBORATED, WHICH I HAD NOT CLAIMED**
+
+Our measured ratios — **0.537, 0.535, 0.748** — land squarely inside the
+range assembled from **five independent datasets sharing no source with
+ours**: 0.47–0.82x, across 1992 Reuters, EBS 2007–09, EBS 2007–12, EBS
+2008–15, Olsen 2011–22 and Olsen April 2013. **Mutual corroboration in both
+direction and magnitude from data that has nothing in common with ours.**
+That is stronger evidence for the Roll-15m figures than anything addendum
+385 claimed for them.
+
+### **AND MY GRADE REDUCTION WAS HALF-UNWARRANTED**
+
+Addendum 387 cut the grades from A / A− / B to B / B− / C on two
+grounds. **One of them is withdrawn:**
+
+  * ~~The Federal Reserve Board measured Roll at a 38x overstatement on
+    FX~~ — **that study is of LOW-FREQUENCY measures on DAILY bars.** The
+    supplement is explicit: *"On 15-minute bars the bias should be far
+    smaller — which is exactly why this estate's break-test validated
+    Roll-15m to within 0.3 bps while refuting Corwin-Schultz on daily. The
+    bias finding condemns the refuted estimator on the refuted frequency,
+    not Roll-15m."* **I applied a daily-bar refutation to an intraday
+    estimator, which is the identical error I had criticised myself for
+    two addenda earlier when I carried the Corwin-Schultz planted-world
+    result from equities to fx.** Fourth instance of over-generalising a
+    refutation past its own conditions.
+  * **The other ground STANDS and is sharpened.** See below.
+
+  **GRADES RESTORED to the stability-based A / A− / B, with ONE shared
+  caveat replacing the two:** the observed-versus-derived question, which
+  applies equally to all three and is not a per-cross matter.
+
+### THE ONE GENUINELY OPEN QUESTION, AND IT IS SHARPER THAN I PUT IT
+
+**A sub-1.0 Roll ratio does not distinguish a genuinely tighter direct
+market from a SYNTHESISED series.** The mechanism, which neither my
+addendum 385 nor addendum 387 stated correctly: *"if a vendor builds the
+cross as a ratio of two dollar mid-series, the legs' bid-ask bounce
+partially CANCELS in the cross, producing a Roll estimate below the leg sum
+for purely mechanical reasons."*
+
+  **But the diagnostic cuts one way and not the other:**
+  * The signature of a synthesised **indicative QUOTE** feed is a ratio of
+    about **1.01x** — Karnaukh/Ranaldo/Söderlind's Datastream panel reads
+    EUR/CHF 1.0115, EUR/JPY 1.0119, EUR/GBP 0.9992, dead on the leg sum.
+    **Our 0.54x is nowhere near that, so the series is NOT a naive
+    synthesised quote.**
+  * **But a ratio-of-MIDS series would still give sub-1.0 by
+    cancellation.** So 0.54x is consistent with both an observed market and
+    a derived mid-series.
+
+  **UNRESOLVED, and one authenticated call settles it:**
+  `scripts/ibkr_quote_spread.py` against CHF.ZAR — the one cross IBKR does
+  list, conid 208558349. It converts inference to measurement.
+
+### TWO MORE CORRECTIONS TO MY OWN EARLIER CLAIMS
+
+  * **THE NARROWING FACTOR, WITH ARITHMETIC.** I had assumed 2004–2008
+    spreads were far too wide today. Derived: JPY ~6 bps in 1996 to ~3 by
+    mid-2000s, then post-crisis up about a third to ~4.0, and the downward
+    trend stopped. **So a mid-2000s major-pair figure UNDERSTATES today by
+    about 1.33x, not overstates.** Defensible range 0.75x–1.3x, corroborated
+    twice independently. **No measured support for a 2x–5x collapse.**
+  * **AND DO NOT APPLY ANY NARROWING FACTOR TO EXOTIC CROSSES.** No
+    measured time series exists for any less-liquid or EM pair. The only
+    less-liquid anchors found anywhere are EUR/NOK 4.19 and EUR/SEK 3.87
+    bps, one month of 2013.
+
+### WHAT STANDS FROM ADDENDUM 387, UNCHANGED
+
+The two live issues, both Hussain's and neither about cost:
+  1. **MXN.ZAR and CHF.SGD may not be IBKR-tradeable instruments**, and
+     four of the fourteen paper strategies sit on these three crosses with
+     **no `trade_via` route** while the estate's own hand universe uses
+     exactly that field for eligible-but-unreachable instruments.
+  2. **Whether the 15-minute cross series are observed or derived.**
+
+  **Both are settled by the same single authenticated call**, which is
+  already build-order item 20 and already waiting on the login Hussain
+  deferred to the end of the order.
+
+### THE PATTERN, NOW AT FIVE
+
+Addendum 383 named it: specifying the MECHANISM and not the TRIGGER.
+Addendum 387 added over-generalising a refutation. **This addendum is the
+second instance of that second kind in three addenda** — I carried a
+daily-bar bias finding onto an intraday estimator, having just criticised
+myself for carrying an equities refutation onto fx. **The habit is not
+being caught by my break-tests; it is being caught by delegated research
+and by Hussain asking. That is worth more than the individual corrections.**
+
+RULINGS: none new. Grades restored with one shared caveat; two governance
+items unchanged and both resolvable by one call.
+
+FILES. Nothing changed in `adaptive_apex/`. Item 33's grades restored to
+A / A− / B with the observed-versus-derived caveat attached to all three.
