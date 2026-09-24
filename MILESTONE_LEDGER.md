@@ -45530,3 +45530,85 @@ proper table"**
 
 FILES. Vault `05-build/open-items.md` (2 orphan lines removed, tables verified
 structurally); `05-build/retired-items.md` (both archived verbatim).
+
+
+## Addendum 400 — FOUR ROWS RETIRED, EACH FOR A DIFFERENT REASON, and the one that refuted itself also exposed my probe: #44 was false and the measurement that showed it is the same one that showed my grep window was too narrow (2026-09-24)
+
+Hussain, 2026-09-24: **"okay so retire the 4 first."**
+
+### THE FOUR, AND THEY ARE NOT ONE CLASS
+
+      #29  CLOSED, both halves     one fixed this session (591ddfb), one
+                                   already gone from the file
+      #44  FALSE                   `as_of` IS passed — apex_harness.py:1514
+      #50  ANSWERED + IMPLEMENTED  §46.2 pins DEFF 2.2000, demotes measured
+                                   ICC to a diagnostic; also refuted on its
+                                   own terms
+      #58  ANSWERED + IMPLEMENTED  §46.2 carries it verbatim; `concentration()`
+                                   replaces it; its ATTRIBUTION was wrong
+
+  **"Retired" alone would have lost which kind of retirement each was**, so
+  the reason is recorded per row in `retired-items.md`. An answered row and a
+  false row are not the same disposition and should not read the same.
+
+### #44 IS THE ONE WORTH RECORDING PROPERLY
+
+The row claimed the scenario harness resolves every Domain F authority request
+**without** a decision date. **It is false — `as_of=_authority_as_of()` is
+passed at `scenarios/apex_harness.py:1514`**, and `runtime/pipeline.py:1601`
+threads it too.
+
+  **And I had reported the row as CONFIRMED EXACT.** My check was
+  `grep "AuthorityRequest(" -A3 | grep -c as_of` -> 0. The argument sits
+  further down the call; with `-A8` it returns 2. **The same measurement that
+  refuted the row exposed that my probe could not have found the answer.**
+
+  **THIRD INSTANCE TODAY OF ONE DEFECT IN MY METHOD:** a narrow probe returns
+  nothing, and I report the nothing as the finding. The others were
+  `str(r.get('trade_id'))` -> `'None'` -> "1 distinct value" (#30), and
+  `getattr(o,'scored',False)` on M9 outcomes that carry `substantive` instead
+  -> "113 scored" when it is 141. **All three were zeros produced by the probe,
+  not by the estate.** The fixable rule: **test the probe on a case where it
+  must fire, before trusting its zero.**
+
+### #58's ATTRIBUTION WAS REFUTED, AND THAT SPAWNED THREE REAL DEFECTS
+
+The row said effective N is *"dominated by where failures SIT"*. **Every
+design-effect expression in the literature is a function of cluster sizes and
+ρ only — none takes the failure allocation as an argument** — so at fixed n
+and m the design effect cannot depend on where failures sit. The swing enters
+only through ρ̂, and under random allocation with **zero** true clustering the
+measured spread alone produces **2.5x** in effective N.
+
+  **Three defects found while refuting it, NOT retired with the row:**
+  `estimate_icc` clips at zero (fires in 52-67% of draws; true lower bound at
+  m=4 is **-1/3**); `gate_review.py`'s docstring calls the estimator
+  *"effectively a two-valued function"* against a measured 18 distinct values
+  at 3 failures and 192 at 74; and `scripts/icc_sensitivity.py`'s closing
+  prose *"every row above is below it"* is now false at 6 of 7 rows.
+
+### AND #50's NARROWER VERSION IS EXPLICITLY NOT RETIRED
+
+The row's stated inference — a rate-based ICC cannot be satisfied by
+deterministic single-run oracles — **is refuted**: one deterministic binary per
+cluster member is the standard clustered-trial setting, the identifying
+replication being across the m members. **But the narrower live objection is
+"these clusters are not a SAMPLE"** — if the 180 scenarios are the entire
+population there is nothing for the ICC to estimate, and no standard error
+attaches to it. **That is an architecture question and it survives this
+retirement.**
+
+### STRUCTURAL CHECK RUN THIS TIME, unlike the last retirement
+
+      legacy rows        26 -> 22
+      orphan lines in tables                NONE
+      tables             4, every row's pipe count equal to its header's
+                         (6/12/12/5)
+
+  **Last retirement I verified row counts and not that the file still parsed,
+  and broke the table** (addendum 399's dated correction). The check is now
+  part of the act rather than a thing Hussain finds afterwards.
+
+RULINGS: none. FILES. Nothing in `adaptive_apex/`. Vault
+`05-build/retired-items.md` gains the four rows with a per-row reason;
+`05-build/open-items.md` is four lighter and verified to parse.
