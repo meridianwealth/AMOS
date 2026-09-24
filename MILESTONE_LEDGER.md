@@ -43189,8 +43189,13 @@ swapping blind:
   (Gilmore & Hayashi, AEJ:Macro 2011, WM/Reuters, measured full spreads
   against the dollar.)
 
-  **CHFZAR's Corwin-Schultz estimate lands within 1% of an independent
-  measured derivation.** That is evidence FOR our own figure and it was not
+  ~~**CHFZAR's Corwin-Schultz estimate lands within 1% of an independent
+  measured derivation.** That is evidence FOR our own figure~~ **STRUCK
+  2026-09-24, addendum 384: I read the SAME leg-sum reference as an upper
+  bound for MXNZAR and as a corroboration for CHFZAR, which it cannot be.
+  If it is a ceiling then matching it means our figure is AT the ceiling —
+  overstatement, not confirmation — and the literature does not even agree
+  on the direction. UNDECIDABLE, not corroborated.** [struck text continues] and it was not
   in addendum 372's analysis, which called the estimator 46x-refuted and
   left it there. **The refutation was measured at 3% DAILY VOLATILITY on
   EQUITIES; Corwin-Schultz's bias grows with volatility, and fx crosses are
@@ -43395,3 +43400,122 @@ measurement, and its safe part is already built.
 FILES. CHANGED `scripts/loop_background.py` — one handler now records the
 exception's message, with the reasoning at the call site. One dated strike
 applied in place to addendum 382.
+
+
+## Addendum 384 — ITEM 33's TWO LOOPHOLES CLOSED: I used the same leg-sum reference as an UPPER BOUND for one cross and as a CORROBORATION for another, which it cannot be, and I attached no re-scoring gate to a change that raises forex costs five to sixteen times (2026-09-24)
+
+Hussain, 2026-09-24: **"now the currency loophole. what is it?"** Two, and
+the first is the same error a fourth time.
+
+### LOOPHOLE 1 — ONE REFERENCE, TWO INCOMPATIBLE READINGS
+
+Addendum 382's item 33 used Gilmore & Hayashi's measured leg spreads two
+different ways in the same table, to reach two different conclusions:
+
+      MXNZAR  our 29.25 vs leg sum 19.8  -> 1.48x
+              read as: OVERSTATED, because "Somogyi measures direct
+              crosses TIGHTER than triangulated, so the leg sum is itself
+              an UPPER BOUND and our figure is worse still"
+
+      CHFZAR  our 20.37 vs leg sum 20.2  -> 1.01x
+              read as: "evidence FOR our own figure", and used to
+              rehabilitate Corwin-Schultz on fx generally
+
+**Those two readings contradict each other.** If the leg sum is an upper
+bound — which is what the MXNZAR line asserts — then **CHFZAR matching it
+to 1% means our figure sits AT THE CEILING**, which is a finding of
+overstatement, not corroboration. A figure equal to its own upper bound is
+not confirmed; it is maximal.
+
+  **AND THE LITERATURE DOES NOT AGREE ON THE DIRECTION.** Somogyi (2021)
+  measures the direct cross TIGHTER (EUR/AUD 1.8 vs 2.8 bps half-spread, a
+  36% reduction). **Filippou et al. (JFE 2024) measure the opposite
+  ordering on Barclays/Reuters data.** It is data-source dependent and
+  unresolved. So the leg sum is neither a bound nor a central estimate with
+  any confidence — **it is a reference whose own direction is contested**,
+  and I built a rehabilitation on top of it.
+
+  **THE FOURTH INSTANCE OF ONE ERROR.** Addendum 383 named the pattern as
+  specifying the MECHANISM and not the TRIGGER. This is its cousin:
+  **specifying a COMPARISON without specifying what the comparator IS.**
+  One addendum earlier (382) I criticised myself for over-generalising a
+  refutation past its conditions; here I over-generalised a single match in
+  the opposite direction. n=1, at a boundary, against a contested
+  reference.
+
+### THE CORRECTED READING OF ALL THREE CROSSES
+
+      MXNZAR.FOREX   29.25   1.48x a contested reference. OVERSTATED on
+                             either reading of the direction, because 1.48x
+                             exceeds the leg sum whether the true cross is
+                             tighter OR wider. **The only firm conclusion.**
+      CHFZAR.FOREX   20.37   AT the leg sum. Fine if crosses are wider than
+                             their legs (Filippou); at its ceiling if
+                             tighter (Somogyi). **UNDECIDABLE on available
+                             evidence, and NOT corroborated.**
+      CHFSGD.FOREX   11.51   SGD absent from both samples. **No comparator
+                             exists.**
+
+  **So one of three is firmly wrong and two are unknown.** ~~CHFZAR's CS
+  estimate lands within 1% of an independent measured derivation... evidence
+  FOR the figure~~ is struck on addendum 382.
+
+### LOOPHOLE 2 — NO RE-SCORING GATE ON A COST ACT
+
+Item 33 removes the judge's flat 4.00 bps and replaces it with per-cross
+figures of roughly 20 to 29. **That is a 5x to 7x increase, and against
+the corrected MXNZAR figure up to 16x on the previous session's readings.**
+A change of that size to a gate's input changes which cells clear it.
+
+**This is exactly the blast radius that broke 16 tests when I touched the
+spread convention** (addendum 375), where my map predicted 7 assertions
+across 4 files and reality was 16 failures across 9, including a check
+whose docstring I had not read. **I entered item 33 with no re-scoring
+stage attached**, so anyone working the order would land the same surprise
+I had already landed the same day.
+
+### ITEM 33, RESTATED WITH BOTH LOOPHOLES CLOSED
+
+  **33a. MXNZAR IS REDUCED — the one firm conclusion.** From 29.25 toward
+  the leg sum, labelled as a bound and not a measurement. Safe because it
+  is a REDUCTION on the cost side, and because it is wrong on either
+  reading of the cross-versus-legs direction.
+
+  **33b. CHFZAR AND CHFSGD ARE MARKED UNDECIDABLE, NOT CORROBORATED.**
+  Neither figure changes; what changes is the provenance note, which stops
+  claiming corroboration that does not exist. **No cost moves, so no
+  re-scoring is triggered.** Pinned by: each cross's provenance states
+  whether a comparator exists and whether the comparator's direction is
+  contested.
+
+  **33c. THE JUDGE'S FLAT 4.00 IS REMOVED — AND ONLY BEHIND A RE-SCORING
+  STAGE.** Same three-state definition of done as item 34: every check
+  bearing on the forex cost level re-scored, each MOVED AND CORRECT (naming
+  what its old pass depended on), MOVED AND WRONG (the change has a defect
+  and does not ship), or UNCHANGED. **The count is fixed up front by
+  running the full suite against the change BEFORE any assertion is
+  touched**, which is the step whose absence cost a revert on the spread
+  convention.
+
+  **33d. SUPERSEDED BY MEASUREMENT.** All of the above is interim and dies
+  the moment item 20 reads our own quotes. **The quotes settle a question
+  the literature cannot: not just the level, but whether OUR crosses trade
+  tighter or wider than their legs.**
+
+### WHAT THIS MEANS FOR RULING 3, WHICH HUSSAIN ALREADY CLOSED
+
+Ruling 3 (addendum 379) closed on *"published measured spreads, halved per
+side, labelled as borrowed"*. **That ruling stands and is unaffected.** It
+settled the PRINCIPLE — a real ruler from another market beats a broken one
+from ours. What this addendum corrects is my ARITHMETIC underneath it: I
+claimed one of the three was corroborated when it is merely at its
+ceiling, and the borrowed reference turns out to have a contested
+direction. The principle survives; the confidence I attached to one figure
+does not.
+
+RULINGS: none new. Two loopholes closed in a build item, one dated strike
+applied to addendum 382, and ruling 3 explicitly confirmed as unaffected.
+
+FILES. Nothing changed in `adaptive_apex/`. Item 33 restated in four parts,
+with the second cost act in this sequence now carrying the re-scoring gate
+the first one lacked.
