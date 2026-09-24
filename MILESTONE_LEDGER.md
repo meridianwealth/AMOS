@@ -45102,3 +45102,86 @@ check. G-2 CLOSED.** Ten remain.
 FILES. Nothing changed in `adaptive_apex/`. Both rulings are recorded, not
 built: G-1's config change belongs with items 1–10 and G-2's schedule version
 lands when the funds actually do.
+
+
+## Addendum 395 — Q3 RULED BY HUSSAIN with TWO CONDITIONS, and the second one already has a mechanism: fix class I is "input from Hussain", there is exactly ONE such row in 567, and the task renderer already reads it — so the login cannot slide by design rather than by promise (2026-09-24)
+
+Hussain, 2026-09-24: **"i don't have problems if we use our best estimate as
+long as he estimate is properly measured and also the broker login becomes a
+part of open items explicitly and the session raises it rather than just
+letting it slide"**
+
+### THE RULING, FORMULATED
+
+  **"An instrument with no broker-measured cost may be judged on a DERIVED
+  estimate, provided the estimate is MEASURED from data we hold with a
+  validated estimator — never a priori — and provided it carries its error
+  band. An instrument whose estimate is a placeholder rather than a
+  measurement is NOT covered and stays blocked. The broker gateway login is
+  an EXPLICIT open item that the system RAISES on its own, not a deferral
+  the session remembers."**
+
+### CONDITION 1 — "PROPERLY MEASURED" HOLDS FOR 7 OF 9, AND NOT FOR TWO
+
+      MEASURED, validated estimator, our own data:
+        AMD.US, CHRW.US, AIQUY.US, ATEYY.US   Roll-15m on our own
+                                              15-minute cache (addendum 325)
+        CHFSGD, CHFZAR, MXNZAR .FOREX         Roll-15m, ~23,600 pairs each
+                                              (addendum 385)
+      NOT MEASURED — the ruling does NOT cover these:
+        ISUS                                  spread 20 bps is a PLACEHOLDER,
+                                              a priori, never measured
+        ETH-USD                               no schedule exists at all;
+                                              resolve() raises
+                                              CostScheduleAbsent (verified
+                                              by call, 2026-09-24)
+
+  **So Q3 unblocks the seven and leaves two genuinely blocked** — which is a
+  narrower unblock than the question implied, and stating it narrowly is the
+  point. Item #36's *"all 18 non-crypto wave-1 candidates"* is only relieved
+  for those whose spread we can derive from a series we hold; the rest wait
+  on the login like ISUS does.
+
+### CONDITION 2 — THE MECHANISM EXISTS, MEASURED, AND IT IS CLEAN
+
+**`fix_class == "I"` means "input from Hussain".**
+`adaptive_apex/reporting/owner_tasks.py` line 55 reads *"Tasks for OPEN work
+orders whose newest closure row is fix class I"* and renders them as the
+`tasks` key — the run room's "what waits on Hussain".
+
+      closure_chain.jsonl, 567 rows, by fix class:
+        R 316    G 224    D 17    C 9    I 1
+
+  **Class I is the rarest class in the estate by two orders of magnitude.**
+  So a login work order would be **1 of 2**, not one of 612 open orders —
+  **the signal-to-noise problem does not apply, because the tasks key filters
+  to class I only.** *(Checked deliberately: `work_orders.jsonl` holds 683
+  rows / 635 distinct ids with 612 OPEN, which WOULD have drowned it had the
+  renderer not filtered.)*
+
+  **AND THE PRECEDENT IS EXACT.** `adaptive_apex/health/opportunity_replay.py`
+  line 214 already files class I when the ruled opportunity list is absent,
+  with `likely_cause` reading *"the qualifying-move definition and seed list
+  are fix class I and have not been provided"* and
+  `safe_change_envelope="none"`. **The login is the same shape: a thing only
+  Hussain can supply, which no amount of engineering can substitute.**
+
+  **SO THE LOGIN IS RAISED BY DESIGN, NOT BY PROMISE.** Filed as a class-I
+  work order it renders on every emit until closed. *(Correction on record: I
+  first concluded from a single-file grep that NOTHING writes class I. The
+  broader grep found the writer. Sixth over-literal search of the day, and it
+  would have led me to build a mechanism that already exists — the exact
+  failure item 35 exists to stop.)*
+
+### WHAT IS MINE AND WHAT IS NOT
+
+  **MINE, no ruling needed:** file the login as a class-I work order so it
+  surfaces nightly, and mark ISUS's spread and ETH as not covered by Q3.
+  **NOT MINE:** the login itself, and the ETH screening (#21, owner
+  External — the Sharia authority).
+
+RULINGS: **Q3 CLOSED with two conditions, both recorded above.** Nine remain.
+
+FILES. Nothing changed in `adaptive_apex/` yet — the class-I work order is
+the build step this ruling authorises, and it lands with items 1–10 rather
+than ahead of them.
