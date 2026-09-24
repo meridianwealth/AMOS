@@ -195,7 +195,11 @@ test, the eyeballed 2023–2026 window produced a tie (3.44 vs 3.43) — that ou
 
 ---
 
-## 6. Pre-Committed Kill Criteria — *[ PROPOSED: ratify or adjust before freeze ]*
+## 6. Pre-Committed Kill Criteria — ~~*[ PROPOSED: ratify or adjust before freeze ]*~~ **RATIFIED**
+
+*Heading corrected 2026-09-24 (open item #29a, raised by the 2026-07-29 M13 re-audit). The `PROPOSED` marker was struck, not deleted, per this file's append-only rule. It had stood for two months after ratification, and the ratification is recorded on the very next line — so a reader arriving at §6 directly read a proposal while the line beneath it said otherwise. §18's checked box (line 526) reads "§6 ratified and generalized — KC1–KC5 confirmed as the sole governing" authority.*
+
+*Checked at the same time and NOT a defect: §12's unchecked box `[ ] Kill thresholds ratified (§6)` stands, because DR01 voided the §12 freeze block entirely and §18 replaces it. That box is in a void section and must not be "fixed".*
 
 §6 ratified and generalized, 29/07/2026. Operator (Hussain) ratifies the thresholds below as proposed, with the original v4/ETH-specific wording replaced by general terms so this section governs any future candidate and validator asset without requiring a rewrite each time. Original v4/ETH text preserved above for the record; this entry is the governing version going forward.
 
