@@ -43427,7 +43427,7 @@ to 1% means our figure sits AT THE CEILING**, which is a finding of
 overstatement, not corroboration. A figure equal to its own upper bound is
 not confirmed; it is maximal.
 
-  **AND THE LITERATURE DOES NOT AGREE ON THE DIRECTION.** Somogyi (2021)
+  ~~**AND THE LITERATURE DOES NOT AGREE ON THE DIRECTION.**~~ **STRUCK 2026-09-24, addendum 387: it DOES agree — direct is tighter in 15 of 15 measured triplets across three eras, and the 'opposite' paper does not exist. My secondary source compressed a two-legs-versus-two-legs sentence into a claim about crosses. The leg sum is still the right prior for OUR crosses, but because they have no observable direct market, not because crosses are wider.** Somogyi (2021)
   measures the direct cross TIGHTER (EUR/AUD 1.8 vs 2.8 bps half-spread, a
   36% reduction). **Filippou et al. (JFE 2024) measure the opposite
   ordering on Barclays/Reuters data.** It is data-source dependent and
@@ -43550,6 +43550,8 @@ combination sat in the cache unused.**
 ### GRADE A — MEASURED, OUR OWN DATA, VALIDATED ESTIMATOR
 
 Window 2025-09-24 to 2026-09-24, ~23,600 pairs per instrument:
+
+  [GRADES REDUCED 2026-09-24, addendum 387: A->B, A-minus->B-minus, B->C. The underlying series MAY BE SYNTHESISED from the dollar legs, which addendum 385 did not consider and cannot currently distinguish; and the Federal Reserve Board measured Roll at a 38x overstatement on FX at low frequency. The figures stand as the best available; the confidence does not.]
 
       cross           registered    Roll-15m    ratio     leg sum   cross/legs
       CHFSGD.FOREX        11.51        1.76     6.5x too wide  3.28    0.54x
@@ -43719,3 +43721,165 @@ measurement instead of borrowing.
 
 FILES. CHANGED vault `05-build/cost-and-paper-build-order.md` — one section
 added, five steps, the gate on the last one only. Nothing else.
+
+
+## Addendum 387 — THE RESEARCH CAME BACK AND OVERTURNED BOTH OF MY CONCLUSIONS, then found something worse than either: the literature question was never contested (my source had a reading error), the settled answer DOES NOT TRANSFER because our three crosses have no observable direct market, two of the three may not be IBKR instruments at all, and FOUR OF FOURTEEN PAPER STRATEGIES SIT ON THEM WITH NO `trade_via` ROUTE (2026-09-24)
+
+The delegated research leg on the cross-versus-legs question completed
+after I had already answered it from our own cache and stopped its
+siblings. **It was right to have run. It overturns addendum 384's
+"contested direction" and materially weakens addendum 385's figures.**
+
+### 1. THE "CONTESTED LITERATURE" WAS A READING ERROR IN MY OWN SOURCE
+
+Addendum 384 said the cross-versus-legs direction was *"contested"* and
+*"data-source dependent"*, citing Somogyi one way and a JFE 2024 paper the
+other. **Verified against primaries: there is no such disagreement.**
+
+  * **Somogyi is correct and verified** (Management Science 2026; working
+    paper read in full). EUR/AUD half-spread 1.8 bps direct against 2.8
+    summed. Olsen + CLS, 25 pairs, 2012–2020, 54,292 hourly observations
+    per pair.
+  * **The "opposite ordering" paper does not exist.** It is a collision of
+    two real papers with overlapping authors, neither of which contains
+    ANY cross-rate data — both are 14 and 26 currencies respectively, all
+    against the dollar. One of them (JFE 159:103886) actually **halves all
+    trading costs as a robustness bound precisely because a direct cross
+    can replace two legs**, which concedes the opposite of what I reported.
+  * The likely origin of my phantom finding, named: a sentence about
+    *two legs versus two legs* that reduces to "one dollar leg is cheaper
+    than one cross leg" — true, and entirely consistent with Somogyi —
+    compressed by a secondary reader into "crosses are wider than
+    triangulated".
+
+  **AND IT IS SETTLED HARDER THAN I SUSPECTED.** Direct is tighter in
+  **15 of 15** measured triplets (BIS WP 1073 / JFE 2025, CLS + Olsen,
+  2011–2022): mean 3.84 bps direct against 5.90 synthetic, ratio 0.47–0.81,
+  mean 0.65. And the ordering holds in 1992 Reuters data, 2007–09 EBS firm
+  quotes and 2011–22 Olsen. **No flip occurred with electronification** —
+  my other hypothesis, also wrong.
+  ~~the direction is contested~~ is struck on addendum 384.
+
+### 2. **AND THE SETTLED ANSWER DOES NOT TRANSFER TO OUR INSTRUMENTS**
+
+Its premise is an actively quoted direct market. **That premise fails for
+all three of ours, and the evidence is structural rather than
+circumstantial:**
+
+  * **BIS does not collect these pairs at pair level, by design.** The
+    Triennial covers 39 unordered pairs — USD against 21 currencies, EUR
+    against 12, JPY against 6. **ZAR is collected against USD and JPY
+    only; MXN and SGD against USD only.** No CHF/ZAR, no MXN/ZAR, no
+    CHF/SGD anywhere.
+  * **All three live inside a global residual bucket of USD 156bn/day =
+    1.6% of world turnover**, shared with every other non-major cross on
+    earth.
+  * **CLS has no such pairs.** BIS WP 1073 excludes USD/ZAR, USD/MXN and
+    USD/SGD from its sample verbatim *"because there are no further
+    non-dollar currency pairs involving the respective quote
+    currencies"*.
+  * **There is no measurement of these three spreads anywhere in the
+    public record.** Not a search gap — a designed absence.
+
+  **SO THE LEG SUM IS THE RIGHT PRIOR FOR OURS AFTER ALL — FOR A REASON I
+  HAD BACKWARDS.** Not because crosses are wider (they are not), but
+  because **a synthesised quote IS the leg sum plus a markup.** And the
+  fingerprint is measurable: the one indicative/composite dataset in the
+  research comes out at **1.01x the leg sum for all three of its crosses**,
+  which is the signature of a derived quote rather than an observed market.
+
+### 3. **WHICH PUTS MY OWN Roll-15m FIGURES IN DOUBT**
+
+Addendum 385 measured 1.76 / 3.58 / 6.00 from our cached 15-minute series
+and graded them A, A−, B. **Two independent problems:**
+
+  * **THE SERIES MAY BE SYNTHESISED.** If EODHD derives these crosses from
+    the dollar legs, Roll-15m is measuring a construction, not a market.
+    **My measured ratios were 0.54x, 0.54x and 0.75x, not the ~1.0x a
+    naive synthesis would give** — so the series is either genuinely
+    observed, or synthesised by a route that is not a naive product, or
+    Roll is under-reading the cross relative to its legs. **I cannot
+    distinguish those three, and addendum 385 did not consider that it
+    needed to.**
+  * **ROLL IS MEASURED AS HEAVILY BIASED ON FX.** Federal Reserve Board
+    FEDS 2019-051, EBS 2008–2015, five pairs: true pooled effective spread
+    **0.68 bps** against **Roll 25.9**, Corwin-Schultz 13.3–44.7,
+    Abdi-Ranaldo 13.7–47.6. **A 38x overstatement for Roll.** That study
+    is of LOW-FREQUENCY measures on daily data, and our Roll-15m is
+    intraday and was validated on planted worlds within 0.3 bps — **so it
+    is not directly refuted, but it is a measured warning from a central
+    bank against exactly this family of estimator on exactly this asset
+    class**, and it belongs beside my grades rather than after them.
+
+  **ITEM 33's GRADES ARE REDUCED: A -> B, A− -> B−, B -> C.** The figures
+  stay as the best available, because the alternative is a refuted
+  daily-bar estimate five times wider. What changes is the claimed
+  confidence.
+
+### 4. **AND THE FINDING THAT OUTRANKS THE WHOLE COST QUESTION**
+
+**IBKR's own public contract search finds CHF.ZAR (conid 208558349) and
+returns "No symbol found" for MXN.ZAR and CHF.SGD in both orderings.**
+
+  **MEASURED LOCALLY, and this is the part that matters: FOUR OF THE
+  FOURTEEN PAPER STRATEGIES — 29% of the book — SIT ON THESE THREE
+  CROSSES.**
+
+      S-BG-7669   CHFSGD.FOREX   stretch_reversion   admitted 2026-09-11
+      S-BG-7685   CHFZAR.FOREX   stretch_reversion   admitted 2026-09-11
+      S-BG-7900   MXNZAR.FOREX   stretch_reversion   admitted 2026-09-11
+      S-BG-7903   MXNZAR.FOREX   stoch_rsi           admitted 2026-09-11
+
+  **AND THE ESTATE ALREADY HAS THE MECHANISM FOR THIS CASE, UNUSED.** The
+  hand universe's own FOREX rows carry a `trade_via` naming the tradeable
+  proxy — `XAUUSD.FOREX` is not traded as XAUUSD, it carries
+  *"trade_via: GLD.US / SGLN.L / PHYS.US"*. **None of the three crosses
+  has a `trade_via` at all.** They entered through the fabric universe
+  bridge and catalogue discovery carrying
+  *"PASS-ratified-spot-conditions"* and a note that *"spot price
+  strategies only — carry monetisation fails"* — a ruling on ELIGIBILITY
+  with nothing on ROUTE.
+
+  **So the screening ratified WHETHER we may trade them and never
+  established WHERE.** That is the same shape as the intraday defect
+  (addendum 383): fabric records whether an instrument is permitted and
+  not whether it is reachable.
+
+  **FLAGGED HONESTLY: the negative evidence is a public search index, not
+  a signed statement**, and a negative there is weaker than a positive. It
+  needs confirmation against our own authenticated gateway before anyone
+  acts on it. **But four live paper strategies on instruments with no
+  recorded route is a question regardless of how the search resolves.**
+
+### WHAT GOES TO HUSSAIN, AND IT IS NOT A COST QUESTION
+
+  **A NEW GOVERNANCE ITEM.** Do `MXNZAR.FOREX` and `CHFSGD.FOREX` exist as
+  tradeable instruments at our broker, and if not, what is their
+  `trade_via`? Four paper strategies, three registered cost schedules and
+  several conformance tests treat them as live. **The cheapest possible
+  resolution is the one already in the build order: item 20's quote
+  sampler against CHF.ZAR, the one cross IBKR does list — which converts
+  the whole question from assumption to measurement in a single
+  authenticated call.**
+
+### WHAT I GOT WRONG, THE FULL LIST
+
+  1. **I called the direction contested.** It is settled, 15 of 15, across
+     three eras. My secondary source had compressed a different claim.
+  2. **I hypothesised a flip with electronification.** There was none; the
+     1992 ratios are if anything lower.
+  3. **I assumed 2004–2008 spreads were far too wide today.** Measured:
+     the halving happened 1996 to mid-2000s and post-crisis spreads rose
+     about a third, so the correction factor for majors is roughly 1.0.
+  4. **I graded my own Roll-15m figures A and A− without considering that
+     the underlying series might be synthesised**, which is the one
+     question that would invalidate them.
+  5. **And I stopped the research leg that was about to tell me all of
+     this.** It completed anyway. Had it not, addendum 385 would stand
+     unchallenged with two wrong premises and an over-claimed grade.
+
+RULINGS: one new, and it is not mine — the tradeability of two registered
+instruments carrying four live paper strategies.
+
+FILES. Nothing changed in `adaptive_apex/`. Dated strikes to apply on
+addenda 384 and 385; item 33's grades reduced; one governance item raised.
