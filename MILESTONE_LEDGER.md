@@ -44735,3 +44735,56 @@ RULINGS: none raised. One governance-owned audit RECOMMENDED, not performed.
 FILES. Nothing changed in `adaptive_apex/`. Vault `05-build/open-items.md`
 carries a dated staleness notice with two header claims struck in place;
 nothing below the notice rewritten.
+
+*Dated note under addendum 392, 2026-09-24, same day — Hussain:* **"can you
+read the vault's governance and the routing for claude code and see if its
+best we dont use build order and open items separately?"**
+
+  **MEASURED ANSWER: KEEP THEM SEPARATE. They are not duplicates.** Term
+  counts — open-items carries Sharia 50, Kraken 57, ISUS 22,
+  `CostScheduleAbsent` 5, ETH-USD 3 and **zero** R6/R7/`CLASS_COST`/
+  `SIDE_COST`; the build order carries R6/R7 nine times, `CLASS_COST` and
+  `SIDE_COST` twice each, and **zero** Sharia. **They answer different
+  questions**: programme governance and eligibility (much of it not the
+  developer's to resolve) versus engineering readiness for one workstream.
+  Merging would put 50 Sharia rows beside `CLASS_COST` wiring.
+
+  **AND `milestone-plan.md` IS NOT STALE — IT IS A SPEC.** Its Milestone 14
+  is *"Full Stage-1 gate run and ground-truth pack"* — the §46 verdict, 176
+  scenarios, 88,000 base runs, the gate scorer. Unchanged since 2026-08-05
+  because a spec does not change. *(Correction: I first reported it had NO
+  M14 section. It does, line 951, spelled "Milestone 14" — my grep was for
+  "M14". **Fourth over-literal grep of the day**, and the claim would have
+  been false. Each one was caught by reading the passage rather than
+  trusting the count.)*
+
+  **37a — THE ROUTING COLLISION IS REAL.** CLAUDE.md:33 (open-items, *"what
+  is blocking"*) and CLAUDE.md:606 (build order, *"what is blocked, and on
+  WHAT"*) **both claim the same question** — duplication of a source of
+  truth, which CLAUDE.md's own standing rule calls *"the exact defect
+  (R-002) this programme exists to fix."* Proposed disjoint split:
+  open-items = blocked on a GOVERNANCE DECISION NOT MINE, nothing else;
+  build order = blocked on WORK or a named ruling inside the workstream.
+  **The CLAUDE.md edit is a governance act, so it is proposed, not written.**
+
+  **37b — AND THE QUESTION THAT IS NOT MINE.** `milestone-plan.md` contains
+  **zero** mentions of cost surface, `venue_fee`, `CLASS_COST`,
+  `cost_schedules.yaml`, NOT SURE, relook or intraday. **So items 1–36 are
+  being built entirely outside the milestone programme**, while CLAUDE.md:32
+  routes *"what to build, in what order, to what Definition of Done"* to the
+  file that does not contain them. **RULING FOR HUSSAIN: is the
+  cost-and-paper workstream part of M14's DoD, a NEW milestone, or a
+  parallel track with its own DoD?** Each answer changes what "done" means
+  and what gates Stage-1 exit. Stated default meanwhile: the build order
+  carries its own DoD, marked provisional.
+
+  **WHAT MERGING WOULD NOT FIX, AND IT IS THE MAIN POINT: today's drift was
+  VIEW-versus-LEDGER, never view-versus-view.** R6 was closed in the ledger
+  and the build order disagreed with the LEDGER, not with open-items.
+  **Merging two views yields one view that still drifts.** Consolidation is
+  cosmetic; **item 36 — generate the view from the ledger — is the fix.**
+
+RULINGS: **one new and it is governance — the cost-and-paper workstream's
+milestone home and Definition of Done.** One routing change proposed, not
+written. FILES. Nothing changed in `adaptive_apex/`; vault build order
+carries item 37.
