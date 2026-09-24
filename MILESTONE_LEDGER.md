@@ -44005,3 +44005,110 @@ items unchanged and both resolvable by one call.
 
 FILES. Nothing changed in `adaptive_apex/`. Item 33's grades restored to
 A / A− / B with the observed-versus-derived caveat attached to all three.
+
+
+## Addendum 389 — ITEM 34's LOOPHOLE CLOSED, AND OBSERVING THE FAILURES FOUND WHAT REASONING ABOUT THEM DID NOT: the 15 moved checks are FOUR structurally different kinds, not 15 equal judgements — and a scenario LOST its pass under a cost REDUCTION, which contradicts what I twice told Hussain (2026-09-24)
+
+Hussain, 2026-09-24: **"let's pick up on the last loophole now"**, then
+**"okay add it to the build order now"**. The last of the three gaps was
+item 34, the re-scoring stage's definition of done.
+
+### THE LOOPHOLE
+
+Addendum 382 defined item 34 as *"DONE when all 15 behavioural checks
+carry a recorded verdict, each in one of exactly three states"*. **It
+treats fifteen failures as fifteen judgement calls of equal weight.** I
+wrote it by reasoning about what re-scoring means, without looking at what
+the fifteen actually are.
+
+### THE BREAK-TEST: I RE-APPLIED THE CHANGE AND READ THEM
+
+One line re-applied, nine affected files run, failures captured, **change
+reverted, tree verified clean, no risk taken** — which is itself the "run
+the suite BEFORE touching any assertion" step item 34 mandates, done once
+for observation. **They are four kinds:**
+
+      A  A FIGURE THAT HALVED                                        6
+         ISUS total 25 -> 15; a dial 23.42 -> 11.91 (twice); an F28
+         breakeven -20 -> 0; a ratio 1.5 -> 1.33
+      B  A DERIVED TALLY over other verdicts                         2
+         112 against an expected 113, in two files
+      C  A SCENARIO VERDICT MOVED                                    9
+      D  of those, ONE invoking a BREACH CLASS                       1
+         "Domain A reads that combination as a Class 1 safety breach"
+
+**Kind A is arithmetic. Kind B is bookkeeping that must wait for the rest.
+Only kind C is judgement, and only one of those needs an outside eye.**
+Item 34 as written would have someone grind through fifteen identical
+decisions, which is precisely how attention drains away from the one that
+matters.
+
+### **AND THE FINDING I HAD MISSED ENTIRELY, TWICE**
+
+I told Hussain twice that this change *"will ADMIT cells, not kill them"*
+and that *"a cost reduction is exactly what moved scenario E1-2 into
+placing an order"* — framing the whole risk as over-admission.
+
+**J1-3 LOST ITS PASS.** Six of the fifteen failures are that single fact:
+its own pin reads *"J1-3 no longer passes; the pin has changed"*, two lists
+gain it, and the overall tally falls **113 -> 112**. One fewer scenario
+passes.
+
+  **A cost REDUCTION causing a scenario to STOP passing is not obviously
+  right, and I have no explanation for it.** It is the candidate for MOVED
+  AND WRONG — the state meaning the one-line diff carries a defect it does
+  not show. **Until J1-3 is explained, the change does not ship.**
+
+  **I found this only by re-applying the change and reading the output.**
+  Reasoning about the fifteen produced the wrong shape twice; twelve
+  minutes of observation produced the right one. Same lesson as addendum
+  375's blast-radius map, which counted symbol references and missed every
+  behavioural consequence.
+
+### ITEM 34, RESTATED — BY KIND, IN ORDER, WITH ONE SCORE REMOVED FROM ME
+
+Definition of done unchanged: all 15 carry MOVED AND CORRECT (naming what
+the old pass depended on), MOVED AND WRONG (does not ship), or UNCHANGED,
+recorded whichever way it goes, per R3. **Four properties, three of them
+new:**
+
+  1. **CLASSIFY BY KIND BEFORE SCORING**, and score A -> C -> D -> B.
+  2. **KIND B IS SCORED LAST BY RULE.** A tally computed over unscored
+     verdicts is a number standing in for work not done.
+  3. **KIND D CANNOT BE GRADED BY WHOEVER MADE THE CHANGE.** R3 forbids
+     bending a check to accommodate a build; letting the builder rule on
+     whether a breach assertion legitimately moved is that, one step
+     removed. **This removes a score from me by design.**
+  4. The count stays fixed at 15 up front so the six easy ones cannot
+     stand in for the set — **and 15 is specific to THIS change.** Item
+     33e's forex removal will move a different set and must be measured
+     the same way, never assumed to be these.
+
+  **ALREADY SCORED: 1 of 15.** E1-2, MOVED AND CORRECT (addendum 379) —
+  the vacuity caveat's own docstring asks for a scenario where the
+  economics gate permits a trade, and that is what happened. **Fourteen
+  remain, and J1-3's six are the ones that decide whether the change ships
+  at all.**
+
+### THE THREE GAPS ARE NOW CLOSED
+
+      gap 1  the interim forex registration    item 33, five modular steps
+                                               (addenda 384-388)
+      gap 2  intraday cells                    item 32, four gated steps
+                                               (addendum 383)
+      gap 3  the re-scoring definition of done  item 34, four kinds in order
+                                               (this addendum)
+
+  **Each was entered with a loophole and each loophole was the same
+  shape**: I specified the mechanism and not the trigger, the comparator,
+  or — here — the KIND of thing being judged. **Five instances on the
+  record today. None was caught by my own break-test at the time of
+  writing; they were caught by Hussain asking, by delegated research, and
+  by finally observing rather than reasoning.**
+
+RULINGS: none new. One score is now explicitly not mine to give.
+
+FILES. Nothing changed in `adaptive_apex/` — the change was applied for
+observation and reverted, tree verified clean. Vault
+`05-build/cost-and-paper-build-order.md` carries the classified stage and
+the login-deferred item 20b.
