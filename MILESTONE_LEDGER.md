@@ -44899,3 +44899,55 @@ capture information about our build order items properly"**
 
 RULINGS: none new. FILES. Nothing changed in `adaptive_apex/`; the vault build
 order carries 37c.
+
+*Dated note under addendum 392, 2026-09-24, same day — Hussain:* **"whats the
+audit required from me"**
+
+  **SIZED FROM THE FILE'S OWN `Owner` COLUMN RATHER THAN ESTIMATED. It is ~19
+  decisions, not 58 rows.**
+
+        58 item rows total
+        16  already CLOSED / RESOLVED
+        42  open, and the Owner column already partitions them:
+              21  Engineering          MINE
+               3  Research             mine (measurement)
+               6  Decision             HUSSAIN
+               4  Architecture (+3 malformed/struck owner cells)  HUSSAIN
+               3  Operator             HUSSAIN
+               1  External             NEITHER OF US - the Sharia authority
+
+  **Plus the governance table (9 rows): FIVE carry a bare unratified box.**
+  A4 conferred by G6 alone; RECOVERY modelled as an environment; **the
+  placeholder notional for cost sizing**; **`account_class` single value**;
+  which universe scenarios are not-applicable at single-instrument scope.
+  One is RATIFIED (the Sharia split, 2026-07-30), one is part-open (three
+  calls: (a) resolved, (b) and (c) not), one is accepted but DATED, and one
+  is a diary action for 2026-11-30 when the interim hold policy lapses.
+
+  **AND TWO OF THE FIVE ARE IN TODAY'S PATH, WHICH IS THE POINT:**
+
+  **1. *"Placeholder notional for cost sizing (sizing happens after cost
+  estimate today)"*** — raised M4, default *"Config value, flagged in
+  report"*, **still unratified.** The whole fabric-to-creation design is
+  **cost per instrument AND SIZE**, so cost now depends on size while this
+  row says sizing happens AFTER the cost estimate. **That is an order-of-
+  operations call sitting underneath items 1–10.**
+
+  **2. *"`account_class` single value (`retail_spot`)"*** — raised M4,
+  default *"One tier exists today"*, **still unratified — and R3's closure
+  may have invalidated the default**, because parking USD 20,000 on Kraken
+  to buy Tier 3 is a second tier. `account_class` is a resolution key in
+  `cost_registry`, so this is not cosmetic.
+
+  **WHAT I CAN DO TO SHRINK IT, AND IT IS NOT ADJUDICATION:** for each of the
+  ~19 produce **one line** — the question, the stated default, and what it
+  blocks — so he reads nineteen one-liners instead of nineteen 8KB rows.
+  **Compressing is presentation; deciding is his.** The two in today's path
+  go first because they gate work that is otherwise READY NOW.
+
+  **ALSO HIS, FROM TODAY:** 37b (the workstream's milestone home) and whether
+  the three files become renders of one generated register. **Neither is in
+  open-items yet** — which is itself the argument for one register.
+
+RULINGS: none new; the ~19 existing ones are now SIZED and two are flagged as
+gating current work. FILES. Nothing changed in `adaptive_apex/`.
