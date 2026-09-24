@@ -45185,3 +45185,62 @@ RULINGS: **Q3 CLOSED with two conditions, both recorded above.** Nine remain.
 FILES. Nothing changed in `adaptive_apex/` yet — the class-I work order is
 the build step this ruling authorises, and it lands with items 1–10 rather
 than ahead of them.
+
+
+## Addendum 396 — Q4 RULED, and HALF OF IT WAS ALREADY BUILT: open-items #41's *"No IBKR configuration exists in `config/system.yaml` at all"* is STALE — it was added 2026-09-17 and both probe scripts read it; only the install-path half stands (2026-09-24)
+
+Hussain, 2026-09-24: **"recommendation taken"** on *"IBKR wants its own paid
+market-data subscription before we can trade equities live — do you buy it,
+and do we put its settings in the config now or when you do?"*, recommended
+**config now, buy later, with the purchase carried on the login work order.**
+
+### THE RULING
+
+  **"IBKR's configuration is recorded in `config/system.yaml` ahead of the
+  purchase; the market-data subscription is an operator purchase carried as
+  ONE item on the broker-login work order, so the login and the subscription
+  cannot be forgotten separately."**
+
+### AND CHECKING IT FOUND THE CONFIG HALF ALREADY DONE
+
+open-items **#41** reads *"No IBKR configuration exists in
+`config/system.yaml` at all — `gateway_url` has no home, and the gateway
+install path is recorded nowhere."* **The first clause is FALSE as of
+2026-09-17** (addendum 291, the SGLN cost probe). `config/system.yaml` line
+247 carries:
+
+      ibkr:
+        gateway_url: https://127.0.0.1:5000
+        timeout_s: 10
+        verify_tls: false
+        account_id: null
+        symbol_to_conid:
+          SGLN: "86656185"
+
+  **And both probe scripts read it** — `scripts/ibkr_cost_preview.py` line
+  169 and `scripts/ibkr_quote_spread.py` line 107, each refusing with *"no
+  ibkr.gateway_url in config/system.yaml"* when absent. **`gateway_url` has
+  exactly the home #41 says it lacks.**
+
+  **THE SECOND CLAUSE STANDS:** grep finds no record of the gateway INSTALL
+  PATH anywhere in `config/` or the scripts. That half of #41 is open and is
+  a one-line config addition.
+
+  **AND WHAT LOOKS LIKE A GAP IS DELIBERATE.** `symbol_to_conid` maps only
+  SGLN, not the four US equities or ISUS — but the block's own comment says
+  *"account_id and symbol_to_conid are READ from the live session and written
+  here at probe time, never hand-typed."* **So the missing conids are
+  login-gated BY DESIGN, not an omission**, and adding them by hand would
+  breach that stated rule.
+
+  **FOURTH STALE OPEN-ITEM ROW FOUND TODAY**, after the build order's four
+  rulings, open-items' own header count, and #20/#22's evidence. **Every one
+  was found by checking the claim against the code rather than reading the
+  row** — which is item 35's routing, and the reason item 36 must generate
+  rather than restate.
+
+RULINGS: **Q4 CLOSED.** Eight remain. **#41 is half-stale and its live half is
+now a named one-liner** rather than a paragraph implying nothing exists.
+
+FILES. Nothing changed in `adaptive_apex/`. The install-path line and the
+class-I login work order land together with items 1–10.
