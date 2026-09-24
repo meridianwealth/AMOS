@@ -45019,3 +45019,86 @@ next and is presented separately.**
 FILES. Nothing changed in `adaptive_apex/` — the ruling is recorded, not yet
 built; the config edit belongs with items 1–10 so it lands with the pipeline
 change rather than ahead of it.
+
+
+## Addendum 394 — G-1's FORMULATION CORRECTED BY HUSSAIN'S CHECK (it named a single point where the build needs a size BAND, which would have replaced one placeholder with another), and G-2 RULED: Kraken's Tier 3 is a DATED VERSION, not a second `account_class` (2026-09-24)
+
+Hussain, 2026-09-24: **"taking your recommendation. also for G1, just to be
+sure G1 has been changed in a way which accommodates our cost modelling build
+properly, yes?"**
+
+### G-1'S FORMULATION WAS TOO NARROW — HIS CHECK CAUGHT IT
+
+Addendum 393 formulated G-1 as:
+
+  ~~*"The notional is the budget estimator's per-instrument FLOOR — the
+  notional at which the flat fee equals the declared bps cost."*~~
+  **STRUCK 2026-09-24, same day, on Hussain's check.**
+
+  **It names a SINGLE POINT. The build needs a BAND.** The design's own MC
+  header states it verbatim: *"FABRIC estimates a cost per (instrument, size)
+  and publishes a **viable size band** per instrument. CREATION judges each
+  cell against THAT instrument's cost **at the sizes** fabric says are
+  viable"* — and its arm E is *"Sweeping N sizes and keeping any"*.
+
+  **So evaluating at the floor alone would have swapped one placeholder for
+  another** and destroyed the size sweep the whole fabric-to-creation design
+  rests on — the design Hussain specified as *"Fabric calculates cost per
+  instrument and size. Creation builds and judges strategies at the sizes
+  fabric says are viable"*, and which the simulation cleared at 27.4% -> 17.0%
+  false negatives.
+
+  **Corroborated in code, not just in the design note:** `BudgetEstimate` is a
+  frozen dataclass carrying a RANGE — floor, ceiling and a recommendation
+  *"clipped into [floor, ceiling]"* — so the estimator already publishes a
+  band and my formulation used one end of it as though it were the answer.
+
+### G-1 RESTATED
+
+  **"Cost feasibility is evaluated ACROSS the fabric's published viable size
+  BAND per instrument — [floor, ceiling] from `budget_estimator` — never at a
+  global placeholder constant and never at a single point. The FLOOR is the
+  MINIMUM VIABLE SIZE, not the evaluation notional. Creation judges a cell at
+  the sizes in that band and a cell that clears the gate at ANY viable size is
+  not a fail. No new global figure is introduced and engineering invents no
+  number."**
+
+  **Everything else in addendum 393 stands** — in particular that
+  `placeholder_notional_usd: 1000.0` is wrong now by its own config comment's
+  stated test (*"becomes load-bearing the moment a schedule with a flat fee or
+  an impact term is registered"*, and ISUS / the fx crosses / the four US
+  equities all carry one), and that the pipeline's compute-cost-before-sizing
+  order is an architectural gap this ruling does NOT close.
+
+### G-2 RULED: A DATED VERSION, NOT A SECOND ACCOUNT CLASS
+
+Hussain: **"taking your recommendation"** on *"does Kraken's cheaper tier
+become a separate account type in the cost registry, or a dated update to the
+one we already have?"*
+
+  **"Kraken's Tier 3, once the USD 20,000 is parked, is registered as a NEW
+  DATED VERSION of the existing (BTC-USD, kraken, retail_spot) schedule —
+  effective from the day the funds land — and NOT as a second
+  `account_class`. `account_class` remains a single value."**
+
+  **Why this is the same mechanism the estate already uses, not a new one:**
+  Kraken already carries two schedules for the same triple because its taker
+  fee doubled (v1 40bps to 2026-07-31, v2 80bps open — CLAUDE.md's cost
+  table). **A tier change is a fee change, and fee changes are versioned
+  bitemporally.** Resolution is already date-carrying, so a decision dated
+  before the funds land correctly resolves to the 80bps that applied then.
+
+  **AND IT KEEPS THE M4 DEFAULT TRUE RATHER THAN OVERTURNING IT.** The
+  unratified row read *"`account_class` single value (`retail_spot`)"*,
+  default *"One tier exists today"*. **This ruling means the default survives
+  R3's closure** — what changes is the number on a dated version, not the
+  shape of the resolution key. **One fewer structural change, and the
+  registry's three rules (no default, no nearest match, no silent zero) are
+  untouched.**
+
+RULINGS: **G-1 CLOSED, formulation CORRECTED the same day on Hussain's own
+check. G-2 CLOSED.** Ten remain.
+
+FILES. Nothing changed in `adaptive_apex/`. Both rulings are recorded, not
+built: G-1's config change belongs with items 1–10 and G-2's schedule version
+lands when the funds actually do.
