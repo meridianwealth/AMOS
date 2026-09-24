@@ -45244,3 +45244,87 @@ now a named one-liner** rather than a paragraph implying nothing exists.
 
 FILES. Nothing changed in `adaptive_apex/`. The install-path line and the
 class-I login work order land together with items 1–10.
+
+
+## Addendum 397 — HUSSAIN OVERTURNED ITEM 37b's PREMISE: cost modelling is not a parallel track, it sits on M14's CRITICAL PATH through M14's OWN STATED BOTTLENECK — and the plan says so more strongly than he did (2026-09-24)
+
+Hussain, 2026-09-24: **"yes because for milestone 14 we need passing
+strategies and cost modelling helps our loops to size and promote more
+accurately. yes or no?"**
+
+**Yes. And checking it found the plan stating his point more strongly than he
+put it.**
+
+### WHAT I HAD CLAIMED, AND WHY IT WAS WRONG
+
+Addendum 392 / item 37b measured that `milestone-plan.md` contains **zero**
+mentions of the cost surface, `venue_fee`, `CLASS_COST`, `cost_schedules.yaml`,
+NOT SURE, the relook or intraday — and I concluded the cost-and-paper
+workstream is *"being built entirely outside the milestone programme."*
+
+  ~~*"milestone 14 and the cost modelling are not related"*~~ **STRUCK.**
+  **The measurement was right and the inference was wrong.** Zero mentions is
+  a fact about the PLAN'S TEXT. It is not a fact about whether the work
+  advances the milestone, and I treated the one as the other.
+
+### THE CHAIN, FROM THE PLAN'S OWN WORDS
+
+`05-build/milestone-plan.md` line 1018, verbatim:
+
+      "the ground-truth labelling is the actual bottleneck
+       and its size depends entirely on how quickly Milestone 13's strategy
+       generates candidate positives — could be weeks, not days"
+
+  And the same section states *"compute is not the bottleneck"* (line 1017's
+  reconciliation note), at ~44 core-hours base / ~61 worst case.
+
+  **So M14's own plan names CANDIDATE GENERATION as the binding constraint.**
+  And a candidate positive is a strategy with edge, where edge is formally
+  defined — ARCH-06 **§43 G6-2** — as *"lower 95% bound on realised NET
+  Sharpe, **after registry costs and modelled impact**, over a pre-registered
+  window."*
+
+      M14's bottleneck   = ground-truth labelling
+      its size depends on = how fast candidate positives are generated
+      a candidate positive = a strategy with EDGE
+      EDGE                = NET Sharpe AFTER REGISTRY COSTS and impact
+      -> cost modelling is ON M14's CRITICAL PATH, through M14's own
+         stated bottleneck
+
+  **This is the strongest form of Hussain's point:** the cost work does not
+  merely unblock two unscoreable scenarios (#56, #57 — addendum 396's
+  correction). **It feeds the one thing the plan itself calls the
+  bottleneck.**
+
+### WHAT THIS CHANGES
+
+  **ITEM 37b's RULING IS NARROWED, NOT ANSWERED.** The question was *"is the
+  cost-and-paper workstream part of M14's DoD, a NEW milestone, or a parallel
+  track?"* **"Parallel track" is now eliminated by evidence** — it feeds
+  M14's bottleneck, so it cannot be parallel. The live options are: **part of
+  M14's DoD**, or **a predecessor milestone that M14 depends on.** Still
+  Hussain's ruling; one option fewer.
+
+  **AND THE SEQUENCING ARGUMENT REVERSES.** I had the cost track as
+  independent work that could proceed alongside M14. **It is upstream of
+  M14's binding constraint**, which means the cost items are not just
+  ready — they are on the path that decides how long M14 takes.
+
+  **WHAT DOES NOT CHANGE:** item 38 (the environment authority ceiling) is
+  still M14/Stage-1 and still does not block cost modelling. That direction
+  was right; this correction runs the other way.
+
+### THE PATTERN, FOR THE RECORD
+
+**Three times today an absence of mentions was read as an absence of
+relationship** — the routing steps missing from the ledger (they were in
+prose), `health/ledger.py` not reading the ledger (a different file did), and
+now the cost work missing from milestone-plan (it feeds the bottleneck
+anyway). **A grep measures words. Relationships are not words.**
+
+RULINGS: **37b narrowed to two options by evidence.** Q5 / item 38's ruling
+remains open. Eight remain overall.
+
+FILES. Nothing changed in `adaptive_apex/`. One strike applied to addendum
+392's inference; the vault build order's item 37b to be updated with the
+eliminated option.
