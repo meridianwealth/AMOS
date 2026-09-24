@@ -44650,3 +44650,39 @@ that be on top of the list as well"**
 
 RULINGS: none. FILES. Nothing changed in `adaptive_apex/`; vault build order
 corrected and committed (`a954cfc`, then the DONE fix).
+
+*Dated note under addendum 392, 2026-09-24, same day — Hussain:* **"let's
+solve the ruling"**, about the ruling blocking items 8–10.
+
+  **THERE IS NO RULING TO SOLVE. HE CLOSED IT HIMSELF THE SAME DAY.** R6 was
+  closed in **addendum 379**, which says in its own words: *"the
+  fabric-to-creation path has no open ruling in front of it. What remains in
+  front of it is work: the cost surface's plumbing (items 1–7, ready now),
+  then 8–10."* **R2 of the standing rules — check the record for an existing
+  disposition before raising a ruling; if one exists, do not re-ask — so it
+  was not re-asked.**
+
+  **THE BUILD ORDER WAS STALE ON EXACTLY THIS.** It still listed 8–10 under
+  BLOCKED ON A RULING waiting on R6, and still carried R6, R3 and R1 as OPEN
+  RULINGS. **All three were closed hours earlier in addendum 379.** Corrected:
+  8–9 moved to READY NOW; the stale rows struck in place with the reason; the
+  table now says it was stale.
+
+  **WHAT ACTUALLY UNBLOCKED IT, restated so it is not looked up again:** a
+  strategy whose edge falls inside its own cost error band returns **NOT
+  SURE** — a third verdict, not FAIL — and that cell is **PARKED and
+  re-judged when costs are measured.** Item **10** alone stays back, on R7
+  (the paper engine's `step_paper` signature), which is paper and not
+  creation.
+
+  **AND THIS IS THE SECOND DEMONSTRATION OF ITEM 36 IN ONE DAY.** The first
+  was 32a marked BUILT in the wrong section. This is a hand-maintained view
+  showing four rulings' state wrongly **within hours of the addendum that
+  changed them.** Had I accepted the block at face value, the whole
+  fabric-to-creation path would have sat waiting on a ruling that was already
+  closed — which is precisely the failure recorded against R-B (ruled
+  2026-09-17, missed by five later entries).
+
+RULINGS: none raised; one found already closed and not re-asked. FILES.
+Nothing changed in `adaptive_apex/`; vault build order corrected and
+committed.
