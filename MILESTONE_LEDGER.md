@@ -44549,3 +44549,79 @@ optimally?"**
   ratified**, because nothing stops me citing my own sources. 35e-4 stays
   discipline-only until a test reads the build order; break-tested, none
   does.
+
+
+## Addendum 392 — ITEM 36 ENTERED: the section titled DONE is not the list of what is done, and today's own build proves it — 32a was BUILT and marked in the wrong place, so a fresh session reading `✅ DONE` would rebuild it (2026-09-24)
+
+Hussain, 2026-09-24: **"do we have proper mechanisms in place to make sure
+when a task is done its cleanly stated so we dont repeat the same job again
+in a fresh session?"** **Partly. Code is covered; done-state is not.**
+
+### WHAT WORKS, AND IS NOT TO BE REBUILT
+
+`tools/capability_inventory.py` is GENERATED and honest by design — asked for
+an absent term it answers *"That is NOT proof it does not exist — try a
+synonym, and read `adaptive_apex/` before concluding."* CLAUDE.md gives the
+reason it is generated: *"unlike a written list it cannot go stale and tell
+you the opposite."* With the suite and git, **the question "does this CODE
+exist?" is answered.**
+
+### THE GAP, PROVEN ON TODAY'S OWN WORK
+
+  **1. DONE-STATE IS SCATTERED.** Item 32a was built today — commit
+  `9b0f0a2`, the code is present — and is marked **`✅ BUILT 2026-09-24` at
+  line 609 of the build order, inside the INTRADAY section**, while that
+  file's `## ✅ DONE` section carries **one** row (the AMD fixture). **A fresh
+  session reading the section titled DONE would conclude 32a is unbuilt and
+  rebuild it.** That is the 2026-08-25 failure shape — four things rebuilt
+  for not knowing they were there — except the marking EXISTS and is in the
+  wrong place, which is worse, because it reads as recorded.
+
+  **2. A HAND-MAINTAINED DONE LIST IS PRECISELY WHAT DRIFTS.** That is
+  CLAUDE.md's stated reason for generating the inventory. The build order's
+  DONE section is hand-maintained and **drifted within one day of the build
+  it omits.**
+
+  **3. NON-CODE WORK IS INVISIBLE TO EVERY MECHANISM WE HAVE.** Today
+  produced six defect dispositions, a research verdict and item 35 — **none
+  is code, so the inventory cannot see any of it.** R2 covers this (*"Check
+  the record for an existing disposition before raising a ruling"*) **and it
+  failed today**: E1-2's disposition sat 30 lines above the assertion I read.
+  **The rule exists; the index behind it does not.**
+
+### 36a — A GENERATED DONE INDEX THAT VERIFIES THE CLAIM
+
+**Item 35 verifies a defect claim against the code; 36 verifies a done claim
+against git.** Per item id: does an addendum claim BUILT, and does a commit
+touch the file it names? Three states —
+BUILT-AND-VERIFIED / CLAIMED-NOT-VERIFIED / NOT CLAIMED. **A BUILT claim with
+no commit touching the named file is a FALSE DONE, and it does damage both
+ways: work rebuilt, or work believed done that never happened.** The `✅ DONE`
+section becomes EMITTED, not written, so it can no longer drift. Pinned by: a
+planted claim with no matching commit reads CLAIMED-NOT-VERIFIED; 32a reads
+BUILT-AND-VERIFIED against `9b0f0a2`.
+
+### 36b — THE HONEST FLOOR, STATED BECAUSE IT BOUNDS THE WHOLE ITEM
+
+**Measured: of 328 addenda, 84 (25%) carry a `RULINGS` line and 59 (17%)
+carry a `FILES` line.** Those are the seams a generated index reads, and
+**three quarters of the record has neither** — the convention is recent, not
+retrofitted. **So 36 works FORWARD, not backward.** No retrofit of 244
+addenda is proposed; claiming one would be the larger error. For the
+historical half the answer stays grep, with one discipline: **grep for the
+SUBJECT, never for your own phrasing.** Twice today an over-literal grep
+nearly produced a false absence — the seven routing steps (present, in
+prose) and `health/ledger.py` (which only MENTIONS the ledger it does not
+read).
+
+**AND THE CHEAP HALF NEEDS NO BUILD:** make `RULINGS:` and `FILES:`
+mandatory on every addendum from here. Already the habit in today's; making
+it a rule is what gives 36a something to read.
+
+RULINGS: none new. Item 36 entered; its buildable part needs no ruling and
+its floor is stated rather than hidden.
+
+FILES. Nothing changed in `adaptive_apex/`. Vault
+`05-build/cost-and-paper-build-order.md` carries item 36 above READY NOW,
+and is now TRACKED in the vault repo (commit `16bb5d6`) — it was untracked
+since it opened, carrying the whole plan with no history and no backup.
