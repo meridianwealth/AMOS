@@ -43519,3 +43519,142 @@ applied to addendum 382, and ruling 3 explicitly confirmed as unaffected.
 FILES. Nothing changed in `adaptive_apex/`. Item 33 restated in four parts,
 with the second cost act in this sequence now carrying the re-scoring gate
 the first one lacked.
+
+
+## Addendum 385 — THE CURRENCY LOOPHOLES DISSOLVED BY OUR OWN DATA: we hold 140,000 rows of 15-minute FX for all three crosses AND all four dollar legs, so Roll-15m — the estimator this estate VALIDATED — says the registered figures are 4.9x to 6.5x TOO WIDE, and the cross-versus-legs question the literature could not settle is measured at 0.54x to 0.78x on our own instruments (2026-09-24)
+
+Hussain, 2026-09-24: **"take these loopholes into research. grade your
+research. Once done, break test the research and then only bring back a
+solution."**
+
+**The research found that the question did not need the literature.** Two
+external research legs were launched and are still running; they are no
+longer load-bearing, and that is the finding.
+
+### THE INVENTORY CHECK THAT DISSOLVED THE PROBLEM
+
+Before reading another paper I looked at what we hold. `data/cache/`
+contains **15-minute series for all three registered crosses AND all four
+of their dollar legs**, 140,000+ rows each:
+
+      CHFSGD 140,858   CHFZAR 140,806   MXNZAR 140,965
+      USDCHF 140,642   USDSGD 141,289   USDZAR 140,821   USDMXN 140,896
+
+**And Roll-15m is the estimator this estate already VALIDATED** — the same
+break-test that refuted Corwin-Schultz on daily bars (a planted 2-bps
+spread read as 93) found *"Roll (1984) on 15-minute closes recovered
+planted spreads within 0.3 bps"*. **The fx crosses were registered from
+the refuted estimator on the refuted frequency while the validated
+combination sat in the cache unused.**
+
+### GRADE A — MEASURED, OUR OWN DATA, VALIDATED ESTIMATOR
+
+Window 2025-09-24 to 2026-09-24, ~23,600 pairs per instrument:
+
+      cross           registered    Roll-15m    ratio     leg sum   cross/legs
+      CHFSGD.FOREX        11.51        1.76     6.5x too wide  3.28    0.54x
+      CHFZAR.FOREX        20.37        3.58     5.7x too wide  6.69    0.54x
+      MXNZAR.FOREX        29.25        6.00     4.9x too wide  8.02    0.75x
+
+      dollar legs: USDCHF 1.91   USDSGD 1.37   USDZAR 4.78   USDMXN 3.24
+
+**The registered figures are four to six and a half times too wide.** And
+addendum 384's loophole is confirmed from the other side: CHFZAR's 20.37
+matched a leg sum of 20.2 derived from Gilmore & Hayashi's **2004-2008**
+data. Our own measured legs are 1.91 and 4.78 against their 5.0 and 15.2 —
+**spreads have narrowed 2.6x and 3.2x since that sample.** I was about to
+borrow a ceiling computed from a twenty-year-old market.
+
+### THE CONTESTED LITERATURE QUESTION, ANSWERED ON OUR OWN INSTRUMENTS
+
+Somogyi says direct crosses trade tighter than triangulated; Filippou et al
+say wider; it is data-source dependent and unresolved. **Measured here:
+all three of our crosses are TIGHTER than the sum of their legs** — 0.54x,
+0.54x, 0.75x. Somogyi's direction, on our instruments, with our data. **So
+the leg sum IS an upper bound, which settles addendum 384's loophole: a
+figure matching it is at a ceiling, not corroborated.**
+
+### THE BREAK-TEST OF MY OWN NEW FIGURES — AND IT FOUND A REAL LIMIT
+
+The AMD lesson was that a figure which moves when the window moves is not
+a measurement. Five windows, each one year ending on the date shown:
+
+      instrument   26-09   26-08   26-06   26-03   25-12    swing
+      MXNZAR        6.00    6.04    5.97    6.14    5.96    1.03x   STABLE
+      USDZAR        4.78    4.85    4.67    4.27    4.12    1.18x
+      USDSGD        1.37    1.37    1.39    1.65    1.54    1.20x
+      CHFZAR        3.58    3.69    4.14    4.13    4.35    1.22x
+      USDMXN        3.24    3.19    3.01    2.80    3.61    1.29x
+      CHFSGD        1.76    1.80    2.03    2.87    3.20    1.82x   unstable
+      **USDCHF**    1.91    1.82    1.45    0.88    0.32    **5.97x**
+
+**USDCHF swings by six times, which is worse than AMD's 1.26x — the very
+instability that made AMD's band unusable.** And 0.32 bps is not credible:
+**Roll reads near-zero when the bid-ask bounce is too small to see in
+15-minute closes**, which is exactly the failure mode already recorded for
+CHRW (*"Roll-15m read 0, no bounce visible"*). **So Roll-15m has a FLOOR:
+it UNDER-reads the tightest instruments.** We would be swapping a 5x
+overstatement for a possible understatement on the tightest names, and
+that is the honest characterisation.
+
+**AND THE CROSS/LEGS RATIO IS ONLY STABLE FOR TWO OF THREE:**
+
+      MXNZAR   0.75  0.75  0.78  0.87  0.77   always < 1.0   FIRM
+      CHFZAR   0.54  0.55  0.68  0.80  0.98   always < 1.0   firm, but
+                                               approaching 1.0
+      CHFSGD   0.54  0.56  0.71  1.13  1.72   **CROSSES 1.0** — NOT settled
+
+So "crosses are tighter than their legs" is firm for MXNZAR, holds for
+CHFZAR, and is **undecided for CHFSGD**, whose leg USDCHF is the unstable
+one. The conclusion is not uniform and I am not claiming it is.
+
+### THE SOLUTION, GRADED PER CROSS
+
+  **MXNZAR.FOREX -> 6.00 bps.** GRADE A: measured, validated estimator,
+  1.03x stability across five windows, leg ratio firm at 0.75-0.87. **The
+  one figure I would register without hesitation.** Replaces 29.25.
+
+  **CHFZAR.FOREX -> 3.58 bps with a band of ~0.8.** GRADE A-minus:
+  measured and stable at 1.22x, leg ratio always below 1.0 but drifting
+  toward it. Replaces 20.37.
+
+  **CHFSGD.FOREX -> 1.76 bps with a WIDE band of ~1.5, and a stated
+  floor risk.** GRADE B: the point is measured but the instrument is the
+  least stable of the three (1.82x) and its dollar leg is the one Roll
+  cannot resolve (5.97x, bottoming at an implausible 0.32). **The true
+  figure is probably higher than 1.76 and the band must say so.** Replaces
+  11.51.
+
+  **NO LITERATURE FIGURE IS REGISTERED.** Ruling 3 closed on *"published
+  measured spreads, halved per side, labelled as borrowed"* — **that
+  ruling is now moot in the best possible way: we do not need to borrow,
+  because we can measure.** The principle it settled (a real ruler beats a
+  broken one) is satisfied more directly by using our own validated ruler
+  on our own data.
+
+  **AND THE RE-SCORING GATE FROM ADDENDUM 384 STILL APPLIES, but the
+  direction reverses.** I told Hussain this change would raise forex costs
+  5 to 16 times. **It LOWERS them, by 4.9x to 6.5x.** That still changes
+  which cells clear the toll — it will ADMIT cells, not kill them — so it
+  is still a cost act needing the full suite run BEFORE any assertion is
+  touched, which is the step whose absence cost a revert on the spread
+  convention. **A cost reduction is exactly what moved scenario E1-2 into
+  placing an order.**
+
+### WHAT I GOT WRONG, AGAIN, AND IT IS THE SAME SHAPE
+
+  * **I researched the literature before checking the inventory.** The
+    standing rule is to run `capability_inventory` before building; the
+    same discipline applies to measuring. Two research agents are running
+    on a question our own cache answers.
+  * **I told Hussain forex costs would rise 5 to 16 times.** They fall by
+    5 to 6.5. The direction was wrong because I was reasoning from the
+    registered figure being too LOW at the judge (4.00) without checking
+    whether the registry's replacement was too HIGH.
+
+RULINGS: none new. Ruling 3 is satisfied by measurement rather than
+borrowing, which is strictly better than what it authorised.
+
+FILES. Nothing changed. Three figures proposed with per-cross grades, a
+stated floor risk on the tightest, and the re-scoring gate carried over
+with its direction corrected.
