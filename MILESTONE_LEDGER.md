@@ -44951,3 +44951,71 @@ audit required from me"**
 
 RULINGS: none new; the ~19 existing ones are now SIZED and two are flagged as
 gating current work. FILES. Nothing changed in `adaptive_apex/`.
+
+
+## Addendum 393 — G-1 RULED BY HUSSAIN: cost sizing gets a REAL declared notional, not the config placeholder — and the placeholder's own config comment states the condition under which it becomes wrong, which has now been met (2026-09-24)
+
+Hussain, 2026-09-24, presented one line and ruled: **"taking your
+recommendation"** — on *"When we check if a strategy makes money after costs,
+do we test it at a real money amount you've set, or keep using a made-up
+placeholder?"*, recommended **a real amount**.
+
+### THE RULING, FORMULATED VERBATIM
+
+Recorded as a formulation rather than an assent, because an ambiguous
+one-liner is a question about the record and not a ruling:
+
+  **"Cost feasibility is evaluated at a REAL declared notional per
+  instrument, never at a global placeholder constant. The notional is the
+  budget estimator's per-instrument FLOOR — the notional at which the flat
+  fee equals the declared bps cost — so no new global figure is introduced
+  and no figure is invented by engineering."**
+
+  **Why the floor and not a new number Hussain sets:** the estimator already
+  computes it per instrument, so the ruling needs no fresh constant from him
+  and cannot drift from a hand-typed value. **This closes G-1 without
+  creating a new unratified figure**, which would have re-opened the same
+  class of gap.
+
+### THE PLACEHOLDER'S OWN COMMENT STATES WHEN IT BECOMES WRONG
+
+`config/system.yaml` line 168, `placeholder_notional_usd: 1000.0`, carries
+this verbatim:
+
+      "With the only registered schedule (Kraken BTC-USD spot taker) this
+       value cannot change the answer: commission_flat_usd and
+       impact_coefficient are both 0.0, so the resolved figure is
+       size-invariant. It becomes load-bearing the moment a schedule with a
+       flat fee or an impact term is registered."
+
+  **THAT CONDITION HAS BEEN MET.** Flat-fee schedules registered since:
+  **ISUS** (GBP 1.00 per-order minimum, addendum 324), the **three fx
+  crosses** (USD 2.00 minimum, addendum 266), the **four US equities**
+  (USD 0.35 minimum, per-share, addendum 325). **The placeholder was
+  correct when written and is wrong now, by its own stated test.**
+
+  **AND THE MAGNITUDE IS THE ISUS LESSON REPEATING.** USD 1,000 is roughly
+  GBP 790 against `budget_estimator.py`'s own equity floor of **~GBP 5,400**
+  (its docstring; the tiered move revised it to GBP 1,815 at 5.51 bps,
+  CLAUDE.md's dated note of 2026-09-21). **Either figure is multiples of the
+  placeholder**, so every flat-fee instrument is currently priced in the
+  region where the flat fee dominates — the same distortion the estimator
+  names: *"GBP3/side at GBP77 notional = 390bps against a 5.51bps model."*
+
+### WHAT THIS DOES NOT CLOSE
+
+**The architectural gap stands and is stated in the same config comment:**
+*"Apex's pipeline computes cost before anything sizes the position, so there
+is no real notional to hand it at that point. Sizing-before-cost is a genuine
+architectural gap Milestone 4 surfaces and does not solve."* **The ruling
+says WHICH notional to use; it does not reorder the pipeline.** That
+reordering is items 8–10's work, and the fabric-to-creation design (cost per
+instrument AND size) is what finally makes it necessary.
+
+RULINGS: **G-1 CLOSED by Hussain 2026-09-24**, formulated above. Unblocks the
+notional question under items 1–10. **G-2 (`account_class` single value) is
+next and is presented separately.**
+
+FILES. Nothing changed in `adaptive_apex/` — the ruling is recorded, not yet
+built; the config edit belongs with items 1–10 so it lands with the pipeline
+change rather than ahead of it.
