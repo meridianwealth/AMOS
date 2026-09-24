@@ -42962,8 +42962,12 @@ before the relook ships.**
 
 ### BUILD ORDER — ONE NEW ITEM, WITH ITS SEQUENCING
 
-  **31. THE RELOOK.** A parked cell is re-judged ONCE when its instrument's
-  cost changes, in either direction, with the five other constraints above
+  **31. THE RELOOK.** ~~A parked cell is re-judged ONCE when its instrument's
+  cost changes, in either direction~~ — **STRUCK 2026-09-24, addendum 381,
+  on Hussain's catch: "cost changes" would burn the single look on a
+  re-estimate and then drop the cell for good. The trigger is a
+  MEASUREMENT, not a revision, and an inconclusive look leaves the cell
+  parked with its budget intact.** With the five other constraints above
   as its pins. **SEQUENCED AFTER the cost reductions** (items 26, the forex
   re-registration, the half-spread), because arm 1 measured that nothing
   clears even the optimistic band today — built first, it runs on an empty
@@ -42982,3 +42986,95 @@ which is what the break-test was for.
 FILES. NEW `scripts/break_creation_relook.py`,
 `artifacts/break_creation_relook.json`. Nothing in `adaptive_apex/`
 changed.
+
+
+## Addendum 381 — HUSSAIN CAUGHT A HOLE IN MY OWN ITEM 31: "re-judged once when cost CHANGES" would burn the single look on a re-estimate and then drop the cell for good, so the trigger becomes a MEASUREMENT and the one-look budget is spent only on a look that RESOLVES (2026-09-24)
+
+Hussain, 2026-09-24: *"are we making sure because we've only got one chance
+to now revisit that strategy that we only revisit it once the cost is
+measured rather than revisiting under the same conditions and then dropping
+it"*
+
+**No, we were not. He is right and item 31 as I wrote it was unsafe.**
+
+### THE HOLE
+
+Addendum 380 entered item 31 as *"a parked cell is re-judged ONCE when its
+instrument's cost changes, in either direction"*. **"Cost changes" is far
+too loose.** Any registry version bump, any spread re-estimate with the
+same tool, any tier move would fire the relook, **spend the single look on
+information no better than what parked the cell in the first place, and the
+cell would then be dropped for good.** A one-shot budget combined with a
+promiscuous trigger is worse than no relook at all: it manufactures a final
+verdict out of an inconclusive one.
+
+### THE TWO CORRECTIONS
+
+  **1. THE TRIGGER IS A MEASUREMENT, NOT A CHANGE.** A cost that moves
+  because it was re-estimated with the same tool is not new knowledge — and
+  this estate has the sharpest possible example of why: the fx spreads were
+  re-derived with Corwin-Schultz on daily bars, an estimator the same
+  estate measured reading a planted 2-bps spread as 93 (addendum 372). A
+  relook on THAT kind of change would spend the budget on noise. **The
+  relook fires when the cost becomes MEASURED — from quotes or from fills —
+  not when a figure is revised.**
+
+  **2. THE ONE-LOOK BUDGET IS SPENT ONLY ON A LOOK THAT RESOLVES.** If the
+  relook fires and the band STILL straddles the cell's edge, **the cell
+  stays parked and the budget is untouched.** An inconclusive look is not a
+  look.
+
+### WHY THE SECOND RULE IS FREE, WHICH IS WHY IT IS SAFE TO ADD
+
+The inflation arm 3 measured came from repeated chances to **PASS** —
+18.64% at one look, 26.83% at two, 31.16% at three. **A re-judgement that
+resolves to neither pass nor fail adds no such chance**, because nothing is
+admitted by it. So the budget stays at one effective opportunity to be
+admitted while the cell stops being at risk of a wasted final verdict.
+**Statistically free, operationally the whole point.**
+
+### WHAT IT STILL DOES NOT PROTECT AGAINST, stated rather than implied
+
+A parked cell can resolve to PASS because the band narrowed OR because the
+measured cost fell, and both are legitimate. **What makes them legitimate
+is correction 1** — the trigger being a measurement rather than a re-roll
+of the same estimator. That is the same caveat already on arm 3's own
+record: my simulation drew an INDEPENDENT noisy cost each look, which is
+the pessimistic case, whereas a real relook fires on a refinement toward a
+single true cost and inflates less. **Correction 1 is what makes the real
+case the one that happens.**
+
+### ITEM 31, RESTATED IN FULL
+
+  **31. THE RELOOK.** A parked cell — one whose edge fell INSIDE its own
+  cost error band — is re-judged when that instrument's cost becomes
+  **MEASURED** (quotes or fills), in either direction. Eight pins:
+
+      1. once per RESOLVED re-judgement, never twice          (arm 3)
+      2. an inconclusive look leaves the cell parked and the
+         budget intact                                        (NEW, this addendum)
+      3. the trigger is a MEASUREMENT, not a revision          (NEW, this addendum)
+      4. it must UN-PASS on a measured cost INCREASE           (arm 2)
+      5. parked means inside the band, not merely refused      (arm 1)
+      6. a re-resolved prediction keeps its ORIGINAL sweep
+         baseline, or leaves the skill measure                 (arm 4)
+      7. a relook pass increments a RELOOK counter, never the
+         family's allocator arm                               (arm 5)
+      8. the relook row carries a distinct outcome KIND and
+         every `bg_progress.jsonl` reader is checked for a
+         bare row count first                                 (arm 6)
+
+  Sequenced AFTER the cost reductions, because arm 1 measured that no
+  historical cell clears even the optimistic end of its band today, so
+  built earlier it runs on an empty set.
+
+  **~~re-judged ONCE when its instrument's cost changes~~** is struck on
+  addendum 380 and replaced by the above.
+
+RULINGS: none new. Two pins added to a build item on Hussain's catch, which
+is the second time in this sequence that a question of his found a hole a
+break-test had missed — the first being the forex constant's estimator
+(addendum 372).
+
+FILES. Nothing changed in `adaptive_apex/`. One dated strike applied in
+place to addendum 380.
