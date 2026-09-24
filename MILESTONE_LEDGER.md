@@ -44625,3 +44625,28 @@ FILES. Nothing changed in `adaptive_apex/`. Vault
 `05-build/cost-and-paper-build-order.md` carries item 36 above READY NOW,
 and is now TRACKED in the vault repo (commit `16bb5d6`) — it was untracked
 since it opened, carrying the whole plan with no history and no backup.
+
+*Dated note under addendum 392, 2026-09-24, same day — Hussain:* **"should
+that be on top of the list as well"**
+
+  **It already was** — item 36 sat third in the build order, above READY NOW,
+  from the moment it was entered. **What was wrong is that the leading
+  preamble argued only for 35.** Corrected: it now argues for both, and
+  states why **36 fires EARLIER than 35 in a batched workflow** — 35 stops a
+  false alarm becoming work, 36 stops finished work being done twice, and a
+  fresh session reads the DONE list BEFORE it makes any claim.
+
+  **AND THE LIVE HAZARD IS FIXED, BY HAND, TODAY.** Waiting for 36a to be
+  built would have left a known-wrong DONE list at the foot of the file. **The
+  `✅ DONE` section now carries 32a with its commit** — verified the way 36a
+  will do mechanically: the file is PRESENT and `9b0f0a2` touches it. The row
+  says on its face that it was **missing until 2026-09-24 although the build
+  landed the same day**, so the omission stays visible rather than being
+  quietly tidied away.
+
+  *Checked at the same time: the only other code committed today was
+  `scripts/break_creation_relook.py`, a break-test script and not a build, so
+  the DONE list is now complete at two rows rather than merely longer.*
+
+RULINGS: none. FILES. Nothing changed in `adaptive_apex/`; vault build order
+corrected and committed (`a954cfc`, then the DONE fix).
