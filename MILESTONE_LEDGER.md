@@ -44686,3 +44686,52 @@ solve the ruling"**, about the ruling blocking items 8–10.
 RULINGS: none raised; one found already closed and not re-asked. FILES.
 Nothing changed in `adaptive_apex/`; vault build order corrected and
 committed.
+
+*Dated note under addendum 392, 2026-09-24, same day — Hussain:* **"can you
+look at the open items in the vault as well and see if thats stale as well"**
+
+  **YES, AND IT IS STALE AGAINST ITS OWN CONTENTS** — which needs no
+  cross-reference to establish and is therefore the strongest form of the
+  finding:
+
+        header: "Twenty-nine items"          -> 58 item rows in the body
+        header: "One (#17) is now CLOSED"    -> 16 rows marked CLOSED or
+                                                RESOLVED (1, 2, 5, 10, 17,
+                                                18, 37, 39, 45-49, 51-53)
+        highest number the header implies    -> 53 appears in the body
+        #20 "the registry holds exactly
+             one schedule"                   -> 11 schedules, 9 instruments
+        #22 "data/ contains BTC series only" -> 6,160 non-BTC cached series,
+                                                16 ETH files
+
+  **AND THE ONE THAT MATTERS MOST: #20's CONCLUSION STANDS THOUGH ITS
+  EVIDENCE IS STALE.** `ETH-USD` still raises `CostScheduleAbsent` — verified
+  by call, not inferred — so ETH genuinely cannot produce a net-of-cost
+  number. **Stale evidence does not make a conclusion wrong.** Recorded
+  explicitly because concluding otherwise is the exact over-generalisation
+  that cost this session twice already (the Corwin-Schultz scope, the Roll
+  frequency).
+
+  **Last internal date 2026-09-10; UNCOMMITTED since 2026-09-01** — so it was
+  also carrying 14 days of edits with no version history, the same defect
+  found in the build order hours earlier. **Now committed** (`bdebaef`).
+
+  **SCOPE, STATED RATHER THAN IMPLIED: only the header arithmetic and the
+  mechanically testable claims were checked.** The remaining rows are NOT
+  adjudicated. Several are explicitly *"not the developer's to resolve"* by
+  that file's own header, and re-adjudicating those in code would be the
+  governance breach it warns about. **A proper pass is a governance-owned
+  audit between milestones, not a tidy-up** — and per the standing protocol
+  in memory, that runs standalone, vault-only, no code.
+
+  **THIRD DEMONSTRATION OF ITEM 36 IN ONE DAY**, and the widest: 32a marked
+  BUILT in the wrong section; the build order stale on four rulings; and now
+  the file CLAUDE.md names as the answer to *"what is blocking"* wrong about
+  its own item count by a factor of two. **All three are hand-maintained
+  views of state that lives elsewhere — R-002's shape, which this programme
+  exists to fix.**
+
+RULINGS: none raised. One governance-owned audit RECOMMENDED, not performed.
+FILES. Nothing changed in `adaptive_apex/`. Vault `05-build/open-items.md`
+carries a dated staleness notice with two header claims struck in place;
+nothing below the notice rewritten.
