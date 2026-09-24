@@ -44112,3 +44112,129 @@ FILES. Nothing changed in `adaptive_apex/` — the change was applied for
 observation and reverted, tree verified clean. Vault
 `05-build/cost-and-paper-build-order.md` carries the classified stage and
 the login-deferred item 20b.
+
+
+## Addendum 390 — ITEM 35 ENTERED: the explanations were never missing, so the fix is ROUTING — and break-testing my own routing found the clause it would have failed on, then found that ONE FILE holds a REFUTED estimator and a live figure derived by it, ninety lines apart, both fully R1-compliant (2026-09-24)
+
+Hussain, 2026-09-24: **"add item 35 which is proper routing for
+documentations and references so the session doesn't make these mistakes
+again. half the time you kept trying to fix things which werent broken in
+the first place."**
+
+His diagnosis is correct and it is measurable.
+
+### THE FIRST MEASUREMENT: NOTHING WAS UNDOCUMENTED
+
+      test docstrings (a test explaining itself):      339
+      of those, saying STRUCK or SUPERSEDED:            26
+      registry provenance lines:                        68
+      stated_gaps / exclusions declarations:            16
+      modules with a SELF-DECLARED PLACEHOLDER/SEAM:    10
+      ledger addenda (dispositions on record):         326
+
+**Every one of today's false alarms had its answer already written down.**
+So item 35 is not more documentation. It is routing.
+
+### THE GAP IN THE STANDING RULES, AND IT IS EXACT
+
+CLAUDE.md carries four before-you-act rules. Each governs a different kind
+of claim:
+
+      CHECK WHAT EXISTS BEFORE YOU BUILD          -> a BUILD claim
+      Before claiming anything is MISSING          -> an ABSENCE claim
+      Before treating a document claim as fact     -> a DOCUMENT claim
+      R2, check the record for a disposition       -> a RULING claim
+
+  **None governs a DEFECT claim — "this is wrong".** Four of today's six
+  false alarms were defect claims. The rules were silent on all four, which
+  is why diligence did not help: I was not breaking a rule, I was acting
+  where none existed.
+
+### 35a — THE ROUTING, VALIDATED SIX FOR SIX
+
+Seven steps, each catching a specific alarm from today, none redundant:
+our own data first (the "contested literature" that 140,000 cached rows
+answered), the failing thing's own docstring (E1-2's vacuity caveat, 30
+lines above the assertion I read), the provenance AND ITS SCOPE (AMD's
+band; the Corwin-Schultz refutation whose DAILY/3%-vol conditions I
+dropped), who consumes it (the unscoreable strategies whose scorecard
+column has no readers), the store that records what happened (23,058
+intraday cells I reasoned about instead of reading), the ledger, and only
+then external research.
+
+### 35b — BREAK-TESTING MY OWN ROUTING, WHICH IS THE PART THAT MATTERED
+
+**A routing rule that always finds an explanation becomes a rule that
+explains away real bugs.** I ran 35a against today's REAL defects. It held
+on two and **failed on one:**
+
+  **IT WOULD HAVE KEPT defect 12** — the registry assigns a FULL spread
+  per side while the runtime monitor states the same field is ONE side,
+  half the width. Step 2 returns two authorities that cannot both be right,
+  and **the routing would have found it faster than I did.** Clause: a
+  contradiction between two owners is itself the finding.
+
+  **IT WOULD HAVE KEPT defect 1** — the unit quantity hardcoded at both
+  fill sites with no comment at either. Steps 1 and 2 return nothing.
+  Clause: silence is not an explanation.
+
+  **IT WOULD HAVE LOST THE FX FIGURES.** They are declared *"interim,
+  UNMEASURED"*. Step 2 returns that and it reads as known-not-broken.
+  **They were 5x too wide.** Clause, and it is the load-bearing one: **a
+  declared gap explains the ABSENCE of a measurement, never the VALUE of
+  one.** "Interim" says no measurement exists; it places no bound on the
+  error.
+
+### 35c — AND THE BREAK-TEST FOUND SOMETHING I HAD NOT LOOKED FOR
+
+Asking *why* step 2 read as compliant on the fx figures produced the
+sharpest finding of the exercise. **`execution/cost_registry.py` contains
+both of these:**
+
+      line 743   DERIVED FROM DATA: Corwin-Schultz (2012) high-low
+                 estimator over each cross's own daily OHLC
+                 ... CHFSGD 11.51, CHFZAR 20.37, MXNZAR 29.25
+      line 833   at DAILY frequency Corwin-Schultz read a planted 2-bps
+                 spread as 93 bps at 3% daily vol ... both refuted
+
+  **Ninety lines apart. Eleven days apart in time. Both fully R1-compliant.
+  Every word of each is true. And nothing connects them.**
+
+  **R1 requires the basis in the same breath as the figure. It does not
+  require the basis to still be VALID.** The 2026-09-22 refutation was
+  written into the NEW provenance block and never travelled back to the
+  figures the same file had derived by that method on 2026-09-11.
+
+  **This is a gap in the standing rule itself, not in anyone's care.** Cost
+  on record: three live schedules 5x wrong, carrying four paper strategies
+  (addenda 385, 387). Scope measured: seven registered figures name an
+  estimator — 3 fx, 4 US equity — and **three of the seven were derived by
+  the refuted one.**
+
+  The check is small and needs no ruling: every figure whose provenance
+  names an estimator, cross-referenced against that estimator's own
+  recorded grade; a figure derived by a since-refuted method is FLAGGED,
+  never silently kept.
+
+### WHERE 35a LIVES, AND WHY THAT IS NOT MINE TO DECIDE
+
+**A routing rule in the vault is a rule nobody routes to at the moment of
+diagnosis.** 35a and 35b only work from CLAUDE.md's Standing rules, which
+is the file loaded into every session. **Appending a standing rule is a
+governance act**, so it is proposed and not written; Hussain ratifies or
+declines. 35c is ordinary build work.
+
+### THE HONEST LIMIT
+
+**35a is validated on six alarms whose answers I already know. A routing
+rule cannot be proven on the cases that produced it.** Its real test is the
+next false alarm, and the measure is whether that addendum can name which
+step was skipped. Recorded here so the next session can hold it to that
+rather than to my confidence in it.
+
+RULINGS: one proposed, not new evidence — whether 35a/35b are appended to
+CLAUDE.md's Standing rules as the DEFECT-claim rule. 35c needs none.
+
+FILES. Nothing changed in `adaptive_apex/`. Vault
+`05-build/cost-and-paper-build-order.md` carries item 35 in three parts
+with its definition of done and its stated limit.
