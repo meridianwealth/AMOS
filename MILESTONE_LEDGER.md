@@ -45328,3 +45328,70 @@ remains open. Eight remain overall.
 FILES. Nothing changed in `adaptive_apex/`. One strike applied to addendum
 392's inference; the vault build order's item 37b to be updated with the
 eliminated option.
+
+
+## Addendum 398 — THE 21 CLOSED ROWS ARE RETIRED OUT OF `open-items.md` AND ARCHIVED VERBATIM: a file named open items held 16 closed rows, which is part of why every count taken from it today was wrong (2026-09-24)
+
+Hussain, 2026-09-24: **"if they are closed retire them and erase. the file is
+named open items for a reason."**
+
+### WHAT MOVED
+
+      16 legacy rows   #1 #2 #5 #10 #17 #18 #37 #39 #45 #46 #47 #48 #49
+                       #51 #52 #53
+       5 namespaced    CP-G1, CP-G2, CP-Q3, CP-Q4, REG-42 (today's own
+                       closures)
+      -> vault `05-build/retired-items.md`, VERBATIM
+      -> erased from `open-items.md`
+
+      legacy rows      58 -> 42     closed legacy rows remaining: 0
+      namespaced rows  39 -> 34
+      archived         87,268 chars; the 85,702 extracted chars verified
+                       present verbatim before a single row was deleted
+
+### WHY VERBATIM AND NOT SUMMARISED
+
+**Nine of the sixteen carry no commit** — #1, #2, #5, #17, #37, #39, #45,
+#52, #53. For those the row text is the ONLY statement of what was decided:
+#52 reads *"ruled by Hussain: demote A1-3 too — same bar"*, #53 *"countersign
+both"*. **Summarising a governance disposition is re-adjudicating it.** Seven
+name a commit (#10 `9999aaa`, #18 `6021d60`, #46 `83bc13d`, #47 `8439ed0`,
+#48 `ab6f38e`, #49 `1a19992`, #51 `556fefe`) and git holds those; the five
+namespaced rows are recorded in full in addenda 393–396.
+
+### A DEVIATION FROM THE APPROVED PLAN, DECLARED
+
+The approved plan put the verbatim copy **in this ledger**. **I put it in a
+vault archive instead**, and said so before doing it rather than after. The
+reason: 86KB of retired narrative appended here would sit between today's
+addenda and tomorrow's in **the file every session reads bottom-up on
+resume**. The plan's actual requirement — *"recorded elsewhere first,
+verbatim"* — is met by the archive, and this addendum is the index entry.
+**The ledger stays the record of WHAT happened; the archive holds the retired
+text.**
+
+### THE STATED GAP, AND IT IS THE ONE THAT MATTERS
+
+**These 16 closures were NOT re-verified before retirement.** Earlier today
+**eight of sixteen sampled OPEN rows were found stale against the code**
+(#36 "no equity schedule" against five registered; #14 "unwired" against six
+importers; #19 "7 of 136" against 185 specs; #31 "9 of 133" against 3 of
+12,513; plus #20, #22, #41, #55). **The opposite direction — is something
+marked closed actually still broken? — was never checked, in either
+direction, for any of the 16.**
+
+  **Retiring a row does not make it true.** `retired-items.md` says so on its
+  face: *a closure in this file is a claim, not evidence, except where it
+  names a commit.* **Seven of sixteen name one. Nine do not.**
+
+### AND THE COUNT THAT MADE THIS WORTH DOING
+
+The file's header claimed *"Twenty-nine items... One (#17) is now CLOSED"*
+against a body of **58 rows with 16 closed**. **A register that accumulates
+closed rows cannot be counted at a glance, and every count taken from this
+file today was wrong** — mine included, twice. It now holds open items only,
+which is what its name asserts.
+
+RULINGS: none new. FILES. Nothing in `adaptive_apex/`. NEW vault
+`05-build/retired-items.md` (the archive, append-only by its own header);
+`05-build/open-items.md` 21 rows lighter with its header count corrected.
