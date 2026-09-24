@@ -45702,3 +45702,72 @@ scenarios.**
 RULINGS: none. FILES. Nothing in `adaptive_apex/`. Vault
 `05-build/open-items.md` carries the four rewrites; `retired-items.md` carries
 the four originals verbatim with the re-diagnosis beside each.
+
+
+## Addendum 402 — #11 RATIFIED, and break-testing my own recommendation refuted its BASIS: the kill-switch "scope model" I offered as the pattern is a FILENAME CONVENTION with a measured collision — `BTC/USD` and `BTC_USD` resolve to the same kill-switch file (2026-09-25)
+
+Hussain, 2026-09-24/25: **"research and break test your recommendation"**, then
+**"ratified."**
+
+### WHAT I FIRST RECOMMENDED, AND WHY IT WAS WRONG
+
+  ~~*"Ratify `scope` and `instruments` as ONE combined constraint dimension,
+  using the kill-switch's existing scope model as the pattern."*~~
+  **The conclusion survived; the BASIS did not.**
+
+**ATTACK 1 — the precedent is not a model.** `runtime/kill_switch.py:13-31`
+takes `scope: str = "GLOBAL"` and assigns it unvalidated. **No enum, no allowed
+values, no check.** Its only consumer is a path: `data/kill_switch_{scope}_
+{scope_id}.json`. **I offered a filename convention as the pattern for an
+authority axis.**
+
+**ATTACK 2 — and it COLLIDES. Measured.** `_sanitize_scope_key` is
+`re.sub(r"[^A-Za-z0-9_.-]", "_", key)`. On real instrument ids:
+
+      'BTC-USD'      -> BTC-USD
+      'BTC/USD'      -> BTC_USD   \
+      'BTC_USD'      -> BTC_USD   /  SAME FILE
+      'AMD/US'       -> AMD_US
+
+  **Two different instruments share one kill-switch file**, so at instrument
+  scope one instrument's kill switch would silently govern another. **Not
+  hypothetical: the registry carries `CHFSGD.FOREX`, `AMD.US`, `BTC-USD`, and
+  any slash or space collapses.**
+
+**ATTACK 3 — #9 is a SOUNDNESS condition, not a sequencing note.**
+`StageRule`'s fields are `stage, name, gates_required, environments,
+max_action_level, max_authority` — **no scope, no instruments**, so the row's
+claim that authority resolves globally is confirmed. **Ratifying a
+per-instrument axis means keying authority on an instrument identity that #9
+says has no guarantee of agreeing with itself.** The audit said scope was
+*"blocked on item #9"* and I read that as ordering rather than validity.
+
+### THE RULING AS RATIFIED (Hussain, 2026-09-25)
+
+  **"`scope` and `instruments` are ONE axis, not two — the audit's finding is
+  ratified. The axis CANNOT be implemented until item #9 gives instrument
+  identity a guarantee, and the kill-switch's scope keying needs its own fix
+  before anything copies it."**
+
+  **Three parts, and the second and third exist only because the
+  recommendation was attacked before it was put.** Ratifying the first part
+  alone closes the audit at no cost; ratifying the implementation would have
+  blessed a colliding filename convention as the authority model.
+
+### A NEW DEFECT NEITHER #11 NOR #13 NAMES
+
+**`_sanitize_scope_key` is not injective.** #13 says the scope mechanism is
+built but unwired; #11 says scope is an axis. **Neither says the keying is
+lossy.** So the one caller that does use a non-GLOBAL scope
+(`scenarios/apex_harness.py:2002`, `scope="INSTRUMENT"`) is already exposed to
+it, and any future per-instrument kill switch inherits it.
+
+  **Entered as its own row rather than folded into #13**, because #13's fix
+  (pass a scope at the call site) would ACTIVATE this defect rather than
+  encounter it.
+
+RULINGS: **#11 CLOSED, ratified by Hussain 2026-09-25**, in three parts.
+One new defect raised.
+
+FILES. Nothing changed in `adaptive_apex/` — the collision is measured and
+recorded, not fixed, pending its own research and break-test.
