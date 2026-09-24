@@ -45395,3 +45395,99 @@ which is what its name asserts.
 RULINGS: none new. FILES. Nothing in `adaptive_apex/`. NEW vault
 `05-build/retired-items.md` (the archive, append-only by its own header);
 `05-build/open-items.md` 21 rows lighter with its header count corrected.
+
+
+## Addendum 399 — ALL 42 OPEN LEGACY ROWS CHECKED AGAINST THE ESTATE, AND 16 ARE REFUTED BY MEASUREMENT: six of them audit R/V/U/T columns that NO LONGER EXIST in a scorecard now 130 rows rather than 244 — and Hussain killed my successor row, because per-instrument cost flags are the wrong shape (2026-09-24)
+
+Hussain, 2026-09-24: **"check all the legacy rows against the estate and
+verify. NO BUILDING"**, then **"retire the 16."**
+
+### THE SWEEP — 42 ROWS, 37 DECIDED FROM CODE
+
+      16  CONTRADICTED by measurement       -> retired this act
+      10  CONFIRMED, exact                  -> stay open
+       7  UNRESOLVED (my probe or the
+          claim was not decidable)
+       2  STATE NO CLAIM AT ALL  (#3, #4)
+       5  NOT DECIDABLE FROM CODE
+
+### THE SIX THAT AUDIT COLUMNS THAT NO LONGER EXIST
+
+**#25, #26, #27, #32, #33, #34** all audit the **R / V / U / T** arithmetic of
+a **244-row** scorecard. Measured: the workbook is **130 rows and 53 columns,
+v4 / spec v21 (2026-08-27), and NOT ONE COLUMN IS R, V, U, T OR RANK.**
+
+  **These rows could never have been closed by evidence.** They describe a
+  superseded artefact, so every future session would re-read them, fail to
+  locate the columns, and either re-derive them or leave them open forever.
+  **Six rows, ~48KB of narrative, auditing arithmetic that was deleted.**
+
+### THE TEN THAT ARE CONFIRMED EXACTLY — these STAY
+
+      #23  3,180 rows, Nov 2025 = 0 rows, one 31-day gap 10-31 -> 12-01
+      #30  decisions.jsonl: NO id/timestamp key at all; trade_id has
+           exactly 1 distinct value across 12,513 records
+      #9   compliance/universe.py has ZERO __post_init__
+      #8   BTC-USD's earliest effective_from IS 2026-05-31
+      #7   the 80bps is commission-ONLY: spread, slippage and impact all
+           resolve 0.00
+      #44  ZERO AuthorityRequests carry a decision date
+      #35  Feasibility 0b exists and is populated on 0 of 129 rows
+      #43  traded_universe: 40 references
+      #13  the runtime passes no scope to kill_switch.check()
+      #16  environment is membership-only; RECOVERY alone overrides
+
+  **Not one of the ten decayed**, because each describes a DEFECT THAT
+  PERSISTS. **All sixteen contradictions were ABSENCE or COUNT claims.** Third
+  independent confirmation of addendum 392's law: an absence claim is the only
+  kind that becomes false by doing work.
+
+### HUSSAIN KILLED MY SUCCESSOR ROW, AND HE WAS RIGHT
+
+I proposed carrying #20's live half forward — *ETH-USD still raises
+`CostScheduleAbsent`.* He refused it: **"i dont think it should be there as
+cost schedule would be automated after the cost modelling build is finished.
+we cant keep flagging instruments with no cost schedule unless they have been
+carried forward by the fabric without one after the build. target the root of
+the problem than this."**
+
+  **THE ROOT, MEASURED:** **nothing in `adaptive_apex/prospecting/` touches
+  the cost registry — zero files** — and a synced universe row carries
+  `basis, screening, source, symbol, synced, trade_via` and **no cost
+  dimension whatsoever.** The fabric records *may we trade it* and *where*,
+  and **never** *can it be priced*.
+
+  **That is the same root already on record twice** — the intraday defect
+  (fabric records permission, not reachability, addendum 383) and the
+  `trade_via` gap (addendum 387). **Cost resolvability is its third
+  instance.**
+
+  **And the fix already exists as build items 8–9** — *fabric publishes the
+  cost block; creation reads it in place of `CLASS_COST`* — sitting in READY
+  NOW. **So #20 and #36 retire with NO SUCCESSOR.** Per-instrument absence
+  flags would regenerate forever as the universe grows from 9 registered
+  instruments toward hundreds; **the invariant is the fix and it is already
+  queued.**
+
+  *What I would have done unchallenged: added a row that a completed build
+  makes meaningless, and 200 more like it.*
+
+### TWO SUCCESSORS KEPT, BECAUSE THEIR LIVE HALVES ARE NOT ABSORBED
+
+      CP-INSTALL   the gateway INSTALL PATH is recorded nowhere (the config
+                   block exists; the install location does not) - #41's half
+      GOV-SIGN     signatures outstanding, `Module 3 complete` unchecked at
+                   `STRATEGY_HISTORY.md:535` - #24's half. **THREE
+                   signatures, not five: line 283 says "all three".**
+
+### STATE AFTER BOTH RETIREMENT ACTS
+
+      legacy rows      58 -> 42 (closed) -> 26 (contradicted)
+      namespaced rows  39 -> 34 (closed) -> 36 (+2 successors)
+      archive          208,245 chars, verified LOSSLESS both times before
+                       any row was deleted
+
+RULINGS: none new. FILES. Nothing in `adaptive_apex/` — the sweep was
+read-only, per *"NO BUILDING"*. Vault `05-build/retired-items.md` gains the
+16 rows with the measurement that refuted each; `05-build/open-items.md` is
+16 lighter with two successors and a corrected header.
