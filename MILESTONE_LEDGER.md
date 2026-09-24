@@ -44788,3 +44788,56 @@ RULINGS: **one new and it is governance — the cost-and-paper workstream's
 milestone home and Definition of Done.** One routing change proposed, not
 written. FILES. Nothing changed in `adaptive_apex/`; vault build order
 carries item 37.
+
+*Dated REVERSAL under addendum 392, 2026-09-24, same day — Hussain:* **"the
+point is not what questions they are answering now but what the job of the
+register is."**
+
+  **He is right and the note above answers the wrong question.** I measured
+  whether the two files DUPLICATE — a fact about their contents. **The
+  question is what a register is FOR.** ~~*"MEASURED ANSWER: KEEP THEM
+  SEPARATE"*~~ is **STRUCK**. The term-count table remains true and is
+  irrelevant as an argument.
+
+  **A REGISTER'S JOB IS TO BE THE SINGLE PLACE THAT ANSWERS "WHAT IS
+  OUTSTANDING, AND WHO OWNS IT."** Its defining property is SINGULARITY.
+  **A second register destroys that property whatever is in it** — two
+  registers with zero content overlap are still two registers, and *"what is
+  outstanding?"* then requires reading both and reconciling them. **A register
+  that must be reconciled against another register has already failed at the
+  only thing it is for. Content overlap is not the test; cardinality is.**
+
+  **SO WE HAVE THREE VIEWS AND ZERO REGISTERS**, because the ledger overrides
+  all three — which it did today on four rulings while every view disagreed.
+
+  **AND THE CONTENT DIFFERENCE I CITED IS A PARTITION, NOT A
+  JUSTIFICATION.** Sharia rows and `CLASS_COST` rows are rows with different
+  OWNERS, and `open-items.md`'s own header already says *"Every item carries
+  an owner and a target milestone."* **Owner is a COLUMN and I used it as a
+  reason for a FILE — R-002's shape, committed while analysing R-002.**
+
+  **37 RESTATED: ONE REGISTER, GENERATED, WITH COLUMNS.** Outstanding = the
+  register; not-mine-to-decide = filter OWNER; startable now = filter
+  READINESS; this track = filter WORKSTREAM; Definition of Done = filter
+  MILESTONE. **That is item 36 doing the real work — generated from the
+  ledger, the only thing that was right today.** The three files become
+  RENDERS of one register or they stop existing; **which, is Hussain's call,
+  because CLAUDE.md's routing rows change with it.**
+
+  **AND IT ABSORBS 37a.** The CLAUDE.md:33 / :606 collision on *"what is
+  blocking"* is not a routing bug needing two disjoint questions — **it is
+  the symptom of there being two registers at all.** One register, one
+  pointer, and it cannot recur.
+
+  **37b STANDS** — the workstream still has no milestone home, still a ruling
+  for Hussain. Under one register it becomes a required COLUMN VALUE rather
+  than a missing document, so the gap cannot be left blank silently.
+
+  *Recorded in full rather than quietly rewritten: the reversal is the
+  evidence that measuring the wrong property yields a confident wrong answer,
+  and that table is what a wrong frame looks like when it is well measured.*
+
+RULINGS: 37b stands (the milestone home). One new for Hussain: **do the three
+files become renders of one generated register, or stop existing?**
+FILES. Nothing changed in `adaptive_apex/`; the reversal is appended to item
+37 in the vault build order and its heading corrected.
