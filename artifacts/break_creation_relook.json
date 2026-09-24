@@ -1,0 +1,53 @@
+{
+ "bars": {
+  "size": 10000,
+  "inflation": 1.5
+ },
+ "arm1_size": {
+  "toll_refusal_rows": 78408,
+  "distinct_cells_refused": 78408,
+  "rows_with_positive_capture": 26180,
+  "distinct_cells_with_positive_capture": 26180,
+  "verdict": "FAILS the size bar: this is a batch job, not an option on a gate",
+  "note": "only cells with POSITIVE gross capture can ever be rescued by a lower cost; a negative-capture cell is not parked, it is dead, and conflating the two is what makes the set look unbounded"
+ },
+ "arm2_asymmetry": {
+  "cost_increases_in_the_registry_history": [
+   {
+    "instrument": "BTC-USD",
+    "from": "2026-05-31",
+    "to": "2026-07-31",
+    "increase_bps_per_side": 40.0
+   }
+  ],
+  "verdict": "CONFIRMED: cost goes UP as well as down, so a relook that only re-judges downward is a ONE-WAY RATCHET and biased by construction. It must be able to UN-PASS."
+ },
+ "arm3_multiple_testing": {
+  "null_pass_rate_one_look": 0.186375,
+  "null_pass_rate_two_looks": 0.268275,
+  "null_pass_rate_three_looks": 0.31155,
+  "inflation_two_vs_one": 1.4394366197183097,
+  "inflation_three_vs_one": 1.671629778672032,
+  "verdict": "within the inflation bar at 1.44x"
+ },
+ "arm4_prediction_ledger": {
+  "rows": 17254,
+  "states": {
+   "fitted": 38,
+   "registered": 8616,
+   "resolved": 8597,
+   "campaign": 3
+  },
+  "cells_already_resolved_more_than_once": 0,
+  "verdict": "a relook resolves a prediction a SECOND time. Cells already resolved more than once exist, so the reader tolerates it \u2014 but the SKILL measure is against a per-sweep pool baseline, and a re-resolved cell would be scored against a baseline from a different sweep. That is the real hazard here."
+ },
+ "arm5_allocator": {
+  "hazard": "the hunt allocator tracks depleted arms and focus per family. A re-admitted parked cell would credit its family with a find it did not newly make, so a family that is genuinely depleted could read as productive.",
+  "mitigation": "a relook pass must be attributed to the RELOOK, not to the family's current sweep \u2014 a separate counter, not an increment of the arm."
+ },
+ "arm6_append_only_double_count": {
+  "hazard": "bg_progress.jsonl is append-only and a relook writes a SECOND outcome for the same cell. Anything counting outcomes per cell double-counts.",
+  "precedent": "this session hit that exact failure at 650x on telemetry.jsonl, where three row shapes share one file and a row count read 550 trades where there was 1 (addendum 364).",
+  "mitigation": "the relook row must carry a distinct outcome KIND, and every existing reader of bg_progress must be checked for a bare row count before it ships."
+ }
+}

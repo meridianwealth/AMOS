@@ -42839,3 +42839,146 @@ bar size rather than the floor).
 
 FILES. Nothing changed in `adaptive_apex/`. One dated strike applied in
 place to addendum 375.
+
+
+## Addendum 380 — THE RELOOK BREAK-TESTED BEFORE IT IS BUILT: it is safe at ONE re-judgement and unsafe at two more (1.44x null inflation becomes 1.67x), it MUST be able to UN-PASS because Kraken's cost once rose 40 bps a side, and my own first arm conflated the 26,180-cell backlog with a 3.4% ongoing flow (2026-09-24)
+
+Hussain, 2026-09-24: **"can you put this through research and break testing
+to see if there would be any other problems caused in the creation loop if
+we added a relook option for creation"** — after establishing that creation
+today passes or fails and never revisits a parked cell on better cost
+information.
+
+### THE RESEARCH, and it is one thing
+
+**A relook is a SECOND LOOK AT THE SAME HYPOTHESIS**, so the governing
+literature is multiple comparisons, and this estate already runs its two
+main instruments. White (2000) and Hansen (2005) — the KC4 gate IS a Hansen
+SPA (`research/hansen_spa.py`), built to punish selecting the best of many
+variants. Bailey, Borwein, López de Prado & Zhu on the Deflated Sharpe
+Ratio, where the deflation is BY THE NUMBER OF TRIALS, and **a relook adds
+a trial without adding data.** And ARCH-06 §43 G6-2 defines edge over a
+**pre-registered window** — a relook re-reads the same window at a
+different price. So the answer was never "don't"; it is **"a relook is a
+trial and must be counted as one."**
+
+### ARM 3 — THE MEASUREMENT THAT SETS THE LIMIT
+
+200,000 null cells, capture drawn as noise at the estate's own scale,
+judged against a cost carrying the measured 1.87x estimation error:
+
+      looks    null pass rate    inflation
+        1          18.64%          —
+        2          26.83%         1.44x
+        3          31.16%         1.67x
+
+**Pre-registered bar was 1.5x. So TWO looks pass and THREE do not.** That
+is the design constraint and it is precise: **the relook happens ONCE per
+cell and never again.** A repeatedly re-judged cell defeats KC4, which is
+the gate built to stop exactly this — a regression wearing the clothes of
+an improvement.
+
+### ARM 2 — THE ONE-WAY RATCHET, AND IT IS REAL
+
+Cost goes UP as well as down. From the registry's own version history:
+
+      BTC-USD   2026-05-31 -> 2026-07-31   +40.0 bps/side
+
+**So a relook that only re-judges when costs FALL is biased by
+construction**: it admits on good news and never retracts on bad. It must
+be able to **UN-PASS** a previously passed cell when a schedule rises.
+Otherwise the mechanism is a ratchet, and a ratchet on a gate is a slow
+loosening nobody voted for.
+
+### ARM 1 — AND I GOT THIS WRONG FIRST TIME
+
+My first run reported **26,180** distinct positive-capture refusals and
+called the relook *"a batch job, not an option on a gate"* on a 10,000-cell
+bar. **That conflated two different sets.**
+
+  * **26,180 is the HISTORICAL BACKLOG** — every positive-capture refusal
+    ever recorded, all judged with NO band at all.
+  * **The ONGOING parked set is what the ruling creates**, and it is only
+    the cells INSIDE the band. Measured against the same 78,408 refusals:
+
+        band = 1.87x (the measured median)   PARKED 2,692   3.4%
+        band = 4.83x (the measured p90)      PARKED 7,295   9.3%
+
+  **Both are inside the bar.** The ongoing flow is a few per cent of cells,
+  which is an option on a gate. The 26,180 backlog is a separate, one-time
+  decision about history and should not be conflated with the mechanism.
+
+  **AND A STRIKING SECONDARY READING: "clearly PASS" is ZERO at both
+  bands.** Not one historical cell clears even the OPTIMISTIC end of its
+  own band, which is consistent with every counterfactual in this session —
+  nothing clears at 160 bps round trip. **So the relook has nothing to
+  rescue yet.** It becomes useful only once costs actually come down: the
+  USD 20,000 tier, the corrected forex, the half-spread. **Built before
+  those, it runs on an empty set.** That is a sequencing finding, not an
+  objection.
+
+### ARM 4 — THE PREDICTION LEDGER's SKILL BASELINE
+
+The loop registers a prediction per cell and resolves it after (addendum
+316), and scores skill **against the pool baseline that sweep carried.** A
+relook resolves a prediction a SECOND time — and would be scored against a
+baseline from a DIFFERENT sweep than the one that made the prediction.
+**Constraint: a re-resolved prediction is scored against its ORIGINAL
+sweep's baseline, or it is excluded from the skill measure entirely.**
+Scoring it against the current baseline silently corrupts the one
+measurement that tells us whether creation is learning.
+
+### ARM 5 — THE ALLOCATOR's ARMS
+
+The hunt allocator tracks depleted arms and focus per family. A re-admitted
+parked cell would credit its family with a find it **did not newly make**,
+so a genuinely depleted family could read as productive. **Constraint: a
+relook pass increments a RELOOK counter, never the family's current arm.**
+
+### ARM 6 — APPEND-ONLY DOUBLE COUNTING, WITH A PRECEDENT FROM THIS SESSION
+
+`bg_progress.jsonl` is append-only, so a relook writes a SECOND outcome row
+for the same cell, and anything counting outcomes per cell double-counts.
+**This is not hypothetical: this session hit that exact failure at 650x**
+on `telemetry.jsonl`, where three row shapes share one file and a bare row
+count read 550 trades where the true count was 1 (addendum 364).
+**Constraint: the relook row carries a distinct outcome KIND, and every
+existing reader of `bg_progress.jsonl` is checked for a bare row count
+before the relook ships.**
+
+### THE SIX CONSTRAINTS, WHICH ARE THE DESIGN
+
+  1. **ONCE per cell.** Two looks inflate a null 1.44x (tolerable), three
+     inflate 1.67x (not). Measured, arm 3.
+  2. **It must UN-PASS as well as pass.** Cost has risen 40 bps a side on
+     the record. Measured, arm 2.
+  3. **Parked means INSIDE THE BAND, not merely refused.** 3.4% of cells,
+     not 33%. The historical backlog is a separate decision.
+  4. **A re-resolved prediction is scored against its ORIGINAL baseline**
+     or excluded from the skill measure.
+  5. **A relook pass increments a relook counter, not the family's arm.**
+  6. **The relook row carries a distinct KIND**, and every
+     `bg_progress.jsonl` reader is checked for bare row counts first.
+
+### BUILD ORDER — ONE NEW ITEM, WITH ITS SEQUENCING
+
+  **31. THE RELOOK.** A parked cell is re-judged ONCE when its instrument's
+  cost changes, in either direction, with the five other constraints above
+  as its pins. **SEQUENCED AFTER the cost reductions** (items 26, the forex
+  re-registration, the half-spread), because arm 1 measured that nothing
+  clears even the optimistic band today — built first, it runs on an empty
+  set and proves nothing.
+
+  Pinned by: a planted cell inside the band is parked, not failed; the same
+  cell re-judged twice is REFUSED a third look; a schedule INCREASE
+  un-passes a previously passed cell; a re-resolved prediction carries its
+  original baseline; the relook counter moves and the family arm does not;
+  and a bare row count over `bg_progress.jsonl` is asserted not to
+  double-count.
+
+RULINGS: none new. The relook's SHAPE is now measured rather than chosen,
+which is what the break-test was for.
+
+FILES. NEW `scripts/break_creation_relook.py`,
+`artifacts/break_creation_relook.json`. Nothing in `adaptive_apex/`
+changed.
