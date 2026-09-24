@@ -44841,3 +44841,61 @@ RULINGS: 37b stands (the milestone home). One new for Hussain: **do the three
 files become renders of one generated register, or stop existing?**
 FILES. Nothing changed in `adaptive_apex/`; the reversal is appended to item
 37 in the vault build order and its heading corrected.
+
+*Dated note under addendum 392, 2026-09-24, same day — Hussain:* **"can we
+make sure if we are using open items it has all the instruments in place to
+capture information about our build order items properly"**
+
+  **It can be the register. It cannot be, as it stands** — two problems, both
+  measured.
+
+  **1. THE SCHEMA IS MISSING FIVE FIELDS.** Today it is
+  `# | Item | Owner | Blocks / target | Status`. Counted in the file:
+  **Workstream 0, "Definition of Done" 0, "READY NOW" 0**; *"Pinned by"*
+  appears 4 times **in prose, never as a column.** A build-order item carries
+  what PROVES it done, what it is blocked **ON** (today's column records what
+  it BLOCKS — the wrong direction), which track it belongs to, and which
+  commit verified it. None has a home.
+
+  **2. AND THIS IS WHY IT WENT STALE:**
+
+        item rows                     58
+        median row length          8,391 chars
+        longest row               10,255 chars
+        rows over 500 chars        58 of 58
+        longest single Item cell   4,787 chars
+
+  **Every row is ~8KB of narrative inside a markdown table cell.** Nobody can
+  hand-maintain that, **which is precisely why its header reads 29 items and 1
+  closed against a body of 58 rows and 16 closed.** And it is **R-002 again**:
+  the narrative already lives in the addendum that raised the item and the row
+  RESTATES it. CLAUDE.md's rule for itself is the fix verbatim — *"pointers
+  naming the question, not the answer."*
+
+  **PROPOSED SCHEMA, ELEVEN FIELDS, EVERY ROW ONE LINE:** id; **Item** (<=120
+  chars, no narrative); **Owner**; **Status** (OPEN / BLOCKED /
+  BUILT-AND-VERIFIED / CLAIMED-NOT-VERIFIED / CLOSED — item 36a's states);
+  **Blocked on** (the named ruling or item); **Readiness**; **Workstream**;
+  **Milestone** (REQUIRED, so 37b's gap cannot sit blank); **Pinned by** (the
+  test or artefact that is the Definition of Done); **Verified by** (the
+  COMMIT — empty while Status reads BUILT means CLAIMED-NOT-VERIFIED);
+  **Source** (the addendum id, where the narrative stays and is not copied).
+
+  **MINE TO DO:** the schema, and generated rows for build-order items —
+  Status, Verified by and Source are derivable from the ledger and git, which
+  is item 36a. **No ruling needed.**
+
+  **NOT MINE:** migrating the 58 legacy rows. Each needs re-reading to yield a
+  one-line Item and an owner, and several are explicitly *"not the developer's
+  to resolve"*. **Compressing a governance row is re-adjudicating it.** That
+  is the governance-owned audit already recommended — standalone, vault-only,
+  no code.
+
+  **SEQUENCING, STATED HONESTLY:** the register can start carrying
+  build-order items under the new schema at once, with the 58 legacy rows left
+  untouched below a divider until the audit. **A half-migrated register still
+  answers "what is outstanding" for everything added after the line, which is
+  more than three drifting views manage today.**
+
+RULINGS: none new. FILES. Nothing changed in `adaptive_apex/`; the vault build
+order carries 37c.
