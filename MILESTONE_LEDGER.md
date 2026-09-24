@@ -44402,3 +44402,36 @@ their absence.
 FILES. Nothing changed in `adaptive_apex/`. Measurement scripts in the
 session scratchpad, deliberately not committed — they measure the
 transcripts, not the estate.
+
+*Dated note under addendum 391, 2026-09-24, same day — Hussain closed the
+hole in my own recommendation:* **"what if you forget and you dont read the
+estate? bec mid sessions, i wont know if you are reading and ill assume
+while you dont read the estate."**
+
+  **He is right and 35a does not survive without it.** 35a was a rule I am
+  trusted to follow, with compliance invisible to him mid-session — **which
+  is R1's own argument one level up**: a basis that arrives later is a basis
+  nobody can check at the moment it decides something.
+
+  **Item 35d entered (vault build order, before the definition of done).**
+  The mechanism is not him verifying I read; it is **the claim being
+  MALFORMED when I did not.** A defect claim must name the owner and quote
+  it in the same breath — R1 extended from figures to defect claims. It
+  costs him nothing and needs no tooling: he reads the shape of the
+  sentence, not the code. **Every failure today was silent; a required
+  quote makes the gap loud.** Backstop: a static test over addenda, the
+  same shape as `tests/test_claude_md_makes_no_stale_claims.py`.
+
+  **REJECTED, AND MEASURED BEFORE PROPOSING IT:** a transcript check
+  proving I opened the file before claiming about it. This session recorded
+  **1 structured `Read` call against 640 `Bash` calls** — reads go through
+  `cat` / `sed` / `grep` with targets inside command strings behind shell
+  variables, so a checker sees the variable, not the path. Fragile and
+  gameable. **It was the stronger-sounding and weaker mechanism, and I
+  found that by measuring rather than by asserting it — which is the
+  discipline the whole item is about.**
+
+  **RESIDUAL GAP, STATED:** 35d-2 covers claims that reach an addendum. A
+  claim made only in chat rests on 35d-1 and on him noticing a missing
+  quote. Not closable by a test; reduced only by the required form being
+  short and its absence conspicuous.
