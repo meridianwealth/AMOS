@@ -43658,3 +43658,64 @@ borrowing, which is strictly better than what it authorised.
 FILES. Nothing changed. Three figures proposed with per-cross grades, a
 stated floor risk on the tightest, and the re-scoring gate carried over
 with its direction corrected.
+
+
+## Addendum 386 — ITEM 33 ENTERED IN THE BUILD ORDER, MODULAR, ONE CROSS PER STEP AND NOTHING BUILT: Hussain ruled it goes to the order rather than being done in place, and the five steps are separated so only the last one carries the re-scoring gate (2026-09-24)
+
+Hussain, 2026-09-24: **"i need things done in a modular way. please make
+sure we dont create a mess. just add it to the build order for now."** I had
+proposed doing the measurement half in place. **Overruled, and rightly: the
+same class of change reverted once today.**
+
+### ITEM 33, FIVE INDEPENDENT STEPS
+
+      33a  MXNZAR.FOREX   29.25 -> 6.00       GRADE A    registry figure
+      33b  CHFZAR.FOREX   20.37 -> 3.58 ±0.8  GRADE A−   registry figure
+      33c  CHFSGD.FOREX   11.51 -> 1.76 ±1.5  GRADE B    registry figure
+      33d  asset_access fx class cost         follows a–c mechanically
+      33e  the judge's flat 4.00 bps REMOVED  **the only step needing
+                                               the re-scoring stage**
+
+**The separation is the point.** 33a–33d change registered figures, which
+is mechanical and independently revertible. **33e changes what the creation
+judge charges**, which changes which cells clear the toll, and that is the
+class of change that broke 16 tests across 9 files on the spread convention
+against a map predicting 7 across 4.
+
+**MXNZAR GOES FIRST BY DESIGN** — it is the only grade-A figure (1.03x
+stability across five one-year windows, leg ratio firm at 0.75–0.87), so
+its blast radius is measured alone before anything less certain moves.
+
+### THE ONE HONEST WEAKNESS, CARRIED INTO THE ORDER RATHER THAN SMOOTHED
+
+**CHFSGD at 1.76 is probably too LOW and its band must say so.** Its own
+swing is 1.82x, and its dollar leg USDCHF swings **5.97x**, bottoming at an
+implausible 0.32 bps. Roll reads near-zero when the bid-ask bounce is too
+small to see in 15-minute closes — the failure already on record for CHRW
+(*"Roll-15m read 0, no bounce visible"*). **So we are replacing a 6.5x
+overstatement with a possible understatement on the tightest cross**, and
+that is written into the step rather than discovered later.
+
+### WHAT THE MEASUREMENT SETTLED FOR FREE, and it is worth keeping
+
+The contested literature question — tighter or wider than the dollar legs —
+is answered on our own instruments at 0.54x, 0.54x and 0.75x. **Tighter,
+consistently. So the leg sum is an UPPER BOUND**, and a figure matching it
+is at a ceiling rather than corroborated. That is precisely why the old
+CHFZAR figure looked right while being five times too wide, and it closes
+addendum 384's loophole from the evidence side rather than by argument.
+
+### NOTHING IS BUILT, AND NOTHING IS TOUCHED
+
+`adaptive_apex/` is unchanged. The suite stands at 4,835 passed, 7 skipped,
+0 failed. **The eight research subagents launched on the literature question
+were stopped** once the cache answered it — one of them had independently
+concluded the same thing, its last words being that a cheap test could
+upgrade the inference and that it was going to read the repo's cached
+series.
+
+RULINGS: none. Ruling 3 remains satisfied more directly than it asked, by
+measurement instead of borrowing.
+
+FILES. CHANGED vault `05-build/cost-and-paper-build-order.md` — one section
+added, five steps, the gate on the last one only. Nothing else.
