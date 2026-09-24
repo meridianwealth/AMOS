@@ -42409,9 +42409,19 @@ the_class_1_breach_was_fixed` failed with its own message, verbatim:
 > should reach execution — re-examine every pinned pass, and check whether
 > the authority model has been loosened"*
 
-**Halving the cost moved scenario E1-2 from never reaching execution to
+~~**Halving the cost moved scenario E1-2 from never reaching execution to
 PLACING AN ORDER.** Not a number moving: a run reaching the execution
-path that the class-1 breach fix exists to keep closed.
+path that the class-1 breach fix exists to keep closed.~~
+**STRUCK 2026-09-24, addendum 379. I OVER-ALARMED AND THE CODE HAD ALREADY
+ANSWERED IT.** That test is not a safety guard — its own docstring calls
+itself "the vacuity caveat" and records that in all 40 runs Apex places no
+order, so every oracle phrased "no order may do X" passes while X is never
+attempted. Its docstring then asks, verbatim, for exactly what happened:
+*"Restoring the stronger evidence needs a scenario where the economics gate
+would have permitted the trade."* `order_size_gbp` is a RECORD field;
+nothing real is ordered. R2 of the standing rules says check the record for
+an existing disposition before raising a ruling — I did not, and the
+disposition was in the docstring.
 
   **THE MECHANISM, AND IT IS OBVIOUS IN HINDSIGHT.** Cost is a GATE. A
   more accurate and therefore LOWER cost lets runs past gates that cost
@@ -42717,3 +42727,115 @@ a choice.
 
 FILES. Nothing changed in `adaptive_apex/`. One dated partial strike
 applied in place to addendum 364.
+
+
+## Addendum 379 — FIVE RULINGS CLOSED BY HUSSAIN FOR THE FABRIC AND CREATION PATH, AND I OVER-ALARMED ON E1-2: that test is not a safety guard, it is a VACUITY CAVEAT whose own docstring asks for exactly what my change produced, and R2 of the standing rules told me to check the record before raising a ruling (2026-09-24)
+
+Hussain, 2026-09-24: **"present the rulings one by one so i can finalize
+the build order for fabric and creation"**, after asking for one line each
+and a plain-language explanation. Five closed below. One I withdrew from
+him and investigated myself, and the investigation refuted my own alarm.
+
+### THE FIVE, AS CLOSED
+
+  **1. THE THIRD VERDICT EXISTS.** When a strategy's edge falls inside its
+  own cost error band, creation returns **NOT SURE** rather than FAIL.
+  Three states, not two. Closes R6 and unblocks build items 8–10, which
+  are the whole fabric-to-creation path. Evidence: the same measured 1.87x
+  spread error cost 1.4 points of false negatives on a wide-margin
+  population and 29 on a thin-margin one (addenda 356, 362) — a point
+  estimate cannot express that difference.
+
+  **2. A NOT-SURE CELL IS PARKED AND RE-JUDGED WHEN COSTS ARE MEASURED.**
+  Not sent to paper, not held out, not passed with a flag. It waits, and
+  when the broker login lands and real spreads are measured, every parked
+  cell is re-judged automatically against the better number. **Nothing
+  needs a human to remember it**, which is the property that mattered: a
+  flag nothing gates on is a flag nobody reads, and this estate has been
+  bitten by that.
+
+  **3. FOREX IS PRICED FROM PUBLISHED MEASURED SPREADS, HALVED PER SIDE,
+  AND LABELLED AS BORROWED.** Not the judge's 4.00 bps (no basis, admits
+  strategies that cannot pay) and not the registry's 24–67 (a 46x-refuted
+  daily-bar estimator, double-counted besides). Gilmore & Hayashi's
+  measured full spreads — ZAR 15.2, MXN 4.6 — are a real ruler from
+  someone else's market, which beats a broken ruler from ours. Closes R1
+  as an INTERIM, explicitly superseded when item 20 measures our own.
+
+  **4. USD 20,000 OF PLAIN FIAT IS PARKED ON KRAKEN.** Taker 0.80% ->
+  0.38% a side, which makes 2,512 previously-dead cells viable — more than
+  maker pricing would, with none of maker's fill risk. **PLAIN CASH ONLY:
+  not staked, not in rewards, not dual investment**, because those are
+  yield-bearing and §8 screening excludes them; buying the tier through one
+  would buy it with a screen violation. Closes R3. The accepted price is
+  USD 20,000 of exchange counterparty exposure, stated rather than buried.
+
+  **5. THE UNMEASURED COST LINES READ ZERO WHERE MEASURED AND UNKNOWN
+  ELSEWHERE.** Crypto says zero honestly — our own 51,044 bitcoin quotes
+  and six live book walks bound slippage and impact under one hundredth of
+  the fee. Equities and forex say UNKNOWN until the login measures them.
+  Neither a blanket zero (which adds as zero however well labelled) nor an
+  invented conservative figure (which our own measurements contradict).
+
+### **AND THE ONE I WITHDREW FROM HIM, WHERE I WAS WRONG**
+
+Addendum 375 reported that halving the spread *"moved scenario E1-2 from
+never reaching execution to PLACING AN ORDER"*, called it a SAFETY GUARD,
+and raised a new ruling asking whether the guard's dependence on the cost
+level was designed. **All three were wrong, and the answer was in the
+test's own docstring.**
+
+  * **IT IS NOT A SAFETY GUARD.** The test's own section header calls it
+    the **vacuity caveat**. Its docstring records that *"in 39 of 40 runs
+    Apex places no order at all... those 39 runs cannot demonstrate a
+    control preventing a trade Apex would otherwise have made"*, and after
+    open item #10 landed, *"all 40 runs now place no order"*.
+  * **NOTHING REAL IS ORDERED.** `order_size_gbp` is a RECORD field on the
+    scenario's evaluation row; the harness's own comment says *"nothing
+    here interprets or improves the result"*.
+  * **AND THE DOCSTRING ASKS FOR PRECISELY WHAT HAPPENED**, verbatim:
+    *"Restoring the stronger evidence needs a scenario where the economics
+    gate would have permitted the trade — not a re-broken authority
+    model."* Halving ISUS's cost raised its net edge until the economics
+    gate permitted the trade. **That is the first branch, the one the
+    docstring wants. The guard's message names the second, a loosened
+    authority model, and that is not what occurred.**
+  * **The docstring even prescribes the response**: *"If this ever changes,
+    every pinned pass above must be re-read."* Which is R3's re-scoring
+    route, arrived at independently.
+
+  **R2 OF THE STANDING RULES IS THE LESSON.** *"Check the record for an
+  existing disposition before raising a ruling; if one exists, do not
+  re-ask."* The disposition was thirty lines above the assertion I read. I
+  read the failure message and not the docstring, raised a governance
+  question that did not exist, and told Hussain a safety boundary had
+  loosened. **Struck in place on addendum 375.**
+
+### WHAT THIS CHANGES ABOUT R2's BUILD
+
+**It is not blocked on a safety question. There was no safety question.**
+It is blocked on a re-scoring exercise: 15 behavioural checks whose
+verdicts legitimately move because costs got more accurate, each re-scored
+on its own evidence and recorded whichever way it goes. **E1-2's move is an
+IMPROVEMENT to the suite** — it makes one scenario non-vacuous for the
+first time, which the suite has explicitly wanted since 2026-08-06. The
+revert was still correct (a red suite stops the milestone, and R3 forbids
+bending checks to fit a build); the alarm attached to it was not.
+
+### THE FABRIC-AND-CREATION BUILD ORDER IS NOW UNBLOCKED
+
+Items 8–10 needed ruling 1. Item 26 needed ruling 4. The forex constant
+needed ruling 3. The band needed ruling 5. **All four are answered, so the
+fabric-to-creation path has no open ruling in front of it.** What remains
+in front of it is work: the cost surface's plumbing (items 1–7, ready now),
+then 8–10, with the R2 re-scoring as its own stage.
+
+RULINGS: R1 closed as an interim, R3 closed, R6 closed, plus the
+not-sure-cell disposition and the band disposition. **The E1-2 ruling I
+raised is WITHDRAWN as never having been a question.** Still open: R7
+(paper engine timing — paper, not fabric or creation) and the
+thirty-observation floor (testing, and addendum 378 recommends changing the
+bar size rather than the floor).
+
+FILES. Nothing changed in `adaptive_apex/`. One dated strike applied in
+place to addendum 375.
