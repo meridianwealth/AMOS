@@ -45491,3 +45491,42 @@ RULINGS: none new. FILES. Nothing in `adaptive_apex/` — the sweep was
 read-only, per *"NO BUILDING"*. Vault `05-build/retired-items.md` gains the
 16 rows with the measurement that refuted each; `05-build/open-items.md` is
 16 lighter with two successors and a corrected header.
+
+*Dated correction under addendum 399, 2026-09-24, same day — Hussain:* **"ive
+looked at the open items.md file youve messed up the table. the contents are
+there but after number 35 everything is writtin in one paragraph than a
+proper table"**
+
+  **My defect, and the mechanism is exact: MY ROW DELETION WAS LINE-BASED AND
+  THE LEGACY ROWS WERE NOT ALL SINGLE-LINE.** Retiring a row removed its first
+  line and left its continuation behind. Two orphans resulted:
+
+        the `**CORRECTION appended 2026-07-31:**` line  — #36's continuation
+        the `| | **RESOLUTION of #45 ...` line          — #45's resolution
+
+  **The first one broke the table.** It does not start with a pipe, and a
+  non-pipe line TERMINATES a markdown table — so every legacy row after #35
+  (#38, #40, #43, #44, #50, #54, #56, #57, #58) rendered as a paragraph.
+
+  **NO CHECK OF MINE LOOKED AT TABLE STRUCTURE AFTER DELETING ROWS.** I
+  verified row COUNTS (58→42→26), that no closed row remained, and that the
+  archive was byte-for-byte lossless — **and never that the file still parsed
+  as a table.** I counted what I had changed and not what I had broken.
+  **Hussain found it by reading the file.**
+
+  **Both orphans archived VERBATIM** rather than discarded: each is a dated
+  correction to a real row, and the append discipline does not stop applying
+  because the parent row left.
+
+  **Verified after the fix, structurally rather than by count:** 4 tables;
+  every in-table line starts with a pipe; **every row's pipe count equals its
+  header's** (6 / 12 / 12 / 5). 26 legacy rows, 37 namespaced, 9 governance.
+
+  **The general lesson, and it is item 35's shape one level out:** a
+  count-based verification cannot detect a STRUCTURAL break. *"26 rows
+  remain"* was true the whole time the file was unreadable. **Pinned for 36a:
+  a generated register must assert that its output PARSES, not merely that
+  the rows it meant to write are present.**
+
+FILES. Vault `05-build/open-items.md` (2 orphan lines removed, tables verified
+structurally); `05-build/retired-items.md` (both archived verbatim).
