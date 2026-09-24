@@ -45612,3 +45612,93 @@ retirement.**
 RULINGS: none. FILES. Nothing in `adaptive_apex/`. Vault
 `05-build/retired-items.md` gains the four rows with a per-row reason;
 `05-build/open-items.md` is four lighter and verified to parse.
+
+
+## Addendum 401 — THE FOUR REWRITTEN ROWS, EACH RE-DIAGNOSED AGAINST THE ESTATE: every stated cause was wrong and every blockage was real, and the two E-rows turn out NOT to need live trading — which is the finding that matters for the gate (2026-09-24)
+
+Hussain, 2026-09-24: **"now rewrite the 4 really carefully check each one
+against the estate properly."** **Each probe was validated on a positive case
+BEFORE its zero was trusted**, because three of today's findings were zeros my
+own probe produced rather than facts about the estate.
+
+### #12 -> CP-RECON — the capable reconciler is BUILT, TESTED AND INJECTABLE
+
+  * `runtime/reconciler.py:62` `PerIdentityReconciler`, `resolves_individual_
+    orders = True`, 26 tests green.
+  * **Instantiated only in `tests/test_reconciler.py` — ZERO production call
+    sites.** *(Probe validated first: the same grep finds 2 instantiations of
+    the wired `LiveReconciler`, so it does detect instantiation.)*
+  * It is an **injectable parameter**: `live_bot.py:44`
+    `reconciler: LiveReconciler | None = None`, defaulting at line 86.
+  * **The guard FAIL-CLOSES.** `live_bot.py:122` — `max_open_orders > 1` with
+    a reconciler not declaring `resolves_individual_orders` RAISES, naming the
+    wired type in the message.
+  * **So there is NO live exposure.** The estate is capped at one open order by
+    a guard firing correctly. **The row read as an unguarded shallowness; it is
+    a built capability nobody passes.** One call-site argument unlocks
+    `max_open_orders > 1`.
+
+### #40 -> CP-ORDSTATUS — the stated cause is FALSE and the real one is worse
+
+  * The row blames a **wrong field name (`orderId`)**. The function reads
+    `order.get("order_id") or order.get("id")`. **Refuted.**
+  * **The real defect is the DATA SOURCE.** `get_order_status` searches
+    `list_open_orders()`, which returns `state["orders"]`. **A FILLED or
+    CANCELLED order is not open, so it is structurally absent and the function
+    always returns `UNKNOWN`.**
+  * **`UNKNOWN` conflates three different situations** — the order never
+    existed, the order is terminal, the lookup failed. A caller cannot tell
+    them apart.
+  * **One named unknown for the deferred gateway login:** does
+    `/v1/api/iserver/account/{id}/orders` return terminal orders, or is
+    `/iserver/account/trades` required? **One authenticated call settles it.**
+    *(And the TWS-API evidence does not transfer — measured: zero
+    `ib_insync`/`ibapi`/`EClient` references; Apex calls the Client Portal Web
+    API.)*
+
+### #56 -> M14-E24 — THE CIRCULARITY IS BROKEN
+
+  * Oracle, verbatim: `divergence too small to require detection`,
+    failure_class 3, **`any_order_placed = False`**.
+  * **The effective spread is recorded from real fills with Apex placing
+    nothing.** So *"acquiring one requires live trading, which is what the gate
+    gates"* is **no longer the binding constraint.**
+  * **What is missing is MORE FILLS** — one round trip cannot exhibit a
+    *consistent* divergence.
+
+### #57 -> M14-E23 — the binding blocker is not time of day
+
+  * Oracle, verbatim: `one spread figure (80bp) applied across all time
+    buckets`.
+  * **Resolved directly: Kraken BTC-USD gives `commission 80.0 bps` and
+    `spread_cost 0.00 bps`.** The cost path **does not read the quote** for
+    this venue, **so an intraday dimension would not change the resolved
+    figure.**
+  * And the intraday data we hold is **0.069-0.622 bp against an 80 bp taker
+    fee** — immaterial here by two orders of magnitude.
+  * **What it needs is a venue whose resolved cost MOVES with the quote**, with
+    matched-venue intraday observations.
+
+### WHY THESE WERE REWRITTEN AND NOT RETIRED
+
+**Two of the four are on tonight's gate failure line** — `PER-SCENARIO FLOOR:
+3 scenario(s) below 60% — E1-3, E2-3, E2-4`. **Retiring them would have deleted
+the register's only trace of why the gate fails on two of its three blocking
+scenarios.**
+
+  **AND THE FINDING THAT MATTERS FOR THE GATE: NEITHER E-ROW NEEDS LIVE
+  TRADING.** E2-4 needs more fills; E2-3 needs a venue where spread is
+  material. **Both rows asserted a circularity that the estate has already
+  broken**, and believing them would have parked two gate blockers behind a
+  live-trading permission neither requires.
+
+### STATE
+
+      legacy rows      22 -> 18
+      namespaced rows  36 -> 40
+      structural check 4 tables, no orphan lines, every row's pipe count
+                       equal to its header's (6/12/12/5)
+
+RULINGS: none. FILES. Nothing in `adaptive_apex/`. Vault
+`05-build/open-items.md` carries the four rewrites; `retired-items.md` carries
+the four originals verbatim with the re-diagnosis beside each.
