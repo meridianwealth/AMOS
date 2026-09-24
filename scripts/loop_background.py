@@ -987,7 +987,17 @@ def main() -> None:
                 mark(iv_key, f"vendor-blocked: {str(exc)[:90]}")
                 continue
             except Exception as exc:
-                mark(iv_key, f"no data: {type(exc).__name__}")
+                # The MESSAGE, not just the class name. Until 2026-09-24 this
+                # recorded `type(exc).__name__` alone, so 18,047 intraday
+                # refusals read "no data: HTTPError" and carried no
+                # diagnosable reason — one line below a handler that keeps
+                # the status (ledger addendum 383). An HTTPError's str()
+                # carries its code, and the code is what distinguishes a
+                # PERMANENT absence (404: no data at this interval) from a
+                # TRANSIENT one (429: we asked too fast). That distinction
+                # must exist before anything records an availability verdict,
+                # or a rate limit becomes a permanent blacklist.
+                mark(iv_key, f"no data: {type(exc).__name__}: {str(exc)[:90]}")
                 continue
             if sym in TRUNCATE:
                 series = [(d, p) for d, p in series

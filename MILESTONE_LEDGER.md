@@ -43151,9 +43151,16 @@ MSOL, RBC, UXLINK, ZBCN, LCX.
 
   Two parts, and the first is cheap:
   **(a) ESTABLISH INTRADAY AVAILABILITY PER INSTRUMENT, ONCE, BEFORE CELLS
-  ARE GENERATED.** A probe per (instrument, interval) recorded like any
+  ARE GENERATED.** ~~A probe per (instrument, interval) recorded like any
   other screen verdict, so a symbol with no intraday data is never targeted
-  at intraday again. Pinned by: a symbol whose probe failed generates ZERO
+  at intraday again.~~ **STRUCK 2026-09-24, addendum 383, on Hussain's
+  "close the loophole then": "never targeted again" is a PERMANENT verdict
+  and I specified it without establishing that we can tell a permanent
+  failure (HTTP 404, no data at that interval) from a transient one (429,
+  we asked too fast). A probe built blind would record a rate limit as
+  permanent unavailability and silently delete 287 instruments. Re-ordered
+  into 32a-32d there: stop discarding the status (BUILT), read the reasons,
+  carry the bar count through, and only then the probe.** Pinned by: a symbol whose probe failed generates ZERO
   intraday cells; the majors' probes are attempted and recorded; and the
   probe's own refusals carry the HTTP STATUS, not the bare exception name.
   **(b) THE INTRADAY TARGETING PREFERS INSTRUMENTS WITH A MEASURED COST
@@ -43266,3 +43273,125 @@ entered (32, 33, 34) with their pins.
 
 FILES. Nothing changed in `adaptive_apex/`. Two dated strikes to apply:
 addendum 378's intraday cause, addendum 372's estimator generalisation.
+
+
+## Addendum 383 — ITEM 32's LOOPHOLE CLOSED: as written it said build the probe, and the break-test showed a probe built blind would record a RATE LIMIT as permanent unavailability and silently delete 287 instruments — the status code was being discarded one line below a handler that keeps it, and that one line is now fixed (2026-09-24)
+
+Hussain, 2026-09-24: **"so close the loophole then"**, after I confirmed
+that item 32 as written would have had someone build the probe before
+reading the errors.
+
+### THE LOOPHOLE, STATED PLAINLY
+
+Addendum 382 entered item 32 as *"establish intraday availability per
+instrument, ONCE, before cells are generated. A probe per (instrument,
+interval) recorded like any other screen verdict, so a symbol with no
+intraday data is never targeted at intraday again."*
+
+**"Never targeted again" is a PERMANENT verdict, and I specified it without
+establishing that we can tell a permanent failure from a temporary one.**
+Anyone working the order today would build the probe, record 287 symbols
+as having no intraday data, and be right or catastrophically wrong
+depending on something nobody had checked.
+
+### THE BREAK-TEST, and it found the answer one line away
+
+**TWO HANDLERS, ADJACENT, AND THE WRONG ONE CATCHES THESE:**
+
+      except IntradayUnavailable as exc:
+          mark(iv_key, f"vendor-blocked: {str(exc)[:90]}")   # keeps message + status
+          continue
+      except Exception as exc:
+          mark(iv_key, f"no data: {type(exc).__name__}")     # discards both
+          continue
+
+`data_vendors/market_data.py:232` DOES preserve the status — it catches
+`HTTPError` and raises `IntradayUnavailable` with *"refused with HTTP
+{code} — the plan's entitlement, not the data"*. **But the 18,047 failures
+never reach that wrapper.** They hit the generic handler on the next line
+of `scripts/loop_background.py`, which keeps only the class name.
+
+**So the status code exists inside the exception and is thrown away one
+line below a handler that would have kept it.** That is why 18,047
+refusals read `no data: HTTPError` and carry nothing actionable.
+
+### **WHY THIS MAKES THE PROBE UNSAFE TO BUILD FIRST**
+
+An HTTP status distinguishes two failures that look identical from
+outside:
+
+      404  the instrument has NO DATA at that interval.  PERMANENT.
+           Recording it is correct and useful.
+      429  we asked too fast.  TRANSIENT, and gone in a minute.
+           Recording it as unavailability is a silent, permanent
+           deletion of a good instrument.
+
+**We currently cannot tell which we have for any of the 18,047.** A probe
+built on that ignorance is the ONE-WAY RATCHET hazard again — the same
+shape caught on the relook (addendum 380, arm 2), where a mechanism that
+only ever moves one way loosens or narrows the estate without a decision.
+Here it would narrow: 287 symbols removed from intraday forever on the
+strength of possibly having asked too quickly.
+
+### THE FIX, BUILT: ONE LINE, NO RISK
+
+`scripts/loop_background.py`'s generic handler now records the MESSAGE
+alongside the class name, with a comment carrying the reason so the next
+reader needs no addendum. **The handler itself STAYS** — a catch-all is
+required so one bad symbol cannot end a sweep; what is removed is the
+discarding, not the catching.
+
+### ITEM 32, RESTATED IN FOUR PARTS AND IN THIS ORDER
+
+  **32a. STOP DISCARDING THE REASON.** ✅ **BUILT 2026-09-24.** One line.
+  No risk, no ruling, no dependency. The next creation sweep begins writing
+  diagnosable refusals.
+
+  **32b. READ THEM.** A measurement, not a build. Count the 18,047 by
+  status. **This is the GATE on everything below it**: if they are 404s the
+  probe is justified; if they are 429s the probe would have been a
+  disaster and the real defect is our request rate.
+
+  **32c. CARRY THE BAR COUNT THROUGH THE SYNCED UNIVERSE.** Independent of
+  32b and nearly free. The hand file carries `bars: 3272` and
+  `from: 2017-09-14` per symbol; the fabric-derived
+  `instrument_universe_synced.yaml` carries a screening verdict and a
+  governance note and **no data profile at all**. Creation therefore
+  receives fabric's instruments with no idea what history exists. Pinned
+  by: a synced row carries its bar count and date range, and a row without
+  one is refused rather than defaulted.
+
+  **32d. THE PROBE — AND ONLY IF 32b JUSTIFIES IT.** If built: it extends
+  `prospecting/sentinel.py`, which already computes `bars_used` and already
+  refuses short or stale series, and which **takes no interval parameter
+  today** — so this is an extension of an existing mechanism, not a new
+  one. Pinned by: a TRANSIENT status never produces a permanent verdict; a
+  verdict is re-openable; and the majors are probed and recorded by name.
+
+  **~~A probe per (instrument, interval) recorded like any other screen
+  verdict, so a symbol with no intraday data is never targeted at intraday
+  again~~** is struck on addendum 382 and replaced by the above.
+
+### THE GENERAL LESSON, WHICH IS THE THIRD TIME THIS SHAPE HAS APPEARED
+
+  1. The relook: I specified a trigger on *any cost change*, which would
+     have burned the one look on a re-estimate (addendum 381, Hussain's
+     catch).
+  2. The spread convention: I specified a one-line change and shipped a
+     blast-radius map that missed every behavioural consequence (375).
+  3. This: I specified a permanent verdict without establishing we can
+     tell permanent from transient.
+
+  **All three are the same error — specifying the MECHANISM and not the
+  TRIGGER.** Two of the three were caught by Hussain asking, not by my own
+  break-test. The break-tests tested whether the thing worked, not whether
+  it fired on the right signal. **Recorded here as the pattern, because a
+  pattern named three times is a habit and it belongs in the record rather
+  than in one addendum's post-mortem.**
+
+RULINGS: none. Item 32 re-ordered so its risky part is gated behind a
+measurement, and its safe part is already built.
+
+FILES. CHANGED `scripts/loop_background.py` — one handler now records the
+exception's message, with the reasoning at the call site. One dated strike
+applied in place to addendum 382.
