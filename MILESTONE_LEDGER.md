@@ -41959,7 +41959,12 @@ registry, or knowingly keep admitting strategies that cannot pay?
 
 **I RECOMMENDED TAKING THIS ONE FIRST. THE BREAK-TEST SAYS DO NOT.**
 
-  **THE REPLACEMENT RESTS ON A REFUTED ESTIMATOR.** The three fx cross
+  **THE REPLACEMENT RESTS ON A REFUTED ESTIMATOR.** [PARTLY STRUCK
+  2026-09-24, addendum 382: the refutation was measured at 3% DAILY VOL on
+  EQUITIES and I carried it to fx crosses without checking. CHFZAR's CS
+  estimate lands within 1% of an independent measured leg derivation, so
+  the estimator is serviceable there even though it is broken on volatile
+  equities. MXNZAR is genuinely 1.48x wide; CHFSGD is uncomparable.] The three fx cross
   spreads (CHFSGD 11.51, CHFZAR 20.37, MXNZAR 29.25 bps) are
   Corwin-Schultz on daily OHLC, registered 2026-09-11. Eleven days later
   this estate break-tested that estimator and recorded the result in
@@ -42688,10 +42693,16 @@ DAILY.** Interval mix of the fourteen registered strategies: **eleven
 explicitly `1d`, three with no interval field at all** (the three oldest,
 which predate it). Not one intraday cell.
 
-  This session enabled intraday intervals for every asset class and
+  ~~This session enabled intraday intervals for every asset class and
   rewrote `config/hunt_config.yaml`'s intervals block under the
   universe's real class keys. **That work has not reached the paper book,
-  because every strategy in it was created before it.** An 8-hour cell
+  because every strategy in it was created before it.**~~
+  **STRUCK 2026-09-24, addendum 382: the CAUSE was wrong. Creation HAS been
+  producing intraday cells all along — 23,058 of them, 17.4% of output.
+  98.1% die on DATA and ZERO have ever reached a gate, because the intraday
+  budget is spent on 287 long-tail coins with no intraday data while BTC,
+  ETH, SOL, XRP, ADA and LINK have NEVER BEEN TRIED at intraday. A
+  targeting defect, not a reach defect.** An 8-hour cell
   reaches thirty observations in a fraction of the time a daily one does,
   which is not a cost question, a gate question or a login question — it
   is a question of what the creation loop is producing.
@@ -43078,3 +43089,180 @@ break-test had missed — the first being the forex constant's estimator
 
 FILES. Nothing changed in `adaptive_apex/`. One dated strike applied in
 place to addendum 380.
+
+
+## Addendum 382 — THE THREE REMAINING GAPS CLOSED, and two findings I did not expect: the crypto MAJORS HAVE NEVER BEEN TRIED AT INTRADAY while 287 obscure coins burned 18,047 attempts, and our "refuted" Corwin-Schultz lands within 1% of an independent measured derivation on one of the three fx crosses (2026-09-24)
+
+Hussain, 2026-09-24: **"okay so close these gaps with proper research and
+research backtesting"** — the three I had named as still open: the interim
+forex registration, intraday cells, and the re-scoring stage's definition
+of done.
+
+---
+
+## GAP 2 — INTRADAY. THE SHARPEST FINDING OF THE WHOLE SEQUENCE
+
+I had written this up (addendum 378) as *"the paper book is 100% daily...
+that work has not reached the paper book because every strategy in it
+predates the change."* **That was wrong about the cause. Measured:**
+
+      creation cell outcomes BY INTERVAL
+        1d   109,687   82.6%
+        8h     5,902    4.4%
+        4h     5,773    4.3%
+        1h     5,699    4.3%
+       15m     5,684    4.3%
+
+**Creation DOES produce intraday cells — 23,058 of them, 17.4% of
+production.** So the intraday work reached creation. What happened next:
+
+      intraday cells, where they die
+        DATA    22,613   98.1%
+        BARS       445    1.9%
+      intraday cells that reached ANY gate:  ZERO
+
+**Not one intraday cell has ever reached the toll gate, the judge, or
+anything else.** 80% of the failures are a bare `no data: HTTPError` —
+18,047 of them, across **287 distinct symbols, every single one CRYPTO**,
+and every one a long-tail coin: KAS, XDC, AKT, BLESS, VELVET, RIVER, SWEAT,
+MSOL, RBC, UXLINK, ZBCN, LCX.
+
+  **AND THE FINDING THAT CHANGES THE FIX ENTIRELY:**
+
+      BTC-USD.CC    NEVER TRIED at intraday   (1,036 daily cells)
+      ETH-USD.CC    NEVER TRIED at intraday   (1,004 daily cells)
+      SOL-USD.CC    NEVER TRIED at intraday   (  914 daily cells)
+      XRP, ADA, LINK  NEVER TRIED at intraday
+
+  **The entire intraday budget has been spent on the long tail and the
+  majors were never touched.** Which is precisely backwards: the majors are
+  the instruments that (a) plausibly have intraday data, (b) carry the
+  tightest measured spread in the estate — 0.012 bps on bitcoin from 10
+  samples, 0.0154 mean over 51,044 quotes — and (c) are the ONLY crypto
+  with a measured cost schedule at all.
+
+  **So this is a TARGETING defect, not a data defect.** The data failures
+  are a symptom of pointing intraday at instruments that have no intraday
+  data. And it was invisible because the error message is the bare word
+  `HTTPError` with the status discarded, so 18,047 refusals carry no
+  diagnosable reason.
+
+### BUILD ITEM 32 — INTRADAY IS POINTED AT INSTRUMENTS THAT HAVE INTRADAY DATA
+
+  Two parts, and the first is cheap:
+  **(a) ESTABLISH INTRADAY AVAILABILITY PER INSTRUMENT, ONCE, BEFORE CELLS
+  ARE GENERATED.** A probe per (instrument, interval) recorded like any
+  other screen verdict, so a symbol with no intraday data is never targeted
+  at intraday again. Pinned by: a symbol whose probe failed generates ZERO
+  intraday cells; the majors' probes are attempted and recorded; and the
+  probe's own refusals carry the HTTP STATUS, not the bare exception name.
+  **(b) THE INTRADAY TARGETING PREFERS INSTRUMENTS WITH A MEASURED COST
+  SCHEDULE.** Pinned by: BTC-USD is targeted at intraday before any
+  long-tail coin is, and the assertion names the majors explicitly so a
+  future allocator change cannot silently reverse it.
+
+  **This is the highest-value unblocked item in the order.** It needs no
+  ruling and no login, it redirects 23,058 wasted cell-runs a cycle, and
+  it is the only route to the thirty-observation floor inside months rather
+  than years (addendum 378).
+
+---
+
+## GAP 1 — THE INTERIM FOREX FIGURES, AND THE BREAK-TEST PARTLY REHABILITATES OUR OWN
+
+Ruling 3 of addendum 379 closed on *"published measured spreads, halved per
+side"*. Break-testing that against what we already have, rather than
+swapping blind:
+
+      cross            our CS    leg sum    ratio   comparator
+      CHFZAR.FOREX      20.37      20.2     1.01x   CHF 5.0 + ZAR 15.2
+      MXNZAR.FOREX      29.25      19.8     1.48x   MXN 4.6 + ZAR 15.2
+      CHFSGD.FOREX      11.51       n/a       —     SGD absent from the sample
+
+  (Gilmore & Hayashi, AEJ:Macro 2011, WM/Reuters, measured full spreads
+  against the dollar.)
+
+  **CHFZAR's Corwin-Schultz estimate lands within 1% of an independent
+  measured derivation.** That is evidence FOR our own figure and it was not
+  in addendum 372's analysis, which called the estimator 46x-refuted and
+  left it there. **The refutation was measured at 3% DAILY VOLATILITY on
+  EQUITIES; Corwin-Schultz's bias grows with volatility, and fx crosses are
+  far less volatile, so the estimator can be broken there and serviceable
+  here.** I generalised a refutation past its own conditions.
+
+  **MXNZAR is the one that is genuinely wrong**: 1.48x the leg sum, and
+  Somogyi (2021) measures direct crosses TIGHTER than triangulated ones, so
+  the leg sum is itself an upper bound and our figure is worse than 1.48x.
+
+  **CHFSGD is UNCOMPARABLE and that is the honest answer.** Singapore
+  dollar is in neither sample. Nothing available corroborates or refutes
+  11.51.
+
+### BUILD ITEM 33 — THE FOREX SPREADS ARE RE-REGISTERED PER CROSS, NOT AS A CLASS
+
+      CHFZAR    KEEP 20.37, now with a corroboration note (1.01x a measured
+                leg derivation) rather than a bare CS provenance
+      MXNZAR    REDUCE to 19.8, the leg sum, labelled as an UPPER BOUND
+                because direct crosses measure tighter than triangulated
+      CHFSGD    carries a WIDE BAND and reads as uncorroborated — the one
+                cross where nothing independent exists
+
+  **And the judge's flat 4.00 bps goes**, replaced by the per-cross
+  figures. Pinned by: each cross resolves to its own number, not a class
+  constant; CHFSGD's band is asserted to be wider than the other two; and
+  every figure carries whether it is corroborated, bounded or
+  uncorroborated. **Superseded the moment item 20 measures our own quotes.**
+
+---
+
+## GAP 3 — THE RE-SCORING STAGE's DEFINITION OF DONE
+
+R3's own words are the specification and I had not read them as one:
+*"Re-scoring gates the STAGE: every scenario bearing on a mechanism built
+during a stage is re-scored before that stage is declared finished, and the
+result recorded whichever way it goes."*
+
+### BUILD ITEM 34 — THE SPREAD-CONVENTION RE-SCORING STAGE
+
+**DONE when all 15 behavioural checks that moved under the half-spread
+change carry a recorded verdict, each in one of exactly three states:**
+
+      MOVED AND CORRECT      the check's old pass depended on the doubled
+                             spread; its new verdict is right and the
+                             assertion is re-pointed, with the evidence
+      MOVED AND WRONG        the new verdict is wrong, which means the
+                             change has a defect the one-line diff did not
+                             show; the finding is recorded and the change
+                             does not ship
+      UNCHANGED              re-scored and the verdict held
+
+  **Three properties that make it a real gate rather than a formality:**
+  1. **A check may not move to "correct" without naming what its old pass
+     depended on.** A re-pointed assertion with no reason is the prohibited
+     act R3 names, wearing a stage's clothes.
+  2. **The count is fixed at 15 up front** — the files and test names are
+     on the record (addendum 375) — so the stage cannot be declared done by
+     re-scoring the easy ones.
+  3. **E1-2 is already scored: MOVED AND CORRECT.** Addendum 379 did it —
+     the test is a vacuity caveat whose own docstring asks for a scenario
+     where the economics gate permits a trade, and that is what happened.
+     **One of fifteen is done; fourteen remain.**
+
+---
+
+### WHAT I GOT WRONG IN THIS ROUND, on the record
+
+  * **Addendum 378's cause was wrong.** I said intraday had not reached the
+    paper book because the strategies predate the change. Creation has been
+    producing 17.4% intraday cells all along; they die on data, and the
+    majors were never tried. Struck there.
+  * **Addendum 372 over-generalised a refutation.** Corwin-Schultz was
+    refuted at 3% daily vol on equities and I carried that to fx crosses
+    without checking, then used it to recommend replacing all three
+    figures. One of the three is corroborated within 1%.
+
+RULINGS: none needed, as stated before this work began. Three build items
+entered (32, 33, 34) with their pins.
+
+FILES. Nothing changed in `adaptive_apex/`. Two dated strikes to apply:
+addendum 378's intraday cause, addendum 372's estimator generalisation.
