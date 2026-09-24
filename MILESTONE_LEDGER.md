@@ -44520,3 +44520,32 @@ being asked; four attacks, three landed.
   the code carries **at least one quote-verified citation; zero is a fail.**
   It locks to 35d-1 — the inline owner-plus-quote form is what gives the check
   something to verify, and neither half works alone.
+
+*Dated note under addendum 391, 2026-09-24, same day — item 35 MOVED TO THE
+HEAD of the build order.* Hussain: **"can we do it so the session routing goes
+to the top of the list so the build items which will follow will get done most
+optimally?"**
+
+  **Done, and consistent with the file's own opening rule** — *"Grouped by
+  READINESS, not by number, because the numbers are historical and the
+  readiness is what decides what to do next."* Item 35 is not the oldest
+  item; it is the one that changes the cost of every item below it.
+
+  **THE ARGUMENT IS ABOUT WASTED WORK, NOT CORRECTNESS.** Five of today's six
+  false alarms would have died at 35's entry gate rather than after the work.
+  **Items 1-34 worked without 35 is the same failure available 34 more
+  times.**
+
+  **STARTS NOW, NO RULING:** 35c (a figure whose provenance names a
+  since-refuted estimator is FLAGGED — 3 of 7 affected, measured) and 35e-1
+  (the suite check, **quote-verified, never keyword-based** — the keyword
+  design was break-tested to 0 of 6 and discarded).
+
+  **WAITS ON HUSSAIN, BLOCKS NOTHING:** 35a + 35b + 35d appended to
+  CLAUDE.md's Standing rules, a governance act. Per the standing ruling of
+  2026-09-19 — *build, wire, prove with a planted sample pass; only a ruling
+  blocks* — the two buildable parts proceed meanwhile. **And I apply 35d-1's
+  inline owner-plus-quote form to items 1-34 from now whether or not it is
+  ratified**, because nothing stops me citing my own sources. 35e-4 stays
+  discipline-only until a test reads the build order; break-tested, none
+  does.
