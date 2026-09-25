@@ -47491,3 +47491,42 @@ down where it survives a cleared context.
 FILES. `MILESTONE_LEDGER.md` (this addendum); vault
 `05-build/open-items.md` (59 rows, the Y group, three new rows, the legend's
 false claim struck).
+
+*Dated note appended to addendum 412, 2026-09-25, same day — Hussain:* **"why
+do we need to tell the new session about the defects which are already
+fixed?"** **We do not, and §4 is trimmed accordingly.**
+
+**He is right on this file's own rules.** A fixed defect changes nothing the
+successor DOES, which fails the Earned-state bar's criterion 5 — state may be
+carried only where it is load-bearing for a decision someone makes without
+reading further. §2's three ordering defects are **RECORD**, which is what
+this ledger is for; they are **not instruction**, and reciting them in a
+handover spends the successor's attention on work already done.
+
+**THE BLOCK IS §4.1 THROUGH §4.5, PLUS §3b, PLUS ONE SENTENCE.** Nothing else.
+
+      §4.1-4.5   live: the first actions, what is already decided, the
+                 traps that are still hazards, the method, and what is
+                 not the successor's to decide
+      §3b        live BECAUSE UNFIXED - six evidence corrections left
+                 open. GOV-SIGN may be asking Hussain for a signature
+                 already given on 2026-08-05; B03's stated reason is
+                 wrong while its conclusion holds. A successor
+                 re-deriving either wastes time or doubts a correct row
+      §4.6       compressed to ONE sentence, below
+      §2         RECORD, NOT INSTRUCTION. Do not carry it into a handover
+
+  **§4.6, in its carried form:** *"A mechanically-verified order still had
+  three wrong positions, so the order is believed correct and not proven
+  correct. If a row cannot be started when you reach it, that is a dependency
+  the register does not declare — record it, do not route around it."*
+
+  **The clause about the three positions stays, and only that clause.** Strip
+  it and the instruction reads as boilerplate and gets ignored; keep it and
+  the warning carries a cost. **That is the whole test for whether a piece of
+  history belongs in a forward-looking document: does it make the instruction
+  obeyable?** Three case studies do not; one clause does.
+
+*(Recorded rather than silently editing §4, per the append discipline: §4 as
+first written is what the earlier commit contains, and a reader comparing the
+two can see what was cut and why.)*
