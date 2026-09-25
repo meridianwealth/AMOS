@@ -48885,3 +48885,62 @@ BUILT-AND-VERIFIED and 0 false dones.
 
 RULINGS: none. FILES. `adaptive_apex/governance/done_index.py` (earliest
 rather than newest; the stated limit narrowed in place).
+
+---
+
+## Addendum 420 — C01 (`HC-CAP`) MEASURED AND SCOPED, NOT BUILT: the row's "700 problems, it is one" is neither — they are 72 distinct defects repeating ONE lens-level sentence, and the ledger that would measure it already exists and is not read. Recorded so the next session starts from a decided position (2026-09-25)
+
+**NO CODE WAS WRITTEN FOR THIS ROW.** This is a measurement and a scoping
+record, entered because the session that measured it stopped before building
+and the research would otherwise die with the context.
+
+### WHAT WAS MEASURED
+
+      730   findings on disk
+      700   CAPABILITY (95%), by gap class: G7 336, G8 132, G5 96,
+            G12 88, G2 36, G11 12
+       72   **distinct CAPABILITY defects under the stable key**
+        8   distinct `likely_cause` values across all 700
+
+**The row says *"That is not 700 problems, it is one."* Measured, it is
+neither.** They are **72 distinct defects**, and what repeats 700 times is a
+lens-level SENTENCE: four of the eight distinct causes end
+*"(vindication unmeasured — new lens)"*.
+
+### WHAT B01 ALREADY CHANGED, AND WHAT IT DID NOT
+
+`HC-39a` (addendum 417) removed the run date from the finding id, so the
+nightly RE-FILING of the same defect stops going forward — that was the
+larger half of the 96% and it is done. **What `HC-CAP` still owns is the
+pin's first clause:** *"the CAPABILITY lens reports a measured vindication or
+an explicit unmeasured state ONCE, never per gap class per night."*
+
+### THE GAP, NAMED — AND IT IS THE SAME SHAPE AS EVERY ROW THIS SESSION
+
+`adaptive_apex/health/runbooks.py` already carries `VindicationLedger`: it
+measures resolved-over-applied per runbook entry, returns `None` for
+UNMEASURED — *"never a default number"* — and renders
+*"likely cause (vindication unmeasured)"* from one place.
+**`adaptive_apex/health/capability.py` does not read it.** It hard-codes its
+own disclaimer into every finding it builds. A mechanism exists and a call
+site does not use it, which is the fourth instance of that shape this
+session.
+
+### THE ONE DECISION THE BUILD NEEDS, STATED SO IT IS NOT RE-DERIVED
+
+`VindicationLedger` is keyed on a runbook ENTRY id. **The CAPABILITY lens has
+no entry id**, and `adaptive_apex/health/opportunity_replay.py` names
+"runbook 19" for gap classification in PROSE rather than through any map. So
+the build must either declare the lens's key or measure the lens's
+vindication from the closure records directly. **That choice touches the
+health checker's runbook vocabulary and should be taken deliberately, not as
+a side effect of deleting a string.**
+
+The cheap half is unambiguous and independent of it: the per-finding
+`likely_cause` should carry the gap class's meaning and NOT the lens-level
+disclaimer, which belongs in the report once.
+
+RULINGS: none. Nothing is claimed built.
+
+FILES. `MILESTONE_LEDGER.md` (this addendum). No code, no register row
+change — `HC-CAP` stays OPEN.
