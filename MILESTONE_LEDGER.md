@@ -46415,3 +46415,103 @@ check being brittle.**
   run returned the pipe's exit code. **It is also the reason the 2x2 in §3
   got run at all**: both came from reading the estate's own checks instead
   of trusting a summary of them.
+
+
+## Addendum 406 — TWO RULINGS RATIFIED, VERBATIM: Kraken may serve warm-up bounded by the requesting component's OWN declared floor, and HC-DQ-5's threshold is DEFERRED rather than answered because the quantity it would threshold does not exist as a number yet (2026-09-25)
+
+Hussain, 2026-09-25: **"ruling your recommendations for both"**, against the
+two formulations stated verbatim in the preceding response. Both are
+ratified. **Recorded here and not in the vault: the dated, git-tracked
+ledger entry is the record of whether a decision is ratified.**
+
+### RULING 1 — `CP-VENDOR-2`, RATIFIED VERBATIM
+
+  **"Kraken may serve warm-up and quality-screen history where the
+  requesting component's declared bar floor is <= 720 at the interval
+  requested; a component whose floor exceeds it is refused and named,
+  never silently truncated."**
+
+**BASIS, MEASURED 2026-09-25.** The deepest declared bar floor in the
+pipeline is the sentinel's `MIN_BARS = 250`
+(`adaptive_apex/prospecting/sentinel.py:43`), above the regime warm-up's 60
+(`adaptive_apex/research/regime_features.py:61`, `max(20, 60)`) and the
+200 daily closes of `ema_200_d`
+(`adaptive_apex/research/historical_features.py:131`). Kraken's public OHLC
+serves 720 candles per interval: **2.88x headroom at the binding floor**,
+120 days at 4h against the 41 days a 250-bar floor needs.
+
+**WHY THE EXCLUSION DOES NOT REACH IT.** The Kraken history exclusion was
+ruled against BACKTEST truncation, where it bites directly — a backtest
+measures over the span it was given, so a short span is a short
+measurement. Warm-up is state initialisation for a FORWARD run, and forward
+evidence accrues from the passage of time after admission
+(`adaptive_apex/testing/t1_paper.py`: `start_after` is mandatory, the full
+series feeds the RULE, only execution and equity begin at admission). **The
+exclusion's reason has no purchase on warm-up.**
+
+  **WHY IT IS BOUNDED AND NOT BLANKET — the break-test that changed the
+  shape.** The attack that would kill a blanket yes: a truncated warm-up
+  leaves the rule in a different state at admission, so the thing measured
+  is not quite the thing specified. At 2.88x nothing is truncated for any
+  CURRENT floor, so it does not bite for these 270 — **but it bites
+  instantly for any future family declaring a floor above 720.** The
+  `<= 720` condition is what makes the ruling survive that family, and the
+  refuse-and-name half is what keeps it fail-closed. **A blanket yes would
+  have been wrong and the break-test is the only reason it is not what was
+  proposed.**
+
+  **AND THE ROW'S ARITHMETIC IS STRUCK.** `CP-VENDOR-2` reads *"720 candles
+  = 240 days at 8h"*. **There is no 8h interval** — `interval=480` returns
+  `EGeneral:Invalid arguments`, and `since` cannot page backwards. It is
+  **120 days at 4h**. The row's CONCLUSION survives (120 days at 4h clears
+  every declared floor); its number did not. Struck in place with this
+  date, not rewritten.
+
+### RULING 2 — `HC-DQ-5`, RATIFIED VERBATIM
+
+  **"Build HC-DQ-5's two channels now under the stated default — a FAULT
+  files a work order, everything else reports — run a fortnight once
+  HC-DQ-0/1/3 land, then set the threshold from counted buckets."**
+
+**BASIS, ARITHMETIC.** The proposed threshold was *"ticket at 10% of the
+window's budget over a 3-day lookback (burn rate 1); four-week rolling
+SLI"*. At 99.9% over four weeks and ~10 requests/hour: 672 hours x 10 =
+6,720 requests, error budget **6.72 failures**, and **10% of that is 0.67
+failures — below one.** A 3-day lookback at burn rate 1 lands at ~0.72.
+**So the proposed threshold IS "one fault in three days", and the
+burn-rate framing implies a calibration that a discrete count under one
+cannot express.** That is HC-DQ-4's own low-traffic SLO pathology
+reappearing inside the threshold that was meant to sit above it.
+
+  **AND THE BLOCKER WAS NEVER A JUDGEMENT BEING WITHHELD.** Every refusal
+  today reads `no data: HTTPError` — the status and body code were
+  discarded (`HC-DQ-0`, backfill impossible). **The FAULT count does not
+  exist as a number until the taxonomy is built**, so a ruling now would
+  threshold a quantity nobody can measure. **A ruling that converts into a
+  measurement is strictly cheaper than a ruling**, which is the general
+  form of this disposition and the reason it was recommended over a figure.
+
+  **THE ATTACK I COULD NOT REFUTE, STATED.** Does "one FAULT files" flood
+  the work-order ledger? **Unknown, and unknowable before the taxonomy** —
+  which is the argument rather than a hole in it. The containment is
+  structural: REFUSAL never tickets by construction, and all 18,191
+  historical refusals sit in that bucket, not in FAULT.
+
+### WHAT CHANGES IN THE REGISTER
+
+      CP-VENDOR-2   ruling given -> unblocked; tier 2 -> 1; the 8h
+                    arithmetic struck; the <= 720 bound added as its pin
+      HC-DQ-5       ruling given -> the two CHANNELS unblock now, tier 1,
+                    default FAULT-files
+      HC-DQ-5b      NEW — the deferred threshold, tier 2, blocked on a
+                    fortnight of counted buckets after HC-DQ-0/1/3.
+                    **Entered so the deferral is visible; a deferral that
+                    lives only in a ledger entry is a ruling nobody can
+                    find.**
+
+RULINGS: two ratified, one new row created to carry a deferral. **Nothing
+built in this act** — a ratification and a build are separable and the
+record has to exist first.
+
+FILES. `MILESTONE_LEDGER.md` (this addendum); vault
+`05-build/open-items.md` (two rows restated, one added).
