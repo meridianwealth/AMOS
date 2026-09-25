@@ -47146,3 +47146,103 @@ not.
   resolve to a position — and answering it from memory is what would have
   returned a confident yes. **56 rows, 55 placed, and the one gap was a row
   that cannot be placed as written.**
+
+
+## Addendum 411 — THE BUILD METHOD RE-RULED AND EXTENDED, VERBATIM: a NEW source-grading scale (A/B/C/E, where B names what the practitioner is selling), a THREE-SOURCE reconciliation rule, and a SEVEN-ITEM pre-adoption checklist — carried here because a method that lives only in a chat message dies with the context (2026-09-25)
+
+Hussain, 2026-09-25, **verbatim and carried in full because R1's own rule is
+that a basis arriving later is a basis nobody can check:**
+
+> okay let's do it in the following manner: make sure we do proper graded
+> research before implementation. Primary sources first: journal papers, the
+> practitioner's own book or blog, interview transcripts. Read at least one
+> source that argues the other way. Grade every finding — **A**
+> peer-reviewed and replicated · **B** practitioner-measured but
+> self-published by someone selling something (say what) · **C** marketing or
+> anecdote · **E** worth pre-registering as an experiment. Decide on A; let B
+> shape; never lean on C. Reconcile the three sources rather than rank them:
+> the code shows what actually runs, the vault shows what was intended and
+> ruled, the research shows what is known to work each can be missing
+> something the others supply. Where they disagree, work out *why* (stale
+> document, unbuilt intent, an assumption the literature has since
+> overturned) and decide on the reconciled picture not only that we should be
+> break testing the research and see if we can double down and improvise on
+> what's out there. if we do have a solution proposal which we think would be
+> more superior we should put the solution into monte carlo to test it and
+> then also double check if it misses scenarios that the research covered.
+> before adopting it: reused holdout, hindsight labels, small N per cell,
+> uncounted trials, cost differences, a settled ruling it re-opens, an
+> existing module it duplicates. Fix what breaks; drop the fix if it can't be
+> made honest. Only after that we implement.
+>
+> We will keep everything modular and will use a step by step approach. you
+> need to work professionally and responsibly here. do as much as you can in
+> one shot
+>
+> and solve any rulings you may need to solve on your own with proper
+> research.
+>
+> before every build check the context as I don't want you to be in a
+> position where your context is full mid build. once the context is full
+> report back but till then you keep building. this is a very important
+> mission and I don't want any loose ends
+
+### WHAT IS NEW AGAINST THE 2026-09-18 RULING (addendum 303)
+
+The earlier ruling gave the shape: graded research → break-test → Monte Carlo
+if proposing something superior → scenario-coverage check → implement. **Three
+things are new and each one is a check the earlier version did not have.**
+
+  **1. A SOURCE-GRADING SCALE WITH A CONFLICT-OF-INTEREST TEST BUILT IN.**
+  **B** is *"practitioner-measured but self-published by someone selling
+  something (SAY WHAT)"* — the grade is not assignable without naming the
+  seller's interest. **That is exactly the defect the microstructure research
+  of 2026-09-25 hit**: STAC-M3 is the only third-party-audited benchmark in
+  tick storage and vendors sponsor the audits of their own stacks, so there
+  is no report for a stack nobody paid to test. Under this scale that is a B
+  with the interest named, never an A. **And "read at least one source that
+  argues the other way" is a requirement, not a courtesy** — the same
+  research found two independent horse-races ranking our chosen estimator
+  worst, which is the finding that produced addendum 405's frequency split.
+
+  **2. THREE-SOURCE RECONCILIATION, AND EXPLICITLY NOT A RANKING.** *"the
+  code shows what actually runs, the vault shows what was intended and ruled,
+  the research shows what is known to work — each can be missing something
+  the others supply. Where they disagree, work out WHY."* **Three named
+  causes: a stale document, an unbuilt intent, an assumption the literature
+  has since overturned.** This estate has paid for all three inside one week:
+  a stale document (the register asserted 58 legacy rows five ways when there
+  are eighteen), an unbuilt intent (`CP-RECON`'s reconciler and `CP-SESSION`'s
+  session guard, both built and unwired), and an overturned assumption (the
+  Corwin-Schultz refutation applied without its frequency condition).
+
+  **3. A SEVEN-ITEM PRE-ADOPTION CHECKLIST, run BEFORE adopting a proposal
+  of our own:** reused holdout · hindsight labels · small N per cell ·
+  uncounted trials · cost differences · **a settled ruling it re-opens** ·
+  **an existing module it duplicates**. *"Fix what breaks; drop the fix if it
+  can't be made honest."* **The last two are the estate's own two most
+  expensive failure modes given their own names** — R2 exists because a
+  settled ruling was re-asked, and `tools/capability_inventory.py` exists
+  because four things were built that already existed.
+
+### THE GRADING SCALES DO NOT CONFLICT — THEY GRADE DIFFERENT OBJECTS
+
+A reconciliation is required before a successor hits it. The estate already
+carries **D = our own simulation or measurement, E = chosen a priori**, and
+records that it is *not an ordinal quality ladder*. **Today's scale has no D
+and gives E a different meaning** (*"worth pre-registering as an
+experiment"*).
+
+  **They are two scales over two different objects and both stand:** the
+  A/B/C/E scale grades **an external SOURCE** (how much weight a claim from
+  outside carries), and the D/E scale grades **a FIGURE's provenance** (where
+  a number in our own registry came from). A registry figure can be D — our
+  own measurement — while the paper that motivated measuring it is A.
+  **Stated explicitly because a successor meeting "grade it" twice with two
+  vocabularies would reasonably assume one had superseded the other.**
+
+RULINGS: none outstanding. One method ruling recorded verbatim, three new
+checks named, one scale reconciliation stated.
+
+FILES. `MILESTONE_LEDGER.md` (this addendum). The session memory's
+build-method note is updated to today's fuller form.
