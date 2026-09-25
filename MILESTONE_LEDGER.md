@@ -45771,3 +45771,98 @@ One new defect raised.
 
 FILES. Nothing changed in `adaptive_apex/` — the collision is measured and
 recorded, not fixed, pending its own research and break-test.
+
+
+## Addendum 403 — VENDOR ROUTING ENTERED AS FOUR ITEMS, and the measurement that made it a CAPABILITY GAP rather than hygiene: 270 of the 287 crypto symbols Binance will not serve ARE listed on Kraken, the venue we execute on (2026-09-25)
+
+Hussain, 2026-09-25: **"the enforcement part needs a proper build order to make
+sure we are using all the data vendors to capture whatever data through proper
+channels and we're able to leverage each vendor's strength to its potential and
+with proper routing. add it in open items."**
+
+### THE ROUTING IS CORRECT TODAY — verified, and by structure not luck
+
+None of the three loops fetches directly. Creation goes through
+`market_data.get_bars`/`get_daily`; **fabric shells out via `subprocess`** and
+defers into `prospecting.presence`; **tester defers** into `testing.intake`.
+`eodhd_adapter` is not a parallel path — `market_data` imports it at lines 83
+and 142. The Binance CONNECTOR's only callers are `live_binance_adapter` and
+`live_factory`, both execution. **One history entry point, and the ruled
+routing inside it:** `1d` to eodhd; intraday `.CC` to Binance paginated klines;
+intraday everything else to eodhd's intraday endpoint.
+
+### BUT IT HOLDS BY CONVENTION, WHICH IS WHAT HUSSAIN ASKED ABOUT
+
+`connectors/binance_adapter.py:12` carries a klines URL **inside a TRADING
+adapter, unused by any history path.** Nothing stops a future caller using it
+and bypassing the disposable cache, the provenance sidecar and the `.CC`
+routing rule. **Same shape as the two `venue` fields (#9): correct today,
+unguarded.**
+
+### THE MEASUREMENT THAT CHANGES THIS FROM HYGIENE TO A CAPABILITY GAP
+
+Item 32b's 400s are **Binance's**, not eodhd's — 2,311 rows, all on `.CC`
+symbols, **zero on the eodhd route.** *(I had attributed them to eodhd and was
+wrong: the eodhd host appears only in the 406 non-JSON records, a different
+error class.)* A 400 from the klines endpoint means "invalid symbol".
+
+      287  crypto symbols Binance will not serve intraday (unlisted)
+      116  of those work fine on DAILY (eodhd's coverage is broader)
+      667  base assets Kraken lists against USD-ish quotes
+      270  OF THE 287 ARE LISTED ON KRAKEN - the venue we EXECUTE on
+
+  **So 270 tradeable instruments are intraday-blind because crypto intraday
+  routes exclusively to Binance, while the venue we actually trade on would
+  serve them.** Kraken's public OHLC caps at 720 candles per interval, which
+  `market_data` line 18 cites as why it is *"deliberately NOT used for
+  history"* — asking it for history *"would silently truncate."*
+
+  **That reason was ruled about BACKTEST history. It does not obviously bind
+  FORWARD evidence gathering**, where 720 candles is **240 days at 8h** against
+  a 30-observation floor. Truncation is irrelevant when accumulating forward
+  rather than reaching back. **That is the ruling CP-VENDOR-2 waits on.**
+
+### THE FOUR ITEMS
+
+      CP-VENDOR-1  ENFORCE the single channel - a bar fetch outside
+                   `market_data` fails a test; the trading adapter cannot
+                   serve history.                                    TIER 1
+      CP-VENDOR-2  Fall back Binance -> Kraken for `.CC` intraday, so the
+                   270 acquire intraday.            TIER 2, needs a RULING
+      CP-VENDOR-3  Routing per declared vendor STRENGTH, the reason
+                   recorded, and an unrouted (class, interval) RAISES
+                   rather than defaulting.                           TIER 1
+      CP-VENDOR-4  A refusal is per (instrument, interval, vendor),
+                   NEVER symbol-wide.                                TIER 1
+
+  **CP-VENDOR-4 corrects item 32d BEFORE it is built.** Addendum 383 framed the
+  probe as recording *"a symbol with no intraday data"*; **the measurement says
+  that verdict must carry the interval and the vendor, or it deletes the 116
+  symbols that work perfectly on daily.**
+
+### THE VENDOR STRENGTHS, MEASURED RATHER THAN ASSUMED
+
+      eodhd    breadth + daily depth. 116 symbols work here that fail on
+               Binance. Non-crypto intraday since the ALL-IN-ONE plan
+               (2026-09-17): 1h native, 15m from 5m, 4h/8h from 1h.
+      Binance  UNLIMITED paginated crypto intraday - for LISTED pairs only.
+               15m/1h native, 4h/8h derived. 287 of our universe unlisted.
+      Kraken   the EXECUTION venue; 720 recent candles per interval;
+               AssetPairs is listing truth (667 USD-ish bases); its own fee
+               tier via TradeVolume. Excluded from history by a ruling about
+               truncation.
+      IBKR     authenticated quote and what-if cost measurement via the
+               localhost Client Portal Web API. **Never a history source.**
+
+  **The venue-purity rule already exists where it matters**, in `market_data`'s
+  own docstring: *"a Binance close is a price observation, never a fee
+  assumption."* **That is exactly why Binance BARS are legitimate while the
+  coinbase SPREAD data was not** — microstructure is venue-specific, a price
+  observation is not.
+
+RULINGS: **one new, and it is Hussain's** — does the Kraken history exclusion,
+ruled for backtest truncation, bind FORWARD evidence gathering where 240 days
+at 8h is ample?
+
+FILES. Nothing changed in `adaptive_apex/`. Vault `05-build/open-items.md`
+gains four `CP-VENDOR-*` rows; structural check clean.
