@@ -513,7 +513,31 @@ def _reference_prices():
     return _REF_CACHE["prices"]
 
 
-def mark(cell, outcome, *, tier=None, family=None, judged=None):
+def _refusal_row(exc, symbol, interval):
+    """HC-DQ-0's structured discriminator, or None if it cannot be built.
+
+    **The vendor comes from `market_data.vendor_for`, never from a rule
+    restated here.** By the time this runs the exception has travelled out
+    of the branch that chose the vendor, and a second copy of the routing
+    rule in this loop would be R-002's shape — it would drift the first time
+    a vendor moved, and the drift would be invisible because both copies
+    would still "work".
+
+    A record failure never stops a cell: recording is evidence, and losing a
+    cell to a bookkeeping error would cost more than the row is worth.
+    """
+    try:
+        from adaptive_apex.data_vendors.market_data import vendor_for
+        from adaptive_apex.data_vendors.refusal import refusal_from_exception
+        return refusal_from_exception(
+            exc, vendor=vendor_for(symbol, interval), symbol=symbol,
+            interval=interval).as_row()
+    except Exception:
+        return None
+
+
+def mark(cell, outcome, *, tier=None, family=None, judged=None,
+         refusal=None):
     """One progress row. `tier`/`family` (item 14 S2, C5): the audit found
     0 of 107,579 rows carried a tier, so the hit-rate per tier — R-CL-14's
     input — could not be computed from this loop's own record. Rows
@@ -530,6 +554,13 @@ def mark(cell, outcome, *, tier=None, family=None, judged=None):
         row["tier"] = tier
     if family is not None:
         row["family"] = family
+    if refusal is not None:
+        # HC-DQ-0: the discriminator as FIELDS, beside the sentence and
+        # never instead of it. Measured 2026-09-25: 23,159 of 28,494
+        # refusal rows carried no extractable status and NONE carried the
+        # vendor, so no gate was computable over either. The sentence stays
+        # for a reader; these are what a gate reads.
+        row["refusal"] = refusal
     with PROGRESS.open("a", encoding="utf-8") as fh:
         fh.write(json.dumps(row, ensure_ascii=False) + "\n")
     if _PRED_SEAM is not None and _PRED_SEAM.is_open(cell):
@@ -984,7 +1015,8 @@ def main() -> None:
                 series = get_bars(spec, interval=hunt_iv,
                                   fetched_on=run_on, refresh=refresh)
             except IntradayUnavailable as exc:
-                mark(iv_key, f"vendor-blocked: {str(exc)[:90]}")
+                mark(iv_key, f"vendor-blocked: {str(exc)[:90]}",
+                     refusal=_refusal_row(exc, sym, hunt_iv))
                 continue
             except Exception as exc:
                 # The MESSAGE, not just the class name. Until 2026-09-24 this
@@ -997,7 +1029,8 @@ def main() -> None:
                 # TRANSIENT one (429: we asked too fast). That distinction
                 # must exist before anything records an availability verdict,
                 # or a rate limit becomes a permanent blacklist.
-                mark(iv_key, f"no data: {type(exc).__name__}: {str(exc)[:90]}")
+                mark(iv_key, f"no data: {type(exc).__name__}: {str(exc)[:90]}",
+                     refusal=_refusal_row(exc, sym, hunt_iv))
                 continue
             if sym in TRUNCATE:
                 series = [(d, p) for d, p in series

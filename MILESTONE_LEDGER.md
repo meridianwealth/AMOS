@@ -48609,3 +48609,140 @@ persistence and reports any id still dated);
 `tests/test_health_spec_requirements.py` (two assertions updated by
 identity); `MILESTONE_LEDGER.md` (this addendum); vault
 `05-build/open-items.md` (row B01).
+
+---
+
+## Addendum 418 — HC-DQ-0 BUILT (register B02): the refusal discriminator persisted as FIELDS. 81% of 28,494 refusal rows carried no status at all and NONE carried the vendor; the 2026-09-24 fix had put the status into PROSE, which is progress and is not a field. The vendor comes from ONE declaration, break-tested against the branch `get_bars` really takes (2026-09-25)
+
+### 1. THE GAP, NAMED BEFORE BUILDING (R3)
+
+**What is missing:** a refusal is recorded as a sentence. Nothing carries the
+vendor, the status or the body code as FIELDS, so no gate below is computable
+over them.
+
+**What the system does today**, measured over
+`data/loop_state/bg_progress.jsonl`:
+
+      141,718   progress rows
+       28,494   refusal rows (26,383 "no data", 2,111 "vendor-blocked")
+       23,159   carrying NO extractable HTTP status — **81%**
+            0   carrying the vendor, anywhere
+
+The 2026-09-24 handler fix (addendum 383) stopped discarding the exception
+MESSAGE, so newer rows read *"no data: HTTPError: HTTP Error 400: Bad
+Request"* instead of *"no data: HTTPError"*. **That put the status into
+PROSE.** It is real progress and it is not a field: anything computing over
+it would be parsing English, which is the language judgement `REG-35e`'s
+break-test refuted two rows ago.
+
+### 2. WHY `body_code` IS IN THE PIN AND NOT AN OPTIONAL EXTRA
+
+Addendum 404 measured it and the build confirms it: **Kraken returns HTTP 200
+with `{"error":["EQuery:Unknown asset pair"]}`** — it does not use HTTP status
+as a fault channel at all, so a status-only record is structurally blind to
+every Kraken fault. Binance adds a third shape: HTTP 200, well-formed body,
+empty list. **Three vendors, three places the refusal lives, and only one of
+them is the status line.** A status-only design never opens the body on a 200
+and therefore cannot see two of the three.
+
+All three are recorded and all three are tested.
+
+### 3. THE VENDOR COMES FROM ONE DECLARATION, AND IT IS BREAK-TESTED
+
+By the time the loop catches the exception it has travelled out of the branch
+that chose the vendor, so the recorder must be told which one refused. **A
+second copy of the routing rule in the loop is R-002's shape** — it would
+drift the first time a vendor moved, invisibly, because both copies would
+still "work".
+
+`market_data.vendor_for` is the one declaration. **And it is asserted against
+the BRANCH `get_bars` actually takes, not against a restatement of the rule**:
+eight cases, with the fetchers instrumented to record which one is reached.
+
+**Break-tested rather than trusted.** Planting `vendor_for` as a constant
+`"eodhd"` turned six tests RED — all four `.CC` intraday cases, the
+constant-detector and the loop row — and the plant was reverted. Eighteen
+tests that pass on the first run are exactly the ones worth attacking.
+
+### 4. IT RECORDS; IT DOES NOT CLASSIFY — THE SCOPE LINE, DRAWN DELIBERATELY
+
+`HC-DQ-1` (register D01) is the four-bucket taxonomy — REFUSAL / THROTTLE /
+QUOTA / FAULT keyed on `(vendor, status, body_code)` — and it is a separate
+row. **A field that has been thrown away cannot be classified later, which is
+why this is the prerequisite; but classifying here would build `HC-DQ-1`
+inside `HC-DQ-0` and leave neither reviewable.**
+
+What this DOES add beyond the pin: an unrecognised exception still produces a
+row, with `classified=False` and its text intact. **"Could not read this" is
+a VALUE, not a missing row** — which is precisely how 23,159 rows came to
+carry nothing at all. And the sentence stays beside the fields rather than
+being replaced by them: replacing it was the tempting move and it would have
+destroyed the only thing those 23,159 historical rows still carry.
+
+### 5. BACKFILL IS IMPOSSIBLE, AND SAYING SO IS PART OF THE BUILD
+
+The 23,159 rows that kept only a class name cannot be repaired: the status
+and the body were never read, so nothing exists to recover them from. This
+works FORWARD — the same honest floor `REG-36b` records for the done index,
+and what the register row's own blocked-on field already called *"the
+backfill-impossible note."*
+
+### 6. THE PRE-ADOPTION CHECKLIST, ANSWERED
+
+      reused holdout / hindsight labels /
+      small N / uncounted trials             n/a - nothing is fitted; the
+                                             four figures in S1 are one
+                                             count each over the full file
+      cost differences                       n/a
+      a settled ruling it re-opens           none
+      a module it duplicates                 none, and deliberately: the
+                                             vendor is read from
+                                             `adaptive_apex/data_vendors/market_data.py`'s
+                                             own routing rather than
+                                             re-derived, and the taxonomy
+                                             that would classify these
+                                             fields is left to `HC-DQ-1`
+
+RULINGS: none new.
+
+FILES. `adaptive_apex/data_vendors/refusal.py` (new);
+`adaptive_apex/data_vendors/market_data.py` (`vendor_for`, one declaration);
+`scripts/loop_background.py` (`mark` takes a structured refusal; both
+handlers record one; `_refusal_row` never raises);
+`tests/test_vendor_refusal_record.py` (new, 18 tests, break-tested by
+planting); `MILESTONE_LEDGER.md` (this addendum); vault
+`05-build/open-items.md` (row B02).
+
+*Dated note on addendum 418, 2026-09-25, same day — THE ESTATE'S OWN CONTROL
+FIRED, AND IT WAS RIGHT TO:* the full-suite run turned
+`tests/test_decline_staleness.py` RED because
+`adaptive_apex/data_vendors/refusal.py` arrived in a watched directory after
+the scenario declines were last checked against it. **That is the guard
+built to catch the four stale declines of 2026-08-07 working as designed**,
+and its own docstring forbids the shortcut: *"The fix is to re-read the
+declines, not to re-record the fingerprint. Re-recording without re-reading
+turns this into a formality."*
+
+**The declines were re-read. HARVEST: NIL, and the reason is structural
+rather than a judgement call.** Every decline touching source availability —
+B3-2, B3-3, B3-4, A1-1, A5-4 — runs against
+`adaptive_apex/runtime/source_health.py` and
+`adaptive_apex/runtime/data_integrity.py`, and B3-2 and B3-4 are already
+wired and scoring. The new module has exactly ONE consumer,
+`scripts/loop_background.py`, and serves the research bar-fetch loop.
+**Nothing in `runtime/` reads it and no scenario can reach it**, so no
+decline's antecedent has changed.
+
+**The one that sounds adjacent is B3-3's *staleness-versus-absence*
+distinction, and it is a different layer.** That distinction is wanted in
+the RUNTIME source machine, which decides whether to trade on a recovering
+feed; this module classifies why a historical bar fetch was refused. Same
+words, different layer — and worth writing down, because the words matching
+is exactly how a re-read gets done carelessly in the right direction.
+
+The module is added to `VERIFIED_SURFACE` and the date moved, in that order
+and after the reading rather than instead of it.
+
+RULINGS: none. FILES. `adaptive_apex/scenarios/decline_staleness.py` (the
+re-read recorded on the constant, the module added, the date moved);
+`MILESTONE_LEDGER.md` (this note).

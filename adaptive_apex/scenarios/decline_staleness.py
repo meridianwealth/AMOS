@@ -670,7 +670,28 @@ def surface() -> tuple:
 # this surface since 2026-08-21; this module does not feed it.
 # **Harvest: NIL, checked against the blocked tranche rather than
 # assumed.**
-VERIFIED_ON = "2026-09-22"
+#: ═══════ RE-READ 2026-09-25 — `data_vendors/refusal.py` ARRIVED ═══════
+#:
+#: `HC-DQ-0`'s structured refusal record (vendor, http_status, body_code).
+#: **The declines were RE-READ against it, not the fingerprint re-recorded**
+#: — this file's own control says re-recording without re-reading makes it a
+#: formality, which is the condition it replaces.
+#:
+#: **HARVEST: NIL, and the reason is structural rather than a judgement
+#: call.** Every decline touching source availability — B3-2, B3-3, B3-4,
+#: A1-1, A5-4 — runs against `runtime/source_health.py` and
+#: `runtime/data_integrity.py`, and B3-2 and B3-4 are already wired and
+#: scoring. `data_vendors/refusal.py` has exactly ONE consumer,
+#: `scripts/loop_background.py`, and serves the research bar-fetch loop's
+#: data-quality record. **Nothing in `runtime/` reads it and no scenario
+#: reaches it**, so no decline's antecedent has changed.
+#:
+#: The one decline whose gap sounds adjacent is B3-3's *staleness-versus-
+#: absence distinction*. That distinction is wanted in the RUNTIME source
+#: machine, which decides whether to trade on a recovering feed; this module
+#: classifies why a historical bar fetch was refused. Same words, different
+#: layer, and the scenario cannot reach the new module to use it.
+VERIFIED_ON = "2026-09-25"
 VERIFIED_SURFACE = (
     #: ═══════ `data_vendors/` ENTERS THE SURFACE, 2026-08-21 ═══════
     #: Twelve modules become visible at once because the DIRECTORY was added,
@@ -710,6 +731,7 @@ VERIFIED_SURFACE = (
     "data_vendors/order_book.py",
     "data_vendors/pit_reconstructor.py",
     "data_vendors/quality_checks.py",
+    "data_vendors/refusal.py",               # arrived 2026-09-25, harvest NIL
     "data_vendors/registry.py",
     "data_vendors/storage.py",
     "data_vendors/verification_gate.py",

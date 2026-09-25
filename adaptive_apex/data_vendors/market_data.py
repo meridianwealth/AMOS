@@ -266,6 +266,31 @@ def _eodhd_intraday(symbol: str, interval: str, *, fetched_on: str,
                 "October 2020 start"}, indent=1), encoding="utf-8")
     return series
 
+#: WHICH VENDOR SERVES THIS REQUEST — ONE DECLARATION, TWO READERS.
+#:
+#: `get_bars` below routes by these same three rules, and `HC-DQ-0`'s refusal
+#: recorder needs the answer at the CATCH site, where the exception has
+#: travelled out of the branch that chose the vendor. A second copy of the
+#: rule in the loop would be R-002's shape and would drift the first time a
+#: vendor moved, so there is one function and
+#: `tests/test_vendor_refusal_record.py` asserts it agrees with the branch
+#: `get_bars` actually takes rather than with a restatement of it.
+VENDORS = ("eodhd", "binance")
+
+
+def vendor_for(symbol: str, interval: str) -> str:
+    """The vendor `get_bars` will use for this (symbol, interval).
+
+    Crypto (`*.CC`) intraday is Binance, including the 4h and 8h intervals
+    that are RESAMPLED from Binance's 1h and therefore refuse at Binance.
+    Everything else is EODHD - daily for every asset, and intraday for
+    everything that is not `.CC`.
+    """
+    if interval == "1d":
+        return "eodhd"
+    return "binance" if (symbol or "").strip().upper().endswith(".CC")         else "eodhd"
+
+
 def get_bars(spec: dict, *, interval: str, fetched_on: str,
              refresh: bool = False) -> list:
     """Bars at any supported interval — the timeframe-agnostic entry
