@@ -48,7 +48,8 @@ from typing import Dict, Iterable, List, Optional, Sequence, Set, Tuple
 
 from . import HEALTH_DATA_DIR
 from .finding import (DECISION_KEYS, DECISION_TAXONOMY, GAP_CLASSES,
-                      Finding, FindingMalformed, REQUIRED_VERIFICATION)
+                      Finding, FindingMalformed, REQUIRED_VERIFICATION,
+                      stable_finding_id)
 from .graphs import MeasuredDependencyGraph, TraceabilityMatrix
 from .ledger import CheckReceipt
 
@@ -209,7 +210,7 @@ def capability_finding(run_on: str, name: str, gap_class: str,
     the record layer itself (finding.py validates); this helper only fills
     the envelope every capability finding shares."""
     return Finding(
-        finding_id=f"F-{run_on}-CAP-{name.replace('/', '_')[:60]}",
+        finding_id=stable_finding_id("CAP", name[:60]),
         run_on=run_on, seed=None, component_no=component_no,
         component_label=component_label, loop=loop, lens="CAPABILITY",
         symptom=symptom, question_ids=[f"CAP.{gap_class}"],

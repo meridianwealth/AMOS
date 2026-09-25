@@ -30,7 +30,7 @@ from dataclasses import dataclass, field
 from typing import Callable, Dict, List, Optional, Sequence, Tuple
 
 from .. import HEALTH_DATA_DIR
-from ..finding import Finding, REQUIRED_VERIFICATION
+from ..finding import Finding, REQUIRED_VERIFICATION, stable_finding_id
 from ..ledger import CheckReceipt
 
 HALT_BOARD_BASENAME = "halt_board.json"
@@ -153,7 +153,7 @@ def run_grounded_check(run_on: str, emitter: str, component_no: int,
     if verdict.outcome == "RED":
         board.halt(emitter, "; ".join(verdict.failures[:3]))
         finding = Finding(
-            finding_id=f"F-{run_on}-GROUNDED-{emitter}",
+            finding_id=stable_finding_id("GROUNDED", emitter),
             run_on=run_on, seed=None, component_no=component_no,
             component_label=component_label, loop=loop, lens="GROUNDED",
             symptom="output cites a record that does not exist or "

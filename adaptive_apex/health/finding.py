@@ -20,10 +20,59 @@ from __future__ import annotations
 
 import json
 import os
+import re
 from dataclasses import dataclass, field, asdict
 from typing import List, Optional
 
 from . import CHECKERS, HEALTH_DATA_DIR
+
+#: A DATE ANYWHERE IN A FINDING ID — `HC-39a`'s defect, made detectable.
+#:
+#: MEASURED 2026-09-25 over `data/health/harness_ledger.jsonl`: **not one
+#: finding id has ever been seen on two different run days — 0 of 536**, and
+#: the date in the id equalled the run date on 536 of 536 sightings. That is
+#: not evidence that defects do not recur. It is proof that recurrence was
+#: structurally unrepresentable: a date in the key keys the finding on the
+#: defect AND THE DAY, so every night the same defect is reborn at age zero,
+#: nothing can age, escalation can never trigger, and one closure cannot shut
+#: a recurring finding.
+#:
+#: **It DETECTS; it does not raise.** 692 of the 730 rows already on disk
+#: carry a dated id and must keep replaying — a validator that refused them
+#: would break the store this record layer exists to serve. The enforcement
+#: is a static test over the construction sites, which is where a new one
+#: would be written.
+DATE_IN_ID = re.compile(r"\d{4}-\d{2}-\d{2}")
+
+#: Anything that would make an id unstable across machines or runs.
+_ID_UNSAFE = re.compile(r"[^A-Za-z0-9._:-]+")
+
+
+def stable_finding_id(kind: str, *parts: str, limit: int = 80) -> str:
+    """A finding id keyed on the DEFECT and nothing else.
+
+    `CLAUDE.md` already states the intended design — *"ids keyed on the
+    defect"* — and `receipt_findings.finding_id_for` already implements it
+    for the mechanical path. **This is that same key, made shared**, because
+    five other construction sites built their own with the run date in it.
+
+    The research says the same thing and says it as an identity rule:
+    Prometheus identifies an alert by a fingerprint of its LABEL SET, where
+    `Fingerprint()` *"returns a unique hash for the alert"*, and the
+    observation time is not part of it. The cost of getting it wrong is
+    precision: Google's SRE Workbook puts the failure plainly — *"you could
+    receive up to 144 alerts per day every day, not act upon any alerts, and
+    still meet the SLO."* Here it is 692 rows for 64 defects.
+
+    **The standard objection to a stable id — that it hides a defect
+    recurring after closure — is already answered in this estate** rather
+    than by argument: `closure_chain.py` carries `reopen_count` and reopens
+    an order on the opposite verdict. Identity is stable; recurrence is
+    counted.
+    """
+    body = "-".join(_ID_UNSAFE.sub("_", p) for p in parts if p)
+    return f"F-{kind}-{body}"[:limit]
+
 
 #: Fix classes, verbatim from the spec's runbooks block.
 FIX_CLASSES = ("I", "D", "R", "C", "G")
@@ -124,6 +173,13 @@ class Finding:
     pit_context: Optional[str] = None
     expected_vs_actual: Optional[list] = None
     candidate_causes: Optional[list] = None
+    #: HC-39a: on how many DISTINCT RUN DAYS this defect has been seen.
+    #: A number, not prose. `receipt_findings` already computed it and spent
+    #: it inside a sentence — *"AMBER persisted N run day(s)"* — so `39b`'s
+    #: escalation would have had to parse English to read a count, which is
+    #: the language judgement `REG-35e`'s break-test refuted. None means
+    #: UNCOUNTED, and it is never silently read as 1.
+    persistence: Optional[int] = None
 
     def __post_init__(self) -> None:
         if self.lens not in CHECKERS:

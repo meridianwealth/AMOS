@@ -156,8 +156,13 @@ def test_the_report_files_g8_with_a_spec_anchor_locator_and_refuses_an_empty_der
         "2026-09-18", repo, out_relpath="out/sr.json")
     assert receipts[0].question_id == "H35a.requirements" and receipts[0].outcome == "AMBER"
     ids = {f.finding_id for f in findings}
-    assert "F-2026-09-18-CAP-spec-req-creation.ruling.R-CL-15" in ids
-    assert "F-2026-09-18-CAP-spec-req-testing.ruling.T-R17" in ids
+    # HC-39a, 2026-09-25: the run date has left the finding id. These two
+    # assertions pinned `F-2026-09-18-CAP-spec-req-...`, which is the defect
+    # that row exists to close — a date in the key keys the finding on the
+    # defect AND THE DAY, so the same gap was reborn at age zero every night
+    # and nothing could ever age or close. Updated by identity, not by range.
+    assert "F-CAP-spec-req-creation.ruling.R-CL-15" in ids
+    assert "F-CAP-spec-req-testing.ruling.T-R17" in ids
     assert not any("T-R5" in i for i in ids), "a withdrawn ruling was filed"
     f = next(f for f in findings if f.finding_id.endswith("R-CL-15"))
     assert f.gap_class == "G8" and f.locator is not None

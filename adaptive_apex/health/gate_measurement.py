@@ -51,7 +51,7 @@ from __future__ import annotations
 from dataclasses import dataclass
 from typing import Dict, List, Optional, Sequence
 
-from .finding import Finding, REQUIRED_VERIFICATION
+from .finding import Finding, REQUIRED_VERIFICATION, stable_finding_id
 from .ledger import CheckReceipt
 
 #: The recommendation vocabulary (H45's ruled list). RECOMMENDATIONS,
@@ -146,7 +146,7 @@ def recommend(run_on: str, m: GateMeasurement, mode: str,
             "recommendation refused: the gate is unmeasured — a "
             "recommendation without measurement is an opinion (H45)")
     return Finding(
-        finding_id=f"F-{run_on}-CAP-gate-{m.gate}-{mode}",
+        finding_id=stable_finding_id("CAP", "gate", str(m.gate), mode),
         run_on=run_on, seed=None, component_no=30,
         component_label="Judge gates 1–5", loop="CREATION LOOP",
         lens="CAPABILITY",

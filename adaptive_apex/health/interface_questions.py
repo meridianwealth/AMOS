@@ -31,7 +31,7 @@ from __future__ import annotations
 from dataclasses import dataclass
 from typing import Dict, Iterable, List, Optional, Sequence, Set, Tuple
 
-from .finding import Finding, REQUIRED_VERIFICATION
+from .finding import Finding, REQUIRED_VERIFICATION, stable_finding_id
 from .graphs import LineageEvent, MeasuredDependencyGraph
 from .ledger import CheckReceipt
 
@@ -142,7 +142,7 @@ def boundary_findings(run_on: str, graph: MeasuredDependencyGraph,
     def add(kind: str, task: str, fact: str, symptom: str,
             decision: dict) -> None:
         f = Finding(
-            finding_id=f"F-{run_on}-CAP-{kind}-{task}-{fact}"[:80],
+            finding_id=stable_finding_id("CAP", kind, task, fact),
             run_on=run_on, seed=None, component_no=48,
             component_label="Shared truth layer", loop="CROSS-CUTTING",
             lens="CAPABILITY", symptom=symptom,

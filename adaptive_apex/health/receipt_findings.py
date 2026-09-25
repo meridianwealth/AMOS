@@ -135,6 +135,10 @@ def finding_from_receipts(group: Sequence[CheckReceipt], days: Sequence[str]
                     f"{', '.join(qids)})")
     return Finding(
         finding_id=finding_id_for(lead),
+        #: HC-39a: the count this function already computed, now a FIELD.
+        #: It was spent inside `likely_cause`'s prose and nowhere else, so
+        #: 39b's escalation would have had to parse English to read it.
+        persistence=n,
         run_on=days[0],
         seed=lead.seed,
         component_no=lead.component_no,

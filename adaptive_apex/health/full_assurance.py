@@ -445,6 +445,22 @@ def run_full_assurance(run_on: str, root: str = ".",
         from .graphs import LineageRecorder, MeasuredDependencyGraph
         from .work_orders import WorkOrderQueue, group_by_origin
         found = section_state.get("findings", [])
+        # HC-39a: count the recurrence the stable id now makes countable.
+        # WITHOUT THIS the fix trades one bug for its mirror image — with
+        # the date gone, a recurring defect is filed once and then silently
+        # skipped by the `known` test below, with no record it came back.
+        from .finding_persistence import dated_ids, with_persistence
+        from .ledger import HarnessLedger
+        try:
+            found = with_persistence(
+                found, HarnessLedger(root=health_root).receipts())
+        except Exception as exc:                               # pragma: no cover
+            v9_lines["persistence_uncounted"] = str(exc)
+        still_dated = dated_ids(found)
+        if still_dated:
+            # Reported, never silently accepted: a dated id is a sixth
+            # construction site and it re-files nightly until it is fixed.
+            v9_lines["findings_with_dated_ids"] = still_dated[:10]
         store = FindingStore(root=health_root)
         known = {f.finding_id for f in store.findings()}
         fresh = [f for f in found if f.finding_id not in known]

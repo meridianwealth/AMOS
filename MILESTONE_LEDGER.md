@@ -48448,3 +48448,164 @@ RULINGS: none. FILES. `adaptive_apex/governance/done_index.py` (the fourth
 state and the stated limit); `tools/done_index.py` (it counts);
 `tests/test_done_index.py` (13 tests; the plant re-pointed);
 `MILESTONE_LEDGER.md` (this note).
+
+---
+
+## Addendum 417 — HC-39a BUILT (register B01, Wave 1's keystone): NOT ONE FINDING ID IN THE LEDGER HAS EVER BEEN SEEN ON TWO RUN DAYS — 0 of 536 — which is not evidence that defects do not recur but proof that recurrence was unrepresentable. The design was never in question: the estate already had the key and five call sites did not use it. Removing the date alone would have traded the bug for its MIRROR IMAGE (2026-09-25)
+
+### 1. THE GAP, NAMED BEFORE BUILDING (R3)
+
+**What is missing:** a finding's identity is keyed on the defect AND the day
+it was noticed.
+
+**What the system does today in its absence**, measured 2026-09-25 rather
+than argued:
+
+      0 of 536        finding ids on `data/health/harness_ledger.jsonl` ever
+                      seen on TWO different run days
+      536 of 536      sightings where the id's date equalled the run date
+      692 of 730      findings on disk carrying a dated id
+      64              distinct defects those 692 rows actually are
+      1 of 635        findings that have ever CLOSED (the row's own figure)
+
+**The first number states the defect more sharply than the row does.** It is
+not evidence that defects do not recur. **It is proof that recurrence was
+structurally unrepresentable** — the ledger was recording it faithfully, night
+after night, into a key that could not express it.
+
+### 2. THE RESEARCH, GRADED — AND IT SETTLED NOTHING, BECAUSE NOTHING WAS OPEN
+
+**[A] Prometheus common model.** An alert's identity is a fingerprint of its
+LABEL SET: `Fingerprint()` *"returns a unique hash for the alert. It is
+equivalent to the fingerprint of the alert's label set."* The observation
+time is not part of it.
+
+**[A] Google SRE Workbook, "Alerting on SLOs."** The cost of getting it
+wrong, stated as precision: *"you could receive up to 144 alerts per day
+every day, not act upon any alerts, and still meet the SLO."* Precision is
+*"100% if every alert corresponds to a significant event."* Here: 692 rows
+for 64 events.
+
+**[A, THE OTHER WAY] The standard objection to a stable identity** is that it
+hides a defect RECURRING AFTER CLOSURE — closed once, the returning defect
+resolves to a closed record and disappears. **In this estate that objection
+is already answered in code rather than by argument:**
+`adaptive_apex/health/closure_chain.py` carries `reopen_count` and reopens an
+order on the opposite verdict. Identity is stable; recurrence is counted.
+
+**THE THREE-SOURCE RECONCILIATION, AND THERE IS NO DISAGREEMENT TO RESOLVE.**
+`CLAUDE.md` already states the intended design — *"ids keyed on the defect"*.
+`adaptive_apex/health/receipt_findings.py` already IMPLEMENTS it, and has all
+along: `F-MECH-{checker}-{defect_key}`, date-free, 30 rows of it on disk.
+**This was never a design question. It is an unused seam** — five other
+construction sites built their own key with the run date in it, and the one
+correct implementation sat beside them.
+
+### 3. **REMOVING THE DATE ALONE WOULD HAVE TRADED THE BUG FOR ITS MIRROR IMAGE**
+
+This is the finding worth carrying forward, and it nearly shipped.
+
+`adaptive_apex/health/full_assurance.py` persists a finding only when its id
+is not already `known`. With a date in the key every night's finding was new,
+so 692 rows accumulated for 64 defects. **With the date removed and nothing
+else changed, the opposite failure appears:** the defect is filed on the first
+night and silently SKIPPED on every night after, with no record that it
+recurred at all.
+
+**One invisible failure traded for another, with the opposite cause.** So
+recurrence is COUNTED, and the row's pin says so in as many words — *"ONE id
+and ONE work order whose persistence count is 2."*
+
+**The sightings record already existed.** No new store: the harness ledger
+already carries a receipt per check per night, and a receipt already carries
+the `finding_id` it raised — 1,130 such rows on 536 ids. Persistence is a
+GROUP-BY over a ledger the estate already keeps. What made it unreadable was
+the key, not the data.
+
+### 4. A NUMBER, NOT A SENTENCE
+
+`receipt_findings.finding_from_receipts` already computed this count and
+spent it inside a prose string — *"AMBER persisted N run day(s)"* — and
+nowhere else. **`HC-39b`'s escalation reads persistence to choose a rung, so
+it would have had to parse English to read a count**, which is exactly the
+language judgement `REG-35e`'s break-test refuted yesterday.
+
+`Finding.persistence` is now an integer field. **`None` means UNCOUNTED and
+is never silently read as 1** — an id the ledger has never carried has not
+been seen zero times, it has not been measured, and reporting 0 would assert
+a defect is gone.
+
+**Distinct DAYS, not receipts.** Measured: one defect raised fourteen
+receipts in a single night under different question ids. Counting receipts
+would have read one night as a fortnight and fired the rung above it on a day
+that never happened.
+
+### 5. **THE HAND-WRITTEN LIST OF SITES WAS WRONG: FIVE NAMED, SIX EXISTED**
+
+The static check first carried a list of the five modules that build a
+finding id. A sweep of the package found a **sixth** —
+`adaptive_apex/health/checkers/grounded.py` building
+`F-{run_on}-GROUNDED-{emitter}`, outside the list and therefore outside the
+check.
+
+**A hand-written list of the places a defect can occur is the same thing as a
+hand-maintained DONE list, and it fails the same way.** `CLAUDE.md` states
+the principle for the capability inventory: *"unlike a written list it cannot
+go stale and tell you the opposite."* The check now SCANS the package, and a
+companion test asserts the scan reaches real code — a scan matching nothing
+would report a clean package, which is the zero this estate has learned not
+to trust.
+
+### 6. THE ENFORCEMENT IS STATIC, AND THE REASON WAS MEASURED NOT ASSUMED
+
+A runtime validator refusing a dated id would break the store: 692 rows on
+disk carry one and `FindingStore.findings()` reconstructs every one of them
+for the nightly dedupe. **The decision is vindicated by what the suite did:**
+of every test in the estate, **exactly two assertions broke** — both in
+`tests/test_health_spec_requirements.py`, both pinning the old dated id, both
+updated BY IDENTITY and annotated in place. Three other test modules
+construct Findings with dated ids as fixtures and still pass, which is
+precisely the property a runtime validator would have destroyed.
+
+      tests/test_finding_id_is_stable.py    15 collected / 15 passed, then
+                                            12 / 12 after the list became a
+                                            scan: the five-site parametrize
+                                            collapsed to one test (-4) and
+                                            one probe was added (+1)
+
+### 7. THE PRE-ADOPTION CHECKLIST, ANSWERED
+
+      reused holdout / hindsight labels /
+      small N / uncounted trials           n/a - nothing is fitted; the four
+                                           figures in S1 are one count each
+                                           over the full ledger
+      cost differences                     n/a
+      a settled ruling it re-opens         none. `HC-39b`'s THRESHOLDS are a
+                                           ruling and are NOT taken here -
+                                           this builds the count the ladder
+                                           will read, and names no rung
+      a module it duplicates               **it deliberately does not.**
+                                           `receipt_findings.finding_id_for`
+                                           already had the key; the five
+                                           sites now share it rather than
+                                           gaining a sixth. The sightings
+                                           reader adds no store - it reads
+                                           `adaptive_apex/health/ledger.py`
+
+RULINGS: none new, and one deliberately not taken: `HC-39b`'s escalation
+thresholds are a ruling, so this builds the count and names no rung.
+
+FILES. `adaptive_apex/health/finding.py` (`stable_finding_id`, `DATE_IN_ID`,
+and `persistence` as a field); `adaptive_apex/health/finding_persistence.py`
+(new); `adaptive_apex/health/capability.py`,
+`adaptive_apex/health/gate_measurement.py`,
+`adaptive_apex/health/interface_questions.py`,
+`adaptive_apex/health/opportunity_replay.py`,
+`adaptive_apex/health/checkers/grounded.py` (six construction sites onto the
+shared key); `adaptive_apex/health/receipt_findings.py` (the count it already
+had, as a field); `adaptive_apex/health/full_assurance.py` (counts
+persistence and reports any id still dated);
+`tests/test_finding_id_is_stable.py` (new);
+`tests/test_health_spec_requirements.py` (two assertions updated by
+identity); `MILESTONE_LEDGER.md` (this addendum); vault
+`05-build/open-items.md` (row B01).

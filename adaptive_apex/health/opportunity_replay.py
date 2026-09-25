@@ -42,7 +42,7 @@ from typing import Callable, Dict, List, Optional, Sequence, Tuple
 
 from . import HEALTH_DATA_DIR
 from .capability import capability_receipt
-from .finding import Finding, REQUIRED_VERIFICATION
+from .finding import Finding, REQUIRED_VERIFICATION, stable_finding_id
 from .ledger import CheckReceipt
 
 OPPORTUNITY_LIST_BASENAME = "opportunity_list.json"
@@ -201,7 +201,7 @@ class OpportunityReplay:
         — only Hussain can provide the qualifying-move definition and the
         seed list (H37; s7.1 of the fold-in)."""
         return Finding(
-            finding_id=f"F-{run_on}-CAP-opportunity-list-owed",
+            finding_id=stable_finding_id("CAP", "opportunity-list-owed"),
             run_on=run_on, seed=None, component_no=50,
             component_label="Harness itself", loop="CROSS-CUTTING",
             lens="CAPABILITY",
@@ -239,7 +239,8 @@ class OpportunityReplay:
                 "unmeasured — awaiting ruled opportunity list (fix class "
                 "I; surfaced as a work order)",
                 inputs_note=f"missing: {self.list_path}",
-                finding_id=f"F-{run_on}-CAP-opportunity-list-owed")],
+                finding_id=stable_finding_id(
+                    "CAP", "opportunity-list-owed"))],
                 [self.block_finding(run_on)], [])
         receipts: List[CheckReceipt] = []
         findings: List[Finding] = []
@@ -279,7 +280,8 @@ class OpportunityReplay:
             detail = (f"{o.opportunity_id} first lost at {t.first_lost} "
                       f"({t.gap_class}: {t.states[-1].quantity})")
             f = Finding(
-                finding_id=f"F-{run_on}-CAP-replay-{o.opportunity_id}",
+                finding_id=stable_finding_id(
+                    "CAP", "replay", str(o.opportunity_id)),
                 run_on=run_on, seed=None, component_no=50,
                 component_label="Harness itself", loop="CROSS-CUTTING",
                 lens="CAPABILITY", symptom=detail,
