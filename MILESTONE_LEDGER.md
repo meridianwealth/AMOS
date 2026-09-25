@@ -47101,3 +47101,48 @@ recorded, one ordering rule (external lead time first) named.
 FILES. `MILESTONE_LEDGER.md` (this addendum); vault
 `05-build/open-items.md` (`HC-CAP` added, three edges folded into their rows)
 and `05-build/cost-and-paper-build-order.md` (the global sequence).
+
+*Dated note appended to addendum 410, 2026-09-25, same day — found by CHECKING
+rather than by claiming:* Hussain asked whether tiers 1-3 are ordered for a
+new session. **Verified mechanically instead of answered: 55 of 56 live rows
+resolve to a position in the sequence above. `GOV-Q7` did not**, and the
+reason is worth more than the fix.
+
+**`GOV-Q7` IS NOT ONE ITEM AND ITS OWN BLOCKED-ON SAYS SO — it reads "per
+row".** It bundles four singletons:
+
+      (i)   scenario code collision (D/E/G family codes clash with design codes)
+      (ii)  80bps is a measured FLOOR, commission only, not a central estimate
+      (iii) the kill-switch is built but UNWIRED
+      (iv)  coverage 7 of 136; "3 of 5 signatures"
+
+**A bundle cannot take a position in a sequence, because its four parts have
+four different owners and four different prerequisites.** That is the same
+shape as the eighteen legacy rows, which `GOV-AUDIT` already excludes for the
+same reason — and it is why the mechanical check found it when reading did
+not.
+
+  **AND TWO OF THE FOUR ARE ALREADY ELSEWHERE, ONE OF THEM STALE:**
+  * **(iv) is contradicted by `GOV-SIGN`**, which records **THREE signatures,
+    not five** (addendum 399). GOV-Q7 still carries the superseded figure.
+  * **(iii) is the BUILT-AND-UNWIRED family** — the same pattern as
+    `CP-RECON` (a reconciler instantiated only in tests) and `CP-SESSION`
+    (session state resolved and never enforced). **Three instances now, and
+    the third was found this same day.** It belongs with them, not in a
+    governance bundle.
+  * **(ii) is touched by addendum 405's measurement** — Kraken's spread is
+    0.012 bps against 160 bps of commission, so "commission only" is very
+    nearly the whole cost there; the FLOOR framing is right and its
+    materiality is now quantified.
+
+  **PLACEMENT, therefore: `GOV-Q7` is SPLIT before it is sequenced, and the
+  split is a governance act because the bundle is Hussain's.** Until then it
+  sits on his track **after `GOV-AUDIT`**, since both are "a bundle needing
+  adjudication before it can be worked" and neither blocks anything on the
+  engineering track.
+
+  **The check that found this is now the standing form of the question.** "Is
+  the list ordered?" is answerable mechanically — every live row id must
+  resolve to a position — and answering it from memory is what would have
+  returned a confident yes. **56 rows, 55 placed, and the one gap was a row
+  that cannot be placed as written.**
