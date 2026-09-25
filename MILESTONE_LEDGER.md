@@ -46627,3 +46627,120 @@ and a sequencing recommendation.
 
 FILES. **Nothing changed in `adaptive_apex/`, `scripts/` or `tests/`** —
 the reproduction was in-memory and restored. One scratchpad script.
+
+
+## Addendum 408 — FOUR PERMISSIONS RECORDED, NOTHING BUILT: Hussain's blessing on REG-35d and REG-37, and his ratification of the CLAUDE.md Standing-rules append for REG-35a and REG-35b — with the authorised text carried VERBATIM so the build does not re-litigate what was permitted (2026-09-25)
+
+Hussain, 2026-09-25: **"in Cluster A, you have my blessing for 35d and 37"**,
+then — on whether appending 35a/35b to CLAUDE.md needs his permission
+(answered: yes, the Standing rules are ratification, not an edit) —
+**"ratified"**, then **"dont build on those just record my blessings and
+ratifications so when we start building you have the permissions."**
+
+**This addendum is a PERMISSIONS RECORD. No code, no CLAUDE.md write, no
+register migration.** It exists so that the session which does build these
+finds the authority already on the dated, git-tracked record and does not
+re-raise it — R2's "check the record for an existing disposition before
+raising a ruling; if one exists, do not re-ask."
+
+### WHY THE AUTHORISED TEXT IS CARRIED HERE VERBATIM
+
+A blessing recorded as *"35a is approved"* authorises a summary, and the
+summary is not what goes into the file. The standing rule that will be
+appended is reproduced below in the form authorised, so the build is a
+transcription rather than a fresh act of judgement. **Source is addendum
+390, read 2026-09-25 rather than recalled.**
+
+### PERMISSION 1 — `REG-35a` + `REG-35b`: RATIFIED FOR APPEND TO CLAUDE.md's STANDING RULES
+
+**The gap it closes, stated:** CLAUDE.md carries four before-you-act rules,
+governing a BUILD claim, an ABSENCE claim, a DOCUMENT claim and a RULING
+claim. **None governs a DEFECT claim — "this is wrong".** Four of the six
+false alarms of 2026-09-24 were defect claims, which is why diligence did
+not help: no rule was being broken, because none existed.
+
+**THE ROUTING (35a), AUTHORISED — read in order, stop at the step that
+answers:**
+
+      1  our own cached data, before any literature
+      2  the failing thing's OWN docstring
+      3  the provenance AND ITS SCOPE
+      4  who CONSUMES the value
+      5  the store that records what actually happened
+      6  the ledger
+      7  only then external research
+
+**THE THREE CLAUSES (35b), AUTHORISED** — each found by running the routing
+against real defects, not by reasoning about it, because **a routing rule
+that always finds an explanation becomes a rule that explains away real
+bugs:**
+
+      (a) a contradiction between two owners IS the finding, not a
+          question about which owner is right
+      (b) silence is not an explanation — the steps returning nothing is a
+          defect claim SURVIVING, not one answered
+      (c) **THE LOAD-BEARING ONE: a declared gap explains the ABSENCE of a
+          measurement, NEVER THE VALUE of one.** "interim, UNMEASURED"
+          says no measurement exists and places no bound on the error
+
+  **Clause (c) is the one that was PAID FOR.** The fx-cross figures were
+  declared *"interim, UNMEASURED"*, which read as known-not-broken at step
+  3 — and they were roughly five times too wide, carrying four live paper
+  strategies (addenda 385, 387). Without (c) the routing would have LOST
+  them.
+
+  **THE HONEST LIMIT, CARRIED WITH THE PERMISSION:** the routing was
+  validated on the alarms that produced it, which cannot prove it. Its real
+  test is the next false alarm, and the measure is whether that addendum
+  can name which step was skipped. **Recorded so a future session holds it
+  to that rather than to the confidence of the session that wrote it.**
+
+### PERMISSION 2 — `REG-35d`: BLESSED
+
+A defect claim is **MALFORMED without its file and its quote**, in the same
+breath as the claim — R1's form requirement extended from figures to defect
+claims. A claim whose basis arrives later is one nobody can check at the
+moment it is used to STOP work.
+
+  **Already in force by practice since 2026-09-24** (the row's own text:
+  applied to every claim regardless of ratification). The blessing makes the
+  practice authorised rather than merely habitual, which matters because a
+  habit is not inherited by the next session and a ratified rule is.
+
+### PERMISSION 3 — `REG-37`: BLESSED
+
+ONE register, with owner / tier / workstream as COLUMNS. Migration started
+2026-09-24; the open part was never the schema but **whether the other two
+files become RENDERS of the register or are retired.** The blessing
+authorises finishing it either way; the choice between render and retirement
+is engineering's, and whichever is chosen the register stays the single
+place a row lives.
+
+### WHAT IS NOW AUTHORISED, AND WHAT STILL IS NOT
+
+      AUTHORISED   appending the routing and the three clauses to
+                   CLAUDE.md's Standing rules as the DEFECT-claim rule,
+                   in the form above
+      AUTHORISED   the malformed-claim form requirement
+      AUTHORISED   finishing the single-register migration
+      NOT DONE     none of it. No file was written in this act.
+      STILL NOT    the GRADE on J1-3 (item 34 rule 3), and HC-DQ-5b's
+                   thresholds, which are deferred to measurement rather
+                   than awaiting a ruling
+
+  **AND THE APPEND ITSELF CARRIES ONE HAZARD WORTH NAMING BEFORE IT IS
+  MADE.** CLAUDE.md is append-only and its own checker reads every
+  backticked span carrying a slash or a code suffix as a PATH, refusing one
+  that does not resolve — and by its own docstring it does not exempt
+  struck text. Two commits have already been paid for that (2026-09-19 and
+  2026-09-22, the latter passing only because a piped run returned the
+  pipe's exit code). **The build runs the checker BEFORE committing, not
+  after.**
+
+RULINGS: none outstanding from this act. Four permissions granted and
+recorded; the authorised text carried verbatim so the build transcribes
+rather than re-decides.
+
+FILES. `MILESTONE_LEDGER.md` (this addendum) and vault
+`05-build/open-items.md` (four rows re-stated as authorised). **CLAUDE.md
+deliberately untouched.**
