@@ -48944,3 +48944,117 @@ RULINGS: none. Nothing is claimed built.
 
 FILES. `MILESTONE_LEDGER.md` (this addendum). No code, no register row
 change — `HC-CAP` stays OPEN.
+
+---
+
+## Addendum 421 — HC-CAP BUILT (register C01): the disclaimer was SELF-FULFILLING. "Vindication unmeasured" was written into the one sentence attribution was parsed from, so the lens announced its rate was unmeasured in the very words that guaranteed it could never be measured — 355 of 730 findings, 49%, unattributable. And the blocker addendum 420 recorded DID NOT EXIST (2026-09-26)
+
+### 1. THE BLOCKER I STOPPED ON HAD ALREADY BEEN RESOLVED BY THE RECORD
+
+Addendum 420 stopped this build one row short, recording that it needed a
+decision: the CAPABILITY lens has no runbook entry, so one would have to be
+declared or the vindication measured some other way — *"a choice that touches
+the health checker's runbook vocabulary."*
+
+**There was no choice to make.** `adaptive_apex/health/runbooks.py` carries
+**21 entries, not the 18 its own docstring claims**, and entry 19's fix class
+reads *"by gap class (G1 R / G2 D / G3-G4 C / G5-G12 G or I)"*. **The entry
+already declares that it covers G1 through G12.** Attributing gap-class
+findings to it reads what is written; it amends nothing.
+
+**That is R2 failing in my own hands** — *"check the record for an existing
+disposition before raising a ruling"* — and it cost a stop. Recorded because
+the stop is on the record and the reason for it was wrong.
+
+### 2. THE DEFECT, AND IT IS SHARPER THAN THE ROW
+
+`adaptive_apex/health/closure_chain.py`'s `runbook_entry_of` attributed a
+finding to a runbook entry by grepping `"runbook N"` out of its
+`likely_cause` PROSE. `closure_chain` records vindication **only** for
+findings it can attribute. The CAPABILITY lens wrote
+*"(vindication unmeasured — new lens)"* into that same string, and that
+sentence contains no such token.
+
+**So the lens announced its vindication was unmeasured in the very sentence
+that guaranteed it could never be measured.** Not a stale note — a live,
+self-sustaining loop.
+
+      730   findings on disk
+      355   unattributable BEFORE — 49%, every one CAPABILITY
+       10   unattributable AFTER, all non-CAPABILITY lenses that
+            genuinely cite no runbook
+      345   CAPABILITY findings that WERE attributable, and only because
+            `adaptive_apex/health/opportunity_replay.py` happens to write
+            "runbook 19" into its prose — the same accident, landing the
+            other way
+
+### 3. WHAT THE MEASUREMENT CORRECTED IN THE ROW ITSELF
+
+The row says of the 700 CAPABILITY findings *"That is not 700 problems, it
+is one."* Measured: **it is neither.** They are **72 distinct defects** under
+the stable key, carrying **8 distinct causes**, four of which end in one
+repeated sentence. What was amplified 700 times was the SENTENCE, not the
+problem — and the row's own count of ~30 remaining real defects is 30
+non-CAPABILITY findings, which the measurement confirms.
+
+### 4. THE BUILD, IN THREE PARTS
+
+      ATTRIBUTION   `runbook_entry_of` reads the structured `gap_class`
+                    field FIRST and falls back to prose. Field before text
+                    is the ordering `REG-35e`'s break-test forced
+                    everywhere else this session
+      THE CAUSE     `capability_finding`'s `likely_cause` is now the cause
+                    and nothing else — "G5: ownership". The lens-level
+                    claim is gone from all 700
+      ONCE          `capability_vindication` reports it a single time per
+                    run, READ from `VindicationLedger` rather than
+                    asserted. It renders UNMEASURED with the closure count
+                    when there is no rate — *"Not a default and not
+                    zero"* — and a percentage when there is. **The day a
+                    gap-class order closes it becomes a number with nobody
+                    editing prose**
+
+### 5. WHAT THE TESTS HOLD THAT THE PIN DOES NOT REQUIRE
+
+  * **Both branches are exercised.** A function that always answered
+    UNMEASURED would satisfy every unmeasured assertion; a planted ledger
+    with 2 of 3 closures must render 67%.
+  * **0% and UNMEASURED must read differently.** A rate of zero says every
+    diagnosis the lens made was wrong; no closure having happened is a
+    different statement, and rendering them the same would be the
+    silent-default failure `VindicationLedger` already refuses by returning
+    `None`.
+  * **The prose fallback is asserted to still work**, so the 20 attributable
+    non-CAPABILITY findings are not collateral.
+  * **The stale "18 runbooks" docstring is pinned at 21.** Nothing computes
+    on it, so it is a note rather than a defect — but an uncorrected count
+    is what this estate has been bitten by repeatedly, and the test is
+    cheaper than the next rediscovery.
+
+### 6. THE PRE-ADOPTION CHECKLIST, ANSWERED
+
+      reused holdout / hindsight labels /
+      small N / uncounted trials            n/a - nothing is fitted
+      cost differences                      n/a
+      a settled ruling it re-opens          **none, and this was the whole
+                                            question.** Addendum 420
+                                            thought a runbook entry might
+                                            need declaring; entry 19
+                                            already declares G1-G12, so the
+                                            spec is untouched
+      a module it duplicates                none. `VindicationLedger`
+                                            already measured this and was
+                                            not being read; the build wires
+                                            it rather than adding a second
+                                            measure
+
+RULINGS: none new. One recorded correction to my own prior act: addendum
+420's stated blocker did not exist, and the record already held its answer.
+
+FILES. `adaptive_apex/health/closure_chain.py` (`GAP_CLASS_RUNBOOK`;
+attribution reads the field first); `adaptive_apex/health/capability.py`
+(the disclaimer removed; `capability_vindication`);
+`adaptive_apex/health/full_assurance.py` (one report line);
+`tests/test_capability_vindication.py` (new, 17 tests);
+`MILESTONE_LEDGER.md` (this addendum); vault `05-build/open-items.md`
+(row C01).

@@ -200,6 +200,38 @@ def capability_receipt(run_on: str, question_id: str, outcome: str,
         finding_id=finding_id)
 
 
+def capability_vindication(root: str = HEALTH_DATA_DIR) -> str:
+    """The CAPABILITY lens's vindication, as ONE line. `HC-CAP`'s pin.
+
+    *"The CAPABILITY lens reports a measured vindication or an explicit
+    unmeasured state ONCE, never per gap class per night."* Before this it
+    was stamped onto every finding the lens produced — 700 of them, 95% of
+    the whole ledger — and measured nowhere.
+
+    **It READS the ledger rather than asserting.** `VindicationLedger`
+    already measures resolved-over-applied per runbook entry and already
+    returns `None` for UNMEASURED, *"never a default number"*. The lens had
+    its own hand-written sentence beside a mechanism that would have
+    measured it. The day a gap-class work order closes, this line becomes a
+    number with nobody editing prose.
+    """
+    from .closure_chain import GAP_CLASS_RUNBOOK
+    from .runbooks import RUNBOOK, VindicationLedger
+    ledger = VindicationLedger(root=root)
+    rate = ledger.rate(GAP_CLASS_RUNBOOK)
+    entry = next((e for e in RUNBOOK if e.entry_id == GAP_CLASS_RUNBOOK),
+                 None)
+    counts = ledger.counts.get(str(GAP_CLASS_RUNBOOK), [0, 0])
+    where = (f"runbook {GAP_CLASS_RUNBOOK}"
+             + (f" ({entry.symptom[:48]})" if entry else ""))
+    if rate is None:
+        return (f"CAPABILITY lens vindication: UNMEASURED — {where} has "
+                f"{counts[1]} closure(s) on record, so there is no rate. "
+                "Not a default and not zero.")
+    return (f"CAPABILITY lens vindication: {rate:.0%} — {where}, "
+            f"{counts[0]} of {counts[1]} closures resolved the symptom.")
+
+
 def capability_finding(run_on: str, name: str, gap_class: str,
                        symptom: str, evidence: List[str],
                        decision: dict, fix_class: str = "G",
@@ -215,8 +247,19 @@ def capability_finding(run_on: str, name: str, gap_class: str,
         component_label=component_label, loop=loop, lens="CAPABILITY",
         symptom=symptom, question_ids=[f"CAP.{gap_class}"],
         evidence=evidence,
-        likely_cause=f"{gap_class}: {GAP_CLASSES[gap_class]} "
-                     "(vindication unmeasured — new lens)",
+        # HC-CAP: the CAUSE, and only the cause. The lens-level vindication
+        # statement that used to be appended here — "(vindication unmeasured
+        # — new lens)" — was written onto all 700 CAPABILITY findings, which
+        # is the pin's *"never per gap class per night"*. It is now reported
+        # ONCE by `capability_vindication`.
+        #
+        # **Removing it also un-breaks the thing it described.**
+        # `closure_chain.runbook_entry_of` attributed a finding by grepping
+        # `"runbook N"` out of THIS string, so the disclaimer's own sentence
+        # was what made the finding unattributable — and an unattributable
+        # finding can never have its diagnosis vindicated. The claim was
+        # self-fulfilling.
+        likely_cause=f"{gap_class}: {GAP_CLASSES[gap_class]}",
         fix_class=fix_class,
         safe_change_envelope="nothing — CAPABILITY findings are work "
                              "orders and owner asks, never direct edits",

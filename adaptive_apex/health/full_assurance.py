@@ -862,6 +862,13 @@ def run_full_assurance(run_on: str, root: str = ".",
         lines.append(f"LOOP LEARNING STAGES (item 14 S3-S5): {v9_lines['loop_stages']}")
     if "layer_map_status" in v9_lines:
         lines.append(f"LAYER MAP: {v9_lines['layer_map_status']}")
+    # HC-CAP: ONCE per run, measured or explicitly unmeasured — never the
+    # per-finding disclaimer that rode on all 700 CAPABILITY findings.
+    try:
+        from .capability import capability_vindication
+        lines.append(capability_vindication(root=health_root))
+    except Exception as exc:                                   # pragma: no cover
+        lines.append(f"CAPABILITY lens vindication: NOT READ — {exc}")
     if "mechanical_findings" in v9_lines:
         t = v9_lines["mechanical_findings"]
         lines.append(f"MECHANICAL FINDINGS: {t.get('conditions', 0)} "

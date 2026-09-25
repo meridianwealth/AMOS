@@ -275,7 +275,38 @@ def _shift(day: str, delta: int) -> str:
     return (_dt.date.fromisoformat(day[:10]) + _dt.timedelta(days=delta)).isoformat()
 
 
+#: Gap-class findings route through runbook entry 19, and that is the
+#: RUNBOOK'S OWN TEXT rather than an attribution invented here: entry 19's
+#: fix class reads *"by gap class (G1 R / G2 D / G3-G4 C / G5-G12 G or I)"*.
+#: The entry already declares that it covers G1 through G12.
+GAP_CLASS_RUNBOOK = 19
+
+
 def runbook_entry_of(finding: dict) -> Optional[int]:
+    r"""Which runbook entry's diagnosis this finding rests on, or None.
+
+    **THE STRUCTURED FIELD IS READ FIRST, AND THAT IS THE FIX (HC-CAP).**
+    This used to grep `"runbook (\d+)"` out of the `likely_cause` PROSE, so
+    a finding whose cause text did not happen to contain that token could
+    never be attributed — and therefore could never have its diagnosis
+    vindicated, because `closure_chain` only calls `VindicationLedger.record`
+    when this returns an entry.
+
+    **Measured 2026-09-25: 355 of 730 findings — 49% — were unattributable**,
+    all of them CAPABILITY findings carrying
+    *"G5: ownership (vindication unmeasured — new lens)"* and its siblings.
+    **The disclaimer was self-fulfilling:** it announced the vindication was
+    unmeasured and simultaneously guaranteed it stayed that way, because the
+    sentence it was written into is the same sentence attribution was parsed
+    from.
+
+    Prose remains the FALLBACK, for findings that cite a runbook and carry no
+    gap class. Reading a field first and text second is the same ordering
+    `REG-35e`'s break-test forced everywhere else this session.
+    """
+    gap_class = finding.get("gap_class")
+    if gap_class:
+        return GAP_CLASS_RUNBOOK
     m = re.search(r"runbook (\d+)", str(finding.get("likely_cause", "")))
     return int(m.group(1)) if m else None
 
