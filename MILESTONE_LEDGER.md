@@ -48746,3 +48746,142 @@ and after the reading rather than instead of it.
 RULINGS: none. FILES. `adaptive_apex/scenarios/decline_staleness.py` (the
 re-read recorded on the constant, the module added, the date moved);
 `MILESTONE_LEDGER.md` (this note).
+
+---
+
+## Addendum 419 — CP-SESSION BUILT (register B03, CLASS 1): the pipeline had the rule as a COMMENT and never as code. Two corrections to the pin, both measured — the calendar never returns HALTED, and it returns a fourth state the pin does not name which is TRADING. And the pin's "refused at sizing time" pointed at a stage with ZERO production call sites (2026-09-25)
+
+### 1. THE DEFECT IN ONE LINE — THE PIPELINE ALREADY SAID IT
+
+`adaptive_apex/runtime/pipeline.py` carried the rule as a comment:
+*"A venue that is shut cannot be traded, whatever the rest of the pipeline
+concludes (J1-1)."* Two hundred lines later the state it resolved — correctly,
+and per venue — was spent entirely on `session_state=` fields in event records
+and one observer call. **`session` appeared in no conditional that refused,
+rejected, blocked, skipped or raised.** Measured: a GBP 1,000 order sized to
+ISUS while ISUS read CLOSED.
+
+**Addendum 412's correction to this row's stated reason was checked and is
+right.** There are three uses of `session` in that window, not two, and
+`pipeline.py`'s line 1273 is not an event record — it passes into
+`observe_resumption`, which DOES branch on the value. *"Never enforced"*
+survives because that is an OBSERVER: it records a discontinuity, it refuses
+nothing.
+
+Verified now: `SKIPPED / SESSION / VENUE_NOT_TRADING:ibkr:CLOSED` for ISUS on
+a Sunday, while crypto at the same instant still processes.
+
+### 2. **TWO CORRECTIONS TO THE PIN, BOTH MEASURED, NEITHER WEAKENING IT**
+
+The pin asks for *"every non-open state the calendar returns — HALTED and
+HOLIDAY as well as CLOSED, per `adaptive_apex/runtime/data_integrity.py`'s
+own tuple."* Read against the code, it conflates two vocabularies and omits a
+state.
+
+  **(i) THE CALENDAR NEVER RETURNS HALTED.** `SessionState` is OPEN, CLOSED,
+  HALF_DAY, HOLIDAY. HALTED is the HALT REGISTER's vocabulary, and the tuple
+  the pin cites is VENUE state from `halt_register.venue_state` — a different
+  source in a different module. **Both sources now refuse**, so all three
+  states the pin names are covered, from the two places they actually come
+  from. Neither subsumes the other: a venue can be in session and halted, or
+  out of session and not halted.
+
+  **(ii) THE CALENDAR RETURNS A FOURTH STATE THE PIN DOES NOT NAME, AND IT IS
+  TRADING.** `state_at` returns HALF_DAY **only inside the shortened window** —
+  `self.open_time <= here.time() < self.half_day_close` — and returns CLOSED
+  outside it on the same day. So a HALF_DAY reading means the market is open
+  right now and closing early. **Refusing on "every non-open state" taken
+  literally would refuse during a live session** — a false refusal, which is
+  the direction that costs money rather than saving it.
+
+**Nothing about the check was changed (R3).** The pin's text stands; what is
+recorded is that its stated source for one state is the wrong module and that
+a fourth state exists which it does not name. Both are verifiable in two
+files.
+
+### 3. **THE PIN'S "AT SIZING TIME" POINTS AT A STAGE THAT DOES NOT RUN**
+
+Measured 2026-09-25: `SizingStage()` is constructed in **exactly one place in
+the estate** — `adaptive_apex/scenarios/family_j2_builders.py` — and has
+**zero production call sites**. `RuntimePipeline().sizing_stage is None`.
+
+**It is itself a `CP-RECON`-shaped defect, and putting the refusal inside it
+would have made the refusal as unwired as the stage** — the exact failure this
+row exists to close, reappearing one layer down. That is now the FOURTH
+instance of built-and-unwired on record, after `CP-RECON`, `CP-SESSION`
+itself and the kill switch.
+
+The refusal lives in the pipeline instead. It fires with no sizing stage
+present, and on a `RuntimePipeline()` constructed with no calendar argument at
+all — which is the pin's *"WIRED, not merely injectable"*, tested directly.
+
+### 4. PLACEMENT IS LOAD-BEARING IN BOTH DIRECTIONS
+
+      AFTER `integrity.evaluate()`   that call APPENDS this bar to the gate's
+                                     own price history. Returning earlier
+                                     would let a closed venue silently change
+                                     what every later bar is compared
+                                     against — corrupting the staleness and
+                                     gap detectors rather than merely
+                                     skipping a trade
+      BEFORE tradeability            an instrument can be perfectly tradeable
+                                     at a venue that is not open. Reporting
+                                     INSTRUMENT_SUSPENDED for a weekend
+                                     records the WRONG CAUSE, which sends the
+                                     next reader to the wrong mechanism
+
+Both are asserted, not merely commented.
+
+### 5. WHAT THIS DOES **NOT** DO
+
+**It does not re-score J1-3.** `CP-J13` (register X06) is the row that grades
+it, and its own blocked-on says the grade *"is not mine — item 34 rule 3: a
+verdict invoking a breach class cannot be graded by whoever made the
+change."* The mechanism is built and its own tests pass; **re-scoring gates
+the STAGE, not the build** (R3), and the grader is not this session.
+
+### 6. THE PRE-ADOPTION CHECKLIST, ANSWERED
+
+      reused holdout / hindsight labels /
+      small N / uncounted trials             n/a - nothing is fitted
+      cost differences                       n/a
+      a settled ruling it re-opens           none. `CP-J13`'s GRADE is left
+                                             untouched and is named above as
+                                             not this session's
+      a module it duplicates                 none. The states are declared
+                                             once, beside the enum in
+                                             `adaptive_apex/runtime/session_calendar.py`,
+                                             with `is_tradeable` as the one
+                                             place the HALF_DAY reasoning
+                                             lives - a membership test at
+                                             each call site is how a rule
+                                             ends up stated in four places
+                                             and enforced in none
+
+RULINGS: none new.
+
+FILES. `adaptive_apex/runtime/session_calendar.py` (`NON_TRADING_STATES`,
+`NON_TRADING_VENUE_STATES`, `is_tradeable`);
+`adaptive_apex/runtime/pipeline.py` (the refusal, at the stage boundary the
+pipeline already refuses at); `tests/test_session_refusal.py` (new, 12
+tests); `MILESTONE_LEDGER.md` (this addendum); vault
+`05-build/open-items.md` (row B03).
+
+*Dated note, same day — THE DONE INDEX'S STATED LIMIT BIT ON SCHEDULE.* This
+suite run turned `tests/test_done_index.py` RED: item 32a had verified
+against `9b0f0a2`, and B02's commit touched `scripts/loop_background.py`
+again, so *"newest commit on or after the date"* handed 32a's credit to the
+later one. **That is the day-grained weakness recorded as a stated limit
+yesterday, biting the next day** — which is the argument for stating limits
+rather than discovering them.
+
+**The MECHANISM is fixed and the pin is untouched:** `_touched_since` now
+takes the EARLIEST commit on or after the claim, which is the one that can
+have done the work a claim of that date describes; a later commit touching
+the same file is a different act. The remaining weakness is genuinely narrow
+and is restated in the module: two commits on ONE day touching ONE named file
+are still indistinguishable. `tools/done_index.py` reads 12
+BUILT-AND-VERIFIED and 0 false dones.
+
+RULINGS: none. FILES. `adaptive_apex/governance/done_index.py` (earliest
+rather than newest; the stated limit narrowed in place).

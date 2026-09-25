@@ -80,13 +80,20 @@ commits made the same day.** Measured here: `REG-36a`'s row verified against
 `adaptive_apex/governance/id_registry.py` — a file the claim's addendum
 legitimately names, changed by a different act.
 
-**It is right by the letter and weak in intent, and it does not touch what
-the item asks for:** a BUILT claim with NO commit touching any named file is
-still refused, which is the false-done the row exists to catch. The precise
-form is the named-commit path, which is why `REG-37c`'s schema says the
-`Verified by` column holds *"the COMMIT"*. A row that names its commit gets
-the exact check; a row that does not gets the day-grained one and this
-paragraph.
+**NARROWED 2026-09-25, the day after it was written, because it bit.** A
+later build touched the same file and "newest commit on or after the date"
+handed 32a's credit to it. The rule is now the EARLIEST commit on or after
+the claim, which is the one that can have done the work a claim of that date
+describes. **What remains is genuinely narrow:** two commits on ONE day
+touching ONE named file are still indistinguishable, and nothing day-grained
+can separate them.
+
+**It does not touch what the item asks for:** a BUILT claim with NO commit
+touching any named file is still refused, which is the false-done the row
+exists to catch. The precise form is the named-commit path, which is why
+`REG-37c`'s schema says the `Verified by` column holds *"the COMMIT"*. A row
+that names its commit gets the exact check; a row that does not gets the
+day-grained one and this paragraph.
 
 DETERMINISM
 -------------
@@ -197,10 +204,25 @@ def _addendum_files(ledger: str, number: int) -> tuple:
 
 
 def _touched_since(rel: str, date: str) -> Optional[str]:
-    """The newest commit touching `rel` on or after `date`, if any."""
-    out = _git("log", f"--since={date}T00:00:00", "-1", "--format=%h", "--",
-               rel)
-    return out or None
+    """The EARLIEST commit touching `rel` on or after `date`, if any.
+
+    **Earliest, not newest, and the change was forced by the limit biting.**
+    A claim dated 2026-09-24 says the build landed then, so the FIRST commit
+    on or after that date touching the file is the one that did it; a later
+    commit touching the same file is a different act.
+
+    Measured 2026-09-25: item 32a verified against `9b0f0a2` until a build
+    two rows later touched `scripts/loop_background.py` again, at which point
+    "newest" answered `0ff3939` — still BUILT-AND-VERIFIED, still right by
+    the letter, and naming the wrong commit. **That is the day-grained
+    weakness recorded as a stated limit the day before, biting the next
+    day.** Earliest does not remove the weakness — two commits on ONE day
+    touching one file are still indistinguishable — but it removes every
+    case where a LATER day's work steals the credit, which was all of them.
+    """
+    out = _git("log", f"--since={date}T00:00:00", "--reverse",
+               "--format=%h", "--", rel)
+    return out.splitlines()[0].strip() if out else None
 
 
 def _dirty() -> set:

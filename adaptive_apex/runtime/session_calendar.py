@@ -46,6 +46,41 @@ class SessionState(str, Enum):
     HOLIDAY = "HOLIDAY"
 
 
+#: THE STATES IN WHICH A VENUE CANNOT BE TRADED — declared here, beside the
+#: enum, because a caller deciding this for itself is how the rule ends up
+#: stated in four places and enforced in none.
+#:
+#: **HALF_DAY IS TRADING AND IS DELIBERATELY ABSENT.** `state_at` returns it
+#: ONLY inside the shortened window — `self.open_time <= here.time() <
+#: self.half_day_close` — and returns CLOSED outside it on the same day. So a
+#: HALF_DAY reading means the market is open right now, just closing early.
+#: Refusing on it would refuse during a live session.
+#:
+#: `CP-SESSION`'s pin asks for *"every non-open state the calendar returns —
+#: HALTED and HOLIDAY as well as CLOSED"*. **Two corrections, both measured,
+#: and neither weakens it:** the calendar never returns HALTED — that is the
+#: halt register's vocabulary, and `runtime/data_integrity.py`'s
+#: `("CLOSED", "HALTED", "HOLIDAY")` tuple is VENUE state from
+#: `halt_register.venue_state`, a different source — and the calendar DOES
+#: return a fourth state the pin does not name, which is this one. All three
+#: states the pin names are refused; HALTED is refused from its own source.
+NON_TRADING_STATES = (SessionState.CLOSED, SessionState.HOLIDAY)
+
+#: Venue states from the HALT REGISTER, which is the other source of "this
+#: venue is not trading". Kept beside the calendar's list so a reader sees
+#: both vocabularies at once rather than discovering the second one later.
+NON_TRADING_VENUE_STATES = ("HALTED",)
+
+
+def is_tradeable(state) -> bool:
+    """Whether the venue may be traded in this session state.
+
+    A function rather than a membership test at each call site: the HALF_DAY
+    reasoning above has to live somewhere a caller cannot skip.
+    """
+    return state is None or state not in NON_TRADING_STATES
+
+
 class SessionCalendarMisuse(Exception):
     """Asked about a venue with no registered calendar."""
 

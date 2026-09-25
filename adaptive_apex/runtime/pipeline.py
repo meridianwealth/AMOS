@@ -40,7 +40,9 @@ from adaptive_apex.runtime.restart_recovery import (
 )
 from adaptive_apex.runtime.spread_monitor import implied_quoted_spread_bps
 from adaptive_apex.runtime.session_calendar import (
+    NON_TRADING_VENUE_STATES,
     build_default_session_calendar,
+    is_tradeable as _session_is_tradeable,
 )
 from adaptive_apex.runtime.kernel import Kernel, KernelInput, KernelDecision
 from adaptive_apex.strategy.simple_v0 import SimpleV0Strategy
@@ -1441,6 +1443,68 @@ class RuntimePipeline:
                 }
 
         integrity = self.data_integrity_gate.evaluate(market_event)
+
+        # ── SESSION — THE REFUSAL, NOT ONLY THE READING (CP-SESSION) ─────
+        #
+        # **This block is the one thing the comment 200 lines above already
+        # promised and nothing did:** *"A venue that is shut cannot be
+        # traded, whatever the rest of the pipeline concludes (J1-1)."* The
+        # state was resolved correctly, per venue, and then spent entirely on
+        # `session_state=` fields in event records and one observer call.
+        # `session` appeared in no conditional that refused, rejected,
+        # blocked, skipped or raised. MEASURED: a GBP 1,000 order sized to
+        # ISUS while ISUS read CLOSED.
+        #
+        # **Placed AFTER `integrity.evaluate()` deliberately.** That call
+        # appends this bar to the gate's own price history, so returning
+        # before it would silently change what every later bar is compared
+        # against — a closed venue would corrupt the staleness and gap
+        # detectors rather than merely skipping a trade.
+        #
+        # **Placed BEFORE tradeability** because a shut venue is the more
+        # fundamental fact: an instrument can be perfectly tradeable at a
+        # venue that is not open, and reporting INSTRUMENT_SUSPENDED for a
+        # weekend would name the wrong cause.
+        #
+        # **The halt register is the OTHER source** and is refused here too.
+        # The calendar answers "is this venue in session"; the register
+        # answers "has this venue halted". Neither subsumes the other, and
+        # `CP-SESSION`'s pin wants both — it names HALTED, which no calendar
+        # ever returns.
+        venue_state = halt_fields.get("venue_state")
+        session_blocked = not _session_is_tradeable(session)
+        halt_blocked = venue_state in NON_TRADING_VENUE_STATES
+        if session_blocked or halt_blocked:
+            not_trading = (session.value if session_blocked and session
+                           else str(venue_state))
+            return PipelineResult(
+                status="SKIPPED", stage="SESSION",
+                symbol=symbol, venue=venue, compliance=None, features=None,
+                alpha=None, cost=None, economics=None,
+                decision=KernelDecision(
+                    action="NO_TRADE",
+                    reasons=(f"VENUE_NOT_TRADING:{venue}:{not_trading}"[:200],),
+                    alpha=None, cost=None, economics=None,
+                    alpha_diagnostics=None, governance=None),
+                intent=None, data_integrity=integrity,
+                session_state=(session.value if session else None),
+                source_state=source_state,
+                screening_as_of=(self.screening_as_of.isoformat()
+                                 if self.screening_as_of else None),
+                authority_held=None, authority_requested=None,
+                gates_passed=(), program_stage=None, environment=None,
+                **component_fields,
+                **config_fields, **universe_fields,
+                **ambiguity_fields,
+                **value_fields,
+                **capital_fields,
+                **halt_fields,
+                **sizing_fields,
+                **evidence_fields,
+                **approval_fields,
+                **prediction_fields,
+                **identity_fields,
+            )
 
         # The RESPONSE to a data fault (A1-1). Suspension happens on the
         # verdict, so an instrument whose feed has frozen stops being tradeable
