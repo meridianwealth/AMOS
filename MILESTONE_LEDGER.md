@@ -47573,3 +47573,272 @@ one sentence had collapsed into one ambiguous instruction:**
   that is what happened. **An instruction that would have produced a stall
   instead is a worse defect than the mis-ordering it was written to warn
   about.**
+
+---
+
+## Addendum 413 — REG-40 BUILT (register A01). The id space MEASURED rather than asserted: it is FOUR registers and not three, the collision is also WITHIN one file, and the pin as literally written is FALSE TODAY AND CANNOT BE MADE TRUE — so it is enforced in two halves. Three defects found in the mechanism BY RUNNING IT, one of them the tool reproducing the exact defect it was built to catch (2026-09-25)
+
+**Suite before: 4,842 collected / 4,835 passed / 7 skipped / 0 failed** —
+verified by running it, not taken from the handover line that predicted it.
+
+### 1. THE GAP, NAMED BEFORE BUILDING (R3)
+
+**What is missing:** nothing declares which id spaces exist, who may issue
+into each, or that an id is never reassigned — and, found while building
+this, **nothing declares where a register issues an id at all**, so a machine
+cannot tell an issuance from a citation.
+
+**What the system does today in its absence:** a reader resolves a bare id in
+whichever file they happen to be reading. Two defects are on the record, both
+of that exact shape:
+
+  * open-items' namespaced row `38` collided with legacy #38 and was struck
+    the same day — *"the exact hazard REG-40 names, hit inside the hour by
+    the row that named it"*.
+  * `REG-35c` named its blocker as *"items 33 and 34"*. Resolved locally
+    those are retired rows about scorecard columns that no longer exist, so
+    **the row reads as having no blocker at all** (addendum 412 §2(iii)).
+
+### 2. WHAT THE MEASUREMENT CHANGED ABOUT THE ROW'S OWN CLAIM
+
+The row says *"three build orders"*. Measured:
+
+      FOUR registers issue ids   open-items.md (live table + legacy table +
+                                 the superseded namespaced table),
+                                 cost-and-paper-build-order.md,
+                                 m14-stage1-items.md, retired-items.md
+      AND WITHIN ONE FILE        cost-and-paper-build-order.md runs build
+                                 items (1-39, issued by headings) and a
+                                 DEFECTS table numbered 1-14 on the same bare
+                                 integers. Its defect 1 cites "build item
+                                 10". Two spaces, one file, both live
+      149 issuances              across 8 declared issuance sites
+      74 bare locals             the closed spaces, now a pinned ratchet
+      27 tokens                  resolve into more than one declared space
+      59 live rows / 12 columns  the register's shape, verified after editing
+
+**A fifth register is NOT parsed and is named as such:** the charter build
+order lives in a different working tree and is outside this repo. An absence
+claim without the search on record is not ready to be said, so this is a
+declared limit of the tool, not a statement that the charter has no ids.
+
+### 3. THE PIN IS SPLIT, AND THE SPLIT IS THE FINDING
+
+The pin reads *"no two registers may issue the same id"*. **Stated literally
+it is false today and cannot be made true.** 27 tokens already collide; every
+one is cited by dated addenda in an append-only ledger; reassigning an
+identifier is what RFC 8141 §5 forbids outright and is not engineering's act
+on a governance register in any case. So:
+
+      FORWARD HALF     `bare_issuances_at_open_sites()` is EMPTY, and the
+                       structural reason is asserted separately: every site
+                       that issues bare tokens is declared CLOSED. A new
+                       un-namespaced id cannot be created. **This is the half
+                       that stops the next collision**
+      HISTORICAL HALF  the 74 bare locals are a RATCHET - may shrink, may
+                       not grow. Pinned on the UNION across closed sites,
+                       never per site, because a RETIREMENT moves a token
+                       from open-items' legacy table to retired-items and
+                       would turn a per-site pin red on correct behaviour.
+                       A check that fires on correct behaviour gets switched
+                       off, which is how a check stops being a check
+
+**Nothing about the check was changed to accommodate the build (R3).** The
+pin's text stands unaltered in the register; what is recorded beside it is
+that it is enforceable in two parts and why.
+
+### 4. THE RESEARCH, GRADED, AND THE SOURCE THAT ARGUES THE OTHER WAY
+
+**[A] RFC 8141 §5** — IETF standards track. *Grade qualified rather than
+implied:* consensus process plus decades of deployment, not an empirical
+replication study. Three properties a namespace must guarantee, of which the
+estate held none: **uniqueness** — *"a name within the URN namespace is never
+assigned to more than one resource and never reassigned to a different
+resource"*; **consistent assignment** — *"assigned by an organization or
+created in accordance with a process or algorithm that is always followed"*;
+**common definition** — *"there are clear definitions for the syntax of names
+within the URN namespace and for the process of assigning or creating them."*
+The remedy is stated outright: *"using different NIDs for different
+collections of names ensures that no two URNs will be the same for different
+resources."*
+
+**[A] ARK / NAAN and shoulders**, California Digital Library — deployed
+across national libraries. It supplies the reconciliation: the PREFIX
+partitions assignment authority — shoulders *"divide your ARKs across
+autonomous projects or divisions, which prevents independent assignment
+operations from creating duplicate ARKs"* — while the NAME part stays opaque:
+*"the Name part ... shall contain no widely recognizable semantic information
+(to the extent possible)."*
+
+**[A, AND IT ARGUES THE OTHER WAY] Berners-Lee, "Cool URIs don't change"
+(W3C).** Against encoding meaning in an identifier at all: *"URIs change when
+there is some information in them which changes."* On ownership — *"authorship
+can change with new versions. People quit organizations and hand things on"* —
+and on organisational subdivision, that it *"will be impossible to change
+without destroying many many links."*
+
+**WHERE THEY DISAGREE, AND WHY — THE RECONCILIATION THAT CHANGED THE DESIGN.**
+Cool URIs refutes the estate's implicit convention, which derives a prefix
+from the FILE that holds the row. **`REG-37` is blessed to merge the three
+files into one register; on the day it lands a prefix naming a file names
+nothing.** Addendum 412 already committed the milder form of the same error
+by repairing an ambiguity with a FILE PATH, which resolves today and goes
+stale on any rename. So every prefix here names an **issuing space**, never a
+file or a location, and a space outlives the file it currently sits in.
+
+**THE COMPETING DESIGN, BREAK-TESTED AND REJECTED.** The obvious alternative
+is `REG-37`'s own endpoint — merge to one register, one global counter, no
+namespaces. **It fails on its own terms.** A merge must renumber the
+colliding tokens, and each is cited by dated addenda in a file that may not
+be rewritten. Renumbering therefore either silently changes what a historical
+citation resolves to, which is the reassignment RFC 8141 prohibits, or it
+requires a permanent legacy-to-new map — **which is a namespace under another
+name. The global counter does not remove the namespace; it hides it in a
+migration table.** Keeping the ids and declaring the spaces is forced, not
+preferred.
+
+### 4b. THE PRE-ADOPTION CHECKLIST, ANSWERED
+
+      reused holdout       n/a - nothing is fitted
+      hindsight labels     n/a - the collision set is read off the files as
+                           they stand, not labelled by outcome
+      small N per cell     n/a
+      uncounted trials     one parser, one measurement, and ITS OWN FALSE
+                           POSITIVES ARE NAMED in §5 rather than discarded
+                           quietly
+      cost differences     n/a
+      a settled ruling     **`REG-37` is BLESSED to finish either way, and
+      it re-opens          nothing here pre-empts it.** After a merge the one
+                           register still issues under prefixes and the
+                           prefixes still disambiguate every historical
+                           citation. It would be a re-opening to MERGE the
+                           files, which this does not do
+      a module it          **`scripts/check_claim.py` already answered "what
+      duplicates           does the record say about this id?" - so it is
+                           REWIRED onto the new resolver, not duplicated.
+                           See §6: it was also giving wrong answers**
+
+### 5. **THREE DEFECTS IN THE MECHANISM, ALL FOUND BY RUNNING IT AND NONE BY READING IT**
+
+This is the part worth carrying forward. Each was invisible to inspection.
+
+**(i) THE PARSER READ A CITATION AS AN ISSUANCE.** A first pass matched
+`^#{2,4}\s.*?\bitems?\s+(\d+)` and reported item 35 as issued twice. One was
+`## FIRST — items 35 AND 36 go above everything`, an argument ABOUT two items
+that issues neither; the other `#### DATED REVERSAL ... item 37's
+RECOMMENDATION`, a dated note inside item 37's own section. Corrected to the
+singular, the top heading level and a non-possessive. **The corrected parser
+reports MORE collisions, not fewer** — which is the test of whether a parser
+change was a fix or a convenience.
+
+**(ii) THE TOOL REPRODUCED THE EXACT DEFECT IT WAS BUILT TO CATCH.** A draft
+derived an unmapped bare token's namespace from the live register where
+exactly one candidate existed. Its first run resolved
+`cost-and-paper-build-order.md`'s **item 35 — the ROUTING item — to legacy
+#35**, a different item, because the live register issues `REG-35a` through
+`REG-35e` and never a bare `REG-35`. That is `REG-35c`'s own defect,
+committed by the module written to prevent it. **The derivation was deleted.**
+`candidates_for` now returns the list and refuses to pick: a reader needs the
+ambiguity, not a confident wrong answer, which is what they already had.
+
+**(iii) THE PLANTED PROBE DID NOT FIRE, AND THE PIN WAS PASSING VACUOUSLY.**
+A bare id planted into the LIVE register — the one site that issues qualified
+ids only, and therefore has no default prefix — failed to qualify, returned
+`None`, and **was dropped from the index entirely.** The forward half of the
+pin then reported "none" against the exact case it exists for. An
+unqualifiable token is now recorded under `?` rather than discarded, and its
+one real member is open-items' struck `38`: **the estate's own record of a
+reused token, which the draft had been silently deleting.**
+
+**Fourth, and it is a slip worth one line only:** the first bareness check
+tested the LOCAL PART, so `REG-40` — whose local part is the integer 40 —
+read as un-namespaced along with twenty-one siblings. Bareness is a property
+of the token AS WRITTEN. A check that flagged twenty-two correctly namespaced
+rows would have taught the next reader the opposite of the rule it enforces.
+
+**What this says about the method.** The handover's trap *"test a probe on a
+case where it MUST fire before trusting its zero"* earned its place again:
+two of the four were found by a planted case and one by running the tool on
+real data. **None was visible in the code.**
+
+### 6. A DEFECT FOUND IN PASSING, NAMED AND REPAIRED — `scripts/check_claim.py`
+
+Claimed in the blessed form: file, line and quote. `scripts/check_claim.py`
+read the register with
+
+      ident = cells[1].strip() if len(cells) > 1 else "?"
+      status = cells[5].strip()[:90] if len(cells) > 5 else ""
+
+which are the column positions of open-items' LEGACY five-column table. The
+live register's header is `| Seq | id | Item | Owner | Status | ... |`, where
+`cells[1]` is the **Seq** and `cells[2]` is the id. **Measured: `check_claim
+33` returned `#A09`, `#C01`, `#F03` — build-order positions printed where the
+item id belongs.** It also read ONE file while ids are issued by four.
+
+It is now wired onto the resolver. **Building a fifth mechanism and leaving
+it unwired would have been this estate's three-times-recorded failure** —
+`CP-RECON` (26 tests green, zero production call sites), `CP-SESSION`
+(resolved per venue, used only for reporting) and the unwired kill switch.
+A second silent failure was removed with it: a bare `except Exception`
+around the import returned an empty result, so an unimportable registry read
+exactly like a clean register.
+
+### 7. WHAT THE MECHANISM DOES THAT THE PIN DOES NOT REQUIRE (R3's test)
+
+The pin is satisfied by a uniqueness assertion alone. Three things are not
+required by it, and each closes part of the gap the pin cannot reach:
+
+  1. **It RESOLVES.** `--check 33` returns `RET-33` (the retired scorecard
+     row) AND `CPB-33` (the live currency-spreads item), and refuses to pick.
+     The defect's cost was never the collision; it was a reader resolving
+     locally and getting a confident wrong answer.
+  2. **A STRUCK id is still ISSUED.** `--check 38` returns four rows
+     including the struck `CPB-38`. A struck token is never available for
+     reuse — RFC 8141 §5's clause made mechanical, on the estate's own
+     evidence for why it matters.
+  3. **An unresolvable citation is a named result**, not silence. That is
+     the failure mode that made "items 33/34" read as no blocker.
+
+### 8. THE PARSER VALIDATED AGAINST TWO FIGURES THE VAULT COUNTED BY HAND
+
+Not asserted — cross-checked, and both agree. open-items' own struck
+correction enumerates the legacy ids: *"3, 4, 6, 7, 8, 9, 11, 13, 15, 16, 21,
+23, 28, 30, 35, 38, 43, 54 — counted."* **The parser returns exactly that
+set, structurally**, and a test pins the agreement so a future disagreement
+is reported before anything is built on it. The live register's **59 rows**
+is the second. Two methods, one answer.
+
+### 9. THREE DECISIONS TAKEN WITHOUT ASKING, AND ONE DELIBERATELY NOT
+
+Under the 2026-09-25 method — *"solve any rulings you may need to solve on
+your own with proper research"* — each is recorded so it can be overturned
+rather than discovered later:
+
+      THE PIN SPLIT       enforced forward + historical rather than
+                          literally. Grounds: RFC 8141 §5 forbids
+                          reassignment; the ledger is append-only; renaming
+                          a governance row is not engineering's act
+      LEG / RET / CPB     three prefixes DECLARED IN CODE for spaces that
+                          have never named themselves. **No vault row is
+                          renamed.** Declaring how to READ a file is not
+                          amending it - the posture
+                          `test_register_size_conformance.py` states for
+                          itself: it detects and reports, it never amends
+      CPB DECLARED,       the cost-and-paper heading space is declared
+      NOT DERIVED         rather than derived, BECAUSE DERIVING IT WAS
+                          MEASURED WRONG (§5(ii))
+      **NOT TAKEN**       **whether REG-40's row is now RETIRED out of the
+                          register is left open** and marked so on the row.
+                          Retirement moves text between governance files;
+                          it is a sweep act, and there are other built rows
+                          it should happen with
+
+RULINGS: none new. Three self-resolved and recorded above; one surfaced
+and left open (the retirement).
+
+FILES. `adaptive_apex/governance/id_registry.py` (new, the library);
+`tools/id_namespace.py` (new, the CLI); `tests/test_id_registry.py` (new, 18
+tests, two planted probes that must fire); `scripts/check_claim.py` (rewired,
+two defects repaired); vault `05-build/open-items.md` (row A01 marked BUILT,
+its "three build orders" claim corrected to four, 59 rows and 12 columns
+verified after the edit); `MILESTONE_LEDGER.md` (this addendum).

@@ -1,0 +1,711 @@
+r"""Which register issued this id — the namespace registry for build-order items.
+
+REG-40's row states the gap as *"Item ids collide across three build orders —
+namespacing required or 'item 11' stays ambiguous"*, pinned by **"no two
+registers may issue the same id"**.
+
+THE GAP, NAMED BEFORE BUILDING (R3)
+=====================================
+**What is missing:** nothing declares which id spaces exist, who may issue
+into each, or that an id is never reassigned — and, measured while building
+this, **nothing declares where a register issues an id at all**, so a machine
+cannot tell an issuance from a citation.
+
+**What the system does today in its absence:** a reader resolves a bare id in
+whichever file they happen to be reading. Two defects are on the record:
+
+  * open-items' namespaced row `38` **collided with legacy #38** and was
+    struck the same day it was written — *"the exact hazard REG-40 names, hit
+    inside the hour by the row that named it"* (`open-items.md`, the struck
+    row under the superseded namespaced table).
+  * `REG-35c` named its blocker as *"items 33 and 34"* un-namespaced. In
+    open-items ids 33/34 are retired rows about scorecard columns that no
+    longer exist, so **a reader resolving them locally concludes REG-35c has
+    no blocker** (ledger addendum 412 §2(iii)).
+
+**WIDER THAN THE ROW STATES, MEASURED 2026-09-25.** The collision is not only
+across files. `cost-and-paper-build-order.md` carries at least two bare
+integer spaces of its own: build items (1-39, issued by headings) and a
+defects table whose rows are numbered 1-14 — and defect 1 cites *"build item
+10"*, so both spaces are live in one file at once.
+
+WHAT THIS MECHANISM DOES THAT THE PIN DOES NOT REQUIRE
+========================================================
+The pin is satisfied by a uniqueness assertion alone. Three things here are
+not required by it, and each closes part of the gap the pin does not reach:
+
+  1. **It RESOLVES.** `resolve("33")` returns every space that issues 33, with
+     the row. The defect's cost was never the collision itself; it was a
+     reader resolving locally and getting a confident wrong answer.
+  2. **It records STRUCK issuances as issued.** A struck id is never
+     available for reuse. That is RFC 8141 Section 5's uniqueness clause —
+     *"never assigned to more than one resource and never reassigned to a
+     different resource"* — made mechanical, and the struck `38` row is the
+     estate's own evidence for why.
+  3. **It detects an unresolvable citation** — a reference to an id no
+     register issues. That is the failure mode that made "items 33/34" read
+     as no blocker at all.
+
+IT DETECTS AND REPORTS; IT NEVER AMENDS
+=========================================
+**No vault row is renamed by this module, and none should be.** The register
+is governance. Declaring that open-items' legacy `38` belongs to a space
+called `LEG` is a statement about how to READ the file, not an edit to it.
+Same pattern, same reason, as `tests/test_register_size_conformance.py`:
+two places state one fact, neither may silently win, and a third thing checks
+they agree.
+
+A DECLARED SITE THAT NO LONGER PARSES RAISES
+==============================================
+Every issuance site declares the exact table header it reads. If a register's
+shape changes, `RegisterShapeChanged` is raised rather than an empty result
+returned. A parser that silently finds nothing would report zero collisions
+and read as a pass — the shape the handover names as *"test a probe on a case
+where it MUST fire before trusting its zero"*.
+
+THE RESEARCH THIS RESTS ON, GRADED
+====================================
+**[A] RFC 8141 Section 5** (IETF standards track; consensus process plus
+decades of deployment, not an empirical replication — the qualification is
+stated rather than implied). Three properties a namespace must guarantee:
+*uniqueness* (above), *consistent assignment* — "assigned by an organization
+or created in accordance with a process or algorithm that is always followed"
+— and *common definition*: "there are clear definitions for the syntax of
+names within the URN namespace and for the process of assigning or creating
+them". The remedy is stated outright: *"using different NIDs for different
+collections of names ensures that no two URNs will be the same for different
+resources."* The estate held none of the three.
+
+**[A] ARK / NAAN and shoulders** (California Digital Library; deployed across
+national libraries). It reconciles the two halves that otherwise conflict:
+the PREFIX partitions assignment authority — shoulders *"divide your ARKs
+across autonomous projects or divisions, which prevents independent
+assignment operations from creating duplicate ARKs"* — while the NAME part
+stays opaque: *"the Name part ... shall contain no widely recognizable
+semantic information (to the extent possible)."*
+
+**[A, AND IT ARGUES THE OTHER WAY] Berners-Lee, "Cool URIs don't change"
+(W3C).** Against encoding meaning in an identifier at all: *"URIs change when
+there is some information in them which changes."* On ownership — *"authorship
+can change with new versions. People quit organizations and hand things on"* —
+and on organisational subdivision, that it *"will be impossible to change
+without destroying many many links"*.
+
+**WHERE THEY DISAGREE, AND THE RECONCILED DECISION.** Cool URIs refutes the
+estate's implicit convention, which derives a prefix from the FILE that holds
+the row. `REG-37` is blessed to merge the three files into one register; on
+the day it lands, a prefix naming a file names nothing. Addendum 412 already
+committed the milder form by repairing an ambiguity with a FILE PATH. So the
+prefix here names an **issuing space**, never a file or a location, and a
+space outlives the file it currently lives in. ARK supplies the rest: prefix
+for authority, opaque local part, never reassigned.
+
+**THE COMPETING DESIGN, BREAK-TESTED AND REJECTED.** The obvious alternative
+is `REG-37`'s endpoint — merge to one register, one global counter, no
+namespaces. It fails on its own terms: a merge must renumber the colliding
+tokens, and every one of them is cited by dated addenda in an append-only
+ledger that may not be rewritten. Renumbering therefore either silently
+changes what a historical citation resolves to, which is the reassignment
+RFC 8141 prohibits, or it requires a permanent legacy-to-new map, which is a
+namespace under another name. **The global counter does not remove the
+namespace; it hides it in a migration table.** Keeping the ids and declaring
+the spaces is forced, not preferred. Nothing here pre-empts `REG-37`: after a
+merge the one register still issues under prefixes, and the prefixes still
+disambiguate every historical citation.
+
+HOME: `governance/`
+---------------------
+Beside `ruling_register.py`, which already carries the estate's namespaced-id
+precedent — `RULING_ID = re.compile(r"^R-[A-Z]{2,4}-\d+$")`. Build-order ids
+follow the same shape and always did; what was missing is the declaration of
+which prefixes exist and the check that two spaces have not issued one token.
+"""
+
+from __future__ import annotations
+
+import re
+from dataclasses import dataclass
+from enum import Enum
+from pathlib import Path
+from typing import Iterable, Optional
+
+
+class SpaceStatus(Enum):
+    """Whether a space may still issue new ids.
+
+    A CLOSED space is not a dead one — its ids stay resolvable forever. It is
+    a space no longer accepting issuances, so a new local part appearing in it
+    is a defect rather than a row.
+    """
+
+    OPEN = "OPEN"
+    CLOSED = "CLOSED"
+
+
+class IssuanceState(Enum):
+    """ACTIVE or STRUCK — and STRUCK is still ISSUED.
+
+    RFC 8141 Section 5: a name is *"never reassigned to a different
+    resource"*. The estate's own evidence for why this matters is the struck
+    `38` row, whose whole content is the record of a token that was reused.
+    """
+
+    ACTIVE = "ACTIVE"
+    STRUCK = "STRUCK"
+
+
+@dataclass(frozen=True)
+class Namespace:
+    """A declared id space. The prefix names the AUTHORITY, never a file.
+
+    `authority` answers "who may issue into this?" — the question RFC 8141
+    Section 5.1 puts on a namespace manager. `note` carries why the space
+    exists, so a reader is never left inferring it from the prefix's letters,
+    which is the inference Cool URIs warns goes stale.
+    """
+
+    prefix: str
+    title: str
+    authority: str
+    status: SpaceStatus
+    note: str
+
+
+#: THE DECLARED SPACES. Adding one is a deliberate act; a prefix, once here,
+#: is never reassigned to a different space even if its space is retired.
+#:
+#: Provenance of every row (R1): each prefix below is **derived from the
+#: register as it stands**, not chosen. REG / CP / HC / M14 / GOV are the
+#: prefixes the live `Seq` table already issues. LEG and RET are declared
+#: here for spaces that issue bare integers and have never named themselves —
+#: they are a way to READ those files, and no row in either file is renamed.
+NAMESPACES: tuple[Namespace, ...] = (
+    Namespace(
+        prefix="REG",
+        title="Register and process items",
+        authority="engineering, via the live register",
+        status=SpaceStatus.OPEN,
+        note="The 35-37 and 40 series: how the register itself is kept. "
+             "Derived from the live table, which already issues REG-35a "
+             "through REG-40.",
+    ),
+    Namespace(
+        prefix="CP",
+        title="Cost-and-paper build items",
+        authority="engineering, via the live register",
+        status=SpaceStatus.OPEN,
+        note="Both the named rows (CP-SESSION, CP-XRP) and the historical "
+             "bare items 31-34 of the cost-and-paper build order.",
+    ),
+    Namespace(
+        prefix="HC",
+        title="Health-checker items",
+        authority="engineering, via the live register",
+        status=SpaceStatus.OPEN,
+        note="The 39 and 41 series plus the named rows HC-CAP and HC-DQ-*.",
+    ),
+    Namespace(
+        prefix="M14",
+        title="Milestone-14 items",
+        authority="engineering, via the live register",
+        status=SpaceStatus.OPEN,
+        note="Issued both by the live table and by m14-stage1-items.md, "
+             "which is where M14-38 is stated at length.",
+    ),
+    Namespace(
+        prefix="GOV",
+        title="Governance questions and ratifications",
+        authority="Hussain; engineering may raise but never resolve",
+        status=SpaceStatus.OPEN,
+        note="The X group. CLAUDE.md's standing rule applies: where the plan "
+             "flags a governance call, implement the default and surface it.",
+    ),
+    Namespace(
+        prefix="CPB",
+        title="Cost-and-paper build order, the bare heading space",
+        authority="closed — new rows go to the live register, namespaced",
+        status=SpaceStatus.CLOSED,
+        note="Items 31-39 and their sub-items, issued by section headings in "
+             "cost-and-paper-build-order.md. DECLARED HERE, NOT IN THE "
+             "VAULT, for the same reason as LEG. It is distinct from CP: CP "
+             "is the live register's cost-and-paper WORKSTREAM prefix, and "
+             "CPB is one file's historical numbering, which the live "
+             "register split across REG, HC, GOV and CP by subject. "
+             "**Declared rather than derived, because deriving it was "
+             "measured wrong:** the derivation resolved this file's item 35 "
+             "(the routing item) to legacy #35, a different item, since the "
+             "live register issues REG-35a..e and never a bare REG-35. That "
+             "is the REG-35c defect reproduced by the tool built to catch "
+             "it, and it is why `candidates_for` below never collapses to "
+             "one answer.",
+    ),
+    Namespace(
+        prefix="LEG",
+        title="The original numbered register (legacy)",
+        authority="closed — no new rows",
+        status=SpaceStatus.CLOSED,
+        note="open-items.md's bare-integer table. DECLARED HERE, NOT IN THE "
+             "VAULT: this prefix is how to read those rows, not a rename of "
+             "them. 18 rows remain, pending the governance-owned audit "
+             "(GOV-AUDIT).",
+    ),
+    Namespace(
+        prefix="RET",
+        title="Retired rows",
+        authority="closed — retirement is an append to retired-items.md",
+        status=SpaceStatus.CLOSED,
+        note="Bare integers in retired-items.md. Same space as LEG "
+             "historically; kept distinct because a retired id and a live id "
+             "must not both answer to one token.",
+    ),
+)
+
+NAMESPACE_BY_PREFIX = {n.prefix: n for n in NAMESPACES}
+
+#: A qualified id: PREFIX-local. The shape matches `ruling_register.py`'s
+#: `R-[A-Z]{2,4}-\d+` family deliberately — one convention, not two.
+QUALIFIED = re.compile(r"^(REG|CPB|CP|HC|M14|GOV|LEG|RET)-(.+)$")
+
+#: A bare local part as the registers actually write them: 38, 35a, 39f.
+BARE_LOCAL = re.compile(r"^\d{1,3}[a-z]?$")
+
+
+class RegisterShapeChanged(RuntimeError):
+    """A declared issuance site no longer parses.
+
+    Raised rather than returning nothing. A silent empty parse reports zero
+    collisions, which reads exactly like a clean register.
+    """
+
+
+@dataclass(frozen=True)
+class Site:
+    """A declared place where one register issues ids.
+
+    **The header is declared in full and matched exactly.** That is what
+    separates an issuance from a citation, and it cannot be done by shape
+    alone: `cost-and-paper-build-order.md` carries four tables headed `#`
+    whose first column holds CITATIONS of build items, and a fifth headed `#`
+    whose rows are defect ordinals running 1-14 — a third space again. A
+    heuristic over "a column called #" reads all three as issuances, which is
+    how the first measurement of this gap over-counted.
+    """
+
+    register: str
+    kind: str                       # "table" | "heading"
+    header: Optional[tuple]         # exact cells, for a table site
+    id_column: int                  # 0-based, for a table site
+    heading_pattern: Optional[str]  # for a heading site
+    default_prefix: Optional[str]   # where a BARE local part belongs
+    closed: bool                    # may this site still issue new ids?
+    what: str                       # what this site issues, in words
+
+    @property
+    def key(self) -> str:
+        return f"{self.register}::{self.what[:40]}"
+
+
+#: A HEADING ISSUES AN ITEM; A HEADING THAT CITES ONE DOES NOT.
+#:
+#: Both clauses below were added after the first measurement over-counted, and
+#: each names the case that forced it:
+#:
+#:   * `\bitem\s` and not `\bitems?\s` — `## FIRST — items 35 AND 36 go above
+#:     everything` is an argument ABOUT two items, not the section that issues
+#:     either. It read as a second issuance of 35.
+#:   * `^##\s` and not `^#{2,4}\s` — `#### DATED REVERSAL ... item 37's
+#:     RECOMMENDATION IS WRONG` is a dated note inside item 37's own section.
+#:     It read as a second issuance of 37.
+#:   * `(?!')` — the possessive in that same heading.
+#:
+#: **Neither clause was tuned to turn a check green.** Both correct a parser
+#: that read a citation as an issuance, which is a defect in the measurement;
+#: the collisions the corrected parser reports are MORE, not fewer.
+ITEM_HEADING = r"^##\s.*?\bitem\s+(\d{1,3}[a-z]?)\b(?!')"
+
+#: A sub-item heading states its own id first: `### 35a. THE BUILDABLE PART`.
+SUBITEM_HEADING = r"^#{3,4}\s+(\d{1,3}[a-z])\.\s"
+
+#: THE DECLARED ISSUANCE SITES — RFC 8141 Section 5's third property, which
+#: the estate did not have: "clear definitions for the syntax of names ...
+#: and for the process of assigning or creating them."
+#:
+#: Every header below was read off the file on 2026-09-25 and is asserted, not
+#: guessed: a site whose header is absent raises `RegisterShapeChanged`.
+ISSUANCE_SITES: tuple[Site, ...] = (
+    Site(
+        register="open-items.md",
+        kind="table",
+        header=("Seq", "id", "Item", "Owner", "Status", "Blocked on", "Tier",
+                "Workstream", "Milestone", "Pinned by", "Verified by",
+                "Source"),
+        id_column=1,
+        heading_pattern=None,
+        default_prefix=None,        # this table issues QUALIFIED ids only
+        closed=False,
+        what="the live register — the only table that governs",
+    ),
+    Site(
+        register="open-items.md",
+        kind="table",
+        header=("#", "Item", "Owner", "Blocks / target", "Status"),
+        id_column=0,
+        heading_pattern=None,
+        default_prefix="LEG",
+        closed=True,
+        what="the legacy bare-integer register, below the history line",
+    ),
+    Site(
+        register="open-items.md",
+        kind="table",
+        header=("id", "Item", "Owner", "Status", "Blocked on", "Readiness",
+                "Workstream", "Milestone", "Pinned by", "Verified by",
+                "Source"),
+        id_column=0,
+        heading_pattern=None,
+        default_prefix=None,
+        closed=True,
+        what="the superseded namespaced table — it holds the STRUCK 38 row, "
+             "which is the estate's own record of a reused token",
+    ),
+    Site(
+        register="retired-items.md",
+        kind="table",
+        header=("#", "Item", "Owner", "Blocks / target", "Status"),
+        id_column=0,
+        heading_pattern=None,
+        default_prefix="RET",
+        closed=True,
+        what="retired rows, four tables of one schema",
+    ),
+    Site(
+        register="cost-and-paper-build-order.md",
+        kind="heading",
+        header=None,
+        id_column=-1,
+        heading_pattern=ITEM_HEADING,
+        default_prefix="CPB",
+        closed=True,
+        what="build items, issued by their own section headings",
+    ),
+    Site(
+        register="cost-and-paper-build-order.md",
+        kind="heading",
+        header=None,
+        id_column=-1,
+        heading_pattern=SUBITEM_HEADING,
+        default_prefix="CPB",
+        closed=True,
+        what="build sub-items (35a, 39f), issued by sub-section headings",
+    ),
+    Site(
+        register="m14-stage1-items.md",
+        kind="heading",
+        header=None,
+        id_column=-1,
+        heading_pattern=ITEM_HEADING,
+        default_prefix="M14",
+        closed=True,
+        what="the environment-authority item, stated at length here and "
+             "carried as a row in the live register",
+    ),
+)
+
+SITE_BY_KEY = {s.key: s for s in ISSUANCE_SITES}
+
+
+@dataclass(frozen=True)
+class Issuance:
+    """One id, issued once, by one site.
+
+    `qualified` is the resolvable form. `local` is the token as the register
+    actually writes it, which for LEG and RET is a bare integer — the tool
+    resolves it, it does not rename it.
+    """
+
+    qualified: str
+    prefix: str
+    local: str
+    register: str
+    line: int
+    state: IssuanceState
+    text: str
+    qualified_at_source: bool
+    site_key: str
+
+    @property
+    def is_active(self) -> bool:
+        return self.state is IssuanceState.ACTIVE
+
+
+STRUCK = re.compile(r"^~~(.*?)~~$")
+
+
+def _cells(line: str) -> list:
+    return [c.strip() for c in line.strip().strip("|").split("|")]
+
+
+def _is_rule_row(line: str) -> bool:
+    """A markdown table's `|---|---|` separator."""
+    return bool(re.fullmatch(r"\|[\s:|-]+\|?", line.strip()))
+
+
+def _clean_token(raw: str) -> tuple:
+    """Return (token, state). A `~~38~~` cell is STRUCK and still issued."""
+    raw = raw.strip()
+    m = STRUCK.match(raw)
+    if m:
+        return m.group(1).strip().lstrip("#").strip(), IssuanceState.STRUCK
+    return raw.lstrip("#").strip(), IssuanceState.ACTIVE
+
+
+def _qualify(token: str, site: Site) -> Optional[tuple]:
+    """(prefix, local, qualified) for a token, or None if it is not an id.
+
+    A token already carrying a declared prefix keeps it, wherever it appears —
+    that is the whole point of a prefix. A bare token takes the site's
+    declared default where it has one.
+
+    **A TOKEN THAT CAN DO NEITHER IS RECORDED UNDER `?`, NOT DROPPED, AND
+    THAT IS THE WHOLE POINT.** An earlier draft returned None for it, so a
+    bare id written into the LIVE register — the one site with no default,
+    because it issues qualified ids only — vanished from the index entirely.
+    `bare_issuances_at_open_sites()` then returned nothing and the pin passed
+    **vacuously against the exact case it exists for.** The planted probe in
+    `tests/test_id_registry.py` found it; reading the code did not.
+    """
+    token = token.strip()
+    if not token or set(token) <= set("-: "):
+        return None
+    m = QUALIFIED.match(token)
+    if m:
+        prefix, local = m.group(1), m.group(2)
+        return prefix, local, token, True
+    if site.default_prefix:
+        return (site.default_prefix, token,
+                f"{site.default_prefix}-{token}", False)
+    return "?", token, f"?-{token}", False
+
+
+def _parse_table_site(text: str, site: Site) -> list:
+    """Every row of every table in `text` whose header matches `site.header`.
+
+    The same header may occur several times — retired-items.md carries four
+    tables of one schema — so all of them are read, not the first.
+    """
+    out: list = []
+    lines = text.splitlines()
+    n = 0
+    found_header = False
+    while n < len(lines):
+        if not lines[n].lstrip().startswith("|"):
+            n += 1
+            continue
+        if tuple(_cells(lines[n])) != site.header:
+            n += 1
+            continue
+        found_header = True
+        n += 1
+        if n < len(lines) and _is_rule_row(lines[n]):
+            n += 1
+        while n < len(lines) and lines[n].lstrip().startswith("|"):
+            cells = _cells(lines[n])
+            if len(cells) > site.id_column and not _is_rule_row(lines[n]):
+                token, state = _clean_token(cells[site.id_column])
+                q = _qualify(token, site)
+                if q:
+                    prefix, local, qualified, at_source = q
+                    body = cells[site.id_column + 1] if len(
+                        cells) > site.id_column + 1 else ""
+                    out.append(Issuance(qualified, prefix, local,
+                                        site.register, n + 1, state,
+                                        body[:180], at_source, site.key))
+            n += 1
+    if not found_header:
+        raise RegisterShapeChanged(
+            f"{site.register}: no table headed {site.header!r} "
+            f"({site.what}). The register's shape changed; this site's "
+            f"declaration must be re-read against the file, not deleted.")
+    return out
+
+
+def _parse_heading_site(text: str, site: Site) -> list:
+    pat = re.compile(site.heading_pattern, re.I)
+    out: list = []
+    for n, line in enumerate(text.splitlines(), start=1):
+        m = pat.match(line)
+        if not m:
+            continue
+        token, state = _clean_token(m.group(1))
+        if "~~" in line[:m.end()]:
+            state = IssuanceState.STRUCK
+        q = _qualify(token, site)
+        if q:
+            prefix, local, qualified, at_source = q
+            out.append(Issuance(qualified, prefix, local, site.register,
+                                n, state, line.strip()[:180], at_source,
+                                site.key))
+        else:
+            out.append(Issuance(f"?-{token}", "?", token, site.register,
+                                n, state, line.strip()[:180], False,
+                                site.key))
+    if not out:
+        raise RegisterShapeChanged(
+            f"{site.register}: no heading matched {site.heading_pattern!r} "
+            f"({site.what}).")
+    return out
+
+
+DEFAULT_VAULT = Path.home() / "Documents" / "AMOS-vault"
+BUILD_DIR = ("05-build",)
+
+
+@dataclass(frozen=True)
+class Index:
+    """Every issuance the declared sites hold, and the questions over them."""
+
+    issuances: tuple
+
+    # -- resolution -------------------------------------------------------
+
+    def by_qualified(self, qualified: str) -> tuple:
+        return tuple(i for i in self.issuances if i.qualified == qualified)
+
+    def by_local(self, local: str) -> tuple:
+        """Every space that issues this bare token.
+
+        **This is the function the two recorded defects needed.** More than
+        one result is not an error to be hidden; it is the answer — the token
+        is ambiguous, and a reader who resolves it locally gets one of these
+        and no warning that the others exist.
+        """
+        local = local.strip().lstrip("#").strip()
+        return tuple(i for i in self.issuances if i.local == local)
+
+    def resolve(self, token: str) -> tuple:
+        """Resolve either form. A qualified token is unambiguous by design."""
+        token = token.strip().lstrip("#").strip()
+        if QUALIFIED.match(token):
+            return self.by_qualified(token)
+        return self.by_local(token)
+
+    # -- the checks -------------------------------------------------------
+
+    def restated_ids(self) -> dict:
+        """Qualified ids stated at more than one site. INFORMATION, not a fault.
+
+        One id denoting one item in two files is a restatement, and the
+        estate does it deliberately: `m14-stage1-items.md` states `M14-38` at
+        length and says in its own words that the item *"now lives as a row
+        in open-items.md's new-schema register"*. RFC 8141's uniqueness
+        clause is about a name never denoting two RESOURCES, which this does
+        not breach.
+        """
+        seen: dict = {}
+        for i in self.issuances:
+            seen.setdefault(i.qualified, []).append(i)
+        return {q: v for q, v in seen.items() if len(v) > 1}
+
+    def bare_issuances_at_open_sites(self) -> tuple:
+        """**THE FORWARD HALF OF THE PIN, AND IT MUST BE EMPTY.**
+
+        A token written WITHOUT a prefix, at a site still open for issuance.
+        That is the next collision before it happens, and it is the only
+        half of "no two registers may issue the same id" that can be made
+        true: the historical collisions cannot be removed, because every one
+        is cited by dated addenda in an append-only ledger and because
+        renaming a governance row is not engineering's act.
+
+        **Bareness is a property of the token AS WRITTEN, not of its local
+        part.** `REG-40`'s local part is the bare integer 40 and `REG-40` is
+        namespaced. A first draft tested the local part and flagged
+        twenty-two correctly-namespaced rows — a check that would have taught
+        the next reader the opposite of the rule it enforces.
+        """
+        return tuple(i for i in self.issuances
+                     if not i.qualified_at_source
+                     and not SITE_BY_KEY[i.site_key].closed)
+
+    def bare_census(self) -> dict:
+        """Per closed site, the exact set of bare locals it issues.
+
+        Pinned by the suite as a set that may SHRINK and never GROW. A new
+        bare id anywhere in the estate's registers therefore turns the suite
+        red on the commit that writes it, which is the only moment the cost
+        of fixing it is small.
+        """
+        out: dict = {}
+        for i in self.issuances:
+            if not i.qualified_at_source:
+                out.setdefault(i.site_key, set()).add(i.local)
+        return {k: frozenset(v) for k, v in out.items()}
+
+    def cross_space_collisions(self) -> dict:
+        """**THE HISTORICAL HALF: one token, two spaces, two different items.**
+
+        Reported, never amended (the pattern
+        `tests/test_register_size_conformance.py` states for itself: it
+        detects and reports; it never amends). The suite asserts this set
+        does not GROW, which makes it a ratchet that can only close.
+        """
+        by_local: dict = {}
+        for i in self.issuances:
+            by_local.setdefault(i.local, set()).add(i.prefix)
+        return {loc: sorted(p) for loc, p in by_local.items() if len(p) > 1}
+
+    def closed_spaces(self) -> tuple:
+        return tuple(n.prefix for n in NAMESPACES
+                     if n.status is SpaceStatus.CLOSED)
+
+    def candidates_for(self, local: str) -> tuple:
+        """Every qualified id whose local part is this token. NEVER collapsed.
+
+        **It returns a list and refuses to pick.** An earlier draft returned
+        the unique candidate where exactly one existed, and the first run
+        resolved cost-and-paper's item 35 to `LEG-35` — a different item —
+        because the live register issues `REG-35a` through `REG-35e` and
+        never a bare `REG-35`. That is the `REG-35c` defect reproduced by the
+        tool written to catch it. A reader needs the candidates and the
+        ambiguity, not a confident wrong answer, which is what they already
+        had.
+        """
+        local = local.strip().lstrip("#").strip()
+        return tuple(sorted({i.qualified for i in self.issuances
+                             if i.local == local}))
+
+
+def build_index(vault: Optional[Path] = None,
+                sites: Iterable = ISSUANCE_SITES) -> Index:
+    """Parse every declared site. Raises if a register is absent or reshaped.
+
+    Determinism: the only input is the files' content. No clock is read and
+    nothing is cached.
+    """
+    root = (vault or DEFAULT_VAULT).joinpath(*BUILD_DIR)
+    out: list = []
+    for site in sites:
+        path = root / site.register
+        if not path.is_file():
+            raise RegisterShapeChanged(
+                f"{site.register}: not found under {root}. The vault is "
+                f"granted by --add-dir and is legitimately absent in some "
+                f"environments — callers that tolerate that must check "
+                f"`vault_present()` first rather than catching this.")
+        text = path.read_text(encoding="utf-8", errors="replace")
+        if site.kind == "table":
+            out.extend(_parse_table_site(text, site))
+        else:
+            out.extend(_parse_heading_site(text, site))
+    return Index(tuple(out))
+
+
+def vault_present(vault: Optional[Path] = None) -> bool:
+    """Whether every declared register is readable.
+
+    Separated from `build_index` deliberately, and for the reason
+    `test_register_size_conformance.py` states in its own docstring: a check
+    must skip by ABSENCE only, never by a parse failure that would let a real
+    divergence read as "not checked".
+    """
+    root = (vault or DEFAULT_VAULT).joinpath(*BUILD_DIR)
+    return all((root / s.register).is_file() for s in ISSUANCE_SITES)

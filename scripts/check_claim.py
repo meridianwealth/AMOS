@@ -84,6 +84,55 @@ def _grep(path: Path, needle: str, limit: int = 4):
     return out[-limit:][::-1]
 
 
+def _register_rows(vault: Path, needle: str) -> list:
+    """Resolve an id through the namespace registry; fall back to substring.
+
+    **DEFECT REPAIRED 2026-09-25, and the block this replaces was giving
+    wrong answers.** It read `cells[1]` as the id and `cells[5]` as the
+    status, which are the positions in open-items' LEGACY five-column table
+    (`| # | Item | Owner | Blocks / target | Status |`). The live register's
+    header is `| Seq | id | Item | Owner | Status | ... |`
+    (`open-items.md:67`), where `cells[1]` is the **Seq** and `cells[2]` is
+    the id — so every live row printed as `open item #A09` with the position
+    in the build order where the id belongs. Measured: `check_claim.py 33`
+    returned `#A09`, `#C01`, `#F03`. It also read ONE file, while ids are
+    issued by four.
+
+    Resolution goes through `governance/id_registry.py` rather than a second
+    parser. That is the point of building it: an unwired mechanism is this
+    estate's three-times-recorded failure — `CP-RECON` (26 tests green, zero
+    production call sites), `CP-SESSION` (resolved per venue, used only for
+    reporting) and the kill switch.
+    """
+    if str(REPO_ROOT) not in sys.path:
+        sys.path.insert(0, str(REPO_ROOT))
+    try:
+        from adaptive_apex.governance.id_registry import (
+            build_index, vault_present)
+    except ImportError as exc:                                 # pragma: no cover
+        return [f"id registry unimportable: {exc} — NOT a clean register"]
+    if not vault_present(vault):
+        return []
+    try:
+        index = build_index(vault)
+    except Exception as exc:                                   # pragma: no cover
+        return [f"register unreadable: {exc}"]
+
+    hits = index.resolve(needle)
+    if hits:
+        out = [f"{i.qualified}  ({i.register}:{i.line}"
+               f"{'' if i.is_active else ', STRUCK'})  {i.text[:88]}"
+               for i in hits]
+        if len({i.qualified for i in hits}) > 1:
+            out.append("AMBIGUOUS — more than one space issues that token; "
+                       "cite the qualified form. See tools/id_namespace.py")
+        return out
+
+    low = needle.lower()
+    return [f"{i.qualified}  ({i.register}:{i.line})  {i.text[:88]}"
+            for i in index.issuances if low in i.text.lower()]
+
+
 def main() -> int:
     ap = argparse.ArgumentParser(description=__doc__)
     ap.add_argument("claim", help="a module name, data path, open-item number "
@@ -138,24 +187,11 @@ def main() -> int:
     if not args.vault.is_dir():
         print(f"   vault not found at {args.vault} — pass --vault")
     else:
-        reg = args.vault / "05-build" / "open-items.md"
-        rows = 0
-        if reg.is_file():
-            for line in reg.read_text(encoding="utf-8",
-                                      errors="replace").split("\n"):
-                if not line.startswith("| "):
-                    continue
-                if needle.lower() in line.lower() or line.startswith(
-                        f"| {needle} "):
-                    cells = line.split("|")
-                    ident = cells[1].strip() if len(cells) > 1 else "?"
-                    status = cells[5].strip()[:90] if len(cells) > 5 else ""
-                    print(f"   open item #{ident}: {status}")
-                    rows += 1
-                    if rows >= 4:
-                        break
+        rows = _register_rows(args.vault, needle)
+        for row in rows[:4]:
+            print(f"   {row}")
         if not rows:
-            print("   no matching row in 05-build/open-items.md")
+            print("   no matching row in 05-build/")
         for d in sorted((args.vault / "03-decisions").glob("*.md")):
             if needle.lower() in d.name.lower():
                 mark = "DRAFT " if d.name.startswith("DRAFT-") else ""

@@ -1,0 +1,166 @@
+r"""Which register issued this id — the CLI over `governance/id_registry.py`.
+
+    py -3.14 tools/id_namespace.py --check 33
+    py -3.14 tools/id_namespace.py --check REG-35c
+    py -3.14 tools/id_namespace.py --report
+    py -3.14 tools/id_namespace.py --spaces
+
+**Run `--check` before writing a bare id into any register, and before acting
+on one you read.** The two defects this exists for were both a reader
+resolving a bare id in whichever file they happened to be in:
+
+  * open-items' namespaced row `38` collided with legacy #38 and was struck
+    the same day — *"hit inside the hour by the row that named it"*.
+  * `REG-35c` named its blocker as *"items 33 and 34"*. Resolved locally
+    those are retired scorecard rows, so the row read as having no blocker
+    (ledger addendum 412 §2(iii)). `--check 33` now returns both the retired
+    row and the live currency-spreads item, and refuses to pick.
+
+It REPORTS; the register is governance and no tool edits it. Same posture,
+and the same sentence, as `scripts/check_claim.py`: *"This tool reports; it
+does not conclude."*
+
+Scanning `adaptive_apex/`, `scripts/` and `tools/`, `capability_inventory.py`
+is how you find whether a CAPABILITY exists. This answers the narrower
+question of what an ID means, which no inventory can: an id is not a name in
+the code.
+"""
+
+from __future__ import annotations
+
+import argparse
+import sys
+from pathlib import Path
+
+REPO_ROOT = Path(__file__).resolve().parents[1]
+if str(REPO_ROOT) not in sys.path:                             # pragma: no cover
+    sys.path.insert(0, str(REPO_ROOT))
+
+from adaptive_apex.governance.id_registry import (              # noqa: E402
+    DEFAULT_VAULT, NAMESPACES, SpaceStatus, build_index,
+)
+
+
+def _rule(title: str) -> None:
+    print(f"\n{title}\n" + "-" * max(12, len(title)))
+
+
+def cmd_check(index, token: str) -> int:
+    hits = index.resolve(token)
+    print(f"ID: {token!r}\n" + "=" * 72)
+    if not hits:
+        print("\nNOTHING ISSUES IT.")
+        print("  A citation of an id no register issues is the failure mode")
+        print("  that made 'items 33/34' read as no blocker at all. Either")
+        print("  the id is mistyped, or it lives in a register this tool")
+        print("  does not declare — the charter build order is outside this")
+        print("  repo and is NOT parsed here.")
+        return 1
+    _rule(f"{len(hits)} issuance(s)")
+    for i in hits:
+        mark = "" if i.is_active else "  [STRUCK — issued, never reusable]"
+        print(f"\n  {i.qualified}{mark}")
+        print(f"      {i.register}:{i.line}   space {i.prefix}"
+              f"   written as {i.local!r}"
+              f"{'' if i.qualified_at_source else '  (BARE at source)'}")
+        print(f"      {i.text}")
+    if len({i.qualified for i in hits}) > 1:
+        _rule("AMBIGUOUS — and this tool will not pick")
+        print("  More than one space issues this token. Read the rows above")
+        print("  and cite the QUALIFIED form from here on. An earlier draft")
+        print("  of this tool did collapse to a single candidate, and its")
+        print("  first run resolved the cost-and-paper routing item to")
+        print("  legacy #35 — a different item.")
+    return 0
+
+
+def cmd_spaces(index) -> int:
+    _rule("DECLARED SPACES")
+    for n in NAMESPACES:
+        count = len({i.qualified for i in index.issuances
+                     if i.prefix == n.prefix})
+        print(f"\n  {n.prefix:5s} {n.status.value:7s} {count:4d} ids"
+              f"   {n.title}")
+        print(f"        issued by: {n.authority}")
+        for line in _wrap(n.note, 66):
+            print(f"        {line}")
+    return 0
+
+
+def _wrap(text: str, width: int) -> list:
+    words, out, cur = text.split(), [], ""
+    for w in words:
+        if len(cur) + len(w) + 1 > width:
+            out.append(cur)
+            cur = w
+        else:
+            cur = f"{cur} {w}".strip()
+    if cur:
+        out.append(cur)
+    return out
+
+
+def cmd_report(index) -> int:
+    _rule("ISSUANCES")
+    print(f"  {len(index.issuances)} issuances across "
+          f"{len({i.register for i in index.issuances})} registers")
+
+    _rule("THE PIN, FORWARD HALF — bare ids at a site still open")
+    bare = index.bare_issuances_at_open_sites()
+    if bare:
+        print(f"  {len(bare)} — EVERY ONE IS A FUTURE COLLISION:")
+        for i in bare:
+            print(f"      {i.register}:{i.line}  {i.local!r}")
+    else:
+        print("  none. Every site that issues bare tokens is declared")
+        print("  CLOSED, so no new un-namespaced id can be created.")
+
+    _rule("THE PIN, HISTORICAL HALF — one token, more than one space")
+    coll = index.cross_space_collisions()
+    print(f"  {len(coll)} tokens resolve into more than one space.")
+    print("  Some are one item restated across spaces and some are genuinely")
+    print("  different items. THIS TOOL DOES NOT TELL THEM APART, because")
+    print("  the text cannot; it returns the rows so a reader can. What it")
+    print("  guarantees is that the set does not GROW.")
+    for loc in sorted(coll, key=lambda s: (len(s), s)):
+        print(f"      {loc:5s} -> {', '.join(coll[loc])}")
+
+    _rule("BARE CENSUS — the closed spaces, pinned as a ratchet")
+    census = index.bare_census()
+    union = set()
+    for key, locals_ in sorted(census.items()):
+        union |= locals_
+        print(f"  {len(locals_):3d}  {key}")
+    print(f"\n  union: {len(union)} bare locals. A retirement MOVES a token")
+    print("  between two closed sites and leaves this unchanged; a new bare")
+    print("  id grows it, which is what the suite refuses.")
+
+    _rule("RESTATED — one id, one item, more than one site")
+    for q, rows in sorted(index.restated_ids().items()):
+        where = ", ".join(f"{r.register}:{r.line}" for r in rows)
+        print(f"  {q}  ({where})")
+    print("\n" + "=" * 72)
+    print("This tool reports; it does not conclude. The register is")
+    print("governance and nothing here edits it.")
+    return 0
+
+
+def main(argv=None) -> int:
+    ap = argparse.ArgumentParser(description=__doc__)
+    ap.add_argument("--check", metavar="ID",
+                    help="resolve one id, bare or qualified")
+    ap.add_argument("--report", action="store_true")
+    ap.add_argument("--spaces", action="store_true")
+    ap.add_argument("--vault", type=Path, default=DEFAULT_VAULT)
+    args = ap.parse_args(argv)
+
+    index = build_index(args.vault)
+    if args.check:
+        return cmd_check(index, args.check)
+    if args.spaces:
+        return cmd_spaces(index)
+    return cmd_report(index)
+
+
+if __name__ == "__main__":                                     # pragma: no cover
+    sys.exit(main())
