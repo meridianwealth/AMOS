@@ -399,6 +399,17 @@ ISSUANCE_SITES: tuple[Site, ...] = (
         what="build sub-items (35a, 39f), issued by sub-section headings",
     ),
     Site(
+        register="cost-and-paper-build-order.md",
+        kind="table",
+        header=("#", "Step", "State", "Why this order"),
+        id_column=0,
+        heading_pattern=None,
+        default_prefix="CPB",
+        closed=True,
+        what="ordered sub-steps issued inside a parent item's own table "
+             "(32a-32d), which have no heading of their own",
+    ),
+    Site(
         register="m14-stage1-items.md",
         kind="heading",
         header=None,
@@ -432,6 +443,24 @@ class Issuance:
     text: str
     qualified_at_source: bool
     site_key: str
+    cells: tuple = ()           # the whole row, for a table site
+
+    def cell(self, column: str) -> str:
+        """One cell of this row, by its HEADER NAME rather than its index.
+
+        By name because an index is what `scripts/check_claim.py` had wrong:
+        it read the id from position 1, which is the position in a table
+        schema the live register stopped using. A name survives a column
+        being inserted; an index does not.
+        """
+        site = SITE_BY_KEY.get(self.site_key)
+        if site is None or not site.header or not self.cells:
+            return ""
+        try:
+            i = site.header.index(column)
+        except ValueError:
+            return ""
+        return self.cells[i] if i < len(self.cells) else ""
 
     @property
     def is_active(self) -> bool:
@@ -451,12 +480,26 @@ def _is_rule_row(line: str) -> bool:
 
 
 def _clean_token(raw: str) -> tuple:
-    """Return (token, state). A `~~38~~` cell is STRUCK and still issued."""
+    """Return (token, state). A `~~38~~` cell is STRUCK and still issued.
+
+    **Emphasis is stripped, and the omission was a real miss.** The register
+    writes some ids bold — `| **32a** | Stop discarding the exception
+    message ...` — and without this the token read as `**32a**`, matched no
+    namespace, and the four steps 32a-32d were invisible to the index. Found
+    by reading that table for `REG-36a`, whose pin needs 32a; not by any
+    check here.
+    """
     raw = raw.strip()
     m = STRUCK.match(raw)
     if m:
-        return m.group(1).strip().lstrip("#").strip(), IssuanceState.STRUCK
-    return raw.lstrip("#").strip(), IssuanceState.ACTIVE
+        raw, state = m.group(1).strip(), IssuanceState.STRUCK
+    else:
+        state = IssuanceState.ACTIVE
+    raw = raw.strip("*").strip()
+    m = STRUCK.match(raw)
+    if m:                       # `**~~38~~**` — emphasis outside the strike
+        raw, state = m.group(1).strip(), IssuanceState.STRUCK
+    return raw.lstrip("#").strip(), state
 
 
 def _qualify(token: str, site: Site) -> Optional[tuple]:
@@ -519,7 +562,8 @@ def _parse_table_site(text: str, site: Site) -> list:
                         cells) > site.id_column + 1 else ""
                     out.append(Issuance(qualified, prefix, local,
                                         site.register, n + 1, state,
-                                        body[:180], at_source, site.key))
+                                        body[:180], at_source, site.key,
+                                        tuple(cells)))
             n += 1
     if not found_header:
         raise RegisterShapeChanged(

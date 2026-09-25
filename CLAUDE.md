@@ -653,3 +653,21 @@ and F23, ledger addenda 346–347):* two pointers, per this file's rules.
 | Question | Where the answer lives |
 |---|---|
 | **What is READY to build right now, what is blocked, and on WHAT?** | vault `05-build/cost-and-paper-build-order.md` — grouped by READINESS rather than by item number, because the numbers are historical and the readiness decides what to do next. Each row names the addendum it traces to. It is a VIEW: when it and `MILESTONE_LEDGER.md` disagree, the ledger is right and the view is stale. Four items wait on ONE interactive broker-gateway login, deferred to the end of the order by Hussain on 2026-09-23; one waits on a re-scoring STAGE after a reverted build moved a scenario into placing an order; and **the binding constraint is not cost at all** — the paper book produced six trades in twenty-two days |
+
+*Dated addition, 2026-09-25 (append, not a table edit; ledger addendum 416,
+register rows A08 and A09):* one pointer, and it **resolves a collision in
+this file's own routing** rather than adding to it.
+
+Two rows above both answer *"what is blocked"* — the map's own
+*"What is blocking, and what is not mine to decide"*, and the
+2026-09-23 addition's *"What is READY to build right now, what is blocked,
+and on WHAT?"* — and they name different files. That was never a routing
+bug to be split into two questions; it is the symptom of there having been
+more than one register. **There is one register, and the row below is the
+single pointer to it.** The build order remains exactly what it calls
+itself in its own first lines — a VIEW, where the ledger is the record —
+and is read for its reasoning, never as a second list of what is open.
+
+| Question | Where the answer lives |
+|---|---|
+| **What is outstanding, what is MINE, what can I start RIGHT NOW, which track is it, and what does done mean?** | ONE register — vault `05-build/open-items.md`'s `Seq` table — and one command over it: `tools/register.py`, whose filters are the columns (`--owner`, `--startable`, `--workstream`, `--milestone`, `--tier`). A row is startable when its own `Blocked on` cell says nothing holds it, which is the row's declaration and not a proof: **Seq is an optimal order, not a gate chain**, so a row that cannot start is a re-ordering — record the undeclared dependency in the row and take the next startable one. Only a ruling blocks. Companions: `tools/id_namespace.py` resolves what an id MEANS, `tools/done_index.py` says what is BUILT and verifies it against git, and `tools/verify_citations.py` checks an addendum's citations before it is committed |

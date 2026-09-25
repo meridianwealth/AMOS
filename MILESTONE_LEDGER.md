@@ -48060,3 +48060,391 @@ before the commit, unpiped); `adaptive_apex/governance/citation_check.py`
 attacks); `MILESTONE_LEDGER.md` (this addendum, and addendum 413's bare path
 re-spelled in place with a dated note); vault `05-build/open-items.md`
 (rows A02-A05).
+
+---
+
+## Addendum 415 — REG-36a AND REG-36b BUILT (register A06, A07): the DONE index generated and verified against git, both pins met — and 32a verified from its OWN row, because the hand-written DONE table is this tool's OUTPUT and reading it would be circular. Five defects found by running it, one of them a FALSE false-done on the very row the item was written about. Plus a correction to REG-36b's own measured figure (2026-09-25)
+
+### 1. A06 — `REG-36a`, THE THREE LINES THE BUILD ORDER SPECIFIED
+
+      for each item id in the build order:
+        does an addendum claim it BUILT?           (the claim)
+        does a commit touch the file it names?     (the verification)
+        -> BUILT-AND-VERIFIED / CLAIMED-NOT-VERIFIED / NOT CLAIMED
+
+`adaptive_apex/governance/done_index.py` is the library and
+`tools/done_index.py` the command. Measured over the registers as they
+stand: **127 rows read, 6 BUILT-AND-VERIFIED, 0 CLAIMED-NOT-VERIFIED, 121
+NOT-CLAIMED.**
+
+**NOT-CLAIMED is a statement about the tool's reach, never about the row** —
+see §5.
+
+### 2. THE CLAIM IS READ FROM A COLUMN, NEVER FROM PROSE
+
+`REG-35e`'s break-test established yesterday that a claim cannot be
+recognised by its words: a keyword gate was silent on all six real false
+alarms. **The same finding binds here**, so the BUILT token is read from the
+register's own `Status` or `State` column — a controlled vocabulary in a
+structured position — and the row's free text is used only to find FILES.
+That is one finding applied twice rather than two designs, which is what a
+multiplier row is supposed to buy.
+
+### 3. BOTH PINS MET — AND 32a IS VERIFIED FROM ITS OWN ROW
+
+The build order pins two cases. A planted BUILT claim with no matching commit
+reads CLAIMED-NOT-VERIFIED, in two forms: a claim dated beyond every commit,
+and a claim naming no file at all. **A BUILT claim that names nothing is
+CLAIMED-NOT-VERIFIED and not skipped** — skipping it would make the emptiest
+claims the safest ones.
+
+**And 32a reads BUILT-AND-VERIFIED against `9b0f0a2`, from the Step table row
+that issues it.** That matters more than it looks. The hand-written DONE
+table names that commit, and reading it would have been the easy way to
+satisfy the pin — **but the DONE section is this tool's OUTPUT.** A generated
+index that verified itself against the hand-written list it replaces is
+circular, and would pass however wrong that list was. So the tool ignores it,
+and the row carries its own evidence: `loop_background.py`, named in the Step
+row, plus the claimed date.
+
+### 4. **FIVE DEFECTS, ALL FOUND BY RUNNING, AND ONE IS THE ITEM'S OWN DAMAGE**
+
+  **(i) THE ISSUANCE SITE THAT DID NOT EXIST.** `REG-40`'s index could not
+  see 32a at all: `cost-and-paper-build-order.md` issues 32a-32d inside a
+  parent item's ordered table, a shape the declared sites did not read.
+  **Found by reading that table for this item, whose pin needs 32a** — not by
+  any check. The site is now declared.
+
+  **(ii) EMPHASIS WAS NOT STRIPPED.** The register writes some ids bold, so
+  the token read as `**32a**`, matched no namespace, and four steps were
+  invisible to the index.
+
+  **(iii) A FALSE FALSE-DONE, ON THE ROW THE ITEM WAS WRITTEN ABOUT.** Path
+  resolution tried only the repo root and the package, so
+  `loop_background.py` — which lives under `scripts/` — resolved to nothing,
+  32a read as naming NO file, and the tool reported **CLAIMED-NOT-VERIFIED
+  against a build that really had landed.** A false FALSE-DONE sends the next
+  session to rebuild work that exists: **the exact damage `REG-36a` was
+  written to stop, committed by its own check on its first run.** Fixed by
+  the convention `tests/test_claude_md_makes_no_stale_claims.py` already
+  states — *"Paths in CLAUDE.md are written the way a reader would say them,
+  not as repo-relative paths."*
+
+  **(iv) THE AMBIGUITY CHECK WAS UNREACHABLE.** A bare basename was joined to
+  a root BEFORE the ambiguity check, so the package-initialiser filename
+  resolved to the one directly under the package instead of being refused.
+  *(Re-spelled in place 2026-09-25, not struck: it was written as a
+  backticked path, and it is the one path in this estate that MUST NOT
+  resolve — the gate correctly refused an example cited as an example
+  rather than as evidence. A strike cannot clear a path check.)*
+  A bare name now goes
+  through the ambiguity check and nowhere else, and an ambiguous name is
+  refused rather than picked — the same refusal
+  `adaptive_apex/governance/id_registry.py` makes about an ambiguous id, for
+  the same reason.
+
+  **(v) THREE REFUSAL TESTS PASSED WHILE CHECKING NOTHING.** The planted rows
+  carried a hand-copied site key; `Site.key` truncates, the key missed, and
+  the plants read NOT-CLAIMED — so three tests asserting a refusal were
+  green against a mechanism that never ran. The key is now taken from the
+  declaration. **This is the vacuous-pass pattern the estate has recorded
+  three times in scenarios; here it appeared in the tests of the check
+  itself.**
+
+### 5. A07 — `REG-36b`, AND A CORRECTION TO ITS OWN MEASURED FIGURE
+
+**The cheap half is built: the two lines are mandatory from addendum 402.**
+402 is measured, not picked — every addendum from 402 onward already carries
+a line-anchored `RULINGS:` and `FILES:`, so that is where the habit became
+unbroken. Retrofitting below it is not proposed; the build order's own words
+are that claiming a retrofit *"would be the bigger error"*.
+
+**THE CORRECTION.** The build order records *"of 328 addenda, only 84 (25%)
+carry a `RULINGS` line and 59 (17%) carry a `FILES` line."* Measured today
+with a LINE-ANCHORED match — the only kind a generator can read:
+
+      RULINGS, line-anchored      42 of 350     ~12%
+      RULINGS, word anywhere     109 of 350
+      FILES, line-anchored        73 of 350
+
+**84 cannot have fallen to 42, because a count over an append-only file can
+only rise.** So the stated figure counted the word `RULINGS` wherever it
+appeared, including ordinary prose — which is not a seam anything can parse.
+The real structured-seam rate is roughly half what was recorded.
+
+**The direction matters and it is the reason this is worth writing down: the
+correction STRENGTHENS 36b rather than weakening it.** The index works
+forward, and further forward than the row supposed. It is asserted in the
+suite as a BAND rather than a figure, because a bare figure is the
+stale-count defect this estate has been bitten by repeatedly.
+
+### 6. A HAZARD THE A01 RATCHET CREATES, NAMED BEFORE IT BITES
+
+`REG-40`'s bare census rose from 74 to 78 today. **No id was issued.** The
+parser learned to read a site it had been blind to, and the ratchet cannot
+tell *"a new id was issued"* from *"the parser learned to see an old one"* —
+both grow the set. So a rise is legitimate only with a named coverage change
+beside it, and a rise with no such note is what the test is for. Recorded on
+the constant itself rather than left for the next session to rediscover.
+
+### 7. THE PRE-ADOPTION CHECKLIST, ANSWERED
+
+      reused holdout / hindsight labels / small N /
+      uncounted trials / cost differences      n/a - nothing is fitted
+      a settled ruling it re-opens             none. `REG-36a` and `REG-36b`
+                                               are engineering rows with no
+                                               ruling attached
+      a module it duplicates                   `tools/capability_inventory.py`
+                                               answers "does this CAPABILITY
+                                               exist?" and this answers "was
+                                               this ITEM built?" - different
+                                               questions, because an item can
+                                               be built without adding a
+                                               capability and a capability can
+                                               exist for other reasons. It
+                                               REUSES `governance/id_registry.py`
+                                               for the rows and
+                                               `governance/citation_check.py`
+                                               for the addendum split rather
+                                               than parsing either again
+
+RULINGS: none new. One decision recorded: the generated index does not read
+the hand-written DONE table, because that table is its output and the read
+would be circular (§3).
+
+FILES. `adaptive_apex/governance/done_index.py` (new);
+`tools/done_index.py` (new); `tests/test_done_index.py` (new, 12 tests,
+both pins and three planted refusals);
+`adaptive_apex/governance/id_registry.py` (a fourth cost-and-paper issuance
+site declared; emphasis stripped from a token; the whole row carried on an
+issuance so a consumer can read a cell BY HEADER NAME rather than by index —
+the defect `scripts/check_claim.py` had); `tests/test_id_registry.py` (the
+bare census baseline raised 74 to 78 with the coverage reason stated on the
+constant); `MILESTONE_LEDGER.md` (this addendum); vault
+`05-build/open-items.md` (rows A06, A07).
+
+*Dated note on addendum 415, 2026-09-25, same day — A SIXTH DEFECT, found by
+this addendum's own suite run:* **two modules in one package were resolving
+paths two different ways, which is R-002's shape.** The done index learned
+to resolve a bare basename; the citation checker did not. So on the same day,
+in the same addendum, one module accepted `loop_background.py` as EVIDENCE
+while the other refused it as a CITATION — and the suite went red on
+addendum 415 for citing a path that resolves perfectly well.
+
+**The stricter module was the wrong one.** `tests/test_claude_md_makes_no_stale_claims.py`
+already states the estate's convention and already resolves this way:
+*"Paths in CLAUDE.md are written the way a reader would say them, not as
+repo-relative paths."* Being stricter than the estate's own convention makes
+a check wrong about CORRECT behaviour, which is the direction that gets
+checks muted.
+
+There is now ONE resolver, `resolve_code_path` in
+`adaptive_apex/governance/citation_check.py`, imported by
+`adaptive_apex/governance/done_index.py` rather than copied. It refuses an
+ambiguous basename rather than picking, and the one path in this estate that
+must never resolve is the package initialiser — cited in §4(iv) above as an
+example rather than as evidence, which the gate correctly refused and which
+is re-spelled in place there.
+
+RULINGS: none. FILES. `adaptive_apex/governance/citation_check.py` (the
+shared resolver); `adaptive_apex/governance/done_index.py` (imports it);
+`MILESTONE_LEDGER.md` (this note, and §4(iv) re-spelled).
+
+---
+
+## Addendum 416 — REG-37c AND REG-37 BUILT (register A08, A09): nine of the eleven proposed fields ALREADY EXISTED, so the real gap was two constraints nothing enforced — and I had been committing one of them for three commits. RENDERS chosen over retirement, the CLAUDE.md routing collision closed by append, and one command that answers all five of the item's questions (2026-09-25)
+
+### 1. A08 — `REG-37c`, AND WHAT MEASURING FIRST CHANGED
+
+The row proposes eleven fields against a five-field schema. **Measured
+before building: nine of the eleven already exist.** The live table carries
+twelve columns — the eleven plus `Seq`, added afterwards by addendum 410.
+`Readiness` is the one proposed field absent, and `Tier` stands in its place
+by a later act that the row predates.
+
+**So the remaining gap was never the fields. It is the two constraints
+nothing enforced:**
+
+      ONE LINE        36 of 59 Item cells exceeded 120 characters, median
+                      133, longest 673. **That is R-002 inside the
+                      register** — the narrative already lives in the Source
+                      addendum and the row RESTATES it
+      NAMES A SOURCE  already true of all 59. Asserted anyway: a property
+                      that holds by luck and a property that is checked are
+                      different things
+
+### 2. **I HAD BEEN COMMITTING THIS DEFECT FOR THREE COMMITS**
+
+Found by reading ahead rather than by any check. Every row I marked BUILT
+today carried its addendum's reasoning restated in the register — `REG-40`'s
+Status cell ran to a paragraph about RFC 8141 and the two-half pin. **The
+row I was writing to fix R-002 in the register was committing R-002 in the
+register.**
+
+The seven rows built today are compressed; the count falls 36 to 33. **Only
+rows written by the session that compresses them may be compressed** — the
+rest is the governance-owned audit, on `REG-37c`'s own words that
+*"compressing a governance row is re-adjudicating it"*. So the check
+ratchets: the count may shrink and may not grow, and separately **every row
+carrying a BUILT claim must be one line**, because a ratchet alone would
+permit one new long row for every old row compressed.
+
+### 3. THE COMPUTED VERDICT IS NOT COPIED BACK INTO THE REGISTER
+
+`REG-37c`'s proposed Status vocabulary lists `BUILT-AND-VERIFIED` and
+`CLAIMED-NOT-VERIFIED` — **but those are what `REG-36a` COMPUTES from git.**
+Writing a computed verdict into the register would be a second copy of one
+fact, and it would go stale the moment the commit it rests on is rewritten
+or the file it names moves.
+
+**So the register carries the CLAIM and the tool carries the VERDICT.** The
+Status column says `BUILT 2026-09-25 (addendum 415)`; `tools/done_index.py`
+says BUILT-AND-VERIFIED and names the commit. A test refuses a verdict
+written into the register. That is a reading of the item against R-002
+rather than a transcription of it, and it is recorded here so it can be
+overturned.
+
+### 4. A09 — `REG-37`: RENDERS, NOT RETIREMENT
+
+Addendum 408 blessed finishing it *"either way; whether the other two files
+become RENDERS or are retired is engineering's choice."* **Renders is
+chosen. Retirement is the irreversible option and buys nothing renders do
+not**, and `CLAUDE.md`'s routing rows point at those files.
+
+**All three other files already declare themselves subordinate, in their own
+words and on disk** — the build order says *"THIS FILE IS A VIEW. THE LEDGER
+IS THE RECORD"*, the M14 file is struck as *"SUPERSEDED ON THE DAY IT WAS
+CREATED"*, and the retirement store is *"closed, and moved out of"* the
+register. Each of those phrases is now verified as a literal quote against
+its own file, the same standard `adaptive_apex/governance/citation_check.py`
+holds an addendum to. **A future edit turning a view back into a parallel
+register would have to delete its own subordination notice to do it.**
+
+### 5. THE ROUTING COLLISION, CLOSED BY APPEND
+
+`CLAUDE.md` carried two pointers both answering *"what is blocked"*, naming
+different files — the map's own row, and the 2026-09-23 addition. The build
+order diagnoses this correctly: *"not a routing bug to be split into two
+disjoint questions"* but *"the symptom of there being two registers at
+all."*
+
+A dated addition now carries **one pointer** covering all five questions,
+and names the command. Appended rather than edited, per that file's
+discipline, and its checker was run before the commit — unpiped, exit 0.
+
+### 6. ONE COMMAND, AND THE FIVE QUESTIONS FALL OUT OF COLUMNS
+
+`tools/register.py`. The build order states the item as five questions with
+one answer each; every one is a filter over a column the register already
+has:
+
+      what is outstanding?            the register
+      what is not mine to decide?     --owner
+      what can I start right now?     --startable
+      what belongs to this track?     --workstream
+      to what Definition of Done?     the Pinned by column
+
+**The item's remaining work was never the schema — it was that nothing could
+ASK.** Measured on the register as it stands: twenty-three engineering rows
+are startable right now, in one command.
+
+`--startable` reads the row's own `Blocked on` cell and nothing else, and
+the tool says so: it is the row's DECLARATION, not a proof. Addendum 412's
+correction is printed with every run — the sequence is an optimal order and
+not a gate chain, so a row that cannot start is a re-ordering rather than a
+halt.
+
+### 7. WHAT IS **NOT** TESTED, AND WHY
+
+**Not tested: that no two pointers mean the same thing.** Deciding whether
+two English questions are the same question is language judgement, and
+`REG-35e`'s break-test refuted exactly that — a gate over words was silent
+on all six real cases. A test attempting it would be a worse version of a
+problem already solved structurally.
+
+**Tested instead: that there is structurally only ONE register.** Only the
+live table is open for issuance; every other file declares itself
+subordinate in a quote verified against it; and every filter the item names
+resolves to a real column. Together those are stronger than any phrasing
+check, because none of them can be satisfied by wording.
+
+### 8. A DEFECT IN MY OWN TEST — THREE STATES CONFLATED
+
+The first draft of *"the register is the only file carrying live rows"*
+asked only whether an issuance was ACTIVE, meaning not struck. **It flagged
+six rows that are all correct:** `CP-G1`, `CP-G2`, `CP-Q3`, `CP-Q4` and
+`REG-42` are RETIRED — a retired row is not struck, it is finished, and the
+retirement store is a destination rather than a second register — and
+`M14-38` is RESTATED, one item in two places, which that file says in its
+own words.
+
+**Struck, retired and restated are three different things**, and only a
+fourth — a live row issued somewhere other than the register — would reopen
+`REG-37`. The test now asks that, and the three states are written into its
+docstring so the distinction is not re-derived.
+
+### 9. THE PRE-ADOPTION CHECKLIST, ANSWERED
+
+      reused holdout / hindsight labels / small N /
+      uncounted trials / cost differences      n/a - nothing is fitted
+      a settled ruling it re-opens             none. Addendum 408 BLESSED
+                                               both rows and left the
+                                               render-or-retire choice to
+                                               engineering; the choice is
+                                               recorded in S4 rather than
+                                               taken silently
+      a module it duplicates                   `tools/register.py` is the
+                                               first query surface over the
+                                               register; `scripts/emit_register_rows.py`
+                                               PROPOSES rows and writes
+                                               none, and `tools/done_index.py`
+                                               verifies claims. Three
+                                               different questions over one
+                                               table, and all three read
+                                               `adaptive_apex/governance/id_registry.py`
+                                               rather than parsing it again
+
+RULINGS: none new. Two decisions recorded: the computed verdict is not
+copied back into the register (S3), and renders is chosen over retirement
+(S4). One limit stated: the pointer-collision pin is met structurally and
+not by comparing question wordings (S7).
+
+FILES. `tools/register.py` (new); `tests/test_register_schema_conformance.py`
+(new, 7 tests); `tests/test_one_register.py` (new, 7 tests); `CLAUDE.md` (a
+dated addition carrying one pointer and closing the routing collision; its
+checker run unpiped before the commit); `MILESTONE_LEDGER.md` (this
+addendum); vault `05-build/open-items.md` (rows A08 and A09, and the seven
+rows built today compressed to one line each).
+
+*Dated note on addendum 416, 2026-09-25, same day — A FOURTH DONE-STATE THAT
+`REG-36a` DID NOT NAME, forced by marking A08 and A09 built:* **the suite went
+red in the window between writing a BUILT row and committing it.** A row and
+its code go in ONE commit, so at the moment the check runs there is no commit
+yet — and the index reported CLAIMED-NOT-VERIFIED, which is a false done
+against correct behaviour. **That is the failure mode `REG-35e`'s break-test
+named twice: a check that fires on correct behaviour gets muted.**
+
+`CLAIMED-UNCOMMITTED` is now its own state — the claim's files are named,
+exist, and show real work in the working tree, but no commit records them
+yet. **It is not a weakening.** A claim whose files show neither a commit nor
+a working-tree change is still CLAIMED-NOT-VERIFIED, and the planted refusal
+proves it: that plant had to be re-pointed at
+`adaptive_apex/governance/authority.py`, long-standing and untouched, because
+the first draft named a file this session was editing and so exercised the
+new state instead of the refusal — **a refusal test that was passing without
+testing a refusal.**
+
+**AND A LIMIT MEASURED WHILE DOING IT, STATED RATHER THAN LEFT TO BE FOUND.**
+Where a row names no commit, verification falls back to *a commit touching a
+named file, dated on or after the claim* — and **that cannot separate two
+commits made on one day.** `REG-36a`'s own row verified against `ae8dc15`, an
+earlier commit the same day touching a file its addendum legitimately names.
+Right by the letter, weak in intent, and it does not touch what the item asks
+for: a claim with NO commit touching any named file is still refused. The
+precise form is the named-commit path, which is why `REG-37c`'s schema says
+the `Verified by` column holds the COMMIT.
+
+RULINGS: none. FILES. `adaptive_apex/governance/done_index.py` (the fourth
+state and the stated limit); `tools/done_index.py` (it counts);
+`tests/test_done_index.py` (13 tests; the plant re-pointed);
+`MILESTONE_LEDGER.md` (this note).

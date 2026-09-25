@@ -174,6 +174,61 @@ def split_addenda(text: str) -> tuple:
     return tuple(out)
 
 
+_BASENAMES: Optional[dict] = None
+
+
+def _basename_map(repo_root: Path) -> dict:
+    """basename -> every code file with that name.
+
+    **A BARE BASENAME IS HOW THIS ESTATE WRITES A PATH**, and refusing one
+    was a false refusal on a correct citation. Addendum 415 cited
+    `loop_background.py`, which lives under `scripts/`; this module resolved
+    only against the repo root and the package, and refused it.
+
+    `tests/test_claude_md_makes_no_stale_claims.py` already states the
+    convention and already resolves this way — *"Paths in CLAUDE.md are
+    written the way a reader would say them, not as repo-relative paths."*
+    Being stricter than the estate's own convention makes the check wrong
+    about correct behaviour, and a check that is wrong in that direction
+    gets muted.
+    """
+    global _BASENAMES
+    if _BASENAMES is None:
+        out: dict = {}
+        for root in CODE_ROOTS:
+            for f in (repo_root / root).rglob("*.py"):
+                if "__pycache__" in f.parts:
+                    continue
+                out.setdefault(f.name, []).append(
+                    f.relative_to(repo_root).as_posix())
+        _BASENAMES = out
+    return _BASENAMES
+
+
+def resolve_code_path(tok: str, repo_root: Optional[Path] = None):
+    """One repo-relative code file for a path token, or None.
+
+    **The single resolver for this package.** `done_index.py` imports it
+    rather than carrying its own, because two modules resolving paths two
+    different ways is R-002's shape and produced exactly that: one accepted
+    `loop_background.py` while the other refused it, on the same day.
+
+    Ambiguity is never resolved by picking — a basename matching two files
+    returns None. A confident wrong answer is worse than a stated absence.
+    """
+    root = repo_root or REPO_ROOT
+    if "/" not in tok:
+        hits = _basename_map(root).get(tok, [])
+        return hits[0] if len(hits) == 1 else None
+    for base in (root, root / "adaptive_apex"):
+        f = base / tok
+        if f.is_file():
+            rel = f.relative_to(root).as_posix()
+            if rel.split("/")[0] in CODE_ROOTS:
+                return rel
+    return None
+
+
 def _code_paths(text: str, repo_root: Path) -> tuple:
     """Backticked `.py` spans that resolve to a file under a code root.
 
@@ -183,13 +238,9 @@ def _code_paths(text: str, repo_root: Path) -> tuple:
     """
     out = []
     for tok in dict.fromkeys(CODE_PATH.findall(text)):
-        for root in (repo_root, repo_root / "adaptive_apex"):
-            p = root / tok
-            if p.is_file():
-                rel = p.relative_to(repo_root).as_posix()
-                if rel.split("/")[0] in CODE_ROOTS:
-                    out.append(rel)
-                break
+        rel = resolve_code_path(tok, repo_root)
+        if rel:
+            out.append(rel)
     return tuple(dict.fromkeys(out))
 
 
@@ -201,11 +252,8 @@ def unresolvable_paths(text: str, repo_root: Optional[Path] = None) -> tuple:
     addendum read as EXEMPT.
     """
     root = repo_root or REPO_ROOT
-    out = []
-    for tok in dict.fromkeys(CODE_PATH.findall(text)):
-        if not any((r / tok).is_file() for r in (root, root / "adaptive_apex")):
-            out.append(tok)
-    return tuple(out)
+    return tuple(tok for tok in dict.fromkeys(CODE_PATH.findall(text))
+                 if resolve_code_path(tok, root) is None)
 
 
 def _quotes(text: str) -> tuple:

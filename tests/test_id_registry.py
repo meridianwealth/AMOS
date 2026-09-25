@@ -50,9 +50,23 @@ pytestmark = pytest.mark.skipif(
 #: correction enumerates the eighteen legacy ids *"3, 4, 6, 7, 8, 9, 11, 13,
 #: 15, 16, 21, 23, 28, 30, 35, 38, 43, 54 — counted"*, which this parser
 #: returns exactly; and the live register's 59 rows. Two methods, one answer.
+#:
+#: **RAISED 74 -> 78 ON 2026-09-25, AND THE REASON MATTERS MORE THAN THE
+#: NUMBER: a COVERAGE change is not an ISSUANCE change.** `32a` through `32d`
+#: are issued inside a parent item's own ordered table, a shape the declared
+#: sites did not read, so the tokens existed all along and the index could
+#: not see them. Found by reading that table for `REG-36a` — whose pin needs
+#: `32a` — and not by any check here.
+#:
+#: **THE HAZARD THIS CREATES, STATED:** the ratchet cannot tell "a new id was
+#: issued" from "the parser learned to see an old one", and both grow this
+#: set. So a rise here is only ever legitimate with a named coverage change
+#: beside it, as above. A rise with no such note is the thing the test is
+#: for.
 BARE_CENSUS_BASELINE = frozenset(
     [str(n) for n in range(1, 59)]
-    + ["35a", "35b", "35c", "35d", "35e", "36a", "36b",
+    + ["32a", "32b", "32c", "32d",
+       "35a", "35b", "35c", "35d", "35e", "36a", "36b",
        "37a", "37b", "37c",
        "39a", "39b", "39c", "39d", "39e", "39f"]
 )
