@@ -46744,3 +46744,159 @@ rather than re-decides.
 FILES. `MILESTONE_LEDGER.md` (this addendum) and vault
 `05-build/open-items.md` (four rows re-stated as authorised). **CLAUDE.md
 deliberately untouched.**
+
+
+## Addendum 409 — THE TIER-1 SEQUENCE RECORDED, because it existed only in a conversation: 31 rows ordered so each unblocks the next, TWO UNDECLARED DEPENDENCIES found by reading code rather than the register (a refusal key with no vendor in it; a check that would false-flag a sound estimator), and the honest note that a successor inheriting the register alone would have had the rows and not the order (2026-09-25)
+
+Hussain, 2026-09-25: **"can we order the list so every step unblocks the
+next one and compounds progress so we get closer and build things
+better? research thoroughly to make sure the order is right"**, then
+**"so in a new session if i were to ask your successor to finish tier 1
+off it would have clear direction with this, yes?"**
+
+**The honest answer was NO, which is why this addendum exists.** The order
+was derived and delivered in chat. A successor reading the register would
+have inherited 31 rows, their declared blockers, the permissions (addendum
+408) and the rulings (406) — and none of the ordering, the rationale, or
+the two dependencies the register does not state. **That is R-002's shape
+one more time: the thing that decides what to do next living somewhere that
+is not the record.**
+
+### THE TWO UNDECLARED DEPENDENCIES — FOUND IN CODE, NOT IN THE REGISTER
+
+  **1. `CP-VENDOR-4` MUST PRECEDE `CP-VENDOR-2`, AND THE ROW MISSTATES ITS
+  OWN GAP.** `scripts/loop_background.py:964` reads
+
+        iv_key = sym if hunt_iv == "1d" else f"{sym}@{hunt_iv}"
+
+  So the **(instrument, interval) dimension ALREADY EXISTS.** The row reads
+  as though per-interval keying were absent; it is not. **The missing
+  dimension is the VENDOR.** A Binance -> Kraken fallback cannot be built
+  on a key that does not record which vendor refused: it cannot tell "try
+  the other one" from "already tried both", and a success on the second
+  vendor cannot clear the first's mark. **Also noted: at `1d` the key is
+  bare `sym`**, which is the one genuinely symbol-shaped case and the one a
+  consumer ignorant of the convention would read as a symbol-level verdict.
+
+  **2. `REG-35c` HAS A DEPENDENCY ON A RE-SCORING STAGE THAT ITS ROW DOES
+  NOT NAME.** Its check cross-references every figure against its
+  estimator's recorded grade. **Addendum 405 measured that grade as
+  FREQUENCY-CONDITIONAL** — Corwin-Schultz and Abdi-Ranaldo are refuted at
+  daily inputs and sound at 15-minute inputs, where AR matches Roll to 1%.
+  Built against the registry's current unconditioned note, the check would
+  correctly flag the three CS-daily fx figures **and would FALSE-FLAG
+  Abdi-Ranaldo at 15-minute frequency.** So the frequency correction lands
+  first — and that correction is a COST ACT gated behind items 33/34's
+  re-scoring stage. **A check that encodes a wrong grade is worse than no
+  check: it teaches the next reader the wrong thing with a green tick.**
+
+### THE ORDERING PRINCIPLE, STATED SO IT CAN BE ARGUED WITH
+
+**Process rows first, then keystones by fan-out, then the chains they open,
+then enforcement last.** The reason is not tidiness:
+
+  * `REG-36b` records that `REG-36a`'s git-derived DONE list **works
+    forward and not backward.** Every row built before it exists is a row
+    it can never verify. That is a compounding argument with a measured
+    basis, not a preference.
+  * `REG-35e`'s guardrails MECHANICALLY ENFORCE 35a/35b/35d. **A hook
+    cannot enforce a rule that does not exist yet**, so the rules precede
+    the hook — a hard edge, not an ordering taste.
+  * Enforcement chokepoints go LAST. `CP-VENDOR-1`'s own row names the risk
+    as a **FUTURE** caller bypassing the cache. Enforcing before the
+    routing table and the fallback exist buys nothing and pays to reopen
+    the chokepoint twice.
+
+### THE SEQUENCE — 31 ROWS, FOUR WAVES
+
+      WAVE 0  process, compounds over the 22 rows below it
+        1  REG-40      namespace ids BEFORE anything writes rows; HC-39d
+                       later turns findings INTO rows
+        2  REG-35a     the routing (authorised, addendum 408)
+        3  REG-35b     the three clauses (same append)
+        4  REG-35d     the malformed-claim form (same act)
+        5  REG-35e     the guardrails that ENFORCE 2-4 mechanically
+        6  REG-36a     the git-derived DONE list — every row below is then
+                       self-verifying on completion
+        7  REG-36b     its forward-only caveat, recorded beside it
+        8  REG-37c     the eleven-field schema; HC-39d needs it
+        9  REG-37      finish the migration (blessed), once 37c exists
+
+      WAVE 1  keystones, by fan-out
+       10  HC-39a      stable finding ids — unblocks SIX rows, blocked on
+                       nothing, highest fan-out in the register
+       11  HC-DQ-0     persist (vendor, http_status, body_code) — opens the
+                       DQ chain AND is a hard prerequisite for CP-VENDOR-2
+       12  CP-SESSION  **placed by SEVERITY, not by graph position** — a
+                       Class 1 defect with no prerequisites. Flagged as a
+                       judgement call so a successor can move it
+
+      WAVE 2  the chains that just opened
+       13  HC-DQ-1     the taxonomy (needs 0)
+       14  HC-DQ-3     freshness (sidecars already carry the fields)
+       15  HC-DQ-2     pre-flight reconciliation — independent, but its
+                       output POPULATES the REFUSAL bucket, so it lands
+                       better once the buckets exist
+       16  HC-DQ-4     vendor-endpoint aggregation (needs 1's buckets)
+       17  HC-DQ-5     the two channels (ruled, addendum 406)
+       18-21  HC-39b, HC-39c, HC-39e, HC-39f   any order, each needs only
+                       HC-39a
+       22  HC-39d      needs HC-39a AND REG-37c — both done by here
+       23  HC-41       needs HC-39f's struck list to exist at all
+
+      WAVE 3  vendor routing: DECLARE -> EXTEND -> ENFORCE
+       24  CP-VENDOR-4 add the VENDOR dimension (the undeclared edge above)
+       25  CP-VENDOR-3 the declared routing table
+       26  CP-VENDOR-2 the Kraken fallback (ruled) — needs 24 for the
+                       vendor dimension and HC-DQ-0/1 to tell 404 from 429
+       27  CP-VENDOR-1 enforce the chokepoint LAST
+
+      WAVE 4  measurement
+       28  CP-QUOTE-COV  measured spreads; also shrinks REG-35c's surface
+       29  REG-35c       AFTER the frequency correction (the second
+                         undeclared edge above)
+       30  CP-SURV-1     the departure path
+       31  CP-SURV-2     the delisted-price join
+
+      NOT A BUILD SLOT
+           HC-DQ-5b (tier 2) needs a FORTNIGHT of accumulation after #17.
+           **The only wall-clock dependency on the list** — it cannot be
+           compressed by working harder, so #17 should not be left late.
+
+### THE BREAK-TEST OF THE ORDER ITSELF
+
+Adjacent swaps, and what each costs:
+
+  * **Wave 0 after wave 1-4:** the largest cost of any swap. 22 rows built
+    without the routing, the claim form, the guardrails or the DONE list,
+    and `REG-36b` says 36a cannot verify them retroactively.
+  * **`CP-VENDOR-1` earlier:** buys nothing (its risk is a FUTURE caller)
+    and pays twice to reopen the chokepoint.
+  * **`CP-SESSION` into wave 0:** defensible and I would not argue against
+    it. Nothing is live-trading, so the Class 1 defect is latent — but
+    latent is not safe.
+  * **`HC-DQ-2` before `HC-DQ-1`:** works, it is independent; it simply
+    lands better once there is a bucket for its output.
+
+### THE HONEST LIMITS, FOR THE SUCCESSOR
+
+  1. **I verified the two edges I INFERRED. I did NOT re-derive every
+     DECLARED edge from code.** A declared blocker that is wrong would move
+     things, and this register has already been measured stale once
+     (addendum 392).
+  2. **Waves 2's two chains are independent of each other** and could run
+     in either order or interleaved; the numbering inside wave 2 is not a
+     claim that HC-DQ must precede HC-39.
+  3. **The order optimises for compounding, not for shortest path to a
+     shippable thing.** If the goal changes to "ship one visible
+     improvement fastest", `CP-SESSION` and `CP-QUOTE-COV` are the answer
+     and this order is wrong for it. **Stated because the criterion was
+     Hussain's — "compounds progress" — and a different criterion gives a
+     different order legitimately.**
+
+RULINGS: none. One sequence recorded, two undeclared dependencies folded
+into their rows, one row's self-description corrected.
+
+FILES. `MILESTONE_LEDGER.md` (this addendum); vault
+`05-build/open-items.md` (two rows carry their found dependency) and
+`05-build/cost-and-paper-build-order.md` (the sequence, as a VIEW).
