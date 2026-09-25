@@ -45866,3 +45866,130 @@ at 8h is ample?
 
 FILES. Nothing changed in `adaptive_apex/`. Vault `05-build/open-items.md`
 gains four `CP-VENDOR-*` rows; structural check clean.
+
+
+## Addendum 404 — THE VENDOR-HEALTH GATE, RESEARCHED AND BREAK-TESTED: Kraken returns HTTP 200 for its own errors so a status-code gate is structurally blind to it, and ONE weight-20 request catches all 287 symbols that 574 weight units discovered by failing (2026-09-25)
+
+Hussain, 2026-09-25: **"make sure we add a proper thorough check and we research
+thoroughly before adding it to open items. dont forget to break test your
+research."**
+
+### THE SITUATION, MEASURED FIRST
+
+      138,161  creation progress rows in one sweep
+       24,431  "no data" refusals inside them
+        2,311  HTTP 400 from Binance klines, 287 distinct symbols
+        3,470  malformed-vendor-response errors
+       18,191  older rows whose STATUS CODE WAS DISCARDED
+            0  vendor or data-quality lines in the nightly report
+          ~20  nightly runs across which the 287 persisted, unalarmed
+
+  **And the root: the fabric hands creation 1,256 instruments carrying
+  `basis, screening, source, symbol, synced, trade_via` and ZERO
+  data-availability fields** — no `vendor_blocked`, no `interval`, no
+  `availability`. Creation discovers availability by failing.
+
+  **Coverage against the HAND universe reads 98% complete (13 missing of 519).
+  Against the SYNCED universe it is 287 blind.** Same question, two orders of
+  magnitude apart. **A coverage gate that does not name its denominator is
+  meaningless** — and that is the central design finding.
+
+### THE THREE LIVE CLAIMS I VERIFIED MYSELF, because they decide the design
+
+      Binance klines, unlisted symbol
+        -> HTTP 400  {"code":-1121,"msg":"Invalid symbol."}
+      Kraken OHLC, unknown pair
+        -> HTTP **200**  {"error":["EQuery:Unknown asset pair"]}
+      exchangeInfo?permissions=SPOT (weight 20, ONE request)
+        -> 3,673 symbols: 1,368 TRADING / 2,305 BREAK
+        -> ALL 287 of our unlisted symbols are ABSENT from it
+
+  **KRAKEN DOES NOT USE HTTP STATUS AS ITS FAULT CHANNEL.** A gate keyed on
+  status class is blind to every Kraken error. **That single fact disqualifies
+  the obvious design.**
+
+  **And the efficiency argument is settled by measurement:** 287 symbols x
+  klines weight 2 = **574 weight units spent per sweep to learn what one
+  weight-20 request answers.** One pre-flight call catches all 287 on night
+  one.
+
+### WHAT THE RESEARCH REFUTED — the break-test half
+
+  **The "five pillars of data observability" is vendor-coined with ZERO
+  measurement** — its originator says so in the first person — has no
+  peer-reviewed basis, **and the pillar list usually quoted is wrong** (the
+  originator's fifth is Quality, not Distribution). Not evidence.
+
+  **Statistical drift tests are refuted with a number:** a chi-square test on
+  100M points with **0.01%** contamination *"would needlessly fire an alert
+  7 out of 10 times."* **No KS or chi-square on 3,000 series.**
+
+  **Auto-generated constraints "produce false alarms in the majority of
+  cases"** (EDBT 2021), and the consequence is documented twice: engineers
+  *"switch off data validation altogether"* — and Google's Bigtable SRE team
+  actually did. **Curated constraints only.**
+
+  **Cross-vendor price reconciliation is refuted until a tolerance is
+  measured.** Crypto venue deviation is **<=1% within a country, <2% across US
+  majors including Kraken, up to 4% at the tails, >10% for minor coins** (JFE
+  2020, 34 exchanges). **Any tolerance under ~2% fires on TRUE data.** And a
+  close-convention mismatch alone — 23:59:59 vs 00:00:00 UTC — moved a
+  published BTC beta from **0.734 to 0.374**.
+
+  **Two-out-of-three voting is refuted at its premise:** the independence
+  assumption is the thing experimentally shown to fail (27 versions, 1M
+  tests). Our vendors are not independent.
+
+  **And ACCURACY is not measurable here at all.** Correctness needs an oracle
+  distinct from the pipeline or curated known-good rows. **We have neither, so
+  accuracy is not named as a gate dimension.** The three-witness registry is a
+  CONSISTENCY mechanism, not an accuracy one.
+
+### THE PROPERTY THE EVIDENCE SAYS TO SELECT FOR
+
+**Detector precision is INVERSELY related to firing frequency.** Measured over
+12,671 annotated ICU alarms: **88.8% false positives overall**, but **32.3%
+for the rarest/most severe** and **94.8-96.7% for the most frequent**. *(Scope:
+clinical, not IT — but the SRE book itself imports this literature, so the
+transfer is theirs and not mine.)*
+
+  **So: three of the four detectors entered below are READINGS OF THE VENDOR'S
+  OWN DECLARED STATE** — the listing reconciliation, the freshness check, the
+  quota burn — **not anomaly detectors. They have no false-positive rate to
+  manage.** That is the property selected for, deliberately.
+
+### AND ONE FINDING THAT CORRECTS THE DESIGN I WOULD HAVE BUILT
+
+SRE's own definition, verbatim: ***"pages and tickets are the only valid ways
+to get a human to take action."*** **A line in the nightly report is neither.**
+I would have shipped a gate whose only output was report text — which by the
+primary source's own definition is not an action channel. **An actionable
+vendor finding must reach the work-order ledger.** The report line is the
+sanctioned artefact for SUBCRITICAL conditions only.
+
+### THE SIX ROWS, and one is a PREREQUISITE
+
+      HC-DQ-0  persist `(vendor, status, body_code)` - no gate is computable
+               over a field that was discarded. 18,191 rows are already
+               unrecoverable.                               PREREQUISITE
+      HC-DQ-1  four buckets keyed on (vendor, status, body_code), never on
+               status class - because Kraken answers 200.
+      HC-DQ-2  pre-flight listing reconciliation, ONE request per vendor,
+               ONE work order on the SET.
+      HC-DQ-3  freshness on the LAST BAR vs the venue calendar - the only
+               detector that sees 200-with-stale-content.
+      HC-DQ-4  aggregate to vendor-endpoint, never per series (the measured
+               low-traffic SLO pathology).
+      HC-DQ-5  two outputs only: work order, or report line.  RULING on the
+               thresholds - ISO/IEC 25024 explicitly refuses to define
+               ranges, so they are ours to state and date under R1.
+
+  **Expected night-one behaviour: four report lines and two or three work
+  orders — not 287 findings, and not zero for twenty nights.**
+
+RULINGS: **one for Hussain** — the two thresholds in HC-DQ-5. No standard
+supplies them; ISO/IEC 25024 says so in its own scope.
+
+FILES. Nothing changed in `adaptive_apex/`. Vault `05-build/open-items.md`
+gains six `HC-DQ-*` rows; structural check clean (4 tables, no orphans,
+matching pipe counts).
