@@ -46900,3 +46900,204 @@ into their rows, one row's self-description corrected.
 FILES. `MILESTONE_LEDGER.md` (this addendum); vault
 `05-build/open-items.md` (two rows carry their found dependency) and
 `05-build/cost-and-paper-build-order.md` (the sequence, as a VIEW).
+
+
+## Addendum 410 — ALL THREE TIERS ORDERED, AND THE HEALTH-CHECKER SET TURNED OUT NOT TO BE ORDERABLE AT ALL: 730 findings are 41 distinct defects on one key and 50 on another, 96% of the ledger is ONE unmeasured lens amplified 700 times, ZERO touch the money path, and the highest-leverage fix in the estate is not in the register (2026-09-25)
+
+Hussain, 2026-09-25: **"can you make sure we do the same exercise for all 3
+tiers and the health checker flagged ones as well. need everything ordered
+properly so the fixes compound progress and everything is done in perfect
+sequence"**
+
+**The register's 55 live rows are ordered below. The health-checker set is
+NOT, and that is the finding rather than a failure to deliver it.**
+
+### 1. **THE HEALTH LEDGER CANNOT BE ORDERED TODAY, MEASURED**
+
+      raw findings                                          730
+      DISTINCT on (component, lens, loop, gap_class,
+                   files, expected_vs_actual)                41   17.8x
+      DISTINCT on a key that ALSO included the locator        50   14.6x
+      open work orders                                      653
+      work orders BLOCKED_STALE_LOCATOR              80 = 10%
+      work orders ever CLOSED                                  1
+      distinct defects touching the MONEY PATH                  0
+
+  **TWO DEFENSIBLE KEYS GIVE 41 AND 50. THERE IS NO CANONICAL IDENTITY, SO
+  "HOW MANY DEFECTS ARE THERE" HAS NO ANSWER TODAY** — and a list whose
+  length changes with the observer cannot be put in an order.
+  `finding_id` shows exactly why, in its own text:
+
+        F-2026-09-10-CAP-adaptive_apex_health_adversarial_judge.py
+
+  **The RUN DATE is in the identity.** That is `HC-39a`'s claim, and it is
+  now measured rather than asserted: **ordering the health set before
+  `HC-39a` would be ordering duplicates.** My first key even split one
+  defect across commits, because `locator.at_commit` changes nightly —
+  which is the same defect class appearing inside my own probe. **Fifth
+  probe defect of this shape this session; caught before the number was
+  reported, not after.**
+
+### 2. **AND 96% OF THE LEDGER IS ONE THING**
+
+Grouped by gap class, all on component 50 — **the Harness itself** — through
+the CAPABILITY lens:
+
+      336x  G7/R    "runbook 19 by stage: G7 (detection)"
+      132x  G8/G    "capability absence (vindication unmeasured - new lens)"
+       96x  G5/G    "ownership (vindication unmeasured - new lens)"
+       88x  G12/G   "meta-capability (vindication unmeasured - new lens)"
+       36x  G2/G    "data (vindication unmeasured - new lens)"
+       12x  G11/G   "assurance (vindication unmeasured - new lens)"
+      ----
+      700 of 730 = 96%
+
+  **That is not seven hundred problems. It is ONE: a lens was added and its
+  vindication was never measured, re-filed per gap class per night for
+  twenty-one nights.** The remaining **~30** findings carry no gap class and
+  are the genuinely varied ones; 22 of those appear exactly once.
+
+  **SO THE HIGHEST-LEVERAGE FIX IN THE ESTATE IS NOT IN THE REGISTER.** One
+  measurement of the CAPABILITY lens's vindication removes 96% of the
+  findings ledger — after which the real backlog is roughly thirty items and
+  is small enough to order by hand. **Entered as `HC-CAP`.**
+
+  **AND THE 80 STALE LOCATORS SAY THE SAME THING FROM THE OTHER SIDE.** All
+  80 carry severity exactly 2.0 — the static severity `HC-39b` names — and a
+  stale locator is a work order pointing at code that has since moved. **A
+  ledger that cannot follow its own subject cannot be worked through in any
+  order.**
+
+### 3. **THE TWO "22"s ARE DIFFERENT THINGS, AND CONFLATING THEM WOULD HAVE COST A BUILD**
+
+  * `M14-22opp` — **22 ruled OPPORTUNITIES** lost at detection, absent from
+    the targeting table, open fifteen nights. Fix class I, Hussain's own
+    list, never self-scraped.
+  * The operator-actionable distinct FINDINGS came out at **23** on the
+    commit-free key and **22** on the key that included the locator.
+
+  **I am not claiming these are the same 22.** The count moved with the key,
+  which is §1's whole point. **Stated because a plausible coincidence is
+  exactly what a session mistakes for a confirmation** — and this session
+  has already paid for five of those.
+
+### 4. **THREE CROSS-TIER EDGES THE REGISTER DOES NOT DECLARE**
+
+Found by reading the rows against each other, and each one changes the order:
+
+  **(a) `CP-QUOTE-COV` (T1) UNBLOCKS `M14-E23` (T2).** E2-3 fails on *"one
+  spread figure applied across all time buckets"* and its row says it needs
+  **a venue where spread is a MATERIAL cost component.** Addendum 405
+  measured exactly that: on Kraken spread is **0.0075%** of round-trip cost
+  (0.012 bps measured against 160 bps of commission), and on the
+  IBKR-routed instruments it is roughly **two-thirds**. `CP-QUOTE-COV` is
+  what measures those quotes. **So a tier-1 measurement row is the
+  prerequisite for a tier-2 scenario nobody had connected to it.**
+
+  **(b) `HC-DQ-0` (T1) PRECEDES `M14-32b` (T2).** 32b is *"read the 18,047
+  intraday refusals by HTTP status"* and its blocked-on reads **none** — but
+  the status was DISCARDED until the handler fix of 2026-09-24, so today it
+  can only read rows written since. `HC-DQ-0` structures that field. **32b
+  run before it reads a fraction of its own subject and would be believed.**
+
+  **(c) `CP-LOGIN` (T2, Hussain) HAS THE HIGHEST FAN-OUT OF ANY ROW HE
+  OWNS** — it unblocks `CP-INSTALL` (T2), `CP-ORDSTATUS` (T3, which needs
+  one authenticated call), part of `GOV-Q2` (T3, *"architecture ruling plus
+  the login"*), and the four login-deferred items. **Deferred to the end of
+  the order by his own choice on 2026-09-23, which is his call — recorded
+  here only so the cost of the deferral is visible: it is four rows, not
+  one.**
+
+### 5. **AND ONE ORDERING RULE THAT OVERRIDES PRIORITY: EXTERNAL LEAD TIME GOES FIRST**
+
+`GOV-Q6` — ETH screening — is owned by **External**: the Sharia authority,
+neither Hussain's nor engineering's to decide, and blocked on *"Hussain to
+commission"*. **It is tier 3 and it should be started FIRST on his track,
+ahead of higher-priority items**, because commissioning an outside body has
+the longest lead time of anything in the register and nothing else on the
+list is waiting on a third party. **A low-priority item with a long external
+lead time is started early or it becomes the last thing standing.**
+
+### 6. THE GLOBAL SEQUENCE
+
+**ENGINEERING TRACK — runs start to finish; each phase opens the next.**
+
+      PHASE A  process, compounds over everything after it            9 rows
+               REG-40, REG-35a, REG-35b, REG-35d, REG-35e,
+               REG-36a, REG-36b, REG-37c, REG-37
+               (wave 0 of addendum 409, unchanged)
+
+      PHASE B  keystones                                             3 rows
+               HC-39a      stable finding identity — and per SS1-2
+                           above this is what makes the health ledger
+                           COUNTABLE, not merely tidier
+               HC-DQ-0     opens the DQ chain; gates CP-VENDOR-2 and
+                           M14-32b
+               CP-SESSION  Class 1, placed by SEVERITY; unblocks CP-J13
+
+      PHASE C  the health ledger becomes real                    7 rows +1
+               HC-CAP      **NEW — measure the CAPABILITY lens's
+                           vindication. Removes 96% of the findings
+                           ledger. Highest leverage in the estate and it
+                           was not in the register**
+               HC-39b, HC-39c, HC-39e, HC-39f, HC-39d, HC-41
+               -> ONLY NOW is the ~30-item real health backlog orderable
+
+      PHASE D  data quality                                         5 rows
+               HC-DQ-1 -> HC-DQ-3, HC-DQ-2 -> HC-DQ-4 -> HC-DQ-5
+               -> opens M14-32b (T2); HC-DQ-5b (T2) after a FORTNIGHT
+
+      PHASE E  vendor routing: declare -> extend -> enforce          4 rows
+               CP-VENDOR-4 -> CP-VENDOR-3 -> CP-VENDOR-2 -> CP-VENDOR-1
+               -> M14-32c (T2) lands naturally here
+
+      PHASE F  measurement                                          4 rows
+               CP-QUOTE-COV -> REG-35c ; CP-SURV-1 -> CP-SURV-2
+               -> CP-QUOTE-COV opens M14-E23 (T2), edge (a)
+
+      PHASE G  tier-2 engineering, now unblocked                    5 rows
+               M14-32b, M14-32c, M14-E23, M14-22opp, HC-DQ-5b
+
+      PHASE H  tier-3 engineering                                   2 rows
+               CP-RECON      blocked on NOTHING — already an injectable
+                             parameter; tier 3 by priority, not difficulty
+               CP-ORDSTATUS  needs the login
+
+      NOT BUILDS — they ACCRUE, and cannot be compressed
+               M14-EVID   observations, not code
+               M14-E24    more fills
+               HC-DQ-5b   a fortnight of counted buckets after HC-DQ-5
+
+**HUSSAIN'S TRACK — parallel, and it blocks nothing in A through F.**
+
+      1  GOV-Q6     FIRST, by external lead time (SS5 above)
+      2  CP-LOGIN   highest fan-out of anything he owns — four rows
+      3  GOV-SIGN   three signatures
+      4  CP-J13     the grade item 34 rule 3 forbids me giving
+      5  GOV-Q1, GOV-Q5, GOV-G3, GOV-G4, GOV-G5   architecture ratifications
+      6  GOV-AUDIT  the eighteen legacy rows
+      7  GOV-37b, M14-38   explicitly not blocking
+
+### THE HONEST LIMITS
+
+  1. **The eighteen legacy rows are NOT ordered.** `GOV-AUDIT` records that
+     they need a governance-owned audit and that compressing an 8KB
+     governance row is re-adjudicating it. **Ordering them would be that
+     act.** They are excluded deliberately, not overlooked.
+  2. **Phase C's ordering of the ~30 real health defects is not given** —
+     it cannot be, until `HC-39a` and `HC-CAP` make the set countable. The
+     sequence says WHEN that ordering becomes possible, which is the most
+     that is true today.
+  3. **I verified the three cross-tier edges I inferred. I did not
+     re-derive all ten declared edges from code.** Two of those ten are
+     artefacts of my own register edits — `CP-VENDOR-4` and `HC-DQ-5` name
+     their SUCCESSORS in their blocker text, so a naive read inverts them.
+     **A future session extracting this graph mechanically will hit that;
+     it is recorded so it does not become a wrong edge.**
+
+RULINGS: none. One new row created (`HC-CAP`), three cross-tier edges
+recorded, one ordering rule (external lead time first) named.
+
+FILES. `MILESTONE_LEDGER.md` (this addendum); vault
+`05-build/open-items.md` (`HC-CAP` added, three edges folded into their rows)
+and `05-build/cost-and-paper-build-order.md` (the global sequence).
