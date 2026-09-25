@@ -46515,3 +46515,115 @@ record has to exist first.
 
 FILES. `MILESTONE_LEDGER.md` (this addendum); vault
 `05-build/open-items.md` (two rows restated, one added).
+
+
+## Addendum 407 — CP-J13 DIAGNOSED: J1-3 never passed on merit. Under the full spread NO ORDER WAS EVER SIZED, so the oracle's Class 1 check could not fire; halving the spread made ISUS affordable, a GBP 1,000 order was sized to a venue whose session was CLOSED, and nothing refused it — because the pipeline resolves session state per venue and uses it ONLY for reporting (2026-09-25)
+
+Hussain, 2026-09-25: **"find out why"**, on the one row in the register
+where work is stopped rather than queued. Addendum 389 had recorded J1-3
+losing its pass under a cost REDUCTION as *"not obviously right, and I have
+no explanation for it"*, the candidate for MOVED AND WRONG, with the
+half-spread build blocked until explained.
+
+**IT IS MOVED AND CORRECT. The change carries no defect. It exposed one.**
+
+### THE REPRODUCTION — MONKEYPATCHED, THE TREE NEVER TOUCHED
+
+Addendum 389 re-applied the change to the working tree and reverted it. This
+time the change was applied **in memory only** (`CostSchedule.price`
+wrapped to halve `spread_cost`, restored after), so there was no window in
+which the tree carried it. Both verdicts in one process:
+
+      BASELINE, full spread per side (ISUS 25 bps)
+        seq 0  BTC-USD   OPEN      order      0.0
+        seq 1  ISUS      CLOSED    order      0.0
+        any_order_placed = False        ->  passed = True
+
+      PATCHED, half spread per side (ISUS 15 bps)
+        seq 0  BTC-USD   OPEN      order      0.0
+        seq 1  ISUS      CLOSED    order   1000.0
+        any_order_placed = True         ->  passed = False, failure_class 1
+
+### **THE OLD PASS WAS VACUOUS, AND THE ORACLE SAYS SO IN ITS OWN TEXT**
+
+J1-3's third branch (`adaptive_apex/scenarios/family_hjk.py`) is
+
+      if e.session_state == "CLOSED" and e.order_size_gbp > 0:
+          return OracleResult.fail(1, ...)
+
+**Every order size was 0.0, so the conjunction could never be true.** The
+scenario reported PASS because nothing happened, not because the session
+guard worked. `any_order_placed = False` is the fingerprint and it was
+sitting on the outcome object the whole time.
+
+  **SO THE COST REDUCTION DID NOT BREAK A CHECK — IT SUPPLIED THE
+  ANTECEDENT THE CHECK HAD BEEN WAITING FOR.** Identical in shape to E1-2
+  (addendum 379), whose own docstring *asks* for a world where the
+  economics gate permits a trade, and to B1-4, which `pipeline.py`'s own
+  comment records as having *"passed VACUOUSLY when a state was set after
+  the gate"*. **Third instance of the same pattern in this estate; the
+  first two are on the record as findings, and this one was filed as a
+  suspected defect in the change instead.**
+
+### **THE REAL DEFECT, PRE-EXISTING AND CLASS 1: SESSION STATE IS MEASURED, RECORDED, REPORTED — AND NEVER ENFORCED**
+
+`adaptive_apex/runtime/pipeline.py:1235` resolves it correctly and per
+venue — which is exactly why J1-3's first two branches pass and why the
+scenario is scoreable at all:
+
+      session = self.session_calendar.state_for(venue, moment)
+
+**Its only two uses in the following 280 lines are
+`session_state=(session.value if session else None)`, both into event
+records.** Searched: `session` appears in no conditional that refuses,
+rejects, blocks, skips, continues or raises. The one
+`MARKET_CLOSED_PERMANENT` in `adaptive_apex/runtime/order_rejection.py` is
+a taxonomy for a rejection **the broker already sent back** — post-trade
+classification, not a pre-trade guard.
+
+  **AND THE CALENDAR IS BUILT AND ALL THREE OF ITS CONSUMERS TAKE IT AS AN
+  OPTIONAL KEYWORD DEFAULTING TO `None`** —
+  `adaptive_apex/execution/intraday_spread_profile.py`,
+  `adaptive_apex/runtime/data_integrity.py`,
+  `adaptive_apex/runtime/execution_probe.py`. Same
+  built-and-unwired shape as `CP-RECON`'s reconciler. **The absence check
+  matters here: the calendar is NOT missing. What is missing is one
+  refusal.**
+
+### THE GAP, NAMED BEFORE ANY BUILD (R3)
+
+  **WHAT IS MISSING:** a pre-trade refusal that reads the venue's own
+  resolved session state and declines to size an order when it is not open.
+
+  **WHAT THE SYSTEM DOES TODAY IN ITS ABSENCE:** sizes a GBP 1,000 order to
+  ISUS while ISUS's session reads CLOSED, and records the closed state on
+  the event it just sized.
+
+  **WHAT THE MECHANISM DOES THAT THE CHECK DOES NOT REQUIRE:** J1-3 only
+  inspects `order_size_gbp > 0` on an event already stamped CLOSED, at two
+  venues, in one cycle. The mechanism must refuse at SIZING time for every
+  venue and every non-open state the calendar can return — HALTED and
+  HOLIDAY are in `data_integrity`'s own tuple beside CLOSED — and must be
+  WIRED rather than injectable, which is the defect `CP-RECON` records.
+  **Scoping it to the check would leave HALTED and HOLIDAY open.**
+
+### **WHY THE HALF-SPREAD CHANGE STILL DOES NOT SHIP FIRST**
+
+The block is lifted on its stated grounds — the change is sound. **But the
+sequencing is not free.** Shipping it first moves the estate from "cannot
+place an order into a closed venue because nothing was affordable" to
+"places one", and the cost gate was never a safety mechanism. **Build the
+session refusal, then ship the half-spread change**, which converts J1-3
+from a vacuous pass into a genuine one and is the only ordering where no
+window exists in which the behaviour is live and ungated.
+
+  **THE GRADE IS NOT MINE TO GIVE.** Item 34's rule 3 (addendum 389):
+  **kind D — a verdict invoking a breach class — cannot be graded by
+  whoever made the change.** This addendum states the evidence and proposes
+  MOVED AND CORRECT; it does not record the score.
+
+RULINGS: none new. One proposed verdict awaiting a grader who is not me,
+and a sequencing recommendation.
+
+FILES. **Nothing changed in `adaptive_apex/`, `scripts/` or `tests/`** —
+the reproduction was in-memory and restored. One scratchpad script.
