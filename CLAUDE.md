@@ -191,6 +191,55 @@ removed: the facts went stale while the rules stayed true, every time.
   *(Ruled by Hussain, 2026-08-11. Carry verbatim into every handover
   document. Companion to §46.3, which governs scenarios, and §51, which
   governs the architecture.)*
+- **R4 — ROUTE BEFORE DECLARING BROKEN.** This file already governs a BUILD
+  claim, an ABSENCE claim, a DOCUMENT claim and a RULING claim. **None
+  governed a DEFECT claim — "this is wrong"** — which is why diligence did
+  not help: no rule was being broken, because none existed.
+
+  **THE ROUTING — read in order, stop at the step that answers:**
+
+        1  our own cached data, before any literature
+        2  the failing thing's OWN docstring
+        3  the provenance AND ITS SCOPE
+        4  who CONSUMES the value
+        5  the store that records what actually happened
+        6  the ledger
+        7  only then external research
+
+  **THE THREE CLAUSES** — each found by running the routing against real
+  defects, not by reasoning about it, because **a routing rule that always
+  finds an explanation becomes a rule that explains away real bugs:**
+
+        (a) a contradiction between two owners IS the finding, not a
+            question about which owner is right
+        (b) silence is not an explanation — the steps returning nothing is
+            a defect claim SURVIVING, not one answered
+        (c) **THE LOAD-BEARING ONE: a declared gap explains the ABSENCE of
+            a measurement, NEVER THE VALUE of one.** "interim, UNMEASURED"
+            says no measurement exists and places no bound on the error
+
+  **Clause (c) is the one that was PAID FOR.** The fx-cross figures were
+  declared *"interim, UNMEASURED"*, which read as known-not-broken at step
+  3 — and they were roughly five times too wide, carrying four live paper
+  strategies. Without (c) the routing would have LOST them.
+
+  **THE FORM: A DEFECT CLAIM IS MALFORMED WITHOUT ITS FILE AND ITS QUOTE**,
+  in the same breath as the claim. R1's form requirement, extended from
+  figures to defect claims: a claim whose basis arrives later is one nobody
+  can check at the moment it is used to STOP work.
+
+  **THE HONEST LIMIT, CARRIED WITH THE RULE:** the routing was validated on
+  the alarms that produced it, which cannot prove it. Its real test is the
+  next false alarm, and the measure is whether that addendum can name which
+  step was skipped. Recorded so a future session holds it to that rather
+  than to the confidence of the session that wrote it.
+
+  *(Routing and clauses ratified by Hussain, 2026-09-25; the form
+  requirement blessed the same day — `MILESTONE_LEDGER.md` addendum 408
+  carries the authorised text, and addendum 414 is the transcription.
+  Carry verbatim into every handover document. The tools the first six
+  steps route to are `scripts/check_claim.py`,
+  `tools/capability_inventory.py` and `tools/id_namespace.py`.)*
 
 ---
 

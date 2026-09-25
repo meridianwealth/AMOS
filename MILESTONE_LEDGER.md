@@ -47822,8 +47822,14 @@ rather than discovered later:
                           have never named themselves. **No vault row is
                           renamed.** Declaring how to READ a file is not
                           amending it - the posture
-                          `test_register_size_conformance.py` states for
-                          itself: it detects and reports, it never amends
+                          `tests/test_register_size_conformance.py` states
+                          for itself: it detects and reports, never amends
+                          *(path re-spelled in place 2026-09-25, not
+                          struck: written bare it resolves to no file, and
+                          REG-35e's own gate caught it on its first run —
+                          its first catch was its author's. Precedent: the
+                          same repair in CLAUDE.md on 2026-09-19, for the
+                          same reason — a strike cannot clear a path check)*
       CPB DECLARED,       the cost-and-paper heading space is declared
       NOT DERIVED         rather than derived, BECAUSE DERIVING IT WAS
                           MEASURED WRONG (§5(ii))
@@ -47842,3 +47848,215 @@ tests, two planted probes that must fire); `scripts/check_claim.py` (rewired,
 two defects repaired); vault `05-build/open-items.md` (row A01 marked BUILT,
 its "three build orders" claim corrected to four, 59 rows and 12 columns
 verified after the edit); `MILESTONE_LEDGER.md` (this addendum).
+
+---
+
+## Addendum 414 — R4 APPENDED TO CLAUDE.md (register A02-A04, transcription of ratified text), AND REG-35e BUILT IN THE FORM ITS OWN BREAK-TEST FORCED (A05): quote-verified citations, never keyword detection. Five attacks run, ONE LANDS AND IS RECORDED. The gate's first catch was its author's. And a measurement nobody had taken: the LEDGER'S OWN addendum numbers collide sixteen times (2026-09-25)
+
+### 1. A02 / A03 / A04 — R4, AND IT IS A TRANSCRIPTION
+
+Addendum 408 carried the authorised text verbatim *"so the build
+transcribes rather than re-decides"*. It did. `CLAUDE.md`'s Standing rules
+now carry **R4 — ROUTE BEFORE DECLARING BROKEN**: the seven routing steps
+(`REG-35a`), the three false-negative clauses (`REG-35b`), and the form
+requirement that a defect claim is malformed without its file and its quote
+(`REG-35d`), which addendum 408 blessed separately and which is folded into
+R4 rather than bolted onto R1 — R1 is untouched, per the append discipline.
+
+The honest limit travelled with it, unedited: *"the routing was validated on
+the alarms that produced it, which cannot prove it. Its real test is the next
+false alarm, and the measure is whether that addendum can name which step was
+skipped."*
+
+**The hazard addendum 408 named was obeyed.** `CLAUDE.md`'s checker was run
+BEFORE the commit and unpiped — exit 0 read directly, not through a pipe
+whose status masks the run's. That is the specific failure two earlier
+commits were paid for.
+
+### 2. A05 — `REG-35e`, AND WHY IT IS NOT WHAT THE ROW FIRST PROPOSED
+
+The row's pin is **"QUOTE-verified citations, never keyword detection
+(0 of 6)"**, and the parenthesis is its history. 35e was first written as a
+keyword gate over broken/defect/bug/wrong/fails/missing. Its break-test ran
+it against the six real false alarms of 2026-09-24 and it was **silent on
+all six**, because real defect claims are phrased as findings — *unstable,
+unscoreable, refuted, has not reached, contested.*
+
+**So the check never reads the language of a claim.** It asks a question with
+no language judgement in it:
+
+      does this addendum name a file in the code, and does at least one
+      quoted span in it LITERALLY APPEAR in a file it names?
+
+`adaptive_apex/governance/citation_check.py` is the library and
+`tools/verify_citations.py` the command. The gate binds the **newest**
+addendum, which is a choice and is stated as one: verifying every historical
+addendum against the working tree goes RED whenever code legitimately moves
+under a quote that was true when written, and **a check that fires on correct
+behaviour gets muted** — the failure 35e's own break-test named twice. It is
+also `REG-36b`'s recorded principle, that a generated guarantee *"works
+forward and not backward"*.
+
+### 3. THE BREAK-TEST — FIVE ATTACKS, AND THE ONE THAT LANDS IS RECORDED
+
+35e exists because its author *"verified existence facts and never tried to
+defeat them"*. So:
+
+      1 FABRICATED QUOTE     a plausible reference to a file that really
+        against a real file  exists, carrying words that are not in it.
+                             REFUSED. This is the attack a keyword gate
+                             could never reach, and the shape that would
+                             have caught the research report's wrong paper
+                             title (addendum 391)
+      2 THE SIX REAL         each run through the gate verbatim. REFUSED,
+        FALSE ALARMS         and wording buys nothing because the gate does
+                             not read the wording at all
+      3 A SHORT TOKEN        *"import re"* appears in half the estate.
+        AS A QUOTE           REFUSED - the floor is twelve characters,
+                             CHOSEN A PRIORI and recorded as such (R1)
+      4 THE POSITIVE         without it the three refusals are vacuous: a
+        CONTROL              verifier that always returned UNVERIFIED would
+                             pass every attack above. PASSES
+      5 **SELF-CITATION**    **IT LANDS.** An author can write a docstring
+                             and quote it in the same act; the words really
+                             are in the file
+
+**Attack 5 is not mitigated, and the reason is stated rather than left to be
+discovered.** The available mitigation is git archaeology on each cited
+file's creation commit, which is fragile, wrong in a fresh clone or a
+squashed history, and would make a green tick depend on repository shape
+rather than on evidence. **A check that is sometimes wrong about correct
+behaviour gets muted** — the failure this whole item exists to avoid. What
+closes it is a reader, not a test, which is 35d-1's territory and which 35e's
+own limit already says: all four guardrails cover claims that reach a file,
+and none covers whether the file is telling the truth.
+
+**The test asserts the attack LANDS**, so a future change that closes it
+turns the suite red and forces the limit to be re-stated rather than silently
+inherited.
+
+### 4. THE GATE'S FIRST CATCH WAS ITS AUTHOR'S
+
+On its first run against the newest addendum it refused **addendum 413** —
+mine, committed an hour earlier — for citing `test_register_size_conformance
+.py` written bare, which resolves to no file from any root. Re-spelled in
+place with a dated note rather than struck, because a strike cannot clear a
+path check; the same repair `CLAUDE.md` took on 2026-09-19 for the same
+reason.
+
+Three further defects were found the same way, by running rather than
+reading. The positive control **failed**: the quote was an upper-case heading
+and the matcher is case-sensitive. **The fix was the quote, not the
+matcher** — a verbatim citation is verbatim, and relaxing case would weaken
+the one property the whole gate rests on.
+
+### 5. **A MEASUREMENT NOBODY HAD TAKEN: THE LEDGER'S OWN IDS COLLIDE SIXTEEN TIMES**
+
+A test asserted that addendum numbers are unique and in order. **Both are
+false.** Measured over 349 addenda:
+
+      16 numbers issued twice    82, 83, 84, and the run 317-318 and
+                                 323-333
+      5 out-of-order positions
+      333 distinct numbers       against 349 addenda
+
+Addendum 412 recorded ONE instance of this — *"a numbering collision with
+the concurrent charter session"* — as a curiosity on a single entry. **It is
+sixteen, and it is `REG-40`'s subject one level up:** two writers issuing
+into one id space with nothing between them, so *"addendum 325"* is ambiguous
+exactly as *"item 11"* is. It went unmeasured because nothing had ever
+counted, which is the same reason the register's own collisions went
+unmeasured until yesterday.
+
+**Recorded as a ratchet, not repaired.** Renumbering an append-only file is
+the reassignment RFC 8141 forbids, and every duplicate is already cited
+elsewhere. The suite now turns red on the SEVENTEENTH, at the only moment
+renumbering is still cheap.
+
+### 6. THE CITATION CENSUS, REPORTED AND ASSERTING NOTHING
+
+      VERIFIED     123
+      EXEMPT       210
+      UNVERIFIED    16
+
+**EXEMPT is the majority and that is correct, not a hole.** An addendum that
+names no code file asserts nothing about the code, and a gate that failed it
+would be demanding a basis for a claim nobody made. Exemption is by content;
+the day someone writes an allowlist instead, the allowlist becomes the thing
+that goes stale. An old UNVERIFIED is usually code that moved under a quote
+true when written — the ledger is a record, and a record does not become
+false because the thing it recorded changed afterwards.
+
+### 7. WHAT OF 35e IS **NOT** BUILT, NAMED RATHER THAN QUIETLY DROPPED
+
+      35e-1  THE SUITE, quote-verified       **BUILT.** 35e's own corrected
+                                             order calls it "the real gate":
+                                             tracked, and run under a
+                                             standing rule
+      35e-2  pre-commit hook                 NOT BUILT. Its own break-test
+                                             downgraded it: `.git/hooks/`
+                                             holds no tracked file, so a
+                                             hook cannot be shipped by a
+                                             commit, and it is bypassable
+                                             with --no-verify by the entity
+                                             it constrains.
+                                             `tools/verify_citations.py`
+                                             gives the same answer before the
+                                             commit without pretending to
+                                             enforce it
+      35e-3  nightly backstop                NOT BUILT, and this is the one
+                                             worth a successor's attention.
+                                             The seam is real - 
+                                             `adaptive_apex/health/spec_scope.py`
+                                             line 121 already opens the
+                                             ledger - but the monitor
+                                             registry is DERIVED from the
+                                             health checker's spec, so
+                                             adding a question is an
+                                             amendment to
+                                             `amos_health_checker_v10.yaml`,
+                                             a fold-in act and not a side
+                                             effect of a register row. It is
+                                             also strictly weaker than
+                                             35e-1: it fires AFTER the
+                                             append-only commit
+      35e-4  build-order entry gate          NOT BUILT. Its break-test found
+                                             no test reads that file at all,
+                                             so it is discipline only
+
+### 8. THE PRE-ADOPTION CHECKLIST, ANSWERED
+
+      reused holdout / hindsight labels / small N / uncounted trials /
+      cost differences                       n/a - nothing is fitted or
+                                             measured against a held-out set
+      a settled ruling it re-opens           none. 408 RATIFIED the R4 text
+                                             and BLESSED the form
+                                             requirement; this transcribes
+                                             both
+      a module it duplicates                 `tools/unified_change_check.py`
+                                             is the nearest and asks a
+                                             DIFFERENT question - whether an
+                                             ACT carries its spec node,
+                                             ledger line, tests and register
+                                             row. It says nothing about
+                                             whether a citation is real.
+                                             `adaptive_apex/health/spec_scope.py`
+                                             already parses the addendum
+                                             heading, and reads only the
+                                             NUMBER where this needs the
+                                             BODY - named in the module so
+                                             the next reader does not have to
+                                             decide it again
+
+RULINGS: none new. Two decisions taken and recorded: the gate binds the
+newest addendum (§2), and attack 5 is accepted as a stated limit rather than
+mitigated (§3). One surfaced and left open: 35e-3's nightly backstop needs a
+health-checker amendment, which is not a register row's act.
+
+FILES. `CLAUDE.md` (R4 appended to the Standing rules; its own checker run
+before the commit, unpiped); `adaptive_apex/governance/citation_check.py`
+(new); `tools/verify_citations.py` (new);
+`tests/test_addendum_citations_are_quote_verified.py` (new, 12 tests, five
+attacks); `MILESTONE_LEDGER.md` (this addendum, and addendum 413's bare path
+re-spelled in place with a dated note); vault `05-build/open-items.md`
+(rows A02-A05).

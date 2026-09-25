@@ -1,0 +1,125 @@
+r"""Does the addendum you are about to commit cite anything real?
+
+    py -3.14 tools/verify_citations.py              # the newest addendum
+    py -3.14 tools/verify_citations.py --audit      # every addendum, reported
+    py -3.14 tools/verify_citations.py --number 413
+
+REG-35e's gate, at the command line. The suite is the real guardrail — it is
+tracked, and it runs under the standing rule *"run the full suite after each
+file changed"*. This exists so the answer is available BEFORE the run, which
+matters because `MILESTONE_LEDGER.md` is append-only: a bad claim committed
+is a bad claim forever, correctable but never removable.
+
+**It never reads the language of a claim.** 35e's first design was a keyword
+gate and its break-test found it silent on all six of the real false alarms
+it was built for, because real defect claims are phrased as findings. This
+asks only whether a quoted span literally appears in a file the addendum
+names.
+
+`--audit` REPORTS over every addendum and asserts nothing. An old addendum
+reading UNVERIFIED is usually code that moved under a quote which was true
+when written — the ledger is a record, and a record does not become false
+because the thing it recorded changed afterwards.
+"""
+
+from __future__ import annotations
+
+import argparse
+import sys
+from pathlib import Path
+
+REPO_ROOT = Path(__file__).resolve().parents[1]
+if str(REPO_ROOT) not in sys.path:                             # pragma: no cover
+    sys.path.insert(0, str(REPO_ROOT))
+
+from adaptive_apex.governance.citation_check import (           # noqa: E402
+    audit_all, ledger_text, newest, split_addenda, unresolvable_paths, verify,
+)
+
+
+def _show(addendum, verdict) -> None:
+    print(f"\nAddendum {verdict.number} — {verdict.state}")
+    print(f"  {addendum.title[:100]}")
+    if verdict.state == "EXEMPT":
+        print("  names no code file, so it asserts nothing about the code.")
+        print("  Exemption is by content, never by a list.")
+        return
+    print(f"  code files named ({len(verdict.paths_named)}):")
+    for rel in verdict.paths_named:
+        print(f"      {rel}")
+    bad = unresolvable_paths(addendum.text)
+    if bad:
+        print(f"  CITES FILES THAT DO NOT EXIST: {', '.join(bad)}")
+    print(f"  quoted spans considered: {verdict.quotes_considered}")
+    if verdict.verified:
+        print(f"  VERIFIED ({len(verdict.verified)}):")
+        for quote, rel in verdict.verified[:8]:
+            print(f"      {rel}")
+            print(f"        {quote[:88]}")
+    else:
+        print("  NOT ONE quoted span appears in any file it names.")
+        print("  Either the basis is missing or it is fabricated, and this")
+        print("  check cannot tell those apart — which is why it says")
+        print("  UNVERIFIED and not 'false'.")
+
+
+def main(argv=None) -> int:
+    ap = argparse.ArgumentParser(description=__doc__)
+    ap.add_argument("--audit", action="store_true",
+                    help="report over every addendum; asserts nothing")
+    ap.add_argument("--number", type=int, help="one addendum by number")
+    args = ap.parse_args(argv)
+
+    text = ledger_text()
+
+    if args.audit:
+        verdicts = audit_all(text)
+        tally = {}
+        for v in verdicts:
+            tally[v.state] = tally.get(v.state, 0) + 1
+        print("AUDIT — reports, asserts nothing\n" + "=" * 72)
+        for state in ("VERIFIED", "EXEMPT", "UNVERIFIED"):
+            print(f"  {state:11s} {tally.get(state, 0)}")
+        print("\nUNVERIFIED, newest first:")
+        for v in sorted((v for v in verdicts if v.state == "UNVERIFIED"),
+                        key=lambda v: -v.number)[:40]:
+            print(f"  {v.number:4d}  names {len(v.paths_named)} file(s), "
+                  f"{v.quotes_considered} quoted span(s)")
+        print("\nAn old UNVERIFIED is usually code that moved under a quote")
+        print("true when written. The ledger is a record, not a claim about")
+        print("the code as it stands today.")
+        return 0
+
+    if args.number is not None:
+        matches = [a for a in split_addenda(text) if a.number == args.number]
+        if not matches:
+            print(f"no addendum numbered {args.number}")
+            return 1
+        if len(matches) > 1:
+            print(f"WARNING: {len(matches)} addenda share the number "
+                  f"{args.number}. The ledger's own id space collides — "
+                  f"see tests/test_addendum_citations_are_quote_verified.py")
+        rc = 0
+        for a in matches:
+            v = verify(a)
+            _show(a, v)
+            rc = rc or (0 if v.ok else 1)
+        return rc
+
+    head = newest(text)
+    if head is None:
+        print("no addendum found — the ledger's shape changed")
+        return 1
+    verdict = verify(head)
+    _show(head, verdict)
+    print("\n" + "=" * 72)
+    if verdict.ok:
+        print("PASS. One verified quote does not make an addendum true —")
+        print("this lowers the floor, it does not raise the ceiling.")
+        return 0
+    print("FAIL. Fix it before the commit, not after.")
+    return 1
+
+
+if __name__ == "__main__":                                     # pragma: no cover
+    sys.exit(main())
