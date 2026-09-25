@@ -45993,3 +45993,425 @@ supplies them; ISO/IEC 25024 says so in its own scope.
 FILES. Nothing changed in `adaptive_apex/`. Vault `05-build/open-items.md`
 gains six `HC-DQ-*` rows; structural check clean (4 tables, no orphans,
 matching pipe counts).
+
+
+## Addendum 405 — THE MICROSTRUCTURE RESEARCH CAME BACK AND ITS BIGGEST RECOMMENDATION COLLIDED WITH OUR OWN PLANTED WORLDS, SO I FILLED THE 2x2 NOBODY HAD FILLED: the estate validated Roll on a 5-bps/bar world and refuted Corwin-Schultz on a 3%/bar world — TWO DIFFERENT WORLDS — and at the frequency we actually use ALL FOUR estimators work, with Abdi-Ranaldo (recorded as "refuted") matching Roll to 1%. Separately, the report's top recommendation is ALREADY BUILT AND RUNNING, and its own Kraken spread figure is 780x stale against our measurement from two days ago (2026-09-25)
+
+Hussain, 2026-09-24: **"dont build. do thorough research for building a
+proper and robust microstructure data pipeline for maximum coverage and
+depth and compare the research against what we have. look at what quant
+level algos are doing and break test your research and grade it to remove
+biases."**
+
+The delegated leg returned 241k tokens across 95 tool calls. **Nothing
+below is built.** Two measurements were run — both read-only, both on
+planted worlds and our own ledgers — because the report's load-bearing
+recommendation contradicted a figure in `adaptive_apex/execution/cost_registry.py` and I do not
+relay a delegated conclusion that collides with our code without testing
+which one is wrong. **It turned out neither was.**
+
+### 1. WHAT THE REPORT GOT RIGHT, AND IT IS THE USEFUL HALF
+
+Its strongest sections are the ones with primary sources I could not have
+reached: **RTS 25's actual timestamp table** (Commission Delegated
+Regulation (EU) 2017/574, Annex Table 2 — we are "any other trading
+activity": **1 ms divergence, 1 ms granularity**, not microseconds), Rule
+613's "at least to the millisecond" plus its finer-if-available clause,
+and the **Iceberg table spec's** serialisable-isolation language. The
+operational reading is the one worth keeping: **timestamp GRANULARITY is
+not our problem; timestamp PROVENANCE is** — record which clock stamped a
+row (venue event time vs our receipt time) as a column, never as a
+convention. That is the determinism standing rule applied to the clock,
+and it costs nothing.
+
+It also stated its own absences instead of filling them, which is what I
+asked for and what five earlier delegated reports this session did not do:
+**it declined to quote US-equity delisting magnitudes because it could not
+open Shumway**, declined to quote Brauneis's tables beyond what it read,
+and marked Q6 (storage) and Q8 (coverage-vs-depth) **SILENT** rather than
+supplying a consultant's framing. It corrected an error in my own brief
+(the EDGE authors are Ardia, Guidotti and Kroencke — `adaptive_apex/execution/spread_estimate.py`
+has this right at line 199; my brief did not).
+
+### 2. **THE COLLISION: ITS RECOMMENDATION #3 SAID OUR ESTIMATOR CHOICE IS BACKWARDS**
+
+The report found two independent real-data horse-races ranking **Roll
+worst and Corwin-Schultz/Abdi-Ranaldo best** — Abdi & Ranaldo 2017 (RFS
+30:4437, CRSP vs millisecond TAQ, ~3,945 stocks/month, 147 months: Roll
+RMSE 221 bps, CS 107, AR 104) and Brauneis et al. 2021 (JBF 124:106041,
+three crypto venues against order-book benchmarks). Our registry records
+the opposite at `adaptive_apex/execution/cost_registry.py:833` — CS and AR **"refuted on planted
+worlds and are not used"**, Roll-15m adopted.
+
+**Both were measured on DAILY inputs. Our pipeline is 15-MINUTE.** And
+reading our own two planted-world tests at
+`tests/test_cost_registry_us_equity.py:147` and `:164`, they are **not a
+head-to-head**:
+
+      Roll was validated on  _bounce_world(s, v=0.0005)   5 bps/bar, 20,000 bars
+      CS was refuted on      a 3%-daily-vol world          300 bps/bar, 2,000 bars
+
+**CS was never run on the low-vol intraday world. Roll was never run on
+the 3%-vol world.** The registry's prose asserts that at daily frequency
+"the close estimators read nothing" — **no test pins that claim.**
+
+### 3. **SO I FILLED THE 2x2 — ONE WORLD, FOUR ESTIMATORS, MATCHED FREQUENCY**
+
+A single planted-world generator: a mid that random-walks tick by tick,
+trades at mid*(1 +- s/2) on a coin flip, O/H/L/C taken from the TRADE
+prices so the planted spread is genuinely inside the bar's range. Read-only,
+seeded, nothing in `adaptive_apex/` touched. Planted 10.0 bps, **six seeds**,
+because a figure that moves when the seed moves is not a measurement:
+
+      INTRADAY, 5 bps/bar, 20,000 bars      min      max    swing
+        Roll                                9.91    10.20   1.03x
+        AR                                  9.86     9.92   1.01x
+        EDGE                               10.35    10.41   1.01x
+        CS                                  7.96     8.03   1.01x
+
+      DAILY, 300 bps/bar, 2,000 bars        min      max    swing
+        CS                                 83.79    89.14   1.06x
+        EDGE                                9.95    38.36   3.85x
+        AR                                  0.00    73.36     inf
+        Roll                                0.00   137.84     inf
+
+**AT 15-MINUTE FREQUENCY ALL FOUR RECOVER THE PLANTED SPREAD AND ALL FOUR
+ARE STABLE.** Roll is best (unbiased, 1.03x). **Abdi-Ranaldo — the
+estimator the registry records as refuted — matches it to 1% and is MORE
+stable.** EDGE is +4%. CS is the worst of the four but is **stably biased
+low by 20%, not refuted** — and low is the unsafe direction for a cost.
+
+**AT DAILY FREQUENCY ONLY CS IS STABLE, AND IT IS STABLY WRONG** — 84 to 89
+bps for a planted 10, an **8.4x overstatement** that barely moves with the
+seed. Roll and AR are **non-informative**: the sign of the sampling noise
+in the autocovariance decides whether you read 0.00 or 137.84, and both
+occur across six seeds of the same world.
+
+  **THIS RECONCILES EVERY FINDING ON THE RECORD WITHOUT ANYONE BEING
+  WRONG. FREQUENCY IS THE HIDDEN VARIABLE AND NEITHER SIDE STATED IT.**
+  The external horse-races are right about daily inputs. Our planted
+  worlds are right about 15-minute inputs. The registry's error is not its
+  measurement — it is **applying a daily-frequency refutation to a
+  15-minute pipeline** and recording it without the frequency condition.
+
+  **AND IT CORRECTS THE REGISTRY'S PROSE, WHICH IS WRONG IN A DIRECTION
+  THAT MATTERS.** `adaptive_apex/execution/cost_registry.py:836` has Roll at daily frequency
+  "still reads return reversal, not bounce". Measured: at 300 bps/bar Roll
+  reads **either nothing or 138 bps**, arbitrarily. A reader told it
+  over-reads would treat a zero as a tight spread. It is not a bias, it is
+  an absence of information, and those call for different handling.
+
+### 4. **THE FX CROSSES: ADDENDUM 385's DIRECTION NOW HAS A MECHANISM, AND ADDENDUM 387's WARNING INVERTS**
+
+The three registered fx-cross spreads (11.51 / 20.37 / 29.25) were
+computed by **CS on DAILY OHLC** — the one cell in the 2x2 where CS is
+**stably wrong by 8.4x**. Addendum 385 measured Roll-15m replacements of
+1.76 / 3.58 / 6.00, i.e. **4.9x to 6.5x tighter**. **The planted world
+predicts 8.4x independently, from a different route entirely.** Same order,
+arrived at without comparing two estimators to each other. Addendum 385's
+figures are corroborated.
+
+  **AND THE FLOOR ADDENDUM 385 SUSPECTED DOES NOT EXIST.** It graded
+  CHFSGD down to B on the worry that Roll UNDER-reads the tightest names,
+  from USDCHF reading 0.32 bps. Measured, 23,600 bars, three seeds:
+
+      per-bar vol        planted 0.2   0.5   1.0   2.0 bps
+        0.2 bps                0.199 0.498 0.996 1.991
+        1.0 bps                0.189 0.498 0.997 1.993
+        5.0 bps                0.262 0.398 0.944 1.988
+       20.0 bps                0.993 1.016 1.073 1.591
+
+  Roll recovers a planted **0.2 bps as 0.199** when per-bar vol is
+  proportionate. **Its failure direction is OVER-reading at high
+  vol-to-spread ratio, never under-reading a tight spread.** The mechanism
+  is why: Roll reads zero when noise (~vol^2/sqrt n) swamps the bounce
+  (s^2/4), which is a HIGH-vol failure.
+
+  **WHICH INVERTS ADDENDUM 387's FED WARNING INTO CORROBORATION.** It
+  recorded FEDS 2019-051 measuring true pooled effective spread at **0.68
+  bps** on EBS majors against **Roll 25.9** — a 38x overstatement — and
+  filed it as "a measured warning from a central bank against exactly this
+  family of estimator on exactly this asset class". **That study is Roll on
+  DAILY data.** Our Roll-15m reads USDCHF between 0.32 and 1.91 bps across
+  five windows — **straddling the Fed's own ground truth of 0.68.** The Fed
+  measured the daily cell and found it 38x wrong; we use the 15-minute
+  cell and land on their number. ~~a measured warning against exactly this
+  family of estimator~~ is struck on addendum 387: it is a warning against
+  this family **at daily frequency**, and it validates ours.
+
+### 5. **THE REPORT'S #1 RECOMMENDATION IS ALREADY BUILT AND RUNNING — AND ITS OWN KRAKEN FIGURE IS 780x STALE**
+
+Its cheapest and highest-value recommendation: *"One quote per instrument
+per day from the execution venue, persisted as a series. Measured 2.4-5.1x
+RMSE improvement over any bar estimator. No procurement."* Grounded in
+Abdi & Ranaldo's Table 7, where **one closing quoted spread per day (RMSE
+43 bps) beats the best bar estimator (104) by 2.42x and Roll (221) by
+5.14x**.
+
+**The absence rule applies to a delegated report exactly as it applies to
+me.** Checked: `scripts/venue_fee_measure.py`, scheduled as the
+`venue_fees` cycle at `scripts/daemon_manager.py:80`, writing
+`data/health/venue_fee_measurements.jsonl`. **It has run 2026-09-22, -23
+and -24 and the series exists.**
+
+      2026-09-22  kraken  BTC-USD  median 0.012 bps  n=10  measured=True
+      2026-09-23  kraken  BTC-USD  median 0.012 bps  n=10
+      2026-09-24  kraken  BTC-USD  median 0.012 bps  n=10
+      basis: "Kraken public Ticker bid/ask, no credentials; a one-sided or
+              empty quote is recorded and never counted as zero"
+
+  **SO THE GAP IS COVERAGE, NOT CONSTRUCTION AND NOT PROCUREMENT.** Eleven
+  rows, three days, **one instrument**. The mechanism the report asks for
+  exists, is scheduled, refuses to read an empty quote as zero, and covers
+  1 of 12 book instruments. That is a materially different build from the
+  one recommended, and cheaper.
+
+  **AND THE MEASUREMENT DEMOLISHES THE REPORT'S KRAKEN ARITHMETIC.** It
+  priced every Kraken conclusion on **9.37 bps**, from Makarov & Schoar's
+  Table 2 — measured **Jan 2017 to Feb 2018**. Our own reading two days
+  ago: **0.012 bps** (bid 84,418.5 / ask 84,418.6 — a one-cent spread on an
+  84k price). **780x tighter.** Eight years of maturation in the most
+  liquid crypto pair there is.
+
+  Its conclusion survives and gets overwhelming rather than marginal:
+
+      the report:   spread 9.37 bps / 160 bps round trip  =  5.9% of cost
+      measured:     spread 0.012 bps / 160 bps            =  0.0075% of cost
+
+  **Kraken's registered `spread_bps` is 0.0 — we model no spread there at
+  all** (`adaptive_apex/execution/cost_registry.py:535`, `:570`), and the measurement says that is
+  right to four decimal places. **The coinbase-vs-Kraken quote guard has
+  ZERO cost-accuracy content.** Fix it because it blocks a gate scenario
+  from scoring; never as a cost project. That was the report's advice and
+  the reason is three orders of magnitude stronger than it knew.
+
+### 6. WHAT ELSE I CHECKED IN IT, AND THREE DEFECTS
+
+  * **The ISUS spread-share arithmetic is wrong by the right answer.** It
+    reported "10 bps commission + 20 bps spread, spread = 66.7%", mixing a
+    ROUND-TRIP commission with a PER-SIDE spread and omitting the flat fee
+    entirely. Correct: per side 5 comm + 20 spread; round trip 10 + 40 +
+    11.02 flat (GBP 1.00 at the GBP 1,815 floor = 5.51 bps/side) = 61.02,
+    **spread = 65.6%**. Same conclusion, wrong route, and the flat fee it
+    dropped is the one component that dominates at pilot size.
+  * **Its Brauneis RMSE figures may be a factor of 10 low.** It says it
+    converted from the paper's "x1000 units" to bps, then prints the same
+    digits (2.24, 25.11, 154.60). Per-mille 2.24 is **22.4 bps**, not 2.24.
+    **UNVERIFIED — I could not open the paper either.** It does not matter
+    for our decision: the ORDERING is what was load-bearing, and the 2x2
+    above supersedes their magnitudes with our own estimators at our own
+    frequency, which is strictly better evidence for us.
+  * **"3,083 series" appears nowhere in this repo.** Grepped. It came from
+    my brief or from nothing; it is not a repo-verifiable figure and is not
+    carried forward. My own brief also mis-cited the EDGE authors, which
+    the report caught.
+
+### 7. **AND ITS #2 RECOMMENDATION EXISTS TOO — WITH AN UNTESTED CODE PATH WHERE THE SURVIVORSHIP CORRECTION LIVES**
+
+Recommendation #2: *"A point-in-time universe ledger, written forward from
+today. Nothing recovers history you never recorded, so the cost of delay is
+strictly increasing."* Grounded in the crypto survivorship measurement it
+graded C+/B- (Ammann et al., SSRN 4287573, 3,904 coins 2014-2021,
+abstract-level only): annualised bias **0.93% value-weighted against
+62.19% equal-weighted** — a 67-fold gap, and **our architecture is the
+equal-weighted regime** (one strategy per instrument cell, admission by
+screen). That part of its reasoning is sound and lands on us.
+
+Checked before relaying it as a gap. one dated file per day under `data/prospecting/`, named `universe_u-` followed by the date
+— **25 consecutive dated snapshots, 2026-09-01 to 2026-09-25**, each
+stamped `taken_on`, each node carrying `instrument`, `venue`, `status`,
+`asset_class`, `segment` and a `catalogue` block:
+
+      {"asset_class":"crypto","instrument":"BTC-USD","venue":"kraken",
+       "status":"listed","segment":"spot-route","market":"global",
+       "catalogue":{"bar_sizes":["1d","1h","15m"],
+                    "research_symbol":"BTC-USD.CC","source":"eodhd/binance-public"}}
+
+      node_count  2026-09-01:   129
+                  2026-09-25: 1,205
+      ARRIVED over the 25 days: 1,076
+      **DEPARTED over the 25 days:     0**
+
+  **THE LEDGER IS REAL AND THE DEPARTURE PATH HAS NEVER ONCE EXECUTED.**
+  Twenty-five days, 1,076 arrivals, **zero departures.** Two readings and I
+  cannot separate them from the data: either nothing was delisted in 25
+  days — entirely plausible over a window that short, during a discovery
+  growth phase — or **the ledger carries nodes forward once seen and
+  structurally cannot represent a departure**, which is what a snapshot
+  re-scraped from a live catalogue does if anything memoises.
+
+  **That is an untested code path on the exact mechanism a survivorship
+  correction depends on**, and it is the `status: "listed"` field's whole
+  reason for existing. It is testable by planting a world — not by waiting
+  for a delisting — and that test is the cheap thing to do, not a build.
+
+  **AND THE REPORT'S "NOTHING RECOVERS HISTORY YOU NEVER RECORDED" IS
+  FALSE FOR ONE ASSET CLASS, MEASURED EARLIER THIS SESSION.** eodhd serves
+  delisted US tickers with exact termination dates — SIVB.US 8,306 bars to
+  2023-03-09, FRC.US to 2023-05-02, ATVI.US to 2023-10-13, TWTR.US to
+  2022-10-27 — and `adaptive_apex/data_vendors/index_membership.py` already reconstructs
+  point-in-time S&P membership from a 409-row published change log,
+  deliberately keeping departed names because *"a breadth builder needs to
+  FETCH those names — including delisted ones — and a count cannot be
+  fetched."* **For US equities survivorship is a JOIN of two things we
+  already have, not a purchase and not a wait.** Nothing wires them
+  together. For crypto the report is right: the venue catalogue is all
+  there is, and forward-recording is the only route.
+
+### 8. WHAT THE EVIDENCE SAYS NOT TO BUILD — CARRIED, WITH OUR MEASUREMENTS SUBSTITUTED
+
+The report's strongest section, re-grounded where our own numbers are
+better than its sources:
+
+  1. **No tick data.** Its three converging arguments hold and one is now
+     ours: at 15-minute frequency **all four bar estimators recover a
+     planted spread to within 4%**, so there is nothing for ticks to
+     improve on the cost side. Cont/Kukanov/Stoikov (JFE 12(1):47-88,
+     50 S&P stocks, April 2010, L1 only): order-flow imbalance at the best
+     bid and ask **R^2 = 65%**, trade imbalance alone **32%**, ~0
+     incremental. Ticks are trade prints — the weak layer.
+  2. **No order-book depth collector as a series.** Depth enters impact as
+     **one scalar** (lambda ~ 1 not rejected for 35 of 50 stocks), and
+     impact scales with size we do not trade: a real fill at **GBP 77**,
+     floor GBP 1,815, dominated by a **flat GBP 1.00** minimum.
+  3. **No migration to dollar/volume/imbalance bars.** The only controlled
+     study (arXiv 2608.26158, BTCUSDT perps 2020-2025, preprint) finds
+     information bars better on normality **6 of 6** and **worse on
+     variance-ratio conformance 5 of 6**, with out-of-sample AUC
+     **0.48-0.60 for every scheme, unordered by any statistic** — its own
+     authors: statistical bar quality *"should not be marketed as
+     implying"* forecastability. And Makarov & Schoar measure **daily BTC
+     kurtosis at 3.64** against a Gaussian's 3. At our horizon there is
+     almost nothing to fix.
+  4. **No vendors for fields we already hold.** Cross-venue spreads
+     genuinely differ, so a second source forks rather than votes — there
+     is no fact of the matter about "the" spread, only the spread on the
+     venue we execute on. **The exception is not a vendor: it is Kraken's
+     own quotes, and that loop is already running on one instrument.**
+  5. **No tick database.** No independent measured comparison exists;
+     STAC-M3's reports are vendor-sponsored, ClickBench is 100m rows of
+     web-analytics traffic and disclaims itself (*"All Benchmarks Are
+     Liars"*). Our append-only `.jsonl` + receipt chain already implements
+     the property that matters — snapshot-pinned reads over immutable
+     files, which is the Iceberg spec's own mechanism. **And ArcticDB
+     requires a paid commercial licence for production use**, which is a
+     procurement fact worth having before anyone reaches for it.
+  6. **No universe expansion without raising the significance bar.**
+     Harvey/Liu/Zhu (RFS 29(1):5-68), verbatim: a new factor *"needs to
+     clear a much higher hurdle, with a t-ratio greater than 3.0"* and
+     *"most claimed research findings in financial economics are likely
+     false."* We own the machinery — KC4 / Hansen SPA. Breadth bought
+     without a matching rise in that bar converts into false discoveries.
+
+### 9. **WHAT THIS CHANGES IN THE REGISTRY — AND IT IS A COST ACT, SO IT IS GATED**
+
+Three corrections are now measured. **None is applied.** All three change a
+cost, and a cost change is exactly what items 33 and 34 exist to gate: the
+full suite run BEFORE any assertion is touched, every affected check scored
+MOVED AND CORRECT / MOVED AND WRONG / UNCHANGED, and item 34's own rule
+that **kind D cannot be graded by whoever made the change.**
+
+      (a) `adaptive_apex/execution/cost_registry.py:833`'s refutation note is missing its
+          FREQUENCY CONDITION. CS and AR are refuted at DAILY inputs and
+          sound at 15-minute inputs, where AR matches Roll to 1% and is
+          more stable. Prose only — no figure moves.
+      (b) `adaptive_apex/execution/cost_registry.py:836`'s "Roll still reads return reversal" is
+          WRONG at daily frequency. Roll there is non-informative, reading
+          0.00 or 137.84 on the same world by seed. Prose only — but it
+          changes how a reader treats a zero.
+      (c) The three fx crosses at 11.51 / 20.37 / 29.25 came from the one
+          cell where CS is stably wrong by 8.4x. Addendum 385's
+          replacements (1.76 / 3.58 / 6.00) now have an independent
+          mechanism and CHFSGD's B grade should rise — the floor risk that
+          justified it does not exist. **This one moves three registered
+          figures and is a cost REDUCTION, which admits cells. Gated.**
+
+  **AND THE ESTIMATOR QUESTION IS NOW A CHOICE, NOT A CONSTRAINT.** At
+  15-minute frequency we have **four** working estimators where the record
+  says we have one. AR's stability (1.01x vs Roll's 1.03x) and EDGE's
+  independence from the autocovariance make a two-estimator band cheap —
+  and the registry already uses a point-plus-band convention for liquid
+  names. That is a build, not a measurement, and it is not started.
+
+### 10. WHAT GOES TO HUSSAIN
+
+  **Nothing new to rule.** The two rulings already in the register are
+  untouched: `HC-DQ-5`'s two gate thresholds and `CP-VENDOR-2`'s
+  Kraken-warm-up question. The report surfaced two governance calls of its
+  own and correctly refused to resolve them — **whether Kraken taker fees
+  must be paid at all** (160 bps round trip is the single largest number in
+  our cost model, and it dwarfs every microstructure question in this
+  addendum by two orders of magnitude) and **whether the universe should
+  keep expanding** against the t>3.0 bar. Both are already live items.
+
+  **Three things are buildable with no ruling and each is cheap.** The
+  quote loop's coverage (1 instrument of 12, mechanism already scheduled);
+  the departure-path test on the PIT ledger (a planted world, not a wait);
+  and the eodhd survivorship join, which is unentered in the register and
+  is two existing modules with nothing between them.
+
+### WHAT I GOT WRONG, AND WHAT THE DELEGATION GOT WRONG
+
+  1. **I relayed nothing before checking, and that was right for once.**
+     Three of the report's load-bearing numbers fail against our own
+     ledgers: Kraken's spread (780x stale), the ISUS spread share (wrong
+     route, right answer), and possibly Brauneis's RMSEs (a factor of 10,
+     unresolved). Its two top recommendations are **already built** — the
+     absence rule applies to a delegated report exactly as it applies to
+     me, and it caught both.
+  2. **My own brief carried two defects into it** — a mis-cited EDGE
+     author list, which it corrected, and "3,083 series", which exists
+     nowhere in this repo.
+  3. **The registry's frequency-conditioning error is mine from
+     2026-09-22.** I measured two planted worlds, drew a conclusion that
+     held only in one of them, and wrote it into a basis note without the
+     condition. **Reading the two tests side by side was enough to see it;
+     nobody did for three days.** Same shape as addenda 383/384/389 —
+     specifying a MECHANISM and not its TRIGGER, here a REFUTATION and not
+     its FREQUENCY. Sixth instance on the record.
+  4. **And the 2x2 took eleven minutes.** The harness was already in the
+     test file; only the pairing was missing.
+
+RULINGS: none new. Three registry corrections measured and gated behind
+items 33/34, not applied.
+
+FILES. **Nothing changed in `adaptive_apex/`, `scripts/` or `tests/`.** Two
+read-only planted-world scripts in the session scratchpad; three dated
+strikes to apply on addendum 387 (the Fed warning) and on addendum 385
+(CHFSGD's floor risk and its B grade).
+
+### **11. AND THE SUITE RUN FOUND A REGRESSION I HAD CAUSED THREE DAYS EARLIER AND NOT NOTICED**
+
+The pre-append full-suite run: **4,842 collected, 4,834 passed, 7 skipped,
+1 FAILED.** Nothing in code changed today, so it was mine from earlier.
+
+      tests/test_sectiongraph_fence_awareness.py
+        ::test_the_whole_body_fence_signature_holds_across_every_architecture_file
+      E  assert 3 == 2        # unfenced architecture files
+
+**CAUSE: I wrote a file named PROPOSED-data-availability-matrix into the vault's
+`01-architecture/`.** That directory's whole-body fence is how
+`tools/sectiongraph.py` — the **MANDATORY** tool for every "what
+references X" question — identifies an architecture body. A third unfenced
+file there is a document the parser would read as architecture when it is
+not one, and fencing it would have broken the companion assertion
+(`fenced == 51`) instead. **Both counts are the check working, not the
+check being brittle.**
+
+  **THE FIX WAS NOT TO TOUCH THE CHECK.** R3: nothing about a check may be
+  changed to accommodate a build, and bumping a 2 to a 3 is precisely
+  that. The file was in the wrong place against the estate's own
+  convention — **seven ARCH06-Amendment- documents documents live in
+  `03-decisions/`** and become architecture only on ratification, which is
+  the §51 route the matrix itself cites. Moved to
+  `03-decisions/ARCH06-Amendment-data-availability-matrix.md`; the fence
+  test is **14 passed** and the count is 2 and 51 again.
+
+  **WHAT THIS COST AND WHAT CAUGHT IT.** Three days with a proposal sitting
+  in the ratified-architecture directory, during which any backlinks query
+  would have counted it. **It was caught by running the full suite before
+  an append that changes no code** — the step CLAUDE.md mandates and whose
+  omission, on 2026-09-22, let a bad commit through because a piped test
+  run returned the pipe's exit code. **It is also the reason the 2x2 in §3
+  got run at all**: both came from reading the estate's own checks instead
+  of trusting a summary of them.
