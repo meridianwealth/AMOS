@@ -47530,3 +47530,46 @@ handover spends the successor's attention on work already done.
 *(Recorded rather than silently editing §4, per the append discipline: §4 as
 first written is what the earlier commit contains, and a reader comparing the
 two can see what was cut and why.)*
+
+*Second dated note on addendum 412, 2026-09-25 — Hussain:* **"the sequence
+doesn't necessarily mean we block things in the queue espacially if they are
+not blockers"**. **Correct, and §4.6's carried sentence was ambiguous in a way
+that could STALL a session.** Struck and replaced.
+
+~~"If a row cannot be started when you reach it, that is a dependency the
+register does not declare — record it, do not route around it."~~ **The second
+clause was meant as "do not hack past the dependency to force the row green".
+It reads as "do not move on", which is the opposite of what the sequence is
+for.**
+
+**THE SEQUENCE IS AN OPTIMAL ORDER, NOT A GATE CHAIN.** It optimises
+compounding (addendum 410 states that criterion explicitly). A row that cannot
+start is not a halt; it is a re-ordering. **Three separate obligations, which
+one sentence had collapsed into one ambiguous instruction:**
+
+      RECORD IT          write the undeclared dependency into the row and
+                         re-position it, so the finding is not lost. This is
+                         the only part that is mandatory
+      DO NOT ROUTE       do not weaken the row's pin, fake the prerequisite,
+      AROUND THE         or scope the build to whatever turns it green. That
+      DEPENDENCY         is R3 verbatim: nothing about the check may be
+                         changed to accommodate the build
+      **MOVE ON**        take the next STARTABLE row. Only a genuine blocker
+                         blocks — already ruled 2026-09-19, "never block a
+                         build on evidence; build, wire, prove with a planted
+                         sample pass; only a ruling blocks"
+
+  **§4.6's carried sentence, CORRECTED:** *"A mechanically-verified order still
+  had three wrong positions, so the order is believed correct and not proven
+  correct. If a row cannot be started when you reach it, record the
+  undeclared dependency in the row, re-position it, and take the next
+  startable row. Do not weaken its pin to make it start, and do not treat the
+  sequence as a queue that halts — only a ruling blocks."*
+
+  **Why this matters more than a wording nit:** the previous phrasing pointed
+  the successor at exactly the behaviour this estate has been correcting all
+  session — treating a queue position as an authority. `CP-ORDSTATUS` could
+  not start where it sat; the right response was to move it and carry on, and
+  that is what happened. **An instruction that would have produced a stall
+  instead is a worse defect than the mis-ordering it was written to warn
+  about.**
