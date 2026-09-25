@@ -47246,3 +47246,248 @@ checks named, one scale reconciliation stated.
 
 FILES. `MILESTONE_LEDGER.md` (this addendum). The session memory's
 build-method note is updated to today's fuller form.
+
+
+## Addendum 412 — THE REGISTER BREAK-TESTED AGAINST TWO CONTEXT-FREE READERS, WHICH FOUND THREE ORDERING DEFECTS — one of them MY OWN cross-tier edge from addendum 410, refuted — plus a hard-dated lapse on 2026-11-30 that sat only in a table this file's header had disowned; AND THE SUCCESSOR INSTRUCTION BLOCK, carried here because it had only ever existed in a chat message (2026-09-25)
+
+Hussain, 2026-09-25: **"the register looks a bit messy still. critically
+analyse to have a register which would be easy to read for the session. put
+the file in breaktesting to see if directions and visibility of the
+directions are clear?"** — then **"so now the instruction for the next
+session? if you've written the block down in an addendum just tell me which
+so i can direct it to it first and if you havent just give me the block
+here."**
+
+**It had not been written down. §4 below is that block.** It existed only in
+chat, which is the precise failure this estate is named after.
+
+### 1. THE INSTRUMENT: TWO READERS WITH NO CONTEXT
+
+Readability "for a fresh session" is not measurable by the session that wrote
+the file — I know what every row means, which is exactly the disqualification.
+**Two readers were given the file with no prior context:** one told only *"read
+this and start building"*, one told to audit it adversarially and verify every
+citation against the code. **They found what measurement did not.** My own
+metrics said 54% of the file was history and there were 424 bold markers; both
+true, and neither was the thing that would have cost a build.
+
+### 2. **THREE ORDERING DEFECTS, ALL CONFIRMED, ALL FIXED**
+
+  **(i) `CP-ORDSTATUS` WAS SCHEDULED TWO POSITIONS BEFORE ITS OWN
+  PREREQUISITE.** It sat at H02; its blocked-on reads *"one authenticated
+  call"*, and an authenticated IBKR call IS the gateway login at X02/X03.
+  **A session working the order would have reached it, found it could not make
+  the call, and stalled — the exact failure the `Seq` column was added to
+  remove.** And the legend's claim *"Nothing in A-H waits on an X row"* was
+  **false**; it is struck.
+
+  **(ii) THE CROSS-TIER EDGE I RECORDED IN ADDENDUM 410 DOES NOT CLOSE, AND
+  IT WAS MY OWN FINDING.** 410 stated that `CP-QUOTE-COV` unblocks `M14-E23`,
+  because E2-3 needs a venue where spread is a MATERIAL cost component and
+  addendum 405 measured that as the IBKR-routed set. **But `CP-QUOTE-COV`'s
+  own definition of done is scoped to instruments with a PUBLIC quote
+  endpoint, and IBKR has none** — `scripts/ibkr_quote_spread.py` refuses an
+  unauthenticated session at its line 65, verified. **So the row I named as
+  the unblocker cannot, as scoped, produce the venue the scenario requires.**
+  The missing half is entered as `CP-IBKR-QUOTE` and E2-3 now follows it.
+  ~~`CP-QUOTE-COV` is what measures those quotes~~ is struck on its row and
+  on addendum 410.
+
+  **(iii) `REG-35c` NAMED "items 33/34" UN-NAMESPACED — inside the register,
+  one row away from `REG-40`, which exists to prevent exactly that.** In THIS
+  file ids 33 and 34 are retired legacy rows about scorecard columns that no
+  longer exist; the live items 33/34 are in
+  `05-build/cost-and-paper-build-order.md`. **A reader resolving them locally
+  finds them retired, concludes `REG-35c` has no blocker, and builds the
+  provenance check against the unconditioned estimator note — which the row's
+  own text says would FALSE-FLAG Abdi-Ranaldo at 15-minute frequency.** Now
+  namespaced to the file that holds them.
+
+  **A NEW POST-LOGIN GROUP `Y` CARRIES WHAT CANNOT START BEFORE THE GATEWAY:**
+  Y01 `CP-ORDSTATUS`, Y02 `CP-IBKR-QUOTE`, Y03 `M14-E23`. It sorts after X
+  deliberately, because that is when the work can be done — which is what the
+  column means.
+
+### 3. **TWO RISKS THE AUDIT SURFACED THAT I VERIFIED IN CODE, NOW ROWS**
+
+  **`CP-G5LAPSE` — 2026-11-30, AND BOTH THINGS LAPSE TOGETHER.** On that date
+  the interim G5 hold acceptance expires and the gate refuses again with
+  `GATE_PRECONDITION_EXPIRED_G5`, **and the interim BTC-USD/Kraken eligibility
+  record expires the same day** — the screening record and the capital gate at
+  once. **Verified live, not narrative:** hard-coded at
+  `adaptive_apex/compliance/eligibility_registry.py:694` and `:727`, emitted by
+  `adaptive_apex/reporting/l_emitter.py:1216` and `:1877`.
+  **It sat ONLY in the governance table — which my own banner had just
+  dismissed as "superseded or informational".** A reader obeying my banner
+  would never have seen it. **That is a defect I introduced today while trying
+  to improve readability, and it is the strongest argument in this addendum
+  for testing a document rather than admiring it.**
+
+  **`CP-XRP` — A RATIFIED MEMBER WE CANNOT PRICE.** `traded_universe` holds
+  **two** members; `XRP-USD` resolves eligible (CONDITIONAL, `may_open_new`)
+  and `cost_registry.resolve('XRP-USD','kraken',...)` raises
+  `CostScheduleAbsent`. Correct behaviour by the no-silent-zero rule, and it
+  means an instrument we have decided to trade cannot produce a net-of-cost
+  number. **It also fires legacy #43's own revisit trigger** — *"revisit
+  before the traded universe grows past one instrument"* — **which fired on
+  2026-08-20 and nobody noticed.**
+
+### 3b. WHAT THE AUDIT FOUND THAT IS NOT YET FIXED — NAMED, NOT QUIETLY DROPPED
+
+Verified by the auditor against the code and left open deliberately, because
+each is a correction to a row's EVIDENCE rather than to the order:
+
+      B03 CP-SESSION  the conclusion HOLDS but its stated reason is wrong:
+                      there are THREE uses of `session` in that window, not
+                      two, and pipeline.py:1273 is not an event record - it
+                      passes into `observe_resumption`, which DOES branch on
+                      the value. "Never enforced" survives because the
+                      observer's `may_open` has zero production callers.
+                      **Anyone re-deriving the row will hit 1273 and doubt
+                      it.**
+      H01 CP-RECON    "26 tests green" does not reproduce - 7 in
+                      test_reconciler.py, 18 across all three reconciler
+                      test files
+      D04 HC-DQ-4     "1,000x burn rate" should be 100x (0.10 / 0.001);
+                      G04's own arithmetic from the same measurement is
+                      internally consistent, so this reads as a slip
+      X05 GOV-SIGN    three ways wrong, and it is a row addressed to
+                      Hussain: line 535 is a Module 1 continuation, the box
+                      is at 539, and line 540 SUPERSEDES it - "Module 3
+                      complete - SIGNED, scope ruled, 2026-08-05". It may be
+                      asking for a signature already given
+      X07 GOV-Q1      cites legacy #55 and #58 as two of its "four rows"
+                      saying no; both are retired, and #55's own pin
+                      passes 4/4 (the auditor ran it)
+      governance row  "10 of 22 NOT_APPLICABLE_AT_CURRENT_SCOPE" - the
+                      module returns exactly ONE (G4-3). Its X-track
+                      counterpart asks Hussain to ratify a
+                      single-instrument premise the estate retired when
+                      `traded_universe` grew to two
+
+---
+
+## 4. **THE SUCCESSOR INSTRUCTION BLOCK — POINT A FRESH SESSION HERE FIRST**
+
+*Self-contained from here to the end of this addendum. Hussain's own words in
+§4.4 are verbatim and govern.*
+
+### 4.1 First three actions
+
+  1. py -3.14 -m pytest tests/ -q — **report COLLECTED and PASSED, both**; a
+     pass count alone cannot detect a deleted test. Expect **4,842 collected /
+     4,835 passed / 7 skipped / 0 failed**. **Verify; do not trust this line.**
+     `.venv` is dead — use `py -3.14`.
+  2. `MILESTONE_LEDGER.md`, **read bottom-up**. Addenda 405-412 are current.
+  3. **the vault's `05-build/open-items.md`** — the `Seq` table is
+     at the TOP, rows stored in build order, `Seq` zero-padded so sorting
+     works. **START AT `A01` (`REG-40`).** Everything below the table is
+     marked history and does not govern.
+
+### 4.2 Already decided — do not re-ask, do not re-derive
+
+      addendum 406   CP-VENDOR-2 and HC-DQ-5 RULED
+      addendum 408   REG-35a/35b RATIFIED for the CLAUDE.md Standing-rules
+                     append, with the authorised text carried VERBATIM there
+                     - transcribe it, do not re-decide it. REG-35d and
+                     REG-37 BLESSED
+      addendum 409   the tier-1 sequence and two undeclared dependencies
+      addendum 410   all three tiers ordered; the health ledger measured as
+                     NOT orderable until HC-39a and HC-CAP land
+      addendum 411   the build method, ruled verbatim
+      THIS addendum  three ordering defects fixed; the Y group; three new rows
+
+### 4.3 Traps that cost this session real time
+
+  * **`CLAUDE.md`'s checker reads every backticked span with a slash or a code
+    suffix as a PATH** and refuses one that does not resolve — and by its own
+    docstring it does not exempt struck text. **Run it BEFORE committing.**
+    Two commits were paid for this; one passed only because a piped run
+    returned the pipe's exit code.
+  * **Edit the register by ROW IDENTITY, never by line range** — a non-pipe
+    line terminates a markdown table. Verify 12 columns and the row count
+    after every edit.
+  * **A row that names its SUCCESSOR in its blocked-on text will invert a
+    naive regex edge extraction.** Two rows do.
+  * **Test a probe on a case where it MUST fire before trusting its zero.**
+    Six probe defects this session returned nothing, and the nothing was
+    nearly reported as a finding. One split a defect across commits because
+    the key included a commit hash.
+  * **Long heredocs truncate in this shell.** Write in chunks. Emoji in
+    `print()` crashes on cp1252 — use `PYTHONIOENCODING=utf-8`.
+  * **Two repos** (this one and the vault). Commit **by explicit path list**;
+    concurrent sessions share the tree.
+  * **`CLAUDE.md` loads automatically and carries R1, R2 and R3 verbatim —
+    read them there.** Pointing rather than copying is deliberate: a second
+    copy is the drift R-002 names.
+
+### 4.4 **THE METHOD, RULED BY HUSSAIN 2026-09-25 — VERBATIM**
+
+> okay let's do it in the following manner: make sure we do proper graded
+> research before implementation. Primary sources first: journal papers, the
+> practitioner's own book or blog, interview transcripts. Read at least one
+> source that argues the other way. Grade every finding — **A** peer-reviewed
+> and replicated · **B** practitioner-measured but self-published by someone
+> selling something (say what) · **C** marketing or anecdote · **E** worth
+> pre-registering as an experiment. Decide on A; let B shape; never lean on C.
+> Reconcile the three sources rather than rank them: the code shows what
+> actually runs, the vault shows what was intended and ruled, the research
+> shows what is known to work each can be missing something the others supply.
+> Where they disagree, work out *why* (stale document, unbuilt intent, an
+> assumption the literature has since overturned) and decide on the reconciled
+> picture not only that we should be break testing the research and see if we
+> can double down and improvise on what's out there. if we do have a solution
+> proposal which we think would be more superior we should put the solution
+> into monte carlo to test it and then also double check if it misses
+> scenarios that the research covered. before adopting it: reused holdout,
+> hindsight labels, small N per cell, uncounted trials, cost differences, a
+> settled ruling it re-opens, an existing module it duplicates. Fix what
+> breaks; drop the fix if it can't be made honest. Only after that we
+> implement.
+>
+> We will keep everything modular and will use a step by step approach. you
+> need to work professionally and responsibly here. do as much as you can in
+> one shot
+>
+> and solve any rulings you may need to solve on your own with proper
+> research.
+>
+> before every build check the context as I don't want you to be in a
+> position where your context is full mid build. once the context is full
+> report back but till then you keep building. this is a very important
+> mission and I don't want any loose ends
+
+**Addendum 411 analyses what is new in it against the 2026-09-18 ruling, and
+reconciles the two grading scales** — A/B/C/E grades an external SOURCE, while
+D (our own measurement) and E (chosen a priori) grade a FIGURE's provenance.
+Both stand; neither superseded the other.
+
+### 4.5 Not yours to decide
+
+      CP-J13's grade      item 34 rule 3 - a verdict invoking a breach class
+                          cannot be graded by whoever made the change
+      HC-DQ-5b            DEFERRED TO MEASUREMENT, not awaiting a ruling
+      GOV-Q7's split      a governance act; the bundle is Hussain's
+      the whole X group   his ratifications, signatures, login and grades
+      GOV-Q6              the SHARIA AUTHORITY's, neither his nor yours
+
+### 4.6 **AND READ THIS BEFORE TRUSTING ANY OF THE ABOVE**
+
+**This addendum exists because two readers with no context found three
+ordering defects in a sequence I had verified mechanically and declared
+complete — and one of the three was my own finding from the day before.**
+The mechanical check (every row resolves to a position) passed. It could not
+see that a position can be *wrong*.
+
+  **So: the order is now believed correct and has not been proven correct.**
+  If a row cannot be started when you reach it, that is a dependency the
+  register does not declare — **record it, do not route around it**, and the
+  `Seq` column earns its keep only if you do.
+
+RULINGS: none new. Three ordering defects fixed, three rows entered, six
+evidence corrections named and left open, and the successor block written
+down where it survives a cleared context.
+
+FILES. `MILESTONE_LEDGER.md` (this addendum); vault
+`05-build/open-items.md` (59 rows, the Y group, three new rows, the legend's
+false claim struck).
