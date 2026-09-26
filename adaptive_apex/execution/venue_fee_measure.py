@@ -74,7 +74,21 @@ IBKR_SPREADS_BASENAME = "ibkr_quote_spreads.jsonl"
 
 KRAKEN_BASE = "https://api.kraken.com"
 #: The estate's internal symbols to Kraken pairs — the adapter's own map.
-KRAKEN_PAIRS = {"BTC-USD": "XXBTZUSD", "ETH-USD": "XETHZUSD", "SOL-USD": "SOLUSD"}
+#: **The venue's CANONICAL pair key, which is not always the obvious spelling.**
+#: Verified against Kraken's own public `AssetPairs` on 2026-09-26, not guessed:
+#: XRP/USD is keyed `XXRPZUSD` and `XRPUSD` is merely its *altname*, absent from
+#: the key set entirely. The legacy X/Z-prefixed assets (XBT, XETH, XRP) carry
+#: it; newer listings such as SOL do not.
+#:
+#: WHY THE MISSING ROW MATTERED. `XRP-USD` is the SECOND ratified member of
+#: `traded_universe` and its registered 80bps is *"NOT verified against a fill
+#: on this pair"* (addendum 425). The fallback below spelled it `XRPUSD`, which
+#: the venue does not key, so TradeVolume returned nothing for it and the row
+#: read *"pair not in the account's fee response"* — a sentence about the
+#: ACCOUNT standing in for a defect in this map. Found 2026-09-26 by running the
+#: fee arm for the first time (`G11 CP-ENV-DOTENV`), not by reading it.
+KRAKEN_PAIRS = {"BTC-USD": "XXBTZUSD", "ETH-USD": "XETHZUSD",
+                "XRP-USD": "XXRPZUSD", "SOL-USD": "SOLUSD"}
 
 
 class VenueFeeMisuse(Exception):
@@ -121,7 +135,7 @@ def kraken_trade_volume(*, api_key: str, api_secret: str, instruments: Sequence[
         if not f:
             rows.append({"run_on": run_on, "venue": "kraken", "instrument": inst,
                          "venue_pair": pair, "source": "TradeVolume", "measured": False,
-                         "note": "pair not in the account's fee response", "raw": res})
+                         "note": f"pair not in the account's fee response under the key {pair!r} — check that key against the venue's AssetPairs before reading this as a fact about the account", "raw": res})
             continue
         rows.append({
             "run_on": run_on, "venue": "kraken", "instrument": inst, "venue_pair": pair,

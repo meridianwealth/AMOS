@@ -50784,3 +50784,164 @@ tests); `scripts/mc_cost_schedule_config.py` (new — 5 invariants, 10 mutations
 4 plants); `adaptive_apex/scenarios/decline_staleness.py` (sixth dated re-read);
 vault `05-build/open-items.md` (`G06` BUILT); `MILESTONE_LEDGER.md` (this
 addendum and the dated repair inside 431).
+
+---
+
+## Addendum 433 — `G11 CP-ENV-DOTENV` BUILT, TAKEN OUT OF Seq ORDER: the fee arm produces a row for the FIRST TIME, the nightly COST DRIFT line reads EQUAL=3 instead of SKIPPED, and XRP-USD turned out to be unmeasurable for a reason that was never about the account (2026-09-26)
+
+Continues the session of addenda 431 and 432.
+
+**SUITE: 5,346 collected / 5,339 passed / 7 skipped / 0 failed**, against **5,317 / 5,310 / 7 / 0** before this row. The delta is the twenty-nine tests added here. Appended BEFORE that run, per 432's ordering fix.
+
+### WHY THIS ROW AND NOT `G07`, AND THE RE-ORDERING IS ON THE RECORD
+
+`G07 CP-FEE-STATE` is next by `Seq` — the account's daily rung, append-only,
+with a bitemporal read-back. **Measured before starting it:
+`data/health/venue_fee_measurements.jsonl` holds 17 rows, every one
+`source: "public Ticker"`, and ZERO with a `fee_bps`.** A rung read-back would
+have been built over an empty store and its pin — *"a lookup returns the rung
+that applied THEN, never the newest"* — could only ever have been exercised on
+planted data.
+
+`G11` is what fills that store. The register's own rule governs this exactly:
+*"Seq is an optimal order, not a gate chain, so a row that cannot start is a
+re-ordering — record the undeclared dependency in the row and take the next
+startable one."* **Both rows now carry the dependency in their `Blocked on`
+cells**, so the swap is a declaration and not a silent reshuffle.
+
+### THE GAP, NAMED BEFORE BUILDING (R3)
+
+Addendum 360 found it and named it precisely: *"One gap between where the
+credential lives and where the reader looks, and it hid the single most
+decision-relevant number in the cost programme."*
+`scripts/venue_fee_measure.py` read `os.environ` only, so in any process not
+already carrying the credentials — **which is every scheduled run** — the Kraken
+fee arm fell through to the public-quote arm **without saying so.**
+
+`KRAKEN_API_KEY` (56 characters) and `KRAKEN_API_SECRET` (88 characters) have
+been in `.env` throughout. Verified here by presence and LENGTH only, which is
+the only way a credential is ever reported in this estate.
+
+### THE INVENTORY RULE'S OWN CAVEAT PAID FOR ITSELF
+
+`tools/capability_inventory.py --check dotenv` returns **no match**, because no
+module is NAMED for it. A grep for `.env` finds
+`data_vendors/market_data.py::_api_key` — **a reader that already existed.** That
+is exactly the case CLAUDE.md's rule covers in its own words: *"That is NOT proof
+it does not exist — try a synonym, and read `adaptive_apex/` before
+concluding."* Writing a second parser inside the fee script would have been the
+duplication the rule exists to stop, and it is what a narrower reading of this
+row would have produced.
+
+**AND THE EXISTING READER HAS A DEFECT THE NEW ONE MUST NOT COPY.** It matches
+with `startswith("EODHD_API_KEY")`, so a file listing `EODHD_API_KEY_BACKUP`
+above the real key returns the BACKUP value. A prefix match is not a key match.
+
+  **IT IS DELIBERATELY NOT MIGRATED.** That reader sits on the path feeding every
+  cached series and every backtest, so re-pointing it has a blast radius far
+  beyond this row, whose gap is the FEE arm. **Pinned instead by a named test**
+  that asserts the defect is still there, so a future fix makes the test fail and
+  be retired deliberately — the same discipline CLAUDE.md applies to the undated
+  config scalar.
+
+### THE CONTRACT, FIVE CLAUSES, EACH WITH A REASON
+
+  1. **The process environment WINS.** An exported value is used and the file is
+     not consulted for that key. Load-bearing: CI and the daemon manager set
+     credentials explicitly, and a file silently overriding them would make a
+     scheduled run disagree with a manual one.
+  2. **EXACT key match.** The prefix defect above.
+  3. **NO VALUE IN ANY EXCEPTION, LOG LINE OR REPR.** `absent()` returns names,
+     `present()` returns name-to-LENGTH. CLAUDE.md: *"Never log credentials."*
+  4. **An absent file is an absence, not a crash.** The older reader raises
+     `FileNotFoundError` from `read_text`, which reads as a bug rather than as
+     "no credential configured".
+  5. **No wall clock, no randomness, nothing cached.** A cached credential
+     outlives a rotation.
+
+### THE LIVE PROOF, AND IT IS THE FIRST FEE ROW THE ESTATE HAS EVER HELD
+
+Run against Kraken's own private TradeVolume endpoint — a query that cannot
+trade — on 2026-09-26:
+
+      kraken BTC-USD  taker 80.00 bps, maker 40.0 bps, 30d volume 54 ZUSD,
+                      next 60.0 bps at 2500.0
+      kraken XRP-USD  taker 80.00 bps, maker 40.0 bps, 30d volume 54 ZUSD,
+                      next 60.0 bps at 2500.0
+
+**This reproduces addendum 360's 2026-09-23 reading exactly, three days later,
+from a different process.** Taker 0.8000%, maker 0.4000%, next rung 0.6000% at
+USD 2,500. So the ladder that addendum recorded is stable and independently
+re-measured, and the public Tier 1 corroboration in addendum 431 holds.
+
+**And the row's done-when is met:**
+
+      EQUAL  kraken/BTC-USD: TradeVolume 80.0000 bps vs registered commission
+             80.0000 bps on KRAKEN_BTC_USD_SPOT_TAKER@2
+      EQUAL  kraken/XRP-USD: TradeVolume 80.0000 bps vs registered commission
+             80.0000 bps on KRAKEN_XRP_USD_SPOT_TAKER@1
+      kraken: EQUAL=3; the registry changes by a dated commit, never here
+
+The nightly `COST DRIFT` line reads **EQUAL=3** where it has read SKIPPED since
+it was built.
+
+### THE FINDING THE RUN PRODUCED, AND IT WAS NEVER ABOUT THE ACCOUNT
+
+**XRP-USD first came back UNMEASURED**, with the note *"pair not in the account's
+fee response"* — a sentence about the ACCOUNT. It was a missing row in the symbol
+map. `KRAKEN_PAIRS` held BTC, ETH and SOL, so XRP fell to the fallback
+`symbol.replace("-", "")` = `XRPUSD`.
+
+**Checked against the primary source rather than guessed.** Kraken's public
+`AssetPairs`, read 2026-09-26: XRP/USD is keyed **`XXRPZUSD`**, and `XRPUSD` is
+merely its *altname*, absent from the key set entirely. The legacy X/Z-prefixed
+assets (XBT, XETH, XRP) carry the prefix; newer listings such as SOL do not. So
+the fallback asked the venue for a name it does not key.
+
+**WHY IT MATTERED.** XRP-USD is the second ratified member of `traded_universe`,
+and its registered 80bps was recorded as *"NOT verified against a fill on this
+pair"* and PROVISIONAL (addendum 425). The one mechanism that could check it was
+silently unavailable, and the refusal read as a fact about the account. With the
+map row added it measures **EQUAL at 80.0000 bps against the account's own fee
+response for that pair.**
+
+Three things follow, and only the first two were taken:
+
+  * the map entry, with every registered kraken instrument now required to be in
+    it EXPLICITLY — a test refuses the fallback for a registered instrument,
+    because the fallback is a guess;
+  * the unmeasured note now names the KEY it asked for, so the next reader can
+    tell a mapping defect from a venue fact;
+  * **NOT TAKEN: re-grading XRP-USD's schedule.** The figure does not move
+    (80 = 80), so no cost act is needed. What improves is the EVIDENCE GRADE:
+    from the venue's published tier to the account's own fee response for that
+    pair. Whether that discharges PROVISIONAL is a registration act on the
+    footing the fx crosses were registered on — Hussain's *"confirm"* — and it is
+    **surfaced here, not resolved.**
+
+### WHAT WAS BUILT
+
+`adaptive_apex/secret_env.py` — `get`, `require`, `absent`, `present`,
+`from_env_file`, `load_into_environ`. 26 tests. The MC gate
+`scripts/mc_secret_env.py` generates 3,000 `.env` files of realistic shape —
+comments, blanks, `export`, both quote styles, `=` inside a base64 value,
+duplicate keys, and prefix- and suffix-colliding decoy keys — each with a
+**sentinel value distinctive enough that finding it in any output is a leak.**
+Three plants fire: `--plant-prefix-match` (the live defect in the older reader)
+RED on I2 with 762 worlds, `--plant-file-wins` RED on I1 with 215,
+`--plant-leak-in-error` RED on I4 with 1,285.
+
+RULINGS: none. **One thing is SURFACED for Hussain and not decided:** XRP-USD's
+schedule is now measured against the account's own per-pair fee response rather
+than only the published tier. The figure is unchanged; whether the PROVISIONAL
+marking is discharged is a registration act, not engineering's.
+
+FILES. `adaptive_apex/secret_env.py` (new); `scripts/venue_fee_measure.py` (the
+credential read, and it now prints resolution as name-and-length or names the
+missing keys); `adaptive_apex/execution/venue_fee_measure.py` (`KRAKEN_PAIRS`
+gains XRP-USD with its primary-source basis; the unmeasured note names the key it
+asked for);
+`tests/test_secret_env.py` (new — 26 tests);
+`tests/test_venue_fee_measure.py` (3 tests for the map); `scripts/mc_secret_env.py` (new — 5
+invariants, 3 plants); vault `05-build/open-items.md` (`G11` BUILT; `G07` and
+`G11` carry the recorded re-ordering); `MILESTONE_LEDGER.md` (this addendum).

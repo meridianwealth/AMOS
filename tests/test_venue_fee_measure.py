@@ -124,3 +124,58 @@ def test_the_nightly_line_and_the_script_are_wired():
     argv, log = dm.LOOPS["venue_fees"]
     assert argv[0] == "scripts/venue_fee_measure.py" and dm.LAUNCH_DATE in argv
     assert "86400" in argv and log.endswith("venue_fee_run.log")
+
+
+# --------------------------------------------------------------------------
+# `G11 CP-ENV-DOTENV`, 2026-09-26 (addendum 433). Found by RUNNING the fee arm
+# for the first time, not by reading it: XRP-USD came back UNMEASURED with the
+# note "pair not in the account's fee response" — a sentence about the ACCOUNT
+# standing in for a missing row in the symbol map.
+# --------------------------------------------------------------------------
+
+def test_every_registered_crypto_instrument_has_an_explicit_pair_mapping():
+    """**The fallback is `symbol.replace("-", "")`, and that is a GUESS.**
+
+    Verified against Kraken's own public `AssetPairs` on 2026-09-26: XRP/USD is
+    keyed `XXRPZUSD`, and `XRPUSD` is merely its *altname* and absent from the
+    key set. So the fallback asked for a name the venue does not key, and the
+    refusal read as a fact about the account. XRP-USD is the SECOND ratified
+    member of `traded_universe` and its registered 80bps was recorded as *"NOT
+    verified against a fill on this pair"* — this map entry is what made it
+    measurable, and it measured EQUAL.
+
+    A registered crypto instrument must be in the map EXPLICITLY, never left to
+    the fallback.
+    """
+    from adaptive_apex.execution.cost_registry import build_default_registry
+    from adaptive_apex.execution.venue_fee_measure import KRAKEN_PAIRS
+
+    kraken = {s.instrument_id for s in build_default_registry().schedules
+              if s.venue == "kraken"}
+    assert kraken, "no kraken schedules — this test would pass vacuously"
+    unmapped = sorted(i for i in kraken if i not in KRAKEN_PAIRS)
+    assert not unmapped, (
+        f"registered kraken instruments with no explicit pair mapping: "
+        f"{unmapped}. The fallback would guess a name the venue may not key, "
+        f"and the refusal reads as a fact about the account.")
+
+
+def test_the_legacy_x_prefixed_assets_carry_their_canonical_keys():
+    """Read off `AssetPairs`, not inferred. XBT, XETH and XRP are legacy X/Z
+    assets; SOL is a newer listing and carries no prefix."""
+    from adaptive_apex.execution.venue_fee_measure import KRAKEN_PAIRS
+    assert KRAKEN_PAIRS["BTC-USD"] == "XXBTZUSD"
+    assert KRAKEN_PAIRS["ETH-USD"] == "XETHZUSD"
+    assert KRAKEN_PAIRS["XRP-USD"] == "XXRPZUSD"
+    assert KRAKEN_PAIRS["SOL-USD"] == "SOLUSD"
+
+
+def test_an_unmeasured_pair_names_the_key_it_asked_for():
+    """So the next reader can tell a MAPPING defect from a venue fact. The old
+    note said only "pair not in the account's fee response"."""
+    import inspect
+    from adaptive_apex.execution import venue_fee_measure as vf
+    src = inspect.getsource(vf.kraken_trade_volume)
+    assert "{pair!r}" in src, (
+        "the unmeasured note no longer names the key it asked for, which is "
+        "what let a mapping defect read as a fact about the account")

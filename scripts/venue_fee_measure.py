@@ -28,6 +28,7 @@ import sys
 REPO = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
 sys.path.insert(0, REPO)
 
+from adaptive_apex import secret_env                           # noqa: E402
 from adaptive_apex.execution import venue_fee_measure as vf     # noqa: E402
 from adaptive_apex.execution.cost_registry import build_default_registry  # noqa: E402
 
@@ -69,8 +70,25 @@ def _one_cycle(on, instruments, root, *, kraken_fees, kraken_spreads, samples, i
                               samples=samples, interval_s=interval_s, drift=drift)
     written = []
     if args.kraken_fees:
-        key = os.environ.get("KRAKEN_API_KEY", "")
-        secret = os.environ.get("KRAKEN_API_SECRET", "")
+        # `G11 CP-ENV-DOTENV` (2026-09-26, ledger addendum 433). This read the
+        # process environment ONLY, so in any process that did not already carry
+        # the credentials — which is every scheduled run — the fee arm fell
+        # through to the public-quote arm without saying so. Measured before the
+        # fix: 17 rows in the measurements ledger, all `public Ticker`, ZERO
+        # with a fee. The credentials were in `.env` the whole time (addendum
+        # 360). `secret_env.get` reads the environment FIRST, so an exported
+        # value still wins, and it never prints or logs a value.
+        key = secret_env.get("KRAKEN_API_KEY") or ""
+        secret = secret_env.get("KRAKEN_API_SECRET") or ""
+        missing = secret_env.absent(("KRAKEN_API_KEY", "KRAKEN_API_SECRET"))
+        if missing:
+            # Names only. A length report would be a lie here: they are absent.
+            print(f"kraken fees: credential(s) not found in the environment or "
+                  f".env: {missing}. The fee arm is SKIPPED, not defaulted.")
+        else:
+            lengths = secret_env.present(("KRAKEN_API_KEY", "KRAKEN_API_SECRET"))
+            print("kraken fees: credentials resolved "
+                  + ", ".join(f"{k} ({n} chars)" for k, n in sorted(lengths.items())))
         try:
             rows = vf.kraken_trade_volume(api_key=key, api_secret=secret,
                                           instruments=instruments, run_on=args.on)
