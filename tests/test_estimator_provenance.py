@@ -146,11 +146,24 @@ def test_the_disclosure_changed_no_number():
     Correcting the number is a cost act; recording the gap is not.
     """
     assert _resolve("CHFSGD.FOREX").total_bps > 0
-    schedules = {s.instrument_id: s
+    # **KEYED ON (instrument, VERSION) since 2026-09-26, and the change is a
+    # STRENGTHENING not an accommodation** (addendum 441, `G16 CP-FX-MXNZAR`).
+    # This read `{s.instrument_id: s}`, which silently keeps the LAST schedule
+    # for an instrument — so the moment any cross gained a dated v2 it asserted
+    # against the wrong row. `G16` exposed that by registering MXNZAR v2; the
+    # weakness was latent for every cross before it.
+    #
+    # **THE CRITERION IS UNCHANGED AND STILL TRUE: REG-35c's disclosure moved no
+    # number.** These are the v1 figures exactly as they stood when it was
+    # written. `G16` DID move MXNZAR's figure, by opening a v2 — that is a COST
+    # ACT, it is in the re-scoring stage's scope, and it is recorded as such in
+    # addendum 441 and flagged as `X21`. This test is what made the distinction
+    # visible rather than letting the two blur.
+    schedules = {(s.instrument_id, s.version): s
                  for s in build_default_registry()._schedules}
-    assert schedules["CHFSGD.FOREX"].spread_bps == pytest.approx(11.51)
-    assert schedules["CHFZAR.FOREX"].spread_bps == pytest.approx(20.37)
-    assert schedules["MXNZAR.FOREX"].spread_bps == pytest.approx(29.25)
+    assert schedules[("CHFSGD.FOREX", "1")].spread_bps == pytest.approx(11.51)
+    assert schedules[("CHFZAR.FOREX", "1")].spread_bps == pytest.approx(20.37)
+    assert schedules[("MXNZAR.FOREX", "1")].spread_bps == pytest.approx(29.25)
 
 
 def test_the_us_equity_note_was_already_conditioned_and_is_untouched():

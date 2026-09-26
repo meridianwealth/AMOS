@@ -484,9 +484,21 @@ def test_t6_production_registry_has_kraken_and_isus_schedules():
     # is Kraken's PUBLISHED TIER, which the venue keys on account rather
     # than on the pair; unlike BTC-USD v2 it is NOT verified against a fill
     # on this pair, and its stated_gaps say so.
-    assert len(schedules) == 12
+    # THIRTEEN as of 2026-09-26 (G16 CP-FX-MXNZAR, ledger addendum 441):
+    # MXNZAR.FOREX v2, its spread RE-MEASURED at 6.00 bps by Roll-15m over
+    # 141,156 rows of the estate's own 15-minute series, against v1's
+    # Corwin-Schultz 29.25 — 4.9x too wide, by the estimator the same
+    # break-test REFUTED at daily frequency. v1 CLOSES on 2026-09-24 where v2
+    # opens, exactly as BTC-USD v1/v2 do, so a September 11th lookup still
+    # resolves to 29.25 and the record of what past decisions were charged
+    # survives. The boundary is a KNOWLEDGE boundary presented as an effective
+    # one: the spread did not change that day, the estate's measurement did,
+    # and the registry cannot express a retroactive correction (G06's recorded
+    # limitation, addendum 432).
+    assert len(schedules) == 13
     versioned = {(s.schedule_id, s.version) for s in schedules}
     assert versioned == {
+        ("FX_MXNZAR_IBKR_INTERIM_UNMEASURED", "2"),
         ("KRAKEN_BTC_USD_SPOT_TAKER", "1"),
         ("KRAKEN_BTC_USD_SPOT_TAKER", "2"),
         ("KRAKEN_XRP_USD_SPOT_TAKER", "1"),

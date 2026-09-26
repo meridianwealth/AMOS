@@ -90,7 +90,10 @@ def test_the_two_venues_share_a_form_which_is_why_forms_are_the_unit(registered)
 
 def test_the_counts_per_form_are_measured_not_assumed(registered):
     by = _by_form(registered)
-    assert len(by[base.NOTIONAL_FORM]) == 8, sorted(
+    # NINE as of 2026-09-26: MXNZAR gained a dated v2 (addendum 441, `G16`).
+    # A re-registration does not change the FORM — a percentage of notional is
+    # still a percentage of notional — which is the factoring holding up.
+    assert len(by[base.NOTIONAL_FORM]) == 9, sorted(
         s.schedule_id for s in by[base.NOTIONAL_FORM])
     assert len(by[base.PER_SHARE_FORM]) == 4, sorted(
         s.schedule_id for s in by[base.PER_SHARE_FORM])

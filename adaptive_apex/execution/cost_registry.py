@@ -1057,6 +1057,41 @@ def isus_ibkr_interim() -> CostSchedule:
 #         Computed 2026-09-11: CHFSGD 11.51, CHFZAR 20.37, MXNZAR 29.25.
 FX_CROSS_SCHEDULES_RECORDED = date(2026, 9, 11)
 
+#: `G16 CP-FX-MXNZAR` (2026-09-26, ledger addendum 441). The date the v1
+#: Corwin-Schultz figures stop applying and the Roll-15m ones begin.
+#:
+#: **IT IS A KNOWLEDGE BOUNDARY PRESENTED AS AN EFFECTIVE ONE, and that is
+#: stated rather than glossed.** MXNZAR's spread did not change on 2026-09-24 --
+#: five one-year windows put it at 6.00 bps throughout -- what changed is that
+#: the estate measured it. **The registry cannot express a retroactive
+#: correction**: `resolve()` raises on two schedules covering one date, so a
+#: corrected figure must become a new NON-OVERLAPPING range (the limitation
+#: recorded by `G06`, addendum 432). Rewriting v1 in place was the alternative
+#: and it would destroy the record of what past decisions were actually charged,
+#: which is worse.
+FX_ROLL15M_EFFECTIVE = date(2026, 9, 24)     # addendum 385 measured it
+FX_ROLL15M_RECORDED = date(2026, 9, 26)      # the registry carried it
+
+#: Roll-15m, re-derived from the estate's own cached 15-minute series on
+#: 2026-09-26 rather than taken from the addendum: `data/cache/
+#: MXNZAR_FOREX_15m.csv`, 141,156 rows spanning 2020-10-11 to 2026-09-25.
+#:
+#:   point 6.00 bps -- the year to 2026-09-24 reads 6.0014, reproducing
+#:   addendum 385's headline exactly. The whole series reads 5.8109.
+#:
+#:   band 0.5662 bps -- THE WIDER OF TWO DISPERSION TESTS, deliberately.
+#:   Addendum 385's own construction slides five one-year windows across ten
+#:   months (ending 26-09, 26-08, 26-06, 26-03, 25-12) and reproduces almost
+#:   exactly: 6.00 / 5.99 / 6.01 / 6.15 / 6.08 against its published 6.00 /
+#:   6.04 / 5.97 / 6.14 / 5.96, swing 1.027x against its 1.03x, **sd 0.0675**.
+#:   Stepping the window back a full YEAR each time instead is a harsher test
+#:   and reads 6.00 / 6.17 / 5.41 / 4.79 / 5.96, swing 1.288x, **sd 0.5662** --
+#:   the figure is regime-dependent across years even though it is stable
+#:   month to month. **The band is registered at the larger, because a band
+#:   that understates is the defect this whole row exists to close.**
+FX_MXNZAR_ROLL15M_BPS = 6.00
+FX_MXNZAR_ROLL15M_BAND_BPS = 0.5662
+
 #: (instrument_id, cs_spread_bps) — the CS figures above, pinned by
 #: tests/test_cost_registry_fx_conformance.py.
 FX_CROSS_SPREADS = (
@@ -1094,24 +1129,35 @@ _FX_STATED_GAPS = (
 
 
 def fx_cross_ibkr_interim(instrument_id: str,
-                          spread_bps: float) -> CostSchedule:
+                          spread_bps: float,
+                          *,
+                          version: str = "1",
+                          effective_from: Optional[date] = None,
+                          effective_to: Optional[date] = None,
+                          recorded_at: Optional[date] = None,
+                          spread_band_bps: float = 0.0,
+                          unmeasured: tuple = ("spread_cost", "slippage",
+                                               "market_impact"),
+                          extra_gaps: tuple = ()) -> CostSchedule:
     """One fx cross's interim IBKR schedule — see the block comment above
     for componentization and provenance. Registered per cross so each
     carries its own measured-from-data spread rather than a class blur."""
     return CostSchedule(
         schedule_id=f"FX_{instrument_id.split('.')[0]}_IBKR_INTERIM_UNMEASURED",
-        version="1",
+        version=version,
         venue="ibkr",
         account_class="retail_spot",
         instrument_id=instrument_id,
         liquidity_role="taker",
-        effective_from=FX_CROSS_SCHEDULES_RECORDED,
-        effective_to=None,
-        recorded_at=FX_CROSS_SCHEDULES_RECORDED,
+        effective_from=(effective_from if effective_from is not None
+                        else FX_CROSS_SCHEDULES_RECORDED),
+        effective_to=effective_to,
+        recorded_at=(recorded_at if recorded_at is not None
+                     else FX_CROSS_SCHEDULES_RECORDED),
         commission_bps=0.20,
         commission_flat_usd=2.00,
         spread_bps=spread_bps,
-        spread_spread_bps=0.0,
+        spread_spread_bps=spread_band_bps,
         slippage_bps=0.0,
         slippage_spread_bps=0.0,
         impact_coefficient=0.0,
@@ -1119,10 +1165,11 @@ def fx_cross_ibkr_interim(instrument_id: str,
         fx_conversion_bps=0.0,
         custody_annual_bps=0.0,
         typical_hold_days=0.0,
-        stated_gaps=_FX_STATED_GAPS,
-        #: Its own gaps: the spread is Corwin-Schultz at DAILY inputs and
-        #: that estimator is REFUTED at this frequency (addendum 405).
-        unmeasured_uncertainty=("spread_cost", "slippage", "market_impact"),
+        stated_gaps=_FX_STATED_GAPS + extra_gaps,
+        #: v1's gaps: the spread is Corwin-Schultz at DAILY inputs and that
+        #: estimator is REFUTED at this frequency (addendum 405). A v2 that
+        #: replaces it with Roll-15m passes a narrower set.
+        unmeasured_uncertainty=unmeasured,
         asset_class="fx",
     )
 
@@ -1277,7 +1324,39 @@ def build_default_registry() -> CostRegistry:
     reg.register(isus_ibkr_interim())
     reg.register(isus_ibkr_tiered_interim())     # tiered plan from 2026-09-22
     for inst, spread in FX_CROSS_SPREADS:
-        reg.register(fx_cross_ibkr_interim(inst, spread))
+        # `G16 CP-FX-MXNZAR` (addendum 441): MXNZAR's v1 CLOSES where its
+        # Roll-15m v2 opens. The other two crosses are `G17` and `G18` and are
+        # deliberately untouched -- the build order's own words are "EACH CROSS
+        # IS AN INDEPENDENT STEP. Do them one at a time, suite after each",
+        # because each one's blast radius is measured alone.
+        if inst == "MXNZAR.FOREX":
+            reg.register(fx_cross_ibkr_interim(
+                inst, spread, effective_to=FX_ROLL15M_EFFECTIVE))
+            reg.register(fx_cross_ibkr_interim(
+                inst, FX_MXNZAR_ROLL15M_BPS, version="2",
+                effective_from=FX_ROLL15M_EFFECTIVE,
+                recorded_at=FX_ROLL15M_RECORDED,
+                spread_band_bps=FX_MXNZAR_ROLL15M_BAND_BPS,
+                # the spread is now MEASURED, so it leaves the unmeasured set;
+                # slippage and impact stay, there being no fx depth feed
+                unmeasured=("slippage", "market_impact"),
+                extra_gaps=(
+                    "SPREAD RE-MEASURED 2026-09-26 (G16, addendum 441): "
+                    "Roll-15m over 141,156 rows of the estate's own 15-minute "
+                    "series, 6.00 bps against v1's Corwin-Schultz 29.25 -- 4.9x "
+                    "too wide. The estimator was VALIDATED at this frequency by "
+                    "the same break-test that REFUTED Corwin-Schultz at daily. "
+                    "Band 0.5662 bps is the sd across year-stepped windows, the "
+                    "WIDER of two dispersion tests. Still interim: no live IBKR "
+                    "forex fill exists, and PROVISIONAL pending confirmation.",
+                    "ROUTING UNRESOLVED, and it is not a cost question: IBKR's "
+                    "contract search returns no symbol for MXN.ZAR in either "
+                    "ordering, and this cross carries no `trade_via` route. A "
+                    "measured spread on an instrument the estate may not be "
+                    "able to trade is still a measured spread, and the routing "
+                    "gap is CP-FX-IDENTITY (Y06), behind the login.")))
+        else:
+            reg.register(fx_cross_ibkr_interim(inst, spread))
     for inst, spread, band, _basis in US_EQUITY_TIERED_SPREADS:   # 2026-09-22
         reg.register(us_equity_ibkr_tiered(inst, spread, band))
     return reg

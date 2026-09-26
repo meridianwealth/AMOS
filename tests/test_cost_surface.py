@@ -89,7 +89,7 @@ def test_the_point_is_still_available_and_is_exactly_the_registrys_total():
 
 # ───────────────────────────────── the measured finding
 
-def test_ten_of_twelve_schedules_are_still_unresolved_and_which_two_are_not():
+def test_eleven_of_thirteen_are_still_unresolved_and_which_two_are_not():
     """**UPDATED 2026-09-26 WITH THE REASON, as this test's own instruction
     required** (addendum 440, `G15 CP-BAND`).
 
@@ -100,7 +100,13 @@ def test_ten_of_twelve_schedules_are_still_unresolved_and_which_two_are_not():
     closed 2026-07-31, before the measurement, and today's knowledge is not
     applied backwards.
 
-    When the count drops again, update it with the reason in the same way.
+    **UPDATED AGAIN 2026-09-26 (addendum 441, `G16 CP-FX-MXNZAR`):** thirteen
+    schedules now, and still only TWO resolve. MXNZAR v2 carries a measured
+    Roll-15m SPREAD band, but its slippage and impact are still unmeasured — a
+    measured COMPONENT is not a measured BAND, and conflating them is exactly
+    the error this module exists to prevent.
+
+    When the count changes again, update it with the reason in the same way.
     """
     reg = build_default_registry()
     resolved, unresolved = [], []
@@ -110,10 +116,17 @@ def test_ten_of_twelve_schedules_are_still_unresolved_and_which_two_are_not():
         key = f"{s.instrument_id}@{s.version}"
         (unresolved if set(s.unmeasured_uncertainty) & set(cs.BANDED_COMPONENTS)
          else resolved).append(key)
-    assert len(reg.schedules) == 12
+    assert len(reg.schedules) == 13
     assert sorted(resolved) == ["BTC-USD@2", "XRP-USD@1"], sorted(resolved)
-    assert len(unresolved) == 10, sorted(unresolved)
-    assert "BTC-USD@1" in unresolved, "the CLOSED period keeps its unmeasured mark"
+    assert len(unresolved) == 11, sorted(unresolved)
+    for closed in ("BTC-USD@1", "MXNZAR.FOREX@1"):
+        assert closed in unresolved, (
+            f"{closed} is a CLOSED period and keeps its unmeasured mark")
+    # **AND MXNZAR v2 IS STILL UNRESOLVED, which is the whole distinction.**
+    # `G16` measured its SPREAD; its slippage and impact remain unmeasured
+    # because there is no fx depth feed. A measured COMPONENT is not a measured
+    # BAND, and the first draft of this update conflated the two.
+    assert "MXNZAR.FOREX@2" in unresolved
 
 
 def test_amds_measured_band_is_wider_than_its_own_point_estimate():

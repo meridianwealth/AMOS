@@ -137,13 +137,24 @@ def test_a_JUNE_lookup_is_still_UNRESOLVED_because_v1_closed_before_this(
 
 def test_every_other_schedule_is_still_unresolved():
     """The row's own scope: *"nothing for crypto; the equity and fx halves read
-    ABSENT until CP-LOGIN"*."""
+    ABSENT until CP-LOGIN"*.
+
+    **UPDATED 2026-09-26 (addendum 441):** `G16 CP-FX-MXNZAR` registered a
+    measured Roll-15m SPREAD band for MXNZAR v2 — and that row is **still
+    UNRESOLVED**, because its slippage and impact are not measured and there is
+    no fx depth feed to measure them with. **A measured component is not a
+    measured band.** Only the crypto pair this row registered resolves.
+    """
+    reg = build_default_registry()
     resolved, unresolved = [], []
-    for s in build_default_registry().schedules:
+    for s in reg.schedules:
         (resolved if not s.unmeasured_uncertainty else unresolved).append(
             f"{s.instrument_id}@{s.version}")
+    assert len(reg.schedules) == 13
     assert sorted(resolved) == ["BTC-USD@2", "XRP-USD@1"], resolved
-    assert len(unresolved) == 10
+    assert len(unresolved) == 11
+    assert "MXNZAR.FOREX@2" in unresolved, (
+        "G16 measured its spread, not its band")
 
 
 def test_slippage_is_not_unmeasured_it_is_correctly_zero():

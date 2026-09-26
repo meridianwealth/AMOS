@@ -51717,3 +51717,122 @@ from source); `scripts/mc_cost_band.py` (new — 5 invariants, 3 plants);
 `tests/test_cost_surface.py` and `scripts/mc_cost_surface.py` (updated with
 reasons, criteria re-pointed); vault `05-build/open-items.md` (`G15` BUILT);
 `MILESTONE_LEDGER.md` (this addendum).
+
+---
+
+## Addendum 441 — `G16 CP-FX-MXNZAR` BUILT: MXNZAR re-registered at the measured 6.00 bps against v1's 29.25, a 4.6x cost reduction, as a DATED v2 so a September 11th lookup still reads the old figure. Addendum 385 re-derived from source and it reproduces; my own first stability test was a different and harsher one, not a refutation (2026-09-26)
+
+Continues the session of addenda 431–440.
+
+**SUITE: 5,468 collected / 5,461 passed / 7 skipped / 0 failed**, against **5,461 / 5,454 / 7 / 0** before this row. The delta is the seven tests added here. **Two existing tests fired and both were RIGHT to**: `test_the_disclosure_changed_no_number` caught that a registered figure moved — which it did, and this row IS a cost act — and it turned out to be keyed on `instrument_id` alone, silently keeping the LAST schedule, a weakness latent for every cross until a v2 existed. Re-keyed on (instrument, version) with the criterion untouched.
+
+### WHAT CHANGED, AND WHAT DELIBERATELY DID NOT
+
+      as of 2026-09-11    v1   spread 29.25   total 29.65 bps
+      as of 2026-09-23    v1   spread 29.25   total 29.65 bps
+      as of 2026-09-24    v2   spread  6.00   total  6.40 bps   (band +/- 0.5662)
+      as of 2026-09-26    v2   spread  6.00   total  6.40 bps
+
+**A 4.63x reduction, and the history survives it.** v1 CLOSES on 2026-09-24
+exactly where v2 opens — the BTC-USD v1/v2 pattern, where both are true of their
+own period and neither is overwritten.
+
+**THE BOUNDARY IS A KNOWLEDGE BOUNDARY PRESENTED AS AN EFFECTIVE ONE, and that is
+stated rather than glossed.** MXNZAR's spread did not change on 2026-09-24 — five
+one-year windows put it at 6.00 throughout — **the estate's measurement did.**
+The registry cannot express a retroactive correction: `resolve()` raises on two
+schedules covering one date, so a corrected figure must become a new
+non-overlapping range. That is `G06`'s recorded limitation (addendum 432) biting
+for the first time in practice. The alternative was rewriting v1 in place, which
+would destroy the record of what past decisions were actually charged, and that is
+worse than a boundary that needs explaining.
+
+### THE MEASUREMENT RE-DERIVED FROM SOURCE, NOT TAKEN FROM THE ADDENDUM
+
+`data/cache/MXNZAR_FOREX_15m.csv`, **141,156 rows spanning 2020-10-11 to
+2026-09-25**, through the estate's own `spread_estimate.roll_spread_bps`:
+
+  * the year to 2026-09-24 reads **6.0014**, reproducing addendum 385's headline
+    6.00 exactly;
+  * the whole series reads 5.8109.
+
+**AND I NEARLY REPORTED A CONTRADICTION THAT WAS NOT ONE.** My first stability
+test stepped the window back a full YEAR each time and read
+6.00 / 6.17 / 5.41 / 4.79 / 5.96 — **swing 1.288x**, against the addendum's
+recorded *"1.03x STABLE"*. Before writing that up I read the addendum's own
+window dates, which are **26-09, 26-08, 26-06, 26-03, 25-12** — five one-year
+windows sliding across ten months, not stepping back a year each. Reproducing
+*that* construction gives **6.00 / 5.99 / 6.01 / 6.15 / 6.08 against its published
+6.00 / 6.04 / 5.97 / 6.14 / 5.96, swing 1.027x against its 1.03x.**
+
+**The addendum is verified. The two tests ask different questions** — does the
+figure move as the window slides (no), and does it move across different years
+(yes, somewhat) — and mine is the harsher one. **Reading the dates before
+publishing the discrepancy is the whole of R4 step 2: the provenance AND ITS
+SCOPE, not just its conclusion.**
+
+### THE BAND IS THE WIDER OF THE TWO DISPERSION TESTS, DELIBERATELY
+
+      sliding-window sd (the addendum's own test)   0.0675 bps
+      year-stepped sd (the harsher test)            0.5662 bps   <- REGISTERED
+
+The figure is stable month to month and regime-dependent across years. **A band
+that understates is the defect `G15` and `G08` exist to close**, so the larger is
+registered and both are recorded beside it.
+
+With the spread now measured, `spread_cost` leaves MXNZAR v2's
+`unmeasured_uncertainty`. **The row is still UNRESOLVED overall** — there is no fx
+depth feed, so slippage and impact stay — and its FLOOR improves from 6.40 to
+6.97. **A measured COMPONENT is not a measured BAND**, and the first draft of the
+test updates conflated the two; the tests caught it and now assert the
+distinction explicitly.
+
+### TWO DISCLOSURES CARRIED WITH THE FIGURE
+
+  * the re-measurement itself, naming the estimator, the row count and the band's
+    construction, and marked **PROVISIONAL** pending confirmation on the footing
+    the earlier fx registration (addendum 267) and ISUS v2 (324) were done on;
+  * **the routing gap, which must not vanish with the figure it sat beside.**
+    IBKR's contract search returns no symbol for MXN.ZAR in either ordering and
+    this cross carries no `trade_via` route. A measured spread on an instrument
+    the estate may not be able to trade is still a measured spread, and the
+    routing question is `Y06 CP-FX-IDENTITY`, behind the login.
+
+### WHAT FOLLOWS, AND WHAT MUST NOT MOVE YET
+
+**`SIDE_COST_BY_CLASS['fx']` still reads 29.45**, MXNZAR's v1 figure, because it
+is defined as the WIDEST registered cross. Moving it now would make paper
+disagree with the registry for two of the three crosses. It follows in `G19`
+(33d), after `G17` (CHFZAR) and `G18` (CHFSGD) — which is exactly why the build
+order says *"EACH CROSS IS AN INDEPENDENT STEP. Do them one at a time, suite after
+each"*, and both other crosses are asserted untouched.
+
+  **A NOTE FOR THE RE-SCORING STAGE, because this is the second cost move of the
+  session on the same four strategies.** `G13` corrected the paper engine to
+  charge fx at 29.45 instead of 5.51 — a 5.34x increase — and `G16`–`G19` will
+  then take that 29.45 down to roughly 6. Those are not in conflict: `G13` fixed
+  the wrong CLASS being assigned, and this fixes that class's FIGURE. But the four
+  fx paper strategies' cost basis moves twice before anyone re-reads their
+  evidence, and **the re-scoring stage should see one combined delta rather than
+  two separate ones.**
+
+### THREE COUNT ASSERTIONS UPDATED WITH THEIR REASONS
+
+The registry went from twelve schedules to thirteen, so `T6`'s guard count, the
+surface's resolved/unresolved split and the band file's equivalent all moved. Each
+carries the reason in place, in the running-commentary style `T6` already uses for
+every previous registration. **The two pins that name MXNZAR's 29.25 did NOT need
+touching** — one resolves as of 2026-09-11, inside v1's period, and the other keys
+off the v1 table. That is the bitemporal design paying for itself.
+
+RULINGS: none, and **one REGISTRATION awaits confirmation** — MXNZAR v2 at 6.00
+bps, PROVISIONAL as above.
+
+FILES. `adaptive_apex/execution/cost_registry.py` (`FX_ROLL15M_EFFECTIVE` /
+`FX_ROLL15M_RECORDED`, the re-derived figures, the fx builder parameterised for
+version/dates/band, v1 closed and v2 registered for MXNZAR only);
+`tests/test_cost_registry_fx_conformance.py` (7 tests);
+`tests/test_cost_registry_conformance.py`, `tests/test_cost_surface.py`,
+`tests/test_cost_band_registration.py` (count assertions updated with reasons);
+vault `05-build/open-items.md` (`G16` BUILT); `MILESTONE_LEDGER.md` (this
+addendum).
