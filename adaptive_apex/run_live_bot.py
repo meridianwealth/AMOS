@@ -3,6 +3,9 @@ from __future__ import annotations
 from config.config_loader import load_config
 from adaptive_apex.execution.live_factory import build_live_adapter
 from adaptive_apex.runtime.live_bot import LiveBot
+from adaptive_apex.runtime.reconciler import (
+    PerIdentityReconciler,
+)
 from adaptive_apex.runtime.live_risk import LiveRiskManager
 from adaptive_apex.compliance.universe import InstrumentSpec
 
@@ -44,6 +47,18 @@ def main() -> None:
     bot = LiveBot(
         adapter=adapter,
         live_risk=live_risk,
+        # CP-RECON (register H01), 2026-09-26. **BUILT AND UNWIRED until
+        # now**: `PerIdentityReconciler` declares
+        # `resolves_individual_orders = True`, is covered by 18 tests
+        # across three files, and was instantiated ONLY in tests — zero
+        # production call sites. It was already an injectable parameter
+        # here; nothing passed it.
+        #
+        # The count-only `LiveReconciler` default is UNCHANGED, so a
+        # caller that passes nothing still gets the conservative one and
+        # still raises on `max_open_orders > 1`. This wires the capable
+        # reconciler at the two entry points that actually run.
+        reconciler=PerIdentityReconciler(),
         quantity=live_cfg["quantity"],
     )
 

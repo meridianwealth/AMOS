@@ -49787,3 +49787,255 @@ twelve, with the reason); `CLAUDE.md` (the cost section's dated addition);
 `adaptive_apex/scenarios/decline_staleness.py` (two further re-reads);
 `MILESTONE_LEDGER.md` (this addendum); vault `05-build/open-items.md`
 (rows F01-F05).
+
+---
+
+## Addendum 426 — M14-32b BUILT (register G01): the read that GATES the availability probe, and it refuses the probe. 86% of 28,780 refusals carry NO HTTP STATUS AT ALL and not one transient status was ever recorded — so the blocker is not that the history says "permanent", it is that most of it says nothing (2026-09-26)
+
+### 1. THE READ, WHICH IS THE DELIVERABLE
+
+`M14-32b` is *"THE GATE on the probe"*: read the intraday refusals by HTTP
+status before anything records a permanent availability verdict. Measured
+2026-09-26 over all 28,780 refusal rows in
+`data/loop_state/bg_progress.jsonl`:
+
+      24,624   carry NO HTTP status at all — **86%**
+      18,191   of those read exactly "no data: HTTPError" — the exception
+               CLASS NAME and nothing else (the pre-2026-09-24 handler,
+               and the same 18,191 `HC-DQ-0`'s row counts)
+       4,156   carry HTTP 400
+           0   carry 429, 502, 503 or 504
+
+### 2. THE ROW FRAMES THE GATE AS 404-vs-429. THERE ARE NO 429s.
+
+The row reads *"404 permanent vs 429 transient"*. **Not one transient
+status of any kind exists in the corpus**, and 86% of it carries no status
+to classify. **So the probe cannot be justified from this history — and
+the reason is not that the history says permanent. It is that most of it
+says nothing.**
+
+### 3. THE LOAD-BEARING REFUSAL IS ONE THE PIN DOES NOT NAME
+
+The pin is *"a transient status never yields a permanent verdict"*. Built,
+and it is the easy half. **The half that matters here is that SILENCE is
+not permanence.** A probe treating an absent status as permanent would
+blacklist on the strength of a discarded reason — which is
+`CP-VENDOR-2`'s defect arriving from the other direction, and it would
+condemn 287 instruments.
+
+An unclassified status yields no verdict either: adding one to a set is a
+decision with a reason, never a default. HTTP 418 is a real Binance status
+and is in neither set.
+
+### 4. **ZERO TRANSIENT IS UNOBSERVED, NEVER ABSENCE** — the same shape, twice in two rows
+
+The 18,191 class-name-only rows could contain every rate limit the estate
+ever received. *"No throttling happened"* and *"throttling was never
+recorded"* are indistinguishable from this data — **exactly the shape
+`CP-SURV-1` has in the same group**, where 1,076 arrivals and zero
+departures could not be told from a departure path that cannot execute.
+
+So `verdict_basis` reports `UNUSABLE AS A BASIS` with the percentage
+rather than a clean-looking zero, and says in its own words that zero
+transient means UNOBSERVED. **A number that looks like good news and is
+actually an absence of measurement is the most quotable kind of wrong.**
+
+### 5. THE PRE-ADOPTION CHECKLIST
+
+      reused holdout / hindsight labels /
+      small N / uncounted trials           n/a - a census of all 28,780
+                                           refusal rows
+      cost differences                     n/a
+      a settled ruling it re-opens         none
+      a module it duplicates               none. `HC-DQ-1` classifies a
+                                           LIVE refusal into four buckets;
+                                           this reads a HISTORICAL corpus
+                                           and answers whether a verdict
+                                           may be drawn at all. Different
+                                           question, and this one can
+                                           answer NO
+
+RULINGS: none new. One finding recorded: `M14-32b`'s own framing assumes
+transient statuses exist in the record and none do.
+
+FILES. `adaptive_apex/prospecting/availability_verdict.py` (new);
+`tests/test_availability_verdict.py` (new, 18 tests);
+`MILESTONE_LEDGER.md` (this addendum); vault `05-build/open-items.md`
+(row G01).
+
+---
+
+## Addendum 427 — G02, G03 AND H01 BUILT: EVERY ENGINEERING ROW IN THE REGISTER IS NOW DONE. The synced universe carried no data profile at all, the "22 lost at detection" is FIFTEEN across three stages with three owners, and the capable reconciler had zero production call sites — the SIXTH built-and-unwired instance of the session (2026-09-26)
+
+### 1. G02 / `M14-32c` — NOT ONE SYNCED ROW CARRIES A PROFILE
+
+Measured 2026-09-26 over `config/instrument_universe_synced.yaml`:
+
+      1,256   synced rows
+          0   carrying `bars`, `first`, `last` or `fetched_on`
+      1,107   provenance sidecars on disk
+      1,055   synced rows with one to read — **84%**
+        201   with none
+
+**The pin is about the 201.** Attaching a profile where one exists is the
+easy half; a row with no sidecar is REFUSED — `PROFILE_ABSENT` with the
+reason — rather than given zeros, because **zero bars and unknown bars
+are different facts and only one is a reason to drop an instrument.**
+
+Fewer than all four fields is `PROFILE_MALFORMED` and not a profile: a bar
+count with no window cannot say whether the bars are recent, and a window
+with no count cannot say whether it is dense. MALFORMED is kept distinct
+from ABSENT — one says the estate holds nothing, the other that it holds
+something it cannot describe, and they have different fixes.
+
+**84% is the number that makes the refusal matter.** A mechanism that
+could profile everything would never need to refuse, and a test asserts
+the absent set is non-empty so the refusal path stays exercised.
+
+### 2. G03 / `M14-22opp` — THE ROW'S FIGURE IS OFF BY SEVEN
+
+The row says *"22 ruled opportunities lost at DETECTION"*. Measured on the
+newest replay, all 22 traced:
+
+      15   first lost at DETECTION
+       6   first lost at REGIME
+       1   first lost at UNIVERSE
+
+**Three different problems with three different owners**, which one "lost
+at detection" framing merges into one. The row's conclusion —
+*"candidate generation IS M14's bottleneck"* — stands for the fifteen; the
+regime six are a different gate and the universe one is an admissions
+question.
+
+**WHY A COUNT IS THE FAILURE MODE.** *"22 lost, open 15 nights"* is a
+number that can be reported indefinitely without any of the 22 being
+resolved, and that is precisely what happened for fifteen nights. So
+`undisposed` returns the IDs and never a number: **naming forces each one
+to be targeted or argued away.**
+
+Ruling one out carries its grounds and its date, both refused if absent —
+without them it is indistinguishable from dropping it. OPEN needs no
+grounds, because OPEN is the ABSENCE of a decision rather than one, and
+requiring a reason would make "nobody has looked" indistinguishable from
+a considered hold.
+
+### 3. H01 / `CP-RECON` — THE SIXTH BUILT-AND-UNWIRED INSTANCE
+
+`PerIdentityReconciler` declares `resolves_individual_orders = True`, is
+covered by 18 tests across three files, and was instantiated **only in
+tests**. It was already an injectable parameter on `LiveBot`; both
+production entry points — `adaptive_apex/run_live_bot.py` and
+`adaptive_apex/run_live_loop.py` — constructed `LiveBot(...)` without it
+and silently took the count-only default.
+
+**The mechanism worked the whole time**, which is what makes this family
+hard: a built-and-unwired mechanism passes its own tests, reads as
+finished, and does nothing.
+
+      CP-SESSION             resolved per venue, used only for reporting
+      the kill switch        built, unwired
+      SizingStage            one construction site, a scenario builder
+      the PIT roster         `members_on` kept departed names; nothing read
+                             them
+      VindicationLedger      measured the rate; `capability.py` hard-coded
+                             its own disclaimer instead
+      **PerIdentityReconciler**  zero production call sites
+
+**Six in one session.** The pattern is not that the estate fails to build.
+
+**THE SAFE DEFAULT IS UNTOUCHED.** `reconciler or LiveReconciler()`
+stands, so any caller passing nothing still gets the conservative
+reconciler and still raises on `max_open_orders > 1` — which is what keeps
+the guard meaningful for every other construction site, and is the second
+half of the pin.
+
+Addendum 412's correction is honoured: the row says "26 tests green", the
+audit found 18 across three files, and 18 is the figure used.
+
+### 4. THE PRE-ADOPTION CHECKLIST
+
+      reused holdout / hindsight labels /
+      small N / uncounted trials           n/a - three censuses: 1,256
+                                           synced rows, 22 traced
+                                           opportunities, 2 entry points
+      cost differences                     n/a
+      a settled ruling it re-opens         none. `G04` / `HC-DQ-5b` stays
+                                           DEFERRED TO MEASUREMENT and is
+                                           deliberately not built
+      a module it duplicates               none. G02 reads the sidecars
+                                           `HC-DQ-3` already parses; G03
+                                           reads the replay
+                                           `opportunity_replay` already
+                                           writes; H01 adds no code to the
+                                           reconciler at all — it passes
+                                           the one that existed
+
+RULINGS: none new. Two figures corrected: `M14-32c`'s synced rows carry no
+profile rather than an incomplete one, and `M14-22opp`'s 22-at-detection
+is 15 across three stages.
+
+FILES. `adaptive_apex/prospecting/data_profile.py` (new);
+`adaptive_apex/health/opportunity_disposition.py` (new);
+`adaptive_apex/run_live_bot.py`, `adaptive_apex/run_live_loop.py` (the
+capable reconciler wired); `tests/test_data_profile.py`,
+`tests/test_opportunity_disposition.py`,
+`tests/test_reconciler_is_wired.py` (new, 35 tests);
+`MILESTONE_LEDGER.md` (this addendum); vault `05-build/open-items.md`
+(rows G02, G03, H01).
+
+---
+
+## Addendum 428 — ONE ROW RAISED, NOTHING BUILT: `HC-DQ-6` (register D06) — the estate has four readings of the data it HOLDS and no declaration of the data it NEEDS, so there is nothing to diff against (2026-09-26)
+
+**NO CODE WAS WRITTEN.** Hussain asked whether a table now shows the data
+we have against the data we need. It does not, and the row records why
+rather than the answer being lost in a chat message.
+
+### WHAT EXISTS — THE "HAVE" SIDE, IN FOUR PIECES
+
+      `prospecting/data_profile.py`            bars, window, fetched_on,
+                                               or REFUSED (G02)
+      `data_vendors/freshness.py`              is what we hold CURRENT,
+                                               in missing bars against the
+                                               venue's own calendar (D02)
+      `data_vendors/listing_reconciliation.py` what the vendor actually
+                                               lists (D03)
+      `execution/quote_coverage.py`            measured spread, or NAMED
+                                               as unmeasurable (F01)
+
+**Four readings, not one table** — and all four answer the same half of
+the question.
+
+### WHAT DOES NOT EXIST — THE "NEED" SIDE
+
+**Nothing declares how much history an instrument needs, at which
+interval, for what.** The floors exist as scattered literals: the
+sentinel's 250 bars, a 504-bar gate in `scripts/loop_background.py`, the
+interval spans in `data_vendors/freshness.py`. **A requirement that lives
+in four places as a magic number is not a requirement**, and without one
+there is nothing for the HAVE side to be measured against.
+
+### WHY IT IS A ROW AND NOT A NOTE
+
+Two properties make this the shape the register is for. It is **derivable
+but undeclared** — every input exists and the output does not, which is
+the built-and-unwired family in a different dress, and this session has
+recorded six of those. And its absence is **invisible**: nobody notices a
+missing diff, because the four readings each look complete on their own.
+
+### THE PIN, AND THE PART THAT WILL BE TEMPTING TO SKIP
+
+*"One table, one row per (instrument, interval): HAVE from the profile,
+NEED from a declared requirement, and SHORTFALL derived — never a reading
+with no requirement beside it, and a requirement nobody declared is
+NAMED, never defaulted to zero."*
+
+**The last clause is the load-bearing one.** Defaulting an undeclared
+requirement to zero would render every instrument adequate, which is the
+same silent-pass shape `HC-DQ-3` refuses for staleness and `G02` refuses
+for a missing profile — twice already in this group.
+
+RULINGS: none. Nothing is claimed built and `HC-DQ-6` is OPEN.
+
+FILES. vault `05-build/open-items.md` (row D06 added, namespaced per
+`REG-40` so the forward pin holds); `MILESTONE_LEDGER.md` (this addendum).
