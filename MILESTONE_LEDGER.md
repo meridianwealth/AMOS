@@ -50039,3 +50039,93 @@ RULINGS: none. Nothing is claimed built and `HC-DQ-6` is OPEN.
 
 FILES. vault `05-build/open-items.md` (row D06 added, namespaced per
 `REG-40` so the forward pin holds); `MILESTONE_LEDGER.md` (this addendum).
+
+---
+
+## Addendum 429 — ATTEMPTED AND REVERTED: the `CPB-` namespacing of `cost-and-paper-build-order.md`. Nothing built; the recipe is recorded here so the next session does it in one pass rather than inheriting a half-done file (2026-09-26)
+
+**STATUS: REVERTED. The vault file is back at its committed state, zero
+`CPB-` tokens.** This addendum is the record of a transformation that was
+applied, found half-complete, and undone — not a build.
+
+### WHY IT WAS ATTEMPTED
+
+`REG-35c` named its blocker as *"items 33 and 34"*. In `open-items.md`
+ids 33 and 34 are retired rows about scorecard columns that no longer
+exist, so a reader resolving them locally concluded the row had no
+blocker (addendum 412). The bare integers in the build order are the
+`CPB` space and `1`, `2`, `3`, `10`, `14`, `33`, `34` all collide with
+retired rows in `open-items.md`. `REG-40` built the machinery
+(`adaptive_apex/governance/id_registry.py`); this was the build order
+adopting it.
+
+### WHY IT WAS REVERTED RATHER THAN FINISHED
+
+The transformation landed (18 id cells, 10 item headings, 16 sub-item
+headings) and then **three things were left undone**, any one of which
+makes the file worse than before it was touched:
+
+1. `ITEM_HEADING` and `SUBITEM_HEADING` in `id_registry.py` do not accept
+   an optional `CPB-` prefix, so the parser **silently stops seeing these
+   ids entirely** — the exact silent-empty failure that module's own
+   docstring refuses.
+2. One heading was half-qualified — `## FIRST — items CPB-35 AND 36` —
+   because the regex qualified only the first number in a two-number
+   citation.
+3. No header note existed saying what the namespace is, and no annotation
+   distinguished the two tables whose `#` column holds **local ordinals,
+   not build-item ids**.
+
+A half-namespaced governance file whose own parser cannot read it is a
+trap for the next reader, and this register exists to stop exactly that.
+**Reverting is one command; the transformation is deterministic and
+reproducible from the recipe below.**
+
+### THE RECIPE, TO REDO IT IN ONE PASS
+
+**Order matters — the parser change comes FIRST**, so the file is never
+in a state the parser cannot read:
+
+1. `adaptive_apex/governance/id_registry.py`: make `ITEM_HEADING` and
+   `SUBITEM_HEADING` accept an optional `CPB-` prefix, and add a test
+   that a qualified heading and a bare heading resolve to the same item.
+   Run `tests/test_id_registry.py` before touching the vault.
+2. Qualify the id cells. **Exactly these five table headers carry
+   build-item ids** — the set was derived by reading every table in the
+   file, and is the part that is easy to get wrong:
+
+         ("#", "Build", "Pinned by", "From")
+         ("#", "Build", "Waiting on", "From")
+         ("#", "Build", "What the login unlocks", "From")
+         ("#", "Build", "Why it is blocked", "From")
+         ("#", "Step", "State", "Why this order")
+
+   **Two tables head their first column `#` and must NOT be prefixed** —
+   they hold local ordinals in their own sequence:
+
+         ("#", "Pin", "Why")
+         ("#", "Defect", "Disposition", "From")
+
+   Defect 1 in the second of those CITES "build item 10", so the file
+   carries two live numbering spaces. That is the within-file half of the
+   same problem and is why the annotation is not optional.
+3. Qualify item and sub-item headings. **A citation naming two items
+   ("items 35 AND 36") must have BOTH qualified or neither** — the
+   singular-`item` `ITEM_HEADING` pattern deliberately skips these, so
+   they need handling by hand.
+4. Add the header note: the local part is UNCHANGED (item 33 is `CPB-33`)
+   because a prefix QUALIFIES an id and does not reassign it (RFC 8141
+   §5); every historical citation still resolves, and now resolves to
+   only one thing. Name the two local-ordinal tables in that note.
+5. `bare_census()` should SHRINK, which passes the ratchet
+   (union ⊆ `BARE_CENSUS_BASELINE`). Run `tests/test_id_registry.py`,
+   `tests/test_register_schema_conformance.py`, `tests/test_one_register.py`,
+   then the full suite.
+
+### RULINGS
+
+None. Nothing is claimed built. The id collision `REG-35c` tripped over
+remains live in `cost-and-paper-build-order.md`.
+
+FILES. `MILESTONE_LEDGER.md` (this addendum). The vault build order was
+reverted and is unchanged from its committed state.
