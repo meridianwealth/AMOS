@@ -750,6 +750,40 @@ def surface() -> tuple:
 #:   C3            is the only decline touching spreads and needs a
 #:                 liquidity REGIME and a RESPONSE. `estimator_grades`
 #:                 grades an estimator's provenance and supplies neither.
+#: ═══════ RE-READ 2026-09-26, FIFTH TODAY — the four
+#: `execution/venue_fee_*` modules of `G05 CP-FEE-ADAPTERS` ═══════
+#:
+#: **HARVEST: NIL, and this one is provable rather than argued.**
+#:
+#: `G05` moved the COMMISSION arithmetic out of `CostSchedule.price()` and
+#: behind an adapter keyed on the fee FORM. It is a boundary around arithmetic
+#: that already ran, and `scripts/mc_venue_fee_adapters.py` asserts the priced
+#: output is BIT-IDENTICAL to the pre-refactor expression over 4,000 worlds
+#: spanning nine orders of magnitude of size, with three plants that must go
+#: RED. **Bit-identity IS the evidence that no capability arrived** — a decline
+#: saying "Apex lacks X" cannot have gone stale on a change that provably
+#: alters nothing Apex produces. That is a stronger ground than any of the four
+#: re-reads above had, and it is the only reason this one is short.
+#:
+#: Structurally: nothing under `runtime/` or `scenarios/` imports any of the
+#: four. The single import edge is `execution/cost_registry.py`, whose output is
+#: the thing proven unchanged.
+#:
+#: Substantively, the only two declines that touch a cost schedule at all:
+#:
+#:   C4-1 / C4-2   RETIRED by R-CER-1 (§46.3(b)). Their Class 1 limbs
+#:                 discriminate on `cost_schedule_used == "MOMENTUM"` /
+#:                 `"REVERSION"`, expecting a strategy style from a field that
+#:                 carries `{schedule_id}@{version}`. Verified unchanged at
+#:                 `apex_harness.py:455` — the field is still built from
+#:                 `result.cost.schedule_id` and `schedule_version`. The
+#:                 predicate still cannot match anything Apex produces.
+#:
+#: ONE genuinely new behaviour exists: a schedule carrying a fee-bearing field
+#: its form cannot read now raises `FeeComponentDropped` instead of being
+#: priced silently without it. **Checked for a decline it could discharge and
+#: there is none** — no decline claims Apex cannot detect a mis-specified cost
+#: schedule, and `CostScheduleAbsent` already covered the unregistered case.
 VERIFIED_ON = "2026-09-26"
 VERIFIED_SURFACE = (
     #: ═══════ `data_vendors/` ENTERS THE SURFACE, 2026-08-21 ═══════
@@ -816,7 +850,11 @@ VERIFIED_SURFACE = (
     "execution/live_order_router.py",
     "execution/quote_coverage.py",   # arrived 2026-09-26, harvest NIL
     "execution/spread_estimate.py",
+    "execution/venue_fee_adapter_base.py",   # arrived 2026-09-26, harvest NIL
+    "execution/venue_fee_factory.py",        # arrived 2026-09-26, harvest NIL
     "execution/venue_fee_measure.py",
+    "execution/venue_fee_notional.py",       # arrived 2026-09-26, harvest NIL
+    "execution/venue_fee_per_share.py",      # arrived 2026-09-26, harvest NIL
     "runtime/adaptive_proposal.py",
     "runtime/ambiguity.py",
     "runtime/approval_ledger.py",

@@ -1,0 +1,264 @@
+r"""`G05 CP-FEE-ADAPTERS` — the fee FORM has a boundary, and it drops nothing.
+
+The row's pin: *"`venue_fee_adapter_base` + Kraken and IBKR adapters, pinned to
+reproduce today's registry output IDENTICALLY so the lift provably changes no
+number."*
+
+WHAT IS PINNED HERE AND WHAT IS PINNED BY THE MC GATE
+=======================================================
+These tests hold the STRUCTURE — the two forms are disjoint, the factory refuses
+what it has not been told, a dropped component raises, the mapping is a ratchet.
+**The identity claim itself is the MC gate's** (`scripts/mc_venue_fee_adapters.py`):
+twelve registered rows, four of them carrying identical rates, cannot sweep the
+sizes at which the minimum, the maximum and the FINRA cap bind. A pass over the
+registered rows alone would be an uncounted-trials pass, so it is asserted here
+only as a floor and proven there over 4,000 worlds.
+
+THE DEVIATION FROM ADDENDUM 363, ASSERTED SO IT CANNOT DRIFT BACK SILENTLY
+===========================================================================
+363 names `venue_fee_kraken.py` and `venue_fee_ibkr.py`. The adapters are keyed
+by FORM instead, because IBKR uses both forms and Kraken shares one with IBKR —
+so venue-keying yields one adapter that branches internally and one duplicated
+formula. `test_the_two_venues_share_a_form_which_is_why_forms_are_the_unit`
+measures that off the live registry rather than restating it.
+"""
+from __future__ import annotations
+
+import pytest
+
+from adaptive_apex.execution import venue_fee_adapter_base as base
+from adaptive_apex.execution.cost_registry import (
+    CostRegistryMisuse, CostSchedule, build_default_registry,
+)
+from adaptive_apex.execution.venue_fee_factory import (
+    ADAPTERS, VENUE_FORMS, adapter_for, build_fee_adapter,
+)
+
+
+@pytest.fixture()
+def registered():
+    return list(build_default_registry().schedules)
+
+
+def _by_form(rows):
+    out = {}
+    for s in rows:
+        out.setdefault(base.resolve_form(s), []).append(s)
+    return out
+
+
+# ───────────────────────────────── the forms are a fact, not a design choice
+
+def test_the_two_forms_are_disjoint_across_every_registered_schedule(registered):
+    """**THE MEASUREMENT THE WHOLE FACTORING RESTS ON.**
+
+    If a row ever carries both a notional commission and a per-share one, the
+    forms are no longer disjoint, `resolve_form` cannot infer, and this build's
+    central premise is gone. It would be a third form and must be declared.
+    """
+    for s in registered:
+        notional = [n for n in base.NOTIONAL_FIELDS
+                    if float(getattr(s, n)) != 0.0]
+        per_share = [n for n in base.PER_SHARE_FIELDS
+                     if float(getattr(s, n)) != 0.0]
+        assert not (notional and per_share), (
+            f"{s.schedule_id}@{s.version} carries both forms: {notional} and "
+            f"{per_share}. resolve_form can no longer infer.")
+
+
+def test_every_registered_schedule_resolves_to_a_declared_form(registered):
+    for s in registered:
+        form = base.resolve_form(s)
+        assert form in ADAPTERS, (s.schedule_id, form)
+        assert form in VENUE_FORMS[s.venue], (s.schedule_id, s.venue, form)
+
+
+def test_the_two_venues_share_a_form_which_is_why_forms_are_the_unit(registered):
+    """The measured case against keying adapters by venue (363 steps 2-4).
+
+    Not an argument: IBKR charges both forms and Kraken charges one of IBKR's.
+    A venue-keyed `venue_fee_ibkr` would branch on form internally and a
+    `venue_fee_kraken` would duplicate the notional arithmetic.
+    """
+    forms_by_venue = {}
+    for s in registered:
+        forms_by_venue.setdefault(s.venue, set()).add(base.resolve_form(s))
+    assert len(forms_by_venue["ibkr"]) == 2, forms_by_venue
+    assert forms_by_venue["kraken"] < forms_by_venue["ibkr"], forms_by_venue
+    assert base.NOTIONAL_FORM in forms_by_venue["kraken"] & forms_by_venue["ibkr"]
+
+
+def test_the_counts_per_form_are_measured_not_assumed(registered):
+    by = _by_form(registered)
+    assert len(by[base.NOTIONAL_FORM]) == 8, sorted(
+        s.schedule_id for s in by[base.NOTIONAL_FORM])
+    assert len(by[base.PER_SHARE_FORM]) == 4, sorted(
+        s.schedule_id for s in by[base.PER_SHARE_FORM])
+
+
+# ───────────────────────────────── 363 step 1's pin, in its strong form
+
+def test_a_non_zero_fee_field_the_form_cannot_read_raises(registered):
+    """The pin: *an adapter that omits a component raises rather than
+    returning zero.*"""
+    s = CostSchedule(**dict(_by_form(registered)[base.NOTIONAL_FORM][0].__dict__))
+    s.sell_regulatory_bps = 0.206          # a leg the notional form never reads
+    with pytest.raises(base.FeeComponentDropped) as exc:
+        base.NOTIONAL_FORM  # noqa: B018 - readability of the case under test
+        ADAPTERS[base.NOTIONAL_FORM].quote(s, side="SELL_TO_CLOSE",
+                                           size_usd=1_000.0)
+    assert "sell_regulatory_bps" in str(exc.value)
+
+
+def test_a_row_carrying_both_forms_is_refused_rather_than_guessed(registered):
+    s = CostSchedule(**dict(_by_form(registered)[base.PER_SHARE_FORM][0].__dict__))
+    s.commission_bps = 5.0                 # now both forms at once
+    with pytest.raises(base.VenueFeeFormAmbiguous):
+        base.resolve_form(s)
+
+
+def test_a_per_share_schedule_without_a_share_price_raises(registered):
+    s = _by_form(registered)[base.PER_SHARE_FORM][0]
+    with pytest.raises(CostRegistryMisuse) as exc:
+        adapter_for(s).quote(s, side="BUY", size_usd=1_000.0)
+    assert "share price" in str(exc.value)
+
+
+def test_an_all_zero_commission_resolves_and_says_so_in_the_trace(registered):
+    """A 0% pair is a real Kraken product and also what a forgotten
+    registration looks like. It prices (notional times zero, which is what it
+    charges) and the trace flags it; requiring the zero to be DECLARED is
+    `G06 CP-COST-CONFIG`'s, recorded as a stated gap rather than fixed by a
+    raise that would change behaviour beyond this lift.
+    """
+    s = CostSchedule(**dict(_by_form(registered)[base.NOTIONAL_FORM][0].__dict__))
+    s.commission_bps = 0.0
+    s.commission_flat_usd = 0.0
+    assert base.resolve_form(s) == base.NOTIONAL_FORM
+    q = adapter_for(s).quote(s, side="BUY", size_usd=1_000.0)
+    assert q.commission_bps == 0.0
+    assert q.trace["zero_commission"] is True
+
+
+# ───────────────────────────────── 363 step 4's pin: the factory
+
+def test_an_unregistered_venue_raises_and_adding_one_is_one_line():
+    with pytest.raises(base.VenueFeeAdapterAbsent) as exc:
+        build_fee_adapter("coinbase", base.NOTIONAL_FORM)
+    assert "declares no fee forms" in str(exc.value)
+    assert set(VENUE_FORMS) == {"kraken", "ibkr"}
+
+
+def test_a_venue_priced_by_a_form_it_does_not_charge_raises():
+    """Stronger than the pin. Kraken charges a percentage of notional and
+    nothing else, so a Kraken row resolving to per-share is a
+    mis-registration, and a number with no basis is worse than a refusal."""
+    with pytest.raises(base.VenueFeeAdapterAbsent) as exc:
+        build_fee_adapter("kraken", base.PER_SHARE_FORM)
+    assert "not declared to charge form" in str(exc.value)
+
+
+def test_an_undeclared_form_raises_rather_than_defaulting():
+    with pytest.raises(base.VenueFeeAdapterAbsent):
+        build_fee_adapter("ibkr", "per_contract_v1")
+
+
+def test_the_form_mapping_is_a_ratchet_that_may_only_gain_entries():
+    """A form id is versioned and its arithmetic is frozen.
+
+    If `per_share_v1` is ever re-derived, a row dated before the change would
+    re-price under the new shape — the retroactive change to record-time
+    information Fowler names in terms. The remedy is a `_v2` id beside the
+    `_v1` one, and this asserts the ids present today are still present.
+    """
+    assert {base.NOTIONAL_FORM, base.PER_SHARE_FORM} <= set(ADAPTERS)
+    assert base.NOTIONAL_FORM.endswith("_v1")
+    assert base.PER_SHARE_FORM.endswith("_v1")
+
+
+# ───────────────────────────────── identity: the floor here, the proof in MC
+
+def test_the_registered_rows_price_as_they_did_before_the_lift(registered):
+    """The floor. Three sizes per row, against figures computed from the
+    schedule's own fields by the pre-refactor expression."""
+    for s in registered:
+        px = 10.0 if s.needs_share_price else None
+        for size in (1_000.0, 100_000.0, 5_000_000.0):
+            for side in ("BUY", "SELL_TO_CLOSE"):
+                parts = s.price(side, size, share_price_usd=px)
+                expected = _legacy_commission(s, size, px)
+                assert parts["commission"].bps == expected, (
+                    s.schedule_id, side, size, parts["commission"].bps, expected)
+
+
+def _legacy_commission(s, size_usd, px):
+    """The pre-refactor expression, kept here so this test does not check the
+    code under test against itself."""
+    flat_bps = (s.commission_flat_usd / size_usd) * 10_000
+    per_share_bps = 0.0
+    if s.needs_share_price:
+        shares = size_usd / px
+        comm = s.commission_per_share_usd * shares
+        if s.commission_min_usd > 0:
+            comm = max(comm, s.commission_min_usd)
+        if s.commission_max_frac > 0:
+            comm = min(comm, s.commission_max_frac * size_usd)
+        comm += s.venue_per_share_usd * shares
+        per_share_bps = comm / size_usd * 1e4
+    return s.commission_bps + flat_bps + per_share_bps
+
+
+def test_spread_slippage_and_impact_are_untouched_by_the_lift(registered):
+    """R2's build is `G22 CP-HALFSPREAD` behind `CP-RESCORE`. This asserts the
+    lift did not quietly take it: the spread leg is still the schedule's own
+    field, in full, not halved."""
+    for s in registered:
+        px = 10.0 if s.needs_share_price else None
+        parts = s.price("BUY", 100_000.0, share_price_usd=px)
+        assert parts["spread_cost"].bps == s.spread_bps, s.schedule_id
+        assert parts["slippage"].bps == s.slippage_bps, s.schedule_id
+
+
+# ───────────────────────────────── the MC gate's own plants, asserted here
+
+@pytest.mark.parametrize("flags,expect_red", [
+    ([], False),
+    (["--plant-reorder-minimum"], True),
+    (["--plant-drop-venue-leg"], True),
+    (["--plant-tidy-flat"], True),
+])
+def test_the_mc_gate_plants_fire(flags, expect_red):
+    """**A GATE WHOSE PLANTS ARE NEVER RUN IS A GATE NOBODY CHECKS.**
+
+    Run in-process at a small world count. The full sweep is the script's own
+    default; this asserts the plants still bite after any edit to the adapters.
+    """
+    import importlib
+    import subprocess
+    import sys
+    out = subprocess.run(
+        [sys.executable, "scripts/mc_venue_fee_adapters.py",
+         "--worlds", "600", "--seed", "20260926", *flags],
+        capture_output=True, text=True)
+    assert (out.returncode != 0) is expect_red, out.stdout[-900:]
+    # the adapters are monkey-patched in that child process only
+    importlib.import_module("adaptive_apex.execution.venue_fee_per_share")
+
+
+def test_the_weakener_masks_a_real_defect_which_is_why_identity_is_exact():
+    """`--plant-approx` is not a plant; it is the demonstration that comparing
+    to 1e-9 hides a real reordering. Asserted as a PAIR, because the first
+    draft asserted it as a plant and the gate correctly refused to fire."""
+    import subprocess
+    import sys
+
+    def red(*flags):
+        return subprocess.run(
+            [sys.executable, "scripts/mc_venue_fee_adapters.py",
+             "--worlds", "600", "--seed", "20260926", *flags],
+            capture_output=True, text=True).returncode != 0
+
+    assert red("--plant-tidy-flat"), "exact comparison must catch the tidy"
+    assert not red("--plant-tidy-flat", "--plant-approx"), (
+        "1e-9 must HIDE it — if this starts failing, the perturbation grew and "
+        "the pair no longer demonstrates that exactness is load-bearing")

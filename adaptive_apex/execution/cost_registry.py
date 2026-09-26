@@ -36,6 +36,12 @@ from dataclasses import dataclass
 from datetime import date, datetime, timezone
 from typing import Optional, Union
 
+#: `G05 CP-FEE-ADAPTERS`. Safe at module scope in this direction only: the
+#: factory and both adapters import nothing from here at module level, and
+#: `venue_fee_per_share` takes `CostRegistryMisuse` inside the method that
+#: needs it, deliberately, to keep this the one-way edge.
+from .venue_fee_factory import adapter_for
+
 REGISTRY_VERSION = "1.0"
 
 
@@ -248,33 +254,45 @@ class CostSchedule:
 
     def price(self, side: str, size_usd: float,
               share_price_usd: Optional[float] = None) -> dict:
+        """The estimate's components in bps. **COMMISSION IS THE ADAPTER'S.**
+
+        `G05 CP-FEE-ADAPTERS` (2026-09-26, ledger addendum 431). The commission
+        and sell-side regulatory arithmetic moved behind
+        `execution/venue_fee_factory.adapter_for`, which resolves the fee FORM
+        from this row's own fields. Everything else is unchanged and stays here:
+        spread, slippage and impact are ESTIMATED rather than scheduled, and the
+        BUY-side transaction tax is a jurisdiction's, not a venue's.
+
+        **Spread is untouched deliberately.** Ruling R2 charges a HALF spread
+        per side and its build is `G22 CP-HALFSPREAD`, reverted behind the
+        `CP-RESCORE` stage. Touching the spread leg here would ship that build
+        without its re-scoring stage.
+
+        BIT-IDENTICAL, AND PROVEN RATHER THAN ASSERTED. The legacy expression
+        was `commission_bps + flat_bps + per_share_bps`; the two forms are
+        DISJOINT, so on a notional row the third term is 0.0 and on a per-share
+        row the first two are, and adding 0.0 is exact in IEEE-754.
+        `scripts/mc_venue_fee_adapters.py` asserts equality against a frozen
+        copy of the old arithmetic over 4,000 random worlds spanning nine orders
+        of magnitude of size — the twelve registered rows sweep almost none of
+        the input space, and three plants must go RED.
+
+        **ONE BEHAVIOUR DIFFERENCE, AND IT IS THE POINT.** A row carrying a
+        fee-bearing field its form does not read used to be priced silently
+        without it; it now raises `FeeComponentDropped`. No registered schedule
+        is in that state — verified field by field across all twelve on
+        2026-09-26 — so nothing the estate prices today changes.
+        """
         if size_usd <= 0:
             raise CostRegistryMisuse("size must be positive")
-        flat_bps = (self.commission_flat_usd / size_usd) * 10_000
+        quote = adapter_for(self).quote(
+            self, side=side, size_usd=size_usd, share_price_usd=share_price_usd)
         impact = self.impact_coefficient * math.sqrt(size_usd / 1000.0)
         custody = self.custody_annual_bps * (self.typical_hold_days / 365.0)
         tax = self.transaction_tax_bps if side == "BUY" else 0.0
-        per_share_bps = 0.0
-        if self.needs_share_price:
-            if share_price_usd is None or share_price_usd <= 0:
-                raise CostRegistryMisuse(
-                    f"{self.schedule_id}@{self.version} prices per share: a positive "
-                    "share price is required (no silent zero)")
-            shares = size_usd / share_price_usd
-            comm = self.commission_per_share_usd * shares
-            if self.commission_min_usd > 0:
-                comm = max(comm, self.commission_min_usd)
-            if self.commission_max_frac > 0:
-                comm = min(comm, self.commission_max_frac * size_usd)
-            comm += self.venue_per_share_usd * shares
-            per_share_bps = comm / size_usd * 1e4
-            if side == "SELL_TO_CLOSE":
-                taf = self.sell_regulatory_per_share_usd * shares
-                if self.sell_regulatory_cap_usd > 0:
-                    taf = min(taf, self.sell_regulatory_cap_usd)
-                tax += self.sell_regulatory_bps + taf / size_usd * 1e4
+        tax += quote.sell_regulatory_bps
         return {
-            "commission": Amount(self.commission_bps + flat_bps + per_share_bps),
+            "commission": Amount(quote.commission_bps),
             "spread_cost": Amount(self.spread_bps, self.spread_spread_bps),
             "slippage": Amount(self.slippage_bps, self.slippage_spread_bps),
             "market_impact": Amount(impact, impact * 0.5),

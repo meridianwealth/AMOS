@@ -50299,3 +50299,292 @@ tests); vault `05-build/open-items.md` (26 rows); vault
 sub-item headings, one two-number citation, the header note, the fx table
 re-joined); `CLAUDE.md` (dated note); `MILESTONE_LEDGER.md` (this addendum and
 the dated repair to 429).
+
+---
+
+## Addendum 431 — `G05 CP-FEE-ADAPTERS` BUILT: the fee FORM has a boundary, and the twelve registered schedules hold exactly TWO forms with disjoint fields. Keyed by form and not by venue, on measured grounds. The lift changes no number and that is proven over 4,000 worlds, not asserted over twelve rows (2026-09-26)
+
+Hussain, 2026-09-26: *"make sure we do proper graded research before
+implementation. Primary sources first ... Read at least one source that argues
+the other way ... Reconcile the three sources rather than rank them: the code
+shows what actually runs, the vault shows what was intended and ruled, the
+research shows what is known to work."*
+
+**SUITE: 5,277 collected / 5,270 passed / 7 skipped / 0 failed**, against **5,258 / 5,251 / 7 / 0** before this row. The delta is the nineteen tests added here and nothing else. One test went RED in between and it was the decline-staleness CONTROL firing correctly — see below.
+
+### THE GAP, NAMED BEFORE BUILDING (R3), AND THE REGISTER ROW'S OWN FRAMING IS TOO WEAK
+
+The row says *"No per-venue fee adapter exists, so a new venue means editing the
+registry rather than adding ONE adapter."* **Measured, that is not the gap.** A
+venue whose fee is a percentage of notional enters today as a data row and needs
+no code at all — `FX_CHFZAR_IBKR` and `KRAKEN_BTC_USD` are the same arithmetic at
+different rates.
+
+**The real gap: `CostSchedule` is a UNION of every venue's fee form, so each new
+FORM widens a class every venue resolves through.** The evidence is the class's
+own comment, written by the session that widened it on 2026-09-22: *"Defaults of
+0.0 leave every existing schedule byte-identical in behaviour."* Seven fields and
+a branch were added to a shared class and the coupling was managed by hand.
+
+**What the system did in its absence:** `price()` branched on
+`needs_share_price` and priced both forms inline. Correct, bitemporal, working.
+The gap was never a wrong number.
+
+### WHAT THE MEASUREMENT FOUND, AND IT DECIDED THE DESIGN
+
+Every fee-bearing field dumped across all twelve registered schedules:
+
+      notional_bps_v1   8 rows   commission_bps, commission_flat_usd non-zero;
+                                 every per-share field exactly ZERO
+      per_share_v1      4 rows   per-share, minimum, maximum, venue and
+                                 sell-regulatory non-zero; commission_bps and
+                                 the flat fee exactly ZERO
+
+**The two forms are DISJOINT.** That is what makes the boundary a fact about the
+data rather than a design preference, and it is what makes the form derivable
+from the row instead of stored beside it.
+
+### THE DEVIATION FROM ADDENDUM 363, TAKEN ON EVIDENCE AND RECORDED
+
+363 steps 2-4 name `venue_fee_kraken.py`, `venue_fee_ibkr.py` and
+`build_fee_adapter(venue, config)`. **The adapters are keyed by FORM instead**,
+because measured off the live registry:
+
+  * **IBKR uses BOTH forms** — per-share for the four US equities,
+    notional-plus-minimum for ISUS v1/v2 and the three fx crosses.
+  * **Kraken shares one of them with IBKR** — its three rows are the same
+    `notional_bps_v1` arithmetic.
+
+So `venue_fee_ibkr.py` would have to branch on form internally, which is the
+union defect moved one level down, and `venue_fee_kraken.py` would hold a second
+copy of the notional formula. **363's pin is kept and made stronger:**
+`build_fee_adapter` still takes a venue and still raises on an unregistered one,
+and it now also refuses a venue/form pair the estate has never declared — a
+Kraken row resolving to per-share is a mis-registration, and a number with no
+basis is worse than a refusal.
+
+### THE RESEARCH, GRADED
+
+**[A for the FORM, B for the LEVEL] Kraken's own published fee schedule**
+(kraken.com/features/fee-schedule, read 2026-09-26). `notional x rate`, maker and
+taker separate, rate keyed on a 30-day volume ladder of 12 standard plus 5 Pro
+rungs **and on the pair's CATEGORY** — standard crypto from 0.40% maker / 0.80%
+taker, stablecoin and FX pairs from 0.20% both sides, some promotional pairs at
+0.0%. A for the form because the document IS the contract; B for the level,
+because what an account pays is tier-dependent and the venue sells trading.
+
+  **IT CORROBORATES OUR OWN MEASUREMENT AT THE CURRENT RUNG AND IS REFUTED AT
+  THE NEXT.** Addendum 360 read the account's own TradeVolume endpoint on
+  2026-09-23: taker 0.8000%, maker 0.4000% — the published Tier 1 exactly, two
+  independent sources agreeing. The next rung measured 0.6000% taker, and that
+  addendum struck its own guess in terms: *"I guessed the next rung from Kraken's
+  generally published retail schedule at 26 bps a side. It is 60. That public
+  schedule does not apply to this account."*
+
+  **THIS IS WHY STEP 2'S WORDING WAS NOT TAKEN LITERALLY.** 363 asks the Kraken
+  adapter to own the *"volume rung"*. **An adapter holding a ladder is an adapter
+  holding the figure addendum 360 struck.** No adapter here holds any rate: every
+  rate comes off the dated schedule row, and the account's own measured ladder is
+  `G07 CP-FEE-STATE`. The 360 error is structurally unavailable rather than
+  avoided by care.
+
+**[A for the pattern] Fowler, "Patterns for Things That Change With Time"**
+(martinfowler.com/eaaDev/timeNarrative.html, read 2026-09-26) — **read
+deliberately because it argues the other way**: the case for keeping derivation
+in dated data rather than in code.
+
+  > *"it's often better to store a detailed trace of the calculations when you
+  > calculate the bill. That satisfies the requirement in a much simpler way than
+  > a bitemporal object model."*
+
+  > *"record-temporal information can only be updated with current updates. Not
+  > just would a retroactive change to record-temporal information break the
+  > integrity of the record..."*
+
+  **THE RISK IT NAMES IS REAL AND THE FIRST DESIGN HAD IT.** A fee FORM living in
+  code has no `effective_from`. A stored `fee_form` string plus a code deploy
+  means re-pricing a June decision under a shape that did not exist in June — a
+  retroactive change to what the estate believed it paid, which is precisely what
+  the registry's bitemporality forbids. **The design changed in two ways
+  because of this source:**
+
+    * the form is DERIVED from the dated row's own fields (`resolve_form`), so a
+      historical re-price uses the form implied by the row that applied then.
+      **Nothing undated enters the pricing path** — a strictly better answer than
+      the stored form string the first draft had.
+    * every quote carries a TRACE of its inputs and of which term BOUND the cost
+      (`minimum_applied`, `maximum_applied`, `taf_capped`, `flat_dominates`),
+      which is Fowler's own remedy, and the registry already had the place for it.
+
+  **THE HONEST LIMIT, CARRIED WITH THE BUILD:** if the arithmetic of
+  `per_share_v1` is ever edited, history moves. The mitigation is the `_v1`
+  suffix plus a test that the form mapping may only GAIN entries. **That is a
+  ratchet, not a proof**, and it is recorded as one.
+
+**[C — NOT USED] Broker "lowest commission" comparisons.** None read, none
+cited. They price a headline rung, not an account. **External retrieval was
+partly unavailable this session** — `interactivebrokers.com` returned HTTP 403 to
+the fetcher and the session's web-search budget was exhausted (400 of 400) — so
+IBKR's per-share form rests on the estate's OWN transcription of it with its
+dates (addendum 325, which cites SEC Section 31 and FINRA TAF as primary and
+dated). **Stated rather than glossed:** that leg of the research is a
+transcription this session did not independently re-read at source.
+
+### RECONCILING THE THREE, AND ONE CORRECTION FALLS OUT
+
+| | says |
+|---|---|
+| **code** | one `price()` with a `needs_share_price` branch; 12 rows; no maker schedule; the IBKR per-share fields sit on Kraken's rows defaulted to 0 |
+| **vault** | 363: per-venue adapters, the adapter owns the volume rung |
+| **research** | form is `notional x rate(tier, pair category, side)`; the public ladder is not this account's; derivation belongs in dated data |
+
+**Why they disagree, and the first explanation I reached for was wrong.** I
+wrote that 363 predated the per-share form. **It does not:** 363 is dated
+2026-09-23 and the four per-share US equities were registered on 2026-09-22
+(addendum 325), one day EARLIER. Both forms were on the record in front of its
+author.
+
+The actual reason is in 363's own opening quote. Hussain asked for it *"in a
+modular format so everytime we have a new vendor/ new instrument we don't have to
+fiddle with the code too much"* — **the request is phrased in vendors, so the
+design was drawn on the vendor axis.** The measurement says the axis that
+actually varies is the FORM, and that the vendor axis cross-cuts it. So this is
+not a stale document: it is a faithful design against the wrong axis, and only
+counting the fields shows which axis that is. The code is right about what it
+computes and silent about where the boundary belongs; the research supplies the
+boundary and forbids the obvious way of drawing it.
+
+**THE CORRECTION.** CLAUDE.md's XRP-USD note reads that Kraken keys its tier *"on
+account volume and class rather than on the pair"*. **The venue's own page says
+the rate depends on the pair's CATEGORY as well.** XRP-USD is a standard crypto
+pair, so the 80bps figure is unaffected; the stated BASIS is too strong and would
+be wrong for a stablecoin or FX pair. Our own loop was always right — 
+`venue_fee_measure.kraken_trade_volume` records *"the account's own current fee
+per pair"* — so only the sentence was loose. Appended as a dated note rather than
+edited, and the figure is untouched.
+
+### THE PITFALL CHECKLIST, RUN RATHER THAN RECITED
+
+  * **Uncounted trials — THE ONE THAT BIT.** The row's pin is *"identical output
+    for all four US equities"*. **All four carry identical rates**, and eight of
+    the twelve rows are one form, so a pass over the registered rows sweeps
+    almost none of the input space. The terms that can disagree only bind at
+    particular sizes: the per-order minimum at the bottom, the maximum where it
+    crosses the minimum, the FINRA cap at large share counts, a flat fee at small
+    notional. `scripts/mc_venue_fee_adapters.py` draws 4,000 worlds across nine
+    orders of magnitude of size and **reports how many times each term actually
+    bound** (minimum 398, maximum 470, TAF cap 225, no-price refusals 83) — a
+    term that never bound is printed as a WARNING rather than counted as a pass.
+  * **A settled ruling it re-opens — checked, and avoided by scope.** R2 charges
+    a HALF spread per side; it is ruled and its build is REVERTED behind
+    `CP-RESCORE` (`G22 CP-HALFSPREAD`). Touching the spread leg here would ship
+    R2's build without its re-scoring stage, which R3 forbids in terms. **The
+    adapters read COMMISSION and the SELL-SIDE REGULATORY legs and nothing else**,
+    and a test asserts the spread leg still returns the schedule's own full
+    figure.
+  * **An existing module it duplicates — YES, and it is named.**
+    `execution/fees.py` is a deprecated per-venue `FeeEngine` with maker/taker
+    rates: it is *already* a venue fee adapter. It stays unimported, and the
+    docstring says why it is not what this is — no dates, no per-pair key, and
+    `get_schedule` falls back to `paper_default` for an unknown venue, which is
+    three of the defects the registry exists to prevent.
+  * **Cost differences — measured to the bit, and once by accident.** Two of the
+    three cost MC artifacts came back **byte-identical** after the lift.
+    `mc_tiered_cost_pass_rate.json` did not, and the honest check was run rather
+    than the convenient one: its `population_sizes` had grown (crypto
+    24,771 -> 24,875) because the creation loop is live. Re-running the legacy
+    arithmetic and the new path **against the same population produced a
+    byte-identical artifact**, so the drift was the population and not the code.
+    Proven by stashing the wiring, not inferred.
+  * **Reused holdout / hindsight labels / small N per cell:** no predictive claim
+    is made, so these do not apply in their usual form. The analogue is the
+    in-sample identity check, handled above.
+
+### TWO DEFECTS THE GATE FOUND IN ITSELF, BOTH RECORDED
+
+  1. **`--plant-tidy-flat` DID NOT FIRE, and the reason was a defect in the
+     gate.** Its candidate function rebuilt the notional figure locally from the
+     schedule and only used the adapter's number for the per-share form — **a
+     candidate that recomputes what it is checking is checking itself.** Found by
+     the plant refusing to fire, not by reading the code. Fixed: the candidate is
+     now the adapter's own number for both forms.
+  2. **`--plant-approx` WAS NOT A PLANT AT ALL.** Written as "compare to 1e-9,
+     must go RED", it cannot: the paths are bit-identical, so there is no
+     difference for a loose comparison to hide, and the gate correctly reported
+     that the plant did not fire. It is now declared a WEAKENER and the claim it
+     was meant to support is stated as the pair it actually is —
+     `--plant-tidy-flat` RED, `--plant-tidy-flat --plant-approx` GREEN — and both
+     halves are asserted in the suite.
+
+  Three plants fire: `--plant-reorder-minimum` RED on I1 (196 worlds; magnitudes
+  like 100 bps against 7,559), `--plant-drop-venue-leg` RED on I4 (1,148),
+  `--plant-tidy-flat` RED on I1 (235). A fourth finding: the drop-leg plant first
+  **crashed with a traceback** where it should have printed RED, because
+  `FeeComponentDropped` propagated out of the world loop; it is caught and
+  recorded as I4 now.
+
+### ONE BEHAVIOUR DIFFERENCE, DELIBERATE, AND IT AFFECTS NO REGISTERED ROW
+
+A schedule carrying a fee-bearing field its form does not read used to be priced
+silently without it. It now raises `FeeComponentDropped`. **That is 363 step 1's
+pin in its strong form** — *"an adapter that omits a component raises rather than
+returning zero"* — and it is what makes deriving the form from the fields safe
+rather than a guess: a mis-resolved form becomes a raise instead of a silent
+under-price. **No registered schedule is in that state**, verified field by field
+across all twelve.
+
+### A STATED GAP HANDED TO THE RIGHT ROW
+
+A schedule with every fee field zero is a genuine Kraken product (its own page
+lists promotional pairs at 0.0% maker) **and is also what a forgotten
+registration looks like.** `price()` returns 0.0 commission for such a row today
+without complaint, so raising would be a behaviour change beyond this lift. It
+resolves to the notional form and the trace carries `zero_commission`, so it is
+visible rather than merely correct. **Requiring the zero to be DECLARED belongs to
+`G06 CP-COST-CONFIG`**, where a YAML row can say so.
+
+### THE ONE TEST THIS BUILD BROKE, AND IT BROKE CORRECTLY
+
+`test_decline_staleness.py::test_the_declines_have_been_verified_against_the_current_surface`
+went RED on the four arriving `execution/` modules. **That is the control
+firing, not a regression:** it exists because four scenario declines went stale
+unnoticed on 2026-08-07 when capabilities arrived and nobody looked. Its own
+docstring is explicit — *"The fix is to re-read the declines, not to re-record
+the fingerprint. Re-recording without re-reading turns this into a formality and
+restores exactly the condition it replaces."*
+
+**So the declines were re-read, and the harvest is NIL on a ground none of the
+four earlier re-reads today could use.** `G05` is a boundary around arithmetic
+that already ran, and the MC gate proves the priced output is bit-identical.
+**Bit-identity IS the evidence that no capability arrived** — a decline saying
+"Apex lacks X" cannot go stale on a change that provably alters nothing Apex
+produces.
+
+Checked rather than asserted: nothing under `runtime/` or `scenarios/` imports
+any of the four (the single edge is `cost_registry`); the only two declines
+touching a cost schedule are `C4-1` / `C4-2`, retired by `R-CER-1` because they
+read `cost_schedule_used` as a strategy style, and that field is still built from
+`result.cost.schedule_id` and `schedule_version` at `apex_harness.py:455`. The
+one genuinely new behaviour — `FeeComponentDropped` — was checked for a decline
+it could discharge and there is none.
+
+RULINGS: none. Nothing here resolves a governance question. Maker pricing is not
+added — addendum 360 measured maker at 0.4000% against taker 0.8000% and recorded
+that the registry carries no maker schedule, and *crypto priced at MAKER* is on
+the build order's STRUCK list because TREND families need aggressive execution.
+A maker row would price with no code change the day one is registered, which is
+the modularity this row was for.
+
+FILES. `adaptive_apex/execution/venue_fee_adapter_base.py` (new — the interface,
+`FEE_BEARING_FIELDS`, `check_consumes`, `resolve_form`);
+`adaptive_apex/execution/venue_fee_notional.py` (new — `notional_bps_v1`);
+`adaptive_apex/execution/venue_fee_per_share.py` (new — `per_share_v1`);
+`adaptive_apex/execution/venue_fee_factory.py` (new — `build_fee_adapter`,
+`VENUE_FORMS`, `adapter_for`); `adaptive_apex/execution/cost_registry.py`
+(`price()` delegates commission and the sell-side regulatory legs; one module
+import); `adaptive_apex/scenarios/decline_staleness.py` (the fifth dated
+re-read of today, harvest NIL, and the four modules added to the verified
+surface); `tests/test_venue_fee_adapters.py` (new — 19 tests, including the
+plants);  `scripts/mc_venue_fee_adapters.py` (new — 5 invariants, 3 plants, 1
+declared weakener); vault `05-build/open-items.md` (`G05` BUILT);
+`MILESTONE_LEDGER.md` (this addendum).
