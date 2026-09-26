@@ -134,12 +134,61 @@ def step_paper(state_path, telemetry_path, *, strategy_id: str,
     last = prior["last_date"] if prior else None
     pending: Optional[str] = prior.get("pending") if prior else None
 
+    #: `G14 CP-PENDING-EXPIRY` (2026-09-26, ledger addendum 439). A decision
+    #: CARRIED IN from a previous call is only fresh if the bar about to be
+    #: processed is the IMMEDIATELY NEXT bar of the series. Within one call
+    #: adjacency holds by construction -- `pending` is set at the end of bar
+    #: i-1 and executed at bar i -- so the check belongs to the resumption
+    #: boundary alone, and `carried` is consumed on the first processed bar.
+    carried: Optional[str] = pending
+    expired: Optional[dict] = None
+
     trades, rets = [], []
     for i, d in enumerate(dates):
         if d <= start_after:
             continue
         if last is not None and d <= last:
             continue
+        if carried is not None:
+            # THE COUNT IS IN BARS, AND THE SERIES DEFINES WHAT A BAR IS. No
+            # interval parameter is needed or wanted: a day-based rule would
+            # wrongly admit an 8-hour strategy resuming a day later, which is
+            # THREE bars, and would wrongly reject a daily strategy resuming
+            # after a weekend, which is ONE.
+            prev_in_series = dates[i - 1] if i > 0 else None
+            #: WHAT THIS CATCHES AND WHAT IT CANNOT, stated because the first
+            #: draft over-claimed. Two conditions, both SOUND — neither can
+            #: wrongly expire a legitimate fill:
+            #:
+            #:   * `last` is absent from the series. The runner fetches a
+            #:     ROLLING WINDOW, so a resumption after a long pause returns
+            #:     bars that begin after the decision, and adjacency cannot be
+            #:     established at all. This is the real operational case.
+            #:   * the bar before the one being processed is not `last`, so the
+            #:     series itself shows intervening bars.
+            #:
+            #: **IT CANNOT CATCH A SERIES THAT IS ITSELF MISSING BARS** between
+            #: `last` and the next one: those two dates then LOOK adjacent, and
+            #: nothing here can tell a market holiday from an absent bar. That
+            #: needs the venue's own calendar and belongs to the data-quality
+            #: chain, which already owns it — `HC-DQ-3` grades freshness on the
+            #: LAST BAR against the venue's own calendar. Named rather than
+            #: papered over with a wall-clock rule, which would wrongly drop
+            #: every Monday fill of every daily equity strategy.
+            if last is None or last not in closes or prev_in_series != last:
+                expired = {
+                    "pending": carried, "decided_after": last,
+                    "would_execute_on": d,
+                    "previous_bar_in_series": prev_in_series,
+                    "last_in_series": last in closes,
+                    "reason": ("a decision one bar old is a decision; this one "
+                               "is older. The bar after the decision is "
+                               f"{prev_in_series!r} and the bar being processed "
+                               f"is {d!r}, so the order is stale and is DROPPED "
+                               "rather than filled at whatever price arrived "
+                               "next")}
+                pending = None
+            carried = None
         px = closes[d]
         # 1) execute yesterday's decision at TODAY's close, worsened
         if pending == "enter" and not held:
@@ -207,6 +256,10 @@ def step_paper(state_path, telemetry_path, *, strategy_id: str,
                 "hold_px": hold_px, "equity": equity,
                 "last_date": last, "pending": pending,
                 "trades_this_step": len(trades)}
+    if expired is not None:
+        # Recorded, never silent: a dropped order is a decision the engine
+        # declined to act on, and a reader of the state must be able to see it.
+        snapshot["pending_expired"] = expired
     _append(state_path, snapshot)
     return {**snapshot, "trades": trades, "equity_points": rets}
 

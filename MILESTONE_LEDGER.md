@@ -51512,3 +51512,95 @@ declared); `scripts/break_paper_defects_3_to_13.py` and
 `tests/test_asset_class_authority.py` (new — 18 tests);
 `scripts/mc_asset_class.py` (new — 5 invariants, 3 plants); vault
 `05-build/open-items.md` (`G13` BUILT); `MILESTONE_LEDGER.md` (this addendum).
+
+---
+
+## Addendum 439 — `G14 CP-PENDING-EXPIRY` BUILT: a stale paper order is DROPPED. The record's reason for calling this latent is wrong, the obvious implementation would have broken every Monday fill, and my own first test asserted the wrong observable (2026-09-26)
+
+Continues the session of addenda 431–438.
+
+**SUITE: 5,446 collected / 5,439 passed / 7 skipped / 0 failed**, against **5,432 / 5,425 / 7 / 0** before this row. The delta is the fourteen tests added here.
+
+### THE GAP, AND THE RECORD'S REASON FOR DISMISSING IT IS WRONG
+
+`t1_paper.step_paper` persists `pending` in the state and executes it on the next
+bar it processes — **however far away that is.** The dispositions table calls this
+*"Latent: longest observed gap is one day."*
+
+**Measured over `data/tester/t1_state.jsonl`, that reason does not hold.** Day
+gaps between successive processed dates run **1 (x86), 2 (x8), 3 (x7) and 9
+(x3)**, and `pending="enter"` appears **220 times**.
+
+**The defect IS latent — 0 cases where a pending decision crossed a gap of more
+than one day — but by COINCIDENCE, not because gaps are short.** Carried
+decisions and long gaps both exist in quantity; they simply have not yet
+coincided. That makes the guard more urgent than the record implies, not less,
+and the correction is the finding.
+
+### THE OBVIOUS IMPLEMENTATION IS WRONG, AND THE GATE MEASURES BY HOW MUCH
+
+A reader reaching for *"expire if more than one interval of wall-clock has
+passed"* writes a rule that **drops every Monday fill of every daily equity
+strategy**: Friday to Monday is three calendar days and ONE bar. The paper book is
+100% daily and holds equities and fx crosses, so that is not a corner case.
+
+It is planted as `--plant-wall-clock` and fails **18 weekend fills** of a
+300-world run. That is why the pin says *"the count is in BARS not days"*, and
+why the rule is stated in bars of the series.
+
+### WHAT THE GUARD CATCHES, AND WHAT IT CANNOT — THE FIRST DRAFT OVER-CLAIMED
+
+I first wrote that the series defines what a bar is and no interval parameter was
+needed. **That is false, and the tests caught it.** Series adjacency cannot see a
+gap that is IN THE SERIES: if the bar after the decision is simply absent, the two
+remaining dates look adjacent and nothing distinguishes a market holiday from a
+missing bar.
+
+So the guard is scoped to two conditions, **both SOUND — neither can wrongly
+expire a legitimate fill:**
+
+  * **`last` is absent from the series.** The runner fetches a ROLLING WINDOW, so
+    a resumption after a pause returns bars beginning after the decision and
+    adjacency cannot be established at all. **This is the real operational case.**
+  * the bar before the one being processed is not `last`, so the series itself
+    shows intervening bars.
+
+**AND THE LIMIT IS PINNED BY ITS OWN TEST** rather than left in a docstring: a
+series that is itself missing bars is NOT caught, and that test says to retire it
+deliberately if the guard ever grows a calendar. Detecting it needs the venue's
+own calendar and **belongs to the data-quality chain, which already owns it** —
+`HC-DQ-3` grades freshness on the LAST BAR against the venue's own calendar.
+
+### AND MY OWN TEST ASSERTED THE WRONG OBSERVABLE
+
+The first version asserted `trades_this_step == 0` after an expiry. It failed, and
+the reason matters: **the guard drops the stale order and the engine then makes a
+FRESH decision at the resumed bar, which fills one bar later — correctly.**
+
+Probed directly: the stale order would have filled on 2026-01-05 and did not; a
+new decision made that day filled on 2026-01-06. **So the observable is "no fill
+on THAT bar", never "no fills at all"** — and a test asserting the latter would
+have been asserting that the engine stops working, with the pressure to weaken the
+guard rather than fix the test. Recorded in the test itself.
+
+### THE RECORD OF AN EXPIRY
+
+A dropped order is a decision the engine declined to act on, so the state row
+carries `pending_expired` with the decision date, the bar it would have filled
+on, the previous bar in the series, whether `last` was in the series at all, and
+the reason. Silent was not an option.
+
+Three plants fire: `--plant-no-expiry` (the defect as it stood) RED on I2 with 73,
+`--plant-expire-always` RED on I1 with 160 and I5 with 132, `--plant-wall-clock`
+RED on I2 and I5.
+
+RULINGS: none. No historical result changes — the defect never fired, so there is
+nothing to re-read. This is a guard against a future error, unlike `G13`, whose
+fix corrected live figures.
+
+FILES. `adaptive_apex/testing/t1_paper.py` (the expiry, scoped and documented;
+`pending_expired` on the snapshot); `tests/test_pending_expiry.py` (new — 14
+tests, including the limit and the wrong-observable note);
+`scripts/mc_pending_expiry.py` (new — 5 invariants, 3 plants, four resumption
+shapes); vault `05-build/open-items.md` (`G14` BUILT, with the record's reason
+corrected); `MILESTONE_LEDGER.md` (this addendum).
