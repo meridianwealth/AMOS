@@ -829,6 +829,27 @@ def surface() -> tuple:
 #: **It introduces no new refusal that could discharge a decline either.**
 #: `FeeRungAbsent` fires where nothing was measured, which is the same shape as
 #: the `CostScheduleAbsent` the registry has raised since M4.
+#: ═══════ RE-READ 2026-09-26, EIGHTH TODAY —
+#: `execution/cost_surface.py` of `G08 CP-SURFACE` ═══════
+#:
+#: **HARVEST: NIL, and the reason is the module's own central finding.** It
+#: returns the registry's `total_bps` UNCHANGED as its point estimate, asserted
+#: by a test, and it adds a WIDTH — which for all twelve registered schedules
+#: reports UNRESOLVED. So no cost figure anywhere moves, and a decline saying
+#: "Apex lacks X" cannot have gone stale on it.
+#:
+#: Structurally: nothing under `runtime/` or `scenarios/` imports it; it has no
+#: consumer at all, and `G09 CP-FABRIC-COST` is the row that will read it.
+#:
+#: Substantively: the declines that touch cost are `C4-1` / `C4-2`, retired by
+#: `R-CER-1` on a predicate reading `cost_schedule_used` as a strategy style —
+#: unchanged, as the FIFTH re-read records. **No decline claims Apex cannot
+#: express the UNCERTAINTY of a cost**, which would be the one this could
+#: discharge; checked across the 26 `DeclineEvidence` entries.
+#:
+#: Its new refusals (`CostSurfaceMisuse` on coercing a band to a number, and on
+#: a worst case while the width is unresolved) are refusals to ANSWER, not new
+#: capabilities, so there is nothing for a decline to have been wrong about.
 VERIFIED_ON = "2026-09-26"
 VERIFIED_SURFACE = (
     #: ═══════ `data_vendors/` ENTERS THE SURFACE, 2026-08-21 ═══════
@@ -885,6 +906,7 @@ VERIFIED_SURFACE = (
     "execution/cost_model.py",
     "execution/cost_registry.py",
     "execution/cost_schedule_config.py",   # arrived 2026-09-26, harvest NIL
+    "execution/cost_surface.py",   # arrived 2026-09-26, harvest NIL
     "execution/estimator_grades.py",   # arrived 2026-09-26, harvest NIL
     "execution/fees.py",
     "execution/impact_estimate.py",

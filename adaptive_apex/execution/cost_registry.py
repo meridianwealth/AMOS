@@ -224,6 +224,25 @@ class CostSchedule:
     sell_regulatory_per_share_usd: float = 0.0   #: FINRA TAF, sales only
     sell_regulatory_cap_usd: float = 0.0    #: TAF cap per trade (0 = none)
 
+    #: WHICH COMPONENTS' UNCERTAINTY IS UNMEASURED — the STRUCTURAL half of
+    #: what `stated_gaps` says in prose. `G08 CP-SURFACE` (2026-09-26, ledger
+    #: addendum 435).
+    #:
+    #: **Measured 2026-09-26: eight of the twelve registered schedules report a
+    #: band of exactly 0.000 bps**, and every one of them is marked "interim,
+    #: UNMEASURED". A zero band on an unmeasured figure reads as certainty, and
+    #: `test_t7_unmeasured_components_are_declared_as_stated_gaps` already
+    #: states the principle for the POINT — *"zero in the schedule because they
+    #: were not measured ... required to be reported rather than read as a
+    #: measurement of zero"*. This is that principle applied to the WIDTH.
+    #:
+    #: Declared rather than inferred from the prose: `REG-35e` break-tested a
+    #: keyword gate over this estate's own sentences to 0 of 6, so a production
+    #: mechanism reading `stated_gaps` for meaning is one that has already been
+    #: refuted here. An empty tuple therefore means "every width on this
+    #: schedule is a measurement", which is why each builder declares its own.
+    unmeasured_uncertainty: tuple = ()
+
     @property
     def needs_share_price(self) -> bool:
         return (self.commission_per_share_usd > 0 or self.venue_per_share_usd > 0
@@ -633,6 +652,9 @@ def kraken_btc_usd_spot_taker() -> CostSchedule:
         custody_annual_bps=0.0,
         typical_hold_days=0.0,
         stated_gaps=_KRAKEN_STATED_GAPS,
+        #: Its own gaps: "spread_cost, slippage and market_impact are
+        #: not separately measured ... prices exchange commission only".
+        unmeasured_uncertainty=("spread_cost", "slippage", "market_impact"),
     )
 
 
@@ -668,6 +690,9 @@ def kraken_btc_usd_spot_taker_v2() -> CostSchedule:
         custody_annual_bps=0.0,
         typical_hold_days=0.0,
         stated_gaps=_KRAKEN_STATED_GAPS_V2,
+        #: Its own gaps: "spread_cost, slippage and market_impact are
+        #: not separately measured ... prices exchange commission only".
+        unmeasured_uncertainty=("spread_cost", "slippage", "market_impact"),
     )
 
 
@@ -745,6 +770,9 @@ def kraken_xrp_usd_spot_taker():
         custody_annual_bps=0.0,
         typical_hold_days=0.0,
         stated_gaps=_KRAKEN_XRP_STATED_GAPS,
+        #: Its own gaps: "spread_cost, slippage and market_impact are
+        #: not separately measured ... prices exchange commission only".
+        unmeasured_uncertainty=("spread_cost", "slippage", "market_impact"),
     )
 
 
@@ -862,6 +890,9 @@ def isus_ibkr_tiered_interim() -> CostSchedule:
         custody_annual_bps=0.0,
         typical_hold_days=0.0,
         stated_gaps=_ISUS_TIERED_STATED_GAPS,
+        #: Its own gaps: "Interim, unmeasured schedule"; the 20bps spread
+        #: is a placeholder and slippage and impact were never measured.
+        unmeasured_uncertainty=("spread_cost", "slippage", "market_impact"),
     )
 
 
@@ -893,6 +924,9 @@ def isus_ibkr_interim() -> CostSchedule:
         custody_annual_bps=0.0,
         typical_hold_days=0.0,
         stated_gaps=_ISUS_STATED_GAPS,
+        #: Its own gaps: "Interim, unmeasured schedule"; the 20bps spread
+        #: is a placeholder and slippage and impact were never measured.
+        unmeasured_uncertainty=("spread_cost", "slippage", "market_impact"),
     )
 
 
@@ -980,6 +1014,9 @@ def fx_cross_ibkr_interim(instrument_id: str,
         custody_annual_bps=0.0,
         typical_hold_days=0.0,
         stated_gaps=_FX_STATED_GAPS,
+        #: Its own gaps: the spread is Corwin-Schultz at DAILY inputs and
+        #: that estimator is REFUTED at this frequency (addendum 405).
+        unmeasured_uncertainty=("spread_cost", "slippage", "market_impact"),
     )
 
 
@@ -1091,6 +1128,9 @@ def us_equity_ibkr_tiered(instrument_id: str, spread_bps: float,
         custody_annual_bps=0.0,
         typical_hold_days=0.0,
         stated_gaps=_US_EQUITY_STATED_GAPS,
+        #: spread_cost is NOT listed: Roll-15m is recorded as its band,
+        #: measured. Slippage and impact are zero and never measured.
+        unmeasured_uncertainty=("slippage", "market_impact"),
         commission_per_share_usd=IBKR_US_TIERED_PER_SHARE_USD,
         commission_min_usd=IBKR_US_TIERED_MIN_USD,
         commission_max_frac=IBKR_US_TIERED_MAX_FRAC,

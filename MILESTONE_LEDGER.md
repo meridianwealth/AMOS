@@ -51067,3 +51067,149 @@ FILES. `adaptive_apex/execution/account_fee_state.py` (new — `rungs`,
 `adaptive_apex/scenarios/decline_staleness.py` (seventh dated re-read of the day,
 harvest NIL); vault `05-build/open-items.md` (`G07` BUILT);
 `MILESTONE_LEDGER.md` (this addendum).
+
+---
+
+## Addendum 435 — `G08 CP-SURFACE` BUILT: the row's own framing was wrong twice, the real defect is a ZERO BAND on an unmeasured figure, and the surface now reports UNRESOLVED for all twelve schedules — which is it making `G15`'s absence visible rather than a defect in it (2026-09-26)
+
+Continues the session of addenda 431–434.
+
+**SUITE: 5,388 collected / 5,381 passed / 7 skipped / 0 failed**, against **5,367 / 5,360 / 7 / 0** before this row. The delta is the twenty-one tests added here. Appended BEFORE that run, per 432's ordering fix.
+
+### THE GAP, NAMED BEFORE BUILDING (R3), AND THE ROW WAS WRONG IN A USEFUL WAY
+
+The row reads *"Nothing answers what it costs to trade THIS instrument at THIS
+size today; the registry answers nine, as a POINT."* **Measured, neither half
+holds:**
+
+  * it answers **twelve**, not nine — XRP-USD and the ISUS tiered version landed
+    after 363 was written;
+  * **it does not answer as a point.** `Amount` has carried `spread_bps` since
+    M4, `total_spread_bps` combines components in quadrature, and the four
+    US-equity rows populate it for real: **AMD reads 6.86 bps point against a
+    21.43 bps band** — three times its own estimate, from Roll-15m over 6,534
+    pairs.
+
+**THE REAL DEFECT, and it is sharper than the row's:** the other eight schedules
+report a band of exactly **0.000**, and every one of them is marked *"interim,
+UNMEASURED"*. A zero band on an unmeasured figure reads as certainty. It is the
+same error `test_t7_unmeasured_components_are_declared_as_stated_gaps` already
+forbids for the POINT — *"zero in the schedule because they were not measured ...
+required to be reported rather than read as a measurement of zero"* — **surviving
+in the WIDTH, where no test looked.** Confirmed: no test in the suite asserts
+`total_spread_bps` at all.
+
+**WHO CONSUMES IT (R4 step 4), routed rather than assumed:** nothing.
+`total_spread_bps` has no reader outside the registry, and `cost_model.py` reads
+`entry.spread_cost.bps`, the spread COMPONENT. So this build moves no verdict, and
+the row that makes the band decide anything is `G09 CP-FABRIC-COST`, where R6's
+NOT SURE parks a cell inside its own cost band.
+
+### WHAT WAS BUILT, AND THE ONE STRUCTURAL ADDITION
+
+`execution/cost_surface.py` — `surface()` returns a `CostBand`: the point, a
+`Width` that is either RESOLVED or UNRESOLVED, the per-component widths, the full
+`RegistryCostEstimate` for provenance, and the measured fee rung from `G07`.
+
+**`CostSchedule.unmeasured_uncertainty`** is the structural half of what
+`stated_gaps` says in prose: which components' widths are not measurements.
+**Declared per builder, never parsed** — `REG-35e` break-tested a keyword gate
+over this estate's own sentences to 0 of 6, so a production mechanism reading
+`stated_gaps` for meaning is one that has already been refuted here. Each
+declaration is traced to that schedule's own words:
+
+      kraken (3 rows)   "spread_cost, slippage and market_impact are not
+                        separately measured ... prices exchange commission only"
+      ISUS (2 rows)     "Interim, unmeasured schedule"; the 20bps spread is a
+                        placeholder
+      fx (3 rows)       the spread is Corwin-Schultz at DAILY inputs and that
+                        estimator is REFUTED at this frequency (addendum 405)
+      US equity (4)     slippage and impact only — spread_cost is NOT listed,
+                        because Roll-15m IS its measured band
+
+### HOW A POINT-ESTIMATE CALLER IS REFUSED, AND WHICH REFUSAL IS LOAD-BEARING
+
+  1. `float(band)` and `int(band)` RAISE. A band is not a number and coercion is
+     the cheapest way to misuse one.
+  2. **`worst_case_bps` RAISES while the width is unresolved, naming every
+     unmeasured component.** *This is the pin's substance*: not that a point is
+     unavailable, but that **a point may not be used as though the uncertainty
+     were zero.** `contains()` refuses for the same reason — on a zero-width band
+     a naive implementation answers "no", so a cell that should PARK would FAIL.
+  3. `point_bps` stays available and is not the target. Refusing it would only
+     push a caller to `estimate.total_bps` and change nothing.
+
+### THE RESULT, AND IT IS THE FINDING
+
+**All twelve registered schedules report UNRESOLVED.** Every one declares at
+least one banded component unmeasured, so **the estate cannot compute a
+worst-case cost for anything it trades.**
+
+That is not a defect in the surface. **It is the surface making `G15 CP-BAND`'s
+absence visible** — that row is *"the unmeasured cost components carry a declared
+BAND rather than a bare zero"*, and until it lands there is nothing to combine.
+Pinned by a test that asserts the count is twelve **and says to update it with a
+reason when `G15` lands, not to delete it.**
+
+  **A measured width exists on the record and is NOT registered, which is
+  exactly `G15`'s scope and not this row's.** The dispositions table records that
+  slippage and impact zeros are *"nearly right for CRYPTO (bounded under 1
+  bps/side by our own 51,044 quotes)"*. That bound is in the ledger, not in the
+  schedule, and registering it is a cost act. Declaring crypto's widths
+  unmeasured is therefore correct **as the registry stands**, and the gap between
+  "measured on the record" and "registered" is named here rather than closed by
+  helping myself to the figure.
+
+### WHAT I ADDED BEYOND THE PIN, AND THE ASYMMETRY THAT MAKES IT SAFE
+
+An all-or-nothing width would leave the surface with nothing but a point for
+every instrument the estate holds. So a band also carries a **FLOOR**: the
+quadrature of the widths that ARE measured, and `worst_case_floor_bps` =
+`point + floor`.
+
+**A floor can justify a REJECT and can never justify an ACCEPT.** If even the
+measured part of the width already puts cost above the edge, the answer is no and
+no further measurement can change it; if it does not, nothing follows, because
+the unmeasured part could be any size. It is named `floor` rather than `worst` so
+a reader cannot mistake one for the other, and `--plant-floor-as-worst` returns
+it from `worst_case_bps` and must go RED.
+
+Concretely: AMD's floor is `point + 21.43` because its spread band is measured,
+while BTC-USD's floor is its point exactly, because not one of its widths is.
+
+### THE GATE, AND WHY REAL DATA COULD NOT HAVE CHECKED THIS
+
+Since all twelve schedules are unresolved, **the live registry exercises one
+branch of this module and never the other** — no resolved band, no computed worst
+case, no `contains()` answer. `scripts/mc_cost_surface.py` draws random subsets
+of the four banded components as unmeasured: over 1,200 worlds, **260 resolved and
+940 unresolved bands**, and it prints a WARNING if only one branch was drawn
+rather than reporting a pass over half the module. Five invariants; three plants,
+each RED on all 940 unresolved worlds:
+
+      --plant-zero-width-as-measured   treats an undeclared width as 0.0 and
+                                       resolves. **This is the live defect.**
+      --plant-floor-as-worst           a lower bound used as an upper one
+      --plant-partial-band             combines only the measured widths and
+                                       calls the band whole
+
+### A SORTED-LIST GUARD CAUGHT ME
+
+`test_the_fingerprint_is_sorted_and_deduplicated` in the decline-staleness suite
+went red: I inserted `execution/cost_surface.py` after `cost_registry.py`, and
+`cost_schedule_config` sorts between them. Corrected, and recorded because it is
+the second time today a guard in that file caught a mechanical slip rather than a
+claim — the first being the seventh re-read's own trigger.
+
+RULINGS: none. Nothing here registers a figure. **Two things are surfaced and not
+taken:** the crypto slippage/impact bound that exists on the record but not in
+the registry (`G15`), and the fact that no consumer reads the band yet (`G09`).
+
+FILES. `adaptive_apex/execution/cost_surface.py` (new — `surface`, `CostBand`,
+`Width`); `adaptive_apex/execution/cost_registry.py`
+(`CostSchedule.unmeasured_uncertainty` and its declaration on all seven
+builders); `tests/test_cost_surface.py` (new — 21 tests);
+`scripts/mc_cost_surface.py` (new — 5 invariants, 3 plants);
+`adaptive_apex/scenarios/decline_staleness.py` (eighth dated re-read of the day,
+harvest NIL); vault `05-build/open-items.md` (`G08` BUILT);
+`MILESTONE_LEDGER.md` (this addendum).
