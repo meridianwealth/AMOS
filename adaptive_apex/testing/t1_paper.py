@@ -59,7 +59,14 @@ from adaptive_apex.testing.telemetry_store import write_trade
 #: R1 — equity: the measured IBKR interim (5.51bps/side, live
 #: 2026-08-21); crypto: the conservative registered Kraken schedule
 #: (80bps/side taker, v2).
-SIDE_COST = {"equity": 5.51 / 1e4, "crypto": 80.0 / 1e4}
+#: `SIDE_COST` was DELETED here by `G13 CP-ASSET-CLASS` (2026-09-26, ledger
+#: addendum 438), not shadowed. It was a TWO-class table — equity and crypto —
+#: duplicating `testing/asset_access.SIDE_COST_BY_CLASS`, which carries fx as
+#: well. The pairing of that table with a two-way ternary in
+#: `scripts/t1_paper_run.py` charged the three registered fx crosses in the
+#: paper book EQUITY cost at 5.51 bps/side against fx's 29.45 — a 5.34x
+#: under-charge across four strategy slots. There is one table now, and
+#: `tests/test_asset_class_authority.py` asserts this name is absent.
 
 #: T-R8's ruling reference, verbatim — what the ledger's gate demands.
 EXCHANGE_RATE_RULING = ("T-R8, amos_testing_loop_v3 (ratified with "

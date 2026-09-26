@@ -70,7 +70,10 @@ from adaptive_apex.execution.impact_estimate import (      # noqa: E402
     piecewise_impact_bps, walk_the_book)
 from adaptive_apex.testing.asset_access import (           # noqa: E402
     SIDE_COST_BY_CLASS, asset_class_of)
-from adaptive_apex.testing.t1_paper import SIDE_COST       # noqa: E402
+#: `G13 CP-ASSET-CLASS` (addendum 438): `t1_paper.SIDE_COST` was DELETED,
+#: so this break-test reads the one remaining table. The figures it
+#: reported for equity and crypto are unchanged — the two tables agreed
+#: on both classes; they differed only in that the deleted one had no fx.
 
 OUT = REPO / "artifacts" / "break_paper_defects_3_to_13.json"
 
@@ -105,8 +108,7 @@ def main() -> int:
         paper_cls = "crypto" if inst.endswith(".CC") else (
             "equity" if asset_class_of(inst) in (None, "equity") else
             asset_class_of(inst))
-        paper = 2 * (SIDE_COST.get(paper_cls) or
-                     SIDE_COST_BY_CLASS.get(paper_cls) or 0.0) * 1e4
+        paper = 2 * (SIDE_COST_BY_CLASS.get(paper_cls) or 0.0) * 1e4
         registry = None
         if s is not None:
             try:

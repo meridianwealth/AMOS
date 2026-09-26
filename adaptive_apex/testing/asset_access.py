@@ -67,7 +67,39 @@ class Blocked:
     reason: str
 
 
-def asset_class_of(instrument: str) -> Optional[str]:
+_REGISTERED_CLASSES: Optional[dict] = None
+
+
+def registered_classes(*, registry=None) -> dict:
+    """instrument_id -> the class its own cost schedule DECLARES.
+
+    `G13 CP-ASSET-CLASS`. Built from `build_default_registry()`, which is pure
+    code rather than I/O, and cached because it cannot change within a process.
+    A registry may be injected for a test or for a config-declared schedule;
+    `config/cost_schedules.yaml` ships empty, so nothing is missing today and
+    that limitation is stated rather than hidden.
+
+    A schedule that declares no class is skipped rather than guessed at.
+    """
+    global _REGISTERED_CLASSES
+    if registry is not None:
+        return {s.instrument_id: s.asset_class for s in registry.schedules
+                if s.asset_class}
+    if _REGISTERED_CLASSES is None:
+        from adaptive_apex.execution.cost_registry import build_default_registry
+        _REGISTERED_CLASSES = {
+            s.instrument_id: s.asset_class
+            for s in build_default_registry().schedules if s.asset_class}
+    return _REGISTERED_CLASSES
+
+
+def class_from_suffix(instrument: str) -> Optional[str]:
+    """The vendor-suffix parse, unchanged, for an instrument nobody has priced.
+
+    Kept and named, because it is what classifies the 120 targeted instruments
+    the registry does not cover (addendum 436). It is a fallback and not the
+    authority: a suffix is a spelling, and class is a property of the asset.
+    """
     inst = (instrument or "").upper()
     if inst.endswith(".CC"):
         return "crypto"
@@ -78,6 +110,35 @@ def asset_class_of(instrument: str) -> Optional[str]:
     if "." in inst:  # exchange-suffixed ticker (.US, .LSE, ...)
         return "equity"
     return None  # unresolvable — the caller blocks, never guesses
+
+
+def asset_class_of(instrument: str, *, registry=None) -> Optional[str]:
+    """The instrument's class: **its SCHEDULE first, then the suffix parse.**
+
+    `G13 CP-ASSET-CLASS` (2026-09-26, ledger addendum 438). Measured before the
+    change: the estate held two classifiers of different arity and they disagree
+    on live paper instruments.
+
+      * `scripts/t1_paper_run.py` carried a TWO-way ternary, `"crypto" if
+        inst.endswith(".CC") else "equity"`, so the three registered fx crosses
+        in the paper book were charged EQUITY at 5.51 bps/side against fx's
+        29.45 — a **5.34x under-charge across four strategy slots**, measured off
+        `data/tester/registry.jsonl`.
+      * the four-way suffix parse is right about those and returns **None for
+        `ISUS`**, which carries no suffix, so it would BLOCK an instrument the
+        registry has priced since 2026-07-31.
+
+    Neither can be right on its own, because **class is a property of the
+    instrument and not of the spelling of its ticker.** So a registered schedule
+    is the authority and the suffix is the fallback. An instrument that is
+    neither registered nor suffixed still returns None and the caller still
+    blocks — *"a guessed class is a guessed fee"*, unchanged.
+    """
+    declared = registered_classes(registry=registry).get(
+        (instrument or "").strip())
+    if declared:
+        return declared
+    return class_from_suffix(instrument)
 
 
 def resolve_access(instrument: str, interval: str, *, fetched_on: str):

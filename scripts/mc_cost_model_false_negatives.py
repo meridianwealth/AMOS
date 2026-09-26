@@ -223,7 +223,7 @@ def main() -> int:
         ("A_creation_judge_flat_today", model_a,
          "one flat constant per class (loop_background CLASS_COST)"),
         ("B_paper_engine_flat_today", model_b,
-         "5.51 bps/side equity, 80 crypto (t1_paper SIDE_COST)"),
+         "5.51 bps/side equity, 80 crypto (asset_access SIDE_COST_BY_CLASS; t1_paper SIDE_COST deleted by G13)"),
         ("C_registry_as_registered_taker", model_c,
          "per instrument and size; Kraken's only schedule is TAKER"),
         ("D_registry_plus_maker_schedule", model_d,

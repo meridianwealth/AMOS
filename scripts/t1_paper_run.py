@@ -21,12 +21,13 @@ sys.path.insert(0, str(REPO))
 import scripts.run_specifications as rs                       # noqa: E402
 from adaptive_apex.data_vendors.market_data import get_daily  # noqa: E402
 from adaptive_apex.testing.asset_access import (              # noqa: E402
-    Blocked, leg_key, legs_of, resolve_access)
+    SIDE_COST_BY_CLASS, Blocked, asset_class_of, leg_key, legs_of,
+    resolve_access)
 from adaptive_apex.testing.grey_writer import (               # noqa: E402
     GreyBoundary, write_grey)
 from adaptive_apex.testing.t0_parity import SERIES_SPEC       # noqa: E402
 from adaptive_apex.testing.t1_paper import (                  # noqa: E402
-    SIDE_COST, paper_running_score, running_score_field, step_paper)
+    paper_running_score, running_score_field, step_paper)
 from adaptive_apex.testing.telemetry_store import write_period  # noqa: E402
 from adaptive_apex.research.forward_feedback import (         # noqa: E402
     RunningScoreLedger)
@@ -43,7 +44,10 @@ BOOK = REPO / "Adaptive_Apex_Strategy_Scorecard_Final_3.xlsx"
 PASSES = REPO / "data" / "loop_state" / "bg_passes.jsonl"
 T2_STATUS = REPO / "data" / "tester" / "t2_status.json"
 LOOP_PROGRESS = REPO / "data" / "tester" / "loop_progress.jsonl"
-VENUE_BY_CLASS = {"crypto": "kraken", "equity": "ibkr"}
+#: `G13`: fx added. The three fx crosses are registered at ibkr
+#: (`cost_registry.fx_cross_ibkr_interim`), and with the two-way ternary
+#: gone they now resolve as fx rather than silently as equity.
+VENUE_BY_CLASS = {"crypto": "kraken", "equity": "ibkr", "fx": "ibkr"}
 
 
 def main() -> None:
@@ -86,10 +90,25 @@ def main() -> None:
         leg_results = []
         for inst in legs:
             if interval == "1d" and inst in SERIES_SPEC:
-                cls = "crypto" if inst.endswith(".CC") else "equity"
-                access = (cls, SIDE_COST[cls], get_daily(
-                    dict(SERIES_SPEC[inst], source="eodhd"),
-                    fetched_on=args.fetched_on))
+                # `G13 CP-ASSET-CLASS` (2026-09-26, addendum 438). This read
+                #     cls = "crypto" if inst.endswith(".CC") else "equity"
+                # a TWO-way ternary that called everything non-crypto equity, so
+                # the three registered fx crosses were charged 5.51 bps/side
+                # instead of 29.45 — 5.34x under, across four strategy slots.
+                # `asset_class_of` now asks the instrument's own SCHEDULE first,
+                # so ISUS and BTC-USD resolve although neither carries a vendor
+                # suffix, and an unclassifiable instrument BLOCKS rather than
+                # defaulting to equity.
+                cls = asset_class_of(inst)
+                side_cost = SIDE_COST_BY_CLASS.get(cls or "")
+                if cls is None or side_cost is None:
+                    access = Blocked(
+                        f"class unresolved or cost absent for {inst!r} "
+                        f"(class={cls!r}) — a guessed class is a guessed fee")
+                else:
+                    access = (cls, side_cost, get_daily(
+                        dict(SERIES_SPEC[inst], source="eodhd"),
+                        fetched_on=args.fetched_on))
             else:
                 access = resolve_access(inst, interval,
                                         fetched_on=args.fetched_on)
@@ -131,7 +150,8 @@ def main() -> None:
                      if row["strategy_id"] in leg_keys]
         score = paper_running_score(eq_points)
         period_end = r["last_date"] or args.fetched_on
-        cls0 = "crypto" if legs[0].endswith(".CC") else "equity"
+        # `G13`: the second copy of the same two-way ternary.
+        cls0 = asset_class_of(legs[0])
         rate, ruling_ref, replaced = rate_for(
             t2_status, family=family, venue=VENUE_BY_CLASS.get(cls0, "?"))
         c_score, judged_on = creation_of.get(sid, (None, None))

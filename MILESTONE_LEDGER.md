@@ -51413,3 +51413,102 @@ survives only inside the comment that records it);
 `scripts/mc_impact_import.py` (new — 5 invariants, 3 plants); vault
 `05-build/open-items.md` (`G12` BUILT, and its pin's unverifiability recorded);
 `MILESTONE_LEDGER.md` (this addendum).
+
+---
+
+## Addendum 438 — `G13 CP-ASSET-CLASS` BUILT: a schedule declares its own class, and the two-way ternary was under-charging three registered fx crosses by 5.34x across four live paper slots. The four-way parser it would have been replaced by cannot classify BTC-USD, XRP-USD or ISUS at all (2026-09-26)
+
+Continues the session of addenda 431–437.
+
+**SUITE: 5,432 collected / 5,425 passed / 7 skipped / 0 failed**, against **5,414 / 5,407 / 7 / 0** before this row. The delta is the eighteen tests added here, and **no existing test was pinning the wrong fx cost** — which is itself worth recording: the 5.34x under-charge had no guard at all.
+
+### THE GAP, NAMED BEFORE BUILDING (R3), AND BOTH CLASSIFIERS WERE WRONG
+
+The estate held **two** classifiers of different arity:
+
+      scripts/t1_paper_run.py   "crypto" if inst.endswith(".CC") else "equity"
+                                a TWO-way ternary, in two places
+      testing/asset_access      asset_class_of, the four-way vendor-suffix parse
+                                (.CC, .FOREX, .COMM, any other dot)
+
+**Measured off `data/tester/registry.jsonl`, the ternary mis-classifies four of
+the paper book's strategy slots.** Three registered fx crosses — `CHFSGD.FOREX`,
+`CHFZAR.FOREX` and `MXNZAR.FOREX` — were charged EQUITY at **5.51 bps/side**
+against fx's **29.45**: a **5.34x under-charge on live paper strategies.** That is
+the defect, and it is not hypothetical.
+
+**AND THE PARSER THAT WOULD HAVE REPLACED IT IS ALSO WRONG.** It returns **None
+for `BTC-USD`, `XRP-USD` and `ISUS`** — none of which carries a vendor suffix.
+Those are the estate's **two ratified `traded_universe` members** and its one
+registered equity, and `resolve_access` BLOCKS on a None class: *"a guessed class
+is a guessed fee"*. So deleting the ternary on its own would have blocked ISUS
+today and both crypto majors the moment the tester reached them.
+
+  **That is why the row's pin names BOTH instruments** — *"both `BTC-USD` and
+  `ISUS` resolve without `asset_class_of`"*. Read before the build it looks like
+  an arbitrary pair; measured, it is precisely the set the suffix parse cannot
+  see. **The ternary was papering over the parser's blind spot**, and each was
+  covering for the other's failure.
+
+### THE RESOLUTION, AND WHY NEITHER CLASSIFIER COULD BE THE ANSWER
+
+**Class is a property of the instrument, not of the spelling of its ticker.** So:
+
+  * `CostSchedule.asset_class` — declared per schedule, on all seven builders,
+    crypto / equity / fx. Where a schedule exists it is the AUTHORITY.
+  * `asset_class_of` asks the schedule first and the suffix second. `ISUS`,
+    `BTC-USD` and `XRP-USD` now resolve; nothing else changes.
+  * `class_from_suffix` is named and kept, because it is what classifies **the
+    120 targeted instruments the registry does not cover** (addendum 436).
+  * neither → still `None`, and the caller still blocks. Unchanged.
+
+**DELETED, not shadowed:** `testing/t1_paper.SIDE_COST` (a two-class table
+duplicating `asset_access.SIDE_COST_BY_CLASS`, which carries fx as well) and both
+copies of the ternary. Their absence is asserted three ways — the attribute is
+gone, no live line contains the expression, and nothing imports the name.
+`VENUE_BY_CLASS` gains fx mapped to ibkr, because with the ternary gone the
+crosses resolve as fx and a venue of `?` would have been a fresh silent gap.
+
+### THE GATE FOUND THAT PRECEDENCE WAS UNOBSERVABLE, WHICH IS A REAL FINDING
+
+`--plant-suffix-first` **did not fire.** The reason is not a bug in the plant's
+wiring: **wherever a schedule and a suffix both answer, they AGREE today** — which
+a test asserts directly. So "schedule first" and "suffix first" were
+observationally identical, and the plant was incoherent in the same way an
+earlier gate's `--plant-approx` was (addendum 431).
+
+**Closed by constructing the disagreement, and it is not hypothetical.**
+`PAXG-USD` and `XAUT-USD` sit on the live targeting table and are tokenised
+GOLD: the ticker looks crypto and the asset is a commodity. A schedule is the
+only thing that can say so. The gate now draws such cases — 311 of 2,000 — and
+`--plant-suffix-first` fails I1 on exactly those. A warning prints if none is
+drawn, because without one I1 says nothing about precedence.
+
+The gate also REPORTS how wrong the retired ternary was on the drawn population
+rather than asserting it was bad: **60.3% disagreement**. Three plants fire;
+`--plant-two-way-ternary` (the retired classifier, restored) fails I1, I2, I3 and
+I5.
+
+### THE COST CONSEQUENCE, STATED PLAINLY
+
+**The three fx crosses in the paper book will now be charged 29.45 bps/side
+instead of 5.51.** That is a 5.34x increase on four strategy slots, and it is a
+correction rather than a change of policy: the crosses are registered at those
+figures and were being charged another class's rate. Their forward evidence was
+accumulated under the lower number, so **the four affected strategies' paper
+results were flattered and their re-reading belongs to the re-scoring STAGE**
+(R3), not to this row.
+
+RULINGS: none. No registered figure moves; what changes is which registered
+figure a paper fill is charged.
+
+FILES. `adaptive_apex/execution/cost_registry.py` (`CostSchedule.asset_class`,
+declared on all seven builders); `adaptive_apex/testing/asset_access.py`
+(`registered_classes`, `class_from_suffix`, `asset_class_of` re-ordered);
+`adaptive_apex/testing/t1_paper.py` (the two-class table deleted, the deletion
+recorded in place); `scripts/t1_paper_run.py` (both ternaries gone, fx venue
+declared); `scripts/break_paper_defects_3_to_13.py` and
+`scripts/mc_cost_model_false_negatives.py` (re-pointed off the deleted name);
+`tests/test_asset_class_authority.py` (new — 18 tests);
+`scripts/mc_asset_class.py` (new — 5 invariants, 3 plants); vault
+`05-build/open-items.md` (`G13` BUILT); `MILESTONE_LEDGER.md` (this addendum).

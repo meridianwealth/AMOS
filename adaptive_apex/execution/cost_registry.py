@@ -243,6 +243,28 @@ class CostSchedule:
     #: schedule is a measurement", which is why each builder declares its own.
     unmeasured_uncertainty: tuple = ()
 
+    #: WHAT CLASS OF ASSET THIS IS, declared by the schedule rather than parsed
+    #: off the symbol. `G13 CP-ASSET-CLASS` (2026-09-26, ledger addendum 438).
+    #:
+    #: **Measured before building: the estate had TWO classifiers of different
+    #: arity and they disagree on live paper instruments.**
+    #:   `scripts/t1_paper_run.py` carried `"crypto" if inst.endswith(".CC")
+    #:   else "equity"` — a TWO-way ternary, so the three registered fx crosses
+    #:   in the paper book were charged EQUITY at 5.51 bps/side instead of fx at
+    #:   29.45, a **5.34x under-charge across four strategy slots**.
+    #:   `testing/asset_access.asset_class_of` is the four-way suffix parser and
+    #:   is right about those — but returns None for `ISUS`, which has no
+    #:   suffix at all, so it would BLOCK an instrument the registry has priced
+    #:   since 2026-07-31.
+    #:
+    #: Neither classifier can be right, because **class is a property of the
+    #: instrument and not of the spelling of its ticker.** Where a schedule
+    #: exists it is the authority; the suffix parse remains for instruments the
+    #: registry does not cover, which is 120 of 120 targeted rows (addendum
+    #: 436). Empty means "this schedule has not declared one" and is never
+    #: guessed from the id.
+    asset_class: str = ""
+
     @property
     def needs_share_price(self) -> bool:
         return (self.commission_per_share_usd > 0 or self.venue_per_share_usd > 0
@@ -655,6 +677,7 @@ def kraken_btc_usd_spot_taker() -> CostSchedule:
         #: Its own gaps: "spread_cost, slippage and market_impact are
         #: not separately measured ... prices exchange commission only".
         unmeasured_uncertainty=("spread_cost", "slippage", "market_impact"),
+        asset_class="crypto",
     )
 
 
@@ -693,6 +716,7 @@ def kraken_btc_usd_spot_taker_v2() -> CostSchedule:
         #: Its own gaps: "spread_cost, slippage and market_impact are
         #: not separately measured ... prices exchange commission only".
         unmeasured_uncertainty=("spread_cost", "slippage", "market_impact"),
+        asset_class="crypto",
     )
 
 
@@ -773,6 +797,7 @@ def kraken_xrp_usd_spot_taker():
         #: Its own gaps: "spread_cost, slippage and market_impact are
         #: not separately measured ... prices exchange commission only".
         unmeasured_uncertainty=("spread_cost", "slippage", "market_impact"),
+        asset_class="crypto",
     )
 
 
@@ -893,6 +918,7 @@ def isus_ibkr_tiered_interim() -> CostSchedule:
         #: Its own gaps: "Interim, unmeasured schedule"; the 20bps spread
         #: is a placeholder and slippage and impact were never measured.
         unmeasured_uncertainty=("spread_cost", "slippage", "market_impact"),
+        asset_class="equity",
     )
 
 
@@ -927,6 +953,7 @@ def isus_ibkr_interim() -> CostSchedule:
         #: Its own gaps: "Interim, unmeasured schedule"; the 20bps spread
         #: is a placeholder and slippage and impact were never measured.
         unmeasured_uncertainty=("spread_cost", "slippage", "market_impact"),
+        asset_class="equity",
     )
 
 
@@ -1017,6 +1044,7 @@ def fx_cross_ibkr_interim(instrument_id: str,
         #: Its own gaps: the spread is Corwin-Schultz at DAILY inputs and
         #: that estimator is REFUTED at this frequency (addendum 405).
         unmeasured_uncertainty=("spread_cost", "slippage", "market_impact"),
+        asset_class="fx",
     )
 
 
@@ -1131,6 +1159,7 @@ def us_equity_ibkr_tiered(instrument_id: str, spread_bps: float,
         #: spread_cost is NOT listed: Roll-15m is recorded as its band,
         #: measured. Slippage and impact are zero and never measured.
         unmeasured_uncertainty=("slippage", "market_impact"),
+        asset_class="equity",
         commission_per_share_usd=IBKR_US_TIERED_PER_SHARE_USD,
         commission_min_usd=IBKR_US_TIERED_MIN_USD,
         commission_max_frac=IBKR_US_TIERED_MAX_FRAC,
