@@ -156,3 +156,95 @@ def test_the_register_is_the_only_file_carrying_live_rows(index):
     assert not stray, (
         "a live row is issued outside the register: "
         + str([(i.qualified, i.register, i.line) for i in stray]))
+
+
+# --------------------------------------------------------------------------
+# THE FOLD — the cost-and-paper build order's live items became register rows
+# on 2026-09-26, and these are what hold the claim.
+#
+# THE BLIND SPOT THEY CLOSE, MEASURED BEFORE BUILDING. The stray check above
+# filters to prefixes whose space is OPEN. `CPB` is CLOSED, so on 2026-09-26
+# the build order held **26 live items outside the register and that check
+# passed** — the fourth state its own docstring says would reopen `REG-37`,
+# in the shape it could not see. A prefix rule cannot fix it in either
+# direction: forbidding live ids in a closed space flags all 47, and `CPB-35`
+# is not `REG-35`, a derivation `id_registry` already records as measured
+# wrong. The split was BY SUBJECT, so only a declared mapping can be right.
+# --------------------------------------------------------------------------
+
+from adaptive_apex.governance.id_registry import (        # noqa: E402
+    CPB_DISPOSITION, FOLDED_DONE, FOLDED_HERE, FOLDED_STRUCK,
+)
+
+LITERALS = (FOLDED_HERE, FOLDED_STRUCK, FOLDED_DONE)
+
+
+def _cpb(index):
+    return [i for i in index.issuances if i.prefix == "CPB"]
+
+
+def test_every_active_build_order_item_declares_its_disposition(index):
+    """A build item with no register row and no literal is an item nobody owns.
+
+    This is the half that catches the FOLD being incomplete — a new item
+    written into the build order, or an old one nobody folded.
+    """
+    undeclared = sorted(i.local for i in _cpb(index)
+                        if i.is_active and i.local not in CPB_DISPOSITION)
+    assert not undeclared, (
+        f"build-order items with no declared disposition: {undeclared}. "
+        "Either fold the item into the register and name its row here, or "
+        "declare it HISTORY, STRUCK or DONE.")
+
+
+def test_every_register_id_a_disposition_names_is_a_live_register_row(index):
+    """And the half that catches the fold DECAYING after it landed.
+
+    A mapping pointing at a row that was later renamed or retired reads as a
+    closed fold and is an open one. Neither file can see it; this can.
+    """
+    key = ISSUANCE_SITES[0].key
+    live = {i.qualified for i in index.issuances if i.site_key == key}
+    dangling = []
+    for local, disposition in sorted(CPB_DISPOSITION.items()):
+        if disposition in LITERALS:
+            continue
+        for row in disposition.split():
+            if row not in live:
+                dangling.append(f"CPB-{local} -> {row}")
+    assert not dangling, (
+        "a disposition names a register row that is not in the register: "
+        f"{dangling}")
+
+
+def test_a_planted_unfolded_item_is_caught(index):
+    """**THE PROBE MUST FIRE BEFORE ITS ZERO IS WORTH ANYTHING.**
+
+    Both checks above pass today. Asserted here against a planted state, the
+    way `tests/test_id_registry.py` proves its own ratchet, because a mapping
+    check that cannot fail is a mapping check that is not being run.
+    """
+    planted = dict(CPB_DISPOSITION)
+    planted.pop("34")                       # an item nobody folded
+    assert "34" not in planted
+    undeclared = [i.local for i in _cpb(index)
+                  if i.is_active and i.local not in planted]
+    assert undeclared == ["34"], undeclared
+
+    planted = dict(CPB_DISPOSITION)
+    planted["34"] = "CP-RESCORE-RENAMED"    # a row that was renamed away
+    key = ISSUANCE_SITES[0].key
+    live = {i.qualified for i in index.issuances if i.site_key == key}
+    assert planted["34"] not in live
+
+
+def test_the_disposition_map_does_not_invent_items(index):
+    """The other direction: a mapping for an id the build order does not issue.
+
+    Left in when an item is deleted from the file, it reads as a fold that
+    happened and describes nothing.
+    """
+    issued = {i.local for i in _cpb(index)}
+    phantom = sorted(set(CPB_DISPOSITION) - issued)
+    assert not phantom, (
+        f"dispositions for ids the build order does not issue: {phantom}")

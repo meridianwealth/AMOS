@@ -32,12 +32,28 @@ import argparse
 import sys
 from pathlib import Path
 
+#: **The registers carry emoji, and Windows stdout does not.** `--check 33`
+#: resolved `CPB-33` correctly and then died printing it:
+#: `UnicodeEncodeError: 'charmap' codec can't encode character '💱'`
+#: (the 💱 of the currency-spreads heading) under the cp1252 console codepage.
+#: Every heading in `cost-and-paper-build-order.md` carries one, so the tool
+#: CLAUDE.md names for *"what an id MEANS"* crashed on the majority of the
+#: very ids it exists to resolve. Reconfigured rather than stripped: the text
+#: printed is the register's own, and a replacement character is an honest
+#: rendering where dropping the line would be a silent omission.
+for _stream in (sys.stdout, sys.stderr):                       # pragma: no cover
+    try:
+        _stream.reconfigure(encoding="utf-8", errors="replace")
+    except (AttributeError, OSError, ValueError):
+        pass
+
 REPO_ROOT = Path(__file__).resolve().parents[1]
 if str(REPO_ROOT) not in sys.path:                             # pragma: no cover
     sys.path.insert(0, str(REPO_ROOT))
 
 from adaptive_apex.governance.id_registry import (              # noqa: E402
-    DEFAULT_VAULT, NAMESPACES, SpaceStatus, build_index,
+    CPB_DISPOSITION, DEFAULT_VAULT, FOLDED_DONE, FOLDED_HERE, FOLDED_STRUCK,
+    NAMESPACES, SpaceStatus, build_index,
 )
 
 
@@ -64,6 +80,20 @@ def cmd_check(index, token: str) -> int:
               f"   written as {i.local!r}"
               f"{'' if i.qualified_at_source else '  (BARE at source)'}")
         print(f"      {i.text}")
+        if i.prefix == "CPB":
+            # **WHERE THE WORK ACTUALLY LIVES NOW.** The build order is a
+            # VIEW, so resolving one of its ids and stopping there sends a
+            # reader to a file that owns nothing. Printed from the declared
+            # map rather than restated here: one fact, one place.
+            d = CPB_DISPOSITION.get(i.local)
+            if d is None:
+                print("      REGISTER ROW: none declared — this item is not"
+                      " folded, which tests/test_one_register.py refuses")
+            elif d in (FOLDED_HERE, FOLDED_STRUCK, FOLDED_DONE):
+                print(f"      REGISTER ROW: {d} — no row is owed")
+            else:
+                print(f"      REGISTER ROW: {d}"
+                      "   <- act on this, not on the build order")
     if len({i.qualified for i in hits}) > 1:
         _rule("AMBIGUOUS — and this tool will not pick")
         print("  More than one space issues this token. Read the rows above")

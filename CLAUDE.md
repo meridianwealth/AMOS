@@ -692,3 +692,27 @@ governance act and not engineering's. Pins:
 `tests/test_cost_registry_xrp.py`; the guard count in
 `tests/test_cost_registry_conformance.py` moves eleven to twelve. Ledger
 addendum 425 is the record.
+
+*Dated note, 2026-09-26 (append, not a table edit — it completes the
+2026-09-25 addition above rather than adding a pointer):* the cost-and-paper
+build order's live items are now **rows in the one register**. Its four
+readiness tables — READY NOW, blocked-on-a-ruling, blocked-on-the-login,
+blocked-on-a-re-scoring-stage — and its fx step table were folded on this
+date, so the 2026-09-23 pointer above, reading *"What is READY to build right
+now, what is blocked, and on WHAT?"*, is answered by
+`tools/register.py` over vault `05-build/open-items.md` and **not** by that
+file. The build order remains what its own first lines call it, a VIEW, and is
+read for its REASONING: what a figure was measured against, why a step is
+ordered where it is, what a gate refused.
+
+**Its ids are qualified `CPB-` as of the same date, and the local part is
+unchanged** — `CPB-33` is item 33. Before this, `tools/id_namespace.py
+--check 28` returned only the LEGACY row 28 and `--check 10` only the RETIRED
+row 10, so a session resolving "item 28" got a confident answer from a
+different register; that is the defect which made `REG-35c` read as having no
+blocker at all. **Which register row now owns a given build item is declared
+in `adaptive_apex/governance/id_registry.py`'s `CPB_DISPOSITION` and printed
+by `--check`** — never restated in either markdown file, and held by
+`tests/test_one_register.py` in both directions: an unfolded item and a
+disposition naming a row that no longer exists both fail. Ledger addendum 430
+is the record.

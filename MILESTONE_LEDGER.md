@@ -50129,3 +50129,173 @@ remains live in `cost-and-paper-build-order.md`.
 
 FILES. `MILESTONE_LEDGER.md` (this addendum). The vault build order was
 reverted and is unchanged from its committed state.
+
+*Dated repair, 2026-09-26 (append, not an edit to the section above):* this
+addendum wrote its rulings as the markdown heading `### RULINGS` followed by
+prose, and `tests/test_done_index.py`'s `RULINGS_LINE` is line-anchored
+(`^RULINGS[.:]`) because a generator can only read a seam, not a heading. So
+the suite has been RED since commit `1bad80d` on one assertion —
+`test_every_addendum_from_the_baseline_carries_rulings_and_files`, reading
+`assert not ['429: no RULINGS line']`. **The heading is left standing rather
+than re-spelled: striking it could not have cleared the failure, because the
+check needs a line that MATCHES and a strike adds none.** Same reasoning, and
+the same remedy, as CLAUDE.md's 2026-09-19 correction of the backticked spans
+the stale-claims checker refused. No claim changes; 429 remains a record of a
+reverted transformation.
+
+RULINGS: none. Nothing is claimed built; the `CPB-` transformation is
+reverted and the `REG-35c` id collision remains live in
+`cost-and-paper-build-order.md`.
+
+FILES. `MILESTONE_LEDGER.md` (this dated repair only).
+
+---
+
+## Addendum 430 — THE COST-AND-PAPER BUILD ORDER IS FOLDED INTO THE ONE REGISTER: 26 rows, its ids qualified `CPB-`, and the check that was structurally blind to all of it (2026-09-26)
+
+Hussain, 2026-09-26: *"what i'm trying to do is I need to fold the cost-paper
+build order in the register and we need to finish this off as well. creata a
+plan to seamlessly fold it in the register. I need the ids normalised,
+highlight any contradictions or any other issues that the cost paper build
+order might cause before we actually fold it in"*
+
+**SUITE: 5,258 collected / 5,251 passed / 7 skipped / 0 failed**, against a baseline of **5,254 collected / 5,246 passed / 7 skipped / 1 FAILED**. The delta is the four tests added here plus the repaired assertion — nothing else moved.
+
+The baseline run found the suite **already RED** on one assertion from commit
+`1bad80d`: addendum 429 wrote its rulings as a `###` heading, and
+`test_done_index.py`'s `RULINGS_LINE` is line-anchored, so
+`test_every_addendum_from_the_baseline_carries_rulings_and_files` read
+`assert not ['429: no RULINGS line']`. Repaired by a dated append to 429
+rather than by re-spelling the heading: **a strike could not have cleared it,
+because the check needs a line that MATCHES and a strike adds none.** Same
+reasoning as CLAUDE.md's 2026-09-19 correction of the backticked spans.
+
+### WHAT WAS FOLDED, AND WHAT WAS ALREADY THERE
+
+**MEASURED BEFORE BUILDING: the register held sixteen `CP-` rows and not one
+was from this build order.** They are the health, data-quality, vendor and
+quote rows. The cost surface, the fx re-registration, the re-scoring stage,
+the relook and the login measurements had **zero rows** — a grep across
+`open-items.md` for `cost surface`, `step_paper` and `cost_surface` returned 0.
+Items 35-39 were folded long ago as `REG-*`, `HC-39*`, `GOV-37b` and `M14-38`;
+1-34 were not.
+
+26 rows appended, **in existing groups so that not one row was renumbered**:
+`G05`-`G24` engineering, `X17`-`X18` Hussain's, `Y04`-`Y07` after the login.
+Addendum 410 argues every `A01`-`Z02` position individually, so inserting
+mid-sequence would have broken that argument silently. No test asserts `Seq`
+sorts or is unique, which makes renumbering mechanically free and semantically
+destructive — the reason it was not done.
+
+Engineering-startable rows went from **one** (`HC-DQ-6`) to **ten**.
+
+### FOUR CONTRADICTIONS, EACH WITH ITS FILE AND ITS QUOTE (R4's form)
+
+  1. **`CPB-1` MEANS THREE THINGS IN ONE FILE.** Addendum 363 heads its own
+     steps `### BUILD STEPS, in order`; the build order's READY NOW table reads
+     `| **1–7** | The cost surface's plumbing… | 363 |`; its STRUCK list reads
+     `| Items 1, 2, 3 of the original queue | three views of one build;
+     superseded by the cost surface | 363 |`; and its dispositions table reads
+     `| 1 | Paper cost is size-blind | Candidate D, build item 10 |`. So `1` is
+     a cost-surface step, a struck queue item and a disposition ordinal, all
+     citing the same addendum. **Recorded, not resolved:** disposition 3 reads
+     *"Closed by items 8–10"*, a range spanning two mintings, so the file
+     already conflates them and deciding which addendum owns each token would
+     be re-adjudication rather than parsing.
+
+  2. **ITEMS 1-30 WERE INVISIBLE TO THE ID REGISTRY.** Only 31-39 carry section
+     headings, and `ISSUANCE_SITES` declared four sites in that file, none of
+     them the tables holding 1-30. Measured: `--check 10` returned **only**
+     `RET-10`, `--check 16` only `LEG-16`, `--check 28` only `LEG-28`. That is
+     `REG-35c`'s own defect — a reader resolving an id in whichever file they
+     happen to be in — still live across the whole range, inside the module
+     built to end it. Five sites are now declared; the two local-ordinal tables
+     are declared as NOT sites, with the reason.
+
+  3. **THE ONE-REGISTER CHECK WAS STRUCTURALLY BLIND TO THE ENTIRE FOLD.**
+     `test_the_register_is_the_only_file_carrying_live_rows` filters strays to
+     prefixes whose space is OPEN. `CPB` is CLOSED, so the build order held
+     **26 live items outside the register and that test passed** — the fourth
+     state its own docstring says would reopen `REG-37`, in the one shape it
+     could not see. Closed by `CPB_DISPOSITION`, below.
+
+  4. **THREE ROWS WOULD HAVE DOUBLE-ISSUED OR MIS-OWNED.** `CPB-34`'s
+     breach-class case is already `X06 CP-J13`, whose blocked-on cell cites
+     *"item 34 rule 3"* verbatim — so `CP-RESCORE` is scoped to the remaining
+     14 of 15 and cites it. `CPB-20` is already `Y02 CP-IBKR-QUOTE`'s
+     deliverable, so it was mapped to that row rather than given a new one.
+     `CPB-26` reads `Waiting on: R3` while the same file's rulings table says
+     *"R3 … CLOSED 2026-09-24 — YES, as PLAIN FIAT"*: it is not ruling-blocked,
+     it waits on Hussain to park the fiat, so it folded as `X17` and not as
+     engineering's.
+
+### TWO FINDINGS THE FOLD PRODUCED THAT NEITHER FILE HELD
+
+  * **`CPB-32d`'s GATE HAS FIRED, AND IT REFUSED.** The build order says the
+    availability probe runs *"ONLY IF 32b JUSTIFIES IT"*. `G01 M14-32b` is
+    BUILT and its own status reads *"The read REFUSES the probe: 86% of 28,780
+    refusals carry no status and ZERO transient statuses exist."* So `CP-PROBE`
+    folded as BLOCKED on `HC-DQ-1`, not as startable. **This corrects a claim I
+    made earlier in the session** — that the gate had fired and 32d was
+    decidable today. It is decided, and the answer is no.
+
+  * **THE fx STEP TABLE WAS NOT A TABLE.** Its header and rule row sat 27 lines
+    above its five rows, so it rendered as an empty table plus five orphan rows
+    and the parser could not see `33a`-`33e` at all. The rows were moved under
+    their own header; the prose that had been wedged between them follows the
+    table, verbatim and in its original order.
+
+### WHAT WAS BUILT
+
+**`CPB_DISPOSITION` — a declared map from every build-order id to the register
+row that now owns it, or to `HISTORY`, `STRUCK` or `DONE`.** A prefix rule
+cannot close contradiction 3 in either direction: forbidding live ids in a
+closed space flags all 47, and `CPB-35` is not `REG-35` — the live register
+issues `REG-35a..e` and never a bare `REG-35`, a derivation this module already
+records as measured WRONG. **The split was BY SUBJECT, and subject is not
+derivable from a number**, so a mapping is the only thing that can be right.
+
+What it does that the pin does not require: it makes the fold auditable in
+**both** directions — an unfolded item is caught, and a mapping pointing at a
+row later renamed or retired is caught. Neither is visible from either file.
+Four tests in `tests/test_one_register.py`, including the planted probe that
+must fire before its zero is worth anything.
+
+**`tools/id_namespace.py --check` also crashed on most of the ids it exists to
+resolve.** `--check 33` resolved `CPB-33` and then died printing it —
+`UnicodeEncodeError: 'charmap' codec can't encode character` — under the cp1252
+console codepage, because every heading in that file carries an emoji.
+Reconfigured to utf-8 with replacement, and `--check` now prints the register
+row alongside the issuance, read from the map rather than restated.
+
+### WHAT WAS DELIBERATELY NOT DONE
+
+**`R-CP-1..7` were NOT registered in `ruling_register.py`.** The plan named
+their absence as a blocker — 101 rulings, none in a `CP` space, `by_id("R2")`
+and `by_id("R7")` both `None` — and **writing the rows dissolved it**: not one
+folded row cites a bare `R<n>`, because each cites a register id instead. Five
+of the seven are closed and need no handle, and **`R7` is OPEN, so registering
+it would be inventing a ruling nobody made.** `R7` became `X18 CP-R7`, a
+Hussain-owned row, which is where an open question belongs. The collision is
+recorded in the build order's new header note instead.
+
+**Milestone reads an em dash on the folded cost rows.** Whether cost-and-paper
+is part of M14's DoD or a predecessor milestone is `X15 GOV-37b`, unresolved
+and Hussain's. Filling that column would have answered it.
+
+**The eighteen legacy rows and the two local-ordinal tables are untouched.**
+`GOV-AUDIT` owns the first; the second is not a build-item space.
+
+RULINGS: none. Nothing here resolves a governance question. `X17
+CP-KRAKEN-TIER` awaits Hussain's act on an already-closed ruling, `X18 CP-R7`
+awaits his ruling, and `X15 GOV-37b` still owns the milestone question.
+
+FILES. `adaptive_apex/governance/id_registry.py` (the `CPB-` prefix accepted in
+both heading patterns with the prefix INSIDE the capture group, five sites
+declared, `NOT_ISSUANCE_TABLES`, `CPB_DISPOSITION`); `tools/id_namespace.py`
+(stdout encoding, register-row line); `tests/test_one_register.py` (four
+tests); vault `05-build/open-items.md` (26 rows); vault
+`05-build/cost-and-paper-build-order.md` (25 id cells, 9 item headings, 16
+sub-item headings, one two-number citation, the header note, the fx table
+re-joined); `CLAUDE.md` (dated note); `MILESTONE_LEDGER.md` (this addendum and
+the dated repair to 429).

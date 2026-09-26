@@ -222,12 +222,17 @@ NAMESPACES: tuple[Namespace, ...] = (
     ),
     Namespace(
         prefix="CPB",
-        title="Cost-and-paper build order, the bare heading space",
+        title="Cost-and-paper build order, its own numbering",
         authority="closed — new rows go to the live register, namespaced",
         status=SpaceStatus.CLOSED,
-        note="Items 31-39 and their sub-items, issued by section headings in "
-             "cost-and-paper-build-order.md. DECLARED HERE, NOT IN THE "
-             "VAULT, for the same reason as LEG. It is distinct from CP: CP "
+        note="Items 1-39 and their sub-items in "
+             "cost-and-paper-build-order.md: 31-39 by section heading, "
+             "1-30 by the four readiness tables, 32a-32d and 33a-33e by "
+             "their parent's own table. **WRITTEN INTO THE VAULT FILE "
+             "2026-09-26, unlike LEG and RET** — those two are a statement "
+             "about how to read a file, while this file's ids are now "
+             "qualified at source, so its bare census is empty. It is "
+             "distinct from CP: CP "
              "is the live register's cost-and-paper WORKSTREAM prefix, and "
              "CPB is one file's historical numbering, which the live "
              "register split across REG, HC, GOV and CP by subject. "
@@ -321,10 +326,23 @@ class Site:
 #: **Neither clause was tuned to turn a check green.** Both correct a parser
 #: that read a citation as an issuance, which is a defect in the measurement;
 #: the collisions the corrected parser reports are MORE, not fewer.
-ITEM_HEADING = r"^##\s.*?\bitem\s+(\d{1,3}[a-z]?)\b(?!')"
+#: **THE OPTIONAL `CPB-` IS WHY ADDENDUM 429 WAS REVERTED RATHER THAN
+#: FINISHED.** That transformation qualified the headings while these two
+#: patterns still required a bare number, so the parser silently stopped
+#: seeing the ids at all — the silent-empty failure this module's own
+#: docstring refuses. A qualified heading and a bare one must resolve to the
+#: SAME item, because that is what a prefix does: it qualifies an id, it
+#: never reassigns it (RFC 8141 Section 5).
+#: **The prefix is INSIDE the capture group, and that is not cosmetic.** With
+#: it outside, `_qualify` received a bare number from a heading that was
+#: already qualified, so `qualified_at_source` read False and the bare census
+#: still counted it — the file would have been fully namespaced and the
+#: ratchet would have reported no progress at all. Caught by running the
+#: index after qualifying, not by reading the patch.
+ITEM_HEADING = r"^##\s.*?\bitem\s+((?:CPB-)?\d{1,3}[a-z]?)\b(?!')"
 
 #: A sub-item heading states its own id first: `### 35a. THE BUILDABLE PART`.
-SUBITEM_HEADING = r"^#{3,4}\s+(\d{1,3}[a-z])\.\s"
+SUBITEM_HEADING = r"^#{3,4}\s+((?:CPB-)?\d{1,3}[a-z])\.\s"
 
 #: THE DECLARED ISSUANCE SITES — RFC 8141 Section 5's third property, which
 #: the estate did not have: "clear definitions for the syntax of names ...
@@ -409,6 +427,78 @@ ISSUANCE_SITES: tuple[Site, ...] = (
         what="ordered sub-steps issued inside a parent item's own table "
              "(32a-32d), which have no heading of their own",
     ),
+    # ------------------------------------------------------------------
+    # THE FOUR READINESS TABLES — declared 2026-09-26, and their absence
+    # was the whole of the REG-35c defect still being LIVE.
+    #
+    # Only items 31-39 carry section headings, so before these five sites
+    # the index could see **nine** build items and NOTHING ELSE from this
+    # file. Measured the same day: `--check 10` returned only `RET-10`
+    # (retired-items.md's F3-4 gate-evidence row), `--check 16` only
+    # `LEG-16`, `--check 28` only `LEG-28`. **A reader resolving "item 28"
+    # got a confident wrong answer from a different register** — which is
+    # the defect this module was built to end, surviving in the range the
+    # module could not see.
+    #
+    # THE FOUR TABLES ARE ONE SPACE, AND IT IS `CPB`, NOT A NEW PREFIX.
+    # Their tokens were minted twice historically — addendum 363 heads
+    # steps 1-9 `### BUILD STEPS, in order`, while 10 and 16-30 are the
+    # original queue's items — and **the file itself already conflates
+    # them**: defect 3 reads "Closed by items 8-10", a range spanning
+    # both mintings. Splitting them now would be a session deciding which
+    # addendum owns each token, which is re-adjudication, not parsing. So
+    # they are qualified under the one prefix the file already has, and
+    # the conflation is recorded rather than resolved.
+    Site(
+        register="cost-and-paper-build-order.md",
+        kind="table",
+        header=("#", "Build", "Pinned by", "From"),
+        id_column=0,
+        heading_pattern=None,
+        default_prefix="CPB",
+        closed=True,
+        what="READY NOW — items startable with no ruling and no login",
+    ),
+    Site(
+        register="cost-and-paper-build-order.md",
+        kind="table",
+        header=("#", "Build", "Waiting on", "From"),
+        id_column=0,
+        heading_pattern=None,
+        default_prefix="CPB",
+        closed=True,
+        what="items blocked on a named ruling",
+    ),
+    Site(
+        register="cost-and-paper-build-order.md",
+        kind="table",
+        header=("#", "Build", "What the login unlocks", "From"),
+        id_column=0,
+        heading_pattern=None,
+        default_prefix="CPB",
+        closed=True,
+        what="items blocked on the broker gateway login",
+    ),
+    Site(
+        register="cost-and-paper-build-order.md",
+        kind="table",
+        header=("#", "Build", "Why it is blocked", "From"),
+        id_column=0,
+        heading_pattern=None,
+        default_prefix="CPB",
+        closed=True,
+        what="items blocked on a re-scoring stage",
+    ),
+    Site(
+        register="cost-and-paper-build-order.md",
+        kind="table",
+        header=("Step", "Cross", "From", "To", "Grade", "Why this order"),
+        id_column=0,
+        heading_pattern=None,
+        default_prefix="CPB",
+        closed=True,
+        what="the fx sub-items 33a-33e, one cross per step",
+    ),
     Site(
         register="m14-stage1-items.md",
         kind="heading",
@@ -423,6 +513,109 @@ ISSUANCE_SITES: tuple[Site, ...] = (
 )
 
 SITE_BY_KEY = {s.key: s for s in ISSUANCE_SITES}
+
+#: **TABLES THAT LOOK LIKE ISSUANCE SITES AND ARE NOT.** Declared so that a
+#: future session extending `ISSUANCE_SITES` has to read the reason first,
+#: rather than adding the two tables whose `#` column holds LOCAL ORDINALS in
+#: their own sequence. Reading them would issue a `CPB-1` that is the relook's
+#: first pin and a second `CPB-1` that is a disposition — two more meanings
+#: for a token that already has too many.
+#:
+#: The proof they are ordinals and not ids is inside the second one: its
+#: disposition 1 cites *"build item 10"*, so the row numbered 1 and the item
+#: numbered 10 are in different spaces in the same cell.
+NOT_ISSUANCE_TABLES: tuple[tuple, ...] = (
+    ("#", "Pin", "Why"),                        # item CPB-31's eight pins
+    ("#", "Defect", "Disposition", "From"),     # the fourteen dispositions
+    ("Kind", "n", "What re-scoring it requires", "Who can score it"),
+)
+
+#: A `CPB` id's disposition: the register row that now owns it, or one of the
+#: three literals below. **EVERY ACTIVE `CPB` ID MUST APPEAR HERE**, and any
+#: register id named must resolve to a live row — asserted by
+#: `tests/test_one_register.py`.
+#:
+#: WHY A MAP AND NOT A PREFIX RULE
+#: ================================
+#: `test_the_register_is_the_only_file_carrying_live_rows` filters strays to
+#: prefixes whose space is OPEN. `CPB` is CLOSED, **so the build order could
+#: hold every one of its live items outside the register and that test would
+#: pass** — measured 2026-09-26, it held 26 of them. That is the fourth state
+#: the test's own docstring says would reopen `REG-37`, in the one shape the
+#: test could not see.
+#:
+#: A prefix rule cannot close it either way round: forbidding live ids in a
+#: CLOSED space would flag all 47 of these, and `CPB-35` is not `REG-35` —
+#: the live register issues `REG-35a..e` and never a bare `REG-35`, which is
+#: the derivation this module already records as measured WRONG. The mapping
+#: is the only thing that can be right, because the split was BY SUBJECT and
+#: subject is not derivable from a number.
+#:
+#: WHAT THIS DOES THAT THE PIN DOES NOT REQUIRE
+#: ==============================================
+#: It makes the FOLD auditable in both directions: a build-order item with no
+#: register row is caught, and a mapping pointing at a row that was later
+#: renamed or retired is caught too. Neither is visible from either file.
+FOLDED_HERE = "HISTORY"     #: a parent whose sub-items carry the work
+FOLDED_STRUCK = "STRUCK"    #: struck in the build order; no row is owed
+FOLDED_DONE = "DONE"        #: built and verified; the DONE index owns it
+
+CPB_DISPOSITION: dict = {
+    # the cost surface, addendum 363's steps, folded as a dependency chain
+    "1–7": "CP-FEE-ADAPTERS CP-COST-CONFIG CP-FEE-STATE CP-SURFACE",
+    "8–9": "CP-FABRIC-COST",
+    "8–10": FOLDED_STRUCK,          # R6 closed; the live half moved to 8–9
+    "10": "CP-PAPER-SIG",
+    # the readiness remainder
+    "16": "CP-ENV-DOTENV",
+    "20": "CP-IBKR-QUOTE",          # already in the register, pre-fold
+    "20b": "CP-FX-IDENTITY",
+    "21": "CP-QUOTE-SIZE",
+    "24": "CP-IMPACT-MEASURED",
+    "25": "CP-BAND",
+    "26": "CP-KRAKEN-TIER",
+    "27": "CP-POSTONLY",
+    "28": "CP-ASSET-CLASS",
+    "29": "CP-PENDING-EXPIRY",
+    "30": "CP-IMPACT-IMPORT",
+    "31": "CP-RELOOK",
+    # intraday
+    "32": FOLDED_HERE,
+    "32a": FOLDED_DONE,             # commit 9b0f0a2, addendum 383
+    "32b": "M14-32b",
+    "32c": "M14-32c",
+    "32d": "CP-PROBE",
+    # the fx re-registration
+    "33": FOLDED_HERE,
+    "33a": "CP-FX-MXNZAR",
+    "33b": "CP-FX-CHFZAR",
+    "33c": "CP-FX-CHFSGD",
+    "33d": "CP-FX-CLASSCOST",
+    "33e": "CP-FX-JUDGE",
+    "34": "CP-RESCORE",
+    # the process items, folded before this pass
+    "35": FOLDED_HERE,
+    "35a": "REG-35a",
+    "35b": "REG-35b",
+    "35c": "REG-35c",
+    "35d": "REG-35d",
+    "35e": "REG-35e",
+    "36": FOLDED_HERE,
+    "36a": "REG-36a",
+    "36b": "REG-36b",
+    "37": "REG-37",
+    "37a": FOLDED_HERE,             # the routing collision, argued under 37
+    "37b": "GOV-37b",
+    "37c": "REG-37c",
+    "38": "M14-38",                 # struck here, MOVED OUT as wrong register
+    "39": FOLDED_HERE,
+    "39a": "HC-39a",
+    "39b": "HC-39b",
+    "39c": "HC-39c",
+    "39d": "HC-39d",
+    "39e": "HC-39e",
+    "39f": "HC-39f",
+}
 
 
 @dataclass(frozen=True)
