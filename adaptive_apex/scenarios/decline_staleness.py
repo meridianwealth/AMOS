@@ -784,6 +784,29 @@ def surface() -> tuple:
 #: priced silently without it. **Checked for a decline it could discharge and
 #: there is none** — no decline claims Apex cannot detect a mis-specified cost
 #: schedule, and `CostScheduleAbsent` already covered the unregistered case.
+#: ═══════ RE-READ 2026-09-26, SIXTH TODAY —
+#: `execution/cost_schedule_config.py` of `G06 CP-COST-CONFIG` ═══════
+#:
+#: **HARVEST: NIL.** The module validates a cost schedule expressed as a DATA
+#: ROW and adds no runtime capability: it turns `CostSchedule(**row)` into a
+#: checked constructor and refuses a malformed row. `registry_with_config()`
+#: with an absent or empty config returns exactly `build_default_registry()`,
+#: and `tests/test_cost_schedule_config.py` asserts that four ways — so with
+#: the config the estate actually ships, every priced number is the number that
+#: was priced before. **The shipped `config/cost_schedules.yaml` declares no
+#: schedule**, because registering one is a measurement act.
+#:
+#: Substantively: no decline claims Apex cannot DECLARE or VALIDATE a cost
+#: schedule, checked by reading the 26 `DeclineEvidence` entries. The two that
+#: touch a cost schedule at all are `C4-1` / `C4-2`, retired by `R-CER-1` on a
+#: predicate reading `cost_schedule_used` as a strategy style — unchanged by
+#: this build, as the 2026-09-26 FIFTH re-read above records.
+#:
+#: **One new refusal exists and is checked for the same reason as G05's:**
+#: `CostRegistryMisuse` now fires at LOAD for a config row overlapping a
+#: measured schedule, where before it fired only at the lookup that hit the
+#: overlap. No decline asserts Apex cannot detect a registry defect, and the
+#: lookup-time guard it sits in front of is older than every decline here.
 VERIFIED_ON = "2026-09-26"
 VERIFIED_SURFACE = (
     #: ═══════ `data_vendors/` ENTERS THE SURFACE, 2026-08-21 ═══════
@@ -838,6 +861,7 @@ VERIFIED_SURFACE = (
     "data_vendors/witnesses.py",             # arrived 2026-09-16, harvest NIL
     "execution/cost_model.py",
     "execution/cost_registry.py",
+    "execution/cost_schedule_config.py",   # arrived 2026-09-26, harvest NIL
     "execution/estimator_grades.py",   # arrived 2026-09-26, harvest NIL
     "execution/fees.py",
     "execution/impact_estimate.py",

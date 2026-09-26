@@ -309,13 +309,86 @@ PURIFICATION_UNRESOLVED = UnresolvedComponent(
 )
 
 
+def _ranges_overlap(a_from: date, a_to: Optional[date],
+                    b_from: date, b_to: Optional[date]) -> bool:
+    """Do two half-open `[from, to)` ranges share a date? `None` is open-ended.
+
+    Half-open is what `CostSchedule.covers()` implements, so `a_to == b_from`
+    is ADJACENT and not an overlap — which is the relationship BTC-USD v1 and
+    v2 actually have, and ISUS v1 and v2 after it.
+    """
+    if a_to is not None and a_to <= b_from:
+        return False
+    if b_to is not None and b_to <= a_from:
+        return False
+    return True
+
+
 class CostRegistry:
     def __init__(self):
         self._schedules: list = []
         self._lookups: list = []          # provenance trail, used by T2
 
     def register(self, s: CostSchedule) -> None:
+        """Add a schedule. **Deliberately a bare append — see `overlaps()`.**
+
+        `G06`'s first draft put the overlap refusal HERE, and
+        `test_t5_overlapping_schedules_are_a_defect_not_a_tie_to_break` went
+        red: that test registers one schedule twice to prove `resolve()`
+        refuses the overlap, and an earlier raise makes its setup unreachable.
+        **The check was right and the placement was wrong.** R3 forbids changing
+        a check to accommodate a build, and the risk config actually introduces
+        arises when a FILE is loaded, not on every append — so the refusal lives
+        in `assert_no_overlaps()`, which the config path calls explicitly.
+        """
         self._schedules.append(s)
+
+    def overlaps(self) -> list:
+        """Every pair of schedules sharing a date for one instrument/venue/class.
+
+        The EFFECTIVE range only, half-open `[from, to)` as `covers()`
+        implements it, so BTC-USD v1 ending exactly where v2 begins is ADJACENT
+        and not an overlap. `recorded_at` is not part of the test — see
+        `cost_schedule_config` on why a retroactive correction cannot be
+        expressed in this registry at all.
+        """
+        out = []
+        for i, a in enumerate(self._schedules):
+            for b in self._schedules[i + 1:]:
+                if (a.instrument_id != b.instrument_id or a.venue != b.venue
+                        or a.account_class != b.account_class):
+                    continue
+                if _ranges_overlap(a.effective_from, a.effective_to,
+                                   b.effective_from, b.effective_to):
+                    out.append((a, b))
+        return out
+
+    def assert_no_overlaps(self) -> None:
+        """Refuse a registry two schedules can both answer for.
+
+        **WHY AT LOAD TIME AND NOT ONLY AT LOOKUP.** `resolve()` already refuses
+        an overlap — *"Overlapping schedules are a registry defect, not a tie to
+        break"* — but only for the one (instrument, date) actually queried, so a
+        defect can sit until the first trade that happens to hit it. While every
+        schedule was a hand-written builder in this file that was twelve
+        functions a reader could check. **Once a schedule can arrive as a config
+        row, a row colliding with a measured one is R-002 exactly** — two
+        sources for one number — and it must fail when the file is loaded.
+        """
+        bad = self.overlaps()
+        if bad:
+            detail = "; ".join(
+                f"{a.schedule_id}@{a.version} [{a.effective_from} -> "
+                f"{a.effective_to}) vs {b.schedule_id}@{b.version} "
+                f"[{b.effective_from} -> {b.effective_to}) for "
+                f"{a.instrument_id}/{a.venue}/{a.account_class}"
+                for a, b in bad)
+            raise CostRegistryMisuse(
+                f"{len(bad)} overlapping schedule pair(s): {detail}. A lookup "
+                "inside the overlap would raise. If this is a corrected "
+                "figure, close the old range on the date the new one opens: "
+                "the registry cannot express a retroactive correction to the "
+                "same range.")
 
     @property
     def schedules(self) -> list:
@@ -1062,13 +1135,65 @@ def build_default_registry() -> CostRegistry:
     return reg
 
 
-def load_schedules(config: dict) -> CostRegistry:
-    """Build a registry from configuration.
+#: Where a schedule declared as DATA lives. Read by `registry_with_config()`
+#: when no config is passed. Relative to the repo root, like every other path
+#: `adaptive_apex/config.py` resolves.
+COST_SCHEDULES_CONFIG = "config/cost_schedules.yaml"
 
-    Configuration is where a second venue's measured schedule goes when one
-    exists. Until then the only conformant registry is the one above.
+
+def load_schedules(config: dict) -> CostRegistry:
+    """A registry of the schedules declared in CONFIG, and nothing else.
+
+    `G06 CP-COST-CONFIG` (2026-09-26, ledger addendum 432). **This used to be
+    `CostSchedule(**row)` with zero callers** — a raw kwargs splat over
+    untrusted rows. Every row is now validated by
+    `execution/cost_schedule_config.schedules_from_config`: unknown keys raise
+    (because eight fields default to 0.0, so a misspelled fee leg would load as
+    one that charges nothing), the three dates are parsed rather than trusted,
+    and `provenance` is required and non-empty because R1 applies to a figure
+    in YAML exactly as it applies to one in code.
+
+    The signature is unchanged, so this stays a drop-in for anything that finds
+    it. It builds ONLY the config rows; `registry_with_config()` is what
+    composes them with the measured ones.
     """
+    from .cost_schedule_config import schedules_from_config
     reg = CostRegistry()
-    for row in config.get("schedules", []):
-        reg.register(CostSchedule(**row))
+    for s in schedules_from_config(config):
+        reg.register(s)
+    reg.assert_no_overlaps()
+    return reg
+
+
+def registry_with_config(config: Optional[dict] = None) -> CostRegistry:
+    """The measured schedules PLUS any declared as data. Overlaps refused.
+
+    **THE PIN 363 STEP 5 ASKS FOR:** *"a new instrument enters by a data row
+    alone, asserted by adding one in the test and resolving it with no code
+    change."*
+
+    **CONFIG EXTENDS AND MAY NEVER OVERRIDE.** There is no precedence rule to
+    get wrong: a config row whose (instrument, venue, account_class) effective
+    range overlaps a measured one is REFUSED at load. That is what keeps two
+    entry points from becoming two sources of truth, which is R-002.
+
+    `config=None` reads `COST_SCHEDULES_CONFIG` if that file exists, and an
+    absent or empty file yields exactly `build_default_registry()` — asserted,
+    not assumed. Passing a dict skips the file entirely, which is how the pin is
+    exercised without touching the repo.
+    """
+    if config is None:
+        from pathlib import Path
+        import yaml
+        root = Path(__file__).resolve().parents[2]
+        path = root / COST_SCHEDULES_CONFIG
+        if not path.is_file():
+            return build_default_registry()
+        config = yaml.safe_load(path.read_text(encoding="utf-8")) or {}
+
+    from .cost_schedule_config import schedules_from_config
+    reg = build_default_registry()
+    for s in schedules_from_config(config):
+        reg.register(s)
+    reg.assert_no_overlaps()
     return reg

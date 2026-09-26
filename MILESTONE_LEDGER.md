@@ -50346,7 +50346,7 @@ from the row instead of stored beside it.
 
 ### THE DEVIATION FROM ADDENDUM 363, TAKEN ON EVIDENCE AND RECORDED
 
-363 steps 2-4 name `venue_fee_kraken.py`, `venue_fee_ibkr.py` and
+363 steps 2-4 name venue_fee_kraken, venue_fee_ibkr and
 `build_fee_adapter(venue, config)`. **The adapters are keyed by FORM instead**,
 because measured off the live registry:
 
@@ -50355,9 +50355,9 @@ because measured off the live registry:
   * **Kraken shares one of them with IBKR** — its three rows are the same
     `notional_bps_v1` arithmetic.
 
-So `venue_fee_ibkr.py` would have to branch on form internally, which is the
-union defect moved one level down, and `venue_fee_kraken.py` would hold a second
-copy of the notional formula. **363's pin is kept and made stronger:**
+So a venue-keyed IBKR adapter would have to branch on form internally, which
+is the union defect moved one level down, and a Kraken one would hold a
+second copy of the notional formula. **363's pin is kept and made stronger:**
 `build_fee_adapter` still takes a venue and still raises on an unregistered one,
 and it now also refuses a venue/form pair the estate has never declared — a
 Kraken row resolving to per-share is a mis-registration, and a number with no
@@ -50575,6 +50575,21 @@ the build order's STRUCK list because TREND families need aggressive execution.
 A maker row would price with no code change the day one is registered, which is
 the modularity this row was for.
 
+*Dated repair, 2026-09-26, same day as this addendum:* the paragraph above
+naming 363's proposed module names re-spells them as bare words rather than as
+backticked filenames. `tests/test_addendum_citations_are_quote_verified.py`
+reads every backticked span ending `.py` in the NEWEST addendum as a path claim
+and refused the two this addendum cites in order to say it did NOT build them.
+**Re-spelled in place rather than struck**, on CLAUDE.md's own 2026-09-19
+precedent: a strike cannot clear it, because the checker needs the span to stop
+looking like a path and a strike adds no such change. No claim moved.
+
+**AND THE PROCESS GAP THAT LET IT REACH A COMMIT:** the full suite ran, THEN the
+addendum was appended, THEN the commit was made — so the addendum was never
+itself under the suite that passed. Commit `1c1f89a` is red on that one
+assertion for that reason. **The order is: append the addendum FIRST, then run
+the suite, then commit.**
+
 FILES. `adaptive_apex/execution/venue_fee_adapter_base.py` (new — the interface,
 `FEE_BEARING_FIELDS`, `check_consumes`, `resolve_form`);
 `adaptive_apex/execution/venue_fee_notional.py` (new — `notional_bps_v1`);
@@ -50588,3 +50603,184 @@ surface); `tests/test_venue_fee_adapters.py` (new — 19 tests, including the
 plants);  `scripts/mc_venue_fee_adapters.py` (new — 5 invariants, 3 plants, 1
 declared weakener); vault `05-build/open-items.md` (`G05` BUILT);
 `MILESTONE_LEDGER.md` (this addendum).
+
+---
+
+## Addendum 432 — `G06 CP-COST-CONFIG` BUILT: a cost schedule may be a DATA ROW, validated and provenanced. The counter-argument was already in this estate — the last cost figure put in config went date-blind. And R3 caught a check I had placed wrongly (2026-09-26)
+
+Continues the session of addendum 431, on Hussain's standing instruction to
+research before implementing, read a source that argues the other way, and
+reconcile code against vault against research.
+
+**SUITE: 5,317 collected / 5,310 passed / 7 skipped / 0 failed**, against **5,277 / 5,270 / 7 / 0** before this row. The delta is the forty tests added here. **This addendum was appended BEFORE that run**, which is the ordering failure 431 recorded and this one fixes.
+
+### THE GAP, NAMED BEFORE BUILDING (R3)
+
+`cost_registry.load_schedules(config)` had **zero callers** and its whole body
+was `CostSchedule(**row)` — a raw kwargs splat over untrusted rows. Nothing
+validated a row, nothing parsed a date, nothing required a basis, and nothing
+stopped a config row colliding with a measured schedule. `config/
+cost_schedules.yaml` did not exist. So a new instrument needed a code change,
+which is what 363 was asked to remove: *"everytime we have a new vendor/ new
+instrument we don't have to fiddle with the code too much"*.
+
+**AND THE SPLAT WAS DANGEROUS IN ONE SPECIFIC WAY, measured.** `CostSchedule`
+has **eight fields defaulting to 0.0** — the per-share leg added 2026-09-22. A
+row misspelling `commission_bps` raises `TypeError` today, but a row misspelling
+a per-share field, or simply omitting it, loads as a schedule that **does not
+charge that leg**. So the failure mode config introduces is a silently absent
+fee, which is the registry's own no-silent-zero rule broken by the mechanism
+meant to make registration easy.
+
+### THE COUNTER-ARGUMENT WAS ALREADY IN THIS ESTATE, AND IT IS BETTER THAN AN EXTERNAL ONE
+
+**The last time a cost figure went into config it became date-blind, and
+CLAUDE.md pins it as a standing limitation.** `config/system.yaml` carries
+`round_trip_cost_bps: 160.0`, an UNDATED scalar which *"structurally cannot
+express a schedule that changed"*, pinned by
+`test_the_undated_config_scalar_cannot_match_a_superseded_schedule`, whose own
+docstring records that a June-dated decision resolves to the 80bps that applied
+then while the scalar reads 160.
+
+That is this system's own dated failure, so it outranks any blog on
+config-versus-code. **Answered by construction rather than by care:**
+`effective_from`, `effective_to` and `recorded_at` are REQUIRED keys, so a row
+that cannot say when it applied cannot be loaded at all.
+
+### THE RESEARCH, GRADED — AND ONE CITATION WITHDRAWN BEFORE IT WAS MADE
+
+**[A for the pattern, SILENT on the part that mattered] Kimball, Type 2 Slowly
+Changing Dimensions** (kimballgroup.com, dimensional-modeling-techniques/type-2,
+read 2026-09-26). Industry-standard and decades-deployed; a technique, not a
+replicated finding. It mandates *"a minimum of three additional columns"* on a
+versioned row — effective date, expiration date, current-row indicator.
+
+  **WHAT IT SETTLES:** both date columns are required. That is why
+  `effective_to` is a required KEY even when its VALUE is null — a schema in
+  which omission means "still open" cannot distinguish an open row from a
+  forgotten one.
+
+  **WHAT IT DOES NOT SETTLE, AND THE FIRST DRAFT CLAIMED IT DID.** The page is
+  **silent on whether the interval is half-open `[from, to)` or closed**, and
+  silent on the open row's expiration value. The draft docstring cited it for
+  the half-open convention. **Withdrawn before it shipped:** the convention is
+  the registry's own, read off `CostSchedule.covers()` and verified against the
+  two versioned pairs already registered — BTC-USD v1 ends exactly where v2
+  begins, and ISUS v1 ends exactly where v2 begins, both asserted by a test.
+  Citing a source for a claim it does not make is the failure R1 exists to stop,
+  and it nearly happened in the act of complying with R1.
+
+  **WHERE THE REGISTRY DEPARTS FROM TYPE 2, DELIBERATELY:** no current-row
+  indicator. `effective_to is None` IS the indicator, which is one fact in one
+  place rather than two that can disagree — the same reason this estate refuses
+  to copy a computed verdict back into a register.
+
+### A LIMITATION OF THE REGISTRY THIS BUILD FOUND AND DID NOT FIX
+
+**The registry cannot express a retroactive correction.** Fowler's bitemporal
+model (addendum 431's counter-source) resolves two rows with the same actual-time
+range and different record times by taking the latest `recorded_at <= known_by`.
+`CostRegistry.resolve` instead raises on more than one match — *"Overlapping
+schedules are a registry defect, not a tie to break."* So *"we were wrong about
+June, here is what June really was"* **cannot be registered at all**; a
+correction must be expressed as a new non-overlapping effective range.
+
+That is a resolution-semantics change and therefore a cost act, not a config
+refactor. **Recorded, not fixed**, and the overlap check was written to match
+the registry's actual semantics rather than the ones it might prefer.
+
+### R3 CAUGHT A CHECK I HAD PLACED WRONGLY, AND THE DISPOSITION IS NOW A TEST
+
+The first draft put the overlap refusal in `CostRegistry.register`. That turned
+`test_t5_overlapping_schedules_are_a_defect_not_a_tie_to_break` red: it
+registers one schedule twice to prove `resolve()` refuses the overlap, and an
+earlier raise makes its setup unreachable.
+
+**The check was right and the placement was wrong.** R3 forbids changing a check
+to accommodate a build, and the risk config actually introduces arises when a
+FILE IS LOADED, not on every append. So `register()` stays a bare append, the
+refusal lives in `assert_no_overlaps()`, and the config path calls it
+explicitly. `test_register_is_still_a_bare_append_and_resolve_still_catches_the_
+overlap` asserts BOTH halves, so the placement cannot drift back silently.
+
+### WHAT WAS BUILT
+
+  * `execution/cost_schedule_config.py` — `schedule_from_row` and
+    `schedules_from_config`. Unknown keys RAISE and are named; the twelve
+    required keys are named individually when missing; the three dates are
+    parsed from `date` or an ISO string and a `datetime` is REFUSED (a fee
+    applies for a day, not from an instant); an inverted or empty half-open
+    range is refused because it would read as `CostScheduleAbsent` rather than
+    as the error it is; and `provenance` is required and non-empty.
+  * **THE PROVENANCE REACHES THE ESTIMATE, not just the file.** It is prefixed
+    onto the schedule's `stated_gaps`, which `RegistryCostEstimate` already
+    reports, so whoever prices the instrument reads the basis. A basis kept in a
+    YAML comment is one no consumer can see — **R1 made mechanical rather than
+    conventional, which is stronger than the twelve hand-built builders have**,
+    where the provenance is a docstring no caller reads.
+  * `CostRegistry.overlaps()` / `assert_no_overlaps()` — the load-time refusal.
+  * `registry_with_config()` — measured schedules PLUS declared ones. **Config
+    EXTENDS and may never OVERRIDE**, so there is no precedence rule to get
+    wrong: a collision is refused. That is what keeps two entry points from
+    becoming two sources of truth.
+  * `config/cost_schedules.yaml` — **empty, and it stays empty.** Registering a
+    schedule asserts what a venue charges this account; a refactor that added a
+    row would be registering a figure it had not measured.
+
+### THE PIN, EXERCISED
+
+363 step 5: *"a new instrument enters by a data row alone, asserted by adding one
+in the test and resolving it with no code change."* `SOL-USD` is in no builder
+anywhere and resolves to 86.0 bps (80 commission + 6 spread) from a row, with
+`PROVENANCE:` first in its stated gaps. Forty tests, and the MC gate
+`scripts/mc_cost_schedule_config.py` draws 3,000 worlds over TEN mutations —
+drop a required key, misspell a fee leg, quote a date, break a date, pass a
+datetime, invert the range, empty the range, blank the provenance, non-string
+gaps, collide with a measured schedule — and **every one must be refused with the
+offending field NAMED**, because a config error nobody can locate is one nobody
+can fix. Four plants fire: ignore-unknown-keys (I2, 107), trust-dates (I2, 90),
+allow-overlap (I3, 192), optional-provenance (I2, 60).
+
+### TWO PROCESS FAILURES OF MY OWN, BOTH RECORDED
+
+  1. **ADDENDUM 431 WENT IN RED AND I DID NOT SEE IT.** The order was: run the
+     full suite, THEN append the addendum, THEN commit — so **the addendum was
+     never under the suite that authorised its commit.**
+     `test_every_code_path_the_newest_addendum_names_resolves` reads every
+     backticked span ending `.py` in the newest addendum as a path claim, and
+     431 cited the two module names 363 proposed **in order to say it had not
+     built them.** Commit `1c1f89a` is red on that one assertion. Repaired by
+     re-spelling them as bare words — a strike cannot clear it, on CLAUDE.md's
+     own 2026-09-19 precedent — and a dated note inside 431 records both the
+     repair and the ordering. **The order is: append the addendum FIRST, then
+     run the suite, then commit.**
+  2. **MY OWN TEST'S DATE WAS WRONG AND I ALMOST READ IT AS A CODE DEFECT.**
+     `test_register_is_still_a_bare_append...` resolved BTC-USD at
+     `account_class="spot"`; this estate's Kraken class is `retail_spot`, so the
+     lookup correctly raised `CostScheduleAbsent`. Routed rather than assumed:
+     the canonical `LOOKUP` fixture in the conformance suite names the right
+     value. Corrected in the test and in the YAML example row, so nobody copies
+     the wrong class out of the worked example.
+
+### THE DECLINE-STALENESS CONTROL, SIXTH RE-READ OF THE DAY
+
+It fired again on the arriving module, correctly. **HARVEST: NIL** — the module
+adds no runtime capability, `registry_with_config()` with the shipped empty file
+returns exactly `build_default_registry()` (asserted four ways), and no decline
+claims Apex cannot declare or validate a cost schedule; the 26 `DeclineEvidence`
+entries were read. Recorded in the guard's own dated format rather than
+re-recording the fingerprint, which its docstring forbids.
+
+RULINGS: none. Nothing here resolves a governance question, and nothing here
+registers a cost figure. The retroactive-correction limitation is recorded for a
+future cost act; `X18 CP-R7` and `X15 GOV-37b` remain Hussain's.
+
+FILES. `adaptive_apex/execution/cost_schedule_config.py` (new — the validated
+loader); `adaptive_apex/execution/cost_registry.py` (`overlaps`,
+`assert_no_overlaps`, `_ranges_overlap`, `load_schedules` hardened,
+`registry_with_config`, `COST_SCHEDULES_CONFIG`); `config/cost_schedules.yaml`
+(new — empty, documented); `tests/test_cost_schedule_config.py` (new — 40
+tests); `scripts/mc_cost_schedule_config.py` (new — 5 invariants, 10 mutations,
+4 plants); `adaptive_apex/scenarios/decline_staleness.py` (sixth dated re-read);
+vault `05-build/open-items.md` (`G06` BUILT); `MILESTONE_LEDGER.md` (this
+addendum and the dated repair inside 431).
