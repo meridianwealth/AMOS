@@ -50945,3 +50945,125 @@ asked for);
 `tests/test_venue_fee_measure.py` (3 tests for the map); `scripts/mc_secret_env.py` (new — 5
 invariants, 3 plants); vault `05-build/open-items.md` (`G11` BUILT; `G07` and
 `G11` carry the recorded re-ordering); `MILESTONE_LEDGER.md` (this addendum).
+
+---
+
+## Addendum 434 — `G07 CP-FEE-STATE` BUILT as a READ-BACK and not a second store: the rung we KNEW on a date, never the newest. A rung move carries an UNCERTAINTY WINDOW rather than a date, and the live ledger provably cannot exercise the pin, which is why the MC gate carries it (2026-09-26)
+
+Continues the session of addenda 431, 432 and 433.
+
+**SUITE: 5,367 collected / 5,360 passed / 7 skipped / 0 failed**, against **5,346 / 5,339 / 7 / 0** before this row. The delta is the twenty-one tests added here. Appended BEFORE that run, per 432's ordering fix.
+
+### THE GAP, NAMED BEFORE BUILDING (R3), IN THE DEFECT'S OWN WORDS
+
+`venue_fee_measure.latest_measurements()` says of itself: *"The newest measured
+row per (venue, instrument, kind) ... Older rows are history."* That is the whole
+defect in one sentence. **The rows are all on disk, dated, and append-only, and
+nothing could ask what we knew on an earlier date** — so a tier change reads as
+though it had always applied, and a July decision re-priced today would be
+charged September's rate.
+
+It was harmless until 2026-09-26 only because there were no fee rows at all
+(`G11`, addendum 433). It stops being harmless the moment there are two.
+
+### IT IS A READ-BACK. WRITING A STORE WOULD HAVE BEEN R-002
+
+`data/health/venue_fee_measurements.jsonl` is **already** append-only, already
+carries `run_on` per row, and already records the rung per PAIR. An
+`account_fee_state.jsonl` beside it would be two stores for one fact, which is
+the defect this programme exists to close. **Nothing in the module writes**, and a
+test asserts it by reading the module's own source for a write mode, an append
+helper or a `makedirs`.
+
+### WHAT THIS STORE CAN AND CANNOT ANSWER, AND IT IS NOT PEDANTRY
+
+`run_on` is **when we LOOKED**, not when the fee CHANGED. Fowler's two axes again
+(addendum 431's counter-source), and only one of them is in the file:
+
+      RECORD TIME   answerable. "Which rung had we measured, as of date D?"
+      ACTUAL TIME   NOT answerable. Between two measurements the change could
+                    have been any day, and the ledger does not know.
+
+**The pin's words are *"the rung that applied on its own date"*; what is
+delivered is *the rung we had measured by that date*.** That is stated in the
+function's own docstring rather than glossed, and it is **the right semantics for
+re-pricing**: it is the registry's own `recorded_at <= known_by` rule, and a
+decision cannot have been priced at a rate nobody had measured yet. Claiming the
+actual-time answer would be claiming knowledge the file does not hold.
+
+### WHAT IT DOES THAT THE PIN DOES NOT REQUIRE
+
+**A detected rung move carries an UNCERTAINTY WINDOW, not a date.** If the rung
+read 80/40 when measured on the 3rd and 60/30 on the 21st, the change happened
+somewhere in `(3rd, 21st]` — eighteen days wide, **and both bounds are real
+measurement dates rather than an interpolation.** A single "changed on" date would
+be a fabrication, and it is precisely the fabrication a reader makes by eye.
+
+That is not decoration. Addendum 360 recorded that *"that public schedule does not
+apply to this account"*, so a tier move on this account is only ever knowable from
+these measurements — which makes **how wide the uncertainty is** the thing that
+decides whether a past re-price can be trusted at all.
+
+A change is also compared on the RATES and the rung's own threshold, not on the
+30-day volume, which drifts daily without the rung moving. And a rung can move
+BACKWARDS when a volume window rolls off, so the ladder is not treated as a
+ratchet.
+
+### THE MEASURED LIMITATION THAT DECIDED HOW THIS IS TESTED
+
+**The live ledger cannot exercise the pin.** Every measured rung in it shares one
+`run_on`, because the fee arm only began producing rows on 2026-09-26. So on real
+data `rung_as_of` returns the same row for every resolving date, `changes()` is
+empty, and *"the rung we knew then"* is **indistinguishable from *"the newest"***.
+A test over real data would be green and the green would mean nothing — the
+uncounted-trials pitfall in its purest form.
+
+Two consequences, both taken:
+
+  * `scripts/mc_account_fee_state.py` generates ledgers with up to eight
+    measurement dates and real moves along Kraken's own published ladder, with
+    spread rows and refusals interleaved: **6,600 dated lookups, 600 refusals and
+    642 rung moves across 381 of 600 worlds**, and it prints a WARNING if no rung
+    ever moved rather than reporting a pass over I5.
+  * a test records the limitation and **retires itself**: it asserts the live
+    ledger still spans exactly one measurement date, so the day the fee arm has
+    run twice it goes red and the right response is to add a real dated case, not
+    to loosen it.
+
+**The plants quantify the defect.** `--plant-return-newest` IS
+`latest_measurements`' live behaviour, and it fails **4,478** of the dated
+lookups on I1 and I2 and all 600 refusals on I3.
+`--plant-include-unmeasured` (counting a refusal as a rate) fails I2, I4 and I5.
+`--plant-point-change-date` (collapsing the window to one date) fails I5 with
+1,284.
+
+### THE REFUSALS, EACH A RAISE AND NOT A DEFAULT
+
+  * **no measurement at or before the date** raises, naming the earliest date
+    that does exist and saying in terms that the newest is NOT substituted;
+  * **an unmeasured row is never a rung** — the ledger holds a real one, XRP-USD
+    on 2026-09-26 reading *"pair not in the account's fee response"* before the
+    symbol-map repair, and a refusal counted as a rung is a rate invented out of
+    a failure;
+  * **a spread row in the same ledger is never a rung**, and a measured row with
+    no `fee_bps` is not one either;
+  * **`known_by` is REQUIRED** and there is no clock anywhere in the module;
+  * **`state_as_of` returns a REASON for a pair it cannot answer**, never an
+    omission, because a pair missing from a report reads as a pair with no cost.
+
+**Ledger order breaks a tie within one date**, and that is not incidental: the
+ledger is append-only, so a later line is later knowledge. It occurs for real on
+2026-09-26, where XRP-USD has a refused row and then a measured one from the same
+day, either side of addendum 433's repair.
+
+RULINGS: none. Nothing here registers a figure or resolves a governance question.
+**No consumer reads this module yet** — `G08 CP-SURFACE` is the row that will, and
+it is the next in `Seq` after `G06`.
+
+FILES. `adaptive_apex/execution/account_fee_state.py` (new — `rungs`,
+`rung_as_of`, `changes`, `observed_pairs`, `state_as_of`);
+`tests/test_account_fee_state.py` (new — 21 tests);
+`scripts/mc_account_fee_state.py` (new — 5 invariants, 3 plants);
+`adaptive_apex/scenarios/decline_staleness.py` (seventh dated re-read of the day,
+harvest NIL); vault `05-build/open-items.md` (`G07` BUILT);
+`MILESTONE_LEDGER.md` (this addendum).

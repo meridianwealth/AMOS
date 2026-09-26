@@ -807,6 +807,28 @@ def surface() -> tuple:
 #: measured schedule, where before it fired only at the lookup that hit the
 #: overlap. No decline asserts Apex cannot detect a registry defect, and the
 #: lookup-time guard it sits in front of is older than every decline here.
+#: ═══════ RE-READ 2026-09-26, SEVENTH TODAY —
+#: `execution/account_fee_state.py` of `G07 CP-FEE-STATE` ═══════
+#:
+#: **HARVEST: NIL.** A pure READ-BACK over the existing measurements ledger — it
+#: opens no file for writing, asserted by a test, because a second store beside
+#: that ledger would be R-002. It answers one question nothing could ask before:
+#: which fee rung had this account been MEASURED at, as of a given date, rather
+#: than `latest_measurements`'s newest-row-wins.
+#:
+#: Structurally: nothing under `runtime/` or `scenarios/` imports it. It has no
+#: consumer yet at all — `G08 CP-SURFACE` is the row that will read it.
+#:
+#: Substantively: no decline claims Apex cannot reconstruct what it knew at a
+#: past date, checked across the 26 `DeclineEvidence` entries. The declines that
+#: use the words "as of" are about a field produced at an evaluation tick
+#: (`evidence_expires_tick`) and about an order path, neither of which this
+#: touches. The two cost-schedule declines remain `C4-1` / `C4-2`, retired by
+#: `R-CER-1` — see the FIFTH re-read above.
+#:
+#: **It introduces no new refusal that could discharge a decline either.**
+#: `FeeRungAbsent` fires where nothing was measured, which is the same shape as
+#: the `CostScheduleAbsent` the registry has raised since M4.
 VERIFIED_ON = "2026-09-26"
 VERIFIED_SURFACE = (
     #: ═══════ `data_vendors/` ENTERS THE SURFACE, 2026-08-21 ═══════
@@ -859,6 +881,7 @@ VERIFIED_SURFACE = (
     "data_vendors/vendor_slo.py",              # arrived 2026-09-26, harvest NIL
     "data_vendors/verification_gate.py",
     "data_vendors/witnesses.py",             # arrived 2026-09-16, harvest NIL
+    "execution/account_fee_state.py",   # arrived 2026-09-26, harvest NIL
     "execution/cost_model.py",
     "execution/cost_registry.py",
     "execution/cost_schedule_config.py",   # arrived 2026-09-26, harvest NIL
