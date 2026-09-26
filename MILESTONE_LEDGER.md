@@ -51213,3 +51213,131 @@ builders); `tests/test_cost_surface.py` (new — 21 tests);
 `adaptive_apex/scenarios/decline_staleness.py` (eighth dated re-read of the day,
 harvest NIL); vault `05-build/open-items.md` (`G08` BUILT);
 `MILESTONE_LEDGER.md` (this addendum).
+
+---
+
+## Addendum 436 — `G09 CP-FABRIC-COST` NOT BUILT, and the reason is the session's most decision-relevant measurement: the fabric targets 120 instruments, the cost registry prices 10, and **THE TWO SETS ARE DISJOINT**. Step 8's pin would hand creation ZERO rows. The coverage measurement is built instead (2026-09-26)
+
+Continues the session of addenda 431–435, which built the cost surface chain
+`G05 → G06 → G07 → G08`.
+
+**SUITE: 5,403 collected / 5,396 passed / 7 skipped / 0 failed**, against **5,388 / 5,381 / 7 / 0** before this row. The delta is the fifteen tests added here. Appended BEFORE that run, per 432's ordering fix.
+
+### WHAT WAS MEASURED BEFORE BUILDING, AND IT STOPPED THE ROW
+
+Addendum 363 step 8: *"Fabric publishes the cost block onto
+`data/prospecting/targeting_table.json` rows ... **Pin: a row without a cost
+block is not passed to creation.**"*
+
+Measured 2026-09-26 against the live estate:
+
+      TARGETED      120  (instrument, venue) pairs on the fabric's hand-over
+      REGISTERED     10  (instrument, venue) pairs in the cost registry
+      INTERSECTION    0
+
+**Not one instrument appears in both.** The registry holds BTC-USD, XRP-USD,
+ISUS, three fx crosses and four US equities. The targeting table holds 109 other
+Kraken crypto pairs — PAXG, XAUT, ACA, ACH, ADX, AIOZ and so on — and 11
+European equities: SU.PA, AI.PA, ASM.AS, ASML.AS and the rest.
+
+**So step 8's pin, implemented as written, hands creation ZERO rows.** That is
+not a gate tightening; it is an outage. `--plant-drop-unpriceable` in the new MC
+gate is exactly that behaviour and it must go RED — the standing record of why
+the row is not built.
+
+  **CHECKED FOR THE OBVIOUS EXPLANATION FIRST (R4): it is NOT a namespace
+  mismatch.** The identities are the same shape — `PAXG-USD`/`kraken` against
+  `BTC-USD`/`kraken`, `AI.PA`/`ibkr` against `AMD.US`/`ibkr`. `BTC-USD` is simply
+  not on the targeting table, and no targeted instrument is in the registry. Had
+  it been a mismatch it would have been `G13 CP-ASSET-CLASS`'s namespace defect;
+  it is not.
+
+### IT EXPLAINS SOMETHING THE ESTATE NEVER WROTE DOWN
+
+`scripts/loop_background.py` carries
+`CLASS_COST = {"crypto": 2 * 80.0 / 1e4, "forex": 2 * 2.0 / 1e4}` and a
+`DEFAULT_COST`. **That per-class flat constant is not laziness — it is the only
+thing that can price a 120-row universe against a 10-row registry.** It is a
+SYMPTOM of this coverage gap, not an independent defect, and every reading of it
+as sloppiness, including in earlier sessions, missed that.
+
+**And the crypto constant is not even wrong.** `2 x 80 bps` is exactly twice the
+registry's Kraken commission, re-confirmed against the venue's own fee endpoint
+on 2026-09-26 (addendum 433). Asserted by a test that reads the constant out of
+the script and compares it with the schedule. **The forex constant is the wrong
+one** — 4.00 bps against a registry measuring 24 to 67 — and that is
+`G20 CP-FX-JUDGE`, blocked on the `CP-RESCORE` stage.
+
+### AND A CROSS-DEPENDENCY NO ROW DECLARED
+
+`G09`'s step 9 is *"the flat constants are DELETED, not shadowed"*.
+`CLASS_COST` has a **forex** entry, so **deleting it IS removing the 4.00 bps fx
+constant** — which is `G20 CP-FX-JUDGE`'s entire content, and `G20` is BLOCKED on
+`G21 CP-RESCORE`. So `G09` step 9 and `G20` are the same act for forex, and
+`G09` inherits that blocker. Recorded in both rows.
+
+### WHAT WAS BUILT INSTEAD, AND WHY THAT IS THE RIGHT ANSWER
+
+R3: *"Where a build does not move the verdict, that is the finding — the gap was
+misidentified or is larger than the build. Record it rather than building again
+on the same reading."* **The gap is larger than the build:** `G09` assumes the
+registry covers what the fabric targets, and it does not, by 0 of 120.
+
+`adaptive_apex/prospecting/cost_coverage.py` makes the number **repeatable and
+visible in the estate** rather than a figure in one session's transcript:
+
+  * one verdict per targeted row, in order, **never dropping one** — PRICED,
+    ABSENT with the registry's own message, or NEEDS_SHARE_PRICE;
+  * **NEEDS_SHARE_PRICE is kept distinct from ABSENT**, because conflating them
+    would send someone to register what is already registered. AMD.US is the
+    live case: a schedule exists and the caller has not supplied the price;
+  * a point AND a floor at each of four notionals, which shows a flat-fee
+    schedule is not flat in size — ISUS at USD 100 of notional prices above 100
+    bps while at USD 100,000 it prices near its rate;
+  * `report_line` that says **ZERO out loud** when nothing is priceable, rather
+    than reporting 0.0% as though it were a measurement of coverage.
+
+It gates nothing and changes no verdict. **So `G09` becomes buildable the day
+coverage is non-zero, and the estate will see that day arrive.**
+
+### THE SIZE GRID IS A CHOICE AND SAYS SO (R1)
+
+`SIZE_GRID_USD = (100, 1_000, 10_000, 100_000)` — **chosen a priori**, with each
+decade one the estate's own evidence sits in: the ISUS fill actually placed at
+GBP 77 where a flat commission dominated (§32), `config/system.yaml`'s own
+`placeholder_notional_usd: 1000.0`, Kraken's USD 2,500 next-rung threshold, and
+the notional above which the fx USD 2.00 per-order minimum stops dominating. A
+grid derived from each schedule's own flat-fee crossover would be better, and a
+test asserts the module says *"Not derived from data, and said so"* rather than
+implying otherwise.
+
+### THE TWO WAYS FORWARD, AND NEITHER IS ENGINEERING'S TO CHOOSE
+
+  1. **GROW THE REGISTRY to cover what is targeted.** 120 schedules, **each one a
+     measurement act** with its own provenance. `G06 CP-COST-CONFIG` now makes
+     each a data row rather than a code change, which lowers the cost per row but
+     not the evidence bar: a registered figure asserts what a venue charges this
+     account, and the registry's rules are no default, no nearest match, no
+     silent zero.
+  2. **KEEP A DECLARED FALLBACK in creation**, with the flat constant named as an
+     interim and its error bounded — which is what happens today, undeclared.
+
+There is a third thing that is not a way forward and should be said so it is not
+mistaken for one: **shrinking the targeting table to the ten registered
+instruments** would make coverage 100% and the estate's search space almost
+nothing.
+
+**This is surfaced, not resolved.** It is a decision about the cost programme's
+scope with a real price on one side and a known-wrong constant on the other.
+
+RULINGS: none, and one DECISION IS ASKED FOR — which of the two routes above, or
+a third. Nothing here registers a figure, deletes a constant or changes a
+verdict.
+
+FILES. `adaptive_apex/prospecting/cost_coverage.py` (new — `coverage_for`,
+`tally`, `report_line`, `unpriceable_by_class`);
+`tests/test_cost_coverage.py` (new — 15 tests);
+`scripts/mc_cost_coverage.py` (new — 5 invariants, 3 plants, including step 8's
+own pin as the plant); vault `05-build/open-items.md` (`G09` BLOCKED with the
+measurement; `G20` carries the cross-dependency); `MILESTONE_LEDGER.md` (this
+addendum).
