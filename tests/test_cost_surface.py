@@ -5,11 +5,15 @@ schedule still REFUSES without the share price."* Addendum 363 step 7 adds: *"th
 band's width is the instrument profile's own measured error, and a point-estimate
 caller is refused."*
 
-**EVERY REGISTERED SCHEDULE IS UNRESOLVED TODAY**, so the live registry exercises
-one branch of this module and never the other. `scripts/mc_cost_surface.py` draws
-random subsets of the four banded components as unmeasured and sweeps both. These
-tests hold the named cases and the one number real data supplies: AMD's measured
-21.43 bps band.
+**TEN OF TWELVE REGISTERED SCHEDULES ARE UNRESOLVED** — corrected 2026-09-26,
+when `G15 CP-BAND` registered the measured band for the two OPEN kraken schedules
+(addendum 440). It read "every registered schedule" until then, and the live
+registry exercised one branch of this module and never the other.
+`scripts/mc_cost_surface.py` draws random subsets of the four banded components
+as unmeasured and sweeps both regardless, because two resolved rows out of twelve
+is still not a sweep. These tests hold the named cases and the two numbers real
+data supplies: AMD's measured 21.43 bps spread band, and BTC-USD's 80.8986 worst
+case.
 """
 from __future__ import annotations
 
@@ -48,8 +52,14 @@ def test_a_band_is_not_a_number():
 
 def test_worst_case_refuses_while_the_width_is_unresolved_and_names_the_gaps():
     """**The pin's substance.** Not that a point is unavailable, but that a
-    point may not be used as though the uncertainty were zero."""
-    b = band_for("BTC-USD", "kraken")
+    point may not be used as though the uncertainty were zero.
+
+    **RE-POINTED 2026-09-26 when `G15 CP-BAND` landed** (addendum 440). This read
+    BTC-USD, which now RESOLVES — its band is measured. ISUS carries a 20bps
+    spread PLACEHOLDER and is genuinely unmeasured, so the criterion is unchanged
+    and still live; only the instrument moved.
+    """
+    b = band_for("ISUS", "ibkr")
     assert not b.resolved
     with pytest.raises(cs.CostSurfaceMisuse) as exc:
         b.worst_case_bps
@@ -61,8 +71,11 @@ def test_worst_case_refuses_while_the_width_is_unresolved_and_names_the_gaps():
 def test_contains_refuses_rather_than_answering_no_on_a_zero_width_band():
     """R6's third verdict asks *is this inside its own cost band*. On a
     zero-width band a naive implementation answers "no" and the cell fails
-    instead of parking."""
-    b = band_for("BTC-USD", "kraken")
+    instead of parking.
+
+    Re-pointed to ISUS when `G15` gave BTC-USD a measured band.
+    """
+    b = band_for("ISUS", "ibkr")
     with pytest.raises(cs.CostSurfaceMisuse):
         b.contains(b.point_bps)
 
@@ -76,24 +89,31 @@ def test_the_point_is_still_available_and_is_exactly_the_registrys_total():
 
 # ───────────────────────────────── the measured finding
 
-def test_all_twelve_registered_schedules_are_unresolved_today():
-    """**THE FINDING, pinned so it is visible and so it EXPIRES.**
+def test_ten_of_twelve_schedules_are_still_unresolved_and_which_two_are_not():
+    """**UPDATED 2026-09-26 WITH THE REASON, as this test's own instruction
+    required** (addendum 440, `G15 CP-BAND`).
 
-    Every registered schedule declares at least one banded component's
-    uncertainty unmeasured, so the estate cannot compute a worst-case cost for
-    anything it trades. `G15 CP-BAND` is the row that supplies the widths — when
-    it lands this count drops and this test should be updated with the reason,
-    not deleted.
+    It read "all twelve are unresolved". `G15` registered the measured band for
+    the two OPEN kraken schedules, so the estate can now compute a worst-case
+    cost for BTC-USD and XRP-USD — its two ratified `traded_universe` members —
+    and for nothing else. **BTC-USD v1 is deliberately still unresolved**: it
+    closed 2026-07-31, before the measurement, and today's knowledge is not
+    applied backwards.
+
+    When the count drops again, update it with the reason in the same way.
     """
     reg = build_default_registry()
-    unresolved = []
+    resolved, unresolved = [], []
     for s in reg.schedules:
         assert set(s.unmeasured_uncertainty) <= set(cs.BANDED_COMPONENTS), (
             s.schedule_id, s.unmeasured_uncertainty)
-        if set(s.unmeasured_uncertainty) & set(cs.BANDED_COMPONENTS):
-            unresolved.append(s.schedule_id)
+        key = f"{s.instrument_id}@{s.version}"
+        (unresolved if set(s.unmeasured_uncertainty) & set(cs.BANDED_COMPONENTS)
+         else resolved).append(key)
     assert len(reg.schedules) == 12
-    assert len(unresolved) == 12, sorted(set(unresolved))
+    assert sorted(resolved) == ["BTC-USD@2", "XRP-USD@1"], sorted(resolved)
+    assert len(unresolved) == 10, sorted(unresolved)
+    assert "BTC-USD@1" in unresolved, "the CLOSED period keeps its unmeasured mark"
 
 
 def test_amds_measured_band_is_wider_than_its_own_point_estimate():
@@ -109,10 +129,28 @@ def test_amds_measured_band_is_wider_than_its_own_point_estimate():
     assert b.worst_case_floor_bps == pytest.approx(b.point_bps + 21.43, abs=1e-9)
 
 
-def test_kraken_has_no_measured_width_at_all_so_its_floor_is_its_point():
+def test_kraken_NOW_has_a_measured_width_and_its_floor_equals_its_worst_case():
+    """**UPDATED 2026-09-26 (addendum 440).** This read "no measured width at
+    all", which was true until `G15` registered the band. With every banded
+    component declared, the FLOOR and the WORST CASE coincide — there is no
+    unmeasured remainder for the floor to exclude, which is the floor's whole
+    reason for existing."""
     b = band_for("BTC-USD", "kraken")
-    assert b.component_widths == {"commission": 0.0, "spread_cost": None,
-                                  "slippage": None, "market_impact": None}
+    assert b.component_widths["spread_cost"] == 0.0782
+    assert b.component_widths["market_impact"] == 0.8952
+    assert b.component_widths["slippage"] == 0.0
+    assert b.resolved
+    assert b.worst_case_floor_bps == pytest.approx(b.worst_case_bps, abs=1e-12)
+
+
+def test_a_CLOSED_kraken_period_still_has_no_measured_width():
+    """The bitemporal half of the same fact, and the reason the band went on the
+    open schedules only."""
+    b = cs.surface(instrument_id="BTC-USD", venue_id="kraken",
+                   account_class="retail_spot", side="BUY", size_usd=100_000.0,
+                   as_of=dt.date(2026, 6, 15), fee_state_root=ABSENT_ROOT)
+    assert b.estimate.schedule_version == "1"
+    assert not b.resolved
     assert b.worst_case_floor_bps == b.point_bps
 
 
@@ -132,8 +170,11 @@ def _one_schedule_registry(**over):
 
 
 def test_a_fully_declared_schedule_resolves_and_the_arithmetic_is_quadrature():
+    # `impact_spread_bps=0.0` since `G15`: this case means "exactly these two
+    # widths", and the BTC-USD v2 row it is built from now carries a third.
     reg, s = _one_schedule_registry(
-        unmeasured_uncertainty=(), spread_spread_bps=3.0, slippage_spread_bps=4.0)
+        unmeasured_uncertainty=(), spread_spread_bps=3.0, slippage_spread_bps=4.0,
+        impact_spread_bps=0.0)
     b = band_for("TEST-USD", s.venue, s.account_class, registry=reg)
     assert b.resolved
     assert b.width.bps == pytest.approx(math.sqrt(3.0 ** 2 + 4.0 ** 2))   # 5.0
@@ -145,7 +186,8 @@ def test_a_fully_declared_schedule_resolves_and_the_arithmetic_is_quadrature():
 
 def test_the_floor_is_a_lower_bound_and_never_exceeds_the_worst_case():
     reg, s = _one_schedule_registry(
-        unmeasured_uncertainty=(), spread_spread_bps=3.0, slippage_spread_bps=4.0)
+        unmeasured_uncertainty=(), spread_spread_bps=3.0, slippage_spread_bps=4.0,
+        impact_spread_bps=0.0)
     b = band_for("TEST-USD", s.venue, s.account_class, registry=reg)
     assert b.point_bps <= b.worst_case_floor_bps <= b.worst_case_bps
 
@@ -153,7 +195,7 @@ def test_the_floor_is_a_lower_bound_and_never_exceeds_the_worst_case():
 def test_the_floor_counts_only_the_measured_widths_when_unresolved():
     reg, s = _one_schedule_registry(
         unmeasured_uncertainty=("slippage",), spread_spread_bps=3.0,
-        slippage_spread_bps=99.0)
+        slippage_spread_bps=99.0, impact_spread_bps=0.0)
     b = band_for("TEST-USD", s.venue, s.account_class, registry=reg)
     assert not b.resolved
     assert b.worst_case_floor_bps == pytest.approx(b.point_bps + 3.0), (
@@ -221,7 +263,8 @@ def test_the_point_zeros_are_untouched_which_is_what_t7_pins():
 
 
 def test_the_summary_says_unresolved_and_at_least_rather_than_a_bare_figure():
-    b = band_for("BTC-USD", "kraken")
+    """Re-pointed to ISUS when `G15` gave BTC-USD a measured band."""
+    b = band_for("ISUS", "ibkr")
     text = b.summary()
     assert "UNRESOLVED" in text and "AT LEAST" in text
     assert "EXCLUDED:" in text

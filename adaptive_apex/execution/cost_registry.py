@@ -265,6 +265,20 @@ class CostSchedule:
     #: guessed from the id.
     asset_class: str = ""
 
+    #: AN INDEPENDENT BAND FOR MARKET IMPACT. `G15 CP-BAND` (2026-09-26, ledger
+    #: addendum 440).
+    #:
+    #: **THE SCHEMA DEFECT THIS CLOSES:** `price()` returned
+    #: `Amount(impact, impact * 0.5)`, so impact's band was HARDCODED at half its
+    #: own point. With `impact_coefficient` at 0.0 on every registered schedule
+    #: that makes a component which is bounded-but-not-zero literally
+    #: inexpressible -- a zero point forces a zero band. That is the
+    #: no-silent-zero rule broken by the SCHEMA rather than by a caller.
+    #:
+    #: Left at zero it preserves the old arithmetic exactly, so every schedule
+    #: that does not set it is byte-identical.
+    impact_spread_bps: float = 0.0
+
     @property
     def needs_share_price(self) -> bool:
         return (self.commission_per_share_usd > 0 or self.venue_per_share_usd > 0
@@ -336,7 +350,12 @@ class CostSchedule:
             "commission": Amount(quote.commission_bps),
             "spread_cost": Amount(self.spread_bps, self.spread_spread_bps),
             "slippage": Amount(self.slippage_bps, self.slippage_spread_bps),
-            "market_impact": Amount(impact, impact * 0.5),
+            "market_impact": Amount(
+                impact,
+                # `G15`: a registered band wins; without one the
+                # historical half-of-point is preserved exactly.
+                self.impact_spread_bps if self.impact_spread_bps
+                else impact * 0.5),
             "transaction_tax": Amount(tax),
             "fx_conversion": Amount(self.fx_conversion_bps),
             "custody_platform": Amount(custody),
@@ -704,7 +723,8 @@ def kraken_btc_usd_spot_taker_v2() -> CostSchedule:
         commission_bps=80.0,
         commission_flat_usd=0.0,
         spread_bps=0.0,
-        spread_spread_bps=0.0,
+        spread_spread_bps=0.0782,
+        impact_spread_bps=0.8952,
         slippage_bps=0.0,
         slippage_spread_bps=0.0,
         impact_coefficient=0.0,
@@ -715,7 +735,36 @@ def kraken_btc_usd_spot_taker_v2() -> CostSchedule:
         stated_gaps=_KRAKEN_STATED_GAPS_V2,
         #: Its own gaps: "spread_cost, slippage and market_impact are
         #: not separately measured ... prices exchange commission only".
-        unmeasured_uncertainty=("spread_cost", "slippage", "market_impact"),
+        #: `G15 CP-BAND` (2026-09-26, addendum 440). THE MEASURED BAND. The
+        #: two banded components take DIFFERENT statistical treatments because
+        #: the evidence differs in KIND:
+        #:
+        #:   spread  51,044 two-sided BTC-USD quotes in the estate's own quote
+        #:           store, re-verified from source 2026-09-26: mean 0.0154,
+        #:           median 0.0014, p99 0.3509, max 4.1773 bps FULL spread.
+        #:           With the whole distribution in hand the uncertainty is its
+        #:           own standard deviation, 0.0782 bps. GUM's rectangular is
+        #:           for a BOUNDS-ONLY case and would read 2.4118 here, which
+        #:           discards 51,044 observations.
+        #:   impact  12 walk-the-book observations across 2 runs, max 1.5505 bps
+        #:           BEYOND the touch. Bounds-only, so GUM (JCGM 100:2008)
+        #:           SS4.3.7 applies -- a rectangular distribution,
+        #:           u = a/sqrt(3) = 0.8952 bps.
+        #:
+        #: **ADDENDUM 370's "bounded under 1 bps a side" IS REFUTED, and this is
+        #: the correction.** It fails on its own two figures (half-spread p99
+        #: 0.18 + impact 0.978 = 1.16) and fails harder across both runs, whose
+        #: USD 1,000 readings differ 4.9x -- 0.1834 against 0.8946. The bound
+        #: was taken from one of two runs.
+        #:
+        #: slippage is NOT banded and NOT unmeasured. Almgren & Chriss (2000)
+        #: eq. (7) puts the half-spread INSIDE the fixed cost, so there is no
+        #: separate slippage term to measure and its zero is CORRECT. Banding it
+        #: would be the third count addendum 370 warns against.
+        #:
+        #: PROVISIONAL pending Hussain's confirm, on the footing the fx crosses
+        #: and ISUS v2 were registered on.
+        unmeasured_uncertainty=(),
         asset_class="crypto",
     )
 
@@ -785,7 +834,8 @@ def kraken_xrp_usd_spot_taker():
         # same posture as every other schedule here, declared in
         # stated_gaps rather than implied by the number.
         spread_bps=0.0,
-        spread_spread_bps=0.0,
+        spread_spread_bps=0.0782,
+        impact_spread_bps=0.8952,
         slippage_bps=0.0,
         slippage_spread_bps=0.0,
         impact_coefficient=0.0,
@@ -796,7 +846,36 @@ def kraken_xrp_usd_spot_taker():
         stated_gaps=_KRAKEN_XRP_STATED_GAPS,
         #: Its own gaps: "spread_cost, slippage and market_impact are
         #: not separately measured ... prices exchange commission only".
-        unmeasured_uncertainty=("spread_cost", "slippage", "market_impact"),
+        #: `G15 CP-BAND` (2026-09-26, addendum 440). THE MEASURED BAND. The
+        #: two banded components take DIFFERENT statistical treatments because
+        #: the evidence differs in KIND:
+        #:
+        #:   spread  51,044 two-sided BTC-USD quotes in the estate's own quote
+        #:           store, re-verified from source 2026-09-26: mean 0.0154,
+        #:           median 0.0014, p99 0.3509, max 4.1773 bps FULL spread.
+        #:           With the whole distribution in hand the uncertainty is its
+        #:           own standard deviation, 0.0782 bps. GUM's rectangular is
+        #:           for a BOUNDS-ONLY case and would read 2.4118 here, which
+        #:           discards 51,044 observations.
+        #:   impact  12 walk-the-book observations across 2 runs, max 1.5505 bps
+        #:           BEYOND the touch. Bounds-only, so GUM (JCGM 100:2008)
+        #:           SS4.3.7 applies -- a rectangular distribution,
+        #:           u = a/sqrt(3) = 0.8952 bps.
+        #:
+        #: **ADDENDUM 370's "bounded under 1 bps a side" IS REFUTED, and this is
+        #: the correction.** It fails on its own two figures (half-spread p99
+        #: 0.18 + impact 0.978 = 1.16) and fails harder across both runs, whose
+        #: USD 1,000 readings differ 4.9x -- 0.1834 against 0.8946. The bound
+        #: was taken from one of two runs.
+        #:
+        #: slippage is NOT banded and NOT unmeasured. Almgren & Chriss (2000)
+        #: eq. (7) puts the half-spread INSIDE the fixed cost, so there is no
+        #: separate slippage term to measure and its zero is CORRECT. Banding it
+        #: would be the third count addendum 370 warns against.
+        #:
+        #: PROVISIONAL pending Hussain's confirm, on the footing the fx crosses
+        #: and ISUS v2 were registered on.
+        unmeasured_uncertainty=(),
         asset_class="crypto",
     )
 

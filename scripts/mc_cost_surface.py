@@ -7,12 +7,11 @@ r"""MC gate for `G08 CP-SURFACE`: a band, and an UNRESOLVED width is not zero.
 
 WHY AN MC GATE HERE
 =====================
-**Every one of the twelve registered schedules is UNRESOLVED today** — measured
-2026-09-26, each declares at least one banded component's uncertainty
-unmeasured. So the live registry exercises exactly one of the two branches, and a
-test over it would never once see a resolved band, a computed worst case, or a
-`contains()` answer. That is the whole reason the row exists, and it is also why
-real data cannot check it.
+**TEN of the twelve registered schedules are UNRESOLVED** — corrected
+2026-09-26 when `G15 CP-BAND` landed (addendum 440); it read "every one of the
+twelve" until then. Two resolved rows out of twelve still means the live registry
+barely exercises the resolved branch, and it exercises no BOUNDARY between them at
+all, so a test over real data would still never see most of this module.
 
 This draws schedules with RANDOM subsets of the four banded components declared
 unmeasured, so both branches and every boundary between them get swept.

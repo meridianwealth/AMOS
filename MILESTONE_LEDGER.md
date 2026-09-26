@@ -51604,3 +51604,116 @@ tests, including the limit and the wrong-observable note);
 `scripts/mc_pending_expiry.py` (new — 5 invariants, 3 plants, four resumption
 shapes); vault `05-build/open-items.md` (`G14` BUILT, with the record's reason
 corrected); `MILESTONE_LEDGER.md` (this addendum).
+
+---
+
+## Addendum 440 — `G15 CP-BAND` BUILT, and it is the payoff of the whole chain: BTC-USD and XRP-USD now carry a computable WORST CASE for the first time. Addendum 370's "bounded under 1 bps a side" is REFUTED — it fails on its own two figures — and the registry's schema made a bounded-but-not-zero component literally inexpressible (2026-09-26)
+
+Continues the session of addenda 431–439.
+
+**SUITE: 5,461 collected / 5,454 passed / 7 skipped / 0 failed**, against **5,446 / 5,439 / 7 / 0** before this row. The delta is the twelve tests added here plus the three re-pointed in `G08`'s file and one in the coverage file, each with its reason recorded in place.
+
+### THE RESULT FIRST, BECAUSE IT IS WHAT `G05`–`G08` WERE FOR
+
+      BTC-USD, as of 2026-09-26   point 80.0000   worst case 80.8986   RESOLVED
+      XRP-USD, as of 2026-09-26   point 80.0000   worst case 80.8986   RESOLVED
+      BTC-USD, as of 2026-06-15   point 40.0000   worst case REFUSED   UNRESOLVED
+
+The estate can compute a worst-case cost for its two ratified `traded_universe`
+members, and for nothing else. **The third line is the discipline working:** a
+June decision reads *"we did not know how wrong this was"* rather than being
+handed September's knowledge, because BTC-USD v1 closed on 2026-07-31, before the
+measurement. That is the retroactive-change hazard Fowler names and addendum 431
+recorded, refused in practice rather than in a docstring.
+
+### ADDENDUM 370's BOUND IS REFUTED, AND IT FAILS ON ITS OWN ARITHMETIC
+
+That addendum concluded *"for Kraken BTC the entire excluded set is bounded under
+1 bps a side"*, and `G08` deferred to it. Checked before using it:
+
+  * **Its own two figures already exceed 1.** It reports a half-spread p99 of
+    0.18 bps and an impact of 0.978 bps at USD 500,000. That sums to **1.16**.
+  * **And it used one of two runs.** `data/health/impact_measurements.jsonl` holds
+    **two** BTC-USD walk-the-book runs from 2026-09-22. Their USD 1,000 readings
+    are **0.1834 and 0.8946 — a 4.9x difference** — and the maximum across all 12
+    observations is **1.5505 bps**, not "under 1". The addendum quoted the second
+    run throughout.
+
+This is R4's clause (c) in its exact shape: a declared bound explained the absence
+of a measurement and was read as bounding its VALUE. The band is derived from the
+corrected figures.
+
+### THE SCHEMA MADE A BOUNDED-BUT-NOT-ZERO COMPONENT INEXPRESSIBLE
+
+`price()` returned `Amount(impact, impact * 0.5)` — **impact's band was hardcoded
+at half its own point.** Every registered schedule has `impact_coefficient` at
+0.0, so a zero point FORCED a zero band, and the very thing this row exists to
+register could not be written down. **That is the no-silent-zero rule broken by
+the schema rather than by a caller**, and no test looked.
+
+Closed by `CostSchedule.impact_spread_bps`, which at zero preserves the old
+arithmetic byte-identically — asserted over random sizes on the ten schedules that
+do not set it.
+
+### THE TWO COMPONENTS TAKE DIFFERENT STATISTICAL TREATMENTS, DELIBERATELY
+
+      spread   51,044 two-sided BTC-USD quotes, RE-VERIFIED FROM SOURCE
+               2026-09-26 and reproducing addendum 370 exactly: mean 0.0154,
+               median 0.0014, p99 0.3509, max 4.1773 bps full spread.
+               **With the whole distribution in hand the uncertainty is its own
+               standard deviation, 0.0782 bps.** GUM's rectangular would read
+               2.4118 here and would discard 51,044 observations to do it.
+      impact   12 walk-the-book observations across 2 runs, max 1.5505 bps beyond
+               the touch. **Bounds-only, so GUM (JCGM 100:2008) SS4.3.7 applies**
+               — a rectangular distribution, u = a/sqrt(3) = 0.8952 bps.
+
+**Choosing the tool by the KIND of evidence is the point.** Applying GUM's
+bounds-only formula to a 51,044-observation distribution would be as wrong as
+applying a sample standard deviation to twelve points and calling it a bound.
+
+**slippage is NOT banded and NOT unmeasured.** Almgren & Chriss (2000) eq. (7)
+puts the half-spread INSIDE the fixed cost, so there is no separate slippage term
+to measure: its zero is CORRECT, and banding it would be the third count addendum
+370 warns against. It is removed from `unmeasured_uncertainty` with that reason
+rather than given a width.
+
+### THE BAND GOES ON THE OPEN SCHEDULES ONLY
+
+BTC-USD v2 and XRP-USD v1. **BTC-USD v1 keeps its unmeasured declaration**
+because it closed 2026-07-31 and the registry has no per-field `recorded_at` with
+which to say "the fee from May, the band from September". Pinned by two tests and
+by the gate's `--plant-band-on-closed`, which grants v1 the band and must go RED.
+
+PROVISIONAL pending Hussain's confirm, on the footing the fx crosses (addendum
+267) and ISUS v2 (addendum 324) were registered on. Interim by evidence grade:
+twelve impact observations across two runs is a bound, not a distribution.
+
+### `G08`'s TESTS FAILED, AND `G08`'s OWN TEST SAID WHAT TO DO
+
+Seven of them. `test_all_twelve_registered_schedules_are_unresolved_today` had
+written its own instruction: *"when it lands this count drops and this test should
+be updated with the reason, not deleted."*
+
+Done exactly that. **Every refusal criterion was RE-POINTED at an instrument that
+is still unresolved** — ISUS, whose spread is a 20bps placeholder — so the checks
+stay live rather than being weakened; the count became ten of twelve with the two
+resolved rows named; and two module docstrings claiming "every registered schedule
+is unresolved" were corrected. A criterion asserting a STATE the build
+deliberately changed is not the same thing as a criterion bent to fit a build, and
+the distinction is the reason nothing here was deleted.
+
+Three plants fire: `--plant-band-ignored` RED on I1 with 618,
+`--plant-band-into-point` RED on I1, I2 and I3, `--plant-band-on-closed` RED on
+I5.
+
+RULINGS: none, and **one REGISTRATION awaits confirmation** — the crypto band,
+PROVISIONAL as above. The equity and fx halves remain ABSENT until `CP-LOGIN`,
+which is the row's own scope.
+
+FILES. `adaptive_apex/execution/cost_registry.py` (`impact_spread_bps`, the band
+registered on the two open kraken schedules, `price()`'s band selection);
+`tests/test_cost_band_registration.py` (new — 12 tests, the figures re-derived
+from source); `scripts/mc_cost_band.py` (new — 5 invariants, 3 plants);
+`tests/test_cost_surface.py` and `scripts/mc_cost_surface.py` (updated with
+reasons, criteria re-pointed); vault `05-build/open-items.md` (`G15` BUILT);
+`MILESTONE_LEDGER.md` (this addendum).

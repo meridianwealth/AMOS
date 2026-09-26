@@ -135,7 +135,10 @@ def test_a_priced_row_carries_a_point_and_a_floor_at_every_grid_size():
     assert set(c.floors_bps) == set(cc.SIZE_GRID_USD)
     assert all(v == 80.0 for v in c.points_bps.values()), (
         "a pure percentage schedule is flat in size; a flat fee would not be")
-    assert c.band_resolved is False, "every registered band is unresolved (G08)"
+    # **UPDATED 2026-09-26 (addendum 440).** This read "every registered band is
+    # unresolved (G08)", true until `G15 CP-BAND` registered the measured crypto
+    # band. BTC-USD now RESOLVES; the ten other schedules still do not.
+    assert c.band_resolved is True, "G15 registered this one's band"
 
 
 def test_a_flat_fee_schedule_is_NOT_flat_in_size():
