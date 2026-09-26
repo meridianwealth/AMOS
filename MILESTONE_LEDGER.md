@@ -51341,3 +51341,75 @@ FILES. `adaptive_apex/prospecting/cost_coverage.py` (new — `coverage_for`,
 own pin as the plant); vault `05-build/open-items.md` (`G09` BLOCKED with the
 measurement; `G20` carries the cross-dependency); `MILESTONE_LEDGER.md` (this
 addendum).
+
+---
+
+## Addendum 437 — `G12 CP-IMPACT-IMPORT` BUILT: one implementation of the piecewise impact rule. The row's own pin could NOT be verified as worded, and the reason is recorded rather than glossed (2026-09-26)
+
+Continues the session of addenda 431–436.
+
+**SUITE: 5,414 collected / 5,407 passed / 7 skipped / 0 failed**, against **5,403 / 5,396 / 7 / 0** before this row. The delta is the eleven tests added here.
+
+### THE GAP, NAMED BEFORE BUILDING (R3)
+
+`scripts/break_impact_answer.py` carried, at line 139:
+
+      piecewise = half_spread if n <= top else w["impact_vs_mid_bps"]
+
+That is `execution/impact_estimate.piecewise_impact_bps` written out by hand —
+identical arithmetic, and a second implementation of the rule this estate
+measured at **0.000 bps mean absolute error against the live book**, against the
+square-root law's 0.095 (addendum 332). The script already imported five things
+from that module and not this one.
+
+### THE PIN COULD NOT BE VERIFIED AS WORDED
+
+The row reads *"its figures are unchanged (measured: they already agree, 83.7521
+and 1.0000)."* **Checked 2026-09-26: neither figure appears in
+`artifacts/break_impact_answer.json` any more**, because that script fetches
+Kraken's LIVE order book and the artifact has been regenerated since addendum 371
+measured them.
+
+So "re-run it and compare" cannot verify this row. **Quoting those two numbers
+today would be quoting a measurement nobody can reproduce** — which is the
+failure R1 exists to stop, arriving by way of a pin rather than a claim.
+
+**What holds instead is stronger because it is deterministic: the two
+implementations agree on ANY book.** `scripts/mc_impact_import.py` proves it over
+4,000 random books.
+
+### THE BOUNDARY IS THE WHOLE RULE, AND THE BUG THERE IS PARTLY SILENT
+
+The rule's only interesting input is `notional == top_of_book_notional` exactly,
+where `<=` and `<` disagree — so a fifth of the worlds are drawn at precisely
+that notional rather than left to chance (390 of 2,000 on the default seed).
+
+**And the plant measured something worth keeping.** `--plant-strict-boundary`
+(`<` for `<=`) fails **317 of 390** boundary worlds, not all 390: when the first
+ask sits exactly a half-spread above the mid, the WALKED cost of precisely the
+touch quantity EQUALS the half-spread, so both branches return the same number
+and the bug is invisible. **A rule with two implementations can therefore
+disagree on one input and look correct on most of them**, which is this row's
+argument stated as a measurement rather than as hygiene.
+
+### WHAT THE IMPORT ADDS BEYOND DE-DUPLICATION
+
+The module **REFUSES an empty book** — *"no depth supplied: an empty book is not
+a zero impact"* — where the inline form raised `IndexError` off
+`book["asks"][0]`, which reads as a crash rather than as a refusal to price. That
+is the R3 test (*state what the mechanism does that the check does not require*)
+answered, and it is asserted both ways in the suite.
+
+Three plants fire: `--plant-strict-boundary` RED on I1/I2/I3,
+`--plant-full-spread` RED on I1 with 946, `--plant-bid-side-touch` RED on I5 with
+1,817.
+
+RULINGS: none. No figure changes: the arithmetic is identical and that is the
+point.
+
+FILES. `scripts/break_impact_answer.py` (imports the rule; the old expression
+survives only inside the comment that records it);
+`tests/test_impact_import.py` (new — 11 tests);
+`scripts/mc_impact_import.py` (new — 5 invariants, 3 plants); vault
+`05-build/open-items.md` (`G12` BUILT, and its pin's unverifiability recorded);
+`MILESTONE_LEDGER.md` (this addendum).

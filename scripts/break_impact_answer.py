@@ -51,8 +51,8 @@ import sys
 sys.path.insert(0, os.path.dirname(os.path.dirname(os.path.abspath(__file__))))
 
 from adaptive_apex.execution.impact_estimate import (            # noqa: E402
-    ImpactMisuse, daily_notional, kraken_depth, sample_impact,
-    sqrt_law_impact_bps, walk_the_book)
+    ImpactMisuse, daily_notional, kraken_depth, piecewise_impact_bps,
+    sample_impact, sqrt_law_impact_bps, walk_the_book)
 
 ROOT = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
 SYMBOL = "BTC-USD"          # the estate's spelling; the adapter maps it
@@ -136,7 +136,20 @@ def arm_2_3(book: dict, sampled: dict, btc: dict) -> dict:
         w = walk_the_book(book["asks"], n, mid=book["mid"])
         law = sqrt_law_impact_bps(notional=n, daily_volume_notional=btc["adv"],
                                   daily_vol=btc["vol"])
-        piecewise = half_spread if n <= top else w["impact_vs_mid_bps"]
+        # `G12 CP-IMPACT-IMPORT` (2026-09-26, ledger addendum 437). This
+        # line used to re-derive the rule inline:
+        #     piecewise = half_spread if n <= top else w["impact_vs_mid_bps"]
+        # identical arithmetic to `piecewise_impact_bps`, and a second
+        # implementation of a rule the estate measured at 0.000 bps mean
+        # absolute error. Imported now, so there is exactly one.
+        #
+        # WHAT THE IMPORT ADDS BEYOND DE-DUPLICATION: the module REFUSES an
+        # empty book -- "an empty book is not a zero impact" -- where the
+        # inline form raised `IndexError` off `book["asks"][0]`, which reads
+        # as a crash rather than as a refusal to price.
+        piecewise = piecewise_impact_bps(
+            notional=n, levels=book["asks"], mid=book["mid"],
+            spread_bps=book["spread_bps"])["impact_bps"]
         y_implied = (law["impact_bps"] / w["impact_vs_mid_bps"]
                      if w["impact_vs_mid_bps"] > 0 else None)
         rows.append({
