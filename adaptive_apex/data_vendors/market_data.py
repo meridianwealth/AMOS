@@ -285,10 +285,16 @@ def vendor_for(symbol: str, interval: str) -> str:
     that are RESAMPLED from Binance's 1h and therefore refuse at Binance.
     Everything else is EODHD - daily for every asset, and intraday for
     everything that is not `.CC`.
+
+    **DELEGATES to `routing.route_for` since CP-VENDOR-3 (2026-09-26).**
+    It carried the rule as two conditionals, which was one copy too many
+    the moment the routing table gained its reasons — and a second copy
+    is R-002's shape. The behaviour is unchanged for every combination
+    the table declares; an UNDECLARED one now raises instead of quietly
+    returning eodhd, which is E02's pin.
     """
-    if interval == "1d":
-        return "eodhd"
-    return "binance" if (symbol or "").strip().upper().endswith(".CC")         else "eodhd"
+    from .routing import vendor_for_symbol
+    return vendor_for_symbol(symbol, interval)
 
 
 def get_bars(spec: dict, *, interval: str, fetched_on: str,

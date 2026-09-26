@@ -992,7 +992,34 @@ def main() -> None:
             idx[cls] += 1
             sym = spec["symbol"]
             hunt_iv = spec.get("_iv", "1d")
-            iv_key = sym if hunt_iv == "1d" else f"{sym}@{hunt_iv}"
+            # CP-VENDOR-4: the key carries the VENDOR.
+            #
+            # It was `sym` at 1d and `sym@interval` otherwise, and the
+            # missing dimension was never the interval — addendum 409
+            # corrected that. It is the vendor: a Binance -> Kraken
+            # fallback cannot read a vendorless key, because it cannot
+            # tell "try the other one" from "already tried both", and a
+            # success on the second vendor cannot clear the first's mark.
+            #
+            # The bare `sym` form at 1d looked symbol-shaped only because
+            # there has only ever been one daily vendor.
+            #
+            # **Backward compatible by construction**: every reader of
+            # this key takes `split("@")[0]` for the symbol
+            # (`research/cost_sensitivity.py`,
+            # `scripts/mc_tiered_cost_pass_rate.py`,
+            # `scripts/measure_creation_funnel_by_gate.py`), so a third
+            # part changes nothing for them. Checked before changing it.
+            try:
+                from adaptive_apex.data_vendors.routing import (
+                    refusal_key, vendor_for_symbol)
+                iv_key = refusal_key(sym, hunt_iv,
+                                     vendor_for_symbol(sym, hunt_iv))
+            except Exception:
+                # An unrouted combination must not stop the cell. The key
+                # names the gap rather than silently dropping the vendor
+                # dimension, so the row is still distinguishable.
+                iv_key = f"{sym}@{hunt_iv}@UNROUTED"
             cost = CLASS_COST.get(cls, DEFAULT_COST)
             screening_note = str(spec.get("screening", "")) + \
                 ("; trade route: " + str(spec.get("trade_via", ""))

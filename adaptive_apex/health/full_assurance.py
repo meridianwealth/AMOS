@@ -481,11 +481,20 @@ def run_full_assurance(run_on: str, root: str = ".",
                                  head_commit="full-assurance")
         queue = WorkOrderQueue(orders, head_commit="full-assurance")
         queue.persist(root=health_root)
+        # HC-39b: the climb, as a count per rung. VISIBILITY only — the
+        # rungs order the queue and name a state; nothing here grants or
+        # withholds authority, and the checker stays orchestrate-only
+        # (H38a/H38b).
+        from .work_orders import PERSISTENCE_STATES
+        rungs = {s: 0 for s in PERSISTENCE_STATES}
+        for o in orders:
+            rungs[o.persistence_state] += 1
         v9_lines["work_orders"] = {
             "cut": len(orders),
             "open_in_wip": len(queue.open_slots()),
             "waiting_visible": len(queue.waiting()),
             "blocked_stale": len(queue.blocked())}
+        v9_lines["persistence_rungs"] = rungs
         return []
 
     guarded("capability reconciliation", _capability)
@@ -885,6 +894,16 @@ def run_full_assurance(run_on: str, root: str = ".",
                      f"new finding(s) persisted of "
                      f"{v9_lines.get('findings_seen_total', 0)} seen; "
                      f"queue: {v9_lines.get('work_orders')}")
+    if "persistence_rungs" in v9_lines:
+        from .work_orders import STANDING_RUN_DAYS
+        r = v9_lines["persistence_rungs"]
+        lines.append(
+            f"PERSISTENCE (HC-39b): STANDING {r.get('STANDING', 0)} "
+            f"(seen on >= {STANDING_RUN_DAYS} run days), TRANSIENT "
+            f"{r.get('TRANSIENT', 0)}, UNCOUNTED {r.get('UNCOUNTED', 0)}. "
+            "The queue is ordered by this within each severity band. "
+            "Boiling is NOT a persistence threshold — a finding on the "
+            "current milestone's path boils on the next check (HC-39e).")
     for lim in limitations:
         lines.append(f"LIMITATION: {lim}")
     with open(os.path.join(health_root, REPORT_PAGE_BASENAME), "w",

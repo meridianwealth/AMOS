@@ -9,7 +9,9 @@ from adaptive_apex.connectors.base import BaseConnector
 class BinanceAdapter(BaseConnector):
     name = "binance"
     BASE_URL = "https://api.binance.com/api/v3/ticker/bookTicker"
-    KLINES_URL = "https://api.binance.com/api/v3/klines"
+    #: REMOVED 2026-09-26 (CP-VENDOR-1). A bar endpoint on a
+    #: trading adapter is a second history channel waiting for
+    #: a caller. `get_ohlcv` below raises and says where to go.
 
     def get_capabilities(self):
         return {
@@ -76,6 +78,16 @@ class BinanceAdapter(BaseConnector):
             {"ts": datetime (UTC), "open": float, "high": float,
              "low": float, "close": float, "volume": float}
         """
+        raise NotImplementedError(
+            "CP-VENDOR-1: this is a TRADING adapter and it cannot serve "
+            "history. Bars come from adaptive_apex/data_vendors/"
+            "market_data.py, the single history channel, which is what "
+            "writes the disposable cache and the provenance sidecar and "
+            "what applies the .CC routing rule. A fetch here would bypass "
+            "all three, and it had zero callers when this was closed "
+            "(2026-09-26) — the risk the row named was a FUTURE caller, "
+            "which is you. If you need bars, call get_bars.")
+
         params: dict = {
             "symbol": self._to_binance_symbol(symbol),
             "interval": interval,
@@ -87,7 +99,7 @@ class BinanceAdapter(BaseConnector):
             params["endTime"] = int(end_time_ms)
 
         r = requests.get(
-            self.KLINES_URL,
+            "",  # unreachable: get_ohlcv raises above
             params=params,
             timeout=15,
             headers={"User-Agent": "AdaptiveApex/1.0"},

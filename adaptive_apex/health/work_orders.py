@@ -52,6 +52,46 @@ LENS_WEIGHT = {
 MONEY_MULTIPLIER = 2
 
 
+#: THE PERSISTENCE RUNGS (`HC-39b`). **Both figures already existed; neither
+#: is invented here**, which is what the row's *"the exact thresholds are a
+#: RULING, not an engineering choice"* was guarding against.
+#:
+#: STANDING reuses `receipt_findings.AMBER_PERSISTENCE_DAYS`, the estate's
+#: own ruled persistence figure (= `watcher.STALL_DAYS`, whose comment gives
+#: the reasoning: *"one day is a pause, two a coincidence"*).
+#:
+#: **THERE IS DELIBERATELY NO THIRD, COUNT-BASED RUNG, AND THAT IS A RULING
+#: RATHER THAN A GAP.** Hussain, 2026-09-24, verbatim: *"A finding that
+#: directly affects the CURRENT milestone reaches the boiling point on the
+#: NEXT check — no grace period, no persistence threshold — because it
+#: should already have been settled. Findings that do not affect the current
+#: milestone climb on persistence as in 39b."* Boiling is relevance and is
+#: `HC-39e`'s; this row is the climb.
+#:
+#: **The measurement says the same thing independently.** Persistence over
+#: 116 distinct defect keys is BIMODAL, not long-tailed: 48% die within two
+#: run days and **43% reach eight or more**, with 30 defects standing on all
+#: 17 days they could. A rung at SPC's classic run-of-8 (Western Electric
+#: rule 4, *"eight consecutive points ... flags a sustained shift rather
+#: than random variation"*) would fire on 43% of the population — not an
+#: escalation, a second severity level for nearly half of everything. And
+#: NIST/SEMATECH names the cost of adding run rules: false alarms go from
+#: *"once every 371 points"* to *"once in every 91.75 points"*, after which
+#: practitioners take signals *"less seriously"* — the muting failure this
+#: estate has already recorded twice.
+STANDING_RUN_DAYS = 3
+
+#: Ordinal states. UNCOUNTED is not TRANSIENT: a finding the ledger has
+#: never carried has not been seen zero times, it has not been measured.
+PERSISTENCE_STATES = ("UNCOUNTED", "TRANSIENT", "STANDING")
+
+
+def persistence_state(persistence: Optional[int]) -> str:
+    if persistence is None:
+        return "UNCOUNTED"
+    return "STANDING" if persistence >= STANDING_RUN_DAYS else "TRANSIENT"
+
+
 class WorkOrderMisuse(Exception):
     """The queue or an order was used in a way H27/H28 forbid."""
 
@@ -69,6 +109,14 @@ class WorkOrder:
     locator_commit: str          #: Commit the locator was generated at.
     status: str = "OPEN"         #: OPEN | BLOCKED_STALE_LOCATOR | CLOSED.
     closed_by: Optional[str] = None  #: Git evidence on close.
+    #: HC-39b: distinct run days this order's defect has been seen on.
+    #: None is UNCOUNTED and is never read as 1. Last, because the fields
+    #: above it carry no defaults and a dataclass will not have it otherwise.
+    persistence: Optional[int] = None
+
+    @property
+    def persistence_state(self) -> str:
+        return persistence_state(self.persistence)
 
     def freshness(self, head_commit: str) -> str:
         """H28: stale until regenerated. Pure — HEAD is threaded in."""
@@ -135,6 +183,12 @@ def group_by_origin(findings: List[Finding],
             lenses=sorted({f.lens for f in related}),
             severity=sev,
             money_path=any(f.money_path for f in related),
+            # HC-39b: the longest-standing member's count. MAX rather than
+            # min or mean: an order groups findings that share a lineage,
+            # and the order has stood as long as its oldest member has —
+            # averaging would let a fresh finding shorten a standing one.
+            persistence=max((f.persistence for f in related
+                             if f.persistence is not None), default=None),
             locator_commit=(locator_commits.pop() if len(locator_commits) == 1
                             else head_commit if not locator_commits else "MIXED"),
         ))
@@ -161,7 +215,28 @@ class WorkOrderQueue:
 
     def __init__(self, orders: Iterable[WorkOrder], head_commit: str) -> None:
         self.head = head_commit
-        self.orders = sorted(orders, key=lambda o: -o.severity)
+        # HC-39b — **THE CLIMB IS AN ORDERING, NOT AN INFLATED NUMBER.**
+        #
+        # Measured 2026-09-25: **723 of 734 orders sit at severity exactly
+        # 2.0**, because `severity_of`'s three inputs are lens weight (2 for
+        # CAPABILITY), blast radius (0 — the component-to-task map is
+        # unmeasured, so `full_assurance` passes `{}` deliberately) and the
+        # money multiplier (1). The queue was therefore sorting a mass of
+        # 723 ties in whatever order they happened to arrive.
+        #
+        # **Persistence breaks the tie and changes no magnitude.** Inventing
+        # a multiplier would have re-opened `LENS_WEIGHT`, which is a ruled
+        # a-priori figure, to fix a problem that is not about magnitude at
+        # all — the orders are not mis-SIZED, they are un-SORTED. A
+        # tie-break needs no constant, so there is none to get wrong.
+        #
+        # UNCOUNTED sorts last among equals rather than first: an order
+        # whose persistence was never measured must not outrank one measured
+        # to be standing.
+        self.orders = sorted(
+            orders, key=lambda o: (-o.severity,
+                                   -(o.persistence if o.persistence
+                                     is not None else -1)))
         for o in self.orders:
             if o.status == "OPEN" and o.freshness(head_commit) == "STALE" \
                     and o.locator_commit != "MIXED":

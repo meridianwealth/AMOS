@@ -691,7 +691,66 @@ def surface() -> tuple:
 #: machine, which decides whether to trade on a recovering feed; this module
 #: classifies why a historical bar fetch was refused. Same words, different
 #: layer, and the scenario cannot reach the new module to use it.
-VERIFIED_ON = "2026-09-25"
+#: ═══════ RE-READ 2026-09-26 — SIX `data_vendors/` MODULES ARRIVED ═══════
+#:
+#: The `HC-DQ` and `CP-VENDOR` chains: `response_taxonomy`, `freshness`,
+#: `listing_reconciliation`, `vendor_slo`, `routing`,
+#: `kraken_ohlc_fallback`. **The declines were RE-READ, not the fingerprint
+#: re-recorded.**
+#:
+#: **HARVEST: NIL, and structurally so.** Measured: no module under
+#: `runtime/` or `scenarios/` imports any of the six. They serve the
+#: research bar-fetch and data-quality path; no scenario can reach them, so
+#: no decline's antecedent has changed.
+#:
+#: **AND THE ONE THAT SOUNDS ADJACENT IS CLOSED ALREADY, FROM THE OTHER
+#: SIDE.** `freshness.py` genuinely implements a staleness-versus-absence
+#: distinction, which is the words of B3-4's old gap. But B3-4 is wired and
+#: scoring against `runtime/` machinery, and B3-3's partial-position concept
+#: is built too — both entries in the scenario map name real builders. The
+#: words matching is not the gap being open.
+#:
+#: **That is the second day running that a matching word nearly carried a
+#: re-read.** Yesterday it was B3-3's "staleness versus absence" against
+#: `refusal.py`; today the same phrase against `freshness.py`. The check
+#: that settles it is not the phrase — it is whether anything a scenario
+#: executes can reach the module.
+#: ═══════ RE-READ 2026-09-26, THIRD TODAY — `execution/quote_coverage.py`
+#: ═══════
+#:
+#: `CP-QUOTE-COV`'s coverage report. **HARVEST: NIL on two independent
+#: grounds**, which is worth having both of because either alone is
+#: weaker:
+#:
+#:   STRUCTURAL    nothing under `runtime/` or `scenarios/` imports it, so
+#:                 no scenario can reach it.
+#:   SUBSTANTIVE   the one decline that mentions a spread is C3 — *"No
+#:                 liquidity-state concept. Apex reads `spread_bps` off a
+#:                 market event but declares no liquidity regime and
+#:                 specifies no response to one."* This module reports
+#:                 WHICH instruments carry a measured spread and names
+#:                 those that do not. That is coverage bookkeeping: it
+#:                 declares no regime and specifies no response, which is
+#:                 both halves of what C3 is missing. C3's declared
+#:                 `absent_symbol`, `runtime/liquidity_regime:
+#:                 LiquidityRegime`, is still absent.
+#: ═══════ RE-READ 2026-09-26, FOURTH TODAY — `data_vendors/delisted_join.py`
+#: and `execution/estimator_grades.py` ═══════
+#:
+#: **HARVEST: NIL**, structurally (nothing under `runtime/` or
+#: `scenarios/` imports either) and substantively:
+#:
+#:   A6-3 / A6-4   mention delisting and are ALREADY REAL and wired —
+#:                 `EVENT_DELISTED` and `CorporateAction` on a HELD
+#:                 position. That is a runtime corporate-action event;
+#:                 `delisted_join` reconstructs HISTORICAL prices for
+#:                 names that departed an index. **Same word, different
+#:                 layer — the third time today that distinction decided
+#:                 a re-read.**
+#:   C3            is the only decline touching spreads and needs a
+#:                 liquidity REGIME and a RESPONSE. `estimator_grades`
+#:                 grades an estimator's provenance and supplies neither.
+VERIFIED_ON = "2026-09-26"
 VERIFIED_SURFACE = (
     #: ═══════ `data_vendors/` ENTERS THE SURFACE, 2026-08-21 ═══════
     #: Twelve modules become visible at once because the DIRECTORY was added,
@@ -720,12 +779,16 @@ VERIFIED_SURFACE = (
     #: this guard did not fire.
     "data_vendors/base.py",
     "data_vendors/default_registry.py",
+    "data_vendors/delisted_join.py",   # arrived 2026-09-26, harvest NIL
     "data_vendors/eodhd_adapter.py",
     "data_vendors/exceptions.py",
     "data_vendors/fred_adapter.py",          # arrived 2026-08-24, harvest NIL
+    "data_vendors/freshness.py",               # arrived 2026-09-26, harvest NIL
     "data_vendors/http_client.py",
     "data_vendors/index_membership.py",      # arrived 2026-08-24, harvest NIL
     "data_vendors/kraken_depth_adapter.py",
+    "data_vendors/kraken_ohlc_fallback.py",    # arrived 2026-09-26, harvest NIL
+    "data_vendors/listing_reconciliation.py",  # arrived 2026-09-26, harvest NIL
     "data_vendors/market_data.py",           # arrived 2026-08-28, harvest NIL
     "data_vendors/onchain_adapter.py",
     "data_vendors/order_book.py",
@@ -733,11 +796,15 @@ VERIFIED_SURFACE = (
     "data_vendors/quality_checks.py",
     "data_vendors/refusal.py",               # arrived 2026-09-25, harvest NIL
     "data_vendors/registry.py",
+    "data_vendors/response_taxonomy.py",       # arrived 2026-09-26, harvest NIL
+    "data_vendors/routing.py",                 # arrived 2026-09-26, harvest NIL
     "data_vendors/storage.py",
+    "data_vendors/vendor_slo.py",              # arrived 2026-09-26, harvest NIL
     "data_vendors/verification_gate.py",
     "data_vendors/witnesses.py",             # arrived 2026-09-16, harvest NIL
     "execution/cost_model.py",
     "execution/cost_registry.py",
+    "execution/estimator_grades.py",   # arrived 2026-09-26, harvest NIL
     "execution/fees.py",
     "execution/impact_estimate.py",
     "execution/intraday_spread_profile.py",
@@ -747,6 +814,7 @@ VERIFIED_SURFACE = (
     "execution/live_ibkr_adapter.py",
     "execution/live_kraken_adapter.py",
     "execution/live_order_router.py",
+    "execution/quote_coverage.py",   # arrived 2026-09-26, harvest NIL
     "execution/spread_estimate.py",
     "execution/venue_fee_measure.py",
     "runtime/adaptive_proposal.py",

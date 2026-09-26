@@ -100,6 +100,13 @@ class RefusalRecord:
     interval: str
     detail: str
     classified: bool
+    #: The vendor's own Retry-After header, verbatim, when it sent one.
+    #: `HC-DQ-1`'s pin is that THROTTLE *honours Retry-After* — which it
+    #: cannot do if the header is dropped at the point the refusal is
+    #: recorded. Added when the taxonomy was built and the gap showed:
+    #: the classifier was reading a field no real record carried, so the
+    #: clause would have been true in the tests and dead in production.
+    retry_after: Optional[str] = None
 
     def as_row(self) -> dict:
         return asdict(self)
@@ -148,6 +155,13 @@ def refusal_from_exception(exc: BaseException, *, vendor: str, symbol: str,
     code = getattr(exc, "code", None)
     if isinstance(code, int):
         status, classified = code, True
+    headers = getattr(exc, "headers", None)
+    retry_after = None
+    if headers is not None:
+        try:
+            retry_after = headers.get("Retry-After")
+        except Exception:                                      # pragma: no cover
+            retry_after = None
     read = getattr(exc, "read", None)
     if callable(read):
         try:
@@ -166,7 +180,7 @@ def refusal_from_exception(exc: BaseException, *, vendor: str, symbol: str,
     return RefusalRecord(
         vendor=vendor, http_status=status, body_code=body_code_of(body),
         symbol=symbol, interval=interval, detail=text[:200],
-        classified=classified)
+        classified=classified, retry_after=retry_after)
 
 
 def refusal_from_response(body: str, *, vendor: str, symbol: str,

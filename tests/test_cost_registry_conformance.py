@@ -476,11 +476,20 @@ def test_t6_production_registry_has_kraken_and_isus_schedules():
     # switched the account that day; effective 2026-09-22; v1 closed).
     # Eleven as of 2026-09-22: the four US-listed equities the tester holds
     # (AMD, CHRW, AIQUY, ATEYY), per share on the tiered plan.
-    assert len(schedules) == 11
+    # TWELVE as of 2026-09-26 (CP-XRP, register F02, ledger addendum 425):
+    # XRP-USD on kraken. It is the SECOND ratified member of
+    # `traded_universe` and it resolved to CostScheduleAbsent — correctly,
+    # by the no-silent-zero rule, and it meant an instrument the estate has
+    # decided to trade could not produce a net-of-cost number. The 80 bps
+    # is Kraken's PUBLISHED TIER, which the venue keys on account rather
+    # than on the pair; unlike BTC-USD v2 it is NOT verified against a fill
+    # on this pair, and its stated_gaps say so.
+    assert len(schedules) == 12
     versioned = {(s.schedule_id, s.version) for s in schedules}
     assert versioned == {
         ("KRAKEN_BTC_USD_SPOT_TAKER", "1"),
         ("KRAKEN_BTC_USD_SPOT_TAKER", "2"),
+        ("KRAKEN_XRP_USD_SPOT_TAKER", "1"),
         ("ISUS_IBKR_INTERIM_UNMEASURED", "1"),
         ("ISUS_IBKR_INTERIM_UNMEASURED", "2"),
         ("USEQ_AMD_IBKR_TIERED_INTERIM_UNMEASURED", "1"),

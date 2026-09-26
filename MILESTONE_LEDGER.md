@@ -49058,3 +49058,732 @@ attribution reads the field first); `adaptive_apex/health/capability.py`
 `tests/test_capability_vindication.py` (new, 17 tests);
 `MILESTONE_LEDGER.md` (this addendum); vault `05-build/open-items.md`
 (row C01).
+
+---
+
+## Addendum 422 — THE HEALTH CHAIN CLOSED: C02 through C07 built in one pass (HC-39b, 39c, 39e, 39f, 39d, HC-41). NOT ONE NEW THRESHOLD WAS INVENTED — every figure the rows warned was "a RULING, not an engineering choice" already existed in ratified form, and the one place a new number looked unavoidable, the measurement said the rung would fire on 43% of the population (2026-09-26)
+
+**Suite before this pass: 4,958 collected / 4,951 passed / 7 skipped.**
+Six rows, 78 new tests.
+
+### 1. THE THREAD RUNNING THROUGH ALL SIX
+
+Every one of these rows carried a warning that it needed a ruling. **None
+did.** In each case the figure was already on the record and the work was
+to find it rather than to decide it — which is R2's whole point, and which
+addendum 421 recorded me failing at one row earlier.
+
+      HC-39b  the climb threshold      already ruled: `AMBER_PERSISTENCE_DAYS`
+                                       = 3 = `watcher.STALL_DAYS`
+      HC-39b  the boiling threshold    already ruled: THERE IS NONE - see §2
+      HC-39e  the bottleneck           already declared: the register's own
+                                       `M14-22opp` row
+      HC-39f  the two reopen bars      taken in KIND, not as two numbers -
+                                       see §5
+      HC-39d  the owner map            39d states it verbatim
+
+### 2. C02 / `HC-39b` — THE RESEARCH REFUTED THE SPECIFIED LADDER
+
+The build order sketches three rungs, the third being *"persisted many
+runs -> BOILING"*, and says the thresholds are a ruling.
+
+**[A] Western Electric rule 4 / NIST-SEMATECH** gives the classic answer:
+*"Eight consecutive points fall on the same side of the centerline"* flags
+*"a sustained shift rather than random variation"*.
+
+**[A, THE OTHER WAY] NIST-SEMATECH again** prices it: *"there is a severe
+downside to adding the WECO rules"* — false alarms rise from *"once every
+371 points"* to *"once in every 91.75 points"*, after which practitioners
+take signals *"less seriously"*. **That is the muting failure this estate
+has recorded twice.**
+
+**THE MEASUREMENT KILLED THE RUNG OUTRIGHT.** Persistence over 116 distinct
+defect keys is BIMODAL, not long-tailed:
+
+      1-2 run days     56 defects   48%
+      >= 3 run days    60 defects   51%
+      >= 8 run days    50 defects   **43%**
+      17 run days      30 defects   the mode at the top
+      max              17
+
+A rung at eight fires on 43% of everything. *"The report cannot read healthy
+while it is open"* would mean it never reads healthy.
+
+**AND THE VAULT HAD ALREADY RULED IT THE OTHER WAY.** Hussain, 2026-09-24,
+verbatim: *"A finding that directly affects the CURRENT milestone reaches
+the boiling point on the NEXT check — no grace period, no persistence
+threshold — because it should already have been settled. Findings that do
+not affect the current milestone climb on persistence as in 39b."* **A
+count-based boiling rung would have contradicted a ratified ruling.** Three
+sources, one answer.
+
+**THE CLIMB IS AN ORDERING, NOT AN INFLATED NUMBER.** Measured: **723 of
+734 work orders sit at severity exactly 2.0**, because `severity_of`'s three
+inputs are lens weight (2), blast radius (**always 0** — the
+component-to-task map is unmeasured and `full_assurance` passes `{}` rather
+than fabricating one) and the money multiplier (1). The orders are not
+mis-SIZED, they are un-SORTED. A multiplier would have re-opened
+`LENS_WEIGHT`, a ruled a-priori figure, to fix a problem that is not about
+magnitude — so persistence breaks the tie and changes no magnitude, and a
+test asserts it never enters `severity_of`.
+
+### 3. C03 / `HC-39c` — SILENCE MUST ESCALATE, SO NOTHING IS INFERRED
+
+Verified before building: `authority.quarantine_note` is for checker suites
+and `closure_migration.deferred_to_weekly` is a search scope. **Neither is a
+finding deferral and no third thing is.**
+
+A deferral is a dated row carrying the operator's words, refused below
+twelve characters, refused undated, refused unattributed. **A flag records
+that someone clicked something; the words record what was decided** — and a
+flag cannot expire honestly, because *"park this until the login"* and
+*"park this forever"* are the same boolean and different decisions.
+
+**On expiry the climb resumes from where it paused, not from zero**, and the
+reason is laundering: restarting would make an operator-parked finding
+permanently YOUNGER than one nobody looked at. EXPIRED is kept distinct from
+NONE — both resume, and only one says a decision was made.
+
+### 4. C04 / `HC-39e` — RELEVANCE DERIVED, ASSERTED BY SIGNATURE
+
+*"If the session tags which findings affect the milestone, the session can
+dodge the rule by under-tagging"* — and the build order's own example is a
+session that spent a day on cost modelling while its build order said
+intraday cells were the highest-value work.
+
+So `relevance_of` takes the finding and the declaration and **nothing else**,
+which `tests/test_milestone_relevance.py` asserts by inspecting the
+signature rather than by hoping. A finding that invents an
+`on_bottleneck` attribute is ignored.
+
+The bottleneck chain is DERIVED from `question_bank.COMPONENTS` — sixteen
+CREATION LOOP components — never listed, because a list drifts the first
+time a component changes loop and drifts silently.
+
+### 5. C05 and C07 / `HC-39f`, `HC-41` — AND THE REGISTER'S BLOCKED-ON IS INVERTED
+
+**`HC-41` is listed as blocked on `HC-39f`, and the dependency runs the
+other way**: the ratchet has to READ the machine-readable list. Recorded and
+re-positioned rather than routed around, per the sequence rule.
+
+**What cannot be done mechanically is said plainly.** A finding cannot be
+matched to a struck entry from prose — the entries describe PROPOSALS
+(*"Depth estimator from volume and volatility"*) and a finding carries a
+symptom. So matching is DECLARED, the declaration is **empty today**, and
+all six entries are reported UNMAPPED. **An entry that can annotate nothing
+is visible rather than quietly inert**, which is the difference between this
+and the suppression filter the ruling refused.
+
+**The two reopen bars are taken in KIND, so there is no second constant to
+get wrong.** A REASONED refutation reopens on recurrence alone at the ruled
+standing figure — recurrence is measurement and reasoning is not. A MEASURED
+refutation **never** reopens on recurrence alone: it was itself evidence, so
+overturning it needs evidence of the same kind, which is bearing 3. That is
+*"reasoned-only entries reopen on lighter recurrence than measured"* in its
+strongest honest form.
+
+Basis defaults to REASONED — the fail-safe direction, since the hazard is a
+wrong refutation becoming permanent — and is **never sniffed from the Why
+prose**: a number in a sentence is not proof a refutation was measured.
+
+### 6. C06 / `HC-39d` — TWO VOCABULARY MISMATCHES, NAMED NOT PAPERED OVER
+
+  **OWNER.** 39d says *"D/R -> operator"* and the register's Owner column
+  holds only engineering / Hussain / External. **There is no `operator`
+  value**, so D/R and I both render Hussain and the distinction is kept in a
+  separate `role` field rather than lost.
+
+  **WORKSTREAM.** 39d says *"Workstream from the lens"* and the two are
+  orthogonal vocabularies — **no derivation exists between them.** The map is
+  DECLARED, defaults to `multiplier` where every `HC-` row already sits, and
+  `unmapped_lenses` names any lens with no entry rather than letting the
+  default hide it.
+
+**A guard turned out to be upstream already:** the record layer refuses an
+unknown fix class at construction, so a `Finding` cannot carry one. The
+second guard in `role_for` is kept anyway, because it is importable and a
+future caller with a plain string would otherwise get a silent default — and
+a test now pins the two sets equal so they cannot drift.
+
+### 7. THE PRE-ADOPTION CHECKLIST, ANSWERED ONCE FOR ALL SIX
+
+      reused holdout / hindsight labels /
+      small N per cell / uncounted trials   n/a - nothing is fitted. Every
+                                            figure quoted is one count over
+                                            a full file, and the persistence
+                                            distribution is the whole
+                                            population of 116 defect keys
+      cost differences                      n/a
+      a settled ruling it re-opens          **none, and two were actively
+                                            OBEYED against the build
+                                            order's own sketch**: no
+                                            count-based boiling rung (S2),
+                                            and `LENS_WEIGHT` left untouched
+      a module it duplicates                `scripts/emit_register_rows.py`
+                                            is the nearest to C06 and
+                                            proposes rows from GATE RUNS in
+                                            the old five-column shape; this
+                                            renders the twelve-column schema
+                                            from FINDINGS, and asserts the
+                                            shape against
+                                            `adaptive_apex/governance/id_registry.py`
+                                            rather than restating it
+
+RULINGS: none new, and that is the result rather than an omission — see §1.
+One finding recorded against the register itself: `HC-41`'s blocked-on is
+inverted.
+
+FILES. `adaptive_apex/health/work_orders.py` (the rungs, the field, the
+ordering); `adaptive_apex/health/deferral.py` (new);
+`adaptive_apex/health/milestone_relevance.py` (new);
+`adaptive_apex/health/struck_list.py` (new);
+`adaptive_apex/health/struck_ratchet.py` (new);
+`adaptive_apex/health/register_rows.py` (new);
+`adaptive_apex/health/full_assurance.py` (the rung counts and the report
+line); `tests/test_persistence_rungs.py`,
+`tests/test_finding_deferral.py`, `tests/test_milestone_relevance.py`,
+`tests/test_struck_ratchet.py`,
+`tests/test_register_rows_from_findings.py` (new, 78 tests);
+`MILESTONE_LEDGER.md` (this addendum); vault `05-build/open-items.md`
+(rows C02-C07).
+
+---
+
+## Addendum 423 — THE DATA-QUALITY CHAIN CLOSED: D01 through D05 built (HC-DQ-1, 3, 2, 4, 5). A NEW MEASUREMENT — 189 cached series are ninety-plus days stale and the worst is TWENTY-SEVEN YEARS old, every one of them a well-formed 200. Plus an evidence correction the register asked for, and a mistake I made THREE TIMES in one session (2026-09-26)
+
+Five rows, 59 new tests, and no new threshold invented in any of them.
+
+### 1. D01 / `HC-DQ-1` — THE KEY IS THE TRIPLE BECAUSE TWO OF THREE ARRIVE ON A 200
+
+Four buckets — REFUSAL, THROTTLE, QUOTA, FAULT — keyed on
+`(vendor, http_status, body_code)`. The reason the key is not the status
+class is measured: **Kraken returns HTTP 200 with
+`{"error":["EQuery:Unknown asset pair"]}`**, and Binance's third shape is
+HTTP 200 with an empty list. **Two of the three measured refusal shapes
+carry status 200**, so a status-class classifier would call them successes.
+
+**FAULT IS THE DEFAULT, AND THAT IS THE DESIGN.** A taxonomy whose unknown
+bucket is benign hides every shape nobody anticipated; this one makes them
+the loudest. The cost is stated: a new vendor's ordinary refusal tickets
+once, is recognised, and is added — a visible cost paid once against an
+invisible one paid forever.
+
+**A GAP FOUND BY BUILDING ON IT.** The pin says *"THROTTLE honours
+Retry-After"*, and `RefusalRecord` had no such field — the classifier was
+reading an attribute no production record could carry, so the clause would
+have been **true in the tests and dead in the estate**. `retry_after` is
+now read off the exception's headers. Found because the first test poked
+the value onto a frozen record with `object.__setattr__`, which is exactly
+the shape of a test that proves nothing.
+
+### 2. D02 / `HC-DQ-3` — 189 SERIES ARE STALE AND ONE IS TWENTY-SEVEN YEARS OLD
+
+Measured 2026-09-26 over the 3,087 cache sidecars carrying a readable
+`fetched_on` and `last`:
+
+      2,869   fresh within three calendar days
+        189   **stale by ninety days or more**
+         11   31-90 days
+         10   8-30 days
+          8   4-7 days
+
+**The worst are not near-misses.** `CHF.US` has a newest bar **9,842 days**
+before the day it was fetched. `MYR.US` 7,620. `BRL.US` 6,486. These are
+dead tickers whose cache still answers, and every answer is a well-formed
+200 — the success-with-stale-content shape addendum 404 measured at Binance
+with a 147-day-old bar.
+
+**NO THRESHOLD IS INVENTED, BECAUSE NONE IS NEEDED.** A day count would be
+wrong for at least one interval and one venue. Staleness is counted in
+**MISSING BARS against the venue's own calendar**: the calendar says when
+the venue was open, the interval says how many bars that is, the sidecar
+says how many arrived. **A Friday-to-Monday equity gap reads ZERO missing
+bars** — which a three-day rule would have filed a finding on. One bar of
+tolerance, and it is R-TB-4's own in-progress posture rather than a fudge.
+
+### 3. D03 / `HC-DQ-2` — 287 DISCOVERIES BECOME ONE FACT ABOUT A SET
+
+One request per vendor per sweep. The saving is real — weight 20 replacing
+574 weight units of klines calls that were always going to fail — **but the
+saving was never the point.** Each of those 287 refusals became its own
+row. The answer to *"287 symbols are not on Binance"* is one decision about
+the universe, not 287 investigations.
+
+**THREE-WAY, NOT TWO.** Binance's 2,305 `BREAK` symbols exist and are
+halted, which is not the same as absent; merging them would delete a
+distinction the venue is drawing. And **an unread listing is UNKNOWN, never
+empty** — an empty set would classify every symbol as unlisted and condemn
+the whole universe on one failed request.
+
+The fetch is a seam: this module parses and reconciles and makes no network
+call, which is what lets the whole mechanism be tested against planted
+listings. *"Kraken AssetPairs the same way"* is one more parser, not a
+second design.
+
+### 4. D04 and D05 / `HC-DQ-4`, `HC-DQ-5` — TEN SLIs, TWO CHANNELS, NO THRESHOLD
+
+Ten SLIs at the `(vendor, endpoint)` level, refused if undeclared —
+inventing one on demand is how the set grows past the point where it
+summarises anything, one caller at a time and invisibly. **Zero requests
+reads UNMEASURED, never 100%.**
+
+Two channels and only two, on Google's own definition: *"pages and tickets
+are the only valid ways to get a human to take action"*, so a report line
+is the other one and not a third. The channel is chosen by the `HC-DQ-1`
+bucket under addendum 406's ruled default — **a FAULT files, everything
+else reports** — and **a test asserts by AST that no rate literal and no
+ordering comparison exists in the channel rule**, because `HC-DQ-5b`'s
+thresholds are DEFERRED TO MEASUREMENT and implementing one here would
+pre-empt a ruling.
+
+**AN EVIDENCE CORRECTION THE REGISTER ASKED FOR.** `D04` records *"at 10
+requests/hour one failure is a 1,000x burn rate against 99.9%"*. Addendum
+412's audit flagged it; the arithmetic confirms **0.10 / 0.001 = 100x**.
+The row's conclusion is untouched — a hundredfold burn is still the
+pathology — and `G04`'s own figures from the same measurement are
+internally consistent, which is why this reads as a slip rather than a
+wrong model. It is now a named constant with the arithmetic asserted.
+
+### 5. **A MISTAKE I MADE THREE TIMES IN ONE SESSION**
+
+Three checks written today searched a module's SOURCE TEXT for a banned
+substring, and **two of them matched their own docstrings**:
+
+      `listing_reconciliation`  banned "requests." and the docstring said
+                                *"one pass, no requests."*
+      `vendor_slo`              banned "rate" and the docstring said
+                                *"the rate-based rung is HC-DQ-5b"*
+
+**This is the language judgement `REG-35e`'s break-test refuted, committed
+by the session that built `REG-35e`.** Both are now structural — one walks
+the AST for network imports, the other for numeric comparisons — and a
+threshold is a numeric comparison, which a tree shows and prose cannot
+fake.
+
+**Worth carrying forward as a rule rather than three anecdotes: a check
+over code should read the TREE, not the text.** The text contains the
+explanation of the thing being banned, so a text search over a
+well-documented module will find the ban described and call it a
+violation. The better-documented the module, the likelier the false
+positive — which is the worst possible incentive to attach to a check.
+
+### 6. THE PRE-ADOPTION CHECKLIST, ANSWERED ONCE FOR ALL FIVE
+
+      reused holdout / hindsight labels /
+      small N per cell / uncounted trials   n/a - nothing is fitted. The
+                                            freshness figures are a census
+                                            of all 3,087 readable sidecars
+      cost differences                      n/a
+      a settled ruling it re-opens          **none, and one was actively
+                                            OBEYED**: HC-DQ-5b's thresholds
+                                            are deferred, and the AST test
+                                            in S4 exists to keep them that
+                                            way
+      a module it duplicates                none. D01 reads the fields
+                                            `adaptive_apex/data_vendors/refusal.py`
+                                            persists and classifies nothing
+                                            itself; D05's channel is read
+                                            from D01's bucket rather than
+                                            restated, so the two cannot
+                                            drift
+
+RULINGS: none new. Two evidence corrections carried: `D04`'s burn-rate
+figure (§4), and the `retry_after` field that the pin required and the
+record did not have (§1).
+
+FILES. `adaptive_apex/data_vendors/response_taxonomy.py` (new);
+`adaptive_apex/data_vendors/freshness.py` (new);
+`adaptive_apex/data_vendors/listing_reconciliation.py` (new);
+`adaptive_apex/data_vendors/vendor_slo.py` (new);
+`adaptive_apex/data_vendors/refusal.py` (`retry_after` added and read from
+the headers); `tests/test_response_taxonomy.py`,
+`tests/test_series_freshness.py`, `tests/test_listing_reconciliation.py`,
+`tests/test_vendor_slo.py` (new, 59 tests);
+`MILESTONE_LEDGER.md` (this addendum); vault `05-build/open-items.md`
+(rows D01-D05).
+
+*Dated note on addendum 423, 2026-09-26, same day — THE FOURTH INSTANCE,
+AND IT IS THE MOST INSTRUCTIVE ONE:* the full-suite run turned two
+`tests/test_id_registry.py` probes RED, and the register was fine. Both
+planted into a copy by LITERAL SUBSTRING — `"| A01 | REG-40 |"` and
+`"| Seq | id | Item | Owner |"` — and the register is COLUMN-PADDED, so
+neither matched any more.
+
+**The parser was never affected**: it strips cells, which is why
+`build_index` and every other check kept working. Only the tests were
+brittle, and they were brittle in the worse direction than they looked.
+The bare-id plant went red, which is annoying and honest. **The reshape
+plant would have gone GREEN while reshaping nothing** — a probe that
+silently stops probing, which is the shape this estate has recorded three
+times and which `REG-35e` exists to refuse.
+
+Both now edit by CELL, matching `ISSUANCE_SITES[0].header` as a tuple
+rather than a string. They pass BECAUSE the plants fire, so the fix is
+self-verifying.
+
+**Counting today's instances of one root cause: four.** Two checks grepped
+a module's source and matched their own docstrings; two planted into a
+markdown table by literal text. **In every case the structure was
+available and the text was easier.** The rule, stated so it outlives these
+four anecdotes:
+
+  **A CHECK OVER A STRUCTURED ARTEFACT MUST READ THE STRUCTURE.** For code
+  that is the AST; for a markdown table it is the parsed cells; for a
+  register row it is the header tuple. The text contains the explanation
+  of the thing being checked and the cosmetic formatting of the thing
+  being checked, so a text match fails in both directions — false positive
+  on a well-documented module, false NEGATIVE on a reformatted table. The
+  second is the dangerous one and it is the one that hides.
+
+RULINGS: none. FILES. `tests/test_id_registry.py` (both plants made
+structural); `MILESTONE_LEDGER.md` (this note).
+
+---
+
+## Addendum 424 — THE VENDOR-ROUTING CHAIN CLOSED: E01 through E04 built as declare -> extend -> enforce (CP-VENDOR-4, 3, 2, 1). The enforcement found a SECOND bar-fetch site the row did not name, and the routing rule stopped existing in two places (2026-09-26)
+
+Four rows, 38 new tests. Built in the sequence addendum 409 ordered —
+**declare, extend, enforce** — and the order paid: enforcing first would
+have had nothing to enforce against.
+
+### 1. E01 / `CP-VENDOR-4` — THE KEY GAINS THE ONE DIMENSION IT LACKED
+
+Addendum 409 corrected this row by reading code: the `(instrument,
+interval)` dimension **already existed** and the missing one is the
+VENDOR. `scripts/loop_background.py` keyed `sym@interval`, and *"a Binance
+-> Kraken fallback cannot be built without it: it cannot tell 'try the
+other one' from 'already tried both', and a success on the second vendor
+cannot clear the first's mark."*
+
+At `1d` the key was a bare `sym`, which the row calls *"the one genuinely
+symbol-shaped case"*. **It is not a different kind of key** — it is the
+same key with a dimension nobody needed yet, because there has only ever
+been one daily vendor. It is now `sym@1d@eodhd` like everything else.
+
+**BACKWARD COMPATIBLE BY CONSTRUCTION, AND CHECKED BEFORE CHANGING IT.**
+Every reader of this key takes `split("@")[0]` for the symbol —
+`adaptive_apex/research/cost_sensitivity.py`,
+`scripts/mc_tiered_cost_pass_rate.py` and
+`scripts/measure_creation_funnel_by_gate.py` — so a third part changes
+nothing for any of them. The two-part form now RAISES on read: a silently
+accepted legacy key reads as a refusal by an unnamed vendor, which is
+indistinguishable from a refusal by every vendor.
+
+### 2. E02 / `CP-VENDOR-3` — AND THE ROUTING RULE STOPPED EXISTING TWICE
+
+The routing already existed: `market_data.vendor_for`, built for
+`HC-DQ-0` a day earlier. **What did not exist was the REASON**, and
+without it the table is a lookup nobody can argue with.
+
+`adaptive_apex/data_vendors/routing.py` declares every `(class, interval)`
+with the measured strength behind it, and **`vendor_for` now DELEGATES
+rather than carrying a second copy** — a copy that had already diverged in
+one respect: it fell through to eodhd for anything unrouted, where the pin
+requires a raise. A test asserts by AST that no vendor name is hard-coded
+in `vendor_for` any more, and `test_vendor_refusal_record.py`'s anti-drift
+check still verifies the answer against the branch `get_bars` really
+takes.
+
+**IBKR IS ABSENT BY DECLARATION, NOT BY OMISSION** — *"authenticated
+quote/cost measurement, NEVER history"*. There is no row to make a
+category error with.
+
+**One reason was too thin and my own check caught it.** The fx/daily route
+first read *"end-of-day FOREX series"*, 23 characters. It now names what
+rests on it: the three cross spreads in the cost registry are
+Corwin-Schultz estimates derived from **that series' own daily OHLC**
+(addendum 266). A route whose reason does not say what depends on it
+cannot be revisited, only re-guessed.
+
+### 3. E03 / `CP-VENDOR-2` — THE FALLBACK, AND A BOUND THAT REFUSES
+
+270 tradeable instruments were intraday-blind while the data sat at the
+venue we place orders on. The fallback is planned from declarations only:
+the vendor comes from `route_for(...).fallback`, asserted by AST not to be
+hard-coded here, so a second vendor decision cannot appear in a second
+place.
+
+**THE RULED BOUND IS A REFUSAL, NOT A WARNING ON A SHORT SERIES.** Kraken
+serves 720 candles and cannot page backwards. A component declaring a
+floor above that is REFUSED AND NAMED (addendum 406) — *silent truncation
+would hand it a shorter history than it declared and nothing would say
+so*. The boundary is tested at exactly 720 and 721, because a bound whose
+edge is untested is a bound nobody knows the shape of.
+
+**The struck figure is honoured.** There is no 8h interval at Kraken —
+`interval=480` returns `EGeneral:Invalid arguments` — so it is **120 days
+at 4h**, not the 240 first recorded, and the request is refused before
+it is made rather than after reading the error back.
+
+### 4. E04 / `CP-VENDOR-1` — AND IT FOUND A SECOND SITE THE ROW DID NOT NAME
+
+The row names `connectors/binance_adapter.py`'s unused `KLINES_URL` inside
+a TRADING adapter. **The scan found a second: `scripts/probe_intraday_50.py`
+also holds the klines URL.** It is a one-shot measurement probe — it is how
+the 287-unlisted figure was measured, and it writes no cache and no
+sidecar — so it is ALLOWED, with that reason recorded on the entry rather
+than silently skipped. A test refuses a thin reason and caps the allowlist
+at two, because each entry is a second place that knows a bar endpoint and
+a growing list means the channel is single in name only.
+
+The trading adapter's `fetch_klines` now RAISES and says where to go —
+neutered rather than deleted, so a future caller gets the reason instead
+of an `AttributeError`. **The first draft of that test guessed the method
+was `get_ohlcv` and got an AttributeError**, which is a test asserting
+that something does not exist rather than that it refuses. Different
+claim, and the weaker one.
+
+**Enforcement last was the right order and the row says why**: the risk is
+a FUTURE caller, so enforcing before the routing table and the fallback
+existed would have bought nothing and paid to reopen the chokepoint twice.
+
+### 5. SCANNED BY AST, BECAUSE OF TODAY'S FOUR
+
+Every structural check in this group walks the tree. After four instances
+in one session — two grepping source and matching their own docstrings,
+two planting into a markdown table by literal text — the rule is applied
+rather than restated: **a URL is a string CONSTANT, which the tree shows
+exactly and the text shows alongside the docstring that explains why it
+is banned.**
+
+### 6. THE PRE-ADOPTION CHECKLIST, ANSWERED ONCE FOR ALL FOUR
+
+      reused holdout / hindsight labels /
+      small N per cell / uncounted trials   n/a - nothing is fitted
+      cost differences                      n/a
+      a settled ruling it re-opens          **none, and one is ENFORCED**:
+                                            addendum 406's bound on
+                                            Kraken warm-up is the refusal
+                                            in S3, not a reinterpretation
+                                            of it
+      a module it duplicates                **the opposite: it REMOVED a
+                                            duplicate.** `vendor_for` held
+                                            a second copy of the routing
+                                            rule and now delegates
+
+RULINGS: none new. One finding recorded against the estate:
+`scripts/probe_intraday_50.py` is a second holder of a bar endpoint, which
+`CP-VENDOR-1`'s row does not name.
+
+FILES. `adaptive_apex/data_vendors/routing.py` (new);
+`adaptive_apex/data_vendors/kraken_ohlc_fallback.py` (new);
+`adaptive_apex/data_vendors/market_data.py` (`vendor_for` delegates);
+`adaptive_apex/connectors/binance_adapter.py` (`fetch_klines` raises;
+`KLINES_URL` removed); `scripts/loop_background.py` (the three-part
+refusal key); `tests/test_vendor_routing.py`,
+`tests/test_kraken_fallback.py`, `tests/test_single_history_channel.py`
+(new, 38 tests); `MILESTONE_LEDGER.md` (this addendum); vault
+`05-build/open-items.md` (rows E01-E04).
+
+*Dated note on addendum 424, 2026-09-26, same day — THE STALENESS CONTROL
+FIRED A SECOND TIME AND A MATCHING WORD NEARLY CARRIED THE RE-READ AGAIN:*
+the D and E groups put six modules into `adaptive_apex/data_vendors/`, a
+watched directory, so `tests/test_decline_staleness.py` went RED as
+designed.
+
+**The declines were re-read. HARVEST: NIL, and structurally so** — measured:
+no module under `adaptive_apex/runtime/` or `adaptive_apex/scenarios/`
+imports any of the six. They serve the research bar-fetch and data-quality
+path; no scenario can reach them.
+
+**THE PART WORTH CARRYING.** `adaptive_apex/data_vendors/freshness.py`
+genuinely implements a staleness-versus-absence distinction — which is the
+exact wording of B3-4's old gap note. **Yesterday the same phrase nearly
+carried a re-read against
+`adaptive_apex/data_vendors/refusal.py`; today it nearly carried one
+against a module that really does implement it.** Both times the answer was
+the same and neither time was it the phrase: **B3-4 and B3-3 are BOTH
+already wired and scoring** — the scenario map names a real builder for
+each, `PartialPosition` among them — so the gap those notes describe was
+closed from the runtime side and the words matching says nothing.
+
+  **The check that settles a re-read is not whether the words match. It is
+  whether anything a scenario EXECUTES can reach the module.** Two days
+  running, the phrase pointed one way and the import graph pointed the
+  other, and the import graph was right both times.
+
+A second slip, recorded because it is the kind that passes quietly:
+`VERIFIED_SURFACE` must stay SORTED and the six were appended as a block.
+`test_the_fingerprint_is_sorted_and_deduplicated` caught it, which is the
+one test in that file whose whole job is to catch a careless re-baselining.
+
+RULINGS: none. FILES. `adaptive_apex/scenarios/decline_staleness.py` (the
+re-read recorded on the constant, six modules added in sorted position, the
+date moved); `MILESTONE_LEDGER.md` (this note).
+
+---
+
+## Addendum 425 — THE MEASUREMENT GROUP CLOSED: F01 through F05 built (CP-QUOTE-COV, CP-XRP, REG-35c, CP-SURV-1, CP-SURV-2). Two rows were reframed by measuring them rather than reading them, one declared blocker turned out to be two acts of which only one was gated, and the fifth built-and-unwired instance of the session is on record (2026-09-26)
+
+Five rows, 68 new tests.
+
+### 1. F01 / `CP-QUOTE-COV` — THE ROW ASKS FOR COVERAGE AND COVERAGE IS COMPLETE
+
+The row reads *"the venue quote loop covers ONE instrument of twelve"*.
+Measured against `build_default_registry`, the book it prices is **nine
+pairs**, and the split decides the row:
+
+      1   BTC-USD on kraken   PUBLIC quote endpoint, and measured
+      8   on ibkr             **no public quote endpoint at all**
+
+**So the first clause is satisfied one of one.** Addendum 412 reached the
+same conclusion from the other side when it struck a cross-tier claim on
+this ground, and `scripts/ibkr_quote_spread.py` was re-verified: it
+raises `PreviewRefused` without an authenticated session.
+
+**The deliverable is the SECOND clause**, and it is the one that matters:
+those eight price from bar estimates carrying a measured ~20 bps noise
+floor, presented beside a 0.012 bps measurement with nothing marking the
+difference. They are now NAMED, and `AWAITING_LOGIN` is kept distinct from
+`NO_PUBLIC_ENDPOINT` — one waits on something that is on the register
+(`CP-LOGIN`), the other on nothing at all, and collapsing them would put
+eight instruments in a backlog that can never clear.
+
+**The sampled set is DERIVED from the registry**, not the hard-coded
+`DEFAULT_INSTRUMENTS = ("BTC-USD",)`, which is correct today and silently
+wrong the moment a second kraken instrument is registered. It was — see §2
+— and the set picked it up with no edit.
+
+### 2. F02 / `CP-XRP` — A RATIFIED MEMBER THAT COULD NOT BE PRICED
+
+`XRP-USD` is the second ratified member of `traded_universe` and resolved
+to `CostScheduleAbsent`. Correct by the no-silent-zero rule, and it meant
+an instrument the estate has DECIDED TO TRADE could produce no
+net-of-cost number.
+
+**Registered, not removed**, because removing a ratified member is a
+governance act and the row's own blocked-on says the alternative is *"a
+registration, not a measurement problem."*
+
+**PROVENANCE, AND WHAT DOES NOT CARRY OVER (R1).** The 80 bps is Kraken's
+PUBLISHED TIER, which the venue keys on account volume and class rather
+than on the pair — the same primary source as BTC-USD v2's. **That is the
+only part that carries over.** BTC-USD v2 was ADDITIONALLY verified
+against the venue's own fill records; XRP has none. The two schedules
+resolve to the same number for different reasons and only one has been
+seen true in practice, which the stated gaps say and a test asserts.
+
+It also fires legacy #43's own revisit trigger — *"revisit before the
+traded universe grows past one instrument"* — which fired on 2026-08-20
+and nobody saw.
+
+### 3. F03 / `REG-35c` — A DECLARED BLOCKER THAT WAS TWO ACTS, ONE GATED
+
+The row records *"nothing to START, but it MUST FOLLOW the registry's
+frequency correction"*, gated behind a re-scoring stage. **Reading the
+registry rather than the row split that into two different acts:**
+
+  * The **US-equity** provenance note is ALREADY correctly conditioned —
+    it names the daily refutation and the 15-minute recovery. Flagging
+    those would have been the false positive.
+  * The **fx-cross** note was not: *"spread is a Corwin-Schultz estimate
+    from daily OHLC"*, with no mention that CS-at-daily is the refuted
+    configuration. **Those are the row's three figures, confirmed.**
+
+**And the correction is a DISCLOSURE, not a re-measurement.** Correcting
+the NUMBER is a cost act gated behind the re-scoring stage; recording that
+an existing number rests on a refuted configuration changes nothing — the
+estate's own posture, *"declared in stated_gaps rather than guessed at"*.
+A test asserts the three spread figures are unchanged at 11.51 / 20.37 /
+29.25, which is what keeps this out of the gated stage.
+
+**THE FALSE FLAG IS NOW STRUCTURALLY IMPOSSIBLE.** There is no
+unconditioned row in the grade table: an estimator does not have a grade,
+an `(estimator, frequency)` PAIR does. CS and AR are refuted at daily and
+sound at 15m, where AR matches Roll to 1%. A test walks the whole table so
+an unconditioned row cannot be added quietly, and `UNTESTED` is kept
+distinct from `SOUND` — returning SOUND for a pair nobody planted a world
+for would launder an absence of evidence into evidence.
+
+**The disclosure says the method is NOT refuted**, because
+frequency-conditional cuts both ways and a gap reading "Corwin-Schultz is
+refuted" would be quoted back later as a finding about the method.
+
+### 4. F04 / `CP-SURV-1` — THE FIELD A CORRECTION READS IS A CONSTANT
+
+Measured over the 26 dated snapshots:
+
+      129 -> 1,205   nodes, 2026-09-01 to 2026-09-26
+          1,076      arrivals
+              0      departures
+         19,280      node-observations, **every one status="listed"**
+
+**The status field has held exactly one value across the ledger's entire
+history.** The two readings the row names are genuinely
+indistinguishable, which is why it is *"untestable by waiting; testable
+by planting."*
+
+**THE LOAD-BEARING CLAUSE IS THE THIRD ONE.** Carrying a status forward is
+what makes a departure unrepresentable — not the absence of a `delisted`
+value. So the status is DERIVED from the venue's own listing, through the
+reconciler `HC-DQ-2` built, so the estate has one answer to "does this
+venue list this" rather than two. **An unread listing departs nothing**,
+because that module already refuses to read an unavailable listing as an
+empty one and a failed request must never delist the universe.
+
+A departure by DISAPPEARANCE is still recorded and named as the worse
+kind: it loses the date the name left.
+
+### 5. F05 / `CP-SURV-2` — THE FIFTH BUILT-AND-UNWIRED INSTANCE
+
+Two modules that each already work, with nothing between them. eodhd
+serves delisted US tickers with exact termination dates — `SIVB.US` 8,306
+bars to 2023-03-09, `FRC.US`, `ATVI.US`, `TWTR.US` — and
+`index_membership` already keeps departed names, because `members_on`
+exists precisely so a past date returns that date's roster.
+
+**Nothing consumed it**, so the point-in-time roster built to prevent
+survivorship bias was the thing being silently discarded. **After
+`CP-RECON`, `CP-SESSION`, the kill switch and `SizingStage`, that is five
+in one session. The pattern is not that the estate fails to build; it is
+that a mechanism with no caller looks identical to one that works.**
+
+**A SILENT NARROWING IS THE MOST DANGEROUS FAILURE HERE**, because a build
+that drops what it could not price produces a smaller and CLEANER
+universe — the output looks better. So the count is asserted and a
+shortfall raises. Four outcomes, and the distinctions are the honesty:
+`NOT_FETCHED` is our wiring, `VENDOR_GAP` is their data, `OUT_OF_WINDOW`
+is the one benign case (a name that had already departed before the
+window opened), and only the first two are faults.
+
+### 6. THE PRE-ADOPTION CHECKLIST, ANSWERED ONCE FOR ALL FIVE
+
+      reused holdout / hindsight labels /
+      small N per cell / uncounted trials   n/a - nothing is fitted. Every
+                                            figure is a census: 9 registry
+                                            pairs, 26 snapshots, 19,280
+                                            node-observations
+      cost differences                      **F02 CHANGES ONE**: XRP-USD
+                                            now prices at 80 bps where it
+                                            previously raised. That is the
+                                            point of the row, and the
+                                            figure's provenance and its
+                                            unverified half are both stated
+      a settled ruling it re-opens          none. F03 deliberately does NOT
+                                            touch the numbers gated behind
+                                            the re-scoring stage, and a
+                                            test pins them unchanged
+      a module it duplicates                none. F04 reads `HC-DQ-2`'s
+                                            reconciler rather than deriving
+                                            listing membership twice; F05
+                                            wires `index_membership` rather
+                                            than reimplementing it
+
+RULINGS: none new. Two figures corrected and carried: `CP-QUOTE-COV`'s
+"one of twelve" is one of nine with eight structurally unreachable, and
+`REG-35c`'s blocked-on describes one act where there are two.
+
+FILES. `adaptive_apex/execution/quote_coverage.py` (new);
+`adaptive_apex/execution/estimator_grades.py` (new);
+`adaptive_apex/prospecting/departures.py` (new);
+`adaptive_apex/data_vendors/delisted_join.py` (new);
+`adaptive_apex/execution/cost_registry.py` (XRP-USD registered; the fx
+frequency condition disclosed);
+`tests/test_quote_coverage.py`, `tests/test_cost_registry_xrp.py`,
+`tests/test_estimator_provenance.py`, `tests/test_universe_departures.py`,
+`tests/test_delisted_join.py` (new, 68 tests);
+`tests/test_cost_registry_conformance.py` (the guard count eleven to
+twelve, with the reason); `CLAUDE.md` (the cost section's dated addition);
+`adaptive_apex/scenarios/decline_staleness.py` (two further re-reads);
+`MILESTONE_LEDGER.md` (this addendum); vault `05-build/open-items.md`
+(rows F01-F05).

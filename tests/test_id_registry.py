@@ -142,9 +142,18 @@ def test_a_planted_bare_id_at_an_open_site_is_caught(planted_vault):
     """
     reg = planted_vault / "05-build" / "open-items.md"
     text = reg.read_text(encoding="utf-8").splitlines()
+    # **Planted by CELL, not by literal substring.** The first draft
+    # searched for `"| A01 | REG-40 |"` and broke the moment the register
+    # was column-aligned: the parser strips padding and the test did not,
+    # so a cosmetic edit turned a real probe red. Structure over text —
+    # the fourth time that lesson landed in one session.
     for n, line in enumerate(text):
-        if line.startswith("| A01 | REG-40 |"):
-            text[n] = line.replace("| A01 | REG-40 |", "| A01 | 40 |", 1)
+        if not line.startswith("|"):
+            continue
+        cells = [c.strip() for c in line.strip().strip("|").split("|")]
+        if len(cells) == 12 and cells[0] == "A01" and cells[1] == "REG-40":
+            cells[1] = "40"
+            text[n] = "| " + " | ".join(cells) + " |"
             break
     else:                                                      # pragma: no cover
         pytest.fail("could not find the A01 row to plant into")
@@ -184,10 +193,23 @@ def test_a_reshaped_register_fails_rather_than_reading_clean(planted_vault):
     clean register.
     """
     reg = planted_vault / "05-build" / "open-items.md"
-    text = reg.read_text(encoding="utf-8")
-    text = text.replace("| Seq | id | Item | Owner |",
-                        "| Order | id | Item | Owner |", 1)
-    reg.write_text(text, encoding="utf-8")
+    lines = reg.read_text(encoding="utf-8").splitlines()
+    # **Reshaped by CELL, not by literal substring.** The first draft
+    # matched `"| Seq | id | Item | Owner |"`, which stopped matching the
+    # moment the register was column-aligned — so the test planted
+    # nothing and passed while reshaping no register at all. A probe that
+    # silently stops probing is worse than no probe.
+    for n, line in enumerate(lines):
+        if not line.startswith("|"):
+            continue
+        cells = [c.strip() for c in line.strip().strip("|").split("|")]
+        if tuple(cells) == ISSUANCE_SITES[0].header:
+            cells[0] = "Order"
+            lines[n] = "| " + " | ".join(cells) + " |"
+            break
+    else:                                                      # pragma: no cover
+        pytest.fail("could not find the live header to reshape")
+    reg.write_text("\n".join(lines), encoding="utf-8")
 
     with pytest.raises(RegisterShapeChanged) as exc:
         build_index(planted_vault)

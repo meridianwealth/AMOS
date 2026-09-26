@@ -580,6 +580,84 @@ def kraken_btc_usd_spot_taker_v2() -> CostSchedule:
     )
 
 
+#: CP-XRP (register F02), 2026-09-26. XRP-USD is the SECOND ratified member
+#: of `traded_universe` (expanded 2026-08-20) and it resolved to
+#: `CostScheduleAbsent` — correctly, by the no-silent-zero rule, and it
+#: meant an instrument the estate has DECIDED TO TRADE could not produce a
+#: net-of-cost number at all.
+#:
+#: **PROVENANCE (R1): the venue's published tier, NOT a reuse of BTC's
+#: measurement.** Kraken's spot fee schedule is keyed on account volume
+#: tier and account class, NOT on the pair, so the 80 bps taker figure that
+#: applies to BTC-USD on this account applies to XRP-USD on the same
+#: account by the venue's own structure. That is the same primary source
+#: as v2's, and it is the ONLY part that carries over.
+#:
+#: **WHAT DOES NOT CARRY OVER, AND WHY THIS IS INTERIM.** BTC-USD v2's
+#: 80 bps was additionally VERIFIED against the venue's own fill records.
+#: XRP-USD has no fills, so the pair-specific components are unmeasured
+#: exactly as BTC's are, and the stated gaps say so. The distinction
+#: matters because the two schedules will look identical and only one of
+#: them has been seen to be true in practice.
+#:
+#: **PROVISIONAL pending Hussain's confirm**, on the same footing the fx
+#: crosses were registered on (addendum 266, ratified 267): implement the
+#: stated default, mark it provisional, surface it. The alternative to
+#: registering is REMOVING a ratified member from the traded universe,
+#: which is a governance act and not engineering's.
+XRP_USD_REGISTERED_2026_09_26 = date(2026, 9, 26)
+
+_KRAKEN_XRP_STATED_GAPS = (
+    "spread_cost, slippage and market_impact are not separately measured "
+    "for Kraken XRP-USD; the schedule prices exchange commission only. The "
+    "resolved figure is a floor, not an all-in central estimate.",
+    "INTERIM and UNMEASURED FOR THIS PAIR: the 80 bps taker rate is "
+    "Kraken's published tier for this account class, which the venue keys "
+    "on volume and account rather than on the pair. Unlike BTC-USD v2 it "
+    "has NOT been verified against a fill on THIS pair, because there are "
+    "none. Registered so a ratified traded-universe member can produce a "
+    "net-of-cost number at all (CP-XRP, ledger addendum 425).",
+    "PROVISIONAL pending confirmation, on the footing the fx crosses were "
+    "registered on (addendum 266).",
+)
+
+
+def kraken_xrp_usd_spot_taker():
+    """XRP-USD on kraken — the published tier, interim and unmeasured.
+
+    Registered rather than the instrument removed: removing a ratified
+    member of `traded_universe` is a governance act. A member that raises
+    `CostScheduleAbsent` is a FINDING, never a silent hold.
+    """
+    return CostSchedule(
+        schedule_id="KRAKEN_XRP_USD_SPOT_TAKER",
+        version="1",
+        venue="kraken",
+        account_class="retail_spot",
+        instrument_id="XRP-USD",
+        liquidity_role="taker",
+        effective_from=XRP_USD_REGISTERED_2026_09_26,
+        effective_to=None,
+        recorded_at=XRP_USD_REGISTERED_2026_09_26,
+        commission_bps=80.0,
+        commission_flat_usd=0.0,
+        # Zero because UNMEASURED, never because measured at zero — the
+        # same posture as every other schedule here, declared in
+        # stated_gaps rather than implied by the number.
+        spread_bps=0.0,
+        spread_spread_bps=0.0,
+        slippage_bps=0.0,
+        slippage_spread_bps=0.0,
+        impact_coefficient=0.0,
+        transaction_tax_bps=0.0,
+        fx_conversion_bps=0.0,
+        custody_annual_bps=0.0,
+        typical_hold_days=0.0,
+        stated_gaps=_KRAKEN_XRP_STATED_GAPS,
+    )
+
+
+
 
 # ISUS/ibkr: interim, explicitly UNMEASURED schedule registered 2026-07-31
 # for S023's backtest (open item #36's IBKR probe never fired a confirmed
@@ -762,6 +840,18 @@ _FX_STATED_GAPS = (
     "spread is a Corwin-Schultz estimate from daily OHLC (derived from "
     "data), not a quoted or filled spread; slippage, market_impact and "
     "custody are not modelled (0.0, not measured at zero).",
+    # REG-35c, 2026-09-26 (ledger addendum 425). A DISCLOSURE, not a
+    # re-measurement: the number is unchanged and what was missing is
+    # that it rests on a configuration the estate has since refuted.
+    "ESTIMATOR REFUTED AT THIS FREQUENCY. The spread above is "
+    "Corwin-Schultz at DAILY inputs, and the 2026-09-22 break-test "
+    "(addendum 405) measured Corwin-Schultz reading a planted 2-bps "
+    "spread as 93 bps at 3% daily volatility. The grade is "
+    "FREQUENCY-CONDITIONAL — the same estimator is sound at 15-minute "
+    "inputs — so this is a statement about THIS figure's configuration "
+    "and not about the method. The figure stands until a re-measurement "
+    "replaces it; correcting the NUMBER is a cost act gated behind the "
+    "re-scoring stage, and recording the gap is not.",
     "The USD 2.00 per-order commission minimum dominates below ~USD 100k "
     "notional, so the resolved bps understate small-ticket cost — the same "
     "flat-fee distortion recorded for ISUS and Kraken open item #37.",
@@ -944,6 +1034,7 @@ def build_default_registry() -> CostRegistry:
     reg = CostRegistry()
     reg.register(kraken_btc_usd_spot_taker())
     reg.register(kraken_btc_usd_spot_taker_v2())
+    reg.register(kraken_xrp_usd_spot_taker())   # CP-XRP, 2026-09-26
     reg.register(isus_ibkr_interim())
     reg.register(isus_ibkr_tiered_interim())     # tiered plan from 2026-09-22
     for inst, spread in FX_CROSS_SPREADS:

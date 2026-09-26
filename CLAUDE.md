@@ -671,3 +671,24 @@ and is read for its reasoning, never as a second list of what is open.
 | Question | Where the answer lives |
 |---|---|
 | **What is outstanding, what is MINE, what can I start RIGHT NOW, which track is it, and what does done mean?** | ONE register — vault `05-build/open-items.md`'s `Seq` table — and one command over it: `tools/register.py`, whose filters are the columns (`--owner`, `--startable`, `--workstream`, `--milestone`, `--tier`). A row is startable when its own `Blocked on` cell says nothing holds it, which is the row's declaration and not a proof: **Seq is an optimal order, not a gate chain**, so a row that cannot start is a re-ordering — record the undeclared dependency in the row and take the next startable one. Only a ruling blocks. Companions: `tools/id_namespace.py` resolves what an id MEANS, `tools/done_index.py` says what is BUILT and verifies it against git, and `tools/verify_citations.py` checks an addendum's citations before it is committed |
+
+*Dated addition, 2026-09-26 (append, not a table edit — the Cost section's
+schedule table is now five rows short, counting the four US equities added
+2026-09-22 and this one):* `build_default_registry()` additionally carries
+**XRP-USD / kraken, version 1, effective 2026-09-26 → open** at 80 bps/side
+taker. **PROVENANCE: Kraken's PUBLISHED TIER, which the venue keys on
+account volume and class rather than on the pair** — the same primary
+source as BTC-USD v2's 80bps, and the only part that carries over. Unlike
+BTC-USD v2 it is **NOT verified against a fill on this pair**, because
+there are none; interim, UNMEASURED for the pair, PROVISIONAL pending
+confirmation on the footing the fx crosses were registered on.
+
+Registered because XRP-USD is the **second ratified member of
+`traded_universe`** (expanded 2026-08-20) and resolved to
+`CostScheduleAbsent` — correct by the no-silent-zero rule, and it meant an
+instrument the estate has decided to trade could not produce a net-of-cost
+number at all. The alternative, removing a ratified member, is a
+governance act and not engineering's. Pins:
+`tests/test_cost_registry_xrp.py`; the guard count in
+`tests/test_cost_registry_conformance.py` moves eleven to twelve. Ledger
+addendum 425 is the record.
