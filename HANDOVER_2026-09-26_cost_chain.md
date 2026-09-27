@@ -149,3 +149,74 @@ re-reads their evidence**, and their forward results were flattered under the ol
   function that recomputed what it was checking; a "plant" asserting a difference
   that could not exist; a precedence test on two classifiers that agree. A plant
   that cannot fire is a gate proving nothing.
+
+
+---
+
+## ADDED 2026-09-27 — A STANDING RULE I GOT WRONG, AND THE LOGIN'S RESULT
+
+### CHECK THE CONVERSATION WINDOW, NOT THE PER-TURN BUDGET
+
+**I checked context six or seven times in the session of 2026-09-26 and checked
+the WRONG NUMBER every time.** The harness shows a per-turn `total_tokens left`
+of ~15M; the thing that actually fills and triggers compaction is the **1m
+conversation window**. I reported "ample" repeatedly off the former while the
+latter went to 91%.
+
+**The tell was there and I missed it: a number that does not move while hundreds
+of thousands of tokens are being consumed is not measuring consumption.** That is
+the same failure this session caught twice in the record — trusting a reading
+without checking its SCOPE — and then committed itself.
+
+**THE RULE, because a model cannot read the window directly:**
+
+  * treat **one register row as ~50k** of window — measured over eleven rows,
+    where the research, the MC gate, the tests and the addendum each cost real
+    room;
+  * ask the operator to run `/context` **at row boundaries**, not mid-row;
+  * **never assert "ample" from the per-turn figure.** If the real number is not
+    in hand, say it is not in hand;
+  * **Bash output is the single biggest consumer** — 195k of 854k in that
+    session. Pipe through `head`/`tail`/`grep` always. One careless dump of
+    `data/health/impact_measurements.jsonl` cost ~17k by itself.
+
+### WHAT THE IBKR LOGIN OF 2026-09-27 SETTLED, AND WHAT IT DID NOT
+
+**Settled, and these are real:**
+
+  * **`X04 CP-INSTALL`'s missing path**: the Client Portal Gateway is at
+    `C:\Users\info\Downloads\clientportal.gw`, and it was already RUNNING on
+    port 5000. One config line still owes, which is that row's own done-when.
+  * the session authenticates: account `U24529019`, `competing: false`.
+  * **CHF.ZAR IS GENUINELY TRADEABLE.** conid 208558349 resolves to **CHF/ZAR on
+    IDEALPRO, CASH** — a real IBKR forex pair. Addendum 388 inferred from the
+    PUBLIC contract search returning "No symbol found" that the crosses might not
+    be tradeable; for CHF.ZAR that inference is **refuted from the authenticated
+    side**. MXN.ZAR and CHF.SGD are still unchecked.
+  * bid/ask SIZE (fields 85, 88) return values, so `Y04 CP-QUOTE-SIZE` is
+    mechanically unblocked.
+
+**NOT settled, and the reading was DISCARDED rather than recorded:**
+
+`Y06`'s actual question — is our 15-minute fx series OBSERVED or DERIVED? —
+needs a LIVE quote. **2026-09-27 was a SUNDAY and forex was closed.** The
+snapshot read bid 19.38010 / ask 19.91930, **identical to five decimal places
+across six samples** with both sizes a placeholder `1M`. That is a frozen
+closed-market indicative width, not a tradeable spread, and it works out at
+**274.4 bps — 77x our Roll-15m figure of 3.58.**
+
+  **Recording it would have been the worst figure this estate has ever
+  registered.** A single frozen reading from a closed market is exactly the "one
+  observation treated as a measurement" error corrected three times in the two
+  preceding days. It is written down here as a DISCARDED reading so nobody
+  re-derives it and believes it.
+
+**A DEFECT FOUND ON THE WAY:** `ibkr_cost_preview.resolve_conid` crashes with
+`KeyError: 0` on `CHFZAR.FOREX` — the symbol-search response is not the list
+shape it assumes. That is why the estate's own sampler had to be bypassed, and it
+will bite the next run. Fix it before the next sweep.
+
+**THE NEXT SWEEP:** Monday during US hours covers forex AND the four US equities
+in one pass — `Y02`, `Y04`, `Y05`, `Y06`. **Check the market-data subscription
+first**: `X03 CP-LOGIN`'s own text names it alongside the login, and delayed or
+indicative data would produce another worthless measurement.
