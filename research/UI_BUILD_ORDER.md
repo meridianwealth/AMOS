@@ -897,3 +897,16 @@ then the ten-page walk one page per session, each starting from its census.
 | Verification | sweep **430/0** (427 + 3), audit GREEN, dead_code GREEN, check_contract GREEN live and fixture, mc_render **GREEN PR1–PR25**, walk **GREEN at 1600 and 390** (re-baselined for the label change: 1,448 and 1,258) |
 | the suite, honestly | **5,468 passed / 7 skipped / 1 failed on 5,476**. The failure is `test_account_fee_state.py::test_the_live_ledger_cannot_exercise_the_pin_and_this_records_why`, committed by a **concurrent session** on 09-26 (addendum 434). Its own assertion says the remedy: *"the live ledger now spans more than one measurement date — retire this test and assert the dated behaviour on real data instead."* It has expired by design, it is that session's row, and nothing here touches it |
 | Order from here | F17 · F14 · F18 · F20 · then F26/F27 (yours) · F47 → F32/F34 · F12 · then the four learners and the ten-page walk |
+
+# ADDENDUM 42 — 2026-09-28: F20 DONE — a lesson is filed once, and seen again at most once a day
+
+| Item | Now |
+|---|---|
+| F20 · de-duplicating lesson ids | **DONE** — `adaptive_apex/testing/lesson_filing.py`. The first filing appends the REAL row and stamps `filed_on`; a repeat on the SAME day appends **nothing**; a repeat on a later day appends one small `SEEN` row carrying the id, the day, and the date it was first filed. The measured **88 filings of one lesson become four** |
+| the measurement it closes | 1,023 REAL rows carrying **53 distinct ids**. F21 fixed the reading side; this is the writing side, which is where the growth came from |
+| a SEEN row, not a field | the ledger is append-only and no writer rewrites a row already on it — the property F5 relied on when it put resolutions in their own store. Every existing reader filters `kind == "REAL"`, so none sees a sighting unless it asks. Pinned |
+| the comparison is `filed_on` | a lesson's `date` is the date of the thing it is about, and the parity id embeds the **data** date — which is exactly why one lesson could be re-derived for weeks. The filing day is threaded in, never read from a clock: intake already had the loop's day, and `run_parity` gained an optional `run_on` its runner fills |
+| nothing already filed is touched | those rows are the record of what was filed; F21's reader-side dedupe is what makes them harmless. Legacy rows carry no `filed_on`, so an old duplicate becomes a SEEN row rather than another REAL one |
+| pins | ten, including the measured 88-filing case reproduced as four days by twenty-two cycles, and one asserting a SEEN row stays invisible to every REAL-filtering reader |
+| **a defect in my own record-keeping, caught by the ledger's own gate** | addendum **356 was already taken** by the concurrent session, which is now at 441; and three backticked paths in it named files that do not exist — the very fabrications the entry was about. Renumbered **442** with 356 struck and readable; the paths are prose. **In a shared ledger the number is read from the file at commit time, never from memory.** Of 351–355, none collided |
+| Order from here | F17 · F14 · F18 · then F26/F27 (yours) · F47 → F32/F34 · F12 · then the four learners and the ten-page walk |
