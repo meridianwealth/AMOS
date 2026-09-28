@@ -515,14 +515,28 @@ def test_ledger_signature_moves_on_any_signed_input(tmp_path):
     assert "ledger_signature" in src and "_emit()" in src
 
 
-def test_cmd009_measures_the_learners_argless_and_witnesses_the_summary():
-    # F7 (2026-09-20, CR-045 proposed)
+def test_cmd009_measures_the_learners_per_loop_and_witnesses_the_loop():
+    """F19 (2026-09-28): this test used to assert `r.arg_rules is None` and that
+    `{"loop": "creation"}` was REFUSED as undeclared - it pinned CMD-009 as
+    arg-less, which is precisely what this row changes. An on-demand learner
+    measurement is almost always about the one loop whose behaviour just
+    changed, and running all four re-files every other loop's answers and
+    supersedes them by ledger order for no reason. The witness now names the
+    loop, `all` included, because a one-loop run that wrote the full run's
+    filename would witness a measurement that did not happen. The bound itself
+    is pinned against the runner's own derived set in
+    tests/test_learner_loop_arg.py."""
     r = cx.COMMAND_MAP["CMD-009"]
     assert r.topic == "run.learners" and r.argv[0] == "scripts/run_learner_measurement.py"
-    assert "<today>" in r.argv and r.arg_rules is None
-    assert r.artefact == "data/health/learner_measurements/learners_<today>.json"
-    vals, why = cx.resolve_args(r, None)
-    assert vals == {} and why is None                 # arg-less: an empty envelope resolves
+    assert "<today>" in r.argv
+    assert r.arg_rules == {"loop": r"creation|fabric|tester|allocator|all"}
+    assert r.artefact == ("data/health/learner_measurements/"
+                          "learners_<today>_<arg:loop>.json")
     vals, why = cx.resolve_args(r, {"loop": "creation"})
-    assert vals is None and "not declared" in why     # an undeclared argument is refused
-    assert "<arg:" not in " ".join(r.argv) and "<arg:" not in r.artefact
+    assert vals == {"loop": "creation"} and why is None
+    vals, why = cx.resolve_args(r, None)
+    assert vals is None and "missing" in why           # the loop is required, not optional
+    vals, why = cx.resolve_args(r, {"loop": "all", "root": "/"})
+    assert vals is None and "not declared" in why      # nothing rides along an envelope
+    # a value is ONE argv element, never a shell string
+    assert r.argv[r.argv.index("--loop") + 1] == "<arg:loop>"

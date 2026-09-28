@@ -171,13 +171,19 @@ COMMAND_MAP = {
     # the summary file the cards fold from at the next emit. No argument:
     # the day is the executor's own <today>.
     "CMD-009": Runner(
-        "CMD-009", "run.learners", "Measure the learners",
-        ("scripts/run_learner_measurement.py", "--run-on", "<today>"),
-        "data/health/learner_measurements/learners_<today>.json", 600,
-        "the four H32 analyzers (creation, fabric, tester, allocator) for "
-        "today; receipts land on the harness ledger marked manual and the "
-        "learner cards fold them at the next emit by ledger order. The "
-        "summary file is the witness."),
+        "CMD-009", "run.learners", "Measure one learner, or all",
+        ("scripts/run_learner_measurement.py", "--run-on", "<today>",
+         "--loop", "<arg:loop>"),
+        "data/health/learner_measurements/learners_<today>_<arg:loop>.json", 600,
+        "the H32 analyzers for today, for the named loop or `all`; receipts "
+        "land on the harness ledger marked manual and the learner cards fold "
+        "them at the next emit by ledger order. The summary file is the "
+        "witness and it NAMES THE LOOP, so a one-loop run cannot witness as "
+        "though every learner had been measured (F19). An on-demand "
+        "measurement is usually about the loop whose behaviour just changed; "
+        "re-running all four re-files the others' answers and supersedes them "
+        "by ledger order for no reason.",
+        arg_rules={"loop": r"creation|fabric|tester|allocator|all"}),
 }
 
 

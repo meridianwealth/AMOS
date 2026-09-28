@@ -51889,3 +51889,77 @@ on 2026-09-26. Files: `MILESTONE_LEDGER.md` (this note), `tools/register.py`
 
 RULINGS: none. `G25` needs no ruling — the gap is engineering's and both halves
 it consumes are already built and already ratified.
+
+## Addendum 356 — F49, F55 and F19: the fixture that was not lawful, the eighth check, and a bounded loop (2026-09-28)
+
+Three of the seven engineering rows. Charter acts 3cff6cf and 5e8c213; measurements in
+`research/R-F55-verdicts-and-stamps.md` and register entries B-092, B-093.
+
+**F49 — the contract's own reference L was not a lawful L.** `check_contract --fixture` was RED
+on two identities the live emit satisfies. `I6` failed on **ten** `aligned` drift rows citing
+module names from an earlier architecture — `governor/envelope.py`, `judge/gates.py`,
+`render_pages.py` and four more, none of which exists — with prose where `I6` reads a path.
+`P4` failed because the fixture's two positions carried £132 and £24 of gain attributed to
+strategies the fixture does not have. The aligned rows are now the live chain's six, verbatim:
+the estate's own nightly derivation, citing files that exist. Five clauses lose their aligned
+row, because naming the enforcing file for each is the drift survey's job and inventing one is
+the defect. One flat seed position keyed to `FIX-1`. Both violations re-planted, both RED. Two
+snapshots of a past emit were removed from the same file: a `plan` carrying a 2026-09-19
+signature and an `inboxState` carrying live counts.
+
+**F55 — the walker's eighth check, and seven defects on its first run.** A whole-estate
+VERDICT compared against the served status word, and a relative or yearless DATE no served
+string carries. The six text checks could not see either: provenance reads numbers, claims
+reads populations, contradictions needs a ratio.
+
+What it found, each confirmed against a key: **the OWNER's landing line read "On track ·
+nothing broken" while `L.status` read `attention` and the Correct checker was FAILING**; the
+rules page carried an invented ruling id, an invented relative date, and a 42-minute silent
+stop the ledger calls *none on record*; a kill drill dated 28 Aug against a served drill of
+2026-09-16; a re-ruling dated 27 Sep against a key carrying no date; **B-089's sibling** on the
+trade page — the same invented ruling at a site F13 did not reach; and the Mirror's promised
+repricing. Verdict findings **7 → 0**.
+
+**A gap in F13's own fix.** B-036 lists *"the Mirror reprices tonight"*; the page said *"the
+Mirror reprices THE ROAD tonight"*. F13's normalisation closes punctuation and case drift and
+**not an inserted word**, so that entry had matched nothing for its whole life. A distinctive
+phrase now matches in order with at most two inserted words — bounded, break-tested on eight
+cases.
+
+**B-093 — the render gate had been RED for six days and the defect was IN THE GATE.** PR2
+exempts a key the page fixture never declared, but wrote `? LFIX.has(kk) : true`, and `LFIX` is
+null until the adapter first runs: across seventy keys one lost the race and an **unknown**
+became a **failure**. PR2 now waits for the adapter and reports a page whose adapter never runs
+as exactly that. Reproduced on the COMMITTED page first, so it was never attributed to this
+session's work. **F48 stands, now measured:** filling the page fixture with the ten missing keys
+was tried and reverted — the adapter EMPTIES a key the fixture declares and DELETES one it does
+not, so all ten stopped reaching their stated-absence paths and six checks went RED.
+
+**F19 — CMD-009 carries a bounded loop.** The runner changed first. `--loop` takes one of the
+analyzer names or `all`, with the vocabulary DERIVED from `ANALYZERS` so a new analyzer cannot
+be unreachable; the summary records `loop` and `not_measured`, naming every analyzer the run did
+not touch; and the witness is `learners_<today>_<arg:loop>.json`, `all` included, because a
+one-loop run that wrote the full run's filename would witness a measurement that did not happen.
+The map then declares `arg_rules={"loop": …}` — spelled in the map, because that is where a
+reader sees what a command accepts, with a test pinning the map's set against the runner's own.
+In the run room each learner card stages its own loop, the value read from the card's key and
+never typed.
+
+Two defects found while wiring it: the staged label used the card's prose label, which for *the
+fabric's learners* put an unescaped apostrophe inside the handler's single-quoted string; and my
+own first correction to the sweep was wrong — the control renders on the parts page, not crew,
+measured across all eleven pages before the check was re-aimed at the renderer that owns it.
+
+**Verification.** Charter: sweep **430/0**, audit GREEN, dead_code GREEN, check_contract GREEN
+**live and fixture**, mc_render **GREEN PR1–PR25**, walk **GREEN at 1600px and 390px**
+(re-baselined deliberately after checking composition by kind), six walker plants RED.
+
+**The suite, honestly: 5,468 passed / 7 skipped / 1 FAILED on 5,476.** The failure is
+`tests/test_account_fee_state.py::test_the_live_ledger_cannot_exercise_the_pin_and_this_records_why`,
+committed by a **concurrent session** on 2026-09-26 (addendum 434). Its own assertion states the
+remedy: *"the live ledger now spans more than one measurement date — retire this test and assert
+the dated behaviour on real data instead."* It has **expired by design**, it belongs to that
+session's row, and nothing in these three acts touches it. Collected rose from 4,841 to 5,476;
+eight of those are mine.
+
+**Open and not mine, unchanged:** F51, F52, F10, and signatures for CR-046, CR-047, CR-048.
