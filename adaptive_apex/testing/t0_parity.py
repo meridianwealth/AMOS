@@ -110,7 +110,7 @@ def freeze_params(frozen_path, strategy_id: str, family: str,
 def run_parity(parity_path, frozen_path, *, strategy_id: str,
                family: str, instrument: str, params: Mapping,
                spec_hash: str, series: Sequence,
-               lessons_path=None) -> dict:
+               lessons_path=None, run_on: str = None) -> dict:
     """One strategy's parity run on one series snapshot."""
     frozen = freeze_params(frozen_path, strategy_id, family, instrument,
                            params, spec_hash)
@@ -132,7 +132,11 @@ def run_parity(parity_path, frozen_path, *, strategy_id: str,
                           "recomputed": signals[d]})
     verdict = "PARITY_OK" if not flips else "DEFECT_DATA_REVISION"
     if flips and lessons_path is not None:
-        _append(lessons_path, {
+        # F20 (2026-09-28): filed through the shared rule. This id embeds the
+        # DATA date, so the same lesson is re-derived on every later cycle -
+        # one of them reached 88 filings.
+        from adaptive_apex.testing.lesson_filing import file_lesson
+        file_lesson(str(lessons_path), {
             "lesson_id": f"T0-PARITY-{strategy_id}-{data_date}",
             "kind": "REAL", "date": data_date,
             "source": "t0_parity (filed against the runner and the "
@@ -140,7 +144,7 @@ def run_parity(parity_path, frozen_path, *, strategy_id: str,
             "strategy_id": strategy_id, "cause": "data_revision",
             "statement": (f"[REAL] {strategy_id}: {len(flips)} recorded "
                           f"signal(s) flipped on recomputation, first "
-                          f"{flips[0]}")[:400]})
+                          f"{flips[0]}")[:400]}, on=run_on or data_date)
     if data_date not in prior:
         _append(parity_path, {
             "strategy_id": strategy_id, "data_date": data_date,

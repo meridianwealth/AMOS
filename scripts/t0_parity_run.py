@@ -75,7 +75,8 @@ def main() -> None:
                 r = run_parity(PARITY, FROZEN, strategy_id=key,
                                family=family, instrument=inst,
                                params=params, spec_hash=s["spec_hash"],
-                               series=series, lessons_path=LESSONS)
+                               series=series, lessons_path=LESSONS,
+                               run_on=args.fetched_on)
                 print(f"{key:<14} {r['data_date']}  signal={r['signal']}  "
                       f"{r['verdict']}  streak={r['parity_streak']}")
             except ParityDefect as exc:

@@ -286,10 +286,11 @@ def verify(feed_row: dict, *, pool_path, passes_path, verified_on: str,
         # intake is a visible backlog item, not a silent skip.
         if lessons_path is not None:
             try:
-                p = pathlib.Path(lessons_path)
-                p.parent.mkdir(parents=True, exist_ok=True)
-                with p.open("a", encoding="utf-8") as fh:
-                    fh.write(json.dumps({
+                # F20 (2026-09-28): filed through the shared rule. The halt
+                # recurs every cycle while the mismatch stands, and filing it
+                # each time is what put 88 copies of one lesson on the ledger.
+                from adaptive_apex.testing.lesson_filing import file_lesson
+                file_lesson(str(lessons_path), {
                         "lesson_id": f"INTAKE-DEFECT-{sid}-{verified_on}",
                         "kind": "REAL", "date": verified_on,
                         "source": "tester_intake (correction 4, "
@@ -297,7 +298,7 @@ def verify(feed_row: dict, *, pool_path, passes_path, verified_on: str,
                         "strategy_id": sid, "cause": "intake_mismatch",
                         "statement": (f"[REAL] {sid}: tester intake "
                                       f"HALTED — {why}")[:400],
-                    }, ensure_ascii=False) + "\n")
+                    }, on=verified_on)
             except OSError:
                 pass  # the halt itself must not be swallowed by logging
         raise IntakeHalted(f"{sid}: {why}")

@@ -51890,15 +51890,24 @@ on 2026-09-26. Files: `MILESTONE_LEDGER.md` (this note), `tools/register.py`
 RULINGS: none. `G25` needs no ruling — the gap is engineering's and both halves
 it consumes are already built and already ratified.
 
-## Addendum 356 — F49, F55 and F19: the fixture that was not lawful, the eighth check, and a bounded loop (2026-09-28)
+## Addendum 442 — F49, F55 and F19: the fixture that was not lawful, the eighth check, and a bounded loop (2026-09-28)
+
+*Issued as ~~356~~ and renumbered the same day: 356 was already taken by a concurrent
+session's entry of 2026-09-26. The ledger's own citation gate caught it — "the ledger is
+append-only, so after the commit the collision is permanent" — and it was already
+committed, so the number is corrected here with the wrong one left readable. That session
+is at 441; my 351–355 are clear and only 356 collided.*
 
 Three of the seven engineering rows. Charter acts 3cff6cf and 5e8c213; measurements in
 `research/R-F55-verdicts-and-stamps.md` and register entries B-092, B-093.
 
 **F49 — the contract's own reference L was not a lawful L.** `check_contract --fixture` was RED
 on two identities the live emit satisfies. `I6` failed on **ten** `aligned` drift rows citing
-module names from an earlier architecture — `governor/envelope.py`, `judge/gates.py`,
-`render_pages.py` and four more, none of which exists — with prose where `I6` reads a path.
+module names from an earlier architecture — governor/envelope.py, judge/gates.py,
+render_pages.py and four more, none of which exists — named here as prose, without
+backticks, because the citation gate reads a backticked path as a claim about THIS repo and
+is right to: it cannot tell a fabricated citation from a quoted one, and these are the
+fabrications being removed — with prose where `I6` reads a path.
 `P4` failed because the fixture's two positions carried £132 and £24 of gain attributed to
 strategies the fixture does not have. The aligned rows are now the live chain's six, verbatim:
 the estate's own nightly derivation, citing files that exist. Five clauses lose their aligned
@@ -51963,3 +51972,57 @@ session's row, and nothing in these three acts touches it. Collected rose from 4
 eight of those are mine.
 
 **Open and not mine, unchanged:** F51, F52, F10, and signatures for CR-046, CR-047, CR-048.
+
+## Addendum 443 — F20: a lesson is filed once, and seen again at most once a day (2026-09-28)
+
+**The defect, measured on the live ledger.** `data/forward/lessons.jsonl` held **1,023 REAL
+rows carrying 53 distinct lesson ids**, one of them filed **88 times**. Both writers — the
+tester's intake halt and the T0 parity check — build a deterministic lesson id and appended it
+on every cycle for as long as the defect stood. The ledger grew about nineteen times faster
+than the number of things it had to say, and every count drawn from its rows was a filing count
+wearing the word "lesson".
+
+F21 fixed the reading side. **This fixes the writing side, which is where the growth comes
+from.**
+
+**The rule**, in `adaptive_apex/testing/lesson_filing.py`: the first filing appends the REAL
+row and stamps `filed_on`; a repeat on the same day appends **nothing**; a repeat on a later day
+appends one small `SEEN` row carrying the id, the day and the date it was first filed. A lesson
+costs one row plus one row per day it persists. The measured 88 filings become four.
+
+**Why a SEEN row and not a field.** The ledger is append-only and no writer rewrites a row
+already on it — the property F5 relied on when it put resolutions in their own store rather
+than back-filling this one. A field would mean rewriting. A SEEN row is additive, and every
+existing reader filters `kind == "REAL"`, so none of them sees it unless it asks. Pinned.
+
+**Why the comparison is `filed_on` and not `date`.** A lesson's `date` is the date of the thing
+it is about: the parity id embeds the DATA date, which is exactly why one lesson could be
+re-derived for weeks. Comparing against it would let every cycle re-file. The filing day is
+threaded in, never read from a clock — the intake halt already has the loop's day, and
+`run_parity` gained an optional `run_on` that its runner fills from the day it fetched.
+
+**Legacy rows carry no `filed_on`,** so the lesson's own date is the best evidence to hand for
+them; the effect is that an old duplicate becomes a SEEN row rather than another REAL one.
+Nothing already on the ledger is touched — those rows are the record of what was filed, and
+F21's reader-side dedupe is what makes them harmless.
+
+**Ten pins** in `tests/test_lesson_filing.py`, including the measured 88-filing case reproduced
+as four days by twenty-two cycles, and one asserting a SEEN row stays invisible to every reader
+that filters REAL.
+
+**A defect in my own record-keeping, caught by the ledger's own gate.** Addendum ~~356~~ was
+**already taken** by the concurrent session, which is now at 441. The citation gate said so
+plainly — *"the ledger is append-only, so after the commit the collision is permanent"* — and
+it was already committed, so it is renumbered **442** with the old number struck and readable.
+The same gate caught three backticked paths in it naming files that do not exist; they are the
+fabrications the entry was about, and they are now prose. **In a shared ledger the number is
+chosen by reading the file at commit time, never from memory.** Of 351–355, none collided.
+
+**Verification.** `tests/test_lesson_filing.py` 10/10; the writers' neighbours (intake, parity,
+decay monitor, lesson resolution, the emitter join) 29/29; the citation gate 12/12.
+
+**The suite, honestly: 5,475 passed / 7 skipped / 4 failed.** Three were the citation gate on my
+own addendum, fixed above. The fourth is
+`tests/test_account_fee_state.py::test_the_live_ledger_cannot_exercise_the_pin_and_this_records_why`,
+the concurrent session's, expired by its own design — its assertion says to retire it now the
+live ledger spans two measurement dates.
