@@ -40,6 +40,7 @@ from typing import Optional, Union
 #: factory and both adapters import nothing from here at module level, and
 #: `venue_fee_per_share` takes `CostRegistryMisuse` inside the method that
 #: needs it, deliberately, to keep this the one-way edge.
+from . import fee_ladder
 from .venue_fee_factory import adapter_for
 
 REGISTRY_VERSION = "1.0"
@@ -117,6 +118,10 @@ class RegistryCostEstimate:
     side: str
     size_usd: float
     stated_gaps: tuple = ()
+    #: `G25`: the `fee_ladder` resolution behind `commission`, or None where no
+    #: ladder is committed for this account. The commission Amount already carries
+    #: its point and its exposure; this is the basis, the staleness and the bound.
+    tier: object = None
 
     # NOTE: there are deliberately no borrow_cost or financing_cost fields.
     # Adding one requires editing this class, which requires a review.
@@ -364,6 +369,82 @@ class CostSchedule:
 
 # ------------------------------------------------------------------- registry
 
+# ------------------------------------------------- `G25 CP-TIER-LADDER` ladders
+# The venue charges a LADDER keyed to the account's trailing 30-day volume; the
+# rows above each carry ONE rung of it. These are the rates this account may be
+# charged, and committing them is the governance act that pre-authorises a move
+# between them — see `execution/fee_ladder.py` for the rule and the full
+# provenance, and the dated note under ledger addendum 441 for the finding.
+#
+# **PROVENANCE, grade A: the account's own private Kraken `TradeVolume` response**
+# of 2026-09-26, rows in `data/health/venue_fee_measurements.jsonl`:
+#   fee 0.8000% at tiervolume 0 · nextfee 0.6000% at nextvolume 2500 ·
+#   minfee 0.0500% · maxfee 0.8000% (maker 0.4000 / 0.3000 / 0.0000 / 0.4000)
+# Kraken's PUBLIC retail schedule is refuted for this account by addendum 360 and
+# is deliberately not a source. INCOMPLETE above 2,500 by declaration: the
+# response names no rung there, and `resolve_rung` returns an interval rather than
+# inventing one.
+KRAKEN_SPOT_LADDER_RECORDED = date(2026, 9, 26)
+
+KRAKEN_SPOT_RETAIL_LADDER = fee_ladder.FeeLadder(
+    venue="kraken",
+    account_class="retail_spot",
+    volume_currency="ZUSD",
+    rungs=(
+        fee_ladder.LadderRung(
+            from_volume=0.0, taker_bps=80.0, maker_bps=40.0,
+            basis="TradeVolume fee.fee 0.8000% at tiervolume 0, fees_maker.fee "
+                  "0.4000%; measured 2026-09-26"),
+        fee_ladder.LadderRung(
+            from_volume=2500.0, taker_bps=60.0, maker_bps=30.0,
+            basis="TradeVolume fee.nextfee 0.6000% at nextvolume 2500, "
+                  "fees_maker.nextfee 0.3000%; measured 2026-09-26"),
+    ),
+    floor_taker_bps=5.0,        # fee.minfee 0.0500%
+    ceiling_taker_bps=80.0,     # fee.maxfee 0.8000% — EQUAL to the current rung,
+                                # which is what makes the error one-sided today
+    complete=False,
+    recorded_at=KRAKEN_SPOT_LADDER_RECORDED,
+    basis="Kraken private TradeVolume response, 2026-09-26, this account's own "
+          "fees block. The PUBLIC retail schedule is refuted for this account by "
+          "addendum 360. INCOMPLETE above 2,500 by declaration.",
+)
+
+#: Which (venue, account_class) has a committed ladder. Absent means the
+#: registered scalar stands unladdered — stated, never inferred. IBKR's tiered
+#: plans are per-share and per-order rather than a volume ladder of this shape, so
+#: there is no ladder to commit and inventing one would be a fabrication.
+LADDERS = {
+    ("kraken", "retail_spot"): KRAKEN_SPOT_RETAIL_LADDER,
+}
+
+
+def ladder_for(venue: str, account_class: str):
+    """The committed ladder for a venue and account class, or None.
+
+    **None is a real answer, not a failure.** Those rows price on their registered
+    scalar exactly as they did before `G25`.
+    """
+    return LADDERS.get((venue, account_class))
+
+
+def laddered_pairs(*, root: Optional[str] = None):
+    """Every measured pair whose venue has a committed ladder.
+
+    Reads the measurement ledger for the pairs and `LADDERS` for the authority;
+    neither list is restated here.
+    """
+    from . import account_fee_state as afs
+    kwargs = {} if root is None else {"root": root}
+    out = []
+    for venue, instrument in afs.observed_pairs(**kwargs):
+        for (lv, lac) in LADDERS:
+            if lv == venue:
+                out.append((venue, instrument, lac))
+                break
+    return out
+
+
 PURIFICATION_UNRESOLVED = UnresolvedComponent(
     reason="purification cost not modelled — awaiting Sharia ruling (Fix 2 §7)"
 )
@@ -489,8 +570,45 @@ class CostRegistry:
 
         sch = matches[0]
         parts = sch.price(side, size_usd, share_price_usd=share_price_usd)
+
+        # `G25 CP-TIER-LADDER`: resolve WHICH rung of the ladder applied, as known
+        # by this lookup's own date, and rebase the commission leg on it.
+        #
+        # **HERE AND NOT IN THE SURFACE.** The first build put this in
+        # `cost_surface`, and `mc_cost_surface`'s I5 — *"`point_bps` is EXACTLY the
+        # registry's `total_bps`; the surface invents no number"* — caught it. The
+        # check was right: a surface that rebases a point is a second cost source,
+        # which is R-002. The registry is the single source and already carries
+        # both dates, so this is where a dated resolution belongs.
+        #
+        # Only the taker-rate part of the leg moves. Any flat or per-share
+        # component the adapter added is preserved, because a volume ladder says
+        # nothing about a per-order minimum.
+        #
+        # **The exposure goes into the commission's own WIDTH**, so the surface's
+        # quadrature picks it up and `worst_case_bps` widens without anything
+        # special-casing a tier. It is 0.0 today — the resolved rung is the
+        # venue's `maxfee`, so the registry cannot under-charge — which is why
+        # this lands numerically silent.
+        tier = None
+        ladder = ladder_for(sch.venue, sch.account_class)
+        if ladder is not None:
+            tier = fee_ladder.resolve_rung(
+                ladder, venue=sch.venue, instrument=sch.instrument_id,
+                known_by=known_by, declared_taker_bps=sch.commission_bps)
+            if tier.point_bps == sch.commission_bps:
+                # **BIT-IDENTICAL BY CONSTRUCTION where the rung did not move.**
+                # `a - b + b` is not guaranteed to return `a` in IEEE-754, and a
+                # commission carrying a flat or per-share component is not a round
+                # number. `G05` proved its own lift bit-identical over 4,000
+                # worlds; this keeps that property instead of re-earning it.
+                leg = parts["commission"].bps
+            else:
+                leg = parts["commission"].bps - sch.commission_bps + tier.point_bps
+            parts["commission"] = Amount(leg, tier.exposure_bps)
+
         est = RegistryCostEstimate(
-            **parts,
+            **parts, tier=tier,
             purification=PURIFICATION_UNRESOLVED if purification_required else None,
             schedule_id=sch.schedule_id, schedule_version=sch.version,
             venue=sch.venue, instrument_id=sch.instrument_id,

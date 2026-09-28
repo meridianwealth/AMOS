@@ -69,6 +69,52 @@ exist the surface reports whether they agree — the same comparison the nightly
 `COST DRIFT` line makes, available at the point of a decision rather than only
 in a report. **The rung never overrides the registry:** CLAUDE.md's rule is that
 the registry changes by a dated commit and never by a measurement loop.
+
+`G25 CP-TIER-LADDER`, 2026-09-28 — THIS SURFACE IS NOW THE CONSUMER
+====================================================================
+The paragraph above is still true of the RUNG, and it was also the gap. Reporting
+a divergence and declining to act on it left the estate pricing at a rate nothing
+kept current: `G07` measured the rung, `G08` printed it beside the registered
+figure with the words *"reported, never applied"*, and **no code anywhere consumed
+either.** Hussain found that by reading the XRP registration on 2026-09-28; the
+dated note under ledger addendum 441 is the finding.
+
+**What changed, and WHERE — the second placement, because the first was wrong.**
+The commission leg is now the TIER-RESOLVED rung, chosen at the lookup date by the
+rule in `execution/fee_ladder.py`. **That happens in `CostRegistry.resolve`, not
+here.** The first build rebased `point_bps` inside this surface and `mc_cost_surface`
+I5 — *"`point_bps` is EXACTLY the registry's `total_bps`; the surface invents no
+number"* — went RED on the first full run. **The check was right and the placement
+was wrong:** a surface that rebases a point is a second cost source, which is
+R-002's own shape, and the registry already carries both dates. So this surface
+still invents nothing; it reports the resolution the registry made.
+
+What did NOT change is the rule the paragraph above states, because **the ladder is
+the dated commit.** Committing a ladder pre-authorises the rates on it; a
+measurement picks among them; a measured rate off the ladder raises. So the loop
+still authors no rate — it supplies a position.
+
+**It lands numerically silent, and that is deliberate rather than lucky.** The
+venue's own `maxfee` equals its current `fee`, so the resolved rung IS the
+registered 80 bps for BTC-USD and XRP-USD today, and the tier exposure is 0.0.
+Every figure this surface produced yesterday it produces today. The mechanism
+starts mattering the day the tier moves, which is the only day it could have
+mattered anyway.
+
+**A `LadderContradiction` PROPAGATES rather than becoming a note.** R4 clause (a):
+the contradiction is the finding. A contradiction means the estate does not know
+what it is being charged, and pricing on a disputed number is worse than refusing
+— the same reason this surface already raises whatever the registry raises instead
+of softening it.
+
+**The asymmetry in how the two sides are used is deliberate.** The room ABOVE the
+point — how much dearer the tier could be — is the commission Amount's own WIDTH,
+so this surface's quadrature carries it into `worst_case_bps` with nothing here
+special-casing a tier, because a gate must never under-state cost. The room BELOW
+is reported on the resolution and is deliberately NOT widened into
+`best_case_bps`: opening the best case by the ladder's 75-bps span would make
+`contains()` accept almost any figure and would quietly gut R6's *NOT SURE*
+verdict, which is a real check.
 """
 from __future__ import annotations
 
@@ -127,6 +173,9 @@ class CostBand:
     component_widths: Dict[str, Optional[float]] = field(default_factory=dict)
     fee_rung: object = None                 # `account_fee_state.FeeRung` or None
     rung_note: str = ""
+    #: `G25`: mirrors `estimate.tier`. The surface REPORTS the resolution and
+    #: applies none of it — the registry applied it, which is why I5 still holds.
+    tier: object = None
 
     # ---------------------------------------------------------------- refusals
     def __float__(self):
@@ -172,6 +221,31 @@ class CostBand:
         """
         return self.point_bps + float(self.width.floor_bps)
 
+    # ----------------------------------------------- `G25`: the tier's two sides
+    @property
+    def tier_exposure_bps(self) -> float:
+        """How much dearer the tier could be than the point. **Folded into the
+        worst case**, because a gate must never under-state cost.
+
+        Provably 0.0 while the resolved rung is the venue's own `maxfee`, which is
+        today's case for BTC-USD and XRP-USD — so no worst case moves today.
+        """
+        return 0.0 if self.tier is None else float(self.tier.exposure_bps)
+
+    @property
+    def tier_opportunity_bps(self) -> float:
+        """How much cheaper the tier could be — the FALSE-NEGATIVE exposure.
+
+        Reported, and deliberately NOT folded into `best_case_bps`: see the module
+        docstring on why widening `contains()` by the ladder's span would gut R6's
+        *NOT SURE* verdict. This is the number that was unbounded before `G25`.
+        """
+        return 0.0 if self.tier is None else float(self.tier.opportunity_bps)
+
+    @property
+    def tier_note(self) -> str:
+        return "" if self.tier is None else str(self.tier.note)
+
     @property
     def best_case_bps(self) -> float:
         if not self.width.resolved:
@@ -209,6 +283,12 @@ class CostBand:
                  f"@{self.estimate.schedule_version}, basis: {self.width.basis}"]
         if self.rung_note:
             lines.append(f"    {self.rung_note}")
+        if self.tier is not None:
+            lines.append(
+                f"    TIER ({self.tier.basis}): commission point "
+                f"{self.tier.point_bps:.4f} bps, could be dearer by "
+                f"{self.tier_exposure_bps:.4f} and cheaper by "
+                f"{self.tier_opportunity_bps:.4f}; {self.tier.note}")
         for e in self.estimate.exclusions:
             lines.append(f"    EXCLUDED: {e[:110]}")
         return "\n".join(lines)
@@ -283,17 +363,26 @@ def surface(*, instrument_id: str, venue_id: str, account_class: str, side: str,
 
     rung, note = _rung_note(venue_id, instrument_id, est,
                             known_by=known_by or as_of, root=fee_state_root)
+
+    # `G25`: the registry resolved the rung and rebased the commission leg before
+    # this estimate existed, so `point_bps` is still EXACTLY `est.total_bps` and
+    # I5 holds. This carries the resolution through for the report only.
     return CostBand(point_bps=est.total_bps, width=width, estimate=est,
-                    component_widths=widths, fee_rung=rung, rung_note=note)
+                    component_widths=widths, fee_rung=rung, rung_note=note,
+                    tier=getattr(est, "tier", None))
 
 
 def _rung_note(venue_id: str, instrument_id: str, est: RegistryCostEstimate, *,
                known_by: date, root: Optional[str]):
     """What the account was MEASURED to be charged as of the same date.
 
-    Reported, never applied. CLAUDE.md: *"The registry changes only by a dated
-    commit, never by the loop."* A disagreement is a finding for the COST DRIFT
-    line, not a figure to substitute here.
+    Reported, never applied — **and as of `G25` (2026-09-28) that sentence is true
+    of THIS LINE only, not of the surface.** The words stay because they are still
+    the right description of a raw measured rate: it is never substituted for a
+    registered figure. What `G25` added is the TIER line beside this one, where the
+    rate is resolved against a COMMITTED ladder and IS applied. A reader seeing
+    only this line would draw the pre-`G25` conclusion, which is why the
+    distinction is written here rather than left to the module docstring.
     """
     from . import account_fee_state as afs
     kwargs = {} if root is None else {"root": root}
@@ -305,4 +394,5 @@ def _rung_note(venue_id: str, instrument_id: str, est: RegistryCostEstimate, *,
     verdict = "EQUAL" if abs(delta) < 1e-9 else f"DRIFT {delta:+.4f} bps"
     return rung, (f"measured rung {rung.taker_bps:.4f} bps taker "
                   f"(measured {rung.measured_on}) vs registered commission "
-                  f"{est.commission.bps:.4f}: {verdict} — reported, never applied")
+                  f"{est.commission.bps:.4f}: {verdict} — this raw rate is "
+                  "reported, never applied; the TIER line below is the applied one")

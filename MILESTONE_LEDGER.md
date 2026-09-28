@@ -52026,3 +52026,236 @@ own addendum, fixed above. The fourth is
 `tests/test_account_fee_state.py::test_the_live_ledger_cannot_exercise_the_pin_and_this_records_why`,
 the concurrent session's, expired by its own design — its assertion says to retire it now the
 live ledger spans two measurement dates.
+
+
+## Addendum 444 — G25 CP-TIER-LADDER built: the registry now resolves WHICH rung (2026-09-28)
+
+**THE GAP, NAMED BEFORE BUILDING (R3).** Kraken charges on a LADDER keyed to the
+account's trailing 30-day volume; `CostSchedule.commission_bps` is one scalar.
+Nothing resolved which rung applied, so the registry held today's rung and kept
+holding it — if the account crossed the 2,500 threshold the venue would charge 60
+bps while the registry said 80, for as long as it took a human to notice and
+commit. **What the system did in its absence:** G07 measured the rung, G08 printed
+it beside the registered figure with the words *"reported, never applied"*, and no
+code anywhere consumed either. Hussain found it by reading the XRP registration;
+the dated note under addendum 441 is the finding and the register row is G25.
+
+**WHAT THIS DOES THAT THE ROW DID NOT REQUIRE.** The row asks for a rate per rung
+resolved from the measured state. This additionally states which direction the
+error can run and how far, and refuses past a bound taken from the venue's own
+window rather than guessing on a stale volume.
+
+### THE RECONCILIATION, NOT A RANKING — WHY THE MEASURED FEE IS NOT COPIED
+
+The ledger row already carries the venue's own statement of what it charges this
+account. Copying it would be simpler, and two sources disagree about whether that
+is allowed. CLAUDE.md, in terms: *"The registry changes only by a dated commit,
+never by the loop."* Against it: the venue's response is a better primary source
+than any table we keep, and the read is bitemporal and append-only, so
+reproducibility is already satisfied.
+
+**Both are right about different purposes, so neither wins.** The rule protects
+reproducibility AND governance: an 80 to 60 move changes what every strategy's net
+figure means and should not land without a dated human act. **The synthesis is that
+the LADDER is that act, and it PRE-AUTHORISES the moves.** Committing a ladder says
+these are the rates this account may be charged and here is the rule for which one
+applies; a measurement then moves us along a pre-authorised ladder and needs no new
+ruling; a measured rate off the ladder refuses. The loop supplies a POSITION and
+the commit supplies the RATES.
+
+One qualification, carried rather than buried: on the measurement day itself the
+code returns the measured figure as the point, admitted only inside the committed
+floor and ceiling. So the commit BOUNDS every rate rather than enumerating every
+rate — weaker than the slogan, and what is actually true.
+
+### PROVENANCE, GRADED
+
+**Grade A, primary, and the whole basis of the ladder:** the account's own private
+Kraken TradeVolume response of 2026-09-26. Its fees block is a complete local
+description of the ladder around the current rung — the rung in force at 0.8000
+percent from tiervolume 0, the next at 0.6000 percent from nextvolume 2500, minfee
+0.0500 percent, maxfee 0.8000 percent, maker 0.4000 / 0.3000 / 0.0000.
+
+**Grade A and REFUTED for this account:** Kraken's public fee schedule. Addendum
+360 measured the next taker rung against a published retail schedule reading
+something else and recorded *"That public schedule does not apply to this
+account."* So the ladder is built from the account's own response and the public
+page is not consulted — which is why the ladder is INCOMPLETE and says so, and why
+resolution above the last named rung returns an interval rather than inventing one.
+
+**Grade A on the time axis:** Fowler's bitemporal patterns and Snodgrass's
+valid-time / transaction-time split, already the registry's design and already
+cited in addendum 431.
+
+**Grade A on why any of it matters:** Novy-Marx and Velikov, *A Taxonomy of
+Anomalies and Their Trading Costs*, Review of Financial Studies 2016 —
+peer-reviewed and much replicated: whether an anomaly survives is decided by the
+cost specification, not only by the signal. An over-stated cost kills real edge,
+which is exactly the failure direction here.
+
+**Grade E, stated as such rather than dressed in a citation that does not cover
+it:** there is no peer-reviewed treatment of a STALE volume-fee tier inside a
+backtest cost model. The microstructure literature on maker-taker and
+volume-tiered pricing is about routing incentives and liquidity supply, not the
+accounting staleness of one's own tier. The mechanism is engineering
+pre-registered as an experiment.
+
+**Grade C and not leaned on:** broker marketing pages describing tiers. The
+account's own response supersedes them.
+
+### THE ERROR IS ONE-SIDED TODAY, AND IT IS THE VENUE'S OWN FIELD THAT PROVES IT
+
+maxfee is 0.8000 percent, EQUAL to fee. So the registered 80 bps IS the ladder's
+worst rung, and for BTC-USD and XRP-USD the registry cannot under-charge. That
+settles the direction the addendum-441 note asserted and gives both halves a
+number: under-charging, which loses real money, is impossible while the rung is
+the ceiling; over-charging, which loses opportunity, is bounded at maxfee minus
+minfee, 75 bps. Addendum 362's 32 false negatives were counted against exactly
+that. **So a gate's worst case does not widen at all today** — the whole
+uncertainty lies below the point, on the side a worst case does not read.
+
+### THE STALENESS BOUND IS THE VENUE'S WINDOW, NOT A ROUND NUMBER
+
+Thirty days, DERIVED: Kraken keys the fee on trailing 30-day volume, so a
+measurement more than 30 days before the priced date describes a window sharing no
+days with the priced one and constrains today's rate not weakly but not at all.
+Past that bound the resolution stops using the volume. The decay of the overlap
+INSIDE the window is not modelled, because the volume traded in the gap is not in
+this ledger — stated as a gap rather than interpolated.
+
+### FIVE DEFECTS FOUND BY BREAK-TESTING AND BY RUNNING, NONE BY READING
+
+1. **The ladder was applied to dates before it was recorded.** A June-2026 lookup
+   widened on knowledge nobody had. The recorded_at gate now runs first, which
+   yields the non-regression property worth having: every lookup dated before
+   2026-09-26 prices exactly as it did before this module existed.
+2. **A same-day measurement was discarded above the last known rung**, returned as
+   an interval with no point — an incompleteness eating a fact it does not bear on.
+3. **The registration-on-the-ladder check ran before the date gate**, so a
+   superseded schedule whose rate is off today's ladder, BTC-USD v1's 40 bps, would
+   have refused to price at all. The registry losing the ability to price its own
+   history is worse than the defect the check catches.
+4. **The declared fall-back widened the band to the ladder's full span.**
+   mc_cost_band's I4 caught it and running it down showed the reasoning backwards
+   twice over: it lets the ladder override a rate a human committed, and it
+   punishes strategies for OUR failure to measure, manufacturing the false
+   negatives G25 exists to bound. With no usable volume the registered figure is
+   the only evidence there is, so that path is now a POINT and byte-identical to
+   before.
+5. **The contradiction check ran after the same-day branch**, so a committed ladder
+   disagreeing with the venue on the measurement day itself was silently accepted
+   — the most important case, and addendum 360's exact shape. Moved ahead of every
+   resolution branch.
+
+### TWO CHECKS WERE RIGHT AND THE PLACEMENT WAS WRONG — THE SAME SHAPE AS G06
+
+The first build put the resolution in cost_surface and the ladder's rates in the
+new module. The full suite refused both.
+
+**mc_cost_surface I5** — *"point_bps is EXACTLY the registry's total_bps; the
+surface invents no number."* A surface that rebases a point is a second cost
+source, which is R-002's own shape. **T1b** — cost rates outside the registry are
+a frozen inventory that may shrink and never grow; adding a row would have been
+accommodating the check rather than honouring it, and a ladder is a set of RATES.
+
+Both pointed the same way and R3 is explicit that nothing about a check may be
+changed to accommodate a build. So resolution moved into CostRegistry.resolve,
+which already carries both dates, and the rates moved beside every other
+registered rate. **The split is now the point: changing a RATE is a registry
+commit, changing the RULE is a change to fee_ladder.** The exposure goes into the
+commission Amount's own width, so the surface's existing quadrature carries it into
+worst_case_bps with nothing special-casing a tier.
+
+A module-level import of the ledger reader closed an import ring through
+venue_fee_measure and the whole execution package failed to load; the reader is
+now imported at call time, the only edge in that ring which is not load-bearing.
+
+### THE MC GATE, AND A DEFECT IN THE GATE ITSELF
+
+scripts/mc_fee_ladder.py, five invariants over synthetic ladders, ledgers and
+lookup dates written to a temporary directory — no world touches the health data
+directory. I1 never the newest; I2 the bound contains the point and both ends stay
+on the ladder; I3 a point is only ever a rate the ladder or the venue named, never
+an interpolation; I4 past the window nothing is measured; I5 bitemporal
+monotonicity — adding a LATER measurement never changes what an EARLIER date
+resolves to, which is what makes a past decision reproducible forever.
+
+Four plants must go RED. **One did not, and the gate was the defect:** the
+above-last-rung plant patches the rung lookup, and the world BUILDER used the same
+function to compute each measured fee, so the planted rate landed in the ledger,
+entered I3's set of named rates and the plant passed. **A plant that contaminates
+its own world cannot fire.** The builder now holds a reference captured before any
+plant installs. A silent-zero guard was added with it: if no world reaches the
+above-last-rung branch the gate goes RED rather than printing PASS for an
+invariant that tested nothing.
+
+### TWO TESTS WERE KEYED TO A DATE THE DAEMON MOVED UNDER THEM
+
+Two tests hard-coded 2026-09-28 as one day stale. The fee daemon appended a
+2026-09-28 row while this build was in progress, staleness went 1 to 0, and both
+flipped branch and failed. **A test keyed to "today" against an append-only ledger
+that a daemon writes will flake**, so both now derive their dates from the ledger.
+
+### A TEST RETIRED EXACTLY AS IT INSTRUCTED
+
+test_account_fee_state carried a stated limitation: every measured rung shared one
+run_on, so the dated pin could only be exercised on a fixture, and its docstring
+said *"When the fee arm has run on two different days this test starts failing —
+and the right response is to RETIRE it and add a real dated case, not to loosen
+it."* The arm has now run on more than one day. It was retired by function
+identity, never by span, and replaced with the real dated case on live data, which
+is strictly stronger: it asserts the behaviour rather than the limitation. Tests
+collected in that file: 21 before, 21 after.
+
+### THE SCENARIO DECLINES WERE RE-READ, NOT RE-RECORDED
+
+The control fired because a module arrived in execution/. HARVEST NIL, and this one
+differs from G07's and G08's: both of those were re-read with the note *"it has no
+consumer at all"*, whereas cost_registry imports this one and resolve calls it on
+every lookup — for the first time in this chain a decision path reaches the code.
+Nine DeclineEvidence entries hit the scan for tier, rung, fee, volume, commission,
+ladder, stale, as-of, bitemporal, uncertainty and band; every hit was read. The fee
+and volume hits are incidental prose about the regime estimator and the order path;
+the stale and as-of hits are J2-3's FX rate and the four order-blocked oracles,
+every substantive limb of which gates on an order Apex places nowhere in the suite;
+the uncertainty and band hits are the two entries the 2026-09-26 eighth re-read
+already covered. No decline claims Apex cannot resolve which rung of a fee ladder
+applied. VERIFIED_ON moved to 2026-09-28.
+
+### WHAT MOVED, MEASURED
+
+**No priced number.** Every laddered row's resolved rung equals its registered
+figure, because the resolved rung is the ceiling; the declared fall-back is a point
+at the registered rate; a lookup before 2026-09-26 does not see the ladder at all;
+and rows with no committed ladder — every IBKR row — are untouched. Pinned by
+test_the_build_is_numerically_silent_today, which fails rather than letting a
+silent re-pricing through as the ladder working. **The mechanism starts mattering
+the day the tier moves, which is the only day it could have mattered.** Because
+nothing moved, no re-scoring stage is triggered; had a figure moved it would have
+been a re-pricing to rule on, not a build to land.
+
+TWO CONCURRENT-SESSION FAILURES ARE NOT MINE AND ARE REPORTED RATHER THAN TOUCHED.
+test_done_index reports addenda 442 and 443 as carrying no RULINGS and no FILES
+line; both are the charter session's commits 4561934 and 376c922, and supplying
+those lines would mean asserting what their rulings and files were, which is not
+mine to assert. test_l_metamorphic's sequence pair is the known flake its own
+docstring describes, from the three loops writing between two builds.
+
+RULINGS: none. G25 needed none — the gap was engineering's and both halves it
+consumes were already built and already ratified. **One thing is worth Hussain's
+eye rather than a ruling:** the ladder's own rungs above 2,500 are unknown, because
+the only source that applies to this account names the current rung and the next
+one. A second TradeVolume measurement taken after the account crosses 2,500 would
+name the rung after that. Nothing is blocked on it.
+
+FILES. `adaptive_apex/execution/fee_ladder.py` (new — the resolution rule, no rate
+of its own); `adaptive_apex/execution/cost_registry.py` (the committed ladder, the
+ladder map, `ladder_for`, `laddered_pairs`, the `tier` field on the estimate, and
+the resolution inside `resolve`); `adaptive_apex/execution/cost_surface.py` (the
+resolution carried through for the report; the now-misleading *reported, never
+applied* line qualified in place); `adaptive_apex/scenarios/decline_staleness.py`
+(the re-read and `VERIFIED_ON`); `tests/test_fee_ladder.py` (new, 37 tests);
+`tests/test_account_fee_state.py` (one test retired by function identity and
+replaced); `scripts/mc_fee_ladder.py` (new — the gate, four plants, a silent-zero
+guard); vault `05-build/open-items.md` (`G25` BUILT); `MILESTONE_LEDGER.md` (this
+addendum).

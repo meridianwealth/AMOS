@@ -850,7 +850,52 @@ def surface() -> tuple:
 #: Its new refusals (`CostSurfaceMisuse` on coercing a band to a number, and on
 #: a worst case while the width is unresolved) are refusals to ANSWER, not new
 #: capabilities, so there is nothing for a decline to have been wrong about.
-VERIFIED_ON = "2026-09-26"
+#: ═══════ RE-READ 2026-09-28 — `execution/fee_ladder.py` of
+#: `G25 CP-TIER-LADDER` ═══════
+#:
+#: **HARVEST: NIL, and this one differs from the two before it in a way worth
+#: stating.** `G07` and `G08` were both re-read with the note *"it has no consumer
+#: at all"*. This module HAS one: `execution/cost_registry.py` imports it and
+#: `CostRegistry.resolve` calls it on every lookup, so for the first time in this
+#: chain a decision path reaches the code. The harvest is still nil, but it is nil
+#: for a different reason and the distinction is the point of re-reading rather
+#: than re-recording.
+#:
+#: **Why nil, mechanically.** The declines were scanned for tier, rung, fee,
+#: volume, 30-day, commission, ladder, stale, "as of", bitemporal, uncertainty and
+#: band. Nine `DeclineEvidence` entries hit and every hit was read:
+#:
+#:   * the `fee` and `volume` hits are incidental words in prose about the regime
+#:     estimator and the order path — neither entry is about a fee at all;
+#:   * the `stale` and `as of` hits are `J2-3`'s FX rate and its staleness bound,
+#:     and the four `#54-BLOCKED` oracles. Every substantive limb of those gates on
+#:     `order_size_gbp > 0`, and Apex places no order anywhere in this suite, so
+#:     scoring them would compare nothing — the vacuous-pass shape this estate
+#:     refuses on sight;
+#:   * the `uncertainty` and `band` hits are the same two entries the 2026-09-26
+#:     EIGHTH re-read already read for `G08`, and nothing about them moved.
+#:
+#: **Substantively: no decline claims Apex cannot resolve WHICH rung of a venue's
+#: fee ladder applied.** The two declines that touch a cost schedule remain `C4-1`
+#: and `C4-2`, retired by `R-CER-1` on a predicate reading `cost_schedule_used` as
+#: a strategy style — unchanged, as the FIFTH re-read of 2026-09-26 records.
+#:
+#: **And no priced number moves, which is asserted rather than claimed.** The
+#: resolved rung equals the registered figure for every laddered row today, because
+#: the venue's own `maxfee` equals its current `fee`; the declared fall-back is a
+#: POINT at the registered rate, byte-identical to pre-`G25`; and a lookup dated
+#: before the ladder was recorded does not see it at all. So a decline of the form
+#: "Apex lacks X" cannot have gone stale on a build that changed no output.
+#:   Pinned by `tests/test_fee_ladder.py`
+#:   `test_the_build_is_numerically_silent_today`, which fails rather than letting
+#:   a silent re-pricing through as the ladder working.
+#:
+#: **Its new refusals are refusals to ANSWER, not capabilities.**
+#: `LadderContradiction` fires where two owners state different rates and
+#: `LadderMisuse` where a ladder is malformed or a lookup carries no date. Neither
+#: discharges a decline: the registry has raised `CostScheduleAbsent` on the same
+#: footing since M4.
+VERIFIED_ON = "2026-09-28"
 VERIFIED_SURFACE = (
     #: ═══════ `data_vendors/` ENTERS THE SURFACE, 2026-08-21 ═══════
     #: Twelve modules become visible at once because the DIRECTORY was added,
@@ -908,6 +953,7 @@ VERIFIED_SURFACE = (
     "execution/cost_schedule_config.py",   # arrived 2026-09-26, harvest NIL
     "execution/cost_surface.py",   # arrived 2026-09-26, harvest NIL
     "execution/estimator_grades.py",   # arrived 2026-09-26, harvest NIL
+    "execution/fee_ladder.py",          # arrived 2026-09-28, harvest NIL
     "execution/fees.py",
     "execution/impact_estimate.py",
     "execution/intraday_spread_profile.py",

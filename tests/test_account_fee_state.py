@@ -211,23 +211,59 @@ def test_the_live_ledger_has_a_measured_rung_and_it_is_the_registered_rate():
     assert newest.maker_bps == 40.0
 
 
-def test_the_live_ledger_cannot_exercise_the_pin_and_this_records_why():
-    """**A STATED LIMITATION, pinned so it is visible rather than assumed.**
+def test_the_live_ledger_now_spans_two_dates_and_the_read_is_dated_on_real_data():
+    """**RETIRED AND REPLACED 2026-09-28, exactly as the old test instructed.**
 
-    Every measured rung shares one `run_on` today, so no dated lookup can
-    distinguish "known then" from "newest". When the fee arm has run on two
-    different days this test starts failing — and the right response is to
-    RETIRE it and add a real dated case, not to loosen it.
+    What stood here was `test_the_live_ledger_cannot_exercise_the_pin_and_this_
+    records_why`, a stated limitation: every measured rung shared one `run_on`, so
+    no dated lookup could tell "known then" from "newest", and the pin could only
+    be exercised on a fixture. Its own docstring said *"When the fee arm has run on
+    two different days this test starts failing — and the right response is to
+    RETIRE it and add a real dated case, not to loosen it."*
+
+    The fee arm has now run on more than one day, so it failed as designed and this
+    is the real dated case. **It is strictly stronger than what it replaces:** the
+    old test asserted a limitation, this asserts the BEHAVIOUR on the live ledger.
+
+    Found by the pre-`G25` full-suite run rather than by anyone watching the
+    ledger — which is the argument for writing the retirement condition into the
+    test in the first place.
     """
     try:
         series = afs.rungs("kraken", "BTC-USD", root=HEALTH_DATA_DIR)
     except FileNotFoundError:                                # pragma: no cover
         pytest.skip("no measurements ledger on this machine")
-    if not series:
-        pytest.skip("no measured rung yet")
-    assert len({r.measured_on for r in series}) == 1, (
-        "the live ledger now spans more than one measurement date — retire this "
-        "test and assert the dated behaviour on real data instead")
+    if len({r.measured_on for r in series}) < 2:              # pragma: no cover
+        pytest.skip("the live ledger has not yet spanned two measurement dates")
+
+    dates = sorted({r.measured_on for r in series})
+    earliest, latest = dates[0], dates[-1]
+    assert earliest < latest
+
+    # THE PIN, on real data: a lookup returns the rung that applied on its own
+    # date, not the newest one.
+    for d in dates:
+        got = afs.rung_as_of("kraken", "BTC-USD", known_by=d,
+                             root=HEALTH_DATA_DIR)
+        assert got.measured_on <= d, (d, got.measured_on)
+        assert got.measured_on == max(x for x in dates if x <= d)
+
+    # A date between two measurements reads the EARLIER one, never the later.
+    import datetime as _dt
+    mid = earliest + _dt.timedelta(days=1)
+    if mid < latest:                                         # pragma: no branch
+        got = afs.rung_as_of("kraken", "BTC-USD", known_by=mid,
+                             root=HEALTH_DATA_DIR)
+        assert got.measured_on <= mid < latest, (
+            "a lookup dated between two measurements must not see the later one — "
+            "that substitution is the whole defect G07 closes")
+
+    # And a date before the first measurement REFUSES rather than substituting.
+    with pytest.raises(afs.FeeRungAbsent) as exc:
+        afs.rung_as_of("kraken", "BTC-USD",
+                       known_by=earliest - _dt.timedelta(days=1),
+                       root=HEALTH_DATA_DIR)
+    assert "NOT substituted" in str(exc.value)
 
 
 # ───────────────────────────────────────── the defect this works around
