@@ -51836,3 +51836,56 @@ version/dates/band, v1 closed and v2 registered for MXNZAR only);
 `tests/test_cost_band_registration.py` (count assertions updated with reasons);
 vault `05-build/open-items.md` (`G16` BUILT); `MILESTONE_LEDGER.md` (this
 addendum).
+
+*Dated note, 2026-09-28 (append, not an edit to the addendum above):* **this
+addendum's own framing of the registry as a fixed dated figure is sound for the
+PAST and silent about the PRESENT, and Hussain found the gap by reading the XRP
+registration.** Filed as `G25 CP-TIER-LADDER`.
+
+**What is sound and is not the gap:** a past decision must re-price at what it
+actually paid, so the figure that applied then has to be fixed and dated. That is
+the whole reason `G16` opened a v2 rather than rewriting v1.
+
+**What the gap is:** nothing keeps TODAY's figure current. Kraken charges on a
+LADDER keyed to the account's 30-day volume; the registry holds one rate. If the
+account crosses the USD 2,500 rung the venue charges 60 bps and **the registry
+keeps saying 80 until a human notices and commits.** The staleness window is
+unbounded and nothing bounds the error inside it.
+
+**And the only detector has existed for two days.** The nightly `COST DRIFT` line
+read SKIPPED for its entire life until `G11` made the fee arm produce a row on
+2026-09-26 (addendum 433). A drift detector with two days of history is not a
+control.
+
+**The direction matters.** 80 against a true 60 OVER-charges, so the failure mode
+is cells that should clear and do not — and addendum 362 counted **32 false
+negatives** from exactly that shape. The conservative direction is not the free
+one.
+
+**Both halves it needs are already built, which is why this reads as a gap rather
+than a design choice.** `G07 CP-FEE-STATE` (addendum 434) answers *"which rung had
+we measured as of date D"*, and `G08 CP-SURFACE` (addendum 435) REPORTS the
+measured rung beside the registered figure and deliberately does not apply it —
+*"reported, never applied"*. So the estate can already see the divergence and
+refuses to act on it, and **no row asked for the consumer.** I built `G07` on
+2026-09-26 and did not notice its consumer was missing; that is the omission, and
+it was found by a reader rather than by the register.
+
+**What `G25` must NOT become:** a live lookup. A schedule resolving today's rung
+at read time would re-price history at today's tier, which is the retroactive
+change addendum 431 recorded Fowler's warning about and `G16` went out of its way
+to refuse. The row's done-when therefore requires a dated function of a dated
+measurement, and a REFUSAL where the account has never been measured at a rung.
+
+**FILED, AND ONE DEFECT FOUND WHILE FILING IT.** Register row `G25
+CP-TIER-LADDER` (engineering, tier 2, cost-and-paper, startable, tier-2 because
+it moves what the judge sees rather than only what a report prints). Reading it
+back crashed `tools/register.py` **mid-listing** with a cp1252
+`UnicodeEncodeError` on U+2212 — so an operator on a default console read a
+partial register as the whole one, and the rows after the first minus sign were
+invisible. Same defect and same one-line fix as `tools/id_namespace.py` carried
+on 2026-09-26. Files: `MILESTONE_LEDGER.md` (this note), `tools/register.py`
+(stdout reconfigured, guarded), vault `05-build/open-items.md` (`G25`).
+
+RULINGS: none. `G25` needs no ruling — the gap is engineering's and both halves
+it consumes are already built and already ratified.

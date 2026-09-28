@@ -80,6 +80,13 @@ def _is_startable(cell: str) -> bool:
 
 
 def main(argv=None) -> int:
+    # The register carries U+2212 and em-dashes; a cp1252 console would
+    # crash MID-LISTING and the operator would read a partial register as
+    # the whole one. Same defect, same fix, as `tools/id_namespace.py`.
+    try:
+        sys.stdout.reconfigure(encoding="utf-8", errors="replace")
+    except (AttributeError, ValueError):      # a captured non-tty stream
+        pass
     ap = argparse.ArgumentParser(description=__doc__)
     ap.add_argument("--owner")
     ap.add_argument("--workstream")
