@@ -1201,7 +1201,7 @@ async function pr24(page){
 async function pr25(page){
   const L = JSON.parse(JSON.stringify(baseL));
   L.runs = Object.assign({}, L.runs || {}, { recent: [{ id: "run-inp-pr25", cmd: "CMD-009", input_id: "inp-pr25", state: "verified", args: {}, receipt: "rcp:pr25" }],
-    map: Object.assign({}, (L.runs && L.runs.map) || {}, { "CMD-009": { title: "Measure the learners", topic: "run.learners", runs: "python scripts/run_learner_measurement.py --run-on <today>", artefact: "data/health/learner_measurements/learners_<today>.json", timeout_s: 600, refused: null, note: "PR25 planted note", args: null } }) });
+    map: Object.assign({}, (L.runs && L.runs.map) || {}, { "CMD-009": { title: "Measure one learner, or all", topic: "run.learners", runs: "python scripts/run_learner_measurement.py --run-on <today> --loop <arg:loop>", artefact: "data/health/learner_measurements/learners_<today>.json", timeout_s: 600, refused: null, note: "PR25 planted note", args: null } }) });
   serve(L);
   await page.reload({ waitUntil: "load" });
   await page.evaluate(() => { try { localStorage.removeItem('apexopsig'); OPSIG = {}; setLens('owner'); nav('parts'); } catch(e){} });
@@ -1209,17 +1209,24 @@ async function pr25(page){
   const r = await page.evaluate(() => { const h = document.getElementById('main').innerHTML;
     // the CONTROL's own handler must stage (a button rewired to a toast is the B-029 class - the plant): aim at the
     // rendered onclick, not at the staging function, which a rewired button never calls.
-    const row = h.includes("Measure the learners now") && h.includes("runs python scripts/run_learner_measurement.py") && h.includes("VERIFIED \u00b7 run-inp-pr25")
-      && /onclick="event\.stopPropagation\(\);opCtx\('CMD-009'\)">Measure the learners now</.test(h) && !/moment\('Measured/.test(h);
-    const n0 = RCP.length; opCtx('CMD-009'); const ctx = document.getElementById('srco').innerHTML;
-    const staged = ctx.includes("Measure the learners \u00b7 CMD-009") && ctx.includes("PR25 planted note") && RCP.length === n0;
-    opSign('CMD-009'); let e = null; try { e = JSON.parse(RCP[0].payload); } catch (x) {}
+    // F19 (2026-09-28): this used to require the label "Measure the learners now" and an ARG-LESS
+    // opCtx('CMD-009'). CMD-009 now carries a bounded loop, so the shelf stages `all` explicitly and the
+    // card stages its own key. The handler check still aims at the RENDERED onclick, because a button
+    // rewired to a toast never calls the staging function.
+    const row = h.includes("Measure every learner now") && h.includes("runs python scripts/run_learner_measurement.py") && h.includes("VERIFIED \u00b7 run-inp-pr25")
+      && /onclick="event\.stopPropagation\(\);opCtxArgs\('CMD-009',\{loop:'all'\},[^"]*\)">Measure every learner now</.test(h) && !/moment\('Measured/.test(h);
+    const n0 = RCP.length; opCtxArgs('CMD-009', { loop: 'all' }, 'every learner'); const ctx = document.getElementById('srco').innerHTML;
+    const staged = ctx.includes("CMD-009") && ctx.includes("PR25 planted note") && RCP.length === n0;
+    opSignArgs('CMD-009', { loop: 'all' }); let e = null; try { e = JSON.parse(RCP[0].payload); } catch (x) {}
     const signed = RCP.length === n0 + 1 && e && e.cmd === "CMD-009" && e.nonce;
+    const carries = !!(e && e.args && e.args.loop === 'all');
     document.getElementById('srco').classList.remove('show');
-    return { row, staged, signed }; });
+    return { row, staged, signed, carries }; });
   if (!r.row) fail("PR25", "the learners shelf does not carry the staging control with the served runner and last run");
   if (!r.staged) fail("PR25", "the control does not stage the executor's own packet, or files something before signature");
   if (!r.signed) fail("PR25", "the signature does not file one CMD-009 envelope");
+  if (!r.carries) fail("PR25", "the CMD-009 envelope does not carry the loop it was staged with — a "
+    + "one-loop measurement must not witness as though every learner had been measured (F19)");
   delete L.runs.map["CMD-009"];
   serve(L);
   await page.reload({ waitUntil: "load" });

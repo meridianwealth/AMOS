@@ -241,15 +241,30 @@ const T=`;var FP="__FILE__";(function(){
  (function(){var wasRuns=L.runs,wasPG=PG,wasL=LENS;
   L.runs=Object.assign({},L.runs||{},{recent:[{id:'run-inp-f7',cmd:'CMD-009',input_id:'inp-f7',state:'verified',args:{},receipt:'rcp:f7'}],map:Object.assign({},(L.runs&&L.runs.map)||{},{'CMD-009':{title:'Measure the learners',topic:'run.learners',runs:'python scripts/run_learner_measurement.py --run-on <today>',artefact:'data/health/learner_measurements/learners_<today>.json',timeout_s:600,refused:null,note:'F7 planted note',args:null}})});
   LENS='owner';PG='parts';render();var h=document.getElementById('main').innerHTML;
-  ok(h.includes('Measure the learners now')&&h.includes('runs python scripts/run_learner_measurement.py')&&h.includes('VERIFIED \u00b7 run-inp-f7'),'the learners shelf carries the staging control with the served runner and the last run from L.runs (F7)');
-  var n0=RCP.length;opCtx('CMD-009');var ctx=document.getElementById('srco').innerHTML;
-  ok(ctx.includes('Measure the learners \u00b7 CMD-009')&&ctx.includes('run_learner_measurement.py')&&ctx.includes('F7 planted note')&&RCP.length===n0,'staging shows the executor\u2019s own runner and note and files nothing until signed (F7)');
-  opSign('CMD-009');var e=null;try{e=JSON.parse(RCP[0].payload);}catch(x){}
+  /* F19 (2026-09-28): this used to assert the label 'Measure the learners now' and an arg-less
+     staging control. CMD-009 now carries a bounded loop, so the shelf stages all explicitly and the
+     label says so - an ambiguous "the learners" is what F19 removes. */
+  ok(h.includes('Measure every learner now')&&h.includes("opCtxArgs('CMD-009',{loop:'all'}")&&h.includes('runs python scripts/run_learner_measurement.py')&&h.includes('VERIFIED \u00b7 run-inp-f7'),'the learners shelf stages CMD-009 with loop=all, from the served runner, with the last run from L.runs (F7/F19)');
+  /* F19: the page fixture carries no learnerCards (F48), so the card must be PLANTED for this - the
+     property is that the staged value comes from the card key, not that a card happens to exist. */
+  var wasLC=L.learnerCards;
+  L.learnerCards={day:'2026-09-28',cadence:'planted',questions:[],cards:[{key:'creation',crew:'MA',label:'Creation',word:'fine',answers:{},unmeasured:0}],unmeasured_learners:[],note:'planted by the sweep'};
+  /* Asserted on lrnRows(), the renderer that OWNS the control: the shelf it sits in is a collapsed
+     <details> whose body the sweep does not expand, so no page innerHTML carries it here (measured -
+     all eleven pages say no). The property is that a CARD produces a control staging its own key. */
+  var cardRows=lrnRows();
+  ok(cardRows.includes("opCtxArgs('CMD-009',{loop:'creation'}"),'a learner card stages ITS OWN loop, read from the card key (F19)');
+  ok(cardRows.indexOf("loop:'all'")<0,'a card stages ITS loop and never all (F19)');
+  L.learnerCards=wasLC;render();h=document.getElementById('main').innerHTML;
+  var n0=RCP.length;opCtxArgs('CMD-009',{loop:'creation'},'the creation learner');var ctx=document.getElementById('srco').innerHTML;
+  ok(ctx.includes('CMD-009')&&ctx.includes('run_learner_measurement.py')&&ctx.includes('F7 planted note')&&RCP.length===n0,'staging shows the executor\u2019s own runner and note and files nothing until signed (F7)');
+  opSignArgs('CMD-009',{loop:'creation'});var e=null;try{e=JSON.parse(RCP[0].payload);}catch(x){}
   ok(RCP.length===n0+1&&e&&e.cmd==='CMD-009'&&e.nonce&&e.valid_until,'the signature files ONE CMD-009 envelope (F7)');
+  ok(e&&e.args&&e.args.loop==='creation','the envelope carries the LOOP it was staged with \u2014 a measurement of one learner is not a measurement of four (F19)');
   document.getElementById('srco').classList.remove('show');
   ok(src.indexOf("moment('Measured")<0&&src.indexOf('measured \u00b7 receipted')<0,'no control claims a measurement ran (F7)');
   delete L.runs.map['CMD-009'];render();h=document.getElementById('main').innerHTML;
-  ok(h.includes('Measure the learners now')&&h.includes('runner map not emitted this tick')||h.includes('REFUSED by the executor'),'with the runner absent from the map the row says so (F7)');
+  ok(h.includes('Measure every learner now')&&h.includes('runner map not emitted this tick')||h.includes('REFUSED by the executor'),'with the runner absent from the map the row says so (F7)');
   L.runs=wasRuns;PG=wasPG;LENS=wasL;render();})();
  // F41-F46 (2026-09-22): the six defects THE WALKER found on its first run. Each site now reads the key that
  // carries the fact - the page computes no total, states no deadline of its own, and caches no count.
