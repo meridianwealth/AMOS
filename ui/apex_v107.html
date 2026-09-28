@@ -1333,7 +1333,7 @@ function vOwner(){const m=L.money,hb=L.heartbeats;
  return `
  ${habitChip('home')}
  <div class="greet">${greet()}, Hussain — ${asOfDay()}.</div>
- <div class="brief"><b>On track</b> · <span class="${hb.missed?'bad':'okw'}" data-pk onclick="pk(event,'${hb.missed?'ok':'ok'}')">${hb.missed?hb.missed+' part(s) down — open now':'nothing broken'}</span></div>
+ <div class="brief"><b>${hc(L.status)==='up'?'On track':String(L.status).replace(/[-_]/g,' ')}</b> · <span class="${hb.missed?'bad':'okw'}" data-pk onclick="pk(event,'${hb.missed?'ok':'ok'}')">${hb.missed?hb.missed+' part(s) down — open now':'no heartbeat missed'}</span></div>
  <div class="hero"><div class="n" role="link" tabindex="0" title="E3: opens the money page, which owns this figure" onclick="nav('gaps')" onkeydown="if(event.key==='Enter'){nav('gaps')}">£<span id="cnt">0</span>${sref('pot')}<small>+£${m.month} this month</small></div>
  <div class="road"><i id="road"></i></div>
  <div class="sub">${roadPct(m)} of the road to ${goalLabel(m)} · <u role="link" tabindex="0" title="E3: the road is priced on the money page" onclick="nav('gaps')" onkeydown="if(event.key==='Enter'){nav('gaps')}">about ${m.pace} months at this pace</u> · next milestone: ${nextVerdict()}</div></div>
@@ -1878,7 +1878,7 @@ function tScholar(){return `
  <div><span>✓</span>Screened again at every order — this page cannot place what the screen refuses.</div>
  <div><span>✓</span>Purification: none due on this class.</div></div>
  <div class="gh">Your precedent</div>
- <div class="grp">${row('Crypto majors ruling','your ruling of 12 Jun governs this instrument\u2019s treatment','R-CL-26')}</div>`;}
+ <div class="grp">${row('How this instrument is screened',(L.sharia&&Array.isArray(L.sharia.steps)&&L.sharia.steps[1])?String(L.sharia.steps[1][1]):'no screen ladder is emitted','screened on touch')}</div>`;}
 function tInvestor(){return `
  <div class="brief">One instrument, full candour — <b>costs shown before returns</b></div>
  <div class="gh">What a £250 order really costs</div>
@@ -2005,7 +2005,7 @@ function rOwner(){const standing=ORDERS.filter(o=>o.kind==='standing'&&o.st!=='c
 function rEngineer(){return `
  <div class="brief"><b>Config is law</b> — no flag flips without a signature</div>
  <div class="gh">Ruled settings — the incident\u2019s legacy</div>
- <div class="grp">${row('All process enable-flags','under W-R02 since yesterday — the 42-minute silent stop can\u2019t recur','ruled','up')}
+ <div class="grp">${row('All process enable-flags','no process switch flips without a signed input — the mechanism, not an anniversary','ruled','up')}
  ${row('Receipts pipeline','apply ≤15 s of queue · measured 3.1 s median','live','up')}
  ${row('Pending config change','autonomy step AUT-1 awaits owner signature','waiting','wa')}</div>
  <div class="gh">Recent signed changes</div>
@@ -2024,8 +2024,8 @@ function rInvestor(){return `
  <div class="gh">The record</div>
  <div class="grp">${row('Every rule change is an owner-signed diff','old text struck, new text added, merged like code','inspect')}
  ${row('Cancellations are reversals','nothing is ever deleted — both records stay, permanently','append-only')}
- ${row('The kill switch has a history','drilled 28 Aug — executed and reversed on record','proven','up')}
- ${row('One incident, one new law','the silent stop of 2 Sep produced W-R02 within a day','learning','up')}</div>`;}
+ ${row('The kill switch has a history',(Array.isArray(L.stress)&&L.stress.length)?String(L.stress[0][0])+' — '+String(L.stress[0][1]):'no drill is on the emitted record','proven',(Array.isArray(L.stress)&&L.stress.length)?'up':'wa')}
+ ${row('Incidents on record',String((L.heartbeats||{}).lastIncident||'not emitted'),'learning',hc(String((L.heartbeats||{}).lastIncident||'')))}</div>`;}
 function rFamily(){return `
  <div class="hero" style="padding-top:30px;text-align:center"><div style="font-size:15px;color:var(--mut)">The rulebook lives here.</div>
  <div class="sub" style="margin-top:10px">Two signatures guard the money.<br>Looking can\u2019t change anything.</div></div>`;}
@@ -2520,7 +2520,7 @@ function gOwner2(){const _ps=planSigned();if(_ps&&!PLAN_EDITED){DEP=+_ps.deposit
  ${(()=>{const a=(typeof L!=='undefined'&&L.alive)||{};const meas=a.median&&!/not reporting/i.test(String(a.median));return row('Reactiveness',meas?'watcher cadence median '+a.median+' \u00b7 worst '+a.worst:'cadence history not yet stored \u2014 L.alive says '+String(a.median||'not emitted'),meas?'measured':'not measured','wa');})()}
  ${row('Decision intelligence','finder\u2013exam agreement is not a measured key — no store scores it (the failing-door counts on the strategies page are the nearest measurement)','not measured','wa')}
  ${row('Time to next milestone','first matured verdicts — the one meter no lever can shorten: evidence takes time · '+String((typeof L!=='undefined'&&L.verdicts&&L.verdicts.due)||'no verdict store'),nextVerdict(),'wa')}
- <div style="padding:10px 16px 12px;font-size:11.5px;color:var(--faint)">Every meter has a lever except the last. Raise the deposit below, or lift the attention budget (a signed change) — and the Mirror reprices the road tonight.</div>
+ <div style="padding:10px 16px 12px;font-size:11.5px;color:var(--faint)">Every meter has a lever except the last. Raise the deposit below, or lift the attention budget (a signed change). Nothing reprices until a new emit says so.</div>
  </div>
  <div class="gh">The gaps — what\u2019s missing, what it costs</div>
  <div class="grp">
@@ -2866,7 +2866,7 @@ function vAnalytics(){return `
  <div class="grp">${L.loops.recs.map((r,i)=>`<div class="row" tabindex="0"><span class="t"><b>${r[0]}</b><small>${r[1]}</small></span><span class="c">›</span></div>
   <div style="padding:0 16px 12px;border-bottom:1px solid var(--line)"><button class="btn t s" onclick="const id=sign('Accepted recommendation: ${r[0]}','recommendation');moment('Accepted — a signed input like any other · '+id)">Accept — files a signed input</button></div>`).join('')}</div>
  ${GH('Tier budget & re-rulings (item 31)')}
- <div class="grp">${row(L.tiers.split,L.tiers.survival)}${row('Next re-ruling',L.tiers.next,'27 Sep','wa')}</div>
+ <div class="grp">${row(L.tiers.split,L.tiers.survival)}${row('Next re-ruling',L.tiers.next,null,'wa')}</div>
  ${GH('Allocator vindication (item 37)')}
  <div class="grp">${row('Against the paper counterfactual',L.alloc.sample,hcw(L.alloc.sample),hc(L.alloc.sample))}</div>
  ${GH('Latency ledger — where the days went (item 39)')}

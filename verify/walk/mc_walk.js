@@ -46,6 +46,7 @@ const controls = require("./lib/controls");
 const claims = require("./lib/claims");
 const contradictions = require("./lib/contradictions");
 const headings = require("./lib/headings");
+const verdictsLib = require("./lib/verdicts");
 const { tokens, isIdentifier, skeleton } = require("./lib/tokens");
 
 const argv = process.argv.slice(2);
@@ -65,6 +66,8 @@ const PLANTS = {
   claim: has("--plant-claim"),
   heading: has("--plant-heading"),
   overflow: has("--plant-overflow"),
+  verdict: has("--plant-verdict"),
+  stamp: has("--plant-stamp"),
 };
 const ANY_PLANT = Object.values(PLANTS).some(Boolean);
 
@@ -99,6 +102,15 @@ function plant() {
   if (PLANTS.overflow) apply("<div class=\"gh\">The crew — placed in the order information flows</div>",
     "<div class=\"gh\" style=\"width:2400px\">The crew — placed in the order information flows</div>",
     "an element wider than any viewport");
+  // F55's two plants. The verdict plant is B-090's own defect: a cheerful sentence about the whole estate
+  // on a page whose served status says otherwise. The stamp plant is the ruling register's: a date the
+  // page states and no served value carries.
+  if (PLANTS.verdict) apply("<div class=\"gh\">The crew — placed in the order information flows</div>",
+    "<div class=\"gh\">Everything is okay — the crew, placed in the order information flows</div>",
+    "a whole-estate verdict the status does not support");
+  if (PLANTS.stamp) apply("<div class=\"gh\">The crew — placed in the order information flows</div>",
+    "<div class=\"gh\">The crew — last reviewed yesterday</div>",
+    "a relative stamp no served value carries");
   fs.writeFileSync(UI, s);
   console.log("(planted: " + Object.keys(PLANTS).filter(k => PLANTS[k]).join(", ") + ")");
 }
@@ -211,7 +223,7 @@ async function collectAll(page, pages, lenses) {
 
 // ---------------------------------------------------------------- checks
 function findingsFor(base, pertA, pertB, L) {
-  const f = { unsourced: [], staticNums: [], toast: [], nothing: [], claims: [], contradictions: [], headings: [], overflow: [], errors: [] };
+  const f = { unsourced: [], staticNums: [], toast: [], nothing: [], claims: [], contradictions: [], headings: [], verdicts: [], overflow: [], errors: [] };
   if (base.err) f.errors.push(base.err);
   // A tolerance of 1px absorbs sub-pixel rounding; anything more is a scrollbar the operator can see.
   if (typeof base.overflow === "number" && base.overflow > 1) {
@@ -249,6 +261,8 @@ function findingsFor(base, pertA, pertB, L) {
   for (const c of claims.unpopulated(base.text, L)) f.claims.push(c.claim + "  ·  " + c.why + "  ·  " + c.ctx);
   for (const c of contradictions.contradictions(base.text)) f.contradictions.push(c.why + "  ·  " + c.ctx);
   for (const h of headings.unanswered(base.sections, L)) f.headings.push(h.heading + "  ·  " + h.subject + "  ·  " + h.why);
+  // F55: a whole-estate verdict against the SERVED status word, and a date no served value carries.
+  for (const v of verdictsLib.verdicts(base.text, L)) f.verdicts.push(v.item + "  ·  " + v.why);
   return f;
 }
 
@@ -260,6 +274,11 @@ function siteKey(kind, item) {
     return skeleton(ctx) || item.replace(/[0-9]/g, "");
   }
   if (kind === "overflow") return "overflows its viewport";
+  if (kind === "verdicts") {
+    // The identity is the SENTENCE and the reason, never the served status word quoted inside the reason -
+    // that word changes every time the estate's condition changes, and the site does not.
+    return item.split("  ·  ")[0].replace(/\s+/g, " ").trim().replace(/[0-9]+/g, "#");
+  }
   if (kind === "toast" || kind === "nothing") {
     // the label identifies the control; the handler's wording does not
     return item.split("  \u00b7  ")[0].replace(/\s+/g, " ").trim().replace(/[0-9]+/g, "#");
@@ -334,7 +353,7 @@ function flatten(census) {
     fs.mkdirSync(CENSUS_DIR, { recursive: true });
     fs.writeFileSync(path.join(CENSUS_DIR, "census.json"), JSON.stringify(census, null, 1));
   }
-  const counts = { unsourced: 0, staticNums: 0, toast: 0, nothing: 0, claims: 0, contradictions: 0, headings: 0, overflow: 0, errors: 0 };
+  const counts = { unsourced: 0, staticNums: 0, toast: 0, nothing: 0, claims: 0, contradictions: 0, headings: 0, verdicts: 0, overflow: 0, errors: 0 };
   for (const k in census) for (const kind in counts) counts[kind] += census[k][kind].length;
   console.log("WALK " + PAGES.length + " page(s) x " + LENSES.length + " lens(es) @ " + WIDTH + "px — "
             + Object.keys(counts).map(k => k + " " + counts[k]).join(" · "));

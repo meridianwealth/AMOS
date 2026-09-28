@@ -88,7 +88,29 @@ const distinctive = lit => {
   const w = norm(lit).split(" ").filter(Boolean);
   return w.length >= 3 && w.join("").length >= 8;
 };
-const hasLit = (hay, lit) => hay.includes(lit) || (distinctive(lit) && norm(hay).includes(norm(lit)));
+// A distinctive phrase must also survive an INSERTED word. MEASURED 2026-09-28: B-036 lists "the Mirror
+// reprices tonight" and the page said "the Mirror reprices THE ROAD tonight", so the entry matched nothing
+// for its whole life - F13's punctuation normalisation could not see an insertion. The words must appear in
+// order with at most GAP inserted words between consecutive ones; that bound is what stops this becoming a
+// wildcard that matches any page using the same vocabulary.
+const GAP = 2;
+const loose = (hay, lit) => {
+  const w = norm(lit).split(" ").filter(Boolean);
+  const h = norm(hay).split(" ").filter(Boolean);
+  for (let start = 0; start < h.length; start++) {
+    if (h[start] !== w[0]) continue;
+    let i = start + 1, k = 1;
+    while (k < w.length && i < h.length) {
+      let gap = 0;
+      while (i < h.length && h[i] !== w[k] && gap <= GAP) { i++; gap++; }
+      if (i >= h.length || h[i] !== w[k]) break;
+      i++; k++;
+    }
+    if (k === w.length) return true;
+  }
+  return false;
+};
+const hasLit = (hay, lit) => hay.includes(lit) || (distinctive(lit) && loose(hay, lit));
 
 const FORBIDDEN = [
   ["13% of the road",            "B-006/B-034 fixture-constant progress"],
@@ -502,6 +524,16 @@ async function pr2(page){
     else {
       // M1b: the key stays, neutralised to its declared empty type and recorded in LGONE.
       // The failure to catch is the FIXTURE VALUE surviving, not the key surviving.
+      // The adapter must have run before LFIX means anything. Wait for it, bounded; a page that never
+      // runs the adapter is its own finding and is reported as one rather than defaulted past.
+      let adapterRan = false;
+      for (let w = 0; w < 40; w++) {
+        adapterRan = await page.evaluate(() => typeof LFIX !== "undefined" && !!LFIX);
+        if (adapterRan) break;
+        await sleep(100);
+      }
+      if (!adapterRan) fail("PR2-adapter", `key "${k}" deleted -> the live adapter never ran, so no absence `
+        + `could be recorded (LFIX is still null after 4s)`);
       const st = await page.evaluate(kk => {
         if (typeof L === "undefined") return { gone: false, v: null };
         const v = L[kk];
@@ -517,10 +549,14 @@ async function pr2(page){
         const empty = isEmpty(v, 0);
         // a key the FIXTURE never declared (CR-029/030 while proposed) has no stale value to record:
         // absence there means `undefined` in L, which `empty` checks; LGONE is owed only for declared keys.
-        const declared = (typeof LFIX !== "undefined" && LFIX) ? LFIX.has(kk) : true;
+        // LFIX is guaranteed set by the wait above; keep the guard, but never default an unknown to
+        // "declared" - that turned a lost race into a violation for six days.
+        const declared = (typeof LFIX !== "undefined" && LFIX) ? LFIX.has(kk) : null;
         return { gone: (typeof LGONE !== "undefined") && LGONE.has(kk), empty, declared };
       }, k);
-      if (!st.gone && st.declared) fail("PR2-gone", `key "${k}" absent from the emit but not recorded in LGONE (B-067)`);
+      if (st.declared === null) fail("PR2-gone", `key "${k}" deleted -> LFIX unreadable, so "declared" `
+        + `could not be evaluated; an unevaluable check is a finding, not a pass`);
+      else if (!st.gone && st.declared) fail("PR2-gone", `key "${k}" absent from the emit but not recorded in LGONE (B-067)`);
       if (!st.empty) fail("PR2-fixture", `key "${k}" absent from the emit but L still holds a non-empty value — fixture backfill (B-067)`);
       const undef = await page.evaluate(() => (document.body.innerText.match(/undefined/g)||[]).length);
       if (undef) fail("PR2b-undefined", `key "${k}" absent -> ${undef} literal "undefined" on screen`);

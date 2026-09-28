@@ -1046,22 +1046,13 @@
  },
  "positions": [
   {
-   "sym": "SOL-USD",
-   "qty": "2.84",
-   "cost": 1610,
-   "mark": 1742,
-   "pl": "+£132",
-   "plv": 132,
-   "by": "M12-3 · slot 1"
-  },
-  {
-   "sym": "PAXG-USD",
-   "qty": "0.42",
-   "cost": 980,
-   "mark": 1004,
-   "pl": "+£24",
-   "plv": 24,
-   "by": "G-07 · slot 2"
+   "sym": "SEED",
+   "qty": "1",
+   "cost": 1000.0,
+   "mark": 1000.0,
+   "pl": "£0 · fixture seed",
+   "plv": 0.0,
+   "by": "FIX-1 · fixture seed · paper book"
   }
  ],
  "orders": [
@@ -1605,29 +1596,43 @@
    {
     "cl": "C-1.1",
     "f": "envelopes",
-    "repo": "governor/envelope.py",
-    "test": "sweep: gate leverage",
+    "repo": "adaptive_apex/execution/cost_registry.py",
+    "test": "tests/test_cost_registry_conformance.py (side validation: no short side)",
     "st": "aligned"
    },
    {
     "cl": "C-1.2",
     "f": "orders",
-    "repo": "router/side_guard.py",
-    "test": "sweep: exit types only",
-    "st": "aligned"
-   },
-   {
-    "cl": "C-1.3",
-    "f": "envelopes",
-    "repo": "governor/envelope.py",
-    "test": "sweep: headroom on ticket",
+    "repo": "adaptive_apex/execution/cost_registry.py",
+    "test": "tests/test_cost_registry_conformance.py (BUY|SELL_TO_CLOSE only)",
     "st": "aligned"
    },
    {
     "cl": "C-2.1",
     "f": "compliance",
-    "repo": "screen/touch.py",
-    "test": "sweep: failing instrument never routes",
+    "repo": "adaptive_apex/runtime/pipeline.py",
+    "test": "tests/test_screening_as_of.py",
+    "st": "aligned"
+   },
+   {
+    "cl": "C-3.1",
+    "f": "money",
+    "repo": "adaptive_apex/execution/cost_registry.py",
+    "test": "tests/test_cost_registry_pipeline_integration.py",
+    "st": "aligned"
+   },
+   {
+    "cl": "C-3.2",
+    "f": "changes",
+    "repo": "MILESTONE_LEDGER.md (append-only, strike-with-note)",
+    "test": "tests/test_claude_md_makes_no_stale_claims.py",
+    "st": "aligned"
+   },
+   {
+    "cl": "C-3.3",
+    "f": "gaps",
+    "repo": "adaptive_apex/execution/cost_registry.py (stated_gaps)",
+    "test": "tests/test_cost_registry_conformance.py (t7: gaps declared, never zero)",
     "st": "aligned"
    },
    {
@@ -1640,13 +1645,6 @@
     "wo": "WO-031"
    },
    {
-    "cl": "C-2.3",
-    "f": "orders",
-    "repo": "router/sign_gate.py",
-    "test": "sweep: lifecycle to VERIFIED",
-    "st": "aligned"
-   },
-   {
     "cl": "C-2.4",
     "f": "schedules",
     "repo": null,
@@ -1656,20 +1654,6 @@
     "wo": "WO-032"
    },
    {
-    "cl": "C-3.1",
-    "f": "tick",
-    "repo": "render_pages.py",
-    "test": "charter law 1",
-    "st": "aligned"
-   },
-   {
-    "cl": "C-3.2",
-    "f": "fills",
-    "repo": "ledger/append.py",
-    "test": "sweep: stopping keeps the record",
-    "st": "aligned"
-   },
-   {
     "cl": "C-3.3",
     "f": "universe",
     "repo": "feeds/marker.py",
@@ -1677,20 +1661,6 @@
     "st": "version-skew",
     "why": "marker emits sim:true per row; contract 1.5.0 moved the flag into screen{} — shapes disagree",
     "wo": "WO-033"
-   },
-   {
-    "cl": "C-4.1",
-    "f": "strategies",
-    "repo": "judge/gates.py",
-    "test": "sweep: strategy dossier trust block",
-    "st": "aligned"
-   },
-   {
-    "cl": "C-4.2",
-    "f": "trials",
-    "repo": "registry/trials.py",
-    "test": "sweep: databank ranks by fitness",
-    "st": "aligned"
    },
    {
     "cl": "C-5.1",
@@ -1714,13 +1684,6 @@
     "repo": null,
     "test": "sweep: refusals name their ground",
     "st": "ui-only"
-   },
-   {
-    "cl": "C-6.1",
-    "f": null,
-    "repo": ".claude/settings.json hook",
-    "test": "hook blocks contract/ writes",
-    "st": "aligned"
    },
    {
     "cl": null,
@@ -1774,21 +1737,11 @@
   "note": "one post per crew, the newest row of that crew's own ledger; the stamp is the row's, printed verbatim, never a relative age"
  },
  "inboxState": {
-  "store": "present",
-  "count": 2,
-  "keys": 1,
-  "states": {
-   "DECAY: nodes trending up": {
-    "key": "DECAY: nodes trending up",
-    "st": "unread",
-    "id": "inp-pmu8dn5tu-2",
-    "at": "2026-09-19T12:42:05.250Z",
-    "requester": "hussain",
-    "sim": false
-   }
-  },
-  "refused": [],
-  "note": "the newest signed inbox_state per item title (sliced to 120) on the bridge's ledger; a device's own memory is a convenience until this reads back"
+  "store": "absent",
+  "count": 0,
+  "keys": 0,
+  "states": {},
+  "note": "no inbox state is on the emitted record - a fixture states the absence rather than a past emit's counts"
  },
  "learnerCards": {
   "day": null,
@@ -1887,21 +1840,7 @@
   "note": "absent - the component census is not emitted (adaptive_apex/ unreadable); no coverage is invented"
  },
  "plan": {
-  "state": "revoked",
-  "id": "inp-010",
-  "signed_at": "2026-09-19T08:27:02.448Z",
-  "valid_until": "2026-12-18T08:27:02.448Z",
-  "deposit_gbp_month": 1200,
-  "appetite": "standard",
-  "use_frac": 0.75,
-  "stop_dd": 0.08,
-  "slots": 3,
-  "basis": "chosen a priori — the page’s appetite table (chosen a priori); validity 90 days a priori",
-  "sim": false,
-  "refused": [],
-  "caps": [],
-  "road_months_certain": null,
-  "consumers": "read by the money page (road, caps) — no allocator reads it yet: nothing is allocated (A4)",
-  "note": "plan inp-010 REVOKED — no plan in force"
+  "state": "absent",
+  "note": "no plan is on the emitted record - a fixture states the absence rather than a past signature"
  }
 }

@@ -4051,3 +4051,57 @@ compares against.
 
 **Fixed 2026-09-22 (F16).** A plant run no longer writes the census: the census is the page's state, and
 a plant is not the page. The contaminated census is replaced in the same act by a clean run.
+
+## B-092 — the golden fixture asserted ten alignments nothing enforces, and held holdings for strategies it does not carry
+
+**Basis: MEASURED** — `python scripts/check_contract.py --fixture`, 2026-09-28.
+
+The contract's own reference L was not a lawful L. Two identities the live emit satisfies were RED on it:
+
+| Identity | What the fixture did |
+|---|---|
+| `I6-drift-refs-resolve` | ten `aligned` drift rows citing `governor/envelope.py`, `router/side_guard.py`, `screen/touch.py`, `judge/gates.py`, `registry/trials.py`, `ledger/append.py`, `render_pages.py` — **module names from an earlier architecture, none of which exists** — and `test` fields that are prose, not paths |
+| `P4-strategies-on-book` | its only strategy is `FIX-1`; its two positions were attributed to `M12-3 · slot 1` and `G-07 · slot 2`, strategies the fixture does not carry, with £132 and £24 of invented gain |
+
+**Fixed 2026-09-28 (F49).** The aligned rows are now the live chain's six, verbatim: the estate's own nightly
+derivation, citing files that exist, with the prose after a space where `I6` reads the path. Five clauses
+lose their aligned row, because naming the enforcing file for each is the drift survey's job and inventing
+one is the defect. The eight non-aligned rows stay, covering the other five status values the page renders.
+The positions became one flat seed keyed to `FIX-1`. Both violations were re-planted and both went RED.
+
+Two snapshots of a past live emit were removed from the same file in the same act: `plan` carried a
+`signed_at` of 2026-09-19 and `inboxState` carried live counts and a real input id. Both now state an
+absence.
+
+## B-093 — the render gate had been RED for six days, and the defect was in the gate
+
+**Basis: MEASURED** — 2026-09-28, reproduced against the **committed** page as well as the working copy.
+
+```
+PR1a ... PR2-gone key "learnerCards" absent from the emit but not recorded in LGONE (B-067)
+MC-RENDER RED — 1 violation(s)
+```
+
+PR2 already exempts a key the page's fixture never declared — such a key has no stale value to leak. A
+probe said every input pointed at PASS: `LFIX` set, 61 entries, `learnerCards` **not** among them,
+`L.learnerCards` undefined. The exemption was simply not being reached:
+
+```js
+const declared = (typeof LFIX !== "undefined" && LFIX) ? LFIX.has(kk) : true;
+```
+
+`LFIX` starts as `null` and is populated only when the adapter first runs. Across seventy keys, each with a
+reload and an eleven-page walk, one loses the race — and the ternary then falls through to **`true`**,
+demanding a record for a key it would otherwise exempt.
+
+**`true` is the wrong default for "not known yet".** Fixed 2026-09-28: PR2 waits for the adapter, bounded
+at four seconds, and a page whose adapter never runs is reported as **that** — a finding about the adapter —
+rather than defaulted past. An unevaluable check is a finding, not a pass, which is the rule the identity
+checker already states in its own words.
+
+**A fix that was attempted and reverted, recorded because the reason matters.** Filling the page's embedded
+fixture with the ten missing keys looked like the obvious repair. It made things worse: the adapter *empties*
+a key the fixture declares and *deletes* one it does not, so all ten stopped reaching the page's
+stated-absence paths and six checks went RED, including PR23 and PR24. **A key's presence in the fixture
+changes how the adapter treats its absence.** F48's decision stands, now for a measured reason rather than
+an assumed one.
