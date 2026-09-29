@@ -205,3 +205,48 @@ Six live decisions, and `G26` is new and outranks the rest:
 * **`tools/register.py` and `tools/id_namespace.py` needed a stdout reconfigure**
   to survive a cp1252 console — `register.py` was truncating its listing
   mid-output, so an operator read a partial register as the whole one.
+
+---
+
+## ADDED AT SESSION END — CHF/ZAR IS MEASURED, AND THE REGISTRY IS 17.7x TOO WIDE
+
+The section above says the CHF/ZAR spread is "NOT measured" and that one tick must
+not be registered. **That was true when written and is now superseded:** after the
+re-login the run was repeated and COMPLETED. The dated note under addendum 445
+carries it in full.
+
+      60 samples, 15s apart, 11:36:49-11:51:42 UTC, ALL graded realtime, complete
+      median 1.152 bps · p90 1.303 · mean 1.104 · sd 0.193 · min 0.529 · max 1.541
+      60 distinct mids across 60 samples — a demonstrably live book
+
+**Registered CHFZAR v1 is 20.37 bps, and it is REFUTED.** Addendum 326 measured
+Corwin-Schultz's noise floor at around 20 bps on volatile names, so 20.37 is
+indistinguishable from the estimator's own noise — not a badly measured spread but
+an artefact. Roll-15m's 3.58 is 3.1x the measured median and also too wide.
+
+**The direction is the costly one:** ~19 bps a side of over-charge, which is the
+false-negative shape addendum 362 counted 32 of.
+
+**IT IS DELIBERATELY NOT REGISTERED YET, and the reason is R1 and not caution.** A
+registration carries its provenance, and today's honest provenance is *one
+liquid-hours window on one day*. Three limits, none of which argues for keeping
+20.37:
+
+  1. 60 samples 15 seconds apart inside one window are **not 60 independent
+     observations** — quoted spreads are strongly autocorrelated, so the dispersion
+     describes the window, not the sampling error of the median.
+  2. 11:36-11:51 UTC is the European session, when a CHF cross is tightest, so this
+     is a **LOWER BOUND** on the day's typical spread rather than an average.
+  3. Top-of-book at 500K-2M size — suits this estate's notional, says nothing about
+     depth.
+
+**SO THE NEXT SESSION'S HIGHEST-VALUE MEASUREMENT IS CHEAP AND OBVIOUS:** run the
+same sampler in **two or three more windows across the trading day** — Asian hours
+and late-US especially — and then register a dated CHFZAR v2 with a band that means
+something, on the footing `G16` used for MXNZAR. `G17`'s register row carries the
+figure and this reasoning.
+
+Everything else in `G17`'s neighbourhood is unchanged, and **none of this touches
+`G26`**: CHF.ZAR is the one cross of the three that genuinely exists at IBKR, so
+measuring it is worth doing; the other two cannot be traded at this venue whatever
+is sampled.

@@ -52402,3 +52402,66 @@ responses); `tests/test_ibkr_cost_measurement.py` (the stub models 6509 and the
 keepalive; four tests added, every existing assertion unchanged); vault
 `05-build/open-items.md` (`G26` filed, `X04` BUILT); `MILESTONE_LEDGER.md` (this
 addendum).
+
+
+*Dated note on this addendum, 2026-09-29, same day (append, not an edit to the text
+above):* **the CHF/ZAR spread IS now measured, and the registered figure is refuted
+by a factor of 17.7.** The addendum above records the sampling run dying partway and
+says the figure "is one observation and it is NOT registered". That was true when
+written. After the operator re-logged in, the run was repeated and completed.
+
+**THE MEASUREMENT.** `data/health/ibkr_quote_spreads.jsonl`, newest row:
+CHFZAR.FOREX, conid 208558349, **60 samples at 15-second spacing between 11:36:49
+and 11:51:42 UTC**, every one graded REALTIME by the venue's own field 6509 and
+every one two-sided, run COMPLETE.
+
+      median   1.152 bps        p90   1.303 bps
+      mean     1.104 bps        sd    0.193 bps
+      min      0.529 bps        max   1.541 bps
+
+The book is demonstrably live rather than frozen: **60 distinct mids across 60
+samples**, 56 distinct bids, ask sizes moving between 500K and 2M. Contrast the
+discarded 2026-09-27 Sunday read, which was identical to five decimal places across
+six samples with both sizes a placeholder 1M.
+
+**WHAT IT REFUTES.** The registered CHFZAR v1 is **20.37 bps**, derived from
+Corwin-Schultz on daily OHLC (addendum 266). Addendum 326 measured that family's
+noise floor at around **20 bps on volatile names**, so 20.37 is not a spread that
+was measured badly — **it is indistinguishable from the estimator's own noise
+floor.** The Roll-15m re-derivation carried on `G17`'s register row, 3.58 +/- 0.8
+bps at grade A-, is 3.1x the measured median and also too wide, though far closer.
+
+**THE DIRECTION IS THE COSTLY ONE.** 20.37 against a true ~1.15 OVER-charges by
+roughly 19 bps a side, which is the false-negative shape addendum 362 counted 32 of
+and which `G25`'s ladder work bounded for crypto on the same footing. Cells that
+should have cleared did not.
+
+**WHAT THIS MEASUREMENT IS NOT, STATED BEFORE ANYONE REGISTERS IT.** Three limits,
+and none is a reason to keep 20.37:
+
+  1. **60 samples are not 60 independent observations.** Fifteen seconds apart
+     inside one fifteen-minute window, quoted spreads are strongly autocorrelated,
+     so the effective sample size is a small multiple of one. The dispersion above
+     describes the window, not the sampling error of the median.
+  2. **It is a LIQUID-HOURS window.** 11:36-11:51 UTC is the European session, when
+     a CHF cross is at its tightest. A spread measured at the most liquid moment of
+     the day is a LOWER BOUND on the day's typical spread, not an average of it.
+  3. **It is top-of-book at sizes of 500K to 2M**, which happens to suit this
+     estate's notional but is not a claim about depth.
+
+**SO IT IS NOT REGISTERED IN THIS ACT**, and the reason is R1 rather than caution:
+a registration carries its provenance, and the honest provenance today is "one
+liquid-hours window on one day". `G17 CP-FX-CHFZAR` stays OPEN with the measurement
+attached to its row. **What it needs is windows across the trading day** — the Asian
+and late-US hours especially — after which a dated v2 can be registered with a band
+that means something, on the footing `G16` used for MXNZAR.
+
+**AND IT DOES NOT TOUCH `G26`.** CHF.ZAR is the one of the three crosses that
+genuinely exists at IBKR, so measuring it is worth doing. CHFSGD and MXNZAR do not
+exist at this venue and no amount of sampling will change that.
+
+**The sampler's four fixes paid for themselves inside one run.** The keepalive
+carried a fifteen-minute run that had previously died partway; the 6509 grade turned
+"is this quote live" from a human noticing repetition into a recorded field on every
+sample; and `complete: true` with an empty `stop_reason` is what makes this row
+readable as a whole window rather than a fragment.
