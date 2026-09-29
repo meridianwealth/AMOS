@@ -42,19 +42,73 @@ from scripts.ibkr_cost_preview import PreviewRefused, _num, resolve_conid  # noq
 CFG = os.path.join(REPO, "config", "system.yaml")
 OUT = os.path.join(REPO, "data", "health", "ibkr_quote_spreads.jsonl")
 
+#: The keepalive cadence, matching `connectors/ibkr_adapter.py`'s own 60s. Not
+#: chosen here: one cadence for one venue, or the two drift apart.
+TICKLE_EVERY_S = 60.0
+
+
+#: IBKR field 6509, market-data availability. The FIRST character is the grade:
+#: R realtime · D delayed · Z frozen · P snapshot · p consolidated-delayed-snapshot.
+#: A trailing letter is the source (B book, b top-of-book), which does not bear on
+#: whether the quote is live.
+#:
+#: **ONLY `R` MAY BE COUNTED.** On 2026-09-27 a Sunday snapshot of CHF/ZAR returned
+#: bid 19.38010 / ask 19.91930 identical across six samples with both sizes a
+#: placeholder `1M` — a closed-market indicative width of 274.4 bps against a
+#: Roll-15m figure of 3.58. It was discarded because a human noticed the repetition.
+#: This field would have caught it mechanically and was not being requested.
+REALTIME_GRADE = "R"
+
+#: 6509 joins the field list for that reason. 85/88 are the sizes: a placeholder
+#: size is the other tell that a quote is not tradeable, and it costs nothing to
+#: record it beside the grade.
+SNAPSHOT_FIELDS = "31,84,85,86,88,6509"
+
+GRADE_NAMES = {"R": "realtime", "D": "delayed", "Z": "frozen",
+               "P": "snapshot", "p": "delayed snapshot"}
+
+
+def grade_of(row: Dict[str, Any]) -> tuple:
+    """(grade letter, human name) for one snapshot row, or ("", "not reported").
+
+    **An absent 6509 is NOT read as realtime.** The venue not saying is the venue
+    not saying, and treating silence as the best case is how a frozen quote becomes
+    a measurement.
+    """
+    raw = str(row.get("6509") or "")
+    if not raw:
+        return "", "not reported"
+    letter = raw[0]
+    return letter, GRADE_NAMES.get(letter, f"unknown ({raw})")
+
 
 def sample_once(session, base: str, conid: str, symbol: str, timeout: int,
                 stamp: str) -> Dict[str, Any]:
     r = session.get(f"{base}/v1/api/iserver/marketdata/snapshot",
-                    params={"conids": conid, "fields": "31,84,86"}, timeout=timeout)
+                    params={"conids": conid, "fields": SNAPSHOT_FIELDS},
+                    timeout=timeout)
     r.raise_for_status()
-    rows = r.json() or []
+    payload = r.json()
+    # The shape is checked before it is indexed — `rows[0]` on a dict is the
+    # `KeyError: 0` that stopped `resolve_conid` on 2026-09-27.
+    if isinstance(payload, dict):
+        raise PreviewRefused(
+            f"{symbol}: the snapshot endpoint returned an OBJECT, not a list of "
+            f"quotes: {str(payload)[:160]}")
+    rows = payload if isinstance(payload, list) else []
     row = rows[0] if rows else {}
     bid, ask, last = _num(row.get("84")), _num(row.get("86")), _num(row.get("31"))
     q = normalize_quote(symbol, bid, ask, last, stamp)
     two_sided = bool(bid and ask and bid > 0 and ask > 0 and ask >= bid)
+    grade, grade_name = grade_of(row)
+    realtime = grade == REALTIME_GRADE
     return {"stamp": stamp, "bid": bid, "ask": ask, "last": last,
+            "bid_size": row.get("88"), "ask_size": row.get("85"),
+            "md_grade": grade, "md_grade_name": grade_name, "realtime": realtime,
             "spread_bps": (q["spread_bps"] if two_sided else None),
+            # **COUNTED only when the venue says the quote is live.** A delayed or
+            # frozen spread is recorded in full and kept out of the statistics.
+            "counted": bool(two_sided and realtime),
             "two_sided": two_sided, "raw": row}
 
 
@@ -70,23 +124,63 @@ def run(*, on: str, symbols: List[str], samples: int, interval_s: float, session
     out = []
     conids = {s: resolve_conid(session, base, s, timeout, configured) for s in symbols}
     series: Dict[str, List[dict]] = {s: [] for s in symbols}
-    for i in range(samples):
-        stamp = time.strftime("%Y-%m-%d %H:%M:%S", time.gmtime(clock()))
-        for s in symbols:
-            series[s].append(sample_once(session, base, conids[s][0], s, timeout, stamp))
-        if i < samples - 1:
-            sleep(interval_s)
+
+    # **THE RUN IS KEPT ALIVE AND A FAILURE KEEPS ITS DATA.** Both were learned on
+    # 2026-09-29: a ten-minute run died on a 401 partway and every sample already
+    # taken went out with the exception, because `raise_for_status` propagated
+    # before the write. Ten minutes of live quotes, discarded.
+    stopped_after = None
+    stop_reason = ""
+    last_tickle = clock()
+    try:
+        for i in range(samples):
+            # `/tickle` is the documented keepalive for an idle iserver session —
+            # `connectors/ibkr_adapter.py` says so and uses a 60s cadence. This
+            # script did not tickle at all, so every run longer than the idle
+            # timeout lost the session partway.
+            if clock() - last_tickle >= TICKLE_EVERY_S:
+                try:
+                    session.get(f"{base}/v1/api/tickle", timeout=timeout)
+                except Exception:           # a failed tickle is not a failed run
+                    pass
+                last_tickle = clock()
+            stamp = time.strftime("%Y-%m-%d %H:%M:%S", time.gmtime(clock()))
+            for s in symbols:
+                series[s].append(
+                    sample_once(session, base, conids[s][0], s, timeout, stamp))
+            if i < samples - 1:
+                sleep(interval_s)
+    except Exception as exc:
+        # The samples taken so far are real measurements and are written. The
+        # summary carries how far it got and why it stopped, so a partial run can
+        # never be mistaken for a complete one.
+        stopped_after = sum(len(v) for v in series.values())
+        stop_reason = f"{type(exc).__name__}: {str(exc)[:200]}"
+
     for s in symbols:
-        sp = [x["spread_bps"] for x in series[s] if x["spread_bps"] is not None]
+        sp = [x["spread_bps"] for x in series[s] if x.get("counted")]
         row = {"run_on": on, "symbol": s, "conid": conids[s][0], "conid_source": conids[s][1],
-               "samples": len(series[s]), "two_sided": len(sp),
+               "samples": len(series[s]), "counted": len(sp),
+               "two_sided": sum(1 for x in series[s] if x.get("two_sided")),
+               "realtime": sum(1 for x in series[s] if x.get("realtime")),
+               "grades": sorted({x.get("md_grade_name", "?") for x in series[s]}),
+               "complete": stopped_after is None,
+               "stopped_after_samples": stopped_after,
+               "stop_reason": stop_reason,
                "median_spread_bps": (round(statistics.median(sp), 3) if sp else None),
                "p90_spread_bps": (round(sorted(sp)[int(0.9 * (len(sp) - 1))], 3) if sp else None),
                "min_spread_bps": (round(min(sp), 3) if sp else None),
                "series": series[s],
-               "basis": "IBKR Client Portal API market-data snapshot, fields 84/86, "
-                        "normalised by connectors.ibkr_adapter.normalize_quote; a "
-                        "one-sided or empty quote is recorded and never counted as zero"}
+               "basis": "IBKR Client Portal API market-data snapshot, fields "
+                        + SNAPSHOT_FIELDS + ", normalised by "
+                        "connectors.ibkr_adapter.normalize_quote. A one-sided or "
+                        "empty quote is recorded and never counted as zero. **Only "
+                        "a sample the venue grades REALTIME (field 6509 starting "
+                        "R) is counted**; delayed, frozen and snapshot quotes are "
+                        "recorded in full and excluded from the statistics, "
+                        "because a closed-market indicative width read 274.4 bps "
+                        "on 2026-09-27 against a Roll-15m 3.58. An absent 6509 is "
+                        "NOT read as realtime."}
         out.append(row)
     os.makedirs(os.path.dirname(out_path), exist_ok=True)
     with open(out_path, "a", encoding="utf-8") as fh:

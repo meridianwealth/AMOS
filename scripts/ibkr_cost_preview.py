@@ -75,22 +75,161 @@ def parse_commission(resp: Dict[str, Any]) -> Tuple[Optional[float], str]:
     return None, "not found in response"
 
 
+#: What IBKR calls each of our asset classes. **DECLARED, never guessed:** a class
+#: with no entry refuses rather than falling back to STK, which is what produced
+#: the 2026-09-27 crash. `crypto` is absent deliberately — Kraken is the spot route
+#: for crypto under §8 and IBKR is not, so asking IBKR for a crypto conid is a
+#: question the estate should not be asking.
+SEC_TYPE_BY_CLASS = {
+    "equity": "STK",
+    "fx": "CASH",          # verified 2026-09-27: CHF/ZAR is conid 208558349,
+                           # IDEALPRO, secType CASH — an authenticated read
+    "commodity": "STK",    # our .COMM names are ETCs, which IBKR lists as stocks
+}
+
+
+def sec_type_for(symbol: str) -> Tuple[str, str]:
+    """IBKR's `secType` for one of our symbols, with the basis.
+
+    Asks `testing/asset_access.asset_class_of`, which `G13` made the authority —
+    the registered schedule's own declared class first, the vendor suffix only as
+    a fallback. A second suffix map here would be the duplication `G13` removed.
+    """
+    from adaptive_apex.testing.asset_access import asset_class_of
+    cls = asset_class_of(symbol)
+    if cls is None:
+        raise PreviewRefused(
+            f"{symbol}: no asset class resolves for it, so no secType can be "
+            "chosen. A previous version defaulted to STK, which is how an fx "
+            "cross came to be searched as a stock (2026-09-27).")
+    if cls not in SEC_TYPE_BY_CLASS:
+        raise PreviewRefused(
+            f"{symbol}: asset class {cls!r} declares no IBKR secType. Declaring "
+            f"one is a deliberate act; defaulting to STK is the defect.")
+    return SEC_TYPE_BY_CLASS[cls], f"asset_class_of -> {cls}"
+
+
+def available_cash_pairs(session, base_url: str, currency: str,
+                         timeout: int) -> set:
+    """Every quote currency `currency` has an IDEALPRO CASH pair against.
+
+    **This is how an fx absence is PROVEN.** `secdef/search` answering
+    "No symbol found" is the venue declining a query; `secdef/info` on the base
+    contract enumerates what exists. Measured on the authenticated gateway,
+    2026-09-29: CHF quotes against 11 currencies including ZAR and NOT SGD; MXN
+    against JPY alone; ZAR against JPY alone; SGD against CNH, HKD and JPY.
+    """
+    r = session.post(f"{base_url}/v1/api/iserver/secdef/search",
+                     json={"symbol": currency, "secType": "CASH"},
+                     timeout=timeout)
+    r.raise_for_status()
+    rows = r.json()
+    if not isinstance(rows, list):
+        raise PreviewRefused(
+            f"{currency}: the CASH search for the base returned "
+            f"{type(rows).__name__}, so the pairs cannot be enumerated")
+    conid = next((x.get("conid") for x in rows
+                  if "IDEALPRO" in str(x.get("companyHeader", "")).upper()), None)
+    if conid is None:
+        raise PreviewRefused(
+            f"{currency}: no IDEALPRO base contract in the CASH search, so there "
+            f"is nothing to enumerate pairs from")
+    info = session.get(f"{base_url}/v1/api/iserver/secdef/info",
+                       params={"conid": str(conid), "secType": "CASH"},
+                       timeout=timeout)
+    info.raise_for_status()
+    detail = info.json()
+    if not isinstance(detail, list):
+        raise PreviewRefused(
+            f"{currency}: secdef/info returned {type(detail).__name__}, so the "
+            f"pairs cannot be enumerated")
+    return {str(x.get("currency")).upper() for x in detail if x.get("currency")}
+
+
 def resolve_conid(session, base: str, symbol: str, timeout: int,
                   configured: Dict[str, str]) -> Tuple[str, str]:
     bare = symbol.split(".")[0]
     if bare in configured:
         return str(configured[bare]), "config symbol_to_conid"
+
+    sec_type, basis = sec_type_for(symbol)
+    # **A CASH PAIR IS SEARCHED IN ITS DOTTED FORM.** Measured against the live
+    # gateway on 2026-09-29: `{"symbol": "CHF.ZAR", "secType": "CASH"}` returns the
+    # cross, conid 208558349.
+    #
+    # The first version of this fix searched the BASE currency and matched the
+    # quote currency out of the rows. **The quote currency is not in that response
+    # at all** — a CASH search for `CHF` returns the Swiss-franc base contract
+    # (`description: "IDEALPRO"`) plus two unrelated equities that happen to be
+    # ticker CHF. So the matcher could never have worked; it passed only against my
+    # own stub, written to the shape I had assumed. Its REFUSAL is what saved it
+    # from pricing the base contract as the cross.
+    query = f"{bare[:3]}.{bare[3:]}" if sec_type == "CASH" and len(bare) == 6 \
+        else bare
+
     r = session.post(f"{base}/v1/api/iserver/secdef/search",
-                     json={"symbol": bare, "secType": "STK"}, timeout=timeout)
+                     json={"symbol": query, "secType": sec_type},
+                     timeout=timeout)
     r.raise_for_status()
-    rows = r.json() or []
+    payload = r.json()
+
+    # **THE SHAPE IS CHECKED BEFORE IT IS INDEXED.** `payload or []` guards an
+    # empty body and nothing guarded a dict, so the venue's own error object
+    # surfaced as `KeyError: 0` naming neither the venue, the symbol nor the
+    # response (2026-09-27, `CHFZAR.FOREX`).
+    if isinstance(payload, dict):
+        detail = (payload.get("error") or payload.get("message")
+                  or payload.get("statusCode") or payload)
+        extra = ""
+        if sec_type == "CASH" and len(bare) == 6:
+            # **AN ABSENCE CLAIM GETS A POSITIVE SEARCH**, which is the estate's
+            # own rule and not politeness: "No symbol found" is the venue declining
+            # a query, and reading it as "the pair does not exist" is an inference.
+            # `available_cash_pairs` enumerates what the base DOES quote against,
+            # so the refusal carries the list rather than the guess.
+            try:
+                pairs = available_cash_pairs(session, base, bare[:3], timeout)
+                extra = (f" The base {bare[:3]} quotes against "
+                         f"{len(pairs)} currencies and {bare[3:]} is "
+                         f"{'AMONG' if bare[3:] in pairs else 'NOT among'} them: "
+                         f"{', '.join(sorted(pairs))}.")
+            except Exception as exc:                        # pragma: no cover
+                extra = f" (enumeration also failed: {str(exc)[:80]})"
+        raise PreviewRefused(
+            f"{symbol}: secdef search returned an OBJECT, not a list of "
+            f"contracts — the venue declined the query rather than answering it. "
+            f"secType {sec_type} ({basis}), symbol {query!r}. Response: "
+            f"{str(detail)[:200]}.{extra}")
+    if not isinstance(payload, list):
+        raise PreviewRefused(
+            f"{symbol}: secdef search returned {type(payload).__name__}, which is "
+            f"neither a list of contracts nor an error object. Nothing is guessed "
+            f"from it.")
+    rows = payload
     if not rows:
-        raise PreviewRefused(f"{symbol}: secdef search returned nothing")
+        raise PreviewRefused(
+            f"{symbol}: secdef search returned nothing for secType {sec_type} "
+            f"({basis}), symbol {query!r}")
+
+    if sec_type == "CASH" and len(bare) == 6:
+        # The dotted search returns the cross itself, so the check is that the row
+        # IS the cross — not that some row can be matched to it. A row whose symbol
+        # is not the pair asked for would be a different contract, and substituting
+        # it would price a different cross.
+        want = query.upper()
+        rows = [x for x in rows if str(x.get("symbol", "")).upper() == want]
+        if not rows:
+            raise PreviewRefused(
+                f"{symbol}: the dotted CASH search for {query!r} returned rows, "
+                f"but none whose symbol IS {query!r}. The cross is NOT substituted "
+                f"by a near match — that would price a different pair.")
+
     first = rows[0]
     conid = first.get("conid") or first.get("conId")
     if not conid:
         raise PreviewRefused(f"{symbol}: search row carries no conid: {first}")
-    return str(conid), f"secdef search ({first.get('description') or first.get('companyName') or '?'})"
+    label = (first.get("description") or first.get("companyName") or "?")
+    return str(conid), f"secdef search {sec_type} ({label})"
 
 
 def last_price(session, base: str, conid: str, timeout: int) -> Optional[float]:

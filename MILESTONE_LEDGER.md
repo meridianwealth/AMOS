@@ -52259,3 +52259,146 @@ applied* line qualified in place); `adaptive_apex/scenarios/decline_staleness.py
 replaced); `scripts/mc_fee_ladder.py` (new — the gate, four plants, a silent-zero
 guard); vault `05-build/open-items.md` (`G25` BUILT); `MILESTONE_LEDGER.md` (this
 addendum).
+
+
+## Addendum 445 — two of the three registered fx crosses do not exist at IBKR (2026-09-29)
+
+Market open, gateway authenticated, account U24529019. The work was `Y02`/`Y04`/
+`Y06`'s measurements; what came back first was a contract-definition finding that
+outranks them.
+
+### THE FINDING, BY POSITIVE ENUMERATION IN BOTH DIRECTIONS
+
+| cross | at IBKR | evidence |
+|---|---|---|
+| CHFZAR.FOREX | **TRADEABLE** | CHF.ZAR, conid 208558349, IDEALPRO, secType CASH |
+| CHFSGD.FOREX | **DOES NOT EXIST** | CHF quotes against 11 currencies and SGD is not one; SGD as a base quotes against CNH, HKD, JPY |
+| MXNZAR.FOREX | **DOES NOT EXIST** | MXN quotes against JPY alone; ZAR as a base quotes against JPY alone |
+
+**The route matters as much as the answer.** `secdef/search` answering
+*"No symbol found"* is the venue declining a query, and reading that as "the pair
+does not exist" is an inference — which is exactly the inference addendum 388 made
+from the PUBLIC search and which I refuted for CHF.ZAR on 2026-09-27.
+`secdef/info?conid=<base>&secType=CASH` ENUMERATES the pairs a base currency has,
+each row carrying its quote currency. Both directions were enumerated for all four
+currencies, so the absence is a positive search and not a failed one. CHF: CNH CZK
+DKK HUF JPY NOK PLN SEK TRY USD ZAR. MXN: JPY. ZAR: JPY. SGD: CNH HKD JPY.
+
+**So addendum 388 was RIGHT about two of the three.** On 2026-09-27 I recorded its
+inference as refuted for CHF.ZAR and explicitly flagged MXN.ZAR and CHF.SGD as
+still unchecked; they are now checked and 388 is CONFIRMED for both. The scoping
+held, which is the only reason this reads as a confirmation rather than a
+contradiction.
+
+**What it bears on.** `G16 CP-FX-MXNZAR` registered a dated v2 for MXNZAR at 6.00
+bps on 2026-09-26 (addendum 441) and it was ratified; CHFSGD carries a v1 from
+addendum 266, ratified in 267. Both price an instrument this venue cannot trade.
+**Striking a ratified universe member is a governance act and not engineering's**,
+so nothing was removed: the finding is filed as register row `G26 CP-FX-VENUE`,
+Hussain-owned, tier 1. `X21`'s grade confirm for MXNZAR 6.00 is entangled with it
+and should not be answered first.
+
+### resolve_conid: TWO DEFECTS BEHIND ONE TRACEBACK, AND MY FIRST FIX WAS WRONG
+
+The 2026-09-27 crash was `KeyError: 0` on `CHFZAR.FOREX`, from
+`rows = r.json() or []` then `rows[0]`: the `or []` guards an empty body and
+nothing guarded a dict, so the venue's own error object was indexed with the key
+`0`. And `secType` was hard-coded `"STK"`, so an fx cross was being searched as a
+stock.
+
+**My first fix searched the base currency and matched the quote currency out of the
+rows. The quote currency is not in that response at all** — a CASH search for CHF
+returns the Swiss-franc base contract with `description: "IDEALPRO"` plus two
+unrelated equities that happen to be ticker CHF. The matcher could never have
+worked, and **all fifteen of its tests passed, because I had stubbed them to the
+shape I assumed.** The live call is what caught it.
+
+**A stub written to the shape you assumed tests the assumption, not the venue.**
+That is recorded in the test file itself, and every stub there is now transcribed
+from a real 2026-09-29 response. The one thing the first fix got right is what
+saved it: it REFUSED rather than taking the first row, which would have priced the
+CHF base contract as the cross. The working route is the dotted pair,
+`{"symbol": "CHF.ZAR", "secType": "CASH"}`, and a refusal now carries the
+enumeration so an absence claim is never an inference.
+
+The secType comes from `testing/asset_access.asset_class_of`, the authority `G13`
+built — the schedule's declared class first, the suffix as fallback. A class with
+no declared secType REFUSES rather than defaulting; crypto is deliberately absent,
+because Kraken is the spot route under §8 and asking IBKR for a crypto conid is a
+question the estate should not be asking.
+
+### FOUR DEFECTS IN THE QUOTE SAMPLER, ALL EXPOSED BY ONE RUN
+
+The CHF/ZAR run was 40 samples at 15 seconds. It died partway on
+`401 Unauthorized`.
+
+1. **NO KEEPALIVE.** `connectors/ibkr_adapter.py` says in its own comment that
+   *"/tickle is the documented keepalive"* on a 60-second cadence. The sampler never
+   tickled, so **every run longer than the idle timeout loses its session** — which
+   is every run worth taking. It now tickles on the adapter's own cadence.
+2. **A MID-RUN ERROR DISCARDED EVERY SAMPLE ALREADY TAKEN**, because
+   `raise_for_status` propagated out of `run` before the write. **Ten minutes of
+   live CHF/ZAR quotes were thrown away with the failure.** That is the worst of the
+   four: the data existed. A partial run now writes what it got, and the summary
+   carries how far it reached and why it stopped so it cannot pass for a complete
+   one.
+3. **THE MARKET-DATA GRADE WAS NEVER REQUESTED.** Fields were `31,84,86`. IBKR's
+   field 6509 states whether a quote is Realtime, Delayed, Frozen or a snapshot.
+   **This is the 2026-09-27 error exactly**: a Sunday CHF/ZAR snapshot returned an
+   identical bid and ask across six samples with placeholder sizes, a closed-market
+   indicative width of 274.4 bps against a Roll-15m 3.58 — 77x out — and it was
+   caught because a human noticed the repetition. The field that says so directly
+   was available and unasked-for. It is now requested, recorded per sample, and
+   **only a realtime sample is counted**; delayed and frozen quotes are recorded in
+   full and excluded from the statistics, because the record is the evidence that a
+   frozen read happened. **An absent 6509 is NOT read as realtime** — the venue not
+   saying is the venue not saying.
+4. **THE SNAPSHOT RESPONSE WAS INDEXED WITHOUT ITS SHAPE BEING CHECKED**, the same
+   hazard as `resolve_conid`'s.
+
+**One existing test caught the change and was right to.**
+`test_the_quote_sampler_reports_the_median_and_never_counts_a_one_sided_quote`
+predates 6509 and its stub reported no grade, so under the new rule it modelled a
+venue whose every quote is of unknown liveness. Its SUBSTANCE is untouched — same
+quotes, same median, same minimum, same one-sided sample recorded as None — and the
+FIXTURE now says `RB`, which is what the live gateway returned for an open market.
+The new rules get four tests of their own rather than living inside that one's
+fixture.
+
+### WHAT WAS AND WAS NOT MEASURED
+
+**Not measured: the CHF/ZAR spread.** One realtime tick was seen — field 6509 `RB`,
+bid 19.66679, ask 19.66898, sizes 500K and 1M, about 1.11 bps against a registered
+20.37. **It is one observation and it is NOT registered.** One reading treated as a
+measurement is the error corrected three times in the preceding week, and the
+sampling run that would have made it a measurement is the one that died. `G17` and
+`Y06` stay open.
+
+Worth carrying anyway, as a shape rather than a figure: the two tells that told
+against the 2026-09-27 reading both point the other way here — the sizes DIFFER
+where the frozen ones were both a placeholder `1M`, and the venue graded it
+realtime. If it holds up under a real sample, the registered fx figure is out by an
+order of magnitude and in the over-charging direction.
+
+**The gateway wedged at the end of the session.** Process alive and listening on
+5000, every endpoint returning an empty body, both `localhost` and `127.0.0.1`
+identical — so the host is NOT the variable and a future session should not chase
+it. It needs an operator re-login, and a restart if that does not clear it.
+
+RULINGS: one raised and none resolved. `G26 CP-FX-VENUE` asks for a dated
+disposition on CHFSGD.FOREX and MXNZAR.FOREX — struck from the traded universe, or
+retained with a stated reason why a schedule is kept for an instrument the venue
+cannot trade. Nothing was removed and nothing is blocked on it except its own
+follow-on. `X04 CP-INSTALL` CLOSED by this work: the gateway install path now
+resolves from config.
+
+FILES. `scripts/ibkr_cost_preview.py` (`SEC_TYPE_BY_CLASS`, `sec_type_for`,
+`available_cash_pairs`, the dotted CASH route, the shape checks);
+`scripts/ibkr_quote_spread.py` (`TICKLE_EVERY_S`, `SNAPSHOT_FIELDS`, `grade_of`,
+the keepalive, the partial-run write, realtime-only counting);
+`config/system.yaml` (`ibkr.gateway_install_path`, the verified CHFZAR conid);
+`tests/test_ibkr_conid_resolution.py` (new, 16 tests, stubs transcribed from live
+responses); `tests/test_ibkr_cost_measurement.py` (the stub models 6509 and the
+keepalive; four tests added, every existing assertion unchanged); vault
+`05-build/open-items.md` (`G26` filed, `X04` BUILT); `MILESTONE_LEDGER.md` (this
+addendum).

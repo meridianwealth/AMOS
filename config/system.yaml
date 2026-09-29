@@ -249,5 +249,14 @@ ibkr:
   timeout_s: 10
   verify_tls: false
   account_id: null
+  # `X04 CP-INSTALL`: the install path, recorded so it resolves from config and
+  # not from someone's memory of a session. Found 2026-09-27 — the Client Portal
+  # Gateway was already running on port 5000 and its location was written nowhere.
+  gateway_install_path: C:\Users\info\Downloads\clientportal.gw
   symbol_to_conid:
     SGLN: "86656185"
+    # VERIFIED 2026-09-27 on the authenticated gateway: CHF/ZAR, IDEALPRO, CASH.
+    # This REFUTES addendum 388, which inferred from the PUBLIC contract search
+    # returning "No symbol found" that the cross might not be tradeable. Recorded
+    # here so the search is not repeated and cannot regress to the wrong secType.
+    CHFZAR: "208558349"

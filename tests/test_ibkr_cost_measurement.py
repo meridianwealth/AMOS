@@ -46,11 +46,18 @@ class _Session:
     a secdef search, snapshots with a moving bid/ask, and a what-if that
     returns the broker's shape with a commission range."""
 
-    def __init__(self, authenticated=True, quotes=None):
+    def __init__(self, authenticated=True, quotes=None, md_grade="RB"):
         self.authenticated = authenticated
         self.calls = []
         self.quotes = quotes or [(614.98, 615.02)]
         self._i = 0
+        #: IBKR field 6509. `RB` is what the live gateway returned for an open
+        #: market on 2026-09-29 (realtime, book). **The default is realtime because
+        #: that is what an open venue reports**, and the sampler counts only
+        #: realtime samples since 2026-09-29 — a closed-market frozen width read
+        #: 274.4 bps against a Roll-15m 3.58 on 2026-09-27 and was caught by a
+        #: human rather than by this field. Pass `md_grade="Z"` for the frozen case.
+        self.md_grade = md_grade
 
     def post(self, url, json=None, timeout=None):
         self.calls.append(("POST", url, json))
@@ -75,7 +82,15 @@ class _Session:
         if url.endswith("/marketdata/snapshot"):
             bid, ask = self.quotes[self._i % len(self.quotes)]
             self._i += 1
-            return _Resp([{"31": "615.00", "84": bid, "86": ask}])
+            row = {"31": "615.00", "84": bid, "86": ask,
+                   "85": "500K", "88": "1M"}
+            if self.md_grade is not None:
+                row["6509"] = self.md_grade
+            return _Resp([row])
+        if url.endswith("/tickle"):
+            # The documented keepalive. The sampler tickles on a 60s cadence
+            # because a ten-minute run on 2026-09-29 lost its session partway.
+            return _Resp({"session": "ok"})
         return _Resp({}, 404)
 
 
@@ -136,6 +151,102 @@ def test_the_quote_sampler_reports_the_median_and_never_counts_a_one_sided_quote
     assert slept == [20.0, 20.0, 20.0]
     assert r["series"][2]["spread_bps"] is None and r["series"][2]["two_sided"] is False
     assert out.exists()
+
+
+def test_a_quote_the_venue_does_not_grade_realtime_is_recorded_and_NOT_counted(
+        tmp_path):
+    """**The 2026-09-27 error, as a mechanical check.**
+
+    A Sunday snapshot of CHF/ZAR returned an identical bid/ask across six samples
+    with placeholder sizes — a closed-market indicative width of 274.4 bps against
+    a Roll-15m figure of 3.58, 77x out. It was discarded because a human noticed
+    the repetition. IBKR's field 6509 says so directly and was not being requested.
+
+    The quote is still RECORDED in full: the record is the evidence that a frozen
+    read happened, and deleting it would lose that.
+    """
+    mod = _script("ibkr_quote_spread")
+    out = tmp_path / "spreads.jsonl"
+    s = _Session(quotes=[(19.38010, 19.91930)] * 4, md_grade="ZB")   # frozen
+    rows = mod.run(on="2026-09-27", symbols=["AMD.US"], samples=4, interval_s=1.0,
+                   session=s, base="https://gw", timeout=5,
+                   configured={"AMD": "4391"}, out_path=str(out),
+                   sleep=lambda _x: None, clock=lambda: 1_790_000_000.0)
+    r = rows[0]
+    assert r["samples"] == 4 and r["two_sided"] == 4
+    assert r["realtime"] == 0 and r["counted"] == 0
+    assert r["median_spread_bps"] is None, (
+        "a frozen quote must not become a measurement")
+    assert r["grades"] == ["frozen"]
+    assert all(x["spread_bps"] is not None for x in r["series"]), (
+        "the reading is still recorded — it is the evidence a frozen read happened")
+
+
+def test_an_ABSENT_grade_is_not_read_as_realtime(tmp_path):
+    """The venue not saying is the venue not saying. Treating silence as the best
+    case is how a frozen quote becomes a measurement."""
+    mod = _script("ibkr_quote_spread")
+    out = tmp_path / "spreads.jsonl"
+    s = _Session(md_grade=None)
+    rows = mod.run(on="2026-09-29", symbols=["AMD.US"], samples=2, interval_s=1.0,
+                   session=s, base="https://gw", timeout=5,
+                   configured={"AMD": "4391"}, out_path=str(out),
+                   sleep=lambda _x: None, clock=lambda: 1_790_000_000.0)
+    assert rows[0]["counted"] == 0 and rows[0]["median_spread_bps"] is None
+    assert rows[0]["grades"] == ["not reported"]
+
+
+def test_a_run_that_dies_partway_KEEPS_the_samples_it_took(tmp_path):
+    """**Ten minutes of live CHF/ZAR quotes were thrown away on 2026-09-29**
+    because `raise_for_status` propagated out of `run` before the write.
+
+    The samples already taken are real measurements. The summary says how far it
+    got and why it stopped, so a partial run cannot pass for a complete one.
+    """
+    mod = _script("ibkr_quote_spread")
+    out = tmp_path / "spreads.jsonl"
+
+    class _Dies(_Session):
+        def get(self, url, params=None, timeout=None):
+            if url.endswith("/marketdata/snapshot") and self._i >= 3:
+                raise RuntimeError("401 Client Error: Unauthorized")
+            return super().get(url, params=params, timeout=timeout)
+
+    s = _Dies()
+    rows = mod.run(on="2026-09-29", symbols=["AMD.US"], samples=40,
+                   interval_s=1.0, session=s, base="https://gw", timeout=5,
+                   configured={"AMD": "4391"}, out_path=str(out),
+                   sleep=lambda _x: None, clock=lambda: 1_790_000_000.0)
+    r = rows[0]
+    assert r["samples"] == 3, "the three good samples survive the failure"
+    assert r["complete"] is False
+    assert r["stopped_after_samples"] == 3
+    assert "Unauthorized" in r["stop_reason"]
+    assert r["median_spread_bps"] is not None, "three realtime samples still count"
+    assert out.exists(), "a partial run still writes"
+
+
+def test_the_sampler_tickles_so_a_long_run_does_not_lose_its_session(tmp_path):
+    """`connectors/ibkr_adapter.py`: *"/tickle is the documented keepalive"*, on a
+    60s cadence. This script did not tickle at all, so every run longer than the
+    idle timeout lost its session — which is every run worth taking."""
+    mod = _script("ibkr_quote_spread")
+    out = tmp_path / "spreads.jsonl"
+    s = _Session()
+    now = [1_790_000_000.0]
+
+    def clock():
+        now[0] += 30.0          # 30s of wall clock per call
+        return now[0]
+
+    mod.run(on="2026-09-29", symbols=["AMD.US"], samples=8, interval_s=30.0,
+            session=s, base="https://gw", timeout=5,
+            configured={"AMD": "4391"}, out_path=str(out),
+            sleep=lambda _x: None, clock=clock)
+    tickles = [c for c in s.calls if str(c[1]).endswith("/tickle")]
+    assert tickles, "a multi-minute run must keep its session alive"
+    assert mod.TICKLE_EVERY_S == 60.0, (
+        "one cadence for one venue — it matches connectors/ibkr_adapter.py")
 
 
 def test_the_quote_sampler_refuses_without_a_login(tmp_path):
